@@ -6,6 +6,7 @@ python3 catmeme/jidaraku_29_fuchu.py → out/jidaraku_29_fuchu.mp4
   ためる所は猫なし・山場は真っ暗＋ドーン → 群れで踊る・料理の写真は出さない）
   文章：ひとりごと・ためて落とす・自分へのツッコミと言い訳・大げさな言い換え・最後は1日のふり返り（research/bench_jidaraku_style_20261129.md）
 - 実在の馬や騎手の名前は出さない。入場料200円（東京競馬場の通常の入場料）。概要欄に「馬券は20歳から」「無理のない範囲で」
+- 11/29 ユーザー指定：家と道は新しい画像（backgrounds/jidaraku/home2：昼の部屋・玄関・昼の道・夕方の道・夜の部屋）
 - 背景は #22 の競馬場の写真（backgrounds/jidaraku/22_keiba）を使い回す
 """
 import os
@@ -15,10 +16,12 @@ import jidaraku as J
 
 J.STYLE = "ref2"
 J.BGS.insert(0, os.path.join(J.HERE, "backgrounds", "jidaraku", "22_keiba"))
+J.BGS.insert(0, os.path.join(J.HERE, "backgrounds", "jidaraku", "home2"))   # 11/29 新しいチャンネル用の新しい家
 J.BGS += [os.path.join(J.HERE, "backgrounds", d) for d in sorted(os.listdir(os.path.join(J.HERE, "backgrounds")))
           if os.path.isdir(os.path.join(J.HERE, "backgrounds", d)) and d != "jidaraku"]
 J.BGS += [os.path.join(J.HERE, "backgrounds", "jidaraku")]
-ROOM, STREET, EVE = "j01_room", "bg48_clean_street", "bg51_night_street"
+ROOM, STREET, EVE = "h01_room_day", "h07_street_day", "h08_street_evening"
+GENKAN, NIGHT = "h06_genkan", "h04_room_night"
 GATE, STAND, PADDOCK, TRACK, FOOD, HORSE = "kb01_gate", "kb02_stand", "kb03_paddock", "kb04_track", "kb05_food", "f_horse"
 J.HOLD = 2
 J.LOOPS = 1
@@ -51,7 +54,7 @@ def cuts():
         s(ROOM, "money_counting_cream_cat", "しかも入場料は200円。"),
         s(ROOM, "eat_chips_cat", "映画より財布に優しい。"),
         s(ROOM, "money_counting_orange_cat", "本日の予算は5,000円。"),
-        s(ROOM, "leave_cat_leaves_home", "夢と希望と競馬新聞を握りしめて、出発します。"),
+        s(GENKAN, "leave_cat_leaves_home", "夢と希望と競馬新聞を握りしめて、出発します。"),
         # ---- 道 ----
         s(STREET, "walk_approaching_orange_cat", "府中本町の駅から、", bgm={"file": HIRU, "gain": -14, "fade": 0.8}),
         s(STREET, "walk_white_duck", "専用の通路をまっすぐ。"),
@@ -134,16 +137,16 @@ def cuts():
         s(EVE, "stare_interviewer_cat", "馬を見て、"),
         s(EVE, "eat_pop_cat", "モツ煮を食べて、"),
         s(EVE, "scream_standing_marmot", "叫んだだけ。"),
-        s(ROOM, "stare_lying_tabby_cat", "特別なことは、何もしてない。"),
-        s(ROOM, "sleepy_old_memories_cat", "でも、なんだか満たされている。"),
-        s(ROOM, "flip_emo_cat_hair", "誰かと予定を合わせなくてもいい。"),
-        s(ROOM, "dance_three_kittens", "好きな馬を選んで、"),
-        s(ROOM, "rizz_cat_rizz", "好きなだけ叫んで、"),
-        s(ROOM, "walk_approaching_orange_cat", "好きな時間に帰る。"),
-        s(ROOM, "realize_wet_cat_stare", "これがひとりのいいところだ。"),
-        s(ROOM, "sleepy_sleepy_cat", "来週もまた、府中に行こう。"),
-        s(ROOM, "calm_black_face_sheep", "こういう日曜日も、"),
-        s(ROOM, "excited_hodomoe_city_cat", "悪くないなと思う。", dur=3.6),
+        s(NIGHT, "stare_lying_tabby_cat", "特別なことは、何もしてない。"),
+        s(NIGHT, "sleepy_old_memories_cat", "でも、なんだか満たされている。"),
+        s(NIGHT, "flip_emo_cat_hair", "誰かと予定を合わせなくてもいい。"),
+        s(NIGHT, "dance_three_kittens", "好きな馬を選んで、"),
+        s(NIGHT, "rizz_cat_rizz", "好きなだけ叫んで、"),
+        s(NIGHT, "walk_approaching_orange_cat", "好きな時間に帰る。"),
+        s(NIGHT, "realize_wet_cat_stare", "これがひとりのいいところだ。"),
+        s(NIGHT, "sleepy_sleepy_cat", "来週もまた、府中に行こう。"),
+        s(NIGHT, "calm_black_face_sheep", "こういう日曜日も、"),
+        s(NIGHT, "excited_hodomoe_city_cat", "悪くないなと思う。", dur=3.6),
         J.end_card(),
     ]
 

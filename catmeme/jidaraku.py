@@ -90,8 +90,77 @@ def sub_glow(t, size=100, ink=(25, 25, 30), glow_col=(255, 255, 255), glow_w=16,
 
 GLOW_COL = (225, 255, 190)   # 光の色（11/4 ユーザー指定：A 淡い黄緑）
 
+# ---- 11/29 ユーザー提供の参考動画3〜11（30代女の休日にイオン）の作り：STYLE = "ref2" ----
+# 字幕は画面下まん中に1行・太い明朝・白＋黒い太いふち＋うっすら影・句読点あり・オチは赤（「{r}」で始める）
+# 猫はまん中に小さめで、ゆっくり大きくなる。同じ場所で猫が替わる所はふわっと重ねる。場所が変わる所は暗転。
+# 猫なしの字幕（ためる所）・真っ暗な字幕（ドーン）・群れで踊る山場。料理の写真は右上に出さない。集中線・ゆれ・シュッは使わない
+STYLE = "classic"
+REF2_FONT = os.path.join(HERE, "fonts", "ZenOldMincho-Black.ttf")
+CAT_H, CAT_BOTTOM = 560, 930
+ZOOM = 0.10       # 1カットで猫が大きくなる割合（同じ素材が続くときは続きから）
+XFADE = 0.25      # 同じ場所で猫が替わるときに重ねる秒数
+FADE = 0.35       # 場所が変わるときの暗転の秒数（出る側・入る側それぞれ）
+RED = (225, 30, 30)
+_F2 = {}
+
+
+def sub_ref2(t, size=80):
+    from PIL import ImageFilter
+    col = (255, 255, 255)
+    if t.startswith("{r}"):
+        t, col = t[3:], RED
+    t = t.replace("\n", "")
+    if size not in _F2:
+        _F2[size] = ImageFont.truetype(REF2_FONT, size)
+    f = _F2[size]
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    w = d0.textlength(t, font=f)
+    if w > 1820 and size > 50:
+        return sub_ref2(("{r}" if col == RED else "") + t, int(size * 1820 / w))
+    st, pad = 8, 30
+    im = Image.new("RGBA", (int(w) + pad * 2, int(size * 1.4) + pad * 2), (0, 0, 0, 0))
+    sh = im.copy()
+    ImageDraw.Draw(sh).text((pad + 4, pad + 6), t, font=f, fill=(0, 0, 0, 255), stroke_width=st + 4, stroke_fill=(0, 0, 0, 255))
+    sh = sh.filter(ImageFilter.GaussianBlur(7))
+    a = np.asarray(sh).copy()
+    a[..., 3] = (a[..., 3].astype(np.float32) * 0.55).astype(np.uint8)
+    im = Image.fromarray(a)
+    ImageDraw.Draw(im).text((pad, pad), t, font=f, fill=col + (255,), stroke_width=st, stroke_fill=(0, 0, 0, 255))
+    return im.crop(im.getbbox())
+
+
+CROWD = [   # 山場で群れて踊る（参考：「買いました。」「立派なレジャー施設である。」）。(素材, 中心x, 足もとy, 高さ)
+    # 11/29 背景が抜けきれない素材（maxwell・orange_gray・white_dog・wild_dog・mock_swinging・spin）は外した。5つ目 True＝左右反転
+    ("dance_wop_cat", 560, 560, 250), ("calmdown_dancing_cat", 800, 545, 240), ("dance_trending_cat", 1060, 545, 250),
+    ("dance_edm_cat", 1300, 560, 240), ("dance_trending_cat", 1520, 570, 230, True),
+    ("dance_tabby_standing_cat", 430, 770, 300), ("dance_filmed_by_gray_cat", 720, 760, 280), ("dance_three_kittens", 1240, 765, 280),
+    ("dance_cute_dog", 1520, 780, 300),
+    ("happy_hamster_open_arms", 660, 970, 300), ("dance_koto_nai_cat", 960, 990, 360), ("dance_happy_banana_cat", 1270, 975, 320),
+]
+
+
+def crowd(bg, text, dur=3.0, sound="dance_koto_nai_cat", se=None, bgm=None):
+    """群れで踊る山場の字幕。音は1匹だけ鳴らす。"""
+    cats = [dict(a=r[0], h=r[3], x=r[1], bottom=r[2], mute=r[0] != sound, sound=r[0] == sound, flip=len(r) > 4 and r[4]) for r in CROWD]
+    c = dict(bg=bg, text=text, dur=dur, fixed=True, no_pop=True, cats=cats, solo=True, crowd=True)
+    if se:
+        c["se"] = se
+    if bgm:
+        c["bgm"] = bgm
+    return c
+
+
+def black(text, dur=2.2, se=("doon_movie", -2)):
+    """真っ暗な画面に字幕だけ（山場の前の「ドーン」）。"""
+    c = dict(bg=None, black=True, text=text, dur=dur, fixed=True, no_pop=True, cats=[], solo=True)
+    if se:
+        c["se"] = [{"f": se[0], "gain": se[1]}]
+    return c
+
 
 def sub_img(t, size=84):
+    if STYLE == "ref2":
+        return sub_ref2(t)
     if SUB_STYLE == "glow":
         return sub_glow(t, glow_col=GLOW_COL)
     """字幕：明朝体の太字・白・黒い縁（参考どおり）。"""
@@ -111,9 +180,14 @@ def sub_img(t, size=84):
 
 def line(bg, cat, text, dur=3.0, h=760, x=960, bottom=1010, se=None, bgm=None, mute=False, flip=False, item=None):
     """字幕1つ＝1カット。猫は1匹。item＝料理の写真の名前（右上に白いふちの写真を出し、猫は左によせる・10/31 スシロー）。"""
+    if STYLE == "ref2":
+        item = None   # 参考どおり料理の写真は出さない
+        if h == 760:
+            h, bottom = CAT_H, CAT_BOTTOM
     if item:
         x, h = 600, min(h, 700)
-    c = dict(bg=bg, text=text, dur=dur, fixed=True, no_pop=True, cats=[dict(a=cat, h=h, x=x, bottom=bottom, mute=mute, flip=flip)])
+    cats = [dict(a=cat, h=h, x=x, bottom=bottom, mute=mute, flip=flip)] if cat else []   # cat=None：猫なし（ためる所）
+    c = dict(bg=bg, text=text, dur=dur, fixed=True, no_pop=True, cats=cats)
     if item:
         c["item"] = item
     if se:
@@ -382,6 +456,16 @@ def item_cont(cs):
 def effects(cs):
     """演出と SE（11/2 ユーザー指定）：料理が初めて出る所は「届いた」演出＋ジャン！／「!」「!?」の所は集中線＋ゆれ＋チュドーン。
     最後に、版権の心配がある SE（se/README.md の ⚠・✕、game_ などで始まる音）が入っていないか確かめる。"""
+    if STYLE == "ref2":   # 参考どおり：集中線・ゆれ・料理が届く演出・シュッはなし（台本で決めた音だけ）
+        for c in cs:
+            se = c.get("se")
+            if se:
+                c["se"] = [se] if isinstance(se, (str, dict)) else list(se)
+        bad = R.risky_se()
+        found = sorted({(x if isinstance(x, str) else x.get("f")) for c in cs for x in (c.get("se") or [])} & bad)
+        if found:
+            raise SystemExit("自堕落シリーズでは使わない SE（版権の心配）：" + "、".join(found))
+        return cs
     seen = set()
     for c in cs:
         se = c.get("se")
@@ -437,7 +521,9 @@ def end_card(dur=4.0, bgm=END_BGM):
 class Renderer:
     def __init__(self, c):
         self.c = c
-        if c.get("end"):
+        if c.get("black"):
+            self.base = np.zeros((H, W, 3), np.float32)
+        elif c.get("end"):
             im = Image.open(os.path.join(HERE, "parts", "common", "subscribe.png")).convert("RGB").resize((W, H), Image.LANCZOS)
             self.base = np.asarray(im)[:, :, ::-1].astype(np.float32) / 255
         else:
@@ -473,6 +559,8 @@ class Renderer:
             if k.get("flip"):
                 fr, a = fr[:, ::-1], a[:, ::-1]
             s = min(k["h"] / fr.shape[0], 1100 / fr.shape[1])
+            if STYLE == "ref2" and not self.c.get("crowd"):   # ゆっくり大きくなる（足もとを中心に）
+                s *= 1 + ZOOM * min(1.0, (t + k.get("ss", 0.0)) / 8.0)
             w, h = max(1, int(fr.shape[1] * s)), max(1, int(fr.shape[0] * s))
             img = cv2.resize(fr, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
             al = cv2.resize(a.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
@@ -503,7 +591,7 @@ class Renderer:
             I.over(out, img, a, int(1390 - it.width / 2), int(max(10, 400 - it.height / 2)))
         if self.sub is not None:
             img, a = R.to_np(self.sub)
-            I.over(out, img, a, int(W / 2 - self.sub.width / 2), int(1040 - self.sub.height))
+            I.over(out, img, a, int(W / 2 - self.sub.width / 2), int((1058 if STYLE == "ref2" else 1040) - self.sub.height))
         return out
 
     def close(self):
@@ -529,13 +617,30 @@ def run(cs, out_path, prev=None, only=None):
         os.makedirs(prev, exist_ok=True)
     nframes = int(round(total * R.FPS))
     fno = 0
+    last = None
     for i, c in enumerate(cs):
         rd = Renderer(c)
         end = min(nframes, int(round((starts[i] + durs[i]) * R.FPS)))
         shot = False
+        pv = cs[i - 1] if i else None
+        nx = cs[i + 1] if i + 1 < len(cs) else None
+        key = lambda x: None if x is None else ("black" if x.get("black") else x.get("bg"))
+        fin = STYLE == "ref2" and i > 0 and key(pv) != key(c) and not c.get("black") and not pv.get("black")
+        fout = STYLE == "ref2" and nx is not None and key(nx) != key(c) and not c.get("black") and not nx.get("black")
+        xf = STYLE == "ref2" and i > 0 and not fin and last is not None and not c.get("black") and not pv.get("black")
+        first = last
         while fno < end:
             tt = fno / R.FPS - starts[i]
-            u8 = (np.clip(rd.frame(tt), 0, 1) * 255).astype(np.uint8)
+            fr_ = rd.frame(tt)
+            if fin and tt < FADE:   # 暗転から明るくなる
+                fr_ = fr_ * (tt / FADE)
+            if fout and durs[i] - tt < FADE:   # 暗くなる
+                fr_ = fr_ * max(0.0, (durs[i] - tt) / FADE)
+            if xf and tt < XFADE:   # 同じ場所で猫が替わる：ふわっと重ねる
+                u = tt / XFADE
+                fr_ = first * (1 - u) + fr_ * u
+            last = fr_
+            u8 = (np.clip(fr_, 0, 1) * 255).astype(np.uint8)
             proc.stdin.write(u8.tobytes())
             if prev and not shot and tt > 1.0:
                 cv2.imwrite(os.path.join(prev, f"{i:03d}.jpg"), cv2.resize(u8, (640, 360)), [cv2.IMWRITE_JPEG_QUALITY, 80])

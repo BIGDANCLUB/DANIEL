@@ -2,6 +2,7 @@
 
 python3 catmeme/short_156_yukyu_renzoku.py → out/short_156_yukyu_renzoku.mp4
 - 11/28 自分のチャンネル分析：伸びるのは「全員に自分の数字がある」×「札が時間・気温などの段階」
+- 11/29 ユーザー再修正：3か月 日本はあほっぽい素材（狂ったように笑う犬）・0日 日本はスマホを扱う素材（スマホで撮る猫）
 - 11/29 ユーザー修正：1日 フレックスでよくない？／3日 休み中に上司からLINE・普通／1週間 新婚旅行かな？・バカンスいいね！／2週間 社内がざわつく／3週間 転職の噂が流れる／1か月 Teams未読999+／2か月 GTA6発売日／3か月 モンハン発売日・育休なら短い方／0日 ソシャゲなら通勤中にできる・oh my goodness（筆記体）
 - 11/28 伸びた動画の字幕の書き方に合わせる＝短い言い切りと具体的な行動の対比、段階が進むほど極端、最後は札をひねって（失神）とスマホ猫と踊る猫
 - 11/28 ユーザー指定：コメントを増やすため、字幕は極端かつ具体的でウケ狙い（iPhone18ProMAX のように）
@@ -25,8 +26,8 @@ def cuts():
         ('3週間', 'dance_orange_gray_cats', 'バカンス\n本番', 'sad_black_dog', '転職の噂が\n流れる'),
         ('1か月', 'stare_aloha_gray_cat', '南フランスで\n日焼け', 'despair_dramatic_kitten', 'Teams未読\n999+'),
         ('2か月', 'eat_chips_cat', 'まあ\n長いほう', 'scream_standing_marmot', 'GTA6\n発売日'),
-        ('3か月', 'rizz_cat_rizz', '育休なら\n短い方', 'sad_banana_cat_cry', 'モンハン\n発売日'),
-        ('0日', 'blank_black_cat_zoning_out', '{fancyc}oh my\ngoodness', 'dance_filmed_by_gray_cat', 'ソシャゲなら\n通勤中に\nできる'),
+        ('3か月', 'rizz_cat_rizz', '育休なら\n短い方', 'laugh_laughing_dog', 'モンハン\n発売日'),
+        ('0日', 'blank_black_cat_zoning_out', '{fancyc}oh my\ngoodness', 'film_phone_orange_white_cats', 'ソシャゲなら\n通勤中に\nできる'),
     ]
     return Wd.vs_rows(ST, rows, heads=('日本', '世界'))
 

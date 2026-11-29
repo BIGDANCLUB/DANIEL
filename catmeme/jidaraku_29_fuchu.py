@@ -1,10 +1,11 @@
-"""自堕落シリーズ #29：30代独身男、日曜日に府中の東京競馬場で熱中する（11/29 ユーザー指定）。約5分。
+"""自堕落シリーズ #29：30代独身男、日曜日に府中の東京競馬場で熱中する（11/29 ユーザー指定）。約5分半（11/29 ユーザー指定：5〜6分）。
 
 python3 catmeme/jidaraku_29_fuchu.py → out/jidaraku_29_fuchu.mp4
 - 11/29 ユーザー指定：参考動画3〜11（30代女の休日にイオン）の作りをまねる → jidaraku.STYLE = "ref2"
   （明朝体の1行字幕・句読点あり・オチは赤・猫は小さめでゆっくり大きく・猫の切り替えはふわっと・場所が変わると暗転・
   ためる所は猫なし・山場は真っ暗＋ドーン → 群れで踊る・料理の写真は出さない）
   文章：ひとりごと・ためて落とす・自分へのツッコミと言い訳・大げさな言い換え・最後は1日のふり返り（research/bench_jidaraku_style_20261129.md）
+- 11/29 ユーザー指定：5〜6分・もっとギャンブルにハマっている感じ（毎週日曜は府中・投資である・回収率は聞かないで・ATMで下ろした・来週こそ取り返す…先週も同じことを言った）
 - 実在の馬や騎手の名前は出さない。入場料200円（東京競馬場の通常の入場料）。概要欄に「馬券は20歳から」「無理のない範囲で」
 - 11/29 ユーザー指定：家と道は新しい画像（backgrounds/jidaraku/home2：昼の部屋・玄関・昼の道・夕方の道・夜の部屋）
 - 背景は #22 の競馬場の写真（backgrounds/jidaraku/22_keiba）を使い回す
@@ -25,7 +26,7 @@ GENKAN, NIGHT = "h06_genkan", "h04_room_night"
 GATE, STAND, PADDOCK, TRACK, FOOD, HORSE = "kb01_gate", "kb02_stand", "kb03_paddock", "kb04_track", "kb05_food", "f_horse"
 J.HOLD = 2
 J.LOOPS = 1
-J.SUB_SEC = (2.5, 3.3)
+J.SUB_SEC = (2.1, 2.8)
 LOFI = os.path.join(L.BGM, "2_23_AM.mp3")
 HIRU = os.path.join(L.BGM, "昼下がり気分.mp3")
 PASTEL = os.path.join(L.BGM, "パステルハウス.mp3")
@@ -51,6 +52,12 @@ def cuts():
         s(ROOM, "flip_emo_cat_hair", "これをギャンブルだと思う人もいるだろう。"),
         s(ROOM, "rizz_cat_rizz", "でも私にとっては、"),
         s(ROOM, "showoff_gojo_cosplay_cat", "日曜日の聖地である。"),
+        s(ROOM, "talk_orange_white_sitting_cat", "毎週日曜は、府中。"),
+        s(ROOM, "read_book_orange_kitten", "土曜の夜から、新聞を読みこむ。"),
+        s(ROOM, "film_phone_orange_white_cats", "スマホの待ち受けも、馬。"),
+        s(ROOM, "flip_emo_cat_hair", "競馬はギャンブルではない。"),
+        s(ROOM, "rizz_cat_rizz", "{r}投資である。"),
+        s(ROOM, "sad_black_dog", "回収率は、聞かないでほしい。"),
         s(ROOM, "money_counting_cream_cat", "しかも入場料は200円。"),
         s(ROOM, "eat_chips_cat", "映画より財布に優しい。"),
         s(ROOM, "money_counting_orange_cat", "本日の予算は5,000円。"),
@@ -61,10 +68,18 @@ def cuts():
         s(STREET, "stare_standing_marmot", "同じ新聞を持ったおじさんたちと、"),
         s(STREET, "listen_dancing_dog", "同じ方向に歩く。"),
         s(STREET, "stare_aloha_gray_cat", "謎の一体感。"),
+        s(STREET, "talk_orange_white_sitting_cat", "誰とも話していないのに、"),
+        s(STREET, "dance_three_kittens", "なぜか仲間がいる気がする。"),
         # ---- 到着 ----
         s(GATE, "excited_hodomoe_city_cat", "着きました。東京競馬場。"),
         s(GATE, "stare_big_eyes_tabby_kitten", "相変わらずデカくて圧倒されるなぁ。"),
         s(GATE, "dance_three_kittens", "来るたびに、少年に戻る。"),
+        s(GATE, "read_book_orange_kitten", "とりあえず、新聞を広げる。"),
+        s(GATE, "stare_interviewer_cat", "赤ペンで丸をつける。"),
+        s(GATE, "think_bike_front_seat_cat", "本命、対抗、穴。"),
+        s(GATE, None, "……"),
+        s(GATE, "confused_i_dont_know_cat", "{r}全部の馬に丸がついた。"),
+        s(GATE, "slack_nail_filing_cat", "これでは予想の意味がない。"),
         s(GATE, "think_bike_front_seat_cat", "まず手始めに……"),
         # ---- パドック ----
         s(PADDOCK, "peek_what_happen_cat", "パドックへ。"),
@@ -98,6 +113,9 @@ def cuts():
         s(STAND, "showoff_gojo_cosplay_cat", "今日の私は、無敵である。"),
         # ---- ごはん ----
         s(FOOD, "walk_approaching_orange_cat", "勝ったので、ご褒美。", bgm={"file": HIRU, "gain": -14, "fade": 0.8}),
+        s(FOOD, "stare_standing_marmot", "フードコートは大行列。"),
+        s(FOOD, "listen_dancing_dog", "並んでいる間も、"),
+        s(FOOD, "read_book_orange_kitten", "片手に新聞を離さない。"),
         s(FOOD, "eat_crunchy_cat_luna", "競馬場のモツ煮。"),
         s(FOOD, "eat_pop_cat", "そしてビール。"),
         s(FOOD, "talk_orange_white_sitting_cat", "昼から飲むビールは、"),
@@ -105,6 +123,12 @@ def cuts():
         s(FOOD, "realize_wet_cat_stare", "…うまい。"),
         s(FOOD, "eat_crunchy_cat_luna", "モツがやわらかい。"),
         s(FOOD, "dance_tabby_standing_cat", "七味をかけて、もう一口。"),
+        s(STAND, "sleepy_sleepy_cat", "お腹がいっぱいになって、"),
+        s(STAND, "sleep_sleeping_cat", "スタンドで少しうとうと。"),
+        s(STAND, "scream_standing_marmot", "歓声で目が覚める。"),
+        s(STAND, "surprise_big_pupils_cat", "1レース、見逃した。"),
+        s(STAND, "talk_orange_white_sitting_cat", "でも賭けていないので、"),
+        s(STAND, "realize_wet_cat_stare", "{r}実質、勝ちである。"),
         # ---- 調子に乗る ----
         s(STAND, "mock_swinging_cat", "調子に乗って、", bgm={"file": NANDE, "gain": -14, "fade": 0.8}),
         s(STAND, "money_counting_cream_cat", "次のレースは2,000円。"),
@@ -117,12 +141,25 @@ def cuts():
         s(STAND, "huh_huh_cat", "惜しい。全部惜しい。"),
         s(STAND, "blank_black_cat_zoning_out", "でも惜しいは、"),
         s(STAND, "sad_black_dog", "払い戻されない。"),
+        s(STAND, "money_counting_cream_cat", "財布の中が、予算を切った。"),
+        s(STAND, "stare_standing_marmot", "ATMの前で、3分迷う。"),
+        s(STAND, None, "……"),
+        s(STAND, "surprise_big_pupils_cat", "{r}下ろした。", se={"f": "don_hit", "gain": -4}),
+        s(STAND, "flip_emo_cat_hair", "でもこれは、追加の予算じゃない。"),
+        s(STAND, "angry_aiming_cat", "取り返すための資金なんです。"),
         # ---- メインレース ----
         s(TRACK, None, "そして、メインレース。", bgm={"file": PASTEL, "gain": -14, "fade": 0.8}),
-        s(TRACK, "money_counting_orange_cat", "残りの予算は、1,500円。"),
+        s(TRACK, "money_counting_orange_cat", "財布には、4,500円。"),
         s(TRACK, "angry_aiming_cat", "全部いく。"),
         s(TRACK, "stare_big_eyes_tabby_kitten", "私は意志の弱い男。"),
         s(TRACK, "punch_boxing_white_cat", "そう簡単には諦めない。"),
+        s(TRACK, "read_book_orange_kitten", "新聞を、もう一度読み直す。"),
+        s(TRACK, "think_bike_front_seat_cat", "朝、丸をつけたあの馬。"),
+        s(TRACK, "stare_aloha_gray_cat", "なんとなく、目が合った気がした。"),
+        s(TRACK, "flip_emo_cat_hair", "これは運命だ。"),
+        s(STAND, "stare_standing_marmot", "ファンファーレが鳴る。", se={"f": "fanfare_pararappara", "gain": -6}),
+        s(STAND, "listen_dancing_dog", "十何万人が、"),
+        s(STAND, None, "一瞬、静かになる。"),
         s(STAND, "scream_standing_marmot", "スタンドが揺れるほどの歓声。", se={"f": "cheer_applause", "gain": -10}),
         s(HORSE, "rage_talking_cat", "いけーー！！"),
         s(STAND, None, "2分ちょっとで、"),
@@ -132,6 +169,11 @@ def cuts():
         s(EVE, "walk_white_duck", "帰り道。", bgm={"file": JITAKU, "gain": -12, "fade": 1.0}),
         s(EVE, "sad_black_dog", "財布は軽い。"),
         s(EVE, "dance_tabby_standing_cat", "でも、なぜか足取りも軽い。"),
+        s(EVE, "money_counting_cream_cat", "使ったのは、8,000円。"),
+        s(EVE, "confused_i_dont_know_cat", "予算は5,000円だった。"),
+        s(EVE, "talk_orange_white_sitting_cat", "入場料200円で、"),
+        s(EVE, "stare_aloha_gray_cat", "1日中叫べる場所は、"),
+        s(EVE, "rizz_cat_rizz", "ほかにない。"),
         s(EVE, "talk_orange_white_sitting_cat", "今日、何をしたかと言われたら、"),
         s(EVE, "read_book_orange_kitten", "新聞を読んで、"),
         s(EVE, "stare_interviewer_cat", "馬を見て、"),
@@ -144,7 +186,9 @@ def cuts():
         s(NIGHT, "rizz_cat_rizz", "好きなだけ叫んで、"),
         s(NIGHT, "walk_approaching_orange_cat", "好きな時間に帰る。"),
         s(NIGHT, "realize_wet_cat_stare", "これがひとりのいいところだ。"),
-        s(NIGHT, "sleepy_sleepy_cat", "来週もまた、府中に行こう。"),
+        s(NIGHT, "read_book_orange_kitten", "寝る前に、来週の出馬表を見る。"),
+        s(NIGHT, "angry_aiming_cat", "{r}来週こそ、取り返す。"),
+        s(NIGHT, "sleepy_sleepy_cat", "……先週も、同じことを言った。"),
         s(NIGHT, "calm_black_face_sheep", "こういう日曜日も、"),
         s(NIGHT, "excited_hodomoe_city_cat", "悪くないなと思う。", dur=3.6),
         J.end_card(),

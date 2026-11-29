@@ -476,8 +476,45 @@ def make_audio(ep, tl, cfg, out):
                 a = read_wav(os.path.join(ep, it["wav"])) * 0.95
                 s = int(it["t"] * sr)
                 mix[s:s + len(a)] += a[:, None]
-    # BGM：曲を順にくり返し、2秒ずつ重ねてつなぐ
-    songs = [os.path.join(HERE, "..", "bgm", s) for s in cfg.get("bgm_list", [])]
+    # BGM（bgm_plan）：章ごとに曲を決め、ループ仕様の曲はすき間なくくり返す。曲の切りかえは数秒かけて重ねる
+    plan = cfg.get("bgm_plan")
+    if plan:
+        end = int(tl["duration"] * sr)
+        chs = {c["chapter"]: c["start"] for c in tl["cuts"] if c.get("chapter")}
+        starts = [0 if p.get("from") is None else int((chs[p["from"]] - 0.45) * sr) for p in plan] + [end]
+        xf = int(cfg.get("bgm_xfade", 3.0) * sr)
+        vo = np.abs(mix[:, 0])
+        frm = vo[:len(vo) // 4800 * 4800].reshape(-1, 4800)
+        rms = np.sqrt((frm ** 2).mean(1))
+        speech = np.percentile(rms[rms > 1e-3], 90)
+        bgm = np.zeros((n, 2), np.float32)
+        for k, p in enumerate(plan):
+            a = decode(os.path.join(HERE, "..", "bgm", p["file"]))
+            s0, s1 = max(0, starts[k] - (xf // 2 if k else 0)), min(n, starts[k + 1] + xf // 2)
+            seg = np.zeros((s1 - s0, 2), np.float32)
+            pos, lx = 0, int(0.03 * sr)
+            while pos < len(seg):
+                b = a.copy()
+                b[:lx] *= np.linspace(0, 1, lx)[:, None]
+                b[-lx:] *= np.linspace(1, 0, lx)[:, None]
+                e = min(len(seg), pos + len(b))
+                seg[pos:e] += b[:e - pos]
+                pos += len(a) - lx
+            # 音量：声の大きいところ（上位10%）から bgm_rel_db 下げる
+            r = np.sqrt((seg ** 2).mean())
+            seg *= speech * 10 ** (cfg.get("bgm_rel_db", -22) / 20) / max(r, 1e-6)
+            if k:
+                seg[:xf] *= np.linspace(0, 1, xf)[:, None]
+            if k + 1 < len(plan):
+                seg[-xf:] *= np.linspace(1, 0, xf)[:, None]
+            bgm[s0:s1] += seg
+        fi = int(1.0 * sr)
+        bgm[:fi] *= np.linspace(0, 1, fi)[:, None]
+        fo = int(4 * sr)
+        bgm[end - fo:end] *= np.linspace(1, 0, fo)[:, None]
+        bgm[end:] = 0
+        mix += bgm
+    songs = [os.path.join(HERE, "..", "bgm", s) for s in cfg.get("bgm_list", [])] if not plan else []
     if songs:
         bgm = np.zeros((n, 2), np.float32)
         pos, k, xf = 0, 0, 2 * sr

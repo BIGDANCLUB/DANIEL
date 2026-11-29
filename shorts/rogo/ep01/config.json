@@ -64,10 +64,18 @@
   "gap": 0.35,
   "gap_cut": 0.9,
   "xfade": 0.5,
-  "bgm_db": -21,
-  "bgm_list": [
-    "手紙のさよなら.mp3",
-    "Escort.mp3",
-    "未来を創る君たちへ.mp3"
-  ]
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null,
+      "credit": "Howling-Indicator「ほのぼの」heartwarming1"
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "トマトは定規を見て育たん",
+      "credit": "Howling-Indicator「切ない系」piano_free"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0
 }

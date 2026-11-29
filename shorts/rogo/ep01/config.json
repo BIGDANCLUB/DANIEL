@@ -64,6 +64,10 @@
   "gap": 0.35,
   "gap_cut": 0.9,
   "xfade": 0.5,
-  "bgm": "",
-  "bgm_db": -22
+  "bgm_db": -21,
+  "bgm_list": [
+    "手紙のさよなら.mp3",
+    "Escort.mp3",
+    "未来を創る君たちへ.mp3"
+  ]
 }

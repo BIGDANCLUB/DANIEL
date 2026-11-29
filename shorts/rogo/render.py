@@ -1,0 +1,567 @@
+"""老後の失敗談シリーズ：timeline.json から動画を書き出す。
+
+- 絵は epXX/images/<ID>.png|jpg|webp。無い絵は「仮の絵」（灰色に場面の説明）で埋める
+- 場面（cut）ごとに seg/NNN_<hash>.mp4 を書き出す。途中で止まっても、作り直しは中身が変わった場面だけ
+- 最後に全部をつないで、声と BGM を重ねる
+
+usage:
+  python3 render.py ep01                 # 全部
+  python3 render.py ep01 --only 0-5      # cut 0〜5 だけ（確認用）
+  python3 render.py ep01 --still 12 3.0  # cut 12 の開始3秒後の1枚を PNG に（確認用）
+  python3 render.py ep01 --audio         # 音だけ作り直す
+"""
+import hashlib, json, math, os, re, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTDIR = "/usr/share/fonts/opentype/noto/"
+SERIF = FONTDIR + "NotoSerifCJK-SemiBold.ttc"
+SANS_B = FONTDIR + "NotoSansCJK-Bold.ttc"
+SANS_BL = FONTDIR + "NotoSansCJK-Black.ttc"
+SANS_M = FONTDIR + "NotoSansCJK-Medium.ttc"
+W, H = 1920, 1080
+VERSION = "v1"
+
+_fonts = {}
+
+
+def font(path, size):
+    k = (path, size)
+    if k not in _fonts:
+        _fonts[k] = ImageFont.truetype(path, size, index=0)
+    return _fonts[k]
+
+
+# ---------------------------------------------------------------- 縦書き
+ROT = set("ー－―─～〜…‥()（）[]［］{}｛｝<>〈〉《》=＝-→←")
+SMALL = set("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ")
+PUNCT = set("、。，．")
+
+
+def tokens(col):
+    """1列の文字列を、縦に積む単位に分ける。半角の数字1〜2けたは横に並べる（縦中横）。"""
+    out, i = [], 0
+    while i < len(col):
+        m = re.match(r"[0-9]+", col[i:])
+        if m:
+            s = m.group(0)
+            if len(s) <= 2:
+                out.append(("tcy", s))
+            else:
+                out += [("ch", d) for d in s]
+            i += len(s)
+            continue
+        if col[i] == "." and i + 1 < len(col) and col[i + 1].isdigit():
+            out.append(("dot", "."))
+            i += 1
+            continue
+        out.append(("ch", col[i]))
+        i += 1
+    return out
+
+
+def wrap(text, maxc):
+    """'/' で列に分け、長すぎる列は読点のあとか maxc で折る。"""
+    cols = []
+    for part in text.split("/"):
+        while len(tokens(part)) > maxc:
+            tk = tokens(part)
+            cut = None
+            n = 0
+            for j, (k, s) in enumerate(tk[:maxc]):
+                n += len(s)
+                if s in "、。" and j >= maxc // 2:
+                    cut = n
+            if cut is None:
+                cut = sum(len(s) for _, s in tk[:maxc])
+            # 行頭に来てはいけない文字は前の列にぶら下げる
+            while cut < len(part) and part[cut] in "、。」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ？！…":
+                cut += 1
+            cols.append(part[:cut])
+            part = part[cut:]
+        if part:
+            cols.append(part)
+    return cols
+
+
+def draw_col(img, x, y, col, fs, fnt, fill=(20, 20, 20)):
+    """列の中央 x、上端 y から縦に描く。戻り値は下端の y。"""
+    d = ImageDraw.Draw(img)
+    pitch = fs * 1.04
+    for kind, s in tokens(col):
+        if kind == "tcy":
+            f2 = font(fnt.path, int(fs * (0.92 if len(s) == 1 else 0.78)))
+            w = d.textlength(s, font=f2)
+            d.text((x - w / 2, y + fs * 0.5), s, font=f2, fill=fill, anchor="lm")
+            y += pitch
+        elif kind == "dot":
+            d.text((x, y + fs * 0.25), "・", font=fnt, fill=fill, anchor="mm")
+            y += fs * 0.5
+        elif s in PUNCT:
+            d.text((x + fs * 0.55, y - fs * 0.05), s, font=fnt, fill=fill, anchor="mm")
+            y += pitch * (0.62 if s == "、" else 0.7)
+        elif s in ROT or s == "「" or s == "」" or s == "『" or s == "』":
+            if s in "「」『』":
+                g = {"「": "﹁", "」": "﹂", "『": "﹃", "』": "﹄"}[s]
+                d.text((x, y + fs * 0.5), g, font=fnt, fill=fill, anchor="mm")
+            else:
+                tile = Image.new("RGBA", (int(fs * 1.6), int(fs * 1.6)), (0, 0, 0, 0))
+                ImageDraw.Draw(tile).text((tile.width / 2, tile.height / 2), s, font=fnt, fill=fill, anchor="mm")
+                tile = tile.rotate(-90, resample=Image.BICUBIC)
+                img.alpha_composite(tile, (int(x - tile.width / 2), int(y + fs * 0.5 - tile.height / 2)))
+            y += pitch
+        elif s in SMALL:
+            d.text((x + fs * 0.12, y + fs * 0.42), s, font=fnt, fill=fill, anchor="mm")
+            y += pitch
+        elif s in "？！?!":
+            d.text((x, y + fs * 0.5), {"?": "？", "!": "！"}.get(s, s), font=fnt, fill=fill, anchor="mm")
+            y += pitch
+        else:
+            d.text((x, y + fs * 0.5), s, font=fnt, fill=fill, anchor="mm")
+            y += pitch
+    return y
+
+
+def col_height(col, fs):
+    pitch = fs * 1.04
+    h = 0
+    for kind, s in tokens(col):
+        if kind == "dot":
+            h += fs * 0.5
+        elif s == "、":
+            h += pitch * 0.62
+        elif s == "。":
+            h += pitch * 0.7
+        else:
+            h += pitch
+    return h
+
+
+def narr_box(text, fs=42):
+    """ナレーションの白い四角い枠（縦書き）。"""
+    cols = wrap(text, 12)
+    lp = fs * 1.32
+    pad = int(fs * 0.38)
+    th = max(col_height(c, fs) for c in cols)
+    w = int(lp * len(cols) + pad * 2 - (lp - fs * 1.05))
+    h = int(th + pad * 2)
+    img = Image.new("RGBA", (w + 6, h + 6), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([3, 3, w + 2, h + 2], fill=(255, 255, 255, 245), outline=(30, 30, 30, 255), width=2)
+    f = font(SERIF, fs)
+    x = w + 3 - pad - fs * 0.52
+    for c in cols:
+        draw_col(img, x, 3 + pad, c, fs, f)
+        x -= lp
+    return img
+
+
+def bubble(text, fs=40):
+    """吹き出し（白い楕円、縦書き）。"""
+    cols = text.split("/")
+    cols = [c for part in cols for c in wrap(part, 8)]
+    lp = fs * 1.3
+    th = max(col_height(c, fs) for c in cols)
+    tw = lp * (len(cols) - 1) + fs
+    ew = int(tw * 1.0 + fs * 2.0)
+    eh = int(th * 1.12 + fs * 2.2)
+    ew = max(ew, int(fs * 2.6))
+    img = Image.new("RGBA", (ew + 8, eh + 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([4, 4, ew + 3, eh + 3], fill=(255, 255, 255, 250), outline=(25, 25, 25, 255), width=3)
+    f = font(SERIF, fs)
+    x = 4 + ew / 2 + tw / 2 - fs / 2
+    y0 = 4 + (eh - th) / 2
+    for c in cols:
+        draw_col(img, x, y0, c, fs, f)
+        x -= lp
+    return img
+
+
+# ---------------------------------------------------------------- 絵
+def find_image(ep, iid):
+    for ext in ("png", "jpg", "jpeg", "webp"):
+        p = os.path.join(ep, "images", f"{iid}.{ext}")
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def load_bg(ep, iid, desc, scale=1.06):
+    """絵を 16:9 に切って少し大きめ（ズーム用）に。無ければ仮の絵。"""
+    BW, BH = int(W * scale), int(H * scale)
+    p = find_image(ep, iid)
+    if p:
+        im = Image.open(p).convert("RGB")
+        r = max(BW / im.width, BH / im.height)
+        im = im.resize((math.ceil(im.width * r), math.ceil(im.height * r)), Image.LANCZOS)
+        l, t = (im.width - BW) // 2, (im.height - BH) // 2
+        return im.crop((l, t, l + BW, t + BH))
+    im = Image.new("RGB", (BW, BH), (150, 156, 160))
+    d = ImageDraw.Draw(im)
+    for yy in range(0, BH, 4):
+        c = int(140 + 40 * yy / BH)
+        d.line([(0, yy), (BW, yy)], fill=(c, c + 4, c + 8), width=4)
+    d.text((BW * 0.06, BH * 0.62), f"［仮の絵］{iid}", font=font(SANS_B, 46), fill=(255, 255, 255))
+    d.text((BW * 0.06, BH * 0.70), desc, font=font(SANS_M, 40), fill=(255, 255, 255))
+    return im
+
+
+def slide_image(ep, data, step):
+    """解説スライド（横書き）。step 番目の行まで見せる。"""
+    bg = find_image(ep, data["bg"])
+    if bg:
+        base = Image.open(bg).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(8))
+    else:
+        base = Image.new("RGB", (W, H), (190, 180, 165))
+    base = Image.blend(base, Image.new("RGB", (W, H), (255, 255, 255)), 0.72).convert("RGBA")
+    d = ImageDraw.Draw(base)
+    L, T, R, B = 110, 52, W - 110, H - 52
+    # 影
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([L + 6, T + 8, R + 6, B + 8], 22, fill=(0, 0, 0, 70))
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+    d.rounded_rectangle([L, T, R, B], 22, fill=(255, 255, 255, 255), outline=(40, 40, 40, 255), width=2)
+    d.rounded_rectangle([L, T, R, T + 104], 22, fill=(24, 24, 24, 255))
+    d.rectangle([L, T + 60, R, T + 104], fill=(24, 24, 24, 255))
+    d.text((L + 52, T + 52), data["title"], font=font(SANS_BL, 54), fill=(255, 255, 255), anchor="lm")
+    if data.get("note"):
+        d.text((R - 40, T + 52), data["note"], font=font(SANS_B, 26), fill=(225, 225, 225), anchor="rm")
+
+    def marked(x, y, text, mark, f, anchor="lm"):
+        if mark and mark in text:
+            a = text.index(mark)
+            x0 = x + d.textlength(text[:a], font=f)
+            x1 = x0 + d.textlength(mark, font=f)
+            d.rectangle([x0 - 2, y + f.size * 0.05, x1 + 2, y + f.size * 0.45], fill=(255, 226, 80, 255))
+        d.text((x, y), text, font=f, fill=(25, 25, 25), anchor=anchor)
+
+    if "rows" in data:
+        y = T + 140
+        rh, gap = 64, 12
+        for i, r in enumerate(data["rows"]):
+            if i + 1 > step:
+                break
+            d.rounded_rectangle([L + 90, y, R - 90, y + rh], 10, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
+            marked(L + 125, y + rh / 2, r["label"], r.get("mark"), font(SANS_B, 32))
+            d.text((R - 125, y + rh / 2), r["value"], font=font(SANS_BL, 44), fill=(25, 25, 25), anchor="rm")
+            y += rh + gap
+        if step > len(data["rows"]):
+            t = data["total"]
+            y = max(y, T + 140 + (rh + gap) * len(data["rows"])) + 8
+            d.rounded_rectangle([L + 60, y, R - 60, y + 178], 14, fill=(255, 255, 255), outline=(25, 25, 25), width=4)
+            f1, f2, f3 = font(SANS_B, 40), font(SANS_BL, 96), font(SANS_B, 36)
+            w1, w2, w3 = d.textlength(t["main"], font=f1), d.textlength(t["big"], font=f2), d.textlength(t["after"], font=f3)
+            x = W / 2 - (w1 + w2 + w3 + 30) / 2
+            cy = y + 66
+            d.text((x, cy), t["main"], font=f1, fill=(25, 25, 25), anchor="ls" if False else "lm")
+            d.text((x + w1 + 12, cy), t["big"], font=f2, fill=(200, 40, 30), anchor="lm")
+            d.text((x + w1 + w2 + 30, cy), t["after"], font=f3, fill=(25, 25, 25), anchor="lm")
+            d.text((W / 2, y + 148), t["sub"], font=font(SANS_B, 30), fill=(40, 40, 40), anchor="mm")
+    else:
+        y = T + 150
+        ih, gap = 118, 20
+        for i, it in enumerate(data["items"]):
+            if i + 1 > step:
+                break
+            d.rounded_rectangle([L + 70, y, R - 70, y + ih], 12, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
+            cx, cy = L + 130, y + ih / 2
+            d.ellipse([cx - 30, cy - 30, cx + 30, cy + 30], fill=(20, 20, 20))
+            d.text((cx, cy), str(i + 1), font=font(SANS_BL, 38), fill=(255, 255, 255), anchor="mm")
+            marked(cx + 62, y + 42, it["head"], it.get("mark"), font(SANS_BL, 38))
+            d.text((cx + 64, y + 88), it["sub"], font=font(SANS_B, 26), fill=(90, 90, 90), anchor="lm")
+            y += ih + gap
+    return base.convert("RGB")
+
+
+# ---------------------------------------------------------------- 時間割 → 場面
+def load(ep):
+    tl = json.load(open(os.path.join(ep, "timeline.json"), encoding="utf-8"))
+    cfg = json.load(open(os.path.join(ep, "config.json"), encoding="utf-8"))
+    pos = json.load(open(os.path.join(ep, "images.json"), encoding="utf-8"))
+    desc = {}
+    sys.path.insert(0, ep)
+    try:
+        import images as _im
+        desc = {i[0]: i[1] for i in _im.IMAGES}
+    except Exception:
+        pass
+    cuts = tl["cuts"]
+    fps = cfg["fps"]
+    lead = 0.45
+    for i, c in enumerate(cuts):
+        c["vs"] = 0.0 if i == 0 else max(c["start"] - lead, cuts[i - 1]["start"] + 0.1)
+    for i, c in enumerate(cuts):
+        c["ve"] = cuts[i + 1]["vs"] if i + 1 < len(cuts) else tl["duration"]
+        c["f0"], c["f1"] = round(c["vs"] * fps), round(c["ve"] * fps)
+    # 同じ絵が続く区間（ズームを続けるため）
+    run = 0
+    for i, c in enumerate(cuts):
+        if i > 0 and c["new_img"]:
+            run += 1
+        c["run"] = run
+    return tl, cfg, pos, desc, cuts
+
+
+def layout(c, pos):
+    """cut の中の字幕・吹き出しの置き場所を決める。[(t, img, x, y)]"""
+    els, boxes = [], []
+    xr = W - 26
+    hpos = pos.get(c.get("img"), {})
+    nb = {}
+    for it in c["items"]:
+        if "say" not in it or "text" not in it:
+            continue
+        if it["who"] == "N":
+            im = narr_box(it["text"])
+            x, y = xr - im.width, 22
+            xr = x - 8
+            boxes.append((x, y, x + im.width, y + im.height))
+            els.append((it["t"], im, x, y))
+        else:
+            im = bubble(it["text"])
+            hx, hy = hpos.get(it["who"], [0.5, 0.3])
+            k = nb.get(it["who"], 0)
+            nb[it["who"]] = k + 1
+            cx = hx * W + (1 if hx < 0.5 else -1) * (W * 0.12 + im.width * 0.35)
+            cy = hy * H
+            x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+            y = min(max(y, 18), H - im.height - 18)
+
+            def hit(x, y):
+                for bx in boxes:
+                    if x < bx[2] and x + im.width > bx[0] and y < bx[3] and y + im.height > bx[1]:
+                        return True
+                return False
+            step = -int(im.width * 0.55) if hx >= 0.5 or k else int(im.width * 0.55)
+            tries = 0
+            while hit(x, y) and tries < 12:
+                x += step
+                if x < 10 or x + im.width > W - 10:
+                    step = -step
+                    x = min(max(x, 10), W - 10 - im.width)
+                tries += 1
+            x = min(max(x, 10), W - 10 - im.width)
+            boxes.append((x, y, x + im.width, y + im.height))
+            els.append((it["t"], im, x, y))
+    return els
+
+
+class CutRenderer:
+    def __init__(self, ep, cfg, pos, desc, cuts, i):
+        self.c = c = cuts[i]
+        self.cfg = cfg
+        self.fps = cfg["fps"]
+        if "slide" in c:
+            d = c["data"]
+            n = len(d.get("rows") or d.get("items")) + (1 if "total" in d else 0)
+            self.slides = [slide_image(ep, d, s) for s in range(n + 1)]
+            self.steps = [(it["t"], it["step"]) for it in c["items"] if "step" in it]
+            self.els = []
+            self.bg = None
+        else:
+            self.slides = None
+            self.bg = load_bg(ep, c["img"], desc.get(c["img"], ""))
+            self.els = layout(c, pos)
+            run = [x for x in cuts if x["run"] == c["run"]]
+            self.rs, self.re = run[0]["vs"], run[-1]["ve"]
+            self.zin = (c["run"] % 2 == 0)
+        self.prev = None
+        if i > 0 and c["new_img"]:
+            p = CutRenderer(ep, cfg, pos, desc, cuts, i - 1) if cuts[i - 1].get("img") or cuts[i - 1].get("slide") else None
+            self.prev = p.frame(cuts[i - 1]["ve"] - 1e-3) if p else None
+        elif i > 0 and not c["new_img"]:
+            # 同じ絵：前の cut の字幕が消えたところから
+            self.prev = None
+
+    def base(self, t):
+        if self.slides is not None:
+            s = 0
+            for tt, st in self.steps:
+                if t >= tt:
+                    s = st
+            return self.slides[s].copy().convert("RGBA")
+        p = (t - self.rs) / max(self.re - self.rs, 1e-3)
+        p = min(max(p, 0), 1)
+        p = p * p * (3 - 2 * p)
+        z = 1.0 + 0.05 * (p if self.zin else 1 - p)
+        BW, BH = self.bg.size
+        cw, ch = BW / 1.06 / z * 1.0, BH / 1.06 / z
+        cw, ch = W * (BW / W) / (1.06 * z) * 1.0, H * (BH / H) / (1.06 * z)
+        cx, cy = BW / 2, BH / 2
+        box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
+        return self.bg.resize((W, H), Image.BILINEAR, box=box).convert("RGBA")
+
+    def frame(self, t):
+        im = self.base(t)
+        for (t0, e, x, y) in self.els:
+            if t < t0 - 0.02:
+                continue
+            a = min(1.0, (t - t0 + 0.02) / 0.18)
+            if a < 1:
+                e2 = e.copy()
+                e2.putalpha(e.getchannel("A").point(lambda v: int(v * a)))
+                im.alpha_composite(e2, (x, y))
+            else:
+                im.alpha_composite(e, (x, y))
+        im = im.convert("RGB")
+        xf = self.cfg["xfade"]
+        if self.prev is not None and t < self.c["vs"] + xf:
+            a = (t - self.c["vs"]) / xf
+            im = Image.blend(self.prev, im, min(max(a, 0), 1))
+        return im
+
+
+def cut_hash(ep, c, pos):
+    h = hashlib.sha1()
+    h.update(VERSION.encode())
+    h.update(json.dumps({k: c.get(k) for k in ("img", "slide", "items", "vs", "ve", "new_img", "run")}, ensure_ascii=False, sort_keys=True).encode())
+    h.update(json.dumps(pos.get(c.get("img"), {})).encode())
+    for iid in [c.get("img"), (c.get("data") or {}).get("bg")]:
+        if iid:
+            p = find_image(ep, iid)
+            h.update((p + str(os.path.getmtime(p))).encode() if p else b"none")
+    return h.hexdigest()[:10]
+
+
+def render_cut(ep, cfg, pos, desc, cuts, i, segdir):
+    c = cuts[i]
+    hsh = cut_hash(ep, c, pos)
+    out = os.path.join(segdir, f"{i:03d}_{hsh}.mp4")
+    if os.path.exists(out):
+        return out, False
+    for f in os.listdir(segdir):
+        if f.startswith(f"{i:03d}_"):
+            os.remove(os.path.join(segdir, f))
+    r = CutRenderer(ep, cfg, pos, desc, cuts, i)
+    fps = cfg["fps"]
+    tmp = out + ".part.mp4"
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                          "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                          "-pix_fmt", "yuv420p", "-g", str(fps * 2), tmp], stdin=subprocess.PIPE)
+    for f in range(c["f0"], c["f1"]):
+        p.stdin.write(r.frame(f / fps).tobytes())
+    p.stdin.close()
+    p.wait()
+    os.replace(tmp, out)
+    return out, True
+
+
+# ---------------------------------------------------------------- 音
+def read_wav(path):
+    with wave.open(path) as w:
+        sr, n, ch = w.getframerate(), w.getnframes(), w.getnchannels()
+        a = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768
+    if ch == 2:
+        a = a.reshape(-1, 2).mean(1)
+    if sr != 48000:
+        a = np.interp(np.arange(0, len(a), sr / 48000), np.arange(len(a)), a).astype(np.float32)
+    return a
+
+
+def decode(path, sr=48000):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(sr), "-"],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def make_audio(ep, tl, cfg, out):
+    sr = 48000
+    n = int(tl["duration"] * sr) + sr
+    mix = np.zeros((n, 2), np.float32)
+    for c in tl["cuts"]:
+        for it in c["items"]:
+            if "wav" in it:
+                a = read_wav(os.path.join(ep, it["wav"])) * 0.95
+                s = int(it["t"] * sr)
+                mix[s:s + len(a)] += a[:, None]
+    # BGM：曲を順にくり返し、2秒ずつ重ねてつなぐ
+    songs = [os.path.join(HERE, "..", "bgm", s) for s in cfg.get("bgm_list", [])]
+    if songs:
+        bgm = np.zeros((n, 2), np.float32)
+        pos, k, xf = 0, 0, 2 * sr
+        while pos < n:
+            a = decode(songs[k % len(songs)])
+            fade = np.linspace(0, 1, xf)[:, None]
+            a[:xf] *= fade
+            a[-xf:] *= fade[::-1]
+            e = min(n, pos + len(a))
+            bgm[pos:e] += a[:e - pos]
+            pos += len(a) - xf
+            k += 1
+        g = 10 ** (cfg.get("bgm_db", -20) / 20)
+        bgm *= g
+        fi = int(1.5 * sr)
+        bgm[:fi] *= np.linspace(0, 1, fi)[:, None]
+        fo = int(4 * sr)
+        end = int(tl["duration"] * sr)
+        bgm[end - fo:end] *= np.linspace(1, 0, fo)[:, None]
+        bgm[end:] = 0
+        mix += bgm
+    # 効果音：冒頭の時計の秒針
+    if cfg.get("clock", True):
+        tick = np.zeros(int(0.05 * sr), np.float32)
+        tt = np.arange(len(tick)) / sr
+        tick = (np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 180) + 0.5 * np.sin(2 * np.pi * 1200 * tt) * np.exp(-tt * 120)) * 0.35
+        first_voice = min(it["t"] for c in tl["cuts"] for it in c["items"] if "t" in it)
+        tsec = 0.4
+        while tsec < first_voice + 3.5:
+            s = int(tsec * sr)
+            g = 1.0 if tsec < first_voice else max(0, 1 - (tsec - first_voice) / 3.5)
+            mix[s:s + len(tick)] += (tick * g)[:, None]
+            tsec += 1.0
+    peak = np.abs(mix).max()
+    if peak > 0.98:
+        mix *= 0.98 / peak
+    pcm = (mix * 32767).astype(np.int16)
+    with wave.open(out, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ep = os.path.join(HERE, sys.argv[1])
+    tl, cfg, pos, desc, cuts = load(ep)
+    segdir = os.path.join(ep, "seg")
+    os.makedirs(segdir, exist_ok=True)
+    args = sys.argv[2:]
+    if args[:1] == ["--still"]:
+        i, t = int(args[1]), float(args[2])
+        r = CutRenderer(ep, cfg, pos, desc, cuts, i)
+        out = os.path.join(ep, f"still_{i:03d}.png")
+        r.frame(cuts[i]["vs"] + t).save(out)
+        print(out)
+        return
+    if args[:1] == ["--audio"]:
+        make_audio(ep, tl, cfg, os.path.join(ep, "audio.wav"))
+        return
+    rng = range(len(cuts))
+    if args[:1] == ["--only"]:
+        a, _, b = args[1].partition("-")
+        rng = range(int(a), int(b or a) + 1)
+    segs = []
+    for i in rng:
+        out, made = render_cut(ep, cfg, pos, desc, cuts, i, segdir)
+        segs.append(out)
+        if made:
+            print(f"cut {i}/{len(cuts)-1} 書き出し {cuts[i]['f1']-cuts[i]['f0']} フレーム", flush=True)
+    lst = os.path.join(ep, "seg_list.txt")
+    open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
+    video = os.path.join(ep, "video.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video], check=True)
+    audio = os.path.join(ep, "audio.wav")
+    make_audio(ep, tl, cfg, audio)
+    t0 = cuts[rng.start]["vs"]
+    final = os.path.join(ep, "final.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-ss", str(t0), "-i", audio, "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+                    "-shortest", final], check=True)
+    print(final)
+
+
+if __name__ == "__main__":
+    main()

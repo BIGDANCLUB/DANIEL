@@ -384,7 +384,9 @@ def hold(cs, n=None):
         off = 0.0
         for x in grp:
             q = dict(head, ss=off)
-            if x.get("item"):
+            if STYLE == "ref2":
+                pass   # 置き場所（SPOTS）と大きさは最初の猫のまま
+            elif x.get("item"):
                 q.update(x=600, h=min(head["h"], 700))
             else:
                 q.update(x=960, h=c["cats"][0]["h"] if not c.get("item") else 760)

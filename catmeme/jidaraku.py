@@ -96,8 +96,12 @@ GLOW_COL = (225, 255, 190)   # 光の色（11/4 ユーザー指定：A 淡い黄
 # 猫なしの字幕（ためる所）・真っ暗な字幕（ドーン）・群れで踊る山場。料理の写真は右上に出さない。集中線・ゆれ・シュッは使わない
 STYLE = "classic"
 REF2_FONT = os.path.join(HERE, "fonts", "ZenOldMincho-Black.ttf")
-CAT_H, CAT_BOTTOM = 560, 930
-ZOOM = 0.10       # 1カットで猫が大きくなる割合（同じ素材が続くときは続きから）
+CAT_H, CAT_BOTTOM = 420, 800   # 11/30 参考に合わせる：猫は画面の高さの4割ほど・足もとは画面の上から7〜8割（字幕より上に浮かせる）
+ZOOM = 0.18       # 1カットで猫が大きくなる割合（同じ素材が続くときは続きから・参考はぐっと寄る）
+ZOOM_SEC = 6.0
+# 11/30 参考どおり、猫は背景の家具や場所の上に置き、猫が替わるたびに置き場所も変える（背景ごとの置き場所：中心x, 足もとy, 高さ）
+SPOTS = {}
+_SPOT_I = {}
 XFADE = 0.25      # 同じ場所で猫が替わるときに重ねる秒数
 FADE = 0.35       # 場所が変わるときの暗転の秒数（出る側・入る側それぞれ）
 RED = (225, 30, 30)
@@ -184,6 +188,11 @@ def line(bg, cat, text, dur=3.0, h=760, x=960, bottom=1010, se=None, bgm=None, m
         item = None   # 参考どおり料理の写真は出さない
         if h == 760:
             h, bottom = CAT_H, CAT_BOTTOM
+            sp = SPOTS.get(bg)
+            if sp and cat:
+                k = _SPOT_I.get(bg, 0)
+                x, bottom, h = sp[k % len(sp)]
+                _SPOT_I[bg] = k + 1
     if item:
         x, h = 600, min(h, 700)
     cats = [dict(a=cat, h=h, x=x, bottom=bottom, mute=mute, flip=flip)] if cat else []   # cat=None：猫なし（ためる所）
@@ -560,7 +569,7 @@ class Renderer:
                 fr, a = fr[:, ::-1], a[:, ::-1]
             s = min(k["h"] / fr.shape[0], 1100 / fr.shape[1])
             if STYLE == "ref2" and not self.c.get("crowd"):   # ゆっくり大きくなる（足もとを中心に）
-                s *= 1 + ZOOM * min(1.0, (t + k.get("ss", 0.0)) / 8.0)
+                s *= 1 + ZOOM * min(1.0, (t + k.get("ss", 0.0)) / ZOOM_SEC)
             w, h = max(1, int(fr.shape[1] * s)), max(1, int(fr.shape[0] * s))
             img = cv2.resize(fr, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
             al = cv2.resize(a.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)

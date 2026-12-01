@@ -1,6 +1,6 @@
 # 自堕落シリーズ #29 府中・東京競馬場：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/blob/claude/cat-meme-longform/catmeme/release/jidaraku_29_fuchu.mp4
-- サムネ：thumbs/jidaraku_29_fuchu_thumb_final.png（12/1 ユーザー決定：案1 赤「日曜日、府中競馬場」・札「30代独身男」）
+- サムネ：thumbs/jidaraku_29_fuchu_thumb_final.png（12/1 ユーザー決定：案1 赤「日曜日、府中競馬場」・札「30代ギャン中」）
 - 作り：11/29 の新しい手本（research/bench_jidaraku_style_20261129.md）に合わせた最初の回（jidaraku.STYLE = "ref2"）
 - 固定コメント案：「来週こそ取り返す」何回言いましたか？（正直に）
 

@@ -94,4 +94,4 @@ if __name__ == "__main__":
 
 def final():
     """12/1 ユーザー決定：案1（赤「日曜日、府中競馬場」）・猫は t_cat_keiba（2枚目の絵）。"""
-    one("jidaraku_29_fuchu_thumb_final.png", "日曜日、府中競馬場", RED)
+    one("jidaraku_29_fuchu_thumb_final.png", "日曜日、府中競馬場", RED, tag="30代ギャン中")   # 12/1 ユーザー指定：札は「30代ギャン中」

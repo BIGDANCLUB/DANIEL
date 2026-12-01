@@ -1,4 +1,4 @@
-"""自堕落シリーズ #30：30代独身男、串カツ田中でチンチロハイボールを振りまくる（12/1 ユーザー指定）。約5〜6分。
+"""自堕落シリーズ #30：30代独身男、串カツ田中でチンチロハイボールを振りまくる（12/1 ユーザー指定）。約5分半。
 
 python3 catmeme/jidaraku_30_kushikatsu.py → out/jidaraku_30_kushikatsu.mp4
 - 12/1 ユーザー指定：チンチロハイボールを振りまくる・ゾロ目も引くがハズレも引きまくる・メガハイボールを飲みまくってベロンベロン・
@@ -40,7 +40,7 @@ J.SPOTS.update({
 })
 J.HOLD = 3
 J.LOOPS = 1
-J.SUB_SEC = (2.0, 2.7)
+J.SUB_SEC = (2.4, 3.1)
 LOFI = os.path.join(L.BGM, "2_23_AM.mp3")
 HIRU = os.path.join(L.BGM, "昼下がり気分.mp3")
 PASTEL = os.path.join(L.BGM, "パステルハウス.mp3")
@@ -121,6 +121,8 @@ def cuts():
         J.crowd(INSIDE, "サクッと揚がって、", dur=2.4),
         J.crowd(INSIDE, "中はじゅわっと酸っぱい。", dur=2.6),
         s(INSIDE, "rizz_cat_rizz", "追加で2本。", item=BENI),
+        s(INSIDE, "talk_orange_white_sitting_cat", "ポテサラと紅しょうが串を、", item=POTE),
+        s(INSIDE, "flip_emo_cat_hair", "交互に食べる。これが正解。", item=BENI),
         # ---- 振りまくる ----
         s(INSIDE, "mock_swinging_cat", "ハイボールが空いた。", bgm={"file": NANDE, "gain": -14, "fade": 0.8}),
         s(INSIDE, "angry_shooting_cat", "もちろん、もう一回振る。", item=DICE),
@@ -139,6 +141,9 @@ def cuts():
         J.black("コロコロ……", dur=1.4, se=("don_hit", -6)),
         s(INSIDE, "despair_dramatic_kitten", "5と2。奇数。", item=MEGA),
         s(INSIDE, "weird_meowing_cat", "{r}またメガ。", item=MEGA),
+        s(INSIDE, "peek_what_happen_cat", "となりのテーブルから、歓声。"),
+        s(INSIDE, "stare_standing_marmot", "大学生グループが、ゾロ目を出した。"),
+        s(INSIDE, "glare_disgusted_cat", "……うらやましくなんか、ない。"),
         s(INSIDE, "think_bike_front_seat_cat", "おかしい。", item=DICE),
         s(INSIDE, "talk_orange_white_sitting_cat", "確率的には、そろそろ来るはず。", item=DICE),
         s(INSIDE, "angry_shooting_cat", "ここでやめたら、負けだ。", item=DICE),

@@ -179,7 +179,7 @@ def main():
     # 下の赤い文字：赤のグラデーション、白い太ふち、後ろに黒いもや
     size = c.get("bottom_size", 150)
     while True:
-        ti = text_img(c["bottom"], size, ((255, 50, 28), (150, 0, 5)), c.get("bottom_sx", 0.70), stroke=max(6, size // 12))
+        ti = text_img(c["bottom"], size, ((255, 50, 28), (110, 0, 3)), c.get("bottom_sx", 0.70), stroke=max(6, size // 12))
         if ti.width <= W - 16 or size < 40:
             break
         size -= 2

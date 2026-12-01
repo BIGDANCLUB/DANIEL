@@ -108,28 +108,52 @@ RED = (225, 30, 30)
 _F2 = {}
 
 
-def sub_ref2(t, size=80):
+def _split2(t):
+    """長い字幕は2行に：まん中にいちばん近い「、」の後ろで分ける（なければまん中）。"""
+    cut = [i + 1 for i, ch in enumerate(t) if ch in "、，" and 0 < i + 1 < len(t)]
+    k = min(cut, key=lambda i: abs(i - len(t) / 2)) if cut else (len(t) + 1) // 2
+    return t[:k], t[k:]
+
+
+SUB_INK = "black"   # 12/1 ユーザー指定（参考画像）：黒い文字＋白い太いふち＋うっすら黒い影・大きめ・長い文は2行
+
+
+def sub_ref2(t, size=96):
     from PIL import ImageFilter
-    col = (255, 255, 255)
-    if t.startswith("{r}"):
-        t, col = t[3:], RED
+    red = t.startswith("{r}")
+    if red:
+        t = t[3:]
     t = t.replace("\n", "")
     if size not in _F2:
         _F2[size] = ImageFont.truetype(REF2_FONT, size)
     f = _F2[size]
     d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    w = d0.textlength(t, font=f)
+    lines = [t]
+    if d0.textlength(t, font=f) > 1300 and len(t) >= 8:   # 参考どおり14字くらいをこえたら2行
+        lines = list(_split2(t))
+    w = max(d0.textlength(ln, font=f) for ln in lines)
     if w > 1820 and size > 50:
-        return sub_ref2(("{r}" if col == RED else "") + t, int(size * 1820 / w))
-    st, pad = 8, 30
-    im = Image.new("RGBA", (int(w) + pad * 2, int(size * 1.4) + pad * 2), (0, 0, 0, 0))
-    sh = im.copy()
-    ImageDraw.Draw(sh).text((pad + 4, pad + 6), t, font=f, fill=(0, 0, 0, 255), stroke_width=st + 4, stroke_fill=(0, 0, 0, 255))
-    sh = sh.filter(ImageFilter.GaussianBlur(7))
+        return sub_ref2(("{r}" if red else "") + t, int(size * 1820 / w))
+    if SUB_INK == "black":
+        ink, edge, st = ((215, 25, 25) if red else (20, 20, 22)), (255, 255, 255), 10
+    else:
+        ink, edge, st = (RED if red else (255, 255, 255)), (0, 0, 0), 8
+    lh, pad = int(size * 1.18), 36
+    W_ = int(w) + pad * 2
+    H_ = lh * len(lines) + pad * 2
+    sh = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(sh)
+    for i, ln in enumerate(lines):
+        x = pad + (w - d0.textlength(ln, font=f)) / 2
+        ds.text((x + 3, pad + i * lh + 5), ln, font=f, fill=(0, 0, 0, 255), stroke_width=st + 6, stroke_fill=(0, 0, 0, 255))
+    sh = sh.filter(ImageFilter.GaussianBlur(8))
     a = np.asarray(sh).copy()
-    a[..., 3] = (a[..., 3].astype(np.float32) * 0.55).astype(np.uint8)
+    a[..., 3] = (a[..., 3].astype(np.float32) * 0.6).astype(np.uint8)
     im = Image.fromarray(a)
-    ImageDraw.Draw(im).text((pad, pad), t, font=f, fill=col + (255,), stroke_width=st, stroke_fill=(0, 0, 0, 255))
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        x = pad + (w - d0.textlength(ln, font=f)) / 2
+        d.text((x, pad + i * lh), ln, font=f, fill=ink + (255,), stroke_width=st, stroke_fill=edge + (255,))
     return im.crop(im.getbbox())
 
 

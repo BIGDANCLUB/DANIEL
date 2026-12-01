@@ -151,15 +151,19 @@ def main():
     # 上の帯
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, band], fill="black")
+    # 文字の高さは帯に合わせて固定し、横幅いっぱいになるよう字の横幅（sx）を伸び縮みさせる
     tp = parts(c["top"])
-    sx = c.get("top_sx", 0.76)
-    size = int(band * 1.02)
+    size = int(band * c.get("top_fill", 1.04))
     while True:
-        segs = [text_img(t, size, (255, 230, 0) if hi else "white", sx) for t, hi in tp]
-        tw = sum(i.width for i in segs) - 2 * (len(segs) - 1)
-        if tw <= W - 24 or size < 30:
+        nat = [text_img(t, size, "white", 1.0) for t, _ in tp]
+        natw = sum(i.width for i in nat)
+        sx = (W - 2 * c.get("top_margin", 8)) / natw
+        if sx >= 0.55 or size < 30:
             break
         size -= 2
+    sx = min(sx, c.get("top_sx_max", 0.95))
+    segs = [text_img(t, size, (255, 230, 0) if hi else "white", sx) for t, hi in tp]
+    tw = sum(i.width for i in segs) - 2 * (len(segs) - 1)
     x = (W - tw) // 2
     th = max(i.height for i in segs)
     for i in segs:
@@ -178,11 +182,15 @@ def main():
         img.alpha_composite(bi, (int(b["xy"][0] * W - bi.width / 2), int(b["xy"][1] * H - bi.height / 2)))
     # 下の赤い文字：赤のグラデーション、白い太ふち、後ろに黒いもや
     size = c.get("bottom_size", 150)
+    red = ((255, 50, 28), (110, 0, 3))
     while True:
-        ti = text_img(c["bottom"], size, ((255, 50, 28), (110, 0, 3)), c.get("bottom_sx", 0.70), stroke=max(6, size // 12))
-        if ti.width <= W - 16 or size < 40:
+        st = max(6, size // 12)
+        natw = text_img(c["bottom"], size, red, 1.0, stroke=st).width
+        sx = (W - 2 * c.get("bottom_side", 6)) / natw
+        if sx >= 0.55 or size < 40:
             break
         size -= 2
+    ti = text_img(c["bottom"], size, red, min(sx, c.get("bottom_sx_max", 0.95)), stroke=st)
     x, y = (W - ti.width) // 2, H - ti.height - c.get("bottom_margin", 10)
     sh = Image.new("L", (W, H), 0)
     sh.paste(ti.getchannel("A"), (x, y + 4))

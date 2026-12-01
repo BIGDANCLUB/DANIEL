@@ -1,0 +1,98 @@
+{
+  "title": "家賃5万円の、そば屋",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "修": {
+      "id": 53,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "修（夫）",
+      "gemini": "Umbriel",
+      "style": "# AUDIO PROFILE\n65歳の日本人男性。元郵便局員。まじめで口数が少なく、少し頑固で頼りない。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。語尾の力を抜いて、弱く消えるように。"
+    },
+    "恵子": {
+      "id": 109,
+      "speed": 1.0,
+      "pitch": -0.02,
+      "name": "恵子（妻）",
+      "gemini": "Callirrhoe",
+      "style": "# AUDIO PROFILE\n62歳の日本人女性。元保険の営業。明るくチャーミングで、計算が得意。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。"
+    },
+    "森下": {
+      "id": 42,
+      "speed": 0.92,
+      "pitch": 0.0,
+      "name": "森下（豆腐屋82歳）",
+      "gemini": "Algenib",
+      "style": "# AUDIO PROFILE\n82歳の日本人男性。商店街の豆腐屋。しわがれた低い声で、ぶっきらぼうだが情に厚い。\n### DIRECTOR'S NOTES\nゆっくり、短く。"
+    },
+    "村井": {
+      "gemini": "Puck",
+      "name": "村井（不動産屋）",
+      "style": "# AUDIO PROFILE\n45歳の日本人男性。駅前の不動産屋。愛想がよく、調子のいい営業トーク。"
+    },
+    "野口": {
+      "gemini": "Vindemiatrix",
+      "name": "野口（公民館館長71歳）",
+      "style": "# AUDIO PROFILE\n71歳の日本人女性。公民館の館長。明るく気さくで、よく笑う。"
+    },
+    "業者": {
+      "gemini": "Fenrir",
+      "name": "業者",
+      "style": "# AUDIO PROFILE\n50代の日本人男性の設備業者。気さくで、少し気の毒そうに話す。"
+    },
+    "保健所": {
+      "gemini": "Laomedeia",
+      "name": "保健所の職員",
+      "style": "# AUDIO PROFILE\n30歳の日本人女性。保健所の職員。丁寧で、きっぱりとした話し方。"
+    },
+    "友だち": {
+      "gemini": "Aoede",
+      "name": "妻の友だち",
+      "style": "# AUDIO PROFILE\n60代の日本人女性。明るくおしゃべり。"
+    },
+    "前の店主": {
+      "gemini": "Iapetus",
+      "name": "前の店主",
+      "style": "# AUDIO PROFILE\n50代の日本人男性。元そば屋の店主。気まずそうで、苦笑いまじり。"
+    },
+    "生徒": {
+      "gemini": "Achird",
+      "name": "教室の生徒",
+      "style": "# AUDIO PROFILE\n61歳の日本人男性。定年したばかりで、やる気まんまん。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null,
+      "credit": "Howling-Indicator heartwarming1"
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "掘り出し物です",
+      "credit": "Howling-Indicator piano_free"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。"
+}

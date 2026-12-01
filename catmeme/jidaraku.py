@@ -211,7 +211,7 @@ def sub_img(t, size=84):
 def line(bg, cat, text, dur=3.0, h=760, x=960, bottom=1010, se=None, bgm=None, mute=False, flip=False, item=None):
     """字幕1つ＝1カット。猫は1匹。item＝料理の写真の名前（右上に白いふちの写真を出し、猫は左によせる・10/31 スシロー）。"""
     if STYLE == "ref2":
-        item = None   # 参考どおり料理の写真は出さない
+        # 12/1 ユーザー指定：食べ物は写真を右上に出す（写真はユーザーが用意）。猫は写真に重ならない左の置き場所へ
         if h == 760:
             h, bottom = CAT_H, CAT_BOTTOM
             sp = SPOTS.get(bg)
@@ -219,6 +219,17 @@ def line(bg, cat, text, dur=3.0, h=760, x=960, bottom=1010, se=None, bgm=None, m
                 k = _SPOT_I.get(bg, 0)
                 x, bottom, h = sp[k % len(sp)]
                 _SPOT_I[bg] = k + 1
+            if item:
+                left = [q for q in (sp or []) if q[0] < 1000]
+                x, bottom, h = left[0] if left else (600, CAT_BOTTOM, CAT_H)
+        if item:
+            c = dict(bg=bg, text=text, dur=dur, fixed=True, no_pop=True, item=item,
+                     cats=[dict(a=cat, h=h, x=x, bottom=bottom, mute=mute, flip=flip)] if cat else [])
+            if se:
+                c["se"] = se
+            if bgm:
+                c["bgm"] = bgm
+            return c
     if item:
         x, h = 600, min(h, 700)
     cats = [dict(a=cat, h=h, x=x, bottom=bottom, mute=mute, flip=flip)] if cat else []   # cat=None：猫なし（ためる所）
@@ -410,8 +421,9 @@ def hold(cs, n=None):
         off = 0.0
         for x in grp:
             q = dict(head, ss=off)
-            if STYLE == "ref2":
-                pass   # 置き場所（SPOTS）と大きさは最初の猫のまま
+            if STYLE == "ref2":   # 置き場所（SPOTS）と大きさは最初の猫のまま。食べ物の写真が出る字幕では左によせる
+                if any(y.get("item") for y in grp):
+                    q.update(x=min(q["x"], 600))
             elif x.get("item"):
                 q.update(x=600, h=min(head["h"], 700))
             else:

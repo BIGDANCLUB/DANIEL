@@ -26,6 +26,7 @@ J.BGS += [os.path.join(J.HERE, "backgrounds", d) for d in sorted(os.listdir(os.p
 J.BGS += [os.path.join(J.HERE, "backgrounds", "jidaraku")]
 ROOM, STREET, EVE = "h01_room_day", "h07_street_day", "h08_street_evening"
 GENKAN, NIGHT = "h06_genkan", "h04_room_night"
+MOTSU, BEER = "f_motsuni", "f_beer_cup"   # 12/1 ユーザー提供の写真
 GATE, STAND, PADDOCK, TRACK, FOOD, HORSE = "kb01_gate", "kb02_stand", "kb03_paddock", "kb04_track", "kb05_food", "f_horse"
 J.SPOTS.update({   # 11/30 参考どおり：猫は背景の上の決まった場所に、画面の高さの3〜5割の大きさで（猫が替わるたびに場所も替える）
     "h01_room_day": [(930, 790, 430), (1430, 700, 380), (640, 900, 400)],     # テーブルの上・ベッドの上・クッションのあたり
@@ -104,13 +105,13 @@ def cuts():
         s(FOOD, "stare_standing_marmot", "フードコートは大行列。"),
         s(FOOD, "listen_dancing_dog", "並んでいる間も、"),
         s(FOOD, "meow_gray_white_kitten", "片手に新聞を離さない。"),
-        s(FOOD, "eat_crunchy_cat_luna", "競馬場のモツ煮。"),
-        s(FOOD, "eat_pop_cat", "そしてビール。"),
-        s(FOOD, "lick_talking_goat", "昼から飲むビールは、"),
-        s(FOOD, "stare_aloha_gray_cat", "どうしてこんなにおいしいのか。"),
-        s(FOOD, "realize_wet_cat_stare", "…うまい。"),
-        s(FOOD, "eat_crunchy_cat_luna", "モツがやわらかい。"),
-        s(FOOD, "dance_tabby_standing_cat", "七味をかけて、もう一口。"),
+        s(FOOD, "eat_crunchy_cat_luna", "競馬場のモツ煮。", item=MOTSU),
+        s(FOOD, "eat_pop_cat", "そしてビール。", item=BEER),
+        s(FOOD, "lick_talking_goat", "昼から飲むビールは、", item=BEER),
+        s(FOOD, "stare_aloha_gray_cat", "どうしてこんなにおいしいのか。", item=BEER),
+        s(FOOD, "realize_wet_cat_stare", "…うまい。", item=MOTSU),
+        s(FOOD, "eat_crunchy_cat_luna", "モツがやわらかい。", item=MOTSU),
+        s(FOOD, "dance_tabby_standing_cat", "七味をかけて、もう一口。", item=MOTSU),
         s(FOOD, "eat_chips_cat", "ついでに、焼きそばも。"),
         s(FOOD, "happy_hamster_open_arms", "お腹が満たされると、"),
         s(FOOD, "calm_black_face_sheep", "心にも余裕が生まれる。"),

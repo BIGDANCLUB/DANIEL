@@ -85,6 +85,32 @@ def vbubble(text, fs):
     return im
 
 
+def text_img(text, size, fill, sx=0.8, stroke=0, stroke_col="white", bold=0.026):
+    """極太ゴシックで文字を描き、横幅を sx 倍に縮めて縦長にする。fill は色か (上の色, 下の色)。"""
+    f = F(BLACK, size)
+    d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    bw = int(size * bold)                      # 文字そのものを太らせる（参考の書体はさらに極太）
+    stroke = stroke + bw
+    l, t, r, b = d0.textbbox((0, 0), text, font=f, stroke_width=stroke)
+    w, h = r - l + 4, b - t + 4
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).text((-l + 2, -t + 2), text, font=f, fill=255, stroke_width=bw, stroke_fill=255)
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if stroke:
+        sm = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(sm).text((-l + 2, -t + 2), text, font=f, fill=255, stroke_width=stroke, stroke_fill=255)
+        out.paste(Image.new("RGBA", (w, h), stroke_col), (0, 0), sm)
+    if isinstance(fill, tuple) and isinstance(fill[0], tuple):
+        g = Image.new("RGBA", (1, h))
+        for y in range(h):
+            k = y / max(1, h - 1)
+            g.putpixel((0, y), tuple(int(fill[0][i] * (1 - k) + fill[1][i] * k) for i in range(3)) + (255,))
+        out.paste(g.resize((w, h)), (0, 0), mask)
+    else:
+        out.paste(Image.new("RGBA", (w, h), fill), (0, 0), mask)
+    return out.resize((max(1, int(w * sx)), h), Image.LANCZOS)
+
+
 def main():
     ep = os.path.join(HERE, sys.argv[1])
     c = json.load(open(os.path.join(ep, "thumb.json"), encoding="utf-8"))
@@ -126,11 +152,19 @@ def main():
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, band], fill="black")
     tp = parts(c["top"])
-    f, tw = fit(tp, BLACK, W - 40, int(band * 0.86))
-    x = (W - tw) / 2
-    for txt, hi in tp:
-        stroked(img, (x, band * 0.80), txt, f, (255, 225, 0) if hi else "white", [(3, "black")])
-        x += d.textlength(txt, font=f)
+    sx = c.get("top_sx", 0.76)
+    size = int(band * 1.02)
+    while True:
+        segs = [text_img(t, size, (255, 230, 0) if hi else "white", sx) for t, hi in tp]
+        tw = sum(i.width for i in segs) - 2 * (len(segs) - 1)
+        if tw <= W - 24 or size < 30:
+            break
+        size -= 2
+    x = (W - tw) // 2
+    th = max(i.height for i in segs)
+    for i in segs:
+        img.alpha_composite(i, (x, (band - th) // 2 + 2))
+        x += i.width - 2
     # 名札
     for lab in c.get("labels", []):
         fl = F(BLACK, lab.get("size", 30))
@@ -142,10 +176,19 @@ def main():
     for b in c.get("bubbles", []):
         bi = vbubble(b["text"], b.get("size", 40))
         img.alpha_composite(bi, (int(b["xy"][0] * W - bi.width / 2), int(b["xy"][1] * H - bi.height / 2)))
-    # 下の赤い文字
-    bp = [(c["bottom"], False)]
-    fb, bw = fit(bp, BLACK, W - 70, 112)
-    stroked(img, ((W - bw) / 2, H - 34), c["bottom"], fb, (230, 20, 20), [(16, "black"), (12, "white")])
+    # 下の赤い文字：赤のグラデーション、白い太ふち、後ろに黒いもや
+    size = c.get("bottom_size", 150)
+    while True:
+        ti = text_img(c["bottom"], size, ((255, 45, 35), (175, 0, 0)), c.get("bottom_sx", 0.70), stroke=max(6, size // 12))
+        if ti.width <= W - 16 or size < 40:
+            break
+        size -= 2
+    x, y = (W - ti.width) // 2, H - ti.height - c.get("bottom_margin", 10)
+    sh = Image.new("L", (W, H), 0)
+    sh.paste(ti.getchannel("A"), (x, y + 4))
+    sh = sh.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
+    img.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (W, H), "black").split(), sh.point(lambda v: min(255, int(v * 1.1))))))
+    img.alpha_composite(ti, (x, y))
     out = os.path.join(ep, c.get("out", "thumbnail.png"))
     img.convert("RGB").save(out)
     print(out)

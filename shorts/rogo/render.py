@@ -21,7 +21,7 @@ SANS_B = FONTDIR + "NotoSansCJK-Bold.ttc"
 SANS_BL = FONTDIR + "NotoSansCJK-Black.ttc"
 SANS_M = FONTDIR + "NotoSansCJK-Medium.ttc"
 W, H = 1920, 1080
-VERSION = "v1"
+VERSION = "v2"
 
 _fonts = {}
 
@@ -75,6 +75,9 @@ def wrap(text, maxc):
                     cut = n
             if cut is None:
                 cut = sum(len(s) for _, s in tk[:maxc])
+            # 数字の途中では折らない
+            while 0 < cut < len(part) and part[cut].isdigit() and part[cut - 1].isdigit():
+                cut -= 1
             # 行頭に来てはいけない文字は前の列にぶら下げる
             while cut < len(part) and part[cut] in "、。」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ？！…":
                 cut += 1
@@ -160,7 +163,7 @@ def narr_box(text, fs=42):
 def bubble(text, fs=40):
     """吹き出し（白い楕円、縦書き）。"""
     cols = text.split("/")
-    cols = [c for part in cols for c in wrap(part, 8)]
+    cols = [c for part in cols for c in wrap(part, 10)]
     lp = fs * 1.3
     th = max(col_height(c, fs) for c in cols)
     tw = lp * (len(cols) - 1) + fs
@@ -310,39 +313,53 @@ def layout(c, pos):
     xr = W - 26
     hpos = pos.get(c.get("img"), {})
     nb = {}
+    # 1回目：語り枠（右から順に並ぶ）を先に全部置く
     for it in c["items"]:
-        if "say" not in it or "text" not in it:
-            continue
-        if it["who"] == "N":
+        if it.get("who") == "N" and "text" in it:
             im = narr_box(it["text"])
             x, y = xr - im.width, 22
             xr = x - 8
             boxes.append((x, y, x + im.width, y + im.height))
             els.append((it["t"], im, x, y))
+    # 2回目：吹き出しを、語り枠と顔を避けて置く
+    for it in c["items"]:
+        if "say" not in it or "text" not in it or it["who"] == "N":
+            continue
         else:
             im = bubble(it["text"])
-            hx, hy = hpos.get(it["who"], [0.5, 0.3])
+            hp = hpos.get(it["who"], [0.5, 0.3])
+            hx, hy = hp[0], hp[1]
+            off = hp[2] if len(hp) > 2 else 1.0  # 顔が大きい絵（アップ）は顔から離す
             k = nb.get(it["who"], 0)
             nb[it["who"]] = k + 1
-            cx = hx * W + (1 if hx < 0.5 else -1) * (W * 0.12 + im.width * 0.35)
-            cy = hy * H
-            x, y = int(cx - im.width / 2), int(cy - im.height / 2)
-            y = min(max(y, 18), H - im.height - 18)
+            # 顔（全員分）は避ける場所
+            faces = []
+            for v in hpos.values():
+                fo = v[2] if len(v) > 2 else 1.0
+                faces.append((v[0] * W - 105 * fo, v[1] * H - 120 * fo, v[0] * W + 105 * fo, v[1] * H + 120 * fo))
+            side = 1 if hx < 0.5 else -1
+            px = hx * W + side * (105 * off + 40 + im.width / 2)   # 好ましい中心（顔の横）
+            py = hy * H
 
-            def hit(x, y):
-                for bx in boxes:
-                    if x < bx[2] and x + im.width > bx[0] and y < bx[3] and y + im.height > bx[1]:
-                        return True
-                return False
-            step = -int(im.width * 0.55) if hx >= 0.5 or k else int(im.width * 0.55)
-            tries = 0
-            while hit(x, y) and tries < 12:
-                x += step
-                if x < 10 or x + im.width > W - 10:
-                    step = -step
-                    x = min(max(x, 10), W - 10 - im.width)
-                tries += 1
-            x = min(max(x, 10), W - 10 - im.width)
+            def overlap(x, y):
+                a = 0
+                for bx in boxes + faces:
+                    ox = min(x + im.width, bx[2]) - max(x, bx[0])
+                    oy = min(y + im.height, bx[3]) - max(y, bx[1])
+                    if ox > 0 and oy > 0:
+                        a += ox * oy
+                return a
+            best = None
+            for dx in range(-1100, 1101, 40):
+                for dy in range(-360, 361, 40):
+                    cx, cy = px + dx * side, py + dy
+                    x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+                    if x < 10 or y < 14 or x + im.width > W - 10 or y + im.height > H - 14:
+                        continue
+                    cost = overlap(x, y) * 50 + abs(dx) + abs(dy) * 1.3 + (400 if dx < -60 else 0)
+                    if best is None or cost < best[0]:
+                        best = (cost, x, y)
+            _, x, y = best
             boxes.append((x, y, x + im.width, y + im.height))
             els.append((it["t"], im, x, y))
     return els

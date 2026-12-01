@@ -6,3 +6,6 @@ shorts/rogo/*/final.mp4
 shorts/rogo/*/audio.wav
 shorts/rogo/*/seg_list.txt
 shorts/rogo/*/render.log
+shorts/rogo/*/images/*.png
+shorts/rogo/*/images/*.jpg
+shorts/rogo/*/images/*.webp

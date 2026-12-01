@@ -6,6 +6,7 @@ python3 catmeme/jidaraku_30_kushikatsu.py → out/jidaraku_30_kushikatsu.mp4
 - チンチロのルール（ホットペッパーの各店ドリンクページ・12/1 調べ）：ハイボール・酎ハイ・サワーでサイコロ2個。
   ゾロ目＝無料、偶数＝半額、奇数＝倍量・倍額（＝メガ）、ピンゾロ＝メガが無料。店によって違うことがあるので概要欄に注意書き
 - 口コミ・おすすめ：ソース二度漬け禁止・ソースはさらっとしていてキャベツですくってかける・名物の紅しょうが串・定番5本盛り
+- 12/1 ユーザー指定：サイコロの目が出る所（ジャン）・半額やゾロ目（パラララッパラー）に SE。奇数（メガ）はチーン
 - 作り：jidaraku.STYLE = "ref2"（#29 府中と同じ）。家と道は新しい家（home2）
 - 写真（backgrounds/jidaraku/30_kushikatsu）：kt01_front 店の外・kt02_inside 店内のテーブル／
   f_dice サイコロ・f_highball ハイボール・f_mega メガハイボール・f_moriawase 串の盛り合わせ・f_benishoga 紅しょうが串・
@@ -48,6 +49,10 @@ NANDE = os.path.join(L.BGM, "なんでしょう？.mp3")
 JITAKU = os.path.join(L.BGM, "自宅にて.mp3")
 GOKU = {"f": "drink_gulp_gokugoku_thirsty_chug", "gain": -4}
 DON = {"f": "don_hit", "gain": -4}
+ME = {"f": "jan", "gain": -4}                              # 12/1 ユーザー指定：サイコロの目が出る所
+WIN = {"f": "fanfare_pararappara", "gain": -4}             # 半額・ゾロ目はパラララッパラー
+LOSE = {"f": "chin_bell_failure_sad_ending", "gain": -4}   # 奇数（メガ）はチーン
+KIRA = {"f": "shine_kiraan_maou", "gain": -6}
 
 
 def cuts():
@@ -94,8 +99,8 @@ def cuts():
         s(INSIDE, "think_chin_paw_orange_cat", "最初の1投目。", item=DICE),
         s(INSIDE, "flip_emo_cat_hair", "肩の力を抜いて……"),
         J.black("コロコロ……", dur=1.8, se=("don_hit", -6)),
-        s(INSIDE, "surprise_big_pupils_cat", "2と4。", item=DICE),
-        s(INSIDE, "dance_happy_banana_cat", "偶数。半額。", item=HB),
+        s(INSIDE, "surprise_big_pupils_cat", "2と4。", item=DICE, se=ME),
+        s(INSIDE, "dance_happy_banana_cat", "偶数。半額。", item=HB, se=WIN),
         s(INSIDE, "smug_squint_bicolor_cat", "まずまずの滑り出しだ。", item=HB),
         s(INSIDE, "eat_pop_cat", "まずは一口。", item=HB, se=GOKU),
         s(INSIDE, "realize_wet_cat_stare", "…うまい。", item=HB),
@@ -126,8 +131,8 @@ def cuts():
         s(INSIDE, "mock_swinging_cat", "ハイボールが空いた。", bgm={"file": NANDE, "gain": -14, "fade": 0.8}),
         s(INSIDE, "angry_shooting_cat", "もちろん、もう一回振る。", item=DICE),
         J.black("コロコロ……", dur=1.6, se=("don_hit", -6)),
-        s(INSIDE, "confused_i_dont_know_cat", "3と6。", item=DICE),
-        s(INSIDE, "huh_huh_cat", "奇数。", item=DICE),
+        s(INSIDE, "confused_i_dont_know_cat", "3と6。", item=DICE, se=ME),
+        s(INSIDE, "huh_huh_cat", "奇数。", item=DICE, se=LOSE),
         s(INSIDE, "stare_standing_marmot", "倍の量で、倍の値段。", item=MEGA),
         s(INSIDE, "surprise_big_pupils_cat", "メガハイボールが来た。", item=MEGA),
         s(INSIDE, "flip_emo_cat_hair", "でもこれは、ハズレじゃない。", item=MEGA),
@@ -135,22 +140,22 @@ def cuts():
         s(INSIDE, "eat_pop_cat", "ゴクゴク。", item=MEGA, se=GOKU),
         s(INSIDE, "angry_aiming_cat", "次こそ、ゾロ目。", item=DICE),
         J.black("コロコロ……", dur=1.6, se=("don_hit", -6)),
-        s(INSIDE, "sad_black_dog", "1と4。奇数。", item=MEGA),
+        s(INSIDE, "sad_black_dog", "1と4。奇数。", item=MEGA, se=[ME, LOSE]),
         s(INSIDE, "sad_looking_away_tabby", "またメガ。", item=MEGA),
         J.black("コロコロ……", dur=1.4, se=("don_hit", -6)),
-        s(INSIDE, "despair_dramatic_kitten", "5と2。奇数。", item=MEGA),
-        s(INSIDE, "weird_meowing_cat", "{r}またメガ。", item=MEGA),
+        s(INSIDE, "despair_dramatic_kitten", "5と2。奇数。", item=MEGA, se=[ME, LOSE]),
+        s(INSIDE, "weird_meowing_cat", "{r}またメガ。", item=MEGA, se=LOSE),
         s(INSIDE, "peek_what_happen_cat", "となりのテーブルから、歓声。"),
-        s(INSIDE, "stare_standing_marmot", "大学生グループが、ゾロ目を出した。"),
+        s(INSIDE, "stare_standing_marmot", "大学生グループが、ゾロ目を出した。", se={"f": "fanfare_pararappara", "gain": -14}),
         s(INSIDE, "glare_disgusted_cat", "……うらやましくなんか、ない。"),
         s(INSIDE, "think_bike_front_seat_cat", "おかしい。", item=DICE),
         s(INSIDE, "talk_orange_white_sitting_cat", "確率的には、そろそろ来るはず。", item=DICE),
         s(INSIDE, "angry_shooting_cat", "ここでやめたら、負けだ。", item=DICE),
         J.black("コロコロ……", dur=2.0, se=("don_hit", -4)),
-        s(INSIDE, "stare_big_eyes_tabby_kitten", "3と3。", item=DICE),
+        s(INSIDE, "stare_big_eyes_tabby_kitten", "3と3。", item=DICE, se=ME),
         J.black("……", dur=1.4),
-        J.crowd(INSIDE, "ゾロ目。", dur=3.0),
-        J.crowd(INSIDE, "ハイボール、無料。", dur=2.6),
+        J.crowd(INSIDE, "ゾロ目。", dur=3.0, se=[WIN, {"f": "cheer_applause", "gain": -8}]),
+        J.crowd(INSIDE, "ハイボール、無料。", dur=2.6, se=KIRA),
         J.crowd(INSIDE, "これが実力なんです。", dur=2.4),
         s(INSIDE, "showoff_gojo_cosplay_cat", "今日の私は、無敵である。", item=HB),
         s(INSIDE, "dance_trending_cat", "無料のハイボールは、どうしてこんなにおいしいのか。", item=HB),

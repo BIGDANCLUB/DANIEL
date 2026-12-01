@@ -1,5 +1,6 @@
 # 自堕落シリーズ #30 串カツ田中 チンチロハイボール：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/blob/claude/cat-meme-longform/catmeme/release/jidaraku_30_kushikatsu.mp4
+- サムネ：thumbs/jidaraku_30_kushikatsu_thumb_final.png（12/1：サイコロを投げる猫・札「30代独身男性」・「串カツ田中でチンチロ」）
 - 作り：#29 府中と同じ（jidaraku.STYLE = "ref2"）
 - 固定コメント案：チンチロハイボール、ゾロ目出したことありますか？（ピンゾロ経験者は自慢してください）
 

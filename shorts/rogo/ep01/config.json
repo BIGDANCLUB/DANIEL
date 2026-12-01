@@ -11,24 +11,24 @@
       "speed": 1.0,
       "pitch": 0.0,
       "name": "玄野武宏（ノーマル）",
-      "gemini": "Orus",
-      "style": "# AUDIO PROFILE\n40代の日本人男性ナレーター。落ち着いた中くらいの高さの声。\n## THE SCENE\n老夫婦の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n抑揚はおさえめで淡々と、でも冷たくならないように。数字ははっきり。文末は軽く落とす。"
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
     },
     "誠": {
       "id": 53,
       "speed": 1.0,
       "pitch": 0.0,
       "name": "麒ヶ島宗麟",
-      "gemini": "Sadaltager",
-      "style": "# AUDIO PROFILE\n66歳の日本人男性。元工場の検査係。まじめで口数が少なく、少し低い声。\n### DIRECTOR'S NOTES\nセリフとして、短く自然に演じる。"
+      "gemini": "Umbriel",
+      "style": "# AUDIO PROFILE\n66歳の日本人男性。定年退職した元工場の検査係。まじめで口数が少なく、少し頼りない。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。語尾の力を抜いて、弱く消えるように。"
     },
     "典子": {
       "id": 109,
       "speed": 1.0,
       "pitch": -0.02,
       "name": "東北イタコ",
-      "gemini": "Sulafat",
-      "style": "# AUDIO PROFILE\n63歳の日本人女性。元給食の調理員。明るく温かい、落ち着いた声。\n### DIRECTOR'S NOTES\nセリフとして自然に演じる。夫をやさしくからかう。"
+      "gemini": "Callirrhoe",
+      "style": "# AUDIO PROFILE\n63歳の日本人女性。元給食の調理員。明るくチャーミングで、やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。"
     },
     "源蔵": {
       "id": 42,

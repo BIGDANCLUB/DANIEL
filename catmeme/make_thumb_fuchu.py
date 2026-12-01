@@ -19,20 +19,36 @@ CAT = os.path.join(D, "t_cat_keiba.png")
 RED, GREEN, PINK = (220, 30, 45), (25, 120, 90), (225, 40, 120)
 
 
-def text_img(t, size, fill, edge=(255, 255, 255), st=None, shadow=True):
+def text_img(t, size, fill, edge=(255, 255, 255), st=None, shadow=True, width=None):
+    """width を渡すと、文字数に余裕があるとき字と字の間をあけて横いっぱいに広げる（12/1 ユーザー指定）。"""
     f = J.font(size)
-    st = st or max(6, int(size * 0.08))
+    st = st or max(6, int(size * 0.09))
     d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    w = int(d0.textlength(t, font=f))
+    ws = [d0.textlength(ch, font=f) for ch in t]
+    nat = sum(ws)
+    gap = 0.0
+    if width and len(t) > 1 and nat < width:
+        gap = min((width - nat) / (len(t) - 1), size * 0.6)
+    w = int(nat + gap * (len(t) - 1))
     pad = st + 24 + int(size * 0.25)
     im = Image.new("RGBA", (w + pad * 2, int(size * 1.35) + pad * 2), (0, 0, 0, 0))
-    if shadow:   # 12/1 ユーザー指定：白いふちの外側が淡く薄く広がる
+
+    def draw(d, fillc, sw):
+        x = pad
+        for ch, cw in zip(t, ws):
+            d.text((x, pad), ch, font=f, fill=fillc, stroke_width=sw, stroke_fill=fillc if sw != st else edge + (255,))
+            x += cw + gap
+    if shadow:   # 白いふちの外側が淡く広がる（12/1 ユーザー指定：この強さで決定）
         gl = im.copy()
-        ImageDraw.Draw(gl).text((pad, pad), t, font=f, fill=edge + (255,), stroke_width=st + int(size * 0.13), stroke_fill=edge + (255,))
-        gl = gl.filter(ImageFilter.GaussianBlur(size * 0.10))
-        gl.putalpha(gl.getchannel("A").point(lambda v: int(v * 0.8)))
+        draw(ImageDraw.Draw(gl), edge + (255,), st + int(size * 0.08))
+        gl = gl.filter(ImageFilter.GaussianBlur(size * 0.07))
+        gl.putalpha(gl.getchannel("A").point(lambda v: int(v * 0.5)))
         im.alpha_composite(gl)
-    ImageDraw.Draw(im).text((pad, pad), t, font=f, fill=fill + (255,), stroke_width=st, stroke_fill=edge + (255,))
+    x = pad
+    d = ImageDraw.Draw(im)
+    for ch, cw in zip(t, ws):
+        d.text((x, pad), ch, font=f, fill=fill + (255,), stroke_width=st, stroke_fill=edge + (255,))
+        x += cw + gap
     return im.crop(im.getbbox())
 
 
@@ -43,7 +59,7 @@ def one(name, title, col, tag="30代独身男", bubble=None):
     ch = 700
     cat = cat.resize((int(cat.width * ch / cat.height), ch), Image.LANCZOS)
     img.alpha_composite(cat, ((T.W - cat.width) // 2, T.H - ch + 40))
-    big = text_img(title, 118, col)
+    big = text_img(title, 118, col, width=T.W - 90)
     if big.width > T.W - 40:
         k = (T.W - 40) / big.width
         big = big.resize((int(big.width * k), int(big.height * k)), Image.LANCZOS)

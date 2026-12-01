@@ -52,13 +52,12 @@ def text_img(t, size, fill, edge=(255, 255, 255), st=None, shadow=True, width=No
     return im.crop(im.getbbox())
 
 
-def one(name, title, col, tag="30代独身男", bubble=None, bg="t_bg_race", cat_path=None, cy=0.45):
+def one(name, title, col, tag="30代独身男", bubble=None, bg="t_bg_race", cat_path=None, cy=0.45, crop=0.70, ch=700, cat_y=40):
     img = T.fill_photo(bg, T.W, T.H, cy=cy)
     cat = Image.open(cat_path or CAT).convert("RGBA")
-    cat = cat.crop((0, 0, cat.width, int(cat.height * 0.70)))
-    ch = 700
+    cat = cat.crop((0, 0, cat.width, int(cat.height * crop)))
     cat = cat.resize((int(cat.width * ch / cat.height), ch), Image.LANCZOS)
-    img.alpha_composite(cat, ((T.W - cat.width) // 2, T.H - ch + 40))
+    img.alpha_composite(cat, ((T.W - cat.width) // 2, T.H - ch + cat_y))
     big = text_img(title, 118, col, width=T.W - 150)   # 12/1 ユーザー指定：字間をもう少しだけ狭く
     if big.width > T.W - 40:
         k = (T.W - 40) / big.width

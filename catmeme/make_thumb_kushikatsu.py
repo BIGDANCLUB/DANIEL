@@ -14,8 +14,8 @@ CAT = os.path.join(D, "t_cat_kushikatsu.png")
 
 
 def final():
-    F.one("jidaraku_30_kushikatsu_thumb_final.png", "串カツ田中でチンチロ", F.RED, tag="30代ギャン中", bg="kt01_front",
-          cat_path=CAT if os.path.exists(CAT) else None, cy=0.4)
+    F.one("jidaraku_30_kushikatsu_thumb_final.png", "串カツ田中でチンチロ", F.RED, tag="30代独身男性", bg="kt01_front",
+          cat_path=CAT if os.path.exists(CAT) else None, cy=0.4, crop=0.78, ch=620, cat_y=10)   # 12/1 ユーザー指定：札「30代独身男性」・サイコロを投げる猫
 
 
 if __name__ == "__main__":

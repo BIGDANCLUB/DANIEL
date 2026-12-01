@@ -59,7 +59,7 @@ def one(name, title, col, tag="30代独身男", bubble=None):
     ch = 700
     cat = cat.resize((int(cat.width * ch / cat.height), ch), Image.LANCZOS)
     img.alpha_composite(cat, ((T.W - cat.width) // 2, T.H - ch + 40))
-    big = text_img(title, 118, col, width=T.W - 90)
+    big = text_img(title, 118, col, width=T.W - 150)   # 12/1 ユーザー指定：字間をもう少しだけ狭く
     if big.width > T.W - 40:
         k = (T.W - 40) / big.width
         big = big.resize((int(big.width * k), int(big.height * k)), Image.LANCZOS)
@@ -90,3 +90,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def final():
+    """12/1 ユーザー決定：案1（赤「日曜日、府中競馬場」）・猫は t_cat_keiba（2枚目の絵）。"""
+    one("jidaraku_29_fuchu_thumb_final.png", "日曜日、府中競馬場", RED)

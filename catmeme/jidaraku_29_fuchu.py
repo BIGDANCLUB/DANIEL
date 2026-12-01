@@ -60,7 +60,7 @@ def cuts():
         # ---- 日曜の朝 ----
         s(ROOM, "stare_lying_tabby_cat", "30代男、独身。", bgm={"file": LOFI, "gain": -14}),
         s(ROOM, "sleepy_sleepy_cat", "彼女なし。"),
-        s(ROOM, "sad_black_dog", "貯金も、ほぼなし。"),
+        s(ROOM, "smug_squint_bicolor_cat", "貯金は、そこそこ。"),   # 12/1 ユーザー指定
         s(ROOM, "talk_orange_white_sitting_cat", "今日は待ちに待った日曜日。"),
         s(ROOM, None, "予定は……"),
         s(ROOM, "surprise_big_pupils_cat", "{r}府中に行く。", se={"f": "don_hit", "gain": -4}),

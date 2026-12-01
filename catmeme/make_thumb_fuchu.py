@@ -52,9 +52,9 @@ def text_img(t, size, fill, edge=(255, 255, 255), st=None, shadow=True, width=No
     return im.crop(im.getbbox())
 
 
-def one(name, title, col, tag="30代独身男", bubble=None):
-    img = T.fill_photo("t_bg_race", T.W, T.H, cy=0.45)
-    cat = Image.open(CAT).convert("RGBA")
+def one(name, title, col, tag="30代独身男", bubble=None, bg="t_bg_race", cat_path=None, cy=0.45):
+    img = T.fill_photo(bg, T.W, T.H, cy=cy)
+    cat = Image.open(cat_path or CAT).convert("RGBA")
     cat = cat.crop((0, 0, cat.width, int(cat.height * 0.70)))
     ch = 700
     cat = cat.resize((int(cat.width * ch / cat.height), ch), Image.LANCZOS)

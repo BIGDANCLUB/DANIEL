@@ -95,7 +95,7 @@ GLOW_COL = (225, 255, 190)   # 光の色（11/4 ユーザー指定：A 淡い黄
 # 猫はまん中に小さめで、ゆっくり大きくなる。同じ場所で猫が替わる所はふわっと重ねる。場所が変わる所は暗転。
 # 猫なしの字幕（ためる所）・真っ暗な字幕（ドーン）・群れで踊る山場。料理の写真は右上に出さない。集中線・ゆれ・シュッは使わない
 STYLE = "classic"
-REF2_FONT = os.path.join(HERE, "fonts", "ZenOldMincho-Black.ttf")
+REF2_FONT = os.path.join(HERE, "fonts", "KaiseiTokumin-ExtraBold.ttf")   # 12/1 ユーザー指定：参考の字体に近い太い明朝（OFL）
 CAT_H, CAT_BOTTOM = 420, 800   # 11/30 参考に合わせる：猫は画面の高さの4割ほど・足もとは画面の上から7〜8割（字幕より上に浮かせる）
 ZOOM = 0.18       # 1カットで猫が大きくなる割合（同じ素材が続くときは続きから・参考はぐっと寄る）
 ZOOM_SEC = 6.0
@@ -118,24 +118,28 @@ def _split2(t):
 SUB_INK = "black"   # 12/1 ユーザー指定（参考画像）：黒い文字＋白い太いふち＋うっすら黒い影・大きめ・長い文は2行
 
 
-def sub_ref2(t, size=96):
+def sub_ref2(t, size=128):   # 12/1 参考どおり大きく（11字で画面の8割）
     from PIL import ImageFilter
     red = t.startswith("{r}")
     if red:
         t = t[3:]
     t = t.replace("\n", "")
     if size not in _F2:
+        if not os.path.exists(REF2_FONT):   # fonts/ は git に入れないので、ないときは取ってくる（OFL）
+            os.makedirs(os.path.dirname(REF2_FONT), exist_ok=True)
+            urllib.request.urlretrieve("https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseitokumin/KaiseiTokumin-ExtraBold.ttf",
+                                       REF2_FONT)
         _F2[size] = ImageFont.truetype(REF2_FONT, size)
     f = _F2[size]
     d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     lines = [t]
-    if d0.textlength(t, font=f) > 1300 and len(t) >= 8:   # 参考どおり14字くらいをこえたら2行
+    if d0.textlength(t, font=f) > 1700 and len(t) >= 8:   # 13字くらいをこえたら2行
         lines = list(_split2(t))
     w = max(d0.textlength(ln, font=f) for ln in lines)
     if w > 1820 and size > 50:
         return sub_ref2(("{r}" if red else "") + t, int(size * 1820 / w))
     if SUB_INK == "black":
-        ink, edge, st = ((215, 25, 25) if red else (20, 20, 22)), (255, 255, 255), 10
+        ink, edge, st = ((215, 25, 25) if red else (45, 45, 48)), (255, 255, 255), max(10, int(size * 0.15))   # 12/1 参考どおり白いふちを太く
     else:
         ink, edge, st = (RED if red else (255, 255, 255)), (0, 0, 0), 8
     lh, pad = int(size * 1.18), 36

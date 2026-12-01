@@ -7,6 +7,7 @@ python3 catmeme/jidaraku_30_kushikatsu.py → out/jidaraku_30_kushikatsu.mp4
   ゾロ目＝無料、偶数＝半額、奇数＝倍量・倍額（＝メガ）、ピンゾロ＝メガが無料。店によって違うことがあるので概要欄に注意書き
 - 口コミ・おすすめ：ソース二度漬け禁止・ソースはさらっとしていてキャベツですくってかける・名物の紅しょうが串・定番5本盛り
 - 12/1 ユーザー指定：サイコロの目が出る所（ジャン）・半額やゾロ目（パラララッパラー）に SE。奇数（メガ）はチーン
+- 12/1 ユーザー指定：店内では BGM を少し聞こえるように（-14 → -9）
 - 作り：jidaraku.STYLE = "ref2"（#29 府中と同じ）。家と道は新しい家（home2）
 - 写真（backgrounds/jidaraku/30_kushikatsu）：kt01_front 店の外・kt02_inside 店内のテーブル／
   f_dice サイコロ・f_highball ハイボール・f_mega メガハイボール・f_moriawase 串の盛り合わせ・f_benishoga 紅しょうが串・
@@ -88,7 +89,7 @@ def cuts():
         s(FRONT, "dance_three_kittens", "ひとり席が、ひとつだけ空いていた。"),
         s(FRONT, "rizz_cat_rizz", "{r}今日はツイている。"),
         # ---- 注文 ----
-        s(INSIDE, "work_typing_cat", "席に座って、メニューを開く。", bgm={"file": PASTEL, "gain": -14, "fade": 0.8}),
+        s(INSIDE, "work_typing_cat", "席に座って、メニューを開く。", bgm={"file": PASTEL, "gain": -9, "fade": 0.8}),
         s(INSIDE, "read_book_orange_kitten", "まずは定番の5本盛り。", item=MORI),
         s(INSIDE, "stare_interviewer_cat", "そして、口コミで評判のポテサラ。", item=POTE),
         s(INSIDE, "call_customer_service_cat", "最後に、名物の紅しょうが串。", item=BENI),
@@ -128,7 +129,7 @@ def cuts():
         s(INSIDE, "talk_orange_white_sitting_cat", "ポテサラと紅しょうが串を、", item=POTE),
         s(INSIDE, "flip_emo_cat_hair", "交互に食べる。これが正解。", item=BENI),
         # ---- 振りまくる ----
-        s(INSIDE, "mock_swinging_cat", "ハイボールが空いた。", bgm={"file": NANDE, "gain": -14, "fade": 0.8}),
+        s(INSIDE, "mock_swinging_cat", "ハイボールが空いた。", bgm={"file": NANDE, "gain": -9, "fade": 0.8}),
         s(INSIDE, "angry_shooting_cat", "もちろん、もう一回振る。", item=DICE),
         J.black("コロコロ……", dur=1.6, se=("don_hit", -6)),
         s(INSIDE, "confused_i_dont_know_cat", "3と6。", item=DICE, se=ME),
@@ -160,7 +161,7 @@ def cuts():
         s(INSIDE, "showoff_gojo_cosplay_cat", "今日の私は、無敵である。", item=HB),
         s(INSIDE, "dance_trending_cat", "無料のハイボールは、どうしてこんなにおいしいのか。", item=HB),
         # ---- ベロンベロン ----
-        s(INSIDE, "money_counting_cream_cat", "気づけば、テーブルの伝票が長い。", bgm={"file": PASTEL, "gain": -14, "fade": 0.8}),
+        s(INSIDE, "money_counting_cream_cat", "気づけば、テーブルの伝票が長い。", bgm={"file": PASTEL, "gain": -9, "fade": 0.8}),
         s(INSIDE, "confused_i_dont_know_cat", "ハイボール、何杯目だっけ。", item=MEGA),
         s(INSIDE, "dance_cute_dog", "指で数えると、7杯。", item=MEGA),
         s(INSIDE, "stare_tabby_wide_eyes_cat", "そのうち、メガが5杯。", item=MEGA),

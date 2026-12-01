@@ -24,15 +24,14 @@ def text_img(t, size, fill, edge=(255, 255, 255), st=None, shadow=True):
     st = st or max(6, int(size * 0.13))
     d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     w = int(d0.textlength(t, font=f))
-    pad = st + 24
+    pad = st + 24 + int(size * 0.25)
     im = Image.new("RGBA", (w + pad * 2, int(size * 1.35) + pad * 2), (0, 0, 0, 0))
-    if shadow:
-        sh = im.copy()
-        ImageDraw.Draw(sh).text((pad + 4, pad + 6), t, font=f, fill=(0, 0, 0, 255), stroke_width=st + 3, stroke_fill=(0, 0, 0, 255))
-        sh = sh.filter(ImageFilter.GaussianBlur(6))
-        im.alpha_composite(Image.eval(sh, lambda v: v) if False else sh)
-        a = im.getchannel("A").point(lambda v: int(v * 0.55))
-        im.putalpha(a)
+    if shadow:   # 12/1 ユーザー指定：白いふちの外側が淡く薄く広がる
+        gl = im.copy()
+        ImageDraw.Draw(gl).text((pad, pad), t, font=f, fill=edge + (255,), stroke_width=st + int(size * 0.14), stroke_fill=edge + (255,))
+        gl = gl.filter(ImageFilter.GaussianBlur(size * 0.09))
+        gl.putalpha(gl.getchannel("A").point(lambda v: int(v * 0.85)))
+        im.alpha_composite(gl)
     ImageDraw.Draw(im).text((pad, pad), t, font=f, fill=fill + (255,), stroke_width=st, stroke_fill=edge + (255,))
     return im.crop(im.getbbox())
 

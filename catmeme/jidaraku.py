@@ -138,17 +138,19 @@ def sub_ref2(t, size=128):   # 12/1 参考どおり大きく（11字で画面の
         ink, edge, st = ((215, 25, 25) if red else (45, 45, 48)), (255, 255, 255), max(10, int(size * 0.15))   # 12/1 参考どおり白いふちを太く
     else:
         ink, edge, st = (RED if red else (255, 255, 255)), (0, 0, 0), 8
-    lh, pad = int(size * 1.18), 36
+    lh, pad = int(size * 1.18), int(36 + size * 0.25)
     W_ = int(w) + pad * 2
     H_ = lh * len(lines) + pad * 2
-    sh = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    ds = ImageDraw.Draw(sh)
+    # 12/1 ユーザー指定（参考）：白いふちの外側が淡く薄く広がる（白い光）。影は使わない
+    gl = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gl)
+    gw = st + max(8, int(size * 0.14))
     for i, ln in enumerate(lines):
         x = pad + (w - d0.textlength(ln, font=f)) / 2
-        ds.text((x + 3, pad + i * lh + 5), ln, font=f, fill=(0, 0, 0, 255), stroke_width=st + 6, stroke_fill=(0, 0, 0, 255))
-    sh = sh.filter(ImageFilter.GaussianBlur(8))
-    a = np.asarray(sh).copy()
-    a[..., 3] = (a[..., 3].astype(np.float32) * 0.6).astype(np.uint8)
+        dg.text((x, pad + i * lh), ln, font=f, fill=edge + (255,), stroke_width=gw, stroke_fill=edge + (255,))
+    gl = gl.filter(ImageFilter.GaussianBlur(max(6, size * 0.09)))
+    a = np.asarray(gl).copy()
+    a[..., 3] = (a[..., 3].astype(np.float32) * 0.85).astype(np.uint8)
     im = Image.fromarray(a)
     d = ImageDraw.Draw(im)
     for i, ln in enumerate(lines):

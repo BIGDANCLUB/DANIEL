@@ -85,7 +85,7 @@ def vbubble(text, fs):
     return im
 
 
-def text_img(text, size, fill, sx=0.8, stroke=0, stroke_col="white", bold=0.026):
+def text_img(text, size, fill, sx=0.8, stroke=0, stroke_col="white", bold=0.018):
     """極太ゴシックで文字を描き、横幅を sx 倍に縮めて縦長にする。fill は色か (上の色, 下の色)。"""
     f = F(BLACK, size)
     d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
@@ -186,8 +186,8 @@ def main():
     x, y = (W - ti.width) // 2, H - ti.height - c.get("bottom_margin", 10)
     sh = Image.new("L", (W, H), 0)
     sh.paste(ti.getchannel("A"), (x, y + 4))
-    sh = sh.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
-    img.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (W, H), "black").split(), sh.point(lambda v: min(255, int(v * 1.1))))))
+    sh = sh.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(10))
+    img.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (W, H), "black").split(), sh.point(lambda v: min(255, int(v * 1.6))))))
     img.alpha_composite(ti, (x, y))
     out = os.path.join(ep, c.get("out", "thumbnail.png"))
     img.convert("RGB").save(out)

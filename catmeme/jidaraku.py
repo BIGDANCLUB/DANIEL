@@ -95,7 +95,7 @@ GLOW_COL = (225, 255, 190)   # 光の色（11/4 ユーザー指定：A 淡い黄
 # 猫はまん中に小さめで、ゆっくり大きくなる。同じ場所で猫が替わる所はふわっと重ねる。場所が変わる所は暗転。
 # 猫なしの字幕（ためる所）・真っ暗な字幕（ドーン）・群れで踊る山場。料理の写真は右上に出さない。集中線・ゆれ・シュッは使わない
 STYLE = "classic"
-REF2_FONT = os.path.join(HERE, "fonts", "KaiseiTokumin-ExtraBold.ttf")   # 12/1 ユーザー指定：参考の字体に近い太い明朝（OFL）
+REF2_FONT = None   # 12/1 ユーザー指定：参考の字体＝源ノ明朝 Heavy 相当 → Noto Serif JP の Black（SERIF・OFL）
 CAT_H, CAT_BOTTOM = 420, 800   # 11/30 参考に合わせる：猫は画面の高さの4割ほど・足もとは画面の上から7〜8割（字幕より上に浮かせる）
 ZOOM = 0.18       # 1カットで猫が大きくなる割合（同じ素材が続くときは続きから・参考はぐっと寄る）
 ZOOM_SEC = 6.0
@@ -125,11 +125,7 @@ def sub_ref2(t, size=128):   # 12/1 参考どおり大きく（11字で画面の
         t = t[3:]
     t = t.replace("\n", "")
     if size not in _F2:
-        if not os.path.exists(REF2_FONT):   # fonts/ は git に入れないので、ないときは取ってくる（OFL）
-            os.makedirs(os.path.dirname(REF2_FONT), exist_ok=True)
-            urllib.request.urlretrieve("https://raw.githubusercontent.com/google/fonts/main/ofl/kaiseitokumin/KaiseiTokumin-ExtraBold.ttf",
-                                       REF2_FONT)
-        _F2[size] = ImageFont.truetype(REF2_FONT, size)
+        _F2[size] = font(size)   # Noto Serif JP Black（なければ取ってくる）
     f = _F2[size]
     d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     lines = [t]

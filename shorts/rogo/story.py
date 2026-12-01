@@ -33,10 +33,17 @@ def parse(ep):
         if not m:
             sys.exit("読めない行: " + s)
         who, body = m.group(1).strip(), m.group(2)
+        tone = None
+        mt = re.search(r"\{([^{}]*)\}\s*$", body)        # 行末の {…} は読み方の指示（Gemini 用）
+        if mt:
+            tone, body = mt.group(1).strip(), body[:mt.start()].rstrip()
         text, _, say = body.partition("|")
         text = text.strip()
         say = say.strip() or text.replace("/", "")
-        cuts[-1]["items"].append({"who": who, "text": text, "say": say})
+        it = {"who": who, "text": text, "say": say}
+        if tone:
+            it["tone"] = tone
+        cuts[-1]["items"].append(it)
     return cuts
 
 
@@ -80,11 +87,25 @@ def dur(path):
         return w.getnframes() / w.getframerate()
 
 
-def build(ep):
+def build(ep, upto=None):
     cfg = json.load(open(os.path.join(ep, "config.json"), encoding="utf-8"))
     cuts = expand_slides(ep, parse(ep))
-    vdir = os.path.join(ep, "voice")
+    gem = cfg.get("engine") == "gemini"
+    vdir = os.path.join(ep, "voice_gemini" if gem else "voice")
     os.makedirs(vdir, exist_ok=True)
+    if upto is not None:                      # 確認用：最初の upto 個の章だけ
+        k, n_ch = 0, 0
+        for k, c in enumerate(cuts):
+            if c.get("chapter"):
+                n_ch += 1
+                if n_ch > upto:
+                    break
+        else:
+            k = len(cuts)
+        cuts = cuts[:k]
+    if gem:
+        import gemini_voice as gv
+        gv.ensure(cfg, [(it["who"], it["say"], it.get("tone")) for c in cuts for it in c["items"] if "say" in it], vdir)
     t = 0.0
     prev_img = None
     n = 0
@@ -99,7 +120,10 @@ def build(ep):
                 t += it["pause"]
                 continue
             v = cfg["voices"][it["who"]]
-            key = hashlib.sha1(json.dumps([v, it["say"]], ensure_ascii=False).encode()).hexdigest()[:12]
+            if gem:
+                key = gv.key(v, it["say"], it.get("tone"))
+            else:
+                key = hashlib.sha1(json.dumps([v, it["say"]], ensure_ascii=False).encode()).hexdigest()[:12]
             path = os.path.join(vdir, f"{key}.wav")
             if not os.path.exists(path):
                 synth(cfg, it["who"], it["say"], path)
@@ -111,7 +135,11 @@ def build(ep):
         c["end"] = round(t, 3)
         prev_img = c.get("img") if "slide" not in c else None
     tl = {"duration": round(t + 1.0, 3), "cuts": cuts}
-    json.dump(tl, open(os.path.join(ep, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    name = "timeline.json" if upto is None else "timeline_sample.json"
+    json.dump(tl, open(os.path.join(ep, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if upto is not None:
+        print(f"確認用 {t:.1f} 秒")
+        return tl
     print(f"新しく作った声 {n} 本 / 全体 {t/60:.1f} 分 / 絵の切りかえ {sum(c['new_img'] for c in cuts)} 回")
     # 章（YouTube チャプター）
     ch = [(c["start"], c["chapter"]) for c in cuts if c.get("chapter")]
@@ -122,4 +150,5 @@ def build(ep):
 
 
 if __name__ == "__main__":
-    build(os.path.join(HERE, sys.argv[1]))
+    up = int(sys.argv[sys.argv.index("--sample") + 1]) if "--sample" in sys.argv else None
+    build(os.path.join(HERE, sys.argv[1]), up)

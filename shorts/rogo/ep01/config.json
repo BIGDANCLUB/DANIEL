@@ -10,55 +10,73 @@
       "id": 11,
       "speed": 1.0,
       "pitch": 0.0,
-      "name": "玄野武宏（ノーマル）"
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Orus",
+      "style": "# AUDIO PROFILE\n40代の日本人男性ナレーター。落ち着いた中くらいの高さの声。\n## THE SCENE\n老夫婦の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n抑揚はおさえめで淡々と、でも冷たくならないように。数字ははっきり。文末は軽く落とす。"
     },
     "誠": {
       "id": 53,
       "speed": 1.0,
       "pitch": 0.0,
-      "name": "麒ヶ島宗麟"
+      "name": "麒ヶ島宗麟",
+      "gemini": "Sadaltager",
+      "style": "# AUDIO PROFILE\n66歳の日本人男性。元工場の検査係。まじめで口数が少なく、少し低い声。\n### DIRECTOR'S NOTES\nセリフとして、短く自然に演じる。"
     },
     "典子": {
       "id": 109,
       "speed": 1.0,
       "pitch": -0.02,
-      "name": "東北イタコ"
+      "name": "東北イタコ",
+      "gemini": "Sulafat",
+      "style": "# AUDIO PROFILE\n63歳の日本人女性。元給食の調理員。明るく温かい、落ち着いた声。\n### DIRECTOR'S NOTES\nセリフとして自然に演じる。夫をやさしくからかう。"
     },
     "源蔵": {
       "id": 42,
       "speed": 0.92,
       "pitch": 0.0,
-      "name": "ちび式じい"
+      "name": "ちび式じい",
+      "gemini": "Algenib",
+      "style": "# AUDIO PROFILE\n84歳の日本人男性の農家。しわがれた低い声で、ぶっきらぼう。\n### DIRECTOR'S NOTES\nゆっくり、短く。"
     },
     "トメ": {
       "id": 94,
       "speed": 0.92,
       "pitch": -0.04,
-      "name": "中部つるぎ"
+      "name": "中部つるぎ",
+      "gemini": "Vindemiatrix",
+      "style": "# AUDIO PROFILE\n81歳の日本人女性。おばあさんらしい、やわらかく陽気な声。\n### DIRECTOR'S NOTES\nゆっくり、楽しそうに。"
     },
     "小林": {
       "id": 118,
       "speed": 1.0,
       "pitch": 0.0,
-      "name": "夜語トバリ"
+      "name": "夜語トバリ",
+      "gemini": "Laomedeia",
+      "style": "# AUDIO PROFILE\n28歳の日本人女性。役場の職員。はきはきと明るい声。"
     },
     "大工": {
       "id": 21,
       "speed": 1.0,
       "pitch": 0.0,
-      "name": "剣崎雌雄"
+      "name": "剣崎雌雄",
+      "gemini": "Fenrir",
+      "style": "# AUDIO PROFILE\n50代の日本人男性の大工。気さくで威勢のいい声。"
     },
     "息子": {
       "id": 13,
       "speed": 1.0,
       "pitch": 0.0,
-      "name": "青山龍星"
+      "name": "青山龍星",
+      "gemini": "Iapetus",
+      "style": "# AUDIO PROFILE\n55歳の日本人男性。会社員。落ち着いて丁寧な声。"
     },
     "後輩": {
       "id": 12,
       "speed": 1.0,
       "pitch": 0.0,
-      "name": "白上虎太郎"
+      "name": "白上虎太郎",
+      "gemini": "Puck",
+      "style": "# AUDIO PROFILE\n25歳の日本人男性。工場の若手。元気で軽い話し方。"
     }
   },
   "gap": 0.35,
@@ -77,5 +95,9 @@
     }
   ],
   "bgm_rel_db": -16.5,
-  "bgm_xfade": 3.0
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。"
 }

@@ -16,3 +16,7 @@ shorts/rogo/*/release.part.mp4
 shorts/rogo/*/hq.part.mp4
 shorts/rogo/*/hq.mp4
 shorts/rogo/*/ROGO-*.mp4
+shorts/rogo/*/voice_gemini/
+shorts/rogo/*/sample.wav
+shorts/rogo/*/*.mp3
+shorts/rogo/*/timeline_sample.json

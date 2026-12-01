@@ -35,7 +35,7 @@ IMAGES = [
  ("A01_village_winter", "早春の山あいの集落（遠景）", "Wide establishing shot of a small mountain village in early March, patches of melting snow on terraced rice paddies, a few old farmhouses, misty forested mountains, quiet morning. No people.", [], {}),
  ("A02_kakeibo_freeze", "夜の台所で家計簿を両手に固まる誠", "Night. MAKOTO stands in THE KITCHEN holding an open household account notebook with both hands, frozen, eyes wide in shock. NORIKO is not in the picture. Medium shot, MAKOTO center-left.", ["MAKOTO", "KITCHEN"], {"誠": [0.40, 0.30]}),
  ("A03_kakeibo_closeup", "誠の顔のアップ（家計簿を持って呆然）", "Close-up of MAKOTO's shocked face, glasses slightly askew, holding the notebook in the lower part of the frame, THE KITCHEN behind, night. Face center-left.", ["MAKOTO", "KITCHEN"], {"誠": [0.40, 0.35]}),
- ("A04_flyer", "不動産の物件チラシのアップ（文字は読めなくてよい）", "Top-down close-up of a real-estate flyer on a wooden table: a large photo of an old farmhouse with a vegetable field, big red price numbers and small print at the bottom (the text should be unreadable blurred shapes). A pencil and calculator beside it.", [], {}),
+ ("A04_flyer", "不動産の物件チラシのアップ（大きく「850万円」、ほかの文字は読めなくてよい）", "Top-down close-up of a Japanese real-estate flyer on a wooden table: a large photo of an old farmhouse with a vegetable field, a big bold red price \"850万円\" in a yellow starburst (exactly these characters: 8, 5, 0, 万, 円 — no other digits), and tiny small print at the bottom as unreadable gray lines. A pencil and calculator beside it. The only readable text in the whole image is 850万円.", [], {}),
  ("A05_wife_smiles", "家計簿を見る誠と、となりで笑う典子（手に古い紙）", "Night in THE KITCHEN. MAKOTO (left) stares at the notebook in shock; NORIKO (right) stands beside him smiling softly, holding a folded old sheet of paper with pencil writing. Medium shot of both.", ["MAKOTO", "NORIKO", "KITCHEN"], {"誠": [0.33, 0.30], "典子": [0.62, 0.30]}),
  ("A06_wife_closeup", "典子のアップ（やさしい笑顔、手に暦）", "Close-up of NORIKO smiling gently at her husband (off-screen left), holding the folded pencil-written sheet near her chest, warm lamp light, THE KITCHEN at night.", ["NORIKO", "KITCHEN"], {"典子": [0.45, 0.33]}),
  ("B01_factory", "工場の検査室でノギスを使う誠（作業着）", "Flashback: MAKOTO (younger-looking, around 60, same glasses) in a light-blue factory uniform and cap, measuring a small metal auto part with a vernier caliper at an inspection bench, bright fluorescent light, other workers blurred in the back.", ["MAKOTO"], {"誠": [0.40, 0.30]}),
@@ -136,7 +136,8 @@ def main():
         L += [f"### {n}. {iid}：{ja}", ""]
         if refs:
             L += [f"参照する人物：{refs}", ""]
-        L += ["```", f"{en} {ctx} {st} {STYLE}".replace("  ", " "), "```", ""]
+        style = STYLE.replace("No text, no letters, ", "No other text, ") if iid == "A04_flyer" else STYLE
+        L += ["```", f"{en} {ctx} {st} {style}".replace("  ", " "), "```", ""]
     open(os.path.join(HERE, "prompts.md"), "w", encoding="utf-8").write("\n".join(L))
     print(len(IMAGES), "枚")
 

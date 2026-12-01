@@ -85,7 +85,7 @@ def vbubble(text, fs):
     return im
 
 
-def text_img(text, size, fill, sx=0.8, stroke=0, stroke_col="white", bold=0.018):
+def text_img(text, size, fill, sx=0.8, stroke=0, stroke_col="white", bold=0.011):
     """極太ゴシックで文字を描き、横幅を sx 倍に縮めて縦長にする。fill は色か (上の色, 下の色)。"""
     f = F(BLACK, size)
     d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
@@ -179,7 +179,7 @@ def main():
     # 下の赤い文字：赤のグラデーション、白い太ふち、後ろに黒いもや
     size = c.get("bottom_size", 150)
     while True:
-        ti = text_img(c["bottom"], size, ((255, 45, 35), (175, 0, 0)), c.get("bottom_sx", 0.70), stroke=max(6, size // 12))
+        ti = text_img(c["bottom"], size, ((255, 80, 60), (125, 0, 0)), c.get("bottom_sx", 0.70), stroke=max(6, size // 12))
         if ti.width <= W - 16 or size < 40:
             break
         size -= 2

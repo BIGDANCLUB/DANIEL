@@ -9,7 +9,7 @@ python3 catmeme/jidaraku_30_kushikatsu.py → out/jidaraku_30_kushikatsu.mp4
 - 作り：jidaraku.STYLE = "ref2"（#29 府中と同じ）。家と道は新しい家（home2）
 - 写真（backgrounds/jidaraku/30_kushikatsu）：kt01_front 店の外・kt02_inside 店内のテーブル／
   f_dice サイコロ・f_highball ハイボール・f_mega メガハイボール・f_moriawase 串の盛り合わせ・f_benishoga 紅しょうが串・
-  f_potesara ポテサラ・f_cabbage キャベツ・f_sauce ソース。届くまでは STANDIN で仮の背景
+  f_potesara ポテサラ・f_nikusui 肉吸い（12/1 キャベツの代わり）・f_sauce ソース。12/1 届いた：盛り合わせ・紅しょうが串・ポテサラ・肉吸い・メガ。届くまでは STANDIN で仮の背景
 """
 import os
 
@@ -27,8 +27,8 @@ ROOM, NIGHT, MORNING = "h03_room_evening", "h04_room_night", "h02_room_morning"
 GENKAN, EVE = "h06_genkan", "h08_street_evening"
 FRONT, INSIDE = "kt01_front", "kt02_inside"
 J.STANDIN.update({FRONT: "bg13_izakaya", INSIDE: "bg13_izakaya"})
-DICE, HB, MEGA, MORI, BENI, POTE, CAB, SAUCE = ("f_dice", "f_highball", "f_mega", "f_moriawase", "f_benishoga", "f_potesara",
-                                                "f_cabbage", "f_sauce")
+DICE, HB, MEGA, MORI, BENI, POTE, NIKU, SAUCE = ("f_dice", "f_highball", "f_mega", "f_moriawase", "f_benishoga", "f_potesara",
+                                                 "f_nikusui", "f_sauce")
 J.SPOTS.update({
     "h03_room_evening": [(930, 790, 430), (1430, 700, 380), (640, 900, 400)],
     "h04_room_night": [(930, 790, 430), (1430, 700, 380), (640, 900, 400)],
@@ -102,8 +102,7 @@ def cuts():
         # ---- 串カツ ----
         s(INSIDE, "stare_big_eyes_tabby_kitten", "串カツが来た。", item=MORI),
         s(INSIDE, "read_book_orange_kitten", "ソースの二度漬けは、禁止。", item=SAUCE),
-        s(INSIDE, "talk_orange_white_sitting_cat", "足りないときは、キャベツですくってかける。", item=CAB),
-        s(INSIDE, "flip_emo_cat_hair", "これが大人のマナーだ。", item=CAB),
+        s(INSIDE, "flip_emo_cat_hair", "これが大人のマナーだ。", item=SAUCE),
         s(INSIDE, "eat_crunchy_cat_luna", "串カツをソースにくぐらせて……", item=MORI),
         s(INSIDE, "surprise_big_pupils_cat", "サクッ。", item=MORI),
         s(INSIDE, "dance_tabby_standing_cat", "衣が軽い。何本でもいける。", item=MORI),
@@ -111,7 +110,7 @@ def cuts():
         s(INSIDE, "stare_aloha_gray_cat", "見た目は、普通のポテサラ。", item=POTE),
         s(INSIDE, None, "……"),
         s(INSIDE, "scream_standing_marmot", "{r}ポテサラは、すごい。", item=POTE, se=DON),
-        s(INSIDE, "talk_orange_white_sitting_cat", "なめらかで、ちょっとだけ甘い。", item=POTE),
+        s(INSIDE, "talk_orange_white_sitting_cat", "ごろっとしたじゃがいもに、味玉まで。", item=POTE),
         s(INSIDE, "meow_gray_white_kitten", "ハイボールが止まらない。", item=HB),
         s(INSIDE, "eat_pop_cat", "そして、紅しょうが串。", item=BENI),
         s(INSIDE, "huh_goat_talks_to_huh_cat", "紅しょうがを、揚げる？", item=BENI),
@@ -166,6 +165,12 @@ def cuts():
         s(INSIDE, "laugh_laughing_dog", "なにを見ても、おもしろい。"),
         s(INSIDE, "eat_crunchy_cat_luna", "紅しょうが串を、もう1本。", item=BENI),
         s(INSIDE, "dance_koto_nai_cat", "やっぱり、うますぎる。", item=BENI),
+        s(INSIDE, "talk_orange_white_sitting_cat", "締めは、肉吸い。", item=NIKU),
+        s(INSIDE, "read_book_orange_kitten", "肉うどんの、うどん抜き。", item=NIKU),
+        s(INSIDE, "huh_huh_cat", "それはもう、ただの肉では？", item=NIKU),
+        s(INSIDE, "eat_crunchy_cat_luna", "だしを、ひと口。", item=NIKU),
+        s(INSIDE, "realize_wet_cat_stare", "…酔った胃に、しみる。", item=NIKU),
+        s(INSIDE, "dance_three_kittens", "とろっとした豆腐と、甘い牛肉。", item=NIKU),
         s(INSIDE, "sleepy_sleepy_cat", "お会計。"),
         s(INSIDE, "money_counting_orange_cat", "ハイボール代だけで、半分以上。"),
         s(INSIDE, "talk_orange_white_sitting_cat", "チンチロで得をしたのか、"),

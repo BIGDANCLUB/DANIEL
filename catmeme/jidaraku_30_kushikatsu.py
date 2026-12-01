@@ -26,7 +26,7 @@ J.BGS += [os.path.join(J.HERE, "backgrounds", "jidaraku")]
 ROOM, NIGHT, MORNING = "h03_room_evening", "h04_room_night", "h02_room_morning"
 GENKAN, EVE = "h06_genkan", "h08_street_evening"
 FRONT, INSIDE = "kt01_front", "kt02_inside"
-J.STANDIN.update({FRONT: "bg13_izakaya", INSIDE: "bg13_izakaya"})
+# J.STANDIN.update({FRONT: "bg13_izakaya", INSIDE: "bg13_izakaya"})
 DICE, HB, MEGA, MORI, BENI, POTE, NIKU, SAUCE = ("f_dice", "f_highball", "f_mega", "f_moriawase", "f_benishoga", "f_potesara",
                                                  "f_nikusui", "f_sauce")
 J.SPOTS.update({

@@ -135,7 +135,7 @@ def sub_ref2(t, size=128):   # 12/1 参考どおり大きく（11字で画面の
     if w > 1820 and size > 50:
         return sub_ref2(("{r}" if red else "") + t, int(size * 1820 / w))
     if SUB_INK == "black":
-        ink, edge, st = ((215, 25, 25) if red else (45, 45, 48)), (255, 255, 255), max(10, int(size * 0.15))   # 12/1 参考どおり白いふちを太く
+        ink, edge, st = ((215, 25, 25) if red else (45, 45, 48)), (255, 255, 255), max(8, int(size * 0.10))   # 12/1 白いふち（字と字の間がくっきり見える太さ）
     else:
         ink, edge, st = (RED if red else (255, 255, 255)), (0, 0, 0), 8
     lh, pad = int(size * 1.18), int(36 + size * 0.25)
@@ -144,13 +144,13 @@ def sub_ref2(t, size=128):   # 12/1 参考どおり大きく（11字で画面の
     # 12/1 ユーザー指定（参考）：白いふちの外側が淡く薄く広がる（白い光）。影は使わない
     gl = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     dg = ImageDraw.Draw(gl)
-    gw = st + max(8, int(size * 0.14))
+    gw = st + max(5, int(size * 0.08))
     for i, ln in enumerate(lines):
         x = pad + (w - d0.textlength(ln, font=f)) / 2
         dg.text((x, pad + i * lh), ln, font=f, fill=edge + (255,), stroke_width=gw, stroke_fill=edge + (255,))
-    gl = gl.filter(ImageFilter.GaussianBlur(max(6, size * 0.09)))
+    gl = gl.filter(ImageFilter.GaussianBlur(max(5, size * 0.07)))
     a = np.asarray(gl).copy()
-    a[..., 3] = (a[..., 3].astype(np.float32) * 0.85).astype(np.uint8)
+    a[..., 3] = (a[..., 3].astype(np.float32) * 0.5).astype(np.uint8)
     im = Image.fromarray(a)
     d = ImageDraw.Draw(im)
     for i, ln in enumerate(lines):

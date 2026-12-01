@@ -184,7 +184,7 @@ def main():
     size = c.get("bottom_size", 150)
     red = ((255, 50, 28), (110, 0, 3))
     while True:
-        st = max(6, size // 12)
+        st = max(5, size // 15)
         natw = text_img(c["bottom"], size, red, 1.0, stroke=st).width
         sx = (W - 2 * c.get("bottom_side", 6)) / natw
         if sx >= 0.55 or size < 40:

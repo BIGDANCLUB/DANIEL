@@ -1,4 +1,4 @@
-"""Google ドライブの「リンクを知っている全員」フォルダから、絵を images/ に取りこむ（新しいもの・変わったものだけ）。
+"""Google ドライブの「リンクを知っている全員」フォルダから、絵を images/、動画（.mp4）を clips/ に取りこむ（新しいもの・変わったものだけ）。
 
 usage: python3 gdrive_pull.py ep01 <フォルダのURLかID>
 """
@@ -31,12 +31,15 @@ def main():
     files = list_folder(fid)
     new = 0
     for gid, name in files:
-        if not re.search(r"\.(png|jpe?g|webp)$", name, re.I):
-            print("  とばす（絵ではない）:", name)
+        is_clip = bool(re.search(r"\.mp4$", name, re.I))
+        if not is_clip and not re.search(r"\.(png|jpe?g|webp)$", name, re.I):
+            print("  とばす（絵・動画ではない）:", name)
             continue
-        if log.get(name) == gid and os.path.exists(os.path.join(dst, name)):
+        if log.get(name) == gid and (os.path.exists(os.path.join(dst, name)) or os.path.exists(os.path.join(ep, "clips", name))):
             continue
-        out = os.path.join(dst, name)
+        d2 = os.path.join(ep, "clips") if is_clip else dst
+        os.makedirs(d2, exist_ok=True)
+        out = os.path.join(d2, name)
         url = f"https://drive.usercontent.google.com/download?id={gid}&export=download&confirm=t"
         r = subprocess.run(["curl", "-sL", "-m", "300", "-o", out + ".part", "-w", "%{http_code}", url], capture_output=True, text=True)
         head = open(out + ".part", "rb").read(16) if os.path.exists(out + ".part") else b""

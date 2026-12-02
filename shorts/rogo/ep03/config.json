@@ -79,5 +79,7 @@
   "engine": "gemini",
   "tts_model": "gemini-3.8-flash-tts",
   "tts_batch": 12,
-  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。"
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+  "pan": true,
+  "clips": true
 }

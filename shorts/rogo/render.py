@@ -365,6 +365,47 @@ def layout(c, pos):
     return els
 
 
+def find_clips(ep, iid):
+    """MiniMax H3 などで作った動画クリップ。<ID>.mp4 に、続きの <ID>_b.mp4, <ID>_c.mp4 … をつなげて使う。"""
+    d = os.path.join(ep, "clips")
+    out = []
+    if not iid or not os.path.isdir(d):
+        return out
+    for suf in [""] + ["_" + ch for ch in "bcdefgh"]:
+        p = os.path.join(d, f"{iid}{suf}.mp4")
+        if os.path.exists(p):
+            out.append(p)
+        elif suf:
+            break
+    return out
+
+
+_clip_cache = {}
+
+
+def load_clip(paths, fps):
+    """クリップを fps のコマに直して、1920x1080 より少し大きめ（ズーム用）の生データとしてディスクに置く。"""
+    key = tuple((p, os.path.getmtime(p)) for p in paths) + (fps,)
+    if key in _clip_cache:
+        return _clip_cache[key]
+    import tempfile
+    BW, BH = int(W * 1.06), int(H * 1.06)
+    tmp = tempfile.NamedTemporaryFile(prefix="clip_", suffix=".raw", delete=False, dir=os.environ.get("TMPDIR"))
+    tmp.close()
+    with open(tmp.name, "wb") as f:
+        for p in paths:
+            r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf",
+                                f"fps={fps},scale={BW}:{BH}:force_original_aspect_ratio=increase,crop={BW}:{BH}",
+                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=f)
+    n = os.path.getsize(tmp.name) // (BW * BH * 3)
+    arr = np.memmap(tmp.name, dtype=np.uint8, mode="r", shape=(n, BH, BW, 3)) if n else None
+    _clip_cache[key] = arr
+    return arr
+
+
+MOTIONS = ["zin", "left", "up", "zout", "right", "down"]
+
+
 class CutRenderer:
     def __init__(self, ep, cfg, pos, desc, cuts, i):
         self.c = c = cuts[i]
@@ -379,11 +420,15 @@ class CutRenderer:
             self.bg = None
         else:
             self.slides = None
-            self.bg = load_bg(ep, c["img"], desc.get(c["img"], ""))
+            self.clip = None
+            self.bg = load_bg(ep, c["img"], desc.get(c["img"], ""), scale=1.12 if cfg.get("pan") else 1.06)
             self.els = layout(c, pos)
             run = [x for x in cuts if x["run"] == c["run"]]
             self.rs, self.re = run[0]["vs"], run[-1]["ve"]
             self.zin = (c["run"] % 2 == 0)
+            self.motion = MOTIONS[c["run"] % len(MOTIONS)] if cfg.get("pan") else ("zin" if self.zin else "zout")
+            cl = find_clips(ep, c["img"]) if cfg.get("clips", True) else []
+            self.clip = load_clip(cl, self.fps) if cl else None
         self.prev = None
         if i > 0 and c["new_img"]:
             p = CutRenderer(ep, cfg, pos, desc, cuts, i - 1) if cuts[i - 1].get("img") or cuts[i - 1].get("slide") else None
@@ -402,13 +447,36 @@ class CutRenderer:
         p = (t - self.rs) / max(self.re - self.rs, 1e-3)
         p = min(max(p, 0), 1)
         p = p * p * (3 - 2 * p)
-        z = 1.0 + 0.05 * (p if self.zin else 1 - p)
-        BW, BH = self.bg.size
-        cw, ch = BW / 1.06 / z * 1.0, BH / 1.06 / z
-        cw, ch = W * (BW / W) / (1.06 * z) * 1.0, H * (BH / H) / (1.06 * z)
-        cx, cy = BW / 2, BH / 2
+        src = self.bg
+        if self.clip is not None and len(self.clip):
+            k = int((t - self.rs) * self.fps)
+            k = min(max(k, 0), len(self.clip) - 1)
+            src = Image.fromarray(np.asarray(self.clip[k]))
+            # 動画が終わったあとは、最後のコマをゆっくり寄せて続ける
+            clen = len(self.clip) / self.fps
+            hold = max(0.0, (t - self.rs) - clen)
+            rest = max(self.re - self.rs - clen, 1e-3)
+            q = min(hold / rest, 1.0)
+            z = 1.0 + 0.03 * q
+            BW, BH = src.size
+            cw, ch = W * (BW / W) / (1.06 * z), H * (BH / H) / (1.06 * z)
+            box = (BW / 2 - cw / 2, BH / 2 - ch / 2, BW / 2 + cw / 2, BH / 2 + ch / 2)
+            return src.resize((W, H), Image.BILINEAR, box=box).convert("RGBA")
+        BW, BH = src.size
+        m = self.motion
+        if m in ("zin", "zout"):
+            z = 1.0 + 0.05 * (p if m == "zin" else 1 - p)
+            cw, ch = W * (BW / W) / (1.06 * z), H * (BH / H) / (1.06 * z)
+            cx, cy = BW / 2, BH / 2
+        else:
+            # 上下左右にゆっくり動かす（余白の範囲で）
+            cw, ch = W, H
+            mx, my = (BW - W) / 2, (BH - H) / 2
+            d = (p - 0.5) * 2 * 0.9
+            cx = BW / 2 + (d * mx if m == "right" else -d * mx if m == "left" else 0)
+            cy = BH / 2 + (d * my if m == "down" else -d * my if m == "up" else 0)
         box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
-        return self.bg.resize((W, H), Image.BILINEAR, box=box).convert("RGBA")
+        return src.resize((W, H), Image.BILINEAR, box=box).convert("RGBA")
 
     def frame(self, t):
         im = self.base(t)
@@ -439,12 +507,14 @@ def cut_hash(ep, c, pos):
         if iid:
             p = find_image(ep, iid)
             h.update((p + str(os.path.getmtime(p))).encode() if p else b"none")
+    for p in find_clips(ep, c.get("img")):
+        h.update((p + str(os.path.getmtime(p))).encode())
     return h.hexdigest()[:10]
 
 
 def render_cut(ep, cfg, pos, desc, cuts, i, segdir):
     c = cuts[i]
-    hsh = cut_hash(ep, c, pos)
+    hsh = cut_hash(ep, c, pos) + ("p" if cfg.get("pan") else "")
     out = os.path.join(segdir, f"{i:03d}_{hsh}.mp4")
     if os.path.exists(out):
         return out, False

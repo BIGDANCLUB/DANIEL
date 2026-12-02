@@ -52,7 +52,7 @@ TL = [
 END = _T[6] + 8.94
 YAPA = 0.55   # うっとり猫の素材で「ヤパーパ」が始まる秒（12/2 Gemini で確認：0.6〜1.8秒）
 BGM = os.path.join(HERE, "bgm", "Not_Sure_Not_Care_60s.mp3")
-SES = [(_T[6], "anime_conan_hirameki_remix_c", -2)]   # 12/2 ユーザー指定：驚く所でコナン連打
+SES = [(_T[6], "anime_conan_hirameki_idea_realize_truth", -2)]   # 12/2 ユーザー指定：コナンは単発   # 12/2 ユーザー指定：驚く所でコナン連打
 
 
 def text_img(t, size, fill, st=None, align="left"):
@@ -177,7 +177,7 @@ def main(out_path):
     for j, (t, se, g) in enumerate(SES):
         f = next(os.path.join(HERE, "se", se + e) for e in (".mp3", ".wav") if os.path.exists(os.path.join(HERE, "se", se + e)))
         ins += ["-i", f]
-        fl.append(f"[{j + 1}]atempo=0.85,volume={g}dB,adelay={int(t * 1000)}|{int(t * 1000)}[s{j}]")   # 12/2 コナン連打を少し遅く
+        fl.append(f"[{j + 1}]volume={g}dB,adelay={int(t * 1000)}|{int(t * 1000)}[s{j}]")   # 12/2 コナン連打を少し遅く
     fl.append("[b]" + "".join(f"[s{j}]" for j in range(len(SES))) + f"amix=inputs={len(SES) + 1}:normalize=0[o]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[o]", "-t", f"{END}",
                     "-ar", "44100", "-ac", "2", wav], check=True)

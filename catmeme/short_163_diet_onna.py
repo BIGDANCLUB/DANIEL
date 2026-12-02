@@ -135,20 +135,20 @@ def main(out_path):
         im = base_img(ph)
         p = photo(ph) if ph else None
         if p is not None:
-            p = fit(p, 400, 600)
-            im.alpha_composite(p, (int(760 - p.width / 2), int(1360 - p.height)))
+            p = fit(p, 400, 480)
+            im.alpha_composite(p, (int(760 - p.width / 2), int(1225 - p.height)))   # 12/2 お店のカウンターの上に乗せる
         statics.append(np.asarray(im.convert("RGB"))[:, :, ::-1].astype(np.float32) / 255)
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # 文字は猫の上に重ねる
         if cap:
             c = text_img(cap, 112 if "\n" not in cap else 82, WHITE, st=8)   # 参考：1行は大きく・2行は小さめ
             c = fit(c, 560, 260) if c.width > 560 else c
-            im.alpha_composite(c, (45, 745 - c.height))
+            im.alpha_composite(c, (45, 700 - c.height))
         if top:
             t = text_img(top, 86 if len(top) < 10 else 62, YEL, st=8)
-            im.alpha_composite(t, (min(W - t.width - 20, int(790 - t.width / 2)), 765))
+            im.alpha_composite(t, (min(W - t.width - 20, int(790 - t.width / 2)), 715))
         if lab:
             lb = text_img(lab, 84 if len(lab) < 8 else 64, WHITE, st=8)
-            im.alpha_composite(lb, (W - lb.width - 15, 1340))
+            im.alpha_composite(lb, (W - lb.width - 15, 1170))
         overs.append(R.to_np(im))
         clips.setdefault(cat, R.Clip(cat))
         if lab == "彼氏":
@@ -203,7 +203,7 @@ def main(out_path):
             first = k
         seg_t0.setdefault(first, starts[first])
         lt = t - starts[first]
-        for cname, (cx, bottom, h) in ([(cat, (265, 1385, 600))] + ([(BOY_CAT, (735, 1330, 440))] if lab == "彼氏" else [])):
+        for cname, (cx, bottom, h) in ([(cat, (265, 1240, 530))] + ([(BOY_CAT, (760, 1240, 420))] if lab == "彼氏" else [])):
             fr, a = clips[cname].frame(lt + (0.0 if cname == NO_CAT else YAPA if cname == LOVE_CAT else 0.2))   # マーモットは叫びと絵をそろえる
             y0, y1, x0, x1 = I.clip_bbox(cname)
             fr, a = fr[y0:y1, x0:x1], a[y0:y1, x0:x1]

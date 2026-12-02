@@ -25,7 +25,7 @@ def cuts():
         ('50回', 'surprise_big_pupils_cat', '呪文？', 'sad_black_dog', '休みの日に\n家族にも'),
         ('100回', 'scream_standing_marmot', 'ギネス\n申請する', 'stare_lying_tabby_cat', '寝言で\nお疲れ様です'),
         ('定時後', 'dance_edm_cat', 'もう家', 'despair_dramatic_kitten', 'お先に\n失礼します\n（言えない）'),
-        ('退職日', 'blank_black_cat_zoning_out', '（失神）', 'dance_filmed_by_gray_cat', '本当に\nお疲れ様でした'),
+        ('退職日', 'blank_black_cat_zoning_out', '（失神）', 'dance_filmed_by_gray_cat', 'おつ～ｗｗｗ'),
     ]
     return Wd.vs_rows(ST, rows, heads=('日本', '世界'))
 

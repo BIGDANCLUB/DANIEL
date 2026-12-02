@@ -871,7 +871,7 @@ def dedupe(cs, key="cats"):
     def names(c):
         return {q["a"] for q in c.get(key, []) if q.get("a")}
     for i in range(1, len(cs)):
-        if cs[i].get("kind") == "split":   # 左右くらべは同じ猫が残るのが演出
+        if cs[i].get("kind") == "split" or cs[i].get("keep_cat"):   # 左右くらべ・同じ人物が続く場面（12/2 ずるいのは誰？）は同じ猫のまま
             continue
         prev = names(cs[i - 1])
         nxt = names(cs[i + 1]) if i + 1 < len(cs) else set()

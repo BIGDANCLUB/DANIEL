@@ -25,7 +25,7 @@ def cuts():
         ('2日後', 'sad_looking_away_tabby', 'やっと\n普通のごはん', 'calmdown_dancing_cat', 'なにそれ'),
         ('3日後', 'stand_real_sheep', '筋肉痛まで\n来る', 'shady_dancing_man', '次の飲み会\n予約'),
         ('1週間後', 'realize_wet_cat_stare', 'お酒\nやめます', 'dance_white_dog', '週3で\n忘年会'),
-        ('本音', 'snore_snoring_dog', '飲み会は\n1次会まで', 'dance_filmed_by_gray_cat', '二日酔いって\nなに？'),
+        ('本音', 'snore_snoring_dog', '飲み会は\n1次会まで\n(金ないねん)', 'dance_filmed_by_gray_cat', '12月は大体\n二日酔い'),
     ]
     return Wd.vs_rows(ST, rows, heads=('20代', '40代'))
 

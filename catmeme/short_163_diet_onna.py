@@ -164,7 +164,7 @@ def main(out_path):
     lv = R.cat_audio(LOVE_CAT)   # 12/2 ユーザー指定：うっとり猫の声も入れる
     full = np.zeros((int(END * R.SR) + R.SR, 2), np.float32)
     full[:len(au)] += au
-    ha = R.cat_audio(HIT_CAT)
+    ha = R.cat_audio(BOY_CAT)[int(0.2 * R.SR):]   # 12/2 ユーザー指定：彼氏の場面は DJ 猫の曲を流す（絵と同じ所から）
     j0, j1 = int(TL[4][0] * R.SR), int(TL[6][0] * R.SR)
     ha = np.tile(ha, ((j1 - j0) // len(ha) + 1, 1))[: j1 - j0].copy()
     ha[-int(0.1 * R.SR):] *= np.linspace(1, 0, int(0.1 * R.SR))[:, None]

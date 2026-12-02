@@ -29,7 +29,7 @@ D = os.path.join(HERE, "backgrounds", "shorts_pic", "163_diet")
 STAND_BG = os.path.join(HERE, "backgrounds", "jidaraku", "home2", "h01_room_day.png")
 YEL, WHITE, BLACK = (255, 224, 0), (255, 255, 255), (0, 0, 0)
 TITLE = ([("女性の", (255, 224, 0)), ("ダイエット", (230, 30, 30))], [("あるある", (255, 224, 0))])   # 12/2 ユーザー指定：ダイエットは赤
-NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "flip_emo_cat_hair", "confused_i_dont_know_cat", "happy_hamster_open_arms"   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
+NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "cocky_dj_cat", "confused_i_dont_know_cat", "sleepy_old_memories_cat"   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
 NO = "太るでしょ！"   # 参考「高すぎる！」と同じくらい短く
 # (始まり秒, 猫, 字幕, 写真, 上の黄色い文字, 右下の名前)　参考と同じ時刻
 TL = [
@@ -45,6 +45,7 @@ TL = [
 ]
 END = 15.47
 BGM = os.path.join(HERE, "bgm", "Not_Sure_Not_Care_60s.mp3")
+SES = [(8.53, "anime_conan_hirameki_remix_c", -2)]   # 12/2 ユーザー指定：驚く所でコナン連打
 
 
 def text_img(t, size, fill, st=None, align="left"):
@@ -140,7 +141,13 @@ def main(out_path):
         if lab == "彼氏":
             clips.setdefault(BOY_CAT, R.Clip(BOY_CAT))
     wav = out_path + ".wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", BGM, "-t", f"{END}", "-af", f"volume=-6dB,afade=t=out:st={END - 0.6}:d=0.6",
+    ins, fl = ["-i", BGM], [f"[0]volume=-6dB,atrim=0:{END},afade=t=out:st={END - 0.6}:d=0.6[b]"]
+    for j, (t, se, g) in enumerate(SES):
+        f = next(os.path.join(HERE, "se", se + e) for e in (".mp3", ".wav") if os.path.exists(os.path.join(HERE, "se", se + e)))
+        ins += ["-i", f]
+        fl.append(f"[{j + 1}]volume={g}dB,adelay={int(t * 1000)}|{int(t * 1000)}[s{j}]")
+    fl.append("[b]" + "".join(f"[s{j}]" for j in range(len(SES))) + f"amix=inputs={len(SES) + 1}:normalize=0[o]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[o]", "-t", f"{END}",
                     "-ar", "44100", "-ac", "2", wav], check=True)
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                              "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",

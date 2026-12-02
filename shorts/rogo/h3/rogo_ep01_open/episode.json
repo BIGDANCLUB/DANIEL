@@ -1,0 +1,65 @@
+{
+  "id": "rogo_ep01_open",
+  "title": "老後の失敗談 第1話 冒頭1分（850万円の、畑つきの家）",
+  "format": { "h3": { "width": 1344, "height": 768 } },
+  "sections": [
+    {
+      "id": "A01_village_winter",
+      "label": "早春の山あいの集落（0:00〜0:03 と 0:49〜0:55 で使う）",
+      "duration": 8,
+      "video_prompt": "Slow horizontal pan to the right across the quiet mountain village. Light snowflakes drift down, thin smoke rises from a farmhouse chimney, morning mist moves slowly over the terraced fields. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet early-spring mountain morning: soft wind, distant birds, faint dripping of melting snow, without intelligible words or music."
+    },
+    {
+      "id": "A02_kakeibo_freeze",
+      "label": "夜の台所で家計簿を持って固まる誠（0:03〜0:13）",
+      "duration": 10,
+      "video_prompt": "Static camera with a very slow push-in toward the man. He stays frozen holding the notebook, his hands tremble slightly, he blinks once slowly, the hanging lamp sways gently and the light flickers a little. Movement starts immediately in the first frame.",
+      "soundscape": "Silent night kitchen: a ticking wall clock, the low hum of a refrigerator, a faint creak of the lamp, without intelligible words or music."
+    },
+    {
+      "id": "A03_kakeibo_closeup",
+      "label": "誠の顔のアップ（0:13〜0:20）",
+      "duration": 6,
+      "video_prompt": "Slow push-in on the man's face. His eyes widen slightly in shock, his lips tremble, his glasses catch the lamp light. Movement starts immediately in the first frame.",
+      "soundscape": "Near silence with a ticking clock and a faint shaky breath, without intelligible words or music."
+    },
+    {
+      "id": "A04_flyer",
+      "label": "物件チラシ（0:20〜0:28）",
+      "duration": 8,
+      "video_prompt": "Slow overhead tracking shot gliding across the real-estate flyer on the wooden table, from the farmhouse photo toward the big price. The paper edge lifts very slightly in a draft. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet room tone, a soft rustle of paper, a pencil rolling slightly on the table, without intelligible words or music."
+    },
+    {
+      "id": "A04_flyer_b",
+      "label": "A04 の続き（0:28〜0:36）",
+      "start_from": "A04_flyer",
+      "duration": 8,
+      "video_prompt": "Continue the slow overhead glide, easing to a stop over the calculator and pencil beside the flyer. Very subtle lamp light flicker.",
+      "soundscape": "Quiet room tone and a faint ticking clock, without intelligible words or music."
+    },
+    {
+      "id": "A05_wife_smiles",
+      "label": "固まる誠と、となりで笑う典子（0:36〜0:44）",
+      "duration": 8,
+      "video_prompt": "Static medium shot with a gentle slow push-in. The wife smiles softly and adjusts the folded old paper in her hands; the husband stays frozen staring at the notebook, then slowly turns his eyes toward her. Movement starts immediately in the first frame.",
+      "soundscape": "Night kitchen ambience, the ticking clock, the rustle of old paper, a soft breath like a quiet chuckle, without intelligible words or music."
+    },
+    {
+      "id": "A05_wife_smiles_b",
+      "label": "A05 の続き（0:44〜0:49）",
+      "start_from": "A05_wife_smiles",
+      "duration": 5,
+      "video_prompt": "Hold on both of them. The wife keeps smiling warmly; the lamp light sways slightly. Very subtle motion only.",
+      "soundscape": "Quiet night kitchen with the ticking clock, without intelligible words or music."
+    },
+    {
+      "id": "B01_factory",
+      "label": "工場の検査室でノギスを使う誠（0:55〜1:05）",
+      "duration": 10,
+      "video_prompt": "Slow push-in toward the man at the inspection bench. He carefully slides the vernier caliper over a small metal part, reads it closely, and sets the part down precisely. Workers move softly in the blurred background. Movement starts immediately in the first frame.",
+      "soundscape": "Factory inspection room: distant machine hum, soft metallic clicks, fluorescent light buzz, without intelligible words or music."
+    }
+  ]
+}

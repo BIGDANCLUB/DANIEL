@@ -1,0 +1,83 @@
+{
+  "title": "1日8千円の、お遍路",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "正雄": {
+      "id": 53,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "正雄（夫）",
+      "gemini": "Umbriel",
+      "style": "# AUDIO PROFILE\n66歳の日本人男性。元中学校の体育教師。体力自慢で負けず嫌い、少し頑固。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。得意げなときだけ少し張る。語尾の力を抜く。"
+    },
+    "春江": {
+      "id": 109,
+      "speed": 1.0,
+      "pitch": -0.02,
+      "name": "春江（妻）",
+      "gemini": "Callirrhoe",
+      "style": "# AUDIO PROFILE\n63歳の日本人女性。元図書館の司書。物知りで落ち着いているが、茶目っ気がある。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく。"
+    },
+    "坂本": {
+      "gemini": "Charon",
+      "name": "坂本（先達72歳）",
+      "style": "# AUDIO PROFILE\n72歳の日本人男性。四国のお遍路を13回歩いている。のんびりとした関西なまりで、深みのある落ち着いた声。\n### DIRECTOR'S NOTES\nゆっくり、穏やかに。"
+    },
+    "キヨ": {
+      "gemini": "Vindemiatrix",
+      "name": "キヨ（みかん農家80歳）",
+      "style": "# AUDIO PROFILE\n80歳の日本人女性。愛媛のみかん農家のおばあさん。伊予弁で、陽気で温かい。\n### DIRECTOR'S NOTES\nゆっくり、楽しそうに。"
+    },
+    "女将": {
+      "gemini": "Laomedeia",
+      "name": "宿の女将",
+      "style": "# AUDIO PROFILE\n50代の日本人女性。民宿の女将。丁寧で申し訳なさそうな話し方。"
+    },
+    "先生": {
+      "gemini": "Fenrir",
+      "name": "整骨院の先生",
+      "style": "# AUDIO PROFILE\n50代の日本人男性。高知の整骨院の先生。土佐なまりで気さく、はっきり言う。"
+    },
+    "近所の人": {
+      "gemini": "Puck",
+      "name": "近所の人",
+      "style": "# AUDIO PROFILE\n40代の日本人男性。明るく人なつっこい。"
+    },
+    "娘": {
+      "gemini": "Aoede",
+      "name": "娘",
+      "style": "# AUDIO PROFILE\n35歳の日本人女性。東京で働く娘。テンポが速く、父親にはずけずけ言う。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "白衣と金剛杖"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。"
+}

@@ -29,23 +29,27 @@ D = os.path.join(HERE, "backgrounds", "shorts_pic", "163_diet")
 STAND_BG = os.path.join(HERE, "backgrounds", "jidaraku", "home2", "h01_room_day.png")
 YEL, WHITE, BLACK = (255, 224, 0), (255, 255, 255), (0, 0, 0)
 TITLE = ([("女性の", (255, 224, 0)), ("ダイエット", (230, 30, 30))], [("あるある", (255, 224, 0))])   # 12/2 ユーザー指定：ダイエットは赤
-NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "cocky_dj_cat", "confused_i_dont_know_cat", "yell_orange_fat_cat"   # 12/2：うっとり猫は参考と同じ猫   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
+NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "slap_cat_slaps_kitten", "confused_i_dont_know_cat", "yell_orange_fat_cat"   # 12/2：うっとり猫は参考と同じ猫   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
 NO = "太るでしょ！"   # 参考「高すぎる！」と同じくらい短く
 # (始まり秒, 猫, 字幕, 写真, 上の黄色い文字, 右下の名前)　参考と同じ時刻
+import render as _R
+_L = len(_R.cat_audio("scream_standing_marmot")) / _R.SR   # マーモットの叫び1回分（約1.21秒）
+# 12/2 ユーザー指定：マーモットの叫びに合わせて次の品物へ（叫び1回＝品物1つ。参考の約1.3秒とほぼ同じ）。彼氏の場面は叫び3回分（参考 3.13秒）
+_T = [0, _L, 2 * _L, 3 * _L, 4 * _L, 5 * _L, 7 * _L]
 TL = [
-    (0.00, NO_CAT, NO, "p_karaage", "約450kcal", "からあげ5個"),
-    (1.53, NO_CAT, NO, "p_rice", "約250kcal", "白ごはん1杯"),
-    (2.80, NO_CAT, NO, "p_shari", "約40kcal", "寿司のシャリ1貫"),
-    (4.13, NO_CAT, NO, "p_ramen", "約900kcal", "豚骨ラーメン"),
-    (5.40, NO_CAT, NO, None, "深夜ラーメン行こww", "彼氏"),
-    (6.47, NO_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
-    (8.53, WOW_CAT, None, "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
-    (11.13, LOVE_CAT, "めっちゃ\n映える！！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
-    (13.83, LOVE_CAT, "これだけは\n絶対飲むわ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (_T[0], NO_CAT, NO, "p_karaage", "約450kcal", "からあげ5個"),
+    (_T[1], NO_CAT, NO, "p_rice", "約250kcal", "白ごはん1杯"),
+    (_T[2], NO_CAT, NO, "p_shari", "約40kcal", "寿司のシャリ1貫"),
+    (_T[3], NO_CAT, NO, "p_ramen", "約900kcal", "豚骨ラーメン"),
+    (_T[4], NO_CAT, NO, None, "深夜ラーメン行こww", "彼氏"),
+    (_T[5], NO_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
+    (_T[6], WOW_CAT, None, "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (_T[6] + 2.60, LOVE_CAT, "めっちゃ\n映える！！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (_T[6] + 5.30, LOVE_CAT, "これだけは\n絶対飲むわ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
 ]
-END = 15.47
+END = _T[6] + 6.94
 BGM = os.path.join(HERE, "bgm", "Not_Sure_Not_Care_60s.mp3")
-SES = [(8.53, "anime_conan_hirameki_remix_c", -2)]   # 12/2 ユーザー指定：驚く所でコナン連打
+SES = [(_T[6], "anime_conan_hirameki_remix_c", -2)]   # 12/2 ユーザー指定：驚く所でコナン連打
 
 
 def text_img(t, size, fill, st=None, align="left"):
@@ -148,6 +152,13 @@ def main(out_path):
     au = np.tile(au, (ln // len(au) + 1, 1))[:ln] if au.ndim == 2 else np.tile(au, ln // len(au) + 1)[:ln]
     fo = int(0.15 * R.SR)
     au[-fo:] *= np.linspace(1, 0, fo)[:, None] if au.ndim == 2 else np.linspace(1, 0, fo)
+    lv = R.cat_audio(LOVE_CAT)   # 12/2 ユーザー指定：うっとり猫の声も入れる
+    full = np.zeros((int(END * R.SR) + R.SR, 2), np.float32)
+    full[:len(au)] += au
+    i0 = int(TL[7][0] * R.SR)
+    seg = lv[: len(full) - i0]
+    full[i0:i0 + len(seg)] += seg
+    au = full
     cat_wav = out_path + ".cat.f32"
     au.astype(np.float32).tofile(cat_wav)
     ins, fl = ["-f", "f32le", "-ar", str(R.SR), "-ac", "2", "-i", cat_wav], [f"[0]apad=whole_dur={END}[b]"]
@@ -172,11 +183,11 @@ def main(out_path):
         first = next(i for i in range(k + 1) if all(TL[j][1] == cat for j in range(i, k + 1)))
         seg_t0.setdefault(first, starts[first])
         lt = t - starts[first]
-        for cname, (cx, bottom, h) in ([(cat, (265, 1385, 600))] + ([(BOY_CAT, (790, 1330, 460))] if lab == "彼氏" else [])):
-            fr, a = clips[cname].frame(lt + 0.2)
+        for cname, (cx, bottom, h) in ([(cat, (265, 1385, 600))] + ([(BOY_CAT, (735, 1330, 440))] if lab == "彼氏" else [])):
+            fr, a = clips[cname].frame(lt + (0.0 if cname == NO_CAT else 0.2))   # マーモットは叫びと絵をそろえる
             y0, y1, x0, x1 = I.clip_bbox(cname)
             fr, a = fr[y0:y1, x0:x1], a[y0:y1, x0:x1]
-            s = min(h / fr.shape[0], 500 / fr.shape[1])
+            s = min(h / fr.shape[0], (560 if cname == BOY_CAT else 500) / fr.shape[1])
             w2, h2 = max(1, int(fr.shape[1] * s)), max(1, int(fr.shape[0] * s))
             fr = cv2.resize(fr, (w2, h2), interpolation=cv2.INTER_AREA)
             a = cv2.resize(a.astype(np.float32), (w2, h2), interpolation=cv2.INTER_AREA)

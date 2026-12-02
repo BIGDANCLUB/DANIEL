@@ -1,0 +1,174 @@
+"""ショート163：女がダイエットする時 大体こんな感じ（12/2 ユーザー指定：参考ショート「男がお金を使う時 大体こんな感じ」の型を完璧にまねる）。15.5秒。
+
+python3 catmeme/short_163_diet_onna.py → out/short_163_diet_onna.mp4
+- 参考（ほのぼの猫ミーム「男のお金の使い方ってこんな感じww」300万回）の作り（12/2 コマ送りで測った）：
+  背景＝リビングのグレーのソファの写真を全面／上に黒い帯＋黄色い2行のタイトル／左に猫（白いふち）／右に品物の写真（ふちなし）／
+  品物の上に黄色い値段／猫の上に白い字幕（黒いふち）／品物によって右下に白い名前
+  時間：品物4つを約1.3秒ずつ（0〜1.53・〜2.80・〜4.13・〜5.40）同じ猫で「高すぎる！」→
+  5.40〜8.53 女の子（「全部奢りでww」）・6.47 で字幕が「彼女を作る余裕なんてない」に変わる →
+  8.53〜15.47 ゲーミングPC 30万円：8.53〜11.13 驚く猫（字幕なし）→ 11.13 うっとりの猫「めちゃくちゃ安いじゃん！」→ 13.83「これだけは絶対買うわ！」
+  切り替えはすべてカット（つなぎの演出なし）。声なし・明るいコミカルな BGM
+- 12/2 ユーザー指定：ラーメン（豚骨）・からあげ・寿司のシャリは拒否、タピオカミルクティーとスタバの新作フラペチーノにはメロメロ。カロリー表示
+- カロリーはだいたいの目安（概要欄に注意書き）。オチ：タピオカ＋フラペチーノで豚骨ラーメンと同じくらい
+- 写真（backgrounds/shorts_pic/163_diet）：bg_sofa（リビング・グレーのソファ）・p_karaage・p_shari・p_rice・p_ramen・p_tapioca・p_frappe。
+  届くまでは仮（手もちの部屋の絵・写真なし）
+"""
+import os
+import subprocess
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import income_short as I
+import render as R
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H, FPS = 1080, 1920, 30
+D = os.path.join(HERE, "backgrounds", "shorts_pic", "163_diet")
+STAND_BG = os.path.join(HERE, "backgrounds", "jidaraku", "home2", "h01_room_day.png")
+YEL, WHITE, BLACK = (255, 224, 0), (255, 255, 255), (0, 0, 0)
+TITLE = ("女がダイエットする時", "大体こんな感じ")
+NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "meow_ragdoll_chubby_cat", "rizz_cat_rizz", "surprise_big_pupils_cat", "sleepy_old_memories_cat"
+NO = "太るでしょ！"   # 参考「高すぎる！」と同じくらい短く
+# (始まり秒, 猫, 字幕, 写真, 上の黄色い文字, 右下の名前)　参考と同じ時刻
+TL = [
+    (0.00, NO_CAT, NO, "p_karaage", "約450kcal", "からあげ5個"),
+    (1.53, NO_CAT, NO, "p_rice", "約250kcal", "白ごはん1杯"),
+    (2.80, NO_CAT, NO, "p_shari", "約40kcal", "寿司のシャリ1貫"),
+    (4.13, NO_CAT, NO, "p_ramen", "約900kcal", "豚骨ラーメン"),
+    (5.40, NO_CAT, NO, None, "深夜ラーメン行こww", "彼氏"),
+    (6.47, NO_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
+    (8.53, WOW_CAT, None, "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (11.13, LOVE_CAT, "めちゃくちゃ\nヘルシーじゃん！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (13.83, LOVE_CAT, "これだけは\n絶対飲むわ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+]
+END = 15.47
+BGM = os.path.join(HERE, "bgm", "Not_Sure_Not_Care_60s.mp3")
+
+
+def text_img(t, size, fill, st=None, align="left"):
+    f = I.font(size)
+    st = st or max(6, size // 10)
+    lines = t.split("\n")
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    ws = [d0.textlength(ln, font=f) for ln in lines]
+    lh = int(size * 1.08)
+    im = Image.new("RGBA", (int(max(ws)) + st * 2 + 10, lh * len(lines) + st * 2 + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, (ln, w) in enumerate(zip(lines, ws)):
+        x = st + (0 if align == "left" else (max(ws) - w) / 2)
+        d.text((x, st + i * lh), ln, font=f, fill=fill + (255,), stroke_width=st, stroke_fill=BLACK + (255,))
+    return im.crop(im.getbbox())
+
+
+def fit(im, w, h):
+    k = min(w / im.width, h / im.height)
+    return im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+
+
+def photo(name):
+    for ext in (".png", ".webp", ".jpg"):
+        p = os.path.join(D, name + ext)
+        if os.path.exists(p):
+            im = Image.open(p).convert("RGBA")
+            a = np.asarray(im).copy()
+            if a[..., 3].min() == 255:   # 白い背景を抜く（参考どおり、ふちなしで置く）
+                wh = (a[..., :3].min(2) > 238)
+                a[..., 3] = np.where(wh, 0, 255).astype(np.uint8)
+                im = Image.fromarray(a).filter(ImageFilter.SMOOTH)
+            return im.crop(im.getbbox())
+    return None
+
+
+def base_img():
+    p = os.path.join(D, "bg_sofa.png")
+    im = Image.open(p if os.path.exists(p) else STAND_BG).convert("RGB")
+    k = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.LANCZOS)
+    x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((x0, y0, x0 + W, y0 + H)).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 230, W, 500), fill=BLACK + (255,))   # 参考：上の黒い帯
+    for i, ln in enumerate(TITLE):
+        t = text_img(ln, 112, YEL, st=6, align="center")
+        if t.width > W - 30:
+            t = fit(t, W - 30, 200)
+        im.alpha_composite(t, ((W - t.width) // 2, 250 + i * 122))
+    return im
+
+
+def outlined(fr, a, edge=10):
+    m = (a > 0.4).astype(np.uint8) * 255
+    big = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (edge * 2 + 1, edge * 2 + 1)))
+    img = fr.astype(np.float32) / 255
+    al = a.astype(np.float32)
+    rim = (big > 0).astype(np.float32)
+    out = img * al[..., None] + (1 - al[..., None]) * 1.0
+    return out, np.maximum(al, rim)
+
+
+def main(out_path):
+    base = base_img()
+    clips = {}
+    statics, overs = [], []
+    for t0, cat, cap, ph, top, lab in TL:
+        im = base.copy()
+        p = photo(ph) if ph else None
+        if p is not None:
+            p = fit(p, 400, 600)
+            im.alpha_composite(p, (int(760 - p.width / 2), int(1360 - p.height)))
+        statics.append(np.asarray(im.convert("RGB"))[:, :, ::-1].astype(np.float32) / 255)
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # 文字は猫の上に重ねる
+        if cap:
+            c = text_img(cap, 112 if "\n" not in cap else 82, WHITE, st=8)   # 参考：1行は大きく・2行は小さめ
+            c = fit(c, 560, 260) if c.width > 560 else c
+            im.alpha_composite(c, (45, 745 - c.height))
+        if top:
+            t = text_img(top, 86 if len(top) < 10 else 62, YEL, st=8)
+            im.alpha_composite(t, (min(W - t.width - 20, int(790 - t.width / 2)), 765))
+        if lab:
+            lb = text_img(lab, 84 if len(lab) < 8 else 64, WHITE, st=8)
+            im.alpha_composite(lb, (W - lb.width - 15, 1340))
+        overs.append(R.to_np(im))
+        clips.setdefault(cat, R.Clip(cat))
+        if lab == "彼氏":
+            clips.setdefault(BOY_CAT, R.Clip(BOY_CAT))
+    wav = out_path + ".wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", BGM, "-t", f"{END}", "-af", f"volume=-6dB,afade=t=out:st={END - 0.6}:d=0.6",
+                    "-ar", "44100", "-ac", "2", wav], check=True)
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                             "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                             "-b:a", "192k", "-t", f"{END}", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
+    n = int(round(END * FPS))
+    starts = [x[0] for x in TL] + [END]
+    seg_t0 = {}
+    for f in range(n):
+        t = f / FPS
+        k = max(i for i in range(len(TL)) if starts[i] <= t + 1e-6)
+        t0, cat, cap, ph, top, lab = TL[k]
+        out = statics[k].copy()
+        first = next(i for i in range(k + 1) if all(TL[j][1] == cat for j in range(i, k + 1)))
+        seg_t0.setdefault(first, starts[first])
+        lt = t - starts[first]
+        for cname, (cx, bottom, h) in ([(cat, (265, 1385, 600))] + ([(BOY_CAT, (790, 1330, 460))] if lab == "彼氏" else [])):
+            fr, a = clips[cname].frame(lt + 0.2)
+            y0, y1, x0, x1 = I.clip_bbox(cname)
+            fr, a = fr[y0:y1, x0:x1], a[y0:y1, x0:x1]
+            s = min(h / fr.shape[0], 500 / fr.shape[1])
+            w2, h2 = max(1, int(fr.shape[1] * s)), max(1, int(fr.shape[0] * s))
+            fr = cv2.resize(fr, (w2, h2), interpolation=cv2.INTER_AREA)
+            a = cv2.resize(a.astype(np.float32), (w2, h2), interpolation=cv2.INTER_AREA)
+            img, al = outlined(fr, a)
+            I.over(out, img, al, int(cx - w2 / 2), int(bottom - h2))
+        oi, oa = overs[k]
+        I.over(out, oi, oa, 0, 0)
+        proc.stdin.write((np.clip(out, 0, 1) * 255).astype(np.uint8).tobytes())
+    proc.stdin.close()
+    proc.wait()
+    os.remove(wav)
+    print("->", out_path)
+
+
+if __name__ == "__main__":
+    main(os.path.join(HERE, "out", "short_163_diet_onna.mp4"))

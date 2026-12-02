@@ -29,7 +29,7 @@ D = os.path.join(HERE, "backgrounds", "shorts_pic", "163_diet")
 STAND_BG = os.path.join(HERE, "backgrounds", "jidaraku", "home2", "h01_room_day.png")
 YEL, WHITE, BLACK = (255, 224, 0), (255, 255, 255), (0, 0, 0)
 TITLE = ([("女性の", (255, 224, 0)), ("ダイエット", (230, 30, 30))], [("あるある", (255, 224, 0))])   # 12/2 ユーザー指定：ダイエットは赤
-NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "cocky_dj_cat", "confused_i_dont_know_cat", "sleepy_old_memories_cat"   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
+NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "cocky_dj_cat", "confused_i_dont_know_cat", "yell_orange_fat_cat"   # 12/2：うっとり猫は参考と同じ猫   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
 NO = "太るでしょ！"   # 参考「高すぎる！」と同じくらい短く
 # (始まり秒, 猫, 字幕, 写真, 上の黄色い文字, 右下の名前)　参考と同じ時刻
 TL = [
@@ -141,7 +141,16 @@ def main(out_path):
         if lab == "彼氏":
             clips.setdefault(BOY_CAT, R.Clip(BOY_CAT))
     wav = out_path + ".wav"
-    ins, fl = ["-i", BGM], [f"[0]volume=-6dB,atrim=0:{END},afade=t=out:st={END - 0.6}:d=0.6[b]"]
+    # 12/2 ユーザー指定：BGM なし・マーモットの叫びを入れる（拒否している間 0〜8.53秒、素材の音をそのまま）
+    au = R.cat_audio(NO_CAT)
+    t_end = TL[6][0]
+    ln = int(t_end * R.SR)
+    au = np.tile(au, (ln // len(au) + 1, 1))[:ln] if au.ndim == 2 else np.tile(au, ln // len(au) + 1)[:ln]
+    fo = int(0.15 * R.SR)
+    au[-fo:] *= np.linspace(1, 0, fo)[:, None] if au.ndim == 2 else np.linspace(1, 0, fo)
+    cat_wav = out_path + ".cat.f32"
+    au.astype(np.float32).tofile(cat_wav)
+    ins, fl = ["-f", "f32le", "-ar", str(R.SR), "-ac", "2", "-i", cat_wav], [f"[0]apad=whole_dur={END}[b]"]
     for j, (t, se, g) in enumerate(SES):
         f = next(os.path.join(HERE, "se", se + e) for e in (".mp3", ".wav") if os.path.exists(os.path.join(HERE, "se", se + e)))
         ins += ["-i", f]
@@ -179,6 +188,7 @@ def main(out_path):
     proc.stdin.close()
     proc.wait()
     os.remove(wav)
+    os.remove(cat_wav)
     print("->", out_path)
 
 

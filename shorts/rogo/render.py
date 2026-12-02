@@ -421,7 +421,9 @@ class CutRenderer:
         else:
             self.slides = None
             self.clip = None
-            self.bg = load_bg(ep, c["img"], desc.get(c["img"], ""), scale=1.12 if cfg.get("pan") else 1.06)
+            self.scale = cfg.get("pan_scale", 1.12) if cfg.get("pan") else 1.06
+            self.zamt = cfg.get("zoom_amount", 0.05)
+            self.bg = load_bg(ep, c["img"], desc.get(c["img"], ""), scale=self.scale)
             self.els = layout(c, pos)
             run = [x for x in cuts if x["run"] == c["run"]]
             self.rs, self.re = run[0]["vs"], run[-1]["ve"]
@@ -465,8 +467,12 @@ class CutRenderer:
         BW, BH = src.size
         m = self.motion
         if m in ("zin", "zout"):
-            z = 1.0 + 0.05 * (p if m == "zin" else 1 - p)
-            cw, ch = W * (BW / W) / (1.06 * z), H * (BH / H) / (1.06 * z)
+            z = 1.0 + self.zamt * (p if m == "zin" else 1 - p)
+            # 寄り・引き：pan のときは絵の全体から zoom_amount だけ寄る（第1話は従来どおり）
+            if self.cfg.get("pan"):
+                cw, ch = BW / z, BH / z
+            else:
+                cw, ch = BW / (self.scale * z), BH / (self.scale * z)
             cx, cy = BW / 2, BH / 2
         else:
             # 上下左右にゆっくり動かす（余白の範囲で）

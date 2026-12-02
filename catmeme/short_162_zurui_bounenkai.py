@@ -14,16 +14,16 @@ import world_short as Wd
 
 ST = 'bg13_izakaya'
 TAG = "忘年会で一番ずるいのは誰？"
-P = [   # (記号, 役, 猫, やったこと, 言い分)
-    ("A", "先輩", "cocky_dj_cat", "幹事を新人に\n押しつけて\n当日は手ぶら", "「若いうちの\n経験だから」"),
-    ("B", "同期", "ignore_orange_cat_sniffed", "会費を\n「あとで払う」\n…年が明けた", "「覚えてたら\n言ってよ」"),
-    ("C", "課長", "rizz_cat_rizz", "「今日は俺が出す！」\n→領収書は\n会社の経費", "「部下のために\nやってるんだ」"),
-    ("D", "後輩", "dance_filmed_by_gray_cat", "二次会は\n「終電なんで」\n→SNSで別の飲み会", "「行きたい場所を\n選んだだけです」"),
+P = [   # (記号, 役, 猫, やったこと, 言い分)　12/2 ユーザー指定：もっと小狡く・人間の汚さとリアルさを出す
+    ("A", "先輩", "cocky_dj_cat", "幹事は新人に丸投げ\n店の不満だけ\nみんなの前で言う", "「俺の時は\nもっと大変\nだったけどな」"),
+    ("B", "同期", "ignore_orange_cat_sniffed", "会費4000円を\n「細かいのない」で\n3000円だけ払う", "「今度\nコンビニで\n何かおごるよ」"),
+    ("C", "課長", "rizz_cat_rizz", "「今日は俺のおごり！」\n翌日しれっと\n経費で精算", "「部下を労うのも\n仕事だからね」"),
+    ("D", "後輩", "dance_filmed_by_gray_cat", "「熱っぽいので」と\n欠席した夜\nインスタに別の飲み会", "「ストーリーは\n親しい友達だけに\nしてたのに」"),
 ]
 
 
 def cuts():
-    out = [Wd.solo(ST, TAG, "職場の忘年会\nこの4人の中で\n一番ずるいのは？", "think_chin_paw_orange_cat", dur=3.6, se="pikon", big_say=True)]
+    out = [Wd.solo(ST, TAG, "職場の忘年会\nいちばん小狡い\nのは誰？", "think_chin_paw_orange_cat", dur=3.6, se="pikon", big_say=True)]
     for k, role, cat, did, why in P:
         out.append(Wd.solo(ST, f"{k}　{role}", did, cat, label=f"{k} {role}", dur=6.0, se="don_hit"))
         out.append(Wd.solo(ST, f"{k}　{role}の言い分", why, cat, label=f"{k} {role}", dur=4.4, keep_cat=True))

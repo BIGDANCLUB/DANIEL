@@ -29,8 +29,9 @@ D = os.path.join(HERE, "backgrounds", "shorts_pic", "163_diet")
 STAND_BG = os.path.join(HERE, "backgrounds", "jidaraku", "home2", "h01_room_day.png")
 YEL, WHITE, BLACK = (255, 224, 0), (255, 255, 255), (0, 0, 0)
 TITLE = ([("女性の", (255, 224, 0)), ("ダイエット", (230, 30, 30))], [("あるある", (255, 224, 0))])   # 12/2 ユーザー指定：ダイエットは赤
-NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "slap_cat_slaps_kitten", "confused_i_dont_know_cat", "yell_orange_fat_cat"   # 12/2：うっとり猫は参考と同じ猫   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
-NO = "太るでしょ！"   # 参考「高すぎる！」と同じくらい短く
+NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "cocky_dj_cat", "confused_i_dont_know_cat", "yell_orange_fat_cat"   # 12/2：うっとり猫は参考と同じ猫   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
+NO = "太るでしょ！"
+HIT_CAT = "slap_cat_slaps_kitten"   # 12/2 ユーザー指定：彼氏の場面の彼女側は猫が猫を叩く素材   # 参考「高すぎる！」と同じくらい短く
 # (始まり秒, 猫, 字幕, 写真, 上の黄色い文字, 右下の名前)　参考と同じ時刻
 import render as _R
 _L = len(_R.cat_audio("scream_standing_marmot")) / _R.SR   # マーモットの叫び1回分（約1.21秒）
@@ -41,8 +42,8 @@ TL = [
     (_T[1], NO_CAT, NO, "p_rice", "約250kcal", "白ごはん1杯"),
     (_T[2], NO_CAT, NO, "p_shari", "約40kcal", "寿司のシャリ1貫"),
     (_T[3], NO_CAT, NO, "p_ramen", "約900kcal", "豚骨ラーメン"),
-    (_T[4], NO_CAT, NO, None, "深夜ラーメン行こww", "彼氏"),
-    (_T[5], NO_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
+    (_T[4], HIT_CAT, NO, None, "深夜ラーメン行こww", "彼氏"),
+    (_T[5], HIT_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
     (_T[6], WOW_CAT, None, "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
     (_T[6] + 2.60, LOVE_CAT, "めっちゃ\n映える！！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
     (_T[6] + 5.30, LOVE_CAT, "これだけは\n絶対飲むわ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
@@ -147,7 +148,7 @@ def main(out_path):
     wav = out_path + ".wav"
     # 12/2 ユーザー指定：BGM なし・マーモットの叫びを入れる（拒否している間 0〜8.53秒、素材の音をそのまま）
     au = R.cat_audio(NO_CAT)
-    t_end = TL[6][0]
+    t_end = TL[4][0]
     ln = int(t_end * R.SR)
     au = np.tile(au, (ln // len(au) + 1, 1))[:ln] if au.ndim == 2 else np.tile(au, ln // len(au) + 1)[:ln]
     fo = int(0.15 * R.SR)
@@ -155,6 +156,11 @@ def main(out_path):
     lv = R.cat_audio(LOVE_CAT)   # 12/2 ユーザー指定：うっとり猫の声も入れる
     full = np.zeros((int(END * R.SR) + R.SR, 2), np.float32)
     full[:len(au)] += au
+    ha = R.cat_audio(HIT_CAT)
+    j0, j1 = int(TL[4][0] * R.SR), int(TL[6][0] * R.SR)
+    ha = np.tile(ha, ((j1 - j0) // len(ha) + 1, 1))[: j1 - j0].copy()
+    ha[-int(0.1 * R.SR):] *= np.linspace(1, 0, int(0.1 * R.SR))[:, None]
+    full[j0:j1] += ha
     i0 = int(TL[7][0] * R.SR)
     seg = lv[: len(full) - i0]
     full[i0:i0 + len(seg)] += seg

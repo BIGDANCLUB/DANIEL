@@ -89,9 +89,16 @@ def photo(name):
     return None
 
 
-def base_img():
-    p = os.path.join(D, "bg_sofa.png")
-    im = Image.open(p if os.path.exists(p) else STAND_BG).convert("RGB")
+# 12/2 ユーザー指定：品物ごとに背景を対応するお店にする（絵はユーザーが出力）。品物の写真の名前 → 背景の名前
+SHOP_BG = {"p_karaage": "bg_karaage", "p_rice": "bg_teishoku", "p_shari": "bg_sushi", "p_ramen": "bg_ramen",
+           None: "bg_night_street", "p_tapioca_frappe": "bg_cafe"}
+
+
+def base_img(ph=None):
+    p = next((os.path.join(D, SHOP_BG.get(ph, "bg_sofa") + e) for e in (".png", ".webp", ".jpg")
+              if os.path.exists(os.path.join(D, SHOP_BG.get(ph, "bg_sofa") + e))), None)
+    p = p or next((os.path.join(D, "bg_sofa" + e) for e in (".png", ".webp", ".jpg") if os.path.exists(os.path.join(D, "bg_sofa" + e))), None)
+    im = Image.open(p or STAND_BG).convert("RGB")
     k = max(W / im.width, H / im.height)
     im = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.LANCZOS)
     x0, y0 = (im.width - W) // 2, (im.height - H) // 2
@@ -122,11 +129,10 @@ def outlined(fr, a, edge=10):
 
 
 def main(out_path):
-    base = base_img()
     clips = {}
     statics, overs = [], []
     for t0, cat, cap, ph, top, lab in TL:
-        im = base.copy()
+        im = base_img(ph)
         p = photo(ph) if ph else None
         if p is not None:
             p = fit(p, 400, 600)

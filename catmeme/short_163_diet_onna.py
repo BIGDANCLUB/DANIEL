@@ -28,7 +28,7 @@ W, H, FPS = 1080, 1920, 30
 D = os.path.join(HERE, "backgrounds", "shorts_pic", "163_diet")
 STAND_BG = os.path.join(HERE, "backgrounds", "jidaraku", "home2", "h01_room_day.png")
 YEL, WHITE, BLACK = (255, 224, 0), (255, 255, 255), (0, 0, 0)
-TITLE = ("女がダイエットする時", "大体こんな感じ")
+TITLE = ([("女性の", (255, 224, 0)), ("ダイエット", (230, 30, 30))], [("あるある", (255, 224, 0))])   # 12/2 ユーザー指定：ダイエットは赤
 NO_CAT, BOY_CAT, WOW_CAT, LOVE_CAT = "scream_standing_marmot", "flip_emo_cat_hair", "confused_i_dont_know_cat", "happy_hamster_open_arms"   # 12/2 ユーザー指定：怒る→叫ぶマーモット・驚く→戸惑う猫・ほかも変更
 NO = "太るでしょ！"   # 参考「高すぎる！」と同じくらい短く
 # (始まり秒, 猫, 字幕, 写真, 上の黄色い文字, 右下の名前)　参考と同じ時刻
@@ -90,11 +90,16 @@ def base_img():
     im = im.crop((x0, y0, x0 + W, y0 + H)).convert("RGBA")
     d = ImageDraw.Draw(im)
     d.rectangle((0, 230, W, 500), fill=BLACK + (255,))   # 参考：上の黒い帯
-    for i, ln in enumerate(TITLE):
-        t = text_img(ln, 112, YEL, st=6, align="center")
-        if t.width > W - 30:
-            t = fit(t, W - 30, 200)
-        im.alpha_composite(t, ((W - t.width) // 2, 250 + i * 122))
+    for i, runs in enumerate(TITLE):
+        parts = [text_img(t, 112, col, st=6) for t, col in runs]
+        line = Image.new("RGBA", (sum(p.width for p in parts), max(p.height for p in parts)), (0, 0, 0, 0))
+        x = 0
+        for p in parts:
+            line.alpha_composite(p, (x, line.height - p.height))
+            x += p.width
+        if line.width > W - 30:
+            line = fit(line, W - 30, 200)
+        im.alpha_composite(line, ((W - line.width) // 2, 250 + i * 122))
     return im
 
 

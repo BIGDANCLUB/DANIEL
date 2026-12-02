@@ -1,0 +1,64 @@
+{
+  "title": "冬の酒蔵で住みこみ",
+  "size": [1920, 1080],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "gemini": "Rasalgethi",
+      "name": "村井茂（語り）",
+      "style": "# AUDIO PROFILE\n65歳の日本人男性。団地でひとり暮らしの元印刷工。低めで落ち着いた、温かみと少しの哀愁がある声。\n## THE SCENE\n自分の冬の2か月を、一人称（俺）で静かに語っている。YouTube の朗読漫画。\n### DIRECTOR'S NOTES\n誇張しない自然な語り口。淡々としているが、誠実な人柄がにじむ。お年寄りが聞き取りやすいよう、ゆっくりはっきり。数字はとくにはっきり。"
+    },
+    "村井": {
+      "gemini": "Rasalgethi",
+      "name": "村井茂（セリフ）",
+      "style": "# AUDIO PROFILE\n65歳の日本人男性。控えめで実直。低めの落ち着いた声。\n### DIRECTOR'S NOTES\n会話のセリフ。語りより少しだけ生っぽく、短く。"
+    },
+    "舞": {
+      "gemini": "Kore",
+      "name": "早瀬舞（杜氏）",
+      "style": "# AUDIO PROFILE\n34歳の日本人女性。酒蔵の杜氏。テキパキとした早口で、仕事に厳しく、最初は少し冷たく聞こえるが根はやさしい。\n### DIRECTOR'S NOTES\nきびきびと。照れる場面はぶっきらぼうに。"
+    },
+    "佐伯": {
+      "gemini": "Autonoe",
+      "name": "佐伯（事務）",
+      "style": "# AUDIO PROFILE\n40代の日本人女性。酒蔵の事務員。明るくはきはきした、親切な電話応対の声。"
+    },
+    "女将": {
+      "gemini": "Sulafat",
+      "name": "文子（おかみさん）",
+      "style": "# AUDIO PROFILE\n63歳の日本人女性。酒蔵のおかみさん。ふっくらと温かい、お母さんのような声。少しだけ地方のなまり。"
+    },
+    "大山": {
+      "gemini": "Algenib",
+      "name": "大山",
+      "style": "# AUDIO PROFILE\n69歳の日本人男性。元商社の部長。太くて大きな声、自慢げで横柄。\n### DIRECTOR'S NOTES\n悪役になりすぎず、いばったおじさんらしく。"
+    },
+    "健太": {
+      "gemini": "Achird",
+      "name": "健太",
+      "style": "# AUDIO PROFILE\n24歳の日本人男性。若い蔵人。さわやかで人なつっこい明るい声。"
+    },
+    "案内": {
+      "gemini": "Umbriel",
+      "name": "案内役",
+      "style": "# AUDIO PROFILE\n70歳くらいの日本人男性。明るく親しみやすいチャンネルの案内役。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {"file": "hi_piano_free.mp3", "from": null},
+    {"file": "hi_heartwarming1.mp3", "from": "図書館で見つけた求人"}
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。お年寄りが聞き取りやすい、ややゆっくりのテンポ（1秒に約4.7文字）。ただし間延びはしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14
+}

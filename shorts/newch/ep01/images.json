@@ -1,0 +1,433 @@
+{
+ "A01_kura_dawn_snow": {},
+ "A02_koshiki_steam": {},
+ "A03_steam_rice_close": {},
+ "A04_shigeru_in_steam": {},
+ "A05_fune_room": {},
+ "A06_first_drop": {},
+ "A07_mai_offers_cup": {
+  "舞": [
+   0.66,
+   0.3
+  ]
+ },
+ "A08_shigeru_sip": {},
+ "A09_dorm_room_night": {},
+ "A10_dinner_table": {},
+ "A11_kasujiru_steam": {},
+ "A12_shigeru_window_snow": {},
+ "A13_kura_night_snow": {},
+ "B01_danchi_exterior": {},
+ "B02_shigeru_intro": {},
+ "B03_print_factory": {},
+ "B04_shigeru_young_machine": {},
+ "B05_retire_flowers": {},
+ "B06_pension_letter": {},
+ "B07_rent_receipt": {},
+ "B08_summer_danchi": {},
+ "B09_winter_danchi": {},
+ "B10_stove_fire": {},
+ "B11_kerosene_stairs": {},
+ "B12_electric_bill": {},
+ "B13_bankbook_minus": {},
+ "B14_shigeru_kotatsu_cold": {},
+ "B15_calculator_night": {},
+ "B16_pack_sake": {},
+ "B17_sake_yunomi": {},
+ "B18_tv_kura_news": {},
+ "B19_shigeru_tv_face": {},
+ "C01_library_exterior": {},
+ "C02_library_inside": {},
+ "C03_newspaper_read": {},
+ "C04_ad_closeup": {},
+ "C05_shigeru_reread": {},
+ "C06_shigeru_think": {},
+ "C07_shigeru_phone_hesitate": {},
+ "C08_phone_call": {},
+ "C09_shigeru_phone_ask": {
+  "村井": [
+   0.4,
+   0.35
+  ]
+ },
+ "C10_saeki_office": {
+  "佐伯": [
+   0.4,
+   0.33
+  ]
+ },
+ "C11_shigeru_phone_serious": {
+  "村井": [
+   0.4,
+   0.35
+  ]
+ },
+ "C12_saeki_smile": {
+  "佐伯": [
+   0.42,
+   0.33
+  ]
+ },
+ "C13_shigeru_relief": {},
+ "C14_conditions_note": {},
+ "C15_note_zero": {},
+ "C16_calendar_mark": {},
+ "C17_prep_fridge": {},
+ "C18_post_office": {},
+ "C19_shopping_boots": {},
+ "C20_new_year_mochi": {},
+ "C21_shigeru_new_year_window": {},
+ "D01_station_morning": {},
+ "D02_train_window_snow": {},
+ "D03_snow_station": {},
+ "D04_snow_road_walk": {},
+ "D05_kura_exterior": {},
+ "D06_sugidama": {},
+ "D07_okami_welcome": {
+  "女将": [
+   0.66,
+   0.3
+  ]
+ },
+ "D08_okami_close": {},
+ "D09_dorm_exterior": {},
+ "D10_dorm_room": {},
+ "D11_room_window_mountain": {},
+ "D12_shigeru_sit_room": {},
+ "D13_dining_dinner": {},
+ "D14_kasujiru_close": {},
+ "D15_shigeru_eat": {
+  "村井": [
+   0.4,
+   0.33
+  ]
+ },
+ "D16_okami_smile": {
+  "女将": [
+   0.4,
+   0.3
+  ]
+ },
+ "D17_shigeru_eat_close": {},
+ "E01_kura_dark_morning": {},
+ "E02_toji_title": {},
+ "E03_mai_intro": {},
+ "E04_mai_rules": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "E05_wet_floor": {
+  "舞": [
+   0.55,
+   0.28
+  ]
+ },
+ "E06_natto": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "E07_koji_closeup": {},
+ "E08_mai_third": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "E09_shigeru_nod": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "E10_kenta_intro": {
+  "健太": [
+   0.45,
+   0.3
+  ]
+ },
+ "E11_cleaning_tank": {},
+ "E12_brush_close": {},
+ "E13_kenta_explains": {
+  "健太": [
+   0.45,
+   0.3
+  ]
+ },
+ "E14_shigeru_scrub": {},
+ "F01_oyama_arrive": {},
+ "F02_oyama_talk": {
+  "大山": [
+   0.42,
+   0.3
+  ]
+ },
+ "F03_shigeru_listen": {},
+ "F04_oyama_laugh": {
+  "大山": [
+   0.42,
+   0.3
+  ]
+ },
+ "F05_shigeru_polite": {},
+ "G01_well_water": {},
+ "G02_rice_washing": {},
+ "G03_stopwatch": {},
+ "G04_mai_stopwatch": {},
+ "G05_rice_bags": {},
+ "G06_shigeru_back_pain": {},
+ "G07_koshiki_morning": {},
+ "G08_kura_steam_full": {},
+ "G09_rice_spread": {},
+ "G10_hands_steam": {},
+ "G11_kojimuro": {},
+ "G12_kojimuro_shigeru": {},
+ "G13_dorm_collapse": {},
+ "G14_dorm_bath_door": {},
+ "G15_hands_cracked": {},
+ "G16_boots_bag": {},
+ "G17_bag_inside": {},
+ "G18_mai_back": {
+  "舞": [
+   0.62,
+   0.28
+  ]
+ },
+ "G19_mai_side_face": {
+  "舞": [
+   0.42,
+   0.3
+  ]
+ },
+ "G20_shigeru_bow": {
+  "村井": [
+   0.4,
+   0.33
+  ]
+ },
+ "G21_dorm_bath": {},
+ "G22_bath_window_snow": {},
+ "H01_kura_week2": {},
+ "H02_oyama_no_bag": {},
+ "H03_oyama_point": {
+  "大山": [
+   0.35,
+   0.3
+  ]
+ },
+ "H04_oyama_stove": {},
+ "H05_oyama_mai": {
+  "大山": [
+   0.35,
+   0.3
+  ]
+ },
+ "H06_mai_cold_face": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "H07_kenta_avoid": {},
+ "H08_oyama_invite": {
+  "大山": [
+   0.42,
+   0.3
+  ]
+ },
+ "H09_shigeru_decline": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "H10_shigeru_thought": {},
+ "H11_oyama_pension": {
+  "大山": [
+   0.42,
+   0.3
+  ]
+ },
+ "H12_shigeru_smile_dodge": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "H13_oyama_tasting": {},
+ "H14_mai_angry": {
+  "舞": [
+   0.4,
+   0.3
+  ]
+ },
+ "H15_oyama_sulk": {
+  "大山": [
+   0.42,
+   0.3
+  ]
+ },
+ "H16_shigeru_watch": {},
+ "I01_snow_town": {},
+ "I02_shigeru_walk_snow": {},
+ "I03_footbath": {},
+ "I04_footbath_book": {},
+ "I05_canned_coffee": {},
+ "I06_soba_shop": {},
+ "I07_soba_bowl": {},
+ "I08_shigeru_soba_eat": {},
+ "I09_kura_shop": {},
+ "I10_cream_hand": {},
+ "I11_okami_amazake": {
+  "女将": [
+   0.4,
+   0.3
+  ]
+ },
+ "I12_amazake_close": {},
+ "I13_kura_week3": {},
+ "I14_mai_praise": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "I15_shigeru_happy": {},
+ "J01_kura_night_exterior": {},
+ "J02_tank_room_night": {},
+ "J03_thermometer": {},
+ "J04_notebook_numbers": {},
+ "J05_clock_2am": {},
+ "J06_shigeru_notice": {},
+ "J07_oyama_sleep": {
+  "大山": [
+   0.45,
+   0.33
+  ]
+ },
+ "J08_shigeru_remember": {},
+ "J09_shigeru_phone_night": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "J10_mai_run": {},
+ "J11_mai_check": {
+  "舞": [
+   0.42,
+   0.3
+  ]
+ },
+ "J12_cooling_pipe": {},
+ "J13_shigeru_valve": {
+  "舞": [
+   0.7,
+   0.28
+  ]
+ },
+ "J14_dawn_relief": {},
+ "J15_mai_bow": {
+  "舞": [
+   0.4,
+   0.33
+  ]
+ },
+ "J16_tank_big": {},
+ "J17_shigeru_shy": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "J18_okami_rice_bowl": {},
+ "K01_kura_feb_morning": {},
+ "K02_moromi_bags": {},
+ "K03_press": {},
+ "K04_everyone_watch": {},
+ "K05_shigeru_hesitate": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "K06_mai_smile": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "K07_cup_close": {},
+ "K08_kenta_cheer": {
+  "健太": [
+   0.45,
+   0.3
+  ]
+ },
+ "K09_oyama_dorm": {},
+ "K10_bottling": {},
+ "K11_bottles_box": {},
+ "L01_last_morning": {},
+ "L02_last_washing": {},
+ "L03_mai_offer": {
+  "舞": [
+   0.62,
+   0.3
+  ]
+ },
+ "L04_mai_offer_close": {
+  "舞": [
+   0.45,
+   0.3
+  ]
+ },
+ "L05_shigeru_moved": {
+  "村井": [
+   0.42,
+   0.33
+  ]
+ },
+ "L06_oyama_bag": {},
+ "L07_oyama_bluff": {
+  "大山": [
+   0.42,
+   0.3
+  ]
+ },
+ "L08_oyama_bus": {},
+ "L09_okami_onigiri": {
+  "女将": [
+   0.62,
+   0.3
+  ]
+ },
+ "L10_onigiri_close": {},
+ "L11_wave_snow": {},
+ "L12_train_back": {},
+ "M01_danchi_return": {},
+ "M02_room_spring": {},
+ "M03_shigeru_onigiri_home": {},
+ "N01_payslip_envelope": {},
+ "N02_payslip_open": {},
+ "N03_shigeru_fingers": {},
+ "N04_rent_phone": {},
+ "N05_small_items": {},
+ "N06_shigeru_total": {},
+ "N07_bankbook_plus": {},
+ "N08_shigeru_bankbook_smile": {},
+ "N09_kerosene_empty": {},
+ "N10_sake_bottle_shelf": {},
+ "N11_calendar_november": {},
+ "N12_shigeru_window_spring": {},
+ "O01_endcard": {
+  "案内": [
+   0.3,
+   0.25
+  ]
+ },
+ "THUMB_before": {},
+ "THUMB_after": {}
+}

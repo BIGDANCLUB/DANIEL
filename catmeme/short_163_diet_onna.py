@@ -40,7 +40,7 @@ TL = [
     (5.40, NO_CAT, NO, None, "深夜ラーメン行こww", "彼氏"),
     (6.47, NO_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
     (8.53, WOW_CAT, None, "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
-    (11.13, LOVE_CAT, "めちゃくちゃ\nヘルシーじゃん！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (11.13, LOVE_CAT, "めっちゃ\n映える！！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
     (13.83, LOVE_CAT, "これだけは\n絶対飲むわ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
 ]
 END = 15.47

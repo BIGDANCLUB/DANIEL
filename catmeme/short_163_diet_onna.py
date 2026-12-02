@@ -46,9 +46,11 @@ TL = [
     (_T[5], HIT_CAT, "彼氏と会う\n余裕なんてない", None, "深夜ラーメン行こww", "彼氏"),
     (_T[6], WOW_CAT, None, "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
     (_T[6] + 2.60, LOVE_CAT, "めっちゃ\n映える！！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
-    (_T[6] + 5.30, LOVE_CAT, "これだけは\n絶対飲むわ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (_T[6] + 5.30, LOVE_CAT, "これは\n飲むでしょ！", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),
+    (_T[6] + 6.94, LOVE_CAT, "甘くて\nおいしい♥", "p_tapioca_frappe", "約900kcal", "タピオカ＆新作フラペ"),   # 12/2 ユーザー指定：もう1場面
 ]
-END = _T[6] + 6.94
+END = _T[6] + 8.94
+YAPA = 0.55   # うっとり猫の素材で「ヤパーパ」が始まる秒（12/2 Gemini で確認：0.6〜1.8秒）
 BGM = os.path.join(HERE, "bgm", "Not_Sure_Not_Care_60s.mp3")
 SES = [(_T[6], "anime_conan_hirameki_remix_c", -2)]   # 12/2 ユーザー指定：驚く所でコナン連打
 
@@ -161,10 +163,10 @@ def main(out_path):
     ha = np.tile(ha, ((j1 - j0) // len(ha) + 1, 1))[: j1 - j0].copy()
     ha[-int(0.1 * R.SR):] *= np.linspace(1, 0, int(0.1 * R.SR))[:, None]
     full[j0:j1] += ha
-    for k7, k8 in ((7, 8), (8, None)):   # 12/2 ユーザー指定：素材（字幕）が変わった直後に声を出す
+    for k7, k8 in ((7, 8), (8, 9), (9, None)):   # 12/2 ユーザー指定：素材（字幕）が変わった直後に声を出す
         i0 = int(TL[k7][0] * R.SR)
         i1 = int((TL[k8][0] if k8 else END) * R.SR)
-        seg = lv[: i1 - i0].copy()
+        seg = lv[int(YAPA * R.SR): int(YAPA * R.SR) + i1 - i0].copy()   # 切り替わった直後から「ヤパーパ」
         fo = min(int(0.08 * R.SR), len(seg))
         seg[-fo:] *= np.linspace(1, 0, fo)[:, None]
         full[i0:i0 + len(seg)] += seg
@@ -196,7 +198,7 @@ def main(out_path):
         seg_t0.setdefault(first, starts[first])
         lt = t - starts[first]
         for cname, (cx, bottom, h) in ([(cat, (265, 1385, 600))] + ([(BOY_CAT, (735, 1330, 440))] if lab == "彼氏" else [])):
-            fr, a = clips[cname].frame(lt + (0.0 if cname == NO_CAT else 0.2))   # マーモットは叫びと絵をそろえる
+            fr, a = clips[cname].frame(lt + (0.0 if cname == NO_CAT else YAPA if cname == LOVE_CAT else 0.2))   # マーモットは叫びと絵をそろえる
             y0, y1, x0, x1 = I.clip_bbox(cname)
             fr, a = fr[y0:y1, x0:x1], a[y0:y1, x0:x1]
             s = min(h / fr.shape[0], (560 if cname == BOY_CAT else 500) / fr.shape[1])

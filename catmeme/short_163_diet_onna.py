@@ -161,9 +161,13 @@ def main(out_path):
     ha = np.tile(ha, ((j1 - j0) // len(ha) + 1, 1))[: j1 - j0].copy()
     ha[-int(0.1 * R.SR):] *= np.linspace(1, 0, int(0.1 * R.SR))[:, None]
     full[j0:j1] += ha
-    i0 = int(TL[7][0] * R.SR)
-    seg = lv[: len(full) - i0]
-    full[i0:i0 + len(seg)] += seg
+    for k7, k8 in ((7, 8), (8, None)):   # 12/2 ユーザー指定：素材（字幕）が変わった直後に声を出す
+        i0 = int(TL[k7][0] * R.SR)
+        i1 = int((TL[k8][0] if k8 else END) * R.SR)
+        seg = lv[: i1 - i0].copy()
+        fo = min(int(0.08 * R.SR), len(seg))
+        seg[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        full[i0:i0 + len(seg)] += seg
     au = full
     cat_wav = out_path + ".cat.f32"
     au.astype(np.float32).tofile(cat_wav)
@@ -171,7 +175,7 @@ def main(out_path):
     for j, (t, se, g) in enumerate(SES):
         f = next(os.path.join(HERE, "se", se + e) for e in (".mp3", ".wav") if os.path.exists(os.path.join(HERE, "se", se + e)))
         ins += ["-i", f]
-        fl.append(f"[{j + 1}]volume={g}dB,adelay={int(t * 1000)}|{int(t * 1000)}[s{j}]")
+        fl.append(f"[{j + 1}]atempo=0.85,volume={g}dB,adelay={int(t * 1000)}|{int(t * 1000)}[s{j}]")   # 12/2 コナン連打を少し遅く
     fl.append("[b]" + "".join(f"[s{j}]" for j in range(len(SES))) + f"amix=inputs={len(SES) + 1}:normalize=0[o]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[o]", "-t", f"{END}",
                     "-ar", "44100", "-ac", "2", wav], check=True)
@@ -187,6 +191,8 @@ def main(out_path):
         t0, cat, cap, ph, top, lab = TL[k]
         out = statics[k].copy()
         first = next(i for i in range(k + 1) if all(TL[j][1] == cat for j in range(i, k + 1)))
+        if cat == LOVE_CAT:   # うっとり猫は字幕が変わるたびに頭から（声と口をそろえる）
+            first = k
         seg_t0.setdefault(first, starts[first])
         lt = t - starts[first]
         for cname, (cx, bottom, h) in ([(cat, (265, 1385, 600))] + ([(BOY_CAT, (735, 1330, 440))] if lab == "彼氏" else [])):

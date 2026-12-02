@@ -1,0 +1,87 @@
+{
+  "title": "最後の将軍は、なぜ戦わなかったのか",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "慶喜": {
+      "gemini": "Sadaltager",
+      "name": "慶喜",
+      "style": "# AUDIO PROFILE\n日本の最後の将軍。知的で冷静、品のある落ち着いた男性の声。若いころは張りがあり、晩年は穏やかでやわらかい。\n### DIRECTOR'S NOTES\n多くを語らず、静かに。時代劇のように大げさにしない。"
+    },
+    "斉昭": {
+      "gemini": "Algenib",
+      "name": "徳川斉昭",
+      "style": "# AUDIO PROFILE\n50代の日本人男性。水戸藩の殿様。厳格で重々しい声。\n### DIRECTOR'S NOTES\nゆっくり、威厳をもって。"
+    },
+    "家臣": {
+      "gemini": "Iapetus",
+      "name": "家臣",
+      "style": "# AUDIO PROFILE\n40代の日本人男性。幕府の家臣。必死で、まじめ。時代劇の武士らしい話し方。"
+    },
+    "勝": {
+      "gemini": "Fenrir",
+      "name": "勝海舟",
+      "style": "# AUDIO PROFILE\n日本人男性。江戸っ子の勝海舟。べらんめえ口調で、気っぷがよく、ざっくばらん。"
+    },
+    "旧幕臣": {
+      "gemini": "Achird",
+      "name": "旧幕臣",
+      "style": "# AUDIO PROFILE\n30代の日本人男性。元幕府の兵。怒りと悔しさをこめて。"
+    },
+    "少年": {
+      "gemini": "Puck",
+      "name": "静岡の少年",
+      "style": "# AUDIO PROFILE\n8歳くらいの日本人の男の子。明るく元気で無邪気。高めの声で。"
+    },
+    "美賀子": {
+      "gemini": "Callirrhoe",
+      "name": "美賀子",
+      "style": "# AUDIO PROFILE\n50代の日本人女性。公家の出の上品な正室。やわらかく、少し茶目っ気がある。"
+    },
+    "渋沢": {
+      "gemini": "Charon",
+      "name": "渋沢栄一",
+      "style": "# AUDIO PROFILE\n70代の日本人男性。渋沢栄一。誠実で温かく、かしこまった話し方。"
+    },
+    "使用人": {
+      "gemini": "Laomedeia",
+      "name": "使用人",
+      "style": "# AUDIO PROFILE\n20代の日本人女性。屋敷の使用人。おそるおそる、丁寧に。"
+    },
+    "漁師": {
+      "gemini": "Umbriel",
+      "name": "漁師",
+      "style": "# AUDIO PROFILE\n50代の日本人男性。静岡の川の漁師。気さくで陽気な話し方。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "15代将軍"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。"
+}

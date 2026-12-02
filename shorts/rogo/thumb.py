@@ -154,21 +154,26 @@ def main():
     # 文字の高さは帯に合わせて固定し、横幅いっぱいになるよう字の横幅（sx）を伸び縮みさせる
     tp = parts(c["top"])
     size = int(band * c.get("top_fill", 1.04))
+    ink_max = band * c.get("top_ink", 0.945)   # 字の実際の高さの上限（帯に対する割合。1話と同じ余白）
     while True:
         nat = [text_img(t, size, "white", 1.0) for t, _ in tp]
         natw = sum(i.width for i in nat)
         sx = (W - 2 * c.get("top_margin", 8)) / natw
-        if sx >= 0.55 or size < 30:
+        sx = min(sx, c.get("top_sx_max", 0.95))
+        segs = [text_img(t, size, (255, 230, 0) if hi else "white", sx) for t, hi in tp]
+        tw = sum(i.width for i in segs) - 2 * (len(segs) - 1)
+        th = max(i.height for i in segs)
+        row = Image.new("RGBA", (tw + 4, th), (0, 0, 0, 0))
+        x = 0
+        for i in segs:
+            row.alpha_composite(i, (x, 0))
+            x += i.width - 2
+        l0, t0, r0, b0 = row.getbbox()
+        if size < 30 or (sx >= 0.55 and b0 - t0 <= ink_max):
             break
         size -= 2
-    sx = min(sx, c.get("top_sx_max", 0.95))
-    segs = [text_img(t, size, (255, 230, 0) if hi else "white", sx) for t, hi in tp]
-    tw = sum(i.width for i in segs) - 2 * (len(segs) - 1)
-    x = (W - tw) // 2
-    th = max(i.height for i in segs)
-    for i in segs:
-        img.alpha_composite(i, (x, (band - th) // 2 + 2))
-        x += i.width - 2
+    # 実際の字（インク）の上下の中心を、帯の中心にそろえる（どの字でも上下の余白が同じになる）
+    img.alpha_composite(row, ((W - tw) // 2, (band - (b0 - t0)) // 2 - t0))
     # 名札
     for lab in c.get("labels", []):
         fl = F(BLACK, lab.get("size", 30))

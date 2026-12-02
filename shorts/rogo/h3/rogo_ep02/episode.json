@@ -11,114 +11,118 @@
     {
       "id": "A01_shotengai_dusk",
       "label": "夕方の商店街（冒頭・0:00〜0:03 と 0:52〜0:58）",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Slow push-in down the empty covered shopping arcade at dusk. A shutter rattles slightly in the wind, the lit indigo noren of the small soba shop sways gently, a few dry leaves drift across the floor. Movement starts immediately in the first frame.",
       "soundscape": "Quiet evening arcade: soft wind, a faint shutter rattle, distant train passing, without intelligible words or music."
     },
     {
       "id": "A02_ledger_freeze",
       "label": "閉店後の店で帳簿を持って固まる修（0:03〜0:13）",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static camera with a very slow push-in. The man stays frozen holding the ledger, his hands tremble slightly, he blinks slowly; steam drifts faintly from the noodle boiler behind him. Movement starts immediately in the first frame.",
       "soundscape": "Silent closed restaurant at night: ticking clock, low hum of a refrigerator, faint bubbling water, without intelligible words or music."
     },
     {
       "id": "A03_ledger_closeup",
       "label": "修の顔のアップ（0:13〜0:18）",
-      "duration": 5,
+      "duration": 3,
       "video_prompt": "Slow push-in on the man's face; his eyes widen slightly and his lips tremble. Movement starts immediately in the first frame.",
       "soundscape": "Near silence with a ticking clock and a shaky breath, without intelligible words or music."
     },
     {
       "id": "A04_plan_note",
       "label": "ノートの裏の計算（0:18〜0:28）",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Slow overhead tracking shot gliding across the open notebook full of pencil calculations, from top to bottom. The page corner lifts slightly. Movement starts immediately in the first frame.",
       "soundscape": "Quiet room tone, soft rustle of paper, a pencil rolling on the counter, without intelligible words or music."
     },
     {
       "id": "A05_wife_smiles",
       "label": "固まる修と笑う恵子（0:39〜0:47）",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static medium shot with a gentle push-in. The wife smiles softly and lifts the order slip a little; the husband stays frozen, then slowly turns his eyes toward her. Movement starts immediately in the first frame.",
       "soundscape": "Night restaurant ambience, ticking clock, rustle of paper, a soft breath like a quiet chuckle, without intelligible words or music."
     },
     {
       "id": "B01_postman",
       "label": "郵便配達の修（0:58〜1:08）",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Tracking shot following the postman on the red motorbike as he slows down in front of a house, a small dog barks and wags its tail behind the gate, he hands a letter into the mailbox. Movement starts immediately in the first frame.",
       "soundscape": "Quiet residential street: a small motorbike engine idling, a small dog barking, birds, without intelligible words or music."
     },
     {
       "id": "B02_soba_class",
       "label": "そば打ち教室で、そばを切る修",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static close shot. The man cuts the folded soba dough with the large knife in a steady rhythm, sliding the wooden guide board a little each time; even noodles fall to the side. Movement starts immediately in the first frame.",
       "soundscape": "Rhythmic soft knife taps on a wooden board, quiet classroom murmur, without intelligible words or music."
     },
     {
       "id": "D01_cleaning",
       "label": "換気扇の掃除",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static medium shot. The man and woman scrub the greasy exhaust fan and wall with rags, wiping in circles; the woman wrings a rag into a bucket. Movement starts immediately in the first frame.",
       "soundscape": "Scrubbing sounds, water dripping into a bucket, a soft sigh, without intelligible words or music."
     },
     {
       "id": "D03_boiler",
       "label": "うるさい換気扇とゆで麺機",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static shot. The old exhaust fan spins and rattles loudly, steam rises slowly from the noodle boiler; the couple flinch and cover their ears. Movement starts immediately in the first frame.",
       "soundscape": "A loud rattling old exhaust fan and slowly bubbling water, without intelligible words or music."
     },
     {
       "id": "E02_opening_full",
       "label": "開店の日、満席の店",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Slow push-in toward the kitchen. The man lifts noodles out of the boiling water in a strainer and shakes them, steam rising; the woman carries a tray past him; customers eat at the counter. Movement starts immediately in the first frame.",
       "soundscape": "Busy small restaurant: slurping noodles, clinking bowls, bubbling water, cheerful murmur, without intelligible words or music."
     },
     {
       "id": "E03b_omisoka",
       "label": "大みそか、店の外の行列",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Slow lateral tracking shot along the line of people in winter coats waiting outside the shop; their breath shows white in the cold; the noren sways. Movement starts immediately in the first frame.",
       "soundscape": "Cold winter night arcade, muffled chatter of a crowd, footsteps, a distant temple bell, without intelligible words or music."
     },
     {
       "id": "F01_tofu_shop",
       "label": "豆腐を切る森下",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static close shot. The old man slowly cuts a block of tofu in the water tank with a knife and lifts a piece with his palm; steam rises from the back. Movement starts immediately in the first frame.",
       "soundscape": "Gentle water splashes, a soft knife cut, quiet morning arcade, without intelligible words or music."
     },
     {
       "id": "F04_shutters",
       "label": "夜、シャッター街を歩く修",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Slow tracking shot following the man from behind as he walks through the night arcade past closed shutters; a fluorescent light flickers overhead. Movement starts immediately in the first frame.",
       "soundscape": "Lonely night arcade: footsteps echoing, a flickering fluorescent buzz, distant wind, without intelligible words or music."
     },
     {
       "id": "I01_delivery_bike",
       "label": "出前バイクにまたがる修",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static shot with a slight push-in. The man sits on the delivery scooter, grips the handles, and nods with a proud smile; the scooter vibrates slightly as the engine idles. Movement starts immediately in the first frame.",
       "soundscape": "A small scooter engine idling, quiet arcade ambience, without intelligible words or music."
     },
     {
       "id": "I05_happyokai",
       "label": "発表会の日、50人前のそば",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Slow push-in across the cooking room. The man lifts noodles from boiling water, the woman lines up bowls, the old man cuts tofu; through the door elderly people eat and smile. Movement starts immediately in the first frame.",
       "soundscape": "Busy community kitchen: bubbling water, clinking bowls, cheerful murmur, without intelligible words or music."
     },
     {
       "id": "K07_final_wide",
       "label": "夜の台所、そばを食べる2人（最後）",
-      "duration": 6,
+      "duration": 3,
       "video_prompt": "Static wide shot with a very slow push-in. The couple eat soba facing each other at the small table; the lamp light sways softly; she laughs quietly. Movement starts immediately in the first frame.",
       "soundscape": "Quiet night kitchen: soft slurping, chopsticks on bowls, a ticking clock, without intelligible words or music."
     }
-  ]
+  ],
+  "h3_speed_requests": {
+    "audio": "off（環境音を作らない。クリップの音は使わないため）",
+    "cfg": 1
+  }
 }

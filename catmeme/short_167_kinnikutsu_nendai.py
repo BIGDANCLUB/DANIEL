@@ -1,35 +1,37 @@
-"""ショート167：20代vs40代　筋肉痛が来るまでの日数（world_short.py・段階でくらべる型・12/3 ユーザー指定：既存型・ネタ全振り）。59.9秒。
+"""ショート167：40代の筋肉痛が来るまでの日数（world_short.py・12/3 ユーザー指定：画面いっぱいを使って40代だけ）。59.9秒。
 
 python3 catmeme/short_167_kinnikutsu_nendai.py → out/short_167_kinnikutsu_nendai.mp4
-- 11/28 自分のチャンネル分析：伸びるのは「全員に自分の数字がある」×「札が時間・気温などの段階」
-- 11/28 伸びた動画の字幕の書き方に合わせる＝短い言い切りと具体的な行動の対比、段階が進むほど極端、最後は札をひねって（失神）とスマホ猫と踊る猫
-- 11/28 ユーザー指定：コメントを増やすため、字幕は極端かつ具体的でウケ狙い（iPhone18ProMAX のように）
-- 右＝40代、左＝20代。札は運動してからの日数。ネタ全振り。※よくあるイメージです（人によって違います）
-- Wd.vs_rows（少し前の形・左に移っても右の字幕は残す・右の字幕は赤）。どの地域・国・人もけなさない
+- 12/3 ユーザー指定：20代vs40代ではなく、40代だけを画面いっぱいに（1匹を大きく・字幕も大きく）
+- 札は運動してからの日数。段階ごとに「札と猫が出る（ドン）→ 字幕」。ネタ全振り
+- ※よくあるイメージです（人によって違います）
 """
 import os
 
 import world_short as Wd
 
 ST = 'bg02_room'
+ROWS = [   # (札, 猫, 字幕)
+    ("当日の夜", "stare_lying_tabby_cat", "まだ余裕で\n元気"),
+    ("翌朝", "smug_squint_bicolor_cat", "若いって\nいいね"),
+    ("翌日の昼", "huh_huh_cat", "まだ来ない\n…ふふん"),
+    ("2日後", "scream_standing_marmot", "来た"),
+    ("3日後", "sad_black_dog", "くしゃみで\n全身が痛い"),
+    ("5日後", "confused_i_dont_know_cat", "何の筋肉痛か\n思い出せない"),
+    ("1週間後", "sad_banana_cat_cry", "まだ\nロボット歩き"),
+    ("2週間後", "stand_real_sheep", "治ったと思ったら\n寝違えた"),
+    ("本音", "snore_snoring_dog", "運動は\n年1回まで"),
+]
 
 
 def cuts():
-    # (札, 右の猫, 右の字幕, 左の猫, 左の字幕)
-    rows = [
-        ('当日の夜', 'stare_lying_tabby_cat', 'まだ\n余裕で\n元気', 'dance_trending_cat', 'もう\n筋肉痛'),
-        ('翌朝', 'smug_squint_bicolor_cat', '若いって\nいいね', 'despair_dramatic_kitten', '階段が\nこわい'),
-        ('翌日の昼', 'huh_huh_cat', 'まだ来ない\n…ふふん', 'happy_hamster_open_arms', 'もう治った'),
-        ('2日後', 'scream_standing_marmot', '来た', 'eat_pop_cat', '次はどこ\n鍛える？'),
-        ('3日後', 'sad_black_dog', 'くしゃみで\n全身が痛い', 'dance_edm_cat', 'また運動\nしてきた'),
-        ('5日後', 'confused_i_dont_know_cat', '何の筋肉痛か\n思い出せない', 'rizz_cat_rizz', '腹筋\n割れてきた'),
-        ('1週間後', 'sad_banana_cat_cry', 'まだ\nロボット歩き', 'showoff_gojo_cosplay_cat', 'フルマラソン\n申し込んだ'),
-        ('2週間後', 'stand_real_sheep', '治ったと思ったら\n寝違えた', 'dance_three_kittens', 'ジムの\n常連'),
-        ('本音', 'dance_filmed_by_gray_cat', '筋肉痛って\n楽しい！', 'snore_snoring_dog', '運動は\n年1回まで'),
-    ]
-    return Wd.vs_rows(ST, rows, heads=('20代', '40代'))
+    d = 59.9 / len(ROWS)
+    out = []
+    for i, (tag, cat, say) in enumerate(ROWS):
+        out.append(Wd.solo(ST, tag, None, cat, dur=1.2, se="explosion_chudoon" if i >= len(ROWS) - 4 else "pi", scale=1.15))
+        out.append(Wd.solo(ST, tag, say, cat, dur=d - 1.2, se="don_hit", scale=1.15, keep_cat=True))
+    return out
 
 
 if __name__ == "__main__":
-    Wd.run(cuts(), Wd.rich_band([("{y}20代vs40代", 96, Wd.BLACK, 95), ("{y}筋肉痛が来るまでの日数", 90, Wd.BLACK, 245)], 0, 330),
+    Wd.run(cuts(), Wd.rich_band([("{y}40代の", 96, Wd.BLACK, 95), ("{y}筋肉痛が来るまでの日数", 90, Wd.BLACK, 245)], 0, 330),
            os.path.join(Wd.HERE, "out", "short_167_kinnikutsu_nendai.mp4"), os.path.join(Wd.HERE, "out", "short_167_kinnikutsu_nendai_preview"))

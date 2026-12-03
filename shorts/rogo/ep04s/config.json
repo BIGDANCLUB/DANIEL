@@ -1,0 +1,97 @@
+{
+ "title": "電気代0円の、屋根",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "voices": {
+  "N": {
+   "id": 11,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "name": "玄野武宏（ノーマル）",
+   "gemini": "Rasalgethi",
+   "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+  },
+  "勝": {
+   "id": 53,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "name": "勝（夫）",
+   "gemini": "Umbriel",
+   "style": "# AUDIO PROFILE\n70歳の日本人男性。元路線バスの運転手。まじめで几帳面、少し頑固で人を信じやすい。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。語尾の力を抜いて、弱く消えるように。"
+  },
+  "照子": {
+   "id": 109,
+   "speed": 1.0,
+   "pitch": -0.02,
+   "name": "照子（妻）",
+   "gemini": "Callirrhoe",
+   "style": "# AUDIO PROFILE\n67歳の日本人女性。元保育士。明るくおおらかで、人をよく見ている。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。"
+  },
+  "佐伯": {
+   "gemini": "Puck",
+   "name": "佐伯（営業38歳）",
+   "style": "# AUDIO PROFILE\n38歳の日本人男性。訪問販売の営業。愛想がよく、調子のいい早口の営業トーク。"
+  },
+  "丸山": {
+   "gemini": "Charon",
+   "name": "丸山（町の電気屋74歳）",
+   "style": "# AUDIO PROFILE\n74歳の日本人男性。町の小さな電器店の主人。低く落ち着いた声で、ぶっきらぼうだが面倒見がいい。"
+  },
+  "相談員": {
+   "gemini": "Laomedeia",
+   "name": "消費生活センターの相談員",
+   "style": "# AUDIO PROFILE\n45歳の日本人女性。消費生活センターの相談員。落ち着いていて、ていねいで、はっきりした話し方。"
+  },
+  "職員": {
+   "gemini": "Achird",
+   "name": "市役所の職員",
+   "style": "# AUDIO PROFILE\n35歳の日本人男性。市役所の職員。丁寧で、申し訳なさそうに話す。"
+  },
+  "屋根屋": {
+   "gemini": "Fenrir",
+   "name": "屋根屋",
+   "style": "# AUDIO PROFILE\n50代の日本人男性の屋根職人。気さくで、少し気の毒そうに話す。"
+  },
+  "娘": {
+   "gemini": "Aoede",
+   "name": "娘",
+   "style": "# AUDIO PROFILE\n40歳の日本人女性。明るく、少し心配性。"
+  },
+  "近所の人": {
+   "gemini": "Vindemiatrix",
+   "name": "近所の人",
+   "style": "# AUDIO PROFILE\n75歳の日本人女性。不安そうで、ていねい。"
+  },
+  "営業": {
+   "gemini": "Iapetus",
+   "name": "別の営業",
+   "style": "# AUDIO PROFILE\n40代の日本人男性。にこやかな訪問販売の営業。"
+  }
+ },
+ "gap": 0.35,
+ "gap_cut": 0.9,
+ "xfade": 0.5,
+ "bgm_plan": [
+  {
+   "file": "hi_heartwarming1.mp3",
+   "from": null
+  },
+  {
+   "file": "hi_piano_free.mp3",
+   "from": "屋根の瓦が"
+  }
+ ],
+ "bgm_rel_db": -16.5,
+ "bgm_xfade": 3.0,
+ "engine": "gemini",
+ "tts_model": "gemini-3.8-flash-tts",
+ "tts_batch": 12,
+ "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+ "pan": true,
+ "clips": false,
+ "pan_scale": 1.16,
+ "zoom_amount": 0.14
+}

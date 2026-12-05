@@ -205,7 +205,7 @@ C_YEL = (0.95, 0.74, 0.05)
 C_EDGE = (0.80, 0.80, 0.78)
 C_TRACK = (0.20, 0.19, 0.18)
 C_TUNNEL = (0.36, 0.37, 0.40)
-C_COL = (0.88, 0.88, 0.86)
+C_COL = (0.90, 0.56, 0.32)
 C_STRIPE = (0.10, 0.38, 0.72)      # 壁と柱の青い帯（地下鉄の駅らしさ）
 
 
@@ -246,9 +246,10 @@ def boxat(x0, x1, y0, y1, z0, z1, m, name="b", parent=None):
     return obj(box_mesh(x1 - x0, y1 - y0, z1 - z0), m, parent, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), name=name)
 
 
-def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), button_x=None, seed=1):
+def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), button_x=None, seed=1, stripe=None):
     """地下のホーム。doors=True でホームドア（腰の高さの柵と開く扉）。benches＝ベンチの x。"""
     g = {}
+    stp = toon(f"stripe_{stripe}", stripe) if stripe else toon("stripe", C_STRIPE)
     # 床（ホーム）：灰色のタイル。端の白い線、黄色い点字ブロック
     boxat(x0, x1, WALL_Y, -0.06, -SLAB, 0, tiled("floor", C_FLOOR, 0.6, (0.50, 0.49, 0.46), axes="grid"), "floor")
     boxat(x0, x1, -0.06, 0.0, -SLAB, 0.0, toon("edge", C_EDGE), "edge")
@@ -257,239 +258,6 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
     dot = toon("yellow_dot", (1.0, 0.86, 0.30), 0.55)
     for yy in (YEL[0] + 0.08, YEL[0] + 0.15, YEL[0] + 0.22):     # 線状のでこぼこ（3本の長い線）
         boxat(x0, x1, yy - 0.012, yy + 0.012, 0.012, 0.02, dot, "tline")
-    # 退避スペースの奥行き
-RAIL_Y = (1.02, 2.09)
-TUNNEL_Y = 3.9         # 線路の向こうの壁
-CEIL = 3.1
-LEN = 60.0             # ホームの長さ（x -30〜30）
-YEL = (-1.05, -0.75)   # 黄色い点字ブロック（y の範囲）
-
-
-# ---------- トゥーンの材質 ----------
-def toon(name, col, amb=0.45, emit=None, emit_strength=0.0):
-    """明るい面／影の面の2段のベタ塗り。amb＝影の面の明るさ（色に対する割合）。"""
-    m = bpy.data.materials.get(name)
-    if m:
-        return m
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != 'OUTPUT_MATERIAL':
-            nt.nodes.remove(n)
-    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
-    rgb = nt.nodes.new("ShaderNodeRGB")
-    rgb.outputs[0].default_value = (*col, 1)
-    _toon_net(nt, rgb.outputs[0], out, amb, emit, emit_strength)
-    return m
-
-
-def _toon_net(nt, col_out, out, amb, emit=None, emit_strength=0.0):
-    tb = nt.nodes.new("ShaderNodeBsdfToon")
-    tb.component = 'DIFFUSE'
-    tb.inputs["Size"].default_value = 0.62
-    tb.inputs["Smooth"].default_value = 0.03
-    nt.links.new(col_out, tb.inputs["Color"])
-    mul = nt.nodes.new("ShaderNodeMix")
-    mul.data_type = 'RGBA'
-    mul.blend_type = 'MULTIPLY'
-    mul.inputs["Factor"].default_value = 1.0
-    nt.links.new(col_out, mul.inputs[6])
-    mul.inputs[7].default_value = (amb, amb, amb, 1)
-    em = nt.nodes.new("ShaderNodeEmission")
-    nt.links.new(mul.outputs[2], em.inputs["Color"])
-    add = nt.nodes.new("ShaderNodeAddShader")
-    nt.links.new(tb.outputs[0], add.inputs[0])
-    nt.links.new(em.outputs[0], add.inputs[1])
-    last = add
-    if emit:
-        e2 = nt.nodes.new("ShaderNodeEmission")
-        e2.inputs["Color"].default_value = (*emit, 1)
-        e2.inputs["Strength"].default_value = emit_strength
-        a2 = nt.nodes.new("ShaderNodeAddShader")
-        nt.links.new(add.outputs[0], a2.inputs[0])
-        nt.links.new(e2.outputs[0], a2.inputs[1])
-        last = a2
-    nt.links.new(last.outputs[0], out.inputs["Surface"])
-
-
-def flat(name, col, strength=1.0):
-    """光に関係なく同じ色（光るもの・矢印・画面）。"""
-    m = bpy.data.materials.get(name)
-    if m:
-        return m
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != 'OUTPUT_MATERIAL':
-            nt.nodes.remove(n)
-    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
-    em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = (*col, 1)
-    em.inputs["Strength"].default_value = strength
-    nt.links.new(em.outputs[0], out.inputs["Surface"])
-    return m
-
-
-def toonify_all(amb=0.45):
-    """kit の部品（人など）の Principled の材質を、トゥーンに置きかえる（色はそのまま）。"""
-    for m in bpy.data.materials:
-        if not m.use_nodes:
-            continue
-        nt = m.node_tree
-        b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-        out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
-        if b is None or out is None:
-            continue
-        ci = b.inputs["Base Color"]
-        if ci.is_linked:
-            src = ci.links[0].from_socket
-        else:
-            rgb = nt.nodes.new("ShaderNodeRGB")
-            rgb.outputs[0].default_value = ci.default_value
-            src = rgb.outputs[0]
-        es = b.inputs["Emission Strength"].default_value
-        emit = tuple(b.inputs["Emission Color"].default_value)[:3] if es > 0 else None
-        for l in list(out.inputs["Surface"].links):
-            nt.links.remove(l)
-        _toon_net(nt, src, out, amb, emit, es)
-
-
-# ---------- 光・線・書き出し ----------
-def lights(sun_dir=(35, 0, 20), sun=2.6, world=0.0):
-    sc = bpy.context.scene
-    if sc.world is None:
-        sc.world = bpy.data.worlds.new("w")
-    sc.world.use_nodes = True
-    bg = sc.world.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (0.5, 0.52, 0.56, 1)
-    bg.inputs["Strength"].default_value = world
-    ld = bpy.data.lights.new("key", 'SUN')
-    ld.energy = sun
-    ld.angle = 2 * D2R
-    o = bpy.data.objects.new("key", ld)
-    bpy.context.collection.objects.link(o)
-    o.rotation_euler = tuple(a * D2R for a in sun_dir)
-    return o
-
-
-def ink(thick=1.5):
-    sc = bpy.context.scene
-    sc.render.use_freestyle = True
-    sc.render.line_thickness_mode = 'ABSOLUTE'
-    sc.render.line_thickness = thick
-    vl = bpy.context.view_layer
-    vl.use_freestyle = True
-    fs = vl.freestyle_settings
-    fs.crease_angle = 140 * D2R
-    ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("ink")
-    ls.select_by_visibility = True
-    ls.select_silhouette = True
-    ls.select_border = True
-    ls.select_crease = True
-    if ls.linestyle is None:
-        ls.linestyle = bpy.data.linestyles.new("ink")
-    ls.linestyle.color = (0.04, 0.035, 0.035)
-    ls.linestyle.thickness = thick
-
-
-def render(out, nf, step=2, first=None, last=None, samples=8, exposure=0.0):
-    """場面を書き出す。すでにある画像はとばす（止まっても続きから）。markers.json に目印の画面位置。"""
-    from bpy_extras.object_utils import world_to_camera_view
-    os.makedirs(out, exist_ok=True)
-    sc = bpy.context.scene
-    W.render_setup(os.path.join(out, "f_####.png"), 1, nf, res=RES, samples=samples)
-    sc.view_settings.view_transform = 'Standard'
-    sc.view_settings.look = 'None'
-    sc.view_settings.exposure = exposure
-    sc.cycles.max_bounces = 2
-    sc.cycles.diffuse_bounces = 1
-    sc.cycles.glossy_bounces = 0
-    sc.cycles.transparent_max_bounces = 8
-    sc.render.film_transparent = False
-    mks = [o for o in bpy.data.objects if o.name.startswith("mk_")]
-    p = os.path.join(out, "markers.json")
-    info = json.load(open(p)) if os.path.exists(p) else {}
-    first, last = first or 1, last or nf
-    frames = list(range(first, last + 1, step))
-    if frames[-1] != last and last == nf:
-        frames.append(last)
-    for f in frames:
-        sc.frame_set(f)
-        d = {}
-        for o in mks:
-            v = world_to_camera_view(sc, sc.camera, o.matrix_world.translation)
-            d[o.name[3:]] = [round(v.x * RES[0], 1), round((1 - v.y) * RES[1], 1), round(v.z, 2)]
-        info[str(f)] = d
-        sc.render.filepath = os.path.join(out, f"f_{f:04d}.png")
-        if not os.path.exists(sc.render.filepath):
-            bpy.ops.render.render(write_still=True)
-        json.dump(info, open(p, "w"))
-
-
-# ---------- 駅 ----------
-C_FLOOR = (0.70, 0.64, 0.55)
-C_TILE = (0.84, 0.82, 0.76)
-C_YEL = (0.95, 0.74, 0.05)
-C_EDGE = (0.80, 0.80, 0.78)
-C_TRACK = (0.20, 0.19, 0.18)
-C_TUNNEL = (0.36, 0.37, 0.40)
-C_COL = (0.88, 0.88, 0.86)
-C_STRIPE = (0.10, 0.38, 0.72)      # 壁と柱の青い帯（地下鉄の駅らしさ）
-
-
-def tiled(name, col, tile=0.3, line=(0.55, 0.55, 0.53), coord="Object", axes="xz"):
-    """タイルの目地（線）のついたトゥーンの材質。"""
-    m = bpy.data.materials.get(name)
-    if m:
-        return m
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != 'OUTPUT_MATERIAL':
-            nt.nodes.remove(n)
-    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    br = nt.nodes.new("ShaderNodeTexBrick")
-    br.offset = 0.0 if axes == "grid" else 0.5
-    br.inputs["Color1"].default_value = (*col, 1)
-    br.inputs["Color2"].default_value = (*col, 1)
-    br.inputs["Mortar"].default_value = (*line, 1)
-    br.inputs["Scale"].default_value = 1.0
-    br.inputs["Mortar Size"].default_value = 0.012
-    br.inputs["Brick Width"].default_value = tile
-    br.inputs["Row Height"].default_value = tile * (0.5 if axes != "grid" else 1.0)
-    mp = nt.nodes.new("ShaderNodeMapping")
-    if axes == "xz":
-        mp.inputs["Rotation"].default_value = (90 * D2R, 0, 0)
-    elif axes == "yz":
-        mp.inputs["Rotation"].default_value = (90 * D2R, 0, 90 * D2R)
-    nt.links.new(tc.outputs[coord], mp.inputs["Vector"])
-    nt.links.new(mp.outputs[0], br.inputs["Vector"])
-    _toon_net(nt, br.outputs["Color"], out, 0.5)
-    return m
-
-
-def boxat(x0, x1, y0, y1, z0, z1, m, name="b", parent=None):
-    return obj(box_mesh(x1 - x0, y1 - y0, z1 - z0), m, parent, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), name=name)
-
-
-def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), button_x=None, seed=1):
-    """地下のホーム。doors=True でホームドア（腰の高さの柵と開く扉）。benches＝ベンチの x。"""
-    g = {}
-    # 床（ホーム）：灰色のタイル。端の白い線、黄色い点字ブロック
-    boxat(x0, x1, WALL_Y, -0.06, -SLAB, 0, tiled("floor", C_FLOOR, 0.6, (0.50, 0.49, 0.46), axes="grid"), "floor")
-    boxat(x0, x1, -0.06, 0.0, -SLAB, 0.0, toon("edge", C_EDGE), "edge")
-    ym = toon("yellow", C_YEL, 0.55)
-    boxat(x0, x1, YEL[0], YEL[1], 0, 0.012, ym, "tactile")
-    dot = toon("yellow_dot", (1.0, 0.82, 0.18), 0.55)
-    # 点字ブロックの線（参考元の矢印のような模様のかわりに、線状のでこぼこ）
-    for k in range(int((x1 - x0) / 0.3)):
-        xx = x0 + 0.15 + k * 0.3
-        for yy in (YEL[0] + 0.07, YEL[0] + 0.15, YEL[0] + 0.23):
-            boxat(xx - 0.11, xx + 0.11, yy - 0.012, yy + 0.012, 0.012, 0.022, dot, "tdot") if k % 1 == 0 else None
     # 退避スペース：床の下の支え壁（奥へ RECESS）
     boxat(x0, x1, -RECESS - 0.3, -RECESS, TRACK_Z, -SLAB, toon("recess_wall", (0.36, 0.36, 0.35)), "recess_wall")
     # 線路：床、まくら木、レール
@@ -522,14 +290,14 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
     # 壁：白いタイル、腰の高さに青い帯
     wt = tiled("wall", C_TILE, 0.3, (0.66, 0.66, 0.64))
     boxat(x0, x1, WALL_Y - 0.3, WALL_Y, -SLAB, CEIL, wt, "wall")
-    boxat(x0, x1, WALL_Y, WALL_Y + 0.02, 1.0, 1.18, toon("stripe", C_STRIPE), "stripe")
+    boxat(x0, x1, WALL_Y, WALL_Y + 0.02, 1.0, 1.18, stp, "stripe")
     # 柱：四角い白いタイル、青い帯
     if columns:
-        cm = tiled("column", C_COL, 0.25, (0.66, 0.66, 0.64), axes="xz")
+        cm = tiled("column", C_COL, 0.25, (0.62, 0.34, 0.18), axes="xz")
         for k in range(int((x1 - x0) / 8)):
             xx = x0 + 4 + k * 8
             boxat(xx - 0.35, xx + 0.35, -3.1, -2.4, 0, CEIL, cm, "column")
-            boxat(xx - 0.36, xx + 0.36, -3.11, -2.39, 1.0, 1.18, toon("stripe", C_STRIPE), "colstripe")
+            boxat(xx - 0.36, xx + 0.36, -3.11, -2.39, 1.0, 1.18, stp, "colstripe")
     for bx in benches:
         bench(bx)
     if button_x is not None:
@@ -611,7 +379,7 @@ def train(x, name="train", cars=3, y=1.555):
 # ---------- 人 ----------
 WOMAN = dict(top=(0.72, 0.55, 0.38), bottom=(0.12, 0.12, 0.16), sleeves="long", shoes=(0.10, 0.08, 0.07),
              hair=(0.05, 0.035, 0.03), skin=(0.98, 0.80, 0.68), coat=(0.72, 0.55, 0.38), scarf=(0.80, 0.16, 0.14),
-             bag=(0.10, 0.09, 0.09), long_hair=True)
+             bag=(0.10, 0.09, 0.09), long_hair=True, lips=(0.78, 0.30, 0.30))
 SHADOW = dict(top=(0.02, 0.02, 0.025), bottom=(0.02, 0.02, 0.025), sleeves="long", shoes=(0.02, 0.02, 0.02), hair=(0.02, 0.02, 0.025),
               skin=(0.02, 0.02, 0.025), cap=True, silhouette=True)
 EXTRAS = [dict(top=(0.30, 0.32, 0.38), bottom=(0.20, 0.20, 0.24), sleeves="long", shoes=(0.08, 0.07, 0.06), coat=(0.30, 0.32, 0.38)),
@@ -650,10 +418,29 @@ def person(loc=(0, 0, 0), face=0.0, look=None, name="p", scale=1.0, seed=0):
         obj(box_mesh(0.17, 0.12, 0.015), cpm, J["neck"], (0, 0.13, 0.205), rot=(-0.12, 0, 0), name=f"{name}_brim")
         for sx in (-1, 1):   # ヘッドホン
             obj(cyl_mesh(0.045, 0.045, 0.04, 14), cpm, J["neck"], (sx * 0.11, -0.005, 0.15), rot=(0, 90 * D2R, 0), name=f"{name}_hp")
-    if look.get("silhouette"):   # 顔の部品を消して真っ黒に
+    if look.get("earbuds"):
+        eb = toon("earbud", (0.97, 0.97, 0.97), 0.7)
+        P.earbuds = []
+        for sx in (-1, 1):
+            P.earbuds.append(obj(ellip_mesh(0.018, 0.016, 0.02), eb, J["neck"], (sx * 0.108, 0.012, 0.135), name=f"{name}_earbud{sx}"))
+    if look.get("silhouette"):   # 光の当たらない真っ黒（服のしわも見えない）
+        blk = flat("pure_black", (0.0, 0.0, 0.0), 1.0)
         for o in bpy.data.objects:
-            if o.name.startswith(f"{name}_") and any(k in o.name for k in ("_eye", "_brow", "_mouth", "_nose")):
-                o.hide_render = True
+            if o.name.startswith(f"{name}_") and o.type == 'MESH':
+                if any(k in o.name for k in ("_eye", "_brow", "_mouth", "_nose")):
+                    o.hide_render = True
+                o.material_slots[0].material = blk
+    else:                        # 顔：白目・まつげ・口の色（イラストの顔に近づける）
+        H = J["neck"]
+        wm = flat("eye_white", (0.97, 0.96, 0.94), 1.0)
+        lash = toon("lash", (0.05, 0.04, 0.04))
+        for sx in (-1, 1):
+            obj(ellip_mesh(0.022, 0.006, 0.014), wm, H, (sx * 0.036, 0.094, 0.15), name=f"{name}_white")
+            obj(box_mesh(0.042, 0.008, 0.006), lash, H, (sx * 0.036, 0.1, 0.165), rot=(0, -sx * 0.12, 0), name=f"{name}_lash")
+        if look.get("lips"):
+            for o in bpy.data.objects:
+                if o.name == f"{name}_mouth":
+                    o.material_slots[0].material = toon("lips", look["lips"])
     return P
 
 

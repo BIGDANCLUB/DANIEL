@@ -98,67 +98,89 @@ def extras(spots, seed=1):
     return ps
 
 
-def base(doors=False, benches=(10.0,), button_x=6.0, columns=True, no_ceiling=False):
+def base(doors=False, benches=(10.0,), button_x=6.0, columns=True, no_ceiling=False, stripe=None, seed=1):
     K.W.reset()
-    S.station(doors=doors, benches=benches, button_x=button_x, columns=columns)
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = 'BEZIER'   # 動きに「ため・つめ」（ゆっくり入ってゆっくり止まる）
+    S.station(doors=doors, benches=benches, button_x=button_x, columns=columns, stripe=stripe, seed=seed)
     if no_ceiling:
         for o in bpy.data.objects:
             if o.name.startswith(("ceiling", "lamp")):
                 o.hide_render = True
     S.lights()
-    S.ink(1.4)
+    S.ink(2.3)
 
 
 # ---------- 場面 ----------
+M0 = (0.2, -3.2, 0.0)       # 男の最初の位置（s13 の最後もここ）
+CAM0 = ((-0.4, -4.6, 2.3), (1.5, -1.8, 1.0), 24)     # 最初の画（s13 の最後もこれ）
+
+
 def s01_open(nf, loop=False):
-    """地下ホームの引き。スマホを見る女子大学生、うしろから黒い男が近づく（s13 も同じ構図）。"""
+    """つかみ（最初の3秒で押す）：a 引き：スマホを見る女子大学生、うしろから黒い男 → b 横から：両手が上がり、「でも」で押す。"""
     base()
     w = S.person(W0, 0, S.WOMAN, "w")
     S.phone(w)
-    phone_idle(w, 1, nf)
-    m = S.person((-1.0, -3.7, 0), 60, S.SHADOW, "m")
-    if loop:   # 最後の場面：s01 の最初の位置へ歩いて来て終わる（くり返し再生でつながる）
-        m.walk(1, nf, [(-3.6, -4.6, 0), (-1.0, -3.7, 0)], step=2)
-    else:
-        m.walk(1, nf, [(-1.0, -3.7, 0), (0.4, -2.8, 0), (1.3, -2.25, 0)], step=2)
+    m = S.person(M0, 55, S.SHADOW, "m")
     ex = extras([(8.5, -1.6, 0), (9.3, -2.4, 10), (12.5, -1.7, -15), (-7.5, -2.0, 20)], 2)
     for i, p in enumerate(ex):
         idle(p, 1, nf, i)
-    if loop:
-        K.campath([(0, (-1.2, -4.9, 2.6), (1.3, -1.8, 1.0), 23), (nf / FPS, (-0.4, -4.6, 2.3), (1.5, -1.8, 1.0), 24)], nf, shake=0.008)
-    else:
-        K.campath([(0, (-0.4, -4.6, 2.3), (1.5, -1.8, 1.0), 24), (nf / FPS, (0.2, -4.2, 2.0), (1.7, -1.8, 1.0), 26)], nf, shake=0.008)
+    if loop:   # 最後の場面：最初の画の男の位置へ歩いて来て、最初の画と同じカメラで終わる（くり返し再生でつながる）
+        phone_idle(w, 1, nf)
+        m.walk(1, nf, [(-2.4, -4.3, 0), M0], step=2)
+        m.place(nf, M0, 55)
+        c0, a0, l0 = CAM0
+        K.campath([(0, (-1.0, -5.0, 2.6), (1.4, -1.8, 1.0), 22), (nf / FPS, c0, a0, l0)], nf, shake=0.0)
+        return
+    tp = lt("s01_open", 5)            # 「でも」
+    t_b = 1.55
+    phone_idle(w, 1, fr(tp))
+    m.walk(1, fr(t_b), [M0, (1.35, -2.15, 0)], step=2)
+    m.place(fr(t_b + 0.1), None, 12)
+    m.stand(fr(t_b + 0.1))
+    hands_up(m, fr(tp - 0.6), 1.0)
+    hands_up(m, fr(tp - 0.12), 1.05)
+    push(m, fr(tp + 0.08))
+    S.look_phone(w, fr(tp + 0.02))
+    w.place(fr(tp + 0.02), W0)
+    w.stand(fr(tp + 0.35), spine=-22, neck=14, shL=(70, 40), shR=(85, 40), elL=20, elR=20, hipL=30, kneeL=-20)
+    w.place(fr(tp + 0.35), (W0[0], W0[1] + 0.3, 0))
+    w.place(nf, (W0[0], W0[1] + 0.36, 0))
+    c0, a0, l0 = CAM0
+    K.campath([(0, c0, a0, l0), (t_b - 0.01, (-0.1, -4.4, 2.15), (1.6, -1.8, 1.0), 25),
+               (t_b, (4.4, -2.5, 1.3), (1.75, -1.65, 1.25), 32), (nf / FPS, (4.0, -2.3, 1.25), (1.8, -1.5, 1.2), 36)],
+              nf, shake=0.01, cuts=[t_b])
 
 
 def s02_push(nf):
-    """押される手前まで。a：横から、男の両手が上がる → b：トンネルの奥から電車のライト → c：正面、気づかない顔と、うしろの手。"""
+    """押されたあと（落ちる手前まで、ゆっくり）：a 線路側の低い所から、ふちで前へ傾く → b トンネルの奥から電車のライト（警笛）
+    → c 男が手を引いて背を向ける → d 正面の顔のアップ（ライトが強くなる）。このあと巻き戻し。"""
     base()
-    w = S.person(W0, 0, S.WOMAN, "w")
+    w = S.person((W0[0], W0[1] + 0.36, 0), 0, S.WOMAN, "w")
     S.phone(w)
-    phone_idle(w, 1, nf)
-    m = S.person((1.45, -2.05, 0), 15, S.SHADOW, "m")
-    tp = lt("s02_push", 6)          # 「押された」
-    m.stand(1)
-    hands_up(m, fr(0.6), 0.3)
-    hands_up(m, fr(1.9), 1.0)
-    hands_up(m, fr(tp - 0.25), 1.0)
-    push(m, fr(tp + 0.1))
-    # 押された瞬間：前へよろける（ここで巻き戻しに入る）
-    S.look_phone(w, fr(tp + 0.05))
-    w.place(fr(tp + 0.05), W0)
-    w.stand(fr(tp + 0.4), spine=-18, neck=10, shL=(60, 30), shR=(70, 30), elL=20, elR=20, hipL=25, kneeL=-20)
-    w.place(fr(tp + 0.4), (W0[0], W0[1] + 0.35, 0))
+    lean = dict(spine=-22, neck=14, shL=(70, 40), shR=(85, 40), elL=20, elR=20, hipL=30, kneeL=-20)
+    w.stand(1, **lean)
+    lean2 = dict(lean, spine=-30, neck=20, shL=(110, 55), shR=(120, 55))
+    w.stand(nf, **lean2)
+    w.place(1, (W0[0], W0[1] + 0.36, 0))
+    w.place(nf, (W0[0], W0[1] + 0.52, 0))
+    m = S.person((1.4, -1.95, 0), 12, S.SHADOW, "m")
+    push(m, 1)
+    t_c, t_d = 3.6, 5.3
+    m.stand(fr(t_c + 0.5), shL=(20, 5), shR=(20, 5), elL=30, elR=30)
+    m.place(fr(t_c + 0.5), (1.4, -1.95, 0), 12)
+    m.walk(fr(t_c + 0.6), nf, [(1.4, -1.95, 0), (-1.5, -3.6, 0)], step=2)
     tr = S.train(-110)
-    t_b0, t_b1 = 2.3, 3.9
     K.key_loc(tr, 1, (-110, 1.555, S.TRACK_Z + 0.25))
     K.key_loc(tr, nf, (-110 + 14.0 * nf / FPS, 1.555, S.TRACK_Z + 0.25))
     ex = extras([(9.5, -1.7, 0), (12.5, -2.2, -15)], 3)
     for i, p in enumerate(ex):
         idle(p, 1, nf, i)
-    K.campath([(0, (4.6, -2.6, 1.35), (1.75, -1.6, 1.25), 34), (t_b0 - 0.01, (4.3, -2.55, 1.32), (1.75, -1.6, 1.3), 36),
-               (t_b0, (6.0, -0.55, 0.9), (-30, 1.4, 0.0), 30), (t_b1 - 0.01, (5.8, -0.55, 0.92), (-30, 1.4, 0.1), 32),
-               (t_b1, (3.1, 0.35, 1.6), (1.95, -1.6, 1.3), 28), (nf / FPS, (2.9, 0.2, 1.55), (1.95, -1.6, 1.3), 30)],
-              nf, shake=0.01, cuts=[t_b0, t_b1])
+    t_b = 2.0
+    K.campath([(0, (3.0, 0.7, 0.35), (2.0, -0.9, 1.2), 24), (t_b - 0.01, (2.85, 0.75, 0.3), (2.0, -0.85, 1.25), 26),
+               (t_b, (6.0, -0.55, 0.9), (-30, 1.4, 0.0), 28), (t_c - 0.01, (5.8, -0.55, 0.92), (-30, 1.4, 0.1), 32),
+               (t_c, (0.2, -2.6, 1.5), (1.4, -1.8, 1.35), 30), (t_d - 0.01, (0.0, -2.9, 1.5), (0.9, -2.4, 1.3), 30),
+               (t_d, (2.9, 1.3, 1.45), (2.0, -0.7, 1.35), 34), (nf / FPS, (2.75, 1.1, 1.45), (2.0, -0.7, 1.35), 42)],
+              nf, shake=0.012, cuts=[t_b, t_c, t_d])
 
 
 def s04_choose(nf):
@@ -173,7 +195,10 @@ def s04_choose(nf):
     ex = extras([(4.5, -1.6, 0), (7.5, -2.3, 20)], 4)
     for i, p in enumerate(ex):
         idle(p, 1, nf, i)
-    K.campath([(0, (-5.2, -3.6, 1.4), (-8.0, -1.7, 1.2), 28), (nf / FPS, (-0.6, -3.4, 1.5), (-3.8, -1.6, 1.2), 28)], nf, shake=0.01)
+    t_b = 2.0
+    K.campath([(0, (-5.2, -3.6, 1.4), (-8.0, -1.7, 1.2), 28), (t_b - 0.01, (-3.6, -3.5, 1.45), (-6.4, -1.7, 1.2), 28),
+               (t_b, (-1.5, -0.25, 0.25), (-6.0, -1.0, 0.9), 26), (nf / FPS, (-1.2, -0.25, 0.3), (-4.6, -1.2, 1.0), 28)],
+              nf, shake=0.01, cuts=[t_b])
     K.marker("edge", (-4.0, -0.03, 0.0))
 
 
@@ -235,7 +260,10 @@ def s07_stagger(nf):
     w.place(fr(tp + 0.7), (x, -1.9, 0))
     w.stand(fr(tp + 1.1), neck=-5, shL=(10, 10), shR=(10, 10))
     arrow((x, -3.2, 1.25), (x, -2.35, 1.25), fr(tp - 0.05), fr(tp + 0.9))
-    K.campath([(0, (x + 3.6, -2.1, 1.3), (x, -2.3, 0.85), 32), (nf / FPS, (x + 3.3, -1.95, 1.25), (x, -2.2, 0.85), 34)], nf, shake=0.006)
+    t_b = tp + 1.0
+    K.campath([(0, (x + 3.6, -2.1, 1.3), (x, -2.3, 0.85), 32), (t_b - 0.01, (x + 3.3, -1.95, 1.25), (x, -2.2, 0.85), 34),
+               (t_b, (x + 1.1, -0.6, 0.35), (x, -1.7, 0.15), 28), (nf / FPS, (x + 0.9, -0.7, 0.3), (x, -1.75, 0.15), 30)],
+              nf, shake=0.006, cuts=[t_b])
     K.marker("stop", (x, -1.6, 0.0))
 
 
@@ -291,7 +319,10 @@ def s10_wall(nf):
     m.stand(1)
     fan = K.fan((x, wy + 0.15, 0.03), (0, 1, 0), 65, 2.2, _alpha("fan_a", (0.25, 0.6, 1.0), 0.35), "fan")
     K.show(fan, fr(lt("s10_wall", 5)), None)
-    K.campath([(0, (x + 2.4, -1.0, 2.6), (x, -4.0, 0.7), 26), (nf / FPS, (x + 2.0, -1.2, 2.6), (x, -4.0, 0.7), 28)], nf, shake=0.005)
+    t_b = lt("s10_wall", 4) - 0.1
+    K.campath([(0, (x + 0.3, -2.4, 1.5), (x, wy, 1.25), 30), (t_b - 0.01, (x + 0.2, -2.7, 1.5), (x, wy, 1.25), 32),
+               (t_b, (x + 2.4, -1.0, 2.6), (x, -4.0, 0.7), 26), (nf / FPS, (x + 2.0, -1.2, 2.6), (x, -4.0, 0.7), 28)],
+              nf, shake=0.005, cuts=[t_b])
     K.marker("back", (x, S.WALL_Y, 1.2))
 
 
@@ -370,6 +401,75 @@ def s12_face(nf):
 
 def s13_loop(nf):
     s01_open(nf, loop=True)
+
+
+def s04b_other(nf):
+    """その日、ドアのない別の駅にも立ち寄っていた：別の駅（緑の帯）で、男がホームのふちを見下ろす → 背を向けて去る。"""
+    base(columns=False, stripe=(0.12, 0.52, 0.30), seed=7, benches=(), button_x=None)
+    m = S.person((0.0, -1.5, 0), 0, S.SHADOW, "m")
+    for f in range(1, fr(1.9), 6):
+        u = (f - 1) / FPS
+        m.stand(f, neck=-25 + 5 * math.sin(u * 2))
+        m.j["neck"].rotation_euler.z = 25 * math.sin(u * 1.8) * D2R
+        m.j["neck"].keyframe_insert("rotation_euler", frame=f)
+    m.walk(fr(2.0), nf, [(0.0, -1.5, 0), (-0.6, -3.0, 0), (-3.0, -3.6, 0)], step=2)
+    t_b = 1.9
+    K.campath([(0, (0.9, 0.9, 0.2), (0.0, -1.4, 1.3), 24), (t_b - 0.01, (0.75, 0.85, 0.25), (0.0, -1.4, 1.35), 27),
+               (t_b, (2.6, -0.4, 1.7), (-0.3, -2.4, 1.0), 26), (nf / FPS, (2.2, -0.6, 1.6), (-1.2, -3.0, 1.0), 26)],
+              nf, shake=0.01, cuts=[t_b])
+
+
+def s10b_ear(nf):
+    """イヤホンを片方はずす：a 横顔のアップ、右手で耳のイヤホンをはずす → b うしろの足音にふり返る（奥を黒い男が歩く）。"""
+    base()
+    look = dict(S.WOMAN, earbuds=True)
+    w = S.person(W0, 0, look, "w")
+    t_off = 1.3
+    w.stand(1)
+    w.stand(fr(0.6), shR=(150, -10), elR=120, neck=4)
+    w.stand(fr(t_off), shR=(155, -12), elR=125, neck=6)
+    w.stand(fr(t_off + 0.5), shR=(40, 0), elR=80)
+    bud = w.earbuds[1]
+    bud.parent = w.j["handR"]
+    bud.location = (0, 0.02, -0.03)
+    K.show(bud, fr(t_off), None)
+    w.earbuds[1] = bud
+    # 耳についていた方（はずす前まで見せる）
+    ear = S.obj(S.ellip_mesh(0.018, 0.016, 0.02), S.toon("earbud", (0.97, 0.97, 0.97), 0.7), w.j["neck"], (0.108, 0.012, 0.135), name="w_earbud_on")
+    K.show(ear, 1, fr(t_off))
+    t_b = 2.1
+    for f in range(fr(t_b + 0.3), nf + 1, 3):
+        u = min(1, (f - fr(t_b + 0.3)) / FPS / 0.5)
+        w.j["neck"].rotation_euler.z = -55 * K.smooth(u) * D2R
+        w.j["neck"].keyframe_insert("rotation_euler", frame=f)
+    m = S.person((-4.0, -3.4, 0), -90, S.SHADOW, "m")
+    m.walk(1, nf, [(-4.0, -3.4, 0), (3.0, -3.3, 0)], step=2)
+    head = (W0[0], W0[1], 1.55)
+    K.campath([(0, (W0[0] + 0.75, W0[1] + 0.1, 1.6), head, 40), (t_b - 0.01, (W0[0] + 0.65, W0[1] + 0.12, 1.6), head, 44),
+               (t_b, (W0[0] + 0.9, 0.2, 1.65), (W0[0] - 0.6, -2.4, 1.3), 26), (nf / FPS, (W0[0] + 0.8, 0.05, 1.6), (W0[0] - 0.4, -2.4, 1.3), 28)],
+              nf, shake=0.006, cuts=[t_b])
+
+
+def s10c_move(nf):
+    """ずっと近くに立つ人がいたら、だまって場所をかえる：a 黒い男がすぐ横うしろに立つ → b 彼女が歩いて柱の前へ移る。"""
+    base()
+    w = S.person(W0, 0, S.WOMAN, "w")
+    S.phone(w)
+    m = S.person((W0[0] - 0.45, W0[1] - 0.55, 0), 15, S.SHADOW, "m")
+    idle(m, 1, nf, 3, 1.0)
+    t_b = 1.6
+    w.stand(1)
+    w.stand(fr(0.8))
+    w.j["neck"].rotation_euler.z = 0
+    w.j["neck"].keyframe_insert("rotation_euler", frame=fr(0.5))
+    w.j["neck"].rotation_euler.z = 40 * D2R
+    w.j["neck"].keyframe_insert("rotation_euler", frame=fr(0.9))
+    w.j["neck"].rotation_euler.z = 0
+    w.j["neck"].keyframe_insert("rotation_euler", frame=fr(1.4))
+    w.walk(fr(t_b), nf, [W0, (W0[0] + 1.2, W0[1] - 0.9, 0), (W0[0] + 3.6, -2.0, 0)], step=2)
+    K.campath([(0, (W0[0] + 1.6, 0.1, 1.7), (W0[0] - 0.2, -1.6, 1.2), 26), (t_b - 0.01, (W0[0] + 1.5, 0.0, 1.7), (W0[0] - 0.2, -1.7, 1.2), 28),
+               (t_b, (W0[0] - 1.6, -4.6, 2.4), (W0[0] + 2.2, -1.6, 0.9), 24), (nf / FPS, (W0[0] - 0.6, -4.6, 2.3), (W0[0] + 3.4, -1.8, 0.9), 24)],
+              nf, shake=0.008, cuts=[t_b])
 
 
 SCENES = {n: globals()[n] for n, _ in CUTS if n in globals()}

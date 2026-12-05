@@ -1,0 +1,69 @@
+{
+  "title": "老いぼれ竜の世話係",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "gemini": "Iapetus",
+      "name": "ボルグ（語り）",
+      "style": "# AUDIO PROFILE\n45歳の男性。王宮の竜舎番。低めで落ち着いた、誠実で温かい声。\n## THE SCENE\n異世界の物語を一人称（俺）で語る YouTube の漫画動画。\n### DIRECTOR'S NOTES\n淡々と、でも感情がにじむ語り。怒らない。聞き取りやすく、はっきり。"
+    },
+    "ボルグ": {
+      "gemini": "Iapetus",
+      "name": "ボルグ（セリフ）",
+      "style": "# AUDIO PROFILE\n45歳の男性。控えめで実直、やさしい。\n### DIRECTOR'S NOTES\n会話のセリフ。語りより少し生っぽく。"
+    },
+    "ケチャール": {
+      "gemini": "Fenrir",
+      "name": "ケチャール（竜舎長）",
+      "style": "# AUDIO PROFILE\n28歳の若い貴族の男性。宰相の甥。高めで鼻にかかった、いばった声。\n### DIRECTOR'S NOTES\n人を見下して笑う。追いつめられると情けなく裏返る。大げさに。"
+    },
+    "グラウ": {
+      "gemini": "Gacrux",
+      "name": "グラウ（年寄りの竜・人の姿）",
+      "style": "# AUDIO PROFILE\n何百年も生きた竜が人の姿になった女性。低めで威厳のある、落ち着いた声。\n### DIRECTOR'S NOTES\n古風な話し方（我、〜ぬ）。ボルグにだけ少しすねたように温かい。"
+    },
+    "国王": {
+      "gemini": "Alnilam",
+      "name": "国王",
+      "style": "# AUDIO PROFILE\n50代後半の国王。重みのある、威厳と温かみのある男性の声。"
+    },
+    "ピピ": {
+      "gemini": "Leda",
+      "name": "ピピ（12歳の見習い）",
+      "style": "# AUDIO PROFILE\n12歳の男の子。元気で素直、少し高い声。"
+    },
+    "商人": {
+      "gemini": "Algenib",
+      "name": "見世物小屋の商人",
+      "style": "# AUDIO PROFILE\n50代の男性商人。ねっとりした、へつらう声。"
+    },
+    "騎士": {
+      "gemini": "Achird",
+      "name": "騎士",
+      "style": "# AUDIO PROFILE\n若い騎士の男性。はきはきした声。"
+    },
+    "宰相": {
+      "gemini": "Schedar",
+      "name": "宰相",
+      "style": "# AUDIO PROFILE\n60代の男性。細くて神経質な、ずるそうな声。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。YouTube の異世界漫画動画。聞き取りやすいテンポ（1秒に約5文字）。間延びはしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14
+}

@@ -1,0 +1,584 @@
+{
+ "A01_kechar_laugh": {
+  "ケチャール": [
+   0.45,
+   0.3
+  ]
+ },
+ "A02_borg_bow": {
+  "ボルグ": [
+   0.5,
+   0.32
+  ]
+ },
+ "A03_grau_eye_dark": {},
+ "A04_grau_human_throne": {
+  "グラウ": [
+   0.5,
+   0.25
+  ]
+ },
+ "A05_king_shock": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "A06_kechar_pale": {
+  "ケチャール": [
+   0.5,
+   0.35
+  ]
+ },
+ "A07_borg_snow_road": {},
+ "A08_grau_night_flight": {},
+ "B01_castle_winter": {},
+ "B02_stable_exterior": {},
+ "B03_borg_intro": {},
+ "B04_grau_sleeping": {},
+ "B05_grau_face_close": {},
+ "B06_young_dragons": {},
+ "B07_grau_yawn": {},
+ "B24_borg_straw_bed": {},
+ "B08_borg_4am": {},
+ "B09_borg_fireplace": {},
+ "B10_borg_polish_scales": {},
+ "B11_herb_pot": {},
+ "B12_pipi_intro": {
+  "ピピ": [
+   0.5,
+   0.3
+  ]
+ },
+ "B13_pipi_bucket": {
+  "ピピ": [
+   0.32,
+   0.38
+  ],
+  "ボルグ": [
+   0.66,
+   0.28
+  ]
+ },
+ "B14_grau_one_eye": {},
+ "B15_grau_nose_borg": {
+  "ボルグ": [
+   0.38,
+   0.32
+  ]
+ },
+ "B16_borg_sing": {},
+ "B17_grau_hum": {},
+ "B18_pipi_smile": {
+  "ピピ": [
+   0.45,
+   0.32
+  ]
+ },
+ "B19_grau_chest_scale": {},
+ "B20_scale_crest_close": {},
+ "B25_young_dragons_bow": {
+  "ピピ": [
+   0.25,
+   0.4
+  ]
+ },
+ "B26_frost_scales": {},
+ "B21_festival_flight": {},
+ "B22_king_balcony": {},
+ "B23_borg_wonder": {},
+ "C01_kechar_arrive": {},
+ "C02_kechar_full": {
+  "ケチャール": [
+   0.5,
+   0.28
+  ]
+ },
+ "C03_knights_whisper": {},
+ "C04_kechar_ledger": {
+  "ケチャール": [
+   0.45,
+   0.3
+  ]
+ },
+ "C05_ledger_close": {
+  "ケチャール": [
+   0.8,
+   0.25
+  ]
+ },
+ "C06_kechar_grau_stall": {
+  "ケチャール": [
+   0.3,
+   0.3
+  ],
+  "ボルグ": [
+   0.7,
+   0.3
+  ]
+ },
+ "C07_kechar_laugh_stall": {
+  "ケチャール": [
+   0.45,
+   0.32
+  ]
+ },
+ "C08_knights_laugh": {},
+ "C09_kechar_point": {
+  "ケチャール": [
+   0.35,
+   0.3
+  ]
+ },
+ "C10_borg_calm": {
+  "ボルグ": [
+   0.45,
+   0.3
+  ]
+ },
+ "C11_kechar_smirk": {
+  "ケチャール": [
+   0.5,
+   0.35
+  ]
+ },
+ "C23_kechar_fire_out": {
+  "ケチャール": [
+   0.4,
+   0.3
+  ]
+ },
+ "C24_borg_fire_plea": {
+  "ボルグ": [
+   0.3,
+   0.3
+  ],
+  "ケチャール": [
+   0.7,
+   0.3
+  ]
+ },
+ "C25_herb_pot_kicked": {},
+ "C12_merchant_letter": {
+  "ケチャール": [
+   0.45,
+   0.3
+  ]
+ },
+ "C13_borg_shock": {},
+ "C14_borg_plead": {
+  "ボルグ": [
+   0.5,
+   0.3
+  ]
+ },
+ "C15_kechar_wave": {
+  "ケチャール": [
+   0.5,
+   0.3
+  ]
+ },
+ "C16_kechar_mock": {
+  "ケチャール": [
+   0.35,
+   0.3
+  ]
+ },
+ "C17_pipi_gasp": {
+  "ピピ": [
+   0.5,
+   0.35
+  ]
+ },
+ "C18_kechar_papers": {
+  "ケチャール": [
+   0.65,
+   0.28
+  ]
+ },
+ "C19_document_close": {},
+ "C20_borg_ask": {
+  "ボルグ": [
+   0.5,
+   0.3
+  ]
+ },
+ "C21_kechar_chest": {
+  "ケチャール": [
+   0.5,
+   0.28
+  ]
+ },
+ "C22_borg_sign": {},
+ "D01_young_borg_gate": {},
+ "D02_village_mother": {},
+ "D03_young_borg_broom": {},
+ "D04_grau_angry": {},
+ "D05_keepers_flee": {},
+ "D06_young_borg_alone_night": {},
+ "D07_young_borg_singing": {},
+ "D08_grau_listening": {},
+ "D09_grau_head_down": {},
+ "D10_young_borg_touch": {},
+ "D14_borg_ride_night": {},
+ "D15_grau_breath_storm": {},
+ "D11_letter_mother": {},
+ "D12_grau_wing_cover": {},
+ "D13_borg_years": {},
+ "E01_borg_pack": {},
+ "E02_pipi_crying": {
+  "ピピ": [
+   0.35,
+   0.35
+  ],
+  "ボルグ": [
+   0.65,
+   0.32
+  ]
+ },
+ "E03_pipi_nod": {},
+ "E04_borg_notes": {
+  "ボルグ": [
+   0.4,
+   0.3
+  ]
+ },
+ "E05_borg_pipi_song": {
+  "ボルグ": [
+   0.55,
+   0.3
+  ]
+ },
+ "E06_grau_stall_goodbye": {},
+ "E07_grau_eyes_closed": {
+  "ボルグ": [
+   0.7,
+   0.3
+  ]
+ },
+ "E08_borg_forehead": {},
+ "E09_borg_leaving_gate": {},
+ "E10_grau_eye_opens": {},
+ "F01_kechar_dinner": {},
+ "F02_kechar_wine": {
+  "ケチャール": [
+   0.45,
+   0.3
+  ]
+ },
+ "F03_pipi_fireplace": {},
+ "F04_pipi_singing": {},
+ "F05_grau_nuzzle_pipi": {
+  "グラウ": [
+   0.62,
+   0.25
+  ]
+ },
+ "F06_pipi_shock": {
+  "ピピ": [
+   0.45,
+   0.4
+  ]
+ },
+ "F07_grau_out_door": {},
+ "F08_city_freezing": {},
+ "F09_fountain_frozen": {},
+ "F10_young_dragons_shiver": {},
+ "F11_knights_confused": {},
+ "F12_kechar_sleeping": {},
+ "G01_merchant_cage": {},
+ "G02_merchant_kechar": {
+  "商人": [
+   0.35,
+   0.3
+  ]
+ },
+ "G03_kechar_go_stall": {
+  "ケチャール": [
+   0.45,
+   0.3
+  ]
+ },
+ "G04_empty_stall": {},
+ "G05_kechar_panic": {
+  "ケチャール": [
+   0.5,
+   0.32
+  ]
+ },
+ "G07_kechar_shout": {
+  "ケチャール": [
+   0.35,
+   0.3
+  ],
+  "騎士": [
+   0.7,
+   0.32
+  ]
+ },
+ "G06_messenger": {
+  "騎士": [
+   0.5,
+   0.3
+  ]
+ },
+ "H01_borg_inn": {},
+ "H02_borg_window_cold": {},
+ "H11_borg_coins": {},
+ "H12_borg_herb_shop": {},
+ "H03_shadow_over_road": {},
+ "H04_grau_landing_road": {},
+ "H05_borg_surprised": {
+  "ボルグ": [
+   0.5,
+   0.3
+  ]
+ },
+ "H06_grau_transform": {},
+ "H07_grau_human": {},
+ "H08_grau_human_speak": {
+  "グラウ": [
+   0.62,
+   0.25
+  ]
+ },
+ "H09_borg_stunned": {
+  "ボルグ": [
+   0.35,
+   0.3
+  ],
+  "グラウ": [
+   0.7,
+   0.25
+  ]
+ },
+ "H10_grau_hand": {
+  "グラウ": [
+   0.4,
+   0.25
+  ]
+ },
+ "I01_throne_room": {},
+ "I02_king_worried": {},
+ "I03_kechar_kneel": {
+  "ケチャール": [
+   0.5,
+   0.35
+  ]
+ },
+ "I04_doors_open": {},
+ "I05_grau_enter": {},
+ "I06_king_stand": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "I07_kechar_confused": {
+  "ケチャール": [
+   0.45,
+   0.32
+  ]
+ },
+ "I08_grau_crest_glow": {},
+ "I09_crest_banner": {},
+ "I10_king_explain": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "I11_borg_realize": {},
+ "I12_grau_pact": {
+  "グラウ": [
+   0.5,
+   0.25
+  ]
+ },
+ "I13_grau_glare_kechar": {
+  "グラウ": [
+   0.35,
+   0.25
+  ]
+ },
+ "I14_kechar_terrified": {
+  "ケチャール": [
+   0.5,
+   0.35
+  ]
+ },
+ "I15_grau_decree": {
+  "グラウ": [
+   0.4,
+   0.25
+  ]
+ },
+ "I16_dragons_window": {},
+ "I18_captain_kneel": {
+  "騎士": [
+   0.5,
+   0.3
+  ]
+ },
+ "I17_king_pale": {},
+ "J01_king_paper": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "J03_kechar_sweat": {
+  "ケチャール": [
+   0.4,
+   0.32
+  ]
+ },
+ "J04_minister_back": {
+  "宰相": [
+   0.5,
+   0.28
+  ]
+ },
+ "J05_kechar_betrayed": {
+  "ケチャール": [
+   0.35,
+   0.32
+  ]
+ },
+ "J06_pipi_witness": {
+  "ピピ": [
+   0.5,
+   0.38
+  ]
+ },
+ "J07_king_decree": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "J08_king_sentence": {
+  "国王": [
+   0.55,
+   0.25
+  ]
+ },
+ "J09_merchant_smile": {
+  "商人": [
+   0.5,
+   0.3
+  ]
+ },
+ "J10_king_sentence2": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "J11_kechar_collapse": {
+  "ケチャール": [
+   0.5,
+   0.4
+  ]
+ },
+ "J12_courtiers_laugh": {},
+ "K01_king_borg": {
+  "国王": [
+   0.4,
+   0.25
+  ]
+ },
+ "K02_king_offer": {
+  "国王": [
+   0.4,
+   0.25
+  ]
+ },
+ "K03_borg_decline": {
+  "ボルグ": [
+   0.5,
+   0.3
+  ]
+ },
+ "K04_grau_smile": {
+  "グラウ": [
+   0.5,
+   0.25
+  ]
+ },
+ "K05_king_laugh": {
+  "国王": [
+   0.5,
+   0.28
+  ]
+ },
+ "K06_borg_bow": {
+  "ボルグ": [
+   0.5,
+   0.35
+  ]
+ },
+ "K07_pipi_jump": {
+  "ピピ": [
+   0.5,
+   0.3
+  ]
+ },
+ "K08_grau_back_stall": {},
+ "K09_borg_fireplace_again": {},
+ "K11_herb_bag": {},
+ "K10_city_thaw": {},
+ "L01_kechar_chopping": {},
+ "L02_dragon_sneeze": {
+  "ケチャール": [
+   0.4,
+   0.35
+  ]
+ },
+ "L03_grau_watch_kechar": {},
+ "L04_pipi_scales": {
+  "ピピ": [
+   0.45,
+   0.3
+  ]
+ },
+ "L05_borg_pipi_laugh": {
+  "ボルグ": [
+   0.65,
+   0.3
+  ]
+ },
+ "L06_knights_greet": {
+  "騎士": [
+   0.35,
+   0.3
+  ]
+ },
+ "L07_merchant_collect": {},
+ "M01_festival_city": {},
+ "M02_crowd": {},
+ "M03_grau_takeoff": {},
+ "M04_borg_on_back": {},
+ "M05_flight_over_castle": {},
+ "M06_crowd_cheer": {},
+ "M07_grau_borg_talk": {
+  "グラウ": [
+   0.3,
+   0.3
+  ],
+  "ボルグ": [
+   0.7,
+   0.35
+  ]
+ },
+ "M08_sunset_flight": {},
+ "N01_borg_grau_stall": {
+  "ボルグ": [
+   0.45,
+   0.3
+  ]
+ },
+ "N02_endcard": {},
+ "THUMB_L": {},
+ "THUMB_R": {}
+}

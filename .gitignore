@@ -29,3 +29,5 @@ shorts/rogo/*/images/.gdrive.json
 shorts/rogo/*/voice*.log
 shorts/rogo/analysis/thumbs/
 shorts/rogo/analysis/sheet*.jpg
+shorts/rogo/*/thumb_v*.png
+shorts/rogo/analysis/*.gemfile

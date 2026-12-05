@@ -204,7 +204,32 @@ def rewind_frame(F, t, rw0, rw1):
     return g
 
 
+def door_board(g, t, t0):
+    """ホームドアの札（参考元の一覧の札の型）：白い札に見出し、行が1つずつ出る。"""
+    rows = [("事件の駅", "なし"), ("立ち寄った駅", "なし")]
+    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x0, y0, x1, y1 = 150, 300, W - 150, 760
+    d.rounded_rectangle((x0, y0, x1, y1), 18, fill=(248, 246, 238, 250), outline=(60, 60, 64, 255), width=5)
+    ft, fr_ = font(60, 900), font(56, 800)
+    d.text((x0 + 50, y0 + 70), "ホームドア", font=ft, fill=(20, 20, 24, 255), anchor="lm")
+    d.rectangle((x0 + 50, y0 + 115, x1 - 50, y0 + 122), fill=(225, 140, 40, 255))
+    for k, (name, v) in enumerate(rows):
+        if t < t0 + 0.5 + 0.7 * k:
+            continue
+        yy = y0 + 200 + k * 110
+        d.rectangle((x0 + 50, yy - 22, x0 + 94, yy + 22), fill=(130, 130, 134, 255), outline=(40, 40, 44, 255), width=3)
+        d.text((x0 + 120, yy), name, font=fr_, fill=(20, 20, 24, 255), anchor="lm")
+        d.text((x1 - 60, yy), v, font=fr_, fill=(205, 28, 28, 255), anchor="rm")
+    g.alpha_composite(lay)
+
+
+BOARD = None
+
+
 def labels(g, scene, F, lf, t):
+    if scene == "s04b_other" and t >= ST["s04b_other"] + 0.3:
+        door_board(g, t, ST["s04b_other"] + 0.3)
     mk = F.markers.get(scene, {})
     d = None
     for k in (str(lf), str(lf - 1), str(lf + 1)):
@@ -328,6 +353,8 @@ def sfx(put):
     # s04 / s04b：足音
     steps(put, st["s04_choose"] + 0.1, st["s04b_other"], 0.5, 0.35, 40)
     steps(put, st["s04b_other"] + 2.0, st["s05_door"], 0.5, 0.35, 45)
+    for k in range(2):     # 札の行が出る「ピコン」
+        put(HC.ding() * 0.7, st["s04b_other"] + 0.8 + 0.7 * k, 0.5)
     # s05：近づく足音、手がドアに当たる「トン」
     steps(put, st["s05_door"] + 0.1, st["s05_door"] + 1.4, 0.45, 0.3, 50)
     put(HC.thud(51, 140, 0.25), st["s05_door"] + 2.05, 0.6)

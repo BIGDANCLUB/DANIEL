@@ -57,7 +57,7 @@ def toon(name, col, amb=0.45, emit=None, emit_strength=0.0):
 def _toon_net(nt, col_out, out, amb, emit=None, emit_strength=0.0):
     tb = nt.nodes.new("ShaderNodeBsdfToon")
     tb.component = 'DIFFUSE'
-    tb.inputs["Size"].default_value = 0.62
+    tb.inputs["Size"].default_value = 0.45
     tb.inputs["Smooth"].default_value = 0.03
     nt.links.new(col_out, tb.inputs["Color"])
     mul = nt.nodes.new("ShaderNodeMix")
@@ -127,7 +127,7 @@ def toonify_all(amb=0.45):
 
 
 # ---------- 光・線・書き出し ----------
-def lights(sun_dir=(35, 0, 20), sun=2.6, world=0.0):
+def lights(sun_dir=(50, 0, 55), sun=2.6, world=0.0):
     sc = bpy.context.scene
     if sc.world is None:
         sc.world = bpy.data.worlds.new("w")
@@ -300,11 +300,39 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
             boxat(xx - 0.36, xx + 0.36, -3.11, -2.39, 1.0, 1.18, stp, "colstripe")
     for bx in benches:
         bench(bx)
+    for k in range(int((x1 - x0) / 5)):          # 床の青い「＞」（乗車位置の印）を 5m ごとに
+        chevrons(x0 + 2.5 + k * 5)
     if button_x is not None:
         g["button"] = emergency_button(button_x)
     if doors:
         g["doors"] = platform_doors(x0, x1)
     return g
+
+
+def chevrons(x, y0=-2.35, n_rows=3, pitch=0.42, gap=0.55, col=(0.16, 0.42, 0.92)):
+    """床の青い「＞」の印（並ぶ向き。ホームの端＝+y を向く）。x を中心に左右2列。"""
+    m = toon("chevron", col, 0.75)
+    me = bpy.data.meshes.get("chev_mesh")
+    if me is None:
+        w, L, th = 0.06, 0.26, 0.006       # 線の太さ、腕の長さ
+        a = math.radians(40)
+        verts, faces = [], []
+        for sx in (-1, 1):                  # 「＞」を +y に向けた形：先が +y
+            dx, dy = sx * math.sin(a) * L, -math.cos(a) * L
+            px, py = -sx * w / 2 * math.cos(a), -w / 2 * math.sin(a)
+            base = len(verts)
+            for (xx, yy) in ((0 + px, 0 + py), (0 - px, 0 - py), (dx - px, dy - py), (dx + px, dy + py)):
+                verts.append((xx, yy, th))
+            faces.append((base, base + 1, base + 2, base + 3))
+        me = bpy.data.meshes.new("chev_mesh")
+        me.from_pydata(verts, [], faces)
+        me.materials.append(m)
+    for col_ in (-1, 1):
+        for k in range(n_rows):
+            o = bpy.data.objects.new("chev", me)
+            bpy.context.collection.objects.link(o)
+            o.location = (x + col_ * gap / 2, y0 + k * pitch, 0.0)
+            o.visible_shadow = False
 
 
 def bench(x, y=WALL_Y + 0.45):

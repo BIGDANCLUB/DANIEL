@@ -107,7 +107,7 @@ def base(doors=False, benches=(10.0,), button_x=6.0, columns=True, no_ceiling=Fa
             if o.name.startswith(("ceiling", "lamp")):
                 o.hide_render = True
     S.lights()
-    S.ink(2.3)
+    S.ink(1.5)
 
 
 # ---------- 場面 ----------
@@ -485,7 +485,7 @@ if __name__ == "__main__":
     t0, nf = scene_span(name)
     SC.update(t0=t0, nf=nf)
     SCENES[name](nf)
-    S.toonify_all()
+    S.toonify_all(0.3)          # 人物の服・肌は影の面を暗めに（参考元のように服に影が出る）
     first = int(sys.argv[4]) if len(sys.argv) > 4 else None
     last = int(sys.argv[5]) if len(sys.argv) > 5 else None
     S.render(out, nf, step, first, last)

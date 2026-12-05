@@ -123,7 +123,10 @@ def caption(g, t):
             size -= 6
         f = font(int(size * bounce))
         if s in KEYWORDS:
-            text(g, (W // 2, int(H * 0.64)), s, font(int(f.size * 1.12)), fill=(255, 214, 0))
+            text(g, (W // 2, int(H * 0.64)), s, font(min(int(f.size * 1.4), int(f.size * (W - 100) / max(1, f.getlength(s))))),
+                 fill=(255, 214, 0), sw=13)
+        elif L.get("red") and s == "押された":
+            text(g, (W // 2, int(H * 0.64)), s, font(int(f.size * 1.4)), fill=(205, 22, 22), stroke=(255, 240, 235), sw=12)
         elif L.get("red"):
             text(g, (W // 2, int(H * 0.64)), s, f, fill=(205, 22, 22), stroke=(255, 240, 235), sw=9)
         else:
@@ -167,6 +170,10 @@ def rewind_frame(F, u, t):
         h_ = rng.integers(6, 24)
         a[y:y + h_] = np.roll(a[y:y + h_], rng.integers(-40, 40), axis=1) + 0.08
     a[::4] *= 0.85
+    yy = np.arange(H)                                # 画面が横に大きく波打つ（ビデオの巻き戻し）
+    sh_rows = (22 * np.sin(yy * 0.012 + t * 31) + 10 * np.sin(yy * 0.05 - t * 47)).astype(int)
+    xx = (np.arange(W)[None, :] - sh_rows[:, None]) % W
+    a = a[yy[:, None], xx]
     a += rng.normal(0, 0.05, a.shape[:2])[:, :, None]   # ざらつき
     sh = 6 + int(6 * abs(math.sin(t * 23)))          # 色ずれ（赤と青を左右に）
     a[:, :, 0] = np.roll(a[:, :, 0], sh, axis=1)
@@ -305,7 +312,7 @@ def sfx(put):
     put(train_horn(1.0), a + 5.5, 0.9)
     # s03：巻き戻し
     rw = st["s03_rewind"]
-    put(tape_rewind(st["s04_choose"] - rw), rw, 1.0)
+    put(tape_rewind(st["s04_choose"] - rw), rw, 1.7)
     # s04 / s04b：足音
     steps(put, st["s04_choose"] + 0.1, st["s04b_other"], 0.5, 0.35, 40)
     steps(put, st["s04b_other"] + 2.0, st["s05_door"], 0.5, 0.35, 45)
@@ -399,7 +406,7 @@ def main(root, out):
         w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
     ff = __import__("imageio_ffmpeg").get_ffmpeg_exe()
     subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "c_%05d.jpg"), "-i", wp,
-                    "-frames:v", str(nfr), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-frames:v", str(nfr), "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
     print("wrote", out)
 

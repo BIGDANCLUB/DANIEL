@@ -506,7 +506,7 @@ class Renderer(I.Renderer):
             else:
                 # 11/24 ユーザー指定（全ショートのルール）：右側（世界・赤の見出しの側）の字幕は赤い字、左側は青い字
                 side_col = RED if c.get("cap_side") == "R" else BLUE
-                self.cap = cap_box(c["cap"], c.get("cap_full", False), col=None if c.get("cap_full") else side_col) if c.get("cap") else None
+                self.cap = cap_box(c["cap"], c.get("cap_full", False), col=RED if c.get("one") else None if c.get("cap_full") else side_col) if c.get("cap") else None   # one：1つの世代だけ（12/5 ショート167・赤）
             self.cap2 = cap_box(c["cap2"], col=BLUE if c.get("cap_side") == "R" else RED) if c.get("cap2") else None   # 反対側にも説明を出しっぱなしにする（11/7 ショート81）
             # 見出しの下に出しっぱなしにする説明（11/2 ショート57：平均と中央値のちがい）
             self.note = rich(c["note"], c.get("note_size", 46), stroke=6, stroke_col=WHITE, max_w=1040) if c.get("note") else None
@@ -611,7 +611,7 @@ class Renderer(I.Renderer):
                 I.put(out, im, W / 2 - W * (1 - t / 0.15), y)
             else:
                 I.put(out, im, W / 2, y)
-        if c["kind"] == "split" and not c.get("skit"):
+        if c["kind"] == "split" and not c.get("skit") and not c.get("one"):   # one（12/5）：1つの世代だけなので仕切り線なし
             if c.get("ref"):   # 読み上げ型：線はゆらゆら少し左右に動く・下の字幕の後ろまでのばす
                 lx = int(W // 2 + 22 * math.sin((c.get("t0", 0.0) + t) * 2 * math.pi / 3.2))
                 cv2.rectangle(out, (lx - 8, 680), (lx + 8, 1560), (0, 0, 0), -1)
@@ -624,7 +624,7 @@ class Renderer(I.Renderer):
                 img = cv2.resize(img, None, fx=s, fy=s)
                 al = cv2.resize(al, None, fx=s, fy=s)
             h, w = al.shape
-            lo, hi = (20, W - 20) if c["kind"] != "split" or c.get("skit") or c.get("ref") else ((20, W // 2 - 14) if q["x"] < W / 2 else (W // 2 + 14, W - 40))
+            lo, hi = (20, W - 20) if c["kind"] != "split" or c.get("skit") or c.get("ref") or c.get("one") else ((20, W // 2 - 14) if q["x"] < W / 2 else (W // 2 + 14, W - 40))
             if t < q.get("appear", 0.0):   # 決まった時間まで出さない
                 continue
             qx = q["x"]
@@ -653,8 +653,11 @@ class Renderer(I.Renderer):
             if t >= at:
                 I.put(out, im, x, y)
         if c["kind"] == "split" and not c.get("skit"):   # 「日本」「世界」は猫より手前
-            I.put(out, self.heads[0], 275, 600)
-            I.put(out, self.heads[1], 805, 600)
+            if c.get("one"):   # 12/5 ショート167：見出しは1つだけ（まん中・赤）
+                I.put(out, self.heads[1], W / 2, 600)
+            else:
+                I.put(out, self.heads[0], 275, 600)
+                I.put(out, self.heads[1], 805, 600)
             if self.note is not None:
                 I.put(out, self.note, W / 2, c.get("note_y", 740))
         if c.get("skit"):   # 11/18 ユーザー指定（ネイルサロンの参考）：枠なし。右に白いふちの写真、左に大きな猫、文字は白い太字＋黒ふち

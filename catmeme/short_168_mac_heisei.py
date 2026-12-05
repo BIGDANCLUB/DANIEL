@@ -32,7 +32,6 @@ ROWS = [   # (札, 左の猫, 現在のセリフ, 右の猫, 平成のセリフ,
     ("ハンバーガー", "smug_squint_bicolor_cat", "ハンバーガーが\n{r}190円{k}だぜ", "laugh_laughing_dog", "どんな嘘だよ\n今{r}59円{k}だよ？", "p_hamburger"),
     ("チーズバーガー", "stare_lying_tabby_cat", "チーズバーガーが\n{r}240円{k}だぜ", "mock_swinging_cat", "平日なら\n{r}80円{k}だろｗ", "p_cheese"),
     ("ポテトM", "sad_looking_away_tabby", "ポテトMが\n{r}350円{k}だぜ", "surprise_big_pupils_cat", "盛りすぎｗ\n{r}240円{k}だよ？", "p_potato"),
-    ("1000円あったら", "money_counting_orange_cat", "ハンバーガー\n{r}5個{k}しか買えない", "happy_hamster_open_arms", "1000円あれば\n{r}16個{k}食えるぞ", "p_hamburger_many"),
     ("ビッグマック", "huh_huh_cat", "ビッグマックが\n{r}500円{k}だぜ", "eat_pop_cat", "ワンコインｗ\n{r}280円{k}だよ", "p_bigmac"),
     ("ビッグマックセット", "despair_dramatic_kitten", "セットだと\n{r}770円{k}だぜ", "scream_phone_orange_cat", "定食屋\n行くわ{r}（失神）", "p_bigmac_set"),
 ]

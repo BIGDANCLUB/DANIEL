@@ -17,12 +17,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import hcompose as HC  # noqa: E402
-import make_bgm  # noqa: E402
+import make_bgm2  # noqa: E402
 
 W, H = 1080, 1920
 FPS = 30
 SR = 44100
-FONT = os.path.join(HERE, "..", "..", "fonts", "MPLUSRounded1c-ExtraBold.ttf")
+FONT = os.path.join(HERE, "..", "..", "fonts", "NotoSansJP[wght].ttf")   # 参考元と同じ太いゴシック体（角ゴシック）
 T = json.load(open(os.path.join(HERE, "voice", "timing.json")))
 TOTAL = T["total"]
 LINES = T["lines"]
@@ -68,7 +68,7 @@ class Frames:
             return Image.new("RGB", (W, H), (40, 40, 44)), lf
         best = min(fs, key=lambda f: (abs(f - lf), f > lf))
         im = Image.open(os.path.join(self.root, scene, f"f_{best:04d}.png")).convert("RGB").resize((W, H), Image.LANCZOS)
-        im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.28)).enhance(1.04)     # 参考元のように明るく鮮やかに
+        im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.08)).enhance(1.0)
         return im, best
 
     def nframes(self, scene):
@@ -80,31 +80,38 @@ class Frames:
 _FONTS = {}
 
 
-def font(size):
-    if size not in _FONTS:
-        _FONTS[size] = ImageFont.truetype(FONT, size)
-    return _FONTS[size]
+def font(size, weight=800):
+    if (size, weight) not in _FONTS:
+        f = ImageFont.truetype(FONT, size)
+        try:
+            f.set_variation_by_axes([weight])
+        except Exception:
+            pass
+        _FONTS[(size, weight)] = f
+    return _FONTS[(size, weight)]
 
 
-F_CAP = font(98)
-F_MARK = font(64)
+F_CAP = font(74)     # 参考元：字の高さが画面の約3.6%
+F_MARK = font(56)
+CAP_Y = 0.68
 
 
-def text(g, xy, s, f, fill=(255, 255, 255), stroke=(0, 0, 0), sw=10, shadow=True):
+def text(g, xy, s, f, fill=(255, 255, 255), stroke=(20, 20, 24), sw=4, shadow=True):
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     if shadow:
         sh = Image.new("RGBA", g.size, (0, 0, 0, 0))
-        ImageDraw.Draw(sh).text((xy[0] + 3, xy[1] + 6), s, font=f, fill=(0, 0, 0, 140), anchor="mm", stroke_width=sw, stroke_fill=(0, 0, 0, 140))
-        lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+        ImageDraw.Draw(sh).text((xy[0] + 2, xy[1] + 4), s, font=f, fill=(0, 0, 0, 170), anchor="mm", stroke_width=sw + 3, stroke_fill=(0, 0, 0, 170))
+        lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
     ImageDraw.Draw(lay).text(xy, s, font=f, fill=(*fill, 255), anchor="mm", stroke_width=sw, stroke_fill=(*stroke, 255))
     g.alpha_composite(lay)
 
 
-KEYWORDS = {"ホームドアのない", "ドアの前で", "2歩", "とまれる", "ベンチに", "壁ぎわに", "死角は", "片方", "場所を", "すき間に", "非常ボタンを",
-            "守るのだ"}
+KEYWORDS = {"押された", "わざと", "とまれる", "できない", "非常ボタンを", "守るのだ"}     # 参考元のように、大事な言葉は赤
+RED = (205, 28, 28)
 
 
-def caption(g, t):
+def cap_now(t):
+    """t に出ている字幕（行, 文字）。"""
     for i, L in enumerate(LINES):
         if not L["caps"]:
             continue
@@ -113,25 +120,37 @@ def caption(g, t):
             end = min(end, LINES[i + 1]["start"])
         if not (L["caps"][0]["t"] - 0.02 <= t < end):
             continue
-        caps = L["caps"]
-        k = max(j for j, c in enumerate(caps) if c["t"] - 0.02 <= t)
-        s = caps[k]["text"]
-        age = t - caps[k]["t"]
-        bounce = 1.0 + 0.18 * max(0.0, 1 - age / 0.12) if age < 0.12 else 1.0 - 0.04 * math.sin(min(1, (age - 0.12) / 0.1) * math.pi)
-        size = F_CAP.size
-        while F_CAP.getlength(s) * size / F_CAP.size > W - 120 and size > 50:
-            size -= 6
-        f = font(int(size * bounce))
-        if s in KEYWORDS:
-            text(g, (W // 2, int(H * 0.64)), s, font(min(int(f.size * 1.4), int(f.size * (W - 100) / max(1, f.getlength(s))))),
-                 fill=(255, 214, 0), sw=13)
-        elif L.get("red") and s == "押された":
-            text(g, (W // 2, int(H * 0.64)), s, font(int(f.size * 1.4)), fill=(205, 22, 22), stroke=(255, 240, 235), sw=12)
-        elif L.get("red"):
-            text(g, (W // 2, int(H * 0.64)), s, f, fill=(205, 22, 22), stroke=(255, 240, 235), sw=9)
-        else:
-            text(g, (W // 2, int(H * 0.64)), s, f)
-        return
+        k = max(j for j, c in enumerate(L["caps"]) if c["t"] - 0.02 <= t)
+        return L, L["caps"][k]["text"]
+    return None, None
+
+
+def draw_cap(g, L, s):
+    f = F_CAP
+    while f.getlength(s) > W - 140 and f.size > 44:
+        f = font(f.size - 4)
+    if s in KEYWORDS or (L and L.get("red")):
+        text(g, (W // 2, int(H * CAP_Y)), s, f, fill=RED, stroke=(255, 236, 230), sw=4)
+    else:
+        text(g, (W // 2, int(H * CAP_Y)), s, f)
+
+
+def caption(g, t):
+    L, s = cap_now(t)
+    if s:
+        draw_cap(g, L, s)
+
+
+def date_box(g, s="11月30日 夜"):
+    """左上の時間の札（白い角丸の箱に黒い太字）。"""
+    f = font(46, 900)
+    w = int(f.getlength(s)) + 44
+    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x0, y0 = 46, 150
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + 76), 14, fill=(255, 255, 255, 245), outline=(20, 20, 24, 255), width=4)
+    d.text((x0 + w // 2, y0 + 38), s, font=f, fill=(15, 15, 18, 255), anchor="mm")
+    g.alpha_composite(lay)
 
 
 def rounded_frame(g, box, r=46, w=12):
@@ -140,57 +159,48 @@ def rounded_frame(g, box, r=46, w=12):
     g.alpha_composite(lay)
 
 
-def rewind_mark(g, cx, cy, s=1.0):
+def player_icon(g, cx, cy, kind):
+    """上の真ん中の小さな黒い角丸に、白い「||」（一時停止）か「◀◀」（巻き戻し）。"""
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    bw, bh = int(150 * s), int(92 * s)
-    d.rounded_rectangle((cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2), int(20 * s), fill=(30, 30, 34, 220),
-                        outline=(255, 255, 255, 255), width=int(5 * s))
-    for k in (0, 1):
-        x0 = cx - int(8 * s) + k * int(38 * s) - int(22 * s)
-        d.polygon([(x0 + int(30 * s), cy - int(24 * s)), (x0 + int(30 * s), cy + int(24 * s)), (x0, cy)], fill=(255, 255, 255, 255))
+    bw, bh = 104, 70
+    d.rounded_rectangle((cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2), 16, fill=(28, 28, 32, 235), outline=(240, 240, 240, 255), width=3)
+    if kind == "pause":
+        for dx in (-11, 11):
+            d.rectangle((cx + dx - 5, cy - 16, cx + dx + 5, cy + 16), fill=(255, 255, 255, 255))
+    else:
+        for k in (0, 1):
+            x0 = cx - 24 + k * 24
+            d.polygon([(x0 + 22, cy - 16), (x0 + 22, cy + 16), (x0, cy)], fill=(255, 255, 255, 255))
     g.alpha_composite(lay)
 
 
-def rewind_frame(F, u, t):
-    """u＝巻き戻しの進み（0→1）。s02 の最後 → s01 の最初へ。"""
-    seq = [("s02_push", f) for f in range(F.nframes("s02_push"), 0, -1)] + [("s01_open", f) for f in range(F.nframes("s01_open"), 30, -1)]
-    e = u * u * (3 - 2 * u)
-    sc, lf = seq[min(len(seq) - 1, int(e * (len(seq) - 1)))]
+PAUSE = 1.0      # 巻き戻しのうち、止める秒（残りで一気に戻す）
+
+
+def rewind_frame(F, t, rw0, rw1):
+    """参考元の型：押された直後で止める（明るい灰色・白い枠・「||」・赤い字幕）→「◀◀」で一気に押す前まで戻る。"""
+    lt_ = t - rw0
+    n2 = F.nframes("s02_push")
+    if lt_ < PAUSE:
+        sc, lf, kind = "s02_push", n2, "pause"
+    else:
+        u = min(1.0, (lt_ - PAUSE) / max(0.01, rw1 - rw0 - PAUSE))
+        seq = [("s02_push", f) for f in range(n2, 0, -3)] + [("s01_open", f) for f in range(F.nframes("s01_open"), 30, -3)]
+        sc, lf = seq[min(len(seq) - 1, int(u * (len(seq) - 1)))]
+        kind = "rew"
     im, _ = F.get(sc, lf)
     a = np.asarray(im).astype(np.float32) / 255
     gray = a.mean(axis=2, keepdims=True)
-    a = gray * 0.75 + a * 0.25
-    a = a * np.array([0.82, 0.90, 1.05]) + np.array([0.02, 0.04, 0.08])
-    a = np.clip(a * 0.92, 0, 1)
-    # 横の線のノイズ（ビデオの巻き戻し）
-    rng = np.random.default_rng(int(t * 100))
-    for _ in range(3):
-        y = rng.integers(0, H - 30)
-        h_ = rng.integers(6, 24)
-        a[y:y + h_] = np.roll(a[y:y + h_], rng.integers(-40, 40), axis=1) + 0.08
-    a[::4] *= 0.85
-    yy = np.arange(H)                                # 画面が横に大きく波打つ（ビデオの巻き戻し）
-    sh_rows = (22 * np.sin(yy * 0.012 + t * 31) + 10 * np.sin(yy * 0.05 - t * 47)).astype(int)
-    xx = (np.arange(W)[None, :] - sh_rows[:, None]) % W
-    a = a[yy[:, None], xx]
-    a += rng.normal(0, 0.05, a.shape[:2])[:, :, None]   # ざらつき
-    sh = 6 + int(6 * abs(math.sin(t * 23)))          # 色ずれ（赤と青を左右に）
-    a[:, :, 0] = np.roll(a[:, :, 0], sh, axis=1)
-    a[:, :, 2] = np.roll(a[:, :, 2], -sh, axis=1)
-    for _ in range(5):                               # ブロックのノイズ
-        bx, by = rng.integers(0, W - 200), rng.integers(0, H - 80)
-        a[by:by + rng.integers(20, 70), bx:bx + rng.integers(80, 260)] = rng.uniform(0.3, 0.9)
-    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
-    sc_ = 0.90
-    small = im.resize((int(W * sc_), int(H * sc_)), Image.LANCZOS)
-    g = Image.new("RGBA", (W, H), (18, 20, 26, 255))
-    x0, y0 = (W - small.width) // 2, (H - small.height) // 2
-    mask = Image.new("L", small.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, small.width - 1, small.height - 1), 46, fill=255)
-    g.paste(small, (x0, y0), mask)
-    rounded_frame(g, (x0 - 2, y0 - 2, x0 + small.width + 2, y0 + small.height + 2))
-    rewind_mark(g, W // 2, y0 + 120)
+    a = gray * 0.7 + a * 0.3                         # 色を抜いて
+    a = a * 0.72 + np.array([0.24, 0.26, 0.29])      # 明るい青みの灰色に
+    g = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
+    m = 26
+    rounded_frame(g, (m, m, W - m, H - m), r=40, w=7)
+    player_icon(g, W // 2, 120, kind)
+    if kind == "pause":
+        L = next(L for L in LINES if L.get("red"))
+        draw_cap(g, L, L["caps"][-1]["text"])
     return g
 
 
@@ -208,7 +218,7 @@ def labels(g, scene, F, lf, t):
             ta = cap_t("s06_twostep", 4) + 0.35 + 0.65 * k
             if t >= ta and key in d:
                 x, y = d[key][0] * 2, d[key][1] * 2
-                text(g, (x + 150, y), f"{k + 1}歩", F_MARK, fill=(255, 255, 255), sw=8)
+                text(g, (x + 150, y), f"{k + 1}歩", F_MARK, fill=(255, 255, 255), sw=4)
 
 
 def render_video(root, out_png_dir):
@@ -222,12 +232,14 @@ def render_video(root, out_png_dir):
         t = i / FPS
         sc, t0 = scene_at(t)
         if sc == "s03_rewind":
-            g = rewind_frame(F, (t - rw0) / (rw1 - rw0), t)
+            g = rewind_frame(F, t, rw0, rw1)
         else:
             lf = int(round((t - t0) * FPS)) + 1
             im, best = F.get(sc, lf)
             g = im.convert("RGBA")
             labels(g, sc, F, best, t)
+            if sc in ("s01_open", "s02_push"):
+                date_box(g)
             caption(g, t)
         g.convert("RGB").save(p, quality=92)
         if i % 150 == 0:
@@ -293,7 +305,7 @@ def sfx(put):
     # 字幕のポッ
     for L in LINES:
         for c in L["caps"]:
-            put(pop(), c["t"], 0.18)
+            pass   # 参考元に字幕の音はない
     # s01：男の足音 → 両手が上がる（服のこすれ）→「でも」で押す（ドン・シュッ）
     a = st["s01_open"]
     tp = cap_t("s01_open", 5)
@@ -312,7 +324,7 @@ def sfx(put):
     put(train_horn(1.0), a + 5.5, 0.9)
     # s03：巻き戻し
     rw = st["s03_rewind"]
-    put(tape_rewind(st["s04_choose"] - rw), rw, 1.7)
+    put(tape_rewind(st["s04_choose"] - rw - PAUSE), rw + PAUSE, 1.2)
     # s04 / s04b：足音
     steps(put, st["s04_choose"] + 0.1, st["s04b_other"], 0.5, 0.35, 40)
     steps(put, st["s04b_other"] + 2.0, st["s05_door"], 0.5, 0.35, 45)
@@ -383,12 +395,12 @@ def mix():
 
     sfx(put)
     tp = cap_t("s01_open", 5)
-    bgm = make_bgm.make(TOTAL, swell=tp + 0.2, cut=ST["s03_rewind"], resume=ST["s04_choose"], bright=ST["s12_face"])
+    bgm = make_bgm2.make(TOTAL, hits=(tp,))
     bgm = bgm[:n] if len(bgm) >= n else np.concatenate([bgm, np.zeros(n - len(bgm))])
     # 声が出ている間は BGM を少し下げる
     env = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     duck = 1 - 0.35 * np.clip(env * 3, 0, 1)
-    out = voice * 1.0 + fx * 0.85 + bgm * 0.5 * duck
+    out = voice * 1.0 + fx * 0.7 + bgm * 0.55 * duck
     out = HC.limiter(out)
     out = HC.loudness_to(out, -14.0)
     return out

@@ -73,13 +73,33 @@ def make(total, swell=None, cut=None, resume=None, bright=None, seed=3):
             out[s0:s0 + m] += (np.sin(2 * np.pi * f * u) + 0.3 * np.sin(2 * np.pi * 2.001 * f * u)) * np.exp(-u / 0.6) * 0.05
         t0 += bar
         k += 1
+    # 時計の針のような「チッ…チッ」（1拍ごと、小さく）
+    for k in range(int(total / beat) + 1):
+        s0 = int(k * beat * SR)
+        m = min(n - s0, int(0.03 * SR))
+        if m <= 0:
+            break
+        u = np.arange(m) / SR
+        out[s0:s0 + m] += np.sin(2 * np.pi * 3200 * u) * np.exp(-u / 0.004) * (0.10 if k % 2 == 0 else 0.06)
+    # シンセベースの刻み（8分音符、とても小さく）
+    k = 0
+    tt = 0.0
+    while tt < total:
+        ch = CH[int(tt // bar) % len(CH)]
+        root = hz(ch[0] if ch[0] <= 0 else ch[0] - 12, 2)
+        s0 = int(tt * SR)
+        m = min(n - s0, int(beat / 2 * SR))
+        u = np.arange(m) / SR
+        out[s0:s0 + m] += np.sign(np.sin(2 * np.pi * root * u)) * np.exp(-u / 0.12) * 0.035
+        tt += beat / 2
+        k += 1
     # 低いうなり（ずっと）
     out += lp(r.standard_normal(n), 90) * 0.05
     g = np.ones(n)
     if swell is not None:            # 押される前に、少しずつ大きく → 止める
-        a = int((swell - 4.0) * SR)
+        a = max(0, int((swell - 4.0) * SR))
         b = int(swell * SR)
-        g[a:b] *= np.linspace(1.0, 1.7, b - a)
+        g[a:b] *= np.linspace(1.0, 1.7, b - a) if b > a else 1
     if cut is not None:
         a = int(cut * SR)
         b = int((resume or cut + 3) * SR)

@@ -76,11 +76,16 @@ class Frames:
         return int(round(t1 * FPS)) - int(round(CUTS[i][1] * FPS))
 
 
+_FONTS = {}
+
+
 def font(size):
-    return ImageFont.truetype(FONT, size)
+    if size not in _FONTS:
+        _FONTS[size] = ImageFont.truetype(FONT, size)
+    return _FONTS[size]
 
 
-F_CAP = font(92)
+F_CAP = font(98)
 F_MARK = font(64)
 
 
@@ -106,9 +111,12 @@ def caption(g, t):
         caps = L["caps"]
         k = max(j for j, c in enumerate(caps) if c["t"] - 0.02 <= t)
         s = caps[k]["text"]
-        f = F_CAP
-        while f.getlength(s) > W - 120 and f.size > 50:
-            f = font(f.size - 6)
+        age = t - caps[k]["t"]
+        bounce = 1.0 + 0.18 * max(0.0, 1 - age / 0.12) if age < 0.12 else 1.0 - 0.04 * math.sin(min(1, (age - 0.12) / 0.1) * math.pi)
+        size = F_CAP.size
+        while F_CAP.getlength(s) * size / F_CAP.size > W - 120 and size > 50:
+            size -= 6
+        f = font(int(size * bounce))
         if L.get("red"):
             text(g, (W // 2, int(H * 0.64)), s, f, fill=(205, 22, 22), stroke=(255, 240, 235), sw=9)
         else:
@@ -136,7 +144,7 @@ def rewind_mark(g, cx, cy, s=1.0):
 
 def rewind_frame(F, u, t):
     """u＝巻き戻しの進み（0→1）。s02 の最後 → s01 の最初へ。"""
-    seq = [("s02_push", f) for f in range(F.nframes("s02_push"), 0, -1)] + [("s01_open", f) for f in range(F.nframes("s01_open"), 0, -1)]
+    seq = [("s02_push", f) for f in range(F.nframes("s02_push"), 0, -1)] + [("s01_open", f) for f in range(F.nframes("s01_open"), 30, -1)]
     e = u * u * (3 - 2 * u)
     sc, lf = seq[min(len(seq) - 1, int(e * (len(seq) - 1)))]
     im, _ = F.get(sc, lf)
@@ -152,6 +160,12 @@ def rewind_frame(F, u, t):
         h_ = rng.integers(6, 24)
         a[y:y + h_] = np.roll(a[y:y + h_], rng.integers(-40, 40), axis=1) + 0.08
     a[::4] *= 0.93
+    sh = 6 + int(6 * abs(math.sin(t * 23)))          # 色ずれ（赤と青を左右に）
+    a[:, :, 0] = np.roll(a[:, :, 0], sh, axis=1)
+    a[:, :, 2] = np.roll(a[:, :, 2], -sh, axis=1)
+    for _ in range(2):                               # ブロックのノイズ
+        bx, by = rng.integers(0, W - 200), rng.integers(0, H - 80)
+        a[by:by + rng.integers(20, 70), bx:bx + rng.integers(80, 260)] = rng.uniform(0.3, 0.9)
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
     sc_ = 0.90
     small = im.resize((int(W * sc_), int(H * sc_)), Image.LANCZOS)
@@ -251,62 +265,84 @@ def steps(put, t0, t1, every=0.48, vol=0.35, seed=0):
         k += 1
 
 
+def pop():
+    """字幕が出る時の小さな「ポッ」。"""
+    t = np.arange(int(0.08 * SR)) / SR
+    return np.sin(2 * np.pi * (700 + 500 * np.exp(-t / 0.01)) * t) * np.exp(-t / 0.025) * 0.5
+
+
 def sfx(put):
     st = ST
-    # 駅の空気（ずっと）：低いうなり
+    # 駅の空気（ずっと）：低いうなり＋遠くの電車
     put(HC.lp_fast(HC.noise(TOTAL, 1), 200) * 0.25, 0.0, 0.3)
-    # s01 / s13：男の足音
-    steps(put, 0.2, st["s02_push"], 0.46, 0.35, 10)
-    steps(put, st["s13_loop"] + 0.1, TOTAL, 0.46, 0.35, 20)
-    # s02：服のこすれ、電車が近づく、警笛、押す
+    # 字幕のポッ
+    for L in LINES:
+        for c in L["caps"]:
+            put(pop(), c["t"], 0.18)
+    # s01：男の足音 → 両手が上がる（服のこすれ）→「でも」で押す（ドン・シュッ）
+    a = st["s01_open"]
+    tp = cap_t("s01_open", 5)
+    steps(put, 0.1, 1.5, 0.42, 0.4, 10)
+    put(HC.swish(0.5, 11), tp - 0.7, 0.5)
+    put(HC.whoosh(0.4, 12), tp - 0.1, 0.9)
+    put(HC.thud(13, 85, 0.45), tp + 0.05, 1.0)
+    put(HC.swish(0.6, 14), tp + 0.1, 0.6)
+    # s02：ゆっくり傾く（低いうなり）、電車が近づく（ゴー）、警笛、男が去る足音、ライトが強くなる
     a = st["s02_push"]
-    tp = cap_t("s02_push", 6)
-    put(HC.swish(0.6, 30), a + 0.5, 0.5)
-    put(HC.swish(0.5, 31), a + 1.8, 0.4)
-    r = HC.rumble(tp - a - 1.0 + 0.8, 32)
-    put(r, a + 1.5, 0.9)
-    put(train_horn(1.2), a + 2.45, 0.55)
-    put(HC.swish(0.4, 33), tp - 0.1, 0.8)
-    put(HC.thud(34, 90, 0.4), tp + 0.1, 0.8)
-    put(train_horn(0.9), tp + 0.1, 0.8)
+    put(HC.rumble(st["s03_rewind"] - a + 0.3, 32), a, 1.0)
+    put(HC.roar(st["s03_rewind"] - a - 1.8, 33), a + 1.8, 0.6)
+    put(train_horn(1.3), a + 2.05, 0.75)
+    steps(put, a + 4.1, a + 5.3, 0.4, 0.35, 34)
+    put(train_horn(1.0), a + 5.5, 0.9)
     # s03：巻き戻し
     rw = st["s03_rewind"]
     put(tape_rewind(st["s04_choose"] - rw), rw, 1.0)
-    # s04：足音
-    steps(put, st["s04_choose"] + 0.1, st["s05_door"], 0.5, 0.35, 40)
+    # s04 / s04b：足音
+    steps(put, st["s04_choose"] + 0.1, st["s04b_other"], 0.5, 0.35, 40)
+    steps(put, st["s04b_other"] + 2.0, st["s05_door"], 0.5, 0.35, 45)
     # s05：近づく足音、手がドアに当たる「トン」
     steps(put, st["s05_door"] + 0.1, st["s05_door"] + 1.4, 0.45, 0.3, 50)
-    put(HC.thud(51, 140, 0.25), st["s05_door"] + 2.05, 0.5)
+    put(HC.thud(51, 140, 0.25), st["s05_door"] + 2.05, 0.6)
     steps(put, st["s05_door"] + 2.6, st["s06_twostep"], 0.45, 0.3, 52)
-    # s06：2歩（ポン）
+    # s06：2歩（コツ・ポン）
     t2 = cap_t("s06_twostep", 4)
     for k in range(2):
-        put(HC.clack(60 + k), t2 + 0.3 + 0.65 * k, 0.5)
+        put(HC.clack(60 + k), t2 + 0.3 + 0.65 * k, 0.6)
         put(HC.ding() * 0.6, t2 + 0.35 + 0.65 * k, 0.5)
-    # s07：押す（シュッ）、よろける足音、止まる
+    # s07：押す（シュッ）、よろける足音、止まる（ザッ）
     a = st["s07_stagger"]
-    put(HC.whoosh(0.5, 70), a + 0.95, 0.8)
-    put(HC.thud(71, 90, 0.3), a + 1.05, 0.6)
-    put(HC.clack(72), a + 1.45, 0.5)
-    put(HC.clack(73), a + 1.7, 0.45)
+    put(HC.whoosh(0.5, 70), a + 0.95, 0.9)
+    put(HC.thud(71, 90, 0.3), a + 1.05, 0.7)
+    put(HC.clack(72), a + 1.45, 0.6)
+    put(HC.clack(73), a + 1.7, 0.55)
+    put(HC.swish(0.3, 74), a + 1.75, 0.5)
     # s08：ざわざわ
-    put(murmur(st["s09_bench"] - st["s08_crowd"] + 0.3, 80), st["s08_crowd"], 0.6)
+    put(murmur(st["s09_bench"] - st["s08_crowd"] + 0.3, 80), st["s08_crowd"], 0.7)
     # s09：座る
     put(HC.thud(90, 120, 0.2), st["s09_bench"] + 0.15, 0.3)
     # s10：通りすぎる足音、見える範囲が出る「シュッ」
-    steps(put, st["s10_wall"] + 1.0, st["s11_fall"], 0.46, 0.3, 100)
-    put(HC.whoosh(0.5, 101), cap_t("s10_wall", 5) - 0.05, 0.5)
+    steps(put, st["s10_wall"] + 1.0, st["s10b_ear"], 0.46, 0.3, 100)
+    put(HC.whoosh(0.5, 101), cap_t("s10_wall", 5) - 0.05, 0.6)
+    # s10b：イヤホンをはずす（カサッ・コツ）、うしろの足音
+    a = st["s10b_ear"]
+    put(HC.swish(0.3, 105), a + 0.6, 0.5)
+    put(HC.clack(106) * 0.5, a + 1.3, 0.5)
+    steps(put, a + 1.5, st["s10c_move"], 0.42, 0.45, 107)
+    # s10c：彼女が歩いて移る
+    steps(put, st["s10c_move"] + 1.6, st["s11_fall"], 0.45, 0.35, 108)
     # s11：電車が近づく、体をすべりこませる、ボタン「カチッ」と警報
     a = st["s11_fall"]
     tb = cap_t("s11_fall", 6) - 0.1
-    put(HC.rumble(tb - a + 0.4, 110), a, 0.8)
+    put(HC.rumble(tb - a + 0.4, 110), a, 0.9)
     put(HC.swish(0.8, 111), a + 1.2, 0.6)
-    put(train_horn(0.8), a + 1.0, 0.4)
-    put(HC.clack(112), tb + 1.6, 0.8)
-    put(beep(4), tb + 1.65, 0.45)
+    put(train_horn(0.8), a + 1.0, 0.5)
+    put(HC.clack(112), tb + 1.6, 0.9)
+    put(beep(4), tb + 1.65, 0.5)
     # s12：スマホをしまう、しめの「チン」
     put(HC.swish(0.4, 120), st["s12_face"] + 0.7, 0.4)
     put(HC.ding(), cap_t("s12_face", 4), 0.4)
+    # s13：足音（最初の画へ）
+    steps(put, st["s13_loop"] + 0.1, TOTAL, 0.42, 0.4, 130)
 
 
 def mix():
@@ -329,13 +365,13 @@ def mix():
         fx[a:a + m] += x[:m] * vol
 
     sfx(put)
-    tp = cap_t("s02_push", 6)
-    bgm = make_bgm.make(TOTAL, swell=tp, cut=ST["s03_rewind"], resume=ST["s04_choose"], bright=ST["s12_face"])
+    tp = cap_t("s01_open", 5)
+    bgm = make_bgm.make(TOTAL, swell=tp + 0.2, cut=ST["s03_rewind"], resume=ST["s04_choose"], bright=ST["s12_face"])
     bgm = bgm[:n] if len(bgm) >= n else np.concatenate([bgm, np.zeros(n - len(bgm))])
     # 声が出ている間は BGM を少し下げる
     env = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     duck = 1 - 0.35 * np.clip(env * 3, 0, 1)
-    out = voice * 1.0 + fx * 0.55 + bgm * 0.30 * duck
+    out = voice * 1.0 + fx * 0.6 + bgm * 0.42 * duck
     out = HC.limiter(out)
     out = HC.loudness_to(out, -14.0)
     return out

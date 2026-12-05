@@ -11,7 +11,7 @@ import sys
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
@@ -68,6 +68,7 @@ class Frames:
             return Image.new("RGB", (W, H), (40, 40, 44)), lf
         best = min(fs, key=lambda f: (abs(f - lf), f > lf))
         im = Image.open(os.path.join(self.root, scene, f"f_{best:04d}.png")).convert("RGB").resize((W, H), Image.LANCZOS)
+        im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.28)).enhance(1.04)     # 参考元のように明るく鮮やかに
         return im, best
 
     def nframes(self, scene):
@@ -99,6 +100,10 @@ def text(g, xy, s, f, fill=(255, 255, 255), stroke=(0, 0, 0), sw=10, shadow=True
     g.alpha_composite(lay)
 
 
+KEYWORDS = {"ホームドアのない", "ドアの前で", "2歩", "とまれる", "ベンチに", "壁ぎわに", "死角は", "片方", "場所を", "すき間に", "非常ボタンを",
+            "守るのだ"}
+
+
 def caption(g, t):
     for i, L in enumerate(LINES):
         if not L["caps"]:
@@ -117,7 +122,9 @@ def caption(g, t):
         while F_CAP.getlength(s) * size / F_CAP.size > W - 120 and size > 50:
             size -= 6
         f = font(int(size * bounce))
-        if L.get("red"):
+        if s in KEYWORDS:
+            text(g, (W // 2, int(H * 0.64)), s, font(int(f.size * 1.12)), fill=(255, 214, 0))
+        elif L.get("red"):
             text(g, (W // 2, int(H * 0.64)), s, f, fill=(205, 22, 22), stroke=(255, 240, 235), sw=9)
         else:
             text(g, (W // 2, int(H * 0.64)), s, f)
@@ -159,11 +166,12 @@ def rewind_frame(F, u, t):
         y = rng.integers(0, H - 30)
         h_ = rng.integers(6, 24)
         a[y:y + h_] = np.roll(a[y:y + h_], rng.integers(-40, 40), axis=1) + 0.08
-    a[::4] *= 0.93
+    a[::4] *= 0.85
+    a += rng.normal(0, 0.05, a.shape[:2])[:, :, None]   # ざらつき
     sh = 6 + int(6 * abs(math.sin(t * 23)))          # 色ずれ（赤と青を左右に）
     a[:, :, 0] = np.roll(a[:, :, 0], sh, axis=1)
     a[:, :, 2] = np.roll(a[:, :, 2], -sh, axis=1)
-    for _ in range(2):                               # ブロックのノイズ
+    for _ in range(5):                               # ブロックのノイズ
         bx, by = rng.integers(0, W - 200), rng.integers(0, H - 80)
         a[by:by + rng.integers(20, 70), bx:bx + rng.integers(80, 260)] = rng.uniform(0.3, 0.9)
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
@@ -260,7 +268,7 @@ def steps(put, t0, t1, every=0.48, vol=0.35, seed=0):
     k = 0
     t = t0
     while t < t1:
-        put(HC.clack(seed + k) * 0.8 + HC.thud(seed + k, 110, 0.12) * 0.3, t, vol)
+        put(HC.clack(seed + k) * 0.8 + HC.thud(seed + k, 110, 0.12) * 0.3, t, vol * 1.4)
         t += every
         k += 1
 
@@ -285,7 +293,8 @@ def sfx(put):
     steps(put, 0.1, 1.5, 0.42, 0.4, 10)
     put(HC.swish(0.5, 11), tp - 0.7, 0.5)
     put(HC.whoosh(0.4, 12), tp - 0.1, 0.9)
-    put(HC.thud(13, 85, 0.45), tp + 0.05, 1.0)
+    put(HC.thud(13, 85, 0.45), tp + 0.05, 1.4)
+    put(HC.bang(15), tp + 0.05, 0.6)
     put(HC.swish(0.6, 14), tp + 0.1, 0.6)
     # s02：ゆっくり傾く（低いうなり）、電車が近づく（ゴー）、警笛、男が去る足音、ライトが強くなる
     a = st["s02_push"]
@@ -312,8 +321,9 @@ def sfx(put):
     # s07：押す（シュッ）、よろける足音、止まる（ザッ）
     a = st["s07_stagger"]
     put(HC.whoosh(0.5, 70), a + 0.95, 0.9)
-    put(HC.thud(71, 90, 0.3), a + 1.05, 0.7)
-    put(HC.clack(72), a + 1.45, 0.6)
+    put(HC.thud(71, 90, 0.3), a + 1.05, 1.0)
+    put(HC.thud(75, 70, 0.35), a + 1.55, 1.1)
+    put(HC.clack(72), a + 1.55, 0.8)
     put(HC.clack(73), a + 1.7, 0.55)
     put(HC.swish(0.3, 74), a + 1.75, 0.5)
     # s08：ざわざわ
@@ -371,7 +381,7 @@ def mix():
     # 声が出ている間は BGM を少し下げる
     env = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     duck = 1 - 0.35 * np.clip(env * 3, 0, 1)
-    out = voice * 1.0 + fx * 0.6 + bgm * 0.42 * duck
+    out = voice * 1.0 + fx * 0.85 + bgm * 0.5 * duck
     out = HC.limiter(out)
     out = HC.loudness_to(out, -14.0)
     return out

@@ -59,7 +59,7 @@ def make(total, swell=None, cut=None, resume=None, bright=None, seed=3):
             u = np.arange(m) / SR
             amp = 1.0 if bt in (0.0, beat * 2) else 0.6
             out[s0:s0 + m] += (np.sin(2 * np.pi * root * u) + 0.3 * np.sin(4 * np.pi * root * u)) * np.exp(-u / 0.35) * \
-                np.minimum(1, u / 0.01) * 0.30 * amp
+                np.minimum(1, u / 0.01) * 0.42 * amp
         # 高い音（小節に0〜2回）
         for _ in range(r.integers(0, 3)):
             s_ = SCALE[r.integers(len(SCALE))]

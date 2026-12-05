@@ -164,7 +164,7 @@ def ink(thick=1.5):
     ls.linestyle.thickness = thick
 
 
-def render(out, nf, step=2, first=None, last=None, samples=8, exposure=0.0):
+def render(out, nf, step=2, first=None, last=None, samples=5, exposure=0.0):
     """場面を書き出す。すでにある画像はとばす（止まっても続きから）。markers.json に目印の画面位置。"""
     from bpy_extras.object_utils import world_to_camera_view
     os.makedirs(out, exist_ok=True)
@@ -199,12 +199,12 @@ def render(out, nf, step=2, first=None, last=None, samples=8, exposure=0.0):
 
 
 # ---------- 駅 ----------
-C_FLOOR = (0.70, 0.64, 0.55)
-C_TILE = (0.84, 0.82, 0.76)
+C_FLOOR = (0.86, 0.76, 0.56)
+C_TILE = (0.94, 0.92, 0.86)
 C_YEL = (0.95, 0.74, 0.05)
 C_EDGE = (0.80, 0.80, 0.78)
 C_TRACK = (0.20, 0.19, 0.18)
-C_TUNNEL = (0.36, 0.37, 0.40)
+C_TUNNEL = (0.40, 0.52, 0.60)
 C_COL = (0.90, 0.56, 0.32)
 C_STRIPE = (0.10, 0.38, 0.72)      # 壁と柱の青い帯（地下鉄の駅らしさ）
 
@@ -382,14 +382,14 @@ WOMAN = dict(top=(0.72, 0.55, 0.38), bottom=(0.12, 0.12, 0.16), sleeves="long", 
              bag=(0.10, 0.09, 0.09), long_hair=True, lips=(0.78, 0.30, 0.30))
 SHADOW = dict(top=(0.02, 0.02, 0.025), bottom=(0.02, 0.02, 0.025), sleeves="long", shoes=(0.02, 0.02, 0.02), hair=(0.02, 0.02, 0.025),
               skin=(0.02, 0.02, 0.025), cap=True, silhouette=True)
-EXTRAS = [dict(top=(0.30, 0.32, 0.38), bottom=(0.20, 0.20, 0.24), sleeves="long", shoes=(0.08, 0.07, 0.06), coat=(0.30, 0.32, 0.38)),
-          dict(top=(0.45, 0.42, 0.36), bottom=(0.15, 0.15, 0.18), sleeves="long", shoes=(0.1, 0.08, 0.06), coat=(0.45, 0.42, 0.36)),
-          dict(top=(0.20, 0.30, 0.25), bottom=(0.25, 0.24, 0.22), sleeves="long", shoes=(0.1, 0.08, 0.06)),
-          dict(top=(0.55, 0.20, 0.22), bottom=(0.16, 0.16, 0.20), sleeves="long", shoes=(0.1, 0.08, 0.06), long_hair=True,
-               hair=(0.12, 0.07, 0.04), coat=(0.55, 0.20, 0.22)),
-          dict(top=(0.18, 0.18, 0.22), bottom=(0.18, 0.18, 0.22), sleeves="long", shoes=(0.05, 0.05, 0.05), coat=(0.18, 0.18, 0.22),
-               hair=(0.45, 0.45, 0.45)),
-          dict(top=(0.75, 0.75, 0.72), bottom=(0.22, 0.25, 0.40), sleeves="long", shoes=(0.9, 0.9, 0.9))]
+EXTRAS = [dict(top=(0.20, 0.42, 0.75), bottom=(0.18, 0.20, 0.30), sleeves="long", shoes=(0.08, 0.07, 0.06), coat=(0.20, 0.42, 0.75)),
+          dict(top=(0.90, 0.55, 0.15), bottom=(0.15, 0.15, 0.20), sleeves="long", shoes=(0.1, 0.08, 0.06), coat=(0.90, 0.55, 0.15)),
+          dict(top=(0.25, 0.62, 0.40), bottom=(0.30, 0.28, 0.25), sleeves="long", shoes=(0.1, 0.08, 0.06)),
+          dict(top=(0.85, 0.25, 0.35), bottom=(0.16, 0.16, 0.22), sleeves="long", shoes=(0.1, 0.08, 0.06), long_hair=True,
+               hair=(0.25, 0.13, 0.06), coat=(0.85, 0.25, 0.35)),
+          dict(top=(0.30, 0.30, 0.38), bottom=(0.20, 0.20, 0.26), sleeves="long", shoes=(0.05, 0.05, 0.05), coat=(0.30, 0.30, 0.38),
+               hair=(0.55, 0.55, 0.55)),
+          dict(top=(0.95, 0.93, 0.85), bottom=(0.20, 0.30, 0.60), sleeves="long", shoes=(0.9, 0.9, 0.9))]
 
 
 def person(loc=(0, 0, 0), face=0.0, look=None, name="p", scale=1.0, seed=0):

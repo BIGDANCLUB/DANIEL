@@ -126,8 +126,10 @@ def s01_open(nf, loop=False):
         idle(p, 1, nf, i)
     if loop:   # 最後の場面：最初の画の男の位置へ歩いて来て、最初の画と同じカメラで終わる（くり返し再生でつながる）
         phone_idle(w, 1, nf)
-        m.walk(1, nf, [(-2.4, -4.3, 0), M0], step=2)
-        m.place(nf, M0, 55)
+        d = Vector((1.35 - M0[0], -2.15 - M0[1], 0)).normalized()
+        L0 = 2.4
+        st0 = tuple(Vector(M0) - d * L0)
+        m.walk(1, nf, [st0, M0], step=1, phase=-2 * math.pi * L0 / 1.4)
         c0, a0, l0 = CAM0
         K.campath([(0, (-1.0, -5.0, 2.6), (1.4, -1.8, 1.0), 22), (nf / FPS, c0, a0, l0)], nf, shake=0.0)
         return
@@ -148,7 +150,7 @@ def s01_open(nf, loop=False):
     c0, a0, l0 = CAM0
     K.campath([(0, c0, a0, l0), (t_b - 0.01, (-0.1, -4.4, 2.15), (1.6, -1.8, 1.0), 25),
                (t_b, (4.4, -2.5, 1.3), (1.75, -1.65, 1.25), 32), (nf / FPS, (4.0, -2.3, 1.25), (1.8, -1.5, 1.2), 36)],
-              nf, shake=0.01, cuts=[t_b])
+              nf, shake=0.0, cuts=[t_b])
 
 
 def s02_push(nf):
@@ -256,7 +258,9 @@ def s07_stagger(nf):
     w.stand(fr(tp), neck=-20)
     w.place(fr(tp + 0.45), (x, -2.05, 0))
     w.stand(fr(tp + 0.25), spine=-16, neck=12, shL=(70, 35), shR=(80, 35), elL=25, elR=25, hipL=30, kneeL=-25)
-    w.stand(fr(tp + 0.55), spine=-6, shL=(40, 30), shR=(45, 30), hipL=22, kneeL=-30, kneeR=-15, hz=-0.06)
+    w.stand(fr(tp + 0.4), spine=-14, neck=8, shL=(65, 40), shR=(75, 40), elL=25, elR=25, hipL=55, kneeL=-70, kneeR=-10, hz=-0.02)
+    w.stand(fr(tp + 0.55), spine=-4, shL=(40, 45), shR=(45, 45), hipL=28, hipR=-14, kneeL=-38, kneeR=-30, hz=-0.13)
+    w.stand(fr(tp + 0.8), spine=-6, shL=(30, 35), shR=(35, 35), hipL=24, hipR=-12, kneeL=-34, kneeR=-26, hz=-0.11)
     w.place(fr(tp + 0.7), (x, -1.9, 0))
     w.stand(fr(tp + 1.1), neck=-5, shL=(10, 10), shR=(10, 10))
     arrow((x, -3.2, 1.25), (x, -2.35, 1.25), fr(tp - 0.05), fr(tp + 0.9))

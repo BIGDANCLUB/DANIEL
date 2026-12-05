@@ -596,6 +596,8 @@ class Renderer(I.Renderer):
             out = self.wide[y0:y0 + H, x0:x0 + W].copy()
         else:
             out = self.base.copy()
+        if c.get("rays"):   # 12/5 参考（お風呂の温度の冒頭）：見せ場の背景にオレンジと黒の集中線（チラチラ動く）
+            rays_fx(out, t)
         if not hasattr(self, "say_xy"):
             self.side_layout()
         if self.phone is not None:
@@ -719,6 +721,9 @@ class Renderer(I.Renderer):
             I.put(out, self.subs[1 if t > 1.3 else 0], W / 2, 1180)
         if c.get("hype"):
             out = hype_fx(out, t)
+        if c.get("flash_in") and t < 0.2:   # 12/5 参考：見せ場のあと白くパッと光って次へ
+            k = 1 - t / 0.2
+            out = out * (1 - k) + k
         if SHIFT_Y:   # 11/15 ユーザー指定：YouTube の上の表示でタイトル帯の1行目が隠れるので、画面ぜんたいを下にずらす（上は黒で埋める）
             out = np.concatenate([np.zeros((SHIFT_Y,) + out.shape[1:], out.dtype), out[:H - SHIFT_Y]], axis=0)
         return out
@@ -783,6 +788,31 @@ def skit_draw(out, c, t):
         else:
             cc = _skit_text(c["cat_cap"], WHITE, 96, max_w=540)   # 左半分に収める
             I.put(out, cc, max(290, cc.width / 2 + 16), c.get("cat_cap_y", 640))
+
+
+_RAYS = {}
+
+
+def rays_fx(out, t, cx=W / 2, cy=1000):
+    """12/5 参考（日本vs海外 お風呂の温度の冒頭）：オレンジと黒の太い集中線を背景に重ねる。0.08秒ごとに線を変えてチラつかせる。"""
+    k = int(t / 0.08) % 4
+    if k not in _RAYS:
+        rng = np.random.default_rng(40 + k)
+        ov = np.zeros((H, W), np.float32)
+        col = np.zeros((H, W, 3), np.float32)
+        Rr = math.hypot(W, H)
+        n = 64
+        for i in range(n):
+            a = 2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / n
+            r0 = rng.uniform(260, 520)
+            half = rng.uniform(0.012, 0.03)
+            pts = np.array([(cx + math.cos(a) * r0, cy + math.sin(a) * r0), (cx + math.cos(a - half) * Rr, cy + math.sin(a - half) * Rr),
+                            (cx + math.cos(a + half) * Rr, cy + math.sin(a + half) * Rr)], np.int32)
+            cv2.fillConvexPoly(ov, pts, 1.0, cv2.LINE_AA)
+            cv2.fillConvexPoly(col, pts, (0.05, 0.45, 0.95) if i % 2 else (0.05, 0.05, 0.08), cv2.LINE_AA)   # BGR：オレンジと黒
+        _RAYS[k] = (col, ov[..., None] * 0.85)
+    col, al = _RAYS[k]
+    out[:] = out * (1 - al) + col * al
 
 
 def hype_fx(out, t):

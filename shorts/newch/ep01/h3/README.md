@@ -4,9 +4,7 @@ H3 は**あなたの PC 側**で動かします（このクラウドのセッシ
 コマンドは Claude が実行します。あなたが PowerShell を打つ必要はありません。
 
 ## いまの状態（2026-12-06）
-- 絵：Google ドライブ（フォルダ「１」）から 188 枚を取りこみずみ
-- **足りない絵：冒頭の 13 枚（A01〜A13）**。H3 で動かす 8 本がここに入っているので、ドライブに追加してください
-  （人物の基準の絵 CHAR_* は動画には使わないので、なくても大丈夫）
+- 絵：Google ドライブ（フォルダ「１」）から 201 枚すべて取りこみずみ（2026-12-06）
 - 声：Gemini の1日の上限に達したため、まだ。上限が空いたら `story.py ep01` → `h3/make_episode.py` で秒数を確定する
 - この `episode.json` の秒数は台本の字数からの**見込み**（全体の見込み 約22分）
 
@@ -18,7 +16,7 @@ H3 は**あなたの PC 側**で動かします（このクラウドのセッシ
 ## 1. 素材をそろえる（Claude が行う）
 1. この `episode.json` を `episodes\newch_ep01\episode.json` に置く
 2. 絵（Google ドライブの第1話フォルダ「１」）から、次の **20枚** を `episodes\newch_ep01\images\` に同じ名前で置く
-   - 冒頭（8枚・まだドライブにない）：A01_kura_dawn_snow / A02_koshiki_steam / A04_shigeru_in_steam / A06_first_drop / A07_mai_offers_cup / A08_shigeru_sip / A11_kasujiru_steam / A13_kura_night_snow
+   - 冒頭（8枚）：A01_kura_dawn_snow / A02_koshiki_steam / A04_shigeru_in_steam / A06_first_drop / A07_mai_offers_cup / A08_shigeru_sip / A11_kasujiru_steam / A13_kura_night_snow
    - 本編（9枚）：B10_stove_fire / D02_train_window_snow / D03_snow_station / D14_kasujiru_close / G02_rice_washing / G08_kura_steam_full / G22_bath_window_snow / I03_footbath / J12_cooling_pipe
    - 最後（3枚）：L11_wave_snow / N12_shigeru_window_spring / O01_endcard
 3. 絵は 1672x941 → H3 では 1344x768 にして使う

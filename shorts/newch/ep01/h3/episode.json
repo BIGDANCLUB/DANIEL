@@ -34,7 +34,7 @@
       "label": "つかみ：湯気の中を米を運ぶ茂",
       "duration": 5.88,
       "frames": 141,
-      "video_prompt": "Static camera. The old man walks slowly forward through the clouds of steam carrying the cloth bundle of steamed rice on his shoulder, steam swirling around him. Movement starts immediately in the first frame.",
+      "video_prompt": "Static camera. The old man takes a few slow steps forward through the clouds of steam carrying the cloth bundle of steamed rice on his shoulder, steam swirling around him. Movement starts immediately in the first frame.",
       "soundscape": "Footsteps of rubber boots on a wet floor, hissing steam, without intelligible words or music.",
       "start_in_video": "0:26",
       "cut_seconds": 4.9
@@ -64,7 +64,7 @@
       "label": "つかみ：茂が杯を口に運ぶ（後半でも使う）",
       "duration": 6.58,
       "frames": 158,
-      "video_prompt": "Static close-up. The old man slowly raises the small cup to his lips, sips, then lowers it and closes his eyes with a quiet smile. Movement starts immediately in the first frame.",
+      "video_prompt": "Static close-up. The old man, cup already at his lips, takes a slow sip, then lowers the cup a little and lets out a quiet contented breath, smiling with his eyes closed. Movement starts immediately in the first frame.",
       "soundscape": "Near silence, a soft breath, without intelligible words or music.",
       "start_in_video": "0:47, 18:22",
       "cut_seconds": 5.4

@@ -2,7 +2,7 @@
 
 python3 catmeme/make_thumb_takunomi.py → thumbs/jidaraku_31_takunomi_thumb_final.png
 - 12/6 ユーザー指定（分析の1〜3）：背景は夜の部屋（場所が一瞬でわかる）・手前に料理を大きく並べて猫で隠さない・
-  刺身に大きな「半額」シール・タイトルは「スーパーのつまみで宅飲み豪遊」
+  刺身に大きな「半額」シール・タイトルは「スーパーのつまみで豪遊」
 - 猫：t_cat_takunomi.png（おちょこを掲げて笑う猫・ユーザー提供・背景なし）
 """
 import os
@@ -63,7 +63,7 @@ def sticker(d=190):
     return im.rotate(-14, expand=True, resample=Image.BICUBIC)
 
 
-def final(name="jidaraku_31_takunomi_thumb_final.png", title="スーパーのつまみで宅飲み豪遊", col=F.RED, tag="30代独身男性"):
+def final(name="jidaraku_31_takunomi_thumb_final.png", title="スーパーのつまみで豪遊", col=F.RED, tag="30代独身男性"):
     img = T.fill_photo("h04_room_night", T.W, T.H, cy=0.45)
     # 奥：日本酒の瓶（右）
     put(img, cutout("f_sake", 150), 900, 150)

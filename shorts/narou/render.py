@@ -392,6 +392,8 @@ def load_clip(paths, fps):
     BW, BH = int(W * 1.06), int(H * 1.06)
     tmp = tempfile.NamedTemporaryFile(prefix="clip_", suffix=".raw", delete=False, dir=os.environ.get("TMPDIR"))
     tmp.close()
+    import atexit
+    atexit.register(lambda n=tmp.name: os.path.exists(n) and os.remove(n))   # 終わったら消す（ディスクがいっぱいになるため）
     with open(tmp.name, "wb") as f:
         for p in paths:
             r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf",

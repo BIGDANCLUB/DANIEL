@@ -39,5 +39,5 @@ def cuts():
 
 
 if __name__ == "__main__":
-    Wd.run(cuts(), Wd.rich_band([("{y}平成の自分に言っても", 92, Wd.BLACK, 95), ("{r}信じないこと{y}（マック編）", 92, Wd.BLACK, 245)], 0, 330),
+    Wd.run(cuts(), Wd.rich_band([("{y}平成vs現在", 96, Wd.BLACK, 95), ("{y}信じられるか？（マック編）", 90, Wd.BLACK, 245)], 0, 330),   # 12/6 ユーザー指定：帯「平成vs現在／信じられるか？（マック編）」
            os.path.join(Wd.HERE, "out", "short_168_mac_heisei.mp4"), os.path.join(Wd.HERE, "out", "short_168_mac_heisei_preview"))

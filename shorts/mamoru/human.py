@@ -530,22 +530,26 @@ class MHPerson(K.Person):
         r0 = max(abs(P[P[:, 2] > eye.z - 0.03][:, 0] - cx).max(), 0.06) + 0.02
         cy = hc.y - 0.012
         L = 0.40 if look.get("kind") == "woman" else 0.30
-        NV, NU = 12, 22
+        NV, NU = 18, 26
         pts, faces, wts = [], [], []
+        z_top = ztop - 0.03                 # 頭のてっぺんの帽子（hairtop）の内側から始める（板のふちが見えない）
+        z_bot = top - L
         for i in range(NV + 1):
-            u = i / NV
-            z = top - u * L
+            s_ = i / NV
+            z = z_top - s_ * (z_top - z_bot)
+            u = max(0.0, (top - z) / L)     # 頭の中ほどから下の割合（0〜1）
+            k_ = min(1.0, s_ / 0.3)
+            shrink = 0.70 + 0.30 * (3 * k_ * k_ - 2 * k_ ** 3)       # 上は頭の内側、耳の高さで外へ
             span = (100 - 35 * u ** 1.5) * D2R           # 下へ行くほど、うしろだけに
-            rx = r0 + 0.018 * u ** 0.8
-            ry = r0 * 1.1 + 0.02 * u - 0.015 * max(0, u - 0.4)
+            rx = (r0 + 0.018 * u ** 0.8) * shrink
+            ry = (r0 * 1.1 + 0.02 * u - 0.015 * max(0, u - 0.4)) * shrink
             yc = cy - 0.035 * u ** 1.2
             for j in range(NU + 1):
                 a_ = -span + 2 * span * j / NU
-                x = hc.x + rx * math.sin(a_)
-                y = yc - ry * math.cos(a_)
-                # 毛先をぎざぎざに
-                if i == NV:
-                    z += 0.0
+                e_ = abs(a_) / span
+                tuck = 1 - 0.22 * e_ ** 5                 # 顔の横の毛先は内へまるく入る
+                x = hc.x + rx * tuck * math.sin(a_)
+                y = yc - ry * tuck * math.cos(a_)
                 pts.append((x, y, z - (0.05 * (1 - abs(2 * j / NU - 1)) if i == NV else 0)))   # 毛先：まん中が少し長い
                 wts.append(u)
         for i in range(NV):

@@ -295,8 +295,7 @@ def s09_bench(nf):
     bx = 10.0
     w = S.person((bx, S.WALL_Y + 0.52, 0), 0, S.WOMAN, "w")
     S.phone(w)
-    bpy.data.objects["w_coat"].hide_render = True
-    sit = dict(hipL=88, hipR=88, kneeL=-88, kneeR=-88, hz=-0.44, spine=-4, neck=-20, shR=(38, 8), elR=95)
+    sit = dict(hipL=88, hipR=88, kneeL=-88, kneeR=-88, hz=-0.44, spine=-4, neck=-20, shR=(14, 10), elR=88)
     for f in range(1, nf + 1, 10):
         w.stand(f, **sit)
     ex = extras([(bx - 0.9, S.WALL_Y + 0.52, 0), (6.5, -1.5, 0)], 6)

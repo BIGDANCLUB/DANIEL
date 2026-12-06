@@ -158,6 +158,7 @@ def ink(thick=1.5):
     ls.select_silhouette = True
     ls.select_border = True
     ls.select_crease = True
+    ls.select_material_boundary = True     # 服のさかい目にも線
     if ls.linestyle is None:
         ls.linestyle = bpy.data.linestyles.new("ink")
     ls.linestyle.color = (0.04, 0.035, 0.035)
@@ -204,7 +205,7 @@ C_TILE = (0.94, 0.92, 0.86)
 C_YEL = (0.95, 0.74, 0.05)
 C_EDGE = (0.80, 0.80, 0.78)
 C_TRACK = (0.20, 0.19, 0.18)
-C_TUNNEL = (0.40, 0.52, 0.60)
+C_TUNNEL = (0.16, 0.42, 0.52)      # 参考元の青緑の壁
 C_COL = (0.90, 0.56, 0.32)
 C_STRIPE = (0.10, 0.38, 0.72)      # 壁と柱の青い帯（地下鉄の駅らしさ）
 
@@ -270,7 +271,7 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
     for ry in RAIL_Y:
         boxat(x0, x1, ry - 0.035, ry + 0.035, TRACK_Z + 0.1, TRACK_Z + 0.25, rl, "rail")
     # 線路の向こうの壁（トンネル）と広告の板
-    tw = tiled("tunnel", C_TUNNEL, 1.2, (0.34, 0.34, 0.34))
+    tw = toon("tunnel_flat", C_TUNNEL)          # 参考元：線路の向こうはベタぬりの壁
     boxat(x0, x1, TUNNEL_Y, TUNNEL_Y + 0.3, TRACK_Z - 0.2, CEIL + 1.0, tw, "tunnel")
     rnd = random.Random(seed)
     ad_cols = [(0.85, 0.30, 0.25), (0.20, 0.55, 0.80), (0.95, 0.80, 0.30), (0.35, 0.70, 0.45), (0.92, 0.92, 0.90)]
@@ -288,12 +289,12 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
         for ly in (-3.6, -0.9):
             boxat(xx - 0.6, xx + 0.6, ly - 0.08, ly + 0.08, CEIL - 0.08, CEIL, lamp, "lamp")
     # 壁：白いタイル、腰の高さに青い帯
-    wt = tiled("wall", C_TILE, 0.3, (0.66, 0.66, 0.64))
+    wt = toon("wall_flat", C_TILE)              # 参考元：クリーム色のベタぬりの壁
     boxat(x0, x1, WALL_Y - 0.3, WALL_Y, -SLAB, CEIL, wt, "wall")
     boxat(x0, x1, WALL_Y, WALL_Y + 0.02, 1.0, 1.18, stp, "stripe")
     # 柱：四角い白いタイル、青い帯
     if columns:
-        cm = tiled("column", C_COL, 0.25, (0.62, 0.34, 0.18), axes="xz")
+        cm = toon("column_flat", C_COL)
         for k in range(int((x1 - x0) / 8)):
             xx = x0 + 4 + k * 8
             boxat(xx - 0.35, xx + 0.35, -3.1, -2.4, 0, CEIL, cm, "column")
@@ -405,86 +406,31 @@ def train(x, name="train", cars=3, y=1.555):
 
 
 # ---------- 人 ----------
-WOMAN = dict(top=(0.72, 0.55, 0.38), bottom=(0.12, 0.12, 0.16), sleeves="long", shoes=(0.10, 0.08, 0.07),
-             hair=(0.05, 0.035, 0.03), skin=(0.98, 0.80, 0.68), coat=(0.72, 0.55, 0.38), scarf=(0.80, 0.16, 0.14),
-             bag=(0.10, 0.09, 0.09), long_hair=True, lips=(0.78, 0.30, 0.30))
-SHADOW = dict(top=(0.02, 0.02, 0.025), bottom=(0.02, 0.02, 0.025), sleeves="long", shoes=(0.02, 0.02, 0.02), hair=(0.02, 0.02, 0.025),
-              skin=(0.02, 0.02, 0.025), cap=True, silhouette=True)
-EXTRAS = [dict(top=(0.20, 0.42, 0.75), bottom=(0.18, 0.20, 0.30), sleeves="long", shoes=(0.08, 0.07, 0.06), coat=(0.20, 0.42, 0.75)),
-          dict(top=(0.90, 0.55, 0.15), bottom=(0.15, 0.15, 0.20), sleeves="long", shoes=(0.1, 0.08, 0.06), coat=(0.90, 0.55, 0.15)),
-          dict(top=(0.25, 0.62, 0.40), bottom=(0.30, 0.28, 0.25), sleeves="long", shoes=(0.1, 0.08, 0.06)),
-          dict(top=(0.85, 0.25, 0.35), bottom=(0.16, 0.16, 0.22), sleeves="long", shoes=(0.1, 0.08, 0.06), long_hair=True,
-               hair=(0.25, 0.13, 0.06), coat=(0.85, 0.25, 0.35)),
-          dict(top=(0.30, 0.30, 0.38), bottom=(0.20, 0.20, 0.26), sleeves="long", shoes=(0.05, 0.05, 0.05), coat=(0.30, 0.30, 0.38),
-               hair=(0.55, 0.55, 0.55)),
-          dict(top=(0.95, 0.93, 0.85), bottom=(0.20, 0.30, 0.60), sleeves="long", shoes=(0.9, 0.9, 0.9))]
+import human as HM  # noqa: E402  本物に近い人体（MakeHuman CC0）
+
+WOMAN = HM.WOMAN
+SHADOW = HM.SHADOW
+EXTRAS = HM.EXTRAS
 
 
 def person(loc=(0, 0, 0), face=0.0, look=None, name="p", scale=1.0, seed=0):
-    """kit の Person に、コート・マフラー・長い髪・かばん・キャップを足す。silhouette=True は真っ黒な人（顔なし）。"""
-    look = dict(look or EXTRAS[0])
-    P = K.Person(loc, face, look, scale, name, seed)
-    J = P.j
-    if look.get("coat"):     # コートのすそ（腰からひざ上まで）
-        cm = toon(f"coat_{look['coat']}", look["coat"])
-        obj(cyl_mesh(0.215, 0.17, 0.42, 18), cm, J["pelvis"], (0, 0, -0.46), scale=(1.0, 0.72, 1.0), name=f"{name}_coat")
-    if look.get("scarf"):
-        sm = toon(f"scarf_{look['scarf']}", look["scarf"])
-        obj(cyl_mesh(0.085, 0.09, 0.075, 18), sm, J["spine"], (0, 0.0, 0.51), name=f"{name}_scarf")
-        obj(box_mesh(0.06, 0.03, 0.14), sm, J["spine"], (0.05, 0.10, 0.42), rot=(0.08, 0, 0.1), name=f"{name}_scarftail")
-    if look.get("long_hair"):
-        hm = toon(f"hair_{look.get('hair')}", look.get("hair", (0.05, 0.04, 0.03)))
-        obj(ellip_mesh(0.115, 0.07, 0.17), hm, J["neck"], (0, -0.05, 0.08), name=f"{name}_longhair")
-        for sx in (-1, 1):
-            obj(ellip_mesh(0.035, 0.05, 0.12), hm, J["neck"], (sx * 0.085, 0.01, 0.10), name=f"{name}_sidehair")
-    if look.get("bag"):
-        bm = toon(f"bag_{look['bag']}", look["bag"])
-        obj(box_mesh(0.07, 0.26, 0.22), bm, J["spine"], (-0.21, -0.02, -0.02), name=f"{name}_bag")
-    if look.get("cap"):
-        cpm = toon("cap_black", (0.02, 0.02, 0.025))
-        obj(ellip_mesh(0.112, 0.12, 0.08), cpm, J["neck"], (0, -0.005, 0.215), name=f"{name}_cap")
-        obj(box_mesh(0.17, 0.12, 0.015), cpm, J["neck"], (0, 0.13, 0.205), rot=(-0.12, 0, 0), name=f"{name}_brim")
-        for sx in (-1, 1):   # ヘッドホン
-            obj(cyl_mesh(0.045, 0.045, 0.04, 14), cpm, J["neck"], (sx * 0.11, -0.005, 0.15), rot=(0, 90 * D2R, 0), name=f"{name}_hp")
-    if look.get("earbuds"):
-        eb = toon("earbud", (0.97, 0.97, 0.97), 0.7)
-        P.earbuds = []
-        for sx in (-1, 1):
-            P.earbuds.append(obj(ellip_mesh(0.018, 0.016, 0.02), eb, J["neck"], (sx * 0.108, 0.012, 0.135), name=f"{name}_earbud{sx}"))
-    if look.get("silhouette"):   # 光の当たらない真っ黒（服のしわも見えない）
-        blk = flat("pure_black", (0.0, 0.0, 0.0), 1.0)
-        for o in bpy.data.objects:
-            if o.name.startswith(f"{name}_") and o.type == 'MESH':
-                if any(k in o.name for k in ("_eye", "_brow", "_mouth", "_nose")):
-                    o.hide_render = True
-                o.material_slots[0].material = blk
-    else:                        # 顔：白目・まつげ・口の色（イラストの顔に近づける）
-        H = J["neck"]
-        wm = flat("eye_white", (0.97, 0.96, 0.94), 1.0)
-        lash = toon("lash", (0.05, 0.04, 0.04))
-        for sx in (-1, 1):
-            obj(ellip_mesh(0.022, 0.006, 0.014), wm, H, (sx * 0.036, 0.094, 0.15), name=f"{name}_white")
-            obj(box_mesh(0.042, 0.008, 0.006), lash, H, (sx * 0.036, 0.1, 0.165), rot=(0, -sx * 0.12, 0), name=f"{name}_lash")
-        if look.get("lips"):
-            for o in bpy.data.objects:
-                if o.name == f"{name}_mouth":
-                    o.material_slots[0].material = toon("lips", look["lips"])
-    return P
+    """本物に近い体つきの人（human.py）。kit.Person と同じ動かし方。"""
+    return HM.person(loc, face, look, name, scale, seed)
 
 
 def phone(P, side="R"):
     ph = empty(name=f"{P.name}_phone")
     obj(box_mesh(0.075, 0.012, 0.15), toon("phone", (0.15, 0.15, 0.17)), ph, (0, 0, 0), name=f"{P.name}_phonebody")
     obj(box_mesh(0.065, 0.004, 0.135), flat("phone_screen", (0.55, 0.75, 0.95), 1.2), ph, (0, 0.008, 0), name=f"{P.name}_screen")
-    P.hold(ph, side, (0, 0.06, -0.02), (70, 0, 0))
+    P.hold(ph, side, (0, 0.035, -0.04), (-20, 0, 0))     # 手のひらの上、画面が顔を向く
     return ph
 
 
 def look_phone(P, f, side="R"):
     """スマホを胸の前で見る姿勢。"""
     kw = dict(neck=-28, spine=-4)
-    kw[f"sh{side}"] = (38, 8, 0)
-    kw[f"el{side}"] = 95
+    kw[f"sh{side}"] = (14, 10, 0)
+    kw[f"el{side}"] = 88
     P.stand(f, **kw)
 
 

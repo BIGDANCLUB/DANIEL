@@ -26,7 +26,7 @@ J.BGS += [os.path.join(J.HERE, "backgrounds", "jidaraku")]
 DAY, ROOM, NIGHT, MORNING, MESSY = "h01_room_day", "h03_room_evening", "h04_room_night", "h02_room_morning", "h05_room_messy"
 GENKAN, EVE = "h06_genkan", "h08_street_evening"
 FRONT, FISH, SAKE_BG = "sm01_front", "sm02_fish", "sm03_sake"
-J.STANDIN.update({FISH: "c05_food", SAKE_BG: "dk04_frozen_sake"})   # 写真が届くまでの仮
+# 12/6 画像は全部届いた
 SASHIMI, TORIKAWA, KAMO, SAKE, GLASS, TABLE = "f_sashimi", "f_torikawa", "f_kamo", "f_sake", "f_glass", "f_table"
 _SP_ROOM = [(930, 790, 430), (1430, 700, 380), (640, 900, 400)]
 J.SPOTS.update({

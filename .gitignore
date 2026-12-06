@@ -25,3 +25,16 @@ shorts/rogo/*/voice.log
 shorts/rogo/*/thumbnail.png
 shorts/rogo/*/clips/
 shorts/rogo/*/動きの見本.mp4
+shorts/narou/*/seg/
+shorts/narou/*/still_*.png
+shorts/narou/*/video.mp4
+shorts/narou/*/final.mp4
+shorts/narou/*/audio.wav
+shorts/narou/*/seg_list.txt
+shorts/narou/*/images/*.png
+shorts/narou/*/images_orig/*.png
+shorts/narou/*/clips/*.mp4
+shorts/narou/*/release.mp4
+shorts/narou/*/hq.mp4
+shorts/narou/*/*.part.mp4
+shorts/narou/*/ffmpeg2pass*

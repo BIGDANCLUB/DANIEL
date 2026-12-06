@@ -1,0 +1,3673 @@
+{
+ "duration": 1235.91,
+ "cuts": [
+  {
+   "img": "A01_kechar_laugh",
+   "chapter": "はじめに",
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "老いぼれ竜の/世話係なんか、/もう、/いらねえよ！",
+     "say": "老いぼれ竜の世話係なんか、もう、いらねえよ！",
+     "tone": "指さして、大笑いしながら",
+     "wav": "voice_gemini/459e3a1faf34.wav",
+     "t": 0.0,
+     "d": 3.44
+    }
+   ],
+   "start": 0.0,
+   "new_img": true,
+   "end": 3.79
+  },
+  {
+   "img": "A02_borg_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "…わかりました。",
+     "say": "…わかりました。",
+     "tone": "静かに",
+     "wav": "voice_gemini/070c650210d8.wav",
+     "t": 4.34,
+     "d": 0.82
+    }
+   ],
+   "start": 4.34,
+   "new_img": true,
+   "end": 5.51
+  },
+  {
+   "img": "A03_grau_eye_dark",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "暗い竜舎の奥で、/金色の目が、/ひらいた。",
+     "say": "暗い竜舎の奥で、金色の目が、ひらいた。",
+     "wav": "voice_gemini/abdfcd4eb9f4.wav",
+     "t": 6.06,
+     "d": 3.06
+    }
+   ],
+   "start": 6.06,
+   "new_img": true,
+   "end": 9.47
+  },
+  {
+   "img": "A04_grau_human_throne",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "この者を/追い出すなら、/我も、/この国を出る。",
+     "say": "この者を追い出すなら、我も、この国を出る。",
+     "tone": "低く、威厳をこめて",
+     "wav": "voice_gemini/6a9e847ffab6.wav",
+     "t": 10.02,
+     "d": 5.1
+    }
+   ],
+   "start": 10.02,
+   "new_img": true,
+   "end": 15.47
+  },
+  {
+   "img": "A05_king_shock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "その紋は…/まさか、/建国の…！",
+     "say": "その紋は…まさか、建国の…！",
+     "tone": "おどろいて、声がふるえる",
+     "wav": "voice_gemini/2378678d24b8.wav",
+     "t": 16.02,
+     "d": 3.77
+    }
+   ],
+   "start": 16.02,
+   "new_img": true,
+   "end": 20.14
+  },
+  {
+   "img": "A06_kechar_pale",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "え…？/ただの、/年寄り竜じゃ…/なかったのか…？",
+     "say": "え…？ただの、年寄り竜じゃ…なかったのか…？",
+     "tone": "青ざめて",
+     "wav": "voice_gemini/c1a68e943a16.wav",
+     "t": 20.69,
+     "d": 4.22
+    }
+   ],
+   "start": 20.69,
+   "new_img": true,
+   "end": 25.26
+  },
+  {
+   "img": "A07_borg_snow_road",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "二十年。/俺は、/知らなかった。",
+     "say": "二十年。俺は、知らなかった。",
+     "wav": "voice_gemini/95e5530bb321.wav",
+     "t": 25.81,
+     "d": 0.66
+    }
+   ],
+   "start": 25.81,
+   "new_img": true,
+   "end": 26.82
+  },
+  {
+   "img": "A08_grau_night_flight",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "あの年寄り竜が、/毎晩、/この国のために、/何をしていたのかを。",
+     "say": "あの年寄り竜が、毎晩、この国のために、何をしていたのかを。",
+     "wav": "voice_gemini/89efc345f489.wav",
+     "t": 27.37,
+     "d": 5.91
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 27.37,
+   "new_img": true,
+   "end": 34.63
+  },
+  {
+   "img": "B01_castle_winter",
+   "chapter": "王宮の竜舎",
+   "items": [
+    {
+     "who": "N",
+     "text": "ノルデン王国。/北の大山脈の、/ふもとにある国だ。",
+     "say": "ノルデン王国。北の大山脈の、ふもとにある国だ。",
+     "wav": "voice_gemini/ab00c355855e.wav",
+     "t": 35.18,
+     "d": 4.59
+    }
+   ],
+   "start": 35.18,
+   "new_img": true,
+   "end": 40.12
+  },
+  {
+   "img": "B27_north_snow_villages",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "冬になると、/まわりの村や町は、/屋根まで/雪に埋もれる。",
+     "say": "冬になると、まわりの村や町は、屋根まで雪に埋もれる。",
+     "wav": "voice_gemini/d70a64949d99.wav",
+     "t": 40.67,
+     "d": 3.94
+    },
+    {
+     "who": "N",
+     "text": "北の山から、/毎日のように、/吹雪が/おりてくるからだ。",
+     "say": "北の山から、毎日のように、吹雪がおりてくるからだ。",
+     "wav": "voice_gemini/1ce52ce1fb05.wav",
+     "t": 44.96,
+     "d": 3.32
+    }
+   ],
+   "start": 40.67,
+   "new_img": true,
+   "end": 48.63
+  },
+  {
+   "img": "B28_capital_mild",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ところが、/王都だけは、/ふしぎと、/雪が少ない。/吹雪も、/王都の手前で、/すっと/弱まってしまう。",
+     "say": "ところが、王都だけは、ふしぎと、雪が少ない。吹雪も、王都の手前で、すっと弱まってしまう。",
+     "wav": "voice_gemini/52c9a1fa797b.wav",
+     "t": 49.18,
+     "d": 7.25
+    },
+    {
+     "who": "N",
+     "text": "人々は、/それを、/「建国の加護」と/呼んでいる。/三百年前、/初代の王さまが、/神さまから/さずかったのだ、と。",
+     "say": "人々は、それを、「建国の加護」と呼んでいる。三百年前、初代の王さまが、神さまからさずかったのだ、と。",
+     "wav": "voice_gemini/cd89c2dd8052.wav",
+     "t": 56.78,
+     "d": 8.12
+    },
+    {
+     "who": "N",
+     "text": "本当のところを/知っている者は、/ほとんど/いない。",
+     "say": "本当のところを知っている者は、ほとんどいない。",
+     "wav": "voice_gemini/757e955916f1.wav",
+     "t": 65.25,
+     "d": 4.85
+    }
+   ],
+   "start": 49.18,
+   "new_img": true,
+   "end": 70.45
+  },
+  {
+   "img": "B02_stable_exterior",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "冬の終わり。/お城の裏にある、/竜騎士団の/竜舎。",
+     "say": "冬の終わり。お城の裏にある、竜騎士団の竜舎。",
+     "wav": "voice_gemini/0db59991a0b4.wav",
+     "t": 71.0,
+     "d": 2.7
+    }
+   ],
+   "start": 71.0,
+   "new_img": true,
+   "end": 74.05
+  },
+  {
+   "img": "B03_borg_intro",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は、/ボルグ。/45歳。/この竜舎で、/竜の世話をしている。",
+     "say": "俺は、ボルグ。45歳。この竜舎で、竜の世話をしている。",
+     "wav": "voice_gemini/ef360fc585ef.wav",
+     "t": 74.6,
+     "d": 5.87
+    }
+   ],
+   "start": 74.6,
+   "new_img": true,
+   "end": 80.82
+  },
+  {
+   "img": "B04_grau_sleeping",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺が世話しているのは、/いちばん奥の/部屋の、/一頭だけだ。",
+     "say": "俺が世話しているのは、いちばん奥の部屋の、一頭だけだ。",
+     "wav": "voice_gemini/2d32395d4429.wav",
+     "t": 81.37,
+     "d": 3.94
+    }
+   ],
+   "start": 81.37,
+   "new_img": true,
+   "end": 85.66
+  },
+  {
+   "img": "B05_grau_face_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "名前は、/グラウ。/この竜舎で、/いちばん/年寄りの竜だ。",
+     "say": "名前は、グラウ。この竜舎で、いちばん年寄りの竜だ。",
+     "wav": "voice_gemini/452a424e5f8e.wav",
+     "t": 86.21,
+     "d": 4.69
+    },
+    {
+     "who": "N",
+     "text": "何歳なのかは、/だれも/知らない。",
+     "say": "何歳なのかは、だれも知らない。",
+     "wav": "voice_gemini/1140b70c062d.wav",
+     "t": 91.25,
+     "d": 2.3
+    }
+   ],
+   "start": 86.21,
+   "new_img": true,
+   "end": 93.9
+  },
+  {
+   "img": "B06_young_dragons",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ほかの部屋には、/竜騎士団の、/若い竜たちがいる。",
+     "say": "ほかの部屋には、竜騎士団の、若い竜たちがいる。",
+     "wav": "voice_gemini/66d6989bcb57.wav",
+     "t": 94.45,
+     "d": 3.31
+    },
+    {
+     "who": "N",
+     "text": "空を飛び、/国を守る、/自慢の竜たちだ。",
+     "say": "空を飛び、国を守る、自慢の竜たちだ。",
+     "wav": "voice_gemini/ad15cf2f7e95.wav",
+     "t": 98.11,
+     "d": 3.4
+    }
+   ],
+   "start": 94.45,
+   "new_img": true,
+   "end": 101.86
+  },
+  {
+   "img": "B07_grau_yawn",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウは、/もう、/めったに/飛ばない。/一日の/ほとんどを、/寝て/過ごす。",
+     "say": "グラウは、もう、めったに飛ばない。一日のほとんどを、寝て過ごす。",
+     "wav": "voice_gemini/e82d0eb2a689.wav",
+     "t": 102.41,
+     "d": 5.35
+    }
+   ],
+   "start": 102.41,
+   "new_img": true,
+   "end": 108.11
+  },
+  {
+   "img": "B24_borg_straw_bed",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "給料は、/月に、/銀貨5枚。/騎士さまの、/十分の一だ。",
+     "say": "給料は、月に、銀貨5枚。騎士さまの、十分の一だ。",
+     "wav": "voice_gemini/5e1865babf3b.wav",
+     "t": 108.66,
+     "d": 4.99
+    },
+    {
+     "who": "N",
+     "text": "寝るのは、/グラウの部屋の/すみの、/わらの上。/それで、/十分だった。",
+     "say": "寝るのは、グラウの部屋のすみの、わらの上。それで、十分だった。",
+     "wav": "voice_gemini/d821a3ee5227.wav",
+     "t": 114.0,
+     "d": 5.14
+    }
+   ],
+   "start": 108.66,
+   "new_img": true,
+   "end": 119.49
+  },
+  {
+   "img": "B08_borg_4am",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺の朝は、/4時に/始まる。",
+     "say": "俺の朝は、4時に始まる。",
+     "wav": "voice_gemini/ca386bfc0bc0.wav",
+     "t": 120.04,
+     "d": 2.07
+    }
+   ],
+   "start": 120.04,
+   "new_img": true,
+   "end": 122.46
+  },
+  {
+   "img": "B09_borg_fireplace",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "まず、/グラウの部屋の/暖炉に、/火を入れる。",
+     "say": "まず、グラウの部屋の暖炉に、火を入れる。",
+     "wav": "voice_gemini/40239f79475e.wav",
+     "t": 123.01,
+     "d": 3.07
+    },
+    {
+     "who": "N",
+     "text": "年寄りの竜は、/寒さに、/弱い。",
+     "say": "年寄りの竜は、寒さに、弱い。",
+     "wav": "voice_gemini/e424a0e343f6.wav",
+     "t": 126.43,
+     "d": 2.41
+    }
+   ],
+   "start": 123.01,
+   "new_img": true,
+   "end": 129.19
+  },
+  {
+   "img": "B10_borg_polish_scales",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "それから、/うろこを/一枚ずつ、/やわらかい布で、/みがいていく。",
+     "say": "それから、うろこを一枚ずつ、やわらかい布で、みがいていく。",
+     "wav": "voice_gemini/73c437dbb111.wav",
+     "t": 129.74,
+     "d": 4.88
+    },
+    {
+     "who": "N",
+     "text": "ぜんぶで、/三千枚と/少し。/みがき終わるころには、/昼になる。",
+     "say": "ぜんぶで、三千枚と少し。みがき終わるころには、昼になる。",
+     "wav": "voice_gemini/638744e3c9c4.wav",
+     "t": 134.97,
+     "d": 4.93
+    }
+   ],
+   "start": 129.74,
+   "new_img": true,
+   "end": 140.25
+  },
+  {
+   "img": "B11_herb_pot",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "夜は、/関節にきく/薬草を/煮て、/足に、/ぬってやる。",
+     "say": "夜は、関節にきく薬草を煮て、足に、ぬってやる。",
+     "wav": "voice_gemini/2d6cb621a5a6.wav",
+     "t": 140.8,
+     "d": 4.19
+    }
+   ],
+   "start": 140.8,
+   "new_img": true,
+   "end": 145.34
+  },
+  {
+   "img": "B12_pipi_intro",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "ボルグさん！/おはようございます！",
+     "say": "ボルグさん！おはようございます！",
+     "tone": "元気よく",
+     "wav": "voice_gemini/88e23467afd8.wav",
+     "t": 145.89,
+     "d": 1.94
+    }
+   ],
+   "start": 145.89,
+   "new_img": true,
+   "end": 148.18
+  },
+  {
+   "img": "B13_pipi_bucket",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "見習いの、/ピピ。/12歳。/去年から、/俺の手伝いをしている。",
+     "say": "見習いの、ピピ。12歳。去年から、俺の手伝いをしている。",
+     "wav": "voice_gemini/c838319c5f51.wav",
+     "t": 148.73,
+     "d": 2.51
+    },
+    {
+     "who": "ピピ",
+     "text": "グラウ様、/今日も、/起きませんね。",
+     "say": "グラウ様、今日も、起きませんね。",
+     "wav": "voice_gemini/f28baba79af2.wav",
+     "t": 151.59,
+     "d": 2.95
+    },
+    {
+     "who": "ボルグ",
+     "text": "夜ふかしなんだよ。/年寄りは。",
+     "say": "夜ふかしなんだよ。年寄りは。",
+     "wav": "voice_gemini/f5017607ff1f.wav",
+     "t": 154.89,
+     "d": 2.27
+    }
+   ],
+   "start": 148.73,
+   "new_img": true,
+   "end": 157.51
+  },
+  {
+   "img": "B14_grau_one_eye",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウが、/片目だけ開けて、/ふん、と/鼻を/鳴らした。",
+     "say": "グラウが、片目だけ開けて、ふん、と鼻を鳴らした。",
+     "wav": "voice_gemini/48d05d3cab48.wav",
+     "t": 158.06,
+     "d": 2.12
+    }
+   ],
+   "start": 158.06,
+   "new_img": true,
+   "end": 160.53
+  },
+  {
+   "img": "B15_grau_nose_borg",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そして、/俺の頭に、/鼻先を、/ぐいっと/押しつける。",
+     "say": "そして、俺の頭に、鼻先を、ぐいっと押しつける。",
+     "wav": "voice_gemini/cefa14150631.wav",
+     "t": 161.08,
+     "d": 4.17
+    },
+    {
+     "who": "ボルグ",
+     "text": "わかった、/わかった。/歌だろ。",
+     "say": "わかった、わかった。歌だろ。",
+     "tone": "苦笑いして",
+     "wav": "voice_gemini/dddc4e7918b0.wav",
+     "t": 165.6,
+     "d": 2.45
+    }
+   ],
+   "start": 161.08,
+   "new_img": true,
+   "end": 168.4
+  },
+  {
+   "img": "B16_borg_sing",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "死んだ母さんが、/よく歌っていた、/子守唄。",
+     "say": "死んだ母さんが、よく歌っていた、子守唄。",
+     "wav": "voice_gemini/121280842441.wav",
+     "t": 168.95,
+     "d": 4.03
+    }
+   ],
+   "start": 168.95,
+   "new_img": true,
+   "end": 173.33
+  },
+  {
+   "img": "B17_grau_hum",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "これを歌うと、/グラウは、/のどの奥で、/ごろごろと/鳴る。",
+     "say": "これを歌うと、グラウは、のどの奥で、ごろごろと鳴る。",
+     "wav": "voice_gemini/c3b0893a47de.wav",
+     "t": 173.88,
+     "d": 3.07
+    }
+   ],
+   "start": 173.88,
+   "new_img": true,
+   "end": 177.3
+  },
+  {
+   "img": "B18_pipi_smile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "グラウ様、/ボルグさんの歌、/ほんとに/好きですね。",
+     "say": "グラウ様、ボルグさんの歌、ほんとに好きですね。",
+     "wav": "voice_gemini/dd0056c96b84.wav",
+     "t": 177.85,
+     "d": 3.46
+    }
+   ],
+   "start": 177.85,
+   "new_img": true,
+   "end": 181.66
+  },
+  {
+   "img": "B19_grau_chest_scale",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウの胸には、/一枚だけ、/色のちがう/うろこがある。",
+     "say": "グラウの胸には、一枚だけ、色のちがううろこがある。",
+     "wav": "voice_gemini/dabd87fa8ced.wav",
+     "t": 182.21,
+     "d": 3.61
+    }
+   ],
+   "start": 182.21,
+   "new_img": true,
+   "end": 186.17
+  },
+  {
+   "img": "B20_scale_crest_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "古い紋が、/刻まれているように/見える。/でも、/何の紋なのかは、/知らない。",
+     "say": "古い紋が、刻まれているように見える。でも、何の紋なのかは、知らない。",
+     "wav": "voice_gemini/9fb17a158f69.wav",
+     "t": 186.72,
+     "d": 7.2
+    }
+   ],
+   "start": 186.72,
+   "new_img": true,
+   "end": 194.27
+  },
+  {
+   "img": "B25_young_dragons_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "若い竜たちは、/グラウの部屋の前を/通るとき、/なぜか、/みんな、/頭を/低くする。",
+     "say": "若い竜たちは、グラウの部屋の前を通るとき、なぜか、みんな、頭を低くする。",
+     "wav": "voice_gemini/fe5ac5911db5.wav",
+     "t": 194.82,
+     "d": 9.37
+    },
+    {
+     "who": "ピピ",
+     "text": "若い竜って、/グラウ様のこと、/こわいのかな。",
+     "say": "若い竜って、グラウ様のこと、こわいのかな。",
+     "wav": "voice_gemini/c37b35ce8310.wav",
+     "t": 204.54,
+     "d": 3.49
+    },
+    {
+     "who": "ボルグ",
+     "text": "年寄りには、/礼儀ただしく、/ってことだろ。",
+     "say": "年寄りには、礼儀ただしく、ってことだろ。",
+     "wav": "voice_gemini/52235ddf4ce6.wav",
+     "t": 208.38,
+     "d": 3.24
+    }
+   ],
+   "start": 194.82,
+   "new_img": true,
+   "end": 211.97
+  },
+  {
+   "img": "B26_frost_scales",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "それに、/冬の朝、/グラウのうろこには、/ときどき、/霜が/ついている。",
+     "say": "それに、冬の朝、グラウのうろこには、ときどき、霜がついている。",
+     "wav": "voice_gemini/fa443c3b2d59.wav",
+     "t": 212.52,
+     "d": 5.1
+    },
+    {
+     "who": "N",
+     "text": "ひと晩じゅう、/暖炉のそばで/寝ていたはずなのに。",
+     "say": "ひと晩じゅう、暖炉のそばで寝ていたはずなのに。",
+     "wav": "voice_gemini/8bf80ff253cd.wav",
+     "t": 217.97,
+     "d": 2.86
+    },
+    {
+     "who": "N",
+     "text": "それも、/吹雪のひどい夜ほど、/霜は、/厚かった。",
+     "say": "それも、吹雪のひどい夜ほど、霜は、厚かった。",
+     "wav": "voice_gemini/afc6c06084e8.wav",
+     "t": 221.18,
+     "d": 4.04
+    }
+   ],
+   "start": 212.52,
+   "new_img": true,
+   "end": 225.57
+  },
+  {
+   "img": "B21_festival_flight",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "もうひとつ、/ふしぎなことがある。",
+     "say": "もうひとつ、ふしぎなことがある。",
+     "wav": "voice_gemini/26fac5447856.wav",
+     "t": 226.12,
+     "d": 2.53
+    },
+    {
+     "who": "N",
+     "text": "年に一度、/建国祭の日だけ、/グラウは、/お城の上を、/ひと回り/飛ぶ。",
+     "say": "年に一度、建国祭の日だけ、グラウは、お城の上を、ひと回り飛ぶ。",
+     "wav": "voice_gemini/e7f77f318ed8.wav",
+     "t": 229.0,
+     "d": 5.39
+    }
+   ],
+   "start": 226.12,
+   "new_img": true,
+   "end": 234.74
+  },
+  {
+   "img": "B22_king_balcony",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その日は、/国王陛下が/必ず/バルコニーに出て、/グラウに、/頭を下げる。",
+     "say": "その日は、国王陛下が必ずバルコニーに出て、グラウに、頭を下げる。",
+     "wav": "voice_gemini/5b803076d050.wav",
+     "t": 235.29,
+     "d": 5.56
+    }
+   ],
+   "start": 235.29,
+   "new_img": true,
+   "end": 241.2
+  },
+  {
+   "img": "B23_borg_wonder",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "年寄りを/大事にする国なんだな。/俺は、/ずっと、/そう思っていた。",
+     "say": "年寄りを大事にする国なんだな。俺は、ずっと、そう思っていた。",
+     "wav": "voice_gemini/65cc5977f30a.wav",
+     "t": 241.75,
+     "d": 4.35
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 241.75,
+   "new_img": true,
+   "end": 247.25
+  },
+  {
+   "img": "C01_kechar_arrive",
+   "chapter": "新しい竜舎長",
+   "items": [
+    {
+     "who": "N",
+     "text": "その朝。/竜舎に、/新しい竜舎長が/やってきた。",
+     "say": "その朝。竜舎に、新しい竜舎長がやってきた。",
+     "wav": "voice_gemini/458a92b7420d.wav",
+     "t": 247.8,
+     "d": 3.82
+    }
+   ],
+   "start": 247.8,
+   "new_img": true,
+   "end": 251.97
+  },
+  {
+   "img": "C02_kechar_full",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "今日から、/ここを仕切る、/ケチャールだ。",
+     "say": "今日から、ここを仕切る、ケチャールだ。",
+     "tone": "偉そうに、鼻にかけて",
+     "wav": "voice_gemini/4269a774f17d.wav",
+     "t": 252.52,
+     "d": 2.3
+    }
+   ],
+   "start": 252.52,
+   "new_img": true,
+   "end": 255.17
+  },
+  {
+   "img": "C03_knights_whisper",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "宰相閣下の、/甥っ子だそうだ。",
+     "say": "宰相閣下の、甥っ子だそうだ。",
+     "wav": "voice_gemini/8c176c093a5c.wav",
+     "t": 255.72,
+     "d": 2.25
+    },
+    {
+     "who": "N",
+     "text": "竜に/乗ったことは、/一度もない、/といううわさだった。",
+     "say": "竜に乗ったことは、一度もない、といううわさだった。",
+     "wav": "voice_gemini/c68fa22ae553.wav",
+     "t": 258.32,
+     "d": 2.79
+    },
+    {
+     "who": "N",
+     "text": "陛下が、/南の国境へ/視察に出ているあいだに、/宰相閣下が、/決めてしまったらしい。",
+     "say": "陛下が、南の国境へ視察に出ているあいだに、宰相閣下が、決めてしまったらしい。",
+     "wav": "voice_gemini/4013683591e1.wav",
+     "t": 261.46,
+     "d": 5.31
+    }
+   ],
+   "start": 255.72,
+   "new_img": true,
+   "end": 267.12
+  },
+  {
+   "img": "C26_old_note",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "前の竜舎長は、/秋に/病気で倒れて、/田舎に/帰った。",
+     "say": "前の竜舎長は、秋に病気で倒れて、田舎に帰った。",
+     "wav": "voice_gemini/159f9776ef64.wav",
+     "t": 267.67,
+     "d": 4.12
+    },
+    {
+     "who": "N",
+     "text": "竜舎長の机には、/前の竜舎長の、/書き置きが/残っていた。",
+     "say": "竜舎長の机には、前の竜舎長の、書き置きが残っていた。",
+     "wav": "voice_gemini/dd5ee4eb489b.wav",
+     "t": 272.14,
+     "d": 4.29
+    },
+    {
+     "who": "N",
+     "text": "「奥の竜と、/その世話係には、/決して/手を出すな。/陛下の/ご命令である」",
+     "say": "「奥の竜と、その世話係には、決して手を出すな。陛下のご命令である」",
+     "wav": "voice_gemini/21e7d28051b4.wav",
+     "t": 276.78,
+     "d": 5.4
+    }
+   ],
+   "start": 267.67,
+   "new_img": true,
+   "end": 282.53
+  },
+  {
+   "img": "C27_kechar_toss_note",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "ふん。/年寄りの、/たわごとだ。",
+     "say": "ふん。年寄りの、たわごとだ。",
+     "tone": "鼻で笑って",
+     "wav": "voice_gemini/cede685214f5.wav",
+     "t": 283.08,
+     "d": 2.55
+    },
+    {
+     "who": "N",
+     "text": "竜舎長は、/その紙を、/くしゃくしゃに/丸めて、/ごみ箱に/投げすてた。",
+     "say": "竜舎長は、その紙を、くしゃくしゃに丸めて、ごみ箱に投げすてた。",
+     "wav": "voice_gemini/13621d5bfe0d.wav",
+     "t": 285.98,
+     "d": 4.25
+    }
+   ],
+   "start": 283.08,
+   "new_img": true,
+   "end": 290.58
+  },
+  {
+   "img": "C04_kechar_ledger",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "さて。/まずは、/無駄を、/けずる。",
+     "say": "さて。まずは、無駄を、けずる。",
+     "wav": "voice_gemini/e54ad0859993.wav",
+     "t": 291.13,
+     "d": 2.5
+    }
+   ],
+   "start": 291.13,
+   "new_img": true,
+   "end": 293.98
+  },
+  {
+   "img": "C05_ledger_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜舎長は、/帳簿を開いて、/指で、/数字を/たどった。",
+     "say": "竜舎長は、帳簿を開いて、指で、数字をたどった。",
+     "wav": "voice_gemini/3e8116451d15.wav",
+     "t": 294.53,
+     "d": 4.46
+    },
+    {
+     "who": "ケチャール",
+     "text": "薪代。/薬草代。/肉が、/一日に、/牛半頭…",
+     "say": "薪代。薬草代。肉が、一日に、牛半頭…",
+     "wav": "voice_gemini/e2b16d9bf30a.wav",
+     "t": 299.34,
+     "d": 5.7
+    }
+   ],
+   "start": 294.53,
+   "new_img": true,
+   "end": 305.39
+  },
+  {
+   "img": "C06_kechar_grau_stall",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "で、/この部屋の竜は、/何をしてる？",
+     "say": "で、この部屋の竜は、何をしてる？",
+     "wav": "voice_gemini/6462bcd55734.wav",
+     "t": 305.94,
+     "d": 3.94
+    },
+    {
+     "who": "ボルグ",
+     "text": "…寝ています。",
+     "say": "…寝ています。",
+     "wav": "voice_gemini/5c1941f96a93.wav",
+     "t": 310.23,
+     "d": 0.79
+    }
+   ],
+   "start": 305.94,
+   "new_img": true,
+   "end": 311.37
+  },
+  {
+   "img": "C07_kechar_laugh_stall",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "寝てる！/寝てるだけの竜に、/牛半頭！",
+     "say": "寝てる！寝てるだけの竜に、牛半頭！",
+     "tone": "大笑いして",
+     "wav": "voice_gemini/6942fe3ab53a.wav",
+     "t": 311.92,
+     "d": 4.84
+    }
+   ],
+   "start": 311.92,
+   "new_img": true,
+   "end": 317.11
+  },
+  {
+   "img": "C08_knights_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "後ろについてきた/若い騎士たちが、/くすくすと、/笑った。",
+     "say": "後ろについてきた若い騎士たちが、くすくすと、笑った。",
+     "wav": "voice_gemini/6b209b99c2c5.wav",
+     "t": 317.66,
+     "d": 3.87
+    }
+   ],
+   "start": 317.66,
+   "new_img": true,
+   "end": 321.88
+  },
+  {
+   "img": "C09_kechar_point",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "飛ばない竜は、/竜じゃねえ。/ただの、/でかいトカゲだ。",
+     "say": "飛ばない竜は、竜じゃねえ。ただの、でかいトカゲだ。",
+     "wav": "voice_gemini/cd3988718172.wav",
+     "t": 322.43,
+     "d": 5.22
+    }
+   ],
+   "start": 322.43,
+   "new_img": true,
+   "end": 328.0
+  },
+  {
+   "img": "C10_borg_calm",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "グラウは、/年寄りなんです。/寒くなると、/足が/痛むので。",
+     "say": "グラウは、年寄りなんです。寒くなると、足が痛むので。",
+     "wav": "voice_gemini/5b6bcd38e1a3.wav",
+     "t": 328.55,
+     "d": 4.11
+    }
+   ],
+   "start": 328.55,
+   "new_img": true,
+   "end": 333.01
+  },
+  {
+   "img": "C11_kechar_smirk",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "なら、/なおさら、/いらねえな。",
+     "say": "なら、なおさら、いらねえな。",
+     "wav": "voice_gemini/c275cb919917.wav",
+     "t": 333.56,
+     "d": 2.13
+    }
+   ],
+   "start": 333.56,
+   "new_img": true,
+   "end": 336.04
+  },
+  {
+   "img": "C23_kechar_fire_out",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "それと、/この暖炉。/竜に/暖炉だと？/薪が/もったいない。/消せ。",
+     "say": "それと、この暖炉。竜に暖炉だと？薪がもったいない。消せ。",
+     "wav": "voice_gemini/26a8487b90ec.wav",
+     "t": 336.59,
+     "d": 5.93
+    }
+   ],
+   "start": 336.59,
+   "new_img": true,
+   "end": 342.87
+  },
+  {
+   "img": "C24_borg_fire_plea",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "竜舎長。/グラウは、/冷えると、/夜…",
+     "say": "竜舎長。グラウは、冷えると、夜…",
+     "wav": "voice_gemini/2bd00688e1b6.wav",
+     "t": 343.42,
+     "d": 2.8
+    },
+    {
+     "who": "ケチャール",
+     "text": "口ごたえするな、/竜舎番。",
+     "say": "口ごたえするな、竜舎番。",
+     "tone": "いらいらして",
+     "wav": "voice_gemini/68334fb1d053.wav",
+     "t": 346.57,
+     "d": 2.12
+    }
+   ],
+   "start": 343.42,
+   "new_img": true,
+   "end": 349.04
+  },
+  {
+   "img": "C25_herb_pot_kicked",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜舎長は、/薬草の鍋を、/足で、/けとばした。",
+     "say": "竜舎長は、薬草の鍋を、足で、けとばした。",
+     "wav": "voice_gemini/ac6ca3097baa.wav",
+     "t": 349.59,
+     "d": 3.31
+    },
+    {
+     "who": "N",
+     "text": "三日かけて/煮つめた薬が、/わらの上に、/こぼれた。",
+     "say": "三日かけて煮つめた薬が、わらの上に、こぼれた。",
+     "wav": "voice_gemini/40f55215ff08.wav",
+     "t": 353.25,
+     "d": 3.7
+    }
+   ],
+   "start": 349.59,
+   "new_img": true,
+   "end": 357.3
+  },
+  {
+   "img": "C12_merchant_letter",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜舎長は、/一枚の手紙を、/ひらひらと/ふってみせた。",
+     "say": "竜舎長は、一枚の手紙を、ひらひらとふってみせた。",
+     "wav": "voice_gemini/1ff7e5c5262a.wav",
+     "t": 357.85,
+     "d": 5.93
+    },
+    {
+     "who": "ケチャール",
+     "text": "隣の国の/見世物小屋がな。/年寄りの竜でも、/金貨300枚で/買うそうだ。",
+     "say": "隣の国の見世物小屋がな。年寄りの竜でも、金貨300枚で買うそうだ。",
+     "tone": "得意げに",
+     "wav": "voice_gemini/f7969507901b.wav",
+     "t": 364.13,
+     "d": 5.27
+    }
+   ],
+   "start": 357.85,
+   "new_img": true,
+   "end": 369.75
+  },
+  {
+   "img": "C13_borg_shock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "見世物小屋。/鎖でつながれて、/毎日、/客に/見世物にされる/ところだ。",
+     "say": "見世物小屋。鎖でつながれて、毎日、客に見世物にされるところだ。",
+     "wav": "voice_gemini/ef50fbb6b5b9.wav",
+     "t": 370.3,
+     "d": 4.01
+    }
+   ],
+   "start": 370.3,
+   "new_img": true,
+   "end": 374.66
+  },
+  {
+   "img": "C14_borg_plead",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "待ってください。/グラウは、/この国の竜です。/建国祭の日には、/陛下も…",
+     "say": "待ってください。グラウは、この国の竜です。建国祭の日には、陛下も…",
+     "wav": "voice_gemini/eddea4ca5a88.wav",
+     "t": 375.21,
+     "d": 4.83
+    }
+   ],
+   "start": 375.21,
+   "new_img": true,
+   "end": 380.39
+  },
+  {
+   "img": "C15_kechar_wave",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "陛下は/お忙しい。/竜一頭のことなんか、/覚えちゃいないさ。",
+     "say": "陛下はお忙しい。竜一頭のことなんか、覚えちゃいないさ。",
+     "wav": "voice_gemini/692da7bee0d8.wav",
+     "t": 380.94,
+     "d": 4.77
+    }
+   ],
+   "start": 380.94,
+   "new_img": true,
+   "end": 386.06
+  },
+  {
+   "img": "C16_kechar_mock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "それに、/老いぼれ竜の/世話係なんか、/もう、/いらねえよ。",
+     "say": "それに、老いぼれ竜の世話係なんか、もう、いらねえよ。",
+     "tone": "せせら笑って",
+     "wav": "voice_gemini/a96e34db60df.wav",
+     "t": 386.61,
+     "d": 4.2
+    }
+   ],
+   "start": 386.61,
+   "new_img": true,
+   "end": 391.16
+  },
+  {
+   "img": "C17_pipi_gasp",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "えっ…！",
+     "say": "えっ…！",
+     "wav": "voice_gemini/f76f91561bc7.wav",
+     "t": 391.71,
+     "d": 0.24
+    }
+   ],
+   "start": 391.71,
+   "new_img": true,
+   "end": 392.3
+  },
+  {
+   "img": "C18_kechar_papers",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "お前は、/今日で/クビだ。/ほら、/ここに、/名前を書け。",
+     "say": "お前は、今日でクビだ。ほら、ここに、名前を書け。",
+     "wav": "voice_gemini/00fd217099db.wav",
+     "t": 392.85,
+     "d": 3.54
+    }
+   ],
+   "start": 392.85,
+   "new_img": true,
+   "end": 396.74
+  },
+  {
+   "img": "C19_document_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "書類には、/こう書いてあった。/「老竜、一頭、/売却。/世話係、一名、/解雇」",
+     "say": "書類には、こう書いてあった。ろうりゅう、いっとう、ばいきゃく。世話係、いちめい、かいこ。",
+     "wav": "voice_gemini/675bf3997281.wav",
+     "t": 397.29,
+     "d": 8.83
+    }
+   ],
+   "start": 397.29,
+   "new_img": true,
+   "end": 406.47
+  },
+  {
+   "img": "C20_borg_ask",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "…グラウに/何かあったら、/どうするんですか。",
+     "say": "…グラウに何かあったら、どうするんですか。",
+     "wav": "voice_gemini/64cf746a4970.wav",
+     "t": 407.02,
+     "d": 3.36
+    }
+   ],
+   "start": 407.02,
+   "new_img": true,
+   "end": 410.73
+  },
+  {
+   "img": "C21_kechar_chest",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "何があろうと、/責任は、/全部、/俺が取る。/宰相閣下の/甥だぞ？",
+     "say": "何があろうと、責任は、全部、俺が取る。宰相閣下の甥だぞ？",
+     "tone": "胸を張って",
+     "wav": "voice_gemini/233d4b726217.wav",
+     "t": 411.28,
+     "d": 5.61
+    }
+   ],
+   "start": 411.28,
+   "new_img": true,
+   "end": 417.24
+  },
+  {
+   "img": "C22_borg_sign",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は、/ペンを/取った。",
+     "say": "俺は、ペンを取った。",
+     "wav": "voice_gemini/004ad382621f.wav",
+     "t": 417.79,
+     "d": 1.55
+    },
+    {
+     "who": "N",
+     "text": "竜舎番が、/竜舎長に/逆らうことは、/できない。",
+     "say": "竜舎番が、竜舎長に逆らうことは、できない。",
+     "wav": "voice_gemini/207ecffe9380.wav",
+     "t": 419.69,
+     "d": 3.35
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 417.79,
+   "new_img": true,
+   "end": 424.39
+  },
+  {
+   "img": "D01_young_borg_gate",
+   "chapter": "二十年前",
+   "items": [
+    {
+     "who": "N",
+     "text": "二十年前。/俺は、/25歳だった。",
+     "say": "二十年前。俺は、25歳だった。",
+     "wav": "voice_gemini/6ac4e2d93093.wav",
+     "t": 424.94,
+     "d": 3.39
+    }
+   ],
+   "start": 424.94,
+   "new_img": true,
+   "end": 428.68
+  },
+  {
+   "img": "D02_village_mother",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "北の村の、/貧しい農家の/生まれだ。",
+     "say": "北の村の、貧しい農家の生まれだ。",
+     "wav": "voice_gemini/51ce44ef1850.wav",
+     "t": 429.23,
+     "d": 2.47
+    },
+    {
+     "who": "N",
+     "text": "母さんが/病気で、/薬代を/かせぐために、/王都に出てきた。",
+     "say": "母さんが病気で、薬代をかせぐために、王都に出てきた。",
+     "wav": "voice_gemini/494f88e5a8d9.wav",
+     "t": 432.05,
+     "d": 4.3
+    }
+   ],
+   "start": 429.23,
+   "new_img": true,
+   "end": 436.7
+  },
+  {
+   "img": "D03_young_borg_broom",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜舎で/もらえた仕事は、/いちばん奥の/部屋の、/掃除だった。",
+     "say": "竜舎でもらえた仕事は、いちばん奥の部屋の、掃除だった。",
+     "wav": "voice_gemini/c072e842873f.wav",
+     "t": 437.25,
+     "d": 4.22
+    }
+   ],
+   "start": 437.25,
+   "new_img": true,
+   "end": 441.82
+  },
+  {
+   "img": "D04_grau_angry",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そのころのグラウは、/だれも、/近づけなかった。",
+     "say": "そのころのグラウは、だれも、近づけなかった。",
+     "wav": "voice_gemini/ed7360c64cbb.wav",
+     "t": 442.37,
+     "d": 2.8
+    }
+   ],
+   "start": 442.37,
+   "new_img": true,
+   "end": 445.52
+  },
+  {
+   "img": "D05_keepers_flee",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "世話係は、/何人も/やめていった。/かみつかれ、/しっぽで、/はね飛ばされて。",
+     "say": "世話係は、何人もやめていった。かみつかれ、しっぽで、はね飛ばされて。",
+     "wav": "voice_gemini/801640cc309e.wav",
+     "t": 446.07,
+     "d": 5.67
+    }
+   ],
+   "start": 446.07,
+   "new_img": true,
+   "end": 452.09
+  },
+  {
+   "img": "D06_young_borg_alone_night",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺も、/最初の一週間は、/近づくことさえ、/できなかった。",
+     "say": "俺も、最初の一週間は、近づくことさえ、できなかった。",
+     "wav": "voice_gemini/d49be1e85580.wav",
+     "t": 452.64,
+     "d": 3.97
+    }
+   ],
+   "start": 452.64,
+   "new_img": true,
+   "end": 456.96
+  },
+  {
+   "img": "D07_young_borg_singing",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ある夜。/母さんのことを/考えていて、/つい、/子守唄を、/口ずさんだ。",
+     "say": "ある夜。母さんのことを考えていて、つい、子守唄を、口ずさんだ。",
+     "wav": "voice_gemini/37dbdc46229d.wav",
+     "t": 457.51,
+     "d": 5.74
+    }
+   ],
+   "start": 457.51,
+   "new_img": true,
+   "end": 463.6
+  },
+  {
+   "img": "D08_grau_listening",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "気がつくと、/グラウが、/じっと、/こっちを/見ていた。",
+     "say": "気がつくと、グラウが、じっと、こっちを見ていた。",
+     "wav": "voice_gemini/c983fd100c7f.wav",
+     "t": 464.15,
+     "d": 3.17
+    }
+   ],
+   "start": 464.15,
+   "new_img": true,
+   "end": 467.67
+  },
+  {
+   "img": "D09_grau_head_down",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "歌い終わると、/グラウは、/大きな頭を、/俺のひざのそばに、/そっと/置いた。",
+     "say": "歌い終わると、グラウは、大きな頭を、俺のひざのそばに、そっと置いた。",
+     "wav": "voice_gemini/4f996f2d1b02.wav",
+     "t": 468.22,
+     "d": 5.26
+    }
+   ],
+   "start": 468.22,
+   "new_img": true,
+   "end": 473.83
+  },
+  {
+   "img": "D10_young_borg_touch",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その日から、/グラウは、/俺にだけ、/うろこを/さわらせてくれるようになった。",
+     "say": "その日から、グラウは、俺にだけ、うろこをさわらせてくれるようになった。",
+     "wav": "voice_gemini/f5bb51cb53f9.wav",
+     "t": 474.38,
+     "d": 4.45
+    }
+   ],
+   "start": 474.38,
+   "new_img": true,
+   "end": 479.18
+  },
+  {
+   "img": "D14_grau_window_north",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ある、/ひどい吹雪の夜。/目をさますと、/グラウが、/北の窓の前に、/じっと/立っていた。",
+     "say": "ある、ひどい吹雪の夜。目をさますと、グラウが、北の窓の前に、じっと立っていた。",
+     "wav": "voice_gemini/4a022f9954ea.wav",
+     "t": 479.73,
+     "d": 6.6
+    }
+   ],
+   "start": 479.73,
+   "new_img": true,
+   "end": 486.68
+  },
+  {
+   "img": "D15_grau_shimmer",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウの体から、/銀色の/うすい光が、/ゆらゆらと/のぼって、/夜空に/とけていく。",
+     "say": "グラウの体から、銀色のうすい光が、ゆらゆらとのぼって、夜空にとけていく。",
+     "wav": "voice_gemini/bd11b287a331.wav",
+     "t": 487.23,
+     "d": 6.1
+    },
+    {
+     "who": "N",
+     "text": "次の朝、/グラウのうろこは、/霜で/まっ白だった。",
+     "say": "次の朝、グラウのうろこは、霜でまっ白だった。",
+     "wav": "voice_gemini/086b30cae3d0.wav",
+     "t": 493.68,
+     "d": 3.71
+    },
+    {
+     "who": "N",
+     "text": "俺が/暖炉の火を/大きくすると、/グラウは、/気持ちよさそうに、/目を/細めた。",
+     "say": "俺が暖炉の火を大きくすると、グラウは、気持ちよさそうに、目を細めた。",
+     "wav": "voice_gemini/15c8e6ad0d37.wav",
+     "t": 497.74,
+     "d": 5.42
+    },
+    {
+     "who": "N",
+     "text": "あの光が/何だったのか、/俺は、/ずっと/知らなかった。",
+     "say": "あの光が何だったのか、俺は、ずっと知らなかった。",
+     "wav": "voice_gemini/3cc66cc3d4b9.wav",
+     "t": 503.51,
+     "d": 3.81
+    }
+   ],
+   "start": 487.23,
+   "new_img": true,
+   "end": 507.67
+  },
+  {
+   "img": "D11_letter_mother",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "3年後。/村から、/手紙がきた。/母さんが、/死んだ、と。",
+     "say": "3年後。村から、手紙がきた。母さんが、死んだ、と。",
+     "wav": "voice_gemini/352718d70f28.wav",
+     "t": 508.22,
+     "d": 5.48
+    }
+   ],
+   "start": 508.22,
+   "new_img": true,
+   "end": 514.05
+  },
+  {
+   "img": "D12_grau_wing_cover",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その夜、/竜舎で/泣いていた俺を、/グラウは、/何も言わずに、/つばさで、/包んでくれた。",
+     "say": "その夜、竜舎で泣いていた俺を、グラウは、何も言わずに、つばさで、包んでくれた。",
+     "wav": "voice_gemini/574e38049b6b.wav",
+     "t": 514.6,
+     "d": 7.05
+    }
+   ],
+   "start": 514.6,
+   "new_img": true,
+   "end": 522.0
+  },
+  {
+   "img": "D13_borg_years",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "それから、/結婚も/しなかった。",
+     "say": "それから、結婚もしなかった。",
+     "wav": "voice_gemini/4aeae9ec4920.wav",
+     "t": 522.55,
+     "d": 2.13
+    },
+    {
+     "who": "N",
+     "text": "俺の家族は、/あの、/気むずかしい/年寄り竜/だけだ。",
+     "say": "俺の家族は、あの、気むずかしい年寄り竜だけだ。",
+     "wav": "voice_gemini/d81a58d9da48.wav",
+     "t": 525.03,
+     "d": 3.75
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 522.55,
+   "new_img": true,
+   "end": 529.93
+  },
+  {
+   "img": "E01_borg_pack",
+   "chapter": "竜舎を出る日",
+   "items": [
+    {
+     "who": "N",
+     "text": "荷物は、/小さな袋/ひとつに、/おさまった。",
+     "say": "荷物は、小さな袋ひとつに、おさまった。",
+     "wav": "voice_gemini/26ff7a412f2c.wav",
+     "t": 530.48,
+     "d": 3.09
+    }
+   ],
+   "start": 530.48,
+   "new_img": true,
+   "end": 533.92
+  },
+  {
+   "img": "E02_pipi_crying",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "ボルグさん、/ぼく、/竜舎長に/お願いしてきます！",
+     "say": "ボルグさん、ぼく、竜舎長にお願いしてきます！",
+     "tone": "泣きそうに",
+     "wav": "voice_gemini/e49c98f57ee7.wav",
+     "t": 534.47,
+     "d": 2.7
+    },
+    {
+     "who": "ボルグ",
+     "text": "いいんだ、/ピピ。/お前まで/クビになったら、/グラウの暖炉を、/だれが/焚くんだ。",
+     "say": "いいんだ、ピピ。お前までクビになったら、グラウの暖炉を、だれが焚くんだ。",
+     "tone": "やさしく",
+     "wav": "voice_gemini/6ff22071e917.wav",
+     "t": 537.52,
+     "d": 4.78
+    }
+   ],
+   "start": 534.47,
+   "new_img": true,
+   "end": 542.65
+  },
+  {
+   "img": "E03_pipi_nod",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ピピは、/鼻をすすって、/何度も、/うなずいた。",
+     "say": "ピピは、鼻をすすって、何度も、うなずいた。",
+     "wav": "voice_gemini/18370664a07c.wav",
+     "t": 543.2,
+     "d": 3.63
+    }
+   ],
+   "start": 543.2,
+   "new_img": true,
+   "end": 547.18
+  },
+  {
+   "img": "E04_borg_notes",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "薬草は、/夜に、/ふたつかみ。/暖炉は、/朝まで/消すな。/それと…",
+     "say": "薬草は、夜に、ふたつかみ。暖炉は、朝まで消すな。それと…",
+     "wav": "voice_gemini/d123568fe549.wav",
+     "t": 547.73,
+     "d": 5.95
+    }
+   ],
+   "start": 547.73,
+   "new_img": true,
+   "end": 554.03
+  },
+  {
+   "img": "E05_borg_pipi_song",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "寝つきが/悪いときは、/歌ってやってくれ。/母さんの歌、/お前、/覚えてるだろ。",
+     "say": "寝つきが悪いときは、歌ってやってくれ。母さんの歌、お前、覚えてるだろ。",
+     "wav": "voice_gemini/3e89b553a64b.wav",
+     "t": 554.58,
+     "d": 5.65
+    }
+   ],
+   "start": 554.58,
+   "new_img": true,
+   "end": 560.58
+  },
+  {
+   "img": "E06_grau_stall_goodbye",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "最後に、/グラウの部屋へ/行った。",
+     "say": "最後に、グラウの部屋へ行った。",
+     "wav": "voice_gemini/987865fda1b5.wav",
+     "t": 561.13,
+     "d": 2.12
+    }
+   ],
+   "start": 561.13,
+   "new_img": true,
+   "end": 563.6
+  },
+  {
+   "img": "E07_grau_eyes_closed",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウは、/目を/閉じたままだった。",
+     "say": "グラウは、目を閉じたままだった。",
+     "wav": "voice_gemini/a6241ad1bf51.wav",
+     "t": 564.15,
+     "d": 1.85
+    },
+    {
+     "who": "ボルグ",
+     "text": "元気でな、/グラウ。/見世物小屋には/行かせないように、/なんとか、/頼んでみるから。",
+     "say": "元気でな、グラウ。見世物小屋には行かせないように、なんとか、頼んでみるから。",
+     "tone": "声をつまらせて",
+     "wav": "voice_gemini/8da23f94e680.wav",
+     "t": 566.35,
+     "d": 6.2
+    }
+   ],
+   "start": 564.15,
+   "new_img": true,
+   "end": 572.9
+  },
+  {
+   "img": "E08_borg_forehead",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は、/グラウの/ひたいに、/手を当てた。/いつもより、/少しだけ、/冷たかった。",
+     "say": "俺は、グラウのひたいに、手を当てた。いつもより、少しだけ、冷たかった。",
+     "wav": "voice_gemini/72504a4295a0.wav",
+     "t": 573.45,
+     "d": 5.99
+    }
+   ],
+   "start": 573.45,
+   "new_img": true,
+   "end": 579.79
+  },
+  {
+   "img": "E09_borg_leaving_gate",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜舎の門を出ると、/雪が、/降りはじめていた。",
+     "say": "竜舎の門を出ると、雪が、降りはじめていた。",
+     "wav": "voice_gemini/f828321af67f.wav",
+     "t": 580.34,
+     "d": 3.14
+    }
+   ],
+   "start": 580.34,
+   "new_img": true,
+   "end": 583.83
+  },
+  {
+   "img": "E10_grau_eye_opens",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺が/見えなくなったころ。/グラウが、/金色の目を、/ゆっくり/開けたことを、/俺は、/知らない。",
+     "say": "俺が見えなくなったころ。グラウが、金色の目を、ゆっくり開けたことを、俺は、知らない。",
+     "wav": "voice_gemini/bd3ebc0061bc.wav",
+     "t": 584.38,
+     "d": 6.13
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 584.38,
+   "new_img": true,
+   "end": 591.86
+  },
+  {
+   "img": "F01_kechar_dinner",
+   "chapter": "その夜",
+   "items": [
+    {
+     "who": "N",
+     "text": "ここからは、/あとで/聞いた話だ。",
+     "say": "ここからは、あとで聞いた話だ。",
+     "wav": "voice_gemini/958b143580aa.wav",
+     "t": 592.41,
+     "d": 2.42
+    }
+   ],
+   "start": 592.41,
+   "new_img": true,
+   "end": 595.18
+  },
+  {
+   "img": "F02_kechar_wine",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "金貨300枚！/これで、/おじうえも、/お喜びだ！",
+     "say": "金貨300枚！これで、おじうえも、お喜びだ！",
+     "tone": "上機嫌で、酒を飲みながら",
+     "wav": "voice_gemini/3b73e1a12271.wav",
+     "t": 595.73,
+     "d": 4.16
+    }
+   ],
+   "start": 595.73,
+   "new_img": true,
+   "end": 600.24
+  },
+  {
+   "img": "F03_pipi_fireplace",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その夜、/ピピは、/竜舎長に/ないしょで、/グラウの暖炉に/火を入れた。",
+     "say": "その夜、ピピは、竜舎長にないしょで、グラウの暖炉に火を入れた。",
+     "wav": "voice_gemini/4da451180beb.wav",
+     "t": 600.79,
+     "d": 4.62
+    }
+   ],
+   "start": 600.79,
+   "new_img": true,
+   "end": 605.76
+  },
+  {
+   "img": "F04_pipi_singing",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そして、/俺の子守唄を、/たどたどしく、/歌った。",
+     "say": "そして、俺の子守唄を、たどたどしく、歌った。",
+     "wav": "voice_gemini/8f0a391d7ac9.wav",
+     "t": 606.31,
+     "d": 3.77
+    }
+   ],
+   "start": 606.31,
+   "new_img": true,
+   "end": 610.43
+  },
+  {
+   "img": "F05_grau_nuzzle_pipi",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウは、/ピピの頭を、/鼻先で、/そっと、/なでた。",
+     "say": "グラウは、ピピの頭を、鼻先で、そっと、なでた。",
+     "wav": "voice_gemini/1df2b11d9a8e.wav",
+     "t": 610.98,
+     "d": 3.39
+    },
+    {
+     "who": "グラウ",
+     "text": "…よい歌だ。/だが、/あれの声でないと、/眠れぬ。",
+     "say": "…よい歌だ。だが、あれの声でないと、眠れぬ。",
+     "tone": "低く、静かに",
+     "wav": "voice_gemini/0857a6b1f2e5.wav",
+     "t": 614.72,
+     "d": 5.03
+    }
+   ],
+   "start": 610.98,
+   "new_img": true,
+   "end": 620.1
+  },
+  {
+   "img": "F06_pipi_shock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "しゃ、/しゃべった…！？",
+     "say": "しゃ、しゃべった…！？",
+     "wav": "voice_gemini/e5ed49594cbd.wav",
+     "t": 620.65,
+     "d": 0.25
+    }
+   ],
+   "start": 620.65,
+   "new_img": true,
+   "end": 621.25
+  },
+  {
+   "img": "F07_grau_out_door",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "盟約は、/破られた。/…あれを、/迎えに行く。",
+     "say": "盟約は、破られた。…あれを、迎えに行く。",
+     "tone": "静かに",
+     "wav": "voice_gemini/ccb82338c1bb.wav",
+     "t": 621.8,
+     "d": 1.54
+    },
+    {
+     "who": "N",
+     "text": "グラウは、/竜舎の大扉を/頭で押しあけて、/雪の夜空へ、/飛んでいった。",
+     "say": "グラウは、竜舎の大扉を頭で押しあけて、雪の夜空へ、飛んでいった。",
+     "wav": "voice_gemini/2ad1cc9a3451.wav",
+     "t": 623.69,
+     "d": 5.58
+    }
+   ],
+   "start": 621.8,
+   "new_img": true,
+   "end": 629.62
+  },
+  {
+   "img": "F08_city_freezing",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その夜。/北の山から、/吹雪が、/まっすぐ、/王都に/おりてきた。",
+     "say": "その夜。北の山から、吹雪が、まっすぐ、王都におりてきた。",
+     "wav": "voice_gemini/50f79865941a.wav",
+     "t": 630.17,
+     "d": 4.45
+    },
+    {
+     "who": "N",
+     "text": "三百年、/一度も/なかったことだ。",
+     "say": "三百年、一度もなかったことだ。",
+     "wav": "voice_gemini/7b706ef47e39.wav",
+     "t": 634.97,
+     "d": 2.24
+    }
+   ],
+   "start": 630.17,
+   "new_img": true,
+   "end": 637.56
+  },
+  {
+   "img": "F09_fountain_frozen",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "広場の噴水が、/まっ白に、/凍りついた。",
+     "say": "広場の噴水が、まっ白に、凍りついた。",
+     "wav": "voice_gemini/34beade04dd7.wav",
+     "t": 638.11,
+     "d": 2.61
+    }
+   ],
+   "start": 638.11,
+   "new_img": true,
+   "end": 641.07
+  },
+  {
+   "img": "F10_young_dragons_shiver",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜舎では、/若い竜たちが、/体を寄せあって、/ふるえていた。",
+     "say": "竜舎では、若い竜たちが、体を寄せあって、ふるえていた。",
+     "wav": "voice_gemini/9e04fec3e610.wav",
+     "t": 641.62,
+     "d": 4.04
+    }
+   ],
+   "start": 641.62,
+   "new_img": true,
+   "end": 646.01
+  },
+  {
+   "img": "F11_knights_confused",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜騎士たちが/いくら/手綱を引いても、/一頭も、/外に出ようと/しなかった。",
+     "say": "竜騎士たちがいくら手綱を引いても、一頭も、外に出ようとしなかった。",
+     "wav": "voice_gemini/47c7433225d8.wav",
+     "t": 646.56,
+     "d": 4.82
+    }
+   ],
+   "start": 646.56,
+   "new_img": true,
+   "end": 651.73
+  },
+  {
+   "img": "F12_kechar_sleeping",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そのころ、/竜舎長は、/毛皮の毛布に/くるまって、/ぐっすりと/眠っていた。",
+     "say": "そのころ、竜舎長は、毛皮の毛布にくるまって、ぐっすりと眠っていた。",
+     "wav": "voice_gemini/6247c1601f4d.wav",
+     "t": 652.28,
+     "d": 5.36
+    }
+   ],
+   "start": 652.28,
+   "new_img": true,
+   "end": 657.99
+  },
+  {
+   "img": "G01_merchant_cage",
+   "chapter": "翌朝",
+   "items": [
+    {
+     "who": "N",
+     "text": "翌朝。/見世物小屋の/商人が、/大きな/鉄のおりを/引いて、/やってきた。",
+     "say": "翌朝。見世物小屋の商人が、大きな鉄のおりを引いて、やってきた。",
+     "wav": "voice_gemini/371fdcca10f1.wav",
+     "t": 658.54,
+     "d": 5.26
+    }
+   ],
+   "start": 658.54,
+   "new_img": true,
+   "end": 664.15
+  },
+  {
+   "img": "G02_merchant_kechar",
+   "chapter": null,
+   "items": [
+    {
+     "who": "商人",
+     "text": "竜舎長さま。/お約束の/年寄り竜を、/いただきに/まいりました。",
+     "say": "竜舎長さま。お約束の年寄り竜を、いただきにまいりました。",
+     "tone": "へつらって、もみ手で",
+     "wav": "voice_gemini/42781f4c1b9c.wav",
+     "t": 664.7,
+     "d": 5.48
+    }
+   ],
+   "start": 664.7,
+   "new_img": true,
+   "end": 670.53
+  },
+  {
+   "img": "G03_kechar_go_stall",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "おう。/奥の部屋だ。/…ん？",
+     "say": "おう。奥の部屋だ。…ん？",
+     "wav": "voice_gemini/a24eb08ee569.wav",
+     "t": 671.08,
+     "d": 1.16
+    }
+   ],
+   "start": 671.08,
+   "new_img": true,
+   "end": 672.59
+  },
+  {
+   "img": "G04_empty_stall",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウの部屋は、/からっぽだった。",
+     "say": "グラウの部屋は、からっぽだった。",
+     "wav": "voice_gemini/999885e21ee5.wav",
+     "t": 673.14,
+     "d": 2.49
+    }
+   ],
+   "start": 673.14,
+   "new_img": true,
+   "end": 675.98
+  },
+  {
+   "img": "G05_kechar_panic",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "に、/逃げた！？/あの、/老いぼれが！？",
+     "say": "に、逃げた！？あの、老いぼれが！？",
+     "tone": "あわてて",
+     "wav": "voice_gemini/3e18068a7582.wav",
+     "t": 676.53,
+     "d": 3.68
+    }
+   ],
+   "start": 676.53,
+   "new_img": true,
+   "end": 680.56
+  },
+  {
+   "img": "G07_kechar_shout",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "さ、/探せ！/竜騎士団の竜で、/空から/探すんだ！",
+     "say": "さ、探せ！竜騎士団の竜で、空から探すんだ！",
+     "tone": "わめいて",
+     "wav": "voice_gemini/e65e71bd362a.wav",
+     "t": 681.11,
+     "d": 4.9
+    },
+    {
+     "who": "騎士",
+     "text": "それが、/竜たちが、/一頭も、/飛ぼうと/しないんです！",
+     "say": "それが、竜たちが、一頭も、飛ぼうとしないんです！",
+     "wav": "voice_gemini/ec98e32917bf.wav",
+     "t": 686.36,
+     "d": 3.58
+    }
+   ],
+   "start": 681.11,
+   "new_img": true,
+   "end": 690.29
+  },
+  {
+   "img": "G06_messenger",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そこへ、/お城から、/騎士が/走ってきた。",
+     "say": "そこへ、お城から、騎士が走ってきた。",
+     "wav": "voice_gemini/d5c07fc79278.wav",
+     "t": 690.84,
+     "d": 3.11
+    },
+    {
+     "who": "騎士",
+     "text": "竜舎長どの！/陛下が/お呼びです！/すぐに、/謁見の間へ！",
+     "say": "竜舎長どの！陛下がお呼びです！すぐに、謁見の間へ！",
+     "tone": "息を切らして",
+     "wav": "voice_gemini/278ab0f1807a.wav",
+     "t": 694.3,
+     "d": 3.6
+    }
+   ],
+   "start": 690.84,
+   "new_img": true,
+   "end": 698.25
+  },
+  {
+   "img": "H01_borg_inn",
+   "chapter": "雪の街道",
+   "items": [
+    {
+     "who": "N",
+     "text": "そのころ。/俺は、/王都の外の/小さな宿で、/朝を/むかえていた。",
+     "say": "そのころ。俺は、王都の外の小さな宿で、朝をむかえていた。",
+     "wav": "voice_gemini/555032051a40.wav",
+     "t": 698.8,
+     "d": 4.87
+    }
+   ],
+   "start": 698.8,
+   "new_img": true,
+   "end": 704.02
+  },
+  {
+   "img": "H02_borg_window_cold",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "窓の外では、/凍りついた王都が、/白く、/かすんでいた。",
+     "say": "窓の外では、凍りついた王都が、白く、かすんでいた。",
+     "wav": "voice_gemini/7c6af2332274.wav",
+     "t": 704.57,
+     "d": 4.39
+    }
+   ],
+   "start": 704.57,
+   "new_img": true,
+   "end": 709.31
+  },
+  {
+   "img": "H11_borg_coins",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "財布の中には、/銀貨が、/7枚。",
+     "say": "財布の中には、銀貨が、7枚。",
+     "wav": "voice_gemini/ff91295f9f5a.wav",
+     "t": 709.86,
+     "d": 2.7
+    },
+    {
+     "who": "N",
+     "text": "村に帰っても、/家は、/もうない。/母さんの墓に/手を合わせたら、/そのあとは、/どうするか。",
+     "say": "村に帰っても、家は、もうない。母さんの墓に手を合わせたら、そのあとは、どうするか。",
+     "wav": "voice_gemini/9a732184e175.wav",
+     "t": 712.91,
+     "d": 6.87
+    }
+   ],
+   "start": 709.86,
+   "new_img": true,
+   "end": 720.13
+  },
+  {
+   "img": "H12_borg_herb_shop",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "気がつくと、/宿の前の/薬屋で、/関節の薬草を、/ひと袋、/買っていた。",
+     "say": "気がつくと、宿の前の薬屋で、関節の薬草を、ひと袋、買っていた。",
+     "wav": "voice_gemini/7105715d9abd.wav",
+     "t": 720.68,
+     "d": 5.76
+    },
+    {
+     "who": "N",
+     "text": "もう、/ぬってやる竜も、/いないのに。",
+     "say": "もう、ぬってやる竜も、いないのに。",
+     "wav": "voice_gemini/4c4655293e20.wav",
+     "t": 726.79,
+     "d": 1.96
+    }
+   ],
+   "start": 720.68,
+   "new_img": true,
+   "end": 729.1
+  },
+  {
+   "img": "H03_shadow_over_road",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "宿を出て、/北の村へ/歩きだしたときだ。/空が、/ふっと、/暗くなった。",
+     "say": "宿を出て、北の村へ歩きだしたときだ。空が、ふっと、暗くなった。",
+     "wav": "voice_gemini/dd7e79e35fcb.wav",
+     "t": 729.65,
+     "d": 5.58
+    }
+   ],
+   "start": 729.65,
+   "new_img": true,
+   "end": 735.58
+  },
+  {
+   "img": "H04_grau_landing_road",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "雪けむりを/上げて、/銀色の竜が、/街道に/降りてきた。",
+     "say": "雪けむりを上げて、銀色の竜が、街道に降りてきた。",
+     "wav": "voice_gemini/3a3ce5d7149a.wav",
+     "t": 736.13,
+     "d": 4.18
+    }
+   ],
+   "start": 736.13,
+   "new_img": true,
+   "end": 740.66
+  },
+  {
+   "img": "H05_borg_surprised",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "グラウ！？/お前、/まだ、/こんなに/飛べたのか！？",
+     "say": "グラウ！？お前、まだ、こんなに飛べたのか！？",
+     "tone": "おどろいて",
+     "wav": "voice_gemini/357d79159145.wav",
+     "t": 741.21,
+     "d": 1.88
+    }
+   ],
+   "start": 741.21,
+   "new_img": true,
+   "end": 743.44
+  },
+  {
+   "img": "H06_grau_transform",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウの体が、/白い光に/つつまれた。",
+     "say": "グラウの体が、白い光につつまれた。",
+     "wav": "voice_gemini/0a6f478efe8d.wav",
+     "t": 743.99,
+     "d": 2.99
+    }
+   ],
+   "start": 743.99,
+   "new_img": true,
+   "end": 747.33
+  },
+  {
+   "img": "H07_grau_human",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "光の中から、/銀色の/長い髪の、/背の高い/女の人が/あらわれた。",
+     "say": "光の中から、銀色の長い髪の、背の高い女の人があらわれた。",
+     "wav": "voice_gemini/1053881a4fd8.wav",
+     "t": 747.88,
+     "d": 5.28
+    },
+    {
+     "who": "N",
+     "text": "目は、/グラウと同じ、/金色だった。",
+     "say": "目は、グラウと同じ、金色だった。",
+     "wav": "voice_gemini/c8a12c4cc334.wav",
+     "t": 753.51,
+     "d": 3.18
+    }
+   ],
+   "start": 747.88,
+   "new_img": true,
+   "end": 757.04
+  },
+  {
+   "img": "H08_grau_human_speak",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "迎えに来たぞ、/ボルグ。/お前がおらんと、/寒くて/かなわん。",
+     "say": "迎えに来たぞ、ボルグ。お前がおらんと、寒くてかなわん。",
+     "tone": "威厳があるが、少しすねたように",
+     "wav": "voice_gemini/7118fc22be23.wav",
+     "t": 757.59,
+     "d": 6.53
+    }
+   ],
+   "start": 757.59,
+   "new_img": true,
+   "end": 764.47
+  },
+  {
+   "img": "H09_borg_stunned",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "お、/女…？/しゃべって…？",
+     "say": "お、女…？しゃべって…？",
+     "wav": "voice_gemini/508af61f3029.wav",
+     "t": 765.02,
+     "d": 1.35
+    },
+    {
+     "who": "グラウ",
+     "text": "二十年、/毎晩、/話しかけておいて、/今さら、/何をおどろく。",
+     "say": "二十年、毎晩、話しかけておいて、今さら、何をおどろく。",
+     "wav": "voice_gemini/556284eca434.wav",
+     "t": 766.72,
+     "d": 4.83
+    }
+   ],
+   "start": 765.02,
+   "new_img": true,
+   "end": 771.9
+  },
+  {
+   "img": "H10_grau_hand",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウは、/俺の手を、/ぐいと/つかんだ。",
+     "say": "グラウは、俺の手を、ぐいとつかんだ。",
+     "wav": "voice_gemini/fe05087ce842.wav",
+     "t": 772.45,
+     "d": 2.82
+    },
+    {
+     "who": "グラウ",
+     "text": "城へ行くぞ。/あの小僧と、/話をつける。",
+     "say": "城へ行くぞ。あの小僧と、話をつける。",
+     "wav": "voice_gemini/e5ff873b57fd.wav",
+     "t": 775.62,
+     "d": 3.09
+    }
+   ],
+   "start": 772.45,
+   "new_img": true,
+   "end": 779.06
+  },
+  {
+   "img": "I01_throne_room",
+   "chapter": "謁見の間",
+   "items": [
+    {
+     "who": "N",
+     "text": "謁見の間。",
+     "say": "謁見の間。",
+     "wav": "voice_gemini/a7249b4ef661.wav",
+     "t": 779.61,
+     "d": 0.87
+    }
+   ],
+   "start": 779.61,
+   "new_img": true,
+   "end": 780.83
+  },
+  {
+   "img": "I02_king_worried",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "国王陛下は、/ゆうべ遅く、/南の視察から/戻られたばかりだった。",
+     "say": "国王陛下は、ゆうべ遅く、南の視察から戻られたばかりだった。",
+     "wav": "voice_gemini/afdc41cff51f.wav",
+     "t": 781.38,
+     "d": 4.94
+    },
+    {
+     "who": "N",
+     "text": "竜舎で/何があったのか、/まだ、/何も/知らされていない。/凍りついた王都の/知らせを/聞きながら、/頭を/かかえていた。",
+     "say": "竜舎で何があったのか、まだ、何も知らされていない。凍りついた王都の知らせを聞きながら、頭をかかえていた。",
+     "wav": "voice_gemini/799ba85f9a8e.wav",
+     "t": 786.67,
+     "d": 7.46
+    }
+   ],
+   "start": 781.38,
+   "new_img": true,
+   "end": 794.48
+  },
+  {
+   "img": "I03_kechar_kneel",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "陛下。/竜舎の竜が、/一頭、/逃げまして。/ですが、/ただの、/役立たずの/年寄り竜で…",
+     "say": "陛下。竜舎の竜が、一頭、逃げまして。ですが、ただの、役立たずの年寄り竜で…",
+     "tone": "言いわけがましく",
+     "wav": "voice_gemini/c539bb8a216c.wav",
+     "t": 795.03,
+     "d": 8.47
+    }
+   ],
+   "start": 795.03,
+   "new_img": true,
+   "end": 803.85
+  },
+  {
+   "img": "I04_doors_open",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そのとき。/謁見の間の/大扉が、/ひとりでに、/開いた。",
+     "say": "そのとき。謁見の間の大扉が、ひとりでに、開いた。",
+     "wav": "voice_gemini/8d349ef76ec4.wav",
+     "t": 804.4,
+     "d": 4.27
+    }
+   ],
+   "start": 804.4,
+   "new_img": true,
+   "end": 809.02
+  },
+  {
+   "img": "I05_grau_enter",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "銀色の髪の女の人が、/俺の手を引いて、/まっすぐ、/玉座の前まで/歩いていった。",
+     "say": "銀色の髪の女の人が、俺の手を引いて、まっすぐ、玉座の前まで歩いていった。",
+     "wav": "voice_gemini/2639811ae908.wav",
+     "t": 809.57,
+     "d": 5.89
+    }
+   ],
+   "start": 809.57,
+   "new_img": true,
+   "end": 815.81
+  },
+  {
+   "img": "I06_king_stand",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "陛下が、/玉座から、/立ちあがった。",
+     "say": "陛下が、玉座から、立ちあがった。",
+     "wav": "voice_gemini/19690ab3c907.wav",
+     "t": 816.36,
+     "d": 2.16
+    },
+    {
+     "who": "国王",
+     "text": "その、/金色の目…/まさか…/グラウ様…！？",
+     "say": "その、金色の目…まさか…グラウ様…！？",
+     "tone": "おどろいて、声がふるえる",
+     "wav": "voice_gemini/f1ff3a4d432a.wav",
+     "t": 818.87,
+     "d": 2.07
+    }
+   ],
+   "start": 816.36,
+   "new_img": true,
+   "end": 821.29
+  },
+  {
+   "img": "I07_kechar_confused",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "さ、/様…？",
+     "say": "さ、様…？",
+     "wav": "voice_gemini/62b0ffa21cb8.wav",
+     "t": 821.84,
+     "d": 0.87
+    }
+   ],
+   "start": 821.84,
+   "new_img": true,
+   "end": 823.06
+  },
+  {
+   "img": "I08_grau_crest_glow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウの胸もとで、/あの/色のちがう/うろこが、/光った。",
+     "say": "グラウの胸もとで、あの色のちがううろこが、光った。",
+     "wav": "voice_gemini/e855558c3216.wav",
+     "t": 823.61,
+     "d": 4.0
+    }
+   ],
+   "start": 823.61,
+   "new_img": true,
+   "end": 827.96
+  },
+  {
+   "img": "I09_crest_banner",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "刻まれていたのは、/お城の旗と/同じ、/建国の紋だった。",
+     "say": "刻まれていたのは、お城の旗と同じ、建国の紋だった。",
+     "wav": "voice_gemini/9c7559a67db3.wav",
+     "t": 828.51,
+     "d": 4.34
+    }
+   ],
+   "start": 828.51,
+   "new_img": true,
+   "end": 833.2
+  },
+  {
+   "img": "I10_king_explain",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "三百年前。/この地は、/人の住めない、/雪と氷の/土地だった。",
+     "say": "三百年前。この地は、人の住めない、雪と氷の土地だった。",
+     "tone": "重々しく",
+     "wav": "voice_gemini/ff716a066319.wav",
+     "t": 833.75,
+     "d": 4.49
+    },
+    {
+     "who": "国王",
+     "text": "初代の王は、/グラウ様と、/盟約を結んだ。/グラウ様が、/王都に、/冬の加護を/くださる。",
+     "say": "初代の王は、グラウ様と、盟約を結んだ。グラウ様が、王都に、冬の加護をくださる。",
+     "wav": "voice_gemini/90dd2efd89a1.wav",
+     "t": 838.59,
+     "d": 8.48
+    },
+    {
+     "who": "国王",
+     "text": "そのかわり、/王家は、/グラウ様と、/グラウ様が選んだ者を、/決して/粗末にはしない、と。",
+     "say": "そのかわり、王家は、グラウ様と、グラウ様が選んだ者を、決して粗末にはしない、と。",
+     "wav": "voice_gemini/bcaa3cad2d12.wav",
+     "t": 847.42,
+     "d": 4.03
+    }
+   ],
+   "start": 833.75,
+   "new_img": true,
+   "end": 851.8
+  },
+  {
+   "img": "I19_kaigo_dome",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "加護は、/目には/見えぬ。/グラウ様は、/毎晩、/王都に/降りかかる寒さを、/その身に/引き受けてくださっていたのだ。",
+     "say": "加護は、目には見えぬ。グラウ様は、毎晩、王都に降りかかる寒さを、その身に引き受けてくださっていたのだ。",
+     "wav": "voice_gemini/c20b4ce16e2c.wav",
+     "t": 852.35,
+     "d": 16.5
+    }
+   ],
+   "start": 852.35,
+   "new_img": true,
+   "end": 869.2
+  },
+  {
+   "img": "I11_borg_realize",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "うろこの霜。/昼間の、/深い眠り。/吹雪の夜の、/あの銀色の光。",
+     "say": "うろこの霜。昼間の、深い眠り。吹雪の夜の、あの銀色の光。",
+     "wav": "voice_gemini/bb887c4f5c6e.wav",
+     "t": 869.75,
+     "d": 5.94
+    },
+    {
+     "who": "N",
+     "text": "全部、/王都の寒さを、/ひとりで/背負っていたからだった。",
+     "say": "全部、王都の寒さを、ひとりで背負っていたからだった。",
+     "wav": "voice_gemini/361ca443192b.wav",
+     "t": 876.04,
+     "d": 3.57
+    },
+    {
+     "who": "N",
+     "text": "そして、/俺が/毎朝/焚いていた暖炉の火が、/冷えきった/その体を、/あたためていた。",
+     "say": "そして、俺が毎朝焚いていた暖炉の火が、冷えきったその体を、あたためていた。",
+     "wav": "voice_gemini/0a8f29c2cc31.wav",
+     "t": 879.96,
+     "d": 6.86
+    }
+   ],
+   "start": 869.75,
+   "new_img": true,
+   "end": 887.17
+  },
+  {
+   "img": "I12_grau_pact",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "盟約には、/こうある。/「竜が選んだ者を、/国が追うとき、/加護は消え、/竜もまた、/国を去る」",
+     "say": "盟約には、こうある。「竜が選んだ者を、国が追うとき、加護は消え、竜もまた、国を去る」",
+     "tone": "静かに、重く",
+     "wav": "voice_gemini/05a942d65906.wav",
+     "t": 887.72,
+     "d": 8.58
+    }
+   ],
+   "start": 887.72,
+   "new_img": true,
+   "end": 896.65
+  },
+  {
+   "img": "I20_kechar_excuse",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "そ、/そんな話、/だれも/知りませんでした！",
+     "say": "そ、そんな話、だれも知りませんでした！",
+     "tone": "必死に",
+     "wav": "voice_gemini/c4e003121362.wav",
+     "t": 897.2,
+     "d": 4.67
+    }
+   ],
+   "start": 897.2,
+   "new_img": true,
+   "end": 902.22
+  },
+  {
+   "img": "I21_king_secret",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "知らせなかったのだ。/加護が/一頭の竜によるものと/知れれば、/よその国は、/グラウ様を/ねらう。",
+     "say": "知らせなかったのだ。加護が一頭の竜によるものと知れれば、よその国は、グラウ様をねらう。",
+     "wav": "voice_gemini/bef0a51fd601.wav",
+     "t": 902.77,
+     "d": 7.61
+    },
+    {
+     "who": "国王",
+     "text": "だから、/盟約は、/代々の王と、/竜舎長にだけ、/伝えてきた。/選ばれた者にも、/知らせぬ決まりだ。/重荷を、/背負わせぬように。",
+     "say": "だから、盟約は、代々の王と、竜舎長にだけ、伝えてきた。選ばれた者にも、知らせぬ決まりだ。重荷を、背負わせぬように。",
+     "wav": "voice_gemini/d57288b79bcc.wav",
+     "t": 910.73,
+     "d": 11.07
+    },
+    {
+     "who": "国王",
+     "text": "前の竜舎長が、/書き置きを/残したはずだが。",
+     "say": "前の竜舎長が、書き置きを残したはずだが。",
+     "wav": "voice_gemini/24846d3b91bb.wav",
+     "t": 922.15,
+     "d": 3.84
+    }
+   ],
+   "start": 902.77,
+   "new_img": true,
+   "end": 926.34
+  },
+  {
+   "img": "I22_pipi_note",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "これです！/竜舎長さまが、/ごみ箱に/捨てていました！",
+     "say": "これです！竜舎長さまが、ごみ箱に捨てていました！",
+     "tone": "くしゃくしゃの紙をかかげて",
+     "wav": "voice_gemini/33b22c0e44f9.wav",
+     "t": 926.89,
+     "d": 5.53
+    }
+   ],
+   "start": 926.89,
+   "new_img": true,
+   "end": 932.77
+  },
+  {
+   "img": "I23_courtiers_gasp",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "謁見の間が、/ざわっと/ゆれた。",
+     "say": "謁見の間が、ざわっとゆれた。",
+     "wav": "voice_gemini/d23a0f47d1db.wav",
+     "t": 933.32,
+     "d": 2.55
+    }
+   ],
+   "start": 933.32,
+   "new_img": true,
+   "end": 936.22
+  },
+  {
+   "img": "I13_grau_glare_kechar",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "二十年、/我の暖炉を/焚いてきた者を、/紙一枚で/追い出したのは、/お前か。",
+     "say": "二十年、我の暖炉を焚いてきた者を、紙一枚で追い出したのは、お前か。",
+     "tone": "冷たく",
+     "wav": "voice_gemini/1e3504d9fc3f.wav",
+     "t": 936.77,
+     "d": 5.94
+    }
+   ],
+   "start": 936.77,
+   "new_img": true,
+   "end": 943.06
+  },
+  {
+   "img": "I14_kechar_terrified",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "ひっ…！/ち、/ちがいます、/これは、/経費の、/削減で…",
+     "say": "ひっ…！ち、ちがいます、これは、経費の、削減で…",
+     "tone": "青ざめて",
+     "wav": "voice_gemini/2412b16affb4.wav",
+     "t": 943.61,
+     "d": 5.05
+    }
+   ],
+   "start": 943.61,
+   "new_img": true,
+   "end": 949.01
+  },
+  {
+   "img": "I15_grau_decree",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "この者を/追い出すなら、/我も、/この国を出る。/若い竜たちも、/連れていく。",
+     "say": "この者を追い出すなら、我も、この国を出る。若い竜たちも、連れていく。",
+     "wav": "voice_gemini/6cd47ff28383.wav",
+     "t": 949.56,
+     "d": 5.55
+    }
+   ],
+   "start": 949.56,
+   "new_img": true,
+   "end": 955.46
+  },
+  {
+   "img": "I16_dragons_window",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "窓の外に、/竜騎士団の竜たちが、/ずらりと/集まって、/グラウを/見つめていた。",
+     "say": "窓の外に、竜騎士団の竜たちが、ずらりと集まって、グラウを見つめていた。",
+     "wav": "voice_gemini/0060237744d2.wav",
+     "t": 956.01,
+     "d": 5.89
+    }
+   ],
+   "start": 956.01,
+   "new_img": true,
+   "end": 962.25
+  },
+  {
+   "img": "I18_captain_kneel",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜騎士団の/団長が、/前に出て、/ひざをついた。",
+     "say": "竜騎士団の団長が、前に出て、ひざをついた。",
+     "wav": "voice_gemini/fce5718bf9fd.wav",
+     "t": 962.8,
+     "d": 3.5
+    },
+    {
+     "who": "騎士",
+     "text": "グラウ様が/去られたら、/竜騎士団は、/もう、/空を/守れません…！",
+     "say": "グラウ様が去られたら、竜騎士団は、もう、空を守れません…！",
+     "tone": "必死に",
+     "wav": "voice_gemini/22adc41da237.wav",
+     "t": 966.65,
+     "d": 4.18
+    }
+   ],
+   "start": 962.8,
+   "new_img": true,
+   "end": 971.18
+  },
+  {
+   "img": "I17_king_pale",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "陛下の顔が、/まっ青に/なった。",
+     "say": "陛下の顔が、まっ青になった。",
+     "wav": "voice_gemini/5da3aabbb926.wav",
+     "t": 971.73,
+     "d": 2.68
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 971.73,
+   "new_img": true,
+   "end": 975.56
+  },
+  {
+   "img": "J01_king_paper",
+   "chapter": "責任は、全部、俺が取る",
+   "items": [
+    {
+     "who": "国王",
+     "text": "…この書類は、/何だ。",
+     "say": "…この書類は、何だ。",
+     "wav": "voice_gemini/8aad9440dd59.wav",
+     "t": 976.11,
+     "d": 1.63
+    }
+   ],
+   "start": 976.11,
+   "new_img": true,
+   "end": 978.09
+  },
+  {
+   "img": "C19_document_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "「老竜、一頭、/売却。/世話係、一名、/解雇。/竜舎長、/ケチャール」",
+     "say": "ろうりゅう、いっとう、ばいきゃく。世話係、いちめい、かいこ。竜舎長、ケチャール。",
+     "wav": "voice_gemini/fe1700cbb13b.wav",
+     "t": 978.64,
+     "d": 8.31
+    }
+   ],
+   "start": 978.64,
+   "new_img": true,
+   "end": 987.3
+  },
+  {
+   "img": "J03_kechar_sweat",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "そ、/それは、/宰相の/おじうえも、/ご存じで…",
+     "say": "そ、それは、宰相のおじうえも、ご存じで…",
+     "wav": "voice_gemini/d662a5bb7bec.wav",
+     "t": 987.85,
+     "d": 4.48
+    }
+   ],
+   "start": 987.85,
+   "new_img": true,
+   "end": 992.68
+  },
+  {
+   "img": "J04_minister_back",
+   "chapter": null,
+   "items": [
+    {
+     "who": "宰相",
+     "text": "わ、/わしは/知らん！/甥が、/かってに/やったことだ！",
+     "say": "わ、わしは知らん！甥が、かってにやったことだ！",
+     "tone": "あわてて",
+     "wav": "voice_gemini/ff06f61aaf8a.wav",
+     "t": 993.23,
+     "d": 4.29
+    }
+   ],
+   "start": 993.23,
+   "new_img": true,
+   "end": 997.87
+  },
+  {
+   "img": "J05_kechar_betrayed",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "お、/おじうえ！？",
+     "say": "お、おじうえ！？",
+     "tone": "信じられないように",
+     "wav": "voice_gemini/a07d8c04651e.wav",
+     "t": 998.42,
+     "d": 0.8
+    }
+   ],
+   "start": 998.42,
+   "new_img": true,
+   "end": 999.57
+  },
+  {
+   "img": "J06_pipi_witness",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "竜舎長さまは、/「何があろうと、/責任は、/全部、/俺が取る」って、/言いました！",
+     "say": "竜舎長さまは、「何があろうと、責任は、全部、俺が取る」って、言いました！",
+     "tone": "勇気を出して、大きな声で",
+     "wav": "voice_gemini/2e23ba62de59.wav",
+     "t": 1000.12,
+     "d": 3.92
+    }
+   ],
+   "start": 1000.12,
+   "new_img": true,
+   "end": 1004.39
+  },
+  {
+   "img": "J07_king_decree",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "ならば、/取ってもらおう。",
+     "say": "ならば、取ってもらおう。",
+     "tone": "きっぱりと",
+     "wav": "voice_gemini/300a78b8bbc3.wav",
+     "t": 1004.94,
+     "d": 1.82
+    }
+   ],
+   "start": 1004.94,
+   "new_img": true,
+   "end": 1007.11
+  },
+  {
+   "img": "J08_king_sentence",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "ケチャール。/竜舎長の役を、/解く。/見世物小屋への/違約金、/金貨300枚は、/お前が払え。",
+     "say": "ケチャール。竜舎長の役を、解く。見世物小屋への違約金、金貨300枚は、お前が払え。",
+     "wav": "voice_gemini/b82293a16bcb.wav",
+     "t": 1007.66,
+     "d": 7.95
+    }
+   ],
+   "start": 1007.66,
+   "new_img": true,
+   "end": 1015.96
+  },
+  {
+   "img": "J09_merchant_smile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "商人",
+     "text": "金貨300枚。/きっちり、/いただきますよ。",
+     "say": "金貨300枚。きっちり、いただきますよ。",
+     "tone": "にっこり、しかし冷たく",
+     "wav": "voice_gemini/45539262ca38.wav",
+     "t": 1016.51,
+     "d": 4.62
+    }
+   ],
+   "start": 1016.51,
+   "new_img": true,
+   "end": 1021.48
+  },
+  {
+   "img": "J10_king_sentence2",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "それから、/今日から、/竜舎の/薪割り係だ。/グラウ様の暖炉が、/一晩も/消えぬように。",
+     "say": "それから、今日から、竜舎の薪割り係だ。グラウ様の暖炉が、一晩も消えぬように。",
+     "wav": "voice_gemini/1363e0571f6e.wav",
+     "t": 1022.03,
+     "d": 7.33
+    }
+   ],
+   "start": 1022.03,
+   "new_img": true,
+   "end": 1029.71
+  },
+  {
+   "img": "J11_kechar_collapse",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ケチャール",
+     "text": "ま、/薪割り…/この、/俺が…",
+     "say": "ま、薪割り…この、俺が…",
+     "tone": "力なく",
+     "wav": "voice_gemini/fb29d5b2a722.wav",
+     "t": 1030.26,
+     "d": 3.09
+    }
+   ],
+   "start": 1030.26,
+   "new_img": true,
+   "end": 1033.7
+  },
+  {
+   "img": "J12_courtiers_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "謁見の間の/あちこちで、/くすくすと、/笑い声が/もれた。",
+     "say": "謁見の間のあちこちで、くすくすと、笑い声がもれた。",
+     "wav": "voice_gemini/7cf70f626743.wav",
+     "t": 1034.25,
+     "d": 4.16
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 1034.25,
+   "new_img": true,
+   "end": 1039.76
+  },
+  {
+   "img": "K01_king_borg",
+   "chapter": "竜の主",
+   "items": [
+    {
+     "who": "国王",
+     "text": "ボルグ。/二十年、/よくぞ、/グラウ様を/守ってくれた。",
+     "say": "ボルグ。二十年、よくぞ、グラウ様を守ってくれた。",
+     "tone": "あたたかく",
+     "wav": "voice_gemini/5519e2615ac7.wav",
+     "t": 1040.31,
+     "d": 4.36
+    }
+   ],
+   "start": 1040.31,
+   "new_img": true,
+   "end": 1045.02
+  },
+  {
+   "img": "K02_king_offer",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "新しい竜舎長は、/そなただ。/屋敷も、/用意しよう。",
+     "say": "新しい竜舎長は、そなただ。屋敷も、用意しよう。",
+     "wav": "voice_gemini/e36ed4d7e8fe.wav",
+     "t": 1045.57,
+     "d": 4.42
+    }
+   ],
+   "start": 1045.57,
+   "new_img": true,
+   "end": 1050.34
+  },
+  {
+   "img": "K03_borg_decline",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "もったいない/お話です。/でも、/俺は、/竜舎番のままで、/いたいんです。",
+     "say": "もったいないお話です。でも、俺は、竜舎番のままで、いたいんです。",
+     "wav": "voice_gemini/7b7eb5a52cd2.wav",
+     "t": 1050.89,
+     "d": 4.61
+    },
+    {
+     "who": "ボルグ",
+     "text": "竜舎長になったら、/グラウの/うろこを/みがく時間が、/なくなりますから。",
+     "say": "竜舎長になったら、グラウのうろこをみがく時間が、なくなりますから。",
+     "wav": "voice_gemini/a4c1776f99ec.wav",
+     "t": 1055.85,
+     "d": 7.94
+    }
+   ],
+   "start": 1050.89,
+   "new_img": true,
+   "end": 1064.14
+  },
+  {
+   "img": "K04_grau_smile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウが、/ふっと、/笑った。",
+     "say": "グラウが、ふっと、笑った。",
+     "wav": "voice_gemini/9f3e3903dec0.wav",
+     "t": 1064.69,
+     "d": 2.86
+    },
+    {
+     "who": "グラウ",
+     "text": "欲のない男だ。/だから、/選んだ。",
+     "say": "欲のない男だ。だから、選んだ。",
+     "tone": "やわらかく",
+     "wav": "voice_gemini/f8d07cda20f9.wav",
+     "t": 1067.9,
+     "d": 2.82
+    }
+   ],
+   "start": 1064.69,
+   "new_img": true,
+   "end": 1071.07
+  },
+  {
+   "img": "K05_king_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "では、/竜舎番のまま、/「竜の主」の位を、/さずけよう。/住まいは、/竜舎の/となりだ。",
+     "say": "では、竜舎番のまま、「竜の主」の位を、さずけよう。住まいは、竜舎のとなりだ。",
+     "tone": "笑って",
+     "wav": "voice_gemini/2a31be2a54fe.wav",
+     "t": 1071.62,
+     "d": 6.94
+    }
+   ],
+   "start": 1071.62,
+   "new_img": true,
+   "end": 1078.91
+  },
+  {
+   "img": "K06_borg_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "…ありがとう/ございます。",
+     "say": "…ありがとうございます。",
+     "tone": "こみあげるものをおさえて",
+     "wav": "voice_gemini/339ee142fb6e.wav",
+     "t": 1079.46,
+     "d": 0.33
+    }
+   ],
+   "start": 1079.46,
+   "new_img": true,
+   "end": 1080.14
+  },
+  {
+   "img": "K07_pipi_jump",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ピピ",
+     "text": "やったあ！",
+     "say": "やったあ！",
+     "tone": "大よろこびで",
+     "wav": "voice_gemini/8c6ca8761026.wav",
+     "t": 1080.69,
+     "d": 0.55
+    }
+   ],
+   "start": 1080.69,
+   "new_img": true,
+   "end": 1081.59
+  },
+  {
+   "img": "K08_grau_back_stall",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その夜。/グラウは、/竜の姿にもどって、/いつもの部屋で、/丸くなった。",
+     "say": "その夜。グラウは、竜の姿にもどって、いつもの部屋で、丸くなった。",
+     "wav": "voice_gemini/f273ae0d3473.wav",
+     "t": 1082.14,
+     "d": 6.08
+    }
+   ],
+   "start": 1082.14,
+   "new_img": true,
+   "end": 1088.57
+  },
+  {
+   "img": "K09_borg_fireplace_again",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は、/暖炉に/火を入れて、/子守唄を/歌った。",
+     "say": "俺は、暖炉に火を入れて、子守唄を歌った。",
+     "wav": "voice_gemini/b22a4d6b5b60.wav",
+     "t": 1089.12,
+     "d": 3.78
+    }
+   ],
+   "start": 1089.12,
+   "new_img": true,
+   "end": 1093.25
+  },
+  {
+   "img": "K11_herb_bag",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "宿の前で/買った薬草は、/むだに/ならなかった。",
+     "say": "宿の前で買った薬草は、むだにならなかった。",
+     "wav": "voice_gemini/5fd81801d955.wav",
+     "t": 1093.8,
+     "d": 3.35
+    }
+   ],
+   "start": 1093.8,
+   "new_img": true,
+   "end": 1097.5
+  },
+  {
+   "img": "K10_city_thaw",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "次の朝。/王都の噴水の氷は、/すっかり/とけていた。",
+     "say": "次の朝。王都の噴水の氷は、すっかりとけていた。",
+     "wav": "voice_gemini/7901136ff0a1.wav",
+     "t": 1098.05,
+     "d": 4.83
+    }
+   ],
+   "start": 1098.05,
+   "new_img": true,
+   "end": 1103.23
+  },
+  {
+   "img": "L01_kechar_chopping",
+   "chapter": "その後",
+   "items": [
+    {
+     "who": "N",
+     "text": "ケチャールさんは、/毎朝、/竜舎の裏で、/薪を/割っている。",
+     "say": "ケチャールさんは、毎朝、竜舎の裏で、薪を割っている。",
+     "wav": "voice_gemini/2e95a62aa3f5.wav",
+     "t": 1103.78,
+     "d": 3.97
+    }
+   ],
+   "start": 1103.78,
+   "new_img": true,
+   "end": 1108.1
+  },
+  {
+   "img": "L02_dragon_sneeze",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "若い竜が/くしゃみをするたびに、/すすで、/まっ黒になる。",
+     "say": "若い竜がくしゃみをするたびに、すすで、まっ黒になる。",
+     "wav": "voice_gemini/dd9db12308fb.wav",
+     "t": 1108.65,
+     "d": 3.75
+    },
+    {
+     "who": "ケチャール",
+     "text": "な、/なんで、/俺ばっかり…",
+     "say": "な、なんで、俺ばっかり…",
+     "tone": "情けなく",
+     "wav": "voice_gemini/178c4939a68f.wav",
+     "t": 1112.75,
+     "d": 2.38
+    }
+   ],
+   "start": 1108.65,
+   "new_img": true,
+   "end": 1115.48
+  },
+  {
+   "img": "L03_grau_watch_kechar",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "グラウは、/片目だけ開けて、/それを/見ている。/ちょっと、/楽しそうに。",
+     "say": "グラウは、片目だけ開けて、それを見ている。ちょっと、楽しそうに。",
+     "wav": "voice_gemini/64a33d62b681.wav",
+     "t": 1116.03,
+     "d": 4.36
+    }
+   ],
+   "start": 1116.03,
+   "new_img": true,
+   "end": 1120.74
+  },
+  {
+   "img": "L04_pipi_scales",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ピピは、/うろこみがきが、/ずいぶん/うまくなった。",
+     "say": "ピピは、うろこみがきが、ずいぶんうまくなった。",
+     "wav": "voice_gemini/fc711ee94b41.wav",
+     "t": 1121.29,
+     "d": 2.88
+    },
+    {
+     "who": "ピピ",
+     "text": "ボルグさん！/子守唄、/ぼくにも、/ちゃんと/教えてください！",
+     "say": "ボルグさん！子守唄、ぼくにも、ちゃんと教えてください！",
+     "wav": "voice_gemini/8d29d933f8e3.wav",
+     "t": 1124.52,
+     "d": 4.7
+    }
+   ],
+   "start": 1121.29,
+   "new_img": true,
+   "end": 1129.57
+  },
+  {
+   "img": "L05_borg_pipi_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "音が/はずれてたって、/グラウが/言ってたぞ。",
+     "say": "音がはずれてたって、グラウが言ってたぞ。",
+     "tone": "笑って",
+     "wav": "voice_gemini/e995281457ce.wav",
+     "t": 1130.12,
+     "d": 0.98
+    }
+   ],
+   "start": 1130.12,
+   "new_img": true,
+   "end": 1131.45
+  },
+  {
+   "img": "L06_knights_greet",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "あの日、/笑っていた/若い騎士たちは、/今では、/朝いちばんに、/あいさつをしていく。",
+     "say": "あの日、笑っていた若い騎士たちは、今では、朝いちばんに、あいさつをしていく。",
+     "wav": "voice_gemini/13599a8108d8.wav",
+     "t": 1132.0,
+     "d": 5.98
+    },
+    {
+     "who": "騎士",
+     "text": "グラウ様、/ボルグどの、/おはようございます！",
+     "say": "グラウ様、ボルグどの、おはようございます！",
+     "tone": "元気よく",
+     "wav": "voice_gemini/2a0fc33adf8d.wav",
+     "t": 1138.33,
+     "d": 2.67
+    }
+   ],
+   "start": 1132.0,
+   "new_img": true,
+   "end": 1141.35
+  },
+  {
+   "img": "L07_merchant_collect",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "見世物小屋の商人は、/金貨300枚を、/きっちり/取り立てていった。",
+     "say": "見世物小屋の商人は、金貨300枚を、きっちり取り立てていった。",
+     "wav": "voice_gemini/50b3c6a2fb4b.wav",
+     "t": 1141.9,
+     "d": 5.19
+    },
+    {
+     "who": "N",
+     "text": "ケチャールさんは、/宰相閣下にも、/見はなされたそうだ。",
+     "say": "ケチャールさんは、宰相閣下にも、見はなされたそうだ。",
+     "wav": "voice_gemini/81fbce6ca814.wav",
+     "t": 1147.44,
+     "d": 6.55
+    }
+   ],
+   "start": 1141.9,
+   "new_img": true,
+   "end": 1154.34
+  },
+  {
+   "img": "M01_festival_city",
+   "chapter": "建国祭",
+   "items": [
+    {
+     "who": "N",
+     "text": "春。/建国祭の日。",
+     "say": "春。建国祭の日。",
+     "wav": "voice_gemini/0d2d10cde5b7.wav",
+     "t": 1154.89,
+     "d": 1.04
+    }
+   ],
+   "start": 1154.89,
+   "new_img": true,
+   "end": 1156.28
+  },
+  {
+   "img": "M02_crowd",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "王都の広場は、/人で/あふれていた。",
+     "say": "王都の広場は、人であふれていた。",
+     "wav": "voice_gemini/e36e90538f6c.wav",
+     "t": 1156.83,
+     "d": 2.79
+    }
+   ],
+   "start": 1156.83,
+   "new_img": true,
+   "end": 1159.97
+  },
+  {
+   "img": "M03_grau_takeoff",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その年、/グラウは、/はじめて、/背中に/人を乗せて、/飛んだ。",
+     "say": "その年、グラウは、はじめて、背中に人を乗せて、飛んだ。",
+     "wav": "voice_gemini/7c0dac935add.wav",
+     "t": 1160.52,
+     "d": 5.83
+    }
+   ],
+   "start": 1160.52,
+   "new_img": true,
+   "end": 1166.7
+  },
+  {
+   "img": "M04_borg_on_back",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺だ。",
+     "say": "俺だ。",
+     "wav": "voice_gemini/6020320677f7.wav",
+     "t": 1167.25,
+     "d": 0.53
+    }
+   ],
+   "start": 1167.25,
+   "new_img": true,
+   "end": 1168.13
+  },
+  {
+   "img": "M05_flight_over_castle",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "お城の上を、/ひと回り。/陛下が、/バルコニーで、/深く/頭を下げた。",
+     "say": "お城の上を、ひと回り。陛下が、バルコニーで、深く頭を下げた。",
+     "wav": "voice_gemini/3d73501fe4b1.wav",
+     "t": 1168.68,
+     "d": 6.39
+    }
+   ],
+   "start": 1168.68,
+   "new_img": true,
+   "end": 1175.42
+  },
+  {
+   "img": "M06_crowd_cheer",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "広場の人たちが、/手をふって、/歓声を/上げる。",
+     "say": "広場の人たちが、手をふって、歓声を上げる。",
+     "wav": "voice_gemini/d62ff59b2ce9.wav",
+     "t": 1175.97,
+     "d": 3.39
+    }
+   ],
+   "start": 1175.97,
+   "new_img": true,
+   "end": 1179.71
+  },
+  {
+   "img": "M07_grau_borg_talk",
+   "chapter": null,
+   "items": [
+    {
+     "who": "グラウ",
+     "text": "ボルグ。/あと二十年は、/頼むぞ。",
+     "say": "ボルグ。あと二十年は、頼むぞ。",
+     "wav": "voice_gemini/fd8b8a0926b2.wav",
+     "t": 1180.26,
+     "d": 3.09
+    },
+    {
+     "who": "ボルグ",
+     "text": "二十年たったら、/俺は、/65だぞ。",
+     "say": "二十年たったら、俺は、65だぞ。",
+     "wav": "voice_gemini/73cd834adc9b.wav",
+     "t": 1183.7,
+     "d": 2.66
+    },
+    {
+     "who": "グラウ",
+     "text": "我から見れば、/まだ、/ひよっこだ。",
+     "say": "我から見れば、まだ、ひよっこだ。",
+     "tone": "楽しそうに",
+     "wav": "voice_gemini/2bb2e1eb6f13.wav",
+     "t": 1186.71,
+     "d": 2.46
+    }
+   ],
+   "start": 1180.26,
+   "new_img": true,
+   "end": 1189.52
+  },
+  {
+   "img": "M08_sunset_flight",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "夕日の中を、/俺たちは、/ゆっくりと、/竜舎へ/帰っていった。",
+     "say": "夕日の中を、俺たちは、ゆっくりと、竜舎へ帰っていった。",
+     "wav": "voice_gemini/72b8b94490c0.wav",
+     "t": 1190.07,
+     "d": 5.44
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 1190.07,
+   "new_img": true,
+   "end": 1196.86
+  },
+  {
+   "img": "N01_borg_grau_stall",
+   "chapter": "終わり",
+   "items": [
+    {
+     "who": "ボルグ",
+     "text": "最後まで/見てくださって、/ありがとうございました。",
+     "say": "最後まで見てくださって、ありがとうございました。",
+     "tone": "あたたかく、視聴者に語りかけるように",
+     "wav": "voice_gemini/54e50dacc7e7.wav",
+     "t": 1197.41,
+     "d": 3.02
+    },
+    {
+     "who": "ボルグ",
+     "text": "長く続けた仕事は、/だれかが、/ちゃんと、/見ていてくれるものです。",
+     "say": "長く続けた仕事は、だれかが、ちゃんと、見ていてくれるものです。",
+     "wav": "voice_gemini/8bb047bd6683.wav",
+     "t": 1200.78,
+     "d": 7.26
+    },
+    {
+     "who": "ボルグ",
+     "text": "少しでも/スカッとしていただけたら、/チャンネル登録と、/高評価を、/お願いします。/それでは、/また、/次の物語で。",
+     "say": "少しでもスカッとしていただけたら、チャンネル登録と、高評価を、お願いします。それでは、また、次の物語で。",
+     "wav": "voice_gemini/265dc9cc8122.wav",
+     "t": 1208.39,
+     "d": 7.62
+    }
+   ],
+   "start": 1197.41,
+   "new_img": true,
+   "end": 1216.36
+  },
+  {
+   "img": "N02_endcard",
+   "chapter": null,
+   "items": [
+    {
+     "pause": 18.0
+    }
+   ],
+   "start": 1216.91,
+   "new_img": true,
+   "end": 1234.91
+  }
+ ]
+}

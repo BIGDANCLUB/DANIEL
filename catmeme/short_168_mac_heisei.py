@@ -6,7 +6,8 @@ python3 catmeme/short_168_mac_heisei.py → out/short_168_mac_heisei.mp4
   見出しのすぐ下に黒い字（白ふち）のセリフ（金額は赤）・猫は大きく下に（右の猫は左に少し重なる）・商品の写真は下のまん中に重ねる
 - 流れ：札と左の猫・現在のセリフ（ドン）→ 右の猫・平成のセリフ（ピコン・猫の声）。テンポは速め
 - 値段（税込・標準店舗）：現在＝2026年2月25日の価格改定後。平成＝ハンバーガー59円（2002年8月〜）、
-  チーズバーガー80円（2000〜02年の平日価格）、ビッグマック280円（1995年）、ポテトM 240円（2011年ごろ）
+  チーズバーガー80円（2000〜02年の平日価格）、ビッグマック280円（1995年）、ポテトM 240円（2011年ごろ）、
+  てりやきマックバーガー199円（2003年7月まで・現在400円＝公式）、ナゲット5ピース199円（2005年2月まで・現在290円＝公式）
 - 写真はユーザーが用意（backgrounds/shorts_pic/168_mac/p_*.png）。無いときは写真なしで出す
 """
 import os
@@ -31,6 +32,8 @@ HEADS = ("現在", "平成")
 ROWS = [   # (札, 左の猫, 現在のセリフ, 右の猫, 平成のセリフ, 写真)
     ("ハンバーガー", "smug_squint_bicolor_cat", "ハンバーガーが\n{r}190円{k}だぜ", "laugh_laughing_dog", "どんな嘘だよ\n今{r}59円{k}だよ？", "p_hamburger"),
     ("チーズバーガー", "stare_lying_tabby_cat", "チーズバーガーが\n{r}240円{k}だぜ", "mock_swinging_cat", "平日なら\n{r}80円{k}だろｗ", "p_cheese"),
+    ("てりやきマックバーガー", "think_chin_paw_orange_cat", "てりやきが\n{r}400円{k}だぜ", "yell_orange_fat_cat", "倍じゃんｗ\n{r}199円{k}だろ", "p_teriyaki"),
+    ("ナゲット5ピース", "stare_big_eyes_tabby_kitten", "ナゲット5個で\n{r}290円{k}だぜ", "rizz_cat_rizz", "冗談きつい\n{r}199円{k}だよ", "p_nugget"),
     ("ポテトM", "sad_looking_away_tabby", "ポテトMが\n{r}350円{k}だぜ", "surprise_big_pupils_cat", "盛りすぎｗ\n{r}240円{k}だよ？", "p_potato"),
     ("ビッグマック", "huh_huh_cat", "ビッグマックが\n{r}500円{k}だぜ", "eat_pop_cat", "ワンコインｗ\n{r}280円{k}だよ", "p_bigmac"),
     ("ビッグマックセット", "despair_dramatic_kitten", "セットだと\n{r}770円{k}だぜ", "scream_phone_orange_cat", "定食屋\n行くわ{r}（失神）", "p_bigmac_set"),

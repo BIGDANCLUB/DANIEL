@@ -1,6 +1,6 @@
 {
   "id": "narou_ep01",
-  "title": "異世界スカッと劇場 第1話（老いぼれ竜の世話係）H3 計画（下書き・秒数は時間割ができたら直す）",
+  "title": "異世界スカッと劇場 第1話（老いぼれ竜の世話係）H3 計画（秒数は時間割の見込みに合わせた。のこり6行の声ができたら最終確認）",
   "format": {
     "h3": {
       "width": 1344,
@@ -12,149 +12,212 @@
     {
       "id": "A01_kechar_laugh",
       "label": "つかみ：指さして大笑いするケチャール",
-      "duration": 5,
+      "duration": 4.46,
       "video_prompt": "Static camera. The nobleman throws his head back laughing, his pointing hand jerks with each laugh, his shoulders shake; the knights behind him snicker. Movement starts immediately in the first frame.",
-      "soundscape": "Echoing stone stable, mocking laughter tone only as breath and movement noise, rustle of velvet, without intelligible words or music."
+      "soundscape": "Echoing stone stable, mocking laughter tone only as breath and movement noise, rustle of velvet, without intelligible words or music.",
+      "frames": 107,
+      "start_in_video": "0:00",
+      "cut_seconds": 3.8
     },
     {
       "id": "A03_grau_eye_dark",
       "label": "つかみ：暗闇で金色の目がひらく",
-      "duration": 4,
+      "duration": 4.46,
       "video_prompt": "Static extreme close-up. The huge scaly eyelid slowly opens, revealing a glowing golden eye whose slit pupil narrows; faint dust drifts in the dark. Movement starts immediately in the first frame.",
-      "soundscape": "Deep low rumble, a heavy breath of a giant creature, without intelligible words or music."
+      "soundscape": "Deep low rumble, a heavy breath of a giant creature, without intelligible words or music.",
+      "frames": 107,
+      "start_in_video": "0:06",
+      "cut_seconds": 3.4
     },
     {
       "id": "A04_grau_human_throne",
       "label": "つかみ：玉座の前の銀髪の女（髪と衣がなびく）",
-      "duration": 6,
+      "duration": 6.58,
       "video_prompt": "Slow push-in from a low angle. Her long silver hair and white robe flow in a cold wind, the crest jewel at her chest pulses with light, frost sparkles drift around her. Movement starts immediately in the first frame.",
-      "soundscape": "Cold wind howling through a grand hall, a low magical hum, without intelligible words or music."
+      "soundscape": "Cold wind howling through a grand hall, a low magical hum, without intelligible words or music.",
+      "frames": 158,
+      "start_in_video": "0:10",
+      "cut_seconds": 5.4
     },
     {
       "id": "A05_king_shock",
       "label": "つかみ：国王が立ちあがる",
-      "duration": 4,
+      "duration": 5.17,
       "video_prompt": "Static camera. The king rises from the throne in shock, his eyes widening, his hand gripping the armrest tighter. Movement starts immediately in the first frame.",
-      "soundscape": "Rustle of heavy robes, a gasp of a crowd as ambience, without intelligible words or music."
+      "soundscape": "Rustle of heavy robes, a gasp of a crowd as ambience, without intelligible words or music.",
+      "frames": 124,
+      "start_in_video": "0:16",
+      "cut_seconds": 4.1
     },
     {
       "id": "A06_kechar_pale",
       "label": "つかみ：青ざめるケチャール",
-      "duration": 4,
+      "duration": 5.17,
       "video_prompt": "Static camera. The kneeling nobleman trembles, a bead of sweat runs down his pale face, his lips quiver. Movement starts immediately in the first frame.",
-      "soundscape": "Tense silence, faint trembling breath, without intelligible words or music."
+      "soundscape": "Tense silence, faint trembling breath, without intelligible words or music.",
+      "frames": 124,
+      "start_in_video": "0:20",
+      "cut_seconds": 4.6
     },
     {
       "id": "A08_grau_night_flight",
       "label": "つかみ：吹雪が王都の手前で止まる（見えない加護）",
-      "duration": 6,
+      "duration": 8.0,
       "video_prompt": "Very slow aerial push-in. The blizzard swirls violently over the snowy fields and stops at a faint shimmering silver dome over the city; snow slides off the dome. Movement starts immediately in the first frame.",
-      "soundscape": "Howling blizzard wind that softens into calm, without intelligible words or music."
+      "soundscape": "Howling blizzard wind that softens into calm, without intelligible words or music.",
+      "frames": 192,
+      "start_in_video": "0:27",
+      "cut_seconds": 7.3
     },
     {
       "id": "B27_north_snow_villages",
       "label": "世界の説明：雪に埋もれた北の村と吹雪",
-      "duration": 6,
+      "duration": 8.71,
       "video_prompt": "Slow pan to the right. Heavy snow blows sideways across the buried villages, chimney smoke is torn by the wind. Movement starts immediately in the first frame.",
-      "soundscape": "Strong blizzard wind, without intelligible words or music."
+      "soundscape": "Strong blizzard wind, without intelligible words or music.",
+      "frames": 209,
+      "start_in_video": "0:40",
+      "cut_seconds": 8.0
     },
     {
       "id": "B28_capital_mild",
       "label": "世界の説明：王都だけ雪が少ない",
-      "duration": 6,
+      "duration": 11.54,
       "video_prompt": "Slow push-in toward the city. Outside the walls the snow storm rages, inside the walls light snowflakes fall gently and people walk calmly. Movement starts immediately in the first frame.",
-      "soundscape": "Wind outside fading to a quiet town ambience, without intelligible words or music."
+      "soundscape": "Wind outside fading to a quiet town ambience, without intelligible words or music.",
+      "frames": 277,
+      "start_in_video": "0:49",
+      "cut_seconds": 21.3
     },
     {
       "id": "B17_grau_hum",
       "label": "竜舎の日常：子守唄で目を細めるグラウ（暖炉の火）",
-      "duration": 5,
+      "duration": 4.46,
       "video_prompt": "Static camera. The dragon's eyes narrow contentedly, her throat gently vibrates, the fireplace flames flicker warmly. Movement starts immediately in the first frame.",
-      "soundscape": "Crackling fireplace, soft purring rumble, without intelligible words or music."
+      "soundscape": "Crackling fireplace, soft purring rumble, without intelligible words or music.",
+      "frames": 107,
+      "start_in_video": "2:53",
+      "cut_seconds": 3.4
     },
     {
       "id": "D15_grau_shimmer",
       "label": "回想：体から銀色の光がのぼる",
-      "duration": 6,
+      "duration": 11.54,
       "video_prompt": "Static camera. Faint silver light rises from the dragon's body like smoke and drifts out the window into the night sky, while white frost slowly spreads across her scales. Movement starts immediately in the first frame.",
-      "soundscape": "Muffled blizzard outside, a delicate crystalline hum, without intelligible words or music."
+      "soundscape": "Muffled blizzard outside, a delicate crystalline hum, without intelligible words or music.",
+      "frames": 277,
+      "start_in_video": "8:07",
+      "cut_seconds": 20.4
     },
     {
       "id": "F07_grau_out_door",
       "label": "その夜：大扉を押しあけて飛び立つ",
-      "duration": 6,
+      "duration": 8.71,
       "video_prompt": "Static wide shot. The great dragon pushes the stable doors open and launches into the snowy night sky, wings beating, snow swirling in the gust. Movement starts immediately in the first frame.",
-      "soundscape": "Heavy wooden doors creaking, powerful wingbeats, swirling wind, without intelligible words or music."
+      "soundscape": "Heavy wooden doors creaking, powerful wingbeats, swirling wind, without intelligible words or music.",
+      "frames": 209,
+      "start_in_video": "10:21",
+      "cut_seconds": 7.8
     },
     {
       "id": "F08_city_freezing",
       "label": "その夜：吹雪が王都に",
-      "duration": 6,
+      "duration": 8.0,
       "video_prompt": "Slow push-in. The blizzard pours over the rooftops of the city, windows frost over, snow piles up quickly. Movement starts immediately in the first frame.",
-      "soundscape": "Raging blizzard over a city, without intelligible words or music."
+      "soundscape": "Raging blizzard over a city, without intelligible words or music.",
+      "frames": 192,
+      "start_in_video": "10:30",
+      "cut_seconds": 7.4
     },
     {
       "id": "H04_grau_landing_road",
       "label": "街道：雪けむりを上げて降りる竜",
-      "duration": 6,
+      "duration": 5.17,
       "video_prompt": "Static camera. The silver dragon lands on the road, wings spread, a burst of snow spray billows outward. Movement starts immediately in the first frame.",
-      "soundscape": "Huge wingbeats and a heavy thud, snow spray, without intelligible words or music."
+      "soundscape": "Huge wingbeats and a heavy thud, snow spray, without intelligible words or music.",
+      "frames": 124,
+      "start_in_video": "12:18",
+      "cut_seconds": 4.5
     },
     {
       "id": "H06_grau_transform",
       "label": "街道：白い光につつまれる",
-      "duration": 5,
+      "duration": 4.46,
       "video_prompt": "Static camera. Brilliant white light swells around the dragon and shrinks into a human silhouette, sparkles of snow swirling. Movement starts immediately in the first frame.",
-      "soundscape": "Rising magical shimmer, soft wind, without intelligible words or music."
+      "soundscape": "Rising magical shimmer, soft wind, without intelligible words or music.",
+      "frames": 107,
+      "start_in_video": "12:26",
+      "cut_seconds": 3.3
     },
     {
       "id": "I08_grau_crest_glow",
       "label": "謁見の間：胸の紋が光る",
-      "duration": 4,
+      "duration": 5.17,
       "video_prompt": "Slow push-in on the crest jewel. It begins to glow brighter and brighter, light rays spreading. Movement starts immediately in the first frame.",
-      "soundscape": "Bright magical chime, hushed hall, without intelligible words or music."
+      "soundscape": "Bright magical chime, hushed hall, without intelligible words or music.",
+      "frames": 124,
+      "start_in_video": "13:46",
+      "cut_seconds": 4.4
     },
     {
       "id": "I15_grau_decree",
       "label": "謁見の間：決めゼリフ（髪がなびく）",
-      "duration": 6,
+      "duration": 6.58,
       "video_prompt": "Static camera. Her silver hair lifts in an icy wind as she sweeps her arm outward, frost spreads across the floor, the stained glass glows. Movement starts immediately in the first frame.",
-      "soundscape": "Icy wind gust in a grand hall, a low ominous hum, without intelligible words or music."
+      "soundscape": "Icy wind gust in a grand hall, a low ominous hum, without intelligible words or music.",
+      "frames": 158,
+      "start_in_video": "15:52",
+      "cut_seconds": 5.9
     },
     {
       "id": "L02_dragon_sneeze",
       "label": "その後：竜のくしゃみで真っ黒（笑い）",
-      "duration": 4,
+      "duration": 8.0,
       "video_prompt": "Static camera. The young dragon sneezes and a puff of black soot bursts onto the man, who flinches. Movement starts immediately in the first frame.",
-      "soundscape": "A big sneeze sound from a creature, a puff of air, without intelligible words or music."
+      "soundscape": "A big sneeze sound from a creature, a puff of air, without intelligible words or music.",
+      "frames": 192,
+      "start_in_video": "18:32",
+      "cut_seconds": 6.8
     },
     {
       "id": "K10_city_thaw",
       "label": "朝：噴水の氷がとける",
-      "duration": 5,
+      "duration": 5.88,
       "video_prompt": "Static camera. Morning sunlight; the ice on the fountain melts and water begins to flow and sparkle again. Movement starts immediately in the first frame.",
-      "soundscape": "Dripping water, birds, gentle town morning, without intelligible words or music."
+      "soundscape": "Dripping water, birds, gentle town morning, without intelligible words or music.",
+      "frames": 141,
+      "start_in_video": "18:22",
+      "cut_seconds": 5.2
     },
     {
       "id": "M03_grau_takeoff",
       "label": "建国祭：背中に乗せて飛び立つ",
-      "duration": 6,
+      "duration": 7.29,
       "video_prompt": "Static wide shot. The dragon spreads her wings and lifts off from the courtyard with the man on her back, petals and flags fluttering in the gust. Movement starts immediately in the first frame.",
-      "soundscape": "Festival crowd cheering as ambience, wingbeats, without intelligible words or music."
+      "soundscape": "Festival crowd cheering as ambience, wingbeats, without intelligible words or music.",
+      "frames": 175,
+      "start_in_video": "19:26",
+      "cut_seconds": 6.2
     },
     {
       "id": "M05_flight_over_castle",
       "label": "建国祭：お城の上を飛ぶ",
-      "duration": 6,
+      "duration": 7.29,
       "video_prompt": "Slow tracking shot following the dragon gliding around the castle towers, banners waving, the king bowing on the balcony below. Movement starts immediately in the first frame.",
-      "soundscape": "Wind and distant cheering, without intelligible words or music."
+      "soundscape": "Wind and distant cheering, without intelligible words or music.",
+      "frames": 175,
+      "start_in_video": "19:34",
+      "cut_seconds": 6.7
     },
     {
       "id": "M08_sunset_flight",
       "label": "建国祭：夕日の中を帰る",
-      "duration": 6,
+      "duration": 8.0,
       "video_prompt": "Static wide shot. The silhouette of the dragon with a rider glides slowly across a huge orange sunset, clouds drifting. Movement starts immediately in the first frame.",
-      "soundscape": "Gentle evening wind, without intelligible words or music."
+      "soundscape": "Gentle evening wind, without intelligible words or music.",
+      "frames": 192,
+      "start_in_video": "19:55",
+      "cut_seconds": 6.8
     }
   ]
 }

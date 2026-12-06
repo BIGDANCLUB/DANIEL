@@ -415,7 +415,7 @@ def train(x, name="train", cars=3, y=1.555):
 # ---------- 人 ----------
 import human as HM  # noqa: E402  本物に近い人体（MakeHuman CC0）
 
-WOMAN = HM.WOMAN
+WOMAN = HM.ANIME
 SHADOW = HM.SHADOW
 EXTRAS = HM.EXTRAS
 
@@ -439,6 +439,8 @@ def look_phone(P, f, side="R"):
     kw[f"sh{side}"] = (14, 10, 0)
     kw[f"el{side}"] = 88
     P.stand(f, **kw)
+    if hasattr(P, "expr"):
+        P.expr(1, f)          # 目線を下に（スマホを見る顔）
 
 
 def silhouette_mats():

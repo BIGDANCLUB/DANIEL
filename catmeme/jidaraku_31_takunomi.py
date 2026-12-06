@@ -4,6 +4,8 @@ python3 catmeme/jidaraku_31_takunomi.py → out/jidaraku_31_takunomi.mp4
 - 12/6 ユーザー指定：日曜日、夕方までぐうたら寝ていた → スーパーでつまみと酒を調達 →
   刺身／鶏皮の湯引き ネギ散らし ポン酢／カモ肉の炙り → 飲みすぎて深夜3時に起きて片付けだけしてまた寝る →
   歯みがきだけはできた。エライ俺。4時間後の俺は出勤がんばれよ
+- 12/6 ユーザー追加：鶏皮「まず言いたい。安くない？焼いても茹でても美味い…欠点あるのか？」・合鴨ロース「炙ってブラックペッパー、ネギを散らして神の一品」・
+  刺身「値引きされた割合に反比例して満足感が向上…この定理に誰か名前を付けてほしい」
 - 作り：jidaraku.STYLE = "ref2"（#29 府中・#30 串カツと同じ）。家と道は新しい家（home2）
 - 写真（backgrounds/jidaraku/31_takunomi）：sm01_front スーパーの外（夕方）・sm02_fish 鮮魚売り場・sm03_sake 酒売り場／
   f_sashimi 刺身・f_torikawa 鶏皮の湯引き（ネギ・ポン酢）・f_kamo カモ肉の炙り・f_sake 日本酒の瓶・f_glass おちょこに注いだ日本酒・
@@ -37,7 +39,7 @@ J.SPOTS.update({
 })
 J.HOLD = 3
 J.LOOPS = 1
-J.SUB_SEC = (2.6, 3.3)
+J.SUB_SEC = (2.5, 3.2)
 LOFI = os.path.join(L.BGM, "2_23_AM.mp3")
 HIRU = os.path.join(L.BGM, "昼下がり気分.mp3")
 PASTEL = os.path.join(L.BGM, "パステルハウス.mp3")
@@ -90,6 +92,12 @@ def cuts():
         s(FISH, "flip_emo_cat_hair", "迷わず、カゴへ。", item=SASHIMI),
         s(FISH, "read_book_orange_kitten", "となりの精肉コーナー。"),
         s(FISH, "talk_orange_white_sitting_cat", "鶏皮が、ひとパック百円ちょっと。"),
+        s(FISH, "stare_tabby_wide_eyes_cat", "鶏皮。まず言いたい。", item=TORIKAWA),
+        s(FISH, "scream_standing_marmot", "{r}安くない？", item=TORIKAWA, se=DON),
+        s(FISH, "eat_crunchy_cat_luna", "焼いても、ゆでても、うまい。", item=TORIKAWA),
+        s(FISH, "money_counting_orange_cat", "それに、安い。", item=TORIKAWA),
+        s(FISH, "think_chin_paw_orange_cat", "脂だから、カロリーがある。", item=TORIKAWA),
+        s(FISH, "huh_huh_cat", "……それ以外に、欠点あるのか？", item=TORIKAWA),
         s(FISH, "think_chin_paw_orange_cat", "これをゆでて、ネギとポン酢で食べる。", item=TORIKAWA),
         s(FISH, "smug_squint_bicolor_cat", "安いのに、店の味になる。", item=TORIKAWA),
         s(FISH, "stare_aloha_gray_cat", "そして、見つけてしまった。"),
@@ -120,6 +128,11 @@ def cuts():
         s(NIGHT, "stare_big_eyes_tabby_kitten", "フライパンで、皮から焼く。", item=KAMO, se=JUU),
         s(NIGHT, "eat_crunchy_cat_luna", "脂がじゅわっと出てくる。", item=KAMO),
         s(NIGHT, "rizz_cat_rizz", "表面だけ炙って、中はピンク。", item=KAMO),
+        s(NIGHT, "talk_orange_white_sitting_cat", "合鴨ロース。これがうまいんだ。", item=KAMO),
+        s(NIGHT, "flip_emo_cat_hair", "炙ったあとに、ブラックペッパーをかけて、", item=KAMO),
+        s(NIGHT, "read_book_orange_kitten", "鶏皮と同じように、ネギを散らして……", item=KAMO),
+        s(NIGHT, "rizz_cat_rizz", "ほら。", item=KAMO),
+        s(NIGHT, "showoff_gojo_cosplay_cat", "{r}神の一品の完成だ。", item=KAMO, se=KIRA),
         s(NIGHT, "surprise_big_pupils_cat", "刺身を皿に移したら、", item=SASHIMI),
         J.black("……", dur=1.4),
         s(NIGHT, "showoff_gojo_cosplay_cat", "{r}完成。宅飲み豪遊セット。", item=TABLE, se=WIN),
@@ -133,6 +146,10 @@ def cuts():
         J.black("……", dur=1.6),
         J.crowd(NIGHT, "刺身と日本酒、合いすぎる。", dur=3.0),
         J.crowd(NIGHT, "脂が、すっと消えていく。", dur=2.6),
+        s(NIGHT, "think_chin_paw_orange_cat", "刺身は、値引きされた割合に反比例して、", item=SASHIMI),
+        s(NIGHT, "stare_interviewer_cat", "満足感が上がっていく。", item=SASHIMI),
+        s(NIGHT, "eat_pop_cat", "なぜか、値引きされた分だけ、うまくなる気がするんだ。", item=SASHIMI),
+        s(NIGHT, "realize_wet_cat_stare", "{r}この定理に、誰か名前を付けてほしい。", item=SASHIMI),
         s(NIGHT, "talk_orange_white_sitting_cat", "次は、鶏皮のポン酢。", item=TORIKAWA),
         s(NIGHT, "eat_crunchy_cat_luna", "ぷりっとして、さっぱり。", item=TORIKAWA),
         s(NIGHT, "dance_tabby_standing_cat", "これで百円ちょっと。天才か。", item=TORIKAWA),

@@ -662,6 +662,21 @@ class Renderer(I.Renderer):
                 I.put(out, self.heads[1], 805, 600)
             if self.note is not None:
                 I.put(out, self.note, W / 2, c.get("note_y", 740))
+        if c.get("pic_mid"):   # 12/6 ショート168：商品の写真を下のまん中（両方の猫の手前）に白いふちで出す。pic_mid=(ファイルのパス, 横の最大)
+            pp, pw = c["pic_mid"]
+            key = ("mid", pp, pw)
+            if key not in _PIC:
+                im = Image.open(pp).convert("RGBA")
+                k = min(pw / im.width, pw * 0.8 / im.height)
+                im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+                fr = Image.new("RGBA", (im.width + 16, im.height + 16), (255, 255, 255, 255))
+                fr.alpha_composite(im, (8, 8))
+                _PIC[key] = fr
+            im = _PIC[key]
+            k = 1.0 if t > 0.12 or c.get("pic_cont") else 0.85 + 0.15 * (t / 0.12)
+            if k != 1.0:
+                im = im.resize((int(im.width * k), int(im.height * k)), Image.BILINEAR)
+            I.put(out, im, W / 2, c.get("pic_mid_y", 1180))
         if c.get("skit"):   # 11/18 ユーザー指定（ネイルサロンの参考）：枠なし。右に白いふちの写真、左に大きな猫、文字は白い太字＋黒ふち
             skit_draw(out, c, t)
         elif c.get("pic"):   # 11/18 新しい作風：右側に料理の写真（白いふち）。pic=(写真の名前, 大きさ)。大きいと上にはみ出してよい

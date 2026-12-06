@@ -115,7 +115,7 @@ def shape(kind):
 
 # ---------- 見た目 ----------
 WOMAN = dict(kind="woman", top=(0.86, 0.40, 0.30), bottom=(0.20, 0.29, 0.50), shoes=(0.33, 0.18, 0.10), hair=(0.07, 0.05, 0.045),
-             skin=(0.96, 0.80, 0.70), long_hair=True, sleeves="long", boots=True, bracelet=(0.85, 0.15, 0.12))
+             skin=(0.96, 0.80, 0.70), long_hair=True, sleeves="long", boots=True, bracelet=(0.85, 0.15, 0.12), lips=(0.86, 0.55, 0.52))
 SHADOW = dict(kind="man", top=(0.035, 0.035, 0.04), bottom=(0.03, 0.03, 0.035), shoes=(0.025, 0.025, 0.03), hair=(0.02, 0.02, 0.02),
               skin=(0.035, 0.035, 0.04), cap=True, silhouette=True, hood=True, sleeves="long")
 EXTRAS = [dict(kind="man", top=(0.30, 0.45, 0.33), bottom=(0.45, 0.40, 0.30), shoes=(0.12, 0.08, 0.06), hair=(0.06, 0.05, 0.05),
@@ -290,6 +290,15 @@ class MHPerson(K.Person):
                 if w > domw[vi]:
                     domw[vi], dom[vi] = w, bn
         bdom = dom[used]
+        if look.get("long_hair"):         # 耳を頭にそわせる（髪から耳がつき出ないように）
+            e0 = (H("eye.L") + H("eye.R")) * 0.5
+            hx = H("head").x
+            for i in range(len(bv)):
+                if str(bdom[i]).startswith(("head", "special", "temporalis")) and e0.z - 0.07 < bv[i, 2] < e0.z + 0.02 \
+                        and bv[i, 1] < e0.y - 0.045 and abs(bv[i, 0] - hx) > 0.064:
+                    bv[i, 0] = hx + math.copysign(0.064, bv[i, 0] - hx)
+            v = v.copy()
+            v[used] = bv
         waist = pel.z + 0.10 * (1 if look.get("kind") != "lady" else 0.8)
         ankle = H("foot.L").z
         reg = np.array([_region(str(bdom[i]), bv[i, 2], look, waist, ankle) for i in range(len(bv))])
@@ -318,7 +327,7 @@ class MHPerson(K.Person):
                 "bottom": _mat(f"mh_bot_{look['bottom']}", look["bottom"]),
                 "shoes": _mat(f"mh_shoe_{look['shoes']}", look["shoes"]),
                 "lips": _mat(f"mh_lips_{look.get('lips', look['skin'])}", look.get("lips", look["skin"])),
-                "brow": _mat(f"mh_brow_{look['hair']}", look["hair"])}
+                "brow": _mat(f"mh_brow_{look['hair']}", tuple(min(1, c * 1.6 + 0.12) for c in look["hair"]))}
         order = ["skin", "top", "bottom", "shoes", "lips", "brow"]
         fr_ = []
         fcz = bv[bf].mean(1)[:, 2]
@@ -326,22 +335,50 @@ class MHPerson(K.Person):
             bs = [str(bdom[i]) for i in f]
             fr_.append(_region(max(set(bs), key=bs.count), fcz[k], look, waist, ankle))
         fr_ = np.array(fr_)
+        # えり（クルーネック）：首のまわりは高さで切る（ぎざぎざにならない）
+        fcc = bv[bf].mean(1)
+        for k, f in enumerate(bf):
+            if fr_[k] not in ("skin", "top"):
+                continue
+            bs = str(bdom[f[0]])
+            if not bs.startswith(("neck", "spine01", "spine02", "clavicle", "shoulder", "breast")):
+                continue
+            th_ = math.atan2(fcc[k, 0] - nk.x, fcc[k, 1] - nk.y)
+            zc = nk.z - 0.012 - 0.032 * max(0.0, math.cos(th_)) ** 1.5
+            rr = math.hypot(fcc[k, 0] - nk.x, (fcc[k, 1] - nk.y) * 0.9)
+            fr_[k] = "skin" if (fcc[k, 2] > zc and rr < 0.072) or bs.startswith("neck") and fcc[k, 2] > zc + 0.01 else "top"
         if not look.get("silhouette"):
             # 口びる・まゆげ（顔の前の小さな範囲）
             eyeL, eyeR = H("eye.L"), H("eye.R")
             fc = bv[bf].mean(1)
             ey = (eyeL + eyeR) * 0.5
+            fmark = []
             for k, c in enumerate(fc):
+                dz = c[2] - ey.z
+                dx = c[0] - ey.x
+                if c[1] > ey.y - 0.03 and -0.12 < dz < 0.07 and abs(dx) < 0.075:
+                    fmark.append(k)       # 顔：しわの線は描かない（Freestyle の面マーク）
                 if fr_[k] != "skin" or c[1] < ey.y - 0.01:
                     continue
-                dz = c[2] - ey.z
                 dxm = min(abs(c[0] - eyeL.x), abs(c[0] - eyeR.x))
-                if 0.018 < dz < 0.024 and dxm < 0.018:
+                arch = 0.004 * max(0.0, 1 - (dxm / 0.02) ** 2)          # まゆげ：細い弓なり
+                if 0.019 < dz - arch < 0.0225 and dxm < 0.02 and abs(dx) > 0.012:
                     fr_[k] = "brow"
-                if -0.072 < dz < -0.058 and abs(c[0] - ey.x) < 0.022 and c[1] > ey.y + 0.004:
+                q = (dz + 0.063) / 0.0095                                 # 口びる：口の角まで、うすいピンク
+                if abs(q) < 1 and abs(dx) < 0.016 * math.sqrt(1 - q * q) and c[1] > ey.y + 0.018:
                     fr_[k] = "lips" if look.get("lips") else "skin"
+            self._fmark = fmark
         self.body = self._mesh(f"{name}_body", bv, bf, [order.index(r) for r in fr_], [mats[k] for k in order],
                                W, used, ao)
+        if not look.get("silhouette") and look.get("sleeves") == "long":
+            self._collar(bv, nk, ao, mats["top"])
+        if getattr(self, "_fmark", None):
+            me = self.body.data
+            at = me.attributes.get("freestyle_face") or me.attributes.new("freestyle_face", "BOOLEAN", "FACE")
+            vals = [False] * len(me.polygons)
+            for k in self._fmark:
+                vals[k] = True
+            at.data.foreach_set("value", vals)
         # 目（MakeHuman の目の形）
         if not look.get("silhouette"):
             for side in ("l", "r"):
@@ -397,6 +434,36 @@ class MHPerson(K.Person):
         md.object = ao
         return o
 
+    # ---- えりの帯（クルーネックのリブ）：服と首のさかい目をなめらかに ----
+    def _collar(self, bv, nk, ao, m):
+        th_v = np.arctan2(bv[:, 0] - nk.x, bv[:, 1] - nk.y)
+        rad = np.hypot(bv[:, 0] - nk.x, bv[:, 1] - nk.y)
+        NU = 48
+        pts = []
+        for zoff in (0.013, -0.013):
+            for j in range(NU):
+                th = -math.pi + 2 * math.pi * j / NU
+                z = nk.z - 0.012 - 0.032 * max(0.0, math.cos(th)) ** 1.5 + zoff
+                dth = np.abs(np.angle(np.exp(1j * (th_v - th))))
+                ok = (dth < 0.12) & (np.abs(bv[:, 2] - z) < 0.012) & (rad < 0.11)
+                r = rad[ok].max() if ok.any() else 0.06
+                pts.append((nk.x + (r + 0.005) * math.sin(th), nk.y + (r + 0.005) * math.cos(th), z))
+        faces = [[j, (j + 1) % NU, NU + (j + 1) % NU, NU + j] for j in range(NU)]
+        me = bpy.data.meshes.new(f"{self.name}_collar")
+        me.from_pydata(pts, [], faces)
+        me.materials.append(m)
+        me.polygons.foreach_set("use_smooth", [True] * len(faces))
+        o = bpy.data.objects.new(f"{self.name}_collar", me)
+        bpy.context.scene.collection.objects.link(o)
+        sol = o.modifiers.new("sol", "SOLIDIFY")
+        sol.thickness = 0.006
+        g1 = o.vertex_groups.new(name="spine01")
+        g2 = o.vertex_groups.new(name="neck01")
+        g1.add(list(range(len(pts))), 0.7, "REPLACE")
+        g2.add(list(range(len(pts))), 0.3, "REPLACE")
+        md = o.modifiers.new("arm", "ARMATURE")
+        md.object = ao
+
     # ---- 長い髪：頭の上の殻＋うしろに流れる髪 ----
     def _hair(self, v, B, bones, look, ao, dom):
         hm = _mat(f"mh_hair_{look['hair']}", look["hair"])
@@ -410,22 +477,57 @@ class MHPerson(K.Person):
         for i in range(4):
             np.add.at(nrm_all, body[:, i], fn)
         nrm_all /= (np.linalg.norm(nrm_all, axis=1, keepdims=True) + 1e-9)
-        fc = v[body].mean(1)
-        hd = np.array([str(dom[f[0]]).startswith(("head", "special", "temporalis", "oculi", "levator")) for f in body])
-        # 頭の上・うしろ・横（顔とおでこの下半分はのぞく）
-        sel = hd & ((fc[:, 2] > eye.z + 0.05) | ((fc[:, 1] < eye.y - 0.075) & (fc[:, 2] > eye.z - 0.06)))
-        sf = body[sel]
-        used = np.unique(sf)
-        rm = -np.ones(len(v), int)
-        rm[used] = np.arange(len(used))
-        sv = v[used] + nrm_all[used] * 0.011
-        Wh = {"head": [[int(i), 1.0] for i in used]}
-        self._mesh(f"{self.name}_hairtop", sv, rm[sf], [0] * len(sf), [hm], Wh, used, ao)
+        hv = np.unique(body[np.array([str(dom[f[0]]).startswith(("head", "special", "temporalis", "oculi", "levator")) for f in body])])
+        P = v[hv]
+        N = nrm_all[hv]
+        cx, cy = hc.x, eye.y - 0.085
+        th_v = np.arctan2(P[:, 0] - cx, P[:, 1] - cy)          # 0＝前、±π＝うしろ
+        rad = np.hypot(P[:, 0] - cx, P[:, 1] - cy)
+        ztop = P[:, 2].max()
+
+        def zt(th):            # 生えぎわの高さ：前はおでこの上（まん中分け）、横は耳の下、うしろはえり足
+            a_ = abs(th) / math.pi
+            if a_ < 0.5:
+                return eye.z + 0.062 - 0.012 * math.cos(th * 6) ** 2 * (a_ < 0.08) - 0.13 * (a_ / 0.5) ** 1.6
+            return eye.z - 0.068 - 0.03 * (a_ - 0.5) / 0.5
+
+        NU, NV = 72, 20
+        pts = []
+        for i in range(NV + 1):
+            s_ = (i / NV) ** 0.9
+            for j in range(NU):
+                th = -math.pi + 2 * math.pi * j / NU
+                z = ztop - s_ * (ztop - zt(th))
+                dth = np.angle(np.exp(1j * (th_v - th)))
+                d2 = (dth * np.maximum(rad, 0.02)) ** 2 + (P[:, 2] - z) ** 2
+                k = np.argpartition(d2, 6)[:6]
+                w = 1 / (np.sqrt(d2[k]) + 1e-4)
+                p = (P[k] * w[:, None]).sum(0) / w.sum()
+                n = (N[k] * w[:, None]).sum(0)
+                n /= np.linalg.norm(n) + 1e-9
+                pts.append(tuple(p + n * (0.013 + 0.004 * (1 - s_))))
+        faces = []
+        for i in range(NV):
+            for j in range(NU):
+                a0, a1 = i * NU + j, i * NU + (j + 1) % NU
+                faces.append([a0, a1, a1 + NU, a0 + NU])
+        me = bpy.data.meshes.new(f"{self.name}_hairtop")
+        me.from_pydata(pts, [], faces)
+        me.materials.append(hm)
+        me.polygons.foreach_set("use_smooth", [True] * len(faces))
+        o = bpy.data.objects.new(f"{self.name}_hairtop", me)
+        bpy.context.scene.collection.objects.link(o)
+        sol = o.modifiers.new("sol", "SOLIDIFY")
+        sol.thickness = 0.006
+        g = o.vertex_groups.new(name="head")
+        g.add(list(range(len(pts))), 1.0, "REPLACE")
+        md = o.modifiers.new("arm", "ARMATURE")
+        md.object = ao
         if not look.get("long_hair"):
             return
         # うしろに流れる髪（上は頭、下は胸の骨についていく）
         top = hc.z + (ht.z - hc.z) * 0.55
-        r0 = max(abs(v[used][:, 0] - hc.x).max(), 0.06) + 0.012
+        r0 = max(abs(P[P[:, 2] > eye.z - 0.03][:, 0] - cx).max(), 0.06) + 0.02
         cy = hc.y - 0.012
         L = 0.40 if look.get("kind") == "woman" else 0.30
         NV, NU = 12, 22

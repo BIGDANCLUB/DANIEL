@@ -145,6 +145,7 @@ def lights(sun_dir=(50, 0, 55), sun=2.6, world=0.0):
 
 
 def ink(thick=1.5):
+    """輪郭線（Freestyle）。顔（面マークのある面）には、しわの線（crease）を描かない。"""
     sc = bpy.context.scene
     sc.render.use_freestyle = True
     sc.render.line_thickness_mode = 'ABSOLUTE'
@@ -157,12 +158,20 @@ def ink(thick=1.5):
     ls.select_by_visibility = True
     ls.select_silhouette = True
     ls.select_border = True
-    ls.select_crease = True
+    ls.select_crease = False
     ls.select_material_boundary = True     # 服のさかい目にも線
     if ls.linestyle is None:
         ls.linestyle = bpy.data.linestyles.new("ink")
     ls.linestyle.color = (0.04, 0.035, 0.035)
     ls.linestyle.thickness = thick
+    lc = fs.linesets.get("crease") or fs.linesets.new("crease")
+    lc.select_by_visibility = True
+    lc.select_silhouette = lc.select_border = lc.select_material_boundary = False
+    lc.select_crease = True
+    lc.select_by_face_marks = True
+    lc.face_mark_negation = 'EXCLUSIVE'
+    lc.face_mark_condition = 'ONE'
+    lc.linestyle = ls.linestyle
 
 
 def render(out, nf, step=2, first=None, last=None, samples=5, exposure=0.0):
@@ -256,9 +265,7 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
     boxat(x0, x1, -0.06, 0.0, -SLAB, 0.0, toon("edge", C_EDGE), "edge")
     ym = toon("yellow", C_YEL, 0.55)
     boxat(x0, x1, YEL[0], YEL[1], 0, 0.012, ym, "tactile")
-    dot = toon("yellow_dot", (1.0, 0.86, 0.30), 0.55)
-    for yy in (YEL[0] + 0.08, YEL[0] + 0.15, YEL[0] + 0.22):     # 線状のでこぼこ（3本の長い線）
-        boxat(x0, x1, yy - 0.012, yy + 0.012, 0.012, 0.02, dot, "tline")
+    # 参考元のように、黄色は太い1本の帯（でこぼこの線は描かない）
     # 退避スペース：床の下の支え壁（奥へ RECESS）
     boxat(x0, x1, -RECESS - 0.3, -RECESS, TRACK_Z, -SLAB, toon("recess_wall", (0.36, 0.36, 0.35)), "recess_wall")
     # 線路：床、まくら木、レール
@@ -281,7 +288,7 @@ def station(doors=False, x0=-LEN / 2, x1=LEN / 2, columns=True, benches=(), butt
         boxat(xx - 1.4, xx + 1.4, TUNNEL_Y - 0.04, TUNNEL_Y, 0.4, 1.9, toon("adframe", (0.75, 0.75, 0.74)), "adframe")
         boxat(xx - 1.3, xx + 1.3, TUNNEL_Y - 0.06, TUNNEL_Y - 0.04, 0.5, 1.8, toon(f"ad{c}", c, 0.6, c, 0.25), "ad")
     # 天井（ホームの上）と蛍光灯
-    boxat(x0, x1, WALL_Y, 0.8, CEIL, CEIL + 0.3, toon("ceiling", (0.72, 0.72, 0.70)), "ceiling")
+    boxat(x0, x1, WALL_Y, 0.8, CEIL, CEIL + 0.3, toon("ceiling", (0.36, 0.37, 0.39)), "ceiling")
     boxat(x0, x1, 0.8, TUNNEL_Y, CEIL + 0.9, CEIL + 1.1, toon("ceiling2", (0.30, 0.30, 0.30)), "ceiling2")
     lamp = flat("lamp", (1.0, 1.0, 0.97), 1.6)
     for k in range(int((x1 - x0) / 3)):

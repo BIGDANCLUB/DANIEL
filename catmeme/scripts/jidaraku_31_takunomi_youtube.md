@@ -1,6 +1,6 @@
 # 自堕落シリーズ #31 宅飲み豪遊：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/jidaraku_31_takunomi.mp4
-- サムネ：thumbs/jidaraku_31_takunomi_thumb_final.png（12/6：札「30代独身男性」・「日曜日、宅飲み豪遊」・夜の部屋。猫は仮＝府中の猫）
+- サムネ：thumbs/jidaraku_31_takunomi_thumb_final.png（12/6：札「30代独身男性」・「日曜日、宅飲み豪遊」・背景は宅飲みセットの写真・おちょこを掲げる猫（12/6 ユーザー提供））
 - 作り：#29 府中・#30 串カツと同じ（jidaraku.STYLE = "ref2"）
 - 固定コメント案：「刺身は値引きされた分だけうまくなる」この定理に名前を付けてください
 

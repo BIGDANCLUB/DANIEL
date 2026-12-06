@@ -49,6 +49,8 @@ def parse(ep):
 
 def expand_slides(ep, cuts):
     """#SLIDE の cut に、スライドの各行の読み上げを items として入れる。"""
+    if not any("slide" in c for c in cuts):
+        return cuts
     sl = json.load(open(os.path.join(ep, "slides.json"), encoding="utf-8"))
     for c in cuts:
         if "slide" not in c:

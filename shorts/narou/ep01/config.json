@@ -7,32 +7,32 @@
   "fps": 30,
   "voices": {
     "N": {
-      "gemini": "Iapetus",
+      "gemini": "Charon",
       "name": "ボルグ（語り）",
       "style": "# AUDIO PROFILE\n45歳の男性。王宮の竜舎番。低めで落ち着いた、誠実で温かい声。\n## THE SCENE\n異世界の物語を一人称（俺）で語る YouTube の漫画動画。\n### DIRECTOR'S NOTES\n淡々と、でも感情がにじむ語り。怒らない。聞き取りやすく、はっきり。"
     },
     "ボルグ": {
-      "gemini": "Iapetus",
+      "gemini": "Charon",
       "name": "ボルグ（セリフ）",
       "style": "# AUDIO PROFILE\n45歳の男性。控えめで実直、やさしい。\n### DIRECTOR'S NOTES\n会話のセリフ。語りより少し生っぽく。"
     },
     "ケチャール": {
-      "gemini": "Fenrir",
+      "gemini": "Enceladus",
       "name": "ケチャール（竜舎長）",
       "style": "# AUDIO PROFILE\n28歳の若い貴族の男性。宰相の甥。高めで鼻にかかった、いばった声。\n### DIRECTOR'S NOTES\n人を見下して笑う。追いつめられると情けなく裏返る。大げさに。"
     },
     "グラウ": {
-      "gemini": "Gacrux",
+      "gemini": "Erinome",
       "name": "グラウ（年寄りの竜・人の姿）",
       "style": "# AUDIO PROFILE\n何百年も生きた竜が人の姿になった女性。低めで威厳のある、落ち着いた声。\n### DIRECTOR'S NOTES\n古風な話し方（我、〜ぬ）。ボルグにだけ少しすねたように温かい。"
     },
     "国王": {
-      "gemini": "Alnilam",
+      "gemini": "Algieba",
       "name": "国王",
       "style": "# AUDIO PROFILE\n50代後半の国王。重みのある、威厳と温かみのある男性の声。"
     },
     "ピピ": {
-      "gemini": "Leda",
+      "gemini": "Achird",
       "name": "ピピ（12歳の見習い）",
       "style": "# AUDIO PROFILE\n12歳の男の子。元気で素直、少し高い声。"
     },
@@ -42,7 +42,7 @@
       "style": "# AUDIO PROFILE\n50代の男性商人。ねっとりした、へつらう声。"
     },
     "騎士": {
-      "gemini": "Achird",
+      "gemini": "Puck",
       "name": "騎士",
       "style": "# AUDIO PROFILE\n若い騎士の男性。はきはきした声。"
     },

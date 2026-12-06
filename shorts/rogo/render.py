@@ -62,19 +62,39 @@ def tokens(col):
 
 
 def wrap(text, maxc):
-    """'/' で列に分け、長すぎる列は読点のあとか maxc で折る。"""
+    """'/' で列に分け、長すぎる列は自然な切れ目で折る。
+    ①読点・句点のあと ②「を・に・が・は・で・の・と・も・へ」のあと ③長さをそろえた位置、の順に探す。
+    2〜3字だけが次の列に残らないようにする。"""
     cols = []
     for part in text.split("/"):
         while len(tokens(part)) > maxc:
             tk = tokens(part)
-            cut = None
+            ends = []
             n = 0
-            for j, (k, s) in enumerate(tk[:maxc]):
-                n += len(s)
-                if s in "、。" and j >= maxc // 2:
-                    cut = n
+            for _, s0 in tk:
+                n += len(s0)
+                ends.append(n)
+            ncols = -(-len(tk) // maxc)
+            per = -(-len(tk) // ncols)
+            cut = None
+            # ① 読点・句点（いちばん後ろのもの）
+            for j in range(min(maxc, len(tk)) - 1, 1, -1):
+                if tk[j][1] in "、。" and len(tk) - (j + 1) >= 3:
+                    cut = ends[j]
+                    break
+            # ② 助詞のあと（長さをそろえた位置にいちばん近いもの）
             if cut is None:
-                cut = sum(len(s) for _, s in tk[:maxc])
+                best = None
+                for j in range(2, min(maxc, len(tk) - 3)):
+                    if tk[j][1] in "をにがはでのともへ" and tk[j + 1][1] not in "、。」』）ーぁぃぅぇぉっゃゅょ？！…":
+                        d = abs((j + 1) - per)
+                        if best is None or d < best[0]:
+                            best = (d, ends[j])
+                if best:
+                    cut = best[1]
+            # ③ 長さをそろえる
+            if cut is None:
+                cut = ends[per - 1]
             # 数字の途中では折らない
             while 0 < cut < len(part) and part[cut].isdigit() and part[cut - 1].isdigit():
                 cut -= 1

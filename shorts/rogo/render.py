@@ -633,7 +633,9 @@ def make_audio(ep, tl, cfg, out):
     if cfg.get("clock", True):
         tick = np.zeros(int(0.05 * sr), np.float32)
         tt = np.arange(len(tick)) / sr
-        tick = (np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 180) + 0.5 * np.sin(2 * np.pi * 1200 * tt) * np.exp(-tt * 120)) * 0.35
+        # 低く短い「コッ」という木の音（高い音は耳ざわりなので避ける）
+        f1 = cfg.get("clock_hz", 700)
+        tick = (np.sin(2 * np.pi * f1 * tt) * np.exp(-tt * 140) + 0.4 * np.sin(2 * np.pi * f1 * 0.5 * tt) * np.exp(-tt * 90)) * cfg.get("clock_gain", 0.12)
         first_voice = min(it["t"] for c in tl["cuts"] for it in c["items"] if "t" in it)
         tsec = 0.4
         while tsec < first_voice + 3.5:

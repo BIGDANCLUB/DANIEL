@@ -256,6 +256,13 @@ IMAGES = [
 ]
 
 POS = {}
+# 絵が届いたあと、Gemini で読んだ顔の位置（tools/face_pos.py → face_pos.json）で上書きする
+_fp = os.path.join(HERE, "face_pos.json")
+if os.path.exists(_fp):
+    for _iid, _d in json.load(open(_fp, encoding="utf-8")).items():
+        for _who, _v in (_d or {}).items():
+            if _v:
+                POS.setdefault(_iid, {})[_who] = [round(_v[0], 3), round(_v[1], 3), round(max(1.0, _v[2] * 540 / 120), 2)]
 
 
 def used_ids():

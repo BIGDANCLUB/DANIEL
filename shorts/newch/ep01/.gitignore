@@ -1,0 +1,5 @@
+# 絵は Google ドライブにある（422MB あるので git には入れない。gdrive_pull.py で取りこむ）
+images/*.png
+images/*.jpg
+story.log
+__pycache__/

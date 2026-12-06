@@ -1,6 +1,9 @@
 {
   "title": "冬の酒蔵で住みこみ",
-  "size": [1920, 1080],
+  "size": [
+    1920,
+    1080
+  ],
   "fps": 30,
   "voices": {
     "N": {
@@ -48,8 +51,14 @@
   "gap_cut": 0.9,
   "xfade": 0.5,
   "bgm_plan": [
-    {"file": "hi_piano_free.mp3", "from": null},
-    {"file": "hi_heartwarming1.mp3", "from": "図書館で見つけた求人"}
+    {
+      "file": "hi_piano_free.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": "図書館で見つけた求人"
+    }
   ],
   "bgm_rel_db": -16.5,
   "bgm_xfade": 3.0,
@@ -60,5 +69,6 @@
   "pan": true,
   "clips": true,
   "pan_scale": 1.16,
-  "zoom_amount": 0.14
+  "zoom_amount": 0.14,
+  "clock": false
 }

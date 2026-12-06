@@ -1,0 +1,213 @@
+{
+  "id": "newch_ep01",
+  "title": "住みこみ還暦ものがたり 第1話（冬の酒蔵）H3 計画（秒数：見込み（声ができたら作り直す））",
+  "format": {
+    "h3": {
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "rules": "1本12秒まで・フレーム数は17k+5・24fps。LoRA lightx2v 4 step、chest/expressive/add_style は False、音楽なし。真っ黒なら seed を変えて2回まで。",
+  "sections": [
+    {
+      "id": "A01_kura_dawn_snow",
+      "label": "つかみ：夜明け前の雪の酒蔵（雪・湯気）",
+      "duration": 8.0,
+      "frames": 192,
+      "video_prompt": "Static wide shot. Snow falls gently over the brewery, white steam rises and drifts from the roof vent into the dark blue sky, the warm window lights flicker softly. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet snowy night before dawn, soft wind, faint hiss of steam, without intelligible words or music.",
+      "start_in_video": "0:00",
+      "cut_seconds": 7.2
+    },
+    {
+      "id": "A02_koshiki_steam",
+      "label": "つかみ：甑から湯気が立ちのぼる",
+      "duration": 10.12,
+      "frames": 243,
+      "video_prompt": "Static camera with a very slow push-in. Thick white steam billows up from the huge wooden rice steamer and swirls toward the dark beams, the bare bulb sways slightly. Movement starts immediately in the first frame.",
+      "soundscape": "Inside a brewery, roaring steam, bubbling water, creaking wood, without intelligible words or music.",
+      "start_in_video": "0:07",
+      "cut_seconds": 9.0
+    },
+    {
+      "id": "A04_shigeru_in_steam",
+      "label": "つかみ：湯気の中を米を運ぶ茂",
+      "duration": 5.88,
+      "frames": 141,
+      "video_prompt": "Static camera. The old man walks slowly forward through the clouds of steam carrying the cloth bundle of steamed rice on his shoulder, steam swirling around him. Movement starts immediately in the first frame.",
+      "soundscape": "Footsteps of rubber boots on a wet floor, hissing steam, without intelligible words or music.",
+      "start_in_video": "0:26",
+      "cut_seconds": 4.9
+    },
+    {
+      "id": "A06_first_drop",
+      "label": "つかみ：細い口から新酒が流れ落ちる（後半の初しぼりでも使う）",
+      "duration": 7.29,
+      "frames": 175,
+      "video_prompt": "Static extreme close-up. Crystal-clear sake keeps flowing in a thin stream from the small spout, droplets sparkle and ripples spread in the vessel below. Movement starts immediately in the first frame.",
+      "soundscape": "Gentle trickling liquid in a quiet room, without intelligible words or music.",
+      "start_in_video": "0:36, 17:58",
+      "cut_seconds": 6.6
+    },
+    {
+      "id": "A07_mai_offers_cup",
+      "label": "つかみ：舞が杯を差し出す（後半でも使う）",
+      "duration": 5.17,
+      "frames": 124,
+      "video_prompt": "Static camera. The young woman slowly holds the small white cup out a little further toward the old man and smiles shyly; the old man looks at it. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet brewery room tone, faint dripping, without intelligible words or music.",
+      "start_in_video": "0:43, 18:09",
+      "cut_seconds": 4.3
+    },
+    {
+      "id": "A08_shigeru_sip",
+      "label": "つかみ：茂が杯を口に運ぶ（後半でも使う）",
+      "duration": 6.58,
+      "frames": 158,
+      "video_prompt": "Static close-up. The old man slowly raises the small cup to his lips, sips, then lowers it and closes his eyes with a quiet smile. Movement starts immediately in the first frame.",
+      "soundscape": "Near silence, a soft breath, without intelligible words or music.",
+      "start_in_video": "0:47, 18:22",
+      "cut_seconds": 5.4
+    },
+    {
+      "id": "A11_kasujiru_steam",
+      "label": "つかみ：粕汁の湯気",
+      "duration": 4.46,
+      "frames": 107,
+      "video_prompt": "Static close-up. Warm steam rises and curls from the bowl of white soup, the surface shimmers slightly. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet kitchen, faint simmering pot, without intelligible words or music.",
+      "start_in_video": "1:03",
+      "cut_seconds": 3.5
+    },
+    {
+      "id": "A13_kura_night_snow",
+      "label": "つかみ：雪の夜の酒蔵の入口（杉玉）",
+      "duration": 7.29,
+      "frames": 175,
+      "video_prompt": "Static shot. Snow falls steadily in front of the brewery entrance, the cedar ball sways very slightly, the lantern light flickers. Movement starts immediately in the first frame.",
+      "soundscape": "Silent snowy night, soft wind, without intelligible words or music.",
+      "start_in_video": "1:11",
+      "cut_seconds": 6.6
+    },
+    {
+      "id": "B10_stove_fire",
+      "label": "団地：石油ストーブの炎",
+      "duration": 9.42,
+      "frames": 226,
+      "video_prompt": "Static close-up. The orange flame inside the kerosene stove flickers and dances, faint steam rises from the kettle spout. Movement starts immediately in the first frame.",
+      "soundscape": "Soft roar of a kerosene stove, a ticking clock, without intelligible words or music.",
+      "start_in_video": "2:08",
+      "cut_seconds": 8.8
+    },
+    {
+      "id": "D02_train_window_snow",
+      "label": "電車の窓の外を雪景色が流れる",
+      "duration": 8.71,
+      "frames": 209,
+      "video_prompt": "Static camera inside the train. Snowy fields and mountains glide past the window from right to left, snowflakes streak by. Movement starts immediately in the first frame.",
+      "soundscape": "Rhythmic train wheels, muffled carriage hum, without intelligible words or music.",
+      "start_in_video": "6:17",
+      "cut_seconds": 7.4
+    },
+    {
+      "id": "D03_snow_station",
+      "label": "雪の駅に降りる茂",
+      "duration": 7.29,
+      "frames": 175,
+      "video_prompt": "Static wide shot. Snow falls gently, the old man steps down from the train into the deep snow, his breath puffs white. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet rural station, falling snow, a train door, without intelligible words or music.",
+      "start_in_video": "6:24",
+      "cut_seconds": 6.6
+    },
+    {
+      "id": "D14_kasujiru_close",
+      "label": "はじめての夕飯：粕汁の湯気",
+      "duration": 11.54,
+      "frames": 277,
+      "video_prompt": "Static close-up. Steam rises from the bowl of sake-lees soup, a piece of daikon shifts slightly in the broth. Movement starts immediately in the first frame.",
+      "soundscape": "Warm kitchen, quiet chatter-free room tone, simmering, without intelligible words or music.",
+      "start_in_video": "7:33",
+      "cut_seconds": 12.3
+    },
+    {
+      "id": "G02_rice_washing",
+      "label": "冷たい水で米を洗う",
+      "duration": 7.29,
+      "frames": 175,
+      "video_prompt": "Static camera. Icy water churns as the old man's hands wash the rice in the tub, bubbles and ripples spread, his breath is white. Movement starts immediately in the first frame.",
+      "soundscape": "Splashing cold water, quiet brewery, without intelligible words or music.",
+      "start_in_video": "10:11",
+      "cut_seconds": 6.2
+    },
+    {
+      "id": "G08_kura_steam_full",
+      "label": "湯気でまっ白な蔵",
+      "duration": 6.58,
+      "frames": 158,
+      "video_prompt": "Static wide shot. Thick steam rolls slowly through the brewery, figures in white move as faint silhouettes through it, light beams shift. Movement starts immediately in the first frame.",
+      "soundscape": "Hissing steam, muffled footsteps, without intelligible words or music.",
+      "start_in_video": "10:48",
+      "cut_seconds": 5.4
+    },
+    {
+      "id": "G22_bath_window_snow",
+      "label": "風呂の窓の外で雪が降る",
+      "duration": 5.88,
+      "frames": 141,
+      "video_prompt": "Static shot. Snow falls silently outside the small frosted window, steam drifts slowly across the glass. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet bathroom, a drop of water, soft wind outside, without intelligible words or music.",
+      "start_in_video": "12:17",
+      "cut_seconds": 4.9
+    },
+    {
+      "id": "I03_footbath",
+      "label": "駅前の足湯（湯気）",
+      "duration": 5.17,
+      "frames": 124,
+      "video_prompt": "Static shot. Steam rises from the hot water of the footbath, ripples move on the surface, light snow drifts down. Movement starts immediately in the first frame.",
+      "soundscape": "Trickling hot water, quiet town, without intelligible words or music.",
+      "start_in_video": "14:15",
+      "cut_seconds": 3.9
+    },
+    {
+      "id": "J12_cooling_pipe",
+      "label": "夜：タンクを冷やす（水が流れる）",
+      "duration": 8.0,
+      "frames": 192,
+      "video_prompt": "Static camera. Icy water rushes through the clear hoses, frost glitters on the tank, the woman and the old man tighten the cooling jacket. Movement starts immediately in the first frame.",
+      "soundscape": "Rushing water in hoses, hum of a chiller, without intelligible words or music.",
+      "start_in_video": "16:47",
+      "cut_seconds": 6.9
+    },
+    {
+      "id": "L11_wave_snow",
+      "label": "最後の日：雪の中で手をふる健太と舞",
+      "duration": 8.0,
+      "frames": 192,
+      "video_prompt": "Static shot. The young man and the woman wave goodbye in the falling snow, their breath white, snow drifting. Movement starts immediately in the first frame.",
+      "soundscape": "Soft falling snow, distant footsteps, without intelligible words or music.",
+      "start_in_video": "19:57",
+      "cut_seconds": 6.9
+    },
+    {
+      "id": "N12_shigeru_window_spring",
+      "label": "春の窓辺の茂",
+      "duration": 7.29,
+      "frames": 175,
+      "video_prompt": "Static shot. A gentle spring breeze moves the curtain, distant cherry blossom petals drift by, the old man smiles softly. Movement starts immediately in the first frame.",
+      "soundscape": "Spring breeze, birds chirping, without intelligible words or music.",
+      "start_in_video": "21:45",
+      "cut_seconds": 6.7
+    },
+    {
+      "id": "O01_endcard",
+      "label": "終わり画面：手をふる案内役",
+      "duration": 10.83,
+      "frames": 260,
+      "video_prompt": "Static camera. The cheerful old man waves his right hand side to side and smiles warmly, nodding slightly. The right half of the frame stays still. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet bright room, without intelligible words or music.",
+      "start_in_video": "21:52",
+      "cut_seconds": 10.1
+    }
+  ]
+}

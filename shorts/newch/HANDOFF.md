@@ -82,3 +82,7 @@
 - 参考動画4本の「動く絵」の分析：`ref/MOTION_SUMMARY.md`（AI で人物を動かすのは最初の約1分に集中）
 - 第1話：`ep01/script.txt`（台本・約20分・206カット）、`ep01/images.py` → `prompts.md`（絵199枚＋サムネ2枚）・`images.json`、`config.json`（声の割り当て）
 - 次：ユーザーが台本を確認 → story.py 等を newch にコピーして声 → 時間割 → H3 計画（最初の1分＋ところどころ）
+- 2026-12-06：道具を narou からコピー（story.py / gemini_voice.py / render.py / thumb.py / gdrive_pull.py / audition.py。../bgm・../tts_gemini.py をそのまま使う）
+  - 絵：ドライブ https://drive.google.com/drive/folders/1L1bYmR9mu2ju9NS_TFGW-29pq6AScVru の中のフォルダ「１」（ID 1ghUg9mS7dHfFy_vfABLmRcGNnDF0Ff7N）から 188 枚。**A01〜A13 の13枚がまだない**
+  - 声：Gemini TTS の1日の上限で止まった → 上限が空いたら `python3 story.py ep01`
+  - H3 計画：`ep01/h3/make_episode.py` → `episode.json`（20本・見込み約150秒）、手順は `ep01/h3/README.md`。声ができたら make_episode.py を再実行して秒数を確定

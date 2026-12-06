@@ -19,7 +19,7 @@ if __name__ == "__main__":
     S.ink(1.5)
     w = S.person((0, 0, 0), 0, S.HM.ANIME, "w")
     sc = bpy.context.scene
-    K.W.render_setup(os.path.join(out, "a_####.png"), 1, 1, res=S.RES, samples=5)
+    K.W.render_setup(os.path.join(out, "a_####.png"), 1, 1, res=tuple(int(x) for x in os.environ.get("RES", "540x960").split("x")), samples=5)
     sc.view_settings.view_transform = 'Standard'
     sc.view_settings.look = 'None'
     sc.render.film_transparent = True
@@ -31,8 +31,8 @@ if __name__ == "__main__":
     shots = [("front", (0, 3.8, 0.85), (0, 0, 0.85), 40, 0), ("side", (-3.8, 0, 0.85), (0, 0, 0.85), 40, 0),
              ("back", (0, -3.8, 0.85), (0, 0, 0.85), 40, 0), ("q34", (2.6, 3.4, 1.2), (0, 0, 0.95), 40, 0)]
     for i in range(4):
-        shots.append((f"face{i}", (0, 1.0, 1.56), (0, 0, 1.54), 85, i))
-    shots.append(("face34", (0.65, 0.8, 1.57), (0, 0, 1.54), 85, 0))
+        shots.append((f"face{i}", (0, 1.0, 1.45), (0, 0, 1.45), 85, i))
+    shots.append(("face34", (0.65, 0.8, 1.46), (0, 0, 1.45), 85, 0))
     for nm, loc, tgt, lens, ex in shots:
         cam.location = loc
         cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()

@@ -12,7 +12,7 @@ COL = {"赤": (225, 20, 30), "青": (20, 60, 210), None: (15, 15, 15)}
 _fc = {}
 
 
-WEIGHT = "ExtraBold"   # Black より少し細く（ユーザー指示 2026-12-07）
+WEIGHT = 900   # 太さ。Black（900）・太らせる加工なし。ExtraBold は細すぎ、Black+加工は太すぎだった（2026-12-07）
 
 
 def font(size, weight=None):
@@ -20,7 +20,10 @@ def font(size, weight=None):
     k = (size, weight)
     if k not in _fc:
         f = ImageFont.truetype(FONT, size, layout_engine=ImageFont.Layout.RAQM)
-        f.set_variation_by_name(weight)
+        if isinstance(weight, (int, float)):
+            f.set_variation_by_axes([weight])
+        else:
+            f.set_variation_by_name(weight)
         _fc[k] = f
     return _fc[k]
 

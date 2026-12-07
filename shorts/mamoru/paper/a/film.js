@@ -52,12 +52,12 @@ const SC = {
     m.autoHeading = true;
     w.useCamera(shots([
       { from: 0, cam: (u) => V([at[0], 1.6, at[1] - 1.2], Math.PI - 0.35 + 0.1 * u, 16, 15 - 2 * u, [at[0], 1.6, at[1] - 0.6]) },
-      { from: 1.9, cam: (u) => V([at[0] - 6, 2.2, -2.5], -2.2 + 0.15 * u, 22, 26 - 3 * u, [at[0], 1.6, at[1] - 0.6]) },
+      { from: 1.9, cam: (u) => V([at[0] - 2, 2.0, at[1] - 1.4], -1.65 + 0.1 * u, 20, 20 - 2 * u, [at[0], 1.7, at[1] - 0.6]) },
       { from: 3.6, cam: (u) => V([M1[0] - 2, 2.0, M1[1] + 1.5], 1.2 - 0.1 * u, 30, 22, [M1[0], 1.8, M1[1]]) },
       { from: 4.8, cam: (u) => V([at[0], 3.0, at[1] - 0.6], Math.PI - 0.05, 6, 9 - 1.5 * u, [at[0], 3.0, at[1] - 0.6]) },
     ]));
     return { w, start: () => { mi.pose = 'M04'; mi.stand(); m.stand(); mi.lean.reset(0.12); m.pose = 'push'; m.swap('cut'); },
-      cues: [[3.65, () => { m.pose = null; m.swap('flip'); }]],
+      cues: [[1.9, () => { mi.pose = 'M03'; mi.swap('cut'); mi.lean.reset(0.06); }], [3.65, () => { m.pose = null; m.swap('flip'); }], [4.8, () => { mi.pose = 'M04'; mi.swap('cut'); mi.lean.reset(0.1); }]],
       actors: [mi, m] };
   },
   // ---- 4 男がホームドアのないホームを、左右を見ながら歩く。カメラは前から下がる ----
@@ -111,11 +111,11 @@ const SC = {
   },
   // ---- 8 混んだホーム：うしろにすき間なく人が並ぶ（黒い男もまぎれる） ----
   async s08_crowd() {
-    const line = [[W0[0] - 0.4, 6.1], [W0[0] + 0.5, 7.4], [W0[0] - 0.6, 8.7], [W0[0] + 1.6, 5.4], [W0[0] - 1.8, 5.2], [W0[0] + 2.6, 7.0], [W0[0] - 2.6, 8.2]];
+    const line = [0, 1, 2, 3, 4, 5].map((k) => [W0[0] + (k % 2 ? 0.12 : -0.1), W0[1] + 2.4 + k * 1.15]);   // 先頭の水無瀬、男、そのうしろに1列
     const w = await buildWorld({ people: [...line.map(([x, z]) => [x, z]), [16, 4.0], [21, 5.0], [-9, 4.0]], pigeons: [[-14, 3]] });
-    const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] + 0.3, W0[1] + 1.3], FACE_TRACK);
+    const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0], W0[1] + 1.2], FACE_TRACK);
     mi.pose = 'M08';
-    w.useCamera((t) => V([W0[0], 2.4, W0[1] + 2.5], -0.6 + 0.08 * ease(t / DUR), 36, 26 - 2 * ease(t / DUR), [W0[0], 1.8, W0[1] + 1]));
+    w.useCamera((t) => V([W0[0], 2.2, W0[1] + 3.6], -1.2 + 0.1 * ease(t / DUR), 30, 25 - 2 * ease(t / DUR), [W0[0], 1.8, W0[1] + 1.5]));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
   // ---- 9 壁ぎわのベンチに座って待つ（ベンチのうしろに沈む＝座る） ----
@@ -165,7 +165,7 @@ const SC = {
     mi.autoHeading = false;
     mi.path = [[cap(2) - 0.2, W0[0], -3.2], [cap(5) + 0.2, W0[0], -0.7]];
     w.useCamera(shots([
-      { from: 0, cam: (u) => V([W0[0], 1.0, -1.4], -0.15, 30, 15 - 1.5 * u, [W0[0], 0.5, -1.4]) },
+      { from: 0, cam: (u) => V([W0[0], 0.2, -2.0], -0.1, 72, 15 - 1.5 * u, [W0[0], 0.2, -2.0]) },
       { from: cap(6) - 0.1, cam: (u) => V([-4.4, 3.4, 5.3], -0.35, 18, 11 - 1.5 * u, [-4.4, 3.3, 5.3]) },
     ]));
     return { w, start: () => { mi.pose = 'M04'; mi.stand(); mi.shown.h.reset(0); },

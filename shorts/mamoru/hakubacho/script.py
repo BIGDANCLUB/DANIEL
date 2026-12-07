@@ -3,7 +3,7 @@ text の「/」は字幕の切れ目（1〜2語ずつ）。red=True は赤い字
 
 LINES = [
     dict(scene="s01_open", text="駅で/後ろに/並んでいるのは/ただの/乗客だ、/でも"),
-    dict(scene="s02_push", text="11月30日の夜、/東京の/地下の駅で、/19歳の/大学生が、/後ろから/押された", red=True),
+    dict(scene="s02_push", text="11月30日の夜、/東京・馬喰町の/地下の駅で、/19歳の/大学生が、/後ろから/押された", red=True, kana=None),
     dict(scene="s03_rewind", text="", rewind=1.8),
     dict(scene="s04_choose", text="押した男は、/ホームドアのない/駅を、/わざと/選んでいた"),
     dict(scene="s04b_other", text="その日、/ドアのない/別の駅にも、/立ち寄っていた"),

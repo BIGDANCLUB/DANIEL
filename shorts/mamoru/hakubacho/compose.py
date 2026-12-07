@@ -68,7 +68,15 @@ class Frames:
             return Image.new("RGB", (W, H), (40, 40, 44)), lf
         best = min(fs, key=lambda f: (abs(f - lf), f > lf))
         im = Image.open(os.path.join(self.root, scene, f"f_{best:04d}.png")).convert("RGB").resize((W, H), Image.LANCZOS)
-        im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.08)).enhance(1.0)
+        if os.environ.get("GRADE") == "paper":     # 紙の画：明るく、赤茶をおさえる（暗い所を持ち上げ、少し青へ）
+            a = np.asarray(im).astype(np.float32) / 255
+            a = a ** 0.68 * 1.1
+            a = a * np.array([0.94, 1.0, 1.08], np.float32)
+            m = a.mean(axis=2, keepdims=True)
+            a = m + (a - m) * 0.9
+            im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+        else:
+            im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.08)).enhance(1.0)
         return im, best
 
     def nframes(self, scene):
@@ -141,7 +149,7 @@ def caption(g, t):
         draw_cap(g, L, s)
 
 
-def date_box(g, s="11月30日 夜"):
+def date_box(g, s="11月30日 夜　JR馬喰町駅"):
     """左上の時間の札（白い角丸の箱に黒い太字）。"""
     f = font(46, 900)
     w = int(f.getlength(s)) + 44
@@ -276,28 +284,28 @@ def render_video(root, out_png_dir):
 def train_horn(dur=1.1):
     t = np.arange(int(dur * SR)) / SR
     x = np.zeros_like(t)
-    for f in (370, 466):
+    for f in (370, 466):                       # 角ばった波はやめて、丸い音（sin と弱い倍音）
         ph = 2 * np.pi * f * t
-        x += np.sign(np.sin(ph)) * 0.3 + np.sin(ph) * 0.5
-    env = np.minimum(1, t / 0.05) * np.minimum(1, (dur - t) / 0.2)
-    return HC.lp_fast(x, 2500) * env * 0.6
+        x += np.sin(ph) * 0.5 + np.sin(2 * ph) * 0.08
+    env = np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 0.35)
+    return HC.lp_fast(x, 1400) * env * 0.4
 
 
 def tape_rewind(dur):
     """テープの早戻し：キュルキュル（高い音が速くゆれる）＋シャー。"""
     t = np.arange(int(dur * SR)) / SR
-    f = 1700 + 900 * np.sin(2 * np.pi * 7 * t) + 500 * np.sin(2 * np.pi * 13 * t)
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t))
-    x += HC.hp_fast(HC.noise(dur, 5), 2500) * 0.35
-    env = np.minimum(1, t / 0.08) * np.minimum(1, (dur - t) / 0.15)
-    return x * env * 0.35
+    f = 700 + 300 * np.sin(2 * np.pi * 5 * t) + 150 * np.sin(2 * np.pi * 11 * t)     # 低めのやわらかいキュルキュル
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t))
+    x += HC.lp_fast(HC.hp_fast(HC.noise(dur, 5), 600), 2200) * 0.15
+    env = np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 0.25)
+    return HC.lp_fast(x, 1800) * env * 0.2
 
 
-def beep(n=3, f=1250, on=0.12, off=0.1):
+def beep(n=3, f=880, on=0.14, off=0.12):
     out = []
     for _ in range(n):
         t = np.arange(int(on * SR)) / SR
-        out.append(np.sign(np.sin(2 * np.pi * f * t)) * 0.25)
+        out.append(np.sin(2 * np.pi * f * t) * np.minimum(1, t / 0.01) * np.minimum(1, (on - t) / 0.03) * 0.18)
         out.append(np.zeros(int(off * SR)))
     return HC.lp_fast(np.concatenate(out), 4000)
 
@@ -312,7 +320,7 @@ def steps(put, t0, t1, every=0.48, vol=0.35, seed=0):
     k = 0
     t = t0
     while t < t1:
-        put(HC.clack(seed + k) * 0.8 + HC.thud(seed + k, 110, 0.12) * 0.3, t, vol * 1.4)
+        put(HC.lp_fast(HC.clack(seed + k) * 0.5 + HC.thud(seed + k, 110, 0.12) * 0.5, 1800), t, vol * 0.8)   # 足音：やわらかく小さく
         t += every
         k += 1
 
@@ -338,7 +346,7 @@ def sfx(put):
     put(HC.swish(0.5, 11), tp - 0.7, 0.5)
     put(HC.whoosh(0.4, 12), tp - 0.1, 0.9)
     put(HC.thud(13, 85, 0.45), tp + 0.05, 1.4)
-    put(HC.bang(15), tp + 0.05, 0.6)
+    put(HC.bang(15), tp + 0.05, 0.25)
     put(HC.swish(0.6, 14), tp + 0.1, 0.6)
     # s02：ゆっくり傾く（低いうなり）、電車が近づく（ゴー）、警笛、男が去る足音、ライトが強くなる
     a = st["s02_push"]
@@ -427,7 +435,8 @@ def mix():
     # 声が出ている間は BGM を少し下げる
     env = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     duck = 1 - 0.35 * np.clip(env * 3, 0, 1)
-    out = voice * 1.0 + fx * 0.7 + bgm * 0.55 * duck
+    fx = HC.lp_fast(fx, 3200)                  # 効果音は高い所を落として、耳ざわりにしない
+    out = voice * 1.0 + fx * 0.45 + bgm * 0.55 * duck
     out = HC.limiter(out)
     out = HC.loudness_to(out, -14.0)
     return out

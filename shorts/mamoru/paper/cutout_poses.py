@@ -1,4 +1,4 @@
-"""ポーズの絵（ref/anime/poses/01〜16.png）を切り抜いて cut/M01〜M16.png に。足の位置も feet.json に足す。"""
+"""ポーズの絵（ref/anime/poses/001〜112.png）を切り抜いて cut/M01〜M112.png に。足の位置も feet.json に足す。"""
 import json
 import os
 
@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "ref", "anime", "poses")
 feet = json.load(open(os.path.join(HERE, "cut", "feet.json")))
-for i in range(1, 17):
-    im = Image.open(os.path.join(SRC, f"{i:02d}.png")).convert("RGB")
+for i in range(1, 113):
+    im = Image.open(os.path.join(SRC, f"{i:03d}.png")).convert("RGB")
     a = np.array(im).astype(int)
     white = (a.min(-1) > 228)
     fill = Image.fromarray((white * 255).astype(np.uint8)).copy()   # copy：numpy と共有のままだと塗れない

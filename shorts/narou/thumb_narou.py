@@ -12,7 +12,11 @@ COL = {"赤": (225, 20, 30), "青": (20, 60, 210), None: (15, 15, 15)}
 _fc = {}
 
 
-def font(size, weight="Black"):
+WEIGHT = "ExtraBold"   # Black より少し細く（ユーザー指示 2026-12-07）
+
+
+def font(size, weight=None):
+    weight = weight or WEIGHT
     k = (size, weight)
     if k not in _fc:
         f = ImageFont.truetype(FONT, size, layout_engine=ImageFont.Layout.RAQM)
@@ -37,19 +41,19 @@ def runs(text):
 
 
 SQUASH = 0.92   # 少しだけ平体（つぶれて見えないよう控えめに）
-BOLD = 0.01     # 太らせるのは少しだけ
+BOLD = 0.0      # 太らせない
 
 
 def _adv(c, s):
     return font(s).getlength(c, direction="ttb", features=["vert"]) * SQUASH
 
 
-def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None):
+def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None, track=1.0):
     """縦書き1列。本当の縦組み（小さい「っ」・句読点の位置）＋平体＋太め。x は列の中心、y は上端"""
     for c, col in runs(text):
         s = int(fs * (scale if (scale and col) else 1))
         f = font(s)
-        bold = max(1, round(s * BOLD))
+        bold = round(s * BOLD)
         pad = stroke + bold + 4
         g = Image.new("RGBA", (s * 2 + pad * 2, s * 2 + pad * 2), (0, 0, 0, 0))
         gd = ImageDraw.Draw(g)
@@ -61,12 +65,12 @@ def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None):
                 stroke_width=bold, stroke_fill=COL[col])
         g = g.resize((g.width, round(g.height * SQUASH)), Image.LANCZOS)
         img.alpha_composite(g, (round(x - g.width / 2), round(y - pad * SQUASH)))
-        y += _adv(c, s)
+        y += _adv(c, s) * track
     return y
 
 
-def col_h(text, fs, scale=None):
-    return sum(_adv(c, int(fs * (scale if (scale and col) else 1))) for c, col in runs(text))
+def col_h(text, fs, scale=None, track=1.0):
+    return sum(_adv(c, int(fs * (scale if (scale and col) else 1))) * track for c, col in runs(text))
 
 
 def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
@@ -123,7 +127,7 @@ def main():
     cx = (bx0 + bx1) / 2 + gap / 2
     for i, c in enumerate(band["cols"]):
         h = col_h(c, fs)
-        vcol(img, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else band.get("top", 26), c, fs, stroke=band.get("stroke", 7), sfill="white")
+        vcol(img, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else band.get("top", 26), c, fs, stroke=band.get("stroke", 7), sfill="white", track=band.get("track", 1.06))
     # 吹き出し・ラベル（座標は画面全体）
     for b in t.get("bubbles", []):
         bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"))

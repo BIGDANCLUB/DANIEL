@@ -35,11 +35,15 @@ const CU = (x, z, az, y = 3.0, span = 1.2) => ({ ...V([x, y, z], az, 3, 9, [x, y
 const SC = {
   // ---- 1 つかみ：うしろから近づく男 → 横から、腕が上がり「でも」で押す ----
   async s01_open() {
-    const w = await buildWorld();
+    // 水無瀬のうしろに並ぶ乗客（電車を待つ列）
+    const line = [0, 1, 2, 3, 4].map((k) => [W0[0] + 0.4 + (k % 2 ? 0.12 : -0.1), W0[1] + 3.3 + k * 1.2, 0, true, 1.3]);
+    const w = await buildWorld({ people: [...line, [16, 4.0], [-12, 5.0]] });
     const mi = w.minase(W0, FACE_TRACK), m = w.man(M0);
     m.path = [[0, ...M0], [1.55, ...M1]];
     w.useCamera(shots([
-      { from: 0, cam: PUSH(1.42, 4, 12, [W0[0], W0[1], 3.15, 1.75], [W0[0], W0[1], 2.1, 4.4]) },
+      { from: 0, cam: PUSH(1.42, 4, 12, [W0[0], W0[1], 3.15, 1.75], [W0[0], W0[1], 3.0, 2.0]) },
+      // 「後ろに並んでいるのは」：横顔から引いて、うしろに並ぶ列を見せる
+      { from: 0.45, cam: PUSH(1.42, 4, 14, [W0[0], W0[1], 3.0, 2.0], [W0[0], W0[1] + 2.7, 2.0, 12], 12) },
       { from: 1.5, cam: (u) => { const tgt = [3.4 + 0.3 * u, 2.0, 3.6 - 0.3 * u]; return V(tgt, 1.42 - 0.06 * u, 30, 19 - 2 * u, [W0[0], 1.8, W0[1]]); } },
     ]));
     return { w, start: () => { mi.pose = 'M02'; mi.stand(); m.stand(); },

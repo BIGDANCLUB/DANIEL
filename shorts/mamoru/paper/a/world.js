@@ -213,10 +213,10 @@ export async function buildWorld(opts = {}) {
   const personPts = (w = 1.3, h = 3.5) => [[-w * 0.28, 0], [-w * 0.1, 0], [-w * 0.08, h * 0.42], [w * 0.08, h * 0.42], [w * 0.1, 0], [w * 0.28, 0], [w * 0.32, h * 0.5], [w * 0.5, h * 0.72], [w * 0.36, h * 0.8], [w * 0.16, h * 0.82], [w * 0.2, h * 0.94], [0, h], [-w * 0.2, h * 0.94], [-w * 0.16, h * 0.82], [-w * 0.36, h * 0.8], [-w * 0.5, h * 0.72], [-w * 0.32, h * 0.5]];
   const personPaint = (coat, legs) => (P) => { const { box } = P; P.fill(coat); P.felt(0.8); P.layer([[box.x0, box.y0], [box.x1, box.y0], [box.x1, box.y0 + box.h * 0.45], [box.x0, box.y0 + box.h * 0.45]], legs); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.92, box.w * 0.16, 0, 7); gg.fill(); }, '#e9c9a8'); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.96, box.w * 0.17, 0, Math.PI); gg.fill(); }, '#3a2a22'); P.innerShade('#2a1a10', { alpha: 0.3 }); };
   const COATS = [['#5f8a6a', '#6b5b4a'], ['#b8644e', '#33384a'], ['#4b5e8c', '#2e2e36'], ['#8a6a9a', '#3a3440'], ['#c49a4a', '#4a4038'], ['#6a7a8a', '#2e3a44']];
-  people = (opts.people || [[21.0, 3.8], [27.5, 4.6], [-14.0, 4.2]]).map(([x, z, h], i) => {
+  people = (opts.people || [[21.0, 3.8], [27.5, 4.6], [-14.0, 4.2]]).map(([x, z, h, must, yaw], i) => {
     const [coat, legs] = COATS[i % COATS.length];
-    if (!ok(x, z, 0.8, 3.6)) return null;
-    return H.popup(personPts(1.3, h || 3.5 - (i % 3) * 0.15), personPaint(coat, legs), { x, z });
+    if (!must && !ok(x, z, 0.8, 3.6)) return null;      // must：列の人など、話に要る乗客は消さない
+    return H.popup(personPts(1.3, h || 3.5 - (i % 3) * 0.15), personPaint(coat, legs), { x, z, yaw: yaw || 0 });
   });
 
     // 乗客の足もとに荷物

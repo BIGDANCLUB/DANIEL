@@ -70,7 +70,7 @@ class Frames:
         im = Image.open(os.path.join(self.root, scene, f"f_{best:04d}.png")).convert("RGB").resize((W, H), Image.LANCZOS)
         if os.environ.get("GRADE") == "paper":     # 紙の画：明るく、赤茶をおさえる（暗い所を持ち上げ、少し青へ）
             a = np.asarray(im).astype(np.float32) / 255
-            a = a ** 0.68 * 1.1
+            a = a ** 0.82 * 1.02     # 書き出し側も明るくしたので、ここは控えめに
             a = a * np.array([0.94, 1.0, 1.08], np.float32)
             m = a.mean(axis=2, keepdims=True)
             a = m + (a - m) * 0.9

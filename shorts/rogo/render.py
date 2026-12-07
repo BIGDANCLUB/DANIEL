@@ -86,7 +86,10 @@ def wrap(text, maxc):
             if cut is None:
                 best = None
                 for j in range(2, min(maxc, len(tk) - 3)):
-                    if tk[j][1] in "をにがはでのともへ" and tk[j + 1][1] not in "、。」』）ーぁぃぅぇぉっゃゅょ？！…":
+                    prev_h = j > 0 and "\u3041" <= tk[j - 1][1][-1:] <= "\u309f"
+                    next_h = "\u3041" <= tk[j + 1][1][:1] <= "\u309f"
+                    if (tk[j][1] in "をにがはでのともへ" and tk[j + 1][1] not in "、。」』）ーぁぃぅぇぉっゃゅょ？！…"
+                            and not (prev_h and next_h)):
                         d = abs((j + 1) - per)
                         if best is None or d < best[0]:
                             best = (d, ends[j])
@@ -161,9 +164,15 @@ def col_height(col, fs):
     return h
 
 
+def strip_commas(cols):
+    """字幕には読点をつけない（ユーザー指示）。列の区切りは残す。"""
+    out = [c.replace("、", "") for c in cols]
+    return [c for c in out if c]
+
+
 def narr_box(text, fs=42):
     """ナレーションの白い四角い枠（縦書き）。"""
-    cols = wrap(text, 12)
+    cols = strip_commas(wrap(text, 12))
     lp = fs * 1.32
     pad = int(fs * 0.38)
     th = max(col_height(c, fs) for c in cols)
@@ -183,7 +192,7 @@ def narr_box(text, fs=42):
 def bubble(text, fs=40):
     """吹き出し（白い楕円、縦書き）。"""
     cols = text.split("/")
-    cols = [c for part in cols for c in wrap(part, 10)]
+    cols = strip_commas([c for part in cols for c in wrap(part, 10)])
     lp = fs * 1.3
     th = max(col_height(c, fs) for c in cols)
     tw = lp * (len(cols) - 1) + fs

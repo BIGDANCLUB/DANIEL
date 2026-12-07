@@ -125,3 +125,34 @@ Upper body close-up from the chest up, front view, looking straight at the viewe
 ## 枚数のめやす
 - 必須：M01a〜c、M02a、M05a、M07a・b、M08a、M09a、M10a、M11a・b、M12a・b、M14a・b（16枚）
 - あればよい：M05b、M06a、M10b、M13a（4枚）
+
+---
+
+## コピペ1回版（16ポーズを1枚の表に）
+
+三面図を参考画像としてつけて、下の文を1回貼るだけ。4×4 の表で16ポーズが1枚に出る。左上から右へ、1段目→4段目の順。
+
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no other people, no ground shadows. Full body in every panel unless stated, same scale, feet near the bottom of each panel. Clean anime illustration, clear dark outlines, soft cel shading, rich expressive emotion.
+Row 1 (left to right):
+1. Seen from behind at a three-quarter angle, head down, holding a smartphone at chest height with both hands, relaxed and unaware.
+2. Exact side view facing right, looking down at a phone in her right hand, calm.
+3. Exact side view facing right, the instant she is shoved from behind: body thrown forward, arms flung forward, phone slipping, hair whipping forward, eyes wide in shock, mouth open.
+4. Front view from a low angle, tipping forward over an edge, arms reaching out, eyes wide with terror, mouth open in a silent scream, no injury.
+Row 2:
+5. Seen from behind at a three-quarter angle, standing calmly, phone held loosely at her waist, calm relieved profile visible.
+6. Exact side view facing right, stumbling one step forward after a push, arms out for balance, alarmed face.
+7. Exact side view facing right, feet planted firmly, one hand on her chest, relieved and determined, letting out a breath.
+8. Seen from behind at a three-quarter angle, glancing back over her shoulder with an uneasy, nervous look, gripping her phone.
+Row 3:
+9. Front view, sitting on an invisible bench, knees together, phone on her lap, calm soft smile.
+10. Front view, standing with her back flat against an invisible wall, head up, alert but confident, slight brave smile.
+11. Upper body from the chest up, exact side view facing left, right hand removing a small white wireless earbud from her ear, listening carefully.
+12. Upper body from the chest up, turning her head back over her shoulder toward the viewer, startled and wary, hair swinging.
+Row 4:
+13. Front three-quarter view, standing stiffly, eyes glancing sideways with suspicion, phone held close to her chest.
+14. Front three-quarter view, walking away with a calm steady stride, skirt swaying, composed and resolute.
+15. Upper body from the waist up, front view, sliding her phone into her skirt pocket while lifting her face, alert and thoughtful.
+16. Upper body from the chest up, front view, looking straight at the viewer, calm, strong and kind, small confident smile.
+```

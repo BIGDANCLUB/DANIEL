@@ -79,7 +79,7 @@ const SC = {
     const w = await buildWorld({ doors: true, pigeons: [[-8, 3.2]] });
     const at = [W0[0], 2.6], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] - 4, at[1] + 6]);
     m.path = [[0, at[0] - 4, at[1] + 6], [1.4, at[0] - 1, at[1] + 2.4], [2.2, at[0] - 1, at[1] + 2.4], [DUR, at[0] - 7, at[1] + 7]];
-    w.useCamera((t) => V([at[0], 2.0, at[1] + 1.5], 0.75 + 0.1 * ease(t / DUR), 34, 26, [at[0], 1.8, at[1]]));
+    w.useCamera((t) => V([at[0] - 1, 2.0, at[1] + 1.5], -0.55 + 0.1 * ease(t / DUR), 34, 24, [at[0], 1.8, at[1]]));
     return { w, start: () => { mi.stand(); m.stand(); }, cues: [[1.45, () => { m.pose = 'push'; m.swap('flip'); }], [2.1, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
   },
   // ---- 6 真上に近い所から：黄色いブロックの前から、2歩うしろへ ----
@@ -150,7 +150,7 @@ const SC = {
     const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] + 1.0, W0[1] + 1.6], FACE_TRACK);
     const dest = [-4.4 + 0.4, 6.05 - 1.6];
     mi.path = [[cap(4) - 0.1, ...W0], [DUR, ...dest]];
-    w.useCamera((t) => { const u = ease(t / DUR); return V([W0[0] - 3 * u, 2.2, W0[1] + 1.5], -0.9, 36, 26, [W0[0] - 4 * u, 1.8, W0[1] + 1]); });
+    w.useCamera((t) => { const u = ease(t / DUR); return V([W0[0] - 4 * u, 2.2, W0[1] + 1.0], 0.35, 34, 24, [W0[0] - 5 * u, 1.8, W0[1] + 0.5]); });
     return { w, start: () => { mi.stand(); m.stand(); }, cues: [[DUR - 0.25, () => { mi.heading = FACE_TRACK; }]], actors: [mi, m] };
   },
   // ---- もし落ちたら：線路の高さから、ホームの下のすき間へ体を入れる → 柱の非常停止ボタンを押す ----

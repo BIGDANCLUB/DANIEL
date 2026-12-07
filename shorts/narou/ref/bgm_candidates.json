@@ -1,0 +1,209 @@
+{
+ "hi_ambient43.mp3": {
+  "mood": "不穏・神秘・緊迫",
+  "instruments": "シンセパッド、アンビエントドローン、金属音、低音パーカッション",
+  "tempo": "遅い",
+  "intensity": "1",
+  "fantasy_fit": "合う",
+  "best_scene": "陰謀、不吉な予兆、夜の潜入や探索",
+  "loop_ok": "はい"
+ },
+ "hi_ambient6.mp3": {
+  "mood": "神秘・不穏",
+  "instruments": "シンセパッド、ドローン、女声コーラス",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "古代遺跡の探索、怪しい儀式、陰謀の蠢き",
+  "loop_ok": "はい"
+ },
+ "hi_ambient73_free.mp3": {
+  "mood": "不穏・ダーク・恐怖",
+  "instruments": "シンセパッド、低音ドローン、アンビエントノイズ",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "陰謀、不気味なダンジョン探索、危機がせまる",
+  "loop_ok": "はい"
+ },
+ "hi_boss11.mp3": {
+  "mood": "不穏・不気味・厳か",
+  "instruments": "男声コーラス（クワイア）、低音太鼓（大太鼓・ティンパニ）",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "邪教の儀式・暗黒神への生贄、黒幕の暗躍、不吉な予兆",
+  "loop_ok": "はい"
+ },
+ "hi_boss2.mp3": {
+  "mood": "緊迫・不穏",
+  "instruments": "太鼓、ティンパニ、パーカッション",
+  "tempo": "中くらい",
+  "intensity": 3,
+  "fantasy_fit": "合う",
+  "best_scene": "危機がせまる",
+  "loop_ok": "自然にくり返し可能"
+ },
+ "hi_boss23.mp3": {
+  "mood": "緊迫・壮大",
+  "instruments": "金管楽器、ティンパニ、ストリングス",
+  "tempo": "中くらい",
+  "intensity": "4",
+  "fantasy_fit": "合う",
+  "best_scene": "危機がせまる",
+  "loop_ok": "自然に繰り返せる"
+ },
+ "hi_dungeon.mp3": {
+  "mood": "不穏・緊迫",
+  "instruments": "ストリングス（チェロ、バイオリン）、コントラバス",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "陰謀",
+  "loop_ok": "はい"
+ },
+ "hi_dungeon106_f.mp3": {
+  "mood": "悲しい・切ない・静謐",
+  "instruments": "ピアノ、ストリングスパッド",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "悲しい過去の回想、静かな別れ、孤独を噛みしめる夜",
+  "loop_ok": "自然にくり返し可能"
+ },
+ "hi_dungeon109_f.mp3": {
+  "mood": "スタイリッシュ・緊迫・クール",
+  "instruments": "シンセサイザー、シンセベース、電子ドラム",
+  "tempo": "速い",
+  "intensity": 3,
+  "fantasy_fit": "合わない",
+  "best_scene": "潜入・チェイス・危機がせまる場面",
+  "loop_ok": "はい"
+ },
+ "hi_dungeon24_f.mp3": {
+  "mood": "穏やか・温かい・牧歌的",
+  "instruments": "アコースティックギター、フルート、軽めのパーカッション",
+  "tempo": "中くらい",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "村の日常、旅の休息、酒場での団欒",
+  "loop_ok": "自然"
+ },
+ "hi_dungeon2_f.mp3": {
+  "mood": "不穏・緊迫",
+  "instruments": "シンセベース、電子パーカッション、クリック音、ドローン",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "少し",
+  "best_scene": "陰謀や悪巧みの進行、刻一刻と危機が迫る潜入シーン",
+  "loop_ok": "はい"
+ },
+ "hi_dungeon3_f.mp3": {
+  "mood": "不穏・緊迫",
+  "instruments": "ストリングス、パーカッション、ブラス",
+  "tempo": "中くらい",
+  "intensity": 3,
+  "fantasy_fit": "合う",
+  "best_scene": "悪役が見下す、陰謀、危機がせまる",
+  "loop_ok": "はい"
+ },
+ "hi_dungeon57.mp3": {
+  "mood": "悲しい・切ない・静寂",
+  "instruments": "チェロ、バイオリン、ストリングス",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "別れや悲哀の回想シーン、荒廃した王都の探索",
+  "loop_ok": "自然"
+ },
+ "hi_dungeon7.mp3": {
+  "mood": "切ない・哀愁・回想",
+  "instruments": "ピアノソロ",
+  "tempo": "遅い",
+  "intensity": 1,
+  "fantasy_fit": "合う",
+  "best_scene": "別れ、悲しい過去の回想、孤独な夜",
+  "loop_ok": "自然にくり返せる"
+ },
+ "hi_marimba-free1.mp3": {
+  "mood": "怪しい・コミカル・不気味",
+  "instruments": "チェレスタ、グロッケンシュピール、ピチカート弦楽器、木管楽器",
+  "tempo": "中くらい",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "悪だくみやコミカルな陰謀の場面",
+  "loop_ok": "自然"
+ },
+ "hi_marimba-free2.mp3": {
+  "mood": "神秘・幻想的・静寂",
+  "instruments": "シンセベル、チャイム、シンセパッド",
+  "tempo": "遅い",
+  "intensity": 1,
+  "fantasy_fit": "合う",
+  "best_scene": "古代遺跡の探索、神秘的な泉や洞窟の発見、星空を眺める夜の回想",
+  "loop_ok": "はい"
+ },
+ "hi_marimba-free3.mp3": {
+  "mood": "緊迫・不穏・焦燥",
+  "instruments": "時計の秒針音、パーカッション、低音ストリングス、シンセパッド",
+  "tempo": "中くらい",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "危機がせまる・タイムリミット・陰謀の進行",
+  "loop_ok": "はい"
+ },
+ "hi_movie16.mp3": {
+  "mood": "神秘・不穏",
+  "instruments": "ピアノ、シンセパッド",
+  "tempo": "遅い",
+  "intensity": 1,
+  "fantasy_fit": "合う",
+  "best_scene": "陰謀、秘密の探索、真相が明かされる",
+  "loop_ok": "自然にループ可能"
+ },
+ "hi_movie255.mp3": {
+  "mood": "不穏・冷酷・サスペンス",
+  "instruments": "金属打楽器、鐘、低音パッド",
+  "tempo": "遅い",
+  "intensity": "2",
+  "fantasy_fit": "合う",
+  "best_scene": "陰謀が渦巻く場面、地下牢・監禁、悪役の冷酷な企み",
+  "loop_ok": "自然"
+ },
+ "hi_movie265.mp3": {
+  "mood": "温かい・穏やか・前向き",
+  "instruments": "アコースティックギター、ドラム、ベース、ピアノ",
+  "tempo": "中くらい",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "仲間との団らん、旅の休息、平和な日常の会話",
+  "loop_ok": "はい"
+ },
+ "hi_mystery_free.mp3": {
+  "mood": "コミカル・おどけた企み",
+  "instruments": "マリンバ、シロフォン、ピチカート弦楽器、ウッドブロック",
+  "tempo": "中くらい",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "悪だくみ、小悪党の企み、コミカルな潜入・トラブル",
+  "loop_ok": "はい"
+ },
+ "hi_piano_free2.mp3": {
+  "mood": "悲しい・切ない",
+  "instruments": "ピアノ",
+  "tempo": "遅い",
+  "intensity": 2,
+  "fantasy_fit": "合う",
+  "best_scene": "別れや喪失、悲しい過去の回想シーン",
+  "loop_ok": "はい"
+ },
+ "hi_town86.mp3": {
+  "mood": "コミカル・チル・軽快",
+  "instruments": "シンセサイザー、ドラムマシン、エレピ",
+  "tempo": "中くらい",
+  "intensity": 2,
+  "fantasy_fit": "合わない",
+  "best_scene": "日常のコミカルなやりとり・ざまぁのオチ・解説シーン",
+  "loop_ok": "問題ない"
+ }
+}

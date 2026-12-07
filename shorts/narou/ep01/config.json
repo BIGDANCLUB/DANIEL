@@ -57,23 +57,118 @@
   "xfade": 0.5,
   "bgm_plan": [
     {
-      "file": "hi_heartwarming1.mp3",
+      "file": "local/hi_dungeon3_f.mp3",
       "from": null,
-      "credit": "Howling-Indicator heartwarming1"
+      "memo": "つかみ：見下し"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "at_img": "A04_grau_human_throne",
+      "memo": "グラウ・国の説明（神秘）"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "at_img": "B02_stable_exterior",
+      "memo": "竜舎の毎日"
+    },
+    {
+      "file": "local/hi_dungeon3_f.mp3",
+      "from": "新しい竜舎長",
+      "memo": "見下し・威圧"
     },
     {
       "file": "hi_piano_free.mp3",
       "from": "二十年前",
-      "credit": "Howling-Indicator piano_free"
+      "memo": "回想"
+    },
+    {
+      "file": "local/hi_dungeon7.mp3",
+      "from": "竜舎を出る日",
+      "memo": "別れ"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "from": "その夜",
+      "memo": "竜舎長の宴（小悪党）"
+    },
+    {
+      "file": "local/hi_movie16.mp3",
+      "at_img": "F03_pipi_fireplace",
+      "memo": "グラウがしゃべる（神秘）"
+    },
+    {
+      "file": "local/hi_marimba-free3.mp3",
+      "at_img": "F08_city_freezing",
+      "memo": "王都が凍る（焦り）"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "from": "翌朝",
+      "memo": "からっぽの部屋（コミカル）"
+    },
+    {
+      "file": "local/hi_piano_free2.mp3",
+      "from": "雪の街道",
+      "memo": "ひとりの朝"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "at_img": "H03_shadow_over_road",
+      "memo": "竜が降りる・人の姿（神秘）"
+    },
+    {
+      "file": "local/hi_dungeon.mp3",
+      "from": "謁見の間",
+      "memo": "緊張・言いわけ"
+    },
+    {
+      "file": "local/hi_movie16.mp3",
+      "at_img": "I08_grau_crest_glow",
+      "memo": "真相・盟約"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "at_img": "I13_grau_glare_kechar",
+      "memo": "グラウの怒り（緊迫）"
+    },
+    {
+      "file": null,
+      "at_img": "I15_grau_decree",
+      "memo": "決めゼリフの前の無音"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "at_img": "I16_dragons_window",
+      "memo": "竜たちが集まる"
+    },
+    {
+      "file": "local/hi_movie255.mp3",
+      "from": "責任は、全部、俺が取る",
+      "memo": "追いつめる"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "at_img": "J07_king_decree",
+      "memo": "ざまぁ（コミカル）"
     },
     {
       "file": "hi_heartwarming1.mp3",
-      "from": "雪の街道",
-      "credit": "Howling-Indicator heartwarming1"
+      "from": "竜の主",
+      "memo": "あたたかい"
+    },
+    {
+      "file": "local/hi_marimba-free1.mp3",
+      "from": "その後",
+      "memo": "その後のオチ（コミカル）"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": "建国祭",
+      "memo": "大団円"
     }
   ],
   "bgm_rel_db": -16.5,
-  "bgm_xfade": 3.0,
+  "bgm_xfade": 1.5,
   "engine": "gemini",
   "tts_model": "gemini-3.8-flash-tts",
   "tts_batch": 12,

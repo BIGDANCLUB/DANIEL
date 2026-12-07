@@ -9,7 +9,13 @@
 
 ## BGM（ユーザー指示 2026-12-07）
 - **シニアの学習日記（老後シリーズ）と同じ BGM**：Howling-Indicator の hi_heartwarming1.mp3（ほのぼの）と hi_piano_free.mp3（切ない）
-- ふだんは heartwarming1、回想・別れなど切ない章から piano_free、立ち直る章から heartwarming1 にもどす
+- ふだんは heartwarming1、回想・別れは piano_free。**場面ごとに使い分けてよい**（2026-12-07 ユーザー）→ 同じ Howling-Indicator の曲を足した
+  - 足した曲は `shorts/bgm/local/`（**コミットしない**。リポジトリは公開で、規約が曲の配信・ダウンロードリンクの掲載を禁止しているため）。
+    新しいセッションでは、howlingindicator.net の各ページ（サスペンス系・ダンジョン・切ない系・木琴系・バトル）から同じ名前の曲を入れ直す
+  - 曲の聞き取り結果：`ref/bgm_candidates.json`
+  - 使い分け：見下し＝dungeon3_f／陰謀・緊張＝dungeon、movie255／神秘・竜の正体＝ambient6、movie16／危機・焦り＝marimba-free3／
+    グラウの怒り＝boss23／小悪党・ざまぁのオチ＝mystery_free、marimba-free1／別れ＝dungeon7／ひとりの朝＝piano_free2
+  - config.json の bgm_plan は "from"（章）か "at_img"（その絵から）で切りかえ。"file": null で無音（決めゼリフの前）
 - 概要欄に「BGM：Howling-Indicator　https://howlingindicator.net」
 - ベンチマークの BGM 分析は ref/BGM_SUMMARY.md（曲名は不明。参考として残す）
 

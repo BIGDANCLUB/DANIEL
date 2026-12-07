@@ -576,7 +576,15 @@ def make_audio(ep, tl, cfg, out):
     if plan:
         end = int(tl["duration"] * sr)
         chs = {c["chapter"]: c["start"] for c in tl["cuts"] if c.get("chapter")}
-        starts = [0 if p.get("from") is None else int((chs[p["from"]] - 0.45) * sr) for p in plan] + [end]
+        imgs = {}
+        for c in tl["cuts"]:
+            imgs.setdefault(c.get("img"), c["start"])
+
+        def _st(p):   # "from"＝章の名前、"at_img"＝その絵が最初に出るところ
+            if p.get("at_img"):
+                return int((imgs[p["at_img"]] - 0.45) * sr)
+            return 0 if p.get("from") is None else int((chs[p["from"]] - 0.45) * sr)
+        starts = [_st(p) for p in plan] + [end]
         xf = int(cfg.get("bgm_xfade", 3.0) * sr)
         vo = np.abs(mix[:, 0])
         frm = vo[:len(vo) // 4800 * 4800].reshape(-1, 4800)
@@ -584,6 +592,8 @@ def make_audio(ep, tl, cfg, out):
         speech = np.percentile(rms[rms > 1e-3], 90)
         bgm = np.zeros((n, 2), np.float32)
         for k, p in enumerate(plan):
+            if not p.get("file"):      # 無音（決めゼリフの前など）
+                continue
             a = decode(os.path.join(HERE, "..", "bgm", p["file"]))
             s0, s1 = max(0, starts[k] - (xf // 2 if k else 0)), min(n, starts[k + 1] + xf // 2)
             seg = np.zeros((s1 - s0, 2), np.float32)

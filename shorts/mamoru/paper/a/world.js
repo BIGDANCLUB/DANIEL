@@ -37,7 +37,7 @@ const load = (src) => new Promise((ok, ng) => { const i = new Image(); i.onload 
 export async function buildWorld(opts = {}) {
   const K = { ...C, ...(opts.colors || {}) };
   const IM = {};
-  for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push']) IM[k] = await load(`../cut/${k}.png`);
+  for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push', ...Array.from({ length: 16 }, (_, i) => `M${String(i + 1).padStart(2, '0')}`)]) IM[k] = await load(`../cut/${k}.png`);
   const FEET = await (await fetch('../cut/feet.json')).json();
   const H = createHarness({ ground: K.floor, autoOpen: false, roam: true, crossTurn: 40, size: [1080, 1920],
     view: { pitch: 40, dist: 34, target: [3.2, 1.8, 4.0] }, bounds: { x0: -70, x1: 70, z0: -40, z1: 40 } });
@@ -178,10 +178,11 @@ export async function buildWorld(opts = {}) {
   });
 
   // ---- 人物：紙芝居の切り絵 ----
-  const figureCard = (key, height, flip) => {
-    const card = imageCard(IM[key], { height, paper: H.paper, thickness: 0.08, rim: 0.05, tooth: 0.32, contact: 0.18, flipX: flip, maxPx: 2048 });
+  const figureCard = (key, height, flip, base = 0) => {
+    const card = imageCard(IM[key], { height, paper: H.paper, thickness: 0.08, rim: 0.05, tooth: 0.32, contact: base ? 0 : 0.18, flipX: flip, maxPx: 2048 });
     const f = FEET[key], w = height * f.aspect;
     card.position.x = (0.5 - (flip ? 1 - f.foot : f.foot)) * w;
+    card.position.y = base;          // 胸から上の絵：胸の高さに
     const tilt = new THREE.Group(); tilt.add(card);
     const node = new THREE.Group(); node.add(tilt);
     const h = H.popup(null, null, { node, x: 0, z: 0, yaw: 0, height, level: true });
@@ -192,14 +193,17 @@ export async function buildWorld(opts = {}) {
   /** 人物。views: { front, back, side(右向きの絵), sideFacesLeft } のキー。カメラとの向きで絵を選ぶ。 */
   function actor({ height, views, poses = {}, at = [0, 0], heading = 0 }) {
     const cards = {};
-    const get = (key, flip) => { const k = key + (flip ? '|f' : ''); if (!cards[k]) cards[k] = figureCard(key, height, flip); return cards[k]; };
+    const get = (key, flip, h = height, base = 0) => { const k = key + (flip ? '|f' : ''); if (!cards[k]) cards[k] = figureCard(key, h, flip, base); return cards[k]; };
     const A = { x: at[0], z: at[1], heading, pose: null, lean: new Spring({ value: 0, hz: 2.0, zeta: 0.42 }), sink: new Spring({ value: 0, hz: 2.2, zeta: 0.7 }),
       hop: 0, bob: 0, shown: null, path: null, opened: false, hidden: false, roll: 0 };
     const pick = () => {
       const dx = cams.pos[0] - A.x, dz = cams.pos[2] - A.z;
       const az = Math.atan2(dx, dz), right = [Math.cos(az), -Math.sin(az)];     // カメラの右
       const facesRight = Math.sin(A.heading) * right[0] + Math.cos(A.heading) * right[1] > 0;
-      if (A.pose) { const p = poses[A.pose]; return { key: p.key, flip: p.facesLeft ? facesRight : !facesRight, view: 'side' }; }
+      if (A.pose) {
+        const p = poses[A.pose], v = p.view || 'side';
+        return { key: p.key, flip: v === 'side' ? (p.facesLeft ? facesRight : !facesRight) : false, view: v, h: p.height, base: p.base || 0 };
+      }
       let rel = az - A.heading; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
       if (Math.abs(rel) < 0.85) return { key: views.front, flip: false, view: 'front' };
       if (Math.abs(rel) > 2.3) return { key: views.back, flip: false, view: 'back' };
@@ -208,7 +212,7 @@ export async function buildWorld(opts = {}) {
     A.posePick = pick;
     /** 絵の差しかえ。mode: 'cut'（すぐ）, 'flip'（前の絵が倒れて、次が起きる） */
     A.swap = (mode = 'cut') => {
-      const p = pick(), c = get(p.key, p.flip);
+      const p = pick(), c = get(p.key, p.flip, p.h || height, p.base || 0);
       if (A.shown === c) return;
       const old = A.shown;
       A.shown = c;
@@ -253,7 +257,17 @@ export async function buildWorld(opts = {}) {
     };
     return A;
   }
-  const minase = (at, heading = Math.PI) => actor({ height: 3.6, views: { front: 'minase_front', back: 'minase_back', side: 'minase_side', sideFacesLeft: true }, at, heading });
+  // 水無瀬のポーズの絵（ref/anime/poses の 01〜16）：view＝どこから見た絵か。高さは絵の px から（立ち姿 1185px ＝ 3.6）、
+  // 胸から上の絵は頭の大きさを立ち姿にそろえ、胸の高さ（base）に置く
+  const MP = {};
+  const VIEW = { M01: 'back', M02: 'side', M03: 'side', M04: 'front', M05: 'back', M06: 'side', M07: 'side', M08: 'back', M09: 'front', M10: 'front',
+    M11: 'side', M12: 'front', M13: 'front', M14: 'front', M15: 'front', M16: 'front' };
+  const BUST = { M11: 1.28, M12: 1.3, M15: 2.36, M16: 1.14 };
+  for (const [k, v] of Object.entries(VIEW)) {
+    const hpx = IM[k].naturalHeight, h = BUST[k] || 3.6 * hpx / 1185;
+    MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };
+  }
+  const minase = (at, heading = Math.PI) => actor({ height: 3.6, views: { front: 'minase_front', back: 'minase_back', side: 'minase_side', sideFacesLeft: true }, poses: MP, at, heading });
   const man = (at, heading = Math.PI) => actor({ height: 3.95, views: { front: 'man_walk', back: 'man_walk', side: 'man_stand' },
     poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true } }, at, heading });
 

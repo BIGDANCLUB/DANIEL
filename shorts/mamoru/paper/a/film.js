@@ -35,10 +35,10 @@ const SC = {
       { from: 0, cam: (u) => { const tgt = [3.3 + 0.4 * u, 1.9, 4.6 - 0.6 * u]; return V(tgt, -0.5 + 0.08 * u, 40 - 3 * u, 30 - 4 * u, [W0[0], 1.8, W0[1]]); } },
       { from: 1.55, cam: (u) => { const tgt = [3.4 + 0.3 * u, 2.0, 3.6 - 0.3 * u]; return V(tgt, 1.42 - 0.06 * u, 30, 19 - 2 * u, [W0[0], 1.8, W0[1]]); } },
     ]));
-    return { w, start: () => { w.H.setOpen(true); mi.rise(0.35); m.rise(0.25); },
-      cues: [[1.6, () => { m.heading = Math.atan2(W0[0] - M1[0], W0[1] - M1[1]); }],
+    return { w, start: () => { w.H.setOpen(true); mi.pose = 'M01'; mi.rise(0.35); m.rise(0.25); },
+      cues: [[1.55, () => { mi.pose = 'M02'; mi.swap('cut'); }], [1.6, () => { m.heading = Math.atan2(W0[0] - M1[0], W0[1] - M1[1]); }],
              [2.05, () => { m.pose = 'push'; m.swap('flip'); }],
-             [2.807, () => { mi.lean.set(0.36); m.lean.set(0.12); }]], actors: [mi, m] };
+             [2.807, () => { mi.pose = 'M03'; mi.swap('cut'); mi.lean.set(0.1); m.lean.set(0.12); }]], actors: [mi, m] };
   },
   // ---- 2 押されたあと：線路側の低い所から、ふちで前へ傾く → 電車の光 → 男が背を向ける → 顔のアップ（光が強く） ----
   async s02_push() {
@@ -54,7 +54,7 @@ const SC = {
       { from: 3.6, cam: (u) => V([M1[0] - 2, 2.0, M1[1] + 1.5], 1.2 - 0.1 * u, 30, 22, [M1[0], 1.8, M1[1]]) },
       { from: 4.8, cam: (u) => V([at[0], 3.0, at[1] - 0.6], Math.PI - 0.05, 6, 9 - 1.5 * u, [at[0], 3.0, at[1] - 0.6]) },
     ]));
-    return { w, start: () => { mi.stand(); m.stand(); mi.lean.reset(0.38); m.pose = 'push'; m.swap('cut'); },
+    return { w, start: () => { mi.pose = 'M04'; mi.stand(); m.stand(); mi.lean.reset(0.12); m.pose = 'push'; m.swap('cut'); },
       cues: [[3.65, () => { m.pose = null; m.swap('flip'); }]],
       actors: [mi, m] };
   },
@@ -78,6 +78,7 @@ const SC = {
   async s05_door() {
     const w = await buildWorld({ doors: true, pigeons: [[-8, 3.2]] });
     const at = [W0[0], 2.6], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] - 4, at[1] + 6]);
+    mi.pose = 'M05';
     m.path = [[0, at[0] - 4, at[1] + 6], [1.4, at[0] - 1, at[1] + 2.4], [2.2, at[0] - 1, at[1] + 2.4], [DUR, at[0] - 7, at[1] + 7]];
     w.useCamera((t) => V([at[0] - 1, 2.0, at[1] + 1.5], -0.55 + 0.1 * ease(t / DUR), 34, 24, [at[0], 1.8, at[1]]));
     return { w, start: () => { mi.stand(); m.stand(); }, cues: [[1.45, () => { m.pose = 'push'; m.swap('flip'); }], [2.1, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
@@ -86,6 +87,7 @@ const SC = {
   async s06_twostep() {
     const w = await buildWorld();
     const x = W0[0], z0 = 2.7, z1 = z0 + 1.0, z2 = z0 + 2.0, mi = w.minase([x, z0], FACE_TRACK);
+    mi.pose = 'M05';
     mi.autoHeading = false;
     const t1 = cap(4) + 0.1, t2 = t1 + 0.65;
     mi.path = [[t1 - 0.3, x, z0], [t1, x, z1], [t2 - 0.3, x, z1], [t2, x, z2]];
@@ -101,15 +103,16 @@ const SC = {
     mi.path = [[tp, ...at], [tp + 0.45, at[0], at[1] - 1.1]];
     const arrow = redArrow(w, [at[0], at[1] + 1.0]);
     w.useCamera((t) => V([at[0], 2.0, at[1] - 0.2], 1.5, 26, 18, [at[0], 1.8, at[1]]));
-    return { w, start: () => { mi.stand(); m.stand(); arrow.reset(0); },
-      cues: [[tp - 0.5, () => { m.pose = 'push'; m.swap('flip'); }], [tp, () => { mi.lean.set(0.32); w.H.fold(arrow, true); }],
-             [tp + 0.6, () => mi.lean.set(0)], [tp + 1.2, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
+    return { w, start: () => { mi.pose = 'M02'; mi.stand(); m.stand(); arrow.reset(0); },
+      cues: [[tp - 0.5, () => { m.pose = 'push'; m.swap('flip'); }], [tp, () => { mi.pose = 'M06'; mi.swap('cut'); mi.lean.set(0.12); w.H.fold(arrow, true); }],
+             [tp + 0.6, () => { mi.lean.set(0); mi.pose = 'M07'; mi.swap('flip'); }], [tp + 1.2, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
   },
   // ---- 8 混んだホーム：うしろにすき間なく人が並ぶ（黒い男もまぎれる） ----
   async s08_crowd() {
     const line = [[W0[0] - 0.4, 6.1], [W0[0] + 0.5, 7.4], [W0[0] - 0.6, 8.7], [W0[0] + 1.6, 5.4], [W0[0] - 1.8, 5.2], [W0[0] + 2.6, 7.0], [W0[0] - 2.6, 8.2]];
     const w = await buildWorld({ people: [...line.map(([x, z]) => [x, z]), [16, 4.0], [21, 5.0], [-9, 4.0]], pigeons: [[-14, 3]] });
     const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] + 0.3, W0[1] + 1.3], FACE_TRACK);
+    mi.pose = 'M08';
     w.useCamera((t) => V([W0[0], 2.4, W0[1] + 2.5], -0.6 + 0.08 * ease(t / DUR), 36, 26 - 2 * ease(t / DUR), [W0[0], 1.8, W0[1] + 1]));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
@@ -117,14 +120,15 @@ const SC = {
   async s09_bench() {
     const bx = W0[0] + 4;
     const w = await buildWorld({ bench: bx, pigeons: [[bx - 6, 6.0], [bx + 5, 7.0]], tunnel: false, backWall: true });
-    const at = [bx, WALL_Z - 0.9], mi = w.minase(at, FACE_TRACK);
+    const at = [bx, WALL_Z - 2.05], mi = w.minase(at, FACE_TRACK);
     w.useCamera((t) => V([bx, 2.2, WALL_Z - 2], Math.PI - 0.25 + 0.08 * ease(t / DUR), 26, 21 - 2 * ease(t / DUR), [bx, 1.6, at[1]]));
-    return { w, start: () => { mi.stand(); mi.sink.reset(0); }, cues: [[cap(2) - 0.2, () => mi.sink.set(1.15)]], actors: [mi] };
+    return { w, start: () => { mi.pose = 'M10'; mi.stand(); }, cues: [[cap(2) - 0.25, () => { mi.pose = 'M09'; mi.swap('flip'); }]], actors: [mi] };
   },
   // ---- 9b 座れない時は壁ぎわに立つ：背中は壁、男は前を通りすぎるしかない ----
   async s10_wall() {
     const w = await buildWorld({ pigeons: [[-2, 3.0]], tunnel: false, backWall: true });
     const at = [W0[0], WALL_Z - 0.7], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] + 14, at[1] - 3.6]);
+    mi.pose = 'M10';
     m.path = [[1.6, at[0] + 14, at[1] - 3.6], [DUR, at[0] - 14, at[1] - 3.6]];
     w.useCamera((t) => V([at[0], 2.4, at[1] - 2.5], Math.PI - 0.3, 30, 26, [at[0], 1.8, at[1]]));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m], markers: { back: [at[0], 1.8, at[1] + 0.3] } };
@@ -134,15 +138,13 @@ const SC = {
     const w = await buildWorld({ people: [[-30, 5]] });
     const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] - 16, W0[1] + 5]);
     m.path = [[0, W0[0] - 16, W0[1] + 5], [DUR, W0[0] - 6, W0[1] + 5]];
-    const bud = earbud(w, mi);
     w.useCamera(shots([
       { from: 0, cam: (u) => V([W0[0], 3.0, W0[1]], 1.55, 8, 7.5 - 0.8 * u, [W0[0], 3.0, W0[1]]) },
-      { from: 1.0, cam: (u) => V([W0[0] - 1, 2.4, W0[1] + 1], 0.45, 24, 15, [W0[0], 2.0, W0[1]]) },
+      { from: 1.0, cam: (u) => V([W0[0], 3.0, W0[1]], Math.PI - 0.35, 8, 7.5 - 0.6 * u, [W0[0], 3.0, W0[1]]) },
       { from: 2.0, cam: (u) => V([W0[0], 3.0, W0[1]], 1.55, 8, 7 - 0.5 * u, [W0[0], 3.0, W0[1]]) },
     ]));
-    return { w, start: () => { mi.stand(); m.stand(); },
-      cues: [[1.0, () => { mi.heading = 0.2; mi.swap('flip'); }], [2.0, () => { mi.heading = FACE_TRACK; mi.swap('cut'); }], [cap(5), () => bud.pop()]],
-      step: (t, dt) => bud.update(t, dt), actors: [mi, m] };
+    return { w, start: () => { mi.pose = 'M11'; mi.stand(); m.stand(); },
+      cues: [[1.0, () => { mi.pose = 'M12'; mi.swap('cut'); }], [2.0, () => { mi.pose = 'M11'; mi.swap('cut'); }]], actors: [mi, m] };
   },
   // ---- ずっと近くに立つ人がいたら、だまって場所をかえる ----
   async s10c_move() {
@@ -151,7 +153,7 @@ const SC = {
     const dest = [-4.4 + 0.4, 6.05 - 1.6];
     mi.path = [[cap(4) - 0.1, ...W0], [DUR, ...dest]];
     w.useCamera((t) => { const u = ease(t / DUR); return V([W0[0] - 4 * u, 2.2, W0[1] + 1.0], 0.35, 34, 24, [W0[0] - 5 * u, 1.8, W0[1] + 0.5]); });
-    return { w, start: () => { mi.stand(); m.stand(); }, cues: [[DUR - 0.25, () => { mi.heading = FACE_TRACK; }]], actors: [mi, m] };
+    return { w, start: () => { mi.pose = 'M13'; mi.stand(); m.stand(); }, cues: [[cap(4) - 0.15, () => { mi.pose = 'M14'; mi.swap('flip'); }]], actors: [mi, m] };
   },
   // ---- もし落ちたら：線路の高さから、ホームの下のすき間へ体を入れる → 柱の非常停止ボタンを押す ----
   async s11_fall() {
@@ -164,7 +166,7 @@ const SC = {
       { from: 0, cam: (u) => V([W0[0], 1.0, -1.4], -0.15, 30, 15 - 1.5 * u, [W0[0], 0.5, -1.4]) },
       { from: cap(6) - 0.1, cam: (u) => V([-4.4, 3.4, 5.3], -0.35, 18, 11 - 1.5 * u, [-4.4, 3.3, 5.3]) },
     ]));
-    return { w, start: () => { mi.stand(); mi.shown.h.reset(0); },
+    return { w, start: () => { mi.pose = 'M04'; mi.stand(); mi.shown.h.reset(0); },
       cues: [[cap(7), () => { btn && btn.group.traverse((o) => o.userData.setGlow?.(2.4)); }]], actors: [mi] };
   },
   // ---- しめ：スマホをしまって顔を上げ、まわりを見る → 正面の顔のアップ ----
@@ -172,15 +174,16 @@ const SC = {
     const w = await buildWorld({ tunnel: false, backWall: true });
     const mi = w.minase(W0, FACE_TRACK);
     w.useCamera(shots([
-      { from: 0, cam: (u) => V([W0[0], 2.2, W0[1]], Math.PI - 0.4 + 0.2 * u, 24, 16, [W0[0], 2.0, W0[1]]) },
+      { from: 0, cam: (u) => V([W0[0], 2.6, W0[1]], Math.PI - 0.3 + 0.15 * u, 14, 11 - 1.5 * u, [W0[0], 2.6, W0[1]]) },
       { from: 1.9, cam: (u) => V([W0[0], 3.05, W0[1]], Math.PI, 4, 8 - 2 * u, [W0[0], 3.05, W0[1]]) },
     ]));
-    return { w, start: () => { mi.stand(); }, step: (t) => { mi.roll = t < 1.9 ? Math.sin(t * 3.2) * 0.07 : 0; }, actors: [mi] };
+    return { w, start: () => { mi.pose = 'M15'; mi.stand(); }, cues: [[1.9, () => { mi.pose = 'M16'; mi.swap('cut'); }]], step: (t) => { mi.roll = t < 1.9 ? Math.sin(t * 3.2) * 0.03 : 0; }, actors: [mi] };
   },
   // ---- 最後：最初の画へ（男が歩いて来て、最初のカメラで終わる） ----
   async s13_loop() {
     const w = await buildWorld();
     const mi = w.minase(W0, FACE_TRACK);
+    mi.pose = 'M01';
     const st = [M0[0] - 2.4 * 2.2 * 0.5, M0[1] + 2.4 * 2.2 * 0.85], m = w.man(st);
     m.path = [[0, ...st], [DUR, ...M0]];
     w.useCamera((t) => { const u = ease(t / DUR); const tgt = lerp3([3.0, 1.9, 5.0], [3.3, 1.9, 4.6], u); return V(tgt, -0.62 + 0.12 * u, 44 - 4 * u, 34 - 4 * u, [W0[0], 1.8, W0[1]]); });

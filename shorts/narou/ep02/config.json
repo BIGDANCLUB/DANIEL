@@ -1,0 +1,201 @@
+{
+  "title": "錆びた剣の鍛冶屋",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "gemini": "Charon",
+      "name": "ドルフ（語り）",
+      "style": "# AUDIO PROFILE\n52歳の男性。城の鍛冶屋。低く太い、落ち着いた職人の声。無口で誠実。\n## THE SCENE\n異世界の物語を一人称（俺）で語る YouTube の漫画動画。\n### DIRECTOR'S NOTES\n淡々と、でも芯のある語り。怒らない。聞き取りやすく、はっきり。"
+    },
+    "ドルフ": {
+      "gemini": "Charon",
+      "name": "ドルフ（セリフ）",
+      "style": "# AUDIO PROFILE\n52歳の男性。無口な鍛冶屋。言葉は短く、静かで重みがある。"
+    },
+    "ギラード": {
+      "gemini": "Enceladus",
+      "name": "ギラード（コネの騎士団長）",
+      "style": "# AUDIO PROFILE\n30歳の貴族の男性。気取った、いばった声。人を見下して大笑いする。追いつめられると情けなく裏返る。大げさに。"
+    },
+    "ゼニーノ": {
+      "gemini": "Algenib",
+      "name": "ゼニーノ（商会長）",
+      "style": "# AUDIO PROFILE\n50代の男性商人。ねっとりした、へつらう声。"
+    },
+    "リーネ": {
+      "gemini": "Kore",
+      "name": "リーネ（副団長・王女）",
+      "style": "# AUDIO PROFILE\n24歳の女性騎士で王女。凛とした、まっすぐで力強い声。やさしさもある。"
+    },
+    "竜王": {
+      "gemini": "Alnilam",
+      "name": "竜王",
+      "style": "# AUDIO PROFILE\n何千年も生きた赤い竜の王。低く太く、威厳のある男性の声。怒ると迫力があり、笑うと豪快。"
+    },
+    "国王": {
+      "gemini": "Algieba",
+      "name": "国王（老王）",
+      "style": "# AUDIO PROFILE\n60代後半の国王。重みのある、温かい老人の声。"
+    },
+    "ガント": {
+      "gemini": "Rasalgethi",
+      "name": "ガント（師匠）",
+      "style": "# AUDIO PROFILE\n70歳くらいの老鍛冶屋。ぶっきらぼうで、しわがれた声。病床では弱々しいが芯がある。"
+    },
+    "トビ": {
+      "gemini": "Achird",
+      "name": "トビ（少年→弟子）",
+      "style": "# AUDIO PROFILE\n12歳の男の子。元気で素直、少し高い声。"
+    },
+    "騎士": {
+      "gemini": "Puck",
+      "name": "騎士",
+      "style": "# AUDIO PROFILE\n若い騎士の男性。はきはきした声。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "local/hi_dungeon3_f.mp3",
+      "from": null,
+      "memo": "つらい場面"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "at_img": "A05_dragon_descend",
+      "memo": "竜王の降臨"
+    },
+    {
+      "file": null,
+      "at_img": "A07_dorf_firepot",
+      "memo": "決めゼリフの前の無音"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "at_img": "A08_thousand_strikes",
+      "memo": "千回打ち（神秘）"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "at_img": "B01_kingdom_view",
+      "memo": "鍛冶場の毎日"
+    },
+    {
+      "file": "local/hi_dungeon3_f.mp3",
+      "from": "コネの騎士団長",
+      "memo": "見下し"
+    },
+    {
+      "file": "local/hi_movie255.mp3",
+      "at_img": "C14_zenino_smile",
+      "memo": "裏金"
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "三十年前",
+      "memo": "回想"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "at_img": "D07_mountain_path",
+      "memo": "火の山・竜王"
+    },
+    {
+      "file": "local/hi_piano_free2.mp3",
+      "at_img": "D11_young_dorf_failing",
+      "memo": "うまくいかない年月"
+    },
+    {
+      "file": "local/hi_dungeon7.mp3",
+      "from": "火の壺",
+      "memo": "別れ・ひとりの夜"
+    },
+    {
+      "file": "local/hi_marimba-free3.mp3",
+      "from": "魔物の群れ",
+      "memo": "危機"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "at_img": "F05_gilard_flee",
+      "memo": "逃げる団長（コミカル）"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "at_img": "F07_rine_fight",
+      "memo": "戦い"
+    },
+    {
+      "file": "local/hi_boss11.mp3",
+      "from": "竜王の怒り",
+      "memo": "竜王の怒り（厳か）"
+    },
+    {
+      "file": null,
+      "at_img": "G08_dorf_firepot_show",
+      "memo": "無音"
+    },
+    {
+      "file": "local/hi_movie16.mp3",
+      "at_img": "G09_firepot_glow",
+      "memo": "真相"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "from": "千回打ち",
+      "memo": "千回打ち（見とれる）"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "at_img": "H13_rine_charge",
+      "memo": "魔物の主をたおす"
+    },
+    {
+      "file": "local/hi_movie255.mp3",
+      "from": "金ぴかの剣の正体",
+      "memo": "追いつめる"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "at_img": "I08_king_sentence",
+      "memo": "ざまぁ"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": "鍛冶頭",
+      "memo": "あたたかい"
+    },
+    {
+      "file": "local/hi_marimba-free1.mp3",
+      "from": "それから",
+      "memo": "その後のオチ"
+    },
+    {
+      "file": "local/hi_dungeon24_f.mp3",
+      "at_img": "K04_spring_festival",
+      "memo": "祭り"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": "弟子",
+      "memo": "大団円"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 1.5,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。YouTube の異世界漫画動画。聞き取りやすいテンポ（1秒に約5文字）。間延びはしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14,
+  "clock": false
+}

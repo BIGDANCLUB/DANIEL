@@ -12,7 +12,7 @@ COL = {"赤": (225, 20, 30), "青": (20, 60, 210), "桃": (232, 0, 140), "緑": 
 _fc = {}
 
 
-WEIGHT = 900   # 太さ。Black（900）・太らせる加工なし。ExtraBold は細すぎ、Black+加工は太すぎだった（2026-12-07）
+WEIGHT = 880   # 太さ（Black=900 から2%ほど細く）。＋0.5ピクセルの太らせ（BOLD2）。2026-12-07
 
 
 def font(size, weight=None):
@@ -104,7 +104,7 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=
     x0, y0, x1, y1 = box
     if fit:
         bcx, bcy = (x0 + x1) / 2, (y0 + y1) / 2
-        bw, bh = tw * 1.42 + 18, th * 1.24 + 40
+        bw, bh = tw * 1.36 + 14, th * 1.2 + 32
         x0, x1 = bcx - bw / 2, bcx + bw / 2
         y0, y1 = bcy - bh / 2, bcy + bh / 2
         lo, hi = (0, 536) if bcx < 640 else (744, 1280)       # 自分のコマからはみ出さない

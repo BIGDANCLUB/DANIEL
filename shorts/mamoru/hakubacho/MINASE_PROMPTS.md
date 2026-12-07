@@ -156,3 +156,166 @@ Row 4:
 15. Upper body from the waist up, front view, sliding her phone into her skirt pocket while lifting her face, alert and thoughtful.
 16. Upper body from the chest up, front view, looking straight at the viewer, calm, strong and kind, small confident smile.
 ```
+
+---
+
+## 汎用ポーズ 96枚（M17〜M112）
+
+三面図を参考画像としてつけて、表ごとに下の文を1回貼る。1枚に16ポーズ（4×4）が出る。左上から右へ、1段目→4段目の順に番号をつける。
+できた絵は「表1.png」のように名前をつけて ref/anime/poses/ に入れる。
+
+### 表1 基本の立ち・歩き（M17〜M32）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Full body in every panel, same scale, feet near the bottom of each panel. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Front view, standing straight and relaxed, hands at her sides, gentle smile.
+2. Front three-quarter view, standing relaxed, one hand lightly holding the other wrist, soft smile.
+3. Exact side view, standing relaxed, calm face.
+4. Seen from behind at a three-quarter angle, standing, head turned slightly so her profile shows.
+Row 2:
+5. Back view, standing straight, hair flowing down her back.
+6. Front view, walking toward the viewer, natural stride, skirt swaying, light smile.
+7. Exact side view, walking with a natural stride, arms swinging gently.
+8. Back view, walking away, one foot lifted, hair swaying.
+Row 3:
+9. Exact side view, running, arms pumping, hair streaming behind.
+10. Front view, running toward the viewer, energetic, hair bouncing.
+11. Front view, stopping suddenly, one foot forward, surprised little gasp.
+12. Back three-quarter view, turning back over her shoulder to look at the viewer with a bright smile.
+Row 4:
+13. Front view, waving one hand high with a cheerful smile.
+14. Front view, polite bow from the waist, hands together in front of her skirt.
+15. Exact side view, pointing forward with her arm stretched out.
+16. Front view, pointing straight at the viewer with a playful confident smile.
+```
+
+### 表2 説明・案内（M33〜M48）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Full body in every panel, same scale, feet near the bottom of each panel. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Front view, raising one index finger beside her face as if making a point, smart cheerful look.
+2. Front view, crossing both forearms in a big X in front of her chest, firm 'no' expression.
+3. Front view, making a big circle with both arms over her head, happy 'OK' expression.
+4. Front view, open palm gesturing to the viewer's right as if presenting something, polite smile.
+Row 2:
+5. Front view, open palm gesturing to the viewer's left as if presenting something, polite smile.
+6. Front view, hand on her chin, head tilted, thinking.
+7. Front view, arms folded, slightly serious, nodding.
+8. Front view, both hands raised near her face, eyes wide, surprised.
+Row 3:
+9. Front view, one hand on her cheek, eyebrows drawn, troubled smile.
+10. Front view, small fist pump at chest height, determined happy face.
+11. Front view, clapping her hands, delighted smile.
+12. Front view, one hand on her chest, eyes closed, relieved smile.
+Row 4:
+13. Front view, both hands spread out to the sides, palms up, puzzled 'why?' face.
+14. Front view, writing in a small notebook with a pen, focused.
+15. Front view, holding out her smartphone with the screen facing the viewer, explaining smile.
+16. Front view, holding a sheet of paper in both hands at chest height, reading it to the viewer.
+```
+
+### 表3 顔のアップ（胸から上）（M49〜M64）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Upper body close-up from the chest up in every panel, same scale, front view unless stated, shoulders near the bottom of each panel. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Neutral calm face, looking at the viewer.
+2. Warm gentle smile.
+3. Big laugh, eyes closed, mouth wide open.
+4. Playful wink with a small peace sign near her face.
+Row 2:
+5. Blushing shyly, looking slightly away, hand near her mouth.
+6. Shocked, eyes wide, mouth open.
+7. Scared, eyebrows raised, trembling, hands near her chin.
+8. Sad, eyes lowered, small frown.
+Row 3:
+9. Crying, tears running down her cheeks.
+10. Angry pout, puffed cheeks, eyebrows lowered.
+11. Serious and focused, firm eyes.
+12. Thinking, eyes looking up, finger on her lip.
+Row 4:
+13. Troubled, awkward smile, sweat drop.
+14. Relieved sigh, eyes half closed, soft smile.
+15. Unimpressed half-lidded stare.
+16. Confident smile, slightly raised chin.
+```
+
+### 表4 気持ち（全身）（M65〜M80）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Full body in every panel, same scale, feet near the bottom of each panel. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Front view, jumping for joy, both arms up, huge smile.
+2. Front view, laughing with a hand over her mouth.
+3. Front view, shy and embarrassed, hands clasped behind her back, twisting a foot.
+4. Front view, angry, hands on her hips, puffed cheeks.
+Row 2:
+5. Front view, crying, wiping tears with the back of her hand.
+6. Front view, head hung down, shoulders drooping, sad.
+7. Front view, frightened, shrinking with arms pulled in close to her body.
+8. Front view, anxious, hands clutched together at her chest, looking around.
+Row 3:
+9. Front view, relieved, shoulders relaxed, letting out a breath.
+10. Front view, dumbfounded, frozen, mouth open, arms limp.
+11. Front view, struck by an idea, index finger up, eyes sparkling.
+12. Front view, disappointed, slumped, one hand on her forehead.
+Row 4:
+13. Front view, sleepy, rubbing one eye, yawning.
+14. Front view, exhausted, bent forward with hands on her knees.
+15. Front three-quarter view, mischievous grin, finger to her lips.
+16. Front view, standing tall, serious and determined.
+```
+
+### 表5 座る・日常（M81〜M96）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Full body in every panel, same scale, feet near the bottom of each panel. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Front view, sitting on an invisible bench, hands on her lap, soft smile.
+2. Exact side view, sitting on an invisible bench, looking ahead.
+3. Front view, sitting on the floor with legs to one side, relaxed.
+4. Front view, sitting on the floor hugging her knees.
+Row 2:
+5. Front view, crouching down, arms on her knees, curious look.
+6. Front view, kneeling on one knee.
+7. Lying on her side, head resting on her arm, relaxed (no bed drawn).
+8. Exact side view, sitting at an invisible desk, looking at her smartphone.
+Row 3:
+9. Exact side view, sitting at an invisible desk, writing in a notebook, focused.
+10. Front view, sitting on an invisible train seat, bag on her lap.
+11. Front view, standing and holding an invisible overhead strap with one hand.
+12. Front view, holding an open clear umbrella, smiling.
+Row 4:
+13. Front view, carrying a tote bag on her shoulder and a paper shopping bag.
+14. Exact side view, reaching forward with one finger as if pressing a vending machine button.
+15. Front three-quarter view, talking on a smartphone held to her ear, smiling.
+16. Front view, wearing white wireless earbuds, eyes closed, enjoying music.
+```
+
+### 表6 身を守る（M97〜M112）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Full body in every panel, same scale, feet near the bottom of each panel. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Front view, guarded stance, knees slightly bent, hands up, alert eyes.
+2. Exact side view, running away fast, frightened but determined.
+3. Front three-quarter view, shaking off a grabbing hand with a strong arm swing (no other person drawn).
+4. Front view, calling for help, one hand cupped beside her mouth, shouting.
+Row 2:
+5. Front view, holding up a small personal safety alarm and pulling its pin.
+6. Front three-quarter view, calling emergency on her smartphone, serious face.
+7. Exact side view, pressing a big red emergency button with her palm.
+8. Front view, stepping backward carefully, hands slightly raised.
+Row 3:
+9. Front view, holding her bag in front of her body like a shield.
+10. Front view, one arm stretched out to the side protectively, as if shielding someone behind her.
+11. Exact side view, reaching back with one hand as if pulling someone's hand to lead them.
+12. Exact side view, stumbling forward, arms out for balance.
+Row 4:
+13. Front view, fallen on her bottom, hands on the floor behind her, surprised.
+14. Front view, looking around carefully, head turned, watchful.
+15. Front view, raising one hand high to signal someone.
+16. Front view, sitting down on the floor in relief, hand on her chest, teary smile.
+```

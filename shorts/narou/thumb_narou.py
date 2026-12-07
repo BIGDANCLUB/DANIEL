@@ -91,7 +91,8 @@ def col_h(text, fs, scale=None, track=1.0):
     return sum(_adv(c, int(fs * (scale if (scale and col) else 1))) * track for c, col in runs(text))
 
 
-def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=True):
+def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=True, faces=(), placed=None):
+    placed = [] if placed is None else placed
     """吹き出し。fit=True なら、字の列がぎりぎり入る幅に楕円を合わせる（box の中心を使う）"""
     import math
     d = ImageDraw.Draw(img)
@@ -111,6 +112,26 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=
         if x1 > hi + 30: x0 -= (x1 - hi - 30); x1 = hi + 30
         if y0 < -20: y1 += (-20 - y0); y0 = -20
         if y1 > 740: y0 -= (y1 - 740); y1 = 740
+
+        def hits(ax0, ay0, ax1, ay1):          # 楕円（少し内側の四角で近似）が顔にかかるか
+            mx, my = (ax1 - ax0) * 0.06, (ay1 - ay0) * 0.03
+            return any(min(ax1 - mx, f[2]) > max(ax0 + mx, f[0]) and min(ay1 - my, f[3]) > max(ay0 + my, f[1]) for f in faces) or \
+                any(min(ax1, f[2]) - max(ax0, f[0]) > (ax1 - ax0) * 0.15 and min(ay1, f[3]) - max(ay0, f[1]) > (ay1 - ay0) * 0.15 for f in placed)
+        if hits(x0, y0, x1, y1):                 # 顔にかかるなら、上下左右に少しずつずらして、かからない所をさがす
+            best = None
+            for dy in range(-400, 401, 10):
+                for dx in range(-200, 201, 10):
+                    nx0, nx1, ny0, ny1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
+                    if ny0 < -30 or ny1 > 750 or nx0 < lo - 40 or nx1 > hi + 40:
+                        continue
+                    if not hits(nx0, ny0, nx1, ny1):
+                        cost = abs(dx) * 1.5 + abs(dy)
+                        if best is None or cost < best[0]:
+                            best = (cost, dx, dy)
+            if best:
+                x0 += best[1]; x1 += best[1]; y0 += best[2]; y1 += best[2]
+            else:
+                print("  ※顔をよけられない吹き出し:", cols[0])
     d.ellipse((x0, y0, x1, y1), fill="white", outline=outline, width=5)
     if tail:                              # しっぽ（話す人の方へ）
         cx0, cy0 = (x0 + x1) / 2, (y0 + y1) / 2
@@ -120,6 +141,7 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=
         d.polygon([pts[0], tuple(tail), pts[1]], fill="white")
         d.line([pts[0], tuple(tail)], fill=outline, width=5)
         d.line([pts[1], tuple(tail)], fill=outline, width=5)
+    placed.append((x0, y0, x1, y1))
     x = (x0 + x1) / 2 + tw / 2              # 右の列から
     for c, w in zip(cols, widths):
         vcol(img, x - w / 2, (y0 + y1) / 2 - th / 2, c, fs, scale=scale)
@@ -164,8 +186,9 @@ def main():
         vcol(img, cx - i * gap, top, c, fs, stroke=band.get("stroke", 7), sfill="white", track=tr,
              edge=tuple(band.get("edge", (60, 50, 40))))
     # 吹き出し・ラベル（座標は画面全体）
+    placed = []
     for b in t.get("bubbles", []):
-        bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"), fit=b.get("fit", True))
+        bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"), fit=b.get("fit", True), faces=t.get("faces", []), placed=placed)
     for l in t.get("labels", []):
         label(img, l["xy"], l["text"], l.get("fs", 26))
     out = os.path.join(ep, name + ".png")

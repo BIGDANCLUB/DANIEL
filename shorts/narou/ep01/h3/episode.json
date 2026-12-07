@@ -218,39 +218,6 @@
       "frames": 192,
       "start_in_video": "19:55",
       "cut_seconds": 6.8
-    },
-    {
-      "id": "A02_borg_bow",
-      "label": "つかみ：静かに頭を下げるボルグ（追加・冒頭1分）",
-      "duration": 2.33,
-      "video_prompt": "Static camera. The man slowly lowers his head in a quiet bow, his eyes closing, the lantern light flickering on his face. Movement starts immediately in the first frame.",
-      "soundscape": "Echoing stone stable, faint crackle of a fireplace, without intelligible words or music.",
-      "frames": 56,
-      "start_in_video": "0:04",
-      "cut_seconds": 1.8,
-      "added": "2026-12-07 冒頭1分を全部動かすため"
-    },
-    {
-      "id": "A07_borg_snow_road",
-      "label": "つかみ：雪の道を歩き去るボルグ（追加・冒頭1分）",
-      "duration": 2.33,
-      "video_prompt": "Static camera. The man walks slowly away along the snowy road, his cloak swaying, snow falling gently. Movement starts immediately in the first frame.",
-      "soundscape": "Soft winter wind, footsteps crunching in snow, without intelligible words or music.",
-      "frames": 56,
-      "start_in_video": "0:25",
-      "cut_seconds": 1.6,
-      "added": "2026-12-07 冒頭1分を全部動かすため"
-    },
-    {
-      "id": "B01_castle_winter",
-      "label": "国の説明：冬の終わりのお城（追加・冒頭1分）",
-      "duration": 5.88,
-      "video_prompt": "Very slow push-in toward the castle. Light snow drifts down, the blue banners wave in the wind, thin smoke rises from the town chimneys. Movement starts immediately in the first frame.",
-      "soundscape": "Gentle winter wind over a city, distant bells, without intelligible words or music.",
-      "frames": 141,
-      "start_in_video": "0:35",
-      "cut_seconds": 5.5,
-      "added": "2026-12-07 冒頭1分を全部動かすため"
     }
   ]
 }

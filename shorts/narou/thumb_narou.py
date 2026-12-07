@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "fonts", "NotoSansJP.ttf")   # Noto Sans JP（Google Fonts・OFL）
 SUBS = [("!?", "⁉"), ("！？", "⁉"), ("!!", "‼"), ("！！", "‼"), ("ー", "ー")]
-COL = {"赤": (225, 20, 30), "青": (20, 60, 210), None: (15, 15, 15)}
+COL = {"赤": (225, 20, 30), "青": (20, 60, 210), "桃": (232, 0, 140), "緑": (0, 150, 70), None: (15, 15, 15)}
 _fc = {}
 
 
@@ -33,8 +33,8 @@ def runs(text):
     for a, b in SUBS:
         text = text.replace(a, b)
     out, cur = [], None
-    for tok in re.split(r"(\[赤\]|\[青\]|\[/\])", text):
-        if tok in ("[赤]", "[青]"):
+    for tok in re.split(r"(\[赤\]|\[青\]|\[桃\]|\[緑\]|\[/\])", text):
+        if tok in ("[赤]", "[青]", "[桃]", "[緑]"):
             cur = tok[1]
         elif tok == "[/]":
             cur = None
@@ -75,11 +75,27 @@ def col_h(text, fs, scale=None, track=1.0):
     return sum(_adv(c, int(fs * (scale if (scale and col) else 1))) * track for c, col in runs(text))
 
 
-def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
+def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=True):
+    """吹き出し。fit=True なら、字の列がぎりぎり入る幅に楕円を合わせる（box の中心を使う）"""
     import math
     d = ImageDraw.Draw(img)
+    # 列ごとの幅（色つきの字があれば大きい）
+    widths = [fs * (scale if (scale and any(col for _, col in runs(c))) else 1) for c in cols]
+    sp = fs * 0.14
+    tw = sum(widths) + sp * (len(cols) - 1)
+    th = max(col_h(c, fs, scale) for c in cols)
     x0, y0, x1, y1 = box
-    d.ellipse(box, fill="white", outline=outline, width=5)
+    if fit:
+        bcx, bcy = (x0 + x1) / 2, (y0 + y1) / 2
+        bw, bh = tw * 1.42 + 18, th * 1.24 + 40
+        x0, x1 = bcx - bw / 2, bcx + bw / 2
+        y0, y1 = bcy - bh / 2, bcy + bh / 2
+        lo, hi = (0, 536) if bcx < 640 else (744, 1280)       # 自分のコマからはみ出さない
+        if x0 < lo - 30: x1 += (lo - 30 - x0); x0 = lo - 30
+        if x1 > hi + 30: x0 -= (x1 - hi - 30); x1 = hi + 30
+        if y0 < -20: y1 += (-20 - y0); y0 = -20
+        if y1 > 740: y0 -= (y1 - 740); y1 = 740
+    d.ellipse((x0, y0, x1, y1), fill="white", outline=outline, width=5)
     if tail:                              # しっぽ（話す人の方へ）
         cx0, cy0 = (x0 + x1) / 2, (y0 + y1) / 2
         rx, ry = (x1 - x0) / 2 - 4, (y1 - y0) / 2 - 4
@@ -88,12 +104,10 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
         d.polygon([pts[0], tuple(tail), pts[1]], fill="white")
         d.line([pts[0], tuple(tail)], fill=outline, width=5)
         d.line([pts[1], tuple(tail)], fill=outline, width=5)
-    n = len(cols)
-    gap = fs * (scale or 1) * 1.08
-    cx = (x0 + x1) / 2 + gap * (n - 1) / 2
-    hmax = max(col_h(c, fs, scale) for c in cols)
-    for i, c in enumerate(cols):         # 右の列から
-        vcol(img, cx - i * gap, (y0 + y1) / 2 - hmax / 2, c, fs, scale=scale)
+    x = (x0 + x1) / 2 + tw / 2              # 右の列から
+    for c, w in zip(cols, widths):
+        vcol(img, x - w / 2, (y0 + y1) / 2 - th / 2, c, fs, scale=scale)
+        x -= w + sp
 
 
 def label(img, xy, text, fs=26):
@@ -132,7 +146,7 @@ def main():
         vcol(img, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else band.get("top", 26), c, fs, stroke=band.get("stroke", 7), sfill="white", track=band.get("track", 1.06))
     # 吹き出し・ラベル（座標は画面全体）
     for b in t.get("bubbles", []):
-        bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"))
+        bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"), fit=b.get("fit", True))
     for l in t.get("labels", []):
         label(img, l["xy"], l["text"], l.get("fs", 26))
     out = os.path.join(ep, name + ".png")

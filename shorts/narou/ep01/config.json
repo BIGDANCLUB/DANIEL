@@ -57,36 +57,19 @@
   "xfade": 0.5,
   "bgm_plan": [
     {
-      "file": "神隠しの真相.mp3",
-      "from": null
+      "file": "hi_heartwarming1.mp3",
+      "from": null,
+      "credit": "Howling-Indicator heartwarming1"
     },
     {
-      "file": "ながれぼし.mp3",
-      "from": "王宮の竜舎"
-    },
-    {
-      "file": "神隠しの真相.mp3",
-      "from": "新しい竜舎長"
-    },
-    {
-      "file": "手紙のさよなら.mp3",
-      "from": "二十年前"
-    },
-    {
-      "file": "神隠しの真相.mp3",
-      "from": "その夜"
-    },
-    {
-      "file": "Escort.mp3",
-      "from": "雪の街道"
+      "file": "hi_piano_free.mp3",
+      "from": "二十年前",
+      "credit": "Howling-Indicator piano_free"
     },
     {
       "file": "hi_heartwarming1.mp3",
-      "from": "竜の主"
-    },
-    {
-      "file": "未来を創る君たちへ.mp3",
-      "from": "建国祭"
+      "from": "雪の街道",
+      "credit": "Howling-Indicator heartwarming1"
     }
   ],
   "bgm_rel_db": -16.5,

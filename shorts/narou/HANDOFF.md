@@ -7,6 +7,12 @@
 - 作り方の決まりごと（声・書き出し・H3 のルール・公開のしかた）は `../newch/HANDOFF.md` と同じ
 - 動く絵（MiniMax H3）：ベンチマークは完全な静止画 → ここで差をつける。最初の1分は多め（6〜8カット・計25〜35秒）、その後は適宜（6〜10か所）、最後に2〜3か所
 
+## BGM（ユーザー指示 2026-12-07）
+- **シニアの学習日記（老後シリーズ）と同じ BGM**：Howling-Indicator の hi_heartwarming1.mp3（ほのぼの）と hi_piano_free.mp3（切ない）
+- ふだんは heartwarming1、回想・別れなど切ない章から piano_free、立ち直る章から heartwarming1 にもどす
+- 概要欄に「BGM：Howling-Indicator　https://howlingindicator.net」
+- ベンチマークの BGM 分析は ref/BGM_SUMMARY.md（曲名は不明。参考として残す）
+
 ## 台本の書き方の決まり（ユーザー指示）
 - **読点（、）を入れすぎない**（第1話は多すぎた。2026-12-06 指示。第2話から直す）
   - 読点は、意味の切れ目・読みにくい所だけ。1文に0〜2個が目安

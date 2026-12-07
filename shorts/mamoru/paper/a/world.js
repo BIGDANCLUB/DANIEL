@@ -18,6 +18,7 @@ import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { imageCard, prismFold } from 'papercraft/lib/paperkit-3d.js';
 import { Spring } from 'papercraft/lib/paper-motion.js';
+import * as PR from './props.js';
 import { createHarness } from 'papercraft/templates/popup-3d/harness.js';
 
 export const S = 2.2;                                   // 1 m = 2.2 単位（人の高さ 3.6）
@@ -137,7 +138,7 @@ export async function buildWorld(opts = {}) {
     const s = 1.55, node = prismFold([[-s / 2, 0], [s / 2, 0], [s / 2, -s], [-s / 2, -s]], { h: 12, roof: 'none', paints: { wall: colPaint(button) }, paper: H.paper, print: H.cardOpts(x, z) });
     return H.popup(null, null, { node, x, z: z + s / 2, height: 12 });
   };
-  const cols = (opts.columns || [[-4.4, 6.05], [13.2, 11.0], [30.8, 6.05], [-22, 6.05]]).map(([x, z]) => column(x, z, opts.button != null && Math.abs(x - opts.button) < 0.1));
+  const cols = [];
 
   // ---- いまある小物（新しくは足さない） ----
   const binPaint = (P) => { P.gradient(P2.shade(K.bin, 0.12), P2.shade(K.bin, -0.1), 0); P.felt(0.8); P.marks('stripe', { color: P2.shade(K.bin, -0.3), alpha: 0.35, size: 0.12 }); const { box } = P; P.layer([[box.x0, box.y1 - 0.35], [box.x1, box.y1 - 0.35], [box.x1, box.y1], [box.x0, box.y1]], '#3e8f6a'); P.innerShade('#26323a', { alpha: 0.3 }); };
@@ -155,28 +156,70 @@ export async function buildWorld(opts = {}) {
   const cautionPts = [[-0.7, 0], [0.7, 0], [0.25, 2.3], [-0.25, 2.3]];
   const pigeonPaint = (col) => (P) => { P.fill(col); P.felt(0.6); const { box } = P; P.layer((gg) => { gg.beginPath(); gg.ellipse(box.x0 + box.w * 0.62, box.y0 + box.h * 0.75, box.h * 0.2, box.h * 0.18, 0, 0, 7); gg.fill(); }, '#6d7a86'); P.layer((gg) => { gg.beginPath(); gg.ellipse(box.x0 + box.w * 0.4, box.y0 + box.h * 0.45, box.w * 0.28, box.h * 0.17, 0.3, 0, 7); gg.fill(); }, '#4f8a7c'); P.draw((gg) => { gg.fillStyle = '#2a2633'; gg.beginPath(); gg.arc(box.x0 + box.w * 0.68, box.y0 + box.h * 0.8, box.h * 0.04, 0, 7); gg.fill(); }); };
   const pigeonPts = [[-0.55, 0.1], [-0.1, 0.0], [0.35, 0.2], [0.5, 0.55], [0.62, 0.75], [0.48, 0.9], [0.3, 0.8], [0.15, 0.6], [-0.3, 0.55], [-0.7, 0.35]];
-  H.popup(binPts, binPaint, { x: 15.6, z: 11.4 - 1.6, cross: true });
-  H.popup(signPts, signPaint, { x: -2.0, z: 6.6, cross: 'half-front' });
-  H.popup(cautionPts, cautionPaint, { x: 10.6, z: 10.2, cross: 'quarter', angle: 120 });
-  H.popup(binPts, binPaint, { x: -6.8, z: 6.9, cross: true, scale: 0.9 });
-  H.popup(cautionPts, cautionPaint, { x: 33.2, z: 7.4, cross: 'quarter', angle: 120 });
-  const bench = opts.bench != null ? H.popup(benchPts, benchPaint, { x: opts.bench, z: WALL_Z - 1.6, yaw: 0, res: 1.2 }) : null;
-  const pigeons = (opts.pigeons || [[9.0, 2.9], [10.2, 3.6], [-1.5, 3.2]]).map(([x, z], i) => ({ x, z, h: H.popup(pigeonPts, pigeonPaint(['#8c97a3', '#9aa1a8', '#7f8a96'][i % 3]), { x, z, scale: 0.9 }) }));
-
   // ---- ホームドア（腰の高さの柵と扉：閉じたまま） ----
   if (opts.doors) {
     const doorPaint = (P) => { const { box } = P; P.gradient(P2.shade(K.door, 0.05), P2.shade(K.doorB, -0.05), 0); P.felt(0.7); P.layer([[box.x0 + 0.3, box.y0 + 1.2], [box.x1 - 0.3, box.y0 + 1.2], [box.x1 - 0.3, box.y1 - 0.4], [box.x0 + 0.3, box.y1 - 0.4]], '#9fb6c4', { rim: 0.5 }); P.layer([[box.x0 - 1, box.y1 - 0.35], [box.x1 + 1, box.y1 - 0.35], [box.x1 + 1, box.y1], [box.x0 - 1, box.y1]], K.band); P.innerShade('#3a3a40', { alpha: 0.22 }); };
     for (let k = -8; k <= 8; k++) H.popup(rectPts(4.2, 2.9), doorPaint, { x: k * 4.4 + 0.4, z: 0.9, yaw: 0 });
   }
+  // （もとからある小物の形と印刷）
+
+  // ---- 小物・柱・乗客は、カメラと人物が決まってから置く（さえぎる物は置かない） ----
+  let bench = null, pigeons = [], people = [];
+  function dress(rays = [], keep = []) {
+    const ok = (x, z, r, h) => !PR.sightBlocked(rays, x, z, r, h) && !keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr + r);
+    const put = (x, z, r, h, fn) => (ok(x, z, r, h) ? fn() : null);
+    for (const [x, z] of (opts.columns || [[-39.6, 6.05], [-22, 6.05], [-4.4, 6.05], [13.2, 6.05], [30.8, 6.05], [48.4, 6.05]]))
+      put(x, z - 0.8, 1.2, 12, () => cols.push(column(x, z, opts.button != null && Math.abs(x - opts.button) < 0.1)));
+    if (opts.bench != null) bench = H.popup(benchPts, benchPaint, { x: opts.bench, z: WALL_Z - 1.6, yaw: 0, res: 1.2 });
+    // 壁ぎわの列：自販機・ベンチ・リサイクル・時刻表・植木・時計・消火器・段ボール・立て看板（同じ物は続けない）
+    const KINDS = ['vending', 'bench', 'recycle', 'timetable', 'plant', 'bench2', 'clock', 'extinguisher', 'boxes', 'aboard', 'vending2', 'suitcase'];
+    let k = 0;
+    for (let x = -60 + (opts.seed || 0) * 1.7; x < 60; x += 6.6, k++) {
+      if (opts.bench != null && Math.abs(x - opts.bench) < 4) continue;
+      const z = WALL_Z - 1.3 - (k % 3) * 0.35, kind = KINDS[k % KINDS.length];
+      const r = { vending: 1.6, vending2: 1.6, bench: 2.4, bench2: 2.4, recycle: 1.7, boxes: 0.9 }[kind] || 0.9;
+      const h = { vending: 4.4, vending2: 4.4, timetable: 5.2, clock: 5.0, plant: 3.0 }[kind] || 2.5;
+      put(x, z, r, h, () => {
+        switch (kind) {
+          case 'vending': return PR.vending(H, x, z + 0.7, '#c8392f');
+          case 'vending2': return PR.vending(H, x, z + 0.7, '#2f6fb0');
+          case 'bench': return PR.bench(H, x, z, '#b77a4a');
+          case 'bench2': return [PR.bench(H, x, z, '#5f8a6a'), PR.bag(H, x + 1.4, z - 0.9, '#e0a86a')];
+          case 'recycle': return PR.recycle(H, x, z);
+          case 'timetable': return PR.timetable(H, x, z);
+          case 'plant': return PR.plant(H, x, z);
+          case 'clock': return PR.clock(H, x, z);
+          case 'extinguisher': return PR.extinguisher(H, x, z);
+          case 'boxes': return [PR.boxes(H, x, z), PR.boxes(H, x + 1.2, z - 0.4, -0.2)];
+          case 'aboard': return PR.aboard(H, x, z, ['#8fd0a8', '#efd36a', '#e07a6a'][k % 3]);
+          case 'suitcase': return [PR.suitcase(H, x, z, '#5a8ab0'), PR.bag(H, x + 1.1, z - 0.3, '#d08a9a')];
+        }
+        return null;
+      });
+    }
+    // 柱のそばの組（ゴミ箱・立て札・案内板）と、もとからある小物
+    put(15.6, 9.8, 0.7, 2, () => H.popup(binPts, binPaint, { x: 15.6, z: 9.8, cross: true }));
+    put(-2.0, 6.6, 1.2, 5.6, () => H.popup(signPts, signPaint, { x: -2.0, z: 6.6, cross: 'half-front' }));
+    put(10.6, 8.2, 0.8, 2.3, () => H.popup(cautionPts, cautionPaint, { x: 10.6, z: 8.2, cross: 'quarter', angle: 120 }));
+    put(-6.8, 6.9, 0.7, 2, () => H.popup(binPts, binPaint, { x: -6.8, z: 6.9, cross: true, scale: 0.9 }));
+    put(33.2, 7.4, 0.8, 2.3, () => H.popup(cautionPts, cautionPaint, { x: 33.2, z: 7.4, cross: 'quarter', angle: 120 }));
+    put(-24.2, 7.2, 0.7, 3, () => PR.plant(H, -24.2, 7.2));
+    put(28.6, 7.3, 0.6, 1.6, () => PR.extinguisher(H, 28.6, 7.3));
+    put(-41.6, 7.0, 1.0, 2.7, () => PR.aboard(H, -41.6, 7.0, '#6aa6d8'));
+    pigeons = (opts.pigeons || [[9.0, 2.9], [10.2, 3.6], [-1.5, 3.2]]).filter(([x, z]) => ok(x, z, 0.5, 1)).map(([x, z], i) => ({ x, z, h: H.popup(pigeonPts, pigeonPaint(['#8c97a3', '#9aa1a8', '#7f8a96'][i % 3]), { x, z, scale: 0.9 }) }));
   // ---- 乗客（紙の人形：コートの色だけ） ----
   const personPts = (w = 1.3, h = 3.5) => [[-w * 0.28, 0], [-w * 0.1, 0], [-w * 0.08, h * 0.42], [w * 0.08, h * 0.42], [w * 0.1, 0], [w * 0.28, 0], [w * 0.32, h * 0.5], [w * 0.5, h * 0.72], [w * 0.36, h * 0.8], [w * 0.16, h * 0.82], [w * 0.2, h * 0.94], [0, h], [-w * 0.2, h * 0.94], [-w * 0.16, h * 0.82], [-w * 0.36, h * 0.8], [-w * 0.5, h * 0.72], [-w * 0.32, h * 0.5]];
   const personPaint = (coat, legs) => (P) => { const { box } = P; P.fill(coat); P.felt(0.8); P.layer([[box.x0, box.y0], [box.x1, box.y0], [box.x1, box.y0 + box.h * 0.45], [box.x0, box.y0 + box.h * 0.45]], legs); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.92, box.w * 0.16, 0, 7); gg.fill(); }, '#e9c9a8'); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.96, box.w * 0.17, 0, Math.PI); gg.fill(); }, '#3a2a22'); P.innerShade('#2a1a10', { alpha: 0.3 }); };
   const COATS = [['#5f8a6a', '#6b5b4a'], ['#b8644e', '#33384a'], ['#4b5e8c', '#2e2e36'], ['#8a6a9a', '#3a3440'], ['#c49a4a', '#4a4038'], ['#6a7a8a', '#2e3a44']];
-  const people = (opts.people || [[21.0, 3.8], [27.5, 4.6], [-14.0, 4.2]]).map(([x, z, h], i) => {
+  people = (opts.people || [[21.0, 3.8], [27.5, 4.6], [-14.0, 4.2]]).map(([x, z, h], i) => {
     const [coat, legs] = COATS[i % COATS.length];
+    if (!ok(x, z, 0.8, 3.6)) return null;
     return H.popup(personPts(1.3, h || 3.5 - (i % 3) * 0.15), personPaint(coat, legs), { x, z });
   });
 
+    // 乗客の足もとに荷物
+    people.forEach((p, i) => { if (p && i % 2 === 0) put(p.x + 0.9, p.z + 0.2, 0.7, 2, () => (i % 4 === 0 ? PR.suitcase(H, p.x + 0.9, p.z + 0.2, '#7a5aa0') : PR.bag(H, p.x + 0.9, p.z + 0.2))); });
+  }
   // ---- 人物：紙芝居の切り絵 ----
   const figureCard = (key, height, flip, base = 0) => {
     const card = imageCard(IM[key], { height, paper: H.paper, thickness: 0.08, rim: 0.05, tooth: 0.32, contact: base ? 0 : 0.18, flipX: flip, maxPx: 2048 });
@@ -272,7 +315,9 @@ export async function buildWorld(opts = {}) {
     poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true } }, at, heading });
 
   /** カメラ：cam(t) → { tgt, pos, focus }。人物の絵の向きもこのカメラで決まる。 */
+  let camFn = null;
   function useCamera(cam) {
+    camFn = cam;
     H.setCameraController((t, dt, ctx) => {
       const c = cam(t);
       cams.pos = c.pos;
@@ -282,5 +327,5 @@ export async function buildWorld(opts = {}) {
     });
     cams.pos = cam(0).pos;
   }
-  return { H, K, actor, minase, man, useCamera, pigeons, people, cols, bench, cams };
+  return { H, K, actor, minase, man, useCamera, dress, cols, cams, get bench() { return bench; }, get pigeons() { return pigeons; }, get people() { return people; }, get cam() { return camFn; } };
 }

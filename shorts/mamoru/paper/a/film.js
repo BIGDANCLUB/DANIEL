@@ -24,6 +24,8 @@ const shots = (list) => (t) => {
   return s.cam(ease((t - s.from) / Math.max(0.01, to - s.from)), t);
 };
 const V = (tgt, az, pitch, dist, focus) => ({ tgt, pos: polar(tgt, az, pitch, dist), focus: focus || tgt });
+/** 胸から上の絵のアップ：絵の下のふちが画面の外に出る距離で、ほぼ水平に */
+const CU = (x, z, az, y = 3.0, dist = 1.45) => V([x, y, z], az, 3, dist, [x, y, z]);
 
 const SC = {
   // ---- 1 つかみ：うしろから近づく男 → 横から、腕が上がり「でも」で押す ----
@@ -77,9 +79,9 @@ const SC = {
   // ---- 5 ホームドアのある駅：閉まったドアの前で待つ。男が近づくが、手を下ろして離れる ----
   async s05_door() {
     const w = await buildWorld({ doors: true, pigeons: [[-8, 3.2]] });
-    const at = [W0[0], 2.6], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] - 4, at[1] + 6]);
+    const at = [W0[0], 2.6], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] + 6, at[1] + 5]);
     mi.pose = 'M05';
-    m.path = [[0, at[0] - 4, at[1] + 6], [1.4, at[0] - 1, at[1] + 2.4], [2.2, at[0] - 1, at[1] + 2.4], [DUR, at[0] - 7, at[1] + 7]];
+    m.path = [[0, at[0] + 6, at[1] + 5], [1.4, at[0] + 1.5, at[1] + 1.9], [2.2, at[0] + 1.5, at[1] + 1.9], [DUR, at[0] + 8, at[1] + 6]];
     w.useCamera((t) => V([at[0] - 1, 2.0, at[1] + 1.5], -0.55 + 0.1 * ease(t / DUR), 34, 24, [at[0], 1.8, at[1]]));
     return { w, start: () => { mi.stand(); m.stand(); }, cues: [[1.45, () => { m.pose = 'push'; m.swap('flip'); }], [2.1, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
   },
@@ -139,9 +141,9 @@ const SC = {
     const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] - 16, W0[1] + 5]);
     m.path = [[0, W0[0] - 16, W0[1] + 5], [DUR, W0[0] - 6, W0[1] + 5]];
     w.useCamera(shots([
-      { from: 0, cam: (u) => V([W0[0], 3.0, W0[1]], 1.55, 8, 7.5 - 0.8 * u, [W0[0], 3.0, W0[1]]) },
-      { from: 1.0, cam: (u) => V([W0[0], 3.0, W0[1]], Math.PI - 0.35, 8, 7.5 - 0.6 * u, [W0[0], 3.0, W0[1]]) },
-      { from: 2.0, cam: (u) => V([W0[0], 3.0, W0[1]], 1.55, 8, 7 - 0.5 * u, [W0[0], 3.0, W0[1]]) },
+      { from: 0, cam: (u) => CU(W0[0], W0[1], 1.45 + 0.08 * u, 3.0, 1.5 - 0.06 * u) },
+      { from: 1.0, cam: (u) => CU(W0[0], W0[1], Math.PI - 0.3 + 0.06 * u, 3.0, 1.5) },
+      { from: 2.0, cam: (u) => CU(W0[0], W0[1], 1.5 - 0.06 * u, 3.0, 1.45 - 0.05 * u) },
     ]));
     return { w, start: () => { mi.pose = 'M11'; mi.stand(); m.stand(); },
       cues: [[1.0, () => { mi.pose = 'M12'; mi.swap('cut'); }], [2.0, () => { mi.pose = 'M11'; mi.swap('cut'); }]], actors: [mi, m] };
@@ -149,10 +151,11 @@ const SC = {
   // ---- ずっと近くに立つ人がいたら、だまって場所をかえる ----
   async s10c_move() {
     const w = await buildWorld();
-    const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] + 1.0, W0[1] + 1.6], FACE_TRACK);
+    const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] - 1.3, W0[1] + 1.0], FACE_TRACK);
     const dest = [-4.4 + 0.4, 6.05 - 1.6];
     mi.path = [[cap(4) - 0.1, ...W0], [DUR, ...dest]];
-    w.useCamera((t) => { const u = ease(t / DUR); return V([W0[0] - 4 * u, 2.2, W0[1] + 1.0], 0.35, 34, 24, [W0[0] - 5 * u, 1.8, W0[1] + 0.5]); });
+    const t0 = cap(4) - 0.1;
+    w.useCamera((t) => { const u = ease((t - t0) / (DUR - t0)); const x = W0[0] + (dest[0] - W0[0]) * u, z = W0[1] + (dest[1] - W0[1]) * u; return V([x, 2.0, z + 0.6], 0.5, 30, 20, [x, 1.8, z]); });
     return { w, start: () => { mi.pose = 'M13'; mi.stand(); m.stand(); }, cues: [[cap(4) - 0.15, () => { mi.pose = 'M14'; mi.swap('flip'); }]], actors: [mi, m] };
   },
   // ---- もし落ちたら：線路の高さから、ホームの下のすき間へ体を入れる → 柱の非常停止ボタンを押す ----
@@ -161,21 +164,20 @@ const SC = {
     const mi = w.minase([W0[0], -3.2], 0);
     mi.autoHeading = false;
     mi.path = [[cap(2) - 0.2, W0[0], -3.2], [cap(5) + 0.2, W0[0], -0.7]];
-    const btn = w.cols.find((c) => Math.abs(c.x + 4.4) < 0.2);
     w.useCamera(shots([
       { from: 0, cam: (u) => V([W0[0], 1.0, -1.4], -0.15, 30, 15 - 1.5 * u, [W0[0], 0.5, -1.4]) },
       { from: cap(6) - 0.1, cam: (u) => V([-4.4, 3.4, 5.3], -0.35, 18, 11 - 1.5 * u, [-4.4, 3.3, 5.3]) },
     ]));
     return { w, start: () => { mi.pose = 'M04'; mi.stand(); mi.shown.h.reset(0); },
-      cues: [[cap(7), () => { btn && btn.group.traverse((o) => o.userData.setGlow?.(2.4)); }]], actors: [mi] };
+      cues: [[cap(7), () => { const btn = w.cols.find((c) => Math.abs(c.x + 4.4) < 0.2); btn && btn.group.traverse((o) => o.userData.setGlow?.(2.4)); }]], actors: [mi] };
   },
   // ---- しめ：スマホをしまって顔を上げ、まわりを見る → 正面の顔のアップ ----
   async s12_face() {
     const w = await buildWorld({ tunnel: false, backWall: true });
     const mi = w.minase(W0, FACE_TRACK);
     w.useCamera(shots([
-      { from: 0, cam: (u) => V([W0[0], 2.6, W0[1]], Math.PI - 0.3 + 0.15 * u, 14, 11 - 1.5 * u, [W0[0], 2.6, W0[1]]) },
-      { from: 1.9, cam: (u) => V([W0[0], 3.05, W0[1]], Math.PI, 4, 8 - 2 * u, [W0[0], 3.05, W0[1]]) },
+      { from: 0, cam: (u) => CU(W0[0], W0[1], Math.PI - 0.25 + 0.12 * u, 2.55, 2.9 - 0.15 * u) },
+      { from: 1.9, cam: (u) => CU(W0[0], W0[1], Math.PI, 3.1, 1.55 - 0.1 * u) },
     ]));
     return { w, start: () => { mi.pose = 'M15'; mi.stand(); }, cues: [[1.9, () => { mi.pose = 'M16'; mi.swap('cut'); }]], step: (t) => { mi.roll = t < 1.9 ? Math.sin(t * 3.2) * 0.03 : 0; }, actors: [mi] };
   },
@@ -217,6 +219,21 @@ function earbud(w, mi) {
 const sc = await SC[SCENE]();
 const { w } = sc;
 const H = w.H;
+{   // カメラから人物（頭・胸・ひざ）への線を場面じゅう集め、それをさえぎる小物・柱は置かない
+  const posAt = (a, t) => {
+    const P = a.path; if (!P) return [a.x, a.z];
+    if (t <= P[0][0]) return [P[0][1], P[0][2]];
+    if (t >= P[P.length - 1][0]) return [P[P.length - 1][1], P[P.length - 1][2]];
+    for (let i = 0; i < P.length - 1; i++) if (t >= P[i][0] && t < P[i + 1][0]) { const u = ease((t - P[i][0]) / (P[i + 1][0] - P[i][0])); return [P[i][1] + (P[i + 1][1] - P[i][1]) * u, P[i][2] + (P[i + 1][2] - P[i][2]) * u]; }
+    return [a.x, a.z];
+  };
+  const rays = [], keep = [];
+  for (let t = 0; t <= DUR + 1e-6; t += 0.1) {
+    const C = w.cam(t).pos;
+    for (const a of sc.actors) { const [x, z] = posAt(a, t); for (const y of [0.6, 1.8, 3.2]) rays.push([C, [x, y, z]]); keep.push([x, z, 1.2]); }
+  }
+  w.dress(rays, keep);
+}
 H.cue(0, () => {
   if (SCENE !== 's01_open') H.hinges.forEach((h) => h.reset(1));     // 最初の場面だけ平らから起きる。ほかは起きた世界から
   sc.start();

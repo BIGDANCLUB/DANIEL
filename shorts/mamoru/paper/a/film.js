@@ -25,6 +25,11 @@ const shots = (list) => (t) => {
 };
 const V = (tgt, az, pitch, dist, focus) => ({ tgt, pos: polar(tgt, az, pitch, dist), focus: focus || tgt });
 /** 胸から上の絵のアップ：絵の下のふちが画面の外に出る距離で、ほぼ水平に */
+const DEG = 180 / Math.PI;
+/** 望遠で枠どり：y＝画面の中心の高さ、span＝画面の縦に入る高さ（単位）。遠くから狭い画角で撮る（ニアの 5 より手前に物を置かない） */
+const Z = (x, z, az, pitch, dist, y, span) => ({ ...V([x, y, z], az, pitch, dist, [x, y, z]), fov: 2 * Math.atan(span * 1.15 / 2 / dist) * DEG });
+/** 引きから寄る：a, b＝[x, z, y, span]。span は等比で縮める（ズームの速さが一定に見える） */
+const PUSH = (az, pitch, dist, a, b, pitchB = pitch) => (u) => Z(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, az, pitch + (pitchB - pitch) * u, dist, a[2] + (b[2] - a[2]) * u, a[3] * Math.pow(b[3] / a[3], u));
 const CU = (x, z, az, y = 3.0, span = 1.2) => ({ ...V([x, y, z], az, 3, 9, [x, y, z]), fov: 2 * Math.atan(span * 1.15 / 2 / 9) * 180 / Math.PI });
 
 const SC = {
@@ -34,11 +39,11 @@ const SC = {
     const mi = w.minase(W0, FACE_TRACK), m = w.man(M0);
     m.path = [[0, ...M0], [1.55, ...M1]];
     w.useCamera(shots([
-      { from: 0, cam: (u) => { const tgt = [3.3 + 0.4 * u, 1.9, 4.6 - 0.6 * u]; return V(tgt, -0.5 + 0.08 * u, 40 - 3 * u, 30 - 4 * u, [W0[0], 1.8, W0[1]]); } },
-      { from: 1.55, cam: (u) => { const tgt = [3.4 + 0.3 * u, 2.0, 3.6 - 0.3 * u]; return V(tgt, 1.42 - 0.06 * u, 30, 19 - 2 * u, [W0[0], 1.8, W0[1]]); } },
+      { from: 0, cam: PUSH(1.42, 4, 12, [W0[0], W0[1], 3.15, 1.75], [W0[0], W0[1], 2.1, 4.4]) },
+      { from: 1.5, cam: (u) => { const tgt = [3.4 + 0.3 * u, 2.0, 3.6 - 0.3 * u]; return V(tgt, 1.42 - 0.06 * u, 30, 19 - 2 * u, [W0[0], 1.8, W0[1]]); } },
     ]));
-    return { w, start: () => { w.H.setOpen(true); mi.pose = 'M01'; mi.rise(0.35); m.rise(0.25); },
-      cues: [[1.55, () => { mi.pose = 'M02'; mi.swap('cut'); }], [1.6, () => { m.heading = Math.atan2(W0[0] - M1[0], W0[1] - M1[1]); }],
+    return { w, start: () => { mi.pose = 'M02'; mi.stand(); m.stand(); },
+      cues: [[1.6, () => { m.heading = Math.atan2(W0[0] - M1[0], W0[1] - M1[1]); }],
              [2.05, () => { m.pose = 'push'; m.swap('flip'); }],
              [2.807, () => { mi.pose = 'M03'; mi.swap('cut'); mi.lean.set(0.1); m.lean.set(0.12); }]], actors: [mi, m] };
   },
@@ -82,18 +87,18 @@ const SC = {
     const at = [W0[0], 2.6], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] + 6, at[1] + 5]);
     mi.pose = 'M05';
     m.path = [[0, at[0] + 6, at[1] + 5], [1.4, at[0] + 1.5, at[1] + 1.9], [2.2, at[0] + 1.5, at[1] + 1.9], [DUR, at[0] + 8, at[1] + 6]];
-    w.useCamera((t) => V([at[0] - 1, 2.0, at[1] + 1.5], -0.55 + 0.1 * ease(t / DUR), 34, 24, [at[0], 1.8, at[1]]));
+    w.useCamera((t) => PUSH(-0.5, 22, 22, [at[0] + 0.6, at[1] + 1.4, 2.2, 11], [at[0] + 0.2, at[1] + 0.3, 2.6, 5.0])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, cues: [[1.45, () => { m.pose = 'push'; m.swap('flip'); }], [2.1, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
   },
   // ---- 6 真上に近い所から：黄色いブロックの前から、2歩うしろへ ----
   async s06_twostep() {
     const w = await buildWorld();
-    const x = W0[0], z0 = 2.7, z1 = z0 + 1.0, z2 = z0 + 2.0, mi = w.minase([x, z0], FACE_TRACK);
+    const x = W0[0], z0 = 2.7, z1 = z0 + 1.3, z2 = z0 + 2.6, mi = w.minase([x, z0], FACE_TRACK);
     mi.pose = 'M05';
     mi.autoHeading = false;
-    const t1 = cap(4) + 0.1, t2 = t1 + 0.65;
-    mi.path = [[t1 - 0.3, x, z0], [t1, x, z1], [t2 - 0.3, x, z1], [t2, x, z2]];
-    w.useCamera((t) => V([x, 1.0, z1 - 0.4], 0.2, 62, 20 - 2 * ease(t / DUR), [x, 1.0, z1]));
+    const t1 = cap(4) + 0.1, t2 = t1 + 0.6;
+    mi.path = [[t1 - 0.35, x, z0], [t1, x, z1], [t2 - 0.35, x, z1], [t2, x, z2]];
+    w.useCamera((t) => PUSH(0.2, 58, 22, [x, z0 + 0.6, 1.2, 13], [x, z1 + 0.2, 1.3, 7.5])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi], markers: { step1: [x, 0, z1], step2: [x, 0, z2], yellow: [x, 0, 2.0] } };
   },
   // ---- 7 真横から：うしろから押されて1歩よろけるが、ホームの上で止まる（赤い矢印） ----
@@ -104,7 +109,7 @@ const SC = {
     const tp = cap(1);
     mi.path = [[tp, ...at], [tp + 0.45, at[0], at[1] - 1.1]];
     const arrow = redArrow(w, [at[0], at[1] + 1.0]);
-    w.useCamera((t) => V([at[0], 2.0, at[1] - 0.2], 1.5, 26, 18, [at[0], 1.8, at[1]]));
+    w.useCamera((t) => PUSH(1.5, 16, 22, [at[0], at[1] + 0.4, 2.0, 9], [at[0], at[1] + 0.2, 2.2, 6.4])(ease(t / DUR)));
     return { w, start: () => { mi.pose = 'M02'; mi.stand(); m.stand(); arrow.reset(0); },
       cues: [[tp - 0.5, () => { m.pose = 'push'; m.swap('flip'); }], [tp, () => { mi.pose = 'M06'; mi.swap('cut'); mi.lean.set(0.12); w.H.fold(arrow, true); }],
              [tp + 0.6, () => { mi.lean.set(0); mi.pose = 'M07'; mi.swap('flip'); }], [tp + 1.2, () => { m.pose = null; m.swap('flip'); }]], actors: [mi, m] };
@@ -115,7 +120,7 @@ const SC = {
     const w = await buildWorld({ people: [...line.map(([x, z]) => [x, z]), [16, 4.0], [21, 5.0], [-9, 4.0]], pigeons: [[-14, 3]] });
     const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0], W0[1] + 1.2], FACE_TRACK);
     mi.pose = 'M08';
-    w.useCamera((t) => V([W0[0], 2.2, W0[1] + 3.6], -1.2 + 0.1 * ease(t / DUR), 30, 25 - 2 * ease(t / DUR), [W0[0], 1.8, W0[1] + 1.5]));
+    w.useCamera((t) => PUSH(-1.5, 12, 24, [W0[0], W0[1] + 3.2, 2.0, 11], [W0[0], W0[1] + 0.3, 2.8, 3.2])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
   // ---- 9 壁ぎわのベンチに座って待つ（ベンチのうしろに沈む＝座る） ----
@@ -123,7 +128,7 @@ const SC = {
     const bx = W0[0] + 4;
     const w = await buildWorld({ bench: bx, pigeons: [[bx - 6, 6.0], [bx + 5, 7.0]], tunnel: false, backWall: true });
     const at = [bx, WALL_Z - 2.05], mi = w.minase(at, FACE_TRACK);
-    w.useCamera((t) => V([bx, 2.2, WALL_Z - 2], Math.PI - 0.25 + 0.08 * ease(t / DUR), 26, 21 - 2 * ease(t / DUR), [bx, 1.6, at[1]]));
+    w.useCamera((t) => PUSH(Math.PI - 0.22, 14, 22, [bx, at[1], 2.2, 9.5], [bx, at[1], 1.6, 3.8])(ease(t / DUR)));
     return { w, start: () => { mi.pose = 'M10'; mi.stand(); }, cues: [[cap(2) - 0.25, () => { mi.pose = 'M09'; mi.swap('flip'); }]], actors: [mi] };
   },
   // ---- 9b 座れない時は壁ぎわに立つ：背中は壁、男は前を通りすぎるしかない ----
@@ -132,7 +137,7 @@ const SC = {
     const at = [W0[0], WALL_Z - 0.7], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] + 14, at[1] - 3.6]);
     mi.pose = 'M10';
     m.path = [[1.6, at[0] + 14, at[1] - 3.6], [DUR, at[0] - 14, at[1] - 3.6]];
-    w.useCamera((t) => V([at[0], 2.4, at[1] - 2.5], Math.PI - 0.3, 30, 26, [at[0], 1.8, at[1]]));
+    w.useCamera((t) => PUSH(Math.PI - 0.3, 16, 26, [at[0], at[1] - 1.5, 2.2, 12], [at[0], at[1] - 0.6, 2.4, 6.2])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m], markers: { back: [at[0], 1.8, at[1] + 0.3] } };
   },
   // ---- イヤホンを片方はずす：横顔のアップ → うしろの足音にふり返る ----
@@ -155,7 +160,8 @@ const SC = {
     const dest = [-4.4 + 0.4, 6.05 - 1.6];
     mi.path = [[cap(4) - 0.1, ...W0], [DUR, ...dest]];
     const t0 = cap(4) - 0.1;
-    w.useCamera((t) => { const u = ease((t - t0) / (DUR - t0)); const x = W0[0] + (dest[0] - W0[0]) * u, z = W0[1] + (dest[1] - W0[1]) * u; return V([x, 2.0, z + 0.6], 0.5, 30, 20, [x, 1.8, z]); });
+    const a = PUSH(0.5, 10, 22, [W0[0] - 0.6, W0[1] + 0.5, 2.2, 7.5], [W0[0], W0[1], 2.9, 2.8]);
+    w.useCamera((t) => { if (t < t0) return a(ease(t / t0)); const u = ease((t - t0) / (DUR - t0)); const x = W0[0] + (dest[0] - W0[0]) * u, z = W0[1] + (dest[1] - W0[1]) * u; return V([x, 2.0, z + 0.6], 0.5, 30, 20, [x, 1.8, z]); });
     return { w, start: () => { mi.pose = 'M13'; mi.stand(); m.stand(); }, cues: [[cap(4) - 0.15, () => { mi.pose = 'M14'; mi.swap('flip'); }]], actors: [mi, m] };
   },
   // ---- もし落ちたら：線路の高さから、ホームの下のすき間へ体を入れる → 柱の非常停止ボタンを押す ----
@@ -185,10 +191,10 @@ const SC = {
   async s13_loop() {
     const w = await buildWorld();
     const mi = w.minase(W0, FACE_TRACK);
-    mi.pose = 'M01';
+    mi.pose = 'M02';
     const st = [M0[0] - 2.4 * 2.2 * 0.5, M0[1] + 2.4 * 2.2 * 0.85], m = w.man(st);
     m.path = [[0, ...st], [DUR, ...M0]];
-    w.useCamera((t) => { const u = ease(t / DUR); const tgt = lerp3([3.0, 1.9, 5.0], [3.3, 1.9, 4.6], u); return V(tgt, -0.62 + 0.12 * u, 44 - 4 * u, 34 - 4 * u, [W0[0], 1.8, W0[1]]); });
+    w.useCamera((t) => PUSH(1.42, 28, 12, [3.2, 4.4, 1.9, 10], [W0[0], W0[1], 3.15, 1.75], 4)(ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
 };
@@ -235,7 +241,7 @@ const H = w.H;
   w.dress(rays, keep);
 }
 H.cue(0, () => {
-  if (SCENE !== 's01_open') H.hinges.forEach((h) => h.reset(1));     // 最初の場面だけ平らから起きる。ほかは起きた世界から
+  H.hinges.forEach((h) => h.reset(1));     // 最初の場面だけ平らから起きる。ほかは起きた世界から
   sc.start();
 });
 for (const [t, fn] of (sc.cues || [])) H.cue(t, fn);

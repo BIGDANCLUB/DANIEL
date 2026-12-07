@@ -40,7 +40,9 @@ export async function buildWorld(opts = {}) {
   const IM = {};
   for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push', ...Array.from({ length: 16 }, (_, i) => `M${String(i + 1).padStart(2, '0')}`)]) IM[k] = await load(`../cut/${k}.png`);
   const FEET = await (await fetch('../cut/feet.json')).json();
-  const H = createHarness({ ground: K.floor, autoOpen: false, roam: true, crossTurn: 40, size: [1080, 1920],
+  // 線路側から壁を見る場面は、光も線路側から当てる（壁と人物の顔が影にならないように）
+  const light = opts.backWall ? { keyDir: [-0.7, 0.95, -0.6], fillDir: [0.4, 0.45, -1.0], fillIntensity: 1.1, skyIntensity: 0.6 } : { skyIntensity: 0.55, fillIntensity: 0.95 };
+  const H = createHarness({ ground: K.floor, autoOpen: false, roam: true, crossTurn: 40, size: [1080, 1920], light, lens: { exposure: 0.92 },
     view: { pitch: 40, dist: 34, target: [3.2, 1.8, 4.0] }, bounds: { x0: -70, x1: 70, z0: -40, z1: 40 } });
 
   // ---- 印刷した床 ----
@@ -169,7 +171,7 @@ export async function buildWorld(opts = {}) {
     const ok = (x, z, r, h) => !PR.sightBlocked(rays, x, z, r, h) && !keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr + r);
     const put = (x, z, r, h, fn) => (ok(x, z, r, h) ? fn() : null);
     for (const [x, z] of (opts.columns || [[-39.6, 6.05], [-22, 6.05], [-4.4, 6.05], [13.2, 6.05], [30.8, 6.05], [48.4, 6.05]]))
-      put(x, z - 0.8, 1.2, 12, () => cols.push(column(x, z, opts.button != null && Math.abs(x - opts.button) < 0.1)));
+      put(x, z - 0.8, 1.9, 12, () => cols.push(column(x, z, opts.button != null && Math.abs(x - opts.button) < 0.1)));
     if (opts.bench != null) bench = H.popup(benchPts, benchPaint, { x: opts.bench, z: WALL_Z - 1.6, yaw: 0, res: 1.2 });
     // 壁ぎわの列：自販機・ベンチ・リサイクル・時刻表・植木・時計・消火器・段ボール・立て看板（同じ物は続けない）
     const KINDS = ['vending', 'bench', 'recycle', 'timetable', 'plant', 'bench2', 'clock', 'extinguisher', 'boxes', 'aboard', 'vending2', 'suitcase'];

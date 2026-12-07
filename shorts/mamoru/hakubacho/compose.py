@@ -248,7 +248,7 @@ def labels(g, scene, F, lf, t):
         return
     if scene == "s06_twostep":
         for k, key in enumerate(("step1", "step2")):
-            ta = cap_t("s06_twostep", 4) + 0.35 + 0.65 * k
+            ta = cap_t("s06_twostep", 4) + 0.1 + 0.6 * k - 0.03     # 足が着いた時（film.js の t1, t2 と同じ）
             if t >= ta and key in d:
                 x, y = d[key][0] * 2, d[key][1] * 2
                 text(g, (x + 150, y), f"{k + 1}歩", F_MARK, fill=(255, 255, 255), sw=4)
@@ -325,6 +325,17 @@ def steps(put, t0, t1, every=0.48, vol=0.35, seed=0):
         k += 1
 
 
+def push_hit():
+    """押される音：こもった「ドンッ」（体に当たる低い音）＋服の「ザッ」。高い音は入れない。"""
+    dur = 0.45
+    t = np.arange(int(dur * SR)) / SR
+    body = np.sin(2 * np.pi * np.cumsum(55 + 45 * np.exp(-t / 0.03)) / SR) * np.exp(-t / 0.1)
+    muff = HC.lp_fast(HC.noise(dur, 201), 420) * np.exp(-t / 0.045) * 2.2
+    cloth = HC.lp_fast(HC.hp_fast(HC.noise(dur, 202), 500), 2200) * np.exp(-np.maximum(t - 0.02, 0) / 0.11) * np.minimum(1, t / 0.02) * 0.35
+    x = HC.lp_fast(body + muff + cloth, 1800)
+    return x / (np.abs(x).max() + 1e-9) * 0.8
+
+
 def pop():
     """字幕が出る時の小さな「ポッ」。"""
     t = np.arange(int(0.08 * SR)) / SR
@@ -344,10 +355,9 @@ def sfx(put):
     tp = cap_t("s01_open", 5)
     steps(put, 0.1, 1.5, 0.42, 0.4, 10)
     put(HC.swish(0.5, 11), tp - 0.7, 0.5)
-    put(HC.whoosh(0.4, 12), tp - 0.1, 0.9)
-    put(HC.thud(13, 85, 0.45), tp + 0.05, 1.4)
-    put(HC.bang(15), tp + 0.05, 0.25)
-    put(HC.swish(0.6, 14), tp + 0.1, 0.6)
+    put(HC.whoosh(0.4, 12), tp - 0.1, 0.6)
+    put(push_hit(), tp + 0.08, 1.0)
+    put(HC.swish(0.6, 14), tp + 0.15, 0.4)
     # s02：ゆっくり傾く（低いうなり）、電車が近づく（ゴー）、警笛、男が去る足音、ライトが強くなる
     a = st["s02_push"]
     put(HC.rumble(st["s03_rewind"] - a + 0.3, 32), a, 1.0)
@@ -370,12 +380,12 @@ def sfx(put):
     # s06：2歩（コツ・ポン）
     t2 = cap_t("s06_twostep", 4)
     for k in range(2):
-        put(HC.clack(60 + k), t2 + 0.3 + 0.65 * k, 0.6)
-        put(HC.ding() * 0.6, t2 + 0.35 + 0.65 * k, 0.5)
+        put(HC.lp_fast(HC.clack(60 + k), 2200), t2 + 0.07 + 0.6 * k, 0.6)
+        put(HC.ding() * 0.6, t2 + 0.07 + 0.6 * k, 0.5)
     # s07：押す（シュッ）、よろける足音、止まる（ザッ）
     a = st["s07_stagger"]
     put(HC.whoosh(0.5, 70), a + 0.95, 0.9)
-    put(HC.thud(71, 90, 0.3), a + 1.05, 1.0)
+    put(push_hit(), a + 1.05, 0.8)
     put(HC.thud(75, 70, 0.35), a + 1.55, 1.1)
     put(HC.clack(72), a + 1.55, 0.8)
     put(HC.clack(73), a + 1.7, 0.55)

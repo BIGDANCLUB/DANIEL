@@ -25,7 +25,7 @@ const shots = (list) => (t) => {
 };
 const V = (tgt, az, pitch, dist, focus) => ({ tgt, pos: polar(tgt, az, pitch, dist), focus: focus || tgt });
 /** 胸から上の絵のアップ：絵の下のふちが画面の外に出る距離で、ほぼ水平に */
-const CU = (x, z, az, y = 3.0, dist = 1.45) => V([x, y, z], az, 3, dist, [x, y, z]);
+const CU = (x, z, az, y = 3.0, span = 1.2) => ({ ...V([x, y, z], az, 3, 9, [x, y, z]), fov: 2 * Math.atan(span * 1.15 / 2 / 9) * 180 / Math.PI });
 
 const SC = {
   // ---- 1 つかみ：うしろから近づく男 → 横から、腕が上がり「でも」で押す ----
@@ -141,9 +141,9 @@ const SC = {
     const mi = w.minase(W0, FACE_TRACK), m = w.man([W0[0] - 16, W0[1] + 5]);
     m.path = [[0, W0[0] - 16, W0[1] + 5], [DUR, W0[0] - 6, W0[1] + 5]];
     w.useCamera(shots([
-      { from: 0, cam: (u) => CU(W0[0], W0[1], 1.45 + 0.08 * u, 3.0, 1.5 - 0.06 * u) },
-      { from: 1.0, cam: (u) => CU(W0[0], W0[1], Math.PI - 0.3 + 0.06 * u, 3.0, 1.5) },
-      { from: 2.0, cam: (u) => CU(W0[0], W0[1], 1.5 - 0.06 * u, 3.0, 1.45 - 0.05 * u) },
+      { from: 0, cam: (u) => CU(W0[0], W0[1], 1.45 + 0.08 * u, 3.0, 1.22 - 0.05 * u) },
+      { from: 1.0, cam: (u) => CU(W0[0], W0[1], Math.PI - 0.3 + 0.06 * u, 3.0, 1.22) },
+      { from: 2.0, cam: (u) => CU(W0[0], W0[1], 1.5 - 0.06 * u, 3.0, 1.2 - 0.05 * u) },
     ]));
     return { w, start: () => { mi.pose = 'M11'; mi.stand(); m.stand(); },
       cues: [[1.0, () => { mi.pose = 'M12'; mi.swap('cut'); }], [2.0, () => { mi.pose = 'M11'; mi.swap('cut'); }]], actors: [mi, m] };
@@ -176,8 +176,8 @@ const SC = {
     const w = await buildWorld({ tunnel: false, backWall: true });
     const mi = w.minase(W0, FACE_TRACK);
     w.useCamera(shots([
-      { from: 0, cam: (u) => CU(W0[0], W0[1], Math.PI - 0.25 + 0.12 * u, 2.55, 2.9 - 0.15 * u) },
-      { from: 1.9, cam: (u) => CU(W0[0], W0[1], Math.PI, 3.1, 1.55 - 0.1 * u) },
+      { from: 0, cam: (u) => CU(W0[0], W0[1], Math.PI - 0.25 + 0.12 * u, 2.55, 2.4 - 0.12 * u) },
+      { from: 1.9, cam: (u) => CU(W0[0], W0[1], Math.PI, 3.1, 1.25 - 0.08 * u) },
     ]));
     return { w, start: () => { mi.pose = 'M15'; mi.stand(); }, cues: [[1.9, () => { mi.pose = 'M16'; mi.swap('cut'); }]], step: (t) => { mi.roll = t < 1.9 ? Math.sin(t * 3.2) * 0.03 : 0; }, actors: [mi] };
   },

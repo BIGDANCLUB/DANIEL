@@ -322,6 +322,8 @@ export async function buildWorld(opts = {}) {
       const c = cam(t);
       cams.pos = c.pos;
       ctx.target.set(...c.tgt); ctx.camera.position.set(...c.pos); ctx.camera.lookAt(ctx.target);
+      const fov = c.fov || ctx.frame.fovY;                 // アップは遠くから望遠で（カメラの手前 5 単位は写らない）
+      if (Math.abs(ctx.camera.fov - fov) > 1e-4) { ctx.camera.fov = fov; ctx.camera.updateProjectionMatrix(); }
       if (c.focus) ctx.setFocus(...c.focus);
       ctx.fitShadow(ctx.lights, ctx.target);
     });

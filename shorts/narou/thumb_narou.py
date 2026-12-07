@@ -6,14 +6,25 @@ import json, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BLACK = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
-VERT = {"、": "︑", "。": "︒", "…": "︙", "ー": "丨", "（": "︵", "）": "︶", "！": "︕", "？": "︖",
-        "「": "﹁", "」": "﹂", "〜": "≀", "-": "丨"}
+FONT = os.path.join(HERE, "..", "fonts", "NotoSansJP.ttf")   # Noto Sans JP（Google Fonts・OFL）
+SUBS = [("!?", "⁉"), ("！？", "⁉"), ("!!", "‼"), ("！！", "‼"), ("ー", "ー")]
 COL = {"赤": (225, 20, 30), "青": (20, 60, 210), None: (15, 15, 15)}
+_fc = {}
+
+
+def font(size, weight="Black"):
+    k = (size, weight)
+    if k not in _fc:
+        f = ImageFont.truetype(FONT, size, layout_engine=ImageFont.Layout.RAQM)
+        f.set_variation_by_name(weight)
+        _fc[k] = f
+    return _fc[k]
 
 
 def runs(text):
-    """'[赤]20年[/]、' → [(ch, color)]"""
+    """'[赤]20年[/]、' → [(ch, color)]。!? は1文字（縦中横）にまとめる"""
+    for a, b in SUBS:
+        text = text.replace(a, b)
     out, cur = [], None
     for tok in re.split(r"(\[赤\]|\[青\]|\[/\])", text):
         if tok in ("[赤]", "[青]"):
@@ -25,20 +36,22 @@ def runs(text):
     return out
 
 
+def _adv(c, s):
+    return font(s).getlength(c, direction="ttb", features=["vert"])
+
+
 def vcol(d, x, y, text, fs, stroke=0, sfill="white", scale=None):
-    """縦書き1列。x は列の中心、y は上端。scale: {文字の位置: 倍率}（色つきの所を大きく）"""
+    """縦書き1列（本当の縦組み：小さい「っ」や句読点も正しい位置）。x は列の中心、y は上端"""
     for c, col in runs(text):
         s = int(fs * (scale if (scale and col) else 1))
-        f = ImageFont.truetype(BLACK, s)
-        ch = VERT.get(c, c)
-        w = d.textlength(ch, font=f)
-        d.text((x - w / 2, y), ch, font=f, fill=COL[col], stroke_width=stroke, stroke_fill=sfill)
-        y += s * (0.62 if c in "、。" else 1.02)
+        d.text((x, y), c, font=font(s), fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
+               stroke_width=stroke, stroke_fill=sfill)
+        y += _adv(c, s)
     return y
 
 
 def col_h(text, fs, scale=None):
-    return sum(fs * (scale if (scale and col) else 1) * (0.62 if c in "、。" else 1.02) for c, col in runs(text))
+    return sum(_adv(c, int(fs * (scale if (scale and col) else 1))) for c, col in runs(text))
 
 
 def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
@@ -64,7 +77,7 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
 
 def label(img, xy, text, fs=26):
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(BLACK, fs)
+    f = font(fs, "Black")
     w = d.textlength(text, font=f)
     x, y = xy
     d.rectangle((x, y, x + w + 16, y + fs + 14), fill=(255, 225, 0), outline=(0, 0, 0), width=3)
@@ -95,7 +108,7 @@ def main():
     cx = (bx0 + bx1) / 2 + gap / 2
     for i, c in enumerate(band["cols"]):
         h = col_h(c, fs)
-        vcol(d, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else 18, c, fs, stroke=3, sfill="white")
+        vcol(d, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else 18, c, fs, stroke=band.get("stroke", 7), sfill="white")
     # 吹き出し・ラベル（座標は画面全体）
     for b in t.get("bubbles", []):
         bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"))

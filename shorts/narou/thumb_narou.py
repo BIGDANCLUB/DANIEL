@@ -44,7 +44,7 @@ def runs(text):
 
 
 SQUASH = 0.92   # 少しだけ平体（つぶれて見えないよう控えめに）
-BOLD = 0.0      # 太らせない
+BOLD2 = 1       # 2倍の大きさで描いたときの太らせ幅（1＝実際は0.5ピクセルぶん太く）。ユーザー指示「もう少しだけ太く」2026-12-07
 
 
 def _adv(c, s):
@@ -52,22 +52,21 @@ def _adv(c, s):
 
 
 def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None, track=1.0):
-    """縦書き1列。本当の縦組み（小さい「っ」・句読点の位置）＋平体＋太め。x は列の中心、y は上端"""
+    """縦書き1列。本当の縦組み（小さい「っ」・句読点の位置）＋平体。2倍で描いて縮める（細かい太さ調整のため）"""
     for c, col in runs(text):
         s = int(fs * (scale if (scale and col) else 1))
-        f = font(s)
-        bold = round(s * BOLD)
-        pad = stroke + bold + 4
-        g = Image.new("RGBA", (s * 2 + pad * 2, s * 2 + pad * 2), (0, 0, 0, 0))
+        f2 = font(s * 2)
+        pad = (stroke + BOLD2) * 2 + 8
+        g = Image.new("RGBA", (s * 4 + pad * 2, s * 4 + pad * 2), (0, 0, 0, 0))
         gd = ImageDraw.Draw(g)
         o = (g.width // 2, pad)
         if stroke:
-            gd.text(o, c, font=f, fill=sfill, anchor="mt", direction="ttb", features=["vert"],
-                    stroke_width=stroke + bold, stroke_fill=sfill)
-        gd.text(o, c, font=f, fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
-                stroke_width=bold, stroke_fill=COL[col])
-        g = g.resize((g.width, round(g.height * SQUASH)), Image.LANCZOS)
-        img.alpha_composite(g, (round(x - g.width / 2), round(y - pad * SQUASH)))
+            gd.text(o, c, font=f2, fill=sfill, anchor="mt", direction="ttb", features=["vert"],
+                    stroke_width=stroke * 2 + BOLD2, stroke_fill=sfill)
+        gd.text(o, c, font=f2, fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
+                stroke_width=BOLD2, stroke_fill=COL[col])
+        g = g.resize((g.width // 2, round(g.height * SQUASH / 2)), Image.LANCZOS)
+        img.alpha_composite(g, (round(x - g.width / 2), round(y - pad / 2 * SQUASH)))
         y += _adv(c, s) * track
     return y
 

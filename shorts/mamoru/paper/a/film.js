@@ -98,7 +98,7 @@ const SC = {
     mi.autoHeading = false;
     const t1 = cap(4) + 0.1, t2 = t1 + 0.6;
     mi.path = [[t1 - 0.35, x, z0], [t1, x, z1], [t2 - 0.35, x, z1], [t2, x, z2]];
-    w.useCamera((t) => PUSH(0.2, 58, 22, [x, z0 + 0.6, 1.2, 13], [x, z1 + 0.2, 1.3, 7.5])(ease(t / DUR)));
+    w.useCamera((t) => PUSH(0.2, 58, 22, [x, z0 + 0.6, 2.0, 13], [x, z2 - 0.2, 2.4, 7.5])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi], markers: { step1: [x, 0, z1], step2: [x, 0, z2], yellow: [x, 0, 2.0] } };
   },
   // ---- 7 真横から：うしろから押されて1歩よろけるが、ホームの上で止まる（赤い矢印） ----

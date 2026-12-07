@@ -41,10 +41,19 @@ def col_h(text, fs, scale=None):
     return sum(fs * (scale if (scale and col) else 1) * (0.62 if c in "、。" else 1.02) for c, col in runs(text))
 
 
-def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20)):
+def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
+    import math
     d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = box
     d.ellipse(box, fill="white", outline=outline, width=5)
+    if tail:                              # しっぽ（話す人の方へ）
+        cx0, cy0 = (x0 + x1) / 2, (y0 + y1) / 2
+        rx, ry = (x1 - x0) / 2 - 4, (y1 - y0) / 2 - 4
+        a = math.atan2((tail[1] - cy0) / ry, (tail[0] - cx0) / rx)
+        pts = [(cx0 + rx * math.cos(a + da), cy0 + ry * math.sin(a + da)) for da in (-0.22, 0.22)]
+        d.polygon([pts[0], tuple(tail), pts[1]], fill="white")
+        d.line([pts[0], tuple(tail)], fill=outline, width=5)
+        d.line([pts[1], tuple(tail)], fill=outline, width=5)
     n = len(cols)
     gap = fs * (scale or 1) * 1.08
     cx = (x0 + x1) / 2 + gap * (n - 1) / 2
@@ -64,7 +73,8 @@ def label(img, xy, text, fs=26):
 
 def main():
     ep = os.path.join(HERE, sys.argv[1])
-    t = json.load(open(os.path.join(ep, "thumb.json"), encoding="utf-8"))
+    name = sys.argv[2] if len(sys.argv) > 2 else "thumb"
+    t = json.load(open(os.path.join(ep, name + ".json"), encoding="utf-8"))
     W, H, PW = 1280, 720, 540
     img = Image.new("RGB", (W, H), "white")
     for key, x in (("left", 0), ("right", W - PW)):
@@ -78,7 +88,7 @@ def main():
     d = ImageDraw.Draw(img)
     bx0, bx1 = PW, W - PW
     d.rectangle((bx0, 0, bx1, H), fill=(255, 248, 215))
-    d.rectangle((bx0, 0, bx1, H), outline=(245, 140, 20), width=8)
+    d.rectangle((bx0, 0, bx0 + 9, H), fill=(245, 140, 20)); d.rectangle((bx1 - 9, 0, bx1, H), fill=(245, 140, 20))
     band = t["band"]
     fs = band.get("fs", 46)
     gap = fs * 1.25
@@ -88,10 +98,10 @@ def main():
         vcol(d, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else 18, c, fs, stroke=3, sfill="white")
     # 吹き出し・ラベル（座標は画面全体）
     for b in t.get("bubbles", []):
-        bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"))
+        bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"))
     for l in t.get("labels", []):
         label(img, l["xy"], l["text"], l.get("fs", 26))
-    out = os.path.join(ep, "thumb.png")
+    out = os.path.join(ep, name + ".png")
     img.save(out)
     print(out)
 

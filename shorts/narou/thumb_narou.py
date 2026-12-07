@@ -36,16 +36,31 @@ def runs(text):
     return out
 
 
+SQUASH = 0.85   # 平体（縦を85%に）。参考元の字は横に広く、どっしりしている
+BOLD = 0.025    # さらに太らせる（字の大きさに対する割合）
+
+
 def _adv(c, s):
-    return font(s).getlength(c, direction="ttb", features=["vert"])
+    return font(s).getlength(c, direction="ttb", features=["vert"]) * SQUASH
 
 
-def vcol(d, x, y, text, fs, stroke=0, sfill="white", scale=None):
-    """縦書き1列（本当の縦組み：小さい「っ」や句読点も正しい位置）。x は列の中心、y は上端"""
+def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None):
+    """縦書き1列。本当の縦組み（小さい「っ」・句読点の位置）＋平体＋太め。x は列の中心、y は上端"""
     for c, col in runs(text):
         s = int(fs * (scale if (scale and col) else 1))
-        d.text((x, y), c, font=font(s), fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
-               stroke_width=stroke, stroke_fill=sfill)
+        f = font(s)
+        bold = max(1, round(s * BOLD))
+        pad = stroke + bold + 4
+        g = Image.new("RGBA", (s * 2 + pad * 2, s * 2 + pad * 2), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(g)
+        o = (g.width // 2, pad)
+        if stroke:
+            gd.text(o, c, font=f, fill=sfill, anchor="mt", direction="ttb", features=["vert"],
+                    stroke_width=stroke + bold, stroke_fill=sfill)
+        gd.text(o, c, font=f, fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
+                stroke_width=bold, stroke_fill=COL[col])
+        g = g.resize((g.width, round(g.height * SQUASH)), Image.LANCZOS)
+        img.alpha_composite(g, (round(x - g.width / 2), round(y - pad * SQUASH)))
         y += _adv(c, s)
     return y
 
@@ -72,7 +87,7 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None):
     cx = (x0 + x1) / 2 + gap * (n - 1) / 2
     hmax = max(col_h(c, fs, scale) for c in cols)
     for i, c in enumerate(cols):         # 右の列から
-        vcol(d, cx - i * gap, (y0 + y1) / 2 - hmax / 2, c, fs, scale=scale)
+        vcol(img, cx - i * gap, (y0 + y1) / 2 - hmax / 2, c, fs, scale=scale)
 
 
 def label(img, xy, text, fs=26):
@@ -89,14 +104,14 @@ def main():
     name = sys.argv[2] if len(sys.argv) > 2 else "thumb"
     t = json.load(open(os.path.join(ep, name + ".json"), encoding="utf-8"))
     W, H, PW = 1280, 720, 540
-    img = Image.new("RGB", (W, H), "white")
+    img = Image.new("RGBA", (W, H), "white")
     for key, x in (("left", 0), ("right", W - PW)):
         p = t[key]
         im = Image.open(os.path.join(ep, "images", p["image"])).convert("RGB")
         r = max(PW / im.width, H / im.height)
         im = im.resize((round(im.width * r), round(im.height * r)))
         ox = round((im.width - PW) * p.get("crop_x", 0.5))
-        img.paste(im.crop((ox, 0, ox + PW, H)), (x, 0))
+        img.paste(im.crop((ox, 0, ox + PW, H)).convert("RGBA"), (x, 0))
     # 中央の帯
     d = ImageDraw.Draw(img)
     bx0, bx1 = PW, W - PW
@@ -108,14 +123,14 @@ def main():
     cx = (bx0 + bx1) / 2 + gap / 2
     for i, c in enumerate(band["cols"]):
         h = col_h(c, fs)
-        vcol(d, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else 18, c, fs, stroke=band.get("stroke", 7), sfill="white")
+        vcol(img, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else band.get("top", 26), c, fs, stroke=band.get("stroke", 7), sfill="white")
     # 吹き出し・ラベル（座標は画面全体）
     for b in t.get("bubbles", []):
         bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"))
     for l in t.get("labels", []):
         label(img, l["xy"], l["text"], l.get("fs", 26))
     out = os.path.join(ep, name + ".png")
-    img.save(out)
+    img.convert("RGB").save(out)
     print(out)
 
 

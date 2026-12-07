@@ -319,3 +319,29 @@ Row 4:
 15. Front view, raising one hand high to signal someone.
 16. Front view, sitting down on the floor in relief, hand on her chest, teary smile.
 ```
+
+### 表7 車と飲み物（M113〜M128）
+```
+Use the attached character sheet as the exact reference and draw ONE image: a 4x4 grid character pose sheet of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair and outfit identical in every panel. She is cute and charming, with rich, lively expressions.
+Layout: 16 equal panels in 4 rows and 4 columns, separated by plain white gaps, pure white background, no text, no numbers, no borders, no scenery, no props unless stated, no other people, no ground shadows. Full body in every panel unless stated, same scale, feet near the bottom of each panel; seated poses sit on an invisible seat. Any side view faces RIGHT. Clean anime illustration, clear dark outlines, soft cel shading.
+Row 1 (left to right):
+1. Exact side view, sitting in an invisible driver's seat, both hands on an invisible steering wheel, a little nervous beginner driver, focused.
+2. Exact side view, seated as a driver, turning her head toward the viewer and taking a paper coffee cup with a lid from an offered hand outside the panel (no other person drawn), polite smile.
+3. Exact side view, seated, sipping from a paper coffee cup with a lid, relaxed.
+4. Exact side view, seated at the steering wheel, very drowsy, heavy eyelids, head nodding forward.
+Row 2:
+5. Front view, seated in a car passenger seat, asleep, head tilted to one side, hands limp on her lap.
+6. Front view, seated, waking up with a start, confused, looking around.
+7. Front view, seated, firmly refusing with one palm held out, serious face.
+8. Front view, standing, holding an unopened plastic bottle of tea and checking the sealed cap.
+Row 3:
+9. Front view, standing, politely declining an offered cup with one hand raised, firm but polite smile.
+10. Front three-quarter view, standing, hand on her forehead, dizzy and drowsy, swaying.
+11. Front view, walking quickly with determination, glancing back over her shoulder, clutching her bag strap.
+12. Front three-quarter view, phone held to her ear, worried but calm, explaining where she is.
+Row 4:
+13. Front view, holding out her smartphone with a map location-sharing screen facing the viewer.
+14. Front view, sitting on an invisible chair, talking seriously with hands clasped on her lap, as if at a police counter.
+15. Upper body close-up from the chest up, front view, drowsy half-closed eyes, struggling to stay awake.
+16. Upper body close-up from the chest up, front view, eyes wide with sudden realization and fear.
+```

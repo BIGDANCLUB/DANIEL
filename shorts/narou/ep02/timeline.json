@@ -1,0 +1,3403 @@
+{
+ "duration": 1194.96,
+ "cuts": [
+  {
+   "img": "A01_gilard_laugh",
+   "chapter": "はじめに",
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "錆びた剣しか打てない/老いぼれ鍛冶は要らん！",
+     "say": "錆びた剣しか打てない老いぼれ鍛冶は要らん！",
+     "tone": "指さして、大笑いしながら",
+     "wav": "voice_gemini/44d8c192a8bc.wav",
+     "t": 0.0,
+     "d": 3.9
+    }
+   ],
+   "start": 0.0,
+   "new_img": true,
+   "end": 4.25
+  },
+  {
+   "img": "A02_swords_scrap",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "三十年打ってきた剣が/くず鉄の荷車に/次々と投げこまれていく。",
+     "say": "三十年打ってきた剣がくず鉄の荷車に次々と投げこまれていく。",
+     "wav": "voice_gemini/c6a2a6f6ffd9.wav",
+     "t": 4.8,
+     "d": 5.73
+    }
+   ],
+   "start": 4.8,
+   "new_img": true,
+   "end": 10.88
+  },
+  {
+   "img": "A03_forge_doused",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "炉には水がかけられ/白い湯気が/鍛冶場をおおった。",
+     "say": "炉には水がかけられ白い湯気が鍛冶場をおおった。",
+     "wav": "voice_gemini/fde7f961f3ec.wav",
+     "t": 11.43,
+     "d": 3.94
+    }
+   ],
+   "start": 11.43,
+   "new_img": true,
+   "end": 15.72
+  },
+  {
+   "img": "A04_dorf_rain_gate",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は小さな火の壺を抱いて/雨の中、城の門を出た。",
+     "say": "俺は小さな火の壺を抱いて雨の中、城の門を出た。",
+     "wav": "voice_gemini/198a11d48303.wav",
+     "t": 16.27,
+     "d": 4.6
+    }
+   ],
+   "start": 16.27,
+   "new_img": true,
+   "end": 21.22
+  },
+  {
+   "img": "A05_dragon_descend",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その三日後、/城の空が赤く染まった。",
+     "say": "その三日後、城の空が赤く染まった。",
+     "wav": "voice_gemini/b3bcc4292e45.wav",
+     "t": 21.77,
+     "d": 3.31
+    }
+   ],
+   "start": 21.77,
+   "new_img": true,
+   "end": 25.43
+  },
+  {
+   "img": "A06_dragon_king_human",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "わが鱗を託した男は/どこだ。",
+     "say": "わが鱗を託した男はどこだ。",
+     "tone": "低く、怒りをこめて",
+     "wav": "voice_gemini/ee43a9e0c7db.wav",
+     "t": 25.98,
+     "d": 2.58
+    }
+   ],
+   "start": 25.98,
+   "new_img": true,
+   "end": 28.91
+  },
+  {
+   "img": "A07_dorf_firepot",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "火は、/消していません。",
+     "say": "火は、消していません。",
+     "tone": "静かに、落ちついて",
+     "wav": "voice_gemini/7a31d88c8bb9.wav",
+     "t": 29.46,
+     "d": 1.35
+    }
+   ],
+   "start": 29.46,
+   "new_img": true,
+   "end": 31.16
+  },
+  {
+   "img": "A08_thousand_strikes",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その夜、飛び散る火花が/鍛冶場を昼のように/照らした。",
+     "say": "その夜、飛び散る火花が鍛冶場を昼のように照らした。",
+     "wav": "voice_gemini/6fc7b84f6d39.wav",
+     "t": 31.71,
+     "d": 4.04
+    }
+   ],
+   "start": 31.71,
+   "new_img": true,
+   "end": 36.1
+  },
+  {
+   "img": "A09_knights_awe",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "騎士たちは息をするのも忘れて/その音を聞いていた。",
+     "say": "騎士たちは息をするのも忘れてその音を聞いていた。",
+     "wav": "voice_gemini/74ab2abbe684.wav",
+     "t": 36.65,
+     "d": 3.61
+    }
+   ],
+   "start": 36.65,
+   "new_img": true,
+   "end": 40.61
+  },
+  {
+   "img": "A10_gilard_pale",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "あの日の騎士団長は/知らなかったのだ。/赤黒い剣が/何でできていたのかを。",
+     "say": "あの日の騎士団長は知らなかったのだ。赤黒い剣が何でできていたのかを。",
+     "wav": "voice_gemini/61753d506c32.wav",
+     "t": 41.16,
+     "d": 5.56
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 41.16,
+   "new_img": true,
+   "end": 47.87
+  },
+  {
+   "img": "B01_kingdom_view",
+   "chapter": "城の鍛冶場",
+   "items": [
+    {
+     "who": "N",
+     "text": "アイゼル王国は/北の山に大きな裂け目があり、/毎年春になると/そこから魔物の群れが/おりてくる国だ。",
+     "say": "アイゼル王国は北の山に大きな裂け目があり、毎年春になるとそこから魔物の群れがおりてくる国だ。",
+     "wav": "voice_gemini/3baefa654302.wav",
+     "t": 48.42,
+     "d": 7.79
+    }
+   ],
+   "start": 48.42,
+   "new_img": true,
+   "end": 56.56
+  },
+  {
+   "img": "B02_castle_morning",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その城の裏に、/小さな鍛冶場がある。",
+     "say": "その城の裏に、小さな鍛冶場がある。",
+     "wav": "voice_gemini/3f717de2e9be.wav",
+     "t": 57.11,
+     "d": 2.81
+    }
+   ],
+   "start": 57.11,
+   "new_img": true,
+   "end": 60.27
+  },
+  {
+   "img": "B03_dorf_intro",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺はドルフ、五十二歳。/この鍛冶場で三十年、/騎士団の剣を打ってきた。",
+     "say": "俺はドルフ、五十二歳。この鍛冶場で三十年、騎士団の剣を打ってきた。",
+     "wav": "voice_gemini/59578cb518f4.wav",
+     "t": 60.82,
+     "d": 6.43
+    }
+   ],
+   "start": 60.82,
+   "new_img": true,
+   "end": 67.6
+  },
+  {
+   "img": "B04_forge_fire",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ここの炉の火は少し変わっていて、/ふつうの火より赤く、/どこか重たい。",
+     "say": "ここの炉の火は少し変わっていて、ふつうの火より赤く、どこか重たい。",
+     "wav": "voice_gemini/896c5778c354.wav",
+     "t": 68.15,
+     "d": 5.49
+    }
+   ],
+   "start": 68.15,
+   "new_img": true,
+   "end": 73.99
+  },
+  {
+   "img": "B05_dorf_hammer",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "朝から晩まで鉄を打つのが/俺の仕事だ。",
+     "say": "朝から晩まで鉄を打つのが俺の仕事だ。",
+     "wav": "voice_gemini/6db4e3e60287.wav",
+     "t": 74.54,
+     "d": 2.75
+    },
+    {
+     "who": "N",
+     "text": "騎士団の剣は全部で三百本。/刃が欠けたものを直し、/足りない分を新しく打つ。",
+     "say": "騎士団の剣は全部で三百本。刃が欠けたものを直し、足りない分を新しく打つ。",
+     "wav": "voice_gemini/a042b77c8388.wav",
+     "t": 77.64,
+     "d": 7.37
+    }
+   ],
+   "start": 74.54,
+   "new_img": true,
+   "end": 85.36
+  },
+  {
+   "img": "B06_red_black_sword",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺の打つ剣は赤黒くて、/錆びているように/見えるらしい。",
+     "say": "俺の打つ剣は赤黒くて、錆びているように見えるらしい。",
+     "wav": "voice_gemini/732c3afdb11f.wav",
+     "t": 85.91,
+     "d": 4.18
+    }
+   ],
+   "start": 85.91,
+   "new_img": true,
+   "end": 90.44
+  },
+  {
+   "img": "B07_knights_mock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "騎士",
+     "text": "ドルフさんの剣って、/なんか錆びてません？",
+     "say": "ドルフさんの剣って、なんか錆びてません？",
+     "tone": "からかうように",
+     "wav": "voice_gemini/3bb5d276681c.wav",
+     "t": 90.99,
+     "d": 2.5
+    },
+    {
+     "who": "N",
+     "text": "若い騎士には、/よくそうやって笑われる。",
+     "say": "若い騎士には、よくそうやって笑われる。",
+     "wav": "voice_gemini/59080bab8243.wav",
+     "t": 93.84,
+     "d": 2.93
+    }
+   ],
+   "start": 90.99,
+   "new_img": true,
+   "end": 97.12
+  },
+  {
+   "img": "B08_rine_arrive",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "錆びてなんかいないわ。/この剣は一度も/折れたことがないもの。",
+     "say": "錆びてなんかいないわ。この剣は一度も折れたことがないもの。",
+     "tone": "きっぱりと",
+     "wav": "voice_gemini/f3da3728488d.wav",
+     "t": 97.67,
+     "d": 4.85
+    }
+   ],
+   "start": 97.67,
+   "new_img": true,
+   "end": 102.87
+  },
+  {
+   "img": "B09_rine_intro",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "騎士団の副団長、リーネ様。/この国の王女でもある。",
+     "say": "騎士団の副団長、リーネ様。この国の王女でもある。",
+     "wav": "voice_gemini/b0a56ec094be.wav",
+     "t": 103.42,
+     "d": 4.68
+    },
+    {
+     "who": "N",
+     "text": "初めて剣を持った日から十年、/ずっと俺の剣を/使ってくださっている。",
+     "say": "初めて剣を持った日から十年、ずっと俺の剣を使ってくださっている。",
+     "wav": "voice_gemini/2c6fa7233bdf.wav",
+     "t": 108.45,
+     "d": 4.84
+    }
+   ],
+   "start": 103.42,
+   "new_img": true,
+   "end": 113.64
+  },
+  {
+   "img": "B14_rine_child",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "十四歳のリーネ様が/初めてこの鍛冶場に来た日のことは、/今でもよく覚えている。",
+     "say": "十四歳のリーネ様が初めてこの鍛冶場に来た日のことは、今でもよく覚えている。",
+     "wav": "voice_gemini/ad688ab1e08a.wav",
+     "t": 114.19,
+     "d": 6.06
+    },
+    {
+     "who": "リーネ",
+     "text": "いちばん重くて、/いちばん折れない剣を/ください！",
+     "say": "いちばん重くて、いちばん折れない剣をください！",
+     "tone": "少女らしく、まっすぐに",
+     "wav": "voice_gemini/c103a987f39e.wav",
+     "t": 120.6,
+     "d": 4.03
+    }
+   ],
+   "start": 114.19,
+   "new_img": true,
+   "end": 124.98
+  },
+  {
+   "img": "B15_rine_saved",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その二年後、/リーネ様は初めての戦いで/大蛇の毒の牙を受け止めた。",
+     "say": "その二年後、リーネ様は初めての戦いで大蛇の毒の牙を受け止めた。",
+     "wav": "voice_gemini/e7c877635a6d.wav",
+     "t": 125.53,
+     "d": 5.92
+    },
+    {
+     "who": "N",
+     "text": "ほかの騎士の剣は毒で溶けたが、/俺の剣だけは溶けずに/リーネ様を守った。",
+     "say": "ほかの騎士の剣は毒で溶けたが、俺の剣だけは溶けずにリーネ様を守った。",
+     "wav": "voice_gemini/4248db45e52a.wav",
+     "t": 131.8,
+     "d": 5.5
+    }
+   ],
+   "start": 125.53,
+   "new_img": true,
+   "end": 137.65
+  },
+  {
+   "img": "B10_rine_sword_check",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "見て、刃こぼれひとつないわ。/昨日は岩熊を三頭も/斬ったのに。",
+     "say": "見て、刃こぼれひとつないわ。昨日は岩熊を三頭も斬ったのに。",
+     "tone": "うれしそうに",
+     "wav": "voice_gemini/6e75a0e15717.wav",
+     "t": 138.2,
+     "d": 5.72
+    },
+    {
+     "who": "ドルフ",
+     "text": "それは、/よかったです。",
+     "say": "それは、よかったです。",
+     "wav": "voice_gemini/7bc37ad782e2.wav",
+     "t": 144.27,
+     "d": 2.2
+    }
+   ],
+   "start": 138.2,
+   "new_img": true,
+   "end": 146.82
+  },
+  {
+   "img": "B16_king_visit",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ときどき、/国王陛下がおひとりで/鍛冶場をのぞきに来られる。",
+     "say": "ときどき、国王陛下がおひとりで鍛冶場をのぞきに来られる。",
+     "wav": "voice_gemini/0335921ab722.wav",
+     "t": 147.37,
+     "d": 4.41
+    },
+    {
+     "who": "国王",
+     "text": "ドルフ、/火の具合はどうだ。",
+     "say": "ドルフ、火の具合はどうだ。",
+     "tone": "おだやかに",
+     "wav": "voice_gemini/872455edcd34.wav",
+     "t": 152.13,
+     "d": 2.74
+    },
+    {
+     "who": "ドルフ",
+     "text": "変わりありません、陛下。",
+     "say": "変わりありません、陛下。",
+     "wav": "voice_gemini/b39c2b1240de.wav",
+     "t": 155.22,
+     "d": 2.73
+    },
+    {
+     "who": "N",
+     "text": "陛下が気にかけてくださるのは、/いつも剣ではなく/炉の火のほうだった。",
+     "say": "陛下が気にかけてくださるのは、いつも剣ではなく炉の火のほうだった。",
+     "wav": "voice_gemini/fdd65c85f5f8.wav",
+     "t": 158.3,
+     "d": 4.91
+    }
+   ],
+   "start": 147.37,
+   "new_img": true,
+   "end": 163.56
+  },
+  {
+   "img": "B11_spring_absence",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "もうひとつ、/俺には悪い評判がある。",
+     "say": "もうひとつ、俺には悪い評判がある。",
+     "wav": "voice_gemini/ecffddf83f33.wav",
+     "t": 164.11,
+     "d": 3.13
+    },
+    {
+     "who": "N",
+     "text": "毎年春になると、/一か月も鍛冶場から/いなくなるのだ。",
+     "say": "毎年春になると、一か月も鍛冶場からいなくなるのだ。",
+     "wav": "voice_gemini/1864962be62e.wav",
+     "t": 167.59,
+     "d": 3.89
+    }
+   ],
+   "start": 164.11,
+   "new_img": true,
+   "end": 171.83
+  },
+  {
+   "img": "B12_knights_gossip",
+   "chapter": null,
+   "items": [
+    {
+     "who": "騎士",
+     "text": "また春のお休みですか。/いいご身分だなあ。",
+     "say": "また春のお休みですか。いいご身分だなあ。",
+     "tone": "嫌みっぽく",
+     "wav": "voice_gemini/f7e01f8e4c09.wav",
+     "t": 172.38,
+     "d": 3.48
+    }
+   ],
+   "start": 172.38,
+   "new_img": true,
+   "end": 176.21
+  },
+  {
+   "img": "B13_dorf_silent",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "どこへ行くのかは/だれにも言えない。/そういう決まりなのだ。",
+     "say": "どこへ行くのかはだれにも言えない。そういう決まりなのだ。",
+     "wav": "voice_gemini/4280b09aace9.wav",
+     "t": 176.76,
+     "d": 5.01
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 176.76,
+   "new_img": true,
+   "end": 182.92
+  },
+  {
+   "img": "C01_gilard_arrive",
+   "chapter": "コネの騎士団長",
+   "items": [
+    {
+     "who": "N",
+     "text": "その年の冬の終わりに、/新しい騎士団長が/やってきた。",
+     "say": "その年の冬の終わりに、新しい騎士団長がやってきた。",
+     "wav": "voice_gemini/bb1fc0381ce9.wav",
+     "t": 183.47,
+     "d": 4.54
+    }
+   ],
+   "start": 183.47,
+   "new_img": true,
+   "end": 188.36
+  },
+  {
+   "img": "C02_gilard_full",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "今日から団長になった/ギラードだ。/よろしく頼むよ。",
+     "say": "今日から団長になったギラードだ。よろしく頼むよ。",
+     "tone": "気取って",
+     "wav": "voice_gemini/e8f6b50ab33e.wav",
+     "t": 188.91,
+     "d": 3.57
+    }
+   ],
+   "start": 188.91,
+   "new_img": true,
+   "end": 192.83
+  },
+  {
+   "img": "C03_gilard_father",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "侯爵家の三男で、/剣を握ったことは/ほとんどないらしい。",
+     "say": "侯爵家の三男で、剣を握ったことはほとんどないらしい。",
+     "wav": "voice_gemini/8de9224875c6.wav",
+     "t": 193.38,
+     "d": 4.83
+    },
+    {
+     "who": "N",
+     "text": "父親の侯爵が宰相閣下に頼みこんで、/団長の席を手に入れたのだと/うわさされていた。",
+     "say": "父親の侯爵が宰相閣下に頼みこんで、団長の席を手に入れたのだとうわさされていた。",
+     "wav": "voice_gemini/e3f45edc7228.wav",
+     "t": 198.56,
+     "d": 6.89
+    }
+   ],
+   "start": 193.38,
+   "new_img": true,
+   "end": 205.8
+  },
+  {
+   "img": "C04_rine_work",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "実際、団長の仕事は/すべてリーネ様たちが/こなしていた。/見回りも訓練も、/魔物の見張りもだ。",
+     "say": "実際、団長の仕事はすべてリーネ様たちがこなしていた。見回りも訓練も、魔物の見張りもだ。",
+     "wav": "voice_gemini/68755f0e30cb.wav",
+     "t": 206.35,
+     "d": 8.63
+    }
+   ],
+   "start": 206.35,
+   "new_img": true,
+   "end": 215.33
+  },
+  {
+   "img": "C17_rine_night_patrol",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "雪の降る夜でも、/リーネ様は騎士たちを連れて/北の裂け目を見回っていた。",
+     "say": "雪の降る夜でも、リーネ様は騎士たちを連れて北の裂け目を見回っていた。",
+     "wav": "voice_gemini/7f697359738e.wav",
+     "t": 215.88,
+     "d": 5.72
+    }
+   ],
+   "start": 215.88,
+   "new_img": true,
+   "end": 221.95
+  },
+  {
+   "img": "C18_gilard_report",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ところが、その手柄は/すべて団長の名前で/陛下に報告された。",
+     "say": "ところが、その手柄はすべて団長の名前で陛下に報告された。",
+     "wav": "voice_gemini/e0f933382292.wav",
+     "t": 222.5,
+     "d": 5.34
+    },
+    {
+     "who": "ギラード",
+     "text": "北の守りは、/このギラードに/おまかせください。",
+     "say": "北の守りは、このギラードにおまかせください。",
+     "tone": "得意げに",
+     "wav": "voice_gemini/f128badd2cf7.wav",
+     "t": 228.19,
+     "d": 3.69
+    }
+   ],
+   "start": 222.5,
+   "new_img": true,
+   "end": 232.23
+  },
+  {
+   "img": "C19_rine_endure",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "リーネ様は何も言わなかった。/言ったところで、/父親の侯爵に/もみ消されてしまうからだ。",
+     "say": "リーネ様は何も言わなかった。言ったところで、父親の侯爵にもみ消されてしまうからだ。",
+     "wav": "voice_gemini/1b910a177860.wav",
+     "t": 232.78,
+     "d": 6.61
+    }
+   ],
+   "start": 232.78,
+   "new_img": true,
+   "end": 239.74
+  },
+  {
+   "img": "C05_gilard_lounge",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "団長は昼まで寝て、/夜になると王都の宴に/出かけていく。",
+     "say": "団長は昼まで寝て、夜になると王都の宴に出かけていく。",
+     "wav": "voice_gemini/2e5630d9aedd.wav",
+     "t": 240.29,
+     "d": 5.07
+    }
+   ],
+   "start": 240.29,
+   "new_img": true,
+   "end": 245.71
+  },
+  {
+   "img": "C20_gilard_armor",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "鍛冶場に来るのは、/自分の金ぴかの鎧を/みがかせるときだけだった。",
+     "say": "鍛冶場に来るのは、自分の金ぴかの鎧をみがかせるときだけだった。",
+     "wav": "voice_gemini/4e3da6c9f73e.wav",
+     "t": 246.26,
+     "d": 4.52
+    },
+    {
+     "who": "ギラード",
+     "text": "くもりひとつ残すなよ。/鍛冶屋の仕事なんて、/それくらいだろう？",
+     "say": "くもりひとつ残すなよ。鍛冶屋の仕事なんて、それくらいだろう？",
+     "tone": "見下して",
+     "wav": "voice_gemini/a8664f39874a.wav",
+     "t": 251.13,
+     "d": 4.27
+    }
+   ],
+   "start": 246.26,
+   "new_img": true,
+   "end": 255.75
+  },
+  {
+   "img": "C06_zenino_meet",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そんな団長が、ある日/商人を連れて/鍛冶場にやってきた。",
+     "say": "そんな団長が、ある日商人を連れて鍛冶場にやってきた。",
+     "wav": "voice_gemini/f23daa2015dd.wav",
+     "t": 256.3,
+     "d": 4.39
+    }
+   ],
+   "start": 256.3,
+   "new_img": true,
+   "end": 261.04
+  },
+  {
+   "img": "C07_zenino",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ゼニーノ",
+     "text": "王都の/ゼニーノ商会で/ございます。",
+     "say": "王都のゼニーノ商会でございます。",
+     "tone": "もみ手で、ねっとりと",
+     "wav": "voice_gemini/a5e4cacc10d8.wav",
+     "t": 261.59,
+     "d": 2.99
+    }
+   ],
+   "start": 261.59,
+   "new_img": true,
+   "end": 264.93
+  },
+  {
+   "img": "C08_gold_sword",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "見ろ、この金ぴかの剣を。/騎士団には、/こういう剣こそ/ふさわしい。",
+     "say": "見ろ、この金ぴかの剣を。騎士団には、こういう剣こそふさわしい。",
+     "wav": "voice_gemini/dcfbdea8d7b9.wav",
+     "t": 265.48,
+     "d": 5.52
+    }
+   ],
+   "start": 265.48,
+   "new_img": true,
+   "end": 271.35
+  },
+  {
+   "img": "C09_gilard_mock_sword",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "それにくらべて、/この赤黒い剣はなんだ。/みっともない。",
+     "say": "それにくらべて、この赤黒い剣はなんだ。みっともない。",
+     "wav": "voice_gemini/3faccda95270.wav",
+     "t": 271.9,
+     "d": 4.19
+    }
+   ],
+   "start": 271.9,
+   "new_img": true,
+   "end": 276.44
+  },
+  {
+   "img": "C10_dorf_explain",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "その剣は魔物の毒を通さず、/折れることも/ありません。",
+     "say": "その剣は魔物の毒を通さず、折れることもありません。",
+     "wav": "voice_gemini/370a67061a08.wav",
+     "t": 276.99,
+     "d": 4.53
+    }
+   ],
+   "start": 276.99,
+   "new_img": true,
+   "end": 281.87
+  },
+  {
+   "img": "C11_gilard_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "錆びた剣しか打てない/老いぼれ鍛冶は要らん！",
+     "say": "錆びた剣しか打てない老いぼれ鍛冶は要らん！",
+     "tone": "大笑いして",
+     "wav": "voice_gemini/4b4f5ccc90ee.wav",
+     "t": 282.42,
+     "d": 3.21
+    }
+   ],
+   "start": 282.42,
+   "new_img": true,
+   "end": 285.98
+  },
+  {
+   "img": "C12_rine_protest",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "団長！/ドルフの剣がなければ、/春の魔物とは戦えません！",
+     "say": "団長！ドルフの剣がなければ、春の魔物とは戦えません！",
+     "tone": "強く",
+     "wav": "voice_gemini/7ed16f07a466.wav",
+     "t": 286.53,
+     "d": 3.57
+    }
+   ],
+   "start": 286.53,
+   "new_img": true,
+   "end": 290.45
+  },
+  {
+   "img": "C13_gilard_wave",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "副団長はだまっていたまえ。/武器のことは/団長が決める。",
+     "say": "副団長はだまっていたまえ。武器のことは団長が決める。",
+     "wav": "voice_gemini/c9a8af9cb4bc.wav",
+     "t": 291.0,
+     "d": 4.01
+    }
+   ],
+   "start": 291.0,
+   "new_img": true,
+   "end": 295.36
+  },
+  {
+   "img": "C14_zenino_smile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "商人が、にやりと笑った。",
+     "say": "商人が、にやりと笑った。",
+     "wav": "voice_gemini/e2b29a34c4f2.wav",
+     "t": 295.91,
+     "d": 2.21
+    },
+    {
+     "who": "N",
+     "text": "あとで知ったことだが、/団長は剣を一本買うごとに/商会から金を/受け取っていたのだ。",
+     "say": "あとで知ったことだが、団長は剣を一本買うごとに商会から金を受け取っていたのだ。",
+     "wav": "voice_gemini/e51d2d671340.wav",
+     "t": 298.47,
+     "d": 6.86
+    }
+   ],
+   "start": 295.91,
+   "new_img": true,
+   "end": 305.68
+  },
+  {
+   "img": "C15_gilard_order",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "それと、その古い炉は/危ないから/火を消しておけ。",
+     "say": "それと、その古い炉は危ないから火を消しておけ。",
+     "wav": "voice_gemini/a5c701bb96c0.wav",
+     "t": 306.23,
+     "d": 3.87
+    }
+   ],
+   "start": 306.23,
+   "new_img": true,
+   "end": 310.45
+  },
+  {
+   "img": "C16_dorf_shock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "炉の火を消すことだけは、/何があっても/してはならなかった。",
+     "say": "炉の火を消すことだけは、何があってもしてはならなかった。",
+     "wav": "voice_gemini/e558455b3a17.wav",
+     "t": 311.0,
+     "d": 4.3
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 311.0,
+   "new_img": true,
+   "end": 316.45
+  },
+  {
+   "img": "D01_young_dorf",
+   "chapter": "三十年前",
+   "items": [
+    {
+     "who": "N",
+     "text": "三十年前、/俺は二十二歳の見習いだった。",
+     "say": "三十年前、俺は二十二歳の見習いだった。",
+     "wav": "voice_gemini/27a559f660ae.wav",
+     "t": 317.0,
+     "d": 3.89
+    }
+   ],
+   "start": 317.0,
+   "new_img": true,
+   "end": 321.24
+  },
+  {
+   "img": "D18_young_dorf_orphan",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "十五の年に親をなくし、/行くあてもなく/この鍛冶場に/転がりこんだのだ。",
+     "say": "十五の年に親をなくし、行くあてもなくこの鍛冶場に転がりこんだのだ。",
+     "wav": "voice_gemini/7a3ac00d4fa8.wav",
+     "t": 321.79,
+     "d": 5.38
+    }
+   ],
+   "start": 321.79,
+   "new_img": true,
+   "end": 327.52
+  },
+  {
+   "img": "D19_gant_teach",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ガント",
+     "text": "鉄はな、/打つたびに声を出す。/その声をよく聞け。",
+     "say": "鉄はな、打つたびに声を出す。その声をよく聞け。",
+     "tone": "ぶっきらぼうに",
+     "wav": "voice_gemini/593a960e53fd.wav",
+     "t": 328.07,
+     "d": 5.38
+    },
+    {
+     "who": "N",
+     "text": "それが師匠の口ぐせで、/俺は七年間、/毎日その声を聞こうとした。",
+     "say": "それが師匠の口ぐせで、俺は七年間、毎日その声を聞こうとした。",
+     "wav": "voice_gemini/bba65b29c590.wav",
+     "t": 333.8,
+     "d": 5.73
+    }
+   ],
+   "start": 328.07,
+   "new_img": true,
+   "end": 339.88
+  },
+  {
+   "img": "D02_gant_dying",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "師匠のガントが病に倒れた夜、/俺は枕元に呼ばれた。",
+     "say": "師匠のガントが病に倒れた夜、俺は枕元に呼ばれた。",
+     "wav": "voice_gemini/7cdd41681b79.wav",
+     "t": 340.43,
+     "d": 4.69
+    },
+    {
+     "who": "ガント",
+     "text": "ドルフ、この炉の火は/竜王様から/おあずかりした火だ。",
+     "say": "ドルフ、この炉の火は竜王様からおあずかりした火だ。",
+     "tone": "弱々しく、しかし真剣に",
+     "wav": "voice_gemini/2c57e2499514.wav",
+     "t": 345.47,
+     "d": 5.83
+    }
+   ],
+   "start": 340.43,
+   "new_img": true,
+   "end": 351.65
+  },
+  {
+   "img": "D03_gant_secret",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ガント",
+     "text": "三百年前、/初代の王と竜王様が/約束をなさった。",
+     "say": "三百年前、初代の王と竜王様が約束をなさった。",
+     "wav": "voice_gemini/6f794b03a220.wav",
+     "t": 352.2,
+     "d": 5.19
+    },
+    {
+     "who": "ガント",
+     "text": "竜は毎年ぬけかわるうろこを/人にわたし、/人はそれで剣を打って/魔物と戦う。",
+     "say": "竜は毎年ぬけかわるうろこを人にわたし、人はそれで剣を打って魔物と戦う。",
+     "wav": "voice_gemini/3081c4285267.wav",
+     "t": 357.74,
+     "d": 7.7
+    },
+    {
+     "who": "ガント",
+     "text": "そのかわり、/人は竜を狩らず、/この火を決して/絶やさない。",
+     "say": "そのかわり、人は竜を狩らず、この火を決して絶やさない。",
+     "wav": "voice_gemini/863c08245cb4.wav",
+     "t": 365.79,
+     "d": 5.71
+    }
+   ],
+   "start": 352.2,
+   "new_img": true,
+   "end": 371.85
+  },
+  {
+   "img": "D04_flame_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜のうろこは、/ふつうの火では溶けない。/この種火の炉でだけ、/やわらかくなるのだ。",
+     "say": "竜のうろこは、ふつうの火では溶けない。この種火の炉でだけ、やわらかくなるのだ。",
+     "wav": "voice_gemini/a5f8dbd1730d.wav",
+     "t": 372.4,
+     "d": 5.97
+    }
+   ],
+   "start": 372.4,
+   "new_img": true,
+   "end": 378.72
+  },
+  {
+   "img": "D05_gant_hands",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ガント",
+     "text": "だが、この火は/長く扱った者にしか/応えん。/わしでさえ/十年かかった。",
+     "say": "だが、この火は長く扱った者にしか応えん。わしでさえ十年かかった。",
+     "wav": "voice_gemini/f3c09b86b82c.wav",
+     "t": 379.27,
+     "d": 7.11
+    }
+   ],
+   "start": 379.27,
+   "new_img": true,
+   "end": 386.73
+  },
+  {
+   "img": "D06_gant_last",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ガント",
+     "text": "春になったら火の山へ登れ。/竜王様に会ったら、/まず頭を下げるんだぞ。",
+     "say": "春になったら火の山へ登れ。竜王様に会ったら、まず頭を下げるんだぞ。",
+     "wav": "voice_gemini/c815b72fcdaa.wav",
+     "t": 387.28,
+     "d": 8.5
+    }
+   ],
+   "start": 387.28,
+   "new_img": true,
+   "end": 396.13
+  },
+  {
+   "img": "D07_mountain_path",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "師匠が亡くなった翌年の春、/俺は初めて/火の山に登った。",
+     "say": "師匠が亡くなった翌年の春、俺は初めて火の山に登った。",
+     "wav": "voice_gemini/2b23a141202d.wav",
+     "t": 396.68,
+     "d": 4.89
+    },
+    {
+     "who": "N",
+     "text": "道らしい道はなく、/崖をよじ登り谷をこえて、/頂上まで半月かかる。",
+     "say": "道らしい道はなく、崖をよじ登り谷をこえて、頂上まで半月かかる。",
+     "wav": "voice_gemini/0b96d73357c1.wav",
+     "t": 401.92,
+     "d": 6.19
+    },
+    {
+     "who": "N",
+     "text": "行って帰ってくれば一か月。/春にいなくなるのは/そのためだった。",
+     "say": "行って帰ってくれば一か月。春にいなくなるのはそのためだった。",
+     "wav": "voice_gemini/8c5d272dc08f.wav",
+     "t": 408.46,
+     "d": 4.49
+    }
+   ],
+   "start": 396.68,
+   "new_img": true,
+   "end": 413.3
+  },
+  {
+   "img": "D08_dragon_king_first",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "頂上で待っていたのは、/山のように大きな/赤い竜だった。",
+     "say": "頂上で待っていたのは、山のように大きな赤い竜だった。",
+     "wav": "voice_gemini/97050927fb50.wav",
+     "t": 413.85,
+     "d": 4.66
+    }
+   ],
+   "start": 413.85,
+   "new_img": true,
+   "end": 418.86
+  },
+  {
+   "img": "D14_dragon_eye_test",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "金色の目に/じっとのぞきこまれ、/足のふるえが/止まらなかった。",
+     "say": "金色の目にじっとのぞきこまれ、足のふるえが止まらなかった。",
+     "wav": "voice_gemini/d6eb96b214c3.wav",
+     "t": 419.41,
+     "d": 4.86
+    }
+   ],
+   "start": 419.41,
+   "new_img": true,
+   "end": 424.62
+  },
+  {
+   "img": "D15_young_dorf_kneel",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は言われたとおり/まず頭を下げ、/師匠の名前を告げた。",
+     "say": "俺は言われたとおりまず頭を下げ、師匠の名前を告げた。",
+     "wav": "voice_gemini/d282601acde0.wav",
+     "t": 425.17,
+     "d": 5.11
+    }
+   ],
+   "start": 425.17,
+   "new_img": true,
+   "end": 430.63
+  },
+  {
+   "img": "D09_young_dorf_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "ガントの弟子か。/まだ火の声が/聞こえぬ顔だな。",
+     "say": "ガントの弟子か。まだ火の声が聞こえぬ顔だな。",
+     "tone": "重く、少し面白そうに",
+     "wav": "voice_gemini/72fde5c87184.wav",
+     "t": 431.18,
+     "d": 4.68
+    }
+   ],
+   "start": 431.18,
+   "new_img": true,
+   "end": 436.21
+  },
+  {
+   "img": "D10_scales_pile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜王様は、/ぬけかわったうろこの山を/爪で指した。",
+     "say": "竜王様は、ぬけかわったうろこの山を爪で指した。",
+     "wav": "voice_gemini/077b7691cdf4.wav",
+     "t": 436.76,
+     "d": 4.23
+    },
+    {
+     "who": "竜王",
+     "text": "持っていけ。/火が応えるまで、/打ち続けるがいい。",
+     "say": "持っていけ。火が応えるまで、打ち続けるがいい。",
+     "wav": "voice_gemini/cd036ca1bee5.wav",
+     "t": 441.34,
+     "d": 3.97
+    }
+   ],
+   "start": 436.76,
+   "new_img": true,
+   "end": 445.66
+  },
+  {
+   "img": "D11_young_dorf_failing",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "最初の数年は、何度打っても/うろこが鉄に/なじまなかった。",
+     "say": "最初の数年は、何度打ってもうろこが鉄になじまなかった。",
+     "wav": "voice_gemini/d1920390680e.wav",
+     "t": 446.21,
+     "d": 4.55
+    }
+   ],
+   "start": 446.21,
+   "new_img": true,
+   "end": 451.11
+  },
+  {
+   "img": "D16_cracked_blades",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "打っても打っても刃にひびが入り、/何十本もくず鉄にした。",
+     "say": "打っても打っても刃にひびが入り、何十本もくず鉄にした。",
+     "wav": "voice_gemini/59eb1feb0b9c.wav",
+     "t": 451.66,
+     "d": 5.32
+    },
+    {
+     "who": "N",
+     "text": "それでも毎年春になると山に登り、/竜王様からうろこを/受け取った。",
+     "say": "それでも毎年春になると山に登り、竜王様からうろこを受け取った。",
+     "wav": "voice_gemini/801b9582e815.wav",
+     "t": 457.33,
+     "d": 5.26
+    }
+   ],
+   "start": 451.66,
+   "new_img": true,
+   "end": 462.94
+  },
+  {
+   "img": "D17_dragon_king_patience",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "あせるな。/火は、おまえを見ている。",
+     "say": "あせるな。火は、おまえを見ている。",
+     "tone": "静かに",
+     "wav": "voice_gemini/b39d942c89fb.wav",
+     "t": 463.49,
+     "d": 3.23
+    }
+   ],
+   "start": 463.49,
+   "new_img": true,
+   "end": 467.07
+  },
+  {
+   "img": "D12_dorf_middle_age",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "炉の前に立ち続けて十年がたったころ、/ようやく火が応えてくれた。",
+     "say": "炉の前に立ち続けて十年がたったころ、ようやく火が応えてくれた。",
+     "wav": "voice_gemini/9a8443dc72f6.wav",
+     "t": 467.62,
+     "d": 5.31
+    },
+    {
+     "who": "N",
+     "text": "三日三晩かけて千回打ち、/それでやっと/一本の剣になる。",
+     "say": "三日三晩かけて千回打ち、それでやっと一本の剣になる。",
+     "wav": "voice_gemini/1a67946ecf4a.wav",
+     "t": 473.28,
+     "d": 4.96
+    }
+   ],
+   "start": 467.62,
+   "new_img": true,
+   "end": 478.59
+  },
+  {
+   "img": "D13_secret_rule",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "このことは、/国王陛下と城の鍛冶屋だけの/秘密になっている。/竜がよその国に/ねらわれないためだ。",
+     "say": "このことは、国王陛下と城の鍛冶屋だけの秘密になっている。竜がよその国にねらわれないためだ。",
+     "wav": "voice_gemini/63be78f1f209.wav",
+     "t": 479.14,
+     "d": 7.68
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 479.14,
+   "new_img": true,
+   "end": 487.97
+  },
+  {
+   "img": "E01_dorf_firepot_make",
+   "chapter": "火の壺",
+   "items": [
+    {
+     "who": "N",
+     "text": "それでも俺は、/火を消さなかった。",
+     "say": "それでも俺は、火を消さなかった。",
+     "wav": "voice_gemini/76b23ec8f5c8.wav",
+     "t": 488.52,
+     "d": 2.57
+    },
+    {
+     "who": "N",
+     "text": "炉の種火を小さな火の壺に移し、/布でくるんだ。",
+     "say": "炉の種火を小さな火の壺に移し、布でくるんだ。",
+     "wav": "voice_gemini/9215a65b631f.wav",
+     "t": 491.44,
+     "d": 3.94
+    }
+   ],
+   "start": 488.52,
+   "new_img": true,
+   "end": 495.73
+  },
+  {
+   "img": "E02_dorf_pack",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "道具を袋につめて、/三十年いた鍛冶場を出る。",
+     "say": "道具を袋につめて、三十年いた鍛冶場を出る。",
+     "wav": "voice_gemini/59591dc8bd2a.wav",
+     "t": 496.28,
+     "d": 3.74
+    }
+   ],
+   "start": 496.28,
+   "new_img": true,
+   "end": 500.37
+  },
+  {
+   "img": "E03_rine_worried",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "ドルフ、ごめんなさい。/わたしの力が足りなくて……。",
+     "say": "ドルフ、ごめんなさい。わたしの力が足りなくて……。",
+     "tone": "くやしそうに",
+     "wav": "voice_gemini/37caf1a339d8.wav",
+     "t": 500.92,
+     "d": 3.97
+    },
+    {
+     "who": "ドルフ",
+     "text": "リーネ様のせいでは/ありませんよ。",
+     "say": "リーネ様のせいではありませんよ。",
+     "wav": "voice_gemini/93a17f3b2ffd.wav",
+     "t": 505.24,
+     "d": 1.95
+    }
+   ],
+   "start": 500.92,
+   "new_img": true,
+   "end": 507.54
+  },
+  {
+   "img": "E04_dorf_hand_sword",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "これを。/春の魔物が来たら、/この剣をお使いください。",
+     "say": "これを。春の魔物が来たら、この剣をお使いください。",
+     "wav": "voice_gemini/8e344224f1ce.wav",
+     "t": 508.09,
+     "d": 4.75
+    }
+   ],
+   "start": 508.09,
+   "new_img": true,
+   "end": 513.19
+  },
+  {
+   "img": "E05_rine_take_sword",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "最後に打った一本を、/リーネ様にわたした。",
+     "say": "最後に打った一本を、リーネ様にわたした。",
+     "wav": "voice_gemini/a11fc90eb150.wav",
+     "t": 513.74,
+     "d": 3.24
+    }
+   ],
+   "start": 513.74,
+   "new_img": true,
+   "end": 517.33
+  },
+  {
+   "img": "E06_forge_doused_again",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺が出ていったあと、/団長は炉に/水をかけさせたそうだ。",
+     "say": "俺が出ていったあと、団長は炉に水をかけさせたそうだ。",
+     "wav": "voice_gemini/57173b57df8c.wav",
+     "t": 517.88,
+     "d": 4.42
+    }
+   ],
+   "start": 517.88,
+   "new_img": true,
+   "end": 522.65
+  },
+  {
+   "img": "E07_steam_dark_forge",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "三百年消えなかった炉は、/冷たく黒くなった。",
+     "say": "三百年消えなかった炉は、冷たく黒くなった。",
+     "wav": "voice_gemini/374b6e83c469.wav",
+     "t": 523.2,
+     "d": 3.56
+    }
+   ],
+   "start": 523.2,
+   "new_img": true,
+   "end": 527.11
+  },
+  {
+   "img": "E08_dorf_rain_hut",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は町はずれの古い小屋に/身を寄せた。/火の壺だけが、/ほんのりあたたかかった。",
+     "say": "俺は町はずれの古い小屋に身を寄せた。火の壺だけが、ほんのりあたたかかった。",
+     "wav": "voice_gemini/d9658963e26c.wav",
+     "t": 527.66,
+     "d": 6.51
+    }
+   ],
+   "start": 527.66,
+   "new_img": true,
+   "end": 534.52
+  },
+  {
+   "img": "E09_tobi_firewood",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その小屋に、毎朝/まきを売りに来る少年がいた。",
+     "say": "その小屋に、毎朝まきを売りに来る少年がいた。",
+     "wav": "voice_gemini/0cbe29f072bc.wav",
+     "t": 535.07,
+     "d": 3.65
+    },
+    {
+     "who": "トビ",
+     "text": "おじさん、その壺の火、/なんでずっと消さないの？",
+     "say": "おじさん、その壺の火、なんでずっと消さないの？",
+     "tone": "ふしぎそうに",
+     "wav": "voice_gemini/f0633314148a.wav",
+     "t": 539.07,
+     "d": 4.07
+    },
+    {
+     "who": "ドルフ",
+     "text": "大事な人から/あずかった火だからな。",
+     "say": "大事な人からあずかった火だからな。",
+     "wav": "voice_gemini/007fdcb4544c.wav",
+     "t": 543.49,
+     "d": 2.2
+    }
+   ],
+   "start": 535.07,
+   "new_img": true,
+   "end": 546.04
+  },
+  {
+   "img": "E10_tobi_curious",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "少年の名前はトビといって、/町の鍛冶屋で/下働きをしていた。",
+     "say": "少年の名前はトビといって、町の鍛冶屋で下働きをしていた。",
+     "wav": "voice_gemini/9b6a7f1c5707.wav",
+     "t": 546.59,
+     "d": 4.67
+    },
+    {
+     "who": "N",
+     "text": "火の壺を、いつまでも/ふしぎそうに/のぞきこんでいた。",
+     "say": "火の壺を、いつまでもふしぎそうにのぞきこんでいた。",
+     "wav": "voice_gemini/1c006caa62a5.wav",
+     "t": 551.61,
+     "d": 3.51
+    }
+   ],
+   "start": 546.59,
+   "new_img": true,
+   "end": 555.47
+  },
+  {
+   "img": "E12_rine_visit_hut",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "二日目の夜、/リーネ様がこっそり/小屋をたずねてこられた。",
+     "say": "二日目の夜、リーネ様がこっそり小屋をたずねてこられた。",
+     "wav": "voice_gemini/6cfdb56a19e8.wav",
+     "t": 556.02,
+     "d": 4.23
+    },
+    {
+     "who": "リーネ",
+     "text": "団長が金ぴかの剣を/三百本も買ったの。/騎士たちの赤黒い剣は、/全部取り上げられたわ。",
+     "say": "団長が金ぴかの剣を三百本も買ったの。騎士たちの赤黒い剣は、全部取り上げられたわ。",
+     "tone": "小声で、くやしそうに",
+     "wav": "voice_gemini/7403d98ecadb.wav",
+     "t": 560.6,
+     "d": 8.04
+    },
+    {
+     "who": "ドルフ",
+     "text": "リーネ様の剣は？",
+     "say": "リーネ様の剣は？",
+     "wav": "voice_gemini/fe7c11e0a640.wav",
+     "t": 568.99,
+     "d": 1.2
+    },
+    {
+     "who": "リーネ",
+     "text": "これだけは/わたさなかった。/あなたにもらった剣だもの。",
+     "say": "これだけはわたさなかった。あなたにもらった剣だもの。",
+     "wav": "voice_gemini/e78a018d0181.wav",
+     "t": 570.54,
+     "d": 3.82
+    }
+   ],
+   "start": 556.02,
+   "new_img": true,
+   "end": 574.71
+  },
+  {
+   "img": "E11_dorf_night_fire",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その夜も、/火の壺の前に座りこんだ。",
+     "say": "その夜も、火の壺の前に座りこんだ。",
+     "wav": "voice_gemini/2b35620c6082.wav",
+     "t": 575.26,
+     "d": 4.87
+    },
+    {
+     "who": "N",
+     "text": "小さな火を見ていると、/師匠の声が/聞こえる気がした。/鉄の声を聞け、/火を絶やすな、と。",
+     "say": "小さな火を見ていると、師匠の声が聞こえる気がした。鉄の声を聞け、火を絶やすな、と。",
+     "wav": "voice_gemini/53364f0f9577.wav",
+     "t": 580.48,
+     "d": 6.55
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 575.26,
+   "new_img": true,
+   "end": 588.18
+  },
+  {
+   "img": "F13_gilard_party",
+   "chapter": "魔物の群れ",
+   "items": [
+    {
+     "who": "N",
+     "text": "三日目の晩、団長は/新しい剣のお祝いだと言って、/王都で宴を開いていた。",
+     "say": "三日目の晩、団長は新しい剣のお祝いだと言って、王都で宴を開いていた。",
+     "wav": "voice_gemini/0fe17831ee1a.wav",
+     "t": 588.73,
+     "d": 6.18
+    },
+    {
+     "who": "ギラード",
+     "text": "金ぴかの剣があれば、/魔物などこわくない！",
+     "say": "金ぴかの剣があれば、魔物などこわくない！",
+     "tone": "酔って上機嫌に",
+     "wav": "voice_gemini/eeaa20f06c27.wav",
+     "t": 595.26,
+     "d": 3.5
+    }
+   ],
+   "start": 588.73,
+   "new_img": true,
+   "end": 599.11
+  },
+  {
+   "img": "F01_north_gate",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そして夜明け前、/北の裂け目から/魔物の群れがおりてきた。",
+     "say": "そして夜明け前、北の裂け目から魔物の群れがおりてきた。",
+     "wav": "voice_gemini/57bbeb542643.wav",
+     "t": 599.66,
+     "d": 5.28
+    }
+   ],
+   "start": 599.66,
+   "new_img": true,
+   "end": 605.29
+  },
+  {
+   "img": "F02_monsters",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "岩のような皮をもつ大猪に、/毒の牙をもつ大蛇。",
+     "say": "岩のような皮をもつ大猪に、毒の牙をもつ大蛇。",
+     "wav": "voice_gemini/6612c7cffdcc.wav",
+     "t": 605.84,
+     "d": 3.88
+    }
+   ],
+   "start": 605.84,
+   "new_img": true,
+   "end": 610.07
+  },
+  {
+   "img": "F03_gold_swords_break",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "金ぴかの剣は、/魔物の皮に当たったとたん/ぽきりと折れた。",
+     "say": "金ぴかの剣は、魔物の皮に当たったとたんぽきりと折れた。",
+     "wav": "voice_gemini/5029b47b6fae.wav",
+     "t": 610.62,
+     "d": 5.13
+    }
+   ],
+   "start": 610.62,
+   "new_img": true,
+   "end": 616.1
+  },
+  {
+   "img": "F04_knights_panic",
+   "chapter": null,
+   "items": [
+    {
+     "who": "騎士",
+     "text": "剣が！/剣が折れた！",
+     "say": "剣が！剣が折れた！",
+     "tone": "あわてて",
+     "wav": "voice_gemini/6027eb91bd42.wav",
+     "t": 616.65,
+     "d": 1.84
+    }
+   ],
+   "start": 616.65,
+   "new_img": true,
+   "end": 618.84
+  },
+  {
+   "img": "F05_gilard_flee",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "こ、こんなところに/いられるか！",
+     "say": "こ、こんなところにいられるか！",
+     "tone": "悲鳴をあげて",
+     "wav": "voice_gemini/cbcb55139c9d.wav",
+     "t": 619.39,
+     "d": 2.15
+    }
+   ],
+   "start": 619.39,
+   "new_img": true,
+   "end": 621.89
+  },
+  {
+   "img": "F06_gilard_running",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "団長は、まっ先に馬に乗って/逃げ出していった。",
+     "say": "団長は、まっ先に馬に乗って逃げ出していった。",
+     "wav": "voice_gemini/79ecb8f91e6e.wav",
+     "t": 622.44,
+     "d": 3.63
+    }
+   ],
+   "start": 622.44,
+   "new_img": true,
+   "end": 626.42
+  },
+  {
+   "img": "F07_rine_fight",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "かわりに門を守ったのは、/リーネ様だった。",
+     "say": "かわりに門を守ったのは、リーネ様だった。",
+     "wav": "voice_gemini/479aff07a917.wav",
+     "t": 626.97,
+     "d": 3.24
+    }
+   ],
+   "start": 626.97,
+   "new_img": true,
+   "end": 630.56
+  },
+  {
+   "img": "F10_rine_command",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "下がるな！/剣が折れた者は/盾を持って/門をふさげ！",
+     "say": "下がるな！剣が折れた者は盾を持って門をふさげ！",
+     "tone": "声をはり上げて",
+     "wav": "voice_gemini/cc56a3a6d7b8.wav",
+     "t": 631.11,
+     "d": 3.52
+    }
+   ],
+   "start": 631.11,
+   "new_img": true,
+   "end": 634.98
+  },
+  {
+   "img": "F11_knights_hold",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "剣を失った騎士たちが、/盾を並べて/門の前に立ちはだかった。",
+     "say": "剣を失った騎士たちが、盾を並べて門の前に立ちはだかった。",
+     "wav": "voice_gemini/2e7cc4f960d5.wav",
+     "t": 635.53,
+     "d": 4.7
+    }
+   ],
+   "start": 635.53,
+   "new_img": true,
+   "end": 640.58
+  },
+  {
+   "img": "F08_rine_sword_shine",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺がわたした赤黒い剣だけが、/折れることなく/魔物を押し返していた。",
+     "say": "俺がわたした赤黒い剣だけが、折れることなく魔物を押し返していた。",
+     "wav": "voice_gemini/3d6a033d5433.wav",
+     "t": 641.13,
+     "d": 4.66
+    }
+   ],
+   "start": 641.13,
+   "new_img": true,
+   "end": 646.14
+  },
+  {
+   "img": "F09_boss_monster",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ところが、裂け目の奥から/家ほどもある/魔物の主が現れた。",
+     "say": "ところが、裂け目の奥から家ほどもある魔物の主が現れた。",
+     "wav": "voice_gemini/501b074ea829.wav",
+     "t": 646.69,
+     "d": 5.1
+    }
+   ],
+   "start": 646.69,
+   "new_img": true,
+   "end": 652.14
+  },
+  {
+   "img": "F12_rine_wounded",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "主の一撃を受けて、/リーネ様は門の柱まで/はね飛ばされた。",
+     "say": "主の一撃を受けて、リーネ様は門の柱まではね飛ばされた。",
+     "wav": "voice_gemini/1e07b0b01adb.wav",
+     "t": 652.69,
+     "d": 4.6
+    },
+    {
+     "who": "N",
+     "text": "剣は折れなかったが、/一本の剣だけでは/主の岩の皮を割ることは/できなかった。",
+     "say": "剣は折れなかったが、一本の剣だけでは主の岩の皮を割ることはできなかった。",
+     "wav": "voice_gemini/1ae0f634600f.wav",
+     "t": 657.64,
+     "d": 7.51
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 652.69,
+   "new_img": true,
+   "end": 666.3
+  },
+  {
+   "img": "G01_red_sky",
+   "chapter": "竜王の怒り",
+   "items": [
+    {
+     "who": "N",
+     "text": "そのとき、/城の空が赤く染まった。",
+     "say": "そのとき、城の空が赤く染まった。",
+     "wav": "voice_gemini/33c0b448c975.wav",
+     "t": 666.85,
+     "d": 1.92
+    }
+   ],
+   "start": 666.85,
+   "new_img": true,
+   "end": 669.12
+  },
+  {
+   "img": "G02_dragon_king_land",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "火の山の竜王様が、/城の広場に/降りてきたのだ。",
+     "say": "火の山の竜王様が、城の広場に降りてきたのだ。",
+     "wav": "voice_gemini/5f6c701ce5d1.wav",
+     "t": 669.67,
+     "d": 3.68
+    }
+   ],
+   "start": 669.67,
+   "new_img": true,
+   "end": 673.7
+  },
+  {
+   "img": "G03_dragon_transform",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜王様は炎に包まれて/人の姿になった。/赤い髪の大男だった。",
+     "say": "竜王様は炎に包まれて人の姿になった。赤い髪の大男だった。",
+     "wav": "voice_gemini/3ba63635821c.wav",
+     "t": 674.25,
+     "d": 6.25
+    }
+   ],
+   "start": 674.25,
+   "new_img": true,
+   "end": 680.85
+  },
+  {
+   "img": "G04_dragon_king_angry",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "炉の火が消えた。/三百年の盟約を/破ったのはだれだ。",
+     "say": "炉の火が消えた。三百年の盟約を破ったのはだれだ。",
+     "tone": "怒りをこめて",
+     "wav": "voice_gemini/a1e0952d89b9.wav",
+     "t": 681.4,
+     "d": 4.77
+    },
+    {
+     "who": "竜王",
+     "text": "火を絶やした国に、/もううろこはやらぬ。/竜はこの国を去る。",
+     "say": "火を絶やした国に、もううろこはやらぬ。竜はこの国を去る。",
+     "wav": "voice_gemini/b321e5128488.wav",
+     "t": 686.52,
+     "d": 5.77
+    }
+   ],
+   "start": 681.4,
+   "new_img": true,
+   "end": 692.64
+  },
+  {
+   "img": "G05_king_rush",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "国王陛下が、/青い顔でかけつけた。",
+     "say": "国王陛下が、青い顔でかけつけた。",
+     "wav": "voice_gemini/7102f57d18bc.wav",
+     "t": 693.19,
+     "d": 2.73
+    },
+    {
+     "who": "N",
+     "text": "陛下は、鍛冶屋が/追い出されたことを/知らされていなかったのだ。",
+     "say": "陛下は、鍛冶屋が追い出されたことを知らされていなかったのだ。",
+     "wav": "voice_gemini/01b526a6eaaa.wav",
+     "t": 696.27,
+     "d": 3.88
+    },
+    {
+     "who": "国王",
+     "text": "竜王様！/これは何かの/まちがいで……！",
+     "say": "竜王様！これは何かのまちがいで……！",
+     "tone": "あわてて",
+     "wav": "voice_gemini/06e25f0ebc97.wav",
+     "t": 700.5,
+     "d": 2.65
+    }
+   ],
+   "start": 693.19,
+   "new_img": true,
+   "end": 703.5
+  },
+  {
+   "img": "G06_dragon_king_ask",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "わが鱗を託した男は/どこだ。",
+     "say": "わが鱗を託した男はどこだ。",
+     "wav": "voice_gemini/b1ecc1bc15a0.wav",
+     "t": 704.05,
+     "d": 2.43
+    }
+   ],
+   "start": 704.05,
+   "new_img": true,
+   "end": 706.83
+  },
+  {
+   "img": "G07_dorf_arrive",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は火の壺を抱いて、/広場に入っていった。",
+     "say": "俺は火の壺を抱いて、広場に入っていった。",
+     "wav": "voice_gemini/e7ee3d74559b.wav",
+     "t": 707.38,
+     "d": 3.12
+    }
+   ],
+   "start": 707.38,
+   "new_img": true,
+   "end": 710.85
+  },
+  {
+   "img": "G08_dorf_firepot_show",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "竜王様。/火は、消していません。",
+     "say": "竜王様。火は、消していません。",
+     "wav": "voice_gemini/558f6630a1f3.wav",
+     "t": 711.4,
+     "d": 2.7
+    }
+   ],
+   "start": 711.4,
+   "new_img": true,
+   "end": 714.45
+  },
+  {
+   "img": "G09_firepot_glow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "布をほどくと、/小さな種火が/赤く光った。",
+     "say": "布をほどくと、小さな種火が赤く光った。",
+     "wav": "voice_gemini/53d8eda69fe4.wav",
+     "t": 715.0,
+     "d": 3.7
+    }
+   ],
+   "start": 715.0,
+   "new_img": true,
+   "end": 719.05
+  },
+  {
+   "img": "G10_dragon_king_smile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "……ふん。/やはりガントの弟子だな。",
+     "say": "……ふん。やはりガントの弟子だな。",
+     "tone": "少し笑って",
+     "wav": "voice_gemini/dab42c4f1608.wav",
+     "t": 719.6,
+     "d": 1.13
+    }
+   ],
+   "start": 719.6,
+   "new_img": true,
+   "end": 721.08
+  },
+  {
+   "img": "G11_king_relief",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "陛下は、その場に/へたりこんでしまわれた。",
+     "say": "陛下は、その場にへたりこんでしまわれた。",
+     "wav": "voice_gemini/75aa75afee4d.wav",
+     "t": 721.63,
+     "d": 2.49
+    }
+   ],
+   "start": 721.63,
+   "new_img": true,
+   "end": 724.47
+  },
+  {
+   "img": "G12_king_explain",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "皆の者、よく聞け。/三百年前から、/この国の剣は/竜王様のうろこで/打たれてきたのだ。",
+     "say": "皆の者、よく聞け。三百年前から、この国の剣は竜王様のうろこで打たれてきたのだ。",
+     "tone": "重々しく",
+     "wav": "voice_gemini/419e382241d5.wav",
+     "t": 725.02,
+     "d": 8.56
+    },
+    {
+     "who": "国王",
+     "text": "そのことを知るのは/王と城の鍛冶屋だけ。/竜がよその国に/ねらわれぬためだ。",
+     "say": "そのことを知るのは王と城の鍛冶屋だけ。竜がよその国にねらわれぬためだ。",
+     "wav": "voice_gemini/fd9cde99e975.wav",
+     "t": 733.93,
+     "d": 6.95
+    }
+   ],
+   "start": 725.02,
+   "new_img": true,
+   "end": 741.23
+  },
+  {
+   "img": "G13_knights_shock",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "広場にいた騎士たちが、/いっせいに自分の剣を見た。/赤黒くて、/錆びたような剣を。",
+     "say": "広場にいた騎士たちが、いっせいに自分の剣を見た。赤黒くて、錆びたような剣を。",
+     "wav": "voice_gemini/f1376e158fcc.wav",
+     "t": 741.78,
+     "d": 6.94
+    }
+   ],
+   "start": 741.78,
+   "new_img": true,
+   "end": 749.07
+  },
+  {
+   "img": "G14_gilard_hiding",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "物かげにかくれていた団長の顔から、/みるみる血の気が/引いていった。",
+     "say": "物かげにかくれていた団長の顔から、みるみる血の気が引いていった。",
+     "wav": "voice_gemini/eb6845f9914e.wav",
+     "t": 749.62,
+     "d": 4.66
+    }
+   ],
+   "start": 749.62,
+   "new_img": true,
+   "end": 754.63
+  },
+  {
+   "img": "H01_scale_given",
+   "chapter": "千回打ち",
+   "items": [
+    {
+     "who": "竜王",
+     "text": "ドルフ、これを使え。",
+     "say": "ドルフ、これを使え。",
+     "wav": "voice_gemini/b117b81b0066.wav",
+     "t": 755.18,
+     "d": 1.9
+    },
+    {
+     "who": "N",
+     "text": "竜王様は自分の胸から/うろこを一枚はがして、/俺にわたした。",
+     "say": "竜王様は自分の胸からうろこを一枚はがして、俺にわたした。",
+     "wav": "voice_gemini/88c72a7fb021.wav",
+     "t": 757.43,
+     "d": 5.22
+    }
+   ],
+   "start": 755.18,
+   "new_img": true,
+   "end": 763.0
+  },
+  {
+   "img": "H02_forge_relit",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は鍛冶場にもどり、/冷えきった炉に/種火を入れた。",
+     "say": "俺は鍛冶場にもどり、冷えきった炉に種火を入れた。",
+     "wav": "voice_gemini/54eba98d550f.wav",
+     "t": 763.55,
+     "d": 6.07
+    }
+   ],
+   "start": 763.55,
+   "new_img": true,
+   "end": 769.97
+  },
+  {
+   "img": "H03_fire_roar",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "火はすぐに応えてくれた。/三十年いっしょにいた火だ。",
+     "say": "火はすぐに応えてくれた。三十年いっしょにいた火だ。",
+     "wav": "voice_gemini/4c5b36d25e6f.wav",
+     "t": 770.52,
+     "d": 1.71
+    }
+   ],
+   "start": 770.52,
+   "new_img": true,
+   "end": 772.58
+  },
+  {
+   "img": "H17_scale_melt",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜王様のうろこが、/赤い火の中で/ゆっくりやわらかくなっていく。",
+     "say": "竜王様のうろこが、赤い火の中でゆっくりやわらかくなっていく。",
+     "wav": "voice_gemini/748ad0881757.wav",
+     "t": 773.13,
+     "d": 7.07
+    },
+    {
+     "who": "N",
+     "text": "それを鋼に重ねてたたき、/のばしては/また折り返す。",
+     "say": "それを鋼に重ねてたたき、のばしてはまた折り返す。",
+     "wav": "voice_gemini/d45b83d22bfd.wav",
+     "t": 780.55,
+     "d": 4.5
+    }
+   ],
+   "start": 773.13,
+   "new_img": true,
+   "end": 785.4
+  },
+  {
+   "img": "H04_dorf_strike",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "一回、十回、百回。",
+     "say": "一回、十回、百回。",
+     "wav": "voice_gemini/2d56f4346225.wav",
+     "t": 785.95,
+     "d": 0.7
+    }
+   ],
+   "start": 785.95,
+   "new_img": true,
+   "end": 787.0
+  },
+  {
+   "img": "H05_sparks_night",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "夜通し、/ハンマーをふり下ろし続けた。",
+     "say": "夜通し、ハンマーをふり下ろし続けた。",
+     "wav": "voice_gemini/73906a8ede65.wav",
+     "t": 787.55,
+     "d": 3.04
+    }
+   ],
+   "start": 787.55,
+   "new_img": true,
+   "end": 790.94
+  },
+  {
+   "img": "H18_dragon_king_watch",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "竜王様は鍛冶場の外で/腕を組んだまま、/ずっとその音を/聞いておられた。",
+     "say": "竜王様は鍛冶場の外で腕を組んだまま、ずっとその音を聞いておられた。",
+     "wav": "voice_gemini/278aa88ab46a.wav",
+     "t": 791.49,
+     "d": 5.83
+    }
+   ],
+   "start": 791.49,
+   "new_img": true,
+   "end": 797.67
+  },
+  {
+   "img": "H19_dorf_sweat",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "汗が目に入っても/手は止めない。/一回ごとに鉄の声を聞く。/師匠に教わったとおりに。",
+     "say": "汗が目に入っても手は止めない。一回ごとに鉄の声を聞く。師匠に教わったとおりに。",
+     "wav": "voice_gemini/4758ebb36e7e.wav",
+     "t": 798.22,
+     "d": 7.56
+    }
+   ],
+   "start": 798.22,
+   "new_img": true,
+   "end": 806.13
+  },
+  {
+   "img": "H06_knights_gather",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "戦いの合間に、/騎士たちが鍛冶場の入口に/集まってきた。",
+     "say": "戦いの合間に、騎士たちが鍛冶場の入口に集まってきた。",
+     "wav": "voice_gemini/f96b73def493.wav",
+     "t": 806.68,
+     "d": 3.99
+    }
+   ],
+   "start": 806.68,
+   "new_img": true,
+   "end": 811.02
+  },
+  {
+   "img": "H07_knights_awe",
+   "chapter": null,
+   "items": [
+    {
+     "who": "騎士",
+     "text": "すげえ……。/火がドルフさんの手に/合わせて動いてる。",
+     "say": "すげえ……。火がドルフさんの手に合わせて動いてる。",
+     "tone": "見とれて、小声で",
+     "wav": "voice_gemini/28d6f60e9c38.wav",
+     "t": 811.57,
+     "d": 4.22
+    }
+   ],
+   "start": 811.57,
+   "new_img": true,
+   "end": 816.14
+  },
+  {
+   "img": "H08_rine_awe",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "リーネ様も剣を下ろしたまま、/じっと俺の手を/見つめていた。",
+     "say": "リーネ様も剣を下ろしたまま、じっと俺の手を見つめていた。",
+     "wav": "voice_gemini/611d718a878f.wav",
+     "t": 816.69,
+     "d": 4.49
+    }
+   ],
+   "start": 816.69,
+   "new_img": true,
+   "end": 821.53
+  },
+  {
+   "img": "H16_rine_memory",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "あとになって、/リーネ様はこう話してくださった。",
+     "say": "あとになって、リーネ様はこう話してくださった。",
+     "wav": "voice_gemini/e3e12c863cc0.wav",
+     "t": 822.08,
+     "d": 3.04
+    },
+    {
+     "who": "リーネ",
+     "text": "あんなにきれいな仕事を見たのは/初めてだったわ。/三十年って、/ああいうことなのね。",
+     "say": "あんなにきれいな仕事を見たのは初めてだったわ。三十年って、ああいうことなのね。",
+     "tone": "しみじみと",
+     "wav": "voice_gemini/dd59267a8615.wav",
+     "t": 825.47,
+     "d": 7.13
+    }
+   ],
+   "start": 822.08,
+   "new_img": true,
+   "end": 832.95
+  },
+  {
+   "img": "H09_boy_watch",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "入口のすみで/ひとりの少年が/目を輝かせていたことを、/俺はあとで知った。",
+     "say": "入口のすみでひとりの少年が目を輝かせていたことを、俺はあとで知った。",
+     "wav": "voice_gemini/8875e42b6df7.wav",
+     "t": 833.5,
+     "d": 5.39
+    }
+   ],
+   "start": 833.5,
+   "new_img": true,
+   "end": 839.24
+  },
+  {
+   "img": "H21_dorf_gant_voice",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "夜が白みはじめたころ、/鉄の声が/いちばんはっきりと聞こえた。/師匠が隣で/うなずいている気がした。",
+     "say": "夜が白みはじめたころ、鉄の声がいちばんはっきりと聞こえた。師匠が隣でうなずいている気がした。",
+     "wav": "voice_gemini/952e9bf05766.wav",
+     "t": 839.79,
+     "d": 7.91
+    }
+   ],
+   "start": 839.79,
+   "new_img": true,
+   "end": 848.05
+  },
+  {
+   "img": "H10_thousand",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "九百九十九回、/そして千回目。",
+     "say": "九百九十九回、そして千回目。",
+     "wav": "voice_gemini/3349bd4b971e.wav",
+     "t": 848.6,
+     "d": 3.35
+    }
+   ],
+   "start": 848.6,
+   "new_img": true,
+   "end": 852.3
+  },
+  {
+   "img": "H11_sword_glow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "打ち上がった剣が、/朝日の中で赤く光った。",
+     "say": "打ち上がった剣が、朝日の中で赤く光った。",
+     "wav": "voice_gemini/aec9bb964081.wav",
+     "t": 852.85,
+     "d": 3.69
+    }
+   ],
+   "start": 852.85,
+   "new_img": true,
+   "end": 856.89
+  },
+  {
+   "img": "H12_hand_sword_rine",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "リーネ様、/お待たせしました。",
+     "say": "リーネ様、お待たせしました。",
+     "wav": "voice_gemini/c153a9d546e6.wav",
+     "t": 857.44,
+     "d": 2.11
+    }
+   ],
+   "start": 857.44,
+   "new_img": true,
+   "end": 859.9
+  },
+  {
+   "img": "H13_rine_charge",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "リーネ様は新しい剣を手に、/北の門へかけていった。",
+     "say": "リーネ様は新しい剣を手に、北の門へかけていった。",
+     "wav": "voice_gemini/e35e827f7d2a.wav",
+     "t": 860.45,
+     "d": 4.24
+    }
+   ],
+   "start": 860.45,
+   "new_img": true,
+   "end": 865.04
+  },
+  {
+   "img": "H14_rine_slay_boss",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ひと振りで、魔物の主の岩の皮が/まっ二つに割れた。",
+     "say": "ひと振りで、魔物の主の岩の皮がまっ二つに割れた。",
+     "wav": "voice_gemini/3f532f01f321.wav",
+     "t": 865.59,
+     "d": 4.66
+    }
+   ],
+   "start": 865.59,
+   "new_img": true,
+   "end": 870.6
+  },
+  {
+   "img": "H15_monsters_retreat",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "主を失った魔物たちは、/裂け目の奥へと/逃げ帰っていった。",
+     "say": "主を失った魔物たちは、裂け目の奥へと逃げ帰っていった。",
+     "wav": "voice_gemini/ab76e25a6abb.wav",
+     "t": 871.15,
+     "d": 4.88
+    }
+   ],
+   "start": 871.15,
+   "new_img": true,
+   "end": 876.38
+  },
+  {
+   "img": "H20_knights_cheer",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "門の上で、騎士たちが/いっせいに剣をかかげた。/あの赤黒い剣を。",
+     "say": "門の上で、騎士たちがいっせいに剣をかかげた。あの赤黒い剣を。",
+     "wav": "voice_gemini/4f0d8df43640.wav",
+     "t": 876.93,
+     "d": 5.85
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 876.93,
+   "new_img": true,
+   "end": 884.13
+  },
+  {
+   "img": "I01_throne_room",
+   "chapter": "金ぴかの剣の正体",
+   "items": [
+    {
+     "who": "N",
+     "text": "次の日、/玉座の間でのことだ。",
+     "say": "次の日、玉座の間でのことだ。",
+     "wav": "voice_gemini/8de209797ff5.wav",
+     "t": 884.68,
+     "d": 2.7
+    }
+   ],
+   "start": 884.68,
+   "new_img": true,
+   "end": 887.73
+  },
+  {
+   "img": "I02_gilard_kneel",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "へ、陛下！/剣が折れたのは、/商会が悪いのです！",
+     "say": "へ、陛下！剣が折れたのは、商会が悪いのです！",
+     "tone": "必死に",
+     "wav": "voice_gemini/4e3db7b475ac.wav",
+     "t": 888.28,
+     "d": 3.31
+    }
+   ],
+   "start": 888.28,
+   "new_img": true,
+   "end": 891.94
+  },
+  {
+   "img": "I03_zenino_betray",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ゼニーノ",
+     "text": "な、何をおっしゃる！/団長様が/安くしろと言うから！",
+     "say": "な、何をおっしゃる！団長様が安くしろと言うから！",
+     "tone": "あわてて",
+     "wav": "voice_gemini/b8a70304068e.wav",
+     "t": 892.49,
+     "d": 5.4
+    }
+   ],
+   "start": 892.49,
+   "new_img": true,
+   "end": 898.24
+  },
+  {
+   "img": "I04_broken_sword_close",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "折れた金ぴかの剣は、/中が空っぽだった。/安い鉄に金をぬっただけの/見かけだおしの剣だった。",
+     "say": "折れた金ぴかの剣は、中が空っぽだった。安い鉄に金をぬっただけの見かけだおしの剣だった。",
+     "wav": "voice_gemini/eb9c4fa7afa2.wav",
+     "t": 898.79,
+     "d": 3.14
+    }
+   ],
+   "start": 898.79,
+   "new_img": true,
+   "end": 902.28
+  },
+  {
+   "img": "I05_rine_ledger",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "陛下、商会の帳簿です。/団長は剣一本ごとに、/お金を受け取っていました。",
+     "say": "陛下、商会の帳簿です。団長は剣一本ごとに、お金を受け取っていました。",
+     "wav": "voice_gemini/013addbe25c9.wav",
+     "t": 902.83,
+     "d": 6.46
+    }
+   ],
+   "start": 902.83,
+   "new_img": true,
+   "end": 909.64
+  },
+  {
+   "img": "I06_king_cold",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "ギラード。/そなたは騎士団の仕事を/一度でもしたことがあるのか。",
+     "say": "ギラード。そなたは騎士団の仕事を一度でもしたことがあるのか。",
+     "tone": "冷たく",
+     "wav": "voice_gemini/d96a4f2076e3.wav",
+     "t": 910.19,
+     "d": 5.18
+    }
+   ],
+   "start": 910.19,
+   "new_img": true,
+   "end": 915.72
+  },
+  {
+   "img": "I07_gilard_silent",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "団長は、/何も答えられなかった。",
+     "say": "団長は、何も答えられなかった。",
+     "wav": "voice_gemini/010b177ecb9f.wav",
+     "t": 916.27,
+     "d": 3.87
+    }
+   ],
+   "start": 916.27,
+   "new_img": true,
+   "end": 920.49
+  },
+  {
+   "img": "I13_marquis_scold",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "父親の侯爵も、/玉座の前に呼び出されていた。",
+     "say": "父親の侯爵も、玉座の前に呼び出されていた。",
+     "wav": "voice_gemini/0e5a62bac86c.wav",
+     "t": 921.04,
+     "d": 2.52
+    },
+    {
+     "who": "国王",
+     "text": "侯爵。息子の手柄と/報告されていたものは、/すべてリーネたちの働きだったそうだな。",
+     "say": "侯爵。息子の手柄と報告されていたものは、すべてリーネたちの働きだったそうだな。",
+     "wav": "voice_gemini/d30654c3231d.wav",
+     "t": 923.91,
+     "d": 6.59
+    }
+   ],
+   "start": 921.04,
+   "new_img": true,
+   "end": 930.85
+  },
+  {
+   "img": "I14_marquis_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "侯爵は床に頭をつけたまま、/顔を上げられなかった。",
+     "say": "侯爵は床に頭をつけたまま、顔を上げられなかった。",
+     "wav": "voice_gemini/085dd5186cdd.wav",
+     "t": 931.4,
+     "d": 3.57
+    }
+   ],
+   "start": 931.4,
+   "new_img": true,
+   "end": 935.32
+  },
+  {
+   "img": "I08_king_sentence",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "ギラード、団長の役を解く。/受け取った金は、/すべて返すように。",
+     "say": "ギラード、団長の役を解く。受け取った金は、すべて返すように。",
+     "wav": "voice_gemini/d598b2e86068.wav",
+     "t": 935.87,
+     "d": 5.53
+    }
+   ],
+   "start": 935.87,
+   "new_img": true,
+   "end": 941.75
+  },
+  {
+   "img": "I09_king_sentence2",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "それから、/火の山への道を整えてこい。/ドルフが毎年、/一か月かけて登っている道だ。",
+     "say": "それから、火の山への道を整えてこい。ドルフが毎年、一か月かけて登っている道だ。",
+     "wav": "voice_gemini/059c912ba447.wav",
+     "t": 942.3,
+     "d": 7.28
+    }
+   ],
+   "start": 942.3,
+   "new_img": true,
+   "end": 949.93
+  },
+  {
+   "img": "I10_gilard_collapse",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ギラード",
+     "text": "ど、土木係……？/この俺が……？",
+     "say": "ど、土木係……？この俺が……？",
+     "tone": "力なく",
+     "wav": "voice_gemini/44c35f7fdadc.wav",
+     "t": 950.48,
+     "d": 3.24
+    }
+   ],
+   "start": 950.48,
+   "new_img": true,
+   "end": 954.07
+  },
+  {
+   "img": "I11_zenino_banish",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "ゼニーノ商会には、/王都から出ていってもらう。",
+     "say": "ゼニーノ商会には、王都から出ていってもらう。",
+     "wav": "voice_gemini/4201dcf3b040.wav",
+     "t": 954.62,
+     "d": 3.3
+    }
+   ],
+   "start": 954.62,
+   "new_img": true,
+   "end": 958.27
+  },
+  {
+   "img": "I15_rine_honor",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "そしてリーネ。/今日からは、そなたが/騎士団長だ。",
+     "say": "そしてリーネ。今日からは、そなたが騎士団長だ。",
+     "tone": "力強く",
+     "wav": "voice_gemini/45d51186df7d.wav",
+     "t": 958.82,
+     "d": 3.78
+    }
+   ],
+   "start": 958.82,
+   "new_img": true,
+   "end": 962.95
+  },
+  {
+   "img": "I16_rine_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "リーネ",
+     "text": "つつしんで、お受けします。/ただし剣はこれからも、/ドルフに打ってもらいます。",
+     "say": "つつしんで、お受けします。ただし剣はこれからも、ドルフに打ってもらいます。",
+     "tone": "凛として",
+     "wav": "voice_gemini/b91b46baf431.wav",
+     "t": 963.5,
+     "d": 6.21
+    }
+   ],
+   "start": 963.5,
+   "new_img": true,
+   "end": 970.06
+  },
+  {
+   "img": "I12_courtiers_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "玉座の間のあちこちで、/こらえきれない笑い声が/もれていた。",
+     "say": "玉座の間のあちこちで、こらえきれない笑い声がもれていた。",
+     "wav": "voice_gemini/67bb8f3ccee5.wav",
+     "t": 970.61,
+     "d": 8.63
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 970.61,
+   "new_img": true,
+   "end": 980.39
+  },
+  {
+   "img": "J01_king_dorf",
+   "chapter": "鍛冶頭",
+   "items": [
+    {
+     "who": "国王",
+     "text": "ドルフ、三十年/よくぞ火を守ってくれた。",
+     "say": "ドルフ、三十年よくぞ火を守ってくれた。",
+     "tone": "あたたかく",
+     "wav": "voice_gemini/b701edc65c64.wav",
+     "t": 980.94,
+     "d": 3.88
+    }
+   ],
+   "start": 980.94,
+   "new_img": true,
+   "end": 985.17
+  },
+  {
+   "img": "J02_king_title",
+   "chapter": null,
+   "items": [
+    {
+     "who": "国王",
+     "text": "今日から、そなたを/王家の鍛冶頭とする。",
+     "say": "今日から、そなたを王家の鍛冶頭とする。",
+     "wav": "voice_gemini/f84dcc4a7fbb.wav",
+     "t": 985.72,
+     "d": 3.02
+    }
+   ],
+   "start": 985.72,
+   "new_img": true,
+   "end": 989.09
+  },
+  {
+   "img": "J03_dorf_bow",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "もったいない/お言葉です。",
+     "say": "もったいないお言葉です。",
+     "wav": "voice_gemini/506801044928.wav",
+     "t": 989.64,
+     "d": 1.58
+    }
+   ],
+   "start": 989.64,
+   "new_img": true,
+   "end": 991.57
+  },
+  {
+   "img": "J04_boy_appear",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "そのとき、ひとりの少年が/前に出てきた。/鍛冶場の入口で/ずっと見ていた、あの子だ。",
+     "say": "そのとき、ひとりの少年が前に出てきた。鍛冶場の入口でずっと見ていた、あの子だ。",
+     "wav": "voice_gemini/47bd87ab98bc.wav",
+     "t": 992.12,
+     "d": 6.52
+    }
+   ],
+   "start": 992.12,
+   "new_img": true,
+   "end": 998.99
+  },
+  {
+   "img": "J05_boy_ask",
+   "chapter": null,
+   "items": [
+    {
+     "who": "トビ",
+     "text": "鍛冶頭さま！/おれを弟子にしてください！",
+     "say": "鍛冶頭さま！おれを弟子にしてください！",
+     "tone": "必死に",
+     "wav": "voice_gemini/f13a0bf5f5be.wav",
+     "t": 999.54,
+     "d": 2.87
+    }
+   ],
+   "start": 999.54,
+   "new_img": true,
+   "end": 1002.76
+  },
+  {
+   "img": "J06_dorf_smile",
+   "chapter": null,
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "火が応えるまで、/十年はかかるぞ。",
+     "say": "火が応えるまで、十年はかかるぞ。",
+     "wav": "voice_gemini/959a3f1973cf.wav",
+     "t": 1003.31,
+     "d": 3.06
+    },
+    {
+     "who": "トビ",
+     "text": "はい！/何年でもがんばります！",
+     "say": "はい！何年でもがんばります！",
+     "tone": "元気よく",
+     "wav": "voice_gemini/23f90b83f072.wav",
+     "t": 1006.72,
+     "d": 2.08
+    }
+   ],
+   "start": 1003.31,
+   "new_img": true,
+   "end": 1009.15
+  },
+  {
+   "img": "J07_dragon_king_laugh",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "よい目をしている。/ガントの弟子の、/そのまた弟子か。",
+     "say": "よい目をしている。ガントの弟子の、そのまた弟子か。",
+     "tone": "楽しそうに",
+     "wav": "voice_gemini/1806aab0bb17.wav",
+     "t": 1009.7,
+     "d": 3.71
+    }
+   ],
+   "start": 1009.7,
+   "new_img": true,
+   "end": 1013.76
+  },
+  {
+   "img": "J08_first_lesson",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その日のうちに、トビは/鍛冶場の掃除から始めた。",
+     "say": "その日のうちに、トビは鍛冶場の掃除から始めた。",
+     "wav": "voice_gemini/41cd96f9d280.wav",
+     "t": 1014.31,
+     "d": 3.42
+    },
+    {
+     "who": "ドルフ",
+     "text": "鉄はな、/打つたびに声を出す。/その声をよく聞け。",
+     "say": "鉄はな、打つたびに声を出す。その声をよく聞け。",
+     "wav": "voice_gemini/69eae21e6e3a.wav",
+     "t": 1018.08,
+     "d": 2.92
+    },
+    {
+     "who": "N",
+     "text": "気がつけば、/師匠と同じことを言っていた。",
+     "say": "気がつけば、師匠と同じことを言っていた。",
+     "wav": "voice_gemini/81ea7b7266af.wav",
+     "t": 1021.35,
+     "d": 3.0
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 1014.31,
+   "new_img": true,
+   "end": 1025.5
+  },
+  {
+   "img": "K01_gilard_road",
+   "chapter": "それから",
+   "items": [
+    {
+     "who": "N",
+     "text": "ギラードさんは今、/火の山への道を作っている。",
+     "say": "ギラードさんは今、火の山への道を作っている。",
+     "wav": "voice_gemini/5bc6d5334fb0.wav",
+     "t": 1026.05,
+     "d": 3.48
+    }
+   ],
+   "start": 1026.05,
+   "new_img": true,
+   "end": 1029.88
+  },
+  {
+   "img": "K02_gilard_sweat",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "つるはしをふるうたびに/石の下からトカゲが出てきて、/悲鳴を上げているそうだ。",
+     "say": "つるはしをふるうたびに石の下からトカゲが出てきて、悲鳴を上げているそうだ。",
+     "wav": "voice_gemini/8eb6c53acacd.wav",
+     "t": 1030.43,
+     "d": 5.4
+    },
+    {
+     "who": "ギラード",
+     "text": "なんで俺が、/こんな山奥で……！",
+     "say": "なんで俺が、こんな山奥で……！",
+     "tone": "情けなく",
+     "wav": "voice_gemini/72e6444bcd1a.wav",
+     "t": 1036.18,
+     "d": 2.18
+    }
+   ],
+   "start": 1030.43,
+   "new_img": true,
+   "end": 1038.71
+  },
+  {
+   "img": "K09_gilard_dragon_visit",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ときどき竜王様が様子を見に来て、/上からのぞきこむ。",
+     "say": "ときどき竜王様が様子を見に来て、上からのぞきこむ。",
+     "wav": "voice_gemini/58d831187cff.wav",
+     "t": 1039.26,
+     "d": 3.79
+    },
+    {
+     "who": "竜王",
+     "text": "曲がっておるぞ。/やり直せ。",
+     "say": "曲がっておるぞ。やり直せ。",
+     "tone": "面白そうに",
+     "wav": "voice_gemini/66c35c42316a.wav",
+     "t": 1043.4,
+     "d": 2.63
+    },
+    {
+     "who": "ギラード",
+     "text": "ひいっ！/は、はい！",
+     "say": "ひいっ！は、はい！",
+     "tone": "おびえて",
+     "wav": "voice_gemini/b71c6eb641d5.wav",
+     "t": 1046.38,
+     "d": 1.45
+    }
+   ],
+   "start": 1039.26,
+   "new_img": true,
+   "end": 1048.18
+  },
+  {
+   "img": "K03_road_progress",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "それでも道は、/少しずつのびている。",
+     "say": "それでも道は、少しずつのびている。",
+     "wav": "voice_gemini/b58ee41bb8c5.wav",
+     "t": 1048.73,
+     "d": 2.68
+    }
+   ],
+   "start": 1048.73,
+   "new_img": true,
+   "end": 1051.76
+  },
+  {
+   "img": "K10_zenino_fate",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ゼニーノ商会は/金ぴかの剣を全部引き取らされ、/今はとなりの国で/金ぴかのなべを売っているらしい。",
+     "say": "ゼニーノ商会は金ぴかの剣を全部引き取らされ、今はとなりの国で金ぴかのなべを売っているらしい。",
+     "wav": "voice_gemini/58f4cec2bc7c.wav",
+     "t": 1052.31,
+     "d": 7.2
+    }
+   ],
+   "start": 1052.31,
+   "new_img": true,
+   "end": 1059.86
+  },
+  {
+   "img": "K04_spring_festival",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "春の初めには、/新しい祭りが始まった。",
+     "say": "春の初めには、新しい祭りが始まった。",
+     "wav": "voice_gemini/19539a5adbc9.wav",
+     "t": 1060.41,
+     "d": 2.89
+    }
+   ],
+   "start": 1060.41,
+   "new_img": true,
+   "end": 1063.65
+  },
+  {
+   "img": "K05_festival_forge",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "城の炉から種火を分けて、/町じゅうの鍛冶屋が/いっせいにハンマーを鳴らす。/「打ち初めの祭り」だ。",
+     "say": "城の炉から種火を分けて、町じゅうの鍛冶屋がいっせいにハンマーを鳴らす。「打ち初めの祭り」だ。",
+     "wav": "voice_gemini/702504b48b17.wav",
+     "t": 1064.2,
+     "d": 7.12
+    }
+   ],
+   "start": 1064.2,
+   "new_img": true,
+   "end": 1071.67
+  },
+  {
+   "img": "K06_dragon_over_festival",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その日は竜王様が、/町の上をひと回り/飛んでいかれる。",
+     "say": "その日は竜王様が、町の上をひと回り飛んでいかれる。",
+     "wav": "voice_gemini/6e2ff99a60f0.wav",
+     "t": 1072.22,
+     "d": 3.55
+    }
+   ],
+   "start": 1072.22,
+   "new_img": true,
+   "end": 1076.12
+  },
+  {
+   "img": "K08_festival_crowd",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "子どもたちは小さなハンマーを持って/鍛冶屋のまねをし、/広場には屋台が並んで、/金づちの音が/一日じゅう鳴りやまない。",
+     "say": "子どもたちは小さなハンマーを持って鍛冶屋のまねをし、広場には屋台が並んで、金づちの音が一日じゅう鳴りやまない。",
+     "wav": "voice_gemini/dc322f6ef4ff.wav",
+     "t": 1076.67,
+     "d": 8.29
+    }
+   ],
+   "start": 1076.67,
+   "new_img": true,
+   "end": 1085.31
+  },
+  {
+   "img": "K07_rine_sword_festival",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "騎士団長になったリーネ様の腰には、/今もあの朝の剣が/さがっている。",
+     "say": "騎士団長になったリーネ様の腰には、今もあの朝の剣がさがっている。",
+     "wav": "voice_gemini/97f9412b6c4f.wav",
+     "t": 1085.86,
+     "d": 5.17
+    },
+    {
+     "pause": 0.8
+    }
+   ],
+   "start": 1085.86,
+   "new_img": true,
+   "end": 1092.18
+  },
+  {
+   "img": "L01_years_later",
+   "chapter": "弟子",
+   "items": [
+    {
+     "who": "N",
+     "text": "それから、/十年がたった。",
+     "say": "それから、十年がたった。",
+     "wav": "voice_gemini/04a370852692.wav",
+     "t": 1092.73,
+     "d": 2.21
+    }
+   ],
+   "start": 1092.73,
+   "new_img": true,
+   "end": 1095.29
+  },
+  {
+   "img": "L02_tobi_grown",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "トビは、/たくましい鍛冶屋になった。",
+     "say": "トビは、たくましい鍛冶屋になった。",
+     "wav": "voice_gemini/d4d62811ee53.wav",
+     "t": 1095.84,
+     "d": 2.38
+    }
+   ],
+   "start": 1095.84,
+   "new_img": true,
+   "end": 1098.57
+  },
+  {
+   "img": "L03_tobi_thousand",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ある春の朝、/トビは初めて/千回打ちをやりとげた。",
+     "say": "ある春の朝、トビは初めて千回打ちをやりとげた。",
+     "wav": "voice_gemini/4dadb489fa2d.wav",
+     "t": 1099.12,
+     "d": 4.02
+    }
+   ],
+   "start": 1099.12,
+   "new_img": true,
+   "end": 1103.49
+  },
+  {
+   "img": "L04_dorf_proud",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "俺は何も言わずに、/その肩をたたいた。",
+     "say": "俺は何も言わずに、その肩をたたいた。",
+     "wav": "voice_gemini/8ebafb2def90.wav",
+     "t": 1104.04,
+     "d": 3.33
+    }
+   ],
+   "start": 1104.04,
+   "new_img": true,
+   "end": 1107.72
+  },
+  {
+   "img": "L05_tobi_mountain",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "その年から、うろこを取りに行くのは/トビの役目になった。",
+     "say": "その年から、うろこを取りに行くのはトビの役目になった。",
+     "wav": "voice_gemini/15da487b9a07.wav",
+     "t": 1108.27,
+     "d": 4.02
+    }
+   ],
+   "start": 1108.27,
+   "new_img": true,
+   "end": 1112.64
+  },
+  {
+   "img": "L09_tobi_first_climb",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "初めて山に登る朝、/トビはガチガチに/緊張していた。",
+     "say": "初めて山に登る朝、トビはガチガチに緊張していた。",
+     "wav": "voice_gemini/9f7df825ad81.wav",
+     "t": 1113.19,
+     "d": 4.41
+    },
+    {
+     "who": "ドルフ",
+     "text": "竜王様に会ったら、/まず頭を下げるんだぞ。",
+     "say": "竜王様に会ったら、まず頭を下げるんだぞ。",
+     "wav": "voice_gemini/91ccf7f71a83.wav",
+     "t": 1117.95,
+     "d": 1.53
+    },
+    {
+     "who": "N",
+     "text": "師匠に言われたことを/そのまま言うと、/トビは大きくうなずいた。",
+     "say": "師匠に言われたことをそのまま言うと、トビは大きくうなずいた。",
+     "wav": "voice_gemini/4ba108c56474.wav",
+     "t": 1119.83,
+     "d": 4.41
+    }
+   ],
+   "start": 1113.19,
+   "new_img": true,
+   "end": 1124.59
+  },
+  {
+   "img": "L06_road_done",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "ギラードさんが作った道のおかげで、/今は行って帰って/半月ですむらしい。",
+     "say": "ギラードさんが作った道のおかげで、今は行って帰って半月ですむらしい。",
+     "wav": "voice_gemini/8c6126bce925.wav",
+     "t": 1125.14,
+     "d": 5.13
+    }
+   ],
+   "start": 1125.14,
+   "new_img": true,
+   "end": 1130.62
+  },
+  {
+   "img": "L07_dragon_tobi",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "火の山の頂上では、/竜王様がトビを/待っている。",
+     "say": "火の山の頂上では、竜王様がトビを待っている。",
+     "wav": "voice_gemini/f8cb767be34b.wav",
+     "t": 1131.17,
+     "d": 3.7
+    }
+   ],
+   "start": 1131.17,
+   "new_img": true,
+   "end": 1135.22
+  },
+  {
+   "img": "L10_dragon_tobi_talk",
+   "chapter": null,
+   "items": [
+    {
+     "who": "竜王",
+     "text": "ドルフの弟子か。/……ふむ、もう火の声が/聞こえる顔をしておるな。",
+     "say": "ドルフの弟子か。……ふむ、もう火の声が聞こえる顔をしておるな。",
+     "tone": "満足そうに",
+     "wav": "voice_gemini/244fa11414e8.wav",
+     "t": 1135.77,
+     "d": 7.85
+    }
+   ],
+   "start": 1135.77,
+   "new_img": true,
+   "end": 1143.97
+  },
+  {
+   "img": "L08_dorf_forge_end",
+   "chapter": null,
+   "items": [
+    {
+     "who": "N",
+     "text": "三十年、/ただ火の前に立っていた。/それだけのことだ。",
+     "say": "三十年、ただ火の前に立っていた。それだけのことだ。",
+     "wav": "voice_gemini/6ffe3fb082c8.wav",
+     "t": 1144.52,
+     "d": 5.16
+    },
+    {
+     "pause": 1.0
+    }
+   ],
+   "start": 1144.52,
+   "new_img": true,
+   "end": 1151.03
+  },
+  {
+   "img": "M01_dorf_greeting",
+   "chapter": "終わり",
+   "items": [
+    {
+     "who": "ドルフ",
+     "text": "最後まで見てくださって、/ありがとうございました。",
+     "say": "最後まで見てくださって、ありがとうございました。",
+     "tone": "あたたかく、視聴者に語りかけるように",
+     "wav": "voice_gemini/154249aaa442.wav",
+     "t": 1151.58,
+     "d": 7.06
+    },
+    {
+     "who": "ドルフ",
+     "text": "長く続けてきたことは、/いつかきっと/だれかの力になります。/あなたの毎日も、/きっとそうです。",
+     "say": "長く続けてきたことは、いつかきっとだれかの力になります。あなたの毎日も、きっとそうです。",
+     "wav": "voice_gemini/c998a0e8b4d8.wav",
+     "t": 1158.99,
+     "d": 7.94
+    },
+    {
+     "who": "ドルフ",
+     "text": "少しでもスカッとしていただけたら、/チャンネル登録と高評価を/お願いします。/それでは、/また次の物語で。",
+     "say": "少しでもスカッとしていただけたら、チャンネル登録と高評価をお願いします。それでは、また次の物語で。",
+     "wav": "voice_gemini/5ec495cc95ef.wav",
+     "t": 1167.28,
+     "d": 7.78
+    }
+   ],
+   "start": 1151.58,
+   "new_img": true,
+   "end": 1175.41
+  },
+  {
+   "img": "M02_endcard",
+   "chapter": null,
+   "items": [
+    {
+     "pause": 18.0
+    }
+   ],
+   "start": 1175.96,
+   "new_img": true,
+   "end": 1193.96
+  }
+ ]
+}

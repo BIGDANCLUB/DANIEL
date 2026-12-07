@@ -51,24 +51,40 @@ def _adv(c, s):
     return font(s).getlength(c, direction="ttb", features=["vert"]) * SQUASH
 
 
-def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None, track=1.0):
-    """縦書き1列。本当の縦組み（小さい「っ」・句読点の位置）＋平体。2倍で描いて縮める（細かい太さ調整のため）"""
+def vcol(img, x, y, text, fs, stroke=0, sfill="white", scale=None, track=1.0, edge=None):
+    """縦書き1列。本当の縦組み（小さい「っ」・句読点の位置）＋平体。2倍で描いて縮める（細かい太さ調整のため）。
+    edge＝白いふちのさらに外の、うすい黒いふち（少し下にずらす）。重なりがきれいになるよう、
+    黒いふち → 白いふち → 字 の順に、列ぜんぶを3回に分けて描く"""
+    items, yy = [], y
     for c, col in runs(text):
         s = int(fs * (scale if (scale and col) else 1))
-        f2 = font(s * 2)
-        pad = (stroke + BOLD2) * 2 + 8
-        g = Image.new("RGBA", (s * 4 + pad * 2, s * 4 + pad * 2), (0, 0, 0, 0))
-        gd = ImageDraw.Draw(g)
-        o = (g.width // 2, pad)
-        if stroke:
-            gd.text(o, c, font=f2, fill=sfill, anchor="mt", direction="ttb", features=["vert"],
-                    stroke_width=stroke * 2 + BOLD2, stroke_fill=sfill)
-        gd.text(o, c, font=f2, fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
-                stroke_width=BOLD2, stroke_fill=COL[col])
-        g = g.resize((g.width // 2, round(g.height * SQUASH / 2)), Image.LANCZOS)
-        img.alpha_composite(g, (round(x - g.width / 2), round(y - pad / 2 * SQUASH)))
-        y += _adv(c, s) * track
-    return y
+        items.append((c, col, s, yy))
+        yy += _adv(c, s) * track
+    passes = []
+    if stroke and edge:
+        passes.append(("edge", edge))
+    if stroke:
+        passes.append(("stroke", sfill))
+    passes.append(("fill", None))
+    for kind, color in passes:
+        for c, col, s, cy in items:
+            f2 = font(s * 2)
+            pad = (stroke + BOLD2) * 2 + 16
+            g = Image.new("RGBA", (s * 4 + pad * 2, s * 4 + pad * 2), (0, 0, 0, 0))
+            gd = ImageDraw.Draw(g)
+            o = (g.width // 2, pad)
+            if kind == "edge":
+                gd.text((o[0], o[1] + 4), c, font=f2, fill=color, anchor="mt", direction="ttb", features=["vert"],
+                        stroke_width=stroke * 2 + BOLD2 + 4, stroke_fill=color)
+            elif kind == "stroke":
+                gd.text(o, c, font=f2, fill=color, anchor="mt", direction="ttb", features=["vert"],
+                        stroke_width=stroke * 2 + BOLD2, stroke_fill=color)
+            else:
+                gd.text(o, c, font=f2, fill=COL[col], anchor="mt", direction="ttb", features=["vert"],
+                        stroke_width=BOLD2, stroke_fill=COL[col])
+            g = g.resize((g.width // 2, round(g.height * SQUASH / 2)), Image.LANCZOS)
+            img.alpha_composite(g, (round(x - g.width / 2), round(cy - pad / 2 * SQUASH)))
+    return yy
 
 
 def col_h(text, fs, scale=None, track=1.0):
@@ -139,11 +155,14 @@ def main():
     d.rectangle((bx0, 0, bx0 + 9, H), fill=(245, 140, 20)); d.rectangle((bx1 - 9, 0, bx1, H), fill=(245, 140, 20))
     band = t["band"]
     fs = band.get("fs", 46)
-    gap = fs * 1.25
+    gap = fs * band.get("colgap", 1.4)   # 1行目と2行目の間（参考元に合わせて少しあける）
     cx = (bx0 + bx1) / 2 + gap / 2
+    tr = band.get("track", 1.06)
+    hmax = max(col_h(c, fs, track=tr) for c in band["cols"])
     for i, c in enumerate(band["cols"]):
-        h = col_h(c, fs)
-        vcol(img, cx - i * gap, max(16, (H - h) / 2) if band.get("center") else band.get("top", 26), c, fs, stroke=band.get("stroke", 7), sfill="white", track=band.get("track", 1.06))
+        top = max(6, (H - hmax) / 2) if band.get("center", True) else band.get("top", 26)   # 行の頭をそろえ、全体を上下のまん中に
+        vcol(img, cx - i * gap, top, c, fs, stroke=band.get("stroke", 7), sfill="white", track=tr,
+             edge=tuple(band.get("edge", (60, 50, 40))))
     # 吹き出し・ラベル（座標は画面全体）
     for b in t.get("bubbles", []):
         bubble(img, b["box"], b["cols"], b.get("fs", 34), b.get("scale"), tail=b.get("tail"), fit=b.get("fit", True))

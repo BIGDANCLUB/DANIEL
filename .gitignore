@@ -31,3 +31,4 @@ shorts/rogo/analysis/thumbs/
 shorts/rogo/analysis/sheet*.jpg
 shorts/rogo/*/thumb_v*.png
 shorts/rogo/analysis/*.gemfile
+shorts/rogo/*/thumb_[A-Z].png

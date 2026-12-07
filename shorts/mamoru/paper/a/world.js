@@ -106,7 +106,7 @@ export async function buildWorld(opts = {}) {
     P.innerShade(P2.shade(K.tunnelB, -0.6), { alpha: 0.25 });
   };
   const rectPts = (w, h) => [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]];
-  for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), wallPaint(k + 4), { x: k * 16, z: -9.2, yaw: 0, res: 0.7 });
+  if (opts.tunnel !== false) for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), wallPaint(k + 4), { x: k * 16, z: -9.2, yaw: 0, res: 0.7 });
   // ---- ホームのうしろの壁（クリームの壁、腰の高さに青い帯）：線路側から見る場面の背景 ----
   const backPaint = (P) => {
     const { box } = P;
@@ -116,7 +116,7 @@ export async function buildWorld(opts = {}) {
     P.layer([[box.x0 - 1, 0], [box.x1 + 1, 0], [box.x1 + 1, 0.4], [box.x0 - 1, 0.4]], P2.shade(K.wall, -0.3), { lip: 0.5 });
     P.innerShade(P2.shade(K.wall, -0.6), { alpha: 0.18 });
   };
-  for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), backPaint, { x: k * 16, z: WALL_Z + 0.4, yaw: Math.PI, res: 0.6 });
+  if (opts.backWall) for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), backPaint, { x: k * 16, z: WALL_Z + 0.4, yaw: Math.PI, res: 0.6 });   // 線路側から見る場面だけ
 
   // ---- 柱（四角い紙の筒） ----
   const colPaint = (button) => (P) => {

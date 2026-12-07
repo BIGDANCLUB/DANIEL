@@ -42,7 +42,7 @@ const SC = {
   },
   // ---- 2 押されたあと：線路側の低い所から、ふちで前へ傾く → 電車の光 → 男が背を向ける → 顔のアップ（光が強く） ----
   async s02_push() {
-    const w = await buildWorld();
+    const w = await buildWorld({ tunnel: false, backWall: true });
     const at = [W0[0], W0[1] + 0.36 * S];
     const mi = w.minase([at[0], at[1] - 0.6], FACE_TRACK), m = w.man([M1[0], M1[1] + 0.3]);
     m.heading = Math.atan2(at[0] - M1[0], at[1] - M1[1]);
@@ -56,7 +56,7 @@ const SC = {
     ]));
     return { w, start: () => { mi.stand(); m.stand(); mi.lean.reset(0.38); m.pose = 'push'; m.swap('cut'); },
       cues: [[3.65, () => { m.pose = null; m.swap('flip'); }]],
-      step: (t) => { const k = ease((t - 1.9) / 4.3); w.H.mixMood('day', 'golden', 0.85 * k); }, actors: [mi, m] };
+      actors: [mi, m] };
   },
   // ---- 4 男がホームドアのないホームを、左右を見ながら歩く。カメラは前から下がる ----
   async s04_choose() {
@@ -116,14 +116,14 @@ const SC = {
   // ---- 9 壁ぎわのベンチに座って待つ（ベンチのうしろに沈む＝座る） ----
   async s09_bench() {
     const bx = W0[0] + 4;
-    const w = await buildWorld({ bench: bx, pigeons: [[bx - 6, 6.0], [bx + 5, 7.0]] });
+    const w = await buildWorld({ bench: bx, pigeons: [[bx - 6, 6.0], [bx + 5, 7.0]], tunnel: false, backWall: true });
     const at = [bx, WALL_Z - 0.9], mi = w.minase(at, FACE_TRACK);
     w.useCamera((t) => V([bx, 2.2, WALL_Z - 2], Math.PI - 0.25 + 0.08 * ease(t / DUR), 26, 21 - 2 * ease(t / DUR), [bx, 1.6, at[1]]));
     return { w, start: () => { mi.stand(); mi.sink.reset(0); }, cues: [[cap(2) - 0.2, () => mi.sink.set(1.15)]], actors: [mi] };
   },
   // ---- 9b 座れない時は壁ぎわに立つ：背中は壁、男は前を通りすぎるしかない ----
   async s10_wall() {
-    const w = await buildWorld({ pigeons: [[-2, 3.0]] });
+    const w = await buildWorld({ pigeons: [[-2, 3.0]], tunnel: false, backWall: true });
     const at = [W0[0], WALL_Z - 0.7], mi = w.minase(at, FACE_TRACK), m = w.man([at[0] + 14, at[1] - 3.6]);
     m.path = [[1.6, at[0] + 14, at[1] - 3.6], [DUR, at[0] - 14, at[1] - 3.6]];
     w.useCamera((t) => V([at[0], 2.4, at[1] - 2.5], Math.PI - 0.3, 30, 26, [at[0], 1.8, at[1]]));
@@ -137,7 +137,7 @@ const SC = {
     const bud = earbud(w, mi);
     w.useCamera(shots([
       { from: 0, cam: (u) => V([W0[0], 3.0, W0[1]], 1.55, 8, 7.5 - 0.8 * u, [W0[0], 3.0, W0[1]]) },
-      { from: 1.0, cam: (u) => V([W0[0] - 2, 2.4, W0[1] + 2], 0.9, 22, 18, [W0[0], 2.0, W0[1]]) },
+      { from: 1.0, cam: (u) => V([W0[0] - 1, 2.4, W0[1] + 1], 0.45, 24, 15, [W0[0], 2.0, W0[1]]) },
       { from: 2.0, cam: (u) => V([W0[0], 3.0, W0[1]], 1.55, 8, 7 - 0.5 * u, [W0[0], 3.0, W0[1]]) },
     ]));
     return { w, start: () => { mi.stand(); m.stand(); },
@@ -162,14 +162,14 @@ const SC = {
     const btn = w.cols.find((c) => Math.abs(c.x + 4.4) < 0.2);
     w.useCamera(shots([
       { from: 0, cam: (u) => V([W0[0], 1.0, -1.4], -0.15, 30, 15 - 1.5 * u, [W0[0], 0.5, -1.4]) },
-      { from: cap(6) - 0.1, cam: (u) => V([-4.4, 6.8, 6.05], -0.45, 14, 13 - 2 * u, [-4.4, 7.2, 6.05]) },
+      { from: cap(6) - 0.1, cam: (u) => V([-4.4, 3.4, 5.3], -0.35, 18, 11 - 1.5 * u, [-4.4, 3.3, 5.3]) },
     ]));
     return { w, start: () => { mi.stand(); mi.shown.h.reset(0); },
       cues: [[cap(7), () => { btn && btn.group.traverse((o) => o.userData.setGlow?.(2.4)); }]], actors: [mi] };
   },
   // ---- しめ：スマホをしまって顔を上げ、まわりを見る → 正面の顔のアップ ----
   async s12_face() {
-    const w = await buildWorld();
+    const w = await buildWorld({ tunnel: false, backWall: true });
     const mi = w.minase(W0, FACE_TRACK);
     w.useCamera(shots([
       { from: 0, cam: (u) => V([W0[0], 2.2, W0[1]], Math.PI - 0.4 + 0.2 * u, 24, 16, [W0[0], 2.0, W0[1]]) },
@@ -192,7 +192,7 @@ const SC = {
 function redArrow(w, at) {
   const pts = [[-1.4, 0.2], [0.3, 0.2], [0.3, 0], [1.4, 0.6], [0.3, 1.2], [0.3, 1.0], [-1.4, 1.0]];
   const paint = (P) => { P.gradient('#e3473a', '#b8281e', 0); P.felt(0.6); P.innerShade('#5a1008', { alpha: 0.3 }); };
-  const h = w.H.popup(pts, paint, { x: at[0], z: at[1], yaw: -Math.PI / 2 });
+  const h = w.H.popup(pts, paint, { x: at[0], z: at[1], yaw: Math.PI / 2 });
   return h;
 }
 /** イヤホン（白い小さな紙）：耳から外れて落ちる */

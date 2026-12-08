@@ -79,8 +79,21 @@ def _hfont(size):
     return ImageFont.truetype(HEAD_FONT, size)
 
 
-def head_width(s, size, track=-0.05):
-    return sum(_hfont(int(size * SMALL.get(ch, 1))).getlength(ch) + size * track for ch in s) - size * track
+GAP = 0.07       # 字と字の見える形（インク）のすき間：字の大きさに対する割合。全部の字で同じにする
+
+
+def _ink(ch, size):
+    f = _hfont(int(size * SMALL.get(ch, 1)))
+    l, _, r, _ = f.getbbox(ch, anchor="ls")
+    return f, l, r
+
+
+def head_width(s, size, track=None):
+    w = 0
+    for i, ch in enumerate(s):
+        _, l, r = _ink(ch, size)
+        w += (r - l) + (size * GAP if i else 0)
+    return w
 
 
 def heavy(lay, cx, cy, s, size, color, seed=0, track=-0.05):
@@ -94,11 +107,11 @@ def heavy(lay, cx, cy, s, size, color, seed=0, track=-0.05):
     x = pad
     base = th * 0.5 + size * 0.36            # 字の下の線（小さい字も下をそろえる）
     sw = max(3, int(size * 0.035))
-    for ch in s:
-        f = _hfont(int(size * SMALL.get(ch, 1)))
-        df.text((x, base), ch, font=f, fill=255, anchor="ls")
-        de.text((x, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
-        x += f.getlength(ch) + size * track
+    for ch in s:                              # 見える形の左はしをそろえて置き、すき間を一定に
+        f, l, r = _ink(ch, size)
+        df.text((x - l, base), ch, font=f, fill=255, anchor="ls")
+        de.text((x - l, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
+        x += (r - l) + size * GAP
     # かすれ：むらのあるノイズと、細いひっかき傷で字を欠く（欠けた所は黒いふちの色が見える）
     rng = np.random.default_rng(seed + 7)
     n = rng.random((th // 5 + 1, tw // 5 + 1)).astype(np.float32)
@@ -174,7 +187,7 @@ def gold_text(lay, xy, s, f):
     lay.paste(grad, (0, 0), m)
 
 
-BAND_Y1 = 610
+BAND_Y1 = 520
 
 
 def banner(g, t):
@@ -188,15 +201,15 @@ def banner(g, t):
         k = y / BAND_Y1
         c = int(62 - 22 * k)
         d.line((0, y + off, W, y + off), fill=(c, c, c + 2, 238))
-    hazard(d, off, off + 64, phase=-t * 40)
-    hazard(d, off + BAND_Y1 - 58, off + BAND_Y1, phase=t * 40)
+    hazard(d, off, off + 48, phase=-t * 40)
+    hazard(d, off + BAND_Y1 - 44, off + BAND_Y1, phase=t * 40)
     # 事件の名前（金）と ⚠
     u2 = ease((t - 0.2) / 0.35)
     if u2 > 0:
         f = F(64)
         name = f"- {CASE} -"
         tw = f.getlength(name)
-        cy = off + 148
+        cy = off + 112
         gl = Image.new("RGBA", g.size, (0, 0, 0, 0))
         gold_text(gl, (W / 2, cy), name, f)
         dd = ImageDraw.Draw(gl)
@@ -206,7 +219,7 @@ def banner(g, t):
         gl.putalpha(a)
         lay.alpha_composite(gl)
     # 見出し：黄色「どうすれば」、赤「睡眠薬を飲まされない？」（参考の色：黄 #FFE500・赤 #E60012）。少し大きく出て、もとの大きさに
-    for k, (s_, y, col) in enumerate(((Q1, 300, (239, 221, 83)), (Q2, 455, (210, 56, 49)))):     # 参考の色（画素の中央値）
+    for k, (s_, y, col) in enumerate(((Q1, 248, (239, 221, 83)), (Q2, 392, (210, 56, 49)))):     # 参考の色（画素の中央値）
         uk = (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue

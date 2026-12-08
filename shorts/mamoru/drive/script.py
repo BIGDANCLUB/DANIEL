@@ -26,10 +26,10 @@ LINES = [
     dict(scene="s13_loop", text="その1杯、/飲みますか？"),
 ]
 
-SPEAKER = 13
+SPEAKER = 0          # 四国めたん あまあま（ユーザー決定）
 SPEED = 1.14
-PITCH = -0.05
-INTONATION = 0.9
+PITCH = 0.0
+INTONATION = 1.1
 LEAD = 0.15
 GAP = 0.24
 PAUSE_AFTER_DEMO = 0.4

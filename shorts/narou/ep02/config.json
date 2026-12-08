@@ -27,9 +27,9 @@
       "style": "# AUDIO PROFILE\n50代の男性商人。ねっとりした、へつらう声。"
     },
     "リーネ": {
-      "gemini": "Kore",
+      "gemini": "Puck",
       "name": "リーネ（副団長・王女）",
-      "style": "# AUDIO PROFILE\n24歳の女性騎士で王女。凛とした、まっすぐで力強い声。やさしさもある。"
+      "style": "# AUDIO PROFILE\n18〜20歳くらいに聞こえる若いお姫さまで騎士。高くて澄んだ、アニメのヒロインのような声。品があって凛としているが、かわいらしさもある。\n### DIRECTOR'S NOTES\n戦いでは高い声で張り、ふだんはやわらかく上品に話す。"
     },
     "竜王": {
       "gemini": "Iapetus",

@@ -157,13 +157,26 @@ const carPaint = (body) => (P) => {
   P.layer((gg) => { gg.beginPath(); gg.moveTo(box.x0 + 1.8, 1.5); gg.lineTo(box.x0 + 1.4, 1.9); gg.lineTo(box.x0 + 1.4, 1.35); gg.closePath(); gg.fill(); }, '#3e9a5a');
   P.innerShade(sh(body, -0.6), { alpha: 0.25 });
 };
-const seatPaint = (P) => { P.gradient('#5a5660', '#3e3a44', 0); P.felt(0.7); };
+// 車内の奥（向こう側のドアの内がわ）：車と同じ形。灰色の内装に、座席の背もたれとヘッドレスト、向こうの窓
+const interiorPaint = (P) => {
+  const { box } = P;
+  P.gradient('#6d6872', '#4a4650', 0); P.felt(0.7);
+  P.layer(R(box.x0 - 1, 0, box.x1 + 1, 2.15), '#57525c');                                            // ドアの内張り
+  P.layer(R(box.x0 - 1, 2.05, box.x1 + 1, 2.2), '#3a3640');
+  for (const [x0, x1] of [[0.6, 2.3], [-2.9, -1.0]]) {                                                // 座席（前・うしろ）
+    P.layer((gg) => { gg.beginPath(); gg.roundRect(x0, 1.2, x1 - x0, 1.55, 0.35); gg.fill(); }, '#2f2c34', { lip: 0.6 });
+    P.layer((gg) => { gg.beginPath(); gg.roundRect(x0 + (x1 - x0) * 0.25, 2.75, (x1 - x0) * 0.5, 0.42, 0.15); gg.fill(); }, '#2f2c34', { lip: 0.5 });
+  }
+  P.layer((gg) => { gg.fillRect(box.x1 - 1.2, 2.2, 0.12, 0.9); }, '#2a2730');                         // ハンドルの軸
+  P.layer((gg) => { gg.beginPath(); gg.ellipse(box.x1 - 1.25, 2.35, 0.12, 0.55, 0, 0, 7); gg.fill(); }, '#26232b', { lip: 0.4 });   // ハンドル
+  P.innerShade('#1e1c22', { alpha: 0.3 });
+};
 
 /** 車：{ x, z, roll, update() }。中の人（actor）は seats で場所を返す */
 export function car(H, at = [0, ROAD.far], body = '#e9e4da') {
   const parts = [];
   // うしろの座席の板（中の人の背景）、車体（手前）
-  parts.push({ h: H.popup(R(-3.6, 0.6, 3.4, 2.9), seatPaint, { x: at[0], z: at[1] - 0.9, yaw: 0, res: 0.8 }), dz: -0.9 });
+  parts.push({ h: H.popup(carPts(), interiorPaint, { x: at[0], z: at[1] - 0.9, yaw: 0, res: 0.8 }), dz: -0.9 });   // 車内の奥（車と同じ形）
   parts.push({ h: H.popup(carPts(), carPaint(body), { x: at[0], z: at[1] + 0.9, yaw: 0, holes: carHoles(), res: 1.2 }), dz: 0.9 });
   const C = { x: at[0], z: at[1], roll: 0, parts };
   C.update = () => {
@@ -194,4 +207,32 @@ export function bottle(H) {
   for (const m of [body, label, cap]) { m.castShadow = true; g.add(m); }
   H.scene.add(g);
   return g;
+}
+
+// ---- 紙の人（家族・友だち・お客さん）：シルエットに服の色 ----
+const humanPts = (h = 3.4, w = 1.25) => [[-w * 0.28, 0], [-w * 0.1, 0], [-w * 0.08, h * 0.42], [w * 0.08, h * 0.42], [w * 0.1, 0], [w * 0.28, 0], [w * 0.32, h * 0.5], [w * 0.5, h * 0.72], [w * 0.36, h * 0.8], [w * 0.16, h * 0.82], [w * 0.2, h * 0.94], [0, h], [-w * 0.2, h * 0.94], [-w * 0.16, h * 0.82], [-w * 0.36, h * 0.8], [-w * 0.5, h * 0.72], [-w * 0.32, h * 0.5]];
+const humanPaint = (coat, legs, hair = '#3a2a22', smile = true) => (P) => {
+  const { box } = P;
+  P.fill(coat); P.felt(0.8);
+  P.layer(R(box.x0, box.y0, box.x1, box.y0 + box.h * 0.45), legs);
+  P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.9, box.w * 0.17, 0, 7); gg.fill(); }, '#ecd0b0');
+  P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.94, box.w * 0.18, 0, Math.PI); gg.fill(); }, hair);
+  if (smile) P.layer((gg) => { gg.lineWidth = 0.05; gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.88, box.w * 0.06, 0.2, Math.PI - 0.2); gg.stroke(); }, '#5a3a2a', { shadow: 0 });
+  P.innerShade('#2a1a10', { alpha: 0.25 });
+};
+export function human(H, x, z, { h = 3.4, coat = '#4b7ab8', legs = '#2e3a4c', hair = '#3a2a22', yaw = 0 } = {}) {
+  return H.popup(humanPts(h, 1.25 * h / 3.4), humanPaint(coat, legs, hair), { x, z, yaw });
+}
+/** 家族：小さな家の前に、父・母・子ども */
+export function family(H, x, z) {
+  const out = [H.popup(R(-3.2, 0, 3.2, 5.6), housePaint('#f0e2c8', '#c0563e'), { x, z: z - 1.4, yaw: 0, res: 0.8 })];
+  out.push(human(H, x - 1.5, z, { h: 3.7, coat: '#4b6fa8', legs: '#2e3440' }));
+  out.push(human(H, x + 0.1, z + 0.1, { h: 3.4, coat: '#d68aa0', legs: '#5a4a60', hair: '#4a2a1a' }));
+  out.push(human(H, x + 1.4, z + 0.2, { h: 2.3, coat: '#f0c040', legs: '#4a6aa0' }));
+  return out;
+}
+/** お店のお客さん（人がいるお店）：店の前と中に何人か */
+export function shoppers(H, x, z) {
+  return [human(H, x - 3.6, z, { h: 3.5, coat: '#6a9a6a', legs: '#3a3a3a' }), human(H, x + 3.4, z + 0.3, { h: 3.3, coat: '#c47a4a', legs: '#3a3440' }),
+    human(H, x - 1.2, z - 1.4, { h: 3.4, coat: '#8a6aa0', legs: '#2e2e36' }), human(H, x + 1.6, z - 1.5, { h: 3.2, coat: '#e0b050', legs: '#3a4a5a' })];
 }

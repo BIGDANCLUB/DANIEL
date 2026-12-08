@@ -251,8 +251,8 @@ def banner(g, t, appear=None):
         dd.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(10, 8, 6, 255))
         tl = Image.new("RGBA", g.size, (0, 0, 0, 0))                  # ⚠：参考のように、ふわっと消えて、また現れる（1秒に約1.6回）
         td = ImageDraw.Draw(tl)
-        caution_tri(td, W / 2 - tw / 2 - 70, cy - 4, 46, 1.0)
-        caution_tri(td, W / 2 + tw / 2 + 70, cy - 4, 46, 1.0)
+        caution_tri(td, W / 2 - tw / 2 - 82, cy + 2, 58, 1.0)
+        caution_tri(td, W / 2 + tw / 2 + 82, cy + 2, 58, 1.0)
         ph = (t * 1.6) % 1
         ta = 1.0 if ph < 0.45 else (max(0.0, 1 - (ph - 0.45) / 0.15) if ph < 0.6 else (0.0 if ph < 0.85 else (ph - 0.85) / 0.15))
         tl.putalpha(tl.getchannel("A").point(lambda v: int(v * ta)))

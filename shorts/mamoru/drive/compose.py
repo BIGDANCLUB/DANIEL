@@ -109,7 +109,7 @@ def cap_font(size):
     return _CAPF[size]
 
 
-CAP_SIZE = 80        # 参考元：字の高さが画面の約4%（1920なら約77px）
+CAP_SIZE = 100        # 参考元：字の高さが画面の約4%（1920なら約77px）
 CAP_SW = 7           # 黒いふちの太さ
 F_CAP = cap_font(CAP_SIZE)
 F_MARK = font(56)
@@ -221,7 +221,27 @@ def rewind_frame(F, t, rw0, rw1):
     if kind == "pause":
         L = next(L for L in LINES if L.get("red"))
         draw_cap(g, L, L["caps"][-1]["text"])
+    rewind_question(g, lt_)
     return g
+
+
+REWIND_Q = ("どうすれば", "睡眠薬を回避できたのか？")
+
+
+def rewind_question(g, lt):
+    """巻き戻しの間、上に問いを出す（冒頭の見出しと同じ字：太い明朝・黒いふち・影）。"""
+    import title as TT
+    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+    for k, (s_, y, col) in enumerate(((REWIND_Q[0], 330, (239, 221, 83)), (REWIND_Q[1], 480, (210, 56, 49)))):
+        uk = (lt - 0.05 - 0.12 * k) / 0.18
+        if uk <= 0:
+            continue
+        size = 140
+        while TT.head_width(s_, size) > W - 120:
+            size -= 4
+        sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
+        TT.heavy(lay, W / 2, y, s_, int(size * sc), col, seed=k + 5)
+    g.alpha_composite(lay)
 
 
 BOARDS = {   # 場面：(出す字幕の番号, 見出し, [(項目, 答え)])
@@ -237,18 +257,21 @@ def door_board(g, t, t0, title="ホームドア", rows=(("事件の駅", "なし
     """一覧の札（参考元の型）：白い札に見出し、行が1つずつ出る。"""
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    x0, y0, x1, y1 = 130, 300, W - 130, 300 + 200 + 110 * len(rows)
-    d.rounded_rectangle((x0, y0, x1, y1), 18, fill=(248, 246, 238, 250), outline=(60, 60, 64, 255), width=5)
-    ft, fr_ = font(60, 900), font(56, 800)
-    d.text((x0 + 50, y0 + 70), title, font=ft, fill=(20, 20, 24, 255), anchor="lm")
-    d.rectangle((x0 + 50, y0 + 115, x1 - 50, y0 + 122), fill=(225, 140, 40, 255))
+    # 水無瀬の顔にかからないように、字幕のすぐ下に小さく（決まり：札は顔を隠さない）
+    x0, x1 = 60, W - 200
+    y0 = int(H * CAP_Y) + CAP_SIZE // 2 + 40
+    y1 = y0 + 92 + 60 * len(rows)
+    d.rounded_rectangle((x0, y0, x1, y1), 16, fill=(248, 246, 238, 245), outline=(60, 60, 64, 255), width=4)
+    ft, fr_ = font(46, 900), font(42, 800)
+    d.text((x0 + 34, y0 + 42), title, font=ft, fill=(20, 20, 24, 255), anchor="lm")
+    d.rectangle((x0 + 34, y0 + 72, x1 - 34, y0 + 77), fill=(225, 140, 40, 255))
     for k, (name, v) in enumerate(rows):
         if t < t0 + 0.5 + 0.7 * k:
             continue
-        yy = y0 + 200 + k * 110
-        d.rectangle((x0 + 50, yy - 22, x0 + 94, yy + 22), fill=(130, 130, 134, 255), outline=(40, 40, 44, 255), width=3)
-        d.text((x0 + 120, yy), name, font=fr_, fill=(20, 20, 24, 255), anchor="lm")
-        d.text((x1 - 60, yy), v, font=fr_, fill=(205, 28, 28, 255), anchor="rm")
+        yy = y0 + 118 + k * 60
+        d.rectangle((x0 + 34, yy - 16, x0 + 66, yy + 16), fill=(130, 130, 134, 255), outline=(40, 40, 44, 255), width=3)
+        d.text((x0 + 86, yy), name, font=fr_, fill=(20, 20, 24, 255), anchor="lm")
+        d.text((x1 - 40, yy), v, font=fr_, fill=(205, 28, 28, 255), anchor="rm")
     g.alpha_composite(lay)
 
 

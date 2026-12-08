@@ -315,12 +315,19 @@ export async function buildWorld(opts = {}) {
   const VIEW = { M01: 'back', M02: 'side', M03: 'side', M04: 'front', M05: 'back', M06: 'side', M07: 'side', M08: 'back', M09: 'front', M10: 'front',
     M11: 'side', M12: 'front', M13: 'front', M14: 'front', M15: 'front', M16: 'front' };
   const BUST = { M11: 1.28, M12: 1.3, M15: 2.36, M16: 1.14 };
+  const FIX = {};      // 高さを決めて置く全身の絵
   // 汎用ポーズ M17〜M112（MINASE_PROMPTS.md の表1〜6）：横向きは右向き、うしろ向きはこの番号
   const SIDE = [19, 23, 25, 31, 82, 88, 89, 94, 98, 103, 107, 108], BACK = [20, 21, 24, 28];
   for (let i = 17; i <= 112; i++) { const k = `M${i}`; if (!IM[k]) continue; VIEW[k] = SIDE.includes(i) ? 'side' : BACK.includes(i) ? 'back' : 'front'; if (i >= 49 && i <= 64) BUST[k] = 1.32; }
   for (const k of ['T01', 'T02', 'T03']) if (IM[k]) { VIEW[k] = 'front'; BUST[k] = 2.0; }      // 冒頭タイトル用：腰から上の大きな絵
+  // MM-002 の絵：A1〜A9＝腰から上（A1 は右向きの横顔）、B1〜B9＝全身（B3 は右へ歩く横向き）。B は 416px ＝ 立ち姿 3.6
+  for (let i = 1; i <= 9; i++) {
+    const a = `A${i}`, b = `B${i}`;
+    if (IM[a]) { VIEW[a] = i === 1 ? 'side' : 'front'; BUST[a] = 2.0; }
+    if (IM[b]) { VIEW[b] = i === 3 ? 'side' : 'front'; FIX[b] = 3.6 * IM[b].naturalHeight / 416; }
+  }
   for (const [k, v] of Object.entries(VIEW)) {
-    const hpx = IM[k].naturalHeight, h = BUST[k] || 3.6 * hpx / 1185;
+    const hpx = IM[k].naturalHeight, h = BUST[k] || FIX[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };
   }
   const minase = (at, heading = Math.PI) => actor({ height: 3.6, views: { front: 'minase_front', back: 'minase_back', side: 'minase_side', sideFacesLeft: true }, poses: MP, at, heading });

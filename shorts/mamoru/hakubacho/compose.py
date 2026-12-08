@@ -109,7 +109,7 @@ def cap_font(size):
     return _CAPF[size]
 
 
-CAP_SIZE = 80        # 参考元：字の高さが画面の約4%（1920なら約77px）
+CAP_SIZE = 100        # 参考元：字の高さが画面の約4%（1920なら約77px）
 CAP_SW = 7           # 黒いふちの太さ
 F_CAP = cap_font(CAP_SIZE)
 F_MARK = font(56)

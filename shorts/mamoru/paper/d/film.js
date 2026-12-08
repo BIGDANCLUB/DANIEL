@@ -110,11 +110,11 @@ const SC = {
   },
   // ---- 6 どうして防げなかったのか：歩道で考える水無瀬に寄る ----
   async s06_why() {
-    const w = await town({ poses: ['M60'], people: [[-10, -6.4], [14, -5.2]] });
-    const mi = w.minase([0, WALK], 0); mi.pose = 'M60';
-    const C = TW.car(w.H, [-7, ROAD.far]), cp = TW.cup(w.H);
+    const w = await town({ poses: ['M38'], people: [[-10, -6.4], [14, -5.2]] });
+    const mi = w.minase([0, WALK], 0); mi.pose = 'M38';
+    const C = TW.car(w.H, [-9, ROAD.far]);
     w.useCamera((t) => PUSH(0.15, 8, 26, [-2.5, WALK + 1.5, 2.2, 10], [0, WALK, 2.6, 4.6])(ease(t / DUR)));
-    return { w, start: () => { mi.stand(); C.update(); }, actors: [mi], step: () => { cp.position.set(0.9, 2.0, WALK + 0.4); } };
+    return { w, start: () => { mi.stand(); C.update(); }, actors: [mi] };
   },
   // ---- 7 講習えらび：スマホで口コミを見せる（チェックの札は合成で） ----
   async s07_choose() {
@@ -147,8 +147,8 @@ const SC = {
   async s10_call() {
     const w = await town({ poses: ['M102', 'M104', 'M105'], store: 0 });
     const mi = w.minase([1.2, FACADE + 3.0], 0); mi.pose = 'M102';
-    const C = TW.car(w.H, [-2, ROAD.far]), m = w.man([-2 - 0.9, ROAD.far - 0.6], Math.PI / 2); m.pose = 'seat';
-    w.useCamera((t) => PUSH(0.12, 9, 28, [-0.5, FACADE + 4.6, 2.6, 11], [1.2, FACADE + 3.0, 2.6, 5.0])(ease(t / DUR)));
+    const C = TW.car(w.H, [-9, ROAD.far]), m = w.man([-9 - 0.9, ROAD.far - 0.6], Math.PI / 2); m.pose = 'seat';
+    w.useCamera((t) => PUSH(0.12, 9, 28, [-3.5, FACADE + 4.6, 2.6, 11], [1.2, FACADE + 3.0, 2.6, 5.0])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); m.sink.reset(MAN_SEAT); C.update(); }, actors: [mi, m],
       cues: [[cap(4) - 0.1, () => { mi.pose = 'M105'; mi.swap('flip'); }]] };
   },

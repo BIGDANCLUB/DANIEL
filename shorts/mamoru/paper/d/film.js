@@ -26,7 +26,7 @@ const lerp = (a, b, u) => a + (b - a) * u;
 /** 引きから寄る（または寄りから引く）：a, b＝[x, z, y, span] */
 const PUSH = (az, pitch, dist, a, b, pitchB = pitch) => (u) => Z(lerp(a[0], b[0], u), lerp(a[1], b[1], u), az, lerp(pitch, pitchB, u), dist, lerp(a[2], b[2], u), a[3] * Math.pow(b[3] / a[3], u));
 
-const IN_CAR = 0.7;          // 車の中の胸から上の絵を、座った高さまで下げる
+const IN_CAR = 0.42;         // 車の中の胸から上の絵を、座った高さまで下げる
 const MAN_SEAT = 1.15;       // 影の男も座った高さに
 const town = (o = {}) => buildWorld({ town: true, tunnel: false, poses: o.poses || [], store: o.store, koban: o.koban, people: o.people || [] });
 

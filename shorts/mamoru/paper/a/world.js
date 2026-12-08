@@ -318,6 +318,7 @@ export async function buildWorld(opts = {}) {
   // 汎用ポーズ M17〜M112（MINASE_PROMPTS.md の表1〜6）：横向きは右向き、うしろ向きはこの番号
   const SIDE = [19, 23, 25, 31, 82, 88, 89, 94, 98, 103, 107, 108], BACK = [20, 21, 24, 28];
   for (let i = 17; i <= 112; i++) { const k = `M${i}`; if (!IM[k]) continue; VIEW[k] = SIDE.includes(i) ? 'side' : BACK.includes(i) ? 'back' : 'front'; if (i >= 49 && i <= 64) BUST[k] = 1.32; }
+  for (const k of ['T01', 'T02', 'T03']) if (IM[k]) { VIEW[k] = 'front'; BUST[k] = 2.0; }      // 冒頭タイトル用：腰から上の大きな絵
   for (const [k, v] of Object.entries(VIEW)) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };

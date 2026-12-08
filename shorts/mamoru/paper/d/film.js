@@ -55,16 +55,16 @@ const drive = (pts) => (t) => {
 const SC = {
   // ---- 0 タイトル：上に帯（合成）、水無瀬が指を立てて首をかしげる（疑問のポーズ） ----
   async s00_title() {
-    // 帯の下いっぱいに、胸から上の水無瀬（紙の切り絵）：疑問のポーズ → 疑問がとけた笑顔
-    const w = await town({ poses: ['M60', 'M50'], store: 0, people: [[-6, -6.2], [7, -5.6]] });
-    const mi = w.minase([0, FACADE + 3.4], 0); mi.pose = 'M60';
-    const tAns = 2.35;                           // タイトルコールが言い終わるころ
-    w.useCamera((t) => Z(0, FACADE + 3.4, 0, 2, 16, 3.36 - 0.03 * ease(t / DUR), 1.86 - 0.04 * ease(t / DUR)));
+    // 帯の下いっぱいに、腰から上の水無瀬（紙の切り絵）：疑問（T01）→ ひらめく（T02）→ 疑問がとけた笑顔（T03）
+    const w = await town({ poses: ['T01', 'T02', 'T03'], store: 0, people: [[-6, -6.2], [7, -5.6]] });
+    const mi = w.minase([0, FACADE + 3.4], 0); mi.pose = 'T01';
+    const tAha = 1.75, tAns = 2.45;
+    w.useCamera((t) => Z(0, FACADE + 3.4, 0, 2, 16, 3.03 - 0.02 * ease(t / DUR), 2.48 - 0.05 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi],
-      cues: [[tAns, () => { mi.pose = 'M50'; mi.swap('flip'); }]],
+      cues: [[tAha, () => { mi.pose = 'T02'; mi.swap('cut'); }], [tAns, () => { mi.pose = 'T03'; mi.swap('flip'); }]],
       step: (t) => {
         const u = ease((t - 0.3) / 0.4);
-        mi.roll = t < tAns ? (-0.07 * u + Math.sin(t * 2.4) * 0.012 * u) : 0.025 * Math.sin((t - tAns) * 9) * Math.exp(-(t - tAns) * 3);
+        mi.roll = t < tAha ? (-0.05 * u + Math.sin(t * 2.4) * 0.01 * u) : t < tAns ? 0 : 0.02 * Math.sin((t - tAns) * 9) * Math.exp(-(t - tAns) * 3);
       } };
   },
   // ---- 1 つかみ：運転席の水無瀬の顔のアップ → 影の手から紙コップ →（引いて）車と二人 ----

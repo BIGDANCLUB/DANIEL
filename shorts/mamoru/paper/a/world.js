@@ -19,6 +19,7 @@ import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { imageCard, prismFold } from 'papercraft/lib/paperkit-3d.js';
 import { Spring } from 'papercraft/lib/paper-motion.js';
 import * as PR from './props.js';
+import * as TW from './town.js';
 import { createHarness } from 'papercraft/templates/popup-3d/harness.js';
 
 export const S = 2.2;                                   // 1 m = 2.2 単位（人の高さ 3.6）
@@ -38,7 +39,7 @@ const load = (src) => new Promise((ok, ng) => { const i = new Image(); i.onload 
 export async function buildWorld(opts = {}) {
   const K = { ...C, ...(opts.colors || {}) };
   const IM = {};
-  for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push', ...Array.from({ length: 16 }, (_, i) => `M${String(i + 1).padStart(2, '0')}`)]) IM[k] = await load(`../cut/${k}.png`);
+  for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push', ...Array.from({ length: 16 }, (_, i) => `M${String(i + 1).padStart(2, '0')}`), ...(opts.poses || [])]) IM[k] = await load(`../cut/${k}.png`);
   const FEET = await (await fetch('../cut/feet.json')).json();
   // 線路側から壁を見る場面は、光も線路側から当てる（壁と人物の顔が影にならないように）
   const light = opts.backWall ? { keyDir: [-0.7, 0.95, -0.6], fillDir: [0.4, 0.45, -1.0], fillIntensity: 1.1, skyIntensity: 0.6 } : { skyIntensity: 0.55, fillIntensity: 0.95 };
@@ -47,7 +48,8 @@ export async function buildWorld(opts = {}) {
 
   // ---- 印刷した床 ----
   const edgeZ = (x) => Math.sin(x * 0.07) * 0.05 + Math.sin(x * 0.19 + 1) * 0.03;   // 手で切った紙の切り口
-  H.printGround(({ g, ppu, X, Z, rnd, torn }) => {
+  if (opts.town) H.printGround(TW.townGround(K));
+  else H.printGround(({ g, ppu, X, Z, rnd, torn }) => {
     const T = 1.32;
     for (let x = -70; x < 70; x += T) for (let z = 0; z < 40; z += T) {
       const k = rnd();
@@ -109,7 +111,7 @@ export async function buildWorld(opts = {}) {
     P.innerShade(P2.shade(K.tunnelB, -0.6), { alpha: 0.25 });
   };
   const rectPts = (w, h) => [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]];
-  if (opts.tunnel !== false) for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), wallPaint(k + 4), { x: k * 16, z: -9.2, yaw: 0, res: 0.7 });
+  if (opts.tunnel !== false && !opts.town) for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), wallPaint(k + 4), { x: k * 16, z: -9.2, yaw: 0, res: 0.7 });
   // ---- ホームのうしろの壁（クリームの壁、腰の高さに青い帯）：線路側から見る場面の背景 ----
   const backPaint = (P) => {
     const { box } = P;
@@ -166,10 +168,19 @@ export async function buildWorld(opts = {}) {
   // （もとからある小物の形と印刷）
 
   // ---- 小物・柱・乗客は、カメラと人物が決まってから置く（さえぎる物は置かない） ----
+  // ---- 乗客（紙の人形：コートの色だけ） ----
+  const personPts = (w = 1.3, h = 3.5) => [[-w * 0.28, 0], [-w * 0.1, 0], [-w * 0.08, h * 0.42], [w * 0.08, h * 0.42], [w * 0.1, 0], [w * 0.28, 0], [w * 0.32, h * 0.5], [w * 0.5, h * 0.72], [w * 0.36, h * 0.8], [w * 0.16, h * 0.82], [w * 0.2, h * 0.94], [0, h], [-w * 0.2, h * 0.94], [-w * 0.16, h * 0.82], [-w * 0.36, h * 0.8], [-w * 0.5, h * 0.72], [-w * 0.32, h * 0.5]];
+  const personPaint = (coat, legs) => (P) => { const { box } = P; P.fill(coat); P.felt(0.8); P.layer([[box.x0, box.y0], [box.x1, box.y0], [box.x1, box.y0 + box.h * 0.45], [box.x0, box.y0 + box.h * 0.45]], legs); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.92, box.w * 0.16, 0, 7); gg.fill(); }, '#e9c9a8'); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.96, box.w * 0.17, 0, Math.PI); gg.fill(); }, '#3a2a22'); P.innerShade('#2a1a10', { alpha: 0.3 }); };
+  const COATS = [['#5f8a6a', '#6b5b4a'], ['#b8644e', '#33384a'], ['#4b5e8c', '#2e2e36'], ['#8a6a9a', '#3a3440'], ['#c49a4a', '#4a4038'], ['#6a7a8a', '#2e3a44']];
   let bench = null, pigeons = [], people = [];
   function dress(rays = [], keep = []) {
     const ok = (x, z, r, h) => !PR.sightBlocked(rays, x, z, r, h) && !keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr + r);
     const put = (x, z, r, h, fn) => (ok(x, z, r, h) ? fn() : null);
+    if (opts.town) {      // 紙の町：建物の並び・電柱・木・店、歩く人
+      TW.townDress(H, put, opts);
+      people = (opts.people || []).map(([x, z, h, must, yaw], i) => (!must && !ok(x, z, 0.8, 3.6)) ? null : H.popup(personPts(1.3, h || 3.5 - (i % 3) * 0.15), personPaint(...COATS[i % COATS.length]), { x, z, yaw: yaw || 0 }));
+      return;
+    }
     for (const [x, z] of (opts.columns || [[-39.6, 6.05], [-22, 6.05], [-4.4, 6.05], [13.2, 6.05], [30.8, 6.05], [48.4, 6.05]]))
       put(x, z - 0.8, 1.9, 12, () => cols.push(column(x, z, opts.button != null && Math.abs(x - opts.button) < 0.1)));
     if (opts.bench != null) bench = H.popup(benchPts, benchPaint, { x: opts.bench, z: WALL_Z - 1.6, yaw: 0, res: 1.2 });
@@ -209,10 +220,6 @@ export async function buildWorld(opts = {}) {
     put(28.6, 7.3, 0.6, 1.6, () => PR.extinguisher(H, 28.6, 7.3));
     put(-41.6, 7.0, 1.0, 2.7, () => PR.aboard(H, -41.6, 7.0, '#6aa6d8'));
     pigeons = (opts.pigeons || [[9.0, 2.9], [10.2, 3.6], [-1.5, 3.2]]).filter(([x, z]) => ok(x, z, 0.5, 1)).map(([x, z], i) => ({ x, z, h: H.popup(pigeonPts, pigeonPaint(['#8c97a3', '#9aa1a8', '#7f8a96'][i % 3]), { x, z, scale: 0.9 }) }));
-  // ---- 乗客（紙の人形：コートの色だけ） ----
-  const personPts = (w = 1.3, h = 3.5) => [[-w * 0.28, 0], [-w * 0.1, 0], [-w * 0.08, h * 0.42], [w * 0.08, h * 0.42], [w * 0.1, 0], [w * 0.28, 0], [w * 0.32, h * 0.5], [w * 0.5, h * 0.72], [w * 0.36, h * 0.8], [w * 0.16, h * 0.82], [w * 0.2, h * 0.94], [0, h], [-w * 0.2, h * 0.94], [-w * 0.16, h * 0.82], [-w * 0.36, h * 0.8], [-w * 0.5, h * 0.72], [-w * 0.32, h * 0.5]];
-  const personPaint = (coat, legs) => (P) => { const { box } = P; P.fill(coat); P.felt(0.8); P.layer([[box.x0, box.y0], [box.x1, box.y0], [box.x1, box.y0 + box.h * 0.45], [box.x0, box.y0 + box.h * 0.45]], legs); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.92, box.w * 0.16, 0, 7); gg.fill(); }, '#e9c9a8'); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y0 + box.h * 0.96, box.w * 0.17, 0, Math.PI); gg.fill(); }, '#3a2a22'); P.innerShade('#2a1a10', { alpha: 0.3 }); };
-  const COATS = [['#5f8a6a', '#6b5b4a'], ['#b8644e', '#33384a'], ['#4b5e8c', '#2e2e36'], ['#8a6a9a', '#3a3440'], ['#c49a4a', '#4a4038'], ['#6a7a8a', '#2e3a44']];
   people = (opts.people || [[21.0, 3.8], [27.5, 4.6], [-14.0, 4.2]]).map(([x, z, h, must, yaw], i) => {
     const [coat, legs] = COATS[i % COATS.length];
     if (!must && !ok(x, z, 0.8, 3.6)) return null;      // must：列の人など、話に要る乗客は消さない
@@ -308,13 +315,16 @@ export async function buildWorld(opts = {}) {
   const VIEW = { M01: 'back', M02: 'side', M03: 'side', M04: 'front', M05: 'back', M06: 'side', M07: 'side', M08: 'back', M09: 'front', M10: 'front',
     M11: 'side', M12: 'front', M13: 'front', M14: 'front', M15: 'front', M16: 'front' };
   const BUST = { M11: 1.28, M12: 1.3, M15: 2.36, M16: 1.14 };
+  // 汎用ポーズ M17〜M112（MINASE_PROMPTS.md の表1〜6）：横向きは右向き、うしろ向きはこの番号
+  const SIDE = [19, 23, 25, 31, 82, 88, 89, 94, 98, 103, 107, 108], BACK = [20, 21, 24, 28];
+  for (let i = 17; i <= 112; i++) { const k = `M${i}`; if (!IM[k]) continue; VIEW[k] = SIDE.includes(i) ? 'side' : BACK.includes(i) ? 'back' : 'front'; if (i >= 49 && i <= 64) BUST[k] = 1.32; }
   for (const [k, v] of Object.entries(VIEW)) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };
   }
   const minase = (at, heading = Math.PI) => actor({ height: 3.6, views: { front: 'minase_front', back: 'minase_back', side: 'minase_side', sideFacesLeft: true }, poses: MP, at, heading });
   const man = (at, heading = Math.PI) => actor({ height: 3.95, views: { front: 'man_walk', back: 'man_walk', side: 'man_stand' },
-    poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true } }, at, heading });
+    poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true }, seat: { key: 'man_stand' } }, at, heading });
 
   /** カメラ：cam(t) → { tgt, pos, focus }。人物の絵の向きもこのカメラで決まる。 */
   let camFn = null;

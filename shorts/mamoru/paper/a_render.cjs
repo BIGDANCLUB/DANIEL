@@ -23,7 +23,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const msgs = [];
   pg.on('pageerror', (e) => msgs.push('ERR ' + String(e)));
   pg.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') msgs.push(m.text()); });
-  await pg.goto(`http://127.0.0.1:${port}/shorts/mamoru/paper/a/index.html?size=1080x1920&capture&scene=${scene}&res=${process.env.RES || 1.5}`);
+  await pg.goto(`http://127.0.0.1:${port}/shorts/mamoru/paper/${process.env.PAGE || 'a'}/index.html?size=1080x1920&capture&scene=${scene}&res=${process.env.RES || 1.5}`);
   try { await pg.waitForFunction('window.__papercraft && window.__papercraft.ready', null, { timeout: 600000 }); }
   catch (e) { console.error('not ready', msgs.slice(0, 10)); process.exit(1); }
   const err0 = msgs.filter((m) => m.startsWith('ERR'));

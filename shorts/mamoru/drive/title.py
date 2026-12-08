@@ -221,11 +221,12 @@ def gold_text(lay, xy, s, f):
 BAND_Y1 = 520
 
 
-def banner(g, t):
-    """参考元の型：上下に注意のしま、まん中上に事件の名前（金・⚠）、赤い大きな字（白いふち）2行。"""
+def banner(g, t, appear=None):
+    """参考元の型：上下に注意のしま、まん中上に事件の名前（⚠）、見出し2行。
+    appear を渡すと：帯と事件名は最初から出ていて、見出しは appear 秒から少しずつ出る（短い冒頭用）。"""
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    u = ease(t / 0.3)
+    u = 1.0 if appear is not None else ease(t / 0.3)
     off = int(-BAND_Y1 * (1 - u))
     # 帯の地：濃い灰色（上が少し明るい）
     for y in range(0, BAND_Y1):
@@ -236,7 +237,7 @@ def banner(g, t):
     hazard(d, off, off + 48, phase=(-t * 220) % 92, k=flick)
     hazard(d, off + BAND_Y1 - 44, off + BAND_Y1, phase=(t * 220) % 92, k=flick)
     # 事件の名前（金）と ⚠
-    u2 = ease((t - 0.2) / 0.35)
+    u2 = 1.0 if appear is not None else ease((t - 0.2) / 0.35)
     if u2 > 0:
         f = F(64)
         name = f"- {CASE} -"
@@ -248,15 +249,20 @@ def banner(g, t):
         ImageDraw.Draw(glow).text((W / 2, cy), name, font=f, fill=255, anchor="mm", stroke_width=10, stroke_fill=255)
         gl.paste((255, 120, 0, 150), (0, 0), glow.filter(ImageFilter.GaussianBlur(10)))
         dd.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(10, 8, 6, 255))
-        on = 1.0 if (t * 2.5) % 1 < 0.5 else 0.0                       # ⚠：1秒に2.5回点滅
-        caution_tri(dd, W / 2 - tw / 2 - 70, cy - 4, 46, on)
-        caution_tri(dd, W / 2 + tw / 2 + 70, cy - 4, 46, on)
+        tl = Image.new("RGBA", g.size, (0, 0, 0, 0))                  # ⚠：参考のように、ふわっと消えて、また現れる（1秒に約1.6回）
+        td = ImageDraw.Draw(tl)
+        caution_tri(td, W / 2 - tw / 2 - 70, cy - 4, 46, 1.0)
+        caution_tri(td, W / 2 + tw / 2 + 70, cy - 4, 46, 1.0)
+        ph = (t * 1.6) % 1
+        ta = 1.0 if ph < 0.45 else (max(0.0, 1 - (ph - 0.45) / 0.15) if ph < 0.6 else (0.0 if ph < 0.85 else (ph - 0.85) / 0.15))
+        tl.putalpha(tl.getchannel("A").point(lambda v: int(v * ta)))
+        gl.alpha_composite(tl)
         a = gl.split()[3].point(lambda v: int(v * u2))
         gl.putalpha(a)
         lay.alpha_composite(gl)
     # 見出し：黄色「どうすれば」、赤「睡眠薬を飲まされない？」（参考の色：黄 #FFE500・赤 #E60012）。少し大きく出て、もとの大きさに
     for k, (s_, y, col) in enumerate(((Q1, 248, (239, 221, 83)), (Q2, 392, (210, 56, 49)))):     # 参考の色（画素の中央値）
-        uk = (t - 0.4 - 0.15 * k) / 0.22
+        uk = ((appear - 0.05 - 0.12 * k) / 0.18) if appear is not None else (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue
         size = 150

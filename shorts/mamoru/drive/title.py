@@ -14,15 +14,53 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_CAP = os.path.join(HERE, "..", "..", "fonts", "MPLUSRounded1c-ExtraBold.ttf")
+FONT_MIN = os.path.join(HERE, "..", "..", "fonts", "ZenOldMincho-Black.ttf")   # 見出しの太い明朝（参考画像の字体）
 W, H, FPS, SR = 1080, 1920, 30, 24000
 CASE = "運転講習 睡眠薬事件"
 Q1, Q2 = "どうすれば", "睡眠薬を飲まされない？"
-CALL = "どうすれば、睡眠薬を、飲まされない？"
+CALL = "どうすれば睡眠薬を飲まされない？"     # 読点で区切らず、早口で言い切る
 SPEAKER = int(sys.argv[3]) if len(sys.argv) > 3 else 14       # 冥鳴ひまり（落ちついた若い女性の声）
 
 
 def F(size):
     return ImageFont.truetype(FONT_CAP, size)
+
+
+_GR = {}
+
+
+def grunge(size, seed):
+    """かすれた印刷の手ざわり：0.7〜1 のむら＋小さな白っぽいかすれ。"""
+    if (size, seed) not in _GR:
+        rng = np.random.default_rng(seed)
+        w, h = size
+        n = rng.random((h // 6 + 1, w // 6 + 1)).astype(np.float32)
+        n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)).astype(np.float32) / 255
+        sp = (rng.random((h, w)) > 0.985).astype(np.float32)
+        sp = np.asarray(Image.fromarray((sp * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32) / 255
+        _GR[(size, seed)] = (0.78 + 0.22 * n, sp)
+    return _GR[(size, seed)]
+
+
+def mincho(lay, cx, cy, s, size, color, seed=0):
+    """参考画像の見出し：太い明朝、かすれた色、黒い太いふち、右下へ落ちる黒い影。"""
+    f = ImageFont.truetype(FONT_MIN, size)
+    pad = 40
+    tw = int(f.getlength(s)) + pad * 2
+    th = size + pad * 2
+    fill = Image.new("L", (tw, th), 0)
+    ImageDraw.Draw(fill).text((tw / 2, th / 2), s, font=f, fill=255, anchor="mm", stroke_width=max(2, size // 34), stroke_fill=255)   # 字をさらに太く
+    edge = Image.new("L", (tw, th), 0)
+    ImageDraw.Draw(edge).text((tw / 2, th / 2), s, font=f, fill=255, anchor="mm", stroke_width=max(8, size // 11), stroke_fill=255)
+    shadow = edge.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(5))
+    mul, sp = grunge((tw, th), seed)
+    c = np.array(color, np.float32)[None, None, :] * mul[:, :, None]
+    c = c * (1 - 0.2 * sp[:, :, None]) + 255 * 0.2 * sp[:, :, None] * 0.6
+    col = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    x0, y0 = int(cx - tw / 2), int(cy - th / 2)
+    lay.paste((0, 0, 0, 200), (x0 + 7, y0 + 9), shadow)
+    lay.paste((10, 8, 8, 255), (x0, y0), edge)
+    lay.paste(col, (x0, y0), fill)
 
 
 def ease(u):
@@ -104,26 +142,16 @@ def banner(g, t):
         a = gl.split()[3].point(lambda v: int(v * u2))
         gl.putalpha(a)
         lay.alpha_composite(gl)
-    # 赤い大きな字（白いふち）：少し大きく出て、もとの大きさに
-    for k, (s_, y) in enumerate(((Q1, 300), (Q2, 448))):
+    # 見出し：黄色「どうすれば」、赤「睡眠薬を飲まされない？」（太い明朝・かすれ・黒いふち・影）。少し大きく出て、もとの大きさに
+    for k, (s_, y, col, size0) in enumerate(((Q1, 300, (246, 214, 52), 132), (Q2, 452, (222, 36, 36), 0))):
         uk = (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue
-        sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
-        size = 126
-        while F(size).getlength(s_) > W - 90:
+        size = size0 or 140
+        while ImageFont.truetype(FONT_MIN, size).getlength(s_) > W - 70:
             size -= 4
-        f = F(int(size * sc))
-        # 外がわに細い暗いふち → 白い太いふち → 赤
-        shl = Image.new("L", g.size, 0)
-        ImageDraw.Draw(shl).text((W / 2, y + off + 7), s_, font=f, fill=255, anchor="mm", stroke_width=15, stroke_fill=255)
-        lay.paste((0, 0, 0, 110), (0, 0), shl.filter(ImageFilter.GaussianBlur(4)))
-        m = Image.new("L", (W, 260), 0)                      # 字と白いふちの形 → 外から塗って、残った穴（字の中のすき間）を白でうめる
-        ImageDraw.Draw(m).text((W / 2, 130), s_, font=f, fill=255, anchor="mm", stroke_width=12, stroke_fill=255)
-        ImageDraw.floodfill(m, (0, 0), 128)
-        holes = m.point(lambda v: 255 if v == 0 else 0)
-        lay.paste((255, 255, 255, 255), (0, int(y + off - 130)), holes)
-        d.text((W / 2, y + off), s_, font=f, fill=(228, 18, 30, 255), anchor="mm", stroke_width=12, stroke_fill=(255, 255, 255, 255))
+        sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
+        mincho(lay, W / 2, y + off, s_, int(size * sc), col, seed=k)
     g.alpha_composite(lay)
 
 
@@ -145,7 +173,7 @@ def post(path, data=None, params=None):
 
 def voice():
     aq = json.loads(post("/audio_query", None, {"text": CALL, "speaker": SPEAKER}))
-    aq.update(speedScale=1.12, pitchScale=0.0, intonationScale=1.25, prePhonemeLength=0.05, postPhonemeLength=0.1, outputSamplingRate=SR, outputStereo=False)
+    aq.update(speedScale=1.38, pitchScale=0.0, intonationScale=1.2, prePhonemeLength=0.03, postPhonemeLength=0.1, outputSamplingRate=SR, outputStereo=False)
     wav = post("/synthesis", aq, {"speaker": SPEAKER})
     with wave.open(io.BytesIO(wav)) as w:
         return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768

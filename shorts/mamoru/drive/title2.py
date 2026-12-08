@@ -59,6 +59,17 @@ def capsule(angle, scale=1.0, c1=(214, 52, 52), c2=(250, 248, 240)):
     return im.rotate(angle, resample=Image.BICUBIC, expand=True)
 
 
+CHIRIN = os.path.join(HERE, "..", "sfx", "chirin.mp3")    # ユーザー提供の「チリン」
+
+
+def chirin():
+    if not os.path.exists(CHIRIN):
+        return T.chime()
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", CHIRIN, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    return x / (np.abs(x).max() + 1e-9) * 0.5
+
+
 def background(src):
     """本編の場面をうっすら：明るく白っぽく、少しぼかす。"""
     im = Image.open(src).convert("RGB").resize((W, H))
@@ -97,7 +108,7 @@ def main(bg_src, out):
             (capsule(18, 0.9, (226, 168, 40)), 905, 820, 0.7), (capsule(-35, 0.7), 960, 1090, 2.1)]
     tmp = out + "_frames"
     os.makedirs(tmp, exist_ok=True)
-    tswap = vend - 0.08
+    tswap = v0 + (vend - v0) * 0.55             # 解決の顔：読み上げの半ばすぎ（「飲まされない」のあたり）で
     for i in range(n):
         t = i / FPS
         g = bg.copy()
@@ -122,7 +133,7 @@ def main(bg_src, out):
         g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
     Image.open(os.path.join(tmp, f"c_{n - 1:04d}.jpg")).save(os.path.splitext(out)[0] + ".png")
     a = np.zeros(int(dur * SR))
-    ch = T.chime()
+    ch = chirin()
     a[:min(len(a), len(ch))] += ch[:len(a)]
     s0 = int(v0 * SR)
     a[s0:s0 + len(x)] += x[: len(a) - s0]

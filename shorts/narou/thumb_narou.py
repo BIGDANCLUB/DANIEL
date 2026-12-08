@@ -108,8 +108,8 @@ def bubble(img, box, cols, fs, scale=None, outline=(20, 20, 20), tail=None, fit=
         x0, x1 = bcx - bw / 2, bcx + bw / 2
         y0, y1 = bcy - bh / 2, bcy + bh / 2
         lo, hi = (0, 536) if bcx < 640 else (744, 1280)       # 自分のコマからはみ出さない
-        if x0 < lo - 30: x1 += (lo - 30 - x0); x0 = lo - 30
-        if x1 > hi + 30: x0 -= (x1 - hi - 30); x1 = hi + 30
+        if x0 < lo - 12: x1 += (lo - 12 - x0); x0 = lo - 12
+        if x1 > hi + 12: x0 -= (x1 - hi - 12); x1 = hi + 12
         if y0 < -20: y1 += (-20 - y0); y0 = -20
         if y1 > 740: y0 -= (y1 - 740); y1 = 740
 

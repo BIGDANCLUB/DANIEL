@@ -345,3 +345,20 @@ Row 4:
 15. Upper body close-up from the chest up, front view, drowsy half-closed eyes, struggling to stay awake.
 16. Upper body close-up from the chest up, front view, eyes wide with sudden realization and fear.
 ```
+
+---
+
+## 冒頭タイトル用（T01〜T03）：帯の下いっぱいに出す、上半身のアップ
+三面図を参考画像としてつけて、下の文を1回貼る。横に3コマ（左から T01・T02・T03）で出る。
+できた絵は「title.png」などの名前で ref/anime/poses/ に入れる。こちらで切り分けて使う。
+
+```
+Use the attached character sheet as the exact reference and draw ONE image: three panels side by side (left, middle, right) of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared skirt with thin navy belt and small gold square buckle). Keep her face, hair and outfit identical in every panel. She is very cute and charming, with rich, lively expressions.
+Framing in every panel: upper body from the waist up, front view, facing the viewer, the same size and position in each panel, the top of her head near the top of the panel and the waist at the bottom edge. Her arms and hands must stay BELOW her chest or beside her face: never cross the arms over the chest, never cover the chest with arms or hands, the whole red knit top stays clearly visible.
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no numbers, no borders, no scenery, no props, no other people, no ground shadow. Plain white gaps between the panels.
+Panel 1 (left), puzzled question pose: one arm folded across her stomach below the chest, the other elbow resting on that arm, that hand's index finger lightly touching her cheek, head tilted to one side, eyes looking up thoughtfully, small pursed lips, eyebrows slightly raised, a cute "hmm?" expression.
+Panel 2 (middle), the moment she gets it: same arm position, eyes opening wide with a sparkle of realization, mouth opening in a small "oh!", head straightening up.
+Panel 3 (right), question solved: a bright, happy, confident smile with eyes slightly closed, one hand raised beside her face with the index finger pointing up as if saying "I know!", the other hand relaxed at her waist, shoulders relaxed, cheerful and charming.
+```
+
+（1枚ずつ出す場合は、上の文の「three panels side by side」を「ONE upper-body illustration」にして、Panel 1・2・3 のどれか1つだけを残す）

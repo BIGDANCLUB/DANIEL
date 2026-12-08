@@ -88,12 +88,43 @@ def _ink(ch, size):
     return f, l, r
 
 
+def _profile(ch, size):
+    """字の行ごとの左はし・右はし（見える形）。ぼかして、斜めの線も自然に。"""
+    f, l, r = _ink(ch, size)
+    h = int(size * 1.4)
+    m = Image.new("L", (int(r - l) + 4, h), 0)
+    ImageDraw.Draw(m).text((2 - l, int(size * 1.1)), ch, font=f, fill=255, anchor="ls")
+    a = np.asarray(m.filter(ImageFilter.MaxFilter(int(size * 0.12) | 1))) > 60
+    rows = np.where(a.any(1))[0]
+    L = np.full(h, np.inf); R = np.full(h, -np.inf)
+    for y in rows:
+        xs = np.where(a[y])[0]; L[y] = xs[0]; R[y] = xs[-1]
+    return f, l, r, L, R
+
+
+def _layout(s, size):
+    """見た目のすき間を一定に：となりの字との、いちばん近い所の距離をそろえる（GAP）。字ごとの左はし x を返す。"""
+    xs, prevR, px = [], None, 0.0
+    for ch in s:
+        f, l, r, L, R = _profile(ch, size)
+        if prevR is None:
+            x = 0.0
+        else:
+            d = np.nanmin(np.where(np.isfinite(L) & np.isfinite(prevR), L - prevR, np.inf))   # 字を px と同じ位置に置いた時の行ごとの距離
+            if not np.isfinite(d):
+                d = 0.0
+            x = px + (size * GAP - d)
+        xs.append((ch, f, l, r, x))
+        prevR = R + (x - (xs[-2][4] if len(xs) > 1 else 0)) if False else R + 0   # 次の比較用（この字の左はし基準）
+        px = x
+        prevR = R
+    return xs
+
+
 def head_width(s, size, track=None):
-    w = 0
-    for i, ch in enumerate(s):
-        _, l, r = _ink(ch, size)
-        w += (r - l) + (size * GAP if i else 0)
-    return w
+    xs = _layout(s, size)
+    ch, f, l, r, x = xs[-1]
+    return x + (r - l)
 
 
 def heavy(lay, cx, cy, s, size, color, seed=0, track=-0.05):
@@ -107,11 +138,9 @@ def heavy(lay, cx, cy, s, size, color, seed=0, track=-0.05):
     x = pad
     base = th * 0.5 + size * 0.36            # 字の下の線（小さい字も下をそろえる）
     sw = max(3, int(size * 0.035))
-    for ch in s:                              # 見える形の左はしをそろえて置き、すき間を一定に
-        f, l, r = _ink(ch, size)
-        df.text((x - l, base), ch, font=f, fill=255, anchor="ls")
-        de.text((x - l, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
-        x += (r - l) + size * GAP
+    for ch, f, l, r, xx in _layout(s, size):     # 見た目のすき間が一定になる位置に置く
+        df.text((x + xx - l, base), ch, font=f, fill=255, anchor="ls")
+        de.text((x + xx - l, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
     # かすれ：むらのあるノイズと、細いひっかき傷で字を欠く（欠けた所は黒いふちの色が見える）
     rng = np.random.default_rng(seed + 7)
     n = rng.random((th // 5 + 1, tw // 5 + 1)).astype(np.float32)
@@ -148,24 +177,26 @@ def outlined(d, xy, s, f, fill, sw, stroke=(14, 14, 16)):
     d.text(xy, s, font=f, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke)
 
 
-def hazard(d, y0, y1, phase=0.0):
+def hazard(d, y0, y1, phase=0.0, k=1.0):
     """黄色と黒のななめのしま（注意の帯）。"""
     d.rectangle((0, y0, W, y1), fill=(18, 18, 20, 255))
     h = y1 - y0
     step = 92
-    for k in range(-3, W // step + 4):
-        x = k * step + phase
-        d.polygon([(x, y1), (x + step * 0.5, y1), (x + step * 0.5 + h, y0), (x + h, y0)], fill=(236, 186, 34, 255))
+    for j in range(-3, W // step + 4):
+        x = j * step + phase
+        d.polygon([(x, y1), (x + step * 0.5, y1), (x + step * 0.5 + h, y0), (x + h, y0)], fill=(int(236 * k), int(186 * k), int(34 * k), 255))
     d.line((0, y0, W, y0), fill=(120, 90, 20, 255), width=2)
     d.line((0, y1, W, y1), fill=(120, 90, 20, 255), width=2)
 
 
-def caution_tri(d, cx, cy, r):
-    """⚠：暗い三角に金のふちと「！」。"""
+def caution_tri(d, cx, cy, r, on=1.0):
+    """⚠：三角に「！」。on（0〜1）で点滅：明るい時は黄色い三角に黒い「！」、暗い時は暗い三角に金のふち。"""
     pts = [(cx, cy - r), (cx + r * 0.95, cy + r * 0.7), (cx - r * 0.95, cy + r * 0.7)]
-    d.polygon(pts, fill=(40, 20, 12, 255), outline=(232, 186, 60, 255), width=6)
-    d.rounded_rectangle((cx - 5, cy - r * 0.45, cx + 5, cy + r * 0.25), 4, fill=(236, 170, 50, 255))
-    d.ellipse((cx - 6, cy + r * 0.36, cx + 6, cy + r * 0.48), fill=(236, 170, 50, 255))
+    mix = lambda a, b: tuple(int(a[i] + (b[i] - a[i]) * on) for i in range(3)) + (255,)
+    d.polygon(pts, fill=mix((40, 20, 12), (255, 214, 0)), outline=mix((232, 186, 60), (20, 16, 10)), width=6)
+    mk = mix((236, 170, 50), (20, 16, 10))
+    d.rounded_rectangle((cx - 5, cy - r * 0.45, cx + 5, cy + r * 0.25), 4, fill=mk)
+    d.ellipse((cx - 6, cy + r * 0.36, cx + 6, cy + r * 0.48), fill=mk)
 
 
 def gold_text(lay, xy, s, f):
@@ -201,8 +232,9 @@ def banner(g, t):
         k = y / BAND_Y1
         c = int(62 - 22 * k)
         d.line((0, y + off, W, y + off), fill=(c, c, c + 2, 238))
-    hazard(d, off, off + 48, phase=-t * 40)
-    hazard(d, off + BAND_Y1 - 44, off + BAND_Y1, phase=t * 40)
+    flick = 0.86 + 0.14 * (0.5 + 0.5 * np.sin(t * 2 * np.pi * 2.2))       # しま模様：軽く明滅しながら、速く流す
+    hazard(d, off, off + 48, phase=(-t * 220) % 92, k=flick)
+    hazard(d, off + BAND_Y1 - 44, off + BAND_Y1, phase=(t * 220) % 92, k=flick)
     # 事件の名前（金）と ⚠
     u2 = ease((t - 0.2) / 0.35)
     if u2 > 0:
@@ -211,10 +243,14 @@ def banner(g, t):
         tw = f.getlength(name)
         cy = off + 112
         gl = Image.new("RGBA", g.size, (0, 0, 0, 0))
-        gold_text(gl, (W / 2, cy), name, f)
-        dd = ImageDraw.Draw(gl)
-        caution_tri(dd, W / 2 - tw / 2 - 70, cy - 4, 46)
-        caution_tri(dd, W / 2 + tw / 2 + 70, cy - 4, 46)
+        dd = ImageDraw.Draw(gl)               # 事件名：目立つ白い字に、黒い太いふち＋オレンジの光
+        glow = Image.new("L", g.size, 0)
+        ImageDraw.Draw(glow).text((W / 2, cy), name, font=f, fill=255, anchor="mm", stroke_width=10, stroke_fill=255)
+        gl.paste((255, 120, 0, 150), (0, 0), glow.filter(ImageFilter.GaussianBlur(10)))
+        dd.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(10, 8, 6, 255))
+        on = 1.0 if (t * 2.5) % 1 < 0.5 else 0.0                       # ⚠：1秒に2.5回点滅
+        caution_tri(dd, W / 2 - tw / 2 - 70, cy - 4, 46, on)
+        caution_tri(dd, W / 2 + tw / 2 + 70, cy - 4, 46, on)
         a = gl.split()[3].point(lambda v: int(v * u2))
         gl.putalpha(a)
         lay.alpha_composite(gl)
@@ -255,6 +291,19 @@ def voice():
         return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
 
+def chime():
+    """チリン：高い鈴の音（倍音が少しずれて、ゆっくり消える）。"""
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f0, a, dec in ((2093, 1.0, 0.55), (2637, 0.6, 0.45), (3136, 0.45, 0.35), (4186, 0.3, 0.25), (5274, 0.18, 0.18)):
+        x += a * np.sin(2 * np.pi * f0 * t + 0.3 * np.sin(2 * np.pi * 6 * t)) * np.exp(-t / dec)
+    x2 = np.zeros(n); d = int(0.11 * SR)                     # 「チ・リン」：少し遅れて2つめ
+    x2[d:] = x[: n - d] * 0.7
+    y = (x + x2) * np.minimum(1, t / 0.003)
+    return (y / np.abs(y).max() * 0.38).astype(np.float32)
+
+
 def main(src, out):
     tmp = out + "_frames"
     os.makedirs(tmp, exist_ok=True)
@@ -270,6 +319,8 @@ def main(src, out):
         g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
     Image.open(os.path.join(tmp, f"c_{n - 1:04d}.jpg")).save(os.path.splitext(out)[0] + ".png")
     a = np.zeros(int(dur * SR))
+    c = chime()
+    a[:min(len(a), len(c))] += c[:len(a)]
     s0 = int(0.3 * SR)
     a[s0:s0 + len(x)] += x[: len(a) - s0]
     a = a / (np.abs(a).max() + 1e-9) * 0.85

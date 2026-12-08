@@ -8,10 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ep = os.path.join(HERE, "..", sys.argv[1])
 sys.path.insert(0, ep)
 import images as IM
-NAMES = {"ボルグ": "BORG (dark-brown haired man about 45, leather apron)", "ケチャール": "KECHAR (blond nobleman, curled mustache, purple coat)",
-         "グラウ": "GRAU (the dragon, or the tall silver-haired woman with horns)", "国王": "the KING (crown, gray beard)",
-         "ピピ": "PIPI (small boy, orange hair, freckles)", "商人": "the MERCHANT (plump, top hat, striped coat)",
-         "騎士": "a KNIGHT or the dragon-knight CAPTAIN in armor", "宰相": "the MINISTER (bald, thin, dark robes, gold chain)"}
+NAMES = json.load(open(os.path.join(ep, "names.json"), encoding="utf-8"))   # 話す人の見分け方（話ごと）
 speakers = {}
 for l in open(os.path.join(ep, "script.txt"), encoding="utf-8"):
     l = l.strip()

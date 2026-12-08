@@ -63,6 +63,65 @@ def mincho(lay, cx, cy, s, size, color, seed=0):
     lay.paste(col, (x0, y0), fill)
 
 
+FONT_SANS = os.path.join(HERE, "..", "..", "fonts", "NotoSansJP[wght].ttf")
+HEAD_FONT = os.environ.get("HEAD_FONT", "sans")      # sans: Noto Sans JP Black ／ または ttf のパス
+SMALL = {"を": 0.82, "？": 0.88, "ば": 1.0}            # 助詞や記号は少し小さく（参考の「の」と同じ）
+
+
+def _hfont(size):
+    if HEAD_FONT == "sans":
+        f = ImageFont.truetype(FONT_SANS, size)
+        try:
+            f.set_variation_by_axes([900])
+        except Exception:
+            pass
+        return f
+    return ImageFont.truetype(HEAD_FONT, size)
+
+
+def head_width(s, size, track=-0.05):
+    return sum(_hfont(int(size * SMALL.get(ch, 1))).getlength(ch) + size * track for ch in s) - size * track
+
+
+def heavy(lay, cx, cy, s, size, color, seed=0, track=-0.05):
+    """参考の見出し（Gemini と目で見た分析）：ベタ塗りの強い色＋かすれで欠ける、黒く細いふち、右下にくっきり落ちる黒い影、字を詰める。"""
+    pad = int(size * 0.4)
+    tw = int(head_width(s, size, track)) + pad * 2
+    th = int(size * 1.5) + pad
+    fill = Image.new("L", (tw, th), 0)
+    edge = Image.new("L", (tw, th), 0)
+    df, de = ImageDraw.Draw(fill), ImageDraw.Draw(edge)
+    x = pad
+    base = th * 0.5 + size * 0.36            # 字の下の線（小さい字も下をそろえる）
+    sw = max(3, int(size * 0.035))
+    for ch in s:
+        f = _hfont(int(size * SMALL.get(ch, 1)))
+        df.text((x, base), ch, font=f, fill=255, anchor="ls")
+        de.text((x, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
+        x += f.getlength(ch) + size * track
+    # かすれ：むらのあるノイズと、細いひっかき傷で字を欠く（欠けた所は黒いふちの色が見える）
+    rng = np.random.default_rng(seed + 7)
+    n = rng.random((th // 5 + 1, tw // 5 + 1)).astype(np.float32)
+    n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((tw, th), Image.BICUBIC)).astype(np.float32) / 255
+    fine = rng.random((th, tw)).astype(np.float32)
+    cut = ((n > 0.80) & (fine > 0.45)) | (fine > 0.992)
+    scr = Image.new("L", (tw, th), 0)
+    ds = ImageDraw.Draw(scr)
+    for _ in range(int(tw * th / 9000)):
+        x0, y0 = rng.random() * tw, rng.random() * th
+        ln, ang = size * (0.1 + rng.random() * 0.3), rng.random() * np.pi
+        ds.line((x0, y0, x0 + ln * np.cos(ang), y0 + ln * np.sin(ang)), fill=255, width=max(1, size // 60))
+    cut = cut | (np.asarray(scr) > 0)
+    fa = np.asarray(fill).astype(np.float32) * (1 - cut.astype(np.float32) * 0.85)
+    fill2 = Image.fromarray(fa.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+    off = int(size * 0.05)
+    shadow = edge.filter(ImageFilter.GaussianBlur(max(1, size // 70)))
+    x0, y0 = int(cx - tw / 2), int(cy - th / 2)
+    lay.paste((0, 0, 0, 235), (x0 + off, y0 + off), shadow)
+    lay.paste((8, 6, 6, 255), (x0, y0), edge)
+    lay.paste((*color, 255), (x0, y0), fill2)
+
+
 def ease(u):
     u = min(1.0, max(0.0, u))
     return u * u * (3 - 2 * u)
@@ -142,16 +201,16 @@ def banner(g, t):
         a = gl.split()[3].point(lambda v: int(v * u2))
         gl.putalpha(a)
         lay.alpha_composite(gl)
-    # 見出し：黄色「どうすれば」、赤「睡眠薬を飲まされない？」（太い明朝・かすれ・黒いふち・影）。少し大きく出て、もとの大きさに
-    for k, (s_, y, col, size0) in enumerate(((Q1, 300, (246, 214, 52), 132), (Q2, 452, (222, 36, 36), 0))):
+    # 見出し：黄色「どうすれば」、赤「睡眠薬を飲まされない？」（参考の色：黄 #FFE500・赤 #E60012）。少し大きく出て、もとの大きさに
+    for k, (s_, y, col) in enumerate(((Q1, 300, (255, 229, 0)), (Q2, 455, (230, 0, 18)))):
         uk = (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue
-        size = size0 or 140
-        while ImageFont.truetype(FONT_MIN, size).getlength(s_) > W - 70:
+        size = 150
+        while head_width(s_, size) > W - 60:
             size -= 4
         sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
-        mincho(lay, W / 2, y + off, s_, int(size * sc), col, seed=k)
+        heavy(lay, W / 2, y + off, s_, int(size * sc), col, seed=k)
     g.alpha_composite(lay)
 
 

@@ -21,7 +21,7 @@ SANS_B = FONTDIR + "NotoSansCJK-Bold.ttc"
 SANS_BL = FONTDIR + "NotoSansCJK-Black.ttc"
 SANS_M = FONTDIR + "NotoSansCJK-Medium.ttc"
 W, H = 1920, 1080
-VERSION = "v2"
+VERSION = "v2-wrap3"
 
 _fonts = {}
 

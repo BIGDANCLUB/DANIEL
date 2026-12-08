@@ -1,0 +1,87 @@
+{
+ "title": "1か月15万円の、島暮らし",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "voices": {
+  "N": {
+   "id": 11,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "name": "玄野武宏（ノーマル）",
+   "gemini": "Rasalgethi",
+   "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+  },
+  "茂": {
+   "id": 53,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "name": "茂（夫）",
+   "gemini": "Umbriel",
+   "style": "# AUDIO PROFILE\n65歳の日本人男性。元市役所の税務課。計算にうるさく、まじめで少し頑固。照れ屋。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。得意げなときだけ少し張る。語尾の力を抜く。"
+  },
+  "文子": {
+   "id": 109,
+   "speed": 1.0,
+   "pitch": -0.02,
+   "name": "文子（妻）",
+   "gemini": "Callirrhoe",
+   "style": "# AUDIO PROFILE\n62歳の日本人女性。元美容師。明るくおおらかで、人の話を聞くのが好き。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。"
+  },
+  "比嘉": {
+   "gemini": "Vindemiatrix",
+   "name": "比嘉ツル（84歳）",
+   "style": "# AUDIO PROFILE\n84歳の日本人女性。沖縄の小さな島のおばあ。沖縄のなまりで、のんびり、あたたかく、よく笑う。語尾の「さー」「ねー」をやわらかく。"
+  },
+  "金城": {
+   "gemini": "Charon",
+   "name": "金城（40歳・船長）",
+   "style": "# AUDIO PROFILE\n40歳の日本人男性。沖縄の島の船長。日焼けして明るく、沖縄のなまりで、気さくに話す。"
+  },
+  "商店のおばさん": {
+   "gemini": "Leda",
+   "name": "島の商店のおばさん",
+   "style": "# AUDIO PROFILE\n60代の日本人女性。沖縄の島の商店のおばさん。のんびり明るく、沖縄のなまり。"
+  },
+  "おばあ": {
+   "gemini": "Aoede",
+   "name": "島のおばあ",
+   "style": "# AUDIO PROFILE\n70代の日本人女性。沖縄の島のおばあ。明るく、うれしそうに、沖縄のなまりで話す。"
+  },
+  "おじい": {
+   "gemini": "Iapetus",
+   "name": "島のおじい",
+   "style": "# AUDIO PROFILE\n80代の日本人男性。沖縄の島のおじい。ゆっくり、少し困ったように、沖縄のなまりで話す。"
+  },
+  "娘": {
+   "gemini": "Aoede",
+   "name": "娘",
+   "style": "# AUDIO PROFILE\n38歳の日本人女性。明るく、少しあきれ気味で心配性。"
+  }
+ },
+ "gap": 0.35,
+ "gap_cut": 0.9,
+ "xfade": 0.5,
+ "bgm_plan": [
+  {
+   "file": "hi_heartwarming1.mp3",
+   "from": null
+  },
+  {
+   "file": "hi_piano_free.mp3",
+   "from": "島の値段"
+  }
+ ],
+ "bgm_rel_db": -16.5,
+ "bgm_xfade": 3.0,
+ "engine": "gemini",
+ "tts_model": "gemini-3.8-flash-tts",
+ "tts_batch": 12,
+ "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+ "pan": true,
+ "clips": false,
+ "pan_scale": 1.16,
+ "zoom_amount": 0.14
+}

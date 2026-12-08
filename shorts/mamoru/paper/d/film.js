@@ -162,8 +162,8 @@ const SC = {
   },
   // ---- 7b 家族に伝える（日時・講師の名前・車のナンバー：札は合成で） ----
   async s07b_share() {
-    const w = await town({ poses: ['M93'], people: [[-12, -6.2]] });
-    const mi = w.minase([1.5, WALK], 0); mi.pose = 'M93';
+    const w = await town({ poses: ['M95'], people: [[-12, -6.2]] });
+    const mi = w.minase([1.5, WALK], 0); mi.pose = 'M95';
     const C = TW.car(w.H, [-6, ROAD.far]);
     w.useCamera((t) => PUSH(0.12, 8, 26, [-1.5, WALK + 1.2, 2.3, 10], [1.5, WALK, 2.7, 4.6])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); C.update(); }, actors: [mi] };
@@ -172,8 +172,8 @@ const SC = {
   async s07c_ride() {
     const w = await town({ poses: ['M33', 'M66'], people: [[-0.6, ROAD.curb - 1.0, 3.3, true]] });
     const mi = w.minase([1.4, ROAD.curb - 1.0], 0); mi.pose = 'M33';
-    const C = TW.car(w.H, [3, ROAD.far]);
-    w.useCamera((t) => PUSH(-0.1, 8, 26, [2, ROAD.curb - 0.5, 2.4, 10], [0.6, ROAD.curb - 1.0, 2.6, 5.6])(ease(t / DUR)));
+    const C = TW.car(w.H, [8.5, ROAD.far]);
+    w.useCamera((t) => PUSH(-0.1, 12, 26, [2, ROAD.curb - 0.5, 2.4, 10], [0.6, ROAD.curb - 1.0, 2.6, 5.6])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); C.update(); }, actors: [mi], cues: [[cap(3) - 0.1, () => { mi.pose = 'M66'; mi.swap('flip'); }]] };
   },
   // ---- 8b 目をはなした飲み物は、もう飲まない（台の上の紙コップ） ----

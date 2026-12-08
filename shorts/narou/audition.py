@@ -12,15 +12,10 @@ import tts_gemini as tg  # noqa: E402
 MODEL = "gemini-3.8-flash-tts"
 
 ROLES = {
-    "リーネ": {
+    "リーネ2": {
         "text": "下がるな！剣が折れた者は、盾を持って門をふさげ！……あんなにきれいな仕事を見たのは、初めてだったわ。",
-        "style": "24歳の女性騎士で、この国の王女。凛とした、まっすぐで力強い声。戦いでは声を張り、ふだんはやさしく品がある。",
-        "voices": ["Zephyr", "Aoede", "Despina", "Callirrhoe", "Vindemiatrix"],
-    },
-    "竜王": {
-        "text": "炉の火が消えた。三百年の盟約を、破ったのはだれだ。……ふん。やはりガントの弟子だな。",
-        "style": "何千年も生きた赤い竜の王が人の姿になった大男。とても低く太く、威厳と迫力のある声。怒ると重く、笑うと豪快。",
-        "voices": ["Algenib", "Orus", "Gacrux", "Iapetus", "Schedar"],
+        "style": "18〜20歳くらいに聞こえる若いお姫さま。高くて澄んだ、アニメのヒロインのような声。品があって、凛としているが、かわいらしさもある。戦いでは高い声で張り、ふだんはやわらかく上品に話す。",
+        "voices": ["Leda", "Laomedeia", "Autonoe", "Achernar", "Puck", "Sulafat"],
     },
 }
 

@@ -18,7 +18,8 @@ import title as T  # noqa: E402
 MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 SR = 24000
-VOICES = [("Leda", "若々しい"), ("Kore", "しっかり"), ("Aoede", "軽やか"), ("Zephyr", "明るい"), ("Despina", "なめらか"), ("Sulafat", "あたたかい")]
+VOICES = [("見本：四国めたん あまあま", None, 0), ("Leda", "若々しい", 0), ("Leda 高め", "若々しい＋高く", 1.08), ("Zephyr", "明るい", 0), ("Autonoe", "明るい", 0),
+          ("Laomedeia", "はずむ", 0), ("Achernar", "やわらか", 0), ("Aoede", "軽やか", 0), ("Erinome", "すんだ", 0), ("Vindemiatrix", "やさしい", 0)]
 TEXTS = [
     ("Say quickly and decisively, in one breath, as a 19-year-old Japanese woman", "どうすれば睡眠薬を飲まされない？"),
     ("Say calmly, like a 19-year-old Japanese university student explaining the news", "今年6月、東京近郊で、ペーパードライバー講習を受けていた30代の女性が、睡眠薬入りの飲み物を飲まされたとされる。"),
@@ -52,15 +53,31 @@ def speed(x, k):
         return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
 
+def pitch(x, k):
+    """声の高さだけ上げる（速さはそのまま）。"""
+    src, dst = "/tmp/claude-0/s/217939950573/scratchpad/pt_in.wav", "/tmp/claude-0/s/217939950573/scratchpad/pt_out.wav"
+    with wave.open(src, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f"asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.5f}", dst], check=True)
+    with wave.open(dst) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+
 def main(png, out):
     base = Image.open(png).convert("RGBA")
     tmp = out + "_parts"
     os.makedirs(tmp, exist_ok=True)
     parts = []
-    for i, (name, feel) in enumerate(VOICES):
+    import voices as VV
+    for i, (name, feel, hi) in enumerate(VOICES):
         seg = [np.zeros(int(0.3 * SR), np.float32)]
-        for style, text in TEXTS:
-            y = tts(style, text, name)
+        for j, (style, text) in enumerate(TEXTS):
+            if feel is None:                    # 見本：VOICEVOX 四国めたん あまあま
+                seg += [VV.say(text, 0, 0.0, j == 0), np.zeros(int(0.4 * SR), np.float32)]
+                continue
+            y = tts(style, text, name.split()[0])
+            if hi:
+                y = pitch(y, hi)
             if text == TEXTS[0][1]:            # タイトルコールは早口に（音の高さは変えずに 1.3 倍の速さ）
                 y = speed(y, 1.3)
             seg += [y, np.zeros(int(0.4 * SR), np.float32)]
@@ -73,7 +90,7 @@ def main(png, out):
         g = base.copy()
         d = ImageDraw.Draw(g)
         d.rounded_rectangle((60, 1660, 1020, 1800), 24, fill=(255, 255, 255, 235), outline=(20, 20, 24, 255), width=5)
-        d.text((540, 1730), f"{'①②③④⑤⑥'[i]} {name}（{feel}）", font=T.F(64), fill=(20, 20, 24), anchor="mm")
+        d.text((540, 1730), f"{'⓪①②③④⑤⑥⑦⑧⑨'[i]} {name}" + (f"（{feel}）" if feel else ""), font=T.F(54), fill=(20, 20, 24), anchor="mm")
         ip = f"{tmp}/g{i}.png"
         g.convert("RGB").save(ip)
         mp = f"{tmp}/g{i}.mp4"

@@ -64,7 +64,7 @@ def mincho(lay, cx, cy, s, size, color, seed=0):
 
 
 FONT_SANS = os.path.join(HERE, "..", "..", "fonts", "NotoSansJP[wght].ttf")
-HEAD_FONT = os.environ.get("HEAD_FONT", "sans")      # sans: Noto Sans JP Black ／ または ttf のパス
+HEAD_FONT = os.environ.get("HEAD_FONT", os.path.join(HERE, "..", "..", "fonts", "cand", "noto-serif-jp-900.ttf"))   # B：Noto Serif JP Black      # sans: Noto Sans JP Black ／ または ttf のパス
 SMALL = {"を": 0.82, "？": 0.88, "ば": 1.0}            # 助詞や記号は少し小さく（参考の「の」と同じ）
 
 
@@ -104,19 +104,23 @@ def heavy(lay, cx, cy, s, size, color, seed=0, track=-0.05):
     n = rng.random((th // 5 + 1, tw // 5 + 1)).astype(np.float32)
     n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((tw, th), Image.BICUBIC)).astype(np.float32) / 255
     fine = rng.random((th, tw)).astype(np.float32)
-    cut = ((n > 0.80) & (fine > 0.45)) | (fine > 0.992)
+    cut = ((n > 0.86) & (fine > 0.6)) | (fine > 0.996)     # 参考のかすれは控えめ
     scr = Image.new("L", (tw, th), 0)
     ds = ImageDraw.Draw(scr)
-    for _ in range(int(tw * th / 9000)):
+    for _ in range(int(tw * th / 30000)):
         x0, y0 = rng.random() * tw, rng.random() * th
         ln, ang = size * (0.1 + rng.random() * 0.3), rng.random() * np.pi
         ds.line((x0, y0, x0 + ln * np.cos(ang), y0 + ln * np.sin(ang)), fill=255, width=max(1, size // 60))
     cut = cut | (np.asarray(scr) > 0)
-    fa = np.asarray(fill).astype(np.float32) * (1 - cut.astype(np.float32) * 0.85)
+    fa = np.asarray(fill).astype(np.float32) * (1 - cut.astype(np.float32) * 0.45)
     fill2 = Image.fromarray(fa.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
     off = int(size * 0.05)
     shadow = edge.filter(ImageFilter.GaussianBlur(max(1, size // 70)))
     x0, y0 = int(cx - tw / 2), int(cy - th / 2)
+    # 字の後ろの黒いもや（参考のように強く、広く）
+    haze = edge.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(max(6, size // 5)))
+    haze = haze.point(lambda v: min(255, int(v * 1.6)))
+    lay.alpha_composite(Image.composite(Image.new("RGBA", (tw, th), (0, 0, 0, 215)), Image.new("RGBA", (tw, th), (0, 0, 0, 0)), haze), (x0, y0))
     lay.paste((0, 0, 0, 235), (x0 + off, y0 + off), shadow)
     lay.paste((8, 6, 6, 255), (x0, y0), edge)
     lay.paste((*color, 255), (x0, y0), fill2)
@@ -202,7 +206,7 @@ def banner(g, t):
         gl.putalpha(a)
         lay.alpha_composite(gl)
     # 見出し：黄色「どうすれば」、赤「睡眠薬を飲まされない？」（参考の色：黄 #FFE500・赤 #E60012）。少し大きく出て、もとの大きさに
-    for k, (s_, y, col) in enumerate(((Q1, 300, (255, 229, 0)), (Q2, 455, (230, 0, 18)))):
+    for k, (s_, y, col) in enumerate(((Q1, 300, (239, 221, 83)), (Q2, 455, (210, 56, 49)))):     # 参考の色（画素の中央値）
         uk = (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue

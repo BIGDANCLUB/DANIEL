@@ -99,7 +99,19 @@ def font(size, weight=800):
     return _FONTS[(size, weight)]
 
 
-F_CAP = font(74)     # 参考元：字の高さが画面の約3.6%
+FONT_CAP = os.path.join(HERE, "..", "..", "fonts", "MPLUSRounded1c-ExtraBold.ttf")   # 参考元の字幕：丸みのある極太ゴシック
+_CAPF = {}
+
+
+def cap_font(size):
+    if size not in _CAPF:
+        _CAPF[size] = ImageFont.truetype(FONT_CAP, size)
+    return _CAPF[size]
+
+
+CAP_SIZE = 80        # 参考元：字の高さが画面の約4%（1920なら約77px）
+CAP_SW = 7           # 黒いふちの太さ
+F_CAP = cap_font(CAP_SIZE)
 F_MARK = font(56)
 CAP_Y = 0.68
 
@@ -115,7 +127,7 @@ def text(g, xy, s, f, fill=(255, 255, 255), stroke=(20, 20, 24), sw=4, shadow=Tr
 
 
 KEYWORDS = {"否認している", "薬を疑う", "もどらない", "警察へ", "見つかった", "疑っていい"}     # 参考元のように、大事な言葉は赤
-RED = (205, 28, 28)
+RED = (226, 36, 56)     # 参考元の赤（黒いふち）
 
 
 def cap_now(t):
@@ -135,12 +147,10 @@ def cap_now(t):
 
 def draw_cap(g, L, s):
     f = F_CAP
-    while f.getlength(s) > W - 140 and f.size > 44:
-        f = font(f.size - 4)
-    if s in KEYWORDS or (L and L.get("red")):
-        text(g, (W // 2, int(H * CAP_Y)), s, f, fill=RED, stroke=(255, 236, 230), sw=4)
-    else:
-        text(g, (W // 2, int(H * CAP_Y)), s, f)
+    while f.getlength(s) > W - 120 and f.size > 48:
+        f = cap_font(f.size - 4)
+    fill = RED if (s in KEYWORDS or (L and L.get("red"))) else (255, 255, 255)
+    text(g, (W // 2, int(H * CAP_Y)), s, f, fill=fill, stroke=(14, 14, 16), sw=CAP_SW)
 
 
 def caption(g, t):

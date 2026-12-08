@@ -53,6 +53,14 @@ const drive = (pts) => (t) => {
 };
 
 const SC = {
+  // ---- 0 タイトル：上に帯（合成）、水無瀬が指を立てて首をかしげる（疑問のポーズ） ----
+  async s00_title() {
+    const w = await town({ poses: ['M33'], store: 0, people: [[-9, -6.2], [10, -5.6]] });
+    const mi = w.minase([0, FACADE + 3.4], 0); mi.pose = 'M33';
+    w.useCamera((t) => PUSH(0, 6, 28, [0, FACADE + 3.4, 3.0, 7.6], [0, FACADE + 3.4, 2.9, 6.8])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi],
+      step: (t) => { const u = ease((t - 0.35) / 0.45); mi.roll = -0.15 * u + Math.sin(t * 2.2) * 0.015 * u; } };
+  },
   // ---- 1 つかみ：運転席の水無瀬の顔のアップ → 影の手から紙コップ →（引いて）車と二人 ----
   async s01_open() {
     const w = await town({ poses: ['M50', 'M49'] });

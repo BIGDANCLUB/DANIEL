@@ -160,6 +160,78 @@ const SC = {
     w.useCamera((t) => { const u = ease(t / DUR); return Z(lerp(-3.5, -1.2, u), lerp(WALK, FACADE + 3.0, u), 0.08, 10, 30, lerp(3.4, 2.9, u), lerp(12, 6.4, u)); });
     return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[2.5, () => { mi.pose = 'M80'; mi.swap('flip'); mi.heading = 0; }]] };
   },
+  // ---- 7b 家族に伝える（日時・講師の名前・車のナンバー：札は合成で） ----
+  async s07b_share() {
+    const w = await town({ poses: ['M93'], people: [[-12, -6.2]] });
+    const mi = w.minase([1.5, WALK], 0); mi.pose = 'M93';
+    const C = TW.car(w.H, [-6, ROAD.far]);
+    w.useCamera((t) => PUSH(0.12, 8, 26, [-1.5, WALK + 1.2, 2.3, 10], [1.5, WALK, 2.7, 4.6])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); C.update(); }, actors: [mi] };
+  },
+  // ---- 7c 1対1が不安なら、家族や友だちの同乗を聞いてみる（車の横に友だち） ----
+  async s07c_ride() {
+    const w = await town({ poses: ['M33', 'M66'], people: [[-0.6, ROAD.curb - 1.0, 3.3, true]] });
+    const mi = w.minase([1.4, ROAD.curb - 1.0], 0); mi.pose = 'M33';
+    const C = TW.car(w.H, [3, ROAD.far]);
+    w.useCamera((t) => PUSH(-0.1, 8, 26, [2, ROAD.curb - 0.5, 2.4, 10], [0.6, ROAD.curb - 1.0, 2.6, 5.6])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); C.update(); }, actors: [mi], cues: [[cap(3) - 0.1, () => { mi.pose = 'M66'; mi.swap('flip'); }]] };
+  },
+  // ---- 8b 目をはなした飲み物は、もう飲まない（台の上の紙コップ） ----
+  async s08b_eye() {
+    const w = await town({ poses: ['M72', 'M34'], store: 0 });
+    const mi = w.minase([-1.2, FACADE + 3.4], 0); mi.pose = 'M72';
+    const PRm = await import('../a/props.js'); PRm.boxes(w.H, 0.6, FACADE + 4.4, 0);
+    const cp = TW.cup(w.H);
+    w.useCamera((t) => PUSH(0.08, 8, 28, [0, FACADE + 3.6, 2.6, 10], [-0.6, FACADE + 3.6, 2.2, 5.0])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi],
+      cues: [[cap(2) - 0.1, () => { mi.pose = 'M34'; mi.swap('flip'); }]],
+      step: () => { cp.position.set(0.6, 1.3, FACADE + 4.4); } };
+  },
+  // ---- 9b 運転は代わらせない：エンジンを切って、キーを持って降りる ----
+  async s09b_key() {
+    const w = await town({ poses: ['M97', 'M80'], store: 0 });
+    const C = TW.car(w.H, [-3, ROAD.far]), m = w.man([-3 - 0.9, ROAD.far - 0.6], Math.PI / 2); m.pose = 'seat';
+    const mi = w.minase([1.6, ROAD.curb - 1.2], 0); mi.pose = 'M97';
+    w.useCamera((t) => PUSH(0.1, 9, 28, [-1.5, ROAD.curb, 2.6, 10], [1.4, ROAD.curb - 1.2, 2.5, 5.2])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); m.stand(); m.sink.reset(MAN_SEAT); C.update(); }, actors: [mi, m],
+      cues: [[cap(3) - 0.1, () => { mi.pose = 'M80'; mi.swap('flip'); }]] };
+  },
+  // ---- 10b 帰りは家族の迎えか、タクシー（黄色い車が来る） ----
+  async s10b_pickup() {
+    const w = await town({ poses: ['M73', 'M29'], store: 0 });
+    const mi = w.minase([2.2, FACADE + 3.2], 0); mi.pose = 'M73';
+    const C = TW.car(w.H, [-24, ROAD.far], '#e8c33c');
+    const X = drive([[0, -24], [cap(2) + 0.3, -1.5], [DUR, -1.5]]);
+    w.useCamera((t) => PUSH(0.06, 10, 30, [0, FACADE + 4.6, 2.8, 11.5], [0.8, FACADE + 3.6, 2.6, 8])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2), () => { mi.pose = 'M29'; mi.swap('flip'); }]],
+      step: (t) => { C.x = X(t); C.update(); } };
+  },
+  // ---- 10c 位置情報を家族と共有（スマホを見せる） ----
+  async s10c_gps() {
+    const w = await town({ poses: ['M47', 'M75'], people: [[-9, -6.0], [12, -5.5]] });
+    const mi = w.minase([0, WALK], 0); mi.pose = 'M47';
+    w.useCamera((t) => PUSH(-0.1, 8, 26, [0, WALK, 2.3, 9.5], [0, WALK, 2.7, 4.4])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(4) - 0.1, () => { mi.pose = 'M75'; mi.swap('flip'); }]] };
+  },
+  // ---- 11b 残った飲み物とコップは、捨てずに警察へ（交番の前、台の上のコップ） ----
+  async s11b_cup() {
+    const w = await town({ poses: ['M33', 'M80'], koban: 0 });
+    const mi = w.minase([-1.6, FACADE + 3.2], 0); mi.pose = 'M33';
+    const PRm = await import('../a/props.js'); PRm.boxes(w.H, 0.4, FACADE + 4.0, 0);
+    const cp = TW.cup(w.H);
+    w.useCamera((t) => PUSH(0.06, 9, 28, [0, FACADE + 3.8, 3.0, 11], [-0.8, FACADE + 3.4, 2.4, 5.2])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi],
+      cues: [[cap(3) - 0.1, () => { mi.pose = 'M80'; mi.swap('flip'); }]],
+      step: () => { cp.position.set(0.4, 1.3, FACADE + 4.0); } };
+  },
+  // ---- 11c 友だちがふらついたら、ひとりにしないで、いっしょに助けを呼ぶ ----
+  async s11c_friend() {
+    const w = await town({ poses: ['M106', 'M100'], store: 0, people: [[-0.4, FACADE + 3.6, 3.3, true]] });
+    const mi = w.minase([1.3, FACADE + 3.2], 0); mi.pose = 'M106';
+    w.useCamera((t) => PUSH(0.06, 8, 28, [0.4, FACADE + 4.4, 2.6, 10], [0.5, FACADE + 3.4, 2.4, 5.4])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(4) - 0.1, () => { mi.pose = 'M100'; mi.swap('flip'); }]],
+      step: (t) => { const p = w.people[0]; if (p) p.group.rotation.z = Math.sin(t * 2.4) * 0.09 * Math.min(1, t / 1.0); } };
+  },
   // ---- 12 しめ：顔のアップ（真剣 → 自信 → こちらを見る） ----
   async s12_face() {
     const w = await town({ poses: ['M59', 'M64', 'M49'], store: 0 });

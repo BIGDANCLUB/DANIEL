@@ -16,8 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_CAP = os.path.join(HERE, "..", "..", "fonts", "MPLUSRounded1c-ExtraBold.ttf")
 W, H, FPS, SR = 1080, 1920, 30, 24000
 CASE = "運転講習 睡眠薬事件"
-Q1, Q2 = "どうすれば", "被害にあわない？"
-CALL = "運転講習、睡眠薬事件。どうすれば、被害にあわない？"
+Q1, Q2 = "どうすれば", "睡眠薬を飲まされない？"
+CALL = "どうすれば、睡眠薬を、飲まされない？"
 SPEAKER = int(sys.argv[3]) if len(sys.argv) > 3 else 14       # 冥鳴ひまり（落ちついた若い女性の声）
 
 
@@ -34,36 +34,96 @@ def outlined(d, xy, s, f, fill, sw, stroke=(14, 14, 16)):
     d.text(xy, s, font=f, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke)
 
 
+def hazard(d, y0, y1, phase=0.0):
+    """黄色と黒のななめのしま（注意の帯）。"""
+    d.rectangle((0, y0, W, y1), fill=(18, 18, 20, 255))
+    h = y1 - y0
+    step = 92
+    for k in range(-3, W // step + 4):
+        x = k * step + phase
+        d.polygon([(x, y1), (x + step * 0.5, y1), (x + step * 0.5 + h, y0), (x + h, y0)], fill=(236, 186, 34, 255))
+    d.line((0, y0, W, y0), fill=(120, 90, 20, 255), width=2)
+    d.line((0, y1, W, y1), fill=(120, 90, 20, 255), width=2)
+
+
+def caution_tri(d, cx, cy, r):
+    """⚠：暗い三角に金のふちと「！」。"""
+    pts = [(cx, cy - r), (cx + r * 0.95, cy + r * 0.7), (cx - r * 0.95, cy + r * 0.7)]
+    d.polygon(pts, fill=(40, 20, 12, 255), outline=(232, 186, 60, 255), width=6)
+    d.rounded_rectangle((cx - 5, cy - r * 0.45, cx + 5, cy + r * 0.25), 4, fill=(236, 170, 50, 255))
+    d.ellipse((cx - 6, cy + r * 0.36, cx + 6, cy + r * 0.48), fill=(236, 170, 50, 255))
+
+
+def gold_text(lay, xy, s, f):
+    """金色の字（上が明るく下が濃い）。"""
+    m = Image.new("L", lay.size, 0)
+    ImageDraw.Draw(m).text(xy, s, font=f, anchor="mm", fill=255)
+    bb = m.getbbox()
+    if not bb:
+        return
+    grad = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    for y in range(bb[1], bb[3] + 1):
+        u = (y - bb[1]) / max(1, bb[3] - bb[1])
+        c = (int(250 - 60 * u), int(214 - 80 * u), int(120 - 70 * u), 255)
+        gd.line((bb[0], y, bb[2], y), fill=c)
+    sh = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+    sh.paste((10, 6, 4, 200), (0, 0), m.filter(ImageFilter.MaxFilter(5)))
+    lay.alpha_composite(sh, (0, 3))
+    lay.paste(grad, (0, 0), m)
+
+
+BAND_Y1 = 610
+
+
 def banner(g, t):
-    """上の帯：赤い札（事件の名前）が上から下りてきて、黄色い大きな問いがはずんで出る。"""
+    """参考元の型：上下に注意のしま、まん中上に事件の名前（金・⚠）、赤い大きな字（白いふち）2行。"""
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    # 帯の地：紺の紙（少し透ける）、下のふちに黄色い線
-    u = ease(t / 0.35)
-    y1 = int(640 * u)
-    if y1 > 0:
-        d.rectangle((0, 0, W, y1), fill=(24, 32, 58, 225))
-        d.rectangle((0, y1 - 12, W, y1), fill=(242, 196, 48, 255))
-    # 赤い札：事件の名前
-    u2 = ease((t - 0.15) / 0.35)
+    u = ease(t / 0.3)
+    off = int(-BAND_Y1 * (1 - u))
+    # 帯の地：濃い灰色（上が少し明るい）
+    for y in range(0, BAND_Y1):
+        k = y / BAND_Y1
+        c = int(62 - 22 * k)
+        d.line((0, y + off, W, y + off), fill=(c, c, c + 2, 238))
+    hazard(d, off, off + 64, phase=-t * 40)
+    hazard(d, off + BAND_Y1 - 58, off + BAND_Y1, phase=t * 40)
+    # 事件の名前（金）と ⚠
+    u2 = ease((t - 0.2) / 0.35)
     if u2 > 0:
-        f = F(70)
-        tw = f.getlength(CASE)
-        cy = int(-80 + (210 + 80) * u2)
-        d.rounded_rectangle((W / 2 - tw / 2 - 44, cy - 62, W / 2 + tw / 2 + 44, cy + 62), 22, fill=(214, 38, 50, 255), outline=(255, 255, 255, 255), width=6)
-        outlined(d, (W / 2, cy), CASE, f, (255, 255, 255), 0)
-    # 黄色の問い（2行）：少し大きく出て、もとの大きさに
-    for k, (s, y) in enumerate(((Q1, 360), (Q2, 505))):
-        uk = (t - 0.45 - 0.18 * k) / 0.25
+        f = F(64)
+        name = f"- {CASE} -"
+        tw = f.getlength(name)
+        cy = off + 148
+        gl = Image.new("RGBA", g.size, (0, 0, 0, 0))
+        gold_text(gl, (W / 2, cy), name, f)
+        dd = ImageDraw.Draw(gl)
+        caution_tri(dd, W / 2 - tw / 2 - 70, cy - 4, 46)
+        caution_tri(dd, W / 2 + tw / 2 + 70, cy - 4, 46)
+        a = gl.split()[3].point(lambda v: int(v * u2))
+        gl.putalpha(a)
+        lay.alpha_composite(gl)
+    # 赤い大きな字（白いふち）：少し大きく出て、もとの大きさに
+    for k, (s_, y) in enumerate(((Q1, 300), (Q2, 448))):
+        uk = (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue
-        sc = 1.0 + 0.18 * max(0.0, 1 - uk) if uk < 1 else 1.0
-        f = F(int(118 * sc))
-        outlined(d, (W / 2, y), s, f, (255, 222, 60), 10)
-    sh = lay.filter(ImageFilter.GaussianBlur(6))
-    shadow = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    shadow.paste((0, 0, 0, 120), (0, 0), sh.split()[3])
-    g.alpha_composite(shadow, (0, 8))
+        sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
+        size = 126
+        while F(size).getlength(s_) > W - 90:
+            size -= 4
+        f = F(int(size * sc))
+        # 外がわに細い暗いふち → 白い太いふち → 赤
+        shl = Image.new("L", g.size, 0)
+        ImageDraw.Draw(shl).text((W / 2, y + off + 7), s_, font=f, fill=255, anchor="mm", stroke_width=15, stroke_fill=255)
+        lay.paste((0, 0, 0, 110), (0, 0), shl.filter(ImageFilter.GaussianBlur(4)))
+        m = Image.new("L", (W, 260), 0)                      # 字と白いふちの形 → 外から塗って、残った穴（字の中のすき間）を白でうめる
+        ImageDraw.Draw(m).text((W / 2, 130), s_, font=f, fill=255, anchor="mm", stroke_width=12, stroke_fill=255)
+        ImageDraw.floodfill(m, (0, 0), 128)
+        holes = m.point(lambda v: 255 if v == 0 else 0)
+        lay.paste((255, 255, 255, 255), (0, int(y + off - 130)), holes)
+        d.text((W / 2, y + off), s_, font=f, fill=(228, 18, 30, 255), anchor="mm", stroke_width=12, stroke_fill=(255, 255, 255, 255))
     g.alpha_composite(lay)
 
 

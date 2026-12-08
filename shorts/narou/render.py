@@ -65,7 +65,7 @@ def wrap(text, maxc):
     """'/' で列に分け、長すぎる列は読点のあとか maxc で折る。"""
     cols = []
     for part in text.split("/"):
-        while len(tokens(part)) > maxc:
+        while len(tokens(part)) > maxc + 3:   # 3文字までのはみ出しは折らない（1〜2文字だけ次の列に残らないように）
             tk = tokens(part)
             cut = None
             n = 0
@@ -81,6 +81,8 @@ def wrap(text, maxc):
             # 行頭に来てはいけない文字は前の列にぶら下げる
             while cut < len(part) and part[cut] in "、。」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ？！…":
                 cut += 1
+            if len(part) - cut <= 3:            # 残りが3文字以下なら折らずにまとめる
+                break
             cols.append(part[:cut])
             part = part[cut:]
         if part:

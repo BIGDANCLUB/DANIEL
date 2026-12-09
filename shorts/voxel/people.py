@@ -60,7 +60,10 @@ def face_image(skin, hair, face="neutral", brows=None, kid=False, beard=False, g
     if face in ("blush", "love"):           # 赤いほっぺ（照れ）
         for x in (2, 3, 12, 13):
             put(x, 11, (240, 120, 130))
-    if face == "worried":                   # まゆ：困り顔は内側が上がる
+    if face in ("angry", "shout"):          # まゆ：怒り顔は内側が下がる（ハの字の逆）
+        for x, y in ((2, 5), (3, 5), (4, 6), (5, 7), (10, 7), (11, 6), (12, 5), (13, 5)):
+            put(x, y, B)
+    elif face == "worried":                 # まゆ：困り顔は内側が上がる
         for k, (x, y) in enumerate(((3, 6), (4, 6), (5, 5), (10, 5), (11, 6), (12, 6))):
             put(x, y, B)
     elif face == "surprised":
@@ -72,9 +75,15 @@ def face_image(skin, hair, face="neutral", brows=None, kid=False, beard=False, g
     if face in ("happy", "blush", "love"):  # 口：笑顔は U の形
         for x, y in ((6, 12), (7, 13), (8, 13), (9, 12)):
             put(x, y, mouth)
-    elif face == "worried":
+    elif face in ("worried", "angry"):
         for x, y in ((6, 13), (7, 12), (8, 12), (9, 13)):
             put(x, y, mouth)
+    elif face == "shout":                   # 大きく開けた口（上の歯つき）
+        for x in range(5, 11):
+            for y in range(11, 15):
+                put(x, y, (95, 22, 22))
+        for x in range(6, 10):
+            put(x, 11, (240, 240, 235))
     elif face == "surprised":
         for x, y in ((7, 12), (8, 12), (7, 13), (8, 13)):
             put(x, y, mouth)
@@ -211,6 +220,9 @@ def install(FJ):
         p.append(box((0, -HEAD * 0.475 - 0.012, hc + 0.05), (HEAD + 0.03, 0.04, HEAD * 0.82), hair))          # うしろ
         for sx in (-1, 1):
             p.append(box((sx * (HEAD / 2 + 0.012), -0.03, hc + 0.09), (0.03, HEAD * 0.95 - 0.04, HEAD * 0.55), hair))
+        if look.get("band"):                    # はちまき（白い布＋前に赤い四角）
+            p.append(box((0, 0, hc + 0.105), (HEAD + 0.05, HEAD * 0.95 + 0.05, 0.06), flat("vband", (0.96, 0.96, 0.94))))
+            p.append(box((0, HEAD * 0.475 + 0.027, hc + 0.105), (0.13, 0.012, 0.045), flat("vband_red", (0.85, 0.08, 0.08))))
         if look.get("long"):
             p.append(box((0, -HEAD * 0.48 - 0.02, hc - 0.15), (HEAD + 0.03, 0.05, HEAD * 0.9), hair))
         img = face_image(sk, hc_col, look.get("face", "neutral"), look.get("brows"), look.get("kid", False),

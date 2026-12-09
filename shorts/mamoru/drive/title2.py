@@ -273,7 +273,14 @@ def main(bg_src, out):
     ch = chirin()
     c0 = int(TH * SR)                          # チリン：つかみのあと、タイトルが出る時に
     a[c0:c0 + len(ch)] += ch[:len(a) - c0]
-    if hk and hk.get("style") == "scene":       # 0.0秒：スマホのバイブ＋着信音で指を止める
+    if hk and hk.get("sfx"):                   # 0.0秒：ユーザーの素材フォルダの効果音（アニメ・ゲーム由来は使わない）
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(HERE, "..", "sfx", hk["sfx"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        se = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+        se = se / (np.abs(se).max() + 1e-9) * hk.get("sfx_vol", 0.8)
+        m_ = min(len(se), int(TH * SR))
+        se = se[:m_] * np.minimum(1, (m_ - np.arange(m_)) / (0.25 * SR))     # タイトルの前に、なめらかに消す
+        a[:m_] += se
+    elif hk and hk.get("style") == "scene":       # 0.0秒：スマホのバイブ＋着信音で指を止める
         tt = np.arange(int(1.2 * SR)) / SR
         rg = np.zeros_like(tt)
         for k_ in range(3):

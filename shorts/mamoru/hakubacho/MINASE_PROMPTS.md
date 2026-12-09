@@ -418,11 +418,11 @@ Style: clean anime illustration, clear dark outlines, soft cel shading, plain pu
 ```
 
 ### 冒頭タイトル用・冬バージョン（E01w・E02w、1枚ずつ別に出す）
-決まり（ノースリーブのニット）は守ったまま、冬らしく：アイボリーのノースリーブ・ハイネックの縄編み（ケーブル）ニットに、えりまわりの赤い雪の結晶の刺しゅう。頭に白いふわふわのベレー帽。紺のスカート。胸の谷間は出さない。
+冬のおしゃれな服：クリーム色のざっくりしたタートルネックのニット、前を開けたキャメルのロングコート、赤と紺のチェックのマフラー、白いふわふわのベレー帽。胸の谷間は出さない。
 
 **E01w（疑問・悩む）**
 ```
-Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings). Outfit for this illustration only, a cozy winter look: an ivory sleeveless high-neck cable-knit top with a small band of red snowflake embroidery around the collar, no cleavage, a fluffy white knit beret tilted on her head, high-waisted navy skirt with a thin belt. Faint pink cheeks as if from the cold. Very cute and charming.
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish winter look: a soft cream oversized cable-knit turtleneck sweater, a camel-colored long wool coat worn open, a red-and-navy tartan scarf loosely draped around her neck with the ends hanging down her front, a fluffy white knit beret tilted on her head, small blue diamond drop earrings. No cleavage. Faint pink cheeks as if from the cold. Very cute, fashionable and charming.
 Framing: upper body from the waist up, front view, facing the viewer, the top of the beret near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
 Pose: holding a smartphone in one hand at shoulder height and looking at its screen suspiciously, the other hand's index finger touching her chin, head tilted, eyebrows drawn together, a puzzled "is this really the police?" expression.
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
@@ -430,7 +430,7 @@ Style: clean anime illustration, clear dark outlines, soft cel shading, plain pu
 
 **E02w（明るく解決・喜ぶ）**
 ```
-Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings). Outfit for this illustration only, a cozy winter look: an ivory sleeveless high-neck cable-knit top with a small band of red snowflake embroidery around the collar, no cleavage, a fluffy white knit beret tilted on her head, high-waisted navy skirt with a thin belt. Faint pink cheeks as if from the cold. Very cute and charming.
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish winter look: a soft cream oversized cable-knit turtleneck sweater, a camel-colored long wool coat worn open, a red-and-navy tartan scarf loosely draped around her neck with the ends hanging down her front, a fluffy white knit beret tilted on her head, small blue diamond drop earrings. No cleavage. Faint pink cheeks as if from the cold. Very cute, fashionable and charming.
 Framing: upper body from the waist up, front view, facing the viewer, the top of the beret near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
 Pose: a bright, happy, confident smile with eyes slightly closed, one hand raised beside her face giving a cheerful wink and a peace sign, the other hand holding her smartphone at her waist, as if saying "I saw through it!".
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.

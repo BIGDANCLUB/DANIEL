@@ -177,7 +177,7 @@ def main(bg_src, out):
         T.CALL = hk["call"]
         xh = T.voice()
         T.CALL = q[0]
-        TH = 0.05 + len(xh) / SR + 0.12
+        TH = (0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
         hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
         hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
     x = T.voice()
@@ -208,6 +208,29 @@ def main(bg_src, out):
             z = 1.0 + 0.06 * t / TH
             zi = im.resize((int(W * z), int(H * z)))
             g = zi.crop(((zi.width - W) // 2, (zi.height - H) // 3, (zi.width - W) // 2 + W, (zi.height - H) // 3 + H)).convert("RGBA")
+            if hk.get("style") == "scene":
+                # Gemini の指摘：ポスター風をやめ、動く場面から。帯は出さず、まん中に短く大きな一言をドン
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
+                PH = importlib.util.module_from_spec(spec); spec.loader.exec_module(PH)
+                sw, sh_ = PH.screen_size()
+                card = PH.phone_card(PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●"))
+                card = card.resize((card.width // PH.S, card.height // PH.S), Image.LANCZOS)
+                sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる
+                g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (40 + int(sh_k), 430))
+                u = (t - 0.12) / 0.16
+                if u > 0:
+                    sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0
+                    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+                    tx = hk["text"] if isinstance(hk["text"], list) else [hk["text"]]
+                    for k_, (s_, col) in enumerate(zip(tx, ((239, 221, 83), (210, 56, 49)) if len(tx) > 1 else ((210, 56, 49),))):
+                        size = 200
+                        while T.head_width(s_, int(size * 1.35)) > W - 80:
+                            size -= 4
+                        T.heavy(lay, W / 2, 1060 + k_ * 200, s_, int(size * sc), col, seed=3 + k_)
+                    g.alpha_composite(lay)
+                g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
+                continue
             if hk.get("phone"):
                 import importlib.util
                 spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
@@ -246,8 +269,20 @@ def main(bg_src, out):
     ch = chirin()
     c0 = int(TH * SR)                          # チリン：つかみのあと、タイトルが出る時に
     a[c0:c0 + len(ch)] += ch[:len(a) - c0]
+    if hk and hk.get("style") == "scene":       # 0.0秒：スマホのバイブ＋着信音で指を止める
+        tt = np.arange(int(1.2 * SR)) / SR
+        rg = np.zeros_like(tt)
+        for k_ in range(3):
+            for j_, f_ in enumerate((988, 784)):
+                a0_ = k_ * 0.4 + j_ * 0.12
+                m_ = (tt >= a0_) & (tt < a0_ + 0.11)
+                rg[m_] += np.sin(2 * np.pi * f_ * (tt[m_] - a0_)) * np.exp(-(tt[m_] - a0_) / 0.06) * 0.35
+        rng_ = np.random.default_rng(7)
+        buzz = np.convolve(rng_.standard_normal(len(tt)), np.ones(200) / 200, "same") * 6 * (np.sin(2 * np.pi * 1.6 * tt) > -0.2)
+        rg = (rg + buzz * 0.5) * np.minimum(1, (1.2 - tt) / 0.15)
+        a[:len(rg)] += rg[:len(a)] * 0.8
     if xh is not None:
-        h0 = int(0.05 * SR)
+        h0 = int((0.2 if hk.get("style") == "scene" else 0.05) * SR)
         a[h0:h0 + len(xh)] += xh[:len(a) - h0] * 1.1
     s0 = int(v0 * SR)
     a[s0:s0 + len(x)] += x[: len(a) - s0]

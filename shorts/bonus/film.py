@@ -222,7 +222,6 @@ def office(seed=6, people_desks=True, city=True):
     wall = W.mat("office_wall", (0.90, 0.89, 0.86), 0.9)
     W.box((0, 9.0, 0.5), (24, 0.2, 1.0), wall, bevel=0)
     W.box((0, 9.0, 2.85), (24, 0.2, 0.3), wall, bevel=0)
-    W.box((0, 4, 3.05), (24, 24, 0.1), W.mat("ceiling", (0.93, 0.93, 0.92), 0.9), bevel=0)
     if city:
         W.box((0, 9.35, 1.9), (40, 0.05, 2.0), W.mat("city_light", (0.70, 0.82, 0.95), 0.3, emit=(0.70, 0.82, 0.95), emit_strength=1.6),
               bevel=0)
@@ -259,9 +258,9 @@ def boss_desk(x=0.0, y=1.6):
 
 
 def envelope(parent, loc, name):
-    o = W.box(loc, (0.26, 0.015, 0.15), W.mat("envelope", (0.97, 0.96, 0.92), 0.7), bevel=0.003, name=name)
+    o = W.box(loc, (0.34, 0.015, 0.2), W.mat("envelope", (0.97, 0.96, 0.92), 0.7), bevel=0.003, name=name)
     o.parent = parent
-    s = W.box((loc[0] + 0.07, loc[1] + 0.01, loc[2] + 0.03), (0.05, 0.005, 0.05), W.mat("stamp_red", (0.85, 0.1, 0.1), 0.6), bevel=0,
+    s = W.box((loc[0] + 0.09, loc[1] + 0.01, loc[2] + 0.04), (0.06, 0.005, 0.06), W.mat("stamp_red", (0.85, 0.1, 0.1), 0.6), bevel=0,
               name=f"{name}_s")
     s.parent = parent
     return [o, s]

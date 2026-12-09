@@ -149,7 +149,8 @@ def qmark(loc, size=0.32, name="q", col=(1.0, 0.82, 0.15), text="?"):
     cu = bpy.data.curves.new(name, 'FONT')
     cu.body = text
     cu.size = size
-    cu.extrude = 0.025
+    cu.extrude = 0.04
+    cu.bevel_depth = 0.008
     cu.align_x = 'CENTER'
     cu.align_y = 'CENTER'
     o = bpy.data.objects.new(name, cu)
@@ -423,8 +424,8 @@ def b01_zero(nf):
     for k, (x, y, fc) in enumerate([(-1.7, 1.3, 160), (1.8, 1.4, 200), (-0.9, 3.4, 175), (1.2, 3.5, 185), (-3.0, 3.6, 150)]):
         lk = worker(r, "surprised")
         person((x, y, 0), fc, seed=30 + k, look=lk, arms=r.choice(["pray", "head", "cheek"]))
-    W.camera((0.25, -1.75, 1.42), (0.0, 0.0, 1.38), lens=30)
-    cut(fr(1.6), (-0.15, -1.25, 1.28), (0.0, 0.0, 1.35), lens=34, orbit=4, push=0.15)
+    W.camera((0.25, -2.1, 1.15), (0.0, 0.0, 1.02), lens=30)
+    cut(fr(1.6), (-0.15, -1.75, 1.1), (0.0, 0.0, 1.05), lens=32, orbit=4, push=0.12)
     fill((0.4, -1.6, 2.0), (0, 0, 1.4), power=70)
     return nf
 
@@ -445,13 +446,13 @@ def b02_confuse(nf):
         a = actor(40 + k, lk, way, nf, arms=r.choice(["down", "head", "cheek", "down"]))
         qs.append((a, (x, y), 2.0))
     for k, (a, (x, y), z) in enumerate(qs):
-        q = qmark((x, y, z + 0.1), 0.34 if k else 0.42, f"q{k}")
+        q = qmark((x, y, z + 0.1), 0.5 if k else 0.6, f"q{k}")
         f0 = 8 + k * 3
         hide_until(q, f0)
         ph = r.uniform(0, 6.3)
         for f in range(f0, nf + 1, 2):
             tt = f / FPS
-            q.location = (x, y, z + 0.1 + 0.06 * math.sin(4.0 * tt + ph))
+            q.location = (x, y, z + 0.18 + 0.06 * math.sin(4.0 * tt + ph))
             q.rotation_euler = (math.radians(90), 0, 0.35 * math.sin(2.5 * tt + ph))
             q.keyframe_insert("location", frame=f)
             q.keyframe_insert("rotation_euler", frame=f)
@@ -473,7 +474,7 @@ def living_room():
     W.box((0, 3.0, 0.62), (2.2, 0.25, 0.75), sofa, bevel=0.05)
     for sx in (-1, 1):
         W.box((sx * 1.15, 2.6, 0.45), (0.2, 0.85, 0.5), sofa, bevel=0.05)
-    W.box((0, 1.3, 0.22), (1.0, 0.6, 0.44), W.mat("low_table", (0.42, 0.30, 0.20), 0.6), bevel=0.02)
+    W.box((0, 1.3, 0.22), (1.3, 0.7, 0.44), W.mat("low_table", (0.42, 0.30, 0.20), 0.6), bevel=0.02)
     C.point_light((-2.4, 3.6, 1.8), 60, (1.0, 0.80, 0.55), 0.3)
     W.box((-2.4, 3.6, 0.8), (0.08, 0.08, 1.6), W.mat("lamp_pole", (0.3, 0.3, 0.3), 0.4), bevel=0)
     W.box((-2.4, 3.6, 1.75), (0.45, 0.45, 0.35), W.mat("lamp_shade", (1.0, 0.9, 0.7), 0.6, emit=(1.0, 0.85, 0.6), emit_strength=2.0),
@@ -490,8 +491,8 @@ def b03_home(nf):
     for k, (a, b, c) in enumerate(texts):
         path = paper_tex(f"bill{k}.png", [(a, 64, (30, 30, 30)), (b, 50, (80, 80, 80)), (c, 96, (210, 30, 30))], size=(520, 380),
                          border=(200, 60, 60))
-        s = PF.sign((0, 0, -5), 0.34, 0.25, path, f"bill{k}", rot_x=0)
-        x, y = -0.3 + 0.3 * k, 1.25 + 0.04 * (k % 2)
+        s = PF.sign((0, 0, -5), 0.42, 0.31, path, f"bill{k}", rot_x=0)
+        x, y = -0.32 + 0.33 * k, 1.2 + 0.05 * (k % 2)
         f0 = 20 + 28 * k
         for f in range(1, nf + 1, 1):
             u = min(1.0, max(0.0, (f - f0) / 10))
@@ -503,8 +504,7 @@ def b03_home(nf):
     for k in range(6):
         W.box((-0.38 + 0.03 * k, 1.42 - 0.02 * k, 0.446 + 0.002 * k), (0.21, 0.297, 0.002), W.mat("papers", (0.97, 0.97, 0.95), 0.8),
               rot=(0, 0, math.radians(r.uniform(-20, 20))), bevel=0)
-    W.camera((0.9, -0.5, 1.55), (0.0, 1.8, 0.75), lens=26)
-    cut(fr(2.7), (0.1, 0.35, 1.25), (0.0, 1.3, 0.45), lens=30, orbit=3, push=0.1)
+    W.camera((0.35, -0.75, 1.75), (0.0, 1.75, 0.62), lens=26)
     fill((0.8, 0.0, 2.0), (0, 2.0, 0.9), power=60, col=(1.0, 0.85, 0.7))
     return nf
 
@@ -614,7 +614,7 @@ def b06_shout(nf):
         jump_keys(a, 1, nf, period=r.choice([20, 24]), h=0.06, phase=r.randint(0, 20))
     # 窓ガラス（ふるえて、ひびが入る）
     f_crack = fr(3.4)
-    gl = W.box((0, 0, 0), (1.86, 0.02, 1.7), W.mat("window_glass", (0.85, 0.92, 0.98), 0.05, alpha=0.12), bevel=0)
+    gl = W.box((0, 0, 0), (1.86, 0.02, 1.7), W.mat("window_glass", (0.85, 0.92, 0.98), 0.3, alpha=0.04), bevel=0)
     gl.location = (0.0, 9.12, 1.85)
     for f in range(1, nf + 1):
         amp = 0.004 + 0.02 * smooth(f / f_crack) if f < f_crack + 20 else 0.004
@@ -651,7 +651,7 @@ def b06_shout(nf):
     c["focus"] = (0.0, 7.4, 1.6)
     shake(c, f_crack - 2, f_crack + 14, 1.6, seed=3)
     c["keep"] = 1
-    fill((0.0, 10.5, 2.6), (0, 6.0, 1.5), power=160, size=3)
+    fill((0.0, 8.7, 2.6), (0, 6.0, 1.5), power=90, size=3)
     return nf
 
 
@@ -690,7 +690,7 @@ def b07_strike(nf):
     for sx in (-1, 1):
         W.box((sx * 2.25, 5.42, 0.9), (0.04, 0.04, 1.8), W.mat("stick", (0.6, 0.45, 0.3), 0.7), bevel=0)
     snow(nf, ((-8, 8), (0, 12)), n=300)
-    W.camera((-2.0, -3.6, 2.6), (0.0, 6.5, 1.6), lens=24)
+    W.camera((-1.4, -0.6, 2.1), (0.0, 6.5, 1.7), lens=24)
     cut(fr(3.0), (1.2, 1.6, 1.4), (0.0, 4.6, 1.6), lens=30, orbit=3, push=0.12)
     fill((-1.0, -2.0, 3.0), (0, 6.0, 1.6), power=150, size=4)
     return nf
@@ -714,7 +714,7 @@ def b08_empty(nf):
         for j in range(r.randint(4, 10)):           # 書類の山
             W.box((x + 0.1 + r.uniform(-0.1, 0.1), y - 0.1, 0.76 + 0.03 * j), (0.21, 0.297, 0.028), W.mat("papers", (0.97, 0.97, 0.95), 0.8),
                   rot=(0, 0, math.radians(r.uniform(-15, 15))), bevel=0)
-    W.camera((-2.6, -4.2, 2.3), (0.0, 1.6, 1.2), lens=26)
+    W.camera((-1.5, -2.2, 1.85), (0.0, 1.4, 1.2), lens=28)
     fill((-1.5, -3.0, 2.6), (0, 1.0, 1.5), power=70)
     return nf
 

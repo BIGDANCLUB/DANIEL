@@ -137,6 +137,35 @@ def thump():
     return np.sin(2 * np.pi * np.cumsum(55 - 20 * tt) / SR) * np.exp(-tt / 0.09) * 0.9 + lp(noise(0.35, 5), 300) * np.exp(-tt / 0.05)
 
 
+def siren(dur, seed=0):
+    """遠くのサイレン（ウー、ウー）。"""
+    tt = np.arange(int(dur * SR)) / SR
+    f = 620 + 260 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * tt + seed))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.10
+    return lp(x, 2500) * np.minimum(1, tt / 0.8)
+
+
+def shutter(seed=0):
+    """カメラの「カシャ」。"""
+    n = int(0.12 * SR)
+    tt = np.arange(n) / SR
+    x = band(noise(0.12, seed), 2000, 9000) * (np.exp(-tt / 0.012) + 0.6 * np.exp(-np.maximum(0, tt - 0.05) / 0.01) * (tt > 0.05))
+    return x * 0.8
+
+
+def ding(f0=1568):
+    """レジの「チーン」。"""
+    tt = np.arange(int(1.2 * SR)) / SR
+    return (np.sin(2 * np.pi * f0 * tt) + 0.4 * np.sin(2 * np.pi * f0 * 2.76 * tt)) * np.exp(-tt / 0.35) * 0.18
+
+
+def creak(seed=0, dur=0.7):
+    """車がゆれる「ギシッ」。"""
+    tt = np.arange(int(dur * SR)) / SR
+    f = 180 + 60 * np.sin(2 * np.pi * 1.5 * tt + seed)
+    return band(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.2 + noise(dur, seed) * 0.05, 200, 2500) * np.sin(np.pi * tt / dur)
+
+
 def build_audio(total):
     st = {s["name"]: TL.start_of(s["name"]) for s in TL.SHOTS}
     a = np.zeros(int(total * SR) + SR)
@@ -226,6 +255,52 @@ def build_audio(total):
             f0 = 10 + j * 26 - t_off + 9
             if 1 <= f0 <= s["frames"]:
                 put(crash(500 + j), t + (f0 - 1) / FPS, 1.0)
+    # 国会議員のボーナス：お金のチャリン・キラキラ・議員の歓声
+    t = st["b11_diet"]
+    put(FC.cheer(5.0, 92) * 0.8, t, 0.8)
+    put(CC.sparkle(3, 2.0), t + 0.3, 0.7)
+    for k in range(14):
+        put(PC.clink(20 + k), t + 0.3 + 0.3 * k, 0.5)
+    put(PC.impact() * 0.6, t + 2.6, 0.8)
+    # 街中で大暴動：怒鳴り声・シュプレヒコール・サイレン・ビラ・ごみ箱・車のきしみ・跳ねる足音
+    t = st["b12_city"]
+    dur = TL.shot("b12_city")["frames"] / FPS
+    put(roar(dur, 93), t, 1.2)
+    put(chant(dur, 94, beat=0.55), t, 0.8)
+    put(siren(dur, 1), t, 0.9)
+    for k in range(int(dur / 0.15)):
+        put(rustle(600 + k), t + k * 0.15 + rng.uniform(0, 0.05), rng.uniform(0.2, 0.45))
+    for f in range(16, TL.shot("b12_city")["frames"], 16):
+        put(thump() * 0.6, t + f / FPS, 0.7)
+    for k in range(int(dur / 0.73)):
+        put(creak(k), t + 0.3 + k * 0.73, 0.7)
+    for k, tt in enumerate((1.2, 3.1, 5.4, 6.8)):
+        put(crash(700 + k) * 0.5, t + tt, 0.6)
+    # 記者会見：カシャカシャ → 頭を下げる瞬間にドン
+    t = st["b13_giveup"]
+    put(SC.murmur(4.5, 95) * 0.6, t, 0.6)
+    for k in range(40):
+        put(shutter(800 + k), t + rng.uniform(0.1, 4.3), rng.uniform(0.5, 0.9))
+    for k in range(10):
+        put(shutter(900 + k), t + 2.2 + 0.05 * k, 0.8)
+    put(PC.impact(), t + 2.2, 0.9)
+    # 倍額支給：ドン → キラキラ → 大歓声
+    t = st["b14_double"]
+    put(PC.heartbeat(), t + 0.2, 0.6)
+    put(CC.sparkle(4, 2.0), t + 0.45, 1.0)
+    put(PC.impact(), t + 1.8, 1.0)
+    put(FC.cheer(3.2, 96), t + 1.8, 1.1)
+    # 商店街で爆買い：にぎわい・足音・レジのチーン
+    t = st["b15_shop"]
+    dur = TL.shot("b15_shop")["frames"] / FPS
+    put(SC.murmur(dur, 97), t, 0.9)
+    put(FC.cheer(dur, 98) * 0.4, t, 0.5)
+    k = 0
+    while k * 0.17 < dur:
+        put(SC.step(1000 + k), t + k * 0.17 + rng.uniform(0, 0.05), rng.uniform(0.3, 0.6))
+        k += 1
+    for k, tt in enumerate((0.6, 1.5, 2.3, 3.0, 3.9, 4.8, 5.6, 6.5, 7.2)):
+        put(ding(1568 if k % 2 else 1760), t + tt, 0.8)
     a = a / max(1e-6, np.abs(a).max()) * 0.8
     return a
 

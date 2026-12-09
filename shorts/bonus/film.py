@@ -1,6 +1,7 @@
 """「もしも冬のボーナスがなかったら？」全場面の3D（Blender / bpy）。フェロモン版（PH-001）の部品とブロックの人を使う。
 流れ：支給日の朝 → 0円 → とまどい → 家に請求 → 怒りで室温が上がる → 社長だけ出ていた → 怒りの声で窓がふるえる
-→ ストライキ → 会社が止まる → 社内で大暴れ（書類の吹雪・床がゆれる）。
+→ ストライキ → 会社が止まる → 社内で大暴れ（書類の吹雪・床がゆれる）
+→ 国会議員のボーナスも出ていた → 街中で大暴動 → 記者会見「もうダメだ！」 → 倍額支給 → 商店街で爆買い。
 usage: python3 film.py 場面名 出力フォルダ [step] [最初 最後]"""
 import importlib.util
 import math
@@ -814,6 +815,430 @@ def b10_peak(nf):
         if f > 3:
             shake(c, f - 1, min(nf, f + 5), 0.7, seed=f)
     fill((-4.0, -1.0, 2.8), (0, 4.0, 1.2), power=140, size=4)
+    return nf
+
+
+# ============================ 11) 15日後：国会議員のボーナスは出ていた ============================
+GIIN_HAIR = [(0.75, 0.75, 0.73), (0.55, 0.55, 0.54), (0.12, 0.11, 0.10), (0.85, 0.85, 0.83)]
+
+
+def giin(r, face="happy"):
+    """国会議員（紺のスーツ、白髪まじり）。"""
+    suit = r.choice([(0.10, 0.12, 0.22), (0.14, 0.14, 0.16), (0.18, 0.20, 0.26)])
+    return {"top": suit, "bottom": suit, "hair": r.choice(GIIN_HAIR), "glasses": r.random() < 0.4, "beard": r.random() < 0.15,
+            "face": face}
+
+
+def fat_envelope(parent, loc, name):
+    """分厚い封筒（議員の賞与）。"""
+    o = W.box(loc, (0.36, 0.09, 0.24), W.mat("envelope_fat", (0.93, 0.86, 0.62), 0.6), bevel=0.01, name=name)
+    o.parent = parent
+    s = W.box((loc[0], loc[1] + 0.05, loc[2] + 0.03), (0.2, 0.005, 0.06), W.mat("stamp_red", (0.85, 0.1, 0.1), 0.6), bevel=0,
+              name=f"{name}_s")
+    s.parent = parent
+    return o
+
+
+def diet_building():
+    """国会のような建物（左右対称、まん中に段々の塔）。"""
+    FJ.morning()
+    W.box((0, 20, -0.05), (300, 300, 0.1), W.mat("plaza", (0.62, 0.60, 0.56), 0.9), bevel=0)
+    stone = W.mat("diet_stone", (0.86, 0.82, 0.74), 0.8)
+    dark = W.mat("diet_win", (0.28, 0.30, 0.34), 0.4)
+    W.box((0, 22, 7), (56, 14, 14), stone, bevel=0)                    # 本体
+    for k in range(-13, 14):                                           # 窓の列
+        for z in (3.0, 6.5, 10.0):
+            W.box((k * 2.0, 14.95, z), (0.8, 0.1, 1.8), dark, bevel=0)
+    W.box((0, 14.2, 6), (14, 1.8, 12), stone, bevel=0)                 # まん中の玄関
+    for k in range(-3, 4):                                             # 柱
+        F._cyl(0.38, 0.38, 9.0, (k * 1.9, 11.9, 4.5), stone)
+    W.box((0, 11.9, 9.4), (14.5, 1.4, 0.8), stone, bevel=0)
+    W.box((0, 13.25, 3.8), (3.0, 0.1, 4.0), dark, bevel=0)             # とびら
+    for k, (w, h, z) in enumerate([(10, 6, 17), (8, 4, 22), (6, 3, 25.5), (4, 2.5, 28.2), (2.2, 2.2, 30.5)]):   # 段々の塔
+        W.box((0, 20, z), (w, w, h), stone, bevel=0)
+    W.box((0, 20, 32.5), (0.6, 0.6, 2.0), stone, bevel=0)
+    for k in range(10):                                                # 正面の階段（奥ほど高い）
+        W.box((0, 10.6 - k * 0.38, 0.09 * (10 - k)), (16, 0.38, 0.18 * (10 - k)), stone, bevel=0)
+    W.box((0, 12.3, 0.9), (16, 3.0, 1.8), stone, bevel=0)
+    tree = W.mat("tree_green", (0.20, 0.38, 0.18), 0.9)
+    for sx in (-1, 1):
+        for k in range(5):
+            x = sx * (11 + k * 4.0)
+            F._cyl(0.15, 0.15, 2.0, (x, 4.0, 1.0), W.mat("trunk", (0.35, 0.25, 0.15), 0.9))
+            W.box((x, 4.0, 3.0), (2.4, 2.4, 2.4), tree, bevel=0.3)
+    C.skyline(seed=8, y_from=90, y_to=180, x=(-200, 200), n=30, hmin=20, hmax=60)
+
+
+def b11_diet(nf):
+    diet_building()
+    r = random.Random(21)
+    roots = []
+    def stair_z(y):
+        k = min(9, max(0, round((10.6 - y) / 0.38)))
+        return 0.18 * (10 - k)
+    spots = [(0.0, 7.94)] + [(x + r.uniform(-0.2, 0.2), y) for x, y in
+                             [(-1.5, 7.56), (1.5, 7.56), (-3.0, 8.32), (3.0, 8.32), (-0.8, 9.08), (0.8, 9.08), (-4.4, 7.94),
+                              (4.4, 7.94), (-2.2, 9.46), (2.2, 9.46), (-5.6, 8.7), (5.6, 8.7), (-3.6, 10.22), (0.0, 10.22), (3.6, 10.22)]]
+    spots = [(x, y, stair_z(y)) for x, y in spots]
+    z0 = spots[0][2]
+    for k, (x, y, z) in enumerate(spots):
+        lk = giin(r)
+        a = person((x, y, z), 180 + r.uniform(-15, 15), seed=80 + k, look=lk, arms=("down", "up"), alt=("up", "up") if k % 2 else ("wave", "up"),
+                   nf=nf, period=r.choice([8, 9, 10]))
+        jump_keys(a, 1, nf, period=r.choice([14, 16, 18]), h=r.uniform(0.12, 0.22), phase=r.randint(0, 12))
+        fat_envelope(a, (0.42, 0.05, 1.95), f"fenv{k}")
+        roots.append(a)
+    pts = []
+    for a in roots:
+        p = a.location
+        for _ in range(6):
+            pts.append(Vector((p.x + 0.4 + r.uniform(-0.25, 0.25), p.y + r.uniform(-0.1, 0.1), p.z + 1.95 + r.uniform(-0.2, 0.3))))
+    FJ.sparkle_points(pts, 8, 0.03, 0.5, seed=21, life=(1.0, 2.0), gold_ratio=0.9)
+    FJ.sparkle_points(pts[::2], 60, 0.03, 0.5, seed=22, life=(1.0, 2.0), gold_ratio=0.9)
+    FJ.sparkle_points(pts[1::2], 100, 0.03, 0.5, seed=23, life=(1.0, 2.0), gold_ratio=0.9)
+    # 札束が舞う
+    m = W.mat("bill", (0.80, 0.74, 0.58), 0.7)
+    for k in range(70):
+        o = W.box((0, 0, -5), (0.16, 0.076, 0.002), m, bevel=0, name=f"bf{k}")
+        o.visible_shadow = False
+        x0, y0, z0 = r.uniform(-6, 6), r.uniform(6.5, 9.5), r.uniform(3.0, 6.0)
+        sp, ph = r.uniform(0.35, 0.6), r.uniform(0, 6.3)
+        for f in range(1, nf + 1, 3):
+            tt = f / FPS
+            o.location = (x0 + 0.3 * math.sin(1.9 * tt + ph), y0 - 0.3 * tt, max(0.05, z0 - sp * tt))
+            o.rotation_euler = (2.9 * tt + ph, 2.1 * tt, ph)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+    c = track_cam(lambda f: lerp3((-2.5, -16.0, 1.6), (-0.6, -4.0, 2.6), smooth(f / fr(2.6))),
+                  lambda f: lerp3((0.0, 15.0, 9.0), (0.0, 8.0, 3.2), smooth(f / fr(2.6))), 1, fr(2.6) - 1, 24)
+    _ = c
+    cut(fr(2.6), (0.7, 5.3, z0 + 1.65), (0.15, 7.94, z0 + 1.6), lens=30, orbit=3, push=0.12)
+    fill((0.0, 3.0, 4.0), (0, 8.0, 2.8), power=160, size=4)
+    return nf
+
+
+# ============================ 12) 16日後：街中で大暴動（交差点・車がゆれる） ============================
+def car(x, y, rz, col, name):
+    root = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(root)
+    root.location = (x, y, 0)
+    root.rotation_euler = (0, 0, math.radians(rz))
+    m = W.mat(f"{name}_body", col, 0.35)
+    glass = W.mat("car_glass", (0.08, 0.10, 0.12), 0.2)
+    tire = W.mat("tire", (0.05, 0.05, 0.05), 0.8)
+    parts = [W.box((0, 0, 0.62), (1.8, 4.4, 0.75), m, bevel=0.12), W.box((0, -0.3, 1.25), (1.6, 2.2, 0.6), glass, bevel=0.1)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(W.box((sx * 0.85, sy * 1.4, 0.33), (0.25, 0.66, 0.66), tire, bevel=0.08))
+    for o in parts:
+        o.parent = root
+    return root
+
+
+def news_tex():
+    return paper_tex("news.png", [("速報", 120, (255, 230, 60)), ("国会議員のボーナス", 96, (255, 255, 255)), ("1人 約300万円", 120, (255, 90, 80))],
+                     size=(1200, 700), bg=(150, 15, 20))
+
+
+def b12_city(nf):
+    PF.crossing_set(seed=3)
+    r = random.Random(22)
+    # ビルの大きな画面にニュース
+    W.box((0, 50, 18), (28, 10, 36), C.windows_mat("bld_x1", (0.80, 0.80, 0.82)), bevel=0)
+    PF.sign((0, 44.8, 13.0), 13.0, 7.6, news_tex(), "news_screen", emit=2.0)
+    W.box((0, 44.95, 13.0), (13.8, 0.2, 8.3), W.mat("screen_frame", (0.1, 0.1, 0.1), 0.4), bevel=0)
+    # ゆれる車（まわりで人が押す）
+    cars = [car(-5.5, 0.5, 8, (0.85, 0.85, 0.85), "rcar0"), car(5.5, 2.0, -12, (0.65, 0.12, 0.12), "rcar1"),
+            car(-6.8, 8.0, 95, (0.15, 0.20, 0.35), "rcar2")]
+    for k, cr in enumerate(cars):
+        ph = k * 5
+        base = cr.rotation_euler.copy()
+        for f in range(1, nf + 1, 2):
+            amp = 4 + 7 * smooth((f - 20) / 100)
+            cr.rotation_euler = (math.radians(0.3 * amp * math.sin(2 * math.pi * (f + ph) / 22)),
+                                 math.radians(amp * math.sin(2 * math.pi * (f + ph) / 22)), base.z)
+            cr.keyframe_insert("rotation_euler", frame=f)
+        a = cr.rotation_euler.z
+        for j in range(8):                          # 車を囲んで押す人
+            sgn = 1 if j < 4 else -1
+            ly = -1.6 + 1.05 * (j % 4)
+            lx = sgn * 1.45
+            wx = cr.location.x + lx * math.cos(a) - ly * math.sin(a)
+            wy = cr.location.y + lx * math.sin(a) + ly * math.cos(a)
+            fc = math.degrees(math.atan2(cr.location.x - wx, cr.location.y - wy))
+            lk = worker(r, r.choice(["shout", "angry"]), red=r.random() < 0.5, band=r.random() < 0.6)
+            pp = person((wx, wy, 0), fc, seed=100 + k * 8 + j, look=lk, arms="hold", alt="up", nf=nf, period=11 + j % 3)
+            _ = pp
+    # 行進する人たち（プラカード、こちらへ）
+    boards = ["議員だけズルい", "ボーナスを返せ！", "冬を返せ", "国も同罪", "0円 反対", "家族を守れ"]
+    for k in range(46):
+        x0 = r.uniform(-3.6, 2.2)
+        y0 = r.uniform(11.0, 24.0)
+        lk = worker(r, r.choice(["shout", "angry", "shout"]), red=r.random() < 0.45, band=r.random() < 0.7)
+        sp = r.uniform(0.55, 0.85)
+        way = [(1, x0, y0), (nf, x0 + r.uniform(-0.5, 0.5), y0 - sp * nf / FPS)]
+        a = actor(130 + k, lk, way, nf, period=8)
+        if k % 3 == 0:
+            txt = boards[(k // 3) % len(boards)]
+            pth = paper_tex(f"cboard{k % 18}.png", [(txt, 92 if len(txt) <= 6 else 72, (200, 20, 20))], size=(640, 320), border=(40, 40, 40))
+            s = PF.sign((0.0, 0.05, 2.35), 0.62, 0.31, pth, f"cboard{k}")
+            s.rotation_euler = (math.radians(90), 0, 0)
+            s.parent = a
+            st = W.box((0.0, 0.07, 2.0), (0.03, 0.03, 0.62), W.mat("stick", (0.6, 0.45, 0.3), 0.7), bevel=0)
+            st.parent = a
+    # その場で跳ねて叫ぶ人たち（手前）
+    for k in range(16):
+        x, y = r.uniform(-0.5, 3.6), r.uniform(-2.0, 1.5)
+        lk = worker(r, "shout", red=r.random() < 0.5, band=r.random() < 0.7)
+        a = person((x, y, 0), 180 + math.degrees(math.atan2(-x, 6)) * 0.3, seed=200 + k, look=lk, arms=("down", "up"), alt=("up", "up"),
+                   nf=nf, period=r.choice([7, 8, 9]))
+        jump_keys(a, 1, nf, period=16, h=r.uniform(0.25, 0.4), phase=r.randint(0, 15))
+    # ごみ箱がころがる・ビラが舞う
+    bin_m = W.mat("trash_bin", (0.25, 0.45, 0.30), 0.6)
+    for k in range(5):
+        o = F._cyl(0.25, 0.25, 0.7, (0, 0, 0), bin_m, verts=12)
+        x0, y0 = r.uniform(-3, 2), r.uniform(-1, 6)
+        d = r.choice([-1, 1])
+        for f in range(1, nf + 1, 2):
+            tt = f / FPS
+            o.location = (x0 + d * 0.9 * tt, y0 - 0.3 * tt, 0.25)
+            o.rotation_euler = (math.radians(90), d * 3.6 * tt, 0)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+    cols = [(0.97, 0.97, 0.95), (0.98, 0.90, 0.40), (0.95, 0.55, 0.55)]
+    for k in range(180):
+        o = W.box((0, 0, -5), (0.21, 0.297, 0.002), W.mat(f"flyer{k % 3}", cols[k % 3], 0.8), bevel=0, name=f"fl{k}")
+        o.visible_shadow = False
+        x0, y0, z0 = r.uniform(-9, 9), r.uniform(-2, 18), r.uniform(0.5, 7.0)
+        w, ph = r.uniform(0.6, 1.4), r.uniform(0, 6.3)
+        for f in range(1, nf + 1, 3):
+            tt = f / FPS
+            o.location = (x0 + 1.2 * math.sin(w * tt + ph) + 0.6 * tt, y0 + 0.8 * math.cos(0.7 * w * tt + ph),
+                          0.15 + (z0 + 0.8 * math.sin(1.1 * tt + ph)) % 7.0)
+            o.rotation_euler = (2.5 * tt + ph, 1.7 * tt, ph)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+    f_cut = fr(4.2)
+    c = track_cam(lambda f: lerp3((1.5, -9.0, 2.4), (0.6, -6.5, 2.0), smooth(f / f_cut)),
+                  lambda f: lerp3((-2.0, 12.0, 3.2), (-1.0, 8.0, 1.8), smooth(f / f_cut)), 1, f_cut - 1, 22)
+    shake(c, 1, f_cut - 1, 0.6, seed=12)
+    c2 = cut(f_cut, (-1.4, -3.6, 1.8), (-5.5, 0.6, 0.9), lens=26, orbit=3, push=0.12)
+    _ = c2
+    fill((0.0, -6.0, 4.0), (0, 6.0, 1.5), power=200, size=5)
+    return nf
+
+
+# ============================ 13) その夜：記者会見「もうダメだ！」 ============================
+def b13_giveup(nf):
+    FJ.room((0.80, 0.84, 0.95), 0.6)
+    W.box((0, 2, -0.05), (16, 16, 0.1), W.mat("press_floor", (0.30, 0.28, 0.30), 0.9), bevel=0)
+    W.box((0, 3.4, 1.8), (10, 0.15, 3.6), W.mat("press_back", (0.12, 0.22, 0.48), 0.7), bevel=0)
+    pth = paper_tex("kaiken.png", [("緊急記者会見", 150, (255, 255, 255))], size=(1600, 260), bg=(20, 40, 95))
+    PF.sign((0, 3.3, 2.75), 3.6, 0.58, pth, "kaiken")
+    # 台と（議員と社長）
+    W.box((0, 1.55, 0.55), (1.4, 0.6, 1.1), W.mat("podium", (0.45, 0.30, 0.18), 0.5), bevel=0.02)
+    for k, x in enumerate((-0.25, 0.0, 0.25)):
+        W.box((x, 1.95, 1.22), (0.05, 0.05, 0.28), W.mat("mic", (0.08, 0.08, 0.08), 0.4), rot=(math.radians(25), 0, 0), bevel=0.01)
+    r = random.Random(23)
+    f_bow = fr(2.2)
+    folks = [((0.0, 2.6), dict(giin(r, "surprised"), hair=(0.85, 0.85, 0.83), glasses=True)), ((-1.3, 2.6), L(SHACHO, face="surprised"))]
+    for k, ((x, y), lk) in enumerate(folks):
+        a = person((x, y, 0), 180, seed=300 + k, look=lk, arms="head", alt="up", nf=f_bow, period=9)
+        b = person((x, y, 0), 180, seed=300 + k, look=dict(lk, face="worried"), arms="down")
+        vis(a, [(1, True), (f_bow, False)])
+        vis(b, [(1, False), (f_bow, True)])
+        for f, ang in ((f_bow, 0), (f_bow + 8, 33), (nf, 35)):          # 深く頭を下げる
+            b.rotation_euler = (math.radians(-ang), 0, math.radians(180))
+            b.keyframe_insert("rotation_euler", frame=f)
+        b.location = (x, y + 0.0, 0)
+    # 記者（手前の後ろ姿）とカメラのフラッシュ
+    flashes = []
+    for k in range(14):
+        x, y = -3.2 + (k % 7) * 1.05 + r.uniform(-0.15, 0.15), -1.6 - 0.9 * (k // 7)
+        lk = worker(r, "neutral")
+        person((x, y, 0), 0, seed=320 + k, look=lk, arms="hold")
+        W.box((x, y + 0.45, 1.05), (0.25, 0.2, 0.2), W.mat("press_cam", (0.06, 0.06, 0.06), 0.4), bevel=0.02)
+        flashes.append((x, y + 0.6, 1.25))
+    fm = W.mat("flash", (1, 1, 1), 0.3, emit=(1, 1, 1), emit_strength=30.0)
+    for k, (x, y, z) in enumerate(flashes):
+        o = W.box((x, y, z), (0.14, 0.02, 0.08), fm, bevel=0)
+        times = sorted(r.sample(range(4, nf - 3), 6) + [f_bow + r.randint(0, 6)])
+        o.scale = (1e-4,) * 3
+        o.keyframe_insert("scale", frame=1)
+        for f in times:
+            o.scale = (1e-4,) * 3
+            o.keyframe_insert("scale", frame=f - 1)
+            o.scale = (1.0,) * 3
+            o.keyframe_insert("scale", frame=f)
+            o.scale = (1e-4,) * 3
+            o.keyframe_insert("scale", frame=f + 2)
+        FJ.set_interp(o, 'CONSTANT')
+    c = W.camera((0.6, -3.6, 2.05), (-0.6, 2.2, 1.55), lens=30)
+    c["keep"] = 1
+    for f in range(1, nf + 1, 2):
+        u = smooth(f / nf)
+        c.location = (0.6 - 0.2 * u, -3.6 + 1.0 * u, 2.05 - 0.05 * u)
+        W.aim(c, Vector((-0.6, 2.2, 1.55 - 0.25 * smooth((f - f_bow) / 12))))
+        c.keyframe_insert("location", frame=f)
+        c.keyframe_insert("rotation_euler", frame=f)
+    shake(c, f_bow, f_bow + 10, 1.2, seed=13)
+    fill((0.0, -1.0, 3.0), (-0.6, 2.2, 1.4), power=120, size=3)
+    return nf
+
+
+# ============================ 14) 3週間後：ボーナス倍額支給 ============================
+def meisai2_tex():
+    p = os.path.join(ASSETS, "meisai2.png")
+    if os.path.exists(p):
+        return p
+    os.makedirs(ASSETS, exist_ok=True)
+    im = Image.new("RGB", (640, 440), (250, 250, 246))
+    d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, 629, 429), outline=(60, 90, 150), width=6)
+    d.text((320, 52), "冬季賞与 支給明細書", font=font(40), fill=(40, 50, 80), anchor="mm")
+    d.line((40, 92, 600, 92), fill=(60, 90, 150), width=3)
+    d.text((70, 150), "支給額", font=font(42), fill=(40, 40, 40), anchor="lm")
+    d.text((600, 255), "824,000円", font=font(112), fill=(30, 30, 30), anchor="rm")
+    d.line((40, 360, 600, 360), fill=(60, 90, 150), width=3)
+    d.text((320, 395), "（前年 412,000円 の 2倍）", font=font(32, 600), fill=(90, 90, 90), anchor="mm")
+    d.ellipse((60, 175, 230, 345), outline=(220, 30, 30), width=8)
+    d.text((145, 260), "倍額", font=font(64), fill=(220, 30, 30), anchor="mm")
+    im.save(p)
+    return p
+
+
+def b14_double(nf):
+    office()
+    boss_desk()
+    r = random.Random(24)
+    f_cut = fr(1.8)
+    t1 = person((0.0, 0.2, 0), 180, seed=1, look=L(TANAKA, face="happy"), arms="pray")
+    t2 = person((0.0, 0.2, 0), 180, seed=1, look=L(TANAKA, face="happy"), arms=("up", "up"), alt=("wave", "up"), nf=nf, period=8)
+    vis(t1, [(1, True), (f_cut, False)])
+    vis(t2, [(1, False), (f_cut, True)])
+    jump_keys(t2, f_cut, nf, period=14, h=0.3)
+    sl = PF.sign((0.0, -0.13, 1.22), 0.46, 0.32, meisai2_tex(), "meisai2", rot_x=72)
+    hide_until(sl, 1, f_cut)
+    spots = [(-1.8, 0.9), (1.9, 0.8), (-3.4, 1.5), (3.3, 1.6), (-1.0, 3.5), (1.3, 3.6), (-4.4, 3.6), (4.3, 3.5), (-0.1, 5.6),
+             (-2.8, 5.7), (2.9, 5.6), (-5.5, 5.8), (5.4, 5.7), (0.6, 7.8), (-3.0, 7.9), (3.4, 7.8)]
+    for k, (x, y) in enumerate(spots):
+        a = person((x, y, 0), 180 + r.uniform(-30, 30), seed=40 + k, look=worker(r, "happy"), arms=("down", "up"),
+                   alt=("up", "up") if k % 2 else ("wave", "up"), nf=nf, period=r.choice([7, 8, 9]))
+        jump_keys(a, f_cut, nf, period=r.choice([12, 14, 16]), h=r.uniform(0.15, 0.32), phase=r.randint(0, 12))
+        envelope(a, (0.42, 0.05, 1.95), f"denv{k}")
+    cols = [(0.95, 0.30, 0.35), (0.98, 0.80, 0.20), (0.30, 0.60, 0.95), (0.40, 0.85, 0.50), (0.98, 0.98, 0.95)]
+    for k in range(160):
+        o = W.box((0, 0, -5), (0.05, 0.035, 0.002), W.mat(f"confetti{k % 5}", cols[k % 5], 0.5), bevel=0, name=f"dcf{k}")
+        o.visible_shadow = False
+        x0, y0 = r.uniform(-4, 4), r.uniform(-0.6, 6)
+        z0 = r.uniform(2.6, 4.2)
+        sp, ph = r.uniform(0.5, 0.8), r.uniform(0, 6.3)
+        for f in range(f_cut - 1, nf + 1, 3):
+            t = (f - f_cut) / FPS
+            o.location = (x0 + 0.25 * math.sin(2.1 * t + ph), y0, max(0.01, z0 - sp * max(0, t))) if f >= f_cut else (0, 0, -5)
+            o.rotation_euler = (3.1 * t + ph, 2.3 * t, ph)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+    pts = [Vector((r.uniform(-0.3, 0.3), r.uniform(-0.25, -0.05), r.uniform(1.05, 1.4))) for _ in range(40)]
+    FJ.sparkle_points(pts, 14, 0.03, 0.8, mode="out", seed=24, burst=0.9, center=(0.0, 0.2), gold_ratio=0.9)
+    W.camera((0.25, -2.1, 1.15), (0.0, 0.0, 1.02), lens=30)
+    cut(f_cut, (1.3, -3.4, 2.0), (0.0, 2.2, 1.45), lens=24, orbit=3, push=0.15)
+    fill((0.5, -3.0, 2.6), (0, 1.5, 1.4), power=90)
+    return nf
+
+
+# ============================ 15) その週末：みんなで爆買い（商店街） ============================
+def shop_street(seed=25):
+    FJ.morning()
+    W.box((0, 20, -0.05), (300, 300, 0.1), W.mat("street_tile", (0.66, 0.60, 0.52), 0.9), bevel=0)
+    r = random.Random(seed)
+    shops = [("家電", (0.20, 0.45, 0.85)), ("おすし", (0.85, 0.25, 0.20)), ("おもちゃ", (0.95, 0.70, 0.15)), ("くつ", (0.35, 0.65, 0.40)),
+             ("ケーキ", (0.95, 0.55, 0.70)), ("時計", (0.40, 0.35, 0.60)), ("SALE", (0.90, 0.15, 0.15)), ("旅行", (0.20, 0.65, 0.75))]
+    k = 0
+    for sx in (-1, 1):
+        for j in range(8):
+            name, col = shops[(j * 3 + (sx > 0) * 5) % len(shops)]
+            y = -2 + j * 4.2
+            x = sx * 5.2
+            W.box((x + sx * 1.0, y, 3.0), (2.0, 4.0, 6.0), W.mat(f"shop_wall{k % 3}", [(0.92, 0.90, 0.86), (0.85, 0.82, 0.78), (0.88, 0.86, 0.90)][k % 3],
+                                                                     0.8), bevel=0)
+            W.box((x - sx * 0.02, y, 1.3), (0.05, 3.2, 2.2), W.mat("shop_glass", (0.95, 0.90, 0.75), 0.3, emit=(1.0, 0.92, 0.75), emit_strength=1.5),
+                  bevel=0)
+            W.box((x - sx * 0.55, y, 2.65), (1.1, 3.8, 0.12), W.mat(f"awn{k}", col, 0.6), rot=(0, math.radians(sx * 18), 0), bevel=0)
+            pth = paper_tex(f"shop{k}.png", [(name, 150, (255, 255, 255))], size=(800, 260), bg=tuple(int(c * 255) for c in col))
+            PF.sign((x - sx * 0.04, y, 3.4), 3.2, 1.0, pth, f"shopsign{k}", rot_z=-90 * sx)
+            k += 1
+    # ちょうちん（アーケードの飾り）
+    lm = W.mat("lantern", (1.0, 0.4, 0.3), 0.5, emit=(1.0, 0.45, 0.3), emit_strength=3.0)
+    for j in range(16):
+        for x in (-2.0, 2.0):
+            W.box((x, -2 + j * 2.1, 4.3), (0.35, 0.35, 0.5), lm, bevel=0.1)
+    W.box((0, 14, 5.2), (10.6, 34, 0.1), W.mat("arcade_roof", (0.90, 0.92, 0.95), 0.4, alpha=0.25), bevel=0)
+
+
+def bag(parent, side, col, name, z=0.45):
+    o = W.box((side * 0.36, 0.0, z), (0.12, 0.34, 0.38), W.mat(f"bag{col}", col, 0.7), bevel=0.01, name=name)
+    o.parent = parent
+    return o
+
+
+def b15_shop(nf):
+    shop_street()
+    r = random.Random(25)
+    bag_cols = [(0.90, 0.20, 0.25), (0.95, 0.85, 0.30), (0.25, 0.50, 0.90), (0.98, 0.98, 0.96), (0.40, 0.75, 0.45)]
+    for k in range(44):
+        x = r.choice([-1, 1]) * r.uniform(0.6, 3.6)
+        y0 = r.uniform(-1.0, 30.0)
+        d = r.choice([-1, 1])
+        sp = r.uniform(0.7, 1.1)
+        way = [(1, x, y0), (nf, x + r.uniform(-0.4, 0.4), y0 + d * sp * nf / FPS)]
+        a = actor(400 + k, worker(r, "happy"), way, nf, period=8)
+        for s in (-1, 1):
+            if r.random() < 0.8:
+                bag(a, s, r.choice(bag_cols), f"bg{k}{s}")
+    # 田中さんと奥さん：大きなテレビの箱と紙ぶくろ（こちらへ歩く）
+    pth = paper_tex("tvbox.png", [("4K テレビ", 120, (30, 30, 30)), ("65型", 90, (200, 30, 30))], size=(700, 480), bg=(235, 225, 205))
+    for k, (lk, x, arms) in enumerate(((L(TANAKA, face="happy"), 0.45, "hold"), (L(WIFE, face="happy"), -0.55, "down"))):
+        root = bpy.data.objects.new(f"walker{k}", None)
+        bpy.context.collection.objects.link(root)
+        bodies = [PF._body(500 + k, "walk1", arms, lk, root), PF._body(500 + k, "walk2", arms, lk, root)]
+        for f in range(1, nf + 1):
+            root.location = (x, 7.0 - 0.75 * f / FPS, 0.025 * abs(math.sin(math.pi * f / 8)))
+            root.rotation_euler = (0, 0, math.radians(180))
+            root.keyframe_insert("location", frame=f)
+            root.keyframe_insert("rotation_euler", frame=f)
+            for j, b in enumerate(bodies):
+                b.scale = (1.0,) * 3 if (f // 8) % 2 == j else (1e-4,) * 3
+                b.keyframe_insert("scale", frame=f)
+        for b in bodies:
+            FJ.set_interp(b, 'CONSTANT')
+        if k == 0:
+            bx = W.box((0, 0.42, 1.12), (0.72, 0.22, 0.5), W.mat("tvbox", (0.92, 0.88, 0.80), 0.7), bevel=0.01)
+            bx.parent = root
+            s = PF.sign((0, 0.535, 1.12), 0.66, 0.45, pth, "tvlabel")
+            s.parent = root
+        else:
+            for s in (-1, 1):
+                bag(root, s, bag_cols[(s + 1) // 2 * 2], f"wbag{s}")
+            bag(root, 1, bag_cols[4], "wbag3", z=0.75)
+    # 紙ふぶきと金の粒（お祝い）
+    cols = [(0.95, 0.30, 0.35), (0.98, 0.80, 0.20), (0.30, 0.60, 0.95), (0.40, 0.85, 0.50), (0.98, 0.98, 0.95)]
+    for k in range(150):
+        o = W.box((0, 0, -5), (0.05, 0.035, 0.002), W.mat(f"confetti{k % 5}", cols[k % 5], 0.5), bevel=0, name=f"scf{k}")
+        o.visible_shadow = False
+        x0, y0, z0 = r.uniform(-4, 4), r.uniform(-1, 16), r.uniform(2.5, 5.0)
+        sp, ph = r.uniform(0.3, 0.5), r.uniform(0, 6.3)
+        for f in range(1, nf + 1, 3):
+            t = f / FPS
+            o.location = (x0 + 0.25 * math.sin(2.1 * t + ph), y0, 0.02 + (z0 - sp * t) % 5.0)
+            o.rotation_euler = (3.1 * t + ph, 2.3 * t, ph)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+    f_cut = fr(4.4)
+    track_cam(lambda f: lerp3((0.2, -3.5, 1.6), (0.1, -1.4, 1.5), smooth(f / f_cut)),
+              lambda f: lerp3((0.0, 6.0, 1.2), (0.0, 3.5, 1.2), smooth(f / f_cut)), 1, f_cut - 1, 26)
+    cut(f_cut, (-2.8, -3.8, 3.6), (0.0, 8.0, 1.0), lens=22, orbit=3, push=0.15)
+    fill((0.0, -2.0, 3.5), (0, 4.0, 1.4), power=120, size=4)
     return nf
 
 

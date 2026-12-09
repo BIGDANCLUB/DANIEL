@@ -176,15 +176,17 @@ def main(bg_src, out):
         q = (T.CALL, T.Q1, T.Q2)
         if hk.get("call_parts"):            # 一言を分けて読む（最初の「えっ！」はふつうの速さで、はっきり）
             segs = []
-            for txt, sp in hk["call_parts"]:
-                aq = json.loads(T.post("/audio_query", None, {"text": txt, "speaker": T.SPEAKER}))
+            for part in hk["call_parts"]:
+                txt, sp = part[0], part[1]
+                spk = part[2] if len(part) > 2 else T.SPEAKER      # 声のスタイル（同じ四国めたん）を一言だけ変えられる
+                aq = json.loads(T.post("/audio_query", None, {"text": txt, "speaker": spk}))
                 aq.update(speedScale=sp, pitchScale=0.0, intonationScale=1.3, prePhonemeLength=0.02, postPhonemeLength=0.04, outputSamplingRate=SR, outputStereo=False)
                 if not segs and hk.get("first_vowel"):      # 最初の「え」を長く・少し高く（短いと効果音に埋もれる）
                     m0 = aq["accent_phrases"][0]["moras"][0]
                     m0["vowel_length"] = hk["first_vowel"]
                     m0["pitch"] = m0.get("pitch", 5.8) + 0.35
                 import io as _io
-                with wave.open(_io.BytesIO(T.post("/synthesis", aq, {"speaker": T.SPEAKER}))) as w_:
+                with wave.open(_io.BytesIO(T.post("/synthesis", aq, {"speaker": spk}))) as w_:
                     segs.append(np.frombuffer(w_.readframes(w_.getnframes()), np.int16).astype(np.float32) / 32768)
             xh = np.concatenate([segs[0], np.zeros(int(0.03 * SR), np.float32)] + segs[1:])
         else:

@@ -336,7 +336,8 @@ def render_video(root, out_png_dir):
             im, best = F.get(sc, lf)
             g = im.convert("RGBA")
             labels(g, sc, F, best, t)
-            topbar(g, TOPBAR_A if t < rw0 else TOPBAR_B)
+            if t < ST["s12_face"]:                    # 「親切そうな1杯こそ」（しめ）からは帯なし
+                topbar(g, TOPBAR_A if t < rw0 else TOPBAR_B)
             if sc == "s03_case":
                 date_box(g)
             caption(g, t)

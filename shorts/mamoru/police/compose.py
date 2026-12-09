@@ -472,11 +472,16 @@ def connect():
     return x * 0.3
 
 
+def user_se(name):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(HERE, "..", "sfx", name), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def sfx(put):
     st = ST
     put(HC.lp_fast(HC.noise(TOTAL, 1), 300) * 0.25, 0.0, 0.3)          # 部屋・町の空気
-    # s01：知らない番号から着信
-    put(ring(1.8, 3), st["s01_open"] + 0.05, 0.55)
+    # s01：着信音は冒頭で鳴らすので、本編の頭では鳴らさない
     # s02：ビデオ通話がつながる
     put(connect(), cap_t("s02_video", 2), 0.5)
     put(HC.swish(0.4, 21), cap_t("s02_video", 4) - 0.1, 0.25)
@@ -488,8 +493,7 @@ def sfx(put):
     put(HC.swish(0.6, 40), st["s04b_arrest"] + 0.9, 0.3)
     # 巻き戻し
     rw = st["s05_rewind"]
-    put(pop(), rw + 0.02, 0.35)
-    put(HC.swish(0.25, 41), rw, 0.15)
+    put(user_se("den_quiz04.mp3"), rw + 0.03, 0.55)      # 問いが出る「デンッ」（ユーザーの素材）
     put(tape_rewind(st[SCN[SCN.index("s05_rewind") + 1]] - rw - PAUSE), rw + PAUSE, 1.2)
     # 札の行が出る「ピコン」
     for sc, (k, _, rows) in BOARDS.items():
@@ -551,6 +555,18 @@ def mix():
 
 def main(root, out):
     tmp = out + "_frames"
+    if os.environ.get("AUDIO_ONLY"):          # 音だけ作り直す：前に書き出した動画の画をそのまま使う
+        a = mix()
+        wp = out + ".wav"
+        with wave.open(wp, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+        old = out + ".video.mp4"
+        os.replace(out, old)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", old, "-i", wp, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+        print("wrote", out, "(audio only)")
+        return
     nfr = render_video(root, tmp)
     a = mix()
     wp = out + ".wav"

@@ -362,3 +362,57 @@ Panel 3 (right), question solved: a bright, happy, confident smile with eyes sli
 ```
 
 （1枚ずつ出す場合は、上の文の「three panels side by side」を「ONE upper-body illustration」にして、Panel 1・2・3 のどれか1つだけを残す）
+
+---
+
+## MM-003 ニセ警察のビデオ通話詐欺
+
+### 表C 腰から上（3×3）
+三面図と、2話の腰から上の絵（A の表）を参考画像としてつける。
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy skirt with thin navy belt and small gold square buckle). Keep her face, hair, outfit and the art style identical to the reference upper-body illustration in every panel. She is very cute and charming, with rich, lively expressions.
+Framing in every panel: upper body from the waist up, the same size and position in each panel. Arms and hands never cross over or cover her chest; the red knit top stays clearly visible. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow. Props only when stated.
+1. Front three-quarter view, smartphone held to her ear, eyes wide with surprise and worry, as if hearing "this is the police".
+2. Front view, holding a smartphone in front of her face with both hands, looking at the screen in a video call, frightened, eyebrows raised.
+3. Front view, one hand over her mouth in shock, the other hand holding a smartphone, anxious eyes.
+4. Front view, head bowed, tears in her eyes, holding her phone loosely, deep regret.
+5. Front view, pressing the red end-call button on her smartphone with her thumb, firm determined face.
+6. Front view, holding out her smartphone toward the viewer with the screen facing out showing a dial pad, confident.
+7. Front view, one palm held out firmly toward the viewer, shaking her head "No!", serious.
+8. Front three-quarter view, talking on the phone with a relieved, gentle smile, as if talking to her family.
+9. Front view, index finger on her lips "shh", then a knowing smile, as if saying "keep it secret is a warning sign".
+```
+
+### 表D 全身（3×3）
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair, outfit and the art style identical to the reference in every panel. Very cute and charming, rich expressions.
+Framing in every panel: full body, the same scale, feet near the bottom of each panel. Arms and hands never cover her chest. Any side view faces RIGHT. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow. Props only when stated.
+1. Front view, sitting on an invisible bed edge, holding a smartphone to her ear, worried.
+2. Front view, standing, looking down at a smartphone showing an incoming call, frowning suspiciously.
+3. Exact side view, walking quickly to the right holding her phone, worried but determined.
+4. Front view, standing at an invisible bank counter, talking seriously with hands on the counter.
+5. Front view, standing, crossing both forearms in a big X in front of her (not covering the chest, held low at the waist), firm "No".
+6. Front view, standing, talking with both hands gesturing as if explaining to family beside her, earnest.
+7. Front view, standing tall holding her phone at her side, relieved and proud after hanging up.
+8. Front view, standing, holding the phone out and pointing at the screen, explaining.
+9. Front view, standing with a bright smile and a thumbs-up.
+```
+
+### 冒頭タイトル用（1枚ずつ別に出す）
+冒頭の服は毎回かえる。今回：うすいピンク（ダスティピンク）のノースリーブ・ハイネックのリブニット、えりまわりに白い小花の刺しゅう。紺のスカート。胸の谷間は出さない。
+
+**E01（疑問・悩む）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings). Outfit for this illustration only: a dusty pink sleeveless high-neck ribbed knit top with small white embroidered flowers around the collar, no cleavage, high-waisted navy skirt with a thin belt. Very cute and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of her head near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: holding a smartphone in one hand at shoulder height and looking at its screen suspiciously, the other hand's index finger touching her chin, head tilted, eyebrows drawn together, a puzzled "is this really the police?" expression.
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no scenery, no other people, no ground shadow.
+```
+
+**E02（明るく解決・喜ぶ）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings). Outfit for this illustration only: a dusty pink sleeveless high-neck ribbed knit top with small white embroidered flowers around the collar, no cleavage, high-waisted navy skirt with a thin belt. Very cute and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of her head near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: a bright, happy, confident smile with eyes slightly closed, one hand raised beside her face giving a cheerful wink and a peace sign, the other hand holding her smartphone at her waist, as if saying "I saw through it!".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no scenery, no other people, no ground shadow.
+```

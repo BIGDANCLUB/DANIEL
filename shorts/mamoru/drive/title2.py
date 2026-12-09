@@ -174,10 +174,26 @@ def main(bg_src, out):
     TH = 0.0
     if hk:
         q = (T.CALL, T.Q1, T.Q2)
-        T.CALL = hk["call"]
-        xh = T.voice()
+        if hk.get("call_parts"):            # 一言を分けて読む（最初の「えっ！」はふつうの速さで、はっきり）
+            segs = []
+            for part in hk["call_parts"]:
+                txt, sp = part[0], part[1]
+                spk = part[2] if len(part) > 2 else T.SPEAKER      # 声のスタイル（同じ四国めたん）を一言だけ変えられる
+                aq = json.loads(T.post("/audio_query", None, {"text": txt, "speaker": spk}))
+                aq.update(speedScale=sp, pitchScale=0.0, intonationScale=1.3, prePhonemeLength=0.02, postPhonemeLength=0.04, outputSamplingRate=SR, outputStereo=False)
+                if not segs and hk.get("first_vowel"):      # 最初の「え」を長く・少し高く（短いと効果音に埋もれる）
+                    m0 = aq["accent_phrases"][0]["moras"][0]
+                    m0["vowel_length"] = hk["first_vowel"]
+                    m0["pitch"] = m0.get("pitch", 5.8) + 0.35
+                import io as _io
+                with wave.open(_io.BytesIO(T.post("/synthesis", aq, {"speaker": spk}))) as w_:
+                    segs.append(np.frombuffer(w_.readframes(w_.getnframes()), np.int16).astype(np.float32) / 32768)
+            xh = np.concatenate([segs[0], np.zeros(int(0.03 * SR), np.float32)] + segs[1:])
+        else:
+            T.CALL = hk["call"]
+            xh = T.voice()
         T.CALL = q[0]
-        TH = (0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
+        TH = hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
         hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
         hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
     x = T.voice()
@@ -222,7 +238,7 @@ def main(bg_src, out):
                 sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる
                 px_, py_ = hk.get("phone_at", (40, 430))
                 g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
-                u = (t - 0.12) / 0.16
+                u = (t - hk.get("text_at", 0.12)) / 0.16
                 if u > 0:
                     sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0
                     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
@@ -277,9 +293,14 @@ def main(bg_src, out):
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(HERE, "..", "sfx", hk["sfx"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
         se = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
         se = se / (np.abs(se).max() + 1e-9) * hk.get("sfx_vol", 0.8)
-        m_ = min(len(se), int(TH * SR))
+        s0_ = int(hk.get("sfx_at", 0.0) * SR)
+        m_ = min(len(se), int(TH * SR) - s0_)
         se = se[:m_] * np.minimum(1, (m_ - np.arange(m_)) / (0.25 * SR))     # タイトルの前に、なめらかに消す
-        a[:m_] += se
+        if hk.get("sfx_duck"):                # 最初の一音の間だけ効果音を下げ、そのあと元の音量へ
+            dv, dl = hk["sfx_duck"]
+            tt_ = (np.arange(m_) + s0_) / SR
+            se = se * np.where(tt_ < dl, dv, np.minimum(1.0, dv + (1 - dv) * (tt_ - dl) / 0.15))
+        a[s0_:s0_ + m_] += se
     elif hk and hk.get("style") == "scene":       # 0.0秒：スマホのバイブ＋着信音で指を止める
         tt = np.arange(int(1.2 * SR)) / SR
         rg = np.zeros_like(tt)
@@ -292,12 +313,28 @@ def main(bg_src, out):
         buzz = np.convolve(rng_.standard_normal(len(tt)), np.ones(200) / 200, "same") * 6 * (np.sin(2 * np.pi * 1.6 * tt) > -0.2)
         rg = (rg + buzz * 0.5) * np.minimum(1, (1.2 - tt) / 0.15)
         a[:len(rg)] += rg[:len(a)] * 0.8
+    if xh is not None and hk.get("first_boost"):     # 最初の一音（「え、」）が効果音に埋もれないように、そこだけ大きく
+        fb, fl = hk["first_boost"]
+        n_ = int(fl * SR)
+        g_ = np.ones(len(xh), np.float32)
+        g_[:n_] = fb
+        g_[n_:n_ + int(0.05 * SR)] = np.linspace(fb, 1, len(g_[n_:n_ + int(0.05 * SR)]))
+        xh = xh * g_ * hk.get("voice_gain", 1.0)
     if xh is not None:
-        h0 = int((0.2 if hk.get("style") == "scene" else 0.05) * SR)
+        h0 = int(hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) * SR)
         a[h0:h0 + len(xh)] += xh[:len(a) - h0] * 1.1
     s0 = int(v0 * SR)
     a[s0:s0 + len(x)] += x[: len(a) - s0]
-    a = a / (np.abs(a).max() + 1e-9) * 0.85
+    if os.environ.get("MIX_DEBUG"):           # 確かめ用：声だけ・効果音だけの音を保存
+        np.save(os.environ["MIX_DEBUG"], np.stack([a, np.zeros_like(a)]))
+    if cfg.get("loudness"):                    # 本編（compose.py：-14 LUFS）と声の大きさをそろえる
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
+        import hcompose as HC
+        HC.SR = SR                              # タイトルの音は 24kHz
+        a = HC.loudness_to(HC.limiter(a.astype(np.float64)), cfg["loudness"])
+        a = np.clip(a, -0.98, 0.98)
+    else:
+        a = a / (np.abs(a).max() + 1e-9) * 0.85
     wp = out + ".wav"
     with wave.open(wp, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

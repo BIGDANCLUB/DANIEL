@@ -337,7 +337,7 @@ def render_video(root, out_png_dir):
     os.makedirs(out_png_dir, exist_ok=True)
     nfr = int(round(TOTAL * FPS))
     rw0 = ST["s05_rewind"]
-    rw1 = ST["s06_why"]
+    rw1 = ST[SCN[SCN.index("s05_rewind") + 1]]
     for i in range(nfr):
         p = os.path.join(out_png_dir, f"c_{i:05d}.jpg")
         t = i / FPS
@@ -490,7 +490,7 @@ def sfx(put):
     rw = st["s05_rewind"]
     put(pop(), rw + 0.02, 0.35)
     put(HC.swish(0.25, 41), rw, 0.15)
-    put(tape_rewind(st["s06_why"] - rw - PAUSE), rw + PAUSE, 1.2)
+    put(tape_rewind(st[SCN[SCN.index("s05_rewind") + 1]] - rw - PAUSE), rw + PAUSE, 1.2)
     # 札の行が出る「ピコン」
     for sc, (k, _, rows) in BOARDS.items():
         if sc not in ST:

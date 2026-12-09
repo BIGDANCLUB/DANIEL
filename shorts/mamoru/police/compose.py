@@ -209,13 +209,13 @@ PAUSE = 1.0      # 巻き戻しのうち、止める秒（残りで一気に戻�
 def rewind_frame(F, t, rw0, rw1):
     """参考元の型：押された直後で止める（明るい灰色・白い枠・「||」・赤い字幕）→「◀◀」で一気に押す前まで戻る。"""
     lt_ = t - rw0
-    n2 = F.nframes("s04_after")
+    n2 = F.nframes("s04b_arrest")
     if lt_ < PAUSE:
-        sc, lf, kind = "s04_after", n2, "pause"
+        sc, lf, kind = "s04b_arrest", n2, "pause"
     else:
         u = min(1.0, (lt_ - PAUSE) / max(0.01, rw1 - rw0 - PAUSE))
         seq = []
-        for name in ("s04_after", "s03_case", "s02_video", "s01_open"):
+        for name in ("s04b_arrest", "s04_after", "s03_case", "s02_video", "s01_open"):
             seq += [(name, f) for f in range(F.nframes(name), 0, -6)]
         sc, lf = seq[min(len(seq) - 1, int(u * (len(seq) - 1)))]
         kind = "rew"

@@ -1,2 +1,2 @@
-{"case": "ニセ警察 ビデオ通話詐欺", "q1": "どうすれば", "q2": "見破れる？", "call": "どうすれば見破れる？", "props": "police", "cards": ["E01", "E02"],
+{"case": "ニセ警察 ビデオ通話詐欺", "q1": "どうすれば", "q2": "見破れる？", "call": "どうすれば見破れる？", "props": "police", "cards": ["E01w", "E02w"],
  "hook": {"dir": "/home/user/frames/mm003/full/s02_video", "f0": 1, "f1": 30, "lines": ["この電話で", "30万円消えた"], "call": "この電話で30万円消えた", "phone": true}}

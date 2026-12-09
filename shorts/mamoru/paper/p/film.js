@@ -62,19 +62,19 @@ const drive = (pts) => (t) => {
 const SC = {
   // ---- 1 つかみ：部屋（引き、右に水無瀬・左に着信の画面）→ 電話に出る（A8 の寄り） ----
   async s01_open() {
-    const w = await room({ poses: ['M95', 'A8'] });
+    const w = await room({ poses: ['M95', 'C1'] });
     const mi = w.minase([MX, MZ], 0); mi.pose = 'M95';
     const tc = cap(1) - 0.1;
     w.useCamera(shots([
       { from: 0, cam: (u) => RIGHT(MX - 0.3 * (1 - u), MZ, 0, 8, 26, 2.7, 9 - 1.2 * u) },
       { from: tc, cam: (u) => CU(MX, MZ, 3.15, 2.5 - 0.12 * u) },
     ]));
-    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[tc, () => { mi.pose = 'A8'; mi.swap('cut'); }]] };
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[tc, () => { mi.pose = 'C1'; mi.swap('cut'); }]] };
   },
   // ---- 2 ビデオ通話：こわがる水無瀬（右）、左にビデオ通話の画面（制服の影・逮捕状：合成） ----
   async s02_video() {
-    const w = await room({ poses: ['A9', 'M71'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'A9';
+    const w = await room({ poses: ['C2', 'M71'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'C2';
     const tc = cap(2) - 0.1;
     w.useCamera(shots([
       { from: 0, cam: (u) => CU(MX, MZ, 3.15, 2.5) },
@@ -85,22 +85,22 @@ const SC = {
   },
   // ---- 3 事件：町を上から（家の並び、日付の札は合成で） ----
   async s03_case() {
-    const w = await town({ poses: ['B3'], people: [[-14, -5.8], [18, -6.2], [30, -5.4]] });
-    const mi = w.minase([-16, WALK], 0); mi.pose = 'B3';
+    const w = await town({ poses: ['D3'], people: [[-14, -5.8], [18, -6.2], [30, -5.4]] });
+    const mi = w.minase([-16, WALK], 0); mi.pose = 'D3';
     mi.path = [[0, -16, WALK], [DUR, -4, WALK]];
     w.useCamera((t) => { const u = ease(t / DUR); return V([lerp(-12, -2, u), 1.5, -5], -0.3 + 0.25 * u, 40 - 6 * u, 46 - 10 * u, [lerp(-14, -5, u), 1.5, WALK]); });
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 4 その後：泣く（胸から上 M57）→ がっくり（A4）。撮影の場面は描かない ----
   async s04_after() {
-    const w = await room({ poses: ['M57', 'A4'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'M57';
+    const w = await room({ poses: ['C3', 'C4'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'C3';
     const tc = cap(4) - 0.1;
     w.useCamera(shots([
       { from: 0, cam: (u) => CU(MX, MZ, 3.0, 1.6 - 0.1 * u) },
       { from: tc, cam: (u) => CU(MX, MZ, 3.15, 2.5 - 0.1 * u) },
     ]));
-    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[tc, () => { mi.pose = 'A4'; mi.swap('cut'); }]] };
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[tc, () => { mi.pose = 'C4'; mi.swap('cut'); }]] };
   },
   // ---- 4b 逮捕：交番の前に影の男2人と警察官（紙の人）。札は合成で ----
   async s04b_arrest() {
@@ -120,8 +120,8 @@ const SC = {
   },
   // ---- 7 本物の警察はビデオ通話で手帳・逮捕状を見せない（右に×のポーズ、左に×のついた画面） ----
   async s07_video() {
-    const w = await room({ poses: ['M34'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'M34';
+    const w = await room({ poses: ['D5'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'D5';
     w.useCamera((t) => RIGHT(MX, MZ, 0.04, 6, 26, 2.6, 7.6 - 0.6 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
@@ -141,69 +141,69 @@ const SC = {
   },
   // ---- 8 警察がお金を振り込ませることはない：銀行の ATM の前（右に×、左に振込画面×） ----
   async s08_money() {
-    const w = await town({ poses: ['M34'], bank: 0, people: [[8, -6.0]] });
-    const mi = w.minase([-2.2, FACADE + 3.0], 0); mi.pose = 'M34';
+    const w = await town({ poses: ['D5'], bank: 0, people: [[8, -6.0]] });
+    const mi = w.minase([-2.2, FACADE + 3.0], 0); mi.pose = 'D5';
     w.useCamera((t) => RIGHT(-2.2, FACADE + 3.0, 0.05, 8, 28, 2.8, 8.6 - 0.6 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 8b 「だれにも言うな」は合図、すぐ家族に話す（部屋に来た家族） ----
   async s08b_secret() {
-    const w = await room({ poses: ['M52', 'B2'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'B2';
+    const w = await room({ poses: ['D6'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'D6';
     RM.familyInRoom(w.H, -2.4, MZ - 0.4);
     w.useCamera((t) => PUSH(0.06, 7, 26, [0.2, MZ, 2.8, 9.5], [0.4, MZ, 2.6, 8])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 9 すぐ電話を切る（右にきっぱり、左に「切る」ボタン） ----
   async s09_hangup() {
-    const w = await room({ poses: ['M80'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'M80';
+    const w = await room({ poses: ['D7'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'D7';
     w.useCamera((t) => RIGHT(MX, MZ, 0, 6, 26, 2.6, 7.2 - 0.5 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 9b 自分で調べた番号か #9110 にかけ直す（交番の前、左に #9110 の画面） ----
   async s09b_call() {
-    const w = await town({ poses: ['M47', 'M102'], koban: 0 });
+    const w = await town({ poses: ['D8', 'M102'], koban: 0 });
     const mi = w.minase([1.6, FACADE + 3.2], 0); mi.pose = 'M102';
     w.useCamera((t) => RIGHT(1.6, FACADE + 3.2, 0.04, 8, 28, 2.8, 8.4 - 0.6 * ease(t / DUR)));
-    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) - 0.1, () => { mi.pose = 'M47'; mi.swap('flip'); }]] };
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) - 0.1, () => { mi.pose = 'D8'; mi.swap('flip'); }]] };
   },
   // ---- 10 「+」から始まる番号には出ない（部屋、左に着信画面） ----
   async s10_number() {
-    const w = await room({ poses: ['M72', 'M34'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'M72';
+    const w = await room({ poses: ['D2', 'D5'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'D2';
     w.useCamera((t) => RIGHT(MX, MZ, -0.03, 6, 26, 2.6, 7.4 - 0.5 * ease(t / DUR)));
-    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) - 0.1, () => { mi.pose = 'M34'; mi.swap('flip'); }]] };
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) - 0.1, () => { mi.pose = 'D5'; mi.swap('flip'); }]] };
   },
   // ---- 10b 振り込んでしまったら、すぐ銀行と警察に（銀行へ急ぐ → 電話） ----
   async s10b_bank() {
-    const w = await town({ poses: ['B3', 'M102'], bank: 0, people: [[-9, -6.0], [9, -5.8]] });
-    const mi = w.minase([-8, WALK], 0); mi.pose = 'B3';
+    const w = await town({ poses: ['D3', 'D4'], bank: 0, people: [[-9, -6.0], [9, -5.8]] });
+    const mi = w.minase([-8, WALK], 0); mi.pose = 'D3';
     mi.path = [[0.1, -8, WALK], [cap(2), -1.2, FACADE + 3.2]];
     w.useCamera((t) => { const u = ease(t / DUR); return Z(lerp(-4.5, -1.0, u), lerp(WALK, FACADE + 3.2, u), 0.06, 9, 30, lerp(3.2, 2.8, u), lerp(12, 7.5, u)); });
-    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) + 0.05, () => { mi.pose = 'M102'; mi.swap('flip'); mi.heading = 0; }]] };
+    return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) + 0.05, () => { mi.pose = 'D4'; mi.swap('flip'); mi.heading = 0; }]] };
   },
   // ---- 11 はずかしくない、早く相談（交番の中のいすで、B6） ----
   async s11_police() {
-    const w = await town({ poses: ['B3', 'B6'], koban: 0, people: [[-12, -6.0], [10, -5.6]] });
+    const w = await town({ poses: ['D3', 'B6'], koban: 0, people: [[-12, -6.0], [10, -5.6]] });
     const PRm = await import('../a/props.js'); PRm.bench(w.H, -0.6, FACADE + 2.9, '#8a6a4a');
     TW.human(w.H, 2.8, FACADE + 2.6, { h: 3.7, coat: '#1f3a6e', legs: '#1f2a44', hair: '#1f2a44' });     // 話を聞く警察官
-    const mi = w.minase([-7, WALK], 0); mi.pose = 'B3';
+    const mi = w.minase([-7, WALK], 0); mi.pose = 'D3';
     mi.path = [[0.2, -7, WALK], [2.2, -0.6, FACADE + 3.3]];
     w.useCamera((t) => { const u = ease(t / DUR); return Z(lerp(-3.5, 0.6, u), lerp(WALK, FACADE + 3.0, u), 0.08, 10, 30, lerp(3.4, 2.9, u), lerp(12, 7.2, u)); });
     return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[2.3, () => { mi.pose = 'B6'; mi.swap('flip'); mi.heading = 0; }]] };
   },
   // ---- 12 しめ：顔のアップ（真剣 → 自信 → こちらを見る） ----
   async s12_face() {
-    const w = await room({ poses: ['M59', 'M64', 'M49'] });
-    const mi = w.minase([MX, MZ + 1.0], 0); mi.pose = 'M59';
+    const w = await room({ poses: ['C5', 'C7', 'C9'] });
+    const mi = w.minase([MX, MZ + 1.0], 0); mi.pose = 'C5';
     w.useCamera(shots([
-      { from: 0, cam: (u) => Z(MX, MZ + 1.0, 0.1 - 0.06 * u, 3, 14, 3.0, 1.55 - 0.08 * u) },
-      { from: cap(2) - 0.1, cam: (u) => Z(MX, MZ + 1.0, -0.05, 3, 14, 3.0, 1.45 - 0.08 * u) },
-      { from: cap(3) - 0.1, cam: (u) => Z(MX, MZ + 1.0, 0, 3, 14, 3.05, 1.3 - 0.06 * u) },
+      { from: 0, cam: (u) => Z(MX, MZ + 1.0, 0.08 - 0.05 * u, 3, 14, 3.1, 2.5 - 0.1 * u) },
+      { from: cap(2) - 0.1, cam: (u) => Z(MX, MZ + 1.0, -0.04, 3, 14, 3.1, 2.4 - 0.1 * u) },
+      { from: cap(3) - 0.1, cam: (u) => Z(MX, MZ + 1.0, 0, 3, 14, 3.15, 2.3 - 0.08 * u) },
     ]));
     return { w, start: () => { mi.stand(); }, actors: [mi],
-      cues: [[cap(2) - 0.1, () => { mi.pose = 'M64'; mi.swap('cut'); }], [cap(3) - 0.1, () => { mi.pose = 'M49'; mi.swap('cut'); }]] };
+      cues: [[cap(2) - 0.1, () => { mi.pose = 'C7'; mi.swap('cut'); }], [cap(3) - 0.1, () => { mi.pose = 'C9'; mi.swap('cut'); }]] };
   },
   // ---- 13 最後：最初の画へ（部屋の引き → 電話の寄り） ----
   async s13_loop() {

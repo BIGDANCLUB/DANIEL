@@ -333,6 +333,12 @@ export async function buildWorld(opts = {}) {
     if (IM[a]) { VIEW[a] = i === 1 ? 'side' : 'front'; BUST[a] = 2.0; }
     if (IM[b]) { VIEW[b] = i === 3 ? 'side' : 'front'; FIX[b] = 3.6 * IM[b].naturalHeight / 416; }
   }
+  // MM-003 の絵：C1〜C9＝腰から上（MINASE_PROMPTS の表C）、D1〜D9＝全身（表D、D3 は右へ歩く横向き）。D は 428px ＝ 立ち姿 3.6
+  for (let i = 1; i <= 9; i++) {
+    const c = `C${i}`, d = `D${i}`;
+    if (IM[c]) { VIEW[c] = 'front'; BUST[c] = 2.0; }
+    if (IM[d]) { VIEW[d] = i === 3 ? 'side' : 'front'; FIX[d] = 3.6 * IM[d].naturalHeight / 428; }
+  }
   for (const [k, v] of Object.entries(VIEW)) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || FIX[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };

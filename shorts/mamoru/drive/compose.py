@@ -165,7 +165,7 @@ def date_box(g, s="6月15日 昼　東京近郊"):
     w = int(f.getlength(s)) + 44
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    x0, y0 = 46, 150
+    x0, y0 = 46, 320          # 上の帯（210〜300）の下に
     d.rounded_rectangle((x0, y0, x0 + w, y0 + 76), 14, fill=(255, 255, 255, 245), outline=(20, 20, 24, 255), width=4)
     d.text((x0 + w // 2, y0 + 38), s, font=f, fill=(15, 15, 18, 255), anchor="mm")
     g.alpha_composite(lay)
@@ -300,6 +300,25 @@ def labels(g, scene, F, lf, t):
                 text(g, (x + 150, y), f"{k + 1}歩", F_MARK, fill=(255, 255, 255), sw=4)
 
 
+TOPBAR_A = "～6月の運転講習 睡眠薬事件について～"          # 冒頭のあと、巻き戻しの前まで
+TOPBAR_B = "～どうすれば睡眠薬を回避できたのか？～"        # 巻き戻しのあと
+
+
+def topbar(g, s):
+    """上の軽い帯：うすい黒の帯に白い字、上下に細い黄色の線。"""
+    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    y0, y1 = 210, 300
+    d.rectangle((0, y0, W, y1), fill=(16, 16, 20, 150))
+    d.rectangle((0, y0, W, y0 + 4), fill=(242, 196, 48, 220))
+    d.rectangle((0, y1 - 4, W, y1), fill=(242, 196, 48, 220))
+    f = cap_font(52)
+    while f.getlength(s) > W - 60 and f.size > 32:
+        f = cap_font(f.size - 2)
+    d.text((W // 2, (y0 + y1) // 2), s, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(14, 14, 16, 255))
+    g.alpha_composite(lay)
+
+
 def render_video(root, out_png_dir):
     F = Frames(root)
     os.makedirs(out_png_dir, exist_ok=True)
@@ -317,6 +336,7 @@ def render_video(root, out_png_dir):
             im, best = F.get(sc, lf)
             g = im.convert("RGBA")
             labels(g, sc, F, best, t)
+            topbar(g, TOPBAR_A if t < rw0 else TOPBAR_B)
             if sc == "s03_case":
                 date_box(g)
             caption(g, t)
@@ -419,8 +439,10 @@ def sfx(put):
     put(heartbeat(3, 0.85), st["s02_drowsy"] + 0.6, 0.6)
     # s04：止まる、札の行
     put(HC.swish(0.6, 40), st["s04_arrest"] + 0.9, 0.3)
-    # 巻き戻し
+    # 巻き戻し：問いのテロップが出る時の、控えめな「ポン」（＋小さなシュッ）
     rw = st["s05_rewind"]
+    put(pop(), rw + 0.02, 0.35)
+    put(HC.swish(0.25, 41), rw, 0.15)
     put(tape_rewind(st["s06_why"] - rw - PAUSE), rw + PAUSE, 1.2)
     # 札の行が出る「ピコン」
     for sc, (k, _, rows) in BOARDS.items():
@@ -452,7 +474,7 @@ def mix():
         if not L.get("wav"):
             continue
         x = HC.read_wav(L["wav"])
-        a = int(L["start"] * SR)
+        a = int((L["start"] + L.get("voice_offset", 0.0)) * SR)
         m = min(n - a, len(x))
         voice[a:a + m] += x[:m]
     fx = np.zeros(n)

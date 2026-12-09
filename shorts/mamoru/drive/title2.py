@@ -205,9 +205,11 @@ def main(bg_src, out):
             # つかみの画：場面のコマを順に流し、少しずつ寄る。帯の見出しは強い一言
             f = hfr[min(len(hfr) - 1, int(t / TH * len(hfr)))]
             im = T.grade(Image.open(os.path.join(hk["dir"], f)).convert("RGB").resize((W, H)))
-            z = 1.0 + 0.06 * t / TH
+            z0, z1 = hk.get("zoom", (1.0, 1.06))
+            z = z0 + (z1 - z0) * t / TH
             zi = im.resize((int(W * z), int(H * z)))
-            g = zi.crop(((zi.width - W) // 2, (zi.height - H) // 3, (zi.width - W) // 2 + W, (zi.height - H) // 3 + H)).convert("RGBA")
+            oy = int((zi.height - H) * hk.get("oy", 1 / 3))
+            g = zi.crop(((zi.width - W) // 2, oy, (zi.width - W) // 2 + W, oy + H)).convert("RGBA")
             if hk.get("style") == "scene":
                 # Gemini の指摘：ポスター風をやめ、動く場面から。帯は出さず、まん中に短く大きな一言をドン
                 import importlib.util
@@ -215,9 +217,11 @@ def main(bg_src, out):
                 PH = importlib.util.module_from_spec(spec); spec.loader.exec_module(PH)
                 sw, sh_ = PH.screen_size()
                 card = PH.phone_card(PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●"))
-                card = card.resize((card.width // PH.S, card.height // PH.S), Image.LANCZOS)
+                sc_ = hk.get("phone_scale", 1.0)
+                card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)
                 sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる
-                g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (40 + int(sh_k), 430))
+                px_, py_ = hk.get("phone_at", (40, 430))
+                g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
                 u = (t - 0.12) / 0.16
                 if u > 0:
                     sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0
@@ -227,7 +231,7 @@ def main(bg_src, out):
                         size = 200
                         while T.head_width(s_, int(size * 1.35)) > W - 80:
                             size -= 4
-                        T.heavy(lay, W / 2, 1060 + k_ * 200, s_, int(size * sc), col, seed=3 + k_)
+                        T.heavy(lay, W / 2, hk.get("text_y", 1060) + k_ * 200, s_, int(size * sc), col, seed=3 + k_)
                     g.alpha_composite(lay)
                 g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
                 continue

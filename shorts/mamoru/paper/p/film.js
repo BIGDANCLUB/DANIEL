@@ -62,9 +62,9 @@ const drive = (pts) => (t) => {
 const SC = {
   // ---- 0 つかみ用：水無瀬（電話中）に寄った画。右に水無瀬、左は着信画面（合成）、引き→ひざ上へ寄る ----
   async s00_hook() {
-    const w = await room({ poses: ['M95'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'M95';
-    w.useCamera((t) => RIGHT(MX, MZ, 0, 5, 24, lerp(2.5, 2.75, ease(t / DUR)), lerp(3.6, 2.7, ease(t / DUR))));
+    const w = await room({ poses: ['C1'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'C1';
+    w.useCamera((t) => CU(MX, MZ, 3.15, lerp(2.75, 2.35, ease(t / DUR))));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 1 つかみ：部屋（引き、右に水無瀬・左に着信の画面）→ 電話に出る（A8 の寄り） ----

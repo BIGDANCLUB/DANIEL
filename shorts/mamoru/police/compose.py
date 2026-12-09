@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
 sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, os.path.join(HERE, "..", "drive"))   # 巻き戻しの問いの字（title.py）
 import hcompose as HC  # noqa: E402
 import make_bgm2  # noqa: E402
 import phone as PH  # noqa: E402

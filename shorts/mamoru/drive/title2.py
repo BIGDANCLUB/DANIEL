@@ -177,7 +177,7 @@ def main(bg_src, out):
         T.CALL = hk["call"]
         xh = T.voice()
         T.CALL = q[0]
-        TH = (0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
+        TH = hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
         hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
         hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
     x = T.voice()
@@ -222,7 +222,7 @@ def main(bg_src, out):
                 sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる
                 px_, py_ = hk.get("phone_at", (40, 430))
                 g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
-                u = (t - 0.12) / 0.16
+                u = (t - hk.get("text_at", 0.12)) / 0.16
                 if u > 0:
                     sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0
                     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
@@ -293,7 +293,7 @@ def main(bg_src, out):
         rg = (rg + buzz * 0.5) * np.minimum(1, (1.2 - tt) / 0.15)
         a[:len(rg)] += rg[:len(a)] * 0.8
     if xh is not None:
-        h0 = int((0.2 if hk.get("style") == "scene" else 0.05) * SR)
+        h0 = int(hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) * SR)
         a[h0:h0 + len(xh)] += xh[:len(a) - h0] * 1.1
     s0 = int(v0 * SR)
     a[s0:s0 + len(x)] += x[: len(a) - s0]

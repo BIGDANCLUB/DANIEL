@@ -493,7 +493,7 @@ def sfx(put):
     put(HC.swish(0.6, 40), st["s04b_arrest"] + 0.9, 0.3)
     # 巻き戻し
     rw = st["s05_rewind"]
-    put(user_se("den_quiz04.mp3"), rw + 0.03, 0.55)      # 問いが出る「デンッ」（ユーザーの素材）
+    put(user_se("hatena_maou.mp3"), rw + 0.03, 0.55)     # 問いが出る「ハテナ？」（ユーザーの素材・魔王魂）
     put(tape_rewind(st[SCN[SCN.index("s05_rewind") + 1]] - rw - PAUSE), rw + PAUSE, 1.2)
     # 札の行が出る「ピコン」
     for sc, (k, _, rows) in BOARDS.items():

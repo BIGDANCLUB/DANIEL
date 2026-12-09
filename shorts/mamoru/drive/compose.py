@@ -165,7 +165,7 @@ def date_box(g, s="6月15日 昼　東京近郊"):
     w = int(f.getlength(s)) + 44
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    x0, y0 = 46, 320          # 上の帯（210〜300）の下に
+    x0, y0 = 46, 410          # 上の帯（2行）の下に
     d.rounded_rectangle((x0, y0, x0 + w, y0 + 76), 14, fill=(255, 255, 255, 245), outline=(20, 20, 24, 255), width=4)
     d.text((x0 + w // 2, y0 + 38), s, font=f, fill=(15, 15, 18, 255), anchor="mm")
     g.alpha_composite(lay)
@@ -300,22 +300,26 @@ def labels(g, scene, F, lf, t):
                 text(g, (x + 150, y), f"{k + 1}歩", F_MARK, fill=(255, 255, 255), sw=4)
 
 
-TOPBAR_A = "～6月の運転講習 睡眠薬事件について～"          # 冒頭のあと、巻き戻しの前まで
-TOPBAR_B = "～どうすれば睡眠薬を回避できたのか？～"        # 巻き戻しのあと
+TOPBAR_A = ("～6月の運転講習", "睡眠薬事件について～")            # 冒頭のあと、巻き戻しの前まで（2行）
+TOPBAR_B = ("～どうすれば", "睡眠薬を回避できたのか？～")        # 巻き戻しのあと、しめの前まで（2行）
+TOPBAR_Y0, TOPBAR_LH = 200, 84
 
 
-def topbar(g, s):
-    """上の軽い帯：うすい黒の帯に白い字、上下に細い黄色の線。"""
+def topbar(g, lines):
+    """上の軽い帯：うすい黒の帯に白い大きな字（2行）、上下に細い黄色の線。"""
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    y0, y1 = 210, 300
-    d.rectangle((0, y0, W, y1), fill=(16, 16, 20, 150))
-    d.rectangle((0, y0, W, y0 + 4), fill=(242, 196, 48, 220))
-    d.rectangle((0, y1 - 4, W, y1), fill=(242, 196, 48, 220))
-    f = cap_font(52)
-    while f.getlength(s) > W - 60 and f.size > 32:
-        f = cap_font(f.size - 2)
-    d.text((W // 2, (y0 + y1) // 2), s, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(14, 14, 16, 255))
+    y0 = TOPBAR_Y0
+    y1 = y0 + 24 + TOPBAR_LH * len(lines)
+    d.rectangle((0, y0, W, y1), fill=(16, 16, 20, 155))
+    d.rectangle((0, y0, W, y0 + 5), fill=(242, 196, 48, 225))
+    d.rectangle((0, y1 - 5, W, y1), fill=(242, 196, 48, 225))
+    size = 72
+    while max(cap_font(size).getlength(s_) for s_ in lines) > W - 60 and size > 40:
+        size -= 2
+    f = cap_font(size)
+    for k, s_ in enumerate(lines):
+        d.text((W // 2, y0 + 12 + TOPBAR_LH * k + TOPBAR_LH // 2), s_, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(14, 14, 16, 255))
     g.alpha_composite(lay)
 
 

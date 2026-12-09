@@ -65,7 +65,9 @@ def build(name):
             t += L["rewind"] + S.GAP
             continue
         chunks = L["text"].split("/")
-        aq = query("".join(chunks), S.SPEAKER, L.get("kana"))
+        READ = getattr(S, "READ", {})                       # 読み方の置きかえ（字幕の文字はそのまま）
+        rd = lambda c: __import__("functools").reduce(lambda a, kv: a.replace(*kv), READ.items(), c)
+        aq = query("".join(rd(c) for c in chunks), S.SPEAKER, L.get("kana"))
         aq.update(speedScale=S.SPEED, pitchScale=S.PITCH, intonationScale=S.INTONATION, prePhonemeLength=0.0,
                   postPhonemeLength=0.05, outputSamplingRate=SR, outputStereo=False)
         wav = post("/synthesis", aq, {"speaker": S.SPEAKER})
@@ -73,7 +75,7 @@ def build(name):
             x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
         ms = moras(aq)
         # 字幕の切れ目：切れ目ごとのモーラ数（単独で読ませた数）を、行の中のモーラ列にあてはめる
-        cnt = [count_morae(c, S.SPEAKER) for c in chunks]
+        cnt = [count_morae(rd(c), S.SPEAKER) for c in chunks]
         voiced = [i for i, (tx, _) in enumerate(ms) if tx != "、"]
         tot = len(voiced)
         scale = tot / max(1, sum(cnt))

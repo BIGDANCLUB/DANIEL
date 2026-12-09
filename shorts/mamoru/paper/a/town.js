@@ -91,6 +91,32 @@ const kobanPaint = (P) => {
   P.glow((gg) => { gg.beginPath(); gg.arc(0, box.y1 + 0.45, 0.32, 0, 7); gg.fill(); });
   P.innerShade('#4a2a14', { alpha: 0.22 });
 };
+// 銀行：石の壁、紺の看板帯に「¥」の丸いしるし、大きなガラス戸、横にATMコーナー
+const bankPaint = (P) => {
+  const { box } = P;
+  P.gradient('#dfe3e6', '#c9cfd4', 0); P.felt(0.6);
+  P.marks('brick', { color: '#a9b1b8', alpha: 0.25, size: 0.9, units: true, width: 1.0 });
+  P.layer(R(box.x0, box.y1 - 1.7, box.x1, box.y1 - 0.5), '#1f3a6e', { lip: 0.8 });
+  P.layer((gg) => { gg.beginPath(); gg.arc(box.x0 + 1.6, box.y1 - 1.1, 0.48, 0, 7); gg.fill(); }, '#e8c33c', { rim: 0.4 });
+  P.layer((gg) => { gg.lineWidth = 0.12; gg.beginPath(); gg.moveTo(box.x0 + 1.35, box.y1 - 0.85); gg.lineTo(box.x0 + 1.6, box.y1 - 1.15); gg.lineTo(box.x0 + 1.85, box.y1 - 0.85); gg.moveTo(box.x0 + 1.6, box.y1 - 1.15); gg.lineTo(box.x0 + 1.6, box.y1 - 1.55); gg.moveTo(box.x0 + 1.38, box.y1 - 1.25); gg.lineTo(box.x0 + 1.82, box.y1 - 1.25); gg.stroke(); }, '#1f3a6e', { shadow: 0 });
+  P.layer((gg) => { gg.fillRect(box.x0 + 2.6, box.y1 - 1.2, box.w - 4.2, 0.18); }, '#f4f1e8', { shadow: 0 });
+  P.layer(R(-2.6, 0.2, 2.6, 4.4), '#dcecf2', { rim: 0.6 });
+  P.glow((gg) => gg.fillRect(-2.5, 0.3, 5.0, 4.0));
+  P.layer(R(-0.06, 0.2, 0.06, 4.4), '#8a949c');
+  P.layer(R(box.x0 + 0.8, 0.2, box.x0 + 3.0, 4.0), '#cfe0e8', { rim: 0.5 });     // ATMコーナーの窓
+  P.innerShade('#5a6470', { alpha: 0.18 });
+};
+const atmPaint = (P) => {
+  const { box } = P;
+  P.gradient('#9aa6b0', '#7c8892', 0); P.felt(0.5);
+  P.layer(R(box.x0 + 0.2, 2.3, box.x1 - 0.2, 3.3), '#2b3540', { rim: 0.4 });
+  P.glow((gg) => gg.fillRect(box.x0 + 0.3, 2.4, box.w - 0.6, 0.8));
+  P.layer((gg) => { for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) gg.fillRect(box.x0 + 0.35 + c * 0.3, 1.4 + r * 0.25, 0.2, 0.16); }, '#e8ecef', { shadow: 0.2 });
+  P.layer(R(box.x1 - 0.7, 1.5, box.x1 - 0.25, 1.62), '#1f2328');
+  P.innerShade('#3a424a', { alpha: 0.25 });
+};
+export const atm = (H, x, z) => H.popup(R(-0.75, 0, 0.75, 3.6), atmPaint, { x, z, yaw: 0 });
+
 const polePaint = (P) => { P.gradient('#9a958c', '#7c776f', 0.5); P.felt(0.6); const { box } = P; P.layer(R(box.x0 - 0.5, box.y1 - 1.6, box.x1 + 0.5, box.y1 - 1.45), '#5a564f'); };
 const signPaint = (P) => { const { box } = P; P.fill('#6a6660'); P.felt(0.5); P.layer((gg) => { gg.beginPath(); gg.arc(0, box.y1 - 0.8, 0.75, 0, 7); gg.fill(); }, '#2f63b8', { rim: 0.4 }); P.layer((gg) => { gg.fillRect(-0.45, box.y1 - 0.92, 0.9, 0.24); }, '#f4f1e8', { shadow: 0 }); };
 const treePaint = (P) => { const { box } = P; P.gradient('#6fa86a', '#4f8a52', 0.3); P.felt(0.9); P.marks('dot', { color: '#3e7044', alpha: 0.4, size: 0.05, density: 0.6 }); P.layer(R(-0.18, box.y0, 0.18, box.y0 + 1.6), '#7a5a3a'); };
@@ -100,7 +126,7 @@ const treePts = (() => { const p = [[-0.18, 0], [0.18, 0], [0.18, 1.6]]; for (le
 export function townDress(H, put, opts = {}) {
   const row = [];
   const W = 7.6;
-  const skip = (x) => [opts.store, opts.koban].some((v) => v != null && Math.abs(x - v) < W);
+  const skip = (x) => [opts.store, opts.koban, opts.bank].some((v) => v != null && Math.abs(x - v) < W);
   const shops = [['#e8d6b8', '#d8452f'], ['#d9e2e4', '#2f6fb0'], ['#efe0c8', '#3e9a5a'], ['#e6d0d0', '#8a4f9a'], ['#dcd6c4', '#e2ad34']];
   let k = 0;
   for (let x = -64; x <= 64; x += W, k++) {
@@ -111,6 +137,7 @@ export function townDress(H, put, opts = {}) {
     row.push(H.popup(R(-W / 2 + 0.15, 0, W / 2 - 0.15, h), house ? housePaint(wall, ['#7a4a3a', '#4a5a7a', '#5a6a4a'][k % 3]) : shopPaint(wall, aw, k % 4 === 1), { x, z: FACADE, yaw: 0, res: 0.7 }));
   }
   if (opts.store != null) row.push(H.popup(R(-7, 0, 7, 7.2), storePaint, { x: opts.store, z: FACADE + 0.2, yaw: 0, res: 0.8 }));
+  if (opts.bank != null) { row.push(H.popup(R(-7, 0, 7, 8.4), bankPaint, { x: opts.bank, z: FACADE + 0.2, yaw: 0, res: 0.8 })); row.push(atm(H, opts.bank - 4.6, FACADE + 1.2)); }
   if (opts.koban != null) row.push(H.popup(R(-3.2, 0, 3.2, 6.0), kobanPaint, { x: opts.koban, z: FACADE + 0.6, yaw: 0, res: 0.9 }));
   // 歩道の電柱・標識・木・自販機
   for (let x = -60, i = 0; x < 60; x += 11, i++) {

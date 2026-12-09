@@ -20,6 +20,7 @@ import { imageCard, prismFold } from 'papercraft/lib/paperkit-3d.js';
 import { Spring } from 'papercraft/lib/paper-motion.js';
 import * as PR from './props.js';
 import * as TW from './town.js';
+import * as RM from './room.js';
 import { createHarness } from 'papercraft/templates/popup-3d/harness.js';
 
 export const S = 2.2;                                   // 1 m = 2.2 単位（人の高さ 3.6）
@@ -48,7 +49,8 @@ export async function buildWorld(opts = {}) {
 
   // ---- 印刷した床 ----
   const edgeZ = (x) => Math.sin(x * 0.07) * 0.05 + Math.sin(x * 0.19 + 1) * 0.03;   // 手で切った紙の切り口
-  if (opts.town) H.printGround(TW.townGround(K));
+  if (opts.room) H.printGround(RM.roomGround());
+  else if (opts.town) H.printGround(TW.townGround(K));
   else H.printGround(({ g, ppu, X, Z, rnd, torn }) => {
     const T = 1.32;
     for (let x = -70; x < 70; x += T) for (let z = 0; z < 40; z += T) {
@@ -111,7 +113,7 @@ export async function buildWorld(opts = {}) {
     P.innerShade(P2.shade(K.tunnelB, -0.6), { alpha: 0.25 });
   };
   const rectPts = (w, h) => [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]];
-  if (opts.tunnel !== false && !opts.town) for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), wallPaint(k + 4), { x: k * 16, z: -9.2, yaw: 0, res: 0.7 });
+  if (opts.tunnel !== false && !opts.town && !opts.room) for (let k = -4; k <= 4; k++) H.popup(rectPts(16.2, 13), wallPaint(k + 4), { x: k * 16, z: -9.2, yaw: 0, res: 0.7 });
   // ---- ホームのうしろの壁（クリームの壁、腰の高さに青い帯）：線路側から見る場面の背景 ----
   const backPaint = (P) => {
     const { box } = P;
@@ -176,6 +178,11 @@ export async function buildWorld(opts = {}) {
   function dress(rays = [], keep = []) {
     const ok = (x, z, r, h) => !PR.sightBlocked(rays, x, z, r, h) && !keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr + r);
     const put = (x, z, r, h, fn) => (ok(x, z, r, h) ? fn() : null);
+    if (opts.room) {      // 紙の部屋：壁・窓・ベッド・机・本棚など
+      RM.roomDress(H, put, opts);
+      people = (opts.people || []).map(([x, z, h, must, yaw], i) => (!must && !ok(x, z, 0.8, 3.6)) ? null : H.popup(personPts(1.3, h || 3.5 - (i % 3) * 0.15), personPaint(...COATS[i % COATS.length]), { x, z, yaw: yaw || 0 }));
+      return;
+    }
     if (opts.town) {      // 紙の町：建物の並び・電柱・木・店、歩く人
       TW.townDress(H, put, opts);
       people = (opts.people || []).map(([x, z, h, must, yaw], i) => (!must && !ok(x, z, 0.8, 3.6)) ? null : H.popup(personPts(1.3, h || 3.5 - (i % 3) * 0.15), personPaint(...COATS[i % COATS.length]), { x, z, yaw: yaw || 0 }));

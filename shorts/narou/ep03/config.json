@@ -326,7 +326,7 @@
   "bgm_xfade": 1.5,
   "engine": "gemini",
   "tts_model": "gemini-3.8-flash-tts",
-  "tts_batch": 12,
+  "tts_batch": 30,
   "tts_common": "日本語の朗読。YouTube の異世界漫画動画。聞き取りやすいテンポ（1秒に約5文字）。間延びはしないこと。",
   "pan": true,
   "clips": true,

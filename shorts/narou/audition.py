@@ -12,10 +12,20 @@ import tts_gemini as tg  # noqa: E402
 MODEL = "gemini-3.8-flash-tts"
 
 ROLES = {
-    "リーネ2": {
-        "text": "下がるな！剣が折れた者は、盾を持って門をふさげ！……あんなにきれいな仕事を見たのは、初めてだったわ。",
-        "style": "18〜20歳くらいに聞こえる若いお姫さま。高くて澄んだ、アニメのヒロインのような声。品があって、凛としているが、かわいらしさもある。戦いでは高い声で張り、ふだんはやわらかく上品に話す。",
-        "voices": ["Leda", "Laomedeia", "Autonoe", "Achernar", "Puck", "Sulafat"],
+    "ユウリ": {
+        "text": "俺はユウリ、十七歳。勇者パーティで、荷物持ちと道具係をしている。……弱点は……くすぐり？",
+        "style": "17歳の少年。素直でまっすぐな、少し高めの若い男の子の声。明るさと誠実さがあり、ツッコミの所は少しとぼける。",
+        "voices": ["Fenrir", "Puck", "Achird", "Zubenelgenubi", "Sadachbia", "Umbriel"],
+    },
+    "ミア": {
+        "text": "ユウリ、おはよう。今日も早いね。……王女様、昨日も来てましたよね。",
+        "style": "18歳の僧侶の女の子。やさしく明るい、かわいらしい声。やきもちを焼くときは、笑顔のまま少しむっとする。",
+        "voices": ["Laomedeia", "Leda", "Aoede", "Callirrhoe", "Despina", "Autonoe"],
+    },
+    "ノクト": {
+        "text": "小さき者。なぜ逃げぬ。……やっと、読んでくれた。三百年、待ってたんだ。",
+        "style": "三百年封印されていた魔王。前半は巨大な竜として、低く太く地の底からひびく声。後半は少年の姿に戻り、泣きながら少し高く弱々しい声で話す。",
+        "voices": ["Iapetus", "Algenib", "Rasalgethi", "Schedar", "Alnilam", "Orus"],
     },
 }
 
@@ -60,25 +70,34 @@ def split2(pcm, rate):
 
 
 def main():
+    """聞きくらべ用の音を作る。2つの声を1回の生成で読ませて（multi-speaker）、回数を半分にする。"""
     from gemini_voice import trim
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     for role, r in ROLES.items():
-        for v in r["voices"]:
-            f = os.path.join(out, f"{role}_{v}.wav")
-            if os.path.exists(f):
-                continue
-            print(role, v, flush=True)
-            prompt = (f"# AUDIO PROFILE\n{r['style']}\n### DIRECTOR'S NOTES\n指示文は読まず、TRANSCRIPT の日本語だけを読み上げること。"
-                      f"\n#### TRANSCRIPT\n{r['text']}")
-            for n in range(3):
+        todo = [v for v in r["voices"] if not os.path.exists(os.path.join(out, f"{role}_{v}.wav"))]
+        style = f"{r['style']}\n指示文は読まず、日本語の文だけを読み上げること。"
+        while todo:
+            pair, todo = todo[:2], todo[2:]
+            print(role, " / ".join(pair), flush=True)
+            if len(pair) == 2:
+                try:
+                    pcm, rate = tts_pair(style, r["text"], *pair)
+                    a, b = split2(pcm, rate)
+                    if tg.plausible(a, rate, r["text"]) and tg.plausible(b, rate, r["text"]):
+                        tg._write(os.path.join(out, f"{role}_{pair[0]}.wav"), trim(a, rate), rate)
+                        tg._write(os.path.join(out, f"{role}_{pair[1]}.wav"), trim(b, rate), rate)
+                        continue
+                    print("  2人分をうまく分けられない → 1人ずつ作る", flush=True)
+                except Exception as e:
+                    if "上限" in str(e):
+                        raise
+                    print("  2人まとめて失敗 → 1人ずつ作る", e, flush=True)
+            for v in pair:
+                prompt = (f"# AUDIO PROFILE\n{r['style']}\n### DIRECTOR'S NOTES\n指示文は読まず、TRANSCRIPT の日本語だけを読み上げること。"
+                          f"\n#### TRANSCRIPT\n{r['text']}")
                 pcm, rate = tg._tts({"model": MODEL, "voice": v}, prompt)
-                pcm = trim(pcm, rate)
-                if tg.plausible(pcm, rate, r["text"]):
-                    break
-                print("  長すぎる（指示まで読んだ）→ 作り直し", flush=True)
-            tg._write(f, pcm, rate)
-
+                tg._write(os.path.join(out, f"{role}_{v}.wav"), trim(pcm, rate), rate)
 
 if __name__ == "__main__":
     main()

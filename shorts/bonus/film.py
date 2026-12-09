@@ -223,6 +223,8 @@ def office(seed=6, people_desks=True, city=True):
     wall = W.mat("office_wall", (0.90, 0.89, 0.86), 0.9)
     W.box((0, 9.0, 0.5), (24, 0.2, 1.0), wall, bevel=0)
     W.box((0, 9.0, 2.85), (24, 0.2, 0.3), wall, bevel=0)
+    W.box((0, 4, 3.05), (24, 24, 0.1), W.mat("ceiling_bright", (0.95, 0.95, 0.93), 0.9, emit=(0.95, 0.94, 0.90), emit_strength=0.7),
+          bevel=0)
     if city:
         W.box((0, 9.35, 1.9), (40, 0.05, 2.0), W.mat("city_light", (0.70, 0.82, 0.95), 0.3, emit=(0.70, 0.82, 0.95), emit_strength=1.6),
               bevel=0)
@@ -366,24 +368,12 @@ def b00_open(nf):
         jump_keys(a1, 1, F_ON + 3, period=r.choice([12, 14, 16]), h=r.uniform(0.15, 0.3), phase=r.randint(0, 12))
         envelope(a1, (0.42, 0.05, 1.95), f"env{k}")
         roots.append(a1)
-    # カメラのすぐ前を、明細を持って走り抜ける人
-    for k in range(9):
-        tk = 0.2 + k * 0.55 + r.uniform(-0.08, 0.08)
-        fk = 1 + tk * FPS
-        cy = open_cam(min(fk, F_ON))[1]
-        y = cy + r.uniform(1.4, 2.6)
-        if y > -1.8:
-            continue
-        sx = 1 if k % 2 else -1
-        sp = r.uniform(2.6, 3.2)
-        way = [(1, -sx * 4 + sx * sp * (1 - fk) / FPS, y), (nf, -sx * 4 + sx * sp * (nf - fk) / FPS, y)]
-        actor(200 + k, worker(r, "happy"), way, nf, period=5)
     # 紙ふぶき（お祝いの気分）
     cols = [(0.95, 0.30, 0.35), (0.98, 0.80, 0.20), (0.30, 0.60, 0.95), (0.40, 0.85, 0.50), (0.98, 0.98, 0.95)]
     for k in range(140):
         o = W.box((0, 0, -5), (0.05, 0.035, 0.002), W.mat(f"confetti{k % 5}", cols[k % 5], 0.5), bevel=0, name=f"cf{k}")
         o.visible_shadow = False
-        x0, y0 = r.uniform(-4, 4), r.uniform(-4, 6)
+        x0, y0 = r.uniform(-4, 4), r.uniform(-1.0, 6)       # カメラの通り道（y<-1）には降らせない（レンズの前をふさぐ）
         z0 = r.uniform(2.2, 4.5)
         sp = r.uniform(0.45, 0.8)
         ph = r.uniform(0, 6.3)

@@ -1,6 +1,8 @@
 """冒頭タイトル（短い版）：最初から帯、⚠はふわっと点滅、下に水無瀬（腰から上・紙の切り絵）：疑問 → 笑顔、
 顔の左右にキーワードの小物（カプセル薬）、背景は本編の場面をうっすら透かす。読み上げが終わったらすぐ本編へ。
-usage: python3 title2.py <背景の画像> <out.mp4> [speaker]"""
+usage: python3 title2.py <背景の画像> <out.mp4> [speaker] [設定.json]
+設定.json：{"case": 事件名, "q1": "どうすれば", "q2": 問い, "call": 読み上げ, "props": "capsule"|"police", "cards": ["T01","T03"]}"""
+import json
 import os
 import subprocess
 import sys
@@ -70,6 +72,74 @@ def chirin():
     return x / (np.abs(x).max() + 1e-9) * 0.5
 
 
+def _font(size):
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(HERE, "..", "..", "fonts", "NotoSansJP[wght].ttf"), size)
+    try:
+        f.set_variation_by_axes([900])
+    except Exception:
+        pass
+    return f
+
+
+def _paper_rim(im, r=10):
+    """小物に紙のふち（クリーム色＋茶色の細い線）をつける。"""
+    a = im.getchannel("A")
+    pad = r + 4
+    big = Image.new("L", (im.width + pad * 2, im.height + pad * 2), 0)
+    big.paste(a, (pad, pad))
+    rim = big.filter(ImageFilter.MaxFilter(r * 2 + 1)).point(lambda v: 255 if v > 100 else 0)
+    line = rim.filter(ImageFilter.MaxFilter(5))
+    out = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    out.paste((*INK, 255), (0, 0), line)
+    out.paste((*PAPER, 255), (0, 0), rim)
+    out.alpha_composite(im, (pad, pad))
+    return out
+
+
+def prop_phone(angle, scale=1.0):
+    """着信中のスマホ（紙の小物）。"""
+    w, h = int(150 * scale), int(270 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), int(26 * scale), fill=(30, 32, 38, 255))
+    d.rounded_rectangle((8 * scale, 8 * scale, w - 8 * scale, h - 8 * scale), int(20 * scale), fill=(48, 64, 104, 255))
+    cx = w // 2
+    d.ellipse((cx - 30 * scale, 60 * scale, cx + 30 * scale, 120 * scale), fill=(160, 166, 180, 255))
+    d.text((cx, 90 * scale), "?", font=_font(int(44 * scale)), fill=(255, 255, 255, 255), anchor="mm")
+    d.rectangle((cx - 44 * scale, 140 * scale, cx + 44 * scale, 150 * scale), fill=(255, 255, 255, 220))
+    d.ellipse((cx - 50 * scale, 200 * scale, cx - 14 * scale, 236 * scale), fill=(226, 60, 60, 255))
+    d.ellipse((cx + 14 * scale, 200 * scale, cx + 50 * scale, 236 * scale), fill=(60, 190, 90, 255))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def prop_badge(angle, scale=1.0):
+    """警察手帳のような黒い手帳（金の記章）。"""
+    w, h = int(170 * scale), int(210 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), int(12 * scale), fill=(40, 26, 20, 255), outline=(14, 10, 8, 255), width=3)
+    cx = w // 2
+    d.ellipse((cx - 46 * scale, 30 * scale, cx + 46 * scale, 122 * scale), fill=(214, 176, 64, 255))
+    d.regular_polygon((cx, 76 * scale, 34 * scale), 5, fill=(168, 128, 40, 255))
+    d.rectangle((24 * scale, 148 * scale, w - 24 * scale, 158 * scale), fill=(214, 176, 64, 220))
+    d.rectangle((24 * scale, 172 * scale, w - 60 * scale, 180 * scale), fill=(214, 176, 64, 170))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def prop_warrant(angle, scale=1.0):
+    """逮捕状のような紙（ニセ物）：白い紙に黒い字と赤い印。"""
+    w, h = int(190 * scale), int(250 * scale)
+    im = Image.new("RGBA", (w, h), (250, 248, 240, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(150, 150, 150, 255), width=2)
+    d.text((w // 2, 42 * scale), "逮捕状", font=_font(int(40 * scale)), fill=(20, 20, 24, 255), anchor="mm")
+    for k in range(6):
+        d.rectangle((24 * scale, (88 + 22 * k) * scale, (w - 24 - 18 * (k % 2)) * scale, (95 + 22 * k) * scale), fill=(120, 120, 124, 255))
+    d.ellipse((w - 74 * scale, h - 64 * scale, w - 24 * scale, h - 14 * scale), outline=(210, 40, 40, 255), width=max(2, int(5 * scale)))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
 def background(src):
     """本編の場面をうっすら：明るく白っぽく、少しぼかす。"""
     im = Image.open(src).convert("RGB").resize((W, H))
@@ -95,6 +165,10 @@ def shadowed(g, card, x, y, sq=1.0, rot=0.0):
 def main(bg_src, out):
     speaker = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     T.SPEAKER = speaker
+    cfg = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}
+    T.CASE = cfg.get("case", T.CASE)
+    T.Q1, T.Q2 = cfg.get("q1", T.Q1), cfg.get("q2", T.Q2)
+    T.CALL = cfg.get("call", T.CALL)
     x = T.voice()
     v0 = 0.12
     vend = v0 + len(x) / SR
@@ -103,9 +177,14 @@ def main(bg_src, out):
     bg = background(bg_src)
     top = T.BAND_Y1 - 20
     hgt = H - top + 40                       # 帯の下いっぱい（腰は画面の下で切れる）
-    cards = {k: paper_card(os.path.join(CUT, f"{k}.png"), hgt) for k in ("T01", "T03")}
-    caps = [(capsule(-28, 0.95), 175, 860, 0.0), (capsule(22, 0.7, (52, 120, 214)), 120, 1130, 1.3),
-            (capsule(18, 0.9, (226, 168, 40)), 905, 820, 0.7), (capsule(-35, 0.7), 960, 1090, 2.1)]
+    ck = cfg.get("cards", ["T01", "T03"])
+    cards = {"Q": paper_card(os.path.join(CUT, f"{ck[0]}.png"), hgt), "A": paper_card(os.path.join(CUT, f"{ck[1]}.png"), hgt)}
+    if cfg.get("props") == "police":
+        caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_badge(16, 0.8), 130, 1160, 1.3),
+                (prop_warrant(12, 0.95), 915, 860, 0.7), (prop_phone(-20, 0.7), 965, 1150, 2.1)]
+    else:
+        caps = [(capsule(-28, 0.95), 175, 860, 0.0), (capsule(22, 0.7, (52, 120, 214)), 120, 1130, 1.3),
+                (capsule(18, 0.9, (226, 168, 40)), 905, 820, 0.7), (capsule(-35, 0.7), 960, 1090, 2.1)]
     tmp = out + "_frames"
     os.makedirs(tmp, exist_ok=True)
     tswap = v0 + (vend - v0) * 0.55             # 解決の顔：読み上げの半ばすぎ（「飲まされない」のあたり）で
@@ -120,7 +199,7 @@ def main(bg_src, out):
         for c, cx, cy, ph in caps:
             g.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2 + 14 * np.sin(t * 3 + ph))))
         # 水無瀬：疑問（T01）→ 笑顔（T03）。切りかえは紙をめくるように横につぶれて、はずむ
-        key = "T01" if t < tswap else "T03"
+        key = "Q" if t < tswap else "A"
         sq, rot, lift = 1.0, -1.6 * np.sin(min(1, t / 0.4) * np.pi / 2), 0
         if abs(t - tswap) < 0.09:
             sq = max(0.05, abs(t - tswap) / 0.09)

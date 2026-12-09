@@ -1,4 +1,5 @@
-"""MM-002 の合成（MM-001 の型）：3Dの画（540x960）を 1080x1920 に広げ、字幕・巻き戻し・目印をのせ、声・BGM・効果音を混ぜる。
+"""MM-003 の合成（MM-002 の型）。左にスマホの画面（紙の小物）を重ねる。
+：3Dの画（540x960）を 1080x1920 に広げ、字幕・巻き戻し・目印をのせ、声・BGM・効果音を混ぜる。
 usage: python3 compose.py frames_root out.mp4
 - 字幕：画面の真ん中より少し下に、1〜2語ずつ。白い文字・黒いふち。危ない場面（red）は赤い文字・白いふち。
 - 巻き戻し（s03）：s02→s01 の画を逆に速く流す。少し小さくして角の丸い白い枠、上に「◀◀」、青みがかった灰色、横の線のノイズ。
@@ -18,6 +19,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import hcompose as HC  # noqa: E402
 import make_bgm2  # noqa: E402
+import phone as PH  # noqa: E402
 
 W, H = 1080, 1920
 FPS = 30
@@ -126,7 +128,7 @@ def text(g, xy, s, f, fill=(255, 255, 255), stroke=(20, 20, 24), sw=4, shadow=Tr
     g.alpha_composite(lay)
 
 
-KEYWORDS = {"否認している", "薬を疑う", "もどらない", "警察へ", "見つかった", "疑っていい", "もう飲まない", "降りる", "捨てずに", "ひとりにしないで"}     # 参考元のように、大事な言葉は赤
+KEYWORDS = {"ぜったいにない", "詐欺", "詐欺の合図", "電話を切る", "出ない", "はずかしくない", "見せない"}     # 参考元のように、大事な言葉は赤
 RED = (226, 36, 56)     # 参考元の赤（黒いふち）
 
 
@@ -159,7 +161,7 @@ def caption(g, t):
         draw_cap(g, L, s)
 
 
-def date_box(g, s="6月15日 昼　東京近郊"):
+def date_box(g, s="1月　三重県"):
     """左上の時間の札（白い角丸の箱に黒い太字）。"""
     f = font(46, 900)
     w = int(f.getlength(s)) + 44
@@ -199,13 +201,13 @@ PAUSE = 1.0      # 巻き戻しのうち、止める秒（残りで一気に戻�
 def rewind_frame(F, t, rw0, rw1):
     """参考元の型：押された直後で止める（明るい灰色・白い枠・「||」・赤い字幕）→「◀◀」で一気に押す前まで戻る。"""
     lt_ = t - rw0
-    n2 = F.nframes("s04_arrest")
+    n2 = F.nframes("s04b_arrest")
     if lt_ < PAUSE:
-        sc, lf, kind = "s04_arrest", n2, "pause"
+        sc, lf, kind = "s04b_arrest", n2, "pause"
     else:
         u = min(1.0, (lt_ - PAUSE) / max(0.01, rw1 - rw0 - PAUSE))
         seq = []
-        for name in ("s04_arrest", "s03_case", "s02_drowsy", "s01_open"):
+        for name in ("s04b_arrest", "s04_after", "s03_case", "s02_video", "s01_open"):
             seq += [(name, f) for f in range(F.nframes(name), 0, -6)]
         sc, lf = seq[min(len(seq) - 1, int(u * (len(seq) - 1)))]
         kind = "rew"
@@ -225,7 +227,7 @@ def rewind_frame(F, t, rw0, rw1):
     return g
 
 
-REWIND_Q = ("どうすれば", "睡眠薬を回避できたのか？")
+REWIND_Q = ("どうすれば", "ニセ警察を見破れたのか？")
 
 
 def rewind_question(g, lt):
@@ -245,11 +247,10 @@ def rewind_question(g, lt):
 
 
 BOARDS = {   # 場面：(出す字幕の番号, 見出し, [(項目, 答え)])
-    "s04_arrest": (4, "講師の男", [("12月", "逮捕"), ("容疑", "否認")]),
-    "s07_choose": (1, "講習をえらぶ", [("会社の実態", "○"), ("口コミ", "○"), ("女性の講師", "○")]),
-    "s07b_share": (1, "家族に伝える", [("日時", "○"), ("講師の名前", "○"), ("車のナンバー", "○")]),
-    "s08_bottle": (1, "飲み物", [("自分で買った", "○"), ("ふたが開いていない", "○"), ("人からもらった", "×")]),
-    "s11_police": (4, "薬の検査", [("早いほど", "見つかる"), ("この女性", "翌日に検出")]),
+    "s04b_arrest": (4, "詐欺グループの男", [("11月", "2人 再逮捕"), ("拠点", "海外")]),
+    "s08b_secret": (1, "詐欺の合図", [("だれにも言うな", "×"), ("今すぐ振り込め", "×"), ("LINEで話そう", "×")]),
+    "s10b_bank": (1, "振り込んでしまったら", [("銀行", "すぐ連絡"), ("警察", "すぐ連絡")]),
+    "s11_police": (1, "相談先", [("警察の相談", "#9110"), ("いますぐ", "110")]),
 }
 
 
@@ -300,8 +301,8 @@ def labels(g, scene, F, lf, t):
                 text(g, (x + 150, y), f"{k + 1}歩", F_MARK, fill=(255, 255, 255), sw=4)
 
 
-TOPBAR_A = ("～6月の運転講習", "睡眠薬事件について～")            # 冒頭のあと、巻き戻しの前まで（2行）
-TOPBAR_B = ("～どうすれば", "睡眠薬を回避できたのか？～")        # 巻き戻しのあと、しめの前まで（2行）
+TOPBAR_A = ("～今年1月の", "ニセ警察詐欺事件について～")            # 冒頭のあと、巻き戻しの前まで（2行）
+TOPBAR_B = ("～どうすれば", "ニセ警察を見破れたのか？～")        # 巻き戻しのあと、しめの前まで（2行）
 TOPBAR_Y0, TOPBAR_LH = 200, 84
 
 
@@ -340,6 +341,7 @@ def render_video(root, out_png_dir):
             im, best = F.get(sc, lf)
             g = im.convert("RGBA")
             labels(g, sc, F, best, t)
+            PH.overlay(g, sc, t, ST, cap_t)
             if t < ST["s12_face"]:                    # 「親切そうな1杯こそ」（しめ）からは帯なし
                 topbar(g, TOPBAR_A if t < rw0 else TOPBAR_B)
             if sc == "s03_case":
@@ -430,21 +432,53 @@ def heartbeat(n=4, every=0.9):
     return HC.lp_fast(out, 600)
 
 
+def ring(dur=1.6, seed=0):
+    """やわらかい着信音（2音のくり返し）＋小さなバイブ。"""
+    t = np.arange(int(dur * SR)) / SR
+    x = np.zeros_like(t)
+    for k in range(int(dur / 0.4) + 1):
+        for j, f in enumerate((988, 784)):
+            a0 = k * 0.4 + j * 0.12
+            m = (t >= a0) & (t < a0 + 0.11)
+            tt = t[m] - a0
+            x[m] += np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.06) * 0.25
+    buzz = HC.lp_fast(HC.noise(dur, seed), 160) * (np.sin(2 * np.pi * 1.25 * t) > 0) * 1.2
+    return HC.lp_fast(x + buzz, 3000) * np.minimum(1, (dur - t) / 0.1)
+
+
+def dtmf(n=5, every=0.22):
+    out = []
+    pairs = ((941, 1209), (852, 1477), (697, 1209), (697, 1209), (941, 1336))
+    for k in range(n):
+        f1, f2 = pairs[k % len(pairs)]
+        t = np.arange(int(0.12 * SR)) / SR
+        out.append((np.sin(2 * np.pi * f1 * t) + np.sin(2 * np.pi * f2 * t)) * 0.08 * np.minimum(1, (0.12 - t) / 0.02))
+        out.append(np.zeros(int((every - 0.12) * SR)))
+    return HC.lp_fast(np.concatenate(out), 3000)
+
+
+def connect():
+    """ビデオ通話がつながる「ポロン」。"""
+    t = np.arange(int(0.5 * SR)) / SR
+    x = np.sin(2 * np.pi * 660 * t) * np.exp(-t / 0.12) * (t < 0.2) + np.sin(2 * np.pi * 990 * (t - 0.15)) * np.exp(-np.maximum(t - 0.15, 0) / 0.15) * (t >= 0.15)
+    return x * 0.3
+
+
 def sfx(put):
     st = ST
-    put(HC.lp_fast(HC.noise(TOTAL, 1), 300) * 0.3, 0.0, 0.3)            # 町の空気（遠くの車）
-    # 車の中の場面：エンジンのうなり
-    for a, b in (("s01_open", "s05_rewind"), ("s13_loop", None)):
-        t0 = st[a]; t1 = st[b] if b else TOTAL
-        put(hum(t1 - t0, 7), t0, 0.8)
-    # s01：コップを受け取る「コト」
-    put(HC.swish(0.4, 11), cap_t("s01_open", 3) + 0.3, 0.35)
-    put(HC.lp_fast(HC.clack(12), 1800), cap_t("s01_open", 4) + 0.1, 0.5)
-    # s02：眠気（ゆっくりした心臓の音）
-    put(heartbeat(3, 0.85), st["s02_drowsy"] + 0.6, 0.6)
-    # s04：止まる、札の行
-    put(HC.swish(0.6, 40), st["s04_arrest"] + 0.9, 0.3)
-    # 巻き戻し：問いのテロップが出る時の、控えめな「ポン」（＋小さなシュッ）
+    put(HC.lp_fast(HC.noise(TOTAL, 1), 300) * 0.25, 0.0, 0.3)          # 部屋・町の空気
+    # s01：知らない番号から着信
+    put(ring(1.8, 3), st["s01_open"] + 0.05, 0.55)
+    # s02：ビデオ通話がつながる
+    put(connect(), cap_t("s02_video", 2), 0.5)
+    put(HC.swish(0.4, 21), cap_t("s02_video", 4) - 0.1, 0.25)
+    # s03：ズンと重い一音
+    put(HC.lp_fast(HC.thud(31, 60, 0.4), 500), cap_t("s03_case", 4), 0.6)
+    # s04：また電話
+    put(ring(1.0, 4), cap_t("s04_after", 1), 0.4)
+    # s04b：札
+    put(HC.swish(0.6, 40), st["s04b_arrest"] + 0.9, 0.3)
+    # 巻き戻し
     rw = st["s05_rewind"]
     put(pop(), rw + 0.02, 0.35)
     put(HC.swish(0.25, 41), rw, 0.15)
@@ -454,22 +488,23 @@ def sfx(put):
         tb = cap_t(sc, k) - 0.1 - 0.4
         for j in range(len(rows)):
             put(HC.ding() * 0.6, tb + 0.5 + 0.7 * j, 0.45)
-    # s09：車が止まる → ドアを閉める「バタン」（こもった音）→ お店へ歩く
-    a = st["s09_stop"]
-    put(hum(cap_t("s09_stop", 4) + 0.3 - a, 9), a, 0.7)
-    put(HC.lp_fast(HC.thud(91, 90, 0.25), 900), cap_t("s09_stop", 5) - 0.15, 0.7)
-    steps(put, cap_t("s09_stop", 5), st["s10_call"], 0.45, 0.3, 92)
-    # s10：電話の呼び出し音（やわらかい）、あとずさり
-    put(beep(2, 640, 0.35, 0.3), st["s10_call"] + 0.5, 0.35)
-    steps(put, cap_t("s10_call", 4), cap_t("s10_call", 4) + 0.9, 0.45, 0.3, 100)
-    # s10b：タクシーが来て止まる
-    put(hum(cap_t("s10b_pickup", 2) + 0.5 - st["s10b_pickup"], 13), st["s10b_pickup"], 0.6)
-    # s09b：ドアを閉める
-    put(HC.lp_fast(HC.thud(95, 90, 0.25), 900), cap_t("s09b_key", 4), 0.6)
+    # スマホ画面の ✕ が出る「ポン」
+    for sc, k in (("s07_video", 4), ("s07b_line", 3), ("s07c_check", 4), ("s08_money", 3), ("s10_number", 2)):
+        put(pop(), cap_t(sc, k), 0.35)
+    # s09：電話を切る「プツッ」
+    put(beep(1, 520, 0.12, 0.05), cap_t("s09_hangup", 3) + 0.2, 0.4)
+    # s09b：番号を押す
+    put(dtmf(5), cap_t("s09b_call", 2), 0.6)
+    # s10：着信を無視
+    put(ring(1.6, 5), st["s10_number"] + 0.1, 0.4)
+    # s10b：銀行へ急ぐ
+    steps(put, st["s10b_bank"] + 0.2, st["s10b_bank"] + 2.0, 0.4, 0.3, 102)
     # s11：交番へ歩く
-    steps(put, st["s11_police"] + 0.2, st["s11_police"] + 2.4, 0.45, 0.35, 110)
+    steps(put, st["s11_police"] + 0.2, st["s11_police"] + 2.2, 0.45, 0.35, 110)
     # s12：しめの「チン」
     put(HC.ding(), cap_t("s12_face", 2), 0.4)
+    # s13：最初と同じ着信（ループ）
+    put(ring(1.4, 6), st["s13_loop"] + 0.05, 0.45)
 
 
 def mix():
@@ -492,7 +527,7 @@ def mix():
         fx[a:a + m] += x[:m] * vol
 
     sfx(put)
-    bgm = make_bgm2.make(TOTAL, hits=(ST["s02_drowsy"],))
+    bgm = make_bgm2.make(TOTAL, hits=(ST["s03_case"],))
     bgm = bgm[:n] if len(bgm) >= n else np.concatenate([bgm, np.zeros(n - len(bgm))])
     # 声が出ている間は BGM を少し下げる
     env = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")

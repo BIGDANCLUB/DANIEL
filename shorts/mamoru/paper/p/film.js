@@ -132,11 +132,11 @@ const SC = {
     w.useCamera((t) => RIGHT(MX, MZ, -0.04, 6, 26, 2.6, 7.4 - 0.5 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
-  // ---- 7c ビデオ通話で「身体検査」はない（A6 手でことわる、寄り） ----
+  // ---- 7c ビデオ通話で「身体検査」はない（右に身がまえる M97、左に×のついた画面：合成） ----
   async s07c_check() {
-    const w = await room({ poses: ['A6'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'A6';
-    w.useCamera((t) => CU(MX, MZ, 3.15, 2.6 - 0.15 * ease(t / DUR)));
+    const w = await room({ poses: ['M97'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'M97';
+    w.useCamera((t) => RIGHT(MX, MZ, 0.03, 6, 26, 2.6, 7.4 - 0.5 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 8 警察がお金を振り込ませることはない：銀行の ATM の前（右に×、左に振込画面×） ----

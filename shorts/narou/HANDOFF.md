@@ -77,4 +77,8 @@
   吹き出しの位置を tools/face_pos.py（Gemini で顔の位置）で直した。動く絵なし版：shorts/release/NAROU-ep01-static.mp4（20.6分）
   - H3 は PC 側のセッションで（Remote Control のフォルダは「クラウドには使わせない」状態だった）。手順は ep01/h3/README.md
   - BGM は仮（ファンタジー向けの曲があれば入れかえ）
+- 2026-12-08：第2話。絵186枚を取りこみ（Google ドライブ 1Kv2S9V_WcXDWpQ0WXFzqbznRcZQg9J-N）。声（リーネ Puck・竜王 Iapetus）、吹き出し位置、サムネ A/B/C、題名・概要欄、H3 計画（28本）
+  - 動く絵なし版：shorts/release/NAROU-ep02-static.mp4（19.9分）
+  - render.py：縦書きの列で1〜2文字だけ次の列に残らないよう、3文字までのはみ出しは折らない（VERSION を上げて全部書き出し直した）
+  - 次：PC 側で H3（ep02/h3/README.md）→ clips を取りこみ → 書き出し直し
 - 次（古いメモ）：ユーザーが台本を確認 → 道具（story.py など）を narou にコピーして声 → 時間割 → H3 計画

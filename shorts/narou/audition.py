@@ -20,7 +20,7 @@ ROLES = {
     "ミア": {
         "text": "ユウリ、おはよう。今日も早いね。……王女様、昨日も来てましたよね。",
         "style": "18歳の僧侶の女の子。やさしく明るい、かわいらしい声。やきもちを焼くときは、笑顔のまま少しむっとする。",
-        "voices": ["Laomedeia", "Leda", "Aoede", "Callirrhoe", "Despina", "Autonoe"],
+        "voices": ["Laomedeia", "Aoede", "Callirrhoe", "Despina", "Autonoe", "Sulafat"],
     },
     "ノクト": {
         "text": "小さき者。なぜ逃げぬ。……やっと、読んでくれた。三百年、待ってたんだ。",

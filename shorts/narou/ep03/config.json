@@ -7,12 +7,12 @@
   "fps": 30,
   "voices": {
     "N": {
-      "gemini": "Fenrir",
+      "gemini": "Puck",
       "name": "ユウリ（語り）",
       "style": "# AUDIO PROFILE\n17歳の少年。素直でまっすぐな、少し高めの若い声。\n## THE SCENE\n異世界の物語を一人称（俺）で語る YouTube の漫画動画。\n### DIRECTOR'S NOTES\n明るさと誠実さのある語り。ツッコミの所は少しとぼけて、つらい所はしんみりと。聞き取りやすく、はっきり。"
     },
     "ユウリ": {
-      "gemini": "Fenrir",
+      "gemini": "Puck",
       "name": "ユウリ（セリフ）",
       "style": "# AUDIO PROFILE\n17歳の少年。素直でやさしい。ふだんは控えめ、ここ一番では芯の強い声。"
     },
@@ -37,7 +37,7 @@
       "style": "# AUDIO PROFILE\n18歳の女の子。やさしく明るい、かわいらしい声。やきもちを焼くときは少しむっとする。"
     },
     "セレス": {
-      "gemini": "Puck",
+      "gemini": "Leda",
       "name": "セレス（王女）",
       "style": "# AUDIO PROFILE\n17歳の王女。高くて澄んだ、アニメのお姫さまのような上品な声。"
     },

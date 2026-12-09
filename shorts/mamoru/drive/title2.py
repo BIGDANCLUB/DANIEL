@@ -183,7 +183,7 @@ def main(bg_src, out):
     x = T.voice()
     v0 = TH + 0.08
     vend = v0 + len(x) / SR
-    dur = vend + 0.45                        # 言い終わったら、すぐ本編へ
+    dur = vend + cfg.get("tail", 0.45)       # 言い終わったら、すぐ本編へ
     n = int(round(dur * FPS))
     bg = background(bg_src)
     top = T.BAND_Y1 - 20

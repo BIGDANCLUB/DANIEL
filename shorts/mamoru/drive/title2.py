@@ -327,7 +327,14 @@ def main(bg_src, out):
     a[s0:s0 + len(x)] += x[: len(a) - s0]
     if os.environ.get("MIX_DEBUG"):           # 確かめ用：声だけ・効果音だけの音を保存
         np.save(os.environ["MIX_DEBUG"], np.stack([a, np.zeros_like(a)]))
-    a = a / (np.abs(a).max() + 1e-9) * 0.85
+    if cfg.get("loudness"):                    # 本編（compose.py：-14 LUFS）と声の大きさをそろえる
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
+        import hcompose as HC
+        HC.SR = SR                              # タイトルの音は 24kHz
+        a = HC.loudness_to(HC.limiter(a.astype(np.float64)), cfg["loudness"])
+        a = np.clip(a, -0.98, 0.98)
+    else:
+        a = a / (np.abs(a).max() + 1e-9) * 0.85
     wp = out + ".wav"
     with wave.open(wp, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

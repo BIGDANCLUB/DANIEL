@@ -1,0 +1,336 @@
+{
+  "title": "取扱説明書",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "gemini": "Fenrir",
+      "name": "ユウリ（語り）",
+      "style": "# AUDIO PROFILE\n17歳の少年。素直でまっすぐな、少し高めの若い声。\n## THE SCENE\n異世界の物語を一人称（俺）で語る YouTube の漫画動画。\n### DIRECTOR'S NOTES\n明るさと誠実さのある語り。ツッコミの所は少しとぼけて、つらい所はしんみりと。聞き取りやすく、はっきり。"
+    },
+    "ユウリ": {
+      "gemini": "Fenrir",
+      "name": "ユウリ（セリフ）",
+      "style": "# AUDIO PROFILE\n17歳の少年。素直でやさしい。ふだんは控えめ、ここ一番では芯の強い声。"
+    },
+    "子ユウリ": {
+      "gemini": "Leda",
+      "name": "子どものユウリ",
+      "style": "# AUDIO PROFILE\n7歳の男の子。眠そうで、甘えた声。"
+    },
+    "カイゼル": {
+      "gemini": "Enceladus",
+      "name": "カイゼル（勇者）",
+      "style": "# AUDIO PROFILE\n20歳の勇者。いばった、人を見下す若い男性の声。大笑いする。追いつめられると情けなく裏返る。大げさに。"
+    },
+    "ドルマン": {
+      "gemini": "Schedar",
+      "name": "ドルマン（宰相）",
+      "style": "# AUDIO PROFILE\n55歳くらいの宰相。低く冷たく、感情を見せない男性の声。追いつめられるとわめく。"
+    },
+    "ミア": {
+      "gemini": "Laomedeia",
+      "name": "ミア（僧侶）",
+      "style": "# AUDIO PROFILE\n18歳の女の子。やさしく明るい、かわいらしい声。やきもちを焼くときは少しむっとする。"
+    },
+    "セレス": {
+      "gemini": "Puck",
+      "name": "セレス（王女）",
+      "style": "# AUDIO PROFILE\n17歳の王女。高くて澄んだ、アニメのお姫さまのような上品な声。"
+    },
+    "ノクト": {
+      "gemini": "Iapetus",
+      "name": "ノクト（魔王）",
+      "style": "# AUDIO PROFILE\n竜の姿のときは低く太い、地の底からひびく声。少年の姿のときも同じ人物（声の高さは指示に合わせる）。さみしがりや。"
+    },
+    "マルタ": {
+      "gemini": "Gacrux",
+      "name": "マルタ（祖母）",
+      "style": "# AUDIO PROFILE\n75歳くらいのおばあさん。やさしくて、少しきびしい、あたたかい声。"
+    },
+    "国王": {
+      "gemini": "Algieba",
+      "name": "国王",
+      "style": "# AUDIO PROFILE\n50代後半の国王。重みのある、疲れた、でも温かい声。"
+    },
+    "ガルド": {
+      "gemini": "Alnilam",
+      "name": "ガルド（戦士）",
+      "style": "# AUDIO PROFILE\n25歳の大男の戦士。がさつで大きな声。"
+    },
+    "エルザ": {
+      "gemini": "Despina",
+      "name": "エルザ（魔法使い）",
+      "style": "# AUDIO PROFILE\n22歳の女性魔法使い。つんとした、冷たい声。"
+    },
+    "神官": {
+      "gemini": "Rasalgethi",
+      "name": "神官",
+      "style": "# AUDIO PROFILE\n中年の神官。気まずそうな、もごもごした声。"
+    },
+    "宮廷魔術師": {
+      "gemini": "Rasalgethi",
+      "name": "宮廷魔術師",
+      "style": "# AUDIO PROFILE\n年老いた魔術師。しわがれた、あきらめた声。"
+    },
+    "村人": {
+      "gemini": "Algenib",
+      "name": "村人",
+      "style": "# AUDIO PROFILE\n中年の農夫。素朴な声。"
+    },
+    "おばあさん": {
+      "gemini": "Gacrux",
+      "name": "村のおばあさん",
+      "style": "# AUDIO PROFILE\n村のおばあさん。のんびりした、ありがたそうな声。"
+    },
+    "パン屋": {
+      "gemini": "Alnilam",
+      "name": "パン屋",
+      "style": "# AUDIO PROFILE\n陽気なパン屋のおじさん。豪快な声。"
+    },
+    "町の人": {
+      "gemini": "Achird",
+      "name": "町の人",
+      "style": "# AUDIO PROFILE\n王都の若い男性。にぎやかな声。"
+    },
+    "騎士": {
+      "gemini": "Orus",
+      "name": "騎士",
+      "style": "# AUDIO PROFILE\n若い騎士。はきはきした声。"
+    },
+    "子ども": {
+      "gemini": "Leda",
+      "name": "子ども",
+      "style": "# AUDIO PROFILE\n小さな男の子。素直な声。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "local/hi_dungeon3_f.mp3",
+      "from": null,
+      "memo": "つらい場面"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "at_img": "A05_noct_sky",
+      "memo": "魔王の出現"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "at_img": "A09_manual_open",
+      "memo": "説明書が開く（神秘）"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "at_img": "B01_kingdom_view",
+      "memo": "日常"
+    },
+    {
+      "file": "local/hi_dungeon.mp3",
+      "from": "遺跡の扉",
+      "memo": "遺跡"
+    },
+    {
+      "file": "local/hi_town86.mp3",
+      "at_img": "D21_parade",
+      "memo": "パレード"
+    },
+    {
+      "file": "local/hi_movie255.mp3",
+      "from": "宰相の命令",
+      "memo": "陰謀"
+    },
+    {
+      "file": "local/hi_dungeon3_f.mp3",
+      "from": "追放",
+      "memo": "追放"
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "ばあちゃんの家",
+      "memo": "回想"
+    },
+    {
+      "file": "local/hi_piano_free2.mp3",
+      "at_img": "G14_marta_bed",
+      "memo": "ばあちゃんの最期"
+    },
+    {
+      "file": "local/hi_movie16.mp3",
+      "from": "読み手の記録",
+      "memo": "真相"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": "故障かな？と思ったら",
+      "memo": "村を助ける"
+    },
+    {
+      "file": "local/hi_marimba-free3.mp3",
+      "from": "逆さの聖剣",
+      "memo": "勇者の失敗（コミカル）"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "at_img": "J17_mia_letter",
+      "memo": "ミアが来る"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "from": "御前試合",
+      "memo": "御前試合（コミカル）"
+    },
+    {
+      "file": "local/hi_marimba-free1.mp3",
+      "from": "説明書屋",
+      "memo": "説明書屋（楽しい）"
+    },
+    {
+      "file": "local/hi_boss2.mp3",
+      "from": "市場のゴーレム",
+      "memo": "ゴーレム（危機）"
+    },
+    {
+      "file": null,
+      "at_img": "L18_golem_stop",
+      "memo": "止まる瞬間の無音"
+    },
+    {
+      "file": "local/hi_town86.mp3",
+      "at_img": "L22_crowd_cheer",
+      "memo": "歓声"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "from": "勇者の仕返し",
+      "memo": "仕返し（コミカル）"
+    },
+    {
+      "file": "local/hi_ambient43.mp3",
+      "from": "眠り姫の呪い",
+      "memo": "お城・眠り姫"
+    },
+    {
+      "file": "local/hi_movie255.mp3",
+      "at_img": "M17_curse_manual",
+      "memo": "呪いの説明書（緊迫）"
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "at_img": "M25_seres_wake",
+      "memo": "目を覚ます"
+    },
+    {
+      "file": "local/hi_ambient73_free.mp3",
+      "from": "王女の願い",
+      "memo": "バルコニー"
+    },
+    {
+      "file": "local/hi_dungeon7.mp3",
+      "from": "封印石",
+      "memo": "捕らわれる"
+    },
+    {
+      "file": "local/hi_dungeon57.mp3",
+      "at_img": "O09_kaiser_temple",
+      "memo": "神殿"
+    },
+    {
+      "file": "local/hi_boss11.mp3",
+      "at_img": "O17_crack_light",
+      "memo": "封印がやぶれる"
+    },
+    {
+      "file": "local/hi_boss23.mp3",
+      "from": "魔王ノクト",
+      "memo": "魔王"
+    },
+    {
+      "file": "local/hi_ambient6.mp3",
+      "at_img": "P10_fourth_page",
+      "memo": "四段目の説明書"
+    },
+    {
+      "file": "local/hi_piano_free2.mp3",
+      "at_img": "P15_yuri_understand",
+      "memo": "さみしかった番人"
+    },
+    {
+      "file": null,
+      "at_img": "P20_yuri_tickle",
+      "memo": "くすぐる前の無音"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "at_img": "P21_noct_laugh",
+      "memo": "大笑い"
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "at_img": "P24_noct_cry",
+      "memo": "やっと読んでくれた"
+    },
+    {
+      "file": "local/hi_piano_free2.mp3",
+      "from": "三百年前の友だち",
+      "memo": "三百年前"
+    },
+    {
+      "file": "local/hi_movie255.mp3",
+      "from": "宰相の説明書",
+      "memo": "裁き（追いつめる）"
+    },
+    {
+      "file": null,
+      "at_img": "Q16_read_page3",
+      "memo": "決定的な一行の前の無音"
+    },
+    {
+      "file": "local/hi_boss11.mp3",
+      "at_img": "Q21_knights_go",
+      "memo": "証拠"
+    },
+    {
+      "file": "local/hi_mystery_free.mp3",
+      "at_img": "Q24_dorman_kneel",
+      "memo": "ざまぁ"
+    },
+    {
+      "file": "local/hi_dungeon24_f.mp3",
+      "at_img": "R07_seres_pen",
+      "memo": "保証書（華やか）"
+    },
+    {
+      "file": "local/hi_marimba-free1.mp3",
+      "from": "それから",
+      "memo": "その後のオチ"
+    },
+    {
+      "file": "local/hi_dungeon24_f.mp3",
+      "from": "読み手の日",
+      "memo": "お祭り"
+    },
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": "最後まで読む人",
+      "memo": "大団円"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 1.5,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。YouTube の異世界漫画動画。聞き取りやすいテンポ（1秒に約5文字）。間延びはしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14,
+  "clock": false
+}

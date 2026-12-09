@@ -62,19 +62,42 @@ def tokens(col):
 
 
 def wrap(text, maxc):
-    """'/' で列に分け、長すぎる列は読点のあとか maxc で折る。"""
+    """'/' で列に分け、長すぎる列は自然な切れ目で折る。
+    ①読点・句点のあと ②「を・に・が・は・で・の・と・も・へ」のあと ③長さをそろえた位置、の順に探す。
+    2〜3字だけが次の列に残らないようにする。"""
     cols = []
     for part in text.split("/"):
         while len(tokens(part)) > maxc:
             tk = tokens(part)
-            cut = None
+            ends = []
             n = 0
-            for j, (k, s) in enumerate(tk[:maxc]):
-                n += len(s)
-                if s in "、。" and j >= maxc // 2:
-                    cut = n
+            for _, s0 in tk:
+                n += len(s0)
+                ends.append(n)
+            ncols = -(-len(tk) // maxc)
+            per = -(-len(tk) // ncols)
+            cut = None
+            # ① 読点・句点（いちばん後ろのもの）
+            for j in range(min(maxc, len(tk)) - 1, 1, -1):
+                if tk[j][1] in "、。" and len(tk) - (j + 1) >= 3:
+                    cut = ends[j]
+                    break
+            # ② 助詞のあと（長さをそろえた位置にいちばん近いもの）
             if cut is None:
-                cut = sum(len(s) for _, s in tk[:maxc])
+                best = None
+                for j in range(2, min(maxc, len(tk) - 3)):
+                    prev_h = j > 0 and "\u3041" <= tk[j - 1][1][-1:] <= "\u309f"
+                    next_h = "\u3041" <= tk[j + 1][1][:1] <= "\u309f"
+                    if (tk[j][1] in "をにがはでのともへ" and tk[j + 1][1] not in "、。」』）ーぁぃぅぇぉっゃゅょ？！…"
+                            and not (prev_h and next_h)):
+                        d = abs((j + 1) - per)
+                        if best is None or d < best[0]:
+                            best = (d, ends[j])
+                if best:
+                    cut = best[1]
+            # ③ 長さをそろえる
+            if cut is None:
+                cut = ends[per - 1]
             # 数字の途中では折らない
             while 0 < cut < len(part) and part[cut].isdigit() and part[cut - 1].isdigit():
                 cut -= 1
@@ -141,9 +164,15 @@ def col_height(col, fs):
     return h
 
 
+def strip_commas(cols):
+    """字幕には読点をつけない（ユーザー指示）。列の区切りは残す。"""
+    out = [c.replace("、", "") for c in cols]
+    return [c for c in out if c]
+
+
 def narr_box(text, fs=42):
     """ナレーションの白い四角い枠（縦書き）。"""
-    cols = wrap(text, 12)
+    cols = strip_commas(wrap(text, 12))
     lp = fs * 1.32
     pad = int(fs * 0.38)
     th = max(col_height(c, fs) for c in cols)
@@ -163,7 +192,7 @@ def narr_box(text, fs=42):
 def bubble(text, fs=40):
     """吹き出し（白い楕円、縦書き）。"""
     cols = text.split("/")
-    cols = [c for part in cols for c in wrap(part, 10)]
+    cols = strip_commas([c for part in cols for c in wrap(part, 10)])
     lp = fs * 1.3
     th = max(col_height(c, fs) for c in cols)
     tw = lp * (len(cols) - 1) + fs
@@ -633,7 +662,9 @@ def make_audio(ep, tl, cfg, out):
     if cfg.get("clock", True):
         tick = np.zeros(int(0.05 * sr), np.float32)
         tt = np.arange(len(tick)) / sr
-        tick = (np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 180) + 0.5 * np.sin(2 * np.pi * 1200 * tt) * np.exp(-tt * 120)) * 0.35
+        # 低く短い「コッ」という木の音（高い音は耳ざわりなので避ける）
+        f1 = cfg.get("clock_hz", 700)
+        tick = (np.sin(2 * np.pi * f1 * tt) * np.exp(-tt * 140) + 0.4 * np.sin(2 * np.pi * f1 * 0.5 * tt) * np.exp(-tt * 90)) * cfg.get("clock_gain", 0.12)
         first_voice = min(it["t"] for c in tl["cuts"] for it in c["items"] if "t" in it)
         tsec = 0.4
         while tsec < first_voice + 3.5:

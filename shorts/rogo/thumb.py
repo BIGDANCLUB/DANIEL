@@ -92,6 +92,9 @@ def text_img(text, size, fill, sx=0.8, stroke=0, stroke_col="white", bold=0.011)
     bw = int(size * bold)                      # 文字そのものを太らせる（参考の書体はさらに極太）
     stroke = stroke + bw
     l, t, r, b = d0.textbbox((0, 0), text, font=f, stroke_width=stroke)
+    # 上下は「漢」の高さを基準にそろえる（「で」など背の低い字だけ上にずれないように）
+    _, t2, _, b2 = d0.textbbox((0, 0), "漢", font=f, stroke_width=stroke)
+    t, b = min(t, t2), max(b, b2)
     w, h = r - l + 4, b - t + 4
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).text((-l + 2, -t + 2), text, font=f, fill=255, stroke_width=bw, stroke_fill=255)

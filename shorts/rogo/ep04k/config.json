@@ -1,0 +1,97 @@
+{
+ "title": "1万2千円の、日本一周",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "voices": {
+  "N": {
+   "id": 11,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "name": "玄野武宏（ノーマル）",
+   "gemini": "Rasalgethi",
+   "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+  },
+  "健二": {
+   "id": 53,
+   "speed": 1.0,
+   "pitch": 0.0,
+   "name": "健二（夫）",
+   "gemini": "Umbriel",
+   "style": "# AUDIO PROFILE\n66歳の日本人男性。元印刷工場の工場長。段取りにうるさく、まじめで少し頑固。時刻表が大好き。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。得意げなときだけ少し張る。語尾の力を抜く。"
+  },
+  "由美子": {
+   "id": 109,
+   "speed": 1.0,
+   "pitch": -0.02,
+   "name": "由美子（妻）",
+   "gemini": "Callirrhoe",
+   "style": "# AUDIO PROFILE\n63歳の日本人女性。元看護師。明るくて落ち着いていて、夫をよく見ている。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。看護師の顔になるときは、てきぱきと。"
+  },
+  "駅員": {
+   "gemini": "Achird",
+   "name": "駅の窓口の駅員",
+   "style": "# AUDIO PROFILE\n30歳の日本人男性。駅の窓口の係員。ていねいで、申し訳なさそうに説明する。"
+  },
+  "娘": {
+   "gemini": "Aoede",
+   "name": "娘",
+   "style": "# AUDIO PROFILE\n38歳の日本人女性。明るく、少しあきれ気味で心配性。"
+  },
+  "フロント": {
+   "gemini": "Laomedeia",
+   "name": "ホテルのフロント",
+   "style": "# AUDIO PROFILE\n30代の日本人女性。ホテルのフロント。ていねいで、すまなそう。"
+  },
+  "車掌": {
+   "gemini": "Iapetus",
+   "name": "車掌",
+   "style": "# AUDIO PROFILE\n40代の日本人男性。列車の車掌。ていねいで、事務的だがおだやか。"
+  },
+  "田村": {
+   "gemini": "Charon",
+   "name": "田村（78歳）",
+   "style": "# AUDIO PROFILE\n78歳の日本人男性。広島の人で、広島弁。30年18きっぷで旅をしてきた。のんびりして、よく笑う。低く温かい声。"
+  },
+  "田村の妻": {
+   "gemini": "Vindemiatrix",
+   "name": "田村の妻（75歳）",
+   "style": "# AUDIO PROFILE\n75歳の日本人女性。広島の人で、広島弁。明るくて、夫をからかうのが好き。"
+  },
+  "運転手": {
+   "gemini": "Fenrir",
+   "name": "タクシーの運転手",
+   "style": "# AUDIO PROFILE\n60代の日本人男性。タクシーの運転手。気の毒そうに、のんびり話す。"
+  },
+  "おかみ": {
+   "gemini": "Leda",
+   "name": "駅前食堂のおかみ",
+   "style": "# AUDIO PROFILE\n60代の日本人女性。日本海側の小さな駅前食堂のおかみ。明るく、世話好き。"
+  }
+ },
+ "gap": 0.35,
+ "gap_cut": 0.9,
+ "xfade": 0.5,
+ "bgm_plan": [
+  {
+   "file": "hi_heartwarming1.mp3",
+   "from": null
+  },
+  {
+   "file": "hi_piano_free.mp3",
+   "from": "1人1枚"
+  }
+ ],
+ "bgm_rel_db": -16.5,
+ "bgm_xfade": 3.0,
+ "engine": "gemini",
+ "tts_model": "gemini-3.8-flash-tts",
+ "tts_batch": 12,
+ "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+ "pan": true,
+ "clips": false,
+ "pan_scale": 1.16,
+ "zoom_amount": 0.14
+}

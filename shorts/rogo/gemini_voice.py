@@ -162,7 +162,7 @@ def gen_group(cfg, who, grp, vdir, depth=0):
 def ensure(cfg, items, vdir, limit_chapters=None):
     """items: 台本順の [(who, say, tone)]。足りない wav を、声ごとにまとめて作る。"""
     os.makedirs(vdir, exist_ok=True)
-    batch = int(cfg.get("tts_batch", 12))
+    batch = int(os.environ.get("TTS_BATCH") or cfg.get("tts_batch", 12))
     todo = {}
     for who, say, tone in items:
         out = os.path.join(vdir, key(cfg["voices"][who], say, tone) + ".wav")

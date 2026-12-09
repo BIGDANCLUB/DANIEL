@@ -435,3 +435,58 @@ Framing: upper body from the waist up, front view, facing the viewer, the top of
 Pose: a bright, happy, confident smile with eyes slightly closed, one hand raised beside her face giving a cheerful wink and a peace sign, the other hand holding her smartphone at her waist, as if saying "I saw through it!".
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
 ```
+
+
+---
+
+## MM-004 紛失防止タグのストーカー
+
+### 表G 腰から上（3×3）
+三面図と、2話の腰から上の絵（A の表）を参考画像としてつける。
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy skirt with thin navy belt and small gold square buckle). Keep her face, hair, outfit and the art style identical to the reference upper-body illustration in every panel. She is very cute and charming, with rich, lively expressions.
+Framing in every panel: upper body from the waist up, the same size and position in each panel. Arms and hands never cross over or cover her chest; the red knit top stays clearly visible. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow. The small tracking tag, when stated, is a small white round disc about the size of a coin with a silver back.
+1. Front view, looking down at her smartphone screen in one hand, eyes wide with sudden alarm, as if a warning notification just appeared.
+2. Front view, holding up a small tracking tag between her thumb and index finger at face height, staring at it in shock, mouth open.
+3. Front view, one hand over her mouth in fear, the other hand holding her smartphone, trembling, as if reading a creepy message.
+4. Front three-quarter view, glancing back over her shoulder with frightened eyes, as if feeling someone watching her.
+5. Front view, holding her smartphone sideways at chest height like a camera, taking a photo of something in front of her, serious and careful.
+6. Front view, holding out her smartphone toward the viewer with the screen facing out, pointing at it with her other index finger, explaining.
+7. Front view, serious determined face, one index finger raised, as if saying "one important point".
+8. Front view, one palm held out firmly toward the viewer, shaking her head "No!", serious.
+9. Front view, a gentle reassuring smile with a small nod, hands relaxed at her sides, as if saying "you can do this".
+```
+
+### 表H 全身（3×3）
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair, outfit and the art style identical to the reference in every panel. Very cute and charming, rich expressions.
+Framing in every panel: full body, the same scale, feet near the bottom of each panel. Arms and hands never cover her chest. Any side view faces RIGHT. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no car, no other people, no ground shadow. The small tracking tag, when stated, is a small white round disc about the size of a coin with a silver back.
+1. Front view, standing, looking down at her smartphone with a worried frown, as if reading a warning.
+2. Front three-quarter view facing right, crouching low and peering down at something near the ground, one hand on her knee, searching carefully.
+3. Front three-quarter view facing right, kneeling on one knee and reaching forward and down with one hand, as if feeling under a car bumper.
+4. Front view, standing, holding a small tracking tag up in one hand and her phone in the other, startled.
+5. Front view, standing, looking inside a small open shoulder bag held at her side, searching through it.
+6. Exact side view, walking quickly to the right while glancing back over her shoulder, holding her phone, tense.
+7. Front view, standing, holding a small clear plastic bag with a tracking tag inside out toward the right, as if handing it to the police, serious.
+8. Front view, standing, talking seriously with both hands clasped in front of her waist, as if consulting a police officer.
+9. Front view, standing tall with a confident bright smile, giving a thumbs-up.
+```
+
+### 冒頭タイトル用・冬バージョン2（F01w・F02w、1枚ずつ別に出す）
+冬のおしゃれな服（3話とはちがう）：前を開けた紺のダッフルコート（クリーム色のトグル）、うすい灰色のリブのタートルネック、白いふわふわの耳あて、細いえんじ色のマフラー。胸の谷間は出さない。
+
+**F01w（疑問・悩む）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish winter look (different from last time): a navy wool duffle coat with cream toggle buttons worn open, a soft light-grey ribbed turtleneck sweater, fluffy white faux-fur earmuffs, a slim burgundy knit scarf loosely wrapped once, small blue diamond drop earrings. No cleavage. Faint pink cheeks from the cold. Very cute, fashionable and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of the earmuffs near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: holding a small white round coin-sized tracking tag between her thumb and index finger near her face, looking at it suspiciously, head tilted, eyebrows drawn together, lips pursed, a puzzled "why is this in my bag?" expression. The other hand holds her smartphone at chest height.
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
+```
+
+**F02w（明るく解決・喜ぶ）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish winter look (different from last time): a navy wool duffle coat with cream toggle buttons worn open, a soft light-grey ribbed turtleneck sweater, fluffy white faux-fur earmuffs, a slim burgundy knit scarf loosely wrapped once, small blue diamond drop earrings. No cleavage. Faint pink cheeks from the cold. Very cute, fashionable and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of the earmuffs near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: a bright, happy, confident smile with one eye closed in a cheerful wink, one hand making a peace sign beside her face, the other hand holding up her smartphone at her shoulder, as if saying "I found it!".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
+```

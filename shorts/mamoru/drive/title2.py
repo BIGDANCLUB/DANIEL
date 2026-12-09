@@ -169,8 +169,19 @@ def main(bg_src, out):
     T.CASE = cfg.get("case", T.CASE)
     T.Q1, T.Q2 = cfg.get("q1", T.Q1), cfg.get("q2", T.Q2)
     T.CALL = cfg.get("call", T.CALL)
+    hk = cfg.get("hook")                     # つかみ：1コマ目から事件のいちばん強い画＋強い一言（字は1行10字まで）
+    xh = None
+    TH = 0.0
+    if hk:
+        q = (T.CALL, T.Q1, T.Q2)
+        T.CALL = hk["call"]
+        xh = T.voice()
+        T.CALL = q[0]
+        TH = 0.05 + len(xh) / SR + 0.12
+        hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
+        hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
     x = T.voice()
-    v0 = 0.12
+    v0 = TH + 0.08
     vend = v0 + len(x) / SR
     dur = vend + 0.45                        # 言い終わったら、すぐ本編へ
     n = int(round(dur * FPS))
@@ -190,6 +201,26 @@ def main(bg_src, out):
     tswap = v0 + (vend - v0) * 0.55             # 解決の顔：読み上げの半ばすぎ（「飲まされない」のあたり）で
     for i in range(n):
         t = i / FPS
+        if hk and t < TH:
+            # つかみの画：場面のコマを順に流し、少しずつ寄る。帯の見出しは強い一言
+            f = hfr[min(len(hfr) - 1, int(t / TH * len(hfr)))]
+            im = T.grade(Image.open(os.path.join(hk["dir"], f)).convert("RGB").resize((W, H)))
+            z = 1.0 + 0.06 * t / TH
+            zi = im.resize((int(W * z), int(H * z)))
+            g = zi.crop(((zi.width - W) // 2, (zi.height - H) // 3, (zi.width - W) // 2 + W, (zi.height - H) // 3 + H)).convert("RGBA")
+            if hk.get("phone"):
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
+                PH = importlib.util.module_from_spec(spec); spec.loader.exec_module(PH)
+                sw, sh_ = PH.screen_size()
+                card = PH.phone_card(PH.scr_video(sw, sh_, 2.0 + t)).resize(((PH.PW + 60), (PH.PH + 60)), Image.LANCZOS)
+                card = card.rotate(-4, resample=Image.BICUBIC, expand=True)
+                g.alpha_composite(card, (20, 700))
+            T.Q1, T.Q2 = hk["lines"]
+            T.banner(g, 2.0 + t, appear=t)
+            T.Q1, T.Q2 = cfg.get("q1", "どうすれば"), cfg.get("q2", T.Q2)
+            g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
+            continue
         g = bg.copy()
         zoom = 1 + 0.03 * t / dur                     # 背景はゆっくり寄る
         if zoom > 1:
@@ -208,12 +239,16 @@ def main(bg_src, out):
             rot = 1.2 * np.sin(e * 14) * np.exp(-e * 5)
             lift = -26 * np.sin(min(np.pi, e * 9)) * (e < 0.35)
         shadowed(g, cards[key], W / 2, H + 40 + lift, sq, rot)
-        T.banner(g, 2.0 + t, appear=t)
+        T.banner(g, 2.0 + t, appear=t - TH)
         g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
     Image.open(os.path.join(tmp, f"c_{n - 1:04d}.jpg")).save(os.path.splitext(out)[0] + ".png")
     a = np.zeros(int(dur * SR))
     ch = chirin()
-    a[:min(len(a), len(ch))] += ch[:len(a)]
+    c0 = int(TH * SR)                          # チリン：つかみのあと、タイトルが出る時に
+    a[c0:c0 + len(ch)] += ch[:len(a) - c0]
+    if xh is not None:
+        h0 = int(0.05 * SR)
+        a[h0:h0 + len(xh)] += xh[:len(a) - h0] * 1.1
     s0 = int(v0 * SR)
     a[s0:s0 + len(x)] += x[: len(a) - s0]
     a = a / (np.abs(a).max() + 1e-9) * 0.85

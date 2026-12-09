@@ -29,7 +29,12 @@ LINES = T["lines"]
 CUTS = []
 for L in LINES:
     CUTS.append((L["scene"], 0.0 if not CUTS else round(L["start"] - 0.08, 3)))
-ST = dict(CUTS)
+class _ST(dict):
+    def __missing__(self, k):      # 短い版で消した場面：とても遠い時刻（効果音などは出ない）
+        return 1e9
+
+
+ST = _ST(CUTS)
 SCN = [n for n, _ in CUTS]
 
 
@@ -42,7 +47,9 @@ def scene_at(t):
 
 
 def cap_t(scene, k):
-    L = next(L for L in LINES if L["scene"] == scene)
+    L = next((L for L in LINES if L["scene"] == scene), None)
+    if L is None or k >= len(L["caps"]):
+        return 1e9
     return L["caps"][k]["t"]
 
 
@@ -249,7 +256,7 @@ BOARDS = {   # 場面：(出す字幕の番号, 見出し, [(項目, 答え)])
     "s07_choose": (1, "講習をえらぶ", [("会社の実態", "○"), ("口コミ", "○"), ("女性の講師", "○")]),
     "s07b_share": (1, "家族に伝える", [("日時", "○"), ("講師の名前", "○"), ("車のナンバー", "○")]),
     "s08_bottle": (1, "飲み物", [("自分で買った", "○"), ("ふたが開いていない", "○"), ("人からもらった", "×")]),
-    "s11_police": (4, "薬の検査", [("早いほど", "見つかる"), ("この女性", "翌日に検出")]),
+    "s11_police": (4, "薬の検査", [("早いほど", "見つかる")]),
 }
 
 
@@ -451,6 +458,8 @@ def sfx(put):
     put(tape_rewind(st["s06_why"] - rw - PAUSE), rw + PAUSE, 1.2)
     # 札の行が出る「ピコン」
     for sc, (k, _, rows) in BOARDS.items():
+        if sc not in ST:
+            continue
         tb = cap_t(sc, k) - 0.1 - 0.4
         for j in range(len(rows)):
             put(HC.ding() * 0.6, tb + 0.5 + 0.7 * j, 0.45)

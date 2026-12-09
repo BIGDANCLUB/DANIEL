@@ -32,7 +32,12 @@ LINES = T["lines"]
 CUTS = []
 for L in LINES:
     CUTS.append((L["scene"], 0.0 if not CUTS else round(L["start"] - 0.08, 3)))
-ST = dict(CUTS)
+class _ST(dict):
+    def __missing__(self, k):      # 短い版で消した場面：とても遠い時刻（効果音などは出ない）
+        return 1e9
+
+
+ST = _ST(CUTS)
 SCN = [n for n, _ in CUTS]
 
 
@@ -45,7 +50,9 @@ def scene_at(t):
 
 
 def cap_t(scene, k):
-    L = next(L for L in LINES if L["scene"] == scene)
+    L = next((L for L in LINES if L["scene"] == scene), None)
+    if L is None or k >= len(L["caps"]):
+        return 1e9
     return L["caps"][k]["t"]
 
 
@@ -202,13 +209,13 @@ PAUSE = 1.0      # 巻き戻しのうち、止める秒（残りで一気に戻�
 def rewind_frame(F, t, rw0, rw1):
     """参考元の型：押された直後で止める（明るい灰色・白い枠・「||」・赤い字幕）→「◀◀」で一気に押す前まで戻る。"""
     lt_ = t - rw0
-    n2 = F.nframes("s04b_arrest")
+    n2 = F.nframes("s04_after")
     if lt_ < PAUSE:
-        sc, lf, kind = "s04b_arrest", n2, "pause"
+        sc, lf, kind = "s04_after", n2, "pause"
     else:
         u = min(1.0, (lt_ - PAUSE) / max(0.01, rw1 - rw0 - PAUSE))
         seq = []
-        for name in ("s04b_arrest", "s04_after", "s03_case", "s02_video", "s01_open"):
+        for name in ("s04_after", "s03_case", "s02_video", "s01_open"):
             seq += [(name, f) for f in range(F.nframes(name), 0, -6)]
         sc, lf = seq[min(len(seq) - 1, int(u * (len(seq) - 1)))]
         kind = "rew"
@@ -486,6 +493,8 @@ def sfx(put):
     put(tape_rewind(st["s06_why"] - rw - PAUSE), rw + PAUSE, 1.2)
     # 札の行が出る「ピコン」
     for sc, (k, _, rows) in BOARDS.items():
+        if sc not in ST:
+            continue
         tb = cap_t(sc, k) - 0.1 - 0.4
         for j in range(len(rows)):
             put(HC.ding() * 0.6, tb + 0.5 + 0.7 * j, 0.45)

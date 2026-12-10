@@ -279,7 +279,7 @@ def space_set(seed=11, earth_z=-920.0, R=900.0):
     bpy.ops.object.shade_smooth()
     e.data.materials.append(W.mat("earth_sea", (0.05, 0.18, 0.48), 0.5, emit=(0.05, 0.16, 0.42), emit_strength=0.25))
     # 大気（ふちが青く光る）
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=R + 14, location=(0, 0, earth_z))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=R + 4, location=(0, 0, earth_z))
     a = bpy.context.object
     bpy.ops.object.shade_smooth()
     m = bpy.data.materials.new("atmo")
@@ -290,10 +290,10 @@ def space_set(seed=11, earth_z=-920.0, R=900.0):
             nt.nodes.remove(n)
     out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     lw = nt.nodes.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.3
+    lw.inputs["Blend"].default_value = 0.5
     pw = nt.nodes.new("ShaderNodeMath")
     pw.operation = 'POWER'
-    pw.inputs[1].default_value = 3.0
+    pw.inputs[1].default_value = 8.0
     em = nt.nodes.new("ShaderNodeEmission")
     em.inputs["Color"].default_value = (0.35, 0.62, 1.0, 1)
     em.inputs["Strength"].default_value = 4.0
@@ -357,7 +357,7 @@ F_ON = fr(TL.T_RULE)
 def u00_open(nf):
     spots = chamber()
     r = random.Random(30)
-    cam_end = (0.9, 1.2, 2.6)
+    cam_end = (0.5, 3.4, 2.0)
     # 答弁する大物議員
     sp = (0.0, 6.05, 0.0)
     f_say = fr(3.7)
@@ -368,12 +368,12 @@ def u00_open(nf):
     def spos(f):
         return (sp[0], sp[1], sp[2] + lift(f, ev, step=12) + (bob(f, 0.0, 0.06) if f > F_ON + 12 else 0))
     drive(g, spos, nf, 180, rot_fn=lambda f: (0.1 * math.sin(f / 5) * (f > F_ON), 0.08 * math.cos(f / 6) * (f > F_ON), math.radians(-180)))
-    bubble("記憶に\nございません", lambda f: Vector(spos(f)) + Vector((0.55, 0, 2.35)), f_say, nf + 1, (0.6, -1.5, 2.2), h=0.62, nf=nf)
+    bubble("記憶に\nございません", lambda f: Vector(spos(f)) + Vector((0.55, 0, 2.35)), f_say, nf + 1, (0.3, 2.0, 2.3), h=0.62, nf=nf)
     poof((0, 6.05, 0.1), F_ON, seed=31)
     # ヤジを飛ばす議員たち（立って腕をふり、跳ねる）→ 浮いた瞬間にびっくり
     yaji = ["ちゃんと\n答えろ！", "説明\nしろ！", "うそだ！", "逃げるな！", "おかしい\nだろ！", "答えに\nなってない！"]
-    chosen = [s for s in spots if s[3] <= 3 and -5.5 < s[0] < 5.5]
-    r.shuffle(chosen)
+    chosen = [s for s in spots if s[3] <= 3 and 1.0 < abs(s[0]) < 5.5]
+    chosen.sort(key=lambda s: (s[3], abs(s[0])))
     for k, (x, y, z, row) in enumerate(chosen[:34]):
         lk = giin(r, "shout")
         fc = face_to((x, y), (0, 6.0))
@@ -390,12 +390,12 @@ def u00_open(nf):
         drive(g2, ypos, nf, fc)
         if k < 9:
             f0 = 12 + k * 11
-            bubble(yaji[k % len(yaji)], lambda f, x=x, y=y, z=z: (x, y, z + 2.35), f0, f0 + 26, (x * 0.3, y - 6, z + 2.4), h=0.42, nf=nf)
+            bubble(yaji[k % len(yaji)], lambda f, x=x, y=y, z=z: (x, y, z + 2.35), f0, f0 + 26, (0.0, -2.0, 3.5), h=0.55, nf=nf)
     # カメラ：議席のあいだを演壇へ進む → 浮いた議員を見上げる
-    c = track_cam(lambda f: lerp3((-1.6, -4.5, 2.9), (0.4, 1.4, 1.9), smooth(f / F_ON)) if f <= F_ON
-                  else lerp3((0.4, 1.4, 1.9), cam_end, smooth((f - F_ON) / 40)),
-                  lambda f: lerp3((0.0, 8.0, 2.4), (0.0, 6.0, 1.8), smooth(f / F_ON)) if f <= F_ON
-                  else lerp3((0.0, 6.0, 1.8), (0.0, 6.0, 2.55), smooth((f - F_ON) / 30)), 1, nf, 24)
+    c = track_cam(lambda f: lerp3((0.0, -3.0, 4.2), (0.3, 2.6, 2.3), smooth(f / F_ON)) if f <= F_ON
+                  else lerp3((0.3, 2.6, 2.3), cam_end, smooth((f - F_ON) / 40)),
+                  lambda f: lerp3((0.0, 8.0, 2.4), (0.0, 6.0, 1.9), smooth(f / F_ON)) if f <= F_ON
+                  else lerp3((0.0, 6.0, 1.9), (0.0, 6.0, 2.7), smooth((f - F_ON) / 30)), 1, nf, 24)
     shake(c, 1, F_ON - 1, 0.8, seed=30)
     shake(c, F_ON, F_ON + 10, 1.4, seed=31)
     fill((0.5, 2.5, 3.5), (0, 6.0, 1.8), power=180, size=3)
@@ -406,7 +406,7 @@ def u00_open(nf):
 def u01_rule(nf):
     spots = chamber()
     r = random.Random(32)
-    cam = (0.7, 3.4, 1.0)
+    cam = (0.9, 3.4, 1.5)
     g = guy(1, ELDER, [("up", "surprised"), ("wave", "surprised")], flail(0, 1, 5), nf)
     ev = [(fr(2.4), 1.0)]
 
@@ -434,12 +434,12 @@ def u01_rule(nf):
     poof((x2, y2, z2 + 0.1), fr(2.4), seed=33)
     # まわりはびっくりして見上げる
     for k, (x, y, z, row) in enumerate([s for s in spots if s[3] <= 2 and -4 < s[0] < 4][:22]):
-        if abs(x - x2) < 0.5 and abs(y - y2) < 0.5:
+        if (abs(x - x2) < 0.5 and abs(y - y2) < 0.5) or (x > -0.5 and y < 4.5) or (x2 - 0.2 < x < x2 + 3.0 and y < y2 + 0.5 and abs(y - y2) < 2.5):
             continue
         person((x, y, z), face_to((x, y), (0, 6)), seed=40 + k, look=giin(r, "surprised"), arms=r.choice(["down", "head", "cheek"]))
-    c = W.camera(cam, (0.0, 6.0, 2.0), lens=26)
+    c = W.camera(cam, (0.2, 6.0, 2.0), lens=26)
     _ = c
-    cut(fr(2.0), (-1.6, 1.6, 1.5), (-0.6, 5.6, 2.3), lens=24, orbit=4, push=0.1)
+    cut(fr(2.0), (x2 + 2.4, y2 - 0.3, z2 + 1.9), (x2, y2, z2 + 2.3), lens=26, orbit=4, push=0.1)
     fill((0.6, 3.6, 3.0), (0, 6.0, 2.0), power=150, size=2)
     return nf
 
@@ -603,7 +603,7 @@ def u05_diet(nf):
             t = max(0.0, (f - f_up) / FPS)
             return (x, 11.0, 1.8 + 2.2 * t * t / (1 + 0.3 * t) + lift(f, [(f_up, 1.0)]))
         drive(g, p, nf, 180 + r.uniform(-15, 15), wob=0.1)
-        bubble(txt, lambda f, p=p: Vector(p(f)) + Vector((0.4, 0, 2.3)), f_say, f_say + 46, cam, h=0.6, nf=nf)
+        bubble(txt, lambda f, p=p: Vector(p(f)) + Vector((0.6, 0, 2.6)), f_say, f_say + 46, cam, h=1.2, nf=nf)
         poof((x, 11.0, 1.9), f_up, seed=42 + k)
     _ = fl
     f_cut = fr(3.2)
@@ -629,7 +629,7 @@ def chips_bag(parent, f0, f1, name="chips"):
     lb.parent = root
     lb.location = (0, 0.065, 0.0)
     lb.rotation_euler = (math.radians(90), 0, math.radians(180))
-    for f, sx, sy in ((1, 1.0, 1.0), (f0, 1.0, 1.0), (f1, 1.18, 3.2), (f1 + 400, 1.2, 3.3)):
+    for f, sx, sy in ((1, 1.0, 1.0), (f0, 1.0, 1.0), (f1, 1.15, 2.3), (f1 + 400, 1.17, 2.4)):
         root.scale = (sx, sy, 1.0 + 0.1 * (sy - 1))
         root.keyframe_insert("scale", frame=f)
         lb.location = (0, 0.065 * sy, 0.0)
@@ -692,7 +692,7 @@ def u06_plane(nf):
     c = track_cam(lambda f: (cam[0] + 0.3 * smooth(f / f_cut), cam[1] + 0.8 * smooth(f / f_cut), cam[2] + rise * f / FPS),
                   lambda f: (0.0, 20.0, 1.0 + rise * f / FPS), 1, f_cut - 1, 22)
     _ = c
-    c2 = track_cam(lambda f: (0.55, -7.2, 1.35 + rise * f / FPS), lambda f: (0.0, -5.4, 1.15 + rise * f / FPS), f_cut, nf, 30)
+    c2 = track_cam(lambda f: (-0.5, -8.3, 1.6 + rise * f / FPS), lambda f: (0.0, -5.6, 1.3 + rise * f / FPS), f_cut, nf, 30)
     _ = c2
     fill((0.0, -8.0, 3.0), (0, -5.6, 1.4), power=60, size=2)
     return nf
@@ -734,7 +734,7 @@ def u07_edge(nf):
 def u08_debate(nf):
     space_set(seed=12)
     r = random.Random(45)
-    cam = (0.3, -6.6, 1.8)
+    cam = (0.0, -5.4, 1.7)
     # 左右の陣営（向かい合って言い合う）
     sides = {-1: [], 1: []}
     for side in (-1, 1):
@@ -775,15 +775,15 @@ def u08_debate(nf):
             drive(g, p, nf, 90 if side < 0 else -90, wob=0.06, ph=ph)
     for side, k, txt, lie, f_say in cues:
         p = sides[side][k][4]
-        bubble(txt, lambda f, p=p, side=side: Vector(p(f)) + Vector((side * -0.2, -0.3, 2.25)), f_say, f_say + 32, cam, h=0.42, nf=nf,
+        bubble(txt, lambda f, p=p, side=side: Vector(p(f)) + Vector((side * -0.2, -0.3, 2.25)), f_say, f_say + 32, cam, h=0.5, nf=nf,
                red=lie)
         if lie:
             q = p(f_say + 12)
             poof((q[0], q[1], q[2] + 0.05), f_say + 12, seed=760 + f_say)
-    c = W.camera(cam, (0.0, 1.2, 1.4), lens=22)
+    c = W.camera(cam, (0.0, 1.3, 1.7), lens=18)
     _ = c
     c["orbit"] = 6
-    cut(fr(5.0), (-0.8, -5.0, 0.6), (0.2, 1.2, 1.9), lens=22, orbit=6, push=0.1)
+    cut(fr(5.0), (0.8, -5.0, 2.6), (0.0, 1.5, 2.0), lens=18, orbit=6, push=0.08)
     fill((0.0, -5.0, 3.0), (0, 1.0, 1.4), power=140, size=4, col=(0.95, 0.97, 1.0))
     return nf
 
@@ -815,6 +815,8 @@ def u09_ground(nf):
                             border=(40, 40, 40))
             s = PF.sign((0.0, 0.05, 2.35), 0.62, 0.31, pth, f"ub{k}")
             s.parent = a
+            s2 = PF.sign((0.0, 0.07, 2.35), 0.62, 0.31, pth, f"ubb{k}", rot_z=180)
+            s2.parent = a
             st = W.box((0.0, 0.07, 2.0), (0.03, 0.03, 0.62), W.mat("stick", (0.6, 0.45, 0.3), 0.7), bevel=0)
             st.parent = a
     # 望遠鏡で空を見る人
@@ -825,7 +827,7 @@ def u09_ground(nf):
     c = track_cam(lambda f: lerp3((-1.5, -10.0, 1.3), (-0.6, -7.0, 1.6), smooth(f / f_cut)),
                   lambda f: lerp3((0.0, 10.0, 2.5), (0.0, 44.0, 13.0), smooth(f / f_cut)), 1, f_cut - 1, 22)
     shake(c, 1, f_cut - 1, 0.5, seed=46)
-    cut(f_cut, (3.0, 2.0, 1.2), (-1.0, -6.0, 2.6), lens=24, orbit=4, push=0.1)
+    cut(f_cut, (1.5, 17.5, 1.7), (0.0, 6.0, 2.6), lens=24, orbit=4, push=0.1)
     fill((0.0, -6.0, 4.0), (0, 6.0, 1.5), power=200, size=5)
     fill((1.0, 5.0, 4.0), (0, -3.0, 1.5), power=150, size=5)
     return nf
@@ -868,7 +870,7 @@ def u11_down(nf):
     sky_set(hi=(0.22, 0.45, 0.85), lo=(0.80, 0.88, 0.98), cloud_z=-30.0, n=380, seed=10, sun_e=35)
     r = random.Random(48)
     fall = 1.2
-    cam = (0.0, -8.0, 1.2)
+    cam = (0.0, -6.5, 1.4)
     lines = ["本当は\n寝ていました", "本当は\n読んでいません", "本当は\n知っていました", "ごめん\nなさい", "本当は\nわかりません"]
     for k in range(12):
         x, y = r.uniform(-4.5, 4.5), r.uniform(-1.0, 6.0)
@@ -884,7 +886,7 @@ def u11_down(nf):
             return (x, y, z0 - fall * f / FPS + lift(f, ev, step=12) + bob(f, ph, 0.06))
         drive(g, p, nf, face_to((x, y), cam) + r.uniform(-25, 25), wob=0.08, ph=ph)
         if talk:
-            bubble(lines[k], lambda f, p=p: Vector(p(f)) + Vector((0.35, 0, 2.2)), f_say, f_say + 40, cam, h=0.46, nf=nf)
+            bubble(lines[k], lambda f, p=p: Vector(p(f)) + Vector((0.4, 0, 2.3)), f_say, f_say + 40, cam, h=0.62, nf=nf)
     # まわりを流れていく雲（上へ）
     cm = W.mat("cloud_puff", (1, 1, 1), 1.0)
     me = SG.ico_mesh()

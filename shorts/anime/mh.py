@@ -82,35 +82,57 @@ def base():
     return _BASE
 
 
-def skin_mat(col):
-    """日焼けしたマットな肌：ごく細かいむら（色とでこぼこ）＋少しのサブサーフェス。"""
-    name = "mh_skin_%.2f_%.2f_%.2f" % tuple(col)
+def skin_mat(col, ao_dist=0.6):
+    """写実寄りの肌：くぼみ（筋肉のみぞ・わき・ひじ）を暗く（AO）、赤み・日焼けの大きなむら、毛穴の細かいでこぼこ、
+    ほどよいつやとサブサーフェス（大きさは巨人の身長に合わせる）。"""
+    name = "mh_skin2_%.2f_%.2f_%.2f_%.1f" % (*col, ao_dist)
     m = bpy.data.materials.get(name)
     if m:
         return m
-    m = _mat(name, col, 0.6, 0.08)
+    m = _mat(name, col, 0.48, 0.18)
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
     try:
-        b.inputs["Subsurface Radius"].default_value = (1.0, 0.25, 0.12)
-        b.inputs["Subsurface Scale"].default_value = 0.004
+        b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.18)
+        b.inputs["Subsurface Scale"].default_value = 0.06 * ao_dist / 0.6
+        b.inputs["Specular IOR Level"].default_value = 0.45
+        b.inputs["Coat Weight"].default_value = 0.08
+        b.inputs["Coat Roughness"].default_value = 0.35
     except Exception:
         pass
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 60.0
-    nz.inputs["Detail"].default_value = 8.0
-    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+
+    def noise(scale, detail):
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+        return n
+    big = noise(4.0, 3.0)        # 赤み・日焼けのむら
+    pores = noise(700.0, 2.0)    # 毛穴
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.35
+    ramp.color_ramp.elements[0].color = (col[0] * 0.92, col[1] * 0.95, col[2] * 0.98, 1)
+    ramp.color_ramp.elements[1].position = 0.7
+    ramp.color_ramp.elements[1].color = (min(1, col[0] * 1.12), col[1] * 0.98, col[2] * 0.92, 1)
+    nt.links.new(big.outputs["Fac"], ramp.inputs[0])
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = ao_dist
+    ao.samples = 8
+    aor = nt.nodes.new("ShaderNodeMapRange")
+    aor.inputs["To Min"].default_value = 0.5
+    aor.inputs["To Max"].default_value = 1.0
+    nt.links.new(ao.outputs["AO"], aor.inputs["Value"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
-    mix.inputs[0].default_value = 0.18
-    mix.inputs[6].default_value = (*col, 1)
-    nt.links.new(nz.outputs["Color"], mix.inputs[7])
+    mix.inputs[0].default_value = 1.0
+    nt.links.new(ramp.outputs[0], mix.inputs[6])
+    nt.links.new(aor.outputs[0], mix.inputs[7])
     nt.links.new(mix.outputs[2], b.inputs["Base Color"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.08
-    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    bp.inputs["Strength"].default_value = 0.06
+    nt.links.new(pores.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
 
@@ -260,7 +282,7 @@ class MHGiant:
         body.location = (0, 0, 0)
         body.material_slots[0].link = 'OBJECT'
         body.material_slots[1].link = 'OBJECT'
-        body.material_slots[0].material = skin_mat(tuple(skin))
+        body.material_slots[0].material = skin_mat(tuple(skin), round(min(2.0, 0.04 * h), 1))
         body.material_slots[1].material = hair_mat()
         mod = body.modifiers.new("arm", 'ARMATURE')
         mod.object = arm
@@ -406,6 +428,27 @@ def _rot_about(p, c, ang):
     return c + Vector((d.x * math.cos(a) + d.z * math.sin(a), d.y, -d.x * math.sin(a) + d.z * math.cos(a)))
 
 
+def _ken_doll(me):
+    """股間を人形のように平らにする：下腹（z=0.53）から股（z=0.43）まで、前へのふくらみを なだらかな面まで押しもどす。"""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    reg = []
+    for v in bm.verts:
+        x, y, z = v.co
+        if 0.40 < z < 0.535 and abs(x) < 0.075 and y > 0:
+            u = max(0.0, min(1.0, (z - 0.43) / 0.10))
+            ymax = 0.026 + 0.037 * u ** 0.6                 # なだらかな曲面（股の点 → 下腹）
+            w = max(0.0, min(1.0, (0.068 - abs(x)) / 0.02))  # 太ももの内側へは なめらかに つなぐ
+            if y > ymax:
+                v.co.y = y + (ymax - y) * w
+            reg.append(v)
+    for _ in range(12):
+        bmesh.ops.smooth_vert(bm, verts=reg, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(me)
+    bm.free()
+
+
 def hy_proto():
     """Hunyuan3D-2 で作った体（身長1・足もと z=0・正面 +y にそろえる）に、MakeHuman の骨と重みをうつす。"""
     if _HY:
@@ -425,6 +468,7 @@ def hy_proto():
     me.from_pydata(vs, [], [tuple(p.vertices) for p in src.data.polygons])
     for o in imp:
         bpy.data.objects.remove(o)
+    _ken_doll(me)
     for p in me.polygons:
         p.use_smooth = True
     me.materials.append(None)
@@ -518,7 +562,7 @@ class HYGiant(MHGiant):
         body.location = (0, 0, 0)
         body.material_slots[0].link = 'OBJECT'
         body.material_slots[1].link = 'OBJECT'
-        body.material_slots[0].material = skin_mat(tuple(skin))
+        body.material_slots[0].material = skin_mat(tuple(skin), round(min(2.0, 0.04 * h), 1))
         body.material_slots[1].material = hair_mat()
         mod = body.modifiers.new("arm", 'ARMATURE')
         mod.object = arm

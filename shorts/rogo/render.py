@@ -95,7 +95,20 @@ def wrap(text, maxc):
                             best = (d, ends[j])
                 if best:
                     cut = best[1]
-            # ③ 長さをそろえる
+            # ③ ひらがなの切れ目（ひらがなの次が漢字・カタカナ・かぎかっこ）で、長さがそろう位置
+            if cut is None:
+                def hira(x):
+                    return "\u3041" <= x[:1] <= "\u309f"
+                best = None
+                for j in range(1, min(maxc, len(tk) - 2)):
+                    if (hira(tk[j][1]) and not hira(tk[j + 1][1]) and tk[j + 1][1] not in "、。」』）ー？！…") \
+                            or tk[j][1] in "」』）":
+                        d = abs((j + 1) - per)
+                        if best is None or d < best[0]:
+                            best = (d, ends[j])
+                if best:
+                    cut = best[1]
+            # ④ 長さをそろえる
             if cut is None:
                 cut = ends[per - 1]
             # 数字の途中では折らない

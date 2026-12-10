@@ -5,3 +5,5 @@ assets/
 __pycache__/
 work_*/
 howto/*/voice/
+anime/*/frames/
+anime/*/frames.*.log

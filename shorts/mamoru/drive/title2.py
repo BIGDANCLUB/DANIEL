@@ -232,7 +232,8 @@ def main(bg_src, out):
                 spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
                 PH = importlib.util.module_from_spec(spec); spec.loader.exec_module(PH)
                 sw, sh_ = PH.screen_size()
-                card = PH.phone_card(PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●"))
+                scr_ = PH.scr_video(sw, sh_, 2.0 + t) if hk.get("phone_kind") == "video" else PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●")
+                card = PH.phone_card(scr_)
                 sc_ = hk.get("phone_scale", 1.0)
                 card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)
                 sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる

@@ -19,8 +19,12 @@ if not os.path.exists(full):
 T = json.load(open(full))
 L = T["lines"]
 slots = [(L[i + 1]["start"] if i + 1 < len(L) else T["total"]) - L[i]["start"] for i in range(len(L))]
+pairs = list(zip(L, slots))
+if cfg.get("order"):                       # 場面の順番を入れかえる（声と画はそのまま、時刻だけ詰め直す）
+    pos = {sc: i for i, sc in enumerate(cfg["order"])}
+    pairs.sort(key=lambda p: pos.get(p[0]["scene"], 10 ** 6 + L.index(p[0])))
 out, t = [], L[0]["start"]
-for l, slot in zip(L, slots):
+for l, slot in pairs:
     if l["scene"] in cfg.get("drop", []):
         continue
     l = dict(l)

@@ -185,7 +185,7 @@ class Composer(HC.Composer):
 
 
 RINGS = []
-GRADE = dict(lo=0.03, hi=0.96, gam=1.0, sat=1.15, r=1.0, b=1.0)
+GRADE = dict(lo=0.04, hi=0.92, gam=0.95, sat=1.28, r=1.0, b=1.0)   # 参考元：コントラストと彩度が高め
 
 if __name__ == "__main__":
     Composer().run(sys.argv[1], sys.argv[2])

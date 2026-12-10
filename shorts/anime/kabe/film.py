@@ -20,7 +20,7 @@ import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 D2R = K.D2R
-K.GRASS = ((0.26, 0.38, 0.07), (0.36, 0.47, 0.10))   # 参考元の芝生（黄みの少ない緑）
+K.GRASS = ((0.24, 0.42, 0.10), (0.34, 0.52, 0.14))   # 参考元の芝生（黄みの少ない緑）
 TL = Timeline(HERE)
 SC = None
 fr = K.fr
@@ -60,44 +60,80 @@ def lt(i):
 
 
 # ---------- 材質 ----------
-def stone_mat(name="stone", col1=(0.36, 0.33, 0.29), col2=(0.27, 0.25, 0.22)):
-    """石を積んだ壁（UV＝メートル。横2m・縦1mの石）。"""
+PH = os.path.join(HERE, "..", "assets", "polyhaven")
+PH_FILES = {"sky.hdr": ("kloofendal_48d_partly_cloudy_puresky", "hdri", "4k", "hdr"),
+            "castle_wall_varriation_diff.jpg": ("castle_wall_varriation", "Diffuse", "1k", "jpg"),
+            "castle_wall_varriation_nor.jpg": ("castle_wall_varriation", "nor_gl", "1k", "jpg"),
+            "castle_wall_varriation_rough.jpg": ("castle_wall_varriation", "Rough", "1k", "jpg")}
+
+
+def ph_fetch():
+    """Poly Haven（CC0）の空の写真と石壁の写真テクスチャ。無ければ取りに行く。"""
+    import json
+    import subprocess
+    os.makedirs(PH, exist_ok=True)
+    for fn, (asset, kind, res, fmt) in PH_FILES.items():
+        p = os.path.join(PH, fn)
+        if os.path.exists(p):
+            continue
+        f = json.loads(subprocess.run(["curl", "-sSL", "-m", "60", f"https://api.polyhaven.com/files/{asset}"], capture_output=True, text=True).stdout)
+        subprocess.run(["curl", "-sSL", "-m", "600", "-o", p, f[kind][res][fmt]["url"]], check=True)
+
+
+def stone_mat(name="stone", tile=4.0):
+    """石を積んだ壁：Poly Haven の写真テクスチャ（castle_wall_varriation、CC0）。UV はメートル、tile m で1枚。"""
     m = bpy.data.materials.get(name)
     if m:
         return m
+    ph_fetch()
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Roughness"].default_value = 0.92
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    br = nt.nodes.new("ShaderNodeTexBrick")
-    br.inputs["Color1"].default_value = (*col1, 1)
-    br.inputs["Color2"].default_value = (*col2, 1)
-    br.inputs["Mortar"].default_value = (0.16, 0.15, 0.14, 1)
-    br.inputs["Scale"].default_value = 1.0
-    br.inputs["Mortar Size"].default_value = 0.05
-    br.inputs["Brick Width"].default_value = 2.0
-    br.inputs["Row Height"].default_value = 1.0
-    br.inputs["Bias"].default_value = 0.0
-    br.offset = 0.5
-    nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 0.35
-    nz.inputs["Detail"].default_value = 6.0
-    nt.links.new(tc.outputs["UV"], nz.inputs["Vector"])
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = 'RGBA'
-    mix.blend_type = 'MULTIPLY'
-    mix.inputs[0].default_value = 0.55
-    nt.links.new(br.outputs["Color"], mix.inputs[6])
-    nt.links.new(nz.outputs["Color"], mix.inputs[7])
-    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
-    bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.6
-    nt.links.new(br.outputs["Fac"], bp.inputs["Height"])
-    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / tile, 1 / tile, 1)
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    def img(fn, non_color=False):
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(PH, fn), check_existing=True)
+        if non_color:
+            t.image.colorspace_settings.name = "Non-Color"
+        nt.links.new(mp.outputs[0], t.inputs["Vector"])
+        return t
+    d = img("castle_wall_varriation_diff.jpg")
+    nt.links.new(d.outputs["Color"], b.inputs["Base Color"])
+    r = img("castle_wall_varriation_rough.jpg", True)
+    nt.links.new(r.outputs["Color"], b.inputs["Roughness"])
+    n = img("castle_wall_varriation_nor.jpg", True)
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nm.inputs["Strength"].default_value = 1.0
+    nt.links.new(n.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
     return m
+
+
+def sky_hdri(strength=0.9, rot=0.0):
+    """空：Poly Haven の写真の空（kloofendal_48d_partly_cloudy_puresky、CC0）。"""
+    ph_fetch()
+    w = bpy.context.scene.world
+    nt = w.node_tree
+    for nd in list(nt.nodes):
+        if nd.type != 'OUTPUT_WORLD':
+            nt.nodes.remove(nd)
+    out = next(nd for nd in nt.nodes if nd.type == 'OUTPUT_WORLD')
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0, 0, rot)
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(os.path.join(PH, "sky.hdr"), check_existing=True)
+    nt.links.new(mp.outputs[0], env.inputs["Vector"])
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Strength"].default_value = strength
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    nt.links.new(bg.outputs[0], out.inputs["Surface"])
 
 
 def M(key):
@@ -279,8 +315,10 @@ def fence_ring(r=RF, h=6.0, name="fence"):
 
 def scenery(seed=2):
     """地面・空・雲・遠くの砂の丘と木。"""
-    K.daylight(elev=52, az=200, strength=3.4, sky_strength=0.22)
-    K.clouds(seed=seed, cover=0.47, height=700.0, radius=7000.0)
+    sun = K.daylight(elev=48, az=205, strength=5.0, sky_strength=0.30, cam_sky=((0.06, 0.22, 0.62), (0.50, 0.66, 0.88)))
+    sun.data.angle = 0.6 * D2R      # くっきりした影
+    sun.data.energy = 4.0
+    sky_hdri(0.9, 205 * D2R)
     K.ground(12000)
     rr = random.Random(seed)
     for k in range(9):
@@ -346,7 +384,7 @@ def district_town(seed=7, n=40):
 class Giant(MH.MHGiant):
     """なめらかな体の巨人（MakeHuman の CC0 の体を男性・筋肉多めに整えたもの。../mh.py）。
     顔はふつうの人の顔、短い黒髪（特定のキャラクターに似せない）。動きは作り方シリーズの Person と同じ書き方。"""
-    SKIN = {"giant": (0.62, 0.40, 0.29), "giant2": (0.54, 0.34, 0.25), "giant_big": (0.50, 0.31, 0.23)}
+    SKIN = {"giant": (0.55, 0.27, 0.17), "giant2": (0.48, 0.23, 0.14), "giant_big": (0.52, 0.25, 0.16)}   # 日焼けした肌（Gemini の分析値）
 
     def __init__(self, h=15.0, loc=(0, 0, 0), face=0.0, skin="giant", name="g", seed=0):
         super().__init__(h, loc, face, self.SKIN.get(skin, self.SKIN["giant"]), name, seed)
@@ -375,9 +413,9 @@ class Giant(MH.MHGiant):
             ph = 2 * math.pi * (u * total / stride) + phase
             s, c = math.sin(ph), math.cos(ph)
             kw = dict(hipL=A * s, hipR=-A * s, kneeL=-(6 + (60 if run else 30) * max(0, c)), kneeR=-(6 + (60 if run else 30) * max(0, -c)),
-                      spine=-14 if run else -4, neck=10 if run else 3, hz=-0.012 * abs(s) - (0.02 if run else 0))
+                      spine=-16 if run else -8, neck=12 if run else 6, hz=-0.025 * abs(s) - (0.02 if run else 0))   # 前かがみで、腰がドスンと上下
             if arms is None:
-                kw.update(shL=-A * 0.9 * s, shR=A * 0.9 * s, elL=(70 if run else 18), elR=(70 if run else 18))
+                kw.update(shL=-A * 1.15 * s, shR=A * 1.15 * s, elL=(70 if run else 22), elR=(70 if run else 22))
             else:
                 kw.update(arms)
             self.pose(f, **kw)

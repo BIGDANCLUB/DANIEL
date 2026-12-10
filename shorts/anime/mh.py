@@ -21,10 +21,10 @@ FILES = {"base.obj": "3dobjs/base.obj", "default.mhskel": "rigs/default.mhskel",
          "caucasian-male-young.target": "targets/macrodetails/caucasian-male-young.target",
          "african-male-young.target": "targets/macrodetails/african-male-young.target",
          "asian-male-young.target": "targets/macrodetails/asian-male-young.target",
-         "universal-male-young-maxmuscle-averageweight.target": "targets/macrodetails/universal-male-young-maxmuscle-averageweight.target"}
+         "universal-male-young-maxmuscle-minweight.target": "targets/macrodetails/universal-male-young-maxmuscle-minweight.target"}
 # 体つき：男性（3つの人種の平均＝特定の人に寄せない）＋ 筋肉を少し多め
 SHAPE = [("caucasian-male-young.target", 1 / 3), ("african-male-young.target", 1 / 3), ("asian-male-young.target", 1 / 3),
-         ("universal-male-young-maxmuscle-averageweight.target", 0.45)]
+         ("universal-male-young-maxmuscle-minweight.target", 1.0)]   # 筋肉が多く脂肪が少ない（胸・腹・肩の形が出る）
 
 
 def fetch():
@@ -82,6 +82,62 @@ def base():
     return _BASE
 
 
+def skin_mat(col):
+    """日焼けしたマットな肌：ごく細かいむら（色とでこぼこ）＋少しのサブサーフェス。"""
+    name = "mh_skin_%.2f_%.2f_%.2f" % tuple(col)
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = _mat(name, col, 0.6, 0.08)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    try:
+        b.inputs["Subsurface Radius"].default_value = (1.0, 0.25, 0.12)
+        b.inputs["Subsurface Scale"].default_value = 0.004
+    except Exception:
+        pass
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 60.0
+    nz.inputs["Detail"].default_value = 8.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = 'RGBA'
+    mix.blend_type = 'MULTIPLY'
+    mix.inputs[0].default_value = 0.18
+    mix.inputs[6].default_value = (*col, 1)
+    nt.links.new(nz.outputs["Color"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.08
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def hair_mat():
+    """短い黒髪：細かいでこぼこ（毛の向きのすじ）で、ぬった色ではなく髪に見せる。"""
+    m = bpy.data.materials.get("mh_hair2")
+    if m:
+        return m
+    m = _mat("mh_hair2", (0.022, 0.017, 0.013), 0.75)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (900.0, 900.0, 60.0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 1.0
+    nz.inputs["Detail"].default_value = 4.0
+    nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.5
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 def _mat(name, col, rough=0.5, sss=0.0):
     m = bpy.data.materials.get(name)
     if m:
@@ -121,6 +177,20 @@ def proto():
         c = p.center
         if c.z > eye_z + 0.028 or (c.z > eye_z - 0.02 and c.y < B["eyes"][0].y - 0.075 and c.z > 0.86):
             p.material_index = 1
+    # 髪の殻：髪の面だけを残したコピーを、外へ少しふくらませる（頭にのった短髪の厚み）
+    hme = me.copy()
+    hme.name = "mh_hair"
+    bm = bmesh.new()
+    bm.from_mesh(hme)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != 1], context='FACES_ONLY')
+    bm.normal_update()
+    for v in bm.verts:
+        if v.link_faces:
+            v.co += v.normal * 0.0032
+    bm.to_mesh(hme)
+    bm.free()
+    for p in hme.polygons:
+        p.material_index = 0
     ad = bpy.data.armatures.new("mh_arm")
     arm = bpy.data.objects.new("mh_proto", ad)
     bpy.context.collection.objects.link(arm)
@@ -144,10 +214,19 @@ def proto():
             by.setdefault(round(wv, 4), []).append(i)
         for wv, idx in by.items():
             g.add(idx, wv, 'REPLACE')
+    hair = bpy.data.objects.new("mh_proto_hair", hme)
+    bpy.context.collection.objects.link(hair)
+    for g in body.vertex_groups:
+        hair.vertex_groups.new(name=g.name)
+    for bn, lst in B["weights"].items():
+        g = hair.vertex_groups[bn]
+        for i, wv in lst:
+            g.add([i], wv, 'REPLACE')
     arm.hide_render = True
     body.hide_render = True
-    arm.location = body.location = (0, 0, -1000)
-    _PROTO.update(arm=arm, body=body)
+    hair.hide_render = True
+    arm.location = body.location = hair.location = (0, 0, -1000)
+    _PROTO.update(arm=arm, body=body, hair=hair)
     return _PROTO
 
 
@@ -181,10 +260,20 @@ class MHGiant:
         body.location = (0, 0, 0)
         body.material_slots[0].link = 'OBJECT'
         body.material_slots[1].link = 'OBJECT'
-        body.material_slots[0].material = _mat("mh_skin_%.2f_%.2f_%.2f" % tuple(skin), tuple(skin), 0.5, 0.06)
-        body.material_slots[1].material = _mat("mh_hair", (0.03, 0.024, 0.02), 0.6)
+        body.material_slots[0].material = skin_mat(tuple(skin))
+        body.material_slots[1].material = hair_mat()
         mod = body.modifiers.new("arm", 'ARMATURE')
         mod.object = arm
+        hair = P["hair"].copy()
+        hair.name = f"{name}_hair"
+        bpy.context.collection.objects.link(hair)
+        hair.hide_render = False
+        hair.parent = arm
+        hair.location = (0, 0, 0)
+        hair.material_slots[0].link = 'OBJECT'
+        hair.material_slots[0].material = hair_mat()
+        hm = hair.modifiers.new("arm", 'ARMATURE')
+        hm.object = arm
         if subsurf:
             sm = body.modifiers.new("sub", 'SUBSURF')
             sm.levels = 0
@@ -211,6 +300,24 @@ class MHGiant:
                 tail = hb.matrix_local @ Vector((0, hb.length, 0))
                 o.matrix_parent_inverse = Matrix.Identity(4)
                 o.location = hb.matrix_local.to_3x3().inverted() @ (e + Vector((0, dy - 0.004, 0)) - tail)
+        # 眉（うすい黒い板）
+        brow = _mat("mh_brow", (0.025, 0.02, 0.016), 0.7)
+        for k, e in enumerate(B["eyes"]):
+            me = _sphere(0.0125)
+            o = bpy.data.objects.new(f"{name}_brow{k}", me)
+            bpy.context.collection.objects.link(o)
+            o.data.materials.clear()
+            o.data.materials.append(brow)
+            o.parent = arm
+            o.parent_type = 'BONE'
+            o.parent_bone = "head"
+            tail = hb.matrix_local @ Vector((0, hb.length, 0))
+            o.matrix_parent_inverse = Matrix.Identity(4)
+            o.location = hb.matrix_local.to_3x3().inverted() @ (e + Vector((0, 0.0075, 0.0165)) - tail)
+            o.scale = (1.25, 0.3, 0.28)
+        for side in ("L", "R"):                    # 手を少し大きく（巨人らしく）
+            if f"wrist.{side}" in self.pb:
+                self.pb[f"wrist.{side}"].scale = (1.15, 1.15, 1.15)
         arm.location = loc
         arm.rotation_euler = (0, 0, face * D2R)
         arm.scale = (h, h, h)

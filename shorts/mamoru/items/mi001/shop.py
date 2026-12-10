@@ -344,12 +344,12 @@ def overlay(g, scene, t, t0, t_sw, t_md=1e9, md_kind="cu"):
     lt = t - t0
     if n:
         it = ITEMS[n]
-        if t < t_sw + 0.15:                                       # 前半：左のスマホに商品ページ
+        if t < t_sw:                                              # 前半：左のスマホに商品ページ（寄りの画になる前に消し終える）
             sw, sh = PH.screen_size()
             card = PH.phone_card(scr_real(sw, sh, lt, n, t_sw - t0) if page_file(n) else scr_shop(sw, sh, lt, it))
             card = card.resize((card.width // K, card.height // K), Image.LANCZOS)
             u = ease(lt / 0.28)
-            a = u * (1.0 if t < t_sw else max(0.0, 1 - (t - t_sw) / 0.15))
+            a = u * min(1.0, max(0.0, (t_sw - t) / 0.15))
             card = card.rotate((1 - u) * -4 + math.sin(lt * 1.3) * 0.6, resample=Image.BICUBIC, expand=True)
             if a < 0.999:
                 card.putalpha(card.getchannel("A").point(lambda v: int(v * a)))

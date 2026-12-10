@@ -4,10 +4,7 @@ import importlib.util
 import os
 import sys
 
-import math
-
 import numpy as np
-from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -32,8 +29,8 @@ def draw(s, i, base):
     if s.get("kind") == "open":
         sec = s.get("t0", 0.0) + i / FPS
         if sec < TL.T_VANISH:
-            open_title(g, sec)
-            open_countdown(g, "明細を開くまで", TL.T_VANISH - sec)
+            Y.big_title(g, W_, P_, "が", "なかったら？", "12月10日、冬のボーナスの支給日。明細を開いたら――")
+            Y.countdown(g, "明細を開くまで", TL.T_VANISH - sec)
             Y.headline(g, "冬のボーナスは平均[約41万円]", ["2024年・厚生労働省", "（従業員5人以上の会社）"], fade(sec, 0.4, 2.75), y=HY, size=HS)
             Y.headline(g, "ローンの[ボーナス払い]も", ["みんな、この日を", "待っていた"], fade(sec, 2.75, TL.T_VANISH + 0.01), y=HY, size=HS)
             Y.note(g, "※統計をもとにした、もしもの話です", fade(sec, 0.2, TL.T_VANISH, k=0.3))
@@ -50,45 +47,6 @@ def draw(s, i, base):
     if s.get("card"):
         Y.card(g, s["card"], fade(sec, 0.0, 1.3, k=0.12))
     return g
-
-
-def _bold(lay, xy, text, fnt, fill, stroke_col=(25, 20, 60)):
-    """太いふち取り＋影の、大きな文字。"""
-    from PIL import ImageDraw, ImageFilter
-    sw = max(6, fnt.size // 11)
-    sh = Image.new("RGBA", lay.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((xy[0] + 6, xy[1] + 10), text, font=fnt, fill=(0, 0, 0, 170), anchor="mm", stroke_width=sw,
-                            stroke_fill=(0, 0, 0, 170))
-    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
-    ImageDraw.Draw(lay).text(xy, text, font=fnt, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke_col + (255,))
-
-
-def open_title(g, sec):
-    """冒頭の特大タイトル（3行）。はじめにポンと飛び出し、「ボーナス」が弾む。"""
-    lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-    _bold(lay, (540, 300), "もしも冬の", Y.f(132, "Black"), (255, 255, 255))
-    k = 1.0 + 0.06 * max(0.0, math.sin(2 * math.pi * sec / 0.9)) * (sec > 0.5)
-    wf = Y.f(int(184 * k), "Black")
-    _bold(lay, (540, 505), "ボーナスが", wf, (255, 196, 40), stroke_col=(150, 20, 40))
-    _bold(lay, (540, 705), "なかったら？", Y.f(132, "Black"), (255, 255, 255))
-    PC.O.shadow_text(lay, (540, 812), "12月10日、支給日の朝。明細を開いたら――", Y.f(40, "Bold"), anchor="mm", blur=4, alpha=170)
-    u = min(1.0, sec / 0.35)
-    s = 1.0 + 0.35 * (1 - u) ** 2 - 0.05 * math.sin(math.pi * u) * (u < 1)
-    if abs(s - 1.0) > 1e-3:
-        big = lay.resize((int(1080 * s), int(1920 * s)), Image.BICUBIC)
-        lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-        lay.alpha_composite(big, (0, 0), ((big.width - 1080) // 2, int((big.height - 1920) * 0.27)))
-    if u < 1:
-        lay.putalpha(lay.split()[3].point(lambda v: int(v * min(1.0, u * 2.5))))
-    g.alpha_composite(lay)
-
-
-def open_countdown(g, label, sec_left):
-    PC.O.shadow_text(g, (108, 935), label, Y.f(34, "Bold"), anchor="lm", blur=3, alpha=150)
-    num = f"{sec_left:.2f}"
-    nf = Y.f(120, "Bold")
-    PC.O.shadow_text(g, (104, 1075), num, nf, anchor="ls", blur=5, alpha=160)
-    PC.O.shadow_text(g, (110 + nf.getlength(num), 1075), "秒", Y.f(56, "Bold"), anchor="ls", blur=4, alpha=160)
 
 
 def end_card(im):
@@ -208,31 +166,6 @@ def creak(seed=0, dur=0.7):
     return band(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.2 + noise(dur, seed) * 0.05, 200, 2500) * np.sin(np.pi * tt / dur)
 
 
-def mallet(fq, dur=0.6):
-    """マリンバのような、やわらかい木の音。"""
-    tt = np.arange(int(dur * SR)) / SR
-    x = np.sin(2 * np.pi * fq * tt) * np.exp(-tt * 7) + 0.12 * np.sin(2 * np.pi * fq * 3 * tt) * np.exp(-tt * 25)
-    x *= np.minimum(1.0, tt / 0.004)
-    return 0.5 * x
-
-
-def chime(fqs, dur=1.5):
-    """やさしい鐘の和音（ポロン）。"""
-    tt = np.arange(int(dur * SR)) / SR
-    x = np.zeros_like(tt)
-    for k, fq in enumerate(fqs):
-        d = np.clip(tt - 0.04 * k, 0, None)
-        x += (np.sin(2 * np.pi * fq * d) + 0.3 * np.sin(2 * np.pi * fq * 2.76 * d) * np.exp(-d * 6)) * np.exp(-d * 2.5) * (tt >= 0.04 * k)
-    return 0.3 * x * np.minimum(1.0, tt / 0.006)
-
-
-def clap(seed):
-    """遠くの、やわらかい拍手1回。"""
-    n = int(0.08 * SR)
-    tt = np.arange(n) / SR
-    return lp(band(noise(0.08, seed), 700, 3500), 3000)[:n] * np.exp(-tt * 45) * 0.8
-
-
 def build_audio(total):
     st = {s["name"]: TL.start_of(s["name"]) for s in TL.SHOTS}
     a = np.zeros(int(total * SR) + SR)
@@ -245,25 +178,25 @@ def build_audio(total):
 
     put(CC.ambience(total), 0, 1.0)
     rng = np.random.default_rng(5)
-    # 冒頭：やわらかい「ポロン」→ マリンバの明るいフレーズ＋やさしい拍手と歓声 → 5.6秒で消える（キラキラ＋しぼむ音）
-    put(chime([523.3, 659.3, 784.0, 1046.5], 1.6), 0.0, 0.55)
-    notes = [523.3, 659.3, 784.0, 659.3, 880.0, 784.0, 659.3, 784.0, 1046.5, 880.0, 784.0, 659.3, 698.5, 784.0, 880.0, 1046.5]
-    for k, fq in enumerate(notes):
-        tt = 0.35 + k * 0.3
-        if tt < TL.T_VANISH - 0.2:
-            put(mallet(fq), tt, 0.32 if k % 4 else 0.42)
-            if k % 2 == 0:
-                put(mallet(fq / 2, 0.9) * 0.6, tt, 0.25)
-    put(lp(FC.cheer(TL.T_VANISH, 81), 2200), 0.0, 0.45)
-    t0 = 0.4
-    while t0 < TL.T_VANISH - 0.1:
-        put(clap(int(t0 * 991)), t0, rng.uniform(0.10, 0.18))
-        t0 += rng.uniform(0.05, 0.11)
+    # 冒頭：ドン → 歓声と拍手、走る足音、紙の音が細かく → 5.6秒で消える（キラキラ＋ひゅるる）
+    put(PC.impact(), 0.0, 1.0)
+    put(FC.cheer(TL.T_VANISH, 81), 0.0, 1.0)
+    t0 = 0.05
+    while t0 < TL.T_VANISH:
+        put(rustle(int(t0 * 991)), t0, rng.uniform(0.5, 0.9))
+        t0 += rng.uniform(0.10, 0.16)
+    t0 = 0.3
+    while t0 < TL.T_VANISH:
+        put(SC.step(int(t0 * 977)), t0, rng.uniform(0.5, 0.9))
+        t0 += rng.uniform(0.12, 0.2)
+    for k, tt in enumerate((0.8, 1.9, 3.0, 4.1)):
+        put(PC.pass_by(0.9, 90 + k), tt, 0.7)
+    put(CC.whoosh(0.9, 51), 2.5, 0.8)
     for k in range(1, 6):
-        put(mallet(1568.0 if k > 1 else 2093.0, 0.35), TL.T_VANISH - k, 0.22)
-    put(lp(PC.poof(2), 3000), TL.T_VANISH, 0.6)
-    put(CC.sparkle(1, 2.0), TL.T_VANISH, 0.5)
-    put(lp(PC.deflate(1.3), 2500), TL.T_VANISH + 0.3, 0.9)
+        put(CC.tick(), TL.T_VANISH - k, 0.6)
+    put(PC.poof(2), TL.T_VANISH, 1.0)
+    put(CC.sparkle(1, 2.0), TL.T_VANISH, 0.9)
+    put(PC.deflate(1.3), TL.T_VANISH + 0.3, 1.2)
     for s in TL.SHOTS:
         name = s["name"]
         if s.get("segs"):

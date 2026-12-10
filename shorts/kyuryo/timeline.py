@@ -5,6 +5,7 @@ FPS = 30
 MIN = 60
 H = 3600
 DAY = 86400
+YEAR = 365 * DAY
 T_VANISH = 5.0          # この瞬間（25日の正午）から、給料は空から降ってくる（部品の名前に合わせて T_VANISH）
 T_RULE = T_VANISH
 

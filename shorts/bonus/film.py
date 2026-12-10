@@ -901,11 +901,11 @@ def b11_diet(nf):
     for k in range(70):
         o = W.box((0, 0, -5), (0.16, 0.076, 0.002), m, bevel=0, name=f"bf{k}")
         o.visible_shadow = False
-        x0, y0, z0 = r.uniform(-6, 6), r.uniform(6.5, 9.5), r.uniform(3.0, 6.0)
+        bx, by, bz = r.uniform(-6, 6), r.uniform(6.5, 9.5), r.uniform(3.0, 6.0)
         sp, ph = r.uniform(0.35, 0.6), r.uniform(0, 6.3)
         for f in range(1, nf + 1, 3):
             tt = f / FPS
-            o.location = (x0 + 0.3 * math.sin(1.9 * tt + ph), y0 - 0.3 * tt, max(0.05, z0 - sp * tt))
+            o.location = (bx + 0.3 * math.sin(1.9 * tt + ph), by - 0.3 * tt, max(0.05, bz - sp * tt))
             o.rotation_euler = (2.9 * tt + ph, 2.1 * tt, ph)
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
@@ -941,6 +941,7 @@ def news_tex():
 
 
 def b12_city(nf):
+    FJ.morning()
     PF.crossing_set(seed=3)
     r = random.Random(22)
     # ビルの大きな画面にニュース
@@ -988,7 +989,7 @@ def b12_city(nf):
             st.parent = a
     # その場で跳ねて叫ぶ人たち（手前）
     for k in range(16):
-        x, y = r.uniform(-0.5, 3.6), r.uniform(-2.0, 1.5)
+        x, y = r.uniform(0.5, 3.6), r.uniform(-2.0, 1.5)
         lk = worker(r, "shout", red=r.random() < 0.5, band=r.random() < 0.7)
         a = person((x, y, 0), 180 + math.degrees(math.atan2(-x, 6)) * 0.3, seed=200 + k, look=lk, arms=("down", "up"), alt=("up", "up"),
                    nf=nf, period=r.choice([7, 8, 9]))
@@ -1022,7 +1023,7 @@ def b12_city(nf):
     c = track_cam(lambda f: lerp3((1.5, -9.0, 2.4), (0.6, -6.5, 2.0), smooth(f / f_cut)),
                   lambda f: lerp3((-2.0, 12.0, 3.2), (-1.0, 8.0, 1.8), smooth(f / f_cut)), 1, f_cut - 1, 22)
     shake(c, 1, f_cut - 1, 0.6, seed=12)
-    c2 = cut(f_cut, (-1.4, -3.6, 1.8), (-5.5, 0.6, 0.9), lens=26, orbit=3, push=0.12)
+    c2 = cut(f_cut, (-1.2, -4.2, 2.4), (-5.5, 0.5, 1.0), lens=24, orbit=3, push=0.12)
     _ = c2
     fill((0.0, -6.0, 4.0), (0, 6.0, 1.5), power=200, size=5)
     return nf
@@ -1036,9 +1037,9 @@ def b13_giveup(nf):
     pth = paper_tex("kaiken.png", [("緊急記者会見", 150, (255, 255, 255))], size=(1600, 260), bg=(20, 40, 95))
     PF.sign((0, 3.3, 2.75), 3.6, 0.58, pth, "kaiken")
     # 台と（議員と社長）
-    W.box((0, 1.55, 0.55), (1.4, 0.6, 1.1), W.mat("podium", (0.45, 0.30, 0.18), 0.5), bevel=0.02)
+    W.box((0, 1.95, 0.5), (0.8, 0.5, 1.0), W.mat("podium", (0.45, 0.30, 0.18), 0.5), bevel=0.02)
     for k, x in enumerate((-0.25, 0.0, 0.25)):
-        W.box((x, 1.95, 1.22), (0.05, 0.05, 0.28), W.mat("mic", (0.08, 0.08, 0.08), 0.4), rot=(math.radians(25), 0, 0), bevel=0.01)
+        W.box((x * 0.8, 2.15, 1.12), (0.04, 0.04, 0.26), W.mat("mic", (0.08, 0.08, 0.08), 0.4), rot=(math.radians(25), 0, 0), bevel=0.01)
     r = random.Random(23)
     f_bow = fr(2.2)
     folks = [((0.0, 2.6), dict(giin(r, "surprised"), hair=(0.85, 0.85, 0.83), glasses=True)), ((-1.3, 2.6), L(SHACHO, face="surprised"))]
@@ -1053,16 +1054,22 @@ def b13_giveup(nf):
         b.location = (x, y + 0.0, 0)
     # 記者（手前の後ろ姿）とカメラのフラッシュ
     flashes = []
-    for k in range(14):
-        x, y = -3.2 + (k % 7) * 1.05 + r.uniform(-0.15, 0.15), -1.6 - 0.9 * (k // 7)
+    for k in range(12):
+        sx = -1 if k < 6 else 1
+        x = sx * (1.9 + 0.75 * (k % 3)) + r.uniform(-0.1, 0.1)
+        y = -0.9 + 0.9 * ((k % 6) // 3) + r.uniform(-0.1, 0.1)
+        fc = math.degrees(math.atan2(-0.6 - x, 2.6 - y))
         lk = worker(r, "neutral")
-        person((x, y, 0), 0, seed=320 + k, look=lk, arms="hold")
-        W.box((x, y + 0.45, 1.05), (0.25, 0.2, 0.2), W.mat("press_cam", (0.06, 0.06, 0.06), 0.4), bevel=0.02)
-        flashes.append((x, y + 0.6, 1.25))
-    fm = W.mat("flash", (1, 1, 1), 0.3, emit=(1, 1, 1), emit_strength=30.0)
-    for k, (x, y, z) in enumerate(flashes):
-        o = W.box((x, y, z), (0.14, 0.02, 0.08), fm, bevel=0)
+        a = person((x, y, 0), fc, seed=320 + k, look=lk, arms="hold")
+        cm = W.box((0, 0.45, 1.05), (0.25, 0.2, 0.2), W.mat("press_cam", (0.06, 0.06, 0.06), 0.4), bevel=0.02)
+        cm.parent = a
+        fo = W.box((0, 0.56, 1.25), (0.14, 0.02, 0.08), W.mat("flash", (1, 1, 1), 0.3, emit=(1, 1, 1), emit_strength=30.0), bevel=0)
+        fo.parent = a
+        flashes.append(fo)
+    all_t = []
+    for k, o in enumerate(flashes):
         times = sorted(r.sample(range(4, nf - 3), 6) + [f_bow + r.randint(0, 6)])
+        all_t += times
         o.scale = (1e-4,) * 3
         o.keyframe_insert("scale", frame=1)
         for f in times:
@@ -1073,12 +1080,24 @@ def b13_giveup(nf):
             o.scale = (1e-4,) * 3
             o.keyframe_insert("scale", frame=f + 2)
         FJ.set_interp(o, 'CONSTANT')
-    c = W.camera((0.6, -3.6, 2.05), (-0.6, 2.2, 1.55), lens=30)
+    # フラッシュの光（ステージ全体がぱっと明るくなる）
+    fl = C.point_light((0.0, 0.6, 2.2), 0.0, (1.0, 1.0, 1.0), 0.3)
+    fl.data.energy = 0.0
+    fl.data.keyframe_insert("energy", frame=1)
+    for f in sorted(set(all_t)):
+        fl.data.energy = 0.0
+        fl.data.keyframe_insert("energy", frame=f - 1)
+        fl.data.energy = 900.0
+        fl.data.keyframe_insert("energy", frame=f)
+        fl.data.energy = 0.0
+        fl.data.keyframe_insert("energy", frame=f + 2)
+    FJ.set_interp(fl.data, 'CONSTANT')
+    c = W.camera((0.1, -2.0, 1.9), (-0.45, 2.6, 1.5), lens=28)
     c["keep"] = 1
     for f in range(1, nf + 1, 2):
         u = smooth(f / nf)
-        c.location = (0.6 - 0.2 * u, -3.6 + 1.0 * u, 2.05 - 0.05 * u)
-        W.aim(c, Vector((-0.6, 2.2, 1.55 - 0.25 * smooth((f - f_bow) / 12))))
+        c.location = (0.1 - 0.1 * u, -2.0 + 0.7 * u, 1.9 - 0.05 * u)
+        W.aim(c, Vector((-0.45, 2.6, 1.5 - 0.25 * smooth((f - f_bow) / 12))))
         c.keyframe_insert("location", frame=f)
         c.keyframe_insert("rotation_euler", frame=f)
     shake(c, f_bow, f_bow + 10, 1.2, seed=13)
@@ -1098,11 +1117,11 @@ def meisai2_tex():
     d.text((320, 52), "冬季賞与 支給明細書", font=font(40), fill=(40, 50, 80), anchor="mm")
     d.line((40, 92, 600, 92), fill=(60, 90, 150), width=3)
     d.text((70, 150), "支給額", font=font(42), fill=(40, 40, 40), anchor="lm")
-    d.text((600, 255), "824,000円", font=font(112), fill=(30, 30, 30), anchor="rm")
+    d.text((600, 280), "824,000円", font=font(104), fill=(30, 30, 30), anchor="rm")
     d.line((40, 360, 600, 360), fill=(60, 90, 150), width=3)
     d.text((320, 395), "（前年 412,000円 の 2倍）", font=font(32, 600), fill=(90, 90, 90), anchor="mm")
-    d.ellipse((60, 175, 230, 345), outline=(220, 30, 30), width=8)
-    d.text((145, 260), "倍額", font=font(64), fill=(220, 30, 30), anchor="mm")
+    d.ellipse((440, 104, 590, 214), outline=(220, 30, 30), width=8)
+    d.text((515, 159), "倍額", font=font(58), fill=(220, 30, 30), anchor="mm")
     im.save(p)
     return p
 
@@ -1139,8 +1158,8 @@ def b14_double(nf):
             o.rotation_euler = (3.1 * t + ph, 2.3 * t, ph)
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
-    pts = [Vector((r.uniform(-0.3, 0.3), r.uniform(-0.25, -0.05), r.uniform(1.05, 1.4))) for _ in range(40)]
-    FJ.sparkle_points(pts, 14, 0.03, 0.8, mode="out", seed=24, burst=0.9, center=(0.0, 0.2), gold_ratio=0.9)
+    pts = [Vector((r.choice([-1, 1]) * r.uniform(0.3, 0.5), r.uniform(-0.2, 0.0), r.uniform(0.95, 1.5))) for _ in range(40)]
+    FJ.sparkle_points(pts, 14, 0.025, 0.8, mode="out", seed=24, burst=0.9, center=(0.0, 0.2), gold_ratio=0.9)
     W.camera((0.25, -2.1, 1.15), (0.0, 0.0, 1.02), lens=30)
     cut(f_cut, (1.3, -3.4, 2.0), (0.0, 2.2, 1.45), lens=24, orbit=3, push=0.15)
     fill((0.5, -3.0, 2.6), (0, 1.5, 1.4), power=90)

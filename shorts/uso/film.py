@@ -357,13 +357,13 @@ F_ON = fr(TL.T_RULE)
 POP_COLS = [(255, 236, 90), (120, 220, 255), (255, 160, 210), (160, 240, 140), (255, 190, 90), (200, 170, 255)]
 
 
-def party_lights(nf, f_off=None, center=(0.0, 4.5), rad=(3.0, 2.2), z=4.2, power=3500):
+def party_lights(nf, f_off=None, center=(0.0, 4.5), rad=(3.0, 2.2), z=3.6, power=14000):
     """テレビの生放送のような、まわる色つきライト（赤・黄・青・緑）。"""
     for k, c in enumerate([(1.0, 0.25, 0.35), (1.0, 0.85, 0.25), (0.25, 0.55, 1.0), (0.35, 1.0, 0.45)]):
         bpy.ops.object.light_add(type='SPOT', location=(0, 0, z))
         L_ = bpy.context.object
         L_.data.color = c
-        L_.data.spot_size = math.radians(38)
+        L_.data.spot_size = math.radians(30)
         L_.data.spot_blend = 0.35
         L_.data.shadow_soft_size = 0.3
         L_.rotation_euler = (math.radians(12), 0, math.radians(90 * k))
@@ -375,13 +375,13 @@ def party_lights(nf, f_off=None, center=(0.0, 4.5), rad=(3.0, 2.2), z=4.2, power
             L_.data.keyframe_insert("energy", frame=f)
 
 
-def confetti_rain(nf, area=((-5, 5), (4.0, 9)), top=3.6, n=320, seed=2):
+def confetti_rain(nf, area=((-4.5, 4.5), (3.4, 9)), top=4.0, n=260, seed=2):
     """色とりどりの紙ふぶきが、ずっと降り続ける。"""
     r = random.Random(seed)
     cols = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
     for k in range(n):
         ci = k % len(cols)
-        o = W.box((0, 0, -50), (0.08, 0.05, 0.002), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
+        o = W.box((0, 0, -50), (0.2, 0.13, 0.003), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.8),
                   bevel=0, name=f"cr{seed}_{k}")
         o.visible_shadow = False
         x0, y0, z0 = r.uniform(*area[0]), r.uniform(*area[1]), r.uniform(0, top)
@@ -400,7 +400,7 @@ def rainbow_burst(p, f0, seed=1, n=150):
     cols = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
     for k in range(n):
         ci = k % len(cols)
-        o = W.box((0, 0, -50), (0.09, 0.06, 0.002), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
+        o = W.box((0, 0, -50), (0.16, 0.1, 0.003), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
                   bevel=0, name=f"rb{seed}_{k}")
         o.visible_shadow = False
         th, ph = r.uniform(0, 2 * math.pi), r.uniform(0.5, 1.45)
@@ -415,6 +415,26 @@ def rainbow_burst(p, f0, seed=1, n=150):
             o.rotation_euler = (rot0 + 7 * s, 5 * s, rot0)
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
+
+
+def balloons(spots, seed=3, r_=0.28):
+    """色とりどりの風船（ひもつき、ゆらゆら）。spots = [(x, y, z)]。"""
+    r = random.Random(seed)
+    cols = [(0.95, 0.15, 0.25), (1.0, 0.75, 0.05), (0.10, 0.50, 1.0), (0.20, 0.80, 0.35), (0.90, 0.30, 0.85), (1.0, 0.45, 0.05)]
+    for k, (x, y, z) in enumerate(spots):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=r_, location=(x, y, z))
+        o = bpy.context.object
+        o.scale = (1, 1, 1.2)
+        bpy.ops.object.shade_smooth()
+        c = cols[k % len(cols)]
+        o.data.materials.append(W.mat(f"balloon{k % len(cols)}", c, 0.25, emit=c, emit_strength=0.35))
+        W.box((x, y, z / 2 - 0.15), (0.008, 0.008, z - 0.3), W.mat("bstring", (0.95, 0.95, 0.95), 0.8), bevel=0, name=f"bs{seed}_{k}")
+        ph = r.uniform(0, 6.3)
+        o.keyframe_insert("location", frame=1)
+        for f in range(1, 400, 4):
+            s = f / FPS
+            o.location = (x + 0.06 * math.sin(1.4 * s + ph), y, z + 0.08 * math.sin(2.0 * s + ph))
+            o.keyframe_insert("location", frame=f)
 
 
 def u00_open(nf):
@@ -457,6 +477,8 @@ def u00_open(nf):
                    col=POP_COLS[k % len(POP_COLS)])
     party_lights(nf)
     confetti_rain(nf)
+    rb = random.Random(35)
+    balloons([(sx * rb.uniform(1.3, 3.8), rb.uniform(6.6, 7.8), rb.uniform(1.8, 3.6)) for sx in (-1, 1) for _ in range(9)], seed=35)
     rainbow_burst((0.0, 6.05, 1.6), F_ON, seed=34, n=240)
     # カメラ：高いところから議席のあいだを左右にうねりながら演壇へ急降下 → 浮いた議員を見上げる
     def cam_in(f):

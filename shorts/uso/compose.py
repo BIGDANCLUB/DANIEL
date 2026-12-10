@@ -236,9 +236,9 @@ def build_audio(total):
             if k % 2 == 0:
                 put(mallet(fq / 2, 0.9) * 0.6, tt, 0.25)
     put(lp(SC.murmur(TL.T_RULE, 101), 1800), 0.0, 0.55)
-    for k in range(9):
-        put(soft_pop(560 + 60 * (k % 4)), f2t(12 + k * 11), 0.5)
-        put(lp(mumble(0.7, 200 + k, 150 + 15 * (k % 3)), 2200), f2t(12 + k * 11), 0.45)
+    for k in range(14):
+        put(soft_pop(560 + 60 * (k % 4)), f2t(8 + k * 7), 0.45)
+        put(lp(mumble(0.7, 200 + k, 150 + 15 * (k % 3)), 2200), f2t(8 + k * 7), 0.4)
     put(soft_pop(500), 3.7, 0.6)
     put(lp(mumble(1.0, 210, 120), 2200), 3.7, 0.6)
     for k in range(1, 5):

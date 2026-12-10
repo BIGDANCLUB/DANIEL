@@ -357,13 +357,16 @@ F_ON = fr(TL.T_RULE)
 POP_COLS = [(255, 236, 90), (120, 220, 255), (255, 160, 210), (160, 240, 140), (255, 190, 90), (200, 170, 255)]
 
 
-def party_lights(nf, f_off=None, center=(0.0, 5.0), rad=(3.4, 2.4), z=3.6, power=600):
+def party_lights(nf, f_off=None, center=(0.0, 4.5), rad=(3.0, 2.2), z=4.2, power=3500):
     """テレビの生放送のような、まわる色つきライト（赤・黄・青・緑）。"""
     for k, c in enumerate([(1.0, 0.25, 0.35), (1.0, 0.85, 0.25), (0.25, 0.55, 1.0), (0.35, 1.0, 0.45)]):
-        bpy.ops.object.light_add(type='POINT', location=(0, 0, z))
+        bpy.ops.object.light_add(type='SPOT', location=(0, 0, z))
         L_ = bpy.context.object
         L_.data.color = c
-        L_.data.shadow_soft_size = 0.8
+        L_.data.spot_size = math.radians(38)
+        L_.data.spot_blend = 0.35
+        L_.data.shadow_soft_size = 0.3
+        L_.rotation_euler = (math.radians(12), 0, math.radians(90 * k))
         for f in range(1, nf + 1, 2):
             a = 1.8 * f / FPS + k * math.pi / 2
             L_.location = (center[0] + rad[0] * math.cos(a), center[1] + rad[1] * math.sin(a), z)
@@ -372,17 +375,36 @@ def party_lights(nf, f_off=None, center=(0.0, 5.0), rad=(3.4, 2.4), z=3.6, power
             L_.data.keyframe_insert("energy", frame=f)
 
 
+def confetti_rain(nf, area=((-5, 5), (4.0, 9)), top=3.6, n=320, seed=2):
+    """色とりどりの紙ふぶきが、ずっと降り続ける。"""
+    r = random.Random(seed)
+    cols = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
+    for k in range(n):
+        ci = k % len(cols)
+        o = W.box((0, 0, -50), (0.08, 0.05, 0.002), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
+                  bevel=0, name=f"cr{seed}_{k}")
+        o.visible_shadow = False
+        x0, y0, z0 = r.uniform(*area[0]), r.uniform(*area[1]), r.uniform(0, top)
+        sp, ph = r.uniform(0.4, 0.75), r.uniform(0, 6.3)
+        for f in range(1, nf + 1, 3):
+            s = f / FPS
+            o.location = (x0 + 0.25 * math.sin(2.1 * s + ph), y0 + 0.15 * math.cos(1.7 * s + ph), (z0 - sp * s) % top)
+            o.rotation_euler = (3.1 * s + ph, 2.3 * s, ph)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+
+
 def rainbow_burst(p, f0, seed=1, n=150):
     """浮いた瞬間に、色とりどりの紙ふぶきがドッと飛び散る。"""
     r = random.Random(seed)
     cols = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
     for k in range(n):
         ci = k % len(cols)
-        o = W.box((0, 0, -50), (0.07, 0.045, 0.002), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
+        o = W.box((0, 0, -50), (0.09, 0.06, 0.002), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
                   bevel=0, name=f"rb{seed}_{k}")
         o.visible_shadow = False
-        th, ph = r.uniform(0, 2 * math.pi), r.uniform(0.15, 1.3)
-        v = r.uniform(2.0, 4.5)
+        th, ph = r.uniform(0, 2 * math.pi), r.uniform(0.5, 1.45)
+        v = r.uniform(2.5, 5.0)
         d = (math.cos(th) * math.cos(ph), math.sin(th) * math.cos(ph) * 0.7, math.sin(ph))
         rot0 = r.uniform(0, 6.3)
         o.keyframe_insert("location", frame=f0 - 1)
@@ -409,7 +431,7 @@ def u00_open(nf):
     def spos(f):
         return (sp[0], sp[1], sp[2] + lift(f, ev, step=12) + (bob(f, 0.0, 0.06) if f > F_ON + 12 else 0))
     drive(g, spos, nf, 180, rot_fn=lambda f: (0.1 * math.sin(f / 5) * (f > F_ON), 0.08 * math.cos(f / 6) * (f > F_ON), math.radians(-180)))
-    bubble("記憶に\nございません", lambda f: Vector(spos(f)) + Vector((0.55, 0, 2.35)), f_say, nf + 1, (0.3, 2.0, 2.3), h=0.62, nf=nf)
+    bubble("記憶に\nございません", lambda f: Vector(spos(f)) + Vector((0.8, 0, 1.75)), f_say, nf + 1, (0.3, 2.0, 2.3), h=0.5, nf=nf)
     poof((0, 6.05, 0.1), F_ON, seed=31)
     # ヤジを飛ばす議員たち（立って腕をふり、跳ねる）→ 浮いた瞬間にびっくり
     yaji = ["ちゃんと\n答えろ！", "説明\nしろ！", "うそだ！", "逃げるな！", "おかしい\nだろ！", "答えに\nなってない！"]
@@ -429,12 +451,13 @@ def u00_open(nf):
             u = ((f + jph) % 15) / 15
             return (x, y, z + jh * 4 * u * (1 - u))
         drive(g2, ypos, nf, fc)
-        if k < 9:
-            f0 = 12 + k * 11
-            bubble(yaji[k % len(yaji)], lambda f, x=x, y=y, z=z: (x, y, z + 2.35), f0, f0 + 26, (0.0, -2.0, 3.5), h=0.62, nf=nf,
+        if k < 14:
+            f0 = 8 + k * 7
+            bubble(yaji[k % len(yaji)], lambda f, x=x, y=y, z=z: (x, y, z + 2.35), f0, f0 + 30, (0.0, -2.0, 3.5), h=0.78, nf=nf,
                    col=POP_COLS[k % len(POP_COLS)])
     party_lights(nf)
-    rainbow_burst((0.0, 6.05, 1.2), F_ON, seed=34)
+    confetti_rain(nf)
+    rainbow_burst((0.0, 6.05, 1.6), F_ON, seed=34, n=240)
     # カメラ：高いところから議席のあいだを左右にうねりながら演壇へ急降下 → 浮いた議員を見上げる
     def cam_in(f):
         u = f / F_ON

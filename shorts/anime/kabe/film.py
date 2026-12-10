@@ -23,7 +23,24 @@ K.GRASS = ((0.26, 0.38, 0.07), (0.36, 0.47, 0.10))   # 参考元の芝生（黄�
 TL = Timeline(HERE)
 SC = None
 fr = K.fr
-campath = K.campath
+
+
+def campath(keys, nf, **kw):
+    """作り方シリーズのカメラの道すじ＋カメラの通り道の近く（12m以内）の家を消す（カメラが家の中に入って真っ黒になるのを防ぐ）。"""
+    c = K.campath(keys, nf, **kw)
+    sc = bpy.context.scene
+    pts = []
+    for f in range(1, nf + 1, 3):
+        sc.frame_set(f)
+        pts.append(c.matrix_world.translation.copy())
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name[:1] == "h" and o.type == 'EMPTY' and o.name[1:2] in "0123456789d"]:
+        p = o.location
+        if any((p.x - q.x) ** 2 + (p.y - q.y) ** 2 < 144 and q.z < 12 for q in pts):
+            for ch in list(o.children):
+                bpy.data.objects.remove(ch)
+            bpy.data.objects.remove(o)
+    sc.frame_set(1)
+    return c
 
 R = 260.0            # 外壁（マリア）の半径
 R2, R3 = 185.0, 115.0   # ローゼ、シーナ

@@ -834,7 +834,7 @@ def k09_value(nf):
     W.box((0.0, 2.2, 1.01), (0.5, 0.3, 0.12), W.mat("onigiri_pack", (0.98, 0.98, 0.96), 0.4), bevel=0.02)
     W.box((0.0, 2.2, 1.06), (0.3, 0.2, 0.1), W.mat("nori", (0.08, 0.12, 0.08), 0.6), bevel=0.02)
     stack_pile(0.9, 2.2, 1.0, 5, 3, 6, "cnt_pile")
-    tp = person((0.3, 0.9, 0), 0, seed=961, look=L(TANAKA, face="worried"), arms="hold")
+    tp = person((0.75, 1.0, 0), -25, seed=961, look=L(TANAKA, face="worried"), arms="hold")
     _ = tp
     cart = place_root("cart", (2.3, 1.6, 0), 60)
     W.box((0, 0, 0.55), (0.9, 1.3, 0.5), W.mat("cart", (0.30, 0.45, 0.80), 0.4), bevel=0.03).parent = cart
@@ -845,8 +845,8 @@ def k09_value(nf):
     pile.parent = cart
     pile.location = (0, 0, 1.0)
     cam = (0.9, -2.2, 1.75)
-    bubble("100万円に\nなります", lambda f: (-0.3, 3.0, 2.15), 20, nf + 1, cam, h=0.42, nf=nf, col=POP_COLS[1])
-    bubble("…足りない", lambda f: (0.6, 0.9, 2.05), 90, nf + 1, cam, h=0.32, nf=nf, col=POP_COLS[5])
+    bubble("100万円に\nなります", lambda f: (-0.75, 3.0, 2.3), 20, nf + 1, cam, h=0.6, nf=nf, col=POP_COLS[1])
+    bubble("…足りない", lambda f: (1.0, 1.0, 2.05), 90, nf + 1, cam, h=0.32, nf=nf, col=POP_COLS[5])
     W.camera(cam, (-0.2, 3.2, 1.3), lens=22)
     c = bpy.context.scene.camera
     for f in range(1, nf + 1, 2):

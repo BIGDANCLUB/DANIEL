@@ -277,7 +277,7 @@ def space_set(seed=11, earth_z=-920.0, R=900.0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=R, location=(0, 0, earth_z))
     e = bpy.context.object
     bpy.ops.object.shade_smooth()
-    e.data.materials.append(W.mat("earth_sea", (0.05, 0.18, 0.48), 0.5, emit=(0.05, 0.16, 0.42), emit_strength=0.25))
+    e.data.materials.append(W.mat("earth_sea", (0.02, 0.08, 0.26), 0.5, emit=(0.03, 0.10, 0.30), emit_strength=0.12))
     # 大気（ふちが青く光る）
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=R + 4, location=(0, 0, earth_z))
     a = bpy.context.object
@@ -734,12 +734,12 @@ def u07_edge(nf):
 def u08_debate(nf):
     space_set(seed=12)
     r = random.Random(45)
-    cam = (0.0, -5.4, 1.7)
+    cam = (0.0, -4.0, 1.8)
     # 左右の陣営（向かい合って言い合う）
     sides = {-1: [], 1: []}
     for side in (-1, 1):
         for k in range(5):
-            x = side * (1.6 + 0.9 * (k % 3)) + r.uniform(-0.15, 0.15)
+            x = side * (0.9 + 0.65 * (k % 3)) + r.uniform(-0.1, 0.1)
             y = 0.6 + 1.3 * (k // 3) + r.uniform(-0.2, 0.2) + 0.5 * (k % 3)
             z0 = r.uniform(-0.6, 0.8) + (0.0 if k else 0.3)
             sides[side].append([x, y, z0, []])
@@ -775,7 +775,7 @@ def u08_debate(nf):
             drive(g, p, nf, 90 if side < 0 else -90, wob=0.06, ph=ph)
     for side, k, txt, lie, f_say in cues:
         p = sides[side][k][4]
-        bubble(txt, lambda f, p=p, side=side: Vector(p(f)) + Vector((side * -0.2, -0.3, 2.25)), f_say, f_say + 32, cam, h=0.5, nf=nf,
+        bubble(txt, lambda f, p=p, side=side: Vector(p(f)) + Vector((side * -0.2, -0.3, 2.25)), f_say, f_say + 32, cam, h=0.6, nf=nf,
                red=lie)
         if lie:
             q = p(f_say + 12)
@@ -783,7 +783,7 @@ def u08_debate(nf):
     c = W.camera(cam, (0.0, 1.3, 1.7), lens=18)
     _ = c
     c["orbit"] = 6
-    cut(fr(5.0), (0.8, -5.0, 2.6), (0.0, 1.5, 2.0), lens=18, orbit=6, push=0.08)
+    cut(fr(5.0), (0.6, -3.8, 2.7), (0.0, 1.5, 2.1), lens=18, orbit=6, push=0.08)
     fill((0.0, -5.0, 3.0), (0, 1.0, 1.4), power=140, size=4, col=(0.95, 0.97, 1.0))
     return nf
 
@@ -829,7 +829,7 @@ def u09_ground(nf):
     shake(c, 1, f_cut - 1, 0.5, seed=46)
     cut(f_cut, (1.5, 17.5, 1.7), (0.0, 6.0, 2.6), lens=24, orbit=4, push=0.1)
     fill((0.0, -6.0, 4.0), (0, 6.0, 1.5), power=200, size=5)
-    fill((1.0, 5.0, 4.0), (0, -3.0, 1.5), power=150, size=5)
+    fill((0.0, 15.0, 5.0), (0, 5.0, 1.5), power=450, size=6)
     return nf
 
 
@@ -886,7 +886,7 @@ def u11_down(nf):
             return (x, y, z0 - fall * f / FPS + lift(f, ev, step=12) + bob(f, ph, 0.06))
         drive(g, p, nf, face_to((x, y), cam) + r.uniform(-25, 25), wob=0.08, ph=ph)
         if talk:
-            bubble(lines[k], lambda f, p=p: Vector(p(f)) + Vector((0.4, 0, 2.3)), f_say, f_say + 40, cam, h=0.62, nf=nf)
+            bubble(lines[k], lambda f, p=p: Vector(p(f)) + Vector((0.4, 0, 2.3)), f_say, f_say + 40, cam, h=0.9, nf=nf)
     # まわりを流れていく雲（上へ）
     cm = W.mat("cloud_puff", (1, 1, 1), 1.0)
     me = SG.ico_mesh()

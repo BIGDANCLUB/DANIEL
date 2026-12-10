@@ -4,7 +4,10 @@ import importlib.util
 import os
 import sys
 
+import math
+
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -29,8 +32,8 @@ def draw(s, i, base):
     if s.get("kind") == "open":
         sec = s.get("t0", 0.0) + i / FPS
         if sec < TL.T_RULE:
-            Y.big_title(g, W_, P_, "をつくと", "体が浮いたら？", "国会の答弁中。今日も、あの言葉が出た――")
-            Y.countdown(g, "ルールが変わるまで", TL.T_RULE - sec)
+            open_title(g, sec)
+            open_countdown(g, "ルールが変わるまで", TL.T_RULE - sec)
             Y.headline(g, "人は1日 平均[1.65回] 嘘をつく", ["アメリカの調査より", "（2010年）"], fade(sec, 0.4, 2.6), y=HY, size=HS)
             Y.headline(g, "もうすぐ 嘘1回で[1m]浮く", ["小さな嘘も", "ぜんぶ数える"], fade(sec, 2.6, TL.T_RULE + 0.01), y=HY, size=HS)
             Y.note(g, "※研究をもとにした、もしもの話です", fade(sec, 0.2, TL.T_RULE, k=0.3))
@@ -131,6 +134,72 @@ def chatter(dur, seed=0):
     return out
 
 
+def _bold(lay, xy, text, fnt, fill, stroke_col=(25, 20, 60)):
+    """太いふち取り＋影の、大きな文字。"""
+    from PIL import ImageDraw, ImageFilter
+    sw = max(6, fnt.size // 11)
+    sh = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((xy[0] + 6, xy[1] + 10), text, font=fnt, fill=(0, 0, 0, 170), anchor="mm", stroke_width=sw,
+                            stroke_fill=(0, 0, 0, 170))
+    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+    ImageDraw.Draw(lay).text(xy, text, font=fnt, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke_col + (255,))
+
+
+def open_title(g, sec):
+    """冒頭の特大タイトル（3行）。はじめにポンと飛び出し、「嘘」がぴょんと浮く。"""
+    lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    bump = -28 * max(0.0, math.sin(2 * math.pi * sec / 0.8)) * (sec > 0.5)
+    _bold(lay, (540, 245), "もしも", Y.f(130, "Black"), (255, 255, 255))
+    tf, wf = Y.f(140, "Black"), Y.f(215, "Black")
+    w2, w3 = wf.getlength("嘘"), tf.getlength("をつくと")
+    x0 = 540 - (w2 + w3) / 2
+    _bold(lay, (x0 + w2 / 2, 435 + bump), "嘘", wf, (255, 196, 40), stroke_col=(150, 20, 40))
+    _bold(lay, (x0 + w2 + w3 / 2, 445), "をつくと", tf, (255, 255, 255))
+    _bold(lay, (540, 620), "体が浮いたら？", Y.f(134, "Black"), (255, 255, 255))
+    PC.O.shadow_text(lay, (540, 730), "国会の答弁中。今日も、あの言葉が出た――", Y.f(40, "Bold"), anchor="mm", blur=4, alpha=170)
+    u = min(1.0, sec / 0.35)
+    s = 1.0 + 0.35 * (1 - u) ** 2
+    if abs(s - 1.0) > 1e-3:
+        big = lay.resize((int(1080 * s), int(1920 * s)), Image.BICUBIC)
+        lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        lay.alpha_composite(big, (0, 0), ((big.width - 1080) // 2, int((big.height - 1920) * 0.23)))
+    if u < 1:
+        lay.putalpha(lay.split()[3].point(lambda v: int(v * min(1.0, u * 2.5))))
+    g.alpha_composite(lay)
+
+
+def open_countdown(g, label, sec_left):
+    PC.O.shadow_text(g, (108, 830), label, Y.f(34, "Bold"), anchor="lm", blur=3, alpha=150)
+    num = f"{sec_left:.2f}"
+    nf = Y.f(120, "Bold")
+    PC.O.shadow_text(g, (104, 970), num, nf, anchor="ls", blur=5, alpha=160)
+    PC.O.shadow_text(g, (110 + nf.getlength(num), 970), "秒", Y.f(56, "Bold"), anchor="ls", blur=4, alpha=160)
+
+
+def mallet(fq, dur=0.6):
+    """マリンバのような、やわらかい木の音。"""
+    tt = np.arange(int(dur * SR)) / SR
+    x = np.sin(2 * np.pi * fq * tt) * np.exp(-tt * 7) + 0.12 * np.sin(2 * np.pi * fq * 3 * tt) * np.exp(-tt * 25)
+    return 0.5 * x * np.minimum(1.0, tt / 0.004)
+
+
+def chime(fqs, dur=1.5):
+    """やさしい鐘の和音（ポロン）。"""
+    tt = np.arange(int(dur * SR)) / SR
+    x = np.zeros_like(tt)
+    for k, fq in enumerate(fqs):
+        d = np.clip(tt - 0.04 * k, 0, None)
+        x += (np.sin(2 * np.pi * fq * d) + 0.3 * np.sin(2 * np.pi * fq * 2.76 * d) * np.exp(-d * 6)) * np.exp(-d * 2.5) * (tt >= 0.04 * k)
+    return 0.3 * x * np.minimum(1.0, tt / 0.006)
+
+
+def soft_pop(fq=660):
+    """ふきだしの、まるい「ぽこっ」。"""
+    tt = np.arange(int(0.18 * SR)) / SR
+    f = fq * (1 + 0.6 * np.exp(-tt * 40))
+    return 0.45 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 22) * np.minimum(1.0, tt / 0.003)
+
+
 def build_audio(total):
     st = {s["name"]: TL.start_of(s["name"]) for s in TL.SHOTS}
     a = np.zeros(int(total * SR) + SR)
@@ -157,20 +226,26 @@ def build_audio(total):
             put(CC.whoosh(0.9, hash(name) % 50), st[name] - 0.2, 0.7)
         for a0, b0, head, sub in s.get("captions", []):
             put(CC.pop(), st[name] + a0, 0.6)
-    # 冒頭：ドン → ヤジ（怒鳴り声）とふきだしのポン → 5秒で浮く「ぴょ〜ん」→ ざわざわ
-    put(PC.impact(), 0.0, 1.0)
-    put(BC.roar(TL.T_RULE, 101), 0.0, 0.9)
-    put(BC.chant(TL.T_RULE - 0.3, 102, beat=0.5), 0.0, 0.5)
+    # 冒頭：やわらかい「ポロン」→ ぽこぽこ弾むマリンバ＋遠いヤジのざわめき → 5秒で浮く「ぴょ〜ん」＋キラキラ
+    put(chime([523.3, 659.3, 784.0, 1046.5], 1.6), 0.0, 0.55)
+    notes = [392.0, 523.3, 659.3, 523.3, 440.0, 587.3, 698.5, 587.3, 392.0, 523.3, 659.3, 784.0, 698.5, 587.3, 523.3, 493.9]
+    for k, fq in enumerate(notes):
+        tt = 0.3 + k * 0.28
+        if tt < TL.T_RULE - 0.15:
+            put(mallet(fq), tt, 0.34 if k % 4 else 0.44)
+            if k % 2 == 0:
+                put(mallet(fq / 2, 0.9) * 0.6, tt, 0.25)
+    put(lp(SC.murmur(TL.T_RULE, 101), 1800), 0.0, 0.55)
     for k in range(9):
-        put(CC.pop(), f2t(12 + k * 11), 0.7)
-        put(mumble(0.7, 200 + k, 150 + 15 * (k % 3)), f2t(12 + k * 11), 0.8)
-    put(CC.pop(), 3.7, 0.9)
-    put(mumble(1.0, 210, 120), 3.7, 0.9)
+        put(soft_pop(560 + 60 * (k % 4)), f2t(12 + k * 11), 0.5)
+        put(lp(mumble(0.7, 200 + k, 150 + 15 * (k % 3)), 2200), f2t(12 + k * 11), 0.45)
+    put(soft_pop(500), 3.7, 0.6)
+    put(lp(mumble(1.0, 210, 120), 2200), 3.7, 0.6)
     for k in range(1, 5):
-        put(CC.tick(), TL.T_RULE - k, 0.6)
-    put(boing(1), TL.T_RULE, 1.3)
-    put(PC.poof(2), TL.T_RULE, 0.8)
-    put(SC.murmur(2.0, 103), TL.T_RULE + 0.2, 0.9)
+        put(mallet(1568.0, 0.35), TL.T_RULE - k, 0.2)
+    put(lp(boing(1), 3000), TL.T_RULE, 1.0)
+    put(CC.sparkle(1, 2.0), TL.T_RULE, 0.5)
+    put(lp(SC.murmur(2.0, 103), 2000), TL.T_RULE + 0.2, 0.7)
     # 1) 同じ瞬間
     t = st["u01_rule"]
     put(SC.murmur(4.0, 104), t, 0.7)

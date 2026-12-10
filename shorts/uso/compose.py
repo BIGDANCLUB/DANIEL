@@ -36,7 +36,6 @@ def draw(s, i, base):
             open_countdown(g, "ルールが変わるまで", TL.T_RULE - sec)
             Y.headline(g, "人は1日 平均[1.65回] 嘘をつく", ["アメリカの調査より", "（2010年）"], fade(sec, 0.4, 2.6), y=HY, size=HS)
             Y.headline(g, "もうすぐ 嘘1回で[1m]浮く", ["小さな嘘も", "ぜんぶ数える"], fade(sec, 2.6, TL.T_RULE + 0.01), y=HY, size=HS)
-            Y.note(g, "※研究をもとにした、もしもの話です", fade(sec, 0.2, TL.T_RULE, k=0.3))
         else:
             Y.title_small(g, W_, P_, Q_)
             Y.elapsed(g, PC.LABEL, "1", CC.fmt_elapsed(sec - TL.T_RULE, 1), s.get("loc"))
@@ -172,7 +171,7 @@ def open_title(g, sec):
         PC.O.shadow_text(lay, (x, 335 + (bump if s == "嘘" else 0)), s, tf, fill=col, anchor="lm", blur=6, alpha=150)
         x += tf.getlength(s)
     PC.O.shadow_text(lay, (540, 468), "体が浮いたら？", tf, anchor="mm", blur=6, alpha=150)
-    PC.O.shadow_text(lay, (540, 588), "国会の答弁中。今日も、あの言葉が出た", rf(42, "ExtraBold"), anchor="mm", blur=4, alpha=160)
+    PC.O.shadow_text(lay, (540, 588), "国会で、いつもの言い訳", rf(42, "ExtraBold"), anchor="mm", blur=4, alpha=160)
     u = min(1.0, sec / 0.3)
     s = 1.0 + 0.2 * (1 - u) ** 2
     if abs(s - 1.0) > 1e-3:

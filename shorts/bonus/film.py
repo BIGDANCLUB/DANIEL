@@ -328,15 +328,57 @@ def money_stack(x, y, z, n, name):
 F_ON = fr(TL.T_VANISH)
 
 
+def party(r, nf):
+    """冒頭のお祝い：色とりどりの風船・三角の旗・まわる色つきライト（0円になった瞬間に消える）。"""
+    cols = [(0.95, 0.15, 0.25), (1.0, 0.75, 0.05), (0.10, 0.50, 1.0), (0.20, 0.80, 0.35), (0.90, 0.30, 0.85), (1.0, 0.45, 0.05)]
+    for k in range(30):
+        x, y = r.uniform(-5.5, 5.5), r.uniform(1.0, 8.0)
+        z = r.uniform(2.25, 2.7)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.2, location=(x, y, z))
+        o = bpy.context.object
+        o.scale = (1, 1, 1.2)
+        bpy.ops.object.shade_smooth()
+        c = cols[k % len(cols)]
+        o.data.materials.append(W.mat(f"balloon{k % len(cols)}", c, 0.25, emit=c, emit_strength=0.25))
+        W.box((x, y, (z + 3.05) / 2 - 0.12), (0.006, 0.006, 3.05 - z), W.mat("string", (0.9, 0.9, 0.9), 0.8), bevel=0, name=f"bs{k}")
+        ph = r.uniform(0, 6.3)
+        for f in range(1, nf + 1, 4):
+            t = f / FPS
+            o.location = (x + 0.05 * math.sin(1.4 * t + ph), y, z + 0.06 * math.sin(2.0 * t + ph))
+            o.keyframe_insert("location", frame=f)
+    # 三角の旗（天井の近くに3列）
+    for row, y in enumerate((1.0, 3.6, 6.2)):
+        for k in range(26):
+            x = -6.5 + 0.5 * k
+            c = cols[(k + row) % len(cols)]
+            W.box((x, y, 2.78 - 0.04 * math.sin(math.pi * k / 25)), (0.24, 0.01, 0.24), W.mat(f"flag{(k + row) % len(cols)}", c, 0.5,
+                  emit=c, emit_strength=0.4), rot=(0, math.radians(45), 0), bevel=0, name=f"fl{row}_{k}")
+    # まわる色つきライト（赤・黄・青・緑）：0円の瞬間に消える
+    for k, c in enumerate([(1.0, 0.2, 0.3), (1.0, 0.8, 0.2), (0.2, 0.5, 1.0), (0.3, 1.0, 0.4)]):
+        bpy.ops.object.light_add(type='POINT', location=(0, 0, 2.6))
+        L_ = bpy.context.object
+        L_.data.color = c
+        L_.data.shadow_soft_size = 0.6
+        for f in range(1, nf + 1, 2):
+            t = f / FPS
+            a = 1.7 * t + k * math.pi / 2
+            L_.location = (3.2 * math.cos(a), 2.5 + 2.4 * math.sin(a), 2.5)
+            L_.keyframe_insert("location", frame=f)
+            L_.data.energy = 450 if f < F_ON else 0
+            L_.data.keyframe_insert("energy", frame=f)
+
+
 def open_cam(f):
     if f <= F_ON:
-        return lerp3((-1.2, -9.5, 1.85), (0.15, -2.2, 1.62), smooth((f - 1) / (F_ON - 1)) * 0.8 + 0.2 * (f - 1) / (F_ON - 1))
+        u = (f - 1) / (F_ON - 1)
+        p = lerp3((-3.2, -10.5, 3.6), (0.15, -2.2, 1.62), smooth(u) * 0.75 + 0.25 * u)
+        return (p[0] + 0.9 * math.sin(2.2 * u * math.pi) * (1 - u), p[1], p[2])      # 上から急降下しつつ、左右にうねる
     return lerp3((0.15, -2.2, 1.62), (0.35, -2.6, 1.7), smooth((f - F_ON) / 40))
 
 
 def open_aim(f):
     if f <= F_ON:
-        return lerp3((0.6, 3.0, 1.5), (0.0, 0.2, 1.62), smooth((f - 1) / (F_ON - 1)))
+        return lerp3((0.6, 3.0, 0.9), (0.0, 0.2, 1.62), smooth((f - 1) / (F_ON - 1)))
     return (0.0, 0.2, 1.62)
 
 
@@ -349,7 +391,7 @@ def b00_open(nf):
     t2 = person((0.0, 0.2, 0), 180, seed=1, look=L(TANAKA, face="surprised"), arms=("down", "up"))
     vis(t1, [(1, True), (F_ON, False)])
     vis(t2, [(1, False), (F_ON, True)])
-    jump_keys(t1, 1, F_ON - 1, period=14, h=0.22)
+    jump_keys(t1, 1, F_ON - 1, period=14, h=0.5)
     envs = envelope(t1, (0.42, 0.05, 1.95), "env_t")
     envs_t2 = envelope(t2, (0.42, 0.05, 1.95), "env_t2")
     for o in envs_t2:
@@ -366,24 +408,28 @@ def b00_open(nf):
         a2 = person((x, y, 0), fc + r.uniform(-30, 30), seed=20 + k, look=dict(lk, face="surprised"), arms=r.choice(["down", "head", "cheek"]))
         vis(a1, [(1, True), (F_ON + r.randint(0, 3), False)])
         vis(a2, [(1, False), (F_ON + r.randint(0, 3), True)])
-        jump_keys(a1, 1, F_ON + 3, period=r.choice([12, 14, 16]), h=r.uniform(0.15, 0.3), phase=r.randint(0, 12))
+        jump_keys(a1, 1, F_ON + 3, period=r.choice([12, 14, 16]), h=r.uniform(0.35, 0.6), phase=r.randint(0, 12))
         envelope(a1, (0.42, 0.05, 1.95), f"env{k}")
         roots.append(a1)
-    # 紙ふぶき（お祝いの気分）
-    cols = [(0.95, 0.30, 0.35), (0.98, 0.80, 0.20), (0.30, 0.60, 0.95), (0.40, 0.85, 0.50), (0.98, 0.98, 0.95)]
-    for k in range(140):
-        o = W.box((0, 0, -5), (0.05, 0.035, 0.002), W.mat(f"confetti{k % 5}", cols[k % 5], 0.5), bevel=0, name=f"cf{k}")
+    # 紙ふぶき（お祝いの気分）：大きめ・あざやか・ずっと降り続ける
+    cols = [(0.98, 0.20, 0.35), (1.0, 0.78, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10),
+            (0.20, 0.85, 0.90)]
+    for k in range(380):
+        ci = k % len(cols)
+        o = W.box((0, 0, -5), (0.09, 0.06, 0.002), W.mat(f"confettiB{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.35),
+                  bevel=0, name=f"cf{k}")
         o.visible_shadow = False
-        x0, y0 = r.uniform(-4, 4), r.uniform(-1.0, 6)       # カメラの通り道（y<-1）には降らせない（レンズの前をふさぐ）
-        z0 = r.uniform(2.2, 4.5)
+        x0, y0 = r.uniform(-5, 5), r.uniform(-1.0, 7)       # カメラの通り道（y<-1）には降らせない（レンズの前をふさぐ）
+        z0 = r.uniform(0.0, 3.0)
         sp = r.uniform(0.45, 0.8)
         ph = r.uniform(0, 6.3)
         for f in range(1, nf + 1, 3):
             t = f / FPS
-            o.location = (x0 + 0.25 * math.sin(2.1 * t + ph), y0 + 0.15 * math.cos(1.7 * t + ph), max(0.01, z0 - sp * t))
+            o.location = (x0 + 0.25 * math.sin(2.1 * t + ph), y0 + 0.15 * math.cos(1.7 * t + ph), (z0 - sp * t) % 3.0)
             o.rotation_euler = (3.1 * t + ph, 2.3 * t, ph)
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
+    party(r, nf)
     # 消える瞬間：封筒が金色の粒になって飛び散る
     pts = []
     for k, a in enumerate(roots + [t1]):
@@ -399,7 +445,7 @@ def b00_open(nf):
                 c.keyframe_insert("scale", frame=F_ON)
     FJ.sparkle_points(pts, F_ON, 0.035, 0.9, mode="out", seed=5, burst=0.9, center=(0.0, 0.2), gold_ratio=0.85)
     c = track_cam(open_cam, open_aim, 1, nf, 24)
-    shake(c, 1, F_ON + 8, 1.0, seed=5)
+    shake(c, 1, F_ON + 8, 1.6, seed=5)
     fill((0.8, -2.2, 2.4), (0, 0.2, 1.5), power=80)
     return nf
 

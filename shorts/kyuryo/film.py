@@ -699,13 +699,20 @@ def k06_space(nf):
             rk.rotation_euler = (math.radians(8), 0.25 * math.sin(2.4 * t + zph), 0)
             rk.keyframe_insert("location", frame=f)
             rk.keyframe_insert("rotation_euler", frame=f)
-    cam = (6.0, -26.0, 9.0)
+    cam = (13.0, -20.0, 9.0)
     bubble("ぜんぶ\n私のものだ！", lambda f: rk1.matrix_world.translation + Vector((0, 0, 4.0)), f_cut, nf + 1, cam, h=1.6, nf=nf,
            col=POP_COLS[0])
     bubble("いや\n国のものだ！", lambda f: rk2.matrix_world.translation + Vector((0, 0, 4.0)), f_cut + 24, nf + 1, cam, h=1.6, nf=nf,
            col=POP_COLS[1])
-    c = track_cam(lambda f: lerp3(cam, (3.0, -4.0, 8.0), smooth(f / nf)), lambda f: lerp3((0, 30, 10), (0, 80, 16), smooth(f / nf)),
-                  1, nf, 24)
+    def mid(f):
+        return (rk1.matrix_world.translation + rk2.matrix_world.translation) / 2
+
+    def rpos(f):
+        t = f / FPS
+        y = -10 + 4.0 * t + 6.0 * max(0.0, (f - f_cut) / FPS) ** 2
+        return Vector((0.0, y, 4.0))
+    c = track_cam(lambda f: tuple(rpos(min(f, f_cut + 20)) + Vector((13.0 - 3.0 * smooth(f / nf), -15.0, 5.0))),
+                  lambda f: tuple(rpos(min(f, f_cut + 20)) + Vector((0.0, 10.0 + 25.0 * smooth((f - f_cut) / 60), 3.0))), 1, nf, 24)
     _ = c
     return nf
 
@@ -829,23 +836,23 @@ def k09_value(nf):
     stack_pile(0.9, 2.2, 1.0, 5, 3, 6, "cnt_pile")
     tp = person((0.3, 0.9, 0), 0, seed=961, look=L(TANAKA, face="worried"), arms="hold")
     _ = tp
-    cart = place_root("cart", (1.2, 0.6, 0), 20)
+    cart = place_root("cart", (2.3, 1.6, 0), 60)
     W.box((0, 0, 0.55), (0.9, 1.3, 0.5), W.mat("cart", (0.30, 0.45, 0.80), 0.4), bevel=0.03).parent = cart
     for sx in (-1, 1):
         F._cyl(0.15, 0.15, 0.08, (sx * 0.45, -0.5, 0.15), W.mat("tire", (0.05, 0.05, 0.05), 0.8), rot=(0, math.radians(90), 0),
                verts=10).parent = cart
-    pile = bill_ball(900, 0.55, seed=151, s=1.3, name="cart_pile", flat=0.6)
+    pile = bill_ball(900, 0.45, seed=151, s=1.0, name="cart_pile", flat=0.6)
     pile.parent = cart
     pile.location = (0, 0, 1.0)
-    cam = (1.8, -1.6, 1.7)
-    bubble("100万円に\nなります", lambda f: (-0.6, 3.0, 2.25), 20, nf + 1, cam, h=0.38, nf=nf, col=POP_COLS[1])
-    bubble("…足りない", lambda f: (0.3, 0.9, 2.2), 90, nf + 1, cam, h=0.32, nf=nf, col=POP_COLS[5])
+    cam = (0.9, -2.2, 1.75)
+    bubble("100万円に\nなります", lambda f: (-0.3, 3.0, 2.15), 20, nf + 1, cam, h=0.42, nf=nf, col=POP_COLS[1])
+    bubble("…足りない", lambda f: (0.6, 0.9, 2.05), 90, nf + 1, cam, h=0.32, nf=nf, col=POP_COLS[5])
     W.camera(cam, (-0.2, 3.2, 1.3), lens=22)
     c = bpy.context.scene.camera
     for f in range(1, nf + 1, 2):
         u = smooth(f / nf)
-        c.location = (1.8 - 0.5 * u, -1.6 + 0.6 * u, 1.7)
-        W.aim(c, Vector((-0.2 + 0.2 * u, 3.2, 1.3 + 0.2 * u)))
+        c.location = (0.9 - 0.4 * u, -2.2 + 0.6 * u, 1.75)
+        W.aim(c, Vector((0.3 + 0.1 * u, 2.6, 1.35 + 0.15 * u)))
         c.keyframe_insert("location", frame=f)
         c.keyframe_insert("rotation_euler", frame=f)
     c["keep"] = 1

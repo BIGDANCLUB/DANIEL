@@ -1,0 +1,77 @@
+/*
+ MI-001「冬、布団から出られない日の便利アイテム5選」の場面。紙の部屋は ../a/room.js、人物は ../a/world.js。
+ 1つの場面＝1つの商品：前半（SW 番の字幕まで）は右よせの画（左に商品ページを合成）、後半は寄りの画（下に商品の紙の小物を合成）。
+ いまは手元のポーズ（M・A〜E）で仮に作る。表I・表J（パジャマ）が届いたら差しかえる。
+*/
+import * as THREE from 'three';
+import { buildWorld, ease, polar } from '../a/world.js';
+
+const Q = new URLSearchParams(location.search);
+const SCENE = Q.get('scene') || 's01_dakimakura';
+const TM = (await (await fetch('./timing.json')).json())[SCENE];
+const cap = (k) => TM.caps[k][0];
+const DUR = TM.nf / 30;
+
+const shots = (list) => (t) => {
+  let k = 0; for (let i = 0; i < list.length; i++) if (t >= list[i].from - 1e-6) k = i;
+  const s = list[k], to = k + 1 < list.length ? list[k + 1].from : DUR;
+  return s.cam(ease((t - s.from) / Math.max(0.01, to - s.from)), t);
+};
+const V = (tgt, az, pitch, dist, focus) => ({ tgt, pos: polar(tgt, az, pitch, dist), focus: focus || tgt });
+const DEG = 180 / Math.PI;
+const Z = (x, z, az, pitch, dist, y, span) => ({ ...V([x, y, z], az, pitch, dist, [x, y, z]), fov: 2 * Math.atan(span * 1.15 / 2 / dist) * DEG });
+const lerp = (a, b, u) => a + (b - a) * u;
+const PUSH = (az, pitch, dist, a, b, pitchB = pitch) => (u) => Z(lerp(a[0], b[0], u), lerp(a[1], b[1], u), az, lerp(pitch, pitchB, u), dist, lerp(a[2], b[2], u), a[3] * Math.pow(b[3] / a[3], u));
+const room = (o = {}) => buildWorld({ room: true, tunnel: false, poses: o.poses || [], people: [] });
+const HW = (span) => span * 1.15 * 9 / 16 / 2;
+const RIGHT = (x, z, az, pitch, dist, y, span) => Z(x - 0.5 * HW(span), z, az, pitch, dist, y, span);
+const CU = (x, z, y = 3.15, span = 2.45) => Z(x, z, 0, 3, 18, y, span);
+const MX = 2.4, MZ = -0.6;
+
+/** 商品1つ分：前半は右よせの全身（商品ページ用に左をあける）、SW 番の字幕で寄りの顔（下に小物）。 */
+const item = (full, face, sw, o = {}) => async () => {
+  const w = await room({ poses: [full, face] });
+  const mi = w.minase([MX, MZ], 0); mi.pose = full;
+  const tc = cap(sw) - 0.12;
+  w.useCamera(shots([
+    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 2.5, 7.8 - 0.8 * u) },
+    { from: tc, cam: (u) => CU(MX, MZ, 3.05, 2.7 - 0.2 * u) },
+  ]));
+  return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }]] };
+};
+
+const SC = {
+  s01_dakimakura: item('M84', 'M62', 5),            // ひざをかかえて寒い → ほっとする
+  s02_pocket: item('M72', 'M50', 4, { az: -0.04 }), // 手をにぎって寒い → にっこり
+  s03_arm: item('M83', 'M51', 4),                   // 床にすわる → 笑う
+  s04_xr: item('M81', 'M54', 3, { az: -0.04 }),     // すわる → びっくり（大画面）
+  s05_remote: item('M84', 'M52', 3),                // ひざをかかえる → ウインク
+  // ---- まとめ：部屋の引き → 手をふる水無瀬に寄る ----
+  async s06_sum() {
+    const w = await room({ poses: ['M29'] });
+    const mi = w.minase([MX - 1.6, MZ], 0); mi.pose = 'M29';
+    w.useCamera((t) => PUSH(0.06, 8, 26, [-0.8, MZ, 2.8, 10.5], [MX - 1.6, MZ, 2.7, 6.2])(ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi] };
+  },
+};
+
+const sc = await SC[SCENE]();
+const { w } = sc;
+const H = w.H;
+{
+  const rays = [], keep = [];
+  for (let t = 0; t <= DUR + 1e-6; t += 0.1) {
+    const C = w.cam(t).pos;
+    for (const a of sc.actors) { for (const y of [0.6, 1.8, 3.2]) rays.push([C, [a.x, y, a.z]]); keep.push([a.x, a.z, 1.2]); }
+  }
+  w.dress(rays, keep);
+}
+H.cue(0, () => { H.hinges.forEach((h) => h.reset(1)); sc.start(); });
+for (const [t, fn] of (sc.cues || [])) H.cue(t, fn);
+H.onStep((t, dt) => {
+  sc.step?.(t, dt);
+  for (const a of sc.actors) a.update(t, dt);
+});
+H.start();
+window.__markers = () => ({});
+window.__sceneNF = TM.nf;

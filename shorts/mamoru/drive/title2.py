@@ -206,7 +206,28 @@ def main(bg_src, out):
     hgt = H - top + 40                       # 帯の下いっぱい（腰は画面の下で切れる）
     ck = cfg.get("cards", ["T01", "T03"])
     cards = {"Q": paper_card(os.path.join(CUT, f"{ck[0]}.png"), hgt), "A": paper_card(os.path.join(CUT, f"{ck[1]}.png"), hgt)}
-    if cfg.get("props") == "police":
+    if cfg.get("band") == "items":            # 一人暮らしアイテム：注意のしまをやめ、紙のやさしい色のしま・★に
+        def _stripes(d, y0, y1, phase=0.0, k=1.0):
+            d.rectangle((0, y0, W, y1), fill=(246, 236, 214, 255))
+            x = -92 + phase
+            while x < W + 92:
+                d.polygon([(x, y1), (x + 46, y0), (x + 92, y0), (x + 46, y1)], fill=(int(236 * k), int(140 * k), int(80 * k), 255))
+                x += 92
+        def _star(d, cx, cy, r, on=1.0):
+            import math as _m
+            pts = [(cx + (r if i % 2 == 0 else r * 0.45) * _m.sin(i * _m.pi / 5), cy - (r if i % 2 == 0 else r * 0.45) * _m.cos(i * _m.pi / 5)) for i in range(10)]
+            d.polygon(pts, fill=(255, 214, 80, int(255 * on)), outline=(20, 16, 10, int(255 * on)))
+        T.hazard, T.caution_tri = _stripes, _star
+    if cfg.get("props") == "items":            # 紹介する商品の紙の小物（shop.py）
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location("shop", cfg["props_module"])
+        _SH = _iu.module_from_spec(_sp); sys.path.insert(0, os.path.dirname(cfg["props_module"])); _sp.loader.exec_module(_SH)
+        def _sz(im, h, rot=0):
+            im = im.resize((int(im.width * h / im.height), int(h)), Image.LANCZOS)
+            return im.rotate(rot, resample=Image.BICUBIC, expand=True)
+        caps = [(_sz(_SH.prop_dakimakura(0).rotate(90, expand=True), 150, -10), 170, 820, 0.0), (_sz(_SH.prop_pocket(0), 170, 12), 150, 1130, 1.3),
+                (_sz(_SH.prop_hub(0, "22℃", True), 190, 10), 910, 820, 0.7), (_sz(_SH.prop_xr(0), 120, -14), 940, 1120, 2.1)]
+    elif cfg.get("props") == "police":
         caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_badge(16, 0.8), 130, 1160, 1.3),
                 (prop_warrant(12, 0.95), 915, 860, 0.7), (prop_phone(-20, 0.7), 965, 1150, 2.1)]
     else:

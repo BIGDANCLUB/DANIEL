@@ -238,6 +238,38 @@ def scr_shop(sw, sh, lt, it):
     return im
 
 
+# ---------- ユーザーがくれた実際のページ（切り抜き・写真） ----------
+PAGES = os.path.join(HERE, "pages")          # pages/1.png〜5.png（jpg も可）。あればこちらを使い、なければ架空のページ
+
+
+def page_file(n):
+    for ext in ("png", "jpg", "jpeg", "webp"):
+        p = os.path.join(PAGES, f"{n}.{ext}")
+        if os.path.exists(p):
+            return p
+    return None
+
+
+_PG = {}
+
+
+def scr_real(sw, sh, lt, n, dur=3.0):
+    """実際のページの画像を画面の幅に合わせる。縦に長いときは、上からゆっくり下へ動かす。"""
+    if n not in _PG:
+        im = Image.open(page_file(n)).convert("RGBA")
+        k = sw / im.width
+        _PG[n] = im.resize((sw, max(1, int(im.height * k))), Image.LANCZOS)
+    im = _PG[n]
+    out = Image.new("RGBA", (sw, sh), (255, 255, 255, 255))
+    if im.height <= sh:
+        out.alpha_composite(im, (0, (sh - im.height) // 2))
+    else:
+        u = ease(max(0.0, (lt - 0.6) / max(0.5, dur - 0.8)))
+        y = int((im.height - sh) * u)
+        out.alpha_composite(im.crop((0, y, sw, y + sh)))
+    return out
+
+
 # ---------- 合成 ----------
 def number_badge(g, n, u, at=(452, 452)):
     """左上の番号の札「1/5」（紙の丸い札がポンと出る）。"""
@@ -314,7 +346,7 @@ def overlay(g, scene, t, t0, t_sw):
         it = ITEMS[n]
         if t < t_sw + 0.15:                                       # 前半：左のスマホに商品ページ
             sw, sh = PH.screen_size()
-            card = PH.phone_card(scr_shop(sw, sh, lt, it))
+            card = PH.phone_card(scr_real(sw, sh, lt, n, t_sw - t0) if page_file(n) else scr_shop(sw, sh, lt, it))
             card = card.resize((card.width // K, card.height // K), Image.LANCZOS)
             u = ease(lt / 0.28)
             a = u * (1.0 if t < t_sw else max(0.0, 1 - (t - t_sw) / 0.15))

@@ -396,9 +396,9 @@ def crowd_up(r, nf, n, area, seed0, f_switch=None, jump=True, faces=("happy", "s
 
 # ============================ 冒頭：25日、正午を待つ交差点 → 札がドッと降る ============================
 def k00_open(nf):
-    FJ.sky(lo=(0.92, 0.95, 1.0), hi=(0.45, 0.68, 0.98), strength=1.1)      # 冒頭は明るい昼の空
+    FJ.sky(lo=(0.85, 0.93, 1.0), hi=(0.28, 0.56, 1.0), strength=1.1)      # 冒頭は明るい昼の空
     FJ.sun(58, -25, 6.2, (1.0, 0.97, 0.90))
-    C.EXPOSURE += 0.55
+    C.EXPOSURE += 0.45
     PF.crossing_set(seed=3)
     r = random.Random(60)
     pth = paper_tex("pay_screen.png", [("きょうは", 110, (255, 255, 255)), ("給料日", 230, (255, 230, 60)), ("正午に 空から", 100, (255, 255, 255))],

@@ -20,7 +20,7 @@ import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 D2R = K.D2R
-K.GRASS = ((0.24, 0.42, 0.10), (0.34, 0.52, 0.14))   # 参考元の芝生（黄みの少ない緑）
+K.GRASS = ((0.27, 0.40, 0.11), (0.36, 0.47, 0.15))   # 参考元の芝生（黄みの少ない緑）
 TL = Timeline(HERE)
 SC = None
 fr = K.fr

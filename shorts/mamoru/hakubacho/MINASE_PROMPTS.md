@@ -547,3 +547,25 @@ Framing: upper body from the waist up, front view, facing the viewer, the top of
 Pose: a bright, happy, confident smile with one eye closed in a cheerful wink, one hand making a peace sign beside her face, the other hand relaxed at her waist, as if saying "with these, I'm totally fine!".
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
 ```
+
+
+### 冒頭タイトル用・ベッドでグッズを使う（H01・H02、1枚ずつ別に出す）※G01w・G02w の代わり
+冒頭の水無瀬は「その回の場面で、実際にアイテムを使っている絵」にする（今回はベッドの中）。服は冬の部屋着（クリーム色のもこもこジャケット＋うすいラベンダーのニット）。胸の谷間は出さない、腕で胸を隠さない。
+ベッドとふとん・枕は絵に入れてよい（部屋の背景は入れない、まわりは白）。グッズの見た目は実物に近づける。
+
+**H01（疑問・困る：寒くて布団から出られない）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes), small blue diamond drop earrings. Outfit for this illustration only, a stylish cozy winter loungewear look: a fluffy cream boa-fleece zip-up jacket worn open, a pale lavender high-neck ribbed knit top underneath, a small fluffy white claw clip in her hair. No cleavage. Very cute, fashionable and charming.
+Framing: vertical image, she is in bed, seen from the front and slightly above: her head on a white pillow and a thick fluffy duvet pulled up to her shoulders, only her face, hair and the fluffy jacket collar peeking out, the duvet and pillow filling the lower part of the image. Her hands are under the duvet.
+Pose: eyes glancing sideways at the cold air, eyebrows drawn together, faint pink cheeks and nose from the cold, a small troubled pout, as if saying "it's too cold to get out of bed...". A small puff of white breath near her mouth.
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background around her and the bed (no room, no wall, no window, no floor), no text, no other people, no ground shadow.
+```
+
+**H02（明るく解決・グッズを使ってごきげん）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes), small blue diamond drop earrings. Outfit for this illustration only, a stylish cozy winter loungewear look: a fluffy cream boa-fleece zip-up jacket worn open, a pale lavender high-neck ribbed knit top underneath, a small fluffy white claw clip in her hair. No cleavage. Very cute, fashionable and charming.
+Framing: vertical image, she is sitting up in bed with a thick fluffy duvet over her legs and lap, seen from the front, from the top of her head down to the duvet at the bottom edge. Her arms never cover her chest.
+She is happily using these items (draw them close to the real products): a long plain white body pillow beside her, her left arm around it at her side; a fluffy light-grey heated blanket pouch belted around her waist over the duvet; a smartphone playing a video, held in front of her by a thin black Z-shaped arm stand clamped to the bed frame; sleek black sunglasses-style smart glasses pushed up on top of her head; a small black slanted smart-home hub with a tiny screen showing "22°C" and a round dial, on a little bedside shelf next to her.
+Pose: a bright, happy, cozy smile with one eye closed in a cheerful wink, her right hand making a peace sign beside her face, as if saying "I'm totally fine staying in bed!".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background around her and the bed (no room, no wall, no window, no floor), no text, no other people, no ground shadow.
+```

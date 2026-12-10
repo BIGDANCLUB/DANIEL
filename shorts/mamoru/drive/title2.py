@@ -195,19 +195,32 @@ def _items_banner(g, t, appear=None):
     d.rounded_rectangle((W / 2 - tw / 2 - 50, cy - fs_ * 0.82, W / 2 + tw / 2 + 50, cy + fs_ * 0.82), int(fs_ * 0.82), fill=(232, 115, 90, 255), outline=(255, 255, 255, 255), width=6)
     d.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm")
     # 見出し2行（少し大きく出て、もとの大きさに）
-    for k, (s_, y, col) in enumerate(((T.Q1, 340, (92, 58, 34)), (T.Q2, 520, (226, 72, 58)))):
+    for k, (s_, y, col) in enumerate(((T.Q1, 330, (92, 58, 34)), (T.Q2, 525, (226, 72, 58)))):
         uk = ((appear - 0.05 - 0.12 * k) / 0.18) if appear is not None else (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue
-        size = 150
-        while F_(size).getlength(s_) > W - 70:
+        small = (T.Q1_SMALL if k == 0 else "") or ""      # 1行目の終わりの「の」などを小さく（そのぶん本体を大きく）
+        if small and s_.endswith(small):
+            s_ = s_[: -len(small)]
+        size = 170
+        while F_(size).getlength(s_) + F_(int(size * 0.5)).getlength(small) > W - 60:
             size -= 4
         sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
         ff = F_(int(size * sc))
+        fsm = F_(int(size * 0.5 * sc))
+        wbig, wsm = ff.getlength(s_), (fsm.getlength(small) if small else 0)
+        x0 = W / 2 - (wbig + wsm) / 2
         hl = Image.new("RGBA", g.size, (0, 0, 0, 0))
-        ImageDraw.Draw(hl).text((W / 2 + 4, y + 7), s_, font=ff, fill=(80, 40, 20, 120), anchor="mm", stroke_width=14, stroke_fill=(80, 40, 20, 120))
+        dh = ImageDraw.Draw(hl)
+        dl = ImageDraw.Draw(lay)
+        for (tx, fnt, xx, yy) in ((s_, ff, x0, y), (small, fsm, x0 + wbig, y + size * 0.22)):
+            if not tx:
+                continue
+            dh.text((xx + 4, yy + 7), tx, font=fnt, fill=(80, 40, 20, 120), anchor="lm", stroke_width=14, stroke_fill=(80, 40, 20, 120))
         lay.alpha_composite(hl.filter(ImageFilter.GaussianBlur(5)))
-        ImageDraw.Draw(lay).text((W / 2, y), s_, font=ff, fill=(*col, 255), anchor="mm", stroke_width=12, stroke_fill=(255, 255, 255, 255))
+        for (tx, fnt, xx, yy) in ((s_, ff, x0, y), (small, fsm, x0 + wbig, y + size * 0.22)):
+            if tx:
+                dl.text((xx, yy), tx, font=fnt, fill=(*col, 255), anchor="lm", stroke_width=12, stroke_fill=(255, 255, 255, 255))
     g.alpha_composite(lay)
 
 def main(bg_src, out):
@@ -268,7 +281,8 @@ def main(bg_src, out):
             d.polygon(pts, fill=(255, 214, 80, int(255 * on)), outline=(20, 16, 10, int(255 * on)))
         T.hazard, T.caution_tri = _stripes, _star
         T.banner = _items_banner              # 帯そのものも、紙のやさしい見た目に（黄色と黒の帯はやめる）
-        T.BAND_Y1 = cfg.get("band_h", 700)     # 帯を太く（その分、下の水無瀬は小さくなる）
+        T.BAND_Y1 = cfg.get("band_h", 700)
+        T.Q1_SMALL = cfg.get("q1_small", "")     # 帯を太く（その分、下の水無瀬は小さくなる）
     if cfg.get("props") == "items":            # 紹介する商品の紙の小物（shop.py）
         import importlib.util as _iu
         _sp = _iu.spec_from_file_location("shop", cfg["props_module"])

@@ -162,6 +162,54 @@ def shadowed(g, card, x, y, sq=1.0, rot=0.0):
     g.alpha_composite(c, (int(x - c.width / 2), int(y - c.height)))
 
 
+
+def _items_banner(g, t, appear=None):
+    """一人暮らしアイテム用の冒頭の帯：クリーム色の紙（下のふちは波形に切った紙）、コーラル色の札、
+    見出し2行（こげ茶／コーラルの丸ゴシック、白いふち）。注意の帯（黄色と黒）は使わない。"""
+    import math as _m
+    from PIL import ImageFont as _IF
+    fpath = os.path.join(HERE, "..", "..", "fonts", "MPLUSRounded1c-ExtraBold.ttf")
+    F_ = lambda n: _IF.truetype(fpath, n)
+    Y1 = T.BAND_Y1
+    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    wave_ = [(x, Y1 - 18 + 14 * _m.sin(x / 38.0)) for x in range(0, W + 8, 8)]
+    sh = Image.new("RGBA", g.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).polygon([(0, 0), (W, 0)] + [(x, y + 14) for x, y in wave_[::-1]], fill=(70, 40, 20, 110))
+    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d.polygon([(0, 0), (W, 0)] + wave_[::-1], fill=(248, 238, 218, 246))
+    rng = np.random.default_rng(11)
+    for _ in range(70):                                              # うすい水玉
+        x, y = rng.uniform(0, W), rng.uniform(20, Y1 - 50)
+        r = rng.uniform(6, 14)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(240, 196, 160, 90))
+    d.line(wave_, fill=(190, 140, 100, 255), width=4)
+    # 札：「冬のズボラ便利アイテム」
+    f = F_(50)
+    name = T.CASE
+    tw = f.getlength(name)
+    cy = 108
+    d.rounded_rectangle((W / 2 - tw / 2 - 40, cy - 44, W / 2 + tw / 2 + 40, cy + 44), 44, fill=(232, 115, 90, 255), outline=(255, 255, 255, 255), width=5)
+    d.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    for k, sx in enumerate((W / 2 - tw / 2 - 90, W / 2 + tw / 2 + 90)):  # ★がきらっと
+        on = 0.6 + 0.4 * _m.sin(t * 6 + k * 2)
+        T.caution_tri(d, sx, cy, 34 * on + 8, 1.0)
+    # 見出し2行（少し大きく出て、もとの大きさに）
+    for k, (s_, y, col) in enumerate(((T.Q1, 262, (92, 58, 34)), (T.Q2, 404, (226, 72, 58)))):
+        uk = ((appear - 0.05 - 0.12 * k) / 0.18) if appear is not None else (t - 0.4 - 0.15 * k) / 0.22
+        if uk <= 0:
+            continue
+        size = 128
+        while F_(size).getlength(s_) > W - 80:
+            size -= 4
+        sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
+        ff = F_(int(size * sc))
+        hl = Image.new("RGBA", g.size, (0, 0, 0, 0))
+        ImageDraw.Draw(hl).text((W / 2 + 4, y + 7), s_, font=ff, fill=(80, 40, 20, 120), anchor="mm", stroke_width=14, stroke_fill=(80, 40, 20, 120))
+        lay.alpha_composite(hl.filter(ImageFilter.GaussianBlur(5)))
+        ImageDraw.Draw(lay).text((W / 2, y), s_, font=ff, fill=(*col, 255), anchor="mm", stroke_width=12, stroke_fill=(255, 255, 255, 255))
+    g.alpha_composite(lay)
+
 def main(bg_src, out):
     speaker = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     T.SPEAKER = speaker
@@ -218,6 +266,7 @@ def main(bg_src, out):
             pts = [(cx + (r if i % 2 == 0 else r * 0.45) * _m.sin(i * _m.pi / 5), cy - (r if i % 2 == 0 else r * 0.45) * _m.cos(i * _m.pi / 5)) for i in range(10)]
             d.polygon(pts, fill=(255, 214, 80, int(255 * on)), outline=(20, 16, 10, int(255 * on)))
         T.hazard, T.caution_tri = _stripes, _star
+        T.banner = _items_banner              # 帯そのものも、紙のやさしい見た目に（黄色と黒の帯はやめる）
     if cfg.get("props") == "items":            # 紹介する商品の紙の小物（shop.py）
         import importlib.util as _iu
         _sp = _iu.spec_from_file_location("shop", cfg["props_module"])

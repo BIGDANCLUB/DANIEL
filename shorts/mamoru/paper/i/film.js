@@ -42,7 +42,7 @@ const item = (full, face, sw, o = {}) => async () => {
     { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 2.6, 7.2 - 0.9 * u) },
   ]));
   return { w, start: () => { mi.stand(); }, actors: [mi],
-    cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('flip'); }]] };
+    cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('cut'); }]] };
 };
 
 const SC = {

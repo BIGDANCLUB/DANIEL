@@ -54,12 +54,28 @@ def cap_t(scene, k):
 MID = json.load(open(os.path.join(HERE, "mid.json")))    # 3つ目の画：[字幕の番号, ポーズ, "wide"|"cu"]（film.js と同じ）
 
 
+# 紙の場面のカメラが実際に切りかわる時刻（場面の頭から何秒か）。書き出したコマから測った値。
+# 字幕の時刻から計算すると、絵の切りかえより約0.3秒おそくなり、寄りの顔にスマホがかかるため、こちらに合わせる。
+_CUTF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cuts.json")
+FILM_CUTS = json.load(open(_CUTF)) if os.path.exists(_CUTF) else {}
+
+
+def _t0(scene):
+    return next(c[1] for c in CUTS if c[0] == scene)
+
+
 def t_switch(scene):
+    if scene in FILM_CUTS:
+        return _t0(scene) + FILM_CUTS[scene][0]
     return cap_t(scene, SW[scene]) - 0.12 if scene in SW else -1
 
 
 def t_mid(scene):
-    return (cap_t(scene, MID[scene][0]) - 0.12, MID[scene][2]) if scene in MID else (1e9, "cu")
+    if scene not in MID:
+        return (1e9, "cu")
+    if scene in FILM_CUTS:
+        return (_t0(scene) + FILM_CUTS[scene][1], MID[scene][2])
+    return (cap_t(scene, MID[scene][0]) - 0.12, MID[scene][2])
 
 
 # ---------- 画 ----------

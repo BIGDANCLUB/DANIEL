@@ -24,18 +24,17 @@ const lerp = (a, b, u) => a + (b - a) * u;
 const PUSH = (az, pitch, dist, a, b, pitchB = pitch) => (u) => Z(lerp(a[0], b[0], u), lerp(a[1], b[1], u), az, lerp(pitch, pitchB, u), dist, lerp(a[2], b[2], u), a[3] * Math.pow(b[3] / a[3], u));
 const MX = -4.2, MZ = -4.1;      // ベッドの上（頭の板と手前の枠のあいだ）
 // ---- コンセプト：自分のベッドの、ふとんの中にいながら使う。水無瀬はふとんに入って起き上がり、腰から下はふとんの中 ----
-const BEDX = -5.0, DUVET_Y = 2.35;           // 部屋のベッド（room.js の BED）と、手前のふとんの上のふちの高さ
+const BEDX = -5.0, DUVET_Y = 2.15;           // 部屋のベッド（room.js の BED）と、手前のふとんの上のふちの高さ
 const SINK = { J2: 0.56, J3: 0.42, J4: 0.42, J5: 0.6, J7: 0.45, J8: 0.56, J9: 0.6 };   // 絵の下から、ふとんにかくす割合
 const JH = { J2: 406, J3: 407, J4: 405, J5: 413, J7: 394, J8: 413, J9: 414 };
 const LIFT = Object.fromEntries(Object.entries(SINK).map(([k, f]) => [k, DUVET_Y - f * 3.6 * JH[k] / 414]));
-const CU_UP = 0.5;                 // 腰から上の絵（I）は少し持ち上げ、寄りの画もそのぶん上へ（ふとんは画面の下に少しだけ）
+const CU_UP = 0.45;                // 腰から上の絵（I）は少し持ち上げ、寄りの画もそのぶん上へ（ふとんは画面の下に少しだけ）
 for (let i = 1; i <= 9; i++) LIFT[`I${i}`] = CU_UP;
 const duvetPaint = (P) => {
   const { box } = P;
-  P.gradient('#fffafb', '#f6e4e8', 0); P.felt(0.9);
-  P.marks('dot', { color: '#f2a7b5', alpha: 0.45, size: 0.07, density: 0.35 });
-  P.layer((gg) => { gg.lineWidth = 0.05; for (const x of [-2.2, -0.6, 1.0, 2.6]) { gg.beginPath(); gg.moveTo(x, 0.2); gg.quadraticCurveTo(x + 0.15, 1.0, x - 0.05, 1.8); gg.stroke(); } }, '#e4c2c8', { shadow: 0.2 });
-  P.innerShade('#b07a86', { alpha: 0.22 });
+  P.gradient('#ffffff', '#eef0f4', 0); P.felt(0.9);
+  P.layer((gg) => { gg.lineWidth = 0.05; for (const x of [-2.2, -0.6, 1.0, 2.6]) { gg.beginPath(); gg.moveTo(x, 0.2); gg.quadraticCurveTo(x + 0.15, 1.0, x - 0.05, 1.8); gg.stroke(); } }, '#dfe3ea', { shadow: 0.2 });
+  P.innerShade('#9aa3b4', { alpha: 0.22 });
 };
 const pillowPaint = (P) => { P.gradient('#ffffff', '#f1eee8', 0); P.felt(0.5); P.innerShade('#c9c0b0', { alpha: 0.25 }); };
 const duvetPts = () => {
@@ -65,25 +64,26 @@ const item = (full, face, sw, o = {}) => async () => {
   const mi = w.minase([MX, MZ], 0); mi.pose = full;
   const tc = cap(sw) - 0.12, tm = cap(mk) - 0.12;
   w.useCamera(shots([
-    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 3.25, 5.4 - 0.6 * u) },
+    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 2.95, 4.8 - 0.5 * u) },
     { from: tc, cam: (u) => CU(MX, MZ, 3.05 + CU_UP, 2.7 - 0.2 * u) },
-    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1 + CU_UP, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 3.3, 5.0 - 0.6 * u) },
+    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1 + CU_UP, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 2.95, 4.6 - 0.5 * u) },
   ]));
   return { w, start: () => { mi.stand(); }, actors: [mi],
     cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('cut'); }]] };
 };
 
 const SC = {
-  s01_dakimakura: item('J5', 'I2', 5),              // 寒くてつま先立ち → 枕でほっこり → 抱き枕をだく
-  s02_pocket: item('J4', 'I3', 4, { az: -0.04 }), // のび → おなかでほっ → スマホ
-  s03_arm: item('J7', 'I5', 4),                   // スマホを手で持つ → 上を見てうれしい → 寝たまま見上げる
-  s04_xr: item('J9', 'I6', 3, { az: -0.04 }),     // グッド → グラスでびっくり → 寝たままグラス
-  s05_remote: item('J5', 'I7', 3),                // 寒い → ひとさし指 → 起きてのび
+  // 表K（ふとんの中）：ひいた画。表I：顔の寄り
+  s01_dakimakura: item('K1', 'I2', 5),              // ふとんにもぐって寒い → ほっこり → 抱き枕をだく（K2）
+  s02_pocket: item('K3', 'I3', 4, { az: -0.04 }), // ポッケに手 → おなかでほっ → スマホ（I4）
+  s03_arm: item('K4', 'I5', 4),                   // ポッケの中でスマホ → 上を見てうれしい → スタンドを見上げる（K6）
+  s04_xr: item('K5', 'I6', 3, { az: -0.04 }),     // 手で持って腕が疲れる → グラスでびっくり → グラスをかけて（K7）
+  s05_remote: item('K8', 'I7', 3),                // 枕からリモコンに話しかける → ひとさし指 → ふとんの中でのび（K9）
   // ---- まとめ：部屋の引き → 手をふる水無瀬に寄る ----
   async s06_sum() {
-    const w = await room({ poses: ['J9'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'J9';
-    w.useCamera((t) => PUSH(0.06, 8, 26, [-0.8, MZ, 2.8, 10.5], [MX, MZ, 3.1, 6.2])(ease(t / DUR)));
+    const w = await room({ poses: ['I9'] });
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'I9';      // ふとんの中から手をふる
+    w.useCamera((t) => PUSH(0.06, 8, 26, [-0.8, MZ, 2.8, 10.5], [MX - 0.5 * HW(4.4), MZ, 3.2, 4.4])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
 };

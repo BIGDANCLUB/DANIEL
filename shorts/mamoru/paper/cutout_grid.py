@@ -1,6 +1,7 @@
 """表（3×3）や1枚の絵を切り抜いて paper/cut/ に置く。白い背景を外側から塗りつぶして消す。
 使い方：
   python3 cutout_grid.py grid <原画.png> <名前の頭>        例：grid ../ref/anime/poses/MI001_I.png I → I1〜I9
+  python3 cutout_grid.py gridbed <原画.png> <名前の頭>     ふとんがコマの下までつづく表（表K）
   python3 cutout_grid.py one  <原画.png> <名前> [bed]      bed：ふとんが下と横の端までつづく絵（下の端からは塗らない）
 """
 import json
@@ -56,7 +57,7 @@ def save(c, k):
 if __name__ == "__main__":
     mode, src, name = sys.argv[1:4]
     im = Image.open(src).convert("RGB")
-    if mode == "grid":
+    if mode in ("grid", "gridbed"):
         W, H = im.size
         a = np.array(im).min(-1)
         # 列と行の白いすき間をさがして3つに分ける（見つからなければ3等分）
@@ -72,8 +73,12 @@ if __name__ == "__main__":
         ys = splits((a > 240).mean(1), H)
         for r in range(3):
             for c in range(3):
-                cell = im.crop((xs[c], ys[r], xs[c + 1], ys[r + 1]))
-                save(cut(cell), f"{name}{r * 3 + c + 1}")
+                if mode == "gridbed":       # ふとんがコマの下と横の端までつづく表：枠線の内がわで切り、下からは塗らない
+                    cell = im.crop((xs[c] + 10, ys[r] + 10, xs[c + 1] - 10, ys[r + 1] - 10))
+                    save(cut(cell, thr=246, seeds_from=("top", "left", "right"), side_until=0.5), f"{name}{r * 3 + c + 1}")
+                else:
+                    cell = im.crop((xs[c], ys[r], xs[c + 1], ys[r + 1]))
+                    save(cut(cell), f"{name}{r * 3 + c + 1}")
     else:
         bed = len(sys.argv) > 4 and sys.argv[4] == "bed"
         c = cut(im, thr=246, seeds_from=("top", "left", "right"), side_until=0.45) if bed else cut(im)

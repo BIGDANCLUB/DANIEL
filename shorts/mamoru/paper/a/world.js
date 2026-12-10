@@ -344,6 +344,8 @@ export async function buildWorld(opts = {}) {
     const a = `I${i}`, b = `J${i}`;
     if (IM[a]) { VIEW[a] = 'front'; BUST[a] = 2.0; }
     if (IM[b]) { VIEW[b] = 'front'; FIX[b] = 3.6 * IM[b].naturalHeight / 414; }
+    const k = `K${i}`;      // 表K：ふとんの中の絵（下にふとんが入る）。腰から上の絵と同じ大きさ
+    if (IM[k]) { VIEW[k] = 'front'; BUST[k] = 2.0 * IM[k].naturalHeight / 400; }
   }
   for (const [k, v] of Object.entries(VIEW)) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || FIX[k] || 3.6 * hpx / 1185;

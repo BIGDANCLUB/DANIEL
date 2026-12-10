@@ -28,23 +28,28 @@ const RIGHT = (x, z, az, pitch, dist, y, span) => Z(x - 0.5 * HW(span), z, az, p
 const CU = (x, z, y = 3.15, span = 2.45) => Z(x, z, 0, 3, 18, y, span);
 const MX = 2.4, MZ = -0.6;
 
-/** 商品1つ分：前半は右よせの全身（商品ページ用に左をあける）、SW 番の字幕で寄りの顔（下に小物）。 */
+/** 商品1つ分：前半は右よせの全身（商品ページ用に左をあける）、SW 番の字幕で寄りの顔（下に小物）、
+    MID 番の字幕で、もう一度ひいた画（左に小物）か、別の顔の寄り。MID は items/mi001/mid.json と同じ。 */
+const MIDS = await (await fetch('/shorts/mamoru/items/mi001/mid.json')).json();
 const item = (full, face, sw, o = {}) => async () => {
-  const w = await room({ poses: [full, face] });
+  const [mk, midPose, kind] = MIDS[SCENE];
+  const w = await room({ poses: [full, face, midPose] });
   const mi = w.minase([MX, MZ], 0); mi.pose = full;
-  const tc = cap(sw) - 0.12;
+  const tc = cap(sw) - 0.12, tm = cap(mk) - 0.12;
   w.useCamera(shots([
     { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 2.5, 7.8 - 0.8 * u) },
     { from: tc, cam: (u) => CU(MX, MZ, 3.05, 2.7 - 0.2 * u) },
+    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 2.6, 7.2 - 0.9 * u) },
   ]));
-  return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }]] };
+  return { w, start: () => { mi.stand(); }, actors: [mi],
+    cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('flip'); }]] };
 };
 
 const SC = {
   s01_dakimakura: item('M84', 'M62', 5),            // ひざをかかえて寒い → ほっとする
   s02_pocket: item('M72', 'M50', 4, { az: -0.04 }), // 手をにぎって寒い → にっこり
   s03_arm: item('M83', 'M51', 4),                   // 床にすわる → 笑う
-  s04_xr: item('M81', 'M54', 3, { az: -0.04 }),     // すわる → びっくり（大画面）
+  s04_xr: item('M81', 'M64', 3, { az: -0.04 }),     // すわる → 自信 → びっくり（大画面）
   s05_remote: item('M84', 'M52', 3),                // ひざをかかえる → ウインク
   // ---- まとめ：部屋の引き → 手をふる水無瀬に寄る ----
   async s06_sum() {

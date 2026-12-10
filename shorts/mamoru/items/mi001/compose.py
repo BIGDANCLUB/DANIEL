@@ -51,8 +51,15 @@ def cap_t(scene, k):
     return L["caps"][k]["t"]
 
 
+MID = json.load(open(os.path.join(HERE, "mid.json")))    # 3つ目の画：[字幕の番号, ポーズ, "wide"|"cu"]（film.js と同じ）
+
+
 def t_switch(scene):
     return cap_t(scene, SW[scene]) - 0.12 if scene in SW else -1
+
+
+def t_mid(scene):
+    return (cap_t(scene, MID[scene][0]) - 0.12, MID[scene][2]) if scene in MID else (1e9, "cu")
 
 
 # ---------- 画 ----------
@@ -95,7 +102,7 @@ def cap_font(size):
 CAP_SIZE = 100
 CAP_SW = 7
 CAP_Y = 0.68
-KEYWORDS = {"自動で切れる", "スマホが使える", "見やすい", "大画面に", "操作できる"}     # 「ここが楽」のことばは黄色
+KEYWORDS = {"切り忘れない", "スマホが使える", "見やすい位置に", "大画面に", "操作できる", "手で持たなくていい", "いらない"}     # 「ここが楽」のことばは黄色
 YEL = (255, 222, 60)
 
 
@@ -169,7 +176,7 @@ def render_video(root, out_png_dir):
         sc, t0 = scene_at(t)
         lf = int(round((t - t0) * FPS)) + 1
         g = F.get(sc, lf).convert("RGBA")
-        SH.overlay(g, sc, t, t0, t_switch(sc))
+        SH.overlay(g, sc, t, t0, t_switch(sc), *t_mid(sc))
         if sc != "s06_sum":
             topbar(g, TOPBAR)
         caption(g, t)
@@ -198,6 +205,7 @@ def sfx(put):
         put(pop(), ST[sc] + 0.02, 0.5)                                  # 番号の札・商品ページが出る「ポッ」
         put(HC.swish(0.4, 21 + len(sc)), t_switch(sc) - 0.05, 0.3)      # 寄りの画へ（紙のめくり）
         put(pop(), t_switch(sc) + 0.1, 0.35)                            # 小物が出る
+        put(HC.swish(0.35, 41 + len(sc)), t_mid(sc)[0] - 0.05, 0.25)    # 3つ目の画へ
     t5 = t_switch("s05_remote")
     put(beep(), t5 + 1.4, 0.5)                                          # スマートリモコンが反応「ピッ」
     put(beep(1760, 0.07), t5 + 1.52, 0.4)

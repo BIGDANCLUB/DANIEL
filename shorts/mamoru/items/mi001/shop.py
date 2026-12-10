@@ -338,7 +338,7 @@ def place(g, im, cx, bottom, height, rot=0.0):
     g.alpha_composite(im, (int(cx - im.width / 2), int(bottom - im.height)))
 
 
-def overlay(g, scene, t, t0, t_sw):
+def overlay(g, scene, t, t0, t_sw, t_md=1e9, md_kind="cu"):
     """t0：場面の頭、t_sw：寄りの画に切りかわる時刻（それまで商品ページ）。"""
     n = SCENE_N.get(scene)
     lt = t - t0
@@ -361,6 +361,15 @@ def overlay(g, scene, t, t0, t_sw):
             ut = t - t_sw
             u = back(min(1.0, ut / 0.3))
             bob = 8 * math.sin(ut * 2.4)
+            if t >= t_md and md_kind == "wide":                  # ひいた画：水無瀬は右、小物は左に大きく
+                um = back(min(1.0, (t - t_md) / 0.3))
+                big = {1: (prop_dakimakura(ut), 620, 0), 2: (prop_pocket(ut), 300, 4), 3: (prop_arm(ut), 460, 0), 4: (prop_xr(ut), 200, -6),
+                       5: (prop_hub(ut, "22℃", True), 320, 3)}[n]
+                place(g, big[0], 290, 1200 + bob, big[1] * um + 1, big[2])
+                if n in (1, 2):
+                    heat_waves(g, 290, 1200 - big[1] * 0.6, ut)
+                number_badge(g, n, 1.0, (130, 470))
+                return
             if n == 1:
                 place(g, prop_dakimakura(ut).rotate(90, expand=True), 540, 1890 + bob, 430 * u + 1)
                 heat_waves(g, 540, 1530, ut)

@@ -36,7 +36,6 @@ def draw(s, i, base):
             open_countdown(g, "ルールが変わるまで", TL.T_RULE - sec)
             Y.headline(g, "人は1日 平均[1.65回] 嘘をつく", ["アメリカの調査より", "（2010年）"], fade(sec, 0.4, 2.6), y=HY, size=HS)
             Y.headline(g, "もうすぐ 嘘1回で[1m]浮く", ["小さな嘘も", "ぜんぶ数える"], fade(sec, 2.6, TL.T_RULE + 0.01), y=HY, size=HS)
-            Y.note(g, "※研究をもとにした、もしもの話です", fade(sec, 0.2, TL.T_RULE, k=0.3))
         else:
             Y.title_small(g, W_, P_, Q_)
             Y.elapsed(g, PC.LABEL, "1", CC.fmt_elapsed(sec - TL.T_RULE, 1), s.get("loc"))
@@ -145,35 +144,51 @@ def _bold(lay, xy, text, fnt, fill, stroke_col=(25, 20, 60)):
     ImageDraw.Draw(lay).text(xy, text, font=fnt, fill=fill, anchor="mm", stroke_width=sw, stroke_fill=stroke_col + (255,))
 
 
+ROUND_EB = os.path.join(HERE, "..", "fonts", "MPLUSRounded1c-ExtraBold.ttf")
+ROUND_B = os.path.join(HERE, "..", "fonts", "MPLUSRounded1c-Bold.ttf")
+GREEN = (150, 218, 110)          # 参考（よねあぷ）の見出しの黄緑
+
+
+def rf(size, weight="Bold"):
+    """丸ゴシック（M PLUS Rounded 1c）。太いものは ExtraBold。"""
+    from PIL import ImageFont
+    return ImageFont.truetype(ROUND_EB if weight in ("Black", "ExtraBold", "Heavy") else ROUND_B, size)
+
+
+# この動画は、文字をすべて丸ゴシック＋黄緑のキーワードにそろえる
+Y.f = rf
+Y.KEY = Y.LINE = GREEN
+
+
 def open_title(g, sec):
-    """冒頭の特大タイトル（3行）。はじめにポンと飛び出し、「嘘」がぴょんと浮く。"""
+    """冒頭のタイトル（2行、白い丸ゴシック＋やわらかい影、キーワードは黄緑）。はじめにポンと出て、「嘘」が小さく弾む。"""
     lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-    bump = -28 * max(0.0, math.sin(2 * math.pi * sec / 0.8)) * (sec > 0.5)
-    _bold(lay, (540, 245), "もしも", Y.f(130, "Black"), (255, 255, 255))
-    tf, wf = Y.f(140, "Black"), Y.f(215, "Black")
-    w2, w3 = wf.getlength("嘘"), tf.getlength("をつくと")
-    x0 = 540 - (w2 + w3) / 2
-    _bold(lay, (x0 + w2 / 2, 435 + bump), "嘘", wf, (255, 196, 40), stroke_col=(150, 20, 40))
-    _bold(lay, (x0 + w2 + w3 / 2, 445), "をつくと", tf, (255, 255, 255))
-    _bold(lay, (540, 620), "体が浮いたら？", Y.f(134, "Black"), (255, 255, 255))
-    PC.O.shadow_text(lay, (540, 730), "国会の答弁中。今日も、あの言葉が出た――", Y.f(40, "Bold"), anchor="mm", blur=4, alpha=170)
-    u = min(1.0, sec / 0.35)
-    s = 1.0 + 0.35 * (1 - u) ** 2
+    tf = rf(116, "ExtraBold")
+    bump = -14 * max(0.0, math.sin(2 * math.pi * sec / 0.8)) * (sec > 0.5)
+    parts = [("もしも", (255, 255, 255)), ("嘘", GREEN), ("をつくと", (255, 255, 255))]
+    x = 540 - sum(tf.getlength(s) for s, _ in parts) / 2
+    for s, col in parts:
+        PC.O.shadow_text(lay, (x, 335 + (bump if s == "嘘" else 0)), s, tf, fill=col, anchor="lm", blur=6, alpha=150)
+        x += tf.getlength(s)
+    PC.O.shadow_text(lay, (540, 468), "体が浮いたら？", tf, anchor="mm", blur=6, alpha=150)
+    PC.O.shadow_text(lay, (540, 588), "国会で、いつもの言い訳", rf(42, "ExtraBold"), anchor="mm", blur=4, alpha=160)
+    u = min(1.0, sec / 0.3)
+    s = 1.0 + 0.2 * (1 - u) ** 2
     if abs(s - 1.0) > 1e-3:
         big = lay.resize((int(1080 * s), int(1920 * s)), Image.BICUBIC)
         lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-        lay.alpha_composite(big, (0, 0), ((big.width - 1080) // 2, int((big.height - 1920) * 0.23)))
+        lay.alpha_composite(big, (0, 0), ((big.width - 1080) // 2, int((big.height - 1920) * 0.2)))
     if u < 1:
         lay.putalpha(lay.split()[3].point(lambda v: int(v * min(1.0, u * 2.5))))
     g.alpha_composite(lay)
 
 
 def open_countdown(g, label, sec_left):
-    PC.O.shadow_text(g, (108, 830), label, Y.f(34, "Bold"), anchor="lm", blur=3, alpha=150)
+    PC.O.shadow_text(g, (100, 692), label, rf(36, "ExtraBold"), anchor="lm", blur=3, alpha=150)
     num = f"{sec_left:.2f}"
-    nf = Y.f(120, "Bold")
-    PC.O.shadow_text(g, (104, 970), num, nf, anchor="ls", blur=5, alpha=160)
-    PC.O.shadow_text(g, (110 + nf.getlength(num), 970), "秒", Y.f(56, "Bold"), anchor="ls", blur=4, alpha=160)
+    nf = rf(150, "ExtraBold")
+    PC.O.shadow_text(g, (92, 842), num, nf, anchor="ls", blur=6, alpha=160)
+    PC.O.shadow_text(g, (106 + nf.getlength(num), 842), "秒", rf(60, "ExtraBold"), anchor="ls", blur=4, alpha=160)
 
 
 def mallet(fq, dur=0.6):

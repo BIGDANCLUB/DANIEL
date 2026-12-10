@@ -375,15 +375,23 @@ def party_lights(nf, f_off=None, center=(0.0, 4.5), rad=(3.0, 2.2), z=3.6, power
             L_.data.keyframe_insert("energy", frame=f)
 
 
+def _flake(name, size, m):
+    """紙ふぶき1枚。動かすのは見えない親（Empty）のほう（人と同じしくみ）。"""
+    e = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(e)
+    o = W.box((0, 0, 0), size, m, bevel=0, name=name + "m")
+    o.parent = e
+    o.visible_shadow = False
+    return e
+
+
 def confetti_rain(nf, area=((-4.5, 4.5), (3.4, 9)), top=4.0, n=260, seed=2):
     """色とりどりの紙ふぶきが、ずっと降り続ける。"""
     r = random.Random(seed)
     cols = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
     for k in range(n):
         ci = k % len(cols)
-        o = W.box((0, 0, -50), (0.2, 0.13, 0.003), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.8),
-                  bevel=0, name=f"cr{seed}_{k}")
-        o.visible_shadow = False
+        o = _flake(f"cr{seed}_{k}", (0.2, 0.13, 0.003), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.8))
         x0, y0, z0 = r.uniform(*area[0]), r.uniform(*area[1]), r.uniform(0, top)
         sp, ph = r.uniform(0.4, 0.75), r.uniform(0, 6.3)
         for f in range(1, nf + 1, 3):
@@ -400,9 +408,8 @@ def rainbow_burst(p, f0, seed=1, n=150):
     cols = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
     for k in range(n):
         ci = k % len(cols)
-        o = W.box((0, 0, -50), (0.16, 0.1, 0.003), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5),
-                  bevel=0, name=f"rb{seed}_{k}")
-        o.visible_shadow = False
+        o = _flake(f"rb{seed}_{k}", (0.16, 0.1, 0.003), W.mat(f"rb_conf{ci}", cols[ci], 0.45, emit=cols[ci], emit_strength=0.5))
+        o.location = (0, 0, -50)
         th, ph = r.uniform(0, 2 * math.pi), r.uniform(0.5, 1.45)
         v = r.uniform(2.5, 5.0)
         d = (math.cos(th) * math.cos(ph), math.sin(th) * math.cos(ph) * 0.7, math.sin(ph))

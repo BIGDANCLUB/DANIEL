@@ -378,7 +378,7 @@ def overlay(g, scene, t, t0, t_sw):
             number_badge(g, n, 1.0, (130, 470))
     elif scene == "s06_sum":                                     # まとめ：5つを上にならべる
         props = [prop_for(k, lt, True) for k in range(1, 6)]
-        pos = [(200, 640), (540, 600), (880, 640), (330, 1000), (750, 1000)]
+        pos = [(180, 560), (480, 560), (780, 560), (180, 960), (480, 960)]     # 右下の水無瀬にかけない
         for k, (pr, (x, y)) in enumerate(zip(props, pos)):
             u = back(min(1.0, max(0.0, (lt - 0.12 * k) / 0.3)))
             if u <= 0.02:

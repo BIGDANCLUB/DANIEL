@@ -529,6 +529,22 @@ Framing in every panel: full body, the same scale. Arms and hands never cover he
 9. Front view, standing tall with a bright smile, giving a thumbs-up.
 ```
 
+### 表K ふとんの中で使う（3×3）※MI-001 のコンセプト「自分のベッドの、ふとんの中にいながら使う」用
+三面図と、表Iの絵を参考画像としてつける。どのコマも、白いかけぶとんが下に入る（切り抜くとき、ふとんごと使う）。
+```
+Use the attached images as the exact reference (character sheet + the pajama upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; a soft dusty-blue fleece pajama top with long sleeves, a rounded collar and white piping). Keep her face, hair, outfit and the art style identical to the reference in every panel. Very cute and charming, rich expressions.
+Setting in every panel: she is in her own bed, inside a thick plain white fluffy duvet; the duvet always fills the bottom part of the panel across its full width, and her body below the waist is always hidden under the duvet. Seen from the front, from the foot of the bed. A plain white pillow behind her where stated. Her arms never cover her chest. Plain pure white background around her and the bed (no room, no wall, no headboard, no floor), plain white gaps between panels, no text, no numbers, no borders, no other people.
+1. Buried in the duvet up to her nose, only her eyes, bangs and both hands gripping the duvet edge peeking out, shivering, eyes squeezed, "too cold to get out" face.
+2. Lying on her side under the duvet with her head on a pillow, hugging a long plain white body pillow that runs along her body (beside her, not over her chest), eyes closed, blissful smile.
+3. Sitting up against a pillow, the duvet over her lap; a fluffy light-grey heated pouch is belted around her waist on top of the duvet, both hands tucked inside it, a warm relieved "ahh~" smile.
+4. Sitting up against a pillow, the fluffy light-grey heated pouch at her waist, both hands inside its open top holding a smartphone, looking down at the screen happily.
+5. Sitting up, the duvet up to her waist, holding a smartphone up with both hands, arms tired, a slightly troubled "my arms hurt" face.
+6. Lying on her back with her head on a pillow, the duvet up to her chest, looking up with sparkling eyes at a smartphone held above her face by a thin black Z-shaped arm stand coming in from the side of the panel.
+7. Leaning back against a pillow, the duvet up to her waist, wearing sleek black sunglasses-style smart glasses, mouth open in awe, hands resting on the duvet.
+8. Only her head and shoulders out of the duvet, lying with her cheek on a pillow, happily talking toward a small black square smart-home hub with a round dial standing on the bed beside the pillow.
+9. Sitting up in the duvet, both arms stretched up high, a big happy stretch, one eye closed, warm and cozy.
+```
+
 ### 冒頭タイトル用・冬バージョン3（G01w・G02w、1枚ずつ別に出す）
 冬のおしゃれな部屋着（3話・4話とはちがう）：前を開けたクリーム色のもこもこボアのジップジャケット、うすいラベンダー色のハイネックのリブニット、髪に白いふわふわのヘアクリップ。胸の谷間は出さない。
 

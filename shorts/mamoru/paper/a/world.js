@@ -339,6 +339,12 @@ export async function buildWorld(opts = {}) {
     if (IM[c]) { VIEW[c] = 'front'; BUST[c] = 2.0; }
     if (IM[d]) { VIEW[d] = i === 3 ? 'side' : 'front'; FIX[d] = 3.6 * IM[d].naturalHeight / 428; }
   }
+  // MI-001 の絵：I1〜I9＝腰から上のパジャマ（表I）、J1〜J9＝全身のパジャマ（表J）。J は立ち姿 J9 の 414px ＝ 3.6
+  for (let i = 1; i <= 9; i++) {
+    const a = `I${i}`, b = `J${i}`;
+    if (IM[a]) { VIEW[a] = 'front'; BUST[a] = 2.0; }
+    if (IM[b]) { VIEW[b] = 'front'; FIX[b] = 3.6 * IM[b].naturalHeight / 414; }
+  }
   for (const [k, v] of Object.entries(VIEW)) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || FIX[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };

@@ -46,15 +46,15 @@ const item = (full, face, sw, o = {}) => async () => {
 };
 
 const SC = {
-  s01_dakimakura: item('M84', 'M62', 5),            // ひざをかかえて寒い → ほっとする
-  s02_pocket: item('M72', 'M50', 4, { az: -0.04 }), // 手をにぎって寒い → にっこり
-  s03_arm: item('M83', 'M51', 4),                   // 床にすわる → 笑う
-  s04_xr: item('M81', 'M64', 3, { az: -0.04 }),     // すわる → 自信 → びっくり（大画面）
-  s05_remote: item('M84', 'M52', 3),                // ひざをかかえる → ウインク
+  s01_dakimakura: item('J5', 'I2', 5),              // 寒くてつま先立ち → 枕でほっこり → 抱き枕をだく
+  s02_pocket: item('J4', 'I3', 4, { az: -0.04 }), // のび → おなかでほっ → スマホ
+  s03_arm: item('J7', 'I5', 4),                   // スマホを手で持つ → 上を見てうれしい → 寝たまま見上げる
+  s04_xr: item('J9', 'I6', 3, { az: -0.04 }),     // グッド → グラスでびっくり → 寝たままグラス
+  s05_remote: item('J5', 'I7', 3),                // 寒い → ひとさし指 → 起きてのび
   // ---- まとめ：部屋の引き → 手をふる水無瀬に寄る ----
   async s06_sum() {
-    const w = await room({ poses: ['M29'] });
-    const mi = w.minase([MX - 1.6, MZ], 0); mi.pose = 'M29';
+    const w = await room({ poses: ['J9'] });
+    const mi = w.minase([MX - 1.6, MZ], 0); mi.pose = 'J9';
     w.useCamera((t) => PUSH(0.06, 8, 26, [-0.8, MZ, 2.8, 10.5], [MX - 1.6, MZ, 2.7, 6.2])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },

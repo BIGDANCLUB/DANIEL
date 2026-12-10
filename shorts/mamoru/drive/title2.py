@@ -295,6 +295,8 @@ def main(bg_src, out):
     elif cfg.get("props") == "police":
         caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_badge(16, 0.8), 130, 1160, 1.3),
                 (prop_warrant(12, 0.95), 915, 860, 0.7), (prop_phone(-20, 0.7), 965, 1150, 2.1)]
+    elif cfg.get("props") == "none":           # 絵の中にグッズが描いてある時は、浮かぶ小物を出さない
+        caps = []
     else:
         caps = [(capsule(-28, 0.95), 175, 860, 0.0), (capsule(22, 0.7, (52, 120, 214)), 120, 1130, 1.3),
                 (capsule(18, 0.9, (226, 168, 40)), 905, 820, 0.7), (capsule(-35, 0.7), 960, 1090, 2.1)]

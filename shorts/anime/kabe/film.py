@@ -381,8 +381,8 @@ def district_town(seed=7, n=40):
 
 
 # ---------- 巨人（四角いブロック体の汎用の巨人） ----------
-class Giant(MH.MHGiant):
-    """なめらかな体の巨人（MakeHuman の CC0 の体を男性・筋肉多めに整えたもの。../mh.py）。
+class Giant(MH.HYGiant):
+    """筋肉質の巨人（Gemini で描いた汎用の巨人の画像から、Colab の Hunyuan3D-2 で作った体。骨と重みは MakeHuman からうつす。../mh.py）。
     顔はふつうの人の顔、短い黒髪（特定のキャラクターに似せない）。動きは作り方シリーズの Person と同じ書き方。"""
     SKIN = {"giant": (0.55, 0.27, 0.17), "giant2": (0.48, 0.23, 0.14), "giant_big": (0.52, 0.25, 0.16)}   # 日焼けした肌（Gemini の分析値）
 

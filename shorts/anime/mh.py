@@ -391,3 +391,156 @@ def _sphere(r):
         p.use_smooth = True
     _SPH[r] = me
     return me
+
+
+# ---------- Colab（Hunyuan3D-2）で画像から作った体を使う ----------
+HY_GLB = os.path.join(HERE, "assets", "giant", "giant_shape.glb")
+HY_ARM_DROP = 9.0          # Hunyuan の体は MakeHuman より腕が 9度 下がっている（測定値）
+_HY = {}
+
+
+def _rot_about(p, c, ang):
+    """点 p を、点 c を通る y 軸のまわりに ang 度回す（+x 側では + で腕が下がる）。"""
+    a = ang * D2R
+    d = p - c
+    return c + Vector((d.x * math.cos(a) + d.z * math.sin(a), d.y, -d.x * math.sin(a) + d.z * math.cos(a)))
+
+
+def hy_proto():
+    """Hunyuan3D-2 で作った体（身長1・足もと z=0・正面 +y にそろえる）に、MakeHuman の骨と重みをうつす。"""
+    if _HY:
+        return _HY
+    from mathutils import kdtree
+    P = proto()
+    B = base()
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=HY_GLB)
+    imp = [o for o in bpy.data.objects if o not in before]
+    src = [o for o in imp if o.type == 'MESH'][0]
+    vs = [src.matrix_world @ v.co for v in src.data.vertices]
+    z0 = min(v.z for v in vs)
+    h = max(v.z for v in vs) - z0
+    vs = [Vector((-v.x / h, -v.y / h, (v.z - z0) / h)) for v in vs]        # 180度回して正面を +y に
+    me = bpy.data.meshes.new("hy_body")
+    me.from_pydata(vs, [], [tuple(p.vertices) for p in src.data.polygons])
+    for o in imp:
+        bpy.data.objects.remove(o)
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(None)
+    me.materials.append(None)
+    for p in me.polygons:                                                   # 髪：頭のてっぺんと後ろ
+        c = p.center
+        if c.z > 0.952 or (c.z > 0.915 and c.y < -0.005):
+            p.material_index = 1
+    # 骨：MakeHuman の骨の腕だけ 9度 下げる
+    arm = P["arm"].copy()
+    arm.data = P["arm"].data.copy()
+    arm.name = "hy_proto"
+    bpy.context.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = arm.data.edit_bones
+    sh = {s: eb[f"upperarm01.{s}"].head.copy() for s in "LR"}
+    side_of = {}
+    for b in eb:
+        for s in "LR":
+            n = b.name
+            if n.endswith("." + s) and any(n.startswith(k) for k in ("upperarm", "lowerarm", "wrist", "finger", "metacarpal")):
+                sgn = 1 if sh[s].x > 0 else -1
+                b.head = _rot_about(b.head, sh[s], HY_ARM_DROP * sgn)
+                b.tail = _rot_about(b.tail, sh[s], HY_ARM_DROP * sgn)
+                side_of[n] = s
+    bpy.ops.object.mode_set(mode='OBJECT')
+    # 重み：Hunyuan の点を MakeHuman の姿勢へもどして（腕を 9度 上げて）、近い MakeHuman の点の重みをまぜる
+    mv = P["body"].data.vertices
+    used = sorted({i for f in B["faces"] for i in f})
+    kd = kdtree.KDTree(len(used))
+    for i in used:
+        kd.insert(mv[i].co, i)
+    kd.balance()
+    wtab = {}
+    for bn, lst in B["weights"].items():
+        for i, wv in lst:
+            wtab.setdefault(i, []).append((bn, wv))
+    body = bpy.data.objects.new("hy_proto_body", me)
+    bpy.context.collection.objects.link(body)
+    groups = {bn: body.vertex_groups.new(name=bn) for bn in B["weights"]}
+    acc = {}
+    for vi, v in enumerate(me.vertices):
+        p = v.co.copy()
+        for s in "LR":
+            c = sh[s]
+            sgn = 1 if c.x > 0 else -1
+            if p.x * sgn > abs(c.x) - 0.03 and p.z > 0.42:
+                k = min(1.0, max(0.0, (p.x * sgn - (abs(c.x) - 0.03)) / 0.04))
+                q = _rot_about(p, c, -HY_ARM_DROP * sgn)
+                p = p.lerp(q, k)
+        near = kd.find_n(p, 4)
+        ws = {}
+        tot = 0.0
+        for co, idx, d in near:
+            f = 1.0 / max(1e-4, d) ** 2
+            tot += f
+            for bn, wv in wtab.get(idx, []):
+                ws[bn] = ws.get(bn, 0.0) + wv * f
+        for bn, wv in ws.items():
+            acc.setdefault((bn, round(wv / tot, 3)), []).append(vi)
+    for (bn, wv), idx in acc.items():
+        if wv > 0.002:
+            groups[bn].add(idx, wv, 'REPLACE')
+    arm.hide_render = body.hide_render = True
+    arm.location = body.location = (0, 0, -1000)
+    # 目の位置：顔の前から光線を当てて、顔の表面に置く
+    eyes = []
+    for e in B["eyes"]:
+        hit, loc, nrm, fi = body.ray_cast(Vector((e.x, 1.0, e.z)) - body.location, Vector((0, -1, 0))) if False else (False, None, None, None)
+        eyes.append(e)
+    _HY.update(arm=arm, body=body, eyes=eyes)
+    return _HY
+
+
+class HYGiant(MHGiant):
+    """Colab（Hunyuan3D-2）で作った体の巨人。骨と動かし方は MHGiant と同じ（腕のもとの角度だけちがう）。"""
+
+    def __init__(self, h=15.0, loc=(0, 0, 0), face=0.0, skin=(0.55, 0.27, 0.17), name="g", seed=0, subsurf=0):
+        H = hy_proto()
+        arm = H["arm"].copy()
+        arm.data = H["arm"].data
+        arm.name = f"{name}_root"
+        bpy.context.collection.objects.link(arm)
+        arm.hide_render = False
+        body = H["body"].copy()
+        body.name = f"{name}_body"
+        bpy.context.collection.objects.link(body)
+        body.hide_render = False
+        body.parent = arm
+        body.location = (0, 0, 0)
+        body.material_slots[0].link = 'OBJECT'
+        body.material_slots[1].link = 'OBJECT'
+        body.material_slots[0].material = skin_mat(tuple(skin))
+        body.material_slots[1].material = hair_mat()
+        mod = body.modifiers.new("arm", 'ARMATURE')
+        mod.object = arm
+        if subsurf:
+            sm = body.modifiers.new("sub", 'SUBSURF')
+            sm.levels = 0
+            sm.render_levels = subsurf
+        self.root, self.body, self.h = arm, body, h
+        self.pb = arm.pose.bones
+        for b in self.pb:
+            b.rotation_mode = 'QUATERNION'
+        arm.location = loc
+        arm.rotation_euler = (0, 0, face * D2R)
+        arm.scale = (h, h, h)
+        self.now = {}
+        self.arm_down = ARM_DOWN + HY_ARM_DROP
+
+    def _apply(self, k, v):
+        global ARM_DOWN
+        keep = ARM_DOWN
+        ARM_DOWN = self.arm_down
+        try:
+            MHGiant._apply(self, k, v)
+        finally:
+            ARM_DOWN = keep

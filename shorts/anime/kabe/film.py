@@ -270,8 +270,10 @@ def fence_ring(r=RF, h=6.0, name="fence"):
         hh = h + rr.uniform(-0.4, 0.3)
         o = K.obj(K.cyl_mesh(0.28, 0.24, 1.0, 8), M("wood"), root, (r * math.cos(a), r * math.sin(a), 0), name=f"{name}{k}")
         o.scale = (1, 1, hh)
-    for z in (1.5, h - 1.2):
-        K.obj(K.cyl_mesh(r + 0.35, r + 0.35, 0.25, 96), M("darkwood"), root, (0, 0, z), name=f"{name}_rail")
+    for z in (1.5, h - 1.2):                 # 横木（輪。円盤にするとカメラが中に入って真っ黒になる）
+        o = wall_mesh(f"{name}_rail", (0, 0), r + 0.35, 0.3, z, z + 0.25, 0, 360, 240)
+        o.material_slots[0].material = M("darkwood")
+        o.parent = root
     return root
 
 
@@ -529,16 +531,21 @@ def s01_fence(nf):
     """木の柵で町を囲む：柵の内側の低い位置から、柵の向こうを歩く巨人 → 空から、柵に囲まれた町。"""
     world(fence=True, wall=False)
     a1, _ = lt(1)
-    g = Giant(15.0, (6, -RF - 26, 0), 0, "giant", "g1", 1)
-    g.walk(1, fr(a1), [(10, -RF - 34, 0), (-8, -RF - 16, 0)], face=-60)
+    g = Giant(15.0, (6, -RF - 14, 0), 0, "giant", "g1", 1)
+    g.walk(1, fr(a1), [(12, -RF - 16, 0), (-10, -RF - 10, 0)], face=-70)
     rr = random.Random(3)
     for i in range(4):
         p0 = (rr.uniform(-200, 200), -RF - rr.uniform(120, 300), 0)
         q = (p0[0] * 0.6, -RF - 30, 0)
         gg = Giant(rr.uniform(9, 14), p0, 0, "giant2", f"g0{i}", 10 + i)
         gg.walk(1, nf, [p0, q])
-    keys = [(0.0, (-3.0, -RF + 9, 1.5), (4, -RF - 30, 12.0), 22),
-            (a1 - 0.15, (-1.5, -RF + 7, 2.6), (2, -RF - 30, 13.0), 22),
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith("h1_")]:   # 柵までの見通しをあける
+        if abs(o.location.x) < 30 and o.location.y < -RF + 45:
+            for ch in list(o.children):
+                bpy.data.objects.remove(ch)
+            bpy.data.objects.remove(o)
+    keys = [(0.0, (-3.0, -RF + 30, 3.0), (2, -RF - 14, 8.0), 24),
+            (a1 - 0.15, (-1.5, -RF + 27, 3.4), (0, -RF - 14, 8.5), 24),
             (a1 - 0.1, (-150, -230, 95), (0, -40, 0), 26),
             (SC["dur"], (-135, -215, 88), (0, -40, 0), 26)]
     campath(keys, nf, shake=0.15, cuts=[a1 - 0.1])
@@ -752,14 +759,16 @@ def s14_peek(nf):
     """壁より大きい：壁のむこうから頭がのぞく → 外から 60m と 50m の物差しでくらべる。"""
     world(wall=True, district=True)
     a22, _ = lt(22)
-    gp = (-60, GATE[1] - 30, 0)
-    g = Giant(60.0, gp, 20, "giant_big", "gb", 9)
-    g.walk(1, nf, [gp, (-40, GATE[1] - 18, 0)], face=40)
+    gp = (-50, -260 - math.sqrt(112 ** 2 - 50 ** 2), 0)   # 壁の外 約12m
+    fc = face_to(gp, DC)
+    g = Giant(60.0, gp, fc, "giant_big", "gb", 9)
+    g.idle(1, fr(lt(22)[0] - 0.1), gp, fc, seed=2)
+    g.walk(fr(lt(22)[0] - 0.08), nf, [(gp[0] - 30, gp[1] - 10, 0), (gp[0] - 18, gp[1] - 4, 0)], face=fc + 30)
     hbar((gp[0] - 24, gp[1] - 6, 0), 60.0, "bar60", 0, fr(a22), fr(a22 + 0.4))
     hbar((34, GATE[1] + 6, 0), WH, "bar50", 0, fr(a22 + 0.15), fr(a22 + 0.5))
     cut = a22 - 0.08
-    keys = [(0.0, (-10, GATE[1] + 26, 1.8), (-40, GATE[1] - 30, 58), 22),
-            (cut - 0.01, (-10, GATE[1] + 25, 2.0), (-38, GATE[1] - 30, 60), 22),
+    keys = [(0.0, (-30, -272, 38), (-48, gp[1], 52), 26),
+            (cut - 0.01, (-30, -274, 38.5), (-48, gp[1], 53), 26),
             (cut, (-120, GATE[1] - 230, 3), (-6, GATE[1], 30), 24),
             (SC["dur"], (-112, GATE[1] - 222, 3.5), (-6, GATE[1], 30), 24)]
     campath(keys, nf, shake=0.08, cuts=[cut])
@@ -784,7 +793,7 @@ def s15_kick(nf):
     campath(keys, nf, shake=0.3)
 
 
-def topdown(nf, k0=(0, -560, 1250), k1=(0, -480, 1290)):
+def topdown(nf, k0=(0, -430, 960), k1=(0, -380, 990)):
     keys = [(0.0, k0, (0, -60, 0), 30), (SC["dur"], k1, (0, -50, 0), 30)]
     campath(keys, nf, shake=0.0)
     bpy.context.scene.camera.data.clip_start = 2.0
@@ -822,7 +831,7 @@ def s18_names(nf):
     K.marker("maria", (0, -R - 22, WH), None)
     K.marker("rose", (0, -R2 - 20, WH), None)
     K.marker("sina", (0, -R3 - 20, WH), None)
-    topdown(nf, (0, -480, 1290), (0, -440, 1310))
+    topdown(nf, (0, -380, 990), (0, -350, 1010))
 
 
 def s19_rush(nf):
@@ -923,8 +932,8 @@ def s22_cage(nf):
     _ = cg
     keys = [(0.0, (-80, GATE[1] - 95, 18), (0, GATE[1] - 15, 14), 24),
             (a35 - 0.1, (-70, GATE[1] - 88, 16), (0, GATE[1] - 12, 12), 24),
-            (a35, (-14, GATE[1] - 38, 6), (0, GATE[1] - 7, 3.5), 26),
-            (SC["dur"], (-12, GATE[1] - 34, 5.5), (0, GATE[1] - 7, 3.2), 26)]
+            (a35, (-5, GATE[1] - 24, 3.0), (0, GATE[1] - 6, 1.8), 26),
+            (SC["dur"], (-4.5, GATE[1] - 22, 2.8), (0, GATE[1] - 6, 1.8), 26)]
     campath(keys, nf, shake=0.05, cuts=[a35])
 
 
@@ -978,12 +987,13 @@ def s26_final(nf):
     boulder((0, GATE[1] + 3.5, 10.5 * 0.9))
     cannons_on_wall()
     cage((0, GATE[1] - 17, 0))
-    topdown(nf, (0, -520, 1270), (0, -470, 1300))
+    topdown(nf, (0, -420, 980), (0, -380, 1000))
 
 
 def s27_face(nf):
     """壁の表面を正面から：ひびが入り、石の板が はがれ落ちて、中に巨人の顔。"""
-    world(wall=True, district=False, houses=False)
+    world(wall=False, district=False, houses=False)
+    ring_wall("maria", (0, 0), R, gaps=[(20.0, math.degrees(math.asin(29.5 / R)), WH)])   # 顔の面をはめる所だけ あける
     a42, _ = lt(42)
     a43, _ = lt(43)
     ang = 20 * D2R
@@ -999,16 +1009,22 @@ def s27_face(nf):
     box((60, 1.0, WH - zc - hh), (0, 0.5, hh + (WH - zc - hh) / 2), st, "fw_t", fw)
     for sx in (-1, 1):
         box((30 - hw, 1.0, 2 * hh), (sx * (hw + (30 - hw) / 2), 0.5, 0), st, "fw_s", fw)
-    box((2 * hw, 8.0, 2 * hh), (0, -4.0, 0), M("cave"), "fw_cave", fw)
-    head = K.empty((0, -1.6, -0.5), fw, "inner_head")
-    box((10, 3.0, 11), (0, -1.5, 0), M("giant_big"), "ih_skin", head)
-    for sx in (-1, 1):
-        box((2.0, 0.3, 1.2), (sx * 2.2, 0.05, 1.4), K.mat("eye_white", (0.85, 0.83, 0.78), 0.3), "ih_eyew", head)
-        box((0.9, 0.35, 0.9), (sx * 2.2, 0.08, 1.4), M("ink"), "ih_eye", head)
-        box((2.6, 0.3, 0.45), (sx * 2.2, 0.05, 2.6), M("ink"), "ih_brow", head)
-    box((1.2, 1.0, 2.2), (0, 0.4, -0.4), M("giant_big"), "ih_nose", head)
-    box((3.0, 0.3, 0.35), (0, 0.05, -2.6), M("ink"), "ih_mouth", head)
-    for o_ in [o for o in bpy.data.objects if o.name.startswith("fw_") and o.name != "fw_cave"]:
+    box((2 * hw, 2.0, 2 * hh), (0, -16.0, 0), M("cave"), "fw_cave", fw)        # 穴の奥（暗い）
+    for sx in (-1, 1):                                                           # 穴の内側の側面
+        box((1.0, 15.0, 2 * hh), (sx * (hw + 0.5), -7.5, 0), M("cave"), "fw_in", fw)
+    for sz in (-1, 1):
+        box((2 * hw + 2, 15.0, 1.0), (0, -7.5, sz * (hh + 0.5)), M("cave"), "fw_in", fw)
+    # 壁の中の巨人（なめらかな体の 60m 級）：顔が穴の中にくるように置く
+    hd = 0.934 * 60.0
+    gpos = base + Vector((0, 0, zc - hd)) - n * 8.0
+    g = Giant(60.0, tuple(gpos), math.degrees(ang) - 90, "giant_big", "gw", 5)
+    g.pose(1, neck=4)
+    bpy.ops.object.light_add(type='AREA', location=tuple(base + n * 14 + Vector((0, 0, zc + 4))))
+    fl = bpy.context.object
+    fl.data.energy = 12000
+    fl.data.size = 14
+    K.W.aim(fl, tuple(base + Vector((0, 0, zc))))
+    for o_ in [o for o in bpy.data.objects if o.name.startswith("fw_") and o.name[:6] not in ("fw_cav", "fw_in")]:
         _uv_box(o_)
     # はがれる石の板：小さな石のかけら（6×5）に分けて、ひびから順に落ちる
     rr = random.Random(5)

@@ -172,6 +172,11 @@ def render_video(root, out_png_dir):
     nfr = int(round(TOTAL * FPS))
     for i in range(nfr):
         p = os.path.join(out_png_dir, f"c_{i:05d}.jpg")
+        if os.environ.get("RESUME") and os.path.exists(p):
+            continue
+        sh = os.environ.get("SHARD")
+        if sh and i % int(sh.split("/")[1]) != int(sh.split("/")[0]):
+            continue
         t = i / FPS
         sc, t0 = scene_at(t)
         lf = int(round((t - t0) * FPS)) + 1
@@ -247,6 +252,8 @@ def mix():
 def main(root, out):
     tmp = out + "_frames"
     nfr = render_video(root, tmp)
+    if os.environ.get("SHARD"):
+        return
     a = mix()
     wp = out + ".wav"
     with wave.open(wp, "wb") as w:

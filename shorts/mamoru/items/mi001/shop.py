@@ -365,9 +365,10 @@ def overlay(g, scene, t, t0, t_sw, t_md=1e9, md_kind="cu"):
                 um = back(min(1.0, (t - t_md) / 0.3))
                 big = {1: (prop_dakimakura(ut), 620, 0), 2: (prop_pocket(ut), 300, 4), 3: (prop_arm(ut), 460, 0), 4: (prop_xr(ut), 200, -6),
                        5: (prop_hub(ut, "22℃", True), 320, 3)}[n]
-                place(g, big[0], 290, 1200 + bob, big[1] * um + 1, big[2])
+                hh = min(big[1], 500 * big[0].height / big[0].width)   # 横長の小物は横はば500までにして水無瀬にかけない
+                place(g, big[0], 290, 1200 + bob, hh * um + 1, big[2])
                 if n in (1, 2):
-                    heat_waves(g, 290, 1200 - big[1] * 0.6, ut)
+                    heat_waves(g, 290, 1200 - hh * 0.6, ut)
                 number_badge(g, n, 1.0, (130, 470))
                 return
             if n == 1:

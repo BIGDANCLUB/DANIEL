@@ -78,12 +78,12 @@ const SC = {
   async s02_find() {
     const w = await town({ poses: ['H2', 'G2'] });
     const C = parked(w);
-    const mi = w.minase([CAR_X + 4.6, ROAD.far - 1.6], 0); mi.pose = 'H2';
+    const mi = w.minase([CAR_X + 6.2, ROAD.far + 1.6], 0); mi.pose = 'H2';
     const tg = tag(w, CAR_X + 3.15, 0.55, ROAD.far + 0.95);
     const tc = cap(3) - 0.1;
     w.useCamera(shots([
-      { from: 0, cam: (u) => Z(lerp(CAR_X + 3.0, CAR_X + 3.4, u), ROAD.far, 0.35, 9, 22, 1.4, lerp(7.5, 5.0, u)) },
-      { from: tc, cam: (u) => CU(CAR_X + 4.6, ROAD.far - 1.6, 3.15, 2.5 - 0.1 * u) },
+      { from: 0, cam: (u) => Z(lerp(CAR_X + 4.2, CAR_X + 4.6, u), ROAD.far + 1.2, 0.05, 8, 24, 1.6, lerp(8.0, 6.4, u)) },
+      { from: tc, cam: (u) => CU(CAR_X + 6.2, ROAD.far + 1.6, 3.15, 2.5 - 0.1 * u) },
     ]));
     return { w, start: () => { mi.stand(); C.update(); }, actors: [mi], step: (t) => tg.pulse(t, t > cap(2) - 0.2 && t < tc),
       cues: [[tc, () => { mi.pose = 'G2'; mi.swap('cut'); tg.visible = false; }]] };
@@ -143,10 +143,10 @@ const SC = {
   async s07_car() {
     const w = await town({ poses: ['H3'] });
     const C = parked(w);
-    const mi = w.minase([CAR_X + 4.7, ROAD.far - 1.5], 0); mi.pose = 'H3';
-    const spots = [tag(w, CAR_X + 3.2, 0.6, ROAD.far + 0.95, 0.8), tag(w, CAR_X - 3.0, 0.9, ROAD.far + 0.95, 0.8), tag(w, CAR_X + 0.4, 1.0, ROAD.far + 0.95, 0.8)];
+    const mi = w.minase([CAR_X + 5.5, ROAD.far + 1.6], 0); mi.pose = 'H3';
+    const spots = [tag(w, CAR_X + 3.2, 0.6, ROAD.far + 0.95, 0.8), tag(w, CAR_X + 3.35, 1.05, ROAD.far + 0.6, 0.8), tag(w, CAR_X + 0.4, 1.0, ROAD.far + 0.95, 0.8)];
     for (const s of spots) s.children[0].visible = s.children[1].visible = false;      // 輪だけ（「ここを見る」の目印）
-    w.useCamera((t) => Z(lerp(CAR_X + 1.6, CAR_X + 2.2, ease(t / DUR)), ROAD.far - 0.4, 0.2, 9, 26, 1.8, lerp(10.5, 9.0, ease(t / DUR))));
+    w.useCamera((t) => Z(lerp(CAR_X + 3.9, CAR_X + 4.3, ease(t / DUR)), ROAD.far + 0.6, 0.05, 9, 28, 2.0, lerp(11.5, 10.0, ease(t / DUR))));
     return { w, start: () => { mi.stand(); C.update(); }, actors: [mi],
       step: (t) => { spots[0].pulse(t, t > cap(1) - 0.1); spots[1].pulse(t + 0.3, t > cap(2) - 0.1); spots[2].pulse(t + 0.6, t > cap(3) - 0.1); } };
   },
@@ -213,7 +213,7 @@ const SC = {
   async s13_loop() {
     const w = await room({ poses: ['G2'] });
     const mi = w.minase([MX, MZ], 0); mi.pose = 'G2';
-    w.useCamera((t) => CU(MX, MZ, 3.15, lerp(2.5, 2.75, ease(t / DUR))));
+    w.useCamera((t) => CU(MX, MZ, 3.2, lerp(2.3, 2.4, ease(t / DUR))));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
 };

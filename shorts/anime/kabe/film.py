@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "howto"))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import kit as K  # noqa: E402
+import mh as MH  # noqa: E402
 from atimeline import Timeline  # noqa: E402
 
 bpy = K.bpy
@@ -340,83 +341,13 @@ def district_town(seed=7, n=40):
 
 
 # ---------- 巨人（四角いブロック体の汎用の巨人） ----------
-class Giant:
-    """身長 h（m）の巨人。部品はすべて箱。関節：腰・胴・首・肩・ひじ・股・ひざ。角度は度（x＝前へ振る）。
-    顔は点の目と線の口だけ（特定のキャラクターに似せない）。"""
-    JOINTS = ("spine", "neck", "shL", "shR", "elL", "elR", "hipL", "hipR", "kneeL", "kneeR")
+class Giant(MH.MHGiant):
+    """なめらかな体の巨人（MakeHuman の CC0 の体を男性・筋肉多めに整えたもの。../mh.py）。
+    顔はふつうの人の顔、短い黒髪（特定のキャラクターに似せない）。動きは作り方シリーズの Person と同じ書き方。"""
+    SKIN = {"giant": (0.62, 0.40, 0.29), "giant2": (0.54, 0.34, 0.25), "giant_big": (0.50, 0.31, 0.23)}
 
     def __init__(self, h=15.0, loc=(0, 0, 0), face=0.0, skin="giant", name="g", seed=0):
-        self.h = h
-        self.name = name
-        sk = M(skin)
-        self.root = K.empty(loc, None, f"{name}_root")
-        self.root.rotation_euler = (0, 0, face * D2R)
-        self.root.scale = (h, h, h)
-        J = self.j = {}
-        rr = random.Random(seed)
-        J["pelvis"] = K.empty((0, 0, 0.48), self.root, f"{name}_pelvis")
-        box((0.27, 0.16, 0.08), (0, 0, -0.01), M("shorts"), f"{name}_hips", J["pelvis"])
-        J["spine"] = K.empty((0, 0, 0.02), J["pelvis"], f"{name}_spine")
-        box((0.29, 0.16, 0.30), (0, 0, 0.15), sk, f"{name}_torso", J["spine"])
-        box((0.08, 0.08, 0.04), (0, 0, 0.31), sk, f"{name}_neckb", J["spine"])
-        J["neck"] = K.empty((0, 0, 0.32), J["spine"], f"{name}_neck")
-        H = J["neck"]
-        box((0.15, 0.15, 0.16), (0, 0, 0.09), sk, f"{name}_head", H)
-        hair_h = rr.uniform(0.03, 0.05)
-        box((0.158, 0.158, hair_h), (0, -0.004, 0.17 + hair_h / 2 - 0.012), M("hair"), f"{name}_hair", H)
-        box((0.158, 0.03, 0.10), (0, -0.068, 0.12), M("hair"), f"{name}_hairb", H)
-        for sx in (-1, 1):
-            box((0.026, 0.006, 0.02), (sx * 0.035, 0.076, 0.105), M("ink"), f"{name}_eye", H)
-            box((0.03, 0.006, 0.006), (sx * 0.035, 0.076, 0.128), M("ink"), f"{name}_brow", H)
-            box((0.012, 0.03, 0.03), (sx * 0.08, 0.0, 0.09), sk, f"{name}_ear", H)
-        box((0.05, 0.006, 0.008), (0, 0.076, 0.045), M("ink"), f"{name}_mouth", H)
-        box((0.02, 0.02, 0.03), (0, 0.082, 0.075), sk, f"{name}_nose", H)
-        for side, sx in (("L", 1), ("R", -1)):
-            s = J[f"sh{side}"] = K.empty((sx * 0.185, 0, 0.27), J["spine"], f"{name}_sh{side}")
-            box((0.075, 0.075, 0.17), (0, 0, -0.07), sk, f"{name}_ua{side}", s)
-            e = J[f"el{side}"] = K.empty((0, 0, -0.16), s, f"{name}_el{side}")
-            box((0.068, 0.068, 0.15), (0, 0, -0.075), sk, f"{name}_fa{side}", e)
-            J[f"hand{side}"] = K.empty((0, 0, -0.17), e, f"{name}_hand{side}")
-            box((0.07, 0.04, 0.07), (0, 0, -0.17), sk, f"{name}_hd{side}", e)
-            hp = J[f"hip{side}"] = K.empty((sx * 0.072, 0, -0.03), J["pelvis"], f"{name}_hip{side}")
-            box((0.115, 0.115, 0.08), (0, 0, -0.02), M("shorts"), f"{name}_sht{side}", hp)
-            box((0.10, 0.10, 0.22), (0, 0, -0.11), sk, f"{name}_th{side}", hp)
-            k = J[f"knee{side}"] = K.empty((0, 0, -0.22), hp, f"{name}_knee{side}")
-            box((0.09, 0.09, 0.22), (0, 0, -0.11), sk, f"{name}_sh{side}m", k)
-            box((0.09, 0.16, 0.04), (0, 0.035, -0.235), sk, f"{name}_ft{side}", k)
-        self.now = {}
-        for k_ in self.JOINTS:
-            self._apply(k_, 0)
-
-    def _apply(self, k, v):
-        v = (v, 0, 0) if isinstance(v, (int, float)) else tuple(v) + (0,) * (3 - len(v))
-        rx, ry, rz = v
-        base_y = {"shL": 4, "shR": -4}.get(k, 0)
-        if k.endswith("R"):
-            ry, rz = -ry, -rz
-        self.j[k].rotation_euler = (rx * D2R, (ry + base_y) * D2R, rz * D2R)
-        self.now[k] = v
-
-    def pose(self, f, **kw):
-        for k in self.JOINTS:
-            self._apply(k, kw.get(k, self.now.get(k, 0)))
-            self.j[k].keyframe_insert("rotation_euler", frame=f)
-        if "hz" in kw:
-            self.j["pelvis"].location.z = 0.48 + kw["hz"]
-            self.j["pelvis"].keyframe_insert("location", frame=f)
-
-    def place(self, f, loc=None, face=None, tilt=None):
-        if loc is not None:
-            self.root.location = loc
-            self.root.keyframe_insert("location", frame=f)
-        if face is not None or tilt is not None:
-            rx, ry, rz = self.root.rotation_euler
-            if face is not None:
-                rz = face * D2R
-            if tilt is not None:
-                rx, ry = tilt[0] * D2R, tilt[1] * D2R
-            self.root.rotation_euler = (rx, ry, rz)
-            self.root.keyframe_insert("rotation_euler", frame=f)
+        super().__init__(h, loc, face, self.SKIN.get(skin, self.SKIN["giant"]), name, seed)
 
     def stand(self, f, **kw):
         base = dict(spine=0, neck=0, shL=0, shR=0, elL=8, elR=8, hipL=0, hipR=0, kneeL=0, kneeR=0, hz=0)

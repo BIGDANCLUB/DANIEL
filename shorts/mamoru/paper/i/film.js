@@ -64,9 +64,9 @@ const item = (full, face, sw, o = {}) => async () => {
   const mi = w.minase([MX, MZ], 0); mi.pose = full;
   const tc = cap(sw) - 0.12, tm = cap(mk) - 0.12;
   w.useCamera(shots([
-    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 2.95, 4.8 - 0.5 * u) },
+    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 2.9, 4.1 - 0.4 * u) },
     { from: tc, cam: (u) => CU(MX, MZ, 3.05 + CU_UP, 2.7 - 0.2 * u) },
-    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1 + CU_UP, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 2.95, 4.6 - 0.5 * u) },
+    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1 + CU_UP, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 2.9, 3.9 - 0.4 * u) },
   ]));
   return { w, start: () => { mi.stand(); }, actors: [mi],
     cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('cut'); }]] };

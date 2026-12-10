@@ -20,7 +20,7 @@ import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 D2R = K.D2R
-K.GRASS = ((0.27, 0.40, 0.11), (0.36, 0.47, 0.15))   # 参考元の芝生（黄みの少ない緑）
+K.GRASS = ((0.21, 0.24, 0.07), (0.31, 0.31, 0.11))   # 参考元の芝生（くすんだオリーブ）
 TL = Timeline(HERE)
 SC = None
 fr = K.fr
@@ -81,7 +81,7 @@ def ph_fetch():
         subprocess.run(["curl", "-sSL", "-m", "600", "-o", p, f[kind][res][fmt]["url"]], check=True)
 
 
-def stone_mat(name="stone", tile=4.0):
+def stone_mat(name="stone", tile=2.2):
     """石を積んだ壁：Poly Haven の写真テクスチャ（castle_wall_varriation、CC0）。UV はメートル、tile m で1枚。"""
     m = bpy.data.materials.get(name)
     if m:
@@ -104,7 +104,17 @@ def stone_mat(name="stone", tile=4.0):
         nt.links.new(mp.outputs[0], t.inputs["Vector"])
         return t
     d = img("castle_wall_varriation_diff.jpg")
-    nt.links.new(d.outputs["Color"], b.inputs["Base Color"])
+    hs = nt.nodes.new("ShaderNodeHueSaturation")      # 緑がかりを消して、灰色と茶色の石に
+    hs.inputs["Saturation"].default_value = 0.45
+    hs.inputs["Value"].default_value = 1.15
+    nt.links.new(d.outputs["Color"], hs.inputs["Color"])
+    tint = nt.nodes.new("ShaderNodeMix")
+    tint.data_type = 'RGBA'
+    tint.blend_type = 'MULTIPLY'
+    tint.inputs["Factor"].default_value = 1.0
+    tint.inputs[7].default_value = (1.0, 0.93, 0.84, 1)
+    nt.links.new(hs.outputs["Color"], tint.inputs[6])
+    nt.links.new(tint.outputs[2], b.inputs["Base Color"])
     r = img("castle_wall_varriation_rough.jpg", True)
     nt.links.new(r.outputs["Color"], b.inputs["Roughness"])
     n = img("castle_wall_varriation_nor.jpg", True)
@@ -287,13 +297,13 @@ def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None):
         x, y = r * math.cos(a), r * math.sin(a)
         if cond and not cond(x, y):
             continue
-        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 110 for p in out):
+        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 95 for p in out):
             continue
         out.append((x, y))
     hs = []
     for i, (x, y) in enumerate(out):
-        s = (rr.uniform(6, 10), rr.uniform(5, 7), rr.uniform(4, 7))
-        hs.append(house(x, y, math.atan2(y, x) + rr.choice((0, math.pi / 2)), s, f"h{seed}_{i}", M("roof" if i % 3 else "roof2")))
+        s = (rr.uniform(7, 11), rr.uniform(5.5, 7.5), rr.uniform(5.5, 9.5))
+        hs.append(house(x, y, rr.uniform(0, math.pi), s, f"h{seed}_{i}", M("roof" if i % 3 else "roof2")))
     return hs
 
 
@@ -342,11 +352,11 @@ def world(district=False, inner=0, gate="closed", fence=False, wall=True, houses
     if fence:
         o["fence"] = fence_ring()
         if houses:
-            town(RF - 8, seed=1, n=160)
+            town(RF - 8, seed=1, n=200)
     if wall:
         o["wall"] = ring_wall("maria", (0, 0), R)
         if houses:
-            town(R - 12, seed=3, n=520, keep=(R2, R3))
+            town(R - 12, seed=3, n=1100, keep=(R2, R3))
     if inner >= 1:
         o["rose"] = ring_wall("rose", (0, 0), R2)
     if inner >= 2:
@@ -362,7 +372,7 @@ def world(district=False, inner=0, gate="closed", fence=False, wall=True, houses
     return o
 
 
-def district_town(seed=7, n=40):
+def district_town(seed=7, n=60):
     rr = random.Random(seed)
     out, hs = [], []
     tries = 0
@@ -372,12 +382,12 @@ def district_town(seed=7, n=40):
         y = rr.uniform(-R - DR + 12, -R - 14)
         if x ** 2 + (y + R) ** 2 > (DR - 12) ** 2 or abs(x) < 34:
             continue
-        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 110 for p in out):
+        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 95 for p in out):
             continue
         out.append((x, y))
     for i, (x, y) in enumerate(out):
-        s = (rr.uniform(6, 10), rr.uniform(5, 7), rr.uniform(4, 7))
-        hs.append(house(x, y, rr.choice((0, math.pi / 2)), s, f"hd{i}", M("roof" if i % 3 else "roof2")))
+        s = (rr.uniform(7, 11), rr.uniform(5.5, 7.5), rr.uniform(5.5, 9.5))
+        hs.append(house(x, y, rr.uniform(0, math.pi), s, f"hd{i}", M("roof" if i % 3 else "roof2")))
     return hs
 
 
@@ -602,8 +612,8 @@ def s01_fence(nf):
             bpy.data.objects.remove(o)
     keys = [(0.0, (-3.0, -RF + 30, 3.0), (2, -RF - 14, 8.0), 24),
             (a1 - 0.15, (-1.5, -RF + 27, 3.4), (0, -RF - 14, 8.5), 24),
-            (a1 - 0.1, (-150, -230, 95), (0, -40, 0), 26),
-            (SC["dur"], (-135, -215, 88), (0, -40, 0), 26)]
+            (a1 - 0.1, (-120, -225, 22), (10, -95, 0), 26),
+            (SC["dur"], (-110, -218, 21), (12, -92, 0), 26)]
     campath(keys, nf, shake=0.15, cuts=[a1 - 0.1])
 
 
@@ -705,7 +715,7 @@ def s08_district(nf):
         K.show(o["door"], fr(1.5))
     for ob in [x for x in bpy.data.objects if x.name.startswith("hd") and x.parent is None]:
         K.show(ob, fr(a12 + random.Random(ob.name).uniform(0, 0.9)), pop=5)
-    keys = [(0.0, (-230, -640, 260), (0, -R - 40, 0), 26), (SC["dur"], (-210, -620, 245), (0, -R - 50, 0), 26)]
+    keys = [(0.0, (-270, -585, 125), (0, -R - 40, 8), 26), (SC["dur"], (-250, -570, 118), (0, -R - 45, 8), 26)]
     campath(keys, nf, shake=0.0)
 
 

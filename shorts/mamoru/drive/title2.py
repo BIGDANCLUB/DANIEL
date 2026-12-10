@@ -174,6 +174,9 @@ def shadowed(g, card, x, y, sq=1.0, rot=0.0):
     g.alpha_composite(c, (int(x - c.width / 2), int(y - c.height)))
 
 
+_MOD = {}
+
+
 def main(bg_src, out):
     speaker = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     T.SPEAKER = speaker
@@ -244,12 +247,16 @@ def main(bg_src, out):
             if hk.get("style") == "scene":
                 # Gemini の指摘：ポスター風をやめ、動く場面から。帯は出さず、まん中に短く大きな一言をドン
                 import importlib.util
-                spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
-                PH = importlib.util.module_from_spec(spec); spec.loader.exec_module(PH)
+                if "PH" not in _MOD:                    # スマホ部品は1回だけ読む（毎コマ読むと遅い）
+                    spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
+                    _MOD["PH"] = importlib.util.module_from_spec(spec); spec.loader.exec_module(_MOD["PH"])
+                PH = _MOD["PH"]
                 sw, sh_ = PH.screen_size()
                 if hk.get("phone_module"):              # 話ごとのスマホ画面（例：4話 tag/phone.py の scr_alert）
-                    sp2 = importlib.util.spec_from_file_location("ep_phone", os.path.join(HERE, "..", hk["phone_module"]))
-                    EP = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(EP)
+                    if "EP" not in _MOD:
+                        sp2 = importlib.util.spec_from_file_location("ep_phone", os.path.join(HERE, "..", hk["phone_module"]))
+                        _MOD["EP"] = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(_MOD["EP"])
+                    EP = _MOD["EP"]
                     scr_ = getattr(EP, hk["phone_screen"])(sw, sh_, t)
                 elif hk.get("phone_kind") == "video":
                     scr_ = PH.scr_video(sw, sh_, 2.0 + t)
@@ -266,11 +273,15 @@ def main(bg_src, out):
                     sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0
                     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
                     tx = hk["text"] if isinstance(hk["text"], list) else [hk["text"]]
-                    for k_, (s_, col) in enumerate(zip(tx, ((239, 221, 83), (210, 56, 49)) if len(tx) > 1 else ((210, 56, 49),))):
-                        size = 200
-                        while T.head_width(s_, int(size * 1.35)) > W - 80:
-                            size -= 4
-                        T.heavy(lay, W / 2, hk.get("text_y", 1060) + k_ * 200, s_, int(size * sc), col, seed=3 + k_)
+                    cols_ = {1: ((210, 56, 49),), 2: ((239, 221, 83), (210, 56, 49)), 3: ((239, 221, 83), (239, 221, 83), (210, 56, 49))}[len(tx)]
+                    for k_, (s_, col) in enumerate(zip(tx, cols_)):
+                        if ("size", s_) not in _MOD:      # 字の大きさは1回だけ決める（毎コマ測ると遅い）
+                            size = 200
+                            while T.head_width(s_, int(size * 1.35)) > W - 80:
+                                size -= 4
+                            _MOD[("size", s_)] = size
+                        size = _MOD[("size", s_)]
+                        T.heavy(lay, W / 2, hk.get("text_y", 1060) + k_ * hk.get("text_gap", 200), s_, int(min(size, hk.get("text_max", 999)) * sc), col, seed=3 + k_)
                     g.alpha_composite(lay)
                 g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
                 continue

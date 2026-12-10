@@ -490,3 +490,59 @@ Framing: upper body from the waist up, front view, facing the viewer, the top of
 Pose: a bright, happy, confident smile with one eye closed in a cheerful wink, one hand making a peace sign beside her face, the other hand holding up her smartphone at her shoulder, as if saying "I found it!".
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
 ```
+
+
+---
+
+## MI-001 冬、布団から出られない日の便利アイテム5選（一人暮らしアイテム シリーズ）
+布団・枕・スマホ以外の物（抱き枕・ヒーター・スタンドなど）は、こちらで紙の小物として描く。だから絵は「持っているつもり」のポーズでよい。
+
+### 表I 腰から上（3×3）
+三面図と、2話の腰から上の絵（A の表）を参考画像としてつける。
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy skirt with thin navy belt and small gold square buckle). Keep her face, hair, outfit and the art style identical to the reference upper-body illustration in every panel. She is very cute and charming, with rich, lively expressions.
+Framing in every panel: upper body from the waist up, the same size and position in each panel. Arms and hands never cross over or cover her chest; the red knit top stays clearly visible. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow. Props only when stated.
+1. Front view, shivering from the cold, shoulders hunched up, both hands raised beside her cheeks with fingers curled, eyes squeezed shut, a cute "so cold!" grimace.
+2. Front view, head tilted and resting as if on a soft pillow, eyes half closed, a cozy, blissful smile, totally relaxed.
+3. Front view, both hands held together at her stomach as if tucked into a warm pouch, shoulders relaxed, a warm relieved "ahh~" smile.
+4. Front view, holding a smartphone at stomach height with both hands, looking down at the screen with a happy smile.
+5. Front view, chin raised, looking slightly up at something above her face with sparkling, delighted eyes, hands relaxed and low.
+6. Front view, wearing sleek black sunglasses-style smart glasses, mouth open in awe, as if seeing a huge screen in front of her, hands low and relaxed.
+7. Front view, one index finger raised beside her face, cheerful "here's a tip" smile.
+8. Front view, holding out her smartphone toward the viewer with the screen facing out, explaining with a smile.
+9. Front view, head tilted, a bright playful smile, one hand giving a small wave beside her face, as if asking "which one do you want?".
+```
+
+### 表J 全身（3×3）
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle). Barefoot or in socks unless stated. Keep her face, hair, outfit and the art style identical to the reference in every panel. Very cute and charming, rich expressions.
+Framing in every panel: full body, the same scale. Arms and hands never cover her chest. Any side view faces RIGHT. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no bed, no blanket, no other people, no ground shadow. Props only when stated.
+1. Lying on her side, curled up as if under a duvet, knees bent, only a sleepy face peeking, eyes half open, "I can't get up" pout.
+2. Lying on her back, head on an invisible pillow, looking up at something just above her face, relaxed happy smile, hands resting on her stomach.
+3. Lying on her side, hugging a long plain white body pillow held lengthwise along her body (the pillow is beside her, it does not cover her chest), cozy blissful smile, eyes closed.
+4. Sitting on an invisible bed with legs stretched forward, both arms stretched up high, yawning, one eye closed.
+5. Front view, standing, tiptoeing on a cold floor, shoulders hunched, arms close to her sides, grimacing "cold!".
+6. Front view, standing, wearing fluffy brown slippers, one foot lifted a little, happy surprised smile as if her feet feel warm.
+7. Sitting on an invisible bed with legs to one side, both hands at her stomach holding a smartphone, content smile.
+8. Lying on her back wearing sleek black sunglasses-style smart glasses, hands resting on her stomach, wide happy smile.
+9. Front view, standing tall with a bright smile, giving a thumbs-up.
+```
+
+### 冒頭タイトル用・冬バージョン3（G01w・G02w、1枚ずつ別に出す）
+冬のおしゃれな部屋着（3話・4話とはちがう）：前を開けたクリーム色のもこもこボアのジップジャケット、うすいラベンダー色のハイネックのリブニット、髪に白いふわふわのヘアクリップ。胸の谷間は出さない。
+
+**G01w（疑問・悩む：寒くて布団から出られない）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish cozy winter loungewear look: a fluffy cream boa-fleece zip-up jacket worn open, a pale lavender high-neck ribbed knit top underneath, a small fluffy white claw clip in her hair, small blue diamond drop earrings. No cleavage. Faint pink cheeks and nose from the cold. Very cute, fashionable and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of her head near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: shoulders hunched up from the cold, both hands pulled into the long fluffy sleeves and raised beside her cheeks, head tilted, eyebrows drawn together, a cute troubled pout, as if saying "it's too cold to get out of bed...".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
+```
+
+**G02w（明るく解決・喜ぶ）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish cozy winter loungewear look: a fluffy cream boa-fleece zip-up jacket worn open, a pale lavender high-neck ribbed knit top underneath, a small fluffy white claw clip in her hair, small blue diamond drop earrings. No cleavage. Faint pink cheeks. Very cute, fashionable and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of her head near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: a bright, happy, confident smile with one eye closed in a cheerful wink, one hand making a peace sign beside her face, the other hand relaxed at her waist, as if saying "with these, I'm totally fine!".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
+```

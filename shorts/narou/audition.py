@@ -31,9 +31,10 @@ ROLES = {
 
 
 def tts_pair(style, text, v1, v2):
+    prompt = (f"# AUDIO PROFILE\n{style}\nA と B は別々の人。それぞれ同じ文を、同じ読み方で読む。A と B の間は2秒あける。"
+              f"\n### DIRECTOR'S NOTES\n指示文は読まず、TRANSCRIPT の日本語だけを読み上げること。\n#### TRANSCRIPT\nA: {text}\nB: {text}")
     body = {
-        "systemInstruction": {"parts": [{"text": f"{style}\nA と B は別々の人。それぞれ同じ文を、同じ読み方で読む。A と B の間は2秒の無音をあける。"}]},
-        "contents": [{"parts": [{"text": text, "speechMetadata": {"speaker": "A"}},
+        "contents": [{"parts": [{"text": prompt.replace(f"A: {text}\nB: {text}", text), "speechMetadata": {"speaker": "A"}},
                                 {"text": text, "speechMetadata": {"speaker": "B"}}]}],
         "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"multiSpeakerVoiceConfig": {
             "speakerVoiceConfigs": [
@@ -69,6 +70,9 @@ def split2(pcm, rate):
     return pcm[:c * 2], pcm[c * 2:]
 
 
+PAIR = False   # 2人まとめての生成は、この TTS モデルでは切り分けに失敗しやすいので使わない（2026-12-10）
+
+
 def main():
     """聞きくらべ用の音を作る。2つの声を1回の生成で読ませて（multi-speaker）、回数を半分にする。"""
     from gemini_voice import trim
@@ -80,7 +84,7 @@ def main():
         while todo:
             pair, todo = todo[:2], todo[2:]
             print(role, " / ".join(pair), flush=True)
-            if len(pair) == 2:
+            if PAIR and len(pair) == 2:
                 try:
                     pcm, rate = tts_pair(style, r["text"], *pair)
                     a, b = split2(pcm, rate)

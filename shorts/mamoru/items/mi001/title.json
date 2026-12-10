@@ -1,3 +1,1 @@
-{"case": "冬のズボラ便利アイテム", "q1": "布団から出られない", "q2": "日の便利アイテム5選", "call": "布団から出られない日の便利アイテム5選",
- "band": "items", "props": "items", "props_module": "/home/user/DANIEL/shorts/mamoru/items/mi001/shop.py",
- "cards": ["E01w", "E02w"], "tail": 0.3, "loudness": -13.5}
+{"case": "冬のズボラ便利アイテム", "q1": "布団から出れない時の", "q2": "便利グッズ5選", "call": "布団から出れない時の便利グッズ5選", "band": "items", "props": "items", "props_module": "/home/user/DANIEL/shorts/mamoru/items/mi001/shop.py", "cards": ["E01w", "E02w"], "tail": 0.3, "loudness": -13.5, "card_scale": 0.86}

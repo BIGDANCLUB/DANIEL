@@ -185,22 +185,22 @@ def _items_banner(g, t, appear=None):
         d.ellipse((x - r, y - r, x + r, y + r), fill=(240, 196, 160, 90))
     d.line(wave_, fill=(190, 140, 100, 255), width=4)
     # 札：「冬のズボラ便利アイテム」
-    f = F_(50)
+    fs_ = 84
+    while F_(fs_).getlength(T.CASE) > W - 170:
+        fs_ -= 2
+    f = F_(fs_)
     name = T.CASE
     tw = f.getlength(name)
-    cy = 108
-    d.rounded_rectangle((W / 2 - tw / 2 - 40, cy - 44, W / 2 + tw / 2 + 40, cy + 44), 44, fill=(232, 115, 90, 255), outline=(255, 255, 255, 255), width=5)
+    cy = 132
+    d.rounded_rectangle((W / 2 - tw / 2 - 50, cy - fs_ * 0.82, W / 2 + tw / 2 + 50, cy + fs_ * 0.82), int(fs_ * 0.82), fill=(232, 115, 90, 255), outline=(255, 255, 255, 255), width=6)
     d.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm")
-    for k, sx in enumerate((W / 2 - tw / 2 - 90, W / 2 + tw / 2 + 90)):  # ★がきらっと
-        on = 0.6 + 0.4 * _m.sin(t * 6 + k * 2)
-        T.caution_tri(d, sx, cy, 34 * on + 8, 1.0)
     # 見出し2行（少し大きく出て、もとの大きさに）
-    for k, (s_, y, col) in enumerate(((T.Q1, 262, (92, 58, 34)), (T.Q2, 404, (226, 72, 58)))):
+    for k, (s_, y, col) in enumerate(((T.Q1, 340, (92, 58, 34)), (T.Q2, 520, (226, 72, 58)))):
         uk = ((appear - 0.05 - 0.12 * k) / 0.18) if appear is not None else (t - 0.4 - 0.15 * k) / 0.22
         if uk <= 0:
             continue
-        size = 128
-        while F_(size).getlength(s_) > W - 80:
+        size = 150
+        while F_(size).getlength(s_) > W - 70:
             size -= 4
         sc = 1.0 + 0.2 * max(0.0, 1 - uk) if uk < 1 else 1.0
         ff = F_(int(size * sc))
@@ -252,6 +252,7 @@ def main(bg_src, out):
     bg = background(bg_src)
     top = T.BAND_Y1 - 20
     hgt = H - top + 40                       # 帯の下いっぱい（腰は画面の下で切れる）
+    hgt = int(hgt * cfg.get("card_scale", 1.0))   # 水無瀬の大きさ（1より小さいと、頭が帯の下に見える）
     ck = cfg.get("cards", ["T01", "T03"])
     cards = {"Q": paper_card(os.path.join(CUT, f"{ck[0]}.png"), hgt), "A": paper_card(os.path.join(CUT, f"{ck[1]}.png"), hgt)}
     if cfg.get("band") == "items":            # 一人暮らしアイテム：注意のしまをやめ、紙のやさしい色のしま・★に
@@ -267,6 +268,7 @@ def main(bg_src, out):
             d.polygon(pts, fill=(255, 214, 80, int(255 * on)), outline=(20, 16, 10, int(255 * on)))
         T.hazard, T.caution_tri = _stripes, _star
         T.banner = _items_banner              # 帯そのものも、紙のやさしい見た目に（黄色と黒の帯はやめる）
+        T.BAND_Y1 = cfg.get("band_h", 700)     # 帯を太く（その分、下の水無瀬は小さくなる）
     if cfg.get("props") == "items":            # 紹介する商品の紙の小物（shop.py）
         import importlib.util as _iu
         _sp = _iu.spec_from_file_location("shop", cfg["props_module"])
@@ -274,8 +276,8 @@ def main(bg_src, out):
         def _sz(im, h, rot=0):
             im = im.resize((int(im.width * h / im.height), int(h)), Image.LANCZOS)
             return im.rotate(rot, resample=Image.BICUBIC, expand=True)
-        caps = [(_sz(_SH.prop_dakimakura(0).rotate(90, expand=True), 150, -10), 170, 820, 0.0), (_sz(_SH.prop_pocket(0), 170, 12), 150, 1130, 1.3),
-                (_sz(_SH.prop_hub(0, "22℃", True), 190, 10), 910, 820, 0.7), (_sz(_SH.prop_xr(0), 120, -14), 940, 1120, 2.1)]
+        caps = [(_sz(_SH.prop_dakimakura(0).rotate(90, expand=True), 150, -10), 160, 900, 0.0), (_sz(_SH.prop_pocket(0), 170, 12), 150, 1210, 1.3),
+                (_sz(_SH.prop_hub(0, "22℃", True), 190, 10), 920, 900, 0.7), (_sz(_SH.prop_xr(0), 120, -14), 940, 1200, 2.1)]
     elif cfg.get("props") == "police":
         caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_badge(16, 0.8), 130, 1160, 1.3),
                 (prop_warrant(12, 0.95), 915, 860, 0.7), (prop_phone(-20, 0.7), 965, 1150, 2.1)]

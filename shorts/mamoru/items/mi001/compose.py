@@ -1,7 +1,7 @@
 """MI-001 の合成（MM-003 の型）。前半は左のスマホに商品ページ、後半は下に商品の紙の小物。
 usage: GRADE=paper python3 compose.py frames_root out.mp4
 - 字幕：CAP_SIZE 100、丸みのある極太ゴシック、黒いふち。値段は声で言わず、字幕の下に「（定価）」「（参考価格）」。
-- 上の軽い帯：s01〜s05「～布団から出られない日の～／便利アイテム5選」、まとめ（s06）は帯なし。
+- 上の軽い帯：s01〜s05「～布団から出れない時の～／便利グッズ5選」、まとめ（s06）は帯なし。
 - 音：声（行ごと）、BGM（make_bgm2）、効果音（合成音）。"""
 import json
 import os
@@ -132,7 +132,7 @@ def caption(g, t):
     text(g, (W // 2, int(H * CAP_Y)), s, f, fill=YEL if s in KEYWORDS else (255, 255, 255), stroke=(14, 14, 16), sw=CAP_SW)
 
 
-TOPBAR = ("～布団から出られない日の～", "便利アイテム5選")
+TOPBAR = ("～布団から出れない時の～", "便利グッズ5選")
 TOPBAR_Y0, TOPBAR_LH = 200, 84
 
 

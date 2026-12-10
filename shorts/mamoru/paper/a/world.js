@@ -349,6 +349,8 @@ export async function buildWorld(opts = {}) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || FIX[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };
   }
+  // ベッドの中など：絵を持ち上げて、下の方をふとんにかくす。opts.lift = { J4: 0.9, ... }
+  for (const [k, y] of Object.entries(opts.lift || {})) if (MP[k]) MP[k].base += y;
   const minase = (at, heading = Math.PI) => actor({ height: 3.6, views: { front: 'minase_front', back: 'minase_back', side: 'minase_side', sideFacesLeft: true }, poses: MP, at, heading });
   const man = (at, heading = Math.PI) => actor({ height: 3.95, views: { front: 'man_walk', back: 'man_walk', side: 'man_stand' },
     poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true }, seat: { key: 'man_stand' } }, at, heading });

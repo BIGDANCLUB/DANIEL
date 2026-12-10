@@ -22,11 +22,35 @@ const DEG = 180 / Math.PI;
 const Z = (x, z, az, pitch, dist, y, span) => ({ ...V([x, y, z], az, pitch, dist, [x, y, z]), fov: 2 * Math.atan(span * 1.15 / 2 / dist) * DEG });
 const lerp = (a, b, u) => a + (b - a) * u;
 const PUSH = (az, pitch, dist, a, b, pitchB = pitch) => (u) => Z(lerp(a[0], b[0], u), lerp(a[1], b[1], u), az, lerp(pitch, pitchB, u), dist, lerp(a[2], b[2], u), a[3] * Math.pow(b[3] / a[3], u));
-const room = (o = {}) => buildWorld({ room: true, tunnel: false, poses: o.poses || [], people: [] });
+const MX = -4.2, MZ = -4.1;      // ベッドの上（頭の板と手前の枠のあいだ）
+// ---- ベッドの上：水無瀬はベッドの上にいて、下の方は手前のふとんにかくれる ----
+const BEDX = -5.0, DUVET_Y = 2.0;           // 部屋のベッド（room.js の BED）と、手前のふとんの上のふちの高さ
+const SINK = { J2: 0.45, J3: 0.3, J4: 0.3, J5: 0.5, J7: 0.3, J8: 0.45, J9: 0.5 };   // 絵の下から、ふとんにかくす割合
+const JH = { J2: 406, J3: 407, J4: 405, J5: 413, J7: 394, J8: 413, J9: 414 };
+const LIFT = Object.fromEntries(Object.entries(SINK).map(([k, f]) => [k, DUVET_Y - f * 3.6 * JH[k] / 414]));
+const duvetPaint = (P) => {
+  const { box } = P;
+  P.gradient('#fbeef0', '#f2d6dc', 0); P.felt(0.9);
+  P.marks('dot', { color: '#f2a7b5', alpha: 0.45, size: 0.07, density: 0.35 });
+  P.layer((gg) => { gg.lineWidth = 0.05; for (const x of [-2.2, -0.6, 1.0, 2.6]) { gg.beginPath(); gg.moveTo(x, 0.2); gg.quadraticCurveTo(x + 0.15, 1.0, x - 0.05, 1.8); gg.stroke(); } }, '#e4c2c8', { shadow: 0.2 });
+  P.innerShade('#b07a86', { alpha: 0.22 });
+};
+const duvetPts = () => {
+  const p = [[-3.7, 0], [3.7, 0]];
+  for (let i = 0; i <= 28; i++) {
+    const x = 3.7 - i * 7.4 / 28, e = Math.min(1, (3.7 - Math.abs(x)) / 0.9);
+    p.push([x, 0.9 + (DUVET_Y - 0.9 + 0.12 * Math.sin(x * 2.3)) * Math.sqrt(Math.max(0, e))]);
+  }
+  return p;
+};
+const room = async (o = {}) => {
+  const w = await buildWorld({ room: true, tunnel: false, poses: o.poses || [], people: [], lift: LIFT });
+  w.H.popup(duvetPts(), duvetPaint, { x: BEDX, z: MZ + 0.7, yaw: 0, res: 1.0 });     // 手前のふとん（ひざから下をかくす）
+  return w;
+};
 const HW = (span) => span * 1.15 * 9 / 16 / 2;
 const RIGHT = (x, z, az, pitch, dist, y, span) => Z(x - 0.5 * HW(span), z, az, pitch, dist, y, span);
 const CU = (x, z, y = 3.15, span = 2.45) => Z(x, z, 0, 3, 18, y, span);
-const MX = 2.4, MZ = -0.6;
 
 /** 商品1つ分：前半は右よせの全身（商品ページ用に左をあける）、SW 番の字幕で寄りの顔（下に小物）、
     MID 番の字幕で、もう一度ひいた画（左に小物）か、別の顔の寄り。MID は items/mi001/mid.json と同じ。 */
@@ -37,9 +61,9 @@ const item = (full, face, sw, o = {}) => async () => {
   const mi = w.minase([MX, MZ], 0); mi.pose = full;
   const tc = cap(sw) - 0.12, tm = cap(mk) - 0.12;
   w.useCamera(shots([
-    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 2.5, 7.8 - 0.8 * u) },
+    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 3.0, 7.8 - 0.8 * u) },
     { from: tc, cam: (u) => CU(MX, MZ, 3.05, 2.7 - 0.2 * u) },
-    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 2.6, 7.2 - 0.9 * u) },
+    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 3.1, 7.2 - 0.9 * u) },
   ]));
   return { w, start: () => { mi.stand(); }, actors: [mi],
     cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('cut'); }]] };
@@ -54,8 +78,8 @@ const SC = {
   // ---- まとめ：部屋の引き → 手をふる水無瀬に寄る ----
   async s06_sum() {
     const w = await room({ poses: ['J9'] });
-    const mi = w.minase([MX - 1.6, MZ], 0); mi.pose = 'J9';
-    w.useCamera((t) => PUSH(0.06, 8, 26, [-0.8, MZ, 2.8, 10.5], [MX - 1.6, MZ, 2.7, 6.2])(ease(t / DUR)));
+    const mi = w.minase([MX, MZ], 0); mi.pose = 'J9';
+    w.useCamera((t) => PUSH(0.06, 8, 26, [-0.8, MZ, 2.8, 10.5], [MX, MZ, 3.1, 6.2])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
 };

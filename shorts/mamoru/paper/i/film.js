@@ -23,9 +23,9 @@ const Z = (x, z, az, pitch, dist, y, span) => ({ ...V([x, y, z], az, pitch, dist
 const lerp = (a, b, u) => a + (b - a) * u;
 const PUSH = (az, pitch, dist, a, b, pitchB = pitch) => (u) => Z(lerp(a[0], b[0], u), lerp(a[1], b[1], u), az, lerp(pitch, pitchB, u), dist, lerp(a[2], b[2], u), a[3] * Math.pow(b[3] / a[3], u));
 const MX = -4.2, MZ = -4.1;      // ベッドの上（頭の板と手前の枠のあいだ）
-// ---- ベッドの上：水無瀬はベッドの上にいて、下の方は手前のふとんにかくれる ----
-const BEDX = -5.0, DUVET_Y = 2.0;           // 部屋のベッド（room.js の BED）と、手前のふとんの上のふちの高さ
-const SINK = { J2: 0.45, J3: 0.3, J4: 0.3, J5: 0.5, J7: 0.3, J8: 0.45, J9: 0.5 };   // 絵の下から、ふとんにかくす割合
+// ---- コンセプト：自分のベッドの、ふとんの中にいながら使う。水無瀬はふとんに入って起き上がり、腰から下はふとんの中 ----
+const BEDX = -5.0, DUVET_Y = 2.35;           // 部屋のベッド（room.js の BED）と、手前のふとんの上のふちの高さ
+const SINK = { J2: 0.56, J3: 0.42, J4: 0.42, J5: 0.6, J7: 0.45, J8: 0.56, J9: 0.6 };   // 絵の下から、ふとんにかくす割合
 const JH = { J2: 406, J3: 407, J4: 405, J5: 413, J7: 394, J8: 413, J9: 414 };
 const LIFT = Object.fromEntries(Object.entries(SINK).map(([k, f]) => [k, DUVET_Y - f * 3.6 * JH[k] / 414]));
 const duvetPaint = (P) => {
@@ -35,17 +35,19 @@ const duvetPaint = (P) => {
   P.layer((gg) => { gg.lineWidth = 0.05; for (const x of [-2.2, -0.6, 1.0, 2.6]) { gg.beginPath(); gg.moveTo(x, 0.2); gg.quadraticCurveTo(x + 0.15, 1.0, x - 0.05, 1.8); gg.stroke(); } }, '#e4c2c8', { shadow: 0.2 });
   P.innerShade('#b07a86', { alpha: 0.22 });
 };
+const pillowPaint = (P) => { P.gradient('#ffffff', '#f1eee8', 0); P.felt(0.5); P.innerShade('#c9c0b0', { alpha: 0.25 }); };
 const duvetPts = () => {
   const p = [[-3.7, 0], [3.7, 0]];
   for (let i = 0; i <= 28; i++) {
     const x = 3.7 - i * 7.4 / 28, e = Math.min(1, (3.7 - Math.abs(x)) / 0.9);
-    p.push([x, 0.9 + (DUVET_Y - 0.9 + 0.12 * Math.sin(x * 2.3)) * Math.sqrt(Math.max(0, e))]);
+    p.push([x, 0.9 + (DUVET_Y - 0.9 - 0.35 * Math.min(1, ((x - 0.8) / 2.6) ** 2) + 0.1 * Math.sin(x * 2.3)) * Math.sqrt(Math.max(0, e))]);
   }
   return p;
 };
 const room = async (o = {}) => {
   const w = await buildWorld({ room: true, tunnel: false, poses: o.poses || [], people: [], lift: LIFT });
-  w.H.popup(duvetPts(), duvetPaint, { x: BEDX, z: MZ + 0.7, yaw: 0, res: 1.0 });     // 手前のふとん（ひざから下をかくす）
+  w.H.popup([[-1.5, 1.6], [1.5, 1.6], [1.7, 2.6], [1.3, 3.2], [-1.3, 3.2], [-1.7, 2.6]], pillowPaint, { x: MX, z: MZ - 0.7, yaw: 0 });   // 背中の枕
+  w.H.popup(duvetPts(), duvetPaint, { x: BEDX, z: MZ + 0.55, yaw: 0, res: 1.0 });    // かけぶとん（腰から下は、ふとんの中）
   return w;
 };
 const HW = (span) => span * 1.15 * 9 / 16 / 2;

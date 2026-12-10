@@ -495,13 +495,14 @@ Style: clean anime illustration, clear dark outlines, soft cel shading, plain pu
 ---
 
 ## MI-001 冬、布団から出られない日の便利アイテム5選（一人暮らしアイテム シリーズ）
-布団・枕・スマホ以外の物（抱き枕・ヒーター・スタンドなど）は、こちらで紙の小物として描く。だから絵は「持っているつもり」のポーズでよい。
+本編の服は、このシリーズでは場面に合わせる：寝室の場面は、くすんだ青のもこもこパジャマ（白いふち取り）。
+布団・枕・スマホ以外の物（抱き枕・ヒーター・スタンド・メガネ・リモコンなど）は、実物をまねてこちらで紙の小物として描く。だから絵は「持っているつもり」のポーズでよい（表Iの6・表Jの8のメガネだけは絵に描く）。
 
 ### 表I 腰から上（3×3）
 三面図と、2話の腰から上の絵（A の表）を参考画像としてつける。
 ```
-Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy skirt with thin navy belt and small gold square buckle). Keep her face, hair, outfit and the art style identical to the reference upper-body illustration in every panel. She is very cute and charming, with rich, lively expressions.
-Framing in every panel: upper body from the waist up, the same size and position in each panel. Arms and hands never cross over or cover her chest; the red knit top stays clearly visible. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow. Props only when stated.
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; soft dusty-blue fleece pajama top with long sleeves, a rounded collar and white piping, small blue diamond drop earrings). Keep her face, hair and the art style identical to the reference upper-body illustration, and keep this pajama outfit identical in every panel. She is very cute and charming, with rich, lively expressions.
+Framing in every panel: upper body from the waist up, the same size and position in each panel. Arms and hands never cross over or cover her chest; the pajama top stays clearly visible. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow. Props only when stated.
 1. Front view, shivering from the cold, shoulders hunched up, both hands raised beside her cheeks with fingers curled, eyes squeezed shut, a cute "so cold!" grimace.
 2. Front view, head tilted and resting as if on a soft pillow, eyes half closed, a cozy, blissful smile, totally relaxed.
 3. Front view, both hands held together at her stomach as if tucked into a warm pouch, shoulders relaxed, a warm relieved "ahh~" smile.
@@ -515,14 +516,14 @@ Framing in every panel: upper body from the waist up, the same size and position
 
 ### 表J 全身（3×3）
 ```
-Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle). Barefoot or in socks unless stated. Keep her face, hair, outfit and the art style identical to the reference in every panel. Very cute and charming, rich expressions.
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; a soft dusty-blue fleece pajama set: long-sleeve button-up top with a rounded collar and white piping, matching long pants, white fluffy socks; small blue diamond drop earrings). Keep her face, hair and the art style identical to the reference, and keep this pajama outfit identical in every panel. Very cute and charming, rich expressions.
 Framing in every panel: full body, the same scale. Arms and hands never cover her chest. Any side view faces RIGHT. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no bed, no blanket, no other people, no ground shadow. Props only when stated.
 1. Lying on her side, curled up as if under a duvet, knees bent, only a sleepy face peeking, eyes half open, "I can't get up" pout.
 2. Lying on her back, head on an invisible pillow, looking up at something just above her face, relaxed happy smile, hands resting on her stomach.
 3. Lying on her side, hugging a long plain white body pillow held lengthwise along her body (the pillow is beside her, it does not cover her chest), cozy blissful smile, eyes closed.
 4. Sitting on an invisible bed with legs stretched forward, both arms stretched up high, yawning, one eye closed.
 5. Front view, standing, tiptoeing on a cold floor, shoulders hunched, arms close to her sides, grimacing "cold!".
-6. Front view, standing, wearing fluffy brown slippers, one foot lifted a little, happy surprised smile as if her feet feel warm.
+6. Lying on her stomach as if under a duvet, only head and shoulders up, chin on her folded hands, happily talking toward something beside her as if giving a voice command.
 7. Sitting on an invisible bed with legs to one side, both hands at her stomach holding a smartphone, content smile.
 8. Lying on her back wearing sleek black sunglasses-style smart glasses, hands resting on her stomach, wide happy smile.
 9. Front view, standing tall with a bright smile, giving a thumbs-up.

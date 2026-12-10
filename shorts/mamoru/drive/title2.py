@@ -140,6 +140,18 @@ def prop_warrant(angle, scale=1.0):
     return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
 
 
+def prop_tag(angle, scale=1.0):
+    """紛失防止タグ（白い丸い円盤、銀の裏）：紙の小物。"""
+    w = int(150 * scale)
+    im = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse((4, 8, w - 4, w), fill=(176, 182, 192, 255))
+    d.ellipse((4, 0, w - 4, w - 8), fill=(250, 250, 247, 255), outline=(150, 150, 156, 255), width=3)
+    d.ellipse((w * 0.36, w * 0.32, w * 0.64, w * 0.58), outline=(200, 202, 208, 255), width=3)
+    d.ellipse((w * 0.2, w * 0.14, w * 0.42, w * 0.3), fill=(255, 255, 255, 200))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
 def background(src):
     """本編の場面をうっすら：明るく白っぽく、少しぼかす。"""
     im = Image.open(src).convert("RGB").resize((W, H))
@@ -206,7 +218,10 @@ def main(bg_src, out):
     hgt = H - top + 40                       # 帯の下いっぱい（腰は画面の下で切れる）
     ck = cfg.get("cards", ["T01", "T03"])
     cards = {"Q": paper_card(os.path.join(CUT, f"{ck[0]}.png"), hgt), "A": paper_card(os.path.join(CUT, f"{ck[1]}.png"), hgt)}
-    if cfg.get("props") == "police":
+    if cfg.get("props") == "tag":
+        caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_tag(10, 0.9), 130, 1150, 1.3),
+                (prop_tag(-12, 1.1), 915, 840, 0.7), (prop_tag(16, 0.75), 965, 1140, 2.1)]
+    elif cfg.get("props") == "police":
         caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_badge(16, 0.8), 130, 1160, 1.3),
                 (prop_warrant(12, 0.95), 915, 860, 0.7), (prop_phone(-20, 0.7), 965, 1150, 2.1)]
     else:
@@ -232,7 +247,14 @@ def main(bg_src, out):
                 spec = importlib.util.spec_from_file_location("phone", os.path.join(HERE, "..", "police", "phone.py"))
                 PH = importlib.util.module_from_spec(spec); spec.loader.exec_module(PH)
                 sw, sh_ = PH.screen_size()
-                scr_ = PH.scr_video(sw, sh_, 2.0 + t) if hk.get("phone_kind") == "video" else PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●")
+                if hk.get("phone_module"):              # 話ごとのスマホ画面（例：4話 tag/phone.py の scr_alert）
+                    sp2 = importlib.util.spec_from_file_location("ep_phone", os.path.join(HERE, "..", hk["phone_module"]))
+                    EP = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(EP)
+                    scr_ = getattr(EP, hk["phone_screen"])(sw, sh_, t)
+                elif hk.get("phone_kind") == "video":
+                    scr_ = PH.scr_video(sw, sh_, 2.0 + t)
+                else:
+                    scr_ = PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●")
                 card = PH.phone_card(scr_)
                 sc_ = hk.get("phone_scale", 1.0)
                 card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)

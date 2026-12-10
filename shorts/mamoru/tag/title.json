@@ -1,0 +1,66 @@
+{
+ "case": "紛失防止タグ ストーカー事件",
+ "q1": "どうすれば",
+ "q2": "気づける？",
+ "call": "紛失防止タグ、どうすれば気づける？",
+ "props": "tag",
+ "cards": [
+  "F01w",
+  "F02w"
+ ],
+ "tail": 0.12,
+ "loudness": -13.5,
+ "hook": {
+  "style": "scene",
+  "dir": "/home/user/frames/mm004/full/s00_hook",
+  "f0": 1,
+  "f1": 60,
+  "text": [
+   "車に",
+   "タグが！？"
+  ],
+  "lines": [
+   "",
+   ""
+  ],
+  "call": "えっ、車にタグが！？",
+  "call_parts": [
+   [
+    "えっ！",
+    1.0,
+    2
+   ],
+   [
+    "車にタグが！？",
+    1.38
+   ]
+  ],
+  "phone_module": "tag/phone.py",
+  "phone_screen": "scr_alert",
+  "phone_scale": 0.42,
+  "phone_at": [
+   862,
+   640
+  ],
+  "zoom": [
+   1.25,
+   1.3
+  ],
+  "oy": 0.8,
+  "text_y": 185,
+  "sfx": "shock1.mp3",
+  "sfx_vol": 0.85,
+  "sfx_at": 0.0,
+  "sfx_duck": [
+   0.12,
+   0.45
+  ],
+  "first_boost": [
+   1.5,
+   0.4
+  ],
+  "voice_gain": 1.3,
+  "voice_at": 0.03,
+  "text_at": 0.0
+ }
+}

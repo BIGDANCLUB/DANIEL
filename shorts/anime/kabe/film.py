@@ -27,7 +27,7 @@ fr = K.fr
 
 
 def campath(keys, nf, **kw):
-    """作り方シリーズのカメラの道すじ＋カメラの通り道の近く（12m以内）の家を消す（カメラが家の中に入って真っ黒になるのを防ぐ）。"""
+    """作り方シリーズのカメラの道すじ＋カメラの通り道の近く（20m以内）の家を消す（カメラが家の中に入って真っ黒になるのを防ぐ）。"""
     c = K.campath(keys, nf, **kw)
     sc = bpy.context.scene
     pts = []
@@ -36,7 +36,7 @@ def campath(keys, nf, **kw):
         pts.append(c.matrix_world.translation.copy())
     for o in [o for o in bpy.data.objects if o.parent is None and o.name[:1] == "h" and o.type == 'EMPTY' and o.name[1:2] in "0123456789d"]:
         p = o.location
-        if any((p.x - q.x) ** 2 + (p.y - q.y) ** 2 < 144 and q.z < 12 for q in pts):
+        if any((p.x - q.x) ** 2 + (p.y - q.y) ** 2 < 400 and q.z < 16 for q in pts):
             for ch in list(o.children):
                 bpy.data.objects.remove(ch)
             bpy.data.objects.remove(o)
@@ -297,7 +297,7 @@ def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None):
         x, y = r * math.cos(a), r * math.sin(a)
         if cond and not cond(x, y):
             continue
-        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 95 for p in out):
+        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 150 for p in out):
             continue
         out.append((x, y))
     hs = []
@@ -356,7 +356,7 @@ def world(district=False, inner=0, gate="closed", fence=False, wall=True, houses
     if wall:
         o["wall"] = ring_wall("maria", (0, 0), R)
         if houses:
-            town(R - 12, seed=3, n=1100, keep=(R2, R3))
+            town(R - 12, seed=3, n=800, keep=(R2, R3))
     if inner >= 1:
         o["rose"] = ring_wall("rose", (0, 0), R2)
     if inner >= 2:
@@ -382,7 +382,7 @@ def district_town(seed=7, n=60):
         y = rr.uniform(-R - DR + 12, -R - 14)
         if x ** 2 + (y + R) ** 2 > (DR - 12) ** 2 or abs(x) < 34:
             continue
-        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 95 for p in out):
+        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 150 for p in out):
             continue
         out.append((x, y))
     for i, (x, y) in enumerate(out):
@@ -634,10 +634,15 @@ def s02_jump(nf):
         g.pose(f, hipL=70 - 30 * u, hipR=-30 + 40 * u, kneeL=-40, kneeR=-70 + 30 * u, shL=(-40, 10), shR=(60, 10), elL=40, elR=40, spine=-16, neck=8)
     g.walk(fl, nf, [(2, yl, 0), (-6, yl + 30, 0)], run=True, keep="start")
     smoke((2, yl, 0), fl, n=8, size=4.0, seed=3, spread=10, rise=3)
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith("h1_")]:   # 着地のあたりとカメラの間の家をどける
+        if -45 < o.location.x < 12 and yl - 15 < o.location.y < yl + 25:
+            for ch in list(o.children):
+                bpy.data.objects.remove(ch)
+            bpy.data.objects.remove(o)
     T = SC["dur"]
     keys = [(0.0, (-34, y0 + 18, 4), (2, y0 + 26, 8), 24),
             (a3 - 0.15, (-34, yj - 10, 4.5), (2, yj + 4, 8), 24),
-            (T, (-36, yl + 24, 5), (0, yl + 34, 7), 24)]
+            (T, (-36, yl + 4, 5), (2, yl + 8, 7), 24)]
     campath(keys, nf, shake=0.12)
 
 
@@ -724,14 +729,14 @@ def s09_gather(nf):
     world(wall=True, district=True)
     road((0, GATE[1] - 400, 0), (0, GATE[1], 0))
     rr = random.Random(9)
-    for i in range(9):
-        x = rr.uniform(-70, 70)
-        y = GATE[1] - rr.uniform(40, 200)
+    for i in range(14):
+        x = rr.uniform(-60, 60)
+        y = GATE[1] - rr.uniform(25, 120)
         p0 = (x, y, 0)
         q = (x * 0.4, GATE[1] - 22 - rr.uniform(0, 10), 0)
         g = Giant(rr.uniform(9, 15), p0, 0, "giant" if i % 2 else "giant2", f"gg{i}", 60 + i)
-        g.walk(1, nf, [p0, q], phase=rr.uniform(0, 6))
-    keys = [(0.0, (-14, GATE[1] - 215, 3.0), (0, GATE[1], 20), 24), (SC["dur"], (-12, GATE[1] - 200, 3.4), (0, GATE[1], 20), 24)]
+        g.walk(1, nf, [p0, q], phase=rr.uniform(0, 6), keep="start")   # 野原に散らばって、ゆっくり門へ
+    keys = [(0.0, (-14, GATE[1] - 150, 3.0), (0, GATE[1], 16), 24), (SC["dur"], (-12, GATE[1] - 140, 3.4), (0, GATE[1], 16), 24)]
     campath(keys, nf, shake=0.08)
 
 
@@ -907,10 +912,10 @@ def s19_rush(nf):
     rr = random.Random(13)
     for i in range(5):
         x0 = rr.uniform(-3, 3)
-        p0 = (x0, GATE[1] - 25 - 26 * i, 0)
+        p0 = (x0, GATE[1] - 6 - 13 * i, 0)          # ゆっくりなので、門のすぐ外から順に入ってくる
         p1 = (x0 + rr.uniform(-25, 25), GATE[1] + 80 - 8 * i, 0)
         g = Giant(rr.uniform(9, 13), p0, 0, "giant" if i % 2 else "giant2", f"gr{i}", 90 + i)
-        g.walk(1, nf, [p0, (x0, GATE[1] + 2, 0), p1], run=(i % 2 == 0))
+        g.walk(1, nf, [p0, (x0, GATE[1] + 2, 0), p1], run=(i % 2 == 0), keep="start")
     debris((GATE[0], GATE[1] + 4, 1.0), 1, n=18, seed=8, v=(0, 0.1, 0), spread=0.1, size=(1.5, 3.5))
     cam = (22, GATE[1] + 60, 5)
     keys = [(0.0, cam, (0, GATE[1], 11), 22), (SC["dur"], (24, GATE[1] + 66, 6), (0, GATE[1], 11), 22)]

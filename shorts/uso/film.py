@@ -739,7 +739,7 @@ def u08_debate(nf):
     sides = {-1: [], 1: []}
     for side in (-1, 1):
         for k in range(5):
-            x = side * (0.9 + 0.65 * (k % 3)) + r.uniform(-0.1, 0.1)
+            x = side * (0.8 + 0.5 * (k % 3)) + r.uniform(-0.1, 0.1)
             y = 0.6 + 1.3 * (k // 3) + r.uniform(-0.2, 0.2) + 0.5 * (k % 3)
             z0 = r.uniform(-0.6, 0.8) + (0.0 if k else 0.3)
             sides[side].append([x, y, z0, []])
@@ -772,7 +772,7 @@ def u08_debate(nf):
             def p(f, x=x, y=y, z0=z0, ev=ev, ph=ph):
                 return (x, y, z0 + lift(f, ev, step=12) + bob(f, ph, 0.06))
             sides[side][k].append(p)
-            drive(g, p, nf, 90 if side < 0 else -90, wob=0.06, ph=ph)
+            drive(g, p, nf, 135 if side < 0 else 225, wob=0.06, ph=ph)
     for side, k, txt, lie, f_say in cues:
         p = sides[side][k][4]
         bubble(txt, lambda f, p=p, side=side: Vector(p(f)) + Vector((side * -0.2, -0.3, 2.25)), f_say, f_say + 32, cam, h=0.6, nf=nf,
@@ -783,7 +783,7 @@ def u08_debate(nf):
     c = W.camera(cam, (0.0, 1.3, 1.7), lens=18)
     _ = c
     c["orbit"] = 6
-    cut(fr(5.0), (0.6, -3.8, 2.7), (0.0, 1.5, 2.1), lens=18, orbit=6, push=0.08)
+    cut(fr(5.0), (0.4, -4.6, 2.6), (0.0, 1.5, 2.1), lens=18, orbit=6, push=0.08)
     fill((0.0, -5.0, 3.0), (0, 1.0, 1.4), power=140, size=4, col=(0.95, 0.97, 1.0))
     return nf
 

@@ -51,6 +51,7 @@ DR = 90.0            # 突出区の壁の半径
 GATE = (0.0, -R - DR)      # 突出区の門（外の面の真ん中）
 GATE_W, GATE_H = 15.0, 20.0
 PART = {}
+VWALK, VRUN = 0.3, 0.8   # 巨人の速さ（身長/秒）
 RF = 120.0           # 木の柵の半径
 
 
@@ -394,13 +395,28 @@ class Giant(MH.HYGiant):
         base.update(kw)
         self.pose(f, **base)
 
-    def walk(self, f0, f1, pts, run=False, step=2, phase=0.0, arms=None, face=None):
+    def walk(self, f0, f1, pts, run=False, step=2, phase=0.0, arms=None, face=None, keep="end"):
         """pts（地面の点）を f0〜f1 でたどる。歩幅は身長に合わせる。"""
         pts = [Vector(p) for p in pts]
         seg = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]
         total = sum(seg) or 1e-6
-        stride = self.h * (0.95 if run else 0.62)
-        A = 40 if run else 26
+        # 巨人はゆっくり：歩き 0.3 身長/秒（1歩 約1秒）、走り 0.8 身長/秒。速すぎる道は、終わりの点を残して手前を短くする。
+        vmax = self.h * (VRUN if run else VWALK) * max(1, f1 - f0) / K.FPS
+        if total > vmax:
+            print(f"SLOW {self.h:.0f}m {'run' if run else 'walk'} {total:.1f}->{vmax:.1f}")
+            cut = total - vmax
+            if keep == "start":
+                pts.reverse(); seg.reverse()
+            while len(seg) > 1 and cut >= seg[0]:
+                cut -= seg.pop(0)
+                pts.pop(0)
+            pts[0] = pts[0] + (pts[1] - pts[0]) * (cut / max(1e-6, seg[0]))
+            seg[0] -= cut
+            if keep == "start":
+                pts.reverse(); seg.reverse()
+            total = sum(seg)
+        stride = self.h * (1.05 if run else 0.62)
+        A = 30 if run else 18
         for f in list(range(f0, f1 + 1, step)) + [f1]:
             u = (f - f0) / max(1, f1 - f0)
             d = u * total
@@ -413,14 +429,14 @@ class Giant(MH.HYGiant):
             ph = 2 * math.pi * (u * total / stride) + phase
             s, c = math.sin(ph), math.cos(ph)
             kw = dict(hipL=A * s, hipR=-A * s, kneeL=-(6 + (60 if run else 30) * max(0, c)), kneeR=-(6 + (60 if run else 30) * max(0, -c)),
-                      spine=-16 if run else -8, neck=12 if run else 6, hz=-0.025 * abs(s) - (0.02 if run else 0))   # 前かがみで、腰がドスンと上下
+                      spine=-14 if run else -9, neck=10 if run else 6, hz=-0.015 * abs(s) - (0.02 if run else 0))   # 前かがみで、腰がドスンと上下
             if arms is None:
-                kw.update(shL=-A * 1.15 * s, shR=A * 1.15 * s, elL=(70 if run else 22), elR=(70 if run else 22))
+                kw.update(shL=-A * 0.9 * s, shR=A * 0.9 * s, elL=(55 if run else 20), elR=(55 if run else 20))
             else:
                 kw.update(arms)
             self.pose(f, **kw)
             fc = face if face is not None else (math.degrees(math.atan2(-dv.x, dv.y)) if dv.length > 1e-6 else None)
-            bounce = abs(s) * self.h * (0.025 if run else 0.01)
+            bounce = abs(s) * self.h * (0.015 if run else 0.006)
             self.place(f, (p.x, p.y, p.z + bounce), fc)
 
     def idle(self, f0, f1, loc, face, step=3, arms_up=False, seed=0):
@@ -463,11 +479,13 @@ def cannon(loc, face, tilt=-55.0, name="cn"):
     for sx in (-1, 1):
         for sy in (-1, 1):
             K.obj(K.cyl_mesh(0.45, 0.45, 0.2, 14), M("darkwood"), root, (sx * 1.0, sy * 0.8, 0.45), (0, 90 * D2R, 0), name=f"{name}_wh")
-    piv = K.empty((0, 0.4, 1.3), root, f"{name}_piv")
+    for sx in (-1, 1):   # 壁のふちから外へ張り出す腕（砲身を つる）
+        box((0.25, 2.0, 0.35), (sx * 0.62, 2.1, 1.2), M("darkwood"), f"{name}_arm", root)
+    piv = K.empty((0, 2.9, 1.2), root, f"{name}_piv")
     piv.rotation_euler = (tilt * D2R, 0, 0)
-    K.obj(K.cyl_mesh(0.42, 0.32, 4.2, 16), M("iron"), piv, (0, -1.2, 0), (-90 * D2R, 0, 0), name=f"{name}_barrel")
-    K.obj(K.ellip_mesh(0.5, 0.5, 0.5), M("iron"), piv, (0, -1.3, 0), name=f"{name}_breech")
-    K.marker(name, (0, 3.0, 0.0), piv)
+    K.obj(K.cyl_mesh(0.42, 0.32, 4.2, 16), M("iron"), piv, (0, 1.1, 0), (-90 * D2R, 0, 0), name=f"{name}_barrel")
+    K.obj(K.ellip_mesh(0.5, 0.5, 0.5), M("iron"), piv, (0, -1.0, 0), name=f"{name}_breech")
+    K.marker(name, (0, 3.2, 0.0), piv)
     PART[(root.name, 'barrel')] = piv
     return root
 
@@ -595,15 +613,16 @@ def s02_jump(nf):
     a3, _ = lt(3)
     y0 = -RF - 120
     g = Giant(15.0, (40, y0, 0), 0, "giant", "g1", 1)
-    fj, fl = fr(a3 - 0.15), fr(a3 + 0.55)
+    fj, fl = fr(a3 - 0.3), fr(a3 + 0.7)
     yj, yl = -RF - 12, -RF + 16
+    y0 = max(y0, yj - 15.0 * VRUN * (fj - 1) / K.FPS)   # ゆっくり走るので、走りはじめを柵に近づける
     g.walk(1, fj, [(4, y0, 0), (2, yj, 0)], run=True)
     for f in range(fj, fl + 1, 2):
         u = (f - fj) / (fl - fj)
-        z = 4 * 9.0 * u * (1 - u)
+        z = 4 * 7.0 * u * (1 - u)
         g.place(f, (2, yj + (yl - yj) * u, z), 0)
         g.pose(f, hipL=70 - 30 * u, hipR=-30 + 40 * u, kneeL=-40, kneeR=-70 + 30 * u, shL=(-40, 10), shR=(60, 10), elL=40, elR=40, spine=-16, neck=8)
-    g.walk(fl, nf, [(2, yl, 0), (-6, yl + 30, 0)], run=True)
+    g.walk(fl, nf, [(2, yl, 0), (-6, yl + 30, 0)], run=True, keep="start")
     smoke((2, yl, 0), fl, n=8, size=4.0, seed=3, spread=10, rise=3)
     T = SC["dur"]
     keys = [(0.0, (-34, y0 + 18, 4), (2, y0 + 26, 8), 24),
@@ -732,8 +751,8 @@ def s11_cling(nf):
 def cannons_on_wall(f_pop=None, name="cn"):
     cns = []
     for k, ang in enumerate(range(232, 310, 7)):
-        p = on_ring(DC, DR + 2.3, ang, WH + 0.3)
-        cn = cannon(p, ang - 90 + 180, -58, f"{name}{k}")
+        p = on_ring(DC, DR + 2.6, ang, WH + 0.3)
+        cn = cannon(p, ang - 90 + 180, -90, f"{name}{k}")   # 真下を向く
         if f_pop:
             K.show(cn, f_pop + 3 * k, pop=4)
         cns.append(cn)

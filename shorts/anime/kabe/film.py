@@ -1018,7 +1018,7 @@ def s27_face(nf):
     hd = 0.934 * 60.0
     gpos = base + Vector((0, 0, zc - hd)) - n * 8.0
     g = Giant(60.0, tuple(gpos), math.degrees(ang) - 90, "giant_big", "gw", 5)
-    g.pose(1, neck=4)
+    g.pose(1, neck=4, shL=(-35, -8), shR=(-35, -8), elL=-5, elR=-5)   # 手を体のうしろへ（壁の前に出ないように）
     bpy.ops.object.light_add(type='AREA', location=tuple(base + n * 14 + Vector((0, 0, zc + 4))))
     fl = bpy.context.object
     fl.data.energy = 12000

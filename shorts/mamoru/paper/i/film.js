@@ -28,9 +28,11 @@ const BEDX = -5.0, DUVET_Y = 2.35;           // 部屋のベッド（room.js の
 const SINK = { J2: 0.56, J3: 0.42, J4: 0.42, J5: 0.6, J7: 0.45, J8: 0.56, J9: 0.6 };   // 絵の下から、ふとんにかくす割合
 const JH = { J2: 406, J3: 407, J4: 405, J5: 413, J7: 394, J8: 413, J9: 414 };
 const LIFT = Object.fromEntries(Object.entries(SINK).map(([k, f]) => [k, DUVET_Y - f * 3.6 * JH[k] / 414]));
+const CU_UP = 0.5;                 // 腰から上の絵（I）は少し持ち上げ、寄りの画もそのぶん上へ（ふとんは画面の下に少しだけ）
+for (let i = 1; i <= 9; i++) LIFT[`I${i}`] = CU_UP;
 const duvetPaint = (P) => {
   const { box } = P;
-  P.gradient('#fbeef0', '#f2d6dc', 0); P.felt(0.9);
+  P.gradient('#fffafb', '#f6e4e8', 0); P.felt(0.9);
   P.marks('dot', { color: '#f2a7b5', alpha: 0.45, size: 0.07, density: 0.35 });
   P.layer((gg) => { gg.lineWidth = 0.05; for (const x of [-2.2, -0.6, 1.0, 2.6]) { gg.beginPath(); gg.moveTo(x, 0.2); gg.quadraticCurveTo(x + 0.15, 1.0, x - 0.05, 1.8); gg.stroke(); } }, '#e4c2c8', { shadow: 0.2 });
   P.innerShade('#b07a86', { alpha: 0.22 });
@@ -63,9 +65,9 @@ const item = (full, face, sw, o = {}) => async () => {
   const mi = w.minase([MX, MZ], 0); mi.pose = full;
   const tc = cap(sw) - 0.12, tm = cap(mk) - 0.12;
   w.useCamera(shots([
-    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 3.0, 7.8 - 0.8 * u) },
-    { from: tc, cam: (u) => CU(MX, MZ, 3.05, 2.7 - 0.2 * u) },
-    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 3.1, 7.2 - 0.9 * u) },
+    { from: 0, cam: (u) => RIGHT(MX, MZ, o.az ?? 0.04, 7, 26, 3.25, 5.4 - 0.6 * u) },
+    { from: tc, cam: (u) => CU(MX, MZ, 3.05 + CU_UP, 2.7 - 0.2 * u) },
+    { from: tm, cam: kind === 'cu' ? (u) => CU(MX, MZ, 3.1 + CU_UP, 2.4 - 0.15 * u) : (u) => RIGHT(MX, MZ, -(o.az ?? 0.04), 7, 26, 3.3, 5.0 - 0.6 * u) },
   ]));
   return { w, start: () => { mi.stand(); }, actors: [mi],
     cues: [[tc, () => { mi.pose = face; mi.swap('cut'); }], [tm, () => { mi.pose = midPose; mi.swap('cut'); }]] };

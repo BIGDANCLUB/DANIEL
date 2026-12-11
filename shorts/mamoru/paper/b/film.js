@@ -60,16 +60,16 @@ const SC = {
     const w = await town({ poses: ['H6'], people: [[-20, -6.0], [24, -5.8]] });
     const mi = w.minase([-6, WALK], 0); mi.pose = 'H6';
     const m = follower(w, [-14, WALK - 0.4]);
-    mi.path = [[0, -6, WALK], [DUR, 4, WALK]];
-    m.path = [[0, -14, WALK - 0.4], [DUR, -4, WALK - 0.4]];
-    w.useCamera((t) => { const u = ease(t / DUR); return Z(lerp(-6, 1.5, u), WALK, 0.1, 9, 30, 2.8, 12.5); });
+    mi.path = [[0, -3, WALK], [DUR, 3, WALK]];
+    m.path = [[0, -9, WALK - 0.4], [DUR, -3.2, WALK - 0.4]];
+    w.useCamera((t) => { const u = ease(t / DUR); return Z(lerp(-5.5, 0.2, u), WALK, 0.1, 9, 30, 2.8, 13.5); });
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
   // ---- 2 お店のガラス：立ち止まってガラスを見る（H1 仮→J3）、うしろの道に男 ----
   async s02_glass() {
     const w = await town({ poses: ['H1', 'G4'], store: 0, people: [[-14, -6.0]] });
     const mi = w.minase([1.2, FACADE + 3.4], 0); mi.pose = 'H1';
-    const m = follower(w, [-6.0, ROAD.near - 0.6]);
+    const m = follower(w, [-4.6, FACADE + 4.6]);
     const tc = cap(2) - 0.1;
     w.useCamera(shots([
       { from: 0, cam: (u) => PUSH(0.08, 8, 28, [-1.0, FACADE + 4.0, 2.9, 12.5], [0.2, FACADE + 3.6, 2.8, 10])(u) },
@@ -80,9 +80,9 @@ const SC = {
   // ---- 2b 止まると、男も止まった ----
   async s02b_stop() {
     const w = await town({ poses: ['H1'], people: [[-20, -6.0]] });
-    const mi = w.minase([2, WALK], 0); mi.pose = 'H1';
-    const m = follower(w, [-7, WALK - 0.4]);
-    m.path = [[0, -9, WALK - 0.4], [1.0, -6.5, WALK - 0.4], [DUR, -6.5, WALK - 0.4]];
+    const mi = w.minase([0.6, WALK], 0); mi.pose = 'H1';
+    const m = follower(w, [-6, WALK - 0.4]);
+    m.path = [[0, -7.5, WALK - 0.4], [1.0, -5.2, WALK - 0.4], [DUR, -5.2, WALK - 0.4]];
     w.useCamera((t) => PUSH(0.12, 9, 30, [-2.5, WALK, 2.8, 13], [-2.0, WALK, 2.8, 11])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
@@ -120,7 +120,7 @@ const SC = {
   async s06_check() {
     const w = await town({ poses: ['H1'], store: 0 });
     const mi = w.minase([1.2, FACADE + 3.4], 0); mi.pose = 'H1';
-    const m = follower(w, [-5.0, ROAD.near - 0.6]);
+    const m = follower(w, [-3.2, FACADE + 4.6]);
     w.useCamera((t) => RIGHT(1.2, FACADE + 3.4, 0.06, 8, 28, 2.8, 8.8 - 0.6 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
@@ -138,7 +138,7 @@ const SC = {
     const m = follower(w, [-16, WALK]);
     mi.path = [[0, -8, WALK], [DUR * 0.35, 0, WALK], [DUR * 0.55, 0, ROAD.near], [DUR, 8, ROAD.near]];
     m.path = [[0, -16, WALK], [DUR * 0.55, -1, WALK], [DUR * 0.75, -1, ROAD.near], [DUR, 3, ROAD.near]];
-    w.useCamera((t) => V([lerp(-4, 2, ease(t / DUR)), 1.0, -1], 0.0, 55, 40, [lerp(-4, 2, ease(t / DUR)), 1.0, -1]));
+    w.useCamera((t) => V([lerp(-4, 2, ease(t / DUR)), 1.0, -1], 0.0, 48, 26, [lerp(-4, 2, ease(t / DUR)), 1.0, -1]));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
   // ---- 7b 道をわたって反対側へ ----
@@ -148,7 +148,7 @@ const SC = {
     const m = follower(w, [-10, WALK - 0.4]);
     mi.path = [[0, -2, WALK], [DUR * 0.5, 1, ROAD.edge - 1], [DUR, 6, ROAD.edge - 1]];
     m.path = [[0, -10, WALK - 0.4], [DUR * 0.4, -7, WALK - 0.4], [DUR * 0.8, -5, ROAD.edge - 1.4], [DUR, -2, ROAD.edge - 1.4]];
-    w.useCamera((t) => V([lerp(-3, 1, ease(t / DUR)), 1.2, 0.5], 0.15, 32, 34, [lerp(-3, 1, ease(t / DUR)), 1.2, 0.5]));
+    w.useCamera((t) => V([lerp(-3, 1, ease(t / DUR)), 1.6, 0.5], 0.15, 24, 24, [lerp(-3, 1, ease(t / DUR)), 1.6, 0.5]));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
   // ---- 8 家に帰らず、明るいお店へ（歩いてお店の前へ） ----

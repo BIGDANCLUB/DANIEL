@@ -23,6 +23,7 @@ def post(path, data=None, params=None):
 
 
 def synth(text, speaker, speed, kana=None, pitch=0.0, intonation=1.15):
+    text = text.replace(" ", "").replace("　", "")      # 字幕用の区切りの空白は読まない（不自然な間になる）
     if kana:
         q = json.loads(post("/accent_phrases", None, {"text": kana, "speaker": speaker, "is_kana": "true"}))
         aq = json.loads(post("/audio_query", None, {"text": text, "speaker": speaker}))

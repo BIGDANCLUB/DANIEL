@@ -112,10 +112,10 @@ def sfx(put, TL):
     # 8) 完成の歓声、壁がピキッ ガラガラ
     put(HC.cheer(2.0, 140), LT(40), 0.5)
     put(HC.ding(), LT(41) + 0.3, 0.7)
-    put(HC.creak(150, 0.5), LT(42) + 0.5, 0.7)
-    for k in range(16):
-        put(HC.clack(151 + k), LT(43) - 0.05 + 0.07 * k, 0.55)
-    put(HC.rumble(1.2, 170), LT(43), 0.6)
+    put(HC.creak(150, 0.5), LT(42) + 0.5, 0.35)
+    for k in range(8):                     # 石がくずれる音は やわらかく（低いポコポコ＋小さな地鳴り）
+        put(HC.thud(151 + k, 85, 0.25), LT(43) - 0.05 + 0.11 * k, 0.22 * (1 - k / 10))
+    put(HC.rumble(1.0, 170), LT(43), 0.3)
 
 
 class Composer(HC.Composer):

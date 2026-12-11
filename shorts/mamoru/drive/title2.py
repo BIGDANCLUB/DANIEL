@@ -255,8 +255,9 @@ def main(bg_src, out):
             xh = T.voice()
         T.CALL = q[0]
         TH = hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
-        hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
-        hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
+        if hk.get("style") != "card":
+            hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
+            hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
     x = T.voice()
     v0 = TH + 0.08
     vend = v0 + len(x) / SR
@@ -305,6 +306,30 @@ def main(bg_src, out):
     tswap = v0 + (vend - v0) * 0.55             # 解決の顔：読み上げの半ばすぎ（「飲まされない」のあたり）で
     for i in range(n):
         t = i / FPS
+        if hk and t < TH and hk.get("style") == "card":
+            # つかみ（一人暮らしアイテム）：紙の部屋で、困っている水無瀬の絵が大きく、ぶるっとふるえる。まん中より上に短い一言
+            g = bg.copy()
+            z = 1.0 + 0.05 * t / TH
+            zz = g.resize((int(W * z), int(H * z)))
+            g = zz.crop(((zz.width - W) // 2, (zz.height - H) // 2, (zz.width - W) // 2 + W, (zz.height - H) // 2 + H))
+            if "hcard" not in cards:
+                cards["hcard"] = paper_card(os.path.join(CUT, f"{hk['card']}.png"), int(H * hk.get("card_h", 0.62)))
+            sh = 7 * np.sin(t * 70) * np.exp(-((t % 0.5) * 4))          # 寒くて、ぶるぶる
+            shadowed(g, cards["hcard"], W / 2 + sh, H + 40, 1.0, 0.4 * np.sin(t * 55))
+            u = (t - hk.get("text_at", 0.04)) / 0.14
+            if u > 0:
+                sc = 1.0 + 0.3 * max(0.0, 1 - u) if u < 1 else 1.0
+                lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
+                tx = hk["text"] if isinstance(hk["text"], list) else [hk["text"]]
+                cols = hk.get("text_cols", [(80, 150, 225), (210, 56, 49)])
+                for k_, s_ in enumerate(tx):
+                    size = hk.get("text_size", 190)
+                    while T.head_width(s_, int(size * 1.35)) > W - 80:
+                        size -= 4
+                    T.heavy(lay, W / 2 + (6 * np.sin(t * 60) if k_ == 0 else 0), hk.get("text_y", 330) + k_ * 210, s_, int(size * sc), cols[k_ % len(cols)], seed=3 + k_)
+                g.alpha_composite(lay)
+            g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
+            continue
         if hk and t < TH:
             # つかみの画：場面のコマを順に流し、少しずつ寄る。帯の見出しは強い一言
             f = hfr[min(len(hfr) - 1, int(t / TH * len(hfr)))]
@@ -363,9 +388,10 @@ def main(bg_src, out):
         # 水無瀬：疑問（T01）→ 笑顔（T03）。切りかえは紙をめくるように横につぶれて、はずむ
         key = "Q" if t < tswap else "A"
         sq, rot, lift = 1.0, -1.6 * np.sin(min(1, t / 0.4) * np.pi / 2), 0
-        if abs(t - tswap) < 0.09:
+        same = ck[0] == ck[1]                 # 同じ絵なら、めくらない
+        if abs(t - tswap) < 0.09 and not same:
             sq = max(0.05, abs(t - tswap) / 0.09)
-        if t >= tswap:
+        if t >= tswap and not same:
             e = t - tswap
             rot = 1.2 * np.sin(e * 14) * np.exp(-e * 5)
             lift = -26 * np.sin(min(np.pi, e * 9)) * (e < 0.35)

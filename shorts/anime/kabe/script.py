@@ -8,7 +8,7 @@ LINES = [
     # 1) 木の柵（最初の5秒は強く動かす）
     dict(text="木の柵で 町を囲めば", scene="s01_fence", kana="キ'ノ/サ'クデ/マ'チオ/カコ'メバ"),
     dict(text="巨人よけの壁になります", scene="s01_fence"),
-    dict(text="でも 15mの巨人なら", scene="s02_jump", kana="デモ'/ジュウゴメ'エトルノ/キョ'ジンナラ"),
+    dict(text="でも 15mの巨人なら", scene="s02_jump", kana="デモ'/ジュウゴメ'エトルノ/キョジンナラ'"),
     dict(text="柵なんて 一歩です", scene="s02_jump", kana="サクナ'ンテ/イ'ッポデス"),
     # 2) 50mの石の壁
     dict(text="そこで 高さ50m", scene="s03_wall", kana="ソコデ'/タ'カサ/ゴジュウメ'エトル"),
@@ -32,7 +32,7 @@ LINES = [
     dict(text="これが壁上固定砲です", scene="s13_fire", kana="コレガ'/ヘキジョウ'/コテイホ'オデス", label="壁上固定砲"),
     # 5) 60mの巨人 → 3重の壁
     dict(text="ところが 壁より大きい", scene="s14_peek"),
-    dict(text="60mの巨人が", scene="s14_peek", kana="ロクジュウメ'エトルノ/キョ'ジンガ"),
+    dict(text="60mの巨人が", scene="s14_peek", kana="ロクジュウメ'エトルノ/キョジンガ'"),
     dict(text="門を 蹴り破ります", scene="s15_kick"),
     dict(text="だから 壁を3重にして", scene="s16_triple"),
     dict(text="1枚 破られても", scene="s17_inside"),

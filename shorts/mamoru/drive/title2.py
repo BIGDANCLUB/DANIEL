@@ -152,6 +152,40 @@ def prop_tag(angle, scale=1.0):
     return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
 
 
+def prop_glasses(angle, scale=1.0):
+    w, h = int(220 * scale), int(90 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = int(38 * scale)
+    for cx in (int(58 * scale), w - int(58 * scale)):
+        d.ellipse((cx - r, h // 2 - r, cx + r, h // 2 + r), fill=(28, 28, 34, 255), outline=(10, 10, 12, 255), width=4)
+        d.ellipse((cx - r // 2, h // 2 - r // 2 - 6, cx - r // 6, h // 2 - r // 4), fill=(255, 255, 255, 120))
+    d.line((int(96 * scale), h // 2 - 6, w - int(96 * scale), h // 2 - 6), fill=(10, 10, 12, 255), width=max(3, int(6 * scale)))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def prop_loupe(angle, scale=1.0):
+    w = int(200 * scale)
+    im = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = int(60 * scale); cx = cy = int(78 * scale)
+    d.line((cx + r * 0.6, cy + r * 0.6, w - 12, w - 12), fill=(120, 72, 36, 255), width=int(22 * scale))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(210, 230, 245, 230), outline=(60, 60, 66, 255), width=int(10 * scale))
+    d.ellipse((cx - r // 2, cy - r // 2, cx - r // 8, cy - r // 8), fill=(255, 255, 255, 160))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def prop_steps(angle, scale=1.0):
+    w, h = int(160 * scale), int(230 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for k, (x, y) in enumerate(((40, 170), (110, 110), (40, 50))):
+        x, y = int(x * scale), int(y * scale)
+        d.ellipse((x - 20 * scale, y - 30 * scale, x + 20 * scale, y + 30 * scale), fill=(40, 34, 30, 255))
+        d.ellipse((x - 14 * scale, y + 32 * scale, x + 14 * scale, y + 52 * scale), fill=(40, 34, 30, 255))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
 def background(src):
     """本編の場面をうっすら：明るく白っぽく、少しぼかす。"""
     im = Image.open(src).convert("RGB").resize((W, H))
@@ -221,7 +255,10 @@ def main(bg_src, out):
     hgt = H - top + 40                       # 帯の下いっぱい（腰は画面の下で切れる）
     ck = cfg.get("cards", ["T01", "T03"])
     cards = {"Q": paper_card(os.path.join(CUT, f"{ck[0]}.png"), hgt), "A": paper_card(os.path.join(CUT, f"{ck[1]}.png"), hgt)}
-    if cfg.get("props") == "tag":
+    if cfg.get("props") == "spy":                 # スパイ風：丸いサングラス・虫めがね・足あと（紙の小物）
+        caps = [(prop_glasses(-12, 1.0), 165, 860, 0.0), (prop_loupe(14, 0.9), 130, 1150, 1.3),
+                (prop_steps(10, 1.0), 915, 860, 0.7), (prop_glasses(16, 0.75), 965, 1140, 2.1)]
+    elif cfg.get("props") == "tag":
         caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_tag(10, 0.9), 130, 1150, 1.3),
                 (prop_tag(-12, 1.1), 915, 840, 0.7), (prop_tag(16, 0.75), 965, 1140, 2.1)]
     elif cfg.get("props") == "police":
@@ -264,10 +301,14 @@ def main(bg_src, out):
                     scr_ = PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●")
                 card = PH.phone_card(scr_)
                 sc_ = hk.get("phone_scale", 1.0)
-                card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)
+                if sc_ <= 0:
+                    card = None
+                if card is not None:
+                    card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)
                 sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる
                 px_, py_ = hk.get("phone_at", (40, 430))
-                g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
+                if card is not None:
+                    g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
                 u = (t - hk.get("text_at", 0.12)) / 0.16
                 if u > 0:
                     sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0

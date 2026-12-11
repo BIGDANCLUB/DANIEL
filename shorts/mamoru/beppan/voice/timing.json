@@ -1,5 +1,5 @@
 {
- "total": 50.971,
+ "total": 64.841,
  "lines": [
   {
    "scene": "s01_open",
@@ -58,32 +58,54 @@
    "reading": "オミセノガラスニウツッタノワ、サッキエキニイタクロイコオトノオトコ"
   },
   {
-   "scene": "s03_case",
-   "text": "もしも、/相手が/ドラマの/「別班」のような/プロだったら？",
-   "red": true,
+   "scene": "s02b_stop",
+   "text": "わたしが止まると、/男も/止まった",
    "start": 7.691,
-   "dur": 3.808,
+   "dur": 2.037,
    "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_02.wav",
    "caps": [
     {
-     "text": "もしも",
+     "text": "わたしが止まると",
      "t": 7.691
     },
     {
+     "text": "男も",
+     "t": 8.865
+    },
+    {
+     "text": "止まった",
+     "t": 9.261
+    }
+   ],
+   "reading": "ワタシガトマルト、オトコモトマッタ"
+  },
+  {
+   "scene": "s03_case",
+   "text": "もしも、/相手が/ドラマの/「別班」のような/プロだったら？",
+   "red": true,
+   "start": 9.969,
+   "dur": 3.808,
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_03.wav",
+   "caps": [
+    {
+     "text": "もしも",
+     "t": 9.969
+    },
+    {
      "text": "相手が",
-     "t": 8.364
+     "t": 10.642
     },
     {
      "text": "ドラマの",
-     "t": 8.737
+     "t": 11.015
     },
     {
      "text": "「別班」のような",
-     "t": 9.606
+     "t": 11.884
     },
     {
      "text": "プロだったら？",
-     "t": 10.759
+     "t": 13.037
     }
    ],
    "reading": "モシモ、アイテガドラマノ、ベッパン、ノヨオナプロダッタラ"
@@ -91,29 +113,29 @@
   {
    "scene": "s04_after",
    "text": "プロの尾行は、/人をかえ、/距離をかえて、/気づかれないように/続く",
-   "start": 11.739,
+   "start": 14.017,
    "dur": 4.149,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_03.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_04.wav",
    "caps": [
     {
      "text": "プロの尾行は",
-     "t": 11.739
+     "t": 14.017
     },
     {
      "text": "人をかえ",
-     "t": 12.768
+     "t": 15.046
     },
     {
      "text": "距離をかえて",
-     "t": 13.586
+     "t": 15.864
     },
     {
      "text": "気づかれないように",
-     "t": 14.559
+     "t": 16.837
     },
     {
      "text": "続く",
-     "t": 15.443
+     "t": 17.721
     }
    ],
    "reading": "プロノビコオワ、ヒトオカエ、キョリオカエテ、キズカレナイヨオニツズク"
@@ -121,29 +143,29 @@
   {
    "scene": "s04b_real",
    "text": "現実でも、/ストーカーの相談は/年に/約2万件。/他人ごとじゃない",
-   "start": 16.129,
+   "start": 18.406,
    "dur": 4.384,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_04.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_05.wav",
    "caps": [
     {
      "text": "現実でも",
-     "t": 16.129
+     "t": 18.406
     },
     {
      "text": "ストーカーの相談は",
-     "t": 17.139
+     "t": 19.416
     },
     {
      "text": "年に",
-     "t": 18.221
+     "t": 20.498
     },
     {
      "text": "約2万件",
-     "t": 18.534
+     "t": 20.811
     },
     {
      "text": "他人ごとじゃない",
-     "t": 19.579
+     "t": 21.856
     }
    ],
    "reading": "ゲンジツデモ、ストオカアノソオダンワトシニヤクニマンケン、タニンゴトジャナイ"
@@ -152,7 +174,7 @@
    "scene": "s05_rewind",
    "text": "",
    "rewind": 1.8,
-   "start": 20.753,
+   "start": 23.03,
    "dur": 2.221,
    "caps": [],
    "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_rewind_q.wav",
@@ -162,85 +184,137 @@
   {
    "scene": "s06_check",
    "text": "ふり返るより、/お店のガラスや/カーブミラーで/うしろを見る",
-   "start": 23.214,
+   "start": 25.491,
    "dur": 3.243,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_06.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_07.wav",
    "caps": [
     {
      "text": "ふり返るより",
-     "t": 23.214
+     "t": 25.491
     },
     {
      "text": "お店のガラスや",
-     "t": 24.307
+     "t": 26.584
     },
     {
      "text": "カーブミラーで",
-     "t": 25.145
+     "t": 27.422
     },
     {
      "text": "うしろを見る",
-     "t": 25.849
+     "t": 28.126
     }
    ],
    "reading": "フリカエルヨリ、オミセノガラスヤカアブミラアデウシロオミル"
   },
   {
+   "scene": "s06b_phone",
+   "text": "スマホを見るふりをして、/カメラで/うしろを映す",
+   "start": 28.974,
+   "dur": 2.709,
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_08.wav",
+   "caps": [
+    {
+     "text": "スマホを見るふりをして",
+     "t": 28.974
+    },
+    {
+     "text": "カメラで",
+     "t": 30.472
+    },
+    {
+     "text": "うしろを映す",
+     "t": 30.912
+    }
+   ],
+   "reading": "スマホオミルフリオシテ、カメラデウシロオウツス"
+  },
+  {
    "scene": "s07_turn",
    "text": "角を/2回/曲がっても/ついてきたら、/尾行のうたがい",
-   "start": 26.696,
+   "start": 31.923,
    "dur": 2.901,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_07.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_09.wav",
    "caps": [
     {
      "text": "角を",
-     "t": 26.696
+     "t": 31.923
     },
     {
      "text": "2回",
-     "t": 27.005
+     "t": 32.232
     },
     {
      "text": "曲がっても",
-     "t": 27.304
+     "t": 32.531
     },
     {
      "text": "ついてきたら",
-     "t": 27.817
+     "t": 33.044
     },
     {
      "text": "尾行のうたがい",
-     "t": 28.757
+     "t": 33.984
     }
    ],
    "reading": "カクオニカイマガッテモツイテキタラ、ビコオノウタガイ"
   },
   {
+   "scene": "s07b_cross",
+   "text": "道を/わたって/反対側へ。/同じ動きなら/要注意",
+   "start": 35.064,
+   "dur": 3.307,
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_10.wav",
+   "caps": [
+    {
+     "text": "道を",
+     "t": 35.064
+    },
+    {
+     "text": "わたって",
+     "t": 35.407
+    },
+    {
+     "text": "反対側へ",
+     "t": 35.793
+    },
+    {
+     "text": "同じ動きなら",
+     "t": 36.933
+    },
+    {
+     "text": "要注意",
+     "t": 37.753
+    }
+   ],
+   "reading": "ミチオワタッテハンタイガワエ、オナジウゴキナラヨオチュウイ"
+  },
+  {
    "scene": "s08_store",
    "text": "家には/帰らない。/コンビニや/明るいお店に/入る",
-   "start": 29.838,
+   "start": 38.611,
    "dur": 2.997,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_08.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_11.wav",
    "caps": [
     {
      "text": "家には",
-     "t": 29.838
+     "t": 38.611
     },
     {
      "text": "帰らない",
-     "t": 30.274
+     "t": 39.047
     },
     {
      "text": "コンビニや",
-     "t": 31.136
+     "t": 39.909
     },
     {
      "text": "明るいお店に",
-     "t": 31.671
+     "t": 40.444
     },
     {
      "text": "入る",
-     "t": 32.456
+     "t": 41.229
     }
    ],
    "reading": "イエニワカエラナイ、コンビニヤアカルイオミセニハイル"
@@ -248,21 +322,21 @@
   {
    "scene": "s08b_help",
    "text": "店員さんに/「つけられています」と/伝える",
-   "start": 33.075,
+   "start": 41.848,
    "dur": 2.955,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_09.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_12.wav",
    "caps": [
     {
      "text": "店員さんに",
-     "t": 33.075
+     "t": 41.848
     },
     {
      "text": "「つけられています」と",
-     "t": 34.269
+     "t": 43.042
     },
     {
      "text": "伝える",
-     "t": 35.549
+     "t": 44.322
     }
    ],
    "reading": "テンインサンニ、ツケラレテイマス、トツタエル"
@@ -270,47 +344,95 @@
   {
    "scene": "s09_call",
    "text": "危ないと思ったら、/すぐ/110番",
-   "start": 36.27,
+   "start": 45.043,
    "dur": 2.219,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_10.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_13.wav",
    "caps": [
     {
      "text": "危ないと思ったら",
-     "t": 36.27
+     "t": 45.043
     },
     {
      "text": "すぐ",
-     "t": 37.597
+     "t": 46.37
     },
     {
      "text": "110番",
-     "t": 37.838
+     "t": 46.611
     }
    ],
    "reading": "アブナイトオモッタラ、スグヒャクトオバン"
   },
   {
+   "scene": "s09b_buzzer",
+   "text": "防犯ブザーは、/すぐ鳴らせる所に/つけておく",
+   "start": 47.502,
+   "dur": 2.795,
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_14.wav",
+   "caps": [
+    {
+     "text": "防犯ブザーは",
+     "t": 47.502
+    },
+    {
+     "text": "すぐ鳴らせる所に",
+     "t": 48.636
+    },
+    {
+     "text": "つけておく",
+     "t": 49.647
+    }
+   ],
+   "reading": "ボオハンブザアワ、スグナラセルトコロニツケテオク"
+  },
+  {
+   "scene": "s09c_line",
+   "text": "家族に/電話を/つないだまま/歩く",
+   "start": 50.536,
+   "dur": 1.824,
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_15.wav",
+   "caps": [
+    {
+     "text": "家族に",
+     "t": 50.536
+    },
+    {
+     "text": "電話を",
+     "t": 50.972
+    },
+    {
+     "text": "つないだまま",
+     "t": 51.375
+    },
+    {
+     "text": "歩く",
+     "t": 51.998
+    }
+   ],
+   "reading": "カゾクニデンワオツナイダママアルク"
+  },
+  {
    "scene": "s10_taxi",
    "text": "帰りは/タクシーか、/家族に/迎えに来てもらう",
-   "start": 38.728,
+   "start": 52.6,
    "dur": 2.805,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_11.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_16.wav",
    "caps": [
     {
      "text": "帰りは",
-     "t": 38.728
+     "t": 52.6
     },
     {
      "text": "タクシーか",
-     "t": 39.177
+     "t": 53.049
     },
     {
      "text": "家族に",
-     "t": 40.102
+     "t": 53.974
     },
     {
      "text": "迎えに来てもらう",
-     "t": 40.533
+     "t": 54.405
     }
    ],
    "reading": "カエリワタクシイカ、カゾクニムカエニキテモラウ"
@@ -318,25 +440,25 @@
   {
    "scene": "s11_record",
    "text": "つきまといが続くなら、/日時と場所を/メモして/警察に相談",
-   "start": 41.774,
+   "start": 55.646,
    "dur": 3.595,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_12.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_17.wav",
    "caps": [
     {
      "text": "つきまといが続くなら",
-     "t": 41.774
+     "t": 55.646
     },
     {
      "text": "日時と場所を",
-     "t": 43.261
+     "t": 57.133
     },
     {
      "text": "メモして",
-     "t": 44.014
+     "t": 57.886
     },
     {
      "text": "警察に相談",
-     "t": 44.419
+     "t": 58.291
     }
    ],
    "reading": "ツキマトイガツズクナラ、ニチジトバショオメモシテケエサツニソオダン"
@@ -344,25 +466,25 @@
   {
    "scene": "s12_face",
    "text": "相手が/プロでも、/守り方は同じ。/あなたなら",
-   "start": 45.608,
+   "start": 59.48,
    "dur": 3.051,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_13.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_18.wav",
    "caps": [
     {
      "text": "相手が",
-     "t": 45.608
+     "t": 59.48
     },
     {
      "text": "プロでも",
-     "t": 46.028
+     "t": 59.9
     },
     {
      "text": "守り方は同じ",
-     "t": 46.743
+     "t": 60.615
     },
     {
      "text": "あなたなら",
-     "t": 48.055
+     "t": 61.927
     }
    ],
    "reading": "アイテガプロデモ、マモリカタワオナジ、アナタナラ"
@@ -370,17 +492,17 @@
   {
    "scene": "s13_loop",
    "text": "うしろの人、/気づけますか？",
-   "start": 48.899,
+   "start": 62.771,
    "dur": 1.824,
-   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_14.wav",
+   "wav": "/home/user/DANIEL/shorts/mamoru/beppan/voice/line_19.wav",
    "caps": [
     {
      "text": "うしろの人",
-     "t": 48.899
+     "t": 62.771
     },
     {
      "text": "気づけますか？",
-     "t": 49.819
+     "t": 63.691
     }
    ],
    "reading": "ウシロノヒト、キズケマスカ"

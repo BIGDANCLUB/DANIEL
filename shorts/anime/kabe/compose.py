@@ -187,5 +187,59 @@ class Composer(HC.Composer):
 RINGS = []
 GRADE = dict(lo=0.03, hi=0.95, gam=0.97, sat=1.02, r=1.0, b=1.0)   # 参考元：自然な色（彩度は上げない）
 
+# ---------- ループ：最後の「巨人が 詰まっています」を動画の頭に回す ----------
+# 動画は「巨人が詰まっています」（壁の中の顔）から始まり、「ただし 壁の中には」で終わる。
+# 最後まで見ると頭へ戻って「巨人が詰まっています」につながる（尺は 59.0秒のまま、順番を回すだけ）。
+FPS = T.FPS
+LOOP_F = int(round((T.lines[-1]["start"] - 0.05) * FPS))   # この コマから始める
+LOOP_T = LOOP_F / FPS
+
+
+class LoopComposer(Composer):
+    def build_audio(self):
+        import numpy as np
+        SR = HC.SR
+        total = self.TL.TOTAL
+        n = int(round(total * SR))
+        voice = np.zeros(n + SR)
+        sfx = np.zeros(n + SR)
+
+        def put(x, at, g=1.0, buf=None):
+            buf = sfx if buf is None else buf
+            i = int(at * SR)
+            j = min(len(buf), i + len(x))
+            if j > i and i >= 0:
+                buf[i:j] += g * x[: j - i]
+        for l in self.LINES:
+            put(HC.read_wav(l["wav"]), l["start"], 1.0, voice)
+        self.cfg.sfx(put, self.TL)
+        X = int(1.0 * SR)                       # BGM はおしりを頭へ 1秒かけて重ね、59秒で一周する輪にする（つなぎ目なし）
+        bgm = HC.read_wav(self.cfg.BGM)
+        bgm = np.pad(bgm, (0, max(0, n + X - len(bgm))))[:n + X].copy()
+        ramp = np.linspace(0, 1, X)
+        bgm[:X] = bgm[:X] * ramp + bgm[n:n + X] * (1 - ramp)
+        bgm = bgm[:n]
+        v = voice[:n] / max(1e-6, np.abs(voice).max()) * 0.9
+        s = sfx[:n] / max(1e-6, np.abs(sfx).max()) * 0.45
+        b = bgm / max(1e-6, np.abs(bgm).max()) * 0.16
+        mix = v + s + b
+        mix = np.roll(mix, -int(round(LOOP_T * SR)))
+        mix = mix / max(1e-6, np.abs(mix).max()) * 0.78
+        return HC.loudness_to(mix, -13.0)
+
+    def run(self, root, out):
+        import subprocess
+        tmp = out + ".lin.mp4"
+        super().run(root, tmp)                  # 映像はふつうの順、音はもう回してある
+        nf = int(round(self.TL.TOTAL * FPS))
+        fc = (f"[0:v]trim=start_frame={LOOP_F}:end_frame={nf},setpts=PTS-STARTPTS[a];"
+              f"[0:v]trim=start_frame=0:end_frame={LOOP_F},setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                        "-movflags", "+faststart", out], check=True)
+        os.remove(tmp)
+        print("loop", out, f"start={LOOP_T:.2f}s")
+
+
 if __name__ == "__main__":
-    Composer().run(sys.argv[1], sys.argv[2])
+    LoopComposer().run(sys.argv[1], sys.argv[2])

@@ -40,7 +40,7 @@ const load = (src) => new Promise((ok, ng) => { const i = new Image(); i.onload 
 export async function buildWorld(opts = {}) {
   const K = { ...C, ...(opts.colors || {}) };
   const IM = {};
-  for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push', ...Array.from({ length: 16 }, (_, i) => `M${String(i + 1).padStart(2, '0')}`), ...(opts.poses || [])]) IM[k] = await load(`../cut/${k}.png`);
+  for (const k of ['minase_front', 'minase_back', 'minase_side', 'man_walk', 'man_stand', 'man_push', 'man_sidewalk', ...Array.from({ length: 16 }, (_, i) => `M${String(i + 1).padStart(2, '0')}`), ...(opts.poses || [])]) IM[k] = await load(`../cut/${k}.png`);
   const FEET = await (await fetch('../cut/feet.json')).json();
   // 線路側から壁を見る場面は、光も線路側から当てる（壁と人物の顔が影にならないように）
   const light = opts.backWall ? { keyDir: [-0.7, 0.95, -0.6], fillDir: [0.4, 0.45, -1.0], fillIntensity: 1.1, skyIntensity: 0.6 } : { skyIntensity: 0.55, fillIntensity: 0.95 };
@@ -351,7 +351,7 @@ export async function buildWorld(opts = {}) {
   }
   const minase = (at, heading = Math.PI) => actor({ height: 3.6, views: { front: 'minase_front', back: 'minase_back', side: 'minase_side', sideFacesLeft: true }, poses: MP, at, heading });
   const man = (at, heading = Math.PI) => actor({ height: 3.95, views: { front: 'man_walk', back: 'man_walk', side: 'man_stand' },
-    poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true }, seat: { key: 'man_stand' } }, at, heading });
+    poses: { push: { key: 'man_push', flip: false }, pushL: { key: 'man_push', flip: true }, seat: { key: 'man_stand' }, follow: { key: 'man_sidewalk' } }, at, heading });
 
   /** カメラ：cam(t) → { tgt, pos, focus }。人物の絵の向きもこのカメラで決まる。 */
   let camFn = null;

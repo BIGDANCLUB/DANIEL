@@ -339,7 +339,7 @@ def house(x, y, rot, s=(8, 6, 6), name="h", roofm=None, f_on=None, wallm=None, c
     return root
 
 
-def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None, c=(0.0, 0.0)):
+def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None, c=(0.0, 0.0), full=False, step=14.0, avenues=True):
     """円の町：輪の通り（14m おき）に沿って家を並べ、放射状の大通り（8本）はあけておく。keep＝避ける半径（内側の壁）。"""
     rr = random.Random(seed)
     hs = []
@@ -349,11 +349,12 @@ def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None, c=(0.0, 0.0)):
         if not any(abs(r - k) < 11 for k in keep):
             circ = 2 * math.pi * r
             a = rr.uniform(0, 2 * math.pi)
-            while a < 2 * math.pi + 0.0 and len(hs) < n:
+            a_end = a + 2 * math.pi if full else 2 * math.pi      # full＝輪を一周ぜんぶ
+            while a < a_end and len(hs) < n:
                 w = rr.uniform(7, 10.5)
                 da = (w + rr.uniform(1.2, 3.0)) / r
                 ad = math.degrees(a) % 45
-                if min(ad, 45 - ad) * D2R * r > 7.0:          # 大通りの上はあける
+                if not avenues or min(ad, 45 - ad) * D2R * r > 7.0:          # 大通りの上はあける
                     x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a)
                     if not cond or cond(x, y):
                         s = (w, rr.uniform(6.0, 7.5), rr.uniform(5.5, 9.5))
@@ -362,7 +363,7 @@ def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None, c=(0.0, 0.0)):
                         i += 1
                 a += da
                 _ = circ
-        r += 14.0
+        r += step
     return hs
 
 
@@ -431,9 +432,10 @@ def world(district=False, inner=0, gate="closed", fence=False, wall=True, houses
     return o
 
 
-def district_town(seed=7, n=60):
+def district_town(seed=7, n=160):
     """突出区の町：門からの大通り（|x|<34）はあける。"""
-    return town(DR - 12, seed=seed, n=n, c=DC, cond=lambda x, y: y < -R - 14 and abs(x) >= 34 and (x ** 2 + (y + R) ** 2) < (DR - 12) ** 2)
+    return town(DR - 9, seed=seed, n=n, c=DC, full=True, step=11.0, avenues=False,
+                cond=lambda x, y: y < -R - 9 and abs(x) >= 14 and (x ** 2 + (y + R) ** 2) < (DR - 9) ** 2)
 
 
 # ---------- 巨人（四角いブロック体の汎用の巨人） ----------
@@ -444,6 +446,9 @@ class Giant(MH.HYGiant):
 
     def __init__(self, h=15.0, loc=(0, 0, 0), face=0.0, skin="giant", name="g", seed=0):
         super().__init__(h, loc, face, self.SKIN.get(skin, self.SKIN["giant"]), name, seed)
+        if skin == "muscle":      # 60mの巨人：皮のない、筋肉がむき出しの体（人体模型ふう）。髪もなし
+            self.body.material_slots[0].material = MH.muscle_mat(2.0)
+            self.body.material_slots[1].material = MH.muscle_mat(2.0)
 
     def stand(self, f, **kw):
         base = dict(spine=0, neck=0, shL=0, shR=0, elL=8, elR=8, hipL=0, hipR=0, kneeL=0, kneeR=0, hz=0)
@@ -534,10 +539,11 @@ def cannon(loc, face, tilt=-55.0, name="cn"):
     for sx in (-1, 1):
         for sy in (-1, 1):
             K.obj(K.cyl_mesh(0.45, 0.45, 0.2, 14), M("darkwood"), root, (sx * 1.0, sy * 0.8, 0.45), (0, 90 * D2R, 0), name=f"{name}_wh")
-    for sx in (-1, 1):   # 壁のふちから外へ張り出す2本の腕。先の軸（耳）で砲身を支え、真下まで回せる
-        box((0.3, 2.6, 0.5), (sx * 0.75, 2.2, 1.2), M("darkwood"), f"{name}_arm", root)
-        K.obj(K.cyl_mesh(0.22, 0.22, 0.5, 10), M("iron"), root, (sx * 0.55, 3.3, 1.2), (0, 90 * D2R, 0), name=f"{name}_pin")
-    piv = K.empty((0, 3.3, 1.2), root, f"{name}_piv")
+    for sx in (-1, 1):   # 壁の外の面より外へ乗り出す2本の腕。先の軸（耳）で砲身を支え、外向きから真下まで回せる
+        box((0.3, 4.4, 0.5), (sx * 0.75, 2.7, 1.2), M("darkwood"), f"{name}_arm", root)
+        box((0.3, 0.6, 1.6), (sx * 0.75, 0.9, 0.6), M("darkwood"), f"{name}_post", root)
+        K.obj(K.cyl_mesh(0.22, 0.22, 0.5, 10), M("iron"), root, (sx * 0.55, 4.6, 1.2), (0, 90 * D2R, 0), name=f"{name}_pin")
+    piv = K.empty((0, 4.6, 1.2), root, f"{name}_piv")
     piv.rotation_euler = (tilt * D2R, 0, 0)
     K.obj(K.cyl_mesh(0.45, 0.33, 5.6, 16), M("iron"), piv, (0, -1.0, 0), (-90 * D2R, 0, 0), name=f"{name}_barrel")
     K.obj(K.cyl_mesh(0.40, 0.40, 0.3, 16), M("iron"), piv, (0, 4.3, 0), (-90 * D2R, 0, 0), name=f"{name}_lip")
@@ -800,8 +806,8 @@ def s08_district(nf):
     if o.get("door"):
         K.show(o["door"], fr(1.5))
     for ob in [x for x in bpy.data.objects if x.name.startswith("h7_") and x.parent is None]:
-        K.show(ob, fr(a12 + random.Random(ob.name).uniform(0, 0.9)), pop=5)
-    keys = [(0.0, (-270, -585, 125), (0, -R - 40, 8), 26), (SC["dur"], (-250, -570, 118), (0, -R - 45, 8), 26)]
+        K.show(ob, fr(a12 + random.Random(ob.name).uniform(0, 0.5)), pop=5)
+    keys = [(0.0, (-95, -470, 330), (0, -R - 52, 0), 26), (SC["dur"], (-85, -460, 318), (0, -R - 54, 0), 26)]   # 上から：突出区の中の町が見える
     campath(keys, nf, shake=0.0)
 
 
@@ -831,7 +837,7 @@ def s10_label(nf):
         p0 = (rr.uniform(-60, 60), GATE[1] - rr.uniform(30, 120), 0)
         g = Giant(rr.uniform(9, 14), p0, 0, "giant" if i % 2 else "giant2", f"gl{i}", 70 + i)
         g.walk(1, nf, [p0, (p0[0] * 0.5, p0[1] + 12, 0)])
-    keys = [(0.0, (-30, GATE[1] - 170, 40), (0, -R - 30, 20), 24), (SC["dur"], (-28, GATE[1] - 165, 40), (0, -R - 30, 20), 24)]
+    keys = [(0.0, (-30, GATE[1] - 115, 235), (0, -R - 58, 0), 24), (SC["dur"], (-27, GATE[1] - 110, 230), (0, -R - 58, 0), 24)]   # 外から見おろす：壁の中の家並みも映す
     campath(keys, nf, shake=0.03)
 
 
@@ -848,22 +854,22 @@ def cannons_on_wall(f_pop=None, name="cn", f_tilt=None):
     """壁のふちに大砲を並べる。f_tilt があれば、はじめは外へ水平に突き出し、そこから真下へ向ける。"""
     cns = []
     for k, ang in enumerate(range(232, 310, 7)):
-        p = on_ring(DC, DR + 2.6, ang, WH + 0.3)
-        cn = cannon(p, ang - 90 + 180, 0 if f_tilt else -90, f"{name}{k}")
+        p = on_ring(DC, DR + 1.6, ang, WH + 0.3)
+        cn = cannon(p, ang - 90, 0 if f_tilt else -90, f"{name}{k}")   # 砲身は壁の外を向く（腕の先の軸は外の面より約1.2m外）
         if f_pop:
             K.show(cn, f_pop + 3 * k, pop=4)
         if f_tilt:
             pv = PART[(cn.name, 'barrel')]
             pv.keyframe_insert("rotation_euler", frame=f_tilt + 2 * k)
             pv.rotation_euler = (-90 * D2R, 0, 0)
-            pv.keyframe_insert("rotation_euler", frame=f_tilt + 2 * k + 24)
+            pv.keyframe_insert("rotation_euler", frame=f_tilt + 2 * k + 18)
         cns.append(cn)
     return cns
 
 
 def rails(f_on=None):
     out = []
-    for dr in (DR + 1.2, DR + 3.4):
+    for dr in (DR + 0.8, DR + 2.4):
         o = wall_mesh(f"rail{dr}", DC, dr, 0.35, WH, WH + 0.35, 200, 340)
         o.material_slots[0].material = M("iron")
         if f_on:
@@ -872,7 +878,7 @@ def rails(f_on=None):
         out.append(o)
     for k in range(70):
         ang = 200 + 2 * k
-        sl = box((0.5, 3.4, 0.2), on_ring(DC, DR + 2.3, ang, WH + 0.1), M("darkwood"), f"sleeper{k}", rot=(0, 0, (ang - 90) * D2R + math.pi / 2))
+        sl = box((0.5, 3.0, 0.2), on_ring(DC, DR + 1.6, ang, WH + 0.1), M("darkwood"), f"sleeper{k}", rot=(0, 0, (ang - 90) * D2R + math.pi / 2))
         if f_on:
             K.show(sl, f_on + k // 6)
     return out
@@ -883,7 +889,7 @@ def s12_rail(nf):
     world(wall=True, district=True)
     a19, _ = lt(19)
     rails(fr(0.3))
-    cannons_on_wall(fr(a19 + 0.1), f_tilt=fr(a19 + 0.9))
+    cannons_on_wall(fr(a19 + 0.1), f_tilt=fr(a19 + 0.6))
     cling_giants(6, 240, 290, seed=12)
     for k in range(3):
         p = on_ring(DC, DR - 2.5, 248 + 10 * k, WH)
@@ -906,9 +912,9 @@ def s13_fire(nf):
     cling_giants(6, 240, 290, seed=13)
     fire = cns[5]
     muzzle_flash(fire, fr(0.25))
-    tip = on_ring(DC, DR + 9, 267, WH - 6)
+    tip = on_ring(DC, DR + 6.4, 267, WH - 6.5)
     smoke(tip, fr(0.25), n=8, size=2.5, seed=5, col=(0.92, 0.92, 0.9), spread=3, rise=-1.0, life=40)
-    smoke(on_ring(DC, DR + 8, 267, 14), fr(0.5), n=6, size=3.0, seed=6, col=(0.85, 0.85, 0.82), spread=3, rise=2, life=30)
+    smoke(on_ring(DC, DR + 7, 267, 14), fr(0.5), n=6, size=3.0, seed=6, col=(0.85, 0.85, 0.82), spread=3, rise=2, life=30)
     c = on_ring(DC, DR + 1, 265, WH + 14)
     keys = [(0.0, c, on_ring(DC, DR + 10, 267, 0), 22), (SC["dur"], on_ring(DC, DR + 1, 265.5, WH + 13.5), on_ring(DC, DR + 10, 267.3, 0), 22)]
     campath(keys, nf, shake=0.05)
@@ -920,7 +926,7 @@ def s14_peek(nf):
     a22, _ = lt(22)
     gp = (-50, -260 - math.sqrt(112 ** 2 - 50 ** 2), 0)   # 壁の外 約12m
     fc = face_to(gp, DC)
-    g = Giant(60.0, gp, fc, "giant_big", "gb", 9)
+    g = Giant(60.0, gp, fc, "muscle", "gb", 9)
     g.idle(1, fr(lt(22)[0] - 0.1), gp, fc, seed=2)
     g.walk(fr(lt(22)[0] - 0.08), nf, [(gp[0] - 30, gp[1] - 10, 0), (gp[0] - 18, gp[1] - 4, 0)])
     hbar((gp[0] - 24, gp[1] - 6, 0), 60.0, "bar60", 0, fr(a22), fr(a22 + 0.4))
@@ -936,7 +942,7 @@ def s14_peek(nf):
 def s15_kick(nf):
     """門の内側から：60mの巨人の足が門を蹴り破り、石と板が飛んでくる。"""
     o = world(wall=True, district=True)
-    g = Giant(60.0, (KICK_X, GATE[1] - 25, 0), 0, "giant_big", "gb", 9)
+    g = Giant(60.0, (KICK_X, GATE[1] - 25, 0), 0, "muscle", "gb", 9)
     fk = fr(0.25)
     g.pose(1, hipR=-25, kneeR=-35, hipL=0, kneeL=-4, spine=4)
     g.pose(fk, hipR=46, kneeR=-4, hipL=-4, kneeL=-8, spine=-8)
@@ -1015,20 +1021,37 @@ def s20_rock(nf):
     world(wall=True, district=True, gate="broken")
     a31, _ = lt(31)
     r = 10.5
-    rk = boulder((70, GATE[1] + 40, r * 0.9))
-    f1 = fr(a31 + 0.2)
+    P0, P1 = Vector((10, GATE[1] + 26, r * 0.9)), Vector((0, GATE[1] + 3.5, r * 0.9))
+    rk = boulder(tuple(P0))
+    f1 = fr(a31 + 0.6)
+    # 15m の巨人がうしろから両手で押して、門の穴へはめこむ（前かがみ、腕を前へのばして ふんばる）
+    dv = (P1 - P0).normalized()
+    back = r + 4.0
+    g0 = (P0.x - dv.x * back, P0.y - dv.y * back, 0)
+    g1 = (P1.x - dv.x * back, P1.y - dv.y * back, 0)
+    gp = Giant(15.0, g0, face_to(g0, g1), "giant", "gpush", 31)
+    gp.walk(1, f1, [g0, g1], run=True, arms=dict(shL=(78, 12), shR=(78, 12), elL=28, elR=28))
+    for f in range(1, f1 + 1, 2):   # 押す前かがみ（walk の上から背中と首だけ深く）
+        gp.pose(f, spine=-28, neck=22)
+    gp.stand(f1 + 3, shL=(70, 14), shR=(70, 14), elL=35, elR=35, spine=-22, neck=18, hipL=-12, hipR=20, kneeL=-20, kneeR=-8)
+    gp.place(f1 + 3, g1, face_to(g0, g1))
+    gp.stand(nf, shL=(68, 14), shR=(68, 14), elL=38, elR=38, spine=-20, neck=16, hipL=-12, hipR=20, kneeL=-20, kneeR=-8)
     for f in range(1, f1 + 1, 2):
         u = K.smooth((f - 1) / (f1 - 1))
-        p = Vector((70, GATE[1] + 40, r * 0.9)).lerp(Vector((0, GATE[1] + 3.5, r * 0.9)), u)
+        u = (f - 1) / (f1 - 1)
+        p = P0.lerp(P1, u)
         rk.location = p
         rk.rotation_euler = (-(p.y - GATE[1]) / r * 0.5, (p.x / r) * 0.8, 0)
         rk.keyframe_insert("location", frame=f)
         rk.keyframe_insert("rotation_euler", frame=f)
     smoke((0, GATE[1] + 8, 2), f1, n=12, size=6.0, seed=9, spread=14, rise=4)
     debris((GATE[0], GATE[1] + 4, 1.0), 1, n=12, seed=8, v=(0, 0.1, 0), spread=0.1, size=(1.5, 3.5))
-    keys = [(0.0, (60, GATE[1] + 75, 9), (28, GATE[1] + 18, 9), 22),
-            (a31, (30, GATE[1] + 62, 8), (2, GATE[1] + 4, 11), 22),
-            (SC["dur"], (26, GATE[1] + 60, 8.5), (1, GATE[1] + 4, 11), 22)]
+    for ob in [x for x in bpy.data.objects if x.name.startswith("h7_") and x.parent is None]:   # 押す巨人が見えるよう手前の家をどける
+        if -20 < ob.location.x < 60 and ob.location.y < GATE[1] + 60:
+            bpy.data.objects.remove(ob, do_unlink=True)
+    keys = [(0.0, (44, GATE[1] + 44, 7), (6, GATE[1] + 20, 10), 24),
+            (a31, (38, GATE[1] + 36, 7.5), (2, GATE[1] + 9, 10), 24),
+            (SC["dur"], (36, GATE[1] + 34, 7.5), (1, GATE[1] + 8, 10), 24)]
     campath(keys, nf, shake=0.08)
 
 

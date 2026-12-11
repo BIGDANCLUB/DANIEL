@@ -1,0 +1,276 @@
+{
+ "speed": 1.0119327917986245,
+ "morae": 430,
+ "voice_end": 58.324,
+ "lines": [
+  {
+   "text": "木の板で 雪山を滑ると",
+   "scene": "s01_wood",
+   "kana": "キ'ノ/イ'タデ/ユキヤマオ'/スベ'ルト",
+   "start": 0.2,
+   "dur": 1.561,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_00.wav"
+  },
+  {
+   "text": "雪がくっついて 進みません",
+   "scene": "s01_wood",
+   "start": 1.981,
+   "dur": 1.685,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_01.wav"
+  },
+  {
+   "text": "これでは 遊べません",
+   "scene": "s01_wood",
+   "start": 3.886,
+   "dur": 1.148,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_02.wav"
+  },
+  {
+   "text": "そこで 板の底を",
+   "scene": "s02_sole",
+   "start": 5.254,
+   "dur": 1.024,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_03.wav"
+  },
+  {
+   "text": "つるつるの プラスチックにします",
+   "scene": "s02_sole",
+   "start": 6.498,
+   "dur": 1.702,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_04.wav"
+  },
+  {
+   "text": "雪とのこすれが へります",
+   "scene": "s02_sole",
+   "start": 8.42,
+   "dur": 1.453,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_05.wav"
+  },
+  {
+   "text": "これがソールです",
+   "scene": "s03_sole_label",
+   "label": "ソール",
+   "start": 10.092,
+   "dur": 0.949,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_06.wav"
+  },
+  {
+   "text": "でも 速く滑ると",
+   "scene": "s04_melt",
+   "start": 11.261,
+   "dur": 1.101,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_07.wav"
+  },
+  {
+   "text": "雪がとけて 水になり",
+   "scene": "s04_melt",
+   "start": 12.582,
+   "dur": 1.232,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_08.wav"
+  },
+  {
+   "text": "板に 吸いつきます",
+   "scene": "s04_melt",
+   "start": 14.034,
+   "dur": 1.121,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_09.wav"
+  },
+  {
+   "text": "まるで ブレーキです",
+   "scene": "s04_melt",
+   "start": 15.376,
+   "dur": 0.989,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_10.wav"
+  },
+  {
+   "text": "そこで 細かいみぞを彫って",
+   "scene": "s05_structure",
+   "start": 16.585,
+   "dur": 1.565,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_11.wav"
+  },
+  {
+   "text": "水を 逃がします",
+   "scene": "s05_structure",
+   "start": 18.37,
+   "dur": 1.015,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_12.wav"
+  },
+  {
+   "text": "これがストラクチャーです",
+   "scene": "s06_structure_label",
+   "label": "ストラクチャー",
+   "start": 19.605,
+   "dur": 1.264,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_13.wav"
+  },
+  {
+   "text": "まだ 雪とこすれるので",
+   "scene": "s07_wax",
+   "start": 21.089,
+   "dur": 1.236,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_14.wav"
+  },
+  {
+   "text": "ワックスを アイロンでとかして",
+   "scene": "s07_wax",
+   "start": 22.545,
+   "dur": 1.616,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_15.wav"
+  },
+  {
+   "text": "底に しみこませます",
+   "scene": "s07_wax",
+   "start": 24.381,
+   "dur": 1.246,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_16.wav"
+  },
+  {
+   "text": "水をはじいて よく滑ります",
+   "scene": "s07_wax",
+   "start": 25.847,
+   "dur": 1.598,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_17.wav"
+  },
+  {
+   "text": "次は 曲がるとき",
+   "scene": "s08_skid",
+   "start": 27.665,
+   "dur": 0.999,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_18.wav"
+  },
+  {
+   "text": "板が 横にすべります",
+   "scene": "s08_skid",
+   "start": 28.884,
+   "dur": 1.284,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_19.wav"
+  },
+  {
+   "text": "スピードが 落ちてしまいます",
+   "scene": "s08_skid",
+   "start": 30.388,
+   "dur": 1.473,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_20.wav"
+  },
+  {
+   "text": "そこで ふちに 鉄の刃をつけます",
+   "scene": "s09_edge",
+   "start": 32.08,
+   "dur": 1.78,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_21.wav"
+  },
+  {
+   "text": "これがエッジです",
+   "scene": "s09_edge",
+   "label": "エッジ",
+   "start": 34.08,
+   "dur": 0.965,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_22.wav"
+  },
+  {
+   "text": "かたい雪でも 曲がれます",
+   "scene": "s09_edge",
+   "start": 35.265,
+   "dur": 1.347,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_23.wav"
+  },
+  {
+   "text": "でも もっと速くなると",
+   "scene": "s10_chatter",
+   "start": 36.832,
+   "dur": 1.255,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_24.wav"
+  },
+  {
+   "text": "板が ガタガタゆれます",
+   "scene": "s10_chatter",
+   "start": 38.308,
+   "dur": 1.282,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_25.wav"
+  },
+  {
+   "text": "まっすぐ 進めません",
+   "scene": "s10_chatter",
+   "start": 39.809,
+   "dur": 1.209,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_26.wav"
+  },
+  {
+   "text": "だから 板を長く 重くします",
+   "scene": "s11_long",
+   "start": 41.238,
+   "dur": 1.751,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_27.wav"
+  },
+  {
+   "text": "大会用は 2m以上です",
+   "scene": "s11_long",
+   "over": "2m以上",
+   "kana": "タイカイヨ'オワ/ニメ'エトル/イジョ'オデス",
+   "start": 43.21,
+   "dur": 1.874,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_28.wav"
+  },
+  {
+   "text": "最後は 空気のじゃまです",
+   "scene": "s12_air",
+   "start": 45.304,
+   "dur": 1.519,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_29.wav"
+  },
+  {
+   "text": "速いほど 空気が壁になります",
+   "scene": "s12_air",
+   "start": 47.043,
+   "dur": 1.776,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_30.wav"
+  },
+  {
+   "text": "そこで 体を小さく丸めます",
+   "scene": "s13_tuck",
+   "start": 49.039,
+   "dur": 1.85,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_31.wav"
+  },
+  {
+   "text": "これがクローチングです",
+   "scene": "s13_tuck",
+   "label": "クローチング",
+   "kana": "コレガ'/クロオ'チングデス",
+   "start": 51.108,
+   "dur": 1.274,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_32.wav"
+  },
+  {
+   "text": "おめでとうございます",
+   "scene": "s14_fast",
+   "start": 52.602,
+   "dur": 1.157,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_33.wav"
+  },
+  {
+   "text": "時速150kmで 滑れる板の完成です",
+   "scene": "s14_fast",
+   "over": "時速150km",
+   "kana": "ジソク'/ヒャクゴジュッ'キロデ/スベレ'ル/イタノ'/カンセエデ'ス",
+   "start": 53.979,
+   "dur": 2.741,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_34.wav"
+  },
+  {
+   "text": "ただし",
+   "scene": "s15_stop",
+   "start": 56.94,
+   "dur": 0.474,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_35.wav"
+  },
+  {
+   "text": "止まれません",
+   "scene": "s15_stop",
+   "start": 57.633,
+   "dur": 0.69,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/ski/voice/line_36.wav"
+  }
+ ]
+}

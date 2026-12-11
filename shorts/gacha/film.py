@@ -658,7 +658,7 @@ def g07_diet(nf):
         hl.scale = (1e-4,) * 3 if f < f_open else (1.6,) * 3
         hl.keyframe_insert("rotation_euler", frame=f)
         hl.keyframe_insert("scale", frame=f)
-    bubble("フィーバー\nきたーっ！", lambda f: Vector(gpos(f)) + Vector((0.7, 0, 2.5)), f_open + 10, nf + 1, (3.2, 2.6, 2.6), h=0.55, nf=nf,
+    bubble("フィーバー\nきたーっ！", lambda f: Vector(gpos(f)) + Vector((0.7, 0, 2.5)), f_open + 10, nf + 1, (2.0, 4.6, 2.5), h=0.45, nf=nf,
            col=POP_COLS[1])
     # まわりの議員も、つられて跳ねる
     for k in range(8):
@@ -668,10 +668,10 @@ def g07_diet(nf):
         a = person((x, 7.6 + 0.3 * (k % 2), 1.0), 180 + r.uniform(-25, 25), seed=1710 + k, look=giin(r, r.choice(["surprised", "happy"])),
                    arms=r.choice(["up", "wave"]), alt="up", nf=nf, period=r.choice([6, 8]))
         jump_keys(a, f_open, nf, period=14, h=0.25, phase=r.randint(0, 13))
-    rainbow_lights(nf, center=(0.0, 7.0), rad=(3.0, 1.5), z=5.0, power=30000, f_on=f_open, speed=4.0)
-    fast_rain(nf, area=((-4, 4), (5.5, 9)), top=4.5, n=220, seed=1702)
-    c = track_cam(lambda f: lerp3((3.6, 1.8, 2.4), (2.6, 3.4, 2.2), smooth(f / nf)),
-                  lambda f: lerp3((0.3, 8.0, 2.2), (0.8, 7.1, 2.0), smooth(f / f_open)), 1, nf, 24)
+    rainbow_lights(nf, center=(0.0, 7.0), rad=(3.0, 1.5), z=5.0, power=9000, f_on=f_open, speed=4.0)
+    fast_rain(nf, area=((-4, 4), (5.5, 9)), top=4.5, n=90, seed=1702)
+    c = track_cam(lambda f: lerp3((3.4, 2.4, 2.6), (2.0, 4.6, 2.5), smooth(f / nf)),
+                  lambda f: lerp3((0.3, 8.0, 2.4), (0.9, 7.1, 2.1), smooth(f / f_open)), 1, nf, 26)
     shake(c, f_open, f_open + 14, 2.2, seed=1703)
     fill((2.0, 3.0, 4.0), (0.8, 7.1, 2.0), power=400, size=5)
     return nf

@@ -193,6 +193,8 @@ GRADE = dict(lo=0.03, hi=0.95, gam=0.97, sat=1.02, r=1.0, b=1.0)   # 参考元�
 FPS = T.FPS
 LOOP_F = int(round((T.lines[-1]["start"] - 0.05) * FPS))   # この コマから始める
 LOOP_T = LOOP_F / FPS
+END_F = int(round((T.lines[-1]["start"] + T.lines[-1]["dur"] + 0.3) * FPS))   # 頭は「巨人が詰まっています」の一言だけ（そのあとの間は捨てる）
+END_T = END_F / FPS
 
 
 class LoopComposer(Composer):
@@ -223,7 +225,12 @@ class LoopComposer(Composer):
         s = sfx[:n] / max(1e-6, np.abs(sfx).max()) * 0.45
         b = bgm / max(1e-6, np.abs(bgm).max()) * 0.16
         mix = v + s + b
-        mix = np.roll(mix, -int(round(LOOP_T * SR)))
+        i0, i1 = int(round(LOOP_T * SR)), int(round(END_T * SR))
+        head, rest = mix[i0:i1].copy(), mix[:i0].copy()
+        fd = int(0.06 * SR)                     # 頭の一言から本編へのつなぎ目は短くフェード
+        head[-fd:] *= np.linspace(1, 0, fd)
+        rest[:fd] *= np.linspace(0, 1, fd)
+        mix = np.concatenate([head, rest])
         mix = mix / max(1e-6, np.abs(mix).max()) * 0.78
         return HC.loudness_to(mix, -13.0)
 
@@ -231,14 +238,13 @@ class LoopComposer(Composer):
         import subprocess
         tmp = out + ".lin.mp4"
         super().run(root, tmp)                  # 映像はふつうの順、音はもう回してある
-        nf = int(round(self.TL.TOTAL * FPS))
-        fc = (f"[0:v]trim=start_frame={LOOP_F}:end_frame={nf},setpts=PTS-STARTPTS[a];"
+        fc = (f"[0:v]trim=start_frame={LOOP_F}:end_frame={END_F},setpts=PTS-STARTPTS[a];"
               f"[0:v]trim=start_frame=0:end_frame={LOOP_F},setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy",
                         "-movflags", "+faststart", out], check=True)
         os.remove(tmp)
-        print("loop", out, f"start={LOOP_T:.2f}s")
+        print("loop", out, f"head={LOOP_T:.2f}-{END_T:.2f}s total={(END_F) / FPS:.2f}s")
 
 
 if __name__ == "__main__":

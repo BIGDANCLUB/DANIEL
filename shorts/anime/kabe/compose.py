@@ -191,7 +191,7 @@ GRADE = dict(lo=0.03, hi=0.95, gam=0.97, sat=1.02, r=1.0, b=1.0)   # 参考元�
 # 動画は「巨人が詰まっています」（壁の中の顔）から始まり、「ただし 壁の中には」で終わる。
 # 最後まで見ると頭へ戻って「巨人が詰まっています」につながる（尺は 59.0秒のまま、順番を回すだけ）。
 FPS = T.FPS
-LOOP_F = int(round((T.lines[-1]["start"] - 0.05) * FPS))   # この コマから始める
+LOOP_F = int(round((T.lines[-1]["start"] + 0.01) * FPS))   # この コマから始める
 LOOP_T = LOOP_F / FPS
 END_F = int(round((T.lines[-1]["start"] + T.lines[-1]["dur"] + 0.3) * FPS))   # 頭は「巨人が詰まっています」の一言だけ（そのあとの間は捨てる）
 END_T = END_F / FPS

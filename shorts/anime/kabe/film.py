@@ -1237,7 +1237,7 @@ def s27_face(nf):
                 pc.rotation_euler = (rr.uniform(2, 6) * tt, rr.uniform(-3, 3) * tt, 0)
                 pc.keyframe_insert("location", frame=f)
                 pc.keyframe_insert("rotation_euler", frame=f)
-    smoke(tuple(base + n * 2 + Vector((0, 0, zc - 4))), fc1, n=8, size=3.0, seed=32, spread=5, rise=1)
+    smoke(tuple(base + n * 2 + Vector((0, 0, zc - 9))), fc1, n=5, size=2.2, seed=32, spread=5, rise=-1, life=16)   # ほこりはすぐ消える（頭の一言で顔が見える）
     cp = base + n * 45 + Vector((0, 0, zc + 1))
     keys = [(0.0, tuple(cp + tng * 2), tuple(base + Vector((0, 0, zc + 1))), 24),
             (SC["dur"], tuple(base + n * 32 + Vector((0, 0, zc))), tuple(base + Vector((0, 0, zc))), 24)]

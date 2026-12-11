@@ -52,6 +52,7 @@ GATE = (0.0, -R - DR)      # 突出区の門（外の面の真ん中）
 GATE_W, GATE_H = 15.0, 20.0
 PART = {}
 VWALK, VRUN = 0.3, 0.8   # 巨人の速さ（身長/秒）
+KICK_X = float(os.environ.get('KICK_X', '-6.9'))   # 門を蹴る60mの巨人の位置（右足が門の真ん中に来る）
 RF = 120.0           # 木の柵の半径
 
 
@@ -154,6 +155,12 @@ def M(key):
         "plaster": lambda: K.noisy("plaster", (0.80, 0.74, 0.62), 3.0, 0.15, 0.1, 0.9),
         "roof": lambda: K.noisy("roof", (0.55, 0.14, 0.07), 4.0, 0.25, 0.15, 0.8),
         "roof2": lambda: K.noisy("roof2", (0.45, 0.18, 0.09), 4.0, 0.25, 0.15, 0.8),
+        "roof3": lambda: K.noisy("roof3", (0.36, 0.13, 0.08), 4.0, 0.25, 0.15, 0.8),
+        "plaster2": lambda: K.noisy("plaster2", (0.86, 0.84, 0.78), 3.0, 0.12, 0.1, 0.9),
+        "plaster3": lambda: K.noisy("plaster3", (0.78, 0.66, 0.48), 3.0, 0.15, 0.1, 0.9),
+        "window": lambda: K.mat("window", (0.05, 0.06, 0.07), 0.25),
+        "steel": lambda: K.mat("steel", (0.32, 0.32, 0.34), 0.3),
+        "stakewood": lambda: K.noisy("stakewood", (0.52, 0.38, 0.22), 6.0, 0.3, 0.3, 0.9),
         "giant": lambda: K.noisy("giant_skin", (0.60, 0.36, 0.25), 3.0, 0.12, 0.05, 0.6),
         "giant2": lambda: K.noisy("giant_skin2", (0.50, 0.31, 0.22), 3.0, 0.12, 0.05, 0.6),
         "giant_big": lambda: K.noisy("giant_big", (0.46, 0.24, 0.17), 3.0, 0.12, 0.05, 0.6),
@@ -256,12 +263,49 @@ def hbar(loc, h, name="hbar", face=0.0, f_on=1, f_full=None):
 
 # ---------- 町・柵・景色 ----------
 def house_meshes():
+    """家の形（1×1×1）：壁（窓と戸を少し出したもの）と、三角の屋根。窓は材料2番。"""
     if "house_body" in bpy.data.meshes:
-        return bpy.data.meshes["house_body"], bpy.data.meshes["house_roof"]
-    body = K.box_mesh(1.0, 1.0, 1.0).copy()
-    body.name = "house_body"
+        return bpy.data.meshes["house_body"], bpy.data.meshes["house_roof"], bpy.data.meshes["house_chim"]
     bm = bmesh.new()
-    vs = [bm.verts.new(v) for v in ((-0.55, -0.55, 0), (0.55, -0.55, 0), (0.55, 0.55, 0), (-0.55, 0.55, 0), (0, -0.55, 0.55), (0, 0.55, 0.55))]
+    bmesh.ops.create_cube(bm, size=1.0)
+
+    def quad(c, ax, w, h, mi):
+        # 面 ax（'x' か 'y'）の外側に、幅 w・高さ h の四角（窓・戸）
+        x, y, z = c
+        if ax == 'y':
+            q = [(x - w / 2, y, z - h / 2), (x + w / 2, y, z - h / 2), (x + w / 2, y, z + h / 2), (x - w / 2, y, z + h / 2)]
+        else:
+            q = [(x, y - w / 2, z - h / 2), (x, y + w / 2, z - h / 2), (x, y + w / 2, z + h / 2), (x, y - w / 2, z + h / 2)]
+        f = bm.faces.new([bm.verts.new(v) for v in q])
+        f.material_index = mi
+    e = 0.503
+    for sy in (-1, 1):
+        for zx in (-0.06, 0.24):
+            for xx in (-0.3, 0.0, 0.3):
+                if sy < 0 and zx < 0 and xx == 0.0:
+                    quad((xx, sy * e, -0.18), 'y', 0.14, 0.42, 2)      # 戸
+                    continue
+                quad((xx, sy * e, zx), 'y', 0.1, 0.16, 1)
+        for zx in (-0.06, 0.24):
+            quad((0, sy * e, zx + 0.115), 'y', 0.92, 0.025, 2) if False else None
+    for sx in (-1, 1):
+        for zx in (-0.06, 0.24):
+            for yy in (-0.2, 0.2):
+                quad((sx * e, yy, zx), 'x', 0.14, 0.16, 1)
+    for sy in (-1, 1):                                               # 2階の床の梁（木）
+        quad((0, sy * 0.504, 0.10), 'y', 1.0, 0.035, 2)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:                                               # 外向きに（窓の四角は面の法線を外へ）
+        c = f.calc_center_median()
+        if f.normal.dot(c) < 0:
+            f.normal_flip()
+    body = bpy.data.meshes.new("house_body")
+    bm.to_mesh(body)
+    bm.free()
+    for _ in range(3):
+        body.materials.append(None)
+    bm = bmesh.new()
+    vs = [bm.verts.new(v) for v in ((-0.58, -0.58, 0), (0.58, -0.58, 0), (0.58, 0.58, 0), (-0.58, 0.58, 0), (0, -0.58, 0.62), (0, 0.58, 0.62))]
     for f in ((0, 1, 4), (2, 3, 5), (0, 4, 5, 3), (1, 2, 5, 4), (0, 3, 2, 1)):
         bm.faces.new([vs[i] for i in f])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -269,41 +313,56 @@ def house_meshes():
     bm.to_mesh(roof)
     bm.free()
     roof.materials.append(None)
-    return body, roof
+    chim = K.box_mesh(1.0, 1.0, 1.0).copy()
+    chim.name = "house_chim"
+    return body, roof, chim
 
 
-def house(x, y, rot, s=(8, 6, 6), name="h", roofm=None, f_on=None):
-    body, roof = house_meshes()
+PLASTERS = ("plaster", "plaster", "plaster2", "plaster3")
+ROOFS = ("roof", "roof", "roof2", "roof3")
+
+
+def house(x, y, rot, s=(8, 6, 6), name="h", roofm=None, f_on=None, wallm=None, chimney=False):
+    body, roof, chim = house_meshes()
     root = K.empty((x, y, 0), None, name)
     root.rotation_euler = (0, 0, rot)
-    K.obj(body, M("plaster"), root, (0, 0, s[2] / 2), scale=(s[0], s[1], s[2]), name=f"{name}_b")
+    b = K.obj(body, M(wallm or "plaster"), root, (0, 0, s[2] / 2), scale=(s[0], s[1], s[2]), name=f"{name}_b")
+    b.material_slots[1].link = 'OBJECT'
+    b.material_slots[1].material = M("window")
+    b.material_slots[2].link = 'OBJECT'
+    b.material_slots[2].material = M("darkwood")
     K.obj(roof, roofm or M("roof"), root, (0, 0, s[2]), scale=(s[0], s[1], s[1] * 0.9), name=f"{name}_r")
+    if chimney:
+        K.obj(chim, M("plaster2"), root, (s[0] * 0.25, s[1] * 0.18, s[2] + s[1] * 0.45), scale=(0.9, 0.9, 2.2), name=f"{name}_c")
     if f_on:
         K.show(root, f_on, pop=5)
     return root
 
 
-def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None):
-    """円の中に家を並べる。keep＝避ける半径（内側の壁の通り道）。"""
+def town(r_max, seed=1, n=420, r_min=0.0, keep=(), cond=None, c=(0.0, 0.0)):
+    """円の町：輪の通り（14m おき）に沿って家を並べ、放射状の大通り（8本）はあけておく。keep＝避ける半径（内側の壁）。"""
     rr = random.Random(seed)
-    out = []
-    tries = 0
-    while len(out) < n and tries < n * 20:
-        tries += 1
-        a = rr.uniform(0, 2 * math.pi)
-        r = math.sqrt(rr.uniform(r_min ** 2, r_max ** 2))
-        if any(abs(r - k) < 10 for k in keep):
-            continue
-        x, y = r * math.cos(a), r * math.sin(a)
-        if cond and not cond(x, y):
-            continue
-        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 150 for p in out):
-            continue
-        out.append((x, y))
     hs = []
-    for i, (x, y) in enumerate(out):
-        s = (rr.uniform(7, 11), rr.uniform(5.5, 7.5), rr.uniform(5.5, 9.5))
-        hs.append(house(x, y, rr.uniform(0, math.pi), s, f"h{seed}_{i}", M("roof" if i % 3 else "roof2")))
+    r = max(r_min, 14.0)
+    i = 0
+    while r < r_max and len(hs) < n:
+        if not any(abs(r - k) < 11 for k in keep):
+            circ = 2 * math.pi * r
+            a = rr.uniform(0, 2 * math.pi)
+            while a < 2 * math.pi + 0.0 and len(hs) < n:
+                w = rr.uniform(7, 10.5)
+                da = (w + rr.uniform(1.2, 3.0)) / r
+                ad = math.degrees(a) % 45
+                if min(ad, 45 - ad) * D2R * r > 7.0:          # 大通りの上はあける
+                    x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a)
+                    if not cond or cond(x, y):
+                        s = (w, rr.uniform(6.0, 7.5), rr.uniform(5.5, 9.5))
+                        hs.append(house(x, y, a + math.pi / 2, s, f"h{seed}_{i}", M(rr.choice(ROOFS)),
+                                        wallm=rr.choice(PLASTERS), chimney=rr.random() < 0.35))
+                        i += 1
+                a += da
+                _ = circ
+        r += 14.0
     return hs
 
 
@@ -356,7 +415,7 @@ def world(district=False, inner=0, gate="closed", fence=False, wall=True, houses
     if wall:
         o["wall"] = ring_wall("maria", (0, 0), R)
         if houses:
-            town(R - 12, seed=3, n=800, keep=(R2, R3))
+            town(R - 12, seed=3, n=1400, keep=(R2, R3))
     if inner >= 1:
         o["rose"] = ring_wall("rose", (0, 0), R2)
     if inner >= 2:
@@ -373,29 +432,15 @@ def world(district=False, inner=0, gate="closed", fence=False, wall=True, houses
 
 
 def district_town(seed=7, n=60):
-    rr = random.Random(seed)
-    out, hs = [], []
-    tries = 0
-    while len(out) < n and tries < 4000:
-        tries += 1
-        x = rr.uniform(-DR + 12, DR - 12)
-        y = rr.uniform(-R - DR + 12, -R - 14)
-        if x ** 2 + (y + R) ** 2 > (DR - 12) ** 2 or abs(x) < 34:
-            continue
-        if any((x - p[0]) ** 2 + (y - p[1]) ** 2 < 150 for p in out):
-            continue
-        out.append((x, y))
-    for i, (x, y) in enumerate(out):
-        s = (rr.uniform(7, 11), rr.uniform(5.5, 7.5), rr.uniform(5.5, 9.5))
-        hs.append(house(x, y, rr.uniform(0, math.pi), s, f"hd{i}", M("roof" if i % 3 else "roof2")))
-    return hs
+    """突出区の町：門からの大通り（|x|<34）はあける。"""
+    return town(DR - 12, seed=seed, n=n, c=DC, cond=lambda x, y: y < -R - 14 and abs(x) >= 34 and (x ** 2 + (y + R) ** 2) < (DR - 12) ** 2)
 
 
 # ---------- 巨人（四角いブロック体の汎用の巨人） ----------
 class Giant(MH.HYGiant):
     """筋肉質の巨人（Gemini で描いた汎用の巨人の画像から、Colab の Hunyuan3D-2 で作った体。骨と重みは MakeHuman からうつす。../mh.py）。
     顔はふつうの人の顔、短い黒髪（特定のキャラクターに似せない）。動きは作り方シリーズの Person と同じ書き方。"""
-    SKIN = {"giant": (0.55, 0.27, 0.17), "giant2": (0.48, 0.23, 0.14), "giant_big": (0.52, 0.25, 0.16)}   # 日焼けした肌（Gemini の分析値）
+    SKIN = {"giant": (0.56, 0.34, 0.25), "giant2": (0.47, 0.29, 0.21), "giant_big": (0.53, 0.32, 0.23)}   # 日焼けした肌（Gemini の分析値）
 
     def __init__(self, h=15.0, loc=(0, 0, 0), face=0.0, skin="giant", name="g", seed=0):
         super().__init__(h, loc, face, self.SKIN.get(skin, self.SKIN["giant"]), name, seed)
@@ -489,13 +534,15 @@ def cannon(loc, face, tilt=-55.0, name="cn"):
     for sx in (-1, 1):
         for sy in (-1, 1):
             K.obj(K.cyl_mesh(0.45, 0.45, 0.2, 14), M("darkwood"), root, (sx * 1.0, sy * 0.8, 0.45), (0, 90 * D2R, 0), name=f"{name}_wh")
-    for sx in (-1, 1):   # 壁のふちから外へ張り出す腕（砲身を つる）
-        box((0.25, 2.0, 0.35), (sx * 0.62, 2.1, 1.2), M("darkwood"), f"{name}_arm", root)
-    piv = K.empty((0, 2.9, 1.2), root, f"{name}_piv")
+    for sx in (-1, 1):   # 壁のふちから外へ張り出す2本の腕。先の軸（耳）で砲身を支え、真下まで回せる
+        box((0.3, 2.6, 0.5), (sx * 0.75, 2.2, 1.2), M("darkwood"), f"{name}_arm", root)
+        K.obj(K.cyl_mesh(0.22, 0.22, 0.5, 10), M("iron"), root, (sx * 0.55, 3.3, 1.2), (0, 90 * D2R, 0), name=f"{name}_pin")
+    piv = K.empty((0, 3.3, 1.2), root, f"{name}_piv")
     piv.rotation_euler = (tilt * D2R, 0, 0)
-    K.obj(K.cyl_mesh(0.42, 0.32, 4.2, 16), M("iron"), piv, (0, 1.1, 0), (-90 * D2R, 0, 0), name=f"{name}_barrel")
-    K.obj(K.ellip_mesh(0.5, 0.5, 0.5), M("iron"), piv, (0, -1.0, 0), name=f"{name}_breech")
-    K.marker(name, (0, 3.2, 0.0), piv)
+    K.obj(K.cyl_mesh(0.45, 0.33, 5.6, 16), M("iron"), piv, (0, -1.0, 0), (-90 * D2R, 0, 0), name=f"{name}_barrel")
+    K.obj(K.cyl_mesh(0.40, 0.40, 0.3, 16), M("iron"), piv, (0, 4.3, 0), (-90 * D2R, 0, 0), name=f"{name}_lip")
+    K.obj(K.ellip_mesh(0.55, 0.6, 0.55), M("iron"), piv, (0, -1.0, 0), name=f"{name}_breech")
+    K.marker(name, (0, 4.6, 0.0), piv)
     PART[(root.name, 'barrel')] = piv
     return root
 
@@ -503,7 +550,7 @@ def cannon(loc, face, tilt=-55.0, name="cn"):
 def muzzle_flash(cn, f0, name="mf"):
     """撃った瞬間の光と けむり（砲口の先）。"""
     m = PART[(cn.name, 'barrel')]
-    fl = K.obj(K.ellip_mesh(1.4, 2.2, 1.4), M("flash"), m, (0, 3.6, 0), name=f"{name}_fl", shadow=False)
+    fl = K.obj(K.ellip_mesh(1.4, 2.2, 1.4), M("flash"), m, (0, 5.4, 0), name=f"{name}_fl", shadow=False)
     K.show(fl, f0, f0 + 4)
     wp = m.matrix_world.to_translation()
     _ = wp
@@ -544,7 +591,34 @@ def debris(loc, f0, n=26, seed=1, v=(0, 25, 12), spread=12.0, size=(1.2, 3.0), n
 
 
 def boulder(loc, r=11.0, name="rock"):
-    o = K.obj(K.ellip_mesh(r, r * 0.95, r * 0.9, 24, 16), M("rock"), None, loc, name=name)
+    """ゴツゴツした大岩：ゆがめた球に、大きな面の欠け（ボロノイ）と細かいでこぼこ。面は平らに（岩の割れ面）。"""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1.0)
+    rr = random.Random(name)
+    cuts = [Vector((rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-1, 1))).normalized() for _ in range(16)]
+    for v in bm.verts:
+        d = v.co.normalized()
+        k = 1.0
+        for c in cuts:                      # 平らな割れ面：ある向きより外は切り落とす
+            t = d.dot(c)
+            if t > 0.8:
+                k = min(k, 0.86 / t)
+        k *= 1.0 + 0.05 * math.sin(d.x * 9.1 + 1.3) * math.sin(d.y * 7.7) * math.sin(d.z * 8.3 + 0.5)
+        v.co = Vector((d.x * r * k, d.y * r * 0.95 * k, d.z * r * 0.85 * k))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(None)
+    o = K.obj(me, M("rock"), None, loc, name=name)
+    for pl in me.polygons:
+        pl.use_smooth = False
+    tx = bpy.data.textures.new(f"{name}_tx", 'VORONOI')
+    tx.noise_scale = 0.35
+    dm = o.modifiers.new("chips", 'DISPLACE')
+    dm.texture = tx
+    dm.texture_coords = 'LOCAL'
+    dm.strength = 1.1
+    dm.mid_level = 0.6
     return o
 
 
@@ -598,7 +672,7 @@ def s01_fence(nf):
     world(fence=True, wall=False)
     a1, _ = lt(1)
     g = Giant(15.0, (6, -RF - 14, 0), 0, "giant", "g1", 1)
-    g.walk(1, fr(a1), [(12, -RF - 16, 0), (-10, -RF - 10, 0)], face=-70)
+    g.walk(1, fr(a1), [(12, -RF - 16, 0), (-10, -RF - 10, 0)])
     rr = random.Random(3)
     for i in range(4):
         p0 = (rr.uniform(-200, 200), -RF - rr.uniform(120, 300), 0)
@@ -618,32 +692,39 @@ def s01_fence(nf):
 
 
 def s02_jump(nf):
-    """15mの巨人が走ってきて、柵を一歩でとびこえる（横から追いかけるカメラ）。"""
+    """15mの巨人が歩いてきて、柵を一歩でまたぐ（横から追いかけるカメラ）。"""
     world(fence=True, wall=False)
     a3, _ = lt(3)
-    y0 = -RF - 120
-    g = Giant(15.0, (40, y0, 0), 0, "giant", "g1", 1)
-    fj, fl = fr(a3 - 0.3), fr(a3 + 0.7)
-    yj, yl = -RF - 12, -RF + 16
-    y0 = max(y0, yj - 15.0 * VRUN * (fj - 1) / K.FPS)   # ゆっくり走るので、走りはじめを柵に近づける
-    g.walk(1, fj, [(4, y0, 0), (2, yj, 0)], run=True)
-    for f in range(fj, fl + 1, 2):
-        u = (f - fj) / (fl - fj)
-        z = 4 * 7.0 * u * (1 - u)
-        g.place(f, (2, yj + (yl - yj) * u, z), 0)
-        g.pose(f, hipL=70 - 30 * u, hipR=-30 + 40 * u, kneeL=-40, kneeR=-70 + 30 * u, shL=(-40, 10), shR=(60, 10), elL=40, elR=40, spine=-16, neck=8)
-    g.walk(fl, nf, [(2, yl, 0), (-6, yl + 30, 0)], run=True, keep="start")
-    smoke((2, yl, 0), fl, n=8, size=4.0, seed=3, spread=10, rise=3)
-    for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith("h1_")]:   # 着地のあたりとカメラの間の家をどける
-        if -45 < o.location.x < 12 and yl - 15 < o.location.y < yl + 25:
+    H = 15.0
+    g = Giant(H, (2, -RF - 30, 0), 0, "giant", "g1", 1)
+    fa = max(20, fr(a3 - 0.7))            # 柵の前に着く
+    fb = min(nf - 8, fa + 54)             # またぎ終わる（約1.8秒かけて ゆっくり）
+    ya, yb = -RF - 4.5, -RF + 5.5
+    y0 = ya - H * VWALK * (fa - 1) / K.FPS
+    g.walk(1, fa, [(2, y0, 0), (2, ya, 0)])
+    # またぐ：右足を高く上げて柵をこえ、体を前へ。つぎに左足を引き上げてこえる
+    P = [(0.00, dict(hipL=-8, hipR=10, kneeL=-6, kneeR=-8, shL=(10, 8), shR=(-10, 8)), 0.0),
+         (0.25, dict(hipL=-6, hipR=72, kneeL=-8, kneeR=-95, shL=(22, 10), shR=(-18, 10)), 0.15),
+         (0.50, dict(hipL=-28, hipR=38, kneeL=-10, kneeR=-12, shL=(10, 10), shR=(-6, 10)), 0.50),
+         (0.75, dict(hipL=62, hipR=-18, kneeL=-100, kneeR=-6, shL=(-18, 10), shR=(20, 10)), 0.80),
+         (1.00, dict(hipL=14, hipR=-10, kneeL=-10, kneeR=-6, shL=(-8, 8), shR=(8, 8)), 1.0)]
+    for u, kw, w in P:
+        f = int(round(fa + (fb - fa) * u))
+        g.pose(f, spine=-10, neck=6, elL=18, elR=18, hz=-0.01 if 0 < u < 1 else 0, **kw)
+        g.place(f, (2, ya + (yb - ya) * w, 0), 0)
+    g.walk(fb, nf, [(2, yb, 0), (2, yb + 40, 0)], keep="start")
+    smoke((2, yb + 2, 0), fr(a3 + 0.4), n=6, size=3.0, seed=3, spread=8, rise=2)
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith("h1_")]:   # またぐあたりとカメラの間の家をどける
+        if -45 < o.location.x < 14 and -RF - 5 < o.location.y < yb + 30:
             for ch in list(o.children):
                 bpy.data.objects.remove(ch)
             bpy.data.objects.remove(o)
     T = SC["dur"]
-    keys = [(0.0, (-34, y0 + 18, 4), (2, y0 + 26, 8), 24),
-            (a3 - 0.15, (-34, yj - 10, 4.5), (2, yj + 4, 8), 24),
-            (T, (-36, yl + 4, 5), (2, yl + 8, 7), 24)]
-    campath(keys, nf, shake=0.12)
+    # カメラは柵の外（x=-40 で柵は y≈-113）。少し高め（足が柵をこえるのが見える）
+    keys = [(0.0, (-38, y0 + 2, 8.5), (2, y0 + 8, 7), 26),
+            ((fa - 1) / K.FPS, (-40, ya - 10, 9.0), (2, ya + 1, 6.5), 26),
+            (T, (-40, -RF - 6, 9.5), (2, yb + 3, 6.5), 26)]
+    campath(keys, nf, shake=0.08)
 
 
 def s03_wall(nf):
@@ -718,7 +799,7 @@ def s08_district(nf):
     grow_z(o["district"], fr(0.25), fr(1.5))
     if o.get("door"):
         K.show(o["door"], fr(1.5))
-    for ob in [x for x in bpy.data.objects if x.name.startswith("hd") and x.parent is None]:
+    for ob in [x for x in bpy.data.objects if x.name.startswith("h7_") and x.parent is None]:
         K.show(ob, fr(a12 + random.Random(ob.name).uniform(0, 0.9)), pop=5)
     keys = [(0.0, (-270, -585, 125), (0, -R - 40, 8), 26), (SC["dur"], (-250, -570, 118), (0, -R - 45, 8), 26)]
     campath(keys, nf, shake=0.0)
@@ -763,13 +844,19 @@ def s11_cling(nf):
     campath(keys, nf, shake=0.06)
 
 
-def cannons_on_wall(f_pop=None, name="cn"):
+def cannons_on_wall(f_pop=None, name="cn", f_tilt=None):
+    """壁のふちに大砲を並べる。f_tilt があれば、はじめは外へ水平に突き出し、そこから真下へ向ける。"""
     cns = []
     for k, ang in enumerate(range(232, 310, 7)):
         p = on_ring(DC, DR + 2.6, ang, WH + 0.3)
-        cn = cannon(p, ang - 90 + 180, -90, f"{name}{k}")   # 真下を向く
+        cn = cannon(p, ang - 90 + 180, 0 if f_tilt else -90, f"{name}{k}")
         if f_pop:
             K.show(cn, f_pop + 3 * k, pop=4)
+        if f_tilt:
+            pv = PART[(cn.name, 'barrel')]
+            pv.keyframe_insert("rotation_euler", frame=f_tilt + 2 * k)
+            pv.rotation_euler = (-90 * D2R, 0, 0)
+            pv.keyframe_insert("rotation_euler", frame=f_tilt + 2 * k + 24)
         cns.append(cn)
     return cns
 
@@ -796,7 +883,7 @@ def s12_rail(nf):
     world(wall=True, district=True)
     a19, _ = lt(19)
     rails(fr(0.3))
-    cannons_on_wall(fr(a19 + 0.1))
+    cannons_on_wall(fr(a19 + 0.1), f_tilt=fr(a19 + 0.9))
     cling_giants(6, 240, 290, seed=12)
     for k in range(3):
         p = on_ring(DC, DR - 2.5, 248 + 10 * k, WH)
@@ -835,7 +922,7 @@ def s14_peek(nf):
     fc = face_to(gp, DC)
     g = Giant(60.0, gp, fc, "giant_big", "gb", 9)
     g.idle(1, fr(lt(22)[0] - 0.1), gp, fc, seed=2)
-    g.walk(fr(lt(22)[0] - 0.08), nf, [(gp[0] - 30, gp[1] - 10, 0), (gp[0] - 18, gp[1] - 4, 0)], face=fc + 30)
+    g.walk(fr(lt(22)[0] - 0.08), nf, [(gp[0] - 30, gp[1] - 10, 0), (gp[0] - 18, gp[1] - 4, 0)])
     hbar((gp[0] - 24, gp[1] - 6, 0), 60.0, "bar60", 0, fr(a22), fr(a22 + 0.4))
     hbar((34, GATE[1] + 6, 0), WH, "bar50", 0, fr(a22 + 0.15), fr(a22 + 0.5))
     cut = a22 - 0.08
@@ -849,17 +936,18 @@ def s14_peek(nf):
 def s15_kick(nf):
     """門の内側から：60mの巨人の足が門を蹴り破り、石と板が飛んでくる。"""
     o = world(wall=True, district=True)
-    g = Giant(60.0, (6, GATE[1] - 22, 0), 0, "giant_big", "gb", 9)
+    g = Giant(60.0, (KICK_X, GATE[1] - 25, 0), 0, "giant_big", "gb", 9)
     fk = fr(0.25)
     g.pose(1, hipR=-25, kneeR=-35, hipL=0, kneeL=-4, spine=4)
     g.pose(fk, hipR=46, kneeR=-4, hipL=-4, kneeL=-8, spine=-8)
     g.pose(nf, hipR=48, kneeR=-2, hipL=-5, kneeL=-8, spine=-10)
-    g.place(1, (5, GATE[1] - 16, 0), 0)
-    g.place(fk, (5, GATE[1] - 11, 0), 0)
-    g.place(nf, (5, GATE[1] - 10.5, 0), 0)
+    gx = KICK_X
+    g.place(1, (gx, GATE[1] - 25, 0), 0)        # 足先だけが門に入る（すねが門の上の壁にめりこまない）
+    g.place(fk, (gx, GATE[1] - 20, 0), 0)
+    g.place(nf, (gx, GATE[1] - 19.5, 0), 0)
     K.show(o["door"], 1, fk)
-    debris((GATE[0], GATE[1] + 1, GATE_H / 2), fk, n=34, seed=5, v=(0, 32, 8), spread=10)
-    debris((GATE[0], GATE[1] + 1, GATE_H + 3), fk, n=16, seed=6, v=(0, 24, 4), spread=8, m=M("stone"), size=(1.5, 3.5))
+    debris((GATE[0], GATE[1] + 1, GATE_H / 2), fk, n=14, seed=5, v=(0, 26, 6), spread=16)     # 板は左右へ散る（足が見えるように少なめ）
+    debris((GATE[0], GATE[1] + 1, GATE_H + 3), fk, n=6, seed=6, v=(0, 20, 3), spread=14, m=M("stone"), size=(1.2, 2.5))
     smoke((GATE[0], GATE[1] + 5, 4), fk, n=10, size=7.0, seed=7, spread=12, rise=6)
     keys = [(0.0, (8, GATE[1] + 55, 6), (0, GATE[1], 12), 22), (SC["dur"], (9, GATE[1] + 62, 6.5), (0, GATE[1], 13), 22)]
     campath(keys, nf, shake=0.3)
@@ -979,10 +1067,17 @@ def cage(c, w=26.0, d=30.0, h=30.0, name="cage", f_grow=None):
     for sx in (-1, 1):
         for k in range(5):
             K.obj(K.cyl_mesh(0.12, 0.12, 4.2, 6), M("iron"), booth, (sx * 4, -2.5 + 1.25 * k, 0.5), name=f"{name}_bs")
-    ham = K.empty((0, 2.0, h - 9), root, f"{name}_ham")
-    box((14.0, 12.0, 8.0), (0, 0, 0), M("iron"), f"{name}_weight", ham)
+    ham = K.empty((0, 2.0, h + 4), root, f"{name}_ham")      # 杭の束（先は鉄のとがり）。上に重り
+    for k, (sx, sy) in enumerate(((0, 0), (-2.8, 1.3), (2.8, 1.3), (-1.5, -2.5), (1.5, -2.5))):
+        L = 15.0 if k == 0 else 12.5
+        z0 = 8.0 - L
+        K.obj(K.cyl_mesh(1.3, 1.3, L, 16), M("stakewood"), ham, (sx, sy, z0), name=f"{name}_stake")
+        K.obj(K.cyl_mesh(0.03, 1.32, 4.5, 16), M("steel"), ham, (sx, sy, z0 - 4.5), name=f"{name}_tip")
+    for z in (1.0, 5.0):
+        K.obj(K.cyl_mesh(4.5, 4.5, 0.7, 28), M("iron"), ham, (0, 0, z), name=f"{name}_band")
+    box((10.0, 10.0, 3.0), (0, 0, 9.5), M("iron"), f"{name}_weight", ham)
     for sx in (-1, 1):
-        K.obj(K.cyl_mesh(0.15, 0.15, 9.0, 6), M("iron"), ham, (sx * 5, 0, 4), name=f"{name}_rope")
+        K.obj(K.cyl_mesh(0.18, 0.18, 9.0, 6), M("iron"), ham, (sx * 3.5, 0, 11), name=f"{name}_rope")
     PART[(root.name, 'hammer')] = ham
     PART[(root.name, 'booth')] = booth
     if f_grow:
@@ -1032,11 +1127,11 @@ def s24_hammer(nf):
     hm = PART[(cg.name, 'hammer')]
     f0, f1 = fr(a38), fr(a38 + 0.3)
     hm.keyframe_insert("location", frame=f0)
-    hm.location = (0, -3.0, 11.0)
+    hm.location = (0, -3.0, 19.5)   # 杭の先がひざをついた巨人のうなじ（約8m）に届く
     hm.keyframe_insert("location", frame=f1)
     g.pose(f1 + 4, hipL=80, hipR=80, kneeL=-110, kneeR=-110, spine=-35, neck=-25, shL=(20, 30), shR=(20, 30), elL=40, elR=40, hz=-0.17)
     smoke((0, GATE[1] - 20, 1), f1, n=10, size=5.0, seed=21, spread=10, rise=3)
-    keys = [(0.0, (-48, GATE[1] - 42, 26), (0, GATE[1] - 18, 20), 24), (SC["dur"], (-50, GATE[1] - 44, 22), (0, GATE[1] - 18, 12), 24)]
+    keys = [(0.0, (-30, GATE[1] - 44, 40), (0, GATE[1] - 17, 22), 28), (SC["dur"], (-31, GATE[1] - 45, 34), (0, GATE[1] - 18, 12), 28)]   # 檻の上から：杭の束が落ちるのが見える
     campath(keys, nf, shake=0.08)
 
 

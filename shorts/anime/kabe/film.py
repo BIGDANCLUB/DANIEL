@@ -1030,6 +1030,7 @@ def s20_rock(nf):
     g0 = (P0.x - dv.x * back, P0.y - dv.y * back, 0)
     g1 = (P1.x - dv.x * back, P1.y - dv.y * back, 0)
     gp = Giant(15.0, g0, face_to(g0, g1), "giant", "gpush", 31)
+    MH.add_long_hair(gp, 3)      # 押す巨人は肩までの長い黒髪
     gp.walk(1, f1, [g0, g1], run=True, arms=dict(shL=(78, 12), shR=(78, 12), elL=28, elR=28))
     for f in range(1, f1 + 1, 2):   # 押す前かがみ（walk の上から背中と首だけ深く）
         gp.pose(f, spine=-28, neck=22)

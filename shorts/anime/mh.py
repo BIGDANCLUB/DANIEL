@@ -665,3 +665,68 @@ class HYGiant(MHGiant):
             MHGiant._apply(self, k, v)
         finally:
             ARM_DOWN = keep
+
+
+def _long_hair_mesh(seed=0, n=150):
+    """肩までの長い髪（身長1の体の頭に合わせた、細い房の束）。頭のてっぺんから頭の丸みにそって下り、耳の高さから肩へたれる。顔の前はあける。"""
+    import random as _r
+    rr = _r.Random(seed)
+    c = Vector((0.0, 0.004, 0.935))
+    rad = Vector((0.060, 0.066, 0.068))
+    bm = bmesh.new()
+    for k in range(n):
+        phi = math.radians(rr.uniform(38, 322))           # 0＝顔の正面（+y）。顔の前（±38度）はあける
+        el0 = math.radians(rr.uniform(55, 85))
+        el1 = math.radians(rr.uniform(-25, -5))
+        z_end = rr.uniform(0.80, 0.85) if abs(math.degrees(phi) - 180) > 70 else rr.uniform(0.79, 0.83)
+        pts = []
+        for i in range(8):                                 # 頭の丸みにそって
+            el = el0 + (el1 - el0) * i / 7
+            d = Vector((math.sin(phi) * math.cos(el), math.cos(phi) * math.cos(el), math.sin(el)))
+            pts.append(c + Vector((d.x * rad.x, d.y * rad.y, d.z * rad.z)) * 1.07)
+        last = pts[-1]
+        out = Vector((last.x - c.x, last.y - c.y, 0)).normalized()
+        steps = 8
+        for i in range(1, steps + 1):                      # 肩へたれる（少し外へふくらみ、ゆるくうねる）
+            u = i / steps
+            z = last.z + (z_end - last.z) * u
+            w = 0.006 * math.sin(u * 5 + k)
+            pts.append(Vector((last.x, last.y, z)) + out * (0.012 * math.sin(u * math.pi * 0.8) + 0.004 * u) +
+                       Vector((w, 0, 0)))
+        rings = []
+        for i, p in enumerate(pts):
+            t = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+            t.normalize()
+            a = t.orthogonal().normalized()
+            b = t.cross(a).normalized()
+            r = 0.0075 * (1 - 0.8 * i / (len(pts) - 1)) + 0.0012
+            rings.append([bm.verts.new(p + (a * math.cos(j * 2 * math.pi / 5) + b * math.sin(j * 2 * math.pi / 5)) * r) for j in range(5)])
+        for i in range(len(rings) - 1):
+            for j in range(5):
+                bm.faces.new((rings[i][j], rings[i][(j + 1) % 5], rings[i + 1][(j + 1) % 5], rings[i + 1][j]))
+    me = bpy.data.meshes.new("long_hair")
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def add_long_hair(g, seed=0):
+    """巨人 g（HYGiant）に長い髪をつける（頭の骨にくっつける）。"""
+    arm = g.root
+    hb = arm.data.bones["head"]
+    R = hb.matrix_local.to_3x3().inverted()
+    tail = hb.matrix_local @ Vector((0, hb.length, 0))
+    me = _long_hair_mesh(seed)
+    for v in me.vertices:
+        v.co = R @ (v.co - tail)
+    me.materials.append(hair_mat())
+    o = bpy.data.objects.new(f"{arm.name}_hair", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    o.parent_type = 'BONE'
+    o.parent_bone = "head"
+    o.matrix_parent_inverse = Matrix.Identity(4)
+    o.location = (0, 0, 0)
+    return o

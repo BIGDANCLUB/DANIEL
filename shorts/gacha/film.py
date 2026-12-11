@@ -297,7 +297,7 @@ def pull(machine_xy, s, kind, f_turn, f_drop, f_open, nf, name, hd, rot=0.0, bea
 
 def light_beam(p, f0, nf, kind="rainbow", h=8.0, r_=0.4, dur=None, name=None):
     """カプセルから立ちのぼる光の柱。"""
-    m = rainbow_mat("beam_rb", "Z", 2.0 / max(1.0, h / 4), 1.6) if kind == "rainbow" else W.mat("beam_gold", (0.10, 0.06, 0.0), 0.9, emit=GOLD,
+    m = rainbow_mat("beam_rb", "Z", 2.0, 1.6) if kind == "rainbow" else W.mat("beam_gold", (0.10, 0.06, 0.0), 0.9, emit=GOLD,
                                                                                                     emit_strength=2.0)
     o = F._cyl(r_, r_ * 1.6, h, (p[0], p[1], p[2] + h / 2), m, verts=24)
     o.name = name or f"beam{f0}_{int(p[0] * 10)}"
@@ -551,8 +551,7 @@ def g04_hazure(nf):
         sg.keyframe_insert("scale", frame=f)
     bubble("…え", lambda f: (0.35, -0.55, 2.2), f_open + 18, nf + 1, (2.2, -2.0, 1.6), h=0.3, nf=nf)
     for k in range(8):
-        side = -1 if k % 2 == 0 else 1
-        x, y = side * (1.3 + 0.4 * (k // 2)), -1.0 - 0.5 * (k // 2)
+        x, y = -1.6 - 0.7 * (k % 2), 0.6 - 0.8 * (k // 2)
         person((x, y, 0), face_to((x, y), (mx, my)) + 160 * (k % 3 == 0), seed=1410 + k, look=worker(r, r.choice(["worried", "neutral"])),
                arms=r.choice(["down", "cheek"]))
     track_cam(lambda f: lerp3((2.2, -2.0, 1.6), (1.6, -1.4, 1.5), smooth(f / nf)), lambda f: (0.0, 0.0, 1.25), 1, nf, 24)
@@ -589,7 +588,7 @@ def g05_dopa(nf):
         b.rotation_euler = (math.radians(80), 0, 0)
     rainbow_lights(nf, center=(0.0, 0.0), rad=(3.0, 3.0), z=2.9, power=10000, speed=3.0)
     fast_rain(nf, area=((-5, 5), (-8, 4)), top=3.0, n=240, seed=1502)
-    track_cam(lambda f: lerp3((4.6, -4.0, 3.4), (3.6, -2.6, 2.8), smooth(f / nf)), lambda f: lerp3((-0.5, -2.0, 1.2), (0, 0.8, 1.5), smooth(f / nf)),
+    track_cam(lambda f: lerp3((4.6, -4.4, 2.6), (3.6, -3.0, 2.4), smooth(f / nf)), lambda f: lerp3((-0.5, -2.0, 1.2), (0, 0.8, 1.5), smooth(f / nf)),
               1, nf, 20)
     fill((2.0, -3.0, 2.6), (0, -1.0, 1.4), power=250, size=5)
     return nf

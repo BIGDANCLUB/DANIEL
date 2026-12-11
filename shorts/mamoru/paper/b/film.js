@@ -44,7 +44,7 @@ const drive = (pts) => (t) => {
 };
 
 /** 黒いコートの男（影）：path でうしろをつけてくる */
-const follower = (w, at) => { const m = w.man(at, Math.PI / 2); m.pose = 'seat'; return m; };      // 立ち姿の影（押す形に見えないように）
+const follower = (w, at) => { const m = w.man(at, Math.PI / 2); m.pose = 'follow'; return m; };    // 腕を下ろした横向きの影（つかむ形に見えないように）
 
 const SC = {
   // ---- 0 つかみ：うしろをふり返る（G4 の寄り；表I が届いたら I1） ----

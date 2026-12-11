@@ -189,7 +189,7 @@ def h00_open(nf):
         dd = r.choice([-1, 1])
         sp = r.uniform(0.7, 1.1)
         way = [(1, x0, y0), (nf, x0 + r.uniform(-0.6, 0.6), y0 + dd * sp * nf / FPS)]
-        a, _ = actor(400 + k, worker(r, r.choice(["worried", "angry", "neutral"])), way, nf, period=8)
+        a = actor(400 + k, worker(r, r.choice(["worried", "angry", "neutral"])), way, nf, period=8)
         if abs(x0) < 6 and -2 < y0 < 8:
             near.append((a, way))
     # 文句のふきだし（色とりどり）

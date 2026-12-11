@@ -1,0 +1,74 @@
+"""MI-001 第2版「布団から出れない時の便利グッズ5選」。
+参考動画8本（items/ref/REPORT.md）に合わせた形：
+- 1文ごとに声を作り、次の文へすぐ移る（GAP 0.06、グッズの変わり目だけ 0.2）。話す速さは早め。
+- ため口・標準語。語尾の「よ」は使わない。発売時期は声でも言う。値段は字幕だけ。
+- 1つのグッズは「悩み → 番号・発売・名前 → 使う動き → 良い点」。1文に1カット以上、映像は使っている所がほとんど。
+- 0秒は悩みの一言（hook）、約1秒でタイトル。
+shot：その文で見せる画（film / compose 側で使う）。"""
+
+TITLE_CALL = "布団から出れない時の便利グッズ5選"
+HOOK = "さむっ…布団から出られない"
+
+G = 0.2   # グッズの変わり目の間
+LINES = [
+    # 1 抱き枕
+    dict(scene="s01", n=1, shot="K1", text="布団、/なかなかあったまらない"),
+    dict(scene="s01", n=1, shot="page", text="1つ目、/今年9月に出た、/人肌にあったまる抱き枕"),
+    dict(scene="s01", n=1, shot="L1", text="温度は3段階"),
+    dict(scene="s01", n=1, shot="L2", text="4時間で/勝手に切れるから、"),
+    dict(scene="s01", n=1, shot="K2", text="寝落ちしても安心", gap=G),
+    # 2 ポッケ
+    dict(scene="s02", n=2, shot="K5", text="スマホを触ると、/手が冷たい"),
+    dict(scene="s02", n=2, shot="page", text="2つ目、/今年10月に出た、/おなかにつけるヒーター"),
+    dict(scene="s02", n=2, shot="L3", text="ポケットに/手を入れたまま、"),
+    dict(scene="s02", n=2, shot="L4", text="スマホが使える"),
+    dict(scene="s02", n=2, shot="K3", text="おなかも手も/ぽかぽか", gap=G),
+    # 3 アームスタンド
+    dict(scene="s03", n=3, shot="K5", text="寝転がってスマホ、/腕がつらい"),
+    dict(scene="s03", n=3, shot="page", text="3つ目、/今年7月に出た、/ベッドにつける/アームスタンド"),
+    dict(scene="s03", n=3, shot="L5", text="ふちに/はさむだけで、"),
+    dict(scene="s03", n=3, shot="L6", text="画面が/ちょうどいい所に"),
+    dict(scene="s03", n=3, shot="K6", text="もう/手で持たなくていい", gap=G),
+    # 4 XRグラス
+    dict(scene="s04", n=4, shot="I6", text="もっと大きい画面で/見たい"),
+    dict(scene="s04", n=4, shot="page", text="4つ目、/今年8月に出た/XRグラス"),
+    dict(scene="s04", n=4, shot="L7", text="かけて/つなぐだけで、"),
+    dict(scene="s04", n=4, shot="L8", text="寝たまま/目の前が大画面"),
+    dict(scene="s04", n=4, shot="K7", text="重さは/たった63グラム", gap=G),
+    # 5 スマートリモコン
+    dict(scene="s05", n=5, shot="K1", text="でも、/いつかは起きないと"),
+    dict(scene="s05", n=5, shot="page", text="5つ目、/先月出たばかりの/スマートリモコン"),
+    dict(scene="s05", n=5, shot="L9", text="布団の中から/話しかけるだけで、"),
+    dict(scene="s05", n=5, shot="ac", text="エアコンがつく"),
+    dict(scene="s05", n=5, shot="K9", text="起きる前に、/部屋をあっためておける", gap=G),
+    # まとめ
+    dict(scene="s06", shot="sum", text="全部、/布団から出ずに使える"),
+    dict(scene="s06", shot="sum", text="どれがほしい？"),
+]
+READ = {"XR": "エックスアール"}
+
+SPEAKER = 0          # 四国めたん あまあま（固定）
+SPEED = 1.38
+PITCH = 0.0
+INTONATION = 1.15
+LEAD = 0.0
+GAP = 0.06
+TAIL = 0.6
+ITEMS = [
+    dict(n=1, maker="サンコー", name="推しの温もり抱き枕", model="DKMH26AWH", price="7,980円", price_tag="参考価格", when="2026年9月発売",
+         points=["長さ160cm", "約32・36・42℃の3段階", "4時間で自動オフ"],
+         look="白い長い抱き枕（160×32cm、厚さ20cm）。端からUSB-Cのコードがモバイルバッテリーへ。市販の抱き枕カバーをかけられる"),
+    dict(n=2, maker="サンコー", name="おなかぽかぽかポッケ", model="PKPC26AGY", price="6,980円", price_tag="参考価格", when="2026年10月発売",
+         points=["おなかと手の甲の2か所", "ボタンでポケットに", "ひざかけ・枕にも"],
+         look="ふわもこの小さいブランケットにベルト。腰に巻き、ボタンを留めると手を入れるポケットになる。色は灰色（型番のGYより。要確認）"),
+    dict(n=3, maker="エレコム", name="Zアーム型スタンド/ベッドサイド", model="TB-WDSZARMT", price=None, price_tag=None, when="2026年7月発売",
+         points=["ベッドにクランプでとめる", "たて・よこ どちらも", "4.6〜13インチ"],
+         look="Z字に折れる細いアーム。根元は金属のクランプ、先はボールジョイントのホルダー。黒と白"),
+    dict(n=4, maker="VITURE", name="VITURE Pro 2", model="", price="49,880円", price_tag="参考価格", when="2026年8月発売",
+         points=["63gと軽い", "対応スマホなどにつなぐ", "視度調整つき"],
+         look="サングラスのような黒い細いフレームのメガネ。つるの先からUSB-Cのコード"),
+    dict(n=5, maker="SwitchBot", name="SwitchBot ハブ4", model="", price="19,980円", price_tag="定価", when="2026年11月発売",
+         points=["話しかけて家電を操作", "2.8インチの画面", "ダイヤルで温度調整"],
+         look="黒い本体（12.6×9.4×3.8cm）を机に斜めに置く。前に2.8インチの画面と回すダイヤル、ボタン"),
+]
+NOTE = "値段は2026年12月10日時点の発表・報道より"

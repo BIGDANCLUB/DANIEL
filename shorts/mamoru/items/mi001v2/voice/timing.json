@@ -1,0 +1,552 @@
+{
+ "total": 45.04,
+ "lines": [
+  {
+   "scene": "s01",
+   "n": 1,
+   "shot": "K1",
+   "text": "布団、/なかなかあったまらない",
+   "start": 0.0,
+   "dur": 1.664,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_00.wav",
+   "caps": [
+    {
+     "text": "布団",
+     "t": 0.0
+    },
+    {
+     "text": "なかなかあったまらない",
+     "t": 0.608
+    }
+   ],
+   "reading": "フトン、ナカナカアッタマラナイ"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "shot": "page",
+   "text": "1つ目、/今年9月に出た、/人肌にあったまる抱き枕",
+   "start": 1.724,
+   "dur": 3.125,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_01.wav",
+   "caps": [
+    {
+     "text": "1つ目",
+     "t": 1.724
+    },
+    {
+     "text": "今年9月に出た",
+     "t": 2.355
+    },
+    {
+     "text": "人肌にあったまる抱き枕",
+     "t": 3.492
+    }
+   ],
+   "reading": "ヒトツメ、コトシクガツニデタ、ヒトハダニアッタマルダキマクラ"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "shot": "L1",
+   "text": "温度は3段階",
+   "start": 4.909,
+   "dur": 0.939,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_02.wav",
+   "caps": [
+    {
+     "text": "温度は3段階",
+     "t": 4.909
+    }
+   ],
+   "reading": "オンドワサンダンカイ"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "shot": "L2",
+   "text": "4時間で/勝手に切れるから、",
+   "start": 5.908,
+   "dur": 1.301,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_03.wav",
+   "caps": [
+    {
+     "text": "4時間で",
+     "t": 5.908
+    },
+    {
+     "text": "勝手に切れるから",
+     "t": 6.376
+    }
+   ],
+   "reading": "ヨジカンデカッテニキレルカラ"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "shot": "K2",
+   "text": "寝落ちしても安心",
+   "gap": 0.2,
+   "start": 7.269,
+   "dur": 0.939,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_04.wav",
+   "caps": [
+    {
+     "text": "寝落ちしても安心",
+     "t": 7.269
+    }
+   ],
+   "reading": "ネオチシテモアンシン"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "shot": "K5",
+   "text": "スマホを触ると、/手が冷たい",
+   "start": 8.408,
+   "dur": 1.771,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_05.wav",
+   "caps": [
+    {
+     "text": "スマホを触ると",
+     "t": 8.408
+    },
+    {
+     "text": "手が冷たい",
+     "t": 9.553
+    }
+   ],
+   "reading": "スマホオサワルト、テガツメタイ"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "shot": "page",
+   "text": "2つ目、/今年10月に出た、/おなかにつけるヒーター",
+   "start": 10.239,
+   "dur": 2.987,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_06.wav",
+   "caps": [
+    {
+     "text": "2つ目",
+     "t": 10.239
+    },
+    {
+     "text": "今年10月に出た",
+     "t": 10.87
+    },
+    {
+     "text": "おなかにつけるヒーター",
+     "t": 12.115
+    }
+   ],
+   "reading": "フタツメ、コトシジュウガツニデタ、オナカニツケルヒイタア"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "shot": "L3",
+   "text": "ポケットに/手を入れたまま、",
+   "start": 13.285,
+   "dur": 1.152,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_07.wav",
+   "caps": [
+    {
+     "text": "ポケットに",
+     "t": 13.285
+    },
+    {
+     "text": "手を入れたまま",
+     "t": 13.749
+    }
+   ],
+   "reading": "ポケットニテオイレタママ"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "shot": "L4",
+   "text": "スマホが使える",
+   "start": 14.497,
+   "dur": 0.864,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_08.wav",
+   "caps": [
+    {
+     "text": "スマホが使える",
+     "t": 14.497
+    }
+   ],
+   "reading": "スマホガツカエル"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "shot": "K3",
+   "text": "おなかも手も/ぽかぽか",
+   "gap": 0.2,
+   "start": 15.421,
+   "dur": 1.056,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_09.wav",
+   "caps": [
+    {
+     "text": "おなかも手も",
+     "t": 15.421
+    },
+    {
+     "text": "ぽかぽか",
+     "t": 15.972
+    }
+   ],
+   "reading": "オナカモテモポカポカ"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "shot": "K5",
+   "text": "寝転がってスマホ、/腕がつらい",
+   "start": 16.677,
+   "dur": 1.696,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_10.wav",
+   "caps": [
+    {
+     "text": "寝転がってスマホ",
+     "t": 16.677
+    },
+    {
+     "text": "腕がつらい",
+     "t": 17.846
+    }
+   ],
+   "reading": "ネコロガッテスマホ、ウデガツライ"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "shot": "page",
+   "text": "3つ目、/今年7月に出た、/ベッドにつける/アームスタンド",
+   "start": 18.433,
+   "dur": 3.221,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_11.wav",
+   "caps": [
+    {
+     "text": "3つ目",
+     "t": 18.433
+    },
+    {
+     "text": "今年7月に出た",
+     "t": 19.072
+    },
+    {
+     "text": "ベッドにつける",
+     "t": 20.378
+    },
+    {
+     "text": "アームスタンド",
+     "t": 20.996
+    }
+   ],
+   "reading": "ミッツメ、コトシシチガツニデタ、ベッドニツケルアアムスタンド"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "shot": "L5",
+   "text": "ふちに/はさむだけで、",
+   "start": 21.715,
+   "dur": 0.928,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_12.wav",
+   "caps": [
+    {
+     "text": "ふちに",
+     "t": 21.715
+    },
+    {
+     "text": "はさむだけで",
+     "t": 21.987
+    }
+   ],
+   "reading": "フチニハサムダケデ"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "shot": "L6",
+   "text": "画面が/ちょうどいい所に",
+   "start": 22.703,
+   "dur": 1.237,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_13.wav",
+   "caps": [
+    {
+     "text": "画面が",
+     "t": 22.703
+    },
+    {
+     "text": "ちょうどいい所に",
+     "t": 23.094
+    }
+   ],
+   "reading": "ガメンガチョオドイイトコロニ"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "shot": "K6",
+   "text": "もう/手で持たなくていい",
+   "gap": 0.2,
+   "start": 24.0,
+   "dur": 1.088,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_14.wav",
+   "caps": [
+    {
+     "text": "もう",
+     "t": 24.0
+    },
+    {
+     "text": "手で持たなくていい",
+     "t": 24.182
+    }
+   ],
+   "reading": "モオテデモタナクテイイ"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "shot": "I6",
+   "text": "もっと大きい画面で/見たい",
+   "start": 25.288,
+   "dur": 1.312,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_15.wav",
+   "caps": [
+    {
+     "text": "もっと大きい画面で",
+     "t": 25.288
+    },
+    {
+     "text": "見たい",
+     "t": 26.246
+    }
+   ],
+   "reading": "モットオオキイガメンデミタイ"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "shot": "page",
+   "text": "4つ目、/今年8月に出た/XRグラス",
+   "start": 26.66,
+   "dur": 2.539,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_16.wav",
+   "caps": [
+    {
+     "text": "4つ目",
+     "t": 26.66
+    },
+    {
+     "text": "今年8月に出た",
+     "t": 27.31
+    },
+    {
+     "text": "XRグラス",
+     "t": 28.26
+    }
+   ],
+   "reading": "ヨッツメ、コトシハチガツニデタエックスアアルグラス"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "shot": "L7",
+   "text": "かけて/つなぐだけで、",
+   "start": 29.259,
+   "dur": 0.907,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_17.wav",
+   "caps": [
+    {
+     "text": "かけて",
+     "t": 29.259
+    },
+    {
+     "text": "つなぐだけで",
+     "t": 29.543
+    }
+   ],
+   "reading": "カケテツナグダケデ"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "shot": "L8",
+   "text": "寝たまま/目の前が大画面",
+   "start": 30.225,
+   "dur": 1.344,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_18.wav",
+   "caps": [
+    {
+     "text": "寝たまま",
+     "t": 30.225
+    },
+    {
+     "text": "目の前が大画面",
+     "t": 30.631
+    }
+   ],
+   "reading": "ネタママメノマエガダイガメン"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "shot": "K7",
+   "text": "重さは/たった63グラム",
+   "gap": 0.2,
+   "start": 31.629,
+   "dur": 1.515,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_19.wav",
+   "caps": [
+    {
+     "text": "重さは",
+     "t": 31.629
+    },
+    {
+     "text": "たった63グラム",
+     "t": 31.998
+    }
+   ],
+   "reading": "オモサワタッタロクジュウサングラム"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "shot": "K1",
+   "text": "でも、/いつかは起きないと",
+   "start": 33.344,
+   "dur": 1.461,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_20.wav",
+   "caps": [
+    {
+     "text": "でも",
+     "t": 33.344
+    },
+    {
+     "text": "いつかは起きないと",
+     "t": 33.875
+    }
+   ],
+   "reading": "デモ、イツカワオキナイト"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "shot": "page",
+   "text": "5つ目、/先月出たばかりの/スマートリモコン",
+   "start": 34.865,
+   "dur": 2.325,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_21.wav",
+   "caps": [
+    {
+     "text": "5つ目",
+     "t": 34.865
+    },
+    {
+     "text": "先月出たばかりの",
+     "t": 35.554
+    },
+    {
+     "text": "スマートリモコン",
+     "t": 36.434
+    }
+   ],
+   "reading": "イツツメ、センゲツデタバカリノスマアトリモコン"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "shot": "L9",
+   "text": "布団の中から/話しかけるだけで、",
+   "start": 37.251,
+   "dur": 1.525,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_22.wav",
+   "caps": [
+    {
+     "text": "布団の中から",
+     "t": 37.251
+    },
+    {
+     "text": "話しかけるだけで",
+     "t": 37.937
+    }
+   ],
+   "reading": "フトンノナカカラハナシカケルダケデ"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "shot": "ac",
+   "text": "エアコンがつく",
+   "start": 38.836,
+   "dur": 0.693,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_23.wav",
+   "caps": [
+    {
+     "text": "エアコンがつく",
+     "t": 38.836
+    }
+   ],
+   "reading": "エアコンガツク"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "shot": "K9",
+   "text": "起きる前に、/部屋をあっためておける",
+   "gap": 0.2,
+   "start": 39.589,
+   "dur": 1.92,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_24.wav",
+   "caps": [
+    {
+     "text": "起きる前に",
+     "t": 39.589
+    },
+    {
+     "text": "部屋をあっためておける",
+     "t": 40.497
+    }
+   ],
+   "reading": "オキルマエニ、ヘヤオアッタメテオケル"
+  },
+  {
+   "scene": "s06",
+   "shot": "sum",
+   "text": "全部、/布団から出ずに使える",
+   "start": 41.709,
+   "dur": 1.899,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_25.wav",
+   "caps": [
+    {
+     "text": "全部",
+     "t": 41.709
+    },
+    {
+     "text": "布団から出ずに使える",
+     "t": 42.437
+    }
+   ],
+   "reading": "ゼンブ、フトンカラデズニツカエル"
+  },
+  {
+   "scene": "s06",
+   "shot": "sum",
+   "text": "どれがほしい？",
+   "start": 43.668,
+   "dur": 0.768,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_26.wav",
+   "caps": [
+    {
+     "text": "どれがほしい？",
+     "t": 43.668
+    }
+   ],
+   "reading": "ドレガホシイ"
+  }
+ ]
+}

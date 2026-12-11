@@ -98,7 +98,7 @@ def build(name):
             c["t"] = round(t + c["t"], 3)
         timing.append(dict(L, start=round(t, 3), dur=round(d, 3), wav=p, caps=caps, reading="".join(m for m, _ in ms)))
         print(f"{k:02d} {d:5.2f}s  " + "".join(m for m, _ in ms), flush=True)
-        t += d + S.GAP + (getattr(S, "PAUSE_AFTER_DEMO", 0.0) if L["text"].rstrip("、。").endswith("でも") else 0.0)
+        t += d + L.get("gap", S.GAP) + (getattr(S, "PAUSE_AFTER_DEMO", 0.0) if L["text"].rstrip("、。").endswith("でも") else 0.0)
     total = round(t - S.GAP + S.TAIL, 2)
     json.dump(dict(total=total, lines=timing), open(os.path.join(out, "timing.json"), "w"), ensure_ascii=False, indent=1)
     nchar = sum(len(re.sub("[/、。]", "", L["text"])) for L in S.LINES)

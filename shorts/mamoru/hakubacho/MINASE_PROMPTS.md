@@ -529,6 +529,22 @@ Framing in every panel: full body, the same scale. Arms and hands never cover he
 9. Front view, standing tall with a bright smile, giving a thumbs-up.
 ```
 
+### 表L 手元のアップ（3×3）※MI-001 第2版：参考動画どおり「グッズを使っている手元」を中心に映す用
+三面図と、表Iの絵（パジャマ）を参考画像としてつける。どのコマも水無瀬の手元のアップで、顔は入らない。白いかけぶとんの面が下に入る（切り抜いて紙のふとんの上に置く）。
+```
+Use the attached images as the exact reference (character sheet + the pajama upper-body illustration for art style and outfit). Draw ONE image: a 3x3 grid of 9 close-up panels of the same original character, Minase: only her hands and forearms are shown (no face), slim feminine hands with short natural nails, wearing the soft dusty-blue fleece pajama top with long sleeves and white piping at the cuffs, exactly as in the reference. Same clean anime illustration style, clear dark outlines, soft cel shading.
+Every panel is a close-up seen from slightly above, as if from her own point of view in bed: a thick plain white fluffy duvet surface fills the bottom of each panel, and the item and her hands are on or just above it. Draw every item close to the real product described. Plain pure white background above the duvet, plain white gaps between panels, no text, no numbers, no logos, no borders, no other people.
+1. Her right hand pressing the small button of a little white controller on the USB cable of a long plain white body pillow; the pillow lies on the duvet and glows with a soft warm orange light inside.
+2. Her arm hugging the long plain white body pillow on the duvet, the pillow's USB-C cable running to a small black mobile battery lying beside it, a soft warm glow.
+3. A fluffy light-grey heated blanket pouch belted on top of the duvet like a muff with buttons along its top edge; both her hands are sliding into its open pocket.
+4. Both her hands inside the fluffy light-grey pouch's pocket, only her fingers and a smartphone peeking out of the top, her thumbs tapping the phone screen.
+5. Her hand tightening the round knob of a small black metal clamp onto the wooden edge of the bed frame beside the duvet; a thin black Z-shaped arm rises from the clamp.
+6. A smartphone held in the air above the duvet by the thin black Z-shaped arm stand (ball-joint phone holder), showing a colorful video; her two relaxed empty hands resting on the duvet below it.
+7. Her hands holding sleek black sunglasses-style smart glasses with dark blue-tinted lenses, a thin USB-C cable from the end of one temple plugged into a smartphone lying on the duvet.
+8. Point of view through the smart glasses: the thin black frame edges of the glasses at the panel edges, a huge glowing floating screen showing a colorful anime-style landscape in the air above the white duvet, the tips of her feet as bumps under the duvet far below.
+9. Only her hand and the top of her head (black hair, bangs) peeking out from under the duvet edge, her index finger pointing at a small black smart-home hub standing on the duvet beside the pillow: a rounded black box whose screen shows two big round white cartoon eyes, with a large round silver dial on its front.
+```
+
 ### 表K ふとんの中で使う（3×3）※MI-001 のコンセプト「自分のベッドの、ふとんの中にいながら使う」用
 三面図と、表Iの絵を参考画像としてつける。どのコマも、白いかけぶとんが下に入る（切り抜くとき、ふとんごと使う）。
 ```

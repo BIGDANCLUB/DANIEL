@@ -490,3 +490,59 @@ Framing: upper body from the waist up, front view, facing the viewer, the top of
 Pose: a bright, happy, confident smile with one eye closed in a cheerful wink, one hand making a peace sign beside her face, the other hand holding up her smartphone at her shoulder, as if saying "I found it!".
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no snow, no scenery, no other people, no ground shadow.
 ```
+
+
+---
+
+## MM-005 もしも別班に尾行されたら（ドラマの話題をきっかけにした「もしも」の回）
+ドラマの人物・絵・ロゴ・音楽は使わない。水無瀬のオリジナルの絵だけで作る。
+
+### 表I 腰から上（3×3）
+三面図と、2話の腰から上の絵（A の表）を参考画像としてつける。
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy skirt with thin navy belt and small gold square buckle). Keep her face, hair, outfit and the art style identical to the reference upper-body illustration in every panel. She is very cute and charming, with rich, lively expressions.
+Framing in every panel: upper body from the waist up, the same size and position in each panel. Arms and hands never cross over or cover her chest; the red knit top stays clearly visible. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow.
+1. Front three-quarter view, glancing back over her shoulder with nervous, suspicious eyes, as if hearing footsteps behind her.
+2. Front view, eyes moving sideways in sudden realization, as if she just saw someone reflected in a shop window, lips slightly parted.
+3. Front view, smartphone held to her ear, urgent serious face, as if calling the police.
+4. Front three-quarter view, leaning forward and speaking quietly with one hand beside her mouth, as if telling a shop clerk "I'm being followed".
+5. Front view, writing in a small notebook with a pen at chest height, careful and serious.
+6. Front view, a sharp, cool confident look with a slight smirk, one eyebrow raised, like a clever spy.
+7. Front view, serious determined face, one index finger raised, as if saying "one important point".
+8. Front view, one palm held out firmly toward the viewer, shaking her head "No!", serious.
+9. Front view, a gentle reassuring smile with a small nod, hands relaxed at her sides.
+```
+
+### 表J 全身（3×3）
+```
+Use the attached images as the exact reference (character sheet + the upper-body illustration for art style). Draw ONE image: a 3x3 grid of 9 panels of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings; red sleeveless halter-neck ribbed knit top with high collar and navy trim, high-waisted navy flared midi skirt with thin navy belt and small gold square buckle, brown short ankle boots). Keep her face, hair, outfit and the art style identical to the reference in every panel. Very cute and charming, rich expressions.
+Framing in every panel: full body, the same scale, feet near the bottom of each panel. Arms and hands never cover her chest. Any side view faces RIGHT. Plain pure white background, plain white gaps between panels, no text, no numbers, no borders, no scenery, no other people, no ground shadow.
+1. Exact side view, walking to the right at night, glancing back over her shoulder, tense.
+2. Exact side view, walking quickly to the right with long strides, holding her bag strap, determined.
+3. Front three-quarter view facing right, standing still and looking sideways into an invisible shop window, checking behind her in the reflection, alert.
+4. Front three-quarter view facing right, peeking carefully around an invisible corner, one hand on the corner wall height.
+5. Exact side view facing right, pushing an invisible shop door open with one hand, stepping in, relieved.
+6. Front view, standing and talking seriously to someone on her right, hands clasped in front of her waist.
+7. Front view, standing at the curb with one arm raised high to hail a taxi, other hand holding her bag.
+8. Front view, standing, holding her smartphone to her ear, calling for help, serious and calm.
+9. Front view, standing tall with a confident bright smile, giving a thumbs-up.
+```
+
+### 冒頭タイトル用・冬バージョン3（K01w・K02w、1枚ずつ別に出す）
+冬のスパイ風のおしゃれな服：前を開けた黒いロングのトレンチコート（ベルト付き）、黒い細いタートルネック、黒い手袋、丸いサングラス。胸の谷間は出さない。
+
+**K01w（疑問・悩む）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish winter "spy" look: a long black belted wool trench coat worn open, a black fine-knit turtleneck, slim black gloves, round dark sunglasses (pushed up on her head or held in hand as stated), small blue diamond drop earrings. No cleavage. Very cute, cool, fashionable and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of her head near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: lowering her round sunglasses with one finger to peek over them, glancing sideways and back with suspicious narrowed eyes, head slightly tilted, lips pursed, a puzzled "is someone following me?" expression. The other hand holds her smartphone at chest height.
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no logos, no scenery, no other people, no ground shadow.
+```
+
+**K02w（明るく解決・喜ぶ）**
+```
+Use the attached character sheet as the exact reference for her face and hair. Draw ONE upper-body illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes). Outfit for this illustration only, a stylish winter "spy" look: a long black belted wool trench coat worn open, a black fine-knit turtleneck, slim black gloves, round dark sunglasses (pushed up on her head or held in hand as stated), small blue diamond drop earrings. No cleavage. Very cute, cool, fashionable and charming.
+Framing: upper body from the waist up, front view, facing the viewer, the top of her head near the top of the image and the waist at the bottom edge. Her arms and hands never cover her chest.
+Pose: a bright, confident, playful smile with one eye closed in a wink, holding her round sunglasses in one hand beside her face, the other hand making a peace sign, as if saying "I lost them!".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background, no text, no logos, no scenery, no other people, no ground shadow.
+```

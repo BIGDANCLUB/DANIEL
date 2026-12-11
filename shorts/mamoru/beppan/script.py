@@ -5,26 +5,24 @@ LINES = [
     dict(scene="s01_open", text="帰り道、/うしろの足音が/ずっと/同じ速さで/ついてくる"),
     dict(scene="s02_glass", text="お店のガラスに/映ったのは、/さっき駅にいた/黒いコートの男"),
     dict(scene="s02b_stop", text="わたしが止まると、/男も/止まった"),
-    dict(scene="s03_case", text="もしも、/相手が/ドラマの/「別班」のような/プロだったら？", red=True),
-    dict(scene="s04_after", text="プロの尾行は、/人をかえ、/距離をかえて、/気づかれないように/続く"),
-    dict(scene="s04b_real", text="現実でも、/ストーカーの相談は/年に/約2万件。/他人ごとじゃない"),
+    dict(scene="s03_case", text="もしも、/相手が/ドラマの/「別班」のような/尾行の達人だったら？", red=True),
+    dict(scene="s04_after", text="達人は、/3人で交代し、/距離も服も変えて、/気づかれずに/ついてくる"),
+    dict(scene="s04b_real", text="ふつうに走って逃げても、/すぐに/見つかってしまう"),
     dict(scene="s05_rewind", text="", rewind=1.8),
-    dict(scene="s06_check", text="ふり返るより、/お店のガラスや/カーブミラーで/うしろを見る"),
-    dict(scene="s06b_phone", text="スマホを見るふりをして、/カメラで/うしろを映す"),
-    dict(scene="s07_turn", text="角を/2回/曲がっても/ついてきたら、/尾行のうたがい"),
-    dict(scene="s07b_cross", text="道を/わたって/反対側へ。/同じ動きなら/要注意"),
-    dict(scene="s08_store", text="家には/帰らない。/コンビニや/明るいお店に/入る"),
-    dict(scene="s08b_help", text="店員さんに/「つけられています」と/伝える"),
-    dict(scene="s09_call", text="危ないと思ったら、/すぐ/110番"),
-    dict(scene="s09b_buzzer", text="防犯ブザーは、/すぐ鳴らせる所に/つけておく"),
-    dict(scene="s09c_line", text="家族に/電話を/つないだまま/歩く"),
-    dict(scene="s10_taxi", text="帰りは/タクシーか、/家族に/迎えに来てもらう"),
+    dict(scene="s06_check", text="まずは確認。/ふり返らずに、/お店のガラスや/ミラーで見る"),
+    dict(scene="s06b_route", text="プロも使う/「確認ルート」。/わざと遠回りして、/同じ顔が何度も出るかを見る"),
+    dict(scene="s07_turn", text="角を2回曲がって、/人の少ない一本道へ。/ついてくる人は/かくれられない"),
+    dict(scene="s08_store", text="出口が/2つ以上ある、/大きなお店や/駅ビルに入る"),
+    dict(scene="s08b_coat", text="中で/髪をまとめて、/帽子をかぶり、/見た目を変える"),
+    dict(scene="s08c_exit", text="入った所とは/ちがう出口から、/すばやく出る"),
+    dict(scene="s09_call", text="それでも危ないと/思ったら、/すぐ/110番"),
+    dict(scene="s10_taxi", text="家は/知られちゃダメ。/タクシーか、/家族の迎えで帰る"),
     dict(scene="s11_record", text="つきまといが続くなら、/日時と場所を/メモして/警察に相談"),
-    dict(scene="s12_face", text="相手が/プロでも、/守り方は同じ。/あなたなら"),
+    dict(scene="s12_face", text="相手が/達人でも、/逃げ道はある。/あなたなら"),
     dict(scene="s13_loop", text="うしろの人、/気づけますか？"),
 ]
-READ = {"別班": "べっぱん", "110番": "ひゃくとおばん", "2万件": "にまんけん"}
-REWIND_Q = "どうすれば尾行をまけるのか？"
+READ = {"別班": "べっぱん", "110番": "ひゃくとおばん"}
+REWIND_Q = "どうすれば達人から逃げ切れるのか？"
 
 SPEAKER = 0
 SPEED = 1.22

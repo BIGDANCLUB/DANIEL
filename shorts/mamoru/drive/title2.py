@@ -245,10 +245,15 @@ def main(bg_src, out):
         TH = hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
         hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
         hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
-    x = T.voice()
-    v0 = TH + 0.08
-    vend = v0 + len(x) / SR
-    dur = vend + cfg.get("tail", 0.45)       # 言い終わったら、すぐ本編へ
+    if hk and hk.get("only"):                  # つかみだけ（タイトルの絵なし）で、すぐ本編へ
+        x = np.zeros(1, np.float32)
+        v0 = vend = TH
+        dur = TH + cfg.get("tail", 0.05)
+    else:
+        x = T.voice()
+        v0 = TH + 0.08
+        vend = v0 + len(x) / SR
+        dur = vend + cfg.get("tail", 0.45)       # 言い終わったら、すぐ本編へ
     n = int(round(dur * FPS))
     bg = background(bg_src)
     top = T.BAND_Y1 - 20
@@ -272,9 +277,9 @@ def main(bg_src, out):
     tswap = v0 + (vend - v0) * 0.55             # 解決の顔：読み上げの半ばすぎ（「飲まされない」のあたり）で
     for i in range(n):
         t = i / FPS
-        if hk and t < TH:
+        if hk and (t < TH or hk.get("only")):
             # つかみの画：場面のコマを順に流し、少しずつ寄る。帯の見出しは強い一言
-            f = hfr[min(len(hfr) - 1, int(t / TH * len(hfr)))]
+            f = hfr[min(len(hfr) - 1, int(min(t, TH - 1e-3) / TH * len(hfr)))]
             im = T.grade(Image.open(os.path.join(hk["dir"], f)).convert("RGB").resize((W, H)))
             z0, z1 = hk.get("zoom", (1.0, 1.06))
             z = z0 + (z1 - z0) * t / TH
@@ -363,7 +368,8 @@ def main(bg_src, out):
     a = np.zeros(int(dur * SR))
     ch = chirin()
     c0 = int(TH * SR)                          # チリン：つかみのあと、タイトルが出る時に
-    a[c0:c0 + len(ch)] += ch[:len(a) - c0]
+    if not (hk and hk.get("only")):
+        a[c0:c0 + len(ch)] += ch[:len(a) - c0]
     if hk and hk.get("sfx"):                   # 0.0秒：ユーザーの素材フォルダの効果音（アニメ・ゲーム由来は使わない）
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(HERE, "..", "sfx", hk["sfx"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
         se = np.frombuffer(raw, np.int16).astype(np.float32) / 32768

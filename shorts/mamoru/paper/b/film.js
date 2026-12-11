@@ -108,13 +108,26 @@ const SC = {
     w.useCamera((t) => { const u = ease(t / DUR); return V([lerp(-8, 0, u), 1.5, -3], 0.2, 30, 34, [lerp(-8, 0, u), 1.5, -3]); });
     return { w, start: () => { mi.stand(); ms.forEach((m) => m.stand()); }, actors: [mi, ...ms] };
   },
-  // ---- 4b 現実でもストーカー相談は年に約2万件（交番の前、札は合成で） ----
+  // ---- 4b ふつうに走って逃げても、すぐ見つかる（走る H6 → 男が先回り） ----
   async s04b_real() {
-    const w = await town({ poses: ['M41'], koban: 0, people: [[-12, -6.0], [10, -5.6]] });
-    TW.human(w.H, 2.9, FACADE + 2.8, { h: 3.7, coat: '#1f3a6e', legs: '#1f2a44', hair: '#1f2a44' });
-    const mi = w.minase([-1.4, FACADE + 3.4], 0); mi.pose = 'M41';
-    w.useCamera((t) => PUSH(0.05, 8, 30, [0, FACADE + 4.4, 3.0, 12], [0.2, FACADE + 3.6, 2.8, 9.5])(ease(t / DUR)));
-    return { w, start: () => { mi.stand(); }, actors: [mi] };
+    const w = await town({ poses: ['H6'], people: [[18, -6.0]] });
+    const mi = w.minase([-6, WALK], 0); mi.pose = 'H6';
+    const m1 = follower(w, [-12, WALK - 0.4]), m2 = follower(w, [6, FACADE + 4.2]);
+    mi.path = [[0, -6, WALK], [DUR * 0.7, 2.5, WALK], [DUR, 2.8, WALK]];
+    m1.path = [[0, -12, WALK - 0.4], [DUR, -3, WALK - 0.4]];
+    m2.path = [[0, 9, FACADE + 4.2], [DUR * 0.7, 5.0, WALK - 0.6], [DUR, 4.6, WALK - 0.6]];
+    w.useCamera((t) => Z(lerp(-3, 1.5, ease(t / DUR)), WALK, 0.08, 9, 30, 2.8, 14));
+    return { w, start: () => { mi.stand(); m1.stand(); m2.stand(); }, actors: [mi, m1, m2] };
+  },
+  // ---- 6b 確認ルート：わざと遠回り（上から、ぐるっと回る道すじ。同じ男が2回出る） ----
+  async s06b_route() {
+    const w = await town({ poses: ['H6'], store: 10, people: [] });
+    const mi = w.minase([-10, WALK], 0); mi.pose = 'H6';
+    const m = follower(w, [-18, WALK - 0.4]);
+    mi.path = [[0, -10, WALK], [DUR * 0.3, 0, WALK], [DUR * 0.5, 0, ROAD.near], [DUR * 0.7, -8, ROAD.near], [DUR, -8, WALK]];
+    m.path = [[0, -18, WALK - 0.4], [DUR * 0.45, -2, WALK - 0.4], [DUR * 0.65, -2, ROAD.near - 0.4], [DUR, -6, ROAD.near - 0.4]];
+    w.useCamera((t) => V([-4, 1.0, -0.5], 0.0, 50, 30, [-4, 1.0, -0.5]));
+    return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
   // ---- 6 ふり返るより、ガラスやミラーで（お店の前、H1 仮→J3） ----
   async s06_check() {
@@ -123,13 +136,6 @@ const SC = {
     const m = follower(w, [-3.2, FACADE + 4.6]);
     w.useCamera((t) => RIGHT(1.2, FACADE + 3.4, 0.06, 8, 28, 2.8, 8.8 - 0.6 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
-  },
-  // ---- 6b スマホのカメラでうしろを映す（G5 の寄り；→I 系） ----
-  async s06b_phone() {
-    const w = await town({ poses: ['G5'] });
-    const mi = w.minase([1.0, WALK + 0.6], 0); mi.pose = 'G5';
-    w.useCamera((t) => CU(1.0, WALK + 0.6, 3.15, 2.55 - 0.15 * ease(t / DUR)));
-    return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 7 角を2回曲がる（上から：水無瀬の道すじ、男がついてくる） ----
   async s07_turn() {
@@ -141,17 +147,7 @@ const SC = {
     w.useCamera((t) => V([lerp(-4, 2, ease(t / DUR)), 1.0, -1], 0.0, 48, 26, [lerp(-4, 2, ease(t / DUR)), 1.0, -1]));
     return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
   },
-  // ---- 7b 道をわたって反対側へ ----
-  async s07b_cross() {
-    const w = await town({ poses: ['H6'], people: [[16, -6.0]] });
-    const mi = w.minase([-2, WALK], 0); mi.pose = 'H6';
-    const m = follower(w, [-10, WALK - 0.4]);
-    mi.path = [[0, -2, WALK], [DUR * 0.5, 1, ROAD.edge - 1], [DUR, 6, ROAD.edge - 1]];
-    m.path = [[0, -10, WALK - 0.4], [DUR * 0.4, -7, WALK - 0.4], [DUR * 0.8, -5, ROAD.edge - 1.4], [DUR, -2, ROAD.edge - 1.4]];
-    w.useCamera((t) => V([lerp(-3, 1, ease(t / DUR)), 1.6, 0.5], 0.15, 24, 24, [lerp(-3, 1, ease(t / DUR)), 1.6, 0.5]));
-    return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
-  },
-  // ---- 8 家に帰らず、明るいお店へ（歩いてお店の前へ） ----
+  // ---- 8 出口が2つ以上ある大きなお店へ（歩いてお店の前へ） ----
   async s08_store() {
     const w = await town({ poses: ['H6'], store: 0, people: [[-9, -6.0]] });
     TW.shoppers(w.H, 0, FACADE + 2.4);
@@ -168,6 +164,23 @@ const SC = {
     w.useCamera((t) => PUSH(0.05, 8, 28, [0.6, FACADE + 3.2, 2.9, 10.5], [0.9, FACADE + 3.0, 2.8, 8.4])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
+  // ---- 8b 中で見た目を変える（髪をまとめて帽子：仮 M38 → 表I） ----
+  async s08b_coat() {
+    const w = await town({ poses: ['M38'], store: 0 });
+    TW.shoppers(w.H, 0, FACADE + 2.4);
+    const mi = w.minase([0.8, FACADE + 3.2], 0); mi.pose = 'M38';
+    w.useCamera((t) => RIGHT(0.8, FACADE + 3.2, 0.05, 8, 28, 2.8, 8.6 - 0.6 * ease(t / DUR)));
+    return { w, start: () => { mi.stand(); }, actors: [mi] };
+  },
+  // ---- 8c 入った所とちがう出口から、すばやく出る（お店の右から出て歩き去る） ----
+  async s08c_exit() {
+    const w = await town({ poses: ['H6'], store: 0, people: [[-10, -6.0]] });
+    const mi = w.minase([4.6, FACADE + 2.6], 0); mi.pose = 'H6';
+    const m = follower(w, [-5.5, WALK - 0.2]);
+    mi.path = [[0, 4.6, FACADE + 2.6], [DUR, 12, WALK]];
+    w.useCamera((t) => Z(lerp(3, 8, ease(t / DUR)), lerp(FACADE + 3.2, WALK, ease(t / DUR)), 0.06, 9, 30, 2.9, 12));
+    return { w, start: () => { mi.stand(); m.stand(); }, actors: [mi, m] };
+  },
   // ---- 9 すぐ 110番（電話の寄り：C1 仮→I3） ----
   async s09_call() {
     const w = await town({ poses: ['C1'], store: 0 });
@@ -175,22 +188,7 @@ const SC = {
     w.useCamera((t) => CU(1.0, FACADE + 3.4, 3.15, 2.5 - 0.12 * ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
-  // ---- 9b 防犯ブザー（M101 防犯ブザー、右に；ブザーの札は合成） ----
-  async s09b_buzzer() {
-    const w = await room({ poses: ['M101'] });
-    const mi = w.minase([MX, MZ], 0); mi.pose = 'M101';
-    w.useCamera((t) => RIGHT(MX, MZ, 0.04, 6, 26, 2.6, 7.4 - 0.5 * ease(t / DUR)));
-    return { w, start: () => { mi.stand(); }, actors: [mi] };
-  },
-  // ---- 9c 家族と電話をつないだまま歩く（D3 スマホを持って歩く） ----
-  async s09c_line() {
-    const w = await town({ poses: ['D3'], people: [[16, -6.0]] });
-    const mi = w.minase([-6, WALK], 0); mi.pose = 'D3';
-    mi.path = [[0, -6, WALK], [DUR, 2, WALK]];
-    w.useCamera((t) => Z(lerp(-5, 1.5, ease(t / DUR)), WALK, 0.06, 8, 28, 2.8, 9.5));
-    return { w, start: () => { mi.stand(); }, actors: [mi] };
-  },
-  // ---- 10 帰りはタクシーか迎え（手をふる B5、黄色いタクシーが来る） ----
+  // ---- 10 家は知られちゃダメ：タクシーか迎え（手をふる B5、黄色いタクシーが来る） ----
   async s10_taxi() {
     const w = await town({ poses: ['B5'], store: 0 });
     const mi = w.minase([2.2, FACADE + 3.2], 0); mi.pose = 'B5';

@@ -42,11 +42,11 @@ BREATHS = []          # 火は最後にまとめて作る（人を作ったあ�
 
 def _fire_mesh(k):
     if k not in _FIRE:
-        cols = [((1.0, 0.82, 0.15), 3.2), ((1.0, 0.45, 0.02), 2.6), ((0.95, 0.18, 0.0), 2.2), ((0.65, 0.05, 0.0), 1.8)]
+        cols = [((1.0, 0.62, 0.0), 2.4), ((1.0, 0.30, 0.0), 2.2), ((0.95, 0.10, 0.0), 2.0), ((0.60, 0.03, 0.0), 1.8)]
         c, e = cols[k]
         me = SG.ico_mesh().copy()
         me.materials.clear()
-        me.materials.append(W.mat(f"fire{k}", c, 0.5, emit=c, emit_strength=e))
+        me.materials.append(W.mat(f"fire{k}", (0.08, 0.02, 0.0), 0.9, emit=c, emit_strength=e))     # 地の色は暗く＝光で白っぽくならない
         _FIRE[k] = me
     return _FIRE[k]
 

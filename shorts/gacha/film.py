@@ -545,7 +545,7 @@ def g04_hazure(nf):
     drive(tg, lambda f: tp, nf, 0, every=nf)
     pull((mx, my), 1.25, "white", 8, f_drop, f_open, nf, "cap4", hd)
     p = paper_tex("sen_en.png", [("1000円", 160, (60, 60, 60))], size=(700, 300), bg=(250, 250, 246), border=(150, 150, 150))
-    sg = PF.sign((0.0, -0.1, 1.2), 0.5, 0.22, p, "sen_en", rot_z=0)
+    sg = PF.sign((0.45, -0.35, 1.45), 0.34, 0.15, p, "sen_en", rot_z=-35)
     for f, s in ((1, 1e-4), (f_open + 6, 1e-4), (f_open + 12, 1.0)):
         sg.scale = (s,) * 3
         sg.keyframe_insert("scale", frame=f)

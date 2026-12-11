@@ -179,7 +179,7 @@ def h00_open(nf):
     bright_day()
     PF.crossing_set(seed=3)
     r = random.Random(200)
-    cam_end = (0.6, -5.5, 1.6)
+    cam_end = (0.9, -2.4, 1.6)
     # 歩く人たち（不機嫌）
     near = []
     for k in range(60):
@@ -204,9 +204,9 @@ def h00_open(nf):
     tp = (0.0, 0.4, 0.0)
     tg = guy(450, L(TANAKA, face="worried"), [("down", "worried"), ("down", "surprised"), ("up", "surprised")],
              lambda f: 0 if f < F_ON else (1 if f < F_ON + 30 else 2), nf)
-    drive(tg, lambda f: tp, nf, 200, every=nf)
+    drive(tg, lambda f: tp, nf, 235, every=nf)
     bubble("あーあ\nまた月曜か", lambda f: (tp[0] + 0.3, tp[1], 2.4), fr(0.6), F_ON + 6, cam_end, h=0.45, nf=nf, col=POP_COLS[1])
-    breath(mouth_of(tp, 200), dir_of(200, 0.05), F_ON, 1.6, power=2.2, seed=201)
+    breath(mouth_of(tp, 235), dir_of(235, 0.1), F_ON, 1.6, power=3.0, seed=201, rate=6)
     # まわりも次々に
     for k, (a, way) in enumerate(near[:10]):
         fz = F_ON + 10 + k * 5
@@ -218,9 +218,9 @@ def h00_open(nf):
         u = min(1.0, f / F_ON)
         p = lerp3((-5.0, -22.0, 16.0), cam_end, smooth(u) * 0.8 + 0.2 * u)
         return (p[0] + 2.0 * math.sin(2 * math.pi * u) * (1 - u), p[1], p[2])
-    c = track_cam(lambda f: cam_in(f) if f <= F_ON else lerp3(cam_end, (1.6, -6.2, 1.5), smooth((f - F_ON) / 40)),
+    c = track_cam(lambda f: cam_in(f) if f <= F_ON else lerp3(cam_end, (2.4, -3.6, 1.5), smooth((f - F_ON) / 40)),
                   lambda f: lerp3((0.0, 10.0, 3.0), (0.0, 0.4, 1.5), smooth(f / F_ON)) if f <= F_ON
-                  else lerp3((0.0, 0.4, 1.5), (-1.0, -1.5, 1.6), smooth((f - F_ON) / 30)), 1, nf, 20)
+                  else lerp3((0.0, 0.4, 1.5), (-1.6, -0.6, 1.6), smooth((f - F_ON) / 30)), 1, nf, 20)
     shake(c, 1, F_ON - 1, 0.8, seed=200)
     shake(c, F_ON, F_ON + 16, 2.4, seed=201)
     fill((0.0, -6.0, 6.0), (0, 2.0, 2.0), power=700, size=8)

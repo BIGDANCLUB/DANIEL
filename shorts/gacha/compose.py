@@ -253,7 +253,10 @@ def ratchet(dur=0.5, seed=0):
 
 def clunk():
     """カプセルが落ちる「コトン」。"""
-    return mallet(330, 0.4) * 0.9 + mallet(660, 0.2) * 0.2
+    x = mallet(330, 0.4) * 0.9
+    y = mallet(660, 0.2) * 0.2
+    x[: len(y)] += y
+    return x
 
 
 def arpeggio(notes, dt=0.05, amp=0.5):

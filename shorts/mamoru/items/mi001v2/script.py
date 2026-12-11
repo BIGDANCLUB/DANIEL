@@ -13,18 +13,18 @@ G = 0.2   # グッズの変わり目の間
 # 各グッズの前の「不満」の文はなし（ユーザー指定）。その分、1つずつしっかり説明する。動画全体は50秒台。
 LINES = [
     # 1 抱き枕
-    dict(scene="s01", n=1, shot="page", text="1つ目、/今年9月に出た、/サンコーの/ヒーター抱き枕、/推しの温もり抱き枕"),
+    dict(scene="s01", n=1, shot="page", text="1つ目、/今年9月に出た、/サンコーの/推しの温もり抱き枕"),
     dict(scene="s01", n=1, shot="K2", text="160センチで、/全身ぎゅっとできる"),
     dict(scene="s01", n=1, shot="L1", text="温度は3段階で、/いちばん高いと42度"),
     dict(scene="s01", n=1, shot="L2", text="バッテリーで動くから、/コンセントいらず"),
     dict(scene="s01", n=1, shot="prop", text="4時間で勝手に切れるから、/寝落ちしても安心", gap=G),
     # 2 ポッケ
-    dict(scene="s02", n=2, shot="page", text="2つ目、/10月に出た、/サンコーの/おなかヒーター、/おなかぽかぽかポッケ"),
+    dict(scene="s02", n=2, shot="page", text="2つ目、/10月に出た、/サンコーの/おなかぽかぽかポッケ"),
     dict(scene="s02", n=2, shot="K3", text="おなかと手の甲を、/同時にあっためる"),
     dict(scene="s02", n=2, shot="L3", text="ボタンを留めると/ポケットになって、"),
     dict(scene="s02", n=2, shot="L4", text="手を入れたまま、/スマホが使える", gap=G),
     # 3 アームスタンド
-    dict(scene="s03", n=3, shot="page", text="3つ目、/7月に出た、/エレコムの/アームスタンド、/Zアーム型スタンド"),
+    dict(scene="s03", n=3, shot="page", text="3つ目、/7月に出た、/エレコムの/Zアーム型スタンド"),
     dict(scene="s03", n=3, shot="L5", text="金属のクランプで、/ベッドのふちに/はさむだけ"),
     dict(scene="s03", n=3, shot="L6", text="曲げるだけで、/画面がちょうどいい所に"),
     dict(scene="s03", n=3, shot="prop", text="13インチの/タブレットにも使える"),

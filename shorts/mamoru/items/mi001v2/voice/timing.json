@@ -1,13 +1,13 @@
 {
- "total": 56.29,
+ "total": 53.35,
  "lines": [
   {
    "scene": "s01",
    "n": 1,
    "shot": "page",
-   "text": "1つ目、/今年9月に出た、/サンコーの/ヒーター抱き枕、/推しの温もり抱き枕",
+   "text": "1つ目、/今年9月に出た、/サンコーの/推しの温もり抱き枕",
    "start": 0.0,
-   "dur": 4.096,
+   "dur": 3.061,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_00.wav",
    "caps": [
     {
@@ -23,32 +23,28 @@
      "t": 1.642
     },
     {
-     "text": "ヒーター抱き枕",
-     "t": 2.066
-    },
-    {
      "text": "推しの温もり抱き枕",
-     "t": 3.069
+     "t": 2.078
     }
    ],
-   "reading": "ヒトツメ、コトシクガツニデタ、サンコオノヒイタアダキマクラ、オシノヌクモリダキマクラ"
+   "reading": "ヒトツメ、コトシクガツニデタ、サンコオノオシノヌクモリダキマクラ"
   },
   {
    "scene": "s01",
    "n": 1,
    "shot": "K2",
    "text": "160センチで、/全身ぎゅっとできる",
-   "start": 4.156,
+   "start": 3.121,
    "dur": 2.101,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_01.wav",
    "caps": [
     {
      "text": "160センチで",
-     "t": 4.156
+     "t": 3.121
     },
     {
      "text": "全身ぎゅっとできる",
-     "t": 5.39
+     "t": 4.355
     }
    ],
    "reading": "ヒャクロクジュッセンチデ、ゼンシンギュットデキル"
@@ -58,17 +54,17 @@
    "n": 1,
    "shot": "L1",
    "text": "温度は3段階で、/いちばん高いと42度",
-   "start": 6.317,
+   "start": 5.283,
    "dur": 2.496,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_02.wav",
    "caps": [
     {
      "text": "温度は3段階で",
-     "t": 6.317
+     "t": 5.283
     },
     {
      "text": "いちばん高いと42度",
-     "t": 7.593
+     "t": 6.559
     }
    ],
    "reading": "オンドワサンダンカイデ、イチバンタカイトヨンジュウニド"
@@ -78,17 +74,17 @@
    "n": 1,
    "shot": "L2",
    "text": "バッテリーで動くから、/コンセントいらず",
-   "start": 8.873,
+   "start": 7.839,
    "dur": 1.824,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_03.wav",
    "caps": [
     {
      "text": "バッテリーで動くから",
-     "t": 8.873
+     "t": 7.839
     },
     {
      "text": "コンセントいらず",
-     "t": 9.987
+     "t": 8.953
     }
    ],
    "reading": "バッテリイデウゴクカラ、コンセントイラズ"
@@ -99,17 +95,17 @@
    "shot": "prop",
    "text": "4時間で勝手に切れるから、/寝落ちしても安心",
    "gap": 0.2,
-   "start": 10.757,
+   "start": 9.723,
    "dur": 2.272,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_04.wav",
    "caps": [
     {
      "text": "4時間で勝手に切れるから",
-     "t": 10.757
+     "t": 9.723
     },
     {
      "text": "寝落ちしても安心",
-     "t": 12.176
+     "t": 11.142
     }
    ],
    "reading": "ヨジカンデカッテニキレルカラ、ネオチシテモアンシン"
@@ -118,50 +114,46 @@
    "scene": "s02",
    "n": 2,
    "shot": "page",
-   "text": "2つ目、/10月に出た、/サンコーの/おなかヒーター、/おなかぽかぽかポッケ",
-   "start": 13.229,
-   "dur": 3.733,
+   "text": "2つ目、/10月に出た、/サンコーの/おなかぽかぽかポッケ",
+   "start": 12.195,
+   "dur": 2.88,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_05.wav",
    "caps": [
     {
      "text": "2つ目",
-     "t": 13.229
+     "t": 12.195
     },
     {
      "text": "10月に出た",
-     "t": 13.884
+     "t": 12.85
     },
     {
      "text": "サンコーの",
-     "t": 14.774
-    },
-    {
-     "text": "おなかヒーター",
-     "t": 15.203
+     "t": 13.74
     },
     {
      "text": "おなかぽかぽかポッケ",
-     "t": 16.032
+     "t": 14.169
     }
    ],
-   "reading": "フタツメ、ジュウガツニデタ、サンコオノオナカヒイタア、オナカポカポカポッケ"
+   "reading": "フタツメ、ジュウガツニデタ、サンコオノオナカポカポカポッケ"
   },
   {
    "scene": "s02",
    "n": 2,
    "shot": "K3",
    "text": "おなかと手の甲を、/同時にあっためる",
-   "start": 17.023,
+   "start": 15.135,
    "dur": 1.728,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_06.wav",
    "caps": [
     {
      "text": "おなかと手の甲を",
-     "t": 17.023
+     "t": 15.135
     },
     {
      "text": "同時にあっためる",
-     "t": 17.979
+     "t": 16.091
     }
    ],
    "reading": "オナカトテノコオオ、ドオジニアッタメル"
@@ -171,17 +163,17 @@
    "n": 2,
    "shot": "L3",
    "text": "ボタンを留めると/ポケットになって、",
-   "start": 18.811,
+   "start": 16.923,
    "dur": 1.355,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_07.wav",
    "caps": [
     {
      "text": "ボタンを留めると",
-     "t": 18.811
+     "t": 16.923
     },
     {
      "text": "ポケットになって",
-     "t": 19.461
+     "t": 17.573
     }
    ],
    "reading": "ボタンオトメルトポケットニナッテ"
@@ -192,17 +184,17 @@
    "shot": "L4",
    "text": "手を入れたまま、/スマホが使える",
    "gap": 0.2,
-   "start": 20.225,
+   "start": 18.337,
    "dur": 1.611,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_08.wav",
    "caps": [
     {
      "text": "手を入れたまま",
-     "t": 20.225
+     "t": 18.337
     },
     {
      "text": "スマホが使える",
-     "t": 21.081
+     "t": 19.193
     }
    ],
    "reading": "テオイレタママ、スマホガツカエル"
@@ -211,54 +203,50 @@
    "scene": "s03",
    "n": 3,
    "shot": "page",
-   "text": "3つ目、/7月に出た、/エレコムの/アームスタンド、/Zアーム型スタンド",
-   "start": 22.036,
-   "dur": 4.107,
+   "text": "3つ目、/7月に出た、/エレコムの/Zアーム型スタンド",
+   "start": 20.148,
+   "dur": 3.051,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_09.wav",
    "caps": [
     {
      "text": "3つ目",
-     "t": 22.036
+     "t": 20.148
     },
     {
      "text": "7月に出た",
-     "t": 22.653
+     "t": 20.765
     },
     {
      "text": "エレコムの",
-     "t": 23.59
-    },
-    {
-     "text": "アームスタンド",
-     "t": 24.014
+     "t": 21.702
     },
     {
      "text": "Zアーム型スタンド",
-     "t": 25.047
+     "t": 22.105
     }
    ],
-   "reading": "ミッツメ、シチガツニデタ、エレコムノアアムスタンド、ゼットアアムガタスタンド"
+   "reading": "ミッツメ、シチガツニデタ、エレコムノゼットアアムガタスタンド"
   },
   {
    "scene": "s03",
    "n": 3,
    "shot": "L5",
    "text": "金属のクランプで、/ベッドのふちに/はさむだけ",
-   "start": 26.203,
+   "start": 23.259,
    "dur": 2.304,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_10.wav",
    "caps": [
     {
      "text": "金属のクランプで",
-     "t": 26.203
+     "t": 23.259
     },
     {
      "text": "ベッドのふちに",
-     "t": 27.384
+     "t": 24.44
     },
     {
      "text": "はさむだけ",
-     "t": 27.953
+     "t": 25.009
     }
    ],
    "reading": "キンゾクノクランプデ、ベッドノフチニハサムダケ"
@@ -268,17 +256,17 @@
    "n": 3,
    "shot": "L6",
    "text": "曲げるだけで、/画面がちょうどいい所に",
-   "start": 28.567,
+   "start": 25.623,
    "dur": 1.941,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_11.wav",
    "caps": [
     {
      "text": "曲げるだけで",
-     "t": 28.567
+     "t": 25.623
     },
     {
      "text": "画面がちょうどいい所に",
-     "t": 29.355
+     "t": 26.411
     }
    ],
    "reading": "マゲルダケデ、ガメンガチョオドイイトコロニ"
@@ -288,17 +276,17 @@
    "n": 3,
    "shot": "prop",
    "text": "13インチの/タブレットにも使える",
-   "start": 30.568,
+   "start": 27.624,
    "dur": 1.6,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_12.wav",
    "caps": [
     {
      "text": "13インチの",
-     "t": 30.568
+     "t": 27.624
     },
     {
      "text": "タブレットにも使える",
-     "t": 31.219
+     "t": 28.275
     }
    ],
    "reading": "ジュウサンインチノタブレットニモツカエル"
@@ -309,17 +297,17 @@
    "shot": "K6",
    "text": "もう/手で持たなくていい",
    "gap": 0.2,
-   "start": 32.228,
+   "start": 29.284,
    "dur": 1.024,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_13.wav",
    "caps": [
     {
      "text": "もう",
-     "t": 32.228
+     "t": 29.284
     },
     {
      "text": "手で持たなくていい",
-     "t": 32.395
+     "t": 29.451
     }
    ],
    "reading": "モオテデモタナクテイイ"
@@ -329,29 +317,29 @@
    "n": 4,
    "shot": "page",
    "text": "4つ目、/8月に出た、/VITUREの/XRグラス、/VITURE Pro 2",
-   "start": 33.452,
+   "start": 30.508,
    "dur": 3.851,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_14.wav",
    "caps": [
     {
      "text": "4つ目",
-     "t": 33.452
+     "t": 30.508
     },
     {
      "text": "8月に出た",
-     "t": 34.062
+     "t": 31.118
     },
     {
      "text": "VITUREの",
-     "t": 34.996
+     "t": 32.052
     },
     {
      "text": "XRグラス",
-     "t": 35.443
+     "t": 32.499
     },
     {
      "text": "VITURE Pro 2",
-     "t": 36.556
+     "t": 33.612
     }
    ],
    "reading": "ヨッツメ、ハチガツニデタ、ヴィチュアアノエックスアアルグラス、ヴィチュアアプロツウ"
@@ -361,17 +349,17 @@
    "n": 4,
    "shot": "L7",
    "text": "対応するスマホなどに/つなぐだけで、",
-   "start": 37.363,
+   "start": 34.419,
    "dur": 1.536,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_15.wav",
    "caps": [
     {
      "text": "対応するスマホなどに",
-     "t": 37.363
+     "t": 34.419
     },
     {
      "text": "つなぐだけで",
-     "t": 38.352
+     "t": 35.408
     }
    ],
    "reading": "タイオオスルスマホナドニツナグダケデ"
@@ -381,17 +369,17 @@
    "n": 4,
    "shot": "L8",
    "text": "寝たまま、/目の前が大画面",
-   "start": 38.959,
+   "start": 36.015,
    "dur": 1.525,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_16.wav",
    "caps": [
     {
      "text": "寝たまま",
-     "t": 38.959
+     "t": 36.015
     },
     {
      "text": "目の前が大画面",
-     "t": 39.59
+     "t": 36.646
     }
    ],
    "reading": "ネタママ、メノマエガダイガメン"
@@ -401,17 +389,17 @@
    "n": 4,
    "shot": "prop",
    "text": "重さは/たった63グラム",
-   "start": 40.544,
+   "start": 37.6,
    "dur": 1.376,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_17.wav",
    "caps": [
     {
      "text": "重さは",
-     "t": 40.544
+     "t": 37.6
     },
     {
      "text": "たった63グラム",
-     "t": 40.884
+     "t": 37.94
     }
    ],
    "reading": "オモサワタッタロクジュウサングラム"
@@ -422,17 +410,17 @@
    "shot": "K7",
    "text": "ピントも/調整できる",
    "gap": 0.2,
-   "start": 41.98,
+   "start": 39.036,
    "dur": 1.003,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_18.wav",
    "caps": [
     {
      "text": "ピントも",
-     "t": 41.98
+     "t": 39.036
     },
     {
      "text": "調整できる",
-     "t": 42.328
+     "t": 39.384
     }
    ],
    "reading": "ピントモチョオセエデキル"
@@ -442,29 +430,29 @@
    "n": 5,
    "shot": "page",
    "text": "5つ目、/先月出た、/SwitchBotの/スマートリモコン、/SwitchBot ハブ4",
-   "start": 43.183,
+   "start": 40.239,
    "dur": 4.416,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_19.wav",
    "caps": [
     {
      "text": "5つ目",
-     "t": 43.183
+     "t": 40.239
     },
     {
      "text": "先月出た",
-     "t": 43.817
+     "t": 40.873
     },
     {
      "text": "SwitchBotの",
-     "t": 44.654
+     "t": 41.71
     },
     {
      "text": "スマートリモコン",
-     "t": 45.278
+     "t": 42.334
     },
     {
      "text": "SwitchBot ハブ4",
-     "t": 46.273
+     "t": 43.329
     }
    ],
    "reading": "イツツメ、センゲツデタ、スイッチボットノスマアトリモコン、スイッチボット、ハブフォオ"
@@ -474,17 +462,17 @@
    "n": 5,
    "shot": "L9",
    "text": "話しかけるだけで、/エアコンや電気が動く",
-   "start": 47.659,
+   "start": 44.715,
    "dur": 2.133,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_20.wav",
    "caps": [
     {
      "text": "話しかけるだけで",
-     "t": 47.659
+     "t": 44.715
     },
     {
      "text": "エアコンや電気が動く",
-     "t": 48.713
+     "t": 45.769
     }
    ],
    "reading": "ハナシカケルダケデ、エアコンヤデンキガウゴク"
@@ -494,17 +482,17 @@
    "n": 5,
    "shot": "prop",
    "text": "ダイヤルでも、/温度を変えられる",
-   "start": 49.852,
+   "start": 46.908,
    "dur": 1.515,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_21.wav",
    "caps": [
     {
      "text": "ダイヤルでも",
-     "t": 49.852
+     "t": 46.908
     },
     {
      "text": "温度を変えられる",
-     "t": 50.641
+     "t": 47.697
     }
    ],
    "reading": "ダイヤルデモ、オンドオカエラレル"
@@ -515,17 +503,17 @@
    "shot": "K9",
    "text": "起きる前に、/部屋をあっためておける",
    "gap": 0.2,
-   "start": 51.427,
+   "start": 48.483,
    "dur": 1.803,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_22.wav",
    "caps": [
     {
      "text": "起きる前に",
-     "t": 51.427
+     "t": 48.483
     },
     {
      "text": "部屋をあっためておける",
-     "t": 52.263
+     "t": 49.319
     }
    ],
    "reading": "オキルマエニ、ヘヤオアッタメテオケル"
@@ -534,17 +522,17 @@
    "scene": "s06",
    "shot": "sum",
    "text": "全部、/布団から出ずに使える",
-   "start": 53.429,
+   "start": 50.485,
    "dur": 1.707,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_23.wav",
    "caps": [
     {
      "text": "全部",
-     "t": 53.429
+     "t": 50.485
     },
     {
      "text": "布団から出ずに使える",
-     "t": 54.099
+     "t": 51.155
     }
    ],
    "reading": "ゼンブ、フトンカラデズニツカエル"
@@ -553,13 +541,13 @@
    "scene": "s06",
    "shot": "sum",
    "text": "どれがほしい？",
-   "start": 55.196,
+   "start": 52.252,
    "dur": 0.693,
    "wav": "/home/user/DANIEL/shorts/mamoru/items/mi001v2/voice/line_24.wav",
    "caps": [
     {
      "text": "どれがほしい？",
-     "t": 55.196
+     "t": 52.252
     }
    ],
    "reading": "ドレガホシイ"

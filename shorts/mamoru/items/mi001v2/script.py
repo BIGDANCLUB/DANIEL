@@ -2,7 +2,7 @@
 参考動画8本（items/ref/REPORT.md）に合わせた形：
 - 1文ごとに声を作り、次の文へすぐ移る（GAP 0.06、グッズの変わり目だけ 0.2）。話す速さは早め。
 - ため口・標準語。語尾の「よ」は使わない。発売時期は声でも言う。値段は字幕だけ。
-- 1つのグッズは「悩み → 番号・発売・名前 → 使う動き → 良い点」。1文に1カット以上、映像は使っている所がほとんど。
+- 1つのグッズは「番号・発売・名前 → 特長を4つ（使う動き）」。不満の文は入れない。1文に1カット以上、映像は使っている所がほとんど。
 - 0秒は悩みの一言（hook）、約1秒でタイトル。
 shot：その文で見せる画（film / compose 側で使う）。"""
 
@@ -10,36 +10,37 @@ TITLE_CALL = "布団から出れない時の便利グッズ5選"
 HOOK = "さむっ…布団から出られない"
 
 G = 0.2   # グッズの変わり目の間
+# 各グッズの前の「不満」の文はなし（ユーザー指定）。その分、1つずつしっかり説明する。動画全体は50秒台。
 LINES = [
     # 1 抱き枕
-    dict(scene="s01", n=1, shot="K1", text="布団、/なかなかあったまらない"),
     dict(scene="s01", n=1, shot="page", text="1つ目、/今年9月に出た、/人肌にあったまる抱き枕"),
-    dict(scene="s01", n=1, shot="L1", text="温度は3段階"),
-    dict(scene="s01", n=1, shot="L2", text="4時間で/勝手に切れるから、"),
-    dict(scene="s01", n=1, shot="K2", text="寝落ちしても安心", gap=G),
+    dict(scene="s01", n=1, shot="K2", text="長さは160センチで、/全身でぎゅっとできる"),
+    dict(scene="s01", n=1, shot="L1", text="温度は3段階で、/いちばん高いと42度"),
+    dict(scene="s01", n=1, shot="L2", text="モバイルバッテリーで動くから、/コンセントはいらない"),
+    dict(scene="s01", n=1, shot="prop", text="4時間で勝手に切れるから、/寝落ちしても安心", gap=G),
     # 2 ポッケ
-    dict(scene="s02", n=2, shot="K5", text="スマホを触ると、/手が冷たい"),
-    dict(scene="s02", n=2, shot="page", text="2つ目、/今年10月に出た、/おなかにつけるヒーター"),
-    dict(scene="s02", n=2, shot="L3", text="ポケットに/手を入れたまま、"),
-    dict(scene="s02", n=2, shot="L4", text="スマホが使える"),
-    dict(scene="s02", n=2, shot="K3", text="おなかも手も/ぽかぽか", gap=G),
+    dict(scene="s02", n=2, shot="page", text="2つ目、/10月に出た、/おなかにつけるヒーター"),
+    dict(scene="s02", n=2, shot="K3", text="おなかと手の甲を、/同時にあっためてくれる"),
+    dict(scene="s02", n=2, shot="L3", text="ボタンを留めると/ポケットになって、"),
+    dict(scene="s02", n=2, shot="L4", text="手を入れたまま、/スマホが使える"),
+    dict(scene="s02", n=2, shot="prop", text="ひざかけや/枕にもなる", gap=G),
     # 3 アームスタンド
-    dict(scene="s03", n=3, shot="K5", text="寝転がってスマホ、/腕がつらい"),
-    dict(scene="s03", n=3, shot="page", text="3つ目、/今年7月に出た、/ベッドにつける/アームスタンド"),
-    dict(scene="s03", n=3, shot="L5", text="ふちに/はさむだけで、"),
-    dict(scene="s03", n=3, shot="L6", text="画面が/ちょうどいい所に"),
+    dict(scene="s03", n=3, shot="page", text="3つ目、/7月に出た、/ベッドにつける/アームスタンド"),
+    dict(scene="s03", n=3, shot="L5", text="金属のクランプで、/ベッドのふちに/はさむだけ"),
+    dict(scene="s03", n=3, shot="L6", text="アームを自由に曲げて、/画面を/ちょうどいい所に"),
+    dict(scene="s03", n=3, shot="prop", text="スマホから/13インチのタブレットまで/使える"),
     dict(scene="s03", n=3, shot="K6", text="もう/手で持たなくていい", gap=G),
     # 4 XRグラス
-    dict(scene="s04", n=4, shot="I6", text="もっと大きい画面で/見たい"),
-    dict(scene="s04", n=4, shot="page", text="4つ目、/今年8月に出た/XRグラス"),
-    dict(scene="s04", n=4, shot="L7", text="かけて/つなぐだけで、"),
-    dict(scene="s04", n=4, shot="L8", text="寝たまま/目の前が大画面"),
-    dict(scene="s04", n=4, shot="K7", text="重さは/たった63グラム", gap=G),
+    dict(scene="s04", n=4, shot="page", text="4つ目、/8月に出た/XRグラス"),
+    dict(scene="s04", n=4, shot="L7", text="対応するスマホなどに/つなぐだけで、"),
+    dict(scene="s04", n=4, shot="L8", text="寝たまま、/目の前が大画面"),
+    dict(scene="s04", n=4, shot="prop", text="重さは/たった63グラム"),
+    dict(scene="s04", n=4, shot="K7", text="視力に合わせて、/ピントも変えられる", gap=G),
     # 5 スマートリモコン
-    dict(scene="s05", n=5, shot="K1", text="でも、/いつかは起きないと"),
     dict(scene="s05", n=5, shot="page", text="5つ目、/先月出たばかりの/スマートリモコン"),
-    dict(scene="s05", n=5, shot="L9", text="布団の中から/話しかけるだけで、"),
-    dict(scene="s05", n=5, shot="ac", text="エアコンがつく"),
+    dict(scene="s05", n=5, shot="L9", text="話しかけるだけで、/エアコンや電気が動く"),
+    dict(scene="s05", n=5, shot="ac", text="スマートスピーカーは/いらない"),
+    dict(scene="s05", n=5, shot="prop", text="画面とダイヤルでも、/温度を変えられる"),
     dict(scene="s05", n=5, shot="K9", text="起きる前に、/部屋をあっためておける", gap=G),
     # まとめ
     dict(scene="s06", shot="sum", text="全部、/布団から出ずに使える"),
@@ -48,7 +49,7 @@ LINES = [
 READ = {"XR": "エックスアール"}
 
 SPEAKER = 0          # 四国めたん あまあま（固定）
-SPEED = 1.38
+SPEED = 1.45
 PITCH = 0.0
 INTONATION = 1.15
 LEAD = 0.0

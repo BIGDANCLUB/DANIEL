@@ -35,8 +35,7 @@ def draw(s, i, base):
         if sec < TL.T_RULE:
             open_title(g, sec)
             UC.open_countdown(g, "ルールが変わるまで", TL.T_RULE - sec)
-            Y.headline(g, "月曜の朝 日本中で[文句]", ["「また月曜か」", "「電車おそい」"], fade(sec, 0.4, 2.6), y=HY, size=HS)
-            Y.headline(g, "もうすぐ 文句で[口から火]", ["小さな文句も", "ぜんぶ"], fade(sec, 2.6, TL.T_RULE + 0.01), y=HY, size=HS)
+            Y.headline(g, "もうすぐ 文句で[口から火]", ["月曜の朝", "小さな文句も ぜんぶ"], fade(sec, 0.2, TL.T_RULE + 0.01), y=HY, size=HS)
         else:
             Y.title_small(g, W_, P_, Q_)
             Y.elapsed(g, PC.LABEL, "1", CC.fmt_elapsed(sec - TL.T_RULE, 1), s.get("loc"))
@@ -155,9 +154,9 @@ def build_audio(total):
             if k % 2 == 0:
                 put(mallet(fq / 2, 0.9) * 0.6, tt, 0.25)
     put(lp(SC.murmur(TL.T_RULE, 501), 1800), 0.0, 0.55)
-    for k in range(14):
-        gr(f2t(6 + k * 9), 510 + k, 130 + 15 * (k % 3), 0.5)
-    gr(3.4, 525, 120, 1.0)
+    for k in range(8):
+        gr(f2t(3 + k * 5), 510 + k, 130 + 15 * (k % 3), 0.4)
+    gr(0.6, 525, 120, 1.0)
     for k in range(1, 5):
         put(mallet(1568.0, 0.35), TL.T_RULE - k, 0.2)
     put(fire(1.8, 530, 1.6), TL.T_RULE, 1.0)

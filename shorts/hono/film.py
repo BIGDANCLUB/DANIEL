@@ -193,19 +193,19 @@ def h00_open(nf):
         if abs(x0) < 6 and -2 < y0 < 8:
             near.append((a, way))
     # 文句のふきだし（色とりどり）
-    for k, (a, way) in enumerate(near[:14]):
-        f0 = 6 + k * 9
+    for k, (a, way) in enumerate(near[:8]):
+        f0 = 3 + k * 5
 
         def pos(f, way=way):
             u = (f - 1) / (nf - 1)
             return (way[0][1] + (way[1][1] - way[0][1]) * u, way[0][2] + (way[1][2] - way[0][2]) * u, 2.45)
-        bubble(GRUMBLES[k % len(GRUMBLES)], pos, f0, min(F_ON - 2, f0 + 36), (0.0, -6.0, 3.0), h=0.7, nf=nf, col=POP_COLS[k % 6])
+        bubble(GRUMBLES[k % len(GRUMBLES)], pos, f0, min(F_ON - 2, f0 + 26), (0.0, -6.0, 3.0), h=0.7, nf=nf, col=POP_COLS[k % 6])
     # 手前の田中さん：「あーあ、また月曜か」→ 口から大きな火
     tp = (0.0, 0.4, 0.0)
     tg = guy(450, L(TANAKA, face="worried"), [("down", "worried"), ("down", "surprised"), ("up", "surprised")],
              lambda f: 0 if f < F_ON else (1 if f < F_ON + 30 else 2), nf)
     drive(tg, lambda f: tp, nf, 200, every=nf)
-    bubble("あーあ\nまた月曜か", lambda f: (tp[0] + 0.3, tp[1], 2.4), fr(3.4), F_ON + 6, cam_end, h=0.45, nf=nf, col=POP_COLS[1])
+    bubble("あーあ\nまた月曜か", lambda f: (tp[0] + 0.3, tp[1], 2.4), fr(0.6), F_ON + 6, cam_end, h=0.45, nf=nf, col=POP_COLS[1])
     breath(mouth_of(tp, 200), dir_of(200, 0.05), F_ON, 1.6, power=2.2, seed=201)
     # まわりも次々に
     for k, (a, way) in enumerate(near[:10]):

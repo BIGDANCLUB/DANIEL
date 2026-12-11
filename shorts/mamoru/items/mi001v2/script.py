@@ -22,7 +22,8 @@ LINES = [
     dict(scene="s02", n=2, shot="page", text="2つ目、/10月に出た、/サンコーの/おなかぽかぽかポッケ"),
     dict(scene="s02", n=2, shot="K3", text="おなかと手の甲を、/同時にあっためる"),
     dict(scene="s02", n=2, shot="L3", text="ボタンを留めると/ポケットになって、"),
-    dict(scene="s02", n=2, shot="L4", text="手を入れたまま、/スマホが使える", gap=G),
+    dict(scene="s02", n=2, shot="L4", text="手を入れたまま、/スマホが使える"),
+    dict(scene="s02", n=2, shot="I3", text="ひざかけや/枕にもなる", gap=G),
     # 3 アームスタンド
     dict(scene="s03", n=3, shot="page", text="3つ目、/7月に出た、/エレコムの/Zアーム型スタンド"),
     dict(scene="s03", n=3, shot="L5", text="金属のクランプで、/ベッドのふちに/はさむだけ"),
@@ -38,6 +39,7 @@ LINES = [
     # 5 スマートリモコン
     dict(scene="s05", n=5, shot="page", text="5つ目、/先月出た、/SwitchBotの/スマートリモコン、/SwitchBot ハブ4"),
     dict(scene="s05", n=5, shot="L9", text="話しかけるだけで、/エアコンや電気が動く"),
+    dict(scene="s05", n=5, shot="K8", text="スマートスピーカーは/いらない"),
     dict(scene="s05", n=5, shot="prop", text="ダイヤルでも、/温度を変えられる"),
     dict(scene="s05", n=5, shot="K9", text="起きる前に、/部屋をあっためておける", gap=G),
     # まとめ

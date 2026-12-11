@@ -8,7 +8,7 @@ import { buildWorld, ease, polar } from '../a/world.js';
 
 const Q = new URLSearchParams(location.search);
 const SCENE = Q.get('scene') || 's01_dakimakura';
-const TM = (await (await fetch('./timing.json')).json())[SCENE];
+const TM = (await (await fetch('./timing.json')).json())[SCENE] || { nf: 45, caps: [] };
 const cap = (k) => TM.caps[k][0];
 const DUR = TM.nf / 30;
 
@@ -88,6 +88,23 @@ const SC = {
   },
 };
 
+// ---- 第2版（MI-001v2）：1枚絵の「スチル」。st_<ポーズ>_<カメラ>（ポーズが none なら人なし）。合成で寄り・切りかえを作る ----
+const STILL_CAM = {
+  w: () => Z(MX, MZ, 0, 7, 26, 2.9, 4.0),                 // ふとんの中の全身（K）
+  c: () => CU(MX, MZ, 3.05 + CU_UP, 2.6),                // 顔の寄り（I）
+  d: () => Z(MX + 0.2, MZ + 0.4, 0, 24, 16, 1.6, 2.3),   // かけぶとんの上（小物・手元を置く）
+  r: () => Z(MX + 1.2, MZ - 0.6, 0.05, 6, 26, 4.0, 5.2), // 部屋の壁（エアコンを置く）
+};
+if (SCENE.startsWith('st_')) {
+  const [, pose, cam] = SCENE.split('_');
+  SC[SCENE] = async () => {
+    const w = await room({ poses: pose === 'none' ? [] : [pose] });
+    const actors = [];
+    if (pose !== 'none') { const mi = w.minase([MX, MZ], 0); mi.pose = pose; actors.push(mi); }
+    w.useCamera(() => STILL_CAM[cam]());
+    return { w, start: () => { actors.forEach((m) => m.stand()); }, actors };
+  };
+}
 const sc = await SC[SCENE]();
 const { w } = sc;
 const H = w.H;

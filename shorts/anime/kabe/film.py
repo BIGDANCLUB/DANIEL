@@ -1021,11 +1021,25 @@ def s20_rock(nf):
     world(wall=True, district=True, gate="broken")
     a31, _ = lt(31)
     r = 10.5
-    rk = boulder((70, GATE[1] + 40, r * 0.9))
-    f1 = fr(a31 + 0.2)
+    P0, P1 = Vector((10, GATE[1] + 26, r * 0.9)), Vector((0, GATE[1] + 3.5, r * 0.9))
+    rk = boulder(tuple(P0))
+    f1 = fr(a31 + 0.6)
+    # 15m の巨人がうしろから両手で押して、門の穴へはめこむ（前かがみ、腕を前へのばして ふんばる）
+    dv = (P1 - P0).normalized()
+    back = r + 4.0
+    g0 = (P0.x - dv.x * back, P0.y - dv.y * back, 0)
+    g1 = (P1.x - dv.x * back, P1.y - dv.y * back, 0)
+    gp = Giant(15.0, g0, face_to(g0, g1), "giant", "gpush", 31)
+    gp.walk(1, f1, [g0, g1], run=True, arms=dict(shL=(78, 12), shR=(78, 12), elL=28, elR=28))
+    for f in range(1, f1 + 1, 2):   # 押す前かがみ（walk の上から背中と首だけ深く）
+        gp.pose(f, spine=-28, neck=22)
+    gp.stand(f1 + 3, shL=(70, 14), shR=(70, 14), elL=35, elR=35, spine=-22, neck=18, hipL=-12, hipR=20, kneeL=-20, kneeR=-8)
+    gp.place(f1 + 3, g1, face_to(g0, g1))
+    gp.stand(nf, shL=(68, 14), shR=(68, 14), elL=38, elR=38, spine=-20, neck=16, hipL=-12, hipR=20, kneeL=-20, kneeR=-8)
     for f in range(1, f1 + 1, 2):
         u = K.smooth((f - 1) / (f1 - 1))
-        p = Vector((70, GATE[1] + 40, r * 0.9)).lerp(Vector((0, GATE[1] + 3.5, r * 0.9)), u)
+        u = (f - 1) / (f1 - 1)
+        p = P0.lerp(P1, u)
         rk.location = p
         rk.rotation_euler = (-(p.y - GATE[1]) / r * 0.5, (p.x / r) * 0.8, 0)
         rk.keyframe_insert("location", frame=f)

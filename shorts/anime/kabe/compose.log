@@ -6,24 +6,3 @@ composed s05_x3
 composed s06_ring
 composed s07_watch
 composed s08_district
-composed s09_gather
-composed s10_label
-composed s11_cling
-composed s12_rail
-composed s13_fire
-composed s14_peek
-composed s15_kick
-composed s16_triple
-composed s17_inside
-composed s18_names
-composed s19_rush
-composed s20_rock
-composed s21_trap
-composed s22_cage
-composed s23_lure
-composed s24_hammer
-composed s25_label
-composed s26_final
-composed s27_face
-done ../../release/AN-001_kabe_v5.mp4.lin.mp4 59.00s
-loop ../../release/AN-001_kabe_v5.mp4 start=56.23s

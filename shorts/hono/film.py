@@ -193,8 +193,8 @@ def h00_open(nf):
         if abs(x0) < 6 and -2 < y0 < 8:
             near.append((a, way))
     # 文句のふきだし（色とりどり）
-    for k, (a, way) in enumerate(near[:8]):
-        f0 = 3 + k * 5
+    for k, (a, way) in enumerate(near[:10]):
+        f0 = 3 + k * 7
 
         def pos(f, way=way):
             u = (f - 1) / (nf - 1)
@@ -205,7 +205,7 @@ def h00_open(nf):
     tg = guy(450, L(TANAKA, face="worried"), [("down", "worried"), ("down", "surprised"), ("up", "surprised")],
              lambda f: 0 if f < F_ON else (1 if f < F_ON + 30 else 2), nf)
     drive(tg, lambda f: tp, nf, 235, every=nf)
-    bubble("あーあ\nまた月曜か", lambda f: (tp[0] + 0.3, tp[1], 2.4), fr(0.6), F_ON + 6, cam_end, h=0.45, nf=nf, col=POP_COLS[1])
+    bubble("あーあ\nまた月曜か", lambda f: (tp[0] + 0.3, tp[1], 2.4), fr(1.3), F_ON + 6, cam_end, h=0.45, nf=nf, col=POP_COLS[1])
     breath(mouth_of(tp, 235), dir_of(235, 0.1), F_ON, 1.6, power=3.0, seed=201, rate=6)
     # まわりも次々に
     for k, (a, way) in enumerate(near[:10]):

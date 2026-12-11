@@ -101,6 +101,65 @@ def kind_mat(kind):
     return W.mat(f"cap_{kind}", col, 0.25, emit=col, emit_strength=1.2 if kind == "gold" else 0.25)
 
 
+# ============================ 速い紙ふぶき（形を使い回す＝たくさん作っても遅くならない） ============================
+_CONF = {}
+CONF_COLS = [(0.98, 0.20, 0.35), (1.0, 0.80, 0.10), (0.15, 0.55, 1.0), (0.25, 0.85, 0.40), (0.95, 0.35, 0.85), (1.0, 0.50, 0.10)]
+
+
+def conf_mesh(ci, w=0.16, h=0.1):
+    key = (ci, w, h)
+    if key not in _CONF:
+        me = bpy.data.meshes.new(f"conf{ci}_{w}")
+        me.from_pydata([(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)], [], [(0, 1, 2, 3)])
+        c = CONF_COLS[ci]
+        me.materials.append(W.mat(f"rb_conf{ci}", c, 0.45, emit=c, emit_strength=0.8))
+        _CONF[key] = me
+    return _CONF[key]
+
+
+def fflake(name, ci, w=0.16, h=0.1):
+    e = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(e)
+    o = bpy.data.objects.new(name + "m", conf_mesh(ci, w, h))
+    bpy.context.collection.objects.link(o)
+    o.parent = e
+    o.visible_shadow = False
+    return e
+
+
+def fast_burst(p, f0, nf, seed=1, n=150, s=1.0):
+    r = random.Random(seed)
+    for k in range(n):
+        o = fflake(f"fb{seed}_{k}", k % 6, 0.16 * s, 0.1 * s)
+        o.location = (0, 0, -50)
+        o.keyframe_insert("location", frame=max(1, f0 - 1))
+        th, ph = r.uniform(0, 2 * math.pi), r.uniform(0.5, 1.45)
+        v = r.uniform(2.5, 5.0) * s
+        d = (math.cos(th) * math.cos(ph), math.sin(th) * math.cos(ph) * 0.7, math.sin(ph))
+        rot0 = r.uniform(0, 6.3)
+        for f in range(f0, min(nf + 2, f0 + 75), 2):
+            t_ = (f - f0) / FPS
+            dr = (1 - math.exp(-2.2 * t_)) / 2.2
+            o.location = (p[0] + d[0] * v * dr, p[1] + d[1] * v * dr, max(0.05, p[2] + d[2] * v * dr - 0.45 * s * t_ * t_))
+            o.rotation_euler = (rot0 + 7 * t_, 5 * t_, rot0)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+
+
+def fast_rain(nf, area, top=4.0, n=260, seed=2, s=1.0):
+    r = random.Random(seed)
+    for k in range(n):
+        o = fflake(f"fr{seed}_{k}", k % 6, 0.2 * s, 0.13 * s)
+        x0, y0, z0 = r.uniform(*area[0]), r.uniform(*area[1]), r.uniform(0, top)
+        sp, ph = r.uniform(0.4, 0.75) * s, r.uniform(0, 6.3)
+        for f in range(1, nf + 1, 3):
+            t_ = f / FPS
+            o.location = (x0 + 0.25 * s * math.sin(2.1 * t_ + ph), y0 + 0.15 * s * math.cos(1.7 * t_ + ph), (z0 - sp * t_) % top)
+            o.rotation_euler = (3.1 * t_ + ph, 2.3 * t_, ph)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+
+
 # ============================ ガチャの機械 ============================
 def gacha_machine(x, y, s=1.0, name="gm", label="給料ガチャ", body=(0.88, 0.10, 0.16), rot=0.0, nf=0, seed=0):
     """大きなガチャの機械。root（Empty）と取っ手（handle）を返す。正面は -y。"""
@@ -265,11 +324,18 @@ def light_beam(p, f0, nf, kind="rainbow", h=8.0, r_=0.4, dur=None, name=None):
     return o
 
 
+DEFER = []        # 紙ふぶきは最後にまとめて作る（人を作ったあとにする＝速い）
+
+
 def burst_fx(p, f0, nf, kind="rainbow", s=1.0, seed=1):
+    DEFER.append((p, f0, nf, kind, s, seed))
+
+
+def _burst_fx(p, f0, nf, kind="rainbow", s=1.0, seed=1):
     """開いた瞬間：色とりどりの紙ふぶき＋金の粒。"""
     if f0 > nf:
         return
-    UF.rainbow_burst(p, f0, seed=seed, n=int(110 * min(3.0, s)))
+    fast_burst(p, f0, nf, seed=seed, n=int(110 * min(2.0, s)), s=min(3.0, s))
     rr = random.Random(seed)
     pts = [Vector((p[0] + rr.uniform(-0.3, 0.3) * s, p[1] + rr.uniform(-0.3, 0.3) * s, p[2] + rr.uniform(0, 0.4) * s)) for _ in range(28)]
     FJ.sparkle_points(pts, f0, 0.05 * s, 1.2 * s, seed=seed, life=(0.6, 1.2), name=f"gs{seed}_", center=(p[0], p[1]), burst=1.5 * s,
@@ -350,7 +416,7 @@ def g00_open(nf):
                    arms=r.choice(["up", "wave"]), alt="up", nf=nf, period=r.choice([6, 7, 8]))
         jump_keys(a, 1, nf, period=r.choice([14, 16]), h=r.uniform(0.2, 0.4), phase=r.randint(0, 15))
     rainbow_lights(nf, center=(0.0, 1.0), rad=(3.0, 2.2), z=2.9, power=9000)
-    UF.confetti_rain(nf, area=((-5, 5), (-3, 5)), top=3.0, n=300, seed=1002)
+    fast_rain(nf, area=((-5, 5), (-3, 5)), top=3.0, n=300, seed=1002)
     def cam_in(f):
         u = min(1.0, f / F_ON)
         p = lerp3((-3.5, -8.0, 2.8), (1.2, -2.6, 1.6), smooth(u) * 0.8 + 0.2 * u)
@@ -421,7 +487,7 @@ def g02_yocho(nf):
         a = person((x, y, 0), face_to((x, y), (mx, my)), seed=1210 + k, look=worker(r, r.choice(["surprised", "happy"])),
                    arms=r.choice(["cheek", "up"]), alt="up", nf=nf, period=8)
         jump_keys(a, f_open, nf, period=14, h=0.3, phase=r.randint(0, 13))
-    UF.confetti_rain(nf, area=((-5, 5), (-3, 5)), top=3.0, n=160, seed=1202)
+    fast_rain(nf, area=((-5, 5), (-3, 5)), top=3.0, n=160, seed=1202)
     c = track_cam(lambda f: lerp3((1.5, -2.8, 1.5), (0.9, -2.0, 1.4), smooth(f / f_open)) if f <= f_open
                   else lerp3((0.9, -2.0, 1.4), (1.6, -3.2, 1.4), smooth((f - f_open) / 30)),
                   lambda f: (mx, my, 1.4) if f <= f_open else lerp3((mx, my, 1.4), (mx, my, 2.4), smooth((f - f_open) / 20)), 1, nf, 22)
@@ -459,7 +525,7 @@ def g03_sakibare(nf):
         a = person((x, y, 0), face_to((x, y), (mx, my)), seed=1310 + k, look=worker(r, r.choice(["shout", "surprised", "happy"])),
                    arms="up", alt="wave", nf=nf, period=6)
         jump_keys(a, f_saki, nf, period=r.choice([12, 14]), h=r.uniform(0.3, 0.5), phase=r.randint(0, 11))
-    UF.confetti_rain(nf, area=((-6, 6), (-4, 7)), top=3.0, n=260, seed=1302)
+    fast_rain(nf, area=((-6, 6), (-4, 7)), top=3.0, n=260, seed=1302)
     c = track_cam(lambda f: lerp3((-1.8, -3.2, 1.7), (-1.0, -2.4, 1.6), smooth(f / nf)),
                   lambda f: (mx, my, 1.5) if f <= f_open else lerp3((mx, my, 1.5), (mx, my, 2.5), smooth((f - f_open) / 20)), 1, nf, 20)
     shake(c, f_saki, f_saki + 12, 2.0, seed=1303)
@@ -524,7 +590,7 @@ def g05_dopa(nf):
         b.location = (0.3, 0.1, 2.1)
         b.rotation_euler = (math.radians(80), 0, 0)
     rainbow_lights(nf, center=(0.0, 0.0), rad=(3.0, 3.0), z=2.9, power=10000, speed=3.0)
-    UF.confetti_rain(nf, area=((-5, 5), (-8, 4)), top=3.0, n=240, seed=1502)
+    fast_rain(nf, area=((-5, 5), (-8, 4)), top=3.0, n=240, seed=1502)
     track_cam(lambda f: lerp3((3.6, -6.5, 2.4), (2.4, -4.2, 2.0), smooth(f / nf)), lambda f: lerp3((0, -2.0, 1.4), (0, 0.6, 1.6), smooth(f / nf)),
               1, nf, 20)
     fill((2.0, -3.0, 2.6), (0, -1.0, 1.4), power=250, size=5)
@@ -543,12 +609,13 @@ def g06_city(nf):
     KF.big_screen(p, "gacha_screen")
     spots = [(-7.0, 7.0, 30), (7.0, 7.5, -30), (-7.5, -3.0, 60), (7.5, -2.5, -60), (0.0, 13.0, 0)]
     kinds = ["rainbow", "gold", "rainbow", "gold", "rainbow"]
+    later = []
     for k, (x, y, rz) in enumerate(spots):
         root, hd = gacha_machine(x, y, 2.6, f"cgm{k}", rot=rz, nf=nf, seed=10 + k)
         for j in range(3):
             f0 = 10 + 40 * j + 9 * k
             if f0 + 14 <= nf:
-                pull((x, y), 2.6, kinds[(k + j) % 5], f0, f0 + 10, f0 + 14, nf, f"ccap{k}_{j}", hd, rot=rz, beam_h=25.0)
+                later.append(((x, y), kinds[(k + j) % 5], f0, f"ccap{k}_{j}", hd, rz))
         # 行列
         a = math.radians(rz)
         fwd = Vector((math.sin(a), -math.cos(a), 0))
@@ -557,7 +624,9 @@ def g06_city(nf):
             pa = person(tuple(pos), face_to(tuple(pos), (x, y)), seed=1610 + k * 10 + q, look=worker(r, r.choice(["happy", "surprised"])),
                         arms=r.choice(["up", "wave", "down"]), alt="up", nf=nf, period=r.choice([7, 9]))
             jump_keys(pa, 1, nf, period=16, h=r.uniform(0.1, 0.3), phase=r.randint(0, 15))
-    UF.confetti_rain(nf, area=((-10, 10), (-5, 14)), top=8.0, n=320, seed=1602)
+    for (xy, kind, f0, nm, hd, rz) in later:              # 人を作ったあとで（速い）
+        pull(xy, 2.6, kind, f0, f0 + 10, f0 + 14, nf, nm, hd, rot=rz, beam_h=25.0)
+    fast_rain(nf, area=((-10, 10), (-5, 14)), top=8.0, n=320, seed=1602)
     track_cam(lambda f: lerp3((2.0, -14.0, 3.0), (1.0, -10.0, 6.5), smooth(f / nf)), lambda f: lerp3((0, 6.0, 3.0), (0, 6.0, 8.0), smooth(f / nf)),
               1, nf, 20)
     fill((0.0, -8.0, 8.0), (0, 4.0, 2.0), power=1500, size=10)
@@ -603,7 +672,7 @@ def g07_diet(nf):
                    arms=r.choice(["up", "wave"]), alt="up", nf=nf, period=r.choice([6, 8]))
         jump_keys(a, f_open, nf, period=14, h=0.25, phase=r.randint(0, 13))
     rainbow_lights(nf, center=(0.0, 7.0), rad=(3.0, 1.5), z=5.0, power=30000, f_on=f_open, speed=4.0)
-    UF.confetti_rain(nf, area=((-4, 4), (5.5, 9)), top=4.5, n=220, seed=1702)
+    fast_rain(nf, area=((-4, 4), (5.5, 9)), top=4.5, n=220, seed=1702)
     c = track_cam(lambda f: lerp3((3.6, 1.8, 2.4), (2.6, 3.4, 2.2), smooth(f / nf)),
                   lambda f: lerp3((0.3, 8.0, 2.2), (0.8, 7.1, 2.0), smooth(f / f_open)), 1, nf, 24)
     shake(c, f_open, f_open + 14, 2.2, seed=1703)
@@ -639,7 +708,7 @@ def g08_boss(nf):
     p = paper_tex("safe0.png", [("会社のお金", 90, (255, 255, 255)), ("0円", 160, (255, 80, 60))], size=(700, 420), bg=(40, 40, 40))
     PF.sign((-2.4, -0.06, 1.35), 0.8, 0.48, p, "safe_sign", emit=1.0)
     rainbow_lights(nf, center=(0.0, 0.5), rad=(3.0, 2.5), z=2.9, power=11000, speed=4.0)
-    UF.confetti_rain(nf, area=((-4, 4), (-3, 4)), top=3.0, n=220, seed=1803)
+    fast_rain(nf, area=((-4, 4), (-3, 4)), top=3.0, n=220, seed=1803)
     c = track_cam(lambda f: lerp3((2.0, -3.6, 1.8), (1.2, -2.6, 2.1), smooth(f / nf)), lambda f: lerp3((0, 0.4, 1.6), (0, 0.6, 2.0), smooth(f / nf)),
                   1, nf, 20)
     shake(c, 1, nf, 0.8, seed=1804)
@@ -751,6 +820,8 @@ if __name__ == "__main__":
     W.reset()
     nf = TL.shot(name)["frames"]
     SCENES[name](nf)
+    for args in DEFER:
+        _burst_fx(*args)
     for cam in FJ.cams():
         cam["orbit"] = min(cam.get("orbit", 13.0) * 0.55, 8.0)
         cam["push"] = min(cam.get("push", 0.3), 0.18)

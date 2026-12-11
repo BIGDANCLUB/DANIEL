@@ -137,6 +137,83 @@ def skin_mat(col, ao_dist=0.6):
     return m
 
 
+def muscle_mat(ao_dist=2.0):
+    """皮のない、筋肉がむき出しの体（医学の人体模型のような汎用の見た目）：濃い赤に、細い筋のすじ（たて長にのばした細かいノイズ）、
+    筋肉のかたまりのさかい目のみぞ（たて長のボロノイのふち＋AO）、しめったつや。特定のキャラクターの模様（帯・顔の形）は入れない。"""
+    name = "mh_muscle3_%.1f" % ao_dist
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = _mat(name, (0.36, 0.05, 0.04), 0.42, 0.06)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    try:
+        b.inputs["Subsurface Radius"].default_value = (1.0, 0.2, 0.1)
+        b.inputs["Subsurface Scale"].default_value = 0.1
+        b.inputs["Specular IOR Level"].default_value = 0.55
+        b.inputs["Coat Weight"].default_value = 0.18
+        b.inputs["Coat Roughness"].default_value = 0.3
+    except Exception:
+        pass
+    L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+
+    def mapped(scale):
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = scale
+        L(tc.outputs["Object"], mp.inputs["Vector"])
+        return mp
+    fib = nt.nodes.new("ShaderNodeTexNoise")            # 細い筋のすじ（たて長）
+    fib.inputs["Scale"].default_value = 1.0
+    fib.inputs["Detail"].default_value = 3.0
+    L(mapped((420.0, 420.0, 14.0)).outputs[0], fib.inputs["Vector"])
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")          # 筋肉のかたまりのさかい目
+    vor.feature = 'DISTANCE_TO_EDGE'
+    vor.inputs["Scale"].default_value = 1.0
+    L(mapped((15.0, 15.0, 4.5)).outputs[0], vor.inputs["Vector"])
+    edge = nt.nodes.new("ShaderNodeMapRange")
+    edge.inputs["From Min"].default_value = 0.0
+    edge.inputs["From Max"].default_value = 0.06
+    edge.inputs["To Min"].default_value = 0.55
+    edge.inputs["To Max"].default_value = 1.0
+    L(vor.outputs["Distance"], edge.inputs["Value"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[0].color = (0.17, 0.015, 0.018, 1)
+    ramp.color_ramp.elements[1].position = 0.7
+    ramp.color_ramp.elements[1].color = (0.46, 0.05, 0.05, 1)
+    L(fib.outputs["Fac"], ramp.inputs[0])
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = ao_dist
+    ao.samples = 8
+    aor = nt.nodes.new("ShaderNodeMapRange")
+    aor.inputs["To Min"].default_value = 0.3
+    aor.inputs["To Max"].default_value = 1.0
+    L(ao.outputs["AO"], aor.inputs["Value"])
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = 'MULTIPLY'
+    L(aor.outputs[0], mul.inputs[0])
+    L(edge.outputs[0], mul.inputs[1])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = 'RGBA'
+    mix.blend_type = 'MULTIPLY'
+    mix.inputs[0].default_value = 1.0
+    L(ramp.outputs[0], mix.inputs[6])
+    L(mul.outputs[0], mix.inputs[7])
+    L(mix.outputs[2], b.inputs["Base Color"])
+    h = nt.nodes.new("ShaderNodeMath")                  # でこぼこ：かたまりのふくらみ＋すじ
+    h.operation = 'MULTIPLY_ADD'
+    h.inputs[1].default_value = 0.15
+    L(fib.outputs["Fac"], h.inputs[0])
+    L(edge.outputs[0], h.inputs[2])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.5
+    bp.inputs["Distance"].default_value = 0.004
+    L(h.outputs[0], bp.inputs["Height"])
+    L(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 def hair_mat():
     """短い黒髪：細かいでこぼこ（毛の向きのすじ）で、ぬった色ではなく髪に見せる。"""
     m = bpy.data.materials.get("mh_hair2")

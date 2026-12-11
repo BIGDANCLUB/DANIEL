@@ -446,6 +446,9 @@ class Giant(MH.HYGiant):
 
     def __init__(self, h=15.0, loc=(0, 0, 0), face=0.0, skin="giant", name="g", seed=0):
         super().__init__(h, loc, face, self.SKIN.get(skin, self.SKIN["giant"]), name, seed)
+        if skin == "muscle":      # 60mの巨人：皮のない、筋肉がむき出しの体（人体模型ふう）。髪もなし
+            self.body.material_slots[0].material = MH.muscle_mat(2.0)
+            self.body.material_slots[1].material = MH.muscle_mat(2.0)
 
     def stand(self, f, **kw):
         base = dict(spine=0, neck=0, shL=0, shR=0, elL=8, elR=8, hipL=0, hipR=0, kneeL=0, kneeR=0, hz=0)
@@ -923,7 +926,7 @@ def s14_peek(nf):
     a22, _ = lt(22)
     gp = (-50, -260 - math.sqrt(112 ** 2 - 50 ** 2), 0)   # 壁の外 約12m
     fc = face_to(gp, DC)
-    g = Giant(60.0, gp, fc, "giant_big", "gb", 9)
+    g = Giant(60.0, gp, fc, "muscle", "gb", 9)
     g.idle(1, fr(lt(22)[0] - 0.1), gp, fc, seed=2)
     g.walk(fr(lt(22)[0] - 0.08), nf, [(gp[0] - 30, gp[1] - 10, 0), (gp[0] - 18, gp[1] - 4, 0)])
     hbar((gp[0] - 24, gp[1] - 6, 0), 60.0, "bar60", 0, fr(a22), fr(a22 + 0.4))
@@ -939,7 +942,7 @@ def s14_peek(nf):
 def s15_kick(nf):
     """門の内側から：60mの巨人の足が門を蹴り破り、石と板が飛んでくる。"""
     o = world(wall=True, district=True)
-    g = Giant(60.0, (KICK_X, GATE[1] - 25, 0), 0, "giant_big", "gb", 9)
+    g = Giant(60.0, (KICK_X, GATE[1] - 25, 0), 0, "muscle", "gb", 9)
     fk = fr(0.25)
     g.pose(1, hipR=-25, kneeR=-35, hipL=0, kneeL=-4, spine=4)
     g.pose(fk, hipR=46, kneeR=-4, hipL=-4, kneeL=-8, spine=-8)

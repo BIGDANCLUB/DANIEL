@@ -324,7 +324,14 @@ def light_beam(p, f0, nf, kind="rainbow", h=8.0, r_=0.4, dur=None, name=None):
     return o
 
 
+DEFER = []        # 紙ふぶきは最後にまとめて作る（人を作ったあとにする＝速い）
+
+
 def burst_fx(p, f0, nf, kind="rainbow", s=1.0, seed=1):
+    DEFER.append((p, f0, nf, kind, s, seed))
+
+
+def _burst_fx(p, f0, nf, kind="rainbow", s=1.0, seed=1):
     """開いた瞬間：色とりどりの紙ふぶき＋金の粒。"""
     if f0 > nf:
         return
@@ -602,12 +609,13 @@ def g06_city(nf):
     KF.big_screen(p, "gacha_screen")
     spots = [(-7.0, 7.0, 30), (7.0, 7.5, -30), (-7.5, -3.0, 60), (7.5, -2.5, -60), (0.0, 13.0, 0)]
     kinds = ["rainbow", "gold", "rainbow", "gold", "rainbow"]
+    later = []
     for k, (x, y, rz) in enumerate(spots):
         root, hd = gacha_machine(x, y, 2.6, f"cgm{k}", rot=rz, nf=nf, seed=10 + k)
         for j in range(3):
             f0 = 10 + 40 * j + 9 * k
             if f0 + 14 <= nf:
-                pull((x, y), 2.6, kinds[(k + j) % 5], f0, f0 + 10, f0 + 14, nf, f"ccap{k}_{j}", hd, rot=rz, beam_h=25.0)
+                later.append(((x, y), kinds[(k + j) % 5], f0, f"ccap{k}_{j}", hd, rz))
         # 行列
         a = math.radians(rz)
         fwd = Vector((math.sin(a), -math.cos(a), 0))
@@ -616,6 +624,8 @@ def g06_city(nf):
             pa = person(tuple(pos), face_to(tuple(pos), (x, y)), seed=1610 + k * 10 + q, look=worker(r, r.choice(["happy", "surprised"])),
                         arms=r.choice(["up", "wave", "down"]), alt="up", nf=nf, period=r.choice([7, 9]))
             jump_keys(pa, 1, nf, period=16, h=r.uniform(0.1, 0.3), phase=r.randint(0, 15))
+    for (xy, kind, f0, nm, hd, rz) in later:              # 人を作ったあとで（速い）
+        pull(xy, 2.6, kind, f0, f0 + 10, f0 + 14, nf, nm, hd, rot=rz, beam_h=25.0)
     fast_rain(nf, area=((-10, 10), (-5, 14)), top=8.0, n=320, seed=1602)
     track_cam(lambda f: lerp3((2.0, -14.0, 3.0), (1.0, -10.0, 6.5), smooth(f / nf)), lambda f: lerp3((0, 6.0, 3.0), (0, 6.0, 8.0), smooth(f / nf)),
               1, nf, 20)
@@ -810,6 +820,8 @@ if __name__ == "__main__":
     W.reset()
     nf = TL.shot(name)["frames"]
     SCENES[name](nf)
+    for args in DEFER:
+        _burst_fx(*args)
     for cam in FJ.cams():
         cam["orbit"] = min(cam.get("orbit", 13.0) * 0.55, 8.0)
         cam["push"] = min(cam.get("push", 0.3), 0.18)

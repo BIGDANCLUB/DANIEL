@@ -327,7 +327,20 @@ def main(bg_src, out):
                                 size -= 4
                             _MOD[("size", s_)] = size
                         size = _MOD[("size", s_)]
-                        T.heavy(lay, W / 2, hk.get("text_y", 1060) + k_ * hk.get("text_gap", 200), s_, int(min(size, hk.get("text_max", 999)) * sc), col, seed=3 + k_)
+                        yy_ = hk.get("text_y", 1060) + k_ * hk.get("text_gap", 200)
+                        sz_ = int(min(size, hk.get("text_max", 999)) * sc)
+                        ac = hk.get("accent")
+                        if ac and ac["text"] in s_:      # 目立たせる言葉（例：「別班」）だけ大きく・色を変える
+                            i_ = s_.index(ac["text"])
+                            parts = [(s_[:i_], col, sz_), (ac["text"], tuple(ac["color"]), int(sz_ * ac.get("scale", 1.35))), (s_[i_ + len(ac["text"]):], col, sz_)]
+                            parts = [p_ for p_ in parts if p_[0]]
+                            ws_ = [T.head_width(p_[0], p_[2]) for p_ in parts]
+                            x_ = W / 2 - sum(ws_) / 2
+                            for (tx_, cc_, zz_), ww_ in zip(parts, ws_):
+                                T.heavy(lay, x_ + ww_ / 2, yy_, tx_, zz_, cc_, seed=3 + k_)
+                                x_ += ww_
+                        else:
+                            T.heavy(lay, W / 2, yy_, s_, sz_, col, seed=3 + k_)
                     g.alpha_composite(lay)
                 g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
                 continue

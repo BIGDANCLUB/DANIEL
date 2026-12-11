@@ -152,6 +152,40 @@ def prop_tag(angle, scale=1.0):
     return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
 
 
+def prop_glasses(angle, scale=1.0):
+    w, h = int(220 * scale), int(90 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = int(38 * scale)
+    for cx in (int(58 * scale), w - int(58 * scale)):
+        d.ellipse((cx - r, h // 2 - r, cx + r, h // 2 + r), fill=(28, 28, 34, 255), outline=(10, 10, 12, 255), width=4)
+        d.ellipse((cx - r // 2, h // 2 - r // 2 - 6, cx - r // 6, h // 2 - r // 4), fill=(255, 255, 255, 120))
+    d.line((int(96 * scale), h // 2 - 6, w - int(96 * scale), h // 2 - 6), fill=(10, 10, 12, 255), width=max(3, int(6 * scale)))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def prop_loupe(angle, scale=1.0):
+    w = int(200 * scale)
+    im = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = int(60 * scale); cx = cy = int(78 * scale)
+    d.line((cx + r * 0.6, cy + r * 0.6, w - 12, w - 12), fill=(120, 72, 36, 255), width=int(22 * scale))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(210, 230, 245, 230), outline=(60, 60, 66, 255), width=int(10 * scale))
+    d.ellipse((cx - r // 2, cy - r // 2, cx - r // 8, cy - r // 8), fill=(255, 255, 255, 160))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def prop_steps(angle, scale=1.0):
+    w, h = int(160 * scale), int(230 * scale)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for k, (x, y) in enumerate(((40, 170), (110, 110), (40, 50))):
+        x, y = int(x * scale), int(y * scale)
+        d.ellipse((x - 20 * scale, y - 30 * scale, x + 20 * scale, y + 30 * scale), fill=(40, 34, 30, 255))
+        d.ellipse((x - 14 * scale, y + 32 * scale, x + 14 * scale, y + 52 * scale), fill=(40, 34, 30, 255))
+    return _paper_rim(im).rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
 def background(src):
     """本編の場面をうっすら：明るく白っぽく、少しぼかす。"""
     im = Image.open(src).convert("RGB").resize((W, H))
@@ -211,17 +245,25 @@ def main(bg_src, out):
         TH = hk.get("voice_at", 0.2 if hk.get("style") == "scene" else 0.05) + len(xh) / SR + 0.12
         hfr = sorted(f for f in os.listdir(hk["dir"]) if f.startswith("f_") and f.endswith(".png"))
         hfr = [f for f in hfr if hk["f0"] <= int(f[2:6]) <= hk["f1"]] or hfr
-    x = T.voice()
-    v0 = TH + 0.08
-    vend = v0 + len(x) / SR
-    dur = vend + cfg.get("tail", 0.45)       # 言い終わったら、すぐ本編へ
+    if hk and hk.get("only"):                  # つかみだけ（タイトルの絵なし）で、すぐ本編へ
+        x = np.zeros(1, np.float32)
+        v0 = vend = TH
+        dur = TH + cfg.get("tail", 0.05)
+    else:
+        x = T.voice()
+        v0 = TH + 0.08
+        vend = v0 + len(x) / SR
+        dur = vend + cfg.get("tail", 0.45)       # 言い終わったら、すぐ本編へ
     n = int(round(dur * FPS))
     bg = background(bg_src)
     top = T.BAND_Y1 - 20
     hgt = H - top + 40                       # 帯の下いっぱい（腰は画面の下で切れる）
     ck = cfg.get("cards", ["T01", "T03"])
     cards = {"Q": paper_card(os.path.join(CUT, f"{ck[0]}.png"), hgt), "A": paper_card(os.path.join(CUT, f"{ck[1]}.png"), hgt)}
-    if cfg.get("props") == "tag":
+    if cfg.get("props") == "spy":                 # スパイ風：丸いサングラス・虫めがね・足あと（紙の小物）
+        caps = [(prop_glasses(-12, 1.0), 165, 860, 0.0), (prop_loupe(14, 0.9), 130, 1150, 1.3),
+                (prop_steps(10, 1.0), 915, 860, 0.7), (prop_glasses(16, 0.75), 965, 1140, 2.1)]
+    elif cfg.get("props") == "tag":
         caps = [(prop_phone(-14, 1.0), 165, 860, 0.0), (prop_tag(10, 0.9), 130, 1150, 1.3),
                 (prop_tag(-12, 1.1), 915, 840, 0.7), (prop_tag(16, 0.75), 965, 1140, 2.1)]
     elif cfg.get("props") == "police":
@@ -235,9 +277,9 @@ def main(bg_src, out):
     tswap = v0 + (vend - v0) * 0.55             # 解決の顔：読み上げの半ばすぎ（「飲まされない」のあたり）で
     for i in range(n):
         t = i / FPS
-        if hk and t < TH:
+        if hk and (t < TH or hk.get("only")):
             # つかみの画：場面のコマを順に流し、少しずつ寄る。帯の見出しは強い一言
-            f = hfr[min(len(hfr) - 1, int(t / TH * len(hfr)))]
+            f = hfr[min(len(hfr) - 1, int(min(t, TH - 1e-3) / TH * len(hfr)))]
             im = T.grade(Image.open(os.path.join(hk["dir"], f)).convert("RGB").resize((W, H)))
             z0, z1 = hk.get("zoom", (1.0, 1.06))
             z = z0 + (z1 - z0) * t / TH
@@ -264,10 +306,14 @@ def main(bg_src, out):
                     scr_ = PH.scr_incoming(sw, sh_, t, "080-●●●●-●●●●")
                 card = PH.phone_card(scr_)
                 sc_ = hk.get("phone_scale", 1.0)
-                card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)
+                if sc_ <= 0:
+                    card = None
+                if card is not None:
+                    card = card.resize((int(card.width / PH.S * sc_), int(card.height / PH.S * sc_)), Image.LANCZOS)
                 sh_k = 6 * np.sin(t * 60) * (t < 0.6)                     # 鳴った瞬間、スマホがふるえる
                 px_, py_ = hk.get("phone_at", (40, 430))
-                g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
+                if card is not None:
+                    g.alpha_composite(card.rotate(-3 + sh_k * 0.3, resample=Image.BICUBIC, expand=True), (px_ + int(sh_k), py_))
                 u = (t - hk.get("text_at", 0.12)) / 0.16
                 if u > 0:
                     sc = 1.0 + 0.35 * max(0.0, 1 - u) if u < 1 else 1.0
@@ -281,7 +327,20 @@ def main(bg_src, out):
                                 size -= 4
                             _MOD[("size", s_)] = size
                         size = _MOD[("size", s_)]
-                        T.heavy(lay, W / 2, hk.get("text_y", 1060) + k_ * hk.get("text_gap", 200), s_, int(min(size, hk.get("text_max", 999)) * sc), col, seed=3 + k_)
+                        yy_ = hk.get("text_y", 1060) + k_ * hk.get("text_gap", 200)
+                        sz_ = int(min(size, hk.get("text_max", 999)) * sc)
+                        ac = hk.get("accent")
+                        if ac and ac["text"] in s_:      # 目立たせる言葉（例：「別班」）だけ大きく・色を変える
+                            i_ = s_.index(ac["text"])
+                            parts = [(s_[:i_], col, sz_), (ac["text"], tuple(ac["color"]), int(sz_ * ac.get("scale", 1.35))), (s_[i_ + len(ac["text"]):], col, sz_)]
+                            parts = [p_ for p_ in parts if p_[0]]
+                            ws_ = [T.head_width(p_[0], p_[2]) for p_ in parts]
+                            x_ = W / 2 - sum(ws_) / 2
+                            for (tx_, cc_, zz_), ww_ in zip(parts, ws_):
+                                T.heavy(lay, x_ + ww_ / 2, yy_, tx_, zz_, cc_, seed=3 + k_)
+                                x_ += ww_
+                        else:
+                            T.heavy(lay, W / 2, yy_, s_, sz_, col, seed=3 + k_)
                     g.alpha_composite(lay)
                 g.convert("RGB").save(os.path.join(tmp, f"c_{i:04d}.jpg"), quality=93)
                 continue
@@ -322,7 +381,8 @@ def main(bg_src, out):
     a = np.zeros(int(dur * SR))
     ch = chirin()
     c0 = int(TH * SR)                          # チリン：つかみのあと、タイトルが出る時に
-    a[c0:c0 + len(ch)] += ch[:len(a) - c0]
+    if not (hk and hk.get("only")):
+        a[c0:c0 + len(ch)] += ch[:len(a) - c0]
     if hk and hk.get("sfx"):                   # 0.0秒：ユーザーの素材フォルダの効果音（アニメ・ゲーム由来は使わない）
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(HERE, "..", "sfx", hk["sfx"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
         se = np.frombuffer(raw, np.int16).astype(np.float32) / 32768

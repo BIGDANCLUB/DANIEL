@@ -42,7 +42,7 @@ BREATHS = []          # 火は最後にまとめて作る（人を作ったあ�
 
 def _fire_mesh(k):
     if k not in _FIRE:
-        cols = [((1.0, 0.95, 0.55), 14.0), ((1.0, 0.62, 0.12), 11.0), ((1.0, 0.30, 0.05), 9.0), ((0.95, 0.15, 0.03), 7.0)]
+        cols = [((1.0, 0.82, 0.15), 3.2), ((1.0, 0.45, 0.02), 2.6), ((0.95, 0.18, 0.0), 2.2), ((0.65, 0.05, 0.0), 1.8)]
         c, e = cols[k]
         me = SG.ico_mesh().copy()
         me.materials.clear()
@@ -61,7 +61,7 @@ def mouth_of(loc, facing, z=MOUTH_STAND):
     return Vector(loc) + dir_of(facing) * 0.2 + Vector((0, 0, z))
 
 
-def breath(p, d, f0, dur, power=1.0, seed=0, rate=3):
+def breath(p, d, f0, dur, power=1.0, seed=0, rate=4):
     """口から火をふく（あとでまとめて作る）。p は口、d は向き（Vector）。dur は秒。"""
     BREATHS.append((Vector(p), Vector(d).normalized(), f0, dur, power, seed, rate))
 
@@ -82,7 +82,7 @@ def flush_breaths(nf):
                 if fs + 2 > nf + 1:
                     continue
                 n += 1
-                k = min(3, int(r.random() ** 0.8 * 4))
+                k = min(3, int(r.random() ** 1.3 * 4))
                 e = bpy.data.objects.new(f"fb{n}", None)
                 bpy.context.collection.objects.link(e)
                 o = bpy.data.objects.new(f"fbm{n}", _fire_mesh(k))
@@ -99,7 +99,7 @@ def flush_breaths(nf):
                     t = (f - fs) / FPS
                     u = (f - fs) / life
                     q = p + (d + spread * (0.6 + u)) * sp * t * (1 - 0.35 * u) + Vector((0, 0, 0.9 * t * t * power ** 0.5))
-                    s = (0.05 + 0.32 * math.sin(math.pi * min(1.0, u * 1.15)) ** 0.7) * power * (1.0 + 0.6 * u)
+                    s = (0.03 + 0.17 * math.sin(math.pi * min(1.0, u * 1.15)) ** 0.7) * power ** 0.75 * (1.0 + 0.5 * u)
                     if u >= 0.98:
                         s = 1e-4
                     e.location = q
@@ -113,7 +113,7 @@ def flush_breaths(nf):
         lt = bpy.context.object
         lt.data.color = (1.0, 0.55, 0.2)
         lt.data.shadow_soft_size = 0.5
-        for f, en in ((1, 0), (max(1, f0 - 1), 0), (f0 + 2, 900 * power * power), (max(f0 + 3, f1 - 2), 900 * power * power), (f1 + 6, 0)):
+        for f, en in ((1, 0), (max(1, f0 - 1), 0), (f0 + 2, 220 * power), (max(f0 + 3, f1 - 2), 220 * power), (f1 + 6, 0)):
             lt.data.energy = en
             lt.data.keyframe_insert("energy", frame=f)
     BREATHS.clear()
@@ -408,10 +408,9 @@ def h05_diet(nf):
             bubble(yaji[k], lambda f, x=x, y=y, z=z: (x, y, z + 2.3), 30 + k * 6, f0 + 30, cam, h=0.5, nf=nf, col=POP_COLS[k + 1])
     # 特大の火（議席へ）
     breath(mouth_of(sp, 180), dir_of(180, 0.12), f_big, 2.0, power=4.0, seed=730, rate=5)
-    c = track_cam(lambda f: lerp3(cam, (1.8, 2.6, 2.0), smooth(f / f_big)) if f <= f_big
-                  else lerp3((1.8, 2.6, 2.0), (3.2, 9.2, 3.6), smooth((f - f_big) / 40)),
-                  lambda f: (0.0, 6.0, 1.8) if f <= f_big else lerp3((0.0, 6.0, 1.8), (0.0, 1.0, 1.6), smooth((f - f_big) / 30)), 1, nf, 22)
-    shake(c, f_big, f_big + 20, 2.0, seed=271)
+    c = track_cam(lambda f: lerp3(cam, (1.8, 2.6, 2.0), smooth(f / f_big)), lambda f: (0.0, 6.0, 1.8), 1, f_big - 1, 22)
+    shake(c, 1, f_big - 1, 0.4, seed=271)
+    cut(f_big, (5.5, 6.8, 2.8), (-0.5, 3.0, 1.6), lens=22, orbit=4, push=0.1)
     fill((0.5, 3.0, 3.5), (0, 6.0, 1.8), power=180, size=3)
     return nf
 
@@ -499,10 +498,10 @@ def h08_space(nf):
     eloc = Vector((0, 0, -960.0))
     d = Vector((0.06, 0.32, 1.0)).normalized()
     root = eloc + d * 901.0
-    cols = [(1.0, 0.95, 0.55), (1.0, 0.6, 0.12), (1.0, 0.3, 0.05)]
+    cols = [(0.95, 0.12, 0.0), (1.0, 0.45, 0.02), (1.0, 0.85, 0.2)]
     for k, c in enumerate(cols):
-        h = 140.0 - 25 * k
-        o = F._cyl(14.0 - 4 * k, 2.0, h, tuple(root + d * (h / 2)), W.mat(f"pillar{k}", c, 0.5, emit=c, emit_strength=6.0 - k),
+        h = 420.0 - 70 * k
+        o = F._cyl(38.0 - 11 * k, 6.0, h, tuple(root + d * (h / 2)), W.mat(f"pillar{k}", c, 0.5, emit=c, emit_strength=2.6 - 0.4 * k),
                    rot=d.to_track_quat('Z', 'Y').to_euler(), verts=24)
         for f, s in ((1, 0.05), (int(nf * 0.5), 1.0), (nf, 1.15)):
             o.scale = (1, 1, s)
@@ -510,11 +509,12 @@ def h08_space(nf):
     # 炎のまわりの火の粉
     r = random.Random(300)
     for k in range(80):
-        p = root + d * r.uniform(5, 130) + Vector((r.gauss(0, 10), r.gauss(0, 10), 0))
-        breath(p, d, r.randint(1, nf - 20), 0.6, power=6.0, seed=800 + k, rate=1)
-    C.point_light(tuple(root + d * 60), 2_000_000, (1.0, 0.55, 0.2), 30.0)
-    cam = (220.0, -160.0, 160.0)
-    track_cam(lambda f: lerp3(cam, (170.0, -120.0, 120.0), smooth(f / nf)), lambda f: tuple(root + d * (40 + 40 * smooth(f / nf))), 1, nf, 26)
+        p = root + d * r.uniform(10, 380) + Vector((r.gauss(0, 30), r.gauss(0, 30), 0))
+        breath(p, d, r.randint(1, nf - 20), 0.6, power=40.0, seed=800 + k, rate=1)
+    C.point_light(tuple(root + d * 120), 3_000_000, (1.0, 0.45, 0.1), 60.0)
+    cam = tuple(root + Vector((520.0, -480.0, 330.0)))
+    track_cam(lambda f: lerp3(cam, tuple(root + Vector((420.0, -400.0, 300.0))), smooth(f / nf)),
+              lambda f: tuple(root + d * (140 + 60 * smooth(f / nf))), 1, nf, 24)
     return nf
 
 
@@ -560,7 +560,7 @@ def h09_gaman(nf):
 def h10_boom(nf):
     BF.office(seed=7)
     r = random.Random(320)
-    cam = (0.6, 9.2, 2.0)
+    cam = (7.5, 7.5, 2.6)
     bp = (0.0, 8.2, 0)
     person(bp, 180, seed=880, look=BOSS | {"face": "happy"}, arms="wave")
     bubble("今年の\nボーナスは なし", lambda f: (0.3, 8.2, 2.35), 12, 70, (0.0, 0.0, 2.0), h=0.5, nf=nf, col=POP_COLS[0])
@@ -582,10 +582,10 @@ def h10_boom(nf):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1.0, location=(0, 4.5, 1.5))
     fb = bpy.context.object
     fb.data.materials.append(W.mat("fireball", (1.0, 0.6, 0.15), 0.5, emit=(1.0, 0.55, 0.12), emit_strength=8.0))
-    for f, s in ((1, 1e-4), (f_boom + 2, 1e-4), (f_boom + 10, 6.0), (f_boom + 24, 1e-4)):
+    for f, s in ((1, 1e-4), (f_boom + 2, 1e-4), (f_boom + 10, 3.0), (f_boom + 24, 1e-4)):
         fb.scale = (s, s, s * 0.6)
         fb.keyframe_insert("scale", frame=f)
-    c = track_cam(lambda f: lerp3(cam, (0.0, 9.6, 2.4), smooth(f / nf)), lambda f: (0.0, 3.0, 1.4), 1, nf, 20)
+    c = track_cam(lambda f: lerp3(cam, (8.5, 6.0, 3.0), smooth(f / nf)), lambda f: lerp3((0.0, 6.0, 1.6), (0.0, 4.5, 2.0), smooth(f / nf)), 1, nf, 20)
     shake(c, f_boom, f_boom + 30, 3.0, seed=321)
     fill((0.0, 8.0, 2.5), (0, 3.0, 1.4), power=200, size=4)
     return nf

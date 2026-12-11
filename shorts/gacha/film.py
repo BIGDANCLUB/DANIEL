@@ -96,7 +96,7 @@ def glass_mat():
 
 def kind_mat(kind):
     if kind == "rainbow":
-        return rainbow_mat("cap_rainbow", "X", 1.0, 2.5)
+        return rainbow_mat("cap_rainbow", "X", 1.0, 1.4)
     col = {"gold": GOLD, "silver": (0.80, 0.82, 0.86), "white": (0.95, 0.95, 0.95)}[kind]
     return W.mat(f"cap_{kind}", col, 0.25, emit=col, emit_strength=1.2 if kind == "gold" else 0.25)
 
@@ -192,7 +192,7 @@ def gacha_machine(x, y, s=1.0, name="gm", label="給料ガチャ", body=(0.88, 0
     # 虹の輪（台のまわり）
     bpy.ops.mesh.primitive_torus_add(major_radius=0.66, minor_radius=0.06, major_segments=48, minor_segments=8, location=(0, 0, 1.33))
     ring = bpy.context.object
-    ring.data.materials.append(rainbow_mat("gm_ring", "X", 1.0, 4.0))
+    ring.data.materials.append(rainbow_mat("gm_ring", "X", 1.0, 1.6))
     parts.append(ring)
     for o in parts:
         o.parent = root
@@ -297,8 +297,8 @@ def pull(machine_xy, s, kind, f_turn, f_drop, f_open, nf, name, hd, rot=0.0, bea
 
 def light_beam(p, f0, nf, kind="rainbow", h=8.0, r_=0.4, dur=None, name=None):
     """カプセルから立ちのぼる光の柱。"""
-    m = rainbow_mat("beam_rb", "Z", 2.0 / max(1.0, h / 4), 4.0) if kind == "rainbow" else W.mat("beam_gold", GOLD, 0.3, emit=GOLD,
-                                                                                                    emit_strength=5.0)
+    m = rainbow_mat("beam_rb", "Z", 2.0 / max(1.0, h / 4), 1.6) if kind == "rainbow" else W.mat("beam_gold", (0.10, 0.06, 0.0), 0.9, emit=GOLD,
+                                                                                                    emit_strength=2.0)
     o = F._cyl(r_, r_ * 1.6, h, (p[0], p[1], p[2] + h / 2), m, verts=24)
     o.name = name or f"beam{f0}_{int(p[0] * 10)}"
     o.visible_shadow = False
@@ -367,7 +367,7 @@ def halo(parent, z=2.05, name="halo"):
     bpy.ops.mesh.primitive_torus_add(major_radius=0.25, minor_radius=0.035, major_segments=32, minor_segments=6, location=(0, 0, z))
     o = bpy.context.object
     o.name = name
-    o.data.materials.append(rainbow_mat("halo_rb", "X", 1.5, 5.0))
+    o.data.materials.append(rainbow_mat("halo_rb", "X", 1.5, 2.0))
     o.parent = parent
     o.location = (0, 0, z)
     return o
@@ -409,9 +409,8 @@ def g00_open(nf):
     pull((mx, my), 1.25, "rainbow", fr(1.6), F_ON - 6, F_ON, nf, "cap0", hd, beam_h=3.0)
     # 行列の人たち：跳ねて手をふる
     for k in range(18):
-        side = -1 if k % 2 == 0 else 1
-        x = side * (1.1 + 0.55 * (k // 2) * 0.5) + r.uniform(-0.2, 0.2)
-        y = -1.4 - 0.55 * (k // 2) + r.uniform(-0.2, 0.2)
+        x = -1.7 - 0.7 * (k % 3) + r.uniform(-0.15, 0.15)
+        y = 0.8 - 0.75 * (k // 3) + r.uniform(-0.15, 0.15)
         a = person((x, y, 0), face_to((x, y), (mx, my)), seed=1010 + k, look=worker(r, r.choice(["happy", "surprised"])),
                    arms=r.choice(["up", "wave"]), alt="up", nf=nf, period=r.choice([6, 7, 8]))
         jump_keys(a, 1, nf, period=r.choice([14, 16]), h=r.uniform(0.2, 0.4), phase=r.randint(0, 15))
@@ -419,9 +418,9 @@ def g00_open(nf):
     fast_rain(nf, area=((-5, 5), (-3, 5)), top=3.0, n=300, seed=1002)
     def cam_in(f):
         u = min(1.0, f / F_ON)
-        p = lerp3((-3.5, -8.0, 2.8), (1.2, -2.6, 1.6), smooth(u) * 0.8 + 0.2 * u)
+        p = lerp3((3.5, -8.0, 2.8), (1.6, -2.4, 1.6), smooth(u) * 0.8 + 0.2 * u)
         return (p[0] + 0.8 * math.sin(2 * math.pi * u) * (1 - u), p[1], p[2])
-    c = track_cam(lambda f: cam_in(f) if f <= F_ON else lerp3((1.2, -2.6, 1.6), (1.6, -3.4, 1.3), smooth((f - F_ON) / 30)),
+    c = track_cam(lambda f: cam_in(f) if f <= F_ON else lerp3((1.6, -2.4, 1.6), (2.2, -3.4, 1.3), smooth((f - F_ON) / 30)),
                   lambda f: lerp3((0.0, 3.0, 1.4), (mx, my, 1.4), smooth(f / F_ON)) if f <= F_ON
                   else lerp3((mx, my, 1.4), (mx, my, 2.6), smooth((f - F_ON) / 20)), 1, nf, 22)
     shake(c, 1, F_ON - 1, 0.6, seed=1003)
@@ -442,7 +441,7 @@ def g01_rule(nf):
         sg = PF.sign((0.0, 8.82, z), 4.2, 0.48, p, f"rare{k}", emit=0.8)
         if bg is None:
             sg.data.materials.clear()
-            sg.data.materials.append(rainbow_mat("rare_rb", "X", 1.0, 2.2))
+            sg.data.materials.append(rainbow_mat("rare_rb", "X", 1.0, 1.3))
             p2 = paper_tex("rare0_txt.png", [("虹　給料 10倍", 150, (255, 255, 255))], size=(1400, 300), bg=(40, 30, 60))
             sg2 = PF.sign((0.0, 8.78, z), 3.0, 0.42, p2, "rare0t", emit=1.0)
             _ = sg2
@@ -454,7 +453,7 @@ def g01_rule(nf):
             cp.rotation_euler = (0.3, 0, 0.08 * f)
             cp.keyframe_insert("rotation_euler", frame=f)
     for k in range(10):
-        x, y = r.uniform(-4, 4), r.uniform(4.0, 6.5)
+        x, y = (-1 if k % 2 else 1) * r.uniform(1.8, 4.0), r.uniform(4.6, 6.5)
         person((x, y, 0), face_to((x, y), (0, 9)) + r.uniform(-20, 20), seed=1110 + k, look=worker(r, r.choice(["surprised", "happy"])),
                arms=r.choice(["down", "cheek", "up"]))
     rainbow_lights(nf, center=(0.0, 6.5), rad=(3.0, 1.5), z=2.9, power=5000)
@@ -482,14 +481,13 @@ def g02_yocho(nf):
                    cols=[(1.0, 0.05, 0.05)] * 4, name="rl_r")
     rainbow_lights(nf, center=(0.0, 1.0), rad=(2.4, 1.8), z=2.9, power=14000, f_on=f_gold, speed=3.0, cols=[GOLD] * 5, name="rl_g")
     for k in range(12):
-        side = -1 if k % 2 == 0 else 1
-        x, y = side * (1.2 + 0.4 * (k // 2)), -1.2 - 0.5 * (k // 2)
+        x, y = -1.7 - 0.7 * (k % 3), 1.0 - 0.8 * (k // 3)
         a = person((x, y, 0), face_to((x, y), (mx, my)), seed=1210 + k, look=worker(r, r.choice(["surprised", "happy"])),
                    arms=r.choice(["cheek", "up"]), alt="up", nf=nf, period=8)
         jump_keys(a, f_open, nf, period=14, h=0.3, phase=r.randint(0, 13))
     fast_rain(nf, area=((-5, 5), (-3, 5)), top=3.0, n=160, seed=1202)
-    c = track_cam(lambda f: lerp3((1.5, -2.8, 1.5), (0.9, -2.0, 1.4), smooth(f / f_open)) if f <= f_open
-                  else lerp3((0.9, -2.0, 1.4), (1.6, -3.2, 1.4), smooth((f - f_open) / 30)),
+    c = track_cam(lambda f: lerp3((1.8, -2.6, 1.5), (1.3, -1.9, 1.4), smooth(f / f_open)) if f <= f_open
+                  else lerp3((1.3, -1.9, 1.4), (2.0, -3.2, 1.4), smooth((f - f_open) / 30)),
                   lambda f: (mx, my, 1.4) if f <= f_open else lerp3((mx, my, 1.4), (mx, my, 2.4), smooth((f - f_open) / 20)), 1, nf, 22)
     shake(c, f_yocho, f_drop, 1.6, seed=1203)
     shake(c, f_open, f_open + 14, 2.2, seed=1204)
@@ -512,7 +510,7 @@ def g03_sakibare(nf):
     # 先バレ：機械の中が虹に光る
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.7, location=(mx, my, 1.95 * 1.25))
     glow = bpy.context.object
-    glow.data.materials.append(rainbow_mat("saki_glow", "Z", 2.0, 6.0))
+    glow.data.materials.append(rainbow_mat("saki_glow", "Z", 2.0, 2.0))
     for f, s in ((1, 1e-4), (f_saki - 1, 1e-4), (f_saki + 3, 1.2), (f_saki + 8, 1.0)):
         glow.scale = (s,) * 3
         glow.keyframe_insert("scale", frame=f)
@@ -520,13 +518,13 @@ def g03_sakibare(nf):
     # 会社中が絶叫して跳ねる
     for k in range(24):
         x, y = r.uniform(-6, 6), r.uniform(-3.5, 7)
-        if abs(x) < 1.2 and -1.5 < y < 2.6:
+        if (x < 1.2 and y < 2.6) or (x > -1.2 and y < 0.6):
             continue
         a = person((x, y, 0), face_to((x, y), (mx, my)), seed=1310 + k, look=worker(r, r.choice(["shout", "surprised", "happy"])),
                    arms="up", alt="wave", nf=nf, period=6)
         jump_keys(a, f_saki, nf, period=r.choice([12, 14]), h=r.uniform(0.3, 0.5), phase=r.randint(0, 11))
     fast_rain(nf, area=((-6, 6), (-4, 7)), top=3.0, n=260, seed=1302)
-    c = track_cam(lambda f: lerp3((-1.8, -3.2, 1.7), (-1.0, -2.4, 1.6), smooth(f / nf)),
+    c = track_cam(lambda f: lerp3((-2.0, -2.8, 1.7), (-1.4, -2.2, 1.6), smooth(f / nf)),
                   lambda f: (mx, my, 1.5) if f <= f_open else lerp3((mx, my, 1.5), (mx, my, 2.5), smooth((f - f_open) / 20)), 1, nf, 20)
     shake(c, f_saki, f_saki + 12, 2.0, seed=1303)
     shake(c, f_open, f_open + 14, 2.2, seed=1304)
@@ -551,13 +549,13 @@ def g04_hazure(nf):
     for f, s in ((1, 1e-4), (f_open + 6, 1e-4), (f_open + 12, 1.0)):
         sg.scale = (s,) * 3
         sg.keyframe_insert("scale", frame=f)
-    bubble("…え", lambda f: (0.35, -0.55, 2.2), f_open + 18, nf + 1, (1.4, -3.0, 1.5), h=0.3, nf=nf)
+    bubble("…え", lambda f: (0.35, -0.55, 2.2), f_open + 18, nf + 1, (2.2, -2.0, 1.6), h=0.3, nf=nf)
     for k in range(8):
         side = -1 if k % 2 == 0 else 1
         x, y = side * (1.3 + 0.4 * (k // 2)), -1.0 - 0.5 * (k // 2)
         person((x, y, 0), face_to((x, y), (mx, my)) + 160 * (k % 3 == 0), seed=1410 + k, look=worker(r, r.choice(["worried", "neutral"])),
                arms=r.choice(["down", "cheek"]))
-    track_cam(lambda f: lerp3((1.4, -3.0, 1.5), (0.7, -2.0, 1.45), smooth(f / nf)), lambda f: (0.0, 0.2, 1.3), 1, nf, 24)
+    track_cam(lambda f: lerp3((2.2, -2.0, 1.6), (1.6, -1.4, 1.5), smooth(f / nf)), lambda f: (0.0, 0.0, 1.25), 1, nf, 24)
     fill((1.0, -2.0, 2.6), (0, 0.5, 1.4), power=120, size=4)
     return nf
 
@@ -591,7 +589,7 @@ def g05_dopa(nf):
         b.rotation_euler = (math.radians(80), 0, 0)
     rainbow_lights(nf, center=(0.0, 0.0), rad=(3.0, 3.0), z=2.9, power=10000, speed=3.0)
     fast_rain(nf, area=((-5, 5), (-8, 4)), top=3.0, n=240, seed=1502)
-    track_cam(lambda f: lerp3((3.6, -6.5, 2.4), (2.4, -4.2, 2.0), smooth(f / nf)), lambda f: lerp3((0, -2.0, 1.4), (0, 0.6, 1.6), smooth(f / nf)),
+    track_cam(lambda f: lerp3((4.6, -4.0, 3.4), (3.6, -2.6, 2.8), smooth(f / nf)), lambda f: lerp3((-0.5, -2.0, 1.2), (0, 0.8, 1.5), smooth(f / nf)),
               1, nf, 20)
     fill((2.0, -3.0, 2.6), (0, -1.0, 1.4), power=250, size=5)
     return nf
@@ -741,8 +739,8 @@ def g09_mega(nf):
     light_beam((mx, my - 70, 30), f_open, nf, "rainbow", h=900.0, r_=18.0, dur=200)
     burst_fx((mx, my - 70, 40), f_open, nf, "rainbow", s=3.0, seed=1901)
     rainbow_lights(nf, center=(0.0, 0.0), rad=(10.0, 6.0), z=20.0, power=200000, f_on=fr(2.6), speed=2.0)
-    c = track_cam(lambda f: lerp3((6.0, -24.0, 6.0), (4.0, -30.0, 10.0), smooth(f / nf)),
-                  lambda f: lerp3((0, 60, 30), (0, 120, 120), smooth((f - f_open + 30) / 60)), 1, nf, 22)
+    c = track_cam(lambda f: lerp3((5.0, -20.0, 3.2), (3.0, -26.0, 5.0), smooth(f / nf)),
+                  lambda f: lerp3((0, 80, 28), (0, 120, 110), smooth((f - f_open + 30) / 60)), 1, nf, 22)
     shake(c, fr(2.6), f_open, 1.2, seed=1902)
     shake(c, f_open, f_open + 20, 3.0, seed=1903)
     fill((0.0, -18.0, 8.0), (0, -6.0, 2.0), power=1500, size=10)
@@ -756,7 +754,7 @@ def g10_space(nf):
     d = Vector((0.06, 0.32, 1.0)).normalized()
     root = eloc + d * 901.0
     f_off = fr(2.4)
-    o = F._cyl(36.0, 60.0, 520.0, tuple(root + d * 260.0), rainbow_mat("space_rb", "Z", 6.0, 3.5), rot=d.to_track_quat('Z', 'Y').to_euler(),
+    o = F._cyl(36.0, 60.0, 520.0, tuple(root + d * 260.0), rainbow_mat("space_rb", "Z", 6.0, 1.8), rot=d.to_track_quat('Z', 'Y').to_euler(),
                verts=32)
     o.visible_shadow = False
     for f, s in ((1, 1.0), (f_off - 4, 1.05), (f_off + 6, 1e-4)):

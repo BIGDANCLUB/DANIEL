@@ -40,29 +40,27 @@ font, ease, back = SH.font, SH.ease, SH.back
 # still：紙の部屋のスチル（ゆっくり寄る）／page：商品ページ／prop：紙の小物のアップ／hand：手元の絵（表L。なければ fb の画）
 # ac：壁のエアコンが動く／sum：まとめ
 PLAN = [
-    [(0, "page", 1), (2, "prop", (1, "hero"))],
+    [(0, "page", 1), (3, "prop", (1, "hero"))],
     [(0, "still", "K2_w"), (1, "stillz", "K2_w")],
     [(0, "hand", ("L1", ("prop", (1, "heat"))))],
     [(0, "hand", ("L2", ("prop", (1, "battery")))), (1, "prop", (1, "hero"))],
     [(0, "prop", (1, "timer")), (1, "still", "I2_c")],
-    [(0, "page", 2), (2, "prop", (2, "hero"))],
+    [(0, "page", 2), (3, "prop", (2, "hero"))],
     [(0, "still", "K3_w")],
     [(0, "hand", ("L3", ("prop", (2, "button"))))],
     [(0, "hand", ("L4", ("prop", (2, "phone")))), (1, "still", "K4_w")],
-    [(0, "still", "I3_c")],
     [(0, "page", 3), (3, "prop", (3, "hero"))],
     [(0, "hand", ("L5", ("prop", (3, "clamp")))), (2, "stillz", "K6_w")],
     [(0, "hand", ("L6", ("prop", (3, "bend")))), (1, "still", "K6_w")],
     [(0, "prop", (3, "tablet"))],
     [(0, "still", "I5_c")],
-    [(0, "page", 4), (2, "prop", (4, "hero"))],
+    [(0, "page", 4), (3, "prop", (4, "hero"))],
     [(0, "hand", ("L7", ("prop", (4, "cable"))))],
     [(0, "hand", ("L8", ("float", "K7_w")))],
     [(0, "prop", (4, "light"))],
     [(0, "still", "I6_c")],
-    [(0, "page", 5), (2, "prop", (5, "hero"))],
+    [(0, "page", 5), (3, "prop", (5, "hero"))],
     [(0, "hand", ("L9", ("still", "K8_w"))), (1, "ac", None)],
-    [(0, "still", "K8_w")],
     [(0, "prop", (5, "dial"))],
     [(0, "still", "K9_w")],
     [(0, "sum", None)],
@@ -221,6 +219,8 @@ def draw_prop(g, n, var, lt, idx):
     if n == 1 and var == "heat":
         for j, s in enumerate(("32℃", "36℃", "42℃")):
             chip(g, s, 250 + j * 290, 660, (lt - 0.15 - 0.18 * j) / 0.2, (236, 140 - 30 * j, 80))
+    if var == "hero" and SH.ITEMS[n].get("model"):            # 品番（声では言わず、字幕のそばに）
+        chip(g, SH.ITEMS[n]["model"], 540, 1430, (lt - 0.15) / 0.2, (70, 74, 82))
     if n == 1 and var == "timer":
         chip(g, "4時間で自動オフ", 540, 660, (lt - 0.1) / 0.2)
     if n == 3 and var == "tablet":

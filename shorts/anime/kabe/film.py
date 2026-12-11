@@ -1046,9 +1046,12 @@ def s20_rock(nf):
         rk.keyframe_insert("rotation_euler", frame=f)
     smoke((0, GATE[1] + 8, 2), f1, n=12, size=6.0, seed=9, spread=14, rise=4)
     debris((GATE[0], GATE[1] + 4, 1.0), 1, n=12, seed=8, v=(0, 0.1, 0), spread=0.1, size=(1.5, 3.5))
-    keys = [(0.0, (60, GATE[1] + 75, 9), (28, GATE[1] + 18, 9), 22),
-            (a31, (30, GATE[1] + 62, 8), (2, GATE[1] + 4, 11), 22),
-            (SC["dur"], (26, GATE[1] + 60, 8.5), (1, GATE[1] + 4, 11), 22)]
+    for ob in [x for x in bpy.data.objects if x.name.startswith("h7_") and x.parent is None]:   # 押す巨人が見えるよう手前の家をどける
+        if -20 < ob.location.x < 60 and ob.location.y < GATE[1] + 60:
+            bpy.data.objects.remove(ob, do_unlink=True)
+    keys = [(0.0, (44, GATE[1] + 44, 7), (6, GATE[1] + 20, 10), 24),
+            (a31, (38, GATE[1] + 36, 7.5), (2, GATE[1] + 9, 10), 24),
+            (SC["dur"], (36, GATE[1] + 34, 7.5), (1, GATE[1] + 8, 10), 24)]
     campath(keys, nf, shake=0.08)
 
 

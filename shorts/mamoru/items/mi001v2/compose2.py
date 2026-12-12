@@ -41,16 +41,16 @@ ease = SH.ease
 
 # 文ごとに、どの字幕で画を変えるかを決める。+ は同じ手元の拡大。
 PLAN = [
-    [(0, "page", 1), (3, "prop", 1)],
-    [(0, "room", "K2_w"), (1, "close", "K2_w")],
-    [(0, "hand", "L1"), (1, "hand", "L1+")],
-    [(0, "hand", "L2"), (1, "hand", "L2+")],
-    [(0, "timer", 1), (1, "room", "K2_w")],
-    [(0, "page", 2), (3, "prop", 2)],
-    [(0, "room", "K3_w"), (1, "hand", "L3")],
-    [(0, "hand", "L3+"), (1, "hand", "L3")],
-    [(0, "hand", "L4"), (1, "hand", "L4+")],
-    [(0, "prop", 2)],
+    [(0, "page", 1), (3, "photo", "p1_pillow")],
+    [(0, "photo", "p1_size"), (1, "close", "K2_w")],
+    [(0, "temps", "K2_w")],
+    [(0, "photo", "p1_usb")],
+    [(0, "photo", "p1_timer"), (1, "room", "K2_w")],
+    [(0, "page", 2), (3, "photo", "p2_product")],
+    [(0, "room", "K3_w"), (1, "photo", "p2_glow")],
+    [(0, "photo", "p2_fur"), (1, "close", "K3_w")],
+    [(0, "photo", "p2_use"), (1, "close", "K4_w")],
+    [(0, "room", "I3_c")],
     [(0, "page", 3), (3, "prop", 3)],
     [(0, "hand", "L5"), (1, "hand", "L5+")],
     [(0, "hand", "L6"), (1, "hand", "L6+")],
@@ -234,6 +234,26 @@ def page(n):
     return mat
 
 
+PHOTOS = os.path.join(HERE, "photos")     # ユーザーがくれた実際の商品写真（切り分け済み）
+
+
+@lru_cache(None)
+def photo(name, maxw=860, maxh=900):
+    im = Image.open(os.path.join(PHOTOS, f"{name}.png")).convert("RGBA")
+    k = min(maxw / im.width, maxh / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    w, h = im.width + 40, im.height + 40
+    mat = Image.new("RGBA", (w + 80, h + 100))
+    d = ImageDraw.Draw(mat)
+    d.rounded_rectangle((40, 64, w + 40, h + 64), 26, fill=(49, 27, 26, 118))
+    mat = mat.filter(ImageFilter.GaussianBlur(15))
+    d = ImageDraw.Draw(mat)
+    d.rounded_rectangle((40, 40, w + 40, h + 40), 26, fill="white", outline=INK, width=5)
+    mat.alpha_composite(im, (60, 60))
+    d.rectangle((w // 2 - 66, 19, w // 2 + 146, 66), fill=(236, 177, 103, 221))
+    return mat
+
+
 def price(g, n):
     item = SH.ITEMS[n]
     if item["price"]:
@@ -247,6 +267,8 @@ def price(g, n):
 
 @lru_cache(None)
 def product(n):
+    if n in (1, 2):                          # 実際の商品写真
+        return photo({1: "p1_pillow", 2: "p2_product"}[n])
     if n <= 3:
         im = SH.prop_for(n, 0.4)
         return im.rotate(90, expand=True) if n == 1 else im
@@ -489,6 +511,17 @@ def frame(t):
             ),
         )
         price(g, n)
+    elif kind == "photo":
+        g = backdrop().convert("RGBA")
+        card = photo(arg)
+        sc = 0.97 + 0.03 * ease(min(1, lt / 0.2)) + 0.04 * u
+        card = card.resize((round(card.width * sc), round(card.height * sc)), Image.BILINEAR)
+        g.alpha_composite(card, ((W - card.width) // 2, 790 - card.height // 2))
+    elif kind == "temps":                     # ふとんの中で抱き枕＋温度の札（約32・36・42℃）
+        g = camera(still(arg), 1.04 + 0.055 * u, cy=0.69)
+        for i, (s_, col) in enumerate(zip(("32℃", "36℃", "42℃"), [(174, 96, 44), (199, 89, 42), RED])):
+            if lt > 0.12 + 0.18 * i:
+                label(g, 262 + 278 * i, 470, s_, col)
     elif kind in ("hand", "dial"):
         g = still("none_w").convert("RGBA")
         draw_hand(g, arg, kind, lt, u)

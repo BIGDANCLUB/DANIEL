@@ -1,7 +1,7 @@
 """Record in paragraphs, blind ASR, align the mastered PCM with PocketSphinx."""
 
 from pathlib import Path
-import sys, base64, json, difflib, subprocess, wave, hashlib
+import re, sys, base64, json, difflib, subprocess, wave, hashlib
 import numpy as np
 from script import LINES, words
 
@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from tts_gemini import _request, _tts, _write
 
 TC = dict(model="gemini-3.8-flash-tts", voice="Orus")
-BREAKS = [0, 6, 11, 16, 22, 26, 30, len(LINES)]
+BREAKS = [0, 9, 19, 29, 38, 47, 55, len(LINES)]
 RATE = 24000
 
 
@@ -37,6 +37,11 @@ def hear(path):
 
 
 def check(text, heard):
+    # Keep raw transcripts on disk. Compare alternate spellings of the same sound alike.
+    heard = re.sub(r"\bdog house\b", "doghouse", heard, flags=re.I)
+    heard = re.sub(r"\bdoorsill\b", "door sill", heard, flags=re.I)
+    heard = re.sub(r"\bdraught\b", "draft", heard, flags=re.I)
+    heard = re.sub(r"\bwind break\b", "windbreak", heard, flags=re.I)
     a, b = words(text), words(heard)
     return [
         (i, a[i:j], b[k:l])
@@ -50,7 +55,7 @@ def check(text, heard):
 def record(i, j, take=0):
     text = " ".join(l["text"] for l in LINES[i:j])
     key = hashlib.sha1((text + str(TC)).encode()).hexdigest()[:7]
-    path = WORK / f"{i:02}-{j-1:02}_{key}_{take}.wav"
+    path = WORK / f"{i:02}-{j - 1:02}_{key}_{take}.wav"
     if not path.exists():
         data, rate = _tts(TC, text)
         assert rate == RATE
@@ -108,6 +113,9 @@ def align(x, expected):
 
     dec = Decoder(loglevel="ERROR")
     dec.add_word("windbreak", "W IH N D B R EY K")
+    dec.add_word("sloped", "S L OW P T")
+    dec.add_word("scorches", "S K AO R CH IH Z")
+    dec.add_word("unwinds", "AH N W AY N D Z")
     dec.set_align_text(" ".join(expected))
     dec.start_utt()
     dec.process_raw(pcm(audio_filter(x, "anull", 16000)), False, True)
@@ -171,51 +179,6 @@ def edit(path, expected):
     return x
 
 
-def pickup_pauses(audio, rows):
-    """Reallocate room tone on the approved take. No voiced samples are cut."""
-    # Times are centiseconds on the edited recording. Move the longer pauses
-    # onto the dimensions, the names of parts and the end of the loop.
-    if hashlib.sha256(pcm(audio)).hexdigest() != TAKE:
-        return audio
-    changes = [
-        (2382, -4),
-        (2543, 2),
-        (2793, 2),
-        (3311, 6),
-        (3429, 1),
-        (3794, -7),
-        (4979, -11),
-        (5116, 7),
-        (5410, -6),
-        (5668, 6),
-        (5819, -7),
-        (6175, 6),
-        (6360, 5),
-        (15904, -18),
-        (16012, 10),
-        (16275, 8),
-    ]
-    assert sum(n for at, n in changes) == 0
-    for at, n in reversed(changes):
-        k = at * 240
-        end = k + max(0, -n * 240)
-        assert np.std(audio[k - 240 : end + 240]) < 0.007
-        audio = np.r_[audio[:k], np.zeros(max(0, n * 240)), audio[end:]]
-
-    def adjust(t):
-        return round(t + sum(n * 0.01 for at, n in changes if t * 100 >= at), 4)
-
-    for l in rows:
-        l["cue"] = l["start"]
-        for item in [l, *l["words"]]:
-            item["start"] = adjust(item["start"])
-            item["end"] = adjust(item["end"])
-    return audio
-
-
-TAKE = "78fac41d05ff7298682be7325d885d93a3605400cd696a3b929e8848168e96ba"
-
-
 def master(takes):
     parts = []
     result = []
@@ -227,12 +190,12 @@ def master(takes):
         expected = words(" ".join(l["text"] for l in LINES[i:j]))
         x = edit(path, expected)
         # Spare time for the overhead walk. Preserve pitch when retiming.
-        target = len(expected) * 60 / (190 if i == 16 else 211)
+        target = [23.1, 25.7, 22.9, 26.6, 20.0, 19.8, 27.1][BREAKS.index(i)]
         speed = len(x) / RATE / target
         print(i, "tempo", round(speed, 3))
         x = audio_filter(x, "atempo=" + str(speed)) if abs(speed - 1) > 0.01 else x
         x *= min(0.97 / np.max(abs(x)), 0.14 / np.std(x))
-        x = np.r_[np.zeros(1440), x, np.zeros(2400 if i == 16 else 840)]
+        x = np.r_[np.zeros(1440), x, np.zeros(2400 if i == 29 else 840)]
         seg = iter(align(x, expected))
         for l in LINES[i:j]:
             row = []
@@ -258,9 +221,8 @@ def master(takes):
         parts.append(x)
         duration += len(x) / RATE
     audio = np.concatenate(parts)
-    audio = np.pad(audio, (0, -len(audio) % 1600))
+    audio = np.pad(audio, (0, -len(audio) % 4800))
     duration = len(audio) / RATE
-    audio = pickup_pauses(audio, result)
     _write(str(WORK / "Orus.wav"), pcm(audio), RATE)
     data = dict(
         **TC,
@@ -293,7 +255,7 @@ if __name__ == "__main__":
     if Path("/tmp/danlib/pocketsphinx").exists():
         sys.path.append("/tmp/danlib")
     if "--master" in sys.argv:
-        master([0] * 7)
+        master([0, 1, 1, 2, 0, 0, 0])
     elif "--verify" in sys.argv:
         verify()
     else:

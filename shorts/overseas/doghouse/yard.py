@@ -7,10 +7,14 @@ import numpy as np
 from look import rx, ry, rz, vec
 
 
-def bowl(sc, p=(0, 0, 0), scale=1):
+def bowl(sc, p=(0, 0, 0), scale=1, metal=False):
     p = np.asarray(p)
     # Rolled rim, foot and inside of a glazed bowl
-    blue = sc.mat("25bec1", "127690", 0.82, 65, warm=0.21)
+    blue = (
+        sc.mat("edf5ff", "7a8ea6", 0.93, 65, lit=0.28)
+        if metal
+        else sc.mat("25bec1", "127690", 0.82, 65, warm=0.21)
+    )
     t = np.arange(64) * 2 * pi / 64
     ring = np.stack([np.cos(t), np.sin(t), np.zeros_like(t)], 1)
     sections = [
@@ -152,7 +156,7 @@ def porch(sc, rng, indoors=False):
         group=47,
         lit=0.93 if night else 0.2,
     )
-    for l, r in ([(-4.25, -0.93), (-0.03, 1.05)] if indoors else [(-4.25, 1.05)]):
+    for l, r in [(-4.25, -0.93), (-0.03, 1.05)] if indoors else [(-4.25, 1.05)]:
         b(((l + r) / 2, 3.55, 1.92), (r - l, 0.31, 3.88), siding)
         for i in range(23):
             b(((l + r) / 2, 3.384, 0.084 + 0.169 * i), (r - l, 0.028, 0.168), siding)
@@ -421,7 +425,7 @@ def yard(sc, detail=True, close=False, indoors=False, right=False):
                     ry(k * 0.68),
                     n=8,
                 )
-    if rain:
+    if rain and not getattr(sc, "dynamic", False):
         # Rainwater fans out from the lawn under the deck.
         water = sc.mat("669cca", "345683", 0.29, 60, lit=0.13)
         mud = sc.mat("925232", "653732", 0.35, 61, lit=0.44)

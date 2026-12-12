@@ -129,48 +129,6 @@ def settle(r, t, start, chin=0):
     return r
 
 
-DECK = vec(-1.57, 1.08, 0)
-
-
-def porch_dog(t):
-    r0 = 0.254
-    dist = 0.80 + pi * r0
-
-    def track(s):
-        a = max(0, s - 0.80) / r0
-        return DECK + vec(r0 * (cos(a) - 1), min(s, 0.8) + r0 * sin(a), 0), a
-
-    r, p, yaw = travel(track, dist * ease(t, -0.62, 4.98), dist)
-    p[2] += 0.015 * ease(t, 3.2, 4)
-    r.head[2] -= 0.051 * between(t, 1.67, 3.88)
-    r.axes = (*r.axes[:2], r.axes[-1] @ rz(0.89 * pulse(t, 0.51, 1.21)))
-    wet = ease(t, 4.4, 6.35)
-    shake = between(t, 6.74, 8.1, 0.24) + between(t, 10.05, 11.42, 0.32)
-    r.head[0] += 0.009 * sin(t * 40) * shake
-    r.head[2] -= (
-        0.047 * wet + 0.046 * pulse(t, 6.91, 0.27) + 0.03 * between(t, 8.3, 10.6)
-    )
-    r.shoulder[0] += 0.007 * sin(40 * t) * shake
-    r.ears = ((0.33 + 0.51 * wet, 0.42 * wet), (0.37 + 0.36 * wet, 0.51 * wet))
-    r.blink = max(pulse(t, 6.86, 0.22), 0.46 * shake)
-    r.mouth *= 1 - wet
-    r.tongue *= 1 - wet
-    r.worried = wet > 0.5
-    r.paws[1, 1][2] += 0.071 * between(t, 8.35, 9.82)
-    r.paws[1, 1][1] += 0.04 * between(t, 8.35, 9.82)
-    r.wag += 0.39 * sin(11 * t) * (1 - wet)
-    sniff = between(t, -2.3, 0.53)
-    animate(
-        r,
-        t,
-        tilt=0.19 * sin(t * 3.9) * wet,
-        nod=0.30 * pulse(t, 6.28, 0.75) - 0.54 * sniff - 0.45 * between(t, 8.15, 9.88),
-        look=-0.48 * pulse(t, 0.78, 1.16) + 0.34 * pulse(t, 11.56, 1.05),
-        ear=0.35 * pulse(t, 6.92, 0.23),
-    )
-    return r, p, yaw, None
-
-
 def ramp(height):
     def support(v):
         return walkway(v[:, 1], height)
@@ -195,124 +153,12 @@ def straight(t, y0, y1, start, end, angle, depth, x=0):
     return r, p, yaw, lambda v: ramp(depth)(v @ rz(yaw).T + p) - p[2]
 
 
-def blocking(t, c, house):
+def passage(t, c, house):
     """Return skeleton, root, yaw and local support surface. None for detail inserts."""
-    if t < 12.33 or t >= 163:
-        return porch_dog(t if t < 12.33 else t - 166.2)
-    if 151.55 <= t < 158.12:
-        # Follow the pup across the porch to the light inside the back door.
-        d = 2.016 * ease(t, 152.05, 156.24)
-        r, p, a = travel(lambda u: (vec(-0.455, 1.862 + u, 0.867), 0), d, 2.016)
-        r.tongue *= ease(t, 154, 155)
-        r.wag = 0.5 * sin(10 * t)
-        animate(
-            r,
-            t,
-            look=0.75 * pulse(t, 152.12, 0.72) - 0.62 * pulse(t, 155.92, 0.7),
-            nod=0.17,
-        )
-        return r, p, a, None
 
     def local(r, p, yaw=pi, support=None):
         return r, house + p, yaw, support
 
-    if t < 37.72:
-        if 16.57 < t < 27.86:
-            return None
-        r = pose("sit", t)
-        r.paws[1, 1][2] += 0.076 * pulse(t, 32.34, 0.44)
-        r.tongue *= 0.54 + 0.4 * cos(t * 3)
-        animate(
-            r,
-            t,
-            tilt=0.27 * sin(t * 1.81),
-            nod=0.49 * between(t, 13, 16)
-            + 0.45 * between(t, 27.4, 32.1)
-            + 0.56 * between(t, 33.26, 37.6)
-            - 0.45 * between(t, 17.6, 21.26),
-            look=0.53 + 0.34 * cos(t * 1.6),
-        )
-        return local(r, vec(-0.45, -0.365, 0), pi + 0.54)
-    if t < 40.0:
-        r, p, a, s = straight(t, -0.51, 0.62, 37.56, 39.97, 0, c.bed)
-        return local(animate(r, t, nod=0.21 * pulse(t, 38.19, 0.36)), p, a, s)
-    if t < 49.8:
-        end = 3 * pi
-        ang = pi * (ease(t, 39.99, 40.87) + 2 * ease(t, 41.23, 43.39))
-        r, p, a = travel(
-            lambda d: (vec(0, 0.62, c.floor), d / 0.19),
-            ang * 0.19,
-            end * 0.19,
-            cycle=0.195,
-        )
-        if t >= 43.39:
-            r = settle(pose(), min(t, 43.4 + 49.8 - t), 43.4)
-        animate(
-            r,
-            t,
-            nod=0.28 * pulse(t, 40.89, 0.42),
-            tilt=0.16 * pulse(t, 44.94, 0.45),
-            sleep=between(t, 45.21, 48.92, 0.47),
-        )
-        return local(r, p, a)
-    if t < 61.17:
-        r, p, a, s = straight(t, 0.62, -0.47, 49.8, 51.68, pi, c.floor)
-        animate(
-            r,
-            t,
-            look=0.95 * between(t, 51.5, 60.8) + 0.2 * sin(t * 2),
-            nod=0.27 * sin(t * 2.4),
-            tilt=0.3 * cos(t * 2),
-        )
-        return local(r, p, a, s)
-    if t < 65.36:
-        r, p, a, s = straight(t, 0.59, -0.69, 61.31, 63.61, pi, c.bed)
-        animate(
-            r, t, nod=-0.42 * pulse(t, 63.38, 0.68), look=0.87 * ease(t, 63.34, 64.5)
-        )
-        return local(r, p, a, s)
-    if 75.65 < t < 85.27:
-        u = min(t - 75.65, 85.27 - t)
-        r, p, a, s = straight(u, 0.3, 0.738, 0, 1.65, pi, c.bed)
-        if u > 1.65:
-            r = settle(pose(), u, 1.68)
-        wind = between(t, 81.41, 84.72, 0.51)
-        animate(
-            r,
-            t,
-            ear=0.36 * wind,
-            nod=0.22 * wind,
-            look=0.22 * sin(t * 4) * wind,
-            sleep=between(t, 78.66, 81.54, 0.37),
-        )
-        return local(r, p, a, s)
-    if t < 85.27:
-        r, p, a, s = straight(t, 0.6, 0.3, 65.95, 67.58, pi, c.bed)
-        if t > 67.58:
-            chin = between(t, 68.44, 72.46, 0.73)
-            r = settle(pose(), min(t, 67.68 + 75.65 - t), 67.68, chin)
-            r.head[2] += (c.sill - c.straw) * chin + 0.007 * pulse(t, 72.18, 0.38)
-            r.ears = ((0.36, 0.14), (0.46, 0.12))
-            if t < 84:
-                for (_, side), paw in r.paws.items():
-                    if paw[1] > 0.2:
-                        paw[2] += (c.sill - c.straw) * ease(paw[1], 0.20, 0.24)
-        gust = between(t, 71.68, 75.7, 0.71) + between(t, 81.18, 84.93, 0.48)
-        r.ears = tuple(
-            (a + 0.42 * gust, b + gust * (0.55 + 0.19 * sin(21 * t + i)))
-            for i, (a, b) in enumerate(r.ears)
-        )
-        r.worried = gust > 0.1
-        r.shoulder[0] += 0.005 * gust * sin(45 * t)
-        animate(
-            r,
-            t,
-            nod=0.14 * gust,
-            look=0.24 * sin(t * 3) * gust,
-            ear=0.28 * pulse(t, 69.61, 0.22),
-            sleep=max(between(t, 69.9, 72, 0.34), between(t, 78.97, 81.23, 0.4)),
-        )
-        return local(r, p, a, s)
     if t < 89.55:
         # Turn on the snow. Slide the entry only when all paws are clear.
         radius = 0.403 / 2
@@ -376,37 +222,316 @@ def blocking(t, c, house):
             r.head[2] += 0.011 * sin(13 * u)
             r.axes = (*r.axes[:2], r.axes[-1] @ rx(0.09 * sin(10 * u)))
         return local(r, vec(0, 0, 0), 0, level)
-    if t < 132.87:
-        if 117.41 < t < 125.25:
-            return None
-        r = pose("sit", t)
-        r.tongue = 0.59 + 0.18 * cos(t * 9)
+
+
+def shake(r, t, k=1):
+    r.worried = k > 0.2
+    r.head[0] += 0.015 * sin(45 * t) * k
+    r.shoulder[0] += 0.012 * sin(45 * t) * k
+    r.head[2] -= 0.04 * k
+    r.mouth *= 1 - k
+    r.tongue *= 1 - k
+    r.ears = tuple((a + 0.35 * k, b + 0.23 * k) for a, b in r.ears)
+    return r
+
+
+def change(r, q, k):
+    """Transfer weight, lifting paws instead of sliding between poses."""
+    for prop in ("hip", "shoulder", "head", "blink", "mouth", "tongue", "fold", "wag"):
+        setattr(r, prop, mix(getattr(r, prop), getattr(q, prop), k))
+    r.ears = mix(np.array(r.ears), np.array(q.ears), k)
+
+    # Blend the local rotations on the shortest arc.
+    def blend(a, b):
+        R = b @ a.T
+        v = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
+        length = np.linalg.norm(v)
+        if length < 1e-7:
+            return a
+        x, y, z = v / length
+        H = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+        theta = k * np.arctan2(length, np.trace(R) - 1)
+        return (np.eye(3) + sin(theta) * H + (1 - cos(theta)) * H @ H) @ a
+
+    r.axes = tuple(blend(a, b) for a, b in zip(r.axes, q.axes))
+    for key, paw in r.paws.items():
+        step = ease(k, 0.20 * (key[1] > 0), 0.8 + 0.2 * (key[1] > 0))
+        paw[:] = mix(paw, q.paws[key], step)
+        paw[2] += 0.038 * sin(pi * step)
+    return r
+
+
+def blocking(t, c, house):
+    def local(r, x, y, yaw=pi, z=None, support=None):
+        return r, house + vec(x, y, c.bed if z is None else z), yaw, support
+
+    if t < 5.92 or t >= 164.53:
+        u = t if t < 6 else t - 166.2
+        rise = ease(u, 3.35, 4.14)
+        r = change(pose("chin"), pose(), rise)
+        r.wag = sin(12 * u) * 0.76 * (1 - rise)
+        r.head[2] += 0.009 * sin(u * 3)
+        r.blink = max(1 - rise, pulse(u, 3.9, 0.13))
+        r.paws[1, 1][2] += 0.113 * between(u, 4.16, 5.74, 0.32)
+        wet = ease(u, 3.65, 4.28)
+        animate(
+            shake(r, u, 0.72 * wet),
+            u,
+            look=0.25 * sin(4 * u) * wet,
+            nod=-0.48 * wet,
+            sleep=1 - rise,
+        )
+        return r, vec(-2.05, 1.927, 0.015 * wet), pi - 0.23, None
+
+    if (
+        t < 7.89
+        or (112.76 <= t < 116.21)
+        or (129.58 <= t < 136.77)
+        or (161.91 <= t < 164.53)
+    ):
+        return
+    if t < 11.39:
+        r = pose("sit")
+        r.wag = 1.22 * sin(15 * t)
+        r.tail = 0.84
+        r.tail_length = 0.113
+        animate(r, t, look=0.48 * sin(4 * t), nod=0.18)
+        return local(r, 0, 0.34, pi - 0.39)
+    if t < 23.21:
+        k = between(t, 12.62, 20.82, 0.47)
+        r = change(pose(), pose("down"), ease(t, 21.15, 21.92))
+        r.paws[1, 1][2] += 0.123 * between(t, 13.14, 16.64, 0.34)
+        animate(shake(r, t, k * 0.68), t, nod=-0.56 * k, sleep=ease(t, 21.63, 22.13))
+        return local(r, 0, 0.416)
+    if t < 34.25:
+        r = pose("sit")
+        wet = between(t, 26.95, 29.34, 0.15)
+        r.head[2] -= 0.052 * pulse(t, 27, 0.19)
+        r.blink = pulse(t, 27.05, 0.25)
+        r.worried = wet > 0.15
+        r.wag = sin(10 * t) * 0.88
+        r.tongue *= 1 - wet
+        r.mouth *= 1 - wet
         animate(
             r,
             t,
-            look=0.73 + 0.21 * sin(t * 1.32),
-            nod=0.32 + 0.26 * sin(t * 1.55),
-            tilt=0.3 * pulse(t % 3, 1.3, 0.67),
+            nod=0.24 * between(t, 25.4, 26.98) + 0.12 * ease(t, 30, 31),
+            look=0.16 * sin(t * 3),
         )
-        return local(r, vec(-0.44, -0.299, 0), pi + 0.94)
-    if t < 151.55:
-        k = between(t, 142.35, 145.25, 0.64) + between(t, 149.48, 151.45, 0.57)
-        r = pose("stand", t)
+        return local(r, 0, 0.21)
+    if t < 49:
+        k = between(t, 36.56, 43.7, 0.65)
+        ang = 2 * pi * ease(t, 43.74, 45.07)
+        r, p, yaw = travel(
+            lambda d: (vec(0, 0.644, c.bed), pi + d / 0.19),
+            ang * 0.19,
+            2 * pi * 0.19,
+            cycle=0.195,
+        )
+        if t < 43.74:
+            r = change(pose("down"), pose(), ease(t, 36.8, 37.54))
+            shake(r, t, k)
+            r.head[2] -= 0.09 * k
+        if t >= 45.07:
+            r = settle(pose(), t, 45.07)
+            for (front, side), paw in r.paws.items():
+                if front:
+                    stretch = ease(t, 46.92 + 0.13 * side, 47.51 + 0.13 * side)
+                    paw[1] += 0.081 * stretch
+                    paw[2] += 0.034 * sin(pi * stretch)
+            r.head[2] -= 0.056 * ease(t, 47.3, 48.0)
+        animate(r, t, sleep=ease(t, 47.3, 48.1))
+        return local(r, *p[:2], yaw)
+    if t < 57.95:
+        r = pose()
+        tap = between(t, 52.62, 53.75, 0.18)
+        r.paws[1, -1][2] += (
+            0.106 * tap * (1 - max(pulse(t, 53.03, 0.15), pulse(t, 53.50, 0.15)))
+        )
+        r.paws[1, -1][0] -= 0.115 * tap
+        r.paws[1, -1][2] += 0.0235 * tap
+        r.head[2] -= 0.047
+        cold = between(t, 53.79, 57.97, 0.41)
+        r = change(r, pose("curl"), cold)
+        r.blink = 0.43 * cold
+        animate(shake(r, t, cold), t, nod=-0.53 * (1 - cold), look=0.61 * (1 - cold))
+        r.head[2] += 0.029 * cold
+        return local(
+            r,
+            -0.295,
+            0.606,
+            support=lambda v: np.where(
+                (v[:, 0] < -0.1689 - 0.92 * ease(t, 55.34, 56.23)) & (v[:, 0] > -0.947),
+                0.0235,
+                0,
+            ),
+        )
+    if t < 63.38:
+        ang = 2 * pi * ease(t, 59.06, 60.45)
+        r, p, yaw = travel(
+            lambda d: (vec(0, 0.63, c.bed), pi + d / 0.19),
+            ang * 0.19,
+            2 * pi * 0.19,
+            cycle=0.195,
+        )
+        dig = between(t, 58, 59.05, 0.23)
+        r.head[2] -= (0.11 + 0.033 * cos(19 * t)) * dig
+        for side in [-1, 1]:
+            paw = r.paws[1, side]
+            paw[1] += 0.10 * dig * sin(t * 18) * side
+            paw[2] += 0.066 * dig * (0.53 + 0.47 * cos(t * 18) * side)
+        if t >= 60.45:
+            r = change(pose(), pose("curl"), ease(t, 60.45, 61.38))
+        animate(r, t, nod=-0.58 * dig, sleep=ease(t, 61, 61.62))
+        return local(r, *p[:2], yaw)
+    if t < 69.96:
+        start, end = (63.42, 65.36) if t < 68.07 else (68.08, 69.81)
+        r, p, a, s = straight(t, 0.61, -0.74, start, end, pi, c.bed)
+        # No sill on the first exit yet. Duck under the lower lintel.
+        r.head[2] -= 0.041 * between(t, 63.71, 64.46, 0.23)
+        r.wag = 0.65 * sin(17 * t)
+        animate(r, t, nod=-0.23, look=0.59 * ease(t, end - 0.31, end))
+        return local(r, *p[:2], a, p[2], s)
+    if t < 75.45 or 153.16 <= t < 156.94:
+        summer = t > 100
+        u = t - 83.63 if summer else t
+        chin = ease(u, 70.10, 70.83) * (1 - ease(u, 72.37, 73.13))
+        r = settle(pose(), min(u, 69.61 + 74.22 - u), 69.61, chin)
+        r.head[2] += (c.sill - c.straw) * chin + 0.012
+        for paw in r.paws.values():
+            paw[2] += (c.sill - c.straw) * ease(paw[1], 0.20, 0.24)
+        gust = 0 if summer else between(t, 72.52, 75.46, 0.53)
+        r.ears = tuple(
+            (a + 0.52 * gust, b + gust * (0.53 + 0.32 * sin(22 * t + i)))
+            for i, (a, b) in enumerate(r.ears)
+        )
+        animate(shake(r, t, 0.44 * gust), t, sleep=chin, nod=0.14 * gust)
+        return local(
+            r,
+            c.entry,
+            0.30,
+            pi,
+            c.bed,
+            lambda v: walkway(0.30 - v[:, 1], c.bed) - c.bed,
+        )
+    if t < 86.38:
+        u = min(t - 75.45, 86.38 - t)
+        r, p, a, s = straight(u, 0.30, 0.742, 0, 1.28, pi, c.bed)
+        if u > 1.28:
+            r = settle(pose(), u, 1.28)
+        gust = between(t, 84.02, 86.38, 0.38)
+        r.ears = tuple(
+            (a + 0.29 * gust, b + gust * (0.58 + 0.29 * sin(24 * t + i)))
+            for i, (a, b) in enumerate(r.ears)
+        )
+        animate(
+            shake(r, t, 0.69 * gust),
+            t,
+            nod=0.23 * gust,
+            sleep=between(t, 77.25, 84.38, 0.32),
+        )
+        return local(r, *p[:2], a, p[2], s)
+    if t < 98.73:
+        u = float(
+            np.interp(
+                t,
+                [86.38, 88.28, 91.72, 95.26, 98.73],
+                [85.27, 87.11, 89.55, 95.04, 98.45],
+            )
+        )
+        r, pos, a, s = passage(u, c, house)
+        if t >= 94.76:
+            curled = pose("curl")
+            R = rz(2.23)
+            base = vec(-0.322, 0.606, c.bed)
+            for point in (
+                curled.head,
+                curled.hip,
+                curled.shoulder,
+                *curled.paws.values(),
+            ):
+                point[:] = R @ point + base
+            curled.axes = tuple(R @ axis for axis in curled.axes)
+            change(r, curled, ease(t, 94.76, 95.54))
+            r.ears = ((0.43, 0.28), (0.46, 0.22))
+        return r, pos, a, s
+    if t < 102.05:
+        r = pose("sit")
+        r.head[2] -= 0.052
+        animate(
+            r, t, nod=0.14 * pulse(t, 101.49, 0.35), tilt=0.26 * pulse(t, 101.78, 0.29)
+        )
+        r.blink = max(r.blink, pulse(t, 101.47, 0.18))
+        return local(r, c.entry, 0.47)
+    if t < 109.61:
+        u = float(
+            np.interp(
+                t,
+                [102.05, 103.69, 104.9, 105.61, 106.83, 109.61],
+                [105, 106.16, 106.79, 107.35, 108.72, 109.30],
+            )
+        )
+        return passage(u, c, house)
+    if t < 129.58:
+        tight = ease(t, 110.63, 112.21) * (1 - ease(t, 116.77, 117.98))
+        r = change(pose("down"), pose("curl"), tight)
+        r.blink = 0.32 * tight
+        r.head[2] += 0.05 * between(t, 119, 124.42, 0.63)
+        animate(
+            shake(r, t, tight * 0.45),
+            t,
+            nod=0.34 * between(t, 120, 122.4),
+            sleep=max(pulse(t, 122.44, 0.24), between(t, 117.6, 119.04)),
+        )
+        return local(r, -0.234, 0.69)
+    if t < 138.94:
+        r, _ = sample(2.34 + 2.52 * ease(t, 136.77, 137.94))
+        jump = 0.087 * sin(pi * ease(t, 136.79, 137.45))
+        return local(r, 0, 0, 0, jump, lambda v: level(v) - jump)
+    if t < 148.87:
+        k = between(t, 140.02, 141.96, 0.43) + between(t, 145.39, 149.38, 0.76)
+        r = pose()
         r.mouth = 0.3 + 0.7 * k
-        r.tongue = 0
         r.head[:] = mix(r.head, vec(0, 0.319, 0.253), k)
-        r.shoulder[2] -= 0.026 * k
-        r.tongue = (0.82 + 0.30 * sin(20 * t)) * (
-            between(t, 143, 144.91, 0.22) + between(t, 150.03, 151.17, 0.19)
+        r.head[1] += 0.029 * pulse(t, 140.83, 0.22)
+        r.head[2] += (
+            0.013 * pulse(t, 141.46, 0.27)
+            - 0.019 * pulse(t, 140.83, 0.20)
+            + 0.031 * pulse(t, 142.08, 0.22)
         )
+        r.shoulder[2] -= 0.026 * k
+        r.tongue = 0.53 * pulse(t, 141.46, 0.24) + (
+            0.82 + 0.30 * sin(20 * t)
+        ) * between(t, 146.09, 148.88, 0.23)
         animate(
             r,
             t,
-            nod=-0.55 * k - 0.24 * pulse(t, 137.76, 0.79),
-            look=-0.57 * (1 - k) + 0.14 * sin(4 * t) * (1 - k),
-            tilt=0.19 * sin(t * 2) * (1 - k),
+            nod=-0.55 * k,
+            look=-0.45 * (1 - k),
+            tilt=0.20 * pulse(t, 142.23, 0.38),
         )
+        r.blink = max(r.blink, pulse(t, 141.83, 0.19))
         return r, vec(-0.122, -1.925, 0), -pi / 2, None
-    r = pose("curl")
-    animate(r, t, ear=0.24 * pulse(t, 161.3, 0.23), sleep=1)
-    return local(r, vec(-0.317, 0.581, c.bed), 0.04)
+    if t < 153.16:
+        r, p, a, s = straight(t, 0.50, -0.63, 149.45, 151.13, pi, c.bed, c.entry)
+        # The dog watches from the lawn while the house moves into the shade.
+        p[0] -= 0.986 * ease(t, 151.16, 152.26)
+        r.tongue = 1 + 0.23 * sin(24 * t)
+        r.head[2] += 0.012 * cos(18 * t)
+        animate(r, t, look=0.45 * ease(t, 150.59, 151.1))
+        return local(r, *p[:2], a, p[2], s)
+    if t < 158.95:
+        return local(
+            animate(shake(pose(), t), t, nod=0.25), -0.201, -0.42, pi + 0.36, 0
+        )
+    # Run across the porch into the warm light.
+    d = 2.016 * ease(t, 159.04, 161.69)
+    r, p, a = travel(lambda u: (vec(-0.455, 1.862 + u, 0.867), 0), d, 2.016)
+    r.wag = 0.70 * sin(12 * t)
+    animate(
+        r,
+        t,
+        look=0.69 * pulse(t, 159.32, 0.38) - 0.49 * pulse(t, 161.32, 0.32),
+        nod=0.17,
+    )
+    return r, p, a, None

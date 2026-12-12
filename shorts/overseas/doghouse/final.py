@@ -3,7 +3,6 @@
 import argparse
 import bisect
 import json
-from pathlib import Path
 import re
 import subprocess
 import time
@@ -16,7 +15,6 @@ from film import (
     HERE,
     LINES,
     OUT,
-    WORK,
     camera,
     cue,
     directory,
@@ -31,10 +29,10 @@ FPS = 30
 COUNT = round(FPS * DURATION)
 CHUNK = 180
 FRAMES = directory(1080, FPS)
-CACHE = FINAL / "segments"
+CACHE = FINAL / "delivery"
 CACHE.mkdir(exist_ok=True, parents=True)
 MIX = FINAL / "mix.wav"
-RENDITIONS = [(1080, 1920, 18, "DH-001"), (720, 1280, 26, "DH-001_720p")]
+RENDITIONS = [(1080, 1920, 20, "DH-001"), (720, 1280, 26, "DH-001_720p")]
 FF = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
 
 
@@ -54,6 +52,12 @@ def encode(start, stop, pics, paths, labels):
         "1",
     ]
     for path, (w, h, crf, _) in zip(paths, RENDITIONS):
+        # Rain and snow have many independent moving edges.
+        preset = (
+            ["slow", "-maxrate", "4600k", "-bufsize", "3200k"]
+            if w == 1080
+            else ["veryfast"]
+        )
         cmd += [
             "-map",
             "0:v",
@@ -62,7 +66,7 @@ def encode(start, stop, pics, paths, labels):
             "-c:v",
             "libx264",
             "-preset",
-            "veryfast",
+            *preset,
             "-crf",
             str(crf),
             "-threads",
@@ -136,6 +140,7 @@ def check_labels(rows):
     )
     print(result, flush=True)
     (FINAL / "text.json").write_text(json.dumps(result, indent=2))
+    assert not problems, problems[:5]
 
 
 def media_check(path, w, h):
@@ -155,6 +160,8 @@ def media_check(path, w, h):
     )
     (FINAL / (path.stem + "_probe.json")).write_text(json.dumps(probe, indent=2))
     video, audio = probe["streams"]
+    if w == 1080:
+        assert path.stat().st_size <= 95_000_000, path.stat().st_size
     assert (
         video["codec_name"],
         video["pix_fmt"],
@@ -291,6 +298,8 @@ def assemble(args):
             print("ready", b, flush=True)
             continue
         break
+    if args.cache_only:
+        return
     if not log:
         raise RuntimeError("No complete segments yet")
     if len(log) == COUNT:
@@ -310,4 +319,5 @@ if __name__ == "__main__":
     parser.add_argument("--wait", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--partial", action="store_true")
+    parser.add_argument("--cache-only", action="store_true")
     assemble(parser.parse_args())

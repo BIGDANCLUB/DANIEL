@@ -1,0 +1,259 @@
+{
+ "speed": 1.0207077260050466,
+ "morae": 449,
+ "voice_end": 58.324,
+ "lines": [
+  {
+   "text": "皇帝の お妃さまたちが",
+   "scene": "s01_house",
+   "kana": "コオテエノ'/オキサキサマタチガ'",
+   "start": 0.2,
+   "dur": 1.582,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_00.wav"
+  },
+  {
+   "text": "暮らす 屋敷を作ります",
+   "scene": "s01_house",
+   "start": 2.002,
+   "dur": 1.406,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_01.wav"
+  },
+  {
+   "text": "でも これでは",
+   "scene": "s02_intruder",
+   "start": 3.629,
+   "dur": 0.746,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_02.wav"
+  },
+  {
+   "text": "だれでも 入れてしまいます",
+   "scene": "s02_intruder",
+   "start": 4.594,
+   "dur": 1.313,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_03.wav"
+  },
+  {
+   "text": "どろぼうも 入りたい放題です",
+   "scene": "s02_intruder",
+   "start": 6.128,
+   "dur": 1.726,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_04.wav"
+  },
+  {
+   "text": "そこで 四方を 高い壁で囲み",
+   "scene": "s03_wall",
+   "start": 8.074,
+   "dur": 1.797,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_05.wav"
+  },
+  {
+   "text": "まわりに 堀をほります",
+   "scene": "s03_wall",
+   "kana": "マワリニ'/ホ'リオ/ホリマ'ス",
+   "start": 10.091,
+   "dur": 1.293,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_06.wav"
+  },
+  {
+   "text": "門は 二重にして",
+   "scene": "s04_gate",
+   "start": 11.604,
+   "dur": 1.107,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_07.wav"
+  },
+  {
+   "text": "橋は 必要なときだけ 下ろします",
+   "scene": "s04_gate",
+   "start": 12.931,
+   "dur": 1.912,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_08.wav"
+  },
+  {
+   "text": "橋を上げれば だれも入れません",
+   "scene": "s04_gate",
+   "start": 15.063,
+   "dur": 1.645,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_09.wav"
+  },
+  {
+   "text": "中に入れる男は",
+   "scene": "s05_inside",
+   "start": 16.928,
+   "dur": 1.124,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_10.wav"
+  },
+  {
+   "text": "皇帝と その身内だけ",
+   "scene": "s05_inside",
+   "start": 18.272,
+   "dur": 1.414,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_11.wav"
+  },
+  {
+   "text": "ほかの男は 入れません",
+   "scene": "s05_inside",
+   "start": 19.906,
+   "dur": 1.251,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_12.wav"
+  },
+  {
+   "text": "力仕事は 宦官という役人がします",
+   "scene": "s06_work",
+   "kana": "チカラシ'ゴトワ/カンガントイウ'/ヤクニンガ'/シマ'ス",
+   "start": 21.377,
+   "dur": 2.503,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_13.wav"
+  },
+  {
+   "text": "お妃さまと 女官で2000人",
+   "scene": "s07_town",
+   "over": "2000人",
+   "kana": "オキサキサマト'/ニョ'カンデ/ニセンニ'ン",
+   "start": 24.1,
+   "dur": 1.833,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_14.wav"
+  },
+  {
+   "text": "宦官を足すと 3000人",
+   "scene": "s07_town",
+   "over": "3000人",
+   "kana": "カンガンオ'/タ'スト/サンゼンニ'ン",
+   "start": 26.153,
+   "dur": 1.633,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_15.wav"
+  },
+  {
+   "text": "もう 小さな町です",
+   "scene": "s07_town",
+   "start": 28.006,
+   "dur": 1.19,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_16.wav"
+  },
+  {
+   "text": "お妃さまにも 位があります",
+   "scene": "s08_rank",
+   "kana": "オキサキサマニモ'/クライガ'/アリマ'ス",
+   "start": 29.416,
+   "dur": 1.746,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_17.wav"
+  },
+  {
+   "text": "下の位は 部屋ひとつ",
+   "scene": "s08_rank",
+   "kana": "シタノ'/クライワ'/ヘヤ'/ヒト'ツ",
+   "start": 31.382,
+   "dur": 1.45,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_18.wav"
+  },
+  {
+   "text": "中の位は 建物ひとつ",
+   "scene": "s08_rank",
+   "start": 33.053,
+   "dur": 1.564,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_19.wav"
+  },
+  {
+   "text": "上の位は 宮殿をまるごと",
+   "scene": "s09_palace",
+   "start": 34.836,
+   "dur": 1.773,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_20.wav"
+  },
+  {
+   "text": "上の4人が 四夫人です",
+   "scene": "s09_palace",
+   "label": "四夫人",
+   "kana": "ウエノ'/ヨ'ニンガ/シフジンデ'ス",
+   "start": 36.83,
+   "dur": 1.532,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_21.wav"
+  },
+  {
+   "text": "ところが 争いが起きると",
+   "scene": "s10_poison",
+   "start": 38.582,
+   "dur": 1.42,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_22.wav"
+  },
+  {
+   "text": "料理に 毒を入れられます",
+   "scene": "s10_poison",
+   "start": 40.222,
+   "dur": 1.413,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_23.wav"
+  },
+  {
+   "text": "犯人は 中にいる かもしれません",
+   "scene": "s10_poison",
+   "start": 41.855,
+   "dur": 1.862,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_24.wav"
+  },
+  {
+   "text": "そこで 先に食べて確かめる",
+   "scene": "s11_taster",
+   "start": 43.938,
+   "dur": 1.6,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_25.wav"
+  },
+  {
+   "text": "毒見役を置きます",
+   "scene": "s11_taster",
+   "label": "毒見役",
+   "kana": "ドクミ'ヤクオ/オキマ'ス",
+   "start": 45.757,
+   "dur": 1.155,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_26.wav"
+  },
+  {
+   "text": "食器は 銀にします",
+   "scene": "s12_silver",
+   "start": 47.132,
+   "dur": 1.268,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_27.wav"
+  },
+  {
+   "text": "ある毒にふれると 黒くなるからです",
+   "scene": "s12_silver",
+   "start": 48.62,
+   "dur": 1.905,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_28.wav"
+  },
+  {
+   "text": "銀は 毒の見はり役です",
+   "scene": "s12_silver",
+   "start": 50.745,
+   "dur": 1.504,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_29.wav"
+  },
+  {
+   "text": "おめでとうございます",
+   "scene": "s13_done",
+   "start": 52.469,
+   "dur": 1.146,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_30.wav"
+  },
+  {
+   "text": "守りの かたい後宮の完成です",
+   "scene": "s13_done",
+   "kana": "マモリノ'/カタイ'/コオキュウノ'/カンセエデ'ス",
+   "start": 53.834,
+   "dur": 1.996,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_31.wav"
+  },
+  {
+   "text": "ただし",
+   "scene": "s14_out",
+   "start": 56.05,
+   "dur": 0.474,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_32.wav"
+  },
+  {
+   "text": "中の人も 外に出られません",
+   "scene": "s14_out",
+   "start": 56.744,
+   "dur": 1.581,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu/voice/line_33.wav"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+composed s01_house
+composed s02_intruder
+composed s03_wall
+composed s04_gate
+composed s05_inside
+composed s06_work
+composed s07_town
+composed s08_rank
+composed s09_palace
+composed s10_poison
+composed s11_taster
+composed s12_silver
+composed s13_done
+composed s14_out
+done ../../release/AN-003_kokyu_v1.mp4.lin.mp4 59.00s
+loop ../../release/AN-003_kokyu_v1.mp4 head=56.77-58.63s total=58.63s

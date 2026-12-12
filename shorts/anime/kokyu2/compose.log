@@ -7,7 +7,9 @@ composed s06_affair
 composed s07_eunuch
 composed s08_chief
 composed s09_town
+composed s09b_fire
 composed s10_rank
+composed s10b_lot
 composed s11_poison
 composed s12_taster
 composed s13_miss
@@ -15,5 +17,5 @@ composed s14_apothecary
 composed s15_silver
 composed s16_done
 composed s17_out
-done ../../release/AN-003_kokyu_astra_v2.mp4.lin.mp4 59.00s
-loop ../../release/AN-003_kokyu_astra_v2.mp4 head=56.87-58.77s total=58.77s
+done ../../release/AN-003_kokyu_astra_v3.mp4.lin.mp4 59.00s
+loop ../../release/AN-003_kokyu_astra_v3.mp4 head=57.07-58.73s total=58.73s

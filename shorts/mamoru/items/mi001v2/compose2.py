@@ -125,14 +125,9 @@ CREAM = (255, 248, 227)
 RED = (205, 65, 58)
 YEL = (255, 225, 94)
 CAP_SIZE = 100
-NAMES = [
-    "",
-    "推しの温もり抱き枕",
-    "おなかぽかぽかポッケ",
-    "Zアーム型スタンド",
-    "VITURE Pro 2",
-    "SwitchBot ハブ4",
-]
+# 商品のところは正式品名と品番（ユーザー指定）。台本の ITEMS から取る
+NAMES = [""] + [it["name"] for it in S.ITEMS]
+MODELS = [""] + [it.get("model", "") for it in S.ITEMS]
 
 
 @lru_cache(None)
@@ -144,6 +139,12 @@ def center(d, x, y, s, size, color=INK):
     d.text((x, y), s, anchor="mm", font=cap_font(size), fill=color)
 
 
+def fit(d, x, y, s, size, maxw, color=INK):
+    while cap_font(size).getlength(s) > maxw and size > 20:
+        size -= 2
+    center(d, x, y, s, size, color)
+
+
 @lru_cache(None)
 def topbar(n):
     band = Image.new("RGBA", (W, 204))
@@ -152,8 +153,10 @@ def topbar(n):
     d.rounded_rectangle((50, 10, 1028, 177), 62, fill=CREAM, outline=INK, width=5)
     d.rounded_rectangle((66, 25, 248, 162), 52, fill=RED)
     center(d, 157, 89, f"{n}/5", 75, "white")
-    center(d, 630, 54, "布団から出れない時の便利グッズ", 37, RED)
-    center(d, 630, 117, NAMES[n], 67)
+    center(d, 630, 42, "布団から出れない時の便利グッズ", 31, RED)
+    fit(d, 630, 100 if MODELS[n] else 112, NAMES[n], 62, 740)
+    if MODELS[n]:
+        center(d, 630, 147, f"品番 {MODELS[n]}", 34, (100, 94, 88))
     return band
 
 
@@ -442,7 +445,8 @@ def draw_hand(g, key, kind, lt, u):
 def choices():
     bar = Image.new("RGBA", (W, 350))
     d = ImageDraw.Draw(bar)
-    for i, name in enumerate(["抱き枕", "ポッケ", "スタンド", "グラス", "ハブ4"], 1):
+    for i in range(1, 6):
+        name = MODELS[i] or NAMES[i]
         x = 124 + (i - 1) * 208
         d.rounded_rectangle(
             (x - 99, 44, x + 99, 317), 28, fill=CREAM, outline=INK, width=4
@@ -450,7 +454,7 @@ def choices():
         place(bar, product(i), x, 166, 190, 164)
         d.ellipse((x - 39, 6, x + 39, 84), fill=RED, outline=CREAM, width=4)
         center(d, x, 42, str(i), 50, "white")
-        center(d, x, 273, name, 40)
+        fit(d, x, 273, name, 40, 186)
     return bar
 
 

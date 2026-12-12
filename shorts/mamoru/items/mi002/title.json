@@ -1,8 +1,8 @@
 {
- "case": "冬のズボラ便利アイテム",
- "q1": "朝、起きられない時の",
+ "case": "冬のズボラ便利グッズ5選",
+ "q1": "朝起きれない時の",
  "q2": "便利グッズ5選",
- "call": "朝、起きられない時の便利グッズ5選",
+ "call": "朝起きれない時の便利グッズ5選",
  "band": "items",
  "props": "none",
  "props_module": "/home/user/DANIEL/shorts/mamoru/items/mi001/shop.py",
@@ -26,5 +26,7 @@
   ],
   "text_y": 330,
   "text_at": 0.0
- }
+ },
+ "case_max": 110,
+ "case_pad": 34
 }

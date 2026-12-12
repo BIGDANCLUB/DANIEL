@@ -185,14 +185,15 @@ def _items_banner(g, t, appear=None):
         d.ellipse((x - r, y - r, x + r, y + r), fill=(240, 196, 160, 90))
     d.line(wave_, fill=(190, 140, 100, 255), width=4)
     # 札：「冬のズボラ便利アイテム」
-    fs_ = 84
-    while F_(fs_).getlength(T.CASE) > W - 170:
+    fs_ = getattr(T, "CASE_MAX", 84)                       # 札の字の大きさ（設定.json の case_max / case_pad で大きくできる）
+    pad_ = getattr(T, "CASE_PAD", 50)
+    while F_(fs_).getlength(T.CASE) > W - 70 - 2 * pad_:
         fs_ -= 2
     f = F_(fs_)
     name = T.CASE
     tw = f.getlength(name)
-    cy = 132
-    d.rounded_rectangle((W / 2 - tw / 2 - 50, cy - fs_ * 0.82, W / 2 + tw / 2 + 50, cy + fs_ * 0.82), int(fs_ * 0.82), fill=(232, 115, 90, 255), outline=(255, 255, 255, 255), width=6)
+    cy = max(132, 48 + fs_ * 0.82)
+    d.rounded_rectangle((W / 2 - tw / 2 - pad_, cy - fs_ * 0.82, W / 2 + tw / 2 + pad_, cy + fs_ * 0.82), int(fs_ * 0.82), fill=(232, 115, 90, 255), outline=(255, 255, 255, 255), width=6)
     d.text((W / 2, cy), name, font=f, fill=(255, 255, 255, 255), anchor="mm")
     # 見出し2行（少し大きく出て、もとの大きさに）
     for k, (s_, y, col) in enumerate(((T.Q1, 330, (92, 58, 34)), (T.Q2, 525, (226, 72, 58)))):
@@ -283,7 +284,8 @@ def main(bg_src, out):
         T.hazard, T.caution_tri = _stripes, _star
         T.banner = _items_banner              # 帯そのものも、紙のやさしい見た目に（黄色と黒の帯はやめる）
         T.BAND_Y1 = cfg.get("band_h", 700)
-        T.Q1_SMALL = cfg.get("q1_small", "")     # 帯を太く（その分、下の水無瀬は小さくなる）
+        T.Q1_SMALL = cfg.get("q1_small", "")
+        T.CASE_MAX, T.CASE_PAD = cfg.get("case_max", 84), cfg.get("case_pad", 50)     # 帯を太く（その分、下の水無瀬は小さくなる）
     if cfg.get("props") == "items":            # 紹介する商品の紙の小物（shop.py）
         import importlib.util as _iu
         _sp = _iu.spec_from_file_location("shop", cfg["props_module"])

@@ -7,8 +7,8 @@
  "props": "none",
  "props_module": "/home/user/DANIEL/shorts/mamoru/items/mi001/shop.py",
  "cards": [
-  "H02",
-  "H02"
+  "H04",
+  "H04"
  ],
  "tail": 0.12,
  "loudness": -13.5,
@@ -16,7 +16,7 @@
  "q1_small": "の",
  "hook": {
   "style": "card",
-  "card": "H01",
+  "card": "H03",
   "card_h": 0.66,
   "call": "あと5分…",
   "voice_at": 0.0,

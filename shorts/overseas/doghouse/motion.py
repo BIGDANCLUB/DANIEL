@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 from dog import Rig, dog
-from house import House, build
+from house import House, build, walkway, RAMP_RUN, RAMP_RISE
 from look import WORK, Camera, Scene, rx, ry, rz, vec
 from PIL import Image
 
@@ -36,7 +36,7 @@ def track(s):
 
 
 def level(p):
-    return C.bed * np.clip(1 + p[:, 1] / 0.69, 0, 1)
+    return walkway(p[:, 1], C.bed)
 
 
 def sample(t):
@@ -88,7 +88,7 @@ def sample(t):
             feet[key][2] = (
                 C.ground(feet[key][1]) + lift * (1 - reach) + 0.032 * sin(pi * reach)
             )
-            tilt = atan(C.bed / 0.69) if -0.69 < feet[key][1] < 0 else 0
+            tilt = atan(RAMP_RISE / RAMP_RUN) if -RAMP_RUN < feet[key][1] < 0 else 0
             pads[key] = rx(tilt) @ rz(angle)
             locked[key] = reach == 1 or (interval <= 0 and reach == 0)
     hip, A = track(d - 0.164)

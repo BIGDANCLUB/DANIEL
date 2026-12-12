@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <omp.h>
 // CPU orthographic rasterizer. All distances in metres. No temporal sampling.
 #include <algorithm>
 #include <cmath>
@@ -154,9 +155,10 @@ struct Buffer {
       image.resize(w * h);
     for (int i = 0; i < nv; i++)
       uv[i] = cam.proj(verts[i].pos, w, h);
+    int strips = omp_get_thread_limit() == 1 ? 1 : 16;
 #pragma omp parallel for num_threads(4) schedule(dynamic)
-    for (int strip = 0; strip < 16; strip++) {
-      int first = strip * h / 16, last = (strip + 1) * h / 16;
+    for (int strip = 0; strip < strips; strip++) {
+      int first = strip * h / strips, last = (strip + 1) * h / strips;
       for (int j = 0; j < nf; j++) {
         Face f = faces[j];
         if (light && !mats[f.mat].cast)

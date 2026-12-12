@@ -185,6 +185,16 @@ def camera(t):
     early = ease(t, 26.88, 27.99) - ease(t, 27.99, 29.27)
     w += 0.48 * early + 0.11 * between(t, 31.2, 37.74, 1.46)
     x -= 0.12 * early
+    # Hold an orthographic plan. The front wall is at y=1093 and ramp toe at 1334.
+    plan = max(between(t, 75.48, 105.38, 1.97), between(t, 158.07, 163.13, 0.85))
+    x, y, z, az, el, w, cy = mix(
+        np.array([x, y, z, az, el, w, cy]),
+        np.array([0, P[1] + 0.60, 0.28, 0, 90, 1.798, 732]),
+        plan,
+    )
+    cy -= 92 * between(t, 39.11, 48.88, 1.84)
+    cy -= 61 * between(t, 66.55, 73.72, 2.2)
+    y -= 0.20 * between(t, 132.34, 146.0, 1.55)
     az, el = np.deg2rad([az, el])
     R = rz(az) @ rx(-el)
     cam = Camera(vec(x, y, z), -R[:, 1], w)
@@ -200,18 +210,18 @@ def kennel(t):
         return between(t, a, b, 0.78)
 
     reveal = max(
-        exposed(37.65, 62.56),
+        exposed(37.65, 62.05),
         exposed(75, 105.92),
         exposed(109.18, 125.96),
-        float(158.11 < t < 163.07),
+        between(t, 158.10, 163.06, 0.38),
     )
     cut = max(
-        between(t, 37.91, 62.1),
+        between(t, 37.91, 62.03),
         between(t, 75.41, 105.23),
         between(t, 109.33, 125.59),
         between(t, 128.42, 133.54),
     )
-    entry = 0.403 * ease(t, 87.34, 88.68)
+    entry = 0.403 * ease(t, 87.72, 88.37)
     ins = ease(t, 109.93, 111.86)
     straw = (
         0.045
@@ -244,14 +254,16 @@ def kennel(t):
         roof=None if t < 15.18 or reveal >= 0.999 else opened,
         straw=straw,
         cut=1 - 0.876 * cut,
-        ramp=37.72 <= t < 66.0 or 85.27 <= t < 94.62 or 104.94 <= t < 109.44,
+        ramp=t >= 27.76,
         section=reveal > 0.04 or cut > 0.1,
-        stay=t >= 125.8,
-        apron=between(t, 85.32, 89.49, 0.29),
-        ramp_top=0.141 if 49.8 < t < 61.17 else None,
+        stay=125.8 <= t < 158.10 or t >= 163.06,
         reveal=1.99 * (reveal + 1 - ease(t, 15.18, 16.02)),
         straw_age=1 if 125.8 < t < 131.42 else 0,
     )
+    if 158.10 < t < 163.06:
+        # With the camera directly overhead, a vertical lift would hide the plan.
+        c.slide = 1.31 * c.reveal
+        c.reveal = 0
     if c.divider < 0.083:
         c.divider = 0
     return c, p
@@ -260,7 +272,7 @@ def kennel(t):
 def season(t):
     if 3.53 <= t < 12.33:
         return "rain"
-    if 55.56 <= t < 70.86 or 76.32 <= t < 145.18 or 157.98 <= t < 163.16:
+    if 55.56 <= t < 70.86 or 76.32 <= t < 145.18 or 157.98 <= t < 163:
         return "snow"
     if 70.86 <= t < 76.32 or 151.52 <= t < 157.98:
         return "winter"
@@ -340,7 +352,7 @@ def garden(t, name):
     return sc
 
 
-BOWL = vec(0.324, -1.725, 0)
+BOWL = vec(0.324, -1.925, 0)
 TUBE = np.array(
     [
         BOWL + [0.104, 0.04, 0.016],
@@ -550,6 +562,21 @@ def stage(t, w=540, name=None, inspect=False):
     verts = None
     if rig:
         r, pos, yaw, support = rig
+        # Plant the skin against the actual top of the sill, also during swing.
+        if c.sill and support and c.floor + c.sill > c.bed:
+            original = support
+
+            def support(v):
+                q = v @ rz(yaw).T + (pos - p)
+                sill = (
+                    (q[:, 1] >= -0.0001)
+                    & (q[:, 1] <= 0.0421)
+                    & (abs(q[:, 0] - c.entry) < c.opening / 2)
+                )
+                return np.maximum(
+                    original(v), np.where(sill, c.floor + c.sill - pos[2], -10.0)
+                )
+
         k = len(sc.verts)
         head = dog(sc, r, pos, yaw, h=0.004 if w > 540 else 0.0063, support=support)
         if inspect or (105.13 < t < 109.32):
@@ -564,7 +591,7 @@ def stage(t, w=540, name=None, inspect=False):
     return sc, c, p, head
 
 
-# Only the time jumps use short dissolves. The camera itself remains on its spline.
+# Time jumps cut on the continuous camera path, never dissolve moving bodies.
 CHANGES = (
     3.53,
     12.33,
@@ -582,9 +609,9 @@ CHANGES = (
     125.25,
     132.87,
     145.18,
-    151.54,
+    151.55,
     158.12,
-    163.035,
+    163,
 )
 
 
@@ -615,18 +642,15 @@ def render(sec, w=540, ss=None):
             weather(im, "rain" if sc.weather != "winter" else "snow", t * 30, keep)
         return im
 
-    for q in CHANGES:
-        if abs(t - q) < 0.17:
-            return Image.blend(
-                sample(min(t, q - 0.018)),
-                sample(max(t, q + 0.018)),
-                ease(t, q - 0.17, q + 0.17),
-            )
     return sample(t)
 
 
 def directory(w, fps):
-    d = WORK / "frames_animatic" / f"{w}_{fps:g}"
+    d = (
+        WORK
+        / ("frames_final" if w == 1080 and fps == 30 else "frames_animatic")
+        / f"{w}_{fps:g}"
+    )
     d.mkdir(exist_ok=True, parents=True)
     return d
 

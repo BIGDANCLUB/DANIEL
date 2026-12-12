@@ -7,6 +7,17 @@ from math import pi
 import numpy as np
 from look import BOX, NORMAL, QUADS, SIDES, rx, rz, vec
 
+RAMP_RUN = 0.40
+RAMP_RISE = 0.141
+CAP_HALF = 0.057
+
+
+def walkway(y, bed):
+    # Rigid deck. Paws step up the last lip onto the straw.
+    return RAMP_RISE * np.clip(1 + y / RAMP_RUN, 0, 1) + (bed - RAMP_RISE) * np.clip(
+        1 + y / 0.065, 0, 1
+    )
+
 
 @dataclass
 class House:
@@ -33,13 +44,12 @@ class House:
     ramp: bool = False
     # Assembly controls. Pull the roof away for a section, independent of its hinges.
     reveal: float = 0
+    slide: float = 0
     finish: float = 1
     section: bool = False
     flap_length: float = 1
     straw_age: float = 0
     stay: bool = False
-    apron: float = 0
-    ramp_top: float | None = None
 
     @property
     def floor(self):
@@ -56,7 +66,7 @@ class House:
     def ground(self, y):
         if not self.ramp:
             return 0.0
-        return (self.ramp_top or self.bed) * min(1, max(0, 1 + y / 0.69))
+        return float(walkway(y, self.bed))
 
 
 def build(sc, c, at=(0, 0, 0), yaw=0):
@@ -126,13 +136,21 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
             -X, -X + 2 * X * J, Y * j / 12, Y * (j + 1) / 12 - 0.001, F - 0.014, F, oak
         )
     if c.ramp:
-        for i in range(9):
-            y = -0.69 + (0.69 / 9) * (i + 0.5)
+        slope = RAMP_RISE / RAMP_RUN
+        for i in range(6):
+            y = RAMP_RUN * ((i + 0.5) / 6 - 1)
             box(
-                ((1 - c.apron) * E + 0.2015 * c.apron, y, c.ground(y) - 0.013),
-                (2 * W + 0.033 + 0.66 * c.apron, 0.69 / 9, 0.026),
-                sc.mat("f8c287", "d6996a", 0.25, 26),
-                tilt=(c.ramp_top or c.bed) / 0.69,
+                (E, y, RAMP_RISE + slope * y - 0.013),
+                (2 * W, RAMP_RUN / 6 - 0.001, 0.026),
+                sc.mat(("f8c287", "edb27a")[i % 2], "b17353", 0.54, 26),
+                tilt=slope,
+            )
+        for side in (-1, 1):
+            box(
+                (E + side * (W - 0.012), -RAMP_RUN / 2, RAMP_RISE / 2 - 0.017),
+                (0.024, RAMP_RUN, 0.036),
+                foot,
+                tilt=slope,
             )
     # Front wall is split at the reveal. All layers have a real opening.
     D = F + c.sill
@@ -238,7 +256,7 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         slab(-X, X, Y - 0.074, Y, vh, vh + 0.009, edge)
         for a, b, z0, z1 in parts:
             if z1 > z0:
-                slab(a, b, -0.014, t + L, z1, z1 + 0.006, edge)
+                slab(a, b, -0.014, t + L, z1, z1 + 0.006, oak if z1 == D else edge)
     # Casing, sill nosing and independent leaves on a head rail
     for side in [-1, 1]:
         slab(
@@ -283,7 +301,11 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         P = c.split
         z = F + 0.553
         slab(P - 0.019, P + 0.019, t + L, c.divider, F, z - 0.023, oak)
-        slab(P - 0.026, P + 0.026, t + L, c.divider + 0.020, z - 0.023, z, pine)
+        walnut = sc.mat("713427", "462331", 0.95, 37, lit=0.23)
+        slab(P - CAP_HALF, P + CAP_HALF, t + L, c.divider + 0.020, z - 0.023, z, walnut)
+        for side in (-1, 1):
+            x = P + side * (CAP_HALF - 0.012)
+            slab(x - 0.003, x + 0.003, t + L, c.divider + 0.02, z, z + 0.001, oak)
         box((P, c.divider, (F + z - 0.023) / 2), (0.052, 0.037, z - F - 0.023), pine)
         for y in np.arange(t + L + 0.108, c.divider, 0.113):
             box((P, y, (F + z - 0.023) / 2), (0.039, 0.003, z - F - 0.023), foot)
@@ -326,7 +348,7 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         saved = sc.origin, sc.transform
         sc.transform = sc.transform @ rx(-c.roof)
         sc.origin = (
-            sc.origin + saved[1] @ (pivot + [0, 0, c.reveal]) - sc.transform @ pivot
+            sc.origin + saved[1] @ (pivot + [c.slide, 0, c.reveal]) - sc.transform @ pivot
         )
         a = X + c.side_eave
         slab(-a, a, -c.eave, Y + 0.035, H, H + 0.051, rim, c.pitch)

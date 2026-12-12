@@ -515,7 +515,12 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     sc.surface(band, sc.mat("0cc4b6", "087983", 0.83, 9, warm=0.56), False)
     tag = center + V * 0.132 - axis * 0.029
     # The tag swings forward instead of burying itself under a resting chin.
-    tag[2] = max(tag[2], 0.024 + float(support(tag[None, :])[0] if support else 0))
+    # At the threshold the outer edge of the tag can reach the sill first.
+    if support:
+        footprint = tag + np.array([[0, -0.009, 0], [0, 0, 0], [0, 0.009, 0]])
+        tag[2] = max(tag[2], 0.024 + float(max(support(footprint))))
+    else:
+        tag[2] = max(tag[2], 0.024)
     sc.line(
         [center + V * 0.114 + axis * 0.004, tag], 0.006, sc.mat("a46730", width=0.25)
     )

@@ -1,13 +1,13 @@
 """Geometry checks on the actual animated skin and fitted hardware."""
 
 from film import WORK, DURATION, CHANGES, BOWL, P, stage, camera, cue
-from house import rod
+from house import rod, CAP_HALF, RAMP_RUN, RAMP_RISE
 from look import vec, rx, rz
 import numpy as np
 import json
 
 
-def sample_contact(sec, w=540):
+def sample_contact(sec, w=1080):
     t = cue(sec)
     c, p, rig, v, head = stage(t, w, inspect=True)
     base, tip = rod(c) if c.roof is not None else (None, None)
@@ -21,7 +21,7 @@ def sample_contact(sec, w=540):
         result["rod_lid"] = (
             min(c.top - c.lining - 0.009 - c.pitch * local[:, 1] - local[:, 2]) - 0.011
         )
-        result["rod_divider"] = c.split - 0.026 - 0.016 - max(shaft[:, 0])
+        result["rod_divider"] = c.split - CAP_HALF - 0.016 - max(shaft[:, 0])
         result["length"] = np.linalg.norm(tip - base)
     if v is None:
         return result, {}
@@ -54,7 +54,7 @@ def sample_contact(sec, w=540):
         )
         if c.divider:
             result["divider"] = rect(
-                c.split - 0.026, c.split + 0.026, 0.042, c.divider + 0.019
+                c.split - CAP_HALF, c.split + CAP_HALF, 0.042, c.divider + 0.019
             )
         if c.height > 0.75:
             mask = (y >= -0.04) & (y < L) & (abs(x - c.entry) < W)
@@ -64,14 +64,12 @@ def sample_contact(sec, w=540):
                     mask &= y >= (0 if c.ramp else -0.04)
                     if mask.any():
                         result["sill"] = min(z[mask]) - c.floor - c.sill
-        if c.ramp and 37.72 <= t < 109.32:
-            result["floor"] = min(
-                z - (c.ramp_top or c.bed) * np.clip(1 + y / 0.69, 0, 1)
-            )
-        else:
-            result["floor"] = min(
-                z - np.where((y >= L) & (y < c.depth) & (abs(x) < X), c.bed, 0)
-            )
+        interior = (y >= L) & (y < c.depth) & (abs(x) < X)
+        ground = np.where(interior, c.bed, 0)
+        if c.ramp:
+            on_ramp = (abs(x - c.entry) < W) & (y < 0) & (y >= -RAMP_RUN)
+            ground[on_ramp] = RAMP_RISE * (1 + y[on_ramp] / RAMP_RUN)
+        result["floor"] = min(z - ground)
         if 105.6 < t < 109.32 and c.flap:
             for index, (side, a) in enumerate(zip([-1, 1], c.flap)):
                 u = (
@@ -104,7 +102,7 @@ def sample_contact(sec, w=540):
     return result, pads
 
 
-def audit(seconds, w=540):
+def audit(seconds, w=1080):
     rows = []
     prev = {}
     last = -10
@@ -116,7 +114,7 @@ def audit(seconds, w=540):
         if (
             prev
             and sec - last < 0.08
-            and not any(cue(last) - 0.04 <= q <= cue(sec) + 0.04 for q in CHANGES)
+            and not any(cue(last) < q <= cue(sec) for q in CHANGES)
         ):
             row["drift"] = max(
                 [
@@ -152,9 +150,9 @@ if __name__ == "__main__":
                 ]
             )
         ]
-    (WORK / "animatic").mkdir(exist_ok=True)
+    (WORK / "final").mkdir(exist_ok=True)
     rows = audit(times)
-    (WORK / f"animatic/contact{fps}.json").write_text(json.dumps(rows))
+    (WORK / f"final/contact{fps}.json").write_text(json.dumps(rows))
     for k in sorted(set().union(*rows)):
         values = [(r[k], round(r["time"], 3)) for r in rows if k in r]
         print(k, min(values), max(values), [s for n, s in values if n < -0.0001][:30])

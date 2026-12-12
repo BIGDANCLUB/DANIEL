@@ -19,6 +19,7 @@ from film import (
     frame_numbers,
     directory,
     ease,
+    between,
     mix,
     TUBE,
 )
@@ -33,13 +34,14 @@ WORDS = [w for l in TIMING["lines"] for w in l["words"]]
 
 @lru_cache(8)
 def slots(fps):
-    # Start one or two frames early. A short article still gets a frame.
+    # Start one or two frames early. Reserve two full frames per word in the final.
     indices = [max(0, floor(w["start"] * fps + 1e-7) - 1) for w in WORDS]
+    minimum = 2 if fps >= 30 else 1
     if fps * DURATION >= len(indices):
         for i in range(len(indices) - 2, -1, -1):
-            indices[i] = min(indices[i], indices[i + 1] - 1)
+            indices[i] = min(indices[i], indices[i + 1] - minimum)
         for i in range(len(indices)):
-            indices[i] = max(0 if not i else indices[i - 1] + 1, indices[i])
+            indices[i] = max(0 if not i else indices[i - 1] + minimum, indices[i])
     return indices
 
 
@@ -80,7 +82,11 @@ def diagram(cap, t):
         u = ease(t, a, a + d)
         v = ease(t, b - 0.27, b)
         if u - v > 0.13:
-            cap.arrow(mix(start, end, v), mix(start, end, u), weight)
+            tail, tip = mix(start, end, v), mix(start, end, u)
+            if event in ("change", "straight", "passage", "corner", "gust", "breeze"):
+                cap.wind(tail, tip, (t - a) * 1.65, max(19, weight))
+            else:
+                cap.arrow(tail, tip, weight)
 
     def name(a, b, text, x=502, y=331, kind="name"):
         if a <= t < b:
@@ -95,9 +101,10 @@ def diagram(cap, t):
         j = i + 1
         while j < len(LINES) and LINES[j]["heading"] == title:
             j += 1
-        if a - 0.15 <= t < ANCHORS[j]:
+        start = {"SUMMER": 145.18, "BELOW FREEZING": 151.52}.get(title, a - 0.15)
+        if start <= t < ANCHORS[j]:
             name(
-                a - 0.15,
+                start,
                 min(ANCHORS[j], 157.26) if title == "BELOW FREEZING" else ANCHORS[j],
                 title,
                 501,
@@ -108,7 +115,7 @@ def diagram(cap, t):
         (7, 33.32, 37.49, 314),
         (9, 40.12, 45.44, 265),
         (12, 57.52, 61.14, 218),
-        (20, 95.23, 103.87, 313),
+        (20, 95.23, 103.87, 262),
         (22, 105.07, 108.44, 329),
         (23, 109.91, 113.03, 285),
         (24, 113.37, 116.99, 266),
@@ -169,29 +176,29 @@ def diagram(cap, t):
             "change",
             77.69,
             80.82,
-            screen(-0.824, 1.25, 0.23),
-            screen(-0.824, -0.11, 0.23),
+            screen(-0.811, 1.25, 0.23),
+            screen(-0.811, -0.11, 0.23),
             1.04,
         )
         fly(
             "change",
             81.12,
             82.68,
-            screen(-0.824, -0.39, 0.23),
-            screen(-0.824, 0.98, 0.23),
+            screen(-0.811, -0.39, 0.23),
+            screen(-0.811, 0.98, 0.23),
             0.7,
         )
         fly(
             "straight",
             82.65,
             84.44,
-            screen(0, -0.48, 0.23),
+            screen(0, -0.408, 0.23),
             screen(0, 0.248 - 0.202 * ease(t, 83.54, 84.45), 0.23),
             0.73,
             21,
         )
     if 87.14 < t < 89.41:
-        ring("offset", 87.15, 89.28, screen(c.entry, 0.012, 0.204), (119, 43))
+        ring("offset", 87.15, 89.28, screen(c.entry, 0.012, 0.204), (159, 42))
     if "prints" in ARROWS and 90.24 < t < 97.41:
         for i, u in enumerate(np.linspace(0.011, 1.204, 8)):
             s = 0.403 + u
@@ -204,9 +211,9 @@ def diagram(cap, t):
             if f > 0.06:
                 paw(cap, cam.project(p + pos), ang, 49 * f)
     if 95.26 < t < 98.97 or 158.88 < t < 160.86:
-        pt = screen(c.split, 0.337, c.floor + 0.553)
-        ring("partition", 95.79, 98.97, pt, (52, 176))
-        ring("recap", 158.94, 160.86, pt, (58, 178))
+        pt = screen(c.split, 0.313, c.floor + 0.553)
+        ring("partition", 95.79, 98.97, pt, (74, 214))
+        ring("recap", 158.94, 160.86, pt, (74, 214))
     if 98.84 < t < 103.91:
         for j in range(2):
             a = 98.91 + j * 2.31
@@ -214,7 +221,7 @@ def diagram(cap, t):
                 "passage",
                 a,
                 a + 2.26,
-                screen(c.entry, -0.233, 0.24),
+                screen(c.entry, -0.405, 0.24),
                 screen(c.entry, 1.084, 0.246),
                 0.71,
                 21,
@@ -274,7 +281,22 @@ def decorate(image, sec, fps):
     s = slots(fps)
     frame = round(sec * fps)
     i = max(0, bisect.bisect_right(s, frame) - 1)
-    cap.label(WORDS[i]["word"], age=round((frame - s[i]) * 30 / fps, 5))
+    t = cue(sec)
+    overhead = max(between(t, 75.5, 105, 1.5), between(t, 158, 163, 0.86))
+    aside = between(t, 84.69, 91.62, 0.92)
+    low = max(
+        overhead,
+        between(t, 39.26, 49.67, 1.65),
+        between(t, 66.1, 74.61, 1.75),
+        between(t, 127, 132.21, 1),
+    )
+    xy = (540 - 321 * aside, 1349 + 103 * low)
+    cap.label(
+        WORDS[i]["word"],
+        xy=xy,
+        max_right=412 if aside > 0.95 else 948,
+        age=round((frame - s[i]) * 30 / fps, 5),
+    )
     return cap.report
 
 
@@ -429,11 +451,13 @@ def soundtrack():
     return out
 
 
-def sheets(path, fps, count, start=0):
-    # Decode the delivered stream, selecting the nearest frame to each even second.
+def sheets(path, fps, count, start=0, step=2, prefix="animatic"):
+    # Decode the delivered stream, selecting the nearest frame to each requested second.
     width, height = 252, 448
     ids = [
-        round(t * fps) for t in range(0, ceil(count / fps), 2) if round(t * fps) < count
+        round(t * fps)
+        for t in range(0, ceil(count / fps), step)
+        if round(t * fps) < count
     ]
     select = "select=" + "+".join(f"eq(n\\,{i})" for i in ids)
     cmd = [
@@ -483,7 +507,7 @@ def sheets(path, fps, count, start=0):
             )
             if i == cols * rows - 1 or j == len(ids) - 1:
                 canvas.save(
-                    OUT / f"animatic_sheet_{j//(cols*rows)+1:02d}.jpg",
+                    OUT / f"{prefix}_sheet_{j//(cols*rows)+1:02d}.jpg",
                     quality=94,
                     subsampling=0,
                 )

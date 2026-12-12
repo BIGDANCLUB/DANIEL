@@ -3,6 +3,7 @@
 from math import sin, cos, pi, floor, atan
 import numpy as np
 from dog import pose
+from house import walkway
 from look import vec, rx, ry, rz
 from motion import smooth, sample, level
 
@@ -172,7 +173,7 @@ def porch_dog(t):
 
 def ramp(height):
     def support(v):
-        return height * np.clip(1 + v[:, 1] / 0.69, 0, 1)
+        return walkway(v[:, 1], height)
 
     return support
 
@@ -184,7 +185,7 @@ def straight(t, y0, y1, start, end, angle, depth, x=0):
         return vec(x, y0 + (d if y1 > y0 else -d), 0), angle
 
     def ground(y):
-        return depth * max(0, min(1, 1 + y / 0.69))
+        return float(walkway(y, depth))
 
     r, p, yaw = travel(route, length * ease(t, start, end), length, ground)
     duck = between(p[1], -0.61, 0.34, 0.22)
@@ -313,7 +314,7 @@ def blocking(t, c, house):
         )
         return local(r, p, a, s)
     if t < 89.55:
-        # A U-turn on the apron clears the reveal before it moves sideways.
+        # Turn on the snow. Slide the entry only when all paws are clear.
         radius = 0.403 / 2
         length = 0.724 + pi * radius
 
@@ -325,7 +326,7 @@ def blocking(t, c, house):
             )
 
         def ground(y):
-            return 0.186 * min(1, max(0, 1 + y / 0.69))
+            return float(walkway(y, c.bed))
 
         d = 0.724 * ease(t, 85.27, 87.11) + pi * radius * ease(t, 87.14, 89.04)
         r, p, a = travel(route, d, length, ground, cycle=0.22)
@@ -345,7 +346,13 @@ def blocking(t, c, house):
         if t < 104.94:
             u = (t - 89.55) * 0.897
         else:
-            u = (t - 106.43) * 1.08
+            u = float(
+                np.interp(
+                    t,
+                    [106.23, 106.91, 107.35, 108.5, 109.32],
+                    [0, 0.395, 0.754, 2.30, 3.28],
+                )
+            )
         r, _ = sample(max(0, min(u, 4.85)))
         # Clear the raised nosing. The leading paw lands on it, the following
         # hind paw clears it in one swing. Plant positions never depend on time.
@@ -356,9 +363,10 @@ def blocking(t, c, house):
             elif not front and side == -1:
                 paw[1] += 0.024 * between(y, -0.045, 0.277, 0.113)
             paw[2] += (c.sill - c.straw) * between(paw[1], -0.119, 0.149, 0.078)
+            paw[2] += 0.012 * between(paw[1], -0.132, 0.011, 0.064)
         if 104.51 < t < 107.12:
-            push = ease(t, 106.28, 106.77)
-            r.head[1] += (-0.038 + 0.104 * push) * (1 - ease(t, 106.8, 107.12))
+            push = ease(t, 106.16, 106.74)
+            r.head[1] += (-0.038 + 0.104 * push) * (1 - ease(t, 106.74, 107.12))
             r.ears = ((0.43, 0.31), (0.38 + 0.21 * pulse(t, 106.19, 0.21), 0.22))
             r.axes = (*r.axes[:2], r.axes[-1] @ rx(0.091 * pulse(t, 106.57, 0.34)))
         if u > 4.85:
@@ -398,7 +406,7 @@ def blocking(t, c, house):
             look=-0.57 * (1 - k) + 0.14 * sin(4 * t) * (1 - k),
             tilt=0.19 * sin(t * 2) * (1 - k),
         )
-        return r, vec(-0.122, -1.725, 0), -pi / 2, None
+        return r, vec(-0.122, -1.925, 0), -pi / 2, None
     r = pose("curl")
     animate(r, t, ear=0.24 * pulse(t, 161.3, 0.23), sleep=1)
     return local(r, vec(-0.317, 0.581, c.bed), 0.04)

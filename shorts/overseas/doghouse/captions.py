@@ -76,8 +76,9 @@ class Captions:
         w = (c - a) / 4
         h = (d - b) / 4
         peak = 1.10 if kind == "heading" else 1.08
-        fit = min(1, (1080 - 2 * PAD - 2) / (w * peak))
-        x = max(PAD + w * peak * fit / 2, min(1080 - PAD - w * peak * fit / 2, x))
+        right = 948
+        fit = min(1, (right - PAD - 2) / (w * peak))
+        x = max(PAD + w * peak * fit / 2, min(right - w * peak * fit / 2, x))
 
         def bounds(factor):
             top = y + (b / 4 if kind == "word" else -h / 2) * factor

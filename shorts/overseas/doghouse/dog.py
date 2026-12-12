@@ -124,6 +124,13 @@ def ear(sc, side, angle, tip, coat):
     )
 
 
+@lru_cache(36)
+def marking(h, shape, x, z):
+    return surface(
+        skull(h)[0], np.frombuffer(x).reshape(shape), np.frombuffer(z).reshape(shape)
+    )
+
+
 def face(sc, blink, ears, mouth, tongue, h, gaze=(0, 0), worried=False):
     s, (p, n, f) = skull(h)
     coat = sc.mat(HONEY, GINGER, 1.13, 71, alt=MILK, altshadow=BISCUIT, warm=0.65)
@@ -139,7 +146,8 @@ def face(sc, blink, ears, mouth, tongue, h, gaze=(0, 0), worried=False):
     black = sc.mat("271927", "251a27", 0, 71, 0.94)
 
     def on(x, z, d=0.001):
-        q = surface(s, x, z)
+        a, b = np.broadcast_arrays(np.asarray(x, float), np.asarray(z, float))
+        q = marking(h, a.shape, a.tobytes(), b.tobytes()).copy()
         q[..., 1] += d
         return q
 
@@ -317,6 +325,7 @@ class Rig:
     fold: float = 0
     tail: float = 0.35
     feet: dict | None = None
+    gaze: tuple = (0, 0)
 
 
 def pose(name="stand", time=0):
@@ -490,6 +499,8 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     V = np.cross(axis, U)
     center = sh + (neck - sh) * 0.41
     t = np.arange(65) * 2 * pi / 64
+    normal_floor = float(support(center[None, :])[0]) if support else 0
+    center[2] = max(center[2], normal_floor + 0.124)
     band = np.array(
         [
             center + axis * k + rad * (np.cos(t[:, None]) * U + np.sin(t[:, None]) * V)
@@ -503,6 +514,8 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     )
     sc.surface(band, sc.mat("0cc4b6", "087983", 0.83, 9, warm=0.56), False)
     tag = center + V * 0.132 - axis * 0.029
+    # The tag swings forward instead of burying itself under a resting chin.
+    tag[2] = max(tag[2], 0.024 + float(support(tag[None, :])[0] if support else 0))
     sc.line(
         [center + V * 0.114 + axis * 0.004, tag], 0.006, sc.mat("a46730", width=0.25)
     )
@@ -513,6 +526,8 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     )
     sc.origin = root + R @ hd
     sc.transform = R @ C
-    face(sc, r.blink, r.ears, r.mouth, r.tongue, h * 0.72, worried=r.worried)
+    face(
+        sc, r.blink, r.ears, r.mouth, r.tongue, h * 0.72, gaze=r.gaze, worried=r.worried
+    )
     sc.origin, sc.transform = old
     return root + R @ hd

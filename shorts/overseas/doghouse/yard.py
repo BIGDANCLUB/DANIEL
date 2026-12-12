@@ -105,12 +105,38 @@ def tree(sc, x, y, rng, winter=False):
             ]
             r = rng.uniform(0.35, 0.68)
             tint = rng.choice(["68af57", "97ca4b", "499d5c", "85c44b"])
+            if sc.weather == "summer":
+                # Small leaf clusters and broken edges with an independent seed.
+                leaf = random.Random(153 * i + j)
+                for k in range(9):
+                    a = k * 2.4
+                    offset = vec(
+                        0.72 * r * cos(a),
+                        0.68 * r * sin(a),
+                        leaf.uniform(-0.45, 0.45) * r,
+                    )
+                    sc.oval(
+                        center + offset,
+                        (r * 0.48, r * 0.39, r * 0.38),
+                        sc.mat(
+                            leaf.choice([tint, "92c447", "66ac54"]), "347953", 0.22, 54
+                        ),
+                        n=10,
+                    )
+                    sc.oval(
+                        center + offset * 1.31,
+                        (r * 0.19, r * 0.10, r * 0.21),
+                        sc.mat("9acf54", "478b50", 0.14, 54),
+                        ry(a),
+                        n=8,
+                    )
+                r *= 0.79
             sc.oval(
                 center, (r, r * 0.84, r * 0.81), sc.mat(tint, "347953", 0.36, 54), n=16
             )
 
 
-def porch(sc, rng):
+def porch(sc, rng, indoors=False):
     b = sc.box
     wood = sc.mat("c98554", "91504a", 0.76, 41)
     trim = sc.mat("ffecc9", "caa98f", 0.62, 42)
@@ -126,13 +152,49 @@ def porch(sc, rng):
         group=47,
         lit=0.93 if night else 0.2,
     )
-    b((-1.6, 3.55, 1.92), (5.3, 0.31, 3.88), siding)
-    for i in range(23):
-        b((-1.6, 3.384, 0.084 + 0.169 * i), (5.3, 0.028, 0.168), siding)
+    for l, r in ([(-4.25, -0.93), (-0.03, 1.05)] if indoors else [(-4.25, 1.05)]):
+        b(((l + r) / 2, 3.55, 1.92), (r - l, 0.31, 3.88), siding)
+        for i in range(23):
+            b(((l + r) / 2, 3.384, 0.084 + 0.169 * i), (r - l, 0.028, 0.168), siding)
     for x in (-2.56, -0.48):
         z = 1.98 if x < -1 else 1.865
         w, h = (1.35, 1.43) if x < -1 else (1.02, 2.08)
-        b((x, 3.321, z), (w, 0.098, h), trim)
+        if x < -1 or not indoors:
+            b((x, 3.321, z), (w, 0.098, h), trim)
+        if x > -1 and indoors:
+            # Recess and illuminated floor, in front of the back facade.
+            light = sc.mat("ffd377", width=0.3, lit=1)
+            for sign in [-1, 1]:
+                b((x + sign * 0.478, 3.321, 1.86), (0.09, 0.16, 2.08), trim)
+                b((x + sign * 0.53, 3.99, 1.86), (0.13, 1.38, 2.1), light)
+            b((x, 3.55, 3.387), (0.96, 0.31, 1.07), siding)
+            for i in range(6):
+                b((x, 3.384, 2.957 + 0.169 * i), (0.96, 0.028, 0.168), siding)
+            b((x, 4.655, 0.992), (0.94, 0.052, 0.216), sc.mat("b7593c", lit=0.75))
+            b((x, 4.619, 1.115), (0.94, 0.062, 0.039), trim)
+            b((x, 3.321, 2.867), (1.12, 0.16, 0.094), trim)
+            b((x, 4.75, 1.86), (1.2, 0.1, 2.5), light)
+            b((x, 3.98, 0.822), (1.05, 1.84, 0.086), sc.mat("f6b059", lit=0.77))
+            b(
+                (x, 3.596, 0.865),
+                (0.837, 1.56, 0.002),
+                sc.mat("db5945", "a03b38", 0.5, lit=0.72),
+            )
+            for j in range(5):
+                b(
+                    (x, 3.03 + j * 0.29, 0.866),
+                    (0.826, 0.018, 0.002),
+                    sc.mat("ffbc6d", lit=0.76),
+                )
+            b(
+                (x + 0.434, 2.82, 1.856),
+                (0.052, 0.89, 1.96),
+                sc.mat("357677", "2a475a", 0.53, 48),
+            )
+            sc.oval((x + 0.352, 2.48, 1.75), (0.06, 0.06, 0.06), amber)
+            for i in [-1, 1]:
+                b((x + i * 0.364, 3.596, 0.866), (0.018, 1.56, 0.002), trim)
+            continue
         if x > -1:
             b((x, 3.257, z), (0.875, 0.042, 1.96), sc.mat("357677", "2a475a", 0.53, 48))
             b((x + 0.305, 3.196, 1.74), (0.092, 0.045, 0.24), metal)
@@ -198,7 +260,7 @@ def porch(sc, rng):
                 )
 
 
-def yard(sc, detail=True, close=False):
+def yard(sc, detail=True, close=False, indoors=False, right=False):
     rng = random.Random(584)
     winter = sc.weather in ("winter", "snow")
     rain = sc.weather == "rain"
@@ -226,7 +288,7 @@ def yard(sc, detail=True, close=False):
             )
     if not detail:
         return
-    porch(sc, rng)
+    porch(sc, rng, indoors)
     # Pale pickets with sawn shoulders, cross rails and capped posts.
     fence = sc.mat("ebc589", "b68062", 0.37, 55)
     for center, angle in [
@@ -234,7 +296,7 @@ def yard(sc, detail=True, close=False):
         ((3.96, 0.35, 0), -pi / 2),
         ((-3.968, 0.35, 0), pi / 2),
     ]:
-        if close and angle > 0:
+        if (close and angle > 0) or (indoors and angle == 0) or (right and angle < 0):
             continue
         B = rz(angle)
         for j in range(-21, 22):

@@ -5,7 +5,8 @@ python3 catmeme/short_172_mail_nagasa.py → out/short_172_mail_nagasa.mp4
   Astra の案：1行 OK！vs宛名／5行 要件終了vs新年の挨拶／オチ「全38行で伝えたいことは『了解』」
 - 右＝世界（赤）、左＝日本（青）。札はメールの行数（1行目→38行目→送信）。世界が先に言う＝いつもの順
 - 12/7 からの好み：札だけの時間は短く（1段目は札と猫が同時・ほかは0.35秒）・札の音はカードをめくる音・全体は短め
-- 字幕は極端かつ具体的でウケ狙い。最後の段は（失神）とスマホ猫と踊る猫。どの国・人もけなさない（※よくあるイメージ）
+- 12/12 ユーザー指定：最後の日本のオチを変更（スマホ猫と踊る猫は使いすぎ）→「相手からの返信 また38行」・目を見開いて固まる猫
+- 字幕は極端かつ具体的でウケ狙い。どの国・人もけなさない（※よくあるイメージ）
 """
 import os
 
@@ -26,7 +27,7 @@ def cuts():
         ('15行目', 'dance_three_kittens', '家族と\nディナー', 'stare_big_eyes_tabby_kitten', 'さて、\n標記の件に\nつきまして…'),
         ('25行目', 'sleep_sleeping_cat', 'もう寝た', 'despair_dramatic_kitten', '末筆ながら\n貴社の益々の\nご発展を…'),
         ('38行目', 'happy_hamster_open_arms', '返信が来た\n「Great!」', 'realize_wet_cat_stare', '本題：\n了解しました'),
-        ('送信', 'laugh_laughing_dog', 'Have a\nnice day!', 'dance_filmed_by_gray_cat', 'CCに部長を\n入れ忘れ\n（失神）'),
+        ('送信', 'laugh_laughing_dog', 'Have a\nnice day!', 'stare_tabby_wide_eyes_cat', '相手からの返信\nまた38行'),
     ]
     cs = Wd.vs_rows(ST, rows, heads=('日本', '世界'))
     out = []

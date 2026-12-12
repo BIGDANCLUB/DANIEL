@@ -1,0 +1,333 @@
+{
+ "speed": 1.1843789733676977,
+ "morae": 494,
+ "voice_end": 58.465,
+ "lines": [
+  {
+   "text": "木の柵で 町を囲めば",
+   "scene": "s01_fence",
+   "kana": "キ'ノ/サ'クデ/マ'チオ/カコ'メバ",
+   "start": 0.2,
+   "dur": 1.24,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_00.wav"
+  },
+  {
+   "text": "巨人よけの壁になります",
+   "scene": "s01_fence",
+   "start": 1.64,
+   "dur": 1.288,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_01.wav"
+  },
+  {
+   "text": "でも 15mの巨人なら",
+   "scene": "s02_jump",
+   "kana": "デモ'/ジュウゴメ'エトルノ/キョ'ジンナラ",
+   "start": 3.128,
+   "dur": 1.503,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_02.wav"
+  },
+  {
+   "text": "柵なんて 一歩です",
+   "scene": "s02_jump",
+   "kana": "サクナ'ンテ/イ'ッポデス",
+   "start": 4.831,
+   "dur": 1.053,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_03.wav"
+  },
+  {
+   "text": "そこで 高さ50m",
+   "scene": "s03_wall",
+   "kana": "ソコデ'/タ'カサ/ゴジュウメ'エトル",
+   "start": 6.084,
+   "dur": 1.298,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_04.wav"
+  },
+  {
+   "text": "厚さ10mの",
+   "scene": "s04_thick",
+   "kana": "アツサ'/ジュウメ'エトルノ",
+   "start": 7.582,
+   "dur": 1.041,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_05.wav"
+  },
+  {
+   "text": "石の壁で 囲みます",
+   "scene": "s04_thick",
+   "start": 8.823,
+   "dur": 1.112,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_06.wav"
+  },
+  {
+   "text": "巨人の 3倍の高さです",
+   "scene": "s05_x3",
+   "over": "×3",
+   "start": 10.135,
+   "dur": 1.399,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_07.wav"
+  },
+  {
+   "text": "ただ この壁",
+   "scene": "s06_ring",
+   "start": 11.734,
+   "dur": 0.641,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_08.wav"
+  },
+  {
+   "text": "1周 3200kmもあります",
+   "scene": "s06_ring",
+   "over": "1周 3200km",
+   "kana": "イッシュウ'/サンゼンニヒャクキロ'モ/アリマ'_ス",
+   "start": 12.576,
+   "dur": 1.683,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_09.wav"
+  },
+  {
+   "text": "全部は 見張れません",
+   "scene": "s07_watch",
+   "start": 14.459,
+   "dur": 1.035,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_10.wav"
+  },
+  {
+   "text": "そこで 門を 外へ張り出し",
+   "scene": "s08_district",
+   "start": 15.693,
+   "dur": 1.372,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_11.wav"
+  },
+  {
+   "text": "人を住ませます",
+   "scene": "s08_district",
+   "start": 17.265,
+   "dur": 0.845,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_12.wav"
+  },
+  {
+   "text": "巨人は 人に寄ってくるので",
+   "scene": "s09_gather",
+   "start": 18.311,
+   "dur": 1.36,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_13.wav"
+  },
+  {
+   "text": "ここに 集まります",
+   "scene": "s09_gather",
+   "start": 19.871,
+   "dur": 0.917,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_14.wav"
+  },
+  {
+   "text": "これが突出区です",
+   "scene": "s10_label",
+   "kana": "コレガ'/トッシュツ'クデス",
+   "label": "突出区",
+   "start": 20.987,
+   "dur": 1.045,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_15.wav"
+  },
+  {
+   "text": "集まった巨人は",
+   "scene": "s11_cling",
+   "start": 22.233,
+   "dur": 0.963,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_16.wav"
+  },
+  {
+   "text": "壁の下に はりつきます",
+   "scene": "s11_cling",
+   "start": 23.395,
+   "dur": 1.192,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_17.wav"
+  },
+  {
+   "text": "壁に レールをしき",
+   "scene": "s12_rail",
+   "start": 24.788,
+   "dur": 0.904,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_18.wav"
+  },
+  {
+   "text": "真下を向く 大砲を並べます",
+   "scene": "s12_rail",
+   "start": 25.892,
+   "dur": 1.462,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_19.wav"
+  },
+  {
+   "text": "これが壁上固定砲です",
+   "scene": "s13_fire",
+   "kana": "コレガ'/ヘキジョウ'/コテイホ'オデス",
+   "label": "壁上固定砲",
+   "start": 27.554,
+   "dur": 1.409,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_20.wav"
+  },
+  {
+   "text": "ところが 壁より大きい",
+   "scene": "s14_peek",
+   "start": 29.163,
+   "dur": 1.127,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_21.wav"
+  },
+  {
+   "text": "60mの巨人が",
+   "scene": "s14_peek",
+   "kana": "ロクジュウメ'エトルノ/キョ'ジンガ",
+   "start": 30.49,
+   "dur": 1.323,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_22.wav"
+  },
+  {
+   "text": "門を 蹴り破ります",
+   "scene": "s15_kick",
+   "start": 32.014,
+   "dur": 1.011,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_23.wav"
+  },
+  {
+   "text": "だから 壁を3重にして",
+   "scene": "s16_triple",
+   "start": 33.225,
+   "dur": 1.274,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_24.wav"
+  },
+  {
+   "text": "1枚 破られても",
+   "scene": "s17_inside",
+   "start": 34.699,
+   "dur": 0.999,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_25.wav"
+  },
+  {
+   "text": "次の壁で 止めます",
+   "scene": "s17_inside",
+   "start": 35.898,
+   "dur": 1.063,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_26.wav"
+  },
+  {
+   "text": "外から マリア ローゼ シーナです",
+   "scene": "s18_names",
+   "start": 37.161,
+   "dur": 1.477,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_27.wav"
+  },
+  {
+   "text": "破られた門から",
+   "scene": "s19_rush",
+   "start": 38.838,
+   "dur": 0.848,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_28.wav"
+  },
+  {
+   "text": "巨人が 入ってきます",
+   "scene": "s19_rush",
+   "start": 39.887,
+   "dur": 1.09,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_29.wav"
+  },
+  {
+   "text": "そこで 大岩で",
+   "scene": "s20_rock",
+   "start": 41.177,
+   "dur": 0.849,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_30.wav"
+  },
+  {
+   "text": "門を ふさぎます",
+   "scene": "s20_rock",
+   "start": 42.226,
+   "dur": 0.849,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_31.wav"
+  },
+  {
+   "text": "でも 外に巨人がいると",
+   "scene": "s21_trap",
+   "start": 43.275,
+   "dur": 1.194,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_32.wav"
+  },
+  {
+   "text": "門を 開けられません",
+   "scene": "s21_trap",
+   "start": 44.668,
+   "dur": 0.99,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_33.wav"
+  },
+  {
+   "text": "そこで 外に 檻を作り",
+   "scene": "s22_cage",
+   "kana": "ソ'コデ/ソ'トニ/オリ'オ/ツク'リ",
+   "start": 45.858,
+   "dur": 1.209,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_34.wav"
+  },
+  {
+   "text": "人を おとりにして",
+   "scene": "s22_cage",
+   "start": 47.267,
+   "dur": 0.919,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_35.wav"
+  },
+  {
+   "text": "巨人を 誘い込み",
+   "scene": "s23_lure",
+   "start": 48.386,
+   "dur": 0.993,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_36.wav"
+  },
+  {
+   "text": "真上から",
+   "scene": "s24_hammer",
+   "start": 49.579,
+   "dur": 0.549,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_37.wav"
+  },
+  {
+   "text": "巨大な杭を 落とします",
+   "scene": "s24_hammer",
+   "kana": "キョ'ダイナ/ク'イオ/オトシマ'_ス",
+   "start": 50.329,
+   "dur": 1.182,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_38.wav"
+  },
+  {
+   "text": "これが巨人駆逐装置です",
+   "scene": "s25_label",
+   "kana": "コレガ'/キョジンクチクソ'オチデス",
+   "label": "巨人駆逐装置",
+   "start": 51.71,
+   "dur": 1.409,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_39.wav"
+  },
+  {
+   "text": "おめでとうございます",
+   "scene": "s26_final",
+   "start": 53.32,
+   "dur": 0.977,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_40.wav"
+  },
+  {
+   "text": "破られない壁の完成です",
+   "scene": "s26_final",
+   "start": 54.496,
+   "dur": 1.473,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_41.wav"
+  },
+  {
+   "text": "ただし 壁の中には",
+   "scene": "s27_face",
+   "start": 56.169,
+   "dur": 1.006,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_42.wav"
+  },
+  {
+   "text": "巨人が 詰まっています",
+   "scene": "s27_face",
+   "start": 57.375,
+   "dur": 1.09,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kabe/voice/line_43.wav"
+  }
+ ],
+ "speaker": 13
+}

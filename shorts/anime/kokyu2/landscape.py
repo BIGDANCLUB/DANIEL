@@ -1,6 +1,7 @@
 """朱塗りの宮城。静物の一括メッシュ、材質と光。基準は m、南 (-Y) が正面。"""
 
 import random
+from functools import wraps
 from math import cos, pi, radians, sin, tau
 
 import kit as K
@@ -32,9 +33,10 @@ class Shader:
     def mix(self, a, b, fac=1.0, mode="MULTIPLY"):
         return self.node("MixRGB", fac, a, b, blend_type=mode).outputs[0]
 
-    def ramp(self, x, stops):
+    def ramp(self, x, stops, interpolation="LINEAR"):
         n = self.node("ValToRGB", x)
         cr = n.color_ramp
+        cr.interpolation = interpolation
         cr.elements.remove(cr.elements[1])
         for i, (p, color) in enumerate(stops):
             e = cr.elements.new(p) if i else cr.elements[0]
@@ -156,17 +158,145 @@ def rgb(key):
     return tuple((i / 255) ** 2.2 for i in bytes.fromhex(s))
 
 
+# 前景の材質は背景の同色のものと分離。入れ子の道具も同じ配色にする。
+_cel = False
+
+
+def cel(fn):
+    @wraps(fn)
+    def draw(*args, **kwargs):
+        global _cel
+        previous, _cel = _cel, True
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _cel = previous
+
+    return draw
+
+
+def paint(s, color):
+    out = s.tree.nodes.get("Material Output")
+    s.link(s.node("Emission", color).outputs[0], out.inputs["Surface"])
+
+
+def toon(m, key, c):
+    """Cycles では Shader to RGB の代わりに N・L を直接 Constant ランプへ渡す。"""
+    s = Shader(m)
+    normal = s.node("NewGeometry").outputs["Normal"]
+    dot = s.node("VectorMath", normal, (-0.54, -0.71, 0.45), operation="DOT_PRODUCT").outputs["Value"]
+    base = (*c, 1)
+    if key in ("skin", "iris", "flush"):
+        tint = s.node("VertexColor", layer_name="tint").outputs
+        base = tint["Color"]
+        if key == "flush":
+            # 頬の範囲は頂点のα、赤みの強さは人物ごとにアニメーションする。
+            strength = s.node("Math", tint["Alpha"], s.node("ObjectInfo").outputs["Alpha"], operation="MULTIPLY")
+            base = s.mix(base, (*rgb("ff465b"), 1), strength.outputs[0], "MIX")
+            key = "skin"
+    if key.startswith("locks."):
+        # 房ごとの傾きに合わせて補間した帯の座標を、画素ごとに二値化する。
+        coord = s.node("VertexColor", layer_name="tint").outputs[0]
+        value = s.node("SeparateXYZ", coord).outputs[0]
+        band = s.ramp(value, [(0, (0,) * 3), (0.4, (0.54,) * 3), (0.6, (0,) * 3)], "CONSTANT")
+        shine = "cf7554" if key == "locks.462029" else "667297" if key == "locks.191923" else "935877"
+        base = s.mix(base, (*rgb(shine), 1), band, "MIX")
+    # RGB の色差は線の強さ。目鼻の描線や金糸の内側には輪郭を重ねない。
+    tag = (0.48, 0.24, 0.18, 1)
+    if key in ("skin", "iris", "glint") or key.startswith("pen."):
+        tag = (0.48, 0, 0, 1)
+    elif key in ("ffdabd", "fac49f", "d88d66"):
+        tag = (0.48, 0.22, 0, 1)
+    elif key.startswith("locks."):
+        tag = (0.48, 0.48, 0, 1)
+    elif key.startswith("silk."):
+        tag = (0.48, 0.06, 0.36, 1)
+    elif key.startswith("dish.") or key == "silver":
+        tag = (0.48, 0.36, 0.34, 1)
+    aov = s.node("OutputAOV")
+    aov.aov_name = "Outline"
+    s.link(tag, aov.inputs["Color"])
+
+    if key == "iris" or key.startswith("pen.") or key == "glint":
+        color = base
+    elif key == "silver":
+        # 鏡面に映る白い空、水平線と青い影。
+        ref = s.node("TexCoord").outputs["Reflection"]
+        x = s.node("VectorMath", ref, (0.64, -0.59, 0.49), operation="DOT_PRODUCT").outputs["Value"]
+        u = s.node("MapRange", x, -1, 1, 0, 1).outputs[0]
+        color = s.ramp(
+            u,
+            [
+                (t, rgb(k))
+                for t, k in (
+                    (0, "637b98"),
+                    (0.18, "e6f3ff"),
+                    (0.32, "ffffff"),
+                    (0.33, "7088a4"),
+                    (0.54, "ecfaff"),
+                    (0.62, "ffffff"),
+                    (0.63, "344769"),
+                    (0.73, "7f99b2"),
+                    (0.82, "f6ffff"),
+                    (0.94, "ffffff"),
+                    (1, "a2bada"),
+                )
+            ],
+        )
+    else:
+        if key in ("skin", "ffdabd", "fac49f", "d88d66"):
+            stops = [(0, (0.78, 0.47, 0.50)), (0.16 if key == "skin" else 0.39, (1, 1, 1))]
+        elif key.startswith("locks."):
+            stops = [(0, (0.44, 0.39, 0.62)), (0.28, (1, 1, 1)), (0.84, (1.32, 1.27, 1.23))]
+        else:
+            stops = [(0, (0.48, 0.43, 0.59)), (0.24, (0.83, 0.78, 0.87)), (0.61, (1.15, 1.08, 1))]
+        color = s.mix(base, s.ramp(dot, stops, "CONSTANT"))
+        if key in ("gold", "jade", "pearl", "light", "violet") or key.startswith("dish."):
+            ref = s.node("TexCoord").outputs["Reflection"]
+            flash = s.node("VectorMath", ref, (-0.59, -0.49, 0.64), operation="DOT_PRODUCT").outputs["Value"]
+            k = s.node("Math", flash, 0.92, operation="GREATER_THAN").outputs[0]
+            color = s.mix(color, (0.55, 0.48, 0.36, 1), k, "ADD")
+    paint(s, color)
+
+
+def outlines(sc):
+    """輪郭用の色分けパスだけに Sobel を掛ける。遠近を問わず線幅は約2画素。"""
+    if not any(m.name.startswith("cel.") for m in bpy.data.materials):
+        return
+    aov = sc.view_layers[0].aovs.add()
+    aov.name = "Outline"
+    tree = bpy.data.node_groups.new("Ink", "CompositorNodeTree")
+    sc.compositing_node_group = tree
+    tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    layers = tree.nodes.new("CompositorNodeRLayers")
+    edge = tree.nodes.new("CompositorNodeFilter")
+    edge.inputs["Type"].default_value = "Sobel"
+    tree.links.new(layers.outputs["Outline"], edge.inputs["Image"])
+    strength = tree.nodes.new("ShaderNodeVectorMath")
+    strength.operation = "LENGTH"
+    tree.links.new(edge.outputs[0], strength.inputs[0])
+    mix = tree.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs[7].default_value = (*rgb("291625"), 1)
+    tree.links.new(strength.outputs["Value"], mix.inputs[0])
+    tree.links.new(layers.outputs["Image"], mix.inputs[6])
+    tree.links.new(mix.outputs[2], tree.nodes.new("NodeGroupOutput").inputs[0])
+
+
 def mat(key):
     if isinstance(key, bpy.types.Material):
         return key
-    name = "court." + key
+    name = ("cel." if _cel else "court.") + key
     m = bpy.data.materials.get(name)
     if m:
         return m
-    c = rgb(key.removeprefix("silk."))
+    c = rgb(key.split(".")[-1])
     shiny = key in ("gold", "silver", "light", "pearl", "sea", "jade")
     m = K.mat(name, c, 0.29 if shiny else 0.58)
     m.cycles.emission_sampling = "NONE"
+    if _cel:
+        toon(m, key, c)
+        return m
     sh = Shader(m)
     bs = sh.bs.inputs
     bs["Specular IOR Level"].default_value = 0.36 if shiny else 0.15
@@ -174,12 +304,10 @@ def mat(key):
     if key in ("lamp", "sun", "glint", "violet", "paper"):
         bs["Emission Color"].default_value = (*c, 1)
         bs["Emission Strength"].default_value = {"lamp": 0.65, "sun": 4, "glint": 2, "violet": 0.68, "paper": 0.23}[key]
-    if key in ("skin", "iris", "locks"):
-        sh.link(sh.node("VertexColor", layer_name="tint").outputs[0], bs["Base Color"])
     return m
 
 
-PALETTE.update(skin="ffddc9", iris="402028", locks="331829")
+PALETTE.update(skin="ffddc9", flush="ffddc9", iris="402028")
 
 
 def light(wide=False, evening=False):
@@ -195,8 +323,8 @@ def light(wide=False, evening=False):
     o = bpy.data.objects.new("sun", data)
     bpy.context.collection.objects.link(o)
     o.rotation_euler = Vector((0.76, 0.54, -(0.42 if evening else 0.84))).to_track_quat("-Z", "Y").to_euler()
-    data.angle = radians(5 if wide else 12)
-    data.energy = 5 if wide else 3.6
+    data.angle = radians(1.6 if wide else 2.5)
+    data.energy = 2.12 if wide else 2.2
     data.color = (1, 0.59, 0.30) if evening else (1, 0.84, 0.69)
     for m in bpy.data.materials:
         if not m.name.startswith("court."):
@@ -209,38 +337,12 @@ def light(wide=False, evening=False):
         base = c.links[0].from_socket if c.links else tuple(c.default_value)
         normal = s.node("NewGeometry").outputs["Normal"]
         z = s.node("SeparateXYZ", normal).outputs[2]
-        fill = s.node("MapRange", z, -1, 1, 0.27, 0.79).outputs[0]
-        ao = s.node("AmbientOcclusion", samples=1)
-        ao.inputs["Distance"].default_value = 1.2 if wide else 0.115
-        occ = s.node("MapRange", ao.outputs["AO"], 0, 1, 0.31, 1).outputs[0]
-        f = s.node("Math", fill, occ, operation="MULTIPLY").outputs[0]
+        fill = s.node("MapRange", z, -1, 1, 0.39, 0.65).outputs[0]
         d = s.node("CameraData").outputs["View Distance"]
-        fade = s.node("MapRange", d, *((240, 1050) if wide else (4, 245)), 0, 0.94).outputs[0]
+        fade = s.node("MapRange", d, *((240, 1050) if wide else (2, 95)), 0, 0.94).outputs[0]
         if m.name in ("court.637f72", "court.97aaa0", "court.586e74"):
             fade = s.node("MapRange", d, 0, 430, 0.25, 0.78).outputs[0]
-        ambient = s.mix(s.mix(base, (0.85, 0.95, 1.16, 1)), f)
-        if m.name in ("court.skin", "court.iris"):
-            ambient = s.mix(ambient, base, 0.28, "ADD")
-        # 人物にだけ柔らかい面光源の映り込みを足す。低サンプルでも絹や髪の筋を残す。
-        silk = m.name.startswith("court.silk.")
-        skin = m.name in ("court.skin", "court.ffdabd", "court.fac49f", "court.d88d66")
-        if silk or skin or m.name == "court.locks":
-            b["Roughness"].default_value = 0.43 if skin else 0.34
-            b["Specular IOR Level"].default_value = 0.22
-            reflection = s.node("TexCoord").outputs["Reflection"]
-            spec = s.node("VectorMath", reflection, (-0.52, -0.68, 0.51), operation="DOT_PRODUCT").outputs["Value"]
-            strength = 0.105 if skin else 0.022 if silk else 0.041
-            gloss = s.node("MapRange", spec, 0.71 if silk else 0.83, 1, 0, strength).outputs[0]
-            ambient = s.mix(ambient, (1, 0.85, 0.72, 1), gloss, "ADD")
-            if skin:
-                light_dir = s.node("VectorMath", normal, (-0.76, -0.51, 0.4), operation="DOT_PRODUCT").outputs[
-                    "Value"
-                ]
-                side = s.node("MapRange", light_dir, -0.4, 1, 0.72, 1.19).outputs[0]
-                ambient = s.mix(ambient, (0.96, 0.89, 0.82, 1), 0.38)
-                ambient = s.mix(ambient, side)
-                if m.name != "court.skin":
-                    ambient = s.mix(ambient, base, 0.21, "ADD")
+        ambient = s.mix(s.mix(base, (0.85, 0.95, 1.16, 1)), fill)
         if m.name in ("court.gold", "court.silver", "court.light", "court.sea"):
             # 波と金属に空・地面の反射帯を置く
             refl = s.node("SeparateXYZ", s.node("TexCoord").outputs["Reflection"]).outputs[2]
@@ -253,11 +355,14 @@ def light(wide=False, evening=False):
                     (0.9, (1, 1.25, 1.5)),
                 ],
             )
-            ambient = s.mix(ambient, s.mix(base, shade), 0.76, "ADD")
+            ambient = s.mix(ambient, s.mix(base, shade), 0.36, "ADD")
         haze = (1, 0.67, 0.49, 1) if evening else (0.78, 0.91, 1, 1)
-        s.link(s.mix(base, (0, 0, 0, 1), fade, "MIX"), c)
-        s.link(s.mix(ambient, haze, fade, "MIX"), b["Emission Color"])
-        b["Emission Strength"].default_value = 1
+        diffuse = s.node("BsdfDiffuse", s.mix(base, (0, 0, 0, 1), fade, "MIX"))
+        sky_fill = s.node("Emission", s.mix(ambient, haze, fade, "MIX"))
+        s.link(
+            s.node("AddShader", diffuse.outputs[0], sky_fill.outputs[0]).outputs[0],
+            s.tree.nodes["Material Output"].inputs["Surface"],
+        )
 
 
 def ball(parent, c, r, m, rot=(0, 0, 0)):
@@ -286,7 +391,7 @@ def grid(parent, rows, m, loop=False, colors=None):
     me.polygons.foreach_set("use_smooth", [True] * len(faces))
     if colors:
         attr = me.color_attributes.new(name="tint", type="FLOAT_COLOR", domain="POINT")
-        attr.data.foreach_set("color", [a for col in colors for a in (*col, 1)])
+        attr.data.foreach_set("color", [a for col in colors for a in (col if len(col) == 4 else (*col, 1))])
     me.update()
     return instance(me, (0, 0, 0), root=parent)
 
@@ -529,6 +634,51 @@ def garden():
         q.box((x - s * 0.26, 2, 2.72), (0.86, 0.093, 0.11), "wood")
         q.lantern(x - s * 0.49, 2, 2.14, 0.232)
     q.build("garden")
+
+
+def chamber():
+    """宮殿の一間。軒の手前は y=0.30、扉は一枚だけ。"""
+    stones(12, 14)
+    q = Court()
+    q.box((0, 1.08, 1.04), (5, 0.16, 2.08), "lacquer")
+    q.box((0, 0.98, 0.96), (1.12, 0.08, 1.92), "wood")
+    q.box((0, 0.93, 0.96), (0.998, 0.056, 1.84), "red")
+    for i in range(-2, 3):
+        x = 0.19 * i
+        q.box((x, 0.9, 0.96), (0.186, 0.019, 1.79), "b83522")
+        for z in (0.2, 0.49, 0.78, 1.55, 1.72):
+            ball(None, (x, 0.885, z), 0.022, "gold")
+    for s in (-1, 1):
+        q.box((s * 0.49, 0.88, 0.96), (0.025, 0.04, 1.83), "gold")
+        q.box((0, 0.88, 0.96 + s * 0.91), (1, 0.04, 0.025), "gold")
+        x = s * 0.655
+        q.cone((x, 0.68, 0), 0.088, 0.082, 1.94, "red", 24)
+        for z, r, h, m in (
+            (0, 0.14, 0.15, "stone"),
+            (0.15, 0.1, 0.064, "gold"),
+            (1.71, 0.1, 0.07, "gold"),
+            (1.78, 0.12, 0.1, "teal"),
+        ):
+            q.cone((x, 0.68, z), r, r, h, m, 24)
+        q.box((s * 1.52, 0.975, 1.17), (1.51, 0.06, 1.27), "paper")
+        for j in range(11):
+            q.box((s * (0.77 + j * 0.15), 0.934, 1.17), (0.036, 0.06, 1.27), "wood")
+        for z in (0.54, 0.74, 1.16, 1.6, 1.8):
+            q.box((s * 1.52, 0.916, z), (1.54, 0.05, 0.041), "wood")
+        q.lantern(s * 1.04, 0.53, 1.49, 0.156)
+    q.box((0, 0.7, 1.91), (5, 0.24, 0.14), "red")
+    eaves = Court()
+    eaves.roof(5.4, 2.8, 2.08, 0.87, "teal")
+    eaves.build("軒", pos=(0, 1.7, 0))
+    q.build("寝殿")
+    # 花形の座金と扉の環
+    box(None, (0, 0.881, 1.232), (0.32, 0.027, 0.32), "gold", 0.012, (0, pi / 4, 0))
+    box(None, (0, 0.86, 1.232), (0.286, 0.024, 0.286), "lacquer", 0.01, (0, pi / 4, 0))
+    for j in range(8):
+        t = j * tau / 8
+        ball(None, (0.069 * sin(t), 0.844, 1.232 + 0.069 * cos(t)), (0.032, 0.021, 0.063), "gold", (0, t, 0))
+    ball(None, (0, 0.803, 1.232), 0.055, "light")
+    ring(None, (0, 0.773, 1.144), 0.096, 0.017, "gold").rotation_euler.x = pi / 2
 
 
 def estate():

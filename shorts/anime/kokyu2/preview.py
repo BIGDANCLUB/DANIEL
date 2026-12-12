@@ -7,12 +7,15 @@ sys.dont_write_bytecode = True
 import film
 
 OUT = Path(film.HERE) / "check"
-CAST = ("herbal", "chief", "lady", "guard")
+CAST = ("herbal", "chief", "lady", "guard", "rival", "maid", "porter", "thief")
+# 3コマだけでは抜ける動き。追加場面は sheet の上段で大きく見せる。
+DETAILS = {"s09b_fire": (24, 60, 71, 91), "s10b_lot": (27, 92, 101, 114)}
+DINING = {"s11_poison": (65, 73), "s12_taster": (9, 22, 37, 43), "s15_silver": (124, 139, 148)}
+INSERTS = {**DETAILS, **DINING}
 SCENES = list(film.TL.frames())
 
 
-def sheet(names, dest, columns, width):
-    """場面は左から冒頭・中間・末尾の3枚、人物は顔と全身の2枚を並べる。"""
+def grid(names, columns, width):
     from PIL import Image, ImageDraw
 
     height = width * 16 // 9
@@ -28,10 +31,22 @@ def sheet(names, dest, columns, width):
         with Image.open(path) as frame:
             canvas.paste(frame.resize((width, height), Image.Resampling.LANCZOS), (x, y))
         draw.text((x + 3, y + height + 4), name, fill="#f6e7c6")
-    canvas.save(OUT / dest)
+    return canvas
+
+
+def scene_sheet():
+    from PIL import Image
+
+    details = grid([f"{s}_{f}" for s, frames in DETAILS.items() for f in frames], 4, 355)
+    scenes = grid([f"{s}_{v}" for s in SCENES for v in "abc"], 6, 234)
+    canvas = Image.new("RGB", (scenes.width, details.height + scenes.height))
+    canvas.paste(details, (0, 0))
+    canvas.paste(scenes, (0, details.height))
+    canvas.save(OUT / "sheet.png")
 
 
 def main(args):
+    rendered = set()
     for i in args:
         if i == "faces":
             for kind in CAST:
@@ -39,13 +54,24 @@ def main(args):
                     film.portrait(kind, full)
                     film.render(OUT, checks=True)
         elif i != "sheet":
-            film.build(SCENES[int(i) - 1])
-            film.render(OUT, checks=True)
+            name = SCENES[int(i) - 1]
+            film.build(name)
+            film.render(OUT, checks=True, inserts=INSERTS.get(name, ()))
+            rendered.add(name)
 
     if "faces" in args or "sheet" in args:
-        sheet([f"{k}_{v}_a" for k in CAST for v in ("face", "full")], "portraits.png", 4, 432)
+        grid([f"{k}_{v}_a" for k in CAST for v in ("face", "full")], 4, 432).save(OUT / "portraits.png")
+    if "sheet" in args or rendered.intersection(DINING):
+        names = []
+        for scene, keys in DINING.items():
+            if scene == "s11_poison":
+                keys = ("a", *keys, "c")
+            elif scene == "s15_silver":
+                keys = (*keys, "c")
+            names.extend(f"{scene}_{key}" for key in keys)
+        grid(names, 4, 324).save(OUT / "dining.png")
     if any(i != "faces" for i in args):
-        sheet([f"{name}_{v}" for name in SCENES for v in "abc"], "sheet.png", 6, 234)
+        scene_sheet()
 
 
 if __name__ == "__main__":

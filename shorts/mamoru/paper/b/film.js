@@ -169,7 +169,7 @@ const SC = {
     const w = await town({ poses: ['I4', 'I5'], store: 0 });
     TW.shoppers(w.H, 0, FACADE + 2.4);
     const mi = w.minase([0.8, FACADE + 3.2], 0); mi.pose = 'I4';
-    w.useCamera((t) => CU(0.8, FACADE + 3.2, 3.15, 2.5 - 0.12 * ease(t / DUR)));
+    w.useCamera((t) => CU(0.8, FACADE + 3.2, 2.95, 2.36 - 0.06 * ease(t / DUR)));      // 顔を上に：字幕（68%）が口元にかからない
     return { w, start: () => { mi.stand(); }, actors: [mi], cues: [[cap(2) - 0.1, () => { mi.pose = 'I5'; mi.swap('flip'); }]] };
   },
   // ---- 8c 入った所とちがう出口から、すばやく出る（お店の右から出て歩き去る） ----
@@ -185,7 +185,7 @@ const SC = {
   async s09_call() {
     const w = await town({ poses: ['I3'], store: 0 });
     const mi = w.minase([1.0, FACADE + 3.4], 0); mi.pose = 'I3';
-    w.useCamera((t) => CU(1.0, FACADE + 3.4, 3.15, 2.5 - 0.12 * ease(t / DUR)));
+    w.useCamera((t) => CU(1.0, FACADE + 3.4, 2.95, 2.36 - 0.06 * ease(t / DUR)));      // 顔を上に：字幕が口元にかからない
     return { w, start: () => { mi.stand(); }, actors: [mi] };
   },
   // ---- 10 家は知られちゃダメ：タクシーか迎え（手をふる B5、黄色いタクシーが来る） ----

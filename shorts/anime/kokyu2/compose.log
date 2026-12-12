@@ -1,0 +1,19 @@
+composed s01_house
+composed s02_intruder
+composed s03_wall
+composed s04_labor
+composed s05_men
+composed s06_affair
+composed s07_eunuch
+composed s08_chief
+composed s09_town
+composed s10_rank
+composed s11_poison
+composed s12_taster
+composed s13_miss
+composed s14_apothecary
+composed s15_silver
+composed s16_done
+composed s17_out
+done ../../release/AN-003_kokyu_astra_v1.mp4.lin.mp4 59.00s
+loop ../../release/AN-003_kokyu_astra_v1.mp4 head=56.87-58.77s total=58.77s

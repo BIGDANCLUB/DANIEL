@@ -43,7 +43,7 @@ class Skin:
             ct.c_float(h),
             ptr(v),
             ptr(f),
-            ct.byref(nf)
+            ct.byref(nf),
         )
         v = v[:n].copy()
         f = f[: nf.value].copy()
@@ -425,7 +425,13 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     neck = hd - C[:, 1] * 0.036
     s.bone(sh, neck, 0.107, 0.089, 0.042)
     tail = hp - A[:, 1] * 0.118 + vec(0, 0, 0.049)
-    s.bone(tail, tail - A @ rz(r.wag) @ rx(-r.tail)[:, 1] * 0.052, 0.046, 0.033, 0.018)
+    s.bone(
+        tail,
+        tail - A @ rz(r.wag) @ rx(-r.tail)[:, 1] * getattr(r, "tail_length", 0.052),
+        0.046,
+        0.033,
+        0.018,
+    )
     for (front, side), sole in r.paws.items():
         T = B if front else A
         p = (sh if front else hp) + T[:, 0] * side * 0.068

@@ -5,17 +5,17 @@ python film.py --width 540 --fps 15 [--from S --to S] [--compose]
 import argparse, json, os, random, time
 from pathlib import Path
 from functools import lru_cache
-from math import pi, sin, cos, ceil
+from math import pi, ceil
 from copy import copy
 import numpy as np
-from PIL import Image
 from acting import blocking, ease, between, mix
 from look import HERE, WORK as LOOK, Scene, Camera, vec, rx, ry, rz
 from house import House, build
 from dog import dog
-from yard import yard, bowl, flower
+from yard import yard, flower
 from render import weather
 from script import LINES
+from effects import props
 
 WORK = LOOK.parent
 OUT = WORK / "out"
@@ -23,51 +23,13 @@ OUT.mkdir(exist_ok=True)
 TIMING = json.loads((HERE / "timing.json").read_text())
 DURATION = TIMING["duration"]
 P = vec(0, -1.29, 0)
-# Seconds on the director's track. Re-time the movement between lines on a retake.
-ANCHORS = [
-    0.05,
-    3.62,
-    8.2,
-    11.86,
-    16.28,
-    20.78,
-    28.01,
-    33.14,
-    38.1,
-    40.14,
-    44.95,
-    49.99,
-    56.92,
-    61.78,
-    66.45,
-    70.7,
-    75.66,
-    82.68,
-    87.04,
-    90.33,
-    94.6,
-    98.67,
-    104.24,
-    108.67,
-    113.16,
-    117.17,
-    123.68,
-    128.39,
-    132.87,
-    138.93,
-    145.09,
-    151.25,
-    158.3,
-    162.8,
-    166.2,
-]
-STARTS = [l["start"] for l in TIMING["lines"]] + [DURATION]
-PICTURE = [l.get("cue", l["start"]) for l in TIMING["lines"]] + [DURATION]
+# The director's track uses seconds on the approved v2 master.
+ANCHORS = [l["start"] for l in TIMING["lines"]] + [DURATION]
 assert [l["scene"] for l in LINES] == [l["scene"] for l in TIMING["lines"]]
 
 
 def cue(sec):
-    return float(np.interp(sec, [0] + PICTURE, [0] + ANCHORS))
+    return sec
 
 
 # Focus, azimuth, elevation, field width. Angles in degrees to simplify shot edits.
@@ -82,85 +44,115 @@ def porch(t, *a):
 
 SHOTS = np.array(
     [
-        porch(0, -1.6, 1.12, 0.31, -40, 14, 1.31),
-        porch(2.05, -1.76, 1.88, 0.32, -23, 6, 1.43),
-        porch(4.62, -2.035, 1.81, 0.298, 9, 14, 1.23),
-        porch(6.86, -2.07, 1.73, 0.332, 1, 10, 0.912, 786),
-        porch(9.32, -2.05, 1.65, 0.239, -12, 23, 0.99),
-        porch(11.38, -2.06, 1.72, 0.263, -17, 16, 1.3),
-        porch(12.26, -1.23, 0.77, 0.413, -8, 13, 3.68, 752),
-        key(12.98, 0, 0.18, 0.388, -17, 20, 2.7),
-        key(15.94, 0, 0.26, 0.453, 10, 15, 2.22),
-        key(17.78, 0.291, 0.06, 0.144, 8, 9, 1.15),
-        key(21.2, 0.267, 0, 0.11, 2, 8, 1.015),
-        key(24.5, 0.3, 0, 0.098, -2, 7, 0.929, 867),
-        key(26.91, 0.307, 0.012, 0.114, -5, 8, 1.06, 866),
-        key(28.67, -0.02, 0.397, 0.489, -51, 19, 2.59),
-        key(30.26, -0.08, 0.465, 0.512, -63, 20, 2.85),
-        key(32.41, -0.08, 0.27, 0.454, -37, 15, 2.55),
-        key(34.52, -0.08, 0.34, 0.536, -46, 15, 2.52),
-        key(37.54, 0, 0.211, 0.471, -17, 14, 2.29),
-        key(39.09, 0, 0.144, 0.34, 7, 31, 2.16),
-        key(40.94, 0, 0.549, 0.263, 8, 60, 1.91),
-        key(42.5, 0, 0.571, 0.23, 0, 84, 1.78),
-        key(45.25, 0, 0.55, 0.274, -8, 58, 1.97),
-        key(48.67, 0.015, 0.52, 0.289, -14, 48, 2.20),
-        key(51.97, 0, 0.285, 0.31, -8, 58, 2.66, 753),
-        key(54.52, 0, 0.117, 0.28, 4, 54, 2.43, 739),
-        key(58.72, 0, 0.116, 0.316, 10, 48, 2.41, 749),
-        key(61.12, 0, 0.13, 0.35, 6, 43, 2.27, 752),
-        key(62.94, 0, -0.174, 0.269, -12, 27, 1.68),
-        key(64.52, 0, -0.042, 0.284, -16, 15, 1.55),
-        key(65.61, 0, 0.025, 0.355, -12, 13, 1.33),
-        key(67.47, 0, 0.036, 0.406, -8, 11, 1.157),
-        key(69.74, 0, 0, 0.39, 4, 9, 0.952, 845),
-        key(72.6, 0, 0, 0.405, 9, 12, 1.13),
-        key(75.31, 0, 0.08, 0.435, 3, 24, 1.79),
-        key(77.65, 0, 0.41, 0.284, 0, 90, 2.08, 751),
-        key(85.32, 0, 0.41, 0.284, 0, 90, 2.08, 751),
-        key(87.64, 0.01, 0.035, 0.284, 0, 90, 2.36, 688),
-        key(89.5, 0.032, 0.212, 0.284, 0, 90, 2.16, 710),
-        key(91.37, 0.039, 0.449, 0.284, 0, 90, 1.966, 791),
-        key(94.59, 0, 0.562, 0.28, 0, 90, 1.864, 829),
-        key(99.83, 0, 0.498, 0.27, 0, 90, 1.97, 832),
-        key(103.63, 0, 0.544, 0.28, 0, 83, 1.965, 817),
-        key(105.38, 0.316, -0.131, 0.431, 31, 22, 1.68, 737),
-        key(106.46, 0.373, -0.239, 0.389, 67, 11, 1.232, 785),
-        key(107.72, 0.354, -0.052, 0.418, 20, 18, 1.431, 794),
-        key(108.95, 0.147, 0.145, 0.418, -5, 22, 2.029),
-        key(110.5, 0, 0.345, 0.314, -6, 53, 2.21, 732),
-        key(112.78, 0, 0.369, 0.361, 13, 46, 2.23, 747),
-        key(115.32, 0, 0.381, 0.399, 18, 49, 2.27, 741),
-        key(117.22, 0, 0.326, 0.403, 5, 44, 2.21, 733),
-        key(119.55, -0.191, 1.029, 0.57, 1, 33, 1.49),
-        key(121.3, -0.266, 1.173, 0.644, -6, 23, 0.84, 856),
-        key(123.69, -0.254, 1.1, 0.596, -14, 35, 1.375),
-        key(125.64, 0, 0.417, 0.461, 17, 33, 2.55),
-        key(127.11, 0.03, 0.457, 0.575, 24, 31, 2.77),
-        key(128.73, -0.025, 0.54, 0.794, 29, 41, 2.86),
-        key(130.1, -0.093, 0.521, 0.724, 31, 43, 2.69, 737),
-        key(132.28, 0, 0.406, 0.675, 15, 55, 2.73, 742),
-        key(133.9, 0.108, -0.368, 0.236, 8, 24, 1.44),
-        key(136.71, 0.078, -0.401, 0.222, 18, 22, 1.358),
-        key(138.95, 0.158, -0.42, 0.217, 4, 28, 1.527),
-        key(141.35, 0.226, -0.321, 0.159, -3, 44, 1.638),
-        key(143.86, 0.071, -0.434, 0.187, 10, 20, 1.253),
-        key(145.73, 0.18, 0.123, 0.43, -9, 17, 2.51),
-        key(147.58, 0.778, 0.08, 0.505, -12, 19, 2.835),
-        key(150.42, 0.703, 0.118, 0.468, -16, 14, 2.939),
-        key(151.02, 0.647, 0.104, 0.475, -12, 20, 3.07),
-        porch(151.66, 0.126, 0.321, 0.764, -10, 18, 4.94, 741),
-        porch(152.74, -0.412, 2.32, 1.224, -11, 20, 1.823),
-        porch(154.48, -0.441, 2.973, 1.222, 4, 18, 1.531),
-        porch(156.42, -0.474, 3.697, 1.251, 3, 12, 1.367),
-        porch(157.34, -0.443, 3.651, 1.256, 1, 15, 1.68),
-        porch(158.07, -0.288, 1.26, 0.856, 3, 22, 4.69, 731),
-        key(158.87, 0, 0.523, 0.35, 0, 82, 1.963),
-        key(161.79, 0, 0.48, 0.27, 0, 90, 1.85),
-        key(162.53, 0, 0.462, 0.249, 0, 83, 2.077),
-        porch(163.13, -0.863, 0.144, 0.563, -13, 21, 4.27, 778),
-        porch(163.96, -1.624, 1.094, 0.299, -22, 14, 1.48),
-        porch(166.2, -1.6, 1.12, 0.31, -40, 14, 1.31),
+        porch(0, -2.02, 1.84, 0.222, -21, 10, 1.33),
+        porch(2.71, -2.014, 1.79, 0.199, -6, 9, 0.949),
+        porch(3.48, -1.993, 1.635, 0.19, -4, 22, 1.25),
+        porch(4.53, -2.006, 1.722, 0.235, -6, 13, 0.921),
+        porch(5.49, -2.006, 1.694, 0.216, -11, 16, 1.02),
+        porch(6.02, -1.075, 0.432, 0.38, -11, 16, 4.36),
+        key(6.44, 0, 0.54, 0.412, -19, 23, 3.97),
+        key(7.83, 0, 0.42, 0.51, 3, 17, 3.39),
+        key(8.56, 0, 0.16, 0.35, 2, 10, 1.136),
+        key(9.1, 0, 0.15, 0.35, 0, 10, 1.02),
+        key(9.81, 0.027, 0.327, 0.282, 27, 49, 1.28),
+        key(10.82, 0, 0.36, 0.257, 24, 52, 1.48),
+        key(11.64, 0, 0.21, 0.153, -10, 31, 1.14),
+        key(13.17, 0, 0.201, 0.166, -12, 31, 1.046),
+        key(14.12, 0, 0.161, 0.134, -9, 24, 1.084),
+        key(15.4, 0, 0.103, 0.109, -7, 18, 1.27),
+        key(16.34, 0, 0.39, 0.438, -17, 15, 3.54),
+        key(16.88, 0.288, 0.037, 0.125, 0, 6, 1.33, 730),
+        key(19.54, 0.317, 0.015, 0.119, 1, 6, 1.29, 730),
+        key(20.57, 0.066, 0.167, 0.22, -9, 24, 1.29),
+        key(21.82, 0, 0.227, 0.24, -12, 31, 1.14),
+        key(22.84, 0, 0.248, 0.25, -12, 31, 1.23),
+        key(23.54, 0, 0.74, 0.985, -22, 45, 3.95),
+        key(25.15, 0, 0.64, 0.986, -14, 36, 2.42),
+        key(25.93, 0, 0.35, 0.613, -7, 10, 1.495),
+        key(27.25, 0, 0.189, 0.517, -8, 9, 1.15, 723),
+        key(28.02, 0, 0.78, 0.541, -56, 19, 3.98),
+        key(30.79, 0, 0.987, 0.49, -70, 20, 3.91),
+        key(31.63, 0, 0.077, 0.465, -32, 15, 1.938),
+        key(33.98, 0, 0.12, 0.534, -19, 11, 1.90),
+        key(34.96, 0, 0.863, 0.309, -7, 53, 3.225, 737),
+        key(36.96, 0, 0.95, 0.31, 0, 59, 2.973, 744),
+        key(41.59, 0, 0.95, 0.31, 0, 59, 2.973, 744),
+        key(43.32, 0, 0.575, 0.321, 0, 59, 1.966, 744),
+        key(45.84, 0, 0.575, 0.321, 0, 59, 1.966, 744),
+        key(48.76, 0, 0.568, 0.245, -10, 48, 1.865, 779),
+        key(50.3, 0, 0.58, 0.28, -15, 48, 1.769, 773),
+        key(53.16, 0.009, 0.563, 0.242, -4, 43, 1.702, 803),
+        key(54.81, -0.056, 0.588, 0.25, 7, 52, 1.841),
+        key(57.65, 0, 0.589, 0.301, 13, 54, 1.912, 751),
+        key(59.6, 0, 0.609, 0.305, 0, 63, 1.89, 758),
+        key(62.90, 0.022, 0.561, 0.312, -17, 44, 1.391),
+        key(63.84, 0, 0.168, 0.244, -23, 38, 2.09, 708),
+        key(65.32, 0, -0.313, 0.27, -18, 52, 2.08, 735),
+        key(66.5, 0, -0.142, 0.19, 0, 69, 2.15, 708),
+        key(67.77, 0, -0.072, 0.21, -8, 31, 1.532, 718),
+        key(68.53, 0, 0.023, 0.27, -19, 25, 1.56, 723),
+        key(69.81, 0, -0.278, 0.267, -23, 47, 2.03, 695),
+        key(70.5, 0, 0.02, 0.365, -16, 12, 1.15, 747),
+        key(71.94, 0, 0.04, 0.325, 8, 13, 0.973, 732),
+        key(73.37, 0, 0.036, 0.413, 3, 21, 1.474),
+        key(75.42, 0, 0.058, 0.441, 0, 24, 1.773),
+        key(75.98, 0, 0.603, 0.28, 0, 90, 2.54, 744),
+        key(77.23, 0, 0.603, 0.28, 0, 90, 2.54, 744),
+        key(77.96, 0, 0.60, 0.28, 0, 90, 1.798, 732),
+        key(98.73, 0, 0.60, 0.28, 0, 90, 1.798, 732),
+        key(99.73, 0.219, 0.397, 0.31, 4, 61, 1.631, 730),
+        key(101.2, 0.399, 0.295, 0.399, 10, 24, 0.961, 747),
+        key(101.94, 0.399, 0.283, 0.426, 10, 23, 0.96, 741),
+        key(102.62, 0.376, -0.03, 0.413, 29, 25, 1.726, 710),
+        key(103.47, 0.397, -0.203, 0.411, 51, 18, 1.502, 722),
+        key(104.42, 0.412, -0.147, 0.43, 65, 10, 1.193, 747),
+        key(105.34, 0.413, -0.106, 0.418, 44, 15, 1.348, 748),
+        key(106.67, 0.40, -0.021, 0.424, 8, 13, 1.174, 763),
+        key(107.22, 0.4, -0.004, 0.438, 5, 12, 1.212),
+        key(108.3, 0.271, 0.376, 0.349, 10, 56, 1.69, 775),
+        key(109.74, 0, 0.556, 0.342, 8, 53, 2.22, 752),
+        key(112.44, 0, 0.578, 0.325, 0, 54, 2.33, 764),
+        key(113.99, 0, 0.51, 0.381, 16, 43, 2.254, 733),
+        key(116.39, 0, 0.566, 0.311, 0, 54, 2.33, 764),
+        key(118.56, 0, 0.566, 0.311, 0, 54, 2.33, 764),
+        key(119.68, -0.211, 0.676, 0.443, -5, 27, 1.36, 772),
+        key(122.57, -0.216, 0.649, 0.469, 1, 23, 1.197, 777),
+        key(123.56, -0.261, 0.821, 0.493, 2, 21, 1.173, 749),
+        key(124.76, -0.269, 1.087, 0.614, -8, 28, 1.065, 696),
+        key(125.85, -0.239, 1.151, 0.633, -11, 84, 1.119),
+        key(126.42, -0.258, 1.126, 0.65, -11, 71, 1.31),
+        key(127.84, -0.221, 0.679, 0.47, -6, 28, 1.409, 773),
+        key(129.41, -0.197, 0.653, 0.411, -6, 32, 1.565, 782),
+        key(130.34, 0, 0.601, 0.295, 0, 90, 1.825, 727),
+        key(132.42, 0, 0.601, 0.295, 0, 90, 1.825, 727),
+        key(132.95, 0.028, 0.521, 0.504, 21, 31, 2.58, 737),
+        key(134.41, -0.028, 0.52, 0.835, 31, 41, 2.86, 714),
+        key(136.36, 0, 0.573, 0.71, 13, 55, 2.494, 718),
+        key(138.63, 0, 0.533, 0.691, 21, 49, 2.61, 744),
+        key(139.44, 0.137, -0.636, 0.192, 8, 31, 1.285, 727),
+        key(140.71, 0.191, -0.638, 0.183, 9, 24, 1.051, 813),
+        key(142.47, 0.163, -0.639, 0.222, 9, 24, 1.021, 791),
+        key(143.46, 0.179, -0.59, 0.191, 6, 33, 1.327),
+        key(144.74, 0.347, -0.224, 0.112, 6, 44, 1.971, 759),
+        key(146.52, 0.162, -0.621, 0.188, 12, 24, 1.175, 755),
+        key(148.64, 0.169, -0.619, 0.192, 12, 23, 1.155, 768),
+        key(149.39, 0.114, 0.112, 0.467, -12, 18, 2.665, 761),
+        key(150.64, 0.208, -0.052, 0.422, -18, 17, 2.504, 724),
+        key(151.51, 0.597, 0.081, 0.51, -16, 20, 3.813, 744),
+        key(152.66, 0.901, 0.186, 0.496, -16, 17, 2.829),
+        key(153.91, 1.32, 0.004, 0.404, -21, 16, 1.596, 751),
+        key(155.49, 1.362, 0.015, 0.377, -17, 14, 1.232, 735),
+        key(156.53, 0.997, 0.219, 0.521, -21, 19, 2.78, 771),
+        key(158.67, 0.983, 0.079, 0.491, -13, 16, 2.756, 736),
+        porch(159.12, -0.159, 1.496, 1.132, -12, 16, 3.96, 797),
+        porch(159.65, -0.442, 2.604, 1.166, -7, 20, 1.706),
+        porch(161.49, -0.45, 3.712, 1.261, 3, 14, 1.486),
+        porch(161.88, -0.395, 3.211, 1.319, 7, 17, 2.365),
+        key(162.26, 0, 0.60, 0.28, 0, 90, 1.798, 732),
+        key(164.15, 0, 0.60, 0.28, 0, 90, 1.798, 732),
+        porch(164.63, -1.086, 0.24, 0.49, -11, 21, 4.376, 731),
+        porch(165.45, -2.02, 1.84, 0.222, -21, 10, 1.33),
+        porch(166.2, -2.02, 1.84, 0.222, -21, 10, 1.33),
     ]
 )
 
@@ -181,20 +173,7 @@ def camera(t):
     x, y, z, az, el, w, cy = mix(v[i], v[i + 1], u * u * (3 - 2 * u)) + h * u * (
         1 - u
     ) * ((1 - u) * slope[i] - u * slope[i + 1])
-    # Finish pulling out of the floor detail before the orbit reaches the eave.
-    early = ease(t, 26.88, 27.99) - ease(t, 27.99, 29.27)
-    w += 0.48 * early + 0.11 * between(t, 31.2, 37.74, 1.46)
-    x -= 0.12 * early
-    # Hold an orthographic plan. The front wall is at y=1093 and ramp toe at 1334.
-    plan = max(between(t, 75.48, 105.38, 1.97), between(t, 158.07, 163.13, 0.85))
-    x, y, z, az, el, w, cy = mix(
-        np.array([x, y, z, az, el, w, cy]),
-        np.array([0, P[1] + 0.60, 0.28, 0, 90, 1.798, 732]),
-        plan,
-    )
-    cy -= 92 * between(t, 39.11, 48.88, 1.84)
-    cy -= 61 * between(t, 66.55, 73.72, 2.2)
-    y -= 0.20 * between(t, 132.34, 146.0, 1.55)
+    az += 180 * between(t, 75.39, 77.92, 0.58) * (1 - ease(t, 76, 77.74))
     az, el = np.deg2rad([az, el])
     R = rz(az) @ rx(-el)
     cam = Camera(vec(x, y, z), -R[:, 1], w)
@@ -204,87 +183,96 @@ def camera(t):
 
 
 def kennel(t):
-    p = P + vec(0.986 * between(t, 145.95, 157.84, 1.51), 0, 0)
-
-    def exposed(a, b):
-        return between(t, a, b, 0.78)
-
-    reveal = max(
-        exposed(37.65, 62.05),
-        exposed(75, 105.92),
-        exposed(109.18, 125.96),
-        between(t, 158.10, 163.06, 0.38),
+    p = P + vec(0.986 * between(t, 151.16, 161.89, 1.10), 0, 0)
+    wide = 1 - ease(t, 41.68, 43.17)
+    section = max(
+        between(t, 9.03, 15.99, 0.50),
+        between(t, 16.5, 23.65, 0.50),
+        between(t, 25.12, 28, 0.36),
+        between(t, 34.18, 70.46, 0.48),
+        between(t, 75.38, 102.49, 0.41),
+        between(t, 107.23, 132.97, 0.54),
+        between(t, 161.84, 164.64, 0.31),
     )
-    cut = max(
-        between(t, 37.91, 62.03),
-        between(t, 75.41, 105.23),
-        between(t, 109.33, 125.59),
-        between(t, 128.42, 133.54),
+    cut = max(section, between(t, 133.71, 138.94, 0.47))
+    slide = max(
+        between(t, 75.38, 102.49, 0.41),
+        between(t, 107.23, 132.97, 0.54),
+        between(t, 161.84, 164.64, 0.31),
     )
-    entry = 0.403 * ease(t, 87.72, 88.37)
-    ins = ease(t, 109.93, 111.86)
     straw = (
         0.045
-        * ease(t, 57.58, 58.81)
-        * (1 - between(t, 109.31, 116.78, 0.49))
-        * (1 - between(t, 130.32, 132.43, 0.8))
+        * ease(t, 56.26, 57.79)
+        * (1 - between(t, 65.08, 67.97, 0.82))
+        * (1 - between(t, 112.76, 116.21, 0.45))
+        * (1 - between(t, 134.94, 136.81, 0.67))
     )
-    lip = 0.045 * ease(t, 63.72, 64.54) + 0.016 * (
-        between(t, 65.84, 75.65, 0.27)
-        + between(t, 89.46, 94.43, 0.34)
-        + between(t, 104.85, 109.34, 0.34)
-    )
-    flap = between(t, 105.12, 148.47, 0.56)
-    opened = 1.06 * between(t, 126.94, 133.66, 1.29)
-    height = 0.805 * ease(t, 13.25, 14.77)
-    # Grow wall boards in order, then cap the wall with the lid.
+    flap = max(between(t, 102.21, 153.13, 0.78), ease(t, 156.94, 157.45))
+    opening = 1.06 * between(t, 132.93, 139.55, 1.11)
     c = House(
-        lift=0.079 * ease(t, 20.93, 21.91),
-        height=max(0.006, height),
-        pitch=0.112 * ease(t, 28.31, 29.48),
-        eave=0.018 + 0.145 * ease(t, 32.98, 33.97),
-        entry=entry,
-        sill=lip,
-        divider=0.564 * ease(t, 94.68, 95.96),
-        flap=(0.0, 0.0) if flap > 0.035 else None,
+        width=1.42 + 1.14 * wide,
+        depth=1.22 + 0.73 * wide,
+        lift=0.079 * ease(t, 15.54, 16.36),
+        height=max(0.008, 0.805 * ease(t, 6.31, 7.34)),
+        pitch=0.112 * ease(t, 27.93, 28.83),
+        eave=0.018 + 0.145 * ease(t, 28.72, 29.51),
+        entry=0.403 * ease(t, 88.65, 89.6),
+        sill=0.045 * ease(t, 67.21, 68)
+        + 0.016
+        * (
+            between(t, 67.51, 75.45, 0.29)
+            + between(t, 91.63, 95.34, 0.41)
+            + between(t, 102.05, 109.61, 0.41)
+            + between(t, 148.88, 156.85, 0.39)
+        ),
+        divider=0.564 * ease(t, 89.97, 91.37),
+        flap=(0.0, 0.0) if flap > 0.032 else None,
         flap_length=flap,
-        lining=0.023 * ins,
-        finish=1 - between(t, 109.45, 114.87, 0.84),
-        vent=t >= 120.25,
-        roof=None if t < 15.18 or reveal >= 0.999 else opened,
+        lining=0.023 * ease(t, 113.05, 113.98),
+        finish=1 - between(t, 112.78, 115.54, 0.77),
+        vent=t >= 124.45,
+        roof=None if t < 7.34 or section > 0.999 else opening,
         straw=straw,
-        cut=1 - 0.876 * cut,
-        ramp=t >= 27.76,
-        section=reveal > 0.04 or cut > 0.1,
-        stay=125.8 <= t < 158.10 or t >= 163.06,
-        reveal=1.99 * (reveal + 1 - ease(t, 15.18, 16.02)),
-        straw_age=1 if 125.8 < t < 131.42 else 0,
+        cut=1 - 0.877 * cut,
+        ramp=t >= 22.97,
+        section=section > 0.05 or cut > 0.1,
+        stay=t >= 132.9,
+        reveal=2.33 * (section - slide + 1 - ease(t, 7.34, 7.92)),
+        slide=2.89 * slide,
+        straw_age=int(129.52 < t < 135.75),
     )
-    if 158.10 < t < 163.06:
-        # With the camera directly overhead, a vertical lift would hide the plan.
-        c.slide = 1.31 * c.reveal
-        c.reveal = 0
-    if c.divider < 0.083:
+    c.hood = ease(t, 125.07, 125.92)
+    if c.divider < 0.084:
         c.divider = 0
     return c, p
 
 
 def season(t):
-    if 3.53 <= t < 12.33:
+    if 2.73 <= t < 34.35:
         return "rain"
-    if 55.56 <= t < 70.86 or 76.32 <= t < 145.18 or 157.98 <= t < 163:
-        return "snow"
-    if 70.86 <= t < 76.32 or 151.52 <= t < 157.98:
+    if (
+        36.4 <= t < 63.43
+        or 82.51 <= t < 98.73
+        or 109.61 <= t < 129.83
+        or 138.94 <= t < 148.87
+        or 156.94 <= t < 164.48
+    ):
         return "winter"
-    if 145.18 <= t < 151.52:
+    if 63.43 <= t < 148.87:
+        return "snow"
+    if 148.87 <= t < 156.94:
         return "summer"
     return "day"
 
 
 @lru_cache(12)
-def background(name, close, indoors, right):
+def background(name, close, indoors, right, setback):
     sc = Scene(name)
+    sc.dynamic = True
+    if setback:
+        sc.origin[1] = 0.968
     yard(sc, close=close, indoors=indoors, right=right)
+    sc.origin[1] = 0
     # Scattered tufts and an arc of flagstones extend below the caption.
     snowy = name in ("snow", "winter")
     rng = random.Random(953)
@@ -342,193 +330,22 @@ def background(name, close, indoors, right):
 def garden(t, name):
     src = background(
         name,
-        t < 12.67 or t > 163.26 or 27.11 < t < 37.55,
-        151.5 < t < 158.24,
-        105.19 < t < 108.62,
+        t < 6.27 or t > 164.4 or 23 < t < 34.36,
+        158.9 < t < 162.1,
+        102.05 < t < 107.44,
+        6.2 <= t < 48.99,
     )
     sc = copy(src)
     for attr in ["verts", "faces", "materials", "_paint_ids", "origin", "transform"]:
         setattr(sc, attr, getattr(src, attr).copy())
+    # Turn the entire kennel about its centre. Keep collision tests in house space.
+    if 75.95 < t < 77.74:
+        pivot = P + [0, 0.6, 0]
+        R = rz(pi * (1 - ease(t, 76, 77.74)))
+        a = sc.verts[0] = src.verts[0].copy()
+        a[:, :3] = (a[:, :3] - pivot) @ R.T + pivot
+        a[:, 3:6] = a[:, 3:6] @ R.T
     return sc
-
-
-BOWL = vec(0.324, -1.925, 0)
-TUBE = np.array(
-    [
-        BOWL + [0.104, 0.04, 0.016],
-        BOWL + [0.182, 0.07, 0.018],
-        BOWL + [0.315, 0.104, 0.019],
-        BOWL + [0.455, 0.147, 0.021],
-        BOWL + [0.526, 0.201, 0.024],
-        BOWL + [0.533, 0.368, 0.026],
-        BOWL + [0.552, 0.985, 0.027],
-    ]
-)
-
-
-def water(sc, t):
-    if t < 133.12 or t > 151.49:
-        return
-    rise = ease(t, 133.12, 134.04)
-    scale = 1.13 * rise
-    if scale < 0.01:
-        return
-    bowl(sc, BOWL, scale)
-    if t < 145.43:
-        sc.oval(BOWL + [0, 0, 0.042], (0.009, 0.139, 0.009), sc.mat("fcbc35", lit=1))
-        sc.box(
-            BOWL + [0, -0.128, 0.039],
-            (0.052, 0.013, 0.024),
-            sc.mat("28334d", "1c2541", 0.5),
-        )
-        sc.oval(
-            BOWL + [0, -0.137, 0.039], (0.014, 0.004, 0.007), sc.mat("ffca4f", lit=1)
-        )
-        sc.line(TUBE, 0.007, sc.mat("2b2533", width=0.48))
-        u = ease(t, 138.89, 140.68)
-        if u > 0.001:
-            p = sc.mat("f39f33", "ad5a37", 0.65, group=80)
-            for i, (a, b) in enumerate(zip(TUBE, TUBE[1:])):
-                k = min(1, u * 6 - i)
-                if k <= 0:
-                    break
-                sc.cylinder(a, mix(a, b, k), 0.018, p)
-                sc.oval(a, (0.022, 0.022, 0.022), p)
-                for j in range(1, int(np.linalg.norm(a - b) * k / 0.035)):
-                    v = (b - a) / np.linalg.norm(b - a)
-                    q = a + v * j * 0.035
-                    sc.cylinder(q, q + v * 0.006, 0.019, sc.mat("753f3a", width=0.21))
-    if 142.95 < t < 145 or t > 150:
-        for j in range(2):
-            a = np.arange(33) * pi / 16
-            r = 0.092 * ((3 * t + j * 0.5) % 1)
-            sc.line(
-                BOWL + np.stack([r * np.cos(a), r * np.sin(a), a * 0 + 0.088], 1),
-                0.0018,
-                sc.mat("ffffff", width=0, lit=1),
-            )
-
-
-def props(sc, t, c, p, head):
-    if 5.3 < t < 11.9 and head is not None:
-        blue = sc.mat("8be2ff", "629ad5", 0.43, lit=0.57)
-        hand = head + [0, -0.108, 0.065]
-        for j in range(3):
-            u = (t - 5.97 - j * 1.72) / 0.86
-            if 0 < u < 1:
-                q = hand + [0, 0, (0.681 - hand[2]) * (1 - u * u)]
-                sc.oval(q, (0.017, 0.017, 0.029), blue)
-            if 1 <= u < 1.45:
-                k = (u - 1) * 2.22
-                for sign in [-1, 1]:
-                    for a in [0.13, 0.23, 0.30]:
-                        sc.oval(
-                            hand
-                            + [
-                                sign * a * k,
-                                -0.071 * k,
-                                0.076 * sin(pi * k) - 0.145 * k * k,
-                            ],
-                            (0.011, 0.009, 0.015),
-                            blue,
-                        )
-        mud = sc.mat("995333", "623237", 0.25, lit=0.5)
-        for side in (-1, 1):
-            for k in range(4):
-                sc.oval(
-                    (-2.078 + side * (0.078 + 0.021 * k), 1.636 + 0.014 * k, 0.021),
-                    (0.023, 0.017, 0.013 + 0.009 * (k % 2)),
-                    mud,
-                    n=10,
-                )
-    if 16.32 < t < 27.2:
-        k = between(t, 16.32, 27.2, 0.84)
-        sc.oval(
-            p + [0.19, -0.035, -0.001],
-            (0.388 * k, 0.128 * k, 0.004),
-            sc.mat("7ac3da", "4499bf", 0.28),
-            n=36,
-        )
-    if 29.14 < t < 37.48:
-        for i in range(22):
-            a = (t * 1.15 + i * 0.357) % 1
-            y = -0.015 + 1.62 * a
-            q = p + vec(
-                -0.76 + (i * 0.317) % 1.5,
-                y,
-                c.top + 0.096 - y * c.pitch - 6 * max(0, y - 1.263) ** 2,
-            )
-            sc.oval(
-                q,
-                (0.018, 0.084, 0.012),
-                sc.mat("90e3ff", "4294b8", 0.23, lit=0.52),
-                rx(-0.13 - 1.31 * ease(y, 1.25, 1.33)),
-                n=8,
-            )
-    if 51.28 < t < 57.86:
-        k = between(t, 51.28, 57.86, 0.65)
-        if k < 0.001:
-            return
-        ice = ease(t, 55.4, 56.26)
-        tint = mix(vec(227, 100, 102), vec(119, 197, 243), ease(t, 53.18, 54.66))
-        cloth = sc.mat(bytes(tint.astype("uint8")).hex(), "7b5569", 0.47, 76)
-        for j in range(3):
-            sc.box(
-                p + [0, 0.643, c.floor + (0.025 + j * 0.044) * k],
-                (1.032 * k, 0.78 * k, 0.047 * k),
-                cloth,
-            )
-        for j in range(-2, 3):
-            sc.box(
-                p + [0.191 * j * k, 0.643, c.floor + 0.138 * k],
-                (0.033 * k, 0.777 * k, 0.004),
-                sc.mat("ffecd0", width=0),
-            )
-        for j in range(11):
-            q = p + [
-                0.36 * sin(j * 2.4) * k,
-                0.643 + 0.308 * cos(j * 1.3) * k,
-                c.floor + 0.144 * k,
-            ]
-            u = ease(t, 52.95 + 0.13 * j, 53.5 + 0.13 * j)
-            if u > 0:
-                sc.oval(
-                    q,
-                    (0.085 * u * k, 0.06 * u * k, 0.013),
-                    sc.mat("ddf8ff" if ice > 0.5 else "4485b7", width=0.1),
-                    n=12,
-                )
-    if 62 < t < 66.3:
-        for j in range(35):
-            k = ease(t, 62 + 0.017 * j, 62.8 + 0.021 * j)
-            sc.box(
-                p
-                + [
-                    0.142 * cos(j * 17) + k * 0.12 * cos(j),
-                    -0.03 - k * (0.09 + 0.29 * (j % 8) / 7),
-                    0.182 * (1 - k) + 0.104 * sin(pi * k) + 0.006,
-                ],
-                (0.121, 0.012, 0.005),
-                sc.mat("f8d774", "b18342", 0.31),
-                rz(j),
-            )
-    if 130.3 < t < 131.76:
-        # Old straw clears vertically through the open top.
-        for i in range(75):
-            k = ease(t, 130.31 + i * 0.008, 131.1 + i * 0.008)
-            if 0.01 < k < 0.99:
-                sc.box(
-                    p
-                    + [
-                        0.47 * cos(i) - 1.7 * k * k,
-                        0.456 + 0.327 * sin(i),
-                        0.194 + 2.26 * k,
-                    ],
-                    (0.112, 0.011, 0.005),
-                    sc.mat("d4af5a", width=0.24),
-                    rz(11 * k + i) @ rx(k * 5),
-                )
-    water(sc, t)
 
 
 def flap_angles(c, v, t):
@@ -549,7 +366,7 @@ def flap_angles(c, v, t):
             np.arctan2(y[mask], -z[mask])
             + np.arcsin(0.012 / np.maximum(0.013, np.hypot(y[mask], z[mask])))
         ).max(initial=0)
-        out.append(max(angle, 1.536 * between(t, 107.03, 108.97, 0.61)))
+        out.append(max(angle, 1.536 * between(t, 105.21, 106.95, 0.63)))
     return tuple(out)
 
 
@@ -570,7 +387,7 @@ def stage(t, w=540, name=None, inspect=False):
                 q = v @ rz(yaw).T + (pos - p)
                 sill = (
                     (q[:, 1] >= -0.0001)
-                    & (q[:, 1] <= 0.0421)
+                    & (q[:, 1] <= 0.0421 + c.lining + (0.008 if c.lining else 0))
                     & (abs(q[:, 0] - c.entry) < c.opening / 2)
                 )
                 return np.maximum(
@@ -579,39 +396,52 @@ def stage(t, w=540, name=None, inspect=False):
 
         k = len(sc.verts)
         head = dog(sc, r, pos, yaw, h=0.004 if w > 540 else 0.0063, support=support)
-        if inspect or (105.13 < t < 109.32):
+        if inspect or (102.05 <= t < 109.61 or 148.87 <= t < 153.16):
             verts = np.concatenate(sc.verts[k:])[:, :3] - p
-        if 105.13 < t < 109.32 and c.flap:
-            c.flap = flap_angles(c, verts, t)
+        if (102.05 <= t < 109.61 or 148.87 <= t < 153.16) and c.flap:
+            if t < 140:
+                c.flap = flap_angles(c, verts, t)
+            else:
+                guide = verts.copy()
+                guide[:, 1] = 0.02 - guide[:, 1]
+                c.flap = tuple(
+                    -max(a, 1.48 * between(t, 149.9, 151.71, 0.64))
+                    for a in flap_angles(c, guide, t)
+                )
     if inspect:
         return c, p, rig, verts, head
-    if 12.54 <= t < 163.46:
-        build(sc, c, p + [0, 0, -0.085 * (1 - ease(t, 12.54, 13.23))])
-    props(sc, t, c, p, head)
+    if 6.17 <= t < 164.67:
+        build(sc, c, p + [0, 0, -0.085 * (1 - ease(t, 6.17, 6.44))])
+    props(sc, t, c, p, head, rig)
     return sc, c, p, head
 
 
-# Time jumps cut on the continuous camera path, never dissolve moving bodies.
 CHANGES = (
-    3.53,
-    12.33,
-    16.57,
-    27.86,
-    37.72,
-    55.56,
-    61.17,
-    65.36,
-    70.86,
-    76.32,
-    104.94,
-    109.32,
-    117.41,
-    125.25,
-    132.87,
-    145.18,
-    151.55,
-    158.12,
-    163,
+    5.92,
+    7.89,
+    11.39,
+    23.21,
+    34.25,
+    49,
+    57.95,
+    63.38,
+    68.07,
+    69.96,
+    75.45,
+    98.73,
+    102.05,
+    109.61,
+    112.76,
+    116.21,
+    129.58,
+    136.77,
+    138.94,
+    148.87,
+    153.16,
+    156.94,
+    158.95,
+    161.91,
+    164.53,
 )
 
 
@@ -631,15 +461,17 @@ def render(sec, w=540, ss=None):
             shadow_span=max(3, cam.span * 2.72),
             line=max(1.05, w * 0.00333),
         )
-        if (
-            sc.weather in ("rain", "winter") and not 154.5 < t < 157.98
-        ) or 29.18 < t < 32.74:
+        if sc.weather in ("rain", "winter", "snow") and not 159.8 < t < 161.9:
             keep = []
             if head is not None:
-                a = cam.project(head)
-                r = 0.152 * 1080 / cam.span
-                keep = [("face", (*list(a - r), *list(a + r)))]
-            weather(im, "rain" if sc.weather != "winter" else "snow", t * 30, keep)
+                pt = cam.project(head)
+                r = 0.153 * 1080 / cam.span
+                keep.append(("face", (*list(pt - r), *list(pt + r))))
+            if c.section and 6 < t < 164.25:
+                keep.append(("inside", (114, 403, 969, 1150)))
+            if 7.95 < t < 9.5 or 31 < t < 34.3:
+                keep.append(("eave", (325, 527, 761, 1120)))
+            weather(im, "rain" if sc.weather == "rain" else "snow", t * 30, keep)
         return im
 
     return sample(t)
@@ -648,7 +480,7 @@ def render(sec, w=540, ss=None):
 def directory(w, fps):
     d = (
         WORK
-        / ("frames_final" if w == 1080 and fps == 30 else "frames_animatic")
+        / ("frames_final_v2" if w == 1080 and fps == 30 else "frames_animatic_v2")
         / f"{w}_{fps:g}"
     )
     d.mkdir(exist_ok=True, parents=True)

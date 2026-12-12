@@ -47,6 +47,22 @@ def check(rect, keep=(), pad=PAD):
     return problems
 
 
+@lru_cache(80)
+def glyphs(f, text, a, b, c, d, white, border, size):
+    """Reuse repeated holds and headings at exactly the same raster size."""
+    layer = Image.new("RGBA", (c - a, d - b))
+    ImageDraw.Draw(layer).text(
+        (-a, -b),
+        text,
+        font=f,
+        anchor="ls",
+        fill=WHITE if white else GOLD,
+        stroke_fill=BLACK if white else BROWN,
+        stroke_width=border,
+    )
+    return layer.resize(size, Image.Resampling.LANCZOS)
+
+
 class Captions:
     def __init__(self, image, keep=()):
         self.image = image
@@ -95,21 +111,11 @@ class Captions:
         if k <= 0:
             return box
         x0, y0, x1, y1 = bounds(k)
-        layer = Image.new("RGBA", (c - a, d - b))
-        ImageDraw.Draw(layer).text(
-            (-a, -b),
-            text,
-            font=f,
-            anchor="ls",
-            fill=WHITE if white else GOLD,
-            stroke_fill=BLACK if white else BROWN,
-            stroke_width=border,
-        )
         size = (
             max(1, round((x1 - x0) * self.scale)),
             max(1, round((y1 - y0) * self.scale)),
         )
-        layer = layer.resize(size, Image.Resampling.LANCZOS)
+        layer = glyphs(f, text, a, b, c, d, white, border, size)
         self.image.paste(layer, (round(x0 * self.scale), round(y0 * self.scale)), layer)
         return box
 
@@ -141,7 +147,7 @@ class Captions:
             self.stroke([a, b - v * 6], width, ink)
             self.stroke([b - v * 48 + u * 32, b, b - v * 48 - u * 32], width, ink)
 
-    def wind(self, start, end, phase, weight):
+    def wind(self, start, end, phase, weight, heat=False):
         a, b = np.asarray(start), np.asarray(end)
         length = np.linalg.norm(b - a)
         if length < 16:
@@ -164,7 +170,10 @@ class Captions:
         span = np.ceil(points.max(0) - origin + pad).astype(int)
         layer = Image.new("RGBA", tuple(3 * span))
         d = ImageDraw.Draw(layer)
-        for width, ink in [(weight + 14, "#102948"), (weight, "#68defa")]:
+        for width, ink in [
+            (weight + 14, "#822e12" if heat else "#102948"),
+            (weight, "#ff9c26" if heat else "#68defa"),
+        ]:
             pts = [tuple(q) for q in (points - origin) * 3]
             d.line(pts[:2], ink, round(3 * width * k))
             d.line(pts[2:], ink, round(3 * width * k), joint="curve")

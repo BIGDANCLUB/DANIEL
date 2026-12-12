@@ -38,6 +38,7 @@ class House:
     flap: tuple | None = (0.0, 0.0)
     lining: float = 0.023
     vent: bool = True
+    hood: float = 1
     roof: float | None = 0.0
     straw: float = 0.045
     cut: float = 1.0
@@ -233,9 +234,20 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
                 metal,
                 rx(0.36),
             )
-        box((vx, Y + 0.05, vz + 0.047), (0.312, 0.15, 0.025), zinc, rx(-0.32))
+        if c.hood:
+            box(
+                (vx, Y + 0.084 * c.hood, vz + 0.047),
+                (0.324, 0.19 * c.hood, 0.026),
+                zinc,
+                rx(-0.32),
+            )
         for side in [-1, 1]:
-            box((vx + side * 0.143, Y + 0.041, vz), (0.013, 0.097, 0.098), metal)
+            if c.hood:
+                box(
+                    (vx + side * 0.143, Y + 0.066 * c.hood, vz),
+                    (0.013, 0.138 * c.hood, 0.098),
+                    metal,
+                )
     for a, b, z0, z1 in rear:
         slab(a, b, Y - t, Y, z0, z1, red)
         if L:
@@ -321,11 +333,18 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
             sc.mat(k, width=0, group=34, cast=False, warm=0.49)
             for k in ["fff9da", "edd093", "ffffe6", "dbad6b"]
         ]
-        slab(-X + t + L, X - t - L, t + L, Y - t - L, F, c.bed, straw)
+        inside = X - t - L
+        # Keep the traffic lane bare once the two rooms are separated.
+        edge = inside - (inside - c.split) * min(1, c.divider / 0.564)
+        slab(-inside, edge, t + L, Y - t - L, F, c.bed, straw)
+        if edge < inside:
+            slab(edge, inside, t + L, Y - t - L, F, c.bed, oak)
         rng = random.Random(84)
         for i in range(540):
             x = rng.uniform(-X + 0.102, X - 0.102)
             y = rng.uniform(0.106, Y - 0.106)
+            if x > edge - 0.04:
+                continue
             box(
                 (x, y, c.bed + 0.001 + rng.uniform(0, 0.003)),
                 (rng.uniform(0.026, 0.083), 0.006, 0.001),
@@ -348,7 +367,9 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         saved = sc.origin, sc.transform
         sc.transform = sc.transform @ rx(-c.roof)
         sc.origin = (
-            sc.origin + saved[1] @ (pivot + [c.slide, 0, c.reveal]) - sc.transform @ pivot
+            sc.origin
+            + saved[1] @ (pivot + [c.slide, 0, c.reveal])
+            - sc.transform @ pivot
         )
         a = X + c.side_eave
         slab(-a, a, -c.eave, Y + 0.035, H, H + 0.051, rim, c.pitch)

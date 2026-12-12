@@ -2,20 +2,20 @@
 
 ## Title ideas
 
-1. **Can a Draft Turn the Corner?**  
-   すきま風は角を曲がれる？
-2. **He Found the Leak With His Nose**  
-   雨漏りを見つけたのは犬の鼻
-3. **Why This Doghouse Has an Off-Center Door**  
-   犬小屋の入口が端にある理由
+1. **Why This Doghouse Has a Wall Just Inside the Door**
+   犬小屋の入口のすぐ内側に、なぜ壁がある？
+2. **We Built Him a Bigger Doghouse. Then Came the Frost.**
+   広い犬小屋を作ったら、初霜の夜に…
+3. **How a Muddy Nap Turned Into a Doghouse**
+   泥だらけの昼寝から始まった犬小屋づくり
 
 ## Description
 
-One raindrop lands right between his eyes. Time to build him a better spot to nap.
+His favorite nap spot turns to mud in the rain. We build him a roomy doghouse, and the first frost leaves him shivering. What happens if we move the walls closer?
 
-Watch from above as he trots through the door and turns left. Now follow the wind. See what changes when we slide the entrance to one side and add a short wall beside his bed?
+Watch his paws test a frozen blanket, dig a nest in dry straw, and leave a golden trail across the snow. Then watch from above when the wind changes direction. Follow his nose around the little wall and see where the next gust goes.
 
-Along the way, he tests the fit, finds a chin rest, and shows us how he gets past the flap. We also make room for dry straw, fresh water, and a little summer shade.
+That same wall makes it hard to reach the bedding when it gets damp or dirty. Good thing we can get in from above.
 
 This is a simplified animation. Sizes depend on your dog and your climate. In freezing weather, bring your dog indoors.
 

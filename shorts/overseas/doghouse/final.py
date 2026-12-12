@@ -3,7 +3,6 @@
 import argparse
 import bisect
 import json
-from pathlib import Path
 import re
 import subprocess
 import time
@@ -16,7 +15,6 @@ from film import (
     HERE,
     LINES,
     OUT,
-    WORK,
     camera,
     cue,
     directory,
@@ -34,7 +32,7 @@ FRAMES = directory(1080, FPS)
 CACHE = FINAL / "segments"
 CACHE.mkdir(exist_ok=True, parents=True)
 MIX = FINAL / "mix.wav"
-RENDITIONS = [(1080, 1920, 18, "DH-001"), (720, 1280, 26, "DH-001_720p")]
+RENDITIONS = [(1080, 1920, 21, "DH-001"), (720, 1280, 26, "DH-001_720p")]
 FF = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
 
 

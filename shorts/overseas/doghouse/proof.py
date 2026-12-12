@@ -1,6 +1,7 @@
 """Geometry checks on the actual animated skin and fitted hardware."""
 
-from film import WORK, DURATION, CHANGES, BOWL, P, stage, camera, cue
+from film import WORK, DURATION, CHANGES, P, stage, camera, cue
+from effects import BOWL
 from house import rod, CAP_HALF, RAMP_RUN, RAMP_RISE
 from look import vec, rx, rz
 import numpy as np
@@ -12,7 +13,7 @@ def sample_contact(sec, w=1080):
     c, p, rig, v, head = stage(t, w, inspect=True)
     base, tip = rod(c) if c.roof is not None else (None, None)
     result = {}
-    if 126.8 <= t <= 133.8:
+    if 132.95 <= t <= 139.3:
         # Check rod jacket on its centreline, in wall and lid coordinates.
         shaft = np.linspace(base, tip, 101)[:-4]
         result["rod_wall"] = min(shaft[:, 0]) + c.width / 2 - 0.073 - 0.016
@@ -41,7 +42,7 @@ def sample_contact(sec, w=1080):
     def rect(x0, x1, y0, y1):
         return np.maximum.reduce([x0 - x, x - x1, y0 - y, y - y1]).min()
 
-    if 12.54 < t < 151.5 or 158.3 <= t < 163:
+    if 6.17 < t < 158.95:
         X = c.width / 2
         W = c.opening / 2
         L = 0.042 + (c.lining + 0.008 if c.lining else 0)
@@ -65,12 +66,16 @@ def sample_contact(sec, w=1080):
                     if mask.any():
                         result["sill"] = min(z[mask]) - c.floor - c.sill
         interior = (y >= L) & (y < c.depth) & (abs(x) < X)
+        if c.roof == 0 and not c.section and interior.any():
+            result["ceiling"] = min(
+                c.top - c.pitch * y[interior] - c.lining - 0.009 - z[interior]
+            )
         ground = np.where(interior, c.bed, 0)
         if c.ramp:
             on_ramp = (abs(x - c.entry) < W) & (y < 0) & (y >= -RAMP_RUN)
             ground[on_ramp] = RAMP_RISE * (1 + y[on_ramp] / RAMP_RUN)
         result["floor"] = min(z - ground)
-        if 105.6 < t < 109.32 and c.flap:
+        if (102.05 <= t < 109.61 or 148.87 <= t < 153.16) and c.flap:
             for index, (side, a) in enumerate(zip([-1, 1], c.flap)):
                 u = (
                     v - vec(c.entry + side * W / 2, 0.01, c.floor + c.sill + c.doorway)
@@ -82,16 +87,24 @@ def sample_contact(sec, w=1080):
                         abs(u[:, 2] + 0.31) - 0.304,
                     ]
                 ).min()
-        if 133.9 < t < 151.48:
+        if 49 <= t < 55.34:
+            # Main frozen panel, before it slides out.
+            result["blanket"] = np.maximum.reduce(
+                [abs(x - 0.261) - 0.387, abs(y - 0.621) - 0.4505, z - c.floor - 0.0225]
+            ).min()
+        if 138.94 <= t < 148.87:
             d = v + p - BOWL
             radius = np.linalg.norm(d[:, :2], axis=1)
             result["rim"] = np.maximum.reduce(
                 [radius - 0.135, 0.099 - radius, d[:, 2] - 0.103]
             ).min()
-            result["tongue_water"] = np.min(d[radius < 0.1, 2], initial=1) - 0.084
-    if t < 12.1 or t > 163.5:
+            if 140.37 <= t < 142.63:
+                result["ice"] = np.min(d[radius < 0.1, 2], initial=1) - 0.092
+            if 145.33 <= t:
+                result["tongue_water"] = np.min(d[radius < 0.1, 2], initial=1) - 0.084
+    if t < 5.92 or t > 164.53:
         result["beam"] = 0.677 - np.max(v[y + P[1] > 1.609, 2], initial=0)
-    if 152.2 < t < 157.68:
+    if 158.95 <= t < 161.91:
         result["backdoor"] = 4.7 - max(y + P[1])
     pads = {}
     for key, foot in r.paws.items():
@@ -134,25 +147,9 @@ if __name__ == "__main__":
 
     fps = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     times = [i / fps for i in range(round(DURATION * fps))]
-    if "--parts" in sys.argv:
-        times = [
-            t
-            for t in times
-            if any(
-                a <= t <= b
-                for a, b in [
-                    (65.63, 71.98),
-                    (85.30, 94.60),
-                    (105.16, 109.31),
-                    (126.91, 133.71),
-                    (142.20, 145.30),
-                    (149.60, 151.23),
-                ]
-            )
-        ]
-    (WORK / "final").mkdir(exist_ok=True)
+    (WORK / "final_v2").mkdir(exist_ok=True)
     rows = audit(times)
-    (WORK / f"final/contact{fps}.json").write_text(json.dumps(rows))
+    (WORK / f"final_v2/contact{fps}.json").write_text(json.dumps(rows))
     for k in sorted(set().union(*rows)):
         values = [(r[k], round(r["time"], 3)) for r in rows if k in r]
         print(k, min(values), max(values), [s for n, s in values if n < -0.0001][:30])

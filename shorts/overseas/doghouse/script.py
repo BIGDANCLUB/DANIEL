@@ -1,238 +1,274 @@
-"""DH-001. Each row is a spoken beat. Repeated graphics stay up across beats."""
+"""DH-001 v2. Each chapter moves from trouble through action to proof and a name."""
 
 import re
-
-
-def line(scene, text, ja, heading="", label="", ring="", arrow=""):
-    return dict(
-        scene=scene,
-        text=text,
-        ja=ja,
-        heading=heading,
-        label=label,
-        ring=ring,
-        arrow=arrow,
-    )
 
 
 def words(text):
     return re.findall(r"[a-z]+(?:'[a-z]+)*", text.lower().replace("’", "'"))
 
 
-LINES = [
-    line(
-        "deck",
-        "Your deck has a leak. He found it with his nose.",
-        "デッキの雨漏りを鼻で発見。",
-    ),
-    line(
-        "drop",
-        "He ducks under the boards to get out of the rain, and a drop lands right between his eyes.",
-        "雨宿りのつもりが眉間にぽたり。",
-        "RAIN",
-    ),
-    line(
-        "mud",
-        "Now look at his paws. His favorite patch of dirt is now mud.",
-        "お気に入りの土も泥に。",
-        "RAIN",
-        ring="puddle",
-    ),
-    line(
-        "shell",
-        "Let's build him a little house with walls on every side, a doorway, and a roof.",
-        "周りを壁で囲み、入口と屋根を作る。",
-    ),
-    line(
-        "ground",
-        "But put a wooden floor directly on wet ground and the wood can start to rot.",
-        "地面に直置きすると床が腐り始めることも。",
-        ring="base",
-    ),
-    line(
-        "lift",
-        "So set the house on blocks. Leave at least two inches, about five centimeters, between the ground and the underside of the floor.",
-        "ブロックで地面から床下まで最低約5センチ空ける。",
-        label="2 in+ / 5 cm+",
-    ),
-    line(
-        "slope",
-        "Give the roof a slope so rain runs off the back. See that dry spot by his paws?",
-        "屋根を傾け雨を後ろへ流す。",
-        arrow="runoff",
-    ),
-    line(
-        "eave",
-        "That's the overhang. It reaches out past the door to help keep the rain out.",
-        "入口から張り出すひさしで雨を防ぐ。",
-        label="OVERHANG",
-        ring="eave",
-    ),
-    line(
-        "fit",
-        "How big? Ask the guy moving in.",
-        "広さは住む本人に試してもらおう。",
-        "ROOM TO MOVE",
-    ),
-    line(
-        "turn",
-        "Can he stand up straight, turn all the way around and lie down with his legs stretched out?",
-        "立って一周して脚を伸ばせるかな。",
-        label="STAND · TURN · LIE",
-    ),
-    line(
-        "warm",
-        "Perfect. Make it much bigger and he'll have a hard time warming that extra space with his body heat.",
-        "広すぎると体温で暖まりにくい。",
-    ),
-    line(
-        "blanket",
-        "Now for his bed. A blanket feels cozy until it gets wet. It can hold moisture and even freeze.",
-        "毛布は湿気をためて凍ることも。",
-        "BEDDING",
-    ),
-    line(
-        "straw",
-        "So give him a deep bed of dry straw. Change it whenever it gets damp or dirty.",
-        "乾いたわらを厚く敷き、湿ったり汚れたりしたら交換。",
-        label="DRY STRAW",
-    ),
-    line(
-        "lip",
-        "But watch what comes out with those feet. Add a low lip across the doorway to keep the straw in.",
-        "わらが出ないよう入口に低い敷居。",
-        ring="lip",
-    ),
-    line(
-        "chin",
-        "Keep it low enough to step over. Apparently it also makes a very nice chin rest.",
-        "またげる高さ。あごをのせるにもちょうどいい。",
-    ),
-    line(
-        "winter",
-        "Here's what wakes him up. A gust of wind goes straight through that opening and ruffles his ears.",
-        "風が吹き込んで耳がひらり。",
-        "WINTER",
-        arrow="gust",
-    ),
-    line(
-        "away",
-        "So face the entrance away from the usual winter wind. Nice and quiet again, until the wind changes direction.",
-        "冬の風を背にしても風向きは変わる。",
-        "WINTER",
-        arrow="change",
-    ),
-    line(
-        "line",
-        "There's a straight line from the yard to his bed. Let's break that line.",
-        "庭から寝床へ一直線の通り道を変えよう。",
-        arrow="straight",
-    ),
-    line(
-        "offset",
-        "Slide the doorway over to the side. Now follow his nose.",
-        "入口を端へ。鼻の先を追って。",
-        ring="offset",
-    ),
-    line(
-        "path",
-        "In he goes, around the corner, and finally, here comes the rest of him.",
-        "鼻から曲がって、最後にお尻も。",
-        arrow="prints",
-    ),
-    line(
-        "wall",
-        "Put a short wall between that path and his bed. That's the windbreak.",
-        "通路と寝床を隔てる壁が風よけ。",
-        label="THE WINDBREAK",
-        ring="partition",
-    ),
-    line(
-        "wind",
-        "Watch the next gust. It shoots down the passage. Most of that wind misses the spot where he's sleeping.",
-        "まっすぐ入る風の大半が寝床をそれる。",
-        label="THE WINDBREAK",
-        arrow="passage",
-    ),
-    line(
-        "flap",
-        "Slow the draft with a flexible flap. A little push with his nose and he's through.",
-        "柔らかな幕でも風を弱める。鼻で押して通過。",
-        label="DOOR FLAP",
-    ),
-    line(
-        "foam",
-        "For insulation, fit sheets of foam inside the walls and under the floor.",
-        "床と壁の内側に発泡板を入れて断熱。",
-        label="FOAM BOARD",
-    ),
-    line(
-        "cover",
-        "Then cover the foam with a solid wood lining so those curious teeth can't get at it.",
-        "かじれないよう木の内ばりで覆う。",
-        label="WOOD LINING",
-    ),
-    line(
-        "vent",
-        "With the flap closed, damp air needs a way out. A small covered vent lets moisture escape and helps keep rain out.",
-        "幕を閉めても雨よけつき通気口から湿気を逃がす。",
-        label="AIR VENT",
-        ring="vent",
-        arrow="vapor",
-    ),
-    line(
-        "hinge",
-        "And how do you reach the back at cleaning time? Hinge the roof and lift it.",
-        "掃除はちょうつがいで屋根を開けて。",
-        "CLEANUP",
-    ),
-    line(
-        "stay",
-        "A support rod holds it open while you clear out the old bedding and put in fresh straw.",
-        "棒で支え、古いわらを出して新しくする。",
-        label="SUPPORT ROD",
-        ring="stay",
-    ),
-    line(
-        "water",
-        "Now check his water. A wet tongue can stick to freezing metal. Choose a heated bowl made of plastic.",
-        "凍った金属に舌がくっつくことも。加熱式の樹脂の器を。",
-        "WATER",
-    ),
-    line(
-        "cord",
-        "Run the cord through a protective tube to guard against chewing and water. Check often to see that the water hasn't frozen.",
-        "コードを管で守り、水が凍っていないかこまめに確認。",
-        label="PROTECTIVE TUBE",
-        ring="tube",
-    ),
-    line(
-        "summer",
-        "When summer comes, move the house into the shade. Take the flap off, let the breeze through and keep fresh water handy.",
-        "夏は木陰へ。幕を外して風を通し、新鮮な水を。",
-        "SUMMER",
-        arrow="breeze",
-    ),
-    line(
-        "inside",
-        "And on cold nights? When the temperature drops below freezing, bring your dog indoors. Even an insulated doghouse has its limits.",
-        "氷点下の夜は必ず人の家の中へ。",
-        "BELOW FREEZING",
-        "BRING HIM IN",
-    ),
-    line(
-        "recap",
-        "My favorite part? That little wall. He gets to curl up, and the wind has to turn a corner.",
-        "小さな壁で犬は丸まり、風には角を曲がらせる。",
-        ring="recap",
-        arrow="corner",
-    ),
-    line(
-        "loop",
-        "And if you're wondering why he's sniffing around under there again, remember...",
-        "また下を嗅いでいるのは、ほら…",
-    ),
-]
+LINES = []
+
+
+def line(scene, text, ja, heading="", label=""):
+    LINES.append(
+        dict(
+            scene=scene,
+            text=text,
+            ja=ja,
+            heading=heading,
+            label=label,
+            ring="",
+            arrow="",
+        )
+    )
+
+
+line(
+    "deck",
+    "His favorite place to nap is right under this deck.",
+    "デッキの下で気持ちよく眠る。",
+)
+line(
+    "mud",
+    "Then rain washes in. His toes disappear into the mud.",
+    "雨水が流れ込み、泥で足が見えない。",
+    "DOWNPOUR",
+)
+line(
+    "shell", "So we give him walls all around and a roof.", "四方を囲み、屋根をのせる。"
+)
+line(
+    "dry",
+    "Still raining. Dry dog. Look at that tail!",
+    "雨の中でぬれずにしっぽを振る。",
+)
+line("house", "His very own doghouse.", "自分の犬小屋。", label="DOGHOUSE")
+
+line(
+    "ground",
+    "But moisture creeps up from the ground. Cold paws! The edges start to rot.",
+    "床にしみ、足が冷たい。板の端が傷み始める。",
+)
+line(
+    "lift",
+    "Up it goes on blocks, at least two inches, about five centimeters.",
+    "ブロックにのせる。",
+    label="2 in+ / 5 cm+",
+)
+line(
+    "drain",
+    "Water passes underneath. Air dries the boards. Down he goes.",
+    "水と風が通り、乾いて伏せる。",
+)
+line("floor", "That's a raised floor.", "上げ床。", label="RAISED FLOOR")
+
+line(
+    "pool",
+    "But a puddle forms on the flat roof. A seam leaks. Bullseye.",
+    "平屋根に水たまり。頭にぽたり。",
+)
+line(
+    "slope", "So we tilt it back and extend the front.", "屋根を傾けてひさしを伸ばす。"
+)
+line(
+    "runoff",
+    "Rain pours off behind him. Even his doorstep stays dry.",
+    "背面へ流れ、入口も乾く。",
+)
+line("roof", "That's a sloped roof.", "片流れの屋根。", label="SLOPED ROOF")
+
+line(
+    "big", "We made it extra roomy so he could sprawl.", "ゆったりした部屋に小さな犬。"
+)
+line(
+    "frost",
+    "Then the first frost hits. He's shivering. All that space is hard to warm with just his body heat.",
+    "初霜にふるえる。熱が届かない。",
+    "FROSTY NIGHT",
+)
+line("fit", "So the walls move closer.", "部屋を縮める。")
+line(
+    "turn",
+    "He can still stand, turn and lie down.",
+    "立つ、回る、伏せる。",
+    label="STAND · TURN · LIE",
+)
+line(
+    "warm",
+    "Same chilly night. Now he's warm enough to stretch.",
+    "同じ寒い夜に足を伸ばす。",
+)
+line("size", "That's the right size.", "ちょうどの広さ。", label="THE RIGHT SIZE")
+
+line(
+    "blanket",
+    "But snow melts off his coat and soaks his blanket.",
+    "雪が解け毛布にしみる。",
+)
+line(
+    "ice",
+    "Overnight it freezes solid. Hear that? He's huddled in the corner.",
+    "凍った毛布をたたき、すみへ。",
+    "OVERNIGHT",
+)
+line(
+    "straw",
+    "Out comes the blanket. In goes a deep layer of dry straw.",
+    "毛布を出し、乾いたわらを厚く入れる。",
+)
+line(
+    "nest", "He digs, spins, burrows in and falls asleep.", "掘って回ってもぐり、眠る。"
+)
+line("bed", "That's his straw bed.", "わらの寝床。", label="STRAW BED")
+
+line(
+    "trail",
+    "But every trip outside leaves a golden trail. Pretty soon, bare boards.",
+    "出るたびにわらの道。床板が見える。",
+)
+line("lip", "So we add a low lip.", "低い敷居を付ける。")
+line("step", "He steps over. The straw stays put.", "犬だけまたいで、わらは中。")
+line("chin", "And look, a chin rest!", "あごをのせる。")
+line("sill", "That's the door sill.", "敷居。", label="DOOR SILL")
+
+line(
+    "winter",
+    "But the entrance catches the winter wind. There go his ears!",
+    "冬の風にわらと耳が舞う。",
+    "GUSTS",
+)
+line("away", "So we turn the whole place away from it.", "風に背を向ける。")
+line(
+    "calm",
+    "The gusts slide past. Dry, warm, no draft. Sweet dreams.",
+    "風が横を通り、ひと安心。",
+)
+line(
+    "shift",
+    "Until the wind shifts in the middle of the night.",
+    "一夜、風向きが変わる。",
+    "WIND SHIFT",
+)
+line(
+    "line",
+    "Now it's a straight shot from the doorway to his nose.",
+    "入口から鼻まで一直線。",
+)
+line(
+    "offset",
+    "So we slide the opening sideways and put a short wall just inside.",
+    "入口を端に寄せ、すぐ内側に壁。",
+)
+line(
+    "path",
+    "He slips in, turns the corner, and curls up behind it.",
+    "犬が入って曲がり、丸くなる。",
+)
+line(
+    "wind",
+    "The gust hits the back wall. Most of the wind misses him.",
+    "風は奥に当たり、大半が犬をそれる。",
+)
+line("wall", "That's the windbreak.", "風よけ。", label="THE WINDBREAK")
+
+line(
+    "powder",
+    "Powder still drifts down the passage. Right onto his nose.",
+    "通路と鼻に雪。",
+)
+line("flap", "So we hang a soft curtain with a split.", "割れた幕を下げる。")
+line(
+    "push",
+    "A nudge, a wiggle, and it swings shut behind him.",
+    "鼻で押し、お尻が抜け、閉まる。",
+)
+line("clear", "Snow outside. Dry passage.", "雪は外で止まる。")
+line("door", "That's the door flap.", "入口の幕。", label="DOOR FLAP")
+
+line(
+    "loss",
+    "But warmth slips through thin boards. He curls tighter.",
+    "薄い板から熱が逃げる。",
+)
+line(
+    "foam",
+    "Foam goes along the walls and floor, covered with wood so he can't chew the foam.",
+    "壁と床に発泡板。木で覆う。",
+)
+line("retain", "Heat stays in. He unwinds.", "熱が戻り、体をゆるめる。")
+line("lining", "That's insulation.", "断熱。", label="INSULATION")
+
+line(
+    "damp",
+    "Now he's sealed in with his own damp breath. A drip on his nose. Even mold.",
+    "息がこもり、水滴とかび。",
+)
+line(
+    "vent",
+    "So we open a little hole up high under a rain hood.",
+    "高い所に雨よけ付きの穴。",
+)
+line("steam", "Moisture escapes. The walls dry.", "湿気が抜けて壁が乾く。")
+line("air", "That's the air vent.", "通気口。", label="AIR VENT")
+
+line(
+    "reach",
+    "Replace damp or dirty straw. But that little wall blocks your reach.",
+    "湿ったり汚れたりしたら交換。壁で届かない。",
+)
+line("hinge", "So the lid swings up. A rod holds it.", "屋根を開き棒で支える。")
+line(
+    "fresh", "Old straw out, fresh straw in. In he dives!", "上から交換。犬が飛びこむ。"
+)
+line("lid", "That's a hinged roof.", "蝶番付きの屋根。", label="HINGED ROOF")
+
+line(
+    "metal",
+    "Overnight his water turns to ice. His tongue nearly sticks to the metal!",
+    "器の水が凍り、舌がつきかける。",
+    "HARD FREEZE",
+)
+line(
+    "water",
+    "Switch to heated plastic. A tube protects the cord.",
+    "加熱式の樹脂の器。コードを管で守る。",
+)
+line("drink", "Snow all around. Liquid water. Listen to him drink.", "雪でも飲める。")
+line("bowl", "That's his heated bowl.", "加熱式の器。", label="HEATED BOWL")
+
+line(
+    "summer",
+    "Summer sun scorches the roof. He's panting.",
+    "屋根が焼け、犬が出てくる。",
+    "SUMMER",
+)
+line("shade", "Under the tree it goes. Off comes the flap.", "木の下へ。幕を外す。")
+line("breeze", "In comes the breeze. Down goes that chin.", "風に吹かれて昼寝。")
+line("tree", "That's summer shade.", "夏の木陰。", label="SUMMER SHADE")
+
+line(
+    "ready",
+    "All set? Even with insulation, a doghouse has its limits.",
+    "完成。でも氷点下は小屋だけでは足りない。",
+)
+line(
+    "inside",
+    "When it drops below freezing, bring your dog indoors with you.",
+    "家の中へ。",
+    "BELOW FREEZING",
+    "BRING HIM IN",
+)
+line(
+    "recap",
+    "Remember that little wall. Make the wind turn a corner.",
+    "あの壁で風に角を曲がらせる。",
+)
+line("loop", "And after all that, would you believe...", "それだけやっても、なんと…")
 DESCRIPTION = "This is a simplified animation. Sizes depend on your dog and your climate. In freezing weather, bring your dog indoors."
 if __name__ == "__main__":
-    print(sum(len(words(l["text"])) for l in LINES))
+    count = 0
+    for i, row in enumerate(LINES):
+        print(i, round(count * 0.29, 1), row["scene"], row["ja"], row["label"])
+        count += len(words(row["text"]))
+    print(count)

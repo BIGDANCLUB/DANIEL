@@ -1,0 +1,17 @@
+composed s01_wood
+composed s02_sole
+composed s03_sole_label
+composed s04_melt
+composed s05_structure
+composed s06_structure_label
+composed s07_wax
+composed s08_skid
+composed s09_edge
+composed s10_chatter
+composed s11_long
+composed s12_air
+composed s13_tuck
+composed s14_fast
+composed s15_stop
+done ../../release/AN-002_ski_v1.mp4.lin.mp4 59.00s
+loop ../../release/AN-002_ski_v1.mp4 head=57.63-58.63s total=58.63s

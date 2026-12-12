@@ -31,6 +31,9 @@ def draw(s, i, base):
     fade = CC.fade
     fx(g, s, (s.get("t0", 0.0) if s.get("kind") == "open" else 0.0) + i / FPS)
     W_, P_, Q_ = PC.WORD, PC.PRE, PC.POST
+    if s.get("kind") == "teaser":
+        teaser_draw(g, s, i)
+        return g
     if s.get("kind") == "open":
         sec = s.get("t0", 0.0) + i / FPS
         if sec < TL.T_RULE:
@@ -168,7 +171,7 @@ def cutin(g, sec, a, b, text, color):
         d.polygon(poly, fill=c + (235,))
     d.line([poly[0], poly[1]], fill=(255, 255, 255, 255), width=10)
     d.line([poly[3], poly[2]], fill=(255, 255, 255, 255), width=10)
-    jit = int(6 * math.sin(sec * 60)) if u >= 1 else 0
+    jit = 0          # 文字はゆらさない
     tc = "white" if color == "rainbow" else ("red" if color == "red" else "gold")
     fill_text(lay, (540 + off + jit, y0 + 115), text, rf(150, "ExtraBold"), tc if color != "gold" else "white", sec, stroke=14)
     g.alpha_composite(lay)
@@ -435,6 +438,60 @@ def build_audio(total):
     put(lp(mumble(1.0, 901, 130), 2400), t + f2t(62), 0.6)
     a = a / max(1e-6, np.abs(a).max()) * 0.8
     return a
+
+
+def teaser_draw(g, s, i):
+    """冒頭のチラ見せ：「社長の頭まで ドパった…!?」→ 最後に ◀◀ で巻き戻し。"""
+    from PIL import ImageDraw
+    sec = i / FPS
+    lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    s1 = 1.0 + 0.25 * math.exp(-sec * 10)
+    fill_text(lay, (540, 330), "社長の頭まで", rf(int(120 * s1), "ExtraBold"), "white", sec, stroke=12)
+    fill_text(lay, (540, 480), "ドパった…!?", rf(int(150 * s1), "ExtraBold"), "rainbow", sec, stroke=14)
+    PC.O.shadow_text(lay, (540, 600), "給料が ガチャになった世界", rf(44, "ExtraBold"), anchor="mm", blur=4, alpha=170)
+    g.alpha_composite(lay)
+    n = s["frames"]
+    if i >= n - 10:                       # 巻き戻し：白い横線がザザッ ＋ ◀◀ 70日前
+        k = (i - (n - 10)) / 10
+        rnd = np.random.default_rng(i)
+        d = ImageDraw.Draw(g)
+        for _ in range(int(10 + 30 * k)):
+            y = int(rnd.uniform(0, 1920))
+            d.rectangle((0, y, 1080, y + int(rnd.uniform(2, 10))), fill=(255, 255, 255, int(120 + 100 * k)))
+        g.alpha_composite(Image.new("RGBA", g.size, (255, 255, 255, int(160 * k * k))))
+        lay2 = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        fill_text(lay2, (540, 1000), "◀◀ 70日前", rf(110, "ExtraBold"), "white", sec, stroke=12)
+        g.alpha_composite(lay2)
+
+
+_build_main = build_audio
+
+
+def build_audio(total):
+    """チラ見せがあるときは、本編の音のまえに、チラ見せの音をつける。"""
+    t = next((s for s in TL.SHOTS if s.get("kind") == "teaser"), None)
+    if not t:
+        return _build_main(total)
+    T0 = t["frames"] / FPS
+    TL.SHOTS.remove(t)
+    try:
+        main = _build_main(total - T0)
+    finally:
+        TL.SHOTS.insert(0, t)
+    pre = np.zeros(int(T0 * SR))
+
+    def put(x, at, gain=1.0):
+        i = int(at * SR)
+        j = min(len(pre), i + len(x))
+        if j > i:
+            pre[i:j] += gain * x[: j - i]
+    put(arpeggio(RB_NOTES, 0.04), 0.0, 0.8)
+    put(kiran(1.2), 0.05, 0.9)
+    put(lp(BC.roar(T0, 950), 2600), 0.0, 0.5)
+    put(ratchet(0.6, 951), 0.3, 0.5)
+    put(rise(0.35, 1600, 200, 0.25), T0 - 0.35, 0.9)
+    pre = pre / max(1e-6, np.abs(pre).max()) * 0.7
+    return np.concatenate([pre, main])
 
 
 PC.draw = draw

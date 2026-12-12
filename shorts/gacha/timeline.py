@@ -59,6 +59,11 @@ SHOTS = [
     dict(name="s99_end", frames=90, kind="end"),
 ]
 
+# 冒頭のチラ見せ（TEASER=1 のときだけ）：いちばんの見せ場を0秒目に見せてから、本編（給料日）へ巻き戻す
+import os  # noqa: E402
+if os.environ.get("TEASER"):
+    SHOTS.insert(0, dict(name="t00_teaser", frames=45, kind="teaser", src="g08_boss", src_from=61, fx=[("frame", 0.0, 1.5)]))
+
 
 def shot(name):
     return next(s for s in SHOTS if s["name"] == name)

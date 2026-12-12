@@ -423,8 +423,6 @@ def g00_open(nf):
     c = track_cam(lambda f: cam_in(f) if f <= F_ON else lerp3((1.6, -2.4, 1.6), (2.2, -3.4, 1.3), smooth((f - F_ON) / 30)),
                   lambda f: lerp3((0.0, 3.0, 1.4), (mx, my, 1.4), smooth(f / F_ON)) if f <= F_ON
                   else lerp3((mx, my, 1.4), (mx, my, 2.6), smooth((f - F_ON) / 20)), 1, nf, 22)
-    shake(c, 1, F_ON - 1, 0.6, seed=1003)
-    shake(c, F_ON, F_ON + 16, 2.4, seed=1004)
     fill((1.0, -2.0, 2.6), (0, 1.4, 1.4), power=250, size=4)
     return nf
 
@@ -708,7 +706,6 @@ def g08_boss(nf):
     fast_rain(nf, area=((-4, 4), (-3, 4)), top=3.0, n=220, seed=1803)
     c = track_cam(lambda f: lerp3((2.0, -3.6, 1.8), (1.2, -2.6, 2.1), smooth(f / nf)), lambda f: lerp3((0, 0.4, 1.6), (0, 0.6, 2.0), smooth(f / nf)),
                   1, nf, 20)
-    shake(c, 1, nf, 0.8, seed=1804)
     fill((1.0, -2.0, 2.6), (0, 0.6, 1.6), power=200, size=4)
     return nf
 

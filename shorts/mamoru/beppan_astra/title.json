@@ -1,0 +1,56 @@
+{
+  "case": "もしも 別班に尾行されたら",
+  "tail": 0,
+  "loudness": -13.7,
+  "hook": {
+    "style": "scene",
+    "dir": "../../../_work/frames/hook",
+    "f0": 1,
+    "f1": 65,
+    "text": [
+      "どうすれば",
+      "尾行の別班から",
+      "逃げられる！？"
+    ],
+    "lines": [
+      "",
+      ""
+    ],
+    "call": "どうすれば尾行の別班から逃げられる？",
+    "call_parts": [
+      [
+        "どうすれば尾行のべっぱんから逃げられる？",
+        1.26
+      ]
+    ],
+    "phone_scale": 0.0,
+    "zoom": [
+      1,
+      1
+    ],
+    "oy": 0.8,
+    "text_y": 145,
+    "text_gap": 188,
+    "text_max": 140,
+    "sfx": "shock1.mp3",
+    "sfx_vol": 0.62,
+    "sfx_at": 0.0,
+    "sfx_duck": [
+      0.4,
+      0.2
+    ],
+    "voice_gain": 1.3,
+    "voice_at": 0.03,
+    "text_at": -0.14,
+    "only": true,
+    "accent": {
+      "text": "別班",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "scale": 1.45
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 第3話「後宮の作り方」Astra版
 
-動画：`shorts/release/AN-003_kokyu_astra_v1.mp4`（アニメ絵ふうの作り直しは v2 予定）
+動画：`shorts/release/AN-003_kokyu_astra_v1.mp4`、アニメ絵ふうの作り直し `shorts/release/AN-003_kokyu_astra_v2.mp4`
 
 ※作品名は、本編にも概要欄にも入れない（ユーザー指定）。
 

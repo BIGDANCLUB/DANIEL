@@ -27,18 +27,35 @@ def costume(body):
     me.update()
     me.materials.append(mat("cloth"))
     me.materials.append(mat("timber"))
-    # 腰回りにゆとりを出し、膝丈の作業着と革ベルトを全員に着せる
+    # 巨人は服を着ない（腰まわりは mh.py の処理で、人形のようにのっぺりさせてある）
+    # さらに のっぺりさせる：下腹から股まで、まん中の前へのふくらみを、両わきの面より少し引っこむ なだらかな面へ寄せて、ならす
+    pts = [(v.co.z, v.co.y) for v in me.vertices if 0.42 < v.co.z < 0.56 and 0.085 < abs(v.co.x) < 0.115 and v.co.y > 0]
+    n = len(pts)
+    mz, my = sum(a for a, _ in pts) / n, sum(b for _, b in pts) / n
+    slope = sum((a - mz) * (b - my) for a, b in pts) / sum((a - mz) ** 2 for a, _ in pts)
+    step = lambda t: max(0.0, min(1.0, t)) ** 2 * (3 - 2 * max(0.0, min(1.0, t)))
+    reg = []
     for v in me.vertices:
         x, y, z = v.co
-        if 0.31 < z < 0.57 and abs(x) < 0.15:
-            v.co.x *= 1.052
-            v.co.y *= 1.13
+        if 0.40 < z < 0.58 and abs(x) < 0.095 and y > 0:
+            reg.append(v.index)
+            u = step((z - 0.425) / 0.11)
+            top = (my + slope * (z - mz)) * (0.62 + 0.38 * u)      # 股に近いほど奥へ
+            w = step((0.09 - abs(x)) / 0.03) * step((0.565 - z) / 0.05)   # わきと上へは なめらかに つなぐ
+            if y > top:
+                v.co.y = y + (top - y) * w
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    for _ in range(30):
+        bmesh.ops.smooth_vert(bm, verts=[bm.verts[i] for i in reg], factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
     for p in me.polygons:
         x, y, z = p.center
         if z > 0.941 and y > -0.005:
             p.material_index = 1 if z > 0.952 else 0
-        if 0.31 < z < 0.57 and abs(x) < 0.155:
-            p.material_index = 3 if z > 0.546 else 2
     # 転写元と足の踵の位置が少し違うため、足底を足首の骨に固定
     for sign, side in ((-1, "L"), (1, "R")):
         ids = [v.index for v in me.vertices if sign * v.co.x > 0 and v.co.z < 0.046]

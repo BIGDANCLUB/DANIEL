@@ -70,23 +70,31 @@ def sfx(put, TL):
     put(HC.cheer(2.0, 50) * 0.5, s["s09_town"], 0.25)
     put(HC.ding(), LT(15), 0.5)
     # 位：ピン、四夫人
-    put(HC.ding(), LT(17), 0.45)
-    put(HC.ding(), LT(18), 0.7)
+    put(HC.ding(), LT(19), 0.45)
+    put(HC.ding(), LT(20), 0.7)
     # 毒：ぽたぽた
     for k in range(6):
-        put(HC.thud(70 + k, 400, 0.08), LT(20) + 0.3 + 0.12 * k, 0.25)
+        put(HC.thud(70 + k, 400, 0.08), LT(24) + 0.3 + 0.12 * k, 0.25)
     # 毒見役：名前が出る
-    put(HC.ding(), LT(22), 0.7)
+    put(HC.ding(), LT(26), 0.7)
     # 薬屋の娘：薬研をひく音
     for k in range(3):
-        put(HC.swish(0.4, 75 + k), LT(24) + 0.3 + 0.5 * k, 0.3)
-    put(HC.ding(), LT(25), 0.5)
+        put(HC.swish(0.4, 75 + k), LT(28) + 0.3 + 0.5 * k, 0.3)
+    put(HC.ding(), LT(29), 0.5)
     # 銀が黒くなる
-    put(HC.whoosh(0.6, 85), LT(28) + 0.3, 0.4)
+    put(HC.whoosh(0.6, 85), LT(32) + 0.3, 0.4)
     # 完成、門が閉まる（やわらかく）
-    put(HC.cheer(2.0, 90), LT(29), 0.4)
-    put(HC.creak(95, 0.6), LT(32) + 0.1, 0.4)
-    put(HC.thud(96, 60, 0.4), LT(32) + 0.6, 0.5)
+    put(HC.cheer(2.0, 90), LT(33), 0.4)
+    put(HC.creak(95, 0.6), LT(36) + 0.1, 0.4)
+    put(HC.thud(96, 60, 0.4), LT(36) + 0.6, 0.5)
+    # 火事 → 水がめ（16-17）
+    put(HC.whoosh(0.8, 101), LT(16) + 0.2, 0.35)
+    for k in range(3):
+        put(HC.thud(102 + k, 300, 0.07), LT(17) + 0.4 + 0.35 * k, 0.25)
+    put(HC.ding(), LT(17) + 1.4, 0.45)
+    # 会う順番 → 名前の札（21-22）
+    put(HC.swish(0.5, 106), LT(22) + 0.3, 0.35)
+    put(HC.ding(), LT(22) + 1.2, 0.5)
 
 
 class Composer(HC.Composer):

@@ -191,10 +191,10 @@ const SC = {
   // ---- 10 家は知られちゃダメ：タクシーか迎え（手をふる B5、黄色いタクシーが来る） ----
   async s10_taxi() {
     const w = await town({ poses: ['J7'], store: 0 });
-    const mi = w.minase([-1.6, FACADE + 3.2], 0); mi.pose = 'J7';      // タクシー（x 4.5 で止まる）にかくれない位置
+    const mi = w.minase([-3.4, FACADE + 3.2], 0); mi.pose = 'J7';      // タクシー（x 4.5 で止まる）にかくれない位置
     const C = TW.car(w.H, [-24, ROAD.far], '#e8c33c');
-    const X = drive([[0, -24], [cap(1) + 0.3, 5.5], [DUR, 5.5]]);
-    w.useCamera((t) => PUSH(0.06, 10, 30, [-3, FACADE + 4.6, 2.8, 13], [0.8, FACADE + 3.6, 2.6, 9])(ease(t / DUR)));
+    const X = drive([[0, -24], [cap(1) + 0.3, 3.4], [DUR, 3.4]]);
+    w.useCamera((t) => PUSH(0.06, 6, 30, [-3.2, FACADE + 4.6, 3.2, 13], [-2.4, FACADE + 3.6, 3.0, 9.5])(ease(t / DUR)));      // 低めのカメラ・左寄り：水無瀬が車の左に全身で見える
     return { w, start: () => { mi.stand(); }, actors: [mi], step: (t) => { C.x = X(t); C.update(); } };
   },
   // ---- 11 日時と場所をメモして相談（M46 メモ、部屋） ----

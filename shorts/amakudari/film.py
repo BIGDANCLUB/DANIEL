@@ -315,8 +315,8 @@ def a02_office(nf):
     W.box((0, 0.48, 0.93), (0.64, 0.095, 0.27), W.mat("台座", (0.14, 0.055, 0.02)), bevel=0.012)
     label("顧問", ["顧問"], (0, 0.43, 0.93), 0.61, 0.25, bg=(255, 197, 58))
     cam = (0.16, -1.87, 1.44)
-    say("席", "わしの席は\nここかね", (0, 1.25, 2.37), 45, 147, cam, 0.72, nf)
-    dolly(nf, (-0.34, -3.1, 1.82), cam, (0, 1.48, 1.31), 26, to=(0, 1.48, 1.39))
+    say("席", "わしの席は\nここかね", (0, 1.25, 2.27), 45, 147, cam, 0.72, nf)
+    dolly(nf, (-0.34, -3.1, 1.82), cam, (0, 1.48, 1.31), 26, to=(0, 1.48, 1.49))
     fill((0, -1, 2.5), (0, 1.5, 1.1), power=105, size=3)
 
 
@@ -344,7 +344,7 @@ def a03_city(nf):
     r = random.Random(103)
     for i in range(10):
         s = (-1)**i
-        y = -1.35 - 0.48*(i//2) if i < 6 else 4.65 + i%3
+        y = -1.18 - 0.42*i if i < 6 else 4.65 + (i-6)*0.54
         x = -s*(6.2 + i%6)
         actor(30+i, worker(r, "surprised"), [(1, x, y), (nf, x+s*18, y-0.25)], nf, period=4, bob=0.065)
     crossing()
@@ -413,7 +413,8 @@ def a06_anger(nf):
         jump_keys(p, 1, nf, 19+i, 0.24, 5*i)
         for side in (-1, 1):
             W.box((0.42*side, -0.07, 2.04), (0.045, 0.054, 0.59), W.mat("棒", (0.45, 0.21, 0.08))).parent = p
-        label("抗議"+str(i), lines, (0, -0.12, 2.63), 1.76, 0.85, p, (255, 251, 237), (163, 8, 18), (193, 22, 18))
+        sg = label("抗議"+str(i), lines, (0, -0.12, 2.63), 1.76, 0.85, p, (255, 251, 237), (163, 8, 18), (193, 22, 18))
+        sg.rotation_euler.z += math.pi          # 人が180度向いているので、看板を裏返さない
     for i in range(18):
         x = (i%9-4)*1.02
         p = person((x, 2.5+1.5*(i//9), 0.02), 180+r.uniform(-24, 24), seed=80+i,
@@ -428,16 +429,24 @@ def a06_anger(nf):
 
 def a07_space(nf):
     rocket = KF.rocket("火星行き", (0.85, 0.035, 0.04), ADVISER, nf, seed=100)
+    # 元の立ち乗りの人を、座った顧問と荷台に置き換える。
+    for pilot in list(rocket.children):
+        if pilot.type == 'EMPTY':
+            for body in list(pilot.children):
+                bpy.data.objects.remove(body, do_unlink=True)
+            bpy.data.objects.remove(pilot, do_unlink=True)
     # 機首を右上に、積み荷は手前側に向ける。
     for f in range(1, nf+2, 2):
         t = (f-1)/FPS
-        key(rocket, f, (-22+43*t, 0, 30+62*t-3.4*t*t), (pi/2, 0.53+0.09*t, 0), 5.3)
+        key(rocket, f, (-22+42*t, 0, 30+67*t-3.4*t*t), (pi/2, 0.53+0.09*t, 0), 5.3)
     flame = bpy.data.materials["rk_flame"].node_tree.nodes["Principled BSDF"]
     flame.inputs["Base Color"].default_value = (0.16, 0.025, 0.003, 1)
     flame.inputs["Emission Strength"].default_value = 2.3
-    for y in (-2.4, 1.6):
-        seat((0, y, 1.02), 1.56, parent=rocket).rotation_euler.x = -pi/2
+    for y in (-3.45, 0.27):
+        W.box((0, y-0.1, 1.5), (2.16, 0.2, 1.7), W.mat("荷台", (0.22, 0.24, 0.33))).parent = rocket
+        seat((0, y, 1.94), 1.96, parent=rocket).rotation_euler.x = -pi/2
     UF.space_set(earth_z=-900)
+    FJ.sun(26, 165, 1.6, (0.86, 0.91, 1.0))
     mars = (165, 26, 110)
     red = W.mat("火星", (0.72, 0.089, 0.026), emit=(0.57, 0.052, 0.016), emit_strength=0.28)
     F._ball(53, mars, red, sub=4)
@@ -462,9 +471,9 @@ def a07_space(nf):
         planet.data.materials.append(W.mat("しま"+str(i), col))
     for poly in planet.data.polygons:
         poly.material_index = (0, 0, 1, 0, 2, 2, 0, 1)[int(poly.center.z/6)%8]
-    fill((390, -140, 230), sat, power=120000, size=95)
-    fill((35, -99, 155), mars, power=66000, size=80)
-    PF.track_cam(lambda f: lerp((-10, -133, 50), (147, -157, 163), smooth(f/88)),
+    fill((390, -140, 230), sat, power=460000, size=95)
+    fill((35, -99, 155), mars, power=390000, size=80)
+    PF.track_cam(lambda f: lerp((-10, -88, 50), (147, -157, 163), smooth(f/88)),
                  lambda f: lerp((-10, 0, 50), (147, 0, 156), smooth(f/88)), 1, 105, 24)
     dolly(152, (535, -310, 177), (510, -265, 162), sat, 22, first=106)
     dolly(nf, (492, -169, 119), (561, -149, 119), (530, -83, 108), 28, first=153)
@@ -480,13 +489,13 @@ def a07_space(nf):
 
 def a08_return(nf):
     r = random.Random(108)
-    for i, x in enumerate((-2.7, -1.52, 1.56, 2.68)):
+    for i, x in enumerate((-1.93, -0.99, 1.01, 1.98)):
         p = person((x, 0.5, 0), -x*10, seed=110+i, look=worker(r, "surprised"), arms="brow", alt="up", nf=nf)
         p.rotation_euler.x = 0.39
     crossing(night=True)
     C.point_light((0, 2, 4), 440, (1, 0.45, 0.17), 2)
     fill((0, -4, 4), (0, 2, 3), power=470, col=(0.4, 0.54, 1), size=6)
-    dolly(nf, (0, -7, 0.44), (0, -4.6, 0.72), (0, 2, 4.42), 23, to=(0, 2, 5.5))
+    dolly(nf, (0, -7, 0.44), (0, -5.35, 0.72), (0, 2, 4.42), 23, to=(0, 2, 4.95))
     stars = [(r.uniform(-70, 70), 75, r.uniform(19, 125), r.uniform(0.06, 0.22), (1, 1, 1)) for _ in range(350)]
     C.multi_ball(stars, W.mat("星", (0.1, 0.12, 0.25), emit=(0.7, 0.83, 1), emit_strength=2.1), "星空")
     parts = []
@@ -504,10 +513,14 @@ def a08_return(nf):
         y = 3 if near else r.uniform(10, 27)
         f0 = (41, 105, 151)[i] if near else r.randrange(4, 204)
         root = seat(ZERO, 1.56 if near else 1.17)
-        link("流れ星", tail, root)
+        fire = link("消える炎", parent=root)
+        link("流れ星", tail, fire)
+        height = 6 if near else 13
         for f in range(1, nf+3, 3):
-            dz = (f0-f)*0.22
-            key(root, f, (x+0.43*dz, y, (6 if near else 13)+dz), (0.05, 0.41, 0.13*sin(i+f/17)))
+            z = max(0.02, height+(f0-f)*0.22)
+            tilt = smooth(z/2.5)
+            key(fire, f, scale=max(0.0001, smooth((z-1.2)/3)))
+            key(root, f, (x+0.43*(z-height), y, z), (0.05*tilt, 0.41*tilt, 0.13*sin(i+f/17)*tilt))
 
 
 def a09_tanaka(nf):
@@ -522,15 +535,18 @@ def a09_tanaka(nf):
     tanaka = guy(130, RETIRED, [("wave", "happy"), ("hold", "surprised"), ("head", "worried")],
                  lambda f: 0 if f<57 else 1 if f<92 else 2, nf, pose="sit")
     chair = BF.chair(0, 1.48, "事務いす")
-    chair.rotation_euler.z = pi
+    chair.rotation_euler.z = pi-0.58
     tanaka.parent = chair
     tanaka.location.z = 0.385
     for f, z in ((1, 0), (45, 0), (57, 0.07), (69, 0.26), (72, 0.26), (76, 0.18), (79, 0), (81, 0.035), (84, 0)):
         key(chair, f, (0, 1.48, z))
     BF.office(seed=7)
-    label("定年", ["おつかれさまでした"], (0, 4.05, 2.37), 3.3, 0.5, fg=(176, 31, 30))
+    banner = link("お祝い", pos=(0, 4.05, 2.43))
+    label("定年", ["おつかれさまでした"], ZERO, 3.3, 0.5, banner, fg=(176, 31, 30))
+    key(banner, 70, scale=1)
+    key(banner, hit, scale=0.0001)
     cam = (0.23, -1.85, 1.23)
-    say("あれ", "あれ？", (0, 1.34, 1.96), 92, nf+1, cam, 0.5, nf)
+    say("あれ", "あれ？", (0.70, 1.40, 1.79), 92, nf+1, cam, 0.5, nf)
     dolly(nf, (-0.45, -3.26, 1.38), cam, (0, 1.55, 1.07), 24, to=(0, 1.47, 1.02))
     fill((0, -1, 2.3), (0, 1.5, 1.2), power=130, size=4)
     impact((0, 1.48, 0), hit, size=0.39)
@@ -545,15 +561,17 @@ def a10_home(nf):
     drive(t, lambda f: (0.49, 2.55, 0.325), nf, 207, every=nf)
     UF.home_set()
     cam = (0.02, -1.38, 1.41)
-    say("妻", "あなたも どこか\n降りてきなさいよ", (-0.42, 1.69, 2.16), 31, 92, cam, 0.68, nf, (255, 239, 230))
-    say("雨", "…空から降るのは\n雨だけでいい", (0.39, 2.04, 2.02), 96, nf+1, cam, 0.75, nf)
+    say("妻", "あなたも どこか\n降りてきなさいよ", (-0.27, 1.69, 2.09), 31, 92, cam, 0.64, nf, (255, 239, 230))
+    say("雨", "…空から降るのは\n雨だけでいい", (0.31, 2.04, 2.02), 96, nf-2, cam, 0.71, nf)
     dolly(nf, (-0.18, -1.66, 1.55), cam, (0, 2, 1.47), 28, to=(0.09, 2, 1.37))
     fill((0, -0.5, 2.2), (0, 2, 1.4), power=80, size=3, col=(1, 0.86, 0.7))
 
 
 def main():
     name, out = sys.argv[1:3]
-    step, first, last = (list(map(int, sys.argv[3:])) + [None]*3)[:3]
+    step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    first = int(sys.argv[4]) if len(sys.argv) > 4 else None
+    last = int(sys.argv[5]) if len(sys.argv) > 5 else None
     W.reset()
     shot = TL.shot(name)
     nf = shot["frames"]
@@ -566,7 +584,7 @@ def main():
     elif synthetic:
         print(name, "は合成時に作ります")
     else:
-        FJ.render(out, nf, step or 1, first, last)
+        FJ.render(out, nf, step, first, last)
         print("rendered", name, flush=True)
 
 

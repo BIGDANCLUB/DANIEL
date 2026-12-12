@@ -54,7 +54,7 @@ class Captions:
         self.keep = keep
         self.report = []
 
-    def label(self, text, kind="word", xy=None, age=12, remaining=999):
+    def label(self, text, kind="word", xy=None, age=12, remaining=999, max_right=948):
         if kind == "word":
             text = re.sub("[^a-z'’]", "", text.lower())
         elif kind not in ("inch", "cm"):
@@ -76,8 +76,9 @@ class Captions:
         w = (c - a) / 4
         h = (d - b) / 4
         peak = 1.10 if kind == "heading" else 1.08
-        fit = min(1, (1080 - 2 * PAD - 2) / (w * peak))
-        x = max(PAD + w * peak * fit / 2, min(1080 - PAD - w * peak * fit / 2, x))
+        right = max_right
+        fit = min(1, (right - PAD - 2) / (w * peak))
+        x = max(PAD + w * peak * fit / 2, min(right - w * peak * fit / 2, x))
 
         def bounds(factor):
             top = y + (b / 4 if kind == "word" else -h / 2) * factor
@@ -139,6 +140,51 @@ class Captions:
         for width, ink in [(weight + 6, "#362f3b"), (weight, WHITE)]:
             self.stroke([a, b - v * 6], width, ink)
             self.stroke([b - v * 48 + u * 32, b, b - v * 48 - u * 32], width, ink)
+
+    def wind(self, start, end, phase, weight):
+        a, b = np.asarray(start), np.asarray(end)
+        length = np.linalg.norm(b - a)
+        if length < 16:
+            return
+        v = (b - a) / length
+        u = np.array([-v[1], v[0]])
+        k = min(1, length / 95)
+        points = np.array(
+            [
+                a,
+                b - v * 10 * k,
+                b - v * 46 * k + u * 27 * k,
+                b,
+                b - v * 46 * k - u * 27 * k,
+            ]
+        )
+        # Paint both paths together per layer so the arrowhead joins the shaft.
+        pad = 23
+        origin = np.floor(points.min(0)) - pad
+        span = np.ceil(points.max(0) - origin + pad).astype(int)
+        layer = Image.new("RGBA", tuple(3 * span))
+        d = ImageDraw.Draw(layer)
+        for width, ink in [(weight + 14, "#102948"), (weight, "#68defa")]:
+            pts = [tuple(q) for q in (points - origin) * 3]
+            d.line(pts[:2], ink, round(3 * width * k))
+            d.line(pts[2:], ink, round(3 * width * k), joint="curve")
+            for x, y in pts:
+                r = width * k * 1.5
+                d.ellipse((x - r, y - r, x + r, y + r), ink)
+        for pos in np.arange((phase % 1) * 106, length - 37, 106):
+            d.line(
+                [
+                    tuple((a - origin + v * r) * 3)
+                    for r in [pos, min(length - 37, pos + 41)]
+                ],
+                "#f5ffff",
+                max(1, round(24 * k)),
+            )
+        layer = layer.resize(
+            tuple(np.maximum(1, np.rint(span * self.scale).astype(int))),
+            Image.Resampling.LANCZOS,
+        )
+        self.image.paste(layer, tuple(np.rint(origin * self.scale).astype(int)), layer)
 
     def ring(self, point, radii, age=10, remaining=999):
         a = np.linspace(0, 2 * np.pi, 101)

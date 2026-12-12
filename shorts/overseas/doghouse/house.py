@@ -7,6 +7,17 @@ from math import pi
 import numpy as np
 from look import BOX, NORMAL, QUADS, SIDES, rx, rz, vec
 
+RAMP_RUN = 0.40
+RAMP_RISE = 0.141
+CAP_HALF = 0.057
+
+
+def walkway(y, bed):
+    # Rigid deck. Paws step up the last lip onto the straw.
+    return RAMP_RISE * np.clip(1 + y / RAMP_RUN, 0, 1) + (bed - RAMP_RISE) * np.clip(
+        1 + y / 0.065, 0, 1
+    )
+
 
 @dataclass
 class House:
@@ -31,6 +42,14 @@ class House:
     straw: float = 0.045
     cut: float = 1.0
     ramp: bool = False
+    # Assembly controls. Pull the roof away for a section, independent of its hinges.
+    reveal: float = 0
+    slide: float = 0
+    finish: float = 1
+    section: bool = False
+    flap_length: float = 1
+    straw_age: float = 0
+    stay: bool = False
 
     @property
     def floor(self):
@@ -47,7 +66,7 @@ class House:
     def ground(self, y):
         if not self.ramp:
             return 0.0
-        return self.bed * min(1, max(0, 1 + y / 0.69))
+        return float(walkway(y, self.bed))
 
 
 def build(sc, c, at=(0, 0, 0), yaw=0):
@@ -62,6 +81,7 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
     E = c.entry
     W = c.opening / 2
     L = c.lining
+    J = c.finish
     rim = sc.mat("fff2ca", "d5b796", 0.81, 21, warm=0.32)
     oak = sc.mat("e6a46a", "ac654a", 0.69, 24, warm=0.5)
     pine = sc.mat("ffce8b", "cc8765", 0.65, 26, warm=0.55)
@@ -76,7 +96,7 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
     foot = sc.mat("553d42", "362639", 0.9, 22)
     metal = sc.mat("425569", "293041", 0.69, 25)
     bolt = sc.mat("afc3cc", "7b8696", 0.38, 25)
-    foam = sc.mat("ff9b7f", "c16358", 0.33, 27)
+    foam = sc.mat("f693aa", "c85079", 0.33, 27)
     lining = sc.mat("f9d695", "d3946d", 0.41, 28, warm=0.6)
     snow = sc.mat("fffefa", "c6daf9", 0.56, 35)
     t = 0.042
@@ -112,15 +132,25 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
     if L:
         slab(-X + 0.025, X - 0.025, 0.021, Y - 0.021, c.lift + 0.006, F - 0.014, foam)
     for j in range(12):
-        slab(-X, X, Y * j / 12, Y * (j + 1) / 12 - 0.001, F - 0.014, F, oak)
+        slab(
+            -X, -X + 2 * X * J, Y * j / 12, Y * (j + 1) / 12 - 0.001, F - 0.014, F, oak
+        )
     if c.ramp:
-        for i in range(9):
-            y = -0.69 + (0.69 / 9) * (i + 0.5)
+        slope = RAMP_RISE / RAMP_RUN
+        for i in range(6):
+            y = RAMP_RUN * ((i + 0.5) / 6 - 1)
             box(
-                (E, y, c.ground(y) - 0.013),
-                (2 * W + 0.033, 0.69 / 9, 0.026),
-                sc.mat("f8c287", "d6996a", 0.25, 26),
-                tilt=c.bed / 0.69,
+                (E, y, RAMP_RISE + slope * y - 0.013),
+                (2 * W, RAMP_RUN / 6 - 0.001, 0.026),
+                sc.mat(("f8c287", "edb27a")[i % 2], "b17353", 0.54, 26),
+                tilt=slope,
+            )
+        for side in (-1, 1):
+            box(
+                (E + side * (W - 0.012), -RAMP_RUN / 2, RAMP_RISE / 2 - 0.017),
+                (0.024, RAMP_RUN, 0.036),
+                foot,
+                tilt=slope,
             )
     # Front wall is split at the reveal. All layers have a real opening.
     D = F + c.sill
@@ -137,7 +167,7 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         slab(a, b, 0, t, z0, z1, red)
         if L:
             slab(a, b, t, t + L, z0, z1, foam)
-            slab(a, b, t + L, t + L + 0.008, z0, z1, lining)
+            slab(a, b, t + L, t + L + 0.008, z0, min(z1, F + c.height * J), lining)
         for j in range(9):
             low = max(z0, F + c.height * j / 9)
             high = min(z1, F + c.height * (j + 1) / 9 - 0.002)
@@ -177,7 +207,8 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
                 (foam, X - t - L / 2, L),
                 (lining, X - t - L - 0.004, 0.008),
             ]:
-                side_board(side * x, w, F, H, m)
+                if m == foam or J:
+                    side_board(side * x, w, F, H if m == foam else F + c.height * J, m)
         for y in (0.018, Y - 0.018):
             hi = H - c.pitch * y if y > 0.1 else front
             if hi > F:
@@ -209,7 +240,23 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         slab(a, b, Y - t, Y, z0, z1, red)
         if L:
             slab(a, b, Y - t - L, Y - t, z0, z1, foam)
-            slab(a, b, Y - t - L - 0.008, Y - t - L, z0, z1, lining)
+            slab(
+                a,
+                b,
+                Y - t - L - 0.008,
+                Y - t - L,
+                z0,
+                min(z1, F + c.height * J),
+                lining,
+            )
+    if c.section:
+        edge = sc.mat("ffba54", "e58446", 0.68, 32, lit=0.5)
+        for x in (-X, X):
+            slab(x - 0.031, x + 0.031, 0, Y, H + 0.002, H + 0.009, edge, c.pitch)
+        slab(-X, X, Y - 0.074, Y, vh, vh + 0.009, edge)
+        for a, b, z0, z1 in parts:
+            if z1 > z0:
+                slab(a, b, -0.014, t + L, z1, z1 + 0.006, oak if z1 == D else edge)
     # Casing, sill nosing and independent leaves on a head rail
     for side in [-1, 1]:
         slab(
@@ -231,20 +278,21 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
                 metal,
             )
     if c.sill and front > F:
-        slab(E - W, E + W, -0.04, t + L, D - 0.023, D, oak)
+        slab(E - W, E + W, 0 if c.ramp else -0.04, t + L, D - 0.023, D, oak)
     if c.flap is not None and front > U:
         box((E, 0.009, U - 0.004), (W * 2, 0.02, 0.029), metal)
+        length = c.doorway * c.flap_length
         for side, angle in zip([-1, 1], c.flap):
             R = rx(angle)
-            p = vec(E + side * W / 2, 0.01, U) + R @ vec(0, 0, -c.doorway / 2)
+            p = vec(E + side * W / 2, 0.01, U) + R @ vec(0, 0, -length / 2)
             box(
                 p,
-                (W - 0.005, 0.008, c.doorway - 0.012),
+                (W - 0.005, 0.008, length - 0.012),
                 sc.mat("445368", "2d293e", 0.57, 31),
                 R,
             )
             box(
-                p + R @ vec(0, -0.006, -c.doorway / 2 + 0.024),
+                p + R @ vec(0, -0.006, -length / 2 + 0.024),
                 (W - 0.014, 0.005, 0.009),
                 metal,
                 R,
@@ -253,18 +301,29 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         P = c.split
         z = F + 0.553
         slab(P - 0.019, P + 0.019, t + L, c.divider, F, z - 0.023, oak)
-        slab(P - 0.026, P + 0.026, t + L, c.divider + 0.020, z - 0.023, z, pine)
+        walnut = sc.mat("713427", "462331", 0.95, 37, lit=0.23)
+        slab(P - CAP_HALF, P + CAP_HALF, t + L, c.divider + 0.020, z - 0.023, z, walnut)
+        for side in (-1, 1):
+            x = P + side * (CAP_HALF - 0.012)
+            slab(x - 0.003, x + 0.003, t + L, c.divider + 0.02, z, z + 0.001, oak)
         box((P, c.divider, (F + z - 0.023) / 2), (0.052, 0.037, z - F - 0.023), pine)
         for y in np.arange(t + L + 0.108, c.divider, 0.113):
             box((P, y, (F + z - 0.023) / 2), (0.039, 0.003, z - F - 0.023), foot)
     if c.straw:
-        straw = sc.mat("ffd371", "dea052", 0.13, 34, warm=0.58)
+        straw = sc.mat(
+            "fff2c5" if c.straw_age < 0.5 else "d9bb80",
+            "e2c597" if c.straw_age < 0.5 else "b28863",
+            0.13,
+            34,
+            warm=0.58,
+        )
         straw2 = [
             sc.mat(k, width=0, group=34, cast=False, warm=0.49)
-            for k in ["ffed98", "faba54", "fff1b7", "d9913c"]
+            for k in ["fff9da", "edd093", "ffffe6", "dbad6b"]
         ]
         slab(-X + t + L, X - t - L, t + L, Y - t - L, F, c.bed, straw)
-        for i in range(755):
+        rng = random.Random(84)
+        for i in range(540):
             x = rng.uniform(-X + 0.102, X - 0.102)
             y = rng.uniform(0.106, Y - 0.106)
             box(
@@ -288,7 +347,9 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
                 )
         saved = sc.origin, sc.transform
         sc.transform = sc.transform @ rx(-c.roof)
-        sc.origin = sc.origin + saved[1] @ pivot - sc.transform @ pivot
+        sc.origin = (
+            sc.origin + saved[1] @ (pivot + [c.slide, 0, c.reveal]) - sc.transform @ pivot
+        )
         a = X + c.side_eave
         slab(-a, a, -c.eave, Y + 0.035, H, H + 0.051, rim, c.pitch)
         slab(
@@ -354,14 +415,24 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
                     n=16,
                 )
         sc.origin, sc.transform = saved
-        if c.roof > 0.35:
+        if c.stay or c.roof > 0.35:
             # Pivoting telescopic stay on the hinge side.
-            base = vec(-X + 0.086, Y - 0.18, vh - 0.163)
-            tip = pivot + rx(-c.roof) @ (
-                vec(-X + 0.086, Y - 0.577, vh + c.pitch * 0.577 - L) - pivot
-            )
+            base, tip = rod(c)
+            sc.cylinder((-X + t + L, base[1], base[2]), base, 0.022, metal)
             sc.cylinder(base, tip, 0.011, bolt)
             sc.cylinder(base, base * 0.44 + tip * 0.56, 0.016, metal)
             for p in (base, tip):
                 sc.oval(p, (0.023, 0.022, 0.022), metal)
     sc.origin, sc.transform = old
+
+
+def rod(c):
+    """Sliding prop attached to left lining and lid underside, in house space."""
+    x, y = -c.width / 2 + 0.109, c.depth
+    vh = c.top - c.pitch * y
+    pivot = vec(0, y + 0.022, vh + 0.008)
+    base = vec(x, y - 0.18, vh - 0.163)
+    tip = pivot + rx(-c.roof) @ (
+        vec(x, y - 0.577, vh + c.pitch * 0.577 - c.lining - 0.019) - pivot
+    )
+    return base, tip

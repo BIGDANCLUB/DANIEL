@@ -177,6 +177,16 @@ def props(sc, t, c, p, head, rig):
                     rx(-c.pitch - 1.33 * ease(a, 0, 0.13)),
                     n=8,
                 )
+            if 29.07 < t < 31.42:
+                for i in range(3):
+                    y = 2.013
+                    q = p + [-1.23 + i * 0.52, y, c.top + 0.077 - y * c.pitch]
+                    for j in range(8):
+                        v = (t * 1.94 + j * 0.125 + 0.07 * i) % 1
+                        pos = q + [0, 0.209 * v, -0.786 * v * v]
+                        sc.oval(
+                            pos, (0.025, 0.035, 0.036 + 0.044 * v), water, rx(0.4), n=8
+                        )
     if 49.0 <= t < 56.25:
         k = 1 - ease(t, 55.34, 56.23)
         wet = ease(t, 49.74, 51.46)
@@ -239,9 +249,9 @@ def props(sc, t, c, p, head, rig):
                 x, y = 0.52 * sin(i), 0.621 + 0.434 * cos(2.7 * i)
                 if t > 58.34:
                     u = between(t, 58.34, 60.83, 0.47) * (
-                        0.21 * max(0, sin(12 * t + i)) ** 2
+                        0.16 * max(0, sin(12 * t + i * 5.88)) ** 2
                     )
-                    x, y = 0.29 * cos(i), 0.471 + 0.24 * sin(i)
+                    x, y = 0.32 * cos(i * 1.63), 0.477 + 0.24 * sin(2.71 * i)
             else:
                 x, y = -0.27 + 0.273 * cos(i), 0.55 + 0.36 * sin(i)
                 a = 134.91 + i * 0.003

@@ -142,13 +142,40 @@ def audit(seconds, w=1080):
     return rows
 
 
-if __name__ == "__main__":
-    import sys
+def portion(job):
+    """Retain one frame of overlap so planted feet are checked across chunks."""
+    a, b, fps, directory, resume = job
+    path = directory / f"{fps}_{a:05}_{b:05}.json"
+    if resume and path.exists():
+        return json.loads(path.read_text())
+    rows = audit([i / fps for i in range(max(0, a - 1), b)])
+    if a:
+        rows = rows[1:]
+    temp = path.with_suffix(".part")
+    temp.write_text(json.dumps(rows))
+    temp.replace(path)
+    return rows
 
-    fps = int(sys.argv[1]) if len(sys.argv) > 1 else 3
-    times = [i / fps for i in range(round(DURATION * fps))]
-    (WORK / "final_v2").mkdir(exist_ok=True)
-    rows = audit(times)
+
+if __name__ == "__main__":
+    import argparse
+    from multiprocessing import Pool
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("fps", nargs="?", type=int, default=3)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--jobs", type=int, default=1)
+    args = parser.parse_args()
+    fps = args.fps
+    count = round(DURATION * fps)
+    cache = WORK / "final_v2" / "contact"
+    cache.mkdir(exist_ok=True, parents=True)
+    jobs = [
+        (i, min(count, i + 150), fps, cache, args.resume) for i in range(0, count, 150)
+    ]
+    with Pool(args.jobs) as pool:
+        rows = [r for part in pool.imap(portion, jobs) for r in part]
+    assert len(rows) == count
     (WORK / f"final_v2/contact{fps}.json").write_text(json.dumps(rows))
     for k in sorted(set().union(*rows)):
         values = [(r[k], round(r["time"], 3)) for r in rows if k in r]

@@ -2,7 +2,18 @@
 
 [声つき下書き](../../../_work/overseas/out/DH-001_v2_animatic.mp4)　[本番](../../../_work/overseas/out/DH-001.mp4)　[720版](../../../_work/overseas/out/DH-001_720p.mp4)　[題名案と概要欄](DESCRIPTION.md)
 
-作業中です。台本、声、場面、音まで作りました。下書きと検査の結果を確認してから本番を書き出します。
+声つき下書きの84枚を確認し、本番を書き出しています。途中で止まったときは末尾の再開手順を使えます。
+
+## 下書きで確かめたこと
+
+[0〜38秒](../../../_work/overseas/out/v2_animatic_sheet_01.jpg)　[40〜78秒](../../../_work/overseas/out/v2_animatic_sheet_02.jpg)　[80〜118秒](../../../_work/overseas/out/v2_animatic_sheet_03.jpg)　[120〜158秒](../../../_work/overseas/out/v2_animatic_sheet_04.jpg)　[160〜166秒](../../../_work/overseas/out/v2_animatic_sheet_05.jpg)
+
+下書きは540×960、毎秒15コマ、声つきで166.2秒です。2秒ごとのコマに加え、足や鼻の動きなど短いところは36枚を別に見ました。
+
+- 広さは、まず犬が小さく見えるほど大きな小屋を置きました。40秒の青い余白と48秒の橙色の寝床は同じ霜の夜です。立って回れる広さを残して壁を寄せました。
+- 風の場面は約27秒です。真上からの向きをそろえ、86秒の鼻に当たる風と96秒の寝床をそれる風を比べられます。通路は板、寝床はわらに分けました。水色に紺のふちを付けた風の矢印と区別するため、屋根を流れる水には白い矢印を使いました。
+- 幕は鼻を伸ばすところから閉まるまで約3秒取りました。夜から昼の雪景色に移る所は、次の話の始まりに合わせました。
+- 下書きでは27秒で赤丸だけがしずくの上に残ったので、しずくと一緒に動かしました。屋根の後ろから落ちる水を増やし、寝床を掘ったときに飛ぶわらの向きと、犬の耳に重なっていた熱の矢印も直しました。
 
 ## どこで何が変わるか
 
@@ -83,11 +94,11 @@ python film.py --width 540 --fps 15 --jobs 4 --resume --compose
 下書きと2秒ごとの一覧を見てから、次を実行します。
 
 ```bash
-python proof.py 30
+python proof.py 30 --jobs 2
 python film.py --width 1080 --fps 30 --jobs 4 --resume
 python final.py --resume
 ```
 
-途中から再開するときは同じコマンドを使います。絵を直すときは、例えば `python film.py --width 1080 --fps 30 --jobs 4 --from 52 --to 55` のように再開指定を外してその区間だけ描き、`python final.py --resume` で差し替えます。終了秒は含みません。絵は `_work/overseas/frames_final_v2/1080_30/`、6秒ごとの圧縮済みの映像と検査記録は `_work/overseas/final_v2/` にあります。
+途中から再開するときは同じコマンドを使います。犬の動きや小屋の形が変わっていないときは、接触検査にも `--resume` を付けられます。絵を直すときは、例えば `python film.py --width 1080 --fps 30 --jobs 4 --from 52 --to 55` のように再開指定を外してその区間だけ描き、`python final.py --resume` で差し替えます。終了秒は含みません。絵は `_work/overseas/frames_final_v2/1080_30/`、6秒ごとの圧縮済みの映像と検査記録は `_work/overseas/final_v2/` にあります。
 
 収録済みの段落から声を組み直すときは PocketSphinx を使い、最初に `python voice.py --master` を実行します。`python voice.py --verify` で再び書き起こす場合と、収録し直す場合は GEMINI_API_KEY が要ります。声の長さや区切りを変えたら、芝居と音の時刻を合わせ、再開指定を外して描き直します。

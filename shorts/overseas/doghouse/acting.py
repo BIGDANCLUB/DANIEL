@@ -387,6 +387,8 @@ def blocking(t, c, house):
     if t < 69.96:
         start, end = (63.42, 65.36) if t < 68.07 else (68.08, 69.81)
         r, p, a, s = straight(t, 0.61, -0.74, start, end, pi, c.bed)
+        # No sill on the first exit yet. Duck under the lower lintel.
+        r.head[2] -= 0.041 * between(t, 63.71, 64.46, 0.23)
         r.wag = 0.65 * sin(17 * t)
         animate(r, t, nod=-0.23, look=0.59 * ease(t, end - 0.31, end))
         return local(r, *p[:2], a, p[2], s)

@@ -113,3 +113,8 @@
 ### 出し直し用の臨時版（MM-003 v11b）
 - 3話をすぐ出し直すための臨時の版。冒頭をビデオ通話の画（「画面に／逮捕状！？」）にし、対策の順番を入れかえた（police/title_b.json、trim_timing.py の "order"）。
 - **4話からは、3話 v10 の構成（電話の着信の冒頭・対策の順番）を型にする。** police/voice/timing.json は v10 のものにもどしてある。
+
+### 5話（MM-005）は Astra 版を完成版にした
+- ユーザーの判断で、GPT-6.3 Astra（Codex から、エフォートは「高」）が作り直した版を完成版にした。台本・合成は `beppan_astra/`、場面は `paper/ba/`、報告は直下の `ASTRA_REPORT.md`、完成動画は `shorts/release/MM-005_final.mp4`。Claude 版（`beppan/`・`paper/b/`、v4）は比べるために残してある。
+- 絵待ちの絵は、Astra の画像生成（`codex exec -i 三面図 -i 見本の表`、指示文は標準入力で渡す）で作れる。Codex とログインはコンテナが消えるとなくなるので、新しいセッションでは入れ直してログインが要る。
+- Astra に作業を任せる時は、別の作業コピー（git worktree）と指示書（`ASTRA_BRIEF.md` が見本）を渡し、できた動画は必ずこちらでも全場面を見て確かめる。

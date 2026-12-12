@@ -25,7 +25,7 @@ def cuts():
         ('1月4日', 'rizz_cat_rizz', 'ケーキの残りを\n朝ごはんに', 'work_typing_cat', '仕事始めのお菓子\n全部食べる'),
         ('1月6日', 'scream_standing_marmot', 'ズボンの\nボタンが飛ぶ', 'despair_dramatic_kitten', 'スーツの\nボタンが閉まらない'),
         ('1月7日', 'showoff_gojo_cosplay_cat', 'ジムに\n入会だけする', 'yell_orange_fat_cat', '七草がゆを\n3杯おかわり'),
-        ('体重計', 'laugh_laughing_dog', '＋7kg\nNo problem!', 'dance_filmed_by_gray_cat', '＋8kg\n（失神）'),
+        ('体重計', 'laugh_laughing_dog', '＋7kg\nNo problem!', 'dance_filmed_by_gray_cat', '乗らない'),
     ]
     cs = Wd.vs_rows(ST, rows, heads=('日本', '世界'))
     out = []

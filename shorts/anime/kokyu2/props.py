@@ -27,6 +27,120 @@ def bucket(a, s):
     return p
 
 
+def eave_fire(end):
+    """火先と芯を一緒に揺らし、火の粉は少しずつ風に流す。"""
+    fire = K.empty((0.209, 0.173, 2.022))
+    orange, yellow, white = [K.glow("flame." + c, L.rgb(c), 1.2) for c in ("ff4813", "ffac14", "ffed82")]
+    for j, (x, h) in enumerate(((-0.143, 0.283), (0.132, 0.336), (0, 0.506))):
+        p = K.empty((x, -0.03 * j, 0), fire)
+        for size, y, m in ((1, 0, orange), (0.72, -0.105, yellow), (0.43, -0.183, white)):
+            profile = [
+                (z * size, r * size, r * size * 0.48, 0, dx * size, y)
+                for z, r, dx in (
+                    (0, 0.02, 0),
+                    (0.055, 0.19, 0),
+                    (0.2, 0.274, 0),
+                    (0.36, 0.245, 0.02),
+                    (0.54, 0.147, 0.064),
+                    (0.73, 0.086, 0.014),
+                    (0.86, 0.044, 0.016),
+                    (1, 0.001, 0.104),
+                )
+            ]
+            lathe(p, profile, m, 24)
+        for f in range(1, end + 3, 2):
+            t = 0.47 * f + 2.1 * j
+            K.key_scale(p, f, (h * (1 - 0.11 * sin(t)), h, h * (1 + 0.147 * sin(t))))
+            K.key_rot(p, f, (0, 0.19 * cos(t * 0.73) + 0.08 * (j - 1), 0))
+    rng = Random(16)
+    for start in range(-15, end - 6, 2):
+        x = rng.uniform(-0.21, 0.21)
+        r = rng.uniform(0.011, 0.024)
+        spark = ball(fire, (0, 0, 0), 1, rng.choice((yellow, orange)), (0, 0.46, 0))
+        for age in (0, 4, 10, 15, 19):
+            u = age / 19
+            K.key_loc(spark, start + age, (x + u * 0.27 + 0.047 * sin(age * 0.5), -0.13, 0.11 + u * 0.67))
+            K.key_scale(spark, start + age, tuple(r * sin(pi * u) * k for k in (1, 1, 1.91)))
+    K.key_scale(fire, 1, 0.79)
+    K.key_scale(fire, 12, 1)
+    K.key_scale(fire, end - 5, 1)
+    K.key_scale(fire, end, 0.0001)
+
+
+def twinkle(parent, pos, f, r):
+    p = K.empty(pos, parent)
+    for angle, size in ((0, 1), (pi / 2, 0.73)):
+        lathe(
+            p,
+            [(-size, 0.001), (-0.21, 0.09), (-0.086, 0.174), (0, 0.291), (0.086, 0.174), (0.21, 0.09), (size, 0.001)],
+            "fffdeb",
+            12,
+        ).rotation_euler.y = angle
+    for dt, scale in ((-5, 0.001), (0, 1), (3, 0.6), (8, 0.001)):
+        K.key_scale(p, f + dt, scale * r)
+        K.key_rot(p, f + dt, (0, dt * 0.054, 0))
+
+
+@L.cel
+def water_jar(x, land, shine):
+    p = K.empty((x, -1.29, 0))
+    lathe(
+        p,
+        [
+            (0.01, 0.24),
+            (0.075, 0.23),
+            (0.164, 0.318),
+            (0.367, 0.425),
+            (0.54, 0.453),
+            (0.651, 0.43),
+            (0.746, 0.36),
+            (0.79, 0.356),
+            (0.84, 0.393),
+            (0.852, 0.357),
+            (0.769, 0.328),
+        ],
+        "dish.246369",
+    )
+    for z, r, w, m in (
+        (0.04, 0.242, 0.022, "gold"),
+        (0.449, 0.44, 0.009, "gold"),
+        (0.623, 0.437, 0.009, "gold"),
+        (0.75, 0.362, 0.014, "gold"),
+        (0.834, 0.375, 0.033, "jade"),
+        (0.853, 0.388, 0.01, "light"),
+    ):
+        ring(p, (0, 0, z), r, w, m)
+    line(
+        p,
+        [(0.455 * sin(t), -0.455 * cos(t), 0.536 + 0.054 * cos(12 * t)) for t in (i * tau / 144 for i in range(144))],
+        0.009,
+        "light",
+        True,
+    )
+    for s in (-1, 1):
+        ball(p, (s * 0.39, 0, 0.693), (0.064, 0.064, 0.059), "gold")
+        ring(p, (s * 0.459, 0, 0.621), 0.078, 0.015, "gold").rotation_euler.y = pi / 2
+    cyl(p, (0, 0, 0.796), 0.352, 0.027, "46d5f8")
+    for i in range(3):
+        ripple = line(
+            p, [(0.302 * cos(t), 0.302 * sin(t), 0) for t in (j * 0.12 + i * 2.4 for j in range(34))], 0.009, "d4ffff"
+        )
+        ripple.location.z = 0.827
+        for f in range(land, shine + 24, 3):
+            K.key_scale(ripple, f, 0.31 + 0.31 * i + 0.059 * sin(0.41 * (f - land) - i))
+    twinkle(p, (-0.15, -0.095, 0.883), shine, 0.14)
+    twinkle(p, (0.16, 0.083, 0.86), shine + 4, 0.093)
+    for dt, z, w, h in (
+        (-11, 0.46, 0.0001, 0.0001),
+        (-6, 0.33, 0.94, 1),
+        (0, 0, 1.025, 0.94),
+        (3, 0, 1, 1.035),
+        (6, 0, 1, 1),
+    ):
+        K.key_loc(p, land + dt, (x, -1.29, z))
+        K.key_scale(p, land + dt, (w, w, h))
+
+
 @L.cel
 def parcel(a):
     p = a.chest
@@ -289,6 +403,70 @@ def meal(beat=None, uncover=None):
         if not o.parent:
             o.parent = root
     return root
+
+
+@L.cel
+def lot_tray(table, pick):
+    from motion import picking_hand
+
+    box(table, (0, 0, 0.016), (0.489, 0.353, 0.032), "c3291b", 0.014)
+    for s in (-1, 1):
+        for z, w, m in ((0.037, 0.02, "941820"), (0.05, 0.018, "e94524"), (0.062, 0.006, "gold")):
+            box(table, (s * 0.238, 0, z), (w, 0.352, w * 1.43), m, 0.002)
+            box(table, (0, s * 0.169, z), (0.49, w, w * 1.43), m, 0.002)
+        box(table, (0, s * 0.069, 0.044), (0.435, 0.013, 0.024), "gold", 0.003)
+    for i in range(-2, 3):
+        tag = K.empty((i * 0.085, 0, 0.064), table)
+        box(tag, (0, 0, 0), (0.066, 0.24, 0.016), "176149", 0.006)
+        box(tag, (0, 0, 0.007), (0.061, 0.235, 0.005), "41b87a", 0.002)
+        for s in (-1, 1):
+            box(tag, (s * 0.027, 0, 0.01), (0.002, 0.22, 0.001), "light")
+            box(tag, (0, s * 0.11, 0.01), (0.056, 0.002, 0.001), "light")
+        ring(tag, (0, 0.089, 0.011), 0.01, 0.003, "gold")
+        box(tag, (0, -0.086, 0.011), (0.018, 0.018, 0.002), "gold", rot=(0, 0, pi / 4))
+        # 篆書風の飾り。縦書きの二字を一枚ごとに少しずつ変える。
+        for j, y in enumerate((0.034, -0.03)):
+            k = (i + 2 + 2 * j) % 5
+            for u in (-1, 0, 1):
+                w = 0.011 if u == k % 3 - 1 else 0.018
+                offset = 0.014 * u
+                if k in (1, 3) and u == -1:
+                    offset = 0
+                line(tag, [(-w, y + offset, 0.011), (w, y + 0.014 * u + 0.003, 0.011)], 0.0024, "ink")
+            d = (k - 2) * 0.004
+            line(tag, [(d, y + 0.022, 0.011), (-d, y - 0.021, 0.011), (-d - 0.008, y - 0.018, 0.011)], 0.0027, "ink")
+            if k in (0, 2):
+                line(tag, [(0.015, y + 0.014, 0.011), (0.015, y - 0.013, 0.011)], 0.002, "ink")
+        if i == 0:
+            chosen = tag
+    # 指先を軸に札だけを返し、裏の金の花紋を見せる。
+    for s in (-1, 1):
+        box(chosen, (s * 0.027, 0, -0.008), (0.003, 0.22, 0.002), "gold")
+        box(chosen, (0, s * 0.11, -0.008), (0.056, 0.003, 0.002), "gold")
+        box(chosen, (0, s * 0.072, -0.009), (0.018, 0.018, 0.002), "gold", rot=(0, 0, pi / 4))
+    for i in range(8):
+        t = i * tau / 8
+        ball(chosen, (0.012 * sin(t), 0.019 * cos(t), -0.009), (0.005, 0.012, 0.002), "light", (0, 0, -t))
+    ball(chosen, (0, 0, -0.012), 0.008, "gold")
+    grip = K.empty(parent=table)
+    pivot = K.empty((-0.015, 0, 0), grip)
+    chosen.parent = pivot
+    chosen.location = (0.015, 0, 0)
+    K.key_rot(pivot, pick, (0, 0, 0))
+    K.key_rot(pivot, pick + 12, (0, -pi, 0))
+    hand = picking_hand(grip)
+    for dt, pos in (
+        (-30, (0.78, 0.067, 0.49)),
+        (-21, (0.148, 0.031, 0.184)),
+        (-13, (0, 0.018, 0.043)),
+        (-9, (0, 0, 0)),
+    ):
+        K.key_loc(hand, pick + dt, pos)
+    for dt, z, tilt in ((-9, 0.064, 0), (-4, 0.12, 0.1), (0, 0.195, 0.33), (5, 0.182, 0.29), (22, 0.194, 0.37)):
+        K.key_loc(grip, pick + dt, (0.023 if dt >= 5 else 0, -0.09 * tilt, z))
+        K.key_rot(grip, pick + dt, (tilt, -0.58 * tilt, 0.31 * tilt))
+    twinkle(chosen, (-0.039, -0.081, 0.016), pick, 0.032)
+    twinkle(chosen, (0.037, 0.031, -0.016), pick + 13, 0.026)
 
 
 def tray(china):

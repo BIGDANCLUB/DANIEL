@@ -109,7 +109,7 @@ def face(p, kind, expression, admire_at=None):
         def eye(u, v, s=s):
             x = s * (0.014 + (0.062 if male else 0.064) * u)
             arch = max(0, sin(pi * u)) ** (0.74 if male else 0.61)
-            opening = 0.029 if male else 0.044 if girl else 0.037
+            opening = 0.029 if male else 0.044 if girl or expression == "startled" else 0.037
             z = -0.021 + (0.014 if lady else 0.009 if male else 0.005) * u
             z += arch * opening * (v - 0.42 + 0.07 * (0.5 - u))
             if chief:
@@ -174,6 +174,8 @@ def face(p, kind, expression, admire_at=None):
             if chief:
                 z = 0.013 + 0.006 * u + 0.005 * sin(pi * u)
             z += {"angry": -0.013, "poison": -0.013, "worry": 0.01}.get(expression, 0) * (1 - 1.65 * u)
+            if expression == "startled":
+                z += 0.01 * (1 - u)
             if girl and s == 1:
                 z += 0.004 * (1 - u)
             width = (0.0031 if male else 0.0021) * (1 - u**3) * min(1, 0.35 + 7 * u)
@@ -201,7 +203,10 @@ def face(p, kind, expression, admire_at=None):
         if chief:
             z += 0.0012 * u**3
         mouth.append((x, z, 0.00135 * (1 - u**4)))
-    mark(mouth, "652434")
+    if expression == "startled":
+        ball(p, (0, front(0, -0.082), -0.082), (0.011, 0.004, 0.014), "pen.882f40", (-0.48, 0, 0))
+    else:
+        mark(mouth, "652434")
     if lady:
         flower(p, (0, front(0, 0.041) - 0.001, 0.041), 0.006, "red")
     if kind == "thief":
@@ -803,6 +808,63 @@ def sleeves(upper, lower, kind, top, sash, trim, skin):
                 0.0016,
                 trim,
             )
+
+
+@cel
+def picking_hand(parent):
+    """札の奥を親指と人差し指で挟む。座標の原点は札の中心。"""
+    p = K.empty(parent=parent)
+    top, _, sash, trim, _, _ = COSTUME["guard"]
+    skin = complexion("guard")
+    wrist = Vector((0.048, 0.163, 0.115))
+    elbow = Vector((0.248, 0.25, 0.342))
+    upper = K.empty(elbow, p)
+    lower = K.empty(elbow, p)
+    upper.rotation_euler.y = -pi / 2
+    upper.scale.z = 0.284
+    lower.rotation_euler = (wrist - elbow).to_track_quat("-Z", "Y").to_euler()
+    lower.scale.z = (wrist - elbow).length
+    sleeves(upper, lower, "guard", "silk." + top, "silk." + sash, trim, skin)
+    ball(p, (0.031, 0.142, 0.087), (0.045, 0.026, 0.051), skin, (-0.59, 0.36, -0.17))
+    stroke(p, [(*wrist, 0.022), (0.033, 0.146, 0.088, 0.03), (0.021, 0.125, 0.07, 0.032)], skin)
+    stroke(
+        p,
+        [
+            (-0.003, 0.142, 0.09, 0.017),
+            (-0.019, 0.155, 0.048, 0.014),
+            (-0.024, 0.14, 0.004, 0.011),
+            (-0.017, 0.116, -0.015, 0.009),
+            (-0.015, 0.108, -0.015, 0.001),
+        ],
+        skin,
+    )
+    stroke(
+        p,
+        [
+            (0.001, 0.129, 0.073, 0.013),
+            (-0.012, 0.094, 0.055, 0.011),
+            (-0.016, 0.086, 0.032, 0.009),
+            (-0.015, 0.094, 0.017, 0.008),
+            (-0.014, 0.101, 0.015, 0.001),
+        ],
+        skin,
+    )
+    ball(p, (-0.015, 0.083, 0.023), (0.005, 0.002, 0.008), "f5b99c", (0.38, 0, 0))
+    for j in range(3):
+        x = 0.019 + 0.019 * j
+        z = 0.025 + 0.006 * j
+        stroke(
+            p,
+            [
+                (x, 0.123, 0.078 + 0.004 * j, 0.012),
+                (x - 0.005, 0.096, z + 0.031, 0.01),
+                (x - 0.011, 0.107, z + 0.005, 0.009),
+                (x - 0.014, 0.129, z, 0.007),
+                (x - 0.014, 0.135, z, 0.001),
+            ],
+            skin,
+        )
+    return p
 
 
 def fingers(p, s, skin, grip):

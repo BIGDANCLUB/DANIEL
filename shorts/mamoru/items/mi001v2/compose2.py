@@ -1,15 +1,16 @@
-"""MI-001 第2版の本編の合成。参考動画8本（items/ref/REPORT.md）の作り方：
-- 1文ごとに1〜2カット（1カット 約1〜2秒）、ただのカットで切りかえる。効果音なし、明るいBGM。
-- 映すのは「使っている所」がほとんど：紙の小物のアップ、手元の絵（表L）、ふとんの中の水無瀬（表K・表I）。
-- 紙の部屋の画は 3D で止まった画（スチル）を書き出し（paper/i/film.js の st_*）、ここでゆっくり寄せて動かす。
-- 字幕：CAP_SIZE 100、y=0.68。上の帯・番号の札・値段（声では言わない）は第1版と同じ。
-usage: python3 compose2.py out.mp4   （SHARD=k/n、RESUME=1 で分けて書ける）"""
+"""MI-001 第2版。本編の声と字幕の時刻は voice/timing.json に従う。
+SHARD=0/4 から 3/4 を並べて実行し、最後に RESUME=1 でまとめる。
+例　python3 compose2.py /home/user/out/mi001v2/body.mp4
+"""
+
+import itertools
 import json
 import math
 import os
 import subprocess
 import sys
 import wave
+from functools import lru_cache
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -19,11 +20,12 @@ MAM = os.path.join(HERE, "..", "..")
 sys.path.insert(0, os.path.join(MAM, "..", "howto"))
 sys.path.insert(0, MAM)
 sys.path.insert(0, HERE)
-import script as S  # noqa: E402  （第2版の台本。shop.py もこれを使う）
+import script as S
+
 sys.path.insert(1, os.path.join(HERE, "..", "mi001"))
-import shop as SH  # noqa: E402
-import hcompose as HC  # noqa: E402
-import make_bgm2  # noqa: E402
+
+import hcompose as HC
+import shop as SH
 
 W, H = 1080, 1920
 FPS = 30
@@ -31,70 +33,58 @@ SR = 44100
 FONTS = os.path.join(MAM, "..", "fonts")
 ST = "/home/user/frames/mi001v2/st"
 CUT = os.path.join(MAM, "paper", "cut")
-T = json.load(open(os.path.join(HERE, "voice", "timing.json")))
+with open(os.path.join(HERE, "voice", "timing.json")) as timing_file:
+    T = json.load(timing_file)
 TOTAL = T["total"]
 LINES = T["lines"]
-font, ease, back = SH.font, SH.ease, SH.back
+ease = SH.ease
 
-# ---------- カット割り：文ごとに [(字幕の番号から, 画の種類, 中身)] ----------
-# still：紙の部屋のスチル（ゆっくり寄る）／page：商品ページ／prop：紙の小物のアップ／hand：手元の絵（表L。なければ fb の画）
-# ac：壁のエアコンが動く／sum：まとめ
+# 文ごとに、どの字幕で画を変えるかを決める。+ は同じ手元の拡大。
 PLAN = [
-    [(0, "page", 1), (3, "prop", (1, "hero"))],
-    [(0, "still", "K2_w"), (1, "stillz", "K2_w")],
-    [(0, "hand", ("L1", ("prop", (1, "heat"))))],
-    [(0, "hand", ("L2", ("prop", (1, "battery")))), (1, "prop", (1, "hero"))],
-    [(0, "prop", (1, "timer")), (1, "still", "I2_c")],
-    [(0, "page", 2), (3, "prop", (2, "hero"))],
-    [(0, "still", "K3_w")],
-    [(0, "hand", ("L3", ("prop", (2, "button"))))],
-    [(0, "hand", ("L4", ("prop", (2, "phone")))), (1, "still", "K4_w")],
-    [(0, "still", "I3_c")],
-    [(0, "page", 3), (3, "prop", (3, "hero"))],
-    [(0, "hand", ("L5", ("prop", (3, "clamp")))), (2, "stillz", "K6_w")],
-    [(0, "hand", ("L6", ("prop", (3, "bend")))), (1, "still", "K6_w")],
-    [(0, "prop", (3, "tablet"))],
-    [(0, "still", "I5_c")],
-    [(0, "page", 4), (3, "prop", (4, "hero"))],
-    [(0, "hand", ("L7", ("prop", (4, "cable"))))],
-    [(0, "hand", ("L8", ("float", "K7_w")))],
-    [(0, "prop", (4, "light"))],
-    [(0, "still", "I6_c")],
-    [(0, "page", 5), (3, "prop", (5, "hero"))],
-    [(0, "hand", ("L9", ("still", "K8_w"))), (1, "ac", None)],
-    [(0, "still", "K8_w")],
-    [(0, "prop", (5, "dial"))],
-    [(0, "still", "K9_w")],
+    [(0, "page", 1), (3, "prop", 1)],
+    [(0, "room", "K2_w"), (1, "close", "K2_w")],
+    [(0, "hand", "L1"), (1, "hand", "L1+")],
+    [(0, "hand", "L2"), (1, "hand", "L2+")],
+    [(0, "timer", 1), (1, "room", "K2_w")],
+    [(0, "page", 2), (3, "prop", 2)],
+    [(0, "room", "K3_w"), (1, "hand", "L3")],
+    [(0, "hand", "L3+"), (1, "hand", "L3")],
+    [(0, "hand", "L4"), (1, "hand", "L4+")],
+    [(0, "prop", 2)],
+    [(0, "page", 3), (3, "prop", 3)],
+    [(0, "hand", "L5"), (1, "hand", "L5+")],
+    [(0, "hand", "L6"), (1, "hand", "L6+")],
+    [(0, "tablet", 3)],
+    [(0, "room", "K6_w")],
+    [(0, "page", 4), (3, "room", "K7_w"), (4, "hand", "L7")],
+    [(0, "hand", "L7+")],
+    [(0, "close", "K7_w"), (1, "hand", "L8")],
+    [(0, "light", 4)],
+    [(0, "room", "I6_c")],
+    [(0, "page", 5), (3, "hand", "L9"), (4, "hand", "L9+")],
+    [(0, "room", "K8_w"), (1, "ac", None)],
+    [(0, "hand", "L9")],
+    [(0, "dial", "L9+")],
+    [(0, "room", "K9_w"), (1, "close", "K9_w")],
     [(0, "sum", None)],
     [(0, "sum", None)],
 ]
-assert len(PLAN) == len(LINES), (len(PLAN), len(LINES))
+assert len(PLAN) == len(LINES)
+assert SH.S is S  # shop.py で第2版の台本を使用
 
 
 def build_shots():
-    out = []
-    for L, plan in zip(LINES, PLAN):
+    shots = []
+    for line, plan in zip(LINES, PLAN):
         for k, kind, arg in plan:
-            t0 = L["start"] if k == 0 else L["caps"][k]["t"] - 0.05
-            if kind == "hand":
-                key, fb = arg
-                if os.path.exists(os.path.join(CUT, f"{key}.png")):
-                    kind, arg = "hand", key
-                else:
-                    kind, arg = fb
-            out.append(dict(t0=max(0.0, t0), kind=kind, arg=arg, n=L.get("n")))
-    out[0]["t0"] = 0.0
-    for a, b in zip(out, out[1:]):
+            t = line["caps"][k]["t"] - (0.03 if k else 0)
+            if shots and (kind, arg) == (shots[-1]["kind"], shots[-1]["arg"]):
+                continue
+            shots.append({"t0": t, "kind": kind, "arg": arg, "n": line.get("n")})
+    for a, b in itertools.pairwise(shots):
         a["t1"] = b["t0"]
-    out[-1]["t1"] = TOTAL
-    # 同じ画が続くときは1つにまとめる（まとめの2文など）
-    merged = []
-    for s in out:
-        if merged and merged[-1]["kind"] == s["kind"] and merged[-1]["arg"] == s["arg"]:
-            merged[-1]["t1"] = s["t1"]
-        else:
-            merged.append(s)
-    return merged
+    shots[-1]["t1"] = TOTAL
+    return shots
 
 
 SHOTS = build_shots()
@@ -113,7 +103,7 @@ _ST = {}
 
 def grade(im):
     a = np.asarray(im).astype(np.float32) / 255
-    a = a ** 0.82 * 1.02
+    a = a**0.82 * 1.02
     a = a * np.array([0.94, 1.0, 1.08], np.float32)
     m = a.mean(axis=2, keepdims=True)
     a = m + (a - m) * 0.9
@@ -123,307 +113,402 @@ def grade(im):
 def still(name):
     if name not in _ST:
         d = os.path.join(ST, f"st_{name}")
-        f = sorted(x for x in os.listdir(d) if x.startswith("f_"))[-1]
-        _ST[name] = grade(Image.open(os.path.join(d, f)).convert("RGB").resize((W, H), Image.LANCZOS))
+        f = max(x for x in os.listdir(d) if x.startswith("f_"))
+        _ST[name] = grade(
+            Image.open(os.path.join(d, f)).convert("RGB").resize((W, H), Image.LANCZOS)
+        )
     return _ST[name]
 
 
-def kenburns(im, u, idx, z0=1.0, z1=1.07):
-    """ゆっくり寄る（カットごとに少し左右の向きを変える）。"""
-    z = z0 + (z1 - z0) * u
-    dx = (1 if idx % 2 else -1) * 18 * u
-    zi = im.resize((int(W * z), int(H * z)), Image.BILINEAR)
-    x0 = (zi.width - W) / 2 + dx
-    y0 = (zi.height - H) / 2
-    return zi.crop((int(x0), int(y0), int(x0) + W, int(y0) + H))
+INK = (70, 43, 37)
+CREAM = (255, 248, 227)
+RED = (205, 65, 58)
+YEL = (255, 225, 94)
+CAP_SIZE = 100
+NAMES = [
+    "",
+    "推しの温もり抱き枕",
+    "おなかぽかぽかポッケ",
+    "Zアーム型スタンド",
+    "VITURE Pro 2",
+    "SwitchBot ハブ4",
+]
 
 
-_BLUR = {}
+@lru_cache(None)
+def cap_font(size):
+    return ImageFont.truetype(os.path.join(FONTS, "MPLUSRounded1c-ExtraBold.ttf"), size)
 
 
-def blurred(name):
-    if name not in _BLUR:
-        _BLUR[name] = still(name).filter(ImageFilter.GaussianBlur(14))
-    return _BLUR[name]
+def center(d, x, y, s, size, color=INK):
+    d.text((x, y), s, anchor="mm", font=cap_font(size), fill=color)
 
 
-# ---------- 小物のアップ ----------
-DUVET_TOP = 820      # st_none_d：かけぶとんの上のふち（だいたい）
+@lru_cache(None)
+def topbar(n):
+    band = Image.new("RGBA", (W, 204))
+    d = ImageDraw.Draw(band)
+    d.rounded_rectangle((50, 22, 1028, 189), 62, fill=(68, 37, 21, 74))
+    d.rounded_rectangle((50, 10, 1028, 177), 62, fill=CREAM, outline=INK, width=5)
+    d.rounded_rectangle((66, 25, 248, 162), 52, fill=RED)
+    center(d, 157, 89, f"{n}/5", 75, "white")
+    center(d, 630, 54, "布団から出れない時の便利グッズ", 37, RED)
+    center(d, 630, 117, NAMES[n], 67)
+    return band
 
 
-def prop_img(n, lt, var):
-    if n == 1:
-        return SH.prop_dakimakura(lt).rotate(90, expand=True)
-    if n == 2:
-        return SH.prop_pocket(lt)
-    if n == 3:
-        return SH.prop_arm(lt)
-    if n == 4:
-        return SH.prop_xr(lt)
-    on = var in ("hero", "dial") and lt > 0.5
-    temp = "22℃" if var != "dial" else f"{min(22, 18 + int(lt * 3))}℃"
-    return SH.prop_hub(lt * (3 if var == "dial" else 1), temp, on or var == "dial")
+# 2行になる文だけ、語のまとまりを指定する。読み上げの直前に表示。
+BREAKS = {
+    "バッテリーで動くから": 6,
+    "4時間で勝手に切れるから": 4,
+    "おなかぽかぽかポッケ": 3,
+    "画面がちょうどいい所に": 3,
+    "タブレットにも使える": 7,
+    "対応するスマホなどに": 4,
+    "エアコンや電気が動く": 5,
+    "スマートスピーカーは": 4,
+    "部屋をあっためておける": 3,
+    "布団から出ずに使える": 4,
+}
+KEYWORDS = {
+    "コンセントいらず",
+    "スマホが使える",
+    "はさむだけ",
+    "手で持たなくていい",
+    "目の前が大画面",
+    "たった63グラム",
+    "部屋をあっためておける",
+    "どれがほしい？",
+}
 
 
-def chip(g, s, cx, cy, u, col=(226, 64, 70)):
-    sc = back(min(1.0, max(0.0, u)))
-    if sc < 0.05:
-        return
-    f = font(int(30 * sc), 900)
-    w = int(f.getlength(s)) + 60
-    h = int(96 * sc)
-    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    d.rounded_rectangle((cx - w // 2 - 6, cy - h // 2 - 6, cx + w // 2 + 6, cy + h // 2 + 6), h // 2 + 6, fill=(*SH.PAPER, 255), outline=(*SH.INK, 255), width=4)
-    d.rounded_rectangle((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2), h // 2, fill=(*col, 255))
-    d.text((cx, cy), s, font=f, fill=(255, 255, 255, 255), anchor="mm")
-    g.alpha_composite(lay)
+def cap_now(t):
+    for line in reversed(LINES):
+        if t >= line["start"]:
+            return next(c["text"] for c in reversed(line["caps"]) if c["t"] <= t + 0.03)
 
 
-def draw_prop(g, n, var, lt, idx):
-    """かけぶとんの上に紙の小物を大きく。var でどこを見せるか（寄る場所）を変える。"""
-    bob = 6 * math.sin(lt * 2.2)
-    u = back(min(1.0, lt / 0.25))
-    big = {1: 760, 2: 520, 3: 660, 4: 380, 5: 600}[n]
-    focus = None                       # (x, y, 倍率)：小物の一部に寄る
-    if n == 1 and var == "battery":
-        focus = (0.86, 0.16, 1.8)
-    if n == 3 and var == "clamp":
-        focus = (0.22, 0.72, 1.35)
-    if n == 2 and var == "button":
-        focus = (0.5, 0.4, 1.5)
-    if n == 5 and var == "dial":
-        focus = (0.72, 0.5, 1.4)
-    pr = prop_img(n, lt, var)
-    k = big / pr.height
-    if pr.width * k > 940:
-        k = 940 / pr.width
-    pr = pr.resize((max(1, int(pr.width * k)), max(1, int(pr.height * k))), Image.LANCZOS)
-    cx, bottom = 540, 1180
-    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    sh = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    x0, y0 = int(cx - pr.width / 2), int(bottom - pr.height + bob - (1 - u) * 60)
-    ImageDraw.Draw(sh).ellipse((x0 + 40, bottom - 30, x0 + pr.width - 40, bottom + 40), fill=(60, 40, 20, 90))
-    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)))
-    lay.alpha_composite(pr, (x0, y0))
-    if n in (1, 2):
-        SH.heat_waves(lay, cx, y0 + 40, lt)
-    if focus:
-        fx, fy, z = focus
-        z = 1 + (z - 1) * min(1.0, lt / 0.35)
-        px, py = x0 + fx * pr.width, y0 + fy * pr.height
-        zl = lay.resize((int(W * z), int(H * z)), Image.BILINEAR)
-        ox = int(px * z - W / 2)
-        oy = int(py * z - H * 0.42)
-        lay = zl.crop((ox, oy, ox + W, oy + H))
-    g.alpha_composite(lay)
-    # 数字のチップ（字幕と同じことばを、小物のそばに小さく）
-    if n == 1 and var == "heat":
-        for j, s in enumerate(("32℃", "36℃", "42℃")):
-            chip(g, s, 250 + j * 290, 660, (lt - 0.15 - 0.18 * j) / 0.2, (236, 140 - 30 * j, 80))
-    if var == "hero" and SH.ITEMS[n].get("model"):            # 品番（声では言わず、字幕のそばに）
-        chip(g, SH.ITEMS[n]["model"], 540, 1430, (lt - 0.15) / 0.2, (70, 74, 82))
-    if n == 1 and var == "timer":
-        chip(g, "4時間で自動オフ", 540, 660, (lt - 0.1) / 0.2)
-    if n == 3 and var == "tablet":
-        chip(g, "4.6〜13インチ", 540, 660, (lt - 0.1) / 0.2, (70, 120, 200))
-    if n == 4 and var == "light":
-        chip(g, "約63g", 540, 660, (lt - 0.1) / 0.2, (70, 120, 200))
+@lru_cache(None)
+def caption(s):
+    k = BREAKS.get(s)
+    rows = [s[:k], s[k:]] if k else [s]
+    layer = Image.new("RGBA", (W, 260))
+    d = ImageDraw.Draw(layer)
+    for j, row in enumerate(rows):
+        y = 123 + (2 * j - len(rows) + 1) * 58
+        f = cap_font(CAP_SIZE)
+        assert f.getlength(row) <= 980, row
+        for dy, sw, col in [(7, 10, (48, 26, 25, 145)), (0, 8, (31, 23, 27))]:
+            d.text(
+                (W // 2, y + dy),
+                row,
+                anchor="mm",
+                font=f,
+                stroke_width=sw,
+                stroke_fill=col,
+                fill=YEL if s in KEYWORDS else "white",
+            )
+    return layer
 
 
-def draw_page(g, n, lt):
-    sw, sh = SH.PH.screen_size()
-    card = SH.PH.phone_card(SH.scr_real(sw, sh, lt, n, 2.6) if SH.page_file(n) else SH.scr_shop(sw, sh, lt, SH.ITEMS[n]))
-    hh = 860
-    k = hh / card.height
-    card = card.resize((int(card.width * k), hh), Image.LANCZOS)
-    u = ease(min(1.0, lt / 0.22))
-    card = card.rotate((1 - u) * -3 + math.sin(lt * 1.3) * 0.5, resample=Image.BICUBIC, expand=True)
-    g.alpha_composite(card, ((W - card.width) // 2, 420 + int((1 - u) * 40)))
+@lru_cache(None)
+def page(n):
+    # ユーザー提供の画像だけを使用。値段の記載がない商品も写真はそのまま。
+    im = Image.open(SH.page_file(n)).convert("RGBA")
+    k = min(798 / im.width, 870 / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    w, h = im.width + 64, im.height + 64
+    mat = Image.new("RGBA", (w + 80, h + 100))
+    d = ImageDraw.Draw(mat)
+    d.rounded_rectangle((40, 64, w + 40, h + 64), 26, fill=(49, 27, 26, 118))
+    mat = mat.filter(ImageFilter.GaussianBlur(15))
+    d = ImageDraw.Draw(mat)
+    d.rounded_rectangle(
+        (40, 40, w + 40, h + 40), 26, fill="white", outline=INK, width=5
+    )
+    mat.alpha_composite(im, (72, 72))
+    d.rectangle((w // 2 - 66, 19, w // 2 + 146, 66), fill=(236, 177, 103, 221))
+    return mat
+
+
+def price(g, n):
+    item = SH.ITEMS[n]
+    if item["price"]:
+        d = ImageDraw.Draw(g)
+        d.rounded_rectangle(
+            (153, 1518, 927, 1662), 34, fill=CREAM, outline=INK, width=4
+        )
+        center(d, 540, 1562, item["price"] + "（" + item["price_tag"] + "）", 59, RED)
+        center(d, 540, 1625, "2026年12月10日時点", 37)
+
+
+@lru_cache(None)
+def product(n):
+    if n <= 3:
+        im = SH.prop_for(n, 0.4)
+        return im.rotate(90, expand=True) if n == 1 else im
+    # グラスの青いレンズとハブの丸い目は、写真をそのまま見せる。
+    return page(n)
+
+
+def place(g, im, cx, cy, w, h):
+    k = min(w / im.width, h / im.height)
+    im = im.resize((round(k * im.width), round(k * im.height)), Image.BILINEAR)
+    g.alpha_composite(im, (round(cx - im.width / 2), round(cy - im.height / 2)))
+
+
+def label(g, x, y, s, color=RED, size=57):
+    w = int(cap_font(size).getlength(s) / 2) + 36
+    d = ImageDraw.Draw(g)
+    d.rounded_rectangle(
+        (x - w, y - 52, x + w, y + 52), 50, fill=color, outline=CREAM, width=6
+    )
+    center(d, x, y - 3, s, size, "white")
+
+
+def draw_prop(g, n, kind, lt, u):
+    if kind == "tablet":
+        pr = product(3).copy()
+        d = ImageDraw.Draw(pr)
+        d.rectangle((0, 0, pr.width, 375), fill=(0, 0, 0, 0))
+        d.rounded_rectangle(
+            (472, 12, 1256, 487), 42, fill=(43, 42, 49), outline=CREAM, width=12
+        )
+        d.rounded_rectangle((508, 48, 1220, 451), 24, fill=(103, 163, 205))
+        d.polygon([(812, 159), (812, 337), (959, 248)], fill="white")
+    else:
+        pr = product(n)
+    scale = 0.96 + 0.04 * ease(min(1, lt / 0.24)) + 0.03 * u
+    height = 690 if kind == "tablet" else 790
+    place(
+        g,
+        pr,
+        540,
+        865 if n != 3 or kind == "tablet" else 825,
+        940 * scale,
+        height * scale,
+    )
+    if n <= 2 and kind != "timer":
+        SH.heat_waves(g, 540, 715 if n == 2 else 805, lt)
+    if kind == "tablet":
+        label(g, 540, 405, "4.6〜13インチ")
+    if kind == "timer":
+        label(g, 540, 470, "4時間で自動オフ")
+    if kind == "light":
+        label(g, 540, 397, "約63g")
 
 
 def draw_ac(g, lt):
-    """部屋の壁の、紙のエアコン。ピッと動いて、ふきだし口が開き、あたたかい風。"""
+    """部屋の壁の、紙のエアコン。ふきだし口が開き、あたたかい風。"""
     on = lt > 0.25
     x0, y0, w, h = 190, 560, 700, 210
     lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.rounded_rectangle((x0 + 8, y0 + 14, x0 + w + 8, y0 + h + 14), 40, fill=(60, 40, 20, 80))
-    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 40, fill=(250, 250, 246, 255), outline=(*SH.INK, 255), width=5)
+    d.rounded_rectangle(
+        (x0 + 8, y0 + 14, x0 + w + 8, y0 + h + 14), 40, fill=(60, 40, 20, 80)
+    )
+    d.rounded_rectangle(
+        (x0, y0, x0 + w, y0 + h),
+        40,
+        fill=(250, 250, 246, 255),
+        outline=(*SH.INK, 255),
+        width=5,
+    )
     d.line((x0 + 30, y0 + 60, x0 + w - 30, y0 + 60), fill=(220, 218, 210, 255), width=4)
     op = min(1.0, max(0.0, (lt - 0.25) / 0.3))
-    d.rounded_rectangle((x0 + 40, y0 + h - 60, x0 + w - 40, y0 + h - 60 + int(14 + 30 * op)), 12, fill=(70, 74, 82, 255))
-    d.ellipse((x0 + w - 80, y0 + 90, x0 + w - 60, y0 + 110), fill=(120, 230, 140, 255) if on else (150, 150, 150, 255))
+    d.rounded_rectangle(
+        (x0 + 40, y0 + h - 60, x0 + w - 40, y0 + h - 60 + int(14 + 30 * op)),
+        12,
+        fill=(70, 74, 82, 255),
+    )
+    d.ellipse(
+        (x0 + w - 80, y0 + 90, x0 + w - 60, y0 + 110),
+        fill=(120, 230, 140, 255) if on else (150, 150, 150, 255),
+    )
     if on:
         for j in range(4):
             ph = (lt * 1.2 + j / 4) % 1
             yy = y0 + h + 10 + ph * 300
             a = int(220 * math.sin(ph * math.pi))
-            pts = [(x0 + 120 + j * 150 + 18 * math.sin(i / 3 + lt * 5), yy + i * 8) for i in range(12)]
-            d.line(pts, fill=(255, 150, 80, a), width=9)
-        if lt < 0.9:
-            chip(lay, "ピッ", x0 + w - 40, y0 - 30, (lt - 0.25) / 0.15, (70, 120, 200))
+            pts = [
+                (x0 + 120 + j * 150 + 18 * math.sin(i / 3 + lt * 5), yy + i * 8)
+                for i in range(12)
+            ]
+            d.line(pts, fill=(245, 103, 39, a), width=15)
     g.alpha_composite(lay)
 
 
-def draw_float(g, lt):
-    """XRグラスの大画面（仮）：ふとんの上に、光る大きな画面がうかぶ。"""
-    u = back(min(1.0, lt / 0.3))
-    if u < 0.02:
-        return
-    cx, cy, w, h = 540, 615, int(860 * u), int(380 * u)
-    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    d.rounded_rectangle((cx - w // 2 - 22, cy - h // 2 - 22, cx + w // 2 + 22, cy + h // 2 + 22), 40, fill=(140, 200, 255, 90))
-    for i in range(h):
-        y = cy - h // 2 + i
-        c = (int(90 + 120 * i / h), int(160 + 60 * i / h), int(240 - 80 * i / h), 235)
-        d.line((cx - w // 2, y, cx + w // 2, y), fill=c)
-    d.polygon([(cx - w // 2, cy + h // 2), (cx - w // 6, cy), (cx + w // 10, cy + h // 2)], fill=(70, 150, 90, 235))
-    d.polygon([(cx - w // 10, cy + h // 2), (cx + w // 4, cy - h // 8), (cx + w // 2, cy + h // 2)], fill=(50, 120, 80, 235))
-    d.ellipse((cx + w // 4, cy - h // 3, cx + w // 4 + 80, cy - h // 3 + 80), fill=(255, 230, 140, 245))
-    g.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.6)))
+# 手元は、下端の切り口を手前の紙ぶとんに差し込む。座標は絵の幅に対する比率。
+# (画の幅, 注目する位置 x, y, 画面上の高さ)
+VIEWS = {
+    "L1": (1330, 0.51, 0.43, 960),
+    "L1+": (1780, 0.53, 0.43, 960),
+    "L2": (1120, 0.50, 0.53, 850),
+    "L2+": (1670, 0.72, 0.73, 947),
+    "L3": (1180, 0.5, 0.56, 880),
+    "L3+": (1770, 0.39, 0.47, 834),
+    "L4": (1210, 0.5, 0.46, 825),
+    "L4+": (1740, 0.5, 0.423, 816),
+    "L5": (1500, 0.51, 0.52, 855),
+    "L5+": (1970, 0.52, 0.55, 807),
+    "L6": (1090, 0.50, 0.49, 895),
+    "L6+": (1460, 0.41, 0.35, 746),
+    "L7": (1100, 0.5, 0.51, 858),
+    "L7+": (1370, 0.60, 0.62, 937),
+    "L8": (1090, 0.5, 0.44, 870),
+    "L9": (1150, 0.5, 0.49, 860),
+    "L9+": (1740, 0.65, 0.47, 845),
+}
 
 
-def draw_hand(g, key, lt):
-    im = Image.open(os.path.join(CUT, f"{key}.png")).convert("RGBA")
-    k = 1100 / im.width
-    im = im.resize((1100, int(im.height * k)), Image.LANCZOS)
-    g.alpha_composite(im, ((W - im.width) // 2, 1400 - im.height))
+@lru_cache(None)
+def hand_image(key):
+    im = Image.open(os.path.join(CUT, key + ".png")).convert("RGBA")
+    # 紙のふちと落ち影。元の切り抜きは変えない。
+    alpha = im.getchannel("A")
+    rim = alpha.filter(ImageFilter.MaxFilter(13))
+    layer = Image.new("RGBA", im.size, (78, 47, 37, 0))
+    layer.putalpha(rim.filter(ImageFilter.GaussianBlur(12)).point(lambda p: p * 0.58))
+    layer.paste(INK, (0, 0, *im.size), rim.filter(ImageFilter.MaxFilter(5)))
+    layer.paste(CREAM, (0, 0, *im.size), rim)
+    layer.alpha_composite(im)
+    return layer.convert("RGBa")
 
 
-def draw_sum(g, lt):
-    props = [SH.prop_for(k, lt, True) for k in range(1, 6)]
-    pos = [(130, 360), (335, 360), (540, 360), (745, 360), (950, 360)]
-    for k, (pr, (x, y)) in enumerate(zip(props, pos)):
-        u = back(min(1.0, max(0.0, (lt - 0.12 * k) / 0.3)))
-        if u <= 0.02:
-            continue
-        if k == 0:
-            pr = pr.rotate(90, expand=True)
-        hgt = 200 * u
-        kk = hgt / pr.height
-        if pr.width * kk > 190:
-            kk = 190 / pr.width
-        SH.place(g, pr, x, y + 100 + 5 * math.sin(lt * 2 + k), pr.height * kk)
-        lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
-        d = ImageDraw.Draw(lay)
-        d.ellipse((x - 30, y - 150 - 30, x + 30, y - 150 + 30), fill=(226, 64, 70, 255), outline=(*SH.PAPER, 255), width=4)
-        d.text((x, y - 150), str(k + 1), font=font(22, 900), fill=(255, 255, 255, 255), anchor="mm")
-        g.alpha_composite(lay)
+@lru_cache(None)
+def quilt(cable):
+    # 既存のかけぶとんの丸い上辺を手前に重ねる。
+    im = still("none_w").crop((0, 1350, W, 1755)).resize((W, 550)).convert("RGBA")
+    a = Image.new("L", im.size)
+    edge = [
+        (x, int(42 + (18 if cable else 95) * ((x - 510) / 570) ** 2)) for x in range(W)
+    ]
+    ImageDraw.Draw(a).polygon(edge + [(W, 550), (0, 550)], fill=255)
+    im.putalpha(a)
+    ImageDraw.Draw(im).line(edge, fill=INK, width=7)
+    return im
 
 
-# ---------- 字幕・帯 ----------
-_CAPF = {}
+def draw_hand(g, key, kind, lt, u):
+    im = hand_image(key.rstrip("+"))
+    w, fx, fy, y = VIEWS[key]
+    w *= 1 + (0.11 if key == "L8" else 0.042) * u
+    x0 = min(0, max(W - w, 540 - fx * w))
+    y0 = y - fy * w
+    height = w * im.height / im.width
+    cable = key.startswith(("L2", "L7"))
+    if cable:
+        # 電池の下端とスマホにつながる線を、ふとんのふちより上に出す。
+        y0 = 1436 - height
+    elif not key.startswith("L5"):
+        y0 = max(y0, 1540 - height)
+    if key.startswith("L5"):
+        y0 = min(0, y0)
+    k = w / im.width
+    box = (-x0 / k, -y0 / k, (W - x0) / k, (H - y0) / k)
+    g.alpha_composite(
+        im.transform((W, H), Image.EXTENT, box, Image.BILINEAR).convert("RGBA")
+    )
+    g.alpha_composite(quilt(cable), (0, 1370))
+    if key.startswith("L1"):
+        for i, s in enumerate(("32℃", "36℃", "42℃")):
+            if key.endswith("+") or lt >= i * 0.28:
+                label(g, 262 + 278 * i, 467, s, [(174, 96, 44), (199, 89, 42), RED][i])
+    if key == "L3+":
+        # 留めるボタンのまわりに短い線を出す。
+        x, y = x0 + 0.238 * w, y0 + 0.466 * w
+        if 0.03 < lt < 0.55:
+            for i in range(3):
+                a = -2.25 + 0.68 * i
+                ImageDraw.Draw(g).line(
+                    [
+                        (x + math.cos(a) * r, y + math.sin(a) * r)
+                        for r in (66, 88 + 38 * math.sin(lt * 6))
+                    ],
+                    fill=RED,
+                    width=11,
+                )
+    if kind == "dial":
+        # 写真のダイヤルの外を目印が動く。表示は設定温度の例。
+        x, y = x0 + 0.641 * w, y0 + 0.551 * w
+        r = 0.092 * w
+        angle = 147 + 145 * ease(u)
+        d = ImageDraw.Draw(g)
+        d.arc((x - r, y - r, x + r, y + r), 131, angle, fill=YEL, width=13)
+        label(g, 290, 517, f"{18 + round(4 * ease(u))}℃")
 
 
-def cap_font(size):
-    if size not in _CAPF:
-        _CAPF[size] = ImageFont.truetype(os.path.join(FONTS, "MPLUSRounded1c-ExtraBold.ttf"), size)
-    return _CAPF[size]
+@lru_cache(None)
+def choices():
+    bar = Image.new("RGBA", (W, 350))
+    d = ImageDraw.Draw(bar)
+    for i, name in enumerate(["抱き枕", "ポッケ", "スタンド", "グラス", "ハブ4"], 1):
+        x = 124 + (i - 1) * 208
+        d.rounded_rectangle(
+            (x - 99, 44, x + 99, 317), 28, fill=CREAM, outline=INK, width=4
+        )
+        place(bar, product(i), x, 166, 190, 164)
+        d.ellipse((x - 39, 6, x + 39, 84), fill=RED, outline=CREAM, width=4)
+        center(d, x, 42, str(i), 50, "white")
+        center(d, x, 273, name, 40)
+    return bar
 
 
-CAP_SIZE, CAP_SW, CAP_Y = 100, 7, 0.68
-YEL = (255, 222, 60)
-KEYWORDS = {"寝落ちしても安心", "コンセントはいらない", "スマホが使える", "はさむだけ", "手で持たなくていい", "目の前が大画面", "たった63グラム", "いらない", "部屋をあっためておける"}
+def camera(im, z, cx=0.5, cy=0.5):
+    x, y = W * cx * (1 - 1 / z), H * cy * (1 - 1 / z)
+    return im.transform(
+        (W, H), Image.EXTENT, (x, y, x + W / z, y + H / z), Image.BILINEAR
+    ).convert("RGBA")
 
 
-def text(g, xy, s, f, fill=(255, 255, 255), stroke=(20, 20, 24), sw=4):
-    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    sh = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((xy[0] + 2, xy[1] + 4), s, font=f, fill=(0, 0, 0, 170), anchor="mm", stroke_width=sw + 3, stroke_fill=(0, 0, 0, 170))
-    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
-    ImageDraw.Draw(lay).text(xy, s, font=f, fill=(*fill, 255), anchor="mm", stroke_width=sw, stroke_fill=(*stroke, 255))
-    g.alpha_composite(lay)
+@lru_cache(None)
+def backdrop():
+    return still("none_w").filter(ImageFilter.GaussianBlur(10))
 
 
-def cap_now(t):
-    for i, L in enumerate(LINES):
-        end = L["start"] + L["dur"] + 0.3
-        if i + 1 < len(LINES):
-            end = min(end, LINES[i + 1]["start"])
-        if not (L["caps"][0]["t"] - 0.03 <= t < end):
-            continue
-        k = max(j for j, c in enumerate(L["caps"]) if c["t"] - 0.03 <= t)
-        return L["caps"][k]["text"]
-    return None
-
-
-def caption(g, t):
-    s = cap_now(t)
-    if not s:
-        return
-    f = cap_font(CAP_SIZE)
-    while f.getlength(s) > W - 100 and f.size > 48:
-        f = cap_font(f.size - 4)
-    text(g, (W // 2, int(H * CAP_Y)), s, f, fill=YEL if any(k in s for k in KEYWORDS) else (255, 255, 255), stroke=(14, 14, 16), sw=CAP_SW)
-
-
-TOPBAR = ("～布団から出れない時の～", "便利グッズ5選")
-
-
-def topbar(g):
-    lay = Image.new("RGBA", g.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    y0, lh = 200, 84
-    y1 = y0 + 24 + lh * 2
-    d.rectangle((0, y0, W, y1), fill=(16, 16, 20, 155))
-    d.rectangle((0, y0, W, y0 + 5), fill=(236, 140, 80, 225))
-    d.rectangle((0, y1 - 5, W, y1), fill=(236, 140, 80, 225))
-    f = cap_font(72)
-    for k, s_ in enumerate(TOPBAR):
-        d.text((W // 2, y0 + 12 + lh * k + lh // 2), s_, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(14, 14, 16, 255))
-    g.alpha_composite(lay)
-
-
-def note(g):
-    text(g, (W // 2, H - 60), SH.S.NOTE, cap_font(30), sw=3)
-
-
-# ---------- 1コマ ----------
 def frame(t):
-    idx, s = shot_at(t)
+    _, s = shot_at(t)
     lt = t - s["t0"]
-    u = min(1.0, lt / max(0.3, s["t1"] - s["t0"]))
+    u = min(1, lt / (s["t1"] - s["t0"]))
     kind, arg, n = s["kind"], s["arg"], s["n"]
-    if kind == "still":
-        g = kenburns(still(arg), u, idx).convert("RGBA")
-    elif kind == "stillz":                                    # 同じ画の、顔への寄り
-        g = kenburns(still(arg), u, idx, 1.28, 1.34).convert("RGBA")
-    elif kind == "float":
-        g = kenburns(still(arg), u, idx).convert("RGBA")
-        draw_float(g, lt)
+    if kind in ("room", "close"):
+        z = 1.38 if kind == "close" else 1.04
+        g = camera(still(arg), z + 0.055 * u, cy=0.69)
     elif kind == "page":
-        g = kenburns(blurred("none_w"), u, idx, 1.04, 1.06).convert("RGBA")
-        draw_page(g, arg, lt)
-    elif kind == "prop":
-        g = kenburns(still("none_d"), u, idx, 1.0, 1.05).convert("RGBA")
-        draw_prop(g, arg[0], arg[1], lt, idx)
-    elif kind == "hand":
-        g = kenburns(still("none_d"), u, idx, 1.0, 1.05).convert("RGBA")
-        draw_hand(g, arg, lt)
+        g = backdrop().convert("RGBA")
+        card = page(n)
+        g.alpha_composite(
+            card,
+            (
+                (W - card.width) // 2,
+                785 - card.height // 2 + round(24 * (1 - ease(min(1, lt / 0.2)))),
+            ),
+        )
+        price(g, n)
+    elif kind in ("hand", "dial"):
+        g = still("none_w").convert("RGBA")
+        draw_hand(g, arg, kind, lt, u)
     elif kind == "ac":
-        g = kenburns(still("none_r"), u, idx).convert("RGBA")
+        g = camera(still("none_r"), 1.1 + 0.04 * u)
         draw_ac(g, lt)
-    else:                                                     # sum
-        g = kenburns(still("I9_w"), u, idx, 1.0, 1.05).convert("RGBA")
-        draw_sum(g, lt)
-    if kind != "sum":
-        topbar(g)
+    elif kind == "sum":
+        g = camera(still("I9_w"), 1 + 0.04 * u)
+        g.alpha_composite(choices(), (0, 110))
+    else:
+        g = camera(still("none_d"), 1.03 + 0.03 * u)
+        draw_prop(g, arg, kind, lt, u)
     if n:
-        SH.number_badge(g, n, 1.0, (130, 500))
-    if kind == "page":
-        it = SH.ITEMS[arg]
-        if lt > 0.15:
-            SH.price_line(g, it, 1400)
-        note(g)
-    caption(g, t)
+        g.alpha_composite(topbar(n), (0, 105))
+    cap_y = 1392 if kind in ("hand", "dial") else 1258
+    if kind == "hand" and arg.startswith(("L2", "L7")):
+        cap_y = 1435
+    g.alpha_composite(caption(cap_now(t)), (0, cap_y))
     return g.convert("RGB")
 
 
 def render(tmp):
     os.makedirs(tmp, exist_ok=True)
-    nfr = int(round(TOTAL * FPS))
+    nfr = round(TOTAL * FPS)
     sh = os.environ.get("SHARD")
     for i in range(nfr):
         p = os.path.join(tmp, f"c_{i:05d}.jpg")
@@ -435,6 +520,27 @@ def render(tmp):
     return nfr
 
 
+def music(n):
+    """小さな鍵盤の和音。声の合間にも強い音を置かない。"""
+    out = np.zeros(n)
+    beat = 0.5
+    chords = [(48, 64, 67, 71), (45, 60, 64, 67), (41, 60, 64, 69), (43, 59, 62, 69)]
+    t = np.arange(SR) / SR
+    for j in range(math.ceil(TOTAL / beat)):
+        chord = chords[(j // 4) % len(chords)]
+        for i in [(0, 1, 2), (3,), (0, 2), (1,)][j % 4]:
+            a = round(j * beat * SR)
+            p = 2 * math.pi * 440 * 2 ** ((chord[i] - 69) / 12) * t
+            tone = (
+                (np.sin(p) + 0.21 * np.sin(2 * p) + 0.06 * np.sin(3 * p))
+                * (1 - np.exp(-100 * t))
+                * np.exp(-5 * t)
+            )
+            out[a : a + SR] += tone[: n - a] * (0.036 if i else 0.049)
+    out[-SR:] *= np.linspace(1, 0, SR)
+    return out
+
+
 def mix():
     n = int(TOTAL * SR)
     voice = np.zeros(n)
@@ -442,12 +548,8 @@ def mix():
         x = HC.read_wav(L["wav"])
         a = int(L["start"] * SR)
         m = min(n - a, len(x))
-        voice[a:a + m] += x[:m]
-    bgm = make_bgm2.make(TOTAL, hits=())
-    bgm = bgm[:n] if len(bgm) >= n else np.concatenate([bgm, np.zeros(n - len(bgm))])
-    env = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
-    duck = 1 - 0.35 * np.clip(env * 3, 0, 1)
-    out = HC.limiter(voice + bgm * 0.5 * duck)
+        voice[a : a + m] += x[:m]
+    out = HC.limiter(voice + music(n))
     return HC.loudness_to(out, -14.0)
 
 
@@ -463,20 +565,61 @@ def main(out):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "c_%05d.jpg"), "-i", wp,
-                    "-frames:v", str(nfr), "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-framerate",
+            str(FPS),
+            "-i",
+            os.path.join(tmp, "c_%05d.jpg"),
+            "-i",
+            wp,
+            "-frames:v",
+            str(nfr),
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "17",
+            "-maxrate",
+            "7M",
+            "-bufsize",
+            "14M",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-ar",
+            "44100",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            out,
+        ],
+        check=True,
+    )
     print("wrote", out)
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--test":
-        S_ = "/tmp/claude-0/s/472038201879/scratchpad/mi"
+        S_ = os.environ.get("TMPDIR", "/tmp")
         ts = [float(x) for x in sys.argv[2].split(",")]
-        m = Image.new("RGB", (len(ts) * 270 if len(ts) <= 8 else 8 * 270, 480 * ((len(ts) + 7) // 8)))
+        m = Image.new(
+            "RGB",
+            (len(ts) * 270 if len(ts) <= 8 else 8 * 270, 480 * ((len(ts) + 7) // 8)),
+        )
         for j, t in enumerate(ts):
             im = frame(t).resize((270, 480))
-            ImageDraw.Draw(im).text((5, 5), f"{t:.1f} {shot_at(t)[1]['kind']}", fill=(255, 0, 0))
+            ImageDraw.Draw(im).text(
+                (5, 5), f"{t:.1f} {shot_at(t)[1]['kind']}", fill=(255, 0, 0)
+            )
             m.paste(im, ((j % 8) * 270, (j // 8) * 480))
         m.save(f"{S_}/v2test.jpg")
         print(len(SHOTS), "shots", [round(s["t1"] - s["t0"], 2) for s in SHOTS])

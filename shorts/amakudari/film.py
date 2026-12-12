@@ -378,6 +378,179 @@ def a04_home(nf):
     impact(pos, hit, 2.6, 0.85)
 
 
+def a05_diet(nf):
+    r = random.Random(105)
+    speaker = guy(50, giin(r), [("hold", "neutral"), ("up", "happy"), ("wave", "happy")],
+                  lambda f: 0 if f < 56 else 1+(f//13)%2, nf)
+    drive(speaker, lambda f: (0, 6.22, 0), nf, 180, every=nf)
+    for i in range(6):
+        x = (i-2.5)*1.22
+        person((x, 8.02, 1.2), 180, seed=51+i, pose="sit", look=giin(r, "surprised"), arms="cheek")
+    spots = UF.chamber()
+    for i, (x, y, z, row) in enumerate(spots[:30]):
+        if abs(x) > 1.7:
+            person((x, y, z+0.37), UF.face_to((x, y), (0, 6)), seed=60+i%4, pose="sit",
+                   look=L(UF.ELDER, face="neutral"), arms="hold")
+    sign = link("議員の札")
+    label("新設", ["新しい団体", "1000個"], ZERO, 1.92, 0.81, sign, fg=(160, 19, 17))
+    for f, z, scale in ((1, 0.5, 0.0001), (54, 0.5, 0.0001), (61, 0.99, 1.08), (66, 0.9, 1)):
+        key(sign, f, (0, 5.12, z), scale=scale)
+    cam = (0.26, 1.45, 1.84)
+    say("答弁", "天下り先を\n増やします", (0, 5.7, 2.34), 40, nf+1, cam, 0.85, nf)
+    dolly(40, (-1, -3, 4.9), (0, -0.65, 3.45), (0, 5.8, 1.55), 25)
+    dolly(nf, cam, (-0.22, 1.05, 1.6), (0, 5.8, 1.54), 26, first=41)
+    fill((0, 3, 4), (0, 6, 1.5), power=305, size=4)
+    for i, x in enumerate((-1.48, 1.48, -2.68, 2.68)):
+        land(seat((x, 6.15, 0), yaw=-x*0.15), 123+i*14, 8, 43)
+
+
+def a06_anger(nf):
+    r = random.Random(106)
+    signs = [("降らせるな！",), ("税金で椅子を", "買うな"), ("顧問は", "いらない")]
+    for i, lines in enumerate(signs):
+        x = (i-1)*1.82
+        p = person((x, 0.62 if x else 0, 0.02), 180+6*x, seed=70+i, look=worker(r, "shout", True, True), arms="up")
+        jump_keys(p, 1, nf, 19+i, 0.24, 5*i)
+        for side in (-1, 1):
+            W.box((0.42*side, -0.07, 2.04), (0.045, 0.054, 0.59), W.mat("棒", (0.45, 0.21, 0.08))).parent = p
+        label("抗議"+str(i), lines, (0, -0.12, 2.63), 1.76, 0.85, p, (255, 251, 237), (163, 8, 18), (193, 22, 18))
+    for i in range(18):
+        x = (i%9-4)*1.02
+        p = person((x, 2.5+1.5*(i//9), 0.02), 180+r.uniform(-24, 24), seed=80+i,
+                   look=worker(r, "angry", band=i%2==0), arms="wave", alt="up", nf=nf)
+        jump_keys(p, 1, nf, 17+i%5, 0.36, 3*i)
+    crossing()
+    dolly(nf, (0.1, -7.52, 1.25), (-0.2, -6.55, 1.5), (0, 0, 2.36), 25, to=(0, 0, 2.15))
+    fill((0, -3, 4), (0, 0, 2), power=365, size=5)
+    for i in range(21):
+        land(seat(((i%5-2)*1.95, 6+i//5*2, 0.02), 1.24, r.uniform(-0.4, 0.4)), 62+i*8, 17, 68)
+
+
+def a07_space(nf):
+    rocket = KF.rocket("火星行き", (0.85, 0.035, 0.04), ADVISER, nf, seed=100)
+    # 機首を右上に、積み荷は手前側に向ける。
+    for f in range(1, nf+2, 2):
+        t = (f-1)/FPS
+        key(rocket, f, (-22+43*t, 0, 30+62*t-3.4*t*t), (pi/2, 0.53+0.09*t, 0), 5.3)
+    flame = bpy.data.materials["rk_flame"].node_tree.nodes["Principled BSDF"]
+    flame.inputs["Base Color"].default_value = (0.16, 0.025, 0.003, 1)
+    flame.inputs["Emission Strength"].default_value = 2.3
+    for y in (-2.4, 1.6):
+        seat((0, y, 1.02), 1.56, parent=rocket).rotation_euler.x = -pi/2
+    UF.space_set(earth_z=-900)
+    mars = (165, 26, 110)
+    red = W.mat("火星", (0.72, 0.089, 0.026), emit=(0.57, 0.052, 0.016), emit_strength=0.28)
+    F._ball(53, mars, red, sub=4)
+    r = random.Random(107)
+    spots = []
+    for i in range(26):
+        d = Vector((r.uniform(-1, 1), -1, r.uniform(-1.2, 1.2))).normalized()
+        spots.append((*tuple(Vector(mars)+48*d), r.uniform(6, 10), (1, 1, 1)))
+    C.multi_ball(spots, W.mat("赤土", (0.47, 0.052, 0.019)), "岩山", sub=2)
+    white = W.mat("白い基地", (0.85, 0.88, 0.94), emit=(0.6, 0.78, 1), emit_strength=0.25)
+    for x in (-26, 0, 26):
+        z = 159 if not x else 152
+        F._ball(17 if not x else 12, (165+x, 26, z), white, sub=3)
+        F._cyl(12, 12, 3, (165+x, 26, z+2), W.mat("基地の窓", (0.02, 0.09, 0.24)), verts=32)
+    for x in (153, 177):
+        W.box((x, 8, 173), (1, 1, 34), white)
+    label("火星", ["火星", "天下り機構"], (165, 7, 195), 76, 32, bg=(19, 54, 116), fg=(255, 247, 200))
+    # 土星のしまは緯度ごとに色を変える。
+    sat = (530, 0, 126)
+    planet = F._ball(52, sat, W.mat("土星", (0.85, 0.54, 0.24)), sub=5)
+    for i, col in enumerate(((0.66, 0.32, 0.13), (0.99, 0.74, 0.43))):
+        planet.data.materials.append(W.mat("しま"+str(i), col))
+    for poly in planet.data.polygons:
+        poly.material_index = (0, 0, 1, 0, 2, 2, 0, 1)[int(poly.center.z/6)%8]
+    fill((390, -140, 230), sat, power=120000, size=95)
+    fill((35, -99, 155), mars, power=66000, size=80)
+    PF.track_cam(lambda f: lerp((-10, -133, 50), (147, -157, 163), smooth(f/88)),
+                 lambda f: lerp((-10, 0, 50), (147, 0, 156), smooth(f/88)), 1, 105, 24)
+    dolly(152, (535, -310, 177), (510, -265, 162), sat, 22, first=106)
+    dolly(nf, (492, -169, 119), (561, -149, 119), (530, -83, 108), 28, first=153)
+    plane = link("輪の傾き", pos=sat)
+    plane.rotation_euler = (0.23, -0.17, 0)
+    ring = link("回る輪", parent=plane)
+    key(ring, 1, rot=ZERO)
+    key(ring, nf, rot=(0, 0, 2.8))
+    for i in range(32):
+        a = 2*pi*i/32
+        seat((82*cos(a), 82*sin(a), 0), 12, a+pi/2, ring)
+
+
+def a08_return(nf):
+    r = random.Random(108)
+    for i, x in enumerate((-2.7, -1.52, 1.56, 2.68)):
+        p = person((x, 0.5, 0), -x*10, seed=110+i, look=worker(r, "surprised"), arms="brow", alt="up", nf=nf)
+        p.rotation_euler.x = 0.39
+    crossing(night=True)
+    C.point_light((0, 2, 4), 440, (1, 0.45, 0.17), 2)
+    fill((0, -4, 4), (0, 2, 3), power=470, col=(0.4, 0.54, 1), size=6)
+    dolly(nf, (0, -7, 0.44), (0, -4.6, 0.72), (0, 2, 4.42), 23, to=(0, 2, 5.5))
+    stars = [(r.uniform(-70, 70), 75, r.uniform(19, 125), r.uniform(0.06, 0.22), (1, 1, 1)) for _ in range(350)]
+    C.multi_ball(stars, W.mat("星", (0.1, 0.12, 0.25), emit=(0.7, 0.83, 1), emit_strength=2.1), "星空")
+    parts = []
+    for i, x in enumerate((-0.32, 0, 0.32)):
+        length = (4.3, 7.5, 3.8)[i]
+        col = (1, 0.55, 0.04) if i==1 else (1, 0.095, 0.009)
+        mat = W.mat("尾"+str(i), (0.13, 0.014, 0.002), emit=col, emit_strength=2.3)
+        parts.append(F._cyl(0.38, 0.008, length, (x, 0.32, 0.94+length/2), mat, verts=9))
+        for j in range(9):
+            parts.append(F._ball(r.uniform(0.02, 0.09), (x+r.uniform(-0.55, 0.55), 0.24, r.uniform(2.2, 7.8)), mat, sub=1))
+    tail = F._join(parts, "火の尾")
+    for i in range(27):
+        near = i in (0, 1, 2)
+        x = (-1, 1.2, 0)[i] if near else r.uniform(-11, 11)
+        y = 3 if near else r.uniform(10, 27)
+        f0 = (41, 105, 151)[i] if near else r.randrange(4, 204)
+        root = seat(ZERO, 1.56 if near else 1.17)
+        link("流れ星", tail, root)
+        for f in range(1, nf+3, 3):
+            dz = (f0-f)*0.22
+            key(root, f, (x+0.43*dz, y, (6 if near else 13)+dz), (0.05, 0.41, 0.13*sin(i+f/17)))
+
+
+def a09_tanaka(nf):
+    r = random.Random(109)
+    hit = 79
+    for i in range(6):
+        s = (-1)**i
+        x, y = s*(1.08+0.28*(i//2)), 1.5+1.03*(i//2)
+        p = guy(120+i, worker(r), [("pray", "happy"), ("hold", "happy"), ("cheek", "surprised")],
+                lambda f: (f//4)%2 if f<hit else 2, nf)
+        drive(p, lambda f: (x, y, 0), nf, 180, rot_fn=lambda f: (0.2*smooth(f/48)*(1-smooth((f-hit)/13)), 0, pi-s*0.9))
+    tanaka = guy(130, RETIRED, [("wave", "happy"), ("hold", "surprised"), ("head", "worried")],
+                 lambda f: 0 if f<57 else 1 if f<92 else 2, nf, pose="sit")
+    chair = BF.chair(0, 1.48, "事務いす")
+    chair.rotation_euler.z = pi
+    tanaka.parent = chair
+    tanaka.location.z = 0.385
+    for f, z in ((1, 0), (45, 0), (57, 0.07), (69, 0.26), (72, 0.26), (76, 0.18), (79, 0), (81, 0.035), (84, 0)):
+        key(chair, f, (0, 1.48, z))
+    BF.office(seed=7)
+    label("定年", ["おつかれさまでした"], (0, 4.05, 2.37), 3.3, 0.5, fg=(176, 31, 30))
+    cam = (0.23, -1.85, 1.23)
+    say("あれ", "あれ？", (0, 1.34, 1.96), 92, nf+1, cam, 0.5, nf)
+    dolly(nf, (-0.45, -3.26, 1.38), cam, (0, 1.55, 1.07), 24, to=(0, 1.47, 1.02))
+    fill((0, -1, 2.3), (0, 1.5, 1.2), power=130, size=4)
+    impact((0, 1.48, 0), hit, size=0.39)
+
+
+def a10_home(nf):
+    wife = guy(140, WIFE, [("hold", "happy"), ("wave", "happy"), ("cheek", "surprised")],
+               lambda f: 0 if f<29 else 1 if f<93 else 2, nf)
+    drive(wife, lambda f: (-0.58, 1.93, 0), nf, 141, every=nf)
+    t = guy(141, RETIRED, [("hold", "worried"), ("head", "worried"), ("hold", "happy")],
+            lambda f: 0 if f<93 else 1 if f<151 else 2, nf, pose="sit")
+    drive(t, lambda f: (0.49, 2.55, 0.325), nf, 207, every=nf)
+    UF.home_set()
+    cam = (0.02, -1.38, 1.41)
+    say("妻", "あなたも どこか\n降りてきなさいよ", (-0.42, 1.69, 2.16), 31, 92, cam, 0.68, nf, (255, 239, 230))
+    say("雨", "…空から降るのは\n雨だけでいい", (0.39, 2.04, 2.02), 96, nf+1, cam, 0.75, nf)
+    dolly(nf, (-0.18, -1.66, 1.55), cam, (0, 2, 1.47), 28, to=(0.09, 2, 1.37))
+    fill((0, -0.5, 2.2), (0, 2, 1.4), power=80, size=3, col=(1, 0.86, 0.7))
+
+
 def main():
     name, out = sys.argv[1:3]
     step, first, last = (list(map(int, sys.argv[3:])) + [None]*3)[:3]

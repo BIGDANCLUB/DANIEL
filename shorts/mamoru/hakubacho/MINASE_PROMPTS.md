@@ -601,3 +601,23 @@ She is happily using these items (draw them close to the real products): a long 
 Pose: a bright, happy, cozy smile with one eye closed in a cheerful wink, her right hand making a peace sign beside her face, as if saying "I'm totally fine staying in bed!".
 Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background around her and the bed (no room, no wall, no window, no floor), no text, no other people, no ground shadow.
 ```
+
+### MI-002 冒頭タイトル用（H03・H04、1枚ずつ別に出す）「朝、起きられない時の便利グッズ5選」
+本編と同じパジャマ（くすんだ青のもこもこ、白いパイピング）。三面図と表I（パジャマ）を参考画像にする。まわりは白、ベッド・ふとん・枕は絵に入れてよい。胸の谷間なし、腕で胸を隠さない。
+
+**H03（困る：あと5分…）**
+```
+Use the attached images as the exact reference (character sheet for her face and hair, the pajama illustration for her outfit and the art style). Draw ONE illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings), wearing the soft dusty-blue fleece pajama top with long sleeves, a rounded collar and white piping, exactly as in the reference. No cleavage. Very cute and charming.
+Framing: vertical image, she is lying in bed in the morning, seen from the front and slightly above: her head on a white pillow, a thick plain white fluffy duvet pulled up to her shoulders, the duvet and pillow filling the lower part of the image. Her hair is a little messy from sleep.
+Pose: eyes almost closed and sleepy, a drowsy, slightly grumpy pout, as if mumbling "just five more minutes...". One arm reaches out from under the duvet toward a small plain white alarm clock on the edge of the pillow that is ringing (small motion lines around it), her palm about to press it.
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background around her and the bed (no room, no wall, no window, no floor), no text, no numbers, no logos, no other people, no ground shadow.
+```
+
+**H04（解決：すっきり起きた）**
+```
+Use the attached images as the exact reference (character sheet for her face and hair, the pajama illustration for her outfit and the art style). Draw ONE illustration of the same original character, Minase (19-year-old Japanese university student, slim, long straight glossy black hair to the waist with straight bangs, dark grey eyes, small blue diamond drop earrings), wearing the soft dusty-blue fleece pajama top with long sleeves, a rounded collar and white piping, exactly as in the reference, with matching pajama pants. No cleavage. Very cute and charming.
+Framing: vertical image, full body, seen from the front: she is sitting on the edge of her bed with a plain white fluffy duvet pushed back behind her, both bare feet resting on a flat square grey mat on the floor.
+She is using these items (simple and close to real products): she holds a white mug of steaming hot water with both hands at chest height (not covering her chest); beside her on a small bedside shelf there is a white bottle-shaped portable electric kettle and a small white bedside alarm clock glowing with a soft warm light.
+Pose: fully awake and refreshed, a bright happy smile with one eye closed in a cheerful wink, as if saying "Good morning! I got up on time!".
+Style: clean anime illustration, clear dark outlines, soft cel shading, plain pure white background around her, the bed and the shelf (no room, no wall, no window), no text, no numbers, no logos, no other people, no ground shadow.
+```

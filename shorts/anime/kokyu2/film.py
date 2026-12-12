@@ -91,7 +91,7 @@ def portrait(kind, full):
     a.look(1, 7, 1, 3)
     L.box(None, (0, 1, 1), (9, 0.1, 7), "417175")
     L.box(None, (0, 0, -0.04), (9, 9, 0.08), "stone")
-    loc, at, lens = view((0, 0, (0.925 if full else 1.45) * a.scale), (2.11 if full else 0.765) * a.scale, 6, 5, 65)
+    loc, at, lens = view((0, 0, (0.925 if full else 1.495) * a.scale), (2.11 if full else 0.55) * a.scale, 6, 5, 65)
     K.W.camera(loc, at, lens)
     L.light()
 
@@ -117,7 +117,7 @@ def s01_house(nf):
 
 def s02_intruder(nf):
     L.garden()
-    a = Actor("thief", -0.41, 1.35, 16, "angry")
+    a = Actor("thief", -0.41, 1.35, 16, "angry", grips=(1,))
     P.bundle(a)
     a.walk(nf, 2.72, 23)
     for t, yaw in ((0, -42), (0.61, -27), (1.1, 26), (1.67, -12), (2.54, -23)):
@@ -139,7 +139,7 @@ def s03_wall(nf):
 
 def s04_labor(nf):
     L.garden()
-    a = Actor("maid", -0.21, 0.35, 0, "worry")
+    a = Actor("maid", -0.21, 0.35, 0, "worry", grips=(-1, 1))
     b = Actor("maid", 0.64, 1.37, -4, "worry")
     for s in (-1, 1):
         bucket = P.bucket(a, s)
@@ -168,7 +168,7 @@ def entry():
 def s05_men(nf):
     entry()
     for i, x in enumerate((-0.285, 0.408)):
-        a = Actor("porter", x, 2 + i * 0.96)
+        a = Actor("porter", x, 2 + i * 0.96, grips=(-1, 1) if i else ())
         if i:
             for s in (-1, 1):
                 P.bucket(a, s)
@@ -242,7 +242,7 @@ def s10_rank(nf):
         for i in range(6):
             f = 1 + i * 10
             a.look(f, -s * (12 + 10 * sin(i * 2)), i % 2 * 7, -s * 4, 5)
-            a.reach(-s, f, (-s * 0.25, -0.361, 1.174 + 0.117 * (-1) ** i * s), (-s * 0.26, -0.112, 1.066))
+            a.reach(-s, f, (-s * 0.156, -0.262, 1.174 + 0.117 * (-1) ** i * s), (-s * 0.199, -0.084, 1.045))
     # 別セットへカット。四宮の前には階段状に女官が並ぶ
     L.ranks(120, fr(at(17)), fr(at(18)))
     cut = at(17) - 0.06
@@ -278,7 +278,7 @@ def dining():
 def s11_poison(nf):
     dining()
     P.soup()
-    a = Actor("rival", expression="angry")
+    a = Actor("rival", expression="angry", grips=(1,))
     a.look(1, -23)
     a.look(32, 17, 7)
     a.look(nf, -8, 21)
@@ -292,10 +292,10 @@ def s11_poison(nf):
     )
 
 
-def tasters():
+def tasters(spoon=False):
     dining()
     P.soup()
-    a = Actor("maid")
+    a = Actor("maid", grips=(-1,) if spoon else ())
     b = Actor("herbal", 0.491, 0.309, -26)
     b.look(1, -15, 9)
     b.look(52, -8, 21, -4)
@@ -303,11 +303,13 @@ def tasters():
 
 
 def s12_taster(nf):
-    a, _ = tasters()
+    a, _ = tasters(True)
     beat = fr(at(21) + 1.096)
     P.spoon(a, beat)
-    for f, nod in ((1, 14), (beat - 7, 4), (beat + 1, 2), (beat + 13, 8), (nf, 2)):
+    for f, nod in ((1, 14), (beat - 7, 4), (beat + 1, 10), (beat + 13, 8), (nf, 2)):
         a.look(f, 0, nod)
+    for f, amount in ((beat - 9, 0), (beat, 1), (beat + 7, 1), (beat + 15, 0)):
+        K.key_loc(a.head, f, (0, -0.014 - 0.028 * amount, 1.525 - 0.015 * amount))
     camera(
         view((0, -0.23, 1.138), 1.197, -12, 12),
         view((0.112, 0, 1.456), 1.641, -5, 8),
@@ -332,8 +334,8 @@ def s13_miss(nf):
 def s14_apothecary(nf):
     L.garden()
     P.dining()
-    a = Actor("herbal")
-    b = Actor("chief", 0.661, 0.348, -36)
+    a = Actor("herbal", grips=(-1,))
+    b = Actor("chief", 0.661, 0.348, -36, grips=(-1,))
     b.look(1, -18, 15)
     b.look(fr(at(25)), 0, 8)
     b.look(nf, -8, 14, 0, 5)
@@ -343,21 +345,23 @@ def s14_apothecary(nf):
         z = 0.171 + x * x * 1.92
         K.key_loc(wheel, f, (x, 0, z))
         K.key_rot(wheel, f, (0, x / 0.11, 0))
-        a.reach(-1, f, (x / 0.921, -0.468, (z + 0.923) / 0.921), (-0.24, -0.243, 1.106))
+        a.reach(-1, f, (x / 0.921, -0.468, (z + 0.923) / 0.921), (-0.24, -0.243, 1.136), pose=(0, 0, 1.5))
     cut = at(25) - 0.24
     a.look(1, 0, 18)
     a.look(fr(cut) - 18, 0, 11)
     a.look(fr(cut) + 9, 35, 0)
     a.look(nf, 27, 12, 4, 4)
     # 役目を示す玉札を差し出す
-    hand = b.arms[-1][2]
+    hand = K.empty(parent=b.chest)
     for f, point in (
         (1, (-0.055, -0.23, 1.01)),
         (fr(cut), (-0.055, -0.23, 1.01)),
         (fr(at(25) + 0.45), (-0.23, -0.394, 1.217)),
         (nf, (-0.25, -0.403, 1.173)),
     ):
-        b.reach(-1, f, point, (-0.268, -0.154, 1.02))
+        b.reach(-1, f, point, (-0.268, -0.154, 1.02), pose=(0.09, -0.46, 0.38))
+        K.key_loc(hand, f, point)
+        K.key_rot(hand, f, (0, 0, 1.18))
     L.line(hand, [(0, 0, 0), (0, -0.065, -0.076)], 0.005, "gold")
     L.box(hand, (0, -0.065, -0.14), (0.092, 0.034, 0.143), "gold", 0.015)
     L.box(hand, (0, -0.086, -0.14), (0.074, 0.014, 0.127), "jade", 0.009)
@@ -374,7 +378,7 @@ def s14_apothecary(nf):
 
 def s15_silver(nf):
     dining()
-    a = Actor("herbal", expression="worry")
+    a = Actor("herbal", expression="worry", grips=(-1,))
     a.look(1, -9, 9)
     a.look(46, 6, 18, 6)
     P.spoon(a, 36, True)

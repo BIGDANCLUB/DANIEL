@@ -9,7 +9,7 @@ from landscape import ball, box, cyl, lathe, line, mat, ring, stroke
 
 def bucket(a, s):
     c = (0.35 * s, -0.195, 0.919)
-    a.reach(s, 1, c, (s * 0.267, -0.065, 1.019))
+    a.reach(s, 1, (c[0], c[1] + 0.023, c[2] + 0.034), (s * 0.267, -0.065, 1.019), pose=(0.4, 0, 0))
     p = K.empty(c, a.chest)
     line(p, [(0.166 * cos(i * pi / 20), 0, 0.207 * sin(i * pi / 20) - 0.199) for i in range(21)], 0.013, "wood")
     cyl(p, (0, 0, -0.53), 0.125, 0.303, "b8743a", 0.169)
@@ -27,7 +27,7 @@ def bucket(a, s):
 def parcel(a):
     p = a.chest
     for s in (-1, 1):
-        a.reach(s, 1, (s * 0.247, -0.337, 1.01))
+        a.reach(s, 1, (s * 0.261, -0.357, 1.017), (s * 0.30, -0.09, 1.014), pose=(0.15, s * 1.47, 0))
     box(p, (0, -0.355, 1.136), (0.459, 0.357, 0.33), "ae6334", 0.012)
     for s in (-1, 1):
         for h in (1.012, 1.265):
@@ -246,21 +246,17 @@ def vial(a, beat):
         K.key_loc(p, f, loc)
         K.key_rot(p, f, (0, angle, 0))
         x, y, z = loc
+        # 瓶の底と側面に掌を沿わせ、指も手首ごと傾ける。
         a.reach(
             1,
             f,
-            ((x + 0.187 * sin(angle)) / 0.98, (y + 0.035) / 0.98, (z + 0.187 * cos(angle)) / 0.98),
-            (0.322, -0.269, 1.173),
-        )
-    for i in range(3):
-        stroke(
-            p,
-            [
-                (0.032, 0.046, 0.169 + i * 0.012, 0.011),
-                (0.043, -0.025, 0.172 + i * 0.012, 0.011),
-                (0.013, -0.046, 0.178 + i * 0.012, 0.009),
-            ],
-            "ffceaa",
+            (
+                (x + 0.181 * sin(angle) + 0.056 * cos(angle)) / a.scale,
+                (y + 0.008) / a.scale,
+                (z + 0.181 * cos(angle) - 0.056 * sin(angle)) / a.scale,
+            ),
+            (0.322, -0.227, 1.195),
+            pose=(0, angle + pi / 2, 0),
         )
     spill(beat)
 
@@ -292,8 +288,8 @@ def spoon(a, beat, withdraw=False):
         K.show(bite, 1, beat + 6)
     for f, x, y, z in path:
         K.key_loc(q, f, (x, y, z))
-        a.reach(-1, f, (x - 0.204, y - 0.073, z + 0.019), (-0.279, -0.285, 1.129))
-    a.reach(1, 1, (0.254, -0.238, 0.987))
+        a.reach(-1, f, (x - 0.223, y - 0.053, z + 0.042), (-0.279, -0.285, 1.166), pose=(0.13, -0.13, -0.24))
+    a.reach(1, 1, (0.172, -0.158, 1.078), pose=(0.49, 1.22, -0.96))
 
 
 def herbs():

@@ -163,7 +163,7 @@ def mat(key):
     m = bpy.data.materials.get(name)
     if m:
         return m
-    c = rgb(key)
+    c = rgb(key.removeprefix("silk."))
     shiny = key in ("gold", "silver", "light", "pearl", "sea", "jade")
     m = K.mat(name, c, 0.29 if shiny else 0.58)
     m.cycles.emission_sampling = "NONE"
@@ -174,12 +174,12 @@ def mat(key):
     if key in ("lamp", "sun", "glint", "violet", "paper"):
         bs["Emission Color"].default_value = (*c, 1)
         bs["Emission Strength"].default_value = {"lamp": 0.65, "sun": 4, "glint": 2, "violet": 0.68, "paper": 0.23}[key]
-    if key in ("skin", "iris"):
+    if key in ("skin", "iris", "locks"):
         sh.link(sh.node("VertexColor", layer_name="tint").outputs[0], bs["Base Color"])
     return m
 
 
-PALETTE.update(skin="ffddc9", iris="402028")
+PALETTE.update(skin="ffddc9", iris="402028", locks="331829")
 
 
 def light(wide=False, evening=False):
@@ -220,7 +220,27 @@ def light(wide=False, evening=False):
             fade = s.node("MapRange", d, 0, 430, 0.25, 0.78).outputs[0]
         ambient = s.mix(s.mix(base, (0.85, 0.95, 1.16, 1)), f)
         if m.name in ("court.skin", "court.iris"):
-            ambient = s.mix(ambient, base, 0.34, "ADD")
+            ambient = s.mix(ambient, base, 0.28, "ADD")
+        # 人物にだけ柔らかい面光源の映り込みを足す。低サンプルでも絹や髪の筋を残す。
+        silk = m.name.startswith("court.silk.")
+        skin = m.name in ("court.skin", "court.ffdabd", "court.fac49f", "court.d88d66")
+        if silk or skin or m.name == "court.locks":
+            b["Roughness"].default_value = 0.43 if skin else 0.34
+            b["Specular IOR Level"].default_value = 0.22
+            reflection = s.node("TexCoord").outputs["Reflection"]
+            spec = s.node("VectorMath", reflection, (-0.52, -0.68, 0.51), operation="DOT_PRODUCT").outputs["Value"]
+            strength = 0.105 if skin else 0.022 if silk else 0.041
+            gloss = s.node("MapRange", spec, 0.71 if silk else 0.83, 1, 0, strength).outputs[0]
+            ambient = s.mix(ambient, (1, 0.85, 0.72, 1), gloss, "ADD")
+            if skin:
+                light_dir = s.node("VectorMath", normal, (-0.76, -0.51, 0.4), operation="DOT_PRODUCT").outputs[
+                    "Value"
+                ]
+                side = s.node("MapRange", light_dir, -0.4, 1, 0.72, 1.19).outputs[0]
+                ambient = s.mix(ambient, (0.96, 0.89, 0.82, 1), 0.38)
+                ambient = s.mix(ambient, side)
+                if m.name != "court.skin":
+                    ambient = s.mix(ambient, base, 0.21, "ADD")
         if m.name in ("court.gold", "court.silver", "court.light", "court.sea"):
             # 波と金属に空・地面の反射帯を置く
             refl = s.node("SeparateXYZ", s.node("TexCoord").outputs["Reflection"]).outputs[2]
@@ -733,7 +753,7 @@ def city(mode):
         for x, kind in ((-0.66, "lady"), (0.48, "maid")):
             from motion import Actor
 
-            a = Actor(kind, x, -50.2)
+            a = Actor(kind, x, -50.2, z=-0.01)
             a.look(1, x * 17)
             a.look(43, 0, 10)
         return

@@ -1,0 +1,403 @@
+"""後宮の作り方。python3 film.py 場面名 出力先 [step [first last]]"""
+
+import itertools
+import os
+import sys
+import time
+from math import cos, pi, radians, sin
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "howto")]
+import kit as K
+from atimeline import Timeline
+from kit import bpy, fr
+from mathutils import Vector
+
+import landscape as L
+import props as P
+from motion import Actor
+
+TL = Timeline(HERE)
+SC = None
+
+
+def at(i):
+    return SC["lines"][i]["t"]
+
+
+def view(target, height, angle=0, pitch=4, lens=55):
+    """注視面の縦の写る範囲を指定。"""
+    a, b = map(radians, (angle, pitch))
+    dist = height * lens / 36
+    return tuple(Vector(target) + dist * Vector((sin(a) * cos(b), -cos(a) * cos(b), sin(b)))), target, lens
+
+
+def camera(start, end, *keys, focus=None, stop=3.5):
+    path = [(0, *start), *keys, ((SC["nf"] - 1) / 30, *end)]
+    cuts = [b[0] for a, b in itertools.pairwise(path) if b[0] - a[0] < 0.05]
+    return K.campath(path, SC["nf"], cuts=cuts, dof=(focus, stop) if focus else None)
+
+
+def build(name):
+    global SC
+    K.W.reset()
+    K._MESH.clear()
+    SC = TL.scene(name)
+    SCENES[name](SC["nf"])
+    L.light(name[:3] in ("s03", "s09", "s10", "s16", "s17"), name[:3] in ("s16", "s17"))
+
+
+def render(out, step=2, first=None, last=None, checks=False):
+    os.makedirs(out, exist_ok=True)
+    nf = SC["nf"]
+    samples = int(os.getenv("SAMPLES", "2" if checks else "3"))
+    sc = bpy.context.scene
+    K.W.render_setup(os.path.join(out, "f_####.png"), 1, nf, res=K.RES, samples=samples)
+    sc.view_settings.exposure = -0.22
+    sc.cycles.max_bounces = 0
+    sc.cycles.use_adaptive_sampling = False
+    sc.cycles.use_denoising = True
+    sc.cycles.sample_clamp_direct = 4
+    sc.cycles.denoising_prefilter = "FAST"
+    sc.render.use_persistent_data = True
+    sc.render.image_settings.color_mode = "RGB"
+    sc.render.image_settings.compression = 20
+    if checks:
+        sc.render.resolution_percentage = int(os.getenv("SIZE", "60"))
+        frames = [1, nf // 2 + 1, nf] if nf > 2 else [1]
+    else:
+        frames = list(range(first or 1, (last or nf) + 1, step))
+        if (last or nf) == nf and frames[-1] != nf:
+            frames.append(nf)
+    for i, f in enumerate(frames):
+        fn = SC["name"] + "_" + "abc"[i] + ".png" if checks else f"f_{f:04d}.png"
+        dest = os.path.abspath(os.path.join(out, fn))
+        if not checks and os.path.isfile(dest):
+            continue
+        start = time.monotonic()
+        sc.frame_set(f)
+        sc.render.filepath = dest
+        bpy.ops.render.render(write_still=True)
+        print("frame", fn, round(time.monotonic() - start, 2), flush=True)
+
+
+def portrait(kind, full):
+    global SC
+    K.W.reset()
+    K._MESH.clear()
+    SC = {"nf": 1, "name": kind + ("_full" if full else "_face")}
+    a = Actor(kind, yaw=-12)
+    a.look(1, 7, 1, 3)
+    L.box(None, (0, 1, 1), (9, 0.1, 7), "417175")
+    L.box(None, (0, 0, -0.04), (9, 9, 0.08), "stone")
+    loc, at, lens = view((0, 0, (0.925 if full else 1.45) * a.scale), (2.11 if full else 0.765) * a.scale, 6, 5, 65)
+    K.W.camera(loc, at, lens)
+    L.light()
+
+
+def s01_house(nf):
+    L.estate()
+    a = Actor("lady", -0.16, -1, 11)
+    b = Actor("rival", 0.31, -0.71, -22)
+    a.look(1, -13, 1)
+    a.look(fr(1.48), 14, 7, 6)
+    b.look(1, -18)
+    b.look(46, -8, 6)
+    for x in (-0.85, 0.99):
+        Actor("maid", x, 0.07, 20 if x < 0 else -23)
+    cut = at(1) - 0.22
+    camera(
+        view((-0.065, -1, 1.304), 1.36, -9),
+        view((0, 3.7, 2.13), 32, 16, 29, 47),
+        (cut - 0.01, *view((0.025, -1, 1.22), 1.83, 6)),
+        (cut, *view((0, 5, 2.77), 25, -9, 18, 44)),
+    )
+
+
+def s02_intruder(nf):
+    L.garden()
+    a = Actor("thief", -0.41, 1.35, 16, "angry")
+    P.bundle(a)
+    a.walk(nf, 2.72, 23)
+    for t, yaw in ((0, -42), (0.61, -27), (1.1, 26), (1.67, -12), (2.54, -23)):
+        a.look(fr(t), yaw, 0, 1, 16)
+        a.reach(-1, fr(t), (-0.28, -0.32, 0.97 + 0.099 * cos(6 * t)))
+    camera(view((-0.36, 1.26, 1.085), 2.38, 9, 11), view((0.29, -1.24, 1.057), 2.09, -9, 8))
+
+
+def s03_wall(nf):
+    L.city("build")
+    cut = at(5) - 0.11
+    camera(
+        view((0, -5, 0), 244, -12, 50, 50),
+        view((0, -54, 3), 26, 5, 16, 48),
+        (cut - 0.01, *view((0, -11, 0), 222, 3, 56, 51)),
+        (cut, *view((0, -54, 2.9), 47, -9, 26, 48)),
+    )
+
+
+def s04_labor(nf):
+    L.garden()
+    a = Actor("maid", -0.21, 0.35, 0, "worry")
+    b = Actor("maid", 0.64, 1.37, -4, "worry")
+    for s in (-1, 1):
+        bucket = P.bucket(a, s)
+        for f in range(1, nf + 1, 5):
+            K.key_rot(bucket, f, (0.13 * sin(f * 0.173) - 0.114, 0.065 * s * sin(f * 0.106), 0))
+    P.parcel(b)
+    a.walk(nf, 1.065, 45)
+    b.walk(nf, 1.45, 42)
+    for f in range(1, nf + 1, 4):
+        a.look(f, 4, 8 + 9 * sin(f * 0.113), 5 * cos(f * 0.08), 8)
+        b.look(f, -6, 5 + 5 * cos(f * 0.1), 0, 6)
+    camera(
+        view((-0.172, 0.02, 0.658), 2.27, 23, 28),
+        view((0.073, -0.614, 0.719), 2.77, 5, 13),
+        (at(7), *view((0.055, -0.13, 0.683), 2.93, 11, 17)),
+    )
+
+
+def entry():
+    L.stones(14, 19)
+    gate = L.portal(2.85)
+    gate.scale = (0.51, 0.51, 0.51)
+    L.hall(0, 12, "teal")
+
+
+def s05_men(nf):
+    entry()
+    for i, x in enumerate((-0.285, 0.408)):
+        a = Actor("porter", x, 2 + i * 0.96)
+        if i:
+            for s in (-1, 1):
+                P.bucket(a, s)
+        else:
+            P.parcel(a)
+        a.walk(nf, 2.45, 29)
+        a.look(1, 9 if i else -6, 4)
+        a.look(nf, -6 if i else 11)
+    camera(view((0, 2, 0.99), 4.99, 2, 9), view((0, -0.38, 1.02), 2.32, -7, 7))
+
+
+def s06_affair(nf):
+    L.garden()
+    a = Actor("lady", -0.284, 0, 30)
+    b = Actor("porter", 0.312, 0.08, -33)
+    for i, (f, turn) in enumerate(((1, -18), (24, 14), (49, 20), (62, -4), (nf, 0))):
+        a.look(f, turn, 4 + i % 2 * 7, 5)
+        b.look(f, -turn, 9 - i % 2 * 6, -3)
+        b.reach(-1, f, (-0.203, -0.311, 1.01 + 0.148 * (i % 2)))
+    P.cradle(fr(at(10) - 0.05))
+    cut = at(10) - 0.05
+    camera(
+        view((0, -0.02, 1.252), 1.922, -6),
+        view((0, -0.82, 0.885), 1.22, -1, 63),
+        (cut - 0.01, *view((0, -0.02, 1.293), 1.729, 3)),
+        (cut, *view((0, -0.82, 0.887), 1.43, 6, 54)),
+    )
+
+
+def s07_eunuch(nf):
+    entry()
+    for i, x in enumerate((0, -0.651, 0.651)):
+        a = Actor("guard", x, 1.8 + (0.86 if i else 0))
+        a.walk(nf, 2.25, 37)
+        a.look(1, (-1) ** i * 11)
+        a.look(fr(at(12)), 0, 6)
+    camera(
+        view((0, 1.78, 1.15), 3.34, -12, 8),
+        view((0, -0.5, 1.513), 2.48, 4, 7),
+        (at(12) - 0.12, *view((0, 0.323, 1.53), 2.73, -1, 8)),
+    )
+
+
+def s08_chief(nf):
+    L.garden()
+    for x in (-0.41, 0.424):
+        a = Actor("guard", x, 0.563, -x * 43)
+        a.look(1, x * 14, 3)
+        a.look(fr(at(14)), x * 63, 12, 0, 12)
+    c = Actor("chief", 1.22, -0.29, -22)
+    c.look(1, -22, 4)
+    c.look(fr(at(14)), -18, 6)
+    c.look(nf, 23, 2, -4)
+    camera(
+        view((0, 0.5, 1.202), 2.039, -11),
+        view((1.204, -0.302, 1.453), 1.309, 8),
+        (at(14) - 0.42, *view((0.064, 0.5, 1.199), 1.97, 3)),
+        (at(14) + 0.37, *view((1.18, -0.3, 1.283), 1.94, 7)),
+    )
+
+
+def s09_town(nf):
+    L.city("town")
+    camera(view((0, 22, 0), 178, 17, 47, 51), view((0, 29, 0), 222, 6, 54, 51))
+
+
+def s10_rank(nf):
+    L.garden()
+    for s, kind in ((-1, "lady"), (1, "rival")):
+        a = Actor(kind, s * 0.346, 0, -s * 38, "angry")
+        for i in range(6):
+            f = 1 + i * 10
+            a.look(f, -s * (12 + 10 * sin(i * 2)), i % 2 * 7, -s * 4, 5)
+            a.reach(-s, f, (-s * 0.25, -0.361, 1.174 + 0.117 * (-1) ** i * s), (-s * 0.26, -0.112, 1.066))
+    # 別セットへカット。四宮の前には階段状に女官が並ぶ
+    L.ranks(120, fr(at(17)), fr(at(18)))
+    cut = at(17) - 0.06
+    camera(
+        view((0, 0, 1.225), 1.975, 4),
+        view((120, 3.4, 1.54), 67, 0, 52, 60),
+        (cut - 0.01, *view((0, 0, 1.203), 1.725, -4)),
+        (cut, *view((120, -2, 1), 53, -9, 36, 55)),
+        (at(18) - 0.14, *view((120, 3.7, 1.38), 65, -1, 50, 60)),
+    )
+
+
+def s16_done(nf):
+    L.city("done")
+    camera(view((0, -21, 3), 119, -28, 35, 44), view((0, -5, 0), 224, -8, 53, 48))
+
+
+def s17_out(nf):
+    L.city("close")
+    camera(
+        view((0, -54, 1.59), 12, -3, 6, 47),
+        view((0, -56, 2.64), 25.4, 29, 24, 46),
+        (1.31, *view((0, -54, 2.04), 17.8, 8, 12, 47)),
+    )
+
+
+def dining():
+    L.garden()
+    P.dining()
+    P.broth()
+
+
+def s11_poison(nf):
+    dining()
+    P.soup()
+    a = Actor("rival", expression="angry")
+    a.look(1, -23)
+    a.look(32, 17, 7)
+    a.look(nf, -8, 21)
+    cut = at(20) - 0.115
+    P.vial(a, fr(at(20) + 0.42))
+    camera(
+        view((0, -0.128, 1.287), 1.371, 5, 11),
+        view((0, -0.568, 1.044), 0.88, 9, 33, 64),
+        (cut - 0.01, *view((0.04, -0.16, 1.281), 1.157, -6, 9)),
+        (cut, *view((0.071, -0.549, 1.068), 1.047, 1, 27, 61)),
+    )
+
+
+def tasters():
+    dining()
+    P.soup()
+    a = Actor("maid")
+    b = Actor("herbal", 0.491, 0.309, -26)
+    b.look(1, -15, 9)
+    b.look(52, -8, 21, -4)
+    return a, b
+
+
+def s12_taster(nf):
+    a, _ = tasters()
+    beat = fr(at(21) + 1.096)
+    P.spoon(a, beat)
+    for f, nod in ((1, 14), (beat - 7, 4), (beat + 1, 2), (beat + 13, 8), (nf, 2)):
+        a.look(f, 0, nod)
+    camera(
+        view((0, -0.23, 1.138), 1.197, -12, 12),
+        view((0.112, 0, 1.456), 1.641, -5, 8),
+        (at(21) + 1.2, *view((0, -0.15, 1.312), 0.969, -9, 8)),
+        (at(22) - 0.153, *view((0.084, 0, 1.465), 1.565, -3, 7)),
+    )
+
+
+def s13_miss(nf):
+    a, _ = tasters()
+    a.look(1, -14, 12)
+    a.look(nf, 15, -1, 3)
+    P.spill(-5, True)
+    camera(
+        view((0, -0.576, 1.015), 0.813, 4, 54),
+        view((0.211, -0.12, 1.232), 1.56, 9, 9),
+        (0.78, *view((0, -0.576, 1.015), 0.862, -6, 46)),
+        (1.52, *view((0.192, -0.13, 1.222), 1.67, 5, 11)),
+    )
+
+
+def s14_apothecary(nf):
+    L.garden()
+    P.dining()
+    a = Actor("herbal")
+    b = Actor("chief", 0.661, 0.348, -36)
+    b.look(1, -18, 15)
+    b.look(fr(at(25)), 0, 8)
+    b.look(nf, -8, 14, 0, 5)
+    wheel = P.herbs()
+    for f in range(1, nf + 2, 3):
+        x = 0.104 * sin(min(f, fr(at(25) - 0.35)) * 0.14)
+        z = 0.171 + x * x * 1.92
+        K.key_loc(wheel, f, (x, 0, z))
+        K.key_rot(wheel, f, (0, x / 0.11, 0))
+        a.reach(-1, f, (x / 0.921, -0.468, (z + 0.923) / 0.921), (-0.24, -0.243, 1.106))
+    cut = at(25) - 0.24
+    a.look(1, 0, 18)
+    a.look(fr(cut) - 18, 0, 11)
+    a.look(fr(cut) + 9, 35, 0)
+    a.look(nf, 27, 12, 4, 4)
+    # 役目を示す玉札を差し出す
+    hand = b.arms[-1][2]
+    for f, point in (
+        (1, (-0.055, -0.23, 1.01)),
+        (fr(cut), (-0.055, -0.23, 1.01)),
+        (fr(at(25) + 0.45), (-0.23, -0.394, 1.217)),
+        (nf, (-0.25, -0.403, 1.173)),
+    ):
+        b.reach(-1, f, point, (-0.268, -0.154, 1.02))
+    L.line(hand, [(0, 0, 0), (0, -0.065, -0.076)], 0.005, "gold")
+    L.box(hand, (0, -0.065, -0.14), (0.092, 0.034, 0.143), "gold", 0.015)
+    L.box(hand, (0, -0.086, -0.14), (0.074, 0.014, 0.127), "jade", 0.009)
+    L.ring(hand, (0, -0.095, -0.137), 0.022, 0.005, "light").rotation_euler.x = pi / 2
+    camera(
+        view((0, -0.55, 1.026), 1.162, -27, 32),
+        view((0.291, 0.068, 1.192), 2.103, 9, 7),
+        (1.05, *view((0, -0.447, 1.081), 1.161, -17, 23)),
+        (1.84, *view((0, -0.058, 1.31), 0.928, -7, 7)),
+        (cut, *view((0.004, -0.045, 1.302), 0.972, -4, 5)),
+        (cut + 0.49, *view((0.276, 0.057, 1.244), 2.27, 7, 6)),
+    )
+
+
+def s15_silver(nf):
+    dining()
+    a = Actor("herbal", expression="worry")
+    a.look(1, -9, 9)
+    a.look(46, 6, 18, 6)
+    P.spoon(a, 36, True)
+    cut = at(27) - 0.048
+    beat = fr(at(28) + 0.263)
+    porcelain = P.soup()
+    K.show(porcelain, 1, fr(cut))
+    silver = P.silver(beat + 7)
+    K.show(silver, fr(cut))
+    P.spill(beat)
+    camera(
+        view((0, -0.177, 1.206), 1.148, -7, 11),
+        view((0, -0.576, 0.918), 0.795, 11, 21, 61),
+        (cut - 0.01, *view((0, -0.095, 1.278), 0.943, 6, 9)),
+        (cut, *view((0, -0.576, 0.922), 0.965, -16, 23, 62)),
+        (at(28), *view((0, -0.576, 0.948), 0.904, -4, 31, 62)),
+    )
+
+
+SCENES = {name: globals()[name] for name in TL.frames()}
+
+if __name__ == "__main__":
+    name, out, *args = sys.argv[1:]
+    build(name)
+    render(out, *map(int, args))
+    print("rendered", name, flush=True)

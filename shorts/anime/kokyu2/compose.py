@@ -49,41 +49,44 @@ MARKS = []
 def sfx(put, TL):
     s = dict(TL.CUTS)
     put(HC.swish(0.6, 1), 0.2, 0.4)
-    # どろぼう：足音、こそこそ
-    for k in range(8):
+    # どろぼう：こそこそした足音
+    for k in range(6):
         put(HC.thud(10 + k, 150, 0.12), s["s02_intruder"] + 0.2 + 0.25 * k, 0.25)
-    put(HC.whoosh(0.8, 18), LT(4), 0.5)
     # 壁がせり上がる、堀に水
-    put(HC.rumble(1.4, 20), s["s03_wall"], 0.8)
-    put(HC.whoosh(1.0, 21), LT(6), 0.5)
-    # 跳ね橋：ギギギ、ドン
-    put(HC.creak(30, 0.8), LT(8), 0.6)
-    put(HC.thud(31, 60, 0.5), LT(8) + 0.9, 0.6)
-    put(HC.creak(32, 0.8), LT(9), 0.6)
-    put(HC.thud(33, 60, 0.5), LT(9) + 0.9, 0.6)
-    # 槍で止める
-    put(HC.clack(40), LT(12) + 0.3, 0.6)
-    put(HC.clack(41), LT(12) + 0.35, 0.6)
-    # 人がいっぱい（ざわざわ）
-    put(HC.cheer(2.5, 50) * 0.5, s["s07_town"], 0.25)
-    put(HC.ding(), LT(14), 0.5)
+    put(HC.rumble(1.4, 20), s["s03_wall"], 0.7)
+    put(HC.whoosh(1.0, 21), LT(5), 0.4)
+    # 水くみ：ちゃぷちゃぷ
+    for k in range(4):
+        put(HC.thud(25 + k, 400, 0.08), LT(6) + 0.3 + 0.3 * k, 0.25)
+    # 働き手：門がひらく
+    put(HC.creak(30, 0.8), s["s05_men"], 0.5)
+    # 赤ちゃん：ポン
+    put(HC.ding(), LT(10), 0.45)
+    # 宦官：名前が出る
+    put(HC.ding(), LT(12), 0.6)
+    # まとめ役：すっと出る
+    put(HC.swish(0.6, 45), LT(14), 0.4)
+    # 3000人：ざわざわ
+    put(HC.cheer(2.0, 50) * 0.5, s["s09_town"], 0.25)
     put(HC.ding(), LT(15), 0.5)
-    # 位：ピン
-    put(HC.ding(), LT(18), 0.45)
-    put(HC.ding(), LT(19), 0.45)
-    put(HC.swish(0.6, 60), s["s09_palace"], 0.4)
-    put(HC.ding(), LT(21), 0.7)
+    # 位：ピン、四夫人
+    put(HC.ding(), LT(17), 0.45)
+    put(HC.ding(), LT(18), 0.7)
     # 毒：ぽたぽた
     for k in range(6):
-        put(HC.thud(70 + k, 400, 0.08), LT(23) + 0.4 + 0.12 * k, 0.25)
-    put(HC.ding(), LT(26), 0.7)
-    for k in range(4):
-        put(HC.thud(80 + k, 400, 0.08), LT(28) + 0.03 + 0.12 * k, 0.25)
-    put(HC.whoosh(0.6, 85), LT(28) + 0.4, 0.4)
+        put(HC.thud(70 + k, 400, 0.08), LT(20) + 0.3 + 0.12 * k, 0.25)
+    # 毒見役：名前が出る
+    put(HC.ding(), LT(22), 0.7)
+    # 薬屋の娘：薬研をひく音
+    for k in range(3):
+        put(HC.swish(0.4, 75 + k), LT(24) + 0.3 + 0.5 * k, 0.3)
+    put(HC.ding(), LT(25), 0.5)
+    # 銀が黒くなる
+    put(HC.whoosh(0.6, 85), LT(28) + 0.3, 0.4)
     # 完成、門が閉まる（やわらかく）
-    put(HC.cheer(2.0, 90), LT(30), 0.4)
-    put(HC.creak(95, 0.6), LT(33) + 0.1, 0.4)
-    put(HC.thud(96, 60, 0.4), LT(33) + 0.6, 0.5)
+    put(HC.cheer(2.0, 90), LT(29), 0.4)
+    put(HC.creak(95, 0.6), LT(32) + 0.1, 0.4)
+    put(HC.thud(96, 60, 0.4), LT(32) + 0.6, 0.5)
 
 
 class Composer(HC.Composer):

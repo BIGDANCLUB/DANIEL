@@ -191,9 +191,9 @@ const SC = {
   // ---- 10 家は知られちゃダメ：タクシーか迎え（手をふる B5、黄色いタクシーが来る） ----
   async s10_taxi() {
     const w = await town({ poses: ['J7'], store: 0 });
-    const mi = w.minase([2.2, FACADE + 3.2], 0); mi.pose = 'J7';
+    const mi = w.minase([-1.6, FACADE + 3.2], 0); mi.pose = 'J7';      // タクシー（x 4.5 で止まる）にかくれない位置
     const C = TW.car(w.H, [-24, ROAD.far], '#e8c33c');
-    const X = drive([[0, -24], [cap(1) + 0.3, 4.5], [DUR, 4.5]]);
+    const X = drive([[0, -24], [cap(1) + 0.3, 5.5], [DUR, 5.5]]);
     w.useCamera((t) => PUSH(0.06, 10, 30, [-3, FACADE + 4.6, 2.8, 13], [0.8, FACADE + 3.6, 2.6, 9])(ease(t / DUR)));
     return { w, start: () => { mi.stand(); }, actors: [mi], step: (t) => { C.x = X(t); C.update(); } };
   },

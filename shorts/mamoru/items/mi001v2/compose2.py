@@ -1,6 +1,6 @@
 """MI-001 第2版。本編の声と字幕の時刻は voice/timing.json に従う。
 SHARD=0/4 から 3/4 を並べて実行し、最後に RESUME=1 でまとめる。
-例　python3 compose2.py /home/user/out/mi001v2/body.mp4
+例　python3 compose2.py /home/user/out/mi001v2/body5.mp4
 """
 
 import itertools
@@ -51,20 +51,20 @@ PLAN = [
     [(0, "photo", "p2_fur"), (1, "close", "K3_w")],
     [(0, "photo", "p2_use"), (1, "close", "K4_w")],
     [(0, "room", "I3_c")],
-    [(0, "page", 3), (3, "prop", 3)],
-    [(0, "hand", "L5"), (1, "hand", "L5+")],
-    [(0, "hand", "L6"), (1, "hand", "L6+")],
-    [(0, "tablet", 3)],
+    [(0, "page", 3), (3, "photo", "p3_arm")],
+    [(0, "photo", "p3_clamp")],
+    [(0, "photo", "p3_bend")],
+    [(0, "photo", "p3_tablet")],
     [(0, "room", "K6_w")],
     [(0, "page", 4), (3, "room", "K7_w"), (4, "hand", "L7")],
-    [(0, "hand", "L7+")],
+    [(0, "hand", "L7"), (1, "hand", "L7+")],
     [(0, "close", "K7_w"), (1, "hand", "L8")],
     [(0, "light", 4)],
-    [(0, "room", "I6_c")],
+    [(0, "photo", "p4_focus")],
     [(0, "page", 5), (3, "hand", "L9"), (4, "hand", "L9+")],
     [(0, "room", "K8_w"), (1, "ac", None)],
     [(0, "hand", "L9")],
-    [(0, "dial", "L9+")],
+    [(0, "photo", "p5_dial"), (1, "photo", "p5_temp")],
     [(0, "room", "K9_w"), (1, "close", "K9_w")],
     [(0, "sum", None)],
     [(0, "sum", None)],
@@ -267,11 +267,8 @@ def price(g, n):
 
 @lru_cache(None)
 def product(n):
-    if n in (1, 2):                          # 実際の商品写真
-        return photo({1: "p1_pillow", 2: "p2_product"}[n])
-    if n <= 3:
-        im = SH.prop_for(n, 0.4)
-        return im.rotate(90, expand=True) if n == 1 else im
+    if n in (1, 2, 3):
+        return photo({1: "p1_pillow", 2: "p2_product", 3: "p3_arm"}[n])
     # グラスの青いレンズとハブの丸い目は、写真をそのまま見せる。
     return page(n)
 
@@ -291,36 +288,10 @@ def label(g, x, y, s, color=RED, size=57):
     center(d, x, y - 3, s, size, "white")
 
 
-def draw_prop(g, n, kind, lt, u):
-    if kind == "tablet":
-        pr = product(3).copy()
-        d = ImageDraw.Draw(pr)
-        d.rectangle((0, 0, pr.width, 375), fill=(0, 0, 0, 0))
-        d.rounded_rectangle(
-            (472, 12, 1256, 487), 42, fill=(43, 42, 49), outline=CREAM, width=12
-        )
-        d.rounded_rectangle((508, 48, 1220, 451), 24, fill=(103, 163, 205))
-        d.polygon([(812, 159), (812, 337), (959, 248)], fill="white")
-    else:
-        pr = product(n)
+def draw_light(g, lt, u):
     scale = 0.96 + 0.04 * ease(min(1, lt / 0.24)) + 0.03 * u
-    height = 690 if kind == "tablet" else 790
-    place(
-        g,
-        pr,
-        540,
-        865 if n != 3 or kind == "tablet" else 825,
-        940 * scale,
-        height * scale,
-    )
-    if n <= 2 and kind != "timer":
-        SH.heat_waves(g, 540, 715 if n == 2 else 805, lt)
-    if kind == "tablet":
-        label(g, 540, 405, "4.6〜13インチ")
-    if kind == "timer":
-        label(g, 540, 470, "4時間で自動オフ")
-    if kind == "light":
-        label(g, 540, 397, "約63g")
+    place(g, product(4), 540, 865, 940 * scale, 790 * scale)
+    label(g, 540, 397, "約63g")
 
 
 def draw_ac(g, lt):
@@ -378,11 +349,11 @@ VIEWS = {
     "L5+": (1970, 0.52, 0.55, 807),
     "L6": (1090, 0.50, 0.49, 895),
     "L6+": (1460, 0.41, 0.35, 746),
-    "L7": (1100, 0.5, 0.51, 858),
-    "L7+": (1370, 0.60, 0.62, 937),
+    "L7": (1080, 0.5, 0.51, 858),
+    "L7+": (2160, 0.56, 0.62, 937),
     "L8": (1090, 0.5, 0.44, 870),
     "L9": (1150, 0.5, 0.49, 860),
-    "L9+": (1740, 0.65, 0.47, 845),
+    "L9+": (1450, 0.60, 0.45, 820),
 }
 
 
@@ -414,7 +385,7 @@ def quilt(cable):
     return im
 
 
-def draw_hand(g, key, kind, lt, u):
+def draw_hand(g, key, lt, u):
     im = hand_image(key.rstrip("+"))
     w, fx, fy, y = VIEWS[key]
     w *= 1 + (0.11 if key == "L8" else 0.042) * u
@@ -453,14 +424,6 @@ def draw_hand(g, key, kind, lt, u):
                     fill=RED,
                     width=11,
                 )
-    if kind == "dial":
-        # 写真のダイヤルの外を目印が動く。表示は設定温度の例。
-        x, y = x0 + 0.641 * w, y0 + 0.551 * w
-        r = 0.092 * w
-        angle = 147 + 145 * ease(u)
-        d = ImageDraw.Draw(g)
-        d.arc((x - r, y - r, x + r, y + r), 131, angle, fill=YEL, width=13)
-        label(g, 290, 517, f"{18 + round(4 * ease(u))}℃")
 
 
 @lru_cache(None)
@@ -513,7 +476,8 @@ def frame(t):
         price(g, n)
     elif kind == "photo":
         g = backdrop().convert("RGBA")
-        card = photo(arg)
+        # クランプは元写真の190px四方。拡大を少し抑える。
+        card = photo(arg, maxw=700) if arg == "p3_clamp" else photo(arg)
         sc = 0.97 + 0.03 * ease(min(1, lt / 0.2)) + 0.04 * u
         card = card.resize((round(card.width * sc), round(card.height * sc)), Image.BILINEAR)
         g.alpha_composite(card, ((W - card.width) // 2, 790 - card.height // 2))
@@ -522,21 +486,23 @@ def frame(t):
         for i, (s_, col) in enumerate(zip(("32℃", "36℃", "42℃"), [(174, 96, 44), (199, 89, 42), RED])):
             if lt > 0.12 + 0.18 * i:
                 label(g, 262 + 278 * i, 470, s_, col)
-    elif kind in ("hand", "dial"):
+    elif kind == "hand":
         g = still("none_w").convert("RGBA")
-        draw_hand(g, arg, kind, lt, u)
+        draw_hand(g, arg, lt, u)
     elif kind == "ac":
         g = camera(still("none_r"), 1.1 + 0.04 * u)
         draw_ac(g, lt)
     elif kind == "sum":
         g = camera(still("I9_w"), 1 + 0.04 * u)
         g.alpha_composite(choices(), (0, 110))
-    else:
+    elif kind == "light":
         g = camera(still("none_d"), 1.03 + 0.03 * u)
-        draw_prop(g, arg, kind, lt, u)
+        draw_light(g, lt, u)
+    else:
+        raise ValueError(kind)
     if n:
         g.alpha_composite(topbar(n), (0, 105))
-    cap_y = 1392 if kind in ("hand", "dial") else 1258
+    cap_y = 1392 if kind == "hand" else 1258
     if kind == "hand" and arg.startswith(("L2", "L7")):
         cap_y = 1435
     g.alpha_composite(caption(cap_now(t)), (0, cap_y))

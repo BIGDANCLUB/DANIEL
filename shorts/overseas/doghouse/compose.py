@@ -23,6 +23,7 @@ from film import (
     mix,
 )
 from motion import track
+from edit import START
 from captions import Captions
 
 WORDS = [w for l in TIMING["lines"] for w in l["words"]]
@@ -69,7 +70,71 @@ def light():
     return Image.fromarray((a * 255).astype("uint8"))
 
 
-def diagram(cap, t):
+def blueprint(cap, t):
+    # Draw to the same scale and orientation as the following overhead shot.
+    k = ease(t, 170, 170.24) * (1 - ease(t, 172.76, 173))
+    scale = cap.scale
+    im = cap.image
+    sheet = im.copy()
+    d = ImageDraw.Draw(sheet, "RGBA")
+
+    def path(points, col, w):
+        d.line(
+            [tuple(np.array(q) * scale) for q in points],
+            col,
+            round(scale * w),
+            joint="curve",
+        )
+
+    d.rounded_rectangle(
+        tuple(np.array([42, 241, 1038, 1260]) * scale),
+        radius=round(19 * scale),
+        fill="#174772",
+        outline="#f5e6be",
+        width=round(10 * scale),
+    )
+    for x in range(60, 1030, 40):
+        path([(x, 256), (x, 1244)], (103, 210, 255, 60), 2)
+    for y in range(270, 1240, 40):
+        path([(56, y), (1026, y)], (103, 210, 255, 60), 2)
+    left, right, back, front = 119, 961, 367, 1092
+    door = 540 + 242 * ease(t, 170.62, 171.51)
+    for w, col in [(31, "#dbfcff"), (15, "#477fa2")]:
+        path(
+            [
+                (door - 129, front),
+                (left, front),
+                (left, back),
+                (right, back),
+                (right, front),
+                (door + 129, front),
+            ],
+            col,
+            w,
+        )
+        for x in (door - 129, door + 129):
+            path([(x, front - 34), (x, front + 32)], col, w)
+    v = ease(t, 171.49, 172.21)
+    if v:
+        path([(621, front), (621, front - v * 342)], "#ffc834", 51)
+        path([(621, front), (621, front - v * 342)], "#ffefae", 21)
+    for j, pts in enumerate(
+        [[(782, 1191), (782, 554)], [(782, 554), (375, 554)], [(375, 554), (375, 815)]]
+    ):
+        q = ease(t, 172.04 + j * 0.16, 172.38 + j * 0.16)
+        if q:
+            path([pts[0], mix(np.array(pts[0]), np.array(pts[1]), q)], "#ffcb48", 12)
+    if t > 172.48:
+        from copy import copy
+
+        dst = copy(cap)
+        dst.image = sheet
+        paw(dst, np.array([375, 841]), pi, 126 * ease(t, 172.48, 172.72))
+    im.paste(Image.blend(im, sheet, k))
+
+
+def diagram(cap, sec):
+    t = cue(sec)
     from film import blocking
     from effects import BOWL
     from look import rz
@@ -235,8 +300,16 @@ def diagram(cap, t):
             cap.stroke(q, max(0.8, k * 9), "#ffd870")
     if 156.94 < t < 158.95:
         breath()
-    if t < 6:
-        ring(4.01, 5.6, cam.project([-2.007, 1.707, 0.091]), 204, 117)
+    ring(6.71, 7.99, screen(0.221, 0.345, c.floor), 152, 71)
+    if 9.47 < t < 11.39:
+        glow(screen(0.21, 0.603, c.bed), 470, 410, 0.48 * ease(t, 9.47, 10.53))
+    if 168 <= t < 170:
+        arrow(168, 170, screen(0, -0.38, 0.23), screen(0, 0.34, 0.23), 0.81, 22)
+        breath()
+    if 170 <= t < 173:
+        blueprint(cap, t)
+    if 173 <= t < 175:
+        ring(173.1, 174.98, screen(0, 0, 0.492), 177, 212)
     ring(12.37, 15.48, screen(0.062, 0.111, 0.06), 249, 93)
     if 16.81 <= t < 19.28:
         a = screen(0.23, -0.036, 0)
@@ -263,7 +336,7 @@ def diagram(cap, t):
         x = -0.37 + j * 0.69
         if 29.29 + 0.18 * j < t < 31.39:
             a = screen(x, 0.018, c.top + 0.214)
-            b = screen(x, 1.95, c.top + 0.029)
+            b = screen(x, 1.225, c.top + 0.084)
             k = ease(t, 29.29 + 0.18 * j, 29.96 + 0.18 * j)
             if k > 0.18:
                 cap.arrow(a, mix(a, b, k), 17)
@@ -273,7 +346,7 @@ def diagram(cap, t):
     ring(38.02, 41.7, screen(0.723, 1.05, 0.221), 151, 228)
     ring(51.11, 54.61, screen(0.205, 0.566, 0.183), 218, 188)
     ring(64.48, 66.94, screen(-0.148, -0.397, 0.095), 159, 153)
-    ring(72.67, 75.37, screen(0, 0.003, 0.491), 201, 249)
+    ring(73.72, 75.42, screen(0, 0.003, 0.491), 201, 249)
     for a in [72.51, 73.69]:
         arrow(
             a,
@@ -282,7 +355,7 @@ def diagram(cap, t):
             screen(-0.157, 0.07, 0.415),
             0.53,
         )
-    arrow(75.91, 77.87, np.array([538, 256]), np.array([538, 554]), 0.43)
+    arrow(75.91, 77.87, np.array([538, 341]), np.array([538, 554]), 0.43)
     arrow(77.67, 82.3, screen(-0.811, 1.23, 0.23), screen(-0.811, -0.092, 0.23), 0.89)
     arrow(82.54, 84.65, screen(-0.811, -0.38, 0.23), screen(-0.811, 1.03, 0.23), 0.81)
     arrow(
@@ -307,10 +380,21 @@ def diagram(cap, t):
     arrow(
         95.14, 98.67, screen(0.403, -0.405, 0.24), screen(0.403, 1.084, 0.24), 0.68, 23
     )
-    ring(99.23, 101.91, screen(0.403, 0.164, 0.241), 156, 92)
+    ring(99.05, 100.05, screen(0, 0.014, 0.296), 196, 112)
+    arrow(
+        100.22, 101.92, screen(0, -0.28, 0.305), screen(-0.02, 0.213, 0.302), 0.66, 14
+    )
+    if 100.49 <= t < 102.05:
+        breath(between(t, 100.51, 102.05))
+    if 96.4 < t < 98.73:
+        pt = screen(0.403, 1.091, 0.24)
+        for j in range(3):
+            a = pi * (1.2 + 0.30 * j)
+            v = np.array([cos(a), sin(a)])
+            cap.stroke([pt + v * 32, pt + v * (61 + 10 * sin(t * 13))], 8, "#fffaba")
     ring(110.31, 112.72, screen(-0.692, 0.723, 0.466), 101, 215)
     ring(122.71, 123.94, screen(-0.535, 1.13, 0.434), 119, 112)
-    ring(131.09, 132.68, screen(0.152, 0.324, 0.31), 96, 185)
+    ring(131.09, 132.52, screen(-0.138, 0.917, 0.31), 183, 107)
     ring(140.24, 142.65, cam.project(BOWL + [0, 0, 0.092]), 166, 91)
     arrow(
         153.04,
@@ -321,14 +405,8 @@ def diagram(cap, t):
     )
     ring(149.36, 150.94, screen(0.046, 0.469, 0.974), 233, 83)
     ring(157.52, 158.89, screen(-0.214, -0.419, 0.274), 164, 158)
-    ring(162.18, 163.43, screen(c.split, 0.313, c.floor + 0.553), 74, 214)
-    arrow(
-        162.66, 164.21, screen(0.403, -0.15, 0.2), screen(0.403, 0.883, 0.2), 0.54, 21
-    )
-    arrow(
-        163.27, 164.21, screen(0.403, 0.883, 0.2), screen(-0.134, 0.883, 0.2), 0.33, 21
-    )
-
+    # Captions are timed to the narration even in the quick recap.
+    t = sec
     for i, l in enumerate(LINES):
         a, b = ANCHORS[i : i + 2]
         if l["heading"] and a <= t < b:
@@ -336,14 +414,11 @@ def diagram(cap, t):
                 l["heading"], "heading", (501, 243), int((t - a) * 30), (b - t) * 30
             )
         if l["label"] and l["scene"] != "lift":
+            if l["scene"] == "door":
+                # Show the result as the fabric settles behind the dog.
+                a, b = 127.24, 128.21
             if l["scene"] == "inside":
-                a = 160.28
-            if l["scene"] == "turn":
-                a, b = 43.44, 46.01
-            if l["scene"] == "wall":
-                b = 99.02
-            if l["scene"] == "bed":
-                a = 62.08
+                a, b = START["porch"], START["loop"]
             if a <= t < b:
                 cap.label(
                     l["label"],
@@ -360,7 +435,7 @@ def decorate(image, sec, fps):
     s = slots(fps)
     frame = round(sec * fps)
     i = max(0, bisect.bisect_right(s, frame) - 1)
-    t = sec
+    t = cue(sec)
     low = max(
         between(t, a, b, 0.76)
         for a, b in [
@@ -369,7 +444,7 @@ def decorate(image, sec, fps):
             (75.34, 110.81),
             (123, 139.12),
             (149.27, 153.56),
-            (161.74, 164.64),
+            (165.99, 173.04),
         ]
     )
     aside = max(
@@ -399,7 +474,7 @@ def soundtrack():
     return FINAL / "mix.wav"
 
 
-def sheets(path, fps, count, start=0, step=2, prefix="v2_animatic"):
+def sheets(path, fps, count, start=0, step=2, prefix="v3_animatic"):
     # Decode the delivered stream, selecting the nearest frame to each requested second.
     width, height = 252, 448
     ids = [
@@ -444,7 +519,7 @@ def sheets(path, fps, count, start=0, step=2, prefix="v2_animatic"):
             x, y = i % cols * (width + 3), i // cols * (height + 25)
             canvas.paste(shot, (x, y))
             t = start + num / fps
-            scene = TIMING["lines"][max(0, bisect.bisect_right(ANCHORS, cue(t)) - 1)][
+            scene = TIMING["lines"][max(0, bisect.bisect_right(ANCHORS, t) - 1)][
                 "scene"
             ]
             ImageDraw.Draw(canvas).text(
@@ -470,7 +545,7 @@ def compose(args):
     full = frame_ids.start == 0 and frame_ids.stop == ceil(DURATION * fps - 1e-6)
     draft = full and w == 540 and fps == 15
     path = args.output or OUT / (
-        "DH-001_v2_animatic.mp4"
+        "DH-001_v3_animatic.mp4"
         if draft
         else f"DH-001_{w}_{fps:g}_{frame_ids.start}-{frame_ids.stop}.mp4"
     )
@@ -559,8 +634,8 @@ def compose(args):
         )
     temp.replace(path)
     if draft:
-        (WORK / "v2_animatic").mkdir(exist_ok=True)
-        (WORK / "v2_animatic/labels.json").write_text(json.dumps(log))
+        (WORK / "v3_animatic").mkdir(exist_ok=True)
+        (WORK / "v3_animatic/labels.json").write_text(json.dumps(log))
         sheets(path, fps, len(frame_ids))
     print(path, flush=True)
 

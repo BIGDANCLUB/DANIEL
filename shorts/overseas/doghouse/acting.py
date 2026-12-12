@@ -199,7 +199,12 @@ def passage(t, c, house):
                     [0, 0.395, 0.754, 2.30, 3.28],
                 )
             )
-        r, _ = sample(max(0, min(u, 4.85)))
+
+        def hall(d):
+            y = d - 0.424
+            return vec(0.403, y, c.ground(y)), 0
+
+        r, _ = sample(u, hall) if t >= 104.94 else sample(max(0, min(u, 4.85)))
         # Clear the raised nosing. The leading paw lands on it, the following
         # hind paw clears it in one swing. Plant positions never depend on time.
         for (front, side), paw in r.paws.items():
@@ -265,38 +270,76 @@ def blocking(t, c, house):
     def local(r, x, y, yaw=pi, z=None, support=None):
         return r, house + vec(x, y, c.bed if z is None else z), yaw, support
 
-    if t < 5.92 or t >= 164.53:
-        u = t if t < 6 else t - 166.2
-        rise = ease(u, 3.35, 4.14)
-        r = change(pose("chin"), pose(), rise)
-        r.wag = sin(12 * u) * 0.76 * (1 - rise)
-        r.head[2] += 0.009 * sin(u * 3)
-        r.blink = max(1 - rise, pulse(u, 3.9, 0.13))
-        r.paws[1, 1][2] += 0.113 * between(u, 4.16, 5.74, 0.32)
-        wet = ease(u, 3.65, 4.28)
-        animate(
-            shake(r, u, 0.72 * wet),
-            u,
-            look=0.25 * sin(4 * u) * wet,
-            nod=-0.48 * wet,
-            sleep=1 - rise,
-        )
-        return r, vec(-2.05, 1.927, 0.015 * wet), pi - 0.23, None
+    if t < 5.92:
+        # The wooden box is still on the ground. Step up onto its thin base.
+        def floor(y):
+            return c.floor * ease(y, -0.106, 0)
 
-    if (
-        t < 7.89
-        or (112.76 <= t < 116.21)
-        or (129.58 <= t < 136.77)
-        or (161.91 <= t < 164.53)
-    ):
-        return
+        r, p, a = travel(
+            lambda d: (vec(0, -0.67 + d, 0), 0),
+            1.314 * ease(t, 0.19, 3.56),
+            1.314,
+            floor,
+        )
+        r.head[2] -= 0.075 * between(t, 0.81, 2.79)
+        r.wag = 0.84 * sin(11 * t)
+        if t > 3.56:
+            r = change(pose(), pose("down"), ease(t, 3.67, 4.73))
+        animate(
+            r,
+            t,
+            look=0.54 * cos(2.62 * t) * (1 - between(t, 0.68, 2.8)),
+            sleep=ease(t, 4.63, 5.43),
+        )
+        return local(
+            r, 0, p[1], 0, p[2], lambda v: c.floor * (v[:, 1] + p[1] >= 0) - p[2]
+        )
     if t < 11.39:
+        # A hard landing, then a second, cushioned attempt.
+        soft = ease(t, 8.13, 9.48)
+        down = pulse(t, 6.83, 0.54) + ease(t, 9.58, 10.62)
+        r = pose("down")
+        r.head[2] -= 0.082 * down
+        r.worried = 6.84 < t < 9.29
+        r.head[2] += 0.033 * pulse(t, 7.13, 0.22)
+        r.wag = 0.7 * sin(10 * t) * soft
+        animate(r, t, tilt=0.28 * between(t, 7.01, 8.46), sleep=ease(t, 10, 10.65))
+        return local(r, 0.21, 0.673, z=c.floor + 0.024 * soft)
+    if 112.76 <= t < 116.21 or 129.58 <= t < 136.77 or 170 <= t < 173:
+        return
+    if 162 <= t < 166:
+        k = between(t, 162.16, 165.91, 0.69)
         r = pose("sit")
-        r.wag = 1.22 * sin(15 * t)
-        r.tail = 0.84
-        r.tail_length = 0.113
-        animate(r, t, look=0.48 * sin(4 * t), nod=0.18)
-        return local(r, 0, 0.34, pi - 0.39)
+        r.head[2] += 0.046 * k
+        r.wag = sin(14 * t)
+        animate(
+            r,
+            t,
+            nod=0.22 * k,
+            look=0.38 * sin(2.6 * t),
+            tilt=0.22 * pulse(t, 165.20, 0.57),
+        )
+        return local(r, 0, 0.313)
+    if 166 <= t < 168:
+        r, p, a, s = straight(t, -0.599, 0.591, 166, 167.96, 0, c.floor)
+        r.wag = sin(13 * t)
+        return local(
+            r,
+            0,
+            p[1],
+            a,
+            p[2],
+            lambda v: s(v) + 0.024 * ((v[:, 1] + p[1] >= 0.17) & (v[:, 0] >= -0.126)),
+        )
+    if t >= 168:
+        if t < 170:
+            r = pose("down")
+            animate(shake(r, t, 0.8), t)
+            return local(r, 0, 0.742)
+        r = pose("sit")
+        r.wag = sin(12 * t)
+        animate(r, t, nod=0.12, look=0.2 * cos(3 * t))
+        return local(r, 0, 0.33)
     if t < 23.21:
         k = between(t, 12.62, 20.82, 0.47)
         r = change(pose(), pose("down"), ease(t, 21.15, 21.92))
@@ -394,7 +437,7 @@ def blocking(t, c, house):
         return local(r, *p[:2], a, p[2], s)
     if t < 75.45 or 153.16 <= t < 156.94:
         summer = t > 100
-        u = t - 83.63 if summer else t
+        u = min(t - 83.63, 71.99) if summer else t
         chin = ease(u, 70.10, 70.83) * (1 - ease(u, 72.37, 73.13))
         r = settle(pose(), min(u, 69.61 + 74.22 - u), 69.61, chin)
         r.head[2] += (c.sill - c.straw) * chin + 0.012
@@ -456,22 +499,21 @@ def blocking(t, c, house):
             r.ears = ((0.43, 0.28), (0.46, 0.22))
         return r, pos, a, s
     if t < 102.05:
-        r = pose("sit")
-        r.head[2] -= 0.052
-        animate(
-            r, t, nod=0.14 * pulse(t, 101.49, 0.35), tilt=0.26 * pulse(t, 101.78, 0.29)
-        )
-        r.blink = max(r.blink, pulse(t, 101.47, 0.18))
-        return local(r, c.entry, 0.47)
+        r = pose("down")
+        gust = between(t, 99.24, 100.19, 0.33) + between(t, 100.41, 102, 0.40)
+        animate(shake(r, t, 0.76 * gust), t, sleep=1 - gust)
+        return local(r, -0.03, 0.719)
     if t < 109.61:
+        # Keep the original nose push, then walk straight into the single room.
         u = float(
             np.interp(
                 t,
-                [102.05, 103.69, 104.9, 105.61, 106.83, 109.61],
-                [105, 106.16, 106.79, 107.35, 108.72, 109.30],
+                [102.05, 103.69, 104.9, 105.61, 106.45, 107.23],
+                [105, 106.16, 106.91, 107.59, 108.11, 108.20],
             )
         )
-        return passage(u, c, house)
+        r, pos, a, s = passage(u, c, house)
+        return r, pos - vec(0.403, 0, 0), a, s
     if t < 129.58:
         tight = ease(t, 110.63, 112.21) * (1 - ease(t, 116.77, 117.98))
         r = change(pose("down"), pose("curl"), tight)
@@ -485,9 +527,12 @@ def blocking(t, c, house):
         )
         return local(r, -0.234, 0.69)
     if t < 138.94:
-        r, _ = sample(2.34 + 2.52 * ease(t, 136.77, 137.94))
-        jump = 0.087 * sin(pi * ease(t, 136.79, 137.45))
-        return local(r, 0, 0, 0, jump, lambda v: level(v) - jump)
+        r, p, a, s = straight(t, -0.42, 0.646, 136.77, 137.81, 0, c.bed)
+        jump = 0.073 * sin(pi * ease(t, 136.79, 137.65))
+        if t >= 137.81:
+            r = change(pose(), pose("down"), ease(t, 137.81, 138.72))
+        animate(r, t, nod=-0.15)
+        return local(r, 0, p[1], a, p[2] + jump, lambda v: s(v) - jump)
     if t < 148.87:
         k = between(t, 140.02, 141.96, 0.43) + between(t, 145.39, 149.38, 0.76)
         r = pose()

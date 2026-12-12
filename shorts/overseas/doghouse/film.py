@@ -2,7 +2,7 @@
 python film.py --width 540 --fps 15 [--from S --to S] [--compose]
 """
 
-import argparse, json, os, random, time
+import argparse, os, random, time
 from pathlib import Path
 from functools import lru_cache
 from math import pi, ceil
@@ -14,22 +14,13 @@ from house import House, build
 from dog import dog
 from yard import yard, flower
 from render import weather
-from script import LINES
+from edit import TIMING, DURATION, ANCHORS, LINES, cue
 from effects import props
 
 WORK = LOOK.parent
 OUT = WORK / "out"
 OUT.mkdir(exist_ok=True)
-TIMING = json.loads((HERE / "timing.json").read_text())
-DURATION = TIMING["duration"]
 P = vec(0, -1.29, 0)
-# The director's track uses seconds on the approved v2 master.
-ANCHORS = [l["start"] for l in TIMING["lines"]] + [DURATION]
-assert [l["scene"] for l in LINES] == [l["scene"] for l in TIMING["lines"]]
-
-
-def cue(sec):
-    return sec
 
 
 # Focus, azimuth, elevation, field width. Angles in degrees to simplify shot edits.
@@ -44,18 +35,16 @@ def porch(t, *a):
 
 SHOTS = np.array(
     [
-        porch(0, -2.02, 1.84, 0.222, -21, 10, 1.33),
-        porch(2.71, -2.014, 1.79, 0.199, -6, 9, 0.949),
-        porch(3.48, -1.993, 1.635, 0.19, -4, 22, 1.25),
-        porch(4.53, -2.006, 1.722, 0.235, -6, 13, 0.921),
-        porch(5.49, -2.006, 1.694, 0.216, -11, 16, 1.02),
-        porch(6.02, -1.075, 0.432, 0.38, -11, 16, 4.36),
-        key(6.44, 0, 0.54, 0.412, -19, 23, 3.97),
-        key(7.83, 0, 0.42, 0.51, 3, 17, 3.39),
-        key(8.56, 0, 0.16, 0.35, 2, 10, 1.136),
-        key(9.1, 0, 0.15, 0.35, 0, 10, 1.02),
-        key(9.81, 0.027, 0.327, 0.282, 27, 49, 1.28),
-        key(10.82, 0, 0.36, 0.257, 24, 52, 1.48),
+        key(-1.6, 0, 0.32, 0.43, -18, 22, 3.87),
+        key(0, 0, 0.26, 0.43, 0, 16, 3.31),
+        key(2.96, 0, 0.23, 0.385, 0, 16, 3.08),
+        key(4.48, 0, 0.95, 0.24, 0, 59, 2.973, 744),
+        key(5.92, 0, 0.95, 0.24, 0, 59, 2.973, 744),
+        key(6, 0.139, 0.54, 0.32, -12, 42, 1.35),
+        key(7.9, 0.17, 0.483, 0.282, -9, 35, 1.19),
+        key(9.54, 0.193, 0.59, 0.28, -6, 51, 1.51),
+        key(11.38, 0.19, 0.51, 0.29, -6, 39, 1.22),
+        key(11.39, 0, 0.21, 0.153, -10, 31, 1.14),
         key(11.64, 0, 0.21, 0.153, -10, 31, 1.14),
         key(13.17, 0, 0.201, 0.166, -12, 31, 1.046),
         key(14.12, 0, 0.161, 0.134, -9, 24, 1.084),
@@ -66,12 +55,12 @@ SHOTS = np.array(
         key(20.57, 0.066, 0.167, 0.22, -9, 24, 1.29),
         key(21.82, 0, 0.227, 0.24, -12, 31, 1.14),
         key(22.84, 0, 0.248, 0.25, -12, 31, 1.23),
-        key(23.54, 0, 0.74, 0.985, -22, 45, 3.95),
+        key(23.54, 0, 0.59, 0.95, -22, 45, 2.39),
         key(25.15, 0, 0.64, 0.986, -14, 36, 2.42),
         key(25.93, 0, 0.35, 0.613, -7, 10, 1.495),
         key(27.25, 0, 0.189, 0.517, -8, 9, 1.15, 723),
-        key(28.02, 0, 0.78, 0.541, -56, 19, 3.98),
-        key(30.79, 0, 0.987, 0.49, -70, 20, 3.91),
+        key(28.02, 0, 0.61, 0.541, -56, 19, 2.49),
+        key(30.79, 0, 0.63, 0.49, -70, 20, 2.55),
         key(31.63, 0, 0.077, 0.465, -32, 15, 1.938),
         key(33.98, 0, 0.12, 0.534, -19, 11, 1.90),
         key(34.96, 0, 0.863, 0.309, -7, 53, 3.225, 737),
@@ -94,21 +83,25 @@ SHOTS = np.array(
         key(69.81, 0, -0.278, 0.267, -23, 47, 2.03, 695),
         key(70.5, 0, 0.02, 0.365, -16, 12, 1.15, 747),
         key(71.94, 0, 0.04, 0.325, 8, 13, 0.973, 732),
-        key(73.37, 0, 0.036, 0.413, 3, 21, 1.474),
-        key(75.42, 0, 0.058, 0.441, 0, 24, 1.773),
+        key(72.29, 0, 0.26, 0.51, 0, 16, 2.17),
+        key(74.97, 0, 0.23, 0.51, 0, 16, 1.93),
+        key(75.44, 0, 0.23, 0.51, 0, 16, 1.93),
+        key(75.45, 0, 0.60, 0.28, 0, 90, 1.798, 732),
         key(75.98, 0, 0.603, 0.28, 0, 90, 2.54, 744),
         key(77.23, 0, 0.603, 0.28, 0, 90, 2.54, 744),
         key(77.96, 0, 0.60, 0.28, 0, 90, 1.798, 732),
         key(98.73, 0, 0.60, 0.28, 0, 90, 1.798, 732),
-        key(99.73, 0.219, 0.397, 0.31, 4, 61, 1.631, 730),
-        key(101.2, 0.399, 0.295, 0.399, 10, 24, 0.961, 747),
-        key(101.94, 0.399, 0.283, 0.426, 10, 23, 0.96, 741),
-        key(102.62, 0.376, -0.03, 0.413, 29, 25, 1.726, 710),
-        key(103.47, 0.397, -0.203, 0.411, 51, 18, 1.502, 722),
-        key(104.42, 0.412, -0.147, 0.43, 65, 10, 1.193, 747),
-        key(105.34, 0.413, -0.106, 0.418, 44, 15, 1.348, 748),
-        key(106.67, 0.40, -0.021, 0.424, 8, 13, 1.174, 763),
-        key(107.22, 0.4, -0.004, 0.438, 5, 12, 1.212),
+        key(98.74, 0, 0.166, 0.46, -18, 17, 1.48, 747),
+        key(99.64, 0, 0.125, 0.453, -18, 17, 1.32, 747),
+        key(100.57, 0, 0.4, 0.404, -3, 73, 1.72, 757),
+        key(102.04, 0, 0.415, 0.42, 0, 79, 1.58, 757),
+        key(102.05, 0, 0.09, 0.43, 4, 16, 1.56, 710),
+        key(102.62, 0, -0.03, 0.413, 29, 25, 1.726, 710),
+        key(103.47, 0, -0.203, 0.411, 51, 18, 1.502, 722),
+        key(104.42, 0, -0.147, 0.43, 65, 10, 1.193, 747),
+        key(105.34, 0, -0.106, 0.418, 44, 15, 1.348, 748),
+        key(106.67, 0, -0.021, 0.424, 8, 13, 1.174, 763),
+        key(107.22, 0, -0.004, 0.438, 5, 12, 1.212),
         key(108.3, 0.271, 0.376, 0.349, 10, 56, 1.69, 775),
         key(109.74, 0, 0.556, 0.342, 8, 53, 2.22, 752),
         key(112.44, 0, 0.578, 0.325, 0, 54, 2.33, 764),
@@ -133,7 +126,7 @@ SHOTS = np.array(
         key(140.71, 0.191, -0.638, 0.183, 9, 24, 1.051, 813),
         key(142.47, 0.163, -0.639, 0.222, 9, 24, 1.021, 791),
         key(143.46, 0.179, -0.59, 0.191, 6, 33, 1.327),
-        key(144.74, 0.347, -0.224, 0.112, 6, 44, 1.971, 759),
+        key(144.74, 0.56, -0.255, 0.112, 34, 58, 2.45, 759),
         key(146.52, 0.162, -0.621, 0.188, 12, 24, 1.175, 755),
         key(148.64, 0.169, -0.619, 0.192, 12, 23, 1.155, 768),
         key(149.39, 0.114, 0.112, 0.467, -12, 18, 2.665, 761),
@@ -148,11 +141,18 @@ SHOTS = np.array(
         porch(159.65, -0.442, 2.604, 1.166, -7, 20, 1.706),
         porch(161.49, -0.45, 3.712, 1.261, 3, 14, 1.486),
         porch(161.88, -0.395, 3.211, 1.319, 7, 17, 2.365),
-        key(162.26, 0, 0.60, 0.28, 0, 90, 1.798, 732),
-        key(164.15, 0, 0.60, 0.28, 0, 90, 1.798, 732),
-        porch(164.63, -1.086, 0.24, 0.49, -11, 21, 4.376, 731),
-        porch(165.45, -2.02, 1.84, 0.222, -21, 10, 1.33),
-        porch(166.2, -2.02, 1.84, 0.222, -21, 10, 1.33),
+        porch(161.91, -0.395, 3.211, 1.319, 7, 17, 2.365),
+        key(162, 0, 0.15, 0.452, -14, 15, 1.132),
+        key(164, 0, 0.10, 0.522, -4, 10, 0.917),
+        key(165.99, 0, 0.13, 0.50, 9, 11, 0.976),
+        key(166, 0, -0.02, 0.32, 24, 31, 1.72, 739),
+        key(167.99, 0, 0.331, 0.302, 9, 55, 1.78, 747),
+        key(168, 0, 0.60, 0.28, 0, 90, 1.798, 732),
+        key(172.99, 0, 0.60, 0.28, 0, 90, 1.798, 732),
+        key(173, 0, 0.22, 0.51, 0, 16, 2.12),
+        key(174.99, 0, 0.22, 0.51, 0, 16, 1.865),
+        key(175, 0, 0.35, 0.52, -27, 19, 2.704),
+        key(177, 0, 0.26, 0.51, 0, 16, 2.17),
     ]
 )
 
@@ -173,7 +173,7 @@ def camera(t):
     x, y, z, az, el, w, cy = mix(v[i], v[i + 1], u * u * (3 - 2 * u)) + h * u * (
         1 - u
     ) * ((1 - u) * slope[i] - u * slope[i + 1])
-    az += 180 * between(t, 75.39, 77.92, 0.58) * (1 - ease(t, 76, 77.74))
+    az += 180 * (1 - ease(t, 76, 77.74)) if 75.45 <= t < 77.74 else 0
     az, el = np.deg2rad([az, el])
     R = rz(az) @ rx(-el)
     cam = Camera(vec(x, y, z), -R[:, 1], w)
@@ -184,85 +184,111 @@ def camera(t):
 
 def kennel(t):
     p = P + vec(0.986 * between(t, 151.16, 161.89, 1.10), 0, 0)
-    wide = 1 - ease(t, 41.68, 43.17)
+    # Reuse shot coordinates independently of the order of construction.
+    box = t < 5.92
+    cold = 36.4 <= t < 49
+    bare = box or cold
+    attic = 72.29 <= t < 109.61
+    built = attic or 148.87 <= t < 161.91 or t >= 168
+    twin = 88.28 <= t < 98.73 or 148.87 <= t < 161.91
+    wide = float(box) + (1 - ease(t, 41.68, 43.17) if cold else 0)
     section = max(
-        between(t, 9.03, 15.99, 0.50),
-        between(t, 16.5, 23.65, 0.50),
+        ease(t, 3.03, 3.85) if box else 0,
+        float(6 <= t < 11.39 or 36.4 <= t < 63.38 or 168 <= t < 173),
+        between(t, 11.36, 15.99, 0.50),
+        between(t, 16.5, 23.21, 0.50),
         between(t, 25.12, 28, 0.36),
-        between(t, 34.18, 70.46, 0.48),
-        between(t, 75.38, 102.49, 0.41),
-        between(t, 107.23, 132.97, 0.54),
-        between(t, 161.84, 164.64, 0.31),
+        between(t, 63.37, 70.46, 0.48),
+        float(75.45 <= t < 98.73),
+        ease(t, 99.67, 100.15) if 98.73 <= t < 102.05 else 0,
+        float(109.61 <= t < 132.93) * (1 - ease(t, 132.68, 132.93)),
+        between(t, 167.04, 168.45, 0.46) if t < 168 else 0,
     )
     cut = max(section, between(t, 133.71, 138.94, 0.47))
-    slide = max(
-        between(t, 75.38, 102.49, 0.41),
-        between(t, 107.23, 132.97, 0.54),
-        between(t, 161.84, 164.64, 0.31),
-    )
+    slide = section if t < 5.92 or 75.45 <= t < 133 else 0
     straw = (
         0.045
-        * ease(t, 56.26, 57.79)
+        * (ease(t, 56.26, 57.79) if t < 166 else float(t >= 168))
         * (1 - between(t, 65.08, 67.97, 0.82))
         * (1 - between(t, 112.76, 116.21, 0.45))
         * (1 - between(t, 134.94, 136.81, 0.67))
     )
-    flap = max(between(t, 102.21, 153.13, 0.78), ease(t, 156.94, 157.45))
+    flap = (
+        ease(t, 102.21, 102.99)
+        if 102.05 <= t < 107.23
+        else (
+            1.0
+            if 98.73 <= t < 102.05
+            else 1 - between(t, 152.35, 157.45, 0.61) if 148.87 <= t < 161.91 else 0
+        )
+    )
     opening = 1.06 * between(t, 132.93, 139.55, 1.11)
+    insulated = 1 if built else (ease(t, 113.05, 113.98) if 109.61 <= t < 138.94 else 0)
+    pitched = 0 if bare else ease(t, 27.93, 28.83) if 11.39 <= t < 34.25 else 1
     c = House(
         width=1.42 + 1.14 * wide,
         depth=1.22 + 0.73 * wide,
-        lift=0.079 * ease(t, 15.54, 16.36),
-        height=max(0.008, 0.805 * ease(t, 6.31, 7.34)),
-        pitch=0.112 * ease(t, 27.93, 28.83),
-        eave=0.018 + 0.145 * ease(t, 28.72, 29.51),
-        entry=0.403 * ease(t, 88.65, 89.6),
-        sill=0.045 * ease(t, 67.21, 68)
-        + 0.016
-        * (
-            between(t, 67.51, 75.45, 0.29)
-            + between(t, 91.63, 95.34, 0.41)
-            + between(t, 102.05, 109.61, 0.41)
-            + between(t, 148.88, 156.85, 0.39)
+        lift=(
+            0 if bare else 0.079 * (ease(t, 15.54, 16.36) if 11.39 <= t < 23.21 else 1)
         ),
-        divider=0.564 * ease(t, 89.97, 91.37),
+        height=0.805,
+        pitch=0.112 * pitched,
+        eave=0.018 + 0.145 * (ease(t, 28.72, 29.51) if 23.21 <= t < 34.25 else pitched),
+        entry=0.403 * ease(t, 88.65, 89.6) if twin else 0,
+        sill=(
+            0
+            if 166 <= t < 168
+            else 0.045 * ease(t, 67.21, 68)
+            + 0.016
+            * (
+                between(t, 67.51, 75.45, 0.29)
+                + between(t, 91.63, 95.34, 0.41)
+                + between(t, 102.05, 109.61, 0.41)
+                + between(t, 148.88, 156.85, 0.39)
+            )
+        ),
+        divider=0.564 * ease(t, 89.97, 91.37) if twin else 0,
         flap=(0.0, 0.0) if flap > 0.032 else None,
         flap_length=flap,
-        lining=0.023 * ease(t, 113.05, 113.98),
+        lining=0.023 * insulated,
         finish=1 - between(t, 112.78, 115.54, 0.77),
-        vent=t >= 124.45,
-        roof=None if t < 7.34 or section > 0.999 else opening,
+        vent=built or 124.45 <= t < 138.94,
+        roof=None if section > 0.999 else opening,
         straw=straw,
-        cut=1 - 0.877 * cut,
-        ramp=t >= 22.97,
+        cut=1 if 98.73 <= t < 102.05 else 1 - 0.877 * cut,
+        ramp=not bare and not (11.39 <= t < 22.97),
         section=section > 0.05 or cut > 0.1,
-        stay=t >= 132.9,
-        reveal=2.33 * (section - slide + 1 - ease(t, 7.34, 7.92)),
+        stay=(built or 132.9 <= t < 138.94) and not section,
+        reveal=2.33 * (section - slide),
         slide=2.89 * slide,
         straw_age=int(129.52 < t < 135.75),
     )
-    c.hood = ease(t, 125.07, 125.92)
+    c.hood = 1 if built else ease(t, 125.07, 125.92)
+    if 98.73 <= t < 102.05:
+        gust = between(t, 99.05, 100.09, 0.42) + between(t, 100.18, 101.89, 0.53)
+        c.flap = (0.409 * gust, 0.366 * gust)
+
     if c.divider < 0.084:
         c.divider = 0
     return c, p
 
 
 def season(t):
-    if 2.73 <= t < 34.35:
+    if 11.39 <= t < 34.25:
         return "rain"
-    if (
-        36.4 <= t < 63.43
-        or 82.51 <= t < 98.73
-        or 109.61 <= t < 129.83
-        or 138.94 <= t < 148.87
-        or 156.94 <= t < 164.48
-    ):
-        return "winter"
-    if 63.43 <= t < 148.87:
-        return "snow"
+    if t < 5.92:
+        return "day"
     if 148.87 <= t < 156.94:
         return "summer"
-    return "day"
+    if (
+        63.38 <= t < 82.51
+        or 129.58 <= t < 148.87
+        or 162 <= t < 166
+        or 168 <= t < 170
+        or t >= 173
+    ):
+        return "snow"
+    return "winter"
 
 
 @lru_cache(12)
@@ -324,22 +350,32 @@ def background(name, close, indoors, right, setback):
             flower(sc, vec(x, y, 0.098), 0.052, sc.mat("ffd368", "fe9640", 0.24))
     sc.verts = [np.concatenate(sc.verts)]
     sc.faces = [np.concatenate(sc.faces)]
+    if setback and name == "day":
+        # Low flowers in the shifted yard would otherwise peek through the box.
+        v = sc.verts[0]
+        under = (
+            (abs(v[:, 0]) < 1.34)
+            & (v[:, 1] > P[1] - 0.04)
+            & (v[:, 1] < P[1] + 2.02)
+            & (v[:, 2] < 0.29)
+        )
+        v[under, 2] = np.minimum(v[under, 2], 0)
     return sc
 
 
 def garden(t, name):
     src = background(
         name,
-        t < 6.27 or t > 164.4 or 23 < t < 34.36,
+        23 < t < 34.36,
         158.9 < t < 162.1,
         102.05 < t < 107.44,
-        6.2 <= t < 48.99,
+        t < 5.92 or 36.4 <= t < 49,
     )
     sc = copy(src)
     for attr in ["verts", "faces", "materials", "_paint_ids", "origin", "transform"]:
         setattr(sc, attr, getattr(src, attr).copy())
     # Turn the entire kennel about its centre. Keep collision tests in house space.
-    if 75.95 < t < 77.74:
+    if 75.45 <= t < 77.74:
         pivot = P + [0, 0.6, 0]
         R = rz(pi * (1 - ease(t, 76, 77.74)))
         a = sc.verts[0] = src.verts[0].copy()
@@ -401,6 +437,16 @@ def stage(t, w=540, name=None, inspect=False):
         if (102.05 <= t < 109.61 or 148.87 <= t < 153.16) and c.flap:
             if t < 140:
                 c.flap = flap_angles(c, verts, t)
+                if t >= 106.1:
+                    # The hem folds up as it slides off his back, then unfurls
+                    # after the hind paws have cleared the door.
+                    c.flap_length = 1 - 0.53 * ease(t, 106.1, 106.3) * (
+                        1 - ease(t, 106.71, 106.93)
+                    )
+                    c.flap = tuple(
+                        a * (1 - ease(t, 106.28 + i * 0.04, 106.72 + i * 0.04))
+                        for i, a in enumerate(c.flap)
+                    )
             else:
                 guide = verts.copy()
                 guide[:, 1] = 0.02 - guide[:, 1]
@@ -410,38 +456,28 @@ def stage(t, w=540, name=None, inspect=False):
                 )
     if inspect:
         return c, p, rig, verts, head
-    if 6.17 <= t < 164.67:
-        build(sc, c, p + [0, 0, -0.085 * (1 - ease(t, 6.17, 6.44))])
+    if not 158.95 <= t < 162:
+        build(sc, c, p)
     props(sc, t, c, p, head, rig)
     return sc, c, p, head
 
 
+# Within a continuous clip, a change of pose across a camera cut is not a step.
 CHANGES = (
-    5.92,
-    7.89,
-    11.39,
     23.21,
-    34.25,
-    49,
     57.95,
     63.38,
     68.07,
     69.96,
     75.45,
-    98.73,
-    102.05,
-    109.61,
     112.76,
     116.21,
-    129.58,
     136.77,
     138.94,
     148.87,
     153.16,
     156.94,
     158.95,
-    161.91,
-    164.53,
 )
 
 
@@ -467,9 +503,9 @@ def render(sec, w=540, ss=None):
                 pt = cam.project(head)
                 r = 0.153 * 1080 / cam.span
                 keep.append(("face", (*list(pt - r), *list(pt + r))))
-            if c.section and 6 < t < 164.25:
+            if c.section:
                 keep.append(("inside", (114, 403, 969, 1150)))
-            if 7.95 < t < 9.5 or 31 < t < 34.3:
+            if 31 < t < 34.3:
                 keep.append(("eave", (325, 527, 761, 1120)))
             weather(im, "rain" if sc.weather == "rain" else "snow", t * 30, keep)
         return im
@@ -480,7 +516,7 @@ def render(sec, w=540, ss=None):
 def directory(w, fps):
     d = (
         WORK
-        / ("frames_final_v2" if w == 1080 and fps == 30 else "frames_animatic_v2")
+        / ("frames_final_v3" if w == 1080 and fps == 30 else "frames_animatic_v3")
         / f"{w}_{fps:g}"
     )
     d.mkdir(exist_ok=True, parents=True)

@@ -54,7 +54,15 @@ def encode(start, stop, pics, paths, labels):
     for path, (w, h, crf, _) in zip(paths, RENDITIONS):
         # Rain and snow have many independent moving edges.
         preset = (
-            ["slow", "-maxrate", "4600k", "-bufsize", "3200k"]
+            [
+                "slow",
+                "-maxrate",
+                "4100k",
+                "-bufsize",
+                "2600k",
+                "-x264-params",
+                "vbv-init=0.45",
+            ]
             if w == 1080
             else ["veryfast"]
         )

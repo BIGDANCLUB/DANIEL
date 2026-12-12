@@ -1,12 +1,15 @@
 """手に持つ道具と卓上の器。"""
 
 from math import cos, pi, sin, tau
+from random import Random
 
 import kit as K
 
-from landscape import ball, box, cyl, lathe, line, mat, ring, stroke
+import landscape as L
+from landscape import ball, box, cyl, grid, lathe, line, mat, ring, stroke
 
 
+@L.cel
 def bucket(a, s):
     c = (0.35 * s, -0.195, 0.919)
     a.reach(s, 1, (c[0], c[1] + 0.023, c[2] + 0.034), (s * 0.267, -0.065, 1.019), pose=(0.4, 0, 0))
@@ -24,6 +27,7 @@ def bucket(a, s):
     return p
 
 
+@L.cel
 def parcel(a):
     p = a.chest
     for s in (-1, 1):
@@ -36,6 +40,7 @@ def parcel(a):
     box(p, (0, -0.355, 1.136), (0.497, 0.029, 0.367), "stone", 0.004)
 
 
+@L.cel
 def bundle(a):
     p = a.chest
     ball(p, (0.214, 0.152, 1.317), (0.221, 0.235, 0.236), "884435")
@@ -50,6 +55,7 @@ def bundle(a):
         ring(p, (0.214, 0.152, 1.317), 0.222, 0.004, "d4955e", 1.06).rotation_euler.x = i * pi / 4
 
 
+@L.cel
 def cradle(start):
     p = K.empty((0, -0.82, 0.89))
     K.show(p, start)
@@ -96,17 +102,6 @@ def cradle(start):
         ball(p, (x, -0.075, 0.171), 0.015, "gold")
 
 
-def flower_dish(x, y, z):
-    p = K.empty((x, y, z))
-    lathe(p, [(0, 0.065), (0.008, 0.121), (0.031, 0.16), (0.039, 0.163), (0.023, 0.131), (0.017, 0.003)], "jade")
-    ring(p, (0, 0, 0.037), 0.162, 0.004, "gold")
-    for j in range(8):
-        t = j * tau / 8
-        ball(p, (0.087 * cos(t), 0.087 * sin(t), 0.048), (0.04, 0.026, 0.021), "apricot", (0, 0, t))
-        ball(p, (0.063 * cos(t), 0.063 * sin(t), 0.069), (0.028, 0.016, 0.012), "cream", (0, 0, t))
-    ball(p, (0, 0, 0.058), 0.049, "red")
-
-
 def dining():
     q = K.empty((0, -0.62, 0.907))
     for s in (-1, 1):
@@ -118,102 +113,331 @@ def dining():
         (-0.026, 2.18, 0.749, 0.052, "wood"),
     ):
         box(q, (0, 0, z), (w, d, h), m, 0.008)
-    box(q, (0, 0, 0.005), (0.793, 0.728, 0.008), "blue", 0.004)
-    for s in (-1, 1):
-        for x in (0.361, 0.38):
-            box(q, (x * s, 0, 0.011), (0.006, 0.729, 0.003), "gold")
-        for y in (-0.257, 0.254):
-            box(q, (0.309 * s, y, 0.013), (0.057, 0.057, 0.005), "gold", 0, (0, 0, 0.785))
-        flower_dish(0.595 * s, -0.591, 0.907)
-        lathe(
-            q, [(0.008, 0.041), (0.041, 0.048), (0.128, 0.061), (0.132, 0.059), (0.049, 0.037)], "cream"
-        ).location = (s * 0.319, 0.195, 0)
-        ring(q, (s * 0.319, 0.195, 0.128), 0.061, 0.0035, "gold")
-    for j in range(2):
-        stroke(q, [(-0.287 + 0.024 * j, -0.208, 0.024, 0.005), (-0.24 + 0.024 * j, 0.15, 0.024, 0.009)], "red")
     return q
 
 
-BOWL = (0, -0.576, 0.917)
+# 天板 → 膳 → 器の底。びんの口・滴・波紋・さじの先も同じ座標を使う。
+BASE = 0.932
+BOWL = (0, -0.48, BASE)
+LIQUID = BASE + 0.081
+CHINA = "dish.fff6df"
 
 
-def soup(material="white"):
-    p = K.empty(BOWL)
+def place(x, y, radius, squash=1):
+    p = K.empty((x, y, BASE))
+    ball(p, (0.006, 0.003, 0.001), (radius, radius * squash, 0.002), "891825")
+    return p
+
+
+def plate(x, y, radius, squash, china):
+    p = place(x, y, radius, squash)
     lathe(
         p,
         [
-            (0, 0.084),
-            (0.027, 0.084),
-            (0.041, 0.115),
-            (0.074, 0.154),
-            (0.14, 0.182),
-            (0.16, 0.189),
-            (0.164, 0.186),
-            (0.16, 0.176),
-            (0.112, 0.161),
-            (0.09, 0.149),
-            (0.04, 0.002),
+            (z, radius * r, radius * r * squash)
+            for z, r in [(0, 0.52), (0.009, 0.78), (0.024, 1), (0.029, 0.99), (0.018, 0.76), (0.014, 0.001)]
         ],
-        material,
-        88,
+        china,
     )
-    for h, r in ((0.016, 0.085), (0.15, 0.187), (0.163, 0.188)):
-        ring(p, (0, 0, h), r, 0.004, "gold" if material == "white" else material)
-    if material == "white":
-        for j in range(28):
-            t = tau * j / 28
-            ball(p, (0.173 * cos(t), 0.173 * sin(t), 0.119), (0.006, 0.011, 0.015), "teal", (0, 0.38, t))
-        ring(p, (0, 0, 0.089), 0.161, 0.003, "teal")
+    ring(p, (0, 0, 0.028), radius, 0.002, "gold" if china == CHINA else china, squash)
+    ring(p, (0, 0, 0.024), radius * 0.89, 0.0016, "teal" if china == CHINA else china, squash)
     return p
 
 
-def broth():
-    p = K.empty(BOWL)
-    cyl(p, (0, 0, 0.112), 0.17, 0.02, "bc5720")
-    for i in range(10):
-        t = tau * i / 10
-        x = 0.115 * sin(t)
-        y = 0.111 * cos(t)
-        if i % 2:
-            for j in range(-1, 2):
-                ball(
-                    p, (x + j * 0.014, y + j * 0.009, 0.139), (0.017, 0.028, 0.014), "leaf", (0, -0.24, j * 0.4 - t)
-                )
-        else:
-            ball(p, (x, y, 0.125), (0.033, 0.032, 0.034), "ffd995")
-            ball(p, (x, y, 0.157), (0.021, 0.021, 0.005), "apricot")
+def steamer():
+    p = place(-0.187, -0.652, 0.114)
+    lathe(p, [(0, 0.106), (0.006, 0.112), (0.078, 0.112), (0.081, 0.107), (0.08, 0.102), (0.029, 0.102)], "da8940")
+    cyl(p, (0, 0, 0.027), 0.103, 0.006, "965023")
+    for z in (0.008, 0.06, 0.076):
+        ring(p, (0, 0, z), 0.112, 0.004, "ffcb6a")
+    for i in range(21):
+        t = tau * i / 21
+        line(p, [(0.112 * cos(t), 0.112 * sin(t), z) for z in (0.013, 0.055)], 0.0013, "a85429")
+    for j in range(3):
+        a = tau * j / 3 - pi / 2
+        bun = K.empty((0.051 * cos(a), 0.051 * sin(a), 0.034), p)
+        # 小籠包のひだを頂点の結び目へ巻き込む。
+        rows = []
+        for z, r, fold in [
+            (0, 0.022, 0),
+            (0.008, 0.035, 0),
+            (0.026, 0.043, 0.001),
+            (0.042, 0.041, 0.002),
+            (0.056, 0.032, 0.003),
+            (0.068, 0.017, 0.003),
+            (0.076, 0.014, 0.003),
+            (0.078, 0.011, 0.002),
+            (0.071, 0.002, 0),
+        ]:
+            row = []
+            for i in range(80):
+                t = tau * i / 80
+                w = r + fold * cos(10 * t)
+                row.append((w * cos(t + 9 * z), w * sin(t + 9 * z), z))
+            rows.append(row)
+        grid(bun, rows, "dish.ffe6b9", True)
+        for i in range(10):
+            t = tau * i / 10 + pi / 10
+            stroke(
+                bun,
+                [
+                    (r * cos(t + 9 * z), r * sin(t + 9 * z), z, w)
+                    for r, z, w in [(0.041, 0.035, 0), (0.034, 0.05, 0.0013), (0.015, 0.067, 0.0014), (0.012, 0.078, 0)]
+                ],
+                "c17c44",
+            )
+        ball(bun, (0, 0, 0.072), (0.006, 0.006, 0.003), "b56733")
+
+
+def greens(china):
+    p = plate(0.018, -0.681, 0.086, 1, china)
+    for i in range(11):
+        t = i * 2.36 + 0.45 * sin(i * 5)
+        leaf = K.empty((0.008 * cos(i), 0.009 * sin(2 * i), 0.022 + i * 0.0023), p)
+        leaf.rotation_euler.z = t
+        stem = "beeb50" if i % 2 else "8ecd39"
+        stroke(leaf, [(-0.047, 0, 0.004, 0.005), (0.009, 0, 0.011, 0.009), (0.055, 0, 0.008, 0.003)], stem)
+        ball(leaf, (0.038, 0, 0.012), (0.032, 0.021, 0.011), "dish.58ac32" if i % 2 else "dish.178144", (0, -0.17, 0))
+        stroke(leaf, [(0.013, 0, 0.019, 0.0025), (0.04, 0, 0.023, 0.002), (0.069, 0, 0.022, 0)], stem)
     for i in range(5):
-        t = tau * i / 5
-        ball(p, (0.063 * sin(t), 0.072 * cos(t), 0.134), (0.013, 0.009, 0.009), "red")
-    ring(p, (0, 0, 0.132), 0.161, 0.002, "light")
+        t = i * 2.4
+        ball(p, (0.038 * cos(t), 0.035 * sin(t), 0.065), (0.014, 0.004, 0.004), "dish.f8491e", (0, 0.1, t + 0.5))
+
+
+def roast(china):
+    p = plate(0.205, -0.716, 0.098, 0.723, china)
+    # 焼き目、脂身、身の三層。斜めに重ねて盛る。
+    for i in range(5):
+        q = K.empty((0.026 * (i - 2), 0.005 * sin(1.5 * i), 0.031 + 0.002 * i), p)
+        q.rotation_euler = (0, -0.30, -0.38)
+        for z, r, d, m in [
+            (0, 0.026, 0.051, "81232a"),
+            (0.004, 0.024, 0.049, "dish.d9532d"),
+            (0.007, 0.02, 0.044, "ffcc88"),
+            (0.009, 0.018, 0.04, "dish.eb7650"),
+        ]:
+            ball(q, (0, 0, z), (r, d, 0.007), m)
+        stroke(q, [(-0.012, -0.013, 0.015, 0), (-0.004, 0.001, 0.017, 0.002), (-0.007, 0.03, 0.015, 0)], "fff0b3")
+        ball(q, (0.006, 0.016, 0.017), (0.002, 0.005, 0.001), "cream", (0, 0, 0.75))
+
+
+def rice(china):
+    p = place(0.214, -0.388, 0.078)
+    lathe(
+        p,
+        [
+            (0, 0.035),
+            (0.014, 0.035),
+            (0.025, 0.055),
+            (0.053, 0.074),
+            (0.077, 0.079),
+            (0.08, 0.077),
+            (0.076, 0.073),
+            (0.04, 0.05),
+        ],
+        china,
+    )
+    for z, r in [(0.012, 0.036), (0.058, 0.076), (0.076, 0.079)]:
+        ring(p, (0, 0, z), r, 0.0027, "teal" if china == CHINA else china)
+    ball(p, (0, 0, 0.073), (0.074, 0.074, 0.044), "fffef7")
+    rand = Random(42)
+    for i in range(90):
+        t = i * 2.4
+        z = i / 90
+        r = 0.071 * (1 - z * z) ** 0.5
+        ball(
+            p,
+            (r * cos(t), r * sin(t), 0.076 + 0.041 * z),
+            (0.005, 0.009, 0.005),
+            "fffdf6" if i % 4 else "ffe6c6",
+            (0, rand.uniform(-0.6, 0.6), rand.random() * pi),
+        )
+    for j in range(6):
+        t = j * 2.4
+        ball(p, (0.015 * cos(t), 0.015 * sin(t), 0.122), (0.002, 0.005, 0.002), "wood", (0, 0, t))
+
+
+def tea(china):
+    p = plate(-0.23, -0.44, 0.072, 1, china)
+    lathe(p, [(0.018, 0.024), (0.028, 0.027), (0.045, 0.045), (0.083, 0.054), (0.086, 0.05), (0.038, 0.03)], china)
+    ring(p, (0, 0, 0.084), 0.053, 0.0025, "gold" if china == CHINA else china)
+    cyl(p, (0, 0, 0.069), 0.047, 0.004, "b96b18")
+    ball(p, (-0.022, 0.018, 0.074), (0.013, 0.003, 0.001), "glint", (0, 0, 0.5))
+
+
+def sticks(china):
+    p = K.empty((0, -0.825, BASE))
+    silver = china == "silver"
+    box(p, (-0.122, 0, 0.012), (0.028, 0.075, 0.024), "jade", 0.007)
+    for i in (-1, 1):
+        y = i * 0.013
+        m = china if silver else "34182a"
+        stroke(p, [(-0.203, y, 0.036, 0.0045), (-0.1, y, 0.03, 0.005), (0.2, y, 0.009, 0.008)], m)
+        for x in (0.129, 0.143, 0.188):
+            ring(p, (x, y, 0.009 + 0.07 * (0.2 - x)), 0.007, 0.0018, "gold").rotation_euler.y = pi / 2
+        line(p, [(-0.185, y - 0.002, 0.039), (0.191, y - 0.004, 0.015)], 0.0013, "glint" if silver else "e99c60")
+
+
+@L.cel
+def meal(beat=None, uncover=None):
+    china = "silver" if beat is not None else CHINA
+    root = K.empty(name="banquet")
+    old = set(K.bpy.data.objects)
+    tray(china)
+    soup(china, beat, uncover)
+    for o in set(K.bpy.data.objects) - old:
+        if not o.parent:
+            o.parent = root
+    return root
+
+
+def tray(china):
+    q = K.empty((0, -0.58, 0.907))
+    box(q, (0, 0, 0.012), (0.687, 0.602, 0.025), "c3291b", 0.012)
+    for s in (-1, 1):
+        for z, w, m in [(0.026, 0.018, "93141b"), (0.043, 0.012, "eb4024"), (0.052, 0.004, "gold")]:
+            box(q, (s * 0.335, 0, z), (w, 0.595, w * 1.6), m, 0.002)
+            box(q, (0, s * 0.292, z), (0.68, w, w * 1.6), m, 0.002)
+    steamer()
+    rice(china)
+    greens(china)
+    roast(china)
+    tea(china)
+    sticks(china)
+
+
+def tarnish(beat):
+    # 銀の反射ごと黒くする。手前の縁から左右と高台へ広げ、残りの銀器と対比。
+    m = mat("silver").copy()
+    s = L.Shader(m)
+    d = s.node(
+        "VectorMath", s.node("NewGeometry").outputs["Position"], (0, BOWL[1] - 0.105, LIQUID), operation="DISTANCE"
+    ).outputs[1]
+    threshold = s.node("MapRange", d, 0, 0.01, 1, 0)
+    for f, r in ((beat, -0.015), (beat + 11, 0.082), (beat + 27, 0.22)):
+        for i, k in ((1, r), (2, r + 0.014)):
+            a = threshold.inputs[i]
+            a.default_value = k
+            a.keyframe_insert("default_value", frame=f)
+    emission = s.tree.nodes["Material Output"].inputs["Surface"].links[0].from_node
+    surface = emission.inputs["Color"]
+    s.link(s.mix(surface.links[0].from_socket, (*L.rgb("100e1c"), 1), threshold.outputs[0], "MIX"), surface)
+    return m
+
+
+def soup(china, beat, uncover):
+    p = place(*BOWL[:2], 0.097)
+    m = china if beat is None else tarnish(beat)
+    edge = "gold" if beat is None else m
+    lathe(
+        p,
+        [
+            (0, 0.05),
+            (0.013, 0.05),
+            (0.021, 0.071),
+            (0.036, 0.088),
+            (0.06, 0.1),
+            (0.088, 0.108),
+            (0.094, 0.111),
+            (0.096, 0.106),
+            (0.089, 0.101),
+            (0.046, 0.088),
+            (0.023, 0.001),
+        ],
+        m,
+        80,
+    )
+    for z, r in ((0.009, 0.051), (0.088, 0.108), (0.096, 0.109)):
+        ring(p, (0, 0, z), r, 0.003, edge)
+    if beat is None:
+        ring(p, (0, 0, 0.076), 0.105, 0.004, "teal")
+        for i in range(14):
+            t = i * tau / 14
+            for j in (-1, 1):
+                ball(
+                    p,
+                    (0.099 * cos(t + j * 0.049), 0.099 * sin(t + j * 0.049), 0.056),
+                    (0.002, 0.005, 0.012),
+                    "teal",
+                    (j * 0.5, 0.41, t),
+                )
+    # 蓋は開けて横へ。碗と揃いの二重の縁と玉のつまみ。
+    lid = place(0.222, -0.561, 0.094, 0.94)
+    lid.rotation_euler.x = 0.23
+    lid.location.z += 0.021
+    if uncover:
+        K.key_loc(lid, uncover)
+        K.key_rot(lid, uncover)
+        K.key_loc(lid, uncover - 1, (0, BOWL[1], BASE + 0.096))
+        K.key_rot(lid, uncover - 1, (0, 0, 0))
+    lathe(lid, [(0, 0.105), (0.006, 0.106), (0.016, 0.099), (0.034, 0.07), (0.044, 0.028), (0.045, 0.001)], china)
+    for z, r in ((0.003, 0.106), (0.011, 0.102), (0.045, 0.026)):
+        ring(lid, (0, 0, z), r, 0.0025, "gold" if beat is None else china)
+    ring(lid, (0, 0, 0.027), 0.083, 0.004, "teal" if beat is None else china)
+    ball(lid, (0, 0, 0.061), (0.019, 0.019, 0.018), "jade" if beat is None else china)
+    cyl(p, (0, 0, 0.071), 0.1, LIQUID - BASE - 0.071, "df7918")
+    # 澄んだ琥珀色のスープに青ねぎ、花にんじんと油の照り。
+    for i in range(14):
+        t = i * tau / 14 + 0.49
+        x, y = (0.057 + 0.018 * sin(i)) * cos(t), 0.071 * sin(t)
+        if i % 4:
+            ring(p, (x, y, 0.083), 0.006, 0.0025, "75b832" if i % 2 else "259348", 0.74)
+        else:
+            for j in range(5):
+                a = tau * j / 5
+                ball(
+                    p, (x + 0.009 * cos(a), y + 0.009 * sin(a), 0.083), (0.009, 0.006, 0.003), "dish.ff551d", (0, 0, a)
+                )
+            ball(p, (x, y, 0.085), (0.005, 0.005, 0.002), "light")
+    for a in (0.2, 1.32, 3.4, 5.1):
+        stroke(
+            p,
+            [(0.09 * cos(a + i * 0.11), 0.09 * sin(a + i * 0.11), 0.082, 0.0021 * sin(pi * i / 5)) for i in range(6)],
+            "glint",
+        )
     return p
 
 
+@L.cel
 def spill(start, vanish=False):
-    for j in range(0 if vanish else 3):
-        f = start + j * 6
-        o = ball(None, (0, -0.576, 1.298), (0.019, 0.019, 0.027), "violet")
-        K.key_loc(o, f)
-        K.key_loc(o, f + 3, (0.004, -0.576, 1.246))
-        K.key_loc(o, f + 7, (0.002, -0.576, 1.039))
-        K.show(o, f, f + 8)
-        rip = ring(None, (0.002, -0.576, 1.054), 0.021, 0.002, "violet")
-        K.key_scale(rip, f + 6, 0.0001)
-        K.key_scale(rip, f + 7, 1)
-        K.key_scale(rip, f + 15, 3.3)
-        K.key_scale(rip, f + 16, 0.0001)
-    o = ball(None, (0, -0.576, 1.051), (0.002, 0.002, 0.001), "violet")
+    x, y, _ = BOWL
     if not vanish:
-        K.key_scale(o, start + 6, 0.0001)
-    K.key_scale(o, start + 21, (0.051, 0.048, 0.005))
-    if vanish:
-        K.key_scale(o, start + 34, (0.09, 0.081, 0.0001))
-        K.key_loc(o, start + 21)
-        K.key_loc(o, start + 35, (0, -0.576, 1.044))
+        for j in range(3):
+            f = start + j * 7
+            drop = K.empty((x, y, LIQUID + 0.194))
+            ball(drop, (0, 0, 0), (0.012, 0.012, 0.018), "dish.9621dc")
+            ball(drop, (-0.004, -0.01, 0.006), 0.0035, "glint")
+            for i in range(9):
+                K.key_loc(drop, f + i, (x, y, LIQUID + 0.194 * (1 - (i / 8) ** 2)))
+            K.show(drop, f, f + 9)
+            rip = ring(None, (x, y, LIQUID + 0.003), 0.018, 0.0008, "ffe7a0")
+            K.key_scale(rip, f + 7, 0.0001)
+            K.key_scale(rip, f + 8, 1)
+            K.key_scale(rip, f + 15, 3.4)
+            K.key_scale(rip, f + 16, 0.0001)
+    # 混じる毒は細い渦だけ残し、液面の下へ消す。
+    swirl = K.empty((x, y, LIQUID + 0.003))
+    for s in (-1, 1):
+        stroke(
+            swirl,
+            [
+                (s * 0.0019 * i * cos(0.27 * i), s * 0.0019 * i * sin(0.27 * i), 0, 0.003 * sin(pi * i / 27))
+                for i in range(28)
+            ],
+            "9523bf",
+            0.45,
+        )
+    for f, k in [(start + 7, 0.001), (start + 18, 0.58), (start + 32, 1.16), (start + 41, 1.34)]:
+        K.key_scale(swirl, f, k)
+        K.key_rot(swirl, f, (0, 0, 0.15 * (f - start)))
+    K.key_loc(swirl, start + 30)
+    K.key_loc(swirl, start + 41, (x, y, LIQUID - 0.01))
 
 
+@L.cel
 def vial(a, beat):
-    p = K.empty()
+    p = K.empty(name="vial")
+    p.scale = (0.68,) * 3
     lathe(
         p,
         [
@@ -227,7 +451,7 @@ def vial(a, beat):
             (0.199, 0.032),
             (0.203, 0.001),
         ],
-        "542564",
+        "dish.602584",
     )
     for h, r in ((0.009, 0.028), (0.065, 0.02), (0.097, 0.046), (0.18, 0.053)):
         ring(p, (0, 0, h), r, 0.003, "gold")
@@ -236,62 +460,86 @@ def vial(a, beat):
     box(p, (0, -0.061, 0.117), (0.025, 0.01, 0.019), "white", 0.003)
     for s in (-1, 1):
         ball(p, (s * 0.011, -0.067, 0.142), 0.008, "ink")
-    for f, loc, angle in (
-        (1, (0.247, -0.35, 1.39), 2.92),
-        (beat - 12, (0.13, -0.442, 1.361), 2.42),
-        (beat, (0, -0.576, 1.309), 1.21),
-        (beat + 22, (0, -0.576, 1.309), 1.02),
-        (beat + 36, (0.129, -0.478, 1.36), 2.24),
-    ):
-        K.key_loc(p, f, loc)
-        K.key_rot(p, f, (0, angle, 0))
-        x, y, z = loc
-        # 瓶の底と側面に掌を沿わせ、指も手首ごと傾ける。
-        a.reach(
-            1,
-            f,
-            (
-                (x + 0.181 * sin(angle) + 0.056 * cos(angle)) / a.scale,
-                (y + 0.008) / a.scale,
-                (z + 0.181 * cos(angle) - 0.056 * sin(angle)) / a.scale,
-            ),
-            (0.322, -0.227, 1.195),
-            pose=(0, angle + pi / 2, 0),
-        )
+    tip = (0, BOWL[1], LIQUID + 0.194)
+    path = [
+        (1, (0.135, -0.248, 1.413), 3.08),
+        (beat - 16, (0.089, -0.395, 1.368), 2.34),
+        (beat, tip, 0.45),
+        (beat + 23, tip, 0.36),
+        (beat + 38, (0.145, -0.357, 1.374), 2.55),
+    ]
+    for (f0, start, a0), (f1, end, a1) in zip(path, path[1:]):
+        for f in range(f0, f1 + 1):
+            t = K.smooth((f - f0) / (f1 - f0))
+            x, y, z = K.lerp(start, end, t)
+            angle = a0 + (a1 - a0) * t
+            K.key_loc(p, f, (x, y, z))
+            K.key_rot(p, f, (0, angle, 0))
+            # 掌は瓶と同じ剛体変換で追従し、注いでいる間は口を碗の中心に固定。
+            a.reach(
+                1,
+                f,
+                (
+                    (x + 0.103 * sin(angle) + 0.047 * cos(angle)) / a.scale,
+                    (y + 0.017) / a.scale,
+                    (z + 0.103 * cos(angle) - 0.047 * sin(angle)) / a.scale,
+                ),
+                (0.288, -0.23, 1.2),
+                pose=(0, angle + pi / 2, 0),
+            )
     spill(beat)
 
 
+@L.cel
 def spoon(a, beat, withdraw=False):
-    # 匙の先から柄へ。手と一緒に動かす
-    q = K.empty(parent=a.chest)
-    ball(q, (0, 0, 0), (0.046, 0.031, 0.013), "white")
-    bite = ball(q, (0, 0, 0.011), (0.03, 0.024, 0.009), "apricot")
-    stroke(q, [(-0.029, 0, 0, 0.009), (-0.119, -0.031, 0.012, 0.009), (-0.258, -0.089, 0.021, 0.014)], "cream")
-    path = (
-        (1, 0, -0.562, 1.112),
-        (beat - 14, 0.015, -0.399, 1.256),
-        (beat, 0, -0.163, 1.422),
-        (beat + 9, 0, -0.166, 1.421),
-        (beat + 33, 0.033, -0.456, 1.207),
-        (beat + 54, 0.025, -0.54, 1.119),
+    q = K.empty(parent=a.chest, name="spoon")
+    lathe(
+        q,
+        [
+            (-0.012, 0.003, 0.002),
+            (-0.009, 0.027, 0.017),
+            (0.003, 0.039, 0.026),
+            (0.008, 0.04, 0.027),
+            (0.009, 0.036, 0.024),
+            (0.001, 0.022, 0.015),
+        ],
+        CHINA,
     )
+    ring(q, (0, 0, 0.006), 0.04, 0.002, "teal", 0.68)
+    bite = ball(q, (0, 0, 0.007), (0.035, 0.023, 0.006), "dish.f39824")
+    stroke(q, [(-0.033, 0, 0, 0.009), (-0.093, 0.013, 0.037, 0.009), (-0.203, 0.046, 0.073, 0.013)], CHINA)
+    stroke(q, [(-0.057, -0.005, 0.014, 0.002), (-0.093, 0.005, 0.037, 0.002), (-0.203, 0.034, 0.073, 0.003)], "teal")
+    soup_y = (BOWL[1] - a.root.location.y) / a.scale
+    soup_z = LIQUID / a.scale
+    path = [
+        (1, 0.022, soup_y - 0.02, soup_z + 0.043),
+        (7, 0.012, soup_y - 0.016, soup_z - 0.012),
+        (12, -0.009, soup_y + 0.01, soup_z - 0.006),
+        (19, -0.013, soup_y + 0.047, soup_z + 0.094),
+        (beat - 7, 0, -0.26, 1.361),
+        (beat, 0, -0.145, 1.423),
+        (beat + 8, 0, -0.144, 1.422),
+        (beat + 29, 0.01, -0.38, 1.232),
+        (beat + 49, 0, soup_y, soup_z + 0.044),
+    ]
     if withdraw:
-        path = (
-            (1, 0, -0.545, 1.232),
-            (beat - 12, 0, -0.363, 1.314),
-            (beat, 0, -0.218, 1.39),
+        path = [
+            (1, 0, soup_y, soup_z + 0.055),
+            (beat - 12, 0, -0.353, 1.31),
+            (beat, 0, -0.219, 1.38),
             (beat + 13, -0.044, -0.321, 1.33),
             (beat + 21, -0.19, -0.338, 1.174),
-        )
+        ]
         K.show(q, 1, beat + 21)
     else:
-        K.show(bite, 1, beat + 6)
+        K.show(bite, 12, beat + 5)
     for f, x, y, z in path:
         K.key_loc(q, f, (x, y, z))
-        a.reach(-1, f, (x - 0.223, y - 0.053, z + 0.042), (-0.279, -0.285, 1.166), pose=(0.13, -0.13, -0.24))
+        a.reach(-1, f, (x - 0.155, y + 0.048, z + 0.083), (-0.235, -0.186, 1.24), pose=(0.13, 0.24, -0.26))
     a.reach(1, 1, (0.172, -0.158, 1.078), pose=(0.49, 1.22, -0.96))
 
 
+@L.cel
 def herbs():
     p = K.empty((0, -0.583, 0.919))
     # 舟形の薬研と軸つきの車輪
@@ -325,24 +573,3 @@ def herbs():
     for r, h, m in ((0.11, 0.052, "blue"), (0.088, 0.055, "gold"), (0.078, 0.064, "teal"), (0.023, 0.343, "wood")):
         cyl(wheel, (0, -h / 2, 0), r, h, m).rotation_euler.x = -pi / 2
     return wheel
-
-
-def silver(beat):
-    """滴の落ちた中心を起点に、銀の縁から脚へ黒変が広がる。"""
-    import landscape as L
-
-    m = mat("silver")
-    s = L.Shader(m)
-    d = s.node(
-        "VectorMath", s.node("NewGeometry").outputs["Position"], (0, -0.576, 1.05), operation="DISTANCE"
-    ).outputs[1]
-    threshold = s.node("MapRange", d, 0.12, 0.166, 1, 0)
-    for f, r in ((beat, 0.014), (beat + 12, 0.16), (beat + 28, 0.224)):
-        for i, k in ((1, r), (2, r + 0.018)):
-            a = threshold.inputs[i]
-            a.default_value = k
-            a.keyframe_insert("default_value", frame=f)
-    fac = threshold.outputs[0]
-    s.link(s.mix((*L.rgb("silver"), 1), (0.003, 0.002, 0.005, 1), fac, "MIX"), s.bs.inputs["Base Color"])
-    s.link(s.node("MapRange", fac, 0, 1, 0.23, 0.69).outputs[0], s.bs.inputs["Roughness"])
-    return soup(m)

@@ -4,7 +4,7 @@ import itertools
 import os
 import sys
 import time
-from math import cos, pi, radians, sin
+from math import ceil, cos, pi, radians, sin
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,10 +45,10 @@ def build(name):
     K._MESH.clear()
     SC = TL.scene(name)
     SCENES[name](SC["nf"])
-    L.light(name[:3] in ("s03", "s09", "s10", "s16", "s17"), name[:3] in ("s16", "s17"))
+    L.light(name[:3] in ("s01", "s03", "s09", "s10", "s16", "s17"), name[:3] in ("s16", "s17"))
 
 
-def render(out, step=2, first=None, last=None, checks=False):
+def render(out, step=2, first=None, last=None, checks=False, inserts=()):
     os.makedirs(out, exist_ok=True)
     nf = SC["nf"]
     samples = int(os.getenv("SAMPLES", "4"))
@@ -60,7 +60,8 @@ def render(out, step=2, first=None, last=None, checks=False):
     sc.render.threads_mode = "FIXED"
     sc.render.threads = 4
     sc.render.compositor_device = "CPU"
-    L.outlines(sc)
+    if not sc.view_layers[0].aovs.get("Outline"):
+        L.outlines(sc)
     sc.cycles.max_bounces = 0
     sc.cycles.use_adaptive_sampling = False
     sc.cycles.use_denoising = True
@@ -72,13 +73,14 @@ def render(out, step=2, first=None, last=None, checks=False):
     sc.render.image_settings.compression = 20
     if checks:
         sc.render.resolution_percentage = int(os.getenv("SIZE", "100"))
-        frames = [1, nf // 2 + 1, nf] if nf > 2 else [1]
+        frames = [1, nf // 2 + 1, nf, *inserts] if nf > 2 else [1]
     else:
         frames = list(range(first or 1, (last or nf) + 1, step))
         if (last or nf) == nf and frames[-1] != nf:
             frames.append(nf)
     for i, f in enumerate(frames):
-        fn = SC["name"] + "_" + "abc"[i] + ".png" if checks else f"f_{f:04d}.png"
+        tag = "abc"[i] if i < 3 else str(f)
+        fn = f"{SC['name']}_{tag}.png" if checks else f"f_{f:04d}.png"
         dest = os.path.abspath(os.path.join(out, fn))
         if not checks and os.path.isfile(dest):
             continue
@@ -276,41 +278,33 @@ def s17_out(nf):
     )
 
 
-def dining():
+def dining(uncover=None):
     L.garden()
     P.dining()
-    P.broth()
+    return P.meal(uncover=uncover)
 
 
 def s11_poison(nf):
-    dining()
-    P.soup()
-    a = Actor("rival", expression="angry", grips=(1,))
+    cut = at(20) - 0.115
+    dining(ceil(cut * 30) + 1)
+    a = Actor("thief", expression="poison", grips=(1,))
+    a.reach(-1, 1, (-0.192, -0.146, 0.91), pose=(1.2, 0.25, 0.17))
     a.look(1, -23)
     a.look(32, 17, 7)
     a.look(nf, -8, 21)
-    cut = at(20) - 0.115
     P.vial(a, fr(at(20) + 0.42))
     camera(
-        view((0, -0.128, 1.287), 1.371, 5, 11),
-        view((0, -0.568, 1.044), 0.88, 9, 33, 64),
-        (cut - 0.01, *view((0.04, -0.16, 1.281), 1.157, -6, 9)),
-        (cut, *view((0.071, -0.549, 1.068), 1.047, 1, 27, 61)),
+        view((0, -0.20, 1.303), 1.27, 7, 14),
+        view((0, -0.578, 0.997), 1.39, 3, 61, 62),
+        (cut - 0.01, *view((0.023, -0.21, 1.309), 1.07, -6, 9)),
+        (cut, *view((0.037, -0.488, 1.045), 0.847, -11, 27, 62)),
+        (at(20) + 1.07, *view((0.037, -0.48, 1.034), 0.777, -6, 31, 62)),
     )
 
 
-def tasters(spoon=False):
-    dining()
-    P.soup()
-    a = Actor("maid", grips=(-1,) if spoon else ())
-    b = Actor("herbal", 0.491, 0.309, -26)
-    b.look(1, -15, 9)
-    b.look(52, -8, 21, -4)
-    return a, b
-
-
 def s12_taster(nf):
-    a, _ = tasters(True)
+    dining()
+    a = Actor("herbal", y=-0.046, grips=(-1,))
     beat = fr(at(21) + 1.096)
     P.spoon(a, beat)
     for f, nod in ((1, 14), (beat - 7, 4), (beat + 1, 10), (beat + 13, 8), (nf, 2)):
@@ -318,23 +312,29 @@ def s12_taster(nf):
     for f, amount in ((beat - 9, 0), (beat, 1), (beat + 7, 1), (beat + 15, 0)):
         K.key_loc(a.head, f, (0, -0.014 - 0.028 * amount, 1.525 - 0.015 * amount))
     camera(
-        view((0, -0.23, 1.138), 1.197, -12, 12),
-        view((0.112, 0, 1.456), 1.641, -5, 8),
-        (at(21) + 1.2, *view((0, -0.15, 1.312), 0.969, -9, 8)),
-        (at(22) - 0.153, *view((0.084, 0, 1.465), 1.565, -3, 7)),
+        view((0, -0.51, 1.079), 1.443, -5, 44, 59),
+        view((0.018, -0.074, 1.347), 1.342, 5, 10),
+        (0.43, *view((-0.038, -0.45, 1.084), 0.995, -12, 36, 60)),
+        (at(21) + 1.10, *view((-0.022, -0.152, 1.303), 0.727, 16, 9, 63)),
+        (at(21) + 1.38, *view((-0.022, -0.152, 1.303), 0.732, 17, 9, 63)),
+        (at(22) - 0.06, *view((0, -0.076, 1.362), 1.29, 9, 11)),
     )
 
 
 def s13_miss(nf):
-    a, _ = tasters()
+    dining()
+    a = Actor("maid")
+    b = Actor("herbal", 0.44, 0.28, -26)
+    b.look(1, -15, 9)
+    b.look(nf, -8, 21, -4)
     a.look(1, -14, 12)
     a.look(nf, 15, -1, 3)
-    P.spill(-5, True)
+    P.spill(-17, True)
     camera(
-        view((0, -0.576, 1.015), 0.813, 4, 54),
-        view((0.211, -0.12, 1.232), 1.56, 9, 9),
-        (0.78, *view((0, -0.576, 1.015), 0.862, -6, 46)),
-        (1.52, *view((0.192, -0.13, 1.222), 1.67, 5, 11)),
+        view((0, -0.48, 0.992), 0.614, 4, 59),
+        view((0.201, -0.12, 1.232), 1.56, 9, 9),
+        (0.95, *view((0, -0.48, 1.022), 0.773, -6, 48)),
+        (1.62, *view((0.19, -0.13, 1.222), 1.67, 5, 11)),
     )
 
 
@@ -384,24 +384,26 @@ def s14_apothecary(nf):
 
 
 def s15_silver(nf):
-    dining()
+    porcelain = dining()
     a = Actor("herbal", expression="worry", grips=(-1,))
     a.look(1, -9, 9)
     a.look(46, 6, 18, 6)
     P.spoon(a, 36, True)
     cut = at(27) - 0.048
     beat = fr(at(28) + 0.263)
-    porcelain = P.soup()
+    K.show(a.root, 1, fr(cut))
     K.show(porcelain, 1, fr(cut))
-    silver = P.silver(beat + 7)
+    silver = P.meal(beat + 8)
     K.show(silver, fr(cut))
     P.spill(beat)
     camera(
-        view((0, -0.177, 1.206), 1.148, -7, 11),
-        view((0, -0.576, 0.918), 0.795, 11, 21, 61),
-        (cut - 0.01, *view((0, -0.095, 1.278), 0.943, 6, 9)),
-        (cut, *view((0, -0.576, 0.922), 0.965, -16, 23, 62)),
-        (at(28), *view((0, -0.576, 0.948), 0.904, -4, 31, 62)),
+        view((0, -0.177, 1.197), 1.18, -7, 11),
+        view((0, -0.48, 0.978), 0.562, 9, 20, 64),
+        (cut - 0.01, *view((0, -0.095, 1.255), 0.98, 6, 9)),
+        (cut, *view((0, -0.645, 0.857), 1.45, -3, 49, 62)),
+        (at(28) - 0.52, *view((0, -0.641, 0.861), 1.38, -2, 40, 62)),
+        (at(28) + 0.19, *view((0, -0.48, 1.011), 0.65, -5, 29, 63)),
+        (at(28) + 0.74, *view((0, -0.48, 0.969), 0.592, 1, 23, 63)),
     )
 
 

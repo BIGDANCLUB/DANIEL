@@ -7,7 +7,9 @@ sys.dont_write_bytecode = True
 import film
 
 OUT = Path(film.HERE) / "check"
-CAST = ("herbal", "chief", "lady", "guard")
+CAST = ("herbal", "chief", "lady", "guard", "rival", "maid", "porter", "thief")
+# 冒頭・中間・末尾だけでは抜ける滴下、さじの動きと銀の黒変。
+INSERTS = {"s11_poison": (65, 73), "s12_taster": (9, 22, 37, 43), "s15_silver": (124, 139, 148)}
 SCENES = list(film.TL.frames())
 
 
@@ -39,11 +41,21 @@ def main(args):
                     film.portrait(kind, full)
                     film.render(OUT, checks=True)
         elif i != "sheet":
-            film.build(SCENES[int(i) - 1])
-            film.render(OUT, checks=True)
+            name = SCENES[int(i) - 1]
+            film.build(name)
+            film.render(OUT, checks=True, inserts=INSERTS.get(name, ()))
 
     if "faces" in args or "sheet" in args:
         sheet([f"{k}_{v}_a" for k in CAST for v in ("face", "full")], "portraits.png", 4, 432)
+    if "sheet" in args or any(str(i) in ("11", "12", "15") for i in args):
+        names = []
+        for scene, keys in INSERTS.items():
+            if scene == "s11_poison":
+                keys = ("a", *keys, "c")
+            elif scene == "s15_silver":
+                keys = (*keys, "c")
+            names.extend(f"{scene}_{key}" for key in keys)
+        sheet(names, "dining.png", 4, 324)
     if any(i != "faces" for i in args):
         sheet([f"{name}_{v}" for name in SCENES for v in "abc"], "sheet.png", 6, 234)
 

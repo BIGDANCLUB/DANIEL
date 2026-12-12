@@ -186,19 +186,26 @@ def toon(m, key, c):
     normal = s.node("NewGeometry").outputs["Normal"]
     dot = s.node("VectorMath", normal, (-0.54, -0.71, 0.45), operation="DOT_PRODUCT").outputs["Value"]
     base = (*c, 1)
-    if key in ("skin", "iris", "locks"):
+    if key in ("skin", "iris"):
         base = s.node("VertexColor", layer_name="tint").outputs[0]
+    if key.startswith("locks."):
+        # 房ごとの傾きに合わせて補間した帯の座標を、画素ごとに二値化する。
+        coord = s.node("VertexColor", layer_name="tint").outputs[0]
+        value = s.node("SeparateXYZ", coord).outputs[0]
+        band = s.ramp(value, [(0, (0,) * 3), (0.4, (0.54,) * 3), (0.6, (0,) * 3)], "CONSTANT")
+        shine = "cf7554" if key == "locks.462029" else "667297" if key == "locks.191923" else "935877"
+        base = s.mix(base, (*rgb(shine), 1), band, "MIX")
     # RGB の色差は線の強さ。目鼻の描線や金糸の内側には輪郭を重ねない。
     tag = (0.48, 0.24, 0.18, 1)
     if key in ("skin", "iris", "glint") or key.startswith("pen."):
         tag = (0.48, 0, 0, 1)
     elif key in ("ffdabd", "fac49f", "d88d66"):
         tag = (0.48, 0.22, 0, 1)
-    elif key == "locks":
+    elif key.startswith("locks."):
         tag = (0.48, 0.48, 0, 1)
     elif key.startswith("silk."):
         tag = (0.48, 0.06, 0.36, 1)
-    elif key.startswith("dish."):
+    elif key.startswith("dish.") or key == "silver":
         tag = (0.48, 0.36, 0.34, 1)
     aov = s.node("OutputAOV")
     aov.aov_name = "Outline"
@@ -211,14 +218,29 @@ def toon(m, key, c):
         ref = s.node("TexCoord").outputs["Reflection"]
         x = s.node("VectorMath", ref, (0.64, -0.59, 0.49), operation="DOT_PRODUCT").outputs["Value"]
         u = s.node("MapRange", x, -1, 1, 0, 1).outputs[0]
-        color = s.ramp(u, [(t, rgb(k)) for t, k in (
-            (0, "637b98"), (0.18, "e6f3ff"), (0.32, "ffffff"), (0.33, "92afca"),
-            (0.54, "ecfaff"), (0.62, "ffffff"), (0.63, "546280"), (0.71, "93adc5"),
-            (0.82, "f6ffff"), (0.94, "ffffff"), (1, "a2bada"))])
+        color = s.ramp(
+            u,
+            [
+                (t, rgb(k))
+                for t, k in (
+                    (0, "637b98"),
+                    (0.18, "e6f3ff"),
+                    (0.32, "ffffff"),
+                    (0.33, "7088a4"),
+                    (0.54, "ecfaff"),
+                    (0.62, "ffffff"),
+                    (0.63, "344769"),
+                    (0.73, "7f99b2"),
+                    (0.82, "f6ffff"),
+                    (0.94, "ffffff"),
+                    (1, "a2bada"),
+                )
+            ],
+        )
     else:
         if key in ("skin", "ffdabd", "fac49f", "d88d66"):
             stops = [(0, (0.78, 0.47, 0.50)), (0.16 if key == "skin" else 0.39, (1, 1, 1))]
-        elif key == "locks":
+        elif key.startswith("locks."):
             stops = [(0, (0.44, 0.39, 0.62)), (0.28, (1, 1, 1)), (0.84, (1.32, 1.27, 1.23))]
         else:
             stops = [(0, (0.48, 0.43, 0.59)), (0.24, (0.83, 0.78, 0.87)), (0.61, (1.15, 1.08, 1))]
@@ -241,7 +263,6 @@ def outlines(sc):
     sc.compositing_node_group = tree
     tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     layers = tree.nodes.new("CompositorNodeRLayers")
-    print("passes", list(layers.outputs.keys()))
     edge = tree.nodes.new("CompositorNodeFilter")
     edge.inputs["Type"].default_value = "Sobel"
     tree.links.new(layers.outputs["Outline"], edge.inputs["Image"])
@@ -280,7 +301,7 @@ def mat(key):
     return m
 
 
-PALETTE.update(skin="ffddc9", iris="402028", locks="331829")
+PALETTE.update(skin="ffddc9", iris="402028")
 
 
 def light(wide=False, evening=False):
@@ -297,7 +318,7 @@ def light(wide=False, evening=False):
     bpy.context.collection.objects.link(o)
     o.rotation_euler = Vector((0.76, 0.54, -(0.42 if evening else 0.84))).to_track_quat("-Z", "Y").to_euler()
     data.angle = radians(1.6 if wide else 2.5)
-    data.energy = 3.1 if wide else 2.45
+    data.energy = 2.12 if wide else 2.2
     data.color = (1, 0.59, 0.30) if evening else (1, 0.84, 0.69)
     for m in bpy.data.materials:
         if not m.name.startswith("court."):
@@ -310,7 +331,7 @@ def light(wide=False, evening=False):
         base = c.links[0].from_socket if c.links else tuple(c.default_value)
         normal = s.node("NewGeometry").outputs["Normal"]
         z = s.node("SeparateXYZ", normal).outputs[2]
-        fill = s.node("MapRange", z, -1, 1, 0.43, 0.75).outputs[0]
+        fill = s.node("MapRange", z, -1, 1, 0.39, 0.65).outputs[0]
         d = s.node("CameraData").outputs["View Distance"]
         fade = s.node("MapRange", d, *((240, 1050) if wide else (2, 95)), 0, 0.94).outputs[0]
         if m.name in ("court.637f72", "court.97aaa0", "court.586e74"):
@@ -328,12 +349,14 @@ def light(wide=False, evening=False):
                     (0.9, (1, 1.25, 1.5)),
                 ],
             )
-            ambient = s.mix(ambient, s.mix(base, shade), 0.76, "ADD")
+            ambient = s.mix(ambient, s.mix(base, shade), 0.36, "ADD")
         haze = (1, 0.67, 0.49, 1) if evening else (0.78, 0.91, 1, 1)
         diffuse = s.node("BsdfDiffuse", s.mix(base, (0, 0, 0, 1), fade, "MIX"))
         sky_fill = s.node("Emission", s.mix(ambient, haze, fade, "MIX"))
-        s.link(s.node("AddShader", diffuse.outputs[0], sky_fill.outputs[0]).outputs[0],
-               s.tree.nodes["Material Output"].inputs["Surface"])
+        s.link(
+            s.node("AddShader", diffuse.outputs[0], sky_fill.outputs[0]).outputs[0],
+            s.tree.nodes["Material Output"].inputs["Surface"],
+        )
 
 
 def ball(parent, c, r, m, rot=(0, 0, 0)):

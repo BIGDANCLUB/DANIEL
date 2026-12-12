@@ -186,8 +186,14 @@ def toon(m, key, c):
     normal = s.node("NewGeometry").outputs["Normal"]
     dot = s.node("VectorMath", normal, (-0.54, -0.71, 0.45), operation="DOT_PRODUCT").outputs["Value"]
     base = (*c, 1)
-    if key in ("skin", "iris"):
-        base = s.node("VertexColor", layer_name="tint").outputs[0]
+    if key in ("skin", "iris", "flush"):
+        tint = s.node("VertexColor", layer_name="tint").outputs
+        base = tint["Color"]
+        if key == "flush":
+            # 頬の範囲は頂点のα、赤みの強さは人物ごとにアニメーションする。
+            strength = s.node("Math", tint["Alpha"], s.node("ObjectInfo").outputs["Alpha"], operation="MULTIPLY")
+            base = s.mix(base, (*rgb("ff465b"), 1), strength.outputs[0], "MIX")
+            key = "skin"
     if key.startswith("locks."):
         # 房ごとの傾きに合わせて補間した帯の座標を、画素ごとに二値化する。
         coord = s.node("VertexColor", layer_name="tint").outputs[0]
@@ -301,7 +307,7 @@ def mat(key):
     return m
 
 
-PALETTE.update(skin="ffddc9", iris="402028")
+PALETTE.update(skin="ffddc9", flush="ffddc9", iris="402028")
 
 
 def light(wide=False, evening=False):
@@ -385,7 +391,7 @@ def grid(parent, rows, m, loop=False, colors=None):
     me.polygons.foreach_set("use_smooth", [True] * len(faces))
     if colors:
         attr = me.color_attributes.new(name="tint", type="FLOAT_COLOR", domain="POINT")
-        attr.data.foreach_set("color", [a for col in colors for a in (*col, 1)])
+        attr.data.foreach_set("color", [a for col in colors for a in (col if len(col) == 4 else (*col, 1))])
     me.update()
     return instance(me, (0, 0, 0), root=parent)
 

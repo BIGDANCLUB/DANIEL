@@ -36,13 +36,14 @@ def complexion(kind):
     return "fac49f" if kind in MEN else "ffdabd"
 
 
-def face(p, kind, expression):
+def face(p, kind, expression, admire_at=None):
     male = kind in MEN
     chief = kind == "chief"
     girl = kind == "herbal"
     lady = kind in ("lady", "rival")
     skin = rgb(complexion(kind))
     blush = rgb("c34f46" if male else "fc8280")
+    glances = []
 
     # 額と頬は広くなだらかにし、頬骨から先だけ顎へ絞る。
     def profile(z):
@@ -71,9 +72,25 @@ def face(p, kind, expression):
             row.append((x, y - d * cos(a) - (surface(x, z) if cos(a) > 0 else 0), z))
             q = abs(x)
             mix = (0.18 if male else 0.45) * exp(-(((q - 0.065) / 0.029) ** 2) - ((z + 0.05) / 0.015) ** 2)
-            colors.append(K.lerp(skin, blush, mix if cos(a) > 0 else 0))
+            color = K.lerp(skin, blush, mix if cos(a) > 0 else 0)
+            if admire_at is not None:
+                cheek = exp(-((q - 0.061) / 0.036) ** 2 - ((z + 0.052) / 0.019) ** 2)
+                color = (*color, cheek if cos(a) > 0 else 0)
+            colors.append(color)
         rows.append(row)
-    grid(p, rows, "skin", True, colors)
+    eyes = p
+    if admire_at is None:
+        grid(p, rows, "skin", True, colors)
+    else:
+        cheeks = grid(p, rows, "flush", True, colors)
+        for f, amount in ((admire_at + 4, 0), (admire_at + 22, 0.93)):
+            cheeks.color[3] = amount
+            cheeks.keyframe_insert("color", index=3, frame=f)
+        # 目の中心を固定し、まつ毛と光点も一緒に開く。
+        pivot = K.empty((0, 0, -0.018), p)
+        eyes = K.empty((0, 0, 0.018), pivot)
+        for offset, scale in ((0, 1), (12, 1.21), (21, 1.16)):
+            K.key_scale(pivot, admire_at + offset, (1, 1, scale))
     iris = rgb("42bec0" if chief else "ffab39" if girl else "dc6965" if lady else "bb765b")
     dark = rgb("171122")
     for s in (-1, 1):
@@ -92,9 +109,11 @@ def face(p, kind, expression):
         def eye(u, v, s=s):
             x = s * (0.014 + (0.062 if male else 0.064) * u)
             arch = max(0, sin(pi * u)) ** (0.74 if male else 0.61)
-            opening = 0.027 if chief else 0.029 if male else 0.044 if girl else 0.037
+            opening = 0.029 if male else 0.044 if girl else 0.037
             z = -0.021 + (0.014 if lady else 0.009 if male else 0.005) * u
             z += arch * opening * (v - 0.42 + 0.07 * (0.5 - u))
+            if chief:
+                z -= 0.008 * arch * v
             return x, front(x, z) - 0.0013 - 0.003 * arch * sin(pi * v), z
 
         rows, colors = [], []
@@ -104,7 +123,7 @@ def face(p, kind, expression):
                 x, y, z = eye(i / 80, j / 40)
                 row.append((x, y, z))
                 dx = (s * x - 0.043) / (0.015 if male else 0.019 if girl else 0.017)
-                h = (z + (0.014 if girl else 0.011)) / (0.018 if male else 0.025 if girl else 0.022)
+                h = (z + (0.018 if chief else 0.014 if girl else 0.011)) / (0.018 if male else 0.025 if girl else 0.022)
                 r = sqrt(dx * dx + h * h)
                 col = rgb("d1c8dc" if j > 32 else "fffefe")
                 if r < 1:
@@ -114,10 +133,20 @@ def face(p, kind, expression):
                     col = K.lerp(dark, iris, k)
                 colors.append(col)
             rows.append(row)
-        grid(p, rows, "iris", colors=colors)
+        white = grid(eyes, rows, "iris", colors=colors)
+        if chief:
+            # 目頭・目尻を固定したまま、虹彩のある部分を顔の曲面に沿って左右に送る。
+            white.shape_key_add(name="Basis")
+            glance = white.shape_key_add(name="Glance")
+            glance.slider_min = -1
+            for j in range(41):
+                for i in range(81):
+                    u = i / 80
+                    glance.data[j * 81 + i].co = eye(u + s * 0.088 * sin(pi * u), j / 40)
+            glances.append(glance)
         for u, v, r in ((0.45 - s * 0.107, 0.70, 0.0046), (0.45 + s * 0.139, 0.28, 0.0022)):
             x, y, z = eye(u, v)
-            ball(p, (x, y - 0.001, z), r * (0.81 if male else 1), "glint")
+            ball(eyes, (x, y - 0.001, z), r * (0.81 if male else 1), "glint")
         for v in (0, 1):
             path, crease = [], []
             for i in range(21):
@@ -131,17 +160,19 @@ def face(p, kind, expression):
                 x = s * (0.083 if male else 0.086)
                 z = path[-1][2] + (0.004 if male else 0.008)
                 path.append((x, front(x, z) - 0.001, z, 0))
-                stroke(p, crease[4:17], "pen.b46859", n=6)
+                stroke(eyes, crease[4:17], "pen.b46859", n=6)
                 if not male:
                     for i in (16, 18):
                         x, y, z, _ = path[i]
-                        stroke(p, [(x, y, z, 0.002), (x + 0.006 * s, y + 0.002, z + 0.008, 0)], "pen.241120")
-            stroke(p, path, "pen.1e101f" if v else "pen.69343b", n=8, steps=2)
+                        stroke(eyes, [(x, y, z, 0.002), (x + 0.006 * s, y + 0.002, z + 0.008, 0)], "pen.241120")
+            stroke(eyes, path, "pen.1e101f" if v else "pen.69343b", n=8, steps=2)
         brow = []
         for i in range(17):
             u = i / 16
             x = s * (0.016 + 0.061 * u)
             z = (0.012 if male else 0.024) + (0.012 if male else 0.002) * u + 0.007 * sin(pi * u)
+            if chief:
+                z = 0.013 + 0.006 * u + 0.005 * sin(pi * u)
             z += {"angry": -0.013, "poison": -0.013, "worry": 0.01}.get(expression, 0) * (1 - 1.65 * u)
             if girl and s == 1:
                 z += 0.004 * (1 - u)
@@ -166,7 +197,9 @@ def face(p, kind, expression):
     for i in range(-10, 11):
         u = i / 10
         x = (0.022 if male else 0.018) * u
-        z = -0.082 + (-0.003 if expression else 0.001 if chief else 0.0045) * u * u
+        z = -0.082 + (-0.003 if expression else 0.0045) * u * u
+        if chief:
+            z += 0.0012 * u**3
         mouth.append((x, z, 0.00135 * (1 - u**4)))
     mark(mouth, "652434")
     if lady:
@@ -183,28 +216,31 @@ def face(p, kind, expression):
             ],
             "222233",
         )
+    return glances
 
 
-def lock(p, path, hair, depth=0.55):
+def lock(p, path, hair, depth=0.55, hanging=False):
     """頭の曲面に沿って扁平な房を送り、房の中にも細い筋と天使の輪を描く。"""
     points = [Vector(v) for v in path]
     rows, colors = [], []
     prev = None
-    for j in range((len(path) - 1) * 10 + 1):
-        i = min(len(path) - 2, j // 10)
+    steps, sides = (5, 16) if hanging else (10, 44)
+    for j in range((len(path) - 1) * steps + 1):
+        i = min(len(path) - 2, j // steps)
         a, b, c, d = (points[max(0, min(k, len(points) - 1))] for k in (i - 1, i, i + 1, i + 2))
-        t = j / 10 - i
+        t = j / steps - i
         l, m, n = c - a, 2 * a - 5 * b + 4 * c - d, 3 * (b - c) + d - a
         point = b + 0.5 * t * (l + t * (m + t * n))
         direction = (l + t * (2 * m + 3 * t * n)).xyz.normalized()
-        across = direction.cross(point.xyz).normalized()
+        # 長い房は頭の中心を離れても扁平な断面を前後に向けておく。
+        across = direction.cross(Vector((0, 1, 0)) if hanging else point.xyz).normalized()
         if prev is not None and across.dot(prev) < 0:
             across.negate()
         prev = across
         out = across.cross(direction)
         row = []
-        for k in range(44):
-            angle = tau * k / 44
+        for k in range(sides):
+            angle = tau * k / sides
             loc = point.xyz + max(0.00006, point.w) * (across * sin(angle) + out * depth * cos(angle))
             row.append(loc)
             # 天使の輪は全ての房を横切る一つの弧。わずかな切れ込みを入れる。
@@ -212,7 +248,70 @@ def lock(p, path, hair, depth=0.55):
             width = 0.008 + 0.0028 * cos(6 * angle)
             colors.append((0.5 + 0.1 * h / width, 0, 0))
         rows.append(row)
-    grid(p, rows, "locks." + hair, True, colors)
+    return grid(p, rows, "locks." + hair, True, colors)
+
+
+def chief_hair(head, hair):
+    # 頭の静止時と同じ座標系を胸に置き、襟に着くまでに首振りの影響を抜く。
+    rest = K.empty(head.location, head.parent, "chief.hair")
+    rest.scale = head.scale
+
+    def fall(path, depth):
+        strand = lock(rest, path, hair, depth, hanging=True)
+        roots = strand.vertex_groups.new(name="roots")
+        for v in strand.data.vertices:
+            roots.add([v.index], K.smooth((v.co.z + 0.245) / 0.18), "REPLACE")
+        hook = strand.modifiers.new("Follow head", "HOOK")
+        hook.object = head
+        hook.matrix_inverse.identity()
+        hook.vertex_group = roots.name
+
+    for s in (-1, 1):
+        # 耳の上だけを後ろへすくい上げ、冠の根元に収める。
+        lock(
+            head,
+            [
+                (s * 0.108, -0.028, 0.044, 0.009),
+                (s * 0.111, 0.044, 0.052, 0.022),
+                (s * 0.083, 0.093, 0.083, 0.022),
+                (s * 0.043, 0.091, 0.123, 0.017),
+                (s * 0.024, 0.063, 0.141, 0.004),
+            ],
+            hair,
+        )
+        # 頬から肩の前を通って胸へ。細い外側の房だけ少し早く切れる。
+        for i in (0, 1):
+            r = 0.016 if i == 0 else 0.005
+            x = s * (0.106 + 0.016 * i)
+            fall(
+                [
+                    (s * 0.096, -0.055, 0.062, r),
+                    (x, -0.063, 0.012, r),
+                    (x, -0.074, -0.074, r * 0.86),
+                    (x * 1.07, -0.106, -0.16, r * 0.79),
+                    (x * 1.09, -0.15, -0.265, r * 0.73),
+                    (x * 1.04, -0.165, -0.35 + 0.04 * i, r * 0.52),
+                    (x * 0.89, -0.167, -0.441 + 0.069 * i + 0.008 * s, 0),
+                ],
+                0.65,
+            )
+
+    # 後頭部の丸みから背の中ほどへ。肩甲骨に沿って広げ、毛先をずらす。
+    for i, length in enumerate((0.432, 0.479, 0.461, 0.501, 0.516, 0.486, 0.474, 0.488, 0.439)):
+        u = (i - 4) / 4
+        q = u * u
+        fall(
+            [
+                (0.065 * u, 0.092 - 0.025 * q, 0.112, 0.016),
+                (0.101 * u, 0.142 - 0.077 * q, 0.042, 0.025),
+                (0.108 * u, 0.153 - 0.081 * q, -0.055, 0.024),
+                (0.119 * u, 0.17 - 0.048 * q, -0.152, 0.024),
+                (0.128 * u, 0.192 - 0.022 * q, -0.265, 0.023),
+                (0.126 * u, 0.201 - 0.024 * q, -0.38, 0.021),
+                (0.121 * u, 0.198 - 0.026 * q, -length, 0),
+            ],
+            0.72,
+        )
 
 
 def coiffure(p, kind, hair):
@@ -271,6 +370,8 @@ def coiffure(p, kind, hair):
                 ],
                 hair,
             )
+        if kind == "chief":
+            continue
         length = 0.134 if girl else 0.066 if male else 0.16
         for i in range(2):
             r = 0.018 if i == 0 else 0.006
@@ -301,6 +402,7 @@ def coiffure(p, kind, hair):
                 "132132",
             )
     elif kind == "chief":
+        chief_hair(p, hair)
         lathe(
             p,
             [(0.127, 0.095, 0.094), (0.153, 0.092, 0.091), (0.167, 0.065), (0.235, 0.051), (0.244, 0.001)],
@@ -758,7 +860,7 @@ def fingers(p, s, skin, grip):
 
 class Actor:
     @cel
-    def __init__(self, kind, x=0, y=0, yaw=0, expression="", z=0, grips=()):
+    def __init__(self, kind, x=0, y=0, yaw=0, expression="", z=0, grips=(), admire_at=None):
         self.kind = kind
         top, skirt, sash, trim, hair, self.scale = COSTUME[kind]
         top, skirt, sash = ("silk." + m for m in (top, skirt, sash))
@@ -770,7 +872,7 @@ class Actor:
         p = self.chest
         self.head = K.empty((0, -0.014, 1.525), p, "face")
         self.head.scale = (0.856 if kind in MEN else 0.878, 0.81, 0.82)
-        face(self.head, kind, expression)
+        self.glances = face(self.head, kind, expression, admire_at)
         coiffure(self.head, kind, hair)
         skin = complexion(kind)
         neck = 0.046 if kind in MEN else 0.038
@@ -845,9 +947,12 @@ class Actor:
             K.key_rot(hand, f, q.to_euler("XYZ", hand.rotation_euler))
         return hand
 
-    def look(self, f, yaw=0, nod=0, tilt=0, bend=0):
+    def look(self, f, yaw=0, nod=0, tilt=0, bend=0, gaze=0):
         K.key_rot(self.head, f, tuple(map(radians, (nod, tilt, yaw))))
         K.key_rot(self.body, f, (radians(bend), 0, 0))
+        for glance in self.glances:
+            glance.value = gaze
+            glance.keyframe_insert("value", frame=f)
 
     def walk(self, nf, distance, period=31):
         """支持足は床に固定し、逆の足と裾を前へ送る。"""

@@ -91,13 +91,24 @@ def render(out, step=2, first=None, last=None, checks=False, inserts=()):
         print("frame", fn, round(time.monotonic() - start, 2), flush=True)
 
 
+def chief_pose(actor, offering=False):
+    """襟に片手を添え、玉札を持たないときはもう片手を背に回す。"""
+    actor.reach(1, 1, (0.046, -0.19, 1.235), (0.244, -0.082, 1.015), pose=(pi / 2, pi - 1.03, 0.06))
+    if not offering:
+        actor.reach(-1, 1, (-0.034, 0.18, 0.961), (-0.226, 0.096, 0.978), pose=(0.12, -1.32, 1.87))
+
+
 def portrait(kind, full):
     global SC
     K.W.reset()
     K._MESH.clear()
     SC = {"nf": 1, "name": kind + ("_full" if full else "_face")}
     a = Actor(kind, yaw=-12)
-    a.look(1, 7, 1, 3)
+    if kind == "chief":
+        chief_pose(a)
+        a.look(1, 9, -5, 1, gaze=0.32)
+    else:
+        a.look(1, 7, 1, 3)
     L.box(None, (0, 1, 1), (9, 0.1, 7), "417175")
     L.box(None, (0, 0, -0.04), (9, 9, 0.08), "stone")
     loc, at, lens = view((0, 0, (0.89 if full else 1.522) * a.scale), (2.03 if full else 0.63) * a.scale, 6, 5, 65)
@@ -221,21 +232,39 @@ def s07_eunuch(nf):
     )
 
 
+def admiring_maid(side, start):
+    """左右で目を留める時刻と手の仕草を変える。"""
+    a = Actor("maid", 1.22 + side * 0.462, 0.245, -side * 13, admire_at=start)
+    a.look(start, side * 12, 4)
+    a.look(start + 18, -side * 25, -15, -side * 4)
+    a.look(start + 31, -side * 23, -13, -side * 3)
+    a.reach(side, start + 3, a.arms[side][2].location, rest=True)
+    if side < 0:
+        a.reach(-1, start + 13, (-0.069, -0.261, 1.217), (-0.182, -0.141, 1.017), pose=(1.24, -2.38, 0.2))
+        a.reach(-1, start + 25, (0.016, -0.155, 1.374), (-0.135, -0.16, 1.077), pose=(1.56, -2.81, 0.32))
+    else:
+        a.reach(1, start + 20, (0.058, -0.161, 1.22), (0.195, -0.108, 0.994), pose=(1.54, 2.41, -0.08))
+
+
 def s08_chief(nf):
     L.garden()
     for x in (-0.41, 0.424):
         a = Actor("guard", x, 0.563, -x * 43)
         a.look(1, x * 14, 3)
         a.look(fr(at(14)), x * 63, 12, 0, 12)
-    c = Actor("chief", 1.22, -0.29, -22)
-    c.look(1, -22, 4)
-    c.look(fr(at(14)), -18, 6)
-    c.look(nf, 23, 2, -4)
+    cut = at(14) - 0.32
+    c = Actor("chief", 1.22, -0.29, -16)
+    chief_pose(c)
+    c.look(fr(cut), -16, -3, gaze=-0.46)
+    c.look(fr(at(14) + 0.44), -3, -5, -1, gaze=0.78)
+    c.look(nf, 21, -5, -2, gaze=0.16)
+    admiring_maid(-1, fr(at(14)))
+    admiring_maid(1, fr(at(14) + 0.17))
     camera(
-        view((0, 0.5, 1.202), 2.039, -11),
-        view((1.204, -0.302, 1.453), 1.309, 8),
-        (at(14) - 0.42, *view((0.064, 0.5, 1.199), 1.97, 3)),
-        (at(14) + 0.37, *view((1.18, -0.3, 1.283), 1.94, 7)),
+        view((0, 0.5, 1.12), 2.039, -11),
+        view((1.22, -0.29, 1.124), 1.78, 0, 7),
+        (cut - 0.01, *view((0.025, 0.5, 1.118), 1.97, 2)),
+        (cut, *view((1.212, -0.29, 1.094), 1.942, -2, 6)),
     )
 
 
@@ -343,9 +372,10 @@ def s14_apothecary(nf):
     P.dining()
     a = Actor("herbal", grips=(-1,))
     b = Actor("chief", 0.661, 0.348, -36, grips=(-1,))
-    b.look(1, -18, 15)
-    b.look(fr(at(25)), 0, 8)
-    b.look(nf, -8, 14, 0, 5)
+    chief_pose(b, offering=True)
+    b.look(fr(at(25) - 0.24), 21, -5, gaze=0.18)
+    b.look(fr(at(25) + 0.44), 11, -4, gaze=-0.87)
+    b.look(nf, -5, -2, -1, gaze=-0.62)
     wheel = P.herbs()
     for f in range(1, nf + 2, 3):
         x = 0.104 * sin(min(f, fr(at(25) - 0.35)) * 0.14)
@@ -358,11 +388,12 @@ def s14_apothecary(nf):
     a.look(fr(cut) - 18, 0, 11)
     a.look(fr(cut) + 9, 35, 0)
     a.look(nf, 27, 12, 4, 4)
-    # 役目を示す玉札を差し出す
+    # 画角が広がる直前に玉札を持ち上げ、字幕の上で差し出す。
     hand = K.empty(parent=b.chest)
     for f, point in (
-        (1, (-0.055, -0.23, 1.01)),
-        (fr(cut), (-0.055, -0.23, 1.01)),
+        (1, (-0.099, -0.25, 1.134)),
+        (fr(cut - 0.38), (-0.099, -0.25, 1.134)),
+        (fr(cut + 0.13), (-0.127, -0.27, 1.307)),
         (fr(at(25) + 0.45), (-0.23, -0.394, 1.217)),
         (nf, (-0.25, -0.403, 1.173)),
     ):

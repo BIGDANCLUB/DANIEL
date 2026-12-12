@@ -345,6 +345,12 @@ export async function buildWorld(opts = {}) {
     if (IM[g]) { VIEW[g] = 'front'; BUST[g] = 2.0; }
     if (IM[h]) { VIEW[h] = i === 6 ? 'side' : 'front'; FIX[h] = 3.6 * IM[h].naturalHeight / 404; }
   }
+  // MM-005 の絵：I1〜I9＝腰から上（表I）、J1〜J9＝全身（表J、J1・J2・J5・J6 は右へ向かう横向き）。J は 402px ＝ 立ち姿 3.6
+  for (let i = 1; i <= 9; i++) {
+    const a = `I${i}`, b = `J${i}`;
+    if (IM[a]) { VIEW[a] = 'front'; BUST[a] = 2.0; }
+    if (IM[b]) { VIEW[b] = [1, 2, 5, 6].includes(i) ? 'side' : 'front'; FIX[b] = 3.6 * IM[b].naturalHeight / 402; }
+  }
   for (const [k, v] of Object.entries(VIEW)) {
     const hpx = IM[k].naturalHeight, h = BUST[k] || FIX[k] || 3.6 * hpx / 1185;
     MP[k] = { key: k, view: v, facesLeft: k === 'M11', height: h, base: BUST[k] ? 3.6 - h : 0 };

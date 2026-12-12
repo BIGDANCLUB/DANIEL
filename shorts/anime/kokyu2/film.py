@@ -51,20 +51,27 @@ def build(name):
 def render(out, step=2, first=None, last=None, checks=False):
     os.makedirs(out, exist_ok=True)
     nf = SC["nf"]
-    samples = int(os.getenv("SAMPLES", "2" if checks else "3"))
+    samples = int(os.getenv("SAMPLES", "4"))
     sc = bpy.context.scene
     K.W.render_setup(os.path.join(out, "f_####.png"), 1, nf, res=K.RES, samples=samples)
-    sc.view_settings.exposure = -0.22
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = 0
+    sc.render.threads_mode = "FIXED"
+    sc.render.threads = 4
+    sc.render.compositor_device = "CPU"
+    L.outlines(sc)
     sc.cycles.max_bounces = 0
     sc.cycles.use_adaptive_sampling = False
     sc.cycles.use_denoising = True
-    sc.cycles.sample_clamp_direct = 4
     sc.cycles.denoising_prefilter = "FAST"
+    sc.cycles.sample_clamp_direct = 4
+    sc.cycles.filter_width = 1.25
     sc.render.use_persistent_data = True
     sc.render.image_settings.color_mode = "RGB"
     sc.render.image_settings.compression = 20
     if checks:
-        sc.render.resolution_percentage = int(os.getenv("SIZE", "60"))
+        sc.render.resolution_percentage = int(os.getenv("SIZE", "100"))
         frames = [1, nf // 2 + 1, nf] if nf > 2 else [1]
     else:
         frames = list(range(first or 1, (last or nf) + 1, step))
@@ -91,7 +98,7 @@ def portrait(kind, full):
     a.look(1, 7, 1, 3)
     L.box(None, (0, 1, 1), (9, 0.1, 7), "417175")
     L.box(None, (0, 0, -0.04), (9, 9, 0.08), "stone")
-    loc, at, lens = view((0, 0, (0.925 if full else 1.495) * a.scale), (2.11 if full else 0.55) * a.scale, 6, 5, 65)
+    loc, at, lens = view((0, 0, (0.89 if full else 1.522) * a.scale), (2.03 if full else 0.63) * a.scale, 6, 5, 65)
     K.W.camera(loc, at, lens)
     L.light()
 

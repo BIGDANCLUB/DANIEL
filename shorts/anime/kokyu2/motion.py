@@ -5,7 +5,7 @@ from math import cos, exp, pi, radians, sin, sqrt, tau
 import kit as K
 from mathutils import Vector
 
-from landscape import ball, cyl, grid, lathe, line, rgb, ring, stroke
+from landscape import ball, cel, cyl, grid, lathe, line, rgb, ring, stroke
 
 # 上衣・裳・帯・縁・髪・身長倍率
 COSTUME = {
@@ -44,30 +44,17 @@ def face(p, kind, expression):
     skin = rgb(complexion(kind))
     blush = rgb("c34f46" if male else "fc8280")
 
-    # 額から顎先まで。男性は下顎角を残して頬から顎への面を広く取る。
+    # 額と頬は広くなだらかにし、頬骨から先だけ顎へ絞る。
     def profile(z):
         h = z / 0.141
         jaw = max(0, -h)
         arc = sqrt(max(0.00001, 1 - h * h))
-        w = (0.11 if male else 0.107) * arc
-        w *= (1 + 0.065 * jaw - 0.118 * jaw**3) if male else 1 - (0.23 if girl else 0.29) * jaw**1.45
-        if chief:
-            w *= 1 + 0.091 * exp(-(((jaw - 0.74) / 0.225) ** 2))
-        return w, 0.122 * arc, 0.009 - (0.044 if male else 0.04) * jaw**2
+        w = (0.111 if male else 0.109) * arc
+        w *= 1 - (0.30 if male else 0.39) * jaw**3
+        return w, 0.121 * arc, 0.009 - 0.058 * jaw**2
 
     def surface(x, z):
-        a = abs(x)
-        ridge = exp(-((x / 0.014) ** 2)) * (
-            (0.026 if chief else 0.021 if male else 0.015) * exp(-(((z + 0.019) / 0.045) ** 2))
-            + 0.016 * exp(-(((z + 0.047) / 0.012) ** 2))
-        )
-        nose = ridge + 0.005 * exp(-(((a - 0.011) / 0.007) ** 2) - ((z + 0.052) / 0.007) ** 2)
-        cheek = 0.006 * exp(-(((a - 0.059) / 0.036) ** 2) - ((z + 0.039) / 0.031) ** 2)
-        brow = (0.009 if male else 0.004) * exp(-(((a - 0.04) / 0.039) ** 2) - ((z - 0.018) / 0.016) ** 2)
-        socket = 0.006 * exp(-(((a - 0.043) / 0.029) ** 2) - ((z + 0.005) / 0.015) ** 2)
-        chin = (0.015 if male else 0.01) * exp(-((a / 0.041) ** 2) - ((z + 0.119) / 0.019) ** 2)
-        mouth = 0.009 * exp(-((x / 0.038) ** 2) - ((z + 0.078) / 0.021) ** 2)
-        return nose + cheek + mouth + chin + brow - socket
+        return (0.011 if male else 0.008) * exp(-((x / 0.013) ** 2) - ((z + 0.052) / 0.016) ** 2)
 
     def front(x, z):
         w, d, y = profile(z)
@@ -83,21 +70,12 @@ def face(p, kind, expression):
             x = w * sin(a)
             row.append((x, y - d * cos(a) - (surface(x, z) if cos(a) > 0 else 0), z))
             q = abs(x)
-            mix, shade = 0, 1
-            if cos(a) > 0:
-                mix = (
-                    (0.12 if male else 0.31) * exp(-(((q - 0.06) / 0.031) ** 2) - ((z + 0.04) / 0.018) ** 2)
-                    + 0.22 * exp(-(((q - 0.05) / 0.036) ** 2) - ((z - 0.005) / 0.016) ** 2)
-                    + 0.14 * exp(-((x / 0.017) ** 2) - ((z + 0.049) / 0.012) ** 2)
-                )
-                shade -= 0.19 * exp(-(((q - 0.042) / 0.032) ** 2) - ((z - 0.002) / 0.016) ** 2)
-                shade -= 0.15 * exp(-((x / 0.019) ** 2) - ((z + 0.057) / 0.006) ** 2)
-                shade -= 0.13 * exp(-((x / 0.018) ** 2) - ((z + 0.091) / 0.006) ** 2)
-                shade += 0.095 * exp(-((x / 0.006) ** 2) - ((z + 0.023) / 0.032) ** 2)
-            colors.append(tuple(shade * c for c in K.lerp(skin, blush, mix)))
+            mix = (0.18 if male else 0.45) * exp(-((q - 0.065) / 0.029)**2 - ((z + 0.05) / 0.015)**2)
+            colors.append(K.lerp(skin, blush, mix if cos(a) > 0 else 0))
         rows.append(row)
     grid(p, rows, "skin", True, colors)
-    iris = rgb("347276" if chief else "ad5623" if girl else "854137" if lady else "603735")
+    iris = rgb("42bec0" if chief else "ffab39" if girl else "dc6965" if lady else "bb765b")
+    dark = rgb("171122")
     for s in (-1, 1):
         ball(p, (s * 0.103, 0.002, -0.031), (0.019, 0.014, 0.031), complexion(kind))
         ball(p, (s * 0.112, -0.01, -0.03), (0.008, 0.003, 0.018), "da8869")
@@ -112,110 +90,82 @@ def face(p, kind, expression):
             )
 
         def eye(u, v, s=s):
-            x = s * (0.018 + (0.049 if male else 0.052) * u)
-            curve = max(0, sin(pi * u)) ** 0.79
-            opening = 0.014 if chief else 0.016 if male else 0.024 if girl else 0.019
-            z = (
-                -0.012
-                + (0.009 if lady else 0.004 if chief else 0.006) * u
-                + curve * opening * (v - 0.42 + 0.11 * (0.5 - u))
-            )
-            return x, front(x, z) - 0.0011 - 0.005 * curve * sin(pi * v), z
+            x = s * (0.014 + (0.062 if male else 0.064) * u)
+            arch = max(0, sin(pi * u)) ** (0.74 if male else 0.61)
+            opening = 0.027 if chief else 0.029 if male else 0.044 if girl else 0.037
+            z = -0.021 + (0.014 if lady else 0.009 if male else 0.005) * u
+            z += arch * opening * (v - 0.42 + 0.07 * (0.5 - u))
+            return x, front(x, z) - 0.0013 - 0.003 * arch * sin(pi * v), z
 
         rows, colors = [], []
-        for j in range(21):
+        for j in range(41):
             row = []
-            for i in range(65):
-                x, y, z = eye(i / 64, j / 20)
+            for i in range(81):
+                x, y, z = eye(i / 80, j / 40)
                 row.append((x, y, z))
-                size = 0.0106 if male else 0.0132 if girl else 0.0116
-                dx = (s * x - (0.041 if male else 0.042)) / size
-                h = (z + 0.006) / size
+                dx = (s * x - 0.043) / (0.015 if male else 0.019 if girl else 0.017)
+                h = (z + (0.014 if girl else 0.011)) / (0.018 if male else 0.025 if girl else 0.022)
                 r = sqrt(dx * dx + h * h)
-                col = (0.95, 0.86, 0.8)
+                col = rgb("d1c8dc" if j > 32 else "fffefe")
                 if r < 1:
-                    k = min(1, max(0, (1 - r) * 6)) * min(1, max(0, (r - 0.35) * 9)) * max(0.08, 0.56 - h)
-                    col = tuple(0.009 + k * c * (1 + 0.15 * cos(38 * dx)) for c in iris)
-                colors.append(tuple(c * (1 - 0.46 * (j / 20) ** 3) for c in col))
+                    k = min(1, max(0, (1 - r) * 9)) * min(1, max(0, 0.29 - h * 0.83))
+                    if (dx / 0.43)**2 + ((h - 0.07) / 0.64)**2 < 1:
+                        k *= 0.04
+                    col = K.lerp(dark, iris, k)
+                colors.append(col)
             rows.append(row)
         grid(p, rows, "iris", colors=colors)
-        for u, r in ((0.46 - s * 0.083, 0.00245), (0.46 + s * 0.12, 0.001)):
-            x, y, z = eye(u, 0.67 if r > 0.002 else 0.32)
-            ball(p, (x, y - 0.0007, z), r, "glint")
+        for u, v, r in ((0.45 - s * 0.107, 0.70, 0.0046), (0.45 + s * 0.139, 0.28, 0.0022)):
+            x, y, z = eye(u, v)
+            ball(p, (x, y - 0.001, z), r * (0.81 if male else 1), "glint")
         for v in (0, 1):
-            path = []
-            crease = []
-            for i in range(17):
-                u = i / 16
+            path, crease = [], []
+            for i in range(21):
+                u = i / 20
                 x, y, z = eye(u, v)
-                thickness = (0.0016 if male else 0.00225) if v else 0.00045
-                path.append((x, y, z, 0.00023 + thickness * sin(u * pi * 0.85)))
-                z += 0.0055 + 0.001 * sin(pi * u)
-                crease.append((x, front(x, z) - 0.00065, z, 0.0007 * sin(pi * u)))
+                thickness = (0.0025 if male else 0.0037) if v else 0.00081
+                path.append((x, y, z, 0.00022 + thickness * sin(u * pi * 0.81)))
+                z += 0.007 + 0.001 * sin(pi * u)
+                crease.append((x, front(x, z) - 0.0007, z, 0.00064 * sin(pi * u)))
             if v:
-                x = s * (0.071 if male else 0.078)
-                z = path[-1][2] + (0.002 if male else 0.005)
+                x = s * (0.083 if male else 0.086)
+                z = path[-1][2] + (0.004 if male else 0.008)
                 path.append((x, front(x, z) - 0.001, z, 0))
-                stroke(p, crease, "ad6755", 0.55, 6, 2)
+                stroke(p, crease[4:17], "pen.b46859", n=6)
                 if not male:
-                    for i in (13, 15):
+                    for i in (16, 18):
                         x, y, z, _ = path[i]
-                        stroke(p, [(x, y, z, 0.001), (x + 0.005 * s, y + 0.002, z + 0.005, 0)], "301520", n=6)
-            stroke(p, path, "160e18" if v else "88453c", n=8, steps=2)
+                        stroke(p, [(x, y, z, 0.002), (x + 0.006 * s, y + 0.002, z + 0.008, 0)], "pen.241120")
+            stroke(p, path, "pen.1e101f" if v else "pen.69343b", n=8, steps=2)
         brow = []
-        for i in range(15):
-            u = i / 14
-            x = s * ((0.013 if chief else 0.018) + 0.061 * u)
-            z = (
-                (0.012 if male else 0.019)
-                + (0.011 if male else 0.004) * u
-                + (0.004 if male else 0.007) * sin(pi * u)
-            )
-            z += {"angry": -0.012, "worry": 0.009}.get(expression, 0) * (1 - 1.65 * u)
+        for i in range(17):
+            u = i / 16
+            x = s * (0.016 + 0.061 * u)
+            z = (0.012 if male else 0.024) + (0.012 if male else 0.002) * u + 0.007 * sin(pi * u)
+            z += {"angry": -0.013, "worry": 0.01}.get(expression, 0) * (1 - 1.65 * u)
             if girl and s == 1:
                 z += 0.004 * (1 - u)
-            width = (0.0052 if chief else 0.0035 if male else 0.0029) * (1 - u**3) * min(1, 0.47 + 6 * u)
-            brow.append((x, front(x, z) - 0.001, z, width))
-        stroke(p, brow, "241722" if male else "49232b", 0.39, 10, 2)
-        stroke(
-            p,
-            [
-                (s * x, front(x, z) - 0.0006, z, w)
-                for x, z, w in [(0.004, -0.055, 0), (0.009, -0.054, 0.0011), (0.012, -0.055, 0)]
-            ],
-            "a65546",
-            0.65,
-        )
-    # 唇は口角で上下の面を合わせ、中央の山と下唇に丸みを持たせる
-    for side in (-1, 1):
-        rows = []
-        seam = []
-        for j in range(7):
-            v = j / 6
-            row = []
-            for i in range(-20, 21):
-                u = i / 20
-                x = (0.031 if chief else 0.028 if male else 0.024) * u
-                f = 1 - u * u
-                z = -0.079 + (-0.003 if expression else 0.001 if chief else 0.004) * u * u
-                z += 0.0008 * sin(abs(u) * tau)
-                if j == 0:
-                    seam.append((x, front(x, z) - 0.003 * f - 0.001, z, 0.0008 * f))
-                z += side * v * f * (0.005 if side == 1 else 0.007) * (0.46 if chief else 0.65 if male else 1)
-                if side == 1:
-                    z += v * f * 0.002 * sin(abs(u) * tau)
-                row.append((x, front(x, z) - 0.0005 - f * (0.003 * (1 - v) + 0.0025 * sin(pi * v)), z))
-            rows.append(row)
-        grid(
-            p,
-            rows,
-            (
-                ("b46351" if male else "ad3044" if lady else "bc5655")
-                if side == 1
-                else ("e6987a" if male else "ed7273")
-            ),
-        )
-    stroke(p, seam, "652635", 0.65, 6, 1)
+            width = (0.0031 if male else 0.0021) * (1 - u**3) * min(1, 0.35 + 7 * u)
+            brow.append((x, front(x, z) - 0.0013, z, width))
+        stroke(p, brow, "pen.2a1525" if male else "pen.54232b", n=8, steps=2)
+        if not male:
+            for i in range(3):
+                x = s * (0.054 + 0.007 * i)
+                stroke(p, [(x + d, front(x + d, z) - 0.0007, z, 0.00055)
+                           for d, z in [(-0.0017, -0.054), (0.0017, -0.048)]], "pen.f18c81")
+
+    def mark(path, color):
+        stroke(p, [(x, front(x, z) - 0.001, z, w) for x, z, w in path], "pen." + color)
+
+    mark([(-0.003, -0.053, 0), (0.001, -0.057, 0.0015), (0.005, -0.056, 0)], "bd6250")
+    mark([(-0.006, -0.047, 0), (-0.004, -0.05, 0.0017), (-0.002, -0.05, 0)], "fffbed")
+    mouth = []
+    for i in range(-10, 11):
+        u = i / 10
+        x = (0.022 if male else 0.018) * u
+        z = -0.082 + (-0.003 if expression else 0.001 if chief else 0.0045) * u * u
+        mouth.append((x, z, 0.00135 * (1 - u**4)))
+    mark(mouth, "652434")
     if lady:
         flower(p, (0, front(0, 0.041) - 0.001, 0.041), 0.006, "red")
     if kind == "thief":
@@ -237,12 +187,12 @@ def lock(p, path, hair, depth=0.55, sheen=1):
     points = [Vector(v) for v in path]
     rows, colors = [], []
     base = rgb(hair)
-    shine = rgb("a4513b" if hair == COSTUME["herbal"][4] else "535374" if hair == "191923" else "713d57")
+    shine = rgb("cf7554" if hair == COSTUME["herbal"][4] else "667297" if hair == "191923" else "935877")
     prev = None
-    for j in range((len(path) - 1) * 6 + 1):
-        i = min(len(path) - 2, j // 6)
+    for j in range((len(path) - 1) * 10 + 1):
+        i = min(len(path) - 2, j // 10)
         a, b, c, d = (points[max(0, min(k, len(points) - 1))] for k in (i - 1, i, i + 1, i + 2))
-        t = j / 6 - i
+        t = j / 10 - i
         l, m, n = c - a, 2 * a - 5 * b + 4 * c - d, 3 * (b - c) + d - a
         point = b + 0.5 * t * (l + t * (m + t * n))
         direction = (l + t * (2 * m + 3 * t * n)).xyz.normalized()
@@ -254,14 +204,12 @@ def lock(p, path, hair, depth=0.55, sheen=1):
         row = []
         for k in range(44):
             angle = tau * k / 44
-            trace = 0.5 + 0.28 * sin(12 * angle) + 0.22 * cos(19 * angle)
-            loc = point.xyz + max(0.00006, point.w) * (1 + 0.065 * trace) * (
-                across * sin(angle) + out * depth * cos(angle)
-            )
+            loc = point.xyz + max(0.00006, point.w) * (across * sin(angle) + out * depth * cos(angle))
             row.append(loc)
-            h = loc.z - 0.028 * cos(1.45 * loc.x / 0.11) + 0.004 * trace
-            band = 0.58 * exp(-(((h - 0.047) / 0.017) ** 2)) + 0.16 * exp(-(((h - 0.094) / 0.032) ** 2))
-            colors.append(K.lerp(base, shine, sheen * (0.025 + band) * (0.095 + 1.14 * trace)))
+            # 天使の輪は全ての房を横切る一つの弧。わずかな切れ込みを入れる。
+            h = loc.z - 0.039 * cos(1.55 * loc.x / 0.116) - 0.045
+            band = abs(h) < 0.008 + 0.004 * cos(6 * angle) and cos(angle) > 0.22
+            colors.append(K.lerp(base, shine, 0.56 * sheen if band else 0.025))
         rows.append(row)
     grid(p, rows, "locks", True, colors)
 
@@ -281,76 +229,39 @@ def coiffure(p, kind, hair):
     grid(p, rows, hair, True)
     part = 0.036 if girl else -0.018 if kind == "chief" else 0
     for s in (-1, 1):
-        for i in reversed(range(5)):
-            h = (i / 4) ** (1.21 if s > 0 else 0.91)
-            lift = 0.012 if male else -0.009 if girl and s < 0 else 0
-            lock(
-                p,
-                [
-                    (
-                        part * (1 - h * 0.6) - s * 0.007,
-                        -0.089 + 0.092 * h,
-                        0.096 + 0.061 * h + 0.012 * sin(pi * h),
-                        0.014,
-                    ),
-                    (
-                        s * 0.041 + 0.44 * part,
-                        -0.108 + 0.089 * h,
-                        0.078 + 0.068 * h + 0.014 * sin(pi * h) + lift * (1 - h),
-                        0.023,
-                    ),
-                    (s * (0.082 - 0.005 * h), -0.085 + 0.098 * h, 0.055 + 0.065 * h + lift * (1 - h), 0.024),
-                    (s * (0.109 - 0.018 * h), -0.044 + 0.092 * h, 0.035 + 0.057 * h, 0.022),
-                    (s * (0.111 - 0.032 * h), 0.016 + 0.063 * h, 0.022 + 0.041 * h, 0.021),
-                    (s * 0.065, 0.109, 0.012 + 0.052 * h, 0.016),
-                    (0, 0.132, -0.017 + 0.08 * h, 0.001),
-                ],
-                hair,
-                0.53,
-            )
-        for i in range(2 if not male else 1):
-            offset = i * 0.009
-            lock(
-                p,
-                [
-                    (part, -0.095, 0.105, 0.003),
-                    (part * 0.43 + s * 0.044, -0.112, 0.066 - offset + (0.016 if male else 0), 0.009 - i * 0.006),
-                    (s * 0.077, -0.095, 0.049 - offset, 0.007 - i * 0.005),
-                    (s * 0.097, -0.063, 0.021 - 2 * offset, 0.004 - i * 0.003),
-                    (s * 0.098, -0.052, -0.024 - 2 * offset, 0),
-                ],
-                hair,
-                0.7,
-            )
-        if not male:
-            # 一、二本を額に沿って遊ばせる
-            lock(
-                p,
-                [
-                    (part, -0.097, 0.1, 0.001),
-                    (part * 0.62 + s * 0.037, -0.116, 0.065, 0.0024),
-                    (s * 0.074, -0.1, 0.044, 0.002),
-                    (s * 0.097, -0.073, 0.03, 0.0012),
-                    (s * 0.105, -0.05, -0.003, 0),
-                ],
-                hair,
-                0.6,
-            )
-        length = 0.121 if girl else 0.063 if male else 0.159
-        for i in range(3 if not male else 2):
-            r = (0.012 if not male else 0.009) / (i + 1) ** 1.6
-            lock(
-                p,
-                [
-                    (s * 0.098, -0.059, 0.054, r),
-                    (s * (0.107 + i * 0.004), -0.046 + i * 0.005, 0.012, r * 1.16),
-                    (s * (0.101 + i * 0.008), -0.046 - i * 0.004, -length * 0.44, r * 0.69),
-                    (s * (0.097 + i * 0.004), -0.051 - i * 0.008, -length * 0.83, r * 0.42),
-                    (s * (0.083 + i * 0.011), -0.067, -length * (1.05 + 0.06 * s - 0.044 * i), 0),
-                ],
-                hair,
-                0.7,
-            )
+        for i in reversed(range(3)):
+            h = i / 2
+            lift = 0.014 if male else -0.011 if girl and s < 0 else 0
+            lock(p, [
+                (part * (1 - h) - s * 0.014, -0.084 + 0.082 * h, 0.102 + 0.05 * h, 0.013),
+                (s * 0.038 + 0.64 * part, -0.108 + 0.083 * h, 0.077 + 0.075 * h + lift, 0.032),
+                (s * 0.081, -0.091 + 0.089 * h, 0.052 + 0.068 * h + lift, 0.029),
+                (s * 0.109, -0.049 + 0.095 * h, 0.031 + 0.053 * h, 0.026),
+                (s * 0.107, 0.025 + 0.051 * h, 0.011 + 0.036 * h, 0.024),
+                (s * 0.041, 0.122, -0.015 + 0.05 * h, 0.003),
+            ], hair, 0.54)
+        # 額にかかる毛束を左右非対称に。
+        if girl and s < 0:
+            lock(p, [(part, -0.10, 0.10, 0.012), (0.016, -0.122, 0.064, 0.021),
+                     (-0.013, -0.127, 0.031, 0.013), (-0.049, -0.114, 0.011, 0)], hair)
+            lock(p, [(0.04, -0.11, 0.082, 0.006), (0.013, -0.128, 0.036, 0.006),
+                     (0.004, -0.123, 0.006, 0)], hair)
+        else:
+            end = 0.012 if male else 0.003
+            lock(p, [(part, -0.097, 0.099, 0.003),
+                     (part * 0.64 + s * 0.037, -0.117, 0.070 + lift, 0.015),
+                     (s * 0.071, -0.102, 0.045 + lift, 0.008),
+                     (s * 0.092, -0.077, end, 0)], hair)
+        length = 0.134 if girl else 0.066 if male else 0.16
+        for i in range(2):
+            r = 0.018 if i == 0 else 0.006
+            lock(p, [
+                (s * 0.096, -0.056, 0.062, r),
+                (s * (0.103 + i * 0.012), -0.060, 0.013, r * 1.1),
+                (s * (0.102 + i * 0.013), -0.062, -length * 0.47, r * 0.78),
+                (s * (0.094 + i * 0.015), -0.064, -length * 0.79, r * 0.42),
+                (s * (0.079 + i * 0.02), -0.073, -length * (1.04 + 0.065 * s - 0.1 * i), 0),
+            ], hair, 0.66)
     if kind == "guard":
         lathe(p, [(0.104, 0.094), (0.139, 0.095), (0.191, 0.067), (0.205, 0.001)], "132132")
         ring(p, (0, 0, 0.131), 0.098, 0.004, "deb279")
@@ -835,6 +746,7 @@ def fingers(p, s, skin, grip):
 
 
 class Actor:
+    @cel
     def __init__(self, kind, x=0, y=0, yaw=0, expression="", z=0, grips=()):
         self.kind = kind
         top, skirt, sash, trim, hair, self.scale = COSTUME[kind]
@@ -846,11 +758,11 @@ class Actor:
         self.chest = K.empty((0, 0, -0.98), self.body)
         p = self.chest
         self.head = K.empty((0, -0.014, 1.525), p, "face")
-        self.head.scale = (0.756 if kind in MEN else 0.739, 0.76, 0.76)
+        self.head.scale = (0.856 if kind in MEN else 0.878, 0.81, 0.82)
         face(self.head, kind, expression)
         coiffure(self.head, kind, hair)
         skin = complexion(kind)
-        neck = 0.057 if kind == "chief" else 0.051 if kind in MEN else 0.041
+        neck = 0.046 if kind in MEN else 0.038
         # 耳の下から鎖骨にかけて、首筋と喉にわずかな起伏を残す。
         rows = []
         for j in range(23):

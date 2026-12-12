@@ -165,9 +165,12 @@ def bits():
     white = W.mat("白いほこり", (0.91, 0.89, 0.83), alpha=0.67)
     gold = W.mat("金の粒", (0.12, 0.04, 0.001), emit=(1, 0.49, 0.01), emit_strength=2.35)
     plaster = W.mat("石こう", (0.63, 0.61, 0.56))
-    return (F._join([F._ball(1, ZERO, white)], "ほこり"),
-            F._join([W.box(ZERO, (1, 1, 1), gold, bevel=0)], "粒"),
-            F._join([W.box(ZERO, (1, 0.69, 0.22), plaster, bevel=0)], "破片"))
+    meshes = []
+    for obj in (F._ball(1, ZERO, white), W.box(ZERO, (1, 1, 1), gold, bevel=0),
+                W.box(ZERO, (1, 0.69, 0.22), plaster, bevel=0)):
+        meshes.append(obj.data)
+        bpy.data.objects.remove(obj, do_unlink=True)
+    return meshes
 
 
 def impact(pos, hit, ceiling=None, size=1):
@@ -180,7 +183,7 @@ def impact(pos, hit, ceiling=None, size=1):
             a = 2*pi*(i+r.random())/count
             radius = size * r.uniform(0.65, 1.6)
             speed = r.uniform(3, 6.8)
-            width = size * r.uniform(0.5, 1) * (0.23, 0.059, 0.24)[kind]
+            width = size * r.uniform(0.5, 1) * (0.23, 0.059, 0.17)[kind]
             start = hit + (r.randint(-5, -3) if kind == 2 else r.randint(0, 2))
             life = r.randrange(17, 29) if kind == 0 else r.randrange(32, 47)
             key(root, start-1, scale=0.0001)
@@ -190,6 +193,8 @@ def impact(pos, hit, ceiling=None, size=1):
                 z = size*(0.08+0.56*u if kind == 0 else max(0.04, speed*t-5*t*t))
                 if kind == 2:
                     z = max(0.06, ceiling-pos[2]-4*t-5*t*t)
+                    if sin(a) < 0 and abs(d*cos(a)) < 0.5:
+                        a = -a
                 p = (pos[0]+d*cos(a), pos[1]+d*sin(a), pos[2]+z)
                 key(root, start+dt, p, (a+8*t, 5*t, a), max(0.0001, width * min(1, (1-u)*2)))
 
@@ -213,7 +218,7 @@ def a00_open(nf):
     actor(8, worker(r), [(1, 1.5, 3.5), (74, -0.65, 3.5), (nf, -0.65, 3.5, 150)], nf,
           face_at=(hit, "surprised", "up"))
     elder = guy(9, ADVISER, [("hold", "happy"), (("hold", "wave"), "happy"), (("hold", "up"), "happy")],
-                lambda f: 0 if f < hit+5 else 1 + (f//6)%2, nf, pose="sit")
+                lambda f: 0 if f < hit+4 else 1 + (f//6)%2, nf, pose="sit")
     elder.location, elder.rotation_euler.z = (0, 0, 0.405), pi
     root = seat(pos, 1.1, -0.09, rider=False)
     elder.parent = root
@@ -224,6 +229,153 @@ def a00_open(nf):
     PF.track_cam(lambda f: lerp((-0.78, -3.55, 1.7), (0.22, -2.05, 1.25), smooth(f/130)),
                  lambda f: (0, 1.35, 1.42+0.45*smooth((f-55)/24)-0.66*smooth((f-80)/16)), 1, nf, 23)
     impact(pos, hit, 3)
+
+
+def crossing(night=False):
+    if night:
+        FJ.sky(lo=(0.055, 0.077, 0.19), hi=(0.003, 0.006, 0.04), strength=0.64)
+        FJ.sun(40, -30, 0.26, (0.48, 0.61, 1))
+    else:
+        FJ.sky(lo=(0.67, 0.84, 1), hi=(0.045, 0.25, 0.65), strength=0.84)
+        FJ.sun(50, 145, 4.5)
+    PF.crossing_set(seed=3)
+
+
+@lru_cache(None)
+def parachute():
+    """赤白の布を交互に張り、ふちからひじ掛けにひもを渡す。"""
+    red = W.mat("赤い布", (0.85, 0.025, 0.043))
+    white = W.mat("白い布", (0.96, 0.91, 0.76))
+    cord = W.mat("ひも", (0.12, 0.08, 0.04))
+    parts, verts, faces = [], [], []
+    for i in range(24):
+        a = i*pi/12
+        for d, z in ((1.42, 3.3), (1.24, 3.69), (0.79, 3.97), (0.06, 4.09)):
+            verts.append((d*cos(a), d*sin(a), z + 0.065*(i%2)))
+        for j in range(3):
+            k = 4*i+j
+            faces.append((k, (k+4)%96, (k+5)%96, k+1))
+        if i%3 == 0:
+            p, q = Vector(verts[-4]), Vector((0.4 if cos(a)>0 else -0.4, 0.28*sin(a), 0.8))
+            parts.append(F._cyl(0.01, 0.01, (p-q).length, (p+q)/2, cord,
+                                rot=(p-q).to_track_quat('Z', 'Y').to_euler(), verts=5))
+    cloth = W.mesh_from("落下傘", verts, faces, red)
+    cloth.data.materials.append(white)
+    for poly in cloth.data.polygons:
+        poly.material_index = poly.index//6 % 2
+    return F._join([cloth]+parts, "落下傘とひも")
+
+
+def a01_rule(nf):
+    crossing()
+    fill((0, -3, 2), (0, 1, 5), power=490, size=6)
+    dolly(nf, (0.6, -5.7, 1), (-0.45, -3.7, 1.2), (0, 0, 6.3), 25, to=(0, 0, 2.7))
+    r = random.Random(101)
+    places = [(0, 0, 5.4), (-2.6, 3, 7), (2.8, 4, 8.2)]
+    for row in range(6):
+        for col in range(-3, 4):
+            places.append((col*3.6+r.uniform(-0.5, 0.5), 8+row*5, r.uniform(6, 18)+row*2))
+    for i, (x, y, z) in enumerate(places):
+        root = seat((x, y, z), 1.15 if i == 0 else 1)
+        link("赤白のかさ", parachute(), root)
+        for f in range(1, nf+4, 4):
+            t = (f-1)/FPS
+            key(root, f, (x+0.29*sin(t+i), y, z-0.91*t), (0.12, 0.08*sin(t+i), 0.24*cos(t+i)))
+
+
+def newspaper(parent, nf):
+    from PIL import Image, ImageDraw
+    path = os.path.join(BF.ASSETS, "夕刊.png")
+    im = Image.new("RGB", (960, 480), (246, 242, 224))
+    d = ImageDraw.Draw(im)
+    d.text((480, 80), "朝の新聞", font=BF.font(120), anchor="mm", fill="#25242b")
+    d.line((20, 156, 940, 156), fill="black", width=9)
+    d.text((710, 240), "晴れのち椅子", font=BF.font(66), anchor="mm", fill="#772010")
+    for x in range(30, 938, 46):
+        for y in range(184 if x<480 else 320, 450, 23):
+            d.rectangle((x, y, x+28, y+14), fill="#605d59")
+    im.save(path)
+    page = link("新聞", parent=parent)
+    PF.sign(ZERO, 0.78, 0.38, path, "新聞紙").parent = page
+    for f in range(1, nf+3, 3):
+        key(page, f, (0, -0.42, 0.99+0.025*sin(f/11)), (-0.32+0.05*sin(f/8), 0, 0))
+
+
+def a02_office(nf):
+    r = random.Random(102)
+    for s in (-1, 1):
+        emp = person((1.31*s, 1.58, 0), -90*s, look=worker(r), seed=20+s)
+        for f, tilt in ((1, 0), (40, 0), (64, -0.38), (91, -0.38), (110, 0), (145, -0.38), (173, 0)):
+            key(emp, f, rot=(tilt, 0, s*pi/2))
+    boss = seat((0, 1.8, 0), 1.12)
+    newspaper(boss, nf)
+    BF.office(seed=7)
+    BF.boss_desk(0, 0.83)
+    W.box((0, 0.83, 0.75), (2.1, 0.94, 0.09), W.mat("大机", (0.24, 0.095, 0.04)))
+    W.box((0, 0.48, 0.93), (0.64, 0.095, 0.27), W.mat("台座", (0.14, 0.055, 0.02)), bevel=0.012)
+    label("顧問", ["顧問"], (0, 0.43, 0.93), 0.61, 0.25, bg=(255, 197, 58))
+    cam = (0.16, -1.87, 1.44)
+    say("席", "わしの席は\nここかね", (0, 1.25, 2.37), 45, 147, cam, 0.72, nf)
+    dolly(nf, (-0.34, -3.1, 1.82), cam, (0, 1.48, 1.31), 26, to=(0, 1.48, 1.39))
+    fill((0, -1, 2.5), (0, 1.5, 1.1), power=105, size=3)
+
+
+def street_props():
+    blue = W.mat("バスの屋根", (0.03, 0.3, 0.51))
+    steel = W.mat("支柱", (0.14, 0.18, 0.23))
+    for x in (1.45, 2.85):
+        W.box((x, 2.85, 1.14), (0.095, 0.095, 2.28), steel)
+    W.box((2.15, 2.3, 2.26), (1.92, 1.46, 0.14), blue)
+    W.box((2.15, 2.55, 0.42), (1.55, 0.5, 0.1), blue)
+    label("バス停", ["バス停"], (2.15, 1.55, 2.12), 1.43, 0.47, bg=(16, 92, 153), fg=(255, 255, 255))
+    paint = W.mat("黄色の車", (0.93, 0.44, 0.016), 0.26)
+    W.box((-2, 2, 0.63), (1.8, 3.75, 0.76), paint, bevel=0.16)
+    W.box((-2, 2.14, 1.22), (1.61, 2.17, 0.66), W.mat("窓", (0.035, 0.092, 0.146), 0.2), bevel=0.12)
+    W.box((-2, 2.14, 1.56), (1.6, 2.12, 0.085), paint)
+    W.box((-2, 0.11, 0.53), (0.89, 0.05, 0.28), steel)
+    for s in (-1, 1):
+        W.box((-2+0.6*s, 0.12, 0.74), (0.37, 0.06, 0.21), W.mat("前灯", (1, 0.95, 0.7)))
+        for y in (0.81, 3.18):
+            F._cyl(0.37, 0.37, 0.24, (-2+0.82*s, y, 0.37), W.mat("タイヤ", (0.025, 0.02, 0.02)),
+                   rot=(0, pi/2, 0), verts=16)
+
+
+def a03_city(nf):
+    r = random.Random(103)
+    for i in range(10):
+        s = (-1)**i
+        y = -1.35 - 0.48*(i//2) if i < 6 else 4.65 + i%3
+        x = -s*(6.2 + i%6)
+        actor(30+i, worker(r, "surprised"), [(1, x, y), (nf, x+s*18, y-0.25)], nf, period=4, bob=0.065)
+    crossing()
+    street_props()
+    cam = (0, -5.25, 2.15)
+    say("交差点", "どこに座れば\nいいのかね", (0, -0.45, 3.04), 111, nf+1, cam, 1.05, nf)
+    PF.track_cam(lambda f: lerp((0.2, -7.6, 2.65), cam, smooth((f-82)/92)),
+                 lambda f: (0, 1, 3.75-1.94*smooth((f-63)/62)), 1, nf, 23)
+    fill((0, -4, 5), (0, 1, 1), power=470, size=6)
+    drops = [((-2, 2.14, 1.603), 73, 1.16), ((2.15, 2.3, 2.33), 87, 1.12), ((0, -0.1, 0.02), 101, 1.31)]
+    for pos, hit, size in drops:
+        land(seat(pos, size, -pos[0]*0.12), hit, 10, 34)
+    for i in range(32):
+        x, y = (i%7-3)*2.1, 7.5 + (i//7)*2.6
+        land(seat((x, y, 0.02), 1.12, r.uniform(-0.6, 0.6)), 35+i*5, 15, 67)
+    for pos, hit, size in drops:
+        impact(pos, hit, size=0.7*size)
+
+
+def a04_home(nf):
+    hit, pos = 49, (0, 2.48, 0.44)
+    startled(WIFE, -0.93, 1.74, hit, nf, 41)
+    startled(TANAKA, 0.93, 1.74, hit, nf, 42)
+    land(seat(pos, 0.96), hit, 5, 20, 0.19)
+    UF.home_set()
+    break_ceiling(pos, 2.6, hit, home=True)
+    cam = (0.12, -1.92, 1.21)
+    say("家の顧問", "今日から\nここの顧問だ", (0, 1.37, 2.28), 65, nf+1, cam, 0.68, nf)
+    dolly(nf, (-0.12, -2.34, 1.59), cam, (0, 2, 1.56), 24, to=(0, 2, 1.4))
+    fill((0.4, -0.66, 2.25), (0, 2, 1.2), power=105, size=3)
+    impact(pos, hit, 2.6, 0.85)
 
 
 def main():

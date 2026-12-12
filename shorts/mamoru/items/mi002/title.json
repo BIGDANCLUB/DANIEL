@@ -1,0 +1,30 @@
+{
+ "case": "冬のズボラ便利アイテム",
+ "q1": "朝、起きられない時の",
+ "q2": "便利グッズ5選",
+ "call": "朝、起きられない時の便利グッズ5選",
+ "band": "items",
+ "props": "none",
+ "props_module": "/home/user/DANIEL/shorts/mamoru/items/mi001/shop.py",
+ "cards": [
+  "H02",
+  "H02"
+ ],
+ "tail": 0.12,
+ "loudness": -13.5,
+ "card_scale": 0.86,
+ "q1_small": "の",
+ "hook": {
+  "style": "card",
+  "card": "H01",
+  "card_h": 0.66,
+  "call": "あと5分…",
+  "voice_at": 0.0,
+  "text": [
+   "あと5分…",
+   "起きられない"
+  ],
+  "text_y": 330,
+  "text_at": 0.0
+ }
+}

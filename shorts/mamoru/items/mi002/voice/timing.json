@@ -1,0 +1,543 @@
+{
+ "total": 52.14,
+ "lines": [
+  {
+   "scene": "s01",
+   "n": 1,
+   "text": "1つ目、/先月出た、/ニトリの/目覚ましシーリングライト",
+   "start": 0.0,
+   "dur": 2.827,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_00.wav",
+   "caps": [
+    {
+     "text": "1つ目",
+     "t": 0.0
+    },
+    {
+     "text": "先月出た",
+     "t": 0.624
+    },
+    {
+     "text": "ニトリの",
+     "t": 1.43
+    },
+    {
+     "text": "目覚ましシーリングライト",
+     "t": 1.755
+    }
+   ],
+   "reading": "ヒトツメ、センゲツデタ、ニトリノメザマシシイリングライト"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "text": "起きる時間に向けて、/部屋の明かりが/ゆっくり明るくなる",
+   "start": 2.887,
+   "dur": 2.539,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_01.wav",
+   "caps": [
+    {
+     "text": "起きる時間に向けて",
+     "t": 2.887
+    },
+    {
+     "text": "部屋の明かりが",
+     "t": 3.983
+    },
+    {
+     "text": "ゆっくり明るくなる",
+     "t": 4.586
+    }
+   ],
+   "reading": "オキルジカンニムケテ、ヘヤノアカリガユックリアカルクナル"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "text": "明るくなり始めるのは、/30分前・20分前・10分前から/選べる",
+   "start": 5.485,
+   "dur": 4.107,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_02.wav",
+   "caps": [
+    {
+     "text": "明るくなり始めるのは",
+     "t": 5.485
+    },
+    {
+     "text": "30分前・20分前・10分前から",
+     "t": 6.724
+    },
+    {
+     "text": "選べる",
+     "t": 9.215
+    }
+   ],
+   "reading": "アカルクナリハジメルノワ、サンジュップンマエ、ニジュップンマエ、ジュップンマエカラエラベル"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "text": "夜は、/ゆっくり暗くなる",
+   "start": 9.652,
+   "dur": 1.333,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_03.wav",
+   "caps": [
+    {
+     "text": "夜は",
+     "t": 9.652
+    },
+    {
+     "text": "ゆっくり暗くなる",
+     "t": 10.224
+    }
+   ],
+   "reading": "ヨルワ、ユックリクラクナル"
+  },
+  {
+   "scene": "s01",
+   "n": 1,
+   "text": "スマホでも/操作できる",
+   "gap": 0.2,
+   "start": 11.045,
+   "dur": 1.035,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_04.wav",
+   "caps": [
+    {
+     "text": "スマホでも",
+     "t": 11.045
+    },
+    {
+     "text": "操作できる",
+     "t": 11.499
+    }
+   ],
+   "reading": "スマホデモソオサデキル"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "text": "2つ目、/12月15日に出る、/SwitchBotの/カーテン4",
+   "start": 12.28,
+   "dur": 3.307,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_05.wav",
+   "caps": [
+    {
+     "text": "2つ目",
+     "t": 12.28
+    },
+    {
+     "text": "12月15日に出る",
+     "t": 12.931
+    },
+    {
+     "text": "SwitchBotの",
+     "t": 14.39
+    },
+    {
+     "text": "カーテン4",
+     "t": 15.035
+    }
+   ],
+   "reading": "フタツメ、ジュウニガツジュウゴニチニデル、スイッチボットノカアテンフォオ"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "text": "今のカーテンレールに/取りつけるだけ",
+   "start": 15.647,
+   "dur": 1.515,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_06.wav",
+   "caps": [
+    {
+     "text": "今のカーテンレールに",
+     "t": 15.647
+    },
+    {
+     "text": "取りつけるだけ",
+     "t": 16.503
+    }
+   ],
+   "reading": "イマノカアテンレエルニトリツケルダケ"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "text": "決めた時間に、/カーテンが勝手に開く",
+   "start": 17.221,
+   "dur": 2.069,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_07.wav",
+   "caps": [
+    {
+     "text": "決めた時間に",
+     "t": 17.221
+    },
+    {
+     "text": "カーテンが勝手に開く",
+     "t": 18.214
+    }
+   ],
+   "reading": "キメタジカンニ、カアテンガカッテニヒラク"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "text": "朝日が入って、/部屋が明るくなる",
+   "start": 19.351,
+   "dur": 1.76,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_08.wav",
+   "caps": [
+    {
+     "text": "朝日が入って",
+     "t": 19.351
+    },
+    {
+     "text": "部屋が明るくなる",
+     "t": 20.302
+    }
+   ],
+   "reading": "アサヒガハイッテ、ヘヤガアカルクナル"
+  },
+  {
+   "scene": "s02",
+   "n": 2,
+   "text": "電池だけ外して/充電できる",
+   "gap": 0.2,
+   "start": 21.171,
+   "dur": 1.333,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_09.wav",
+   "caps": [
+    {
+     "text": "電池だけ外して",
+     "t": 21.171
+    },
+    {
+     "text": "充電できる",
+     "t": 21.917
+    }
+   ],
+   "reading": "デンチダケハズシテジュウデンデキル"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "text": "3つ目、/今年5月に出た、/MaGdgetの/WakeUp Clock",
+   "start": 22.704,
+   "dur": 2.901,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_10.wav",
+   "caps": [
+    {
+     "text": "3つ目",
+     "t": 22.704
+    },
+    {
+     "text": "今年5月に出た",
+     "t": 23.292
+    },
+    {
+     "text": "MaGdgetの",
+     "t": 24.337
+    },
+    {
+     "text": "WakeUp Clock",
+     "t": 24.762
+    }
+   ],
+   "reading": "ミッツメ、コトシゴガツニデタ、マジェットノウェエクアップクロック"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "text": "アラームの10分前から、/ライトがだんだん明るくなる",
+   "start": 25.665,
+   "dur": 2.453,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_11.wav",
+   "caps": [
+    {
+     "text": "アラームの10分前から",
+     "t": 25.665
+    },
+    {
+     "text": "ライトがだんだん明るくなる",
+     "t": 27.018
+    }
+   ],
+   "reading": "アラアムノジュップンマエカラ、ライトガダンダンアカルクナル"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "text": "音は、/20種類の環境音から/選べる",
+   "start": 28.179,
+   "dur": 2.048,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_12.wav",
+   "caps": [
+    {
+     "text": "音は",
+     "t": 28.179
+    },
+    {
+     "text": "20種類の環境音から",
+     "t": 28.66
+    },
+    {
+     "text": "選べる",
+     "t": 29.856
+    }
+   ],
+   "reading": "オトワ、ニジュッシュルイノカンキョオオンカラエラベル"
+  },
+  {
+   "scene": "s03",
+   "n": 3,
+   "text": "対応するスマホを/置くだけで、/充電もできる",
+   "gap": 0.2,
+   "start": 30.287,
+   "dur": 2.261,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_13.wav",
+   "caps": [
+    {
+     "text": "対応するスマホを",
+     "t": 30.287
+    },
+    {
+     "text": "置くだけで",
+     "t": 31.111
+    },
+    {
+     "text": "充電もできる",
+     "t": 31.838
+    }
+   ],
+   "reading": "タイオオスルスマホオオクダケデ、ジュウデンモデキル"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "text": "4つ目、/9月に出た、/エレコムの/白湯が作れるポータブルケトル",
+   "start": 32.748,
+   "dur": 3.147,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_14.wav",
+   "caps": [
+    {
+     "text": "4つ目",
+     "t": 32.748
+    },
+    {
+     "text": "9月に出た",
+     "t": 33.378
+    },
+    {
+     "text": "エレコムの",
+     "t": 34.216
+    },
+    {
+     "text": "白湯が作れるポータブルケトル",
+     "t": 34.609
+    }
+   ],
+   "reading": "ヨッツメ、クガツニデタ、エレコムノサユガツクレルポオタブルケトル"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "text": "寝る前に/予約しておけば、",
+   "start": 35.955,
+   "dur": 1.205,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_15.wav",
+   "caps": [
+    {
+     "text": "寝る前に",
+     "t": 35.955
+    },
+    {
+     "text": "予約しておけば",
+     "t": 36.398
+    }
+   ],
+   "reading": "ネルマエニヨヤクシテオケバ"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "text": "起きた時には、/お湯ができている",
+   "start": 37.22,
+   "dur": 1.568,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_16.wav",
+   "caps": [
+    {
+     "text": "起きた時には",
+     "t": 37.22
+    },
+    {
+     "text": "お湯ができている",
+     "t": 38.09
+    }
+   ],
+   "reading": "オキタトキニワ、オユガデキテイル"
+  },
+  {
+   "scene": "s04",
+   "n": 4,
+   "text": "温度は/45度から100度まで、/6段階",
+   "gap": 0.2,
+   "start": 38.848,
+   "dur": 2.197,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_17.wav",
+   "caps": [
+    {
+     "text": "温度は",
+     "t": 38.848
+    },
+    {
+     "text": "45度から100度まで",
+     "t": 39.179
+    },
+    {
+     "text": "6段階",
+     "t": 40.528
+    }
+   ],
+   "reading": "オンドワヨンジュウゴドカラヒャクドマデ、ロクダンカイ"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "text": "5つ目、/前からある、/サンコーの/ニドネン",
+   "start": 41.245,
+   "dur": 2.251,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_18.wav",
+   "caps": [
+    {
+     "text": "5つ目",
+     "t": 41.245
+    },
+    {
+     "text": "前からある",
+     "t": 41.864
+    },
+    {
+     "text": "サンコーの",
+     "t": 42.713
+    },
+    {
+     "text": "ニドネン",
+     "t": 43.14
+    }
+   ],
+   "reading": "イツツメ、マエカラアル、サンコオノニドネン"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "text": "マットの上に/10秒立たないと、",
+   "start": 43.556,
+   "dur": 1.376,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_19.wav",
+   "caps": [
+    {
+     "text": "マットの上に",
+     "t": 43.556
+    },
+    {
+     "text": "10秒立たないと",
+     "t": 44.124
+    }
+   ],
+   "reading": "マットノウエニジュウビョオタタナイト"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "text": "アラームが/止まらない",
+   "start": 44.992,
+   "dur": 0.885,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_20.wav",
+   "caps": [
+    {
+     "text": "アラームが",
+     "t": 44.992
+    },
+    {
+     "text": "止まらない",
+     "t": 45.41
+    }
+   ],
+   "reading": "アラアムガトマラナイ"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "text": "好きな音楽も/アラームにできる",
+   "start": 45.937,
+   "dur": 1.365,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_21.wav",
+   "caps": [
+    {
+     "text": "好きな音楽も",
+     "t": 45.937
+    },
+    {
+     "text": "アラームにできる",
+     "t": 46.602
+    }
+   ],
+   "reading": "スキナオンガクモアラアムニデキル"
+  },
+  {
+   "scene": "s05",
+   "n": 5,
+   "text": "布団から出る、/最後のひと押し",
+   "gap": 0.2,
+   "start": 47.363,
+   "dur": 1.696,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_22.wav",
+   "caps": [
+    {
+     "text": "布団から出る",
+     "t": 47.363
+    },
+    {
+     "text": "最後のひと押し",
+     "t": 48.269
+    }
+   ],
+   "reading": "フトンカラデル、サイゴノヒトオシ"
+  },
+  {
+   "scene": "s06",
+   "text": "全部、/寝る前に/セットするだけ",
+   "start": 49.259,
+   "dur": 1.728,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_23.wav",
+   "caps": [
+    {
+     "text": "全部",
+     "t": 49.259
+    },
+    {
+     "text": "寝る前に",
+     "t": 49.898
+    },
+    {
+     "text": "セットするだけ",
+     "t": 50.322
+    }
+   ],
+   "reading": "ゼンブ、ネルマエニセットスルダケ"
+  },
+  {
+   "scene": "s06",
+   "text": "どれがほしい？",
+   "start": 51.047,
+   "dur": 0.693,
+   "wav": "/home/user/DANIEL/shorts/mamoru/items/mi002/voice/line_24.wav",
+   "caps": [
+    {
+     "text": "どれがほしい？",
+     "t": 51.047
+    }
+   ],
+   "reading": "ドレガホシイ"
+  }
+ ]
+}

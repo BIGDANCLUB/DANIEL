@@ -72,7 +72,7 @@ def bedroom(t, u, w, k):
     x = -0.036 - 0.115 * (1 - ease(u, 0.335, 0.76)) if k == "snag" else -0.036
     y = -0.15
     if k in ("snag", "thread"):
-        q = vec(x - 0.04, y - 0.114, 0.092 + 0.022 * sin(4.4 * pi * t))
+        q = vec(x - 0.04, y - 0.114, 0.092 - 0.022 * sin(4.4 * pi * t))
         hamster(
             s,
             "stuck",
@@ -139,7 +139,7 @@ def bedroom(t, u, w, k):
             (x, y, 0),
             pi - 0.59,
             t,
-            nod=0.19 if asleep else 0,
+            nod=0.22 if asleep else 0.30,
         )
         for i in range(36):
             a = i * 2.4
@@ -151,8 +151,12 @@ def bedroom(t, u, w, k):
                 rz(a) @ ry(sin(i)),
             )
     cam = view(
-        (-0.049 if new else x - 0.108, -0.142, 0.122),
-        0.57 - 0.045 * u if k != "thread" else 0.492,
+        (-0.049 if new else x - (0.108 if k == "replace" else 0.074), -0.142, 0.122),
+        (
+            0.548
+            if k == "thread"
+            else 0.595 - 0.047 * u if k == "snag" else 0.57 - 0.045 * u
+        ),
         0.51 if new or k == "replace" else 0.32,
         -0.025,
         846,
@@ -298,7 +302,7 @@ def night_run(t, u, w, k):
         hamster(
             s,
             "stand",
-            (-0.206, -0.102, 0),
+            (-0.247, -0.102, 0),
             pi + 0.72,
             t,
             nod=0.47 - 0.26 * a,
@@ -562,7 +566,7 @@ def chew(t, u, w, k):
     a = 1 - ease(u, 0.07, 0.766) if k == "wood" else 0
     if k != "wood":
         hamster(s, "wood", p, pi, t)
-        stick(s, (p[0], -0.307, 0.113 + 0.005 * sin(t * 27.64)), 0.097, 0.281, 0.031)
+        stick(s, (p[0], -0.284, 0.070 - 0.003 * sin(t * 27.64)), 0.097, 0.281, 0.024)
     else:
         # The cut to his paws follows the chews landing on the paper.
         for j in range(2):

@@ -368,7 +368,7 @@ def den(t, u, w, lid=1, occupied=True, recap=False):
     if occupied:
         for i in range(10):
             seed(s, (0.065 + 0.024 * i, 0.15 + 0.058 * sin(i * 4), 0.012), i)
-        hamster(s, "sleep", (-0.212, 0.059, 0.003), pi - 0.79, t, scale=0.82, nod=0.62)
+        hamster(s, "sleep", (-0.212, 0.059, 0.003), pi - 0.79, t, scale=0.82, nod=1.18)
     cam = view(
         (-0.04, 0, 0.132),
         1.23 - 0.208 * u,

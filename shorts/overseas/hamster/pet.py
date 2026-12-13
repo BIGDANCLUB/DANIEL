@@ -345,6 +345,8 @@ def hamster(
                         y, z = 0.095, 0.119
                         if bite:
                             y, z = 0.138, 0.161 - 0.004 * chew
+                        if mode == "wood":
+                            x, y, z = i * 0.064, 0.168, 0.135 - 0.006 * chew
                         if mode == "groom":
                             z = 0.168 + 0.03 * cos(a)
                             y = 0.146

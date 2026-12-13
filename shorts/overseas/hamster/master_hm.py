@@ -96,7 +96,12 @@ def synth():
             if round(sec * 30) / 30 >= start and sec < stop - 0.03:
                 hit(kind, sec, rng.uniform(0.91, 1.03))
 
-    for key in ("first", "gnaw", "again", "stress", "scratch", "arch"):
+    # One anticipatory metallic bite. The next comes only after the cotton fix.
+    hit("bars", BITE_HIT, 1.12)
+    hit("swish", stamp("shop", 7), 0.85)
+    hit("place", st("first") - 0.16, 0.8)
+    hit("place", stamp("first", 1) + 0.12, 0.75)
+    for key in ("gnaw", "again", "stress", "scratch", "arch"):
         periodic(
             "bars",
             st(key),
@@ -126,7 +131,7 @@ def synth():
             6.5,
         )
     for key, a, b in [
-        ("snag", 0.08, 0.76),
+        ("snag", 0.335, 0.76),
         ("replace", 0.29, 0.96),
         ("nest", 0, 0.55),
         ("fill", 0, 0.76),
@@ -139,7 +144,6 @@ def synth():
         periodic("sand", point("roll", a), point("roll", b), 12.0)
     hit("slip", point("fall", 0.23))
     for key, f in [
-        ("shop", 0.65),
         ("base", 0.88),
         ("swap", 0.79),
         ("grow", 0.504),
@@ -152,7 +156,6 @@ def synth():
     ]:
         hit("place", point(key, f))
     for key, f in [
-        ("shop", 0.54),
         ("replace", 0.105),
         ("swap", 0.16),
         ("friend", 0.27),

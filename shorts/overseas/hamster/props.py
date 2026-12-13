@@ -363,7 +363,9 @@ def bars(s, y, spacing=0.116, center=0, h=0.78, count=5):
         s.cylinder((x, y, 0), (x, y, h), 0.007, s.mat("bed3e6", "707ca5", 0.63, 26), 10)
 
 
-def cage(s, stage=0, depth=0.038, front=False, roof=True, front_trim=True):
+def cage(
+    s, stage=0, depth=0.038, front=False, roof=True, front_trim=True, latch=0, lid=0
+):
     wide = stage >= 8
     w, d = (2.5, 1.25) if wide else (1.24, 0.79)
     h = 0.84 if stage >= 4 else 0.62
@@ -399,11 +401,21 @@ def cage(s, stage=0, depth=0.038, front=False, roof=True, front_trim=True):
         if front:
             bars(s, -d / 2, h=h)
         if roof:
-            for j in range(-5, 6):
-                s.cylinder(
-                    (0.11 * j, -0.395, h), (0.11 * j, 0.395, h), 0.007, "bfcbe2", 8
-                )
-            s.box((0, -d / 2 - 0.014, h), (0.205, 0.056, 0.067), CORAL)
+            # Lift the removable wire top clear of the hand.
+            if lid < 1:
+                with at(s, (0, 0, 1.62 * lid)):
+                    for j in range(-5, 6):
+                        s.cylinder(
+                            (0.11 * j, -0.395, h),
+                            (0.11 * j, 0.395, h),
+                            0.007,
+                            "bfcbe2",
+                            8,
+                        )
+                    if lid:
+                        for y in (-0.38, 0.38):
+                            s.box((0, y, h), (1.18, 0.025, 0.025), base)
+                    s.box((latch, -d / 2 - 0.014, h), (0.205, 0.056, 0.067), CORAL)
         if stage < 2:
             s.box((0, -d / 2 - 0.01, -0.036), (w + 0.042, 0.03, 0.112), base)
     if wide:

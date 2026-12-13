@@ -32,15 +32,29 @@ def nibble(t, u, w, stage=0, ring=False):
     if stage >= 7:
         stick(s, (0.194, -0.349, 0.008), 0.04, 0.195, 0.024)
     x = -0.041
-    v = hamster(s, "bite", (x, -0.224, 0), pi, t)
-    bars(s, -0.392, 0.139, x, count=4)
+    clock = t
+    if not stage:
+        # Limit the jaw to one cycle and put its peak on the metal tap.
+        clock = (0.25 + max(-0.5, min(0.5, (t - BITE_HIT) * 3.6))) / 4.4
+    hamster(
+        s,
+        "bite",
+        (
+            x if stage else x - 0.006,
+            -0.224 if stage else -0.2229 + 0.012 * (1 - ease(u, 0.28, 0.83)),
+            0,
+        ),
+        pi,
+        clock,
+    )
+    bars(s, -0.392, 0.139 if stage else 0.166, x, count=4)
     cam = view(
-        (x, -0.247, 0.175),
+        (x, -0.247 if stage else -0.289, 0.175),
         0.464 - 0.055 * u,
         0.139,
-        -0.409 + 0.098 * u,
+        -0.409 + 0.098 * u if stage else -0.77 - 0.08 * u,
         793,
-        ("chew" if stage >= 7 else "bowl" if stage else "bare", 1368, 24),
+        ("chew" if stage >= 7 else "bowl" if stage else "tray", 1368, 24),
     )
     c = photograph(s, cam, w)
     if ring:
@@ -53,7 +67,7 @@ def bedroom(t, u, w, k):
     new = k in ("nest", "paper")
     amount = 1 if new else ease(u, 0.28, 0.72) if k == "replace" else 0
     stagebg(s, 1, 0.038 * amount)
-    x = -0.036 - 0.115 * (1 - ease(u, 0.08, 0.76)) if k == "snag" else -0.036
+    x = -0.036 - 0.115 * (1 - ease(u, 0.335, 0.76)) if k == "snag" else -0.036
     y = -0.15
     if k in ("snag", "thread"):
         q = vec(x - 0.04, y - 0.114, 0.092 + 0.022 * sin(4.4 * pi * t))
@@ -140,10 +154,10 @@ def bedroom(t, u, w, k):
         0.51 if new or k == "replace" else 0.32,
         -0.025,
         846,
-        ("bowl" if amount else "bare", 1297, 9),
+        ("folds" if amount else "tray", 1297, 14),
     )
     c = photograph(s, cam, w)
-    if k in ("snag", "thread") and (k == "thread" or u > 0.34):
+    if k in ("snag", "thread") and (k == "thread" or u > 0.22):
         c.ring(cam.project(q), (98, 92))
     return c
 
@@ -252,6 +266,7 @@ def wheelshot(t, u, w, k):
         draw=k in ("arch", "strain", "straight"),
         span=(0.751 if k in ("spin", "land", "solid") else 0.713) if not big else 0.911,
         oblique=k in ("spin", "land", "solid"),
+        recap=k == "wheel",
     )
     if k == "strain":
         c.ring((428, 723), (245, 116))
@@ -315,7 +330,7 @@ def house(t, u, w, k):
             w,
         )
     else:
-        c = den(t, 0.78, w, ease(u, 0, 0.234) if k == "roof" else 1)
+        c = den(t, 0.78, w, ease(u, 0, 0.234) if k == "roof" else 1, recap=k == "hut")
         if k == "roof":
             shadow(c, (u - 0.24) * 1.76)
     return c
@@ -486,7 +501,7 @@ def chew(t, u, w, k):
 
 def veto(t, u, w, k):
     s = Scene("lamp")
-    cage(s, 7, DEPTH)
+    cage(s, 7, DEPTH, latch=-0.30 if k in ("friend", "alone") else 0)
     hamster(s, "stand", (-0.161, -0.126, 0.003), pi + 0.1, t, scale=0.59, nod=0.32)
     if k in ("friend", "alone"):
         a = ease(u, 0, 0.65) if k == "friend" else 1 - ease(u, 0.181, 0.430)
@@ -507,7 +522,7 @@ def veto(t, u, w, k):
             0.215,
             0.044,
             837,
-            ("folds", 1276, 24) if descend == 1 else None,
+            ("chew", 1276, 23) if descend == 1 else None,
         )
         c = photograph(s, cam, w)
         if k == "alone" and u < 0.25:
@@ -523,7 +538,7 @@ def veto(t, u, w, k):
             stop(c, 540, 792, 251)
         return c
     return photograph(
-        s, view((-0.161, -0.11, 0.126), 0.467, 0.229, 0.18, 910, ("folds", 1276, 24)), w
+        s, view((-0.161, -0.11, 0.126), 0.467, 0.229, 0.18, 910, ("chew", 1276, 23)), w
     )
 
 
@@ -587,20 +602,25 @@ def homecoming(t, u, w, k):
             )
         if t < stamp(k, 7):
             return portrait(t, (t - stamp(k, 4)) / (stamp(k, 7) - stamp(k, 4)), w, k)
-    return overview(8, t, u, w)
+    return overview(8, t, u, w, "sticks")
 
 
 def draw(t, w):
     k, u = cue(t)
-    if k == "shop":
-        return overview(0, t, u, w)
-    if k in ("first", "gnaw", "again", "stress"):
-        return nibble(
-            t,
-            u,
+    if k == "loop" or t < BITE_IN:
+        return opening(
+            t - D if k == "loop" else t,
             w,
-            {"first": 0, "gnaw": 6}.get(k, 7),
-            k == "again" and t >= stamp("again", 2),
+            stamp("shop", 5),
+            stamp("shop", 11),
+            st("first"),
+            stamp("first", 1),
+        )
+    if t < BITE_OUT:
+        return nibble(t, (t - BITE_IN) / (BITE_OUT - BITE_IN), w)
+    if k in ("gnaw", "again", "stress"):
+        return nibble(
+            t, u, w, 6 if k == "gnaw" else 7, k == "again" and t >= stamp("again", 2)
         )
     if k in ("scratch", "arch") and t - st(k) < 0.425:
         return nibble(t, 0.5, w, 1 if k == "scratch" else 3)
@@ -609,7 +629,7 @@ def draw(t, w):
     if k in ("scratch", "base", "fill"):
         return excavation(t, u, w, k)
     if k in ("tunnel", "deep", "more"):
-        return cut(t, u if k == "tunnel" else 1, w)
+        return cut(t, u if k == "tunnel" else 1, w, recap=k == "more")
     if k in (
         "spin",
         "fall",
@@ -626,14 +646,14 @@ def draw(t, w):
         return wheelshot(t, u, w, k)
     if k in ("shadow", "shelter", "roof", "hide", "hut"):
         return house(t, u, w, k)
-    if k in ("cheeks", "loop"):
+    if k == "cheeks":
         return portrait(t, u, w, k)
     if k in ("grease", "water", "sand", "roll", "bath"):
         return wash(t, u, w, k)
     if k in ("teeth", "wood", "bitewood", "toys"):
         return chew(t, u, w, k)
     if k in ("perfect", "tonight"):
-        return overview(7, t, u, w)
+        return overview(7, t, u, w, "measure" if k == "tonight" else "desk")
     if k in ("friend", "alone", "solo", "ball", "reject"):
         return veto(t, u, w, k)
     if k in ("over", "measure", "move", "free", "roam", "soon"):

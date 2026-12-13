@@ -30,48 +30,98 @@ def photograph(s, cam, w, ss=None):
     return Captions(im, keep)
 
 
-def overview(stage, t, u, w):
-    s = Scene("day" if stage == 0 else "lamp")
-    cage(
-        s,
-        stage,
-        0.038 if stage == 0 else DEPTH,
-        front=False,
-        roof=stage > 0 or u > 0.782,
-    )
-    x = -0.122
-    if stage == 0:
-        for j in (-5, -4, -3, 3, 4, 5):
-            s.cylinder(
-                (j * 0.116, -0.395, 0.01),
-                (j * 0.116, -0.395, 0.62),
-                0.007,
-                "bfd4ed",
-                10,
-            )
-        z = 0.78 * (1 - ease(u, 0, 0.65))
-        hamster(s, "stand", (x, -0.142, z), pi + 0.24, t, nod=0.11)
-        if u < 0.78:
-            release = ease(u, 0.404, 0.514)
+def opening(t, w, once, inside, ready, already):
+    # Negative time continues the camera move from the end of the loop.
+    s = Scene("day")
+    lid = 1 - ease(t, ready + 0.19, already + 0.12)
+    cage(s, 0, 0.038, lid=lid, front_trim=False)
+    for sign in (-1, 1):
+        s.box(
+            (sign * 0.49, -0.395, 0.62),
+            (0.324, 0.054, 0.05),
+            s.mat("1bbabb", "10758b", 0.95, 27),
+        )
+    if lid < 1:
+        s.box(
+            (0, -0.395, 0.62 + 1.62 * lid),
+            (0.655, 0.054, 0.05),
+            s.mat("1bbabb", "10758b", 0.95, 27),
+        )
+    for j in (-5, -4, -3, 3, 4, 5):
+        s.cylinder(
+            (j * 0.116, -0.395, 0.01), (j * 0.116, -0.395, 0.62), 0.007, "bfd4ed", 10
+        )
+    if t >= once:
+        x = -0.122
+        z = 1.93 * (1 - ease(t, once - 0.31, ready - 0.16))
+        release = ease(0.25 - z, 0, 0.154)
+        lift = ease(t, inside + 0.10, ready + 0.19)
+        hamster(
+            s,
+            "stand",
+            (x, -0.142, z),
+            pi + 0.24,
+            t,
+            nod=0.11 + 0.085 * sin(pi * ease(t, ready, already + 0.24)),
+        )
+        if lift < 1:
             hand(
                 s,
                 (
                     x - 0.065 * release,
                     -0.117 + 0.193 * release,
-                    max(z, 0.125) + 0.001 + 1.52 * ease(u, 0.522, 0.78),
+                    max(z, 0.125) + 0.001 + 1.63 * lift,
                 ),
                 1 - 0.999 * release,
                 True,
             )
-        cam = view(
-            (0, 0, 0.29 + 0.096 * (1 - ease(u, 0, 0.6))),
-            1.62 - 0.19 * u,
-            0.27 + 0.11 * (1 - u),
-            -0.18 + 0.16 * u,
-            913,
-            ("desk", 1365, 5),
-        )
-    elif stage < 8:
+    drift = ease(t, -0.85, already + 0.78)
+    rise = ease(t, once - 0.35, once + 0.55) * (1 - ease(t, inside - 0.48, ready))
+    pop = sin(pi * ease(t, already + 0.09, already + 0.48))
+    cam = view(
+        (0, 0, 0.302 + 0.136 * rise),
+        1.61 - 0.14 * drift - 0.035 * pop,
+        0.389 - 0.109 * drift,
+        -0.22 + 0.203 * drift,
+        847,
+        ("measure", 1335, 5),
+    )
+    c = photograph(s, cam, w)
+    # Three staggered four-point glints on the lid.
+    for x, y, delay, r in [
+        (-0.49, -0.37, 0, 57),
+        (0.42, 0.38, 0.12, 69),
+        (0.535, 0.22, 0.26, 36),
+    ]:
+        f = (t - already - 0.09 - delay) / 0.55
+        if 0 < f < 1:
+            center = cam.project((x, y, 0.68 + 0.055 * f))
+            radius = r * sin(pi * f)
+            v = np.array(
+                [
+                    [0, -1],
+                    [0.22, -0.2],
+                    [0.76, 0],
+                    [0.22, 0.2],
+                    [0, 1],
+                    [-0.22, 0.2],
+                    [-0.76, 0],
+                    [-0.22, -0.2],
+                    [0, -1],
+                ]
+            )
+            for size, color in [(1.22, "#78421f"), (1, "#ffc741"), (0.67, "#fffbed")]:
+                points = center + radius * size * v
+                ImageDraw.Draw(c.image).polygon(
+                    [tuple(p * c.scale) for p in points], fill=color
+                )
+    return c
+
+
+def overview(stage, t, u, w, desk="desk"):
+    s = Scene("lamp")
+    cage(s, stage, DEPTH)
+    if stage < 8:
         hamster(s, "stand", (-0.174, -0.119, 0), pi + 0.16, t, scale=0.61)
         cam = view(
             (0, 0, 0.11),
@@ -79,7 +129,7 @@ def overview(stage, t, u, w):
             0.293,
             0.17 - 0.15 * u,
             900,
-            ("desk", 1565, 5),
+            (desk, 1565, 5),
         )
     else:
         hamster(s, "stand", (-0.464, -0.321, 0), pi + 0.41, t, scale=0.85, full=0.3)
@@ -89,7 +139,7 @@ def overview(stage, t, u, w):
             0.537 - 0.06 * u,
             -0.22 + 0.17 * u,
             951,
-            ("desk", 1387, 5),
+            (desk, 1387, 5),
         )
     return photograph(s, cam, w)
 
@@ -123,7 +173,7 @@ def hand(s, p, k, vertical=False):
         )
 
 
-def cut(t, u, w, dim=False):
+def cut(t, u, w, dim=False, recap=False):
     s = Scene("lamp")
     room(s, DEPTH)
     s.box((0, 0, -DEPTH - 0.023), (1.31, 0.8, 0.046), TEALBLUE)
@@ -213,7 +263,7 @@ def cut(t, u, w, dim=False):
         0.012,
         0,
         862,
-        ("desk", 1382, 5),
+        ("sticks" if recap else "desk", 1382, 5),
     )
     c = photograph(s, cam, w)
     if dim:
@@ -234,6 +284,7 @@ def track(
     span=None,
     oblique=False,
     glass=False,
+    recap=False,
 ):
     s = Scene("cool" if mode in ("bend", "slip") else "lamp")
     room(s, DEPTH)
@@ -277,7 +328,7 @@ def track(
             else 866 if oblique else 901 if r == SMALL or empty else 906
         ),
         (
-            "bowl" if oblique else "folds",
+            "chew" if recap else "bowl" if oblique else "folds",
             1328 if oblique else 1204 if r != SMALL else 1240,
             12,
         ),
@@ -292,7 +343,7 @@ def track(
     return c
 
 
-def den(t, u, w, lid=1, occupied=True):
+def den(t, u, w, lid=1, occupied=True, recap=False):
     s = Scene("day")
     room(s, DEPTH, True)
     paper(s, 1.38, 0.9, DEPTH)
@@ -308,7 +359,7 @@ def den(t, u, w, lid=1, occupied=True):
         0.46 + 0.80 * lid,
         -0.33 + 0.33 * lid,
         903,
-        ("folds", 1385, 17),
+        ("folds", 1385, 12 if recap else 17),
     )
     return photograph(s, cam, w)
 

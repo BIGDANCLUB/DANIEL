@@ -2,18 +2,18 @@
 
 ## 英語タイトル案
 
-1. **Why Is My Hamster Still Chewing the Bars?**
+1. **How to Turn a Tiny Wire Cage Into a Real Hamster Home**
+   小さな金網ケージから、ハムスターがのびのび暮らせる家へ。
+2. **Why Is My Hamster Still Chewing the Bars?**
    あれこれ直したのに、まだ柵をかじるのはなぜ？
-2. **We Fixed the Wheel. Then We Heard That Sound Again.**
+3. **We Fixed the Wheel. Then We Heard That Sound Again.**
    回し車を直したら、またあの音が。
-3. **A Hamster’s Home Looks Different From Above**
-   真上から見ると気づく、ハムスターの家のこと。
 
 ## Description
 
-Listen for the little metallic rattle. Our Syrian hamster has a burrow to dig, a wheel to run on and a quiet spot to sleep. So why do we keep hearing it?
+Even a tiny wire cage, once you set a Syrian hamster inside, is already a hamster home. But watch his foot. He takes one step and the whole nest comes with him.
 
-Follow his paws through each change, then look down at the whole cage. The view from above gives us a clue. Repeated bar chewing can be a sign of boredom or stress, and a cramped cage can be one reason.
+We swap the cotton for paper, give him room to dig and build a bigger wheel. Then we hear that little metallic rattle again. Why is he still chewing the bars? Look down at the cage from above for a clue.
 
 This is a simplified animation. Sizes here are for a Syrian hamster; smaller species need less. If your hamster seems unwell, see a vet who treats small animals.
 

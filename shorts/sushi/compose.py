@@ -244,6 +244,14 @@ def doorbell():
     return out
 
 
+def clink():
+    """厚いジョッキが触れる短い音。二つの響きを少しずらし、高い音は早く消す。"""
+    t = np.arange(int(SR*0.56))/SR
+    ring = chime([1250, 1330], 0.56)*np.exp(-7*t)
+    tap = chime([2530], 0.56)*np.exp(-45*t)
+    return CC.lp(ring+0.43*tap, 3100)
+
+
 def _build_main(total):
     main = CC.ambience(total)
     origin = TL.start_of("s00_open")
@@ -312,6 +320,20 @@ def _build_main(total):
                 put(mallet(310+21*k, 0.28), t, 0.41)
                 put(soft_pop(450+12*k), t, 0.33)
             put(GC.arpeggio([784, 698, 784, 659], 0.17), 5.16, 0.73)
+        elif name=="s05b_izakaya":
+            put(rollers(length, 0.16, 88), 0, 0.51)
+            room = SC.murmur(length, 518)
+            t = np.arange(len(room))/SR
+            put(room*np.interp(t, [0, 2.2, 5.8, length], [0.52, 1.12, 1.12, 0.19]), 0)
+            # のれんを抜けると、大将が「へい、らっしゃい」。乾杯には二人の返事を重ねる。
+            for at, dur, pitch, gain in [(1.89, 0.24, 164, 0.73), (2.17, 0.63, 140, 0.81),
+                                         (4.94, 0.51, 183, 0.44), (5.02, 0.46, 237, 0.37)]:
+                put(CC.lp(UC.mumble(dur, pitch, pitch), 1840), at, gain)
+            for f in (78, 108, 138):
+                put(slide(0.26, f), (f-1)/FPS-0.09, 0.34)
+            for f, gain in [(161, 0.7), (221, 0.49)]:
+                put(clink(), (f-1)/FPS, gain)
+            pass_by(244, 0.43, 0.71)
         elif name=="s06_space":
             put(UC.drone(length), 0, 0.55)
             put(GC.arpeggio([262, 330, 392, 523, 659, 784, 1047], 0.31), 0.14, 0.72)

@@ -25,10 +25,10 @@ chapter()
 line(
     "shop",
     "0/11",
-    "We lower our Syrian hamster into this tiny cage from the pet store.",
+    "Even a tiny wire cage, once you set a Syrian hamster inside,",
     "PET STORE",
 )
-line("first", "0", "There you go. A hamster home!", "")
+line("first", "0", "is already a hamster home.", "")
 line(
     "snag",
     "1",
@@ -194,7 +194,7 @@ line("more", "2", "Add deeper bedding,", label="DEEP BEDDING")
 line("wheel", "3/4", "a big wheel with a solid surface,", label="BIG SOLID WHEEL")
 line("hut", "5", "and a place to hide.", label="HIDEOUT")
 line("soon", "11", "And move him into a bigger home as soon as you can.")
-line("loop", "0", "Funny how it all begins the moment...")
+line("loop", "0", "And to think...")
 chapter()
 DESCRIPTION = "This is a simplified animation. Sizes here are for a Syrian hamster; smaller species need less. If your hamster seems unwell, see a vet who treats small animals."
 if __name__ == "__main__":

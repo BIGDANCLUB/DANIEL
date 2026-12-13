@@ -6,11 +6,17 @@ from kit import bpy
 from kabe2.landscape import Shader, Batch as BaseBatch
 
 COLORS = dict(
-    navy="202e46",
+    navy="15223a",
+    vest="273b56",
+    lapel="223350",
+    jet="101115",
+    crimson="c31424",
     coal="1a1d23",
     midnight="192235",
-    tie="192d51",
-    lapel="2a3a55",
+    burgundy="851023",
+    dotted_wine="391525",
+    dotted_blue="142544",
+    shoe="0e0f13",
     white="ecede6",
     pearl="cacec6",
     black="101116",
@@ -73,12 +79,22 @@ def mat(m):
         code, power = GLOW[m]
         return K.mat(name, rgb(code), emit=rgb(code), emit_strength=power)
     metal = m in ("chrome", "gold", "brass", "steel")
-    gloss = metal or m in ("ox", "glass", "leather")
+    gloss = metal or m in ("ox", "glass", "leather", "shoe")
     c = rgb(m)
     obj = K.mat(name, c, 0.29 if gloss else 0.69)
     s = Shader(obj)
     if metal:
         s.bs.inputs["Metallic"].default_value = 0.71
+    if m in ("dotted_wine", "dotted_blue"):
+        # 結び目と剣で同じ間隔の小紋。服のローカル座標で千鳥に並べる。
+        xyz = s.node("SeparateXYZ", s.node("TexCoord").outputs["Object"]).outputs
+        waves = []
+        for axis in ("X", "Z"):
+            phase = s.node("Math", xyz[axis], 310, operation="MULTIPLY").outputs[0]
+            waves.append(s.node("Math", phase, operation="SINE").outputs[0])
+        dots = s.node("Math", *waves, operation="MULTIPLY").outputs[0]
+        thread = "dda981" if m == "dotted_wine" else "b6cbe1"
+        s.link(s.ramp(dots, [(0.77, c), (0.92, rgb(thread))]), s.bs.inputs[0])
     timber = m in ("wood", "oak", "walnut")
     if timber or m in (
         "clay",
@@ -91,6 +107,9 @@ def mat(m):
         "hair",
         "canvas",
         "navy",
+        "vest",
+        "jet",
+        "crimson",
         "midnight",
         "coal",
         "leather",
@@ -224,7 +243,7 @@ def sky(dusk=False):
     s = Shader(world)
     bg = s.tree.nodes["Background"]
     z = s.node("SeparateXYZ", s.node("TexCoord").outputs["Generated"]).outputs[2]
-    col = ("ff9c45", "be4c27", "412c48") if dusk else ("ffddab", "92abb2", "3c6589")
+    col = ("ffb968", "bd4525", "40283c") if dusk else ("ffddab", "c3ae93", "658099")
     s.link(s.ramp(z, [(h, rgb(c)) for h, c in zip((0.015, 0.19, 0.52), col)]), bg.inputs[0])
     bg.inputs[1].default_value = 2.2
     light(
@@ -255,9 +274,10 @@ def fill(ambient=0.16, fog=0, dusk=False):
         bounce = s.mix(s.mix(base, (0.74, 0.85, 1.05, 1)), f)
         if fog:
             d = s.node("CameraData").outputs["View Distance"]
-            fade = s.node("MapRange", d, fog * 0.12, fog, 0.0, 0.96).outputs[0]
+            fade = s.node("MapRange", d, fog * 0.085, fog * 0.78, 0.0, 0.96).outputs[0]
             s.link(s.mix(base, (0, 0, 0, 1), fade, "MIX"), color)
-            bounce = s.mix(bounce, (1.25, 0.41, 0.14, 1) if dusk else (0.94, 0.68, 0.44, 1), fade, "MIX")
+            haze = (0.94, 0.45, 0.18, 1) if dusk else (0.96, 0.64, 0.35, 1)
+            bounce = s.mix(bounce, haze, fade, "MIX")
         s.link(bounce, b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = 1
         b.inputs["Specular IOR Level"].default_value = 0.29

@@ -1,22 +1,25 @@
 """第4話。python3 film.py 場面名 出力先 [step [first last]]"""
 
+import itertools
 import os
 import sys
 import time
-from math import sin, cos, tau, pi, radians
+from math import cos, pi, radians, sin, tau
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "howto")]
 import kit as K
-from kit import bpy, fr
 from atimeline import Timeline
+from kit import bpy, fr
 from mathutils import Vector
-from motion import Actor, hand as make_hand
-import stage as S
-import sets as L
+
 import props as P
-from stage import box, ball, cyl, line, light
+import sets as L
+import stage as S
+from motion import Actor
+from motion import hand as make_hand
+from stage import ball, box, cyl, light, line
 
 TL = Timeline(HERE)
 SC = None
@@ -37,7 +40,7 @@ def view(target, height, angle=0, pitch=4, lens=55):
 
 def camera(start, end, *keys, stop=5.6):
     path = [(0, *start), *keys, ((SC["nf"] - 1) / 30, *end)]
-    cuts = [b[0] for a, b in zip(path, path[1:]) if b[0] - a[0] < 0.05]
+    cuts = [b[0] for a, b in itertools.pairwise(path) if b[0] - a[0] < 0.05]
     cam = K.campath(path, SC["nf"], cuts=cuts)
     if stop:
         cam.data.dof.use_dof = True
@@ -61,17 +64,18 @@ def build(name):
 
 
 def portrait(kind, full):
-    reset(dict(name=kind + ("_full" if full else "_face"), nf=1))
+    reset({"name": kind + ("_full" if full else "_face"), "nf": 1})
     a = Actor(kind)
-    a.look(1, -7, -1, gaze=0.26)
-    box(None, (0, 1.2, 1), (8, 0.1, 6), "slate")
+    a.look(1, -7, 2, gaze=0.85)
+    box(None, (0, 1.2, 1), (8, 0.1, 6), "26313d")
     box(None, (0, 0, -0.05), (9, 9, 0.1), "concrete")
-    light((-1.32, -1.62, 2.45), (0, 0, 1.39), 135, "ffe2c1", 1.17)
-    light((1, 0.74, 2.19), (0, 0, 1.46), 155, "b5dfff", 0.86)
-    S.fill(0.24)
+    light((-1.51, -1.04, 2.56), (0, 0, 1.51), 145, "ffe6d3", 0.78)
+    light((0.77, 0.94, 2.07), (0, 0, 1.52), 127, "ff6243", 0.53)
+    light((0.6, -1.67, 1.95), (0, 0, 1.38), 19, "bad8ff", 1.2)
+    S.fill(0.086)
     v = view(
-        (0, -0.07 if not full else 0, (0.91 if full else 1.565) * a.scale),
-        (2.11 if full else 0.52) * a.scale,
+        (0, -0.07 if not full else 0, (0.91 if full else 1.606) * a.scale),
+        (2.07 if full else (0.54 if kind == "child" else 0.443)) * a.scale,
         15 if full else 7,
         2,
         70,
@@ -83,7 +87,11 @@ def render(out, step=2, first=None, last=None, checks=False):
     os.makedirs(out, exist_ok=True)
     nf = SC["nf"]
     sc = bpy.context.scene
-    K.W.render_setup(os.path.join(out, "f_####.png"), 1, nf, res=K.RES, samples=int(os.getenv("SAMPLES", "3")))
+    # 肌や髪の細部があるカットだけサンプルを増やす。
+    samples = 4 if any(m.name.startswith("skin.") for m in bpy.data.materials) else 3
+    K.W.render_setup(
+        os.path.join(out, "f_####.png"), 1, nf, res=K.RES, samples=int(os.getenv("SAMPLES", samples))
+    )
     sc.render.threads_mode = "FIXED"
     sc.render.threads = 4
     sc.render.compositor_device = "CPU"
@@ -136,6 +144,7 @@ def s01_goal(nf):
     for o in set(bpy.data.objects) - start:
         if not o.parent:
             o.location.x -= 185
+    light((-187, 2, 3.3), (-185, 0, 1.5), 310, "ff6743", 1.65)
     light((-184, -4, 5), (-185, 0, 1.4), 420, "ffdeb8", 3)
     camera(
         view((0, 5, 1), 22, 24, 49, 38),
@@ -169,6 +178,8 @@ def s02_found(nf):
         b.look(nf, -s * 13, -4)
         b.reach(s, fr(t) - 8, (s * 0.24, -0.13, 0.835))
         b.reach(s, fr(t) + 4, (-s * 0.081, -0.53, 1.465), (s * 0.203, -0.29, 1.3), (-1.71, -s * 0.73, 0))
+    light((1.4, -2.4, 2.7), (0, -0.65, 1.55), 95, "ffe2cf", 1.14)
+    light((-0.62, 1.2, 2.5), (0, -0.5, 1.34), 138, "ff623a", 1)
     alarm = light((-1.76, -2, 2.18), (0, 0, 1.4), 0, "ff0c03", 1.1)
     for f, p in [(fr(t) - 6, 0), (fr(t), 230), (fr(t) + 9, 58), (nf, 240)]:
         alarm.data.energy = p
@@ -261,6 +272,7 @@ def s06_border(nf):
     b.reach(1, fr(t) - 6, (0.24, -0.495, 1.401), (0.25, -0.21, 1.14), (pi, 0, 0))
     for f, r in [(1, -1.35), (fr(t) - 19, -1.26), (fr(t), 0), (fr(t) + 2, -0.054), (fr(t) + 6, 0)]:
         K.key_rot(p, f, (0, r, 0))
+    light((1.65, -2.74, 2.94), (0, -1, 1.5), 142, "ff704a", 1.25)
     light((0, 1, 3), (0, -1, 1), 136, "ffd7a2", 1.7)
     camera(
         view((0, -0.29, 1.41), 5.97, 180, 6, 39),
@@ -293,16 +305,23 @@ def s07_cover(nf):
     K.key_rot(p, fr(1.337), (0, -1.48, 0))
     # 名刺を見せてから歩き出す。歩行開始前は最初のポーズを維持。
     a.walk(nf, 3.05, free=(), start=fr(1.36))
+    light((-1.22, -2.67, 2.44), (0, -1.3, 1.59), 158, "ff693d", 0.8)
     light((-1.74, -1.64, 1.43), (-0.32, -0.84, 0.56), 56, "ffcd97", 1.15)
     light((1, 2, 3), (0, -1, 1), 181, "ffe2ca", 1.82)
     camera(
         view((0, -1.18, 1.39), 1.08, 169, 4, 55),
         view((0, 1.39, 1.31), 5.52, 185, 4, 43),
-        *cut(0.69, view((0, -1.02, 1.384), 1.01, 184, 3, 53), view((0.104, -0.818, 1.337), 0.329, 183, 6, 64)),
         *cut(
-            1.34, view((0.104, -0.818, 1.337), 0.351, 177, 6, 64), view((-0.308, -1.31, 0.425), 1.29, -84, 9, 31)
+            0.69, view((0, -1.02, 1.384), 1.01, 184, 3, 53), view((0.104, -0.818, 1.337), 0.329, 183, 6, 64)
         ),
-        *cut(2.056, view((-0.308, -0.531, 0.415), 1.21, -99, 12, 31), view((0, -0.46, 1.133), 5.32, 174, 3, 42)),
+        *cut(
+            1.34,
+            view((0.104, -0.818, 1.337), 0.351, 177, 6, 64),
+            view((-0.308, -1.31, 0.425), 1.29, -84, 9, 31),
+        ),
+        *cut(
+            2.056, view((-0.308, -0.531, 0.415), 1.21, -99, 12, 31), view((0, -0.46, 1.133), 5.32, 174, 3, 42)
+        ),
         (t, *view((0, 0.123, 1.243), 5.77, 181, 3, 42)),
         stop=10,
     )
@@ -336,7 +355,8 @@ def s08_doubt(nf):
         b.look(1, 0, 11)
         b.look(28, s * 39, 6, 0, 0, s * 0.9)
         b.look(nf, -s * 3, 4, s * 5, 5, -s * 0.65)
-    light((0.8, -1.95, 1.78), (0, -1, 1.2), 72, "c0daff", 1)
+    light((0.91, -1.93, 1.91), (0, -1, 1.2), 78, "ff6448", 0.72)
+    light((-0.92, 0.05, 1.98), (0, -0.86, 1.22), 48, "ffe3ce", 0.72)
     t = at(14)
     camera(
         view((0, -0.83, 1.101), 1.14, 162, 5, 39),
@@ -412,6 +432,7 @@ def s09_years(nf):
                 )
     towers.build("office")
     lamp = light((-1, 1.7, 2.28), (0, 0, 1), 150, "c3e3ff", 2)
+    light((1.12, 1.28, 1.83), (0, 0.55, 1.27), 47, "ff5b36", 0.63)
     light((0.36, -0.69, 1.64), (0, 0.5, 0.94), 25, "ffd39c", 0.63)
     strength = back.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     for f in range(1, nf + 2, 3):
@@ -426,6 +447,7 @@ def s09_years(nf):
 
 def dinner():
     L.room(True)
+    light((-0.81, 1.54, 1.85), (0, 0.57, 1.25), 42, "ff633d", 0.6)
     L.desk((0, 0, 0.72), 1.32, 0.877)
     P.meal()
     a = seated("home", 0.061, 0.617, -28)
@@ -522,6 +544,7 @@ def night():
             ("neon", "lamp", "signal")[i % 3],
             0.029,
         )
+    light((0.56, -1.16, 2.26), (0, 0, 1.52), 24, "ffdfd1", 0.82)
     light((-1.3, -0.9, 2.64), (0, 0, 1.4), 95, "6db0ff", 1.45)
     light((1.4, 1.25, 2.05), (0, 0, 1.2), 136, "ff2516", 1.52)
 
@@ -606,13 +629,20 @@ def s13_signal(nf):
     for k in range(5):
         box(None, (0, (k - 2) * 0.112, 0.459), (1.787, 0.102, 0.055), "oak", 0.012)
         if k < 3:
-            box(None, (0, 0.221 + 0.018 * k, 0.649 + k * 0.133), (1.787, 0.048, 0.12), "wood", 0.01, (-0.1, 0, 0))
+            box(
+                None,
+                (0, 0.221 + 0.018 * k, 0.649 + k * 0.133),
+                (1.787, 0.048, 0.12),
+                "wood",
+                0.01,
+                (-0.1, 0, 0),
+            )
     q = P.paper_fold()
     pen = P.pen(q, (0.06, 0.026, 0.017), 0.04)
     # 画面の外からペンを置き、手だけを引く。
     fingers = K.empty(parent=q)
-    make_hand(fingers, 1, "c58a68", True)
-    fingers.rotation_euler = (0, 1.19, 0)
+    make_hand(fingers, -1, "c58a68", False)
+    fingers.rotation_euler = (0, 1.54, 0)
     cyl(fingers, (0, 0, -0.011), 0.041, 0.05, "white")
     cyl(fingers, (0, 0, 0.013), 0.054, 0.51, "navy", 0.072)
     for f, x, y, z, r in [
@@ -623,7 +653,7 @@ def s13_signal(nf):
     ]:
         K.key_loc(pen, f, (x, y, z))
         K.key_rot(pen, f, (0, 0, r))
-        K.key_loc(fingers, f, (x + 0.111, y + 0.012, z + 0.039))
+        K.key_loc(fingers, f, (x + 0.149, y + 0.012, z + 0.051))
     K.key_loc(fingers, fr(at(21) + 1.29), (0.55, 0.03, 0.169))
     light((-0.4, -1, 2), (0, 0, 0.5), 26, "ffdda2", 1.3)
     camera(
@@ -689,6 +719,7 @@ def s13b_face(nf):
 
 def s14_alone(nf):
     L.town(nf)
+    light((-1.84, 1.84, 2.53), (0, -0.52, 1.46), 287, "ff6334", 1.22)
     light((1.81, 2.1, 3.17), (0, 0, 1.34), 245, "ffcb85", 1.92)
     a = Actor("lead", -0.21, -1.73, 180)
     a.walk(fr(at(24) + 0.96), 1.196, stop=True)
@@ -708,6 +739,7 @@ def team(nf, distance):
 
 def s15_team(nf):
     L.town(nf)
+    light((-1.84, 1.84, 2.53), (0, -0.52, 1.46), 287, "ff6334", 1.22)
     light((1.81, 2.1, 3.17), (0, 0, 1.34), 245, "ffcb85", 1.92)
     team(nf, 2.216)
     camera(view((0, -1.29, 1.18), 5.27, -6, 9, 44), view((0, 0.81, 1.391), 4.94, 3, 3, 47))
@@ -725,7 +757,7 @@ def s16_money(nf):
         K.key_loc(cash, fr(0.55 + 0.18 * i), (x, y, 0.007))
         route.extend([(x - 0.05, y, 0.039), (x + 0.036, y, 0.039)])
     K.grow_line(line(None, route, 0.0028, "signal"), fr(0.61), fr(at(27) + 0.73))
-    bag, lid = P.case(None, (1.1, 0, 0.068), True)
+    _bag, lid = P.case(None, (1.1, 0, 0.068), True)
     K.key_rot(lid, fr(at(28)), (0, -0.01, 0))
     K.key_rot(lid, fr(at(28) + 0.58), (-1.918, 0, 0))
     light((-0.41, -0.21, 0.49), (0, 0, 0), 11, "ffcd99", 0.28)
@@ -756,6 +788,7 @@ def s17_caught(nf):
     cyl(None, (0, 0.49, 2), 0.202, 0.009, "ice")
     light((0, 0.87, 1.94), (0, 0.14, 0.69), 104, "bce1ec", 0.132, "SPOT", 65)
     light((-0.95, 1.39, 1.48), (0, 0, 1), 18, "7eabbf", 0.42)
+    light((0.88, 1.19, 1.54), (0, 0.52, 1.26), 12, "ff3c24", 0.36)
     light((1.44, 1.71, 1.17), (0, 2, 1.5), 14, "ff421e", 1.1)
     for i in range(-3, 4):
         bar = cyl(None, (i * 0.48, -1.37, 0), 0.024, 3.4, "steel")
@@ -850,13 +883,18 @@ def s20_out(nf):
     cyl(None, (-0.49, -0.56, 0.85), 0.013, 0.392, "brass")
     cyl(None, (-0.49, -0.56, 1.18), 0.142, 0.132, "teal", 0.087)
     cyl(None, (-0.49, -0.56, 1.179), 0.134, 0.003, "lamp")
+    light((-0.85, 1, 1.77), (-0.1, 0.21, 1.3), 36, "ff6645", 0.58)
     light((0.51, 0.014, 1.27), (0.13, -0.17, 0.66), 6, "ffce82", 0.203)
     light((-0.49, -0.51, 1.143), (-0.1, 0.17, 1), 4, "ffb974", 0.245)
     t = at(35)
     camera(
         view((-0.044, -0.097, 1.014), 2.58, 67, 15, 38),
         view((0.143, -0.235, 0.693), 0.69, 117, 38),
-        *cut(t, view((-0.009, -0.102, 1.023), 2.29, 73, 14, 38), view((0.147, -0.197, 0.867), 0.468, 123, 54, 55)),
+        *cut(
+            t,
+            view((-0.009, -0.102, 1.023), 2.29, 73, 14, 38),
+            view((0.147, -0.197, 0.867), 0.468, 123, 54, 55),
+        ),
         (1.46, *view((0.139, -0.161, 0.643), 0.413, 181, 71, 52)),
         (1.93, *view((0.139, -0.181, 0.623), 0.491, 173, 69, 54)),
         stop=10,

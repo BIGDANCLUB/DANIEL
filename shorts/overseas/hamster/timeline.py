@@ -46,6 +46,26 @@ def cue(t):
     return NAMES[i], (t - START[i]) / (START[i + 1] - START[i])
 
 
+@compose.lru_cache(None)
+def schedule(fps):
+    if fps != 30:
+        return compose.slots(fps)
+    # Project desired starts onto nondecreasing (start - 3 * index)
+    # by pooling adjacent violators. Split timing adjustments on both sides.
+    blocks = []
+    for j, word in enumerate(compose.WORDS):
+        blocks.append((word["start"] * fps - 1 - 3 * j, 1))
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            b, n = blocks.pop()
+            a, m = blocks.pop()
+            blocks.append(((a * m + b * n) / (m + n), m + n))
+    slots = []
+    for value, n in blocks:
+        base = max(0, min(round(value), round(D * fps) - 3 * len(compose.WORDS)))
+        slots.extend(base + 3 * j for j in range(len(slots), len(slots) + n))
+    return slots
+
+
 def captions(c, i, fps):
     t = i / fps
     key, u = cue(t)
@@ -56,30 +76,28 @@ def captions(c, i, fps):
     remaining = (end(key) - t) * 30
     if key in ("scratch", "arch"):
         age -= 0.425 * 30
-    if h and age >= 0:
+    if key == "shop":
+        remaining = (2.21 - t) * 30
+    if h and age >= 0 and not label and remaining > 0:
         c.label(
             h,
             "heading",
-            (540, 249 if key != "bigger" else 202),
+            (540, 194),
             age=max(0, age),
             remaining=remaining,
         )
     if label:
-        c.label(
-            label,
-            "name",
-            (
-                540,
-                (
-                    305
-                    if key == "bigger"
-                    else 341 if key in ("paper", "solid", "hide", "toys") else 402
-                ),
-            ),
-            age=age,
-            remaining=remaining,
-        )
-    slots = compose.slots(fps)
+        lines = ["ONE HAMSTER,", "ONE HOME"] if key == "solo" else [label]
+        for j, line in enumerate(lines):
+            c.label(
+                line,
+                "name",
+                (540, 225 + 105 * j),
+                age=age,
+                remaining=999,
+                max_right=1015,
+            )
+    slots = schedule(fps)
     index = bisect.bisect_right(slots, i) - 1
     c.label(compose.WORDS[index]["word"], age=(i - slots[index]) * 30 / fps)
     return index

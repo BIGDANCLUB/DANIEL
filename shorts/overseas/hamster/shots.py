@@ -1,20 +1,25 @@
 from props import *
+from near import foreground
 from functools import lru_cache
 
 DEPTH = 0.61
 
 
-def view(target, width, elevation=0.2, angle=0, cy=806):
+def view(target, width, elevation=0.2, angle=0, cy=887, near=None):
     cam = Camera(
         target,
         (sin(angle) * cos(elevation), -cos(angle) * cos(elevation), sin(elevation)),
         width,
     )
     cam.o = cam.o + cam.B[1] * (960 - cy) * width / 1080
+    if near:
+        cam.near = near
     return cam
 
 
 def photograph(s, cam, w, ss=None):
+    if hasattr(cam, "near"):
+        foreground(s, cam, *cam.near)
     im = s.render(
         cam, w, round(w * 16 / 9), ss=ss or (2 if w >= 1080 else 1), line=w * 0.00355
     )
@@ -32,9 +37,9 @@ def overview(stage, t, u, w):
         stage,
         0.038 if stage == 0 else DEPTH,
         front=False,
-        roof=stage > 0 or u > 0.68,
+        roof=stage > 0 or u > 0.782,
     )
-    x = -0.048
+    x = -0.122
     if stage == 0:
         for j in (-5, -4, -3, 3, 4, 5):
             s.cylinder(
@@ -44,23 +49,48 @@ def overview(stage, t, u, w):
                 "bfd4ed",
                 10,
             )
-        z = 0.84 * (1 - ease(u, 0, 0.65))
+        z = 0.78 * (1 - ease(u, 0, 0.65))
         hamster(s, "stand", (x, -0.142, z), pi + 0.24, t, nod=0.11)
-        if u < 0.64:
-            hand(s, (x, -0.112, z + 0.02), 1 - ease(u, 0.4, 0.65), True)
+        if u < 0.78:
+            release = ease(u, 0.404, 0.514)
+            hand(
+                s,
+                (
+                    x - 0.065 * release,
+                    -0.117 + 0.193 * release,
+                    max(z, 0.125) + 0.001 + 1.52 * ease(u, 0.522, 0.78),
+                ),
+                1 - 0.999 * release,
+                True,
+            )
         cam = view(
-            (0, 0, 0.29 + 0.22 * (1 - ease(u, 0, 0.6))),
-            1.86 - 0.33 * u,
+            (0, 0, 0.29 + 0.096 * (1 - ease(u, 0, 0.6))),
+            1.62 - 0.19 * u,
             0.27 + 0.11 * (1 - u),
             -0.18 + 0.16 * u,
-            843,
+            913,
+            ("desk", 1365, 5),
         )
     elif stage < 8:
         hamster(s, "stand", (-0.174, -0.119, 0), pi + 0.16, t, scale=0.61)
-        cam = view((0, 0, 0.145), 1.97 - 0.13 * u, 0.293, 0.17 - 0.15 * u)
+        cam = view(
+            (0, 0, 0.11),
+            1.67 - 0.119 * u,
+            0.293,
+            0.17 - 0.15 * u,
+            900,
+            ("desk", 1565, 5),
+        )
     else:
         hamster(s, "stand", (-0.464, -0.321, 0), pi + 0.41, t, scale=0.85, full=0.3)
-        cam = view((0, 0, 0.13), 3.12 - 0.19 * u, 0.444 - 0.06 * u, -0.22 + 0.17 * u)
+        cam = view(
+            (0, 0, 0.13),
+            2.99 - 0.20 * u,
+            0.537 - 0.06 * u,
+            -0.22 + 0.17 * u,
+            951,
+            ("desk", 1387, 5),
+        )
     return photograph(s, cam, w)
 
 
@@ -69,33 +99,27 @@ def hand(s, p, k, vertical=False):
         return
     with at(s, p):
         skin = s.mat("ffbc93", "e7886b", 0.95, 30)
+        s.skin_ids = [skin]
+        cuff = s.mat("4774c6", "345595", 0.99, 39)
         if vertical:
-            s.box(
-                (0, 0.318, 1.017),
-                (0.202, 0.169, 1.87),
-                s.mat("4774c6", "345595", 0.99, 39),
-                rx(-0.093),
-            )
-            s.box((0, 0.229, 0.134), (0.218, 0.166, 0.094), "5da2ee")
+            s.box((0, 0.207, 0.88), (0.214, 0.145, 1.86), cuff, rx(-0.016))
+            s.box((0, 0.207, 0.003), (0.232, 0.167, 0.11), "5da2ee")
         else:
-            s.box(
-                (0, 0.674, 0.085),
-                (0.241, 0.943, 0.121),
-                s.mat("4774c6", "345595", 0.99, 39),
-            )
-        s.oval((0, 0.116, 0.077), (0.158, 0.166, 0.084), skin)
+            s.box((0, 0.692, -0.078), (0.266, 0.955, 0.149), cuff)
+            s.box((0, 0.235, -0.078), (0.283, 0.064, 0.159), "5da2ee")
+        s.oval((0, 0.109, -0.069), (0.168, 0.17, 0.067), skin)
         for i in range(4):
             s.oval(
-                ((i - 1.5) * 0.061, -0.016, -0.019),
-                (0.036, 0.141, 0.027),
+                ((i - 1.5) * 0.071, -0.055 + 0.119 * (1 - k), -0.038),
+                (0.042, 0.143 - 0.014 * abs(i - 1.5) - 0.070 * (1 - k), 0.038),
                 skin,
-                rx(-0.17),
+                rx(-0.028),
             )
         s.oval(
-            (0.133 + 0.09 * (1 - k), -0.013, 0.093),
-            (0.046, 0.126, 0.049),
+            (0.142 + 0.027 * k, 0.017 + 0.104 * (1 - k), 0.014 - 0.032 * (1 - k)),
+            (0.043, 0.116, 0.056),
             skin,
-            rz(0.17),
+            rz(0.23),
         )
 
 
@@ -182,7 +206,15 @@ def cut(t, u, w, dim=False):
                 "fff3d6",
                 ry(17 * k),
             )
-    cam = view((0, 0, -0.239), 1.475 - 0.121 * u, 0.012, 0, 782)
+    zoom = ease(u, 0.54, 0.98)
+    cam = view(
+        (0.312 * zoom, 0, -0.239 - 0.142 * zoom),
+        1.395 - 0.715 * zoom,
+        0.012,
+        0,
+        862,
+        ("desk", 1382, 5),
+    )
     c = photograph(s, cam, w)
     if dim:
         c.dimension((86, 614), (86, 1070), "6 in+", "15 cm+", (247, 707))
@@ -239,7 +271,16 @@ def track(
         span or (0.676 - 0.051 * u if r == SMALL else 0.826 - 0.088 * u),
         (-0.07 if mode == "slip" else 0.19) if oblique else 0.026,
         -0.146 if oblique else 0,
-        782 if oblique else 833,
+        (
+            846
+            if mode == "slip"
+            else 866 if oblique else 901 if r == SMALL or empty else 906
+        ),
+        (
+            "bowl" if oblique else "folds",
+            1328 if oblique else 1204 if r != SMALL else 1240,
+            12,
+        ),
     )
     c = photograph(s, cam, w)
     if draw:
@@ -262,7 +303,12 @@ def den(t, u, w, lid=1, occupied=True):
             seed(s, (0.065 + 0.024 * i, 0.15 + 0.058 * sin(i * 4), 0.012), i)
         hamster(s, "sleep", (-0.212, 0.059, 0.003), pi - 0.79, t, scale=0.82, nod=0.62)
     cam = view(
-        (-0.04, 0, 0.132), 1.24 - 0.212 * u, 0.46 + 0.80 * lid, -0.33 + 0.33 * lid, 824
+        (-0.04, 0, 0.132),
+        1.23 - 0.208 * u,
+        0.46 + 0.80 * lid,
+        -0.33 + 0.33 * lid,
+        903,
+        ("folds", 1385, 17),
     )
     return photograph(s, cam, w)
 
@@ -278,6 +324,59 @@ def plan(t, u, w):
                 (0.003 if j else 6, 6 if j else 0.003, 0.003),
                 grid,
             )
+    # Finish the blueprint on the desk, with a pencil and an unnumbered ruler.
+    s.box(
+        (0, -2.53, -0.94),
+        (5, 1.42, 0.04),
+        s.mat("c8875c", width=0.8, lit=0.76),
+        rz(-0.058),
+    )
+    with at(s, (0.61, -2.074, -0.88), rz(-0.161)):
+        s.box((0, 0, 0), (2.01, 0.285, 0.033), s.mat("f8d398", lit=0.86, width=0.6))
+        for n in range(39):
+            length = 0.117 if n % 5 == 0 else 0.065
+            s.box(
+                (-0.94 + 0.049 * n, 0.141 - length / 2, 0.018),
+                (0.009, length, 0.006),
+                s.mat("674337", width=0),
+            )
+    with at(s, (-0.852, -1.991, -0.783), rz(0.255)):
+        s.cylinder((-0.665, 0, 0), (0.596, 0, 0), 0.061, "ffb622", 8)
+        s.cylinder((-0.74, 0, 0), (-0.646, 0, 0), 0.063, "fd7886", 12)
+        s.cylinder((-0.663, 0, 0), (-0.564, 0, 0), 0.066, "b9dadc", 12)
+        for start, stop, r1, r2, col in [
+            (0.596, 0.745, 0.061, 0.017, "ffe6b6"),
+            (0.745, 0.796, 0.017, 0, "2a2842"),
+        ]:
+            a = np.arange(8) * pi / 4
+            s.surface(
+                np.stack(
+                    [
+                        np.stack([a * 0 + x, r * np.cos(a), r * np.sin(a)], 1)
+                        for x, r in [(start, r1), (stop, r2)]
+                    ]
+                ),
+                s.mat(col, width=0.45),
+            )
+    reveal = ease(t, 140.94, 141.77)
+    if reveal:
+        # The original footprint occludes the hatch, leaving the surplus lit.
+        xend = -1.25 + 2.5 * reveal
+        s.box(
+            ((xend - 1.25) / 2, 0, -0.083),
+            (2.5 * reveal, 1.25, 0.012),
+            s.mat("358aa3", width=0, lit=1),
+        )
+        for b in np.arange(-2.1, 2, 0.106):
+            left = max(-1.25, b - 0.625)
+            right = min(xend, b + 0.625)
+            if right > left:
+                s.box(
+                    ((right + left) / 2, (right + left) / 2 - b, -0.068),
+                    ((right - left) * sqrt(2), 0.014, 0.007),
+                    s.mat("55b3bd", width=0, lit=1),
+                    rz(pi / 4),
+                )
     with at(s, (-0.544, 0, 0), size=1):
         paper(s, 1.24, 0.79, 0.031)
         for i in (-1, 1):
@@ -293,7 +392,7 @@ def plan(t, u, w):
         with at(s, (-0.392, 0.14, 0), size=0.51):
             hide(s, (0, 0, 0))
         hamster(s, "stand", (-0.161, -0.126, 0.003), pi + 0.1, t, scale=0.59, nod=0.32)
-    cam = view((0, 0, 0), 2.958, pi / 2, 0, 858)
+    cam = view((0, 0, 0), 2.903, pi / 2, 0, 835)
     c = photograph(s, cam, w)
     a = cam.project(
         [
@@ -304,35 +403,34 @@ def plan(t, u, w):
             [-1.25, -0.625, 0],
         ]
     )
-    k = 4 * ease(u, 0.015, 0.45)
+    k = 4 * ease(t, 140.87, 142.04)
     for i in range(4):
         if k > i:
-            c.stroke([a[i], a[i] + (a[i + 1] - a[i]) * min(1, k - i)], 12, "#ffd032")
-    if u > 0.34:
-        c.label("100 x 50 cm", "inch", (540, 465), (u - 0.34) * 220)
-        if u > 0.677:
-            c.label("40 x 20 in", "cm", (540, 534), (u - 0.677) * 220)
-        if u > 0.483:
-            delta = 42 * (1 - ease(u, 0.483, 0.594))
-            for x0, x1 in [(480 - delta, 119), (600 + delta, 958)]:
-                c.arrow((x0, 1161), (x1, 1161), 11)
-            for y0, y1 in [(821, 638), (894, 1072)]:
-                c.arrow((1037, y0), (1037, y1), 10)
+            c.stroke([a[i], a[i] + (a[i + 1] - a[i]) * min(1, k - i)], 15, "#ffd032")
+    if t > 142.03:
+        for x0, x1 in [(522, 79), (558, 1001)]:
+            c.arrow((x0, 541), (x1, 541), 12)
+        for y0, y1 in [(817, 606), (853, 1064)]:
+            c.arrow((1041, y0), (1041, y1), 11)
+    if t >= 144.74:
+        c.label("100 x 50 cm", "inch", (540, 411), (t - 144.74) * 30)
+    if t >= 148.31:
+        c.label("40 x 20 in", "inch", (540, 1164), (t - 148.31) * 30)
     return c
 
 
 def compare(t, u, w):
-    a = track(t, u, w, span=0.93)
-    b = track(t, u, w, "run", BIG, span=0.93)
+    a = track(t, u, w, span=0.89)
+    b = track(t, u, w, "run", BIG, span=0.89)
     # Matched scale, matched baseline. Keep the curved guide visible above.
     im = b.image.copy()
     divider = round(813 * w / 1080)
-    offset = round(266 * w / 1080)
+    offset = round(365 * w / 1080)
     im.paste(a.image.crop((0, offset, w, divider + offset)), (0, 0))
-    shift = round(149 * w / 1080)
+    shift = round(108 * w / 1080)
     im.paste(b.image.crop((0, divider - shift, w, im.height - shift)), (0, divider))
     keep = []
-    for src, dy in [(a, -266), (b, 149)]:
+    for src, dy in [(a, -365), (b, 108)]:
         for name, box in src.keep:
             keep.append((name, tuple(np.array(box) + [0, dy, 0, dy])))
     c = Captions(im, keep)
@@ -365,6 +463,6 @@ def ball(c, center, r):
 
 
 def stop(c, x, y, r):
-    for width, col in [(39, "#fff7eb"), (26, "#f43e3b")]:
+    for width, col in [(56, "#fff7eb"), (39, "#f43e3b")]:
         for i in (-1, 1):
             c.stroke([(x - r, y - i * r), (x + r, y + i * r)], width, col)

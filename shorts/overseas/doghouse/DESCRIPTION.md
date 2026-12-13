@@ -1,13 +1,13 @@
-# DH-001
+# Paws & Plans ｜ DH-001
 
-## Title ideas
+## 英語タイトル案
 
-1. **The Trouble With a Perfectly Centered Doghouse Door**
-   きっちり真ん中に作った犬小屋の入口、何が困る？
+1. **How to Turn a Plain Wooden Box Into a Real Doghouse**
+   ただの木箱を、ちゃんとした犬小屋にする方法。（チャンネルの型に合わせた題名。おすすめ）
 2. **Why We Moved Our Corgi’s Door to One Side**
-   コーギーの小屋の入口を端に移した理由
-3. **A Door in the Middle Gives Snow a Straight Shot at His Bed**
-   真ん中の入口から、雪が寝床へ一直線
+   コーギーの小屋の入口を端に移した理由。
+3. **The Trouble With a Perfectly Centered Doghouse Door**
+   きっちり真ん中に作った犬小屋の入口、何が困る？
 
 ## Description
 
@@ -19,4 +19,6 @@ Already have a doghouse with a centered door? Turn the opening away from winter 
 
 This is a simplified animation. Sizes depend on your dog and your climate. In freezing weather, bring your dog indoors.
 
-#Doghouse #DogCare #Corgi #3DAnimation #Shorts
+Watch more cozy pet home builds with Paws & Plans.
+
+#PawsAndPlans #Doghouse #DogCare #Corgi #Shorts

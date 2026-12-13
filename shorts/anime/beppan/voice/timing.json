@@ -1,41 +1,41 @@
 {
- "speed": 1.1693420317869416,
- "morae": 510,
- "voice_end": 58.529,
+ "speed": 1.18490671534937,
+ "morae": 519,
+ "voice_end": 58.546,
  "lines": [
   {
    "text": "ただの自衛官でも 海外の情報を集めれば",
    "scene": "s01_goal",
    "start": 0.2,
-   "dur": 2.343,
+   "dur": 2.29,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_00.wav"
   },
   {
    "text": "それはもう 諜報部隊だ",
    "scene": "s01_goal",
-   "start": 2.763,
-   "dur": 1.348,
+   "start": 2.71,
+   "dur": 1.323,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_01.wav"
   },
   {
    "text": "だが 自衛隊が動くと",
    "scene": "s02_found",
-   "start": 4.331,
-   "dur": 1.225,
+   "start": 4.253,
+   "dur": 1.214,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_02.wav"
   },
   {
    "text": "外国に すぐ ばれる",
    "scene": "s02_found",
-   "start": 5.776,
+   "start": 5.687,
    "dur": 1.009,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_03.wav"
   },
   {
    "text": "そこで 表向きは ない部隊にする",
    "scene": "s03_ghost",
-   "start": 7.005,
-   "dur": 1.59,
+   "start": 6.916,
+   "dur": 1.558,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_04.wav"
   },
   {
@@ -43,44 +43,44 @@
    "scene": "s03_ghost",
    "label": "別班",
    "kana": "コレガ'/ベッパンダ'",
-   "start": 8.815,
+   "start": 8.694,
    "dur": 0.806,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_05.wav"
   },
   {
-   "text": "だが 名簿や 給料の記録から",
+   "text": "しかし 名簿や 給料の記録から",
    "scene": "s04_record",
-   "kana": "ダ'ガ/メエボヤ'/キュ'ウリョオノ/キロクカラ'",
-   "start": 9.84,
-   "dur": 1.607,
+   "kana": "シ'カシ/メエボヤ'/キュ'ウリョオノ/キロクカラ'",
+   "start": 9.719,
+   "dur": 1.682,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_06.wav"
   },
   {
    "text": "すぐに ばれてしまう",
    "scene": "s04_record",
-   "start": 11.667,
-   "dur": 0.94,
+   "start": 11.621,
+   "dur": 0.913,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_07.wav"
   },
   {
    "text": "そこで 記録は いっさい残さない",
    "scene": "s05_burn",
-   "start": 12.827,
-   "dur": 1.523,
+   "start": 12.754,
+   "dur": 1.502,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_08.wav"
   },
   {
-   "text": "だが 自衛官のままでは",
+   "text": "ところが 自衛官のままでは",
    "scene": "s06_border",
-   "start": 14.57,
-   "dur": 1.266,
+   "start": 14.476,
+   "dur": 1.385,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_09.wav"
   },
   {
    "text": "外国に 入れない",
    "scene": "s06_border",
    "kana": "ガイコクニ'/ハイレナ'イ",
-   "start": 16.055,
+   "start": 16.081,
    "dur": 0.94,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_10.wav"
   },
@@ -88,8 +88,8 @@
    "text": "そこで 商社マンなどの 表の仕事を持たせる",
    "scene": "s07_cover",
    "kana": "ソコデ'/ショオシャ'マンナドノ/オモテノ'/シゴトオ'/モタセ'ル",
-   "start": 17.216,
-   "dur": 2.266,
+   "start": 17.241,
+   "dur": 2.256,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_11.wav"
   },
   {
@@ -97,129 +97,129 @@
    "scene": "s07_cover",
    "label": "表の顔",
    "kana": "コレガ'/オモテノ'/カオダ'",
-   "start": 19.702,
+   "start": 19.717,
    "dur": 1.012,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_12.wav"
   },
   {
-   "text": "だが にわか仕込みでは",
+   "text": "でも にわか仕込みでは",
    "scene": "s08_doubt",
-   "start": 20.934,
-   "dur": 1.077,
+   "start": 20.948,
+   "dur": 1.068,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_13.wav"
   },
   {
    "text": "すぐ 怪しまれる",
    "scene": "s08_doubt",
-   "start": 22.231,
-   "dur": 0.868,
+   "start": 22.236,
+   "dur": 0.863,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_14.wav"
   },
   {
    "text": "そこで 何年も 本物の社員として 働く",
    "scene": "s09_years",
    "start": 23.319,
-   "dur": 2.232,
+   "dur": 2.211,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_15.wav"
   },
   {
-   "text": "だが 家族に 話せば",
+   "text": "しかし 家族に 話せば",
    "scene": "s10_family",
-   "start": 25.771,
-   "dur": 1.051,
+   "start": 25.75,
+   "dur": 1.135,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_16.wav"
   },
   {
    "text": "そこから もれる",
    "scene": "s10_family",
-   "start": 27.042,
+   "start": 27.105,
    "dur": 0.706,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_17.wav"
   },
   {
    "text": "そこで 家族にも 言わない",
    "scene": "s11_secret",
-   "start": 27.968,
-   "dur": 1.182,
+   "start": 28.031,
+   "dur": 1.152,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_18.wav"
   },
   {
    "text": "だが 電話や メールで 連絡すれば",
    "scene": "s12_contact",
-   "start": 29.37,
-   "dur": 1.683,
+   "start": 29.403,
+   "dur": 1.629,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_19.wav"
   },
   {
    "text": "敵に 見つかる",
    "scene": "s12_contact",
-   "start": 31.273,
-   "dur": 0.69,
+   "start": 31.252,
+   "dur": 0.679,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_20.wav"
   },
   {
    "text": "そこで 決めた合図だけで やりとりする",
    "scene": "s13_signal",
-   "start": 32.183,
-   "dur": 1.727,
+   "start": 32.151,
+   "dur": 1.642,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_21.wav"
   },
   {
-   "text": "だが 同じ場所で会えば 目をつけられる",
+   "text": "ところが 同じ場所で会えば 目をつけられる",
    "scene": "s13_signal",
-   "start": 34.13,
-   "dur": 1.791,
+   "start": 34.013,
+   "dur": 1.92,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_22.wav"
   },
   {
    "text": "そこで 会う場所は 毎回変える",
    "scene": "s13_signal",
-   "start": 36.141,
-   "dur": 1.502,
+   "start": 36.153,
+   "dur": 1.469,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_23.wav"
   },
   {
-   "text": "だが 顔を 覚えられたら 動けない",
+   "text": "でも 顔を 覚えられたら 動けない",
    "scene": "s13b_face",
-   "start": 37.863,
-   "dur": 1.544,
+   "start": 37.843,
+   "dur": 1.464,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_24.wav"
   },
   {
    "text": "そこで 目立たない 見た目で 人ごみに まぎれる",
    "scene": "s13b_face",
-   "start": 39.627,
+   "start": 39.527,
    "dur": 1.895,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_25.wav"
   },
   {
-   "text": "だが ひとりでは 敵に勝てない",
+   "text": "しかし ひとりでは 敵に勝てない",
    "scene": "s14_alone",
-   "start": 41.742,
-   "dur": 1.34,
+   "start": 41.642,
+   "dur": 1.417,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_26.wav"
   },
   {
    "text": "そこで 少人数の チームで動く",
    "scene": "s15_team",
    "kana": "ソコデ'/ショオニ'ンズウノ/チ'イムデ/ウゴ'ク",
-   "start": 43.303,
-   "dur": 1.732,
+   "start": 43.279,
+   "dur": 1.721,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_27.wav"
   },
   {
    "text": "だが 大きな金が動けば",
    "scene": "s16_money",
    "kana": "ダ'ガ/オ'オキナ/カネガ'/ウゴ'ケバ",
-   "start": 45.255,
-   "dur": 1.317,
+   "start": 45.22,
+   "dur": 1.295,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_28.wav"
   },
   {
    "text": "金の流れから ばれる",
    "scene": "s16_money",
    "kana": "カネノ'/ナガレ'カラ/バレ'ル",
-   "start": 46.791,
+   "start": 46.735,
    "dur": 1.047,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_29.wav"
   },
@@ -227,35 +227,36 @@
    "text": "そこで 表に出ない 金で動く",
    "scene": "s16_money",
    "kana": "ソコデ'/オモテニ'/デナイ'/カネデ'/ウゴ'ク",
-   "start": 48.058,
-   "dur": 1.571,
+   "start": 48.002,
+   "dur": 1.553,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_30.wav"
   },
   {
-   "text": "だが もし 捕まったら",
+   "text": "とはいえ もし 捕まったら",
    "scene": "s17_caught",
-   "start": 49.85,
-   "dur": 0.977,
+   "kana": "ト'ワイエ/モ'シ/ツカマ'ッタラ",
+   "start": 49.775,
+   "dur": 1.126,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_31.wav"
   },
   {
    "text": "国が 困る",
    "scene": "s17_caught",
-   "start": 51.047,
+   "start": 51.121,
    "dur": 0.614,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_32.wav"
   },
   {
    "text": "そこで 国は 知らないことにする",
    "scene": "s18_deny",
-   "start": 51.881,
-   "dur": 1.43,
+   "start": 51.955,
+   "dur": 1.42,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_33.wav"
   },
   {
    "text": "これで",
    "scene": "s19_done",
-   "start": 53.531,
+   "start": 53.595,
    "dur": 0.358,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_34.wav"
   },
@@ -263,14 +264,14 @@
    "text": "だれにも 見つからない 別班の完成だ",
    "scene": "s19_done",
    "kana": "ダ'レニモ/ミツカラナイ'/ベッパンノ'/カンセエダ'",
-   "start": 54.109,
-   "dur": 1.907,
+   "start": 54.173,
+   "dur": 1.885,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_35.wav"
   },
   {
    "text": "ただし",
    "scene": "s20_out",
-   "start": 56.237,
+   "start": 56.277,
    "dur": 0.411,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_36.wav"
   },
@@ -278,8 +279,8 @@
    "text": "手柄を立てても だれにも ほめられない",
    "scene": "s20_out",
    "kana": "テガラ'オ/タ'テテモ/ダ'レニモ/ホメラレナ'イ",
-   "start": 56.868,
-   "dur": 1.66,
+   "start": 56.909,
+   "dur": 1.638,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/beppan/voice/line_37.wav"
   }
  ]

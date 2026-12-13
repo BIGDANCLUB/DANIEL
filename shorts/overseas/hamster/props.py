@@ -363,7 +363,7 @@ def bars(s, y, spacing=0.116, center=0, h=0.78, count=5):
         s.cylinder((x, y, 0), (x, y, h), 0.007, s.mat("bed3e6", "707ca5", 0.63, 26), 10)
 
 
-def cage(s, stage=0, depth=0.038, front=False, roof=True):
+def cage(s, stage=0, depth=0.038, front=False, roof=True, front_trim=True):
     wide = stage >= 8
     w, d = (2.5, 1.25) if wide else (1.24, 0.79)
     h = 0.84 if stage >= 4 else 0.62
@@ -381,7 +381,7 @@ def cage(s, stage=0, depth=0.038, front=False, roof=True):
                 (i * w / 2, j * d / 2, (h - depth) / 2), (0.03, 0.03, h + depth), base
             )
         s.box((0, i * d / 2, 0.0), (w + 0.045, 0.032, 0.034), base)
-        if roof:
+        if roof and (i > 0 or front_trim):
             s.box((0, i * d / 2, h), (w + 0.065, 0.054, 0.05), base)
         if not wide:
             for j in range(-3, 4):

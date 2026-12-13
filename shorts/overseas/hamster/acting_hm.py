@@ -98,7 +98,11 @@ def bedroom(t, u, w, k):
         if u < 0.35:
             pile(
                 s,
-                (-0.253 - 0.61 * ease(u, 0, 0.35), y, 0.132 * ease(u, 0, 0.35)),
+                (
+                    -0.213 - 0.42 * ease(u, 0.105, 0.327),
+                    y,
+                    0.132 * ease(u, 0.105, 0.327),
+                ),
                 0.138,
                 True,
             )
@@ -210,8 +214,10 @@ def wheelshot(t, u, w, k):
         room(s, DEPTH)
         paper(s, 1.3, 0.664)
         bars(s, 0.362, h=0.85)
-        wheel(s, (-1.21 * ease(u, 0.02, 0.48), 0, 0.018), SMALL, True, t)
-        wheel(s, (1.21 * (1 - ease(u, 0.37, 0.84)), 0, 0.018), SMALL, False, t)
+        # Keep both wheels on the same moving baseline during the swap.
+        travel = ease(u, 0.128, 0.79)
+        wheel(s, (-0.782 * travel, 0, 0.018), SMALL, True, t)
+        wheel(s, (0.782 * (1 - travel), 0, 0.018), SMALL, False, t)
         return photograph(
             s, view((0, 0, 0.27), 0.799, 0.25, -0.351, 838, ("bowl", 1305, 12)), w
         )
@@ -471,7 +477,7 @@ def chew(t, u, w, k):
             0.493 - 0.029 * u,
             0.233,
             -0.326,
-            808,
+            736 if k == "wood" else 808,
             ("folds", 1370, 19),
         ),
         w,
@@ -483,9 +489,9 @@ def veto(t, u, w, k):
     cage(s, 7, DEPTH)
     hamster(s, "stand", (-0.161, -0.126, 0.003), pi + 0.1, t, scale=0.59, nod=0.32)
     if k in ("friend", "alone"):
-        a = ease(u, 0, 0.65) if k == "friend" else 1 - ease(u, 0.215, 0.486)
-        descend = 1 if k == "alone" and u >= 0.49 else 0
-        if a > 0:
+        a = ease(u, 0, 0.65) if k == "friend" else 1 - ease(u, 0.181, 0.430)
+        descend = 1 if k == "alone" and u >= 0.33 else 0
+        if a > 0 and not descend:
             with at(
                 s,
                 (-0.012 + 0.856 * (1 - a), -0.282, 1.026 + 0.24 * (1 - a)),
@@ -504,7 +510,7 @@ def veto(t, u, w, k):
             ("folds", 1276, 24) if descend == 1 else None,
         )
         c = photograph(s, cam, w)
-        if k == "alone" and u < 0.29:
+        if k == "alone" and u < 0.25:
             stop(c, 536, 932, 199)
         return c
     if k in ("ball", "reject"):
@@ -542,7 +548,7 @@ def homecoming(t, u, w, k):
         return plan(t, u, w)
     if k == "move":
         s = Scene("lamp")
-        cage(s, 8, DEPTH)
+        cage(s, 8, DEPTH, front_trim=False)
         a = ease(u, 0, 0.84)
         hamster(s, "walk", (-0.812 + 0.385 * a, -0.298, 0.004), -pi / 2, t, scale=0.67)
         s.box((0, -1.35, -0.74), (5, 0.74, 0.13), "c58769")

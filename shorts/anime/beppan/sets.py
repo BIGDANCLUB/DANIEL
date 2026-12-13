@@ -26,7 +26,7 @@ def dust(nf, x=0, y=0, spread=6):
 
 
 def desert(nf, dusk=False):
-    sky(dusk)
+    sky(dusk, dusty=True)
     rr = random.Random(6)
     rows = []
     for j in range(156):

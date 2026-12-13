@@ -8,15 +8,15 @@ from kabe2.landscape import Shader, Batch as BaseBatch
 COLORS = dict(
     navy="15223a",
     vest="273b56",
-    lapel="223350",
+    lapel="1d2e4a",
     jet="101115",
-    crimson="c31424",
+    crimson="d31322",
     coal="1a1d23",
     midnight="192235",
     burgundy="851023",
     dotted_wine="391525",
     dotted_blue="142544",
-    shoe="0e0f13",
+    black_leather="0e0f13",
     white="ecede6",
     pearl="cacec6",
     black="101116",
@@ -79,7 +79,7 @@ def mat(m):
         code, power = GLOW[m]
         return K.mat(name, rgb(code), emit=rgb(code), emit_strength=power)
     metal = m in ("chrome", "gold", "brass", "steel")
-    gloss = metal or m in ("ox", "glass", "leather", "shoe")
+    gloss = metal or m in ("ox", "glass", "leather", "black_leather")
     c = rgb(m)
     obj = K.mat(name, c, 0.29 if gloss else 0.69)
     s = Shader(obj)
@@ -109,7 +109,6 @@ def mat(m):
         "navy",
         "vest",
         "jet",
-        "crimson",
         "midnight",
         "coal",
         "leather",
@@ -235,7 +234,7 @@ def light(c, aim, power, color="ffffff", size=1, kind="AREA", angle=48):
     return o
 
 
-def sky(dusk=False):
+def sky(dusk=False, dusty=False):
     world = bpy.data.worlds.new("horizon")
     bpy.context.scene.world = world
     world.use_nodes = True
@@ -243,7 +242,11 @@ def sky(dusk=False):
     s = Shader(world)
     bg = s.tree.nodes["Background"]
     z = s.node("SeparateXYZ", s.node("TexCoord").outputs["Generated"]).outputs[2]
-    col = ("ffb968", "bd4525", "40283c") if dusk else ("ffddab", "c3ae93", "658099")
+    col = ("ffddab", "92abb2", "3c6589")
+    if dusk:
+        col = ("ffb968", "bd4525", "40283c")
+    elif dusty:
+        col = ("ffddab", "c3ae93", "658099")
     s.link(s.ramp(z, [(h, rgb(c)) for h, c in zip((0.015, 0.19, 0.52), col)]), bg.inputs[0])
     bg.inputs[1].default_value = 2.2
     light(
@@ -271,10 +274,15 @@ def fill(ambient=0.16, fog=0, dusk=False):
         ao = s.node("AmbientOcclusion", samples=1)
         ao.inputs["Distance"].default_value = 0.26
         f = s.node("MapRange", ao.outputs["AO"], 0.0, 1.0, ambient * 0.19, ambient).outputs[0]
-        bounce = s.mix(s.mix(base, (0.74, 0.85, 1.05, 1)), f)
+        # 夕景では砂地からの暖色の照り返しを残す。
+        tint = (1.75, 0.93, 0.69, 1) if dusk else (0.74, 0.85, 1.05, 1)
+        bounce = s.mix(s.mix(base, tint), f)
         if fog:
             d = s.node("CameraData").outputs["View Distance"]
-            fade = s.node("MapRange", d, fog * 0.085, fog * 0.78, 0.0, 0.96).outputs[0]
+            fade = s.node("MapRange", d, fog * 0.085, fog * 0.78, 0.0, 0.96)
+            if dusk:
+                fade.interpolation_type = "SMOOTHSTEP"
+            fade = fade.outputs[0]
             s.link(s.mix(base, (0, 0, 0, 1), fade, "MIX"), color)
             haze = (0.94, 0.45, 0.18, 1) if dusk else (0.96, 0.64, 0.35, 1)
             bounce = s.mix(bounce, haze, fade, "MIX")

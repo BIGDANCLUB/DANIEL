@@ -12,9 +12,9 @@ from stage import box, ball, cyl, loft, line, grid, mesh, rgb, Shader
 # 身長比、上着、顔幅、顎、鼻、肌、髪
 CAST = dict(
     lead=(1, "navy", 1.02, 1.06, 1.03, "c58a68", "hair"),
-    senior=(1.02, "coal", 1.07, 1.13, 1.22, "b97c59", "474142"),
+    senior=(1.02, "jet", 1.07, 1.13, 1.22, "b97c59", "474142"),
     junior=(1.05, "midnight", 0.96, 0.94, 1.08, "cf926e", "100f12"),
-    partner=(0.94, "coal", 0.96, 0.83, 0.87, "e4ad88", "241916"),
+    partner=(0.94, "crimson", 0.96, 0.83, 0.87, "e4ad88", "241916"),
     wife=(0.93, "ab6747", 0.989, 0.77, 0.92, "dda17b", "32201c"),
     child=(0.73, "c79038", 1.01, 0.80, 0.65, "e8af87", "201919"),
     guard=(1, "camo", 1.02, 1.06, 1.03, "c58a68", "hair"),
@@ -322,10 +322,12 @@ def jacket(p, kind, m):
         p, [(1.428, 0.082, 0.07), (1.51, 0.058, 0.059), (1.569, 0.056, 0.06), (1.64, 0.071, 0.061)], CAST[kind][-2]
     )
 
+    heights, widths, depths = np.asarray(profile).T
+
     def panel(coords, color, offset=0.006):
         rows = []
         for z, l, r in coords:
-            a, b = [np.interp(z, *[np.asarray(profile)[:, j] for j in (0, i)]) for i in (1, 2)]
+            a, b = np.interp(z, heights, widths), np.interp(z, heights, depths)
             rows.append([(x, -b * sqrt(max(0, 1 - (x / a) ** 2)) - offset, z) for x in np.linspace(l, r, 13)])
         grid(top, rows, color)
 
@@ -337,7 +339,10 @@ def jacket(p, kind, m):
             collar,
         )
         if suit:
+            vested = kind == "lead"
             accent = {"lead": "lapel", "junior": "23314a", "trader": "4b4f54"}.get(kind, "24262c")
+            if m == "crimson":
+                accent = "9e0d1c"
             panel(
                 [
                     (1.111, 0, 0),
@@ -350,21 +355,52 @@ def jacket(p, kind, m):
                 "white",
             )
             if kind != "partner":
-                tie = "wine" if kind in ("trader", "senior") else "tie"
+                tie = {
+                    "lead": "burgundy",
+                    "senior": "dotted_wine",
+                    "junior": "dotted_blue" if m == "midnight" else "192d51",
+                    "trader": "wine",
+                }[kind]
                 panel(
                     [(1.11, 0, 0), (1.17, -0.019, 0.019), (1.375, -0.016, 0.016), (1.438, -0.012, 0.012)],
                     tie,
                     0.013,
                 )
                 panel([(1.41, -0.011, 0.011), (1.465, -0.025, 0.025), (1.49, -0.015, 0.015)], tie, 0.019)
+            if vested:
+                # 上着の前を開き、ネクタイの下端をベストのVゾーンに収める。
+                for s in (-1, 1):
+                    panel(
+                        [
+                            (z, s * a, s * b)
+                            for z, a, b in [
+                                (0.921, 0.04, 0.04),
+                                (0.956, 0, 0.062),
+                                (0.97, 0, 0.063),
+                                (1.02, 0, 0.062),
+                                (1.09, 0, 0.06),
+                                (1.18, 0, 0.064),
+                                (1.215, 0, 0.066),
+                                (1.28, 0.024, 0.069),
+                                (1.37, 0.052, 0.074),
+                                (1.42, 0.073, 0.078),
+                            ]
+                        ],
+                        "vest",
+                        0.017,
+                    )
+                panel([(z, -0.002, 0.001) for z in (0.956, 0.97, 1.02, 1.09, 1.18, 1.215)], "navy", 0.018)
+                for z in (1.183, 1.124, 1.065, 1.006):
+                    depth = np.interp(z, heights, depths)
+                    ball(top, (0, -depth - 0.02, z), (0.008, 0.004, 0.008), "black_leather")
             for s in (-1, 1):
                 panel(
                     [
                         (z, s * a, s * b)
                         for z, a, b in [
-                            (1.075, 0.003, 0.01),
-                            (1.2, 0.026, 0.067),
-                            (1.3, 0.05, 0.105),
+                            (1.075, 0.055, 0.062) if vested else (1.075, 0.003, 0.01),
+                            (1.2, 0.058, 0.082) if vested else (1.2, 0.026, 0.067),
+                            (1.3, 0.062, 0.098) if vested else (1.3, 0.05, 0.105),
                             (1.38, 0.067, 0.143),
                             (1.397, 0.07, 0.106),
                             (1.412, 0.073, 0.137),
@@ -373,7 +409,7 @@ def jacket(p, kind, m):
                         ]
                     ],
                     accent,
-                    0.011,
+                    0.021 if vested else 0.011,
                 )
                 box(
                     top,
@@ -383,13 +419,19 @@ def jacket(p, kind, m):
                     0.003,
                     (0, -s * 0.04, -s * 0.57),
                 )
-            line(
-                top,
-                [(0, -0.124, 1.083), (0.004, -0.142, 0.95), (0.009, -0.15, 0.835), (0.043, -0.145, 0.79)],
-                0.002,
-                "black",
-            )
-            box(top, (0.119, -0.12, 1.297), (0.086, 0.006, 0.014), accent, 0.002, (0, -0.1, 0.5))
+            pocket = K.empty((0.128, -0.115, 1.287) if vested else (0.119, -0.12, 1.297), top)
+            pocket.rotation_euler = (0, -0.1, 0.56 if vested else 0.5)
+            box(pocket, (0, 0, 0), (0.086, 0.006, 0.014), accent, 0.002)
+            if vested:
+                box(pocket, (0, 0.003, 0.013), (0.074, 0.004, 0.019), "white", 0.001)
+                box(pocket, (0.008, 0.006, 0.016), (0.052, 0.003, 0.021), "white", 0.001, (0, -0.12, 0))
+            else:
+                line(
+                    top,
+                    [(0, -0.124, 1.083), (0.004, -0.142, 0.95), (0.009, -0.15, 0.835), (0.043, -0.145, 0.79)],
+                    0.002,
+                    "black",
+                )
         for s in (-1, 1):
             panel(
                 [
@@ -404,6 +446,8 @@ def jacket(p, kind, m):
                 collar,
                 0.022,
             )
+        if kind == "lead":
+            return
         for i in range(2 if suit else 7):
             z = 1.079 - i * 0.094 if suit else 1.39 - i * 0.087
             ball(
@@ -477,6 +521,7 @@ class Actor:
         self.last_arm = {}
         self.legs = {}
         pants = m if kind in SUITS or m == "camo" else "coal"
+        shoes = "black_leather" if kind == "lead" else "ox"
         for s in (-1, 1):
             upper, lower, wrist = [K.empty(parent=p) for _ in range(3)]
             self.arms[s] = upper, lower, wrist
@@ -555,8 +600,8 @@ class Actor:
                 pants,
                 0.031,
             )
-            ball(foot, (0, -0.06, 0.048), (0.057, 0.144, 0.046), "ox")
-            ball(foot, (0, -0.007, 0.079), (0.055, 0.09, 0.065), "ox")
+            ball(foot, (0, -0.06, 0.048), (0.057, 0.144, 0.046), shoes)
+            ball(foot, (0, -0.007, 0.079), (0.055, 0.09, 0.065), shoes)
             box(foot, (0, -0.059, 0.017), (0.11, 0.267, 0.028), "black", 0.013)
             self.step(s, 1, 0, 0)
         if self.keys:

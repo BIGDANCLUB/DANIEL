@@ -1,7 +1,0 @@
-00:00.342  blend            | Read blend: "/home/user/DANIEL/shorts/drive_manner/models/minase.blend"
-00:00.425  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
-00:04.960  render           | Saved: '/home/user/DANIEL/shorts/drive_manner/art/minase3d/.proof/c0.png'
-00:10.169  render           | Saved: '/home/user/DANIEL/shorts/drive_manner/art/minase3d/.proof/c1.png'
-00:15.154  render           | Saved: '/home/user/DANIEL/shorts/drive_manner/art/minase3d/.proof/c2.png'
-00:22.944  render           | Saved: '/home/user/DANIEL/shorts/drive_manner/art/minase3d/.proof/q0.png'
-00:32.640  render           | Saved: '/home/user/DANIEL/shorts/drive_manner/art/minase3d/.proof/qdrive0.png'

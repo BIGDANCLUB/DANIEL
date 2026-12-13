@@ -15,7 +15,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "art" / "minase3d"
-WORK = ART / ".proof"
+WORK = ART / ".work" / "minase_v2"
 REFERENCE = HERE.parents[1] / "mamoru/ref/anime/turnaround.webp"
 UNIT = 1.65 / (1238 - 12)
 TAU = 2 * pi
@@ -482,7 +482,7 @@ def fringe(name, knots, mat, glint=0):
     path = spline(knots, 4)
     # A convex arc across the forehead, bending in just above the lashes.
     for p in path:
-        p[1] += ease(-p[1], 49, 80) * (4.6 * exp(-(((p[2] - 57) / 22) ** 2)) + 14 * ease(p[2], 95, 138))
+        p[1] += ease(-p[1], 49, 80) * (5.8 * exp(-(((p[2] - 68) / 30) ** 2)) + 13 * ease(p[2], 98, 138))
     grid = []
     for x, y, h, w, d, slope in path:
         grid.append(
@@ -539,7 +539,7 @@ def hair():
         (360, 86, 41, 59, 14),
         (416, 90, 37, 66, 14),
         (454, 88, 38, 64, 12),
-        (480, 83, 41, 56, 8),
+        (480, 82, 41, 54, 6),
         (503, 71, 44, 38, 0.3),
     ]
     for i in range(-7, 8):
@@ -552,14 +552,14 @@ def hair():
             center = frac * 1.49 + 0.016 * sin(i * 7 + h * 0.012) + 0.069 * sin(i * 3 + h * 0.021) * a
             center *= 1 - 0.19 * a**3
             center -= copysign(min(0.155, abs(center) * 0.93), center) * a**4
-            span = (0.125 + 0.008 * sin(i * 4)) * (1 - 0.99 * b**3.4)
+            span = (0.125 + 0.008 * sin(i * 4)) * (1 - 0.99 * b**2.1)
             zz = h + (terminal - 503) * a * a
             ring = []
             for t in np.arange(10) * TAU / 10:
                 ang = center + sin(t) * span
                 x = w * sin(ang)
                 off = 0.8 * sin(i * 2 + 0.01 * h)
-                dep = y + d * cos(ang) + off + 10 * sin(i * 1.8) * a**3
+                dep = y + d * cos(ang) + off + 14 * sin(i * 1.8) * a**3
                 strength = th * (0.72 + 0.28 * cos(ang))
                 x += strength * signpow(cos(t), 0.7) * sin(ang) * 0.39
                 dep += strength * signpow(cos(t), 0.74) * (0.85 + 0.15 * cos(ang)) - 0.58 * th
@@ -783,6 +783,36 @@ def hair():
             k=4,
         )
         binding = "hair"
+        # Separate a few tips from the mass at the waist, especially in profile.
+        for j, lock in enumerate(
+            [
+                [
+                    (35, 79, 277, 1),
+                    (41, 97, 377, 4),
+                    (42, 105, 430, 4.2),
+                    (40, 110, 456, 3.4),
+                    (35, 107, 478, 2.2),
+                    (25, 95, 498, 0.12),
+                ],
+                [
+                    (65, 60, 302, 0.7),
+                    (73, 75, 389, 3),
+                    (76, 81, 435, 3.3),
+                    (72, 79, 457, 2),
+                    (62, 63, 482, 0.1),
+                ],
+            ]
+        ):
+            tube(
+                "Tapered ends",
+                [(s * x, y, h - j * 4 * s, r) for x, y, h, r in lock],
+                1,
+                "Jet" if j else "Raven",
+                8,
+                3,
+                0.65,
+                (1, 0, 0),
+            )
         tube(
             "Outer wisp",
             [
@@ -945,13 +975,15 @@ knit = [
 ]
 
 
+OPENING_STEPS = 18  # At height 338 the front and back panels meet.
+
+
 def upper():
     global section, binding
     section, binding = "Knit and belt", "torso"
     # Use the same samples for the narrow welt, the ribbed body, and the
     # armhole of the skin mesh so they stay together throughout the motion.
     stations = spline(knit, 2)
-    opening = 18
     edges = []
     for face in (-1, 1):
         grid = []
@@ -977,7 +1009,7 @@ def upper():
         for poly in panel.data.polygons:
             if poly.index % 5 == 2:
                 poly.material_index = 1
-        edges.append([line[-1] for line in grid[: opening + 1]])
+        edges.append([line[-1] for line in grid[: OPENING_STEPS + 1]])
 
     for s, side in pose_sides:
         loop = [(s * x, y, h) for x, y, h in edges[0] + edges[1][-2:0:-1]]
@@ -1111,7 +1143,7 @@ def hands():
         binding = "Hand" + side
         for j, (y, length, r) in enumerate([(-17, 60, 6.5), (-4, 65, 6.7), (9, 59, 6.2), (21, 47, 5.1)]):
             pts = [
-                (s * (477 + length * t), y * (0.93 + t * 0.33), 265 + t * 2 + t * t * 3 + j * 0.8, r * a)
+                (s * (477 + length * t), y * (0.93 + t * 0.16), 265 + t * 2 + t * t * 3 + j * 0.8, r * a)
                 for t, a in [
                     (0, 1.08),
                     (0.33, 1),
@@ -1125,7 +1157,7 @@ def hands():
             tube(f"Digit {j}{side}", pts, 1, "Porcelain", 10, 2, 1.04, (0, 1, 0))
             orb(
                 "Nail" + side,
-                (s * (477 + length * 0.874), y * 1.22, 269 + j * 0.8 - r * 0.73),
+                (s * (477 + length * 0.874), y * 1.07, 269 + j * 0.8 - r * 0.73),
                 (5.6, r * 0.57, 1.12),
                 "Ear",
                 8,
@@ -1169,11 +1201,11 @@ def lower():
             (680, 146, 103, -4, 13),
             (730, 159, 111, -3, 15),
             (780, 171, 119, -2, 17),
-            (820, 181, 128, -1, 19),
-            (866, 192, 138, -1, 21),
-            (889, 196, 143, 0, 22),
-            (921, 199, 149, 0, 24),
-            (946, 201, 154, 0, 25),
+            (820, 179, 128, -1, 19),
+            (866, 187, 138, -1, 21),
+            (889, 191, 143, 0, 22),
+            (921, 196, 149, 0, 24),
+            (946, 200, 153, 0, 25),
             (950, 201, 154, 0, 25),
         ],
         2,
@@ -1194,7 +1226,7 @@ def lower():
             ]:
                 t = (i + u + 0.12) * TAU / pleats
                 fold = amp * (f + 0.025 * sin(3 * t))
-                hem = max(0, (h - 680) / 213) * (-5 * sin(t) ** 2 - 12 * sin(2 * t) ** 2 - 5 * f)
+                hem = max(0, (h - 680) / 213) * (-11 * sin(t) ** 2 - 3 * sin(2 * t) ** 2 - 5 * f)
                 ring.append(((w - fold) * sin(t), y - (d - fold) * cos(t), h + hem))
         grid.append(ring)
     skirt = rows("Knife pleats", grid, "Pleats", True, False)
@@ -1357,6 +1389,9 @@ def weights(tag, x, y, h):
         return pair("Hips", "Skirt", ease(h, 478, 579))
     if tag.startswith("arm"):
         side = tag[-2:]
+        # Match the knit at the lower part of the opening when the spine bends.
+        if h >= 310:
+            return weights("torso", x, y, h)
         if abs(x) < 155:
             k = ease(h, 242, 298)
             t = ease(abs(x), 61 + k * 23, 126 + k * 9)
@@ -1374,6 +1409,59 @@ def weights(tag, x, y, h):
     return {tag: 1}
 
 
+def underarms(arm):
+    """Unfold the skin at the inside of the shoulder as the arm swings.
+    The correction moves the two sides of the crease apart along the chest.
+    Convert that offset into rest space using the same blend as the armature.
+    """
+    from mathutils import Quaternion
+
+    for s, side in pose_sides:
+        ob = bpy.data.objects["Shoulder to palm" + side]
+        ob.shape_key_add(name="Basis")
+        for reach in [False, True]:
+            key = ob.shape_key_add(name="Reach" if reach else "Arm down", from_mix=False)
+            axis = Vector((0, -0.71 if reach else -0.075, 0.70 if reach else 0.97)).normalized()
+            q = Quaternion()
+            swing = Quaternion(
+                Vector((s, 0, 0)).cross(Vector((0, axis.y, -axis.z))), radians(78 if reach else 75)
+            )
+            for v in ob.data.vertices:
+                ring = v.index // (2 * OPENING_STEPS)
+                if ring == 0 or ring > 17:
+                    continue
+                x, y, z = v.co / UNIT
+                h = 1238 - z
+                inside = Vector((0, y - 4, h - 270)).normalized().dot(axis)
+                shift = np.interp(
+                    ring,
+                    [0, 3, 6, 8, 9, 10, 11, 12, 13, 14, 16, 18],
+                    [0, -2, -6, -6, -3, 0, 6, 11, 10, 8, 3, 0],
+                )
+                drop = 0
+                if not reach:
+                    # Drop the axillary fold slightly as the shoulder relaxes.
+                    shift += np.interp(ring, [0, 3, 6, 8, 18], [0, 2.8, 4.2, 0, 0])
+                    drop = 15 * ease(ring, 0, 8) * ease(ring, 16, 8) * ease(inside, 0.0, 0.84)
+                shift *= ease(inside, 0.18, 0.9)
+                t = weights("arm" + side, x, y, h).get("UpperArm" + side, 0)
+                rot = (q * (1 - t) + swing * t).normalized()
+                key.data[v.index].co += rot.inverted() @ Vector((s * shift * UNIT, 0, -drop * UNIT))
+            drv = key.driver_add("value").driver
+            for name, component in [("down", "ROT_X"), ("forward", "ROT_Z")]:
+                var = drv.variables.new()
+                var.name = name
+                var.type = "TRANSFORMS"
+                target = var.targets[0]
+                target.id = arm
+                target.bone_target = "UpperArm" + side
+                target.transform_type = component
+                target.transform_space = "LOCAL_SPACE"
+                target.rotation_mode = "QUATERNION"
+            amount = f"max(0,{-s}*forward)/0.435" if reach else "max(0,-down-abs(forward))/0.577"
+            drv.expression = f"min(1,({amount})*min(1,sqrt(down*down+forward*forward)/0.60))"
+
+
 def seated_pleats():
     """Corrective cloth morph. Counter-rotate target stations over the knees.
     Driven by Skirt's local bend so editing the pose also updates the hem.
@@ -1388,9 +1476,9 @@ def seated_pleats():
             (680, 146, 103, -4, 119, -211, -152, 502, 640),
             (732, 159, 111, -3, 120, -269, -208, 528, 650),
             (780, 171, 119, -2, 120, -321, -251, 550, 657),
-            (820, 182, 129, -2, 121, -346, -252, 588, 666),
-            (858, 190, 137, -1, 124, -358, -252, 636, 677),
-            (893, 195, 140, 0, 127, -364, -243, 692, 704),
+            (820, 179, 129, -2, 121, -346, -252, 588, 666),
+            (858, 186, 137, -1, 124, -358, -252, 636, 677),
+            (893, 192, 144, 0, 127, -364, -243, 692, 704),
             (950, 201, 154, 0, 130, -377, -249, 749, 756),
         ]
     )
@@ -1543,6 +1631,7 @@ def rig():
         mod.use_deform_preserve_volume = True
         ob.parent = arm
     grips(arm)
+    underarms(arm)
     seated_pleats()
     poses(arm)
     return arm

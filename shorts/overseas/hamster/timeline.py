@@ -66,6 +66,12 @@ def schedule(fps):
     return slots
 
 
+# One bite, from the end of "home" to the start of "watch".
+BITE_IN = stamp("first", 4) + 0.025
+BITE_HIT = round((st("snag") + 0.06) * 30) / 30
+BITE_OUT = schedule(30)[sum(len(l["words"]) for l in ROWS[:2]) + 1] / 30
+
+
 def captions(c, i, fps):
     t = i / fps
     key, u = cue(t)
@@ -77,7 +83,9 @@ def captions(c, i, fps):
     if key in ("scratch", "arch"):
         age -= 0.425 * 30
     if key == "shop":
-        remaining = (2.21 - t) * 30
+        remaining = (stamp("shop", 5) - t) * 30
+    if key == "snag":
+        age = (t - BITE_OUT) * 30
     if h and age >= 0 and not label and remaining > 0:
         c.label(
             h,

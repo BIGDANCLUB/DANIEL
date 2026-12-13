@@ -1,11 +1,10 @@
 """Rebuild Minase with bpy 5.3. Run with python3, from any working directory.
-All profile coordinates use front.png pixels relative to the centre x.
+Profile coordinates follow the original skeleton at 1226 units per 1.65 m.
 Depth is positive behind her. Vertical coordinates increase towards the soles.
 """
 
 import argparse
 import sys
-from itertools import pairwise
 from math import copysign, cos, exp, pi, radians, sin, sqrt
 from pathlib import Path
 
@@ -16,7 +15,8 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "art" / "minase3d"
-WORK = HERE.parent / ".work" / "minase"
+WORK = ART / ".proof"
+REFERENCE = HERE.parents[1] / "mamoru/ref/anime/turnaround.webp"
 UNIT = 1.65 / (1238 - 12)
 TAU = 2 * pi
 scene = None
@@ -47,9 +47,10 @@ def init():
     for name in [
         "Face",
         "Hair",
-        "Winter coat",
+        "Knit and belt",
+        "Arms",
         "Skirt",
-        "Boots and tights",
+        "Boots and legs",
         "Hands",
         "Jewelry",
         "Rig",
@@ -126,11 +127,12 @@ def palette():
     for row in [
         ("Porcelain", "ffe4d6", "ffdfcf", "f7c7b6", "9d6457"),
         ("Ear", "f5c5b2", "e9a993", "ce8977"),
-        ("Wool", "eed8bf", "e6cdb3", "c9aa94", "715146"),
-        ("Lapels", "f4dfc8", "ecd4bc", "d0b29b", "8f6c58"),
-        ("Cashmere", "fff7eb", "f7eade", "dfcdbc", "b19885"),
+        ("Garnet", "b93843", "a32835", "781a29", "521527"),
+        ("Rib", "932332", "832132", "671825"),
+        ("Navy", "313958", "222947", "151b34", "171329"),
+        ("Onyx", "252532", "171724", "11101c", "090914"),
+        ("Keeper", "343444", "292936", "1e1d2b"),
         ("Pleats", "343951", "2b3049", "202339", "141526"),
-        ("Hosiery", "4f4950", "433e45", "332f38", "201c24"),
         ("Leather", "67493e", "52392f", "382623", "20171a"),
         ("Sole", "3b2927", "312221", "211a1b"),
         ("Jet", "38373e", "2a292f", "222128", "131219"),
@@ -143,10 +145,7 @@ def palette():
         ("Lustre", "56535e"),
         ("Lip", "894e4b"),
         ("Blush", "ffb8a8"),
-        ("Linen", "d3bba5"),
-        ("Seam", "a3816d"),
-        ("Fold", "74584b"),
-        ("Stitch", "926957"),
+        ("Inside pleat", "23283e", "202339", "1b1e30"),
         ("Hem", "191a2e"),
         ("Shine", "fffdf6"),
         ("Sky", "99e5ff"),
@@ -253,7 +252,7 @@ def tube(name, pts, r, mat, n=6, k=2, flat=1, axis=None):
     return rows(name, grid, mat)
 
 
-def seam(name, pts, mat="Seam", r=0.62, k=2):
+def seam(name, pts, mat, r=0.62, k=2):
     return tube(name, pts, r, mat, 4, k)
 
 
@@ -283,17 +282,20 @@ skull = [
     (81, 61, -63, 72),
     (104, 62, -65, 73),
     (119, 61.8, -64.4, 71),
-    (132, 60.8, -63.5, 68),
-    (142, 59, -64.4, 64),
-    (151, 56, -64.4, 59),
-    (158, 53, -63, 51),
-    (164, 50, -62.8, 43),
-    (170, 46, -62, 32),
-    (176, 41, -61.4, 18),
-    (182, 34, -59, 2),
-    (189, 23, -57, -17),
-    (196, 10, -54, -37),
-    (199.5, 2, -51, -48),
+    (130, 60.8, -63, 68),
+    (138, 60, -62.8, 66),
+    (144, 58.5, -63.3, 63),
+    (150, 56.5, -63.8, 59),
+    (155, 54, -64.1, 54),
+    (162, 51, -64, 46),
+    (168, 48, -64.4, 35),
+    (173, 44, -64, 25),
+    (176, 41, -62.8, 18),
+    (181, 35.5, -62.5, 5),
+    (187, 26, -60, -11),
+    (194, 14, -58.5, -32),
+    (198, 6, -56, -43),
+    (199, 1, -52, -49),
 ]
 skull_xyz = spline(skull, 3).T
 
@@ -304,12 +306,12 @@ def face_y(x, h):
     c = (b + f) / 2
     power = 2.38 if h < 154 else max(2, 2.38 - (h - 154) * 0.013)
     depth = (1 - min(abs(x) / w, 1) ** power) ** (1 / power)
-    nose = (
-        7.2 * exp(-(((h - 151) / 6.5) ** 2))
-        + 4 * exp(-(((h - 144) / 12) ** 2))
-        + 3 * exp(-(((h - 163) / 9) ** 2))
-    ) * exp(-((x / 8.2) ** 2))
-    lip = 1.1 * exp(-(((h - 173) / 3.5) ** 2) - (x / 11) ** 2)
+    nose = np.interp(
+        h, [128, 136, 142, 146, 149, 150, 152, 157, 162, 168, 174], [0, 1, 4, 8, 13, 14, 13, 9, 5, 3.4, 0]
+    ) * exp(-((x / 7.7) ** 2))
+    lip = (2.3 * exp(-(((h - 171) / 3.6) ** 2)) + 1.7 * exp(-(((h - 176) / 2.8) ** 2))) * exp(
+        -((x / 10) ** 2)
+    )
     return c - (c - f) * depth - nose - lip
 
 
@@ -402,17 +404,31 @@ def head():
             )
         eye = rows("Iris and lashes" + side, grid, "Shine", False, False)
         facial_uv(eye, mats["Eyes"])
-        orb("Ear" + side, (s * 59, 10, 141), (8, 12, 18), "Porcelain", 16, 10)
-        orb("Concha" + side, (s * 65, 8, 142), (2.6, 5.4, 8.5), "Ear")
+        # Tilt the upper part of the ear back. The rim curls around the
+        # shallow inner bowl and returns to a narrower lobe at the bottom.
+        pinna = []
+        for scale, depth in [
+            (0.05, 61),
+            (0.5, 62),
+            (0.68, 65.5),
+            (0.83, 66),
+            (1, 62),
+            (0.95, 56),
+            (0.6, 49),
+        ]:
+            ring = []
+            for t in np.arange(20) * TAU / 20:
+                u, v = scale * cos(t), scale * sin(t)
+                ring.append((s * (depth - 3 * v + 2 * u), 12 + (11 - 2 * v) * u - 3 * v, 141 + 15.5 * v))
+            pinna.append(ring)
+        ear = rows("Ear" + side, pinna, "Porcelain")
+        ear.data.materials.append(mats["Ear"])
+        for p in ear.data.polygons:
+            if p.index < 40 or p.index == 120:
+                p.material_index = 1
         tube(
-            "Helix" + side,
-            [
-                (s * 64, 1, 147, 1),
-                (s * 66, 2, 135, 1.8),
-                (s * 66, 12, 131, 2),
-                (s * 66, 16, 139, 1.4),
-                (s * 65, 12, 144, 0.6),
-            ],
+            "Antihelix" + side,
+            [(s * 64, 5, 140, 0.4), (s * 64, 9, 136, 1.3), (s * 64, 14, 139, 1.2), (s * 63, 14, 143, 0.25)],
             1,
             "Porcelain",
             6,
@@ -429,42 +445,44 @@ def head():
     binding = "neck"
     loft(
         "Neck",
-        [(157, 26, 28, 11), (183, 23, 25, 8), (208, 24, 26, 6), (230, 31, 34, 5)],
+        [(157, 26, 28, 11), (183, 23, 25, 8), (208, 24, 26, 6), (218, 24.5, 26, 5)],
         "Porcelain",
         32,
     )
     section, binding = "Jewelry", "Head"
     for s, side in pose_sides:
-        x = s * 55
-        orb("Stud" + side, (s * 57, 0.5, 158), (3.4, 3.4, 3.4), "Gold")
-        tube("Chain" + side, [(s * 57, 0.5, 158), (x, -3, 163), (x, -4, 168)], 0.84, "Gold")
+        x = s * 56
+        orb("Stud" + side, (s * 61, 7, 154), (2.65, 2.65, 2.65), "Gold")
+        tube("Chain" + side, [(s * 61, 7, 154), (s * 59, 6, 160), (x, 5, 166)], 0.8, "Gold")
         path = [
-            (x, -4, 166),
-            (x + 5.4, -4 + 2.5 * s, 178),
-            (x, -4, 189),
-            (x - 5.4, -4 - 2.5 * s, 178),
-            (x, -4, 166),
+            (x, 5, 165),
+            (x + 5.4, 5 + 3.4 * s, 177),
+            (x, 5, 188),
+            (x - 5.4, 5 - 3.4 * s, 177),
+            (x, 5, 165),
         ]
-        tube("Bezel" + side, path, 0.87, "Gold", 6, 1)
+        tube("Bezel" + side, path, 0.91, "Gold", 6, 1)
         rows(
             "Blue drop" + side,
             [
                 [
-                    (x + r * sin(t), -4 - r * 0.76 * cos(t) + 0.46 * r * sin(t) * s, h)
+                    (x + r * sin(t), 5 - r * 0.85 * cos(t) + 0.63 * r * sin(t) * s, h)
                     for t in np.arange(8) * TAU / 8
                 ]
-                for h, r in [(167, 0.1), (176, 4.3), (179, 4.4), (188, 0.15)]
+                for h, r in [(166, 0.1), (175, 4.3), (178, 4.4), (187, 0.15)]
             ],
             "Sapphire",
             smooth=False,
         )
-        orb("Catchlight" + side, (x - 1, -7.1, 176), (1, 0.48, 1.6), "Sky", 8, 5)
+        orb("Catchlight" + side, (x - 1, 1.3 - s * 0.6, 175), (1, 0.48, 1.6), "Sky", 8, 5)
 
 
 def fringe(name, knots, mat, glint=0):
     # A flattened lock with varying cross section and a sweep around the temple.
     path = spline(knots, 4)
-    path[:, 1] += np.maximum(0, -path[:, 1] - 70) * 0.46 * np.clip((path[:, 2] - 74) / 35, 0, 1)
+    # A convex arc across the forehead, bending in just above the lashes.
+    for p in path:
+        p[1] += ease(-p[1], 49, 80) * (4.6 * exp(-(((p[2] - 57) / 22) ** 2)) + 14 * ease(p[2], 95, 138))
     grid = []
     for x, y, h, w, d, slope in path:
         grid.append(
@@ -483,9 +501,7 @@ def fringe(name, knots, mat, glint=0):
         ]
         seam("Fine edge", p, "Hairline", k=1)
     if glint:
-        for j, (u, start, end) in enumerate(
-            [(-0.41, -4, 4), (-0.17, -2, 7), (0.12, -7, 2), (0.28, -3, 4)]
-        ):
+        for j, (u, start, end) in enumerate([(-0.41, -4, 4), (-0.17, -2, 7), (0.12, -7, 2), (0.28, -3, 4)]):
             p = []
             for a, r in [(start, 0.06), (0, 1.2 if j != 1 else 2), (end, 0.05)]:
                 h = glint + a
@@ -499,43 +515,42 @@ def hair():
     section, binding = "Hair", "Head"
     # Front hairline lifts above the brows at centre, exposing the temples.
     grid = []
-    for u in np.linspace(0.018, 1, 17):
+    for u in np.linspace(0.007, 1, 22):
         ring = []
         for t in np.arange(56) * TAU / 56:
             stop = 1.92 - 0.82 * max(cos(t), 0) ** 0.95 - 0.29 * exp(-(((cos(t) + 0.08) / 0.31) ** 2))
             a = u * stop
-            ring.append((76 * sin(t) * sin(a), 5 - 86 * cos(t) * sin(a), 106 - 91 * cos(a)))
+            ring.append((73 * sin(t) * sin(a), 3 - 83 * cos(t) * sin(a), 105 - 92.3 * cos(a)))
         grid.append(ring)
     rows("Crown", grid, "Raven", True, False)
     # Shoulder-length transition into individual, waist-length tapered locks.
     binding = "hair"
     # h, half span, side depth, relief to rear, thickness
     shell = [
-        (13, 3, 0, 4, 1),
-        (19, 28, 0, 32, 4),
-        (37, 51, -2, 62, 7),
-        (65, 70, -1, 83, 8),
-        (98, 78, 14, 78, 10),
-        (125, 79, 33, 60, 13),
-        (165, 79, 38, 56, 17),
-        (208, 81, 25, 71, 18),
-        (282, 89, 38, 64, 16),
-        (360, 99, 32, 75, 19),
-        (416, 104, 28, 82, 23),
-        (454, 101, 31, 75, 18),
-        (480, 94, 42, 54, 10),
-        (503, 80, 56, 20, 0.3),
+        (13, 2, 0, 4, 1),
+        (19, 28, 0, 31, 4),
+        (37, 51, 0, 59, 6),
+        (65, 68, 3, 74, 8),
+        (98, 75, 16, 69, 9),
+        (125, 75, 28, 59, 10),
+        (165, 74, 32, 56, 12),
+        (208, 75, 44, 46, 12),
+        (282, 79, 51, 43, 12),
+        (360, 86, 41, 59, 14),
+        (416, 90, 37, 66, 14),
+        (454, 88, 38, 64, 12),
+        (480, 83, 41, 56, 8),
+        (503, 71, 44, 38, 0.3),
     ]
     for i in range(-7, 8):
         frac = i / 7
-        terminal = 505 - 38 * abs(frac) ** 1.6 + 5 * sin(4 * i)
+        terminal = 501 - 31 * abs(frac) ** 1.4 + 9 * sin(4 * i)
         grid = []
-        path = []
-        for h, w, y, d, th in spline(shell, 2):
+        for h, w, y, d, th in spline(shell, 3):
             a = max(0, (h - 395) / 108)
             b = max(0, (h - 428) / 75)
-            center = frac * 1.49 + 0.036 * sin(i * 7 + h * 0.012) + 0.034 * sin(i * 3 + h * 0.021) * a
-            center *= 1 - 0.23 * a**3
+            center = frac * 1.49 + 0.016 * sin(i * 7 + h * 0.012) + 0.069 * sin(i * 3 + h * 0.021) * a
+            center *= 1 - 0.19 * a**3
             center -= copysign(min(0.155, abs(center) * 0.93), center) * a**4
             span = (0.125 + 0.008 * sin(i * 4)) * (1 - 0.99 * b**3.4)
             zz = h + (terminal - 503) * a * a
@@ -544,16 +559,20 @@ def hair():
                 ang = center + sin(t) * span
                 x = w * sin(ang)
                 off = 0.8 * sin(i * 2 + 0.01 * h)
-                dep = y + d * cos(ang) + off
+                dep = y + d * cos(ang) + off + 10 * sin(i * 1.8) * a**3
                 strength = th * (0.72 + 0.28 * cos(ang))
                 x += strength * signpow(cos(t), 0.7) * sin(ang) * 0.39
                 dep += strength * signpow(cos(t), 0.74) * (0.85 + 0.15 * cos(ang)) - 0.58 * th
                 ring.append((x, dep, zz))
-            path.append((*ring[0], 0.52))
             grid.append(ring)
         rows(f"Long lock {i + 8:02d}", grid, ["Jet", "Raven", "Jet", "Silk", "Raven"][i % 5])
-        if i % 2 == 0:
-            seam("Hair filament", [(x + 1, y + 0.35, z, 0.38) for x, y, z, r in path[6:]], "Raven", k=1)
+        # Thin lines follow the turn of each lock including its tapered end.
+        seam(
+            "Hair filament",
+            [(*row[1], 0.46 if j < len(grid) - 2 else 0.12) for j, row in enumerate(grid) if j >= 3],
+            "Hairline",
+            k=1,
+        )
         if abs(i) < 7:
             for j in range(3):
                 offset = sin(i) * 4
@@ -566,7 +585,7 @@ def hair():
                     w, y, d, th = [
                         np.interp(z, *[np.array(shell).T[a] for a in (0, col)]) for col in (1, 2, 3, 4)
                     ]
-                    a = frac * 1.49 + 0.036 * sin(i * 7 + z * 0.012) + 0.033 * (j - 1)
+                    a = frac * 1.49 + 0.016 * sin(i * 7 + z * 0.012) + 0.033 * (j - 1)
                     glint.append(((w + th * 0.36) * sin(a), y + d * cos(a) + th * 0.41 + 1, z, r))
                 tube("Back shine", glint, 1, "Lustre", 4, 1, 0.42, (1, 0, 0))
     binding = "Head"
@@ -575,20 +594,148 @@ def hair():
         def mirror(points, s=s):
             return [(x * s, y, h, w, d, slope * s) for x, y, h, w, d, slope in points]
 
+        # Swept layers follow the curve of the temple. Across the ear the
+        # forward lip of the dark lock recedes, leaving the stud exposed.
+        def swept(name, knots, mat, s=s):
+            grid = []
+            trail = spline(knots, 4)
+            for x, y, h, width, depth, tilt in trail:
+                grid.append(
+                    [
+                        (s * (x + depth * cos(t) + tilt * width * sin(t)), y + width * sin(t), h)
+                        for t in np.arange(12) * TAU / 12
+                    ]
+                )
+            rows(name, grid, mat)
+            seam("Temple ink", [(*row[-2], 0.38) for row in grid[2:-1]], "Hairline", k=1)
+            if name in ("Temple sweep", "Behind ear"):
+                for j in range(5):
+                    u = 0.29 * (j - 2)
+                    stroke = []
+                    mid = 59 + (4 if name == "Behind ear" else 0) + 2 * sin(3.7 * j)
+                    for dh, r in [(-6 - j % 2 * 2, 0.04), (0, 1.5 - j % 2 * 0.6), (5 + j % 3, 0.04)]:
+                        x, y, h, w, d, bias = [np.interp(mid + dh, trail[:, 2], col) for col in trail.T]
+                        stroke.append((s * (x + d * sqrt(1 - u * u) + bias * w * u + 0.6), y + u * w, h, r))
+                    tube("Temple glint", stroke, 1, "Lustre", 4, 1, 0.38, (0, 1, 0))
+
+        swept(
+            "Sideburn",
+            [
+                (42, -36, 53, 6, 5, 0.5),
+                (54, -32, 75, 14, 7, 0.45),
+                (64, -20, 99, 17, 6, 0.33),
+                (66, -8, 117, 15, 5, 0.16),
+                (63, -1, 127, 5, 3.4, 0.08),
+                (60, -2, 137, 0.15, 0.1, 0.12),
+            ],
+            "Raven",
+        )
+        swept(
+            "Temple sweep",
+            [
+                (30, -33, 31, 6, 6, 0.3),
+                (51, -32, 54, 13, 10, 0.5),
+                (63, -24, 78, 18, 8, 0.35),
+                (71, -10, 99, 19, 6, 0.17),
+                (73, 5, 114, 15, 4, 0.06),
+                (70, 20, 126, 5, 2, -0.18),
+                (68, 24, 137, 0.1, 0.2, -0.22),
+            ],
+            "Jet",
+        )
+        binding = "hair"
+        swept(
+            "Behind ear",
+            [
+                (29, -9, 24, 8, 5, 0.18),
+                (51, -8, 43, 17, 7, 0.26),
+                (65, -2, 69, 21, 9, 0.25),
+                (73, 10, 95, 19, 6, 0.08),
+                (74, 22, 118, 14, 5, -0.02),
+                (73, 26, 137, 13, 5, -0.04),
+                (73, 29, 161, 13, 5, -0.01),
+                (75, 33, 205, 13, 5, 0.02),
+                (75, 50, 269, 10, 4, 0.07),
+                (71, 57, 365, 5, 3, 0.1),
+                (61, 69, 450, 0.1, 0.2, -0.3),
+            ],
+            "Raven",
+        )
+        swept(
+            "Over ear",
+            [
+                (53, -13, 60, 7, 4, 0.16),
+                (70, -8, 87, 12, 6, 0.24),
+                (74, 6, 108, 11, 5, 0.14),
+                (73, 14, 122, 6, 4, 0.1),
+                (70, 15, 138, 4, 3, 0.04),
+                (66, 15.5, 152, 2.5, 2, 0.06),
+                (62, 13, 161, 0.1, 0.2, 0),
+            ],
+            "Silk",
+        )
+        binding = "Head"
+        # Fine hairs below the swept temple and two loose strands at
+        # the brow. Their tips follow different paths around the eye.
+        for j in range(3):
+            seam(
+                "Under temple",
+                [
+                    (s * x, y - j * 1.6, h - 1.6 * j, r)
+                    for x, y, h, r in [
+                        (68, -15, 110, 0.35),
+                        (67, -8, 122, 1.2),
+                        (63, -3, 130, 0.78),
+                        (61, -3, 138, 0.08),
+                    ]
+                ],
+                "Jet",
+                k=3,
+            )
+        seam(
+            "Flyaway",
+            [
+                (s * x, y, h, r)
+                for x, y, h, r in [
+                    (10, -43, 26, 0.1),
+                    (33, -70, 48, 0.62),
+                    (40, -80, 75, 0.84),
+                    (40, -79, 98, 0.71),
+                    (43, -68, 118, 0.49),
+                    (47, -56, 126, 0.04),
+                ]
+            ],
+            "Jet",
+            k=4,
+        )
+        seam(
+            "Temple wisp",
+            [
+                (s * x, y, h, r)
+                for x, y, h, r in [
+                    (50, -51, 78, 0.5),
+                    (58, -44, 105, 1.12),
+                    (56, -36, 132, 1.05),
+                    (53, -36, 152, 0.64),
+                    (45, -44, 166, 0.04),
+                ]
+            ],
+            "Jet",
+            k=4,
+        )
         fringe(
-            "Temple",
+            "Feathered bang",
             mirror(
                 [
-                    (4, -18, 17, 4, 4, 0),
-                    (35, -44, 37, 12, 10, 0.4),
-                    (57, -48, 68, 12, 11, 0.97),
-                    (68, -31, 93, 9, 12, 1.3),
-                    (72, 0, 112, 6, 9, 1.5),
-                    (73, 30, 123, 0.25, 0.25, 1.1),
+                    (14, -51, 37, 3, 3, 0.26),
+                    (32, -73, 63, 5, 4, 0.4),
+                    (38, -74, 91, 3.4, 4, 0.45),
+                    (40, -68, 114, 1.6, 2, 0.45),
+                    (45, -58, 129, 0.1, 0.1, 0.48),
                 ]
             ),
             "Jet",
-            60,
+            62,
         )
         fringe(
             "Cheek lock",
@@ -598,9 +745,9 @@ def hair():
                     (27, -54, 36, 9, 7, 0.3),
                     (45, -65, 61, 10, 6, 0.58),
                     (53, -58, 91, 7, 6, 0.6),
-                    (55, -48, 121, 5, 5, 0.72),
-                    (51, -43, 143, 2, 2, 0.6),
-                    (42, -48, 157, 0.1, 0.15, 0),
+                    (55, -40, 121, 5, 4.3, 0.72),
+                    (54, -32, 143, 3, 3, 0.6),
+                    (45, -36, 165, 0.1, 0.15, 0),
                 ]
             ),
             "Raven",
@@ -612,10 +759,10 @@ def hair():
                 [
                     (40, -49, 44, 3, 4, 0.5),
                     (58, -52, 77, 7, 5, 0.86),
-                    (60, -41, 102, 4, 6, 0.98),
-                    (59, -32, 136, 2.1, 2, 0.83),
-                    (54, -33, 150, 1.2, 1.5, 1),
-                    (46, -41, 165, 0.1, 0.1, 0.3),
+                    (60, -35, 102, 3.8, 4, 0.98),
+                    (61, -23, 134, 1.4, 1.6, 0.83),
+                    (55, -23, 156, 0.8, 0.7, 1),
+                    (41.5, -32, 176, 0.1, 0.1, 0.3),
                 ]
             ),
             "Jet",
@@ -642,11 +789,11 @@ def hair():
                 (s * x, y, h, r)
                 for x, y, h, r in [
                     (72, 28, 135, 0.6),
-                    (79, 29, 205, 2.1),
-                    (91, 25, 301, 2.6),
-                    (110, 35, 393, 2.2),
-                    (113, 49, 445, 1.6),
-                    (103, 64, 477, 0.15),
+                    (79, 37, 205, 2.1),
+                    (83, 47, 301, 2.6),
+                    (94, 35, 393, 2.2),
+                    (98, 45, 445, 1.6),
+                    (88, 68, 477, 0.15),
                 ]
             ],
             1,
@@ -773,261 +920,188 @@ def stats():
     print("TOTAL", nf, nt)
 
 
-# Heights follow front.png and depth follows side.png with shoulder at y=5.
-coat_stations = [
-    (213, 37, 35, 5),
-    (219, 56, 43, 4),
-    (228, 84, 55, 3),
-    (234, 96, 58, 3),
-    (255, 96, 64, 0),
-    (286, 92, 74, -9),
-    (308, 88, 77, -15),
-    (325, 84, 75, -18),
-    (362, 72, 63, -19),
-    (400, 66, 53, -25),
-    (420, 69, 55, -23),
-    (455, 84, 69, -17),
-    (501, 103, 81, -12),
-    (536, 115, 87, -10),
-    (551, 117, 88, -10),
-    (555, 116, 87, -10),
+# Each station describes the red panel from centre to armhole. The opening
+# angle closes at the collar and again below the arm, joining front to back.
+# Height, half width, depth, centre, angle (degrees).
+knit = [
+    (232, 31, 31, 5, 90),
+    (234, 34, 33, 5, 68),
+    (240, 42, 38, 5, 54),
+    (251, 55, 43, 4, 48),
+    (267, 67, 50, 2, 47),
+    (285, 75, 58, -1, 50),
+    (304, 81, 66, -6, 56),
+    (321, 84, 70, -10, 64),
+    (333, 84, 71, -11, 76),
+    (338, 84, 71, -11, 90),
+    (351, 83, 70, -12, 90),
+    (367, 78, 65, -13, 90),
+    (387, 70, 57, -13, 90),
+    (406, 66, 53, -13, 90),
+    (417, 65, 52, -13, 90),
+    (428, 67, 53, -13, 90),
+    (436, 65, 51, -13, 90),
+    (443, 63, 49, -13, 90),
 ]
-coat_curve = spline(coat_stations, 3).T
 
 
-def surface(x, h):
-    hh, w, d, y = coat_curve
-    w, d, y = [np.interp(h, hh, a) for a in [w, d, y]]
-    return y - d * max(0, 1 - (abs(x) / w) ** 2.32) ** (1 / 2.32)
-
-
-def panel(name, points, mat, edge="Fold", div=9, steps=3):
-    # Ruled panel between two piecewise-linear edges on the coat.
-    grid = []
-    for row, nxt in pairwise(points):
-        for t in np.arange(steps) / steps:
-            a, b, h, ofs = np.array(row) * (1 - t) + np.array(nxt) * t
-            grid.append([(x, surface(x, h) - ofs * 0.55, h) for x in np.linspace(a, b, div)])
-    a, b, h, ofs = points[-1]
-    grid.append([(x, surface(x, h) - ofs * 0.55, h) for x in np.linspace(a, b, div)])
-    # Back the lapels with fabric down to the wool surface in profile.
-    outline = [p[0] for p in grid] + grid[-1][1:] + [p[-1] for p in grid[-2::-1]] + grid[0][-2::-1]
-    rows(name, grid, mat, False, False)
-    rows(
-        "Facing",
-        [outline, [(x, surface(x, z) + 0.55, z) for x, y, z in outline]],
-        mat,
-        False,
-        False,
-        False,
-    )
-    if edge:
-        seam(
-            "Piping",
-            [
-                (x, y - 0.3, z)
-                for x, y, z in ([p[0] for p in grid] + grid[-1][1:] + [p[-1] for p in grid[-2::-1]])
-            ],
-            edge,
-            0.72,
-            1,
-        )
-
-
-def coat():
+def upper():
     global section, binding
-    section, binding = "Winter coat", "torso"
-    loft(
-        "Princess coat",
-        coat_stations,
-        "Wool",
-        56,
-        3,
-        2 / 2.32,
-        lambda x, y, h, t: (x, y, h - 6 * sin(t) ** 2 * max(0, (h - 490) / 65)),
-    )
-    # Rolled knitted collar with vertical ribs
-    neck = [
-        (197, 29, 31, 5),
-        (199, 33, 33, 5),
-        (205, 34, 35, 4),
-        (216, 32, 42, 2),
-        (232, 34, 56, -4),
-        (238, 34, 60, -5),
-        (240, 32, 60, -5),
-    ]
-    loft("Rollneck", neck, "Cashmere", 56, 2)
-    for t in np.arange(26) * TAU / 26:
-        seam(
-            "Collar rib",
-            [(w * sin(t), y - d * cos(t) - 0.1, h) for h, w, d, y in neck],
-            "Linen",
-            0.48,
-            2,
-        )
-    seam(
-        "Rollneck edge",
-        [(33.5 * sin(t), -5 - 60 * cos(t), 239) for t in np.linspace(-1.2, 1.2, 24)],
-        "Seam",
-        0.64,
-        1,
-    )
-    panel(
-        "Merino bib",
-        [(-30, 30, 215, 2), (-33, 33, 231, 2), (-31, 31, 248, 2), (-19, 19, 274, 2), (-1, 1, 308, 2)],
-        "Cashmere",
-        None,
-        16,
-        6,
-    )
-    for i in range(-4, 5):
-        x = i * 6.6
-        seam(
-            "Rib knit",
-            [(x, surface(x, h) - 1.32, h) for h in np.linspace(216, 305 - abs(x) * 2.24, 22)],
-            "Linen",
-            0.48,
-            1,
-        )
-    for s in (-1, 1):
-        panel(
-            "Collar leaf",
-            [
-                (25 * s, 29 * s, 214, 4),
-                (26 * s, 51 * s, 225, 4),
-                (31 * s, 68 * s, 253, 4),
-                (47 * s, 67 * s, 255, 4),
-            ],
-            "Lapels",
-            None,
-            11,
-            8,
-        )
-        p = [(29, 214), (51, 225), (68, 253), (67, 255), (45, 254)]
-        p = [np.array(a) * (1 - t) + np.array(b) * t for a, b in pairwise(p) for t in np.arange(6) / 6]
-        seam("Collar stay", [(s * x, surface(x, z) - 2.6, z) for x, z in p], "Fold", 0.86, 1)
-        end = (14, 336) if s < 0 else (5, 320)
-        panel(
-            "Notched lapel",
-            [
-                (s * 30, s * 31, 239, 6),
-                (s * 25, s * 47, 252, 6),
-                (s * 17, s * 65, 268, 6),
-                (s * 4, s * 33, 298, 5.5),
-                (end[0] - 0.5, end[0] + 0.5, end[1], 5),
-            ],
-            "Lapels",
-            "Fold",
-            10,
-            5,
-        )
-        p = [(83, 270), (69, 289), (56, 314), (49, 349), (47, 397), (54, 445), (65, 499), (73, 551)]
-        path = spline(p, 5)
-        seam("Princess seam", [(s * x, surface(x, h) - 0.36, h) for x, h in path], "Seam", 0.53, 1)
-        # Welt pocket
+    section, binding = "Knit and belt", "torso"
+    # Use the same samples for the narrow welt, the ribbed body, and the
+    # armhole of the skin mesh so they stay together throughout the motion.
+    stations = spline(knit, 2)
+    opening = 18
+    edges = []
+    for face in (-1, 1):
         grid = []
-        for h in (454, 456, 459, 462, 464):
-            grid.append(
-                [
-                    (s * x, surface(x, z) - 1.5, z)
-                    for x in np.linspace(38, 80, 11)
-                    for z in [h - (x - 38) * 0.073]
-                ]
+        for h, w, d, y, angle in stations:
+            # Let the outside ribs gradually wrap around the body. The centre
+            # stitches should not turn abruptly at the bottom of the opening.
+            fan = np.interp(
+                h, [232, 247, 267, 285, 305, 323, 342, 390, 442], [52, 47, 47, 49, 54, 59, 64, 69, 72]
             )
-        rows("Welt pocket", grid, "Lapels", False, False)
-        for j in [0, 2, -1]:
-            seam("Welt", grid[j], "Fold" if j != 2 else "Seam", 0.68, 1)
-        for j in (0, -1):
-            seam("Bar tack", [line[j] for line in grid], "Fold", 0.68, 1)
-    seam("Overlap", [(14, surface(14, h) - 0.54, h) for h in np.linspace(335, 554, 32)], "Fold", 1, 1)
-    for h in (345, 400, 455):
-        y = surface(0, h) + 1
-        seam("Buttonhole", [(-14, y - 1, h), (1, y - 1, h)], "Fold", 1, 1)
-        orb("Horn button", (0, y - 4, h), (8.4, 4, 8.4), "Leather", 20, 10)
-        tube(
-            "Button rim",
-            [(6 * cos(t), y - 7, h + 6 * sin(t)) for t in np.linspace(0, TAU, 17)],
-            0.76,
-            "Sole",
-            5,
-            1,
-        )
-        for j in [-1, 1]:
-            orb("Thread", (j * 1.7, y - 8, h), (1, 0.5, 1), "Sole", 8, 4)
-    seam(
-        "Coat hem",
-        [
-            (x, y, h)
-            for t in np.linspace(0, TAU, 97)
-            for x, y, h in [
-                (
-                    116.8 * signpow(sin(t), 2 / 2.32),
-                    -10 - 87.8 * signpow(cos(t), 2 / 2.32),
-                    554 - 6 * sin(t) ** 2,
-                )
-            ]
-        ],
-        "Fold",
-        0.82,
-        1,
-    )
-    for s, side in pose_sides:
-        binding = "arm" + side
-        profile = [
-            (65, 20, 23, 4, 262),
-            (79, 37, 38, 4, 265),
-            (96, 41, 39, 5, 267),
-            (111, 39, 37, 5, 267),
-            (130, 36, 34, 4, 268),
-            (153, 34, 31, 3, 269),
-            (198, 31, 29, 2, 270),
-            (226, 30, 28, 1, 270),
-            (239, 30, 29, 0, 270),
-            (255, 29, 28, 0, 270),
-            (268, 31, 29, 0, 270),
-            (284, 31, 29, 0, 270),
-            (372, 29, 27, 0, 271),
-            (410, 29, 27, 0, 271),
-            (413, 28, 26, 0, 271),
-        ]
-        grid = []
-        for x, ry, rz, y, h in spline(profile, 3):
             ring = []
-            for t in np.arange(28) * TAU / 28:
-                # Slight diagonals in the wool at the elbow and shoulder
-                fold = sum(
-                    amp * exp(-(((x - peak - slope * sin(t)) / sigma) ** 2))
-                    for amp, peak, slope, sigma in [
-                        (3, 120, -21, 5),
-                        (-2, 130, -22, 6),
-                        (2, 149, -16, 6),
-                        (-2.5, 168, -18, 9),
-                        (1.8, 231, 11, 5),
-                        (-1.5, 247, 12, 4),
-                        (1.5, 259, 9, 5),
+            for i in range(-6, 7):
+                # Closely spaced vertices either side of a knitted valley.
+                for u, groove in [(-0.5, 0), (-0.09, 0.09), (-0.031, 0.24), (0.031, 0.24), (0.09, 0.09)]:
+                    a = (i + u) / 6.5
+                    t = a * radians(fan + (angle - fan) * a**6)
+                    g = groove * (1 + 0.18 * cos(t * 8 + h * 0.082))
+                    ripple = ease(h, 394, 427) * 0.48 * sin(0.26 * h + 4 * t)
+                    ring.append(((w - g + ripple) * sin(t), y + face * (d - g + ripple) * cos(t), h))
+            ring.append((w * sin(radians(angle)), y + face * d * cos(radians(angle)), h))
+            grid.append(ring)
+        panel = rows("Ribbed knit", grid if face < 0 else grid[::-1], "Garnet", False, False)
+        panel.data.materials.append(mats["Rib"])
+        for poly in panel.data.polygons:
+            if poly.index % 5 == 2:
+                poly.material_index = 1
+        edges.append([line[-1] for line in grid[: opening + 1]])
+
+    for s, side in pose_sides:
+        loop = [(s * x, y, h) for x, y, h in edges[0] + edges[1][-2:0:-1]]
+        section, binding = "Knit and belt", "torso"
+        tube("Navy armhole" + side, loop + loop[:1], 3.5, "Navy", 10, 1)
+        bare_arm(s, side, loop)
+
+    section, binding = "Knit and belt", "torso"
+    # The front of the collar sits slightly lower than the nape.
+    collar = [
+        (205, 28, 29, 5),
+        (206, 29, 30, 5),
+        (212, 29, 30, 5),
+        (213, 28.6, 29.6, 5),
+        (225, 29, 30, 5),
+        (230, 31, 32, 5),
+        (230.5, 32, 35, 5),
+        (236, 34, 40, 5),
+        (237, 33, 39, 5),
+    ]
+    band = loft("Mock neck", collar, "Garnet", 56, 1, warp=lambda x, y, h, t: (x, y, h + 3 * cos(t)))
+    band.data.materials.append(mats["Navy"])
+    for p in band.data.polygons:
+        if p.index // 56 not in (2, 3, 4):
+            p.material_index = 1
+
+    loft(
+        "Leather belt",
+        [(434, 66, 53, -13), (436, 68, 55, -13), (454, 69.5, 56, -13), (457, 68.5, 55, -13)],
+        "Onyx",
+        64,
+        2,
+    )
+    for s in (-1, 1):
+        for phi in (0.66, 1.34, 2.48):
+            tabs = []
+            for h, w, d in [(435, 69, 56), (456, 70.5, 57)]:
+                tabs.append(
+                    [
+                        (s * w * sin(t), -13 - d * cos(t), h)
+                        for t in np.linspace(phi - 0.044, phi + 0.044, 5)
                     ]
                 )
-                ring.append((s * x, y - (ry + fold) * cos(t), h + (rz + fold) * sin(t)))
-            grid.append(ring)
-        rows("Sleeve" + side, grid, "Wool")
-        for ring in (grid[6], grid[-2]):
-            seam("Sleeve topstitch", ring + [ring[0]], "Seam", 0.67, 1)
-        tube(
-            "Knit cuff" + side,
-            [(s * x, 0, 267, r) for x, r in [(408, 20), (411, 21), (419, 20), (421, 18)]],
-            1,
-            "Cashmere",
-            24,
-            2,
+            rows("Belt keeper", tabs, "Keeper", False, False)
+    # Four rounded corners around an open centre.
+    frame = []
+    for j, (x, h) in enumerate([(9.5, 453.5), (-9.5, 453.5), (-9.5, 437.5), (9.5, 437.5)]):
+        frame.extend(
+            [
+                (x + 1.5 * cos(t), -70, h + 1.5 * sin(t))
+                for t in np.linspace(j * pi / 2, (j + 1) * pi / 2, 4)
+            ]
         )
-        for t in np.arange(16) * TAU / 16:
-            seam(
-                "Cuff rib",
-                [(s * x, -r * cos(t), 267 + r * sin(t)) for x, r in [(412, 21), (419, 20)]],
-                "Linen",
-                0.52,
-                1,
+    tube("Square brass buckle", frame + frame[:1], 1.6, "Gold", 8, 1, 1, (0, 1, 0))
+    tube("Pin", [(-11, -70, 445.5), (-5, -70, 445.5)], 0.93, "Gold")
+
+
+def bare_arm(s, side, loop):
+    """Continuous surface from the bodice over the deltoid to the knuckles."""
+    global section, binding
+    section, binding = "Arms", "arm" + side
+    # The bottom of each ring returns towards the armpit. Blend from the
+    # actual opening to the oval of the upper arm, then to a flatter wrist.
+    profile = [
+        # x, half-depth, half-height, y, h, offset towards torso at bottom
+        (85, 29, 31, 4, 275, 5),
+        (97, 28.5, 28, 4, 271, 3),
+        (111, 28, 27, 4, 270, 2),
+        (128, 27, 25.6, 4, 270, 0),
+        (149, 25, 24, 3, 270, 0),
+        (177, 24.5, 23.5, 2, 270, 0),
+        (210, 22, 21, 1, 269, 0),
+        (233, 19, 18.5, 1, 269, 0),
+        (247, 18.5, 17.5, 1, 270, 0),
+        (263, 20, 19, 0, 270, 0),
+        (282, 21.5, 20, 0, 269, 0),
+        (307, 20.7, 19, 0, 268, 0),
+        (345, 17.6, 15.8, 0, 267, 0),
+        (384, 15.4, 12.6, 0, 266, 0),
+        (408, 14.5, 10.8, 0, 266, 0),
+        (420, 15, 10.4, 0, 266, 0),
+        (430, 17, 11.5, 0, 266, 0),
+        (445, 23, 14, 0, 267, 0),
+        (462, 26, 14, 0, 267, 0),
+        (474, 25, 11, 1, 266, 0),
+        (483, 22, 8, 1, 265, 0),
+    ]
+    grid = [loop]
+    for x, ry, rz, y, h, inset in spline(profile, 2):
+        ring = []
+        for t in np.arange(len(loop)) * TAU / len(loop):
+            exponent = 1 - 0.2 * ease(x, 375, 445)
+            ring.append(
+                (
+                    s * (x + inset * cos(t)),
+                    y - ry * signpow(sin(t), exponent),
+                    h - rz * signpow(cos(t), exponent),
+                )
             )
+        grid.append(ring)
+    shoulder = []
+    for edge, pit, cap in zip(*grid[:3]):
+        p, q, r = map(np.array, (edge, pit, cap))
+        mid = p * 0.57 + q * 0.43
+        mid[2] -= 0.6
+        mid[0] += s * 3 * ease(p[2], 324, 338)
+        shoulder.append(spline([p, mid, q, r], 3)[:6])
+    grid = list(zip(*shoulder)) + grid[1:]
+    # Relax the transition loops without moving the sewn edge or the wrist.
+    grid = np.array(grid)
+    for _ in range(3):
+        segment = grid[1:12]
+        segment[:] = 0.36 * segment + 0.16 * (
+            grid[:11] + grid[2:13] + np.roll(segment, 1, axis=1) + np.roll(segment, -1, axis=1)
+        )
+    ob = rows("Shoulder to palm" + side, grid, "Porcelain", True, False)
+    # Close the end underneath the fingers, and orient mirrored faces.
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    bm.faces.new(list(bm.verts)[-len(loop) :])
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(ob.data)
+    bm.free()
 
 
 def hands():
@@ -1035,25 +1109,6 @@ def hands():
     section = "Hands"
     for s, side in pose_sides:
         binding = "Hand" + side
-        grid = []
-        for x, w, d, y, h in spline(
-            [
-                (414, 15, 10, 0, 266),
-                (426, 16, 11, 0, 266),
-                (445, 23, 14, 0, 267),
-                (462, 26, 14, 0, 267),
-                (474, 25, 11, 1, 266),
-                (483, 22, 8, 1, 265),
-            ],
-            2,
-        ):
-            grid.append(
-                [
-                    (s * x, y + w * signpow(cos(t), 0.8), h + d * signpow(sin(t), 0.8))
-                    for t in np.arange(18) * TAU / 18
-                ]
-            )
-        rows("Palm" + side, grid, "Porcelain")
         for j, (y, length, r) in enumerate([(-17, 60, 6.5), (-4, 65, 6.7), (9, 59, 6.2), (21, 47, 5.1)]):
             pts = [
                 (s * (477 + length * t), y * (0.93 + t * 0.33), 265 + t * 2 + t * t * 3 + j * 0.8, r * a)
@@ -1101,11 +1156,12 @@ def lower():
     global section, binding
     section, binding = "Skirt", "skirt"
     grid = []
-    pleats = 16
+    pleats = 12
     for h, w, d, y, amp in spline(
         [
-            (449, 69, 50, -12, 2),
-            (497, 89, 65, -12, 2),
+            (447, 66, 53, -13, 0.6),
+            (461, 70, 56, -13, 0.8),
+            (497, 88, 66, -12, 1.3),
             (530, 102, 75, -10, 3),
             (553, 111, 81, -9, 5),
             (585, 120, 88, -7, 8),
@@ -1115,8 +1171,10 @@ def lower():
             (780, 171, 119, -2, 17),
             (820, 181, 128, -1, 19),
             (866, 192, 138, -1, 21),
-            (889, 195, 140, 0, 22),
-            (893, 195, 140, 0, 22),
+            (889, 196, 143, 0, 22),
+            (921, 199, 149, 0, 24),
+            (946, 201, 154, 0, 25),
+            (950, 201, 154, 0, 25),
         ],
         2,
     ):
@@ -1130,33 +1188,32 @@ def lower():
                 (0.77, 0.045),
                 (0.79, 0.09),
                 (0.772, 0.94),
-                (0.82, 1),
-                (0.94, 0.62),
+                (0.81, 1),
+                (0.96, 0.48),
                 (0.99, 0.18),
             ]:
                 t = (i + u + 0.12) * TAU / pleats
                 fold = amp * (f + 0.025 * sin(3 * t))
-                hem = max(0, (h - 680) / 213) * (-7 * sin(t) ** 2 - 5 * f)
+                hem = max(0, (h - 680) / 213) * (-5 * sin(t) ** 2 - 12 * sin(2 * t) ** 2 - 5 * f)
                 ring.append(((w - fold) * sin(t), y - (d - fold) * cos(t), h + hem))
         grid.append(ring)
     skirt = rows("Knife pleats", grid, "Pleats", True, False)
-    skirt.data.materials.append(mats["Hem"])
+    skirt.data.materials.append(mats["Inside pleat"])
     for p in skirt.data.polygons:
-        if p.index % 10 in (5, 6):
+        if p.index % 10 in (5, 6, 7):
             p.material_index = 1
             p.use_smooth = False
     seam("Turned hem", grid[-1] + grid[-1][:1], "Hem", 1, 1)
-    section = "Boots and tights"
+    section = "Boots and legs"
     for s, side in pose_sides:
         binding = "leg" + side
         loft(
-            "Tights" + side,
+            "Leg" + side,
             [
                 (h, w, d, y, s * x)
                 for h, w, d, y, x in [
-                    (481, 43, 50, -6, 46),
-                    (532, 50, 61, -6, 50),
-                    (626, 49, 60, -5, 52),
+                    (616, 42, 49, -6, 52),
+                    (652, 44, 51, -6, 54),
                     (736, 34, 40, -9, 60),
                     (796, 30, 35, -13, 63),
                     (820, 30, 34, -14, 64),
@@ -1170,7 +1227,7 @@ def lower():
                     (1157, 19, 21, -5, 76),
                 ]
             ],
-            "Hosiery",
+            "Porcelain",
             24,
             3,
         )
@@ -1288,7 +1345,7 @@ def weights(tag, x, y, h):
     if tag == "neck":
         return pair("Neck", "Head", ease(h, 204, 168))
     if tag == "hair":
-        v = ease(h, 135, 315)
+        v = ease(h, 132, 245)
         return pair("Head", "Chest", v)
     if tag == "torso":
         if h < 404:
@@ -1300,9 +1357,13 @@ def weights(tag, x, y, h):
         return pair("Hips", "Skirt", ease(h, 478, 579))
     if tag.startswith("arm"):
         side = tag[-2:]
-        if abs(x) < 150:
-            return pair("Chest", "UpperArm" + side, ease(abs(x), 66, 121))
-        return pair("UpperArm" + side, "Forearm" + side, ease(abs(x), 210, 288))
+        if abs(x) < 155:
+            k = ease(h, 242, 298)
+            t = ease(abs(x), 61 + k * 23, 126 + k * 9)
+            return pair("Chest", "UpperArm" + side, t)
+        if abs(x) > 370:
+            return pair("Forearm" + side, "Hand" + side, ease(abs(x), 395, 443))
+        return pair("UpperArm" + side, "Forearm" + side, ease(abs(x), 219, 278))
     if tag.startswith("leg"):
         side = tag[-2:]
         if h < 705:
@@ -1321,7 +1382,7 @@ def seated_pleats():
     # front/back depth, front/back height
     section_map = np.array(
         [
-            (547, 109, 80, -9, 108, -77, 31, 463, 595),
+            (547, 109, 80, -9, 108, -77, 59, 463, 595),
             (585, 120, 88, -7, 114, -109, -36, 466, 612),
             (625, 131, 94, -6, 118, -154, -87, 480, 628),
             (680, 146, 103, -4, 119, -211, -152, 502, 640),
@@ -1329,7 +1390,8 @@ def seated_pleats():
             (780, 171, 119, -2, 120, -321, -251, 550, 657),
             (820, 182, 129, -2, 121, -346, -252, 588, 666),
             (858, 190, 137, -1, 124, -358, -252, 636, 677),
-            (893, 195, 140, 0, 127, -364, -261, 700, 704),
+            (893, 195, 140, 0, 127, -364, -243, 692, 704),
+            (950, 201, 154, 0, 130, -377, -249, 749, 756),
         ]
     )
     mm = spline(section_map, 4).T
@@ -1368,7 +1430,7 @@ def grips(arm):
         hand["Grip"] = 0.0
         hand.id_properties_ui("Grip").update(min=0.0, max=1.0)
         for ob in groups["Hands"].objects:
-            if bindings[ob] != hand.name or ob.name.startswith("Palm"):
+            if bindings[ob] != hand.name:
                 continue
             ob.shape_key_add(name="Basis")
             key = ob.shape_key_add(name="Grip")
@@ -1570,11 +1632,12 @@ def guides():
 
     # Image empties only appear on axis in orthographic viewport, behind meshes.
     for view, cx, top, bottom, rot in [
-        ("front", 627, 12, 1238, (pi / 2, 0, 0)),
-        ("side", 627, 9, 1233, (pi / 2, 0, pi / 2)),
+        ("front", 284, 9, 1015, (pi / 2, 0, 0)),
+        ("side", 759, 9, 1015, (pi / 2, 0, pi / 2)),
     ]:
-        img = bpy.data.images.load(str(ART / f"{view}.png"))
-        img.pack()
+        img = bpy.data.images.load(str(REFERENCE), check_existing=True)
+        if not img.packed_file:
+            img.pack()
         scale = 1.65 / (bottom - top)
         ob = bpy.data.objects.new("Guide | " + view, None)
         groups["Guides"].objects.link(ob)
@@ -1632,18 +1695,83 @@ def render_tests(use_eevee=False):
     proof("turn", [0, 45, 90, 180], 1050, 625, 1300)
     scene.frame_set(97)
     proof("standing", [0, 90, 180], 960, 625, 1280)
-    proof("portrait", [0, 45, 90], 450, 124, 246)
-    for frame, angle in [(25, 73), (49, 36), (73, 0)]:
+    proof("portrait", [0, 90], 690, 124, 246)
+    for frame, angle in [(25, 68), (49, -22), (73, 0)]:
         scene.frame_set(frame)
-        proof(f"pose{frame}_", [angle], 760, 625 if frame == 73 else 500, 1300 if frame == 73 else 1050)
+        proof(f"pose{frame}_", [angle], 960, 625 if frame == 73 else 505, 1300 if frame == 73 else 1050)
+
+
+def sheets(out):
+    """Assemble unretouched renders at matching scales alongside the source."""
+    from subprocess import check_output
+
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+    out.mkdir(exist_ok=True, parents=True)
+    font = ImageFont.truetype(check_output(["fc-match", "-f", "%{file}", "Noto Sans CJK JP"]).decode(), 28)
+    paper, ink, line = "#f4f5f8", "#222d47", "#d4dae3"
+
+    def label(canvas, x, y, title):
+        ImageDraw.Draw(canvas).text((x, y), title, fill=ink, font=font, anchor="mm")
+
+    def save(canvas, path):
+        canvas.save(path, quality=96, subsampling=0)
+
+    def read(stem):
+        return Image.open(WORK / (stem + ".png")).convert("RGBA")
+
+    def place(canvas, img, x, y):
+        canvas.paste(img, (x - img.width // 2, y - img.height // 2), img)
+
+    sizes = (970, 750, 380, 970)
+    turn = Image.new("RGB", (sum(sizes), 1110), paper)
+    for i, title in enumerate(["正面", "斜め", "横", "後ろ"]):
+        x = sum(sizes[:i]) + sizes[i] // 2
+        place(turn, read(f"turn{i}"), x, 525)
+        label(turn, x, 1064, title)
+    save(turn, out / "minase3d_turn_v2.jpg")
+
+    # 1006 px in the original and 1226 units in the model represent 1.65 m.
+    ref = Image.open(REFERENCE).convert("RGB")
+    compare = Image.new("RGB", (2280, 1610), "white")
+    draw = ImageDraw.Draw(compare)
+    draw.rectangle((0, 0, 2279, 79), fill=paper)
+    label(compare, 570, 39, "水無瀬　／　参考の三面図")
+    label(compare, 1710, 39, "水無瀬　／　ノースリーブの 3D モデル")
+    for i, cx in enumerate((284, 759, 1253)):
+        figure = ref.crop((cx - 190, 0, cx + 190, 1024)).resize((348, 938), Image.Resampling.LANCZOS)
+        x = 190 + 380 * i
+        compare.paste(figure, (x - 174, 91))
+        place(compare, read(f"standing{i}"), x + 1140, 560)
+        if i < 2:
+            face = ref.crop((cx - 101, 0, cx + 101, 202)).resize((570, 570), Image.Resampling.LANCZOS)
+            compare.paste(face, (i * 570, 1040))
+            portrait = read(f"portrait{i}").resize((570, 570), Image.Resampling.LANCZOS)
+            place(compare, portrait, 1425 + i * 570, 1325)
+    draw.line((1140, 0, 1140, 1610), line, 2)
+    draw.line((0, 1040, 2280, 1040), line, 2)
+    save(compare, out / "minase3d_compare_v2.jpg")
+
+    poses = Image.new("RGB", (1740, 950), paper)
+    for i, (frame, title) in enumerate([(25, "運転"), (49, "横を向く"), (73, "左手を上げる")]):
+        img = read(f"pose{frame}_0")
+        img = ImageOps.contain(img.crop(img.getbbox()), (550, 820), Image.Resampling.LANCZOS)
+        x = 290 + 580 * i
+        place(poses, img, x, 443)
+        label(poses, x, 899, title)
+    save(poses, HERE / "minase_poses_v2.jpg")
 
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--preview", choices=["cycles", "eevee"], help="Render test plates after saving")
     args.add_argument("--load", action="store_true", help="Use an existing minase.blend for the test")
+    args.add_argument("--sheets", type=Path, metavar="DIR", help="Make v2 JPEG sheets from preview PNGs")
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
     opts = args.parse_args(argv)
+    if opts.sheets and not opts.preview:
+        sheets(opts.sheets)
+        return
     path = HERE / "minase.blend"
     global scene
     if opts.load:
@@ -1654,7 +1782,7 @@ def main():
         palette()
         head()
         hair()
-        coat()
+        upper()
         hands()
         lower()
         stats()
@@ -1669,6 +1797,8 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
     if opts.preview:
         render_tests(opts.preview == "eevee")
+    if opts.sheets:
+        sheets(opts.sheets)
 
 
 if __name__ == "__main__":

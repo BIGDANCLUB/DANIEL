@@ -1,0 +1,148 @@
+# Each station describes the red panel from centre to armhole. The opening
+# angle closes at the collar and again below the arm, joining front to back.
+# Height, half width, depth, centre, angle (degrees).
+knit = [
+    (232, 31, 31, 5, 90),
+    (234, 34, 33, 5, 68),
+    (240, 42, 38, 5, 54),
+    (251, 55, 43, 4, 48),
+    (267, 67, 50, 2, 47),
+    (285, 75, 58, -1, 50),
+    (304, 81, 66, -6, 56),
+    (321, 84, 70, -10, 64),
+    (333, 84, 71, -11, 76),
+    (338, 84, 71, -11, 90),
+    (351, 83, 70, -12, 90),
+    (367, 78, 65, -13, 90),
+    (387, 70, 57, -13, 90),
+    (406, 66, 53, -13, 90),
+    (417, 65, 52, -13, 90),
+    (428, 67, 53, -13, 90),
+    (436, 65, 51, -13, 90),
+    (443, 63, 49, -13, 90),
+]
+
+
+def upper():
+    global section, binding
+    section, binding = "Knit and belt", "torso"
+    # Use the same samples for the narrow welt, the ribbed body, and the
+    # armhole of the skin mesh so they stay together throughout the motion.
+    stations = spline(knit, 2)
+    opening = 18
+    edges = []
+    for face in (-1, 1):
+        grid = []
+        for h, w, d, y, angle in stations:
+            ring = []
+            for i in range(-6, 7):
+                # Closely spaced vertices either side of a knitted valley.
+                for u, groove in [(-0.5, 0), (-0.09, 0.32), (-0.026, 0.76), (0.026, 0.76), (0.09, 0.32)]:
+                    a = (i + u) / 6.5
+                    t = a * radians(angle)
+                    g = groove * (1 + 0.18 * cos(t * 8 + h * 0.082))
+                    ripple = ease(h, 394, 427) * 0.95 * sin(0.26 * h + 4 * t)
+                    ring.append(((w - g + ripple) * sin(t), y + face * (d - g + ripple) * cos(t), h))
+            ring.append((w * sin(radians(angle)), y + face * d * cos(radians(angle)), h))
+            grid.append(ring)
+        panel = rows("Ribbed knit", grid if face < 0 else grid[::-1], "Garnet", False, False)
+        panel.data.materials.append(mats["Rib"])
+        for poly in panel.data.polygons:
+            if poly.index % 5 == 2:
+                poly.material_index = 1
+        edges.append([line[-1] for line in grid[:opening + 1]])
+
+    for s, side in pose_sides:
+        loop = [(s * x, y, h) for x, y, h in edges[0] + edges[1][-2:0:-1]]
+        tube("Navy armhole" + side, loop + loop[:1], 3.5, "Navy", 10, 1)
+        bare_arm(s, side, loop)
+
+    section, binding = "Knit and belt", "torso"
+    # The front of the collar sits slightly lower than the nape.
+    collar = [
+        (205, 28, 29, 5), (206, 29, 30, 5), (212, 29, 30, 5),
+        (213, 28.6, 29.6, 5), (225, 29, 30, 5), (230, 31, 32, 5),
+        (231, 32, 33, 5), (237, 33, 35, 5), (238, 32, 34, 5),
+    ]
+    band = loft("Mock neck", collar, "Garnet", 56, 1,
+                warp=lambda x, y, h, t: (x, y, h + 3 * cos(t)))
+    band.data.materials.append(mats["Navy"])
+    for p in band.data.polygons:
+        if p.index // 56 not in (2, 3, 4):
+            p.material_index = 1
+
+    loft("Leather belt", [(434, 66, 53, -13), (436, 68, 55, -13),
+         (454, 69.5, 56, -13), (457, 68.5, 55, -13)], "Onyx", 64, 2)
+    for s in (-1, 1):
+        for phi in (0.66, 1.34, 2.48):
+            tabs = []
+            for h, w, d in [(435, 69, 56), (456, 70.5, 57)]:
+                tabs.append([(s*w*sin(t), -13 - d*cos(t), h)
+                             for t in np.linspace(phi - 0.044, phi + 0.044, 5)])
+            rows("Belt keeper", tabs, "Keeper", False, False)
+    # Four rounded corners around an open centre.
+    frame = []
+    for j, (x, h) in enumerate([(9.5, 453.5), (-9.5, 453.5), (-9.5, 437.5), (9.5, 437.5)]):
+        frame.extend([(x + 1.5*cos(t), -70, h + 1.5*sin(t))
+                      for t in np.linspace(j*pi/2, (j+1)*pi/2, 4)])
+    tube("Square brass buckle", frame + frame[:1], 1.6, "Gold", 8, 1, 1, (0, 1, 0))
+    tube("Pin", [(-11,-70,445.5), (-5,-70,445.5)], 0.93, "Gold")
+
+
+def bare_arm(s, side, loop):
+    """Continuous surface from the bodice over the deltoid to the knuckles."""
+    global section, binding
+    section, binding = "Arms", "arm" + side
+    # The bottom of each ring returns towards the armpit. Blend from the
+    # actual opening to the oval of the upper arm, then to a flatter wrist.
+    profile = [
+        # x, half-depth, half-height, y, h, offset towards torso at bottom
+        (85, 33, 33, 4, 273, 5),
+        (97, 31, 30, 4, 270, 3),
+        (111, 29, 28, 4, 269, 2),
+        (128, 27, 26, 4, 269, 0),
+        (149, 25, 24, 3, 270, 0),
+        (177, 24.5, 23.5, 2, 270, 0),
+        (210, 22, 21, 1, 269, 0),
+        (233, 19, 18.5, 1, 269, 0),
+        (247, 18.5, 17.5, 1, 270, 0),
+        (263, 20, 19, 0, 270, 0),
+        (282, 21.5, 20, 0, 269, 0),
+        (307, 20.7, 19, 0, 268, 0),
+        (345, 17.6, 15.8, 0, 267, 0),
+        (384, 15.4, 12.6, 0, 266, 0),
+        (408, 14.5, 10.8, 0, 266, 0),
+        (420, 15, 10.4, 0, 266, 0),
+        (430, 17, 11.5, 0, 266, 0),
+        (445, 23, 14, 0, 267, 0),
+        (462, 26, 14, 0, 267, 0),
+        (474, 25, 11, 1, 266, 0),
+        (483, 22, 8, 1, 265, 0),
+    ]
+    grid = [loop]
+    for x, ry, rz, y, h, inset in spline(profile, 2):
+        ring = []
+        for t in np.arange(len(loop)) * TAU / len(loop):
+            exponent = 1 - 0.2 * ease(x, 375, 445)
+            ring.append((s*(x + inset * cos(t)), y - ry*signpow(sin(t), exponent),
+                         h - rz*signpow(cos(t), exponent)))
+        grid.append(ring)
+    shoulder = []
+    for edge, pit, cap in zip(*grid[:3]):
+        p, q, r = map(np.array, (edge, pit, cap))
+        mid = p * 0.57 + q * 0.43
+        mid[2] -= 1.8
+        mid[0] += s * 3 * ease(p[2], 324, 338)
+        shoulder.append(spline([p, mid, q, r], 3)[:6])
+    grid = list(zip(*shoulder)) + grid[1:]
+    ob = rows("Shoulder to palm" + side, grid, "Porcelain", True, False)
+    # Close the end underneath the fingers, and orient mirrored faces.
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    bm.faces.new(list(bm.verts)[-len(loop):])
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(ob.data)
+    bm.free()
+
+

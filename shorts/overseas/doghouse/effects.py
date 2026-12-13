@@ -6,19 +6,19 @@ from look import vec, rx, ry, rz
 from acting import mix, ease, between
 from yard import bowl
 
-
 BOWL = vec(0.324, -1.925, 0)
 TUBE = np.array(
     [
         BOWL + [0.104, 0.04, 0.016],
         BOWL + [0.182, 0.07, 0.018],
         BOWL + [0.315, 0.104, 0.019],
-        BOWL + [0.455, 0.147, 0.021],
-        BOWL + [0.526, 0.201, 0.024],
-        BOWL + [0.533, 0.368, 0.026],
-        BOWL + [0.552, 0.985, 0.027],
-        BOWL + [0.552, 2.26, 0.027],
-        BOWL + [0.552, 4.82, 0.027],
+        BOWL + [0.46, 0.136, 0.019],
+        BOWL + [0.674, 0.167, 0.019],
+        BOWL + [0.846, 0.238, 0.019],
+        BOWL + [0.976, 0.442, 0.019],
+        BOWL + [1.32, 1.09, 0.019],
+        BOWL + [1.78, 2.42, 0.019],
+        BOWL + [1.99, 4.82, 0.019],
     ]
 )
 
@@ -32,7 +32,7 @@ def props(sc, t, c, p, head, rig):
     white = sc.mat("f8fdff", "add4f6", 0.28, 91, lit=0.71)
     gleam = sc.mat("ffffff", width=0, lit=1, cast=False)
     F = c.floor
-    if t < 2.73 or t >= 158.95:
+    if t < 6 or (t >= 158.95 and not 166 <= t < 170):
         return
 
     def droplet(q, r):
@@ -60,52 +60,50 @@ def props(sc, t, c, p, head, rig):
                 n=8,
             )
 
-    if t < 6.21:
-        flow = ease(t, 2.73, 3.99)
-        k = ease(t, 3.64, 4.89)
-        mud = sc.mat("ae6334", "5f2d25", 0.34, 92, lit=0.55)
-        sc.oval(
-            (-1.92, 1.14 + 0.32 * flow, 0.008),
-            (0.34, 0.66 * flow + 0.01, 0.011),
-            water,
-            rz(-0.24),
-            n=32,
-        )
-        for j in range(12):
-            u = (j * 0.33 + t * 1.12) % 1
-            sc.oval(
-                (-1.98 + 0.31 * sin(j * 1.9), 0.98 + 1.06 * u * flow, 0.019),
-                (0.047, 0.009, 0.001),
-                gleam,
-                n=10,
-            )
-        if k > 0:
-            sc.oval((-2, 1.712, 0.018), (0.602 * k, 0.432 * k, 0.017), mud, n=32)
-            for j in range(22):
-                sc.oval(
-                    (-2 + 0.49 * k * cos(3 * j), 1.72 + 0.33 * k * sin(j * 3), 0.028),
-                    (0.14 * k, 0.12 * k, 0.015),
-                    mud,
-                    n=10,
-                )
-            if rig:
-                r, pos, a, _ = rig
-                for paw in r.paws.values():
-                    q = pos + rz(a) @ paw
-                    sc.oval(
-                        q + [0, -0.023, 0.026],
-                        (0.056 * k, 0.066 * k, 0.043 * k),
-                        mud,
-                        n=16,
+    if 8 <= t < 11.39 or 166 <= t < 168:
+        k = ease(t, 8.13, 9.48)
+        if k > 0.005:
+            center = p + [0.261, 0.621, F + 0.011 * k]
+            fabric = sc.mat("f56971", width=0.69, group=85, lit=0.64)
+            sc.box(center, (0.774 * k, 0.901 * k, 0.023 * k), fabric)
+            for side in (-1, 1):
+                for inset in (0, 0.032):
+                    sc.box(
+                        center + [(0.353 - inset) * side * k, 0, 0.012 * k],
+                        (0.012 * k, 0.897 * k, 0.004 * k),
+                        white,
                     )
-                    for i in range(3):
-                        sc.oval(
-                            q + [0.03 * (i - 1), -0.073, 0.032 + 0.013 * sin(i * 6)],
-                            (0.015, 0.019, 0.017),
-                            mud,
-                            n=8,
-                        )
-        return
+                    sc.box(
+                        center + [0, (0.416 - inset) * side * k, 0.012 * k],
+                        (0.775 * k, 0.017 * k, 0.004 * k),
+                        white,
+                    )
+        if t >= 166 and rig:
+            r, pos, yaw, _ = rig
+            for j in range(21):
+                point = pos + rz(yaw) @ (
+                    (r.head if j < 7 else r.shoulder)
+                    + [
+                        0.073 * sin(j * 2),
+                        0.043 * cos(j) if j < 7 else 0.14 * cos(j) - 0.12,
+                        0.102 if j < 7 else 0.114,
+                    ]
+                )
+                sc.oval(point, (0.044, 0.039, 0.028), white, n=10)
+    if 168 <= t < 170 or 95.19 < t < 98.73 or 98.73 <= t < 102.05:
+        # Use the same narrow gust twice, showing how far the snow travels.
+        sheltered = 95.19 < t < 98.73
+        for j in range(39):
+            u = ((t * 1.14) + 0.131 * j) % 1
+            y = -0.56 + u * (1.62 if sheltered else 1.17)
+            if 98.73 <= t < 102.05 and y > 0 and (c.flap[0] < 0.27 or j % 3):
+                continue
+            q = p + [
+                c.entry + 0.151 * sin(j * 4 + u * 2),
+                y,
+                0.264 + 0.109 * sin(3 * j + u * 8),
+            ]
+            sc.oval(q, (0.017, 0.025, 0.016), white, n=8)
     if 11.39 < t < 23.21:
         k = between(t, 11.42, 21.26, 1.48)
         wet = sc.mat("6a4246", "452e3c", 0.23, 81, lit=0.44)
@@ -144,9 +142,9 @@ def props(sc, t, c, p, head, rig):
     if 23.22 < t < 31.64:
         k = between(t, 23.23, 29.72, 1.24)
         if k > 0 and not c.section:
-            y = 0.61 + 1.12 * ease(t, 27.94, 29.7)
+            y = 0.61 + 0.606 * ease(t, 27.94, 29.7)
             q = p + [0, y, c.top + 0.096 - c.pitch * y]
-            sc.oval(q, (0.82 * k, 0.48 * k, 0.018), water, rx(-c.pitch), n=42)
+            sc.oval(q, (0.62 * k, 0.45 * k, 0.018), water, rx(-c.pitch), n=42)
             for j in range(4):
                 sc.oval(
                     q + [0.43 * k * cos(4 * j), 0.214 * k * sin(4 * j), 0.016],
@@ -163,10 +161,10 @@ def props(sc, t, c, p, head, rig):
         if 28.44 < t:
             for j in range(47):
                 u = (t * 1.05 + j * 0.379) % 1
-                y = 0.105 + 2.41 * u
-                a = max(0, y - 1.991)
+                y = 0.105 + 1.663 * u
+                a = max(0, y - 1.266)
                 q = p + [
-                    1.27 * sin(j * 12),
+                    0.68 * sin(j * 12),
                     y,
                     c.top + 0.097 - y * c.pitch - 3.93 * a * a,
                 ]
@@ -179,8 +177,8 @@ def props(sc, t, c, p, head, rig):
                 )
             if 29.07 < t < 31.42:
                 for i in range(3):
-                    y = 2.013
-                    q = p + [-1.23 + i * 0.52, y, c.top + 0.077 - y * c.pitch]
+                    y = 1.286
+                    q = p + [-0.662 + i * 0.542, y, c.top + 0.077 - y * c.pitch]
                     for j in range(8):
                         v = (t * 1.94 + j * 0.125 + 0.07 * i) % 1
                         pos = q + [0, 0.209 * v, -0.786 * v * v]
@@ -331,28 +329,13 @@ def props(sc, t, c, p, head, rig):
                 sc.mat("ffb312", "b16a23", 0.51, 94, lit=0.69),
                 rz(j + 5 * k) @ rx(0.21 * sin(j)),
             )
-    if 98.73 <= t < 102.05:
-        for i in range(39):
-            k = ease(t, 98.73 + 0.042 * i, 99.31 + 0.042 * i)
-            if k > 0:
-                sc.oval(
-                    p
-                    + [0.406 + 0.148 * sin(i * 4), 0.062 + 0.263 * abs(cos(i)), c.bed],
-                    (0.081 * k, 0.086 * k, 0.039 * k),
-                    white,
-                    n=12,
-                )
-        if head is not None and t > 100.49:
-            nose = head + rz(rig[2]) @ rig[0].axes[-1] @ vec(0, 0.158, -0.006)
-            q = nose + [0, 0, 0.47 * (1 - ease(t, 100.71, 101.43))]
-            sc.oval(q, (0.036, 0.032, 0.026), white, n=12)
     if 106.92 < t < 109.61:
         for i in range(26):
             k = (t * 1.32 + 0.137 * i) % 1
             sc.oval(
                 p
                 + [
-                    0.403 + 0.174 * sin(i),
+                    c.entry + 0.174 * sin(i),
                     -0.092 - 0.36 * (1 - k),
                     0.193 + 0.58 * (1 - k),
                 ],
@@ -361,7 +344,7 @@ def props(sc, t, c, p, head, rig):
                 n=8,
             )
             sc.oval(
-                p + [0.405 + 0.164 * sin(3 * i), -0.053, 0.134],
+                p + [c.entry + 0.164 * sin(3 * i), -0.053, 0.134],
                 (0.064, 0.047, 0.049),
                 white,
                 n=10,
@@ -398,14 +381,22 @@ def props(sc, t, c, p, head, rig):
                         n=10,
                     )
     if 129.83 < t < 132.88:
-        # The wrist stops beside the partition. The fingertips curve towards the wood.
+        # The soiled patch at the far end remains well beyond the fingertips.
+        for j in range(25):
+            sc.oval(
+                p + [-0.15 + 0.204 * sin(9 * j), 0.941 + 0.116 * cos(j), c.bed + 0.004],
+                (0.072, 0.027, 0.007),
+                sc.mat("996346", "714331", 0.25),
+                rz(j * 4),
+                n=8,
+            )
         k = between(t, 129.83, 132.88, 0.59)
-        x = 0.418 - (0.109 + 0.023 * sin(12 * t)) * k
-        q = p + [x, -0.424 + 0.773 * k, 0.356]
+        x = -0.048 - 0.029 * sin(t * 7) * k
+        q = p + [x, -0.424 + (0.773 + 0.044 * sin(8 * t)) * k, 0.356]
         rubber = sc.mat("38bfbb", "157e89", 0.73, 94, lit=0.54)
         cuff = sc.mat("eed7aa", "c3986d", 0.51)
         sc.cylinder(
-            p + [0.427, -1.72, 0.336],
+            p + [0.011, -1.72, 0.336],
             q + [0.052, -0.157, 0],
             0.093,
             sc.mat("39689e", "25335f", 0.75),
@@ -455,7 +446,7 @@ def props(sc, t, c, p, head, rig):
                 q + [0, -0.137, 0.039], (0.014, 0.004, 0.007), sc.mat("ffcb41", lit=1)
             )
             if t >= 143.6:
-                sc.line(TUBE, 0.008, sc.mat("2b2533", width=0.46))
+                sc.line(TUBE[:4], 0.008, sc.mat("413444", width=0.46))
                 u = ease(t, 143.83, 145.19)
                 tube = sc.mat("ffa433", "ae5c2e", 0.67, 80, lit=0.37)
                 for i, (a, b) in enumerate(zip(TUBE, TUBE[1:])):

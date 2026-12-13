@@ -1,11 +1,13 @@
 """Geometry checks on the actual animated skin and fitted hardware."""
 
-from film import WORK, DURATION, CHANGES, P, stage, camera, cue
+from film import HERE, WORK, DURATION, CHANGES, P, stage, camera, cue
 from effects import BOWL
+from edit import clip, cut_at
 from house import rod, CAP_HALF, RAMP_RUN, RAMP_RISE
 from look import vec, rx, rz
 import numpy as np
 import json
+import hashlib
 
 
 def sample_contact(sec, w=1080):
@@ -13,7 +15,7 @@ def sample_contact(sec, w=1080):
     c, p, rig, v, head = stage(t, w, inspect=True)
     base, tip = rod(c) if c.roof is not None else (None, None)
     result = {}
-    if 132.95 <= t <= 139.3:
+    if c.stay and base is not None:
         # Check rod jacket on its centreline, in wall and lid coordinates.
         shaft = np.linspace(base, tip, 101)[:-4]
         result["rod_wall"] = min(shaft[:, 0]) + c.width / 2 - 0.073 - 0.016
@@ -22,7 +24,8 @@ def sample_contact(sec, w=1080):
         result["rod_lid"] = (
             min(c.top - c.lining - 0.009 - c.pitch * local[:, 1] - local[:, 2]) - 0.011
         )
-        result["rod_divider"] = c.split - CAP_HALF - 0.016 - max(shaft[:, 0])
+        if c.divider:
+            result["rod_divider"] = c.split - CAP_HALF - 0.016 - max(shaft[:, 0])
         result["length"] = np.linalg.norm(tip - base)
     if v is None:
         return result, {}
@@ -42,7 +45,7 @@ def sample_contact(sec, w=1080):
     def rect(x0, x1, y0, y1):
         return np.maximum.reduce([x0 - x, x - x1, y0 - y, y - y1]).min()
 
-    if 6.17 < t < 158.95:
+    if not 158.95 <= t < 162:
         X = c.width / 2
         W = c.opening / 2
         L = 0.042 + (c.lining + 0.008 if c.lining else 0)
@@ -75,7 +78,7 @@ def sample_contact(sec, w=1080):
             on_ramp = (abs(x - c.entry) < W) & (y < 0) & (y >= -RAMP_RUN)
             ground[on_ramp] = RAMP_RISE * (1 + y[on_ramp] / RAMP_RUN)
         result["floor"] = min(z - ground)
-        if (102.05 <= t < 109.61 or 148.87 <= t < 153.16) and c.flap:
+        if c.flap:
             for index, (side, a) in enumerate(zip([-1, 1], c.flap)):
                 u = (
                     v - vec(c.entry + side * W / 2, 0.01, c.floor + c.sill + c.doorway)
@@ -84,10 +87,11 @@ def sample_contact(sec, w=1080):
                     [
                         abs(u[:, 0]) - W / 2 + 0.0025,
                         abs(u[:, 1]) - 0.006,
-                        abs(u[:, 2] + 0.31) - 0.304,
+                        abs(u[:, 2] + 0.31 * c.flap_length)
+                        - (0.31 * c.flap_length - 0.006),
                     ]
                 ).min()
-        if 49 <= t < 55.34:
+        if 49 <= t < 55.34 or 166 <= t < 168 or 9.48 <= t < 11.39:
             # Main frozen panel, before it slides out.
             result["blanket"] = np.maximum.reduce(
                 [abs(x - 0.261) - 0.387, abs(y - 0.621) - 0.4505, z - c.floor - 0.0225]
@@ -102,8 +106,6 @@ def sample_contact(sec, w=1080):
                 result["ice"] = np.min(d[radius < 0.1, 2], initial=1) - 0.092
             if 145.33 <= t:
                 result["tongue_water"] = np.min(d[radius < 0.1, 2], initial=1) - 0.084
-    if t < 5.92 or t > 164.53:
-        result["beam"] = 0.677 - np.max(v[y + P[1] > 1.609, 2], initial=0)
     if 158.95 <= t < 161.91:
         result["backdoor"] = 4.7 - max(y + P[1])
     pads = {}
@@ -127,6 +129,7 @@ def audit(seconds, w=1080):
         if (
             prev
             and sec - last < 0.08
+            and (clip(last) == clip(sec) or not cut_at(sec))
             and not any(cue(last) < q <= cue(sec) for q in CHANGES)
         ):
             row["drift"] = max(
@@ -168,7 +171,24 @@ if __name__ == "__main__":
     args = parser.parse_args()
     fps = args.fps
     count = round(DURATION * fps)
-    cache = WORK / "final_v2" / "contact"
+    # Never trust sample files from an older edit, rig or collision model.
+    inputs = [
+        "proof.py",
+        "edit.py",
+        "film.py",
+        "motion.py",
+        "dog.py",
+        "house.py",
+        "acting.py",
+        "timing.json",
+        "effects.py",
+        "look.py",
+        "raster.cpp",
+    ]
+    version = hashlib.sha256(
+        b"".join((HERE / name).read_bytes() for name in inputs)
+    ).hexdigest()[:12]
+    cache = WORK / "final_v3" / "contact" / version
     cache.mkdir(exist_ok=True, parents=True)
     jobs = [
         (i, min(count, i + 150), fps, cache, args.resume) for i in range(0, count, 150)
@@ -176,7 +196,31 @@ if __name__ == "__main__":
     with Pool(args.jobs) as pool:
         rows = [r for part in pool.imap(portion, jobs) for r in part]
     assert len(rows) == count
-    (WORK / f"final_v2/contact{fps}.json").write_text(json.dumps(rows))
+    (WORK / f"final_v3/contact{fps}.json").write_text(json.dumps(rows))
     for k in sorted(set().union(*rows)):
         values = [(r[k], round(r["time"], 3)) for r in rows if k in r]
         print(k, min(values), max(values), [s for n, s in values if n < -0.0001][:30])
+    solids = {
+        "wall",
+        "sill",
+        "lintel",
+        "floor",
+        "ceiling",
+        "blanket",
+        "divider",
+        "rim",
+        "ice",
+        "rod_lid",
+        "rod_wall",
+        "rod_divider",
+        "leaf0",
+        "leaf1",
+        "backdoor",
+    }
+    bad = [
+        (r["time"], k, v)
+        for r in rows
+        for k, v in r.items()
+        if (k in solids and v < -0.0001) or (k == "drift" and v > 0.0001)
+    ]
+    assert not bad, bad[:15]

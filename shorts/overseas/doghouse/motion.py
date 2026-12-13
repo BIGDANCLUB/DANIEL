@@ -39,7 +39,7 @@ def level(p):
     return walkway(p[:, 1], C.bed)
 
 
-def sample(t):
+def sample(t, route=track):
     # Soft acceleration and braking. Keep stepping through the brake.
     u = max(0, min(1, t / 3.86))
     b = 0.085
@@ -59,7 +59,7 @@ def sample(t):
     locked = {}
 
     def plant(at, front, side):
-        p, angle = track(at + (0.17 if front else -0.17))
+        p, angle = route(at + (0.17 if front else -0.17))
         p += rz(angle) @ vec(0.071 * side, 0, 0)
         p[2] = C.ground(p[1])
         return p, angle
@@ -79,7 +79,7 @@ def sample(t):
             angle = angle * (1 - k) + end * k
             start = (3.69 if front else 3.99) + 0.11 * (side == 1)
             reach = smooth((t - start) / 0.36)
-            target, final = track(LENGTH)
+            target, final = route(LENGTH)
             target += rz(final) @ vec(
                 (0.068 if front else 0.103) * side, 0.291 if front else -0.071, 0
             )
@@ -91,9 +91,9 @@ def sample(t):
             tilt = atan(RAMP_RISE / RAMP_RUN) if -RAMP_RUN < feet[key][1] < 0 else 0
             pads[key] = rx(tilt) @ rz(angle)
             locked[key] = reach == 1 or (interval <= 0 and reach == 0)
-    hip, A = track(d - 0.164)
-    shoulder, B = track(d + 0.148)
-    head, D = track(d + 0.239)
+    hip, A = route(d - 0.164)
+    shoulder, B = route(d + 0.148)
+    head, D = route(d + 0.239)
     bounce = 0.005 * sin(4 * pi * stride) * smooth(t / 0.28) * (1 - shoulder_fall)
     hip[2] += 0.209 - 0.101 * hip_fall + bounce
     shoulder[2] += 0.224 - 0.109 * shoulder_fall - bounce + 0.002 * rest * sin(t * 6)

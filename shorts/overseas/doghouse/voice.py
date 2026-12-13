@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from tts_gemini import _request, _tts, _write
 
 TC = dict(model="gemini-3.8-flash-tts", voice="Orus")
-BREAKS = [0, 9, 19, 29, 38, 47, 55, len(LINES)]
+BREAKS = [0, 7, 15, 22, 28, 36, 44, 54, 59, len(LINES)]
 RATE = 24000
 
 
@@ -38,6 +38,7 @@ def hear(path):
 
 def check(text, heard):
     # Keep raw transcripts on disk. Compare alternate spellings of the same sound alike.
+    heard = re.sub(r"\bwall's dry\b", "walls dry", heard, flags=re.I)
     heard = re.sub(r"\bdog house\b", "doghouse", heard, flags=re.I)
     heard = re.sub(r"\bdoorsill\b", "door sill", heard, flags=re.I)
     heard = re.sub(r"\bdraught\b", "draft", heard, flags=re.I)
@@ -114,6 +115,7 @@ def align(x, expected):
     dec = Decoder(loglevel="ERROR")
     dec.add_word("windbreak", "W IH N D B R EY K")
     dec.add_word("sloped", "S L OW P T")
+    dec.add_word("corgis", "K AO R G IY Z")
     dec.add_word("scorches", "S K AO R CH IH Z")
     dec.add_word("unwinds", "AH N W AY N D Z")
     dec.set_align_text(" ".join(expected))
@@ -134,6 +136,7 @@ def edit(path, expected):
     with wave.open(str(path)) as f:
         x = np.frombuffer(f.readframes(f.getnframes()), "<i2") / 32768
     # Trim long pauses at sentence ends. Never splice voiced samples.
+    x = np.pad(x, (0, RATE // 10))
     marks = align(x, expected)
     rms = np.sqrt((x[: len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1))
     last = 0
@@ -164,7 +167,11 @@ def edit(path, expected):
             key=lambda k: k[1] - k[0],
             default=(0, 0),
         )
-        want = 16 if word in special else 9
+        want = (
+            47
+            if word == "perfect"
+            else 29 if word == "quiet" else 16 if word in special else 9
+        )
         if b - a <= want and not (word in special and b - a >= 5):
             continue
         i, j = (lo + a + 2) * 240, (lo + b - 2) * 240
@@ -190,12 +197,12 @@ def master(takes):
         expected = words(" ".join(l["text"] for l in LINES[i:j]))
         x = edit(path, expected)
         # Spare time for the overhead walk. Preserve pitch when retiming.
-        target = [23.1, 25.7, 22.9, 26.6, 20.0, 19.8, 27.1][BREAKS.index(i)]
+        target = [18.6, 19.7, 18.1, 12.0, 20.4, 21.0, 20.9, 17.6, 20.3][BREAKS.index(i)]
         speed = len(x) / RATE / target
         print(i, "tempo", round(speed, 3))
         x = audio_filter(x, "atempo=" + str(speed)) if abs(speed - 1) > 0.01 else x
         x *= min(0.97 / np.max(abs(x)), 0.14 / np.std(x))
-        x = np.r_[np.zeros(1440), x, np.zeros(2400 if i == 29 else 840)]
+        x = np.r_[np.zeros(1440), x, np.zeros(2400 if i == 44 else 840)]
         seg = iter(align(x, expected))
         for l in LINES[i:j]:
             row = []
@@ -255,7 +262,7 @@ if __name__ == "__main__":
     if Path("/tmp/danlib/pocketsphinx").exists():
         sys.path.append("/tmp/danlib")
     if "--master" in sys.argv:
-        master([0, 1, 1, 2, 0, 0, 0])
+        master([1, 0, 1, 0, 0, 0, 1, 0, 0])
     elif "--verify" in sys.argv:
         verify()
     else:

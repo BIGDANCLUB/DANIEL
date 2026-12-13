@@ -2,20 +2,20 @@
 
 ## Title ideas
 
-1. **Why This Doghouse Has a Wall Just Inside the Door**
-   犬小屋の入口のすぐ内側に、なぜ壁がある？
-2. **We Built Him a Bigger Doghouse. Then Came the Frost.**
-   広い犬小屋を作ったら、初霜の夜に…
-3. **How a Muddy Nap Turned Into a Doghouse**
-   泥だらけの昼寝から始まった犬小屋づくり
+1. **The Trouble With a Perfectly Centered Doghouse Door**
+   きっちり真ん中に作った犬小屋の入口、何が困る？
+2. **Why We Moved Our Corgi’s Door to One Side**
+   コーギーの小屋の入口を端に移した理由
+3. **A Door in the Middle Gives Snow a Straight Shot at His Bed**
+   真ん中の入口から、雪が寝床へ一直線
 
 ## Description
 
-His favorite nap spot turns to mud in the rain. We build him a roomy doghouse, and the first frost leaves him shivering. What happens if we move the walls closer?
+Our corgi has a wooden box big enough to stretch out in and a door right in the middle. By the time we’ve fixed a leaky roof, replaced his frozen water bowl and given him a deep straw bed, he’s ready for a nap. Then the wind changes direction.
 
-Watch his paws test a frozen blanket, dig a nest in dry straw, and leave a golden trail across the snow. Then watch from above when the wind changes direction. Follow his nose around the little wall and see where the next gust goes.
+Watch from above. Follow his paws through the door, then follow the snow. Where do their paths split?
 
-That same wall makes it hard to reach the bedding when it gets damp or dirty. Good thing we can get in from above.
+Already have a doghouse with a centered door? Turn the opening away from winter winds, hang a flexible split flap and swap blankets for dry straw. Keep the vent clear, replace damp or dirty straw, and check the water often.
 
 This is a simplified animation. Sizes depend on your dog and your climate. In freezing weather, bring your dog indoors.
 

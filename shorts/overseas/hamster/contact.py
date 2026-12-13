@@ -55,6 +55,7 @@ bars = props.bars
 def geometry(s, cam, w, ss=None):
     for v in getattr(s, "pets", []):
         if scene not in (
+            "emerge",
             "spin",
             "fall",
             "land",

@@ -20,9 +20,13 @@ def view(target, width, elevation=0.2, angle=0, cy=887, near=None):
 def photograph(s, cam, w, ss=None):
     if hasattr(cam, "near"):
         foreground(s, cam, *cam.near)
+    # Supersample the line art. Composite captions at native delivery size.
+    raster = 1440 if w == 1080 and ss is None else w
     im = s.render(
-        cam, w, round(w * 16 / 9), ss=ss or (2 if w >= 1080 else 1), line=w * 0.00355
+        cam, raster, round(raster * 16 / 9), ss=ss or 1, line=raster * 0.00355
     )
+    if raster != w:
+        im = im.resize((w, round(w * 16 / 9)), Image.Resampling.LANCZOS)
     keep = []
     for j, f in enumerate(getattr(s, "faces3d", [])):
         xy = cam.project(f)
@@ -177,7 +181,8 @@ def cut(t, u, w, dim=False, recap=False):
     s = Scene("lamp")
     room(s, DEPTH)
     s.box((0, 0, -DEPTH - 0.023), (1.31, 0.8, 0.046), TEALBLUE)
-    wheel(s, (0.317, 0.199, 0.015), SMALL, True)
+    if recap:
+        wheel(s, (0.215, 0.199, 0.015), BIG)
     bars(s, 0.395, h=0.62)
     bottle(s, -0.532, 0.299)
     for i in (-1, 1):
@@ -285,6 +290,7 @@ def track(
     oblique=False,
     glass=False,
     recap=False,
+    joyful=False,
 ):
     s = Scene("cool" if mode in ("bend", "slip") else "lamp")
     room(s, DEPTH)
@@ -316,12 +322,22 @@ def track(
             s.mat(CORAL, "c63454", 0.8, 15),
         )
     if not empty:
-        hamster(s, mode, (0, 0, 0.018), -pi / 2, t, radius=r, slip=slip)
+        hamster(
+            s,
+            mode,
+            (0, 0, 0.018),
+            -pi / 2,
+            t,
+            radius=r,
+            slip=slip,
+            turn=-0.32 if joyful else -0.13 if wire else 0,
+            mood=("happy" if sin(t * 6) > -0.15 else "normal") if joyful else None,
+        )
     cam = view(
         (0, 0, 0.193),
         span or (0.676 - 0.051 * u if r == SMALL else 0.826 - 0.088 * u),
         (-0.07 if mode == "slip" else 0.19) if oblique else 0.026,
-        -0.146 if oblique else 0,
+        0.20 if joyful else -0.146 if oblique else 0,
         (
             846
             if mode == "slip"

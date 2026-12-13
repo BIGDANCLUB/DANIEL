@@ -12,6 +12,8 @@ def stagebg(s, stage, depth=DEPTH):
         s.box((0, -0.167, -0.022), (1.24, 1.124, 0.044), TEALBLUE)
     bars(s, 0.396, h=0.84)
     bottle(s, -0.536, 0.293)
+    if stage < 2:
+        return
     if stage < 4:
         wheel(s, (0.316, 0.196, 0.018), SMALL, stage < 3)
     else:
@@ -154,7 +156,7 @@ def bedroom(t, u, w, k):
         0.51 if new or k == "replace" else 0.32,
         -0.025,
         846,
-        ("folds" if amount else "tray", 1297, 14),
+        ("folds" if new else "tray", 1297, 14),
     )
     c = photograph(s, cam, w)
     if k in ("snag", "thread") and (k == "thread" or u > 0.22):
@@ -178,8 +180,6 @@ def excavation(t, u, w, k):
     with at(s, (0, 0, fill - depth)):
         paper(s, 1.166, 0.69, fill)
     s.box((0, 0.367, 0.012), (1.228, 0.04, 0.031), TEALBLUE)
-    s.box((0.296, 0.359, 0.257), (0.124, 0.059, 0.114), "485780")
-    wheel(s, (0.296, 0.189, 0.01), SMALL, True)
     if k == "scratch":
         hamster(s, "dig", (-0.176, -0.206, 0), -pi / 2 - 0.34, t)
         cam = view(
@@ -220,6 +220,94 @@ def excavation(t, u, w, k):
         a, b = cam.project([[-0.522, -0.36, 0], [-0.522, -0.36, -DEPTH]])
         c.dimension(a, b, "6 in+", "15 cm+", (316, 948))
     return c
+
+
+def night_run(t, u, w, k):
+    if k in ("dash", "exercise"):
+        travel = (t - st("dash")) / (end("exercise") - st("dash"))
+        return track(
+            t,
+            travel,
+            w,
+            "bend",
+            SMALL,
+            True,
+            draw=False,
+            span=0.81 - 0.085 * travel,
+            oblique=True,
+            joyful=True,
+        )
+    s = Scene("cool")
+    room(s, DEPTH)
+    paper(s, 1.24, 0.79, DEPTH)
+    bars(s, 0.395, h=0.62)
+    for side in (-1, 1):
+        with at(s, (side * 0.62, 0, 0), rz(pi / 2)):
+            bars(s, 0, 0.103, h=0.62, count=3)
+        s.box((side * 0.619, 0, -0.298), (0.026, 0.81, 0.64), TEALBLUE)
+    bottle(s, -0.532, 0.299)
+    s.oval((-0.34, 0.067, 0.009), (0.159, 0.14, 0.009), s.mat("643547", width=0))
+    for side in (-1, 1):
+        pile(s, (-0.34 + side * 0.14, 0.098, -0.026), 0.089)
+    if k == "emerge":
+        rise = ease(u, 0.12, 0.68)
+        hamster(
+            s,
+            "stand",
+            (-0.34, 0.06, -0.355 * (1 - rise) + 0.027 * sin(pi * rise)),
+            pi + 0.32,
+            t,
+            nod=0.32 - 0.22 * rise,
+            turn=0.63 * ease(u, 0.62, 1),
+        )
+        cam = view(
+            (-0.34, 0.06, 0.105),
+            0.774 - 0.155 * rise,
+            0.37,
+            -0.07,
+            650 + 210 * rise,
+            ("folds", 1320, 14),
+        )
+    elif k == "pace" or (k == "blocked" and u < 0.34):
+        stride = (t - st("pace")) / (
+            st("blocked") + 0.34 * (end("blocked") - st("blocked")) - st("pace")
+        )
+        # Accelerate out of each turn, rotate via the front and brake at each end.
+        x = -0.38 * cos(3 * pi * stride)
+        yaw = pi + 0.5 * pi * np.clip(sin(3 * pi * stride) * 3.6, -1, 1)
+        hamster(s, "walk", (x, -0.12, 0), yaw, t * 1.58)
+        cam = view(
+            (x * 0.67, -0.12, 0.116), 0.818, 0.23, 0.04, 855, ("folds", 1320, 14)
+        )
+    elif k == "blocked":
+        # Wrists reach two adjacent rods while the nose stays between them.
+        hamster(s, "reach", (0.451, -0.0515, 0), -pi / 2, t, mood="worried")
+        cam = view((0.467, -0.053, 0.172), 0.537, 0.205, 0.54, 815, ("folds", 1320, 14))
+    else:
+        a = ease(u, 0.035, 0.75)
+        wheel(
+            s,
+            (
+                0.214,
+                0.098,
+                0.018 + 0.94 * (1 - a) + 0.028 * sin(pi * ease(u, 0.75, 0.97)),
+            ),
+            SMALL,
+            True,
+        )
+        hamster(
+            s,
+            "stand",
+            (-0.206, -0.102, 0),
+            pi + 0.72,
+            t,
+            nod=0.47 - 0.26 * a,
+            turn=0.25,
+        )
+        cam = view(
+            (0.04, 0, 0.228), 1.067 - 0.081 * a, 0.232, 0.098, 835, ("folds", 1320, 14)
+        )
+    return photograph(s, cam, w)
 
 
 def wheelshot(t, u, w, k):
@@ -501,7 +589,7 @@ def chew(t, u, w, k):
 
 def veto(t, u, w, k):
     s = Scene("lamp")
-    cage(s, 7, DEPTH, latch=-0.30 if k in ("friend", "alone") else 0)
+    cage(s, 7, DEPTH, latch=-0.50 if k in ("friend", "alone", "solo") else 0)
     hamster(s, "stand", (-0.161, -0.126, 0.003), pi + 0.1, t, scale=0.59, nod=0.32)
     if k in ("friend", "alone"):
         a = ease(u, 0, 0.65) if k == "friend" else 1 - ease(u, 0.181, 0.430)
@@ -630,6 +718,8 @@ def draw(t, w):
         return excavation(t, u, w, k)
     if k in ("tunnel", "deep", "more"):
         return cut(t, u if k == "tunnel" else 1, w, recap=k == "more")
+    if k in ("emerge", "pace", "blocked", "install", "dash", "exercise"):
+        return night_run(t, u, w, k)
     if k in (
         "spin",
         "fall",

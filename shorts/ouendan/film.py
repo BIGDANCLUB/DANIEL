@@ -365,6 +365,100 @@ def o04_home(nf):
     supper(nf, False)
 
 
+def o05_diet(nf):
+    react(giin(random.Random(105)), 50, (0, 5.42, 0), 0, 73, nf, after="worried")
+    uniform()
+    equipment()
+    UF.chamber()
+    # 議席を背にして話せるよう演壇を反転。手前の議長席は奥の壁際へ。
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or not o.active_material:
+            continue
+        mat = o.active_material.name
+        if mat in ("wood_dark", "wood_top", "mic", "chair_red") and o.location.y < 10:
+            if o.location.y < 6:
+                o.location.y = 11.9-o.location.y
+                o.rotation_euler.z += pi
+            else:
+                o.location.y -= 16
+        elif mat == "seat_desk":
+            o.scale.z *= 0.57
+            o.location.z -= 0.163
+    walnut = W.mat("腰板", (0.28, 0.108, 0.05))
+    W.box((0, -8.5, 5), (33, 0.2, 10), walnut)
+    for x in range(-15, 16, 2):
+        W.box((x, -8.29, 5), (0.21, 0.27, 10), W.mat("金の柱", (0.8, 0.45, 0.11)))
+    for s in (-1, 1):
+        W.box((s*4.8, -8.3, 6.8), (3.7, 0.27, 6.4), W.mat("幕", (0.46, 0.009, 0.014)))
+    fill((0, 8.6, 4.6), (0, 5.2, 1.31), power=330, size=4)
+    fill((0, 2, 8.9), (0, -2, 1), power=1400, size=8)
+    # 第1カットは答弁、第2カットで一斉に議席を見せる。91〜135は予告と共用。
+    dolly(72, (-0.39, 9.83, 2.17), (0.15, 8.73, 1.68), (0, 5.45, 1.39), 34)
+    dolly(136, (0.12, 9.98, 3.86), (-0.27, 10.07, 7.65), (0, 2.45, 1.91), 19,
+          first=73, to=(0, 0.55, 2.12))
+    dolly(nf, (0.31, 9.95, 2.74), (-0.18, 9.17, 2.22), (0, 4.12, 1.65), 26, first=137)
+    hall = link("演壇から見た向き")
+    hall.rotation_euler.z = pi
+    flag((-1.68, -1.45, 0.35), nf, 77, 2.22, hall)
+    for s in (-1, 1):
+        flag((s*4.15-1.15, 1.7, 0.96), nf, 83, 1.64, hall, angle=s*0.085)
+        cheer((s*1.18, -5.14, 0), nf, 73, 1.08, 0, -0.15*s, hall, drum=True)
+    # 最初の4列と太鼓で100人。外側10列にさらに400人。
+    counts = [18, 22, 27, 31, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49]
+    assert sum(counts)+2 == 500
+    for row, count in enumerate(counts):
+        tier = row//2
+        radius = 4.81+1.5*tier+0.59*(row%2)
+        for j in range(count):
+            a = math.radians(63-131*(j+0.5)/count)
+            p = (radius*sin(a), radius*cos(a)-8, 0.32*tier+0.12*(row%2))
+            cheer(p, nf, 73+row, 0.55, row%5+j%3, -a*0.7, hall)
+    for i in range(5):
+        GF.fast_burst((3.2*(i-2), 2.4, 1.8), 75+2*i, nf, seed=60+i, n=62, s=1.36)
+
+
+def o06_city(nf):
+    uniform()
+    equipment()
+    crossing()
+    # 開いた窓のすき間から上半身を乗り出す。車内とホームの二段構え。
+    silver = W.mat("車体", (0.67, 0.74, 0.82), 0.26)
+    blue = W.mat("青い帯", (0.01, 0.22, 0.59))
+    dark = W.mat("車内", (0.035, 0.054, 0.084))
+    W.box((0, 4.44, 1.68), (17, 0.14, 2.97), dark)
+    W.box((0, 3.5, 3.28), (17.25, 2.32, 0.48), silver, bevel=0.13)
+    W.box((0, 3.5, 0.92), (17, 2.16, 1.2), silver)
+    W.box((0, 2.39, 1.17), (17, 0.12, 0.31), blue)
+    W.box((0, 2.39, 0.92), (17, 0.12, 0.08), blue)
+    for x in range(-8, 9, 2):
+        W.box((x, 2.54, 2.27), (0.14, 0.27, 1.55), silver)
+        F._cyl(0.356, 0.356, 0.44, (x, 2.86, 0.38), dark, rot=(pi/2, 0, 0), verts=18)
+    for x in (-4, 4):
+        W.box((x, 2.27, 1.76), (1.83, 0.16, 2.87), silver)
+        for s in (-1, 1):
+            W.box((x+0.46*s, 2.17, 2.2), (0.66, 0.06, 1.02), dark)
+        W.box((x, 2.16, 1.76), (0.041, 0.06, 2.85), dark)
+    label("電車", ["各駅停車　満員"], (0, 2.298, 3.24), 2.92, 0.43, bg=(10, 22, 38), fg=(255, 217, 89))
+    dolly(92, (1.1, -9.8, 5.6), (-0.04, -6.6, 3.11), (0, 1.45, 1.61), 21)
+    dolly(nf, (-1.46, -2.36, 2.34), (1.27, -2.38, 2.09), (-0.93, 2.24, 2.37), 29,
+          first=93, to=(1.14, 2.24, 2.33))
+    for x in (-7, -5, -1, 1, 5, 7):
+        for i in (-1, 0, 1):
+            p = cheer((x+i*0.58, 2.76, 1.31), nf, 1, 0.82, i*4)
+            for f in range(1, nf+5, 4):
+                key(p, f, rot=(0.51+0.12*sin(f/6+i), 0.05*cos(f/6), 0))
+    for i in range(82):
+        row, col = divmod(i, 14)
+        x = (col-6.5)*0.85 + (row%2)*0.33
+        y = 1.36-row*0.78
+        # 近景のカメラに通り道をあける。
+        if row>=3 and abs(x)<2.21:
+            x += math.copysign(6.2, x)
+        cheer((x, y, 0.02), nf, 1, 0.94, i%7, -x*0.043, drum=row==2 and col in (5, 7))
+    for x in (-3, 1.66):
+        flag((x, 0.36, 0), nf, 1, 1.07)
+
+
 def main():
     name, out = sys.argv[1:3]
     step = int(sys.argv[3]) if len(sys.argv) > 3 else 1

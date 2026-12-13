@@ -181,9 +181,9 @@ def draw(s, i, base):
     opening = s.get("kind") == "open"
     if opening and sec<TL.T_RULE:
         title(g, "もしも定時になると", 100, 166)
-        title(g, "回転寿司のレーンで帰宅!?", 90, 303, "scarlet")
+        title(g, "回転寿司のレーンで帰宅したら？", 90, 303, "scarlet")
         # 時計の寄りでは時刻の札を残す。
-        y = 1678 if i<29 else 1566
+        y = 1690 if i<29 else 1566
         title(g, "定時まで", 60, y-126)
         title(g, f"{TL.T_RULE-sec:.2f}秒", 131, y, "gold")
         return g
@@ -199,8 +199,10 @@ def draw(s, i, base):
                 k = (0.61, 0.86, 1.04, 1.02)[dt]
                 tile = tile.resize((round(1080*k), round(264*k)), Image.LANCZOS)
             g.alpha_composite(tile, (540-tile.width//2, y-round(0.36*tile.height)))
+    # 皿の正面の値札を残す。
+    headline_y = 1530 if name=="s03_plates" else 1450
     for a, b, head, sub in s.get("captions", []):
-        Y.headline(g, head, [line for line in sub if line], CC.fade(sec, a, b), y=1450, size=PC.HS)
+        Y.headline(g, head, [line for line in sub if line], CC.fade(sec, a, b), y=headline_y, size=PC.HS)
     if s.get("note"):
         Y.note(g, s["note"], CC.fade(sec, 0.3, s["frames"]/FPS+1, k=0.3))
     if s.get("card"):

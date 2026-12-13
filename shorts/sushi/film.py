@@ -300,11 +300,11 @@ def clock(hit):
               ink if j<2 else W.mat("秒針", COLORS["赤"]), bevel=0).parent = hand
         for n in range(4):
             key(hand, hit-30*n, rot=(0, angle-(pi/30)*(n if j==2 else min(n, 1)/(12 if j==0 else 1)), 0))
-    for i, text in enumerate(("夕方 5時59分", "夕方 6時00分")):
-        panel = link("時刻", pos=(0, 3.54, 1.39))
-        label(text, [text], ZERO, 1.53, 0.39, panel)
-        key(panel, hit-1, scale=0.0001 if i else 1)
-        key(panel, hit, scale=1 if i else 0.0001)
+    # 時刻の札は寄りだけ。引いたときには人物の顔の後ろに文字を残さない。
+    panel = link("時刻", pos=(0, 3.54, 1.48))
+    label("夕方", ["夕方 5時59分"], ZERO, 1.53, 0.39, panel)
+    key(panel, 29, scale=1)
+    key(panel, 30, scale=0.0001)
 
 
 def office():
@@ -359,6 +359,9 @@ def s00_open(nf):
     straight(1.5, 0, parent=rail)
     key(rail, hit-1, (0, 0, -0.18))
     key(rail, hit+6, (0, 0, 0.43))
+    key(rail, hit+13, (0, 0, 0.43))
+    for f in range(hit+14, nf+1):
+        key(rail, f, (10.8*((f-hit-13)/(nf-hit-13))**2, 0, 0.43))
     for i, p in enumerate(standing):
         x = (i-1)*1.91
         link("かばん", briefcase, p, (-0.307, 0.05, 0.72))
@@ -475,10 +478,14 @@ def s02_city(nf):
     W.box((0, 8.44, 3.73), (21, 1.2, 0.34), W.mat("駅の屋根", (0.06, 0.15, 0.21)))
     label("駅前", ["駅　中央口"], (0, 7.76, 3.61), 4.29, 1.04, bg=(1, 87, 100), fg=(255, 255, 255))
     fill((0, -3.4, 4), (0, 0, 1.2), power=490, size=6)
-    straight(0, 0.58)
-    straight(3, 0.72)
+    for y, z, sign in [(0, 0.58, 1), (3, 0.72, -1)]:
+        belt = link("走るベルト")
+        straight(y, z, span=32, parent=belt)
+        key(belt, 1, (-sign*15, 0, 0))
+        key(belt, nf, (sign*15, 0, 0))
     # 61〜105は課長と同じ速さで横移動。背景の逆走する列とネクタイで風を見せる。
     tray = ride("青", manager, yaw=0.67)
+    fill((0.6, -2, 2.8), (0, 0, 1), power=65, size=2.5).parent = tray
     fish = link("まぐろ", sushi("まぐろ"), tray, (-0.522, 0.055, 0.119))
     fish.rotation_euler.z = pi/2
     tie = link("風になびく", parent=tray, pos=(0, -0.26, 0.811))
@@ -525,7 +532,7 @@ def s03_plates(nf):
         for f, dx in [(1, -3.3), (31, 0), (149, 0), (nf, 1.12)]:
             key(p, f, (x+dx, 0.93, 0.47))
     dolly(62, (0.18, -4.8, 2.32), (-0.83, -2.15, 1.96), (0, 1, 1.17), 25, to=(-1, 0.92, 1.07))
-    dolly(112, (0.62, -2.33, 2.17), (1.23, -1.72, 1.87), (1.02, 0.93, 1.06), 27, first=63)
+    dolly(112, (0.62, -2.33, 2.17), (1.23, -2.08, 1.87), (1.02, 0.93, 1.06), 27, first=63)
     dolly(nf, (0, -4.82, 2.4), (1.14, -4.31, 2.11), (0, 1, 1.18), 25, first=113, to=(1.07, 1, 1.18))
 
 
@@ -538,8 +545,11 @@ def s04_diet(nf):
         sushi(k)
     BF.diet_building()
     straight(0, 0.49)
-    straight(2.35, 2.04, express=True)
-    label("特急", ["議員だけ　特急"], (0, 3.5, 4.16), 3.44, 0.62, bg=(123, 13, 4), fg=(255, 220, 84))
+    express = link("上のベルト")
+    straight(2.35, 2.04, span=32, parent=express, express=True)
+    key(express, 1, (-15, 0, 0))
+    key(express, nf, (15, 0, 0))
+
     for i in range(7):
         p = ride(NORMAL[i%4], riders[i%3], TOPPINGS[i%3], yaw=0.26)
         key(p, 1, (i*2.09-8.36, 0, 0.49))
@@ -554,9 +564,9 @@ def s04_diet(nf):
             for sign in (-1, 1):
                 key(p, start+sign*29, (sign*14, 2.35, 2.04))
     fill((0, -3, 6), (0, 2, 1.2), power=620, size=6)
-    dolly(26, (1, -11, 2.39), (0, -6, 2.81), (0, 2.9, 4.57), 19, to=(0, 2, 2.1))
-    dolly(60, (0, -1.34, 3.35), (1.85, -1.32, 3.34), (-0.52, 2.35, 2.68), 28,
-          first=27, to=(1.86, 2.35, 2.68))
+    dolly(26, (1, -14, 2.39), (0, -9, 2.81), (0, 2.9, 8.57), 18, to=(0, 2, 5.4))
+    dolly(60, (0, -1.34, 3.35), (1.85, -1.32, 3.34), (-0.52, 2.35, 2.78), 28,
+          first=27, to=(1.86, 2.35, 2.78))
     dolly(nf, (-1.28, -5.4, 2.46), (1.14, -4.63, 2.01), (0, 1.1, 1.89), 23, first=61, to=(0, 1.1, 1.78))
 
 

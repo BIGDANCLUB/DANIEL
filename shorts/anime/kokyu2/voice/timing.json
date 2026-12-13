@@ -1,279 +1,297 @@
 {
- "speed": 1.1840405883663458,
- "morae": 511,
- "voice_end": 58.446,
+ "speed": 1.237027022989936,
+ "morae": 528,
+ "voice_end": 58.536,
  "lines": [
   {
    "text": "皇帝の お妃さまたちが",
    "scene": "s01_house",
    "kana": "コオテエノ'/オキサキサマタチガ'",
    "start": 0.2,
-   "dur": 1.387,
+   "dur": 1.341,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_00.wav"
   },
   {
    "text": "暮らす 屋敷を作ります",
    "scene": "s01_house",
-   "start": 1.807,
-   "dur": 1.235,
+   "start": 1.761,
+   "dur": 1.183,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_01.wav"
   },
   {
    "text": "でも これでは",
    "scene": "s02_intruder",
-   "start": 3.261,
-   "dur": 0.669,
+   "start": 3.164,
+   "dur": 0.629,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_02.wav"
   },
   {
    "text": "だれでも 入れてしまいます",
    "scene": "s02_intruder",
-   "start": 4.15,
-   "dur": 1.135,
+   "start": 4.013,
+   "dur": 1.096,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_03.wav"
   },
   {
    "text": "そこで 高い壁と 堀で囲みます",
    "scene": "s03_wall",
-   "start": 5.505,
-   "dur": 1.69,
+   "start": 5.329,
+   "dur": 1.63,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_04.wav"
   },
   {
    "text": "門は ひとつだけです",
    "scene": "s03_wall",
-   "start": 7.415,
-   "dur": 0.994,
+   "start": 7.179,
+   "dur": 0.974,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_05.wav"
   },
   {
    "text": "でも 水くみや 荷運びは",
    "scene": "s04_labor",
-   "start": 8.629,
-   "dur": 1.249,
+   "start": 8.373,
+   "dur": 1.215,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_06.wav"
   },
   {
    "text": "女の人だけでは 大変です",
    "scene": "s04_labor",
-   "start": 10.097,
-   "dur": 1.565,
+   "start": 9.809,
+   "dur": 1.516,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_07.wav"
   },
   {
    "text": "そこで 男の働き手を 入れます",
    "scene": "s05_men",
-   "start": 11.883,
-   "dur": 1.638,
+   "start": 11.545,
+   "dur": 1.544,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_08.wav"
   },
   {
    "text": "でも お妃さまと 結ばれたら",
    "scene": "s06_affair",
    "kana": "デ'モ/オキサキサマト'/ムスバレタ'ラ",
-   "start": 13.741,
-   "dur": 1.438,
+   "start": 13.309,
+   "dur": 1.415,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_09.wav"
   },
   {
    "text": "だれの子か 分からなくなります",
    "scene": "s06_affair",
-   "start": 15.399,
-   "dur": 1.369,
+   "start": 14.944,
+   "dur": 1.325,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_10.wav"
   },
   {
    "text": "そこで 子を作れない 男の役人",
    "scene": "s07_eunuch",
-   "start": 16.987,
-   "dur": 1.737,
+   "start": 16.489,
+   "dur": 1.625,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_11.wav"
   },
   {
    "text": "宦官だけを 入れます",
    "scene": "s07_eunuch",
    "label": "宦官",
-   "start": 18.944,
-   "dur": 1.093,
+   "start": 18.333,
+   "dur": 1.063,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_12.wav"
   },
   {
    "text": "でも 宦官にも 見はりが要ります",
    "scene": "s08_chief",
-   "start": 20.257,
-   "dur": 1.546,
+   "start": 19.616,
+   "dur": 1.475,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_13.wav"
   },
   {
    "text": "そこで まとめ役を 置きます",
    "scene": "s08_chief",
-   "start": 22.023,
-   "dur": 1.332,
+   "start": 21.311,
+   "dur": 1.247,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_14.wav"
   },
   {
    "text": "気づけば 3000人の町です",
    "scene": "s09_town",
    "over": "3000人",
-   "start": 23.575,
-   "dur": 1.474,
+   "start": 22.778,
+   "dur": 1.392,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_15.wav"
   },
   {
    "text": "でも 木の町は 火事がこわい",
    "scene": "s09b_fire",
-   "start": 25.269,
-   "dur": 1.285,
+   "start": 24.39,
+   "dur": 1.25,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_16.wav"
   },
   {
    "text": "そこで 大きな水がめを 並べます",
    "scene": "s09b_fire",
-   "start": 26.774,
-   "dur": 1.689,
+   "start": 25.859,
+   "dur": 1.635,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_17.wav"
+  },
+  {
+   "text": "これが 門海です",
+   "scene": "s09b_fire",
+   "label": "門海",
+   "kana": "コレガ'/モンカイデ'ス",
+   "start": 27.714,
+   "dur": 0.877,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_18.wav"
   },
   {
    "text": "でも 人がふえると もめます",
    "scene": "s10_rank",
-   "start": 28.683,
-   "dur": 1.276,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_18.wav"
+   "start": 28.811,
+   "dur": 1.224,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_19.wav"
   },
   {
    "text": "そこで 位をつけます",
    "scene": "s10_rank",
    "kana": "ソコデ'/クライオ'/ツケマ'ス",
-   "start": 30.179,
-   "dur": 1.1,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_19.wav"
+   "start": 30.255,
+   "dur": 1.046,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_20.wav"
   },
   {
    "text": "上の4人が 四夫人です",
    "scene": "s10_rank",
    "label": "四夫人",
    "kana": "ウエノ'/ヨ'ニンガ/シフジンデ'ス",
-   "start": 31.499,
-   "dur": 1.312,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_20.wav"
+   "start": 31.521,
+   "dur": 1.266,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_21.wav"
   },
   {
    "text": "でも 皇帝に会う 順番を 取りあいます",
    "scene": "s10b_lot",
-   "start": 33.03,
-   "dur": 1.871,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_21.wav"
+   "start": 33.007,
+   "dur": 1.801,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_22.wav"
   },
   {
-   "text": "そこで 名前の札で 選ぶことにします",
+   "text": "そこで 名前の木の札を 取ります",
    "scene": "s10b_lot",
-   "kana": "ソコデ'/ナマエノ'/フダデ'/エラ'ブ/コト'ニ/シマ'ス",
-   "start": 35.121,
-   "dur": 1.795,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_22.wav"
+   "kana": "ソコデ'/ナマエノ'/キ'ノ/フダオ'/トリマ'ス",
+   "start": 35.028,
+   "dur": 1.454,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_23.wav"
+  },
+  {
+   "text": "これが 緑頭牌です",
+   "scene": "s10b_lot",
+   "label": "緑頭牌",
+   "kana": "コレガ'/リョクトオハイデ'ス",
+   "start": 36.702,
+   "dur": 1.051,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_24.wav"
   },
   {
    "text": "でも 位を争って",
    "scene": "s11_poison",
    "kana": "デ'モ/クライオ'/アラソ'ッテ",
-   "start": 37.137,
-   "dur": 1.162,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_23.wav"
+   "start": 37.973,
+   "dur": 1.098,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_25.wav"
   },
   {
    "text": "料理に 毒を入れる人が出ます",
    "scene": "s11_poison",
-   "start": 38.518,
-   "dur": 1.49,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_24.wav"
+   "start": 39.291,
+   "dur": 1.425,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_26.wav"
   },
   {
    "text": "そこで 先に食べて確かめる",
    "scene": "s12_taster",
-   "start": 40.229,
-   "dur": 1.359,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_25.wav"
+   "start": 40.937,
+   "dur": 1.304,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_27.wav"
   },
   {
    "text": "毒見役を置きます",
    "scene": "s12_taster",
    "label": "毒見役",
    "kana": "ドクミ'ヤクオ/オキマ'ス",
-   "start": 41.808,
-   "dur": 1.022,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_26.wav"
+   "start": 42.461,
+   "dur": 0.959,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_28.wav"
   },
   {
    "text": "でも 毒を知らないと 気づけません",
    "scene": "s13_miss",
-   "start": 43.05,
-   "dur": 1.504,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_27.wav"
+   "start": 43.64,
+   "dur": 1.467,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_29.wav"
   },
   {
    "text": "そこで 薬にくわしい 薬屋の娘に",
    "scene": "s14_apothecary",
-   "start": 44.774,
-   "dur": 1.984,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_28.wav"
+   "start": 45.326,
+   "dur": 1.892,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_30.wav"
   },
   {
    "text": "その役を まかせます",
    "scene": "s14_apothecary",
-   "start": 46.977,
-   "dur": 1.11,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_29.wav"
+   "start": 47.438,
+   "dur": 1.059,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_31.wav"
   },
   {
    "text": "でも 毒見役は 命がけです",
    "scene": "s15_silver",
    "kana": "デ'モ/ドクミ'ヤクワ/イノチガケデ'ス",
-   "start": 48.308,
-   "dur": 1.455,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_30.wav"
+   "start": 48.717,
+   "dur": 1.362,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_32.wav"
   },
   {
    "text": "そこで 食器を 銀にします",
    "scene": "s15_silver",
-   "start": 49.982,
-   "dur": 1.407,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_31.wav"
+   "start": 50.299,
+   "dur": 1.312,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_33.wav"
   },
   {
    "text": "毒にふれると 黒くなるからです",
    "scene": "s15_silver",
-   "start": 51.609,
-   "dur": 1.512,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_32.wav"
+   "start": 51.831,
+   "dur": 1.502,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_34.wav"
   },
   {
    "text": "おめでとうございます",
    "scene": "s16_done",
-   "start": 53.341,
-   "dur": 0.977,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_33.wav"
+   "start": 53.553,
+   "dur": 0.952,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_35.wav"
   },
   {
    "text": "守りの かたい後宮の完成です",
    "scene": "s16_done",
    "kana": "マモリノ'/カタイ'/コオキュウノ'/カンセエデ'ス",
-   "start": 54.537,
-   "dur": 1.658,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_34.wav"
+   "start": 54.725,
+   "dur": 1.637,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_36.wav"
   },
   {
    "text": "ただし",
    "scene": "s17_out",
-   "start": 56.415,
-   "dur": 0.411,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_35.wav"
+   "start": 56.581,
+   "dur": 0.388,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_37.wav"
   },
   {
    "text": "中の人も 外に出られません",
    "scene": "s17_out",
-   "start": 57.047,
-   "dur": 1.4,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_36.wav"
+   "start": 57.189,
+   "dur": 1.346,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/kokyu2/voice/line_38.wav"
   }
  ]
 }

@@ -30,13 +30,15 @@ LINES = [
     # 3c) 火事 → 水がめ
     dict(text="でも 木の町は 火事がこわい", scene="s09b_fire"),
     dict(text="そこで 大きな水がめを 並べます", scene="s09b_fire"),
+    dict(text="これが 門海です", scene="s09b_fire", label="門海", kana="コレガ'/モンカイデ'ス"),
     # 4) もめる → 位
     dict(text="でも 人がふえると もめます", scene="s10_rank"),
     dict(text="そこで 位をつけます", scene="s10_rank", kana="ソコデ'/クライオ'/ツケマ'ス"),
     dict(text="上の4人が 四夫人です", scene="s10_rank", label="四夫人", kana="ウエノ'/ヨ'ニンガ/シフジンデ'ス"),
     # 4b) 会う順番 → 名前の札
     dict(text="でも 皇帝に会う 順番を 取りあいます", scene="s10b_lot"),
-    dict(text="そこで 名前の札で 選ぶことにします", scene="s10b_lot", kana="ソコデ'/ナマエノ'/フダデ'/エラ'ブ/コト'ニ/シマ'ス"),
+    dict(text="そこで 名前の木の札を 取ります", scene="s10b_lot", kana="ソコデ'/ナマエノ'/キ'ノ/フダオ'/トリマ'ス"),
+    dict(text="これが 緑頭牌です", scene="s10b_lot", label="緑頭牌", kana="コレガ'/リョクトオハイデ'ス"),
     # 5) 位を争って毒 → 毒見役
     dict(text="でも 位を争って", scene="s11_poison", kana="デ'モ/クライオ'/アラソ'ッテ"),
     dict(text="料理に 毒を入れる人が出ます", scene="s11_poison"),

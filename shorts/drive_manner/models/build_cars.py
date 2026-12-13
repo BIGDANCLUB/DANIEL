@@ -196,9 +196,10 @@ def car(v):
             zs=[.175,.175]+[lip-.044+lip*sin(pi*i/32) for i in range(33)]+[.175,.175]
             rows=[]
             for y,z in zip(ys,zs):
-                rows.append([(s*(W+off),y,h) for off,h in [(-.055,z),(-.008,z+.012),(.001,z+.026),(.002,z+.061),(.002,B-.123),(.001,B-.05),(-.017,B+.013),(-.065,B+.034)]])
+                rows.append([(s*(W+off-min(1,max(0,(abs(y)-L+.25)/.09))*.038),y,h) for off,h in [(-.055,z),(-.008,z+.012),(.001,z+.026),(.002,z+.061),(.002,B-.123),(.001,B-.05),(-.017,B+.013),(-.065,B+.034)]])
             grid('Quarter panel',rows if s>0 else rows[::-1],m)
             pipe('Wheel arch',[(s*(W+.005),y,z+.019) for y,z in zip(ys[1:-1],zs[1:-1])],.012,m)
+            grid('Wheel housing',[[(s*(W-.039),y,z+.022),(s*(W-.261),y,z+.022)] for y,z in zip(ys[1:-1],zs[1:-1])],'Tire')
         box('Skirt',(s*(W-.045),0,.182),(.082,2*(ry-lip),.098),m,.034)
         pipe('Sill inlay',[(s*W,hinge,.202),(s*W,ry-lip,.202)],.012,'Brightwork')
         def side(y,z):

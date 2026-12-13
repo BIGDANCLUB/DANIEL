@@ -1,0 +1,211 @@
+[
+  {
+    "start": 0.0,
+    "end": 2.1,
+    "role": "水無瀬",
+    "id": 0,
+    "caption": "そこ、２台分／ですよ！",
+    "highlight": "２台分",
+    "voice_start": 0.1039,
+    "voice_end": 1.9484,
+    "wav_offset": 0.0235
+  },
+  {
+    "start": 2.1,
+    "end": 3.4,
+    "role": "男",
+    "id": 82,
+    "caption": "知ってるよ。",
+    "highlight": "知ってる",
+    "voice_start": 2.2785,
+    "voice_end": 3.0925,
+    "wav_offset": 2.18921
+  },
+  {
+    "start": 3.4,
+    "end": 6.4,
+    "role": "男",
+    "id": 82,
+    "caption": "隣に停められんの、／嫌なんだよ。",
+    "highlight": "嫌",
+    "voice_start": 3.5544,
+    "voice_end": 6.0656,
+    "wav_offset": 3.48738
+  },
+  {
+    "start": 6.4,
+    "end": 8.4,
+    "role": "水無瀬",
+    "id": 0,
+    "caption": "もう一台、／待ってますよ。",
+    "highlight": "もう一台",
+    "voice_start": 6.4958,
+    "voice_end": 8.277,
+    "wav_offset": 6.41942
+  },
+  {
+    "start": 8.4,
+    "end": 10.5,
+    "role": "男",
+    "id": 82,
+    "caption": "これ、残クレだぞ？",
+    "highlight": "残クレ",
+    "voice_start": 8.5195,
+    "voice_end": 10.2673,
+    "wav_offset": 8.45337
+  },
+  {
+    "start": 10.5,
+    "end": 13.0,
+    "role": "男",
+    "id": 82,
+    "caption": "傷ついたら、／あんた払うの？",
+    "highlight": "あんた",
+    "voice_start": 10.5887,
+    "voice_end": 12.8315,
+    "wav_offset": 10.52204
+  },
+  {
+    "start": 13.0,
+    "end": 15.0,
+    "role": "水無瀬",
+    "id": 0,
+    "caption": "お店の人、／呼びますね。",
+    "highlight": "お店の人",
+    "voice_start": 13.0826,
+    "voice_end": 14.8562,
+    "wav_offset": 13.01942
+  },
+  {
+    "start": 17.0,
+    "end": 19.0,
+    "role": "男",
+    "id": 82,
+    "caption": "おっ、まだある！",
+    "highlight": "まだある",
+    "voice_start": 17.0795,
+    "voice_end": 18.8532,
+    "wav_offset": 17.02242
+  },
+  {
+    "start": 19.0,
+    "end": 21.0,
+    "role": "男",
+    "id": 82,
+    "caption": "そのプリン、俺ね。",
+    "highlight": "プリン",
+    "voice_start": 19.1201,
+    "voice_end": 20.8483,
+    "wav_offset": 19.02538
+  },
+  {
+    "start": 21.0,
+    "end": 24.0,
+    "role": "店員",
+    "id": 52,
+    "caption": "あの、白線の上の／黒いお車…",
+    "highlight": "白線",
+    "voice_start": 21.1898,
+    "voice_end": 23.561,
+    "wav_offset": 21.12617
+  },
+  {
+    "start": 24.0,
+    "end": 25.0,
+    "role": "男",
+    "id": 82,
+    "caption": "俺の。",
+    "highlight": "俺",
+    "voice_start": 24.1681,
+    "voice_end": 24.6336,
+    "wav_offset": 24.11275
+  },
+  {
+    "start": 25.0,
+    "end": 28.0,
+    "role": "店員",
+    "id": 52,
+    "caption": "先に停め直しを／お願いします。",
+    "highlight": "停め直し",
+    "voice_start": 25.2282,
+    "voice_end": 27.0354,
+    "wav_offset": 25.144
+  },
+  {
+    "start": 28.0,
+    "end": 30.0,
+    "role": "男",
+    "id": 82,
+    "caption": "じゃ、取っといて。",
+    "highlight": "取っといて",
+    "voice_start": 28.1588,
+    "voice_end": 29.7125,
+    "wav_offset": 28.07617
+  },
+  {
+    "start": 30.0,
+    "end": 32.5,
+    "role": "店員",
+    "id": 52,
+    "caption": "お取り置きは／できません。",
+    "highlight": "できません",
+    "voice_start": 30.2057,
+    "voice_end": 31.5038,
+    "wav_offset": 30.144
+  },
+  {
+    "start": 36.5,
+    "end": 38.0,
+    "role": "男",
+    "id": 82,
+    "caption": "よしっ！",
+    "highlight": "よしっ",
+    "voice_start": 36.7098,
+    "voice_end": 37.2673,
+    "wav_offset": 36.644
+  },
+  {
+    "start": 38.0,
+    "end": 41.0,
+    "role": "店員",
+    "id": 52,
+    "caption": "お待たせしました。",
+    "highlight": "お待たせ",
+    "voice_start": 38.2049,
+    "voice_end": 39.1349,
+    "wav_offset": 38.144
+  },
+  {
+    "start": 41.0,
+    "end": 43.0,
+    "role": "男",
+    "id": 82,
+    "caption": "あ、それ俺の…",
+    "highlight": "俺の",
+    "voice_start": 41.1329,
+    "voice_end": 42.6913,
+    "wav_offset": 41.08812
+  },
+  {
+    "start": 43.0,
+    "end": 45.0,
+    "role": "水無瀬",
+    "id": 0,
+    "caption": "いただきます。",
+    "highlight": "いただきます",
+    "voice_start": 43.2045,
+    "voice_end": 43.9514,
+    "wav_offset": 43.144
+  },
+  {
+    "start": 47.0,
+    "end": 50.0,
+    "role": "男",
+    "id": 82,
+    "caption": "俺のプリン…",
+    "highlight": "プリン",
+    "voice_start": 47.2263,
+    "voice_end": 48.1601,
+    "wav_offset": 47.144
+  }
+]

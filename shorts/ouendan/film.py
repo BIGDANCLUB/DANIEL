@@ -234,6 +234,137 @@ def o00_open(nf):
     GF.fast_burst((0.38, 1.83, 0.92), hit, nf, seed=55, n=52, s=0.58)
 
 
+def crossing():
+    FJ.sky(lo=(0.68, 0.85, 1), hi=(0.05, 0.27, 0.69), strength=0.88)
+    FJ.sun(46, 145, 4.2)
+    PF.crossing_set(seed=3)
+    fill((0, -4, 5), (0, 0, 1), power=530, size=6)
+
+
+def o01_rule(nf):
+    r = random.Random(101)
+    groups = []
+    for i, (x, y, dx, count, on) in enumerate([
+            (-1.85, 0, 4.4, 1, 13), (2.25, 1.95, -4.8, 2, 41),
+            (-3.1, 3.65, 5.3, 3, 65), (3.4, 5.7, -5.8, 2, 31),
+            (4.1, -1.7, -4.75, 3, 93)]):
+        p = actor(10+i, worker(r, "worried"), [(1, x, y), (nf, x+dx, y-1)], nf)
+        groups.append((p, count, on, 1 if dx > 0 else -1))
+    uniform()
+    crossing()
+    dolly(nf, (0.06, -5.6, 2.33), (-0.6, -7.9, 5.35), (0, 0, 1.21), 24, to=(0, 1.1, 1.02))
+    for p, count, on, s in groups:
+        for i in range(count):
+            cheer((0, -0.74-i*0.57, 0.01), nf, on+4*i, 0.61, i*3, -0.68*s, p)
+
+
+def o02_office(nf):
+    react(KF.BOSS, 21, (-0.72, 1.44, 0), 155, 62, nf, after="worried")
+    react(PF.YOUNG_W, 22, (0.72, 1.44, 0), 207, 137, nf)
+    uniform()
+    office()
+    W.box((0, 0.59, 0.73), (3.7, 0.93, 0.095), W.mat("会議机", (0.55, 0.26, 0.09)))
+    for x in (-0.8, 0.8):
+        W.box((x, 0.5, 0.784), (0.45, 0.32, 0.012), W.mat("資料", (0.92, 0.92, 0.92)), rot=(0, 0, x*0.24))
+        W.box((x, 0.89, 0.878), (0.75, 0.08, 0.2), W.mat("札", (0.1, 0.09, 0.08)))
+        label("部長" if x<0 else "若手", ["部長" if x<0 else "若手"], (x, 0.844, 0.88), 0.64, 0.18)
+    label("会議", ["新しいお弁当の案"], (0, 4, 2.29), 3.42, 0.63)
+    for s, on, end in [(-1, 62, 99), (1, 137, nf)]:
+        dolly(end, (s*0.38, -2.68, 1.52), (s*0.64, -2.27, 1.76),
+              (s*0.44, 1.57, 1.33), 32, first=1 if s<0 else 100, to=(s*0.76, 1.57, 1.3))
+        for i in range(3):
+            cheer((s*(0.25+0.55*i), 2.25, 0), nf, on, 0.97, 2*i, -0.15*s)
+
+
+def food(y, z, drinks=False):
+    """二人分のごはんと汁椀。"""
+    rice = W.mat("ごはん", (1, 0.97, 0.87))
+    bowl = W.mat("青磁", (0.11, 0.52, 0.6))
+    for s in (-1, 1):
+        x = s*0.38
+        F._cyl(0.065, 0.139, 0.112, (x, y, z+0.056), bowl, verts=20)
+        F._ball(0.126, (x, y, z+0.106), rice, sc=(1, 1, 0.56))
+        F._cyl(0.058, 0.106, 0.109, (x-s*0.235, y-0.042, z+0.055), W.mat("汁椀", (0.37, 0.015, 0.01)), verts=20)
+        F._cyl(0.097, 0.097, 0.006, (x-s*0.235, y-0.042, z+0.11), W.mat("みそ汁", (0.62, 0.29, 0.07)), verts=20)
+        for j in range(2):
+            W.box((x, y+0.21+j*0.031, z+0.012), (0.43, 0.013, 0.016), W.mat("箸", (0.13, 0.04, 0.02)), bevel=0)
+        if drinks:
+            F._cyl(0.085, 0.09, 0.25, (s*0.72, y, z+0.125), W.mat("飲み物", (0.96, 0.46, 0.008)), verts=16)
+            F._cyl(0.092, 0.091, 0.05, (s*0.72, y, z+0.27), rice, verts=16)
+
+
+def o03_izakaya(nf):
+    react(TANAKA, 31, (0.36, 0.29, 0), 200, 77, nf, after="worried")
+    react(PF.YOUNG_M, 32, (-0.47, 0.41, 0), 154, 79, nf)
+    uniform()
+    equipment()
+    FJ.sky(lo=(0.06, 0.086, 0.21), hi=(0.004, 0.009, 0.06), strength=0.55)
+    dark = W.mat("格子", (0.158, 0.042, 0.016))
+    cedar = W.mat("杉板", (0.46, 0.19, 0.056))
+    W.box((0, 0, -0.08), (55, 55, 0.15), W.mat("夜道", (0.07, 0.09, 0.15)))
+    W.box((0, 1.5, 0), (6, 5, 0.08), cedar)
+    W.box((0, 4, 2), (6, 0.2, 4), dark)
+    W.box((0, -0.38, 0.69), (1.85, 0.9, 0.13), cedar)
+    food(-0.42, 0.755, True)
+    for x in (-0.8, 0.8):
+        W.box((x, -0.38, 0.34), (0.14, 0.7, 0.67), dark)
+    for i, menu in enumerate(("焼き鳥", "枝豆", "からあげ", "おでん", "さしみ", "お茶", "おむすび")):
+        label(menu, list(menu), ((i-3)*0.71, 3.87, 1.93), 0.51, 1.51)
+    for s in (-1, 1):
+        W.box((s*3, 1.5, 1.7), (0.16, 5, 3.4), cedar)
+        W.box((s*6, -0.71, 2.6), (6, 0.48, 5.2), dark)
+        for i in range(7):
+            W.box((s*(2.31+0.11*i), -1, 1.6), (0.055, 0.12, 3.2), dark)
+        for y in (-1.15, 1.78):
+            x = s*(2.12 if y<0 else 1.32)
+            F._ball(0.33, (x, y, 2.23), W.mat("赤ちょうちん", (0.32, 0.005, 0.002),
+                    emit=(1, 0.03, 0.002), emit_strength=1.65), sc=(1, 1, 1.5), sub=3)
+            for z in (1.76, 2.7):
+                F._cyl(0.17, 0.17, 0.09, (x, y, z), dark, verts=16)
+            C.point_light((x, y-0.42, 2.21), 40, (1, 0.19, 0.06), 0.38)
+    W.box((0, -1, 3.66), (6.6, 0.55, 1.31), dark)
+    label("店", ["居酒屋"], (0, -1.29, 3.64), 4.56, 1.12, bg=(125, 9, 11), fg=(255, 245, 201))
+    fill((0, -2, 3), (0, 0, 1.33), power=290, size=4, col=(1, 0.72, 0.44))
+    fill((0, -6, 4), (0, -2, 1), power=480, size=5)
+    dolly(78, (0, -3.3, 1.56), (0.25, -2.82, 1.54), (0, 0.34, 1.28), 29)
+    dolly(nf, (0, -8.28, 3.7), (-0.79, -10.56, 5.05), (0, -0.82, 1.56), 25, first=79)
+    for i in range(30):
+        row, col = divmod(i, 6)
+        y = (1.65, 0.33, -1.08, -2.15, -3.22)[row]
+        x = (col-2.5)*(0.72 if row!=1 else 0.51)
+        if row == 1:
+            x += math.copysign(1, x)
+        cheer((x, y, 0.04), nf, 77+row*6+col%3, 0.8, col, -0.1*x, drum=row==4 and col in (1, 4))
+    flag((-0.56, -2.05, 0), nf, 96, 0.91)
+
+
+def supper(nf, honest):
+    if honest:
+        for s, look in [(-1, WIFE), (1, TANAKA)]:
+            start = 83 if s<0 else 31
+            p = guy(41+s, look, [("hold", "neutral"), ("pray", "happy"), ("cheek", "blush")],
+                    lambda f: 0 if f<start else 1 if f<114 or s>0 else 2, nf, pose="sit")
+            drive(p, lambda f: (s*0.49, 2.42, 0.33), nf, 180+24*s,
+                  rot_fn=lambda f: (0.11*sin((f-start)/4) if start<f<start+25 else 0, 0, pi-s*0.47))
+    else:
+        react(TANAKA, 42, (0.49, 2.42, 0.33), 205, 61, nf, True, after="worried")
+        react(WIFE, 40, (-0.49, 2.42, 0.33), 155, 101, nf, True, after="angry")
+        uniform()
+    UF.home_set()
+    food(1.34, 0.44)
+    fill((0, -0.5, 2.2), (0, 2, 1.15), power=88, size=3, col=(1, 0.86, 0.72))
+    dolly(nf, (0, -1.68, 1.62), (-0.15, -0.92 if honest else -1.38, 1.36),
+          (0, 2, 1.12), 31 if honest else 27, to=(0, 2, 1.04))
+    if not honest:
+        for s, on in [(1, 61), (-1, 101)]:
+            for j in range(2):
+                cheer((s*(0.23+0.75*j), 3.54, 0), nf, on+j*2, 1.05, j*3, -0.12*s)
+
+
+def o04_home(nf):
+    supper(nf, False)
+
+
 def main():
     name, out = sys.argv[1:3]
     step = int(sys.argv[3]) if len(sys.argv) > 3 else 1

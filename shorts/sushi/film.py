@@ -612,6 +612,223 @@ def s05_jam(nf):
     dolly(nf, (-1.49, -6.8, 4.44), (1.67, -8.79, 4.21), (0, 0, 2.53), 24, first=109, to=(0, 0, 3.22))
 
 
+def izakaya_props():
+    # 取っ手の中心を原点にして、持つ手に合わせて左右を反転する。
+    glass = W.mat("厚いガラス", (0.68, 0.88, 1), 0.19)
+    beer = W.mat("生ビール", (1, 0.43, 0.008), 0.21, emit=(1, 0.31, 0.01), emit_strength=0.24)
+    foam = W.mat("泡", (1, 0.98, 0.88))
+    parts = [F._cyl(0.136, 0.142, 0.325, (0.205, 0, 0), beer, verts=24),
+             F._cyl(0.143, 0.143, 0.04, (0.205, 0, -0.17), glass, verts=24),
+             F._cyl(0.149, 0.15, 0.078, (0.205, 0, 0.18), foam, verts=24),
+             W.box(ZERO, (0.039, 0.058, 0.245), glass, bevel=0.013)]
+    for s in (-1, 1):
+        parts.append(W.box((0.056, 0, s*0.112), (0.125, 0.058, 0.04), glass, bevel=0.01))
+        parts.append(W.box((0.126, s*0.116, 0), (0.018, 0.018, 0.253), foam, bevel=0.005))
+    parts.append(C.multi_ball([(0.205+0.093*cos(i), 0.093*sin(i), 0.212+0.012*sin(4*i),
+                                0.062, (1, 1, 0.84)) for i in range(7)], foam, "泡立ち", sub=2))
+    mug = F._join(parts, "ジョッキ")
+    sauce = W.mat("たれ", (0.67, 0.142, 0.021), 0.23)
+    leek = W.mat("ねぎ", (0.53, 0.81, 0.17))
+    char = W.mat("焼き目", (0.21, 0.047, 0.008))
+    parts = [F._cyl(0.014, 0.012, 0.76, (0, 0, 0.245), W.mat("竹串", (0.94, 0.61, 0.26)))]
+    for i in range(3):
+        z = 0.197+0.167*i
+        parts.append(W.box((0, 0, z), (0.168, 0.146, 0.137), sauce, rot=(0, 0, i*0.32), bevel=0.033))
+        parts.append(W.box((0, 0, z+0.018), (0.157, 0.155, 0.019), char, rot=(0, 0.19, i*0.32)))
+        if i<2:
+            parts.append(F._cyl(0.056, 0.056, 0.147, (0, 0, z+0.083), leek, rot=(0, pi/2, 0)))
+    return mug, F._join(parts, "ねぎま")
+
+
+def lantern(color):
+    paper = W.mat("提灯"+str(color), color, emit=color, emit_strength=0.93)
+    black = W.mat("提灯の口", (0.027, 0.013, 0.019))
+    rib = W.mat("竹ひご"+str(color), tuple(0.42*c for c in color))
+    parts = [F._ball(0.255, ZERO, paper, sub=3, sc=(1, 1, 1.42))]
+    for i in range(-5, 6):
+        z = i*0.054
+        r = 0.258*math.sqrt(1-(z/0.36)**2)
+        parts.append(F._cyl(r, r, 0.009, (0, 0, z), rib, verts=24))
+    for s in (-1, 1):
+        parts.append(F._cyl(0.159, 0.159, 0.071, (0, 0, s*0.322), black, verts=24))
+    parts.append(F._cyl(0.012, 0.012, 0.32, (0, 0, 0.51), black))
+    return F._join(parts, "提灯")
+
+
+def izakaya_set(nf):
+    FJ.sky(lo=(1, 0.37, 0.19), hi=(0.12, 0.16, 0.52), strength=0.51)
+    FJ.sun(18, 134, 2.3, (1, 0.56, 0.33))
+    red, gold = [lantern(c) for c in ((1, 0.022, 0.009), (1, 0.54, 0.055))]
+    wood = W.mat("飴色の木", (0.57, 0.218, 0.055), 0.42)
+    beam = W.mat("焼き杉", (0.15, 0.039, 0.019))
+    tile = W.mat("いぶし瓦", (0.04, 0.057, 0.112))
+    plaster = W.mat("土壁", (0.94, 0.58, 0.29))
+    # レーンの両端に入口と出口。手前は開け、カウンター越しに奥の棚まで見せる。
+    W.box((0.32, 0.64, -0.11), (8.55, 4.81, 0.22), wood)
+    W.box((0.32, 0.64, -8.21), (8.42, 4.69, 16), tile)
+    W.box((0.32, 0.64, 3.32), (9.36, 5.45, 0.3), tile)
+    W.box((0.32, 2.87, 1.6), (8.52, 0.22, 3.2), plaster)
+    for x in (-3.84, 4.48):
+        W.box((x, 2.17, 1.58), (0.19, 1.36, 3.16), beam)
+        W.box((x, 0, 3.04), (0.31, 3.55, 0.27), beam)
+        for s in (-1, 1):
+            W.box((x, 1.54*s, 1.51), (0.19, 0.19, 3.02), beam)
+            link("軒の赤提灯", red, pos=(x+math.copysign(0.27, x), 1.47*s, 2.54))
+    for i, char in enumerate("居酒屋"):
+        cloth = link("のれん", pos=(-3.88, (1-i)*0.91, 2.93))
+        panel = label("のれん"+char, [char], (0, 0, -0.454), 0.88, 0.91, cloth,
+                      bg=(18, 37, 85), fg=(255, 242, 202), border=None)
+        panel.rotation_euler.z = -pi/2
+        for f in range(1, nf+5, 3):
+            key(cloth, f, rot=(0, -0.13-0.115*sin(2*pi*f/30+i), 0))
+    W.box((0.32, 1.129, 0.51), (7.84, 0.26, 1.02), beam)
+    W.box((0.32, 1.12, 1.04), (8.08, 0.42, 0.104), wood)
+    W.box((0.32, 2.54, 1.145), (8.03, 0.45, 0.11), beam)
+    for i in range(-5, 7):
+        x = i*0.685
+        link("店内の提灯", gold if i%3==0 else red, pos=(x, 1.76, 2.64))
+    for i, word in enumerate(("枝豆", "刺身", "焼鳥", "冷奴", "串焼", "地酒", "塩焼", "煮物", "唐揚", "麦酒")):
+        x = (i-5 if i<5 else i-4)*0.68
+        label("短冊"+word, list(word), (x, 2.74, 2.075), 0.425, 0.849,
+              border=(168, 49, 20) if i%2 else None)
+    for i, rgb in enumerate(((0.034, 0.21, 0.093), (0.32, 0.075, 0.013), (0.024, 0.055, 0.19))):
+        bottle = W.mat("酒びん"+str(i), rgb, 0.24)
+        parts = [F._cyl(0.082, 0.082, 0.281, (0, 0, 0.14), bottle, verts=12),
+                 F._cyl(0.082, 0.032, 0.072, (0, 0, 0.316), bottle, verts=12),
+                 F._cyl(0.032, 0.032, 0.084, (0, 0, 0.386), bottle, verts=12),
+                 F._cyl(0.083, 0.083, 0.112, (0, 0, 0.136), W.mat("和紙", (1, 0.83, 0.56)), verts=12)]
+        bottle_mesh = F._join(parts, "一升びん")
+        for j in range(-5, 6):
+            link("酒", bottle_mesh, pos=(0.683*j+0.198*(i-1), 2.51, 1.2))
+    # 窓の明かりが灯り始めた夕景。
+    blocks, windows = [], []
+    for i in range(-8, 9):
+        x, y, z = 3.8*i, 9+abs(i%5-2)*1.6, 0.7+0.71*(i%4)
+        blocks.append((x, y, z-8, 3.48, 3.5, 16, 0))
+        for j in range(8):
+            for k in range(-2, 3):
+                if (j*7+i+k*3)%5<2:
+                    windows.append((x+0.6*k, y-1.76, z-0.56-j, 0.39, 0.04, 0.49, 0))
+    C.multi_box(blocks, W.mat("夕景", (0.072, 0.11, 0.23)), "街並み")
+    W.box((0, 0, -14), (180, 180, 0.2), W.mat("夕方の街路", (0.07, 0.085, 0.17)), bevel=0)
+    C.multi_box(windows, W.mat("夕窓", (1, 0.62, 0.21), emit=(1, 0.51, 0.08), emit_strength=1.1), "窓")
+    fill((0, -2.7, 3.04), (0, 1, 1.4), power=295, size=5, col=(1, 0.83, 0.66))
+    for x in (-2.43, 2.43):
+        fill((x, 0.6, 3.06), (x, 1.12, 1.09), power=96, size=2.4, col=(1, 0.62, 0.24))
+    for x in (-6, 7):
+        fill((x, -2, 3.31), (x, 0, 1.25), power=169, size=4)
+
+
+def izakaya_body(look, chef=False):
+    """この場面だけ、下ろした腕を肩から動かせる袖と手に差し替える。"""
+    import bmesh
+    torso = (FJ.person_mesh(0, "stand", "down", look) if chef else body(look, "down")).copy()
+    bm = bmesh.new()
+    bm.from_mesh(torso)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if abs(v.co.x)>0.201 and v.co.z<(1.31 if chef else 0.83)],
+                     context='VERTS')
+    bm.to_mesh(torso)
+    bm.free()
+    sleeve = F._join([W.box((0, 0, -0.05), (0.131, 0.131, 0.90), W.mat("袖"+str(look["top"]), look["top"]), bevel=0),
+                      W.box((0, 0, 0.45), (0.137, 0.137, 0.10), W.mat("袖口", (1, 0.94, 0.84)), bevel=0)], "袖")
+    return torso, sleeve
+
+
+def izakaya_arm(parent, sleeve, hand, shoulder):
+    arm = link("肩から手首", parent=parent)
+    link("袖", sleeve, arm)
+    palm = link("手元", parent=parent)
+    link("手", hand, palm)
+    def reach(f, pos):
+        d = Vector(pos)-Vector(shoulder)
+        key(arm, f, Vector(shoulder)+d/2, d.to_track_quat('Z', 'Y').to_euler(), (1, 1, d.length))
+        key(palm, f, pos)
+    return palm, reach
+
+
+def s05b_izakaya(nf):
+    cook = dict(top=(0.035, 0.068, 0.16), band=True, face="happy", hair=(0.028, 0.018, 0.011))
+    chef, uniform = izakaya_body(cook, True)
+    looks = [TANAKA, PF.YOUNG_W, PF.KACHO, PF.YOUNG_M]
+    riders = [izakaya_body(L(look, face="happy")) for look in looks]
+    hand = W.box(ZERO, (0.145, 0.145, 0.145), W.mat("手のひら", PF.VP.SKIN[0]), bevel=0)
+    fist = hand.data
+    bpy.data.objects.remove(hand, do_unlink=True)
+    mug, skewer = izakaya_props()
+    izakaya_set(nf)
+    master = link("大将", pos=(0, 1.44, 0.44))
+    link("はちまきの大将", chef, master).rotation_euler.z = pi
+    W.box((0, -0.12, 0.925), (0.361, 0.028, 0.645), W.mat("前掛け", (1, 0.93, 0.77))).parent = master
+    hands = {s: izakaya_arm(master, uniform, fist, (s*0.261, 0, 1.22)) for s in (-1, 1)}
+
+    # 田中さんが108コマ目に大将の正面へ。30コマごとに次の一人が同じ位置を通る。
+    def x_at(f):
+        return (f-108)*0.064
+    belt = link("店を貫くベルト")
+    straight(0, 0.55, span=32, parent=belt)
+    for f in (1, nf):
+        key(belt, f, (x_at(f), 0, 0))
+    for i in range(-4, 7):
+        take = 108+30*i
+        toast = 161+60*max(0, i//2)
+        tray = ride(NORMAL[i%4], parent=belt, pos=(-1.92*i, 0, 0.55))
+        torso, sleeve = riders[i%len(riders)]
+        rider = link("カウンターを向く", parent=tray, pos=(0, 0, 0.104))
+        link("正座の会社員", torso, rider).rotation_euler.z = pi
+        for f, a in [(take-23, 0.14), (take-10, 1.67), (take-2, pi), (take+1, pi),
+                     (take+7, 1.47), (take+13, 0), (toast+9, 0), (toast+32, 0.49),
+                     (toast+47, 0.49), (toast+58, 0), (toast+63, 0), (toast+78, 0.49)]:
+            key(rider, f, rot=(0, 0, a))
+        for s in (-1, 1):
+            # 隣り合う二人は持ち手を逆に。大将の手の上から同じ位置で受け取る。
+            beer = s == (-1 if i%2==0 else 1)
+            item = mug if beer else skewer
+            name = "生ビール" if beer else "焼き鳥"
+            palm, reach = izakaya_arm(rider, sleeve, fist, (0.26*s, 0, 0.745))
+            serve, offer = hands[-s]
+            # 大将は底を支え、客は取っ手を握る。このとき客は後ろ向きなので左右が逆。
+            grip = 0.335 if beer else 0.56
+            handle = 0.205 if beer else 0
+            for dt, y, z in [(-23, -0.28, 0.74), (-17, -0.34, 0.8), (-9, -0.83, 0.83),
+                             (0, -0.87, 0.77), (5, -0.38, 0.76)]:
+                offer(take+dt, (-s*(grip+handle), y, z))
+            serving = link("差し出す", parent=serve, pos=(s*handle, 0, 0.21))
+            serving.rotation_euler.z = pi
+            link(name, item, serving).scale.x = s
+            key(serving, take-23, scale=0.001)
+            key(serving, take-18, scale=1)
+            key(serving, take-1, scale=1)
+            key(serving, take, scale=0.001)
+            held = link("受け取る", parent=palm)
+            link(name, item, held).scale.x = s
+            key(held, take-1, scale=0.001)
+            key(held, take, scale=1)
+            for dt, x, y, z in [(-13, 0.26, -0.28, 0.36), (-6, 0.37, -0.32, 0.58),
+                                (0, grip, -0.57, 0.766),
+                                (5, 0.39, -0.21, 0.68), (12, 0.29, -0.24, 0.65)]:
+                reach(take+dt, (s*x, y, z))
+            if beer:
+                for dt, x, z in [(-11, 0.29, 0.65), (-8, 0.33, 0.57), (-3, 0.515, 1.13),
+                                 (0, 0.611, 1.159), (2, 0.611, 1.159), (7, 0.37, 1.26),
+                                 (15, 0.36, 1.135), (28, 0.382, 1.234), (44, 0.35, 1.11),
+                                 (60, 0.611, 1.159), (62, 0.611, 1.159), (71, 0.35, 1.22)]:
+                    reach(toast+dt, (s*x, -0.24, z))
+            else:
+                key(held, take, rot=ZERO)
+                key(held, take+14, rot=(0, s*0.22, 0))
+                reach(toast, (s*0.29, -0.21, 0.84))
+                reach(toast+13, (s*0.31, -0.24, 0.61))
+
+    # のれん越しの入口 → 大将の手元 → 二人の乾杯 → 店の反対側の夕空。
+    dolly(66, (-8.63, -2.79, 2.32), (-7.45, -2.43, 1.94), (-4.17, 0, 1.66), 26, to=(-3.73, 0, 1.69))
+    dolly(144, (1.7, -3.55, 2.65), (0.99, -2.87, 2.34), (-0.17, 0.54, 1.46), 27,
+          first=67, to=(0.37, 0.55, 1.36))
+    PF.track_cam(lambda f: (x_at(f)-0.96, -3.96, 1.94),
+                 lambda f: (x_at(f)-0.96, 0, 1.37), 145, 173, 24)
+    dolly(nf, (8.09, -2.76, 2.24), (11.76, -4.73, 2.84), (4.44, 0, 1.48), 26,
+          first=174, to=(7.84, 0, 1.27))
+
+
 def s06_space(nf):
     riders = crowd()
     FJ.room((0.013, 0.019, 0.081), 0.35)

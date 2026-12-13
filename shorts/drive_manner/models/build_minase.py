@@ -15,7 +15,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "art" / "minase3d"
-WORK = ART / ".work" / "minase_v2"
+WORK = ART / ".work" / "minase_v3"
 REFERENCE = HERE.parents[1] / "mamoru/ref/anime/turnaround.webp"
 UNIT = 1.65 / (1238 - 12)
 TAU = 2 * pi
@@ -106,7 +106,9 @@ def paint(name, light, mid=None, dark=None, edge=None):
     cr.interpolation = "LINEAR"
     cr.elements[0].color = color(dark)
     cr.elements[1].color = color(light)
-    for pos, c in [(0.09, dark), (0.15, mid), (0.42, mid), (0.51, light)]:
+    # A softer transition on the knit keeps the ribs legible in shadow.
+    stops = (0.025, 0.24, 0.31, 0.62) if name == "Garnet" else (0.09, 0.15, 0.42, 0.51)
+    for pos, c in zip(stops, (dark, mid, mid, light)):
         cr.elements.new(pos).color = color(c)
     if edge:
         facing = node("LayerWeight", -420, -245)
@@ -127,7 +129,7 @@ def palette():
     for row in [
         ("Porcelain", "ffe4d6", "ffdfcf", "f7c7b6", "9d6457"),
         ("Ear", "f5c5b2", "e9a993", "ce8977"),
-        ("Garnet", "b93843", "a32835", "781a29", "521527"),
+        ("Garnet", "b93843", "ab2e39", "942330", "521527"),
         ("Rib", "932332", "832132", "671825"),
         ("Navy", "313958", "222947", "151b34", "171329"),
         ("Onyx", "252532", "171724", "11101c", "090914"),
@@ -952,26 +954,28 @@ def stats():
 
 # Each station describes the red panel from centre to armhole. The opening
 # angle closes at the collar and again below the arm, joining front to back.
-# Height, half width, depth, centre, angle (degrees).
+# Height, half width, front, back, side seam, opening and rib angles (degrees).
+# Trace the front separately so adding depth does not push out the back.
 knit = [
-    (232, 31, 31, 5, 90),
-    (234, 34, 33, 5, 68),
-    (240, 42, 38, 5, 54),
-    (251, 55, 43, 4, 48),
-    (267, 67, 50, 2, 47),
-    (285, 75, 58, -1, 50),
-    (304, 81, 66, -6, 56),
-    (321, 84, 70, -10, 64),
-    (333, 84, 71, -11, 76),
-    (338, 84, 71, -11, 90),
-    (351, 83, 70, -12, 90),
-    (367, 78, 65, -13, 90),
-    (387, 70, 57, -13, 90),
-    (406, 66, 53, -13, 90),
-    (417, 65, 52, -13, 90),
-    (428, 67, 53, -13, 90),
-    (436, 65, 51, -13, 90),
-    (443, 63, 49, -13, 90),
+    (232, 31, -26, 36, 5, 90, 55),
+    (234, 32, -27, 37, 5, 68, 52),
+    (240, 36, -29, 41, 5, 53, 48),
+    (251, 47, -34, 47, 4, 47, 46),
+    (267, 57, -47, 52, 3, 48, 47),
+    (285, 66, -66, 57, 1, 55, 53),
+    (304, 74, -88, 60, -1, 64, 61),
+    (321, 81, -104, 60, -3, 73, 68),
+    (333, 84, -108.5, 60, -5, 80, 72),
+    (338, 85, -109, 60, -6, 90, 73.5),
+    (350, 84.5, -109, 58, -8, 90, 75),
+    (365, 79.5, -104, 53, -11, 90, 75),
+    (379, 70, -94, 47, -14, 90, 74),
+    (390, 66, -84, 44, -16, 90, 73),
+    (407, 63, -79, 41, -18, 90, 72),
+    (417, 64, -80, 41, -18, 90, 72),
+    (425, 66.5, -82, 42, -18, 90, 72),
+    (434, 64, -78, 40, -18, 90, 72),
+    (443, 62, -76, 38, -18, 90, 72),
 ]
 
 
@@ -984,30 +988,41 @@ def upper():
     # Use the same samples for the narrow welt, the ribbed body, and the
     # armhole of the skin mesh so they stay together throughout the motion.
     stations = spline(knit, 2)
+    # A horizontal tangent where the front and back of the armhole meet.
+    stations[OPENING_STEPS - 1, 0] = 337
     edges = []
     for face in (-1, 1):
         grid = []
-        for h, w, d, y, angle in stations:
-            # Let the outside ribs gradually wrap around the body. The centre
-            # stitches should not turn abruptly at the bottom of the opening.
-            fan = np.interp(
-                h, [232, 247, 267, 285, 305, 323, 342, 390, 442], [52, 47, 47, 49, 54, 59, 64, 69, 72]
-            )
-            ring = []
+        for h, w, front, back, y, angle, fan in stations:
+            # Keep the centre of the knit continuous and gently rounded.
+            # The extra width of the arc fades into the waist and neckline.
+            fullness = ease(h, 266, 333) * ease(h, 397, 356) if face < 0 else 0
+            depth = y - front if face < 0 else back - y
+
+            def stitch(t, groove=0):
+                g = groove * (1 + 0.18 * cos(t * 8 + h * 0.082))
+                ripple = ease(h, 394, 427) * 0.48 * sin(0.26 * h + 4 * t)
+                d = depth * (1 + 0.27 * fullness * sin(t) ** 2)
+                return (w - g + ripple) * sin(t), y + face * (d - g + ripple) * cos(t), h
+
+            # Rib spacing follows the whole garment, independent of the
+            # sharp turn of the binding at the bottom of the armhole.
+            edge = radians(min(angle, 90))  # No spline overshoot past the side seam.
+            pitch = radians(fan) / 6.5
+            margin = (edge + 6.09 * pitch) / 2
+            ring = [stitch(-edge), stitch(-margin)]
             for i in range(-6, 7):
-                # Closely spaced vertices either side of a knitted valley.
-                for u, groove in [(-0.5, 0), (-0.09, 0.09), (-0.031, 0.24), (0.031, 0.24), (0.09, 0.09)]:
-                    a = (i + u) / 6.5
-                    t = a * radians(fan + (angle - fan) * a**6)
-                    g = groove * (1 + 0.18 * cos(t * 8 + h * 0.082))
-                    ripple = ease(h, 394, 427) * 0.48 * sin(0.26 * h + 4 * t)
-                    ring.append(((w - g + ripple) * sin(t), y + face * (d - g + ripple) * cos(t), h))
-            ring.append((w * sin(radians(angle)), y + face * d * cos(radians(angle)), h))
+                for u, groove in [(-0.09, 0.09), (-0.031, 0.24), (0.031, 0.24), (0.09, 0.09)]:
+                    ring.append(stitch((i + u) * pitch, groove))
+                if i < 6:
+                    ring.append(stitch((i + 0.5) * pitch))
+            ring.extend([stitch(margin), stitch(edge)])
             grid.append(ring)
         panel = rows("Ribbed knit", grid if face < 0 else grid[::-1], "Garnet", False, False)
         panel.data.materials.append(mats["Rib"])
         for poly in panel.data.polygons:
-            if poly.index % 5 == 2:
+            column = poly.index % (len(grid[0]) - 1)
+            if column % 5 == 3:
                 poly.material_index = 1
         edges.append([line[-1] for line in grid[: OPENING_STEPS + 1]])
 
@@ -1026,9 +1041,9 @@ def upper():
         (213, 28.6, 29.6, 5),
         (225, 29, 30, 5),
         (230, 31, 32, 5),
-        (230.5, 32, 35, 5),
-        (236, 34, 40, 5),
-        (237, 33, 39, 5),
+        (230.5, 32.5, 33, 5),
+        (236, 35.5, 36, 5),
+        (237, 35, 35, 5),
     ]
     band = loft("Mock neck", collar, "Garnet", 56, 1, warp=lambda x, y, h, t: (x, y, h + 3 * cos(t)))
     band.data.materials.append(mats["Navy"])
@@ -1038,7 +1053,7 @@ def upper():
 
     loft(
         "Leather belt",
-        [(434, 66, 53, -13), (436, 68, 55, -13), (454, 69.5, 56, -13), (457, 68.5, 55, -13)],
+        [(434, 65, 61, -18), (436, 67, 63, -18), (454, 68, 64, -18), (457, 67, 63, -18)],
         "Onyx",
         64,
         2,
@@ -1046,10 +1061,10 @@ def upper():
     for s in (-1, 1):
         for phi in (0.66, 1.34, 2.48):
             tabs = []
-            for h, w, d in [(435, 69, 56), (456, 70.5, 57)]:
+            for h, w, d in [(435, 68, 64), (456, 69, 65)]:
                 tabs.append(
                     [
-                        (s * w * sin(t), -13 - d * cos(t), h)
+                        (s * w * sin(t), -18 - d * cos(t), h)
                         for t in np.linspace(phi - 0.044, phi + 0.044, 5)
                     ]
                 )
@@ -1059,12 +1074,12 @@ def upper():
     for j, (x, h) in enumerate([(9.5, 453.5), (-9.5, 453.5), (-9.5, 437.5), (9.5, 437.5)]):
         frame.extend(
             [
-                (x + 1.5 * cos(t), -70, h + 1.5 * sin(t))
+                (x + 1.5 * cos(t), -83, h + 1.5 * sin(t))
                 for t in np.linspace(j * pi / 2, (j + 1) * pi / 2, 4)
             ]
         )
     tube("Square brass buckle", frame + frame[:1], 1.6, "Gold", 8, 1, 1, (0, 1, 0))
-    tube("Pin", [(-11, -70, 445.5), (-5, -70, 445.5)], 0.93, "Gold")
+    tube("Pin", [(-11, -83, 445.5), (-5, -83, 445.5)], 0.93, "Gold")
 
 
 def bare_arm(s, side, loop):
@@ -1191,10 +1206,10 @@ def lower():
     pleats = 12
     for h, w, d, y, amp in spline(
         [
-            (447, 66, 53, -13, 0.6),
-            (461, 70, 56, -13, 0.8),
-            (497, 88, 66, -12, 1.3),
-            (530, 102, 75, -10, 3),
+            (447, 65, 61, -18, 0.6),
+            (461, 69, 64, -18, 0.8),
+            (497, 88, 70, -15, 1.3),
+            (530, 102, 76, -11, 3),
             (553, 111, 81, -9, 5),
             (585, 120, 88, -7, 8),
             (627, 131, 95, -6, 10),
@@ -1444,6 +1459,11 @@ def underarms(arm):
                     shift += np.interp(ring, [0, 3, 6, 8, 18], [0, 2.8, 4.2, 0, 0])
                     drop = 15 * ease(ring, 0, 8) * ease(ring, 16, 8) * ease(inside, 0.0, 0.84)
                 shift *= ease(inside, 0.18, 0.9)
+                if not reach:
+                    # Let the deltoid settle inwards when the arm hangs down.
+                    cap = ease(ring, 0, 7) * ease(ring, 18, 10) * ease(inside, 0.6, -0.65)
+                    shift -= 7 * cap
+                    drop += 6 * cap
                 t = weights("arm" + side, x, y, h).get("UpperArm" + side, 0)
                 rot = (q * (1 - t) + swing * t).normalized()
                 key.data[v.index].co += rot.inverted() @ Vector((s * shift * UNIT, 0, -drop * UNIT))
@@ -1784,10 +1804,13 @@ def render_tests(use_eevee=False):
     proof("turn", [0, 45, 90, 180], 1050, 625, 1300)
     scene.frame_set(97)
     proof("standing", [0, 90, 180], 960, 625, 1280)
-    proof("portrait", [0, 90], 690, 124, 246)
-    for frame, angle in [(25, 68), (49, -22), (73, 0)]:
+    # Match the reference crop from row 70 to 410, including the belt.
+    scale = 1226 / 1006
+    proof("torso", [0, 90], 800, 12 + (240 - 9) * scale, 340 * scale)
+    for frame, angle, detail in [(25, 68, 90), (49, -22, -52), (73, 0, 30)]:
         scene.frame_set(frame)
         proof(f"pose{frame}_", [angle], 960, 625 if frame == 73 else 505, 1300 if frame == 73 else 1050)
+        proof(f"detail{frame}_", [detail], 760, 285, 440)
 
 
 def sheets(out):
@@ -1818,7 +1841,7 @@ def sheets(out):
         x = sum(sizes[:i]) + sizes[i] // 2
         place(turn, read(f"turn{i}"), x, 525)
         label(turn, x, 1064, title)
-    save(turn, out / "minase3d_turn_v2.jpg")
+    save(turn, WORK / "minase3d_turn_v3.jpg")
 
     # 1006 px in the original and 1226 units in the model represent 1.65 m.
     ref = Image.open(REFERENCE).convert("RGB")
@@ -1826,36 +1849,39 @@ def sheets(out):
     draw = ImageDraw.Draw(compare)
     draw.rectangle((0, 0, 2279, 79), fill=paper)
     label(compare, 570, 39, "水無瀬　／　参考の三面図")
-    label(compare, 1710, 39, "水無瀬　／　ノースリーブの 3D モデル")
+    label(compare, 1710, 39, "水無瀬　／　3D モデル　v3")
     for i, cx in enumerate((284, 759, 1253)):
         figure = ref.crop((cx - 190, 0, cx + 190, 1024)).resize((348, 938), Image.Resampling.LANCZOS)
         x = 190 + 380 * i
         compare.paste(figure, (x - 174, 91))
         place(compare, read(f"standing{i}"), x + 1140, 560)
         if i < 2:
-            face = ref.crop((cx - 101, 0, cx + 101, 202)).resize((570, 570), Image.Resampling.LANCZOS)
-            compare.paste(face, (i * 570, 1040))
-            portrait = read(f"portrait{i}").resize((570, 570), Image.Resampling.LANCZOS)
-            place(compare, portrait, 1425 + i * 570, 1325)
+            upper_body = ref.crop((cx - 170, 70, cx + 170, 410)).resize((570, 570), Image.Resampling.LANCZOS)
+            compare.paste(upper_body, (i * 570, 1040))
+            torso = read(f"torso{i}").resize((570, 570), Image.Resampling.LANCZOS)
+            place(compare, torso, 1425 + i * 570, 1325)
     draw.line((1140, 0, 1140, 1610), line, 2)
     draw.line((0, 1040, 2280, 1040), line, 2)
-    save(compare, out / "minase3d_compare_v2.jpg")
+    save(compare, out / "minase3d_compare_v3.jpg")
 
-    poses = Image.new("RGB", (1740, 950), paper)
+    poses = Image.new("RGB", (1740, 1520), paper)
     for i, (frame, title) in enumerate([(25, "運転"), (49, "横を向く"), (73, "左手を上げる")]):
         img = read(f"pose{frame}_0")
         img = ImageOps.contain(img.crop(img.getbbox()), (550, 820), Image.Resampling.LANCZOS)
         x = 290 + 580 * i
         place(poses, img, x, 443)
         label(poses, x, 899, title)
-    save(poses, HERE / "minase_poses_v2.jpg")
+        detail = read(f"detail{frame}_0").resize((550, 550), Image.Resampling.LANCZOS)
+        poses.paste("white", (x - 275, 950, x + 275, 1500))
+        place(poses, detail, x, 1225)
+    save(poses, HERE / "minase_poses_v3.jpg")
 
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--preview", choices=["cycles", "eevee"], help="Render test plates after saving")
     args.add_argument("--load", action="store_true", help="Use an existing minase.blend for the test")
-    args.add_argument("--sheets", type=Path, metavar="DIR", help="Make v2 JPEG sheets from preview PNGs")
+    args.add_argument("--sheets", type=Path, metavar="DIR", help="Make v3 JPEG sheets from preview PNGs")
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
     opts = args.parse_args(argv)
     if opts.sheets and not opts.preview:

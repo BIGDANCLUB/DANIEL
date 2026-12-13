@@ -602,7 +602,7 @@ def homecoming(t, u, w, k):
             )
         if t < stamp(k, 7):
             return portrait(t, (t - stamp(k, 4)) / (stamp(k, 7) - stamp(k, 4)), w, k)
-    return overview(8, t, u, w, "sticks" if k in ("roam", "soon") else "desk")
+    return overview(8, t, u, w, "sticks")
 
 
 def draw(t, w):

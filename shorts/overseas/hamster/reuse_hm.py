@@ -17,7 +17,7 @@ def reuse():
     for i in range(COUNT):
         t = i / FPS
         k = cue(t)[0]
-        if not st("scratch") <= t < st("roam") or k in ("friend", "alone", "solo"):
+        if not st("scratch") <= t < stamp("free", 7) or k in ("friend", "alone", "solo"):
             continue
         src = old / "frames" / f"{i:05d}.png"
         dest = FRAMES / src.name

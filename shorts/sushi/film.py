@@ -407,7 +407,8 @@ def towers():
     C.multi_box(glass, W.mat("青いガラス", (0.041, 0.12, 0.21), 0.29), "窓")
     C.multi_box(lights, W.mat("窓明かり", (0.24, 0.12, 0.02), emit=(1, 0.47, 0.14), emit_strength=1.57), "明かり")
     W.box((0, 0, -20.02), (300, 300, 0.04), W.mat("通り", (0.08, 0.1, 0.13)), bevel=0)
-    C.skyline(seed=4, y_from=56, y_to=190, x=(-130, 130), n=29, hmin=4, hmax=31)
+    far = [(x, r.uniform(48, 80), -3, 11, 12, r.uniform(34, 56), 0) for x in range(-96, 97, 12)]
+    C.multi_box(far, C.windows_mat("遠くの窓", (0.61, 0.61, 0.74)), "遠くのビル")
 
 
 def sunset():
@@ -559,3 +560,189 @@ def s04_diet(nf):
     dolly(nf, (-1.28, -5.4, 2.46), (1.14, -4.63, 2.01), (0, 1.1, 1.89), 23, first=61, to=(0, 1.1, 1.78))
 
 
+def s05_jam(nf):
+    riders = crowd()
+    top = body(L(TANAKA, face="shout"), "up")
+    sunset()
+    straight(0, 0.68)
+    for j in (1, 2):
+        y, z = 3*j, 1.1+0.42*j
+        straight(y, z)
+        for i in range(11):
+            p = ride(NORMAL[(i+j)%4], riders[i%5], TOPPINGS[i%3], yaw=0.38)
+            for f, dx in [(1, -2.7), (42+j*3, 0.15), (49+j*3, 0), (nf, 0.28)]:
+                key(p, f, ((i-5)*1.81+dx, y, z))
+    # 次の皿が下にすべりこむたび、山全体が一段上がる。上ほど揺れ幅が大きい。
+    stack = link("皿の山", pos=(0, 0, 0.68))
+    for f in range(1, nf+3, 2):
+        k = smooth((f-38)/112)
+        key(stack, f, rot=(0.043*k*sin(f/9), 0.176*k*sin(f/6), 0))
+    step = 0.151
+    count = 27
+    for i in range(count+1):
+        p = ride(NORMAL[i%4], top if not i else None, "まぐろ" if not i else None, parent=stack)
+        t = 19+5*i
+        if i:
+            key(p, t-4, (-1.89, 0, 0))
+            key(p, t, (0, 0, 0))
+        for j in range(i+1, count+1):
+            z = (j-i)*step
+            key(p, 19+5*j-4, (0, 0, z-step))
+            key(p, 19+5*j-1, (0, 0, z+0.036))
+            key(p, 19+5*j, (0, 0, z))
+        if i:
+            key(p, t-26, (-12, 0, 0))
+            key(p, t-27, scale=0.0001)
+            key(p, t-26, scale=1)
+    for i in range(1, 6):
+        p = ride(NORMAL[i%4], riders[i%5], TOPPINGS[i%3])
+        key(p, 1, (i*1.83-0.5, 0, 0.68))
+        key(p, 25, (i*1.83, 0, 0.68))
+    dolly(108, (1.48, -3.95, 2.41), (-1.49, -6.8, 4.44), (0, 0, 1.41), 24, to=(0, 0, 2.53))
+    dolly(nf, (-1.49, -6.8, 4.44), (1.67, -8.79, 4.21), (0, 0, 2.53), 24, first=109, to=(0, 0, 3.22))
+
+
+def s06_space(nf):
+    riders = crowd()
+    FJ.room((0.013, 0.019, 0.081), 0.35)
+    FJ.sun(32, 147, 4.5, (1, 0.94, 0.84))
+    fill((-4, -11, 9), ZERO, power=1580, size=10, col=(0.72, 0.85, 1))
+    r = random.Random(65)
+    for j, rgb in enumerate(((0.5, 0.74, 1), (1, 0.84, 0.58))):
+        stars = [(r.uniform(-65, 65), 58, r.uniform(-100, 69), r.uniform(0.043, 0.167), (1, 1, 1))
+                 for i in range(810)]
+        C.multi_ball(stars, W.mat("星"+str(j), (0.04, 0.03, 0.05), emit=rgb, emit_strength=2.35), "星空")
+    # 縞模様と輪の傾きをそろえる。内外の細い輪に挟まれた赤い輪が本線。
+    planet = link("土星の傾き")
+    planet.rotation_euler = (0.17, -0.21, 0)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=4.27)
+    ball = bpy.context.object
+    ball.scale.z = 0.91
+    ball.parent = planet
+    for j, col in enumerate(((0.85, 0.43, 0.14), (0.97, 0.68, 0.36), (0.6, 0.26, 0.095), (1, 0.79, 0.47))):
+        ball.data.materials.append(W.mat("土星のしま"+str(j), col, emit=col, emit_strength=0.17))
+    for poly in ball.data.polygons:
+        poly.material_index = (0, 0, 1, 1, 3, 1, 1, 2, 0, 1, 0, 2, 0, 0, 3)[int(poly.center.z*4)%15]
+        poly.use_smooth = True
+    for radius, thickness in [(5.21, 0.11), (5.57, 0.18), (8.41, 0.108), (8.71, 0.1)]:
+        bpy.ops.mesh.primitive_torus_add(major_radius=radius, minor_radius=thickness, major_segments=128, minor_segments=8)
+        o = bpy.context.object
+        o.parent = planet
+        o.scale.z = 0.17
+        o.data.materials.append(metal("輪の氷", (0.97, 0.68, 0.29), 0.24))
+    def orbit(a):
+        return (7*sin(a), -7*cos(a), 0)
+    lane(lambda t: orbit(2*pi*t), 128, planet)
+    fleet = link("大回転", parent=planet)
+    for i in range(21):
+        a = 2*pi*i/21
+        ride(NORMAL[i%4], riders[i%5], TOPPINGS[i%3], yaw=a+0.43, parent=fleet, pos=orbit(a))
+    for f in range(1, nf+3, 2):
+        key(fleet, f, rot=(0, 0, 0.047*(f-1)+0.00011*(f-1)**2))
+    def up(t):
+        return (-10*(1-t), -7, -12*(1-t)**1.65-0.31)
+    lane(up, 46, planet)
+    for i in range(12):
+        start = i*13-51
+        p = ride(NORMAL[i%4], riders[i%5], TOPPINGS[i%3], parent=planet)
+        for k in range(61):
+            t = k/60
+            key(p, start+k, up(t), rot=(0, -math.atan(1.98*(1-t)**0.65), 0), scale=max(0.001, 0.82*smooth((1-t)*7)))
+        key(p, start-1, scale=0.0001)
+    dolly(105, (-10.6, -16.5, 0.8), (0, -23.6, 6.13), (-6.15, -7, -6.7), 23,
+          to=(0, 0, -0.66))
+    dolly(160, (0, -24, 6.13), (-3.6, -12.35, 3.72), ZERO, 23, first=106, to=(-0.4, -6.82, 0.25))
+    dolly(nf, (-3.6, -12.35, 3.72), (0.33, -20.95, 9.2), (-0.4, -6.82, 0.25), 23, first=161, to=ZERO)
+
+
+def entrance():
+    FJ.sky(lo=(0.048, 0.071, 0.23), hi=(0.009, 0.013, 0.064), strength=0.73)
+    FJ.sun(42, -106, 0.73, (0.46, 0.58, 1))
+    wall = W.mat("家の壁", (0.88, 0.67, 0.43))
+    cedar = W.mat("玄関の木", (0.29, 0.085, 0.031))
+    slate = W.mat("瓦", (0.039, 0.077, 0.15))
+    light = W.mat("家の明かり", (0.24, 0.1, 0.036), emit=(1, 0.57, 0.22), emit_strength=2.18)
+    W.box((0, 6, -0.09), (110, 110, 0.18), W.mat("夜道", (0.08, 0.097, 0.16)))
+    W.box((-2.16, 4.35, 1.9), (5.92, 4, 3.8), wall)
+    W.box((-2.16, 4.35, 3.85), (6.44, 4.8, 0.28), slate)
+    W.box((-1.03, 2.24, 1.18), (1.32, 0.27, 2.36), cedar)
+    W.box((-1.03, 2.26, 2.54), (2.84, 1.54, 0.14), slate)
+    W.box((-1.03, 1.8, 0.074), (2.32, 1.32, 0.148), W.mat("石の段", (0.39, 0.39, 0.4)))
+    for i in range(4):
+        W.box((-1.42+i*0.26, 2.08, 1.79), (0.163, 0.05, 0.75), light)
+    W.box((-3.19, 2.29, 1.48), (2.11, 0.155, 1.24), light)
+    for i in range(5):
+        W.box((-4.24+i*0.525, 2.19, 1.48), (0.05, 0.064, 1.29), cedar)
+    label("表札", ["田中"], (0.124, 2.26, 1.79), 0.69, 0.34)
+    W.box((0.12, 2.16, 2.21), (0.38, 0.26, 0.19), light)
+    C.point_light((0.11, 1.77, 2.22), 52, (1, 0.58, 0.25), 0.27)
+    fill((0, -2, 3.7), (0, 1, 1.1), power=232, size=4, col=(1, 0.82, 0.72))
+    fill((4, 8, 5), (3, 4, 0), power=540, size=6, col=(0.42, 0.56, 1))
+    for i in range(6):
+        for x in (0, 7):
+            y = 9+4.61*i
+            W.box((x, y, 2.06), (4, 4.16, 4.12), wall)
+            W.box((x, y, 4.21), (4.46, 4.36, 0.24), slate)
+            W.box((x, y-2.1, 2.8), (1.88, 0.1, 1.1), light)
+            W.box((1.986 if x==0 else 5.014, y, 1.91), (0.11, 1.86, 1.2), light)
+    for x in (-2.58, 0.58):
+        F._cyl(0.17, 0.26, 0.42, (x, 1.61, 0.21), W.mat("植木鉢", (0.63, 0.14, 0.056)), verts=12)
+        for j in range(3):
+            F._ball(0.25, (x+0.16*(j-1), 1.61, 0.77-0.15*abs(j-1)), W.mat("葉", (0.062, 0.32, 0.07)))
+
+
+def s07_home(nf):
+    wife = guy(77, WIFE, [("wave", "happy"), ("down", "happy"), ("down", "surprised"),
+                            ("cheek", "surprised")],
+               lambda f: 0 if f<14 else 1 if f<26 else 2 if f<40 else 3 if f<122 else 0, nf)
+    # 玄関で手を伸ばす二つの表情だけ、肩を軸に両腕を前へ。元の人物は変えない。
+    for pose in wife.children[1:3]:
+        pose.data = pose.data.copy()
+        shoulder = Vector((0, 0, 1.22))
+        for v in pose.data.vertices:
+            if abs(v.co.x)>0.2 and v.co.z<1.31:
+                v.co = shoulder+Matrix.Rotation(1.43, 3, 'X') @ (v.co-shoulder)
+    husband = body(L(TANAKA, face="worried"), ("up", "wave"))
+    sushi("えび")
+    entrance()
+    # 玄関の前を直進し、角を曲がって奥の道へ。距離を共通にして皿とレーンをそろえる。
+    def route(d):
+        a = min(pi/2, max(0, (d-1.1)/2.4))
+        return (min(1.1, d)+2.4*sin(a), 2.4*(1-cos(a))+max(0, d-1.1-1.2*pi), 0.77)
+    lane(lambda u: route(u*42-10), 108)
+    p = ride("青", husband, "えび")
+    for f in range(1, nf+1):
+        u = smooth((f-17)/17)*(1-smooth((f-35)/10))
+        key(wife, f, (-1.03, 1.31, 0.15), (0.42*u, 0, pi+0.16+0.67*smooth((f-18)/25)))
+        d = -1.03+0.11*(f-24) if f<=24 else -1.03+0.082*(f-24)+0.00047*(f-24)**2
+        key(p, f, route(d), (0, 0, -0.39-0.41*smooth((f-17)/27)+0.51*smooth((f-55)/35)))
+    dolly(51, (-2.42, -4.4, 2.28), (-1.11, -4.37, 2.71), (-1.46, 0.45, 1.33), 24, to=(0.21, 0.4, 1.37))
+    dolly(110, (0.82, -6.15, 2.39), (1.78, -5.96, 2.83), (1.11, 1.56, 1.09), 23,
+          first=52, to=(1.18, 2.52, 1.11))
+    dolly(nf, (1.78, -5.96, 2.83), (2.43, -5.43, 2.54), (1.18, 2.52, 1.11), 23,
+          first=111, to=(1.29, 2.52, 1.18))
+
+
+def main():
+    name, out = sys.argv[1:3]
+    step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    first = int(sys.argv[4]) if len(sys.argv) > 4 else None
+    last = int(sys.argv[5]) if len(sys.argv) > 5 else None
+    W.reset()
+    shot = TL.shot(name)
+    nf = shot["frames"]
+    synthetic = shot.get("kind") in ("teaser", "end")
+    if not synthetic:
+        globals()[name](nf)
+        parent_animations()
+    if os.environ.get("DRY") == "1":
+        print("built", name, len(bpy.data.objects), "objects", flush=True)
+    elif synthetic:
+        print(name, "は合成時に作ります")
+    else:
+        FJ.render(out, nf, step, first, last)
+        print("rendered", name, flush=True)
+
+
+if __name__ == "__main__":
+    main()

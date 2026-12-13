@@ -1,4 +1,4 @@
-"""Original stereo effects and ambience, locked to the v2 Orus master."""
+"""Original stereo effects and ambience, locked to the v3 Orus master."""
 
 import hashlib
 import json
@@ -6,10 +6,11 @@ import re
 import subprocess
 import wave
 import numpy as np
+from edit import stamp, START
 from film import WORK, TIMING, DURATION, cue, kennel, blocking
 
 RATE = 48000
-FINAL = WORK / "final_v2"
+FINAL = WORK / "final_v3"
 N = round(RATE * DURATION)
 pi = np.pi
 
@@ -28,7 +29,8 @@ def footsteps():
         if not any(
             a < t < b
             for a, b in [
-                (3.3, 5.9),
+                (0, 4.8),
+                (166, 168),
                 (12.5, 22.65),
                 (36.55, 48.27),
                 (58.01, 61.6),
@@ -45,7 +47,11 @@ def footsteps():
             previous = {}
             continue
         c, p = kennel(t)
-        r, pos, angle, support = blocking(t, c, p)
+        rig = blocking(t, c, p)
+        if not rig:
+            previous = {}
+            continue
+        r, pos, angle, support = rig
         for k, paw in r.paws.items():
             high = paw[2] - (support(paw[None])[0] if support else 0)
             if previous.get(k, 0) > 0.0005 and high <= 0.0005 and sec - last > 0.101:
@@ -104,19 +110,18 @@ def synth():
         )
         add(at, level * x * env, pan, bed if ambient else fx)
 
-    # Cross the edit with one continuous field of air underneath the deck.
+    # Continuous garden air across the loop. Change ambience on scene cuts.
     for a, b, fade, vol, band in [
         (-2.1, 6.25, 0.62, 0.007, (30, 194)),
-        (2.61, 34.73, 0.76, 0.010, (4, 28)),
-        (5.86, 34.89, 1.31, 0.005, (20, 113)),
-        (23.25, 33.86, 0.61, 0.008, (4, 34)),
-        (34.26, 148.99, 1.18, 0.0044, (73, 350)),
-        (72.03, 77.79, 0.72, 0.009, (43, 193)),
-        (82.63, 88.91, 0.97, 0.007, (43, 229)),
-        (148.83, 157.17, 0.53, 0.008, (14, 91)),
-        (156.79, 160.42, 0.78, 0.004, (89, 350)),
-        (159.73, 162.28, 0.47, 0.003, (55, 200)),
-        (161.96, 164.68, 0.62, 0.005, (71, 270)),
+        (18.62, 38.68, 0.57, 0.010, (4, 28)),
+        (18.59, 38.62, 0.65, 0.005, (20, 113)),
+        (30.25, 37.26, 0.61, 0.008, (4, 34)),
+        (5.89, 148.94, 1.18, 0.0044, (73, 350)),
+        (112.91, 119.59, 0.72, 0.009, (43, 193)),
+        (120.59, 131.29, 0.67, 0.007, (43, 229)),
+        (148.83, 156.51, 0.53, 0.008, (14, 91)),
+        (156.39, 165, 0.78, 0.004, (89, 350)),
+        (164, 167.9, 0.47, 0.003, (55, 200)),
     ]:
         n = samples(b - a)
         t = np.arange(n) / RATE
@@ -126,7 +131,7 @@ def synth():
             add(a, noise(n, *band) * env * 0.71, side, bed)
 
     # Scattered patter under the boards and a separate hollow roof resonance.
-    for start, end, roof in [(2.8, 7.91, False), (7.91, 34.27, True)]:
+    for start, end, roof in [(18.68, 30.27, False), (30.27, 38.43, True)]:
         for at in rng.uniform(start, end, int(40 * (end - start))):
             pan = rng.uniform(-0.83, 0.83)
             amp = rng.uniform(0.002, 0.012)
@@ -142,12 +147,13 @@ def synth():
                 7,
                 True,
             )
-    for at in [3.76, 27.033, 50.15, 50.47, 122.393]:
+    for at in [27.033, 50.15, 50.47, 122.393]:
+        at = stamp(at)
         event(at, 0.126, 0.046, [560, 1420], 0.02, 0.002)
         event(at + 0.021, 0.1, 0.021, [1455, 1980], -0.05)
         event(at, 0.132, 0.020, (3, 22))
-    event(4.11, 0.26, 0.022, (23, 85), 0.22, 0.008)
-    event(4.34, 0.117, 0.016, [209, 376], 0.21)
+    event(40.71, 0.26, 0.022, (23, 85), 0.22, 0.008)
+    event(41.06, 0.117, 0.016, [209, 376], 0.21)
 
     def wood(t, vol=0.05, pan=0, pitch=1):
         for f, k, dur in [(158, 1, 0.233), (416, 0.46, 0.123), (785, 0.19, 0.09)]:
@@ -156,18 +162,16 @@ def synth():
 
     # Two taps on frozen fabric, then a little glassy ring against the ice.
     for at in (53.014, 53.495):
+        at = stamp(at)
         wood(at, 0.069, -0.18, 2.64)
         event(at + 0.014, 0.136, 0.029, [1160, 1073], -0.19)
     for at in (140.836, 141.445):
+        at = stamp(at)
         event(at, 0.076, 0.037, (3, 23), 0.26)
         for j, freq in enumerate((835, 1263, 2540)):
             event(at, 0.31, 0.049 / (1 + j), [freq, freq * 0.98], 0.26, 0.002, 5)
     for at in [
-        6.41,
-        6.75,
-        7.08,
-        7.29,
-        7.89,
+        6.83,
         16.26,
         16.49,
         23.02,
@@ -186,20 +190,19 @@ def synth():
         125.91,
         133.99,
         137.55,
-        139.51,
+        138.87,
         143.61,
         145.12,
         152.18,
     ]:
         wood(
-            at,
+            stamp(at),
             rng.uniform(0.032, 0.048),
             rng.uniform(-0.26, 0.26),
             rng.uniform(0.78, 1.34),
         )
     for at, d in [
-        (6.23, 1.18),
-        (7.36, 0.55),
+        (8.11, 0.81),
         (15.48, 0.97),
         (27.86, 0.93),
         (28.75, 0.74),
@@ -216,6 +219,7 @@ def synth():
         (143.93, 1.19),
         (151.19, 1.03),
     ]:
+        at = stamp(at)
         event(at, d, 0.013, (31, 189), 0.08, decay=0)
         event(at, d, 0.007, (8, 49), -0.15, decay=0)
 
@@ -224,7 +228,7 @@ def synth():
         steps.append(at)
         pan = side * 0.13
         vol = rng.uniform(0.015, 0.026)
-        if 58 < at < 109:
+        if 56.74 < at < 68 or 108 < at < 145:
             event(at, 0.158, vol * 0.75, (6, 42), pan, 0.006)
             event(at + 0.019, 0.139, vol * 0.36, (3, 14), pan)
         else:
@@ -248,6 +252,7 @@ def synth():
         (135.97, 0.81),
         (137.16, 0.56),
     ]:
+        at = stamp(at)
         event(at, d, 0.009, (4, 35), -0.16, decay=0)
         for _ in range(int(96 * d)):
             x = rng.uniform(0.01, d)
@@ -264,15 +269,17 @@ def synth():
     for at, d, pan in [
         (72.54, 2.67, -0.42),
         (76.08, 1.82, -0.18),
-        (78.12, 2.64, -0.61),
-        (82.63, 1.71, -0.54),
-        (84.61, 2.33, 0),
-        (95.24, 2.13, 0.51),
-        (99.14, 1.86, 0.42),
+        (78.12, 1.06, -0.61),
+        (82.63, 1.15, -0.54),
+        (84.61, 1.13, 0),
+        (95.24, 3.04, 0.51),
+        (99.14, 0.96, 0.42),
         (126.41, 2, -0.31),
         (153.25, 1.65, 0.31),
-        (162.69, 1.4, 0.26),
+        (168.03, 1.83, 0.06),
+        (100.22, 1.58, 0.02),
     ]:
+        at = stamp(at)
         for shift, k, band in [
             (0, 1, (78, 300)),
             (0.09, 0.48, (22, 124)),
@@ -281,15 +288,18 @@ def synth():
             event(at + shift, d - shift, 0.023 * k, band, pan, decay=0)
         event(at + 0.19, d - 0.35, 0.004, [462, 301, 32, 1.75], pan, decay=0)
     for at in (103.01, 104.54, 105.21, 106.71, 106.94, 150.24, 151.68, 152.76):
+        at = stamp(at)
         event(at, 0.23, 0.022, (11, 62), 0.27, 0.014, 4.4)
         event(at, 0.17, 0.023, [216, 84], 0.31)
     for at, d, f in [(132.96, 1.08, 417), (138.43, 1.11, 675)]:
+        at = stamp(at)
         event(at, d, 0.014, (21, 84), -0.32, decay=0)
         event(at, d, 0.009, [f, 1020 - f, 31, 16], -0.31, decay=0)
         event(at + 0.047, d, 0.004, [2 * f, 2040 - 2 * f, 38, 15], -0.31, decay=0)
-    event(134.32, 0.19, 0.024, [1470, 1451], -0.26)
+    event(stamp(134.32), 0.19, 0.024, [1470, 1451], -0.26)
     for at in np.arange(pi / 40, 152, pi / 10):
         if 146.06 < at < 148.71:
+            at = stamp(at)
             event(at - 0.03, 0.124, 0.022, (6, 23), 0.13, 0.009)
             event(at + 0.018, 0.079, 0.027, [544, 1092], 0.09, 0.003, 4)
             event(at + 0.073, 0.088, 0.018, [1135, 689], 0.14)
@@ -297,7 +307,13 @@ def synth():
     for at in np.arange(149.03, 156.65, 0.42):
         for i in range(4):
             event(
-                at + i * 0.042, 0.039, 0.004, [4380, 4170], -0.54, decay=0, ambient=True
+                stamp(at) + i * 0.042,
+                0.039,
+                0.004,
+                [4380, 4170],
+                -0.54,
+                decay=0,
+                ambient=True,
             )
     for at, f, pan in [
         (149.39, 2472, 0.44),
@@ -305,6 +321,7 @@ def synth():
         (153.81, 2100, -0.51),
         (155.67, 2651, 0.32),
     ]:
+        at = stamp(at)
         event(at, 0.163, 0.012, [f, 1.42 * f, 77, 21], pan, decay=0, ambient=True)
         event(
             at + 0.186,
@@ -315,6 +332,13 @@ def synth():
             decay=0,
             ambient=True,
         )
+
+    # Paper unfolding, the recap and a brief wooden stop in the hall.
+    for at in (131.42, 132.71, 134.02, START["hang"], START["swap"] + 0.76):
+        event(at, 0.54, 0.013, (5, 48), 0.14, decay=0)
+    wood(145.73, 0.039, 0.43)
+    wood(159.48, 0.034)
+    event(158.02, 1.43, 0.019, (44, 213), -0.29, decay=0)
 
     # Voice RMS at 10 ms, 40 ms look-ahead and a 170 ms return.
     energy = np.sqrt((voice.reshape(-1, 240) ** 2).mean(axis=1))
@@ -353,9 +377,9 @@ def synth():
         json.dumps(
             dict(
                 footsteps=steps,
-                taps=[53.014, 53.495],
-                ice=[140.836, 141.445],
-                drips=[27.033, 122.393],
+                taps=list(map(stamp, [53.014, 53.495])),
+                ice=list(map(stamp, [140.836, 141.445])),
+                drips=list(map(stamp, [27.033, 122.393])),
                 ending_samples=ends,
                 rms_bed=float(np.std(bed)),
                 rms_foley=float(np.std(fx)),

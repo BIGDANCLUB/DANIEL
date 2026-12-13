@@ -1,142 +1,120 @@
-"""Golden Syrian. Local +Y is forward. Feet, ear rims and pouches are articulated."""
-
+"""Syrian hamster, local +Y forward. All three coats use the same motion rig."""
 from common import *
 from functools import lru_cache
 
+PET_STYLE = "A"
+# skull width, crown, cheek centre and radius, eyes, ear radius, colours
+STYLES = {
+    "A": (.123,.114,.068,.067,.029,.044,"ffb355","e57b47"),
+    "B": (.119,.120,.065,.062,.036,.040,"f89a55","cf613c"),
+    "C": (.124,.109,.073,.068,.028,.038,"ffc779","dc884e"),
+}
 
-@lru_cache(24)
-def head(full):
+
+@lru_cache(60)
+def head(style, full):
+    w,h,x,r,*_ = STYLES[style]
     s = Skin()
-    s.oval((0, 0, 0.006), (0.107, 0.092, 0.093))
-    for i in (-1, 1):
-        s.oval(
-            (i * (0.061 + full * 0.021), 0.018, -0.032),
-            (0.058 + full * 0.023, 0.078 + full * 0.015, 0.058 + full * 0.012),
-            0.03,
-        )
-    s.oval((0, 0.074, -0.022), (0.049, 0.046, 0.041), 0.022)
-    return s, s.build(0.004)
+    s.oval((0,0,.006), (w,.102,h))
+    for i in (-1,1):
+        s.oval((i*(x+.029*full),.009,-.032),
+               (r+.022*full,.081+.013*full,.061+.009*full),.035)
+    s.oval((0,.077,-.031),(.055,.042 if style=='B' else .045,.043),.022)
+    p,n,f=s.build(.0034)
+    # Sculpt the tufts in the cheek surface, including its underside in profile.
+    x,y,z=p.T
+    outer=np.clip((np.abs(x)-.102-full*.046)/.031,0,1)**2
+    for j in range(4 if style=="C" else 2):
+        peak=-.015-j*.017
+        k=np.maximum(0,1-abs(z-peak)/.014)**1.4*outer
+        p[:,0]+=np.sign(x)*k*(.017 if style=="C" else .008)
+        p[:,2]+=k*(.007-.003*j)
+    return s,(p,n,f)
 
 
-@lru_cache(96)
-def points(full, side, worried):
-    s = head(full)[0]
-    a, t = np.mgrid[0:1:6j, 0 : 2 * pi : 32j]
-
-    def spot(x, z, w, h, tilt):
-        dx = w * a * np.cos(t)
-        return surface(s, side * (x + dx), z + h * a * np.sin(t) + tilt * dx) + [
-            0,
-            0.0014,
-            0,
-        ]
-
-    return (
-        spot(0.072 + full * 0.018, -0.026, 0.018, 0.008, -0.08),
-        spot(0.055, 0.046, 0.013, 0.005, -0.4 if worried else -0.08),
-        surface(s, 0.054 * side, 0.008) + [0, 0.002, 0],
-        surface(s, 0.045 * side, -0.036),
-    )
+@lru_cache(160)
+def details(style,full,i):
+    s = head(style,full)[0]
+    a,t = np.mgrid[0:1:5j,0:2*pi:30j]
+    def spot(x,z,w,h):
+        return surface(s, i*(x+w*a*np.cos(t)),z+h*a*np.sin(t))+[0,.0016,0]
+    q = np.linspace(0,1,18)
+    mouth=surface(s,i*.017*q,-.046-.006*np.sin(q*pi)+.003*q)
+    return (spot(.085+full*.025,-.047,.018,.008),
+            surface(s,.062*i,-.008),surface(s,.054*i,-.054),
+            surface(s,.061*i,.042),mouth)
 
 
-def face(sc, full, closed, worried, t, chew, coat, ink, ears, teeth):
-    full = round(full * 16) / 16
-    _, (p, n, f) = head(full)
-    x, y, z = p.T
-    mark = np.minimum(
-        -z
-        - 0.033
-        + 0.02 * (x / 0.11) ** 2
-        + 0.042 * np.exp(-((x / 0.037) ** 2)) * np.clip((y - 0.038) * 23, 0, 1),
-        y + 0.042,
-    )
-    sc.mesh(p, n, f, coat, mark)
-    gloss = sc.mat("ffffff", width=0, lit=1, cast=False)
-    pink = sc.mat("ffa389", "ec7567", 0, 71, lit=0.4)
-    q = np.linspace(-1, 1, 17)
-    for i in (-1, 1):
-        R = rz(-i * 0.42) @ rx(-0.08 - 0.46 * ears + 0.08 * sin(6 * t + i))
-        e = vec(i * 0.078, -0.021, 0.075 - 0.019 * ears)
-        sc.oval(e, (0.039, 0.019, 0.04), coat, R, 32)
-        sc.oval(e + R @ [0, 0.009, 0], (0.031, 0.012, 0.031), pink, R, 32)
-        blush, brow, eye, dot = points(full, i, worried)
-        sc.surface(blush, pink)
-        sc.surface(brow, sc.mat("ffdb94", "f09a5d", 0, 71))
-        R = rz(-0.47 * i)
-        if closed:
-            sc.line(
-                eye
-                + np.stack([0.021 * q, 0.005 - 0.004 * q * q, 0.005 * (1 - q * q)], -1)
-                @ R.T,
-                0.00065 + 0.0021 * (1 - q * q) ** 0.6,
-                ink,
-            )
+def lock(sc,p,v,r,m):
+    # Curved, tapering clumps, embedded at their roots.
+    a=np.linspace(0,1,9)
+    sc.line(p+a[:,None]*v+np.outer(np.sin(pi*a),[0,.002,-.003]),
+            r*(1-a**1.6)**.82+.00025,m,12)
+
+
+def face(sc, style, full, mood, t, chew, coat, ink, ears, teeth):
+    full=round(full*16)/16
+    w,h,x0,r,eye_r,ear_r,*_=STYLES[style]
+    _,(p,n,f)=head(style,full)
+    x,y,z=p.T
+    mark=np.minimum(-z-.051+.042*(x/w)**2+
+                    (.05 if style=='B' else .036)*np.exp(-(x/.043)**2)*np.clip((y-.03)*23,0,1),
+                    y+.043-.022*(x/.125)**2)
+    sc.mesh(p,n,f,coat,mark)
+    white=sc.mat("ffffff",width=0,lit=1,cast=False)
+    pink=sc.mat("ff9b92","e87970",0,71,lit=.52)
+    cream=sc.mat("fff8e4","f3c5aa",1,71)
+    q=np.linspace(-1,1,17)
+    a=(q+1)/2
+    for i in (-1,1):
+        twitch=max(0,cos(5.6*t+i))**22*sin(36*t+i)
+        R=rz(-i*.50)@rx(-.11-.65*ears+.36*twitch)
+        e=vec(i*(w-.038),-.022,h-.026-.021*ears+.006*twitch)
+        sc.oval(e,(ear_r,.019,ear_r),coat,R,32)
+        sc.oval(e+R@[0,.01,0],(ear_r*.76,.012,ear_r*.78),pink,R,32)
+        if style=='C':
+            for j in (0,1):
+                lock(sc,vec(i*(.012+.021*j),0,.097),vec(i*.019,-.018,.029-.009*j),.015,coat)
+        blush,eye,dot,brow,mouth=details(style,full,i)
+        sc.surface(blush,pink)
+        if mood in ('worried','surprise'):
+            slope=-.008 if mood=='worried' else .001
+            sc.line(brow+np.stack([i*.016*q,.005-.007*q,.004*(1-q*q)+slope*q+(.012 if mood=='surprise' else 0)],-1),
+                    .001+.002*(1-q*q),sc.mat("733430",width=0,lit=1))
         else:
-            with at(sc, eye, R):
-                sc.oval(
-                    (0, 0, 0),
-                    (0.024, 0.011, 0.025),
-                    sc.mat(
-                        "1d1422",
-                        "261625",
-                        0,
-                        71,
-                        0.96,
-                        alt="81412e",
-                        altshadow="743929",
-                    ),
-                    n=32,
-                    mask=-globe(32)[:, 2] - 0.46,
-                )
-                sc.oval((0, 0.003, 0.002), (0.019, 0.009, 0.021), ink, n=32)
-                sc.oval((0.007, 0.011, 0.009), (0.007, 0.002, 0.0074), gloss)
-                sc.oval((-0.008, 0.010, -0.008), (0.003, 0.002, 0.003), gloss)
-        for j in (-1, 1):
-            a = (q + 1) / 2
-            path = dot + np.stack(
-                [
-                    i * (0.005 + 0.093 * a),
-                    0.006 - 0.008 * a,
-                    0.005 * j
-                    + (j * 0.015 + 0.004 * sin(17 * t)) * a
-                    + 0.006 * np.sin(a * pi),
-                ],
-                -1,
-            )
-            sc.line(path, 0.00115 - 0.00072 * a, ink)
+            sc.oval(brow+[0,.001,0],(.013,.003,.005),sc.mat("ffe2a8",width=0,lit=1,group=71),rz(-i*.46)@rx(.32))
+        with at(sc,eye+[0,.003,0],rz(-i*.44)@rx(-.12),eye_r/.03):
+            if mood in ("happy","sleep","blink"):
+                curve=.012 if mood=="happy" else -.005
+                sc.line(np.stack([.026*q,.007-.003*q*q,curve*(1-q*q)],-1),
+                        .001+.0026*(1-q*q)**.55,ink)
+            else:
+                sc.oval((0,0,0),(.030,.017,.032),
+                        sc.mat("29182a","29182a",0,71,1,alt="a15237",altshadow="a15237"),
+                        n=36,mask=-globe(36)[:,2]-.42)
+                sc.oval((0,.004,.002),(.025,.014,.026),ink,n=32)
+                for X,Y,Z,R in [(.009,.017,.012,.009),(-.010,.017,-.008,.004),(.002,.014,-.021,.002)]:
+                    sc.oval((X,Y,Z),(R,.002,R),white)
+        for j in (-1,1):
+            sc.line(dot+np.stack([i*(.005+(.102+.036*full)*a),.010+.016*full-.014*a,
+                            .005*j+(.014*j+.004*sin(17*t))*a+.006*np.sin(a*pi)],-1),
+                    .0011-.00072*a,ink)
         if teeth:
-            sc.box(
-                (i * 0.008, 0.123, -0.049),
-                (0.015, 0.008, 0.021 + 0.006 * chew),
-                sc.mat("fff5db", "f3bb7d", 0.45, 10),
-            )
-        a = (q + 1) / 2
-        sc.line(
-            np.stack(
-                [
-                    i * 0.018 * a,
-                    0.122 - 0.006 * a * a,
-                    -0.037
-                    - 0.005 * np.sin(pi * a)
-                    + 0.003 * a
-                    - 0.004 * chew * (1 - a),
-                ],
-                -1,
-            ),
-            0.0016 - 0.00065 * a,
-            ink,
-        )
-    sc.line([(0, 0.122, -0.026), (0, 0.122, -0.038 - 0.004 * chew)], 0.00135, ink)
-    sc.oval(
-        (0, 0.122, -0.021),
-        (0.014, 0.009, 0.009),
-        sc.mat("ff8488", "c54058", 0.45, 4, 0.16),
-        n=28,
-    )
-    sc.oval((0.003, 0.130, -0.018), (0.004, 0.001, 0.0017), gloss)
-    if not worried and not closed and not teeth:
-        sc.oval((0, 0.12, -0.043), (0.01, 0.002, 0.008), ink)
-        sc.oval((0, 0.122, -0.047), (0.006, 0.001, 0.0037), pink)
+            sc.box((i*.008,.123,-.055),(.015,.008,.021+.006*chew),
+                   sc.mat("fff5db","f3bb7d",.45,10))
+        if mood!='surprise':
+            path=mouth.copy()
+            path[:,1]+=.002
+            path[:,2]-=.003*chew
+            sc.line(path,np.linspace(.0019,.001,len(path)),ink)
+    nose=.119 if style=='B' else .122
+    z=-.032+.0018*sin(t*28)*max(0,cos(5*t))
+    sc.line([(0,nose+.002,z),(0,nose+.002,-.048-.003*chew)],.0015,ink)
+    sc.oval((0,nose,z),(.013,.008,.008),sc.mat("ff8181","ca4857",.4,4,.18),n=28)
+    sc.oval((.003,nose+.007,z+.003),(.004,.0015,.0017),white)
+    if mood in ("surprise","happy") and not teeth:
+        sc.oval((0,nose,-.055),(.012,.004,.011),ink)
+        sc.oval((0,nose+.004,-.060),(.007,.001,.004),pink)
 
 
 def hamster(
@@ -153,6 +131,7 @@ def hamster(
     nod=0,
     radius=None,
     slip=0,
+    mood=None, style=PET_STYLE,
 ):
     """Return world-space surface points for the contact and framing checks."""
     start = len(sc.verts)
@@ -172,30 +151,30 @@ def hamster(
     )
     breathe = 0.002 * sin(t * 5)
     chew = 0.5 + 0.5 * sin(phase * 2) if bite else 0
-    gold, dark = ("baafaf", "80758a") if grey else ("f5a342", "d16a2f")
+    gold, dark = ("baafaf", "80758a") if grey else STYLES[style][-2:]
     coat = sc.mat(gold, dark, 1.15, 71, alt="fff6df", altshadow="eac4ac")
     body = sc.mat(gold, dark, 1.12, 1, alt="fff6df", altshadow="eac4ac")
     paw = sc.mat("ffbfaa", "e88e7d", 0.84, 11)
     ink = sc.mat("201523", width=0, group=71, lit=1, cast=False)
     with at(sc, p, rz(yaw) @ ry(roll), scale):
         if up:
-            c = vec(0, -0.014, 0.118)
-            size = (0.107, 0.092, 0.118)
-            hc = vec(0, 0.03, 0.224 + breathe - 0.004 * chew)
+            c = vec(0, -0.014, 0.108)
+            size = (0.104, 0.091, 0.108)
+            hc = vec(0, 0.03, 0.219 + breathe - 0.004 * chew)
         elif sleep:
             c = vec(0.018, -0.024, 0.1)
-            size = (0.12, 0.124, 0.101)
+            size = (0.114, 0.116, 0.101)
             hc = vec(-0.041, 0.066, 0.093 + breathe)
             turn += 0.86
             nod -= 0.22
         else:
             c = vec(0, -0.045, 0.12 if run else 0.108)
             size = (
-                (0.092, 0.148, 0.078)
+                (0.092, 0.139, 0.086)
                 if run
-                else (0.107, 0.143, 0.092 if not scared else 0.081)
+                else (0.107, 0.123, 0.104 if not scared else 0.081)
             )
-            hc = vec(0, 0.093, 0.124 + breathe)
+            hc = vec(0, 0.082, 0.126 + breathe)
             if dig:
                 hc[2] = 0.103 + 0.006 * sin(phase)
                 nod -= 0.44 + 0.07 * cos(phase)
@@ -213,6 +192,17 @@ def hamster(
             nod -= 0.24
         if mode == "bite":
             hc[1] -= 0.002 * chew
+        if mood is None:
+            mood = ("sleep" if sleep else "blink" if blink else
+                    "surprise" if mode in ("freeze","slip") else
+                    "worried" if scared else
+                    "happy" if mode in ("eat","groom","run") and sin(5*t)>.5 else "normal")
+        stretch = (.075 if mood=="surprise" else 0) + (.034*sin(phase*2) if step else .015*sin(5*t))
+        size=np.asarray(size)*[1.045 if style=="A" else .965,1,1]*[1-stretch*.45,1-stretch*.36,1+stretch]
+        if up:
+            hc[2]+=stretch*.105
+        elif not run and mood=="surprise":
+            hc[2]+=.038
         g = globe(48)
         b = g * size
         if run:
@@ -275,7 +265,7 @@ def hamster(
                 )
                 sc.oval(
                     foot,
-                    (0.021, 0.026 if front else 0.034, 0.016),
+                    (0.019, 0.022 if front else 0.029, 0.016),
                     paw,
                     rx(np.arcsin(y / radius) if radius else 0),
                 )
@@ -283,17 +273,21 @@ def hamster(
                     sc.oval(
                         foot
                         + rx(np.arcsin(y / radius) if radius else 0)
-                        @ [j * 0.009, 0.018 if front else 0.025, 0.001],
+                        @ [j * 0.009, 0.015 if front else 0.022, 0.001],
                         (0.008, 0.01, 0.009),
                         paw,
                     )
+            for j in range(3 if style=="C" else 1):
+                lock(sc,c+vec(i*.057,-size[1]*.48,.008-j*.014),
+                     vec(i*.021,-.033,.016-j*.009),.016,body)
+                if up:
+                    lock(sc,vec(i*(.023+.014*j),.065-.005*j,.117),
+                         vec(i*.012,.011,-.030),.013,sc.mat("fff6df","eac4ac",1,1))
         headstart = len(sc.verts)
-        with at(sc, hc, rz(turn) @ rx(nod) @ ry(0.025 * sin(4 * t))):
+        with at(sc, hc, rz(turn) @ rx(nod) @ ry((.12 if up and not bite else .035)*sin(4*t)) @ np.diag([1-stretch*.38,1,1+stretch*.55])):
             face(
                 sc,
-                full,
-                blink,
-                scared,
+                style, full, mood,
                 t,
                 chew,
                 coat,

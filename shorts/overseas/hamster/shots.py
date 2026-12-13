@@ -250,6 +250,8 @@ def cut(t, u, w, dim=False, recap=False):
         -pi / 2 - (pi / 2 - 0.18) * ease(u, 0.69, 0.95),
         t,
         scale=0.68,
+        profile_camera=0 if u < 0.79 else None,
+        turn=-0.62 * (1 - ease(u, 0.69, 0.87)) if u < 0.79 else 0,
         nod=0.18,
     )
     for j in range(9):
@@ -330,7 +332,10 @@ def track(
             t,
             radius=r,
             slip=slip,
-            turn=-0.32 if joyful else -0.13 if wire else 0,
+            # The oblique camera is just behind the runner. Turn the head
+            # independently so the feet, spine and guide keep their alignment.
+            profile_camera=0.20 if joyful else -0.146 if oblique else 0,
+            turn=-0.52 if joyful else -0.695 if oblique else -0.61,
             mood=("happy" if sin(t * 6) > -0.15 else "normal") if joyful else None,
         )
     cam = view(

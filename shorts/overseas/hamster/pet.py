@@ -70,7 +70,7 @@ def lock(sc, p, v, r, m):
     )
 
 
-def face(sc, style, full, mood, t, chew, coat, ink, ears, teeth):
+def face(sc, style, full, mood, t, chew, coat, ink, ears, teeth, profile, compact):
     full = round(full * 16) / 16
     w, h, x0, r, eye_r, ear_r, *_ = STYLES[style]
     _, (p, n, f) = head(style, full)
@@ -106,6 +106,11 @@ def face(sc, style, full, mood, t, chew, coat, ink, ears, teeth):
                     coat,
                 )
         blush, eye, dot, brow, mouth = details(style, full, i)
+        # Recess the far eye and brow behind the cheek in profile. During
+        # reversals, blend back into the unmodified front-facing expression.
+        occlusion = ease(-i * profile, 0.54, 0.765)
+        eye = eye - [0, 0.034 * occlusion, 0]
+        brow = brow - [0, 0.028 * occlusion, 0]
         sc.surface(blush, pink)
         if mood in ("worried", "surprise"):
             slope = -0.008 if mood == "worried" else 0.001
@@ -158,12 +163,14 @@ def face(sc, style, full, mood, t, chew, coat, ink, ears, teeth):
                     (0.002, 0.014, -0.021, 0.002),
                 ]:
                     sc.oval((X, Y, Z), (R, 0.002, R), white)
+        # Tuck the far whiskers inside the small wheel before tread contact.
+        reach = (0.102 + 0.036 * full) * (1 - 0.77 * occlusion if compact else 1)
         for j in (-1, 1):
             sc.line(
                 dot
                 + np.stack(
                     [
-                        i * (0.005 + (0.102 + 0.036 * full) * a),
+                        i * (0.005 + reach * a),
                         0.010 + 0.016 * full - 0.014 * a,
                         0.005 * j
                         + (0.014 * j + 0.004 * sin(17 * t)) * a
@@ -218,6 +225,7 @@ def hamster(
     slip=0,
     mood=None,
     style=PET_STYLE,
+    profile_camera=None,
 ):
     """Return world-space surface points for the contact and framing checks."""
     start = len(sc.verts)
@@ -262,7 +270,9 @@ def hamster(
             )
             hc = vec(0, 0.082, 0.126 + breathe)
             if dig:
-                hc[2] = 0.103 + 0.006 * sin(phase)
+                hc[2] = (0.119 if profile_camera is not None else 0.103) + 0.006 * sin(
+                    phase
+                )
                 nod -= 0.44 + 0.07 * cos(phase)
             if scared and not run:
                 hc[2] = 0.095
@@ -271,6 +281,9 @@ def hamster(
             if run:
                 bend = 0.047 if mode == "bend" else 0.024 if mode == "slip" else 0
                 hc[2] += 0.011 + bend
+                if mode == "slip" and profile_camera is not None:
+                    # Pull back from the next rung as the paw slips through.
+                    hc[1] -= 0.014
                 nod += bend * 9
         if mode == "groom":
             nod -= 0.12 + 0.12 * sin(phase)
@@ -426,6 +439,12 @@ def hamster(
                 ink,
                 0.85 if scared else 0.2 if sleep else 0,
                 mode in ("teeth", "bite", "wood"),
+                (
+                    sin(yaw + turn - pi - profile_camera)
+                    if profile_camera is not None
+                    else 0
+                ),
+                0 < (radius or 0) < 0.30,
             )
     verts = sc.verts[start:]
     mesh = np.concatenate([v[:, :3] for v in verts])

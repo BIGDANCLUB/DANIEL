@@ -8,10 +8,10 @@ A「まんまる」で全編を描き直し、冒頭のケージから回し車�
 
 |動画|長さ|大きさ|音量|真のピーク|
 |---|---|---|---|---|
-|[1080×1920](../../../_work/overseas/out/HM-002.mp4)|[176.800秒](../../../_work/overseas/hamster_v3/probe_1080.json)|70,810,466バイト|[−14.0 LUFS](../../../_work/overseas/hamster_v3/levels_1080.txt)|−2.0 dBTP|
-|[720×1280](../../../_work/overseas/out/HM-002_720p.mp4)|[176.800秒](../../../_work/overseas/hamster_v3/probe_720.json)|24,174,725バイト|[−14.0 LUFS](../../../_work/overseas/hamster_v3/levels_720.txt)|−2.0 dBTP|
+|[1080×1920](../../../_work/overseas/out/HM-002.mp4)|[176.800秒](../../../_work/overseas/hamster_v3/probe_1080.json)|71,353,416バイト|[−14.0 LUFS](../../../_work/overseas/hamster_v3/levels_1080.txt)|−2.0 dBTP|
+|[720×1280](../../../_work/overseas/out/HM-002_720p.mp4)|[176.800秒](../../../_work/overseas/hamster_v3/probe_720.json)|24,300,278バイト|[−14.0 LUFS](../../../_work/overseas/hamster_v3/levels_720.txt)|−2.0 dBTP|
 
-どちらも H.264、30 fps、AAC 48 kHz ステレオです。ffprobe で5,304コマの表示時刻に抜けや重複がないことと音声と映像の長さを確認し、完成した2本を ebur128 で測定しました。[最終検査の記録](../../../_work/overseas/hamster_v3/retouch_delivery.log)も保存しました。
+どちらも H.264、30 fps、AAC 48 kHz ステレオです。ffprobe で5,304コマの表示時刻に抜けや重複がないことと音声と映像の長さを確認し、完成した2本を ebur128 で測定しました。[最終検査の記録](../../../_work/overseas/hamster_v3/profile/delivery.log)も保存しました。
 
 ## 主役と動き
 
@@ -84,3 +84,20 @@ python deliver.py
 ```
 
 別案を使う場合は `pet.py` 冒頭の `PET_STYLE` を "B" または "C" に変えます。現在の動画と一覧を別名で保管し、_work/overseas/frames_hm_v3 を未使用の名前へ移してから上の手順を実行してください。以前のモデルのコマが混ざるのを防げます。声と字幕の時刻は共通です。検査で問題の出た場面は構図を直し、例えば `python finish_hm.py --scenes dash exercise --jobs 4` でその区間を再描画してから review.py と deliver.py を再実行します。完成品の再検査だけなら python deliver.py --check-only です。
+
+## 追記　横顔の修正
+
+[修正前後の16組](../../../_work/overseas/hamster/look2/profile_fix.png)は左が修正前、右が修正後です。同じ時刻、同じ範囲で並べ、目と鼻の間隔、目の光、前足の位置を見てから本番のコマを差し替えました。[A の表情一覧](../../../_work/overseas/hamster/look2/A_sheet.png)は Profile の絵だけを更新しました。
+
+- 22〜25秒と終盤の掘る動きでは、頭を約29〜32度こちらへ向け、少し持ち上げました。両目に間隔ができ、鼻先と赤丸の中の前足も見えます。トンネルを掘る間も頭の向きを調整しました。
+- 41〜43秒の往復は左右とも最大約38度です。[折り返しの連続コマ](../../../_work/overseas/hamster_v3/profile/walk.jpg)で、体が正面を通るときに両目が見えることを確認しました。広い家へ移る場面もカメラが下がるにつれて顔を向けます。
+- 回し車では頭を約30〜40度向け、奥の目とまゆがほおに隠れるようにしました。走る笑顔とまばたきはそのままです。小さい車では奥のひげを短くしました。足を滑らせる場面の試作で針金との交差があったので、頭を少し後ろへ引き、[全82コマを再検査](../../../_work/overseas/hamster_v3/profile/correct.log)しました。
+- SIDE VIEW と上下比較では体、足、カメラを固定し、頭だけを向けました。arch、strain、straight、bigger の計333コマで、背中を示す赤い線の画素位置を修正前と照合し、[差は0ピクセル](../../../_work/overseas/hamster_v3/profile/compare.log)でした。
+
+### 差し替えと再検査
+
+[描き直した1,156コマ](../../../_work/overseas/hamster_v3/profile/render.log)は1080×1920です。残り4,148コマの絵と描画記録は変更していません。比較画像の修正後16コマは本番の連番と画素単位で一致しました。完成した1080pから1秒ごとの一覧9枚と[回し車の一覧](../../../_work/overseas/out/hm_wheel_sheet.jpg)を作り直し、全177コマと設置前後の21コマを目視しました。掘る手元、左右の往復、針金から落ちる足、背中の曲線と直線、終盤の走る顔と掘る顔を確認しました。
+
+- [音声の照合](../../../_work/overseas/hamster_v3/profile/audio.log)では完成した2本と保存版2本のAACデータがマスターと一致しました。Orus.wav、timing.json、音声マスター、HM-002_v3a.mp4、HM-002_v3a_720p.mp4 のファイル全体の SHA-256 も作業前のままです。
+- [完成動画の測定](../../../_work/overseas/hamster_v3/profile/delivery.log)では2本とも176.800秒、30 fps、5,304コマで、表示時刻の抜けと重複はありません。音量は −14.0 LUFS、真のピークは −2.0 dBTP です。
+- 全5,304コマで形状と字幕を再計算し、描画記録との一致を確認しました。[字幕601語](../../../_work/overseas/hamster_v3/text.json)は最短3コマで、表示時刻と文言の変更、文字の切れや重なりは0件です。[接触検査](../../../_work/overseas/hamster_v3/minimum.json)の対象で許容差を超える突き抜けは0件でした。紙片、巣穴の内壁、車の外枠、かじり木は前述のとおり自動判定の対象外です。

@@ -14,7 +14,11 @@ def picture(style, mood="normal", turn=0, mode="stand", w=440, h=400):
     opts = dict(t=0.048, full=float(mood == "pouches"))
     if style != "NOW":
         opts.update(style=style, mood=mood)
+        if style == "A" and mode == "stand" and turn == pi / 2:
+            opts.update(turn=-0.61, profile_camera=0)
     span = 0.365 if not opts["full"] else 0.46
+    if "profile_camera" in opts:
+        span = 0.43
     up = 0.06
     z = 0.214
     if mode == "sleep":

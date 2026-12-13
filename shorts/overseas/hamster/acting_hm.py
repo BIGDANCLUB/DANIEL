@@ -185,7 +185,16 @@ def excavation(t, u, w, k):
         paper(s, 1.166, 0.69, fill)
     s.box((0, 0.367, 0.012), (1.228, 0.04, 0.031), TEALBLUE)
     if k == "scratch":
-        hamster(s, "dig", (-0.176, -0.206, 0), -pi / 2 - 0.34, t)
+        hamster(
+            s,
+            "dig",
+            (-0.176, -0.206, 0),
+            -pi / 2 - 0.34,
+            t,
+            turn=-0.50,
+            nod=0.34,
+            profile_camera=0.11,
+        )
         cam = view(
             (-0.168, -0.192, 0.092),
             0.627 - 0.061 * u,
@@ -279,7 +288,16 @@ def night_run(t, u, w, k):
         # Accelerate out of each turn, rotate via the front and brake at each end.
         x = -0.38 * cos(3 * pi * stride)
         yaw = pi + 0.5 * pi * np.clip(sin(3 * pi * stride) * 3.6, -1, 1)
-        hamster(s, "walk", (x, -0.12, 0), yaw, t * 1.58)
+        # Blend through zero as the body reverses direction.
+        hamster(
+            s,
+            "walk",
+            (x, -0.12, 0),
+            yaw,
+            t * 1.58,
+            turn=-0.66 * sin(yaw - pi),
+            profile_camera=0.04,
+        )
         cam = view(
             (x * 0.67, -0.12, 0.116), 0.818, 0.23, 0.04, 855, ("folds", 1320, 14)
         )
@@ -657,7 +675,16 @@ def homecoming(t, u, w, k):
         s = Scene("lamp")
         cage(s, 8, DEPTH, front_trim=False)
         a = ease(u, 0, 0.84)
-        hamster(s, "walk", (-0.812 + 0.385 * a, -0.298, 0.004), -pi / 2, t, scale=0.67)
+        hamster(
+            s,
+            "walk",
+            (-0.812 + 0.385 * a, -0.298, 0.004),
+            -pi / 2,
+            t,
+            scale=0.67,
+            turn=-0.55 * ease(a, 0.3, 0.9),
+            profile_camera=0.15 * a if a > 0.3 else None,
+        )
         s.box((0, -1.35, -0.74), (5, 0.74, 0.13), "c58769")
         cam = view(
             (0, 0, 0.12), 2.909, pi / 2 - 1.11 * a, 0.15 * a, 937, ("desk", 1406, 5)
@@ -671,7 +698,16 @@ def homecoming(t, u, w, k):
             paper(s, 2.5, 1.25, DEPTH)
             hide(s, (-0.64, 0.215, 0))
             tube(s, (0.192, 0.014, 0))
-            hamster(s, "dig", (-0.292, -0.292, 0.002), -pi / 2 - 0.52, t)
+            hamster(
+                s,
+                "dig",
+                (-0.292, -0.292, 0.002),
+                -pi / 2 - 0.52,
+                t,
+                turn=-0.55,
+                nod=0.34,
+                profile_camera=-0.14,
+            )
             for i in range(6):
                 f = (t * 2.4 + i * 0.1667) % 1
                 s.box(

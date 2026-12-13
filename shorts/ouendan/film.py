@@ -236,9 +236,20 @@ def o00_open(nf):
 
 def crossing():
     FJ.sky(lo=(0.68, 0.85, 1), hi=(0.05, 0.27, 0.69), strength=0.88)
-    FJ.sun(46, 145, 4.2)
+    FJ.sun(59, 180, 4.6)
     PF.crossing_set(seed=3)
-    fill((0, -4, 5), (0, 0, 1), power=530, size=6)
+    # 交差点の中央は進行方向に直角の白線に張り替える。
+    stripes = bpy.data.objects["zebra_bars"]
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(stripes.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if max(abs(v.co.x),abs(v.co.y)) < 8.2], context='VERTS')
+    bm.to_mesh(stripes.data)
+    bm.free()
+    C.multi_box([(i*0.68, s*i*0.68, 0.015, 0.43, 2.57, 0.016, s*pi/4)
+                 for s in (-1, 1) for i in range(-11, 12) if s>0 or abs(i)>1],
+                bpy.data.materials["zebra"], "横断歩道")
+    fill((0, -3, 5), (0, 0, 1), power=950, size=6)
 
 
 def o01_rule(nf):
@@ -252,7 +263,10 @@ def o01_rule(nf):
         groups.append((p, count, on, 1 if dx > 0 else -1))
     uniform()
     crossing()
-    dolly(nf, (0.06, -5.6, 2.33), (-0.6, -7.9, 5.35), (0, 0, 1.21), 24, to=(0, 1.1, 1.02))
+    for x in (-1.85, 1.85):
+        W.box((x, 7.9, 1.52), (0.22, 0.25, 3.04), W.mat("駅の柱", (0.29, 0.37, 0.49)))
+    label("駅", ["駅　東口"], (0, 7.82, 3.27), 4.22, 0.9, bg=(4, 90, 109), fg=(255,255,255))
+    dolly(nf, (-0.81, -4.26, 2.07), (0.2, -7.18, 4.67), (-0.74, 0.2, 1.06), 24, to=(0, 1.1, 1.02))
     for p, count, on, s in groups:
         for i in range(count):
             cheer((0, -0.74-i*0.57, 0.01), nf, on+4*i, 0.61, i*3, -0.68*s, p)
@@ -342,7 +356,7 @@ def supper(nf, honest):
     if honest:
         for s, look in [(-1, WIFE), (1, TANAKA)]:
             start = 83 if s<0 else 31
-            p = guy(41+s, look, [("hold", "neutral"), ("pray", "happy"), ("cheek", "blush")],
+            p = guy(41+s, look, [("hold", "neutral"), ("pray", "happy"), ("hold", "blush")],
                     lambda f: 0 if f<start else 1 if f<114 or s>0 else 2, nf, pose="sit")
             drive(p, lambda f: (s*0.49, 2.42, 0.33), nf, 180+24*s,
                   rot_fn=lambda f: (0.11*sin((f-start)/4) if start<f<start+25 else 0, 0, pi-s*0.47))
@@ -375,15 +389,16 @@ def o05_diet(nf):
         if o.type != 'MESH' or not o.active_material:
             continue
         mat = o.active_material.name
-        if mat in ("wood_dark", "wood_top", "mic", "chair_red") and o.location.y < 10:
-            if o.location.y < 6:
-                o.location.y = 11.9-o.location.y
-                o.rotation_euler.z += pi
+        # W.box は位置を頂点に焼き込むので、原点ではなく箱の中心で区別する。
+        center = o.matrix_world @ ((Vector(o.bound_box[0])+Vector(o.bound_box[6]))/2)
+        if mat in ("wood_dark", "wood_top", "mic", "chair_red") and center.y < 10:
+            if center.y < 6:
+                o.matrix_world = Matrix.Translation((0, 11.9, 0)) @ Matrix.Rotation(pi, 4, 'Z') @ o.matrix_world
             else:
                 o.location.y -= 16
         elif mat == "seat_desk":
             o.scale.z *= 0.57
-            o.location.z -= 0.163
+            o.location.z += (center.z-0.38)*0.43
     walnut = W.mat("腰板", (0.28, 0.108, 0.05))
     W.box((0, -8.5, 5), (33, 0.2, 10), walnut)
     for x in range(-15, 16, 2):
@@ -439,6 +454,7 @@ def o06_city(nf):
             W.box((x+0.46*s, 2.17, 2.2), (0.66, 0.06, 1.02), dark)
         W.box((x, 2.16, 1.76), (0.041, 0.06, 2.85), dark)
     label("電車", ["各駅停車　満員"], (0, 2.298, 3.24), 2.92, 0.43, bg=(10, 22, 38), fg=(255, 217, 89))
+    fill((0, 0.6, 2.9), (0, 2.4, 2.43), power=128, size=4)
     dolly(92, (1.1, -9.8, 5.6), (-0.04, -6.6, 3.11), (0, 1.45, 1.61), 21)
     dolly(nf, (-1.46, -2.36, 2.34), (1.27, -2.38, 2.09), (-0.93, 2.24, 2.37), 29,
           first=93, to=(1.14, 2.24, 2.33))
@@ -457,6 +473,105 @@ def o06_city(nf):
         cheer((x, y, 0.02), nf, 1, 0.94, i%7, -x*0.043, drum=row==2 and col in (5, 7))
     for x in (-3, 1.66):
         flag((x, 0.36, 0), nf, 1, 1.07)
+
+
+def saucer(nf):
+    ship = link("空飛ぶ円盤")
+    silver = W.mat("円盤", (0.27, 0.41, 0.69), 0.26)
+    mint = W.mat("宇宙人", (0.16, 0.79, 0.34), emit=(0.04, 0.25, 0.09), emit_strength=0.42)
+    black = W.mat("黒いひとみ", (0.006, 0.001, 0.018), 0.17)
+    cyan = W.mat("ランプ", (0, 0.024, 0.11), emit=(0.03, 0.77, 1), emit_strength=2.1)
+    F._ball(44, ZERO, silver, sc=(1, 1, 0.21), sub=4).parent = ship
+    F._cyl(29, 22, 8, (0, 0, 8), silver, verts=48).parent = ship
+    for i in range(20):
+        a = i*pi/10
+        F._ball(2.28, (42*cos(a), 42*sin(a), 0.3), cyan).parent = ship
+    alien = link("宇宙人", parent=ship, pos=(-9, -5, 11))
+    F._ball(7, (0, 0, 6), mint, sc=(1, 0.86, 1.5)).parent = alien
+    F._ball(13, (0, 0, 21), mint, sc=(1, 0.79, 0.85), sub=4).parent = alien
+    for s in (-1, 1):
+        F._ball(4, (s*5.8, -8.8, 22), black, sc=(0.8, 0.44, 1.22), sub=3).parent = alien
+        F._ball(0.86, (s*5.8-0.66, -10.4, 24), cyan).parent = alien
+        F._cyl(0.52, 0.42, 10, (s*7, 0, 34), mint, rot=(0, s*0.4, 0)).parent = alien
+        F._ball(1.87, (s*9, 0, 38), cyan).parent = alien
+    F._ball(1.93, (0, -9.25, 16.7), black, sc=(0.68, 0.68, 1.14)).parent = alien
+    for f in range(1, nf+5, 4):
+        key(ship, f, (56-44*smooth(f/100), 3, 202+3*sin(f/13)), (0.06, 0.048*sin(f/10), 0))
+        key(alien, f, rot=(0.17-0.36*smooth((f-100)/9), -0.16*smooth((f-118)/10), 0.1*sin(f/9)))
+    return ship
+
+
+def o07_space(nf):
+    uniform()
+    equipment()
+    ship = saucer(nf)
+    UF.space_set(earth_z=-900)
+    # 波の出どころに、日本列島をデフォルメした島を並べる。
+    for o in list(bpy.data.objects):
+        if o.active_material and o.active_material.name in ("earth_cloud", "earth_land"):
+            if abs(o.location.x)<165 and abs(o.location.y)<150:
+                bpy.data.objects.remove(o, do_unlink=True)
+    grass = W.mat("日本", (0.09, 0.5, 0.14), emit=(0.05, 0.36, 0.035), emit_strength=0.73)
+    # 地球の曲面に沿わせる。小さな島と海峡も画面で見分けられる幅に。
+    import bmesh
+    coasts = [
+        [(-104,-55),(-94,-51),(-90,-44),(-74,-48),(-85,-60),(-83,-73),(-94,-85),(-99,-72),(-95,-63)],
+        [(-71,-53),(-61,-47),(-40,-44),(-43,-55),(-53,-54),(-66,-64)],
+        [(-85,-41),(-70,-29),(-42,-26),(-33,-29),(-21,-16),(-18,-6),(-11,-4),(-12,-14),
+         (7,4),(11,16),(10,29),(15,46),(24,44),(24,49),(31,48),(34,28),(29,14),
+         (30,-2),(36,-16),(27,-21),(24,-13),(17,-19),(11,-29),(5,-22),(-2,-31),(-14,-31),
+         (-23,-27),(-27,-44),(-38,-49),(-37,-37),(-53,-38),(-68,-37)],
+        [(15,53),(20,65),(29,66),(28,76),(34,97),(53,79),(78,74),(66,65),(55,65),
+         (46,53),(33,61),(26,60),(23,51)]]
+    for coast in coasts:
+        obj = W.mesh_from("日本列島", [(x, y, 0) for x,y in coast], [tuple(reversed(range(len(coast))))], grass)
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.triangulate(bm, faces=list(bm.faces))
+        bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=3)
+        for v in bm.verts:
+            v.co.z = math.sqrt(903**2-v.co.x**2-v.co.y**2)-900
+        bm.to_mesh(obj.data)
+        bm.free()
+    fill((0, -94, 296), (12, 0, 227), power=295000, size=99)
+    dolly(105, (0, -258, 298), (67, -375, 219), (0, 0, 18), 25, to=(10, 0, 151))
+    dolly(nf, (22, -149, 253), (6, -119, 244), (12, 0, 225), 26, first=106)
+    for i, color in enumerate([(1, 0.015, 0.16), (1, 0.49, 0.005), (0.025, 0.6, 1), (0.37, 0.03, 1)]):
+        bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.025, major_segments=96, minor_segments=8)
+        ring = bpy.context.object
+        ring.data.materials.append(W.mat("音波"+str(i), (0.01, 0.01, 0.03), emit=color, emit_strength=2.15))
+        ring.visible_shadow = False
+        wave = link("響く声")
+        ring.parent = wave
+        on = 9+i*13
+        for f in range(on-1, on+109, 2):
+            u = max(0, (f-on)/105)
+            key(wave, f, (8, -7, 6+211*u), scale=0.001 if f<on or u>=1 else 10+99*u)
+    cheer((13, 5, 12), nf, 122, 15.3, parent=ship)
+    flag((9, 8, 11), nf, 125, 12.8, ship)
+
+
+def o08_honne(nf):
+    for i, (x, look, off) in enumerate([(0, TANAKA, 61), (-1.46, PF.YOUNG_M, 109), (1.46, PF.YOUNG_W, 151)]):
+        p = guy(80+i, look, [("hold", "worried"), (("wave", "hold"), "happy"), ("up", "happy")],
+                lambda f: 0 if f<off-32 else 1 if f<off else 2 if f<off+24 else 1, nf)
+        drive(p, lambda f: (x, 0.65+abs(x)*0.54, 0.19*sin(pi*smooth((f-off)/18))), nf, 180+x*9)
+    uniform()
+    equipment()
+    office()
+    dolly(70, (-0.16, -2.62, 1.53), (0, -2.88, 1.61), (0, 0.78, 1.24), 30)
+    dolly(nf, (-0.38, -4.89, 1.94), (0.36, -4.4, 1.56), (0, 1.45, 1.34), 25, first=71)
+    flag((-0.81, 2.33, 0), nf, 1, 0.96, off=61)
+    for i, off in enumerate((61, 109, 151)):
+        x = (0, -1.46, 1.46)[i]
+        for s in (-1, 1):
+            cheer((x+s*0.39, 1.9 if not i else 2.41, 0), nf, size=0.97, phase=i, off=off)
+    for i, off in enumerate((61, 109, 151)):
+        GF.fast_burst(((0, -1.46, 1.46)[i], 1.82, 1.16), off, nf, seed=80+i, n=103, s=0.78)
+
+
+def o09_home(nf):
+    supper(nf, True)
 
 
 def main():

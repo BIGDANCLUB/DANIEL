@@ -1,0 +1,39 @@
+# 海外向けチャンネル：Paws & Plans（2026-12-13 決定）
+
+## 名前
+- チャンネル名：**Paws & Plans**（肉球と設計図）
+- ハンドルの案：`@pawsandplans`（2026-12-13 に YouTube のページが「見つからない」と返すのを確かめた。商標と、ほかの SNS での重なりは調べていない。取る前にもう一度確かめる）
+- 中身：動物に関わる物の作り方を、3D アニメで見せる。英語のナレーションと英語の字幕。
+
+## 動画の型（1本目の犬小屋 DH-001 で決めたこと）
+- 最初の一文で、あとで問題になる点を仕込む（例：入口がまん中にある箱）。
+- どの項目も4拍：**困る → 一つ直す → 同じ条件で解決 → 名前を付ける**。次の問題は、直したあとの物で起きる。
+- いちばん大事な工夫は終盤の山場にし、一度では解決させない。
+- 終わりは「見ている人が今日できること」と、動物の安全のための一言。最後は言いかけで止めて、出だしにつなぐ。
+- 字幕：Figtree Black、1語ずつ。上に白い見出し、要所に黄色の名前。BGM なし、声（Gemini TTS の Orus）と効果音。
+- 事実は題材ごとに `FACTS.md` を作って確かめる。動物の安全に関わる所は、参考動画よりはっきり言う。
+
+## チャンネル概要欄（英語）
+```
+Every good pet home starts with a problem.
+
+Too big to stay warm. Too flat to shed rain. A door in exactly the wrong spot. On Paws & Plans, we build homes and gear for animals one fix at a time, in 3D animation, so you can see why each part is there.
+
+Doghouses, nest boxes, hutches, coops and more. One small problem, one small fix, one happy animal.
+
+Got something you'd like to see built? Tell us in the comments.
+
+These are simplified animations. Sizes and materials depend on your animal and your climate. When in doubt, ask your vet.
+```
+
+## 短い紹介文（1行）
+We build better homes for animals, one fix at a time.
+
+## チャンネルのキーワード
+doghouse, dog house, pet DIY, how it's built, animal shelter design, nest box, rabbit hutch, chicken coop, cat shelter, 3D animation, explained, corgi
+
+## 次の題材の候補（まだ決めていない）
+- 鳥の巣箱（穴の大きさ、止まり木を付けない理由、水ぬき、掃除口）
+- 外で暮らす猫の冬の箱（入口の大きさ、わら、出口を二つにするか）
+- うさぎ小屋（床、かじり対策、日よけ、掘って逃げる対策）
+- にわとり小屋（止まり木、産卵箱、通気、外敵対策）

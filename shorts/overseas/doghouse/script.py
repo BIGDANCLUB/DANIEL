@@ -1,4 +1,4 @@
-"""DH-001 v3. Each chapter moves from trouble through action to proof and a name."""
+"""DH-001 v4. Each chapter moves from trouble through action to proof and a name."""
 
 import re
 
@@ -26,13 +26,13 @@ def line(scene, text, ja, heading="", label=""):
 
 line(
     "box",
-    "Our corgi trots through a door cut smack in the middle of a huge wooden box.",
-    "大きな箱のまん中からコーギーが入る。",
+    "Even a big wooden box, once you cut a door in the middle,",
+    "大きな木箱のまん中に入口を切る。",
 )
-line("big", "There. A doghouse!", "上から見ると広々。")
+line("big", "is already a doghouse.", "コーギーが入って、きらり。")
 line(
     "frost",
-    "Then the first frost hits. He's shivering. All that space is hard to warm with just his body heat.",
+    "But then the first frost hits. He's shivering. All that space is hard to warm with just his body heat.",
     "初霜にふるえる。熱が届かない。",
     "FROSTY NIGHT",
 )
@@ -242,7 +242,7 @@ line(
     "BRING HIM IN",
 )
 line("home", "His best doghouse is yours.", "明かりのついた玄関へ。")
-line("loop", "And to think it all started when...", "始まりは…")
+line("loop", "And to think...", "始まりは…")
 DESCRIPTION = "This is a simplified animation. Sizes depend on your dog and your climate. In freezing weather, bring your dog indoors."
 if __name__ == "__main__":
     count = 0

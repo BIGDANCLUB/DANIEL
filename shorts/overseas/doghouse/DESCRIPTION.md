@@ -11,7 +11,7 @@
 
 ## Description
 
-Our corgi has a wooden box big enough to stretch out in and a door right in the middle. By the time we’ve fixed a leaky roof, replaced his frozen water bowl and given him a deep straw bed, he’s ready for a nap. Then the wind changes direction.
+Even a big wooden box, once you cut a door in the middle, is already a doghouse. But then the first frost hits, and our corgi is shivering. By the time we’ve fixed a leaky roof, replaced his frozen water bowl and given him a deep straw bed, he’s ready for a nap. Then the wind changes direction.
 
 Watch from above. Follow his paws through the door, then follow the snow. Where do their paths split?
 

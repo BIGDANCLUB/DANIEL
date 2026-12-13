@@ -1,4 +1,4 @@
-"""Original stereo effects and ambience, locked to the v3 Orus master."""
+"""Original stereo effects and ambience, locked to the v4 Orus master."""
 
 import hashlib
 import json
@@ -10,7 +10,7 @@ from edit import stamp, START
 from film import WORK, TIMING, DURATION, cue, kennel, blocking
 
 RATE = 48000
-FINAL = WORK / "final_v3"
+FINAL = WORK / "doghouse_v4"
 N = round(RATE * DURATION)
 pi = np.pi
 
@@ -112,11 +112,17 @@ def synth():
 
     # Continuous garden air across the loop. Change ambience on scene cuts.
     for a, b, fade, vol, band in [
-        (-2.1, 6.25, 0.62, 0.007, (30, 194)),
+        (
+            START["loop"] - DURATION - 0.50,
+            START["frost"] + 0.23,
+            0.62,
+            0.007,
+            (30, 194),
+        ),
         (18.62, 38.68, 0.57, 0.010, (4, 28)),
         (18.59, 38.62, 0.65, 0.005, (20, 113)),
         (30.25, 37.26, 0.61, 0.008, (4, 34)),
-        (5.89, 148.94, 1.18, 0.0044, (73, 350)),
+        (START["frost"] - 0.1, 148.94, 1.18, 0.0044, (73, 350)),
         (112.91, 119.59, 0.72, 0.009, (43, 193)),
         (120.59, 131.29, 0.67, 0.007, (43, 229)),
         (148.83, 156.51, 0.53, 0.008, (14, 91)),
@@ -160,6 +166,21 @@ def synth():
             event(t, dur, k * vol, [f * pitch, f * pitch * 0.86], pan, 0.002)
         event(t, 0.068, vol * 0.61, (7, 48), pan, 0.001)
 
+    # Alternating rasp and return strokes travel with the cut. The last
+    # chips fall onto the threshold before the first paw arrives.
+    saw_start, saw_stop = stamp(1.93), stamp(3.08)
+    for j in range(5):
+        a = saw_start + (saw_stop - saw_start) * j / 5
+        n = samples((saw_stop - saw_start) * 0.214)
+        u = np.arange(n) / n
+        teeth = 0.64 + 0.36 * np.sin(2 * pi * (21 * u + (-1) ** j * 5 * u * (1 - u)))
+        rasp = noise(n, 5 if j % 2 else 3, 23) * teeth
+        add(a, 0.036 * rasp * np.sin(pi * u) ** 0.69, (j - 2) * 0.105)
+        event(a, 0.096, 0.006, [407 + 53 * j, 321], 0.08, decay=0)
+    wood(saw_stop, 0.044, 0, 1.07)
+    gleam = stamp(5.17)
+    for j, f in enumerate((1940, 2890, 3850)):
+        event(gleam + j * 0.047, 0.18, 0.015 / (1 + j), [f, f * 0.98], 0.12 * (-1) ** j)
     # Two taps on frozen fabric, then a little glassy ring against the ice.
     for at in (53.014, 53.495):
         at = stamp(at)
@@ -376,6 +397,8 @@ def synth():
     (FINAL / "cues.json").write_text(
         json.dumps(
             dict(
+                saw=[saw_start, saw_stop],
+                sparkle=gleam,
                 footsteps=steps,
                 taps=list(map(stamp, [53.014, 53.495])),
                 ice=list(map(stamp, [140.836, 141.445])),

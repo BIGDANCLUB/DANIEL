@@ -14,7 +14,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "doghouse"))
 
 from captions import BLACK, FONT, GOLD, WHITE
-from dog import dog, face, pose
+from dog import pose
+from pup import dog, face
 from house import House, build
 from look import Camera, Scene, rx, ry, rz, vec
 from yard import bowl, yard
@@ -121,7 +122,7 @@ def portrait(label):
     if label == "B":
         # A short, tightly framed opening for the portrait only.
         c = House(
-            entry=0, opening=0.337, doorway=0.382, flap=None, divider=0, vent=False
+            entry=0, opening=0.385, doorway=0.411, flap=None, divider=0, vent=False
         )
         build(sc, c)
         sc.box((0, 0.59, 0.4), (0.7, 0.01, 0.7), sc.mat("573241", "44283b", 0))
@@ -133,10 +134,9 @@ def portrait(label):
         r.ears = ((0.252, 0.15), (0.291, 0.18))
         for side in (-1, 1):
             r.paws[1, side][:] = [0.088 * side, 0.362, c.sill - c.straw]
-        first = len(sc.verts)
         dog(sc, r, (0, 0.30, c.bed), pi, h=0.0029)
         cam.o = vec(0, 0, c.floor + c.sill + 0.18)
-        cam.span = 0.532
+        cam.span = 0.595
         sc.sun = vec(-0.44, -1, 0.59)
         line = 9
     elif label == "A":
@@ -144,27 +144,24 @@ def portrait(label):
         r.axes = (*r.axes[:2], rz(-0.064) @ rx(0.052))
         r.ears = ((0.31, 0.15), (0.37, 0.13))
         r.tongue = 0.74
-        first = 0
         head = dog(sc, r, yaw=pi, h=0.0029)
         cam.o = head + vec(0, 0, 0.029)
-        cam.span = 0.483
+        cam.span = 0.515
         line = 11
     else:
         sc.transform = ry(-0.235) @ rz(pi) @ rx(0.045)
-        first = 0
         face(sc, 0, ((0.34, 0.51), (0.37, 0.55)), 1, 1.14, 0.00205)
         pencil(
             sc,
-            sc.transform @ vec(0.135, -0.022, 0.032),
-            sc.transform @ vec(0.32, 0.28, -1),
-            0.219,
+            vec(-0.151, 0.088, 0.041),
+            vec(-0.31, 0.48, -1),
+            0.230,
             0.015,
         )
         cam.o = vec(-0.009, 0, 0.042)
-        cam.span = 0.435
+        cam.span = 0.451
         line = 11
-    # Head mesh starts after the body, collar, ring and two parts of the tag.
-    start = first + (0 if label == "C" else 5)
+    start = 0 if label == "C" else sc.headstart
     points = cam.project(np.concatenate(sc.verts[start:])[:, :3], 800, 800)
     radius = np.linalg.norm(points - 400, axis=1).max()
     assert radius + line < 400
@@ -257,10 +254,9 @@ def aim(camera, point, x, y):
 
 
 def pup(sc, cam, r, root, yaw, x, y):
-    start = len(sc.verts)
     head = dog(sc, r, root, yaw, h=0.0031)
     aim(cam, head, x, y)
-    points = cam.project(np.concatenate(sc.verts[start + 5 :])[:, :3], *BANNER)
+    points = cam.project(np.concatenate(sc.verts[sc.headstart :])[:, :3], *BANNER)
     bounds = (*points.min(0), *points.max(0))
     print("Face incl. ears", np.round(bounds, 1), flush=True)
     assert within(np.array(bounds) + [-5, -5, 5, 5], SAFE), bounds
@@ -299,9 +295,12 @@ def overhead():
     build(sc, c)
     cam = Camera((0, 0, 0), (0, 0, 1), 4.33)
     r = pose("curl")
-    r.axes = (*r.axes[:2], rz(-2.68) @ rx(0.58) @ ry(0.12))
-    r.head[1] = -0.054
-    pup(sc, cam, r, vec(-0.294, 0.47, c.bed), -1.76, 1684, 777)
+    # Match the sleeping pose at the end of the wind demonstration.
+    yaw = 2.23
+    r.axes = (*r.axes[:2], rz(2.63 - yaw) @ rx(1.12) @ ry(0.21))
+    r.ears = ((0.43, 0.28), (0.46, 0.22))
+    r.head += rz(-yaw) @ vec(0.046, -0.013, 0.061)
+    pup(sc, cam, r, vec(-0.322, 0.44, c.bed), yaw, 1684, 720)
     snow_border(sc, cam)
     return sc.render(cam, *BANNER, 2, line=4.3, shadow_span=5.7), cam, c
 

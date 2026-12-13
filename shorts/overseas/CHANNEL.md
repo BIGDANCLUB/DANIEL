@@ -19,18 +19,23 @@
 - 字幕：Figtree Black、1語ずつ。上に白い見出し、要所に黄色の名前。BGM なし、声（Gemini TTS の Orus）と効果音。
 - 事実は題材ごとに `FACTS.md` を作って確かめる。動物の安全に関わる所は、参考動画よりはっきり言う。
 
-## チャンネル概要欄（英語）
+## チャンネル概要欄（英語。2026-12-13 に2本目に合わせて直した）
 ```
 Every good pet home starts with a problem.
 
-Too big to stay warm. Too flat to shed rain. A door in exactly the wrong spot. On Paws & Plans, we build homes and gear for animals one fix at a time, in 3D animation, so you can see why each part is there.
+Too big to stay warm. A wheel too small to run in. A door in exactly the wrong spot. On Paws & Plans, we build homes for animals one fix at a time, in cozy 3D animation, so you can see why each part is there.
 
-Doghouses, nest boxes, hutches, coops and more. One small problem, one small fix, one happy animal.
+Doghouses, hamster homes, birdhouses, cat shelters, coops and more. One small problem, one small fix, one happy animal.
 
 Got something you'd like to see built? Tell us in the comments.
 
 These are simplified animations. Sizes and materials depend on your animal and your climate. When in doubt, ask your vet.
 ```
+
+## アイコンとバナー（決定）
+- アイコン：**C（顔だけ、青緑の背景、耳に鉛筆）** → `shorts/overseas/channel/icon_C.png`（800x800）
+- バナー：**A（設計図 → 本物）** → `shorts/overseas/channel/banner_A.png`（2560x1440）
+- どちらも、新しいコーギー（A「まんまる」）で描いた版。前のコーギーの版は `shorts/overseas/channel/v1/` にある。
 
 ## 短い紹介文（1行）
 We build better homes for animals, one fix at a time.

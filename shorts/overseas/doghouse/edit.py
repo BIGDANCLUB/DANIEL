@@ -15,13 +15,15 @@ assert [l["scene"] for l in LINES] == [l["scene"] for l in TIMING["lines"]]
 ANCHORS = [l["start"] for l in TIMING["lines"]] + [DURATION]
 START = {r["scene"]: r["start"] for r in TIMING["lines"]}
 START["box"] = 0
+START["cut"] = TIMING["lines"][0]["words"][7]["start"]
 START["snowmelt"] = TIMING["lines"][17]["words"][7]["start"]
 START["porch"] = TIMING["lines"][67]["words"][6]["start"]
 
 # scene, in point, out point. Hard cuts are distinct from speed changes.
 EDL = [
-    ("box", 0, 4.5),
-    ("big", 4.5, 5.92),
+    ("box", 0, 2),
+    ("cut", 2, 3.95),
+    ("big", 3.95, 5.92),
     ("frost", 36.4, 41.68),
     ("fit", 41.68, 43.07),
     ("turn", 43.07, 45.42),

@@ -96,16 +96,18 @@ def surface(s, x, z, polar=False):
     return p
 
 
-def ear(sc, side, angle, tip, coat):
+def ear(sc, side, angle, tip, coat, colors=None):
     # The pinna curls toward the face. Its raised rim surrounds a recessed lining.
-    origin = vec(side * 0.072, -0.025, 0.059)
+    origin = (
+        vec(side * 0.087, -0.021, 0.075) if colors else vec(side * 0.072, -0.025, 0.059)
+    )
     R = ry(side * angle) @ rx(tip) @ rz(-side * 0.24)
     t, a = np.mgrid[0:1:63j, 0 : 2 * pi : 113j]
     a = a[:, :-1]
     t = t[:, :-1]
     w = 0.074 * np.sin(pi * t) ** 0.44 * (1.18 - 0.77 * t)
     x = w * np.cos(a)
-    z = t * 0.173
+    z = t * (0.157 if colors else 0.173)
     y = (
         (0.029 * np.sin(a) - 0.019 * np.maximum(0, np.sin(a)) ** 4)
         * np.sin(pi * t) ** 0.45
@@ -119,7 +121,14 @@ def ear(sc, side, angle, tip, coat):
     pink = np.minimum(pink, t - 0.175 - 0.07 * np.sin(a))
     sc.surface(
         grid,
-        sc.mat(HONEY, GINGER, 1.08, 1, alt="ffab8d", altshadow="db6652", warm=0.59),
+        sc.mat(
+            *(colors or (HONEY, GINGER)),
+            1.08,
+            1,
+            alt="ffab8d",
+            altshadow="db6652",
+            warm=0.59,
+        ),
         mask=pink.ravel(),
     )
 
@@ -404,8 +413,16 @@ def pose(name="stand", time=0):
     return r
 
 
-def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
+def dog(
+    sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None, *, style="NOW", acting=None
+):
     r = r or pose()
+    puppy = style != "NOW"
+    if puppy:
+        from pup import STYLES, locks, face as puppy_face
+
+        gold_color, dark = STYLES[style][-2:]
+        acting = acting or {}
     A, B, C = r.axes
     old = sc.origin, sc.transform
     root = sc.origin + sc.transform @ at
@@ -414,14 +431,18 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     sc.transform = R
     hp, sh, hd = r.hip, r.shoulder, r.head
     s = Skin()
-    s.oval(hp, (0.119, 0.135, 0.108), R=A)
+    s.oval(hp, (0.142, 0.145, 0.131) if puppy else (0.119, 0.135, 0.108), R=A)
     chest = sh + vec(0, 0, 0.001)
-    s.oval(chest, (0.112, 0.13, 0.113), R=B)
+    s.oval(chest, (0.128, 0.137, 0.133) if puppy else (0.112, 0.13, 0.113), R=B)
     mid = (sh + hp) * 0.5
     if A[:, 1] @ B[:, 1] < 0.6:
         mid += 0.054 * (A[:, 1] - B[:, 1])
     for p in [(hp + mid) * 0.5, mid, (sh + mid) * 0.5]:
-        s.oval(p + vec(0, 0, 0.008), (0.103, 0.108, 0.097), 0.042)
+        s.oval(
+            p + vec(0, 0, 0.008),
+            (0.122, 0.118, 0.119) if puppy else (0.103, 0.108, 0.097),
+            0.042,
+        )
     neck = hd - C[:, 1] * 0.036
     s.bone(sh, neck, 0.107, 0.089, 0.042)
     tail = hp - A[:, 1] * 0.118 + vec(0, 0, 0.049)
@@ -445,7 +466,9 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
             )
             elbow[2] = max(0.045, elbow[2])
             s.bone(p, elbow, 0.058, 0.042, 0.033)
-            s.bone(elbow, wrist, 0.042, 0.033, 0.019)
+            s.bone(
+                elbow, wrist, 0.05 if puppy else 0.042, 0.040 if puppy else 0.033, 0.019
+            )
         else:
             knee = (
                 p
@@ -458,11 +481,16 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
             s.bone(knee, heel, 0.049, 0.034, 0.014)
             s.bone(heel, wrist, 0.032, 0.029, 0.011)
         s.bone(wrist, sole + vec(0, 0, 0.028), 0.032, 0.031, 0.012)
-        s.oval(sole + pad @ vec(0, 0.012, 0.027), (0.041, 0.050, 0.030), 0.013, pad)
+        s.oval(
+            sole + pad @ vec(0, 0.012, 0.027),
+            (0.048, 0.054, 0.035) if puppy else (0.041, 0.050, 0.030),
+            0.013,
+            pad,
+        )
         for j in [-1, 0, 1]:
             s.oval(
                 sole + pad @ vec(0.023 * j, 0.047 - 0.007 * abs(j), 0.019),
-                (0.017, 0.026, 0.021),
+                (0.020, 0.028, 0.024) if puppy else (0.017, 0.026, 0.021),
                 0.004,
                 pad,
             )
@@ -498,18 +526,29 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
         [bib, rear, 0.082 + floor - p[:, 2] + 0.008 * np.sin(y * 39)]
     )
     coat = sc.mat(HONEY, GINGER, 1.13, 1, alt=MILK, altshadow=BISCUIT, warm=0.65)
-    sc.mesh(p, n, f, coat, mark)
+    if puppy:
+        coat = sc.mat(
+            gold_color, dark, 1.13, 1, alt="fff6e1", altshadow="eac3a7", warm=0.67
+        )
+        sc.mesh(p, n, f, coat, np.maximum(mark, rear + 0.019))
+        locks(sc, r, style, coat)
+    else:
+        sc.mesh(p, n, f, coat, mark)
     # Woven collar and brass tag, aligned to the neck.
     axis = unit(neck - sh)
     U = unit(np.cross(B[:, 1], axis))
     V = np.cross(axis, U)
-    center = sh + (neck - sh) * 0.41
+    center = sh + (neck - sh) * (0.31 if puppy else 0.41)
     t = np.arange(65) * 2 * pi / 64
     normal_floor = float(support(center[None, :])[0]) if support else 0
-    center[2] = max(center[2], normal_floor + 0.124)
+    center[2] = max(center[2], normal_floor + (0.148 if puppy else 0.124))
     band = np.array(
         [
-            center + axis * k + rad * (np.cos(t[:, None]) * U + np.sin(t[:, None]) * V)
+            center
+            + axis * k
+            + rad
+            * (1.175 if puppy else 1)
+            * (np.cos(t[:, None]) * U + np.sin(t[:, None]) * V)
             for k, rad in [
                 (-0.023, 0.102),
                 (-0.020, 0.119),
@@ -519,7 +558,7 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
         ]
     )
     sc.surface(band, sc.mat("0cc4b6", "087983", 0.83, 9, warm=0.56), False)
-    tag = center + V * 0.132 - axis * 0.029
+    tag = center + V * (0.149 if puppy else 0.132) - axis * 0.029
     # The tag swings forward instead of burying itself under a resting chin.
     # At the threshold the outer edge of the tag can reach the sill first.
     if support:
@@ -537,8 +576,34 @@ def dog(sc, r=None, at=(0, 0, 0), yaw=0, h=0.004, support=None):
     )
     sc.origin = root + R @ hd
     sc.transform = R @ C
-    face(
-        sc, r.blink, r.ears, r.mouth, r.tongue, h * 0.72, gaze=r.gaze, worried=r.worried
-    )
+    sc.headstart = len(sc.verts)
+    if puppy:
+        stretch = acting.pop("stretch", 0)
+        sc.transform = sc.transform @ np.diag(
+            [1 - stretch * 0.38, 1, 1 + stretch * 0.55]
+        )
+        puppy_face(
+            sc,
+            r.blink,
+            r.ears,
+            r.mouth,
+            r.tongue,
+            h * 0.72,
+            r.gaze,
+            r.worried,
+            style=style,
+            **acting,
+        )
+    else:
+        face(
+            sc,
+            r.blink,
+            r.ears,
+            r.mouth,
+            r.tongue,
+            h * 0.72,
+            gaze=r.gaze,
+            worried=r.worried,
+        )
     sc.origin, sc.transform = old
     return root + R @ hd

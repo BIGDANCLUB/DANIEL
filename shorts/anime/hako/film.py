@@ -560,28 +560,145 @@ def s17_done(nf):
     )
 
 
+def door_hand(hinge, t):
+    # 扉の右端を基準に、手の寸法だけ mm。手の甲は奥の暗がりに消す。
+    hand = K.empty(parent=hinge)
+    hand.scale = (0.001,) * 3
+    move(
+        hand,
+        (t + 0.38, (0.302, 0.097, 0.315)),
+        (t + 0.57, (0.323, 0.049, 0.319)),
+        (t + 0.73, (0.324, 0.001, 0.323)),
+        (t + 1.04, (0.324, 0, 0.321)),
+    )
+    skin = K.mat("小さな手", S.rgb("ffbc92"), 0.58)
+    s = S.Shader(skin)
+    pos = s.node("TexCoord", object=hand).outputs["Object"]
+    depth = s.node("SeparateXYZ", pos).outputs["Y"]
+    shade = s.node("MapRange", depth, 0, 46, 0, 1).outputs[0]
+    tone = s.ramp(shade, [(0, S.rgb("ffab78")), (0.6, S.rgb("713133")), (1, (0, 0, 0))])
+    s.link(tone, s.bs.inputs["Base Color"])
+    s.link(tone, s.bs.inputs["Emission Color"])
+    s.bs.inputs["Emission Strength"].default_value = 0.19
+    nail = K.mat("指先", S.rgb("ffb5a0"), 0.35, emit=S.rgb("ffb5a0"), emit_strength=0.24)
+
+    angles = [J.tau * i / 16 for i in range(16)]
+    palm = [
+        (10, 3, 0, 0),
+        (10, 7, 7, 24),
+        (9, 17, 11, 33),
+        (6, 33, 12, 31),
+        (-9, 57, 9, 19),
+        (-15, 66, 0, 0),
+    ]
+    S.grid(
+        hand,
+        [[(x + w * cos(a), y, h * sin(a)) for a in reversed(angles)] for x, y, w, h in palm],
+        skin,
+        True,
+        2,
+    )
+
+    def rings(z, length, radius, tilt, curled):
+        # 各断面の中心、曲げ角、太さ、指先までの高低差の割合。
+        rows = []
+        for x, y, angle, r, dz in [
+            (9, 24, 0, 0, 0),
+            (10, 17, 0, 1.15, 0),
+            (9, 6, 0, 1.04, 0),
+            (9, -6, 0, 1, 0),
+            (7, -13, 0.75, 1.06, 0),
+            (1, -16, 1.45, 0.96, 0.2),
+            (-length * 0.46, -16.3, 1.57, 1.02, 0.48),
+            (-length * 0.72, -15, 1.72, 0.88, 0.8),
+            (-length, -14, 1.72, 0.88, 1),
+            (-length - 4, -14, 1.57, 0.64, 1),
+            (-length - 6, -14, 1.57, 0, 1),
+        ]:
+            if not curled and angle:
+                x, y, angle = 9 + (9 - x) * 0.08, y - (9 - x), -0.08
+            rows.append(
+                [
+                    (
+                        x + r * radius * cos(a) * cos(angle),
+                        y - r * radius * cos(a) * sin(angle),
+                        z + dz * tilt + r * radius * sin(a),
+                    )
+                    for a in angles
+                ]
+            )
+        return rows
+
+    # 4本の指を順に伸ばし、框の角を越えてから指先を手前の面に巻きつける。
+    for i, (z, length, radius, tilt) in enumerate(
+        [(21, 16, 6.8, 3), (6.5, 21, 7.1, 1), (-8, 17, 6.7, -1), (-21, 9, 5.7, -3)]
+    ):
+        finger = S.grid(hand, rings(z, length, radius, tilt, False), skin, True, 2)
+        finger.shape_key_add(name="伸ばす")
+        grip = finger.shape_key_add(name="握る")
+        bent = rings(z, length, radius, tilt, True)
+        for v, co in zip(grip.data, itertools.chain.from_iterable(bent)):
+            v.co = co
+        start = t + 0.62 + i / 30
+        end = start + 0.29
+        J.keys(grip, "value", (start, 0), (end, 1))
+        tip = ball(hand, (0, 0, 0), (radius * 0.66, 1.7, radius * 0.52), nail)
+        move(
+            tip,
+            (start, (9 + (9 + length) * 0.08 + radius * 0.73, -23 - length, z + tilt)),
+            (end, (1.8 - length, -14 - radius * 0.86, z + tilt)),
+        )
+        turn(tip, (start, (0, 0, 1.65)), (end, (0, 0, -0.13)))
+
+
 def s18_out(nf):
     import passroad
 
     c = Chest(18)
     t = at(32)
-    # 月明かりに縁取られた黒い隙間だけにし、中身は見せない。
+    # 暗幕のすぐ手前に両目だけを置く。
     box(c.root, (0, -0.117, 0.29), (0.335, 0.01, 0.54), K.glow("闇", (0.0003, 0.0002, 0.0006), 1))
-    turn(c.bolt, (t, (0, 0, 0)), (t + 0.36, (0, 0, -1.48)))
+    eyes = K.empty((0.119, -0.13, 0.435), c.root)
+    amber = K.glow("琥珀", S.rgb("ff9c2e"), 3.6)
+    s = S.Shader(amber)
+    uv = s.node("TexCoord").outputs["Generated"]
+    radius = s.node("VectorMath", s.scale(uv, (1, 0, 1)), (0.5, 0, 0.5), operation="DISTANCE").outputs[1]
+    color = s.ramp(radius, [(0.2, S.rgb("ffbe48")), (0.4, S.rgb("ff8714")), (0.5, S.rgb("9e3908"))])
+    s.link(color, s.tree.nodes["Emission"].inputs["Color"])
+    pupil = K.glow("瞳孔", S.rgb("421905"), 1)
+    glint = K.glow("瞳の光", S.rgb("fff2c1"), 4)
+    for side in (-1, 1):
+        eye = K.empty((side * 0.019, 0, 0), eyes)
+        eye.rotation_euler.z = radians(34)
+        ball(eye, (0, 0, 0), (0.008, 0.002, 0.0067), amber)
+        ball(eye, (0, -0.002, 0), (0.0032, 0.0005, 0.0044), pupil)
+        ball(eye, (-0.002, -0.0026, 0.0024), (0.0015,) * 3, glint)
+    # 閉じたときは奥行きもなくし、斜めから光が残らないようにする。
+    size(
+        eyes,
+        (t + 0.67, (1, 0, 0)),
+        (t + 0.83, 1),
+        (t + 1.18, 1),
+        (t + 1.26, (1, 0, 0)),
+        (t + 1.33, (1, 0, 0)),
+        (t + 1.44, 1),
+    )
+    door_hand(c.hinge, t)
+    turn(c.bolt, (t, (0, 0, 0)), (t + 0.26, (0, 0, -1.48)))
     turn(
         c.hinge,
-        (t + 0.43, (0, 0, 0)),
-        (t + 0.69, (0, 0, -0.051)),
-        (t + 0.91, (0, 0, -0.048)),
-        (t + 1.66, (0, 0, -0.324)),
-        (t + 1.94, (0, 0, -0.318)),
+        (t + 0.26, (0, 0, 0)),
+        (t + 0.65, (0, 0, -0.30)),
+        (t + 1.27, (0, 0, -0.336)),
+        (t + 1.59, (0, 0, -0.33)),
     )
     passroad.pass_light("night")
     camera(
         view((0, 0.016, 0.351), 1.351, 22, 2, 54),
-        view((0.117, -0.14, 0.317), 0.573, 39, 4, 58),
-        (t + 0.45, *view((0.007, 0, 0.359), 1.265, 22, 2, 56)),
-        stop=8,
+        view((0.139, -0.176, 0.312), 0.455, 34, 3, 58),
+        (t - 0.03, *view((0.01, 0, 0.351), 1.21, 24, 2, 56)),
+        (t + 0.89, *view((0.129, -0.165, 0.321), 0.659, 34, 3, 57)),
+        stop=12,
     )
 
 

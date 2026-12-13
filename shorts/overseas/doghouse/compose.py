@@ -204,6 +204,10 @@ def diagram(cap, sec):
         A = cam.project(pos + rz(yaw) @ (r.head + r.axes[-1] @ [0, 0.178, -0.042]))
         steam(A, A + [-150, -97], 17, k * (0.66 + 0.31 * cos(6 * t)))
 
+    if 5.17 <= t < 5.92:
+        from opening import sparkle
+
+        sparkle(cap, t, screen)
     # Chapter names are held back until after the visual proof.
     if 36.4 <= t <= 49:
         k = ease(t, 45, 46.94)
@@ -343,9 +347,9 @@ def diagram(cap, sec):
     if 31.64 < t < 34.18:
         # A dry patch directly under the overhang.
         glow(screen(0, -0.069, 0.156), 173, 66, 0.32 * between(t, 31.64, 34.18))
-    ring(38.02, 41.7, screen(0.723, 1.05, 0.221), 151, 228)
+    ring(40.03, 41.7, screen(0.723, 1.05, 0.221), 151, 228)
     ring(51.11, 54.61, screen(0.205, 0.566, 0.183), 218, 188)
-    ring(64.48, 66.94, screen(-0.148, -0.397, 0.095), 159, 153)
+    ring(65.17, 66.94, screen(-0.112, -0.269, 0.095), 143, 116)
     ring(73.72, 75.42, screen(0, 0.003, 0.491), 201, 249)
     for a in [72.51, 73.69]:
         arrow(
@@ -356,7 +360,7 @@ def diagram(cap, sec):
             0.53,
         )
     arrow(75.91, 77.87, np.array([538, 341]), np.array([538, 554]), 0.43)
-    arrow(77.67, 82.3, screen(-0.811, 1.23, 0.23), screen(-0.811, -0.092, 0.23), 0.89)
+    arrow(77.67, 79.6, screen(-0.811, 1.23, 0.23), screen(-0.811, -0.092, 0.23), 0.89)
     arrow(82.54, 84.65, screen(-0.811, -0.38, 0.23), screen(-0.811, 1.03, 0.23), 0.81)
     arrow(
         83.93,
@@ -378,7 +382,7 @@ def diagram(cap, sec):
             if f > 0.06:
                 paw(cap, cam.project(p + pos), ang, 49 * f)
     arrow(
-        95.14, 98.67, screen(0.403, -0.405, 0.24), screen(0.403, 1.084, 0.24), 0.68, 23
+        95.14, 97.01, screen(0.403, -0.405, 0.24), screen(0.403, 1.084, 0.24), 0.68, 23
     )
     ring(99.05, 100.05, screen(0, 0.014, 0.296), 196, 112)
     arrow(
@@ -386,16 +390,16 @@ def diagram(cap, sec):
     )
     if 100.49 <= t < 102.05:
         breath(between(t, 100.51, 102.05))
-    if 96.4 < t < 98.73:
+    if 96.4 < t < 97.01:
         pt = screen(0.403, 1.091, 0.24)
         for j in range(3):
             a = pi * (1.2 + 0.30 * j)
             v = np.array([cos(a), sin(a)])
             cap.stroke([pt + v * 32, pt + v * (61 + 10 * sin(t * 13))], 8, "#fffaba")
-    ring(110.31, 112.72, screen(-0.692, 0.723, 0.466), 101, 215)
+    ring(110.31, 112.72, screen(-0.706, 0.723, 0.466), 52, 207)
     ring(122.71, 123.94, screen(-0.535, 1.13, 0.434), 119, 112)
     ring(131.09, 132.52, screen(-0.138, 0.917, 0.31), 183, 107)
-    ring(140.24, 142.65, cam.project(BOWL + [0, 0, 0.092]), 166, 91)
+    ring(139.51, 140.61, cam.project(BOWL + [0, 0, 0.059]), 168, 91)
     arrow(
         153.04,
         154.53,
@@ -429,10 +433,29 @@ def diagram(cap, sec):
                 )
 
 
+@lru_cache(8)
+def dog_slots(fps):
+    if fps != 30:
+        return slots(fps)
+    # Isotonic regression on start - 3*i. Move tight clusters in both directions.
+    blocks = []
+    for i, w in enumerate(WORDS):
+        blocks.append((w["start"] * fps - 1 - 3 * i if i else 0, 1))
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            b, n = blocks.pop()
+            a, m = blocks.pop()
+            blocks.append(((a * m + b * n) / (m + n), m + n))
+    result = []
+    for value, n in blocks:
+        start = max(0, min(round(value), round(DURATION * fps) - 3 * len(WORDS)))
+        result.extend(start + 3 * i for i in range(len(result), len(result) + n))
+    return result
+
+
 def decorate(image, sec, fps):
     cap = Captions(image)
     diagram(cap, sec)
-    s = slots(fps)
+    s = dog_slots(fps)
     frame = round(sec * fps)
     i = max(0, bisect.bisect_right(s, frame) - 1)
     t = cue(sec)

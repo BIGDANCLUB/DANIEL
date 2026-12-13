@@ -141,7 +141,7 @@ def synth():
     for key, f in [
         ("shop", 0.65),
         ("base", 0.88),
-        ("swap", 0.84),
+        ("swap", 0.79),
         ("grow", 0.504),
         ("shelter", 0.503),
         ("shelter", 0.884),
@@ -153,10 +153,10 @@ def synth():
         hit("place", point(key, f))
     for key, f in [
         ("shop", 0.54),
-        ("replace", 0.02),
-        ("swap", 0.1),
+        ("replace", 0.105),
+        ("swap", 0.16),
         ("friend", 0.27),
-        ("alone", 0.26),
+        ("alone", 0.22),
         ("ball", 0.24),
         ("reject", 0.75),
         ("water", 0.48),

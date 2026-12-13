@@ -35,6 +35,8 @@ def sample_contact(sec, w=1080):
     face = cam.project(head)
     result["head_x"], result["head_y"] = face
     result["head_bottom"] = face[1] + 0.15 * 1080 / cam.span
+    mesh = cam.project(r.mesh)
+    result["head_box"] = [*mesh.min(0), *mesh.max(0)]
     projected = cam.project(v[::8] + p)
     result["left"], result["right"], result["bottom"] = (
         min(projected[:, 0]),
@@ -178,6 +180,7 @@ if __name__ == "__main__":
         "film.py",
         "motion.py",
         "dog.py",
+        "pup.py",
         "house.py",
         "acting.py",
         "timing.json",
@@ -188,7 +191,7 @@ if __name__ == "__main__":
     version = hashlib.sha256(
         b"".join((HERE / name).read_bytes() for name in inputs)
     ).hexdigest()[:12]
-    cache = WORK / "final_v3" / "contact" / version
+    cache = WORK / "doghouse_v4" / "contact" / version
     cache.mkdir(exist_ok=True, parents=True)
     jobs = [
         (i, min(count, i + 150), fps, cache, args.resume) for i in range(0, count, 150)
@@ -196,8 +199,8 @@ if __name__ == "__main__":
     with Pool(args.jobs) as pool:
         rows = [r for part in pool.imap(portion, jobs) for r in part]
     assert len(rows) == count
-    (WORK / f"final_v3/contact{fps}.json").write_text(json.dumps(rows))
-    for k in sorted(set().union(*rows)):
+    (WORK / f"doghouse_v4/contact{fps}.json").write_text(json.dumps(rows))
+    for k in sorted(set().union(*rows) - {"head_box"}):
         values = [(r[k], round(r["time"], 3)) for r in rows if k in r]
         print(k, min(values), max(values), [s for n, s in values if n < -0.0001][:30])
     solids = {

@@ -32,6 +32,11 @@ Got something you'd like to see built? Tell us in the comments.
 These are simplified animations. Sizes and materials depend on your animal and your climate. When in doubt, ask your vet.
 ```
 
+## アイコンとバナー（決定）
+- アイコン：**C（顔だけ、青緑の背景、耳に鉛筆）** → `shorts/overseas/channel/icon_C.png`（800x800）
+- バナー：**A（設計図 → 本物）** → `shorts/overseas/channel/banner_A.png`（2560x1440）
+- どちらも、新しいコーギー（A「まんまる」）で描いた版。前のコーギーの版は `shorts/overseas/channel/v1/` にある。
+
 ## 短い紹介文（1行）
 We build better homes for animals, one fix at a time.
 

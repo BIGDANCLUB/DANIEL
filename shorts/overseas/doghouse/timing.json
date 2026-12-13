@@ -1,382 +1,377 @@
 {
   "model": "gemini-3.8-flash-tts",
   "voice": "Orus",
-  "duration": 169.2,
-  "word_count": 560,
+  "duration": 168.8,
+  "word_count": 555,
   "lines": [
     {
       "scene": "box",
-      "start": 0.06,
-      "end": 4.29,
-      "text": "Our corgi trots through a door cut smack in the middle of a huge wooden box.",
+      "start": 0.12,
+      "end": 3.34,
+      "text": "Even a big wooden box, once you cut a door in the middle,",
       "words": [
         {
-          "word": "our",
-          "start": 0.06,
-          "end": 0.18
-        },
-        {
-          "word": "corgi",
-          "start": 0.18,
-          "end": 0.64
-        },
-        {
-          "word": "trots",
-          "start": 0.64,
-          "end": 1.07
-        },
-        {
-          "word": "through",
-          "start": 1.07,
-          "end": 1.25
+          "word": "even",
+          "start": 0.12,
+          "end": 0.35
         },
         {
           "word": "a",
-          "start": 1.25,
-          "end": 1.29
+          "start": 0.35,
+          "end": 0.4
         },
         {
-          "word": "door",
-          "start": 1.29,
-          "end": 1.69
-        },
-        {
-          "word": "cut",
-          "start": 1.69,
-          "end": 1.95
-        },
-        {
-          "word": "smack",
-          "start": 1.95,
-          "end": 2.38
-        },
-        {
-          "word": "in",
-          "start": 2.38,
-          "end": 2.47
-        },
-        {
-          "word": "the",
-          "start": 2.47,
-          "end": 2.54
-        },
-        {
-          "word": "middle",
-          "start": 2.54,
-          "end": 2.8
-        },
-        {
-          "word": "of",
-          "start": 2.8,
-          "end": 2.88
-        },
-        {
-          "word": "a",
-          "start": 2.88,
-          "end": 2.92
-        },
-        {
-          "word": "huge",
-          "start": 2.92,
-          "end": 3.46
+          "word": "big",
+          "start": 0.4,
+          "end": 0.68
         },
         {
           "word": "wooden",
-          "start": 3.46,
-          "end": 3.78
+          "start": 0.68,
+          "end": 1.06
         },
         {
           "word": "box",
-          "start": 3.78,
-          "end": 4.29
+          "start": 1.06,
+          "end": 1.77
+        },
+        {
+          "word": "once",
+          "start": 1.86,
+          "end": 2.13
+        },
+        {
+          "word": "you",
+          "start": 2.13,
+          "end": 2.21
+        },
+        {
+          "word": "cut",
+          "start": 2.21,
+          "end": 2.37
+        },
+        {
+          "word": "a",
+          "start": 2.37,
+          "end": 2.43
+        },
+        {
+          "word": "door",
+          "start": 2.43,
+          "end": 2.76
+        },
+        {
+          "word": "in",
+          "start": 2.76,
+          "end": 2.83
+        },
+        {
+          "word": "the",
+          "start": 2.83,
+          "end": 2.89
+        },
+        {
+          "word": "middle",
+          "start": 2.89,
+          "end": 3.34
         }
       ]
     },
     {
       "scene": "big",
-      "start": 4.51,
-      "end": 5.52,
-      "text": "There. A doghouse!",
+      "start": 3.34,
+      "end": 4.9,
+      "text": "is already a doghouse.",
       "words": [
         {
-          "word": "there",
-          "start": 4.51,
-          "end": 4.83
+          "word": "is",
+          "start": 3.34,
+          "end": 3.6
+        },
+        {
+          "word": "already",
+          "start": 3.6,
+          "end": 4.06
         },
         {
           "word": "a",
-          "start": 4.83,
-          "end": 4.91
+          "start": 4.06,
+          "end": 4.1
         },
         {
           "word": "doghouse",
-          "start": 4.91,
-          "end": 5.52
+          "start": 4.1,
+          "end": 4.9
         }
       ]
     },
     {
       "scene": "frost",
-      "start": 5.99,
-      "end": 11.04,
-      "text": "Then the first frost hits. He's shivering. All that space is hard to warm with just his body heat.",
+      "start": 4.98,
+      "end": 10.89,
+      "text": "But then the first frost hits. He's shivering. All that space is hard to warm with just his body heat.",
       "words": [
         {
+          "word": "but",
+          "start": 4.98,
+          "end": 5.15
+        },
+        {
           "word": "then",
-          "start": 5.99,
-          "end": 6.32
+          "start": 5.15,
+          "end": 5.37
         },
         {
           "word": "the",
-          "start": 6.32,
-          "end": 6.4
+          "start": 5.37,
+          "end": 5.44
         },
         {
           "word": "first",
-          "start": 6.4,
-          "end": 6.79
+          "start": 5.44,
+          "end": 5.81
         },
         {
           "word": "frost",
-          "start": 6.79,
-          "end": 7.2
+          "start": 5.81,
+          "end": 6.29
         },
         {
           "word": "hits",
-          "start": 7.2,
-          "end": 7.54
+          "start": 6.29,
+          "end": 6.72
         },
         {
           "word": "he's",
-          "start": 7.6,
-          "end": 7.71
+          "start": 6.82,
+          "end": 6.96
         },
         {
           "word": "shivering",
-          "start": 7.71,
-          "end": 8.32
+          "start": 6.96,
+          "end": 7.61
         },
         {
           "word": "all",
-          "start": 8.4,
-          "end": 8.54
+          "start": 7.73,
+          "end": 7.92
         },
         {
           "word": "that",
-          "start": 8.54,
-          "end": 8.7
+          "start": 7.92,
+          "end": 8.11
         },
         {
           "word": "space",
-          "start": 8.7,
-          "end": 9.05
+          "start": 8.11,
+          "end": 8.7
         },
         {
           "word": "is",
-          "start": 9.05,
-          "end": 9.29
+          "start": 8.7,
+          "end": 8.87
         },
         {
           "word": "hard",
-          "start": 9.29,
-          "end": 9.54
+          "start": 8.87,
+          "end": 9.13
         },
         {
           "word": "to",
-          "start": 9.54,
-          "end": 9.6
+          "start": 9.13,
+          "end": 9.2
         },
         {
           "word": "warm",
-          "start": 9.6,
-          "end": 9.94
+          "start": 9.2,
+          "end": 9.55
         },
         {
           "word": "with",
-          "start": 9.94,
-          "end": 10.07
+          "start": 9.55,
+          "end": 9.73
         },
         {
           "word": "just",
-          "start": 10.07,
-          "end": 10.25
+          "start": 9.73,
+          "end": 9.99
         },
         {
           "word": "his",
-          "start": 10.25,
-          "end": 10.39
+          "start": 9.99,
+          "end": 10.15
         },
         {
           "word": "body",
-          "start": 10.39,
-          "end": 10.73
+          "start": 10.15,
+          "end": 10.54
         },
         {
           "word": "heat",
-          "start": 10.73,
-          "end": 11.04
+          "start": 10.54,
+          "end": 10.89
         }
       ]
     },
     {
       "scene": "fit",
-      "start": 11.04,
-      "end": 12.28,
+      "start": 10.99,
+      "end": 12.44,
       "text": "So the walls move closer.",
       "words": [
         {
           "word": "so",
-          "start": 11.04,
-          "end": 11.14
+          "start": 10.99,
+          "end": 11.1
         },
         {
           "word": "the",
-          "start": 11.14,
-          "end": 11.21
+          "start": 11.1,
+          "end": 11.2
         },
         {
           "word": "walls",
-          "start": 11.21,
-          "end": 11.55
+          "start": 11.2,
+          "end": 11.59
         },
         {
           "word": "move",
-          "start": 11.55,
-          "end": 11.72
+          "start": 11.59,
+          "end": 11.78
         },
         {
           "word": "closer",
-          "start": 11.72,
-          "end": 12.28
+          "start": 11.78,
+          "end": 12.44
         }
       ]
     },
     {
       "scene": "turn",
-      "start": 12.28,
-      "end": 14.6,
+      "start": 12.52,
+      "end": 14.87,
       "text": "He can still stand, turn and lie down.",
       "words": [
         {
           "word": "he",
-          "start": 12.28,
-          "end": 12.34
+          "start": 12.52,
+          "end": 12.6
         },
         {
           "word": "can",
-          "start": 12.34,
-          "end": 12.45
+          "start": 12.6,
+          "end": 12.73
         },
         {
           "word": "still",
-          "start": 12.45,
-          "end": 12.66
+          "start": 12.73,
+          "end": 12.98
         },
         {
           "word": "stand",
-          "start": 12.66,
-          "end": 13.29
+          "start": 12.98,
+          "end": 13.55
         },
         {
           "word": "turn",
-          "start": 13.29,
-          "end": 13.71
+          "start": 13.64,
+          "end": 14.03
         },
         {
           "word": "and",
-          "start": 13.71,
-          "end": 13.97
+          "start": 14.03,
+          "end": 14.19
         },
         {
           "word": "lie",
-          "start": 13.97,
-          "end": 14.21
+          "start": 14.19,
+          "end": 14.47
         },
         {
           "word": "down",
-          "start": 14.21,
-          "end": 14.6
+          "start": 14.47,
+          "end": 14.87
         }
       ]
     },
     {
       "scene": "warm",
-      "start": 14.68,
-      "end": 17.27,
+      "start": 14.97,
+      "end": 17.31,
       "text": "Same chilly night. Now he's warm enough to stretch.",
       "words": [
         {
           "word": "same",
-          "start": 14.68,
-          "end": 14.99
+          "start": 14.97,
+          "end": 15.23
         },
         {
           "word": "chilly",
-          "start": 14.99,
-          "end": 15.26
+          "start": 15.23,
+          "end": 15.55
         },
         {
           "word": "night",
-          "start": 15.26,
-          "end": 15.53
+          "start": 15.55,
+          "end": 15.88
         },
         {
           "word": "now",
-          "start": 15.81,
-          "end": 16.1
+          "start": 16.0,
+          "end": 16.22
         },
         {
           "word": "he's",
-          "start": 16.1,
-          "end": 16.23
+          "start": 16.22,
+          "end": 16.34
         },
         {
           "word": "warm",
-          "start": 16.23,
-          "end": 16.46
+          "start": 16.34,
+          "end": 16.55
         },
         {
           "word": "enough",
-          "start": 16.46,
-          "end": 16.68
+          "start": 16.55,
+          "end": 16.69
         },
         {
           "word": "to",
-          "start": 16.68,
-          "end": 16.77
+          "start": 16.69,
+          "end": 16.81
         },
         {
           "word": "stretch",
-          "start": 16.77,
-          "end": 17.27
+          "start": 16.81,
+          "end": 17.31
         }
       ]
     },
     {
       "scene": "size",
-      "start": 17.39,
-      "end": 18.55,
+      "start": 17.42,
+      "end": 18.44,
       "text": "That's the right size.",
       "words": [
         {
           "word": "that's",
-          "start": 17.39,
-          "end": 17.76
+          "start": 17.42,
+          "end": 17.66
         },
         {
           "word": "the",
-          "start": 17.76,
-          "end": 17.84
+          "start": 17.66,
+          "end": 17.76
         },
         {
           "word": "right",
-          "start": 17.84,
-          "end": 18.09
+          "start": 17.76,
+          "end": 17.96
         },
         {
           "word": "size",
-          "start": 18.09,
-          "end": 18.55
+          "start": 17.96,
+          "end": 18.44
         }
       ]
     },
@@ -3323,47 +3318,27 @@
     },
     {
       "scene": "loop",
-      "start": 167.5425,
-      "end": 169.0025,
-      "text": "And to think it all started when...",
+      "start": 167.57,
+      "end": 168.57,
+      "text": "And to think...",
       "words": [
         {
           "word": "and",
-          "start": 167.5425,
-          "end": 167.6525
+          "start": 167.57,
+          "end": 167.9
         },
         {
           "word": "to",
-          "start": 167.6525,
-          "end": 167.7225
+          "start": 167.9,
+          "end": 168.05
         },
         {
           "word": "think",
-          "start": 167.7225,
-          "end": 167.9625
-        },
-        {
-          "word": "it",
-          "start": 167.9625,
-          "end": 168.0625
-        },
-        {
-          "word": "all",
-          "start": 168.0625,
-          "end": 168.1925
-        },
-        {
-          "word": "started",
-          "start": 168.1925,
-          "end": 168.6525
-        },
-        {
-          "word": "when",
-          "start": 168.6525,
-          "end": 169.0025
+          "start": 168.05,
+          "end": 168.57
         }
       ]
     }
   ],
-  "sha256": "040e9b5b02293597414b0a50dc0ec2629139951e404ee9bd9680ed1b8ab18cee"
+  "sha256": "3fa8e2fef7072404dcb852f3bd6482cb36e227b6f5e478205702bc3d1f009d2d"
 }

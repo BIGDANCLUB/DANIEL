@@ -75,19 +75,19 @@ def sfx(put, TL):
     for k in range(3):
         put(HC.thud(55 + k, 600, 0.05), LT(21) + 0.4 + 0.3 * k, 0.3)
     # 人ごみ：ざわざわ
-    put(HC.cheer(2.0, 60) * 0.5, LT(23), 0.25)
+    put(HC.cheer(2.0, 60) * 0.5, LT(25), 0.25)
     # チーム：そろう足音
     for k in range(4):
-        put(HC.thud(65 + k, 150, 0.1), LT(25) + 0.2 + 0.25 * k, 0.3)
+        put(HC.thud(65 + k, 150, 0.1), LT(27) + 0.2 + 0.25 * k, 0.3)
     # お金
-    put(HC.swish(0.4, 70), LT(28) + 0.2, 0.35)
+    put(HC.swish(0.4, 70), LT(30) + 0.2, 0.35)
     # 捕まる：ガシャン
-    put(HC.thud(75, 60, 0.4), LT(29) + 0.6, 0.5)
+    put(HC.thud(75, 60, 0.4), LT(31) + 0.6, 0.5)
     # 国は知らない：書類が消える
-    put(HC.whoosh(0.8, 80), LT(31) + 0.6, 0.35)
+    put(HC.whoosh(0.8, 80), LT(33) + 0.6, 0.35)
     # 完成
-    put(HC.cheer(2.0, 90), LT(32), 0.4)
-    put(HC.whoosh(0.8, 95), LT(35), 0.3)
+    put(HC.cheer(2.0, 90), LT(34), 0.4)
+    put(HC.whoosh(0.8, 95), LT(37), 0.3)
 
 
 class Composer(HC.Composer):

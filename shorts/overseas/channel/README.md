@@ -1,5 +1,7 @@
 # Paws & Plans のチャンネル画像
 
+犬小屋の動画第4版と同じコーギー「A まんまる」で、アイコンとバナーを3案ずつ描き直しました。前の画像と見比べ用の画像は [v1](v1/) に残しています。
+
 おすすめは **[アイコンC](icon_C.png) と [バナーA](banner_A.png)** です。コメント欄では、首をかしげた顔と舌が小さくても目に留まります。チャンネルを開くと、左の設計図と右の赤い犬小屋が並び、動物のために何を作るのかが絵で伝わります。耳の鉛筆と設計図もつながります。
 
 ## アイコンを選ぶ
@@ -41,6 +43,6 @@ python shorts/overseas/channel/make.py
 
 Python 3.10以上、NumPy、Pillow（可変フォント対応）、OpenMPが使えるg++が必要です。作成時はPython 3.13、NumPy 2.5.3、Pillow 13.0.0を使いました。
 
-[動画の部品](../doghouse/)の `look.py` と `raster.cpp` で、`dog.py` のコーギー、`house.py` の小屋、`yard.py` の庭を描きます。動画と同じ描画用ライブラリがなければ、初回に `look.py` が `_work/overseas/lookdev/raster.so` を作ります。書体は `shorts/fonts/` から読みます。鉛筆、図面、切り抜きの処理は [make.py](make.py) にまとめました。画像生成AIは使っていません。
+[動画の部品](../doghouse/)の `look.py` と `raster.cpp` で、`dog.py` と `pup.py` のコーギー、`house.py` の小屋、`yard.py` の庭を描きます。動画と同じ描画用ライブラリがなければ、初回に `look.py` が `_work/overseas/lookdev/raster.so` を作ります。書体は `shorts/fonts/` から読みます。鉛筆、図面、切り抜きの処理は [make.py](make.py) にまとめました。画像生成AIは使っていません。
 
 作り直すときも、アイコンの顔が円に入るか、バナーの顔と文字が中央の枠に入るか、画像の大きさと容量が指定どおりかを自動で調べます。

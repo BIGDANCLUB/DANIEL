@@ -51,6 +51,7 @@ class House:
     flap_length: float = 1
     straw_age: float = 0
     stay: bool = False
+    saw: float | None = None
 
     @property
     def floor(self):
@@ -91,7 +92,15 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         sc.mat(k, "973646", 0.23, 20, warm=0.36)
         for k in ("e95d4e", "ee6853", "e75b48", "ef6651")
     ]
-    shadow = sc.mat("813243", "672b3c", 0.14, 20)
+    if c.saw is not None:
+        boards = [
+            sc.mat(col, "b96441", 0.26, 20, warm=0.36)
+            for col in ("f4af61", "ffc277", "f4ab5d", "fbb56c")
+        ]
+        red = sc.mat("e28849", "974333", 0.87, 20, warm=0.36)
+        shadow = sc.mat("bb6b38", "843f34", 0.14, 20)
+    else:
+        shadow = sc.mat("813243", "672b3c", 0.14, 20)
     roof = sc.mat("307274", "203e52", 0.93, 23)
     zinc = sc.mat("509b98", "284d59", 0.46, 23)
     foot = sc.mat("553d42", "362639", 0.9, 22)
@@ -163,6 +172,10 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         (E - W, E + W, F, min(D, front)),
         (E - W, E + W, U, front),
     ]
+    # Leave the seven boards intact until the travelling kerf reaches the base.
+    closed = c.saw is not None and c.saw < 1
+    if closed:
+        parts.append((E - W, E + W, F, U))
     rng = random.Random(11)
     for a, b, z0, z1 in parts:
         slab(a, b, 0, t, z0, z1, red)
@@ -269,8 +282,39 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
         for a, b, z0, z1 in parts:
             if z1 > z0:
                 slab(a, b, -0.014, t + L, z1, z1 + 0.006, oak if z1 == D else edge)
+    if closed and c.saw > 0:
+        slot = sc.mat("59282a", width=0, lit=1)
+        core = sc.mat("fff9ce", width=0, lit=1)
+        path = [
+            vec(E - W, -0.021, F),
+            vec(E - W, -0.021, U),
+            vec(E + W, -0.021, U),
+            vec(E + W, -0.021, F),
+        ]
+        left = c.saw * (2 * c.doorway + 2 * W)
+        for a, b in zip(path, path[1:]):
+            length = np.linalg.norm(b - a)
+            tip = a + (b - a) * min(left / length, 1)
+            sc.cylinder(a, tip, 0.013, slot)
+            sc.cylinder(a - [0, 0.011, 0], tip - [0, 0.011, 0], 0.005, core)
+            left -= length
+            if left <= 0:
+                break
+        for j in range(13):
+            u = (c.saw * 5 + j * 0.27) % 1
+            chips = tip + vec(
+                0.15 * np.cos(23 * j) * u,
+                -0.018 - u * 0.08,
+                0.145 * np.sin(17 * j) * u - 0.08 * u * u,
+            )
+            box(
+                chips,
+                (0.013, 0.008, 0.039 * (1 - u)),
+                core if j % 2 else oak,
+                rx(j) @ rz(j * 3),
+            )
     # Casing, sill nosing and independent leaves on a head rail
-    for side in [-1, 1]:
+    for side in ([] if closed else [-1, 1]):
         slab(
             E + side * (W + 0.023) - 0.023,
             E + side * (W + 0.023) + 0.023,
@@ -280,7 +324,7 @@ def build(sc, c, at=(0, 0, 0), yaw=0):
             min(front, U + 0.045),
             rim,
         )
-    if front > U:
+    if front > U and not closed:
         slab(E - W - 0.057, E + W + 0.057, -0.038, 0.016, U, min(U + 0.054, front), rim)
         for side in [-1, 1]:
             sc.cylinder(

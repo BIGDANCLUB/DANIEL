@@ -266,33 +266,62 @@ def change(r, q, k):
     return r
 
 
+def tucked():
+    from pup import DOG_STYLE
+
+    r = pose("curl")
+    if DOG_STYLE != "NOW":
+        r.head += vec(0.013, 0.05, 0.035)
+        r.axes = (*r.axes[:2], rz(2.57 - pi) @ rx(0.88) @ ry(0.17))
+    return r
+
+
 def blocking(t, c, house):
     def local(r, x, y, yaw=pi, z=None, support=None):
         return r, house + vec(x, y, c.bed if z is None else z), yaw, support
 
     if t < 5.92:
-        # The wooden box is still on the ground. Step up onto its thin base.
+        if t < 3.0:
+            return
+        if t >= 5.17:
+            # Reverse angle once all four paws have crossed the threshold.
+            r = pose("sit")
+            r.wag = sin(15 * t)
+            animate(r, t, nod=0.095, tilt=0.17 * ease(t, 5.17, 5.67))
+            return local(r, 0, 0.181)
+        radius = 0.49
+        arc = radius * pi / 2
+        lead = 0.842
+        length = lead + arc + 0.544
+
+        def entrance(d):
+            if d < lead:
+                return vec(-radius - lead + d, -0.66, 0), -pi / 2
+            a = min(pi / 2, (d - lead) / radius)
+            return (
+                vec(
+                    -radius * (1 - sin(a)),
+                    -0.17 - radius * cos(a) + max(0, d - lead - arc),
+                    0,
+                ),
+                a - pi / 2,
+            )
+
         def floor(y):
             return c.floor * ease(y, -0.106, 0)
 
-        r, p, a = travel(
-            lambda d: (vec(0, -0.67 + d, 0), 0),
-            1.314 * ease(t, 0.19, 3.56),
-            1.314,
-            floor,
-        )
-        r.head[2] -= 0.075 * between(t, 0.81, 2.79)
-        r.wag = 0.84 * sin(11 * t)
-        if t > 3.56:
-            r = change(pose(), pose("down"), ease(t, 3.67, 4.73))
-        animate(
-            r,
-            t,
-            look=0.54 * cos(2.62 * t) * (1 - between(t, 0.68, 2.8)),
-            sleep=ease(t, 4.63, 5.43),
-        )
+        u = (t - 3) / 2.17
+        d = length * (u - 0.09 * sin(2 * pi * u))
+        r, p, a = travel(entrance, d, length, floor, cycle=0.35)
+        r.head[2] -= 0.085 * between(p[1], -0.62, 0.23, 0.21)
+        r.wag = 0.89 * sin(t * 14)
+        animate(r, t, look=-0.22 * (1 - ease(t, 3.59, 4.13)))
         return local(
-            r, 0, p[1], 0, p[2], lambda v: c.floor * (v[:, 1] + p[1] >= 0) - p[2]
+            r,
+            *p[:2],
+            a,
+            p[2],
+            lambda v: c.floor * ((v @ rz(a).T)[:, 1] + p[1] >= 0) - p[2]
         )
     if t < 11.39:
         # A hard landing, then a second, cushioned attempt.
@@ -395,7 +424,7 @@ def blocking(t, c, house):
         r.paws[1, -1][2] += 0.0235 * tap
         r.head[2] -= 0.047
         cold = between(t, 53.79, 57.97, 0.41)
-        r = change(r, pose("curl"), cold)
+        r = change(r, tucked(), cold)
         r.blink = 0.43 * cold
         animate(shake(r, t, cold), t, nod=-0.53 * (1 - cold), look=0.61 * (1 - cold))
         r.head[2] += 0.029 * cold
@@ -424,7 +453,7 @@ def blocking(t, c, house):
             paw[1] += 0.10 * dig * sin(t * 18) * side
             paw[2] += 0.066 * dig * (0.53 + 0.47 * cos(t * 18) * side)
         if t >= 60.45:
-            r = change(pose(), pose("curl"), ease(t, 60.45, 61.38))
+            r = change(pose(), tucked(), ease(t, 60.45, 61.38))
         animate(r, t, nod=-0.58 * dig, sleep=ease(t, 61, 61.62))
         return local(r, *p[:2], yaw)
     if t < 69.96:
@@ -495,6 +524,11 @@ def blocking(t, c, house):
             ):
                 point[:] = R @ point + base
             curled.axes = tuple(R @ axis for axis in curled.axes)
+            from pup import DOG_STYLE
+
+            if DOG_STYLE != "NOW":
+                curled.head += vec(0.021, -0.013, 0.061)
+                curled.axes = (*curled.axes[:2], rz(2.63) @ rx(1.06) @ ry(0.21))
             change(r, curled, ease(t, 94.76, 95.54))
             r.ears = ((0.43, 0.28), (0.46, 0.22))
         return r, pos, a, s
@@ -516,7 +550,7 @@ def blocking(t, c, house):
         return r, pos - vec(0.403, 0, 0), a, s
     if t < 129.58:
         tight = ease(t, 110.63, 112.21) * (1 - ease(t, 116.77, 117.98))
-        r = change(pose("down"), pose("curl"), tight)
+        r = change(pose("down"), tucked(), tight)
         r.blink = 0.32 * tight
         r.head[2] += 0.05 * between(t, 119, 124.42, 0.63)
         animate(
@@ -545,6 +579,7 @@ def blocking(t, c, house):
             + 0.031 * pulse(t, 142.08, 0.22)
         )
         r.shoulder[2] -= 0.026 * k
+        r.head[2] += 0.010 * k
         r.tongue = 0.53 * pulse(t, 141.46, 0.24) + (
             0.82 + 0.30 * sin(20 * t)
         ) * between(t, 146.09, 148.88, 0.23)

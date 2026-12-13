@@ -1,162 +1,102 @@
-# DH-001　犬小屋の動画　第3版
+# DH-001 第4版　木箱から犬小屋へ
 
-[声つき下書き](../../../_work/overseas/out/DH-001_v3_animatic.mp4)　[本番](../../../_work/overseas/out/DH-001.mp4)　[720版](../../../_work/overseas/out/DH-001_720p.mp4)　[題名案と概要欄](DESCRIPTION.md)
+[コーギーの比較](../../../_work/overseas/doghouse_look2/candidates.png) ・ [ハムスターと並べた絵](../../../_work/overseas/doghouse_look2/with_hamster.png) ・ [題名と概要欄](DESCRIPTION.md) ・ [第3版の記録](../../../_work/overseas/doghouse_v4/v3/REPORT.md)
 
-声は169.2秒、560語です。屋根と敷居も残しました。本番は1080×1920、毎秒30コマ、81.29 MBです。720版も書き出し、音と絵を確認しました。
+## 完成動画
 
-## 出だしと山場
-
-- **0.00〜5.99秒が伏線です。** コーギーが大きな木箱の中央から入ります。正面に赤丸は出しません。3.04秒から屋根がよけ、広さが見えます。中央の入口と広すぎる部屋を一度に覚えてもらうためです。
-- **110.27〜148.85秒が風の山場です。** 完成した小屋を見せ、「perfect」のあとに約0.45秒置きました。113.08秒から冒頭と同じ向きで見せ、114.28〜115.71秒で初めて中央の入口に赤丸を付けます。全体で38.58秒です。
-- 風向きが変わる夜と幕がめくれる場面を別々にしました。131.30秒から自作の青い図面が出ます。犬が曲がる道と風が直進する道を比べやすいように、図面と小屋の向きと大きさをそろえました。実物の設計図の寸法は示していません。
-- 156.40秒からは、今ある小屋でできる工夫を三つ見せます。最後は「And to think it all started when…」から最初の「Our corgi trots…」へ、同じ庭の音と木箱の絵でつなぎます。
-
-## どこで何が変わるか
-
-動画の頭を0とした秒数です。場面の境は声に合わせた目安です。名前は本番で黄色の文字が出始めた時刻です。途中の手が少しだけ役に立つところも分けました。
-
-|項目|困る絵|直す|解決の絵|名前|
-|---|---|---|---|---|
-|1 広さ|5.99〜11.04 青い部屋でふるえる。光は体の周りだけ|11.04〜12.38 壁が寄る|12.38〜17.39 立ち、回り、伏せる。同じ夜に光が広がり、足を伸ばす|17.40 THE RIGHT SIZE|
-|2 床上げ|18.68〜23.28 床にしみが広がり、片足を上げる|23.28〜26.37 ブロックで持ち上げる。24.47秒から寸法|26.37〜29.43 水と空気が下を通り、乾いた板に伏せる|29.43 RAISED FLOOR|
-|3 屋根|30.27〜33.40 水がたまり、32.92秒で頭にぽたり|33.40〜34.96 屋根を傾け、ひさしを出す|34.96〜37.41 後ろへ水が流れ、犬は入口でぬれない|37.43 SLOPED ROOF|
-|4 寝床の最初の手|38.51〜40.08 硬い床で頭を上げる|40.08〜41.0 毛布を広げる|41.0〜42.01 目を閉じ、いったん落ち着く|なし|
-|4 寝床|42.01〜49.00 雪まみれで入る。毛布がぬれて凍り、前足でたたく|49.00〜52.47 毛布を出し、乾いたわらを厚く入れる|52.47〜55.41 掘って回り、橙色の光の中でもぐって眠る|55.43 STRAW BED|
-|5 敷居|56.74〜59.42 雪にわらの道が残り、床板が見える|59.42〜60.18 低い敷居を付ける|60.18〜62.86 またいでもわらは中に残る。あごものせる|62.87 DOOR SILL|
-|豆知識|63.96〜68.67 得意顔のコーギー。ウェールズで牛を追った犬の話|—|—|なし|
-|6 水|68.67〜72.42 金属の器に氷。なめかけて引く|72.42〜75.62 電気で温める樹脂の器に替え、地面をはう管でコードを守る|75.62〜78.81 雪の中で飲める。こまめに確認|78.83 HEATED BOWL|
-|7 断熱|80.26〜82.96 橙色の矢印が外へ抜け、犬が丸まる|82.96〜86.35 壁と床に発泡板を入れて木で覆う|86.35〜88.08 矢印が戻り、犬が体をゆるめる|88.10 INSULATION|
-|8 通気|89.21〜94.12 息がこもり、壁に水滴。92.82秒で鼻にぽたり。すみに黒い点|94.12〜97.11 高い所に穴を開け、雨よけを付ける|97.11〜98.79 白い粒が抜けて壁が乾く|98.80 AIR VENT|
-|9 掃除|99.87〜104.25 小さな入口から手袋を伸ばしても奥の汚れに届かない|104.25〜106.28 蝶番で屋根を開き、棒で支える|106.28〜109.26 上からわらを替え、犬が飛び込む|109.27 HINGED ROOF|
-|10a 向き|113.08〜117.73 中央の入口から風と雪が寝床に直行|117.73〜119.39 小屋を回す|119.39〜120.68 風が横を通り、ひと眠り|なし|
-|10b 幕|120.68〜123.19 夜に風が逆向きになり、鼻先に当たる|123.19〜125.09 中央で割れた柔らかい幕を下げる|125.09〜127.24 鼻で押して通り、後ろで幕が戻る。吹き込む雪は少し減る|127.27 DOOR FLAP|
-|10c 風よけ|127.80〜131.30 幕が浮くと、すぐ後ろの寝床まで風が届く|131.30〜139.08 図面で二部屋を見せ、入口を端へ。仕切りで短い廊下を作る|139.08〜147.69 犬は角を曲がって眠る。同じ風の大半は直進して奥の壁へ|147.70 THE WINDBREAK|
-|11 夏|148.85〜151.88 屋根に熱のゆらめき。犬が舌を出す|151.88〜154.04 木陰に移し、幕を外す|154.04〜155.40 風が通り、入口で昼寝|155.43 SUMMER SHADE|
-|12 今日できること|156.40〜157.94 入口が中央なら|157.94 向きを変える、159.82 幕を下げる、160.69 毛布を乾いたわらに替える|162.78までに三つを短く再演|157.97 TURN IT AWAY、159.83 HANG A FLAP、160.70 USE DRY STRAW|
-|13 氷点下|162.78〜164.38 雪の夜にふるえる|164.38〜165.84 家の中へ呼ぶ|165.84〜167.54 明るい玄関に入る|162.80 BELOW FREEZING、164.40 BRING HIM IN|
-|終わり|167.54〜169.20 言いかけて冒頭の木箱へ|—|—|なし|
-
-## 英語台本の全文
-
-Our corgi trots through a door cut smack in the middle of a huge wooden box. There. A doghouse!
-
-Then the first frost hits. He's shivering. All that space is hard to warm with just his body heat. So the walls move closer. He can still stand, turn and lie down. Same chilly night. Now he's warm enough to stretch. That's the right size.
-
-But rain soaks the ground. Moisture creeps up through the boards. Cold paws! Up it goes on blocks, at least two inches, about five centimeters. Water passes underneath. Air dries the boards. Down he goes. That's a raised floor.
-
-But rain pools on top. A seam leaks. Bullseye. Tilt it back. Extend the front. Water runs off behind him. Dry doorstep! That's a sloped roof.
-
-Try sleeping on those hard boards. Let's give him our softest blanket. Better! Until he comes in covered in snow. It melts and soaks right through. Overnight it freezes solid. Hear that? He's huddled in the corner. Out comes the blanket. In goes a deep layer of dry straw. He digs, spins, burrows in and falls asleep. That's his straw bed.
-
-But every trip outside leaves a golden trail. Add a low lip. He steps over. Straw stays in. Instant chin rest! That's the door sill.
-
-By the way, Welsh farmers bred corgis to herd cattle. Tough little legs. Still need dry beds!
-
-By morning his water is frozen. His tongue nearly sticks to the metal! Switch to plastic with an electric heater. A tube protects the cord. Snow everywhere. He can drink! Check the water often. That's his heated bowl.
-
-But warmth slips through thin boards. He curls tighter. Foam goes along the walls and floor, covered with wood so he can't chew the foam. Heat stays in. He unwinds. That's insulation.
-
-Now the boards fit so tightly that his breath collects in beads. Drip! Even mold. So we open a little hole up high under a rain hood. Moisture escapes. The walls dry. That's the air vent.
-
-Replace damp or dirty straw. That tiny doorway leaves the back out of reach. So the lid swings up. A rod holds it. Old straw out, fresh straw in. In he dives! That's a hinged roof.
-
-There. Absolutely perfect. Then comes the winter wind. Remember that door in the middle? Snow flies straight into bed!
-
-Turn the house away from the wind. Listen. Quiet. Until the wind shifts overnight. Right up his nose!
-
-Hang a soft split curtain. He nudges through. A little better. That's the door flap. But every time it lifts, cold air finds his bed right behind it.
-
-Look at these plans from an animal welfare group. Two rooms! Move the door to the edge. A dividing wall makes a short hall. Follow those paws down the hall, around the corner and into bed.
-
-Same gust, straight down the hall. Most of the wind hits wood. Those ears don't even twitch. That's the windbreak.
-
-Summer sun scorches the roof. He's panting. Find a tree. Off comes the flap. A breeze. A nap. Summer shade.
-
-Got a door in the middle? Today, face it away from winter winds, hang a flap, and trade that blanket for dry straw.
-
-But when it drops below freezing, bring your dog indoors. His best doghouse is yours.
-
-And to think it all started when...
-
-## 声と音
-
-[第2版の声](../../../_work/overseas/voice/Orus_v2.wav)と語ごとの時刻を残してから、Gemini TTS の Orus で9段落を収録しました。原稿と合わない段落は録り直し、音程を変えずに速さと間を調整しました。毎分約199語です。「完璧」のあとと風よけを見せるところに少し長く間を取りました。
-
-[完成した声](../../../_work/overseas/voice/Orus.wav)を原稿なしで[書き起こした結果](../../../_work/overseas/voice/master_asr.txt)は、大文字と小文字、句読点、doorsill と door sill の表記をそろえると560語すべて一致しました。[語ごとの時刻と音声の照合用の値](timing.json)も残しました。
-
-BGMはありません。雨、風、わら、蝶番、足音、水を飲む音などを波形と雑音から合成しました。頭と鼻のしずくは32.94秒と92.81秒、凍った毛布は46.83秒と47.29秒、器の氷は70.60秒と71.22秒に合わせました。話している間は環境音を最大8 dB、効果音を最大3 dB下げ、文の終わりでは効果音を切りました。[音を入れた時刻](../../../_work/overseas/final_v3/cues.json)
-
-## 参考にしたこと
-
-2本目の自動字幕を最後まで読み、出だしで見せた入口に後から意味を持たせる順番を取り入れました。参考動画の絵、人物、看板、字幕、音は使っていません。犬と庭はこれまでの3Dモデルです。
-
-事実の範囲は[確認表](FACTS.md)に合わせました。コーギーと牛の話は[ウェールズの犬種紹介](https://www.wales.com/about/welcome-wales/welsh-dog-breeds)、氷点下で屋内に入れることや水入れは[米国デラウェア州の動物福祉局](https://animalservices.delaware.gov/detail/40)、毛布の湿気と凍結は[ミシガン・ヒューメイン](https://michiganhumane.org/keeping-pets-safe-during-cold-weather/)でも確認しました。
-
-## 下書きで確認したこと
-
-540×960、毎秒15コマ、2,538コマです。映像と音声はどちらも169.2秒でした。下書きから2秒ごとに抜いた85枚を全部見ました。
-
-[0〜38秒](../../../_work/overseas/out/v3_animatic_sheet_01.jpg)　[40〜78秒](../../../_work/overseas/out/v3_animatic_sheet_02.jpg)　[80〜118秒](../../../_work/overseas/out/v3_animatic_sheet_03.jpg)　[120〜158秒](../../../_work/overseas/out/v3_animatic_sheet_04.jpg)　[160〜168秒](../../../_work/overseas/out/v3_animatic_sheet_05.jpg)
-
-- 屋根から頭に落ちるしずく、硬い床にあごが当たるところ、飛び込み、幕が戻るところは短いので、間のコマも見ました。水入れの管は低く寝かせ、地面を横切って奥へ曲がる向きにしました。長い黒線が空に伸びて見えないよう、管が覆う手前だけコードを描きます。
-- 104秒で手袋の上に屋根が戻ってしまい、赤丸が白い屋根に残りました。汚れが見える時間を延ばし、先に赤丸を消しました。130秒はカメラを早めに上げて犬の顔を見せ、156秒はあごをのせたまま眠るようにしました。復習の矢印の始点も黄色の文字から離しました。[修正後のコマ](../../../_work/overseas/structure/corrections.png)
-
-## 本番で確かめたこと
-
-|ファイル|大きさ|長さとコマ数|容量|音量|真のピーク|
+|動画|大きさ|容量|映像と音声の長さ|音量|真のピーク|
 |---|---|---|---|---|---|
-|[DH-001.mp4](../../../_work/overseas/out/DH-001.mp4)|1080×1920|169.200秒、5,076コマ|81,285,938バイト|−14.1 LUFS|−1.9 dBTP|
-|[DH-001_720p.mp4](../../../_work/overseas/out/DH-001_720p.mp4)|720×1280|169.200秒、5,076コマ|40,736,711バイト|−14.1 LUFS|−1.9 dBTP|
+|[本番](../../../_work/overseas/out/DH-001.mp4)|1080 × 1920|85,141,113 バイト|168.800 秒|−14.1 LUFS|−1.9 dBTP|
+|[720版](../../../_work/overseas/out/DH-001_720p.mp4)|720 × 1280|43,250,406 バイト|168.800 秒|−14.1 LUFS|−1.9 dBTP|
 
-- **映像と音声**　両方とも libx264、yuv420p、毎秒30コマ、faststartです。音声はAAC、48 kHz、ステレオ、指定192 kbpsです。ffprobeで映像と音声の長さの一致、各コマの時刻に抜けや重複がないことを確認しました。音量と真のピークは書き出した動画からebur128で測りました。元の音とAACを1秒ずつ比べた相関は、左右とも最低0.9974以上です。[本番の仕様](../../../_work/overseas/final_v3/DH-001_probe.json)／[音量](../../../_work/overseas/final_v3/DH-001_levels.txt)／[720版の仕様](../../../_work/overseas/final_v3/DH-001_720p_probe.json)／[音量](../../../_work/overseas/final_v3/DH-001_720p_levels.txt)
-- **文字**　[全5,076コマの検査](../../../_work/overseas/final_v3/text.json)で、560語の順番と各コマの字幕が一致しました。Figtree 900の1語ずつの表示です。文字がいちばん大きくはずむ時も、画面の端を越えたり、犬の顔にかかったりしたコマはありません。表示は最低2コマです。
-- **突き抜けと足のすべり**　毎秒30コマで、犬の表面と壁、床、入口、仕切り、幕、毛布、器のふち、氷、支え棒と屋根などを調べました。0.1 mmを超える突き抜けは0件です。カットが替わる所を除き、続けて地面に着いた足の水平のずれは1コマあたり最大0.027 mm未満でした。飲むときに舌先が液体の水に入る動きはそのまま残しました。[検査結果](../../../_work/overseas/final_v3/verified.log)／[各コマの数値](../../../_work/overseas/final_v3/contact30.json)
-- **順番**　全コマで小屋の設定も調べました。幕を下げる場面まで幕は出ず、入口を動かす場面まで入口は中央で仕切りはありません。掃除の時も断熱と通気口は残っています。
-- **容量**　元の素材と旧版も含む作業フォルダ全体は約7.43 GBで、20 GB以内です。前の声と今回の声はそれぞれの時刻表にある照合用の値と一致しました。
+毎秒30コマ、計5,064コマです。第3版の[本番](../../../_work/overseas/out/DH-001_v3.mp4)と[720版](../../../_work/overseas/out/DH-001_v3_720p.mp4)は先に改名し、元のファイルとSHA-256が一致することを確認しました。第1版も残しています。
 
-### 1秒ごとの絵を見た結果
+## コーギー
 
-本番の0〜169秒を1秒ごとに抜き、9枚の一覧にした170コマを全部見ました。字幕の切れや、字幕で顔や大切な動きが隠れる所は見つかりませんでした。
+[A まんまる](../../../_work/overseas/doghouse_look2/A_sheet.png)を選びました。横からも手前の目の光が見え、あごをのせるとほおが前足にかぶります。ハムスター A と並べても、丸いほおと小さな口のバランスが近い案です。[B 子犬顔](../../../_work/overseas/doghouse_look2/B_sheet.png)は一番大きな目と短い鼻先、[C ふわふわ](../../../_work/overseas/doghouse_look2/C_sheet.png)は明るい毛色と多めの毛の房が特徴です。
 
-|一覧の秒数|目で見てわかったこと|
+- A は頭の横半径を 121 mm から 150 mm に、目の横半径を 22 mm から 36 mm にしました。黒目の光は大小3点です。白い鼻筋を丸く、胴を太く、足先を丸くし、ほお・胸・おしりに毛の房を付けました。首輪と札も体に合わせました。
+- まばたき、鼻と耳の小さな動き、首の傾き、しっぽの振り、頭の伸び縮みを重ねました。笑うと目を細めて舌を出し、驚くと耳を立て、寒いとまゆを下げます。寝床のアップと真上からの絵は別々に頭を起こし、寝顔が胴や首輪の陰に入らないようにしました。
+- 入口・毛布のすみ・仕切りのそばと水入れで、頭を大きくした分だけ位置や高さを調整しました。風の山場は第3版と同じ 110.27〜148.85 秒です。静まった瞬間にカメラを下げ、風向きが変わると真上に戻し、風が壁に当たった後は寝顔に寄ります。
+
+## 文の変更すべて
+
+|場所|第3版|第4版|
+|---|---|---|
+|冒頭|Our corgi trots through a door cut smack in the middle of a huge wooden box. There. A doghouse!|Even a big wooden box, once you cut a door in the middle, is already a doghouse.|
+|最初の問題|Then the first frost hits.|But then the first frost hits.|
+|最後|And to think it all started when...|And to think...|
+|概要欄の最初|Our corgi has a wooden box big enough to stretch out in and a door right in the middle.|Even a big wooden box, once you cut a door in the middle, is already a doghouse. But then the first frost hits, and our corgi is shivering.|
+
+最初の木箱を正面から見せ、2.13〜2.84 秒に中央を切り、犬が入ったところで 4.36 秒にきらめきを入れます。4.98 秒の But で初霜の夜です。167.57 秒の And to think... で入口のない箱に戻ります。台本内の日本語の絵の指示も、冒頭2行を「大きな箱のまん中からコーギーが入る。」「上から見ると広々。」から「大きな木箱のまん中に入口を切る。」「コーギーが入って、きらり。」に変更しました。話の順番と残りの文はそのままです。題名、注意書き、ハッシュタグは保ちました。画面に出す寸法は床上げの「2 in+」「5 cm+」だけです。[事実と注意書きの基準](FACTS.md)
+
+## 声と効果音
+
+[冒頭の63語](../../../_work/overseas/voice/00-06_f6e7916_0.txt)と[最後の3語](../../../_work/overseas/voice/69-69_57873d2_1.txt)だけを以前と同じ Gemini TTS の Orus で収録しました。最後は前の文の高さに近い2回目を選びました。音程を保って速さを調整し、PocketSphinx で[語の時刻](timing.json)を取り直しました。第3版の音声の 18.64〜167.51 秒はサンプル単位で同じです。24 kHz で、先頭を0とした 447,360 以上 4,020,240 未満の範囲です。
+
+[全編を原稿なしで書き起こした結果](../../../_work/overseas/voice/master_asr.txt)は、大文字・句読点と複合語の表記をそろえると、全555語が台本と一致しました。[声の測定記録](../../../_work/overseas/doghouse_v4/voice.log)では、冒頭と続く段落が毎分202語と197語、実効値 −17.09 と −17.11 dBFS、音高の中央値が134 と129 Hzです。屋内へ呼ぶ文と言いかけは毎分188語と146語、−17.10 と −16.87 dBFS、153 と147 Hzでした。言いかけにはループ前の間を含めています。
+
+BGM はありません。[効果音の時刻](../../../_work/overseas/doghouse_v4/cues.json)は新しい声と動きから作り直しました。冒頭では木をひく音を5回、切り終わりに木の音、犬が振り返るところに短いきらめきの音を入れました。全編の着地音は132回です。
+
+## 数値で確かめたこと
+
+- [1080版の仕様](../../../_work/overseas/doghouse_v4/DH-001_probe.json)・[音量](../../../_work/overseas/doghouse_v4/DH-001_levels.txt) ／ [720版の仕様](../../../_work/overseas/doghouse_v4/DH-001_720p_probe.json)・[音量](../../../_work/overseas/doghouse_v4/DH-001_720p_levels.txt)　どちらも H.264、yuv420p、BT.709、faststart、AAC 48 kHz ステレオです。ffprobe で映像、音声、動画全体の長さが一致し、表示時刻に抜けも重複もないことを確認しました。音量と真のピークは完成した各動画から ebur128 で測定しました。圧縮前の音とAACを1秒ごとに比べた相関は、左右とも最低0.9981でした。
+- [字幕の検査](../../../_work/overseas/doghouse_v4/text.json)・[重なりの検査](../../../_work/overseas/doghouse_v4/review.log)　全5,064コマで台本の順と表示語が一致しました。Figtree 900 で、白い字幕は1語ずつ、白い見出しと黄色の名前は基本85 pxです。犬小屋の字幕だけ、語の始まりを前後に調整して最低3コマを確保しました。555語のうち113語が3コマです。文字がいちばん大きくはずむときの範囲で、画面外へのはみ出し、文字どうしの重なり、耳を含めた頭との重なりは0件でした。
+- [突き抜けと足のずれ](../../../_work/overseas/doghouse_v4/verified.log)・[全コマの数値](../../../_work/overseas/doghouse_v4/contact30.json)　犬の表面と壁、敷居、床、屋根、仕切り、幕、毛布、器、氷の位置と、屋根の支え棒と周囲のすきまを調べました。0.1 mmを超える突き抜けは0件です。器のふちとの最小のすきまは4.24 mm、氷は4.74 mmです。舌先が液体の水に入る動きは残しました。カットの切り替えを除き、着地した足の水平のずれは1コマあたり最大0.027 mm未満でした。
+- [モデルの検査](../../../_work/overseas/doghouse_v4/rig_tests.json)　NOW、A、B、Cで歩行、伏せ、幕を押す動きなど15種類を各3時点で組み立て、頂点の数値と面の番号を検査しました。全編の描画と接触検査を行ったのはAです。冒頭、水、廊下、最後などから[24コマ](../../../_work/overseas/doghouse_v4/repro.log)を再描画し、保存した字幕合成前の画像と全画素が一致することも確認しました。
+
+## 書き出した映像の確認
+
+1080版を復号し、0〜168秒を1秒ごとに抜き出した169コマで、字幕、顔、物の前後、ナレーションの内容と動きを見比べました。
+
+|秒|確認したこと|
 |---|---|
-|[0〜19秒](../../../_work/overseas/out/final_sheet_01.jpg)|大きい箱の正面に中央の入口。犬の周りにしか届かなかった光が、壁を寄せた後は部屋に広がる。|
-|[20〜39秒](../../../_work/overseas/out/final_sheet_02.jpg)|足元のしみが消え、33秒で頭にしずく。傾けた後は水が後ろへ落ちる。|
-|[40〜59秒](../../../_work/overseas/out/final_sheet_03.jpg)|赤い毛布が暗くぬれて青く凍る。わらの中では丸く眠り、外に出ると雪にわらが残る。|
-|[60〜79秒](../../../_work/overseas/out/final_sheet_04.jpg)|敷居でわらが止まり、63秒であごをのせる。75秒で管が雪の上を曲がり、77秒で犬が飲む。|
-|[80〜99秒](../../../_work/overseas/out/final_sheet_05.jpg)|発泡板が木で隠れ、熱の矢印が戻る。水滴と黒い点が消え、通気口から湿気が抜ける。|
-|[100〜119秒](../../../_work/overseas/out/final_sheet_06.jpg)|104秒で手袋と奥の汚れの間に距離がある。屋根を開けて交換したあと、115秒で中央の入口に赤丸が出る。|
-|[120〜139秒](../../../_work/overseas/out/final_sheet_07.jpg)|風向きが変わり、幕が戻っても裾から風が届く。図面から小屋に移り、斜路と入口がそろって端へ動く。|
-|[140〜159秒](../../../_work/overseas/out/final_sheet_08.jpg)|足跡は角を曲がり、風の矢印はまっすぐ進んで奥で止まる。木陰ではあごをのせて眠る。|
-|[160〜169秒](../../../_work/overseas/out/final_sheet_09.jpg)|幕とわらの復習のあと、氷点下で屋内へ。最後は同じ木箱の正面に戻る。|
+|[0〜19](../../../_work/overseas/out/dh_final_sheet_01.jpg)|中央に入口ができ、入った犬が振り返ってから夜に切り替わります。壁を寄せた後も中で立つ、回る、伏せる、伸びる動きが見えます。|
+|[20〜39](../../../_work/overseas/out/dh_final_sheet_02.jpg)|ぬれた床とブロック、水が抜ける向き、屋根の水滴が頭に当たる瞬間、傾けた後の流れを確認しました。寸法の2段は足に重なりません。|
+|[40〜59](../../../_work/overseas/out/dh_final_sheet_03.jpg)|赤い毛布がぬれて青く凍り、わらに替わります。掘るときは目が見え、丸まると目を閉じます。外へ出ると散ったわらが残ります。|
+|[60〜79](../../../_work/overseas/out/dh_final_sheet_04.jpg)|敷居を越えてからあごをのせます。氷に近づいて離れる舌、保護管、液体の水を飲む動きを順に確認しました。|
+|[80〜99](../../../_work/overseas/out/dh_final_sheet_05.jpg)|熱の逃げる壁を赤丸で示し、断熱材に内張りを重ねます。水滴が顔に当たり、通気口が開きます。字幕が左へ動く所も読めます。|
+|[100〜119](../../../_work/overseas/out/dh_final_sheet_06.jpg)|手の届かない奥、開く屋根、支え棒が見えます。雪が中央を抜ける絵から小屋の向きを変える絵につながります。|
+|[120〜139](../../../_work/overseas/out/dh_final_sheet_07.jpg)|風向きの変化、鼻で押す幕、図面、端に移る入口を確認しました。廊下を歩く犬の両目が真上から見えます。|
+|[140〜159](../../../_work/overseas/out/dh_final_sheet_08.jpg)|足あとと風が分かれ、壁で風が曲がり、眠る顔に寄ります。夏の木陰と、幕を外した入口での昼寝から冬の振り返りへ切り替わります。|
+|[160〜168](../../../_work/overseas/out/dh_final_sheet_09.jpg)|すぐにできる工夫の後で、氷点下では屋内へ入れるよう呼びかけ、犬も家へ向かいます。最後の木箱に入口はありません。|
 
-## まだ気になる所
+[冒頭33コマ](../../../_work/overseas/out/dh_opening_sheet.jpg)と[前後をつないだ25コマ](../../../_work/overseas/out/dh_loop_sheet.jpg)は0.25秒刻みで最も近いコマを使いました。[横顔など24コマ](../../../_work/overseas/out/dh_side_sheet.jpg)は頭の位置から大きく切り出し、目と鼻の離れ方、耳と入口、真上からの目の光、丸まった寝顔を見ました。
 
-- 短い語のうち70語は2コマだけの表示です。声に合わせて1語ずつ切り替えるため、無音で字幕だけを追うと速く感じる所があります。
-- 水入れの接写では胴の後ろが画面の左に出ます。氷、舌先、器のふちを大きく見せるためです。管の経路は少し引いた75秒の絵で見せました。
-- 図面や風の矢印は仕組みを伝えるために簡単に描きました。風の量を測ったものではありません。犬の大きさや気候で条件が変わることと、氷点下では屋内へ入れることを概要欄にも書きました。
+### 確認中に直した所
 
-## 作り直し方
+- 全編を描き直したうえで、[339コマ](../../../_work/overseas/doghouse_v4/revised.json)を差し替えました。冒頭に一度こちらを見るしぐさを加え、飲むときはカメラを器側に回しました。127秒台の DOOR FLAP の文字と耳の範囲が3コマ重なったので、絵を少し下げました。器を囲む赤丸も早めに消しました。
+- 初回の書き出しでは、廊下を真上から見ると目が細い線に見えました。掘る所と廊下で頭を起こす動きに変え、最後の振り返りを含めて[289コマ](../../../_work/overseas/doghouse_v4/polish.json)を描き直しました。わらの赤丸は犬が通った後に出し、断熱の赤丸は壁に寄せて細くしました。
 
-保存済みの声を使う場合は、リポジトリの先頭から次のように実行します。Python、NumPy、Pillow、g++、OpenMP、FFmpeg、ffprobe を使います。
+### まだ気になる所
+
+- 胸を張るときは入口の上枠に耳の先が少し隠れます。幕を押すときと家へ戻るときは背中を見せます。水の接写は氷と舌先を大きく見せるため、胴の後ろが画面の左へ出ます。
+- 短い語は最短0.1秒です。無音で字幕だけを追うと速い所があります。声は原稿なしの書き起こしと音高・速さ・音量で確認しました。聞き比べによる声質の評価はしていません。
+- 接触検査は主要な面と部品を対象にしています。わら1本ずつや雪の粒までは判定していません。図面と風の矢印は仕組みを示す略図です。気候や犬に応じて寸法が変わること、氷点下では屋内に入れることを概要欄にも残しました。
+
+## チャンネル画像とハムスター
+
+- [アイコン3案](../channel/preview_icons.png)とバナーの[A 設計図](../channel/preview_banner_A.png)、[B 夏の庭](../channel/preview_banner_B.png)、[C 間取り](../channel/preview_banner_C.png)を同じコーギーで描き直しました。旧画像10枚は先に [v1](../channel/v1/) に移し、移動の前後でハッシュが一致しました。アイコンBでは入口を広くし、Cでは鉛筆の先まで見えるよう角度を調整しました。バナーCの寝顔は風よけの場面に合わせました。
+- [チャンネル画像の検査](../../../_work/overseas/doghouse_v4/art.log)では、800 × 800の丸い枠に両耳が入り、2560 × 1440の中央1235 × 338に顔と文字が入りました。48 pxの丸い表示と、テレビ、パソコン、スマホでの切り抜きも確認しました。小さくても舌と首の傾きが分かるアイコンCと、設計図から完成までを見せるバナーAがおすすめです。
+- ハムスター側のファイルは変更していません。HM-002の42.00秒（0始まりで1260番）を `finish_hm.py` の `draw` と `captions` で再描画し、[保存してある本番画像と比較](../../../_work/overseas/doghouse_v4/hamster.log)しました。字幕を含めて1080 × 1920の全画素が一致しました。
+
+## 作り直しと中断からの再開
+
+保存済みの声を使う場合はリポジトリの先頭から実行します。Python、NumPy、Pillow、g++、OpenMP、FFmpeg、ffprobe を使用します。
 
 ```bash
 cd shorts/overseas/doghouse
-export OPENBLAS_NUM_THREADS=1 OMP_THREAD_LIMIT=1
+export OPENBLAS_NUM_THREADS=1 OMP_THREAD_LIMIT=1 PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD/../../../_work/overseas/doghouse_v4"
 python mix.py
-python film.py --width 540 --fps 15 --jobs 4 --resume --compose
-python proof.py 30 --jobs 2 --resume
-```
-
-2秒ごとの下書きを全部見たら、本番を作ります。
-
-```bash
 python film.py --width 1080 --fps 30 --jobs 4 --resume
+python proof.py 30 --jobs 2 --resume
 python final.py --resume
+python review.py
 ```
 
-途中で止まったときも同じコマンドで続きから作れます。描画中に別の端末から同じフォルダで `python final.py --resume --wait` を実行すると、そろった6秒分から順に圧縮します。本番の絵は `_work/overseas/frames_final_v3/1080_30/`、圧縮した区間と検査記録は `_work/overseas/final_v3/` に入ります。
+コマは `_work/overseas/frames_dh_v4/` に、検査記録と6秒ずつの圧縮結果は `_work/overseas/doghouse_v4/` に残ります。描画中は別の端末で同じ環境を使い、`python final.py --resume --wait --cache-only` を実行すると、そろった区間から圧縮できます。特定の区間を直すには例えば `python film.py --width 1080 --fps 30 --jobs 4 --from 70 --to 72` で70秒以上72秒未満を上書きし、接触検査、圧縮、確認をもう一度実行します。
 
-絵を変えた場合は再開指定を外し、例えば `python film.py --width 1080 --fps 30 --jobs 4 --from 103.7 --to 104.63` でその範囲を描き直し、`python final.py --resume` で入れ替えます。終了秒は含みません。下書きも同じように描き直して `python compose.py` でつなぎます。
+別案にするには `pup.py` の `DOG_STYLE` を `"B"`、`"C"` または `"NOW"` に変更します。現在の動画と一覧、コマのフォルダを未使用の別名で保管し、上の手順を最初から実行してください。別のモデルのコマが混じらないように、モデルの設定と保存済みの設定が違うと描画を止めます。切り替え後も、耳や鼻先と周囲のすきまを必ず再確認してください。
 
-収録済みの段落から声を組み直すには PocketSphinx を用意し、最初に `python voice.py --master` を実行します。録り直しと `python voice.py --verify` の書き起こしには GEMINI_API_KEY が必要です。台本を変えるときは `script.py`、`voice.py` の段落と採用テイク、`edit.py` の場面の区切り、`mix.py` の音の時刻を合わせ、絵は再開指定を外して作り直します。
+声を組み直す場合は、第3版の保存音声・時刻表と録音済みテイクを使い `python voice_v4.py --verify` を先に実行します。PocketSphinx と praat-parselmouth が必要です。新規収録と書き起こしには GEMINI_API_KEY を使います。比較画像は `python look2.py` で作れます。チャンネル画像の再作成は[こちらの手順](../channel/README.md)です。

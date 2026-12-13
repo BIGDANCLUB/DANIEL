@@ -276,3 +276,89 @@ def face(
 
 def dog(sc, r, at=(0, 0, 0), yaw=0, h=0.004, support=None, style=DOG_STYLE, **acting):
     return draw(sc, r, at, yaw, h, support, style=style, acting=acting)
+
+
+def perform(r, yaw, t, cam):
+    """Aim in camera space without changing a planted pad or the path of the nose."""
+    from acting import between, ease, pulse
+
+    if DOG_STYLE == "NOW":
+        return {}
+    A, B, C = r.axes
+    # Room for the ears in the corner, and for the sleeping pup beside the partition.
+    if 49 <= t < 57.95:
+        r.head[0] -= 0.044 * ease(t, 53.70, 54.16)
+    if 94.76 <= t < 98.73:
+        r.head[0] += 0.025 * ease(t, 94.76, 95.54)
+    if t < 5.17 and t > 3.75:
+        r.head[0] -= 0.016 * between(t, 3.75, 4.59, 0.25)
+    view = rz(-yaw) @ cam.B[2]
+    drink = 138.94 <= t < 148.87
+    asleep = ease(t, 94.76, 95.54) if t < 98.73 else 0
+    # Unroll the face toward the open side of the bed. Keep the ears still
+    # when the narrator points out that they do not twitch.
+
+    v = C.T @ view
+    az = atan2(v[0], v[1])
+    k = between(abs(az), 0.68, 2.92, 0.82) * (1 - ease(view[2], 0.87, 0.999))
+    near = between(t, 140, 142.4, 0.45) + between(t, 145.39, 149, 0.65)
+    turn = (
+        np.sign(az) * k * (0.61 + 0.43 * ease(abs(az), 1.6, 2.32)) * (1 - 0.77 * near)
+    )
+    turn *= 1 - asleep
+    if 102.05 <= t < 107.23:
+        turn *= 1 - between(t, 103.15, 105.8, 0.45)
+    if t < 5.17 or 136.77 <= t < 138.94:
+        turn *= 0.44
+    tilt = 0.135 * (
+        pulse(t, 164.2, 0.56) - pulse(t, 28.85, 0.52) + pulse(t, 8.04, 0.57)
+    )
+    pitch = (
+        0.43 * between(t, 36.4, 45.34, 0.67)
+        + 0.52 * between(t, 77.78, 86.37, 0.91)
+        + 0.30 * between(t, 168, 170, 0.46)
+        + 0.32 * between(t, 100.07, 102.05, 0.52)
+    )
+    # The floor plan is filmed vertically. Lift the muzzle as the puppy
+    # follows the pawprints, then relax into the existing sleeping pose.
+    pitch += 0.87 * between(t, 88.27, 95.54, 0.80)
+    pitch += 0.36 * between(t, 58.0, 59.19, 0.22)
+    C = rz(-turn) @ C @ ry(tilt) @ rx(pitch)
+    if 3.0 <= t < 4.30:
+        # Let us see the eyes before he turns his back and ducks through.
+        glance = between(t, 2.99, 4.30, 0.32)
+        C = rz(-0.62 * glance) @ C @ rx(0.15 * glance)
+    if 5.17 <= t < 5.92:
+        r.head[2] -= 0.026
+    r.axes = (A, B, C)
+    profile = (C.T @ view)[0]
+    surprise = max(pulse(t, z, 0.34) for z in (6.98, 27.28, 53.48, 122.63, 142.06))
+    happy = max(
+        between(t, a, b, 0.18)
+        for a, b in [
+            (5.59, 5.98),
+            (30.05, 30.94),
+            (65.14, 65.76),
+            (163.06, 163.92),
+            (175.83, 176.61),
+        ]
+    )
+    if happy > 0.1:
+        r.mouth = max(r.mouth, happy)
+        r.tongue = max(r.tongue, 0.95 * happy)
+    if r.worried:
+        r.blink *= 0.73
+    if asleep:
+        r.blink = max(r.blink, asleep)
+    r.wag += 0.22 * sin(t * 12) * (1 - r.blink)
+    stretch = 0.013 * sin(5 * t) + 0.045 * surprise + 0.029 * happy
+    if r.feet:
+        stretch += 0.022 * sin(19 * t)
+    return dict(
+        t=min(t, 95.54) if asleep else t,
+        drink=drink,
+        profile=profile,
+        happy=happy,
+        surprise=surprise,
+        stretch=stretch,
+    )

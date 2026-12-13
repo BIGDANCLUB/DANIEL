@@ -9,7 +9,7 @@ import time
 import wave
 import numpy as np
 from PIL import Image
-from compose import WORDS, decorate, sheets, slots
+from compose import WORDS, decorate, sheets, dog_slots as slots
 from film import (
     DURATION,
     HERE,
@@ -112,7 +112,7 @@ def check_labels(rows):
     indices = slots(FPS)
     lengths = np.diff(indices + [COUNT])
     lead = np.array([w["start"] for w in WORDS]) * FPS - indices
-    assert indices[0] == 0 and min(lengths) >= 2
+    assert indices[0] == 0 and min(lengths) >= 3
     problems = []
     bounds = []
     for i, (n, labels) in enumerate(rows):
@@ -141,7 +141,7 @@ def check_labels(rows):
         frames=len(rows),
         words=len(indices),
         minimum=int(lengths.min()),
-        two_frames=int(sum(lengths == 2)),
+        three_frames=int(sum(lengths == 3)),
         lead_frames=[float(min(lead)), float(max(lead))],
         bounds=[np.min(bounds, 0).tolist(), np.max(bounds, 0).tolist()],
         problems=problems,
@@ -319,7 +319,7 @@ def assemble(args):
         if len(log) == COUNT:
             media_check(path, w, h)
     if len(log) == COUNT:
-        sheets(OUT / "DH-001.mp4", FPS, COUNT, step=1, prefix="final")
+        sheets(OUT / "DH-001.mp4", FPS, COUNT, step=1, prefix="dh_final")
 
 
 if __name__ == "__main__":

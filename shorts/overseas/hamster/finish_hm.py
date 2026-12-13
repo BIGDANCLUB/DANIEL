@@ -8,9 +8,9 @@ from captions import check
 
 FPS = 30
 COUNT = round(D * FPS)
-FRAMES = WORK.parent / "frames_hm_final"
+FRAMES = WORK.parent / "frames_hm_v3"
 FRAMES.mkdir(exist_ok=True)
-FINAL = WORK.parent / "hamster_final"
+FINAL = WORK.parent / "hamster_v3"
 FINAL.mkdir(exist_ok=True)
 
 

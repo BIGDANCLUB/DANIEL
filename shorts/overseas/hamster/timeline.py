@@ -95,7 +95,11 @@ def captions(c, i, fps):
             remaining=remaining,
         )
     if label:
-        lines = ["ONE HAMSTER,", "ONE HOME"] if key == "solo" else [label]
+        lines = (
+            ["ONE HAMSTER,", "ONE HOME"]
+            if key == "solo"
+            else ["EXERCISE", "WHEEL"] if key == "exercise" else [label]
+        )
         for j, line in enumerate(lines):
             c.label(
                 line,

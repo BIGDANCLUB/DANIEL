@@ -252,6 +252,55 @@ def clink():
     return CC.lp(ring+0.43*tap, 3100)
 
 
+
+# ---------- ザーザー（雑音）をなくす ----------
+# 雑音（noise）で作っていた音を、すべて「音程のあるやわらかい音」に置きかえる。
+def _quiet(dur, seed=0):
+    return np.zeros(int(dur * SR))
+
+
+def _soft_crowd(dur, seed=23):
+    """ざわめき：ことばにならない話し声を、低めに小さく重ねる（雑音は使わない）。"""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    for k in range(4):
+        v = UC.mumble(dur, seed * 7 + k, 120 + 35 * k)[:n]
+        out[: len(v)] += v
+    tt = np.arange(n) / SR
+    out = CC.lp(out, 1100) * np.minimum(1, tt / 0.4) * np.clip((dur - tt) / 0.4, 0, 1)
+    return out * 0.22
+
+
+def _soft_whoosh(dur=0.8, seed=2):
+    """場面の切りかえ：高い音からすっと下がる、やわらかい音。"""
+    tt = np.arange(int(dur * SR)) / SR
+    f = 880 - 520 * (tt / dur)
+    return 0.12 * np.sin(math.tau * np.cumsum(f) / SR) * np.sin(np.pi * tt / dur) ** 2
+
+
+CC.ambience = _quiet
+SC.murmur = _soft_crowd
+CC.whoosh = _soft_whoosh
+
+
+def rollers(duration, period, seed):
+    """継ぎ目のゴトゴト（木の音だけ。雑音はまぜない）。"""
+    out = np.zeros(round(duration*SR))
+    t = np.arange(int(SR*0.17))/SR
+    for i, at in enumerate(np.arange(0, duration-0.12, period)):
+        knock = mallet(127+17*(i%3), 0.17)
+        mix(out, knock*np.exp(-21*t), at, 0.45 if i%2==0 else 0.29)
+    return out
+
+
+def slide(duration, seed, passing=False):
+    """皿がすべる・通りすぎる音（やわらかい音程だけ。雑音はまぜない）。"""
+    t = np.arange(int(SR*duration))/SR
+    u = t/duration
+    freq = 330-153*np.tanh(7*(u-0.48)) if passing else 612+72*u
+    tone = np.sin(math.tau*np.cumsum(freq)/SR)
+    return (0.22 if passing else 0.06)*tone*np.sin(np.pi*u)**(2.8 if passing else 1.3)
+
 def _build_main(total):
     main = CC.ambience(total)
     origin = TL.start_of("s00_open")

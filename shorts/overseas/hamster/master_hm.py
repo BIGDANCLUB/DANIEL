@@ -14,7 +14,7 @@ def synth():
     rng = np.random.default_rng(237)
     events = []
 
-    final = WORK.parent / "hamster_final"
+    final = WORK.parent / "hamster_v3"
     final.mkdir(exist_ok=True)
 
     def play(t, seconds, amp, band, pan=0, attack=0.004, tail=5):
@@ -67,7 +67,14 @@ def synth():
         elif kind == "dig":
             play(t, 0.124, 0.032 * gain, (7, 46), pan, 0.012)
             play(t + 0.01, 0.066, 0.015 * gain, [830, 528], pan, 0.002)
-        elif kind == "wheel":
+        elif kind == "wire":
+            play(t, 0.062, 0.016 * gain, (4, 31), pan, 0.001)
+            play(t, 0.108, 0.018 * gain, [1352, 1290], pan, 0.001)
+            play(t, 0.058, 0.009 * gain, [2560, 2440], pan, 0.001)
+        elif kind == "large":
+            play(t, 0.116, 0.014 * gain, (16, 62), pan, 0.008)
+            play(t, 0.105, 0.012 * gain, [254, 213], pan, 0.005)
+        elif kind == "solid":
             play(t, 0.076, 0.016 * gain, (11, 48), pan, 0.002)
             play(t, 0.084, 0.014 * gain, [385, 300], pan, 0.001)
         elif kind == "sand":
@@ -113,7 +120,15 @@ def synth():
     periodic("dig", st("scratch") + 0.425, end("scratch"), 4.4, 0.5)
     periodic("dig", st("tunnel"), point("tunnel", 0.79), 4.4, 0.5)
     periodic("dig", stamp("free", 3), stamp("free", 4), 4.4, 0.5)
+    periodic("paper", point("emerge", 0.17), point("emerge", 0.73), 4.2)
+    periodic("paper", st("pace"), point("blocked", 0.34), 2 * 2.2 * 1.58)
+    hit("bars", point("blocked", 0.34), 0.49)
+    hit("swish", point("install", 0.09), 0.83)
+    hit("place", point("install", 0.75))
+    hit("wire", point("install", 0.765), 0.92)
     for key in (
+        "dash",
+        "exercise",
         "spin",
         "land",
         "solid",
@@ -125,7 +140,11 @@ def synth():
         "free",
     ):
         periodic(
-            "wheel",
+            (
+                "wire"
+                if key in ("dash", "exercise", "spin")
+                else "solid" if key in ("land", "solid", "arch", "strain") else "large"
+            ),
             st(key) + (0.425 if key == "arch" else 0),
             stamp("free", 3) if key == "free" else end(key),
             6.5,

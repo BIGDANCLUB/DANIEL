@@ -86,17 +86,17 @@ def geometry_audit():
     assert all(not r[3] for r in rows)
 
 
-def archive_v1():
+def archive_v2():
     for src, dest, digest in [
         (
             MAIN,
-            "HM-002_v1.mp4",
-            "71f7beacebabe0827507d6a35e3c101484f008820ec7b98c01e71a134f7bc560",
+            "HM-002_v2.mp4",
+            "8bf87673fff77b009e1fbdf639e0652e07589adb3339adfb9e29811c5ac50629",
         ),
         (
             SMALLER,
-            "HM-002_v1_720p.mp4",
-            "cdbc56fa5d2f0497944192aa848db9237b4a4a5ad9b7025f076f091f5322a70a",
+            "HM-002_v2_720p.mp4",
+            "3a8f43f0ed425906f927888076a5a4b686a288fcb962870ed5fda74632a85f69",
         ),
     ]:
         old = OUT / dest
@@ -106,8 +106,11 @@ def archive_v1():
         )
         if not old.exists():
             src.rename(old)
-    archive = OUT / "hm_v1_sheets"
+    archive = OUT / "hm_v2_sheets"
     archive.mkdir(exist_ok=True)
+    for sheet in ("hm_opening_sheet.jpg", "hm_loop_sheet.jpg"):
+        if not (archive / sheet).exists():
+            (OUT / sheet).rename(archive / sheet)
     for j in range(1, 10):
         src = OUT / f"hm_final_sheet_{j:02d}.jpg"
         if not (archive / src.name).exists():
@@ -124,7 +127,11 @@ def opening_sheets():
     )
     # Extra two thumbnails complete the first grid, with the exact bite and cut.
     opening += [(BITE_HIT, round(BITE_HIT * FPS)), (BITE_OUT, round(BITE_OUT * FPS))]
-    wanted = sorted(set(i for t, i in opening + loop))
+    wheel_frames = [
+        (i / FPS, i)
+        for i in range(ceil(st("emerge") * FPS), ceil(st("spin") * FPS), 15)
+    ]
+    wanted = sorted(set(i for t, i in opening + loop + wheel_frames))
     select = "+".join(f"eq(n\\,{i})" for i in wanted)
     w, h = 270, 480
     raw = subprocess.check_output(
@@ -174,6 +181,10 @@ def opening_sheets():
             )
         return canvas
 
+    panel(
+        wheel_frames,
+        "NIGHT RUN     /     add an exercise wheel     /     0.5 s intervals",
+    ).save(OUT / "hm_wheel_sheet.jpg", quality=95, subsampling=0)
     top = panel(
         opening,
         "OPENING     /     0.00 - 8.00 s     /     0.25 s intervals, nearest frame       +       bite & cut",
@@ -238,7 +249,9 @@ def encode():
             str(out.with_suffix(".part.mp4")),
         ]
     subprocess.run(cmd, check=True)
-    archive_v1()
+    for out, w, h in [(MAIN, 1080, 1920), (SMALLER, 720, 1280)]:
+        verify(out.with_suffix(".part.mp4"), w, h)
+    archive_v2()
     for out in (MAIN, SMALLER):
         tmp = out.with_suffix(".part.mp4")
         assert tmp.stat().st_size <= 95_000_000

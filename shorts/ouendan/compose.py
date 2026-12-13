@@ -381,6 +381,103 @@ def build_audio(total):
     return audio*(0.8/max(1e-6, np.abs(audio).max()))
 
 
+
+# ---------- ザーザー（雑音）をなくす ＋ ドパ感のある効果音 ----------
+# 雑音（noise）で作っていた音を、音程のあるやわらかい音に置きかえる。
+def _quiet(dur, seed=0):
+    return np.zeros(int(dur * SR))
+
+
+def _soft_crowd(dur, seed=23):
+    """ざわめき：ことばにならない話し声を、低めに小さく重ねる（雑音は使わない）。"""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    for k in range(4):
+        v = UC.mumble(dur, seed * 7 + k, 120 + 35 * k)[:n]
+        out[: len(v)] += v
+    tt = np.arange(n) / SR
+    return CC.lp(out, 1100) * np.minimum(1, tt / 0.4) * np.clip((dur - tt) / 0.4, 0, 1) * 0.22
+
+
+def _soft_whoosh(dur=0.8, seed=2):
+    tt = np.arange(int(dur * SR)) / SR
+    f = 880 - 520 * (tt / dur)
+    return 0.12 * np.sin(math.tau * np.cumsum(f) / SR) * np.sin(np.pi * tt / dur) ** 2
+
+
+def _soft_step(seed=0, hard=True):
+    return mallet(196 + 20 * (seed % 3), 0.12) * 0.5
+
+
+CC.ambience = _quiet
+SC.murmur = _soft_crowd
+CC.whoosh = _soft_whoosh
+SC.step = _soft_step
+
+
+def taiko(seed):
+    """大太鼓「ドン」（低い音だけ。皮の雑音はまぜない）。"""
+    t = np.arange(int(SR*0.72))/SR
+    phase = math.tau*((82+seed%6)*t+2.7*(1-np.exp(-23*t)))
+    tone = 0.78*np.sin(phase)*np.exp(-7*t) + 0.34*np.sin(phase*1.56)*np.exp(-11*t)
+    return (tone+0.25*mallet(240, 0.72))*np.minimum(1, t/0.008)
+
+
+def dopa_hit(big=1.0):
+    """ドパッ：キラキラ上がる音の粒 ＋ 明るい和音 ＋ キラーン ＋ やわらかい「ドン」。"""
+    out = np.zeros(int(2.2 * SR))
+    mix(out, GC.arpeggio([523, 659, 784, 1047, 1319, 1568, 2093], 0.035, 0.45), 0)
+    mix(out, chime([1047, 1319, 1568, 2093], 2.0), 0.18, 0.55 * big)
+    mix(out, GC.kiran(1.4), 0.08, 0.7)
+    mix(out, CC.sparkle(7, 1.6), 0.1, 0.5)
+    t = np.arange(int(0.6 * SR)) / SR
+    mix(out, 0.5 * np.sin(math.tau * (70 + 40 * np.exp(-12 * t)) * t) * np.exp(-6 * t) * big, 0)
+    return out
+
+
+def coin():
+    """チャリーン（高い2音）。"""
+    out = np.zeros(int(0.7 * SR))
+    mix(out, mallet(1976, 0.5), 0, 0.5)
+    mix(out, mallet(2637, 0.6), 0.07, 0.55)
+    return out
+
+
+def level_up():
+    """ピロリン↑（上がる3音）。"""
+    return GC.arpeggio([784, 988, 1319], 0.06, 0.45)
+
+
+_build_plain = _build_main
+
+
+def _build_main(total):
+    main = _build_plain(total)
+    origin = TL.start_of("o00_open")
+    for shot in TL.SHOTS:
+        if shot.get("kind") in ("teaser", "end"):
+            continue
+        name = shot["name"]
+        off = TL.start_of(name) - origin
+        for start, *_ in shot.get("captions", []):          # 字幕が出るたび：チャリーン
+            mix(main, coin(), off + start, 0.55)
+        for kind, start, *_ in shot.get("fx", []):
+            if kind == "big":                                # 大きな文字：ドパッ（いちばん強く）
+                mix(main, dopa_hit(1.0), off + start - 0.03, 0.95)
+            elif kind == "cutin":                            # カットイン：上がる音＋ドパッ
+                mix(main, GC.rise(0.35, 500, 1500, 0.2), off + start - 0.2, 0.7)
+                mix(main, dopa_hit(0.6), off + start + 0.1, 0.7)
+            elif kind == "flash":
+                mix(main, GC.kiran(1.0), off + start, 0.5)
+        for a, b, _, _, voice in LINES.get(name, ()):
+            if voice <= 0:                                   # 応援団が叫ぶたび：ピロリン↑＋キラキラ
+                mix(main, level_up(), off + (a - 1) / FPS, 0.7)
+                mix(main, CC.sparkle(a % 50, 1.0), off + (a - 1) / FPS + 0.1, 0.45)
+        if name == "o08_honne":                              # 応援団が消える：ドパッが3回
+            for f in (61, 109, 151):
+                mix(main, dopa_hit(0.7), off + (f - 1) / FPS, 0.75)
+    return main
+
 @lru_cache(maxsize=4)
 def read_frame(path):
     with Image.open(path) as im:

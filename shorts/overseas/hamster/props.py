@@ -428,16 +428,17 @@ def cage(
             )
     if stage < 1:
         pile(s, (-0.41, -0.09, 0), 0.162, True)
-    wheel(
-        s,
-        (
-            0.76 if wide else 0.213 if stage >= 4 else 0.317,
-            0.327 if wide else 0.199,
-            0.015,
-        ),
-        BIG if stage >= 4 else SMALL,
-        stage < 3,
-    )
+    if stage >= 2:
+        wheel(
+            s,
+            (
+                0.76 if wide else 0.213 if stage >= 4 else 0.317,
+                0.327 if wide else 0.199,
+                0.015,
+            ),
+            BIG if stage >= 4 else SMALL,
+            stage < 3,
+        )
     bottle(s, -1.135 if wide else -0.532, 0.484 if wide else 0.299)
     dish(s, (0.95 if wide else 0.459, -0.364 if wide else -0.214, 0))
     if stage >= 5:

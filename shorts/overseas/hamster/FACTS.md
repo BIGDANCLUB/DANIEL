@@ -18,6 +18,7 @@
 | 11 | ケージの床は広く。**100 x 50 cm（about 40 x 20 in）以上の、区切りのない床**。 | 「many vets and animal charities now recommend」。法律とは言わない。ペット店で売られるカラフルな小さいケージの多くは、これに足りない。 | TVT（ドイツの動物福祉の獣医団体）の数字を PDSA・Blue Cross・Wood Green が使っている |
 | 12 | 夜に活動する動物。昼は寝かせておく。 | | RSPCA、Wood Green |
 | 13 | 床材は紙でできた無香料の物がよい。 | cedar・pine については出どころが弱いので、台本では触れない。 | Petco ほか |
+| 14 | 野生のハムスターは、夜に長い距離を走り回る（RSPCA：1日に最大 5 マイル）。飼うときは、走るための回し車が要る。回し車がないと、運動が足りなくなる。 | 台本は数字を出さず「for miles every night」ほどにする。画面に距離の数字は出さない。「太る」「病気になる」とは言い切らず、「doesn't get the exercise he needs」「nowhere to run」。回し車は軸が出っぱらず、ケージに固定できる物がよい（RSPCA）。 | RSPCA（行動のページ）、PDSA |
 
 ## 画面に出してよい数字（これだけ）
 - `6 in+ / 15 cm+`（床材の深さ）
@@ -37,3 +38,4 @@
 - https://research-information.bris.ac.uk/en/publications/burrowing-for-answers-investigating-syrian-hamster-welfare-throug/
 - https://www.petsmart.com/learning-center/small-pet-care/hamster-habitat-setup
 - https://www.oregonhumane.org/wp-content/uploads/2022/09/Hamster-Care-Sheet.pdf
+- https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/behaviour

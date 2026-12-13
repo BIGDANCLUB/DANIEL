@@ -482,8 +482,8 @@ def setup():
     for row in [
         ("Skin", "ffc399", "f4af83", "ce815e", "793f36"),
         ("Ear", "e59670", "cb7758", "a55640"),
-        ("Ruby", "c93646", "a82537", "701c2c", "421523"),
-        ("Rever", "ed4955", "c73046", "891d34", "4a1826"),
+        ("Ruby", "df303e", "c22436", "992034", "71192b"),
+        ("Rever", "f64753", "d33242", "ae2339", "781629"),
         ("Merlot", "73182b", "531329", "370f1d"),
         ("Onyx", "303039", "22222b", "16151d", "100e15"),
         ("Satin", "45444d", "2e2c36", "1c1a23", "0d0c12"),
@@ -543,40 +543,32 @@ def scales(name):
     arc = calc("COSINE", calc("ADD", v, bend, -1080, -1090), 0, -920, -720)
     pattern = calc("ADD", wave, arc, -910, -500)
     edges = calc("ABSOLUTE", pattern, 0, -730, -500)
-    # Dark edges, a fine reflected rim, two tones inside the scales.
+    # Uniform embossing. Keep the reflected rim separate from the base dye.
     r = node("ValToRGB", -485, -520)
     link(calc("MULTIPLY", edges, 0.5, -740, -720), r.inputs[0])
     cr = r.color_ramp
-    cr.elements[0].color = color("873847")
-    cr.elements[1].color = color("e7bcc2")
-    for p, c in [
-        (0.085, "b67783"),
-        (0.14, "fffefd"),
-        (0.21, "f6eeef"),
-        (0.7, "f6dddd"),
-    ]:
+    cr.elements[0].color = color("c595a1")
+    cr.elements[1].color = color("f4dce3")
+    for p, c in [(0.055, "d5a8b2"), (0.12, "ffffff"), (0.24, "fdf8f8")]:
         cr.elements.new(p).color = color(c)
-    noise = node("TexNoise", -960, -1020)
-    link(uv.outputs["Vector"], noise.inputs[0])
-    noise.inputs["Scale"].default_value = 0.058
-    noise.inputs["Detail"].default_value = 2
-    n = node("ValToRGB", -670, -1040)
-    link(noise.outputs["Fac"], n.inputs[0])
-    n.color_ramp.elements[0].position = 0.385
-    n.color_ramp.elements[0].color = color("9e4959")
-    n.color_ramp.elements[1].position = 0.48
     emit = next(n for n in tree.nodes if n.type == "EMISSION")
-    src = emit.inputs[0].links[0].from_socket
-    for i, factor in enumerate([n, r]):
-        mix = node("MixRGB", 400 + i * 200, -410)
-        mix.blend_type = "MULTIPLY"
-        mix.inputs[0].default_value = 1
-        link(src, mix.inputs[1])
-        link(factor.outputs[0], mix.inputs[2])
-        src = mix.outputs[0]
-    link(src, emit.inputs[0])
-    emit.location = (840, 0)
-    next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL").location = (1040, 0)
+    mix = node("MixRGB", 410, -410)
+    mix.blend_type = "MULTIPLY"
+    mix.inputs[0].default_value = 1
+    link(emit.inputs[0].links[0].from_socket, mix.inputs[1])
+    link(r.outputs[0], mix.inputs[2])
+    link(mix.outputs[0], emit.inputs[0])
+    emit.location = (670, 0)
+    gloss = node("BsdfAnisotropic", 670, -280)
+    gloss.inputs["Color"].default_value = color("653338")
+    gloss.inputs["Roughness"].default_value = 0.27
+    link(node("NewGeometry", 0, -940).outputs["Normal"], gloss.inputs["Normal"])
+    add = node("AddShader", 925, 0)
+    link(emit.outputs[0], add.inputs[0])
+    link(gloss.outputs[0], add.inputs[1])
+    out = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
+    out.location = (1135, 0)
+    link(add.outputs[0], out.inputs[0])
 
 
 def tailor():

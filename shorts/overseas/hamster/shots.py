@@ -250,6 +250,8 @@ def cut(t, u, w, dim=False, recap=False):
         -pi / 2 - (pi / 2 - 0.18) * ease(u, 0.69, 0.95),
         t,
         scale=0.68,
+        profile_camera=0 if u < 0.79 else None,
+        turn=-0.62 * (1 - ease(u, 0.69, 0.87)) if u < 0.79 else 0,
         nod=0.18,
     )
     for j in range(9):
@@ -330,7 +332,10 @@ def track(
             t,
             radius=r,
             slip=slip,
-            turn=-0.32 if joyful else -0.13 if wire else 0,
+            # The oblique camera is just behind the runner. Turn the head
+            # independently so the feet, spine and guide keep their alignment.
+            profile_camera=0.20 if joyful else -0.146 if oblique else 0,
+            turn=-0.52 if joyful else -0.695 if oblique else -0.61,
             mood=("happy" if sin(t * 6) > -0.15 else "normal") if joyful else None,
         )
     cam = view(
@@ -368,7 +373,7 @@ def den(t, u, w, lid=1, occupied=True, recap=False):
     if occupied:
         for i in range(10):
             seed(s, (0.065 + 0.024 * i, 0.15 + 0.058 * sin(i * 4), 0.012), i)
-        hamster(s, "sleep", (-0.212, 0.059, 0.003), pi - 0.79, t, scale=0.82, nod=0.62)
+        hamster(s, "sleep", (-0.212, 0.059, 0.003), pi - 0.79, t, scale=0.82, nod=1.18)
     cam = view(
         (-0.04, 0, 0.132),
         1.23 - 0.208 * u,

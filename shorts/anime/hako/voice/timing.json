@@ -1,0 +1,242 @@
+{
+ "speed": 1.1413741766895762,
+ "morae": 506,
+ "voice_end": 58.373,
+ "lines": [
+  {
+   "text": "ただの木箱でも 背負いひもをつければ",
+   "scene": "s01_box",
+   "start": 0.2,
+   "dur": 1.836,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_00.wav"
+  },
+  {
+   "text": "それはもう 歩く部屋だ",
+   "scene": "s01_box",
+   "start": 2.256,
+   "dur": 1.206,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_01.wav"
+  },
+  {
+   "text": "だが 中にいるのは 鬼だ",
+   "scene": "s02_sun",
+   "start": 3.682,
+   "dur": 1.189,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_02.wav"
+  },
+  {
+   "text": "鬼は 日の光を浴びると 消えてしまう",
+   "scene": "s02_sun",
+   "start": 5.091,
+   "dur": 1.891,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_03.wav"
+  },
+  {
+   "text": "そこで すき間のない 板で囲み",
+   "scene": "s03_seal",
+   "start": 7.202,
+   "dur": 1.529,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_04.wav"
+  },
+  {
+   "text": "日の光を 一筋も 入れない",
+   "scene": "s03_seal",
+   "start": 8.951,
+   "dur": 1.418,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_05.wav"
+  },
+  {
+   "text": "しかし 人がひとり入る箱は",
+   "scene": "s04_heavy",
+   "start": 10.589,
+   "dur": 1.489,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_06.wav"
+  },
+  {
+   "text": "大きすぎて 背負えない",
+   "scene": "s04_heavy",
+   "start": 12.297,
+   "dur": 1.099,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_07.wav"
+  },
+  {
+   "text": "そこで 中の鬼に 体を小さくしてもらう",
+   "scene": "s05_small",
+   "start": 13.616,
+   "dur": 2.19,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_08.wav"
+  },
+  {
+   "text": "ところが 小さな箱でも 木が重い",
+   "scene": "s06_wood",
+   "start": 16.027,
+   "dur": 1.741,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_09.wav"
+  },
+  {
+   "text": "そこで とても軽い 杉の木を使う",
+   "scene": "s07_sugi",
+   "start": 17.987,
+   "dur": 1.789,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_10.wav"
+  },
+  {
+   "text": "これが 霧雲杉だ",
+   "scene": "s07_sugi",
+   "label": "霧雲杉",
+   "kana": "コレガ'/キリクモ'スギダ",
+   "start": 19.996,
+   "dur": 1.068,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_11.wav"
+  },
+  {
+   "text": "だが 軽い木は 割れやすい",
+   "scene": "s08_crack",
+   "start": 21.284,
+   "dur": 1.225,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_12.wav"
+  },
+  {
+   "text": "そこで 外側に 硬い漆を塗る",
+   "scene": "s09_urushi",
+   "start": 22.729,
+   "dur": 1.777,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_13.wav"
+  },
+  {
+   "text": "これが 岩漆だ",
+   "scene": "s09_urushi",
+   "label": "岩漆",
+   "start": 24.726,
+   "dur": 0.875,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_14.wav"
+  },
+  {
+   "text": "でも 閉じこめたままでは 外に出られない",
+   "scene": "s10_door",
+   "start": 25.821,
+   "dur": 1.768,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_15.wav"
+  },
+  {
+   "text": "そこで 前に 開け閉めできる 扉をつける",
+   "scene": "s10_door",
+   "start": 27.809,
+   "dur": 1.998,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_16.wav"
+  },
+  {
+   "text": "しかし 扉が 勝手に開くと 日が入る",
+   "scene": "s11_latch",
+   "start": 30.027,
+   "dur": 2.04,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_17.wav"
+  },
+  {
+   "text": "そこで 留め金で しっかり閉じる",
+   "scene": "s11_latch",
+   "start": 32.286,
+   "dur": 1.613,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_18.wav"
+  },
+  {
+   "text": "とはいえ 中は 真っ暗で 息苦しい",
+   "scene": "s12_air",
+   "kana": "ト'ワイエ/ナ'カワ/マックラデ'/イキグルシ'イ",
+   "start": 34.12,
+   "dur": 1.748,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_19.wav"
+  },
+  {
+   "text": "そこで 小さな 空気穴をあける",
+   "scene": "s12_air",
+   "start": 36.088,
+   "dur": 1.694,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_20.wav"
+  },
+  {
+   "text": "だが 穴から 日がもれる",
+   "scene": "s13_mesh",
+   "start": 38.002,
+   "dur": 1.099,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_21.wav"
+  },
+  {
+   "text": "そこで 穴に 布を張って 光だけ止める",
+   "scene": "s13_mesh",
+   "start": 39.321,
+   "dur": 1.942,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_22.wav"
+  },
+  {
+   "text": "ところが 走ると 中で 鬼がぶつかる",
+   "scene": "s14_cushion",
+   "start": 41.483,
+   "dur": 1.755,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_23.wav"
+  },
+  {
+   "text": "そこで 内側に 布団を敷く",
+   "scene": "s14_cushion",
+   "start": 43.458,
+   "dur": 1.451,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_24.wav"
+  },
+  {
+   "text": "でも 長い旅では 肩が痛む",
+   "scene": "s15_strap",
+   "start": 45.129,
+   "dur": 1.555,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_25.wav"
+  },
+  {
+   "text": "そこで 太いひもと 背当てをつける",
+   "scene": "s15_strap",
+   "start": 46.905,
+   "dur": 1.684,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_26.wav"
+  },
+  {
+   "text": "しかし 雨が降ると 中がぬれる",
+   "scene": "s16_rain",
+   "start": 48.809,
+   "dur": 1.498,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_27.wav"
+  },
+  {
+   "text": "そこで 上に 小さな屋根をつける",
+   "scene": "s16_rain",
+   "start": 50.528,
+   "dur": 1.683,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_28.wav"
+  },
+  {
+   "text": "これで 日の光も 雨も通さない",
+   "scene": "s17_done",
+   "start": 52.43,
+   "dur": 1.634,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_29.wav"
+  },
+  {
+   "text": "鬼を運べる箱の 完成だ",
+   "scene": "s17_done",
+   "start": 54.284,
+   "dur": 1.499,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_30.wav"
+  },
+  {
+   "text": "ただし",
+   "scene": "s18_out",
+   "start": 56.003,
+   "dur": 0.423,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_31.wav"
+  },
+  {
+   "text": "夜になると 中から 勝手に出てくる",
+   "scene": "s18_out",
+   "start": 56.646,
+   "dur": 1.727,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/hako/voice/line_32.wav"
+  }
+ ]
+}

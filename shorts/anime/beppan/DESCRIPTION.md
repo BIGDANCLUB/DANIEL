@@ -1,6 +1,6 @@
 # 第4話「別班の作り方」（VIVANT）
 
-動画：`shorts/release/AN-004_beppan_v2.mp4`（最新。言い切りの語り、冒頭ループなし。v1 も残してある）
+動画：`shorts/release/AN-004_beppan_v3.mp4`（最新。言い切り、つなぎ言葉を散らした版。v1・v2 も残してある）
 
 ## タイトル
 絶対に見つからない別班の作り方【VIVANT】

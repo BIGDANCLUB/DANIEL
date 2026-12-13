@@ -220,4 +220,6 @@ class LoopComposer(Composer):
 
 
 if __name__ == "__main__":
-    LoopComposer().run(sys.argv[1], sys.argv[2])
+    # 冒頭ループの形式はいったんやめる（ユーザー指定）。頭から順にふつうに流す。
+    # ループに戻すときは LoopComposer に切りかえる。
+    Composer().run(sys.argv[1], sys.argv[2])

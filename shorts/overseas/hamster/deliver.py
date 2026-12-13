@@ -63,7 +63,17 @@ def geometry_audit():
     rows = json.loads((FINAL / "contacts1.json").read_text())
     assert [r[0] for r in rows] == list(range(COUNT))
     info = {}
-    for name in ["floor", "bars", "rung", "tread", "house", "sand", "dish", "hand"]:
+    for name in [
+        "floor",
+        "bars",
+        "rung",
+        "tread",
+        "house",
+        "sand",
+        "dish",
+        "hand",
+        "latch_px",
+    ]:
         data = [(r[2][name], r[0]) for r in rows if name in r[2]]
         info[name] = {
             "frames": len(data),
@@ -74,6 +84,109 @@ def geometry_audit():
     print("contacts", info, flush=True)
     assert all(not v["failures"] for v in info.values())
     assert all(not r[3] for r in rows)
+
+
+def archive_v1():
+    for src, dest, digest in [
+        (
+            MAIN,
+            "HM-002_v1.mp4",
+            "71f7beacebabe0827507d6a35e3c101484f008820ec7b98c01e71a134f7bc560",
+        ),
+        (
+            SMALLER,
+            "HM-002_v1_720p.mp4",
+            "cdbc56fa5d2f0497944192aa848db9237b4a4a5ad9b7025f076f091f5322a70a",
+        ),
+    ]:
+        old = OUT / dest
+        assert (
+            hashlib.sha256((old if old.exists() else src).read_bytes()).hexdigest()
+            == digest
+        )
+        if not old.exists():
+            src.rename(old)
+    archive = OUT / "hm_v1_sheets"
+    archive.mkdir(exist_ok=True)
+    for j in range(1, 10):
+        src = OUT / f"hm_final_sheet_{j:02d}.jpg"
+        if not (archive / src.name).exists():
+            src.rename(archive / src.name)
+
+
+def opening_sheets():
+    # Choose the later frame at a half-frame tie and label both request and frame.
+    opening = [(j / 4, (15 * j + 1) // 2) for j in range(33)]
+    loop = (
+        [(D - j / 4, COUNT - (15 * j) // 2) for j in range(8, 0, -1)]
+        + [((COUNT - 1) / FPS, COUNT - 1)]
+        + opening[:5]
+    )
+    # Extra two thumbnails complete the first grid, with the exact bite and cut.
+    opening += [(BITE_HIT, round(BITE_HIT * FPS)), (BITE_OUT, round(BITE_OUT * FPS))]
+    wanted = sorted(set(i for t, i in opening + loop))
+    select = "+".join(f"eq(n\\,{i})" for i in wanted)
+    w, h = 270, 480
+    raw = subprocess.check_output(
+        FF
+        + [
+            "-i",
+            str(MAIN),
+            "-an",
+            "-vf",
+            f"select={select},scale={w}:{h}:flags=lanczos",
+            "-vsync",
+            "0",
+            "-pix_fmt",
+            "rgb24",
+            "-f",
+            "rawvideo",
+            "-",
+        ]
+    )
+    n = w * h * 3
+    assert len(raw) == n * len(wanted)
+    images = {
+        i: Image.frombytes("RGB", (w, h), raw[j * n : j * n + n])
+        for j, i in enumerate(wanted)
+    }
+
+    def panel(entries, title):
+        pitch = h + 36
+        canvas = Image.new(
+            "RGB", (7 * w, 56 + pitch * ceil(len(entries) / 7)), "#172339"
+        )
+        ink = ImageDraw.Draw(canvas)
+        ink.text((12, 9), title, fill="#ffcc55", font_size=27)
+        for j, (sec, i) in enumerate(entries):
+            x, y = j % 7 * w, 56 + j // 7 * pitch
+            canvas.paste(images[i], (x, y))
+            color = (
+                "#a3fff1"
+                if (entries is opening and j >= 33) or (entries is loop and j in (8, 9))
+                else "white"
+            )
+            ink.text(
+                (x + 9, y + h + 6),
+                f"{sec:06.2f} s    /    f {i:04d}",
+                fill=color,
+                font_size=19,
+            )
+        return canvas
+
+    top = panel(
+        opening,
+        "OPENING     /     0.00 - 8.00 s     /     0.25 s intervals, nearest frame       +       bite & cut",
+    )
+    bottom = panel(
+        loop,
+        "LOOP     /     final 2 seconds    >    first second       /       includes the last and first frames",
+    )
+    both = Image.new("RGB", (top.width, top.height + bottom.height))
+    both.paste(top)
+    both.paste(bottom, (0, top.height))
+    for sheet, name in [(both, "hm_opening_sheet"), (bottom, "hm_loop_sheet")]:
+        sheet.save(OUT / (name + ".jpg"), quality=95, subsampling=0)
 
 
 def encode():
@@ -125,6 +238,7 @@ def encode():
             str(out.with_suffix(".part.mp4")),
         ]
     subprocess.run(cmd, check=True)
+    archive_v1()
     for out in (MAIN, SMALLER):
         tmp = out.with_suffix(".part.mp4")
         assert tmp.stat().st_size <= 95_000_000
@@ -265,6 +379,7 @@ if __name__ == "__main__":
     if not args.check_only:
         encode()
         sheets()
+        opening_sheets()
     verify(MAIN, 1080, 1920)
     verify(SMALLER, 720, 1280)
     assert len(list(OUT.glob("hm_final_sheet_*.jpg"))) == ceil(D / 20)

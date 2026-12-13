@@ -37,7 +37,7 @@ def compare(a, b):
 
 
 voice.check = compare
-TAKES = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+TAKES = [0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
 
 
 def record(k, take=None):
@@ -46,11 +46,22 @@ def record(k, take=None):
 
 
 def master():
-    parts = []
-    lines = []
+    # Both splice points are inside digital silence in the approved v1 master.
+    v1 = WORK.parent / "hamster_opening/v1"
+    original = json.loads((v1 / "timing.json").read_text())
+    source = v1 / "Orus.wav"
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == original["sha256"]
     rate = voice.RATE
-    offset = 0
-    for k, seconds in enumerate([21, 17.4, 13.5, 17, 20, 14.8, 14.7, 19.7, 18.5, 12.2]):
+    with wave.open(str(source)) as old:
+        assert old.getframerate() == rate and old.getnchannels() == 1
+        samples = np.frombuffer(old.readframes(old.getnframes()), "<i2")
+    lines = original["lines"]
+    first, last = (round(lines[script.BREAKS[k]]["start"] * rate) for k in (1, 9))
+    for cut in (first, last):
+        assert not samples[cut - 720 : cut + 720].any()
+    assert [r["text"] for r in lines[7:50]] == [r["text"] for r in script.LINES[7:50]]
+    parts = [None, samples[first:last].tobytes(), None]
+    for k, seconds, offset, slot in [(0, 20.98, 0, 0), (9, 11.0, last / rate, 2)]:
         path, diff = record(k)
         assert not diff, diff
         i, j = script.BREAKS[k : k + 2]
@@ -63,6 +74,7 @@ def master():
         x *= min(0.97 / abs(x).max(), 0.14 / np.std(x))
         x = np.pad(x, (960, 1320))
         seg = iter(voice.align(x, expected))
+        segment = []
         for row in rows:
             stamps = []
             for token in script.words(row["text"]):
@@ -75,7 +87,7 @@ def master():
                         end=round(offset + min(b / 100, len(x) / rate), 4),
                     )
                 )
-            lines.append(
+            segment.append(
                 dict(
                     scene=row["scene"],
                     text=row["text"],
@@ -84,15 +96,21 @@ def master():
                     end=stamps[-1]["end"],
                 )
             )
-        offset += len(x) / rate
-        parts.append(x)
-    y = np.concatenate(parts)
-    y = np.pad(y, (0, -len(y) % 4800))
+        lines[i:j] = segment
+        if k == 0:
+            assert 4 <= lines[1]["end"] <= 5.5
+            assert len(x) <= first
+            x = np.pad(x, (0, first - len(x)))
+        else:
+            x = np.pad(x, (0, -(last + len(x)) % 4800))
+        parts[slot] = voice.pcm(x)
+    y = b"".join(parts)
+    assert y[2 * first : 2 * last] == samples[first:last].tobytes()
     dest = voice.WORK / "Orus.wav"
-    voice._write(str(dest), voice.pcm(y), rate)
+    voice._write(str(dest), y, rate)
     data = dict(
         **voice.TC,
-        duration=len(y) / rate,
+        duration=len(y) / (2 * rate),
         word_count=sum(len(l["words"]) for l in lines),
         lines=lines,
         sha256=hashlib.sha256(dest.read_bytes()).hexdigest()

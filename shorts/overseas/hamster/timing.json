@@ -1,119 +1,109 @@
 {
   "model": "gemini-3.8-flash-tts",
   "voice": "Orus",
-  "duration": 169.6,
-  "word_count": 578,
+  "duration": 168.4,
+  "word_count": 572,
   "lines": [
     {
       "scene": "shop",
-      "text": "We lower our Syrian hamster into this tiny cage from the pet store.",
+      "text": "Even a tiny wire cage, once you set a Syrian hamster inside,",
       "words": [
         {
-          "word": "we",
+          "word": "even",
           "start": 0.0,
-          "end": 0.19
-        },
-        {
-          "word": "lower",
-          "start": 0.19,
-          "end": 0.53
-        },
-        {
-          "word": "our",
-          "start": 0.53,
-          "end": 0.65
-        },
-        {
-          "word": "syrian",
-          "start": 0.65,
-          "end": 1.13
-        },
-        {
-          "word": "hamster",
-          "start": 1.13,
-          "end": 1.68
-        },
-        {
-          "word": "into",
-          "start": 1.68,
-          "end": 1.86
-        },
-        {
-          "word": "this",
-          "start": 1.86,
-          "end": 2.07
-        },
-        {
-          "word": "tiny",
-          "start": 2.07,
-          "end": 2.52
-        },
-        {
-          "word": "cage",
-          "start": 2.52,
-          "end": 2.91
-        },
-        {
-          "word": "from",
-          "start": 2.91,
-          "end": 3.07
-        },
-        {
-          "word": "the",
-          "start": 3.07,
-          "end": 3.14
-        },
-        {
-          "word": "pet",
-          "start": 3.14,
-          "end": 3.37
-        },
-        {
-          "word": "store",
-          "start": 3.37,
-          "end": 3.68
-        }
-      ],
-      "start": 0.0,
-      "end": 3.68
-    },
-    {
-      "scene": "first",
-      "text": "There you go. A hamster home!",
-      "words": [
-        {
-          "word": "there",
-          "start": 3.76,
-          "end": 3.91
-        },
-        {
-          "word": "you",
-          "start": 3.91,
-          "end": 4.03
-        },
-        {
-          "word": "go",
-          "start": 4.03,
-          "end": 4.38
+          "end": 0.3
         },
         {
           "word": "a",
-          "start": 4.62,
-          "end": 4.73
+          "start": 0.3,
+          "end": 0.34
+        },
+        {
+          "word": "tiny",
+          "start": 0.34,
+          "end": 0.77
+        },
+        {
+          "word": "wire",
+          "start": 0.77,
+          "end": 1.13
+        },
+        {
+          "word": "cage",
+          "start": 1.13,
+          "end": 1.66
+        },
+        {
+          "word": "once",
+          "start": 1.66,
+          "end": 1.85
+        },
+        {
+          "word": "you",
+          "start": 1.85,
+          "end": 1.93
+        },
+        {
+          "word": "set",
+          "start": 1.93,
+          "end": 2.08
+        },
+        {
+          "word": "a",
+          "start": 2.08,
+          "end": 2.11
+        },
+        {
+          "word": "syrian",
+          "start": 2.11,
+          "end": 2.54
         },
         {
           "word": "hamster",
-          "start": 4.73,
-          "end": 5.15
+          "start": 2.54,
+          "end": 2.92
+        },
+        {
+          "word": "inside",
+          "start": 2.92,
+          "end": 3.41
+        }
+      ],
+      "start": 0.0,
+      "end": 3.41
+    },
+    {
+      "scene": "first",
+      "text": "is already a hamster home.",
+      "words": [
+        {
+          "word": "is",
+          "start": 3.41,
+          "end": 3.83
+        },
+        {
+          "word": "already",
+          "start": 3.83,
+          "end": 4.48
+        },
+        {
+          "word": "a",
+          "start": 4.48,
+          "end": 4.63
+        },
+        {
+          "word": "hamster",
+          "start": 4.63,
+          "end": 5.04
         },
         {
           "word": "home",
-          "start": 5.15,
-          "end": 5.46
+          "start": 5.04,
+          "end": 5.34
         }
       ],
-      "start": 3.76,
-      "end": 5.46
+      "start": 3.41,
+      "end": 5.34
     },
     {
       "scene": "snag",
@@ -121,67 +111,67 @@
       "words": [
         {
           "word": "but",
-          "start": 5.53,
-          "end": 5.65
+          "start": 5.34,
+          "end": 5.5
         },
         {
           "word": "watch",
-          "start": 5.65,
-          "end": 5.92
+          "start": 5.5,
+          "end": 5.79
         },
         {
           "word": "his",
-          "start": 5.92,
-          "end": 6.11
+          "start": 5.79,
+          "end": 5.96
         },
         {
           "word": "foot",
-          "start": 6.11,
-          "end": 6.4
+          "start": 5.96,
+          "end": 6.21
         },
         {
           "word": "he",
-          "start": 6.46,
-          "end": 6.55
+          "start": 6.28,
+          "end": 6.34
         },
         {
           "word": "takes",
-          "start": 6.55,
-          "end": 6.81
+          "start": 6.34,
+          "end": 6.57
         },
         {
           "word": "a",
-          "start": 6.81,
-          "end": 6.84
+          "start": 6.57,
+          "end": 6.61
         },
         {
           "word": "step",
-          "start": 6.84,
-          "end": 7.64
+          "start": 6.61,
+          "end": 6.97
         },
         {
           "word": "the",
-          "start": 7.64,
-          "end": 7.7
+          "start": 6.97,
+          "end": 7.07
         },
         {
           "word": "whole",
-          "start": 7.7,
-          "end": 8.01
+          "start": 7.07,
+          "end": 7.25
         },
         {
           "word": "nest",
-          "start": 8.01,
-          "end": 8.37
+          "start": 7.25,
+          "end": 7.5
         },
         {
           "word": "follows",
-          "start": 8.37,
-          "end": 8.85
+          "start": 7.5,
+          "end": 8.05
         }
       ],
-      "start": 5.53,
-      "end": 8.85
+      "start": 5.34,
+      "end": 8.05
     },
     {
       "scene": "thread",
@@ -189,62 +179,62 @@
       "words": [
         {
           "word": "cotton",
-          "start": 8.94,
-          "end": 9.25
+          "start": 8.05,
+          "end": 8.39
         },
         {
           "word": "can",
-          "start": 9.25,
-          "end": 9.47
+          "start": 8.39,
+          "end": 8.54
         },
         {
           "word": "tangle",
-          "start": 9.47,
-          "end": 9.92
+          "start": 8.54,
+          "end": 8.99
         },
         {
           "word": "around",
-          "start": 9.92,
-          "end": 10.12
+          "start": 8.99,
+          "end": 9.18
         },
         {
           "word": "his",
-          "start": 10.12,
-          "end": 10.29
+          "start": 9.18,
+          "end": 9.31
         },
         {
           "word": "ankle",
-          "start": 10.29,
-          "end": 10.61
+          "start": 9.31,
+          "end": 9.63
         },
         {
           "word": "now",
-          "start": 10.7,
-          "end": 10.92
+          "start": 10.19,
+          "end": 10.32
         },
         {
           "word": "he",
-          "start": 10.92,
-          "end": 10.99
+          "start": 10.32,
+          "end": 10.41
         },
         {
           "word": "nearly",
-          "start": 10.99,
-          "end": 11.38
+          "start": 10.41,
+          "end": 10.67
         },
         {
           "word": "swallows",
-          "start": 11.38,
-          "end": 12.03
+          "start": 10.67,
+          "end": 11.24
         },
         {
           "word": "it",
-          "start": 12.03,
-          "end": 12.2
+          "start": 11.24,
+          "end": 11.4
         }
       ],
-      "start": 8.94,
-      "end": 12.2
+      "start": 8.05,
+      "end": 11.4
     },
     {
       "scene": "replace",
@@ -252,72 +242,72 @@
       "words": [
         {
           "word": "cotton",
-          "start": 12.35,
-          "end": 12.78
+          "start": 11.51,
+          "end": 11.95
         },
         {
           "word": "out",
-          "start": 12.78,
-          "end": 13.09
+          "start": 12.04,
+          "end": 12.33
         },
         {
           "word": "unscented",
-          "start": 13.17,
-          "end": 13.72
+          "start": 12.41,
+          "end": 12.98
         },
         {
           "word": "paper",
-          "start": 13.72,
-          "end": 14.0
+          "start": 12.98,
+          "end": 13.32
         },
         {
           "word": "bedding",
-          "start": 14.0,
-          "end": 14.5
+          "start": 13.32,
+          "end": 13.71
         },
         {
           "word": "in",
-          "start": 14.5,
-          "end": 14.78
+          "start": 13.71,
+          "end": 14.01
         },
         {
           "word": "tear",
-          "start": 14.88,
-          "end": 15.04
+          "start": 14.09,
+          "end": 14.27
         },
         {
           "word": "up",
-          "start": 15.04,
-          "end": 15.15
+          "start": 14.27,
+          "end": 14.33
         },
         {
           "word": "some",
-          "start": 15.15,
-          "end": 15.29
+          "start": 14.33,
+          "end": 14.49
         },
         {
           "word": "paper",
-          "start": 15.29,
-          "end": 15.55
+          "start": 14.49,
+          "end": 14.76
         },
         {
           "word": "for",
-          "start": 15.55,
-          "end": 15.66
+          "start": 14.76,
+          "end": 14.9
         },
         {
           "word": "his",
-          "start": 15.66,
-          "end": 15.79
+          "start": 14.9,
+          "end": 15.02
         },
         {
           "word": "nest",
-          "start": 15.79,
-          "end": 16.14
+          "start": 15.02,
+          "end": 15.37
         }
       ],
-      "start": 12.35,
-      "end": 16.14
+      "start": 11.51,
+      "end": 15.37
     },
     {
       "scene": "nest",
@@ -325,77 +315,77 @@
       "words": [
         {
           "word": "free",
-          "start": 16.22,
-          "end": 16.56
+          "start": 15.37,
+          "end": 15.82
         },
         {
           "word": "feet",
-          "start": 16.56,
-          "end": 16.86
+          "start": 15.82,
+          "end": 16.24
         },
         {
           "word": "he",
-          "start": 16.98,
-          "end": 17.07
+          "start": 16.31,
+          "end": 16.38
         },
         {
           "word": "gathers",
-          "start": 17.07,
-          "end": 17.52
+          "start": 16.38,
+          "end": 16.83
         },
         {
           "word": "the",
-          "start": 17.52,
-          "end": 17.59
+          "start": 16.83,
+          "end": 16.92
         },
         {
           "word": "strips",
-          "start": 17.59,
-          "end": 18.06
+          "start": 16.92,
+          "end": 17.45
         },
         {
           "word": "tucks",
-          "start": 18.19,
-          "end": 18.44
+          "start": 17.45,
+          "end": 17.72
         },
         {
           "word": "them",
-          "start": 18.44,
-          "end": 18.61
+          "start": 17.72,
+          "end": 17.87
         },
         {
           "word": "under",
-          "start": 18.61,
-          "end": 18.79
+          "start": 17.87,
+          "end": 18.05
         },
         {
           "word": "his",
-          "start": 18.79,
-          "end": 18.92
+          "start": 18.05,
+          "end": 18.2
         },
         {
           "word": "chin",
-          "start": 18.92,
-          "end": 19.29
+          "start": 18.2,
+          "end": 18.53
         },
         {
           "word": "and",
-          "start": 19.4,
-          "end": 19.57
+          "start": 18.62,
+          "end": 18.79
         },
         {
           "word": "curls",
-          "start": 19.57,
-          "end": 19.9
+          "start": 18.9,
+          "end": 19.29
         },
         {
           "word": "up",
-          "start": 19.9,
-          "end": 20.13
+          "start": 19.29,
+          "end": 19.6
         }
       ],
-      "start": 16.22,
-      "end": 20.13
+      "start": 15.37,
+      "end": 19.6
     },
     {
       "scene": "paper",
@@ -403,22 +393,22 @@
       "words": [
         {
           "word": "that's",
-          "start": 20.13,
-          "end": 20.3
+          "start": 19.6,
+          "end": 20.24
         },
         {
           "word": "paper",
-          "start": 20.3,
-          "end": 20.56
+          "start": 20.36,
+          "end": 20.61
         },
         {
           "word": "bedding",
-          "start": 20.56,
-          "end": 20.9
+          "start": 20.61,
+          "end": 20.91
         }
       ],
-      "start": 20.13,
-      "end": 20.9
+      "start": 19.6,
+      "end": 20.91
     },
     {
       "scene": "scratch",
@@ -3085,52 +3075,52 @@
       "words": [
         {
           "word": "still",
-          "start": 157.2371,
-          "end": 157.6071
+          "start": 157.3171,
+          "end": 157.6271
         },
         {
           "word": "using",
-          "start": 157.6071,
-          "end": 157.9771
+          "start": 157.6271,
+          "end": 157.9571
         },
         {
           "word": "a",
-          "start": 157.9771,
-          "end": 158.0071
+          "start": 157.9571,
+          "end": 158.0171
         },
         {
           "word": "small",
-          "start": 158.0071,
-          "end": 158.3671
+          "start": 158.0171,
+          "end": 158.4171
         },
         {
           "word": "cage",
-          "start": 158.3671,
-          "end": 158.8771
+          "start": 158.4171,
+          "end": 158.9271
         },
         {
           "word": "try",
-          "start": 158.9571,
-          "end": 159.2471
+          "start": 159.0771,
+          "end": 159.2871
         },
         {
           "word": "these",
-          "start": 159.2471,
-          "end": 159.5271
+          "start": 159.2871,
+          "end": 159.4771
         },
         {
           "word": "changes",
-          "start": 159.5271,
-          "end": 159.9271
+          "start": 159.4771,
+          "end": 159.8771
         },
         {
           "word": "tonight",
-          "start": 159.9271,
-          "end": 160.3371
+          "start": 159.8771,
+          "end": 160.2971
         }
       ],
-      "start": 157.2371,
-      "end": 160.3371
+      "start": 157.3171,
+      "end": 160.2971
     },
     {
       "scene": "more",
@@ -3139,21 +3129,21 @@
         {
           "word": "add",
           "start": 160.4471,
-          "end": 160.7371
+          "end": 160.6771
         },
         {
           "word": "deeper",
-          "start": 160.7371,
-          "end": 161.0471
+          "start": 160.6771,
+          "end": 161.0071
         },
         {
           "word": "bedding",
-          "start": 161.0471,
-          "end": 161.4671
+          "start": 161.0071,
+          "end": 161.4471
         }
       ],
       "start": 160.4471,
-      "end": 161.4671
+      "end": 161.4471
     },
     {
       "scene": "wheel",
@@ -3161,42 +3151,42 @@
       "words": [
         {
           "word": "a",
-          "start": 161.5771,
-          "end": 161.6371
+          "start": 161.5171,
+          "end": 161.5971
         },
         {
           "word": "big",
-          "start": 161.6371,
-          "end": 161.9071
+          "start": 161.5971,
+          "end": 161.8971
         },
         {
           "word": "wheel",
-          "start": 161.9071,
-          "end": 162.2871
+          "start": 161.8971,
+          "end": 162.2671
         },
         {
           "word": "with",
-          "start": 162.2871,
-          "end": 162.4271
+          "start": 162.2671,
+          "end": 162.3971
         },
         {
           "word": "a",
-          "start": 162.4271,
-          "end": 162.4671
+          "start": 162.3971,
+          "end": 162.4471
         },
         {
           "word": "solid",
-          "start": 162.4671,
-          "end": 162.9671
+          "start": 162.4471,
+          "end": 162.9071
         },
         {
           "word": "surface",
-          "start": 162.9671,
-          "end": 163.5571
+          "start": 162.9071,
+          "end": 163.4171
         }
       ],
-      "start": 161.5771,
-      "end": 163.5571
+      "start": 161.5171,
+      "end": 163.4171
     },
     {
       "scene": "hut",
@@ -3204,32 +3194,32 @@
       "words": [
         {
           "word": "and",
-          "start": 163.6471,
-          "end": 163.8471
+          "start": 163.4171,
+          "end": 163.7671
         },
         {
           "word": "a",
-          "start": 163.8471,
-          "end": 163.8871
+          "start": 163.7671,
+          "end": 163.7971
         },
         {
           "word": "place",
-          "start": 163.8871,
-          "end": 164.1671
+          "start": 163.7971,
+          "end": 164.0571
         },
         {
           "word": "to",
-          "start": 164.1671,
-          "end": 164.2571
+          "start": 164.0571,
+          "end": 164.1471
         },
         {
           "word": "hide",
-          "start": 164.2571,
-          "end": 164.6171
+          "start": 164.1471,
+          "end": 164.5371
         }
       ],
-      "start": 163.6471,
-      "end": 164.6171
+      "start": 163.4171,
+      "end": 164.5371
     },
     {
       "scene": "soon",
@@ -3237,111 +3227,91 @@
       "words": [
         {
           "word": "and",
-          "start": 164.6871,
-          "end": 164.9871
+          "start": 164.5371,
+          "end": 164.8771
         },
         {
           "word": "move",
-          "start": 164.9871,
-          "end": 165.2371
+          "start": 164.8771,
+          "end": 165.1871
         },
         {
           "word": "him",
-          "start": 165.2371,
-          "end": 165.3771
+          "start": 165.1871,
+          "end": 165.2971
         },
         {
           "word": "into",
-          "start": 165.3771,
-          "end": 165.5971
+          "start": 165.2971,
+          "end": 165.4971
         },
         {
           "word": "a",
-          "start": 165.5971,
-          "end": 165.6371
+          "start": 165.4971,
+          "end": 165.5371
         },
         {
           "word": "bigger",
-          "start": 165.6371,
-          "end": 165.9771
+          "start": 165.5371,
+          "end": 165.9671
         },
         {
           "word": "home",
-          "start": 165.9771,
-          "end": 166.2871
+          "start": 165.9671,
+          "end": 166.3271
         },
         {
           "word": "as",
-          "start": 166.2871,
-          "end": 166.3871
+          "start": 166.3271,
+          "end": 166.5271
         },
         {
           "word": "soon",
-          "start": 166.3871,
-          "end": 166.6971
+          "start": 166.5271,
+          "end": 166.9171
         },
         {
           "word": "as",
-          "start": 166.6971,
-          "end": 166.8071
+          "start": 166.9171,
+          "end": 167.0471
         },
         {
           "word": "you",
-          "start": 166.8071,
-          "end": 166.8671
+          "start": 167.0471,
+          "end": 167.1071
         },
         {
           "word": "can",
-          "start": 166.8671,
-          "end": 167.2171
+          "start": 167.1071,
+          "end": 167.4871
         }
       ],
-      "start": 164.6871,
-      "end": 167.2171
+      "start": 164.5371,
+      "end": 167.4871
     },
     {
       "scene": "loop",
-      "text": "Funny how it all begins the moment...",
+      "text": "And to think...",
       "words": [
         {
-          "word": "funny",
-          "start": 167.3071,
-          "end": 167.5971
+          "word": "and",
+          "start": 167.6071,
+          "end": 167.7471
         },
         {
-          "word": "how",
-          "start": 167.5971,
-          "end": 167.7371
+          "word": "to",
+          "start": 167.7471,
+          "end": 167.8071
         },
         {
-          "word": "it",
-          "start": 167.7371,
-          "end": 167.7971
-        },
-        {
-          "word": "all",
-          "start": 167.7971,
-          "end": 167.9671
-        },
-        {
-          "word": "begins",
-          "start": 167.9671,
-          "end": 168.6771
-        },
-        {
-          "word": "the",
-          "start": 168.6771,
-          "end": 168.7671
-        },
-        {
-          "word": "moment",
-          "start": 168.7671,
-          "end": 169.3371
+          "word": "think",
+          "start": 167.8071,
+          "end": 168.1671
         }
       ],
-      "start": 167.3071,
-      "end": 169.3371
+      "start": 167.6071,
+      "end": 168.1671
     }
   ],
-  "sha256": "9fba6edda650d1d955c3eff80b0799f3a2712819a9cd52a0a98c5a14d36b6c96"
+  "sha256": "e07d20ca39664ad8a46be35e1a047dec00adc92573e9cb2daf32e8aba16f087e"
 }

@@ -3,6 +3,7 @@
 import contact
 from finish_hm import *
 from collections import defaultdict
+from itertools import product
 
 
 def collect(s, cam, w, ss=None):
@@ -11,6 +12,9 @@ def collect(s, cam, w, ss=None):
     for i, face in enumerate(getattr(s, "faces3d", [])):
         xy = cam.project(face)
         c.keep.append(("face" + str(i), tuple(np.r_[xy.min(0), xy.max(0)])))
+    if contact.scene in ("friend", "alone"):
+        xy = cam.project(s.latch)
+        c.latch = tuple(np.r_[xy.min(0), xy.max(0)])
     for mesh in getattr(s, "pets", []):
         if contact.scene in ("roll", "bath"):
             contact.log["sand"].append(float(mesh[:, 2].min() - 0.055))
@@ -41,6 +45,22 @@ def setup():
         original(s, p, size, material, R, *args, **kwargs)
 
     Scene.oval = oval
+    original_box = Scene.box
+
+    def box(s, p, size, m, *args, **kwargs):
+        if contact.scene in ("friend", "alone") and tuple(size) == (
+            0.205,
+            0.056,
+            0.067,
+        ):
+            corners = np.array(list(product([-0.5, 0.5], repeat=3))) * size
+            s.latch = s.origin + (p + corners) @ s.transform.T
+        original_box(s, p, size, m, *args, **kwargs)
+
+    Scene.box = box
+
+
+MATCH = False
 
 
 def test(i):
@@ -48,11 +68,21 @@ def test(i):
     contact.scene = cue(t)[0]
     contact.log = defaultdict(list)
     c = draw(t, 27)
-    captions(c, i, FPS)
+    index = captions(c, i, FPS)
     rectangles = []
     for label in c.report:
         label["risks"] += check(label["peak"], rectangles)
         rectangles.append((label["text"], label["peak"]))
+    if hasattr(c, "latch"):
+        left, top, right, bottom = c.latch
+        x, y, r, b = c.report[-1]["peak"]
+        contact.log["latch_px"].append(
+            float(max(x - right, left - r, y - bottom, top - b))
+        )
+    if MATCH:
+        saved = json.loads((FRAMES / f"{i:05d}.json").read_text())
+        computed = json.loads(json.dumps([index, c.keep, c.report]))
+        assert saved == computed, (i, contact.scene, saved, computed)
     return [
         i,
         contact.scene,
@@ -83,5 +113,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--stride", type=int, default=1)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--match", action="store_true")
     args = p.parse_args()
+    MATCH = args.match
     audit(args.stride, args.jobs)

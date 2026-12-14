@@ -17,7 +17,8 @@ town = Path("../town3d/out")
 layout = json.loads((town / "layout.json").read_text())
 seats = json.loads(Path("../cars3d/out/seats.json").read_text())["cars"]["van"]
 bounds = json.loads(Path("../cars3d/out/geometry_checks.json").read_text())
-timeline = json.loads(Path("shots.json").read_text())
+edit = "_b" if sys.argv[1:] == ["final_b"] else ""
+timeline = json.loads(Path("shots" + edit + ".json").read_text())
 mark = layout["blocking"]["straddle"]
 wheels = seats["wheels"]
 rear = mark["position"][2] + wheels["centers"]["RR"][2] + wheels["radius"]
@@ -58,11 +59,10 @@ def smooth(t):
 v_front = mark["position"][2] + bounds["van"]["world_bounds_m"][1][2]
 lo, hi = bounds["kei_yellow"]["world_bounds_m"]
 turn = layout["blocking"]["turning"]
+turn_end = timeline.get("tap", timeline["watch"])
 sep = []
-for i in range(
-    int(np.ceil(timeline["turn"] * 30)), int(np.ceil(timeline["watch"] * 30))
-):
-    u = (i / 30 - timeline["turn"]) / (timeline["watch"] - timeline["turn"])
+for i in range(int(np.ceil(timeline["turn"] * 30)), int(np.ceil(turn_end * 30))):
+    u = (i / 30 - timeline["turn"]) / (turn_end - timeline["turn"])
     a = smooth(u / 0.4)
     b = smooth((u - 0.61) / 0.39)
     z = turn["position"][2] - 0.36 * (0.69 * a - 0.55 * b)
@@ -81,4 +81,6 @@ results.update(
     turnGapLowerBoundM=round(float(min(sep)), 4),
 )
 print(results)
-Path("geometry_checks.json").write_text(json.dumps(results, indent=2) + "\n")
+Path("geometry" + edit + "_checks.json").write_text(
+    json.dumps(results, indent=2) + "\n"
+)

@@ -186,4 +186,23 @@ for key, obj in [
         + "\n"
     )
 np.savez(work / "voices.npz", *samples)
-print(clock, len(shots), clock / len(shots), shots)
+# v3.2 keeps the dialogue, music and sound effects on the v3.1 clock.
+# Only the picture edit changes. Retain the original cue sheet for mix.py.
+revision = {}
+for key, start in shots.items():
+    if key == "turn":
+        revision["returnVan"] = 32.1
+        start = 33.3
+    if key == "watch":
+        revision["tap"] = 34.25
+        start = 34.83
+    if key == "slump":
+        revision["payExit"] = 42.62
+        start = 43.68
+    if key != "board":
+        revision[key] = start
+edit = [*revision.values(), cuts[-1]]
+assert sorted(set(edit)) == edit
+for key, obj in [("shots_b", revision), ("cuts_b", edit)]:
+    Path(key + ".json").write_text(json.dumps(obj, indent=2) + "\n")
+print(clock, len(revision), clock / len(revision), revision)

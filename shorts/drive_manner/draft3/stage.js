@@ -6,7 +6,7 @@ const { sin, cos, PI, exp } = Math,
   S = (a, b, t) => T.MathUtils.smoothstep(t, a, b)
 const keys = { a: 'aa', i: 'ih', u: 'ou', e: 'ee', o: 'oh' }
 const blink = (t, ...at) => Math.max(0, ...at.map((x) => 1 - S(0.013, 0.097, Math.abs(x - t))))
-function chin(bone, h) {
+function chin(bone, h, watch = false) {
   // Left wrist in seated body coordinates. Two-link arm with the elbow out.
   const loc = (k) => bone(k).getWorldPosition(V())
   const align = (name, dir, thumb) => {
@@ -22,7 +22,7 @@ function chin(bone, h) {
   const a = shoulder.distanceTo(elbow),
     b = elbow.distanceTo(hand)
   const d = loc('head')
-      .add(V(h < 0 ? -0.03 : -0.089, -0.157 + h, h < 0 ? 0.326 : 0.129))
+      .add(watch ? V(0.043, -0.218, 0.21) : V(h < 0 ? -0.03 : -0.089, -0.157 + h, h < 0 ? 0.326 : 0.129))
       .sub(shoulder),
     l = d.length()
   const f = (a * a + l * l - b * b) / (2 * l),
@@ -33,14 +33,16 @@ function chin(bone, h) {
     .setLength(Math.sqrt(Math.max(0, a * a - f * f)))
     .addScaledVector(axis, f)
   align('leftUpperArm', arm, V(0, 1, 1))
-  align('leftLowerArm', d.sub(arm), V(-1, 0.15, 0))
-  align('leftHand', V(-0.62, 0.82, -0.12), V(-1, -0.3, -0.2))
+  align('leftLowerArm', d.sub(arm), watch ? V(0, 0.36, -0.94) : V(-1, 0.15, 0))
+  if (watch) align('leftHand', V(-1, 0.27, 0.08), V(0, 0.36, -0.94))
+  else align('leftHand', V(-0.62, 0.82, -0.12), V(-1, -0.3, -0.2))
   for (const finger of ['Index', 'Middle', 'Ring', 'Little']) {
     for (const [i, j] of ['Proximal', 'Intermediate', 'Distal'].entries())
       bone('left' + finger + j).rotation.set(0, 0, -[0.83, 1.28, 0.84][i])
   }
 }
 export function stage({
+  revision,
   scene,
   town,
   van,
@@ -207,6 +209,90 @@ export function stage({
     root.updateMatrixWorld(true)
   }
 
+  function seatedLegs(k = 0) {
+    for (const [side, sign] of [
+      ['right', -1],
+      ['left', 1],
+    ]) {
+      const straighten = S(0.41 + sign * 0.035, 0.91, k)
+      const thigh = bone(side + 'UpperLeg'),
+        leg = bone(side + 'LowerLeg'),
+        foot = bone(side + 'Foot')
+      thigh.rotation.set(-1.856 * (1 - straighten), 0, 0.033 * sign * (1 - straighten))
+      const lower = Q().setFromEuler(
+        new T.Euler(-0.695 * (1 - straighten), 0, 0.025 * sign * (1 - straighten)),
+      )
+      leg.quaternion.copy(thigh.quaternion).invert().multiply(lower)
+      foot.quaternion
+        .copy(lower)
+        .invert()
+        .multiply(Q().setFromEuler(new T.Euler(-0.14 * (1 - straighten), 0.049 * sign * (1 - straighten), 0)))
+    }
+  }
+
+  // The driver backs into the gap only after the free edge clears his body.
+  // On exit he turns towards the machine and walks out of the shot.
+  function vanDoor(boarding, u, dynamic) {
+    const k = boarding ? 1 - S(0.24, 0.99, u) : S(0, 0.82, u)
+    throughDoor(false, k, dynamic)
+    // Lift his hips over the side bolster and keep both soles above the
+    // sill while the legs pivot. The outside foot reaches the pavement first.
+    const out = S(0.22, 0.85, k)
+    kan.position.y += 0.06 * sin(PI * out) + 0.071 * S(0.16, 0.38, k) * (1 - S(0.51, 0.73, k))
+    seatedLegs(k)
+    bone('head').rotation.x += 0.21 * sin(PI * k)
+    bone('spine').rotation.x += 0.14 * sin(PI * k)
+    if (boarding) {
+      car.door(1.08 * S(0, 0.26, u) * S(0, 0.38, k))
+      const approach = S(0.14, 0.39, u)
+      kan.position.z -= 0.69 * (1 - approach)
+      kan.rotation.y += 2.42 * (1 - approach)
+      const reach = 1 - S(0.14, 0.27, u)
+      const pull = S(0, 0.185, u)
+      bone('rightUpperArm').rotation.z += (0.46 - 0.52 * pull) * reach
+      bone('rightUpperArm').rotateY((0.77 - 0.28 * pull) * reach)
+      bone('rightLowerArm').rotateY((0.12 + 1.23 * pull) * reach)
+    } else {
+      const leave = S(0.74, 1, u)
+      kan.position.x -= 0.51 * leave
+      kan.position.z -= 0.38 * leave
+      if (leave > 0) walk(8 * u, 0.34 * leave)
+    }
+  }
+
+  // Raise the left wrist clear of the rim, rotate the dial towards his eyes,
+  // then settle back into the two-handed grip. Work in the driver's local frame.
+  function checkTime(lift) {
+    const keys = Object.keys(poses.drive.bones).filter((k) => k.startsWith('left') && !/Leg|Foot|Toe/.test(k))
+    const start = keys.map((k) => bone(k).quaternion.clone())
+    chin(bone, 0, true)
+    keys.forEach((k, i) => bone(k).quaternion.slerp(start[i], 1 - lift))
+  }
+
+  function waiting(name, t, s, face, beat) {
+    const a = t - times.watch
+    const lift = S(0.25, 0.63, a) * (1 - S(1.16, 1.98, a))
+    const look = S(0.13, 0.58, a) * (1 - S(1.12, 1.61, a))
+    const shock = name === 'shock' ? S(0, 0.18, s) : 0
+    const tense = 1 - S(0.39, 0.67, a)
+    const tap = (0.5 + 0.5 * cos(22 * (t - times.tap))) * (1 - S(-0.16, 0, a))
+    for (const [i, joint] of ['Proximal', 'Intermediate', 'Distal'].entries()) {
+      bone('leftIndex' + joint).rotateZ([0.73, 0.56, 0.39][i] * tap)
+    }
+    if (lift > 0) checkTime(lift)
+    bone('neck').rotation.x = 0.16 * look - 0.07 * shock
+    bone('head').rotation.set(
+      -0.085 + 0.36 * look + beat - 0.16 * shock,
+      0.17 * look + 0.13 * tense * sin(6 * a),
+      -0.06 * tense - 0.08 * look + 0.03 * shock,
+    )
+    face.lookDown = 0.96 * look
+    face.angry = tense
+    face.relaxed = 0.47 * tense
+    face.surprised = name === 'shock' ? 1 : 0.88 * (1 - tense)
+    face.sad = 0.25 * S(1.76, 2.58, a) * (1 - shock)
+  }
+
   return (name, t, s, u) => {
     const dynamic = []
     coin.visible = false
@@ -217,6 +303,7 @@ export function stage({
       return shot(c.position, c.target, f, yc, focus, opts)
     }
     const oneOf = (...names) => names.includes(name)
+    const inVan = revision && oneOf('turn', 'tap', 'watch', 'frozen', 'dread', 'shock')
     const moving = oneOf('arrival', 'overhead', 'park')
     const beat = 0.025 * sin(9 * s) + 0.014 * sin(17 * s),
       nod = S(0.01, 0.26, s) * (1 - S(0.26, 0.58, s))
@@ -227,8 +314,8 @@ export function stage({
     yellow.visible = name === 'turn'
     shadowY.visible = yellow.visible
     shadowV.visible = moving
-    strap.visible = oneOf('arrival', 'driver', 'driverSide', 'overhead', 'park', 'release')
-    glass.visible = !oneOf('driver', 'driverSide', 'board', 'vanExit')
+    strap.visible = inVan || oneOf('arrival', 'driver', 'driverSide', 'overhead', 'park', 'release')
+    glass.visible = !oneOf('driver', 'driverSide', 'board', 'vanExit', 'returnVan', 'payExit')
     car.door(0)
     mintCar.door(0)
     car.travel(0)
@@ -280,6 +367,8 @@ export function stage({
       dynamic.push(door, bell)
     }
     if (
+      inVan ||
+      oneOf('returnVan', 'payExit') ||
       oneOf(
         'arrival',
         'driver',
@@ -313,35 +402,35 @@ export function stage({
       const head = bone('head'),
         spine = bone('spine')
       head.rotation.set(beat + 0.11 * nod, -0.06 + 0.06 * sin(s * 5), -0.04)
-      if (moving || oneOf('driver', 'driverSide', 'release')) {
+      if (inVan || moving || oneOf('driver', 'driverSide', 'release')) {
         mix('drive', 'window', 0)
-        for (const [side, sign] of [
-          ['right', -1],
-          ['left', 1],
-        ]) {
-          const thigh = bone(side + 'UpperLeg'),
-            leg = bone(side + 'LowerLeg'),
-            foot = bone(side + 'Foot')
-          thigh.rotation.set(-1.856, 0, 0.033 * sign)
-          const lower = Q().setFromEuler(new T.Euler(-0.695, 0, 0.025 * sign))
-          leg.quaternion.copy(thigh.quaternion).invert().multiply(lower)
-          foot.quaternion
-            .copy(lower)
-            .invert()
-            .multiply(Q().setFromEuler(new T.Euler(-0.14, 0.049 * sign, 0)))
-        }
+        seatedLegs()
         const glance = name === 'driver' ? -S(0.16, 1, s) : name === 'driverSide' ? -1 : 0.14
         bone('neck').rotation.y = 0.34 * glance
         head.rotation.set(-0.1 + beat + 0.08 * nod, 0.67 * glance + 0.08 * cos(s * 5), -0.07)
         face.lookRight = Math.max(0, -0.56 * glance)
         face.happy = name === 'driverSide' ? 0.73 : 0.22
-        if (name === 'driverSide') chin(bone, 0.027 * S(0, 0.4, s))
+        if (inVan) {
+          bone('neck').rotation.y = 0
+          face.happy = 0
+          waiting(name, t, s, face, beat)
+        } else if (revision && oneOf('driver', 'driverSide')) {
+          const glance = S(0.17, 1.39, s) * (name === 'driver' ? 1 : -1)
+          bone('neck').rotation.y = 0.22 * glance
+          head.rotation.y = 0.47 * glance + 0.05 * sin(4 * s)
+          face.lookLeft = Math.max(0, 0.6 * glance)
+          face.lookRight = Math.max(0, -0.6 * glance)
+        } else if (name === 'driverSide') chin(bone, 0.027 * S(0, 0.4, s))
         kan.position
           .fromArray(seat.driver_hip)
           .sub(bone('hips').position)
           .applyQuaternion(van.quaternion)
           .add(van.position)
         kan.rotation.y = van.rotation.y
+      } else if (oneOf('returnVan', 'payExit')) {
+        vanDoor(name === 'returnVan', u, dynamic)
+        face[name === 'returnVan' ? 'angry' : 'sad'] = 0.93
+        face.lookDown = 0.44
       } else if (oneOf('board', 'vanExit')) {
         throughDoor(false, name === 'board' ? 1 - u : u, dynamic)
         face.happy = name === 'board' ? 0 : 0.68
@@ -368,7 +457,11 @@ export function stage({
           a = s * (fast ? 12 : 8.4)
         position(
           kan,
-          [0.075, 0.138 + 0.016 * cos(2 * a), reverse ? -0.87 + 1.5 * s : 1.39 - s * (fast ? 2.13 : 1.64)],
+          [
+            0.075,
+            0.138 + 0.016 * cos(2 * a),
+            reverse ? -0.87 + (revision ? 2.52 : 1.5) * s : 1.39 - s * (fast ? 2.13 : 1.64),
+          ],
           reverse ? 0 : 181,
         )
         walk(a, fast ? 0.52 : 0.37)
@@ -404,10 +497,19 @@ export function stage({
         } else face.sad = 0.47 * (1 - wrist)
       } else if (name === 'slump') {
         position(kan, [-8.76, 0, 7.476], 192)
+        if (revision) {
+          const walkIn = 1 - S(0, 0.59, s)
+          kan.position.z += 0.94 * walkIn
+          kan.position.x += 0.43 * walkIn
+          kan.rotation.y += 0.43 * walkIn
+          kan.position.y += 0.027 * Math.abs(sin(s * 11)) * walkIn
+          s = Math.max(0, (s - 0.47) * 1.14)
+        }
         const a = S(0.15, 1.71, s)
         mix('stand', 'down', 0.5 * a)
         mix('stand', 'point', S(0.23, 0.77, s) * (1 - S(1.32, 1.79, s)), (k) => k.startsWith('right'))
         bone('rightUpperArm').rotateOnWorldAxis(V(1, 0, 0), 0.578 * S(0.23, 0.77, s) * (1 - S(1.32, 1.79, s)))
+        if (revision && t - times.slump < 0.54) walk(t * 11, 0.33 * (1 - S(0.32, 0.54, t - times.slump)))
         coin.visible = s > 0.28 && s < 1.03
         const slot = V(-8.506, 1.076, 6.896)
         coin.position
@@ -421,8 +523,13 @@ export function stage({
       } else {
         position(kan, [0.26, 0.145, -0.83], 106)
         const sink = S(0.12, 1.64, s)
-        mix('one', 'down', 0.65 * sink)
-        bone('rightShoulder').rotation.y += 0.62
+        if (revision) {
+          mix('stand', 'down', 0.12 + 0.88 * sink)
+          face.lookDown = 0.58 * sink
+        } else {
+          mix('one', 'down', 0.65 * sink)
+          bone('rightShoulder').rotation.y += 0.62
+        }
         head.rotation.set(0.01 + beat + 0.19 * sink, -0.12 + 0.035 * sin(s * 5), -0.05)
         face.sad = 0.65 + 0.35 * sink
         face.surprised = 0.33 * (1 - sink)
@@ -479,6 +586,41 @@ export function stage({
       } else service.seek(name === 'bow' ? 'Bow' : 'No', name === 'bow' ? 0.43 + 1.65 * s : 1.48 * s)
       talk(F, 'staff', t, [24.01, 27.71, 49.31])
       dynamic.push(staff)
+    }
+    if (revision) {
+      switch (name) {
+        case 'driver':
+          return close([0.38, 1.39, 5.85], [-0.435, 1.361, 5.214], 57, 0.565)
+        case 'driverSide':
+          return close([-0.775, 1.406, 5.88], [-0.432, 1.384, 5.11], 62, 0.582)
+        case 'returnVan':
+        case 'payExit':
+          return shot([-3.53, 1.53, 3.79], [-1.11, 1.24, 4.9], 43, 0.547)
+        case 'turn':
+          return shot([-0.38, 1.53, 5.185], [0.035, 1.038, 9.37], 79, 0.358, false, { zoom: 1 + 0.025 * u })
+        case 'tap':
+          return close([0.036, 1.29, 5.64], [-0.273, 1.151, 5.443], 52, 0.49)
+        case 'watch':
+          return close([0.226, 1.61, 5.366], [-0.418, 1.378, 5.199], 62, 0.532)
+        case 'frozen':
+          return close([-0.616, 1.426, 5.89], [-0.436, 1.395, 5.137], 55, 0.48)
+        case 'dread':
+          return close([0.014, 1.442, 5.792], [-0.43, 1.411, 5.116], 48, 0.492)
+        case 'shock':
+          return close([-0.319, 1.41, 5.895], [-0.44, 1.426, 5.098], 49, 0.486, {
+            zoom: 1 + 0.18 * S(0, 0.24, s),
+            tilt: 0.009 * sin(s * 54) * exp(-3 * s),
+          })
+        case 'meter':
+          return view('lot_screen_3', 59, 0.347, { zoom: 1 + 0.08 * (s % 0.63) })
+        case 'slump':
+          return shot([-6.91, 1.51, 6.96], [-8.582, 1.35, 7.225], 46, 0.56)
+        case 'tears':
+          return close([1.557, 1.783, -1.11], [0.374, 1.749, -0.758], 36, 0.348, {
+            zoom: 1 + 0.058 * u,
+            tilt: -0.057 * S(0.1, 1.62, s),
+          })
+      }
     }
     switch (name) {
       case 'arrival':

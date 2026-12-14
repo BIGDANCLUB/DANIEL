@@ -12,13 +12,17 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 mode = sys.argv[1]
-assert mode in ("preview", "final")
-fps = 30 if mode == "final" else 15
+assert mode in ("preview", "final", "final_b")
+revision = mode == "final_b"
+edit = "_b" if revision else ""
+fps = 15 if mode == "preview" else 30
 film = Path("/home/user/out/drive_manner") / (
-    "draft3.mp4" if fps == 30 else "draft3_preview.mp4"
+    {"preview": "draft3_preview.mp4", "final": "draft3.mp4", "final_b": "draft3b.mp4"}[
+        mode
+    ]
 )
-shots = json.loads(Path("shots.json").read_text())
-cuts = json.loads(Path("cuts.json").read_text())
+shots = json.loads(Path("shots" + edit + ".json").read_text())
+cuts = json.loads(Path("cuts" + edit + ".json").read_text())
 timing = json.loads(Path("timing.json").read_text())
 duration = cuts[-1]
 count = round(duration * fps)
@@ -105,7 +109,7 @@ talk = [overlay(f"talk{i:02}", 0, 450) for i in range(len(timing))]
 inserts = {
     round(at * fps): [overlay(f"timer_{clock}", 598, 1650)]
     for at, clock in [
-        (shots["watch"] + 0.08, 238),
+        (next(line["start"] for line in timing if line["n"] == 14) + 0.08, 238),
         (shots["frozen"] - 0.06, 280),
         (shots["dread"], 300),
     ]
@@ -150,6 +154,33 @@ for j, name in enumerate(shots):
         at = [0.05, 0.52, 0.96]
     if name in ("park", "serve"):
         at = [0.04, 0.38, 0.64, 0.94]
+    if revision:
+        samples = {
+            "driver": 4,
+            "driverSide": 4,
+            "overhead": 2,
+            "leave": 1,
+            "outDoor": 2,
+            "returnVan": 11,
+            "turn": 5,
+            "tap": 6,
+            "watch": 6,
+            "frozen": 6,
+            "dread": 3,
+            "lock3": 2,
+            "lock4": 2,
+            "shock": 4,
+            "meter": 2,
+            "payExit": 9,
+            "slump": 8,
+            "release": 2,
+            "park": 2,
+            "tears": 7,
+            "line": 1,
+        }
+        if name not in samples:
+            continue
+        at = np.linspace(0, 1, samples[name]) if samples[name] > 1 else [0.5]
     for p in at:
         pick[round(first + p * (last - first))] = name
 cap = cv2.VideoCapture(str(film))
@@ -213,5 +244,29 @@ result = {
     "minVoiceCorrelation": round(min(corr), 4),
     "maxMeanTextLumaError": round(float(worst), 3),
 }
+if revision and film.with_name("draft3.mp4").exists():
+
+    def audio_hash(path):
+        return subprocess.check_output(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                path,
+                "-map",
+                "0:a:0",
+                "-c",
+                "copy",
+                "-f",
+                "hash",
+                "-",
+            ]
+        )
+
+    result["sameAudioPacketsAsDraft3"] = audio_hash(film) == audio_hash(
+        film.with_name("draft3.mp4")
+    )
+    assert result["sameAudioPacketsAsDraft3"]
 print(json.dumps(result, indent=2))
 Path(mode + "_checks.json").write_text(json.dumps(result, indent=2) + "\n")

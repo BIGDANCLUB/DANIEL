@@ -17,7 +17,8 @@ const image = async (p) => {
   await i.decode()
   return i
 }
-export async function build(w) {
+export async function build(w, revision = false) {
+  const edit = revision ? '_b' : ''
   const h = Math.round((w * 16) / 9),
     y = Math.round((458 * w) / 1080),
     H = h - y
@@ -65,7 +66,7 @@ export async function build(w) {
     json('/town3d/out/layout.json'),
     new HDRLoader().setDataType(T.FloatType).loadAsync('/town3d/out/day.hdr'),
     json('/draft3/.work/mouth.json'),
-    json('/draft3/cuts.json'),
+    json('/draft3/cuts' + edit + '.json'),
     json('/draft3/timing.json'),
     Promise.all(
       [
@@ -77,7 +78,7 @@ export async function build(w) {
       ].map(image),
     ),
     vrm('staff/out/staff_v1'),
-    json('/draft3/shots.json'),
+    json('/draft3/shots' + edit + '.json'),
     Promise.all(Array.from({ length: 63 }, (_, i) => image('timer_' + (i + 238)))),
   ])
   const lot = parking(town, layout, '/town3d/out/')
@@ -150,6 +151,7 @@ export async function build(w) {
   const strap = belt(seats.cars.van, true)
   van.add(strap)
   const shot = stage({
+    revision,
     scene,
     town,
     van,
@@ -181,6 +183,7 @@ export async function build(w) {
   const ctx = canvas.getContext('2d', { alpha: false })
   ctx.imageSmoothingQuality = 'high'
   const stamp = (index, x, y) => ctx.drawImage(art[index], x, y)
+  const timerStart = timing.find((line) => line.n === 14).start
   const caches = []
   return async (t) => {
     const extra = t >= 60
@@ -190,10 +193,10 @@ export async function build(w) {
     let name = extra ? 'returnMint' : Object.keys(times)[id - 1]
     const lcd =
       name === 'meter'
-        ? s < 0.74
+        ? s < (revision ? 0.63 : 0.74)
           ? '3'
           : '4'
-        : t >= times.slump + 1.03
+        : t >= times.slump + (revision ? 1.43 : 1.03)
           ? 'thanks'
           : name === 'slump'
             ? '4'
@@ -268,10 +271,10 @@ export async function build(w) {
     stamp(0, 0, 0)
     const index = timing.findIndex((a) => a.start <= t && t < a.end)
     if (index >= 0) stamp(4 + index, 0, 450)
-    if (t >= times.watch && t < times.lock3) {
+    if (t >= timerStart && t < times.lock3) {
       const clock =
         t < times.frozen
-          ? 42 * T.MathUtils.smoothstep(t, times.watch + 0.15, times.frozen - 0.16)
+          ? 42 * T.MathUtils.smoothstep(t, timerStart + 0.15, times.frozen - 0.16)
           : 42 + 20 * T.MathUtils.smoothstep(t, times.frozen + 0.02, times.frozen + 0.61)
       ctx.drawImage(timer[Math.round(clock)], 598, 1650, 450, 219)
     }

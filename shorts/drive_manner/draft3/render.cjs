@@ -2,15 +2,17 @@ const fs = require('node:fs'),
   http = require('node:http')
 const { chromium } = require('playwright')
 const mode = process.argv[2] || 'proof',
-  full = mode === 'final',
-  proof = mode === 'proof'
+  revision = mode.endsWith('_b'),
+  full = mode === 'final' || mode === 'final_b',
+  proof = mode === 'proof' || mode === 'proof_b'
 const W = full ? 1080 : proof ? 360 : 540,
   fps = full ? 30 : 15
-if (!['preview', 'final', 'proof'].includes(mode)) throw Error('Expected preview, final or proof')
+if (!['preview', 'final', 'proof', 'proof_b', 'final_b'].includes(mode))
+  throw Error('Expected preview, final, proof, final_b or proof_b')
 const dir = '.work/' + mode
 fs.mkdirSync(dir, { recursive: true })
 const name = (i) => dir + '/' + String(i).padStart(4, '0') + '.jpg'
-const cuts = JSON.parse(fs.readFileSync('cuts.json'))
+const cuts = JSON.parse(fs.readFileSync(revision ? 'cuts_b.json' : 'cuts.json'))
 const frames =
   process.argv.length > 3
     ? process.argv.slice(3).map(Number)
@@ -68,9 +70,12 @@ async function run() {
       if (!m.text().includes('GPU stall')) console.log(m.text().slice(0, 400))
     })
     await tab.goto('http://127.0.0.1:' + server.address().port + '/')
-    await tab.evaluate(async (W) => {
-      window.frame = await (await import('/draft3/film.js')).build(W)
-    }, W)
+    await tab.evaluate(
+      async ([W, revision]) => {
+        window.frame = await (await import('/draft3/film.js')).build(W, revision)
+      },
+      [W, revision],
+    )
     let n = 0,
       last = Date.now()
     for (const i of todo) {

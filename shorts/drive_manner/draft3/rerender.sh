@@ -5,12 +5,14 @@ mode=$1
 shift
 indices=$(python - "$mode" "$@" <<'PY'
 import sys,json,math
-shots=json.load(open('shots.json'))
-cuts=json.load(open('cuts.json'))
-fps=30 if sys.argv[1]=='final' else 15
+edit='_b' if sys.argv[1].endswith('_b') else ''
+shots=json.load(open('shots'+edit+'.json'))
+cuts=json.load(open('cuts'+edit+'.json'))
+fps=30 if sys.argv[1].startswith('final') else 15
 for name in sys.argv[2:]:
     i=list(shots).index(name)
-    print(*range(math.ceil(cuts[i]*fps),math.ceil(cuts[i+1]*fps)))
+    end = min(math.ceil(cuts[i+1]*fps), round(cuts[-1]*fps))
+    print(*range(math.ceil(cuts[i]*fps),end))
 PY
 )
 mkdir -p .work/before_"$mode"

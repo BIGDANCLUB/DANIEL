@@ -346,7 +346,7 @@ def carrier(look, seed, nf):
         v = Vector(hand)-shoulder
         W.box(shoulder+v/2, (0.13, 0.13, v.length), W.mat("袖", BLACK),
               rot=v.to_track_quat('Z', 'Y').to_euler(), bevel=0).parent = p
-        W.box(hand, (0.14, 0.15, 0.14), W.mat("手", PF.VP.SKIN[seed%3])).parent = p
+        W.box(hand, (0.14, 0.15, 0.14), W.mat("手"+str(seed), PF.VP.SKIN[seed%3])).parent = p
     dress(p, boss=True, sit=False)
     return p
 
@@ -705,22 +705,212 @@ def g07_midnight(nf):
     glints(hit)
 
 
-def g08_home(nf):
-    wife = guy(80, WIFE, [("hold", "neutral"), ("pray", "neutral"), ("pray", "happy")],
-               lambda f: 0 if f<25 else 1 if f<164 else 2, nf, pose="sit")
-    husband = guy(81, TANAKA, [("hold", "happy"), ("hold", "worried"), (("head", "hold"), "blush")],
-                  lambda f: 0 if f<79 else 1 if f<109 else 2, nf, pose="sit")
-    dress(husband)
-    for p, s, on in [(wife, -1, 25), (husband, 1, 109)]:
-        drive(p, lambda f: (0.494*s, 2.46, 0.328), nf, 180,
-              rot_fn=lambda f: (-0.09*sin((f-on)/6) if on<f<on+38 else 0,
-                                0.11*s*smooth((f-158)/15), pi-0.52*s+0.08*sin(f/16)))
-    UF.home_set()
+def home_seat(wife, nf):
+    """腰から上をおじぎの支点に。共通の顔と服は残し、腕組みと正座を作る。"""
+    import bmesh
+    seed, look = (80, L(WIFE, top=(0.79, 0.28, 0.31))) if wife else (81, TANAKA)
+    root = link("腕組み" if wife else "正座")
+    upper = link("上体", parent=root, pos=(0, 0, 0.19))
+    if wife:
+        def talking(f):
+            return int(any(a <= f < b and (f-a)%7 < 5 for a, b in ((133, 174), (176, 217), (219, 251))))
+        body = guy(seed, look, [("down", "angry"), ("down", "shout")], talking, nf, pose="sit")
+    else:
+        body = guy(seed, look, [("down", "worried"), ("down", "surprised")],
+                   lambda f: int(258 <= f < 266), nf, pose="sit")
+    body.parent = upper
+    body.location.z = -0.29
+    for obj in body.children:
+        obj.data = obj.data.copy()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        # 共通の座り姿から両腕と脚だけ外す。元のメッシュには触れない。
+        remove = [v for v in bm.verts if abs(v.co.x) > 0.201 and v.co.z < 0.80
+                  or any(obj.data.materials[face.material_index].name.startswith(("vbot_", "vshoe"))
+                         for face in v.link_faces)]
+        bmesh.ops.delete(bm, geom=remove, context='VERTS')
+        bm.to_mesh(obj.data)
+        bm.free()
+    top = W.mat("袖"+str(seed), look["top"])
+    skin = W.mat("手"+str(seed), PF.VP.SKIN[seed%3])
+    pants = W.mat("ズボン"+str(seed), look["bottom"])
+    socks = W.mat("靴下", NAVY)
+    if wife:
+        hair = W.mat("まとめ髪", look["hair"])
+        W.box((0, -0.18, 1.155), (0.235, 0.206, 0.203), hair, bevel=0.044).parent = body
+        for s in (-1, 1):
+            W.box((s*0.187, -0.017, 0.905), (0.045, 0.265, 0.196), hair, bevel=0.01).parent = body
+    else:
+        dress(body)
     for s in (-1, 1):
-        link("二人分のお茶", cup(), pos=(0.367*s, 1.38, 0.44)).scale = (1.27,)*3
-    link("お茶の時間", teapot(), pos=(-0.05, 1.27, 0.595)).rotation_euler.z = 0.96
-    fill((0, -0.5, 2.2), (0, 2, 1.18), power=91, size=3, col=(1, 0.86, 0.72))
-    dolly(nf, (-0.16, -1.44, 1.47), (0.09, -0.73, 1.22), (0, 2.28, 1.23), 32, to=(0, 2.35, 1.22))
+        shoulder = (s*0.27, 0, 0.70)
+        if wife:
+            elbow = (s*0.29, 0.18, 0.46+0.052*s)
+            hand = (-s*0.218, 0.226, 0.54+0.068*s)
+            W.box((s*0.105, 0.18, 0.1), (0.195, 0.55, 0.20), pants).parent = root
+            W.box((s*0.105, 0.39, -0.175), (0.17, 0.17, 0.47), pants).parent = root
+            W.box((s*0.105, 0.435, -0.44), (0.18, 0.26, 0.10), socks).parent = root
+        else:
+            elbow = (s*0.26, 0.07, 0.45)
+            hand = (s*0.12, 0.26, 0.375)
+            # 小さな座面の上で、すねを後ろへ折ってかかとの上に腰を下ろす。
+            W.box((s*0.095, 0.11, 0.19), (0.175, 0.43, 0.15), pants).parent = root
+            W.box((s*0.095, 0.05, 0.067), (0.15, 0.53, 0.134), pants).parent = root
+            W.box((s*0.095, -0.205, 0.065), (0.15, 0.17, 0.13), socks).parent = root
+        FJ.limb(shoulder, elbow, 0.135, top).parent = body
+        FJ.limb(elbow, hand, 0.112, top).parent = body
+        W.box(hand, (0.13, 0.13, 0.13), skin, bevel=0.011).parent = body
+    return root, upper
+
+
+def home_crown():
+    """山の先に金の玉、正面に赤い石。原点は下のふち。"""
+    parts = [F._cyl(0.248, 0.255, 0.087, (0, 0, 0.051), gold(), verts=32),
+             F._cyl(0.263, 0.263, 0.032, (0, 0, 0.016), gold(), verts=32),
+             F._cyl(0.256, 0.259, 0.028, (0, 0, 0.06), W.mat("王冠の帯", RED), verts=32)]
+    for j in range(8):
+        a = j*pi/4
+        tip = (0.294*sin(a), 0.294*cos(a), 0.26 if j%2==0 else 0.213)
+        base = [(0.254*sin(t), 0.254*cos(t), 0.085) for t in (a-pi/8, a+pi/8)]
+        parts.append(W.mesh_from("王冠の山", base+[tip, (0, 0, 0.085)],
+                                 [(0, 1, 2), (0, 2, 3), (1, 3, 2)], gold()))
+        parts.append(F._ball(0.032, tip, gold()))
+    parts.append(W.box((0, 0.268, 0.115), (0.092, 0.04, 0.092), W.mat("ルビー", RED),
+                       rot=(0, pi/4, 0), bevel=0.012))
+    return F._join(parts, "金の王冠")
+
+
+def home_sofa():
+    sofa = link("ソファ", pos=(0.665, 1.12, 0))
+    sofa.rotation_euler.z = -0.28
+    cloth = W.mat("深緑の布", (0.017, 0.20, 0.19))
+    cushion = W.mat("クッション", (0.038, 0.32, 0.29))
+    for pos, size, mat, bevel in [
+        ((0, 0, 0.23), (1.77, 0.97, 0.26), cloth, 0.06),
+        ((0, 0, 0.315), (1.79, 0.99, 0.048), gold(), 0.018),
+        ((0, -0.08, 0.46), (1.39, 0.83, 0.2), cushion, 0.065),
+        ((0, 0.38, 0.97), (1.73, 0.25, 1.39), gold(), 0.105),
+        ((0, 0.30, 0.97), (1.64, 0.26, 1.30), cloth, 0.10)]:
+        W.box(pos, size, mat, bevel=bevel).parent = sofa
+    stud = F._ball(0.033, ZERO, gold(), sub=1)
+    stud.parent = sofa
+    stud.location = (0, 0.161, 1.442)
+    for s in (-1, 1):
+        W.box((s*0.78, -0.02, 0.59), (0.254, 0.995, 0.59), cloth, bevel=0.082).parent = sofa
+        W.box((s*0.78, -0.03, 0.829), (0.27, 1.01, 0.132), cushion, bevel=0.057).parent = sofa
+        for y in (-0.37, 0.37):
+            F._cyl(0.057, 0.082, 0.15, (s*0.74, y, 0.075), gold()).parent = sofa
+        for j in range(3):
+            link("飾りボタン", stud.data, sofa, (s*0.58, 0.161, 0.99+j*0.226))
+
+
+def home_room():
+    FJ.room((0.62, 0.72, 1), 0.26)
+    wall = W.mat("しっくい", (0.79, 0.59, 0.40))
+    wood = W.mat("くるみ材", (0.24, 0.089, 0.041))
+    W.box((0, 1, -0.08), (12, 14, 0.12), W.mat("床板", (0.48, 0.235, 0.11)))
+    for r, z, col in [(2.09, -0.012, RED), (2.01, -0.009, GOLD), (1.97, -0.006, (0.45, 0.093, 0.074))]:
+        F._cyl(r, r, 0.012, (0, 0.74, z), W.mat("絨毯"+str(r), col), verts=64, sy=0.72)
+    # 左手は廊下へ抜ける引き戸の開口部。右手の窓から夜のビル群。
+    for x in (-1.49, -0.05):
+        s = -1 if x < -1 else 1
+        W.box((x+s*2.5, 2.56, 2.6), (5, 0.16, 5.2), wall, bevel=0)
+        W.box((x+s*2.5, 2.45, 0.13), (5, 0.082, 0.29), wood)
+        W.box((x, 2.53, 1.23), (0.115, 0.26, 2.46), wood)
+    W.box((-0.77, 2.56, 3.8), (1.44, 0.16, 2.8), wall, bevel=0)
+    W.box((-0.77, 2.53, 2.46), (1.59, 0.285, 0.145), wood, bevel=0.012)
+    W.box((0, 4.81, 2), (12, 0.14, 4.1), W.mat("廊下", (0.24, 0.25, 0.34)))
+    W.box((-0.77, 4.66, 1.13), (1.35, 0.12, 2.27), wood)
+    W.box((-0.77, 4.58, 1.13), (1.19, 0.07, 2.15), W.mat("玄関ドア", (0.12, 0.052, 0.03)))
+    W.box((-1.2, 4.49, 1), (0.055, 0.09, 0.41), gold())
+    W.box((1.48, 2.389, 1.87), (2.36, 0.15, 1.86), wood)
+    W.box((1.48, 2.292, 1.87), (2.21, 0.065, 1.71), W.mat("夜空", (0.009, 0.028, 0.109)))
+    city = W.mat("ビル", (0.008, 0.012, 0.047))
+    light = W.mat("窓の灯", (0.54, 0.31, 0.09), emit=(1, 0.52, 0.17), emit_strength=0.63)
+    heights = (2.31, 2.06, 2.39, 2.03, 1.74)
+    for i, h in enumerate(heights):
+        W.box((0.611+i*0.426, 2.23, (h+1)/2), (0.39, 0.05, h-1), city, bevel=0)
+    C.multi_box([(0.49+i*0.426+j*0.122, 2.193, h-k*0.16, 0.056, 0.016, 0.077, 0)
+                 for i, h in enumerate(heights)
+                 for j in range(3) for k in range(1, 5) if (i*3+j+k*k)%5 < 3], light, "街の明かり")
+    W.box((1.48, 2.163, 1.87), (0.067, 0.047, 1.8), wood)
+    C.point_light((-0.74, 3.35, 2.26), 78, (1, 0.68, 0.4), 0.44)
+    fill((-1.45, -1.54, 3.38), (0, 1, 1), power=205, size=3.2, col=(1, 0.84, 0.68))
+    fill((1.85, 1.94, 2.74), (0, 0.74, 1.26), power=47, size=1.1, col=(0.53, 0.71, 1))
+
+
+def g08_home(nf):
+    wife, folded = home_seat(True, nf)
+    kneel, bow = home_seat(False, nf)
+    man = link("ごきげんで帰宅")
+    poses = [("walk1", "down", "happy"), ("walk2", "down", "happy"),
+             ("stand", ("wave", "down"), "happy"), ("stand", "down", "surprised"),
+             ("stand", "cheek", "worried")]
+    for i, (pose, arms, face) in enumerate(poses):
+        pose_obj = PF._body(81, pose, arms, L(TANAKA, face=face), man)
+        for f in [1, *range(9, 73, 8), 73, 117, 142]:
+            which = (f-1)//8%2 if f<73 else 2 if f<117 else 3 if f<142 else 4
+            key(pose_obj, f, scale=1 if i==which else 0.0001)
+        FJ.set_interp(pose_obj, 'CONSTANT')
+    dress(man, sit=False)
+    wife.location = (0.595, 1.015, 0.56)
+    wife.scale = (1.14,)*3
+    wife.rotation_euler.z = pi-0.53
+    for f in range(1, nf+2, 2):
+        emphasis = sum(max(0, 1-abs(f-on-5)/9) for on in (133, 176, 219))
+        key(folded, f, rot=(-0.04-0.19*emphasis-0.14*smooth((f-135)/85)+0.017*sin(f/7), 0, 0))
+
+    # 引き戸をくぐって手を上げ、妻に気づいて直立。叱られるたび一回り縮む。
+    for f in range(1, 134):
+        u = min(1, (f-1)/72)
+        step = pi*(f-1)/8 if f<73 else 0
+        key(man, f, (-0.77+0.13*u, 3.43-2.75*u, 0.046*abs(sin(step))),
+            (0.096*(1-smooth((f-111)/12)), 0.025*sin(step), pi+0.475*smooth((f-85)/32)))
+    for f, z, size, pitch in [(133, 0, 1, 0), (140, 0.095, 0.96, 0.09), (149, 0, 0.87, -0.04),
+                              (173, 0, 0.81, -0.06), (181, 0.31, 0.74, 0.02), (186, 0.36, 0.71, 0)]:
+        key(man, f, (-0.64, 0.68, z), (pitch, 0, pi+0.475), size)
+    key(man, 187, scale=0.0001)
+    key(kneel, 186, scale=0.0001)
+    for f, z, size in [(187, 0.69, 0.71), (195, 0.304, 0.68), (199, 0.34, 0.67),
+                       (203, 0.304, 0.66), (218, 0.304, 0.64), (232, 0.304, 0.51), (242, 0.304, 0.50)]:
+        key(kneel, f, (-0.64, 0.68, z), (0, 0, pi+0.53), size)
+    for f, angle in [(187, 0), (195, -0.23), (204, -0.06), (225, -0.2), (245, -0.045),
+                     (257, -0.035), (268, -0.54), (275, -0.48), (290, -0.27), (nf, -0.27)]:
+        key(bow, f, rot=(angle, 0, 0))
+
+    # 同じ王冠を頭上から放物線へ引き継ぎ、157、165コマで床に当てる。
+    crown = home_crown()
+    worn = link("かぶる", parent=man, pos=(0, 0, 1.68))
+    link("王冠", crown, worn)
+    key(worn, 132, scale=1)
+    key(worn, 133, scale=0.0001)
+    fall = link("転がる")
+    link("落ちた王冠", crown, fall)
+    key(fall, 132, scale=0.0001)
+    key(fall, 133, scale=1)
+    for f in range(133, 166):
+        u = min(1, (f-133)/24)
+        v = max(0, (f-157)/8)
+        key(fall, f, (-0.64+0.574*u+0.061*v, 0.68-0.51*(1-(1-u)**3)-0.042*v,
+                      1.68*(1-u)+2.36*u*(1-u)+0.36*v*(1-v)),
+            (0, 2*pi*smooth((u-0.21)/0.79)+0.29*sin(pi*v), pi+0.475+1.76*u+0.43*v))
+    stool = link("小さな丸いす", pos=(-0.64, 0.68, 0))
+    link("丸いす", chair("丸"), stool)
+    pop(stool, 180, size=0.8)
+    home_sofa()
+    home_room()
+    # 田中さんを迎えてからゆっくり引き、二人の高さの差を見せる。
+    def camera_path(f):
+        follow = smooth((f-1)/71)
+        reveal = smooth((f-65)/61)
+        closer = smooth((f-180)/77)
+        return (-0.77+0.13*follow+0.64*reveal-0.052*closer,
+                -0.49-1.96*follow-1.72*reveal+0.58*closer, 1.32+0.24*reveal-0.13*closer)
+
+    def dolly_target(f):
+        return (camera_path(f)[0], 0.86, 1.31-0.19*smooth((f-140)/17))
+
+    PF.track_cam(camera_path, dolly_target, 1, nf, 36)
 
 
 if __name__ == "__main__":

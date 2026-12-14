@@ -21,7 +21,7 @@ void silk(){
         double a=strand+k*1.89;
         double value=.78*sin(8.6*a)+.81*cos(28*a)+.39*sin(122*a)+.54*sin(97*a);
         double sheen=2.11*bell(y,52,26)-5.5*smooth(102,162,y);
-        V c=rgb(0x353136)+V{1,1,1}*(value+sheen+1.35*ridge-4.32*pow(1-ridge,2));
+        V c=rgb(0x353136)+V{1,1,1}*(1.45*value+sheen+1.95*ridge-5.92*pow(1-ridge,2));
         double split=u-.053*wave*cos(t*14.);
         c*=1.-.104*bell(split,.183+.087*sin(k*2.39),.011)*bell(y,92,94)
              -.107*bell(strand,.740-.117*cos(k*1.98),.006)*bell(y,293,126);
@@ -35,7 +35,7 @@ void silk(){
         double gleam=bell(y,cy,7)*(.45+.31*zig(t*4.21));
         double slivers=.30*bell(y,cy,3.9)*pow(sat(.7*zig(a*22)+.57),5);
         c+=V{43,42,46}*((sharp*(.83+.32*zig(t*9))+.21*gleam+slivers)*(.82+.29*cos(k*2.37)));
-        c+=V{6,5,8}*(bell(y,31+6*zig(t*1.64),5)*bell(strand,.618,.11));
+        c+=V{15,14,17}*(bell(y,31+3*zig(t*2.64),3.9)*bell(strand,.618,.158));
         map.set(i,j,c);
     }
     locks=paint("Graphite | combed strands",map);
@@ -69,7 +69,7 @@ void lining(){
     grid(hair,132,35,[&](double u,double v){
         V p=base(u,v);
         double rim=smooth(22,62,p.y)*smooth(157,89,p.y);
-        return Pt(p,mix(rgb(0x211e24),rgb(0x302d32),rim*.75));
+        return Pt(p,mix(rgb(0x2d282e),rgb(0x342f33),rim*.75));
     },1,{.38,0x17151c},true);
     grid(hair,132,3,[&](double u,double v){
         V p=base(u,1);
@@ -97,15 +97,17 @@ struct Strand {
         double radius=depth*pow(d,.742);
         p+=side*(d*h*width);
         p+=normal*(radius*curve*(back?-.784:1.));
-        double dark=(back?.672:1.)*(.95+.117*curve-.24*smooth(.84,1.,t)-.17*smooth(.22,.0,t));
+        double dark=(back?.716:1.)*(.95+.117*curve-.24*smooth(.84,1.,t)-.17*smooth(.22,.0,t));
         dark*=.96+.055*rnd(id*26)+.029*normal.y*(-1.);
-        double gleam=p.y+12.46*sq(p.x/65.)-1.9*cos(p.z*.057);
+        if(!back)dark+=.14*bell(t,.31+.065*sin(3.2*id),.071)*bell(u,.34,.145);
+        double gleam=(knots.front().y>=51&&knots.back().y<80?p.y+20:p.y)+12.46*sq(p.x/65.)-1.9*cos(p.z*.057);
         return Pt(p,white*dark,hairU(id,u),hairV(gleam));
     }
     void build()const{
         bool fine=width<2.12;
-        int steps=fine?21:30,cols=fine?4:9;
-        for(bool back:{false,true})grid(locks,back?4:cols,steps,[&](double u,double t){
+        bool shortLock=knots.size()<=6&&width<7;
+        int steps=fine?18:shortLock?19:26,cols=fine?4:shortLock?6:8;
+        for(bool back:{false,true})grid(locks,back?3:cols,steps,[&](double u,double t){
             return section(u,t,back);
         },back?-1:1,back?Line{}:Line(fine?.12:.212,0x17141b));
     }
@@ -167,6 +169,8 @@ void fringe(){
     bundle({{18,66,61},{9,58,64},{2,63,68},{1,84,69},{3,104,70},{10,117,68}},4.23,2.43);
     bundle({{18,66,60},{25,60,60},{32,70,59},{35,89,56},{35,104,54},{32.2,116,54}},3.7,2.6);
     bundle({{18,61,60},{29,52,59},{42,65,54},{48,87,42},{45,111,38},{35,135,37}},8.7,4.4);
+    bundle({{17,58,61},{15,50,70},{9,51,74},{4,60,72},{3,80,72},{5,101,68},{9,116,66}},3.32,2.17);
+    bundle({{18,57,59},{20,52,66},{28,56,64},{34,73,60},{37,94,58},{34,111,55}},3.4,2.22);
     bundle({{17,58,59},{8,46,68},{-2,54,75},{-11,79,77},{-10,104,74},{-3,118,71},{5,127,69}},8.05,4.7);
     bundle({{17,52,54},{6,38,65},{-15,48,72},{-29,75,66},{-36,93,57},{-39,108,52}},10.1,4.);
     bundle({{18,53,59},{2,37,66},{-20,52,72},{-21,79,74},{-18,105,70},{-6,123.5,66}},2.55,2.1);
@@ -190,8 +194,8 @@ void fringe(){
     // Stagger short hairs along both sides of the hairline.
     for(int s:{-1,1})for(int i=0;i<6;i++){
         double f=i/5.,x=16+f*15*s;
-        bundle({{18,51+6*f,56},{x+2*s,58+f*3,61-1*s*f},{x+5*s,65+2*f,66-3*f*s},
-           {x+4*s,69.5+f*4,66-4*f*s},{x,73.+2.4*f*s,65-5*f*s}},2.87,1.62);
+        bundle({{18,51+6*f,56},{x+2*s,58+f*3,61-1*s*f},{x+5*s,64+2*f,66-5*f*s-2*f-3*f},
+           {x+4*s,69.5+f*2,66-5*f*s-2*f},{x,73.+1.8*f*s,66.-6*f*s-1.5*f}},2.87,1.62);
     }
     for(int s:{-1,1})for(int i=0;i<6;i++){
         double k=i/5.,a=1.*s,shift=13*k;
@@ -213,7 +217,7 @@ void fringe(){
     bundle({{34,43,52},{44,62,57},{50,91,43},{46,120,37},{36,132,36}},1.67,1.3);
     bundle({{17,38,27},{14,24,28},{5,18.4,28},{-9,17.7,25},{-20,21,21},{-25,26,18}},1.25,1.04);
     bundle({{18,40,21},{19,30,29},{23,26.8,32},{29,28,31},{37,37,29}},.83,.82);
-    bundle({{-9,28,35},{-28,36,39},{-44,48,38},{-58,56,34},{-73,59,27}},2.78,1.45);
+    bundle({{-9,28,35},{-28,36,39},{-44,48,38},{-58,57,34},{-73,59,27}},2.78,1.45);
     bundle({{-37,47,55},{-48,65,56},{-55,87,48},{-66,105,31},{-73,115,17}},3.15,1.81);
     bundle({{-40,43,24},{-58,56,27},{-68,76,21},{-72,94,22},{-71,103,22}},1.22,1.);
     bundle({{-49,63,28},{-64,84,23},{-65,112,10},{-59,123,1}},1.45,.85);

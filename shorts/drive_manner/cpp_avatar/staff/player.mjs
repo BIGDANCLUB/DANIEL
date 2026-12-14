@@ -12,8 +12,8 @@ export function staffPlayer(gltf) {
   const tracks={}
   for(const [key,take] of Object.entries(data.takes)){
     tracks[key]=take.tracks.map(([name,a])=>{
-      const expression=name[0]==='$',root=name==='@hips'
-      const node=root?humanoid.getNormalizedBoneNode('hips'):expression?null:
+      const expression=name[0]==='$',root=name[0]==='@'
+      const node=name==='@plate'?vrm.scene.getObjectByName('ServingPlate'):root?humanoid.getNormalizedBoneNode('hips'):expression?null:
           (humanoid.getNormalizedBoneNode(name)||vrm.scene.getObjectByName(name))
       if(!expression&&!node)throw Error(name+' missing')
       return {name:expression?name.slice(1):name,node,expression,root,a}

@@ -43,7 +43,7 @@ struct Pose {
     vector<Q> local,global;
     vector<V> pos;
     map<string,double> values;
-    V shift{};
+    V shift{},plate{};
     Pose(const Skeleton& r):rig(r),local(r.joints.size()),global(local),pos(local.size()){
         for(int s:{1,-1}){
             auto& a=s>0?r.left:r.right;
@@ -70,16 +70,42 @@ struct Pose {
         fk();
         V p=pos[a.arm]-shift,delta=wrist-p,u=unit(delta);
         double l=len(delta),h=len(rest(a.arm)-rest(a.elbow)),k=len(rest(a.elbow)-rest(a.hand));
-        if(l>h+k+.1 || l<abs(k-h)-.1)throw runtime_error("wrist unreachable: "+to_string(l));
+        if(l>h+k+.1 || l<abs(k-h)-.1)throw runtime_error("wrist out of reach "+to_string(l));
         double f=(h*h-k*k+l*l)/(2*l);
         V elbow=p+u*f+unit(pole-u*dot(pole,u))*sqrt(max(0.,h*h-f*f));
         V arm=unit(elbow-p)*s,forearm=unit(wrist-elbow)*s;
         // Distribute forearm pronation and keep the elbow crease on the inside.
-        Q q=Q::frame(arm,elbow-wrist);
-        Q lower=Q::frame(forearm,mix(q*Y,hand*Y,.62));
+        Q first=Q::frame(arm,elbow-wrist);
+        Q bend=Q::align(arm,forearm);
+        V up=unit((bend*first)*Y);
+        V wristY=unit(hand*Y-forearm*dot(forearm,hand*Y));
+        double twist=atan2(dot(forearm,cross(up,wristY)),dot(up,wristY))/rad;
+        // Keep forearm twist on the same branch through the palm-up gesture.
+        if(s<0&&twist< -95)twist+=360;
+        Q q=Q::axis(arm,twist*.34)*first;
+        Q lower=Q::axis(forearm,twist*.43)*bend*q;
         local[a.arm]=global[a.shoulder].inverse()*q;
         local[a.elbow]=q.inverse()*lower;
         local[a.hand]=lower.inverse()*hand;
     }
+    // Keep the planted shoe level, with the knee pole slightly outward.
+    void leg(int s,V foot){
+        auto& b=s>0?rig.left:rig.right;
+        fk();
+        V thigh=pos[b.thigh],v=foot-thigh,n=unit(v),pole={s*.147,0,1};
+        V upper=rest(b.knee)-rest(b.thigh),lower=rest(b.ankle)-rest(b.knee);
+        double h=len(upper),k=len(lower),l=len(v);
+        if(l>h+k+.04)throw runtime_error("foot out of reach "+to_string(l-h-k));
+        double a=(h*h-k*k+l*l)/(2*l);
+        V knee=thigh+n*a+unit(pole-n*dot(pole,n))*sqrt(max(0.,h*h-a*a));
+        Q f=Q::align(upper,knee-thigh),g=Q::align(lower,foot-knee);
+        local[b.thigh]=global[rig.hips].inverse()*f;
+        local[b.knee]=f.inverse()*g;
+        local[b.ankle]=g.inverse();
+    }
 };
+Q blend(Q a,Q b,double t){
+    if(a.x*b.x+a.y*b.y+a.z*b.z+a.w*b.w<0)b={-b.x,-b.y,-b.z,-b.w};
+    return Q{mix(a.x,b.x,t),mix(a.y,b.y,t),mix(a.z,b.z,t),mix(a.w,b.w,t)}.norm();
+}
 } // namespace atelier

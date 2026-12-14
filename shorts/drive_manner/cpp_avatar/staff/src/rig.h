@@ -108,7 +108,8 @@ struct Skeleton {
         if(id==9 || id==10 || id==11){
             Mix b=torso(y);
             if(id!=9)b.toward(s.shoulder,smooth(53,110,x)*smooth(370,260,y));
-            if(id==11)b.toward(s.arm,smooth(85,145,x)).toward(s.elbow,smooth(233,307,x));
+            if(id==10)b.toward(s.arm,.64*smooth(87,141,x)*smooth(363,276,y));
+            if(id==11)b.toward(s.arm,smooth(99,143,x)).toward(s.elbow,smooth(233,307,x));
             return b;
         }
         if(id==12){
@@ -126,9 +127,9 @@ struct Skeleton {
             if(id==13)b.toward(s.shoulder,smooth(53,110,x)*smooth(370,260,y));
             if(id==14){
                 // Carry each side of the apron on its thigh; keep the centre continuous.
-                double factor=.68*smooth(575,791,y),side=.5+.5*smooth(0,60,x);
+                double factor=smooth(497,655,y),side=.5+.5*smooth(0,53,x);
                 int other=p.x>0?right.thigh:left.thigh;
-                b.toward(other,(1-side)*factor/(1-side*factor)).toward(s.thigh,side*factor);
+                b.toward(other,(1-side)*factor/max(1e-8,1-side*factor)).toward(s.thigh,side*factor);
             }
             if(id==15)b.toward(tie[p.x>0],smooth(474,530,y));
             return b;

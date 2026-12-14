@@ -29,6 +29,6 @@ verify: out/staff_v1.vrm
 	node render.cjs verify
 viewer: out/staff_v1.vrm
 	node pack.cjs
-	node render.cjs viewer
+	node test_viewer.cjs
 movie: out/staff_v1.vrm
 	node render.cjs movie

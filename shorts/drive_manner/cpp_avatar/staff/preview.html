@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喫茶 葉あかり ｜ 店員の表情と動き</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#193734;--teal:#146247;--hint:#536b65;--faint:#d7dfd8;--leaf:#c4d98b;--pick:#e5efe6;--slit:clamp(284px,calc((100dvh - 195px)*.5625),520px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans CJK JP",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(4%,(100vw - 1230px)/2);background:#173333;color:white;height:70px}
+h1{display:flex;align-items:center;gap:13px;font-size:20px;letter-spacing:.08em}
+header span{color:#c3dcd1;letter-spacing:.04em;font-size:13px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:13px;color:var(--hint);margin:14px 0 7px}
+p{margin:0}
+main{margin:0 auto;display:grid;grid-template-columns:minmax(220px,275px) var(--slit) minmax(241px,275px);gap:clamp(18px,4vw,58px);justify-content:center;align-items:center;padding:22px 24px}
+aside{align-self:center}
+section+section{border-top:1px solid var(--faint);margin-top:21px;padding-top:18px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal);min-width:0}
+button,select{border:1px solid var(--faint);padding:8px 10px;border-radius:9px;background:white;transition:background .14s}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dda350;outline-offset:2px}
+button[aria-pressed=true]{background:var(--pick);color:#0d5838;border-color:#80a58c;font-weight:bold}
+button:disabled,input:disabled{opacity:.4;cursor:default}
+#moves{display:grid;gap:6px}
+#moves button{display:flex;align-items:center;text-align:left;gap:9px;padding:10px 13px;font-weight:600}
+#moves button span{margin-left:auto;color:var(--hint);font-size:12px;font-weight:400}
+#moves button:before{content:'';flex:none;width:6px;height:6px;border:1px solid #a8b5ab;border-radius:9px}
+#moves [aria-pressed=true]:before{background:var(--teal);border-color:var(--teal)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.row + .row{margin-top:12px}
+.row select{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid button{padding:7px 0;font-size:13px}
+small,.hint{display:block;font-size:12px;color:var(--hint);margin-top:9px}
+label{cursor:pointer;display:flex;align-items:center;gap:5px}
+input[type=checkbox]{margin:0;width:16px;height:16px}
+input[type=range]{width:100%;margin:0}
+#screen{width:100%;aspect-ratio:9/16;position:relative;overflow:hidden;border-radius:15px;background:#ecede6;box-shadow:0 8px 18px #2a30281c}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:17px;color:var(--hint)}
+#transport{margin-top:15px;display:grid;grid-template-columns:72px auto max-content;align-items:center;gap:12px}
+#play,#save{background:var(--teal);color:white;border-color:var(--teal);font-weight:600}
+#play:hover,#save:hover{background:#0d4c38}
+#save{margin-top:16px;width:100%}
+#stamp{font:12px ui-monospace,monospace}
+#line{font-size:15px;min-height:25px;font-weight:600;margin-top:12px;text-align:center}
+#turn{width:100%}
+#motion h2{display:flex;justify-content:space-between;align-items:center}
+#motion h2 span{font-size:12px;font-weight:400;color:var(--teal)}
+@media(max-width:970px){main{gap:16px;grid-template-columns:210px minmax(246px,var(--slit)) 216px;padding:20px 12px}#moves button{padding:8px}#transport{gap:6px;grid-template-columns:64px auto max-content}#stamp{font-size:11px}}
+@media(max-width:740px){header{height:53px}header span{font-size:11px}h1{font-size:15px;gap:6px}main{display:flex;flex-direction:column;padding:14px 13px;gap:22px}aside{width:min(100%,500px)}article{order:-1;width:min(100%,max(259px,36dvh))}#moves{grid-template-columns:repeat(2,1fr)}#moves button{font-size:13px;gap:5px}#moves button span{font-size:11px}#moves button:before{display:none}#line{font-size:13px}#transport{margin-top:10px}#motion .hint{display:none}}
+</style>
+<header>
+<h1><svg aria-hidden="true" width="29" height="37" viewBox="0 0 29 37" fill="#c4d98b"><path d="M5 28C-.5 5 19 10 27 1 25 11 27 28 8 28 Q11 19 21 10 8 19 3 35L1 35Z"/></svg>喫茶 葉あかり</h1>
+<span>店員の表情と動き　/　V1</span></header>
+<main>
+<aside id="motion">
+<section><h2>動作を選ぶ<span>30 コマ／秒</span></h2>
+<div id="moves"></div>
+<p class="hint">動作を選ぶと、見どころで止まります。再生ボタンで最初から動きを見られます。</p></section>
+<section><h2>再生の設定</h2>
+<div class="row"><label for="speed">速さ</label><select id="speed"><option value="0.25">0.25 倍</option><option value="0.5">0.5 倍</option><option value="1" selected>等速</option></select><label><input id="loop" type="checkbox" checked>繰り返す</label></div>
+<p class="hint">スペースキーで再生と停止、左右キーで１コマずつ移動できます。音声はありません。</p></section>
+</aside>
+<article>
+<div id="screen"><div id="wait" role="status">店員のモデルを読み込んでいます。</div></div>
+<div id="transport"><button id="play" disabled>再生</button>
+<input id="time" aria-label="再生位置" type="range" min="0" max="60" value="0" step="1" disabled><output id="stamp">0.00 / 2.00</output></div>
+<p id="line" aria-live="polite"></p>
+</article>
+<aside>
+<section>
+<h2>カメラ</h2>
+<div id="lenses" class="grid"><button data-lens="auto">ショートの画角</button><button data-lens="head">顔</button><button data-lens="bust">上半身</button><button data-lens="full">全身</button></div>
+<h3>向き</h3>
+<div id="angles" class="grid four"><button data-a="0">正面</button><button data-a="37">斜め</button><button data-a="-90">横</button><button data-a="180">後ろ</button></div>
+<h3><label for="zoom">拡大・縮小</label></h3>
+<input id="zoom" type="range" min="50" max="220" value="100">
+<small>画面をドラッグして向きを変えられます。</small>
+</section>
+<section><h2><label for="exp">表情・口・目線</label></h2><div class="row"><select id="exp"></select></div>
+<small>表情を指定すると、動作中もその表情を保ちます。</small></section>
+<section>
+<div class="row"><label for="bg">背景</label><select id="bg"><option value="cafe">店内</option><option value="plain">無地</option><option value="none">透明</option></select></div>
+<div class="row"><label><input id="props" type="checkbox" checked>配膳の皿とテーブルを表示</label></div>
+<button id="save" disabled>このコマを PNG で保存</button>
+<small>縦長の 1080 × 1920 ピクセルで保存します。</small>
+</section></aside>
+</main>
+<script id="model" type="application/octet-stream">@@VRM@@</script>
+<script>@@SCRIPT@@</script>
+</html>

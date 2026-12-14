@@ -143,7 +143,6 @@ struct Style {
     string name;
     int texture=-1;
     bool both=false;
-    double opacity=1;
 };
 vector<Style> materials;
 vector<pair<string,vector<uint8_t>>> imgs;

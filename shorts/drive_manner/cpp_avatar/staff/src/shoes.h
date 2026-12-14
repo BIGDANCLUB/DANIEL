@@ -9,7 +9,7 @@ const Profile last{
 struct Shoe{
     int s;
     V place(V a){
-        double si=.136,c=sqrt(1.-si*si);
+        double si=.122,c=sqrt(1.-si*si);
         return {s*(94.+c*a.x+si*a.z),a.y,c*a.z-si*a.x-6};
     }
     V local(double a,double y,double r=0){
@@ -19,7 +19,9 @@ struct Shoe{
         p.z+=toe*taper*8.14;
         p.z-=(3.5*taper*toe)*sq(p.x/31.);
         p.x*=1-.19*toe*taper;
-        p.x*=1-.24*toe;
+        p.x*=1-.15*toe;
+        p.x*=.94-.146*smooth(1183,1143,y);
+        p.z-=5.18*smooth(1184,1147,y);
         p.x+=r*sin(a);p.z+=r*cos(a);
         p.y-=(smooth(1200,1227,y))*(6.7*toe+8.7*bell(p.z,26,26));
         return p;
@@ -55,6 +57,17 @@ struct Shoe{
                 return place(local(a,y,1.23));
             },rgb(d<0?0xbc8d6a:0x855946),1.14,15,.99,Y);
         }
+        for(int side:{-1,1}){
+            auto lace=[&](double t){
+                double a=side*(.08+.75*sin(pi*t)*(.74+.26*t));
+                return place(local(a,1159.+22.3*t-12.4*sin(pi*t),3.28+3.4*sin(pi*t)));
+            };
+            wire(lace,rgb(0x321d1c),1.55,30,0,Y);
+            wire([&](double t){
+                return place(local(side*(.06+.28*t),1158.+23.8*t,4.02+1.17*sin(pi*t)));
+            },rgb(0x1d1316),1.35,15,0,Y);
+        }
+        ell(leather,place(local(0,1160,3.9)),{4.,3.,4.},rgb(0x321d1c));
         for(double y:{1158.,1166.,1174.,1182.}){
             double end=.226+.0115*(y-1154);
             for(int d:{-1,1}){
@@ -67,22 +80,22 @@ struct Shoe{
     void soleAndHeel(){
         grid(leather,36,6,[&](double u,double v){
             V p=local(tau*u,1223+10.8*v,1.73+.65*sin(v*pi));
-            p.y-=13.02*smooth(59,3,p.z);
+            p.y-=7.02*smooth(59,3,p.z);
             V c=mix(rgb(0x171318),rgb(0x594d4d),.32+.19*cos(tau*u)+.38*bell(v,.226,.082));
             return Pt(place(p),c);
         },s,{.73,0x0f0c11},true);
         grid(leather,36,4,[&](double u,double v){
             V p=local(u*tau,1233.8,1.73);
-            p.y-=13.02*smooth(59,3,p.z);
+            p.y-=7.02*smooth(59,3,p.z);
             p=mix(p,V{0,1233.85,76},v);
             return Pt(place(p),rgb(0x181419));
         },s);
         auto heel=[](double u,double y){
-            return V{30.35*spow(sin(tau*u),.59),y,-9+26.5*spow(cos(tau*u),.48)};
+            return V{28.32*spow(sin(tau*u),.59),y,-9+24.94*spow(cos(tau*u),.48)};
         };
         grid(leather,24,6,[&](double u,double v){
             V c=mix(rgb(0x1b1719),rgb(0x40363d),.52+.33*cos(tau*u)-.32*smooth(.82,.97,v));
-            return Pt(place(heel(u,1207+26.36*v)),c);
+            return Pt(place(heel(u,1212+21.36*v)),c);
         },s,{.64,0x110d12},true);
         grid(leather,24,4,[&](double u,double v){
             V p=mix(heel(u,1233.36),V{0,1233.36,-9},v);

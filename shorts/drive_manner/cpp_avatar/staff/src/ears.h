@@ -24,6 +24,7 @@ void makeEars(){
             V p=mix(point(u*tau,1),center-n*5.,.997*v);
             return Pt(p,mix(rgb(0xffdbbe),rgb(0xd99172),v));
         },-s,{.46,0x683626},true);
+        wire([&](double t){return point(.1+t*2.95,.99);},rgb(0x774339),.273,25,.68,n);
         auto ridge=[&](vector<V> q,double r,V c){
             for(auto& v:q)v=ear(v.x,v.y,v.z);
             stroke(q,c,r,22,.97,n,skin);

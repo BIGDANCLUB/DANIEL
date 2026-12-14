@@ -33,7 +33,7 @@ int irisPaint(){
             double line=bell(x-y*f,0,.014)*bell(y,.494+.047*sin(f*21),.073+.023*cos(7*f));
             c+=V{63,61,69}*line;
         }
-        double gl=oval(x,y,-.474,-.21,.164,.153);
+        double gl=oval(x,y,-.474,-.137,.164,.157);
         double sm=oval(x,y,.433,-.272+.16*x,.112,.076);
         c+=V{74,71,85}*(bell(gl,0,1.68)+.71*bell(sm,0,1.6));
         c=mix(c,rgb(0xfffcff),smooth(1.12,.81,gl));
@@ -47,13 +47,15 @@ int irisPaint(){
 struct Eye {
     int sign;
     vector<string> keys;
-    Eye(int s):sign(s),keys{s==1?"blinkLeft":"blinkRight","happy","angry","sad","surprised","relaxed","firm","troubled","bow","smilingEyes"}{}
+    Eye(int s):sign(s),keys{s==1?"blinkLeft":"blinkRight","happy","angry","sad","surprised","relaxed","firm","troubled","bow","smilingEyes","lookUp","lookDown"}{}
     double ax(double u)const{return mix(11.6,40.22,u);}
     double smile(double t)const{return 118.65-.68*t-3.46*sin(pi*t);}
     double close(double t)const{return 118.65-.68*t+2.53*sin(pi*t);}
     double top(double t,const string& key)const{
         static Curve shape{{0,118.65},{.07,116.51},{.19,114.65},{.39,113.55},{.57,113.24},{.78,114.02},{.94,115.61},{1,117.97}};
         double y=shape(t),f=sin(pi*t);
+        if(key=="lookUp")y-=1.15*f;
+        if(key=="lookDown")y+=.86*f;
         if(key.find("blink")==0 || key=="bow")return close(t)+.099;
         if(key=="smilingEyes")return smile(t)+.123;
         if(key=="troubled")y+=2.43*t*f;
@@ -68,6 +70,8 @@ struct Eye {
     double bottom(double t,const string& key)const{
         static Curve shape{{0,118.65},{.096,120.45},{.21,121.37},{.47,121.94},{.67,121.95},{.817,121.2},{.94,119.46},{1,117.97}};
         double y=shape(t),f=sin(pi*t);
+        if(key=="lookUp")y-=1.15*f;
+        if(key=="lookDown")y+=.86*f;
         if(key.find("blink")==0 || key=="bow")return close(t)-.099;
         if(key=="smilingEyes")return smile(t)-.123;
         if(key=="troubled")y-=1.63*f;
@@ -97,7 +101,7 @@ struct Eye {
             double angle=tau*u,r=.00035+.99965*v;
             double x=cos(angle)*r,y=sin(angle)*r;
             double dx=key=="lookLeft"?3.9:key=="lookRight"?-3.9:0;
-            double dy=key=="lookDown"?2.55:key=="lookUp"?-2.53:0;
+            double dy=key=="lookDown"?2.55:key=="lookUp"?-2.72:0;
             double size=key=="surprised"?.839:1.;
             double local=24.36+6.83*x*size+sign*dx;
             double py=117.19+7.59*y*size+dy;

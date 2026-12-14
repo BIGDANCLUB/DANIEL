@@ -10,12 +10,14 @@
         return true;
     }
     void animation(){
+        int slot=nodes.add(R"({"name":"ServingPlate"})");
+        roots.add(to_string(slot));
         ostringstream stage;
         stage<<R"({"fps":30,"takes":{)";
         for(auto& take:takes){
             if(&take!=&takes[0])stage<<",";
             stage<<'"'<<take.name<<R"(":{"line":")"<<take.line<<R"(","frames":)"<<take.frames<<R"(,"tracks":[)";
-            vector<float> time,root;
+            vector<float> time,root,dish;
             vector<vector<float>> joints(rig.joints.size());
             map<int,vector<float>> weights;
             map<string,vector<float>> keys;
@@ -23,7 +25,12 @@
             for(int frame=0;frame<=take.frames;frame++){
                 float t=frame/30.f;
                 time.push_back(t);
-                Pose p(rig);act(p,take,t);
+                Pose p(rig);
+                try{act(p,take,t);}catch(exception& e){throw runtime_error(take.name+" frame "+to_string(frame)+" "+e.what());}
+                if(p.plate.y>0){
+                    auto v=world(p.plate);
+                    dish.insert(dish.end(),{float(v.x),float(v.y),float(v.z)});
+                }
                 V hips=world(p.pos[0]);
                 root.insert(root.end(),{float(hips.x),float(hips.y),float(hips.z)});
                 for(int i=0;i<int(joints.size());i++){
@@ -53,6 +60,7 @@
                     channels.add("{\"sampler\":"+to_string(sampler)+",\"target\":{\"node\":"+to_string(node)+",\"path\":\""+path+"\"}}");
                 }
             };
+            if(!dish.empty())addTrack("@plate",slot,"translation",dish,3);
             addTrack("@hips",0,"translation",root,3);
             for(int i=0;i<int(joints.size());i++){
                 auto& data=joints[i];

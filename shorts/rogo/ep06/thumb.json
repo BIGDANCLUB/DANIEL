@@ -1,0 +1,18 @@
+{
+  "image": "THUMB_main.png",
+  "center": [0.5, 0.45],
+  "zoom": 1.0,
+  "top": "[大人の休日倶楽部パス]で旅に出た夫婦",
+  "bottom": "旅費10万円のはずが、28万円…",
+  "labels": [
+    {"text": "村上隆(67)", "xy": [0.30, 0.665], "size": 30},
+    {"text": "村上和代(64)", "xy": [0.80, 0.665], "size": 30}
+  ],
+  "bubbles": [
+    {"text": "指定席が/取れない…", "xy": [0.09, 0.45], "size": 40}
+  ],
+  "out": "thumbnail.png",
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 150
+}

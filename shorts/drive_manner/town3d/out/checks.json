@@ -1,0 +1,46 @@
+{
+  "sha256": "2abd223c98cf852635c59c292ba2ff17b33f7432123f55c6cf5aab041e3d02f1",
+  "triangles": 550268,
+  "embeddedImages": 76,
+  "checkedBays": 6,
+  "spoonClosestVertexToPlateMM": 0.0347,
+  "vehicleAssumptions": {
+    "minivan": {
+      "width": 1.91,
+      "length": 5.0,
+      "height": 1.97,
+      "wheelbase": 3.02,
+      "radius": 0.36,
+      "sideToStripeCenter": 0.295,
+      "tyreClearanceLowerBound": 0.0867,
+      "paintBeyondFront": 0.42
+    },
+    "passenger": {
+      "width": 1.8,
+      "length": 4.62,
+      "height": 1.52,
+      "wheelbase": 2.76,
+      "radius": 0.334,
+      "sideToStripeCenter": 0.35,
+      "tyreClearanceLowerBound": 0.2286,
+      "paintBeyondFront": 0.61
+    },
+    "small": {
+      "width": 1.49,
+      "length": 3.4,
+      "height": 1.67,
+      "wheelbase": 2.48,
+      "radius": 0.293,
+      "sideToStripeCenter": 0.505,
+      "tyreClearanceLowerBound": 0.0385,
+      "paintBeyondFront": 1.57
+    }
+  },
+  "vanBodyTestPoints": 1242,
+  "vanCenterVisibleFrom": [
+    "window",
+    "staff_view",
+    "dash"
+  ],
+  "sampledDrivewayMaxStep": 0.02
+}

@@ -1,0 +1,820 @@
+{
+  "unit": "metre",
+  "axes": {
+    "up": "+Y",
+    "right_seen_from_street": "+X",
+    "from_cafe_to_road": "+Z",
+    "origin": "centre of front door at asphalt level",
+    "camera": "Three.js PerspectiveCamera, Y up, lookAt(target), verticalFov in degrees"
+  },
+  "groundY": 0,
+  "paint": {
+    "separatorX": [
+      -7.5,
+      -5,
+      -2.5,
+      0,
+      2.5,
+      5,
+      7.5
+    ],
+    "width": 0.11,
+    "z": [
+      2.3,
+      7.72
+    ],
+    "leadOut": 0.42
+  },
+  "stopSizeUpperBound": [
+    0.62,
+    0.12,
+    0.19
+  ],
+  "terraceY": 0.114,
+  "cafeFloorY": 0.145,
+  "bays": [
+    {
+      "id": 1,
+      "center": [
+        -6.25,
+        0,
+        4.8
+      ],
+      "width": 2.5,
+      "depth": 5,
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "boundsXZ": [
+        [
+          -7.5,
+          2.3
+        ],
+        [
+          -5.0,
+          7.3
+        ]
+      ],
+      "wheelStops": [
+        [
+          -6.98,
+          0,
+          2.84
+        ],
+        [
+          -5.52,
+          0,
+          2.84
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "center": [
+        -3.75,
+        0,
+        4.8
+      ],
+      "width": 2.5,
+      "depth": 5,
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "boundsXZ": [
+        [
+          -5.0,
+          2.3
+        ],
+        [
+          -2.5,
+          7.3
+        ]
+      ],
+      "wheelStops": [
+        [
+          -4.48,
+          0,
+          2.84
+        ],
+        [
+          -3.02,
+          0,
+          2.84
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "center": [
+        -1.25,
+        0,
+        4.8
+      ],
+      "width": 2.5,
+      "depth": 5,
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "boundsXZ": [
+        [
+          -2.5,
+          2.3
+        ],
+        [
+          0.0,
+          7.3
+        ]
+      ],
+      "wheelStops": [
+        [
+          -1.98,
+          0,
+          2.84
+        ],
+        [
+          -0.52,
+          0,
+          2.84
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "center": [
+        1.25,
+        0,
+        4.8
+      ],
+      "width": 2.5,
+      "depth": 5,
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "boundsXZ": [
+        [
+          0.0,
+          2.3
+        ],
+        [
+          2.5,
+          7.3
+        ]
+      ],
+      "wheelStops": [
+        [
+          0.52,
+          0,
+          2.84
+        ],
+        [
+          1.98,
+          0,
+          2.84
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "center": [
+        3.75,
+        0,
+        4.8
+      ],
+      "width": 2.5,
+      "depth": 5,
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "boundsXZ": [
+        [
+          2.5,
+          2.3
+        ],
+        [
+          5.0,
+          7.3
+        ]
+      ],
+      "wheelStops": [
+        [
+          3.02,
+          0,
+          2.84
+        ],
+        [
+          4.48,
+          0,
+          2.84
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "center": [
+        6.25,
+        0,
+        4.8
+      ],
+      "width": 2.5,
+      "depth": 5,
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "boundsXZ": [
+        [
+          5.0,
+          2.3
+        ],
+        [
+          7.5,
+          7.3
+        ]
+      ],
+      "wheelStops": [
+        [
+          5.52,
+          0,
+          2.84
+        ],
+        [
+          6.98,
+          0,
+          2.84
+        ]
+      ]
+    }
+  ],
+  "blocking": {
+    "vehicleAnchor": "ground under centre of footprint, local front +Z, yaw in degrees about Y",
+    "straddle": {
+      "position": [
+        0,
+        0,
+        4.8
+      ],
+      "yaw": 0,
+      "bays": [
+        3,
+        4
+      ]
+    },
+    "corrected": {
+      "position": [
+        1.25,
+        0,
+        4.8
+      ],
+      "yaw": 0,
+      "bay": 4
+    },
+    "minaseCar": {
+      "position": [
+        -6.25,
+        0,
+        4.45
+      ],
+      "yaw": 0,
+      "bay": 1
+    },
+    "waiting": {
+      "position": [
+        8.87,
+        0,
+        9.2
+      ],
+      "yaw": -167
+    },
+    "next": {
+      "position": [
+        -1.25,
+        0,
+        4.53
+      ],
+      "yaw": 0,
+      "bay": 3
+    }
+  },
+  "actorPlacementNote": "Full-height scale check for the cast view only. Hide cars for this shot. For dialogue, Minase stands outside the right-hand driver door.",
+  "minaseAtDriverDoor": {
+    "position": [
+      -1.516,
+      0,
+      5.41
+    ],
+    "yaw": 90
+  },
+  "actors": {
+    "minase": {
+      "model": "../cpp_avatar/out/minase_v3.vrm",
+      "position": [
+        -0.601,
+        0,
+        5.518
+      ],
+      "yaw": 47
+    },
+    "kanamori": {
+      "model": "../cpp_avatar/kanamori/out/kanamori_v1.vrm",
+      "position": [
+        0.595,
+        0,
+        5.492
+      ],
+      "yaw": -42
+    }
+  },
+  "dessert": {
+    "case": [
+      -2.09,
+      1.121,
+      -2.671
+    ],
+    "served": [
+      2.692,
+      0.932,
+      -1.378
+    ],
+    "node": "Dessert",
+    "soldOutNode": "Last_card",
+    "soldOutRotationY": 3.141592653589793
+  },
+  "cameras": {
+    "aerial": {
+      "position": [
+        -4.58,
+        29.4,
+        14.2
+      ],
+      "target": [
+        0,
+        0.1,
+        4.2
+      ],
+      "verticalFov": 60,
+      "aspect": [
+        4,
+        5
+      ],
+      "file": "views/aerial.jpg"
+    },
+    "dash": {
+      "position": [
+        0.01,
+        1.29,
+        11.14
+      ],
+      "target": [
+        0,
+        1.665,
+        1.8
+      ],
+      "verticalFov": 68,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/dash.png"
+    },
+    "entrance": {
+      "position": [
+        -0.963,
+        1.572,
+        7.84
+      ],
+      "target": [
+        0.101,
+        1.974,
+        0.33
+      ],
+      "verticalFov": 61,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/entrance.png"
+    },
+    "facade": {
+      "position": [
+        -6.026,
+        1.921,
+        15.04
+      ],
+      "target": [
+        -1.961,
+        1.634,
+        1.571
+      ],
+      "verticalFov": 49,
+      "aspect": [
+        16,
+        10
+      ],
+      "file": "views/facade.jpg"
+    },
+    "line": {
+      "position": [
+        0.034,
+        0.241,
+        8.378
+      ],
+      "target": [
+        0.006,
+        0.127,
+        7.12
+      ],
+      "verticalFov": 56,
+      "aspect": [
+        9,
+        16
+      ],
+      "aperture": 0.007,
+      "file": "views/line.jpg"
+    },
+    "notice": {
+      "position": [
+        -1.58,
+        1.126,
+        2.46
+      ],
+      "target": [
+        -1.167,
+        0.748,
+        1.028
+      ],
+      "verticalFov": 56,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/notice.jpg"
+    },
+    "window": {
+      "position": [
+        -2.84,
+        1.661,
+        -1.835
+      ],
+      "target": [
+        0.174,
+        0.891,
+        5.654
+      ],
+      "verticalFov": 58,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/window.png"
+    },
+    "cast": {
+      "position": [
+        0.132,
+        1.238,
+        9.931
+      ],
+      "target": [
+        0.015,
+        1.204,
+        5.535
+      ],
+      "verticalFov": 50,
+      "aspect": [
+        9,
+        16
+      ],
+      "cast": true,
+      "shadowRadius": 7,
+      "aperture": 0.014,
+      "near": 0.42,
+      "file": "views/cast.png"
+    },
+    "pudding": {
+      "position": [
+        2.78,
+        1.108,
+        -1.057
+      ],
+      "target": [
+        2.692,
+        0.991,
+        -1.378
+      ],
+      "verticalFov": 53,
+      "aspect": [
+        9,
+        16
+      ],
+      "near": 0.008,
+      "shadowRadius": 1.4,
+      "served": true,
+      "focus": 0.325,
+      "aperture": 0.0059,
+      "file": "views/pudding.png"
+    },
+    "showcase": {
+      "position": [
+        -1.726,
+        1.472,
+        -1.382
+      ],
+      "target": [
+        -2.193,
+        1.154,
+        -2.666
+      ],
+      "verticalFov": 56,
+      "aspect": [
+        9,
+        16
+      ],
+      "near": 0.024,
+      "shadowRadius": 3,
+      "focus": 1.404,
+      "aperture": 0.011,
+      "file": "views/showcase.png"
+    },
+    "counter": {
+      "position": [
+        0.781,
+        1.67,
+        -0.883
+      ],
+      "target": [
+        -0.42,
+        1.34,
+        -3.82
+      ],
+      "verticalFov": 64,
+      "aspect": [
+        5,
+        4
+      ],
+      "file": "views/counter.jpg"
+    },
+    "through_glass": {
+      "position": [
+        -2.354,
+        1.377,
+        0.985
+      ],
+      "target": [
+        -2.237,
+        1.2,
+        -2.673
+      ],
+      "verticalFov": 20,
+      "aspect": [
+        9,
+        16
+      ],
+      "near": 0.015,
+      "file": "views/through_glass.jpg"
+    },
+    "street": {
+      "position": [
+        6.18,
+        1.61,
+        21.51
+      ],
+      "target": [
+        1.235,
+        2.113,
+        8.541
+      ],
+      "verticalFov": 55,
+      "aspect": [
+        16,
+        10
+      ],
+      "file": "views/street.jpg"
+    },
+    "road": {
+      "position": [
+        0.254,
+        1.591,
+        12.313
+      ],
+      "target": [
+        -4.238,
+        2.682,
+        22.831
+      ],
+      "verticalFov": 67,
+      "aspect": [
+        4,
+        5
+      ],
+      "file": "views/road.jpg"
+    },
+    "vending": {
+      "position": [
+        6.65,
+        1.344,
+        5.767
+      ],
+      "target": [
+        9.34,
+        1.217,
+        2.182
+      ],
+      "verticalFov": 58,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/vending.jpg"
+    },
+    "cherry": {
+      "position": [
+        2.666,
+        1.058,
+        -1.214
+      ],
+      "target": [
+        2.688,
+        1.019,
+        -1.378
+      ],
+      "verticalFov": 45,
+      "aspect": [
+        9,
+        16
+      ],
+      "near": 0.006,
+      "shadowRadius": 1,
+      "served": true,
+      "focus": 0.167,
+      "aperture": 0.0023,
+      "file": "views/cherry.jpg"
+    },
+    "seating": {
+      "position": [
+        -1.183,
+        1.526,
+        -0.918
+      ],
+      "target": [
+        3.646,
+        1.317,
+        -1.881
+      ],
+      "verticalFov": 64,
+      "aspect": [
+        5,
+        4
+      ],
+      "served": true,
+      "file": "views/seating.jpg"
+    },
+    "sold": {
+      "position": [
+        -2.141,
+        1.35,
+        -1.698
+      ],
+      "target": [
+        -2.402,
+        1.199,
+        -2.602
+      ],
+      "verticalFov": 47,
+      "aspect": [
+        9,
+        16
+      ],
+      "served": true,
+      "file": "views/sold.jpg"
+    },
+    "parking_rule": {
+      "position": [
+        0.686,
+        1.464,
+        3.855
+      ],
+      "target": [
+        1.5,
+        1.59,
+        1.165
+      ],
+      "verticalFov": 56,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/parking_rule.jpg"
+    },
+    "overview": {
+      "position": [
+        0.122,
+        24.318,
+        12.074
+      ],
+      "target": [
+        0,
+        0,
+        6.23
+      ],
+      "verticalFov": 72,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/overview.png"
+    },
+    "from_till": {
+      "position": [
+        -0.384,
+        1.706,
+        -3.883
+      ],
+      "target": [
+        -0.264,
+        1.177,
+        4.675
+      ],
+      "verticalFov": 48,
+      "aspect": [
+        16,
+        10
+      ],
+      "file": "views/from_till.jpg"
+    },
+    "bell": {
+      "position": [
+        0.237,
+        2.004,
+        1.09
+      ],
+      "target": [
+        0.845,
+        2.056,
+        0.17
+      ],
+      "verticalFov": 36,
+      "aspect": [
+        9,
+        16
+      ],
+      "shadowRadius": 2.55,
+      "aperture": 0.012,
+      "file": "views/bell.jpg"
+    },
+    "staff_view": {
+      "position": [
+        -3.085,
+        1.73,
+        -3.397
+      ],
+      "target": [
+        -0.214,
+        1.138,
+        5.812
+      ],
+      "verticalFov": 44,
+      "aspect": [
+        4,
+        5
+      ],
+      "file": "views/staff_view.jpg"
+    },
+    "after_parking": {
+      "position": [
+        0.013,
+        13.562,
+        6.633
+      ],
+      "target": [
+        0,
+        0,
+        4.726
+      ],
+      "verticalFov": 60,
+      "aspect": [
+        9,
+        16
+      ],
+      "file": "views/after_parking.jpg"
+    }
+  },
+  "sun": {
+    "towards": [
+      -0.65577,
+      1.107,
+      0.75496
+    ],
+    "hdri": "day.hdr",
+    "rotationY": -1.66
+  }
+}

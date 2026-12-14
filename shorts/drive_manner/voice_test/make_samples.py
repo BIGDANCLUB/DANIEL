@@ -53,7 +53,9 @@ def join(parts, out):
     with wave.open(out, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes((a * 32767).astype(np.int16).tobytes())
 
-for name, voices in SETS.items():
+if __name__ == "__main__":
+  pass
+for name, voices in (SETS.items() if __name__ == "__main__" else []):
     parts = []
     for i, (role, text, tone) in enumerate(LINES):
         p = os.path.join(OUT, f"gem{name}_{i:02d}.wav")
@@ -63,8 +65,9 @@ for name, voices in SETS.items():
             TG.synthesize(tc, text, p, tone=tone)
         x, sr = read_wav(p); parts.append(resample(x, sr))
     join(parts, os.path.join(OUT, f"sample_gemini_{name}.wav")); print("done", name)
-parts = []
-for i, (role, text, tone) in enumerate(LINES):
+if __name__ == "__main__":
+  parts = []
+  for i, (role, text, tone) in enumerate(LINES):
     p = os.path.join(OUT, f"vv_{i:02d}.wav"); vv(text, VV[role], p)
     x, sr = read_wav(p); parts.append(resample(x, sr))
-join(parts, os.path.join(OUT, "sample_voicevox.wav")); print("done vv")
+  join(parts, os.path.join(OUT, "sample_voicevox.wav")); print("done vv")

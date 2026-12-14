@@ -1,0 +1,236 @@
+{
+ "speed": 1.1391731748109366,
+ "morae": 502,
+ "voice_end": 57.47,
+ "lines": [
+  {
+   "text": "ただの小舟でも 帆を張れば",
+   "scene": "s01_boat",
+   "start": 0.2,
+   "dur": 1.326,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_00.wav"
+  },
+  {
+   "text": "それはもう 船だ",
+   "scene": "s01_boat",
+   "start": 1.746,
+   "dur": 0.896,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_01.wav"
+  },
+  {
+   "text": "だが 小舟では 大波で ひっくり返る",
+   "scene": "s02_wave",
+   "start": 2.862,
+   "dur": 1.877,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_02.wav"
+  },
+  {
+   "text": "そこで 船の底に 太い背骨を通す",
+   "scene": "s03_keel",
+   "start": 4.958,
+   "dur": 1.982,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_03.wav"
+  },
+  {
+   "text": "これが 竜骨だ",
+   "scene": "s03_keel",
+   "label": "竜骨",
+   "start": 7.161,
+   "dur": 0.836,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_04.wav"
+  },
+  {
+   "text": "しかし 骨だけでは 水が入る",
+   "scene": "s04_hull",
+   "start": 8.217,
+   "dur": 1.554,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_05.wav"
+  },
+  {
+   "text": "そこで あばら骨に 板を張り",
+   "scene": "s04_hull",
+   "start": 9.991,
+   "dur": 1.43,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_06.wav"
+  },
+  {
+   "text": "すき間に タールを詰める",
+   "scene": "s04_hull",
+   "start": 11.641,
+   "dur": 1.114,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_07.wav"
+  },
+  {
+   "text": "ところが 大きな船は こいでも進まない",
+   "scene": "s05_mast",
+   "start": 12.975,
+   "dur": 1.981,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_08.wav"
+  },
+  {
+   "text": "そこで 太いマストを立てて 大きな帆を張る",
+   "scene": "s05_mast",
+   "start": 15.176,
+   "dur": 1.996,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_09.wav"
+  },
+  {
+   "text": "でも 風向きが変わると 進めない",
+   "scene": "s06_yard",
+   "start": 17.392,
+   "dur": 1.618,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_10.wav"
+  },
+  {
+   "text": "そこで 帆を横木とロープで 回せるようにする",
+   "scene": "s06_yard",
+   "start": 19.23,
+   "dur": 2.151,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_11.wav"
+  },
+  {
+   "text": "とはいえ これでは 曲がれない",
+   "scene": "s07_rudder",
+   "kana": "ト'ワイエ/コレデワ'/マガレナイ'",
+   "start": 21.601,
+   "dur": 1.205,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_12.wav"
+  },
+  {
+   "text": "そこで 船の後ろに 舵をつける",
+   "scene": "s07_rudder",
+   "start": 23.026,
+   "dur": 1.689,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_13.wav"
+  },
+  {
+   "text": "だが 止まりたい時に 止まれない",
+   "scene": "s08_anchor",
+   "start": 24.935,
+   "dur": 1.387,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_14.wav"
+  },
+  {
+   "text": "そこで 重い錨を積む",
+   "scene": "s08_anchor",
+   "start": 26.542,
+   "dur": 1.255,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_15.wav"
+  },
+  {
+   "text": "しかし 甲板からでは 遠くが見えない",
+   "scene": "s09_nest",
+   "start": 28.017,
+   "dur": 1.904,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_16.wav"
+  },
+  {
+   "text": "そこで マストの上に 見張り台をつける",
+   "scene": "s09_nest",
+   "start": 30.141,
+   "dur": 1.887,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_17.wav"
+  },
+  {
+   "text": "ところが 長い航海で 食料が尽きる",
+   "scene": "s10_hold",
+   "start": 32.248,
+   "dur": 2.016,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_18.wav"
+  },
+  {
+   "text": "そこで 船の中に 樽を積む",
+   "scene": "s10_hold",
+   "start": 34.485,
+   "dur": 1.462,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_19.wav"
+  },
+  {
+   "text": "でも 敵の船に襲われたら 戦えない",
+   "scene": "s11_cannon",
+   "start": 36.167,
+   "dur": 1.919,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_20.wav"
+  },
+  {
+   "text": "そこで 船の横に 大砲を並べる",
+   "scene": "s11_cannon",
+   "start": 38.306,
+   "dur": 1.78,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_21.wav"
+  },
+  {
+   "text": "しかし 夜の海では 仲間の船と ぶつかる",
+   "scene": "s11b_lamp",
+   "start": 40.306,
+   "dur": 2.062,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_22.wav"
+  },
+  {
+   "text": "そこで 船尾に 大きなランタンを つるす",
+   "scene": "s11b_lamp",
+   "start": 42.588,
+   "dur": 1.967,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_23.wav"
+  },
+  {
+   "text": "とはいえ これでは ほかの船と 見分けがつかない",
+   "scene": "s12_head",
+   "kana": "ト'ワイエ/コレデワ'/ホカノ'/フ'ネト/ミワケガ'/ツカ'ナイ",
+   "start": 44.776,
+   "dur": 2.195,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_24.wav"
+  },
+  {
+   "text": "そこで 船の先に 船首像をつける",
+   "scene": "s12_head",
+   "start": 47.191,
+   "dur": 1.891,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_25.wav"
+  },
+  {
+   "text": "おめでとう",
+   "scene": "s13_done",
+   "start": 49.302,
+   "dur": 0.479,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_26.wav"
+  },
+  {
+   "text": "これで 大海原を 渡れる船の完成だ",
+   "scene": "s13_done",
+   "start": 50.001,
+   "dur": 2.147,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_27.wav"
+  },
+  {
+   "text": "最後に マストのてっぺんに",
+   "scene": "s14_flag",
+   "start": 52.369,
+   "dur": 1.369,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_28.wav"
+  },
+  {
+   "text": "海賊旗を 揚げる",
+   "scene": "s14_flag",
+   "label": "海賊旗",
+   "kana": "カイゾ'クキオ/アゲル'",
+   "start": 53.957,
+   "dur": 0.926,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_29.wav"
+  },
+  {
+   "text": "ただし",
+   "scene": "s15_out",
+   "start": 55.103,
+   "dur": 0.423,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_30.wav"
+  },
+  {
+   "text": "旗を揚げたとたん 海軍に 追われる",
+   "scene": "s15_out",
+   "start": 55.746,
+   "dur": 1.724,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/fune/voice/line_31.wav"
+  }
+ ]
+}

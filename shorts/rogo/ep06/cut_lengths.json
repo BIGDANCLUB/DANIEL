@@ -1,0 +1,252 @@
+{
+ "A01_snow_shinkansen": {
+  "first_start": 0.0,
+  "longest_sec": 14.0,
+  "times_shown": 2
+ },
+ "A02_receipt_freeze": {
+  "first_start": 14.5,
+  "longest_sec": 9.1,
+  "times_shown": 1
+ },
+ "A03_receipt_closeup": {
+  "first_start": 24.2,
+  "longest_sec": 2.6,
+  "times_shown": 1
+ },
+ "A04_plan_page": {
+  "first_start": 27.4,
+  "longest_sec": 23.7,
+  "times_shown": 1
+ },
+ "A05_wife_smiles": {
+  "first_start": 51.6,
+  "longest_sec": 7.9,
+  "times_shown": 2
+ },
+ "B01_bank": {
+  "first_start": 66.9,
+  "longest_sec": 12.3,
+  "times_shown": 1
+ },
+ "B02_travel_agent": {
+  "first_start": 79.7,
+  "longest_sec": 15.7,
+  "times_shown": 1
+ },
+ "B03_poster": {
+  "first_start": 95.9,
+  "longest_sec": 24.1,
+  "times_shown": 1
+ },
+ "B04_join": {
+  "first_start": 120.6,
+  "longest_sec": 12.6,
+  "times_shown": 1
+ },
+ "B05_plan_night": {
+  "first_start": 133.7,
+  "longest_sec": 20.1,
+  "times_shown": 1
+ },
+ "B06_wife_warns": {
+  "first_start": 154.4,
+  "longest_sec": 17.0,
+  "times_shown": 1
+ },
+ "B07_daughter_phone": {
+  "first_start": 171.9,
+  "longest_sec": 25.9,
+  "times_shown": 1
+ },
+ "C01_ticket_machine": {
+  "first_start": 198.3,
+  "longest_sec": 17.7,
+  "times_shown": 1
+ },
+ "C02_six_times": {
+  "first_start": 216.6,
+  "longest_sec": 14.2,
+  "times_shown": 1
+ },
+ "C03_plan_redo": {
+  "first_start": 231.4,
+  "longest_sec": 14.6,
+  "times_shown": 1
+ },
+ "C04_clerk": {
+  "first_start": 246.5,
+  "longest_sec": 22.8,
+  "times_shown": 1
+ },
+ "D01_platform_crowd": {
+  "first_start": 269.9,
+  "longest_sec": 12.4,
+  "times_shown": 1
+ },
+ "D02_seat_full": {
+  "first_start": 282.8,
+  "longest_sec": 13.0,
+  "times_shown": 1
+ },
+ "D03_wait_bench": {
+  "first_start": 296.3,
+  "longest_sec": 9.2,
+  "times_shown": 1
+ },
+ "D03b_senior_couple": {
+  "first_start": 306.1,
+  "longest_sec": 35.4,
+  "times_shown": 1
+ },
+ "D04_hotel_full": {
+  "first_start": 342.1,
+  "longest_sec": 18.9,
+  "times_shown": 1
+ },
+ "D05_aomori_market": {
+  "first_start": 361.5,
+  "longest_sec": 25.7,
+  "times_shown": 1
+ },
+ "E01_count_money": {
+  "first_start": 387.8,
+  "longest_sec": 13.8,
+  "times_shown": 1
+ },
+ "E01b_wanko": {
+  "first_start": 402.1,
+  "longest_sec": 23.1,
+  "times_shown": 1
+ },
+ "E02_window_sleep": {
+  "first_start": 425.8,
+  "longest_sec": 21.2,
+  "times_shown": 1
+ },
+ "E03_kakunodate": {
+  "first_start": 447.6,
+  "longest_sec": 17.9,
+  "times_shown": 1
+ },
+ "E04_count_again": {
+  "first_start": 466.0,
+  "longest_sec": 11.3,
+  "times_shown": 1
+ },
+ "E05_night_talk": {
+  "first_start": 477.8,
+  "longest_sec": 31.0,
+  "times_shown": 1
+ },
+ "F01_blizzard": {
+  "first_start": 509.3,
+  "longest_sec": 5.5,
+  "times_shown": 1
+ },
+ "F02_announce": {
+  "first_start": 515.4,
+  "longest_sec": 7.5,
+  "times_shown": 1
+ },
+ "F03_extra_night": {
+  "first_start": 523.4,
+  "longest_sec": 9.9,
+  "times_shown": 1
+ },
+ "F03b_okami": {
+  "first_start": 533.8,
+  "longest_sec": 18.0,
+  "times_shown": 1
+ },
+ "F04_tired": {
+  "first_start": 552.4,
+  "longest_sec": 19.9,
+  "times_shown": 1
+ },
+ "G01_naruko": {
+  "first_start": 572.8,
+  "longest_sec": 9.8,
+  "times_shown": 1
+ },
+ "G02_kokeshi_shop": {
+  "first_start": 583.1,
+  "longest_sec": 11.1,
+  "times_shown": 1
+ },
+ "G03_paint": {
+  "first_start": 594.8,
+  "longest_sec": 20.3,
+  "times_shown": 1
+ },
+ "G03b_sato_story": {
+  "first_start": 615.6,
+  "longest_sec": 27.2,
+  "times_shown": 1
+ },
+ "G04_kazuyo_paint": {
+  "first_start": 643.3,
+  "longest_sec": 14.6,
+  "times_shown": 1
+ },
+ "G05_kokeshi_done": {
+  "first_start": 658.5,
+  "longest_sec": 6.6,
+  "times_shown": 1
+ },
+ "H01_close_timetable": {
+  "first_start": 665.6,
+  "longest_sec": 19.4,
+  "times_shown": 1
+ },
+ "H02_onsen_stay": {
+  "first_start": 685.5,
+  "longest_sec": 13.1,
+  "times_shown": 1
+ },
+ "H03_yukimi": {
+  "first_start": 699.1,
+  "longest_sec": 41.2,
+  "times_shown": 1
+ },
+ "I01_home_total": {
+  "first_start": 740.9,
+  "longest_sec": 24.6,
+  "times_shown": 1
+ },
+ "A06_wife_closeup": {
+  "first_start": 774.3,
+  "longest_sec": 12.9,
+  "times_shown": 1
+ },
+ "I02_agency_window": {
+  "first_start": 787.8,
+  "longest_sec": 22.9,
+  "times_shown": 1
+ },
+ "I03_video_call": {
+  "first_start": 811.2,
+  "longest_sec": 23.6,
+  "times_shown": 1
+ },
+ "J01_calendar": {
+  "first_start": 938.1,
+  "longest_sec": 8.1,
+  "times_shown": 1
+ },
+ "J02_next_plan": {
+  "first_start": 946.8,
+  "longest_sec": 15.4,
+  "times_shown": 1
+ },
+ "J03_banter": {
+  "first_start": 962.7,
+  "longest_sec": 23.4,
+  "times_shown": 1
+ },
+ "J04_final_wide": {
+  "first_start": 986.7,
+  "longest_sec": 18.3,
+  "times_shown": 2
+ }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; script-src 'unsafe-inline'; connect-src blob: data:; worker-src blob:">
+<title>水無瀬 v3 ｜ 白線と、最後のひとつ</title>
+<style>
+:root{font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;color:#17283c;background:#eeefed;--green:#157566;--navy:#19263a;--grey:#566678;--line:#d2dad9}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}button,input,select{font:inherit;cursor:pointer;color:inherit;accent-color:var(--green)}button,select{border:1px solid #cbd4d8;border-radius:7px;background:white;padding:9px 13px}button:disabled{opacity:.45;cursor:wait}button:hover,select:hover{border-color:#399486}button:focus-visible,input:focus-visible{outline:3px solid #65b7a4}
+body{font-size:14px}header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:23px;padding:14px max(3vw,28px);height:72px}header span{color:#a4decf;font-size:16px;letter-spacing:1px;font-weight:700}h1{font-size:18px;font-weight:500;letter-spacing:.04em}header small{margin-left:auto;color:#d2dce0;letter-spacing:.11em}
+main{display:grid;grid-template-columns:minmax(250px,306px) minmax(320px,1fr) minmax(230px,288px);gap:22px;max-width:1450px;margin:0 auto;padding:24px 3vw 30px;align-items:start}
+h2{font-size:16px;font-weight:700;margin:0 0 14px;display:flex;gap:10px;align-items:center}h2:before{content:"";width:4px;height:15px;background:#ae3445}
+h3{font-size:12px;letter-spacing:.09em;font-weight:500;color:var(--grey);margin:14px 6px 5px}
+aside{background:#fff;padding:22px 18px;border-radius:12px;box-shadow:0 1px 3px #14213b12}
+#list button{width:100%;text-align:left;display:flex;align-items:center;gap:7px;padding:10px 9px;border:none;font-size:14px;min-height:43px}
+#list button:hover{background:#f5f6f7}
+#list .on{color:#146958;font-weight:700;background:#e2f2ec}
+#list small{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px;color:var(--grey)}
+#list .on small{color:#146958}#list button:before{content:"";width:5px;height:5px;border-radius:50%;background:#b8c5c8;flex-shrink:0}#list .on:before{background:#168373}
+#screen{margin:auto;width:min(100%,(100vh - 250px)*.5625);min-width:275px;aspect-ratio:9/16;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;border-radius:6px;overflow:hidden;background:repeating-conic-gradient(#e9e9e9 0% 25%,#fff 0% 50%) 50%/26px 26px;box-shadow:0 1px 7px #131e3428}#screen canvas{display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+#timeline{width:100%;max-width:510px;margin:14px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#timeline button{padding:7px 12px}#bar{width:100%;margin:0;min-height:20px}#timer{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13px}#info{margin:12px auto 0;text-align:center;color:#485b6e;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.row>button{flex:1}.row .on,button.primary{background:var(--navy);border-color:var(--navy);color:white}
+hr{height:1px;border:0;background:var(--line);margin:22px 0}select{width:100%;margin:4px 0 8px}output{font-variant-numeric:tabular-nums;color:var(--green)}
+aside input[type=range]{width:100%;margin:8px 0 15px}label{font-size:13px;display:flex;align-items:center;gap:5px}.wide{width:100%;margin:10px 0 4px;font-size:14px}p{font-size:12px;line-height:1.8;color:var(--grey);margin:8px 0 2px}#png{color:white;background:#166e60;border-color:#166e60;font-weight:700}
+#err{max-width:85vw;margin:20px auto;color:#a12f40}
+@media(max-width:990px){main{grid-template-columns:1fr 1.4fr}#settings{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}hr{display:none}header small{display:none}}
+@media(max-width:690px){header{height:auto;gap:13px;padding:14px 12px}header span,h1{font-size:13px}main{display:flex;flex-direction:column;gap:16px;padding:15px}main>*,aside{width:100%}#center{order:-1}#settings{display:flex;flex-direction:column}#screen{min-width:240px;width:min(94%,(100vh - 180px)*.5625)}}
+</style>
+<header><span>水無瀬  v3</span><h1>白線と、最後のひとつ</h1><small>9 : 16　 /　30 fps　 /　無音</small></header>
+<main>
+<aside><h2>動きとせりふ</h2><nav id="list"></nav></aside>
+<div id="center">
+<div id="screen">読み込み中…</div>
+<div id="timeline"><input type="range" id="bar" aria-label="再生位置" min="0" max="63" value="0" step="1">
+<button class="primary" id="play">再生</button><button id="prev" aria-label="前のコマ">−1</button><button id="next" aria-label="次のコマ">＋1</button>
+<span id="timer"></span></div>
+<div id="info" aria-live="polite"></div></div>
+<aside id="settings">
+<section><h2>モデル</h2>
+<div class="row"><button id="glb" class="on">GLB</button><button id="vrm">VRM</button></div>
+<p>ファイルに入っている動きを再生します。口のタイミングは台本に合わせた仮のものです。</p></section>
+<hr>
+<section><h2>カメラ</h2><select aria-label="撮影位置" id="camera"></select>
+<div class="row"><label for="angle">左右の角度</label><output id="angleText"></output></div>
+<input id="angle" type="range" min="-180" max="180" value="0">
+<div class="row"><label for="zoom">大きさ</label><output id="zoomText"></output></div>
+<input id="zoom" type="range" min="55" max="190" value="100">
+<div class="row"><label for="raise">上下の位置</label><output id="raiseText"></output></div>
+<input id="raise" type="range" min="-100" max="100" value="0">
+<button class="wide" id="reset">カメラを戻す</button></section>
+<hr>
+<section><h2>静止画</h2>
+<label><input type="checkbox" id="alpha">人物だけを背景透過で表示</label>
+<button class="wide" id="png">このコマをPNGで保存</button>
+<p>1080 × 1920 px。車やテーブルは撮影用の小物です。透過を選ぶと人物だけを保存できます。</p></section>
+</aside>
+</main>
+<div id="err" role="alert"></div>
+<script id="data-v3" type="application/octet-stream">@@GLB@@</script>
+<script id="data-vrm" type="application/octet-stream">@@VRM@@</script>
+<script>@@SCRIPT@@</script>
+</html>

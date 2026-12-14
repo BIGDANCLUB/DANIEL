@@ -52,7 +52,7 @@ def camera(*keys):
                 break
         f = 1.0 if t1 - t0 < 0.05 else max(0, min(1, (t - t0) / (t1 - t0)))
         pos, aim, lens = [a + (b - a) * f for a, b in zip(left, right)]
-        cam.data.clip_start = 0.65 if SC["name"] == "s09_nest" and t > at(17) + 1.22 else 0.1
+        cam.data.clip_start = 0.65 if SC["name"] == "s09_nest" and t > at(19) + 1.22 else 0.1
         cam.location = pos
         cam.rotation_euler = (aim - pos).to_track_quat("-Z", "Y").to_euler()
         cam.data.lens = lens
@@ -103,36 +103,36 @@ def build(name, portrait=None):
             camera((0, view((0, 0, -1), 24, 67, 26)), (end, view((0, 0, -2.45), 22.3, 73, 23)))
         else:
             S.ribs(root, at(5) - 0.17)
-            S.skin(root, (at(6) - 0.09, at(7) - 0.08))
+            S.skin(root, (at(7) - 0.09, at(8) - 0.08))
             camera(
                 (0, view((0, 0, 0.25), 29, 65, 24)),
-                (at(6), view((0, 0, 0.45), 29, 55, 22)),
-                (at(7) - 0.18, view((1, 0, 0.32), 31, 42, 12)),
-                (at(7) - 0.15, view((2, -3, 0.77), 4.71, 35, 4)),
+                (at(7), view((0, 0, 0.45), 29, 55, 22)),
+                (at(8) - 0.18, view((1, 0, 0.32), 31, 42, 12)),
+                (at(8) - 0.15, view((2, -3, 0.77), 4.71, 35, 4)),
                 (end, view((3, -3, 0.28), 4.24, 47, 6)),
             )
     elif level == 15:
         M.sea(speed=-2)
-        F.fleet(at(31))
+        F.fleet(at(38))
 
         def lookout(lens, tilt):
             return Vector((0, -11, 6.5)), Vector((0, 40, tilt)), lens
 
         camera(
             (0, lookout(58, 5.42)),
-            (at(31), lookout(66, 6.96)),
-            (at(31) + 1.94, lookout(83, 8.05)),
+            (at(38), lookout(66, 6.96)),
+            (at(38) + 1.94, lookout(83, 8.05)),
             (end, lookout(70, 9.3)),
         )
     elif level == 10:
-        F.hold(root, at(19))
+        F.hold(root, at(22))
         camera((0, view((1, 0, 1.13), 4.89, -81, 4, 36)), (end, view((0.8, 0, 1.08), 5.61, -92, 8, 32)))
     else:
         M.sea(
             mode,
             speed=3 if level > 6 else 0.26,
             wake=level in (7, 11, 12, 13),
-            splash=at(15) + 0.74 if level == 8 else None,
+            splash=at(17) + 0.74 if level == 8 else None,
         )
         S.keel(root)
         S.skin(root)
@@ -145,21 +145,21 @@ def build(name, portrait=None):
             root.rotation_euler = (0.026 * sin(1.8 * t), 0.016 * cos(2.06 * t), 0)
 
         if level == 5:
-            F.oars(root, at(9))
+            F.oars(root, at(10))
         if level >= 7:
-            F.rudder(root, at(13) if level == 7 else None)
+            F.rudder(root, at(15) if level == 7 else None)
         if level >= 8:
-            F.anchor(root, at(15) if level == 8 else None)
+            F.anchor(root, at(17) if level == 8 else None)
         if level >= 9:
-            F.nest(root, at(17) if level == 9 else None)
+            F.nest(root, at(19) if level == 9 else None)
         if level >= 11:
-            F.ports(root, at(21) if level == 11 else None)
+            F.ports(root, at(25) if level == 11 else None)
             if level == 11:
                 SC["smoke"] = root
         if level >= 11.5:
-            F.lamp(root, at(23) if level == 11.5 else None)
+            F.lamp(root, at(28) if level == 11.5 else None)
         if level >= 12:
-            F.dolphin(root, at(25) if level == 12 else None)
+            F.dolphin(root, at(30) if level == 12 else None)
         if level == 14:
             F.flag(root, at)
         if portrait:
@@ -167,56 +167,56 @@ def build(name, portrait=None):
         elif level == 5:
             camera(
                 (0, view((1, -1, 2), 22, 54, 18)),
-                (at(9), view((1, 0, 2), 27, 61, 16)),
-                (at(9) + 0.75, view((1, 0, 9.65), 36, 56, 7)),
+                (at(10), view((1, 0, 2), 27, 61, 16)),
+                (at(10) + 0.75, view((1, 0, 9.65), 36, 56, 7)),
                 (end, view((1, 0, 9), 36, 59, 5)),
             )
         elif level == 6:
             camera(
                 (0, view((0.8, 0, 11), 22, 60, 8)),
-                (at(11), view((0.4, 0, 12), 22, 54, 11)),
+                (at(12), view((0.4, 0, 12), 22, 54, 11)),
                 (end, view((1, 0, 11), 30, 45, 13)),
             )
         elif level == 7:
             camera(
                 (0, view((-9, 0, 2.65), 16, -48, 12)),
-                (at(13), view((-10.7, 0, 1.6), 10.7, -38, 6)),
-                (at(13) + 1, view((-11.1, 0, 1.22), 8.32, -31, 5)),
+                (at(15), view((-10.7, 0, 1.6), 10.7, -38, 6)),
+                (at(15) + 1, view((-11.1, 0, 1.22), 8.32, -31, 5)),
                 (end, view((-9.52, 2.54, 1.82), 15.6, -48, 12)),
             )
         elif level == 8:
             camera(
                 (0, view((6.26, -2.25, 3.17), 10.46, 42, 25)),
-                (at(15), view((6.79, -3, 2.91), 7.01, 19, 10)),
+                (at(17), view((6.79, -3, 2.91), 7.01, 19, 10)),
                 (end, view((7, -3.49, 0.74), 7.5, 19, 13)),
             )
         elif level == 9:
             camera(
                 (0, view((-1.4, 0, 8.9), 23, -69, -7)),
-                (at(17), view((-1.4, 0, 17.6), 9.3, -78, 2)),
-                (at(17) + 1.22, view((-1.4, 0, 17.59), 6.9, -98, 12)),
-                (at(17) + 1.25, (Vector((-1.68, 0.18, 18.92)), Vector((-3.75, 9, 17.4)), 25)),
+                (at(19), view((-1.4, 0, 17.6), 9.3, -78, 2)),
+                (at(19) + 1.22, view((-1.4, 0, 17.59), 6.9, -98, 12)),
+                (at(19) + 1.25, (Vector((-1.68, 0.18, 18.92)), Vector((-3.75, 9, 17.4)), 25)),
                 (end, (Vector((-1.68, 0.18, 18.95)), Vector((-4.1, 9, 17.73)), 28)),
             )
         elif level == 11:
             F.fleet(position=(0, -217, 0))
             camera(
                 (0, (Vector((1, -6, 4)), Vector((1, -72, 7)), 73)),
-                (at(21) - 0.42, (Vector((1, -8, 4)), Vector((1, -83, 8)), 95)),
-                (at(21) - 0.39, view((0, -3.2, 1.87), 15.4, 58, 5)),
+                (at(25) - 0.42, (Vector((1, -8, 4)), Vector((1, -83, 8)), 95)),
+                (at(25) - 0.39, view((0, -3.2, 1.87), 15.4, 58, 5)),
                 (end, view((0.42, -3.1, 1.76), 12.83, 62, 3)),
             )
         elif level == 11.5:
             F.fleet(position=(22, 63, 0))
             camera(
                 (0, view((-9.7, 0, 4.47), 18, -35, 5)),
-                (at(23), view((-10.7, 0, 4.21), 12.7, -47, 4)),
+                (at(28), view((-10.7, 0, 4.21), 12.7, -47, 4)),
                 (end, view((-11.53, 0, 4.65), 5.89, -63, 2)),
             )
         elif level == 12:
             camera(
                 (0, view((9.25, 0, 3.1), 18.45, 44, 5)),
-                (at(25), view((11.38, 0, 2.67), 12.46, 32, 3)),
+                (at(30), view((11.38, 0, 2.67), 12.46, 32, 3)),
                 (end, view((11.69, 0, 2.73), 7.74, 34, 4)),
             )
         elif level == 13:
@@ -224,7 +224,7 @@ def build(name, portrait=None):
         elif level == 14:
             camera(
                 (0, view((-2.1, 0, 19.52), 14.21, -13, -8)),
-                (at(29), view((-3.27, 0, 23.26), 13.14, -9, -5)),
+                (at(35), view((-3.27, 0, 23.26), 13.14, -9, -5)),
                 (end, view((-3.46, 0, 23.46), 12.92, -6, -4)),
             )
     M.fill(mode)
@@ -265,7 +265,7 @@ def render(out, step=2, first=None, last=None, checks=False, portrait=None):
         sc.render.filepath = str(dest) + ".part.png"
         bpy.ops.render.render(write_still=True)
         if "smoke" in SC:
-            F.smoke(sc.render.filepath, sc, SC["smoke"], (f - 1) / TL.FPS - at(21) - 1)
+            F.smoke(sc.render.filepath, sc, SC["smoke"], (f - 1) / TL.FPS - at(25) - 1)
         stage.finish(sc.render.filepath, f)
         os.replace(sc.render.filepath, dest)
         print("frame", fn, round(time.monotonic() - start, 3), flush=True)

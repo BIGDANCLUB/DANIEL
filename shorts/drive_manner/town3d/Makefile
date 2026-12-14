@@ -6,7 +6,7 @@ export PIP_CACHE_DIR := $(CURDIR)/.cache/pip
 export npm_config_cache := $(CURDIR)/.cache/npm
 export PYTHONPATH := $(CURDIR)/.cache/packages:$(PYTHONPATH)
 
-.PHONY: all setup runtime sources build verify views album
+.PHONY: all setup runtime sources build verify views lot-views motion timer album
 all: build
 	$(MAKE) verify
 	$(MAKE) views
@@ -39,3 +39,14 @@ views: runtime
 
 album: runtime
 	node album.cjs
+
+lot-views: runtime
+	node render.cjs lot
+
+timer: setup
+	python parking_print.py
+
+# Uses lot_sign.jpg, lot_overhead.jpg, lot_turn.jpg and lot_keypad.jpg.
+motion: runtime
+	node render.cjs motion
+	python motion.py

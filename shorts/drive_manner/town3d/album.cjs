@@ -33,9 +33,48 @@ const more = {
   road: '向かいの店と住宅',
   staff_view: '店員の目線',
 }
-const list = { ...primary, ...more }
+const lead = {
+  lot_sign: '入庫後5分でロック',
+  lot_overhead: '3番と4番の白線',
+  lot_turn: 'ミニバンの前で切り返し',
+  lot_keypad: '駐車番号を入力',
+}
+const comparison = {
+  lot_low_before: '5分がたつ前',
+  lot_low_after: '両方の板が上がった後',
+  lot_lock_3: '先に3番が上がる',
+  lot_lock_4: '続いて4番が上がる',
+}
+const exterior = { lot_wide: '6枠と喫茶店', lot_rate: '料金看板' }
+const details = {
+  lot_station: '精算機と料金看板',
+  lot_meter: '精算機',
+  lot_van_before: 'ロック前',
+  lot_van_after: 'ロック後',
+  lot_flap_down: '3番の板を下げた状態',
+  lot_flap_up: '3番の板を上げた状態',
+  lot_screen_input: '番号入力',
+  lot_screen_3: '3番の精算',
+  lot_screen_4: '4番の精算',
+  lot_screen_thanks: '精算完了',
+  lot_front: '黄色い軽の前',
+  lot_rear: '黄色い軽の後ろ',
+  lot_mark_front: '前の若葉マーク',
+  lot_mark_rear: '後ろの若葉マーク',
+}
+const list = {
+  ...lead,
+  ...comparison,
+  ...exterior,
+  ...details,
+  ...primary,
+  ...more,
+}
 const names = Object.keys(list)
-if (names.length !== Object.keys(layout.cameras).length)
+if (
+  names.length !== Object.keys(layout.cameras).length ||
+  names.some((k) => !layout.cameras[k])
+)
   throw Error('View list does not match layout.json')
 function gallery(views) {
   return Object.entries(views)
@@ -48,7 +87,7 @@ function gallery(views) {
 }
 const html = `<!doctype html>
 <html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>喫茶 葉あかり ｜ 白線と、最後のひとつ</title>
+<title>喫茶 葉あかり ｜ ハアカリパーク</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#173b32;font-family:"Noto Sans CJK JP",sans-serif}
 main{max-width:1800px;margin:auto;padding:34px 44px 54px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -60,12 +99,24 @@ b{font:500 .78em/1 system-ui;color:#906629;letter-spacing:.08em}
 nav{border-top:1px solid #94836a;margin:6px 0 25px;padding-top:14px}
 nav a{text-decoration:underline;text-underline-offset:.24em}aside{display:flex;gap:18px;flex-wrap:wrap}
 a:hover{color:#985215}a:focus-visible{outline:3px solid #985215}
+.pairs{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:64fr 45fr}
+#lead{padding-top:32px}h2{font-size:clamp(20px,2vw,36px);margin:0}
+aside{flex-wrap:wrap}
 @media(max-width:950px){main{padding:20px}section{grid-template-columns:repeat(2,1fr)}header{padding-top:10px}.shot span{font-size:14px}}
-@media(max-width:510px){main{padding:12px}section{gap:0 9px}nav{font-size:14px}.shot span{font-size:12px;gap:.4em}}
+@media(max-width:510px){.pairs,.road{grid-template-columns:1fr}main{padding:12px}section{gap:0 9px}nav{font-size:14px}.shot span{font-size:12px;gap:.4em}}
 </style><main>
-<div id="lead"><header><h1>喫茶 葉あかり</h1><p>白線と、最後のひとつ　／　舞台確認</p></header>
+<div id="parking">
+<header><h1>ハアカリパーク</h1><p>傷を嫌って 2台分とめる男　／　台本 v3</p></header>
+<section>${gallery(lead)}</section>
+<section class="pairs">${gallery(comparison)}</section>
+</div>
+<nav><p>駐車場と車</p><aside><a href="town.glb" download>町 · ${(stats.bytes / 1e6).toFixed(1)} MB</a><a href="kei_yellow_beginner.glb" download>若葉マークの軽</a><a href="layout.json">配置とカメラ</a><a href="day.hdr" download>昼の HDRI</a></aside></nav>
+<section class="road">${gallery(exterior)}</section>
+<section>${gallery(details)}</section>
+<nav><p>タイマーと動き</p><aside>${fs.existsSync('out/lot_motion.mp4') ? '<a href="lot_motion.mp4">動きの確認動画</a>' : ''}<a href="parking/timer_238.png">3:58</a><a href="parking/timer_280.png">4:40</a><a href="parking/timer_300.png">5:00</a><a href="parking/timer.zip">全63枚のPNG</a></aside></nav>
+<div id="lead"><header><h2>喫茶 葉あかり</h2><p>店と街並み　／　舞台確認</p></header>
 <section>${gallery(primary)}</section></div>
-<nav><p>撮影位置と細部</p><aside><a href="town.glb" download>GLB · ${(stats.bytes / 1e6).toFixed(1)} MB</a><a href="layout.json">配置とカメラ</a><a href="day.hdr" download>昼の HDRI</a></aside></nav>
+<nav><p>撮影位置と細部</p></nav>
 <section>${gallery(more)}</section>
 </main></html>`
 fs.writeFileSync('out/index.html', html + '\n')
@@ -94,21 +145,24 @@ async function main() {
       if (Math.max(w, h) !== 1920 || Math.abs(w - (h * aw) / ah) > 1)
         throw Error('Resolution mismatch ' + key)
     }
-    const bottom = await page
-      .locator('#lead')
-      .evaluate((e) => Math.ceil(e.getBoundingClientRect().bottom) + 19)
-    await page.screenshot({
-      path: 'out/preview.jpg',
-      quality: 94,
-      clip: { x: 0, y: 0, width: 1800, height: bottom },
-    })
-    console.log(
-      'Decoded',
-      dims.length,
-      'full-size stills. Preview',
-      1800,
-      bottom
-    )
+    for (const [id, output] of [
+      ['#lead', 'preview.jpg'],
+      ['#parking', 'parking/preview.jpg'],
+    ]) {
+      const box = await page.locator(id).boundingBox()
+      await page.screenshot({
+        path: 'out/' + output,
+        quality: 94,
+        fullPage: true,
+        clip: {
+          x: 0,
+          y: Math.max(0, Math.floor(box.y) - 20),
+          width: 1800,
+          height: Math.ceil(box.height) + 36,
+        },
+      })
+    }
+    console.log('Decoded', dims.length, 'full-size stills')
   } finally {
     await browser.close()
   }

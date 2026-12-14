@@ -35,3 +35,11 @@
 ## 確認用の人物
 
 `out/views/cast.png` はプロジェクト内の `../cpp_avatar/out/minase_v3.vrm` と `../cpp_avatar/kanamori/out/kanamori_v1.vrm` を参照して描画しています。水無瀬の付属プレイヤーと金森の付属ポーズを使用しました。人物ファイルは GLB に含めていません。上記の CC0 の記載は Poly Haven の素材に限ります。
+
+## ハアカリパークと若葉マーク
+
+ハアカリパークの名前、葉と種のマーク、看板、ボタン、精算画面、タイマーはこの舞台用に作りました。ロック板は [flap.py](flap.py) で造形し、塗装のかすれ、傷、金属の反射を手続き的に作っています。駐車料金やロックの時刻は台本上の設定です。
+
+[若葉マーク付きの軽](out/kei_yellow_beginner.glb) はプロジェクトの [kei_yellow.glb](../cars3d/out/kei_yellow.glb) を元にした別ファイルです。[道路交通法施行規則](https://laws.e-gov.go.jp/law/335M50000002060) の [別記様式第五の二の図](https://legaldoc.jp/res/elaws/335M50000002060_20260401_506M60000002060/pict/2FH00000003233.pdf) を参考に、文字のない左右2色の形と縁を [beginner.py](beginner.py) で作図し、車体表面に沿わせました。資料の画像は同梱していません。
+
+確認画像と動画には [黒いミニバン](../cars3d/out/van.glb) も使いました。車の元データについては [車の素材一覧](../cars3d/LICENSES.md) を参照してください。

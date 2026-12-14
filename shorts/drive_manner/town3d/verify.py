@@ -7,6 +7,7 @@ from PIL import Image
 
 sys.path.insert(0, ".cache/packages")
 from embreex import rtcore_scene, mesh_construction
+from parking_checks import check
 
 out = Path("out")
 layout = json.loads((out / "layout.json").read_text())
@@ -182,5 +183,6 @@ p = np.array([[0.521, 1, zi] for zi in z])
 toSurface, _ = trace(solid, p, np.tile([0, -1, 0], (len(p), 1)))
 assert toSurface.max() < 1.135 and np.max(np.abs(np.diff(toSurface))) < 0.03
 report["sampledDrivewayMaxStep"] = round(float(np.max(np.abs(np.diff(toSurface)))), 4)
+report["coinParking"] = check(layout, nodes, mesh_array, doc, buffer)
 print(json.dumps(report, indent=2))
 (out / "checks.json").write_text(json.dumps(report, indent=2) + "\n")

@@ -1,7 +1,7 @@
 {
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-14T06:02:03.956Z",
+  "validatedAt": "2026-12-14T06:18:59.688Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -34,379 +34,379 @@
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 960x184.",
+        "message": "Image has non-power-of-two dimensions: 1440x2048.",
+        "severity": 2,
+        "pointer": "/images/15"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 1536x1536.",
         "severity": 2,
         "pointer": "/images/19"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "message": "Image has non-power-of-two dimensions: 1536x1536.",
         "severity": 2,
         "pointer": "/images/20"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 512x416.",
-        "severity": 2,
-        "pointer": "/images/22"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 512x416.",
-        "severity": 2,
-        "pointer": "/images/23"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "message": "Image has non-power-of-two dimensions: 1536x1536.",
         "severity": 2,
         "pointer": "/images/24"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "message": "Image has non-power-of-two dimensions: 1536x1536.",
         "severity": 2,
         "pointer": "/images/25"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 512x416.",
-        "severity": 2,
-        "pointer": "/images/26"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1440x2048.",
-        "severity": 2,
-        "pointer": "/images/27"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1600x1280.",
-        "severity": 2,
-        "pointer": "/images/28"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1400x280.",
-        "severity": 2,
-        "pointer": "/images/29"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 960x148.",
-        "severity": 2,
-        "pointer": "/images/30"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1248x576.",
+        "message": "Image has non-power-of-two dimensions: 768x768.",
         "severity": 2,
         "pointer": "/images/31"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 768x768.",
         "severity": 2,
         "pointer": "/images/32"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 600x310.",
         "severity": 2,
         "pointer": "/images/33"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 768x832.",
+        "message": "Image has non-power-of-two dimensions: 640x420.",
         "severity": 2,
         "pointer": "/images/34"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 2048x384.",
         "severity": 2,
         "pointer": "/images/35"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 840x1190.",
         "severity": 2,
         "pointer": "/images/36"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 192x192.",
         "severity": 2,
         "pointer": "/images/37"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 384x524.",
         "severity": 2,
-        "pointer": "/images/38"
+        "pointer": "/images/41"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "message": "Image has non-power-of-two dimensions: 740x414.",
         "severity": 2,
-        "pointer": "/images/39"
+        "pointer": "/images/42"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1536x1536.",
+        "message": "Image has non-power-of-two dimensions: 740x414.",
         "severity": 2,
         "pointer": "/images/43"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1536x1536.",
+        "message": "Image has non-power-of-two dimensions: 736x375.",
         "severity": 2,
         "pointer": "/images/44"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1536x1536.",
+        "message": "Image has non-power-of-two dimensions: 736x375.",
+        "severity": 2,
+        "pointer": "/images/45"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 244x128.",
+        "severity": 2,
+        "pointer": "/images/46"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 244x128.",
+        "severity": 2,
+        "pointer": "/images/47"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 244x128.",
         "severity": 2,
         "pointer": "/images/48"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1536x1536.",
+        "message": "Image has non-power-of-two dimensions: 244x128.",
         "severity": 2,
         "pointer": "/images/49"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 768x768.",
-        "severity": 2,
-        "pointer": "/images/55"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 768x768.",
-        "severity": 2,
-        "pointer": "/images/56"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 600x310.",
-        "severity": 2,
-        "pointer": "/images/57"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 640x420.",
-        "severity": 2,
-        "pointer": "/images/58"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 2048x384.",
-        "severity": 2,
-        "pointer": "/images/59"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 840x1190.",
-        "severity": 2,
-        "pointer": "/images/60"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 192x192.",
-        "severity": 2,
-        "pointer": "/images/61"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 384x524.",
-        "severity": 2,
-        "pointer": "/images/65"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 740x414.",
-        "severity": 2,
-        "pointer": "/images/66"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 740x414.",
-        "severity": 2,
-        "pointer": "/images/67"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 736x375.",
-        "severity": 2,
-        "pointer": "/images/68"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 736x375.",
-        "severity": 2,
-        "pointer": "/images/69"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 244x128.",
-        "severity": 2,
-        "pointer": "/images/70"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 244x128.",
-        "severity": 2,
-        "pointer": "/images/71"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 244x128.",
-        "severity": 2,
-        "pointer": "/images/72"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 244x128.",
-        "severity": 2,
-        "pointer": "/images/73"
-      },
-      {
-        "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 960x1152.",
         "severity": 2,
-        "pointer": "/images/74"
+        "pointer": "/images/50"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 640x440.",
         "severity": 2,
-        "pointer": "/images/75"
+        "pointer": "/images/51"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 640x440.",
         "severity": 2,
-        "pointer": "/images/76"
+        "pointer": "/images/52"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 640x440.",
         "severity": 2,
-        "pointer": "/images/77"
+        "pointer": "/images/53"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 640x206.",
         "severity": 2,
-        "pointer": "/images/78"
+        "pointer": "/images/54"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 896x236.",
         "severity": 2,
-        "pointer": "/images/79"
+        "pointer": "/images/55"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 192x448.",
         "severity": 2,
-        "pointer": "/images/83"
+        "pointer": "/images/59"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 1536x1536.",
         "severity": 2,
-        "pointer": "/images/85"
+        "pointer": "/images/61"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 256x496.",
         "severity": 2,
-        "pointer": "/images/86"
+        "pointer": "/images/62"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 672x960.",
         "severity": 2,
-        "pointer": "/images/87"
+        "pointer": "/images/63"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 432x432.",
         "severity": 2,
-        "pointer": "/images/88"
+        "pointer": "/images/64"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 352x592.",
         "severity": 2,
-        "pointer": "/images/89"
+        "pointer": "/images/65"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 800x156.",
         "severity": 2,
-        "pointer": "/images/90"
+        "pointer": "/images/66"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/91"
+        "pointer": "/images/67"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/92"
+        "pointer": "/images/68"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/93"
+        "pointer": "/images/69"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/94"
+        "pointer": "/images/70"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/95"
+        "pointer": "/images/71"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/96"
+        "pointer": "/images/72"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 168x304.",
         "severity": 2,
-        "pointer": "/images/97"
+        "pointer": "/images/73"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 380x176.",
         "severity": 2,
-        "pointer": "/images/98"
+        "pointer": "/images/74"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 1200x216.",
         "severity": 2,
-        "pointer": "/images/99"
+        "pointer": "/images/75"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
         "message": "Image has non-power-of-two dimensions: 1200x216.",
+        "severity": 2,
+        "pointer": "/images/76"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 960x184.",
+        "severity": 2,
+        "pointer": "/images/81"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "severity": 2,
+        "pointer": "/images/82"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "severity": 2,
+        "pointer": "/images/84"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "severity": 2,
+        "pointer": "/images/85"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "severity": 2,
+        "pointer": "/images/86"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "severity": 2,
+        "pointer": "/images/87"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 512x416.",
+        "severity": 2,
+        "pointer": "/images/88"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 1600x1280.",
+        "severity": 2,
+        "pointer": "/images/89"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 1400x280.",
+        "severity": 2,
+        "pointer": "/images/90"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 960x148.",
+        "severity": 2,
+        "pointer": "/images/91"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 1248x576.",
+        "severity": 2,
+        "pointer": "/images/92"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "severity": 2,
+        "pointer": "/images/93"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "severity": 2,
+        "pointer": "/images/94"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 768x832.",
+        "severity": 2,
+        "pointer": "/images/95"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "severity": 2,
+        "pointer": "/images/96"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "severity": 2,
+        "pointer": "/images/97"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "severity": 2,
+        "pointer": "/images/98"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
+        "severity": 2,
+        "pointer": "/images/99"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 540x112.",
         "severity": 2,
         "pointer": "/images/100"
       }
@@ -427,7 +427,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 51301004
+        "byteLength": 51203568
       },
       {
         "pointer": "/images/0",
@@ -588,50 +588,6 @@
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
-          "width": 2048,
-          "height": 256,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/15",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 2048,
-          "height": 256,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/16",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 2048,
-          "height": 256,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/17",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 2048,
-          "height": 256,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/18",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
           "width": 512,
           "height": 512,
           "format": "rgb",
@@ -639,95 +595,7 @@
         }
       },
       {
-        "pointer": "/images/19",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 960,
-          "height": 184,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/20",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 512,
-          "height": 416,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/21",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 2048,
-          "height": 256,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/22",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 512,
-          "height": 416,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/23",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 512,
-          "height": 416,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/24",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 512,
-          "height": 416,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/25",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 512,
-          "height": 416,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/26",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 512,
-          "height": 416,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/27",
+        "pointer": "/images/15",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -738,12 +606,144 @@
         }
       },
       {
+        "pointer": "/images/16",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/17",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/18",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/19",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1536,
+          "height": 1536,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/20",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1536,
+          "height": 1536,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/21",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/22",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/23",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/24",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1536,
+          "height": 1536,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/25",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1536,
+          "height": 1536,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/26",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/27",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1024,
+          "height": 1024,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
         "pointer": "/images/28",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
-          "width": 1600,
-          "height": 1280,
+          "width": 1024,
+          "height": 1024,
           "format": "rgb",
           "bits": 8
         }
@@ -753,280 +753,14 @@
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
-          "width": 1400,
-          "height": 280,
+          "width": 1024,
+          "height": 1024,
           "format": "rgb",
           "bits": 8
         }
       },
       {
         "pointer": "/images/30",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 960,
-          "height": 148,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/31",
-        "mimeType": "image/png",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1248,
-          "height": 576,
-          "format": "rgb",
-          "primaries": "srgb",
-          "transfer": "srgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/32",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/33",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/34",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 768,
-          "height": 832,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/35",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/36",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/37",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/38",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/39",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 540,
-          "height": 112,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/40",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/41",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/42",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/43",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1536,
-          "height": 1536,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/44",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1536,
-          "height": 1536,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/45",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/46",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/47",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/48",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1536,
-          "height": 1536,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/49",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1536,
-          "height": 1536,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/50",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/51",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/52",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/53",
-        "mimeType": "image/jpeg",
-        "storage": "buffer-view",
-        "image": {
-          "width": 1024,
-          "height": 1024,
-          "format": "rgb",
-          "bits": 8
-        }
-      },
-      {
-        "pointer": "/images/54",
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
@@ -1039,7 +773,7 @@
         }
       },
       {
-        "pointer": "/images/55",
+        "pointer": "/images/31",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1050,7 +784,7 @@
         }
       },
       {
-        "pointer": "/images/56",
+        "pointer": "/images/32",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1061,7 +795,7 @@
         }
       },
       {
-        "pointer": "/images/57",
+        "pointer": "/images/33",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1072,7 +806,7 @@
         }
       },
       {
-        "pointer": "/images/58",
+        "pointer": "/images/34",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1083,7 +817,7 @@
         }
       },
       {
-        "pointer": "/images/59",
+        "pointer": "/images/35",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1094,7 +828,7 @@
         }
       },
       {
-        "pointer": "/images/60",
+        "pointer": "/images/36",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1105,7 +839,7 @@
         }
       },
       {
-        "pointer": "/images/61",
+        "pointer": "/images/37",
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
@@ -1118,7 +852,7 @@
         }
       },
       {
-        "pointer": "/images/62",
+        "pointer": "/images/38",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1129,7 +863,7 @@
         }
       },
       {
-        "pointer": "/images/63",
+        "pointer": "/images/39",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1140,7 +874,7 @@
         }
       },
       {
-        "pointer": "/images/64",
+        "pointer": "/images/40",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1151,7 +885,7 @@
         }
       },
       {
-        "pointer": "/images/65",
+        "pointer": "/images/41",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1162,7 +896,7 @@
         }
       },
       {
-        "pointer": "/images/66",
+        "pointer": "/images/42",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1173,7 +907,7 @@
         }
       },
       {
-        "pointer": "/images/67",
+        "pointer": "/images/43",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1184,7 +918,7 @@
         }
       },
       {
-        "pointer": "/images/68",
+        "pointer": "/images/44",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1195,7 +929,7 @@
         }
       },
       {
-        "pointer": "/images/69",
+        "pointer": "/images/45",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1206,7 +940,7 @@
         }
       },
       {
-        "pointer": "/images/70",
+        "pointer": "/images/46",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1217,7 +951,7 @@
         }
       },
       {
-        "pointer": "/images/71",
+        "pointer": "/images/47",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1228,7 +962,7 @@
         }
       },
       {
-        "pointer": "/images/72",
+        "pointer": "/images/48",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1239,7 +973,7 @@
         }
       },
       {
-        "pointer": "/images/73",
+        "pointer": "/images/49",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1250,7 +984,7 @@
         }
       },
       {
-        "pointer": "/images/74",
+        "pointer": "/images/50",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1261,7 +995,7 @@
         }
       },
       {
-        "pointer": "/images/75",
+        "pointer": "/images/51",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1272,7 +1006,7 @@
         }
       },
       {
-        "pointer": "/images/76",
+        "pointer": "/images/52",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1283,7 +1017,7 @@
         }
       },
       {
-        "pointer": "/images/77",
+        "pointer": "/images/53",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1294,7 +1028,7 @@
         }
       },
       {
-        "pointer": "/images/78",
+        "pointer": "/images/54",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1305,7 +1039,7 @@
         }
       },
       {
-        "pointer": "/images/79",
+        "pointer": "/images/55",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1316,7 +1050,7 @@
         }
       },
       {
-        "pointer": "/images/80",
+        "pointer": "/images/56",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1327,7 +1061,7 @@
         }
       },
       {
-        "pointer": "/images/81",
+        "pointer": "/images/57",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1338,7 +1072,7 @@
         }
       },
       {
-        "pointer": "/images/82",
+        "pointer": "/images/58",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1349,7 +1083,7 @@
         }
       },
       {
-        "pointer": "/images/83",
+        "pointer": "/images/59",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1360,7 +1094,7 @@
         }
       },
       {
-        "pointer": "/images/84",
+        "pointer": "/images/60",
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
@@ -1373,7 +1107,7 @@
         }
       },
       {
-        "pointer": "/images/85",
+        "pointer": "/images/61",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1384,7 +1118,7 @@
         }
       },
       {
-        "pointer": "/images/86",
+        "pointer": "/images/62",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1395,7 +1129,7 @@
         }
       },
       {
-        "pointer": "/images/87",
+        "pointer": "/images/63",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1406,7 +1140,7 @@
         }
       },
       {
-        "pointer": "/images/88",
+        "pointer": "/images/64",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1417,7 +1151,7 @@
         }
       },
       {
-        "pointer": "/images/89",
+        "pointer": "/images/65",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1428,7 +1162,7 @@
         }
       },
       {
-        "pointer": "/images/90",
+        "pointer": "/images/66",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1439,7 +1173,7 @@
         }
       },
       {
-        "pointer": "/images/91",
+        "pointer": "/images/67",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1450,7 +1184,7 @@
         }
       },
       {
-        "pointer": "/images/92",
+        "pointer": "/images/68",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1461,7 +1195,7 @@
         }
       },
       {
-        "pointer": "/images/93",
+        "pointer": "/images/69",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1472,7 +1206,7 @@
         }
       },
       {
-        "pointer": "/images/94",
+        "pointer": "/images/70",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1483,7 +1217,7 @@
         }
       },
       {
-        "pointer": "/images/95",
+        "pointer": "/images/71",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1494,7 +1228,7 @@
         }
       },
       {
-        "pointer": "/images/96",
+        "pointer": "/images/72",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1505,7 +1239,7 @@
         }
       },
       {
-        "pointer": "/images/97",
+        "pointer": "/images/73",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1516,7 +1250,7 @@
         }
       },
       {
-        "pointer": "/images/98",
+        "pointer": "/images/74",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1527,7 +1261,7 @@
         }
       },
       {
-        "pointer": "/images/99",
+        "pointer": "/images/75",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
@@ -1538,12 +1272,278 @@
         }
       },
       {
-        "pointer": "/images/100",
+        "pointer": "/images/76",
         "mimeType": "image/jpeg",
         "storage": "buffer-view",
         "image": {
           "width": 1200,
           "height": 216,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/77",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 2048,
+          "height": 256,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/78",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 2048,
+          "height": 256,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/79",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 2048,
+          "height": 256,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/80",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 2048,
+          "height": 256,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/81",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 960,
+          "height": 184,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/82",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 416,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/83",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 2048,
+          "height": 256,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/84",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 416,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/85",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 416,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/86",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 416,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/87",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 416,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/88",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 416,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/89",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1600,
+          "height": 1280,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/90",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1400,
+          "height": 280,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/91",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 960,
+          "height": 148,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/92",
+        "mimeType": "image/png",
+        "storage": "buffer-view",
+        "image": {
+          "width": 1248,
+          "height": 576,
+          "format": "rgb",
+          "primaries": "srgb",
+          "transfer": "srgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/93",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/94",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/95",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 768,
+          "height": 832,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/96",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/97",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/98",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/99",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
+          "format": "rgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/100",
+        "mimeType": "image/jpeg",
+        "storage": "buffer-view",
+        "image": {
+          "width": 540,
+          "height": 112,
           "format": "rgb",
           "bits": 8
         }
@@ -1556,8 +1556,8 @@
     "hasTextures": true,
     "hasDefaultScene": true,
     "drawCallCount": 457,
-    "totalVertexCount": 747736,
-    "totalTriangleCount": 696858,
+    "totalVertexCount": 747880,
+    "totalTriangleCount": 696954,
     "maxUVs": 2,
     "maxInfluences": 0,
     "maxAttributes": 5

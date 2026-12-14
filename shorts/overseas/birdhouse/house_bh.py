@@ -2,8 +2,8 @@ from birds import *
 from random import Random
 Z=.51
 PEG=.272
-SMALL=.119
-BIG=.175
+SMALL=.098
+BIG=.182
 
 def front(s,r,peg=1,plug=False,bark=False):
     m=s.mat('ffbb69','d5854b',.9,9) if not bark else s.mat('a16244','71403b',.9,9)

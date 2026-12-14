@@ -66,7 +66,7 @@ def bird(s,p=(0,0,0),yaw=pi,t=0,k=1,style=BIRD_STYLE,mood='',tilt=0,turn=0,nod=0
     bib=s.mat('30283b','211c2f',.9,71)
     milk=s.mat('fff6e1','eec5a4',.94,1)
     feet=s.mat('c67b54','894459',.72,11)
-    beak=s.mat('725059','382638',.65,7,lit=.28)
+    beak=s.mat('81565a','382638',.65,7,lit=.28)
     blush=s.mat('ff998b',width=0,lit=.94,cast=False,group=71)
     breathe=sin(5*t)*.002
     blink=max(0,1-abs((t+.82)%3.2-1.6)/.085)
@@ -82,7 +82,12 @@ def bird(s,p=(0,0,0),yaw=pi,t=0,k=1,style=BIRD_STYLE,mood='',tilt=0,turn=0,nod=0
                     s.oval((i*.018,-.128,-.014),(.021,.082,.012),wing,rz(i*.125)@rx(.22+.11*sin(6*t)))
                 g=globe(48)
                 s.oval((0,0,0),(b+.009*puff,.107,.088+.01*puff),body,n=48,mask=g[:,1]-.04)
-                s.oval((0,.042,-.002),(.077,.071,.082),milk,n=40)
+                # The bib is a colour boundary on the breast, never a separate solid.
+                X,Y,H=globe(80).T
+                fringe=.074*np.cos(24*X)+.13*abs(X)
+                patch=np.minimum.reduce([.48+.19*H-abs(X),H-.018-fringe,Y-.1])
+                breast=s.mat('fff6e1','eec5a4',.94,1,alt='2d2b40',altshadow='211e31')
+                s.oval((0,.042,-.002),(.077,.071,.082),breast,n=80,mask=patch)
                 for i in (-1,1):
                     if fluff:
                         for j in range(5):
@@ -99,11 +104,16 @@ def bird(s,p=(0,0,0),yaw=pi,t=0,k=1,style=BIRD_STYLE,mood='',tilt=0,turn=0,nod=0
             g=globe(64)
             x,y,z=g.T
             mask=np.minimum(.185-z+.125*x*x,y+.64)
+            scarf=np.minimum.reduce([-.248-z,.16+(-z-.25)*.65-abs(x),y-.05])
             if sp:
                 cap=s.mat('a24e2c','6a3231',1.08,71,alt='ffebcf',altshadow='e6c8ae')
-                s.oval((0,0,0),(w,.082,h),cap,n=64,mask=mask)
+                # Split chestnut crown and charcoal throat at the equator.
+                f=lattice(33,64)
+                lower=z[f].max(axis=1)<.01
+                s.mesh(g*[w,.082,h],g,f[~lower],cap,mask)
+                s.mesh(g*[w,.082,h],g,f[lower],s.mat('2d2b40','221e31',1.08,71,alt='ffebcf',altshadow='e6c8ae'),np.minimum(mask,-scarf))
                 s.oval((0,.008,.021),(.066,.078,.058),s.mat('a6a6ae','7f7482',1,71),n=44)
-            else:s.oval((0,0,0),(w,.082,h),cap,n=64,mask=mask)
+            else:s.oval((0,0,0),(w,.082,h),cap,n=64,mask=np.minimum(mask,-scarf))
             for i in (-1,1):
                 if fluff:
                     for j in range(4):
@@ -115,7 +125,6 @@ def bird(s,p=(0,0,0),yaw=pi,t=0,k=1,style=BIRD_STYLE,mood='',tilt=0,turn=0,nod=0
                 lat=-.424+.084*a*np.sin(q)
                 s.surface(np.stack([(w+.001)*np.sin(ang)*np.cos(lat),.083*np.cos(ang)*np.cos(lat),(h+.001)*np.sin(lat)],-1),blush)
                 eyes(s,i,(i*w*.501,.071,-.003),.514,e*(1.08 if mood=='surprise' else 1),mood,blink)
-            s.oval((0,.051,-.046),(.036,.035,.036),bib,n=36)
             op=max(chirp,1 if mood=='surprise' else .54 if mood=='happy' else 0)
             if op:
                 s.oval((0,.089,-.023),(.014,.011,.012*op),s.mat('e36e69',width=0,lit=.95))
@@ -123,8 +132,8 @@ def bird(s,p=(0,0,0),yaw=pi,t=0,k=1,style=BIRD_STYLE,mood='',tilt=0,turn=0,nod=0
                 a=globe(28)
                 v=a*[.016,.021 if not sp else .027,.007]
                 v[:,0]*=1-.61*a[:,1]
-                s.mesh(v@rx(i*.4*op).T+[0,.09,-.021+i*(.002+.008*op)],a,lattice(15,28),beak)
-            s.oval((.003,.097,-.010+.01*op),(.005,.003,.002),s.mat('be9991',width=0,lit=1))
+                s.mesh(v@rx(i*.4*op).T+[0,.092,-.016+i*(.002+.008*op)],a,lattice(15,28),beak)
+            s.oval((.003,.1,-.009+.01*op),(.005,.003,.002),s.mat('be9991',width=0,lit=1))
             s.heads=getattr(s,'heads',[])+[np.concatenate([v[:,:3] for v in s.verts[start:]])]
 
 def chick(s,p,k=1,op=1,yaw=pi):

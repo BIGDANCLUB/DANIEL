@@ -29,11 +29,11 @@ def panel(job):
         front(s,SMALL)
         s.box((0,.198,.5),(.65,.01,.5),'47263a')
         if m=='Peek':
-            pose=dict(p=(0,.055,Z-.204),tilt=.16,headonly=True)
+            pose=dict(p=(0,.046,Z-(.19 if style=="A" else .178)),tilt=.16,k=.99 if style=="A" else .904,headonly=True)
             aim=(0,0,.48)
             eye=(.17,-1,0)
         else:
-            pose=dict(p=(0,-.019,Z-SMALL),yaw=pi+.25,turn=.26,tilt=.12,nod=.16)
+            pose=dict(p=(0,-.057,Z-SMALL),yaw=pi+.25,turn=.26,tilt=.12,nod=.16)
             aim=(0,-.06,.496)
             eye=(.8,-1,.14)
         span=.505

@@ -1,7 +1,7 @@
 {
- "speed": 1.1817081543528063,
- "morae": 531,
- "voice_end": 58.446,
+ "speed": 1.1958534710017577,
+ "morae": 553,
+ "voice_end": 57.144,
  "lines": [
   {
    "text": "ただの宝箱でも 歯をつければ",
@@ -13,222 +13,214 @@
   {
    "text": "それはもう 魔物だ",
    "scene": "s01_teeth",
-   "start": 1.941,
-   "dur": 0.979,
+   "start": 1.861,
+   "dur": 0.947,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_01.wav"
   },
   {
    "text": "だが 歯がむき出しでは",
    "scene": "s02_scary",
-   "start": 3.14,
-   "dur": 1.075,
+   "start": 2.949,
+   "dur": 1.042,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_02.wav"
   },
   {
    "text": "だれも 近づかない",
    "scene": "s02_scary",
-   "start": 4.435,
+   "start": 4.131,
    "dur": 0.86,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_03.wav"
   },
   {
    "text": "そこで 歯は ふたの内側に隠す",
    "scene": "s03_hide",
-   "start": 5.515,
-   "dur": 1.608,
+   "start": 5.131,
+   "dur": 1.588,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_04.wav"
   },
   {
    "text": "これが ミミックだ",
    "scene": "s03_hide",
    "label": "ミミック",
-   "start": 7.344,
-   "dur": 0.815,
+   "start": 6.858,
+   "dur": 0.814,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_05.wav"
   },
   {
    "text": "しかし 通路の真ん中に ぽつんとあると",
    "scene": "s04_alone",
-   "start": 8.378,
-   "dur": 1.854,
+   "start": 7.812,
+   "dur": 1.832,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_06.wav"
   },
   {
    "text": "いかにも あやしい",
    "scene": "s04_alone",
-   "start": 10.452,
-   "dur": 0.834,
+   "start": 9.784,
+   "dur": 0.812,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_07.wav"
   },
   {
    "text": "そこで 本物の宝箱と 同じ部屋に並ぶ",
    "scene": "s05_line",
-   "start": 11.506,
-   "dur": 2.259,
+   "start": 10.736,
+   "dur": 2.249,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_08.wav"
   },
   {
    "text": "ところが 鍵のない箱は 疑われる",
    "scene": "s06_lock",
-   "start": 13.986,
-   "dur": 1.683,
+   "start": 13.125,
+   "dur": 1.662,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_09.wav"
   },
   {
    "text": "そこで 鍵穴と 錠前をつける",
    "scene": "s06_lock",
-   "start": 15.889,
+   "start": 14.927,
    "dur": 1.57,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_10.wav"
   },
   {
-   "text": "でも 息をすると ふたが動いて ばれる",
+   "text": "でも 呼吸が必要な魔物だと ふたが動いて ばれる",
    "scene": "s07_still",
-   "start": 17.679,
-   "dur": 1.635,
+   "start": 16.637,
+   "dur": 2.34,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_11.wav"
   },
   {
-   "text": "そこで 何年でも 息を止めて じっと待つ",
+   "text": "そこで 何年でも 息を止めて 待てる魔物にする",
    "scene": "s07_still",
-   "start": 19.534,
-   "dur": 1.962,
+   "start": 19.117,
+   "dur": 2.242,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_12.wav"
   },
   {
-   "text": "とはいえ 何も食べずに 待つのは つらい",
-   "scene": "s08_sleep",
-   "kana": "ト'ワイエ/ナ'ニモ/タベズニ'/マ'ツ/ノワ'/ツライ'",
-   "start": 21.716,
-   "dur": 1.646,
+   "text": "しかし 用心深い冒険者は 箱を蹴って 確かめる",
+   "scene": "s08_kick",
+   "start": 21.499,
+   "dur": 2.498,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_13.wav"
   },
   {
-   "text": "そこで 眠って 力を ためておく",
-   "scene": "s08_sleep",
-   "start": 23.582,
-   "dur": 1.612,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_14.wav"
-  },
-  {
-   "text": "しかし 用心深い冒険者は 箱を蹴って 確かめる",
-   "scene": "s08b_kick",
-   "start": 25.414,
-   "dur": 2.53,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_15.wav"
-  },
-  {
    "text": "そこで 底を重くして びくとも動かない",
-   "scene": "s08b_kick",
-   "start": 28.164,
-   "dur": 1.886,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_16.wav"
+   "scene": "s08_kick",
+   "start": 24.136,
+   "dur": 1.875,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_14.wav"
   },
   {
    "text": "だが 剣で つつかれると 痛い",
    "scene": "s09_iron",
-   "start": 30.27,
-   "dur": 1.32,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_17.wav"
+   "start": 26.152,
+   "dur": 1.277,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_15.wav"
   },
   {
    "text": "そこで 角と ふちを 鉄で固める",
    "scene": "s09_iron",
-   "start": 31.81,
-   "dur": 1.513,
+   "start": 27.569,
+   "dur": 1.502,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_16.wav"
+  },
+  {
+   "text": "ところが 何が入っているか 分からない宝箱は",
+   "scene": "s10_rumor",
+   "start": 29.211,
+   "dur": 2.263,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_17.wav"
+  },
+  {
+   "text": "探しにくる人も いない",
+   "scene": "s10_rumor",
+   "start": 31.614,
+   "dur": 1.146,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_18.wav"
   },
   {
-   "text": "ところが 空っぽの箱には 誰も 手を出さない",
-   "scene": "s10_bait",
-   "start": 33.543,
-   "dur": 2.0,
+   "text": "そこで 豪華な宝がある という噂を 近くの町に流す",
+   "scene": "s10_rumor",
+   "start": 32.9,
+   "dur": 2.806,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_19.wav"
   },
   {
-   "text": "そこで すき間から 金貨を のぞかせる",
-   "scene": "s10_bait",
-   "start": 35.763,
-   "dur": 1.701,
+   "text": "でも 魔法使いは 金銀には 目もくれない",
+   "scene": "s11_book",
+   "start": 35.846,
+   "dur": 2.036,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_20.wav"
   },
   {
-   "text": "でも 魔法使いは 金貨には 目もくれない",
-   "scene": "s10b_book",
-   "start": 37.684,
-   "dur": 1.967,
+   "text": "そこで すごい魔導書がある という噂も 流しておく",
+   "scene": "s11_book",
+   "start": 38.023,
+   "dur": 2.589,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_21.wav"
   },
   {
-   "text": "そこで 古い 魔導書を のぞかせる",
-   "scene": "s10b_book",
-   "start": 39.871,
-   "dur": 1.584,
+   "text": "しかし 魔法使いには 見分ける魔法がある",
+   "scene": "s12_magic",
+   "start": 40.751,
+   "dur": 1.999,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_22.wav"
   },
   {
-   "text": "しかし 魔法使いには 見分ける魔法がある",
-   "scene": "s11_magic",
-   "start": 41.675,
-   "dur": 2.01,
+   "text": "その魔法でも 当たるのは 99%だ",
+   "scene": "s12_magic",
+   "start": 42.891,
+   "dur": 2.333,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_23.wav"
   },
   {
-   "text": "その魔法でも 当たるのは 99%だ",
-   "scene": "s11_magic",
-   "start": 43.905,
-   "dur": 2.344,
+   "text": "そこで 残りの 1%に かける",
+   "scene": "s13_bet",
+   "start": 45.364,
+   "dur": 1.731,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_24.wav"
   },
   {
-   "text": "そこで 残りの 1%に かける",
-   "scene": "s12_bet",
-   "start": 46.469,
-   "dur": 1.752,
+   "text": "とはいえ 頭だけ かんでも 引きぬかれる",
+   "scene": "s14_grab",
+   "kana": "ト'ワイエ/アタマダケ'/カ'ンデモ/ヒキヌカレ'ル",
+   "start": 47.235,
+   "dur": 1.745,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_25.wav"
   },
   {
-   "text": "とはいえ 頭だけ かんでも 引きぬかれる",
-   "scene": "s13_grab",
-   "kana": "ト'ワイエ/アタマダケ'/カ'ンデモ/ヒキヌカレ'ル",
-   "start": 48.441,
-   "dur": 1.759,
+   "text": "そこで 中から 引きこむ 長い舌をつける",
+   "scene": "s14_grab",
+   "start": 49.12,
+   "dur": 1.901,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_26.wav"
   },
   {
-   "text": "そこで 中から 引きこむ 長い舌をつける",
-   "scene": "s13_grab",
-   "start": 50.419,
-   "dur": 1.912,
+   "text": "おめでとう",
+   "scene": "s15_done",
+   "start": 51.161,
+   "dur": 0.468,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_27.wav"
   },
   {
-   "text": "これで 冒険者を 待ちぶせる",
-   "scene": "s14_done",
-   "start": 52.552,
-   "dur": 1.385,
+   "text": "これで 冒険者を 待ちぶせる 宝箱の完成だ",
+   "scene": "s15_done",
+   "start": 51.77,
+   "dur": 2.361,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_28.wav"
   },
   {
-   "text": "宝箱の 完成だ",
-   "scene": "s14_done",
-   "start": 54.157,
-   "dur": 1.091,
+   "text": "ただし",
+   "scene": "s16_out",
+   "start": 54.27,
+   "dur": 0.399,
    "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_29.wav"
   },
   {
-   "text": "ただし",
-   "scene": "s15_out",
-   "start": 55.468,
-   "dur": 0.411,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_30.wav"
-  },
-  {
    "text": "いちばん 引っかかるのは いちばん強い 魔法使いだ",
-   "scene": "s15_out",
-   "start": 56.1,
-   "dur": 2.346,
-   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_31.wav"
+   "scene": "s16_out",
+   "start": 54.809,
+   "dur": 2.335,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/mimic/voice/line_30.wav"
   }
  ]
 }

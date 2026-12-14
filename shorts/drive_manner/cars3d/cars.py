@@ -73,6 +73,8 @@ class Car:
         x,y,z=self.upper(s,z,t)
         rise=1-u**2.65
         bow=(.101-.023*t if back else .186-.029*t) if self.v else (.080-.016*t if back else .123-.028*t)
+        # Shallow vertical camber near the centre of the large front screen.
+        if self.v and not back:bow+=.021*4*t*(1-t)
         return (x*u,y+rise*mix(.03 if back else .022,.056,t),z+(-1 if back else 1)*(rise*bow+out))
     def spec(self):
         return {'size_m':[self.W*2,self.H,self.F*2],'body_width_excludes_mirrors':True,

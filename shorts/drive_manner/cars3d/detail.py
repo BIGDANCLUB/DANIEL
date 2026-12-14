@@ -91,6 +91,9 @@ def grille(c):
         grid('Chrome',[[side((.534+.043*k)*u,.971+.023*u**2+.046*k,d) for u in L] for k,d in [(0,.019),(.074,.024),(.25,.024),(.93,.005),(1,-.004)]])
         grid('Piano',[[side((.577-.02*k)*u,1.017+.023*u*u+.022*k,-.005-.102*k) for u in L] for k in [0,.77,1]])
         grid('Black nickel',[[side((.534+.043*k)*u,.971+.023*u**2+.046*k,d) for u in L] for k,d in [(-.222,.002),(-.203,.015),(-.06,.021),(0,.021)]])
+        # The lowest course sits on a piano black, folded plinth.
+        grid('Piano',[[side(u*.478,y+.047*u*k,d) for u in L] for y,k,d in [
+            (.172,0,-.002),(.181,.01,.004),(.194,.874,.009),(.202,1,.006),(.213,1,-.004)]])
         # Front splitter
         grid('Piano',[[side(u*.594,y,d) for u in L] for y,d in [(.149,-.046),(.157,.013),(.176,.017),(.191,.006),(.196,-.018)]])
         pipe('Chrome',[side(.536*u,.177,.017) for u in L],.007)
@@ -159,8 +162,14 @@ def duct(c,s):
     channel('Machine',[(.011,-.008,-.006),(.019,-.01,-.014),(.025,-.015,-.034)])
     p=roundloop([[.772,.639],[.811,.641],[.826,.288],[.788,.266]],.015,5,6)
     panel('Machine',p,pt,[(1.054,.017),(1.008,.032),(.931,.041)])
-    panel('LED',p,pt,[(.811,.042),(.765,.045)])
-    pipe('Ribbon',[pt(.79+.024*t,.612-.301*t,.048) for t in lin(0,1,13)],.0032)
+    panel('Black nickel',p,pt,[(.896,.042),(.878,.044),(.803,.045)])
+    panel('Ribbon',p,pt,[(.755,.046),(.691,.048)])
+    pipe('LED',[pt(.791+.0156*t,.604-.29*t,.049) for t in lin(0,1,16)],.0041)
+    for t in lin(0,1,20):
+        x,y=.79+.016*t,.606-.295*t
+        # Flutes in the optical diffuser continue around the light pipe.
+        for sgn in [-1,1]:
+            grid('Projector',[[pt(x+sgn*b,y+dy,.0486) for b in [.004,.011]] for dy in [-.00064,.00064]])
     # Broad folded chin spoiler made of stamped plates, joined to the bumper.
     def step(u,t):
         x=.437+u*.449

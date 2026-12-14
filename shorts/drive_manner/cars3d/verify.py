@@ -39,6 +39,13 @@ def test(name,verbose=False):
     assert -.0003<=p.min(0)[1]<.0001
     names={node['name'] for node in doc['nodes']}
     assert set(['Car','Door_R','Door_L','SteeringWheel']+spec['wheels']['steer_nodes']+spec['wheels']['spin_nodes'])<=names
+    byname={nd['name']:nd for nd in doc['nodes']}
+    assert np.allclose(byname['Door_R']['translation'],spec['driver_door']['pivot'])
+    assert np.allclose(byname['SteeringWheel']['translation'],spec['steering_center'])
+    assert spec['mesh']['bytes']==Path('out',name+'.glb').stat().st_size
+    assert len(spec['seats'])==(6 if name=='van' else 4)
+    assert byname['Car']['extras']=={k:v for k,v in spec.items() if k!='mesh'}
+    assert not any('uri' in item for item in doc['images']+doc['buffers'])
     axle=spec['wheels']['centers']
     angles=[-25,-15,0,15,25]
     r=spec['wheels']['radius']
@@ -47,7 +54,7 @@ def test(name,verbose=False):
     # Sample triangles near each axle, including interior points on long triangles.
     for (part,m),(p,f) in parts.items():
         if part.startswith(('Wheel','Axle','Steer')):continue
-        for label in ['FR','RR']:
+        for label in ['FR','FL','RR','RL']:
             o=np.array(axle[label])
             pos=p-o
             bounds=np.array([.3,r,r+.04])
@@ -63,7 +70,7 @@ def test(name,verbose=False):
                 pts.extend([(a[:,i,None,:]*(1-t)[None,:,None]+a[:,(i+1)%3,None,:]*t[None,:,None]).reshape(-1,3) for i in [0,1,2]])
                 pts.append(a.mean(1))
             pts=np.concatenate(pts)
-            for angle in (angles if label=='FR' else [0]):
+            for angle in (angles if label.startswith('F') else [0]):
                 A=rot(Y,math.radians(angle))
                 x,y,z=(pts@A).T
                 rad=(y*y+z*z)**.5
@@ -76,8 +83,9 @@ def test(name,verbose=False):
                     else:hits[label,part,m]=True
     if verbose:
         for k,h in hits.items():print(*k,h)
-    result['wheel_clearance_test']={'front_angles_deg':angles,'approximate_intrusions':len(hits)}
+    result['wheel_clearance_test']={'wheels':list(axle),'front_angles_deg':angles,'approximate_intrusions':len(hits)}
     print(len(hits),'intrusions')
+    assert not hits, 'Possible wheel/body interference'
     return result
 if __name__=='__main__':
     names=sys.argv[1:] or ['van','kei_mint','kei_yellow']

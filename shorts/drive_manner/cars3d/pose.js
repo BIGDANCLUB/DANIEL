@@ -1,6 +1,6 @@
 // Use the project's supplied driving poses and corrective morphs at original scale.
 import * as T from 'three'
-export async function sit(asset,spec,van,frame=36){
+export async function sit(asset,spec,van,frame=36,car=null){
   const actor=asset.scene
   const info=asset.parser.json
   const expr=info.extensions.VRMC_vrm.expressions
@@ -42,6 +42,40 @@ export async function sit(asset,spec,van,frame=36){
   const details={bones,bounds:[box.min.toArray(),box.max.toArray()],units:'m',
     clearanceToFloor:box.min.y-spec.floor_y,clearanceToNominalRoof:spec.size_m[1]-box.max.y,
     source:van?'kanamori_v1.vrm • drive with seated leg adjustment':'minase_v3.vrm • Drive',scale:actor.scale.toArray()}
+  if(car){
+    // Evaluate the skinned vertices, including hair and finger morph targets,
+    // against the real roof lining and the two sides of the wheel.
+    const center=new T.Vector3().fromArray(spec.steering_center)
+    const crown=new T.Vector3(0,-Infinity,0)
+    const point=new T.Vector3()
+    const hand=Object.fromEntries(['left','right'].map(side=>[side,{
+      wrist:find(side+'Hand').getWorldPosition(new T.Vector3()),rim:[],closest:Infinity,
+    }]))
+    function vertexLoop(root,visit){
+      root.traverse(o=>{
+        if(!o.isMesh)return
+        for(let i=0;i<o.geometry.attributes.position.count;i++){
+          o.getVertexPosition(i,point).applyMatrix4(o.matrixWorld)
+          visit(point)
+        }
+      })
+    }
+    vertexLoop(car.getObjectByName('SteeringWheel'),p=>{
+      if(Math.abs(p.x-center.x)>.136&&Math.abs(p.y-center.y)<.078)
+        hand[p.x<center.x?'right':'left'].rim.push(p.clone())
+    })
+    vertexLoop(actor,p=>{
+      if(p.y>crown.y)crown.copy(p)
+      const side=hand[p.x<center.x?'right':'left']
+      if(p.distanceToSquared(side.wrist)>.155**2)return
+      for(const q of side.rim)side.closest=Math.min(side.closest,p.distanceToSquared(q))
+    })
+    const ceiling=new T.Raycaster(crown,new T.Vector3(0,1,0))
+      .intersectObject(car.getObjectByName('Frame'),true)
+      .find(hit=>hit.object.material.name==='Liner')
+    details.verticalClearanceAtCrown=ceiling?.distance??null
+    details.nearestGripVertexDistance=Object.fromEntries(Object.entries(hand).map(([k,v])=>[k,Math.sqrt(v.closest)]))
+  }
   if(Math.abs(details.clearanceToFloor)>.01||details.clearanceToNominalRoof<.13)throw Error('Seat fit outside control limits')
   console.log(JSON.stringify(details))
   return details
@@ -84,7 +118,7 @@ export function belt(spec,van){
     for(let p of paths)g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),samples,.00117,5),edge))
   }
   if(van){
-    band([[-.284,.786,-.413],[-.218,.673,-.16],[-.163,.627,-.018],[-.144,.612,.073],[-.119,.572,.141],[-.078,.493,.191],[-.032,.401,.21],[.034,.325,.219],[.109,.207,.208],[.197,.127,.184],[.249,.069,.128],[.286,.006,.046]])
+    band([[-.290,.799,-.421],[-.218,.673,-.16],[-.163,.627,-.018],[-.144,.612,.073],[-.119,.572,.141],[-.078,.493,.191],[-.032,.401,.21],[.034,.325,.219],[.109,.207,.208],[.197,.127,.184],[.249,.069,.128],[.286,.006,.046]])
     band([[-.281,-.13,-.061],[-.287,-.028,.013],[-.255,.05,.132],[-.173,.104,.194],[0,.112,.211],[.187,.097,.185],[.286,.006,.046]],true)
   }else{
     // Match the silhouette of the checked Drive take in the avatar project.

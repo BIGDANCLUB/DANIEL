@@ -6,6 +6,7 @@ function pkg(n){
     const root=path.resolve(p,n)
     if(fs.existsSync(root))return root
   }
+  if (n==='three')return path.resolve(path.dirname(require.resolve('three')),'..')
   return path.dirname(require.resolve(n))
 }
 const root=pkg('three')
@@ -13,7 +14,7 @@ const validator=require(pkg('gltf-validator'))
 const args=process.argv.slice(2)
 const vehicles=(args[0]||'van,kei_mint,kei_yellow').split(',')
 const requested=args[1]?.split(',')
-const viewsFor=v=>requested || ['angle','front','side','rear','top','interior','door','back'].concat(v==='van'?['wheel','paint','close','driver','ride','seat','through','hero','lineup','before','after']:v==='kei_mint'?['wheel','driver','ride','seat']:[])
+const viewsFor=v=>requested || ['angle','front','side','rear','top','interior','rows','seats','door','back'].concat(v==='van'?['wheel','paint','close','driver','ride','seat','through','hero','lineup','before','after']:v==='kei_mint'?['wheel','driver','ride','seat']:[])
 const draft=process.env.DRAFT==='1'
 const dest=draft?'.tmp':'out'
 const images=draft?dest:'out/views'
@@ -31,6 +32,7 @@ async function run(){
     if(numErrors)process.exitCode=1
   }
   if(requested?.includes('validate'))return
+  fs.mkdirSync(safeDir,{recursive:true})
   const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage','--disable-gpu-shader-disk-cache'],env:{...process.env,HOME:safeDir,TMPDIR:safeDir}})
   try{
     for(const v of vehicles){

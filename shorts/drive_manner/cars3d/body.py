@@ -197,6 +197,7 @@ def canopy(c,s):
         def border(t):
             return .947-.048*(1-ease((t-t0)/.094))-.043*ease((t-t1+.083)/.083)
         T=span([t0,t0+.09,t1-.097,t1],8)
+        if v and not back:T=sorted(set(T+lin(t0,t1,25)))
         patch(mat,T,lin(0,1,24),lambda u,t:pane(u*border(t),t))
         part('Frame')
         for rows in [lin(0,t0,4),lin(t1,1,3)]:
@@ -205,6 +206,24 @@ def canopy(c,s):
         pipe('Seal',[pane(.99,t) for t in lin(0,1,34)],.008)
         pipe('Seal',[pane(u,0) for u in lin(0,1,28)],.01)
         if not back:
+            if v:
+                # Ceramic mask around the mirror mount, with a graduated dot edge.
+                def cutoff(u):return .832+.109*ease((u-.115)/.124)
+                patch('Seal',lin(0,1,5),lin(0,.914,79),
+                      lambda u,t:pane(u,mix(cutoff(u),.961,t),-.006))
+                for i in range(2):
+                    for j in range(80):
+                        u=(j+.405+i*.5)*.0112
+                        t=cutoff(u)-.0048-.0066*i
+                        cap('Seal',[pane(u+cos(a)*(.0035-.0014*i),t+sin(a)*(.0022-.0008*i),-.004) for a in lin(0,tau,6)])
+                # Gently flared trapezoidal mirror pod. Both halves meet on the centre line.
+                patch('Plinth',lin(.825,.973,11),lin(0,1,14),
+                      lambda u,t:pane(u*(.117+.071*ease((t-.825)/.148)),t,-.015-.074*(1-u**4)*ease((t-.825)/.054)))
+                # Small circular lenses underneath the glass.
+                for u in ([.043,.098] if s<0 else [.062]):
+                    oval=[pane(u+.015*cos(a),.866+.013*sin(a),-.0025) for a in lin(0,tau,24)]
+                    cap('Optical glass',oval)
+                    pipe('Graphite',oval,.00145,6)
             # Articulated pantograph blades following the swept glass.
             def wip(u,t,d):return pane(abs(u),t,d) if u>=0 else c.glass(-s,abs(u),t,False,d)
             shift=.084 if s<0 else .047

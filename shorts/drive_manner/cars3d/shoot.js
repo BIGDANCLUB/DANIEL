@@ -53,7 +53,7 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
     const vrm=await gltf.loadAsync('/avatar');driver=vrm.scene
     scene.add(driver)
     const fit=await import('./pose.js')
-    window.fit=await fit.sit(vrm,spec,van)
+    window.fit=await fit.sit(vrm,spec,van,36,car)
     harness=fit.belt(spec,van)
     scene.add(harness)
   }
@@ -73,25 +73,25 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
     for(let y=0;y<h;y++){
       const a=.5-y/h
       const b=Math.floor(T.MathUtils.clamp(.5-a*(a>0?2.38:1.62),.001,.999)*h)
-      const sy=Math.floor(T.MathUtils.clamp(.5-a*.88,.001,.999)*h)
+      const sy=Math.floor(T.MathUtils.clamp(.5-a*.898,.001,.999)*h)
       const m=T.MathUtils.smoothstep(a,.041,.146)
       const road=T.MathUtils.smoothstep(-a,.012,.164)
       for(let x=0;x<w;x++){
         const i=(y*w+x)*4,I=(b*w+x)*4
         const luma=ground[I]*.23+ground[I+1]*.72+ground[I+2]*.05
-        const mul=3.37/(1+1.99*luma)
+        const mul=3.24/(1+1.75*luma)
         const blue=[1.25,1.22,1.16]
         // Branches at the edge of the parking area, from the upper hemisphere of the garden.
         const u=x/w
-        const roll=Math.cos((u-.37)*2*Math.PI)
-        const leaf= T.MathUtils.smoothstep(a,.085,.205)*T.MathUtils.smoothstep(roll,-.24,.5)
-        const foliage=(Math.round(h*(.44-.68*Math.max(0,a)))*w+((x+Math.round(w*.786))%w))*4
+        const roll=Math.cos((u-.538)*2*Math.PI)
+        const leaf=.82*T.MathUtils.smoothstep(a,.124,.193)*T.MathUtils.smoothstep(roll,-.14,.234)
+        const foliage=(Math.round(h*(.44-.68*Math.max(0,a)))*w+((x+Math.round(w*.643))%w))*4
         const pavement=[.278,.247,.225]
         for(let ch=0;ch<3;ch++){
           const old=ground[I+ch]
-          const s=sky.image.data[(sy*w+((x+w-Math.round(w*.391))%w))*4+ch]
+          const s=sky.image.data[(sy*w+((x+w-Math.round(w*.158))%w))*4+ch]
           const grey=road*pavement[ch]
-          src[i+ch]=((.78*old+.22*luma)*mul*(1-road*.894)+grey)*(1-m)+m*(s*blue[ch]*(1-leaf)+ground[foliage+ch]*leaf*2.08)
+          src[i+ch]=((.81*old+.19*luma)*mul*(1-road*.894)+grey)*(1-m)+m*(s*blue[ch]*(1-leaf)+ground[foliage+ch]*leaf*2.64)
         }
       }
     }
@@ -103,9 +103,9 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
         const a=.5-y/h
         const sy=Math.floor(T.MathUtils.clamp(.5-a*(a>0?1.74:1.05),.001,.999)*h)
         const t=T.MathUtils.smoothstep(a,.03,.069)
-        const rgb=[2.2-t*1.68,2.2-t*1.41,2.16-t*1.05]
+        const rgb=[3.0-t*2.62,2.58-t*1.862,2.16-t*.969]
         for(let x=0;x<w;x++)for(let k=0;k<3;k++){
-          raw[(y*w+x)*4+k]=Math.min(20,copy[(sy*w+x)*4+k]*rgb[k])
+          raw[(y*w+x)*4+k]=Math.min(20,copy[(sy*w+x)*4+k]*rgb[k]*(k===0?.67:k===1?.832:1.07))
         }
       }
       sky.mapping=T.EquirectangularReflectionMapping
@@ -114,7 +114,7 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
   }
   for(let j=0;j<src.length;j+=4){
     let peak=Math.max(src[j],src[j+1],src[j+2])
-    let f=Math.min(1,14/Math.max(peak,.001))
+    let f=Math.min(1,42/Math.max(peak,.001))
     for(let k=0;k<3;k++)src[j+k]*=f
   }
   env.mapping=T.EquirectangularReflectionMapping
@@ -237,6 +237,7 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
   }
   return async k=>{
     scene.environmentRotation.y=scene.backgroundRotation.y=(yaw?+yaw:264)*deg
+    const overrideYaw=k.startsWith('rot')
     if(k.startsWith('rot')||k.startsWith('env')){
       scene.environmentRotation.y=scene.backgroundRotation.y=(+k.slice(3))*deg
       k=k.startsWith('env')?'angle':'hero'
@@ -247,11 +248,21 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
       k='hero'
     }
     scene.background=(k==='hero'&&skydome)?skydome:env
-    if(k==='hero')scene.backgroundRotation.y=skyPos*deg
-    sun.intensity=k==='hero'?7.15:3.91
+    if(k==='hero'){
+      scene.backgroundRotation.y=skyPos*deg
+      if(!yaw&&!overrideYaw)scene.environmentRotation.y=230*deg
+    }
+    if(k==='hero'){
+      sun.position.set(-6.61,5.922,3.803)
+      sun.color.set(0xffdbab)
+    }else{
+      sun.position.set(-5.2,6.7,4.83)
+      sun.color.set(0xffe8c5)
+    }
+    sun.intensity=k==='hero'?8.47:3.91
     scene.environmentIntensity=k==='hero'?1.57:1.12
-    const inside=['interior','cabin','seat','driver'].includes(k)
-    r.toneMappingExposure=(exposure?+exposure:1.36)*(inside?1.26:1)
+    const inside=['interior','cabin','rows','seats','seat','driver'].includes(k)
+    r.toneMappingExposure=(exposure?+exposure:1.36)*(inside?(['rows','seats'].includes(k)&&van?1.65:1.26):k==='hero'?1.152:1)
     fill.intensity=inside?.86:.55
     scene.backgroundBlurriness=k==='hero'?.0065:.013
     let open=['door','driver','seat','test'].includes(k)
@@ -296,6 +307,8 @@ export async function studio({v,spec,draft,hdr,views,yaw,exposure,scale}){
     if(k==='seat')cam([hx-(van?1.41:1.19),hy+.23,hz-.044],[hx,hy+.178,hz+.267],van?63:70)
     if(k==='through')cam([hx+.501,hy+.594,hz+.601],[hx,hy+(van?.523:.41),hz+.046],61)
     if(k==='interior')cam([hx+.128,hy+(van?.617:.527),hz-.055],[hx+.22,spec.steering_center[1]+.056,hz+.78],79)
+    if(k==='rows')cam([0,van?1.418:1.321,van?-.135:-.166],[0,van?1.02:.957,van?-1.243:-.919],van?78:83)
+    if(k==='seats')cam([.291,van?1.412:1.307,van?.829:.626],[-.171,.981,-.499],van?72:80)
     if(k==='cabin')cam([0,1.47,-.41],[0,.95,1.27],68)
     if(k==='lineup')cam([2.473,2.688,14.852],[.09,.856,.58],23.5)
     if(k==='before'||k==='after'){

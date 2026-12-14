@@ -26,9 +26,9 @@ function cameraPose(){
   if(lens==='auto')return auto
   if(lens==='full')return {span:take==='T'?2080:1310,y:625,z:take==='Place'?135:0}
   const head=actors.vrm.vrm.humanoid.getRawBoneNode('head')
-  head.localToWorld(headPos.set(0,32*unit,20*unit)).divideScalar(unit)
+  head.localToWorld(headPos.set(0,32*unit,0)).divideScalar(unit)
   const {x,y,z}=headPos
-  if(lens==='head')return {span:285,x,y:1234-y+18,z}
+  if(lens==='head')return {span:322,x,y:1234-y+26,z}
   return {span:716,x,y:1234-y+185,z}
 }
 function paint(save=false){

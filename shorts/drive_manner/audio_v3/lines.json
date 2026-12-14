@@ -1,0 +1,182 @@
+[
+ {
+  "n": 1,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "隣に停められて傷ついたら、たまんねぇし…",
+  "tone": "ぶつぶつ独り言。小声で不満げに",
+  "file": "lines/01_kanamori.wav",
+  "sec": 3.26
+ },
+ {
+  "n": 2,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "2台分、使っとこ",
+  "tone": "にやりと悪だくみ。得意げに",
+  "file": "lines/02_kanamori.wav",
+  "sec": 1.41
+ },
+ {
+  "n": 3,
+  "who": "minase",
+  "voice": "Leda",
+  "text": "あの、そこ2台分ですよ！",
+  "tone": "相手の非をはっきり注意する。少しむっとして、まっすぐ",
+  "file": "lines/03_minase.wav",
+  "sec": 2.67
+ },
+ {
+  "n": 4,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "は？知ってるけど？",
+  "tone": "見下して、速く。鼻で笑う感じ",
+  "file": "lines/04_kanamori.wav",
+  "sec": 1.77
+ },
+ {
+  "n": 5,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "残クレで買ったんだよ。返す時、金かかったらどうすんだ！",
+  "tone": "いらだって、逆ギレ気味に早口で",
+  "file": "lines/05_kanamori.wav",
+  "sec": 4.68
+ },
+ {
+  "n": 6,
+  "who": "minase",
+  "voice": "Leda",
+  "text": "ここ、5分で板が上がりますよ？",
+  "tone": "冷静に、少しあきれて",
+  "file": "lines/06_minase.wav",
+  "sec": 2.52
+ },
+ {
+  "n": 7,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "5分もかかんねぇって",
+  "tone": "軽く手をひらひら。なめた感じで",
+  "file": "lines/07_kanamori.wav",
+  "sec": 1.91
+ },
+ {
+  "n": 8,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "限定プリン、あと1個！ラッキー",
+  "tone": "子どものようにうれしそうに",
+  "file": "lines/08_kanamori.wav",
+  "sec": 3.44
+ },
+ {
+  "n": 9,
+  "who": "staff",
+  "voice": "Achird",
+  "text": "あの黒いお車、お客様のですか？",
+  "tone": "ていねいに、確かめるように",
+  "file": "lines/09_staff.wav",
+  "sec": 2.74
+ },
+ {
+  "n": 10,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "俺のだけど？",
+  "tone": "見下して、にやにや",
+  "file": "lines/10_kanamori.wav",
+  "sec": 0.89
+ },
+ {
+  "n": 11,
+  "who": "staff",
+  "voice": "Achird",
+  "text": "恐れ入りますが、1枠に停め直してください",
+  "tone": "ていねいだが、きっぱり",
+  "file": "lines/11_staff.wav",
+  "sec": 3.04
+ },
+ {
+  "n": 12,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "チッ、しょうがねぇ、戻るか",
+  "tone": "舌打ちして、いらだちながら",
+  "file": "lines/12_kanamori.wav",
+  "sec": 2.72
+ },
+ {
+  "n": 14,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "まずい、あと1分！",
+  "tone": "あせって早口で",
+  "file": "lines/14_kanamori.wav",
+  "sec": 1.53
+ },
+ {
+  "n": 15,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "…5分、たっちゃった",
+  "tone": "ぼうぜんとして、力なく",
+  "file": "lines/15_kanamori.wav",
+  "sec": 3.18
+ },
+ {
+  "n": 17,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "うそだろぉ！？",
+  "tone": "絶叫。大げさに",
+  "file": "lines/17_kanamori.wav",
+  "sec": 1.24
+ },
+ {
+  "n": 19,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "両方で…800円かよ",
+  "tone": "泣きそうな声で、がっくりと",
+  "file": "lines/19_kanamori.wav",
+  "sec": 3.06
+ },
+ {
+  "n": 20,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "プ、プリンは！？",
+  "tone": "あせって、息を切らして",
+  "file": "lines/20_kanamori.wav",
+  "sec": 1.06
+ },
+ {
+  "n": 21,
+  "who": "staff",
+  "voice": "Achird",
+  "text": "申し訳ございません、ちょうど売り切れました",
+  "tone": "ていねいに、申し訳なさそうに",
+  "file": "lines/21_staff.wav",
+  "sec": 3.21
+ },
+ {
+  "n": 22,
+  "who": "minase",
+  "voice": "Leda",
+  "text": "いただきまーす♪",
+  "tone": "とてもうれしそうに、明るく",
+  "file": "lines/22_minase.wav",
+  "sec": 1.45
+ },
+ {
+  "n": 23,
+  "who": "kanamori",
+  "voice": "Algenib",
+  "text": "俺のプリン…",
+  "tone": "泣き声で、情けなく",
+  "file": "lines/23_kanamori.wav",
+  "sec": 1.4
+ }
+]

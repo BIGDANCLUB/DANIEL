@@ -349,41 +349,122 @@ def bird(
             ]
 
 
+def nestling_bill(s, op):
+    # The two halves meet at the gape corners, tapering to a short point.
+    # The inner lining is visible between them when the chick calls.
+    horn = s.mat("50505b", "353445", 0.47, 71, lit=0.25)
+    lining = s.mat("ffa18e", "e16b74", 0, 71, lit=0.63)
+    rim = s.mat("ffe59c", width=0, group=71, lit=0.98)
+    gap = ease(op, 0.12, 0.94)
+    a, b = np.mgrid[-1:1:21j, 0:1:9j]
+    for side in (-1, 1):
+        depth = 1 - abs(a) ** 1.5
+        height = side * (0.0003 + 0.010 * gap) * depth
+        x = 0.012 * a
+        y = 0.045 + (0.014 - gap * 0.004) * depth
+        z = -0.010 + height - 0.002 * depth
+        thickness = (0.006 if side > 0 else 0.0045) * side
+        upper = np.stack(
+            [x, y * (1 - b) + 0.041 * b, z + thickness * depth * np.sin(b * 2.12)], -1
+        )
+        s.surface(upper, horn, wrap=False)
+        if gap > 0:
+            s.surface(
+                np.stack([x, y * (1 - b) + 0.046 * b, z - height * b], -1),
+                lining,
+                wrap=False,
+            )
+        for i in (-1, 1):
+            t = np.linspace(0, 1, 10)
+            u = i * (1.07 - (0.29 + 0.42 * gap) * t)
+            h = np.maximum(0, 1 - abs(u) ** 1.5)
+            s.line(
+                np.stack(
+                    [
+                        0.012 * u,
+                        0.0458 + (0.014 - gap * 0.004) * h,
+                        -0.010 + side * (0.0003 + 0.010 * gap) * h - 0.002 * h,
+                    ],
+                    1,
+                ),
+                0.00195 * (1 - 0.53 * t),
+                rim,
+            )
+
+
 def chick(s, p, k=1, op=1, yaw=pi):
     with at(s, p, rz(yaw), k):
-        down = s.mat("f8cc83", "d08c65", 1, 1, alt="fff4d6", altshadow="ffdbaf")
-        s.oval((0, 0, 0.025), (0.042, 0.044, 0.037), down)
-        with at(s, (0, 0.01, 0.064 + 0.012 * op), rx(0.3 * op)):
+        down = s.mat("c1b8b4", "968990", 0.93, 1, alt="eae6df", altshadow="c0b3b2")
+        s.oval(
+            (0, 0, 0.029), (0.044, 0.044, 0.042), down, n=32, mask=globe(32)[:, 1] - 0.4
+        )
+        for i in (-1, 1):
+            s.oval((i * 0.033, 0, 0.03), (0.014, 0.033, 0.024), down, ry(-0.29 * i))
+        with at(s, (0, 0.01, 0.065 + 0.012 * op), rx(0.425 + 0.24 * op)):
             start = len(s.verts)
-            s.oval(
-                (0, 0, 0),
-                (0.052, 0.045, 0.044),
-                down,
-                n=32,
-                mask=0.06 - globe(32)[:, 2],
+            # Cap, cheeks and soft-edged bib all lie on the same head surface.
+            x, y, z = globe(64).T
+            cap = np.minimum(
+                0.235 + 0.13 * x * x - z + 0.019 * np.cos(21 * x), y + 0.58
             )
-            tuft(s, (0, 0, 0.03), (0.012, -0.011, 0.029), 0.01, down)
-            for i in (-1, 1):
-                eyes(
-                    s,
-                    i,
-                    (i * 0.028, 0.038, 0.003),
-                    0.61,
-                    0.01,
-                    "happy" if op > 0.68 else "",
+            bib = np.minimum.reduce(
+                [
+                    -0.22 - z,
+                    0.155 - 0.21 * (z + 0.22) - abs(x),
+                    z + 0.586 + 0.037 * np.cos(37 * x),
+                    y - 0.43,
+                ]
+            )
+            crown = s.mat(
+                "676573", "4c4959", 0.91, 71, alt="fffdf5", altshadow="e2d7d2"
+            )
+            face = s.mat("8e8890", "706776", 0.91, 71, alt="fffdf5", altshadow="e2d7d2")
+            g = globe(64)
+            f = lattice(33, 64)
+            lower = z[f].max(axis=1) < 0.01
+            for sel, mat, mark in [
+                (~lower, crown, cap),
+                (lower, face, np.minimum(cap, -bib)),
+            ]:
+                s.mesh(g * [0.052, 0.046, 0.045], g, f[sel], mat, mark)
+            for x, h in [(-0.011, 0.01), (0, 0.016), (0.010, 0.012)]:
+                s.oval((x, 0, 0.039), (0.0078, 0.007, 0.82 * h), crown, ry(-0.65))
+            # A few lighter wisps follow the curve of the crown.
+            tips = s.mat("85818b", width=0, group=71, lit=0.88, cast=False)
+            for xx, zz in [
+                (0.22, 0.59),
+                (0.36, 0.57),
+                (0.45, 0.46),
+                (-0.62, 0.45),
+                (-0.52, 0.41),
+            ]:
+                t = np.linspace(-1, 1, 9)
+                X = xx + 0.045 * t
+                Z = zz + 0.072 * t
+                Y = np.sqrt(1 - X * X - Z * Z)
+                s.line(
+                    np.stack([0.0523 * X, 0.0464 * Y, 0.0453 * Z], 1),
+                    0.00095 * (1 - t * t) + 0.00007,
+                    tips,
                 )
-            s.oval(
-                (0, 0.048, -0.012),
-                (0.023, 0.012, 0.004 + 0.02 * op),
-                s.mat("8b3446", "5d2036", 0.55, 12),
-            )
+            cheek = s.mat("fffdf5", "e2d7d2", 0.81, 71)
             for i in (-1, 1):
+                for j in range(2):
+                    tuft(
+                        s,
+                        [i * 0.041, 0.006, -0.005 - 0.008 * j],
+                        [i * (0.013 - 0.002 * j), 0, 0.002 - 0.005 * j],
+                        0.007,
+                        cheek,
+                    )
+                eyes(s, i, (i * 0.024, 0.0405, 0.0005), 0.46, 0.0124, "")
                 s.oval(
-                    (0, 0.049, -0.012 + i * (0.004 + 0.017 * op)),
-                    (0.027, 0.019, 0.006),
-                    s.mat("ffb82e", "ef7031", 0.52, 5),
-                    rx(i * 0.45 * op),
+                    (i * 0.031, 0.035, -0.012),
+                    (0.0064, 0.0008, 0.0023),
+                    s.mat("ffb6a9", width=0, lit=0.94, cast=False, group=71),
+                    rz(-i * 0.6),
                 )
+            nestling_bill(s, op)
             s.heads = getattr(s, "heads", []) + [
                 np.concatenate([v[:, :3] for v in s.verts[start:]])
             ]

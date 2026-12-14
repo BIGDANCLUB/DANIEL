@@ -6,6 +6,7 @@ import argparse, bisect, json, time, hashlib
 from multiprocessing import Pool
 from functools import lru_cache
 from captions import check
+from wood_bh import prepare
 
 TIMING = json.loads((HERE / "timing.json").read_text())
 DURATION = TIMING["duration"]
@@ -46,6 +47,7 @@ def draw(i, w=1080, layout=False):
     if layout:
         im = Image.new("RGB", (108, 192))
     else:
+        prepare(s)
         im = s.render(
             cam, w, w * 16 // 9, 1, line=w * 0.00368, shadow_span=cam.span * 2.33
         )

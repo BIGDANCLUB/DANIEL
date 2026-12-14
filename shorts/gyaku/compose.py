@@ -95,8 +95,11 @@ def fx(g, s, sec):
                 cutin(g, sec, *e[1:])
             elif e[0] == "big":
                 t = sec-e[1]
-                y = 1570 if e[4]=="rainbow" else 1195
-                title(g, e[3], 158, y-int(46*math.exp(-9*t)*math.cos(30*t)), e[4], 540 if e[4]=="rainbow" else 355)
+                if s["name"] == "g08_home":
+                    x, y = 540, 1607
+                else:
+                    x, y = (540, 1570) if e[4]=="rainbow" else (355, 1195)
+                title(g, e[3], 158, y-int(46*math.exp(-9*t)*math.cos(30*t)), e[4], x)
 
 
 def teaser_draw(g, s, i):
@@ -120,8 +123,10 @@ LINES = {
     "g02_tea": [(89, 134, "ぬるい！", 161, 673, 161), (138, 183, "おかわり！", 930, 680, 209)],
     "g04_copy": [(55, 124, "これ 今日中にね", 810, 646, 143)],
     "g07_midnight": [(154, 211, "…下っぱ 楽しかった", 524, 640, 120)],
-    "g08_home": [(25, 101, "今日は あなたが いちばん偉かったの？", 305, 631, 225),
-                 (109, 211, "…家では ずっと いちばん下だよ", 760, 631, 146)],
+    "g08_home": [(133, 176, "何時だと思ってるの！", 700, 568, 265),
+                 (176, 219, "靴下 脱ぎっぱなし！", 700, 568, 288),
+                 (219, 254, "ゴミ出しは？", 674, 568, 311),
+                 (256, 301, "…はい", 296, 933, 135)],
 }
 
 
@@ -168,14 +173,30 @@ def draw(s, i, base):
         if a<=i+1<b:
             tile = speech(line, x)
             dt = i+1-a
-            if dt<4:
-                k = (0.61, 0.86, 1.04, 1.02)[dt]
+            k = (0.61, 0.86, 1.04, 1.02)[dt] if dt<4 else 1
+            if name == "g08_home":
+                k *= 0.72 if line=="…はい" else 0.78
+            if k != 1:
                 tile = tile.resize((round(1080*k), round(264*k)), Image.LANCZOS)
-            g.alpha_composite(tile, (540-tile.width//2, y-round(0.36*tile.height)))
+            left = round(x*(1-k)) if name=="g08_home" else 540-tile.width//2
+            g.alpha_composite(tile, (left, y-round(0.36*tile.height)))
     for a, b, head, sub in s.get("captions", []):
-        Y.headline(g, head, [line for line in sub if line], CC.fade(sec, a, b), y=1460, size=PC.HS)
+        # オチは床の王冠と大文字の下。最後のコマまで残す。
+        y = 1460
+        if name == "g08_home" and b == s["frames"]/FPS:
+            b += 0.2
+            u = max(0, min(1, (sec-6.4)/0.35))
+            y = round(1750-98*u*u*(3-2*u))
+        Y.headline(g, head, [line for line in sub if line], CC.fade(sec, a, b), y=y, size=PC.HS)
     if s.get("card"):
-        Y.card(g, s["card"], CC.fade(sec, 0, 0.67, k=0.12))
+        alpha = CC.fade(sec, 0, 0.67, k=0.12)
+        if name == "g08_home" and alpha > 0:
+            # 入ってくる田中さんの笑顔を隠さない。
+            card = Image.new("RGBA", SIZE)
+            Y.card(card, s["card"], alpha)
+            g.alpha_composite(card, (0, 380))
+        else:
+            Y.card(g, s["card"], alpha)
     return g
 
 
@@ -262,20 +283,32 @@ def _build_main(total):
         offset = TL.start_of(name)-origin
         if shot.get("card"):
             put(CC.whoosh(0.64, index), -0.15, 0.46)
-        for start, *_ in shot.get("captions", []):
-            put(coin(), start, 0.55)
+        home = name == "g08_home"
+        if not home:
+            for start, *_ in shot.get("captions", []):
+                put(coin(), start, 0.55)
         for kind, start, *_ in shot.get("fx", []):
-            if kind == "big":
+            if kind == "big" and not home:
                 put(dopa_hit(), start-0.03, 0.95)
             elif kind == "cutin":
                 put(GC.rise(0.35, 500, 1500, 0.2), start-0.2, 0.7)
                 put(dopa_hit(0.6), start+0.1, 0.7)
             elif kind == "flash":
                 put(GC.kiran(1), start, 0.5)
-        for a, b, _, _, _, pitch in LINES.get(name, ()):
+        for a, b, line, _, _, pitch in LINES.get(name, ()):
             t = (a-1)/FPS
-            put(soft_pop(pitch*4), t, 0.53)
-            put(CC.lp(UC.mumble(min(1.56, (b-a)/FPS-0.16), a, pitch), 1900), t+0.09, 0.63)
+            dur = min(1.56, (b-a)/FPS-0.16)
+            if home and line == "…はい":
+                put(CC.lp(UC.mumble(0.33, a, pitch), 1300), t+0.08, 0.43)
+            elif home:
+                # 長めの声を1.45倍速で読ませる。音程は再生後に指定の高さになる。
+                speed = 1.45
+                voice = UC.mumble(dur*speed, a, pitch/speed)
+                fast = np.interp(np.arange(int(dur*SR))*speed, np.arange(len(voice)), voice)
+                put(CC.lp(fast, 1800), t+0.065, 0.62)
+            else:
+                put(soft_pop(pitch*4), t, 0.53)
+                put(CC.lp(UC.mumble(dur, a, pitch), 1900), t+0.09, 0.63)
         if name in ("g00_open", "g01_pyramid", "g02_tea", "g03_meeting", "g06_diet"):
             put(SC.murmur(length, index+50), 0, 0.62)
         if name == "g00_open":
@@ -328,9 +361,16 @@ def _build_main(total):
             put(CC.sparkle(22, 1.38), 4, 0.64)
             put(soft_pop(784), 4.19, 0.49)
         elif name == "g08_home":
-            put(chime([523, 659], 1.28), 0.17, 0.41)
-            put(GC.arpeggio([659, 523, 392], 0.17), 3.08, 0.6)
-            happy(5.48)
+            put(chime([523, 659, 784], 1.28), 0.17, 0.35)
+            for j in range(1, 10):
+                put(SC.step(j), 8*j/FPS, 0.4)
+            put(mallet(988), 2.4, 0.32)
+            # 王冠が床で跳ねてコロン。縮むたび、しゅるると音が下がる。
+            put(mallet(1047), 156/FPS, 0.56)
+            put(mallet(659), 164/FPS, 0.48)
+            for start, dur in [(4.51, 0.64), (5.87, 0.67), (7.29, 0.72)]:
+                put(CC.whoosh(dur), start, 1.05)
+            put(mallet(247, 0.32), 194/FPS, 0.37)
     return main
 
 

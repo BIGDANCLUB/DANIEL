@@ -3,7 +3,7 @@ export XDG_CACHE_HOME := $(CURDIR)/.cache
 export NODE_COMPILE_CACHE := $(CURDIR)/.tmp/node-compile-cache
 export PYTHONDONTWRITEBYTECODE := 1
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra
-.PHONY: all model preview check vrm deps
+.PHONY: all model preview check vrm deps viewer
 all: model
 .tmp/kanamori: src/main.cpp src/*.h
 	mkdir -p .tmp out
@@ -26,3 +26,8 @@ vrm: preview
 	python3 validate_vrm.py
 	node render.cjs vrm
 	python3 compare.py vrm
+	python3 make_viewer.py
+	node test_viewer.cjs
+viewer: deps
+	python3 make_viewer.py
+	node test_viewer.cjs

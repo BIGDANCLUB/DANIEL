@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; worker-src blob:;">
+<title>金森 v1　3Dモデル確認</title>
+<style>
+:root{--ink:#261e23;--weak:#73696e;--accent:#9f1839;--edge:#e4dfdf;--pale:#fdf1f3;--pad:clamp(18px,2vw,34px)}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(375px,33vw,475px);height:100dvh;overflow:hidden;
+background:#fff;font:14px/1.5 "Noto Sans CJK JP","Yu Gothic",sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--edge);border-radius:7px;min-height:35px;background:white;padding:6px 8px;font-weight:500}
+button:hover{border-color:#b4747e;background:#fffafb}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--pale);font-weight:bold}
+button:focus-visible{outline:3px solid #f2ba86;outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+button,input{-webkit-tap-highlight-color:transparent}
+input{accent-color:var(--accent);cursor:pointer}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+main{display:flex;flex-direction:column;min-height:0;min-width:0;background:radial-gradient(ellipse at 50% 40%,#fff 20%,#f8f6f5 83%,#f3efed)}
+header{padding:20px 26px 0}
+.brand{display:flex;align-items:center;gap:16px}
+h1{font:700 31px/1.2 "Noto Serif CJK JP","Yu Mincho",serif;letter-spacing:.075em;white-space:nowrap;margin:0;border-left:5px solid var(--accent);padding-left:12px}
+small{font-size:12px;color:var(--weak)}
+.brand strong{display:block;letter-spacing:.21em;font-size:11px}
+#save{background:var(--ink);color:#fff;border:0;padding:10px 14px;font-size:13px}
+#save:hover{background:var(--accent)}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;margin:2px 0}
+canvas{display:block;width:100%;height:100%;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+#loading{position:absolute;inset:0;display:grid;place-content:center;font-weight:bold;color:var(--weak);padding:2em;text-align:center;z-index:2}
+#loading[hidden]{display:none}
+footer{justify-content:center;flex-wrap:wrap;padding:3px 18px 14px;gap:12px}
+.group{display:flex;gap:0}
+.group button{min-width:54px;padding:6px 12px;border-radius:0;font-size:13px}
+.group button:first-child{border-radius:7px 0 0 7px}
+.group button:last-child{border-radius:0 7px 7px 0}
+.group button+button{margin-left:-1px}
+.group button:hover,.group button[aria-pressed=true]{z-index:1}
+.hint{color:var(--weak);font-size:12px;text-align:center;padding:0 6px 15px}
+aside{padding:var(--pad);padding-top:20px;overflow-y:auto;border-left:1px solid var(--edge)}
+aside[aria-busy=true]{pointer-events:none;opacity:.7}
+h2{margin:0;letter-spacing:.055em;font-size:17px;font-weight:bold}
+h3{font-size:13px;color:var(--weak);font-weight:500;margin:16px 0 7px}
+section{padding:20px 0;border-top:1px solid var(--edge)}
+section:first-child{border:0;padding-top:4px}
+section:last-child{padding-bottom:4px}
+.line{margin-bottom:13px}
+.rule{border:none;background:none;color:var(--accent);padding:0;min-height:25px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+label{display:flex;align-items:center;gap:5px;font-size:13px}
+input[type=checkbox]{width:15px;height:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;font-size:13px}
+.grid button{min-width:0;padding:6px 1px}
+#poses{grid-template-columns:repeat(4,1fr)}
+#poses button{padding:5px 2px 6px;font-size:12px;line-height:1.5}
+#poses img{display:block;height:clamp(56px,8.2vh,100px);width:100%;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 4px}
+#mouth,#gaze{grid-template-columns:repeat(5,1fr)}
+#amount{flex:1;min-width:0}
+#percent{font-variant-numeric:tabular-nums;min-width:43px;text-align:right}
+.range{margin-top:12px;display:flex;font-size:13px;align-items:center;gap:9px;color:var(--weak)}
+#status{font-size:12px;margin:10px 0 0;min-height:1.5em;color:var(--accent)}
+@media(max-height:790px) and (min-width:801px){
+ aside{padding-top:12px;padding-bottom:10px}section{padding:13px 0}.line{margin-bottom:9px}h3{margin:10px 0 5px}
+ #poses img{height:54px}.grid{gap:6px}.grid button{min-height:33px;padding:4px 1px}
+}
+@media(max-width:800px){
+ body{display:block;height:auto;overflow:auto}
+ main{height:61dvh;min-height:345px;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--edge)}
+ header{padding:12px 14px 0}h1{font-size:24px}.brand{gap:9px}.brand strong{font-size:10px}
+ .brand small{font-size:10px}#save{font-size:12px;padding:7px 9px}aside{border:0;padding-top:13px}
+ footer{gap:6px;padding:2px 4px 10px}.group button{padding:4px 8px;min-height:31px;min-width:43px;font-size:12px}
+ .hint{display:none}#poses img{height:64px}
+}
+</style>
+<main>
+  <header>
+    <div class="brand"><h1>金森</h1><div><strong>KANAMORI &nbsp;v1</strong><small>VRM 1.0　約180 cm</small></div></div>
+    <button id="save" disabled>透過PNGを保存</button>
+  </header>
+  <div id="stage"><div id="loading" role="status">モデルを読み込んでいます…</div></div>
+  <footer>
+    <div id="framing" class="group" aria-label="表示範囲"></div>
+    <div id="angles" class="group" aria-label="カメラの向き"></div>
+  </footer>
+  <div class="hint">ドラッグで回転　・　ホイールで拡大縮小　・　右ドラッグで移動</div>
+</main>
+<aside aria-busy="true">
+  <section>
+    <div class="line"><h2>姿勢</h2><label><input id="guides" type="checkbox" checked>座席・ハンドル・窓枠</label></div>
+    <div class="grid" id="poses"></div>
+  </section>
+  <section>
+    <div class="line"><h2>表情</h2><button class="rule" id="restore">姿勢に合わせる</button></div>
+    <div class="grid" id="feelings"></div>
+    <div class="range"><label for="amount">強さ</label><input type="range" id="amount" min="0" max="100" value="100"><output id="percent">100%</output></div>
+    <h3>口の形</h3>
+    <div class="grid" id="mouth"></div>
+  </section>
+  <section>
+    <div class="line"><h2>まばたき・目線</h2><small>左右は本人から見た方向</small></div>
+    <div class="grid" id="blink"></div>
+    <h3>目線</h3>
+    <div class="grid" id="gaze"></div>
+    <div id="status" role="status"></div>
+  </section>
+</aside>
+<script type="text/plain" id="licenses">@@LICENSES@@</script>
+<script>
+@@GUIDES@@
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const pics=@@THUMBNAILS@@
+const poses=(@@POSEDATA@@).poses
+const defaults={stand:22,t:32,drive:44,window:-51,one:19,point:28,recline:53,down:19}
+async function unpack(content){
+  const bytes=Uint8Array.from(atob(content),c=>c.charCodeAt(0))
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).arrayBuffer()
+}
+// All files are embedded. Only local blob URLs are used.
+async function start(){
+  const lib=JSON.parse(new TextDecoder().decode(await unpack($('lib').textContent)))
+  const url=code=>URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+  const core=url(lib.core)
+  const three=url(lib.three.replaceAll('./three.core.min.js',core))
+  const resolve=s=>s.replace(/(from\s*['"])three(['"])/g,'$1'+three+'$2')
+  const utils=url(resolve(lib.utils))
+  const mod=s=>import(url(resolve(s)))
+  const [T,{OrbitControls},{GLTFLoader},{VRMLoaderPlugin},modelData]=await Promise.all([
+    import(three),mod(lib.orbit),mod(lib.loader.replaceAll('../utils/BufferGeometryUtils.js',utils)),
+    mod(lib.vrm),unpack($('binary').textContent)])
+  const loader=new GLTFLoader()
+  loader.register(parser=>new VRMLoaderPlugin(parser))
+  const gltf=await loader.parseAsync(modelData,'')
+  const model=gltf.userData.vrm,scene=gltf.scene,meshes=[]
+  scene.traverse(m=>{if(m.isSkinnedMesh){m.frustumCulled=false;meshes.push(m)}})
+  window.ctx={T,scene,meshes,model}
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
+  renderer.setClearColor(0,0)
+  const stage=$('stage'), canvas=renderer.domElement
+  stage.append(canvas)
+  const camera=new T.OrthographicCamera(-1,1,1,-1,.03,12)
+  camera.position.set(0,1,4)
+  const orbit=new OrbitControls(camera,canvas)
+  orbit.minZoom=.4
+  orbit.maxZoom=11
+  orbit.rotateSpeed=.72
+  orbit.screenSpacePanning=true
+  const redraw=()=>renderer.render(scene,camera)
+  orbit.addEventListener('change',redraw)
+  const manager=model.expressionManager
+  let pose='stand',frame='all',angle='auto',expression={},span=2,needFrame=true
+  window.setExpression=values=>{
+    manager.resetValues()
+    for(const [name,v] of Object.entries(values))manager.setValue(name,v)
+    model.update(1/60)
+    scene.updateMatrixWorld(true)
+  }
+  function buttons(id,list,fn,thumb=false){
+    for(const [key,label] of Object.entries(list)){
+      const b=document.createElement('button')
+      b.id=id+'-'+key
+      b.dataset.key=key
+      b.setAttribute('aria-pressed','false')
+      if(thumb){
+        const img=new Image()
+        img.alt=''
+        img.src=pics[key]
+        b.append(img)
+      }
+      b.append(label)
+      b.onclick=()=>fn(key)
+      $(id).append(b)
+    }
+  }
+  function mark(id,key){
+    for(const e of $(id).children)e.setAttribute('aria-pressed',String(e.dataset.key===key))
+  }
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight
+    if(!h||!w)return
+    const ratio=w/h
+    renderer.setPixelRatio(Math.min(2.5,Math.max(1.5,window.devicePixelRatio)))
+    renderer.setSize(w,h,false)
+    camera.top=.5*span/Math.min(1,ratio/.8)
+    camera.bottom=-camera.top
+    camera.right=camera.top*ratio
+    camera.left=-camera.right
+    camera.updateProjectionMatrix()
+    redraw()
+  }
+  const focus=new T.Vector3()
+  function view(){
+    const k=pose,head=model.humanoid.getRawBoneNode('head')
+    const deg=angle==='auto'?defaults[k]:Number(angle)
+    const rad=deg*Math.PI/180
+    const seated=['drive','window','recline'].includes(k)
+    const height=angle==='auto'&&seated?.048:0
+    const direction=new T.Vector3(Math.sin(rad),height,Math.cos(rad)).normalize()
+    orbit.reset()
+    camera.zoom=1
+    camera.position.copy(direction).multiplyScalar(4)
+    camera.lookAt(0,0,0)
+    camera.updateMatrixWorld()
+    const inverse=camera.quaternion.clone().invert()
+    const b=new T.Box3(),p=new T.Vector3()
+    // Calculate actual skinned bounds in the camera's coordinate system.
+    const include=m=>{
+      const count=m.geometry.attributes.position.count
+      for(let i=0;i<count;i+=m.isSkinnedMesh?4:1){
+        m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld).applyQuaternion(inverse)
+        b.expandByPoint(p)
+      }
+    }
+    if(frame==='hand'){
+      model.humanoid.getRawBoneNode('rightMiddleProximal').getWorldPosition(focus)
+      span=.42
+    }else{
+      for(const m of meshes){
+        if(frame==='face'&&!(m.name.match(/^(0[1-7]|2[0-6])/)))continue
+        include(m)
+      }
+      if(frame==='all'&&window.props.visible)for(const m of window.props.children)include(m)
+      if(b.isEmpty())head.getWorldPosition(focus)
+      else b.getCenter(focus).applyQuaternion(camera.quaternion)
+      const size=b.getSize(p)
+      const aspect=stage.clientWidth/stage.clientHeight
+      const extra=frame==='face'?1.2:1.09
+      span=Math.max(size.y*extra,size.x*extra/Math.max(.8,aspect),.34)
+      if(frame==='face')focus.y-=.014
+    }
+    camera.position.copy(focus).addScaledVector(direction,4)
+    orbit.target.copy(focus)
+    orbit.update()
+    mark('framing',frame)
+    mark('angles',angle)
+    resize()
+  }
+  orbit.addEventListener('start',()=>mark('angles',''))
+  new ResizeObserver(()=>{if(!needFrame)view()}).observe(stage)
+  buttons('angles',{'0':'正面','90':'横','180':'後ろ',auto:'斜め'},key=>{angle=key;view()})
+  buttons('framing',{all:'全身',face:'顔',hand:'右手'},key=>{frame=key;view()})
+  const mood=['happy','surprised','sad','angry','relaxed']
+  const vowels=['aa','ih','ou','ee','oh']
+  const blinks=['blink','blinkLeft','blinkRight']
+  const gaze=['lookLeft','lookRight','lookUp','lookDown']
+  function apply(){
+    const active=keys=>keys.find(k=>expression[k]!==undefined)
+    const selected=active([...mood,...vowels])
+    mark('feelings',selected||'neutral')
+    mark('mouth',active(vowels))
+    mark('blink',active(blinks))
+    mark('gaze',active(gaze)||'center')
+    $('amount').value=selected?Math.round(expression[selected]*100):100
+    $('amount').disabled=!selected
+    $('percent').textContent=selected?$('amount').value+'%':'—'
+    $('status').textContent=active(blinks)?'もう一度押すと目を開きます。':''
+    window.setExpression(expression)
+    redraw()
+  }
+  function select(key){
+    for(const k of [...mood,...vowels])delete expression[k]
+    if(key!=='neutral')expression[key]=1
+    if(mood.includes(key))for(const k of blinks)delete expression[k]
+    apply()
+  }
+  buttons('feelings',{neutral:'にやにや',happy:'見下した笑い',surprised:'おどろき',sad:'しょんぼり',angry:'怒り',relaxed:'口を閉じる'},select)
+  buttons('mouth',{aa:'あ',ih:'い',ou:'う',ee:'え',oh:'お'},select)
+  buttons('blink',{blink:'両目',blinkLeft:'左目',blinkRight:'右目'},key=>{
+    const old=expression[key]
+    for(const k of [...blinks,...mood])delete expression[k]
+    if(!old)expression[key]=1
+    apply()
+  })
+  buttons('gaze',{center:'正面',lookLeft:'左',lookRight:'右',lookUp:'上',lookDown:'下'},key=>{
+    for(const k of gaze)delete expression[k]
+    if(key!=='center')expression[key]=1
+    apply()
+  })
+  $('amount').oninput=()=>{
+    const key=[...mood,...vowels].find(k=>expression[k]!==undefined)
+    if(!key)return
+    expression[key]=Number($('amount').value)/100
+    apply()
+  }
+  $('restore').onclick=()=>{
+    expression={...poses[pose]?.expressions}
+    apply()
+  }
+  $('guides').onchange=()=>{
+    window.props.visible=$('guides').checked
+    redraw()
+  }
+  function put(key){
+    pose=key
+    // Recreate the scale guides, then apply the saved normalized rotations.
+    window.arrange(key==='t'?'stand':key)
+    const preset=poses[key]
+    model.humanoid.resetNormalizedPose()
+    if(preset)model.humanoid.setNormalizedPose(preset.bones)
+    expression={...preset?.expressions}
+    window.setExpression(expression)
+    model.springBoneManager.reset()
+    for(let i=0;i<75;i++)model.update(1/60)
+    scene.updateMatrixWorld(true)
+    $('guides').disabled=!window.props.children.length
+    window.props.visible=$('guides').checked
+    mark('poses',pose)
+    angle=key==='t'?'0':'auto'
+    view()
+    apply()
+  }
+  buttons('poses',{stand:'直立',drive:'運転',window:'窓から',one:'指を立てる',point:'指さし',recline:'ふんぞり',down:'肩を落とす',t:'Tポーズ'},put,true)
+  $('save').onclick=()=>{
+    const dims=new T.Vector2()
+    renderer.getSize(dims)
+    const old=renderer.getPixelRatio()
+    renderer.setPixelRatio(Math.min(5,2400/Math.max(dims.x,dims.y)))
+    redraw()
+    const a=document.createElement('a')
+    a.download='kanamori_'+pose+'_'+frame+'.png'
+    a.href=canvas.toDataURL('image/png')
+    a.click()
+    renderer.setPixelRatio(old)
+    redraw()
+  }
+  put('stand')
+  needFrame=false
+  $('save').disabled=false
+  $('loading').hidden=true
+  document.querySelector('aside').setAttribute('aria-busy','false')
+}
+window.addEventListener('DOMContentLoaded',()=>start().catch(e=>{
+  $('loading').textContent='モデルを開けませんでした。WebGL 2 対応のブラウザで開いてください。'
+  console.error(e)
+}))
+</script>
+<script type="application/octet-stream" id="lib">@@MODULES@@</script>
+<script type="application/octet-stream" id="binary">@@AVATAR@@</script>
+</html>

@@ -297,9 +297,9 @@ async function run(){
         const prefix=mode==='proof'?'.tmp/proof_':'out/poses/'
         await shot(prefix+key,angle,...dims,px,y,z,tilt,x)
         if(key==='drive')await shot(prefix+'grip',-19,1400,1150,338,359,272,.22)
-        if(key==='window')await shot(prefix+'window_close',50,1380,1230,691,332,75,.062,-110)
+        if(key==='window')await shot(prefix+'window_close',54,1380,1230,691,332,75,.062,-110)
         if(key==='one'||key==='point'){
-          await shot(prefix+key+'_close',key==='one'?-34:-26,1190,1190,205,hand[1]-(key==='one'?26:0),hand[2],.19,hand[0]-(key==='one'?0:16))
+          await shot(prefix+key+'_close',key==='one'?-34:-26,1190,1190,key==='one'?174:180,hand[1]+(key==='one'?6:0),hand[2],.19,hand[0]-(key==='one'?0:16))
         }
         const tests=await fit(key)
         const known={},checked={}

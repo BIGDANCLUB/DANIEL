@@ -145,7 +145,7 @@ window.arrange = key => {
       block(41,482,79,18,base.clone().addScaledVector(up,203*unit).addScaledVector(X,s*155*unit),0xa3acbc,q)
       block(13,69,13,5,base.clone().addScaledVector(up,473*unit).addScaledVector(X,s*50*unit),0x8290a3,q)
     }
-    block(182,118,76,31,base.clone().addScaledVector(up,541*unit).addScaledVector(Z,unit*(tilt>0?17:22)),0xb8c0ce,q)
+    block(182,118,76,31,base.clone().addScaledVector(up,541*unit).addScaledVector(Z,unit*(tilt>0?9:22)),0xb8c0ce,q)
     block(272,48,217,14,point(0,855,36),0x959fb2)
   }
   function windowFrame(){
@@ -169,16 +169,17 @@ window.arrange = key => {
       body([4],[3],[0],[0],[-4,1,0])
       limbs.forEach((side,i)=>grip(side,2*i-1))
       wheel()
-      seat(-3)
+      seat(3)
       expr={lookLeft:.24}
       break
     case 'window':
       sit()
-      body([4,-5,31],[3,-12,10],[4,-13,3],[0,-7,-12],[-5,-20,-10])
+      body([11,-5,31],[3,-12,10],[4,-13,3],[-3,-7,-12],[-8,-20,-10])
       arm('right',point(-338,381,171),V(-.5,-1,0),V(.13,-.24,1),V(.85,.32,0))
       curl('right',[13,19,9])
       grip('left',1)
       wheel()
+      seat(3)
       windowFrame()
       expr={angry:.35,lookRight:.72}
       break

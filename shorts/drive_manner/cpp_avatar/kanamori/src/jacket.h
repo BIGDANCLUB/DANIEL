@@ -5,7 +5,7 @@ namespace tailoring {
 int ruby;
 const Line piping(1.06,0x2b121c);
 const unsigned weltColor=0x451420;
-// One tile is 8 x 8 pairs of embossed scales. All cells use the same
+// One tile is 12 x 12 pairs of embossed scales. All cells use the same
 // edge, ridge, hue and spacing. Broad highlights belong to the cloth,
 // so its red pattern remains regular on the sleeves and reverse.
 void scales(){
@@ -64,12 +64,16 @@ V leatherLight(double a,double y){
     double x=shell.w(y)*abs(spow(sin(a),power));
     double l=.73+.16*abs(direct)-.3*sq(sin(a*3.7+.0068*y))-.16*bell(y,433,85)-arm;
     l-=.37*smooth(.26,.0,a-start(y))*smooth(493,347,y);
-    l-=back*(.43*bell(y,388-.26*x,8.4)+.39*bell(y,457-.27*x,8.)+.15*bell(x,0,4));
+    double fold=y+.0018*x*x;
+    l-=back*(.7*bell(fold,390,7.)+.47*bell(fold,455,7.1)+.18*bell(x,0,4)
+             +.6*bell(y,390-.66*x,6.2)*smooth(.34,.81,sin(a))
+             +.53*bell(y,482-.4*x,7.6)*smooth(.36,.9,sin(a)));
+    l-=.41*bell(a,1.04,.052)*bell(y,458,93);
     double spec=.99*bell(a,1.01+.09*cos(y*.019),.084)*bell(y,562,64)
       +.62*bell(a,1.24,.14)*bell(y,261,56)
       +.76*bell(a,2.25+.045*sin(y*.053),.134)*(bell(y,532,81)+bell(y,267,58))
       +.39*bell(a,2.59,.089)*bell(y,594,82)
-      +.44*back*bell(y,395-.26*x,7.)*bell(a,2.59,.46)
+      +.66*back*bell(fold,401.,6.6)*bell(a,2.59,.46)+.32*back*bell(fold,464.,5.1)*bell(a,2.35,.35)
       +.29*pow(abs(cos(7*a+.004*y)),10);
     return sheen(l,spec);
 }

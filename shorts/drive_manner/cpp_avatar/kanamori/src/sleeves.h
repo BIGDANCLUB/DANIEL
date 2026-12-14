@@ -23,7 +23,9 @@ void sleeve(int s){
         double l=.64+.23*t+.095*cos(4*a)-.23*smooth(213,125,x);
         l-=.43*bell(x,181-9*t,4.2)+.32*bell(x,218-17*t,5.4)+.31*bell(x,297-9*t,5.6)
              +.25*bell(w,345,7.4)*smooth(.34,-.67,t);
-        double spec=.92*bell(t,.39+.07*sin(.04*x),.192)*(.74*bell(x,276,51)+.92*bell(x,388,61)+.39*bell(x,193,21))
+        l-=.52*bell(x,201-22*t,4.8)+.48*bell(x,267-31*t,5.8)*smooth(.83,-.42,t)
+           +.36*bell(x,316+21*t,5.)*.5;
+        double spec=1.12*bell(t,.39+.07*sin(.04*x),.192)*(.74*bell(x,276,51)+.92*bell(x,388,61)+.39*bell(x,193,21))
                +.53*bell(t,.9,.078)+.23*sq(sin(.051*w+3*a));
         double circumference=2*pi*(.5*(height(x)+depth(x)))*1.022;
         return Pt(reflectX(p,s),sheen(l,spec),p.x/89.,(u-.5)*circumference/105.);

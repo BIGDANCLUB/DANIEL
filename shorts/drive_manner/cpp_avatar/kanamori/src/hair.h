@@ -66,13 +66,27 @@ void fade(){
     for(int s:{-1,1}){
         grid(undercut,120,23,[&](double u,double v){
             double a=pi*u;
-            double bottom=fringe(a)+(.05+1.24*rnd(round(u*120)))*smooth(2.,.48,a);
+            double bottom=fringe(a)+(.05+1.24*rnd(round(u*120)))*smooth(2.,.48,a)
+                    +smooth(1.84,2.46,a)*(2.4*rnd(round(u*120))-1.);
             double y=mix(46.,bottom,v);
             auto p=reflectX(cap(a,y),s);
             double l=.92+.19*bell(y,115,13)+.23*bell(a,1.23,.22)-.15*smooth(126,155,y);
             l*=1-.49*smooth(114,79,y);
             return Pt(p,white*l,a*.605-.0068*y,v*.86+.04);
         },s,{.51,0x241a1d});
+        // Small pointed clumps break up the cut along the nape.
+        for(int i=0;i<21;i++){
+            double end=1.89+(i+.12*rnd(7*i))*.0601;
+            double width=.021+.057*rnd(41+i);
+            double y1=fringe(end)+1.18+2.11*rnd(66+i);
+            grid(ends,3,5,[&](double u,double t){
+                double a=end-.17*(1-t)+width*(1-t)*(u-.5);
+                double y=y1-(17.+8*rnd(43+i))*(1-t);
+                V p=cap(a,y)+V{sin(a),0,cos(a)}*(.63-.24*t);
+                V c=mix(rgb(0x231b20),rgb(0x3b2c31),sin(pi*u)*(.89-.46*t));
+                return Pt(reflectX(p,s),c);
+            },s);
+        }
         // Taper strands toward the occipital ridge, staying inside
         // their local hairline instead of cutting across the cheek.
         for(int i=0;i<35;i++){
@@ -114,6 +128,10 @@ void curl(vector<V> p,vector<double> width,V guide,double ratio=1,double value=1
         double light=dot(normal,unit({-.45,-.868,.43}));
         double l=.76+.21*light+.125*tanh(4*(light+.23));
         double rim=smooth(.68,1.,light)*.12;
+        // A narrow reflected light describes the folds at the back.
+        double rear=smooth(-22,-69,q.z);
+        rim+=rear*(.27*bell(q.y,58+.24*q.x,11.)+.33*bell(q.y,85-.37*abs(q.x),4.));
+        rim+=.081*bell(abs(q.x),62,6)*bell(q.y,67,21);
         l+=rim;
         l*=.57+.43*pow(max(0.,sin(t*pi)),.49);
         l*=.55+.45*smooth(88,52,q.y-31*smooth(25,-71,q.z));
@@ -140,7 +158,7 @@ void curl(vector<V> p,vector<double> width,V guide,double ratio=1,double value=1
     }
 }
 void crest(){
-    part("06 / Rolled forelock");
+    part("06 / Rolled forelock and combed ends");
     // Dark interior of the curl followed by the ribbon that loops over
     // it. Parting slightly to his left keeps the profile asymmetric.
     curl({{0,82,68},{7,70,74},{14,56,78},{15,41,72},{7,37,54}},
@@ -220,9 +238,39 @@ void sides(){
     curl({{-2,18,28},{-15,22,1},{-17,28,-32},{-9,39,-57},{3,56,-67},{7,76,-72},{.4,112,-74}},
          {.31,6,9.3,12.5,13.88,9.17,.2},X,1.02,.91,.57,36,20);
 }
+void combBack(){
+    // Keep the teeth staggered as they meet over the dark taper.
+    for(int s:{-1,1}){
+        auto lock=[&](vector<V> path,vector<double> widths,double val,double thickness){
+            for(auto& v:path){
+                v.x*=s;
+                if(s>0){v.y+=3.6; v.z+=1.29*cos(.064*v.y);}
+            }
+            curl(path,widths,{.28*s,0,-1},thickness,val,.36,22,10);
+        };
+        lock({{1,30,-48},{17,41,-64},{23,57,-73},{17,78,-80},{9,92,-78},{1,107,-74}},
+             {.08,3.4,6.12,5.6,2.5,.065},1.06,.8);
+        lock({{25,32,-46},{36,43,-55},{39,61,-66},{31,80,-74},{17,95,-76},{5,112,-74}},
+             {.08,3.07,5.76,5.31,3.66,.09},1.12,.97);
+        lock({{48,59,-43},{46,72,-60},{38,86,-67},{23,101,-72},{12,114,-71}},
+             {.09,4.27,4.6,3.28,.14},1.19,.81);
+        lock({{55,58,-28},{57,79,-41},{50,94,-54},{38,104,-62},{29,114,-66}},
+             {.09,3.9,4.18,2.62,.08},1.21,.82);
+        lock({{48,37,-24},{55,44,-39},{59,57,-47},{55,72,-52},{47,83,-53}},
+             {.07,2.12,2.94,1.93,.07},1.22,.92);
+        lock({{20,100,-72},{35,91,-71},{45,83,-65},{51,72,-59},{53,59,-51}},
+             {.058,1.22,1.55,1.16,.055},1.12,.9);
+    }
+    curl({{14,25,-30},{3,25,-55},{-13,38,-68},{-12,52,-78},{-3,66,-85},{.3,77,-84},{0,93,-79},{.4,109,-75}},
+        {.03,3.4,6.8,9.36,8.8,7.7,3.88,.11},X,1.12,.94,.45,31,14);
+    curl({{-7,47,-62},{6,32,-60},{18,42,-70},{18,54,-76},{10,66,-84},{6,83,-85},{-.3,107,-74}},
+        {.12,3.97,5.79,6.08,6.32,3.87,.06},X,1.,1.07,.38,29,14);
+    curl({{5,40,-68},{-6,36,-69},{-12,42,-78},{-11,56,-85},{-4,67,-93},{-4,84,-89},{-2.2,96,-79}},
+        {.05,1.25,2.22,2.88,1.49,.97,.05},X,1.,1.09,.31,27,10);
+}
 } // namespace pompadour
 void makeHair(){
     using namespace pompadour;
-    pigments();fade();sides();crest();
+    pigments();fade();sides();crest();combBack();
 }
 } // namespace atelier

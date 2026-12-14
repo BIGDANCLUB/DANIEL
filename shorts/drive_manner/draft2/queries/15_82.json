@@ -1,0 +1,46 @@
+{
+  "accent_phrases": [
+    {
+      "moras": [
+        {
+          "text": "ヨ",
+          "consonant": "y",
+          "consonant_length": 0.08532465994358063,
+          "vowel": "o",
+          "vowel_length": 0.09843694418668747,
+          "pitch": 4.442896842956543
+        },
+        {
+          "text": "シ",
+          "consonant": "sh",
+          "consonant_length": 0.18361258506774902,
+          "vowel": "i",
+          "vowel_length": 0.14139504730701447,
+          "pitch": 4.452845096588135
+        },
+        {
+          "text": "ッ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "cl",
+          "vowel_length": 0.0868617445230484,
+          "pitch": 0.0
+        }
+      ],
+      "accent": 1,
+      "pause_mora": null,
+      "is_interrogative": false
+    }
+  ],
+  "speedScale": 1.008,
+  "pitchScale": 0.016,
+  "intonationScale": 1.14,
+  "volumeScale": 1.0,
+  "prePhonemeLength": 0.058,
+  "postPhonemeLength": 0.086,
+  "pauseLength": null,
+  "pauseLengthScale": 1.0,
+  "outputSamplingRate": 24000,
+  "outputStereo": false,
+  "kana": "ヨ'シッ"
+}

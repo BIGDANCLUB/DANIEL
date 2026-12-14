@@ -1,0 +1,46 @@
+{
+  "accent_phrases": [
+    {
+      "moras": [
+        {
+          "text": "オ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "o",
+          "vowel_length": 0.09104395657777786,
+          "pitch": 4.426892280578613
+        },
+        {
+          "text": "レ",
+          "consonant": "r",
+          "consonant_length": 0.040427908301353455,
+          "vowel": "e",
+          "vowel_length": 0.09536875784397125,
+          "pitch": 4.731536388397217
+        },
+        {
+          "text": "ノ",
+          "consonant": "n",
+          "consonant_length": 0.04944493621587753,
+          "vowel": "o",
+          "vowel_length": 0.18094342947006226,
+          "pitch": 4.732586860656738
+        }
+      ],
+      "accent": 3,
+      "pause_mora": null,
+      "is_interrogative": false
+    }
+  ],
+  "speedScale": 1.008,
+  "pitchScale": 0.0,
+  "intonationScale": 1.14,
+  "volumeScale": 1.0,
+  "prePhonemeLength": 0.058,
+  "postPhonemeLength": 0.086,
+  "pauseLength": null,
+  "pauseLengthScale": 1.0,
+  "outputSamplingRate": 24000,
+  "outputStereo": false,
+  "kana": "オレノ'"
+}

@@ -1,0 +1,23 @@
+{
+  "film": "draft2_preview.mp4",
+  "size": [
+    540,
+    960
+  ],
+  "fps": 15,
+  "decodedFrames": 750,
+  "videoSeconds": 50.0,
+  "audioSeconds": 50.0,
+  "scoreFramesFromZero": [
+    710,
+    729
+  ],
+  "scoreTimes": [
+    47.3333,
+    48.6
+  ],
+  "maxMeanOverlayLumaError255": 3.26,
+  "lufs": -14.0,
+  "truePeakDb": -1.2,
+  "audioCorrelation": 0.999771
+}

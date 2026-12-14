@@ -1,0 +1,91 @@
+{
+  "accent_phrases": [
+    {
+      "moras": [
+        {
+          "text": "オ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "o",
+          "vowel_length": 0.21512478590011597,
+          "pitch": 4.362346649169922
+        },
+        {
+          "text": "ッ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "cl",
+          "vowel_length": 0.3203221559524536,
+          "pitch": 0.0
+        }
+      ],
+      "accent": 2,
+      "pause_mora": {
+        "text": "、",
+        "consonant": null,
+        "consonant_length": null,
+        "vowel": "pau",
+        "vowel_length": 0.7126999497413635,
+        "pitch": 0.0
+      },
+      "is_interrogative": false
+    },
+    {
+      "moras": [
+        {
+          "text": "マ",
+          "consonant": "m",
+          "consonant_length": 0.06991457939147949,
+          "vowel": "a",
+          "vowel_length": 0.07714322209358215,
+          "pitch": 4.61440896987915
+        },
+        {
+          "text": "ダ",
+          "consonant": "d",
+          "consonant_length": 0.03440722078084946,
+          "vowel": "a",
+          "vowel_length": 0.11357258260250092,
+          "pitch": 4.552547931671143
+        }
+      ],
+      "accent": 1,
+      "pause_mora": null,
+      "is_interrogative": false
+    },
+    {
+      "moras": [
+        {
+          "text": "ア",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "a",
+          "vowel_length": 0.10676959156990051,
+          "pitch": 4.448660373687744
+        },
+        {
+          "text": "ル",
+          "consonant": "r",
+          "consonant_length": 0.03474360704421997,
+          "vowel": "u",
+          "vowel_length": 0.1123637706041336,
+          "pitch": 4.368111610412598
+        }
+      ],
+      "accent": 1,
+      "pause_mora": null,
+      "is_interrogative": false
+    }
+  ],
+  "speedScale": 1.008,
+  "pitchScale": 0.016,
+  "intonationScale": 1.14,
+  "volumeScale": 1.0,
+  "prePhonemeLength": 0.058,
+  "postPhonemeLength": 0.086,
+  "pauseLength": null,
+  "pauseLengthScale": 1.0,
+  "outputSamplingRate": 24000,
+  "outputStereo": false,
+  "kana": "オッ'、マ'ダ/ア'ル"
+}

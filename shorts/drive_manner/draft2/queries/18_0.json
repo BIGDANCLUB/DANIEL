@@ -1,0 +1,70 @@
+{
+  "accent_phrases": [
+    {
+      "moras": [
+        {
+          "text": "イ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "i",
+          "vowel_length": 0.08014842122793198,
+          "pitch": 5.474797248840332
+        },
+        {
+          "text": "タ",
+          "consonant": "t",
+          "consonant_length": 0.05390285700559616,
+          "vowel": "a",
+          "vowel_length": 0.07281778007745743,
+          "pitch": 5.645328998565674
+        },
+        {
+          "text": "ダ",
+          "consonant": "d",
+          "consonant_length": 0.05025810748338699,
+          "vowel": "a",
+          "vowel_length": 0.08855753391981125,
+          "pitch": 5.716403007507324
+        },
+        {
+          "text": "キ",
+          "consonant": "k",
+          "consonant_length": 0.0666244849562645,
+          "vowel": "i",
+          "vowel_length": 0.04814479500055313,
+          "pitch": 5.775646209716797
+        },
+        {
+          "text": "マ",
+          "consonant": "m",
+          "consonant_length": 0.06349655240774155,
+          "vowel": "a",
+          "vowel_length": 0.0907667875289917,
+          "pitch": 5.772905349731445
+        },
+        {
+          "text": "ス",
+          "consonant": "s",
+          "consonant_length": 0.07356006652116776,
+          "vowel": "U",
+          "vowel_length": 0.1098121777176857,
+          "pitch": 0.0
+        }
+      ],
+      "accent": 5,
+      "pause_mora": null,
+      "is_interrogative": false
+    }
+  ],
+  "speedScale": 1.02,
+  "pitchScale": 0.0,
+  "intonationScale": 1.04,
+  "volumeScale": 1.0,
+  "prePhonemeLength": 0.058,
+  "postPhonemeLength": 0.086,
+  "pauseLength": null,
+  "pauseLengthScale": 1.0,
+  "outputSamplingRate": 24000,
+  "outputStereo": false,
+  "kana": "イタダキマ'_ス"
+}

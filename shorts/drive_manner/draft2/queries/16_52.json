@@ -1,0 +1,86 @@
+{
+  "accent_phrases": [
+    {
+      "moras": [
+        {
+          "text": "オ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "o",
+          "vowel_length": 0.07907901704311371,
+          "pitch": 4.207927227020264
+        },
+        {
+          "text": "マ",
+          "consonant": "m",
+          "consonant_length": 0.04668143764138222,
+          "vowel": "a",
+          "vowel_length": 0.06737881898880005,
+          "pitch": 4.837281703948975
+        },
+        {
+          "text": "タ",
+          "consonant": "t",
+          "consonant_length": 0.0627465769648552,
+          "vowel": "a",
+          "vowel_length": 0.04834204912185669,
+          "pitch": 4.956724166870117
+        },
+        {
+          "text": "セ",
+          "consonant": "s",
+          "consonant_length": 0.0878572016954422,
+          "vowel": "e",
+          "vowel_length": 0.04866110533475876,
+          "pitch": 4.945559501647949
+        },
+        {
+          "text": "シ",
+          "consonant": "sh",
+          "consonant_length": 0.08939479291439056,
+          "vowel": "i",
+          "vowel_length": 0.03206906467676163,
+          "pitch": 4.918981552124023
+        },
+        {
+          "text": "マ",
+          "consonant": "m",
+          "consonant_length": 0.039988696575164795,
+          "vowel": "a",
+          "vowel_length": 0.06957739591598511,
+          "pitch": 4.855783939361572
+        },
+        {
+          "text": "シ",
+          "consonant": "sh",
+          "consonant_length": 0.07564366608858109,
+          "vowel": "I",
+          "vowel_length": 0.05125286430120468,
+          "pitch": 0.0
+        },
+        {
+          "text": "タ",
+          "consonant": "t",
+          "consonant_length": 0.026272352784872055,
+          "vowel": "a",
+          "vowel_length": 0.18769532442092896,
+          "pitch": 4.5768842697143555
+        }
+      ],
+      "accent": 6,
+      "pause_mora": null,
+      "is_interrogative": false
+    }
+  ],
+  "speedScale": 1.01,
+  "pitchScale": 0.0,
+  "intonationScale": 1.04,
+  "volumeScale": 1.0,
+  "prePhonemeLength": 0.058,
+  "postPhonemeLength": 0.086,
+  "pauseLength": null,
+  "pauseLengthScale": 1.0,
+  "outputSamplingRate": 24000,
+  "outputStereo": false,
+  "kana": "オマタセシマ'_シタ"
+}

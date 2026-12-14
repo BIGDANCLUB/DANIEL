@@ -1,0 +1,30 @@
+{
+  "film": "draft3_preview.mp4",
+  "size": [
+    540,
+    960
+  ],
+  "fps": 15,
+  "frames": 838,
+  "videoSeconds": 55.866667,
+  "audioSeconds": 55.866,
+  "cuts": 44,
+  "meanShotSeconds": 1.2697,
+  "dialogueGaps": 15,
+  "meanDialogueGapSeconds": 0.1187,
+  "allGapsIncludingFoleySeconds": 0.4084,
+  "integratedLUFS": -14.0,
+  "truePeakDbTP": -1.6,
+  "silenceCount45dB250ms": 0,
+  "contactFrames": 82,
+  "counterAndScoreCheckFrames": [
+    518,
+    538,
+    561,
+    825,
+    835
+  ],
+  "checkedVoiceClips": 20,
+  "minVoiceCorrelation": 0.9184,
+  "maxMeanTextLumaError": 7.896
+}

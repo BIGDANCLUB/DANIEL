@@ -1,0 +1,10 @@
+{
+  "name": "drive-manner-draft3",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@pixiv/three-vrm": "3.4.2",
+    "three": "0.180.0",
+    "playwright": "1.63.0"
+  }
+}

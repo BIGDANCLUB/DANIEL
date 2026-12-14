@@ -1,0 +1,583 @@
+import * as T from 'three'
+const V = (...p) => new T.Vector3(...p),
+  Q = () => new T.Quaternion(),
+  rad = Math.PI / 180
+const { sin, cos, PI, exp } = Math,
+  S = (a, b, t) => T.MathUtils.smoothstep(t, a, b)
+const keys = { a: 'aa', i: 'ih', u: 'ou', e: 'ee', o: 'oh' }
+const blink = (t, ...at) => Math.max(0, ...at.map((x) => 1 - S(0.013, 0.097, Math.abs(x - t))))
+function chin(bone, h) {
+  // Left wrist in seated body coordinates. Two-link arm with the elbow out.
+  const loc = (k) => bone(k).getWorldPosition(V())
+  const align = (name, dir, thumb) => {
+    let x = dir.clone().normalize(),
+      y = thumb.clone().cross(x).normalize(),
+      z = x.clone().cross(y)
+    const q = Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z))
+    bone(name).quaternion.copy(bone(name).parent.getWorldQuaternion(Q()).invert().multiply(q))
+  }
+  const shoulder = loc('leftUpperArm'),
+    elbow = loc('leftLowerArm'),
+    hand = loc('leftHand')
+  const a = shoulder.distanceTo(elbow),
+    b = elbow.distanceTo(hand)
+  const d = loc('head')
+      .add(V(h < 0 ? -0.03 : -0.089, -0.157 + h, h < 0 ? 0.326 : 0.129))
+      .sub(shoulder),
+    l = d.length()
+  const f = (a * a + l * l - b * b) / (2 * l),
+    axis = d.clone().normalize(),
+    pole = V(0.5, -1, 0.48)
+  const arm = pole
+    .addScaledVector(axis, -pole.dot(axis))
+    .setLength(Math.sqrt(Math.max(0, a * a - f * f)))
+    .addScaledVector(axis, f)
+  align('leftUpperArm', arm, V(0, 1, 1))
+  align('leftLowerArm', d.sub(arm), V(-1, 0.15, 0))
+  align('leftHand', V(-0.62, 0.82, -0.12), V(-1, -0.3, -0.2))
+  for (const finger of ['Index', 'Middle', 'Ring', 'Little']) {
+    for (const [i, j] of ['Proximal', 'Intermediate', 'Distal'].entries())
+      bone('left' + finger + j).rotation.set(0, 0, -[0.83, 1.28, 0.84][i])
+  }
+}
+export function stage({
+  scene,
+  town,
+  van,
+  yellow,
+  mint,
+  kan,
+  min,
+  K,
+  M,
+  player,
+  poses,
+  seat,
+  layout,
+  moras,
+  car,
+  wait,
+  strap,
+  staff,
+  service,
+  F,
+  mintCar,
+  mintSeat,
+  lot,
+  times,
+}) {
+  const obj = (n) => town.getObjectByName(n)
+  const dessert = obj('Dessert'),
+    card = obj('Last_card')
+  const door = obj('Entrance_door'),
+    bell = obj('Door_bell')
+  const bone = (k) => K.humanoid.getNormalizedBoneNode(k)
+  const position = (root, p, yaw = 0) => {
+    root.position.fromArray(p)
+    root.rotation.set(0, yaw * rad, 0)
+    root.visible = true
+  }
+  // Soft tyre and underbody occlusion supplements the direct sun.
+  function shade(parent, w, l, y, opacity, x = 0, z = 0) {
+    const c = document.createElement('canvas')
+    c.width = c.height = 256
+    const ctx = c.getContext('2d')
+    ctx.filter = 'blur(13px)'
+    ctx.fillStyle = '#100c1f'
+    ctx.beginPath()
+    ctx.roundRect(28, 27, 200, 202, 37)
+    ctx.fill()
+    const m = new T.Mesh(
+      new T.PlaneGeometry(w, l),
+      new T.MeshBasicMaterial({
+        map: new T.CanvasTexture(c),
+        transparent: true,
+        depthWrite: false,
+        opacity,
+        toneMapped: false,
+      }),
+    )
+    m.rotation.x = -PI / 2
+    m.position.set(x, y, z)
+    parent.add(m)
+    return m
+  }
+  for (const a of [van, mint, yellow]) {
+    const l = a === van ? 5 : 3.4,
+      w = a === van ? 1.89 : 1.474
+    shade(a, w * 1.36, l * 1.23, 0.013, 0.73)
+    const wheels = a.getObjectByName('Car').userData.wheels
+    for (const [x, , z] of Object.values(wheels.centers)) shade(a, 0.46, 0.57, 0.014, 0.87, x, z)
+  }
+  const shadowV = shade(van, 3.0, 6.33, 0.01, 0.42, 0.45, -0.48),
+    shadowY = shade(yellow, 2.5, 4.37, 0.01, 0.43, 0.41, -0.44)
+  // The waiting driver is visible from high above, through the windscreen.
+  const passenger = new T.Group()
+  yellow.add(passenger)
+  passenger.position.fromArray(yellow.getObjectByName('Car').userData.driver_hip)
+  const blob = (p, size, color) => {
+    const m = new T.Mesh(new T.SphereGeometry(1, 22, 18), new T.MeshStandardMaterial({ color }))
+    m.position.set(...p)
+    m.scale.set(...size)
+    passenger.add(m)
+  }
+  blob([0, 0.27, 0], [0.19, 0.297, 0.122], 0x3d5066)
+  blob([0, 0.576, 0.049], [0.098, 0.126, 0.095], 0xcf977a)
+  blob([0, 0.622, 0.023], [0.113, 0.113, 0.125], 0x362a26)
+  for (const sign of [-1, 1]) {
+    blob([0.167 * sign, 0.345, 0.18], [0.047, 0.052, 0.166], 0x3d5066)
+    blob([0.167 * sign, 0.347, 0.384], [0.036, 0.045, 0.063], 0xcf977a)
+    blob([0.04 * sign, 0.586, 0.137], [0.009, 0.005, 0.005], 0x2d241e)
+  }
+  // A plain coin follows his fingertip to the slit on the right of the keypad.
+  const coin = new T.Mesh(
+    new T.CylinderGeometry(0.013, 0.013, 0.002, 32),
+    new T.MeshStandardMaterial({ color: 0xddd7bf, metalness: 0.75, roughness: 0.27 }),
+  )
+  coin.rotation.set(0, 0.31, Math.PI / 2)
+  scene.add(coin)
+  const loc = layout.blocking
+  const place = (root, key) => position(root, loc[key].position, loc[key].yaw)
+  const glass = van.getObjectByName('Pane_-1_2')
+  const mouth = new Map(moras.map(([t, who, v, a]) => [Math.round(t * 100), { who, v, a }]))
+  function talk(actor, who, t, blinks, face = {}) {
+    const em = actor.expressionManager
+    const w = { aa: 0, ih: 0, ou: 0, ee: 0, oh: 0 }
+    for (let i = -4; i <= 4; i++) {
+      const m = mouth.get(Math.round(t * 100) + i)
+      if (m?.who === who && keys[m.v]) w[keys[m.v]] += (m.a * (5 - Math.abs(i))) / 25
+    }
+    const a = Object.values(w).reduce((p, q) => p + q, 0)
+    if (actor !== K) em.setValue('press', 0)
+    for (const [k, v] of Object.entries(face))
+      em.setValue(k, v * (['happy', 'sad', 'angry', 'surprised'].includes(k) ? 1 - 0.57 * a : 1))
+    for (const [k, v] of Object.entries(w)) em.setValue(k, v)
+    em.setValue('blink', Math.max(em.getValue('blink') || 0, blink(t, ...blinks)))
+    em.update()
+  }
+  function mix(a, b, k, test = () => true, humanoid = K.humanoid) {
+    for (const [key, v] of Object.entries(poses[a].bones)) {
+      if (test(key))
+        humanoid
+          .getNormalizedBoneNode(key)
+          .quaternion.fromArray(v.rotation)
+          .slerp(Q().fromArray(poses[b].bones[key].rotation), k)
+    }
+  }
+  function walk(phase, stride) {
+    for (const side of ['right', 'left']) {
+      const c = cos(phase + (side === 'right' ? 0 : PI))
+      bone(side + 'UpperLeg').rotation.x = -stride * c
+      bone(side + 'LowerLeg').rotation.x = 0.36 * Math.max(0, -c)
+      bone(side + 'UpperArm').rotation.x += 0.3 * c
+    }
+  }
+  // Parameter follows the driver's hip out of the seat. Reverse the same arc to board.
+  function throughDoor(isMint, k, dynamic) {
+    const root = isMint ? min : kan,
+      vehicle = isMint ? mint : van,
+      hm = (isMint ? M : K).humanoid
+    const hip = V(...(isMint ? mintSeat : seat).driver_hip)
+    const out = S(0.22, 0.85, k),
+      stand = S(0.59, 0.94, k),
+      twist = S(0.12, 0.66, k)
+    const control = isMint ? mintCar : car
+    control.door(1.08 * S(0, 0.38, k))
+    dynamic.push(vehicle.getObjectByName('Door_R'))
+    if (isMint) {
+      player.seek('Waiting', 0.4)
+      M.expressionManager.setValue('seatDrape', 1 - S(0.36, 0.91, k))
+    }
+    mix('drive', 'stand', S(0.04, 0.52, k), (key) => !/Leg|Foot/.test(key), hm)
+    mix('drive', 'stand', S(0.36, 0.91, k), (key) => /Leg|Foot/.test(key), hm)
+    const b = (key) => hm.getNormalizedBoneNode(key)
+    b('spine').rotation.x += 0.28 * sin(PI * out)
+    b('head').rotation.set(0.12 * sin(PI * out) - 0.05, -0.42 + 0.16 * twist, 0.02)
+    const yaw = -(1.61 * twist + 0.44 * stand)
+    root.rotation.set(0, yaw, 0)
+    hip.x -= out * (isMint ? 0.87 : 1.02)
+    hip.z += 0.08 * sin(PI * out)
+    hip.y = T.MathUtils.lerp(hip.y, b('hips').position.y, stand) - 0.06 * sin(PI * out)
+    root.position
+      .copy(hip)
+      .add(vehicle.position)
+      .sub(b('hips').position.clone().applyQuaternion(root.quaternion))
+    root.visible = true
+    hm.update()
+    root.updateMatrixWorld(true)
+  }
+
+  return (name, t, s, u) => {
+    const dynamic = []
+    coin.visible = false
+    const shot = (p, q, f, yc = 0.48, focus = false, opts = {}) => ({ p, q, f, yc, focus, dynamic, ...opts })
+    const close = (p, q, f, yc = 0.48, opts = {}) => shot(p, q, f, yc, true, opts)
+    const view = (key, f, yc = 0.48, opts = {}, focus = true) => {
+      const c = layout.cameras[key]
+      return shot(c.position, c.target, f, yc, focus, opts)
+    }
+    const oneOf = (...names) => names.includes(name)
+    const moving = oneOf('arrival', 'overhead', 'park')
+    const beat = 0.025 * sin(9 * s) + 0.014 * sin(17 * s),
+      nod = S(0.01, 0.26, s) * (1 - S(0.26, 0.58, s))
+    kan.visible = min.visible = staff.visible = false
+    place(mint, 'minaseCar')
+    place(van, t >= times.rush && t < 60 ? 'corrected' : 'straddle')
+    place(yellow, 'turning')
+    yellow.visible = name === 'turn'
+    shadowY.visible = yellow.visible
+    shadowV.visible = moving
+    strap.visible = oneOf('arrival', 'driver', 'driverSide', 'overhead', 'park', 'release')
+    glass.visible = !oneOf('driver', 'driverSide', 'board', 'vanExit')
+    car.door(0)
+    mintCar.door(0)
+    car.travel(0)
+    car.turn(0)
+    const served = t >= times.sold
+    dessert.position.fromArray(served ? layout.dessert.served : layout.dessert.case)
+    card.rotation.y = served ? PI : 0
+    door.rotation.y = bell.rotation.z = 0
+    for (const id of [3, 4]) {
+      const amount =
+        S(times['lock' + id] + 0.055, times['lock' + id] + 0.49, t) *
+        (1 - S(times.release, times.release + 0.325, t))
+      lot.lift(id, amount)
+      if (oneOf('lock3', 'lock4', 'release', 'release4')) dynamic.push(obj('Flap_' + id))
+    }
+    if (moving) {
+      const k = S(0.02, 0.96, u)
+      if (name === 'park') {
+        // Pull clear of the stripe then reverse on the opposite steering lock.
+        const a = S(0, 0.43, u),
+          b = S(0.43, 0.91, u)
+        van.position.set(0.625 * (a * a + 2 * b - b * b), 0, 4.8 + 3.92 * (a - b))
+        van.rotation.y = 0.314 * (a - b)
+        car.turn(0.23 * (1 - a) - 0.23 * (1 - b) * a)
+        car.travel(4 * (a - b))
+      } else {
+        const d = name === 'arrival' ? 3.4 - 1.33 * u : 1.55 * (1 - k)
+        van.position.z += d
+        van.position.x = 0.038 * d * d
+        van.rotation.y = 0.076 * d
+        car.turn(0.08 * d)
+        car.travel(d)
+      }
+      dynamic.push(van)
+    }
+    if (name === 'turn') {
+      const d = 0.69 * S(0, 0.4, u) - 0.55 * S(0.61, 1, u)
+      yellow.position.x -= 0.91 * d
+      yellow.position.z -= 0.36 * d
+      yellow.rotation.y += 0.14 * (S(0, 0.4, u) + S(0.61, 1, u))
+      wait.turn(0.44 - 0.84 * S(0.31, 0.74, u))
+      wait.travel(d)
+      dynamic.push(yellow)
+    }
+    if (oneOf('enter', 'outDoor', 'rush')) {
+      const a = S(0, 0.32, s)
+      door.rotation.y = -1.53 * a
+      bell.rotation.z = a * 0.3 * sin(22 * s)
+      dynamic.push(door, bell)
+    }
+    if (
+      oneOf(
+        'arrival',
+        'driver',
+        'driverSide',
+        'overhead',
+        'vanExit',
+        'rant',
+        'wave',
+        'enter',
+        'lucky',
+        'smug',
+        'leave',
+        'outDoor',
+        'watch',
+        'frozen',
+        'dread',
+        'shock',
+        'slump',
+        'board',
+        'release',
+        'park',
+        'rush',
+        'tears',
+      )
+    ) {
+      K.humanoid.resetNormalizedPose()
+      K.expressionManager.resetValues()
+      const face = {}
+      position(kan, [0, 0, 0])
+      mix('stand', 'drive', 0)
+      const head = bone('head'),
+        spine = bone('spine')
+      head.rotation.set(beat + 0.11 * nod, -0.06 + 0.06 * sin(s * 5), -0.04)
+      if (moving || oneOf('driver', 'driverSide', 'release')) {
+        mix('drive', 'window', 0)
+        for (const [side, sign] of [
+          ['right', -1],
+          ['left', 1],
+        ]) {
+          const thigh = bone(side + 'UpperLeg'),
+            leg = bone(side + 'LowerLeg'),
+            foot = bone(side + 'Foot')
+          thigh.rotation.set(-1.856, 0, 0.033 * sign)
+          const lower = Q().setFromEuler(new T.Euler(-0.695, 0, 0.025 * sign))
+          leg.quaternion.copy(thigh.quaternion).invert().multiply(lower)
+          foot.quaternion
+            .copy(lower)
+            .invert()
+            .multiply(Q().setFromEuler(new T.Euler(-0.14, 0.049 * sign, 0)))
+        }
+        const glance = name === 'driver' ? -S(0.16, 1, s) : name === 'driverSide' ? -1 : 0.14
+        bone('neck').rotation.y = 0.34 * glance
+        head.rotation.set(-0.1 + beat + 0.08 * nod, 0.67 * glance + 0.08 * cos(s * 5), -0.07)
+        face.lookRight = Math.max(0, -0.56 * glance)
+        face.happy = name === 'driverSide' ? 0.73 : 0.22
+        if (name === 'driverSide') chin(bone, 0.027 * S(0, 0.4, s))
+        kan.position
+          .fromArray(seat.driver_hip)
+          .sub(bone('hips').position)
+          .applyQuaternion(van.quaternion)
+          .add(van.position)
+        kan.rotation.y = van.rotation.y
+      } else if (oneOf('board', 'vanExit')) {
+        throughDoor(false, name === 'board' ? 1 - u : u, dynamic)
+        face.happy = name === 'board' ? 0 : 0.68
+        face.sad = name === 'board' ? 0.79 : 0
+        face.lookDown = 0.34
+      } else if (oneOf('rant', 'wave')) {
+        position(kan, [-1.6, 0, 4.98], -93)
+        if (name === 'wave') {
+          mix('stand', 'one', 1, (key) => key.startsWith('right') && !/Index|Ring|Middle|Little/.test(key))
+          bone('rightShoulder').rotation.y += 0.41
+          bone('rightLowerArm').rotateY(0.37 * sin(s * 14))
+          bone('rightHand').rotateZ(0.33 * cos(14 * s))
+          kan.rotation.y -= 0.92 * S(0.42, 0.91, s)
+          kan.position.z -= 0.48 * S(0.5, 0.92, s)
+          face.happy = 0.82
+        } else {
+          spine.rotation.x = 0.08 + 0.1 * nod
+          head.rotation.set(-0.04 + beat, 0.05 * sin(s * 4), 0.08)
+          face.angry = 0.88
+        }
+      } else if (oneOf('enter', 'outDoor', 'rush')) {
+        const reverse = name === 'outDoor',
+          fast = name === 'rush',
+          a = s * (fast ? 12 : 8.4)
+        position(
+          kan,
+          [0.075, 0.138 + 0.016 * cos(2 * a), reverse ? -0.87 + 1.5 * s : 1.39 - s * (fast ? 2.13 : 1.64)],
+          reverse ? 0 : 181,
+        )
+        walk(a, fast ? 0.52 : 0.37)
+        spine.rotation.x = fast ? 0.21 : 0.065
+        head.rotation.set(beat - 0.08, -0.22 + 0.09 * sin(5 * s), 0.02)
+        face[fast ? 'surprised' : reverse ? 'angry' : 'happy'] = 0.72
+      } else if (name === 'lucky') {
+        position(kan, [-2.17, 0.114, 0.68], 179)
+        spine.rotation.x = 0.14 + 0.09 * S(0, 0.63, s)
+        head.rotation.set(0.09 - 0.15 * nod + beat, 0.09 * sin(5 * s), -0.06)
+        face.surprised = 0.85 * (1 - S(0.21, 0.68, s))
+        face.happy = 0.82 * S(0.24, 0.8, s)
+        face.lookDown = 0.41
+      } else if (oneOf('smug', 'leave')) {
+        position(kan, [-0.38, 0.145, -1.84], 189)
+        head.rotation.set(-0.14 + beat + 0.16 * nod, 0.08 * sin(5 * s), -0.07)
+        if (name === 'leave') kan.rotation.y += 1.44 * S(0.56, 1.23, s)
+        face[name === 'leave' ? 'angry' : 'happy'] = 0.84
+      } else if (oneOf('watch', 'frozen', 'dread', 'shock')) {
+        const a = t - times.watch
+        const wrist = 1 - S(1.63, 2.61, a)
+        position(kan, [-1.57, 0.016 * Math.abs(sin(10 * a)) * wrist, 5.9], -32)
+        walk(a * 10, 0.14 * wrist)
+        kan.rotation.y = 0
+        chin(bone, -0.094 - 0.112 * (1 - wrist))
+        kan.rotation.y = -32 * rad
+        head.rotation.set(0.49 * wrist + beat + 0.1 * nod, 0.12 * wrist, -0.09)
+        face.lookDown = 0.82 * wrist
+        face.surprised = name === 'shock' ? 1 : 0.6
+        if (name === 'shock') {
+          mix('stand', 'recline', 0.19 * S(0, 0.25, s))
+          head.rotation.x = -0.14 + beat
+        } else face.sad = 0.47 * (1 - wrist)
+      } else if (name === 'slump') {
+        position(kan, [-8.76, 0, 7.476], 192)
+        const a = S(0.15, 1.71, s)
+        mix('stand', 'down', 0.5 * a)
+        mix('stand', 'point', S(0.23, 0.77, s) * (1 - S(1.32, 1.79, s)), (k) => k.startsWith('right'))
+        bone('rightUpperArm').rotateOnWorldAxis(V(1, 0, 0), 0.578 * S(0.23, 0.77, s) * (1 - S(1.32, 1.79, s)))
+        coin.visible = s > 0.28 && s < 1.03
+        const slot = V(-8.506, 1.076, 6.896)
+        coin.position
+          .copy(bone('rightIndexDistal').localToWorld(V(-0.039, 0, 0)))
+          .lerp(slot, S(0.58, 0.81, s))
+          .addScaledVector(V(0.305, 0, 0.952), -0.018 * S(0.84, 1.03, s))
+        dynamic.push(coin)
+        head.rotation.x = 0.16 + 0.17 * a + beat
+        face.sad = 0.85
+        face.lookDown = 0.44
+      } else {
+        position(kan, [0.26, 0.145, -0.83], 106)
+        const sink = S(0.12, 1.64, s)
+        mix('one', 'down', 0.65 * sink)
+        bone('rightShoulder').rotation.y += 0.62
+        head.rotation.set(0.01 + beat + 0.19 * sink, -0.12 + 0.035 * sin(s * 5), -0.05)
+        face.sad = 0.65 + 0.35 * sink
+        face.surprised = 0.33 * (1 - sink)
+      }
+      talk(
+        K,
+        'kanamori',
+        t,
+        [2.23, 4.38, 9.92, 12.99, 18.54, 23.18, 26.88, 30.61, 35.21, 37.51, 43.47, 45.52, 48.21, 53.86],
+        face,
+      )
+      K.update(0)
+      kan.updateMatrixWorld(true)
+      K.springBoneManager?.reset()
+      K.update(0.016)
+      dynamic.push(kan)
+    }
+    if (oneOf('mintExit', 'returnMint', 'warning', 'reaction', 'pointing', 'smile', 'serve')) {
+      if (oneOf('mintExit', 'returnMint')) {
+        throughDoor(true, name === 'returnMint' ? 1 - u : u, dynamic)
+      } else if (oneOf('smile', 'serve')) {
+        position(min, [2.036, 0.41, -1.37], 90)
+        player.seek('Itadakimasu', name === 'serve' ? 0 : 0.3 + 1.32 * s)
+      } else {
+        position(min, [-5.03, 0, 5.45], 98)
+        player.seek(name === 'reaction' ? 'StepBack' : 'Notice', name === 'warning' ? 0.3 + s : s)
+        if (name === 'pointing') {
+          mix('stand', 'point', 0.45 + 0.55 * S(0.04, 0.53, s), (k) => k.startsWith('right'), M.humanoid)
+          M.humanoid.getNormalizedBoneNode('rightShoulder').rotateY(0.22)
+          M.humanoid
+            .getNormalizedBoneNode('rightUpperArm')
+            .rotateOnWorldAxis(V(1, 0, 0), -0.38 * S(0, 0.51, s))
+          M.humanoid.update()
+        }
+      }
+      talk(M, 'minase', t, [7.26, 8.84, 14.68, 16.43, 52.81])
+      dynamic.push(min)
+    }
+    if (oneOf('window', 'no', 'bow', 'serve')) {
+      position(staff, [-0.4, 0.145, -3.66], 0)
+      if (name === 'window') {
+        service.seek('Window', 1.39 * s)
+        position(staff, [-0.279, 0.145, -3.773], 38)
+        F.humanoid.getNormalizedBoneNode('neck').rotateY(-0.24)
+        F.humanoid.getNormalizedBoneNode('head').rotateY(-0.39)
+        F.humanoid.update()
+      } else if (name === 'serve') {
+        position(staff, [2.692, 0.171, -1.771], 0)
+        if (s < 0.31) service.seek('Carry', 0.55 + (1.45 * s) / 0.31)
+        else service.seek('Place', (2.45 * (s - 0.31)) / 0.84)
+        staff.updateMatrixWorld(true)
+        staff.getObjectByName('ServingPlate').getWorldPosition(dessert.position)
+        dynamic.push(dessert)
+      } else service.seek(name === 'bow' ? 'Bow' : 'No', name === 'bow' ? 0.43 + 1.65 * s : 1.48 * s)
+      talk(F, 'staff', t, [24.01, 27.71, 49.31])
+      dynamic.push(staff)
+    }
+    switch (name) {
+      case 'arrival':
+        return shot([0.18, 1.32, 14.64], [0.16, 0.83, 7.02], 48)
+      case 'firstSign':
+        return view('lot_sign', 47, 0.5)
+      case 'driver':
+        return close([0.24, 1.49, 5.86], [-0.443, 1.449, 5.08], 37, 0.512)
+      case 'driverSide':
+        return close([-1.65, 1.49, 5.59], [-0.44, 1.474, 5.052], 27, 0.53)
+      case 'overhead':
+        return view('lot_overhead', 42, 0.55, { zoom: 1.09 - 0.09 * u, near: 0.39 }, false)
+      case 'mintExit':
+      case 'returnMint':
+        return shot([-8.4, 1.42, 3.73], [-7.16, 1.407, 4.49], 40, 0.526)
+      case 'warning':
+        return close([-4.37, 1.574, 5.51], [-5.016, 1.542, 5.43], 39, 0.475)
+      case 'vanExit':
+      case 'board':
+        return shot([-3.04, 1.58, 4.08], [-1.061, 1.383, 4.997], 40, 0.503)
+      case 'paint':
+        return close([-1.74, 1.17, 6.25], [-0.94, 1.066, 4.72], 36, 0.44, {
+          zoom: 1.2,
+          pan: -0.083 + 0.17 * u,
+        })
+      case 'rant':
+        return close([-2.63, 1.68, 5.22], [-1.71, 1.631, 4.985], 33, 0.537)
+      case 'reaction':
+        return close([-4.28, 1.568, 5.29], [-5.017, 1.533, 5.46], 37, 0.51)
+      case 'pointing':
+        return close([-4.04, 1.61, 6.16], [-4.82, 1.46, 5.34], 49, 0.514)
+      case 'rules':
+        return close([1.534, 1.76, 3.311], [1.54, 1.896, 1.15], 39, 0.45)
+      case 'wave':
+        return close([-3.3, 1.68, 5.32], [-1.55, 1.521, 4.74], 43, 0.48)
+      case 'enter':
+        return shot([-1.93, 1.65, 2.91], [0.065, 1.38, 0.794], 53, 0.52)
+      case 'case':
+        return close([-2.048, 1.339, -2.175], [-2.095, 1.203, -2.672], 27, 0.53, {
+          exp: 1.35,
+          zoom: 1 + 0.15 * u,
+        })
+      case 'last':
+      case 'sold':
+        return view('sold', 32, 0.5, { exp: 1.32 })
+      case 'lucky':
+        return close([-2.067, 1.727, -0.555], [-2.166, 1.733, 0.418], 33, 0.444)
+      case 'window':
+        return close([-0.64, 1.736, -2.34], [-0.34, 1.629, -3.64], 41, 0.46)
+      case 'outside':
+        return shot([-2.295, 1.581, -0.697], [0.696, 0.872, 5.654], 46, 0.53)
+      case 'smug':
+        return close([-0.486, 1.728, -2.806], [-0.402, 1.785, -1.95], 31, 0.46)
+      case 'no':
+        return close([-0.33, 1.747, -2.64], [-0.4, 1.74, -3.635], 38, 0.512)
+      case 'oneBay':
+        return view('lot_sign', 48, 0.604)
+      case 'leave':
+        return close([-0.97, 1.795, -3.11], [-0.412, 1.75, -1.997], 32, 0.481)
+      case 'outDoor':
+        return shot([0.86, 1.62, 2.44], [0.095, 1.511, 0.19], 51, 0.51)
+      case 'turn':
+        return shot([-4.29, 3.86, 12.09], [0.21, 0.88, 8.37], 60, 0.48)
+      case 'watch':
+        return shot([-3.18, 1.43, 8.26], [-1.57, 1.027, 5.9], 46, 0.524)
+      case 'frozen':
+        return close([-2.66, 1.79, 7.24], [-1.55, 1.483, 6.01], 33, 0.48)
+      case 'dread':
+        return close([-1.82, 1.67, 6.95], [-1.589, 1.64, 5.956], 30, 0.43)
+      case 'lock3':
+      case 'lock4':
+        return view('lot_lock_' + name.at(-1), 74, 0.53, { zoom: 1 + 0.08 * u })
+      case 'shock':
+        return close([-2.36, 1.55, 6.77], [-1.58, 1.639, 5.91], 31, 0.47, {
+          zoom: 1 + 0.19 * S(0, 0.24, s),
+          tilt: 0.009 * sin(s * 54) * exp(-3 * s),
+        })
+      case 'meter':
+        return view('lot_screen_3', 59, 0.347, { zoom: 1 + 0.08 * (s % 0.74) })
+      case 'slump':
+        return shot([-7.1, 1.49, 6.926], [-8.582, 1.361, 7.232], 48, 0.56)
+      case 'release':
+      case 'release4':
+        return view(name === 'release' ? 'lot_lock_3' : 'lot_lock_4', 45, 0.5, { zoom: 1 })
+      case 'park':
+        return shot([0.57, 14.05, 10.17], [0.62, 0.42, 6.65], 43, 0.486, false, { near: 0.42, zoom: 1 })
+      case 'rush':
+        return shot([-0.37, 1.763, -2.37], [0.027, 1.635, 0.415], 39, 0.46)
+      case 'bow':
+        return close([-0.46, 1.72, -2.16], [-0.4, 1.57, -3.44], 44, 0.51)
+      case 'serve':
+        return shot([3.46, 1.543, -0.26], [2.65, 1.34, -1.527], 53, 0.55, false, { exp: 1.27 })
+      case 'smile':
+        return close([2.877, 1.508, -1.53], [2.135, 1.371, -1.394], 30, 0.514)
+      case 'tears':
+        return close([1.557, 1.783, -1.11], [0.374, 1.749, -0.758], 36, 0.348, { zoom: 1 + 0.058 * u })
+      case 'line':
+        return view('line', 61, 0.67, { zoom: 1 + 0.11 * u }, false)
+    }
+    throw Error(name)
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "Flap_3": {
+    "peakM": 0.16252,
+    "gapMM": 1.863,
+    "zM": [
+      4.6935,
+      4.9243
+    ]
+  },
+  "Flap_4": {
+    "peakM": 0.16252,
+    "gapMM": 1.863,
+    "zM": [
+      4.6935,
+      4.9243
+    ]
+  },
+  "wheelInnerLimitsZ": [
+    3.704,
+    5.966
+  ],
+  "checkedAngles": 101,
+  "turnFrames": 46,
+  "turnGapLowerBoundM": 0.5296
+}

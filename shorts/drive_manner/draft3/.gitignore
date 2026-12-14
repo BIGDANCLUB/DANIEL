@@ -1,0 +1,5 @@
+.work/
+__pycache__/
+node_modules/
+!town3d/out/
+!minase_boarding.mp4

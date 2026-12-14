@@ -1,0 +1,24 @@
+{
+  "vanExit": {
+    "frames": 98,
+    "verticesPerFrame": 11112,
+    "minHeightM": 0.051,
+    "minHeightOverUnitM": 0.052,
+    "maximumLiftM": 0.143
+  },
+  "returnVan": {
+    "frames": 34,
+    "verticesPerFrame": 11112,
+    "minHeightM": 0.042,
+    "minHeightOverUnitM": 0.052,
+    "maximumLiftM": 0.139
+  },
+  "payExit": {
+    "frames": 32,
+    "verticesPerFrame": 11112,
+    "minHeightM": 0.0,
+    "minHeightOverUnitM": 0.359,
+    "maximumLiftM": 0.022,
+    "maxZBelow17cmM": 4.458
+  }
+}

@@ -1,0 +1,8 @@
+.work/
+__pycache__/
+town3d/
+mouth.json
+shots.json
+cuts.json
+timing.json
+node_modules/

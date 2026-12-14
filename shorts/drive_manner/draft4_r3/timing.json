@@ -1,0 +1,262 @@
+[
+  {
+    "n": 1,
+    "who": "kanamori",
+    "start": 1.53,
+    "end": 4.76,
+    "gap": 0.14,
+    "caption": "隣に停められて／傷ついたら、／たまんねぇし…",
+    "highlight": "傷",
+    "trim_ms": [
+      0,
+      3230
+    ]
+  },
+  {
+    "n": 2,
+    "who": "kanamori",
+    "start": 4.9,
+    "end": 6.3,
+    "gap": 0.14,
+    "caption": "2台分、使っとこ",
+    "highlight": "2台分",
+    "trim_ms": [
+      0,
+      1400
+    ]
+  },
+  {
+    "n": 3,
+    "who": "minase",
+    "start": 6.44,
+    "end": 9.0,
+    "gap": 0.06,
+    "caption": "あの、そこ／2台分ですよ！",
+    "highlight": "2台分",
+    "trim_ms": [
+      0,
+      2560
+    ]
+  },
+  {
+    "n": 4,
+    "who": "kanamori",
+    "start": 9.06,
+    "end": 10.83,
+    "gap": 0.06,
+    "caption": "は？知ってるけど？",
+    "highlight": "知ってる",
+    "trim_ms": [
+      0,
+      1770
+    ]
+  },
+  {
+    "n": 5,
+    "who": "kanamori",
+    "start": 10.89,
+    "end": 15.51,
+    "gap": 0.14,
+    "caption": "残クレで買ったんだよ。／返す時、金かかったら／どうすんだ！",
+    "highlight": "残クレ",
+    "trim_ms": [
+      0,
+      4620
+    ]
+  },
+  {
+    "n": 6,
+    "who": "minase",
+    "start": 15.65,
+    "end": 17.92,
+    "gap": 0.14,
+    "caption": "ここ、5分で／板が上がりますよ？",
+    "highlight": "5分",
+    "trim_ms": [
+      220,
+      2490
+    ]
+  },
+  {
+    "n": 7,
+    "who": "kanamori",
+    "start": 18.06,
+    "end": 19.94,
+    "gap": 0.14,
+    "caption": "5分もかかんねぇって",
+    "highlight": "5分",
+    "trim_ms": [
+      0,
+      1880
+    ]
+  },
+  {
+    "n": 8,
+    "who": "kanamori",
+    "start": 20.08,
+    "end": 23.49,
+    "gap": 0.14,
+    "caption": "限定プリン、あと1個！／ラッキー",
+    "highlight": "あと1個",
+    "trim_ms": [
+      10,
+      3420
+    ]
+  },
+  {
+    "n": 9,
+    "who": "staff",
+    "start": 23.63,
+    "end": 26.34,
+    "gap": 0.06,
+    "caption": "あの黒いお車、／お客様のですか？",
+    "highlight": "黒いお車",
+    "trim_ms": [
+      0,
+      2710
+    ]
+  },
+  {
+    "n": 10,
+    "who": "kanamori",
+    "start": 26.4,
+    "end": 27.26,
+    "gap": 0.06,
+    "caption": "俺のだけど？",
+    "highlight": "俺の",
+    "trim_ms": [
+      10,
+      870
+    ]
+  },
+  {
+    "n": 11,
+    "who": "staff",
+    "start": 27.32,
+    "end": 30.11,
+    "gap": 0.14,
+    "caption": "恐れ入りますが、／1枠に停め直して／ください",
+    "highlight": "1枠",
+    "trim_ms": [
+      210,
+      3000
+    ]
+  },
+  {
+    "n": 12,
+    "who": "kanamori",
+    "start": 30.25,
+    "end": 32.93,
+    "gap": 0,
+    "caption": "チッ、しょうがねぇ、／戻るか",
+    "highlight": "戻るか",
+    "trim_ms": [
+      0,
+      2680
+    ]
+  },
+  {
+    "n": 14,
+    "who": "kanamori",
+    "start": 36.46,
+    "end": 37.8,
+    "gap": 0.14,
+    "caption": "まずい、あと1分！",
+    "highlight": "あと1分",
+    "trim_ms": [
+      10,
+      1350
+    ]
+  },
+  {
+    "n": 15,
+    "who": "kanamori",
+    "start": 37.94,
+    "end": 40.9,
+    "gap": 0,
+    "caption": "…5分、たっちゃった",
+    "highlight": "5分",
+    "trim_ms": [
+      10,
+      2970
+    ]
+  },
+  {
+    "n": 17,
+    "who": "kanamori",
+    "start": 42.3,
+    "end": 43.36,
+    "gap": 0,
+    "caption": "うそだろぉ！？",
+    "highlight": "うそ",
+    "trim_ms": [
+      0,
+      1060
+    ]
+  },
+  {
+    "n": 19,
+    "who": "kanamori",
+    "start": 44.84,
+    "end": 47.84,
+    "gap": 0,
+    "caption": "両方で…／800円かよ",
+    "highlight": "800円",
+    "trim_ms": [
+      0,
+      3000
+    ]
+  },
+  {
+    "n": 20,
+    "who": "kanamori",
+    "start": 49.41,
+    "end": 50.45,
+    "gap": 0.14,
+    "caption": "プ、プリンは！？",
+    "highlight": "プリン",
+    "trim_ms": [
+      0,
+      1040
+    ]
+  },
+  {
+    "n": 21,
+    "who": "staff",
+    "start": 50.59,
+    "end": 53.31,
+    "gap": 0.14,
+    "caption": "申し訳ございません、／ちょうど売り切れました",
+    "highlight": "売り切れ",
+    "trim_ms": [
+      0,
+      2720
+    ]
+  },
+  {
+    "n": 22,
+    "who": "minase",
+    "start": 53.45,
+    "end": 54.81,
+    "gap": 0.14,
+    "caption": "いただきまーす♪",
+    "highlight": "いただきまーす",
+    "trim_ms": [
+      0,
+      1360
+    ]
+  },
+  {
+    "n": 23,
+    "who": "kanamori",
+    "start": 54.95,
+    "end": 56.23,
+    "gap": 0,
+    "caption": "俺のプリン…",
+    "highlight": "プリン",
+    "trim_ms": [
+      20,
+      1300
+    ]
+  }
+]

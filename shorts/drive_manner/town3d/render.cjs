@@ -18,19 +18,20 @@ const vrmlib = fs.existsSync(localVRM)
 const validator = require(packages + '/gltf-validator')
 const root = path.join(packages, 'three')
 const mode = process.argv[2] || 'final',
-  final = mode === 'final'
+  final = mode === 'final' || mode === 'lot'
 const layout = JSON.parse(fs.readFileSync('out/layout.json', 'utf8'))
 const shots =
-  process.argv.length > 3 ? process.argv.slice(3) : Object.keys(layout.cameras)
+  process.argv.length > 3 ? process.argv.slice(3) : Object.keys(layout.cameras).filter(k => mode !== 'lot' || k.startsWith('lot_'))
 async function run() {
   if (final || mode === 'validate') {
+    for (const name of ['town','kei_yellow_beginner']) {
     const report = await validator.validateBytes(
-      new Uint8Array(fs.readFileSync('out/town.glb')),
+      new Uint8Array(fs.readFileSync('out/'+name+'.glb')),
       { maxIssues: 200 }
     )
     const { numErrors, numWarnings, numInfos, messages } = report.issues
     fs.writeFileSync(
-      'out/validation.json',
+      name === 'town'?'out/validation.json':'out/'+name+'_validation.json',
       JSON.stringify(report, null, 2) + '\n'
     )
     console.log(
@@ -38,6 +39,7 @@ async function run() {
       messages.filter((m) => m.severity < 2).slice(0, 5)
     )
     if (numErrors) throw Error('Invalid glTF')
+    }
     if (mode === 'validate') return
   }
   const dir = final ? 'out/views' : '.tmp'
@@ -65,6 +67,11 @@ async function run() {
     })
     const files = {
       '/town.glb': 'out/town.glb',
+      '/parking.js': 'parking.js',
+      '/parking_stage.js': 'parking_stage.js',
+      '/van.glb':'../cars3d/out/van.glb',
+      '/kei_yellow_beginner.glb':'out/kei_yellow_beginner.glb',
+      ...Object.fromEntries(Object.values(layout.coinParking.meter.display.states).map(v=>['/'+v.file,'out/'+v.file])),
       '/env.hdr': 'out/day.hdr',
       '/studio.js': 'studio.js',
       '/lens.js': 'lens.js',
@@ -88,7 +95,7 @@ async function run() {
         return route.fulfill({
           contentType: p.endsWith('.js')
             ? 'text/javascript'
-            : 'application/octet-stream',
+            : p.endsWith('.png')?'image/png':'application/octet-stream',
           path: files[p],
         })
       if (!/^\/(build|examples\/jsm)\/[A-Za-z0-9_/.+-]+\.js$/.test(p))
@@ -122,7 +129,7 @@ async function run() {
       )
       if (issues.length || data.length < 10240)
         throw Error('Render failed for ' + key + ' ' + issues.join(' '))
-      fs.writeFileSync(dir + '/' + key + '.' + ext, Buffer.from(data, 'base64'))
+      fs.writeFileSync(final ? path.join('out',cam.file) : dir + '/' + key + '.' + ext, Buffer.from(data, 'base64'))
       console.log(key, w, h, Date.now() - start, 'ms')
     }
   } finally {

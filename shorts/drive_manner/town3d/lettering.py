@@ -83,14 +83,6 @@ def lettering():
     for x in (395, 1685):
         d.line((x, 302, x + 143, 302), gold, 3)
     sign("Fascia", im, 0.4, 3, "302413")
-    im = Image.new("RGB", (1120, 800), "#fffdf3")
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((15, 15, 1104, 784), 32, outline=green, width=15)
-    d.rounded_rectangle((36, 37, 1083, 218), 15, green)
-    label(d, 560, 126, "Ｐ　お客様専用", 106, "#ffffff", "Sans")
-    label(d, 560, 349, "駐車は", 168, "#19241f", "Sans", "Black")
-    label(d, 548, 596, "１台１枠", 239, "#bc281a", "Sans", "Black")
-    sign("Parking rule", im, 0.51, 2)
     im = Image.new("RGB", (840, 1190), "#202d2a")
     d = ImageDraw.Draw(im)
     for i in (20, 30):

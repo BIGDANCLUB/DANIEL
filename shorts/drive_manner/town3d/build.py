@@ -7,6 +7,7 @@ from finish import palette, atmosphere, shadow_texture
 from lettering import lettering, decor
 from lot import lot
 from building import exterior
+import beginner, flap, meter, parking_print
 import dessert, interior, plants, street, neighborhood, layout
 
 
@@ -20,12 +21,16 @@ def build():
     shadow_texture()
     atmosphere()
     lot()
+    parking_print.lettering()
+    flap.locks()
+    meter.install()
     exterior()
     dessert.dessert()
     interior.interior()
     plants.garden()
     street.street()
     neighborhood.blocks()
+    beginner.build()
     layout.save()
     export(samples=int(os.environ.get("SAMPLES", 96)))
     print("Built in", round(time.time() - start, 1), "s")

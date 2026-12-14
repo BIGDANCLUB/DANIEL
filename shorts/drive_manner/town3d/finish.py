@@ -131,6 +131,11 @@ def asphalt():
                     R.uniform(0.14, 0.58),
                     -1,
                 )
+    for x in BAYS:
+        cv2.rectangle(shadows, pos(x - 0.924, 4.55), pos(x + 0.924, 5.05), 51, -1)
+        # The narrow sealed feed channel runs back from each drive unit.
+        cv2.line(shadows, pos(x+.817, 4.61), pos(x+.817, 2.15), 19, 3)
+    cv2.rectangle(shadows, pos(-9.17, 6.13), pos(-8.07, 6.77), 35, -1)
     shade -= cv2.GaussianBlur(marks, (0, 0), 12)
     shade -= cv2.GaussianBlur(shadows, (0, 0), 6) + 0.42 * cv2.GaussianBlur(shadows, (0, 0), 20)
     oils = cv2.GaussianBlur(oils, (0, 0), 1.4) * 0.68 + cv2.GaussianBlur(oils, (0, 0), 8) * 0.76
@@ -173,6 +178,14 @@ def asphalt():
         cv2.rectangle(paint, pos(x - 0.055, 2.3), pos(x + 0.055, PAINT_END), 255, -1)
         cv2.rectangle(paint, pos(x - 0.19, PAINT_END - 0.1), pos(x + 0.19, PAINT_END), 255, -1)
     cv2.rectangle(paint, pos(-7.555, 2.30), pos(7.555, 2.395), 255, -1)
+    # Long painted numerals stay legible from a low car camera.
+    digit = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 190, index=0)
+    for i, x in enumerate(BAYS, 1):
+        stencil = Image.new("L", (160, 256))
+        ImageDraw.Draw(stencil).text((80,128),str(i),font=digit,fill=255,anchor="mm")
+        silhouette = stencil.crop(stencil.getbbox()).resize((78,130), Image.Resampling.LANCZOS)
+        u,v = pos(x, 7.06)
+        paint[v-65:v+65,u-39:u+39] = np.array(silhouette)
     erode = cv2.distanceTransform(paint, cv2.DIST_L2, 3)
     grain = field(1)
     damage = (

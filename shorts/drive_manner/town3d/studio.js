@@ -1,3 +1,4 @@
+import { lotStage } from './parking_stage.js'
 import * as T from 'three'
 import { lens } from '/lens.js'
 import { sunDisk } from '/penumbra.js'
@@ -31,6 +32,7 @@ export async function studio(layout, final) {
   world.environmentIntensity = 0.942
   world.fog = new T.FogExp2(0xd7e8f3, 0.0095)
   world.add(town.scene)
+  const stage = lotStage(layout, town.scene, world)
   const mats = new Set()
   town.scene.traverse((obj) => {
     if (!obj.isMesh) return
@@ -205,6 +207,7 @@ export async function studio(layout, final) {
       sun.position.copy(centre).addScaledVector(dir, 42)
       sun.target.position.copy(centre)
     }
+    await stage(v)
     const W = Math.round(w * scale),
       H = Math.round(h * scale)
     renderer.setSize(W, H)

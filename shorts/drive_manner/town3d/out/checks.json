@@ -1,7 +1,7 @@
 {
-  "sha256": "2abd223c98cf852635c59c292ba2ff17b33f7432123f55c6cf5aab041e3d02f1",
-  "triangles": 550268,
-  "embeddedImages": 76,
+  "sha256": "40b3590c2d4589527b49ab7b27658c3587a5623ecce9e709d8df2c70c06db7c9",
+  "triangles": 696858,
+  "embeddedImages": 101,
   "checkedBays": 6,
   "spoonClosestVertexToPlateMM": 0.0347,
   "vehicleAssumptions": {

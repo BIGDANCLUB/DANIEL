@@ -70,23 +70,6 @@ def cover(x, z, y=0):
                 ell("Grate", 0, 0.004, 0.05, 0.009, 0.004, 0.018, 8, 4, c=1.7)
 
 
-def parking_sign():
-    with node("Rule_sign", (1.54, 0.112, 1.08)):
-        for dx in [-0.357, 0.357]:
-            box("Cement", dx, 0.055, 0, 0.225, 0.11, 0.251, 0.009)
-            cyl("Zinc", dx, 1.085, 0, 0.026, 2.03, 14)
-            cyl("Iron", dx, 0.17, 0, 0.033, 0.16, 14)
-            for h in [1.53, 2.07]:
-                cyl("Zinc", dx, h, 0, 0.035, 0.035, 14)
-        for h in [1.53, 2.07]:
-            box("Zinc", 0, h, 0.032, 1.03, 0.035, 0.026, 0.005)
-        box("Rail", 0, 1.80, 0.057, 1.113, 0.81, 0.034, 0.012)
-        panel("Parking rule", 0, 1.8, 0.075, 1.094, 0.782)
-        for i in [-1, 1]:
-            for j in [-1, 1]:
-                ell("Zinc", 0.508 * i, 1.8 + 0.346 * j, 0.076, 0.008, 0.008, 0.004, 8, 4)
-
-
 def lot():
     rng = Random(1234)
     with node("Parking_surface"):
@@ -134,4 +117,3 @@ def lot():
         box("Canvas", 0, 0.124, 0.567, 1.12, 0.006, 0.635, c="48574a")
         for i in range(27):
             box("Canvas", 0, 0.127, 0.27 + 0.0228 * i, 1.1, 0.0024, 0.007, c="35463a")
-    parking_sign()

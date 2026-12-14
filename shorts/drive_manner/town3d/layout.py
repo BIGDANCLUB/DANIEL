@@ -1,3 +1,4 @@
+import parking_layout
 from mesh import *
 from finish import BAYS, SUN_ROT, STOP_Z, PAINT_END
 
@@ -149,6 +150,7 @@ def save():
             "rotationY": -SUN_ROT,
         },
     }
+    parking_layout.add(settings)
     Path("out/layout.json").write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n")
 
 

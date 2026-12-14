@@ -1,97 +1,97 @@
 {
- "title": "2万円の、乗り放題",
- "size": [
-  1920,
-  1080
- ],
- "fps": 30,
- "voices": {
-  "N": {
-   "id": 11,
-   "speed": 1.0,
-   "pitch": 0.0,
-   "name": "玄野武宏（ノーマル）",
-   "gemini": "Rasalgethi",
-   "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+  "title": "2万円の、乗り放題",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "隆": {
+      "id": 53,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "隆（夫）",
+      "gemini": "Umbriel",
+      "style": "# AUDIO PROFILE\n67歳の日本人男性。元地方銀行の支店長。数字にうるさく、「元を取る」が口ぐせ。まじめで少し頑固、照れ屋。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。得意げなときだけ少し張る。語尾の力を抜く。"
+    },
+    "和代": {
+      "id": 109,
+      "speed": 1.0,
+      "pitch": -0.02,
+      "name": "和代（妻）",
+      "gemini": "Callirrhoe",
+      "style": "# AUDIO PROFILE\n64歳の日本人女性。元旅行会社の窓口係。旅にくわしく、落ち着いていて、夫を温かく見ている。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。"
+    },
+    "娘": {
+      "gemini": "Aoede",
+      "name": "娘",
+      "style": "# AUDIO PROFILE\n38歳の日本人女性。明るく、少しあきれ気味で心配性。"
+    },
+    "フロント": {
+      "gemini": "Laomedeia",
+      "name": "ホテルのフロント",
+      "style": "# AUDIO PROFILE\n30代の日本人女性。ホテルのフロント。ていねいで、すまなそう。"
+    },
+    "佐藤": {
+      "gemini": "Charon",
+      "name": "佐藤（こけし職人82歳）",
+      "style": "# AUDIO PROFILE\n82歳の日本人男性。宮城のこけし職人。東北のおだやかななまりで、ゆっくり、あたたかく話す。"
+    },
+    "山本": {
+      "gemini": "Algenib",
+      "name": "山本（78歳）",
+      "style": "# AUDIO PROFILE\n78歳の日本人男性。旅なれた先輩。おだやかで、にこにこと話す。"
+    },
+    "山本の妻": {
+      "gemini": "Vindemiatrix",
+      "name": "山本の妻（75歳）",
+      "style": "# AUDIO PROFILE\n75歳の日本人女性。明るく、いたずらっぽく話す。"
+    },
+    "駅員": {
+      "gemini": "Achird",
+      "name": "駅の窓口の駅員",
+      "style": "# AUDIO PROFILE\n30歳の日本人男性。ていねいで、申し訳なさそうに説明する。"
+    },
+    "女将": {
+      "gemini": "Leda",
+      "name": "宿の女将",
+      "style": "# AUDIO PROFILE\n60代の日本人女性。東北の温泉宿の女将。やさしく、しみじみと話す。"
+    },
+    "元同僚": {
+      "gemini": "Aoede",
+      "name": "旅行会社の元同僚",
+      "style": "# AUDIO PROFILE\n40代の日本人女性。明るく、うれしそうに話す。"
+    }
   },
-  "隆": {
-   "id": 53,
-   "speed": 1.0,
-   "pitch": 0.0,
-   "name": "隆（夫）",
-   "gemini": "Umbriel",
-   "style": "# AUDIO PROFILE\n67歳の日本人男性。元地方銀行の支店長。数字にうるさく、「元を取る」が口ぐせ。まじめで少し頑固、照れ屋。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\n芝居がからず、ぼそっと自然に。得意げなときだけ少し張る。語尾の力を抜く。"
-  },
-  "和代": {
-   "id": 109,
-   "speed": 1.0,
-   "pitch": -0.02,
-   "name": "和代（妻）",
-   "gemini": "Callirrhoe",
-   "style": "# AUDIO PROFILE\n64歳の日本人女性。元旅行会社の窓口係。旅にくわしく、落ち着いていて、夫を温かく見ている。やわらかい声。\n### DIRECTOR'S NOTES\nいつもクスッと笑っているような親しみをこめて、夫に気安くツッコむ。テンポよく、語尾を少し明るく弾ませる。"
-  },
-  "娘": {
-   "gemini": "Aoede",
-   "name": "娘",
-   "style": "# AUDIO PROFILE\n38歳の日本人女性。明るく、少しあきれ気味で心配性。"
-  },
-  "フロント": {
-   "gemini": "Laomedeia",
-   "name": "ホテルのフロント",
-   "style": "# AUDIO PROFILE\n30代の日本人女性。ホテルのフロント。ていねいで、すまなそう。"
-  },
-  "佐藤": {
-   "gemini": "Charon",
-   "name": "佐藤（こけし職人82歳）",
-   "style": "# AUDIO PROFILE\n82歳の日本人男性。宮城のこけし職人。東北のおだやかななまりで、ゆっくり、あたたかく話す。"
-  },
-  "山本": {
-   "gemini": "Algenib",
-   "name": "山本（78歳）",
-   "style": "# AUDIO PROFILE\n78歳の日本人男性。旅なれた先輩。おだやかで、にこにこと話す。"
-  },
-  "山本の妻": {
-   "gemini": "Vindemiatrix",
-   "name": "山本の妻（75歳）",
-   "style": "# AUDIO PROFILE\n75歳の日本人女性。明るく、いたずらっぽく話す。"
-  },
-  "駅員": {
-   "gemini": "Achird",
-   "name": "駅の窓口の駅員",
-   "style": "# AUDIO PROFILE\n30歳の日本人男性。ていねいで、申し訳なさそうに説明する。"
-  },
-  "女将": {
-   "gemini": "Leda",
-   "name": "宿の女将",
-   "style": "# AUDIO PROFILE\n60代の日本人女性。東北の温泉宿の女将。やさしく、しみじみと話す。"
-  },
-  "元同僚": {
-   "gemini": "Aoede",
-   "name": "旅行会社の元同僚",
-   "style": "# AUDIO PROFILE\n40代の日本人女性。明るく、うれしそうに話す。"
-  }
- },
- "gap": 0.35,
- "gap_cut": 0.9,
- "xfade": 0.5,
- "bgm_plan": [
-  {
-   "file": "hi_heartwarming1.mp3",
-   "from": null
-  },
-  {
-   "file": "hi_piano_free.mp3",
-   "from": "指定席は6回"
-  }
- ],
- "bgm_rel_db": -16.5,
- "bgm_xfade": 3.0,
- "engine": "gemini",
- "tts_model": "gemini-3.8-flash-tts",
- "tts_batch": 12,
- "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
- "pan": true,
- "clips": false,
- "pan_scale": 1.16,
- "zoom_amount": 0.14
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "指定席は6回"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14
 }

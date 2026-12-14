@@ -110,6 +110,30 @@ def bubble(g, t):
     g.alpha_composite(lay)
 
 
+CAP_MAX = 10  # 字幕ひとかたまりの最大の文字数（これより長い行は句で区切って順に出す）
+
+
+def cap_chunks(text):
+    parts = [p for p in text.replace("…", "").split(" ") if p]
+    out, cur = [], ""
+    for p in parts:
+        if cur and len(cur) + len(p) > CAP_MAX:
+            out.append(cur)
+            cur = p
+        else:
+            cur += p
+    if cur:
+        out.append(cur)
+    # 「だが」「しかし」のような短いかたまりは、次のかたまりにつなげる（一瞬だけ出て消えないように）
+    i = 0
+    while i < len(out) - 1:
+        if len(out[i]) <= 4 or len(out[i + 1]) <= 3:
+            out[i:i + 2] = [out[i] + out[i + 1]]
+        else:
+            i += 1
+    return out
+
+
 class Composer(HC.Composer):
     def __init__(self):
         self.cfg = sys.modules[__name__]
@@ -119,13 +143,22 @@ class Composer(HC.Composer):
         self.root = None
 
     def caption(self, g, t):
+        """字幕は1行が長くならないよう、句（台本の空白）ごとに区切って、短いかたまりを順に出す。
+        かたまりの切りかえは、行の声の長さを文字数で分けた時刻。"""
         cur = None
         for i, l in enumerate(self.LINES):
             if l["start"] - 0.03 <= t < nxt(i) - 0.03:
                 cur = l
         if cur is None:
             return
-        txt = cur["text"].replace(" ", "").replace("…", "")
+        chunks = cap_chunks(cur["text"])
+        total = sum(len(c) for c in chunks)
+        k, acc = 0, 0
+        for j, c in enumerate(chunks):
+            if t >= cur["start"] - 0.03 + cur["dur"] * acc / total:
+                k = j
+            acc += len(c)
+        txt = chunks[k]
         f = F_CAP
         while f.getlength(txt) > W - 100 and f.size > 44:
             f = HC.font(f.size - 2, 900)

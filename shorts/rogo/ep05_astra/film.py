@@ -98,7 +98,7 @@ class Scene:
                 return
         return j
 
-    def frame(self, n):
+    def frame(self, n, background=background, last=last):
         i = self.i
         j = bisect_right(self.steps, n)-1
         if not self.moves:

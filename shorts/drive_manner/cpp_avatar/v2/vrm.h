@@ -140,8 +140,8 @@ struct AvatarVRM {
     }
     string vrm(const Skeleton& rig,int thumb)const{
         ostringstream out;
-        out<<R"("VRMC_vrm":{"specVersion":"1.0","meta":{"name":"水無瀬","version":"2.0","authors":["未設定"],)"
-              R"("licenseUrl":"https://vrm.dev/licenses/1.0/","avatarPermission":"onlyAuthor","commercialUsage":"personalNonProfit",)"
+        out<<R"("VRMC_vrm":{"specVersion":"1.0","meta":{"name":"水無瀬","version":"2.0","authors":["ざまぁドライブ"],)"
+              R"("licenseUrl":"https://vrm.dev/licenses/1.0/","avatarPermission":"onlyAuthor","commercialUsage":"personalProfit",)"
               R"("allowRedistribution":false,"thumbnailImage":)"<<thumb<<"},";
         out<<R"("humanoid":{"humanBones":{)";
         for(int i:human){

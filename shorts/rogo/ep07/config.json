@@ -1,0 +1,71 @@
+{
+  "title": "3割引の、ふたり",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "朋子": {
+      "gemini": "Callirrhoe",
+      "name": "朋子（妻・65）",
+      "style": "# AUDIO PROFILE\n65歳の日本人女性。元スーパーのレジとチラシの係。割引が大好きで、早口で明るい。せっかち。\n### DIRECTOR'S NOTES\n芝居がからず自然に。得意げなときは弾むように、しょんぼりするときは小さく。"
+    },
+    "昇": {
+      "gemini": "Umbriel",
+      "name": "昇（夫・67）",
+      "style": "# AUDIO PROFILE\n67歳の日本人男性。元自動車部品工場の工員。のんびりした口数の少ない人。声にかすれと息が混じる。\n### DIRECTOR'S NOTES\nぼそっと自然に、ゆっくり。語尾の力を抜く。"
+    },
+    "静江": {
+      "gemini": "Vindemiatrix",
+      "name": "静江（姉・70）",
+      "style": "# AUDIO PROFILE\n70歳の日本人女性。元小学校の先生。落ち着いていて、やさしく、はっきり話す。\n### DIRECTOR'S NOTES\nふふっと笑うような温かさで。教えるときはやさしく、でもきっぱり。"
+    },
+    "修": {
+      "gemini": "Algenib",
+      "name": "修（姉の夫・73）",
+      "style": "# AUDIO PROFILE\n73歳の日本人男性。元郵便局員。おだやかで、にこにこと、のんびり話す。\n### DIRECTOR'S NOTES\nゆったり、あたたかく。冗談まじりに。"
+    },
+    "駅員": {
+      "gemini": "Achird",
+      "name": "駅の窓口の駅員",
+      "style": "# AUDIO PROFILE\n30歳の日本人男性。ていねいで、申し訳なさそうに説明する。"
+    },
+    "宿の主人": {
+      "gemini": "Charon",
+      "name": "鹿児島の宿の主人（60代）",
+      "style": "# AUDIO PROFILE\n60代の日本人男性。鹿児島の宿の主人。鹿児島なまりで、陽気で大きな声。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "姉の夫婦"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14
+}

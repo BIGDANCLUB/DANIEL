@@ -1,12 +1,12 @@
 {
   "picture": {
-    "luma": 82.84009,
-    "contrast": 54.2017,
-    "saturation": 85.81631,
+    "luma": 83.08894,
+    "contrast": 53.94452,
+    "saturation": 86.90139,
     "above249": 0.00042,
     "below6": 0.07958,
-    "laplacianStd": 44.1886,
-    "medianChange": 1.901,
+    "laplacianStd": 43.92202,
+    "medianChange": 1.815,
     "p90Change": 7.391,
     "changeBelowPoint45": 0.0429,
     "changeBelowPoint10": 0.0037,
@@ -48,7 +48,7 @@
     "missedTransitions": [],
     "extraTransitions": []
   },
-  "film": "dm002_draft1.mp4",
+  "film": "dm002_draft1b.mp4",
   "size": [
     1080,
     1920

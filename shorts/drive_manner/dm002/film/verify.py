@@ -17,7 +17,7 @@ stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
 mode = ".work/preview" if fps == 15 else "final"
-filename = "dm002_" + ("preview" if fps == 15 else "draft1") + ".mp4"
+filename = "dm002_" + ("preview" if fps == 15 else "draft1b") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]

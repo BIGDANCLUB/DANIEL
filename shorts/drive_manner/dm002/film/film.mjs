@@ -54,6 +54,12 @@ export async function build(w, fps) {
   const { van, patrol, mint, grass } = q
   function stage(n, u, t) {
     const is = (...l) => l.includes(n)
+    // Replay the middle of #4 with the same steering, driver poses and zoom.
+    // The captions in frame() still follow the officer's line in #15.
+    if (is('replay')) {
+      u = 0.21 + 0.68 * u
+      t = T.MathUtils.lerp(shot.cross.start, shot.cross.end, u)
+    }
     let x = 1.76,
       z = -13.01,
       yaw = 0,
@@ -79,8 +85,8 @@ export async function build(w, fps) {
       'result',
     )
     const rolling = is('moving', 'side', 'check', 'late', 'tears', 'result')
-    if (is('cross', 'replay')) {
-      const v = is('cross') ? u : 0.21 + 0.68 * u
+    if (is('cross', 'replay', 'witness')) {
+      const v = is('witness') ? 1 : u
       x += 3 * S(0, 1, v)
       z += 5.79 * v
       yaw = 0.48 * Math.sin(PI * v)
@@ -185,7 +191,8 @@ export async function build(w, fps) {
         return local([0.166, 1.434, 0.806], [-0.437, 1.412, 0.18], 48, 0.57)
       case 'cross':
       case 'replay':
-        return view([7.19, 10.94, 0.09], [2.05, 0.57, -11.46], 66, 0.58, [van], 30)
+        // Look along +Z from behind the patrol car, as in the opening overhead.
+        return view([10.8, 24.5, -32.6], [3, 0.58, -10.35], 42, 0.54, [van], 36)
       case 'pass':
         return view([1.75, 1.235, -4.827], [4.752, 1.18, -4.238], 62, 0.54, [van], 10)
       case 'shock':

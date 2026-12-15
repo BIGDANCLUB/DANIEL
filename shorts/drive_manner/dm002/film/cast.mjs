@@ -169,7 +169,7 @@ export function cast(q, poses, mouth, scene) {
       lips('minase', t),
     )
     // A single police VRM moves between the right seat and the grass.
-    const driving = is('cross', 'replay', 'witness', 'arrive')
+    const driving = is('cross', 'replay', 'run', 'witness', 'arrive')
     ;(driving ? q.patrol : q.grass).add(P.root)
     P.root.position.set(0, 0, 0)
     if (driving) {

@@ -14,6 +14,27 @@ def board(s, c, d, g=15):
     m = s.mat(c, d, 0.87, g)
     if not hasattr(s, "boards"):
         s.boards = set()
+    if s.weather == "winter":
+        # Moon-facing shell. Retain two tones even when the fence is in shade.
+        palette = {
+            15: ("e0efff", "a4c4e5"),
+            16: ("b9daf6", "739bc7"),
+            17: ("4ed4ca", "158899"),
+            18: ("a4f5e2", "4ec3c2"),
+            19: ("f4e7dc", "b2a5b5"),
+            20: ("efb65e", "b07046"),
+            21: ("85dedb", "398d9a"),
+            22: ("e9ae70", "966254"),
+            23: ("ffc979", "bd7e58"),
+            24: ("9dd6ef", "78aacd"),
+            25: ("63c5cf", "377e99"),
+            26: ("6984b3", "35466b"),
+            27: ("7ba8cc", "53739d"),
+            28: ("f6fcff", "d2ebff"),
+        }
+        if g in palette:
+            a, b = palette[g]
+            s.materials[m][:12] = list(bytes.fromhex(a + b)) * 2
     s.boards.add(m)
     return m
 
@@ -115,6 +136,42 @@ def endwall(s, x, y, z, h, m, w, sill, high, cut=False):
             s.box((x, 0, (a + b) / 2), (0.014, w, b - a), m)
 
 
+def faceplate(s, w, sill, high, cut, amount):
+    """Cover the original cut with a bolted inset. Leave the aperture empty."""
+    plate = board(s, "b7deeb", "8fbace", 24)
+    teal = board(s, "51b7bd", "2f818f", 25)
+    bevel = board(s, "99bfce", "59819b", 27)
+    ice = board(s, "f9ffff", "d6e9ef", 28)
+    x = -X - 0.005
+    half = w / 2
+    top = 0.346
+    for i in (-1, 1):
+        if i < 0 and cut:
+            continue
+        s.box((x, i * (0.187 + half) / 2, 0.174), (0.010, 0.187 - half, 0.344), plate)
+        s.box(
+            (x + 0.012, i * (half + 0.005), (sill + high) / 2),
+            (0.036, 0.010, high - sill),
+            bevel,
+        )
+        s.box(
+            (x - 0.006, i * (half + 0.006), (sill + high) / 2),
+            (0.004, 0.012, high - sill + 0.02),
+            teal,
+        )
+        for z in (0.032, 0.314):
+            if amount > 0.15:
+                s.oval((x - 0.006, i * 0.159, z), (0.004, 0.011, 0.011), teal, n=14)
+                s.oval((x - 0.009, i * 0.159, z), (0.003, 0.007, 0.007), ice, n=12)
+    for a, b in ((0.002, sill), (high, top)):
+        if b > a:
+            s.box((x, 0, (a + b) / 2), (0.010, w, b - a), plate)
+    for z in (sill - 0.005, high + 0.005):
+        s.box((x + 0.012, 0, z), (0.036, w, 0.010), bevel)
+        s.box((x - 0.006, 0, z), (0.004, w, 0.010), teal)
+    s.box((x - 0.008, 0, sill - 0.0018), (0.005, w, 0.0036), ice)
+
+
 def binhouse(
     s,
     w=DOOR,
@@ -128,6 +185,7 @@ def binhouse(
     rope=0,
     opened=False,
     channel=False,
+    patch=None,
 ):
     wall = board(s, "e4ebed", "a0b7ca")
     edge = board(s, "b3ccd7", "7994b0", 16)
@@ -136,12 +194,27 @@ def binhouse(
     liner = board(s, "fff2d4", "c4a487", 19)
     high = sill + (0.319 if w > DOOR else 0.238)
 
+    if patch is None:
+        patch = 1 if w == DOOR else 0
+    if patch:
+        high = sill + 0.319 - 0.081 * patch
+        faceplate(s, w, sill, high, cut, patch)
+
     def shell(x, y, z, h, m):
-        s.box((0, 0, z + 0.007), (x * 2, y * 2, 0.014), m)
+        # The cavity is in shadow. Use the actual far and side walls for depth.
+        back = board(s, "637fa1", "3f526e", 26) if not cut and w else m
+        if cut and s.weather == "winter":
+            back = board(s, "accde6", "7f9ec7", 27) if m == wall else m
+        floor = back if w and not cut else m
+        s.box((0, 0, z + 0.007), (x * 2, y * 2, 0.014), floor)
         for i in (1, -1):
             if i == 1 or not cut:
-                s.box((0, i * (y - 0.007), z + h / 2), (x * 2 - 0.028, 0.014, h), m)
-        s.box((x - 0.007, 0, z + h / 2), (0.014, y * 2, h), m)
+                s.box(
+                    (0, i * (y - 0.007), z + h / 2),
+                    (x * 2 - 0.028, 0.014, h),
+                    back if i == 1 else m,
+                )
+        s.box((x - 0.007, 0, z + h / 2), (0.014, y * 2, h), back)
         endwall(s, 0.007 - x, y, z, h, m, w, sill, high, cut)
 
     shell(X, Y, 0, H, wall)

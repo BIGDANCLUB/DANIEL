@@ -124,7 +124,22 @@ def draw(i, w=1080, layout=False):
         "perfect",
         "pets",
     ):
-        weather(im, "snow", i, boxes)
+        keep = list(boxes)
+        if c in ("size", "door", "guest"):
+            keep.append(("entrance", (188, 170, 891, 1370)))
+        elif c in ("stuck", "pass", "storm") and cam.span < 1:
+            keep.append(
+                (
+                    "interior",
+                    (
+                        cam.project((-0.372, 0, 0))[0],
+                        0,
+                        1080,
+                        cam.project((0, 0, 0))[1],
+                    ),
+                )
+            )
+        weather(im, "snow", i, keep)
     for effect, *a in fx:
         if effect in ("glow", "cool"):
             glow(
@@ -159,19 +174,25 @@ def draw(i, w=1080, layout=False):
         if effect == "dim":
             point, end = map(cam.project, a[:2])
             tick = (
-                np.array([0, 21]) if len(a) == 2 or a[2] == "gap" else np.array([21, 0])
+                np.array([0, 21])
+                if len(a) == 2 or a[2] != "height"
+                else np.array([21, 0])
             )
-            for weight, color in [(12, "#432335"), (6, "#ffce28")]:
+            if len(a) > 3 and a[3] < 1:
+                label("6 in", "inch", 525, 274)
+                label("about 15 cm", "cm", 525, 380)
+                continue
+            for weight, color in [(17, "#432335"), (9, "#ffce28")]:
                 for aa, bb in [
                     (point, end),
                     (point - tick, point + tick),
                     (end - tick, end + tick),
                 ]:
                     cap.stroke([aa, bb], weight, color)
-            if len(a) > 2:
+            if len(a) > 2 and a[2] != "measure":
                 continue
-            label("6 in", "inch", 525, 308)
-            label("about 15 cm", "cm", 525, 402)
+            label("6 in", "inch", 525, 274)
+            label("about 15 cm", "cm", 525, 380)
     row = LINES[j]
     if row["heading"]:
         label(row["heading"], "heading", 512, 277, age)
@@ -231,7 +252,7 @@ def main():
         return preview([int(a * 0.48 + b * 0.52) for a, b in itertools.pairwise(START)])
     assert [w["word"] for w in WORDS] == words(" ".join(l["text"] for l in LINES))
     stamp = FRAMES / "identity.txt"
-    key = CAT_STYLE + TIMING["sha256"]
+    key = "v2:" + CAT_STYLE + TIMING["sha256"]
     if stamp.exists() and stamp.read_text() != key:
         raise RuntimeError("Move previous frames before changing style or narration.")
     stamp.write_text(key)

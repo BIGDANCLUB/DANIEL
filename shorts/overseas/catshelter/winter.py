@@ -54,6 +54,9 @@ def yard(s, cam, detail=True, near=False, section=False):
     bank = s.mat("f7fbff", "c3daf6", 0.27, 9)
     for j in range(80 if detail else 25):
         x, y = rng.uniform(-2, 2), rng.uniform(-1.8, 2)
+        if getattr(s, "clear_snow", False) and -1.76 < x < -0.315 and abs(y) < 0.5:
+            rng.random()
+            continue
         s.oval(
             (x, y, -0.001),
             (0.024 + rng.random() * 0.051, 0.014, 0.002),
@@ -309,3 +312,136 @@ def domestic(s):
         cocoa,
         18,
     )
+
+
+def snowdrifts(s, cam, scene, phase):
+    """Near banks, shadow pools and blades of winter grass on the ground plane."""
+    sky = s.weather
+    night = sky == "winter"
+    # Vary the near bank between setups. Match the wide shot at both loop points.
+    wide = scene in {
+        "loop",
+        "replay",
+        "plain",
+        "reveal",
+        "thaw",
+        "wind",
+        "pull",
+        "move",
+        "open",
+        "storm",
+    }
+    key = sum(map(ord, scene)) if not wide else 451
+    rng = Random(key)
+    shift = 0 if wide else (phase - 0.5) * rng.uniform(-0.081, 0.081)
+    span = cam.span
+    right, down, forward = cam.B
+    rot = rz(np.arctan2(right[1], right[0]))
+
+    def ground(x, y):
+        ray = cam.o + span * (right * (x + shift - 0.5) + down * (y - 0.5) * 16 / 9)
+        return ray - forward * (ray[2] / forward[2])
+
+    def paint(day, dusk, width=0):
+        return s.mat(dusk if night else day, width=width, lit=1, cast=False, group=50)
+
+    wash = paint("d3e5fa", "8da5e2")
+    cool = paint("bcd4f2", "798fc8")
+    ridge = paint("e6f2fc", "b8cbf8")
+    cap = paint("fcfeff", "d0dffd")
+    stem = paint("96a886", "78869f", 0.26)
+    glint = paint("e5bd79", "cca580", 0.25)
+    # Keep the arc of empty snow clear between the observer and the door.
+    for j in range(13 if not wide else 24):
+        x = rng.random()
+        y = rng.uniform(0.765 if not wide else 0.675, 1.02)
+        if scene in ("tracks", "morning") and 0.1 < x < 0.9:
+            continue
+        a = rng.uniform(0.01, 0.061)
+        p = ground(x, y)
+        s.oval(
+            p,
+            (span * a, span * 0.009, span * 0.0017),
+            wash if j % 4 else cap,
+            rot @ rz(0.21),
+            n=12,
+        )
+    for side in (-1, 1):
+        x = 0.5 + side * rng.uniform(0.404, 0.508)
+        y = rng.uniform(0.831, 0.925) + (0.055 if scene == "tracks" else 0)
+        if scene == "straw":
+            y = 0.971 + 0.013 * side
+        elif scene == "burrow":
+            y += 0.078
+        size = rng.uniform(0.74, 1.08)
+        p = ground(x, y)
+        if scene == "drops":
+            # The angled table extends farther on screen than the snow plane.
+            p[1] = min(p[1], -0.712)
+        with at(s, p, rot, span * size):
+            s.oval((-0.022, 0, 0), (0.276, 0.113, 0.012), wash, n=26)
+            s.oval((-0.014, 0, 0.004), (0.208, 0.08, 0.017), cool, n=26)
+            if (side == 1) == bool(key % 2) and scene not in ("tracks", "straw"):
+                for j in range(5):
+                    k = (j - 2) / 2
+                    h = rng.uniform(0.095, 0.164)
+                    a = -side * 0.066
+                    s.line(
+                        np.array(
+                            [
+                                (a, 0.03, 0),
+                                (a + 0.018 * k, 0.032, h * 0.66),
+                                (a + 0.051 * k, 0.04, h),
+                            ]
+                        ),
+                        np.array([0.008, 0.006, 0.001]),
+                        stem if j % 2 else glint,
+                        7,
+                    )
+            for dx, dy, r, h in [
+                (0, 0.025, 0.157, 0.082),
+                (-side * 0.106, -0.016, 0.077, 0.047),
+                (side * 0.123, -0.021, 0.105, 0.059),
+            ]:
+                s.oval((dx, dy, 0.007), (r, r * 0.65, h), ridge, n=22)
+                s.oval(
+                    (dx + 0.009, dy + 0.01, 0.016),
+                    (r * 0.905, r * 0.563, h * 0.951),
+                    cap,
+                    n=22,
+                )
+            for dx in (0.187, 0.213):
+                s.oval((-side * dx, -0.042, 0.003), (0.019, 0.012, 0.011), ridge, n=12)
+
+
+def worktop(s):
+    """Planks and small knots sit below the two samples, fixed to the worktop."""
+    for plank in range(-2, 3):
+        y = plank * 0.223
+        s.box(
+            (0, y, 0.033),
+            (1.5, 0.219, 0.063),
+            board(s, "efb787" if plank % 2 else "e9ab7e", "ba6843", 9),
+        )
+        grain = s.mat("d99568", "c4865f", width=0, group=9, lit=0.8, cast=False)
+        gleam = s.mat("f7c38d", "e4ad7e", width=0, group=9, lit=0.7, cast=False)
+        with at(s, (0, y, 0.065)):
+            for k in range(4):
+                x = np.linspace(-0.55 + 0.074 * k, 0.55 - 0.052 * k, 60)
+                cx = 0.136 if plank % 2 else -0.116
+                h = -0.071 + 0.047 * k + 0.005 * np.sin(x * 21 + plank + k)
+                h += (0.009 if k >= 2 else -0.009) * np.exp(-(((x - cx) * 9) ** 2))
+                for a, b in ((2, 19), (28, 54)):
+                    s.line(
+                        np.stack((x[a:b], h[a:b], 0 * x[a:b]), axis=1),
+                        0.00235 * np.sin(np.linspace(0.04, 3.10, b - a)),
+                        gleam if k % 2 else grain,
+                        6,
+                    )
+            for n in range(3):
+                s.oval(
+                    (cx, 0, 0.0003 * n),
+                    (0.042 - 0.013 * n, 0.014 - 0.005 * n, 0.00045),
+                    grain if n != 1 else gleam,
+                    n=20,
+                )

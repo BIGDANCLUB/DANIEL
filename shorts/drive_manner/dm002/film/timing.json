@@ -1,0 +1,212 @@
+[
+  {
+    "who": "kanamori",
+    "caption": "チッ、／全然進まねぇ…",
+    "highlight": "全然",
+    "trim": [
+      1,
+      333
+    ],
+    "temporary": false,
+    "reveal": 2.19,
+    "n": "1",
+    "start": 1.51,
+    "end": 4.83
+  },
+  {
+    "who": "kanamori",
+    "caption": "ゴルフ、／遅れちまう！",
+    "highlight": "ゴルフ",
+    "trim": [
+      0,
+      244
+    ],
+    "temporary": false,
+    "reveal": 5.89,
+    "n": "2",
+    "start": 5.04,
+    "end": 7.48
+  },
+  {
+    "who": "kanamori",
+    "caption": "路肩、／空いてんじゃん",
+    "highlight": "路肩",
+    "trim": [
+      0,
+      242
+    ],
+    "temporary": false,
+    "reveal": 8.36,
+    "n": "3",
+    "start": 7.69,
+    "end": 10.11
+  },
+  {
+    "who": "minase",
+    "caption": "えっ、そこ／路肩ですよ！？",
+    "highlight": "路肩",
+    "trim": [
+      0,
+      204
+    ],
+    "temporary": false,
+    "reveal": 13.06,
+    "n": "5",
+    "start": 11.93,
+    "end": 13.97
+  },
+  {
+    "who": "kanamori",
+    "caption": "じゃ、お先〜",
+    "highlight": "お先",
+    "trim": [
+      25,
+      158
+    ],
+    "temporary": true,
+    "reveal": null,
+    "n": "6",
+    "start": 14.18,
+    "end": 15.51
+  },
+  {
+    "who": "kanamori",
+    "caption": "待ってられるかよ",
+    "highlight": "待って",
+    "trim": [
+      26,
+      183
+    ],
+    "temporary": true,
+    "reveal": null,
+    "n": "7",
+    "start": 15.72,
+    "end": 17.29
+  },
+  {
+    "who": "kanamori",
+    "caption": "な、なんだ！？",
+    "highlight": "なんだ",
+    "trim": [
+      27,
+      158
+    ],
+    "temporary": true,
+    "reveal": null,
+    "n": "10",
+    "start": 19.8,
+    "end": 21.11
+  },
+  {
+    "who": "kanamori",
+    "caption": "パンク…／うそだろ…",
+    "highlight": "パンク",
+    "trim": [
+      28,
+      248
+    ],
+    "temporary": true,
+    "reveal": 22.36,
+    "n": "11",
+    "start": 21.32,
+    "end": 23.52
+  },
+  {
+    "who": "police",
+    "caption": "おけがは？",
+    "highlight": "おけが",
+    "trim": [
+      26,
+      101
+    ],
+    "temporary": true,
+    "reveal": null,
+    "n": "12a",
+    "start": 29.83,
+    "end": 30.58
+  },
+  {
+    "who": "police",
+    "caption": "路肩を／走っていましたね",
+    "highlight": "路肩",
+    "trim": [
+      25,
+      166
+    ],
+    "temporary": true,
+    "reveal": 32.36,
+    "n": "13",
+    "start": 32.0,
+    "end": 33.41
+  },
+  {
+    "who": "kanamori",
+    "caption": "パンクで／寄っただけっす！",
+    "highlight": "パンク",
+    "trim": [
+      22,
+      164
+    ],
+    "temporary": true,
+    "reveal": 33.98,
+    "n": "14",
+    "start": 33.5,
+    "end": 34.92
+  },
+  {
+    "who": "police",
+    "caption": "その前から、／見てましたよ",
+    "highlight": "見てました",
+    "trim": [
+      23,
+      173
+    ],
+    "temporary": true,
+    "reveal": 35.76,
+    "n": "15",
+    "start": 35.01,
+    "end": 36.51
+  },
+  {
+    "who": "kanamori",
+    "caption": "…はい",
+    "highlight": "はい",
+    "trim": [
+      29,
+      82
+    ],
+    "temporary": true,
+    "reveal": null,
+    "n": "16",
+    "start": 36.72,
+    "end": 37.25
+  },
+  {
+    "who": "minase",
+    "caption": "あ、さっきの／路肩の車…",
+    "highlight": "路肩",
+    "trim": [
+      19,
+      255
+    ],
+    "temporary": true,
+    "reveal": 38.49,
+    "n": "17",
+    "start": 37.54,
+    "end": 39.9
+  },
+  {
+    "who": "kanamori",
+    "caption": "ゴルフ…／間に合わねぇ…",
+    "highlight": "間に合わねぇ",
+    "trim": [
+      28,
+      287
+    ],
+    "temporary": true,
+    "reveal": 41.05,
+    "n": "18",
+    "start": 40.11,
+    "end": 42.7
+  }
+]

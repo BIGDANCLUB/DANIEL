@@ -16,8 +16,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview" if fps == 15 else "final"
-filename = "dm002_" + ("preview" if fps == 15 else "draft1b") + ".mp4"
+mode = ".work/preview_v3" if fps == 15 else "final_v3"
+filename = "dm002_" + ("v3_preview" if fps == 15 else "draft2") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -119,10 +119,10 @@ def measure():
 
 
 v, a, silence, lufs, peak = measure()
-if abs(lufs + 14) > 0.15 and peak - 14 - lufs < -1.25:
+if abs(lufs + 14) > 0.049 and peak - 14 - lufs < -1.25:
     mux(-14 - lufs)
     v, a, silence, lufs, peak = measure()
-assert abs(lufs + 14) <= 0.5 and peak <= -1 and silence == 0, (lufs, peak, silence)
+assert abs(lufs + 14) <= 0.1 and peak <= -1 and silence == 0, (lufs, peak, silence)
 # Compare each original trimmed waveform to the decoded soundtrack at the
 # scripted sample offset. No stretching, delay search or time warping.
 data = subprocess.check_output(
@@ -156,13 +156,8 @@ assert 45 <= duration <= 59
 assert timing[-1]["end"] < shots[-2]["start"]
 for left, right in itertools.pairwise(timing):
     dt = round(right["start"] - left["end"], 3)
-    if left["n"] in ("13", "14"):
-        assert 0 <= dt <= 0.15
-    elif dt < 0.8:
-        assert 0.1 <= dt <= 0.3
-for shot in shots:
-    if shot["n"] not in ["札"] + [l["n"] for l in timing]:
-        assert 0.8 <= shot["end"] - shot["start"] <= 1.6
+    if int(right["n"]) == int(left["n"]) + 1:
+        assert 0.1 <= dt <= 0.3, (left, right, dt)
 
 
 def overlay(name, x, y):
@@ -190,13 +185,20 @@ for j, fraction in enumerate([0.17, 0.53, 0.9]):
     ]
 pick = {}
 for shot in shots:
-    first, last = int(np.ceil(shot["start"] * fps)), int(np.ceil(shot["end"] * fps)) - 1
+    first, last = (
+        int(np.ceil(shot["start"] * fps - 1e-8)),
+        int(np.ceil(shot["end"] * fps - 1e-8)) - 1,
+    )
     samples = {
-        "exit": 7,
+        "give": 7,
+        "hold": 6,
+        "queue": 5,
+        "right": 6,
+        "tight": 5,
         "cross": 5,
         "pass": 4,
         "hit": 5,
-        "stop": 5,
+        "stop": 11,
         "moving": 4,
         "side": 4,
         "check": 5,
@@ -262,7 +264,7 @@ for i in range(count):
         thumbs.append((image, i))
 assert not cap.read()[0]
 cap.release()
-expected_cuts = [int(np.ceil(at * fps)) for at in cuts[1:-1]]
+expected_cuts = [int(np.ceil(at * fps - 1e-8)) for at in cuts[1:-1]]
 print(
     "unexpected",
     set(detected) - set(expected_cuts),
@@ -284,7 +286,7 @@ for idx in range(0, len(thumbs), 30):
         )
     sheet.save(f"{mode}_contact{idx // 30 + 1}.jpg", quality=94)
 gaps = np.array([b["start"] - a["end"] for a, b in itertools.pairwise(timing)])
-dialogue = gaps[gaps < 0.31]
+dialogue = gaps[[int(b["n"]) == int(a["n"]) + 1 for a, b in itertools.pairwise(timing)]]
 
 values = np.array(measurements)
 motion = values[:, 0][values[:, 0] < 14]

@@ -162,14 +162,113 @@ export function flash(van) {
     toneMapped: false,
     blending: T.AdditiveBlending,
   })
+  const lamps = []
   for (const side of [-1, 1]) {
     const a = new T.Sprite(mat)
     a.position.set(side * 0.634, 1.049, -2.483)
     a.scale.set(0.58, 0.224, 1)
+    lamps.push(a)
     a.renderOrder = 5
     van.getObjectByName('Liftgate').add(a)
   }
-  return (on) => {
-    mat.visible = on
+  // Right is -X looking forward. The vehicle's original rig still drives
+  // both factory lamps for the hazards. Use a separate lens for the turn.
+  const lens = box(
+    van.getObjectByName('Liftgate'),
+    0.34,
+    0.038,
+    0.012,
+    -0.633,
+    1.049,
+    -2.475,
+    0xffb422,
+    false,
+  )
+  const mirror = []
+  van.getObjectByName('Door_R').traverse((o) => {
+    if (o.material?.name !== 'Ribbon') return
+    const lit = o.material.clone()
+    lit.emissive.setHex(0xff7800)
+    lit.emissiveIntensity = 4
+    mirror.push([o, lit])
+  })
+  return (hazard, right) => {
+    lamps[0].visible = hazard || right
+    lamps[1].visible = hazard
+    lens.visible = right
+    if (right) for (const [o, lit] of mirror) o.material = lit
   }
+}
+
+// Fictional paperwork. The marks are rules and short strokes, never type.
+export function documents(scene) {
+  const stack = new T.Group()
+  scene.add(stack)
+  for (const i of [0, 1]) {
+    const c = document.createElement('canvas')
+    c.width = 480
+    c.height = 660
+    const p = c.getContext('2d')
+    p.fillStyle = i ? '#78d1ff' : '#e2f5ff'
+    p.fillRect(0, 0, 480, 660)
+    p.strokeStyle = p.fillStyle = i ? '#2878af' : '#509aba'
+    p.lineWidth = 4
+    p.strokeRect(23, 27, 434, 602)
+    p.fillRect(42, 52, 201, 20)
+    p.fillRect(350, 48, 81, 28)
+    for (let j = 0; j < 6; j++) {
+      p.strokeRect(42, 103 + j * 80, 393, 80)
+      p.fillRect(135, 103 + j * 80, 3, 80)
+      for (let k = 0; k < 3; k++) {
+        p.fillRect(53, 124 + j * 80 + k * 15, 38 + 10 * ((j + k) % 4), 6)
+        p.fillRect(153, 124 + j * 80 + k * 15, 103 + 45 * ((j + k) % 4), 5)
+      }
+    }
+    p.setLineDash([8, 6])
+    p.beginPath()
+    p.moveTo(0, 605)
+    p.lineTo(480, 605)
+    p.stroke()
+    const map = new T.CanvasTexture(c)
+    map.colorSpace = T.SRGBColorSpace
+    const sheet = new T.Mesh(
+      new T.PlaneGeometry(0.187, 0.254),
+      new T.MeshBasicMaterial({ map, side: T.DoubleSide, toneMapped: false }),
+    )
+    sheet.position.set(i ? 0.012 : -0.021, i ? 0.005 : -0.012, i * 0.002)
+    sheet.rotation.z = i ? -0.046 : 0.088
+    sheet.castShadow = true
+    stack.add(sheet)
+  }
+  return stack
+}
+
+// Neutral silhouettes seated at the right-hand controls in the passing queue.
+export function commuter(car, x, y, z, shirt) {
+  const person = new T.Group()
+  car.add(person)
+  person.position.set(x, y, z)
+  function shape(c, x, y, z, a, b, d) {
+    const part = new T.Mesh(new T.SphereGeometry(1, 16, 12), new T.MeshStandardMaterial({ color: c }))
+    part.scale.set(a, b, d)
+    part.position.set(x, y, z)
+    person.add(part)
+    return part
+  }
+  const hair = 0x221e21,
+    skin = 0xb88467
+  shape(shirt, 0, -0.36, -0.04, 0.211, 0.252, 0.135)
+  shape(skin, 0, -0.14, -0.01, 0.062, 0.081, 0.059)
+  shape(skin, 0, 0, 0, 0.09, 0.126, 0.105)
+  shape(hair, 0, 0.055, -0.017, 0.102, 0.093, 0.116)
+  shape(hair, 0, -0.009, -0.06, 0.096, 0.089, 0.066)
+  shape(skin, 0, -0.017, 0.102, 0.019, 0.026, 0.018)
+  for (const s of [-1, 1]) {
+    shape(hair, s * 0.038, 0.002, 0.096, 0.012, 0.005, 0.004)
+    shape(skin, s * 0.09, -0.018, -0.013, 0.015, 0.031, 0.018)
+    shape(shirt, s * 0.18, -0.314, 0.044, 0.062, 0.146, 0.061).rotation.x = -0.45
+    shape(shirt, s * 0.154, -0.361, 0.202, 0.047, 0.148, 0.048).rotation.x = 1.25
+    shape(skin, s * 0.14, -0.31, 0.337, 0.044, 0.053, 0.036)
+  }
+  return person
 }

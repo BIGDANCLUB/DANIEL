@@ -2,8 +2,9 @@ import * as T from 'three'
 import { queue } from '/highway3d/queue.mjs'
 import { finish, model, daylight } from '/highway3d/studio.mjs'
 import { lens } from '/draft4_r3/lens.js'
+import { shoulder } from './shoulder.mjs'
 import { cast } from './cast.mjs'
-import { markers, flash } from './props.mjs'
+import { markers, flash, commuter } from './props.mjs'
 const V = (...p) => new T.Vector3(...p),
   PI = Math.PI
 const json = (p) => fetch(new URL(p, import.meta.url)).then((r) => r.json())
@@ -36,6 +37,7 @@ export async function build(w, fps) {
     ['title', 'score0', 'score1', ...lines.map((_, i) => 'talk' + String(i).padStart(2, '0'))].map(art),
   )
   scene.add(finish(high), q.root)
+  const road = shoulder(high)
   const actor = cast(q, poses, mouth, scene)
   const sign = markers(scene),
     amber = flash(q.van)
@@ -52,10 +54,15 @@ export async function build(w, fps) {
   ctx.imageSmoothingQuality = 'high'
   const shot = Object.fromEntries(shots.map((a) => [a.name, a]))
   const { van, patrol, mint, grass } = q
+  const drivers = [
+    commuter(q.yellow, -0.338, 1.226, 0.04, 0x415867),
+    commuter(q.units[0], -0.42, 1.19, 0.03, 0x44586a),
+    commuter(q.units[1], -0.42, 1.21, 0.03, 0x716359),
+  ]
   function stage(n, u, t) {
     const is = (...l) => l.includes(n)
     // Replay the middle of #4 with the same steering, driver poses and zoom.
-    // The captions in frame() still follow the officer's line in #15.
+    // The captions in frame() still follow the officer's line in #21.
     if (is('replay')) {
       u = 0.21 + 0.68 * u
       t = T.MathUtils.lerp(shot.cross.start, shot.cross.end, u)
@@ -67,53 +74,83 @@ export async function build(w, fps) {
       flow = 0,
       response = 0
     const past = is(
-      'flat',
-      'exit',
       'signal',
       'call',
       'arrive',
       'walk',
-      'shake',
       'stern',
       'excuse',
+      'give',
       'slump',
       'moving',
       'side',
       'check',
       'late',
+      'paper',
       'tears',
       'result',
     )
-    const rolling = is('moving', 'side', 'check', 'late', 'tears', 'result')
+    const rolling = is('moving', 'side', 'check', 'late', 'paper', 'tears', 'result')
+    const approach = is(
+      'glass',
+      'metal',
+      'mirror',
+      'right',
+      'queue',
+      'next',
+      'grip',
+      'middle',
+      'hold',
+      'choose',
+      'tight',
+      'hit',
+      'jolt',
+      'stop',
+    )
+    const rail = road(approach || past)
+    const convoy = [mint, q.yellow, ...q.units, ...q.distantCars, patrol]
+    for (const d of drivers) d.visible = approach || past
+    const elapsed = t - shot.mirror.start
+    const stopAt = 0.41
     if (is('cross', 'replay', 'witness')) {
       const v = is('witness') ? 1 : u
       x += 3 * S(0, 1, v)
       z += 5.79 * v
       yaw = 0.48 * Math.sin(PI * v)
-    } else if (is('pass', 'shock', 'smirk', 'run', 'metal', 'hit', 'jolt', 'stop') || past) {
+    } else if (is('pass', 'shock', 'smirk', 'run') || approach || past) {
       x = 4.76
       if (is('pass')) z = -7.22 + 4.28 * u
       if (is('shock')) z = -2.94 + 2.15 * u
       if (is('smirk')) z = -0.79 + 1.85 * u
       if (is('run')) z = 1.06 + 3.56 * u
-      if (is('metal')) z = 4.62 + 0.56 * u
+      // Shift the origin ten metres down the road for the narrow section.
+      if (approach || past) {
+        flow = -10 + 10 * T.MathUtils.clamp(elapsed / (shot.hold.end - shot.mirror.start), 0, 1)
+        z = -1.8
+      }
+      if (is('glass')) z = -5.38 + 1.46 * u
+      if (is('metal')) z = -3.92 + 0.92 * u
+      if (is('mirror')) z = -3 + 0.94 * u
+      if (is('right')) z -= 0.26 * (1 - Math.min(1, u / 0.31)) ** 2
+      if (is('choose')) z += 1.9 * S(0.55, 1.3, u)
+      if (is('tight')) z = -1.8 + 1.9 * S(0.55, 1.3, 1) + (6.98 - 1.9 * S(0.55, 1.3, 1)) * u
       if (is('hit')) {
         z = 5.18 + 1.36 * u
         flat = 0.09 * S(0.48, 1, u)
       }
       if (is('jolt')) {
-        z = 6.54 + 2.83 * u
+        z = 6.54 + 4.12 * u
         flat = 0.09 + 0.5 * u
       }
       if (is('stop')) {
-        z = 12.03 - 2.66 * (1 - u) ** 2
-        flat = 0.59 + 0.41 * S(0, 0.92, u)
+        z = 12.03 - 1.37 * (1 - Math.min(1, u / stopAt)) ** 2
+        flat = 0.59 + 0.41 * S(0, stopAt, u)
       }
       if (past) {
         z = 12.03
         flat = 1
       }
-      if (is('arrive', 'walk', 'shake', 'stern', 'excuse', 'slump') || rolling) response = 1
+      if (past && !is('signal', 'call')) response = 1
       if (rolling)
         flow = is('moving')
           ? 9.44 + 5.53 * u
@@ -125,7 +162,9 @@ export async function build(w, fps) {
     }
     const sec = t - shot.stop.start
     q.pose({ x, z, yaw, flat, flow, seconds: sec, response })
-    amber((past || is('stop')) && sec % 0.72 < 0.36)
+    const turn = t - shot.right.start - 0.27 * (shot.right.end - shot.right.start)
+    const right = turn >= 0 && t < shot.hold.end - 0.21 && turn % 0.72 < 0.36
+    amber((past || is('stop')) && sec % 0.72 < 0.36, right)
     if (response) patrol.position.z = is('arrive') ? -5.1 - 6.91 * (1 - u) ** 2 : -5.1
     if (is('jolt', 'hit')) q.rig.set(flat, sec, { hazard: false, alert: is('jolt') })
     // The fixed cabin and the driver move together in the dashboard camera.
@@ -135,7 +174,10 @@ export async function build(w, fps) {
     }
     if (is('cross', 'replay')) q.rig.drive.turn(0.17 * Math.cos(PI * u))
     else q.rig.drive.turn(0)
-    const { K, M, P, door, dial, jolt } = actor(n, t, u)
+    const exiting = is('stop') && u >= stopAt
+    const { K, M, P, door, dial, jolt, forms } = exiting
+      ? actor('exit', t, (u - stopAt) / (1 - stopAt))
+      : actor(n, t, u)
     sign.g.visible = past && !is('flat', 'exit')
     sign.animate(t)
     bounce.visible = is('golf')
@@ -169,6 +211,7 @@ export async function build(w, fps) {
       case 'delay':
         return local([0.27, 1.46, 0.82], [-0.392, 1.345, 0.238], 58, 0.57)
       case 'early':
+      case 'middle':
       case 'late': {
         const at = dial.getWorldPosition(V()),
           dir = dial.getWorldDirection(V())
@@ -201,10 +244,47 @@ export async function build(w, fps) {
         return local([-0.719, 1.35, 0.921], [-0.423, 1.398, 0.177], 54, 0.55)
       case 'run':
         return view([5.98, 2.46, 10.2], [4.49, 1.128, 3.14], 54, 0.52, [van], 19)
+      case 'glass':
+        return view([4.47, 1.57, -4.72], [5.12, 0.16, 6.1], 47, 0.48, [], 22, false, 1 + 0.48 * u)
+      case 'mirror':
+        return local([0.02, 1.43, 0.96], [-0.51, 1.36, 0.185], 56, 0.54)
+      case 'right':
+        return view([3.71, 1.73, -8.72], [4.54, 1.03, -4.26], 49, 0.54, [van, ...convoy], 11)
+      case 'queue':
+        return view(
+          [-0.39, 5.45, -4.13],
+          [3.42, 0.87, -1.92],
+          72,
+          0.51,
+          [hazard[0], hazard[2], q.units[0], q.yellow, mint],
+          18,
+        )
+      case 'next':
+        return view([2.96, 3.72, -9.4], [3.57, 1, -2.92], 54, 0.58, [...hazard, ...convoy], 16)
+      case 'grip':
+        return local([0.065, 1.435, 0.94], [-0.416, 1.237, 0.259], 72, 0.49, [
+          K,
+          q.yellow,
+          q.units[0],
+          q.units[10],
+        ])
+      case 'hold':
+        return view(
+          [5.39, 12.4, -8.9],
+          [3.49, 0, -1.31],
+          45,
+          0.5,
+          [hazard[0], hazard[2], q.units[0], q.units[1], q.units[9], q.units[10], q.yellow, mint],
+          22,
+        )
+      case 'choose':
+        return local([0.142, 1.49, 0.881], [-0.427, 1.39, 0.174], 53, 0.56)
+      case 'tight':
+        return view([5.83, 0.427, 9.58], [4.82, 0.56, 5.05], 63, 0.52, [van], 13, false, 1 + 0.1 * u)
       case 'metal':
         return close([5.87, 0.159, 7.994], [5.569, 0.051, 7.535], 47, 0.54, [])
       case 'hit':
-        return view([6.24, 0.21, 8.09], [5.594, 0.151, 7.535], 56, 0.54, [van], 2)
+        return view([5.928, 0.21, 8.23], [5.594, 0.151, 7.535], 56, 0.54, [van], 2)
       case 'jolt':
         return {
           ...local([-0.436, 1.454, 1.047], [-0.434, 1.29, 0.248], 79, 0.47),
@@ -212,11 +292,16 @@ export async function build(w, fps) {
           zoom: 1.06 + 0.05 * u,
         }
       case 'stop':
-        return view([6.19, 2.1, 3.69], [4.56, 0.98, 9.59], 51, 0.55, [van], 12)
-      case 'flat':
-        return close([6.404, 0.229, 13.85], [5.586, 0.24, 13.56], 67, 0.568, [])
-      case 'exit':
-        return view([8.56, 2.58, 10.42], [5.81, 1.109, 12.34], 46, 0.47, [K, ...hazard], 8)
+        return view(
+          [7.09, 3.13, 3.26],
+          [4.97, 1.13, 10.75],
+          55,
+          0.49,
+          [van, K],
+          14,
+          false,
+          1 + 1.34 * S(0.28, 0.84, u),
+        )
       case 'signal':
         return view([5.49, 0.76, -2.01], [5.13, 0.379, -0.32], 54, 0.62, [sign.g, ...hazard], 14)
       case 'call':
@@ -225,8 +310,6 @@ export async function build(w, fps) {
         return view([6.79, 1.75, 0.84], [4.83, 0.95, -6.67], 44, 0.55, [patrol], 16)
       case 'walk':
         return view([11.38, 2.07, 6.56], [8, 1.13, 6.199], 58, 0.52, [grass, K], 9)
-      case 'shake':
-        return view([10.01, 1.68, 5.67], [8.09, 1.374, 7.02], 38, 0.5, [K, hazard[0]], 8)
       case 'stern':
         return close([8.77, 1.65, 6.59], [7.98, 1.479, 5.51], 36, 0.56, [grass])
       case 'excuse':
@@ -242,8 +325,21 @@ export async function build(w, fps) {
           false,
           1 + 0.23 * S(0, 0.82, u),
         )
+      case 'give':
+        return view(
+          [10.02, 1.96, 6.34],
+          [8.05, 1.24, 6.38],
+          53,
+          0.57,
+          [grass, K, forms, ...hazard],
+          8,
+          false,
+          1 + 0.18 * S(0.08, 0.91, u),
+        )
+      case 'paper':
+        return close([8.16, 1.46, 6.782], forms.position.toArray(), 73, 0.6, [K, forms])
       case 'slump':
-        return view([9.96, 1.88, 5.92], [8, 1.19, 6.74], 49, 0.52, [K, grass, hazard[0]], 7)
+        return view([9.96, 1.88, 5.92], [8, 1.19, 6.74], 49, 0.52, [K, grass, forms, hazard[0]], 7)
       case 'moving':
       case 'side': {
         const side = is('side'),
@@ -255,7 +351,7 @@ export async function build(w, fps) {
             side ? [4.85, 1.18, base + 0.62] : [4.5, 1.16, base + 4.12],
             side ? 67 : 77,
             0.53,
-            [van, K, high.getObjectByName('Rail'), high.getObjectByName('Fittings')],
+            [van, K, forms, rail, high.getObjectByName('Fittings')],
             15,
             false,
             1,
@@ -264,7 +360,7 @@ export async function build(w, fps) {
         }
       }
       case 'check':
-        return view([9.12, 1.92, 5.23], [7.94, 1.319, 7.02], 42, 0.51, [K, hazard[0]], 8)
+        return view([9.12, 1.92, 5.23], [7.94, 1.319, 7.02], 42, 0.51, [K, forms, hazard[0]], 8)
       case 'tears':
         return close([7.94, 1.58, 5.91], [8.003, 1.569, 6.995], 42, 0.633)
       case 'result':
@@ -287,7 +383,7 @@ export async function build(w, fps) {
     if (!initial && cached !== s.name && t > first) frame(first, true)
     const { eye, at, fov, cy, dynamic, span, focus, zoom, up, tilt = 0, follow } = stage(s.name, u, t)
     const fresh = cached !== s.name
-    if (fresh || follow || s.name === 'smirk' || s.name === 'jolt') {
+    if (fresh || follow || ['smirk', 'jolt', 'mirror', 'choose'].includes(s.name)) {
       cam.position.fromArray(eye)
       cam.up.copy(up || V(0, 1, 0))
       cam.lookAt(...at)
@@ -320,7 +416,8 @@ export async function build(w, fps) {
       scene.background = sky
     }
     if (r.getContext().isContextLost()) throw Error('WebGL context lost')
-    ctx.drawImage(r.domElement, (w * (1 - zoom)) / 2, y + H * ((1 - zoom) * cy + tilt), w * zoom, H * zoom)
+    const pivot = s.name === 'stop' ? 0.21 : 0.5
+    ctx.drawImage(r.domElement, w * (1 - zoom) * pivot, y + H * ((1 - zoom) * cy + tilt), w * zoom, H * zoom)
     ctx.save()
     ctx.scale(w / 1080, w / 1080)
     ctx.drawImage(header, 0, 0)
@@ -338,7 +435,7 @@ export async function build(w, fps) {
       for (const [j, im] of [card1, card2].entries()) {
         const a = u - 0.32 * j
         if (a < 0) continue
-        const k = 1 + 0.14 * (1 - S(0, 0.046, a))
+        const k = 1 + 0.05 * (1 - S(0, 0.046, a))
         ctx.drawImage(
           im,
           (1080 - im.width * k) / 2,

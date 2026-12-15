@@ -62,12 +62,14 @@ def bake():
         for j, t in enumerate(s["caption"].split("／")):
             line(p, t, s["highlight"], 370 - 300 + j * 67, 60)
         p.save(ART / f"talk{i:02}.png")
-    for i, text in enumerate(["路肩走行は違反", "パンクでゴルフに大遅刻"]):
+    for i, text in enumerate(
+        ["路肩走行 → 列に戻れず → パンク", "ゴルフ遅刻＋反則金9,000円"]
+    ):
         col, bg = ("#d41a24", "#fffaf1") if i == 0 else (WHITE, "#d41a24")
-        p = Image.new("RGBA", ([845, 1010][i], 169), bg)
+        p = Image.new("RGBA", (1010, 169), bg)
         d = ImageDraw.Draw(p)
         d.rectangle((7, 7, p.width - 8, 161), outline=col, width=6)
-        center(d, p.width / 2, 82, text, [104, 84][i], col)
+        center(d, p.width / 2, 82, text, [62, 77][i], col)
         p.rotate([3, -2, 4][i], resample=Image.Resampling.BICUBIC, expand=True).save(
             ART / f"score{i}.png"
         )

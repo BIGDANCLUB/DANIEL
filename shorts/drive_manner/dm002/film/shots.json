@@ -71,163 +71,226 @@
   },
   {
     "n": "8",
+    "name": "glass",
+    "kind": "I",
+    "start": 17.5,
+    "end": 18.52
+  },
+  {
+    "n": "8",
     "name": "metal",
     "kind": "M",
-    "start": 17.5,
-    "end": 18.63
+    "start": 18.52,
+    "end": 19.15
   },
   {
     "n": "9",
-    "name": "hit",
-    "kind": "M",
-    "start": 18.63,
-    "end": 19.7
+    "name": "mirror",
+    "kind": "F",
+    "start": 19.15,
+    "end": 19.84
+  },
+  {
+    "n": "9",
+    "name": "right",
+    "kind": "W",
+    "start": 19.84,
+    "end": 20.71
   },
   {
     "n": "10",
-    "name": "jolt",
+    "name": "queue",
+    "kind": "W",
+    "start": 20.71,
+    "end": 22.07
+  },
+  {
+    "n": "11",
+    "name": "next",
+    "kind": "W",
+    "start": 22.07,
+    "end": 22.94
+  },
+  {
+    "n": "11",
+    "name": "grip",
     "kind": "F",
-    "start": 19.7,
-    "end": 21.32
-  },
-  {
-    "n": "11",
-    "name": "stop",
-    "kind": "W",
-    "start": 21.32,
-    "end": 22.74
-  },
-  {
-    "n": "11",
-    "name": "flat",
-    "kind": "M",
-    "start": 22.74,
-    "end": 23.73
-  },
-  {
-    "n": "11a",
-    "name": "exit",
-    "kind": "W",
-    "start": 23.73,
-    "end": 25.29
-  },
-  {
-    "n": "11b",
-    "name": "signal",
-    "kind": "W",
-    "start": 25.29,
-    "end": 26.79
-  },
-  {
-    "n": "11c",
-    "name": "call",
-    "kind": "W",
-    "start": 26.79,
-    "end": 28.31
+    "start": 22.94,
+    "end": 24.15
   },
   {
     "n": "12",
-    "name": "arrive",
-    "kind": "W",
-    "start": 28.31,
-    "end": 29.73
+    "name": "middle",
+    "kind": "M",
+    "start": 24.15,
+    "end": 24.83
   },
   {
-    "n": "12a",
-    "name": "walk",
-    "kind": "W",
-    "start": 29.73,
-    "end": 30.79
-  },
-  {
-    "n": "12b",
-    "name": "shake",
-    "kind": "W",
-    "start": 30.79,
-    "end": 31.9
+    "n": "12",
+    "name": "hold",
+    "kind": "H",
+    "start": 24.83,
+    "end": 26.1
   },
   {
     "n": "13",
-    "name": "stern",
+    "name": "choose",
     "kind": "F",
-    "start": 31.9,
-    "end": 33.5
+    "start": 26.1,
+    "end": 28.1
   },
   {
     "n": "14",
-    "name": "excuse",
+    "name": "tight",
     "kind": "W",
-    "start": 33.5,
-    "end": 35.01
+    "start": 28.1,
+    "end": 29.53
   },
   {
     "n": "15",
-    "name": "replay",
-    "kind": "H",
-    "start": 35.01,
-    "end": 35.76
-  },
-  {
-    "n": "15",
-    "name": "witness",
-    "kind": "W",
-    "start": 35.76,
-    "end": 36.72
+    "name": "hit",
+    "kind": "M",
+    "start": 29.53,
+    "end": 30.48
   },
   {
     "n": "16",
+    "name": "jolt",
+    "kind": "F",
+    "start": 30.48,
+    "end": 32.95
+  },
+  {
+    "n": "17",
+    "name": "stop",
+    "kind": "W",
+    "start": 32.95,
+    "end": 35.51
+  },
+  {
+    "n": "17",
+    "name": "signal",
+    "kind": "W",
+    "start": 35.51,
+    "end": 36.64
+  },
+  {
+    "n": "17",
+    "name": "call",
+    "kind": "W",
+    "start": 36.64,
+    "end": 37.87
+  },
+  {
+    "n": "18",
+    "name": "arrive",
+    "kind": "W",
+    "start": 37.87,
+    "end": 38.88
+  },
+  {
+    "n": "18",
+    "name": "walk",
+    "kind": "W",
+    "start": 38.88,
+    "end": 39.94
+  },
+  {
+    "n": "19",
+    "name": "stern",
+    "kind": "F",
+    "start": 39.94,
+    "end": 41.48
+  },
+  {
+    "n": "20",
+    "name": "excuse",
+    "kind": "W",
+    "start": 41.48,
+    "end": 43.27
+  },
+  {
+    "n": "21",
+    "name": "replay",
+    "kind": "H",
+    "start": 43.27,
+    "end": 44.0
+  },
+  {
+    "n": "21",
+    "name": "witness",
+    "kind": "W",
+    "start": 44.0,
+    "end": 44.93
+  },
+  {
+    "n": "22",
+    "name": "give",
+    "kind": "W",
+    "start": 44.93,
+    "end": 46.93
+  },
+  {
+    "n": "23",
     "name": "slump",
     "kind": "W",
-    "start": 36.72,
-    "end": 37.54
+    "start": 46.93,
+    "end": 47.74
   },
   {
-    "n": "17",
+    "n": "24",
     "name": "moving",
     "kind": "I",
-    "start": 37.54,
-    "end": 38.98
+    "start": 47.74,
+    "end": 49.18
   },
   {
-    "n": "17",
+    "n": "24",
     "name": "side",
     "kind": "I",
-    "start": 38.98,
-    "end": 40.11
+    "start": 49.18,
+    "end": 50.31
   },
   {
-    "n": "18",
+    "n": "25",
     "name": "check",
     "kind": "W",
-    "start": 40.11,
-    "end": 40.98
+    "start": 50.31,
+    "end": 51.25
   },
   {
-    "n": "18",
+    "n": "25",
     "name": "late",
     "kind": "M",
-    "start": 40.98,
-    "end": 41.87
+    "start": 51.25,
+    "end": 51.95
   },
   {
-    "n": "18",
+    "n": "25",
+    "name": "paper",
+    "kind": "M",
+    "start": 51.95,
+    "end": 52.61
+  },
+  {
+    "n": "25",
     "name": "tears",
     "kind": "F",
-    "start": 41.87,
-    "end": 42.91
+    "start": 52.61,
+    "end": 53.65
   },
   {
     "n": "札",
     "name": "result",
     "kind": "H",
-    "start": 42.91,
-    "end": 45.91
+    "start": 53.65,
+    "end": 57.15
   },
   {
-    "n": "19",
+    "n": "26",
     "name": "loop",
     "kind": "H",
-    "start": 45.91,
-    "end": 47.0
+    "start": 57.15,
+    "end": 58.06666666666667
   }
 ]

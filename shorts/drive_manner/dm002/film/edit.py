@@ -8,7 +8,7 @@ work = Path(".work")
 work.mkdir(exist_ok=True)
 source = Path("../audio")
 lines = json.loads((source / "lines.json").read_text())
-script = Path("../script_v2.md").read_text()
+script = Path("../script_v3.md").read_text()
 # Emphasis, line break after the literal prefix, and spoken reading.
 readings = """全然 チッ、 ちっ/ぜんぜんすすまねえ
 ゴルフ ゴルフ、 ごるふ/おくれちまう
@@ -16,15 +16,19 @@ readings = """全然 チッ、 ちっ/ぜんぜんすすまねえ
 路肩 えっ、そこ えっそこ/ろかたですよ
 お先 - じゃおさきい
 待って - まってられるかよ
-なんだ - ななんだ
+落ちてる げっ、なんか げっなんか/おちてる
+入れて ちょっと ちょっと/いれてくれよ
+入れ また また/はいれねえのかよ
+よけられる これ、 これ/よけられるだろ
 パンク パンク… ぱんく/うそだろ
 おけが - おけがわ
 路肩 路肩を ろかたお/はしっていましたね
-パンク パンクで ぱんくで/よっただけっす
+破片 破片を はへんお/よけただけっす
 見てました その前から、 そのまえから/みてましたよ
+反則金 こちら、 こちら/はんそくきんのしょるいです
 はい - はい
 路肩 あ、さっきの あさっきの/ろかたのくるま
-間に合わねぇ ゴルフ… ごるふ/まにあわねえ""".splitlines()
+反則金 遅刻だし、 ちこくだし/はんそくきんまで""".splitlines()
 kana = dict(
     zip(
         "あいうえおかきくけこがぎぐげごさしすせそざじずぜぞたちつてとだぢづでどなにぬねのはひふへほばびぶべぼぱぴぷぺぽまみむめもらりるれろやゆよわんっ",
@@ -53,44 +57,48 @@ layout = {
     "5": "Ipass Fshock",
     "6": "Fsmirk",
     "7": "Wrun",
-    "8": "Mmetal",
-    "9": "Mhit",
-    "10": "Fjolt",
-    "11": "Wstop Mflat",
-    "11a": "Wexit",
-    "11b": "Wsignal",
-    "11c": "Wcall",
-    "12": "Warrive",
-    "12a": "Wwalk",
-    "12b": "Wshake",
-    "13": "Fstern",
-    "14": "Wexcuse",
-    "15": "Hreplay Wwitness",
-    "16": "Wslump",
-    "17": "Imoving Iside",
-    "18": "Wcheck Mlate Ftears",
+    "8": "Iglass Mmetal",
+    "9": "Fmirror Wright",
+    "10": "Wqueue",
+    "11": "Wnext Fgrip",
+    "12": "Mmiddle Hhold",
+    "13": "Fchoose",
+    "14": "Wtight",
+    "15": "Mhit",
+    "16": "Fjolt",
+    "17": "Wstop Wsignal Wcall",
+    "18": "Warrive Wwalk",
+    "19": "Fstern",
+    "20": "Wexcuse",
+    "21": "Hreplay Wwitness",
+    "22": "Wgive",
+    "23": "Wslump",
+    "24": "Imoving Iside",
+    "25": "Wcheck Mlate Mpaper Ftears",
     "札": "Hresult",
-    "19": "Hloop",
+    "26": "Hloop",
 }
 fractions = {
     "1": [0.54],
     "5": [0.54],
-    "11": [0.59],
-    "15": [0.44],
-    "17": [0.56],
-    "18": [0.31, 0.63],
+    "8": [0.62],
+    "9": [0.44],
+    "11": [0.42],
+    "12": [0.35],
+    "17": [0.52, 0.75],
+    "21": [0.44],
+    "24": [0.56],
+    "25": [0.28, 0.49, 0.69],
 }
 beats = {
     "0": 141,
     "4": 151,
-    "8": 113,
-    "9": 107,
-    "11a": 156,
-    "11b": 150,
-    "11c": 152,
-    "12": 142,
-    "12b": 111,
-    "19": 103,
+    "10": 136,
+    "12": 195,
+    "14": 143,
+    "15": 95,
+    "17": 492,
+    "26": 89,
 }
 rows = {}
 samples = []
@@ -110,6 +118,8 @@ for line, spec in zip(lines, readings, strict=True):
         np.mean(np.pad(x, (0, (-len(x)) % 240)).reshape(-1, 240) ** 2, axis=1)
     )
     active = np.flatnonzero(vol > 10 ** (-45 / 20))
+    if not len(active):
+        raise ValueError(f"#{n} の WAV に声が見つかりません")
     a, b = int(active[0]), int(active[-1]) + 1
     v = vol[a:b]
     data = np.pad(x[a * 240 : b * 240], (0, max(0, b * 240 - len(x))))
@@ -133,7 +143,9 @@ for line, spec in zip(lines, readings, strict=True):
         caption=text,
         highlight=title,
         trim=[a, b],
-        temporary=line["model"] == "gemini-2.5-pro-preview-tts",
+        temporary=line.get(
+            "temporary", line.get("model") == "gemini-2.5-pro-preview-tts"
+        ),
         reveal=reveal,
         mouth=[
             [phon[min(int(p * len(phon)), len(phon) - 1)], round(float(g), 3)]
@@ -141,6 +153,43 @@ for line, spec in zip(lines, readings, strict=True):
         ],
     )
 assert list(rows) == [k for k in layout if k not in beats and k != "札"]
+# Longer takes can borrow time from pauses and action without stretching a WAV.
+pads = {"1": 10, "5": 10, "9": 7, "16": 6, "18": 111}
+gaps = dict.fromkeys(rows, 21)
+gaps.update({"19": 13, "20": 12, "21": 16, "23": 28})
+beats["札"] = 350
+excess = (
+    sum(len(r["mouth"]) for r in rows.values())
+    + sum(pads.values())
+    + sum(gaps.values())
+    + sum(beats.values())
+    - 5900
+)
+for group, floors in [
+    (gaps, dict.fromkeys(rows, 10)),
+    (
+        beats,
+        {
+            "0": 77,
+            "4": 103,
+            "10": 90,
+            "12": 148,
+            "14": 98,
+            "15": 69,
+            "17": 382,
+            "札": 284,
+            "26": 53,
+        },
+    ),
+    (pads, {"1": 4, "5": 4, "9": 0, "16": 0, "18": 83}),
+]:
+    while excess > 0 and any(group[k] > low for k, low in floors.items()):
+        for k, low in floors.items():
+            if group[k] > low and excess > 0:
+                group[k] -= 1
+                excess -= 1
+if excess > 0:
+    raise ValueError(f"声をそのまま使うと59秒を{excess / 100:.2f}秒超えます")
 np.savez(work / "voices.npz", *samples)
 shots = []
 clock = 0
@@ -160,10 +209,12 @@ for n in list(layout)[:-2]:
         scene(n, beats[n])
         continue
     row = rows[n]
-    pad = 10 if n in ("1", "5", "10", "12a", "13") else 0
-    gap = 9 if n in ("13", "14") else 21
-    if n == "16":
-        gap = 29
+    pad = pads.get(n, 0)
+    gap = gaps[n]
+    if n == "18":
+        fractions[n] = [
+            1 - (len(row["mouth"]) + gap + 10) / (pad + len(row["mouth"]) + gap)
+        ]
     t = clock + pad
     frames = row.pop("mouth")
     for j, (v, a) in enumerate(frames):
@@ -173,8 +224,8 @@ for n in list(layout)[:-2]:
     row.update(n=n, start=t / 100, end=(t + len(frames)) / 100)
     scene(n, pad + len(frames) + gap)
 # Readable end cards also absorb minor differences between alternate takes.
-scene("札", max(300, round(4550 - clock - beats["19"])))
-scene("19", beats["19"])
+scene("札", max(beats["札"], 4550 - clock - beats["26"]))
+scene("26", beats["26"])
 duration = int(np.ceil(clock * 0.15)) / 15
 assert 45 <= duration <= 59, duration
 shots[-1]["end"] = duration

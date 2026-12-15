@@ -41,7 +41,38 @@ function chin(bone, h, watch = false) {
       bone('left' + finger + j).rotation.set(0, 0, -[0.83, 1.28, 0.84][i])
   }
 }
-import { watch, phone } from './props.mjs'
+import { watch, phone, documents } from './props.mjs'
+// Aim each wrist at one end of the packet. Work on the raw skeleton
+// after the officer's sampled animation has positioned the shoulders.
+function reach(joint, side, target, lift) {
+  const sign = side === 'left' ? 1 : -1
+  const nodes = ['UpperArm', 'LowerArm', 'Hand'].map((k) => joint(side + k))
+  const rest = nodes.map((o) => o.quaternion.clone())
+  const [p, e, w] = nodes.map((o) => o.getWorldPosition(V()))
+  const a = e.distanceTo(p),
+    b = w.distanceTo(e)
+  const d = target
+    .clone()
+    .sub(p)
+    .clampLength(0.06, a + b - 0.001)
+  const l = d.length(),
+    f = (a * a + l * l - b * b) / (2 * l)
+  const axis = d.clone().normalize()
+  const pole = V(0.58, -1, 0)
+  const arm = pole
+    .addScaledVector(axis, -pole.dot(axis))
+    .setLength(Math.sqrt(Math.max(0, a * a - f * f)))
+    .addScaledVector(axis, f)
+  const directions = [arm, d.sub(arm), V(-0.24, 0.07, sign)]
+  nodes.forEach((o, i) => {
+    const x = directions[i].clone().normalize().multiplyScalar(sign)
+    const z = V(-0.72, 0.74, 0.05)
+    const y = z.clone().cross(x).normalize()
+    const q = Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, x.clone().cross(y)))
+    o.quaternion.copy(o.parent.getWorldQuaternion(Q()).invert().multiply(q))
+  })
+  nodes.forEach((o, i) => o.quaternion.slerp(rest[i], 1 - lift))
+}
 function expressions(actor) {
   const parts = []
   actor.traverse((o) => {
@@ -69,7 +100,9 @@ export function cast(q, poses, mouth, scene) {
   const kanFace = expressions(K),
     minFace = expressions(M)
   const early = watch(bone('leftLowerArm'), 10),
+    middle = watch(bone('leftLowerArm'), 18),
     late = watch(bone('leftLowerArm'), 45)
+  const forms = documents(scene)
   const cell = phone()
   K.add(cell)
   const seat = K.position.clone()
@@ -129,7 +162,8 @@ export function cast(q, poses, mouth, scene) {
       'call',
       'arrive',
       'walk',
-      'shake',
+      'give',
+      'paper',
       'stern',
       'excuse',
       'slump',
@@ -140,10 +174,22 @@ export function cast(q, poses, mouth, scene) {
       'moving',
       'side',
     )
-    const waiting = is('check', 'late', 'tears', 'result', 'moving', 'side')
-    const talk = is('walk', 'shake', 'stern', 'excuse', 'slump')
+    const waiting = is('check', 'late', 'paper', 'tears', 'result', 'moving', 'side')
+    const talk = is('walk', 'give', 'stern', 'excuse', 'slump')
     const jolt = is('jolt') ? sin(u * 23) * exp(-5 * u) : 0
     const Kinside = is(
+      'glass',
+      'metal',
+      'mirror',
+      'right',
+      'queue',
+      'next',
+      'grip',
+      'middle',
+      'hold',
+      'choose',
+      'tight',
+      'hit',
       'delay',
       'early',
       'scheme',
@@ -161,7 +207,19 @@ export function cast(q, poses, mouth, scene) {
     ;(out ? scene : q.rig.body).add(K)
     K.visible = Kinside || out
     q.kanamori.seatbelt.visible = Kinside
-    M.visible = q.minase.seatbelt.visible = is('shock', 'cross', 'replay', 'jam', 'loop', 'result', 'run')
+    M.visible = q.minase.seatbelt.visible = is(
+      'hold',
+      'queue',
+      'next',
+      'tight',
+      'shock',
+      'cross',
+      'replay',
+      'jam',
+      'loop',
+      'result',
+      'run',
+    )
     const mh = M.getObjectByName('head')
     mh.rotation.set(-0.062 * sin(4 * u), is('shock') ? 0.47 - 0.3 * S(0.54, 1, u) : 0, 0.04)
     minFace(
@@ -204,13 +262,14 @@ export function cast(q, poses, mouth, scene) {
     const beat = 0.026 * sin(9 * t) + 0.018 * sin(4 * t)
     const face = { blink: blink(u, 0.29) }
     cell.visible = is('call', 'arrive')
-    early.visible = !out
+    middle.visible = is('middle', 'grip', 'hold', 'choose', 'jolt')
+    early.visible = !out && !middle.visible
     late.visible = waiting
     const door = q.van.getObjectByName('Door_L')
     door.rotation.y = 0
     if (!out) {
       const scheme = is('scheme') ? S(0.14, 0.55, u) : 0
-      const look = is('early') ? 1 : is('delay') ? S(0.38, 0.88, u) : 0
+      const look = is('early', 'middle') ? 1 : is('delay') ? S(0.38, 0.88, u) : 0
       if (look) wrist(look)
       head.rotation.set(
         0.46 * look + beat - 0.134 * scheme + 0.109 * jolt - (is('smirk') ? 0.15 * sin(u * PI) : 0),
@@ -222,6 +281,35 @@ export function cast(q, poses, mouth, scene) {
       face.angry = is('delay', 'early') ? 0.96 : is('scheme') ? 0.65 * (1 - scheme) : 0
       face.happy = is('smirk', 'run') ? 0.98 : scheme * 0.98
       face.surprised = is('jolt', 'stop') ? 0.96 : 0
+      if (is('mirror')) {
+        head.rotation.y = -0.49 * S(0, 0.59, u)
+        head.rotation.x = 0.06 + beat
+        face.lookRight = 0.94
+        face.sad = 0.72
+      }
+      if (is('grip')) {
+        face.angry = 0.96
+        head.rotation.y = -0.21 * (1 - S(0.38, 0.88, u))
+        head.rotation.x = 0.085 + 0.074 * sin(PI * u)
+        const loosen = Math.sin(Math.PI * S(0.11, 0.79, u))
+        bone('rightHand').rotation.z += 0.14 * loosen
+        bone('leftHand').rotation.z -= 0.12 * loosen
+        for (const finger of ['Index', 'Middle', 'Ring', 'Little'])
+          for (const [i, part] of ['Proximal', 'Intermediate', 'Distal'].entries())
+            for (const [side, dir] of [
+              ['left', 1],
+              ['right', -1],
+            ])
+              bone(side + finger + part).rotation.z += dir * [0.26, 0.43, 0.35][i] * loosen
+      }
+      if (is('choose')) {
+        const glance = S(0.06, 0.32, u) - S(0.43, 0.76, u)
+        head.rotation.set(0.135 + beat - 0.16 * S(0.62, 0.98, u), 0.38 * glance, -0.047 * glance)
+        face.lookLeft = 0.94 * glance
+        face.lookDown = 0.38
+        face.sad = 0.75 * (1 - S(0.39, 0.75, u))
+        face.angry = 0.51 * S(0.47, 0.89, u)
+      }
       if (is('jolt')) face.blink = blink(u, 0.085)
     } else {
       K.position.set(8.05, 0.009, 7.02)
@@ -232,8 +320,12 @@ export function cast(q, poses, mouth, scene) {
         const out = S(0.08, 0.84, u),
           rise = S(0.39, 0.91, u)
         yaw = 1.69 + 1.08 * S(0.58, 0.99, u)
-        door.rotation.y = -0.55 - 0.034 * S(0, 0.44, u)
-        K.position.set(5.54 + 0.49 * out, -0.205 * (1 - rise), 12.28 - 0.26 * out - 0.354 * S(0.48, 0.96, u))
+        door.rotation.y = -0.584 * S(0, 0.245, u)
+        K.position.set(
+          5.54 + 0.49 * out - 0.49 * (1 - S(0.02, 0.27, u)),
+          -0.205 * (1 - rise),
+          12.28 - 0.26 * out - 0.354 * S(0.48, 0.96, u),
+        )
         spine.rotation.x = 0.32 * (1 - rise)
         head.rotation.set(0.082, -0.42 + 0.98 * S(0.1, 0.65, u), 0)
         for (const [side, sign] of [
@@ -251,10 +343,6 @@ export function cast(q, poses, mouth, scene) {
         yaw = 1.69
         head.rotation.set(0.069 + beat, 0.032, -0.015)
         call()
-      }
-      if (is('shake')) {
-        head.rotation.y = 0.37 * sin(PI * 4 * u) * sin(PI * u)
-        face.surprised = 0.42
       }
       if (is('excuse')) {
         const recoil = sin(PI * S(0, 0.55, u))
@@ -309,8 +397,41 @@ export function cast(q, poses, mouth, scene) {
         K.position.y += 0.002 - floor
       }
     }
+    forms.visible = is('give', 'slump') || waiting
+    if (forms.visible) {
+      const giving = is('give')
+      const take = giving ? S(0.54, 0.96, u) : 1
+      const offer = giving ? S(0.03, 0.55, u) : 1
+      const inspect = is('paper') ? S(0, 0.73, u) : 0
+      if (!waiting) {
+        q.grass.position.z = 5.84
+        K.position.z = 6.9
+      }
+      const center = forms.position.set(
+        waiting ? 8.12 : 8.19,
+        1.16 + 0.095 * offer - 0.105 * take + 0.06 * inspect,
+        (waiting ? 6.31 : 6.14) + 0.22 * offer + 0.144 * take,
+      )
+      forms.rotation.set(-1.12 + 0.27 * take, 0.42 - 0.35 * take, -0.18 + 0.13 * take, 'YXZ')
+      if (giving) {
+        const raw = (k) => P.gltf.userData.vrm.humanoid.getRawBoneNode(k)
+        reach(raw, 'left', V(8.18, center.y - 0.003, center.z - 0.188), 1 - S(0.54, 0.83, u))
+        head.rotation.x = 0.14 + 0.18 * offer
+        face.lookDown = offer
+      }
+      if (is('paper')) {
+        face.lookDown = 1
+        head.rotation.x = 0.42
+      }
+      reach(
+        bone,
+        'right',
+        V(center.x + 0.066, center.y - 0.084, center.z + 0.168),
+        giving ? S(0.13, 0.53, u) : 1,
+      )
+    }
     kanFace(face, lips('kanamori', t))
-    return { K, M, P, door, dial: out ? late : early, jolt }
+    return { K, M, P, door, dial: out ? late : middle.visible ? middle : early, jolt, forms }
   }
   return pose
 }

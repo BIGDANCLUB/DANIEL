@@ -19,7 +19,7 @@ for i, line in enumerate(lines):
     x = voices[f"arr_{i}"]
     # Match active speech levels, retain the quieter mutter and loud outburst.
     blocks = np.mean(x.reshape(-1, 240) ** 2, axis=1)
-    gain = {"1": 0.104, "16": 0.095, "10": 0.123}.get(line["n"], 0.116)
+    gain = {"1": 0.104, "23": 0.095, "8": 0.123}.get(line["n"], 0.116)
     x = x * gain / np.sqrt(np.mean(blocks[blocks > 0.00014]))
     a = round(line["start"] * R)
     speech[a : a + len(x)] = x
@@ -39,7 +39,9 @@ def air(rate):
 
 t = np.arange(len(ambience)) / R
 inside = np.zeros_like(t)
-for name in "delay early scheme golf pass shock smirk jolt moving side".split():
+for (
+    name
+) in "delay early scheme golf pass shock smirk glass mirror grip middle choose jolt moving side".split():
     a, b = (shots[name][key] for key in ["start", "end"])
     inside += np.clip((t - a + 0.05) * 10, 0, 1) - np.clip((t - b + 0.05) * 10, 0, 1)
 road = air(540) * 0.008 + air(240) * 0.0095 + air(3200) * 0.0032
@@ -165,29 +167,39 @@ for name in (
     cue(name, 0, "roll", 0.032 if name in ("pass", "run", "replay") else 0.044)
 for name in ("jam", "cross", "pass", "stop", "loop"):
     cue(name, 0, "engine", 0.029 if name != "pass" else 0.017, pitch=0.78)
-for name in ("early", "late"):
+for name in ("early", "middle", "late"):
     cue(name, 0.1, "click", 0.068, 0.102)
     cue(name, 0.69, "click", 0.056, 0.093, pitch=0.91)
 cue("golf", 0.16, "metal", 0.021, 0.32, pan=0.18, pitch=1.82)
 cue("cross", 0.2, "relay", 0.061, 0.105)
 cue("run", 0.45, "tread", 0.049, 0.17)
-cue("metal", 0.21, "roll", 0.043)
+cue("glass", 0, "roll", 0.031)
+cue("tight", 0, "roll", 0.043)
+turn = shots["right"]
+start = turn["start"] + 0.27 * (turn["end"] - turn["start"])
+for j, at in enumerate(np.arange(start, shots["hold"]["end"] - 0.21, 0.36)):
+    sound(at, 0.106, "relay", 0.076, pan=0.16, pitch=1 if j % 2 == 0 else 0.83)
+for name in ("queue", "next", "hold"):
+    cue(name, 0, "roll", 0.049, pan=0.18)
+cue("grip", 0.36, "whoosh", 0.024, 0.37)
+cue("give", 0.47, "whoosh", 0.022, 0.42, pitch=1.6)
+cue("paper", 0.03, "whoosh", 0.023, 0.32)
 cue("hit", 0.347, "metal", 0.15, 0.42)
 cue("hit", 0.374, "door", 0.143, 0.28)
 cue("hit", 0.47, "air", 0.08, 1.19)
 cue("jolt", 0.03, "tread", 0.082, 0.18)
-cue("flat", 0, "air", 0.049)
+
 for t0 in np.arange(shots["stop"]["start"], shots["call"]["start"], 0.36):
     sound(t0, 0.123, "relay", 0.069 if t0 < shots["signal"]["start"] else 0.034)
-cue("exit", 0.04, "door", 0.073, 0.25)
-cue("exit", 0.72, "step", 0.071, 0.25)
+cue("stop", 0.41, "door", 0.073, 0.25)
+cue("stop", 0.84, "step", 0.071, 0.25)
 cue("signal", 0.02, "air", 0.047)
 cue("signal", 0.28, "whoosh", 0.052)
 cue("call", 0.11, "ring", 0.049, 0.91)
 cue("arrive", 0.01, "siren", 0.072)
 cue("walk", 0.12, "step", 0.056, 0.2)
 cue("walk", 0.62, "step", 0.049, 0.21)
-cue("shake", 0.05, "whoosh", 0.031)
+
 cue("witness", 0.02, "door", 0.056, 0.35, pitch=0.82)
 cue("moving", 0.57, "tread", 0.057, 0.147)
 cue("side", 0.1, "roll", 0.034)

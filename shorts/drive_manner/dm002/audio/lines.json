@@ -1,0 +1,152 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "チッ、全然進まねぇ…",
+  "tone": "いらいら、独り言",
+  "file": "lines/01_kanamori.wav",
+  "sec": 3.38
+ },
+ {
+  "n": "02",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ゴルフ、遅れちまう！",
+  "tone": "あせって",
+  "file": "lines/02_kanamori.wav",
+  "sec": 2.53
+ },
+ {
+  "n": "03",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "路肩、空いてんじゃん",
+  "tone": "にやりと悪だくみ",
+  "file": "lines/03_kanamori.wav",
+  "sec": 2.5
+ },
+ {
+  "n": "05",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "えっ、そこ路肩ですよ！？",
+  "tone": "おどろいて、思わず独り言",
+  "file": "lines/05_minase.wav",
+  "sec": 2.27
+ },
+ {
+  "n": "06",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "じゃ、お先〜",
+  "tone": "前を向いたまま、得意げな独り言",
+  "file": "lines/06_kanamori.wav",
+  "sec": 1.731
+ },
+ {
+  "n": "07",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "待ってられるかよ",
+  "tone": "得意げに",
+  "file": "lines/07_kanamori.wav",
+  "sec": 2.171
+ },
+ {
+  "n": "10",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "な、なんだ！？",
+  "tone": "あせって",
+  "file": "lines/10_kanamori.wav",
+  "sec": 1.851
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "パンク…うそだろ…",
+  "tone": "ぼうぜんとして",
+  "file": "lines/11_kanamori.wav",
+  "sec": 2.611
+ },
+ {
+  "n": "12a",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "おけがは？",
+  "tone": "相手を気づかい、語尾を上げてやさしく問いかける（質問だと分かるように）",
+  "file": "lines/12a_police.wav",
+  "sec": 1.331
+ },
+ {
+  "n": "13",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "路肩を走っていましたね",
+  "tone": "ていねいだが、きっぱり",
+  "file": "lines/13_police.wav",
+  "sec": 1.811
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "パンクで寄っただけっす！",
+  "tone": "あわてて言いわけ",
+  "file": "lines/14_kanamori.wav",
+  "sec": 1.811
+ },
+ {
+  "n": "15",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "その前から、見てましたよ",
+  "tone": "冷静に、言いのがれを許さない",
+  "file": "lines/15_police.wav",
+  "sec": 1.931
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "…はい",
+  "tone": "しょんぼりと、小さく",
+  "file": "lines/16_kanamori.wav",
+  "sec": 1.091
+ },
+ {
+  "n": "17",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あ、さっきの路肩の車…",
+  "tone": "気づいて、少しあきれて",
+  "file": "lines/17_minase.wav",
+  "sec": 2.771
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ゴルフ…間に合わねぇ…",
+  "tone": "泣き声で、情けなく",
+  "file": "lines/18_kanamori.wav",
+  "sec": 3.091
+ }
+]

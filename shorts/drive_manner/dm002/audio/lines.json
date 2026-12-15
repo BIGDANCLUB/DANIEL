@@ -60,93 +60,133 @@
   "sec": 2.171
  },
  {
-  "n": "10",
+  "n": "08",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "な、なんだ！？",
-  "tone": "あせって",
-  "file": "lines/10_kanamori.wav",
-  "sec": 1.851
+  "text": "げっ、なんか落ちてる！",
+  "tone": "あわてて",
+  "file": "lines/08_kanamori.wav",
+  "sec": 1.811
+ },
+ {
+  "n": "09",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ちょっと入れてくれよ…",
+  "tone": "弱気に、独り言",
+  "file": "lines/09_kanamori.wav",
+  "sec": 2.011
  },
  {
   "n": "11",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "パンク…うそだろ…",
-  "tone": "ぼうぜんとして",
+  "text": "また入れねぇのかよ…",
+  "tone": "いらいらして、独り言",
   "file": "lines/11_kanamori.wav",
-  "sec": 2.611
- },
- {
-  "n": "12a",
-  "who": "police",
-  "voice": "Schedar",
-  "model": "gemini-2.5-pro-preview-tts",
-  "text": "おけがは？",
-  "tone": "相手を気づかい、語尾を上げてやさしく問いかける（質問だと分かるように）",
-  "file": "lines/12a_police.wav",
-  "sec": 1.331
+  "sec": 2.331
  },
  {
   "n": "13",
-  "who": "police",
-  "voice": "Schedar",
-  "model": "gemini-2.5-pro-preview-tts",
-  "text": "路肩を走っていましたね",
-  "tone": "ていねいだが、きっぱり",
-  "file": "lines/13_police.wav",
-  "sec": 1.811
- },
- {
-  "n": "14",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "パンクで寄っただけっす！",
-  "tone": "あわてて言いわけ",
-  "file": "lines/14_kanamori.wav",
-  "sec": 1.811
- },
- {
-  "n": "15",
-  "who": "police",
-  "voice": "Schedar",
-  "model": "gemini-2.5-pro-preview-tts",
-  "text": "その前から、見てましたよ",
-  "tone": "冷静に、言いのがれを許さない",
-  "file": "lines/15_police.wav",
-  "sec": 1.931
+  "text": "これ、よけられるだろ…",
+  "tone": "強がって、独り言",
+  "file": "lines/13_kanamori.wav",
+  "sec": 2.411
  },
  {
   "n": "16",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-2.5-pro-preview-tts",
+  "text": "パンク…うそだろ…",
+  "tone": "ぼうぜんとして",
+  "file": "lines/16_kanamori.wav",
+  "sec": 2.611
+ },
+ {
+  "n": "18",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "おけがは？",
+  "tone": "相手を気づかい、語尾を上げてやさしく問いかける（質問だと分かるように）",
+  "file": "lines/18_police.wav",
+  "sec": 1.331
+ },
+ {
+  "n": "19",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "路肩を走っていましたね",
+  "tone": "ていねいだが、きっぱり",
+  "file": "lines/19_police.wav",
+  "sec": 1.811
+ },
+ {
+  "n": "20",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "破片をよけただけっす！",
+  "tone": "あわてて言いわけ",
+  "file": "lines/20_kanamori.wav",
+  "sec": 2.051
+ },
+ {
+  "n": "21",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "その前から、見てましたよ",
+  "tone": "冷静に、言いのがれを許さない",
+  "file": "lines/21_police.wav",
+  "sec": 1.931
+ },
+ {
+  "n": "22",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "こちら、反則金の書類です",
+  "tone": "事務的に、ていねいに",
+  "file": "lines/22_police.wav",
+  "sec": 2.291
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
   "text": "…はい",
   "tone": "しょんぼりと、小さく",
-  "file": "lines/16_kanamori.wav",
+  "file": "lines/23_kanamori.wav",
   "sec": 1.091
  },
  {
-  "n": "17",
+  "n": "24",
   "who": "minase",
   "voice": "Leda",
   "model": "gemini-2.5-pro-preview-tts",
   "text": "あ、さっきの路肩の車…",
   "tone": "気づいて、少しあきれて",
-  "file": "lines/17_minase.wav",
+  "file": "lines/24_minase.wav",
   "sec": 2.771
  },
  {
-  "n": "18",
+  "n": "25",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "ゴルフ…間に合わねぇ…",
+  "text": "遅刻だし、反則金まで…",
   "tone": "泣き声で、情けなく",
-  "file": "lines/18_kanamori.wav",
-  "sec": 3.091
+  "file": "lines/25_kanamori.wav",
+  "sec": 3.571
  }
 ]

@@ -10,7 +10,7 @@ Even a plain wooden hutch, once you set a rabbit inside, is already a rabbit hom
 
 From a wobbly little dance on wire to a midair twist in the garden, follow one rabbit through seven fixes. When her new room looks perfect, take a closer look at the water bowl. Can you spot what we missed?
 
-This is a simplified animation. Space sizes are minimums, and bigger is better. Rabbits should be neutered before they share a home, and new partners need a slow introduction.
+This is a simplified animation. Rabbits need far more room than a hutch alone, and bigger is always better. Rabbits should be neutered before they share a home, and new partners need a slow introduction.
 
 Watch more cozy builds with Paws & Plans.
 

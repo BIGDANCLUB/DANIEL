@@ -9,7 +9,7 @@ LINES = [
     dict(text="それはもう 拡声器だ", scene="s01_mic"),
     dict(text="だが これでは 自分の声のままだ", scene="s02_same"),
     dict(text="そこで 声の高さを 変える部品を足す", scene="s03_chip"),
-    dict(text="これが 変声チップだ", scene="s03_chip", label="変声チップ", kana="コレガ'/ヘンセエチ'ップダ"),
+    dict(text="これが 変声チップだ", scene="s03_chip", label="変声チップ", kana="コレガ'/ヘンセイチ'ップダ"),
     dict(text="次に だれの声にするか 選べるように", scene="s04_dial"),
     dict(text="小さな ダイヤルをつける", scene="s04_dial", kana="チ'イサナ/ダ'イヤルオ/ツケ'ル"),
     dict(text="これが 周波数ダイヤルだ", scene="s04_dial", label="周波数ダイヤル"),
@@ -37,7 +37,7 @@ LINES = [
     dict(text="どう見ても あやしい", scene="s11_odd"),
     dict(text="そこで 全部を 蝶ネクタイの中に しまう", scene="s12_tie"),
     dict(text="おめでとう", scene="s13_done"),
-    dict(text="これで 蝶ネクタイ型 変声機の 完成だ", scene="s13_done", label="蝶ネクタイ型変声機"),
+    dict(text="これで 蝶ネクタイ型 変声機の 完成だ", scene="s13_done", label="蝶ネクタイ型変声機", kana="コレデ'/チョオネクタイガ'タ/ヘンセ'イキノ/カンセエダ'"),
 ]
 
 TOTAL = 59.0

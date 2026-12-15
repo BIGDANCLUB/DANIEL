@@ -1,0 +1,16 @@
+composed s01_mic
+composed s02_same
+composed s03_chip
+composed s04_dial
+composed s04b_memory
+composed s05_amp
+composed s06_battery
+composed s06b_howl
+composed s07_noise
+composed s08_direct
+composed s09_board
+composed s10_switch
+composed s11_odd
+composed s12_tie
+composed s13_done
+done ../../release/AN-008_choneku_v1.mp4 59.00s

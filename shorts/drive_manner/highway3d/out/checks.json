@@ -1,0 +1,128 @@
+{
+  "puncture": {
+    "weights": [
+      {
+        "weight": 0,
+        "widthM": 0.244389,
+        "minY": 0,
+        "axleM": 0.369,
+        "tiltRadians": 0
+      },
+      {
+        "weight": 0.25,
+        "widthM": 0.266389,
+        "minY": 0,
+        "axleM": 0.352,
+        "tiltRadians": -0.0063
+      },
+      {
+        "weight": 0.5,
+        "widthM": 0.288389,
+        "minY": 0,
+        "axleM": 0.335,
+        "tiltRadians": -0.0126
+      },
+      {
+        "weight": 0.75,
+        "widthM": 0.310389,
+        "minY": 0,
+        "axleM": 0.318,
+        "tiltRadians": -0.0189
+      },
+      {
+        "weight": 1,
+        "widthM": 0.332389,
+        "minY": 0,
+        "axleM": 0.301,
+        "tiltRadians": -0.0252
+      }
+    ],
+    "samples": 101,
+    "rolledMetres": 10.833333,
+    "sharedBuffersDetached": true,
+    "reversible": true,
+    "healthyWheelsGrounded": true,
+    "minGroundM": 0,
+    "maxGroundM": 0,
+    "targetOffsetM": 0
+  },
+  "hazard": [
+    {
+      "t": 0.01,
+      "lit": [
+        "Ribbon",
+        "Ribbon",
+        "LED",
+        "Crystal"
+      ]
+    },
+    {
+      "t": 0.41,
+      "lit": []
+    },
+    {
+      "t": 0.73,
+      "lit": [
+        "Ribbon",
+        "Ribbon",
+        "LED",
+        "Crystal"
+      ]
+    },
+    {
+      "t": 1.12,
+      "lit": []
+    }
+  ],
+  "beacon": {
+    "advanceRad": 2.450442,
+    "seconds": 0.25
+  },
+  "vehicleGapM": {
+    "jam": 0.748111,
+    "overhead": 0.748111,
+    "crossing": 0.534596,
+    "dash": 0.42066,
+    "record": 0.42066,
+    "mint": 0.748111,
+    "pass": 0.748111,
+    "shoulder": 0.748111,
+    "stop": 0.748111,
+    "verge_talk": 0.748111,
+    "after": 0.748111,
+    "arrive": 0.748111,
+    "driver": 0.748111
+  },
+  "road": {
+    "name": "World",
+    "length": 432,
+    "laneX": [
+      1.75,
+      -1.75
+    ],
+    "shoulderX": 5.05,
+    "grassX": 8.15,
+    "roadBounds": [
+      [
+        -16.25,
+        0,
+        -584
+      ],
+      [
+        6.75,
+        0,
+        584
+      ]
+    ]
+  },
+  "dashEye": [
+    1.944,
+    1.061,
+    -19.401
+  ],
+  "meshTrianglesWithoutDrivers": {
+    "jam": 2895531,
+    "mint": 2895531,
+    "dash": 2895531
+  }
+}

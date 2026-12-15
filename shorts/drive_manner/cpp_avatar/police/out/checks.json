@@ -1,0 +1,99 @@
+{
+  "schemas": [
+    "VRMC_vrm 1.0"
+  ],
+  "sameHumanoidParentsAs": [
+    "../staff/out/staff_v1.vrm",
+    "../out/minase_v3.vrm",
+    "../kanamori/out/kanamori_v1.vrm"
+  ],
+  "humanBones": 52,
+  "heightMetres": 1.7550071603452,
+  "triangles": 362722,
+  "expressions": [
+    "aa",
+    "angry",
+    "blink",
+    "blinkLeft",
+    "blinkRight",
+    "ee",
+    "happy",
+    "ih",
+    "lookDown",
+    "lookLeft",
+    "lookRight",
+    "lookUp",
+    "oh",
+    "ou",
+    "relaxed",
+    "sad",
+    "surprised",
+    "bow",
+    "firm",
+    "press",
+    "smilingEyes",
+    "troubled"
+  ],
+  "clips": {
+    "Stand": {
+      "samples": 46,
+      "largestJointStepDeg": 0.0,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.5435,
+      "forwardMetres": 0.0
+    },
+    "Smile": {
+      "samples": 46,
+      "largestJointStepDeg": 0.0,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.5435,
+      "forwardMetres": 0.0
+    },
+    "Stern": {
+      "samples": 46,
+      "largestJointStepDeg": 0.0,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.5435,
+      "forwardMetres": 0.0
+    },
+    "Walk": {
+      "samples": 85,
+      "largestJointStepDeg": 7.129,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.5163,
+      "forwardMetres": 1.0422
+    },
+    "Window": {
+      "samples": 88,
+      "largestJointStepDeg": 4.653,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.4137,
+      "forwardMetres": 0.0763
+    },
+    "Tablet": {
+      "samples": 79,
+      "largestJointStepDeg": 6.175,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.542,
+      "forwardMetres": 0.0,
+      "handVertexToBoxMm": [
+        0.0085,
+        0.0087
+      ]
+    },
+    "Signal": {
+      "samples": 70,
+      "largestJointStepDeg": 8.438,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.5435,
+      "forwardMetres": 0.0
+    },
+    "Talk": {
+      "samples": 73,
+      "largestJointStepDeg": 0.634,
+      "maxPlantedSoleErrorMm": 0.212,
+      "headHeightMinM": 1.5428,
+      "forwardMetres": 0.0
+    }
+  }
+}

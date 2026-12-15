@@ -1,0 +1,62 @@
+{
+  "police_v1.glb": {
+    "triangles": 362722,
+    "bytes": 14505532,
+    "byNode": {
+      "01 / Face": 40320,
+      "02 / Nose": 720,
+      "03 / Ears": 8996,
+      "04 / Cheek creases": 2660,
+      "06 / Salt and pepper": 47804,
+      "07 / Peaked cap": 35646,
+      "08 / Neck": 8064,
+      "09 / Open collar": 13436,
+      "10 / Summer blue uniform": 34136,
+      "11 / Sleeves and cuffs": 33124,
+      "12 / Palms and fingers": 15072,
+      "13 / High visibility waistcoat": 61588,
+      "16 / Belt and clasp": 3220,
+      "17 / Black pressed slacks": 24336,
+      "18 / Polished black shoes": 20916,
+      "20 / Sclera": 2560,
+      "21 / Irises": 3136,
+      "22 / Left eyelids": 2166,
+      "23 / Right eyelids": 2166,
+      "24 / Brows": 960,
+      "25 / Lips": 1696
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "police_v1.vrm": {
+    "triangles": 362722,
+    "bytes": 14339628,
+    "byNode": {
+      "01 / Face": 40320,
+      "02 / Nose": 720,
+      "03 / Ears": 8996,
+      "04 / Cheek creases": 2660,
+      "06 / Salt and pepper": 47804,
+      "07 / Peaked cap": 35646,
+      "08 / Neck": 8064,
+      "09 / Open collar": 13436,
+      "10 / Summer blue uniform": 34136,
+      "11 / Sleeves and cuffs": 33124,
+      "12 / Palms and fingers": 15072,
+      "13 / High visibility waistcoat": 61588,
+      "16 / Belt and clasp": 3220,
+      "17 / Black pressed slacks": 24336,
+      "18 / Polished black shoes": 20916,
+      "20 / Sclera": 2560,
+      "21 / Irises": 3136,
+      "22 / Left eyelids": 2166,
+      "23 / Right eyelids": 2166,
+      "24 / Brows": 960,
+      "25 / Lips": 1696
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  }
+}

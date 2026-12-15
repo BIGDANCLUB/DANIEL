@@ -1,0 +1,236 @@
+{
+  "compact.glb": {
+    "triangles": 61892,
+    "bytes": 1614580,
+    "byNode": {
+      "World": 5296,
+      "Coachwork": 15616,
+      "Greenhouse": 11588,
+      "Wheel_R_1217Rear": 4824,
+      "Wheel_L_1217Rear": 4824,
+      "Wheel_R_1242Front": 4824,
+      "Wheel_L_1242Front": 4824,
+      "Fascia": 10096
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "compact_far.glb": {
+    "triangles": 8044,
+    "bytes": 225396,
+    "byNode": {
+      "World": 12,
+      "Coachwork": 4216,
+      "Greenhouse": 1008,
+      "Wheel_R_1217Rear": 312,
+      "Wheel_L_1217Rear": 312,
+      "Wheel_R_1242Front": 312,
+      "Wheel_L_1242Front": 312,
+      "Fascia": 1560
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "debris.glb": {
+    "triangles": 10788,
+    "bytes": 3409256,
+    "byNode": {
+      "Bracket": 10788
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "delivery.glb": {
+    "triangles": 28452,
+    "bytes": 854644,
+    "byNode": {
+      "Chassis": 1764,
+      "Wheel_R_1813Front": 4888,
+      "Wheel_L_1813Front": 4888,
+      "Wheel_R_1066Rear": 4888,
+      "Wheel_L_1066Rear": 4888,
+      "Cab": 4568,
+      "Container": 2568
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "delivery_far.glb": {
+    "triangles": 5404,
+    "bytes": 202680,
+    "byNode": {
+      "Chassis": 1020,
+      "Wheel_R_1813Front": 312,
+      "Wheel_L_1813Front": 312,
+      "Wheel_R_1066Rear": 312,
+      "Wheel_L_1066Rear": 312,
+      "Cab": 2088,
+      "Container": 1048
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "golf.glb": {
+    "triangles": 32876,
+    "bytes": 1320784,
+    "byNode": {
+      "Bag": 24436,
+      "Clubs": 8440
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "highway.glb": {
+    "triangles": 272632,
+    "bytes": 21932280,
+    "byNode": {
+      "Road": 19880,
+      "Maintenance": 14856,
+      "Divider": 12396,
+      "Rail": 34560,
+      "OppositeRail": 24328,
+      "Fittings": 14728,
+      "Verge0": 49684,
+      "Verge1": 28484,
+      "Horizon": 73716
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "lorry.glb": {
+    "triangles": 39380,
+    "bytes": 1146516,
+    "byNode": {
+      "Chassis": 2436,
+      "Wheel_R_4310Front": 4888,
+      "Wheel_L_4310Front": 4888,
+      "Wheel_R_3378Rear": 4888,
+      "Wheel_L_3378Rear": 4888,
+      "Wheel_R_1963Rear": 4888,
+      "Wheel_L_1963Rear": 4888,
+      "Cab": 4568,
+      "Container": 3048
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "lorry_far.glb": {
+    "triangles": 6556,
+    "bytes": 238244,
+    "byNode": {
+      "Chassis": 1476,
+      "Wheel_R_4310Front": 312,
+      "Wheel_L_4310Front": 312,
+      "Wheel_R_3378Rear": 312,
+      "Wheel_L_3378Rear": 312,
+      "Wheel_R_1963Rear": 312,
+      "Wheel_L_1963Rear": 312,
+      "Cab": 2088,
+      "Container": 1120
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "patrol.glb": {
+    "triangles": 72522,
+    "bytes": 2007704,
+    "byNode": {
+      "World": 5512,
+      "Coachwork": 15808,
+      "Greenhouse": 10896,
+      "Wheel_R_1425Rear": 4968,
+      "Wheel_L_1425Rear": 4968,
+      "Wheel_R_1491Front": 4968,
+      "Wheel_L_1491Front": 4968,
+      "Fascia": 11176,
+      "Livery": 512,
+      "Lightbar": 4848,
+      "RotorRB": 288,
+      "RotorRA": 288,
+      "RotorLB": 288,
+      "RotorLA": 288,
+      "DashCam": 2744,
+      "Monitor": 2
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "sedan.glb": {
+    "triangles": 63036,
+    "bytes": 1663280,
+    "byNode": {
+      "World": 5296,
+      "Coachwork": 15796,
+      "Greenhouse": 10896,
+      "Wheel_R_1392Rear": 4968,
+      "Wheel_L_1392Rear": 4968,
+      "Wheel_R_1431Front": 4968,
+      "Wheel_L_1431Front": 4968,
+      "Fascia": 11176
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "sedan_far.glb": {
+    "triangles": 8104,
+    "bytes": 227240,
+    "byNode": {
+      "World": 12,
+      "Coachwork": 4192,
+      "Greenhouse": 1008,
+      "Wheel_R_1392Rear": 312,
+      "Wheel_L_1392Rear": 312,
+      "Wheel_R_1431Front": 312,
+      "Wheel_L_1431Front": 312,
+      "Fascia": 1644
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "wagon.glb": {
+    "triangles": 62088,
+    "bytes": 1645152,
+    "byNode": {
+      "World": 5296,
+      "Coachwork": 15644,
+      "Greenhouse": 11748,
+      "Wheel_R_1366Rear": 4872,
+      "Wheel_L_1366Rear": 4872,
+      "Wheel_R_1412Front": 4872,
+      "Wheel_L_1412Front": 4872,
+      "Fascia": 9912
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  },
+  "wagon_far.glb": {
+    "triangles": 8172,
+    "bytes": 232120,
+    "byNode": {
+      "World": 12,
+      "Coachwork": 4216,
+      "Greenhouse": 1168,
+      "Wheel_R_1366Rear": 312,
+      "Wheel_L_1366Rear": 312,
+      "Wheel_R_1412Front": 312,
+      "Wheel_L_1412Front": 312,
+      "Fascia": 1528
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "errors": []
+  }
+}

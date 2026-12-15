@@ -1,0 +1,123 @@
+{
+  "platform": {
+    "three": "180",
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "aa": true,
+    "sunShadowMap": 3072,
+    "chromium": "158.0.8127.88",
+    "cpu": 4
+  },
+  "samplesPerView": 3,
+  "warmupsPerView": 1,
+  "format": "PNG, 1080 x 1920",
+  "medianWriteMs": 2524,
+  "shots": {
+    "jam": {
+      "medianWriteMs": 2524,
+      "medianBrowserMs": 2403,
+      "triangles": 3588499
+    },
+    "dash": {
+      "medianWriteMs": 2419,
+      "medianBrowserMs": 2363,
+      "triangles": 3428945
+    },
+    "mint": {
+      "medianWriteMs": 4110,
+      "medianBrowserMs": 4054,
+      "triangles": 1447914
+    }
+  },
+  "records": [
+    {
+      "name": "jam",
+      "png": true,
+      "browserMs": 3167,
+      "triangles": 3588499,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 3296,
+      "bytes": 4590104
+    },
+    {
+      "name": "jam",
+      "png": true,
+      "browserMs": 2269,
+      "triangles": 3588499,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 2390,
+      "bytes": 4590104
+    },
+    {
+      "name": "jam",
+      "png": true,
+      "browserMs": 2403,
+      "triangles": 3588499,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 2524,
+      "bytes": 4590104
+    },
+    {
+      "name": "dash",
+      "png": true,
+      "browserMs": 2363,
+      "triangles": 3428945,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 2419,
+      "bytes": 1984874
+    },
+    {
+      "name": "dash",
+      "png": true,
+      "browserMs": 2464,
+      "triangles": 3428945,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 2519,
+      "bytes": 1984874
+    },
+    {
+      "name": "dash",
+      "png": true,
+      "browserMs": 2229,
+      "triangles": 3428945,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 2285,
+      "bytes": 1984874
+    },
+    {
+      "name": "mint",
+      "png": true,
+      "browserMs": 2905,
+      "triangles": 1447914,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 2950,
+      "bytes": 1725579
+    },
+    {
+      "name": "mint",
+      "png": true,
+      "browserMs": 4054,
+      "triangles": 1447914,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 4110,
+      "bytes": 1725579
+    },
+    {
+      "name": "mint",
+      "png": true,
+      "browserMs": 4153,
+      "triangles": 1447914,
+      "width": 1080,
+      "height": 1920,
+      "totalMs": 4211,
+      "bytes": 1725579
+    }
+  ]
+}

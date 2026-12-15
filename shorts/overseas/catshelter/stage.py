@@ -18,8 +18,10 @@ from winter import (
     glove,
     gloved_cut,
     liquid,
+    snowdrifts,
     spill,
     stream,
+    worktop,
     yard,
 )
 
@@ -94,6 +96,7 @@ def scene(c, u, t):
         )
     )
     s = Scene(weather)
+    s.clear_snow = c in ("morning", "tracks", "perfect", "pull")
     fx = []
     cam = None
 
@@ -101,6 +104,7 @@ def scene(c, u, t):
         nonlocal cam
         cam = Camera(np.array(aim) + (offset if follow else 0), eye, span)
         yard(s, cam, detail, late)
+        snowdrifts(s, cam, c, v)
 
     def kitty(pos, pose="sit", yaw=pi, **kw):
         return cat(s, offset + pos, yaw, t, pose, eye=cam.B[2], **kw)
@@ -126,17 +130,21 @@ def scene(c, u, t):
         shot(
             (-0.045 * d, 0, 0.256 - 0.041 * d),
             interp(WIDE, (-0.91, -0.71, 0.42), d),
-            3.61 - 2.47 * d,
+            3.61 - 2.677 * d,
         )
         bin_at(w=BIG if c == "replay" else 0, **bare)
         if c == "replay":
             fx.append(("ring", 1))
     elif c == "cut":
-        shot((-0.356, 0, 0.2), (-1, -0.11 + 0.17 * v, 0.096), 0.636 - 0.048 * v)
+        shot((-0.356, 0, 0.2), (-1, -0.11 + 0.17 * v, 0.115), 0.538 - 0.052 * v)
         bin_at(w=BIG if u > 0.77 else 0, **bare)
         gloved_cut(s, u)
     elif c == "built":
-        shot((-0.084, 0, 0.21), (-1, -0.43 - 0.41 * v, 0.37), 1.052 + 0.093 * v)
+        shot(
+            (-0.197 + 0.10 * v, 0, 0.192),
+            (-1, -0.32 - 0.48 * v, 0.415),
+            0.691 + 0.213 * v,
+        )
         bin_at(w=BIG, **bare)
         fx.append(("spark", (-0.355, -0.157, 0.345), u))
     elif c == "storm":
@@ -144,21 +152,29 @@ def scene(c, u, t):
             wide(3.61 - 0.65 * v)
             bin_at(w=BIG, **bare)
         else:
-            shot((-0.156, 0, 0.185), (-0.34 + 0.24 * v, -1, 0.119), 1.208 - 0.31 * v)
+            shot(
+                (-0.266 + 0.128 * v, 0, 0.167),
+                (-0.34 + 0.24 * v, -1, 0.164),
+                0.807 - 0.27 * v,
+            )
             bin_at(w=BIG, cut=True, **bare)
             burst(s, t, 0.318, 0.178)
-            fx.append(("wind", (-0.64, 0, 0.215), (0.215, 0, 0.12)))
+            fx.append(("wind", (-0.64, 0, 0.215), (0.082, 0, 0.12)))
     elif c == "return":
         x = -1.24 + 0.657 * u
-        shot((x + 0.04, 0, 0.129), (0.14, -1, 0.31 - 0.11 * v), 0.697 - 0.178 * v)
+        shot(
+            (x + 0.011 + 0.048 * v, 0, 0.119),
+            (0.14, -1, 0.31 - 0.11 * v),
+            0.517 - 0.165 * v,
+        )
         kitty((x, 0, 0), "walk", SIDE, phase=12.9 * t)
         bin_at(w=BIG, **bare)
     elif c == "guest":
-        shot((-0.32, 0, 0.178), (-1, -0.12, 0.14), 0.521 - 0.142 * v)
+        shot((-0.32, 0, 0.178), (-1, -0.12, 0.14), 0.431 - 0.11 * v)
         bin_at(w=BIG, **bare)
         visitor(s, (-0.227, 0, 0.015), False, t, True, 0.17)
     elif c == "eyes":
-        shot((-0.445, 0, 0.164), (-0.52, -1, 0.141), 0.763 - 0.105 * v)
+        shot((-0.422, 0, 0.154), (-0.52, -1, 0.141), 0.688 - 0.053 * v)
         bin_at(w=BIG, cut=True, **bare)
         visitor(s, (-0.227, 0, 0.015), False, t, u < 0.19, 0.17 - 0.39 * v)
         kitty(
@@ -170,16 +186,23 @@ def scene(c, u, t):
             tilt=0.14 * sin(5 * u),
         )
     elif c == "size":
-        shot((-0.358, 0, 0.181), (-1, 0, 0.063), 0.622 - 0.093 * v)
-        w = BIG - (BIG - DOOR) * ease(u, 0, 0.32)
-        bin_at(w=w, **bare)
-        fx.append(("dim", (-0.377, -w / 2, 0.163), (-0.377, w / 2, 0.163)))
-    elif c in ["pass", "stuck"]:
-        shot(
-            (-0.362 + 0.293 * v * (c == "pass"), 0, 0.151),
-            (-0.061, -1, 0.088),
-            0.914 - 0.14 * v,
+        closing = ease(u, 0.035, 0.303)
+        shot((-0.374, 0, 0.161 - 0.04 * v), (-1, -0.132, 0.142), 0.492 - 0.126 * v)
+        w = BIG - (BIG - DOOR) * closing
+        bin_at(w=w, patch=closing, **bare)
+        fx.append(
+            ("dim", (-0.374, -w / 2, 0.135), (-0.374, w / 2, 0.135), "measure", closing)
         )
+    elif c in ["pass", "stuck"]:
+        if c == "pass":
+            shot((-0.505 + 0.592 * v, 0, 0.086), (-0.073, -1, 0.102), 0.448 - 0.038 * v)
+        else:
+            approach = ease(u, 0, 0.335)
+            shot(
+                (-0.608 + 0.155 * approach, 0, 0.112),
+                (-0.082, -1, 0.108),
+                0.547 - 0.068 * approach - 0.015 * v,
+            )
         bin_at(cut=True, **bare)
         if c == "pass":
             a = kitty(
@@ -192,20 +215,29 @@ def scene(c, u, t):
             if 0.34 < u < 0.72:
                 fx.append(("stress", (-0.512, 0, 0.293)))
     elif c == "door":
-        shot((-0.37, 0, 0.108), FRONT, 0.369 - 0.029 * v)
+        shot((-0.373, 0, 0.110), (-1, -0.21, 0.153), 0.322 - 0.037 * v)
         bin_at(**bare)
-        kitty((-0.277, 0, 0.016), "enter", pi / 2, tilt=0.113)
+        kitty(
+            (-0.246 - 0.045 * ease(u, 0, 0.68), 0, 0.016), "enter", pi / 2, tilt=0.113
+        )
     elif c in ["cold", "heat", "space", "warm", "double"]:
         hot = c in ["warm", "double"]
         span = {
-            "cold": 0.474 - 0.083 * v,
-            "heat": 0.463 + 0.138 * v,
-            "space": 0.714 + 0.344 * v,
-            "warm": 1.058 - 0.209 * v,
-            "double": 0.915 + 0.148 * v,
+            "cold": 0.326 - 0.052 * v,
+            "heat": 0.283 + 0.102 * v,
+            "space": 0.404 + 0.242 * v,
+            "warm": 0.643 - 0.271 * v,
+            "double": 0.503 + 0.171 * v,
         }[c]
-        eye = (0.08 - 0.174 * v, -1, 0.113 if c != "double" else 0.16 + 0.29 * v)
-        shot((0, 0, 0.119 if c in ["cold", "heat"] else 0.193), eye, span)
+        eye = (0.08 - 0.174 * v, -1, 0.197 if c != "double" else 0.21 + 0.26 * v)
+        aim = {
+            "cold": 0.082,
+            "heat": 0.086 + 0.008 * v,
+            "space": 0.094 + 0.075 * v,
+            "warm": 0.152 - 0.033 * v,
+            "double": 0.143 + 0.028 * v,
+        }[c]
+        shot((0.032 if c in ("cold", "heat") else 0, 0, aim), eye, span)
         if hot:
             bin_at(cut=True, sill=0.014, bed=0)
         else:
@@ -234,7 +266,7 @@ def scene(c, u, t):
         shot(
             (0, 0, 0.443 - 0.244 * a),
             (0.156, -1, 0.257 + 0.26 * v if c == "inner" else 0.33),
-            1.032 - 0.128 * v,
+            0.858 - 0.11 * v,
         )
         bin_at(
             cut=True,
@@ -255,19 +287,29 @@ def scene(c, u, t):
     elif c in ["hard", "soft", "damp", "hay", "loose", "burrow", "straw", "checkbed"]:
         top = c in ("straw", "checkbed")
         span = {
-            "hard": 0.414,
-            "soft": 0.828,
-            "damp": 0.639,
-            "hay": 0.753,
-            "loose": 0.803,
-            "burrow": 0.517,
-            "straw": 0.456,
-            "checkbed": 0.781,
+            "hard": 0.354,
+            "soft": 0.681,
+            "damp": 0.558,
+            "hay": 0.589,
+            "loose": 0.625,
+            "burrow": 0.415,
+            "straw": 0.404,
+            "checkbed": 0.672,
         }[c]
-        z = 0.119 if c in ("hard", "damp", "burrow") else 0.175
+        z = {
+            "hard": 0.152,
+            "damp": 0.124,
+            "burrow": 0.176,
+            "straw": 0.148,
+            "checkbed": 0.158,
+        }.get(c, 0.14)
         shot(
             (0, 0, z),
-            (0.145 - 0.27 * v, -1, 1.69 if top else 0.194 + 0.149 * v),
+            (
+                0.145 - 0.27 * v,
+                -1,
+                1.69 if top else 0.105 if c == "hard" else 0.265 + 0.248 * v,
+            ),
             span - 0.048 * v,
         )
         bin_at(
@@ -339,10 +381,10 @@ def scene(c, u, t):
                 if c == "drops"
                 else (0.134 - 0.26 * v, -1, 0.527)
             ),
-            (0.907 if both else 0.539) - 0.048 * v,
+            (0.857 if both else 0.402) - 0.044 * v,
             False,
         )
-        s.box((0, 0, 0.033), (1.5, 0.651, 0.063), s.mat("e9ab7e", "ba6843", 0.69, 21))
+        worktop(s)
         for i in ([-1, 1] if both else [-1 if hay else 1]):
             x = 0.217 * i if both else 0
             wet = (
@@ -451,6 +493,7 @@ def second(c, u, t, s, fx, offset, late):
         nonlocal cam
         cam = Camera(np.array(aim) + (offset if follow else 0), eye, span)
         yard(s, cam, detail, late, section=c == "wall")
+        snowdrifts(s, cam, c, v)
 
     def kitty(pos, pose="sit", yaw=pi, **kw):
         return cat(s, offset + pos, yaw, t, pose, eye=cam.B[2], **kw)
@@ -498,7 +541,7 @@ def second(c, u, t, s, fx, offset, late):
         stream(s, u * 0.46, -0.336)
         fx.append(("spark", (-0.58, -0.05, 0.052), u))
     elif c == "flood":
-        shot((-0.214, 0, 0.119), (-0.106, -1, 0.096), 0.89 - 0.183 * v)
+        shot((-0.218 + 0.05 * v, 0, 0.154), (-0.106, -1, 0.155), 0.622 - 0.187 * v)
         house(cut=True, z=0, rope=0, sill=0.014, flap=None)
         stream(s, 0.29 + u * 0.73, 0.087)
         if u > 0.335:
@@ -527,7 +570,7 @@ def second(c, u, t, s, fx, offset, late):
                 )
         kitty((-0.055, 0.01, 0.105), "loaf", pi - 0.921, mood="surprise", nod=-0.24 * v)
     elif c == "lift":
-        shot((0, 0, 0.274), (-0.641, -1, 0.265 + 0.23 * v), 1.247 - 0.144 * v)
+        shot((0, 0, 0.274), (-0.641, -1, 0.448 + 0.284 * v), 1.052 - 0.112 * v)
         z = 0.242 * ease(u, 0.07, 0.42) - (0.242 - PAL) * ease(u, 0.64, 0.94)
         house(
             z=z, flap=None, rope=0, sill=0.014, base=1.22 * (1 - ease(u, 0.39, 0.701))
@@ -540,7 +583,7 @@ def second(c, u, t, s, fx, offset, late):
                 rz(0 if i == 1 else pi) @ ry(-0.29),
             )
     elif c == "sill":
-        shot((-0.362, 0, 0.272), (-1, 0.068 + 0.26 * v, 0.194), 0.692 - 0.072 * v)
+        shot((-0.362, 0, 0.241), (-1, 0.068 + 0.185 * v, 0.201), 0.556 - 0.079 * v)
         bottom = 0.014 + (RISE - 0.014) * ease(u, 0.155, 0.59)
         house(rope=0, sill=bottom, flap=None)
         fx.append(
@@ -553,9 +596,9 @@ def second(c, u, t, s, fx, offset, late):
         )
     elif c in ["under", "raised"]:
         shot(
-            (-0.253 + 0.29 * v, 0, 0.17) if c == "under" else (0, 0, 0.181),
+            (-0.217 + 0.229 * v, 0, 0.18) if c == "under" else (-0.115, 0, 0.229),
             (-0.096 if c == "under" else -0.737, -1, 0.071 + 0.046 * v),
-            0.881 + 0.174 * v if c == "under" else 1.19 - 0.123 * v,
+            0.637 + 0.156 * v if c == "under" else 0.894 - 0.129 * v,
         )
         house(cut=c == "under", flap=None, rope=0)
         stream(s, 0.29 + u * 0.86 if c == "under" else 1.68, 1.19)
@@ -574,7 +617,7 @@ def second(c, u, t, s, fx, offset, late):
     elif c == "tip":
         angle = 0.256 * sin(pi * ease(u, 0.293, 0.826))
         d = 0.149 * ease(u, 0.08, 0.361) - 0.035 * ease(u, 0.57, 0.87)
-        shot((0.045, 0, 0.317), (-0.64 + 0.39 * v, -1, 0.213), 1.327 - 0.214 * v)
+        shot((0.045, 0, 0.317), (-0.64 + 0.39 * v, -1, 0.298), 1.065 - 0.216 * v)
         house(
             cut=u > 0.616, z=PAL + sin(angle) * 0.32, dx=d, ang=angle, rope=0, flap=None
         )
@@ -585,7 +628,7 @@ def second(c, u, t, s, fx, offset, late):
         shot(
             (0.044, 0, 0.278) if c == "tie" else (0.208, -0.193, 0.171),
             (-0.42 - 0.342 * v, -1, 0.415 - 0.182 * v),
-            1.19 - 0.19 * v if c == "tie" else 0.796 - 0.111 * v,
+            0.986 - 0.19 * v if c == "tie" else 0.614 - 0.089 * v,
         )
         q = ease(u, 0.016, 0.678) if c == "tie" else 1
         house(rope=max(0.001, q), flap=None if c == "tie" else 0)
@@ -597,7 +640,7 @@ def second(c, u, t, s, fx, offset, late):
                 ry(-0.68),
             )
     elif c == "flap":
-        shot((-0.374, 0, 0.292), (-1, -0.335 + 0.22 * v, 0.21), 0.656 - 0.105 * v)
+        shot((-0.374, 0, 0.292), (-1, -0.335 + 0.22 * v, 0.21), 0.55 - 0.082 * v)
         a = ease(u, 0.013, 0.765)
         house(flap=-1.368 * (1 - a))
         glove(
@@ -610,13 +653,13 @@ def second(c, u, t, s, fx, offset, late):
         shot(
             (-0.183 + 0.183 * v, 0, 0.291),
             (-1, -0.448 - 0.761 * v, 0.29),
-            0.871 + 0.34 * v,
+            0.678 + 0.295 * v,
         )
         house(flap=0.069 + 0.176 * abs(sin(12 * t)))
         burst(s, t, -0.396, 0.3)
-        fx.append(("wind", (-0.824, 0, 0.365), (-0.415, 0, 0.315)))
+        fx.append(("wind", (-0.758, 0, 0.365), (-0.415, 0, 0.315)))
     elif c == "bowl":
-        shot((0, 0, 0.297), (0.104, -1, 0.46), 0.89 - 0.172 * v)
+        shot((0, 0, 0.297), (0.104, -1, 0.46), 0.698 - 0.148 * v)
         house(cut=True, opened=True, rope=0)
         z = 0.202 + 0.32 * (1 - ease(u, 0.06, 0.63))
         deep_bowl(s, (0.026, -0.042, z))
@@ -624,9 +667,9 @@ def second(c, u, t, s, fx, offset, late):
     elif c in ("spill", "dry"):
         spill_it = c == "spill"
         shot(
-            (-0.114 + 0.065 * v, 0, 0.258),
+            (-0.114 + (0.092 if spill_it else 0.189) * v, 0, 0.261),
             (0.033, -1, 0.181),
-            0.757 - 0.179 * v if spill_it else 0.86 - 0.159 * v,
+            0.638 - 0.134 * v if spill_it else 0.665 - 0.151 * v,
         )
         a = ease(u, 0, 0.281) if spill_it else ease(u, 0.023, 0.84)
         b = ease(u, 0.206, 0.429) if spill_it else 0
@@ -653,7 +696,7 @@ def second(c, u, t, s, fx, offset, late):
                     )
                 fx.append(("cool", (0.16, -0.051, 0.225), 0.157, 0.089, w))
     elif c == "out":
-        shot((0.156, -0.423, 0.108), (-0.471, -1, 0.532), 0.579 - 0.181 * v)
+        shot((0.156, -0.423, 0.108), (-0.471, -1, 0.532), 0.447 - 0.171 * v)
         house()
         z = 0.337 * (1 - ease(u, 0.02, 0.6))
         outdoor_bowl(z)
@@ -662,23 +705,27 @@ def second(c, u, t, s, fx, offset, late):
         )
     elif c in ["water", "perfect", "morning", "tracks", "pull", "reveal"]:
         if c == "water":
-            shot((0, -0.097, 0.243), (-0.755, -1, 0.633), 1.179 - 0.06 * v)
+            shot((0, -0.097, 0.243), (-0.755, -1, 0.633), 0.992 - 0.105 * v)
         if c == "perfect":
-            shot((0, 0, 0.244), (-0.99, -0.856, 0.322), 1.221 - 0.125 * v)
+            shot((0, 0, 0.244), (-0.99, -0.856, 0.506), 1.056 - 0.171 * v)
             fx.append(("spark", (-0.379, -0.213, 0.514), u))
         if c == "morning":
             shot(
-                (-0.071 - 0.379 * v, -0.069, 0.354 - 0.258 * v),
+                (-0.095 - 0.281 * v, -0.048, 0.304 - 0.166 * v),
                 (-1, -0.667, 0.81),
-                1.13 - 0.338 * v,
+                1.053 - 0.28 * v,
             )
         if c == "tracks":
-            shot((-0.578, 0.02 - 0.139 * v, 0), (-0.066, -0.163, 1), 0.978 - 0.172 * v)
+            shot(
+                (-0.49 - 0.103 * v, 0, 0.084 - 0.054 * v),
+                (-1, -0.217 + 0.167 * v, 0.866 + 0.366 * v),
+                0.865 - 0.086 * v,
+            )
         if c == "pull":
             shot(
                 (0, 0, 0.256),
                 interp((-0.914, -0.743, 0.436), WIDE, v),
-                1.171 + 2.439 * v,
+                0.999 + 2.611 * v,
             )
         if c == "reveal":
             wide(3.61 + 0.272 * v)
@@ -688,21 +735,25 @@ def second(c, u, t, s, fx, offset, late):
     elif c == "porch" or (c == "why" and u < 0.425):
         if c == "porch":
             shot(
-                PORCH + [0, 0, 0.143],
+                PORCH + [0.045 * v, 0, 0.143 - 0.055 * v],
                 (-0.164 + 0.244 * v, -1, 0.133),
-                1.143 - 0.724 * v,
+                0.892 - 0.548 * v,
             )
         else:
-            shot(PORCH + [0, 0, 0.095], (0.19, -1, 0.409), 0.366 + 0.068 * v)
+            shot(PORCH + [0.048, 0, 0.082], (0.19, -1, 0.409), 0.291 + 0.069 * v)
         cat(s, PORCH, pi + 0.28, t, "curl", eye=cam.B[2])
     elif c == "why":
-        shot((0, 0, 0.249), (0.029, -1, 0.315), 0.953 - 0.196 * v)
+        shot((0, 0, 0.249), (0.029, -1, 0.315), 0.786 - 0.211 * v)
         house(cut=True)
     elif c == "open":
         if u < 0.38:
             wide(3.47 - 1.42 * v)
         else:
-            shot((-0.756, -0.245, 0.163), (-0.145, -1, 0.25), 0.71 - 0.304 * v)
+            shot(
+                (-0.756, -0.245, 0.159 - 0.065 * v),
+                (-0.145, -1, 0.25),
+                0.543 - 0.224 * v,
+            )
         house()
         outdoor_bowl()
         kitty(
@@ -719,7 +770,7 @@ def second(c, u, t, s, fx, offset, late):
         shot(
             offset * 0.72 + [0, 0, 0.28],
             (0.218, -1, 1.056),
-            3.66 - 1.904 * v,
+            3.66 - 2.235 * v,
             follow=False,
         )
         with at(s, [0, 0, height]):
@@ -731,13 +782,13 @@ def second(c, u, t, s, fx, offset, late):
             shot(
                 (0.014 - 0.197 * v, 0, 0.138 + 0.138 * v),
                 (0.082 + 0.364 * v, -1, 0.102 + 0.688 * v),
-                1.033 + 0.476 * v,
+                0.844 + 0.354 * v,
             )
         else:
             shot(
                 (-0.149, 0, 0.29),
                 (0.134 + 0.205 * v, -1, 0.691),
-                1.706 - 0.34 * v if c == "sun" else 1.46 - 0.174 * v,
+                1.344 - 0.248 * v if c == "sun" else 1.181 - 0.178 * v,
             )
         house()
         outdoor_bowl()
@@ -755,7 +806,7 @@ def second(c, u, t, s, fx, offset, late):
                 if c == "wall"
                 else (0.106, -0.5, 1.396 + 0.919 * v)
             ),
-            1.371 - 0.24 * v if c == "wall" else 0.913 - 0.175 * v,
+            1.083 - 0.207 * v if c == "wall" else 0.719 - 0.126 * v,
         )
         house()
         outdoor_bowl()
@@ -777,7 +828,7 @@ def second(c, u, t, s, fx, offset, late):
                 )
             )
     elif c == "sniff":
-        shot((-0.467, 0, 0.138), (-0.015, -1, 0.217), 0.483 - 0.067 * v)
+        shot((-0.467, 0, 0.124), (-0.015, -1, 0.217), 0.383 - 0.054 * v)
         house()
         a = sin(2 * pi * u) ** 2
         kitty(
@@ -791,9 +842,9 @@ def second(c, u, t, s, fx, offset, late):
     elif c == "enter" and u < 0.656:
         q = u / 0.656
         shot(
-            (-0.363 + 0.339 * ease(q), 0, 0.27),
+            (-0.422 + 0.458 * ease(q), 0, 0.135 + 0.142 * ease(q, 0, 0.182)),
             (0.015, -1, 0.119),
-            0.629 + 0.139 * ease(q),
+            0.489 + 0.042 * ease(q),
         )
         x = -0.583 + 0.678 * ease(q, 0.077, 0.989)
         z = 0.008 + 0.193 * ease(q, 0, 0.182)
@@ -801,7 +852,7 @@ def second(c, u, t, s, fx, offset, late):
         house(cut=True, flap=flap)
         arriving(s, offset, cam, x, z, t, flap)
     elif c == "enter":
-        shot((0, 0, 0.251), (0.112, -1, 0.361), 0.537 - 0.079 * v)
+        shot((0.024, 0, 0.247), (0.112, -1, 0.253), 0.467 - 0.094 * v)
         house(cut=True)
         kitty(
             (0.023, 0, 0.197 - 0.058 * ease(u, 0.681, 1)),
@@ -812,22 +863,22 @@ def second(c, u, t, s, fx, offset, late):
     elif c == "spot" or (c == "lesson" and u >= 0.59):
         spot = c == "spot"
         shot(
-            (0, 0, 0.272),
+            (0.046, 0, 0.254),
             (0.18 - 0.28 * v, -1, 0.207 if spot else 1.072),
-            0.842 - 0.418 * v if spot else 0.522 - 0.057 * v,
+            0.687 - 0.324 * v if spot else 0.434 - 0.062 * v,
         )
         house(cut=True, opened=not spot)
         kitty((0.026, 0, 0.178), "curl")
         warm(0.326 + 0.496 * v if spot else 0.632)
     elif c == "lesson":
-        shot((0, 0, 0.238), (-0.169, -1, 0.342), 1.096 + 0.795 * v)
+        shot((0, 0, 0.238), (-0.169, -1, 0.342), 0.791 + 0.553 * v)
         house(cut=True)
     elif c == "checkdoor":
-        shot((-0.369, 0, 0.281), (-1, -0.083, 0.132), 0.591 - 0.053 * v)
+        shot((-0.374, 0, 0.273), (-1, -0.132, 0.146), 0.456 - 0.082 * v)
         house(flap=1.472)
-        fx.append(("dim", (-0.388, -DOOR / 2, 0.304), (-0.388, DOOR / 2, 0.304)))
+        fx.append(("dim", (-0.374, -DOOR / 2, 0.304), (-0.374, DOOR / 2, 0.304)))
     elif c == "pets":
-        cam = Camera((0, 0, 0.281), (0.132, -1, 0.106), 1.319 - 0.263 * v)
+        cam = Camera((0, 0, 0.281), (0.132, -1, 0.106), 1.103 - 0.237 * v)
         domestic(s)
     else:
         raise KeyError(c)

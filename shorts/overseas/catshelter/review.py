@@ -78,7 +78,7 @@ def select():
     return tasks
 
 
-def decode(tasks):
+def decode(tasks, video="CS-005.mp4"):
     want = sorted({i for lst in tasks.values() for i in lst})
     filt = "select=" + "+".join("eq(n\\," + str(i) + ")" for i in want)
     cmd = [
@@ -88,7 +88,7 @@ def decode(tasks):
         "-threads",
         "3",
         "-i",
-        str(OUT / "CS-005.mp4"),
+        str(OUT / video),
         "-an",
         "-vf",
         filt,
@@ -107,7 +107,7 @@ def decode(tasks):
             assert len(raw) == 1080 * 1920 * 3
             im = Image.frombytes("RGB", (1080, 1920), raw)
             pics[i] = im.resize((288, 512), Image.Resampling.LANCZOS)
-            if i in tasks["side"]:
+            if i in tasks.get("side", ()):
                 r = json.loads((FRAMES / f"{i:06}.json").read_text())
                 x, y, b, d = r["heads"][-1]
                 span = min(1080, round(max(b - x, d - y) * 1.28))
@@ -157,9 +157,33 @@ def sheet(name, frames, pics):
     b.save(OUT / ("cs_" + full + ".jpg"), quality=94, subsampling=0)
 
 
+# Pairs are indexed by frame number, including the fractional-second samples.
+FIX_SECONDS = (0, 6.8, 14.5, 16, 17, 18.4, 20, 22, 25, 32, 34, 63, 91, 94, 118, 133)
+
+
+def compare(frames, current):
+    old = decode({"compare": frames}, "CS-005_v1.mp4")
+    pw, ph = 608, 570
+    board = Image.new("RGB", (4 * pw, ((len(frames) + 3) // 4) * ph), CREAM)
+    d = ImageDraw.Draw(board)
+    for j, i in enumerate(frames):
+        x, y = pw * (j % 4) + 14, ph * (j // 4) + 10
+        for k, (pics, label, ink) in enumerate(
+            ((old, "V1", "#5b5167"), (current, "V2", TEAL))
+        ):
+            xx = x + 292 * k
+            d.rectangle((xx, y, xx + 287, y + 35), fill=ink)
+            title(d, xx + 12, y + 17, 20, label, CREAM, "lm")
+            title(d, xx + 272, y + 17, 19, f"{i/30:.2f}s", CREAM, "rm")
+            board.paste(pics[i], (xx, y + 36))
+    board.save(OUT / "cs_fix_sheet.jpg", quality=95, subsampling=0)
+
+
 def main():
     tasks = select()
-    pics = decode(tasks)
+    fix = [round(t * 30) for t in FIX_SECONDS]
+    pics = decode(dict(tasks, compare=fix))
+    compare(fix, pics)
     for name, frames in tasks.items():
         sheet(name, frames, pics)
     print("decoded", len(pics), "frames", [(name, len(a)) for name, a in tasks.items()])
@@ -185,6 +209,7 @@ def main():
         "counts": {k: len(v) for k, v in tasks.items()},
         "narration_differences": differences,
         "max_shot_seconds": longest,
+        "comparison_seconds": FIX_SECONDS,
     }
     (W / "review.json").write_text(json.dumps(review, indent=2))
     print(review)

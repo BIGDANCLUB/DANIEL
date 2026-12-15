@@ -1,0 +1,249 @@
+{
+ "speed": 1.1395498408564815,
+ "morae": 503,
+ "voice_end": 57.71,
+ "lines": [
+  {
+   "text": "ただのマイクでも スピーカーにつなげば",
+   "scene": "s01_mic",
+   "start": 0.2,
+   "dur": 1.8,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_00.wav"
+  },
+  {
+   "text": "それはもう 拡声器だ",
+   "scene": "s01_mic",
+   "start": 2.22,
+   "dur": 1.157,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_01.wav"
+  },
+  {
+   "text": "だが これでは 自分の声のままだ",
+   "scene": "s02_same",
+   "start": 3.597,
+   "dur": 1.648,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_02.wav"
+  },
+  {
+   "text": "そこで 声の高さを 変える部品を足す",
+   "scene": "s03_chip",
+   "start": 5.465,
+   "dur": 1.982,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_03.wav"
+  },
+  {
+   "text": "これが 変声チップだ",
+   "scene": "s03_chip",
+   "label": "変声チップ",
+   "kana": "コレガ'/ヘンセエチ'ップダ",
+   "start": 7.667,
+   "dur": 1.189,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_04.wav"
+  },
+  {
+   "text": "次に だれの声にするか 選べるように",
+   "scene": "s04_dial",
+   "start": 9.076,
+   "dur": 1.903,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_05.wav"
+  },
+  {
+   "text": "小さな ダイヤルをつける",
+   "scene": "s04_dial",
+   "kana": "チ'イサナ/ダ'イヤルオ/ツケ'ル",
+   "start": 11.198,
+   "dur": 1.231,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_06.wav"
+  },
+  {
+   "text": "これが 周波数ダイヤルだ",
+   "scene": "s04_dial",
+   "label": "周波数ダイヤル",
+   "start": 12.65,
+   "dur": 1.319,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_07.wav"
+  },
+  {
+   "text": "さらに 相手の声を まねられるよう",
+   "scene": "s04b_memory",
+   "start": 14.189,
+   "dur": 1.629,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_08.wav"
+  },
+  {
+   "text": "声を覚えておく 部品をつける",
+   "scene": "s04b_memory",
+   "start": 16.038,
+   "dur": 1.616,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_09.wav"
+  },
+  {
+   "text": "これが メモリーだ",
+   "scene": "s04b_memory",
+   "label": "メモリー",
+   "start": 17.873,
+   "dur": 0.825,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_10.wav"
+  },
+  {
+   "text": "しかし 声が小さくて 遠くまで届かない",
+   "scene": "s05_amp",
+   "start": 18.918,
+   "dur": 2.063,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_11.wav"
+  },
+  {
+   "text": "そこで 声を大きくする 部品を入れる",
+   "scene": "s05_amp",
+   "start": 21.201,
+   "dur": 1.849,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_12.wav"
+  },
+  {
+   "text": "これが アンプだ",
+   "scene": "s05_amp",
+   "label": "アンプ",
+   "start": 23.269,
+   "dur": 0.723,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_13.wav"
+  },
+  {
+   "text": "持ち歩くために",
+   "scene": "s06_battery",
+   "start": 24.213,
+   "dur": 0.845,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_14.wav"
+  },
+  {
+   "text": "電源は 小さな電池にする",
+   "scene": "s06_battery",
+   "start": 25.278,
+   "dur": 1.603,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_15.wav"
+  },
+  {
+   "text": "これが ボタン電池だ",
+   "scene": "s06_battery",
+   "label": "ボタン電池",
+   "start": 27.1,
+   "dur": 1.007,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_16.wav"
+  },
+  {
+   "text": "スピーカーの音を マイクが拾うと キーンと鳴る",
+   "scene": "s06b_howl",
+   "start": 28.327,
+   "dur": 2.223,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_17.wav"
+  },
+  {
+   "text": "そこで その音を 打ち消す 回路を入れる",
+   "scene": "s06b_howl",
+   "start": 30.771,
+   "dur": 1.861,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_18.wav"
+  },
+  {
+   "text": "これが ハウリング防止回路だ",
+   "scene": "s06b_howl",
+   "label": "ハウリング防止回路",
+   "start": 32.852,
+   "dur": 1.464,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_19.wav"
+  },
+  {
+   "text": "ところが まわりの雑音まで 拾ってしまう",
+   "scene": "s07_noise",
+   "start": 34.536,
+   "dur": 2.093,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_20.wav"
+  },
+  {
+   "text": "そこで 口元の音だけ 拾うマイクにする",
+   "scene": "s08_direct",
+   "start": 36.848,
+   "dur": 2.01,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_21.wav"
+  },
+  {
+   "text": "これが 指向性マイクだ",
+   "scene": "s08_direct",
+   "label": "指向性マイク",
+   "start": 39.079,
+   "dur": 1.196,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_22.wav"
+  },
+  {
+   "text": "でも 部品がばらばらでは 持ち歩けない",
+   "scene": "s09_board",
+   "start": 40.495,
+   "dur": 1.905,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_23.wav"
+  },
+  {
+   "text": "そこで 全部を 小さな板にまとめる",
+   "scene": "s09_board",
+   "start": 42.62,
+   "dur": 1.807,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_24.wav"
+  },
+  {
+   "text": "これが 基板だ",
+   "scene": "s09_board",
+   "label": "基板",
+   "start": 44.647,
+   "dur": 0.754,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_25.wav"
+  },
+  {
+   "text": "使わない時に 電池が減らないよう",
+   "scene": "s10_switch",
+   "start": 45.621,
+   "dur": 1.724,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_26.wav"
+  },
+  {
+   "text": "裏に 小さなスイッチをつける",
+   "scene": "s10_switch",
+   "start": 47.565,
+   "dur": 1.553,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_27.wav"
+  },
+  {
+   "text": "だが 機械を 首に下げた小学生は",
+   "scene": "s11_odd",
+   "start": 49.338,
+   "dur": 1.921,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_28.wav"
+  },
+  {
+   "text": "どう見ても あやしい",
+   "scene": "s11_odd",
+   "start": 51.479,
+   "dur": 0.965,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_29.wav"
+  },
+  {
+   "text": "そこで 全部を 蝶ネクタイの中に しまう",
+   "scene": "s12_tie",
+   "start": 52.663,
+   "dur": 1.94,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_30.wav"
+  },
+  {
+   "text": "おめでとう",
+   "scene": "s13_done",
+   "start": 54.823,
+   "dur": 0.479,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_31.wav"
+  },
+  {
+   "text": "これで 蝶ネクタイ型 変声機の 完成だ",
+   "scene": "s13_done",
+   "label": "蝶ネクタイ型変声機",
+   "start": 55.522,
+   "dur": 2.188,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/choneku/voice/line_32.wav"
+  }
+ ]
+}

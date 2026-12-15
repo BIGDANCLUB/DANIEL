@@ -425,24 +425,58 @@ def find_clips(ep, iid):
 _clip_cache = {}
 
 
-def load_clip(paths, fps):
-    """クリップを fps のコマに直して、1920x1080 より少し大きめ（ズーム用）の生データとしてディスクに置く。"""
-    key = tuple((p, os.path.getmtime(p)) for p in paths) + (fps,)
-    if key in _clip_cache:
-        return _clip_cache[key]
-    import tempfile
-    BW, BH = int(W * 1.06), int(H * 1.06)
-    tmp = tempfile.NamedTemporaryFile(prefix="clip_", suffix=".raw", delete=False, dir=os.environ.get("TMPDIR"))
-    tmp.close()
-    with open(tmp.name, "wb") as f:
+class ClipReader:
+    """クリップを fps のコマに直して、1コマずつ順に読む（ディスクに生データを置かない）。
+    1920x1080 より少し大きめ（ズーム用）。前に戻るときだけ、最初から読み直す。"""
+
+    def __init__(self, paths, fps):
+        self.paths, self.fps = paths, fps
+        self.BW, self.BH = int(W * 1.06), int(H * 1.06)
+        dur = 0.0
         for p in paths:
-            r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf",
-                                f"fps={fps},scale={BW}:{BH}:force_original_aspect_ratio=increase,crop={BW}:{BH}",
-                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=f)
-    n = os.path.getsize(tmp.name) // (BW * BH * 3)
-    arr = np.memmap(tmp.name, dtype=np.uint8, mode="r", shape=(n, BH, BW, 3)) if n else None
-    _clip_cache[key] = arr
-    return arr
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                "-of", "csv=p=0", p], capture_output=True, text=True)
+            dur += float(r.stdout.strip() or 0)
+        self.n = int(dur * fps)
+        self.proc, self.pos, self.last = None, -1, None
+
+    def __len__(self):
+        return self.n
+
+    def _open(self):
+        self.close()
+        inp = []
+        for p in self.paths:
+            inp += ["-i", p]
+        k = len(self.paths)
+        fc = "".join(f"[{j}:v]" for j in range(k)) + f"concat=n={k}:v=1:a=0," \
+             f"fps={self.fps},scale={self.BW}:{self.BH}:force_original_aspect_ratio=increase,crop={self.BW}:{self.BH}[v]"
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", *inp, "-filter_complex", fc, "-map", "[v]",
+                                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.pos = -1
+
+    def close(self):
+        if self.proc:
+            self.proc.stdout.close()
+            self.proc.kill()
+            self.proc.wait()
+            self.proc = None
+
+    def __getitem__(self, k):
+        if self.proc is None or k < self.pos:
+            self._open()
+        sz = self.BW * self.BH * 3
+        while self.pos < k:
+            b = self.proc.stdout.read(sz)
+            if len(b) < sz:
+                break
+            self.last = np.frombuffer(b, np.uint8).reshape(self.BH, self.BW, 3)
+            self.pos += 1
+        return self.last
+
+
+def load_clip(paths, fps):
+    return ClipReader(paths, fps)
 
 
 MOTIONS = ["zin", "left", "up", "zout", "right", "down"]

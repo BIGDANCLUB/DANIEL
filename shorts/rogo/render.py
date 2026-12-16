@@ -486,7 +486,7 @@ MOTIONS = ["zin", "left", "up", "zout", "right", "down"]
 
 
 class CutRenderer:
-    def __init__(self, ep, cfg, pos, desc, cuts, i):
+    def __init__(self, ep, cfg, pos, desc, cuts, i, need_prev=True):
         self.c = c = cuts[i]
         self.cfg = cfg
         self.fps = cfg["fps"]
@@ -511,9 +511,12 @@ class CutRenderer:
             cl = find_clips(ep, c["img"]) if cfg.get("clips", True) else []
             self.clip = load_clip(cl, self.fps) if cl else None
         self.prev = None
-        if i > 0 and c["new_img"]:
-            p = CutRenderer(ep, cfg, pos, desc, cuts, i - 1) if cuts[i - 1].get("img") or cuts[i - 1].get("slide") else None
+        if need_prev and i > 0 and c["new_img"]:
+            # 前の cut の最後のコマ（前の cut のさらに前はたどらない。クリップを読む ffmpeg はすぐ止める）
+            p = CutRenderer(ep, cfg, pos, desc, cuts, i - 1, need_prev=False) if cuts[i - 1].get("img") or cuts[i - 1].get("slide") else None
             self.prev = p.frame(cuts[i - 1]["ve"] - 1e-3) if p else None
+            if p is not None and getattr(p, "clip", None) is not None:
+                p.clip.close()
         elif i > 0 and not c["new_img"]:
             # 同じ絵：前の cut の字幕が消えたところから
             self.prev = None

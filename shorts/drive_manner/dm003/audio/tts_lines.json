@@ -40,6 +40,12 @@
   },
   {
    "who": "kanamori",
+   "say": "チッ、赤かよ",
+   "tone": "舌打ちして、いらいらした独り言（短く）",
+   "out": "lines/06b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
    "say": "ちょっと話つけてやる",
    "tone": "すごんで、低く",
    "out": "lines/07_kanamori.wav"
@@ -49,6 +55,12 @@
    "say": "おい、降りろよ！",
    "tone": "窓の外から怒鳴る",
    "out": "lines/08_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "降りない、降りない…",
+   "tone": "自分に言い聞かせるように、小さく早口で",
+   "out": "lines/08b_minase.wav"
   },
   {
    "who": "minase",
@@ -76,8 +88,14 @@
   },
   {
    "who": "kanamori",
+   "say": "あぁぁ…！",
+   "tone": "自分の車がぶつかるのを見て、情けない悲鳴（短く）",
+   "out": "lines/13b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
    "say": "ガードレールに当てました…",
-   "tone": "電話で、弱々しく",
+   "tone": "電話で、弱々しいが早口で（2秒くらいで言い切る）",
    "out": "lines/15_kanamori.wav"
   },
   {

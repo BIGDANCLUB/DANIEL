@@ -40,6 +40,16 @@
   "sec": 0.37
  },
  {
+  "n": "06b",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "チッ、赤かよ",
+  "tone": "舌打ちして、いらいらした独り言（短く）",
+  "file": "lines/06b_kanamori.wav",
+  "sec": 1.91
+ },
+ {
   "n": "07",
   "who": "kanamori",
   "voice": "Algenib",
@@ -58,6 +68,16 @@
   "tone": "窓の外から怒鳴る",
   "file": "lines/08_kanamori.wav",
   "sec": 1.42
+ },
+ {
+  "n": "08b",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "降りない、降りない…",
+  "tone": "自分に言い聞かせるように、小さく早口で",
+  "file": "lines/08b_minase.wav",
+  "sec": 1.38
  },
  {
   "n": "09",
@@ -100,14 +120,24 @@
   "sec": 1.46
  },
  {
+  "n": "13b",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "あぁぁ…！",
+  "tone": "自分の車がぶつかるのを見て、情けない悲鳴（短く）",
+  "file": "lines/13b_kanamori.wav",
+  "sec": 1.09
+ },
+ {
   "n": "15",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "ガードレールに当てました…",
-  "tone": "電話で、弱々しく",
+  "tone": "電話で、弱々しいが早口で（2秒くらいで言い切る）",
   "file": "lines/15_kanamori.wav",
-  "sec": 3.84
+  "sec": 2.48
  },
  {
   "n": "16",

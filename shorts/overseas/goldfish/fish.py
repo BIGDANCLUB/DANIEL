@@ -38,18 +38,18 @@ def fish(s,t=0,style=FISH_STYLE,yaw=pi/2,pitch=0,roll=0,mood='',fold=0,gape=0,be
             mask=np.maximum.reduce([z-.63+.17*y+.12*np.cos(6*y), .27-(y+.46)**2*2-(z-.08)**2, .075-(z-.27)**2-(y-.05)**2])
         s.mesh(p,normal,lattice(41,80),body,mask)
         # Caudal fan. The wave travels backwards with a lag across the rays.
-        u,h=np.mgrid[0:1:30j,0:2*pi:61j]
-        u,h=u[:,:-1],h[:,:-1]
+        u,h=np.mgrid[0:1:42j,0:2*pi:61j]
+        u,h=1-(1-u[:,:-1])**1.65,h[:,:-1]
         for side in ([-1,1] if long else [0]):
             def fan(u,h):
                 v=np.cos(h)
                 fl=1-.64*fold
                 r=(.055+(.185 if not long else .091)*u**1.12)*fl
-                cap=(1-u**9)**.48
-                w=(.45 if not long else .50)*u
-                y=-.084-w*(.86+.18*v*v+.022*np.cos(v*10))+.027*side*u + .014*long
+                cap=np.sqrt(1-u**6)
+                w=(.438 if not long else .49)*u
+                y=-.084-w*(.94+.14*(v*cap)**2+.015*np.cos(v*cap*10))+.027*side*u + .014*long
                 z=.024+r*v*cap+side*.198*u*fl+.027*u*np.sin(9*t-4*u)*beat
-                x=.032*np.sin(h)*cap+.143*u**1.3*np.sin(11*t-3.4*u+.31*v)*beat+side*.061*u
+                x=.032*np.sin(h)*cap+.143*u**1.3*np.sin(11*t-3.4*u+.31*v*cap)*beat+side*.061*u
                 return np.stack([x,y,z],-1)
             s.surface(fan(u,h),wing,mask=(u-.80+.06*np.cos(4*np.cos(h))).ravel())
             for j in ([-.46,.42] if long else [-.66,-.27,.22,.62]):
@@ -69,21 +69,28 @@ def fish(s,t=0,style=FISH_STYLE,yaw=pi/2,pitch=0,roll=0,mood='',fold=0,gape=0,be
                 z=(z-.023*np.minimum(y,0)**2)/c/(1+.24*y)
                 return skin(i*np.sqrt(np.maximum(0,1-y*y-z*z)),y,z)+[i*lift,0,0]
             for j,(Y,Z,r) in enumerate([(-.23,.27,.047),(-.405,.16,.029),(-.10,.39,.023)]):
-                s.oval(point(Y,Z),(.007,r*.85,r*.68),cream if not j else line,n=16)
+                s.oval(point(Y,Z*.34),(.007,r*.85,r*.68),cream if not j else line,n=16)
             if view[1]>-.36 or i*view[0]>.3:
                 # Surface blush, with a warm crescent of light over the crown.
                 rr,theta=np.mgrid[0:1:5j,0:2*pi:32j]
-                s.surface(point(.425+.151*rr*np.cos(theta),-.106+.026*rr*np.sin(theta)),pink)
-                s.surface(point(.43+.205*rr*np.cos(theta),.206+.015*rr*np.sin(theta)),cream)
+                if view[1]<=.85: s.surface(point(.425+.151*rr*np.cos(theta),-.106+.026*rr*np.sin(theta)),pink)
+                s.surface(point(.435+.125*rr*np.cos(theta),.186+.012*rr*np.sin(theta)),cream)
+                if .85<view[1]:
+                    X=(.134+.037*rr*np.cos(theta))*(1.10 if moor else 1)
+                    Z=-.102+.018*rr*np.sin(theta)
+                    Y=np.full_like(X,.78)
+                    for _ in range(7):
+                        Y=np.sqrt(np.maximum(0,1-(X/(a*(1+.20*Y)))**2-(Z/(c*(1+.24*Y)))**2))
+                    s.surface(np.stack([X*i,center+b*Y+.003,Z],-1),pink)
             near=i*view[0]
-            if near<-.73 and not moor: continue
-            eye=point(.65,.025,.025 if moor else .002)
+            if near<-.73: continue
+            eye=point(.625+.202*max(0,view[1]),.027,.016 if moor else .002)
             radius=(.103 if moor else .085)*(1+.094*(mood=='surprise'))
             if moor:
-                s.oval(eye,(.126,.127,.132),body,n=42)
-            normal=unit(vec(.72*i,.7,.085)+view*(.97 if near>-.28 else .22))
+                s.oval(eye,(.111,.113,.118),body,n=42)
+            normal=unit(vec(.72*i,.7,.085)+view*(1.65 if near>-.28 else .22))
             T=rz(-np.arctan2(normal[0],normal[1]))@rx(np.arcsin(normal[2]))
-            with at(s,eye+normal*(.101 if moor else .009),T,radius):
+            with at(s,eye+normal*(.086 if moor else .009),T,radius):
                 if moor or mood!='sleep':
                     s.oval((0,-.12,0),(1.105,.46,1.13),cream,n=44)
                 if mood=='sleep':
@@ -104,7 +111,10 @@ def fish(s,t=0,style=FISH_STYLE,yaw=pi/2,pitch=0,roll=0,mood='',fold=0,gape=0,be
             s.oval((0,y+.019,z),(.029,.018,r),ink,n=28)
             if mood=='happy': s.oval((0,y+.031,z-.016),(.021,.007,.011),pink)
         else:
-            s.line(np.stack([.058*q,y+.012-.018*q*q,z+(.024 if mood!='sad' else -.017)*q*q],1),.0065+.001*(1-q*q),ink,12)
+            bend=.091*view[0]
+            X=.054*q+bend
+            Z=z+(.024 if mood!='sad' else -.017)*q*q
+            s.line(np.stack([X,y+.005-2.35*X*X-1.8*Z*Z,Z],1),.0065+.001*(1-q*q),ink,12)
     return np.concatenate([v[:,:3] for v in s.verts[start:]])
 
 def portrait(length,**opts):

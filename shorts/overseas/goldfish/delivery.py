@@ -12,12 +12,12 @@ import numpy as np
 
 from film import COUNT, DURATION, FRAMES, SCENES, SLOTS, WORDS, W, beat
 from script import LINES, words
-from studio import OUT
+from studio import OUT, W as SOURCE
 
 FF = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
 FINAL = W
 FPS = 30
-MIX = W / "mix.wav"
+MIX = SOURCE / "mix.wav"
 CACHE = W / "delivery"
 CACHE.mkdir(exist_ok=True)
 CHUNK = 180
@@ -162,9 +162,11 @@ def media_check(path, w, h):
 
 
 def mux(files, path, count):
+    # Preserve the approved mix packet for packet, including the AAC edit list.
+    original = OUT / path.name.replace("GF-008", "GF-008_v1")
     manifest = CACHE / "concat.txt"
     manifest.write_text("".join("file '" + f.name + "'\n" for f in files))
-    tmp = path.with_suffix(".part.mp4")
+    tmp = CACHE / path.with_suffix(".part.mp4").name
     subprocess.run(
         FF
         + [
@@ -175,7 +177,7 @@ def mux(files, path, count):
             "-i",
             str(manifest),
             "-i",
-            str(MIX),
+            str(original),
             "-map",
             "0:v",
             "-map",
@@ -183,9 +185,7 @@ def mux(files, path, count):
             "-c:v",
             "copy",
             "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
+            "copy",
             "-t",
             str(count / FPS),
             "-movflags",

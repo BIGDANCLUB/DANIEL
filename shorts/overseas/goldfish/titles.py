@@ -78,11 +78,11 @@ class Captions:
             text = text.upper()
         size, stroke, x, y = {
             "word": (95, 7.5, 540, 1349),
-            "heading": (55 if text == "FOR A YOUNG GOLDFISH" else 85, 7, 501, 331),
-            "name": (59, 6, 691, 537),
+            "heading": (70 if text == "FOR A YOUNG GOLDFISH" else 85, 7, 501, 331),
+            "name": (73, 7, 691, 537),
             "action": (74, 7, 540, 539),
-            "inch": (74, 7, 475, 960),
-            "cm": (58, 6, 475, 1024),
+            "inch": (94, 7, 475, 960),
+            "cm": (72, 6, 475, 1024),
         }[kind]
         if xy is not None:
             x, y = xy

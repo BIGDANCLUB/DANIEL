@@ -1,0 +1,62 @@
+{
+  "title": "宿代0円の、日本一周",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "勝": {
+      "gemini": "Algieba",
+      "name": "勝（夫・67）",
+      "style": "# AUDIO PROFILE\n67歳の日本人男性。元路線バスの運転手。運転が自慢で、少し得意げ。根は照れ屋でやさしい。\n### DIRECTOR'S NOTES\n自然に、ややぶっきらぼうに。得意なときは張りのある声、しみじみした所はゆっくり。"
+    },
+    "久美子": {
+      "gemini": "Aoede",
+      "name": "久美子（妻・64）",
+      "style": "# AUDIO PROFILE\n64歳の日本人女性。工務店の経理を30年。おっとりしているが、数字の話になるときっぱり。\n### DIRECTOR'S NOTES\nやわらかく自然に。数字を読む所は落ち着いて、はっきり。くすっと笑う温かさ。"
+    },
+    "職員": {
+      "gemini": "Achird",
+      "name": "道の駅の職員（20代）",
+      "style": "# AUDIO PROFILE\n25歳の日本人男性。道の駅の職員。ていねいで、申し訳なさそうに説明する。"
+    },
+    "伊藤": {
+      "gemini": "Charon",
+      "name": "キャンピングカーの伊藤さん（72）",
+      "style": "# AUDIO PROFILE\n72歳の日本人男性。陽気で豪快、よく笑う。\n### DIRECTOR'S NOTES\n大きな声で、楽しそうに。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "25日目　手帳の数字"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14,
+  "face_box": 1.5
+}

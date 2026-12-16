@@ -1,13 +1,13 @@
 """Bound the episode footprint, including its output and encoding cache."""
 
-from studio import FRAMES, W, OUT, HERE
+from studio import V2 as W, OUT, HERE
 import shutil
 
 
 def used():
     return sum(
         p.stat().st_blocks * 512
-        for base in (FRAMES, W, HERE)
+        for base in (W, HERE)
         for p in base.rglob("*")
         if p.is_file()
     ) + sum(
@@ -17,7 +17,7 @@ def used():
 
 def guard(reserve):
     if (
-        used() + reserve > 3_000_000_000
+        used() + reserve > 2_500_000_000
         or shutil.disk_usage(W).free < reserve + 300_000_000
     ):
         raise SystemExit("Insufficient space for remaining deliverables")

@@ -1,5 +1,5 @@
 {
-  "model": "gemini-3.8-flash-lite-tts",
+  "model": "gemini-3.8-flash-tts",
   "voice": "Orus",
   "duration": 144.2,
   "word_count": 478,
@@ -7,3001 +7,3001 @@
     {
       "scene": "plain",
       "text": "Even a plain wooden hutch,",
-      "start": 0.08,
-      "end": 1.78,
+      "start": 0.0,
+      "end": 1.61,
       "words": [
         {
           "word": "even",
-          "start": 0.08,
-          "end": 0.33
+          "start": 0.0,
+          "end": 0.26
         },
         {
           "word": "a",
-          "start": 0.33,
-          "end": 0.38
+          "start": 0.26,
+          "end": 0.3
         },
         {
           "word": "plain",
-          "start": 0.38,
-          "end": 0.87
+          "start": 0.3,
+          "end": 0.78
         },
         {
           "word": "wooden",
-          "start": 0.87,
-          "end": 1.22
+          "start": 0.78,
+          "end": 1.11
         },
         {
           "word": "hutch",
-          "start": 1.22,
-          "end": 1.78
+          "start": 1.11,
+          "end": 1.61
         }
       ]
     },
     {
       "scene": "set",
       "text": "once you set a rabbit inside,",
-      "start": 1.9,
-      "end": 3.33,
+      "start": 1.61,
+      "end": 3.17,
       "words": [
         {
           "word": "once",
-          "start": 1.9,
-          "end": 2.09
+          "start": 1.61,
+          "end": 1.92
         },
         {
           "word": "you",
-          "start": 2.09,
-          "end": 2.16
+          "start": 1.92,
+          "end": 2.01
         },
         {
           "word": "set",
-          "start": 2.16,
-          "end": 2.37
+          "start": 2.01,
+          "end": 2.19
         },
         {
           "word": "a",
-          "start": 2.37,
-          "end": 2.4
+          "start": 2.19,
+          "end": 2.22
         },
         {
           "word": "rabbit",
-          "start": 2.4,
-          "end": 2.77
+          "start": 2.22,
+          "end": 2.6
         },
         {
           "word": "inside",
-          "start": 2.77,
-          "end": 3.33
+          "start": 2.6,
+          "end": 3.17
         }
       ]
     },
     {
       "scene": "home",
       "text": "is already a rabbit home.",
-      "start": 3.69,
-      "end": 5.21,
+      "start": 3.17,
+      "end": 4.73,
       "words": [
         {
           "word": "is",
-          "start": 3.69,
-          "end": 3.86
+          "start": 3.17,
+          "end": 3.38
         },
         {
           "word": "already",
-          "start": 3.86,
-          "end": 4.33
+          "start": 3.51,
+          "end": 4.02
         },
         {
           "word": "a",
-          "start": 4.33,
-          "end": 4.36
+          "start": 4.02,
+          "end": 4.05
         },
         {
           "word": "rabbit",
-          "start": 4.36,
-          "end": 4.78
+          "start": 4.05,
+          "end": 4.38
         },
         {
           "word": "home",
-          "start": 4.78,
-          "end": 5.21
+          "start": 4.38,
+          "end": 4.73
         }
       ]
     },
     {
       "scene": "feet",
       "text": "But watch her back feet.",
-      "start": 5.28,
-      "end": 6.52,
+      "start": 4.95,
+      "end": 6.26,
       "words": [
         {
           "word": "but",
-          "start": 5.28,
-          "end": 5.37
+          "start": 4.95,
+          "end": 5.13
         },
         {
           "word": "watch",
-          "start": 5.37,
-          "end": 5.69
+          "start": 5.13,
+          "end": 5.52
         },
         {
           "word": "her",
-          "start": 5.69,
-          "end": 5.77
+          "start": 5.52,
+          "end": 5.64
         },
         {
           "word": "back",
-          "start": 5.77,
-          "end": 6.06
+          "start": 5.64,
+          "end": 5.95
         },
         {
           "word": "feet",
-          "start": 6.06,
-          "end": 6.52
+          "start": 5.95,
+          "end": 6.26
         }
       ]
     },
     {
       "scene": "dance",
       "text": "Left foot up. Right foot up.",
-      "start": 6.61,
-      "end": 8.06,
+      "start": 6.44,
+      "end": 7.8,
       "words": [
         {
           "word": "left",
-          "start": 6.61,
-          "end": 6.82
+          "start": 6.44,
+          "end": 6.67
         },
         {
           "word": "foot",
-          "start": 6.82,
-          "end": 7.09
+          "start": 6.67,
+          "end": 6.81
         },
         {
           "word": "up",
-          "start": 7.09,
-          "end": 7.3
+          "start": 6.81,
+          "end": 6.99
         },
         {
           "word": "right",
-          "start": 7.45,
-          "end": 7.62
+          "start": 7.15,
+          "end": 7.39
         },
         {
           "word": "foot",
-          "start": 7.62,
-          "end": 7.88
+          "start": 7.39,
+          "end": 7.59
         },
         {
           "word": "up",
-          "start": 7.88,
-          "end": 8.06
+          "start": 7.59,
+          "end": 7.8
         }
       ]
     },
     {
       "scene": "wire",
       "text": "Standing on wire over time can hurt her feet.",
-      "start": 8.17,
-      "end": 10.87,
+      "start": 7.9,
+      "end": 10.44,
       "words": [
         {
           "word": "standing",
-          "start": 8.17,
-          "end": 8.54
+          "start": 7.9,
+          "end": 8.33
         },
         {
           "word": "on",
-          "start": 8.54,
-          "end": 8.62
+          "start": 8.33,
+          "end": 8.45
         },
         {
           "word": "wire",
-          "start": 8.62,
-          "end": 9.19
+          "start": 8.45,
+          "end": 8.92
         },
         {
           "word": "over",
-          "start": 9.19,
-          "end": 9.37
+          "start": 8.92,
+          "end": 9.1
         },
         {
           "word": "time",
-          "start": 9.37,
-          "end": 9.8
+          "start": 9.1,
+          "end": 9.48
         },
         {
           "word": "can",
-          "start": 9.8,
-          "end": 10.09
+          "start": 9.48,
+          "end": 9.69
         },
         {
           "word": "hurt",
-          "start": 10.09,
-          "end": 10.34
+          "start": 9.69,
+          "end": 9.93
         },
         {
           "word": "her",
-          "start": 10.34,
-          "end": 10.45
+          "start": 9.93,
+          "end": 10.05
         },
         {
           "word": "feet",
-          "start": 10.45,
-          "end": 10.87
+          "start": 10.05,
+          "end": 10.44
         }
       ]
     },
     {
       "scene": "board",
       "text": "So slide in a solid board.",
-      "start": 10.95,
-      "end": 12.87,
+      "start": 10.52,
+      "end": 12.45,
       "words": [
         {
           "word": "so",
-          "start": 10.95,
-          "end": 11.21
+          "start": 10.52,
+          "end": 10.88
         },
         {
           "word": "slide",
-          "start": 11.31,
-          "end": 11.75
+          "start": 10.88,
+          "end": 11.35
         },
         {
           "word": "in",
-          "start": 11.75,
-          "end": 11.9
+          "start": 11.35,
+          "end": 11.5
         },
         {
           "word": "a",
-          "start": 11.9,
-          "end": 11.93
+          "start": 11.5,
+          "end": 11.53
         },
         {
           "word": "solid",
-          "start": 11.93,
-          "end": 12.39
+          "start": 11.53,
+          "end": 12.03
         },
         {
           "word": "board",
-          "start": 12.39,
-          "end": 12.87
+          "start": 12.03,
+          "end": 12.45
         }
       ]
     },
     {
       "scene": "mat",
       "text": "Roll out a soft mat.",
-      "start": 13.0,
-      "end": 14.07,
+      "start": 12.56,
+      "end": 13.7,
       "words": [
         {
           "word": "roll",
-          "start": 13.0,
-          "end": 13.23
+          "start": 12.56,
+          "end": 12.85
         },
         {
           "word": "out",
-          "start": 13.23,
-          "end": 13.36
+          "start": 12.85,
+          "end": 13.03
         },
         {
           "word": "a",
-          "start": 13.36,
-          "end": 13.4
+          "start": 13.03,
+          "end": 13.06
         },
         {
           "word": "soft",
-          "start": 13.4,
-          "end": 13.74
+          "start": 13.06,
+          "end": 13.44
         },
         {
           "word": "mat",
-          "start": 13.74,
-          "end": 14.07
+          "start": 13.44,
+          "end": 13.7
         }
       ]
     },
     {
       "scene": "rest",
       "text": "Same feet. Now look how far they stretch.",
-      "start": 14.16,
-      "end": 16.23,
+      "start": 13.88,
+      "end": 16.13,
       "words": [
         {
           "word": "same",
-          "start": 14.16,
-          "end": 14.43
+          "start": 13.88,
+          "end": 14.15
         },
         {
           "word": "feet",
-          "start": 14.43,
-          "end": 14.8
+          "start": 14.15,
+          "end": 14.55
         },
         {
           "word": "now",
-          "start": 14.8,
-          "end": 15.0
+          "start": 14.55,
+          "end": 14.81
         },
         {
           "word": "look",
-          "start": 15.0,
-          "end": 15.15
+          "start": 14.81,
+          "end": 15.01
         },
         {
           "word": "how",
-          "start": 15.15,
-          "end": 15.27
+          "start": 15.01,
+          "end": 15.14
         },
         {
           "word": "far",
-          "start": 15.27,
-          "end": 15.54
+          "start": 15.14,
+          "end": 15.38
         },
         {
           "word": "they",
-          "start": 15.54,
-          "end": 15.68
+          "start": 15.38,
+          "end": 15.5
         },
         {
           "word": "stretch",
-          "start": 15.68,
-          "end": 16.23
+          "start": 15.5,
+          "end": 16.13
         }
       ]
     },
     {
       "scene": "solid",
       "text": "A solid floor.",
-      "start": 16.31,
-      "end": 17.3,
+      "start": 16.22,
+      "end": 17.27,
       "words": [
         {
           "word": "a",
-          "start": 16.31,
-          "end": 16.36
+          "start": 16.22,
+          "end": 16.27
         },
         {
           "word": "solid",
-          "start": 16.36,
-          "end": 16.84
+          "start": 16.27,
+          "end": 16.78
         },
         {
           "word": "floor",
-          "start": 16.84,
-          "end": 17.3
+          "start": 16.78,
+          "end": 17.27
         }
       ]
     },
     {
       "scene": "bonk",
       "text": "But when she tries to stand up... bonk.",
-      "start": 17.4679,
-      "end": 19.7479,
+      "start": 17.468,
+      "end": 19.738,
       "words": [
         {
           "word": "but",
-          "start": 17.4679,
-          "end": 17.5879
+          "start": 17.468,
+          "end": 17.628
         },
         {
           "word": "when",
-          "start": 17.5879,
-          "end": 17.7479
+          "start": 17.628,
+          "end": 17.748
         },
         {
           "word": "she",
-          "start": 17.7479,
-          "end": 17.9279
+          "start": 17.748,
+          "end": 17.908
         },
         {
           "word": "tries",
-          "start": 17.9279,
-          "end": 18.2879
+          "start": 17.908,
+          "end": 18.308
         },
         {
           "word": "to",
-          "start": 18.2879,
-          "end": 18.3979
+          "start": 18.308,
+          "end": 18.378
         },
         {
           "word": "stand",
-          "start": 18.3979,
-          "end": 18.8379
+          "start": 18.378,
+          "end": 18.788
         },
         {
           "word": "up",
-          "start": 18.8379,
-          "end": 18.9779
+          "start": 18.788,
+          "end": 19.138
         },
         {
           "word": "bonk",
-          "start": 19.3279,
-          "end": 19.7479
+          "start": 19.138,
+          "end": 19.738
         }
       ]
     },
     {
       "scene": "wall",
       "text": "One hop, and there's the wall.",
-      "start": 19.8879,
-      "end": 21.2879,
+      "start": 19.918,
+      "end": 21.338,
       "words": [
         {
           "word": "one",
-          "start": 19.8879,
-          "end": 20.0679
+          "start": 19.918,
+          "end": 20.108
         },
         {
           "word": "hop",
-          "start": 20.0679,
-          "end": 20.4379
+          "start": 20.108,
+          "end": 20.488
         },
         {
           "word": "and",
-          "start": 20.4379,
-          "end": 20.6079
+          "start": 20.488,
+          "end": 20.598
         },
         {
           "word": "there's",
-          "start": 20.6079,
-          "end": 20.8379
+          "start": 20.598,
+          "end": 20.848
         },
         {
           "word": "the",
-          "start": 20.8379,
-          "end": 20.9279
+          "start": 20.848,
+          "end": 20.908
         },
         {
           "word": "wall",
-          "start": 20.9279,
-          "end": 21.2879
+          "start": 20.908,
+          "end": 21.338
         }
       ]
     },
     {
       "scene": "small",
       "text": "A hutch by itself is too small.",
-      "start": 21.3779,
-      "end": 23.3779,
+      "start": 21.438,
+      "end": 23.368,
       "words": [
         {
           "word": "a",
-          "start": 21.3779,
-          "end": 21.4379
+          "start": 21.438,
+          "end": 21.528
         },
         {
           "word": "hutch",
-          "start": 21.4379,
-          "end": 21.7879
+          "start": 21.528,
+          "end": 21.848
         },
         {
           "word": "by",
-          "start": 21.7879,
-          "end": 22.0179
+          "start": 21.848,
+          "end": 22.058
         },
         {
           "word": "itself",
-          "start": 22.0179,
-          "end": 22.4679
+          "start": 22.058,
+          "end": 22.528
         },
         {
           "word": "is",
-          "start": 22.4679,
-          "end": 22.7479
+          "start": 22.528,
+          "end": 22.668
         },
         {
           "word": "too",
-          "start": 22.7479,
-          "end": 22.9479
+          "start": 22.668,
+          "end": 22.888
         },
         {
           "word": "small",
-          "start": 22.9479,
-          "end": 23.3779
+          "start": 22.888,
+          "end": 23.368
         }
       ]
     },
     {
       "scene": "open",
       "text": "So open that door into a big exercise pen.",
-      "start": 23.4779,
-      "end": 26.2779,
+      "start": 23.458,
+      "end": 26.398,
       "words": [
         {
           "word": "so",
-          "start": 23.4779,
-          "end": 23.6179
+          "start": 23.458,
+          "end": 23.618
         },
         {
           "word": "open",
-          "start": 23.6179,
-          "end": 23.9879
+          "start": 23.728,
+          "end": 24.058
         },
         {
           "word": "that",
-          "start": 23.9879,
-          "end": 24.1879
+          "start": 24.058,
+          "end": 24.308
         },
         {
           "word": "door",
-          "start": 24.1879,
-          "end": 24.4879
+          "start": 24.308,
+          "end": 24.628
         },
         {
           "word": "into",
-          "start": 24.4879,
-          "end": 24.7079
+          "start": 24.628,
+          "end": 24.848
         },
         {
           "word": "a",
-          "start": 24.7079,
-          "end": 24.7379
+          "start": 24.848,
+          "end": 24.878
         },
         {
           "word": "big",
-          "start": 24.7379,
-          "end": 25.2379
+          "start": 24.878,
+          "end": 25.298
         },
         {
           "word": "exercise",
-          "start": 25.2379,
-          "end": 25.9979
+          "start": 25.298,
+          "end": 26.028
         },
         {
           "word": "pen",
-          "start": 25.9979,
-          "end": 26.2779
+          "start": 26.028,
+          "end": 26.398
         }
       ]
     },
     {
       "scene": "stand",
       "text": "Try standing up again. All the way!",
-      "start": 26.3679,
-      "end": 28.2379,
+      "start": 26.488,
+      "end": 28.468,
       "words": [
         {
           "word": "try",
-          "start": 26.3679,
-          "end": 26.6579
+          "start": 26.488,
+          "end": 26.668
         },
         {
           "word": "standing",
-          "start": 26.6579,
-          "end": 27.0879
+          "start": 26.668,
+          "end": 27.028
         },
         {
           "word": "up",
-          "start": 27.0879,
-          "end": 27.2279
+          "start": 27.028,
+          "end": 27.138
         },
         {
           "word": "again",
-          "start": 27.2279,
-          "end": 27.5579
+          "start": 27.138,
+          "end": 27.498
         },
         {
           "word": "all",
-          "start": 27.6379,
-          "end": 27.8179
+          "start": 27.598,
+          "end": 27.938
         },
         {
           "word": "the",
-          "start": 27.8179,
-          "end": 27.9179
+          "start": 27.938,
+          "end": 28.028
         },
         {
           "word": "way",
-          "start": 27.9179,
-          "end": 28.2379
+          "start": 28.028,
+          "end": 28.468
         }
       ]
     },
     {
       "scene": "run",
       "text": "Now she can hop, stretch out and run.",
-      "start": 28.3579,
-      "end": 30.7479,
+      "start": 28.558,
+      "end": 31.188,
       "words": [
         {
           "word": "now",
-          "start": 28.3579,
-          "end": 28.5279
+          "start": 28.558,
+          "end": 28.808
         },
         {
           "word": "she",
-          "start": 28.5279,
-          "end": 28.6779
+          "start": 28.808,
+          "end": 28.968
         },
         {
           "word": "can",
-          "start": 28.6779,
-          "end": 28.8479
+          "start": 28.968,
+          "end": 29.118
         },
         {
           "word": "hop",
-          "start": 28.8479,
-          "end": 29.3179
+          "start": 29.118,
+          "end": 29.748
         },
         {
           "word": "stretch",
-          "start": 29.3179,
-          "end": 29.7779
+          "start": 29.748,
+          "end": 30.288
         },
         {
           "word": "out",
-          "start": 29.7779,
-          "end": 30.1479
+          "start": 30.288,
+          "end": 30.528
         },
         {
           "word": "and",
-          "start": 30.1479,
-          "end": 30.2979
+          "start": 30.528,
+          "end": 30.818
         },
         {
           "word": "run",
-          "start": 30.2979,
-          "end": 30.7479
+          "start": 30.818,
+          "end": 31.188
         }
       ]
     },
     {
       "scene": "twist",
       "text": "Did she just twist in midair?",
-      "start": 30.8979,
-      "end": 32.7279,
+      "start": 31.308,
+      "end": 32.818,
       "words": [
         {
           "word": "did",
-          "start": 30.8979,
-          "end": 31.0079
+          "start": 31.308,
+          "end": 31.408
         },
         {
           "word": "she",
-          "start": 31.0079,
-          "end": 31.1379
+          "start": 31.408,
+          "end": 31.508
         },
         {
           "word": "just",
-          "start": 31.1379,
-          "end": 31.3779
+          "start": 31.508,
+          "end": 31.788
         },
         {
           "word": "twist",
-          "start": 31.4679,
-          "end": 32.0079
+          "start": 31.788,
+          "end": 32.238
         },
         {
           "word": "in",
-          "start": 32.0079,
-          "end": 32.1479
+          "start": 32.238,
+          "end": 32.308
         },
         {
           "word": "midair",
-          "start": 32.1479,
-          "end": 32.7279
+          "start": 32.308,
+          "end": 32.818
         }
       ]
     },
     {
       "scene": "room",
       "text": "That's room to run.",
-      "start": 32.8079,
-      "end": 33.8379,
+      "start": 32.908,
+      "end": 33.858,
       "words": [
         {
           "word": "that's",
-          "start": 32.8079,
-          "end": 33.1479
+          "start": 32.908,
+          "end": 33.178
         },
         {
           "word": "room",
-          "start": 33.1479,
-          "end": 33.4479
+          "start": 33.178,
+          "end": 33.418
         },
         {
           "word": "to",
-          "start": 33.4479,
-          "end": 33.5279
+          "start": 33.418,
+          "end": 33.478
         },
         {
           "word": "run",
-          "start": 33.5279,
-          "end": 33.8379
+          "start": 33.478,
+          "end": 33.858
         }
       ]
     },
     {
       "scene": "chew",
       "text": "Wait. Is she eating the fence?",
-      "start": 34.0847,
-      "end": 35.9148,
+      "start": 34.2277,
+      "end": 35.9977,
       "words": [
         {
           "word": "wait",
-          "start": 34.0847,
-          "end": 34.3448
+          "start": 34.2277,
+          "end": 34.4877
         },
         {
           "word": "is",
-          "start": 34.3448,
-          "end": 34.4748
+          "start": 34.6277,
+          "end": 34.7877
         },
         {
           "word": "she",
-          "start": 34.4748,
-          "end": 34.8048
+          "start": 34.7877,
+          "end": 35.1177
         },
         {
           "word": "eating",
-          "start": 34.8048,
-          "end": 35.0648
+          "start": 35.1177,
+          "end": 35.4077
         },
         {
           "word": "the",
-          "start": 35.0648,
-          "end": 35.1348
+          "start": 35.4077,
+          "end": 35.4977
         },
         {
           "word": "fence",
-          "start": 35.1348,
-          "end": 35.9148
+          "start": 35.4977,
+          "end": 35.9977
         }
       ]
     },
     {
       "scene": "teeth",
       "text": "Her teeth keep growing her whole life.",
-      "start": 36.0147,
-      "end": 38.5547,
+      "start": 36.2577,
+      "end": 38.2577,
       "words": [
         {
           "word": "her",
-          "start": 36.0147,
-          "end": 36.1448
+          "start": 36.2577,
+          "end": 36.4177
         },
         {
           "word": "teeth",
-          "start": 36.1448,
-          "end": 36.5847
+          "start": 36.4177,
+          "end": 36.7577
         },
         {
           "word": "keep",
-          "start": 36.5847,
-          "end": 36.8948
+          "start": 36.7577,
+          "end": 36.9777
         },
         {
           "word": "growing",
-          "start": 36.8948,
-          "end": 37.3548
+          "start": 36.9777,
+          "end": 37.4277
         },
         {
           "word": "her",
-          "start": 37.3548,
-          "end": 37.5348
+          "start": 37.4277,
+          "end": 37.5977
         },
         {
           "word": "whole",
-          "start": 37.5348,
-          "end": 38.0648
+          "start": 37.5977,
+          "end": 37.8977
         },
         {
           "word": "life",
-          "start": 38.0648,
-          "end": 38.5547
+          "start": 37.8977,
+          "end": 38.2577
         }
       ]
     },
     {
       "scene": "pile",
       "text": "So give her a pile of grass hay",
-      "start": 38.6748,
-      "end": 40.3448,
+      "start": 38.3577,
+      "end": 40.1477,
       "words": [
         {
           "word": "so",
-          "start": 38.6748,
-          "end": 38.8448
+          "start": 38.3577,
+          "end": 38.6077
         },
         {
           "word": "give",
-          "start": 38.8448,
-          "end": 39.0048
+          "start": 38.6077,
+          "end": 38.8277
         },
         {
           "word": "her",
-          "start": 39.0048,
-          "end": 39.1348
+          "start": 38.8277,
+          "end": 38.9577
         },
         {
           "word": "a",
-          "start": 39.1348,
-          "end": 39.1648
+          "start": 38.9577,
+          "end": 39.0077
         },
         {
           "word": "pile",
-          "start": 39.1648,
-          "end": 39.5847
+          "start": 39.0077,
+          "end": 39.3977
         },
         {
           "word": "of",
-          "start": 39.5847,
-          "end": 39.6648
+          "start": 39.3977,
+          "end": 39.4877
         },
         {
           "word": "grass",
-          "start": 39.6648,
-          "end": 40.0748
+          "start": 39.4877,
+          "end": 39.9077
         },
         {
           "word": "hay",
-          "start": 40.0748,
-          "end": 40.3448
+          "start": 39.9077,
+          "end": 40.1477
         }
       ]
     },
     {
       "scene": "size",
       "text": "about as big as she is, every day.",
-      "start": 40.3448,
-      "end": 42.3448,
+      "start": 40.1477,
+      "end": 42.1477,
       "words": [
         {
           "word": "about",
-          "start": 40.3448,
-          "end": 40.5847
+          "start": 40.1477,
+          "end": 40.4177
         },
         {
           "word": "as",
-          "start": 40.5847,
-          "end": 40.6848
+          "start": 40.4177,
+          "end": 40.5477
         },
         {
           "word": "big",
-          "start": 40.6848,
-          "end": 40.8848
+          "start": 40.5477,
+          "end": 40.8277
         },
         {
           "word": "as",
-          "start": 40.8848,
-          "end": 40.9447
+          "start": 40.8277,
+          "end": 40.9077
         },
         {
           "word": "she",
-          "start": 40.9447,
-          "end": 41.2848
+          "start": 40.9077,
+          "end": 41.2977
         },
         {
           "word": "is",
-          "start": 41.2848,
-          "end": 41.5648
+          "start": 41.2977,
+          "end": 41.5877
         },
         {
           "word": "every",
-          "start": 41.6248,
-          "end": 41.9748
+          "start": 41.5877,
+          "end": 41.8377
         },
         {
           "word": "day",
-          "start": 41.9748,
-          "end": 42.3448
+          "start": 41.8377,
+          "end": 42.1477
         }
       ]
     },
     {
       "scene": "more",
       "text": "Keep it topped up so she never runs out.",
-      "start": 42.4148,
-      "end": 44.5148,
+      "start": 42.2277,
+      "end": 44.4577,
       "words": [
         {
           "word": "keep",
-          "start": 42.4148,
-          "end": 42.6448
+          "start": 42.2277,
+          "end": 42.4677
         },
         {
           "word": "it",
-          "start": 42.6448,
-          "end": 42.7548
+          "start": 42.4677,
+          "end": 42.5977
         },
         {
           "word": "topped",
-          "start": 42.7548,
-          "end": 43.1248
+          "start": 42.5977,
+          "end": 42.9677
         },
         {
           "word": "up",
-          "start": 43.1248,
-          "end": 43.2848
+          "start": 42.9677,
+          "end": 43.1477
         },
         {
           "word": "so",
-          "start": 43.2848,
-          "end": 43.4248
+          "start": 43.1477,
+          "end": 43.3077
         },
         {
           "word": "she",
-          "start": 43.4248,
-          "end": 43.6248
+          "start": 43.3077,
+          "end": 43.4877
         },
         {
           "word": "never",
-          "start": 43.6248,
-          "end": 43.9548
+          "start": 43.4877,
+          "end": 43.8077
         },
         {
           "word": "runs",
-          "start": 43.9548,
-          "end": 44.3248
+          "start": 43.8077,
+          "end": 44.1777
         },
         {
           "word": "out",
-          "start": 44.3248,
-          "end": 44.5148
+          "start": 44.1777,
+          "end": 44.4577
         }
       ]
     },
     {
       "scene": "jaw",
       "text": "Watch that little jaw move from side to side.",
-      "start": 44.7448,
-      "end": 47.5648,
+      "start": 44.7077,
+      "end": 47.4277,
       "words": [
         {
           "word": "watch",
-          "start": 44.7448,
-          "end": 45.0448
+          "start": 44.7077,
+          "end": 44.9877
         },
         {
           "word": "that",
-          "start": 45.0448,
-          "end": 45.2448
+          "start": 44.9877,
+          "end": 45.1677
         },
         {
           "word": "little",
-          "start": 45.2448,
-          "end": 45.5448
+          "start": 45.1677,
+          "end": 45.3977
         },
         {
           "word": "jaw",
-          "start": 45.5448,
-          "end": 46.0048
+          "start": 45.3977,
+          "end": 45.7577
         },
         {
           "word": "move",
-          "start": 46.0048,
-          "end": 46.3648
+          "start": 45.7577,
+          "end": 46.1177
         },
         {
           "word": "from",
-          "start": 46.3648,
-          "end": 46.6148
+          "start": 46.1177,
+          "end": 46.3377
         },
         {
           "word": "side",
-          "start": 46.6148,
-          "end": 47.0348
+          "start": 46.3377,
+          "end": 46.7977
         },
         {
           "word": "to",
-          "start": 47.0348,
-          "end": 47.0948
+          "start": 46.7977,
+          "end": 46.8677
         },
         {
           "word": "side",
-          "start": 47.0948,
-          "end": 47.5648
+          "start": 46.8677,
+          "end": 47.4277
         }
       ]
     },
     {
       "scene": "grind",
       "text": "Chewing hay helps wear those teeth down.",
-      "start": 47.6947,
-      "end": 49.8948,
+      "start": 47.5777,
+      "end": 49.8477,
       "words": [
         {
           "word": "chewing",
-          "start": 47.6947,
-          "end": 48.0248
+          "start": 47.5777,
+          "end": 47.9577
         },
         {
           "word": "hay",
-          "start": 48.0248,
-          "end": 48.4047
+          "start": 47.9577,
+          "end": 48.2777
         },
         {
           "word": "helps",
-          "start": 48.4047,
-          "end": 48.7548
+          "start": 48.2777,
+          "end": 48.6577
         },
         {
           "word": "wear",
-          "start": 48.7548,
-          "end": 48.9948
+          "start": 48.6577,
+          "end": 48.9577
         },
         {
           "word": "those",
-          "start": 48.9948,
-          "end": 49.2348
+          "start": 48.9577,
+          "end": 49.1977
         },
         {
           "word": "teeth",
-          "start": 49.2348,
-          "end": 49.4848
+          "start": 49.1977,
+          "end": 49.5377
         },
         {
           "word": "down",
-          "start": 49.4848,
-          "end": 49.8948
+          "start": 49.5377,
+          "end": 49.8477
         }
       ]
     },
     {
       "scene": "hay",
       "text": "Hay, all day.",
-      "start": 49.9848,
-      "end": 51.0247,
+      "start": 49.9477,
+      "end": 50.9877,
       "words": [
         {
           "word": "hay",
-          "start": 49.9848,
-          "end": 50.2548
+          "start": 49.9477,
+          "end": 50.3677
         },
         {
           "word": "all",
-          "start": 50.3347,
-          "end": 50.6148
+          "start": 50.4477,
+          "end": 50.6877
         },
         {
           "word": "day",
-          "start": 50.6148,
-          "end": 51.0247
+          "start": 50.6877,
+          "end": 50.9877
         }
       ]
     },
     {
       "scene": "dots",
       "text": "Hang on. What are those little dots?",
-      "start": 51.2828,
-      "end": 52.9528,
+      "start": 51.3025,
+      "end": 53.1825,
       "words": [
         {
           "word": "hang",
-          "start": 51.2828,
-          "end": 51.5628
+          "start": 51.3025,
+          "end": 51.5725
         },
         {
           "word": "on",
-          "start": 51.5628,
-          "end": 51.7528
+          "start": 51.5725,
+          "end": 51.8425
         },
         {
           "word": "what",
-          "start": 51.7528,
-          "end": 52.0128
+          "start": 51.9525,
+          "end": 52.1525
         },
         {
           "word": "are",
-          "start": 52.0128,
-          "end": 52.0428
+          "start": 52.1525,
+          "end": 52.1825
         },
         {
           "word": "those",
-          "start": 52.0428,
-          "end": 52.2328
+          "start": 52.1825,
+          "end": 52.4125
         },
         {
           "word": "little",
-          "start": 52.2328,
-          "end": 52.3928
+          "start": 52.4125,
+          "end": 52.6525
         },
         {
           "word": "dots",
-          "start": 52.3928,
-          "end": 52.9528
+          "start": 52.6525,
+          "end": 53.1825
         }
       ]
     },
     {
       "scene": "trail",
       "text": "Oh. She's been here. And here. And here.",
-      "start": 52.9528,
-      "end": 56.1428,
+      "start": 53.2825,
+      "end": 55.5325,
       "words": [
         {
           "word": "oh",
-          "start": 52.9528,
-          "end": 53.4228
+          "start": 53.2825,
+          "end": 53.5325
         },
         {
           "word": "she's",
-          "start": 53.5428,
-          "end": 53.7728
+          "start": 53.6525,
+          "end": 53.8425
         },
         {
           "word": "been",
-          "start": 53.7728,
-          "end": 53.9228
+          "start": 53.8425,
+          "end": 54.0125
         },
         {
           "word": "here",
-          "start": 53.9228,
-          "end": 54.4128
+          "start": 54.0125,
+          "end": 54.3225
         },
         {
           "word": "and",
-          "start": 54.4128,
-          "end": 54.6528
+          "start": 54.4125,
+          "end": 54.6625
         },
         {
           "word": "here",
-          "start": 54.6528,
-          "end": 55.2028
+          "start": 54.6625,
+          "end": 54.9625
         },
         {
           "word": "and",
-          "start": 55.3328,
-          "end": 55.4928
+          "start": 55.0525,
+          "end": 55.2225
         },
         {
           "word": "here",
-          "start": 55.4928,
-          "end": 56.1428
+          "start": 55.2225,
+          "end": 55.5325
         }
       ]
     },
     {
       "scene": "learn",
       "text": "Rabbits can learn to use a litter box.",
-      "start": 56.8528,
-      "end": 58.5728,
+      "start": 55.6725,
+      "end": 57.7825,
       "words": [
         {
           "word": "rabbits",
-          "start": 56.8528,
-          "end": 57.1528
+          "start": 55.6725,
+          "end": 56.0625
         },
         {
           "word": "can",
-          "start": 57.1528,
-          "end": 57.2928
+          "start": 56.0625,
+          "end": 56.4925
         },
         {
           "word": "learn",
-          "start": 57.2928,
-          "end": 57.5728
+          "start": 56.4925,
+          "end": 56.7625
         },
         {
           "word": "to",
-          "start": 57.5728,
-          "end": 57.6828
+          "start": 56.7625,
+          "end": 56.8225
         },
         {
           "word": "use",
-          "start": 57.6828,
-          "end": 57.9328
+          "start": 56.8225,
+          "end": 57.0525
         },
         {
           "word": "a",
-          "start": 57.9328,
-          "end": 57.9628
+          "start": 57.0525,
+          "end": 57.0925
         },
         {
           "word": "litter",
-          "start": 57.9628,
-          "end": 58.1728
+          "start": 57.0925,
+          "end": 57.3525
         },
         {
           "word": "box",
-          "start": 58.1728,
-          "end": 58.5728
+          "start": 57.3525,
+          "end": 57.7825
         }
       ]
     },
     {
       "scene": "paper",
       "text": "Put paper litter in the bottom.",
-      "start": 58.6428,
-      "end": 59.8828,
+      "start": 57.8725,
+      "end": 59.4225,
       "words": [
         {
           "word": "put",
-          "start": 58.6428,
-          "end": 58.7828
+          "start": 57.8725,
+          "end": 58.0725
         },
         {
           "word": "paper",
-          "start": 58.7828,
-          "end": 59.0828
+          "start": 58.0725,
+          "end": 58.5225
         },
         {
           "word": "litter",
-          "start": 59.0828,
-          "end": 59.3528
+          "start": 58.5225,
+          "end": 58.8525
         },
         {
           "word": "in",
-          "start": 59.3528,
-          "end": 59.4228
+          "start": 58.8525,
+          "end": 58.9325
         },
         {
           "word": "the",
-          "start": 59.4228,
-          "end": 59.4928
+          "start": 58.9325,
+          "end": 59.0125
         },
         {
           "word": "bottom",
-          "start": 59.4928,
-          "end": 59.8828
+          "start": 59.0125,
+          "end": 59.4225
         }
       ]
     },
     {
       "scene": "top",
       "text": "Add fresh hay on top.",
-      "start": 59.8828,
-      "end": 61.2328,
+      "start": 59.5325,
+      "end": 60.8725,
       "words": [
         {
           "word": "add",
-          "start": 59.8828,
-          "end": 60.1528
+          "start": 59.5325,
+          "end": 59.7925
         },
         {
           "word": "fresh",
-          "start": 60.1528,
-          "end": 60.5028
+          "start": 59.7925,
+          "end": 60.1425
         },
         {
           "word": "hay",
-          "start": 60.5028,
-          "end": 60.6828
+          "start": 60.1425,
+          "end": 60.3925
         },
         {
           "word": "on",
-          "start": 60.6828,
-          "end": 60.8028
+          "start": 60.3925,
+          "end": 60.5525
         },
         {
           "word": "top",
-          "start": 60.8028,
-          "end": 61.2328
+          "start": 60.5525,
+          "end": 60.8725
         }
       ]
     },
     {
       "scene": "snack",
       "text": "Now she can snack while she goes.",
-      "start": 61.4828,
-      "end": 63.0628,
+      "start": 61.0125,
+      "end": 62.8625,
       "words": [
         {
           "word": "now",
-          "start": 61.4828,
-          "end": 61.6628
+          "start": 61.0125,
+          "end": 61.2225
         },
         {
           "word": "she",
-          "start": 61.6628,
-          "end": 61.8028
+          "start": 61.2225,
+          "end": 61.3725
         },
         {
           "word": "can",
-          "start": 61.8028,
-          "end": 61.9428
+          "start": 61.3725,
+          "end": 61.5925
         },
         {
           "word": "snack",
-          "start": 61.9428,
-          "end": 62.3028
+          "start": 61.5925,
+          "end": 62.0625
         },
         {
           "word": "while",
-          "start": 62.3028,
-          "end": 62.4028
+          "start": 62.0625,
+          "end": 62.2225
         },
         {
           "word": "she",
-          "start": 62.4028,
-          "end": 62.5328
+          "start": 62.2225,
+          "end": 62.4125
         },
         {
           "word": "goes",
-          "start": 62.5328,
-          "end": 63.0628
+          "start": 62.4125,
+          "end": 62.8625
         }
       ]
     },
     {
       "scene": "corner",
       "text": "Same little dots. Same corner.",
-      "start": 63.0628,
-      "end": 65.1128,
+      "start": 62.9525,
+      "end": 64.7725,
       "words": [
         {
           "word": "same",
-          "start": 63.0628,
-          "end": 63.5228
+          "start": 62.9525,
+          "end": 63.2725
         },
         {
           "word": "little",
-          "start": 63.5228,
-          "end": 63.6928
+          "start": 63.2725,
+          "end": 63.4825
         },
         {
           "word": "dots",
-          "start": 63.6928,
-          "end": 64.3228
+          "start": 63.4825,
+          "end": 63.9425
         },
         {
           "word": "same",
-          "start": 64.3228,
-          "end": 64.6728
+          "start": 64.0525,
+          "end": 64.3625
         },
         {
           "word": "corner",
-          "start": 64.6728,
-          "end": 65.1128
+          "start": 64.3625,
+          "end": 64.7725
         }
       ]
     },
     {
       "scene": "box",
       "text": "The litter box.",
-      "start": 65.1128,
-      "end": 65.8528,
+      "start": 64.8925,
+      "end": 65.7025,
       "words": [
         {
           "word": "the",
-          "start": 65.1128,
-          "end": 65.1928
+          "start": 64.8925,
+          "end": 64.9825
         },
         {
           "word": "litter",
-          "start": 65.1928,
-          "end": 65.4228
+          "start": 64.9825,
+          "end": 65.2325
         },
         {
           "word": "box",
-          "start": 65.4228,
-          "end": 65.8528
+          "start": 65.2325,
+          "end": 65.7025
         }
       ]
     },
     {
       "scene": "shadow",
       "text": "But a shadow sweeps across the grass.",
-      "start": 65.976,
-      "end": 68.336,
+      "start": 65.9672,
+      "end": 68.1172,
       "words": [
         {
           "word": "but",
-          "start": 65.976,
-          "end": 66.156
+          "start": 65.9672,
+          "end": 66.2372
         },
         {
           "word": "a",
-          "start": 66.156,
-          "end": 66.196
+          "start": 66.2372,
+          "end": 66.2672
         },
         {
           "word": "shadow",
-          "start": 66.196,
-          "end": 66.816
+          "start": 66.2672,
+          "end": 66.7472
         },
         {
           "word": "sweeps",
-          "start": 66.816,
-          "end": 67.256
+          "start": 66.7472,
+          "end": 67.1772
         },
         {
           "word": "across",
-          "start": 67.256,
-          "end": 67.656
+          "start": 67.1772,
+          "end": 67.5372
         },
         {
           "word": "the",
-          "start": 67.656,
-          "end": 67.766
+          "start": 67.5372,
+          "end": 67.6272
         },
         {
           "word": "grass",
-          "start": 67.766,
-          "end": 68.336
+          "start": 67.6272,
+          "end": 68.1172
         }
       ]
     },
     {
       "scene": "freeze",
       "text": "She freezes. Where can she hide?",
-      "start": 68.426,
-      "end": 70.286,
+      "start": 68.2272,
+      "end": 69.8772,
       "words": [
         {
           "word": "she",
-          "start": 68.426,
-          "end": 68.586
+          "start": 68.2272,
+          "end": 68.3672
         },
         {
           "word": "freezes",
-          "start": 68.586,
-          "end": 69.276
+          "start": 68.3672,
+          "end": 68.9372
         },
         {
           "word": "where",
-          "start": 69.356,
-          "end": 69.476
+          "start": 69.0272,
+          "end": 69.1672
         },
         {
           "word": "can",
-          "start": 69.476,
-          "end": 69.636
+          "start": 69.1672,
+          "end": 69.3272
         },
         {
           "word": "she",
-          "start": 69.636,
-          "end": 69.826
+          "start": 69.3272,
+          "end": 69.4772
         },
         {
           "word": "hide",
-          "start": 69.826,
-          "end": 70.286
+          "start": 69.4772,
+          "end": 69.8772
         }
       ]
     },
     {
       "scene": "prey",
       "text": "Rabbits are prey animals. They need somewhere to hide.",
-      "start": 70.366,
-      "end": 73.786,
+      "start": 70.3772,
+      "end": 73.3472,
       "words": [
         {
           "word": "rabbits",
-          "start": 70.366,
-          "end": 70.816
+          "start": 70.3772,
+          "end": 70.7672
         },
         {
           "word": "are",
-          "start": 70.816,
-          "end": 70.906
+          "start": 70.7672,
+          "end": 70.9172
         },
         {
           "word": "prey",
-          "start": 70.906,
-          "end": 71.346
+          "start": 70.9172,
+          "end": 71.3572
         },
         {
           "word": "animals",
-          "start": 71.346,
-          "end": 71.866
+          "start": 71.3572,
+          "end": 71.8972
         },
         {
           "word": "they",
-          "start": 71.996,
-          "end": 72.156
+          "start": 72.0772,
+          "end": 72.1572
         },
         {
           "word": "need",
-          "start": 72.156,
-          "end": 72.466
+          "start": 72.1572,
+          "end": 72.3772
         },
         {
           "word": "somewhere",
-          "start": 72.466,
-          "end": 72.966
+          "start": 72.3772,
+          "end": 72.8472
         },
         {
           "word": "to",
-          "start": 72.966,
-          "end": 73.036
+          "start": 72.8472,
+          "end": 72.9072
         },
         {
           "word": "hide",
-          "start": 73.036,
-          "end": 73.786
+          "start": 72.9072,
+          "end": 73.3472
         }
       ]
     },
     {
       "scene": "build",
       "text": "So give her a hideout with at least two exits.",
-      "start": 73.786,
-      "end": 76.306,
+      "start": 73.4472,
+      "end": 75.9072,
       "words": [
         {
           "word": "so",
-          "start": 73.786,
-          "end": 73.926
+          "start": 73.4472,
+          "end": 73.6572
         },
         {
           "word": "give",
-          "start": 73.926,
-          "end": 74.106
+          "start": 73.6572,
+          "end": 73.8772
         },
         {
           "word": "her",
-          "start": 74.106,
-          "end": 74.276
+          "start": 73.8772,
+          "end": 73.9972
         },
         {
           "word": "a",
-          "start": 74.276,
-          "end": 74.316
+          "start": 73.9972,
+          "end": 74.0272
         },
         {
           "word": "hideout",
-          "start": 74.316,
-          "end": 74.826
+          "start": 74.0272,
+          "end": 74.5672
         },
         {
           "word": "with",
-          "start": 74.826,
-          "end": 74.996
+          "start": 74.5672,
+          "end": 74.7472
         },
         {
           "word": "at",
-          "start": 74.996,
-          "end": 75.086
+          "start": 74.7472,
+          "end": 74.8172
         },
         {
           "word": "least",
-          "start": 75.086,
-          "end": 75.356
+          "start": 74.8172,
+          "end": 75.0872
         },
         {
           "word": "two",
-          "start": 75.356,
-          "end": 75.726
+          "start": 75.0872,
+          "end": 75.3772
         },
         {
           "word": "exits",
-          "start": 75.726,
-          "end": 76.306
+          "start": 75.3772,
+          "end": 75.9072
         }
       ]
     },
     {
       "scene": "again",
       "text": "Here comes that shadow again.",
-      "start": 76.376,
-      "end": 77.576,
+      "start": 75.9872,
+      "end": 77.1872,
       "words": [
         {
           "word": "here",
-          "start": 76.376,
-          "end": 76.476
+          "start": 75.9872,
+          "end": 76.0972
         },
         {
           "word": "comes",
-          "start": 76.476,
-          "end": 76.706
+          "start": 76.0972,
+          "end": 76.3072
         },
         {
           "word": "that",
-          "start": 76.706,
-          "end": 76.846
+          "start": 76.3072,
+          "end": 76.4572
         },
         {
           "word": "shadow",
-          "start": 76.846,
-          "end": 77.226
+          "start": 76.4572,
+          "end": 76.8672
         },
         {
           "word": "again",
-          "start": 77.226,
-          "end": 77.576
+          "start": 76.8672,
+          "end": 77.1872
         }
       ]
     },
     {
       "scene": "in",
       "text": "In she goes.",
-      "start": 77.656,
-      "end": 78.426,
+      "start": 77.5172,
+      "end": 78.2372,
       "words": [
         {
           "word": "in",
-          "start": 77.656,
-          "end": 77.816
+          "start": 77.5172,
+          "end": 77.6472
         },
         {
           "word": "she",
-          "start": 77.816,
-          "end": 77.976
+          "start": 77.6472,
+          "end": 77.8072
         },
         {
           "word": "goes",
-          "start": 77.976,
-          "end": 78.426
+          "start": 77.8072,
+          "end": 78.2372
         }
       ]
     },
     {
       "scene": "nose",
       "text": "And out pops a nose at the other end.",
-      "start": 78.516,
-      "end": 80.466,
+      "start": 78.3172,
+      "end": 80.3072,
       "words": [
         {
           "word": "and",
-          "start": 78.516,
-          "end": 78.746
+          "start": 78.3172,
+          "end": 78.5372
         },
         {
           "word": "out",
-          "start": 78.746,
-          "end": 78.966
+          "start": 78.6272,
+          "end": 78.8372
         },
         {
           "word": "pops",
-          "start": 78.966,
-          "end": 79.356
+          "start": 78.8372,
+          "end": 79.2372
         },
         {
           "word": "a",
-          "start": 79.356,
-          "end": 79.406
+          "start": 79.2372,
+          "end": 79.2972
         },
         {
           "word": "nose",
-          "start": 79.406,
-          "end": 79.756
+          "start": 79.2972,
+          "end": 79.5872
         },
         {
           "word": "at",
-          "start": 79.756,
-          "end": 79.836
+          "start": 79.5872,
+          "end": 79.6672
         },
         {
           "word": "the",
-          "start": 79.836,
-          "end": 79.996
+          "start": 79.6672,
+          "end": 79.7872
         },
         {
           "word": "other",
-          "start": 79.996,
-          "end": 80.256
+          "start": 79.7872,
+          "end": 80.0572
         },
         {
           "word": "end",
-          "start": 80.256,
-          "end": 80.466
+          "start": 80.0572,
+          "end": 80.3072
         }
       ]
     },
     {
       "scene": "doors",
       "text": "Two doors.",
-      "start": 80.566,
-      "end": 81.186,
+      "start": 80.4072,
+      "end": 81.0372,
       "words": [
         {
           "word": "two",
-          "start": 80.566,
-          "end": 80.736
+          "start": 80.4072,
+          "end": 80.6172
         },
         {
           "word": "doors",
-          "start": 80.736,
-          "end": 81.186
+          "start": 80.6172,
+          "end": 81.0372
         }
       ]
     },
     {
       "scene": "summer",
       "text": "But on a hot summer afternoon,",
-      "start": 81.3427,
-      "end": 83.2427,
+      "start": 81.3302,
+      "end": 82.7702,
       "words": [
         {
           "word": "but",
-          "start": 81.3427,
-          "end": 81.5027
+          "start": 81.3302,
+          "end": 81.5802
         },
         {
           "word": "on",
-          "start": 81.5027,
-          "end": 81.6027
+          "start": 81.5802,
+          "end": 81.6902
         },
         {
           "word": "a",
-          "start": 81.6027,
-          "end": 81.6627
+          "start": 81.6902,
+          "end": 81.7302
         },
         {
           "word": "hot",
-          "start": 81.6627,
-          "end": 82.0127
+          "start": 81.7302,
+          "end": 81.9502
         },
         {
           "word": "summer",
-          "start": 82.0127,
-          "end": 82.4127
+          "start": 81.9502,
+          "end": 82.2702
         },
         {
           "word": "afternoon",
-          "start": 82.4127,
-          "end": 83.2427
+          "start": 82.2702,
+          "end": 82.7702
         }
       ]
     },
     {
       "scene": "flat",
       "text": "she stretches out flat in the sun.",
-      "start": 83.2427,
-      "end": 85.1227,
+      "start": 82.8602,
+      "end": 84.3902,
       "words": [
         {
           "word": "she",
-          "start": 83.2427,
-          "end": 83.4327
+          "start": 82.8602,
+          "end": 82.9902
         },
         {
           "word": "stretches",
-          "start": 83.4327,
-          "end": 83.9227
+          "start": 82.9902,
+          "end": 83.4802
         },
         {
           "word": "out",
-          "start": 83.9227,
-          "end": 84.0727
+          "start": 83.4802,
+          "end": 83.6102
         },
         {
           "word": "flat",
-          "start": 84.0727,
-          "end": 84.5227
+          "start": 83.6102,
+          "end": 83.9102
         },
         {
           "word": "in",
-          "start": 84.5227,
-          "end": 84.6427
+          "start": 83.9102,
+          "end": 83.9702
         },
         {
           "word": "the",
-          "start": 84.6427,
-          "end": 84.7127
+          "start": 83.9702,
+          "end": 84.0302
         },
         {
           "word": "sun",
-          "start": 84.7127,
-          "end": 85.1227
+          "start": 84.0302,
+          "end": 84.3902
         }
       ]
     },
     {
       "scene": "risk",
       "text": "Rabbits can get heatstroke.",
-      "start": 85.2327,
-      "end": 86.4227,
+      "start": 84.5202,
+      "end": 85.9302,
       "words": [
         {
           "word": "rabbits",
-          "start": 85.2327,
-          "end": 85.5227
+          "start": 84.5202,
+          "end": 84.8702
         },
         {
           "word": "can",
-          "start": 85.5227,
-          "end": 85.6527
+          "start": 84.8702,
+          "end": 85.1902
         },
         {
           "word": "get",
-          "start": 85.6527,
-          "end": 85.7827
+          "start": 85.1902,
+          "end": 85.3502
         },
         {
           "word": "heatstroke",
-          "start": 85.7827,
-          "end": 86.4227
+          "start": 85.3502,
+          "end": 85.9302
         }
       ]
     },
     {
       "scene": "move",
       "text": "In this heat, she's safest in a cool room.",
-      "start": 86.7827,
-      "end": 89.1127,
+      "start": 86.0202,
+      "end": 88.3402,
       "words": [
         {
           "word": "in",
-          "start": 86.7827,
-          "end": 86.9027
+          "start": 86.0202,
+          "end": 86.1702
         },
         {
           "word": "this",
-          "start": 86.9027,
-          "end": 87.1127
+          "start": 86.1702,
+          "end": 86.3402
         },
         {
           "word": "heat",
-          "start": 87.1127,
-          "end": 87.5427
+          "start": 86.3402,
+          "end": 86.7602
         },
         {
           "word": "she's",
-          "start": 87.5427,
-          "end": 87.7527
+          "start": 86.7602,
+          "end": 86.9502
         },
         {
           "word": "safest",
-          "start": 87.7527,
-          "end": 88.1927
+          "start": 86.9502,
+          "end": 87.4502
         },
         {
           "word": "in",
-          "start": 88.1927,
-          "end": 88.2727
+          "start": 87.4502,
+          "end": 87.5502
         },
         {
           "word": "a",
-          "start": 88.2727,
-          "end": 88.3127
+          "start": 87.5502,
+          "end": 87.5902
         },
         {
           "word": "cool",
-          "start": 88.3127,
-          "end": 88.6527
+          "start": 87.5902,
+          "end": 87.9002
         },
         {
           "word": "room",
-          "start": 88.6527,
-          "end": 89.1127
+          "start": 87.9002,
+          "end": 88.3402
         }
       ]
     },
     {
       "scene": "window",
       "text": "Let's move the whole pen away from that sunny window.",
-      "start": 89.1127,
-      "end": 91.1227,
+      "start": 88.4402,
+      "end": 91.1402,
       "words": [
         {
           "word": "let's",
-          "start": 89.1127,
-          "end": 89.3027
+          "start": 88.4402,
+          "end": 88.6502
         },
         {
           "word": "move",
-          "start": 89.3027,
-          "end": 89.4627
+          "start": 88.6502,
+          "end": 88.8402
         },
         {
           "word": "the",
-          "start": 89.4627,
-          "end": 89.5527
+          "start": 88.8402,
+          "end": 88.9202
         },
         {
           "word": "whole",
-          "start": 89.5527,
-          "end": 89.7527
+          "start": 88.9202,
+          "end": 89.2302
         },
         {
           "word": "pen",
-          "start": 89.7527,
-          "end": 89.9827
+          "start": 89.2302,
+          "end": 89.6202
         },
         {
           "word": "away",
-          "start": 89.9827,
-          "end": 90.1527
+          "start": 89.6202,
+          "end": 90.0602
         },
         {
           "word": "from",
-          "start": 90.1527,
-          "end": 90.3127
+          "start": 90.0602,
+          "end": 90.2702
         },
         {
           "word": "that",
-          "start": 90.3127,
-          "end": 90.4327
+          "start": 90.2702,
+          "end": 90.4302
         },
         {
           "word": "sunny",
-          "start": 90.4327,
-          "end": 90.6827
+          "start": 90.4302,
+          "end": 90.7302
         },
         {
           "word": "window",
-          "start": 90.6827,
-          "end": 91.1227
+          "start": 90.7302,
+          "end": 91.1402
         }
       ]
     },
     {
       "scene": "wash",
       "text": "Same afternoon. Now she's washing her face.",
-      "start": 91.2527,
-      "end": 93.6427,
+      "start": 91.2402,
+      "end": 93.5002,
       "words": [
         {
           "word": "same",
-          "start": 91.2527,
-          "end": 91.5027
+          "start": 91.2402,
+          "end": 91.5602
         },
         {
           "word": "afternoon",
-          "start": 91.5027,
-          "end": 92.0727
+          "start": 91.5602,
+          "end": 92.2602
         },
         {
           "word": "now",
-          "start": 92.3327,
-          "end": 92.5227
+          "start": 92.2602,
+          "end": 92.4102
         },
         {
           "word": "she's",
-          "start": 92.5227,
-          "end": 92.7327
+          "start": 92.4102,
+          "end": 92.6202
         },
         {
           "word": "washing",
-          "start": 92.7327,
-          "end": 93.0827
+          "start": 92.6202,
+          "end": 92.9302
         },
         {
           "word": "her",
-          "start": 93.0827,
-          "end": 93.1527
+          "start": 92.9302,
+          "end": 93.0402
         },
         {
           "word": "face",
-          "start": 93.1527,
-          "end": 93.6427
+          "start": 93.0402,
+          "end": 93.5002
         }
       ]
     },
     {
       "scene": "inside",
       "text": "Indoors.",
-      "start": 93.7527,
-      "end": 94.3827,
+      "start": 93.5902,
+      "end": 94.3802,
       "words": [
         {
           "word": "indoors",
-          "start": 93.7527,
-          "end": 94.3827
+          "start": 93.5902,
+          "end": 94.3802
         }
       ]
     },
     {
       "scene": "perfect",
       "text": "There. Perfect.",
-      "start": 94.6102,
-      "end": 96.0002,
+      "start": 94.7005,
+      "end": 95.5405,
       "words": [
         {
           "word": "there",
-          "start": 94.6102,
-          "end": 95.1902
+          "start": 94.7005,
+          "end": 94.9605
         },
         {
           "word": "perfect",
-          "start": 95.4602,
-          "end": 96.0002
+          "start": 95.0305,
+          "end": 95.5405
         }
       ]
     },
     {
       "scene": "still",
       "text": "So why is she sitting so still in the corner?",
-      "start": 96.3702,
-      "end": 98.8402,
+      "start": 96.0505,
+      "end": 98.9705,
       "words": [
         {
           "word": "so",
-          "start": 96.3702,
-          "end": 96.6302
+          "start": 96.0505,
+          "end": 96.2405
         },
         {
           "word": "why",
-          "start": 96.6302,
-          "end": 96.7902
+          "start": 96.2405,
+          "end": 96.7205
         },
         {
           "word": "is",
-          "start": 96.7902,
-          "end": 96.9002
+          "start": 96.7205,
+          "end": 96.8905
         },
         {
           "word": "she",
-          "start": 96.9002,
-          "end": 97.0602
+          "start": 96.8905,
+          "end": 97.0905
         },
         {
           "word": "sitting",
-          "start": 97.0602,
-          "end": 97.4002
+          "start": 97.0905,
+          "end": 97.6805
         },
         {
           "word": "so",
-          "start": 97.4002,
-          "end": 97.5802
+          "start": 97.6805,
+          "end": 97.9605
         },
         {
           "word": "still",
-          "start": 97.5802,
-          "end": 98.0202
+          "start": 97.9605,
+          "end": 98.3905
         },
         {
           "word": "in",
-          "start": 98.0202,
-          "end": 98.0802
+          "start": 98.3905,
+          "end": 98.4505
         },
         {
           "word": "the",
-          "start": 98.0802,
-          "end": 98.1402
+          "start": 98.4505,
+          "end": 98.5205
         },
         {
           "word": "corner",
-          "start": 98.1402,
-          "end": 98.8402
+          "start": 98.5205,
+          "end": 98.9705
         }
       ]
     },
     {
       "scene": "water",
       "text": "Look in her water bowl.",
-      "start": 98.8402,
-      "end": 99.8202,
+      "start": 99.0605,
+      "end": 99.9505,
       "words": [
         {
           "word": "look",
-          "start": 98.8402,
-          "end": 98.9702
+          "start": 99.0605,
+          "end": 99.2205
         },
         {
           "word": "in",
-          "start": 98.9702,
-          "end": 99.0402
+          "start": 99.2205,
+          "end": 99.2905
         },
         {
           "word": "her",
-          "start": 99.0402,
-          "end": 99.1402
+          "start": 99.2905,
+          "end": 99.3705
         },
         {
           "word": "water",
-          "start": 99.1402,
-          "end": 99.4502
+          "start": 99.3705,
+          "end": 99.6905
         },
         {
           "word": "bowl",
-          "start": 99.4502,
-          "end": 99.8202
+          "start": 99.6905,
+          "end": 99.9505
         }
       ]
     },
     {
       "scene": "reflection",
       "text": "That little face looking back? It's hers.",
-      "start": 99.8202,
-      "end": 101.8302,
+      "start": 100.0305,
+      "end": 101.7505,
       "words": [
         {
           "word": "that",
-          "start": 99.8202,
-          "end": 99.9702
+          "start": 100.0305,
+          "end": 100.1505
         },
         {
           "word": "little",
-          "start": 99.9702,
-          "end": 100.1702
+          "start": 100.1505,
+          "end": 100.3105
         },
         {
           "word": "face",
-          "start": 100.1702,
-          "end": 100.5002
+          "start": 100.3105,
+          "end": 100.6105
         },
         {
           "word": "looking",
-          "start": 100.5002,
-          "end": 100.7802
+          "start": 100.6105,
+          "end": 100.8705
         },
         {
           "word": "back",
-          "start": 100.7802,
-          "end": 101.1302
+          "start": 100.8705,
+          "end": 101.2505
         },
         {
           "word": "it's",
-          "start": 101.2202,
-          "end": 101.3602
+          "start": 101.2505,
+          "end": 101.3905
         },
         {
           "word": "hers",
-          "start": 101.3602,
-          "end": 101.8302
+          "start": 101.3905,
+          "end": 101.7505
         }
       ]
     },
     {
       "scene": "rewind",
       "text": "Rewind. Back through the garden.",
-      "start": 101.9102,
-      "end": 103.7402,
+      "start": 102.0005,
+      "end": 103.8405,
       "words": [
         {
           "word": "rewind",
-          "start": 101.9102,
-          "end": 102.5302
+          "start": 102.0005,
+          "end": 102.6605
         },
         {
           "word": "back",
-          "start": 102.5302,
-          "end": 102.8202
+          "start": 102.6605,
+          "end": 103.0505
         },
         {
           "word": "through",
-          "start": 102.8202,
-          "end": 103.1402
+          "start": 103.0505,
+          "end": 103.2005
         },
         {
           "word": "the",
-          "start": 103.1402,
-          "end": 103.2102
+          "start": 103.2005,
+          "end": 103.2905
         },
         {
           "word": "garden",
-          "start": 103.2102,
-          "end": 103.7402
+          "start": 103.2905,
+          "end": 103.8405
         }
       ]
     },
     {
       "scene": "start",
       "text": "All the way back to that wooden hutch.",
-      "start": 103.8502,
-      "end": 105.5402,
+      "start": 104.0705,
+      "end": 105.7405,
       "words": [
         {
           "word": "all",
-          "start": 103.8502,
-          "end": 104.1202
+          "start": 104.0705,
+          "end": 104.2205
         },
         {
           "word": "the",
-          "start": 104.1202,
-          "end": 104.1802
+          "start": 104.2205,
+          "end": 104.2805
         },
         {
           "word": "way",
-          "start": 104.1802,
-          "end": 104.3402
+          "start": 104.2805,
+          "end": 104.4105
         },
         {
           "word": "back",
-          "start": 104.3402,
-          "end": 104.5802
+          "start": 104.4105,
+          "end": 104.6105
         },
         {
           "word": "to",
-          "start": 104.5802,
-          "end": 104.6602
+          "start": 104.6105,
+          "end": 104.7005
         },
         {
           "word": "that",
-          "start": 104.6602,
-          "end": 104.8402
+          "start": 104.7005,
+          "end": 104.8505
         },
         {
           "word": "wooden",
-          "start": 104.8402,
-          "end": 105.1602
+          "start": 104.8505,
+          "end": 105.2605
         },
         {
           "word": "hutch",
-          "start": 105.1602,
-          "end": 105.5402
+          "start": 105.2605,
+          "end": 105.7405
         }
       ]
     },
     {
       "scene": "count",
       "text": "How many rabbits have you seen?",
-      "start": 105.6202,
-      "end": 106.9102,
+      "start": 105.8405,
+      "end": 107.0705,
       "words": [
         {
           "word": "how",
-          "start": 105.6202,
-          "end": 105.6902
+          "start": 105.8405,
+          "end": 105.9505
         },
         {
           "word": "many",
-          "start": 105.6902,
-          "end": 105.8502
+          "start": 105.9505,
+          "end": 106.1605
         },
         {
           "word": "rabbits",
-          "start": 105.8502,
-          "end": 106.2702
+          "start": 106.1605,
+          "end": 106.5205
         },
         {
           "word": "have",
-          "start": 106.2702,
-          "end": 106.3902
+          "start": 106.5205,
+          "end": 106.6305
         },
         {
           "word": "you",
-          "start": 106.3902,
-          "end": 106.4602
+          "start": 106.6305,
+          "end": 106.7205
         },
         {
           "word": "seen",
-          "start": 106.4602,
-          "end": 106.9102
+          "start": 106.7205,
+          "end": 107.0705
         }
       ]
     },
     {
       "scene": "one",
       "text": "One. Every single time.",
-      "start": 107.0102,
-      "end": 108.6002,
+      "start": 107.1605,
+      "end": 108.6005,
       "words": [
         {
           "word": "one",
-          "start": 107.0102,
-          "end": 107.4102
+          "start": 107.1605,
+          "end": 107.4305
         },
         {
           "word": "every",
-          "start": 107.5002,
-          "end": 107.8602
+          "start": 107.5205,
+          "end": 107.9405
         },
         {
           "word": "single",
-          "start": 107.8602,
-          "end": 108.2102
+          "start": 107.9405,
+          "end": 108.3005
         },
         {
           "word": "time",
-          "start": 108.2102,
-          "end": 108.6002
+          "start": 108.3005,
+          "end": 108.6005
         }
       ]
     },
     {
       "scene": "social",
       "text": "Rabbits are social. She could use a rabbit friend.",
-      "start": 108.8415,
-      "end": 111.4515,
+      "start": 108.931,
+      "end": 111.491,
       "words": [
         {
           "word": "rabbits",
-          "start": 108.8415,
-          "end": 109.2515
+          "start": 108.931,
+          "end": 109.321
         },
         {
           "word": "are",
-          "start": 109.2515,
-          "end": 109.3215
+          "start": 109.321,
+          "end": 109.401
         },
         {
           "word": "social",
-          "start": 109.3215,
-          "end": 110.0415
+          "start": 109.401,
+          "end": 110.051
         },
         {
           "word": "she",
-          "start": 110.1615,
-          "end": 110.2915
+          "start": 110.151,
+          "end": 110.261
         },
         {
           "word": "could",
-          "start": 110.2915,
-          "end": 110.4415
+          "start": 110.261,
+          "end": 110.391
         },
         {
           "word": "use",
-          "start": 110.4415,
-          "end": 110.6415
+          "start": 110.391,
+          "end": 110.571
         },
         {
           "word": "a",
-          "start": 110.6415,
-          "end": 110.6815
+          "start": 110.571,
+          "end": 110.611
         },
         {
           "word": "rabbit",
-          "start": 110.6815,
-          "end": 111.0915
+          "start": 110.611,
+          "end": 110.991
         },
         {
           "word": "friend",
-          "start": 111.0915,
-          "end": 111.4515
+          "start": 110.991,
+          "end": 111.491
         }
       ]
     },
     {
       "scene": "slow",
       "text": "But don't just put them together.",
-      "start": 111.6115,
-      "end": 113.4115,
+      "start": 111.581,
+      "end": 112.771,
       "words": [
         {
           "word": "but",
-          "start": 111.6115,
-          "end": 111.8215
+          "start": 111.581,
+          "end": 111.691
         },
         {
           "word": "don't",
-          "start": 111.9515,
-          "end": 112.2915
+          "start": 111.691,
+          "end": 111.861
         },
         {
           "word": "just",
-          "start": 112.2915,
-          "end": 112.4515
+          "start": 111.861,
+          "end": 112.021
         },
         {
           "word": "put",
-          "start": 112.4515,
-          "end": 112.7315
+          "start": 112.021,
+          "end": 112.171
         },
         {
           "word": "them",
-          "start": 112.7315,
-          "end": 112.9015
+          "start": 112.171,
+          "end": 112.281
         },
         {
           "word": "together",
-          "start": 112.9015,
-          "end": 113.4115
+          "start": 112.281,
+          "end": 112.771
         }
       ]
     },
     {
       "scene": "fixed",
       "text": "She's spayed. He's neutered.",
-      "start": 113.8415,
-      "end": 115.6415,
+      "start": 112.891,
+      "end": 114.541,
       "words": [
         {
           "word": "she's",
-          "start": 113.8415,
-          "end": 114.0215
+          "start": 112.891,
+          "end": 113.171
         },
         {
           "word": "spayed",
-          "start": 114.0215,
-          "end": 114.5415
+          "start": 113.171,
+          "end": 113.711
         },
         {
           "word": "he's",
-          "start": 114.5415,
-          "end": 115.0515
+          "start": 113.821,
+          "end": 114.061
         },
         {
           "word": "neutered",
-          "start": 115.0515,
-          "end": 115.6415
+          "start": 114.061,
+          "end": 114.541
         }
       ]
     },
     {
       "scene": "pens",
       "text": "Introduce them slowly. Here they are in separate pens.",
-      "start": 115.6415,
-      "end": 118.6515,
+      "start": 114.611,
+      "end": 117.501,
       "words": [
         {
           "word": "introduce",
-          "start": 115.6415,
-          "end": 116.0415
+          "start": 114.611,
+          "end": 115.171
         },
         {
           "word": "them",
-          "start": 116.0415,
-          "end": 116.1715
+          "start": 115.171,
+          "end": 115.341
         },
         {
           "word": "slowly",
-          "start": 116.1715,
-          "end": 116.9215
+          "start": 115.341,
+          "end": 116.081
         },
         {
           "word": "here",
-          "start": 117.2015,
-          "end": 117.3315
+          "start": 116.161,
+          "end": 116.281
         },
         {
           "word": "they",
-          "start": 117.3315,
-          "end": 117.4815
+          "start": 116.281,
+          "end": 116.431
         },
         {
           "word": "are",
-          "start": 117.4815,
-          "end": 117.6315
+          "start": 116.431,
+          "end": 116.561
         },
         {
           "word": "in",
-          "start": 117.6315,
-          "end": 117.7015
+          "start": 116.561,
+          "end": 116.631
         },
         {
           "word": "separate",
-          "start": 117.7015,
-          "end": 118.0615
+          "start": 116.631,
+          "end": 117.021
         },
         {
           "word": "pens",
-          "start": 118.0615,
-          "end": 118.6515
+          "start": 117.021,
+          "end": 117.501
         }
       ]
     },
     {
       "scene": "bond",
       "text": "Once they've bonded, they can share a home.",
-      "start": 118.7315,
-      "end": 120.4515,
+      "start": 117.581,
+      "end": 119.661,
       "words": [
         {
           "word": "once",
-          "start": 118.7315,
-          "end": 118.9615
+          "start": 117.581,
+          "end": 117.841
         },
         {
           "word": "they've",
-          "start": 118.9615,
-          "end": 119.1115
+          "start": 117.841,
+          "end": 117.981
         },
         {
           "word": "bonded",
-          "start": 119.1115,
-          "end": 119.5215
+          "start": 117.981,
+          "end": 118.541
         },
         {
           "word": "they",
-          "start": 119.5215,
-          "end": 119.5915
+          "start": 118.541,
+          "end": 118.931
         },
         {
           "word": "can",
-          "start": 119.5915,
-          "end": 119.7615
+          "start": 118.931,
+          "end": 119.051
         },
         {
           "word": "share",
-          "start": 119.7615,
-          "end": 120.0715
+          "start": 119.051,
+          "end": 119.331
         },
         {
           "word": "a",
-          "start": 120.0715,
-          "end": 120.1015
+          "start": 119.331,
+          "end": 119.361
         },
         {
           "word": "home",
-          "start": 120.1015,
-          "end": 120.4515
+          "start": 119.361,
+          "end": 119.661
         }
       ]
     },
     {
       "scene": "look",
       "text": "Same corner. This time, when she looks up,",
-      "start": 120.6215,
-      "end": 122.6515,
+      "start": 119.821,
+      "end": 122.151,
       "words": [
         {
           "word": "same",
-          "start": 120.6215,
-          "end": 120.8315
+          "start": 119.821,
+          "end": 120.171
         },
         {
           "word": "corner",
-          "start": 120.8315,
-          "end": 121.2715
+          "start": 120.171,
+          "end": 120.701
         },
         {
           "word": "this",
-          "start": 121.5315,
-          "end": 121.6615
+          "start": 120.701,
+          "end": 120.901
         },
         {
           "word": "time",
-          "start": 121.6615,
-          "end": 121.8615
+          "start": 120.901,
+          "end": 121.341
         },
         {
           "word": "when",
-          "start": 121.8615,
-          "end": 121.9515
+          "start": 121.341,
+          "end": 121.451
         },
         {
           "word": "she",
-          "start": 121.9515,
-          "end": 122.0815
+          "start": 121.451,
+          "end": 121.591
         },
         {
           "word": "looks",
-          "start": 122.0815,
-          "end": 122.3415
+          "start": 121.591,
+          "end": 121.871
         },
         {
           "word": "up",
-          "start": 122.3415,
-          "end": 122.6515
+          "start": 121.871,
+          "end": 122.151
         }
       ]
     },
     {
       "scene": "groom",
       "text": "he washes her forehead.",
-      "start": 122.6515,
-      "end": 123.9115,
+      "start": 122.151,
+      "end": 123.321,
       "words": [
         {
           "word": "he",
-          "start": 122.6515,
-          "end": 122.7415
+          "start": 122.151,
+          "end": 122.261
         },
         {
           "word": "washes",
-          "start": 122.7415,
-          "end": 123.1515
+          "start": 122.261,
+          "end": 122.681
         },
         {
           "word": "her",
-          "start": 123.1515,
-          "end": 123.2215
+          "start": 122.681,
+          "end": 122.771
         },
         {
           "word": "forehead",
-          "start": 123.2215,
-          "end": 123.9115
+          "start": 122.771,
+          "end": 123.321
         }
       ]
     },
     {
       "scene": "return",
       "text": "She gets his ear.",
-      "start": 124.0115,
-      "end": 124.8115,
+      "start": 123.411,
+      "end": 124.201,
       "words": [
         {
           "word": "she",
-          "start": 124.0115,
-          "end": 124.1415
+          "start": 123.411,
+          "end": 123.551
         },
         {
           "word": "gets",
-          "start": 124.1415,
-          "end": 124.3415
+          "start": 123.551,
+          "end": 123.781
         },
         {
           "word": "his",
-          "start": 124.3415,
-          "end": 124.5115
+          "start": 123.781,
+          "end": 123.921
         },
         {
           "word": "ear",
-          "start": 124.5115,
-          "end": 124.8115
+          "start": 123.921,
+          "end": 124.201
         }
       ]
     },
     {
       "scene": "flop",
       "text": "Down she goes. Down he goes.",
-      "start": 124.8915,
-      "end": 126.7215,
+      "start": 124.311,
+      "end": 126.221,
       "words": [
         {
           "word": "down",
-          "start": 124.8915,
-          "end": 125.0915
+          "start": 124.311,
+          "end": 124.571
         },
         {
           "word": "she",
-          "start": 125.0915,
-          "end": 125.3115
+          "start": 124.571,
+          "end": 124.711
         },
         {
           "word": "goes",
-          "start": 125.3115,
-          "end": 125.8515
+          "start": 124.711,
+          "end": 125.291
         },
         {
           "word": "down",
-          "start": 125.9215,
-          "end": 126.0915
+          "start": 125.381,
+          "end": 125.611
         },
         {
           "word": "he",
-          "start": 126.0915,
-          "end": 126.2115
+          "start": 125.611,
+          "end": 125.771
         },
         {
           "word": "goes",
-          "start": 126.2115,
-          "end": 126.7215
+          "start": 125.771,
+          "end": 126.221
         }
       ]
     },
     {
       "scene": "friend",
       "text": "A friend.",
-      "start": 126.8315,
-      "end": 127.2415,
+      "start": 126.311,
+      "end": 126.901,
       "words": [
         {
           "word": "a",
-          "start": 126.8315,
-          "end": 126.9115
+          "start": 126.311,
+          "end": 126.381
         },
         {
           "word": "friend",
-          "start": 126.9115,
-          "end": 127.2415
+          "start": 126.381,
+          "end": 126.901
         }
       ]
     },
     {
       "scene": "half",
       "text": "Even the perfect room was only half the picture.",
-      "start": 127.3315,
-      "end": 129.3915,
+      "start": 127.001,
+      "end": 129.341,
       "words": [
         {
           "word": "even",
-          "start": 127.3315,
-          "end": 127.5315
+          "start": 127.001,
+          "end": 127.291
         },
         {
           "word": "the",
-          "start": 127.5315,
-          "end": 127.5915
+          "start": 127.291,
+          "end": 127.351
         },
         {
           "word": "perfect",
-          "start": 127.5915,
-          "end": 127.9715
+          "start": 127.351,
+          "end": 127.831
         },
         {
           "word": "room",
-          "start": 127.9715,
-          "end": 128.2415
+          "start": 127.831,
+          "end": 128.101
         },
         {
           "word": "was",
-          "start": 128.2415,
-          "end": 128.3915
+          "start": 128.101,
+          "end": 128.231
         },
         {
           "word": "only",
-          "start": 128.3915,
-          "end": 128.5815
+          "start": 128.231,
+          "end": 128.441
         },
         {
           "word": "half",
-          "start": 128.5815,
-          "end": 128.8215
+          "start": 128.441,
+          "end": 128.711
         },
         {
           "word": "the",
-          "start": 128.8215,
-          "end": 128.9215
+          "start": 128.711,
+          "end": 128.821
         },
         {
           "word": "picture",
-          "start": 128.9215,
-          "end": 129.3915
+          "start": 128.821,
+          "end": 129.341
         }
       ]
     },
     {
       "scene": "today",
       "text": "Have a rabbit? Check these things today.",
-      "start": 129.6007,
-      "end": 131.4507,
+      "start": 129.6801,
+      "end": 131.5401,
       "words": [
         {
           "word": "have",
-          "start": 129.6007,
-          "end": 129.7507
+          "start": 129.6801,
+          "end": 129.8301
         },
         {
           "word": "a",
-          "start": 129.7507,
-          "end": 129.8007
+          "start": 129.8301,
+          "end": 129.9001
         },
         {
           "word": "rabbit",
-          "start": 129.8007,
-          "end": 130.3807
+          "start": 129.9001,
+          "end": 130.3101
         },
         {
           "word": "check",
-          "start": 130.3807,
-          "end": 130.6207
+          "start": 130.3101,
+          "end": 130.5801
         },
         {
           "word": "these",
-          "start": 130.6207,
-          "end": 130.8507
+          "start": 130.5801,
+          "end": 130.7401
         },
         {
           "word": "things",
-          "start": 130.8507,
-          "end": 131.0707
+          "start": 130.7401,
+          "end": 131.0101
         },
         {
           "word": "today",
-          "start": 131.0707,
-          "end": 131.4507
+          "start": 131.0101,
+          "end": 131.5401
         }
       ]
     },
     {
       "scene": "checkfloor",
       "text": "A flat, solid floor with something soft on top?",
-      "start": 131.5207,
-      "end": 134.2607,
+      "start": 131.5401,
+      "end": 134.0401,
       "words": [
         {
           "word": "a",
-          "start": 131.5207,
-          "end": 131.6207
+          "start": 131.5401,
+          "end": 131.6001
         },
         {
           "word": "flat",
-          "start": 131.6207,
-          "end": 132.1607
+          "start": 131.6001,
+          "end": 132.0101
         },
         {
           "word": "solid",
-          "start": 132.1607,
-          "end": 132.6307
+          "start": 132.0101,
+          "end": 132.4501
         },
         {
           "word": "floor",
-          "start": 132.6307,
-          "end": 132.9907
+          "start": 132.4501,
+          "end": 132.7601
         },
         {
           "word": "with",
-          "start": 132.9907,
-          "end": 133.1607
+          "start": 132.7601,
+          "end": 132.8901
         },
         {
           "word": "something",
-          "start": 133.1607,
-          "end": 133.4607
+          "start": 132.8901,
+          "end": 133.1701
         },
         {
           "word": "soft",
-          "start": 133.4607,
-          "end": 133.7707
+          "start": 133.1701,
+          "end": 133.5501
         },
         {
           "word": "on",
-          "start": 133.7707,
-          "end": 133.9207
+          "start": 133.5501,
+          "end": 133.6901
         },
         {
           "word": "top",
-          "start": 133.9207,
-          "end": 134.2607
+          "start": 133.6901,
+          "end": 134.0401
         }
       ]
     },
     {
       "scene": "checkrun",
       "text": "Room to stand up and run?",
-      "start": 134.2607,
-      "end": 135.5707,
+      "start": 134.0401,
+      "end": 135.4201,
       "words": [
         {
           "word": "room",
-          "start": 134.2607,
-          "end": 134.5007
+          "start": 134.0401,
+          "end": 134.3101
         },
         {
           "word": "to",
-          "start": 134.5007,
-          "end": 134.6307
+          "start": 134.3101,
+          "end": 134.3901
         },
         {
           "word": "stand",
-          "start": 134.6307,
-          "end": 135.0307
+          "start": 134.3901,
+          "end": 134.8201
         },
         {
           "word": "up",
-          "start": 135.0307,
-          "end": 135.1807
+          "start": 134.8201,
+          "end": 134.9401
         },
         {
           "word": "and",
-          "start": 135.1807,
-          "end": 135.3207
+          "start": 134.9401,
+          "end": 135.1101
         },
         {
           "word": "run",
-          "start": 135.3207,
-          "end": 135.5707
+          "start": 135.1101,
+          "end": 135.4201
         }
       ]
     },
     {
       "scene": "checkhay",
       "text": "Unlimited grass hay?",
-      "start": 135.6607,
-      "end": 136.7507,
+      "start": 135.5201,
+      "end": 136.7701,
       "words": [
         {
           "word": "unlimited",
-          "start": 135.6607,
-          "end": 136.0707
+          "start": 135.5201,
+          "end": 136.0501
         },
         {
           "word": "grass",
-          "start": 136.0707,
-          "end": 136.4407
+          "start": 136.0501,
+          "end": 136.4501
         },
         {
           "word": "hay",
-          "start": 136.4407,
-          "end": 136.7507
+          "start": 136.4501,
+          "end": 136.7701
         }
       ]
     },
     {
       "scene": "checkdoors",
       "text": "A hideout with two exits?",
-      "start": 136.7507,
-      "end": 138.1207,
+      "start": 136.8501,
+      "end": 138.1701,
       "words": [
         {
           "word": "a",
-          "start": 136.7507,
-          "end": 136.8207
+          "start": 136.8501,
+          "end": 136.9201
         },
         {
           "word": "hideout",
-          "start": 136.8207,
-          "end": 137.3007
+          "start": 136.9201,
+          "end": 137.3501
         },
         {
           "word": "with",
-          "start": 137.3007,
-          "end": 137.4407
+          "start": 137.3501,
+          "end": 137.4701
         },
         {
           "word": "two",
-          "start": 137.4407,
-          "end": 137.6607
+          "start": 137.4701,
+          "end": 137.7101
         },
         {
           "word": "exits",
-          "start": 137.6607,
-          "end": 138.1207
+          "start": 137.7101,
+          "end": 138.1701
         }
       ]
     },
     {
       "scene": "checkpair",
       "text": "Adding a friend? Get both rabbits fixed first.",
-      "start": 138.1907,
-      "end": 140.5207,
+      "start": 138.1701,
+      "end": 140.7001,
       "words": [
         {
           "word": "adding",
-          "start": 138.1907,
-          "end": 138.4307
+          "start": 138.1701,
+          "end": 138.5101
         },
         {
           "word": "a",
-          "start": 138.4307,
-          "end": 138.4707
+          "start": 138.5101,
+          "end": 138.5401
         },
         {
           "word": "friend",
-          "start": 138.4707,
-          "end": 138.8607
+          "start": 138.5401,
+          "end": 138.9501
         },
         {
           "word": "get",
-          "start": 138.9207,
-          "end": 139.0507
+          "start": 138.9501,
+          "end": 139.1401
         },
         {
           "word": "both",
-          "start": 139.0507,
-          "end": 139.3507
+          "start": 139.1401,
+          "end": 139.5201
         },
         {
           "word": "rabbits",
-          "start": 139.3507,
-          "end": 139.7607
+          "start": 139.5201,
+          "end": 139.9001
         },
         {
           "word": "fixed",
-          "start": 139.7607,
-          "end": 140.0907
+          "start": 139.9001,
+          "end": 140.2201
         },
         {
           "word": "first",
-          "start": 140.0907,
-          "end": 140.5207
+          "start": 140.2201,
+          "end": 140.7001
         }
       ]
     },
     {
       "scene": "checkslow",
       "text": "Take introductions slowly.",
-      "start": 140.5207,
-      "end": 142.0407,
+      "start": 140.7001,
+      "end": 142.2701,
       "words": [
         {
           "word": "take",
-          "start": 140.5207,
-          "end": 140.8207
+          "start": 140.7001,
+          "end": 140.9001
         },
         {
           "word": "introductions",
-          "start": 140.8207,
-          "end": 141.4807
+          "start": 140.9001,
+          "end": 141.6401
         },
         {
           "word": "slowly",
-          "start": 141.4807,
-          "end": 142.0407
+          "start": 141.6401,
+          "end": 142.2701
         }
       ]
     },
     {
       "scene": "loop",
       "text": "And to think, it all started with...",
-      "start": 142.0407,
-      "end": 143.8207,
+      "start": 142.3401,
+      "end": 143.8301,
       "words": [
         {
           "word": "and",
-          "start": 142.0407,
-          "end": 142.1707
+          "start": 142.3401,
+          "end": 142.4601
         },
         {
           "word": "to",
-          "start": 142.1707,
-          "end": 142.2307
+          "start": 142.4601,
+          "end": 142.5201
         },
         {
           "word": "think",
-          "start": 142.2307,
-          "end": 142.6907
+          "start": 142.5201,
+          "end": 142.9001
         },
         {
           "word": "it",
-          "start": 142.6907,
-          "end": 142.8607
+          "start": 142.9001,
+          "end": 143.0201
         },
         {
           "word": "all",
-          "start": 142.8607,
-          "end": 143.0407
+          "start": 143.0201,
+          "end": 143.1501
         },
         {
           "word": "started",
-          "start": 143.0407,
-          "end": 143.4607
+          "start": 143.1501,
+          "end": 143.6101
         },
         {
           "word": "with",
-          "start": 143.4607,
-          "end": 143.8207
+          "start": 143.6101,
+          "end": 143.8301
         }
       ]
     }
   ],
-  "sha256": "3bc61083f05538cf4452acb8c97d0c6be48d906abea719e578bf0fd40c9edf84"
+  "sha256": "717d4bc78b14065eeff653fcb74fa62edfe6dbbbbd072fcf662249dddeffbbe2"
 }

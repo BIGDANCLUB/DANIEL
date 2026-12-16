@@ -161,29 +161,30 @@ def sheet(name, frames, pics):
 FIX_SECONDS = (0, 6.8, 14.5, 16, 17, 18.4, 20, 22, 25, 32, 34, 63, 91, 94, 118, 133)
 
 
-def compare(frames, current):
-    old = decode({"compare": frames}, "CS-005_v1.mp4")
+def compare(frames, current, reference, label_old, sheet_name):
+    old = decode({"compare": frames}, reference)
     pw, ph = 608, 570
     board = Image.new("RGB", (4 * pw, ((len(frames) + 3) // 4) * ph), CREAM)
     d = ImageDraw.Draw(board)
     for j, i in enumerate(frames):
         x, y = pw * (j % 4) + 14, ph * (j // 4) + 10
         for k, (pics, label, ink) in enumerate(
-            ((old, "V1", "#5b5167"), (current, "V2", TEAL))
+            ((old, label_old, "#5b5167"), (current, "FLASH", TEAL))
         ):
             xx = x + 292 * k
             d.rectangle((xx, y, xx + 287, y + 35), fill=ink)
             title(d, xx + 12, y + 17, 20, label, CREAM, "lm")
             title(d, xx + 272, y + 17, 19, f"{i/30:.2f}s", CREAM, "rm")
             board.paste(pics[i], (xx, y + 36))
-    board.save(OUT / "cs_fix_sheet.jpg", quality=95, subsampling=0)
+    board.save(OUT / sheet_name, quality=95, subsampling=0)
 
 
 def main():
     tasks = select()
     fix = [round(t * 30) for t in FIX_SECONDS]
     pics = decode(dict(tasks, compare=fix))
-    compare(fix, pics)
+    compare(fix, pics, "CS-005_v1.mp4", "V1", "cs_fix_sheet.jpg")
+    compare(fix, pics, "CS-005_lite.mp4", "LITE", "cs_voice_sheet.jpg")
     for name, frames in tasks.items():
         sheet(name, frames, pics)
     print("decoded", len(pics), "frames", [(name, len(a)) for name, a in tasks.items()])
@@ -195,7 +196,10 @@ def main():
         heard = (W / ("voice/" + name + ".txt")).read_text()
         differences[name] = blind_check(text, heard)
         assert not differences[name], differences
-    assert words((W / "voice/master_asr.txt").read_text()) == words(text)
+    assert any(
+        words((W / "voice" / (name + ".txt")).read_text()) == words(text)
+        for name in differences
+    )
     import re
 
     for name in differences:

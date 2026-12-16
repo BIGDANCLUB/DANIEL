@@ -350,13 +350,43 @@ def load(ep):
     return tl, cfg, pos, desc, cuts
 
 
+def narr_right(c, pos, fb=1.0):
+    """語り枠の列の右はし。ふつうは画面の右はし。fb != 1 の回は、顔との重なりが最小になる位置を探す。"""
+    xr0 = W - 26
+    if fb == 1.0:
+        return xr0
+    ims = [narr_box(it["text"]) for it in c["items"] if it.get("who") == "N" and "text" in it]
+    if not ims:
+        return xr0
+    faces = []
+    for v in pos.get(c.get("img"), {}).values():
+        fo = (v[2] if len(v) > 2 else 1.0) * fb
+        faces.append((v[0] * W - 105 * fo, v[1] * H - 120 * fo, v[0] * W + 105 * fo, v[1] * H + 120 * fo))
+    tw = sum(im.width for im in ims) + 8 * (len(ims) - 1)
+
+    def cost(xr):
+        a, x = 0, xr
+        for im in ims:
+            x0, y0, x1, y1 = x - im.width, 22, x, 22 + im.height
+            for f in faces:
+                ox = min(x1, f[2]) - max(x0, f[0])
+                oy = min(y1, f[3]) - max(y0, f[1])
+                if ox > 0 and oy > 0:
+                    a += ox * oy
+            x = x0 - 8
+        return a * 50 + (xr0 - xr)
+    best = min(range(xr0, int(tw) + 26 - 1, -20), key=cost, default=xr0)
+    return best if cost(best) < cost(xr0) else xr0
+
+
 def layout(c, pos, fb=1.0):
     """cut の中の字幕・吹き出しの置き場所を決める。[(t, img, x, y)]"""
     els, boxes = [], []
     xr = W - 26
     hpos = pos.get(c.get("img"), {})
     nb = {}
-    # 1回目：語り枠（右から順に並ぶ）を先に全部置く
+    # 1回目：語り枠（右から順に並ぶ）を先に全部置く。face_box がある回は、顔にかからないよう列ごと左へずらす
+    xr = narr_right(c, pos, fb)
     for it in c["items"]:
         if it.get("who") == "N" and "text" in it:
             im = narr_box(it["text"])
@@ -595,6 +625,9 @@ def cut_hash(ep, c, pos):
     h.update(json.dumps(pos.get(c.get("img"), {})).encode())
     if CFG_FACE_BOX.get("v", 1.0) != 1.0:
         h.update(str(CFG_FACE_BOX["v"]).encode())
+        xr = narr_right(c, pos, CFG_FACE_BOX["v"])
+        if xr != W - 26:                          # 語り枠をずらした cut だけ作り直す
+            h.update(("nr%d" % xr).encode())
     for iid in [c.get("img"), (c.get("data") or {}).get("bg")]:
         if iid:
             p = find_image(ep, iid)

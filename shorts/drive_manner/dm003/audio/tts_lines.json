@@ -10,6 +10,10 @@
   "kanamori": {
    "gemini": "Algenib",
    "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。人を見下した話し方。アニメの悪役のように大げさに。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
   }
  },
  "lines": [
@@ -109,6 +113,18 @@
    "say": "あおりも割りこみも、ドラレコに映ってます",
    "tone": "電話の相手に、冷静にはっきり",
    "out": "lines/17_minase.wav"
+  },
+  {
+   "who": "police",
+   "say": "事故の件と、あおりの件、両方うかがいます",
+   "tone": "ていねいだが、きっぱり（2.5秒以内）",
+   "out": "lines/17b_police.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "りょ、両方…？",
+   "tone": "目をむいて動揺、短く",
+   "out": "lines/17c_kanamori.wav"
   },
   {
    "who": "kanamori",

@@ -160,6 +160,26 @@
   "sec": 2.9
  },
  {
+  "n": "17b",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-3.8-flash-tts",
+  "text": "事故の件と、あおりの件、両方うかがいます",
+  "tone": "ていねいだが、きっぱり（2.5秒以内）",
+  "file": "lines/17b_police.wav",
+  "sec": 3.891
+ },
+ {
+  "n": "17c",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "りょ、両方…？",
+  "tone": "目をむいて動揺、短く",
+  "file": "lines/17c_kanamori.wav",
+  "sec": 1.171
+ },
+ {
   "n": "18",
   "who": "kanamori",
   "voice": "Algenib",

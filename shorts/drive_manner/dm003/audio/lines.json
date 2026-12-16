@@ -1,0 +1,142 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "おっせぇな！",
+  "tone": "いらいらした独り言",
+  "file": "lines/01_kanamori.wav",
+  "sec": 1.53
+ },
+ {
+  "n": "03",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "えっ、近い…",
+  "tone": "不安そうに、小さく",
+  "file": "lines/03_minase.wav",
+  "sec": 1.31
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "どけって言ってんだよ！",
+  "tone": "怒鳴って",
+  "file": "lines/04_kanamori.wav",
+  "sec": 1.73
+ },
+ {
+  "n": "05",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "きゃっ！",
+  "tone": "おどろいて、高い声で短く悲鳴（はっきり『きゃあ』と聞こえるように）",
+  "file": "lines/05_minase.wav",
+  "sec": 0.37
+ },
+ {
+  "n": "07",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ちょっと話つけてやる",
+  "tone": "すごんで、低く",
+  "file": "lines/07_kanamori.wav",
+  "sec": 1.45
+ },
+ {
+  "n": "08",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "おい、降りろよ！",
+  "tone": "窓の外から怒鳴る",
+  "file": "lines/08_kanamori.wav",
+  "sec": 1.42
+ },
+ {
+  "n": "09",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "もしもし、あおられてます！",
+  "tone": "110番の相手に、必死だがはっきり",
+  "file": "lines/09_minase.wav",
+  "sec": 2.08
+ },
+ {
+  "n": "10",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "車が勝手に動いてる！",
+  "tone": "おどろいて、電話の相手に",
+  "file": "lines/10_minase.wav",
+  "sec": 1.87
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "は？…うそだろ！？",
+  "tone": "振り向いて、絶叫",
+  "file": "lines/11_kanamori.wav",
+  "sec": 2.05
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "待てっ…危ないぞ！",
+  "tone": "あせって、まわりに叫ぶ",
+  "file": "lines/12_kanamori.wav",
+  "sec": 1.46
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ガードレールに当てました…",
+  "tone": "電話で、弱々しく",
+  "file": "lines/15_kanamori.wav",
+  "sec": 3.84
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "俺の…残クレが…",
+  "tone": "泣き声で、情けなく",
+  "file": "lines/16_kanamori.wav",
+  "sec": 2.2
+ },
+ {
+  "n": "17",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "text": "あおりも割りこみも、ドラレコに映ってます",
+  "tone": "電話の相手に、冷静にはっきり",
+  "file": "lines/17_minase.wav",
+  "sec": 2.9
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "返す時、どうすんだよ…",
+  "tone": "泣き声で、独り言",
+  "file": "lines/18_kanamori.wav",
+  "sec": 2.66
+ }
+]

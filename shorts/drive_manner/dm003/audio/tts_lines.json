@@ -33,9 +33,10 @@
   },
   {
    "who": "minase",
-   "say": "きゃっ！",
-   "tone": "おどろいて短く",
-   "out": "lines/05_minase.wav"
+   "say": "きゃあっ！",
+   "tone": "おどろいて、高い声で短く悲鳴（はっきり『きゃあ』と聞こえるように）",
+   "out": "lines/05_minase.wav",
+   "text": "きゃっ！"
   },
   {
    "who": "kanamori",

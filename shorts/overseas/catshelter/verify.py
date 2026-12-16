@@ -4,6 +4,7 @@ import bisect
 import hashlib
 import itertools
 import json
+from unittest.mock import patch
 
 import numpy as np
 
@@ -14,8 +15,51 @@ from shelter import DOOR, PAL, RISE
 from titles import font
 
 
+def wall_clearance():
+    """Check posed cat vertices against the return wall and posts in winter.yard."""
+    import stage
+
+    cat = stage.cat
+
+    def trace(s, *args, **kwargs):
+        start = len(s.verts)
+        value = cat(s, *args, **kwargs)
+        # Keep references until the tail has been curved around the hip.
+        s.cat_parts = s.verts[start:]
+        return value
+
+    result = {}
+    with patch.object(stage, "cat", trace):
+        for name in ("gap", "sniff", "enter", "spot", "lesson"):
+            j = SCENES.index(name)
+            clearances = []
+            for i in range(START[j], START[j + 1]):
+                u = (i - START[j]) / (START[j + 1] - START[j])
+                s, _, _ = stage.scene(name, u, i / 30)
+                if not hasattr(s, "cat_parts"):
+                    continue
+                v = np.vstack([q[:, :3] for q in s.cat_parts])
+                wall = v[:, 0] - (-1.981 + 0.098 / 2)
+                posts = (abs(v[:, 1] - 0.525) <= 0.099 / 2) | (
+                    abs(v[:, 1] - 1.64) <= 0.099 / 2
+                )
+                wall[posts] = v[posts, 0] - (-1.902 + 0.088 / 2)
+                assert wall.min() > 0, (i, name, wall.min())
+                clearances.append(float(wall.min()))
+            result[name] = {"frames": len(clearances), "min_gap": min(clearances)}
+    return result
+
+
 def inspect():
-    assert words((W / "voice/master_asr.txt").read_text()) == [w["word"] for w in WORDS]
+    from record import check
+
+    text = " ".join(row["text"] for row in LINES)
+    heard = [
+        (W / "voice" / fn).read_text() for fn in ("master_asr.txt", "literal_asr.txt")
+    ]
+    assert all(not check(text, transcript) for transcript in heard)
+    assert any(words(transcript) == words(text) for transcript in heard)
+    assert TIMING["model"] == "gemini-3.8-flash-tts" and TIMING["voice"] == "Orus"
     assert (
         TIMING["sha256"]
         == hashlib.sha256((W / "voice/Orus.wav").read_bytes()).hexdigest()
@@ -116,6 +160,7 @@ def inspect():
         }
     result = {
         "verified_faces": head_count,
+        "wall": wall_clearance(),
         "passage": samples,
         "flap_frames": len(flaps),
         "min_flap_gap": min(flaps),

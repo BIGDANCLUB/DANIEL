@@ -8,8 +8,11 @@ from cat import HERE, W
 import hashlib
 import itertools
 import json
+import os
 import re
+import shutil
 import sys
+from datetime import datetime, timezone
 
 import numpy as np
 import voice as vo
@@ -19,9 +22,12 @@ from script import LINES, words
 sys.path.append(str(W.parent / "fort/lib"))
 vo.WORK = W / "voice"
 vo.LINES = LINES
-vo.TC = dict(vo.TC, model="gemini-3.8-flash-lite-tts")
+sys.path.insert(0, str(HERE.parent))
+import voice_batch
+
+vo.TC = {"model": "gemini-3.8-flash-tts", "voice": "Orus"}
 V = vo.WORK
-B = [0, 11, 18, 30, 36, 42, 48, 56, 64, len(LINES)]
+BREAKS = [0, 11, 18, 30, 36, 42, 48, 56, 64, len(LINES)]
 
 
 def check(text, heard):
@@ -33,21 +39,92 @@ orig = vo.check
 vo.check = check
 
 
-def take_audio(a, b, take):
-    # The first two takes say "holds onto", originally typed "holds on to".
-    if a == 18 and take < 2:
-        take = 1 - take
-    return vo.record(a, b, take)
+STAGE = V / "flash"
+LEDGER = STAGE / "tts.jsonl"
+
+
+def calls():
+    return (
+        [json.loads(line) for line in LEDGER.read_text().splitlines()]
+        if LEDGER.exists()
+        else []
+    )
+
+
+def guard(event, args):
+    # Count requests before dispatch, including any HTTP retries by the shared helper.
+    if (
+        event != "urllib.Request"
+        or "gemini-3.8-flash-tts:generateContent" not in args[0]
+    ):
+        return
+    text = json.loads(args[1])["contents"][0]["parts"][0]["text"]
+    paragraphs = [
+        i
+        for i, (a, b) in enumerate(itertools.pairwise(BREAKS), 1)
+        if " ".join(l["text"] for l in LINES[a:b]) in text
+    ]
+    log = calls()
+    if (
+        not paragraphs
+        or len(log) >= 8
+        or any(sum(k in r["paragraphs"] for r in log) >= 3 for k in paragraphs)
+    ):
+        raise SystemExit("TTS budget exhausted or unknown request")
+    item = dict(
+        call=len(log) + 1,
+        paragraphs=paragraphs,
+        utc=datetime.now(timezone.utc).isoformat(),
+        **vo.TC
+    )
+    with LEDGER.open("a") as f:
+        print(json.dumps(item), file=f, flush=True)
+        os.fsync(f.fileno())
+    print(item, flush=True)
+
+
+def selected():
+    pairs = list(itertools.pairwise(BREAKS))
+    for (a, b), take in zip(
+        pairs, json.loads((STAGE / "takes.json").read_text()), strict=True
+    ):
+        path, text = voice_batch.path_for(vo, a, b, take)
+        assert path.is_file() and not check(text, path.with_suffix(".txt").read_text())
+        yield a, b, path
 
 
 def record():
-    for a, b in itertools.pairwise(B):
+    STAGE.mkdir(exist_ok=True)
+    if (STAGE / "quota").exists():
+        raise SystemExit("Daily quota reached")
+    sys.addaudithook(guard)
+    os.environ["TTS_BATCH"] = "12"
+    if not calls():
+        voice_batch.prefill(vo, BREAKS)
+        passed = [
+            i
+            for i, (a, b) in enumerate(itertools.pairwise(BREAKS), 1)
+            if voice_batch.path_for(vo, a, b)[0].with_suffix(".txt").exists()
+        ]
+        (STAGE / "batch_passed.json").write_text(json.dumps(passed))
+    takes = []
+    for a, b in itertools.pairwise(BREAKS):
         for take in range(3):
-            _path, d = take_audio(a, b, take)
+            _path, d = vo.record(a, b, take)
             if not d:
+                takes.append(take)
                 break
-        if d:
+        else:
             raise ValueError(d)
+    (STAGE / "takes.json").write_text(json.dumps(takes))
+    print(
+        "Accepted",
+        len(takes),
+        "paragraphs in",
+        len(calls()),
+        "TTS requests",
+        flush=True,
+    )
 
 
 def align(x, expected):
@@ -90,12 +167,7 @@ def master():
     parts = []
     rows = []
     start = 0
-    for a, b in itertools.pairwise(B):
-        for take in range(3):
-            path, d = take_audio(a, b, take)
-            if not d:
-                break
-        assert not d
+    for a, b, path in selected():
         tokens = words(" ".join(l["text"] for l in LINES[a:b]))
         x = vo.edit(path, tokens)
         # Keep the take's pace when splitting the two syllables of "on to".
@@ -131,7 +203,7 @@ def master():
         start += len(x) / 24000
     x = np.concatenate(parts)
     x = np.pad(x, (0, -len(x) % 4800))
-    path = V / "Orus.wav"
+    path = STAGE / "Orus.wav"
     vo._write(str(path), vo.pcm(x), 24000)
     data = dict(
         **vo.TC,
@@ -140,7 +212,7 @@ def master():
         lines=rows,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest()
     )
-    (HERE / "timing.json").write_text(json.dumps(data, indent=2) + "\n")
+    (STAGE / "timing.json").write_text(json.dumps(data, indent=2) + "\n")
     for row in rows:
         print(
             row["start"],
@@ -152,8 +224,8 @@ def master():
 
 def precise_asr():
     """Blind, orthographically literal repeat when numbers collapse into digits."""
-    data = vo.base64.b64encode((V / "Orus.wav").read_bytes()).decode()
-    prompt = "Listen carefully and transcribe this recording verbatim. Type all words, including articles, hesitations, contractions, and repeated words. Spell out all quantities, fractions and units EXACTLY as spoken, using English letters only. Do not standardize the way the speaker reads numbers. Do not use digits, abbreviations or symbols. Return only the spoken transcript."
+    data = vo.base64.b64encode((STAGE / "Orus.wav").read_bytes()).decode()
+    prompt = "Listen carefully and transcribe this recording verbatim. Type all words, including articles, hesitations, contractions, and repeated words. Keep contractions exactly as heard. Do not expand them or merge separately articulated syllables. Use standard American English spelling and correct phrasal verb spacing. Spell out all quantities, fractions and units EXACTLY as spoken, using English letters only. Do not standardize the way the speaker reads numbers. Do not use digits, abbreviations or symbols. Return only the spoken transcript."
     body = {
         "contents": [
             {
@@ -167,20 +239,49 @@ def precise_asr():
     heard = vo._request("models/gemini-3.8-flash:generateContent", body)["candidates"][
         0
     ]["content"]["parts"][-1]["text"]
-    (V / "literal_asr.txt").write_text(heard)
+    (STAGE / "literal_asr.txt").write_text(heard)
     diff = check(" ".join(l["text"] for l in LINES), heard)
     print(diff)
     assert not diff, diff
 
 
-if __name__ == "__main__":
+def verify():
+    path = STAGE / "master_asr.txt"
+    heard = vo.hear(STAGE / "Orus.wav")
+    path.write_text(heard)
+    diff = check(" ".join(l["text"] for l in LINES), heard)
+    print("Master ASR differences", diff, flush=True)
+    precise_asr()
+    assert not diff, diff
 
-    if "--dict" in sys.argv:
-        align(None, words(" ".join(l["text"] for l in LINES)))
-    elif "--master" in sys.argv:
-        master()
-    elif "--verify" in sys.argv:
-        vo.verify()
-        precise_asr()
-    else:
-        record()
+
+def install():
+    data = json.loads((STAGE / "timing.json").read_text())
+    assert (
+        data["sha256"] == hashlib.sha256((STAGE / "Orus.wav").read_bytes()).hexdigest()
+    )
+    for file in ("master_asr.txt", "literal_asr.txt"):
+        assert not check(" ".join(l["text"] for l in LINES), (STAGE / file).read_text())
+    for name in ("Orus.wav", "master_asr.txt", "literal_asr.txt", "timing.json"):
+        dst = (HERE if name == "timing.json" else V) / name
+        temp = dst.with_suffix(".new")
+        shutil.copyfile(STAGE / name, temp)
+        temp.replace(dst)
+
+
+if __name__ == "__main__":
+    try:
+        if "--dict" in sys.argv:
+            align(None, words(" ".join(l["text"] for l in LINES)))
+        elif "--master" in sys.argv:
+            master()
+        elif "--verify" in sys.argv:
+            verify()
+        elif "--install" in sys.argv:
+            install()
+        else:
+            record()
+    except SystemExit as error:
+        if "1日の上限" in str(error):
+            (STAGE / "quota").write_text(str(error))
+        raise

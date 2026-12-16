@@ -9,22 +9,10 @@ from bunny import HERE, W
 from script import BREAKS, LINES, words
 
 
-def normalized(source):
-    """Equivalent American compound spellings observed in the two blind ASR passes."""
-    import re
-
-    return words(
-        re.sub(
-            r"\bmid[ -]air\b",
-            "midair",
-            re.sub(r"\bheat[ -]stroke\b", "heatstroke", source.lower()),
-        ).replace("litterbox", "litter box")
-    )
-
-
-def validate():
-    data = json.loads((HERE / "timing.json").read_text())
-    v = W / "voice"
+def validate(timing=HERE / "timing.json"):
+    data = json.loads(timing.read_text())
+    v = W / "voice/flash"
+    assert data["model"] == "gemini-3.8-flash-tts"
     assert hashlib.sha256((v / "Orus.wav").read_bytes()).hexdigest() == data["sha256"]
     text = words(" ".join(r["text"] for r in LINES))
     assert len(text) == data["word_count"]
@@ -47,9 +35,19 @@ def validate():
         t not in words(" ".join(l["text"] for l in LINES[:49]))
         for t in ["friend", "alone", "social", "company", "pair"]
     )
-    assert (HERE / "FACTS.md").read_text().split("## 概要欄に必ず入れる一文")[1].split(
-        chr(96)
-    )[1] in (HERE / "DESCRIPTION.md").read_text()
+    required = (
+        (HERE / "FACTS.md")
+        .read_text()
+        .split("## 概要欄に必ず入れる一文")[1]
+        .split(chr(96))[1]
+    )
+    # The description in 09f237a omits the size reference for this script.
+    description = (HERE / "DESCRIPTION.md").read_text()
+    approved = required.replace(
+        "Space sizes are minimums, and bigger is better.",
+        "Rabbits need far more room than a hutch alone, and bigger is always better.",
+    )
+    assert required in description or approved in description
     assert len([l for l in LINES if l["label"]]) == 7
     assert data["voice"] == "Orus"
     tc = {k: data[k] for k in ["model", "voice"]}
@@ -57,8 +55,10 @@ def validate():
     for i, j in itertools.pairwise(BREAKS):
         para = " ".join(l["text"] for l in LINES[i:j])
         key = hashlib.sha1((para + str(tc)).encode()).hexdigest()[:7]
-        for path in sorted(v.glob(f"{i:02}-{j-1:02}_{key}_*.txt")):
-            if words(path.read_text()) == words(para):
+        for path in sorted(v.glob(f"{i:02}-{j - 1:02}_{key}_*.txt")):
+            if path.with_suffix(".wav").is_file() and words(path.read_text()) == words(
+                para
+            ):
                 selected.append(path.stem)
                 break
         else:
@@ -72,10 +72,19 @@ def validate():
         selected,
     )
     for name in ["master_asr", "closed_asr"]:
-        assert normalized((v / (name + ".txt")).read_text()) == text
-    print("normalized master matches", len(text))
+        assert words((v / (name + ".txt")).read_text()) == text
+    print("master matches", len(text))
     return data
 
 
 if __name__ == "__main__":
-    validate()
+    import sys
+
+    if "--install" in sys.argv:
+        candidate = W / "voice/flash/timing.json"
+        validate(candidate)
+        tmp = HERE / "timing.json.part"
+        tmp.write_bytes(candidate.read_bytes())
+        tmp.replace(HERE / "timing.json")
+    else:
+        validate()

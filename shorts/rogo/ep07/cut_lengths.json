@@ -1,0 +1,198 @@
+{
+ "A01_two_notebooks": {
+  "first_start": 0.0,
+  "longest_sec": 12.67
+ },
+ "A02_sisters_kitchen": {
+  "first_start": 12.22,
+  "longest_sec": 10.51
+ },
+ "A03_tomoko_shock": {
+  "first_start": 22.28,
+  "longest_sec": 14.24
+ },
+ "A04_two_cards": {
+  "first_start": 36.07,
+  "longest_sec": 16.05
+ },
+ "A05_husbands_tv": {
+  "first_start": 51.67,
+  "longest_sec": 19.64
+ },
+ "B01_supermarket": {
+  "first_start": 70.86,
+  "longest_sec": 26.18
+ },
+ "B02_noboru": {
+  "first_start": 96.59,
+  "longest_sec": 23.77
+ },
+ "B03_join_form": {
+  "first_start": 119.91,
+  "longest_sec": 27.8
+ },
+ "B04_calendar_marks": {
+  "first_start": 147.26,
+  "longest_sec": 18.74
+ },
+ "C01_shizue_house": {
+  "first_start": 165.55,
+  "longest_sec": 17.67
+ },
+ "C02_shizue_rule": {
+  "first_start": 182.77,
+  "longest_sec": 9.97
+ },
+ "C03_rule_card": {
+  "first_start": 192.29,
+  "longest_sec": 19.81
+ },
+ "C04_plan_two_months": {
+  "first_start": 211.65,
+  "longest_sec": 28.07
+ },
+ "D01_window_tomoko": {
+  "first_start": 239.27,
+  "longest_sec": 11.12
+ },
+ "D02_clerk_explain": {
+  "first_start": 249.94,
+  "longest_sec": 11.12
+ },
+ "D03_tomoko_plan": {
+  "first_start": 260.61,
+  "longest_sec": 4.6
+ },
+ "D04_short_trips": {
+  "first_start": 264.76,
+  "longest_sec": 36.3
+ },
+ "D05_noboru_tired": {
+  "first_start": 300.61,
+  "longest_sec": 8.84
+ },
+ "D06_kagoshima": {
+  "first_start": 309.0,
+  "longest_sec": 17.72
+ },
+ "D07_ibusuki": {
+  "first_start": 326.27,
+  "longest_sec": 18.12
+ },
+ "D08_inn_dinner": {
+  "first_start": 343.94,
+  "longest_sec": 24.26
+ },
+ "E01_gw_window": {
+  "first_start": 367.75,
+  "longest_sec": 10.4
+ },
+ "E02_clerk_sorry": {
+  "first_start": 377.7,
+  "longest_sec": 7.78
+ },
+ "E03_full_price": {
+  "first_start": 385.03,
+  "longest_sec": 12.77
+ },
+ "E04_crowd_kanazawa": {
+  "first_start": 397.35,
+  "longest_sec": 27.34
+ },
+ "E05_shizue_garden": {
+  "first_start": 424.24,
+  "longest_sec": 17.34
+ },
+ "F01_nozomi_platform": {
+  "first_start": 441.13,
+  "longest_sec": 9.55
+ },
+ "F02_ticket_check": {
+  "first_start": 450.23,
+  "longest_sec": 39.5
+ },
+ "F03_hikari_bento": {
+  "first_start": 489.28,
+  "longest_sec": 23.34
+ },
+ "F04_obon_house": {
+  "first_start": 512.17,
+  "longest_sec": 20.98
+ },
+ "F05_osamu_story": {
+  "first_start": 532.7,
+  "longest_sec": 32.87
+ },
+ "G01_tomoko_flyer": {
+  "first_start": 565.12,
+  "longest_sec": 15.26
+ },
+ "G02_short_ticket": {
+  "first_start": 579.93,
+  "longest_sec": 22.08
+ },
+ "G02b_far_onsen": {
+  "first_start": 601.56,
+  "longest_sec": 26.03
+ },
+ "G03_souvenirs": {
+  "first_start": 627.14,
+  "longest_sec": 20.38
+ },
+ "G04_back_pain": {
+  "first_start": 647.07,
+  "longest_sec": 12.99
+ },
+ "G05_noboru_honne": {
+  "first_start": 659.61,
+  "longest_sec": 16.75
+ },
+ "G06_tomoko_quiet": {
+  "first_start": 675.91,
+  "longest_sec": 22.23
+ },
+ "G07_aomori_apples": {
+  "first_start": 697.69,
+  "longest_sec": 21.78
+ },
+ "H01_kitchen_again": {
+  "first_start": 719.02,
+  "longest_sec": 15.22
+ },
+ "H02_compare": {
+  "first_start": 733.79,
+  "longest_sec": 34.85
+ },
+ "H03_sisters_talk": {
+  "first_start": 768.19,
+  "longest_sec": 23.92
+ },
+ "J01_husbands": {
+  "first_start": 908.43,
+  "longest_sec": 27.92
+ },
+ "J02_map_four": {
+  "first_start": 935.9,
+  "longest_sec": 23.3
+ },
+ "J03_new_calendar": {
+  "first_start": 958.75,
+  "longest_sec": 23.15
+ },
+ "K01_kochi_market": {
+  "first_start": 981.45,
+  "longest_sec": 18.28
+ },
+ "K02_noboru_relaxed": {
+  "first_start": 999.28,
+  "longest_sec": 14.48
+ },
+ "K03_tomoko_notebook": {
+  "first_start": 1013.31,
+  "longest_sec": 14.96
+ },
+ "J04_final_wide": {
+  "first_start": 1027.82,
+  "longest_sec": 33.22
+ }
+}

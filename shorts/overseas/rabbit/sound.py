@@ -16,7 +16,7 @@ N = round(RATE * DURATION)
 
 def mix():
     rng = np.random.default_rng(8417)
-    voice = W / "voice/Orus.wav"
+    voice = W / "voice/flash/Orus.wav"
     assert hashlib.sha256(voice.read_bytes()).hexdigest() == TIMING["sha256"]
     with wave.open(str(voice)) as a:
         x = np.frombuffer(a.readframes(a.getnframes()), "<i2") / 32768

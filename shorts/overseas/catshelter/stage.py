@@ -71,6 +71,20 @@ def visitor(s, p, stuck, t, sleep=False, tilt=0):
         ]
 
 
+def frame_props(cam, c, v):
+    """Leave room for the unchanged one-word subtitle during a close-up."""
+    lift = {
+        "cut": 52,
+        "beads": 79 * ease(v, 0.35, 0.9),
+        "out": 114 * v,
+        "sun": 42 + 123 * v,
+        "today": 107 + 104 * v,
+        "checkbase": 135 * v,
+    }.get(c, 0)
+    if lift:
+        cam.o = cam.o + cam.B[1] * (cam.span * lift / 1080)
+
+
 def scene(c, u, t):
     j = NAMES.index(c)
 
@@ -103,6 +117,7 @@ def scene(c, u, t):
     def shot(aim, eye, span, detail=True, follow=True):
         nonlocal cam
         cam = Camera(np.array(aim) + (offset if follow else 0), eye, span)
+        frame_props(cam, c, v)
         yard(s, cam, detail, late)
         snowdrifts(s, cam, c, v)
 
@@ -492,6 +507,7 @@ def second(c, u, t, s, fx, offset, late):
     def shot(aim, eye, span, detail=True, follow=True):
         nonlocal cam
         cam = Camera(np.array(aim) + (offset if follow else 0), eye, span)
+        frame_props(cam, c, v)
         yard(s, cam, detail, late, section=c == "wall")
         snowdrifts(s, cam, c, v)
 

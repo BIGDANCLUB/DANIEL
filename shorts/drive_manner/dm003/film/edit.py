@@ -26,6 +26,8 @@ readings = """おっせぇ - おっせえな
 ガードレール ガードレールに があどれえるに/あてました
 残クレ 俺の… おれの/ざんくれが
 ドラレコ あおりも割りこみも、 あおりもわりこみも/どられこにうつってます
+両方 事故の件と、 じこのけんと/あおりのけんりょうほううかがいます
+両方 - りょりょうほう
 返す時 返す時、 かえすとき/どうすんだよ""".splitlines()
 kana = dict(
     zip(
@@ -90,6 +92,18 @@ for line, spec in zip(lines, readings, strict=True):
     amp = np.clip((rms / np.percentile(rms, 88)) ** 0.65, 0, 1)
     phon = reading(kana_text.replace("/", ""))
     pos = np.cumsum(v > 10 ** (-45 / 20)) / len(active)
+    if n == "17b":
+        # Prefer a natural break near the first comma. A continuous reading
+        # falls back to the mora ratio, bounded so both pages fit in 2.5 s.
+        first = len(reading(kana_text.split("/")[0]))
+        target = round(len(v) * first / len(phon))
+        pauses = [
+            (int(i + j) // 2 - a)
+            for i, j in zip(active, active[1:])
+            if j - i >= 6 and abs((i + j) / 2 - a - target) <= 0.12 * len(v)
+        ]
+        boundary = min(pauses, key=lambda x: abs(x - target), default=target)
+        police_split = max(len(v) - 250, min(250, boundary))
     if prefix != "-":
         text = prefix + "／" + text[len(prefix) :]
     rows[n] = dict(
@@ -104,7 +118,7 @@ for line, spec in zip(lines, readings, strict=True):
         ],
     )
 
-assert list(rows) == "1 3 4 5 6b 7 8 8b 9 10 11 12 13b 15 16 17 18".split()
+assert list(rows) == "1 3 4 5 6b 7 8 8b 9 10 11 12 13b 15 16 17 17b 17c 18".split()
 np.savez(work / "voices.npz", *samples)
 shots, mouth, cards = [], {}, []
 clock = 0
@@ -160,6 +174,8 @@ def say(n, gap=26, pad=0, hold=0, split=None):
         # Replace the entire page at the recorded pause between clauses.
         pause, first_highlight, second_highlight = split
         left, right = text.split("／")
+        if n == "17b":
+            right = right.replace("、", "、／", 1)
         card(n, f"talk{n}a", left, t, t + pause, first_highlight)
         card(n, f"talk{n}b", right, t + pause, end + hold, second_highlight)
     return pad + len(frames) + gap
@@ -207,14 +223,22 @@ dialogue(
     [0.20, 0.39, 0.59],
     split=(145, "割りこみ", "ドラレコ"),
     gap=25,
+    hold=67,
 )
+# Carry Minase's last subtitle briefly into the approach. Cut on the
+# first comma, keeping the officer's gesture continuous across the edit.
+cut("17a", "Warrive", 150)
+d = say("17b", split=(police_split, "事故", "両方"), gap=24)
+cut("17b", "Wquestion", police_split)
+cut("17b", "Fofficer", d - police_split)
+dialogue("17c", "Fstartle", gap=26, hold=14)
 # Swap both top cards at the pause in #18. Keep dialogue below them.
 d = say(18, split=(135, "返す時", "どうすんだよ"), gap=53, hold=53)
 cut(18, "Wsink", 135)
 cut(18, "Ftears", d - 135)
 cut(19, "Iloop", 83)
 duration = int(np.ceil(clock * 0.15)) / 15
-assert duration <= 47, duration
+assert 45 <= duration <= 50, duration
 shots[-1]["end"] = duration
 assert all(round(c["end"] - c["start"], 2) <= 2.5 for c in cards)
 assert all(a["end"] <= b["start"] for a, b in zip(cards, cards[1:]))

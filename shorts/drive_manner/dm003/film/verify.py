@@ -16,8 +16,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview_v21" if fps == 15 else "final_v21"
-filename = "dm003_" + ("preview_v21" if fps == 15 else "draft2") + ".mp4"
+mode = ".work/preview_v22" if fps == 15 else "final_v22"
+filename = "dm003_" + ("preview_v22" if fps == 15 else "draft3") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -152,7 +152,7 @@ for i, line in enumerate(timing):
     original = inputs[f"arr_{i}"]
     corr.append(float(np.corrcoef(pcm[start : start + len(original)], original)[0, 1]))
 assert min(corr) > 0.7, corr
-assert duration <= 47 and timing[0]["start"] == 0.2
+assert 45 <= duration <= 50 and timing[0]["start"] == 0.2
 tail = duration - timing[-1]["end"]
 assert 0 <= tail <= 1.5
 by_name = {s["name"]: s for s in shots}
@@ -162,6 +162,8 @@ for key, n in [
     ("signal", "6b"),
     ("lock", "8b"),
     ("crossing", "13b"),
+    ("question", "17b"),
+    ("startle", "17c"),
     ("sink", "18"),
 ]:
     shot = by_name[key]
@@ -198,6 +200,7 @@ def is_dialogue(left, right):
             "impact",
             "crease",
             "report",
+            "arrive",
         }
         and left["end"] <= s["start"] < right["start"]
         for s in shots
@@ -255,6 +258,10 @@ assert [t for t, name in fx if name == "impact"] == [
 assert [c["start"] for c in cards if c["art"] == "hit"] == [
     t for t, name in fx if name == "impact"
 ]
+assert [t for t, name in fx if name == "siren"] == [by_name["arrive"]["start"]]
+assert [c["start"] for c in cards if c["n"] == "17b"] == [
+    by_name[k]["start"] for k in ("question", "officer")
+]
 pick = {}
 for shot in shots:
     first, last = (
@@ -277,6 +284,10 @@ for shot in shots:
         "impact": 8,
         "crease": 4,
         "loss": 5,
+        "arrive": 7,
+        "question": 4,
+        "officer": 6,
+        "startle": 6,
         "tears": 5,
     }.get(shot["name"], 3)
     for z in np.linspace(0, 1, samples):

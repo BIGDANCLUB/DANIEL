@@ -153,6 +153,10 @@ def sound(at, d, kind, level=0.08, pan=0, pitch=1):
                 (319, 0.125, 2.55),
             ]
         )
+    elif kind == "siren":
+        # One rising and falling sweep, clear of the officer's voice.
+        phase = tau * (775 * p - 48 * np.sin(7.1 * p))
+        y = (np.sin(phase) + 0.14 * np.sin(2 * phase)) * np.sin(np.pi * t / d) ** 0.7
     elif kind == "ring":
         y = (
             (sine(400) + 0.39 * sine(416))
@@ -242,6 +246,9 @@ cue("loss", 0.37, "bird", 0.01, 0.22, pan=0.27, pitch=0.92)
 cue("lamp", 0.04, "click", 0.043, 0.13)
 cue("rearreplay", 0, "roll", 0.023)
 cue("frontreplay", 0, "roll", 0.024)
+cue("arrive", 0, "siren", 0.064, 0.89)
+cue("arrive", 0, "roll", 0.032, 1.24)
+cue("arrive", 0.49, "brake", 0.039, 0.54, pitch=0.88)
 cue("sink", 0.4, "air", 0.026, 0.85)
 for name, p in [("sink", 1.32), ("tears", 1.02)]:
     cue(name, 0.01, "door", 0.056, 0.27, pitch=p)

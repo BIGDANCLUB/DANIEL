@@ -210,24 +210,52 @@
     "end": 36.19
   },
   {
+    "n": "17a",
+    "name": "arrive",
+    "kind": "W",
+    "start": 36.19,
+    "end": 37.69
+  },
+  {
+    "n": "17b",
+    "name": "question",
+    "kind": "W",
+    "start": 37.69,
+    "end": 38.73
+  },
+  {
+    "n": "17b",
+    "name": "officer",
+    "kind": "F",
+    "start": 38.73,
+    "end": 41.28
+  },
+  {
+    "n": "17c",
+    "name": "startle",
+    "kind": "F",
+    "start": 41.28,
+    "end": 42.41
+  },
+  {
     "n": "18",
     "name": "sink",
     "kind": "W",
-    "start": 36.19,
-    "end": 37.54
+    "start": 42.41,
+    "end": 43.76
   },
   {
     "n": "18",
     "name": "tears",
     "kind": "F",
-    "start": 37.54,
-    "end": 39.26
+    "start": 43.76,
+    "end": 45.48
   },
   {
     "n": "19",
     "name": "loop",
     "kind": "I",
-    "start": 39.26,
-    "end": 40.13333333333333
+    "start": 45.48,
+    "end": 46.333333333333336
   }
 ]

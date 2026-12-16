@@ -26,7 +26,7 @@ function expressions(actor) {
       }
   }
 }
-export function cast(q, poses, mouth, scene) {
+export function cast(q, poses, mouth, scene, shot, patrol, police) {
   const K = q.kanamori.children[0],
     M = q.minase.children[0]
   const belt = q.kanamori.children[1]
@@ -50,6 +50,36 @@ export function cast(q, poses, mouth, scene) {
       if (m?.[0] === who && keys[m[1]]) w[keys[m[1]]] += (m[2] * (5 - Math.abs(i))) / 25
     }
     return w
+  }
+  const P = police.root
+  P.traverse((o) => {
+    if (!o.isMesh) return
+    o.material.toneMapped = false
+    o.castShadow = true
+    o.frustumCulled = false
+  })
+  function officerPose(n, t) {
+    P.visible = patrol.visible
+    if (!P.visible) return
+    if (n === 'arrive') {
+      if (P.parent === patrol) return
+      patrol.add(P)
+      P.rotation.set(0, 0, 0)
+      police.player.release()
+      const vrm = police.gltf.userData.vrm
+      const joint = (k) => vrm.humanoid.getNormalizedBoneNode(k)
+      for (const [k, b] of Object.entries(poses.drive.bones)) joint(k).quaternion.fromArray(b.rotation)
+      joint('head').rotation.set(0.05, 0, 0)
+      joint('spine').rotation.x = -0.06
+      vrm.update(0)
+      P.position.set(-0.42, 0.555, 0.065).sub(joint('hips').position)
+      return
+    }
+    if (P.parent !== scene) scene.add(P)
+    P.position.set(-5.13, q.terrain.height(-11.22) + 0.146, -11.22)
+    P.rotation.y = PI - 0.16
+    const progress = (t - shot.question.start) / (shot.officer.end - shot.question.start)
+    police.player.seek('Talk', 2.4 * progress, { ...lips('police', t), firm: 0.62 })
   }
   function call() {
     const shoulder = bone('leftUpperArm').getWorldPosition(V())
@@ -87,7 +117,9 @@ export function cast(q, poses, mouth, scene) {
   }
   return (n, t, u) => {
     const is = (...names) => names.includes(n)
-    const outside = is(
+    officerPose(n, t)
+    const responding = is('arrive', 'question', 'officer', 'startle')
+    const outside = responding || is(
       'exit',
       'foot',
       'approach',
@@ -102,7 +134,7 @@ export function cast(q, poses, mouth, scene) {
       'tears',
       'record',
     )
-    const sidewalk = is('report', 'safe', 'call', 'loss', 'sink', 'tears', 'record')
+    const sidewalk = responding || is('report', 'safe', 'call', 'loss', 'sink', 'tears', 'record')
     const gaze = is('glance') ? S(0, 0.21, u) - S(0.38, 0.66, u) : 0
     const panic = is('brake') ? sin(PI * u) : 0
     const check = is('help') ? 1 - S(0, 0.27, u) : 0
@@ -225,6 +257,16 @@ export function cast(q, poses, mouth, scene) {
         if (is('tears', 'record')) face.blink = Math.max(face.blink, 0.69 * S(0.22, 0.57, u))
         for (const s of ['left', 'right'])
           bone(s + 'Shoulder').rotation.z += (s === 'left' ? -1 : 1) * 0.13 * drop
+        if (responding) {
+          const shock = is('startle') ? S(0, 0.17, u) : 0
+          const listening = is('arrive') ? S(0.05, 0.62, u) : 1
+          yaw = 0.42 - 0.48 * listening
+          spine.rotation.x = 0.13 * (1 - listening) - 0.087 * shock
+          head.rotation.set(beat + 0.23 * (1 - listening) - 0.094 * shock, -0.06, -0.045 + 0.095 * shock)
+          face.sad = 0.69 * (1 - shock)
+          face.surprised = 0.15 + 0.85 * shock
+          face.blink = is('startle') ? 0 : blink(u, 0.32)
+        }
         if (cell.visible) {
           K.position.set(0, 0, 0)
           call()

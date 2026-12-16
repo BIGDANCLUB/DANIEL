@@ -1,5 +1,7 @@
 import { audit } from './audit.mjs'
 import * as T from 'three'
+import { officer } from '/cpp_avatar/police/shots.mjs'
+import { vehicle } from '/highway3d/traffic.mjs'
 import { daylight } from '/highway3d/studio.mjs'
 import { createSet } from '/slope3d/stage.mjs'
 import { streetReflection } from '/slope3d/streetlight.mjs'
@@ -37,7 +39,10 @@ export async function build(w, fps) {
   streetReflection(scene, r, q, 128)
   const bounce = new T.PointLight(0xfff3e3, 1, 3)
   scene.add(bounce)
-  const actor = cast(q, poses, mouth, scene),
+  const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
+  const [patrol, police] = await Promise.all([vehicle('patrol'), officer()])
+  scene.add(patrol)
+  const actor = cast(q, poses, mouth, scene, shot, patrol, police),
     equip = fittings(q)
   const [header, card1, card2, rec, tel, ...subs] = await Promise.all(
     [
@@ -49,7 +54,6 @@ export async function build(w, fps) {
       ...cards.map((c) => c.art),
     ].map(art),
   )
-  const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
   const { van, kei, road, motion } = q
   const canvas = document.createElement('canvas')
   canvas.width = w
@@ -123,6 +127,16 @@ export async function build(w, fps) {
       m.opacity = is('rear', 'mirror', 'empty', 'approach', 'behind', 'turn', 'exit') ? 0.126 : a
     for (const o of road.getObjectByName('World').children)
       if (/^(West|Convex0|PedestrianRailR)/.test(o.name)) o.visible = !is('grade')
+    const arriving = is('arrive')
+    patrol.visible = t >= shot.arrive.start && !is('loop')
+    if (patrol.visible) {
+      // Come down alongside the stationary kei. Ease to a full stop uphill of the line.
+      const remaining = arriving ? Math.max(0, 1 - u / 0.86) : 0
+      const z = motion.start - 0.2 - 6.1 * remaining ** 2
+      q.terrain.place(patrol, -0.73, z)
+      patrol.travel(q.terrain.distance(z) - q.terrain.distance(motion.start - 6.3))
+      patrol.beacon(t - shot.arrive.start)
+    }
     const { K, M, shadow } = actor(n, t, u)
     const view = (e, a, fov, cy = 0.52, dyn = [], span = 14, blur = false, zoom = 1 + 0.052 * u) => ({
       e: V(...e),
@@ -227,8 +241,16 @@ export async function build(w, fps) {
         return local(kei, [0.152, 1.445, 0.565], [0.194, 1.426, 0.749], 53, 0.57, [], 2.3, true)
       case 'calm':
         return interior([0.094, 1.302, 0.521], [-0.337, 1.238, 0.045], 54, 0.58)
+      case 'arrive':
+        return view([-3.56, 2.66, -4.46], [-0.52, 1.63, -10.88], 56, 0.55, [patrol], 19)
+      case 'question':
+        return view([-2.46, 2.58, -13.06], [-5.07, 2.08, -11.9], 57, 0.54, [...people, police.root], 9)
+      case 'officer':
+        return close([-4.53, 2.49, -12.39], [-5.11, 2.325, -11.22], 44, 0.60, [police.root])
+      case 'startle':
+        return view([-4.57, 2.50, -11.62], [-4.97, 2.41, -12.5], 39, 0.59, [K], 5, true, 1 + 0.12 * S(0, 0.36, u))
       case 'sink':
-        return view([-4.73, 2.63, -10.57], [-4.97, 2.18, -12.57], 59, 0.55, people, 9, true)
+        return view([-3.94, 2.64, -10.78], [-4.97, 2.18, -12.57], 59, 0.55, people, 9, true)
       case 'tears':
         return close([-4.367, 2.319, -11.46], [-4.89, 2.344, -12.31], 45, 0.635)
     }
@@ -319,6 +341,6 @@ export async function build(w, fps) {
     ctx.restore()
     return canvas.toDataURL('image/jpeg', 0.975).split(',')[1]
   }
-  frame.audit = () => audit(q, scene, stage, shots, fps)
+  frame.audit = () => audit(q, scene, stage, shots, fps, patrol, police.root)
   return frame
 }

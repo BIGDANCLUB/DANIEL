@@ -156,23 +156,47 @@
     "art": "talk17b",
     "caption": "ドラレコに映ってます",
     "start": 34.54,
-    "end": 35.94,
+    "end": 36.61,
     "highlight": "ドラレコ"
+  },
+  {
+    "n": "17b",
+    "art": "talk17ba",
+    "caption": "事故の件と、",
+    "start": 37.69,
+    "end": 38.73,
+    "highlight": "事故"
+  },
+  {
+    "n": "17b",
+    "art": "talk17bb",
+    "caption": "あおりの件、／両方うかがいます",
+    "start": 38.73,
+    "end": 41.04,
+    "highlight": "両方"
+  },
+  {
+    "n": "17c",
+    "art": "talk17c",
+    "caption": "りょ、両方…？",
+    "start": 41.28,
+    "end": 42.29,
+    "highlight": "両方"
   },
   {
     "n": "18",
     "art": "talk18a",
     "caption": "返す時、",
-    "start": 36.19,
-    "end": 37.54,
+    "start": 42.41,
+    "end": 43.76,
     "highlight": "返す時"
   },
   {
     "n": "18",
     "art": "talk18b",
     "caption": "どうすんだよ…",
-    "start": 37.54,
-    "end": 39.26,
+    "start": 43.76,
+    "end": 45.48,
     "highlight": "どうすんだよ"
   }
 ]

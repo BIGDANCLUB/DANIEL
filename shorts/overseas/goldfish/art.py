@@ -353,6 +353,7 @@ def aquarium(
     filter=False,
     inside=None,
     roomy=False,
+    depth=0,
 ):
     # origin at the centre, top of the gravel at +240
     w = 450 if not tank else 660
@@ -372,30 +373,35 @@ def aquarium(
 
     def outline(f=None, l=None, d=6):
         if tank:
-            c.rect(-w, -336, 2 * w, 686, 16, f, l, d)
+            c.rect(-w, -336 - depth, 2 * w, 686 + 2 * depth, 16, f, l, d)
         else:
             c.path(shape, f, l, d, True)
 
-    c.oval(0, 353, w * 0.9, 63, "9c584346")
+    c.oval(0, 353 + depth, w * 0.9, 63, "9c584346")
     if not tank:
         c.oval(0, 331, 263, 44, "86bccc", AQUA, 7)
     outline("d6f8fa94", AQUA, 8)
     c.push()
     outline()
-    y = 298 - level * (520 + 54 * roomy)
+    y = 298 + depth - level * (520 + 54 * roomy + 2 * depth)
     if level > 0:
-        c.rect(-w, y, w * 2, 720, 0, WATER[water] + "f2")
+        c.rect(-w, y, w * 2, 720 + 2 * depth, 0, WATER[water] + "f2")
         c.push()
-        c.rect(-w, y, w * 2, 720, 0)
+        c.rect(-w, y, w * 2, 720 + 2 * depth, 0)
         if tank:
-            c.rect(-w, y, 2 * w, 700, 2, SHADE[water])
-            c.rect(-w + 59, y, 2 * w - 121, 600, 0, WATER[water])
+            c.rect(-w, y, 2 * w, 700 + 2 * depth, 2, SHADE[water])
+            c.rect(-w + 59, y, 2 * w - 121, 600 + 2 * depth, 0, WATER[water])
         else:
             c.oval(0, 78, 448, 406, SHADE[water])
             c.oval(-19, -86, 421, 377, WATER[water])
         for x, r in [(-175, 90), (-58, 31), (494, 71)]:
             c.path(
-                [(x, y - 100), (x + r, y - 100), (x + r - 288, 350), (x - 288, 350)],
+                [
+                    (x, y - 100),
+                    (x + r, y - 100),
+                    (x + r - 288, 350 + depth),
+                    (x - 288, 350 + depth),
+                ],
                 "fffef129",
             )
         c.pop()
@@ -425,6 +431,7 @@ def aquarium(
                 Y,
                 5 + 8 * (j % 3),
             )
+    c.push(0, depth)
     if garden:
         c.push(0, 244, 1, 0, max(float(garden), 0.001))
         translate(c.c, 0, -244)
@@ -435,17 +442,26 @@ def aquarium(
         rock(c, w - 290, 249, 0.64, "f4c586", "bd836b")
         c.pop()
     gravel(c, 0, 259, w if tank else 355)
+    c.pop()
     if filter:
-        filterunit(c, -w + 131, -146 - 612 * (1 - filter), 1.23, t)
+        filterunit(
+            c,
+            -w + 131,
+            -146 - depth * 0.57 - 612 * (1 - filter),
+            1.23 + depth * 0.0038,
+            t,
+        )
     if inside:
         inside(c, y)
     c.pop()
     outline(None, AQUA, 8)
     if tank:
         for a in (-1, 1):
-            c.rect(a * w - 10, -332, 20, 673, 6, "b3f9f6dc", AQUA, 5)
+            c.rect(
+                a * w - 10, -332 - depth, 20, 673 + 2 * depth, 6, "b3f9f6dc", AQUA, 5
+            )
             c.line([(a * (w - 28), -168), (a * (w - 28), 155)], "ffffffce", 7)
-        for Y in (-355, 322):
+        for Y in (-355 - depth, 322 + depth):
             c.rect(-w - 22, Y, w * 2 + 44, 46, 12, "31546e", INK, 6)
             c.rect(-w - 16, Y + 5, w * 2 + 32, 13, 6, "6995a0")
     else:

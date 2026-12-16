@@ -74,11 +74,7 @@ def plate(window):
                 0.137 - j * 0.011,
                 ["72c5ac", "f8a459", "fb7770", "4392a5"][j],
             )
-    board(0, 0, -0.29, 2.3, 1.47, 0.12, "ffcc91", "efa26e")
-    board(0, 0, -0.47, 2.29, 1.36, 0.334, "cb805d")
-    for x in (-0.451, 0.451):
-        board(x, 0, -0.96, 0.116, 1.26, 1, "97513f")
-    board(0, 0, -1, 1.77, 1, 0.73, "f7bf80")
+    board(0, -2.88, -0.253, 3.4, 6.72, 0.12, "ffcc91", "efa26e")
     cam = Camera((0, 0, 0), (0, -1, 0.177), 1.08)
     prepare(s)
     im = s.render(cam, 1080, 1920, 1, line=3.6)
@@ -160,47 +156,192 @@ def book(c, x, y, k=1, a=0):
     c.pop()
 
 
-def foreground(c, j, cover=True):
-    # Blank fascia reserved for captions. Each shot dresses the ledge anew.
-    if cover:
-        c.rect(-10, 1296, 1100, 297, 6, "d98b60", "834743", 6)
-        c.rect(-10, 1301, 1100, 18, 7, "ffca86")
-        c.rect(-10, 1536, 1100, 385, 9, "f7bd82", "834743", 6)
-        c.rect(-10, 1541, 1100, 27, 4, "ffd993")
-    else:
-        c.rect(-10, 1310, 1100, 212, 7, "ce8054", "8e4a3e", 6)
-        c.rect(-10, 1315, 1100, 18, 6, "ffcc8f")
-        for x in (86, 879):
-            c.rect(x, 1522, 115, 430, 6, "ad6048", INK, 6)
-            c.rect(x + 12, 1525, 32, 411, 5, "d37b54")
-    c.oval(557, 1841, 413, 73, "de926b")
-    c.oval(557, 1823, 404, 66, "ffda98", "aa6450", 6)
-    c.oval(557, 1818, 363, 50, "edab74", "c47e59", 4)
-    for i in range(2):
-        x = 97 + 804 * i + 63 * sin(j * 4 + i * 55)
-        y = 1767 + 38 * cos(3 * j + 6 * i)
-        kind = (j * 3 + i * 2 + j // 6) % 6
-        if kind == 0:
-            book(c, x, y, 1.26, -0.057)
-        if kind == 1:
-            jar(c, x, y, 1.17, "drop")
-        if kind == 2:
-            jug(c, x - 54, y, 0.98)
-        if kind == 3:
-            jar(c, x, y + 40, 0.88, "pot")
-        if kind == 4:
-            jar(c, x, y, 1.35)
-        if kind == 5:
-            book(c, x, y + 19, 1.13, 0.054)
-            # The only shell belongs beside the bowl. Use a pencil on this shelf.
-            c.push(x + 12, y - 73, 1, 0.054)
-            c.rect(-79, -18, 178, 34, 6, "ffb942", INK, 5)
-            c.rect(-79, -16, 25, 32, 4, "ff928a", INK, 4)
-            c.path([(99, -18), (139, 0), (99, 16)], "ffdda4", INK, 5)
-            c.path([(125, -7), (139, 0), (125, 6)], INK)
-            c.line([(-38, -8), (89, -8)], "ffe998", 5)
-            c.pop()
-    for i in range(3):
-        x = 449 + 87 * i + 39 * sin(j)
-        c.oval(x, 1819 + 18 * sin(i + j), 34, 15, "be7664")
-        c.oval(x, 1815 + 18 * sin(i + j), 29, 13, ["f38b73", "60bfac", "ffedbb"][i])
+def tabletop(c, j, scene):
+    """Props are grounded at varying depths on a single unbroken tabletop."""
+    # Long diagonal reflections at the edges, out of the caption sightline.
+    if c.window:
+        c.path([(-20, 1145), (16, 1145), (76, 1300), (-20, 1555)], "fff3be61")
+        c.path([(968, 1139), (997, 1139), (1348, 1930), (1160, 1930)], "ffefae77")
+    # Short tapered traces in the wood, with no front lip or horizontal seam.
+    for i in range(6):
+        x = (j * 47 + 299 * i) % 1221 - 74
+        y = 1541 + (i * 149 + j * 73) % 380
+        c.path(
+            [
+                (x - 132, y),
+                (x - 47, y - 9, x + 67, y - 10, x + 131, y),
+                (x + 28, y - 1, x - 91, y + 9, x - 132, y),
+            ],
+            "bd664532",
+        )
+    # A foreground object and, on some shots, a smaller companion off axis.
+    # (name, x, baseline y, scale). Choose props by the current action.
+    choices = {
+        "start": ("jug", "book", "drop"),
+        "food": ("feed", "book", "mat"),
+        "clean": ("jug", "drop", "mat"),
+        "light": ("pot", "book", "mat"),
+        "test": ("book", "jug", "drop"),
+        "sponge": ("jug", "mat", "pot"),
+        "plan": ("book", "pot", "jug"),
+    }
+    theme = (
+        "start"
+        if j < 10
+        else (
+            "food"
+            if j < 18
+            else (
+                "clean"
+                if j < 27
+                else (
+                    "light"
+                    if j < 45
+                    else (
+                        "test"
+                        if j < 56
+                        else (
+                            "plan"
+                            if j < 64
+                            else "clean" if j < 69 else "sponge" if j < 79 else "test"
+                        )
+                    )
+                )
+            )
+        )
+    )
+    if scene in ("checkfeed", "rain", "net", "cloud", "empty", "pinch"):
+        theme = "food"
+    if scene in (
+        "checksun",
+        "garden",
+        "plain",
+        "loop",
+        "home",
+        "sun",
+        "away",
+        "stand",
+        "shade",
+    ):
+        theme = "light"
+    if scene in (
+        "checktap",
+        "quarter",
+        "part",
+        "checkpart",
+        "pour",
+        "refill",
+        "changes",
+    ):
+        theme = "clean"
+    primary, aux, third = choices[theme]
+    if scene in ("plain", "loop"):
+        primary, aux = "jug", "mat"
+    if scene == "home":
+        primary, aux = "jug", "drop"
+    if scene == "filter":
+        primary, aux = "book", "jug"
+    if scene == "away":
+        primary, aux = "pot", "mat"
+    if scene in ("sun", "stand", "perfect"):
+        primary, aux = "book", "pot"
+    if scene in ("tap", "condition", "temp", "checktap"):
+        primary, aux = "drop", "book"
+    if scene in ("rain", "cloud", "empty", "pinch"):
+        primary, aux = "feed", "mat" if j % 2 else "book"
+    if scene in ("plan", "wide", "install", "volume"):
+        primary, aux = "book", "pot"
+    if scene in ("ill", "test", "red", "often", "ready", "checktest", "vet"):
+        primary, aux = "jug", "book"
+    if scene in ("quarter", "part", "checkpart", "changes"):
+        primary, aux = "drop", "jug"
+    if scene in ("crew", "breakdown", "save", "stop"):
+        primary, aux = "mat", "jug"
+
+    def place(name, x, y, k):
+        c.oval(
+            x + 42 * k,
+            y + 9 * k,
+            {"book": 188, "jug": 150, "mat": 188}.get(name, 112) * k,
+            31 * k,
+            "a8543f39",
+        )
+        if name == "book":
+            book(c, x, y - 78 * k, k, (-1 if x > 500 else 1) * 0.104)
+        elif name == "jug":
+            jug(c, x, y - 139 * k, k)
+        elif name == "mat":
+            c.oval(x, y - 9 * k, 183 * k, 74 * k, "c48262", INK, 5)
+            c.oval(x, y - 22 * k, 182 * k, 72 * k, "ffe39c", "995b41", 5)
+            c.oval(x, y - 24 * k, 155 * k, 56 * k, "f2b877", "bb7549", 4)
+            for i in range(12):
+                a = i * pi / 6
+                c.oval(
+                    x + 133 * k * cos(a),
+                    y + k * (46 * sin(a) - 23),
+                    5 * k,
+                    3 * k,
+                    "ffebaf",
+                )
+        else:
+            jar(c, x, y - 74 * k, k, name)
+
+    if scene in ("swish", "used", "dirty", "scrub", "stop", "save"):
+        primary, aux = "jug", "drop"
+    if scene in ("garden", "round", "perfect", "dawn", "orbit"):
+        primary, aux = "pot", "mat"
+    if scene in ("tap", "condition", "temp", "checktap"):
+        primary, aux = "book", "mat"
+    if scene == "cloud":
+        primary, aux = "feed", "jug"
+    left = j % 2 == 1
+    x = 219 + 89 * sin(j * 5.1)
+    a = x if left else 1080 - x
+    b = 856 + 56 * cos(j * 4) if left else 178 + 84 * cos(j * 5)
+    k = {
+        "jug": 1.14,
+        "feed": 1.79,
+        "drop": 1.58,
+        "pot": 0.866,
+        "book": 1.53,
+        "mat": 1.38,
+    }
+
+    # Pots and cups approach the edges of the shot; lower their bases so the
+    # foliage is never behind a word, even on a very wide subtitle.
+    def set_down(kind, px, depth, size):
+        s = k[kind] * size
+        reach = {
+            "jug": 280,
+            "feed": 185,
+            "drop": 211,
+            "pot": 408,
+            "book": 165,
+            "mat": 100,
+        }[kind]
+        place(kind, px, max(depth, 1518 + s * reach), s)
+
+    if scene in (
+        "rain",
+        "home",
+        "away",
+        "garden",
+        "stand",
+        "changes",
+        "filter",
+        "plan",
+        "sun",
+        "tiny",
+        "empty",
+    ):
+        # Use the side of the tabletop beside short words as well as the near corners.
+        px = 931 if left else 122
+        if scene in ("home", "rain", "away", "garden", "filter", "empty"):
+            place(aux, px, 1548 + 43 * sin(j * 3), 0.79 if aux != "drop" else 1.04)
+        else:
+            set_down(aux, b, 1601 + 48 * cos(j), 0.72)
+    elif scene == "breakdown":
+        set_down("jug", 182, 1745, 0.91)
+    elif j % 4 != 2:
+        set_down(aux, b, 1601 + 48 * cos(j), 0.72)
+    set_down(primary, a, 1782 + 64 * sin(2.7 * j), 1.0)

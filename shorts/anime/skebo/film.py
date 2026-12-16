@@ -2,6 +2,7 @@
 
 import itertools
 import os
+import shutil
 import sys
 import time
 from math import cos, pi, radians, sin, tau
@@ -29,6 +30,8 @@ import skateboard as B
 from skateboard import AXLE, DROP, HEIGHT, SIDES, TRACK, R, group
 
 TL = Timeline(str(HERE))
+RIDE_START = 56.6
+BOOST = 1.06  # 道路に切り替わってからの秒数
 SC = None
 updates = []
 
@@ -46,12 +49,17 @@ def at(i):
     return SC["lines"][i]["t"]
 
 
-def camera(*keys):
-    cam = bpy.data.objects.new("macro", bpy.data.cameras.new("68mm"))
+def make_camera(lens=68):
+    cam = bpy.data.objects.new("macro", bpy.data.cameras.new(f"{lens}mm"))
     bpy.context.collection.objects.link(cam)
     bpy.context.scene.camera = cam
-    cam.data.lens = 68
+    cam.data.lens = lens
     cam.data.clip_start = 0.035
+    return cam
+
+
+def camera(*keys):
+    cam = make_camera()
     # 名札と字幕の間（画面高の約47%）を主役の中心にする。
     if not SC.get("portrait"):
         cam.data.shift_y = -0.027 if SC["name"] != "s11_odd" else -0.018
@@ -72,9 +80,7 @@ def camera(*keys):
         cam.data.dof.aperture_fstop = (1.15 if h > 10 else 2.2) / h
 
 
-def render(out, step=2, first=None, last=None, checks=False, portrait=None):
-    out = Path(out).resolve()
-    out.mkdir(parents=True, exist_ok=True)
+def render_setup(out, checks):
     nf = SC["nf"]
     sc = bpy.context.scene
     K.W.render_setup(
@@ -92,19 +98,41 @@ def render(out, step=2, first=None, last=None, checks=False, portrait=None):
     sc.view_settings.exposure = 0
     if checks:
         sc.render.resolution_percentage = int(os.getenv("SIZE", "100"))
+    return sc
+
+
+def render(out, step=2, first=None, last=None, checks=False, portrait=None, times=()):
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    nf = SC["nf"]
+    if checks:
         frames = [nf] if portrait else [1, nf // 2 + 1, nf]
+        names = {f: [portrait or SC["name"] + "_" + "abc"[i]] for i, f in enumerate(frames)}
+        for sec in times:
+            f = round(sec * TL.FPS) - SC["f0"] + 1
+            names.setdefault(f, []).append(SC["name"] + f"_{sec:.1f}")
+        frames = sorted(names)
     else:
         frames = list(range(first or 1, (last or nf) + 1, step))
         if (last or nf) == nf and frames[-1] != nf:
             frames.append(nf)
-    for i, f in enumerate(frames):
-        fn = (portrait or SC["name"] + "_" + "abc"[i]) + ".png" if checks else f"f_{f:04d}.png"
+    sc = None
+    for f in frames:
+        fn = names[f][0] + ".png" if checks else f"f_{f:04d}.png"
         dest = out / fn
         if not checks and dest.is_file():
             continue
+        t = (f - 1) / TL.FPS
+        # 同じ場面番号・連番のまま、カット位置で背景と照明ごと切り替える。
+        if SC["name"] == "s13_done" and not portrait:
+            riding = SC["f0"] + f - 1 >= round(RIDE_START * TL.FPS)
+            if riding != SC["riding"]:
+                build("s13_done", riding=riding)
+                sc = None
+        if sc is None:
+            sc = render_setup(out, checks)
         start = time.monotonic()
         sc.frame_set(f)
-        t = (f - 1) / TL.FPS
         for update in updates:
             update(t)
         sc.render.filepath = str(dest) + ".part.png"
@@ -113,6 +141,9 @@ def render(out, step=2, first=None, last=None, checks=False, portrait=None):
         if SC.get("fx"):
             SC["fx"](sc.render.filepath, sc, t)
         os.replace(sc.render.filepath, dest)
+        if checks:
+            for alias in names[f][1:]:
+                shutil.copyfile(dest, out / (alias + ".png"))
         print("frame", fn, round(time.monotonic() - start, 3), flush=True)
 
 
@@ -158,6 +189,11 @@ def attach(parent, i, xyz, offset, hide=False, delay=0):
 
 def distance(t):
     name = SC["name"]
+    if SC["riding"]:
+        # 一蹴りの間に等加速し、両足が揃ってからターボを入れる。
+        age = max(0, t - (RIDE_START - SC["t0"]))
+        push = min(age, 0.52)
+        return 16 * (0.5 * push**2 / 0.52 + age - push) + 69 * max(0, age - BOOST) ** 2
     if name == "s02_kick":
         return 5.7 * ease(t, at(2) + 0.08, 1.03)
     if name == "s06_turbo":
@@ -286,12 +322,12 @@ def build_parts(body):
                 o.hide_render = i >= round(charge(t) * 8)
 
     if has(15):
-        panel = attach(body, 15, (0, 0, 0.245), (0, 0.62, 2.76))
+        panel = attach(body, 15, (0, 0, B.BAND_TOP), (0, 0.62, 2.76))
         B.solar(panel)
 
         @animate
         def flush(t):
-            panel.location.z -= 0.049 * folded(t)
+            panel.location.z -= B.SOLAR_INSET * folded(t)
 
     if has(18) and not has(35):
         jet = attach(body, 18, (-5.011, 0, -0.414), (-3.54, 0, 0.7), True)
@@ -307,8 +343,8 @@ def build_parts(body):
             scale(glow, u)
             lamp.data.energy = u * (23 + 5 * sin(35 * t))
 
-    if has(27):
-        slot = attach(body, 27, (-3.79, 0, 0.257), (0.2, -0.31, 2.42))
+    if has(27) and not has(35):
+        slot = attach(body, 27, (-3.79, 0, 0.257), (0.2, -0.31, 2.42), True)
         pad = B.pedal(slot)
 
         @animate
@@ -316,16 +352,16 @@ def build_parts(body):
             slot.location.z -= folded(t) * 0.092
             pad.location.z = 0.109 - 0.039 * ease(t, at(27) + 1.02, 0.14) + 0.032 * ease(t, at(27) + 1.24, 0.12)
 
-    if has(29):
-        panel_leds = B.meter(attach(body, 29, (3.77, 0, 0.248), (-0.42, 0.35, 2.2)))
+    if has(29) and not has(35):
+        panel_leds = B.meter(attach(body, 29, (3.77, 0, 0.248), (-0.42, 0.35, 2.2), True))
 
         @animate
         def indicate(t):
             for j, led in enumerate(panel_leds):
                 led.hide_render = j >= round(5 * ease(t, at(29) + 0.85, 0.37))
 
-    if has(31):
-        lamp = attach(body, 31, (5.822, 0, 0.394), (1.89, 0, 0.64), delay=-0.1)
+    if has(31) and not has(35):
+        lamp = attach(body, 31, (5.822, 0, 0.394), (1.89, 0, 0.64), True, delay=-0.1)
         beam = B.headlight(lamp)
         if SC["name"] == "s10_light":
             SC["fx"] = highlights.headlight(lamp, at(31) + 0.8)
@@ -349,8 +385,8 @@ def cables(body):
     # モーター・噴射口・ブレーキ・スイッチ・ライトの順。
     # 車輪をまたぐ線はトレッドを避け、ライトの線だけを外に回す。
     routes = [
-        (12, -2.93, 0.51, -0.52, 0.42, 0.29, "cord"),
-        (18, -5.0, 0.23, -0.48, 0.27, 0.18, "orange"),
+        (12, -2.93, 0.51, -0.52, 0.42, 0.29, "yellow"),
+        (18, -5.0, 0.23, -0.48, 0.27, 0.18, "yellow"),
         (21, -3.50, 1.606, -0.731, 0.71, 0.065, "abs"),
         (27, -3.81, 0.5, 0, 1.15, 0.49, "cobalt"),
         (31, 5.56, 0.33, 0.15, 1.47, 0.76, "cream"),
@@ -505,7 +541,7 @@ def outdoors(name, end, root):
 
     if name == "s02_kick":
         front = street.sneaker()
-        front.location = (1.58, 0.29, HEIGHT + 0.254)
+        front.location = (1.58, 0.29, HEIGHT + B.BAND_TOP)
         front.rotation_euler.z = -1.07
         rear = street.sneaker()
 
@@ -569,19 +605,61 @@ def outdoors(name, end, root):
         )
 
 
-def build(name, portrait=None):
+def ride(root, end):
+    import street
+
+    start = RIDE_START - SC["t0"]
+    ground = street.street(distance(end) + 198, both_sides=True)
+    root.location.z = HEIGHT
+    pose = street.rider(root)
+
+    # 隠したエンジンの出口だけをテールの下に見せる。
+    nozzle = group(root, (-5.72, 0, -0.09), (0, -pi / 2, 0))
+    cyl(nozzle, (0, 0, -0.42), 0.323, 0.52, "emerald")
+    B.washer(nozzle, 0.07, 0.228, 0.301, 0.07, "yellow")
+    core = cyl(nozzle, (0, 0, 0.105), 0.228, 0.043, "arc")
+    lamp = bench.light((0, 0, 0.34), (0, 0, 0), 0.38, 0, (1, 0.27, 0.025), "POINT")
+    lamp.parent = nozzle
+    SC["fx"] = highlights.boost(nozzle, start + BOOST)
+
+    cam = make_camera(18)
+    cam.data.shift_y = -0.041
+    cam.data.dof.use_dof = False
+
+    @animate
+    def follow(t):
+        age = t - start
+        d = distance(t)
+        ground.location.x = -d
+        pose(age, d)
+        fire = ease(age, BOOST, 0.13)
+        scale(core, fire)
+        lamp.data.energy = fire * (63 + 9 * sin(40 * age))
+
+        # 路上の定点から進行方向にパン。車体を原点に置く分だけカメラも戻す。
+        cam.location = (-29 - d, -25, 3.6)
+        focus = Vector((1.7, 0, 9.8))
+        cam.rotation_euler = (focus - cam.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def build(name, portrait=None, riding=False):
     global SC
     SC = TL.scene(name)
     SC["portrait"] = portrait
+    SC["riding"] = riding
     K.W.reset()
     K._MESH.clear()
     updates.clear()
     end = (SC["nf"] - 1) / TL.FPS
     root = empty(name="skateboard")
     B.finishes()
-    if name in ("s02_kick", "s06_turbo", "s07_brake", "s08_susp", "s10_light", "s11_odd"):
+    if riding:
+        ride(root, end)
+    elif name in ("s02_kick", "s06_turbo", "s07_brake", "s08_susp", "s10_light", "s11_odd"):
         outdoors(name, end, root)
     else:
+        if name == "s13_done" and not portrait:
+            end = RIDE_START - SC["t0"]
         workshop(name, end, root, portrait)
     chassis(root)
 

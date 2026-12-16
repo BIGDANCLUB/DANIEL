@@ -108,3 +108,21 @@ def headlight(lamp, start):
         fx.save(smooth((t - start) / 0.092))
 
     return effect
+
+
+def boost(nozzle, start):
+    """走り去る板に合わせて発光の径も小さくする。噴射方向はノズルの +Z。"""
+
+    def effect(path, sc, t):
+        if t <= start:
+            return
+        fx = Light(path, sc, nozzle)
+        center = fx.pt(fx.project(0, 0, 0.15))
+        edge = fx.pt(fx.project(0.32, 0, 0.15))
+        r = max(1, abs(center[1] - edge[1]))
+        pulse = 1 + 0.1 * sin(40 * t)
+        for size, color in [(2.8, (0, 22, 76)), (1.6, (0, 85, 208)), (0.9, (132, 245, 255))]:
+            cv2.circle(fx.layer, center, round(size * pulse * r), color, -1, cv2.LINE_AA)
+        fx.save(smooth((t - start) / 0.13))
+
+    return effect

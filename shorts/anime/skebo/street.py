@@ -1,4 +1,4 @@
-"""舗装面、沿道の植え込み、足元だけの人物。道路を移動して車体を追撮。"""
+"""舗装面、沿道の植え込み、歩行・滑走する子ども。"""
 
 import random
 from math import cos, pi, sin, tau
@@ -6,12 +6,13 @@ from math import cos, pi, sin, tau
 import bench
 import stage as S
 from bench import ball, box, cyl, ring, wire
-from kit import bpy, empty
+from kit import bpy, empty, smooth
+from mathutils import Vector
 
-from skateboard import SIDES, group
+from skateboard import HEIGHT, SIDES, SOLAR_TOP, group
 
 
-def street(length, rough=None, night=False):
+def street(length, rough=None, night=False, both_sides=False):
     bench.palette()
     world = bpy.data.worlds.new("evening" if night else "morning")
     world.use_nodes = True
@@ -41,6 +42,7 @@ def street(length, rough=None, night=False):
         )
     else:
         box(p, (length / 2, 0, -0.52), (length + 260, 64, 1.04), "pave")
+    roadside = group(p) if both_sides else p
     detail = S.Batch()
     for i in range(-9, int(length // 9) + 12):
         x = i * 9
@@ -59,7 +61,7 @@ def street(length, rough=None, night=False):
             for j in range(5):
                 center = (x + j * 1.87, side * 11, rand.uniform(1.8, 2.44))
                 ball(
-                    p,
+                    roadside,
                     center,
                     (1.6, 1.52, rand.uniform(1.03, 1.83)),
                     rand.choice(["pine", "495a30", "moss", "5a7335"]),
@@ -85,7 +87,7 @@ def street(length, rough=None, night=False):
                 detail.box((x, side * 9.36, 12.91), (1.29, 1.21, 0.18), "graphite")
             # 街路樹と窓明かり
             detail.cone((x + 3, side * 13, 0), 0.78, 0.39, 13, "walnut")
-            ball(p, (x + 3, side * 13, 14), (6, 6, 7), rand.choice(["pine", "496232", "moss"]), n=10)
+            ball(roadside, (x + 3, side * 13, 14), (6, 6, 7), rand.choice(["pine", "496232", "moss"]), n=10)
             detail.box((x, side * 22, 11), (9, 7, rand.uniform(17, 37)), "navy" if night else "plaster")
             for j in range(8):
                 detail.box(
@@ -106,11 +108,19 @@ def street(length, rough=None, night=False):
             for j in range(16):
                 px, py = x + rand.random() * 9, rand.uniform(-5, 5)
                 ball(p, (px, py, rough(px)), (0.224, 0.13, 0.127), rand.choice(["ash", "clay", "sand"]), n=10)
-    detail.build("avenue", p)
+    detail.build("avenue", roadside)
+    if both_sides:
+        # 奥まで映るカットだけ、同じ植え込み・建物・路面標示を対向側にも並べる。
+        opposite = group(p, (4.5, -21, 0))
+        opposite.scale.y = -1
+        for obj in roadside.children:
+            other = obj.copy()
+            bpy.context.collection.objects.link(other)
+            other.parent = opposite
     return p
 
 
-def sneaker(standing=False):
+def sneaker(standing=False, shoe_only=False):
     """靴の原点は足首の真下。靴底から布のアッパーまで、つま先を +X に。"""
     p = empty()
     # 断面の幅と甲の高さをかかとからつま先に沿って変える
@@ -180,6 +190,8 @@ def sneaker(standing=False):
             0.048,
             "cotton",
         )
+    if shoe_only:
+        return p
     cyl(p, (-0.205, 0, 1), 0.429, 1.96, "cotton")
     ring(p, (-0.205, 0, 1.99), 0.437, 0.058, "orange")
     ring(p, (-0.205, 0, 2.17), 0.437, 0.042, "navy")
@@ -271,3 +283,155 @@ def carrying(root):
         "orange",
         0.023,
     )
+
+
+def jacket(parent):
+    """腰を原点にして前傾させる。フードは背中に下ろし、頭は進行方向を向く。"""
+    body = group(parent)
+    S.loft(
+        body,
+        [
+            (-0.48, 1.69, 1.96),
+            (-0.44, 1.72, 1.99),
+            (0.2, 1.7, 2.01),
+            (0.45, 1.55, 2.06),
+            (1.1, 1.56, 2.09),
+            (2.7, 1.37, 1.92),
+            (4.6, 1.36, 2.13),
+            (5.08, 1.17, 2.06),
+            (5.52, 0.91, 1.31),
+            (5.56, 0.8, 0.84),
+        ],
+        "orange",
+        0.018,
+    )
+    S.loft(body, [(-0.51, 1.67, 1.92), (-0.4, 1.75, 2.03), (0.02, 1.74, 2.04)], "cd4e17")
+    ball(body, (-1.23, 0, 4.38), (0.79, 1.65, 1.52), "e95b1b", (0, 0.36, 0))
+    ball(body, (-0.75, 0, 5.33), (1.28, 1.69, 0.77), "orange")
+    wire(body, [(-1.91, 0, 4.91), (-2.03, 0, 4.42), (-1.96, 0, 3.87), (-1.69, 0, 3.27)], 0.035, "cd4e17")
+    cyl(body, (0, 0, 5.16), 0.77, 1.65, "d39064")
+    head = group(body, (0.08, 0, 6.09))
+    ball(head, (0.05, 0, 1.2), (1.64, 1.58, 1.65), "hair")
+    for side in SIDES:
+        ball(head, (0.08, side * 1.51, 0.77), (0.32, 0.24, 0.44), "d39064")
+    # 無地のスケート用ヘルメット。後頭部側に通気孔と縁ゴム。
+    S.loft(
+        head,
+        [
+            (0.98, 1.82, 1.72),
+            (1.07, 1.94, 1.83),
+            (1.76, 2, 1.88),
+            (2.59, 1.83, 1.74),
+            (3.26, 1.32, 1.27),
+            (3.55, 0.61, 0.59),
+            (3.59, 0, 0),
+        ],
+        "cotton",
+    )
+    S.loft(head, [(0.89, 1.79, 1.69), (0.95, 1.88, 1.78), (1.11, 1.92, 1.82)], "navy")
+    for a in (-0.81, -0.32, 0.32, 0.81):
+        ball(head, (-1.93 * cos(a), 1.84 * sin(a), 1.88), (0.075, 0.17, 0.38), "navy", (0, 0.09, -a))
+    return body, head
+
+
+def limb(parent, profile, material):
+    # ローカル +Z に布地を作り、毎コマ両端を関節につなぐ。
+    bone = group(parent)
+    S.loft(bone, [(z, r, r) for z, r in profile], material, 0.019, n=16)
+    return bone
+
+
+def connect(bone, a, b):
+    bone.location = a
+    bone.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
+    bone.scale.z = (b - a).length
+
+
+def rider(root):
+    # 足は板の座標系で固定し、足首と股関節から膝の曲げ位置を逆算する。
+    front = sneaker(shoe_only=True)
+    rear = sneaker(shoe_only=True)
+    front.parent = rear.parent = root
+    front.location = (2.53, 0.33, SOLAR_TOP)
+    front.rotation_euler.z = -0.74
+
+    hips = group(root)
+    ball(hips, (0, 0, 0), (1.13, 1.81, 1.04), "vest")
+    body, head = jacket(hips)
+    legs, arms = {}, {}
+    for side in SIDES:
+        thigh = limb(root, [(-0.11, 0.54), (0.04, 0.79), (0.31, 0.91), (0.86, 0.73), (1.1, 0.68)], "vest")
+        shin = limb(
+            root,
+            [(-0.11, 0.69), (0.14, 0.77), (0.57, 0.69), (0.64, 0.76), (0.69, 0.59), (0.75, 0.61)],
+            "vest",
+        )
+        ball(shin, (0, 0, 0), (0.73, 0.73, 0.17), "vest")
+        cyl(shin, (0, 0, 0.69), 0.435, 0.34, "cotton")
+        ring(shin, (0, 0, 0.82), 0.433, 0.047, "orange")
+        legs[side] = thigh, shin
+
+        sleeve = limb(body, [(-0.15, 0.42), (-0.06, 0.82), (0.3, 0.87), (0.86, 0.68), (1.1, 0.65)], "orange")
+        forearm = limb(
+            body,
+            [(-0.12, 0.61), (0.03, 0.7), (0.22, 0.72), (0.73, 0.66), (0.86, 0.67), (0.89, 0.48), (1.0, 0.46)],
+            "orange",
+        )
+        ball(forearm, (0, 0, 1.11), (0.31, 0.49, 0.19), "d39064")
+        for j in range(4):
+            ball(forearm, (0, (j - 1.5) * 0.216, 1.28), (0.15, 0.126, 0.136 - abs(j - 1) * 0.013), "d39064")
+        ball(forearm, (0.26, side * 0.32, 1.16), (0.16, 0.17, 0.119), "d39064")
+        arms[side] = sleeve, forearm
+
+    def pose(t, d):
+        push = smooth(t / 0.52)
+        lift = smooth((t - 0.52) / 0.49)
+        land = smooth((t - 0.68) / 0.33)
+        tuck = smooth((t - 1.04) / 0.38)
+        # 接地中は地面と同じだけ後退。離地後は先に上へ抜き、板を越えて着地。
+        kick = sin(pi * lift)
+        rear.location = (
+            (1.53 - d) * (1 - lift) - 2.49 * lift,
+            -2.67 + 3.22 * land,
+            -HEIGHT + (HEIGHT + SOLAR_TOP) * lift + 1.99 * kick,
+        )
+        rear.rotation_euler = (0, 0.58 * kick, -0.07 - 1.71 * land)
+        sway = 0.13 * sin(5.8 * t)
+        hips.location = (
+            0.12 - 0.78 * land,
+            -0.88 + 0.97 * lift + sway,
+            7.13 + 1.86 * lift - 0.39 * sin(pi * push) - 0.43 * tuck,
+        )
+        hips.rotation_euler.z = -0.23 - 0.73 * land
+        body.rotation_euler = (sway, 0.21 + 0.23 * push - 0.27 * lift + 0.28 * tuck, 0.78 * land)
+        head.rotation_euler = (
+            0,
+            -0.72 * body.rotation_euler.y,
+            -hips.rotation_euler.z - body.rotation_euler.z,
+        )
+        for side, shoe in [(1, front), (-1, rear)]:
+            hip = hips.location + hips.rotation_euler.to_matrix() @ Vector((0, side * 0.87, 0))
+            ankle = shoe.location + shoe.rotation_euler.to_matrix() @ Vector((-0.205, 0, 1.11))
+            axis = (ankle - hip).normalized()
+            # 両足が揃ったら膝をそれぞれのつま先の方向へ開く。
+            yaw = shoe.rotation_euler.z
+            bend = Vector((cos(yaw), sin(yaw), 0))
+            bend -= axis * axis.dot(bend)
+            depth = max(0, 4.28**2 - (ankle - hip).length_squared / 4) ** 0.5
+            knee = (hip + ankle) / 2 + bend.normalized() * depth
+            thigh, shin = legs[side]
+            connect(thigh, hip, knee)
+            connect(shin, knee, ankle)
+
+            # 蹴りに合わせて腕を前後に振り、着地後は左右に開く。
+            swing = side * (0.81 - 2.25 * push + 1.54 * land) - 0.46 * tuck
+            shoulder = Vector((0, side * 1.77, 4.68))
+            upper = Vector((swing - 0.73, side * (1.66 + land), -2.38 + 0.52 * land))
+            elbow = shoulder + 3.17 * upper.normalized()
+            lower = Vector((1.18 + swing, side * (1.94 + 0.72 * land), -1.65 + 0.93 * land + side * sway))
+            wrist = elbow + 2.75 * lower.normalized()
+            sleeve, forearm = arms[side]
+            connect(sleeve, shoulder, elbow)
+            connect(forearm, elbow, wrist)
+
+    return pose

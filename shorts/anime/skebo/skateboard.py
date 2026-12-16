@@ -10,12 +10,15 @@ from kit import empty
 AXLE, TRACK, DROP, R = 3.81, 1.21, 0.96, 0.48
 HEIGHT = DROP + R
 SIDES = (-1, 1)
+DECK_TOP = 0.243
+BAND_TOP = DECK_TOP + 0.009
+SOLAR_INSET = 0.049
+SOLAR_TOP = BAND_TOP + 0.086 - SOLAR_INSET
 
 
 def finishes():
     for name, lo, hi, freq in [
-        ("grip", "121820", "525b62", (69, 69, 69)),
-        ("maple", "ab5930", "ffdc92", (0.95, 18, 32)),
+        ("grip", "125341", "297c64", (69, 69, 69)),
         ("pave", "222733", "909396", (12, 12, 12)),
         ("stone", "545053", "c1b495", (7, 7, 7)),
     ]:
@@ -25,9 +28,11 @@ def finishes():
         n = s.noise(s.scale(p, freq), 1, 2)
         s.link(s.ramp(n, [(0.31, S.rgb(lo)), (0.71, S.rgb(hi))]), s.bs.inputs[0])
         s.link(
-            s.node("Bump", 0.37, 0.009 if name in ("grip", "maple") else 0.054, n).outputs[0],
+            s.node("Bump", 0.37, 0.009 if name == "grip" else 0.054, n).outputs[0],
             s.bs.inputs["Normal"],
         )
+    for name, color in [("emerald", "1f6b55"), ("yellow", "f2c230"), ("urethane", "dfac19")]:
+        K.mat("ep4." + name, S.rgb(color), 0.48)
     for i, c in enumerate(("0a2150", "112e5f", "103264")):
         m = K.mat("ep4.pv" + str(i), S.rgb(c), 0.33)
         s = S.Shader(m)
@@ -83,55 +88,33 @@ def washer(p, z, ri, ro, h, m):
 
 
 def deck(p, bare=False):
-    # 反り上がるキック、積層した木口と滑り止め
+    # 反り上がるキックと滑り止め
     def section(x, u, z):
         v = max(0, (abs(x) - 4.35) / 1.65)
         y = u * (1.47 + 0.09 * (x / 6) ** 2) * (max(0.00001, 1 - v**2.55) ** 0.44)
         return (x, y, z + 0.43 * v**1.7 + 0.062 * (y / 1.55) ** 4)
 
     xs = [-6, -5.99, -5.96, -5.90] + [i * 0.1 for i in range(-58, 59)] + [5.90, 5.96, 5.99, 6]
-    for z, h, m in [
-        (0, 0.037, "maple" if bare else "graphite"),
-        (0.037, 0.05, "maple"),
-        (0.087, 0.022, "walnut"),
-        (0.109, 0.048, "maple"),
-        (0.157, 0.036, "orange"),
-        (0.193, 0.05, "maple" if bare else "grip"),
-    ]:
-        rows = []
-        for x in xs:
-            profile = [(i / 6, z) for i in range(-6, 7)] + [(i / 6, z + h) for i in range(6, -7, -1)]
-            rows.append([section(x, u, zz) for u, zz in profile])
-        S.grid(p, rows, m, True)
+    for z, top, m in [(0, 0.193, "emerald"), (0.193, DECK_TOP, "grip")]:
+        profile = [(i / 6, z) for i in range(-6, 7)] + [(i / 6, top) for i in range(6, -7, -1)]
+        S.grid(p, [[section(x, u, zz) for u, zz in profile] for x in xs], m, True)
+
+    # 板の反りに沿う一枚の帯。全長の約77%、四隅だけ丸める。
+    band = []
+    for x in [4.6, 4.59, 4.56] + [i * 0.1 for i in range(45, -46, -1)] + [-4.56, -4.59, -4.6]:
+        dx = max(0, abs(x) - 4.36)
+        half = 0.36 + (max(0, 0.24**2 - dx**2)) ** 0.5
+        band.append([section(x, half * i / 6, BAND_TOP) for i in range(-6, 7)])
+    S.grid(p, band, "yellow")
     if bare:
         return
     for side in SIDES:
-        for u, m, w in [(0.91, "orange", 0.024), (0.85, "tin", 0.008)]:
-            wire(p, [section(x, side * u, 0.245) for x in xs[4:-4]], w, m)
         for x in (-AXLE, AXLE):
             for d in SIDES:
                 screw(p, x + 0.34 * d, side * 0.59, 0.218, 0.076)
-        # ストライプをノーズとテールに沿わせる
-        for i in range(3):
-            x = side * (4.62 + 0.21 * i)
-            S.grid(
-                p,
-                [
-                    [
-                        section(x + side * (0.28 * (1 - abs(j / 10)) + d), j * 0.071, 0.248)
-                        for j in range(-10, 11)
-                    ]
-                    for d in (0.0, 0.122)
-                ],
-                "orange" if i != 1 else "cream",
-            )
-    for y in (-1, 1):
-        wire(p, [section(x, y * 0.78, -0.004) for x in xs[6:-6]], 0.032, "orange")
+        wire(p, [section(x, side * 0.78, -0.004) for x in xs[6:-6]], 0.025, "yellow")
     underside = group(p, (0, 0, -0.008), (pi, 0, 0))
     text(underside, (0, 0, 0), "V E L O   /   0 9", 0.46, "cotton")
-    for i in SIDES:
-        for j in range(3):
-            box(underside, (i * (2.08 + 0.2 * j), 0, 0.002), (0.1, 0.78, 0.008), "orange", 0, (0, 0, -0.4))
 
 
 def truck(p):
@@ -139,7 +122,7 @@ def truck(p):
     box(p, (0, 0, 0.756), (0.84, 1.31, 0.14), "tin", 0.052)
     for z, r, h, m in [
         (0.2, 0.24, 0.45, "tin"),
-        (0.42, 0.29, 0.21, "orange"),
+        (0.42, 0.29, 0.21, "yellow"),
         (0.61, 0.32, 0.07, "nickel"),
         (0.66, 0.24, 0.1, "abs"),
     ]:
@@ -171,13 +154,13 @@ def wheel(p, cut=False):
             (0.275, 0.251),
             (0.25, 0.233),
         ],
-        "cream",
+        "urethane",
         tau * 0.80 if cut else tau,
     )
     washer(p, -0.235, 0.186, 0.273, 0.451, "graphite")
-    washer(p, 0.19, 0.184, 0.267, 0.043, "orange")
+    washer(p, 0.19, 0.184, 0.267, 0.043, "yellow")
     if not cut:
-        ring(p, (0, 0, 0.254), 0.316, 0.009, "orange")
+        ring(p, (0, 0, 0.254), 0.316, 0.009, "yellow")
         ring(p, (0, 0, 0.258), 0.397, 0.008, "graphite")
         for j in range(3):
             a = tau * j / 3
@@ -205,7 +188,7 @@ def motor(p):
     axis = group(p, (0, 0.676, 0), (pi / 2, 0, 0))
     cyl(axis, (0, 0, 0), 0.366, 1.35, "graphite")
     for z in (0.06, 0.23, 0.4, 0.95, 1.12, 1.29):
-        ring(axis, (0, 0, z), 0.364, 0.027, "copper")
+        ring(axis, (0, 0, z), 0.364, 0.027, "yellow")
     for z in (0, 1.23):
         cyl(axis, (0, 0, z), 0.408, 0.12, "tin")
         ring(axis, (0, 0, z + 0.06), 0.402, 0.018, "nickel")
@@ -230,7 +213,7 @@ def motor(p):
                 (0.94, -0.24 + i * 0.3, 0.55),
             ],
             0.047,
-            "cord" if i else "abs",
+            "yellow" if i else "abs",
         )
 
 
@@ -245,7 +228,7 @@ def gauge(p, n, w, h):
 
 def battery(p):
     box(p, (0, 0, -0.29), (4.36, 2.13, 0.58), "rubber", 0.155)
-    box(p, (0, 0, -0.33), (4.38, 2.14, 0.11), "orange", 0.048)
+    box(p, (0, 0, -0.33), (4.38, 2.14, 0.11), "yellow", 0.048)
     face = group(p, (0, 0, -0.57), (pi, 0, 0))
     box(face, (0, 0, 0), (4.21, 1.99, 0.13), "graphite", 0.06)
     for i in SIDES:
@@ -262,6 +245,9 @@ def battery(p):
 
 
 def solar(p):
+    # 帯の両脇に黄色の縁が残るサイズ。
+    p = group(p)
+    p.scale = (0.76, 0.61, 1)
     box(p, (0, 0, 0.014), (5.98, 2.31, 0.067), "tin", 0.032)
     box(p, (0, 0, 0.032), (5.92, 2.25, 0.068), "midnight", 0.033)
     for i in range(8):
@@ -286,7 +272,7 @@ def turbine(p):
     lathe(
         axis, [(0.26, 0.51), (0.46, 0.59), (0.472, 0.78), (0.37, 1.18), (0.325, 1.18), (0.27, 0.86)], "graphite"
     )
-    for z, r, m in [(0.65, 0.467, "orange"), (0.77, 0.47, "tin"), (1.16, 0.36, "nickel")]:
+    for z, r, m in [(0.65, 0.467, "yellow"), (0.77, 0.47, "tin"), (1.16, 0.36, "nickel")]:
         ring(axis, (0, 0, z), r, 0.035, m)
     for i in range(14):
         a = i * tau / 14
@@ -294,7 +280,7 @@ def turbine(p):
             axis, [(0.453 * cos(a), 0.453 * sin(a), 0.81), (0.369 * cos(a), 0.369 * sin(a), 1.14)], 0.022, "tin"
         )
     cyl(axis, (0, 0, 0.62), 0.326, 0.18, "onyx")
-    cyl(axis, (0, 0, 0.77), 0.118, 0.32, "copper", 0.035)
+    cyl(axis, (0, 0, 0.77), 0.118, 0.32, "yellow", 0.035)
     glow = group(axis)
     for z, r in [(0.837, 0.203), (0.91, 0.27), (1.14, 0.326)]:
         ring(glow, (0, 0, z), r, 0.025, "arc")
@@ -315,7 +301,7 @@ def brake(p):
         a = tau * i / 6
         cyl(disc, (0.129 * cos(a), 0.129 * sin(a), 0.084), 0.021, 0.017, "tin", n=6)
     clamp = group(p, (0.306, 0.162, 0.021), (0, 0, 0.5))
-    box(clamp, (0.098, 0, 0), (0.09, 0.327, 0.24), "cord", 0.038)
+    box(clamp, (0.098, 0, 0), (0.09, 0.327, 0.24), "yellow", 0.038)
     for s in SIDES:
         box(clamp, (0, 0, s * 0.089), (0.204, 0.382, 0.097), "red", 0.046)
         cyl(clamp, (0, s * 0.106, 0.123), 0.046, 0.028, "graphite", n=6)
@@ -332,13 +318,13 @@ def spring(p):
         p,
         [(0.132 * cos(i * pi / 14), 0.132 * sin(i * pi / 14), 0.08 + 0.84 * i / 126) for i in range(127)],
         0.036,
-        "orange",
+        "yellow",
     )
 
 
 def pedal(p):
     box(p, (0, 0, 0), (1.13, 0.89, 0.094), "graphite", 0.047)
-    box(p, (0, 0, 0.045), (0.965, 0.716, 0.064), "orange", 0.03)
+    box(p, (0, 0, 0.045), (0.965, 0.716, 0.064), "yellow", 0.03)
     pad = group(p, (0, 0, 0.08))
     box(pad, (0, 0, 0), (0.876, 0.623, 0.089), "rubber", 0.044)
     for i in range(3):
@@ -346,7 +332,7 @@ def pedal(p):
             pad,
             [((i - 1) * 0.221 + x, y, 0.046) for x, y in [(-0.067, -0.186), (0.046, 0), (-0.067, 0.186)]],
             0.024,
-            "orange",
+            "yellow",
         )
     return pad
 

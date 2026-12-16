@@ -350,18 +350,54 @@ def load(ep):
     return tl, cfg, pos, desc, cuts
 
 
+def narr_xs(c, pos, fb=1.0):
+    """語り枠の左はしの x の列（右から順）。ふつうは右はしから詰めて並べる。
+    fb != 1 の回は、1枠ずつ、前の枠より左で、顔にかからない位置を探す。"""
+    ims = [narr_box(it["text"]) for it in c["items"] if it.get("who") == "N" and "text" in it]
+    xs, xr = [], W - 26
+    for im in ims:
+        xs.append(xr - im.width)
+        xr = xs[-1] - 8
+    if fb == 1.0 or not ims:
+        return xs
+    faces = []
+    for v in pos.get(c.get("img"), {}).values():
+        fo = (v[2] if len(v) > 2 else 1.0) * fb
+        faces.append((v[0] * W - 105 * fo, v[1] * H - 120 * fo, v[0] * W + 105 * fo, v[1] * H + 120 * fo))
+
+    def face_ov(x0, im):
+        a = 0
+        for f in faces:
+            ox = min(x0 + im.width, f[2]) - max(x0, f[0])
+            oy = min(22 + im.height, f[3]) - max(22, f[1])
+            if ox > 0 and oy > 0:
+                a += ox * oy
+        return a
+    out, xr = [], W - 26
+    for im in ims:
+        cands = list(range(xr - im.width, 9, -10))
+        if not cands:                             # 左に入りきらない：ふつうの並べ方にもどす
+            return xs
+        x = min(cands, key=lambda x0: face_ov(x0, im) * 50 + (xr - im.width - x0))
+        out.append(x)
+        xr = x - 8
+    if sum(face_ov(x, im) for x, im in zip(out, ims)) >= sum(face_ov(x, im) for x, im in zip(xs, ims)):
+        return xs
+    return out
+
+
 def layout(c, pos, fb=1.0):
     """cut の中の字幕・吹き出しの置き場所を決める。[(t, img, x, y)]"""
     els, boxes = [], []
     xr = W - 26
     hpos = pos.get(c.get("img"), {})
     nb = {}
-    # 1回目：語り枠（右から順に並ぶ）を先に全部置く
+    # 1回目：語り枠（右から順に並ぶ）を先に全部置く。face_box がある回は、顔にかからないよう列ごと左へずらす
+    nxs = iter(narr_xs(c, pos, fb))
     for it in c["items"]:
         if it.get("who") == "N" and "text" in it:
             im = narr_box(it["text"])
-            x, y = xr - im.width, 22
-            xr = x - 8
+            x, y = next(nxs), 22
             boxes.append((x, y, x + im.width, y + im.height))
             els.append((it["t"], im, x, y))
     # 2回目：吹き出しを、語り枠と顔を避けて置く
@@ -595,6 +631,9 @@ def cut_hash(ep, c, pos):
     h.update(json.dumps(pos.get(c.get("img"), {})).encode())
     if CFG_FACE_BOX.get("v", 1.0) != 1.0:
         h.update(str(CFG_FACE_BOX["v"]).encode())
+        nx = narr_xs(c, pos, CFG_FACE_BOX["v"])
+        if nx != narr_xs(c, pos):                 # 語り枠をずらした cut だけ作り直す
+            h.update(("nx" + ",".join(map(str, nx))).encode())
     for iid in [c.get("img"), (c.get("data") or {}).get("bg")]:
         if iid:
             p = find_image(ep, iid)

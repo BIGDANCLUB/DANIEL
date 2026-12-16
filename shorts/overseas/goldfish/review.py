@@ -74,6 +74,8 @@ def decode(tasks, video="GF-008.mp4"):
             assert len(raw) == 1080 * 1920 * 3
             im = Image.frombytes("RGB", (1080, 1920), raw)
             pics[i] = im.resize((288, 512), Image.Resampling.LANCZOS)
+            if i in tasks.get("pairs", ()):
+                pics["pairs", i] = im.resize((360, 640), Image.Resampling.LANCZOS)
             if i in tasks.get("face", ()):
                 r = json.loads((FRAMES / f"{i:06}.json").read_text())
                 x, y, b, d = r["heads"][-1]
@@ -126,7 +128,10 @@ def sheet(name, frames, pics):
 
 def main():
     tasks = select()
-    pics = decode(tasks)
+    from layout import FRAMES as pairs, compare
+
+    pics = decode(dict(tasks, pairs=pairs))
+    compare(pics)
     for name, frames in tasks.items():
         sheet(name, frames, pics)
     validate()

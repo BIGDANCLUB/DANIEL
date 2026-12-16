@@ -1,7 +1,7 @@
 """Run with --resume. Each frame and its caption audit are committed atomically."""
 
 from fish import FISH_STYLE
-from studio import FRAMES, HERE, W
+from studio import FRAMES, HERE, V2 as W
 
 # isort: split
 # The episode bootstrap above makes the shared rendering modules importable.
@@ -94,13 +94,8 @@ def draw(i, w=1080, layout=False):
     n = SCENES[j]
     c = shot(n, u, i / 30)
     row = LINES[j]
-    if row["heading"] or row["label"] or n == "volume":
-        c.rect(-15, -20, 1110, 284 if n != "volume" else 378, 27, "ffdea8", "aa634b", 6)
-        c.rect(-10, 231 if n != "volume" else 325, 1100, 13, 3, "f9ae71")
     im = c.image()
-    cap = Captions(
-        im, [("fish", a) for a in c.boxes] + [("ledge", (0, 1536, 1080, 1920))]
-    )
+    cap = Captions(im, [("fish", a) for a in c.boxes])
     age = i - START[j]
 
     def label(txt, kind, x, y, age):
@@ -108,22 +103,34 @@ def draw(i, w=1080, layout=False):
         cap.keep.append((kind, box))
 
     if row["heading"]:
-        label(row["heading"], "heading", 525, 75 if n == "volume" else 159, age)
+        label(
+            row["heading"],
+            "heading",
+            353 if n == "rewind" else 512,
+            142 if n == "volume" else 178,
+            age,
+        )
     if row["label"]:
-        label(row["label"], "name", 525, 160, age)
+        label(row["label"], "name", 511, 193, age)
     if n == "compare":
-        label("THEN", "heading", 268, 464, age)
-        label("NOW", "heading", 800, 464, age)
+        label("THEN", "heading", 268, 289, age)
+        label("NOW", "heading", 800, 289, age)
     if n == "volume":
-        label("at least 20 gal", "inch", 522, 181, age)
-        label("(about 75 L)", "cm", 522, 271, age)
+        label("at least 20 gal", "inch", 512, 245, age)
+        label("(about 75 L)", "cm", 512, 350, age)
     word = bisect.bisect_right(SLOTS, i) - 1
     label(WORDS[word]["word"], "word", 531, 1450, i - SLOTS[word])
+    # Require a completely uniform background under the full bouncing word,
+    # including outline, ascenders, descenders and an extra eight-pixel guard.
+    x0, y0, x1, y1 = cap.report[-1]["peak"]
+    field = c.buf[int(y0) - 8 : int(y1) + 10, int(x0) - 8 : int(x1) + 10, :3]
+    delta = int(np.max(np.ptp(field.reshape(-1, 3), axis=0)))
+    c.checks["plain_backdrop"] = [-delta]
     for box in c.boxes:
         x, y, r, b = box
         if c.close:
             c.checks.update(
-                width=[float(r - x - 194.4)],
+                width=[float(r - x - 324)],
                 height=[float(min((b + y) / 2 - 768, 960 - (b + y) / 2))],
             )
     report = dict(
@@ -142,7 +149,7 @@ def frame(i):
         raise RuntimeError("Low disk space")
     im, r = draw(i)
     im.save(a.with_suffix(".part.webp"), lossless=True, method=0)
-    if a.with_suffix(".part.webp").stat().st_size > 453000:
+    if a.with_suffix(".part.webp").stat().st_size > 415000:
         im.save(a.with_suffix(".part.webp"), lossless=True, method=1)
     a.with_suffix(".part.json").write_text(json.dumps(r))
     a.with_suffix(".part.json").replace(a.with_suffix(".json"))
@@ -180,7 +187,7 @@ def main():
         return preview([int(a * 0.48 + b * 0.52) for a, b in itertools.pairwise(START)])
     assert [w["word"] for w in WORDS] == words(" ".join(l["text"] for l in LINES))
     stamp = FRAMES / "identity.txt"
-    key = "gf:" + FISH_STYLE + TIMING["sha256"]
+    key = "gf:v2:" + FISH_STYLE + TIMING["sha256"]
     if stamp.exists() and stamp.read_text() != key:
         raise RuntimeError("Move previous frames before changing style or narration.")
     stamp.write_text(key)

@@ -1,0 +1,276 @@
+{
+ "speed": 1.202072433658909,
+ "morae": 517,
+ "voice_end": 57.838,
+ "lines": [
+  {
+   "text": "ただの板でも 車輪をつければ",
+   "scene": "s01_board",
+   "start": 0.2,
+   "dur": 1.447,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_00.wav"
+  },
+  {
+   "text": "それはもう スケボーだ",
+   "scene": "s01_board",
+   "start": 1.867,
+   "dur": 1.021,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_01.wav"
+  },
+  {
+   "text": "だが 足でけらないと 進まない",
+   "scene": "s02_kick",
+   "start": 3.108,
+   "dur": 1.33,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_02.wav"
+  },
+  {
+   "text": "そこで 後ろに 小さなモーターをつける",
+   "scene": "s03_motor",
+   "start": 4.659,
+   "dur": 1.871,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_03.wav"
+  },
+  {
+   "text": "これが モーターだ",
+   "scene": "s03_motor",
+   "label": "モーター",
+   "start": 6.75,
+   "dur": 0.806,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_04.wav"
+  },
+  {
+   "text": "曲がれるように",
+   "scene": "s03b_truck",
+   "start": 7.776,
+   "dur": 0.685,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_05.wav"
+  },
+  {
+   "text": "車輪を かたむく軸で 支える",
+   "scene": "s03b_truck",
+   "start": 8.681,
+   "dur": 1.439,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_06.wav"
+  },
+  {
+   "text": "これが トラックだ",
+   "scene": "s03b_truck",
+   "label": "トラック",
+   "start": 10.34,
+   "dur": 0.794,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_07.wav"
+  },
+  {
+   "text": "回りを なめらかにするため",
+   "scene": "s03c_bearing",
+   "start": 11.354,
+   "dur": 1.301,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_08.wav"
+  },
+  {
+   "text": "車輪の中に 小さな鉄の玉を入れる",
+   "scene": "s03c_bearing",
+   "start": 12.875,
+   "dur": 1.919,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_09.wav"
+  },
+  {
+   "text": "これが ベアリングだ",
+   "scene": "s03c_bearing",
+   "label": "ベアリング",
+   "start": 15.014,
+   "dur": 0.887,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_10.wav"
+  },
+  {
+   "text": "次に 動かす力を ためるため",
+   "scene": "s04_battery",
+   "start": 16.121,
+   "dur": 1.558,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_11.wav"
+  },
+  {
+   "text": "板の中に 電池を入れる",
+   "scene": "s04_battery",
+   "start": 17.899,
+   "dur": 1.214,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_12.wav"
+  },
+  {
+   "text": "これが リチウムイオン電池だ",
+   "scene": "s04_battery",
+   "label": "リチウムイオン電池",
+   "start": 19.333,
+   "dur": 1.348,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_13.wav"
+  },
+  {
+   "text": "しかし 電池は すぐに切れる",
+   "scene": "s05_solar",
+   "start": 20.9,
+   "dur": 1.315,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_14.wav"
+  },
+  {
+   "text": "そこで 表に 日の光で 電気をつくる板を張る",
+   "scene": "s05_solar",
+   "kana": "ソコデ'/オモテニ'/ヒノ'/ヒカリ'デ/デ'ンキオ/ツク'ル/イ'タオ/ハル'",
+   "start": 22.435,
+   "dur": 2.3,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_15.wav"
+  },
+  {
+   "text": "これが 太陽電池パネルだ",
+   "scene": "s05_solar",
+   "label": "太陽電池パネル",
+   "start": 24.955,
+   "dur": 1.29,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_16.wav"
+  },
+  {
+   "text": "さらに もっと速く 走るため",
+   "scene": "s06_turbo",
+   "start": 26.465,
+   "dur": 1.466,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_17.wav"
+  },
+  {
+   "text": "後ろに 空気を噴き出す エンジンをつける",
+   "scene": "s06_turbo",
+   "start": 28.151,
+   "dur": 1.928,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_18.wav"
+  },
+  {
+   "text": "これが ターボエンジンだ",
+   "scene": "s06_turbo",
+   "label": "ターボエンジン",
+   "start": 30.299,
+   "dur": 1.086,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_19.wav"
+  },
+  {
+   "text": "ところが 速すぎて 止まれない",
+   "scene": "s07_brake",
+   "start": 31.605,
+   "dur": 1.289,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_20.wav"
+  },
+  {
+   "text": "そこで 後ろの車輪に ブレーキをつける",
+   "scene": "s07_brake",
+   "start": 33.114,
+   "dur": 1.809,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_21.wav"
+  },
+  {
+   "text": "これが ディスクブレーキだ",
+   "scene": "s07_brake",
+   "label": "ディスクブレーキ",
+   "start": 35.143,
+   "dur": 1.089,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_22.wav"
+  },
+  {
+   "text": "でも でこぼこ道で 体が はねる",
+   "scene": "s08_susp",
+   "start": 36.452,
+   "dur": 1.466,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_23.wav"
+  },
+  {
+   "text": "そこで 車輪の上に ばねを入れる",
+   "scene": "s08_susp",
+   "start": 38.138,
+   "dur": 1.502,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_24.wav"
+  },
+  {
+   "text": "これが サスペンションだ",
+   "scene": "s08_susp",
+   "label": "サスペンション",
+   "start": 39.86,
+   "dur": 1.008,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_25.wav"
+  },
+  {
+   "text": "足元で 速さを変えられるよう",
+   "scene": "s09_switch",
+   "start": 41.089,
+   "dur": 1.504,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_26.wav"
+  },
+  {
+   "text": "板に スイッチを うめこむ",
+   "scene": "s09_switch",
+   "start": 42.813,
+   "dur": 1.191,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_27.wav"
+  },
+  {
+   "text": "電池の残りが 分かるよう",
+   "scene": "s09b_meter",
+   "start": 44.224,
+   "dur": 1.207,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_28.wav"
+  },
+  {
+   "text": "小さな メーターをつける",
+   "scene": "s09b_meter",
+   "start": 45.651,
+   "dur": 1.216,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_29.wav"
+  },
+  {
+   "text": "夜道でも 走れるように",
+   "scene": "s10_light",
+   "start": 47.087,
+   "dur": 1.183,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_30.wav"
+  },
+  {
+   "text": "前に ライトをつける",
+   "scene": "s10_light",
+   "start": 48.49,
+   "dur": 0.959,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_31.wav"
+  },
+  {
+   "text": "だが 機械だらけの板を 持った小学生は",
+   "scene": "s11_odd",
+   "start": 49.669,
+   "dur": 2.017,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_32.wav"
+  },
+  {
+   "text": "どう見ても あやしい",
+   "scene": "s11_odd",
+   "start": 51.906,
+   "dur": 0.889,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_33.wav"
+  },
+  {
+   "text": "そこで 部品を全部 板の中に 隠す",
+   "scene": "s12_hide",
+   "start": 53.015,
+   "dur": 1.841,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_34.wav"
+  },
+  {
+   "text": "おめでとう",
+   "scene": "s13_done",
+   "start": 55.076,
+   "dur": 0.468,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_35.wav"
+  },
+  {
+   "text": "これで ターボエンジン付き スケボーの 完成だ",
+   "scene": "s13_done",
+   "label": "ターボエンジン付きスケボー",
+   "start": 55.764,
+   "dur": 2.074,
+   "wav": "/home/user/DANIEL/shorts/howto/../anime/skebo/voice/line_36.wav"
+  }
+ ]
+}

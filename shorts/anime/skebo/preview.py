@@ -37,8 +37,10 @@ def main(args):
                 film.build("s13_done", angle)
                 film.render(OUT, checks=True, portrait=angle)
         elif arg != "sheet":
-            film.build(SCENES[int(arg) - 1] if arg.isdigit() else arg)
-            film.render(OUT, checks=True)
+            name = SCENES[int(arg) - 1] if arg.isdigit() else arg
+            film.build(name)
+            times = (55.5, 57.0, 58.0, 58.9) if name == "s13_done" else ()
+            film.render(OUT, checks=True, times=times)
     if "sheet" in args or "board" in args:
         grid(VIEWS, 3, 540, "board.png", True)
     if args != ["board"]:

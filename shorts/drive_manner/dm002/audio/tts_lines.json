@@ -1,0 +1,135 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。渋滞した高速道路と、その路肩。ナレーションはなし。 アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。「路肩」は『ろかた』と平らに（頭を高くしない）読む。",
+ "voices": {
+  "minase": {
+   "gemini": "Leda",
+   "style": "# AUDIO PROFILE\n19歳の日本人女子大生。アニメのヒロインを演じる声優のような、高めで澄んだ、かわいい声。まっすぐで正義感がある。"
+  },
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。人を見下した話し方。アニメの悪役のように大げさに。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官（高速道路交通警察隊）。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kanamori",
+   "say": "チッ、全然進まねぇ…",
+   "tone": "いらいら、独り言",
+   "out": "lines/01_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ゴルフ、遅れちまう！",
+   "tone": "あせって",
+   "out": "lines/02_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "路肩、空いてんじゃん",
+   "tone": "にやりと悪だくみ",
+   "out": "lines/03_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "えっ、そこ路肩ですよ！？",
+   "tone": "おどろいて、思わず独り言",
+   "out": "lines/05_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "じゃ、お先〜",
+   "tone": "前を向いたまま、得意げな独り言",
+   "out": "lines/06_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "待ってられるかよ",
+   "tone": "得意げに",
+   "out": "lines/07_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "げっ、なんか落ちてる！",
+   "tone": "あわてて",
+   "out": "lines/08_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ちょっと入れてくれよ…",
+   "tone": "弱気に、独り言",
+   "out": "lines/09_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "また入れねぇのかよ…",
+   "tone": "いらいらして、独り言",
+   "out": "lines/11_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "これ、よけられるだろ…",
+   "tone": "強がって、独り言",
+   "out": "lines/13_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "パンク…うそだろ…",
+   "tone": "ぼうぜんとして",
+   "out": "lines/16_kanamori.wav"
+  },
+  {
+   "who": "police",
+   "say": "おけがは？",
+   "tone": "相手を気づかい、語尾を上げてやさしく問いかける（質問だと分かるように）",
+   "out": "lines/18_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "路肩を走っていましたね",
+   "tone": "ていねいだが、きっぱり",
+   "out": "lines/19_police.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "破片をよけただけっす！",
+   "tone": "あわてて言いわけ",
+   "out": "lines/20_kanamori.wav"
+  },
+  {
+   "who": "police",
+   "say": "その前から、見てましたよ",
+   "tone": "冷静に、言いのがれを許さない",
+   "out": "lines/21_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "こちら、反則金の書類です",
+   "tone": "事務的に、ていねいに",
+   "out": "lines/22_police.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "…はい",
+   "tone": "しょんぼりと、小さく",
+   "out": "lines/23_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "あ、さっきの路肩の車…",
+   "tone": "気づいて、少しあきれて",
+   "out": "lines/24_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "遅刻だし、反則金まで…",
+   "tone": "泣き声で、情けなく",
+   "out": "lines/25_kanamori.wav"
+  }
+ ]
+}

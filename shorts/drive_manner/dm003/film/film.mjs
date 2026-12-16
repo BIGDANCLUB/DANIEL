@@ -23,13 +23,13 @@ export async function build(w, fps) {
   r.setSize(w, H, false)
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(50, w / H, 0.01, 190)
-  const [q, light, { poses }, mouth, shots, lines] = await Promise.all([
+  const [q, light, { poses }, mouth, shots, cards] = await Promise.all([
     createSet({ actors: true, distant: false }),
     daylight(scene, r, w === 1080 ? 2048 : 1024),
     json('/cpp_avatar/kanamori/out/poses.json'),
     json('.work/mouth.json'),
     json('shots.json'),
-    json('timing.json'),
+    json('captions.json'),
   ])
   scene.add(q.root)
   scene.fog.density = 0.005
@@ -39,15 +39,14 @@ export async function build(w, fps) {
   scene.add(bounce)
   const actor = cast(q, poses, mouth, scene),
     equip = fittings(q)
-  const [header, card1, card2, note, rec, tel, ...subs] = await Promise.all(
+  const [header, card1, card2, rec, tel, ...subs] = await Promise.all(
     [
       'title',
       'score0',
       'score1',
-      'note',
       'rec',
       'tel',
-      ...lines.map((_, i) => 'talk' + String(i).padStart(2, '0')),
+      ...cards.map((c) => c.art),
     ].map(art),
   )
   const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
@@ -115,7 +114,7 @@ export async function build(w, fps) {
       p = motion.sample(elapsed)
       if (is('exit')) p.door = 0.945 * S(-0.45, 0.16, u)
     }
-    if (is('crossing', 'impact', 'crease', 'result')) p.showKei = false
+    if (is('crossing', 'impact', 'crease')) p.showKei = false
     if (is('rear', 'loop', 'cutin', 'lock')) p.keiDriver = false
     q.pose(p)
     if (is('cutin')) van.rotation.y = 0.235 * (1 - S(0.08, 0.68, u))
@@ -232,10 +231,6 @@ export async function build(w, fps) {
         return view([-4.73, 2.63, -10.57], [-4.97, 2.18, -12.57], 59, 0.55, people, 9, true)
       case 'tears':
         return close([-4.367, 2.319, -11.46], [-4.89, 2.344, -12.31], 45, 0.635)
-      case 'result':
-        return view([-0.87, 2.19, 10.08], [1.81, 0.86, 6.99], 52, 0.64, [], 15)
-      case 'record':
-        return close([-4.045, 2.391, -10.94], [-4.9, 2.23, -12.29], 46, 0.66)
     }
     throw Error(n)
   }
@@ -292,7 +287,15 @@ export async function build(w, fps) {
     ctx.drawImage(r.domElement, w * (1 - zoom) * 0.5, y + H * (1 - zoom) * cy, w * zoom, H * zoom)
     ctx.save()
     ctx.scale(w / 1080, w / 1080)
-    ctx.drawImage(header, 0, 0)
+    // The results occupy the headline band, leaving the face and dialogue clear.
+    if (n === 'sink' || n === 'tears') {
+      const im = n === 'sink' ? card1 : card2
+      ctx.fillStyle = 'black'
+      ctx.fillRect(0, 0, 1080, 450)
+      ctx.fillStyle = '#ffda16'
+      ctx.fillRect(0, 450, 1080, 8)
+      ctx.drawImage(im, Math.round((1080 - im.width) / 2), Math.round(225 - im.height / 2))
+    } else ctx.drawImage(header, 0, 0)
     if (['rear', 'loop', 'cutin', 'rearreplay', 'frontreplay'].includes(n)) ctx.drawImage(rec, 46, 1637)
     if (n === 'mirror') {
       const v = Math.exp(-(((u - 0.47) / 0.085) ** 2))
@@ -307,32 +310,11 @@ export async function build(w, fps) {
       }
       ctx.restore()
     }
-    if (n === 'foot') ctx.drawImage(note, 162, 612)
     if (n === 'report' || n === 'safe') ctx.drawImage(tel, 53, 1489)
-    const i = lines.findIndex((l) => l.start <= t && t < (l.n === '5' ? shot.brake.end : l.end))
+    const i = cards.findIndex((c) => c.start <= t && t < c.end)
     if (i >= 0) {
-      const l = lines[i]
-      ctx.globalAlpha = Math.min(
-        1,
-        (t - l.start + 1 / fps) * 15,
-        ((l.n === '5' ? shot.brake.end : l.end) - t) * 12,
-      )
-      ctx.drawImage(subs[i], 0, 0, 1080, 156, 0, 450, 1080, 156)
-      if (l.reveal && t >= l.reveal) {
-        ctx.globalAlpha *= Math.min(1, (t - l.reveal + 1 / fps) * 15)
-        ctx.drawImage(subs[i], 0, 156, 1080, 204, 0, 606, 1080, 204)
-      }
-    }
-    if (n === 'result' || n === 'record') {
-      let im = n === 'result' ? card1 : card2,
-        k = 1 + 0.075 * (1 - S(0, 0.075, u))
-      ctx.drawImage(
-        im,
-        (1080 - im.width * k) / 2,
-        697 - (im.height * k) / 2,
-        im.width * k,
-        im.height * k,
-      )
+      const im = subs[i]
+      ctx.drawImage(im, (1080 - im.width) / 2, cards[i].art.startsWith('talk') ? 450 : 612)
     }
     ctx.restore()
     return canvas.toDataURL('image/jpeg', 0.975).split(',')[1]

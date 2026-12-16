@@ -1,0 +1,178 @@
+[
+  {
+    "n": "1",
+    "art": "talk1",
+    "caption": "おっせぇな！",
+    "start": 0.2,
+    "end": 2.03,
+    "highlight": "おっせぇ"
+  },
+  {
+    "n": "3",
+    "art": "talk3",
+    "caption": "えっ、近い…",
+    "start": 3.03,
+    "end": 4.24,
+    "highlight": "近い"
+  },
+  {
+    "n": "4",
+    "art": "talk4",
+    "caption": "どけって／言ってんだよ！",
+    "start": 4.5,
+    "end": 6.14,
+    "highlight": "どけ"
+  },
+  {
+    "n": "5",
+    "art": "talk5",
+    "caption": "きゃっ！",
+    "start": 6.34,
+    "end": 6.98,
+    "highlight": "きゃっ"
+  },
+  {
+    "n": "6b",
+    "art": "talk6b",
+    "caption": "チッ、赤かよ",
+    "start": 7.68,
+    "end": 9.09,
+    "highlight": "赤"
+  },
+  {
+    "n": "7",
+    "art": "neutral",
+    "caption": "N（ニュートラル）",
+    "start": 9.09,
+    "end": 9.84,
+    "highlight": ""
+  },
+  {
+    "n": "7",
+    "art": "talk7",
+    "caption": "ちょっと／話つけてやる",
+    "start": 9.84,
+    "end": 11.39,
+    "highlight": "話"
+  },
+  {
+    "n": "7",
+    "art": "note",
+    "caption": "駐車ブレーキ、かけ忘れ",
+    "start": 11.49,
+    "end": 12.81,
+    "highlight": ""
+  },
+  {
+    "n": "8",
+    "art": "talk8",
+    "caption": "おい、降りろよ！",
+    "start": 12.81,
+    "end": 14.12,
+    "highlight": "降りろ"
+  },
+  {
+    "n": "8b",
+    "art": "talk8b",
+    "caption": "降りない、降りない…",
+    "start": 14.35,
+    "end": 15.8,
+    "highlight": "降りない"
+  },
+  {
+    "n": "9",
+    "art": "talk9",
+    "caption": "もしもし、／あおられてます！",
+    "start": 15.89,
+    "end": 17.97,
+    "highlight": "あおられて"
+  },
+  {
+    "n": "10",
+    "art": "talk10",
+    "caption": "車が勝手に／動いてる！",
+    "start": 18.23,
+    "end": 20.07,
+    "highlight": "動いてる"
+  },
+  {
+    "n": "11",
+    "art": "talk11",
+    "caption": "は？…／うそだろ！？",
+    "start": 20.29,
+    "end": 22.23,
+    "highlight": "うそだろ"
+  },
+  {
+    "n": "12",
+    "art": "talk12",
+    "caption": "待てっ…／危ないぞ！",
+    "start": 22.51,
+    "end": 24.03,
+    "highlight": "危ないぞ"
+  },
+  {
+    "n": "13b",
+    "art": "talk13b",
+    "caption": "あぁぁ…！",
+    "start": 24.68,
+    "end": 25.76,
+    "highlight": "あぁぁ"
+  },
+  {
+    "n": "13b",
+    "art": "hit",
+    "caption": "ゴンッ！",
+    "start": 25.76,
+    "end": 27.18,
+    "highlight": ""
+  },
+  {
+    "n": "15",
+    "art": "talk15",
+    "caption": "ガードレールに／当てました…",
+    "start": 28.08,
+    "end": 30.45,
+    "highlight": "ガードレール"
+  },
+  {
+    "n": "16",
+    "art": "talk16",
+    "caption": "俺の…／残クレが…",
+    "start": 30.72,
+    "end": 32.81,
+    "highlight": "残クレ"
+  },
+  {
+    "n": "17",
+    "art": "talk17a",
+    "caption": "あおりも割りこみも、",
+    "start": 33.09,
+    "end": 34.54,
+    "highlight": "割りこみ"
+  },
+  {
+    "n": "17",
+    "art": "talk17b",
+    "caption": "ドラレコに映ってます",
+    "start": 34.54,
+    "end": 35.94,
+    "highlight": "ドラレコ"
+  },
+  {
+    "n": "18",
+    "art": "talk18a",
+    "caption": "返す時、",
+    "start": 36.19,
+    "end": 37.54,
+    "highlight": "返す時"
+  },
+  {
+    "n": "18",
+    "art": "talk18b",
+    "caption": "どうすんだよ…",
+    "start": 37.54,
+    "end": 39.26,
+    "highlight": "どうすんだよ"
+  }
+]

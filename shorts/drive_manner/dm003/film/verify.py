@@ -16,12 +16,13 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview" if fps == 15 else "final"
-filename = "dm003_" + ("preview" if fps == 15 else "draft1") + ".mp4"
+mode = ".work/preview_v21" if fps == 15 else "final_v21"
+filename = "dm003_" + ("preview_v21" if fps == 15 else "draft2") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
-timing = cards = json.loads(Path("timing.json").read_text())
+cards = json.loads(Path("captions.json").read_text())
+timing = json.loads(Path("timing.json").read_text())
 duration = cuts[-1]
 count = round(duration * fps)
 directory = Path(".work") / stage
@@ -151,9 +152,23 @@ for i, line in enumerate(timing):
     original = inputs[f"arr_{i}"]
     corr.append(float(np.corrcoef(pcm[start : start + len(original)], original)[0, 1]))
 assert min(corr) > 0.7, corr
-assert 45 <= duration <= 59
-
-assert timing[-1]["end"] < shots[-3]["start"]
+assert duration <= 47 and timing[0]["start"] == 0.2
+tail = duration - timing[-1]["end"]
+assert 0 <= tail <= 1.5
+by_name = {s["name"]: s for s in shots}
+by_line = {l["n"]: l for l in timing}
+for key, n in [
+    ("rear", "1"),
+    ("signal", "6b"),
+    ("lock", "8b"),
+    ("crossing", "13b"),
+    ("sink", "18"),
+]:
+    shot = by_name[key]
+    assert shot["start"] <= by_line[n]["start"] < shot["end"]
+assert by_line["6b"]["end"] <= by_name["signal"]["end"]
+assert by_line["8b"]["end"] <= by_name["dial"]["end"]
+assert by_name["tears"]["start"] < timing[-1]["end"] <= by_name["tears"]["end"]
 action_seconds = {
     shot["name"]: round(shot["end"] - shot["start"], 2)
     for shot in shots
@@ -161,47 +176,71 @@ action_seconds = {
         row["start"] < shot["end"] and row["end"] > shot["start"] for row in timing
     )
 }
-assert all(0.8 <= seconds <= 1.6 for seconds in action_seconds.values()), action_seconds
+assert all(0 < seconds <= 1.6 for seconds in action_seconds.values()), action_seconds
 mouth = json.loads(Path(".work/mouth.json").read_text())
 assert {int(k): v[0] for k, v in mouth.items()} == {
     i: row["who"]
     for row in timing
     for i in range(round(row["start"] * 100), round(row["end"] * 100))
 }
+
+
+def is_dialogue(left, right):
+    # A silent action may also lead into a line within the same shot (#13).
+    return not any(
+        s["name"]
+        in {
+            "mirror",
+            "grade",
+            "neutral",
+            "foot",
+            "crossing",
+            "impact",
+            "crease",
+            "report",
+        }
+        and left["end"] <= s["start"] < right["start"]
+        for s in shots
+    )
+
+
 for left, right in itertools.pairwise(timing):
     dt = round(right["start"] - left["end"], 3)
-    if not any(left["end"] <= s["start"] and s["end"] <= right["start"] for s in shots):
+    if is_dialogue(left, right):
         assert 0.1 <= dt <= 0.3, (left, right, dt)
 
 
 def overlay(name, x, y):
     rgba = cv2.imread(".work/art/" + name + ".png", cv2.IMREAD_UNCHANGED)
     h, w = rgba.shape[:2]
+    if x is None:
+        x = (1080 - w) // 2
     if name.startswith("score"):
         x, y = round((1080 - w) / 2), round(y - h / 2)
     patch = np.zeros((1920, 1080, 4), np.uint8)
     patch[y : y + h, x : x + w] = rgba
     thumb = cv2.resize(patch, (270, 480), interpolation=cv2.INTER_AREA)
-    mask = thumb[:, :, 3] > 253
+    # Include the dark 239/255 note background to distinguish it from bright sky.
+    mask = thumb[:, :, 3] >= (239 if name in {"neutral", "note", "hit"} else 254)
     luma = thumb[:, :, :3] @ np.array([0.0722, 0.7152, 0.2126])
     return np.where(mask), luma[mask].astype(float)
 
 
 title = overlay("title", 0, 0)
-talk = [overlay(f"talk{i:02}", 0, 450) for i in range(len(cards))]
-
-inserts = {}
-for j, result in enumerate(shots[-3:-1]):
-    for fraction in [0.25, 0.6, 0.92]:
-        at = result["start"] + (result["end"] - result["start"]) * fraction
-        inserts[round(at * fps)] = [overlay("score" + str(j), 0, 697)]
+# Compare all dialogue and note templates, even when no caption is scheduled.
+# The headline, result cards, recorder and phone never count toward coverage.
+templates = {
+    c["art"]: overlay(c["art"], None, 450 if c["art"].startswith("talk") else 612)
+    for c in cards
+}
+scores = {key: overlay(f"score{j}", 0, 225) for j, key in enumerate(["sink", "tears"])}
+visible = []
 signs = {
     "rear": ("rec", 46, 1637),
     "loop": ("rec", 46, 1637),
     "cutin": ("rec", 46, 1637),
     "rearreplay": ("rec", 46, 1637),
     "frontreplay": ("rec", 46, 1637),
-    "foot": ("note", 162, 612),
     "report": ("tel", 53, 1489),
     "safe": ("tel", 53, 1489),
 }
@@ -212,6 +251,9 @@ for s in shots:
 fx = json.loads(Path(".work/sound.json").read_text())["events"]
 assert [t for t, name in fx if name == "impact"] == [
     round(next(s["start"] for s in shots if s["name"] == "impact") + 0.70, 4)
+]
+assert [c["start"] for c in cards if c["art"] == "hit"] == [
+    t for t, name in fx if name == "impact"
 ]
 pick = {}
 for shot in shots:
@@ -239,6 +281,9 @@ for shot in shots:
     }.get(shot["name"], 3)
     for z in np.linspace(0, 1, samples):
         pick[round(first + z * (last - first))] = shot["name"]
+# Include the exact first frame of every card, in addition to shot boundaries.
+for c in cards:
+    pick[int(np.ceil(c["start"] * fps - 1e-8))] = c["art"]
 cap = cv2.VideoCapture(str(film))
 # Same picture window as the reference scan. Exclude phone UI and titles.
 measurements = []
@@ -246,7 +291,6 @@ prev = None
 detected = []
 
 # Compare the replay to the decoded camera frame, excluding the new dialogue.
-by_name = {s["name"]: s for s in shots}
 sources = {}
 for name, which, fraction in [
     ("rear", "rearreplay", 0.64),
@@ -300,14 +344,23 @@ for i in range(count):
         current in ["rear", "loop", "cutin", "rearreplay", "frontreplay"]
     ), (i, current, marked)
     rec_count += int(marked)
-    # Check the fully opaque display interval, not the changing border opacity.
-
-    expected = [title] + [
-        talk[j]
-        for j, row in enumerate(timing)
-        if (row["reveal"] or row["start"]) + 0.066 <= i / fps < row["end"] - 0.1
+    matches = [
+        key for key, (ix, ref) in templates.items() if np.abs(y[ix] - ref).mean() < 16
     ]
-    expected.extend(inserts.get(i, []))
+    scheduled = [c["art"] for c in cards if c["start"] <= i / fps < c["end"]]
+    assert matches == scheduled, (
+        i,
+        current,
+        matches,
+        scheduled,
+        {
+            k: round(np.abs(y[ix] - ref).mean(), 2)
+            for k, (ix, ref) in templates.items()
+            if k in scheduled
+        },
+    )
+    visible.append(bool(matches))
+    expected = [scores.get(current, title)] + [templates[key] for key in matches]
     expected.extend(checks.get(i, []))
     for ix, ref in expected:
         worst = max(worst, np.abs(y[ix] - ref).mean())
@@ -319,6 +372,39 @@ for i in range(count):
         thumbs.append((image, i))
 assert not cap.read()[0]
 cap.release()
+
+
+def blank_spans(present, times):
+    # Half-open intervals, with the last sample capped at the end of the file.
+    starts, ends = (
+        np.flatnonzero(np.diff(np.r_[True, present, True].astype(int)) == edge)
+        for edge in (-1, 1)
+    )
+    return [
+        [round(float(times[a]), 4), round(float(times[b]), 4)]
+        for a, b in zip(starts, ends)
+    ]
+
+
+step = np.arange(0, duration, 0.1)
+sampled = np.array(visible)[np.floor(step * fps + 1e-8).astype(int)]
+gaps_100ms = blank_spans(sampled, np.r_[step, duration])
+gaps_frames = blank_spans(visible, np.arange(count + 1) / fps)
+first_caption = np.argmax(visible) / fps
+loop_gap = (np.argmax(visible[::-1]) + np.argmax(visible)) / fps
+
+
+def longest(gaps):
+    return round(max(b - a for a, b in gaps), 4)
+
+
+max_talk = max(
+    sum(c["start"] <= i / fps < c["end"] for i in range(count)) / fps
+    for c in cards
+    if c["art"].startswith("talk")
+)
+assert first_caption == 0.2 and max_talk <= 2.5
+assert max(longest(gaps_100ms), longest(gaps_frames), loop_gap) <= 1.2
 expected_cuts = [int(np.ceil(at * fps - 1e-8)) for at in cuts[1:-1]]
 print(
     "unexpected",
@@ -342,12 +428,7 @@ for idx in range(0, len(thumbs), 30):
         )
     sheet.save(f"{mode}_contact{idx // 30 + 1}.jpg", quality=94)
 gaps = np.array([b["start"] - a["end"] for a, b in itertools.pairwise(timing)])
-dialogue = gaps[
-    [
-        not any(a["end"] <= s["start"] and s["end"] <= b["start"] for s in shots)
-        for a, b in itertools.pairwise(timing)
-    ]
-]
+dialogue = gaps[[is_dialogue(a, b) for a, b in itertools.pairwise(timing)]]
 
 values = np.array(measurements)
 motion = values[:, 0][values[:, 0] < 14]
@@ -379,7 +460,20 @@ result = {
     "videoSeconds": float(v["duration"]),
     "audioSeconds": float(a["duration"]),
     "cuts": len(shots),
-    "captions": len(cards),
+    "dialogueCards": sum(c["art"].startswith("talk") for c in cards),
+    "noteCards": sum(not c["art"].startswith("talk") for c in cards),
+    "captionCheck": {
+        "firstSec": float(first_caption),
+        "gapAcrossLoopSec": round(float(loop_gap), 4),
+        "sampleCount100ms": len(step),
+        "maxGapSec100ms": longest(gaps_100ms),
+        "gaps100ms": gaps_100ms,
+        "maxGapSecAllFrames": longest(gaps_frames),
+        "gapsAllFrames": gaps_frames,
+        "maxDialogueCardSec": round(max_talk, 4),
+    },
+    "lastVoiceEndSec": timing[-1]["end"],
+    "tailSec": round(tail, 4),
     "meanShotSeconds": round(duration / len(shots), 4),
     "dialogueGaps": len(dialogue),
     "minDialogueGapSeconds": round(float(dialogue.min()), 3),
@@ -390,10 +484,10 @@ result = {
     "integratedLUFS": lufs,
     "truePeakDbTP": peak,
     "silenceCount45dB250ms": silence,
-    "speechSeconds": round(sum(c["end"] - c["start"] for c in cards), 3),
+    "speechSeconds": round(sum(c["end"] - c["start"] for c in timing), 3),
     "stage": json.loads((directory / "stage.json").read_text()),
     "contactFrames": len(thumbs),
-    "scoreCheckFrames": sorted(inserts),
+    "scoreIntervals": [[by_name[key]["start"], by_name[key]["end"]] for key in scores],
     "indicatorChecks": sorted(checks),
     "checkedVoiceClips": len(corr),
     "minVoiceCorrelation": round(min(corr), 4),

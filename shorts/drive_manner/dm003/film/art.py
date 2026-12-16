@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = Path(".work/art")
-SLOTS = json.loads((Path("timing.json")).read_text())
+SLOTS = json.loads((Path("captions.json")).read_text())
 WHITE = "#ffffff"
 GOLD = "#ffda16"
 
@@ -57,11 +57,13 @@ def bake():
     line(title, "あおり運転で", "", 112, 87, True)
     line(title, "車を降りた男", "車を降りた", 219, 87, True)
     title.save(ART / "title.png")
-    for i, s in enumerate(SLOTS):
+    for s in SLOTS:
+        if not s["art"].startswith("talk"):
+            continue
         p = Image.new("RGBA", (1080, 360))
         for j, t in enumerate(s["caption"].split("／")):
             line(p, t, s["highlight"], 370 - 300 + j * 67, 60)
-        p.save(ART / f"talk{i:02}.png")
+        p.save(ART / (s["art"] + ".png"))
     for i, (a, b) in enumerate(
         [
             ("あおって降りたら →", "自分の車がガードレールへ"),
@@ -78,7 +80,15 @@ def bake():
             ART / f"score{i}.png"
         )
     for name, txt, w in [
-        ("note", "駐車ブレーキ、かけ忘れ", 756),
+        *(
+            (
+                s["art"],
+                s["caption"],
+                {"note": 756, "neutral": 624, "hit": 354}[s["art"]],
+            )
+            for s in SLOTS
+            if not s["art"].startswith("talk")
+        ),
         ("rec", "録画中", 288),
         ("tel", "110", 260),
     ]:
@@ -88,15 +98,15 @@ def bake():
             (0, 0, w - 1, 98),
             20,
             fill="#121620ef",
-            outline=GOLD if name == "note" else WHITE,
+            outline=GOLD if name not in ("rec", "tel") else WHITE,
             width=4,
         )
         center(
             d,
-            w / 2 + (0 if name == "note" else 31),
+            w / 2 + (0 if name not in ("rec", "tel") else 31),
             48,
             txt,
-            57 if name != "tel" else 72,
+            72 if name in ("tel", "hit") else 57,
             WHITE,
         )
         if name == "rec":

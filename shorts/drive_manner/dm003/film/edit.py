@@ -14,12 +14,15 @@ readings = """おっせぇ - おっせえな
 近い - えっちかい
 どけ どけって どけって/いってんだよ
 きゃっ - きゃあっ
+赤 - ちっあかかよ
 話 ちょっと ちょっと/はなしつけてやる
 降りろ - おいおりろよ
+降りない - おりないおりない
 あおられて もしもし、 もしもし/あおられてます
 動いてる 車が勝手に くるまがかってに/うごいてる
 うそだろ は？… は/うそだろ
 危ないぞ 待てっ… まてっ/あぶないぞ
+あぁぁ - あああ
 ガードレール ガードレールに があどれえるに/あてました
 残クレ 俺の… おれの/ざんくれが
 ドラレコ あおりも割りこみも、 あおりもわりこみも/どられこにうつってます
@@ -42,6 +45,9 @@ def reading(s):
     return r
 
 
+# The v2.1 addendum assigns these lines outside the original table.
+extra = {"6b": "金森", "8b": "水無瀬", "13b": "金森"}
+changes = script.split("## v2.1 の変更")[1]
 rows = {}
 samples = []
 for line, spec in zip(lines, readings, strict=True):
@@ -49,9 +55,12 @@ for line, spec in zip(lines, readings, strict=True):
     title, prefix, kana_text = spec.split()
     text = line["text"]
     person = {"kanamori": "金森", "police": "警察官", "minase": "水無瀬"}[line["who"]]
-    assert next(x for x in script.splitlines() if x.startswith(f"| {n} |")).split("|")[
-        3:5
-    ] == [f" {person} ", f" {text} "]
+    if n in extra:
+        assert person == extra[n] and f"「{text}」（{line['n']}）" in changes
+    else:
+        assert next(x for x in script.splitlines() if x.startswith(f"| {n} |")).split(
+            "|"
+        )[3:5] == [f" {person} ", f" {text} "]
     assert title in text and (prefix == "-" or text.startswith(prefix))
     with wave.open(str(source / line["file"])) as f:
         assert (f.getframerate(), f.getnchannels(), f.getsampwidth()) == (24000, 1, 2)
@@ -63,8 +72,17 @@ for line, spec in zip(lines, readings, strict=True):
     if not len(active):
         raise ValueError(f"#{n} の WAV に声が見つかりません")
     a, b = int(active[0]), int(active[-1]) + 1
-    v = vol[a:b]
     data = np.pad(x[a * 240 : b * 240], (0, max(0, b * 240 - len(x))))
+    # Shorten only the silent pause after the tongue click, without retiming speech.
+    pause = None
+    if n == "6b":
+        quiet = [(i, j) for i, j in zip(active, active[1:]) if j - i > 45]
+        if quiet:
+            i, j = max(quiet, key=lambda pair: pair[1] - pair[0])
+            lo, hi = int(i) + 10, int(j) - 9
+            pause = [lo, hi]
+            data = np.concatenate((data[: (lo - a) * 240], data[(hi - a) * 240 :]))
+    v = np.sqrt(np.mean(data.reshape(-1, 240) ** 2, axis=1))
     data[:48] *= np.linspace(0, 1, 48)
     data[-48:] *= np.linspace(1, 0, 48)
     samples.append(data)
@@ -72,34 +90,29 @@ for line, spec in zip(lines, readings, strict=True):
     amp = np.clip((rms / np.percentile(rms, 88)) ** 0.65, 0, 1)
     phon = reading(kana_text.replace("/", ""))
     pos = np.cumsum(v > 10 ** (-45 / 20)) / len(active)
-    reveal = None
     if prefix != "-":
-        target = len(reading(kana_text.split("/")[0])) / len(phon)
-        # Prefer the nearest breath if there is a pause between clauses.
-        ix = np.arange(len(v))
-        score = np.abs(pos - target) + 0.13 * amp + 0.18 * abs(ix / len(ix) - target)
-        reveal = int(np.clip(np.argmin(score), len(v) * 0.18, len(v) * 0.71))
         text = prefix + "／" + text[len(prefix) :]
     rows[n] = dict(
         who=line["who"],
         caption=text,
         highlight=title,
         trim=[a, b],
-        reveal=reveal,
+        skip=pause,
         mouth=[
             [phon[min(int(p * len(phon)), len(phon) - 1)], round(float(g), 3)]
             for p, g in zip(pos, amp)
         ],
     )
 
-assert list(map(int, rows)) == [1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18]
+assert list(rows) == "1 3 4 5 6b 7 8 8b 9 10 11 12 13b 15 16 17 18".split()
 np.savez(work / "voices.npz", *samples)
-shots, mouth = [], {}
+shots, mouth, cards = [], {}, []
 clock = 0
 
 
 def cut(n, key, duration):
     global clock
+    assert duration > 0
     shots.append(
         dict(
             n=str(n),
@@ -112,53 +125,108 @@ def cut(n, key, duration):
     clock += duration
 
 
-def say(n, keys, gap=22, splits=(), pad=0):
+def card(n, name, text, start, end, highlight=""):
+    assert end > start and highlight in text
+    cards.append(
+        dict(
+            n=str(n),
+            art=name,
+            caption=text,
+            start=start / 100,
+            end=end / 100,
+            highlight=highlight,
+        )
+    )
+
+
+def annotated_cut(n, key, duration, name, text):
+    card(n, name, text, clock, clock + duration)
+    cut(n, key, duration)
+
+
+def say(n, gap=26, pad=0, hold=0, split=None):
+    """Schedule speech and independent, fully visible subtitle pages."""
     row = rows[str(n)]
     t = clock + pad
     frames = row.pop("mouth")
     for j, (v, a) in enumerate(frames):
         mouth[t + j] = [row["who"], v, a]
-    if row["reveal"] is not None:
-        row["reveal"] = (row["reveal"] + t) / 100
-    row.update(n=str(n), start=t / 100, end=(t + len(frames)) / 100)
-    d = pad + len(frames) + gap
+    end = t + len(frames)
+    row.update(n=str(n), start=t / 100, end=end / 100)
+    text = row["caption"]
+    if split is None:
+        card(n, "talk" + str(n), text, t, end + hold, row["highlight"])
+    else:
+        # Replace the entire page at the recorded pause between clauses.
+        pause, first_highlight, second_highlight = split
+        left, right = text.split("／")
+        card(n, f"talk{n}a", left, t, t + pause, first_highlight)
+        card(n, f"talk{n}b", right, t + pause, end + hold, second_highlight)
+    return pad + len(frames) + gap
+
+
+def dialogue(n, keys, splits=(), **options):
+    d = say(n, **options)
     edges = [0] + [round(d * r) for r in splits] + [d]
     for k, a, b in zip(keys.split(), edges[:-1], edges[1:], strict=True):
         cut(n, k, b - a)
 
 
-cut(0, "Irear", 154)
-say(1, "Fanger", 18, pad=6)
-cut(2, "Mmirror", 136)
-say(3, "Fglance", 21, pad=6)
-say(4, "Icutin", 17)
-say(5, "Ibrake", 25)
-cut(6, "Wgrade", 156)
-cut(6, "Wsignal", 137)
-cut(7, "Mneutral", 101)
-say(7, "Wexit", 18)
-cut(7, "Mfoot", 114)
-say(8, "Iapproach", 19)
-cut(9, "Mlock", 109)
-cut(9, "Mdial", 119)
-say(9, "Fhelp")
-say(10, "Ibehind Wempty", 19, [0.5])
-say(11, "Fturn", 19)
-say(12, "Wstep", 22)
-cut(13, "Hcrossing", 137)
-cut(13, "Himpact", 157)
-cut(14, "Mcrease", 151)
-cut(15, "Mreport", 96)
-say(15, "Wsafe Fcall", 22, [0.44])
-say(16, "Wloss", 21)
-say(17, "Mlamp Irearreplay Ifrontreplay Fcalm", 23, [0.23, 0.41, 0.6])
-say(18, "Wsink Ftears", 23, [0.43])
-cut("札", "Wresult", 158)
-cut("札", "Wrecord", 158)
-cut(19, "Iloop", 131)
+# Bridge the opening camera change with the same line.
+d = say(1, pad=20, gap=30, hold=30)
+cut(0, "Irear", 105)
+cut(1, "Fanger", d - 105)
+cut(2, "Mmirror", 100)
+dialogue(3, "Fglance")
+dialogue(4, "Icutin", gap=20)
+dialogue(5, "Ibrake", gap=30, hold=30)
+cut(6, "Wgrade", 70)
+dialogue("6b", "Wsignal", gap=0)
+annotated_cut(7, "Mneutral", 75, "neutral", "N（ニュートラル）")
+dialogue(7, "Wexit", gap=26, hold=16)
+annotated_cut(7, "Mfoot", 132, "note", "駐車ブレーキ、かけ忘れ")
+dialogue(8, "Iapproach", gap=23)
+dialogue("8b", "Mlock Mdial", [0.46], gap=19, hold=10)
+dialogue(9, "Fhelp")
+dialogue(10, "Ibehind Wempty", [0.5], gap=22)
+dialogue(11, "Fturn", gap=28)
+dialogue(12, "Wstep", gap=22, hold=15)
+# Start the cry as the car crosses. The single hit is 70 cs into the next shot.
+say("13b", pad=58, gap=0, hold=5)
+cut(13, "Hcrossing", 96)
+hit = clock + 70
+cut(13, "Himpact", 112)
+cut(14, "Mcrease", 100)
+card("13b", "hit", "ゴンッ！", hit, clock)
+cut(15, "Mreport", 90)
+dialogue(15, "Wsafe Fcall", [0.48], gap=27)
+dialogue(16, "Wloss", gap=28)
+dialogue(
+    17,
+    "Mlamp Irearreplay Ifrontreplay Fcalm",
+    [0.20, 0.39, 0.59],
+    split=(145, "割りこみ", "ドラレコ"),
+    gap=25,
+)
+# Swap both top cards at the pause in #18. Keep dialogue below them.
+d = say(18, split=(135, "返す時", "どうすんだよ"), gap=53, hold=53)
+cut(18, "Wsink", 135)
+cut(18, "Ftears", d - 135)
+cut(19, "Iloop", 83)
 duration = int(np.ceil(clock * 0.15)) / 15
-assert 45 <= duration <= 59, duration
+assert duration <= 47, duration
 shots[-1]["end"] = duration
+assert all(round(c["end"] - c["start"], 2) <= 2.5 for c in cards)
+assert all(a["end"] <= b["start"] for a, b in zip(cards, cards[1:]))
+assert all(
+    "".join(
+        c["caption"]
+        for c in cards
+        if c["art"].startswith("talk") and c["n"] == l["n"].lstrip("0")
+    ).replace("／", "")
+    == l["text"]
+    for l in lines
+)
 stats = dict(
     duration=duration,
     cuts=len(shots),
@@ -169,6 +237,7 @@ stats = dict(
 for path, obj in [
     ("timing", list(rows.values())),
     ("shots", shots),
+    ("captions", cards),
     ("stats", stats),
     (".work/mouth", mouth),
 ]:

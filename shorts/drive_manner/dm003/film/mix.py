@@ -19,9 +19,16 @@ for i, line in enumerate(lines):
     x = voices[f"arr_{i}"]
     # Match active speech levels, retain the quieter mutter and loud outburst.
     blocks = np.mean(x.reshape(-1, 240) ** 2, axis=1)
-    gain = {"1": 0.104, "18": 0.103, "5": 0.122, "3": 0.099, "8": 0.123}.get(
-        line["n"], 0.116
-    )
+    gain = {
+        "1": 0.104,
+        "18": 0.103,
+        "5": 0.122,
+        "3": 0.099,
+        "8": 0.123,
+        "6b": 0.103,
+        "8b": 0.095,
+        "13b": 0.122,
+    }.get(line["n"], 0.116)
     x = x * gain / np.sqrt(np.mean(blocks[blocks > 0.00014]))
     a = round(line["start"] * R)
     speech[a : a + len(x)] = x
@@ -197,7 +204,7 @@ cue("rear", 0.68, "tread", 0.029, 0.12, pitch=0.87)
 cue("cutin", 0.02, "whoosh", 0.039, 1.06, pan=0.24)
 cue("cutin", 0.44, "brake", 0.049, 1.52)
 cue("brake", 0.04, "tread", 0.044, 0.17)
-cue("grade", 0, "brake", 0.064, 1.31, pitch=0.79)
+cue("grade", 0, "brake", 0.064, 0.66, pitch=0.79)
 cue("grade", 0.69, "tread", 0.051, 0.19, pitch=0.69)
 cue("signal", 0.19, "bird", 0.014, 0.18, pan=-0.41)
 cue("signal", 0.37, "bird", 0.012, 0.13, pan=-0.34, pitch=1.14)
@@ -223,7 +230,7 @@ for name, positions in [
 cue("lock", 0.14, "relay", 0.093, 0.16)
 cue("lock", 0.22, "door", 0.078, 0.24, pitch=1.61)
 cue("dial", 0.05, "click", 0.06, 0.08)
-cue("dial", 0.21, "ring", 0.043, 0.76)
+cue("dial", 0.21, "ring", 0.029, 0.57)
 cue("empty", 0.29, "tread", 0.051, 0.13, pitch=0.85)
 cue("turn", 0.18, "whoosh", 0.03, 0.61)
 cue("crossing", 0.39, "tread", 0.047, 0.14, pitch=0.9)
@@ -236,10 +243,10 @@ cue("lamp", 0.04, "click", 0.043, 0.13)
 cue("rearreplay", 0, "roll", 0.023)
 cue("frontreplay", 0, "roll", 0.024)
 cue("sink", 0.4, "air", 0.026, 0.85)
-for name, p in [("result", 1.32), ("record", 1.02)]:
-    cue(name, 0.01, "door", 0.109, 0.27, pitch=p)
-    cue(name, 0.01, "click", 0.074, 0.16, pitch=p)
-    cue(name, 0, "whoosh", 0.034, 0.24)
+for name, p in [("sink", 1.32), ("tears", 1.02)]:
+    cue(name, 0.01, "door", 0.056, 0.27, pitch=p)
+    cue(name, 0.01, "click", 0.037, 0.16, pitch=p)
+    cue(name, 0, "whoosh", 0.018, 0.24)
 cue("loop", 0.17, "bird", 0.013, 0.19, pan=0.35)
 cue("loop", 0.4, "bird", 0.011, 0.15, pan=0.33, pitch=0.9)
 

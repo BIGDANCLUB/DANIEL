@@ -5,7 +5,7 @@ export OPENBLAS_NUM_THREADS=1
 mkdir -p .work /home/user/out/drive_manner
 python3 edit.py
 python3 art.py
-key=$(sha256sum timing.json shots.json .work/mouth.json *.mjs render.cjs .work/art/*.png \
+key=$(sha256sum timing.json shots.json captions.json .work/mouth.json *.mjs render.cjs .work/art/*.png \
   ../../dm002/film/props.mjs ../../draft4_r3/lens.js ../../highway3d/*.mjs \
   ../../slope3d/{*.mjs,out/*.glb} ../../cars3d/{*.js,out/van.glb,out/kei_mint.glb} \
   ../../cpp_avatar/{out/minase_v3.vrm,kanamori/out/{kanamori_v1.vrm,poses.json}} \

@@ -11,6 +11,28 @@ const dir = '.work/' + mode
 fs.mkdirSync(dir, { recursive: true })
 const name = (i) => dir + '/' + String(i).padStart(4, '0') + '.jpg'
 const shots = JSON.parse(fs.readFileSync('shots.json'))
+// A change of voice in #17b/c leaves all shots before the arrival intact.
+// Reuse only if the geometry, code, artwork and that part of the clock match.
+if (!proof && process.env.ASSETS) {
+  const boundary = shots.find((s) => s.name === 'arrive').start
+  const before = (x) => x.start < boundary
+  const signature = JSON.stringify([
+    process.env.ASSETS,
+    shots.filter(before),
+    JSON.parse(fs.readFileSync('captions.json')).filter(before),
+    Object.entries(JSON.parse(fs.readFileSync('.work/mouth.json'))).filter(
+      ([i]) => Number(i) < boundary * 100 + 5,
+    ),
+  ])
+  const old = process.env.PREVIOUS
+  if (old && fs.existsSync(old + '/prefix') && fs.readFileSync(old + '/prefix', 'utf8') === signature) {
+    for (let i = 0; i / fps < boundary; i++) {
+      const source = name(i).replace(dir, old)
+      if (fs.existsSync(source)) fs.linkSync(source, name(i))
+    }
+  }
+  fs.writeFileSync(dir + '/prefix', signature)
+}
 const frames =
   process.argv.length > 3
     ? process.argv.slice(3).map(Number)

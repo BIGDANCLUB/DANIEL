@@ -178,7 +178,10 @@ action_seconds = {
         row["start"] < shot["end"] and row["end"] > shot["start"] for row in timing
     )
 }
-assert all(0 < seconds <= 1.6 for seconds in action_seconds.values()), action_seconds
+assert all(
+    0 < seconds <= (1.93 if name == "arrive" else 1.6)
+    for name, seconds in action_seconds.items()
+), action_seconds
 mouth = json.loads(Path(".work/mouth.json").read_text())
 assert {int(k): v[0] for k, v in mouth.items()} == {
     i: row["who"]

@@ -217,26 +217,32 @@ card("13b", "hit", "ゴンッ！", hit, clock)
 cut(15, "Mreport", 90)
 dialogue(15, "Wsafe Fcall", [0.48], gap=27)
 dialogue(16, "Wloss", gap=28)
+# With shorter replacement takes, give the moving patrol car a little
+# more time to decelerate. Keep the dialogue gaps and the loop unchanged.
+gaps = {"17": 25, "17b": 24, "17c": 26, "18": 53}
+loop = 83
+remaining = sum(len(rows[n]["mouth"]) + gap for n, gap in gaps.items()) + loop
+arrival = max(150, 4500 - clock - remaining)
 dialogue(
     17,
     "Mlamp Irearreplay Ifrontreplay Fcalm",
     [0.20, 0.39, 0.59],
     split=(145, "割りこみ", "ドラレコ"),
-    gap=25,
-    hold=67,
+    gap=gaps["17"],
+    hold=gaps["17"] + arrival - 108,
 )
 # Carry Minase's last subtitle briefly into the approach. Cut on the
 # first comma, keeping the officer's gesture continuous across the edit.
-cut("17a", "Warrive", 150)
-d = say("17b", split=(police_split, "事故", "両方"), gap=24)
+cut("17a", "Warrive", arrival)
+d = say("17b", split=(police_split, "事故", "両方"), gap=gaps["17b"])
 cut("17b", "Wquestion", police_split)
 cut("17b", "Fofficer", d - police_split)
-dialogue("17c", "Fstartle", gap=26, hold=14)
+dialogue("17c", "Fstartle", gap=gaps["17c"], hold=14)
 # Swap both top cards at the pause in #18. Keep dialogue below them.
-d = say(18, split=(135, "返す時", "どうすんだよ"), gap=53, hold=53)
+d = say(18, split=(135, "返す時", "どうすんだよ"), gap=gaps["18"], hold=gaps["18"])
 cut(18, "Wsink", 135)
 cut(18, "Ftears", d - 135)
-cut(19, "Iloop", 83)
+cut(19, "Iloop", loop)
 duration = int(np.ceil(clock * 0.15)) / 15
 assert 45 <= duration <= 50, duration
 shots[-1]["end"] = duration

@@ -1,7 +1,7 @@
 // Evaluate the actual animated nodes on the output clock, including the cutaways.
 import { noseDepth } from '/slope3d/impact.mjs'
 
-export function audit(q, scene, stage, shots, fps) {
+export function audit(q, scene, stage, shots, fps, patrol, police) {
   const K = q.kanamori.children[0],
     M = q.minase.children[0]
   const count = Math.round(shots.at(-1).end * fps)
@@ -17,6 +17,11 @@ export function audit(q, scene, stage, shots, fps) {
     crossings = 0,
     emptyFrames = 0
   let wheelStart, wheelEnd, hit, stepStart
+  const [width, , length] = patrol.getObjectByName('World').userData.size
+  const keiWidth = q.mint.car.userData.size_m[0]
+  let previousZ = -Infinity,
+    stoppedFrames = 0
+  const arrival = { stopClearanceM: Infinity, officerInsideFenceM: Infinity }
   const sample = {}
   for (let i = 0; i < count; i++) {
     const t = i / fps
@@ -92,7 +97,26 @@ export function audit(q, scene, stage, shots, fps) {
       sample[n] ??= { from: z }
       sample[n].to = z
     }
-    if (['report', 'safe', 'call', 'loss', 'sink', 'tears', 'record'].includes(n)) {
+    check(patrol.visible === ['arrive', 'question', 'officer', 'startle', 'sink', 'tears'].includes(n))
+    if (patrol.visible) {
+      const { x, z } = patrol.position
+      arrival.fromZ ??= z
+      arrival.stopZ = z
+      arrival.stopClearanceM = Math.min(arrival.stopClearanceM, stopLine - 0.228 - z - length / 2)
+      check(z >= previousZ && arrival.stopClearanceM > 0)
+      check(x + width / 2 < q.kei.position.x - keiWidth / 2)
+      if (n === 'arrive') {
+        check(police.parent === patrol)
+        if (z === previousZ) stoppedFrames++
+      } else {
+        check(stoppedFrames > 0 && z === previousZ && Math.abs(z - q.motion.start) < 0.5)
+        const p = police.position
+        check(police.parent === scene && p.x < -4.21 && p.x > -6.2 && p.z > -14 && p.z < -10)
+        arrival.officerInsideFenceM = Math.min(arrival.officerInsideFenceM, -4.21 - p.x)
+      }
+      previousZ = z
+    }
+    if (patrol.visible || ['report', 'safe', 'call', 'loss'].includes(n)) {
       check(K.parent === scene && k.x < -4.21 && k.x > -6.2 && k.z >= -14 && k.z <= -10)
       sidewalk = Math.min(sidewalk, -4.21 - k.x)
     }
@@ -113,5 +137,6 @@ export function audit(q, scene, stage, shots, fps) {
     stepAdvanceM: stepTravel,
     actorOriginInsideFenceM: sidewalk,
     vanCenterZ: sample,
+    arrival,
   }
 }

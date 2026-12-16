@@ -52,6 +52,8 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
     return w
   }
   const P = police.root
+  const policeShade = contact(scene, -5.13, -11.22, 0.92, 0.8, q.terrain.height(-11.22) + 0.15, 0.7)
+  policeShade.rotation.x += 0.07486
   P.traverse((o) => {
     if (!o.isMesh) return
     o.material.toneMapped = false
@@ -59,6 +61,7 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
     o.frustumCulled = false
   })
   function officerPose(n, t) {
+    policeShade.visible = patrol.visible && n !== 'arrive'
     P.visible = patrol.visible
     if (!P.visible) return
     if (n === 'arrive') {
@@ -119,21 +122,23 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
     const is = (...names) => names.includes(n)
     officerPose(n, t)
     const responding = is('arrive', 'question', 'officer', 'startle')
-    const outside = responding || is(
-      'exit',
-      'foot',
-      'approach',
-      'behind',
-      'turn',
-      'step',
-      'report',
-      'safe',
-      'call',
-      'loss',
-      'sink',
-      'tears',
-      'record',
-    )
+    const outside =
+      responding ||
+      is(
+        'exit',
+        'foot',
+        'approach',
+        'behind',
+        'turn',
+        'step',
+        'report',
+        'safe',
+        'call',
+        'loss',
+        'sink',
+        'tears',
+        'record',
+      )
     const sidewalk = responding || is('report', 'safe', 'call', 'loss', 'sink', 'tears', 'record')
     const gaze = is('glance') ? S(0, 0.21, u) - S(0.38, 0.66, u) : 0
     const panic = is('brake') ? sin(PI * u) : 0
@@ -245,16 +250,18 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         const drop = is('loss')
           ? S(0.17, 0.86, u)
           : is('sink')
-            ? 0.65 + 0.35 * u
+            ? S(0, 0.94, u)
             : is('tears', 'record')
               ? 1
               : 0
         face.sad = 0.94
         face.angry = 0
-        face.lookDown = drop
+        // The sad morph already lowers his pupils. Adding a full downward
+        // gaze here sends them below his glasses as he bows his head.
+        face.lookDown = is('sink', 'tears') ? 0 : drop
         spine.rotation.x = 0.22 * drop + 0.023 * sin(19 * t) * drop
         head.rotation.set(0.055 + beat + 0.32 * drop, -0.06 + 0.07 * sin(6 * t), -0.08 - 0.07 * drop)
-        if (is('tears', 'record')) face.blink = Math.max(face.blink, 0.69 * S(0.22, 0.57, u))
+        if (is('tears')) face.blink = S(0.24, 0.44, u)
         for (const s of ['left', 'right'])
           bone(s + 'Shoulder').rotation.z += (s === 'left' ? -1 : 1) * 0.13 * drop
         if (responding) {
@@ -262,7 +269,12 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
           const listening = is('arrive') ? S(0.05, 0.62, u) : 1
           yaw = 0.42 - 0.48 * listening
           spine.rotation.x = 0.13 * (1 - listening) - 0.087 * shock
-          head.rotation.set(beat + 0.23 * (1 - listening) - 0.094 * shock, -0.06, -0.045 + 0.095 * shock)
+          head.rotation.set(
+            beat + 0.11 + 0.14 * (1 - listening) + 0.03 * shock,
+            -0.06,
+            -0.045 + 0.095 * shock,
+          )
+          face.lookDown = 0.21 + 0.1 * shock
           face.sad = 0.69 * (1 - shock)
           face.surprised = 0.15 + 0.85 * shock
           face.blink = is('startle') ? 0 : blink(u, 0.32)
@@ -298,7 +310,18 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         obj.rotation.x = -PI / 2 + 0.07486
       }
     }
-    kanFace(face, lips('kanamori', t))
+    const vowels = lips('kanamori', t)
+    if (is('startle')) vowels.oh += 0.18 * S(0.75, 0.95, u)
+    kanFace(face, vowels)
+    if (is('tears')) {
+      // Blend the lids into the closed pose instead of adding two shapes.
+      // Keep the sorrowful eyebrows and mouth at their own weights.
+      K.traverse((o) => {
+        const keys = o.morphTargetDictionary
+        if (keys?.sad != null && (keys.blinkLeft != null || keys.blinkRight != null))
+          o.morphTargetInfluences[keys.sad] *= 1 - face.blink
+      })
+    }
     return { K, M, shadow }
   }
 }

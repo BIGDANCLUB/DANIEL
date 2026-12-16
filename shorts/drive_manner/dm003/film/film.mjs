@@ -45,14 +45,7 @@ export async function build(w, fps) {
   const actor = cast(q, poses, mouth, scene, shot, patrol, police),
     equip = fittings(q)
   const [header, card1, card2, rec, tel, ...subs] = await Promise.all(
-    [
-      'title',
-      'score0',
-      'score1',
-      'rec',
-      'tel',
-      ...cards.map((c) => c.art),
-    ].map(art),
+    ['title', 'score0', 'score1', 'rec', 'tel', ...cards.map((c) => c.art)].map(art),
   )
   const { van, kei, road, motion } = q
   const canvas = document.createElement('canvas')
@@ -132,9 +125,9 @@ export async function build(w, fps) {
     if (patrol.visible) {
       // Come down alongside the stationary kei. Ease to a full stop uphill of the line.
       const remaining = arriving ? Math.max(0, 1 - u / 0.86) : 0
-      const z = motion.start - 0.2 - 6.1 * remaining ** 2
+      const z = motion.start - 0.2 - 6.9 * remaining ** 2
       q.terrain.place(patrol, -0.73, z)
-      patrol.travel(q.terrain.distance(z) - q.terrain.distance(motion.start - 6.3))
+      patrol.travel(q.terrain.distance(z) - q.terrain.distance(motion.start - 7.1))
       patrol.beacon(t - shot.arrive.start)
     }
     const { K, M, shadow } = actor(n, t, u)
@@ -242,13 +235,22 @@ export async function build(w, fps) {
       case 'calm':
         return interior([0.094, 1.302, 0.521], [-0.337, 1.238, 0.045], 54, 0.58)
       case 'arrive':
-        return view([-3.56, 2.66, -4.46], [-0.52, 1.63, -10.88], 56, 0.55, [patrol], 19)
+        return view([-2.87, 2.97, -3.35], [-0.41, 1.51, -10.62], 53, 0.54, [patrol], 19)
       case 'question':
-        return view([-2.46, 2.58, -13.06], [-5.07, 2.08, -11.9], 57, 0.54, [...people, police.root], 9)
+        return view([-2.36, 2.68, -12.66], [-5.07, 1.98, -11.9], 57, 0.53, [...people, police.root], 9)
       case 'officer':
-        return close([-4.53, 2.49, -12.39], [-5.11, 2.325, -11.22], 44, 0.60, [police.root])
+        return close([-4.63, 2.41, -12.27], [-5.2, 2.3, -11.25], 36, 0.574, [police.root])
       case 'startle':
-        return view([-4.57, 2.50, -11.62], [-4.97, 2.41, -12.5], 39, 0.59, [K], 5, true, 1 + 0.12 * S(0, 0.36, u))
+        return view(
+          [-4.62, 2.45, -11.62],
+          [-5.01, 2.42, -12.5],
+          39,
+          0.59,
+          [K],
+          5,
+          true,
+          1 + 0.12 * S(0, 0.36, u),
+        )
       case 'sink':
         return view([-3.94, 2.64, -10.78], [-4.97, 2.18, -12.57], 59, 0.55, people, 9, true)
       case 'tears':

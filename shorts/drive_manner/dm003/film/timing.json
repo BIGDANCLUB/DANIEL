@@ -1,0 +1,184 @@
+[
+  {
+    "who": "kanamori",
+    "caption": "おっせぇな！",
+    "highlight": "おっせぇ",
+    "trim": [
+      0,
+      153
+    ],
+    "reveal": null,
+    "n": "1",
+    "start": 1.6,
+    "end": 3.13
+  },
+  {
+    "who": "minase",
+    "caption": "えっ、近い…",
+    "highlight": "近い",
+    "trim": [
+      4,
+      125
+    ],
+    "reveal": null,
+    "n": "3",
+    "start": 4.73,
+    "end": 5.94
+  },
+  {
+    "who": "kanamori",
+    "caption": "どけって／言ってんだよ！",
+    "highlight": "どけ",
+    "trim": [
+      6,
+      170
+    ],
+    "reveal": 6.74,
+    "n": "4",
+    "start": 6.15,
+    "end": 7.79
+  },
+  {
+    "who": "minase",
+    "caption": "きゃっ！",
+    "highlight": "きゃっ",
+    "trim": [
+      0,
+      34
+    ],
+    "reveal": null,
+    "n": "5",
+    "start": 7.96,
+    "end": 8.3
+  },
+  {
+    "who": "kanamori",
+    "caption": "ちょっと／話つけてやる",
+    "highlight": "話",
+    "trim": [
+      6,
+      145
+    ],
+    "reveal": 13.0,
+    "n": "7",
+    "start": 12.49,
+    "end": 13.88
+  },
+  {
+    "who": "kanamori",
+    "caption": "おい、降りろよ！",
+    "highlight": "降りろ",
+    "trim": [
+      6,
+      137
+    ],
+    "reveal": null,
+    "n": "8",
+    "start": 15.2,
+    "end": 16.51
+  },
+  {
+    "who": "minase",
+    "caption": "もしもし、／あおられてます！",
+    "highlight": "あおられて",
+    "trim": [
+      0,
+      208
+    ],
+    "reveal": 19.72,
+    "n": "9",
+    "start": 18.98,
+    "end": 21.06
+  },
+  {
+    "who": "minase",
+    "caption": "車が勝手に／動いてる！",
+    "highlight": "動いてる",
+    "trim": [
+      0,
+      184
+    ],
+    "reveal": 22.5,
+    "n": "10",
+    "start": 21.28,
+    "end": 23.12
+  },
+  {
+    "who": "kanamori",
+    "caption": "は？…／うそだろ！？",
+    "highlight": "うそだろ",
+    "trim": [
+      5,
+      199
+    ],
+    "reveal": 23.65,
+    "n": "11",
+    "start": 23.31,
+    "end": 25.25
+  },
+  {
+    "who": "kanamori",
+    "caption": "待てっ…／危ないぞ！",
+    "highlight": "危ないぞ",
+    "trim": [
+      6,
+      143
+    ],
+    "reveal": 25.96,
+    "n": "12",
+    "start": 25.44,
+    "end": 26.81
+  },
+  {
+    "who": "kanamori",
+    "caption": "ガードレールに／当てました…",
+    "highlight": "ガードレール",
+    "trim": [
+      6,
+      379
+    ],
+    "reveal": 34.61,
+    "n": "15",
+    "start": 32.44,
+    "end": 36.17
+  },
+  {
+    "who": "kanamori",
+    "caption": "俺の…／残クレが…",
+    "highlight": "残クレ",
+    "trim": [
+      6,
+      215
+    ],
+    "reveal": 37.17,
+    "n": "16",
+    "start": 36.39,
+    "end": 38.48
+  },
+  {
+    "who": "minase",
+    "caption": "あおりも割りこみも、／ドラレコに映ってます",
+    "highlight": "ドラレコ",
+    "trim": [
+      0,
+      285
+    ],
+    "reveal": 39.99,
+    "n": "17",
+    "start": 38.69,
+    "end": 41.54
+  },
+  {
+    "who": "kanamori",
+    "caption": "返す時、／どうすんだよ…",
+    "highlight": "返す時",
+    "trim": [
+      6,
+      260
+    ],
+    "reveal": 42.93,
+    "n": "18",
+    "start": 41.77,
+    "end": 44.31
+  }
+]

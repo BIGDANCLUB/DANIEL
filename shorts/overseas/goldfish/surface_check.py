@@ -62,9 +62,16 @@ def build():
         "A.mark * (1 - u - v) + B.mark * u + C.mark * v}; }",
     )
     # Export premultiplied BGRA for the fish layer. Keep paint unchanged for the ensemble.
-    layer=src[src.index('extern "C" void paint'):].replace("void paint", "void fish_layer")
-    layer=layer.replace("out[3 * i + k]", "out[4 * i + 2 - k]").replace("out[3 * (y * w + x) + k]", "out[4 * (y * w + x) + 2 - k]")
-    layer=layer.replace("if (alpha > 0)", "out[4*(y*w+x)+3] = buf[y*w+x].mat ? 255 : round(255*alpha); if (alpha > 0)")
+    layer = src[src.index('extern "C" void paint') :].replace(
+        "void paint", "void fish_layer"
+    )
+    layer = layer.replace("out[3 * i + k]", "out[4 * i + 2 - k]").replace(
+        "out[3 * (y * w + x) + k]", "out[4 * (y * w + x) + 2 - k]"
+    )
+    layer = layer.replace(
+        "if (alpha > 0)",
+        "out[4*(y*w+x)+3] = buf[y*w+x].mat ? 255 : round(255*alpha); if (alpha > 0)",
+    )
     src += "\n" + layer
     src += "\n" + (HERE.parent / "birdhouse/wood.cpp").read_text()
     target = FIX / ("wood_" + hashlib.sha256(src.encode()).hexdigest()[:16] + ".so")

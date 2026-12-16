@@ -22,6 +22,7 @@ SANS_BL = FONTDIR + "NotoSansCJK-Black.ttc"
 SANS_M = FONTDIR + "NotoSansCJK-Medium.ttc"
 W, H = 1920, 1080
 VERSION = "v2"
+CFG_FACE_BOX = {}   # main() で config の face_box を入れる（cut_hash 用）
 
 _fonts = {}
 
@@ -349,7 +350,7 @@ def load(ep):
     return tl, cfg, pos, desc, cuts
 
 
-def layout(c, pos):
+def layout(c, pos, fb=1.0):
     """cut の中の字幕・吹き出しの置き場所を決める。[(t, img, x, y)]"""
     els, boxes = [], []
     xr = W - 26
@@ -378,6 +379,7 @@ def layout(c, pos):
             faces = []
             for v in hpos.values():
                 fo = v[2] if len(v) > 2 else 1.0
+                fo *= fb                                  # config の face_box：顔が大きく描かれる回は広めに避ける
                 faces.append((v[0] * W - 105 * fo, v[1] * H - 120 * fo, v[0] * W + 105 * fo, v[1] * H + 120 * fo))
             side = 1 if hx < 0.5 else -1
             px = hx * W + side * (105 * off + 40 + im.width / 2)   # 好ましい中心（顔の横）
@@ -503,7 +505,7 @@ class CutRenderer:
             self.scale = cfg.get("pan_scale", 1.12) if cfg.get("pan") else 1.06
             self.zamt = cfg.get("zoom_amount", 0.05)
             self.bg = load_bg(ep, c["img"], desc.get(c["img"], ""), scale=self.scale)
-            self.els = layout(c, pos)
+            self.els = layout(c, pos, cfg.get("face_box", 1.0))
             run = [x for x in cuts if x["run"] == c["run"]]
             self.rs, self.re = run[0]["vs"], run[-1]["ve"]
             self.zin = (c["run"] % 2 == 0)
@@ -591,6 +593,8 @@ def cut_hash(ep, c, pos):
     h.update(VERSION.encode())
     h.update(json.dumps({k: c.get(k) for k in ("img", "slide", "items", "vs", "ve", "new_img", "run")}, ensure_ascii=False, sort_keys=True).encode())
     h.update(json.dumps(pos.get(c.get("img"), {})).encode())
+    if CFG_FACE_BOX.get("v", 1.0) != 1.0:
+        h.update(str(CFG_FACE_BOX["v"]).encode())
     for iid in [c.get("img"), (c.get("data") or {}).get("bg")]:
         if iid:
             p = find_image(ep, iid)
@@ -742,6 +746,7 @@ def make_audio(ep, tl, cfg, out):
 def main():
     ep = os.path.join(HERE, sys.argv[1])
     tl, cfg, pos, desc, cuts = load(ep)
+    CFG_FACE_BOX["v"] = cfg.get("face_box", 1.0)
     segdir = os.path.join(ep, "seg")
     os.makedirs(segdir, exist_ok=True)
     args = sys.argv[2:]

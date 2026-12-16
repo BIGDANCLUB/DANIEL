@@ -463,12 +463,15 @@ class ClipReader:
             self.proc = None
 
     def __getitem__(self, k):
+        if self.last is not None and k == self.pos:
+            return self.last                   # 同じコマ（最後まで読んで止めたあとも、ここで返す）
         if self.proc is None or k < self.pos:
             self._open()
         sz = self.BW * self.BH * 3
         while self.pos < k:
             b = self.proc.stdout.read(sz)
             if len(b) < sz:
+                self.close()                   # 最後まで読んだら、すぐ止める
                 break
             self.last = np.frombuffer(b, np.uint8).reshape(self.BH, self.BW, 3)
             self.pos += 1
@@ -613,6 +616,8 @@ def render_cut(ep, cfg, pos, desc, cuts, i, segdir):
         p.stdin.write(r.frame(f / fps).tobytes())
     p.stdin.close()
     p.wait()
+    if getattr(r, "clip", None) is not None:   # クリップを読む ffmpeg を必ず止める（残すとメモリが足りなくなる）
+        r.clip.close()
     os.replace(tmp, out)
     return out, True
 

@@ -8,7 +8,10 @@ from bunny import HERE, W
 import hashlib
 import itertools
 import json
+import os
 import sys
+import urllib.request
+from unittest.mock import patch
 
 import numpy as np
 import voice as vo
@@ -16,31 +19,83 @@ import voice as vo
 from script import BREAKS, LINES, words
 
 sys.path.append(str(W.parent / "fort/lib"))
-vo.WORK = W / "voice"
+sys.path.insert(0, str(HERE.parent))
+import voice_batch
+
+vo.TC = {"model": "gemini-3.8-flash-tts", "voice": "Orus"}
+vo.WORK = W / "voice/flash"
 vo.LINES = LINES
 V = vo.WORK
-B = BREAKS
-choice = V / "lite.txt"
-if choice.exists():
-    vo.TC = dict(vo.TC, model="gemini-3.8-flash-lite-tts")
+V.mkdir(exist_ok=True)
+LOG = V / "calls.jsonl"
+BATCH = V / "prefill.json"
 
 
-def take_audio(a, b, take):
-    try:
-        return vo.record(a, b, take)
-    except SystemExit as err:
-        if "1日の上限" not in str(err) or choice.exists():
-            raise
-        choice.write_text(str(err))
-        print(str(err), flush=True)
-        vo.TC = dict(vo.TC, model="gemini-3.8-flash-lite-tts")
-        return vo.record(a, b, take)
+def counted_tts(config, prompt):
+    """Count actual HTTP attempts, including any retries inside the shared client."""
+    assert config == vo.TC
+    batch = prompt.startswith(voice_batch.HEAD)
+    key = hashlib.sha256(prompt.encode()).hexdigest()
+    cache = V / f"raw_{key}.pcm"
+    if batch and cache.exists():
+        return cache.read_bytes(), vo.RATE
+    paragraphs = [
+        a
+        for a, b in itertools.pairwise(BREAKS)
+        if voice_batch.path_for(vo, a, b)[1] in prompt
+    ]
+    assert paragraphs and (batch or len(paragraphs) == 1)
+    original = urllib.request.urlopen
+
+    def send(req, **kwargs):
+        history = (
+            [json.loads(row) for row in LOG.read_text().splitlines()]
+            if LOG.exists()
+            else []
+        )
+        if len(history) >= 8:
+            raise SystemExit("TTS limit (8)")
+        if not batch and sum(r["paragraphs"] == paragraphs for r in history) >= 2:
+            raise SystemExit("Two retakes already attempted")
+        item = {
+            "call": len(history) + 1,
+            "paragraphs": paragraphs,
+            "model": config["model"],
+            "voice": config["voice"],
+        }
+        with LOG.open("a") as f:
+            print(json.dumps(item), file=f, flush=True)
+            os.fsync(f.fileno())
+        print(item, flush=True)
+        return original(req, **kwargs)
+
+    with patch.object(urllib.request, "urlopen", send):
+        pcm, rate = original_tts(config, prompt)
+    if batch:
+        assert rate == vo.RATE
+        cache.with_suffix(".part").write_bytes(pcm)
+        cache.with_suffix(".part").replace(cache)
+    return pcm, rate
+
+
+original_tts = vo._tts
+vo._tts = counted_tts
 
 
 def record():
-    for a, b in itertools.pairwise(B):
+    os.environ["TTS_BATCH"] = "12"
+    if not BATCH.exists():
+        voice_batch.prefill(vo, BREAKS)
+        passed = []
+        for a, b in itertools.pairwise(BREAKS):
+            path, text = voice_batch.path_for(vo, a, b)
+            out = path.with_suffix(".txt")
+            if path.exists() and out.exists() and not vo.check(text, out.read_text()):
+                passed.append(path.stem)
+        BATCH.write_text(json.dumps(passed, indent=2))
+    for a, b in itertools.pairwise(BREAKS):
         for take in range(2):
-            _path, d = take_audio(a, b, take)
+            _path, d = vo.record(a, b, take)
             if not d:
                 break
         if d:
@@ -85,9 +140,12 @@ def master():
     parts = []
     rows = []
     start = 0
-    for a, b in itertools.pairwise(B):
+    for a, b in itertools.pairwise(BREAKS):
         for take in range(2):
-            path, d = take_audio(a, b, take)
+            path, _ = voice_batch.path_for(vo, a, b, take)
+            if not path.exists() or not path.with_suffix(".txt").exists():
+                raise ValueError("Run the recording and transcript checks first.")
+            path, d = vo.record(a, b, take)
             if not d:
                 break
         assert not d
@@ -132,9 +190,9 @@ def master():
         duration=len(x) / 24000,
         word_count=sum(len(l["words"]) for l in rows),
         lines=rows,
-        sha256=hashlib.sha256(path.read_bytes()).hexdigest()
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
     )
-    (HERE / "timing.json").write_text(json.dumps(data, indent=2) + "\n")
+    (V / "timing.json").write_text(json.dumps(data, indent=2) + "\n")
     for row in rows:
         print(
             row["start"],
@@ -163,11 +221,10 @@ def compounds():
     )
     heard = result["candidates"][0]["content"]["parts"][-1]["text"]
     (V / "closed_asr.txt").write_text(heard)
-    print(vo.check(" ".join(l["text"] for l in LINES), heard))
+    assert words(heard) == words(" ".join(l["text"] for l in LINES))
 
 
 if __name__ == "__main__":
-
     if "--closed" in sys.argv:
         compounds()
     elif "--dict" in sys.argv:
@@ -175,11 +232,9 @@ if __name__ == "__main__":
     elif "--master" in sys.argv:
         master()
     elif "--verify" in sys.argv:
-        from transcript import normalized
-
         heard = vo.hear(V / "Orus.wav")
         (V / "master_asr.txt").write_text(heard)
-        assert normalized(heard) == words(" ".join(l["text"] for l in LINES))
+        assert words(heard) == words(" ".join(l["text"] for l in LINES))
 
     else:
         record()

@@ -153,9 +153,9 @@ export async function build(w, fps) {
       if (past && !is('signal', 'call')) response = 1
       if (rolling)
         flow = is('moving')
-          ? 9.44 + 5.53 * u
+          ? 8.68 + 3.52 * u
           : is('side')
-            ? 14.97 + 5.9 * u
+            ? 14.27 + 6.6 * u
             : is('result')
               ? 22 + 8.9 * u
               : 21
@@ -252,11 +252,11 @@ export async function build(w, fps) {
         return view([3.71, 1.73, -8.72], [4.54, 1.03, -4.26], 49, 0.54, [van, ...convoy], 11)
       case 'queue':
         return view(
-          [-0.39, 5.45, -4.13],
-          [3.42, 0.87, -1.92],
-          72,
-          0.51,
-          [hazard[0], hazard[2], q.units[0], q.yellow, mint],
+          [-1.48, 9.28, -5.6],
+          [3.7, 0.66, -3.78],
+          62,
+          0.59,
+          [hazard[0], hazard[2], q.units[0], q.units[9], q.units[10], q.yellow, mint],
           18,
         )
       case 'next':
@@ -344,14 +344,14 @@ export async function build(w, fps) {
       case 'side': {
         const side = is('side'),
           base = -5.05 + flow
-        const eye = [1.54, 1.246, base + 0.229]
+        const eye = side ? [1.48, 1.30, base + 0.17] : [1.96, 1.33, base + 0.52]
         return {
           ...view(
             eye,
-            side ? [4.85, 1.18, base + 0.62] : [4.5, 1.16, base + 4.12],
-            side ? 67 : 77,
+            side ? [4.77, 0.93, base + 0.46] : [4.7, 0.94, base + 5.38],
+            side ? 65 : 52,
             0.53,
-            [van, K, forms, rail, high.getObjectByName('Fittings')],
+            [van, q.debris, K, forms, rail, high.getObjectByName('Fittings')],
             15,
             false,
             1,
@@ -404,7 +404,7 @@ export async function build(w, fps) {
       })
       cam.layers.set(0)
       r.shadowMap.needsUpdate = true
-      r.toneMappingExposure = focus ? 1.21 : 1.075
+      r.toneMappingExposure = follow ? 1.66 : focus ? 1.21 : 1.075
       lens0.bake(scene, cam, focus ? cam.position.distanceTo(V(...at)) : 0)
       cam.layers.set(1)
       cached = s.name

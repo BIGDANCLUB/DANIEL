@@ -60,181 +60,181 @@
     "name": "smirk",
     "kind": "F",
     "start": 14.18,
-    "end": 15.72
+    "end": 16.03
   },
   {
     "n": "7",
     "name": "run",
     "kind": "W",
-    "start": 15.72,
-    "end": 17.5
+    "start": 16.03,
+    "end": 17.84
   },
   {
     "n": "8",
     "name": "glass",
     "kind": "I",
-    "start": 17.5,
-    "end": 18.52
+    "start": 17.84,
+    "end": 18.91
   },
   {
     "n": "8",
     "name": "metal",
     "kind": "M",
-    "start": 18.52,
-    "end": 19.15
+    "start": 18.91,
+    "end": 19.56
   },
   {
     "n": "9",
     "name": "mirror",
     "kind": "F",
-    "start": 19.15,
-    "end": 19.84
+    "start": 19.56,
+    "end": 20.52
   },
   {
     "n": "9",
     "name": "right",
     "kind": "W",
-    "start": 19.84,
-    "end": 20.71
+    "start": 20.52,
+    "end": 21.74
   },
   {
     "n": "10",
     "name": "queue",
     "kind": "W",
-    "start": 20.71,
-    "end": 22.07
+    "start": 21.74,
+    "end": 23.1
   },
   {
     "n": "11",
     "name": "next",
     "kind": "W",
-    "start": 22.07,
-    "end": 22.94
+    "start": 23.1,
+    "end": 23.72
   },
   {
     "n": "11",
     "name": "grip",
     "kind": "F",
-    "start": 22.94,
-    "end": 24.15
+    "start": 23.72,
+    "end": 24.58
   },
   {
     "n": "12",
     "name": "middle",
     "kind": "M",
-    "start": 24.15,
-    "end": 24.83
+    "start": 24.58,
+    "end": 25.38
   },
   {
     "n": "12",
     "name": "hold",
     "kind": "H",
-    "start": 24.83,
-    "end": 26.1
+    "start": 25.38,
+    "end": 26.58
   },
   {
     "n": "13",
     "name": "choose",
     "kind": "F",
-    "start": 26.1,
-    "end": 28.1
+    "start": 26.58,
+    "end": 28.68
   },
   {
     "n": "14",
     "name": "tight",
     "kind": "W",
-    "start": 28.1,
-    "end": 29.53
+    "start": 28.68,
+    "end": 30.0
   },
   {
     "n": "15",
     "name": "hit",
     "kind": "M",
-    "start": 29.53,
-    "end": 30.48
+    "start": 30.0,
+    "end": 30.95
   },
   {
     "n": "16",
     "name": "jolt",
     "kind": "F",
-    "start": 30.48,
-    "end": 32.95
+    "start": 30.95,
+    "end": 33.09
   },
   {
     "n": "17",
     "name": "stop",
     "kind": "W",
-    "start": 32.95,
-    "end": 35.51
+    "start": 33.09,
+    "end": 34.69
   },
   {
     "n": "17",
     "name": "signal",
     "kind": "W",
-    "start": 35.51,
-    "end": 36.64
+    "start": 34.69,
+    "end": 35.81
   },
   {
     "n": "17",
     "name": "call",
     "kind": "W",
-    "start": 36.64,
-    "end": 37.87
+    "start": 35.81,
+    "end": 36.99
   },
   {
     "n": "18",
     "name": "arrive",
     "kind": "W",
-    "start": 37.87,
-    "end": 38.88
+    "start": 36.99,
+    "end": 38.0
   },
   {
     "n": "18",
     "name": "walk",
     "kind": "W",
-    "start": 38.88,
-    "end": 39.94
+    "start": 38.0,
+    "end": 38.87
   },
   {
     "n": "19",
     "name": "stern",
     "kind": "F",
-    "start": 39.94,
-    "end": 41.48
+    "start": 38.87,
+    "end": 40.33
   },
   {
     "n": "20",
     "name": "excuse",
     "kind": "W",
-    "start": 41.48,
-    "end": 43.27
+    "start": 40.33,
+    "end": 43.21
   },
   {
     "n": "21",
     "name": "replay",
     "kind": "H",
-    "start": 43.27,
-    "end": 44.0
+    "start": 43.21,
+    "end": 44.02
   },
   {
     "n": "21",
     "name": "witness",
     "kind": "W",
-    "start": 44.0,
-    "end": 44.93
+    "start": 44.02,
+    "end": 45.05
   },
   {
     "n": "22",
     "name": "give",
     "kind": "W",
-    "start": 44.93,
-    "end": 46.93
+    "start": 45.05,
+    "end": 47.06
   },
   {
     "n": "23",
     "name": "slump",
     "kind": "W",
-    "start": 46.93,
+    "start": 47.06,
     "end": 47.74
   },
   {
@@ -242,55 +242,55 @@
     "name": "moving",
     "kind": "I",
     "start": 47.74,
-    "end": 49.18
+    "end": 49.25
   },
   {
     "n": "24",
     "name": "side",
     "kind": "I",
-    "start": 49.18,
-    "end": 50.31
+    "start": 49.25,
+    "end": 50.21
   },
   {
     "n": "25",
     "name": "check",
     "kind": "W",
-    "start": 50.31,
-    "end": 51.25
+    "start": 50.21,
+    "end": 51.08
   },
   {
     "n": "25",
     "name": "late",
     "kind": "M",
-    "start": 51.25,
-    "end": 51.95
+    "start": 51.08,
+    "end": 51.72
   },
   {
     "n": "25",
     "name": "paper",
     "kind": "M",
-    "start": 51.95,
-    "end": 52.61
+    "start": 51.72,
+    "end": 52.34
   },
   {
     "n": "25",
     "name": "tears",
     "kind": "F",
-    "start": 52.61,
-    "end": 53.65
+    "start": 52.34,
+    "end": 53.3
   },
   {
     "n": "札",
     "name": "result",
     "kind": "H",
-    "start": 53.65,
-    "end": 57.15
+    "start": 53.3,
+    "end": 54.9
   },
   {
     "n": "26",
     "name": "loop",
     "kind": "H",
-    "start": 57.15,
-    "end": 58.06666666666667
+    "start": 54.9,
+    "end": 55.8
   }
 ]

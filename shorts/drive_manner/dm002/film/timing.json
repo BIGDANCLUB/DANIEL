@@ -60,181 +60,181 @@
     "caption": "じゃ、お先〜",
     "highlight": "お先",
     "trim": [
-      25,
-      158
+      6,
+      170
     ],
-    "temporary": true,
+    "temporary": false,
     "reveal": null,
     "n": "6",
     "start": 14.18,
-    "end": 15.51
+    "end": 15.82
   },
   {
     "who": "kanamori",
     "caption": "待ってられるかよ",
     "highlight": "待って",
     "trim": [
-      26,
-      183
+      6,
+      166
     ],
-    "temporary": true,
+    "temporary": false,
     "reveal": null,
     "n": "7",
-    "start": 15.72,
-    "end": 17.29
+    "start": 16.03,
+    "end": 17.63
   },
   {
     "who": "kanamori",
     "caption": "げっ、なんか／落ちてる！",
     "highlight": "落ちてる",
     "trim": [
-      20,
-      164
+      6,
+      157
     ],
-    "temporary": true,
-    "reveal": 18.36,
+    "temporary": false,
+    "reveal": 18.9,
     "n": "8",
-    "start": 17.5,
-    "end": 18.94
+    "start": 17.84,
+    "end": 19.35
   },
   {
     "who": "kanamori",
     "caption": "ちょっと／入れてくれよ…",
     "highlight": "入れて",
     "trim": [
-      27,
-      155
+      6,
+      196
     ],
-    "temporary": true,
-    "reveal": 19.68,
+    "temporary": false,
+    "reveal": 20.61,
     "n": "9",
-    "start": 19.22,
-    "end": 20.5
+    "start": 19.63,
+    "end": 21.53
   },
   {
     "who": "kanamori",
     "caption": "また／入れねぇのかよ…",
     "highlight": "入れ",
     "trim": [
-      16,
-      203
+      6,
+      133
     ],
-    "temporary": true,
-    "reveal": 22.43,
+    "temporary": false,
+    "reveal": 23.38,
     "n": "11",
-    "start": 22.07,
-    "end": 23.94
+    "start": 23.1,
+    "end": 24.37
   },
   {
     "who": "kanamori",
     "caption": "これ、／よけられるだろ…",
     "highlight": "よけられる",
     "trim": [
-      26,
-      205
+      6,
+      195
     ],
-    "temporary": true,
-    "reveal": 26.44,
+    "temporary": false,
+    "reveal": 26.97,
     "n": "13",
-    "start": 26.1,
-    "end": 27.89
+    "start": 26.58,
+    "end": 28.47
   },
   {
     "who": "kanamori",
     "caption": "パンク…／うそだろ…",
     "highlight": "パンク",
     "trim": [
-      28,
-      248
+      6,
+      193
     ],
-    "temporary": true,
-    "reveal": 31.58,
+    "temporary": false,
+    "reveal": 31.81,
     "n": "16",
-    "start": 30.54,
-    "end": 32.74
+    "start": 31.01,
+    "end": 32.88
   },
   {
     "who": "police",
     "caption": "おけがは？",
     "highlight": "おけが",
     "trim": [
-      26,
-      101
+      0,
+      56
     ],
-    "temporary": true,
+    "temporary": false,
     "reveal": null,
     "n": "18",
-    "start": 38.98,
-    "end": 39.73
+    "start": 38.1,
+    "end": 38.66
   },
   {
     "who": "police",
     "caption": "路肩を／走っていましたね",
     "highlight": "路肩",
     "trim": [
-      25,
-      166
+      6,
+      139
     ],
-    "temporary": true,
-    "reveal": 40.3,
+    "temporary": false,
+    "reveal": 39.33,
     "n": "19",
-    "start": 39.94,
-    "end": 41.35
+    "start": 38.87,
+    "end": 40.2
   },
   {
     "who": "kanamori",
     "caption": "破片を／よけただけっす！",
     "highlight": "破片",
     "trim": [
-      27,
-      194
+      6,
+      282
     ],
-    "temporary": true,
-    "reveal": 42.05,
+    "temporary": false,
+    "reveal": 41.07,
     "n": "20",
-    "start": 41.48,
-    "end": 43.15
+    "start": 40.33,
+    "end": 43.09
   },
   {
     "who": "police",
     "caption": "その前から、／見てましたよ",
     "highlight": "見てました",
     "trim": [
-      23,
-      173
+      6,
+      174
     ],
-    "temporary": true,
-    "reveal": 44.02,
+    "temporary": false,
+    "reveal": 43.92,
     "n": "21",
-    "start": 43.27,
-    "end": 44.77
+    "start": 43.21,
+    "end": 44.89
   },
   {
     "who": "police",
     "caption": "こちら、／反則金の書類です",
     "highlight": "反則金",
     "trim": [
-      26,
-      205
+      6,
+      186
     ],
-    "temporary": true,
-    "reveal": 45.4,
+    "temporary": false,
+    "reveal": 45.41,
     "n": "22",
-    "start": 44.93,
-    "end": 46.72
+    "start": 45.05,
+    "end": 46.85
   },
   {
     "who": "kanamori",
     "caption": "…はい",
     "highlight": "はい",
     "trim": [
-      29,
-      82
+      6,
+      46
     ],
-    "temporary": true,
+    "temporary": false,
     "reveal": null,
     "n": "23",
-    "start": 46.93,
+    "start": 47.06,
     "end": 47.46
   },
   {
@@ -242,27 +242,27 @@
     "caption": "あ、さっきの／路肩の車…",
     "highlight": "路肩",
     "trim": [
-      19,
-      255
+      0,
+      226
     ],
-    "temporary": true,
-    "reveal": 48.69,
+    "temporary": false,
+    "reveal": 48.73,
     "n": "24",
     "start": 47.74,
-    "end": 50.1
+    "end": 50.0
   },
   {
     "who": "kanamori",
     "caption": "遅刻だし、／反則金まで…",
     "highlight": "反則金",
     "trim": [
-      16,
-      329
+      6,
+      294
     ],
-    "temporary": true,
-    "reveal": 51.58,
+    "temporary": false,
+    "reveal": 51.19,
     "n": "25",
-    "start": 50.31,
-    "end": 53.44
+    "start": 50.21,
+    "end": 53.09
   }
 ]

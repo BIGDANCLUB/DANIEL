@@ -16,8 +16,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview_v3" if fps == 15 else "final_v3"
-filename = "dm002_" + ("v3_preview" if fps == 15 else "draft2") + ".mp4"
+mode = ".work/preview_v3b" if fps == 15 else "final_v3b"
+filename = "dm002_" + ("v3b_preview" if fps == 15 else "draft3") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -154,6 +154,20 @@ assert min(corr) > 0.7, corr
 assert 45 <= duration <= 59
 
 assert timing[-1]["end"] < shots[-2]["start"]
+action_seconds = {
+    shot["name"]: round(shot["end"] - shot["start"], 2)
+    for shot in shots
+    if not any(
+        row["start"] < shot["end"] and row["end"] > shot["start"] for row in timing
+    )
+}
+assert all(0.8 <= seconds <= 1.6 for seconds in action_seconds.values()), action_seconds
+mouth = json.loads(Path(".work/mouth.json").read_text())
+assert {int(k): v[0] for k, v in mouth.items()} == {
+    i: row["who"]
+    for row in timing
+    for i in range(round(row["start"] * 100), round(row["end"] * 100))
+}
 for left, right in itertools.pairwise(timing):
     dt = round(right["start"] - left["end"], 3)
     if int(right["n"]) == int(left["n"]) + 1:
@@ -192,15 +206,15 @@ for shot in shots:
     samples = {
         "give": 7,
         "hold": 6,
-        "queue": 5,
+        "queue": 8,
         "right": 6,
         "tight": 5,
         "cross": 5,
         "pass": 4,
         "hit": 5,
         "stop": 11,
-        "moving": 4,
-        "side": 4,
+        "moving": 12,
+        "side": 8,
         "check": 5,
         "result": 5,
         "loop": 2,
@@ -318,6 +332,9 @@ result = {
     "captions": len(cards),
     "meanShotSeconds": round(duration / len(shots), 4),
     "dialogueGaps": len(dialogue),
+    "minDialogueGapSeconds": round(float(dialogue.min()), 3),
+    "maxDialogueGapSeconds": round(float(dialogue.max()), 3),
+    "shotsWithoutSpeechSeconds": action_seconds,
     "meanDialogueGapSeconds": round(float(dialogue.mean()), 4),
     "allGapsIncludingFoleySeconds": round(float(gaps.mean()), 4),
     "integratedLUFS": lufs,

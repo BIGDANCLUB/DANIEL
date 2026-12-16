@@ -1,0 +1,17 @@
+composed s01_board
+composed s02_kick
+composed s03_motor
+composed s03b_truck
+composed s03c_bearing
+composed s04_battery
+composed s05_solar
+composed s06_turbo
+composed s07_brake
+composed s08_susp
+composed s09_switch
+composed s09b_meter
+composed s10_light
+composed s11_odd
+composed s12_hide
+composed s13_done
+done ../../release/AN-009_skebo_v1.mp4 59.00s

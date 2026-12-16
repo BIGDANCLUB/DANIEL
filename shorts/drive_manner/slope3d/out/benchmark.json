@@ -1,0 +1,128 @@
+{
+  "three": "180",
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "aa": true,
+  "shadow": 3072,
+  "chromium": "158.0.8127.88",
+  "cpu": 4,
+  "samplesPerView": 3,
+  "warmupsPerView": 1,
+  "format": "PNG",
+  "medianMs": 2938.5,
+  "medianMsByShot": {
+    "above": 3685,
+    "dashTall": 2815,
+    "stopped": 3145,
+    "impactTall": 2778
+  },
+  "records": [
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2274282,
+      "browserMs": 3579,
+      "totalMs": 3734,
+      "bytes": 5020608
+    },
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2274282,
+      "browserMs": 3123,
+      "totalMs": 3266,
+      "bytes": 5020608
+    },
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2274282,
+      "browserMs": 3546,
+      "totalMs": 3685,
+      "bytes": 5020608
+    },
+    {
+      "name": "dashTall",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1895762,
+      "browserMs": 2703,
+      "totalMs": 2815,
+      "bytes": 3658321
+    },
+    {
+      "name": "dashTall",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1895762,
+      "browserMs": 2867,
+      "totalMs": 2953,
+      "bytes": 3658321
+    },
+    {
+      "name": "dashTall",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1895762,
+      "browserMs": 2303,
+      "totalMs": 2409,
+      "bytes": 3658321
+    },
+    {
+      "name": "stopped",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2245400,
+      "browserMs": 3308,
+      "totalMs": 3414,
+      "bytes": 4156781
+    },
+    {
+      "name": "stopped",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2245400,
+      "browserMs": 3046,
+      "totalMs": 3145,
+      "bytes": 4156781
+    },
+    {
+      "name": "stopped",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2245400,
+      "browserMs": 2647,
+      "totalMs": 2745,
+      "bytes": 4156781
+    },
+    {
+      "name": "impactTall",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 881507,
+      "browserMs": 2645,
+      "totalMs": 2778,
+      "bytes": 4553855
+    },
+    {
+      "name": "impactTall",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 881507,
+      "browserMs": 2796,
+      "totalMs": 2924,
+      "bytes": 4553855
+    },
+    {
+      "name": "impactTall",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 881507,
+      "browserMs": 2457,
+      "totalMs": 2585,
+      "bytes": 4553855
+    }
+  ]
+}

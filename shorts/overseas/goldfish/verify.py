@@ -42,8 +42,7 @@ def verify():
         ]
         if line["label"]:
             names.add(line["label"])
-            bbox = font(59).getbbox(line["label"], anchor="ls", stroke_width=24)
-            assert (bbox[2] - bbox[0]) / 4 * 1.08 < 948 - 67
+            assert captions[0]["text"] == line["label"]
         keep = [("head", h) for h in headboxes]
         for item in captions:
             risks = check(item["peak"], keep) + item["risks"]

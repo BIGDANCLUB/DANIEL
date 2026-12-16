@@ -1,6 +1,7 @@
 """Shot choreography. All swimming coordinates are local to the vessel."""
 
 from room import *
+from water_view import submerged
 from actions import *
 from script import LINES
 from fish import FISH_STYLE, rz, rx
@@ -52,12 +53,17 @@ def actor(c, n, x, y, L, t, top, **opts):
     return p
 
 
+def vessel(c, x, y, span):
+    visible = min(1080, x + span / 2) - max(0, x - span / 2)
+    c.checks["vessel_width"] = [float(visible - 918)]
+    c.checks["vessel_center"] = [float(y - 729.6), float(883.2 - y)]
+
+
 def sketch(c, n, u, t):
     if n == "orbit":
-        c.rect(-10, -15, 1100, 1341, 0, "ffce96")
-        for a in [175, 488, 827, 1140]:
-            c.line([(0, a), (1080, a)], "d78e66", 6)
-            c.line([(0, a + 8), (1080, a + 8)], "ffe3b0", 6)
+        vessel(c, 540, 804, 924)
+        c.rect(-10, -15, 1100, 1950, 0, "ffce96")
+        c.push(0, -51)
         shell(c, 884, 287, 1.25)
         c.oval(544, 885, 478, 465, "8ca9bc", AQUA, 8)
         c.oval(540, 855, 462, 459, "75cfe2", AQUA, 8)
@@ -82,38 +88,36 @@ def sketch(c, n, u, t):
         x, y = 540 + 202 * cos(a), 855 + 202 * sin(a)
         # Roll around the sightline so the camera looks down on the dorsal fin.
         c.fish(x, y, 305, t=t, yaw=pi / 2, pitch=-a - pi / 2, roll=pi / 2)
+        c.pop()
     elif n == "compare":
-        # Two moments, same eye level and same shelf, on a quiet comparison plate.
-        c.rect(-20, -20, 1120, 1340, 0, "ffefd2")
-        c.rect(-20, 996, 1120, 345, 0, "ffd49d", "b7785c", 5)
-        c.line([(540, 190), (540, 1164)], "e6b294", 5)
+        # One full-size, registered split view. Both moments share the same scale.
+        vessel(c, 540, 811, 911 * 1.116)
         for j in range(2):
-            c.push(268 + 540 * j, 848, 0.54)
+            c.push()
+            c.rect(j * 540, 0, 540, 1310, 0)
+            c.push(540, 815, 1.116)
             aquarium(
                 c,
                 t,
                 garden=j,
-                inside=lambda c, y: c.fish(0, 8, 146 + j * 150, t=t, yaw=1.47),
+                inside=lambda c, y: c.fish(
+                    -178 if not j else 166,
+                    6,
+                    146 + j * 150,
+                    t=t,
+                    yaw=1.47 if not j else -1.47,
+                ),
             )
             shell(c, 340, 368, 1.03)
             c.pop()
-            for h in [-1, 1]:
-                c.line(
-                    [
-                        (268 + j * 540 + h * (41 + 41 * j), 1103),
-                        (268 + j * 540 + h * (41 + 41 * j), 1143),
-                    ],
-                    INK,
-                    8,
-                )
-            c.line(
-                [
-                    (268 + j * 540 - 41 - 41 * j, 1123),
-                    (268 + j * 540 + 41 + 41 * j, 1123),
-                ],
-                INK,
-                8,
-            )
+            c.pop()
+            center = 340 + 385 * j
+            half = 81 * (j + 1)
+            for h in (-1, 1):
+                c.line([(center + h * half, 981), (center + h * half, 1031)], INK, 8)
+            c.line([(center - half, 1006), (center + half, 1006)], INK, 8)
+        c.line([(540, 253), (540, 1250)], "45425d", 10)
+        c.line([(540, 253), (540, 1250)], "fff6d8", 5)
 
 
 def shot(n, u, t):
@@ -131,6 +135,8 @@ def shot(n, u, t):
     interior(c, window, t, n in ("sun", "hot", "gulp"))
     c.close = False
     if n in inserts:
+        if n == "bacteria":
+            vessel(c, 540, 803, 911 * 1.107)
         bench(c, n, u, t)
     elif n in ("orbit", "compare"):
         sketch(c, n, u, t)
@@ -143,13 +149,14 @@ def shot(n, u, t):
         z = ease(u, 0, 0.55)
         c.line(
             [
-                (540 + 497 * cos(a), 837 + 434 * sin(a))
+                (540 + 527 * cos(a), 811 + 461 * sin(a))
                 for a in np.linspace(-1.7, -1.7 + pi * 2.056 * z, 126)
             ],
             "ff483c",
             16,
         )
-    foreground(c, j, n not in group("stand away shade checksun"))
+    if not c.close:
+        tabletop(c, j, n)
     return c
 
 
@@ -171,7 +178,7 @@ def main(c, n, u, t, j):
     if big:
         L /= 1.47
     if tank:
-        L = 189
+        L = 247
     water = (
         1 if n in group("cloud net empty drain") else 2 if n in group("hot gulp") else 0
     )
@@ -271,167 +278,135 @@ def main(c, n, u, t, j):
         y = -99 + 104 * ease(u)
     if n == "depends":
         x = -221 + 462 * ease(u)
-    # Alternating full-vessel views and tracking closeups.
-    mag = 0.994 if not tank else 0.737
-    if n == "plain":
-        mag = 0.944 + 0.05 * ease(u)
-    if n == "loop":
-        mag = 1.15 - 0.206 * ease(u)
-    if n == "pour":
-        mag = 1.04
-    if n in group("stand checksun"):
-        mag = 0.838 if not tank else 0.65
-    if n in group("away shade"):
-        mag = 0.92
-    if n in group("big neck waste ammonia"):
-        mag = 1.102
-    if n in group("volume bigger surface weeks often ready"):
-        mag = 0.72 + 0.058 * u
+    if n in ("morning", "dawn", "gulp", "sign"):
+        pitch = 0.66 + 0.035 * sin(7 * t)
+        # A strict three-quarter profile keeps the far eye behind the head.
+        yaw = 1.24 if n == "sign" else 1.10
+        y = top + 0.442 * L + 6 + 4 * sin(t * 8)
     zoom = {
-        "fins": 480,
-        "low": 554,
-        "chlorine": 382,
-        "spread": 405,
-        "treat": 426,
-        "sink": 412,
-        "pinch": 307,
-        "bite": 557,
-        "none": 406,
-        "tiny": 648,
-        "back": 497,
-        "refill": 324,
-        "hot": 343,
-        "gulp": 562,
-        "afternoon": 469,
-        "under": 439,
-        "peck": 546,
-        "rest": 464,
-        "explore": 584,
-        "morning": 481,
-        "sign": 615,
-        "small": 406,
-        "waste": 370,
-        "move": 331,
-        "glide": 476,
-        "middle": 524,
-        "today": 388,
-        "checkfeed": 377,
-        "simple": 594,
-        "better": 373,
-        "unwell": 557,
+        "fins": 657,
+        "low": 684,
+        "chlorine": 617,
+        "spread": 676,
+        "treat": 631,
+        "sink": 606,
+        "pinch": 574,
+        "bite": 708,
+        "none": 646,
+        "tiny": 973,
+        "back": 681,
+        "refill": 582,
+        "hot": 583,
+        "gulp": 746,
+        "afternoon": 654,
+        "under": 635,
+        "peck": 671,
+        "rest": 695,
+        "explore": 780,
+        "morning": 711,
+        "sign": 790,
+        "small": 702,
+        "waste": 633,
+        "move": 598,
+        "glide": 642,
+        "middle": 762,
+        "today": 654,
+        "checkfeed": 588,
+        "simple": 802,
+        "better": 670,
+        "unwell": 848,
     }
-    c.close = n in zoom
-    if c.close:
-        mag = (zoom[n] + 32 * ease(u)) / L
-    X = 540
-    Y = 838
-    if c.close:
-        X -= (
-            x
-            * mag
-            * (
-                0.73
-                if n in ("afternoon", "glide", "treat", "better", "under")
-                else 0.97
-            )
+    if n in zoom:
+        size = zoom[n] + 28 * ease(u)
+        cx = 540 + 0.47 * x
+        cy = 849 + 13 * sin(t * 3)
+        if n in ("low", "chlorine", "fins", "spread", "back"):
+            cy = 842 + 105 * fold + 4 * sin(3 * t)
+        if n in ("tiny", "unwell", "simple", "explore", "middle"):
+            size += max(0, 1 - abs(yaw)) * 111
+        if n in ("under", "afternoon", "glide", "better", "treat"):
+            cx = 540 + x * 0.81
+            cy += y
+        if n == "middle":
+            cx = 540 + 47 * sin(pi * u)
+        if n in ("peck", "none"):
+            cy = 857 + 27 * sin(pi * u)
+        if n in ("gulp", "hot", "morning", "sign"):
+            cy = 858 + 6 * sin(t * 7)
+            cx = 471 if n == "hot" else 521
+        if n == "move":
+            cy = 788 + 108 * ease(u)
+        if n in ("sink", "pinch", "bite", "checkfeed"):
+            cx = 444
+        pose = (
+            cx,
+            cy,
+            size,
+            dict(yaw=yaw, pitch=pitch, fold=fold, gape=gape, mood=mood, beat=beat),
         )
-        Y = 848 - y * mag + 16 * sin(t * 2.7)
-    if not c.close and mag < 0.92:
-        Y += min(77, 370 * (0.97 - mag))
-    if n == "surface":
-        mag = 0.918
-        Y = 944
+        return submerged(c, n, j, t, u, water, garden, pose)
+    # The glass base stays on one broad, receding surface throughout.
+    mag = 0.765 if tank else 1.112
+    X, Y = 540, 814
+    if n in ("stand", "away", "shade", "checksun"):
+        mag = 0.751 if tank else 1.061
+        if n == "stand":
+            X -= 62 * (1 - ease(u))
+    if n in ("plain", "loop"):
+        mag = 1.07 + 0.042 * (ease(u) if n == "plain" else 1 - ease(u))
+    if n in ("big", "neck", "ammonia"):
+        mag = 1.158
+    if n == "volume":
+        Y = 871
+        mag = 0.734
     if n == "bigger":
-        mag = 0.74 + 0.095 * ease(u)
-        Y = 915
-    if n == "install":
-        mag = 0.88 + 0.20 * ease(u)
-        X = 596 + 233 * ease(u)
-        Y = 890
-    if n == "stand":
-        X -= 295 * (1 - ease(u))
+        mag = 0.734 + 0.045 * ease(u)
+    if n in ("red", "test", "ill", "ammonia", "often", "ready", "vet", "checktest"):
+        X = 531
     if n in ("wide", "big"):
-        Y -= 132 * (1 - ease(u, 0.02, 0.61))
-    if n in ("red", "test", "often", "ready", "vet", "checktest"):
-        mag = 0.964 if tank else 1.075
-        X = 467
-    if n in ("ill", "ammonia"):
-        X = 493
-    if n == "checkfeed":
-        mag = 1.37
-        Y = 923
-        X = 630
-    if n == "pinch":
-        mag = 1.32
-        Y = 950
-        X = 626
-    if n == "spread":
-        mag = 1.57 + 1.41 * ease(u, 0.36, 0.9)
-        X = 430 + 110 * ease(u, 0.2, 0.8)
-        Y = 842 - y * mag
+        Y -= 52 * (1 - ease(u, 0.02, 0.61))
     if n == "net":
-        x = -134
-        y = 6
+        x, y = -134, 6
     if n == "rain":
         x = -29
-    if n == "hot":
-        x = -46 + 9 * sin(4 * t)
     if n == "checkpart":
         x = 60
     if n in ("part", "changes", "quarter"):
         x = -17
-    if n == "refill":
-        mag = 1.22
-        X = 463
-        Y = 862
-    if n in ("morning", "dawn", "gulp", "sign"):
-        pitch = 0.66 + 0.035 * sin(7 * t)
-        yaw = 0.99 if n != "sign" else 0.46
-        y = top + 0.442 * L + 6 + 4 * sin(t * 8)
-        if c.close:
-            Y = 851 - y * mag
-    if n == "hot":
-        X -= 113
-    if n == "red":
-        mag = 1.25
-        X = 505
-        Y = 919
-    if n == "weeks":
-        mag = 0.75 + 0.055 * ease(u)
-    if n == "ready":
-        mag = 1.07
-        Y = 857
-    if n in ("plain", "loop", "pour"):
-        Y = 838
+    vessel(
+        c,
+        X,
+        Y + (6.5 if tank else -4) * mag,
+        mag * (1364 if tank else 903 if big else 911),
+    )
+    if tank:
+        top = 418 - level * 760
 
     def inside(c, sy):
-        if n in group("rain sink cloud net empty"):
+        if n in group("rain cloud net empty"):
             for i in range(32):
                 xx = 207 * sin(27 * i) + 11 * sin(t * 3 + i)
                 yy = {
                     "rain": -230 + 439 * ease(u - 0.018 * i, 0.03, 0.86),
-                    "sink": -32 + 252 * ease(u + i * 0.02, 0, 1.12),
                     "net": 214 - 380 * ease(u),
                 }.get(n, 218)
                 if n == "net":
                     xx = 157 + 77 * sin(i * 32)
                     yy -= 103 * ease(u)
                 c.oval(xx, yy + 9 * cos(i * 17), 10, 6, "ad693b", INK, 2, a=sin(i))
-        if n in ("waste", "ammonia"):
+        if n == "ammonia":
             for a in range(21):
                 c.oval(
                     306 * sin(3.08 * a + t * 0.2),
                     166 * cos(a * 7 + t * 0.11),
-                    10 * ease(u + a * 0.012) if n == "waste" else 10,
+                    10,
                     9,
                     "be7674",
                     "954f61",
                     2,
                 )
-        if n == "move":
-            net(c, -94, -158 - 184 * u, 0.85, -0.12)
         if show:
-            p = actor(
+            actor(
                 c,
                 n,
                 x,
@@ -448,35 +423,10 @@ def main(c, n, u, t, j):
             )
             mouth = rz(pi + yaw) @ rx(pitch) @ vec(0, 0.475, -0.042)
             mx, my = x + mouth[0] * L, y - mouth[2] * L
-            if n in group("sink bite pinch checkfeed"):
-                for a in range(2 if n == "bite" else 1):
-                    v = (2 * u + a * 0.52) % 1
-                    if v < 0.89:
-                        crumb(
-                            c,
-                            mx + 23 * (1 - v),
-                            sy + 9 + (my - sy - 8) * v,
-                            8 + 1.4 * sin(t),
-                            t,
-                        )
-            if n in group("treat home explore glide unwell simple"):
+            if n == "home":
                 for a in range(3):
                     v = (t * 0.75 + a * 0.33) % 1
                     bubble(c, mx + 18 * sin(v * 4) + 8, my - 132 * v - 9, 3 + 8 * v)
-        if n in ("under", "rest"):
-            c.path(
-                [
-                    (-268, 142),
-                    (-294, -94, -136, -194, 106, -113),
-                    (-127, -40, -186, -132, -268, 142),
-                ],
-                "70c762",
-                "27555a",
-                5,
-            )
-            c.line([(-249, 65), (-223, -72, -74, -119, 34, -109)], "c4eb81", 5)
-        if n == "peck":
-            rock(c, 142, 217, 0.91, "9bbac7", "6783a2")
         if n in group("quarter part changes checkpart"):
             c.line([(-291, 101), (-291, -306)], "42758a", 34)
             c.line([(-291, 101), (-291, -306)], "b9f9fc", 23)
@@ -485,36 +435,34 @@ def main(c, n, u, t, j):
         if n in ("hot", "sun"):
             temp(c, 263, 15, 0.77, 69 + 68 * (ease(u) if n == "sun" else 1))
 
-    if n in ("away", "stand", "shade", "checksun") or (
-        tank and not c.close and Y + mag * 361 < 1288
-    ):
-        bottom = Y + mag * 361
-        c.rect(-100, bottom - 6, 1280, 1298 - bottom + 6, 14, "e6a069", "9e6047", 5)
-        c.rect(-80, bottom - 4, 1240, 18, 0, "ffdc98")
     c.push(X, Y, mag)
-    aquarium(c, t, water, tank, level, garden, running, inside, big)
+    aquarium(
+        c, t, water, tank, level, garden, running, inside, big, depth=120 if tank else 0
+    )
     if not c.close:
-        shell(c, 339 if not tank else 508, 372, 1.09)
+        shell(
+            c,
+            339 if not tank else 508,
+            492 if tank else 372,
+            1.09 if not tank else 1.48,
+        )
     if n in ("home", "perfect", "plain", "loop"):
         for i in range(3):
             sparkle(c, -275 + 72 * i, -309 - 82 * sin(i), 23 + 19 * cos(5 * t + i * 5))
     if n == "pour":
         stream(c, -86, -435, top, t, 1.07)
         faucet(c, -86, -533, 1.08)
-    if n in ("rain", "pinch", "checkfeed"):
-        hand(c, 92, -445 + 13 * cos(t * 6), 1.1, -0.12)
-        for i in range(17 if n == "rain" else 2):
+    if n == "rain":
+        hand(c, 152, -415 + 10 * cos(t * 6), 1.01, -0.065)
+        for i in range(17):
             v = (u * 2 + i * 0.345) % 1
             crumb(
                 c,
-                22 + (122 if n == "rain" else 23) * v * sin(i * 19),
-                -448 + 239 * v * v,
+                84 + 122 * v * sin(i * 19),
+                -409 + 202 * v * v,
                 10,
                 t + i,
             )
-    if n in ("refill", "spread"):
-        stream(c, 139, -383, top, t, 0.94)
-        jug(c, 292, -413, 0.786, -0.926)
     if n in ("quarter", "part", "changes", "checkpart"):
         c.line([(-291, -241), (-291, -560, -516, -554, -494, -108)], AQUA, 34)
         c.line([(-291, -241), (-291, -560, -516, -554, -494, -108)], "c3f2f6", 22)
@@ -535,7 +483,7 @@ def main(c, n, u, t, j):
             if n not in ("red", "ill")
             else ease(u) if n == "ill" else 0
         )
-        sy = -125 - (307 if big else 255) * (1 - dip)
+        sy = -125 - (120 if tank else 0) - (307 if big else 255) * (1 - dip)
         col = (
             0
             if n == "ill" or (n == "test" and u < 0.35)

@@ -1,6 +1,6 @@
 """A read-only summary of the committed frames, safe during a render."""
 
-from studio import W, FRAMES
+from studio import V2 as W, FRAMES
 import json
 from collections import Counter
 from budget import used

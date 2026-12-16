@@ -151,13 +151,27 @@ def bench(c, n, u, t):
                 c.line([(272, 760), (766, 760)], "fff9b3", 6)
     elif n in ("crew", "breakdown", "stop", "save", "bacteria"):
         if n == "bacteria":
-            c.push(274, 735, 0.62)
+            c.push(540, 807, 1.107)
             aquarium(c, t, level=0.23)
             c.pop()
         else:
             sponge(c, 256, 793, 3.52, 0.72 if n == "stop" else 0)
-        c.line([(196, 882 if n == "bacteria" else 738), (497, 564)], INK, 6)
-        c.line([(196, 914 if n == "bacteria" else 852), (499, 1044)], INK, 6)
+        c.line(
+            [
+                (290 if n == "bacteria" else 196, 1098 if n == "bacteria" else 738),
+                (497, 564),
+            ],
+            INK,
+            6,
+        )
+        c.line(
+            [
+                (290 if n == "bacteria" else 196, 1118 if n == "bacteria" else 852),
+                (499, 1044),
+            ],
+            INK,
+            6,
+        )
         c.oval(667, 791, 353, 353, "fff8dc", INK, 9)
         c.oval(
             667, 791, 329, 329, "a0def1" if n == "bacteria" else "b0a0d2", "765786", 6

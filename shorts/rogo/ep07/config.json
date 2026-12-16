@@ -67,5 +67,6 @@
   "pan": true,
   "clips": true,
   "pan_scale": 1.16,
-  "zoom_amount": 0.14
+  "zoom_amount": 0.14,
+  "face_box": 1.5
 }

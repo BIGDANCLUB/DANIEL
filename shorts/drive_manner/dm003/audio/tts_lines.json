@@ -1,0 +1,101 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。住宅地の下り坂と信号。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "minase": {
+   "gemini": "Leda",
+   "style": "# AUDIO PROFILE\n19歳の日本人女子大生。アニメのヒロインを演じる声優のような、高めで澄んだ、かわいい声。まっすぐで正義感がある。"
+  },
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。人を見下した話し方。アニメの悪役のように大げさに。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kanamori",
+   "say": "おっせぇな！",
+   "tone": "いらいらした独り言",
+   "out": "lines/01_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "えっ、近い…",
+   "tone": "不安そうに、小さく",
+   "out": "lines/03_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "どけって言ってんだよ！",
+   "tone": "怒鳴って",
+   "out": "lines/04_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "きゃっ！",
+   "tone": "おどろいて短く",
+   "out": "lines/05_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ちょっと話つけてやる",
+   "tone": "すごんで、低く",
+   "out": "lines/07_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "おい、降りろよ！",
+   "tone": "窓の外から怒鳴る",
+   "out": "lines/08_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "もしもし、あおられてます！",
+   "tone": "110番の相手に、必死だがはっきり",
+   "out": "lines/09_minase.wav"
+  },
+  {
+   "who": "minase",
+   "say": "車が勝手に動いてる！",
+   "tone": "おどろいて、電話の相手に",
+   "out": "lines/10_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "は？…うそだろ！？",
+   "tone": "振り向いて、絶叫",
+   "out": "lines/11_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "待てっ…危ないぞ！",
+   "tone": "あせって、まわりに叫ぶ",
+   "out": "lines/12_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ガードレールに当てました…",
+   "tone": "電話で、弱々しく",
+   "out": "lines/15_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "俺の…残クレが…",
+   "tone": "泣き声で、情けなく",
+   "out": "lines/16_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "あおりも割りこみも、ドラレコに映ってます",
+   "tone": "電話の相手に、冷静にはっきり",
+   "out": "lines/17_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "返す時、どうすんだよ…",
+   "tone": "泣き声で、独り言",
+   "out": "lines/18_kanamori.wav"
+  }
+ ]
+}

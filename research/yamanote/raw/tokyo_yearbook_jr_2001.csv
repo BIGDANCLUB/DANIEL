@@ -1,0 +1,170 @@
+﻿年度,Fiscal year,系統,Line,駅,Station,マーク Mark,乗車人員 Passengers getting on trains／総数 Total,乗車人員 Passengers getting on trains／定期 Season-tickets,乗車人員 Passengers getting on trains／普通 Tickets
+平成9,1997,総数,Total,,,,3160325.63,1974687.23,1185638.4
+平成10,1998,総数,Total,,,,3124954,1933627,1191327
+平成11,1999,総数,Total,,,,3129803,1921184,1208619
+平成12,2000,総数,Total,,,,3110256,1906289,1203967
+平成13,2001,総数,Total,,,,3094201,1886166,1208034
+平成13,2001,うち区部,Ku area only,,,,2590957,1562831,1028130
+平成13,2001,東海道本線,Tokaido Line,,,※,588818,363683,225135
+平成13,2001,東海道本線,Tokaido Line,東京,Tokyo,,134673,77542,57131
+平成13,2001,東海道本線,Tokaido Line,有楽町,Yurakucho,,56797,30058,26739
+平成13,2001,東海道本線,Tokaido Line,新橋,Shimbashi,,82431,51051,31380
+平成13,2001,東海道本線,Tokaido Line,浜松町,Hamamatsucho,,54475,31087,23388
+平成13,2001,東海道本線,Tokaido Line,田町,Tamachi,,54427,41145,13282
+平成13,2001,東海道本線,Tokaido Line,品川,Shinagawa,,93937,61129,32808
+平成13,2001,東海道本線,Tokaido Line,大井町,Oimachi,,28371,17382,10989
+平成13,2001,東海道本線,Tokaido Line,大森,Omori,,32904,20708,12196
+平成13,2001,東海道本線,Tokaido Line,蒲田,Kamata,,46919,31100,15819
+平成13,2001,東海道本線,Tokaido Line,西大井,Nishi-oi,,3884,2481,1403
+平成13,2001,中央本線,Chuo Line,,,,708117,440179,267937
+平成13,2001,中央本線,Chuo Line,神田,Kanda,※,40088,25161,14928
+平成13,2001,中央本線,Chuo Line,御茶ノ水,Ochanomizu,※,42418,26450,15968
+平成13,2001,中央本線,Chuo Line,水道橋,Suidobashi,※,31609,16799,14810
+平成13,2001,中央本線,Chuo Line,飯田橋,Iidabashi,※,32473,20819,11654
+平成13,2001,中央本線,Chuo Line,市ケ谷,Ichigaya,※,21837,14901,6935
+平成13,2001,中央本線,Chuo Line,四ツ谷,Yotsuya,※,31809,21523,10286
+平成13,2001,中央本線,Chuo Line,信濃町,Shinanomachi,※,10489,4761,5728
+平成13,2001,中央本線,Chuo Line,千駄ケ谷,Sendagaya,※,8285,3694,4591
+平成13,2001,中央本線,Chuo Line,代々木,Yoyogi,※,21692,13373,8319
+平成13,2001,中央本線,Chuo Line,大久保,Okubo,※,9303,5237,4065
+平成13,2001,中央本線,Chuo Line,東中野,Higashi-nakano,※,14184,8141,6044
+平成13,2001,中央本線,Chuo Line,中野,Nakano,※,42306,27736,14570
+平成13,2001,中央本線,Chuo Line,高円寺,Koenji,※,18164,10624,7541
+平成13,2001,中央本線,Chuo Line,阿佐ケ谷,Asagaya,※,16036,9471,6565
+平成13,2001,中央本線,Chuo Line,荻窪,Ogikubo,※,30238,18431,11807
+平成13,2001,中央本線,Chuo Line,西荻窪,Nishi-ogikubo,※,14721,8723,5998
+平成13,2001,中央本線,Chuo Line,吉祥寺,Kichijoji,,50796,29815,20981
+平成13,2001,中央本線,Chuo Line,三鷹,Mitaka,,30243,19530,10712
+平成13,2001,中央本線,Chuo Line,武蔵境,Musashi-sakai,,21368,14542,6827
+平成13,2001,中央本線,Chuo Line,東小金井,Higashi-koganei,,9841,6881,2960
+平成13,2001,中央本線,Chuo Line,武蔵小金井,Musashi-koganei,,20154,13368,6786
+平成13,2001,中央本線,Chuo Line,国分寺,Kokubunji,,37345,25270,12075
+平成13,2001,中央本線,Chuo Line,西国分寺,Nishi-kokubunji,,7579,4583,2996
+平成13,2001,中央本線,Chuo Line,国立,Kunitachi,,20097,13479,6618
+平成13,2001,中央本線,Chuo Line,立川,Tachikawa,,51330,28010,23319
+平成13,2001,中央本線,Chuo Line,日野,Hino,,9425,6654,2771
+平成13,2001,中央本線,Chuo Line,豊田,Toyoda,,11996,8627,3369
+平成13,2001,中央本線,Chuo Line,八王子,Hachioji,,29508,17341,12166
+平成13,2001,中央本線,Chuo Line,西八王子,Nishi-hachioji,,10595,7371,3224
+平成13,2001,中央本線,Chuo Line,高尾,Takao,,12188,8864,3324
+平成13,2001,南武線,Nambu Line,,,,35419,22429,12990
+平成13,2001,南武線,Nambu Line,矢野口,Yanokuchi,,2529,1682,847
+平成13,2001,南武線,Nambu Line,稲城長沼,Inaginaganuma,,2558,1765,793
+平成13,2001,南武線,Nambu Line,南多摩,Minamitama,,2577,1788,788
+平成13,2001,南武線,Nambu Line,府中本町,Fuchu-hommachi,,6205,2441,3764
+平成13,2001,南武線,Nambu Line,分倍河原,Bubaigawara,,12474,8873,3602
+平成13,2001,南武線,Nambu Line,谷保,Yaho,,3259,2096,1163
+平成13,2001,南武線,Nambu Line,矢川,Yagawa,,2437,1558,878
+平成13,2001,南武線,Nambu Line,西国立,Nishi-kunitachi,,3380,2226,1155
+平成13,2001,横浜線,Yokohama Line,,,,54400,34530,19871
+平成13,2001,横浜線,Yokohama Line,成瀬,Naruse,,6936,4449,2487
+平成13,2001,横浜線,Yokohama Line,町田,Machida,,37315,22530,14786
+平成13,2001,横浜線,Yokohama Line,相原,Aihara,,3916,2861,1055
+平成13,2001,横浜線,Yokohama Line,八王子みなみ野,Hachiojiminamino,,4111,3280,831
+平成13,2001,横浜線,Yokohama Line,片倉,Katakura,,2122,1410,712
+平成13,2001,青梅線,Ome Line,,,,57355,38338,19018
+平成13,2001,青梅線,Ome Line,西立川,Nishi-tachikawa,,2262,1194,1068
+平成13,2001,青梅線,Ome Line,東中神,Higashi-nakagami,,2692,1788,904
+平成13,2001,青梅線,Ome Line,中神,Nakagami,,3319,2213,1106
+平成13,2001,青梅線,Ome Line,昭島,Akishima,,8338,5463,2875
+平成13,2001,青梅線,Ome Line,拝島,Haijima,,9560,7024,2536
+平成13,2001,青梅線,Ome Line,牛浜,Ushihama,,1542,873,669
+平成13,2001,青梅線,Ome Line,福生,Fussa,,5987,3836,2151
+平成13,2001,青梅線,Ome Line,羽村,Hamura,,4955,3362,1593
+平成13,2001,青梅線,Ome Line,小作,Ozaku,,6323,4386,1937
+平成13,2001,青梅線,Ome Line,河辺,Kabe,,4931,3345,1586
+平成13,2001,青梅線,Ome Line,東青梅,Higashi-ome,,2472,1683,789
+平成13,2001,青梅線,Ome Line,青梅,Ome,,2856,1989,866
+平成13,2001,青梅線,Ome Line,宮ノ平,Miyanohira,○,211,169,42
+平成13,2001,青梅線,Ome Line,日向和田,Hinatawada,○,366,245,121
+平成13,2001,青梅線,Ome Line,石神前,Ishigamimae,○,117,81,37
+平成13,2001,青梅線,Ome Line,二俣尾,Futamatao,○,207,164,43
+平成13,2001,青梅線,Ome Line,軍畑,Ikusabata,○,87,67,20
+平成13,2001,青梅線,Ome Line,沢井,Sawai,○,114,60,55
+平成13,2001,青梅線,Ome Line,御嶽,Mitake,○,223,72,151
+平成13,2001,青梅線,Ome Line,川井,Kawai,○,72,50,22
+平成13,2001,青梅線,Ome Line,古里,Kori,○,128,95,33
+平成13,2001,青梅線,Ome Line,鳩ノ巣,Hatonosu,○,85,47,37
+平成13,2001,青梅線,Ome Line,白丸,Shiromaru,○,33,21,13
+平成13,2001,青梅線,Ome Line,奥多摩,Okutama,,475,111,364
+平成13,2001,五日市線,Itsukaichi Line,,,,9519,7009,2511
+平成13,2001,五日市線,Itsukaichi Line,熊川,Kumagawa,○,476,385,91
+平成13,2001,五日市線,Itsukaichi Line,東秋留,Higashi-akiru,,1795,1303,492
+平成13,2001,五日市線,Itsukaichi Line,秋川,Akigawa,,2738,1960,779
+平成13,2001,五日市線,Itsukaichi Line,武蔵引田,Musashi-hikida,,1625,1312,313
+平成13,2001,五日市線,Itsukaichi Line,武蔵増戸,Musashi-masuko,,1149,850,299
+平成13,2001,五日市線,Itsukaichi Line,武蔵五日市,Musashi-itsukaichi,,1736,1199,537
+平成13,2001,武蔵野線,Musashino Line,,,,19604,13227,6376
+平成13,2001,武蔵野線,Musashino Line,北府中,Kita-fuchu,,4135,3198,937
+平成13,2001,武蔵野線,Musashino Line,新小平,Shin-kodaira,,3434,2235,1198
+平成13,2001,武蔵野線,Musashino Line,新秋津,Shin-akitsu,,12035,7794,4241
+平成13,2001,八高線,Hachiko Line,,,,4478,3466,1013
+平成13,2001,八高線,Hachiko Line,北八王子,Kita-hachioji,,2186,1755,431
+平成13,2001,八高線,Hachiko Line,小宮,Komiya,,616,429,187
+平成13,2001,八高線,Hachiko Line,東福生,Higashi-fussa,○,305,233,72
+平成13,2001,八高線,Hachiko Line,箱根ケ崎,Hakonegasaki,,1371,1049,323
+平成13,2001,東北本線,Tohoku Line,,,※,298735,171322,127415
+平成13,2001,東北本線,Tohoku Line,秋葉原,Akihabara,,50021,25263,24758
+平成13,2001,東北本線,Tohoku Line,御徒町,Okachimachi,,29500,16499,13001
+平成13,2001,東北本線,Tohoku Line,上野,Ueno,,67766,34880,32886
+平成13,2001,東北本線,Tohoku Line,鶯谷,Uguisudani,,8969,3956,5013
+平成13,2001,東北本線,Tohoku Line,日暮里,Nippori,,28405,16312,12093
+平成13,2001,東北本線,Tohoku Line,西日暮里,Nishi-nippori,,34367,24089,10279
+平成13,2001,東北本線,Tohoku Line,田端,Tabata,,13756,8535,5221
+平成13,2001,東北本線,Tohoku Line,上中里,Kami-nakazato,,3092,2031,1061
+平成13,2001,東北本線,Tohoku Line,王子,Oji,,22210,14809,7401
+平成13,2001,東北本線,Tohoku Line,東十条,Higashi-jujo,,8177,5088,3089
+平成13,2001,東北本線,Tohoku Line,赤羽,Akabane,,29981,18227,11755
+平成13,2001,東北本線,Tohoku Line,尾久,Oku,,2491,1633,858
+平成13,2001,山手線,Yamanote Line,,,※,975404,557824,417581
+平成13,2001,山手線,Yamanote Line,大崎,Osaki,,20830,14932,5899
+平成13,2001,山手線,Yamanote Line,五反田,Gotanda,,47040,29132,17908
+平成13,2001,山手線,Yamanote Line,目黒,Meguro,,36335,21568,14767
+平成13,2001,山手線,Yamanote Line,恵比寿,Ebisu,,45129,25100,20028
+平成13,2001,山手線,Yamanote Line,渋谷,Shibuya,,154979,84007,70972
+平成13,2001,山手線,Yamanote Line,原宿,Harajuku,,26423,9238,17185
+平成13,2001,山手線,Yamanote Line,新宿,Shinjuku,,271981,149854,122127
+平成13,2001,山手線,Yamanote Line,新大久保,Shin-okubo,,12201,5858,6343
+平成13,2001,山手線,Yamanote Line,高田馬場,Takadanobaba,,75555,47636,27919
+平成13,2001,山手線,Yamanote Line,目白,Mejiro,,14364,8934,5431
+平成13,2001,山手線,Yamanote Line,池袋,Ikebukuro,,205828,124070,81757
+平成13,2001,山手線,Yamanote Line,大塚,Otsuka,,20147,10762,9385
+平成13,2001,山手線,Yamanote Line,巣鴨,Sugamo,,28588,17032,11556
+平成13,2001,山手線,Yamanote Line,駒込,Komagome,,16004,9701,6304
+平成13,2001,埼京線,Saikyo Line,,,※,33429,21672,11759
+平成13,2001,埼京線,Saikyo Line,板橋,Itabashi,,10511,6280,4232
+平成13,2001,埼京線,Saikyo Line,十条,Jujo,,11117,7328,3789
+平成13,2001,埼京線,Saikyo Line,北赤羽,Kita-akabane,,5723,3967,1756
+平成13,2001,埼京線,Saikyo Line,浮間舟渡,Ukimafunado,,6078,4097,1982
+平成13,2001,常磐線,Joban Line,,,※,113602,89266,24336
+平成13,2001,常磐線,Joban Line,三河島,Mikawashima,,3387,2286,1101
+平成13,2001,常磐線,Joban Line,南千住,Minami-senju,,4375,2960,1415
+平成13,2001,常磐線,Joban Line,北千住,Kita-senju,,66781,56408,10373
+平成13,2001,常磐線,Joban Line,綾瀬,Ayase,,9653,7711,1942
+平成13,2001,常磐線,Joban Line,亀有,Kameari,,13572,9205,4367
+平成13,2001,常磐線,Joban Line,金町,Kanamachi,,15834,10696,5138
+平成13,2001,総武線,Sobu Line,,,※,161562,101685,59875
+平成13,2001,総武線,Sobu Line,両国,Ryogoku,,14274,8856,5418
+平成13,2001,総武線,Sobu Line,浅草橋,Asakusabashi,,20660,12993,7667
+平成13,2001,総武線,Sobu Line,新日本橋,Shin-nihombashi,,7267,5235,2032
+平成13,2001,総武線,Sobu Line,馬喰町,Bakurocho,,8198,5816,2382
+平成13,2001,総武線,Sobu Line,錦糸町,Kinshicho,,30837,17411,13426
+平成13,2001,総武線,Sobu Line,亀戸,Kameido,,20566,12644,7921
+平成13,2001,総武線,Sobu Line,平井,Hirai,,11084,7303,3781
+平成13,2001,総武線,Sobu Line,新小岩,Shin-koiwa,,24915,15910,9005
+平成13,2001,総武線,Sobu Line,小岩,Koiwa,,23761,15517,8243
+平成13,2001,京葉線,Keiyo Line,,,※,33755,21535,12220
+平成13,2001,京葉線,Keiyo Line,八丁堀,Hatchobori,,8770,6089,2682
+平成13,2001,京葉線,Keiyo Line,越中島,Etchujima,,1291,822,469
+平成13,2001,京葉線,Keiyo Line,潮見,Shiomi,,3095,2180,914
+平成13,2001,京葉線,Keiyo Line,新木場,Shin-kiba,,16695,10547,6148
+平成13,2001,京葉線,Keiyo Line,葛西臨海公園,Kasairinkaikoen,,3904,1897,2007
+,,,,,,,,,
+東京都統計年鑑（平成13年）TOKYO STATISTICAL YEARBOOK ( 2001 ) 09 運輸及び通信 09 TRANSPORT AND COMMUNICATION 
+113  JRの駅別乗車人員（平成9～13年度） 113 PASSENGERS OF EAST JAPAN RAILWAY COMPANY BY STATION ( Fiscal Years 1997-2001 ) 
+各駅はJRの基準により配列し， またJR内の乗り継ぎを除き， 乗り換え駅は主線に載せた。,,,,,,,,,
+Station is in JR order. Figures exclude transfer between other lines of  JR. Transfer station indicate as of main lines.,,,,,,,,,
+注 1) ※印は区部にある駅 （線） を示す。,,,,,,,,,
+Note: 1) The lines and stations with mark (※) refer to those located in ku area.,,,,,,,,,
+資料：東日本旅客鉄道株式会社東京支社総務部企画室 Source: East Japan Railway Company,,,,,,,,,
+（単位　千人） (In thousands of persons),,,,,,,,,

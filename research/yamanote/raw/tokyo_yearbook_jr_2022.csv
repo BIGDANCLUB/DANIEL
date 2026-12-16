@@ -1,0 +1,174 @@
+﻿年度,Fiscal year,系統,Line,駅,Station,マーク Mark,乗車人員 Boarding passengers／総数 Total,乗車人員 Boarding passengers／定期 Commuter Pass,乗車人員 Boarding passengers／普通 Tickets
+平成30,2018,総数,Total,,,,3509798,2064649,1445124
+令和元,2019,総数,Total,,,,3484080,2089331,1394728
+令和2,2020,総数,Total,,,,2321481,1512046,809409
+令和3,2021,総数,Total,,,,2439829,1465274,974555
+令和4,2022,総数,Total,,,,2751303,1544703,1206600
+令和4,2022,うち区部,Ku area only,,,,2278319,1251268,1027051
+令和4,2022,東海道本線,Tokaido Line,,,※,516955,280223,236732
+令和4,2022,東海道本線,Tokaido Line,東京,Tokyo,,126530,60024,66506
+令和4,2022,東海道本線,Tokaido Line,有楽町,Yurakucho,,42609,21947,20662
+令和4,2022,東海道本線,Tokaido Line,新橋,Shimbashi,,70534,40599,29935
+令和4,2022,東海道本線,Tokaido Line,浜松町,Hamamatsucho,,41197,24331,16865
+令和4,2022,東海道本線,Tokaido Line,田町,Tamachi,,39893,25620,14273
+令和4,2022,東海道本線,Tokaido Line,高輪ゲートウェイ,Takanawa Gateway,,3375,2198,1177
+令和4,2022,東海道本線,Tokaido Line,品川,Shinagawa,,90757,45549,45208
+令和4,2022,東海道本線,Tokaido Line,大井町,Oimachi,,28274,15625,12649
+令和4,2022,東海道本線,Tokaido Line,大森,Omori,,26488,15595,10893
+令和4,2022,東海道本線,Tokaido Line,蒲田,Kamata,,41481,25332,16149
+令和4,2022,東海道本線,Tokaido Line,西大井,Nishi-Oi,,5815,3402,2413
+令和4,2022,中央本線,Chuo Line,,,,617946,364409,253537
+令和4,2022,中央本線,Chuo Line,神田,Kanda,※,29582,16797,12785
+令和4,2022,中央本線,Chuo Line,御茶ノ水,Ochanomizu,※,29251,18091,11160
+令和4,2022,中央本線,Chuo Line,水道橋,Suidobashi,※,22954,12066,10888
+令和4,2022,中央本線,Chuo Line,飯田橋,Iidabashi,※,22652,14132,8520
+令和4,2022,中央本線,Chuo Line,市ケ谷,Ichigaya,※,16904,11153,5751
+令和4,2022,中央本線,Chuo Line,四ツ谷,Yotsuya,※,29019,18985,10034
+令和4,2022,中央本線,Chuo Line,信濃町,Shinanomachi,※,7044,3718,3326
+令和4,2022,中央本線,Chuo Line,千駄ケ谷,Sendagaya,※,5333,2296,3037
+令和4,2022,中央本線,Chuo Line,代々木,Yoyogi,※,18650,8759,9891
+令和4,2022,中央本線,Chuo Line,大久保,Okubo,※,8132,3976,4156
+令和4,2022,中央本線,Chuo Line,東中野,Higashi-Nakano,※,12561,6901,5659
+令和4,2022,中央本線,Chuo Line,中野,Nakano,※,43744,25488,18256
+令和4,2022,中央本線,Chuo Line,高円寺,Koenji,※,15803,8250,7554
+令和4,2022,中央本線,Chuo Line,阿佐ケ谷,Asagaya,※,13963,7720,6243
+令和4,2022,中央本線,Chuo Line,荻窪,Ogikubo,※,27824,16165,11659
+令和4,2022,中央本線,Chuo Line,西荻窪,Nishi-Ogikubo,※,14467,7914,6554
+令和4,2022,中央本線,Chuo Line,吉祥寺,Kichijoji,,43386,23463,19923
+令和4,2022,中央本線,Chuo Line,三鷹,Mitaka,,28987,17989,10997
+令和4,2022,中央本線,Chuo Line,武蔵境,Musashi-Sakai,,21260,13935,7325
+令和4,2022,中央本線,Chuo Line,東小金井,Higashi-Koganei,,10076,6675,3401
+令和4,2022,中央本線,Chuo Line,武蔵小金井,Musashi-Koganei,,19470,12793,6677
+令和4,2022,中央本線,Chuo Line,国分寺,Kokubunji,,34578,22400,12178
+令和4,2022,中央本線,Chuo Line,西国分寺,Nishi-Kokubunji,,9278,5265,4013
+令和4,2022,中央本線,Chuo Line,国立,Kunitachi,,16497,10748,5749
+令和4,2022,中央本線,Chuo Line,立川,Tachikawa,,52727,28074,24653
+令和4,2022,中央本線,Chuo Line,日野,Hino,,7801,5254,2547
+令和4,2022,中央本線,Chuo Line,豊田,Toyoda,,10727,7449,3278
+令和4,2022,中央本線,Chuo Line,八王子,Hachioji,,26317,15153,11164
+令和4,2022,中央本線,Chuo Line,西八王子,Nishi-Hachioji,,10220,7161,3059
+令和4,2022,中央本線,Chuo Line,高尾,Takao,,8736,5637,3099
+令和4,2022,南武線,Nambu Line,,,,38442,24060,14381
+令和4,2022,南武線,Nambu Line,矢野口,Yanokuchi,,3135,2026,1109
+令和4,2022,南武線,Nambu Line,稲城長沼,Inaginaganuma,,2639,1775,865
+令和4,2022,南武線,Nambu Line,南多摩,Minamitama,,2084,1242,842
+令和4,2022,南武線,Nambu Line,府中本町,Fuchu-Hommachi,,5130,2372,2758
+令和4,2022,南武線,Nambu Line,分倍河原,Bubaigawara,,12778,8013,4764
+令和4,2022,南武線,Nambu Line,西府,Nishifu,,3319,2339,980
+令和4,2022,南武線,Nambu Line,谷保,Yaho,,3311,2181,1129
+令和4,2022,南武線,Nambu Line,矢川,Yagawa,,2783,1823,960
+令和4,2022,南武線,Nambu Line,西国立,Nishi-Kunitachi,,3264,2290,974
+令和4,2022,横浜線,Yokohama Line,,,,51623,32183,19440
+令和4,2022,横浜線,Yokohama Line,成瀬,Naruse,,5975,3833,2142
+令和4,2022,横浜線,Yokohama Line,町田,Machida,,34681,20883,13798
+令和4,2022,横浜線,Yokohama Line,相原,Aihara,,3252,2228,1023
+令和4,2022,横浜線,Yokohama Line,八王子みなみ野,Hachiojiminamino,,5946,4139,1807
+令和4,2022,横浜線,Yokohama Line,片倉,Katakura,,1770,1100,670
+令和4,2022,青梅線,Ome Line,,,,50251,32680,17568
+令和4,2022,青梅線,Ome Line,西立川,Nishi-Tachikawa,,2164,1198,967
+令和4,2022,青梅線,Ome Line,東中神,Higashi-Nakagami,,2364,1621,743
+令和4,2022,青梅線,Ome Line,中神,Nakagami,,3870,2618,1252
+令和4,2022,青梅線,Ome Line,昭島,Akishima,,7923,4975,2949
+令和4,2022,青梅線,Ome Line,拝島,Haijima,,9605,6199,3406
+令和4,2022,青梅線,Ome Line,牛浜,Ushihama,,1467,827,640
+令和4,2022,青梅線,Ome Line,福生,Fussa,,5052,3182,1870
+令和4,2022,青梅線,Ome Line,羽村,Hamura,,4176,2854,1322
+令和4,2022,青梅線,Ome Line,小作,Ozaku,,5105,3452,1653
+令和4,2022,青梅線,Ome Line,河辺,Kabe,,4230,2852,1378
+令和4,2022,青梅線,Ome Line,東青梅,Higashi-Ome,,2107,1516,590
+令和4,2022,青梅線,Ome Line,青梅,Ome,,1895,1294,601
+令和4,2022,青梅線,Ome Line,宮ノ平,Miyanohira,○,…,…,…
+令和4,2022,青梅線,Ome Line,日向和田,Hinatawada,○,…,…,…
+令和4,2022,青梅線,Ome Line,石神前,Ishigamimae,○,…,…,…
+令和4,2022,青梅線,Ome Line,二俣尾,Futamatao,○,…,…,…
+令和4,2022,青梅線,Ome Line,軍畑,Ikusabata,○,…,…,…
+令和4,2022,青梅線,Ome Line,沢井,Sawai,○,…,…,…
+令和4,2022,青梅線,Ome Line,御嶽,Mitake,○,…,…,…
+令和4,2022,青梅線,Ome Line,川井,Kawai,○,…,…,…
+令和4,2022,青梅線,Ome Line,古里,Kori,○,…,…,…
+令和4,2022,青梅線,Ome Line,鳩ノ巣,Hatonosu,○,…,…,…
+令和4,2022,青梅線,Ome Line,白丸,Shiromaru,○,…,…,…
+令和4,2022,青梅線,Ome Line,奥多摩,Okutama,,295,95,199
+令和4,2022,五日市線,Itsukaichi Line,,,,6994,4894,2100
+令和4,2022,五日市線,Itsukaichi Line,熊川,Kumagawa,○,…,…,…
+令和4,2022,五日市線,Itsukaichi Line,東秋留,Higashi-Akiru,,1476,1063,413
+令和4,2022,五日市線,Itsukaichi Line,秋川,Akigawa,,2093,1458,635
+令和4,2022,五日市線,Itsukaichi Line,武蔵引田,Musashi-Hikida,,1318,977,341
+令和4,2022,五日市線,Itsukaichi Line,武蔵増戸,Musashi-Masuko,,801,562,240
+令和4,2022,五日市線,Itsukaichi Line,武蔵五日市,Musashi-Itsukaichi,,1306,834,472
+令和4,2022,武蔵野線,Musashino Line,,,,20911,14239,6672
+令和4,2022,武蔵野線,Musashino Line,北府中,Kita-Fuchu,,4399,3455,943
+令和4,2022,武蔵野線,Musashino Line,新小平,Shin-Kodaira,,3754,2440,1314
+令和4,2022,武蔵野線,Musashino Line,新秋津,Shin-Akitsu,,12758,8344,4414
+令和4,2022,八高線,Hachiko Line,,,,4701,3380,1321
+令和4,2022,八高線,Hachiko Line,北八王子,Kita-Hachioji,,2375,1739,636
+令和4,2022,八高線,Hachiko Line,小宮,Komiya,,921,625,296
+令和4,2022,八高線,Hachiko Line,東福生,Higashi-Fussa,○,…,…,…
+令和4,2022,八高線,Hachiko Line,箱根ケ崎,Hakonegasaki,,1405,1016,388
+令和4,2022,東北本線,Tohoku Line,,,※,294592,151783,142809
+令和4,2022,東北本線,Tohoku Line,秋葉原,Akihabara,,69535,31026,38509
+令和4,2022,東北本線,Tohoku Line,御徒町,Okachimachi,,20393,10547,9846
+令和4,2022,東北本線,Tohoku Line,上野,Ueno,,53939,24171,29767
+令和4,2022,東北本線,Tohoku Line,鶯谷,Uguisudani,,7706,3286,4420
+令和4,2022,東北本線,Tohoku Line,日暮里,Nippori,,33866,18673,15193
+令和4,2022,東北本線,Tohoku Line,西日暮里,Nishi-Nippori,,30753,18144,12609
+令和4,2022,東北本線,Tohoku Line,田端,Tabata,,13612,7591,6021
+令和4,2022,東北本線,Tohoku Line,上中里,Kami-Nakazato,,2390,1481,909
+令和4,2022,東北本線,Tohoku Line,王子,Oji,,19741,12562,7179
+令和4,2022,東北本線,Tohoku Line,東十条,Higashi-Jujo,,7616,4584,3032
+令和4,2022,東北本線,Tohoku Line,赤羽,Akabane,,31579,17509,14070
+令和4,2022,東北本線,Tohoku Line,尾久,Oku,,3462,2208,1254
+令和4,2022,山手線,Yamanote Line,,,※,811597,424848,386750
+令和4,2022,山手線,Yamanote Line,大崎,Osaki,,43249,25473,17776
+令和4,2022,山手線,Yamanote Line,五反田,Gotanda,,37408,20745,16663
+令和4,2022,山手線,Yamanote Line,目黒,Meguro,,30576,15433,15144
+令和4,2022,山手線,Yamanote Line,恵比寿,Ebisu,,41100,19719,21381
+令和4,2022,山手線,Yamanote Line,渋谷,Shibuya,,106811,51060,55750
+令和4,2022,山手線,Yamanote Line,原宿,Harajuku,,21069,6245,14825
+令和4,2022,山手線,Yamanote Line,新宿,Shinjuku,,219934,112919,107015
+令和4,2022,山手線,Yamanote Line,新大久保,Shin-Okubo,,15897,5598,10299
+令和4,2022,山手線,Yamanote Line,高田馬場,Takadanobaba,,61052,35830,25222
+令和4,2022,山手線,Yamanote Line,目白,Mejiro,,11257,6875,4382
+令和4,2022,山手線,Yamanote Line,池袋,Ikebukuro,,167459,93629,73830
+令和4,2022,山手線,Yamanote Line,大塚,Otsuka,,17706,9298,8408
+令和4,2022,山手線,Yamanote Line,巣鴨,Sugamo,,23149,13494,9655
+令和4,2022,山手線,Yamanote Line,駒込,Komagome,,14931,8528,6403
+令和4,2022,埼京線,Saikyo Line,,,※,36162,23584,12577
+令和4,2022,埼京線,Saikyo Line,板橋,Itabashi,,10993,6426,4567
+令和4,2022,埼京線,Saikyo Line,十条,Jujo,,11719,8141,3578
+令和4,2022,埼京線,Saikyo Line,北赤羽,Kita-Akabane,,6238,4133,2105
+令和4,2022,埼京線,Saikyo Line,浮間舟渡,Ukimafunado,,7212,4885,2326
+令和4,2022,常磐線,Joban Line,,,※,111386,75552,35834
+令和4,2022,常磐線,Joban Line,三河島,Mikawashima,,3851,2531,1320
+令和4,2022,常磐線,Joban Line,南千住,Minami-Senju,,5651,3620,2031
+令和4,2022,常磐線,Joban Line,北千住,Kita-Senju,,67096,47079,20017
+令和4,2022,常磐線,Joban Line,綾瀬,Ayase,,4479,2858,1620
+令和4,2022,常磐線,Joban Line,亀有,Kameari,,13651,8491,5160
+令和4,2022,常磐線,Joban Line,金町,Kanamachi,,16659,10972,5687
+令和4,2022,総武線,Sobu Line,,,※,146700,87834,58865
+令和4,2022,総武線,Sobu Line,両国,Ryogoku,,11425,6557,4868
+令和4,2022,総武線,Sobu Line,浅草橋,Asakusabashi,,16353,9522,6831
+令和4,2022,総武線,Sobu Line,新日本橋,Shin-Nihombashi,,5853,4030,1824
+令和4,2022,総武線,Sobu Line,馬喰町,Bakurocho,,7961,5132,2829
+令和4,2022,総武線,Sobu Line,錦糸町,Kinshicho,,31970,16367,15604
+令和4,2022,総武線,Sobu Line,亀戸,Kameido,,18111,10805,7306
+令和4,2022,総武線,Sobu Line,平井,Hirai,,10460,6723,3736
+令和4,2022,総武線,Sobu Line,新小岩,Shin-Koiwa,,24286,15686,8599
+令和4,2022,総武線,Sobu Line,小岩,Koiwa,,20281,13012,7268
+令和4,2022,京葉線,Keiyo Line,,,※,43041,25029,18012
+令和4,2022,京葉線,Keiyo Line,八丁堀,Hatchobori,,9998,5755,4243
+令和4,2022,京葉線,Keiyo Line,越中島,Etchujima,,1755,1106,649
+令和4,2022,京葉線,Keiyo Line,潮見,Shiomi,,4642,3181,1461
+令和4,2022,京葉線,Keiyo Line,新木場,Shin-Kiba,,22061,12518,9544
+令和4,2022,京葉線,Keiyo Line,葛西臨海公園,Kasairinkaikoen,,4584,2469,2116
+,,,,,,,,,
+東京都統計年鑑（令和4年）TOKYO STATISTICAL YEARBOOK ( 2022 ) 4　運輸 4　TRANSPORT ,,,,,,,,,
+4-8　JRの駅別乗車人員 (平成30～令和4年度) 4-8  NUMBER OF PASSENGERS ON EAST JAPAN RAILWAY COMPANY TRAINS BY STATION ( Fiscal Years 2018-2022 ),,,,,,,,,
+各駅の乗車人員は最新年度1年間の合計である。各駅はJRの基準により配列した。 またJR内の乗り継ぎを除く。 乗り換え駅は主線に載せた。,,,,,,,,,
+The number of boarding passengers for each station is a one-year total for the most recent fiscal year. Stations are listed according to JR standards. Figures exclude transfers between JR lines. Transit stations are listed under their main line.,,,,,,,,,
+注 1) ※印は区部にある駅 （線） を示す。,,,,,,,,,
+2) ○印の駅は無人駅のため，資料元において非公開としているので各々の計にも含まない。,,,,,,,,,
+Note: 1) Lines and stations marked with  a ※ refer to those located in the ku area.,,,,,,,,,
+2) Stations marked with a ○ are unmanned stations and are not included in the respective totals as figures are not disclosed by the data source.,,,,,,,,,
+資料：東日本旅客鉄道株式会社首都圏本部企画総務部経営戦略ユニット， 東日本旅客鉄道株式会社「各駅の乗車人員 2022年度 」 Source: East Japan Railway Company,,,,,,,,,
+（単位　千人） (In thousands),,,,,,,,,

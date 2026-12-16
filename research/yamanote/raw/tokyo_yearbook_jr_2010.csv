@@ -1,0 +1,175 @@
+﻿年度(和暦),Fiscal year,路線と地域,District and Line,駅,Station,マーク Mark,乗車人員 Boarding passengers／総数 Total,乗車人員 Boarding passengers／定期 Commuter Pass,乗車人員 Boarding passengers／普通 Tickets
+平成18,2006,総数,All Line,総数,All Station,,3203030,1905473,1297557
+平成19,2007,総数,All Line,総数,All Station,,3320067,1956691,1363375
+平成20,2008,総数,All Line,総数,All Station,,3299581,1947983,1351603
+平成21,2009,総数,All Line,総数,All Station,,3258406,1930282,1328124
+平成22,2010,総数,All Line,総数,All Station,,3232332,1929709,1302623
+平成22,2010,東京都,Tokyo to,総数,All Station,,2701465,1589784,1111678
+平成22,2010,東海道本線,Tokaido Line,,,※,638172,386040,252129
+平成22,2010,東海道本線,Tokaido Line,東京,Tokyo,,139322,78011,61311
+平成22,2010,東海道本線,Tokaido Line,有楽町,Yurakucho,,59293,32009,27283
+平成22,2010,東海道本線,Tokaido Line,新橋,Shimbashi,,89394,55539,33855
+平成22,2010,東海道本線,Tokaido Line,浜松町,Hamamatsucho,,56062,34235,21827
+平成22,2010,東海道本線,Tokaido Line,田町,Tamachi,,54559,39304,15255
+平成22,2010,東海道本線,Tokaido Line,品川,Shinagawa,,117425,69163,48261
+平成22,2010,東海道本線,Tokaido Line,大井町,Oimachi,,34571,21144,13427
+平成22,2010,東海道本線,Tokaido Line,大森,Omori,,33435,21265,12169
+平成22,2010,東海道本線,Tokaido Line,蒲田,Kamata,,48818,31985,16833
+平成22,2010,東海道本線,Tokaido Line,西大井,Nishi-oi,,5293,3385,1908
+平成22,2010,中央本線,Chuo Line,,,,717016,438953,278065
+平成22,2010,中央本線,Chuo Line,神田,Kanda,※,36893,22391,14502
+平成22,2010,中央本線,Chuo Line,御茶ノ水,Ochanomizu,※,37090,22892,14199
+平成22,2010,中央本線,Chuo Line,水道橋,Suidobashi,※,30643,16808,13835
+平成22,2010,中央本線,Chuo Line,飯田橋,Iidabashi,※,32983,21010,11973
+平成22,2010,中央本線,Chuo Line,市ヶ谷,Ichigaya,※,21311,14171,7140
+平成22,2010,中央本線,Chuo Line,四ツ谷,Yotsuya,※,32593,21801,10792
+平成22,2010,中央本線,Chuo Line,信濃町,Shinanomachi,※,9680,4497,5183
+平成22,2010,中央本線,Chuo Line,千駄ヶ谷,Sendagaya,※,7398,3170,4228
+平成22,2010,中央本線,Chuo Line,代々木,Yoyogi,※,25442,12640,12802
+平成22,2010,中央本線,Chuo Line,大久保,Okubo,※,8885,4912,3973
+平成22,2010,中央本線,Chuo Line,東中野,Higashi-nakano,※,14356,8403,5953
+平成22,2010,中央本線,Chuo Line,中野,Nakano,※,45249,27563,17686
+平成22,2010,中央本線,Chuo Line,高円寺,Koenji,※,17752,10367,7385
+平成22,2010,中央本線,Chuo Line,阿佐ヶ谷,Asagaya,※,15987,9529,6458
+平成22,2010,中央本線,Chuo Line,荻窪,Ogikubo,※,31059,18945,12115
+平成22,2010,中央本線,Chuo Line,西荻窪,Nishi-ogikubo,※,14736,8552,6184
+平成22,2010,中央本線,Chuo Line,吉祥寺,Kichijoji,,50523,29510,21013
+平成22,2010,中央本線,Chuo Line,三鷹,Mitaka,,32928,21902,11027
+平成22,2010,中央本線,Chuo Line,武蔵境,Musashi-sakai,,22508,15393,7115
+平成22,2010,中央本線,Chuo Line,東小金井,Higashi-koganei,,10155,7104,3051
+平成22,2010,中央本線,Chuo Line,武蔵小金井,Musashi-koganei,,20639,13970,6669
+平成22,2010,中央本線,Chuo Line,国分寺,Kokubunji,,38648,25930,12717
+平成22,2010,中央本線,Chuo Line,西国分寺,Nishi-kokubunji,,9844,5536,4308
+平成22,2010,中央本線,Chuo Line,国立,Kunitachi,,19212,12790,6422
+平成22,2010,中央本線,Chuo Line,立川,Tachikawa,,57494,31600,25894
+平成22,2010,中央本線,Chuo Line,日野,Hino,,10115,7215,2900
+平成22,2010,中央本線,Chuo Line,豊田,Toyoda,,11162,8017,3144
+平成22,2010,中央本線,Chuo Line,八王子,Hachioji,,29280,16823,12458
+平成22,2010,中央本線,Chuo Line,西八王子,Nishi-hachioji,,11312,7930,3383
+平成22,2010,中央本線,Chuo Line,高尾,Takao,,11139,7582,3556
+平成22,2010,南武線,Nambu Line,,,,40397,25781,14615
+平成22,2010,南武線,Nambu Line,矢野口,Yanokuchi,,3301,2173,1128
+平成22,2010,南武線,Nambu Line,稲城長沼,Inaginaganuma,,2403,1662,742
+平成22,2010,南武線,Nambu Line,南多摩,Minamitama,,2290,1458,832
+平成22,2010,南武線,Nambu Line,府中本町,Fuchu-hommachi,,6091,2719,3371
+平成22,2010,南武線,Nambu Line,分倍河原,Bubaigawara,,13775,9229,4546
+平成22,2010,南武線,Nambu Line,西府,Nishifu,,2802,1921,880
+平成22,2010,南武線,Nambu Line,谷保,Yaho,,3522,2372,1150
+平成22,2010,南武線,Nambu Line,矢川,Yagawa,,2711,1802,909
+平成22,2010,南武線,Nambu Line,西国立,Nishi-kunitachi,,3502,2445,1057
+平成22,2010,横浜線,Yokohama Line,,,,59440,38155,21286
+平成22,2010,横浜線,Yokohama Line,成瀬,Naruse,,7010,4472,2538
+平成22,2010,横浜線,Yokohama Line,町田,Machida,,39813,24525,15288
+平成22,2010,横浜線,Yokohama Line,相原,Aihara,,3727,2651,1077
+平成22,2010,横浜線,Yokohama Line,八王子みなみ野,Hachiojiminamino,,7008,5331,1677
+平成22,2010,横浜線,Yokohama Line,片倉,Katakura,,1882,1176,706
+平成22,2010,青梅線,Ome Line,,,,59116,38644,20473
+平成22,2010,青梅線,Ome Line,西立川,Nishi-tachikawa,,2339,1205,1134
+平成22,2010,青梅線,Ome Line,東中神,Higashi-nakagami,,2563,1712,851
+平成22,2010,青梅線,Ome Line,中神,Nakagami,,3701,2482,1219
+平成22,2010,青梅線,Ome Line,昭島,Akishima,,9461,6143,3318
+平成22,2010,青梅線,Ome Line,拝島,Haijima,,10348,6812,3536
+平成22,2010,青梅線,Ome Line,牛浜,Ushihama,,1551,868,683
+平成22,2010,青梅線,Ome Line,福生,Fussa,,5916,3736,2181
+平成22,2010,青梅線,Ome Line,羽村,Hamura,,5099,3454,1645
+平成22,2010,青梅線,Ome Line,小作,Ozaku,,6370,4436,1934
+平成22,2010,青梅線,Ome Line,河辺,Kabe,,4822,3204,1618
+平成22,2010,青梅線,Ome Line,東青梅,Higashi-ome,,2484,1762,722
+平成22,2010,青梅線,Ome Line,青梅,Ome,,2608,1848,760
+平成22,2010,青梅線,Ome Line,宮ノ平,Miyanohira,,184,138,46
+平成22,2010,青梅線,Ome Line,日向和田,Hinatawada,,340,235,105
+平成22,2010,青梅線,Ome Line,石神前,Ishigamimae,,110,70,40
+平成22,2010,青梅線,Ome Line,二俣尾,Futamatao,,183,135,48
+平成22,2010,青梅線,Ome Line,軍畑,Ikusabata,,87,56,31
+平成22,2010,青梅線,Ome Line,沢井,Sawai,,100,40,60
+平成22,2010,青梅線,Ome Line,御嶽,Mitake,,225,51,174
+平成22,2010,青梅線,Ome Line,川井,Kawai,,85,47,38
+平成22,2010,青梅線,Ome Line,古里,Kori,,107,64,43
+平成22,2010,青梅線,Ome Line,鳩ノ巣,Hatonosu,,77,34,43
+平成22,2010,青梅線,Ome Line,白丸,Shiromaru,,27,13,14
+平成22,2010,青梅線,Ome Line,奥多摩,Okutama,,329,99,230
+平成22,2010,五日市線,Itsukaichi Line,,,,9024,6407,2617
+平成22,2010,五日市線,Itsukaichi Line,熊川,Kumagawa,,539,363,176
+平成22,2010,五日市線,Itsukaichi Line,東秋留,Higashi-akiru,,1743,1259,485
+平成22,2010,五日市線,Itsukaichi Line,秋川,Akigawa,,2686,1914,771
+平成22,2010,五日市線,Itsukaichi Line,武蔵引田,Musashi-hikida,,1405,1049,356
+平成22,2010,五日市線,Itsukaichi Line,武蔵増戸,Musashi-masuko,,971,700,271
+平成22,2010,五日市線,Itsukaichi Line,武蔵五日市,Musashi-itsukaichi,,1680,1122,558
+平成22,2010,武蔵野線,Musashino Line,,,,22401,15454,6948
+平成22,2010,武蔵野線,Musashino Line,北府中,Kita-fuchu,,4968,3898,1070
+平成22,2010,武蔵野線,Musashino Line,新小平,Shin-kodaira,,4068,2765,1304
+平成22,2010,武蔵野線,Musashino Line,新秋津,Shin-akitsu,,13365,8791,4574
+平成22,2010,八高線,Hachiko Line,,,,5530,4182,1349
+平成22,2010,八高線,Hachiko Line,北八王子,Kita-hachioji,,2528,2062,466
+平成22,2010,八高線,Hachiko Line,小宮,Komiya,,984,696,288
+平成22,2010,八高線,Hachiko Line,東福生,Higashi-fussa,,519,317,202
+平成22,2010,八高線,Hachiko Line,箱根ケ崎,Hakonegasaki,,1499,1107,393
+平成22,2010,東北本線,Musashino Line,,,※,332448,180875,151572
+平成22,2010,東北本線,Musashino Line,秋葉原,Akihabara,,82726,38330,44396
+平成22,2010,東北本線,Musashino Line,御徒町,Okachimachi,,25392,14140,11252
+平成22,2010,東北本線,Musashino Line,上野,Ueno,,62892,32006,30886
+平成22,2010,東北本線,Musashino Line,鶯谷,Uguisudani,,8614,3893,4721
+平成22,2010,東北本線,Musashino Line,日暮里,Nippori,,35271,19629,15642
+平成22,2010,東北本線,Musashino Line,西日暮里,Nishi-nippori,,34332,21903,12428
+平成22,2010,東北本線,Musashino Line,田端,Tabata,,15771,9071,6699
+平成22,2010,東北本線,Musashino Line,上中里,Kami-nakazato,,2574,1653,922
+平成22,2010,東北本線,Musashino Line,王子,Oji,,22421,14741,7680
+平成22,2010,東北本線,Musashino Line,東十条,Higashi-jujo,,7943,4971,2973
+平成22,2010,東北本線,Musashino Line,赤羽,Akabane,,31707,18668,13039
+平成22,2010,東北本線,Musashino Line,尾久,Oku,,2805,1870,934
+平成22,2010,山手線,Yamanote Line,,,※,984947,553055,431891
+平成22,2010,山手線,Yamanote Line,大崎,Osaki,,46149,30168,15982
+平成22,2010,山手線,Yamanote Line,五反田,Gotanda,,47141,28389,18752
+平成22,2010,山手線,Yamanote Line,目黒,Meguro,,37343,20835,16508
+平成22,2010,山手線,Yamanote Line,恵比寿,Ebisu,,47540,25714,21826
+平成22,2010,山手線,Yamanote Line,渋谷,Shibuya,,147196,79209,67987
+平成22,2010,山手線,Yamanote Line,原宿,Harajuku,,26082,9144,16937
+平成22,2010,山手線,Yamanote Line,新宿,Shinjuku,,268901,144412,124490
+平成22,2010,山手線,Yamanote Line,新大久保,Shin-okubo,,13631,6007,7624
+平成22,2010,山手線,Yamanote Line,高田馬場,Takadanobaba,,73875,45616,28258
+平成22,2010,山手線,Yamanote Line,目白,Mejiro,,13712,8452,5260
+平成22,2010,山手線,Yamanote Line,池袋,Ikebukuro,,198641,117166,81475
+平成22,2010,山手線,Yamanote Line,大塚,Otsuka,,19471,10716,8755
+平成22,2010,山手線,Yamanote Line,巣鴨,Sugamo,,28272,16948,11323
+平成22,2010,山手線,Yamanote Line,駒込,Komagome,,16993,10279,6714
+平成22,2010,埼京線,Saikyo Line,,,※,36881,24393,12489
+平成22,2010,埼京線,Saikyo Line,板橋,Itabashi,,10903,6555,4348
+平成22,2010,埼京線,Saikyo Line,十条,Jujo,,12459,8558,3901
+平成22,2010,埼京線,Saikyo Line,北赤羽,Kita-akabane,,6385,4524,1862
+平成22,2010,埼京線,Saikyo Line,浮間舟渡,Ukimafunado,,7134,4756,2378
+平成22,2010,常磐線,Joban Line,,,※,117048,84436,32611
+平成22,2010,常磐線,Joban Line,三河島,Mikawashima,,3673,2516,1157
+平成22,2010,常磐線,Joban Line,南千住,Minami-senju,,5483,3608,1875
+平成22,2010,常磐線,Joban Line,北千住,Kita-senju,,71270,53852,17418
+平成22,2010,常磐線,Joban Line,綾瀬,Ayase,,6136,4318,1818
+平成22,2010,常磐線,Joban Line,亀有,Kameari,,14436,9417,5019
+平成22,2010,常磐線,Joban Line,金町,Kanamachi,,16050,10725,5324
+平成22,2010,総武線,Sobu Line,,,※,165852,105607,60247
+平成22,2010,総武線,Sobu Line,両国,Ryogoku,,14138,8787,5351
+平成22,2010,総武線,Sobu Line,浅草橋,Asakusabashi,,19350,12064,7286
+平成22,2010,総武線,Sobu Line,新日本橋,Shin-nihombashi,,6646,4936,1710
+平成22,2010,総武線,Sobu Line,馬喰町,Bakurocho,,8916,6238,2679
+平成22,2010,総武線,Sobu Line,錦糸町,Kinshicho,,36147,20437,15710
+平成22,2010,総武線,Sobu Line,亀戸,Kameido,,20299,12864,7435
+平成22,2010,総武線,Sobu Line,平井,Hirai,,11387,7694,3693
+平成22,2010,総武線,Sobu Line,新小岩,Shin-koiwa,,25959,17413,8547
+平成22,2010,総武線,Sobu Line,小岩,Koiwa,,23010,15174,7836
+平成22,2010,京葉線,Keiyo Line,,,※,44060,27727,16331
+平成22,2010,京葉線,Keiyo Line,八丁堀,Hatchobori,,10574,6773,3800
+平成22,2010,京葉線,Keiyo Line,越中島,Etchujima,,1464,965,500
+平成22,2010,京葉線,Keiyo Line,潮見,Shiomi,,3632,2387,1245
+平成22,2010,京葉線,Keiyo Line,新木場,Shin-kiba,,24010,15299,8710
+平成22,2010,京葉線,Keiyo Line,葛西臨海公園,Kasairinkaikoen,,4380,2303,2076
+,,,,,,,,,
+東京都統計年鑑（平成22年）TOKYO STATISTICAL YEARBOOK ( 2010 ) 4　運輸 4　TRANSPORT,,,,,,,,,
+4-8　JRの駅別乗車人員 （平成18～22年度） ,,,,,,,,,
+各駅はJRの基準により配列し， また J R 内の乗り継ぎを除き， 乗り換え駅は主線に載せた。 ,,,,,,,,,
+（単位　千人） ,,,,,,,,,
+　　注．※印は区部にある駅 （線） を示す。 ,,,,,,,,,
+　　資料：東日本旅客鉄道㈱東京支社総務部企画室 ,,,,,,,,,
+4-8  NUMBER OF PASSENGERS ON EAST JAPAN RAILWAY COMPANY TRAINS ,,,,,,,,,
+BY STATION (Fiscal Years 2006～2010) ,,,,,,,,,
+Stations are listed according to JR standards. Figures exclude transfers between JR lines. Transit stations are listed under their main line. ,,,,,,,,,
+(In thousands) ,,,,,,,,,
+　　Note:  Lines and stations marked with  a ※ refer to those located in the ku area. ,,,,,,,,,
+　　Source : East Japan Railway Company ,,,,,,,,,

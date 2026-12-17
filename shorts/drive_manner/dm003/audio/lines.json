@@ -34,10 +34,10 @@
   "who": "minase",
   "voice": "Leda",
   "model": "gemini-3.8-flash-tts",
-  "text": "きゃっ！",
-  "tone": "おどろいて、高い声で短く悲鳴（はっきり『きゃあ』と聞こえるように）",
+  "text": "きゃーっ！",
+  "tone": "急に前に割りこまれて、本気でこわがる迫真の悲鳴。高く、はっきり『きゃーっ』と長めに",
   "file": "lines/05_minase.wav",
-  "sec": 0.37
+  "sec": 1.15
  },
  {
   "n": "06b",
@@ -114,10 +114,10 @@
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
-  "text": "待てっ…危ないぞ！",
-  "tone": "あせって、まわりに叫ぶ",
+  "text": "待て待て待てっ！",
+  "tone": "走って追いかけながら、必死に。息を切らして",
   "file": "lines/12_kanamori.wav",
-  "sec": 1.46
+  "sec": 2.55
  },
  {
   "n": "13b",

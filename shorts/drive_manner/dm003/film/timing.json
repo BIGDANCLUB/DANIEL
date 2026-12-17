@@ -215,26 +215,26 @@
     "caption": "事故の件と、／あおりの件、両方うかがいます",
     "highlight": "両方",
     "trim": [
-      27,
-      362
+      1,
+      344
     ],
     "skip": null,
     "n": "17b",
     "start": 37.69,
-    "end": 41.04
+    "end": 41.12
   },
   {
     "who": "kanamori",
     "caption": "りょ、両方…？",
     "highlight": "両方",
     "trim": [
-      26,
-      113
+      0,
+      97
     ],
     "skip": null,
     "n": "17c",
-    "start": 41.28,
-    "end": 42.15
+    "start": 41.36,
+    "end": 42.33
   },
   {
     "who": "kanamori",
@@ -246,7 +246,7 @@
     ],
     "skip": null,
     "n": "18",
-    "start": 42.41,
-    "end": 44.95
+    "start": 42.59,
+    "end": 45.13
   }
 ]

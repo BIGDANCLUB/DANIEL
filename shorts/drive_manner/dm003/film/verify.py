@@ -16,8 +16,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview_v22" if fps == 15 else "final_v22"
-filename = "dm003_" + ("preview_v22" if fps == 15 else "draft3") + ".mp4"
+mode = ".work/preview_v22b" if fps == 15 else "final_v22b"
+filename = "dm003_" + ("preview_v22b" if fps == 15 else "draft4") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -147,13 +147,18 @@ data = subprocess.check_output(
 pcm = np.frombuffer(data, dtype="<f4")
 inputs = np.load(".work/voices.npz")
 corr = []
+voice_intervals = []
 for i, line in enumerate(timing):
     start = round(24000 * line["start"])
     original = inputs[f"arr_{i}"]
-    corr.append(float(np.corrcoef(pcm[start : start + len(original)], original)[0, 1]))
+    end = start + len(original)
+    assert end == round(24000 * line["end"])
+    voice_intervals.append((start / 24000, end / 24000))
+    corr.append(float(np.corrcoef(pcm[start:end], original)[0, 1]))
 assert min(corr) > 0.7, corr
-assert 45 <= duration <= 50 and timing[0]["start"] == 0.2
-tail = duration - timing[-1]["end"]
+first_voice, last_voice = voice_intervals[0][0], voice_intervals[-1][1]
+assert 45 <= duration <= 50 and first_voice == 0.2
+tail = float(v["duration"]) - last_voice
 assert 0 <= tail <= 1.5
 by_name = {s["name"]: s for s in shots}
 by_line = {l["n"]: l for l in timing}
@@ -241,6 +246,7 @@ templates = {
 }
 scores = {key: overlay(f"score{j}", 0, 225) for j, key in enumerate(["sink", "tears"])}
 visible = []
+card_frames = {key: 0 for key in templates}
 signs = {
     "rear": ("rec", 46, 1637),
     "loop": ("rec", 46, 1637),
@@ -374,6 +380,8 @@ for i in range(count):
         },
     )
     visible.append(bool(matches))
+    for key in matches:
+        card_frames[key] += 1
     expected = [scores.get(current, title)] + [templates[key] for key in matches]
     expected.extend(checks.get(i, []))
     for ix, ref in expected:
@@ -412,12 +420,9 @@ def longest(gaps):
     return round(max(b - a for a, b in gaps), 4)
 
 
-max_talk = max(
-    sum(c["start"] <= i / fps < c["end"] for i in range(count)) / fps
-    for c in cards
-    if c["art"].startswith("talk")
-)
-assert first_caption == 0.2 and max_talk <= 2.5
+max_talk = max(n for key, n in card_frames.items() if key.startswith("talk")) / fps
+assert first_caption == first_voice and 0 < min(card_frames.values())
+assert max(card_frames.values()) / fps <= 2.5
 assert max(longest(gaps_100ms), longest(gaps_frames), loop_gap) <= 1.2
 expected_cuts = [int(np.ceil(at * fps - 1e-8)) for at in cuts[1:-1]]
 print(
@@ -485,8 +490,10 @@ result = {
         "maxGapSecAllFrames": longest(gaps_frames),
         "gapsAllFrames": gaps_frames,
         "maxDialogueCardSec": round(max_talk, 4),
+        "framesPerCard": card_frames,
     },
-    "lastVoiceEndSec": timing[-1]["end"],
+    "firstVoiceStartSec": first_voice,
+    "lastVoiceEndSec": last_voice,
     "tailSec": round(tail, 4),
     "meanShotSeconds": round(duration / len(shots), 4),
     "dialogueGaps": len(dialogue),

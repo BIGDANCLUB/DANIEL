@@ -164,39 +164,39 @@
     "art": "talk17ba",
     "caption": "事故の件と、",
     "start": 37.69,
-    "end": 38.73,
+    "end": 38.77,
     "highlight": "事故"
   },
   {
     "n": "17b",
     "art": "talk17bb",
     "caption": "あおりの件、／両方うかがいます",
-    "start": 38.73,
-    "end": 41.04,
+    "start": 38.77,
+    "end": 41.12,
     "highlight": "両方"
   },
   {
     "n": "17c",
     "art": "talk17c",
     "caption": "りょ、両方…？",
-    "start": 41.28,
-    "end": 42.29,
+    "start": 41.36,
+    "end": 42.47,
     "highlight": "両方"
   },
   {
     "n": "18",
     "art": "talk18a",
     "caption": "返す時、",
-    "start": 42.41,
-    "end": 43.76,
+    "start": 42.59,
+    "end": 43.94,
     "highlight": "返す時"
   },
   {
     "n": "18",
     "art": "talk18b",
     "caption": "どうすんだよ…",
-    "start": 43.76,
-    "end": 45.48,
+    "start": 43.94,
+    "end": 45.66,
     "highlight": "どうすんだよ"
   }
 ]

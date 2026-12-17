@@ -12,18 +12,23 @@ function expressions(actor) {
   actor.traverse((o) => {
     if (o.morphTargetDictionary) parts.push(o)
   })
-  return (face, w) => {
+  return (face, w, steadyEyes = false) => {
     const strength = Object.values(w).reduce((a, b) => a + b, 0)
-    for (const o of parts)
-      for (const [key, i] of Object.entries(o.morphTargetDictionary)) {
+    for (const o of parts) {
+      // Keep Kanamori's startled eyes and brows independent of each vowel.
+      const keys = o.morphTargetDictionary
+      const lids = keys.blinkLeft != null || keys.blinkRight != null
+      const weight = steadyEyes && keys.aa == null ? (lids ? 1 - face.blink : 1) : 1 - 0.61 * strength
+      for (const [key, i] of Object.entries(keys)) {
         if (['seatDrape', 'wheelGrip', 'spoonHold'].includes(key)) continue
         o.morphTargetInfluences[i] =
           w[key] ??
           (key.startsWith('blink')
             ? face.blink
             : (face[key] || 0) *
-              (['sad', 'angry', 'surprised', 'happy'].includes(key) ? 1 - 0.61 * strength : 1))
+              (['sad', 'angry', 'surprised', 'happy'].includes(key) ? weight : 1))
       }
+    }
   }
 }
 export function cast(q, poses, mouth, scene, shot, patrol, police) {
@@ -37,6 +42,21 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   const bone = (k) => K.getObjectByName(k)
   const kanFace = expressions(K),
     minFace = expressions(M)
+  // Brow poses follow a curved forehead. A straight blend between the
+  // lowered and raised poses cuts through it, so lift the arc midway.
+  let brow
+  K.traverse((o) => {
+    if (o.isMesh && /Eyebrows/.test(o.name)) brow = o.geometry.attributes.position
+  })
+  const restBrow = brow.clone()
+  let lastLift = 0
+  function archBrow(raise) {
+    const lift = 0.006 * 4 * raise * (1 - raise)
+    if (lift === lastLift) return
+    lastLift = lift
+    for (let i = 0; i < brow.count; i++) brow.setZ(i, restBrow.getZ(i) + lift)
+    brow.needsUpdate = true
+  }
   const cell = phone()
   K.add(cell)
   const seat = K.position.clone()
@@ -121,6 +141,7 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   return (n, t, u) => {
     const is = (...names) => names.includes(n)
     officerPose(n, t)
+    const shock = is('startle') ? S(0, 0.17, u) : 0
     const responding = is('arrive', 'question', 'officer', 'startle')
     const outside =
       responding ||
@@ -265,7 +286,6 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         for (const s of ['left', 'right'])
           bone(s + 'Shoulder').rotation.z += (s === 'left' ? -1 : 1) * 0.13 * drop
         if (responding) {
-          const shock = is('startle') ? S(0, 0.17, u) : 0
           const listening = is('arrive') ? S(0.05, 0.62, u) : 1
           yaw = 0.42 - 0.48 * listening
           spine.rotation.x = 0.13 * (1 - listening) - 0.087 * shock
@@ -274,7 +294,8 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
             -0.06,
             -0.045 + 0.095 * shock,
           )
-          face.lookDown = 0.21 + 0.1 * shock
+          face.lookDown = 0.21 * (1 - shock)
+          face.lookUp = 0.58 * shock
           face.sad = 0.69 * (1 - shock)
           face.surprised = 0.15 + 0.85 * shock
           face.blink = is('startle') ? 0 : blink(u, 0.32)
@@ -310,9 +331,10 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         obj.rotation.x = -PI / 2 + 0.07486
       }
     }
+    archBrow(shock)
     const vowels = lips('kanamori', t)
     if (is('startle')) vowels.oh += 0.18 * S(0.75, 0.95, u)
-    kanFace(face, vowels)
+    kanFace(face, vowels, is('turn', 'step', 'startle'))
     if (is('tears')) {
       // Blend the lids into the closed pose instead of adding two shapes.
       // Keep the sorrowful eyebrows and mouth at their own weights.

@@ -175,12 +175,12 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
     )
     const cry = lips('minase', t)
     if (is('brake')) {
-      const open = S(0.01, 0.13, u) - S(0.72, 0.91, u)
-      cry.aa = Math.max(cry.aa, 0.25 + 0.75 * open)
+      const open = S(0, 0.09, u) - S(0.78, 0.93, u)
+      cry.aa = Math.max(cry.aa, 0.25 + 0.98 * open)
     }
     minFace(
       {
-        surprised: is('calm') ? 0.08 : is('brake') ? 1 : 0.65 + notice * 0.32,
+        surprised: is('calm') ? 0.08 : is('brake') ? 1 + 0.32 * panic : 0.65 + notice * 0.32,
         sad: is('help', 'glance') ? 0.42 : 0,
         lookUp: gaze,
         lookLeft: gaze + 0.8 * check,

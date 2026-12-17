@@ -16,8 +16,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview_v23" if fps == 15 else "final_v23"
-filename = "dm003_" + ("preview_v23" if fps == 15 else "draft5") + ".mp4"
+mode = ".work/preview_v23b" if fps == 15 else "final_v23b"
+filename = "dm003_" + ("preview_v23b" if fps == 15 else "draft6") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -266,16 +266,20 @@ for s in shots:
 positions = json.loads((directory / "stage.json").read_text())
 assert positions["count"] == count and positions["fps"] == fps
 assert positions["firstContactSec"] == by_line["13b"]["start"]
+contact = round(positions["firstContactSec"] * fps)
+assert positions["firstContactSec"] == contact / fps
+assert [c["start"] for c in cards if c["art"] == "talk13b"] == [contact / fps]
 run = positions["chase"]
 assert run["stoppedAt"] < positions["firstContactSec"] < by_name["impact"]["end"]
+assert contact - round(run["stoppedAt"] * fps) == round(0.60 * fps)
 assert 3.8 <= run["frames"] / fps <= 4.5
 fx = json.loads(Path(".work/sound.json").read_text())["events"]
 assert [t for t, name in fx if name == "impact"] == [by_line["13b"]["start"]]
-steps = [t for t, name in fx if name == "step" and t >= by_name["chase"]["start"]]
-assert len(steps) == run["landings"] and abs(steps[-1] - run["stoppedAt"]) < 1 / fps
 assert [c["start"] for c in cards if c["art"] == "hit"] == [
     t for t, name in fx if name == "impact"
 ]
+steps = [t for t, name in fx if name == "step" and t >= by_name["chase"]["start"]]
+assert len(steps) == run["landings"] and abs(steps[-1] - run["stoppedAt"]) < 1 / fps
 assert [t for t, name in fx if name == "siren"] == [by_name["arrive"]["start"]]
 assert [c["start"] for c in cards if c["n"] == "17b"] == [
     by_name[k]["start"] for k in ("question", "officer")
@@ -313,6 +317,8 @@ for shot in shots:
 # Include the exact first frame of every card, in addition to shot boundaries.
 for c in cards:
     pick[int(np.ceil(c["start"] * fps - 1e-8))] = c["art"]
+for i in (contact - 1, contact, contact + 1):
+    pick[i] = "impact"
 cap = cv2.VideoCapture(str(film))
 # Same picture window as the reference scan. Exclude phone UI and titles.
 measurements = []
@@ -399,8 +405,9 @@ for i in range(count):
     min_std = min(min_std, y[171:370].std())
     if current in ("chase", "impact"):
         # All frames in order, including the frames between the wide samples.
-        x = 424 if current == "chase" else 315
-        feet = rgb[1248:1920, x : x + 648]
+        scale = rgb.shape[1] / 1080
+        x = round((424 if current == "chase" else 315) * scale)
+        feet = rgb[round(1248 * scale) :, x : x + round(648 * scale)]
         feet = cv2.resize(feet, (162, 168), interpolation=cv2.INTER_AREA)
         footprints.append((Image.fromarray(feet[:, :, ::-1]), i))
     if i in pick:

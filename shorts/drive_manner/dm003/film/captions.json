@@ -107,96 +107,96 @@
     "n": "12",
     "art": "talk12",
     "caption": "待て待て待てっ！",
-    "start": 23.7,
-    "end": 26.11,
+    "start": 23.61,
+    "end": 26.02,
     "highlight": "待てっ"
   },
   {
     "n": "13b",
     "art": "talk13b",
     "caption": "あぁぁ…！",
-    "start": 26.29,
-    "end": 27.56,
+    "start": 26.2,
+    "end": 27.47,
     "highlight": "あぁぁ"
   },
   {
     "n": "13b",
     "art": "hit",
     "caption": "ゴンッ！",
-    "start": 26.29,
-    "end": 26.97,
+    "start": 26.2,
+    "end": 26.88,
     "highlight": ""
   },
   {
     "n": "15",
     "art": "talk15",
     "caption": "ガードレールに／当てました…",
-    "start": 28.67,
-    "end": 31.04,
+    "start": 28.58,
+    "end": 30.95,
     "highlight": "ガードレール"
   },
   {
     "n": "16",
     "art": "talk16",
     "caption": "俺の…／残クレが…",
-    "start": 31.31,
-    "end": 33.4,
+    "start": 31.22,
+    "end": 33.31,
     "highlight": "残クレ"
   },
   {
     "n": "17",
     "art": "talk17a",
     "caption": "あおりも割りこみも、",
-    "start": 33.68,
-    "end": 35.13,
+    "start": 33.59,
+    "end": 35.04,
     "highlight": "割りこみ"
   },
   {
     "n": "17",
     "art": "talk17b",
     "caption": "ドラレコに映ってます",
-    "start": 35.13,
-    "end": 37.2,
+    "start": 35.04,
+    "end": 37.11,
     "highlight": "ドラレコ"
   },
   {
     "n": "17b",
     "art": "talk17ba",
     "caption": "事故の件と、",
-    "start": 38.28,
-    "end": 39.36,
+    "start": 38.19,
+    "end": 39.27,
     "highlight": "事故"
   },
   {
     "n": "17b",
     "art": "talk17bb",
     "caption": "あおりの件、／両方うかがいます",
-    "start": 39.36,
-    "end": 41.71,
+    "start": 39.27,
+    "end": 41.62,
     "highlight": "両方"
   },
   {
     "n": "17c",
     "art": "talk17c",
     "caption": "りょ、両方…？",
-    "start": 41.95,
-    "end": 43.06,
+    "start": 41.86,
+    "end": 42.97,
     "highlight": "両方"
   },
   {
     "n": "18",
     "art": "talk18a",
     "caption": "返す時、",
-    "start": 43.18,
-    "end": 44.53,
+    "start": 43.09,
+    "end": 44.44,
     "highlight": "返す時"
   },
   {
     "n": "18",
     "art": "talk18b",
     "caption": "どうすんだよ…",
-    "start": 44.53,
-    "end": 46.25,
+    "start": 44.44,
+    "end": 46.16,
     "highlight": "どうすんだよ"
   }
 ]

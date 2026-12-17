@@ -158,8 +158,8 @@
       110
     ],
     "n": "12",
-    "start": 23.7,
-    "end": 26.11
+    "start": 23.61,
+    "end": 26.02
   },
   {
     "who": "kanamori",
@@ -171,8 +171,8 @@
     ],
     "skip": null,
     "n": "13b",
-    "start": 26.29,
-    "end": 27.32
+    "start": 26.2,
+    "end": 27.23
   },
   {
     "who": "kanamori",
@@ -184,8 +184,8 @@
     ],
     "skip": null,
     "n": "15",
-    "start": 28.67,
-    "end": 31.04
+    "start": 28.58,
+    "end": 30.95
   },
   {
     "who": "kanamori",
@@ -197,8 +197,8 @@
     ],
     "skip": null,
     "n": "16",
-    "start": 31.31,
-    "end": 33.4
+    "start": 31.22,
+    "end": 33.31
   },
   {
     "who": "minase",
@@ -210,8 +210,8 @@
     ],
     "skip": null,
     "n": "17",
-    "start": 33.68,
-    "end": 36.53
+    "start": 33.59,
+    "end": 36.44
   },
   {
     "who": "police",
@@ -223,8 +223,8 @@
     ],
     "skip": null,
     "n": "17b",
-    "start": 38.28,
-    "end": 41.71
+    "start": 38.19,
+    "end": 41.62
   },
   {
     "who": "kanamori",
@@ -236,8 +236,8 @@
     ],
     "skip": null,
     "n": "17c",
-    "start": 41.95,
-    "end": 42.92
+    "start": 41.86,
+    "end": 42.83
   },
   {
     "who": "kanamori",
@@ -249,7 +249,7 @@
     ],
     "skip": null,
     "n": "18",
-    "start": 43.18,
-    "end": 45.72
+    "start": 43.09,
+    "end": 45.63
   }
 ]

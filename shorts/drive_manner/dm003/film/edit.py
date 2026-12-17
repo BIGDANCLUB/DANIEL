@@ -3,6 +3,7 @@
 import json
 import wave
 from itertools import pairwise
+from math import gcd
 from pathlib import Path
 
 import numpy as np
@@ -220,15 +221,22 @@ dialogue(8, "Iapproach", gap=23)
 dialogue("8b", "Mlock Mdial", [0.46], gap=19, hold=10)
 dialogue(9, "Fhelp")
 dialogue(10, "Ibehind Wempty", [0.5], gap=22)
-# Cut from the turn into motion under the end of #11. One continuous
-# run clock spans the tracking shot and the view over his shoulder.
-lead = say(11, gap=28)
-cut(11, "Fturn", lead - 101)
-run = say(12, pad=101, gap=18)
-cut(12, "Wchase", run - 120)
-hit = clock + 120
-say("13b", pad=120, hold=24)
-cut(13, "Himpact", 188)
+# The 100 Hz edit, 15 fps preview and 30 fps final share a frame every
+# 20 ticks. Fit the pause before #12 (11..30 ticks) to that grid so the
+# voice, metal strike, cards and physical contact start at the same instant.
+grid = 100 // gcd(100, 15, 30)
+end11 = clock + say(11, gap=0)
+before_hit = len(rows["12"]["mouth"]) + 18
+earliest = end11 + 11 + before_hit
+hit = earliest + (-earliest) % grid
+
+# Work back from contact: ten 0.30 s strides, then 0.60 s standing still.
+# Keep the run continuous across the switch to the wide shot.
+cut(11, "Fturn", hit - 360 - clock)
+say(12, pad=hit - before_hit - clock)
+cut(12, "Wchase", hit - 120 - clock)
+say("13b", pad=hit - clock, hold=24)
+cut(13, "Himpact", hit + 68 - clock)
 card("13b", "hit", "ゴンッ！", hit, clock)
 cut(14, "Mcrease", 80)
 cut(15, "Mreport", 90)

@@ -40,7 +40,7 @@ const frames =
       ? shots.map((s) => Math.round((s.start + (s.end - s.start) * 0.58) * fps))
       : Array.from({ length: Math.round(shots.at(-1).end * fps) }, (_, i) => i)
 const todo = proof || process.env.REDRAW === '1' ? frames : frames.filter((i) => !fs.existsSync(name(i)))
-if (!todo.length) process.exit()
+if (!todo.length && fs.existsSync(dir + '/stage.json')) process.exit()
 const lib = '../../cpp_avatar/staff/.cache/node_modules/'
 const pageHTML =
   '<script type="importmap">' +

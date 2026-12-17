@@ -40,16 +40,16 @@
   },
   {
     "who": "minase",
-    "caption": "きゃっ！",
-    "highlight": "きゃっ",
+    "caption": "きゃーっ！",
+    "highlight": "きゃーっ",
     "trim": [
       0,
-      34
+      111
     ],
     "skip": null,
     "n": "5",
     "start": 6.34,
-    "end": 6.68
+    "end": 7.45
   },
   {
     "who": "kanamori",
@@ -64,8 +64,8 @@
       73
     ],
     "n": "6b",
-    "start": 7.68,
-    "end": 9.09
+    "start": 8.38,
+    "end": 9.79
   },
   {
     "who": "kanamori",
@@ -77,8 +77,8 @@
     ],
     "skip": null,
     "n": "7",
-    "start": 9.84,
-    "end": 11.23
+    "start": 10.54,
+    "end": 11.93
   },
   {
     "who": "kanamori",
@@ -90,8 +90,8 @@
     ],
     "skip": null,
     "n": "8",
-    "start": 12.81,
-    "end": 14.12
+    "start": 13.51,
+    "end": 14.82
   },
   {
     "who": "minase",
@@ -103,8 +103,8 @@
     ],
     "skip": null,
     "n": "8b",
-    "start": 14.35,
-    "end": 15.7
+    "start": 15.05,
+    "end": 16.4
   },
   {
     "who": "minase",
@@ -116,8 +116,8 @@
     ],
     "skip": null,
     "n": "9",
-    "start": 15.89,
-    "end": 17.97
+    "start": 16.59,
+    "end": 18.67
   },
   {
     "who": "minase",
@@ -129,8 +129,8 @@
     ],
     "skip": null,
     "n": "10",
-    "start": 18.23,
-    "end": 20.07
+    "start": 18.93,
+    "end": 20.77
   },
   {
     "who": "kanamori",
@@ -142,21 +142,24 @@
     ],
     "skip": null,
     "n": "11",
-    "start": 20.29,
-    "end": 22.23
+    "start": 20.99,
+    "end": 22.93
   },
   {
     "who": "kanamori",
-    "caption": "待てっ…／危ないぞ！",
-    "highlight": "危ないぞ",
+    "caption": "待て待て待てっ！",
+    "highlight": "待てっ",
     "trim": [
-      6,
-      143
+      2,
+      253
     ],
-    "skip": null,
+    "skip": [
+      100,
+      110
+    ],
     "n": "12",
-    "start": 22.51,
-    "end": 23.88
+    "start": 23.21,
+    "end": 25.62
   },
   {
     "who": "kanamori",
@@ -168,8 +171,8 @@
     ],
     "skip": null,
     "n": "13b",
-    "start": 24.68,
-    "end": 25.71
+    "start": 25.8,
+    "end": 26.83
   },
   {
     "who": "kanamori",
@@ -181,8 +184,8 @@
     ],
     "skip": null,
     "n": "15",
-    "start": 28.08,
-    "end": 30.45
+    "start": 28.18,
+    "end": 30.55
   },
   {
     "who": "kanamori",
@@ -194,8 +197,8 @@
     ],
     "skip": null,
     "n": "16",
-    "start": 30.72,
-    "end": 32.81
+    "start": 30.82,
+    "end": 32.91
   },
   {
     "who": "minase",
@@ -207,8 +210,8 @@
     ],
     "skip": null,
     "n": "17",
-    "start": 33.09,
-    "end": 35.94
+    "start": 33.19,
+    "end": 36.04
   },
   {
     "who": "police",
@@ -220,8 +223,8 @@
     ],
     "skip": null,
     "n": "17b",
-    "start": 37.69,
-    "end": 41.12
+    "start": 37.79,
+    "end": 41.22
   },
   {
     "who": "kanamori",
@@ -233,8 +236,8 @@
     ],
     "skip": null,
     "n": "17c",
-    "start": 41.36,
-    "end": 42.33
+    "start": 41.46,
+    "end": 42.43
   },
   {
     "who": "kanamori",
@@ -246,7 +249,7 @@
     ],
     "skip": null,
     "n": "18",
-    "start": 42.59,
-    "end": 45.13
+    "start": 42.69,
+    "end": 45.23
   }
 ]

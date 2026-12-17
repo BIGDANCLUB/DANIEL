@@ -1,3 +1,4 @@
+import { pavement, pursue } from './chase.mjs'
 import * as T from 'three'
 const V = (...p) => new T.Vector3(...p),
   Q = () => new T.Quaternion()
@@ -25,8 +26,7 @@ function expressions(actor) {
           w[key] ??
           (key.startsWith('blink')
             ? face.blink
-            : (face[key] || 0) *
-              (['sad', 'angry', 'surprised', 'happy'].includes(key) ? weight : 1))
+            : (face[key] || 0) * (['sad', 'angry', 'surprised', 'happy'].includes(key) ? weight : 1))
       }
     }
   }
@@ -151,7 +151,8 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         'approach',
         'behind',
         'turn',
-        'step',
+        'chase',
+        'impact',
         'report',
         'safe',
         'call',
@@ -160,6 +161,7 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         'tears',
         'record',
       )
+    const chasing = is('chase', 'impact')
     const sidewalk = responding || is('report', 'safe', 'call', 'loss', 'sink', 'tears', 'record')
     const gaze = is('glance') ? S(0, 0.21, u) - S(0.38, 0.66, u) : 0
     const panic = is('brake') ? sin(PI * u) : 0
@@ -171,6 +173,11 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
       0.42 * gaze + 0.32 * check - 0.16 * notice,
       0.038 - 0.044 * gaze,
     )
+    const cry = lips('minase', t)
+    if (is('brake')) {
+      const open = S(0.01, 0.13, u) - S(0.72, 0.91, u)
+      cry.aa = Math.max(cry.aa, 0.25 + 0.75 * open)
+    }
     minFace(
       {
         surprised: is('calm') ? 0.08 : is('brake') ? 1 : 0.65 + notice * 0.32,
@@ -178,9 +185,10 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         lookUp: gaze,
         lookLeft: gaze + 0.8 * check,
         lookDown: check,
-        blink: blink(u, is('brake') ? 0.87 : 0.78),
+        blink: is('brake') ? 0 : blink(u, 0.78),
       },
-      lips('minase', t),
+      cry,
+      is('brake'),
     )
     ;(outside ? scene : q.kanamori).add(K)
     belt.visible = !outside
@@ -227,6 +235,8 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         head.rotation.x = 0.12 + beat
       }
       if (is('turn')) {
+        x = -4.91
+        z = -13.21
         const turn = S(0.13, 0.84, u)
         yaw = PI - 0.22 - 2.65 * turn
         head.rotation.set(-0.085 + beat, -0.72 * (S(0.03, 0.31, u) - S(0.53, 0.92, u)), 0.085)
@@ -234,31 +244,13 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         face.angry = 0
         face.surprised = 1
       }
-      if (is('step')) {
-        const step = S(0.025, 0.38, u)
-        yaw = 0.27 - 0.14 * step
-        x += 0.09 * step
-        z += 0.4 * step
-        spine.rotation.x = 0.19 * sin(step * PI) + 0.045
-        head.rotation.set(-0.052 + beat, 0.39 * sin(2 * PI * u), 0.04)
-        face.angry = 0.08
-        face.surprised = 0.94
-        swing = -0.87 * step
-        lift = 0.035 * step
-        bone('rightUpperArm').rotation.x -= 0.34 * S(0.25, 0.55, u)
-      }
       for (const [s, sign] of [
         ['left', 1],
         ['right', -1],
       ]) {
-        if (is('foot', 'approach', 'step')) {
-          let knee = is('step')
-            ? sign > 0
-              ? 0.66 * sin(PI * S(0, 0.4, u))
-              : 0
-            : 0.64 * Math.max(0, -sign * cos((u + (is('foot') ? 0 : 1)) * PI * 2.55))
-          bone(s + 'UpperLeg').rotation.x =
-            0.4 * swing * sign - 0.45 * knee + (is('step') ? -0.08 * S(0.025, 0.38, u) : 0)
+        if (is('foot', 'approach')) {
+          const knee = 0.64 * Math.max(0, -sign * cos((u + (is('foot') ? 0 : 1)) * PI * 2.55))
+          bone(s + 'UpperLeg').rotation.x = 0.4 * swing * sign - 0.45 * knee
           bone(s + 'LowerLeg').rotation.x = knee
           bone(s + 'Foot').rotation.x = -0.4 * swing * sign - 0.55 * knee - 0.075 * cos(yaw)
           bone(s + 'UpperArm').rotation.x -= 0.34 * swing * sign
@@ -305,10 +297,22 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
           call()
         }
       }
-      const ground = q.terrain.height(z) + (sidewalk ? 0.14 : 0)
-      K.position.set(x, ground + 0.006 + lift, z)
-      K.rotation.y = yaw
-      if (is('foot', 'step', 'exit', 'approach')) {
+      const level = chasing
+        ? (at) => pavement(q.terrain, at)
+        : (at) => q.terrain.height(at) + (sidewalk || is('turn') ? 0.14 : 0)
+      if (chasing) {
+        pursue(K, bone, q.terrain, t - shot.chase.start)
+        x = K.position.x
+        z = K.position.z
+        face.surprised = 1
+        face.angry = face.blink = 0
+      }
+      const ground = level(z)
+      if (!chasing) {
+        K.position.set(x, ground + 0.006 + lift, z)
+        K.rotation.y = yaw
+      }
+      if (is('foot', 'exit', 'approach')) {
         K.updateMatrixWorld(true)
         const p = V()
         let floor = Infinity
@@ -324,17 +328,19 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         K.position.y += 0.003 - floor
       }
       shade.position.set(x, ground + 0.009, z)
-      shade.rotation.x = -PI / 2 + 0.07486
+      const slope = (at) => (chasing ? Math.atan((level(at - 0.1) - level(at + 0.1)) / 0.2) : 0.07486)
+      shade.rotation.x = -PI / 2 + slope(z)
       for (const [name, obj] of feet) {
         const pos = bone(name).getWorldPosition(V())
-        obj.position.set(pos.x, q.terrain.height(pos.z) + (sidewalk ? 0.14 : 0) + 0.014, pos.z)
-        obj.rotation.x = -PI / 2 + 0.07486
+        obj.position.set(pos.x, level(pos.z) + 0.014, pos.z)
+        obj.rotation.x = -PI / 2 + slope(pos.z)
+        obj.material.opacity = chasing ? 0.87 * (1 - S(0.1, 0.42, pos.y - level(pos.z))) : 0.87
       }
     }
     archBrow(shock)
     const vowels = lips('kanamori', t)
     if (is('startle')) vowels.oh += 0.18 * S(0.75, 0.95, u)
-    kanFace(face, vowels, is('turn', 'step', 'startle'))
+    kanFace(face, vowels, chasing || is('turn', 'startle'))
     if (is('tears')) {
       // Blend the lids into the closed pose instead of adding two shapes.
       // Keep the sorrowful eyebrows and mouth at their own weights.

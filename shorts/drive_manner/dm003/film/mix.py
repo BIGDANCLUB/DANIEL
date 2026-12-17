@@ -201,8 +201,8 @@ def cue(key, pos, kind, level, length=None, pan=0, pitch=1):
 for name in ["rear", "mirror", "cutin", "grade"]:
     cue(name, 0, "roll", 0.036 if name != "grade" else 0.024)
     cue(name, 0, "engine", 0.019, pitch=0.97)
-for name in ["anger", "glance", "approach", "empty", "crossing", "loop"]:
-    cue(name, 0, "roll", 0.02 if name != "crossing" else 0.039)
+for name in ["anger", "glance", "approach", "empty", "chase", "loop"]:
+    cue(name, 0, "roll", 0.02 if name != "chase" else 0.039)
 cue("rear", 0.33, "tread", 0.044, 0.16)
 cue("rear", 0.68, "tread", 0.029, 0.12, pitch=0.87)
 cue("cutin", 0.02, "whoosh", 0.039, 1.06, pan=0.24)
@@ -219,7 +219,6 @@ cue("exit", 0.55, "step", 0.083, 0.28)
 for name, positions in [
     ("foot", [0.06, 0.49, 0.88]),
     ("approach", [0.18, 0.54, 0.87]),
-    ("step", [0.31]),
 ]:
     for i, p in enumerate(positions):
         cue(
@@ -237,9 +236,21 @@ cue("dial", 0.05, "click", 0.06, 0.08)
 cue("dial", 0.21, "ring", 0.029, 0.57)
 cue("empty", 0.29, "tread", 0.051, 0.13, pitch=0.85)
 cue("turn", 0.18, "whoosh", 0.03, 0.61)
-cue("crossing", 0.39, "tread", 0.047, 0.14, pitch=0.9)
-cue("impact", 0, "roll", 0.042, 0.69)
-sound(shots["impact"]["start"] + 0.70, 2.22, "impact", 0.279)
+# One footfall per landing, including the short last stride. No running
+# sounds under the crash. The cry and the metal attack share a sample.
+for i in range(11):
+    sound(
+        shots["chase"]["start"] + 0.30 * i,
+        0.19,
+        "step",
+        0.060 if i < 9 else 0.079,
+        pan=0.12,
+        pitch=1 - 0.11 * (i % 2),
+    )
+hit = next(line["start"] for line in lines if line["n"] == "13b")
+cue("chase", 0.39, "tread", 0.047, 0.14, pitch=0.9)
+cue("impact", 0, "roll", 0.042, hit - shots["impact"]["start"])
+sound(hit, 2.22, "impact", 0.209)
 cue("crease", 0.39, "bird", 0.009, 0.21, pan=-0.33)
 cue("report", 0.03, "ring", 0.041, 0.72)
 cue("loss", 0.37, "bird", 0.01, 0.22, pan=0.27, pitch=0.92)

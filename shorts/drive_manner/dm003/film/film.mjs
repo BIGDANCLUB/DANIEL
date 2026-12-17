@@ -48,6 +48,7 @@ export async function build(w, fps) {
     ['title', 'score0', 'score1', 'rec', 'tel', ...cards.map((c) => c.art)].map(art),
   )
   const { van, kei, road, motion } = q
+  const hit = cards.find((c) => c.art === 'hit').start
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
@@ -103,15 +104,14 @@ export async function build(w, fps) {
       if (is('foot')) elapsed = 0.1 + 0.64 * u
       if (is('approach', 'lock', 'dial', 'help'))
         elapsed = 0.74 + (0.06 * (t - shot.approach.start)) / (shot.behind.start - shot.approach.start)
-      if (is('behind', 'empty', 'turn', 'step', 'crossing'))
-        elapsed =
-          0.8 +
-          ((motion.impact - 1.5) * (t - shot.behind.start)) / (shot.impact.start - shot.behind.start)
-      if (is('impact')) elapsed = motion.impact - 0.7 + (t - shot.impact.start)
+      if (is('behind', 'empty', 'turn', 'chase', 'impact')) {
+        const rate = (motion.impact - 0.8) / (hit - shot.behind.start)
+        elapsed = motion.impact + (t - hit) * (t < hit ? rate : 1)
+      }
       p = motion.sample(elapsed)
       if (is('exit')) p.door = 0.945 * S(-0.45, 0.16, u)
     }
-    if (is('crossing', 'impact', 'crease')) p.showKei = false
+    if (is('chase', 'impact', 'crease')) p.showKei = false
     if (is('rear', 'loop', 'cutin', 'lock')) p.keiDriver = false
     q.pose(p)
     if (is('cutin')) van.rotation.y = 0.235 * (1 - S(0.08, 0.68, u))
@@ -119,7 +119,8 @@ export async function build(w, fps) {
     for (const [m, a] of glass)
       m.opacity = is('rear', 'mirror', 'empty', 'approach', 'behind', 'turn', 'exit') ? 0.126 : a
     for (const o of road.getObjectByName('World').children)
-      if (/^(West|Convex0|PedestrianRailR)/.test(o.name)) o.visible = !is('grade')
+      if (/^(West|Convex0|PedestrianRailR)/.test(o.name))
+        o.visible = !is('grade') && !(is('chase', 'impact') && o.name.startsWith('West'))
     const arriving = is('arrive')
     patrol.visible = t >= shot.arrive.start && !is('loop')
     if (patrol.visible) {
@@ -173,7 +174,7 @@ export async function build(w, fps) {
       case 'glance':
         return interior([0.136, 1.283, 0.576], [-0.35, 1.248, 0.038], 53, 0.58)
       case 'brake':
-        return interior([0.23, 1.21, 0.68], [-0.323, 1.133, 0.15], 66, 0.52)
+        return interior([-0.21, 1.227, 0.65], [-0.338, 1.16, 0.086], 63, 0.55)
       case 'grade':
         return view(
           [-13.53, 3.48, -13.51],
@@ -206,19 +207,31 @@ export async function build(w, fps) {
       case 'empty':
         return view([-2.76, 2.17, -9.67], [1.09, 1.29, -7.84], 60, 0.57, [van], 11)
       case 'turn':
-        return close([2.31, 2.43, -13.43], [0.46, 2.303, -13.84], 42, 0.59)
-      case 'step':
-        return view([-1.78, 1.61, -10.84], [0.5, 1.903, -13.54], 49, 0.57, people, 10)
-      case 'crossing':
-        return view([-2.34, 15.28, -7.22], [0.91, 0.32, 1.07], 58, 0.51, [van], 29)
+        return close([-3.06, 2.52, -12.8], [-4.91, 2.396, -13.21], 42, 0.59)
+      case 'chase': {
+        const z = K.position.z,
+          y = q.terrain.height(z)
+        return view(
+          [-6.55, y + 2.02, z - 3.12],
+          [-4.4, y + 1.09, z],
+          49,
+          0.57,
+          [...people, van],
+          23,
+          false,
+          1,
+        )
+      }
       case 'impact':
         return view(
-          [-4.68, 8.41, -0.69],
-          [1.26, 0.38, 5.05],
-          54,
-          0.54,
-          [van, road.getObjectByName('WBeam')],
-          25,
+          [-7.36, 4.83, -7.22],
+          [-3.67, 1.2, -1.64],
+          56,
+          0.53,
+          [van, ...people, road.getObjectByName('WBeam')],
+          26,
+          false,
+          1 + 0.055 * u,
         )
       case 'crease':
         return view([0.64, 1.24, 8.34], [1.673, 0.556, 7.615], 58, 0.5, [], 6, true, 1 + 0.1 * u)
@@ -267,7 +280,7 @@ export async function build(w, fps) {
     if (!initial && cached !== n && t > first) frame(first, true)
     const { e, a, fov, cy, dyn, span, blur, zoom } = stage(n, t, u)
     if (['anger', 'glance', 'brake'].includes(n)) dyn.push(road)
-    const fresh = cached !== n
+    const fresh = cached !== n || ['chase', 'impact'].includes(n)
     if (fresh) {
       cam.position.copy(e)
       cam.lookAt(a)
@@ -335,10 +348,14 @@ export async function build(w, fps) {
       ctx.restore()
     }
     if (n === 'report' || n === 'safe') ctx.drawImage(tel, 53, 1489)
-    const i = cards.findIndex((c) => c.start <= t && t < c.end)
-    if (i >= 0) {
+    for (const [i, c] of cards.entries()) {
+      if (t < c.start || t >= c.end) continue
       const im = subs[i]
-      ctx.drawImage(im, (1080 - im.width) / 2, cards[i].art.startsWith('talk') ? 450 : 612)
+      ctx.drawImage(
+        im,
+        (1080 - im.width) / 2,
+        c.art.startsWith('talk') ? 450 : c.art === 'hit' ? 1110 : 612,
+      )
     }
     ctx.restore()
     return canvas.toDataURL('image/jpeg', 0.975).split(',')[1]

@@ -1,7 +1,10 @@
 """Compile the approved script and current WAVs into one clock, in centiseconds."""
 
+import json
+import wave
+from itertools import pairwise
 from pathlib import Path
-import json, wave
+
 import numpy as np
 
 work = Path(".work")
@@ -13,7 +16,7 @@ script = Path("../script_v2.md").read_text()
 readings = """おっせぇ - おっせえな
 近い - えっちかい
 どけ どけって どけって/いってんだよ
-きゃっ - きゃあっ
+きゃーっ - きゃああっ
 赤 - ちっあかかよ
 話 ちょっと ちょっと/はなしつけてやる
 降りろ - おいおりろよ
@@ -21,7 +24,7 @@ readings = """おっせぇ - おっせえな
 あおられて もしもし、 もしもし/あおられてます
 動いてる 車が勝手に くるまがかってに/うごいてる
 うそだろ は？… は/うそだろ
-危ないぞ 待てっ… まてっ/あぶないぞ
+待てっ - まてまてまてっ
 あぁぁ - あああ
 ガードレール ガードレールに があどれえるに/あてました
 残クレ 俺の… おれの/ざんくれが
@@ -50,6 +53,7 @@ def reading(s):
 # The v2.1 addendum assigns these lines outside the original table.
 extra = {"6b": "金森", "8b": "水無瀬", "13b": "金森"}
 changes = script.split("## v2.1 の変更")[1]
+v23 = script.split("## v2.3 の変更")[1]
 rows = {}
 samples = []
 for line, spec in zip(lines, readings, strict=True):
@@ -57,7 +61,10 @@ for line, spec in zip(lines, readings, strict=True):
     title, prefix, kana_text = spec.split()
     text = line["text"]
     person = {"kanamori": "金森", "police": "警察官", "minase": "水無瀬"}[line["who"]]
-    if n in extra:
+    if n in ("5", "12"):
+        revision = next(x for x in v23.splitlines() if x.startswith(f"- #{n} "))
+        assert person in revision and f"「{text}」" in revision
+    elif n in extra:
         assert person == extra[n] and f"「{text}」（{line['n']}）" in changes
     else:
         assert next(x for x in script.splitlines() if x.startswith(f"| {n} |")).split(
@@ -75,15 +82,23 @@ for line, spec in zip(lines, readings, strict=True):
         raise ValueError(f"#{n} の WAV に声が見つかりません")
     a, b = int(active[0]), int(active[-1]) + 1
     data = np.pad(x[a * 240 : b * 240], (0, max(0, b * 240 - len(x))))
-    # Shorten only the silent pause after the tongue click, without retiming speech.
+    # Remove quiet samples only, without changing the speed of speech.
     pause = None
     if n == "6b":
-        quiet = [(i, j) for i, j in zip(active, active[1:]) if j - i > 45]
+        quiet = [(i, j) for i, j in pairwise(active) if j - i > 45]
         if quiet:
             i, j = max(quiet, key=lambda pair: pair[1] - pair[0])
             lo, hi = int(i) + 10, int(j) - 9
             pause = [lo, hi]
             data = np.concatenate((data[: (lo - a) * 240], data[(hi - a) * 240 :]))
+    if n == "12" and b - a > 250:
+        # Trim the middle of the longest quiet stretch, preserving both breaths.
+        i, j = max(pairwise(active), key=lambda pair: pair[1] - pair[0])
+        remove = b - a - 241
+        assert j - i > remove + 10
+        lo = int(i + j - remove) // 2
+        pause = [lo, lo + remove]
+        data = np.concatenate((data[: (lo - a) * 240], data[(lo + remove - a) * 240 :]))
     v = np.sqrt(np.mean(data.reshape(-1, 240) ** 2, axis=1))
     data[:48] *= np.linspace(0, 1, 48)
     data[-48:] *= np.linspace(1, 0, 48)
@@ -99,7 +114,7 @@ for line, spec in zip(lines, readings, strict=True):
         target = round(len(v) * first / len(phon))
         pauses = [
             (int(i + j) // 2 - a)
-            for i, j in zip(active, active[1:])
+            for i, j in pairwise(active)
             if j - i >= 6 and abs((i + j) / 2 - a - target) <= 0.12 * len(v)
         ]
         boundary = min(pauses, key=lambda x: abs(x - target), default=target)
@@ -195,7 +210,7 @@ cut(1, "Fanger", d - 105)
 cut(2, "Mmirror", 100)
 dialogue(3, "Fglance")
 dialogue(4, "Icutin", gap=20)
-dialogue(5, "Ibrake", gap=30, hold=30)
+dialogue(5, "Ibrake", gap=23, hold=23)
 cut(6, "Wgrade", 70)
 dialogue("6b", "Wsignal", gap=0)
 annotated_cut(7, "Mneutral", 75, "neutral", "N（ニュートラル）")
@@ -205,15 +220,17 @@ dialogue(8, "Iapproach", gap=23)
 dialogue("8b", "Mlock Mdial", [0.46], gap=19, hold=10)
 dialogue(9, "Fhelp")
 dialogue(10, "Ibehind Wempty", [0.5], gap=22)
-dialogue(11, "Fturn", gap=28)
-dialogue(12, "Wstep", gap=22, hold=15)
-# Start the cry as the car crosses. The single hit is 70 cs into the next shot.
-say("13b", pad=58, gap=0, hold=5)
-cut(13, "Hcrossing", 96)
-hit = clock + 70
-cut(13, "Himpact", 112)
-cut(14, "Mcrease", 100)
+# Cut from the turn into motion under the end of #11. One continuous
+# run clock spans the tracking shot and the view over his shoulder.
+lead = say(11, gap=28)
+cut(11, "Fturn", lead - 101)
+run = say(12, pad=101, gap=18)
+cut(12, "Wchase", run - 120)
+hit = clock + 120
+say("13b", pad=120, hold=24)
+cut(13, "Himpact", 188)
 card("13b", "hit", "ゴンッ！", hit, clock)
+cut(14, "Mcrease", 80)
 cut(15, "Mreport", 90)
 dialogue(15, "Wsafe Fcall", [0.48], gap=27)
 dialogue(16, "Wloss", gap=28)
@@ -247,7 +264,10 @@ duration = int(np.ceil(clock * 0.15)) / 15
 assert 45 <= duration <= 50, duration
 shots[-1]["end"] = duration
 assert all(round(c["end"] - c["start"], 2) <= 2.5 for c in cards)
-assert all(a["end"] <= b["start"] for a, b in zip(cards, cards[1:]))
+assert all(
+    a["end"] <= b["start"] or (a["art"], b["art"]) == ("talk13b", "hit")
+    for a, b in pairwise(cards)
+)
 assert all(
     "".join(
         c["caption"]

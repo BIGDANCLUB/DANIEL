@@ -3,21 +3,21 @@
 import itertools
 import json
 import re
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-import sys, shutil
-
 cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview_v22b" if fps == 15 else "final_v22b"
-filename = "dm003_" + ("preview_v22b" if fps == 15 else "draft4") + ".mp4"
+mode = ".work/preview_v23" if fps == 15 else "final_v23"
+filename = "dm003_" + ("preview_v23" if fps == 15 else "draft5") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -166,7 +166,7 @@ for key, n in [
     ("rear", "1"),
     ("signal", "6b"),
     ("lock", "8b"),
-    ("crossing", "13b"),
+    ("impact", "13b"),
     ("question", "17b"),
     ("startle", "17c"),
     ("sink", "18"),
@@ -204,7 +204,6 @@ def is_dialogue(left, right):
             "grade",
             "neutral",
             "foot",
-            "crossing",
             "impact",
             "crease",
             "report",
@@ -241,7 +240,11 @@ title = overlay("title", 0, 0)
 # Compare all dialogue and note templates, even when no caption is scheduled.
 # The headline, result cards, recorder and phone never count toward coverage.
 templates = {
-    c["art"]: overlay(c["art"], None, 450 if c["art"].startswith("talk") else 612)
+    c["art"]: overlay(
+        c["art"],
+        None,
+        450 if c["art"].startswith("talk") else 1110 if c["art"] == "hit" else 612,
+    )
     for c in cards
 }
 scores = {key: overlay(f"score{j}", 0, 225) for j, key in enumerate(["sink", "tears"])}
@@ -260,10 +263,16 @@ checks = {}
 for s in shots:
     if s["name"] in signs:
         checks[round((s["start"] + s["end"]) * fps / 2)] = [overlay(*signs[s["name"]])]
+positions = json.loads((directory / "stage.json").read_text())
+assert positions["count"] == count and positions["fps"] == fps
+assert positions["firstContactSec"] == by_line["13b"]["start"]
+run = positions["chase"]
+assert run["stoppedAt"] < positions["firstContactSec"] < by_name["impact"]["end"]
+assert 3.8 <= run["frames"] / fps <= 4.5
 fx = json.loads(Path(".work/sound.json").read_text())["events"]
-assert [t for t, name in fx if name == "impact"] == [
-    round(next(s["start"] for s in shots if s["name"] == "impact") + 0.70, 4)
-]
+assert [t for t, name in fx if name == "impact"] == [by_line["13b"]["start"]]
+steps = [t for t, name in fx if name == "step" and t >= by_name["chase"]["start"]]
+assert len(steps) == run["landings"] and abs(steps[-1] - run["stoppedAt"]) < 1 / fps
 assert [c["start"] for c in cards if c["art"] == "hit"] == [
     t for t, name in fx if name == "impact"
 ]
@@ -288,9 +297,9 @@ for shot in shots:
         "behind": 5,
         "empty": 6,
         "turn": 6,
-        "step": 6,
-        "crossing": 5,
-        "impact": 8,
+        "brake": 8,
+        "chase": 25,
+        "impact": 15,
         "crease": 4,
         "loss": 5,
         "arrive": 7,
@@ -325,6 +334,7 @@ rec_count = 0
 worst = 0
 min_std = 255
 thumbs = []
+footprints = []
 font = ImageFont.truetype("DejaVuSans.ttf", 15)
 for i in range(count):
     ok, rgb = cap.read()
@@ -387,6 +397,12 @@ for i in range(count):
     for ix, ref in expected:
         worst = max(worst, np.abs(y[ix] - ref).mean())
     min_std = min(min_std, y[171:370].std())
+    if current in ("chase", "impact"):
+        # All frames in order, including the frames between the wide samples.
+        x = 424 if current == "chase" else 315
+        feet = rgb[1248:1920, x : x + 648]
+        feet = cv2.resize(feet, (162, 168), interpolation=cv2.INTER_AREA)
+        footprints.append((Image.fromarray(feet[:, :, ::-1]), i))
     if i in pick:
         image = Image.fromarray(small[:, :, ::-1]).resize(
             (216, 384), Image.Resampling.LANCZOS
@@ -446,6 +462,14 @@ for idx in range(0, len(thumbs), 30):
             (x + 7, y + 1), f"{i:04}     {i / fps:05.2f} s", font=font, fill="#94d7e5"
         )
     sheet.save(f"{mode}_contact{idx // 30 + 1}.jpg", quality=94)
+assert len(footprints) == run["frames"]
+sheet = Image.new("RGB", (9 * 162, 189 * ((len(footprints) + 8) // 9)), "#101821")
+pen = ImageDraw.Draw(sheet)
+for j, (image, i) in enumerate(footprints):
+    x, y = j % 9 * 162, j // 9 * 189
+    sheet.paste(image, (x, y + 21))
+    pen.text((x + 7, y + 1), f"{i:04}   {i / fps:05.2f} s", font=font, fill="#94d7e5")
+sheet.save(f"{mode}_contact_feet.jpg", quality=94)
 gaps = np.array([b["start"] - a["end"] for a, b in itertools.pairwise(timing)])
 dialogue = gaps[[is_dialogue(a, b) for a, b in itertools.pairwise(timing)]]
 
@@ -506,8 +530,9 @@ result = {
     "truePeakDbTP": peak,
     "silenceCount45dB250ms": silence,
     "speechSeconds": round(sum(c["end"] - c["start"] for c in timing), 3),
-    "stage": json.loads((directory / "stage.json").read_text()),
+    "stage": positions,
     "contactFrames": len(thumbs),
+    "footContactFrames": len(footprints),
     "scoreIntervals": [[by_name[key]["start"], by_name[key]["end"]] for key in scores],
     "indicatorChecks": sorted(checks),
     "checkedVoiceClips": len(corr),

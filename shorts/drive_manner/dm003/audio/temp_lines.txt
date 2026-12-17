@@ -1,2 +1,0 @@
-lines/17b_police.wav
-lines/17c_kanamori.wav

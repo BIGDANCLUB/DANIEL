@@ -1,0 +1,250 @@
+{
+ "A01_home_garage": {
+  "first_start": 0.0,
+  "longest_sec": 11.92
+ },
+ "A02_van_return": {
+  "first_start": 12.47,
+  "longest_sec": 9.79
+ },
+ "A03_kumiko_notebook": {
+  "first_start": 22.81,
+  "longest_sec": 8.73
+ },
+ "A04_masaru_wheel": {
+  "first_start": 32.09,
+  "longest_sec": 16.93
+ },
+ "B01_bus_driver": {
+  "first_start": 49.57,
+  "longest_sec": 16.19
+ },
+ "B02_kumiko_office": {
+  "first_start": 66.31,
+  "longest_sec": 12.05
+ },
+ "B03_living_plan": {
+  "first_start": 78.91,
+  "longest_sec": 55.15
+ },
+ "B04_van_gear": {
+  "first_start": 134.61,
+  "longest_sec": 23.79
+ },
+ "C01_departure": {
+  "first_start": 158.95,
+  "longest_sec": 13.0
+ },
+ "C02_highway": {
+  "first_start": 172.5,
+  "longest_sec": 5.38
+ },
+ "C03_michinoeki_full": {
+  "first_start": 178.43,
+  "longest_sec": 14.99
+ },
+ "C04_truck_night": {
+  "first_start": 193.97,
+  "longest_sec": 19.43
+ },
+ "C05_onsen_morning": {
+  "first_start": 213.95,
+  "longest_sec": 35.04
+ },
+ "D01_sign": {
+  "first_start": 249.54,
+  "longest_sec": 12.99
+ },
+ "D02_staff": {
+  "first_start": 263.08,
+  "longest_sec": 29.13
+ },
+ "D03_rvpark": {
+  "first_start": 292.76,
+  "longest_sec": 14.72
+ },
+ "D04_rvpark_night": {
+  "first_start": 308.03,
+  "longest_sec": 9.89
+ },
+ "D05_onsen_entrance": {
+  "first_start": 318.47,
+  "longest_sec": 16.08
+ },
+ "D06_kumiko_hair": {
+  "first_start": 335.1,
+  "longest_sec": 11.32
+ },
+ "D07_vending": {
+  "first_start": 346.97,
+  "longest_sec": 12.83
+ },
+ "E01_rain": {
+  "first_start": 360.35,
+  "longest_sec": 8.66
+ },
+ "E02_wet_laundry": {
+  "first_start": 369.56,
+  "longest_sec": 8.09
+ },
+ "E03_laundromat": {
+  "first_start": 378.2,
+  "longest_sec": 14.76
+ },
+ "E04_rain_drive": {
+  "first_start": 393.51,
+  "longest_sec": 18.28
+ },
+ "E05_big_camper": {
+  "first_start": 412.34,
+  "longest_sec": 26.25
+ },
+ "E06_camper_inside": {
+  "first_start": 439.14,
+  "longest_sec": 14.18
+ },
+ "E07_kumiko_calc2": {
+  "first_start": 453.87,
+  "longest_sec": 18.23
+ },
+ "F01_heat": {
+  "first_start": 472.65,
+  "longest_sec": 8.66
+ },
+ "F02_no_engine": {
+  "first_start": 481.86,
+  "longest_sec": 11.48
+ },
+ "F03_kumiko_tired": {
+  "first_start": 493.89,
+  "longest_sec": 2.85
+ },
+ "F04_business_hotel": {
+  "first_start": 497.29,
+  "longest_sec": 27.99
+ },
+ "F05_festival_town": {
+  "first_start": 525.83,
+  "longest_sec": 6.75
+ },
+ "F06_rvpark_full": {
+  "first_start": 533.13,
+  "longest_sec": 7.28
+ },
+ "F07_fireworks": {
+  "first_start": 540.96,
+  "longest_sec": 18.84
+ },
+ "G01_ferry": {
+  "first_start": 560.35,
+  "longest_sec": 13.84
+ },
+ "G02_hokkaido_road": {
+  "first_start": 574.74,
+  "longest_sec": 10.73
+ },
+ "G03_gas_station": {
+  "first_start": 586.02,
+  "longest_sec": 10.67
+ },
+ "H01_kumiko_calc": {
+  "first_start": 597.24,
+  "longest_sec": 10.6
+ },
+ "H02_notebook_close": {
+  "first_start": 608.39,
+  "longest_sec": 19.54
+ },
+ "H03_masaru_surprised": {
+  "first_start": 628.48,
+  "longest_sec": 20.5
+ },
+ "H04_masaru_wheel_night": {
+  "first_start": 649.53,
+  "longest_sec": 16.92
+ },
+ "H05_new_rule": {
+  "first_start": 667.0,
+  "longest_sec": 22.25
+ },
+ "J01_morning_market": {
+  "first_start": 689.8,
+  "longest_sec": 10.8
+ },
+ "J02_rvpark_kitchen": {
+  "first_start": 701.15,
+  "longest_sec": 7.03
+ },
+ "J03_marsh_walk": {
+  "first_start": 708.73,
+  "longest_sec": 19.48
+ },
+ "J04_onsen_footbath": {
+  "first_start": 728.76,
+  "longest_sec": 10.15
+ },
+ "J05_lake_rvpark": {
+  "first_start": 739.46,
+  "longest_sec": 8.69
+ },
+ "J06_lake_chairs": {
+  "first_start": 748.7,
+  "longest_sec": 18.1
+ },
+ "J07_lake_sunset": {
+  "first_start": 767.35,
+  "longest_sec": 9.37
+ },
+ "K01_back_pain": {
+  "first_start": 777.27,
+  "longest_sec": 9.68
+ },
+ "K02_kumiko_drive": {
+  "first_start": 787.5,
+  "longest_sec": 9.26
+ },
+ "K03_slow_drive": {
+  "first_start": 797.31,
+  "longest_sec": 18.28
+ },
+ "K04_sea_sunset": {
+  "first_start": 816.14,
+  "longest_sec": 8.48
+ },
+ "K05_fish_shop": {
+  "first_start": 825.17,
+  "longest_sec": 8.29
+ },
+ "K06_grill_dinner": {
+  "first_start": 834.01,
+  "longest_sec": 13.47
+ },
+ "L01_ferry_back": {
+  "first_start": 848.03,
+  "longest_sec": 7.94
+ },
+ "L01b_ferry_deck": {
+  "first_start": 856.52,
+  "longest_sec": 23.41
+ },
+ "L02_home_arrive": {
+  "first_start": 880.48,
+  "longest_sec": 5.59
+ },
+ "L03_notebook_total": {
+  "first_start": 886.62,
+  "longest_sec": 31.14
+ },
+ "M01_living_again": {
+  "first_start": 1042.7,
+  "longest_sec": 13.35
+ },
+ "M02_masaru_cap": {
+  "first_start": 1056.6,
+  "longest_sec": 5.95
+ },
+ "M03_two_smiling": {
+  "first_start": 1063.1,
+  "longest_sec": 10.21
+ }
+}

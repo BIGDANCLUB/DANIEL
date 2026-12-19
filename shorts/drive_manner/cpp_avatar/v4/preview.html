@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>水無瀬の表情　｜　v3 と v4</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #202139;
+      --text: #494d64;
+      --line: #dedee4;
+      --teal: #206553;
+    }
+    body {
+      margin: 0;
+      background: #f6f5f2;
+      color: var(--ink);
+      font:
+        15px/1.5 'Hiragino Sans',
+        'Yu Gothic UI',
+        'Noto Sans CJK JP',
+        sans-serif;
+    }
+    main {
+      max-width: 1520px;
+      margin: auto;
+      padding: clamp(14px, 2.8vw, 44px);
+    }
+    header,
+    .row,
+    .bar,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header {
+      margin: 0 0 22px;
+    }
+    header svg {
+      width: 34px;
+      height: 50px;
+      flex: none;
+    }
+    h1 {
+      font-size: clamp(21px, 2vw, 31px);
+      letter-spacing: 0.04em;
+      margin: 0;
+      line-height: 1.35;
+    }
+    header span {
+      color: #61617a;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    header button {
+      margin-left: auto;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 16px;
+    }
+    .stage,
+    aside {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .views {
+      position: relative;
+      flex: 1;
+      min-height: 410px;
+      background: linear-gradient(180deg, #ecebed, #fff 55%, #f4f1ef);
+      display: flex;
+    }
+    .views:after {
+      content: '';
+      width: 2px;
+      background: white;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      border-radius: 8px;
+      min-width: 49px;
+      text-align: center;
+      padding: 4px 9px;
+      color: white;
+      background: #555771;
+      pointer-events: none;
+      font-weight: bold;
+    }
+    .badge.new {
+      left: calc(50% + 14px);
+      background: var(--teal);
+    }
+    #canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #canvas:active {
+      cursor: grabbing;
+    }
+    #message {
+      position: absolute;
+      z-index: 2;
+      background: #fffefaed;
+      top: 42%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1em 2em;
+      border-radius: 10px;
+      width: max-content;
+      max-width: 90%;
+    }
+    .bar {
+      border-top: 1px solid var(--line);
+      padding: 14px 18px;
+    }
+    .row label {
+      min-width: 3em;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 19px;
+    }
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .group + .group {
+      border-top: 1px solid var(--line);
+      padding-top: 17px;
+    }
+    .caption {
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+    button,
+    select {
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.4;
+      border-radius: 8px;
+      padding: 9px 10px;
+      border: 1px solid #d7d9df;
+      background: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    select {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    button[aria-pressed='true'],
+    #play {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+    #moods button[aria-pressed='true'] {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    button:hover,
+    select:hover {
+      border-color: #717793;
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .buttons {
+      display: grid;
+      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    #lights {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #angles {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    #play {
+      min-width: 70px;
+    }
+    input[type='range'] {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      height: 22px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    output {
+      font:
+        500 14px/1.5 ui-monospace,
+        monospace;
+      color: var(--text);
+    }
+    footer {
+      color: #60617a;
+      font-size: 13px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    @media (min-width: 1061px) {
+      .views {
+        height: clamp(500px, 43vw, 718px);
+      }
+    }
+    @media (max-width: 1060px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .views {
+        min-height: 0;
+        aspect-ratio: 1.8;
+      }
+      .stage {
+        position: relative;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .group + .group {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .group:last-child {
+        grid-column: 1/-1;
+      }
+      #moods {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      main {
+        padding: 12px;
+      }
+      header {
+        margin: 2px 0 14px;
+      }
+      header svg {
+        width: 25px;
+        height: 40px;
+      }
+      header span {
+        font-size: 10px;
+      }
+      .workspace {
+        gap: 10px;
+      }
+      .views {
+        aspect-ratio: 1.45;
+      }
+      .badge {
+        top: 8px;
+        left: 8px;
+        padding: 2px 6px;
+        min-width: 32px;
+        font-size: 12px;
+      }
+      .badge.new {
+        left: calc(50% + 8px);
+      }
+      .bar {
+        padding: 10px;
+        gap: 8px;
+      }
+      #play {
+        min-width: 55px;
+      }
+      aside {
+        padding: 14px;
+        display: flex;
+        gap: 14px;
+      }
+      button,
+      select {
+        font-size: 13px;
+        padding: 7px 8px;
+      }
+      #moods {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #message {
+        font-size: 13px;
+        padding: 0.6em 1em;
+      }
+      footer {
+        gap: 4px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <svg viewBox="0 0 36 52" aria-hidden="true">
+        <path d="M18 2v8" stroke="#ad743a" stroke-width="2" />
+        <circle cx="18" cy="4" r="3.5" fill="#d19b58" />
+        <path d="M18 10 33 30 18 50 3 30Z" fill="#233955" stroke="#bd8546" stroke-width="2" />
+        <path d="M18 14 28 30 18 45 8 30Z" fill="#437998" />
+        <path d="M18 14 18 30 8 30Z" fill="#bfdedc" />
+        <path d="M18 45 18 30 28 30Z" fill="#72bec9" />
+      </svg>
+      <div>
+        <span>ざまぁドライブ　/　モデル比較</span>
+        <h1>水無瀬の表情</h1>
+      </div>
+      <button id="reset">最初に戻す</button>
+    </header>
+    <div class="workspace">
+      <section class="stage" aria-label="同じ光と角度で比較">
+        <div class="views">
+          <canvas id="canvas" aria-label="左が v3、右が v4。左右にドラッグして回せます"></canvas>
+          <span class="badge">v3</span><span class="badge new">v4</span>
+          <div id="message" role="status">ふたりのモデルを読み込んでいます…</div>
+        </div>
+        <div class="bar">
+          <button id="play" disabled>再生</button>
+          <input type="range" id="frame" min="0" max="75" value="0" aria-label="コマの位置" />
+          <output id="clock"></output>
+        </div>
+      </section>
+      <aside>
+        <div class="group">
+          <span class="caption">表情</span>
+          <div class="buttons" id="moods">
+            <button data-key="">ふつう</button><button data-key="happy">笑う</button
+            ><button data-key="angry">おこる</button> <button data-key="surprised">おどろく</button
+            ><button data-key="sad">泣く</button><button data-key="blink">目を閉じる</button>
+          </div>
+          <div class="row">
+            <label for="take">動き</label>
+            <select id="take">
+              <option value="Vowels">あいうえお</option>
+              <option value="Turn">振り向く</option>
+              <option value="Notice">気づく</option>
+              <option value="Waiting">待つ</option>
+              <option value="StepBack">一歩引く</option>
+              <option value="CallStaff">店員を呼ぶ</option>
+              <option value="Itadakimasu">いただきます</option>
+              <option value="Drive">運転する</option>
+              <option value="RaiseHand">手を上げる</option>
+              <option value="Walk">その場で歩く</option>
+              <option value="WalkToCafe">カフェまで歩く</option>
+            </select>
+          </div>
+        </div>
+        <div class="group">
+          <span class="caption">カメラの向き <output id="degrees"></output></span>
+          <div class="buttons" id="angles">
+            <button data-key="0">正面</button><button data-key="-32">斜め</button>
+            <button data-key="-90">横</button><button data-key="180">後ろ</button>
+          </div>
+          <input id="yaw" type="range" min="-180" max="180" value="0" aria-label="カメラの向き" />
+          <div class="buttons" id="zoom">
+            <button data-key="close">アップ</button><button data-key="head">顔</button
+            ><button data-key="body">全身</button>
+          </div>
+        </div>
+        <div class="group">
+          <span class="caption">光</span>
+          <div class="buttons" id="lights">
+            <button data-key="day">昼の町</button><button data-key="cabin">車内</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      <span>顔を左右にドラッグすると、ふたりが一緒に回ります。</span
+      ><span>再生中は、動きに合わせて表情が変わります。</span>
+    </footer>
+  </main>
+  <script type="application/octet-stream" id="v3">
+    @@v3@@
+  </script>
+  <script type="application/octet-stream" id="v4">
+    @@v4@@
+  </script>
+  <script>
+    @@SCRIPT@@
+  </script>
+</html>

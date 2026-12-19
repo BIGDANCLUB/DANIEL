@@ -1,5 +1,7 @@
 import { audit } from './audit.mjs'
 import * as T from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { VRMLoaderPlugin } from '@pixiv/three-vrm'
 import { officer } from '/cpp_avatar/police/shots.mjs'
 import { vehicle } from '/highway3d/traffic.mjs'
 import { daylight } from '/highway3d/studio.mjs'
@@ -17,6 +19,13 @@ async function art(name) {
   await im.decode()
   return im
 }
+// Use the original bones and morphs in cast.mjs. A second vrm.update()
+// would overwrite those poses with the normalized rig's rest pose.
+async function loadDriver(van) {
+  const loader = new GLTFLoader().register((parser) => new VRMLoaderPlugin(parser))
+  return loader.loadAsync(van ? '/cpp_avatar/kanamori/out/kanamori_v2.vrm' : '/cpp_avatar/out/minase_v4.vrm')
+}
+
 export async function build(w, fps) {
   const h = (w * 16) / 9,
     y = Math.round((w * 458) / 1080),
@@ -26,7 +35,7 @@ export async function build(w, fps) {
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(50, w / H, 0.01, 190)
   const [q, light, { poses }, mouth, shots, cards] = await Promise.all([
-    createSet({ actors: true, distant: false }),
+    createSet({ actors: true, distant: false, loadDriver }),
     daylight(scene, r, w === 1080 ? 2048 : 1024),
     json('/cpp_avatar/kanamori/out/poses.json'),
     json('.work/mouth.json'),
@@ -40,7 +49,7 @@ export async function build(w, fps) {
   const bounce = new T.PointLight(0xfff3e3, 1, 3)
   scene.add(bounce)
   const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
-  const [patrol, police] = await Promise.all([vehicle('patrol'), officer()])
+  const [patrol, police] = await Promise.all([vehicle('patrol'), officer(null, './out/police_v2.vrm')])
   scene.add(patrol)
   const actor = cast(q, poses, mouth, scene, shot, patrol, police),
     equip = fittings(q)

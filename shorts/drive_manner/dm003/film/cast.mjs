@@ -76,7 +76,7 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   policeShade.rotation.x += 0.07486
   P.traverse((o) => {
     if (!o.isMesh) return
-    o.material.toneMapped = false
+    for (const m of [o.material].flat()) m.toneMapped = false
     o.castShadow = true
     o.frustumCulled = false
   })

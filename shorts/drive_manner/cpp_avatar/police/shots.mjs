@@ -21,9 +21,9 @@ export const shots = {
   signal: ['Signal', 1.13, [-1.02, 1.435, 3.15], [-0.085, 1.292, 0.033], 1.033],
   step: ['Walk', 1.47, [3.74, 0.85, 0.97], [0, 0.862, 0.555], 1.96],
 }
-export async function officer(texture = null) {
+export async function officer(texture = null, file = './out/police_v1.vrm') {
   const loader = new GLTFLoader().register((p) => new VRMLoaderPlugin(p))
-  const gltf = await loader.loadAsync(new URL('./out/police_v1.vrm', import.meta.url).href)
+  const gltf = await loader.loadAsync(new URL(file, import.meta.url).href)
   const player = policePlayer(gltf, texture)
   player.seek('Stand', 0.72)
   return { root: gltf.scene, gltf, player }

@@ -8,8 +8,8 @@ python3 art.py
 assets=$(sha256sum *.mjs render.cjs .work/art/*.png \
   ../../dm002/film/props.mjs ../../draft4_r3/lens.js ../../highway3d/*.mjs \
   ../../slope3d/{*.mjs,out/*.glb} ../../cars3d/{*.js,out/van.glb,out/kei_mint.glb} \
-  ../../cpp_avatar/{out/minase_v3.vrm,kanamori/out/{kanamori_v1.vrm,poses.json}} \
-  ../../cpp_avatar/police/{*.mjs,out/police_v1.vrm} ../../highway3d/out/patrol.glb \
+  ../../cpp_avatar/{out/minase_v4.vrm,kanamori/out/{kanamori_v2.vrm,poses.json}} \
+  ../../cpp_avatar/police/{*.mjs,out/police_v2.vrm} ../../highway3d/out/patrol.glb \
   ../../town3d/out/day.hdr | sha256sum | cut -c1-24)
 key=$(sha256sum timing.json shots.json captions.json .work/mouth.json | sha256sum | cut -c1-24)
 build(){

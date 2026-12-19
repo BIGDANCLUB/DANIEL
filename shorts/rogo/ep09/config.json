@@ -1,0 +1,82 @@
+{
+  "title": "キュウリ1本、500円",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "春江": {
+      "gemini": "Aoede",
+      "name": "春江（妻・65・主人公）",
+      "style": "# AUDIO PROFILE\n65歳の日本人女性。給食センターの調理員を35年。明るく、てきぱきして、面倒見がいい。少し早口。\n### DIRECTOR'S NOTES\n自然に、温かく。うれしいときは弾むように、落ちこむときは小さく。"
+    },
+    "清": {
+      "gemini": "Umbriel",
+      "name": "清（夫・68）",
+      "style": "# AUDIO PROFILE\n68歳の日本人男性。元水道局員。とても無口で、ぼそっと短く話す。やさしい。\n### DIRECTOR'S NOTES\n低く、ゆっくり、ぼそっと。語尾の力を抜く。"
+    },
+    "アドバイザー": {
+      "gemini": "Leda",
+      "name": "農園のアドバイザー（30代女性）",
+      "style": "# AUDIO PROFILE\n30歳くらいの日本人女性。日に焼けて明るく、はきはきとやさしく話す。"
+    },
+    "大島": {
+      "gemini": "Charon",
+      "name": "となりの区画の大島さん（70代）",
+      "style": "# AUDIO PROFILE\n70代の日本人男性。陽気で、よく笑う。少し自慢げ。\n### DIRECTOR'S NOTES\n大きな声で、楽しそうに。"
+    },
+    "娘": {
+      "gemini": "Kore",
+      "name": "娘（40歳・東京）",
+      "style": "# AUDIO PROFILE\n40歳の日本人女性。明るく、母親思い。電話で話している。"
+    },
+    "子ども食堂の人": {
+      "gemini": "Sulafat",
+      "name": "子ども食堂の代表（50代女性）",
+      "style": "# AUDIO PROFILE\n50代の日本人女性。ていねいで、温かく、少し遠慮がち。"
+    },
+    "子ども": {
+      "gemini": "Laomedeia",
+      "name": "子ども食堂の子ども（小学生）",
+      "style": "# AUDIO PROFILE\n小学3年生くらいの子ども。元気いっぱいで、無邪気。\n### DIRECTOR'S NOTES\n高い声で、はきはきと。"
+    },
+    "孫": {
+      "gemini": "Laomedeia",
+      "name": "孫（小学2年生）",
+      "style": "# AUDIO PROFILE\n小学2年生の子ども。元気で、無邪気。\n### DIRECTOR'S NOTES\n高い声で、うれしそうに。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "10月　給食の計算"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 12,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14,
+  "face_box": 1.5
+}

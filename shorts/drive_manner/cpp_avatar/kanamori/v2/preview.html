@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>金森の表情 ｜ v1 と v2</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--ink:#202139;--green:#206554;--rule:#dedee4}
+    body{margin:0;color:var(--ink);background:#f6f5f2;font:15px/1.5 "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif}
+    main{max-width:1490px;margin:auto;padding:clamp(14px,2.8vw,42px)}
+    header,.line{display:flex;gap:14px;align-items:center}
+    header{margin-bottom:20px}
+    header svg{width:57px;height:40px}
+    h1{margin:0;font-size:clamp(21px,2vw,31px);letter-spacing:.04em}
+    small,footer{color:#585973;letter-spacing:.04em}
+    #reset{margin-left:auto}
+    section{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:16px}
+    aside,article{border:1px solid var(--rule);background:white;border-radius:16px;overflow:hidden}
+    article{display:flex;flex-direction:column}
+    .stage{position:relative;flex:1;min-height:480px;background:linear-gradient(#e9e8eb,#fff 55%,#f1ebea)}
+    .stage::after{content:"";position:absolute;left:50%;height:100%;width:2px;background:white;pointer-events:none}
+    canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+    canvas:active{cursor:grabbing}
+    .stage b{position:absolute;left:12px;top:12px;background:#555771;color:white;padding:3px 14px;border-radius:7px;pointer-events:none}
+    .stage .new{left:calc(50% + 12px);background:var(--green)}
+    #message{position:absolute;top:45%;left:50%;transform:translateX(-50%);padding:14px 24px;z-index:1;background:white;border-radius:10px;min-width:15em;text-align:center}
+    article .line{padding:14px 18px;border-top:1px solid var(--rule)}
+    aside{padding:20px;display:grid;align-content:start;gap:18px}
+    .group{display:grid;gap:10px;min-width:0}
+    .group+.group{padding-top:16px;border-top:1px solid var(--rule)}
+    label,.group b{font-size:14px;font-weight:600}
+    button,select{border:1px solid #d5d5df;background:white;color:inherit;font:inherit;font-size:14px;border-radius:8px;padding:9px 7px;cursor:pointer}
+    button:hover,select:hover{border-color:#555771}
+    button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+    #moods button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+    select{width:100%;min-width:0}
+    .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    #angles{grid-template-columns:repeat(4,1fr)}
+    input{min-width:0;flex:1;accent-color:var(--green);cursor:pointer}
+    output{min-width:4em;text-align:right;font-variant-numeric:tabular-nums}
+    footer{font-size:13px;margin:15px 0}
+    @media(max-width:1000px){
+     section{grid-template-columns:minmax(0,1fr)}
+     .stage{min-height:0;aspect-ratio:1.84}
+     aside{grid-template-columns:1fr 1fr}
+     .group+.group{padding:0;border:none}
+    }
+    @media(max-width:620px){
+     header svg{display:none}header{gap:6px;margin-bottom:12px}
+     small{font-size:11px}#reset{font-size:12px}
+     .stage{aspect-ratio:1.35}
+     .stage b{padding:2px 8px;top:6px;left:6px;font-size:12px}.stage .new{left:calc(50% + 6px)}
+     aside{grid-template-columns:1fr;gap:16px;padding:14px}
+     .line{gap:8px}article .line{padding:10px}
+    }
+  </style>
+  <main>
+    <header>
+      <svg viewBox="0 0 60 40" aria-hidden="true">
+        <g fill="none" stroke="#39212b" stroke-width="4"><path d="M3 7 Q13 -1 26 16 M34 16 Q47 -1 57 7" /></g>
+        <g fill="#eed6ae" stroke="#ad7631" stroke-width="2">
+          <path
+            d="M3 20l21 2q3 0 2 5l-1 5q0 2-4 2L5 33q-3 0-3-4z M57 20l-21 2q-3 0-2 5l1 5q0 2 4 2l16-1q3 0 3-4z M26 26 Q30 20 34 26"
+          />
+        </g>
+      </svg>
+      <div>
+        <small>ざまぁドライブ　/　モデル比較</small>
+        <h1>金森の表情</h1>
+      </div>
+      <button id="reset">最初に戻す</button>
+    </header>
+    <section>
+      <article>
+        <div class="stage">
+          <canvas id="canvas" aria-label="左が v1、右が v2。左右にドラッグして回せます"></canvas>
+          <b>v1</b><b class="new">v2</b>
+          <div id="message" role="status">金森を読み込んでいます…</div>
+        </div>
+        <div class="line">
+          <label for="yaw">角度</label><input id="yaw" type="range" min="-180" max="180" value="0" /><output
+            id="degrees"
+            for="yaw"
+            >0°</output
+          >
+        </div>
+      </article>
+      <aside>
+        <div class="group">
+          <label for="mood">表情</label>
+          <div class="row" id="moods"></div>
+          <select id="mood">
+            <option value="-1">姿勢に合わせる</option>
+          </select>
+          <div class="line">
+            <label for="amount">強さ</label
+            ><input id="amount" type="range" min="0" max="100" value="100" /><output for="amount" id="percent"
+              >100%</output
+            >
+          </div>
+        </div>
+        <div class="group">
+          <label for="posture">姿勢</label>
+          <select id="posture">
+            <option value="stand">直立</option>
+            <option value="drive">運転する</option>
+            <option value="window">窓から顔を出す</option>
+            <option value="one">人さし指を立てる</option>
+            <option value="point">指さす</option>
+            <option value="recline">ふんぞり返る</option>
+            <option value="down">うつむく</option>
+          </select>
+        </div>
+        <div class="group">
+          <b>カメラ</b>
+          <div class="row" id="angles">
+            <button data-key="0">正面</button><button data-key="-34">斜め</button
+            ><button data-key="-90">横</button><button data-key="180">後ろ</button>
+          </div>
+          <div class="row" id="zoom">
+            <button data-key="close">アップ</button><button data-key="head">顔</button
+            ><button data-key="body">全身</button>
+          </div>
+        </div>
+        <div class="group">
+          <b>光</b>
+          <div class="row" id="lights">
+            <button data-key="day">昼の町</button><button data-key="cabin">車内</button
+            ><button data-key="reverse">左右反転</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <footer>
+      左右にドラッグすると、両方が一緒に回ります。姿勢を選ぶと、その姿勢の表情に切り替わります。
+    </footer>
+  </main>
+  <script id="v1" type="application/octet-stream">
+    @@v1@@
+  </script>
+  <script id="v2" type="application/octet-stream">
+    @@v2@@
+  </script>
+  <script id="poses" type="application/json">
+    @@POSES@@
+  </script>
+  <script>
+    @@SCRIPT@@
+  </script>
+</html>

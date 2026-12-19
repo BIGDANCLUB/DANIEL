@@ -1,6 +1,10 @@
-# 喫茶 葉あかり の店員 V1
+# 喫茶 葉あかり の店員
 
 「傷を嫌って２台分とめる男」に登場する、28歳の男性店員です。短い黒髪で、口角を少し上げています。白いシャツと深緑のエプロンを着て、黒のスラックスに茶色の革靴を合わせました。胸の刺繍は小さな葉が１枚です。
+
+**[店員 v2 の説明](#店員-v2)**　・　[VRM](out/staff_v2.vrm)　・　[GLB](out/staff_v2.glb)　・　[顔の比較](out/v2/compare_overview.jpg)　・　[動かして比べる](out/v2/preview.html)
+
+## 店員 v1
 
 **[縦長の動画を見る](out/service.mp4)**　・　**[ブラウザで動かす](out/preview.html)**　・　[VRMを開く](out/staff_v1.vrm)　・　[GLBを開く](out/staff_v1.glb)
 
@@ -129,4 +133,66 @@ codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox \
 - [検査のまとめ](out/checks.json) と [VRM拡張の検査](out/schema_vrm.json) に結果を保存しました。glTF Validator で両形式を確認し、VRM と揺れ物の拡張は別にスキーマ検査しました。
 - [VRM](out/check_vrm.json) と [GLB](out/check_glb.json) をそれぞれ読み直し、７つの動作の始点と終点を含む475コマずつを検査しました。手と皿、手とテーブル、両手、エプロンと脚など、[検査対象](contact.mjs) は動作により12〜22組です。輪郭用の面は除きます。外部の動作やすべての衣服の重なりは対象外です。
 - [確認画面](out/test_viewer.json) は Chromium をオフラインにして、幅1360と390ピクセルでの表示、再生、コマ戻し、透過PNGの保存を試しました。
-- 作者名や利用条件は未指定なので、既存の２人に合わせて作者名を「未設定」、利用者を本人のみ、用途を個人の非営利目的、再配布を不可とする仮の値を入れています。公開や収益化の前に [src/vrm.h](src/vrm.h) の作者名と利用条件を確認してください。
+- 現在の v1 の [VRM 設定](src/vrm.h) は作者「ざまぁドライブ」、利用者は本人のみ、商用利用は `personalProfit`、再配布不可です。v2 も同じです。
+
+## 店員 v2
+
+水無瀬 [v4](../v4/README.md) と同じ方法で、店員の顔と髪を作り直しました。穏やかな目元と、ほんの少し上がった口角が基本の笑顔です。こまり笑いでは眉尻を下げて片方の口角を上げ、おわびのときは視線を下げて口を結びます。v1 のモデル、生成コード、本編のファイルは残しています。
+
+### 表情を見比べる
+
+[笑顔の一覧](out/v2/compare_overview.jpg)　・　[水無瀬 v4 と店員 v2](out/v2/compare_minase_v4.jpg)　・　[金森、水無瀬、店員、警察官の４人](out/v2/compare_lineup.jpg)
+
+表情の比較は上が v1、下が v2 です。左から基本の笑顔、目を閉じた笑顔、こまり笑い、申し訳なさそうな顔、お辞儀のときの顔です。カメラ、光、背景、姿勢と表情の値をそろえました。昼の町と車内には、水無瀬 v4 と同じ [背景](../v4/location.mjs) と [照明](../v4/light.mjs) を使いました。
+
+| 光 | 正面 | 斜め | 横顔 | 顔のアップ |
+| --- | --- | --- | --- | --- |
+| 昼の町 | [正面](out/v2/compare_day_front.jpg) | [斜め](out/v2/compare_day_angle.jpg) | [横顔](out/v2/compare_day_side.jpg) | [アップ](out/v2/compare_day_close.jpg) |
+| 車内 | [正面](out/v2/compare_cabin_front.jpg) | [斜め](out/v2/compare_cabin_angle.jpg) | [横顔](out/v2/compare_cabin_side.jpg) | [アップ](out/v2/compare_cabin_close.jpg) |
+
+[ブラウザで動かして比べる](out/v2/preview.html)には両方の VRM が入っています。保存して WebGL 2 と gzip 展開に対応する Chrome などで開くと、通信なしで使えます。左が v1、右が v2 です。左右にドラッグして回転し、光と表情を選べます。動きを選び、再生位置を動かすと、同じコマで２人が止まります。配膳は「全身」で見ると手と皿まで見えます。
+
+### 顔と髪で変えたところ
+
+| 部分 | 作り方 |
+| --- | --- |
+| [ほおの影と輪郭](v2/face.h) | 顔とまぶたに共通のなめらかな楕円体の法線を当て、鼻や唇の周りの細かい影を抑えました。ほおは明るい面と影の２段です。顔の外側には茶色い線を引き、遠くでもあごの線が残るよう MToon で補いました。 |
+| [目と眉](v2/eyes.h) | 上まぶたの線に強弱をつけ、短いまつげと、まぶたと一緒に動く白目の影を加えました。茶色の瞳には大小の光を入れています。こまり笑いとおわびで、眉と目尻の傾きが変わります。 |
+| [鼻と口](v2/mouth.h) | 鼻筋の先に短い線を置き、横顔は鼻先とあごを少し丸めました。閉じた口には細い線を使い、話すと歯と舌、口の奥の色が見えます。 |
+| [髪](v2/hair.h) | 黒髪の分け目と長さは保ち、毛束に沿ってつやの幅を変えました。前髪の先を少し上げ、こめかみと襟足に細い束を加えています。 |
+
+基本の笑顔はすべての表情が 0 の状態です。目を閉じた笑顔は `smilingEyes=1` と `happy=0.8`、こまり笑いは `troubled=1`、おわびは `sad=0.86` と `lookDown=0.46` の組み合わせです。最後の列は顔だけを比べるために、まっすぐ立ったまま `bow=1` にしました。上体を倒す動きは従来の `Bow` です。
+
+[下絵との比較](out/v2/compare_reference.jpg)では頭頂とあごを目安に大きさを合わせました。斜めでは前髪で奥の目が少し隠れ、真横では下絵より口の線が短く見えます。[あいうえお](out/v2/compare_vowels.jpg)、[後ろ髪と左右からの光](out/v2/compare_hair_light.jpg)、[全身の４方向](out/v2/compare_body.jpg)も確認できます。
+
+### 本編で使うとき
+
+- DM-001 は [draft4_r3/film.js](../../draft4_r3/film.js) の `vrm('staff/out/staff_v1')` を `vrm('staff/out/staff_v2')` に替えます。[本編の比較](out/v2/compare_films.jpg)ではブラウザ内で店員の読み込み先だけを替え、窓の案内、首振り、お辞儀、配膳を計６コマずつ描きました。
+- DM-002 と DM-003 は現在、店員を読み込みません。元の組み立てのままそれぞれ２コマ、３コマを描きました。[検査記録](out/v2/films.json)は 540 × 960 です。３作品とも全編の動画は書き出していません。
+- [VRM](out/staff_v2.vrm) は `VRMLoaderPlugin` と [player.mjs](player.mjs) を使います。上の Three.js の例でもファイル名だけを替えられます。新しい場面では水無瀬 v4 の `illuminate(sun, hemi, 'day')` または `'cabin'` を使うと、比較画像と同じ光で確認できます。
+- [材質の設定](v2/finish.cjs)は水無瀬 v4 と同じ MToon 1.0 の `shadingToonyFactor=0.994`、`shadingShiftFactor=0.733`、あごの補助線の幅は `0.00127` です。配膳でテーブルの照明が顔に強く当たるため、VRM の顔とまぶたは肌色の一部を発光色に分け、明るくなりすぎるのを抑えました。光の向きを逆にすると、影の付くほおも入れ替わります。
+- 通常の `GLTFLoader` だけで表示する場合は [GLB](out/staff_v2.glb) を使ってください。薄い影を固定で入れています。プラグインなしで VRM を開くと肌色や影の出方が変わります。
+
+### 検査結果
+
+- [構造と再生](out/v2/checks.json)を v1 と照合しました。骨54本（人体52本とエプロンのひも２本）、表情22種の名前と対応、初期姿勢、ひもの揺れ２系統が一致しています。耳、首、体、服、靴の12パーツは頂点、色、材質、骨への重みも同じです。
+- three-vrm 3.4.2 で VRM を読み、全表情を一つずつ動かしました。VRM の `extras.staffPerformance` と GLB のアニメーションデータ309組を v1 と照合し、７つの動きを各形式475コマずつ再生しました。VRM は全コマで v1 と v2 の骨と皿の位置、向きが一致しました。
+- VRM のメタ情報は v1 と同一です。作者「ざまぁドライブ」、商用利用 `personalProfit`、メタ情報内の版も `1.0` のままです。サムネイルは v2 の顔です。
+- glTF Validator は [VRM](out/v2/validator_vrm.json) がエラー０・警告０、[GLB](out/v2/validator_glb.json) がエラー０・警告１でした。GLB の `MULTIPLE_EXTENSIONS` は顔の材質に `KHR_materials_unlit` と `VRMC_materials_mtoon` を併記したためです。[VRM と揺れの拡張](out/v2/schema_vrm.json)もスキーマ検査に通りました。MToon は three-vrm の描画結果で確認しました。
+
+### v2 を作り直すとき
+
+`shorts/drive_manner/cpp_avatar/staff/` で実行します。[v2 の生成コード](v2/main.cpp)から v1 の体、服、骨、動作、書き出し処理を使います。必要なライブラリは v1 と共通です。確認環境は Node.js 22、Playwright 1.63.0、Three.js r180、three-vrm 3.4.2 です。
+
+| コマンド | 内容 |
+| --- | --- |
+| `make -f v2/Makefile model` | `out/staff_v2.glb` と `out/staff_v2.vrm` を作成 |
+| `make -f v2/Makefile preview` | 通信不要の比較画面を作り、幅1380と392ピクセルで検査 |
+| `make -f v2/Makefile compare` | 昼と車内の顔、下絵、全身、母音、髪と影、水無瀬との比較 |
+| `make -f v2/Makefile check` | glTF Validator、v1 との照合、表情と全動作の再生 |
+| `make -f v2/Makefile films` | 本編の確認と DM-001 の比較 |
+| `make -f v2/Makefile time` | １コマの時間を測定 |
+| `make -f v2/Makefile lineup` | 金森 v2・水無瀬 v4・店員 v2・警察官 v2 を並べて撮影 |
+| `make -f v2/Makefile schema` | v1 の `.cache/schemas` と Python の jsonschema、referencing で VRM と揺れの拡張を検査 |
+
+`make -f v2/Makefile all` は `model` から `time` までを順に実行します。`lineup` と `schema` は別に実行します。比較と検査には v1 の出力、下絵、水無瀬 v4、DM-003 の町と車、本編の字幕などの素材を使います。生成物は `out/` と `out/v2/`、中間ファイルは `v2/.tmp/` に置きます。

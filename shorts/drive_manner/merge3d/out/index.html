@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM-004　合流で 入れない男　3D部品の確認</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--mint:#96ebcc;--fg:#f3f8f7;--soft:#b3cac9;--rule:#345154}
+body{margin:0;background:#0c2024;color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+a{color:var(--mint);text-underline-offset:4px}
+a:hover{color:#fff}
+main{width:min(1240px,92%);margin:auto;padding:26px 0 60px}
+header,nav,.actions,.switches{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.4rem}
+header{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:.02em}
+h2{font-size:clamp(20px,2.6vw,29px);letter-spacing:.04em}
+p{color:var(--soft);margin-top:.7rem}
+small{color:var(--mint);font-weight:bold;letter-spacing:.13em}
+nav,.meta{font-size:14px}
+section{border-top:1px solid var(--rule);margin-top:32px;padding-top:24px}
+.hero{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:4vw;align-items:center}
+video{display:block;width:100%;aspect-ratio:9/16;background:black}
+.actions{margin-top:18px}
+.list{margin-top:17px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+button{font:inherit;font-weight:600;cursor:pointer;background:#183438;color:var(--fg);
+border:1px solid var(--rule);padding:9px 15px;border-radius:6px}
+button:hover,button[aria-pressed=true]{background:var(--mint);color:#0c2024}
+button b{font:500 15px monospace;color:var(--mint);margin-right:12px}
+button:hover b{color:#0c2024}
+.list button{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:14px;margin-top:15px}
+.shot{display:block;color:var(--fg);text-decoration:none}
+.shot:hover{color:var(--mint)}
+.shot img{width:100%;display:block;background:#091719}
+.shot:hover img{outline:2px solid var(--mint)}
+.shot span{display:block;font-size:14px;padding-top:6px}
+.switches{margin-top:14px;gap:.4rem}
+.switches button{min-width:76px}
+@media(max-width:900px){.tall,.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+main{padding-top:16px}.hero,.grid:not(.tall){grid-template-columns:1fr}
+video{width:min(100%,284px);margin:auto}
+nav{gap:10px 16px}
+.list{grid-template-columns:1fr 1fr}
+.list button{font-size:14px;padding:8px}
+.list b{display:block}
+}
+</style></head>
+<body><main>
+<header><div><small>DM-004　／　3D 部品</small><h1>合流で 入れない男</h1></div>
+<nav><a href="#dent">へこみ</a><a href="#road">合流部</a><a href="#seat">車内</a>
+<a href="#thanks">点滅</a><a href="#shoulder">路肩</a><a href="overview.jpg">一覧画像</a></nav></header>
+<section class="hero">
+<video controls playsinline muted preload="metadata" poster="views/above.jpg" src="motion.mp4"></video>
+<div><small>14.25 秒　／　24 fps　／　無音</small><h2>合流と追突の動き</h2>
+<p>赤い車が先に入り、白いセダンが止まります。黒いミニバンが軽く当たったあと、青い車が待ち、ミントの軽が入ります。</p>
+<div class="list">
+<button data-seek="0"><b>00.00</b>先に入る1台</button>
+<button data-seek="3.75"><b>03.75</b>ブレーキ</button>
+<button data-seek="4.75"><b>04.75</b>こつん</button>
+<button data-seek="6.5"><b>06.50</b>空いた車間へ</button>
+<button data-seek="11.75"><b>11.75</b>お礼を2回</button>
+</div>
+<div class="actions"><button data-speed="0.5" aria-pressed="false">半分の速さ</button>
+<button data-speed="1" aria-pressed="true">等速</button><a href="motion.mp4">動画を開く</a></div>
+<p class="meta">確認動画はお礼の点滅あり。台本 v2 用に点滅と標識の文字を消す設定もあります。</p></div>
+</section>
+<section id="dent"><h2>へこみと擦り傷</h2>
+<p>ボタンで前後のバンパーを同時に切り替えます。画像を押すと原寸で見られます。</p>
+<div class="switches"><button data-weight="0" aria-pressed="false">0</button>
+<button data-weight="50" aria-pressed="false">0.5</button><button data-weight="100" aria-pressed="true">1</button></div>
+<div class="grid" id="pair"><a class="shot" href="views/dent100.jpg"><img src="views/dent100.jpg" alt="ミニバンの前"><span>ミニバンの前</span></a><a class="shot" href="views/rear100.jpg"><img src="views/rear100.jpg" alt="セダンの後ろ"><span>セダンの後ろ</span></a></div></section>
+<section id="road"><h2>合流部</h2><div class="grid tall" style="--n:4"><a class="shot" href="views/above.jpg"><img src="views/above.jpg" alt="上空から"><span>上空から</span></a><a class="shot" href="views/plan.jpg"><img src="views/plan.jpg" alt="真上から"><span>真上から</span></a><a class="shot" href="views/taper.jpg"><img src="views/taper.jpg" alt="車線が終わる所"><span>車線が終わる所</span></a><a class="shot" href="views/plain.jpg"><img src="views/plain.jpg" alt="文字のない標識で撮影"><span>文字のない標識で撮影</span></a></div></section>
+<section id="approach"><h2>車線と標識</h2><div class="grid wide" style="--n:3"><a class="shot" href="views/entry.jpg"><img src="views/entry.jpg" alt="左から近づく加速車線"><span>左から近づく加速車線</span></a><a class="shot" href="views/sign.jpg"><img src="views/sign.jpg" alt="合流注意"><span>合流注意</span></a><a class="shot" href="views/pictogram.jpg"><img src="views/pictogram.jpg" alt="本線側の警戒標識"><span>本線側の警戒標識</span></a><a class="shot" href="views/profile.jpg"><img src="views/profile.jpg" alt="前に入った赤い車と渋滞の列"><span>前に入った赤い車と渋滞の列</span></a><a class="shot" href="views/side.jpg"><img src="views/side.jpg" alt="車間を詰めるミニバン"><span>車間を詰めるミニバン</span></a><a class="shot" href="views/touch.jpg"><img src="views/touch.jpg" alt="横から見た接触"><span>横から見た接触</span></a></div></section>
+<section id="seat"><h2>車内から</h2><div class="grid wide" style="--n:3"><a class="shot" href="views/minase.jpg"><img src="views/minase.jpg" alt="水無瀬の右側の窓"><span>水無瀬の右側の窓</span></a><a class="shot" href="views/mirror.jpg"><img src="views/mirror.jpg" alt="右ミラーに映る青い車"><span>右ミラーに映る青い車</span></a><a class="shot" href="views/kanamori.jpg"><img src="views/kanamori.jpg" alt="金森の運転席"><span>金森の運転席</span></a><a class="shot" href="views/before.jpg"><img src="views/before.jpg" alt="ブレーキを踏む前"><span>ブレーキを踏む前</span></a><a class="shot" href="views/brake.jpg"><img src="views/brake.jpg" alt="セダンのブレーキランプ"><span>セダンのブレーキランプ</span></a><a class="shot" href="views/driveBy.jpg"><img src="views/driveBy.jpg" alt="先に路肩に寄せた場合"><span>先に路肩に寄せた場合</span></a></div></section>
+<section id="cast"><h2>運転席と接触</h2><div class="grid tall" style="--n:3"><a class="shot" href="views/mintDriver.jpg"><img src="views/mintDriver.jpg" alt="右を確かめる水無瀬"><span>右を確かめる水無瀬</span></a><a class="shot" href="views/vanDriver.jpg"><img src="views/vanDriver.jpg" alt="左を向いた金森"><span>左を向いた金森</span></a><a class="shot" href="views/contact.jpg"><img src="views/contact.jpg" alt="接触は1回"><span>接触は1回</span></a></div></section>
+<section id="signals"><h2>事故車のランプと傷</h2><div class="grid wide" style="--n:3"><a class="shot" href="views/vanLamps.jpg"><img src="views/vanLamps.jpg" alt="ミニバンのハザードとブレーキ"><span>ミニバンのハザードとブレーキ</span></a><a class="shot" href="views/sedanLamps.jpg"><img src="views/sedanLamps.jpg" alt="セダンのハザード"><span>セダンのハザード</span></a><a class="shot" href="views/front.jpg"><img src="views/front.jpg" alt="傷の位置を正面から"><span>傷の位置を正面から</span></a></div></section>
+<section id="thanks"><h2>軽が入ったあと</h2><div class="grid tall" style="--n:5"><a class="shot" href="views/gap.jpg"><img src="views/gap.jpg" alt="青い車が待つ"><span>青い車が待つ</span></a><a class="shot" href="views/merge.jpg"><img src="views/merge.jpg" alt="本線に入る"><span>本線に入る</span></a><a class="shot" href="views/thanks1.jpg"><img src="views/thanks1.jpg" alt="お礼の1回目"><span>お礼の1回目</span></a><a class="shot" href="views/off.jpg"><img src="views/off.jpg" alt="消灯"><span>消灯</span></a><a class="shot" href="views/thanks2.jpg"><img src="views/thanks2.jpg" alt="2回目"><span>2回目</span></a></div></section>
+<section id="shoulder"><h2>左の路肩と草地</h2><div class="grid tall" style="--n:2"><a class="shot" href="views/pull.jpg"><img src="views/pull.jpg" alt="左へ寄せる2台"><span>左へ寄せる2台</span></a><a class="shot" href="views/parked.jpg"><img src="views/parked.jpg" alt="白いセダンが前に停車"><span>白いセダンが前に停車</span></a></div></section>
+<section id="grass"><h2>柵の外</h2><div class="grid wide" style="--n:3"><a class="shot" href="views/triangle.jpg"><img src="views/triangle.jpg" alt="後方の三角表示板"><span>後方の三角表示板</span></a><a class="shot" href="views/verge.jpg"><img src="views/verge.jpg" alt="金森と警察官"><span>金森と警察官</span></a><a class="shot" href="views/pass.jpg"><img src="views/pass.jpg" alt="水無瀬の車内から通過"><span>水無瀬の車内から通過</span></a></div></section>
+<section><nav><a href="merge.glb">道路 GLB</a><a href="driver.glb">周囲の運転手 GLB</a>
+<a href="triangle.glb">三角表示板 GLB</a><a href="stats.json">三角形の数</a>
+<a href="benchmark.json">書き出し時間</a><a href="checks.json">動きの検査</a>
+<a href="movie.json">動画の検査</a><a href="../LICENSES.md">素材</a></nav></section>
+</main><script>
+const video=document.querySelector('video')
+for(const b of document.querySelectorAll('[data-seek]'))b.onclick=()=>{
+  video.currentTime=Number(b.dataset.seek)
+  video.play().catch(()=>{})
+}
+for(const key of ['weight','speed']){
+  const buttons=document.querySelectorAll('[data-'+key+']')
+  for(const button of buttons)button.onclick=()=>{
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+    const v=button.dataset[key]
+    if(key==='speed')video.playbackRate=Number(v)
+    else document.querySelectorAll('#pair a').forEach((a,i)=>{
+      a.href=a.querySelector('img').src='views/'+(i?'rear':'dent')+v+'.jpg'
+    })
+  }
+}
+</script></body></html>

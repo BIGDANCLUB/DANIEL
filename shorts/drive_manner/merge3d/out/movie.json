@@ -1,0 +1,33 @@
+{
+  "stream": {
+    "codec_name": "h264",
+    "width": 720,
+    "height": 1280,
+    "avg_frame_rate": "24/1",
+    "duration": "14.250000",
+    "nb_frames": "342"
+  },
+  "decoded": 342,
+  "cuts": [
+    90,
+    114,
+    156,
+    282
+  ],
+  "indicatorTransitions": {
+    "left": [
+      301,
+      310,
+      318,
+      327
+    ],
+    "right": [
+      301,
+      310,
+      318,
+      327
+    ]
+  },
+  "maxOtherChange": 5.544149398803711,
+  "minCutChange": 47.4346923828125
+}

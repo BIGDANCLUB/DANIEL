@@ -1,0 +1,72 @@
+{
+  "trianglesWithoutActors": 3275456,
+  "contact": {
+    "measurements": [
+      {
+        "weight": 0,
+        "clearanceMm": 0.2017
+      },
+      {
+        "weight": 0.25,
+        "clearanceMm": 0.2031
+      },
+      {
+        "weight": 0.5,
+        "clearanceMm": 0.2046
+      },
+      {
+        "weight": 0.75,
+        "clearanceMm": 0.206
+      },
+      {
+        "weight": 1,
+        "clearanceMm": 0.2077
+      }
+    ],
+    "changedVertices": 14488,
+    "maxDepthMm": 37.362,
+    "restored": true
+  },
+  "lights": {
+    "thanks": [
+      {
+        "seconds": 15.1,
+        "on": true
+      },
+      {
+        "seconds": 15.46,
+        "on": false
+      },
+      {
+        "seconds": 15.82,
+        "on": true
+      },
+      {
+        "seconds": 16.18,
+        "on": false
+      }
+    ],
+    "initialGapM": 2.095,
+    "stoppedGapM": 6.315
+  },
+  "traffic": {
+    "vehicles": 94,
+    "samples": 1249,
+    "hz": 48,
+    "minSeparationM": 0.6081,
+    "names": [
+      "van",
+      "kei"
+    ],
+    "atSeconds": 10.729,
+    "railClearanceM": 0.1,
+    "closestToRail": "van",
+    "maxSteeringDeg": 17.272,
+    "impactSpeedKmh": 4.5
+  },
+  "alternate": {
+    "noThanks": true,
+    "pictogram": true,
+    "parked": true
+  }
+}

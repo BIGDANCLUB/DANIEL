@@ -1,0 +1,53 @@
+{
+  "merge": {
+    "triangles": 277137,
+    "bytes": 22667476,
+    "byNode": {
+      "Road": 11505,
+      "Maintenance": 14856,
+      "EdgeLine": 72,
+      "Gore": 114,
+      "MergeDashes": 20,
+      "Arrows": 48,
+      "Divider": 12396,
+      "Rail": 34560,
+      "OppositeRail": 24328,
+      "Verge0": 49684,
+      "Verge1": 28484,
+      "Horizon": 73716,
+      "Gantry-117": 2490,
+      "Gantry-39": 2294,
+      "Gantry24": 2182,
+      "Gantry139": 2154,
+      "Lighting": 11136,
+      "MainWarning": 212,
+      "MergeWarning": 424,
+      "Chevrons": 940,
+      "Island": 5522
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "problems": []
+  },
+  "driver": {
+    "triangles": 1940,
+    "bytes": 57124,
+    "byNode": {
+      "Seated": 1940
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "problems": []
+  },
+  "triangle": {
+    "triangles": 1968,
+    "bytes": 85052,
+    "byNode": {
+      "Base": 864,
+      "Reflector": 1104
+    },
+    "numErrors": 0,
+    "numWarnings": 0,
+    "problems": []
+  }
+}

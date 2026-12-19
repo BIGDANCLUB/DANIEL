@@ -1,0 +1,156 @@
+{
+  "three": "180",
+  "shadowSize": 3072,
+  "antialias": true,
+  "gpu": "SwiftShader",
+  "chromium": "158.0.8127.88",
+  "cpu": 4,
+  "samplesPerView": 3,
+  "warmupsPerView": 1,
+  "format": "PNG",
+  "medianMs": 3151,
+  "medianMsByShot": {
+    "above": 3151,
+    "minase": 3514,
+    "kanamori": 4119,
+    "contact": 2115,
+    "merge": 2906
+  },
+  "records": [
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 3506645,
+      "browserMs": 3138,
+      "totalMs": 3268,
+      "bytes": 4677450
+    },
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 3506645,
+      "browserMs": 2792,
+      "totalMs": 3151,
+      "bytes": 4677450
+    },
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 3506645,
+      "browserMs": 2836,
+      "totalMs": 2984,
+      "bytes": 4677450
+    },
+    {
+      "name": "minase",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1551639,
+      "browserMs": 3359,
+      "totalMs": 3417,
+      "bytes": 2036930
+    },
+    {
+      "name": "minase",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1551639,
+      "browserMs": 3458,
+      "totalMs": 3514,
+      "bytes": 2036930
+    },
+    {
+      "name": "minase",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1551639,
+      "browserMs": 3594,
+      "totalMs": 3653,
+      "bytes": 2036930
+    },
+    {
+      "name": "kanamori",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1940902,
+      "browserMs": 4085,
+      "totalMs": 4162,
+      "bytes": 2445146
+    },
+    {
+      "name": "kanamori",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1940902,
+      "browserMs": 3782,
+      "totalMs": 3856,
+      "bytes": 2445146
+    },
+    {
+      "name": "kanamori",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1940902,
+      "browserMs": 4046,
+      "totalMs": 4119,
+      "bytes": 2445146
+    },
+    {
+      "name": "contact",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1361679,
+      "browserMs": 1979,
+      "totalMs": 2059,
+      "bytes": 2923112
+    },
+    {
+      "name": "contact",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1361679,
+      "browserMs": 2030,
+      "totalMs": 2115,
+      "bytes": 2923112
+    },
+    {
+      "name": "contact",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1361679,
+      "browserMs": 2301,
+      "totalMs": 2385,
+      "bytes": 2923112
+    },
+    {
+      "name": "merge",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 3345688,
+      "browserMs": 2569,
+      "totalMs": 2685,
+      "bytes": 4327049
+    },
+    {
+      "name": "merge",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 3345688,
+      "browserMs": 2985,
+      "totalMs": 3132,
+      "bytes": 4327049
+    },
+    {
+      "name": "merge",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 3345688,
+      "browserMs": 2777,
+      "totalMs": 2906,
+      "bytes": 4327049
+    }
+  ]
+}

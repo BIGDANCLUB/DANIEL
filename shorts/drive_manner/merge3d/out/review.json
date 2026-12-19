@@ -1,14 +1,16 @@
 [
   {
     "width": 390,
-    "images": 34,
+    "initialImages": 34,
+    "uniqueStills": 38,
     "switches": true,
     "speed": true,
     "mp4Playback": true
   },
   {
     "width": 1440,
-    "images": 34,
+    "initialImages": 34,
+    "uniqueStills": 38,
     "switches": true,
     "speed": true,
     "mp4Playback": true

@@ -9,7 +9,7 @@
 | [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) | Dimitrios Savva | 路面の色、法線、粗さと遮蔽。白線の細かな凹凸 |
 | [Asphalt 04](https://polyhaven.com/a/asphalt_04) | Jenelle van Heerden、Sergej Majboroda | 路面の色むら |
 | [Asphalt 02](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | 補修跡 |
-| [Concrete Floor 01](https://polyhaven.com/a/concrete_floor_01) | Rob Tuytel | 中央分離帯、柵の基礎、分流部の縁石 |
+| [Concrete Floor 01](https://polyhaven.com/a/concrete_floor_01) | Rob Tuytel | 中央分離帯、柵の基礎、合流手前の島の縁石 |
 | [Concrete Block Wall](https://polyhaven.com/a/concrete_block_wall) | Charlotte Baglioni | 防音壁 |
 | [Gravel Floor 03](https://polyhaven.com/a/gravel_floor_03) | Charlotte Baglioni | 草地とのり面 |
 | [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) | Greg Zaal | 昼の空と照明。描画時に [day.hdr](../town3d/out/day.hdr) を読み込み |

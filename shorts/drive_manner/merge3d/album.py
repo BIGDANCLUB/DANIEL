@@ -26,7 +26,7 @@ groups = [
             ('entry', '左から近づく加速車線'),
             ('sign', '合流注意'),
             ('pictogram', '本線側の警戒標識'),
-            ('profile', '前に入った赤い車と渋滞の列'),
+            ('profile', '横から見た3台の位置'),
             ('side', '車間を詰めるミニバン'),
             ('touch', '横から見た接触'),
         ],
@@ -233,6 +233,7 @@ nav{gap:10px 16px}
 </main><script>
 const video=document.querySelector('video')
 for(const b of document.querySelectorAll('[data-seek]'))b.onclick=()=>{
+  video.scrollIntoView({block:'nearest'})
   video.currentTime=Number(b.dataset.seek)
   video.play().catch(()=>{})
 }

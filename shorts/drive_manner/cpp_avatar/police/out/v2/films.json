@@ -1,0 +1,61 @@
+{
+  "width": 540,
+  "height": 960,
+  "results": [
+    {
+      "id": "DM-001",
+      "module": "/draft4_r3/film.js",
+      "police": null,
+      "times": [
+        8.2,
+        54.23
+      ]
+    },
+    {
+      "id": "DM-002",
+      "module": "/dm002/film/film.mjs",
+      "police": "v1",
+      "times": [
+        38.51,
+        39.34,
+        39.93,
+        46.04
+      ]
+    },
+    {
+      "id": "DM-002",
+      "module": "/dm002/film/film.mjs",
+      "police": "v2",
+      "times": [
+        38.51,
+        39.34,
+        39.93,
+        46.04
+      ]
+    },
+    {
+      "id": "DM-003",
+      "module": "/dm003/film/film.mjs",
+      "police": "v1",
+      "times": [
+        37.62,
+        38.85,
+        39.64,
+        40.52,
+        41.31
+      ]
+    },
+    {
+      "id": "DM-003",
+      "module": "/dm003/film/film.mjs",
+      "police": "v2",
+      "times": [
+        37.62,
+        38.85,
+        39.64,
+        40.52,
+        41.31
+      ]
+    }
+  ]
+}

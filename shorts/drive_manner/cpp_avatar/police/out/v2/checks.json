@@ -1,0 +1,281 @@
+{
+  "vrm": {
+    "numErrors": 0,
+    "numWarnings": 1
+  },
+  "glb": {
+    "numErrors": 0,
+    "numWarnings": 1
+  },
+  "runtime": {
+    "v1": {
+      "bones": [
+        "hips",
+        "spine",
+        "chest",
+        "upperChest",
+        "neck",
+        "head",
+        "leftShoulder",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftIndexProximal",
+        "leftIndexIntermediate",
+        "leftIndexDistal",
+        "leftMiddleProximal",
+        "leftMiddleIntermediate",
+        "leftMiddleDistal",
+        "leftRingProximal",
+        "leftRingIntermediate",
+        "leftRingDistal",
+        "leftLittleProximal",
+        "leftLittleIntermediate",
+        "leftLittleDistal",
+        "leftThumbMetacarpal",
+        "leftThumbProximal",
+        "leftThumbDistal",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "leftToes",
+        "rightShoulder",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightIndexProximal",
+        "rightIndexIntermediate",
+        "rightIndexDistal",
+        "rightMiddleProximal",
+        "rightMiddleIntermediate",
+        "rightMiddleDistal",
+        "rightRingProximal",
+        "rightRingIntermediate",
+        "rightRingDistal",
+        "rightLittleProximal",
+        "rightLittleIntermediate",
+        "rightLittleDistal",
+        "rightThumbMetacarpal",
+        "rightThumbProximal",
+        "rightThumbDistal",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot",
+        "rightToes"
+      ],
+      "springs": 0,
+      "expressions": [
+        "aa",
+        "angry",
+        "blink",
+        "blinkLeft",
+        "blinkRight",
+        "ee",
+        "happy",
+        "ih",
+        "lookDown",
+        "lookLeft",
+        "lookRight",
+        "lookUp",
+        "oh",
+        "ou",
+        "relaxed",
+        "sad",
+        "surprised",
+        "bow",
+        "firm",
+        "press",
+        "smilingEyes",
+        "troubled"
+      ],
+      "takes": [
+        "Stand",
+        "Smile",
+        "Stern",
+        "Walk",
+        "Window",
+        "Tablet",
+        "Signal",
+        "Talk"
+      ],
+      "mtoon": [],
+      "cheekGreen": {
+        "day": [
+          194,
+          188
+        ],
+        "reverse": [
+          194,
+          188
+        ]
+      },
+      "calls": 61,
+      "triangles": 362722
+    },
+    "v2": {
+      "bones": [
+        "hips",
+        "spine",
+        "chest",
+        "upperChest",
+        "neck",
+        "head",
+        "leftShoulder",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftIndexProximal",
+        "leftIndexIntermediate",
+        "leftIndexDistal",
+        "leftMiddleProximal",
+        "leftMiddleIntermediate",
+        "leftMiddleDistal",
+        "leftRingProximal",
+        "leftRingIntermediate",
+        "leftRingDistal",
+        "leftLittleProximal",
+        "leftLittleIntermediate",
+        "leftLittleDistal",
+        "leftThumbMetacarpal",
+        "leftThumbProximal",
+        "leftThumbDistal",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "leftToes",
+        "rightShoulder",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightIndexProximal",
+        "rightIndexIntermediate",
+        "rightIndexDistal",
+        "rightMiddleProximal",
+        "rightMiddleIntermediate",
+        "rightMiddleDistal",
+        "rightRingProximal",
+        "rightRingIntermediate",
+        "rightRingDistal",
+        "rightLittleProximal",
+        "rightLittleIntermediate",
+        "rightLittleDistal",
+        "rightThumbMetacarpal",
+        "rightThumbProximal",
+        "rightThumbDistal",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot",
+        "rightToes"
+      ],
+      "springs": 0,
+      "expressions": [
+        "aa",
+        "angry",
+        "blink",
+        "blinkLeft",
+        "blinkRight",
+        "ee",
+        "happy",
+        "ih",
+        "lookDown",
+        "lookLeft",
+        "lookRight",
+        "lookUp",
+        "oh",
+        "ou",
+        "relaxed",
+        "sad",
+        "surprised",
+        "bow",
+        "firm",
+        "press",
+        "smilingEyes",
+        "troubled"
+      ],
+      "takes": [
+        "Stand",
+        "Smile",
+        "Stern",
+        "Walk",
+        "Window",
+        "Tablet",
+        "Signal",
+        "Talk"
+      ],
+      "mtoon": [
+        {
+          "name": "Patrol | complexion",
+          "shift": 0.733,
+          "toony": 0.994,
+          "outline": "none"
+        },
+        {
+          "name": "Patrol | jaw outline",
+          "shift": 0,
+          "toony": 0.9,
+          "outline": "screenCoordinates"
+        },
+        {
+          "name": "Patrol | jaw outline (Outline)",
+          "shift": 0,
+          "toony": 0.9,
+          "outline": "screenCoordinates"
+        }
+      ],
+      "cheekGreen": {
+        "day": [
+          192,
+          212
+        ],
+        "reverse": [
+          212,
+          192
+        ]
+      },
+      "calls": 63,
+      "triangles": 350006
+    },
+    "glb": {
+      "clips": [
+        "Stand",
+        "Smile",
+        "Stern",
+        "Walk",
+        "Window",
+        "Tablet",
+        "Signal",
+        "Talk"
+      ],
+      "mtoon": [],
+      "cheekGreen": {
+        "day": [
+          184,
+          209
+        ],
+        "reverse": [
+          184,
+          209
+        ]
+      },
+      "calls": 62,
+      "triangles": 348710
+    },
+    "raw": {
+      "clips": [],
+      "mtoon": [],
+      "cheekGreen": {
+        "day": [
+          184,
+          209
+        ],
+        "reverse": [
+          184,
+          209
+        ]
+      },
+      "calls": 62,
+      "triangles": 348710
+    },
+    "framesPerFormat": 533
+  }
+}

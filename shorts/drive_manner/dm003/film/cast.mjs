@@ -42,21 +42,7 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   const bone = (k) => K.getObjectByName(k)
   const kanFace = expressions(K),
     minFace = expressions(M)
-  // Brow poses follow a curved forehead. A straight blend between the
-  // lowered and raised poses cuts through it, so lift the arc midway.
-  let brow
-  K.traverse((o) => {
-    if (o.isMesh && /Eyebrows/.test(o.name)) brow = o.geometry.attributes.position
-  })
-  const restBrow = brow.clone()
-  let lastLift = 0
-  function archBrow(raise) {
-    const lift = 0.006 * 4 * raise * (1 - raise)
-    if (lift === lastLift) return
-    lastLift = lift
-    for (let i = 0; i < brow.count; i++) brow.setZ(i, restBrow.getZ(i) + lift)
-    brow.needsUpdate = true
-  }
+  // v2 already fits the brow to the forehead throughout the blend.
   const cell = phone()
   K.add(cell)
   const seat = K.position.clone()
@@ -337,7 +323,6 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         obj.material.opacity = chasing ? 0.87 * (1 - S(0.1, 0.42, pos.y - level(pos.z))) : 0.87
       }
     }
-    archBrow(shock)
     const vowels = lips('kanamori', t)
     if (is('startle')) vowels.oh += 0.18 * S(0.75, 0.95, u)
     kanFace(face, vowels, chasing || is('turn', 'startle'))

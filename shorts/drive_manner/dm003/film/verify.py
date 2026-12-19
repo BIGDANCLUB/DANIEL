@@ -16,8 +16,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = ".work/preview_v23b" if fps == 15 else "final_v23b"
-filename = "dm003_" + ("preview_v23b" if fps == 15 else "draft6") + ".mp4"
+mode = f".work/{stage}_v4cast"
+filename = "dm003_" + ("preview_v4cast" if fps == 15 else "v4cast") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -30,55 +30,96 @@ for i in range(count):
     assert (directory / f"{i:04}.jpg").stat().st_size > 2000
 
 
-# Correct integrated level on the AAC encode if the limiter was active.
-def mux(gain=0):
-    cmd = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y"]
-    if gain == 0:
-        cmd += ["-framerate", str(fps), "-i", str(directory / "%04d.jpg")]
-    else:
-        cmd += ["-i", str(film)]
-    cmd += ["-i", ".work/mix.wav", "-map", "0:v:0", "-map", "1:a:0"]
-    if gain == 0:
-        cmd += [
-            "-vf",
-            "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
-            "-colorspace",
-            "bt709",
-            "-color_trc",
-            "bt709",
-            "-color_primaries",
-            "bt709",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "15",
-        ]
-    else:
-        cmd += ["-c:v", "copy"]
-    cmd += [
-        "-af",
-        f"volume={gain}dB",
+# The released take and soundtrack are locked for this cast change.
+release = Path("../../../release/drive_manner/DM-003.mp4")
+subprocess.run(
+    [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-framerate",
+        str(fps),
+        "-i",
+        str(directory / "%04d.jpg"),
+        "-i",
+        release,
+        "-map",
+        "0:v:0",
+        "-map",
+        "1:a:0",
+        "-vf",
+        "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+        "-colorspace",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "15",
         "-c:a",
-        "aac",
-        "-ar",
-        "48000",
-        "-b:a",
-        "192k",
-        "-t",
-        str(duration),
+        "copy",
         "-movflags",
         "+faststart",
-        "-metadata",
-        "title=あおり運転で 車を降りた男",
+        "-map_metadata",
+        "1",
         ".work/mux.mp4",
-    ]
-    subprocess.run(cmd, check=True)
-    Path(".work/mux.mp4").replace(film)
+    ],
+    check=True,
+)
+Path(".work/mux.mp4").replace(film)
 
 
-mux()
+def audio_hash(path):
+    return subprocess.check_output(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-i",
+            path,
+            "-map",
+            "0:a:0",
+            "-c",
+            "copy",
+            "-f",
+            "hash",
+            "-",
+        ],
+        text=True,
+    ).strip()
+
+
+def packet_times(path):
+    """Compare display timestamps, independent of H.264 decode order."""
+    data = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "packet=stream_index,pts_time,duration_time",
+            "-of",
+            "json",
+            path,
+        ]
+    )
+    return sorted(
+        (p["stream_index"], p["pts_time"], p["duration_time"])
+        for p in json.loads(data)["packets"]
+    )
+
+
+aac_hash = audio_hash(film)
+assert aac_hash == audio_hash(release)
+if stage == "final":
+    assert packet_times(film) == packet_times(release)
 
 
 def measure():
@@ -120,9 +161,6 @@ def measure():
 
 
 v, a, silence, lufs, peak = measure()
-if abs(lufs + 14) > 0.049 and peak - 14 - lufs < -1.25:
-    mux(-14 - lufs)
-    v, a, silence, lufs, peak = measure()
 assert abs(lufs + 14) <= 0.1 and peak <= -1 and silence == 0, (lufs, peak, silence)
 # Compare each original trimmed waveform to the decoded soundtrack at the
 # scripted sample offset. No stretching, delay search or time warping.
@@ -455,6 +493,8 @@ print(
     set(expected_cuts) - set(detected),
 )
 
+if stage == "final":
+    assert detected == expected_cuts, (detected, expected_cuts)
 assert max(replay_error) < 6, max(replay_error)
 assert worst < 16 and min_std > 6, (worst, min_std)
 for idx in range(0, len(thumbs), 30):
@@ -533,6 +573,8 @@ result = {
     "shotsWithoutSpeechSeconds": action_seconds,
     "meanDialogueGapSeconds": round(float(dialogue.mean()), 4),
     "allGapsIncludingFoleySeconds": round(float(gaps.mean()), 4),
+    "releaseAudioHash": aac_hash,
+    "releasePacketTimesMatch": True if stage == "final" else None,
     "integratedLUFS": lufs,
     "truePeakDbTP": peak,
     "silenceCount45dB250ms": silence,
@@ -547,6 +589,9 @@ result = {
     "maxMeanTextLumaError": round(float(worst), 3),
 }
 print(json.dumps(result, indent=2))
-Path(mode + "_checks.json").write_text(json.dumps(result, indent=2) + "\n")
+checks_file = Path(
+    "final_v4cast_checks.json" if stage == "final" else mode + "_checks.json"
+)
+checks_file.write_text(json.dumps(result, indent=2) + "\n")
 
 shutil.copy2(film, Path("/home/user/out/drive_manner") / film.name)

@@ -25,6 +25,7 @@ build(){
     PREVIOUS="$previous" ASSETS="$assets" node render.cjs "$mode" | tee -a ".work/$mode.log"
     python3 mix.py
     python3 verify.py "$mode"
+    if [[ "$mode" == final ]]; then python3 compare.py; fi
 }
 case "${1:-all}" in
     preview|final) build "$1";;

@@ -132,10 +132,14 @@ export function rollPath(layout) {
   return { start, hit, impact, duration, approachSpeed: lastSpeed, sample }
 }
 
-async function driver(spec, van, loadDriver) {
-  const asset = loadDriver ? await loadDriver(van) : await load(
+function defaultDriver(van) {
+  return load(
     van ? '../cpp_avatar/kanamori/out/kanamori_v1.vrm' : '../cpp_avatar/out/minase_v3.vrm',
   )
+}
+
+async function driver(spec, van, loadDriver) {
+  const asset = await loadDriver(van)
   const actor = asset.scene
   if (!van) await sit(asset, spec, false)
   else {
@@ -193,7 +197,7 @@ function contactShadows(root, spec) {
   }
 }
 
-export async function createSet({ actors = false, distant = true, loadDriver } = {}) {
+export async function createSet({ actors = false, distant = true, loadDriver = defaultDriver } = {}) {
   const root = new T.Group()
   const [road, vanAsset, keiAsset, brakeGLB, recGLB] = await Promise.all([
     part('slope'),
@@ -232,7 +236,9 @@ export async function createSet({ actors = false, distant = true, loadDriver } =
     if (!/^(Steer_|Axle_)/.test(o.name)) body.add(o)
   }
   front.add(body)
-  const [kanamori, minase] = actors ? await Promise.all([driver(spec, true, loadDriver), driver(keiSpec, false, loadDriver)]) : []
+  const [kanamori, minase] = actors
+    ? await Promise.all([driver(spec, true, loadDriver), driver(keiSpec, false, loadDriver)])
+    : []
   if (actors) {
     body.add(kanamori)
     mint.car.add(minase)

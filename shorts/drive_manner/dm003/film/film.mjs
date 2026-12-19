@@ -23,7 +23,9 @@ async function art(name) {
 // would overwrite those poses with the normalized rig's rest pose.
 async function loadDriver(van) {
   const loader = new GLTFLoader().register((parser) => new VRMLoaderPlugin(parser))
-  return loader.loadAsync(van ? '/cpp_avatar/kanamori/out/kanamori_v2.vrm' : '/cpp_avatar/out/minase_v4.vrm')
+  return loader.loadAsync(
+    van ? '/cpp_avatar/kanamori/out/kanamori_v2.vrm' : '/cpp_avatar/out/minase_v4.vrm',
+  )
 }
 
 export async function build(w, fps) {
@@ -51,6 +53,20 @@ export async function build(w, fps) {
   const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
   const [patrol, police] = await Promise.all([vehicle('patrol'), officer(null, './out/police_v2.vrm')])
   scene.add(patrol)
+  // All three VRMs also contain an unlit fallback. Fail early if it
+  // replaced the lit face, or the screen-space jaw line was dropped.
+  for (const root of [q.minase, q.kanamori, police.root]) {
+    let skin = false, jaw = false
+    root.traverse((o) => {
+      for (const m of [o.material].flat()) {
+        if (!m?.isMToonMaterial) continue
+        if (!m.isOutline && m.outlineWidthMode === 'none') skin = true
+        if (m.isOutline && m.outlineWidthMode === 'screenCoordinates' &&
+            Math.abs(m.outlineWidthFactor - 0.00127) < 1e-6) jaw = true
+      }
+    })
+    if (!skin || !jaw) throw Error('Missing MToon face or jaw on ' + root.name)
+  }
   const actor = cast(q, poses, mouth, scene, shot, patrol, police),
     equip = fittings(q)
   const [header, card1, card2, rec, tel, ...subs] = await Promise.all(

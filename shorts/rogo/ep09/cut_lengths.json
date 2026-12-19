@@ -1,0 +1,214 @@
+{
+ "A01_vegetable_basket": {
+  "first_start": 0.0,
+  "longest_sec": 10.66
+ },
+ "A02_kitchen_table": {
+  "first_start": 11.21,
+  "longest_sec": 10.19
+ },
+ "A03_harue_calc": {
+  "first_start": 21.95,
+  "longest_sec": 34.66
+ },
+ "A04_kiyoshi_tea": {
+  "first_start": 57.16,
+  "longest_sec": 11.01
+ },
+ "B01_kyushoku_center": {
+  "first_start": 68.72,
+  "longest_sec": 19.96
+ },
+ "B01b_kids_lunch": {
+  "first_start": 89.23,
+  "longest_sec": 17.79
+ },
+ "B02_retirement": {
+  "first_start": 107.57,
+  "longest_sec": 16.97
+ },
+ "B03_kiyoshi_intro": {
+  "first_start": 125.09,
+  "longest_sec": 12.86
+ },
+ "B04_empty_days": {
+  "first_start": 138.5,
+  "longest_sec": 31.14
+ },
+ "C01_flyer": {
+  "first_start": 170.19,
+  "longest_sec": 26.15
+ },
+ "C02_city_farm_lottery": {
+  "first_start": 196.89,
+  "longest_sec": 11.19
+ },
+ "C03_harue_plan": {
+  "first_start": 208.63,
+  "longest_sec": 18.65
+ },
+ "C04_kiyoshi_nod": {
+  "first_start": 227.83,
+  "longest_sec": 7.09
+ },
+ "D01_farm_first_day": {
+  "first_start": 235.47,
+  "longest_sec": 24.93
+ },
+ "D02_tools_shop": {
+  "first_start": 260.95,
+  "longest_sec": 20.74
+ },
+ "D03_first_seeds": {
+  "first_start": 282.24,
+  "longest_sec": 26.41
+ },
+ "E01_garden_center": {
+  "first_start": 309.2,
+  "longest_sec": 21.23
+ },
+ "E02_fertilizer": {
+  "first_start": 330.98,
+  "longest_sec": 8.76
+ },
+ "E03_bus_stop": {
+  "first_start": 340.29,
+  "longest_sec": 12.34
+ },
+ "F01_rain_weeds": {
+  "first_start": 353.18,
+  "longest_sec": 8.79
+ },
+ "F02_neighbor_plots": {
+  "first_start": 362.52,
+  "longest_sec": 8.27
+ },
+ "F03_kiyoshi_lunch": {
+  "first_start": 371.34,
+  "longest_sec": 11.86
+ },
+ "F04_oshima_tiller": {
+  "first_start": 383.75,
+  "longest_sec": 15.1
+ },
+ "F05_oshima_gear": {
+  "first_start": 399.4,
+  "longest_sec": 17.69
+ },
+ "F06_oshima_laugh": {
+  "first_start": 417.64,
+  "longest_sec": 10.56
+ },
+ "G01_harvest_cucumber": {
+  "first_start": 428.75,
+  "longest_sec": 7.42
+ },
+ "G02_kitchen_flood": {
+  "first_start": 436.72,
+  "longest_sec": 25.13
+ },
+ "G03_neighbor_gift": {
+  "first_start": 462.4,
+  "longest_sec": 11.37
+ },
+ "G04_cool_box": {
+  "first_start": 474.32,
+  "longest_sec": 13.24
+ },
+ "G05_grandkids": {
+  "first_start": 488.11,
+  "longest_sec": 14.4
+ },
+ "G06_grandkids_harvest": {
+  "first_start": 503.06,
+  "longest_sec": 17.58
+ },
+ "H01_heat": {
+  "first_start": 521.19,
+  "longest_sec": 6.71
+ },
+ "H02_harue_dizzy": {
+  "first_start": 528.45,
+  "longest_sec": 5.51
+ },
+ "H03_back_pain": {
+  "first_start": 534.51,
+  "longest_sec": 14.17
+ },
+ "H04_kiyoshi_massage": {
+  "first_start": 549.23,
+  "longest_sec": 18.84
+ },
+ "J01_typhoon": {
+  "first_start": 568.62,
+  "longest_sec": 10.17
+ },
+ "J02_rebuild": {
+  "first_start": 579.34,
+  "longest_sec": 18.7
+ },
+ "J03_gift_chain": {
+  "first_start": 598.59,
+  "longest_sec": 15.14
+ },
+ "J04_department_store": {
+  "first_start": 614.28,
+  "longest_sec": 21.62
+ },
+ "K01_notebook_night": {
+  "first_start": 636.45,
+  "longest_sec": 14.18
+ },
+ "K02_harue_calc_again": {
+  "first_start": 651.18,
+  "longest_sec": 17.72
+ },
+ "K03_harue_shock": {
+  "first_start": 669.45,
+  "longest_sec": 5.96
+ },
+ "K04_kyushoku_memory": {
+  "first_start": 675.96,
+  "longest_sec": 9.35
+ },
+ "K05_harue_think": {
+  "first_start": 685.86,
+  "longest_sec": 41.83
+ },
+ "L01_new_plan": {
+  "first_start": 728.24,
+  "longest_sec": 16.34
+ },
+ "L02_child_kitchen": {
+  "first_start": 745.13,
+  "longest_sec": 17.48
+ },
+ "L03_cooking_kids": {
+  "first_start": 763.16,
+  "longest_sec": 30.56
+ },
+ "M01_kitchen_again": {
+  "first_start": 794.27,
+  "longest_sec": 12.27
+ },
+ "M02_last_page": {
+  "first_start": 807.09,
+  "longest_sec": 23.81
+ },
+ "M03_phone_daughter": {
+  "first_start": 831.45,
+  "longest_sec": 16.92
+ },
+ "N01_spring_farm": {
+  "first_start": 953.31,
+  "longest_sec": 10.93
+ },
+ "N02_two_planting": {
+  "first_start": 964.79,
+  "longest_sec": 5.8
+ },
+ "N03_smile": {
+  "first_start": 971.14,
+  "longest_sec": 21.53
+ }
+}

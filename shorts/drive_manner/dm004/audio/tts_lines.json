@@ -1,0 +1,111 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。渋滞した高速道路の合流部。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "minase": {
+   "gemini": "Leda",
+   "style": "# AUDIO PROFILE\n19歳の日本人女子大生。アニメのヒロインを演じる声優のような、高めで澄んだ、かわいい声。まっすぐで正義感がある。"
+  },
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。感情の起伏がとても激しく、いらだち・あせり・絶望を声にそのまま出す。アニメの悪役のように大げさに、息づかいや声の震え・裏返りも入れる。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kanamori",
+   "say": "合流？入れるかよ",
+   "tone": "鼻で笑って見下す",
+   "out": "lines/01_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "入れてもらえるかな…",
+   "tone": "少し不安そうに、独り言",
+   "out": "lines/02_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "入れねぇよ！",
+   "tone": "意地悪く、強く言い放つ",
+   "out": "lines/04_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "えっ、そこ詰めるの？",
+   "tone": "おどろいて、あきれる",
+   "out": "lines/05_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ほら、行けねぇだろ",
+   "tone": "横を見てにやにや、得意げに",
+   "out": "lines/06_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "うわっ！？",
+   "tone": "追突して、声が裏返るほどおどろく",
+   "out": "lines/09_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "追突しました…",
+   "tone": "電話で、動揺して声が震える",
+   "out": "lines/14_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ウソだろ、また傷が…",
+   "tone": "泣きそうに声を震わせ、絶望して",
+   "out": "lines/15_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "ありがとうございます！",
+   "tone": "譲ってもらって、明るく感謝の独り言",
+   "out": "lines/16_minase.wav"
+  },
+  {
+   "who": "minase",
+   "say": "1台ずつ、交互にね",
+   "tone": "おだやかに、少しあきれて",
+   "out": "lines/17_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "よそ見してました…",
+   "tone": "しょんぼりと小さく",
+   "out": "lines/18_kanamori.wav"
+  },
+  {
+   "who": "police",
+   "say": "車間、つめすぎでしたね",
+   "tone": "ていねいだが、きっぱり",
+   "out": "lines/19_police.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "入れたくなかっただけで…",
+   "tone": "目をそらして、ぼそぼそ言いわけ",
+   "out": "lines/20_kanamori.wav"
+  },
+  {
+   "who": "police",
+   "say": "よそ見も危険です",
+   "tone": "冷静に、はっきり",
+   "out": "lines/21_police.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "車間、あけときゃ…",
+   "tone": "半泣きで、情けなく後悔",
+   "out": "lines/22_kanamori.wav"
+  }
+ ]
+}

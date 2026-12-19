@@ -5,9 +5,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "おっせぇな！",
-  "tone": "いらいらした独り言",
+  "tone": "大きく『ッチ』と舌打ちしてから、いらいらを吐き捨てるように強く",
   "file": "lines/01_kanamori.wav",
-  "sec": 1.53
+  "sec": 2.13
  },
  {
   "n": "03",
@@ -25,9 +25,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "どけって言ってんだよ！",
-  "tone": "怒鳴って",
+  "tone": "かっとなって、窓の中で怒鳴り散らす（声を張り上げる）",
   "file": "lines/04_kanamori.wav",
-  "sec": 1.73
+  "sec": 1.95
  },
  {
   "n": "05",
@@ -45,9 +45,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "チッ、赤かよ",
-  "tone": "舌打ちして、いらいらした独り言（短く）",
+  "tone": "『チッ』と大きく舌打ちして、いらいらを吐き出す",
   "file": "lines/06b_kanamori.wav",
-  "sec": 1.91
+  "sec": 1.86
  },
  {
   "n": "07",
@@ -55,9 +55,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "ちょっと話つけてやる",
-  "tone": "すごんで、低く",
+  "tone": "けんか腰で、低くすごむ（怒りをためた声）",
   "file": "lines/07_kanamori.wav",
-  "sec": 1.45
+  "sec": 1.58
  },
  {
   "n": "08",
@@ -65,9 +65,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "おい、降りろよ！",
-  "tone": "窓の外から怒鳴る",
+  "tone": "窓の外から、相手をおどすように怒鳴る（声を荒らげる）",
   "file": "lines/08_kanamori.wav",
-  "sec": 1.42
+  "sec": 1.32
  },
  {
   "n": "08b",
@@ -105,9 +105,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "は？…うそだろ！？",
-  "tone": "振り向いて、絶叫",
+  "tone": "自分の車が動いているのに気づき、声が裏返るほどの大パニックで絶叫。リミッターを外して",
   "file": "lines/11_kanamori.wav",
-  "sec": 2.05
+  "sec": 1.86
  },
  {
   "n": "12",
@@ -115,9 +115,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "待て待て待てっ！",
-  "tone": "走って追いかけながら、必死に。息を切らして",
+  "tone": "全力で走りながら、ぜえぜえ息を切らし、半泣きで必死に叫ぶ",
   "file": "lines/12_kanamori.wav",
-  "sec": 2.55
+  "sec": 4.21
  },
  {
   "n": "13b",
@@ -125,9 +125,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "あぁぁ…！",
-  "tone": "自分の車がぶつかるのを見て、情けない悲鳴（短く）",
+  "tone": "自分の車がガードレールにぶつかる瞬間、両手で頭をかかえて長く情けない悲鳴を上げる（1秒以上のばす）",
   "file": "lines/13b_kanamori.wav",
-  "sec": 1.09
+  "sec": 1.85
  },
  {
   "n": "15",
@@ -135,9 +135,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "ガードレールに当てました…",
-  "tone": "電話で、弱々しいが早口で（2秒くらいで言い切る）",
+  "tone": "電話で、動揺して声がひどく震え、どもりながら早口であせって（2.5秒以内）",
   "file": "lines/15_kanamori.wav",
-  "sec": 2.48
+  "sec": 2.5
  },
  {
   "n": "16",
@@ -145,9 +145,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "俺の…残クレが…",
-  "tone": "泣き声で、情けなく",
+  "tone": "泣き出す寸前で声を震わせ、鼻をすするように、がっくりと絶望して",
   "file": "lines/16_kanamori.wav",
-  "sec": 2.2
+  "sec": 3.35
  },
  {
   "n": "17",
@@ -175,9 +175,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "りょ、両方…？",
-  "tone": "目をむいて動揺、短く",
+  "tone": "目をむいて、声が裏返るほどパニックになって",
   "file": "lines/17c_kanamori.wav",
-  "sec": 1.0
+  "sec": 3.19
  },
  {
   "n": "18",
@@ -185,8 +185,8 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "返す時、どうすんだよ…",
-  "tone": "泣き声で、独り言",
+  "tone": "半泣きで声を震わせ、情けなく絶望した独り言",
   "file": "lines/18_kanamori.wav",
-  "sec": 2.66
+  "sec": 3.52
  }
 ]

@@ -1,13 +1,13 @@
 {
   "picture": {
-    "luma": 85.84824,
-    "contrast": 53.0523,
-    "saturation": 78.12197,
+    "luma": 85.80293,
+    "contrast": 53.04357,
+    "saturation": 78.1676,
     "above249": 0.00047,
-    "below6": 0.03664,
-    "laplacianStd": 43.43578,
-    "medianChange": 1.991,
-    "p90Change": 9.079,
+    "below6": 0.03665,
+    "laplacianStd": 43.42504,
+    "medianChange": 1.99,
+    "p90Change": 9.098,
     "changeBelowPoint45": 0.04456,
     "changeBelowPoint10": 0.04164,
     "loopChange": 22.597,
@@ -20,9 +20,9 @@
       246,
       267,
       309,
-      331,
+      332,
       381,
-      420,
+      421,
       467,
       488,
       513,
@@ -53,7 +53,7 @@
   },
   "dashcamOverlayFrames": 149,
   "replayFrames": 36,
-  "maxReplayMeanPixelError": 1.2935,
+  "maxReplayMeanPixelError": 1.2937,
   "film": "dm003_draft6.mp4",
   "size": [
     1080,
@@ -184,11 +184,11 @@
         17.1
       ],
       [
-        19.1667,
+        19.2,
         19.4333
       ],
       [
-        21.2667,
+        21.3,
         21.5
       ],
       [
@@ -235,13 +235,13 @@
       "talk4": 50,
       "talk5": 55,
       "talk6b": 42,
-      "neutral": 22,
-      "talk7": 47,
-      "note": 39,
-      "talk8": 40,
+      "neutral": 23,
+      "talk7": 46,
+      "note": 40,
+      "talk8": 39,
       "talk8b": 43,
-      "talk9": 62,
-      "talk10": 55,
+      "talk9": 63,
+      "talk10": 56,
       "talk11": 58,
       "talk12": 72,
       "talk13b": 39,
@@ -273,19 +273,19 @@
     "arrive": 1.5,
     "loop": 0.84
   },
-  "meanDialogueGapSeconds": 0.2317,
-  "allGapsIncludingFoleySeconds": 0.58,
+  "meanDialogueGapSeconds": 0.2308,
+  "allGapsIncludingFoleySeconds": 0.5794,
   "integratedLUFS": -14.0,
-  "truePeakDbTP": -2.7,
+  "truePeakDbTP": -2.6,
   "silenceCount45dB250ms": 0,
-  "speechSeconds": 34.99,
+  "speechSeconds": 35.0,
   "stage": {
     "fps": 30,
     "count": 1410,
     "minStoppedGapM": 2.780000000000001,
     "stopClearanceM": 0.7389999999999999,
     "unoccupiedFrames": 426,
-    "wheelTurnRad": 0.4547383249428221,
+    "wheelTurnRad": 0.4704469663587798,
     "stopLineCrossings": 1,
     "firstContactSec": 26.2,
     "chase": {
@@ -294,7 +294,7 @@
       "minSoleM": 0.0011212927085218205,
       "maxPlantedClearanceM": 0.0023326128862579953,
       "maxPlantShiftM": 1.790180836524724e-15,
-      "minRearGapM": 2.9608118462808424,
+      "minRearGapM": 2.9568711019262484,
       "minPoleClearanceM": 0.6513838675151302,
       "minX": -5.335096617822546,
       "maxX": -4.38589822856341,
@@ -307,43 +307,43 @@
     "actorOriginInsideFenceM": 0.7599999999999998,
     "vanCenterZ": {
       "foot": {
-        "from": -9.902851543581127,
-        "to": -9.735523053114198
+        "from": -9.903167497455994,
+        "to": -9.730058752475113
       },
       "approach": {
-        "from": -9.727652877229804,
-        "to": -9.719230094429118
+        "from": -9.727524704448054,
+        "to": -9.719285025621296
       },
       "lock": {
-        "from": -9.71904699045519,
-        "to": -9.715273711913792
+        "from": -9.719101921647368,
+        "to": -9.715330506761555
       },
       "dial": {
-        "from": -9.715084395754577,
-        "to": -9.710540807933452
+        "from": -9.715141190602342,
+        "to": -9.710597602781217
       },
       "help": {
-        "from": -9.710351491774238,
-        "to": -9.69701488587882
+        "from": -9.710408286622002,
+        "to": -9.697073485081575
       },
       "behind": {
-        "from": -9.689880747252683,
-        "to": -8.83875577381533
+        "from": -9.695164607704259,
+        "to": -8.848704881883863
       },
       "empty": {
-        "from": -8.799352463041613,
-        "to": -7.2864104227939315
+        "from": -8.809425290901261,
+        "to": -7.299211496465462
       },
       "turn": {
-        "from": -7.224948958069097,
-        "to": -4.88654194086447
+        "from": -7.237808217357938,
+        "to": -4.900005852781406
       },
       "chase": {
-        "from": -4.802584720774103,
-        "to": 1.8965295232415933
+        "from": -4.81601614652325,
+        "to": 1.8912876021940068
       },
       "impact": {
-        "from": 1.9924066009436459,
+        "from": 1.9873099654709225,
         "to": 5.542066050485871
       }
     },
@@ -376,6 +376,6 @@
     1397
   ],
   "checkedVoiceClips": 19,
-  "minVoiceCorrelation": 0.9052,
+  "minVoiceCorrelation": 0.9051,
   "maxMeanTextLumaError": 3.754
 }

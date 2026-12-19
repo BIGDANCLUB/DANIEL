@@ -385,6 +385,6 @@ export async function build(w, fps) {
     ctx.restore()
     return canvas.toDataURL('image/jpeg', 0.975).split(',')[1]
   }
-  frame.audit = () => audit(q, scene, stage, shots, fps, patrol, police.root)
+  frame.audit = () => audit(q, scene, stage, shots, fps, patrol, police.root, mouth)
   return frame
 }

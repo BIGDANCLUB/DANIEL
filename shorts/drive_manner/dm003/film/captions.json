@@ -4,199 +4,223 @@
     "art": "talk1",
     "caption": "おっせぇな！",
     "start": 0.2,
-    "end": 2.03,
+    "end": 2.55,
     "highlight": "おっせぇ"
   },
   {
     "n": "3",
     "art": "talk3",
     "caption": "えっ、近い…",
-    "start": 3.03,
-    "end": 4.24,
+    "start": 3.55,
+    "end": 4.76,
     "highlight": "近い"
   },
   {
     "n": "4",
     "art": "talk4",
     "caption": "どけって／言ってんだよ！",
-    "start": 4.5,
-    "end": 6.14,
+    "start": 5.02,
+    "end": 6.93,
     "highlight": "どけ"
   },
   {
     "n": "5",
     "art": "talk5",
     "caption": "きゃーっ！！",
-    "start": 6.34,
-    "end": 8.17,
+    "start": 7.13,
+    "end": 8.96,
     "highlight": "きゃーっ"
   },
   {
     "n": "6b",
     "art": "talk6b",
     "caption": "チッ、赤かよ",
-    "start": 8.87,
-    "end": 10.28,
+    "start": 9.66,
+    "end": 11.42,
     "highlight": "赤"
   },
   {
     "n": "7",
     "art": "neutral",
     "caption": "N（ニュートラル）",
-    "start": 10.28,
-    "end": 11.03,
+    "start": 11.42,
+    "end": 12.17,
     "highlight": ""
   },
   {
     "n": "7",
     "art": "talk7",
     "caption": "ちょっと／話つけてやる",
-    "start": 11.03,
-    "end": 12.58,
+    "start": 12.17,
+    "end": 13.82,
     "highlight": "話"
   },
   {
     "n": "7",
     "art": "note",
     "caption": "駐車ブレーキ、かけ忘れ",
-    "start": 12.68,
-    "end": 14.0,
+    "start": 13.92,
+    "end": 15.24,
     "highlight": ""
   },
   {
     "n": "8",
     "art": "talk8",
     "caption": "おい、降りろよ！",
-    "start": 14.0,
-    "end": 15.31,
+    "start": 15.24,
+    "end": 16.46,
     "highlight": "降りろ"
   },
   {
     "n": "8b",
     "art": "talk8b",
     "caption": "降りない、降りない…",
-    "start": 15.54,
-    "end": 16.99,
+    "start": 16.69,
+    "end": 18.14,
     "highlight": "降りない"
   },
   {
     "n": "9",
     "art": "talk9",
     "caption": "もしもし、／あおられてます！",
-    "start": 17.08,
-    "end": 19.16,
+    "start": 18.23,
+    "end": 20.31,
     "highlight": "あおられて"
   },
   {
     "n": "10",
     "art": "talk10",
     "caption": "車が勝手に／動いてる！",
-    "start": 19.42,
-    "end": 21.26,
+    "start": 20.57,
+    "end": 22.41,
     "highlight": "動いてる"
   },
   {
     "n": "11",
     "art": "talk11",
     "caption": "は？…／うそだろ！？",
-    "start": 21.48,
-    "end": 23.42,
+    "start": 22.63,
+    "end": 24.43,
     "highlight": "うそだろ"
   },
   {
     "n": "12",
-    "art": "talk12",
-    "caption": "待て待て待てっ！",
-    "start": 23.61,
-    "end": 26.02,
+    "art": "talk12a",
+    "caption": "待て待て",
+    "start": 24.65,
+    "end": 26.66,
+    "highlight": "待て待て"
+  },
+  {
+    "n": "12",
+    "art": "talk12b",
+    "caption": "待てっ！",
+    "start": 26.66,
+    "end": 28.82,
     "highlight": "待てっ"
   },
   {
     "n": "13b",
     "art": "talk13b",
     "caption": "あぁぁ…！",
-    "start": 26.2,
-    "end": 27.47,
+    "start": 29.0,
+    "end": 30.7,
     "highlight": "あぁぁ"
   },
   {
     "n": "13b",
     "art": "hit",
     "caption": "ゴンッ！",
-    "start": 26.2,
-    "end": 26.88,
+    "start": 29.0,
+    "end": 29.68,
     "highlight": ""
   },
   {
     "n": "15",
     "art": "talk15",
     "caption": "ガードレールに／当てました…",
-    "start": 28.58,
-    "end": 30.95,
+    "start": 31.38,
+    "end": 33.85,
     "highlight": "ガードレール"
   },
   {
     "n": "16",
-    "art": "talk16",
-    "caption": "俺の…／残クレが…",
-    "start": 31.22,
-    "end": 33.31,
+    "art": "talk16a",
+    "caption": "俺の…",
+    "start": 34.12,
+    "end": 35.85,
+    "highlight": "俺の"
+  },
+  {
+    "n": "16",
+    "art": "talk16b",
+    "caption": "残クレが…",
+    "start": 35.85,
+    "end": 37.43,
     "highlight": "残クレ"
   },
   {
     "n": "17",
     "art": "talk17a",
     "caption": "あおりも割りこみも、",
-    "start": 33.59,
-    "end": 35.04,
+    "start": 37.71,
+    "end": 39.13,
     "highlight": "割りこみ"
   },
   {
     "n": "17",
     "art": "talk17b",
     "caption": "ドラレコに映ってます",
-    "start": 35.04,
-    "end": 37.11,
+    "start": 39.13,
+    "end": 41.23,
     "highlight": "ドラレコ"
   },
   {
     "n": "17b",
     "art": "talk17ba",
     "caption": "事故の件と、",
-    "start": 38.19,
-    "end": 39.27,
+    "start": 42.31,
+    "end": 43.39,
     "highlight": "事故"
   },
   {
     "n": "17b",
     "art": "talk17bb",
     "caption": "あおりの件、／両方うかがいます",
-    "start": 39.27,
-    "end": 41.62,
+    "start": 43.39,
+    "end": 45.74,
     "highlight": "両方"
   },
   {
     "n": "17c",
-    "art": "talk17c",
-    "caption": "りょ、両方…？",
-    "start": 41.86,
-    "end": 42.97,
+    "art": "talk17ca",
+    "caption": "りょ、",
+    "start": 45.98,
+    "end": 47.39,
+    "highlight": "りょ"
+  },
+  {
+    "n": "17c",
+    "art": "talk17cb",
+    "caption": "両方…？",
+    "start": 47.39,
+    "end": 49.28,
     "highlight": "両方"
   },
   {
     "n": "18",
     "art": "talk18a",
     "caption": "返す時、",
-    "start": 43.09,
-    "end": 44.44,
+    "start": 49.4,
+    "end": 51.16,
     "highlight": "返す時"
   },
   {
     "n": "18",
     "art": "talk18b",
     "caption": "どうすんだよ…",
-    "start": 44.44,
-    "end": 46.16,
+    "start": 51.16,
+    "end": 53.4,
     "highlight": "どうすんだよ"
   }
 ]

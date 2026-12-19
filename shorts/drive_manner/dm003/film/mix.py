@@ -48,11 +48,20 @@ def air(rate):
 
 t = np.arange(len(ambience)) / R
 inside = np.zeros_like(t)
-for (
-    name
-) in (
-    "anger mirror glance brake neutral approach lock dial help behind lamp calm".split()
-):
+for name in [
+    "anger",
+    "mirror",
+    "glance",
+    "brake",
+    "neutral",
+    "approach",
+    "lock",
+    "dial",
+    "help",
+    "behind",
+    "lamp",
+    "calm",
+]:
     a, b = (shots[name][key] for key in ["start", "end"])
     inside += np.clip((t - a + 0.05) * 10, 0, 1) - np.clip((t - b + 0.05) * 10, 0, 1)
 moving = np.clip((shots["grade"]["end"] - t) * 0.81, 0, 1)
@@ -252,7 +261,13 @@ cue("chase", 0.39, "tread", 0.047, 0.14, pitch=0.9)
 cue("impact", 0, "roll", 0.042, hit - shots["impact"]["start"])
 sound(hit, 2.22, "impact", 0.209)
 cue("crease", 0.39, "bird", 0.009, 0.21, pan=-0.33)
-cue("report", 0.03, "ring", 0.041, 0.72)
+cue(
+    "report",
+    0.03,
+    "ring",
+    0.041,
+    min(0.72, shots["safe"]["start"] - shots["report"]["start"] - 0.03),
+)
 cue("loss", 0.37, "bird", 0.01, 0.22, pan=0.27, pitch=0.92)
 cue("lamp", 0.04, "click", 0.043, 0.13)
 cue("rearreplay", 0, "roll", 0.023)
@@ -279,7 +294,6 @@ summary = {
     "effects": rms_db(fx),
     "events": sorted(events),
 }
-Path(".work/sound.json").write_text(json.dumps(summary, indent=2))
 print(summary["speech"], summary["environment"], summary["effects"], len(events))
 x = ambience + fx + speech[:, None]
 x = 0.89 * np.tanh(x / 0.89)
@@ -317,3 +331,6 @@ b = normalize(
     ["-c:a", "pcm_s24le", str(P / "mix.wav")],
 )
 print(b)
+# Compensate for the small residual reported by the second loudnorm pass.
+summary["gainDb"] = round(-14 - float(b["output_i"]), 2)
+(P / "sound.json").write_text(json.dumps(summary, indent=2) + "\n")

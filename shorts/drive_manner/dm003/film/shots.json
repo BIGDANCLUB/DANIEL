@@ -11,244 +11,244 @@
     "name": "anger",
     "kind": "F",
     "start": 1.05,
-    "end": 2.03
+    "end": 2.55
   },
   {
     "n": "2",
     "name": "mirror",
     "kind": "M",
-    "start": 2.03,
-    "end": 3.03
+    "start": 2.55,
+    "end": 3.55
   },
   {
     "n": "3",
     "name": "glance",
     "kind": "F",
-    "start": 3.03,
-    "end": 4.5
+    "start": 3.55,
+    "end": 5.02
   },
   {
     "n": "4",
     "name": "cutin",
     "kind": "I",
-    "start": 4.5,
-    "end": 6.34
+    "start": 5.02,
+    "end": 7.13
   },
   {
     "n": "5",
     "name": "brake",
     "kind": "I",
-    "start": 6.34,
-    "end": 8.17
+    "start": 7.13,
+    "end": 8.96
   },
   {
     "n": "6",
     "name": "grade",
     "kind": "W",
-    "start": 8.17,
-    "end": 8.87
+    "start": 8.96,
+    "end": 9.66
   },
   {
     "n": "6b",
     "name": "signal",
     "kind": "W",
-    "start": 8.87,
-    "end": 10.28
+    "start": 9.66,
+    "end": 11.42
   },
   {
     "n": "7",
     "name": "neutral",
     "kind": "M",
-    "start": 10.28,
-    "end": 11.03
+    "start": 11.42,
+    "end": 12.17
   },
   {
     "n": "7",
     "name": "exit",
     "kind": "W",
-    "start": 11.03,
-    "end": 12.68
+    "start": 12.17,
+    "end": 13.92
   },
   {
     "n": "7",
     "name": "foot",
     "kind": "M",
-    "start": 12.68,
-    "end": 14.0
+    "start": 13.92,
+    "end": 15.24
   },
   {
     "n": "8",
     "name": "approach",
     "kind": "I",
-    "start": 14.0,
-    "end": 15.54
+    "start": 15.24,
+    "end": 16.69
   },
   {
     "n": "8b",
     "name": "lock",
     "kind": "M",
-    "start": 15.54,
-    "end": 16.25
+    "start": 16.69,
+    "end": 17.4
   },
   {
     "n": "8b",
     "name": "dial",
     "kind": "M",
-    "start": 16.25,
-    "end": 17.08
+    "start": 17.4,
+    "end": 18.23
   },
   {
     "n": "9",
     "name": "help",
     "kind": "F",
-    "start": 17.08,
-    "end": 19.42
+    "start": 18.23,
+    "end": 20.57
   },
   {
     "n": "10",
     "name": "behind",
     "kind": "I",
-    "start": 19.42,
-    "end": 20.45
+    "start": 20.57,
+    "end": 21.6
   },
   {
     "n": "10",
     "name": "empty",
     "kind": "W",
-    "start": 20.45,
-    "end": 21.48
+    "start": 21.6,
+    "end": 22.63
   },
   {
     "n": "11",
     "name": "turn",
     "kind": "F",
-    "start": 21.48,
-    "end": 22.6
+    "start": 22.63,
+    "end": 25.4
   },
   {
     "n": "12",
     "name": "chase",
     "kind": "W",
-    "start": 22.6,
-    "end": 25.0
+    "start": 25.4,
+    "end": 27.8
   },
   {
     "n": "13",
     "name": "impact",
     "kind": "H",
-    "start": 25.0,
-    "end": 26.88
+    "start": 27.8,
+    "end": 29.68
   },
   {
     "n": "14",
     "name": "crease",
     "kind": "M",
-    "start": 26.88,
-    "end": 27.68
+    "start": 29.68,
+    "end": 30.7
   },
   {
     "n": "15",
     "name": "report",
     "kind": "M",
-    "start": 27.68,
-    "end": 28.58
+    "start": 30.7,
+    "end": 31.38
   },
   {
     "n": "15",
     "name": "safe",
     "kind": "W",
-    "start": 28.58,
-    "end": 29.85
+    "start": 31.38,
+    "end": 32.7
   },
   {
     "n": "15",
     "name": "call",
     "kind": "F",
-    "start": 29.85,
-    "end": 31.22
+    "start": 32.7,
+    "end": 34.12
   },
   {
     "n": "16",
     "name": "loss",
     "kind": "W",
-    "start": 31.22,
-    "end": 33.59
+    "start": 34.12,
+    "end": 37.71
   },
   {
     "n": "17",
     "name": "lamp",
     "kind": "M",
-    "start": 33.59,
-    "end": 34.21
+    "start": 37.71,
+    "end": 38.33
   },
   {
     "n": "17",
     "name": "rearreplay",
     "kind": "I",
-    "start": 34.21,
-    "end": 34.8
+    "start": 38.33,
+    "end": 38.92
   },
   {
     "n": "17",
     "name": "frontreplay",
     "kind": "I",
-    "start": 34.8,
-    "end": 35.42
+    "start": 38.92,
+    "end": 39.54
   },
   {
     "n": "17",
     "name": "calm",
     "kind": "F",
-    "start": 35.42,
-    "end": 36.69
+    "start": 39.54,
+    "end": 40.81
   },
   {
     "n": "17a",
     "name": "arrive",
     "kind": "W",
-    "start": 36.69,
-    "end": 38.19
+    "start": 40.81,
+    "end": 42.31
   },
   {
     "n": "17b",
     "name": "question",
     "kind": "W",
-    "start": 38.19,
-    "end": 39.27
+    "start": 42.31,
+    "end": 43.39
   },
   {
     "n": "17b",
     "name": "officer",
     "kind": "F",
-    "start": 39.27,
-    "end": 41.86
+    "start": 43.39,
+    "end": 45.98
   },
   {
     "n": "17c",
     "name": "startle",
     "kind": "F",
-    "start": 41.86,
-    "end": 43.09
+    "start": 45.98,
+    "end": 49.4
   },
   {
     "n": "18",
     "name": "sink",
     "kind": "W",
-    "start": 43.09,
-    "end": 44.44
+    "start": 49.4,
+    "end": 51.16
   },
   {
     "n": "18",
     "name": "tears",
     "kind": "F",
-    "start": 44.44,
-    "end": 46.16
+    "start": 51.16,
+    "end": 53.4
   },
   {
     "n": "19",
     "name": "loop",
     "kind": "I",
-    "start": 46.16,
-    "end": 47.0
+    "start": 53.4,
+    "end": 54.266666666666666
   }
 ]

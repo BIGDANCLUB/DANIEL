@@ -8,25 +8,30 @@ const keys = { a: 'aa', i: 'ih', u: 'ou', e: 'ee', o: 'oh' }
 const blink = (t, ...at) => Math.max(0, ...at.map((x) => 1 - S(0.013, 0.097, Math.abs(x - t))))
 import { phone } from '/dm002/film/props.mjs'
 import { contact } from '/highway3d/studio.mjs'
-function expressions(actor) {
+function expressions(actor, minase = false) {
   const parts = []
   actor.traverse((o) => {
     if (o.morphTargetDictionary) parts.push(o)
   })
-  return (face, w, steadyEyes = false) => {
+  return (face, w) => {
     const strength = Object.values(w).reduce((a, b) => a + b, 0)
     for (const o of parts) {
       // Keep Kanamori's startled eyes and brows independent of each vowel.
       const keys = o.morphTargetDictionary
+      // In Minase v4 both the jaw and lips include an open "surprised"
+      // shape. Overwrite *all* mouth weights every frame, even at rest.
+      if (minase && keys.aa != null) {
+        for (const [key, i] of Object.entries(keys)) o.morphTargetInfluences[i] = w[key] ?? 0
+        continue
+      }
       const lids = keys.blinkLeft != null || keys.blinkRight != null
-      const weight = steadyEyes && keys.aa == null ? (lids ? 1 - face.blink : 1) : 1 - 0.61 * strength
+      const weight = keys.aa == null ? (lids ? 1 - face.blink : 1) : 1 - strength
+      const brow = keys.notice != null && keys.blinkLeft != null && keys.blinkRight != null
+      const pose = brow ? face.brows : keys.aa != null && face.mouth ? face.mouth : face
       for (const [key, i] of Object.entries(keys)) {
         if (['seatDrape', 'wheelGrip', 'spoonHold'].includes(key)) continue
         o.morphTargetInfluences[i] =
-          w[key] ??
-          (key.startsWith('blink')
-            ? face.blink
-            : (face[key] || 0) * (['sad', 'angry', 'surprised', 'happy'].includes(key) ? weight : 1))
+          w[key] ?? (key.startsWith('blink') ? face.blink : (pose[key] || 0) * weight)
       }
     }
   }
@@ -41,7 +46,7 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   const feet = ['leftFoot', 'rightFoot'].map((k) => [k, contact(shadow, 0, 0, 0.46, 0.52, 0.012, 0.87)])
   const bone = (k) => K.getObjectByName(k)
   const kanFace = expressions(K),
-    minFace = expressions(M)
+    minFace = expressions(M, true)
   // v2 already fits the brow to the forehead throughout the blend.
   const cell = phone()
   K.add(cell)
@@ -51,8 +56,11 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   )
   const lips = (who, t) => {
     let w = { aa: 0, ih: 0, ou: 0, ee: 0, oh: 0 }
+    const tick = Math.floor(t * 100 + 1e-6)
+    const current = mouth[tick]
+    if (current?.[0] !== who || !current[2]) return w
     for (let i = -4; i <= 4; i++) {
-      const m = mouth[Math.round(t * 100) + i]
+      const m = mouth[tick + i]
       if (m?.[0] === who && keys[m[1]]) w[keys[m[1]]] += (m[2] * (5 - Math.abs(i))) / 25
     }
     return w
@@ -127,7 +135,9 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
   return (n, t, u) => {
     const is = (...names) => names.includes(n)
     officerPose(n, t)
-    const shock = is('startle') ? S(0, 0.17, u) : 0
+    const vowels = lips('kanamori', t)
+    const effort = Object.values(vowels).reduce((a, b) => a + b, 0)
+    const shock = is('startle') ? S(0, 0.065, u) - 0.57 * (S(0.2, 0.32, u) - S(0.4, 0.48, u)) : 0
     const responding = is('arrive', 'question', 'officer', 'startle')
     const outside =
       responding ||
@@ -149,32 +159,50 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
       )
     const chasing = is('chase', 'impact')
     const sidewalk = responding || is('report', 'safe', 'call', 'loss', 'sink', 'tears', 'record')
-    const gaze = is('glance') ? S(0, 0.21, u) - S(0.38, 0.66, u) : 0
-    const panic = is('brake') ? sin(PI * u) : 0
-    const check = is('help') ? 1 - S(0, 0.27, u) : 0
-    const notice = is('help') ? S(0.77, 0.96, u) : 0
+    const elapsed = t - shot[n].start
+    // Eyes lead the short head turn, then return to the road first.
+    const gaze = is('glance') ? S(0.04, 0.29, elapsed) - S(0.64, 0.98, elapsed) : 0
+    const mirror = is('glance') ? S(0, 0.11, elapsed) - S(0.56, 0.73, elapsed) : 0
+    const check = is('help') ? 1 - S(0.08, 0.49, elapsed) : 0
+    const notice = is('help') ? S(0.74, 0.92, u) : 0
     const beat = 0.021 * sin(10 * t) + 0.018 * sin(4 * t)
-    M.getObjectByName('head').rotation.set(
-      beat - 0.22 * gaze + 0.12 * check - 0.106 * panic - 0.1 * notice,
-      0.42 * gaze + 0.32 * check - 0.16 * notice,
-      0.038 - 0.044 * gaze,
-    )
-    const cry = lips('minase', t)
-    if (is('brake')) {
-      const open = S(0, 0.09, u) - S(0.78, 0.93, u)
-      cry.aa = Math.max(cry.aa, 0.25 + 0.98 * open)
+    const words = lips('minase', t)
+    const panic = is('brake') ? words.aa : 0
+    if (!is('brake')) {
+      const volume = is('glance', 'lock', 'dial') ? 0.53 : 0.72
+      for (const k in words) words[k] *= volume
     }
+    M.getObjectByName('head').rotation.set(
+      0.61 * beat - 0.17 * gaze + 0.095 * check - 0.083 * panic - 0.074 * notice,
+      0.31 * gaze + 0.26 * check - 0.15 * notice,
+      0.03 - 0.054 * gaze - 0.035 * panic,
+    )
+    const tense = t >= shot.mirror.start && t < shot.empty.end
+    const worry = tense ? 0.7 + 0.2 * mirror + 0.12 * check : 0.08
     minFace(
       {
-        surprised: is('calm') ? 0.08 : is('brake') ? 1 + 0.32 * panic : 0.65 + notice * 0.32,
-        sad: is('help', 'glance') ? 0.42 : 0,
-        lookUp: gaze,
-        lookLeft: gaze + 0.8 * check,
-        lookDown: check,
-        blink: is('brake') ? 0 : blink(u, 0.78),
+        brows: {
+          notice: 0.66 * worry,
+          sad: 0.57 * worry,
+          relaxed: 0.44 * worry,
+          surprised: 0.52 * panic,
+        },
+        surprised: 0.32 * worry + 0.24 * mirror + 0.4 * notice + 0.8 * panic,
+        sad: 0.13 * worry * (1 - panic),
+        lookUp: 0.91 * mirror + 0.28 * notice,
+        lookLeft: 0.94 * mirror + 0.58 * check,
+        lookRight: 0.65 * notice,
+        lookDown: 0.81 * check,
+        blink: blink(
+          t,
+          shot.glance.start + 0.76,
+          shot.brake.start + 0.5,
+          shot.brake.end - 0.18,
+          shot.help.start + 1.045,
+          shot.calm.start + 0.91,
+        ),
       },
-      cry,
-      is('brake'),
+      words,
     )
     ;(outside ? scene : q.kanamori).add(K)
     belt.visible = !outside
@@ -187,9 +215,9 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
     K.position.copy(seat)
     const head = bone('head'),
       spine = bone('spine')
-    const face = { angry: 0.98, blink: blink(u, 0.73) }
+    const face = { angry: 0.76 + 0.24 * effort, blink: blink(elapsed, 0.89) }
     cell.visible = is('report', 'safe', 'call')
-    head.rotation.set(beat + 0.04 + 0.066 * sin(PI * u), 0, -0.035)
+    head.rotation.set(beat + 0.04 + 0.066 * sin(PI * u) + 0.055 * effort, 0, -0.035)
     if (outside) {
       let x = 0.46,
         z = -13.84,
@@ -223,12 +251,19 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
       if (is('turn')) {
         x = -4.91
         z = -13.21
-        const turn = S(0.13, 0.84, u)
+        const turn = S(0.29, 0.82, u)
+        const recoil = S(0, 0.08, u) - S(0.21, 0.4, u)
         yaw = PI - 0.22 - 2.65 * turn
-        head.rotation.set(-0.085 + beat, -0.72 * (S(0.03, 0.31, u) - S(0.53, 0.92, u)), 0.085)
+        head.rotation.set(
+          -0.04 + beat - 0.13 * recoil - 0.065 * effort,
+          -0.79 * (S(0.15, 0.38, u) - S(0.53, 0.92, u)),
+          0.045 + 0.09 * recoil,
+        )
+        face.blink = blink(elapsed, 0.66)
+        face.lookUp = 0.3 * recoil
         face.lookRight = 1 - turn
         face.angry = 0
-        face.surprised = 1
+        face.surprised = 0.4 + 0.6 * Math.max(recoil, S(0.29, 0.42, u))
       }
       for (const [s, sign] of [
         ['left', 1],
@@ -260,7 +295,26 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         face.lookDown = is('sink', 'tears') ? 0 : drop
         spine.rotation.x = 0.22 * drop + 0.023 * sin(19 * t) * drop
         head.rotation.set(0.055 + beat + 0.32 * drop, -0.06 + 0.07 * sin(6 * t), -0.08 - 0.07 * drop)
-        if (is('tears')) face.blink = S(0.24, 0.44, u)
+        if (is('safe', 'call')) {
+          face.surprised = 0.16 + 0.42 * effort
+          face.sad = 1 - face.surprised
+          face.mouth = { sad: 1 }
+          for (const k in vowels) vowels[k] *= 0.79
+          face.lookRight = 0.6 * (1 - S(0.23, 0.53, u))
+          head.rotation.x += 0.075 * sin(17 * t) * effort
+          head.rotation.z -= 0.075 * effort
+        }
+        if (is('sink', 'tears')) {
+          // Vowels alone lift both corners. Retain his frown through the last line.
+          face.mouth = { sad: 1 }
+          for (const k in vowels) vowels[k] *= 0.56
+        }
+        if (is('loss', 'sink', 'tears')) {
+          face.sad = 0.72 + 0.28 * drop
+          face.blink = is('tears') ? S(0.34, 0.46, u) : S(0.48, 0.69, u) - S(0.77, 0.9, u)
+          head.rotation.z += 0.055 * sin(15 * t) * effort
+          head.rotation.x += 0.055 * effort
+        }
         for (const s of ['left', 'right'])
           bone(s + 'Shoulder').rotation.z += (s === 'left' ? -1 : 1) * 0.13 * drop
         if (responding) {
@@ -276,7 +330,14 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
           face.lookUp = 0.58 * shock
           face.sad = 0.69 * (1 - shock)
           face.surprised = 0.15 + 0.85 * shock
-          face.blink = is('startle') ? 0 : blink(u, 0.32)
+          face.blink = is('startle') ? blink(elapsed, 0.97, 2.03) : blink(u, 0.32)
+          if (is('startle')) {
+            const tremble = sin(18 * t) * effort
+            head.rotation.y += 0.094 * sin(7 * elapsed) + 0.04 * tremble
+            head.rotation.z += 0.085 * shock + 0.044 * tremble
+            head.rotation.x -= 0.094 * effort
+            face.lookRight = 0.48 * (1 - shock)
+          }
         }
         if (cell.visible) {
           K.position.set(0, 0, 0)
@@ -323,18 +384,13 @@ export function cast(q, poses, mouth, scene, shot, patrol, police) {
         obj.material.opacity = chasing ? 0.87 * (1 - S(0.1, 0.42, pos.y - level(pos.z))) : 0.87
       }
     }
-    const vowels = lips('kanamori', t)
-    if (is('startle')) vowels.oh += 0.18 * S(0.75, 0.95, u)
-    kanFace(face, vowels, chasing || is('turn', 'startle'))
-    if (is('tears')) {
-      // Blend the lids into the closed pose instead of adding two shapes.
-      // Keep the sorrowful eyebrows and mouth at their own weights.
-      K.traverse((o) => {
-        const keys = o.morphTargetDictionary
-        if (keys?.sad != null && (keys.blinkLeft != null || keys.blinkRight != null))
-          o.morphTargetInfluences[keys.sad] *= 1 - face.blink
-      })
+    if (is('turn', 'startle', 'chase', 'impact')) {
+      // Let the jaw drop on stressed vowels without exceeding the rig's range.
+      const push = Math.min(1 - effort, 0.31 * effort)
+      face.mouth = { surprised: 0.26 + 0.69 * effort, sad: 0.74 - 0.69 * effort }
+      vowels.aa += push
     }
+    kanFace(face, vowels)
     return { K, M, shadow }
   }
 }

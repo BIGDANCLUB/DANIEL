@@ -70,7 +70,7 @@ function trackRunner(K, terrain) {
   return { sample, summary }
 }
 
-export function audit(q, scene, stage, shots, fps, patrol, police) {
+export function audit(q, scene, stage, shots, fps, patrol, police, mouth) {
   const K = q.kanamori.children[0],
     M = q.minase.children[0]
   const count = Math.round(shots.at(-1).end * fps)
@@ -91,6 +91,13 @@ export function audit(q, scene, stage, shots, fps, patrol, police) {
     stoppedFrames = 0
   const arrival = { stopClearanceM: Infinity, officerInsideFenceM: Infinity }
   const sample = {}
+  const jaw = []
+  M.traverse((o) => {
+    if (o.morphTargetDictionary?.aa != null) jaw.push(o)
+  })
+  if (!jaw.some((o) => o.morphTargetDictionary.press != null)) throw Error('Missing lips')
+  const minase = { restFrames: 0, closedFrames: 0, wideFrames: 0, maxOther: 0 }
+
   for (let i = 0; i < count; i++) {
     const t = i / fps
     const shot = shots.find((s) => s.start <= t && t < s.end)
@@ -99,6 +106,22 @@ export function audit(q, scene, stage, shots, fps, patrol, police) {
       if (!ok) throw Error('Stage check at ' + i + ' ' + n)
     }
     stage(n, t, (t - shot.start) / (shot.end - shot.start))
+    // Check the actual VRM, including frames when someone else is talking.
+    const cue = mouth[Math.floor(t * 100 + 1e-6)]
+    const rest = cue?.[0] !== 'minase' || !cue[2]
+    const opening = Math.max(
+      ...jaw.map((o) => o.morphTargetInfluences.reduce((a, b) => a + Math.abs(b), 0)),
+    )
+    if (rest) {
+      minase.restFrames++
+      check(opening === 0)
+    }
+    if (opening === 0) minase.closedFrames++
+    if (opening > 0.75) {
+      check(n === 'brake' && !rest)
+      minase.wideFrames++
+    }
+    if (n !== 'brake') minase.maxOther = Math.max(minase.maxOther, opening)
     const z = q.van.position.z,
       k = K.position
     const keiFront = q.kei.position.z + q.mint.car.userData.size_m[2] / 2
@@ -219,6 +242,7 @@ export function audit(q, scene, stage, shots, fps, patrol, police) {
     wheelTurnRad: wheelEnd - wheelStart,
     stopLineCrossings: crossings,
     firstContactSec: hit,
+    minase,
     chase: runner.summary,
     actorOriginInsideFenceM: sidewalk,
     vanCenterZ: sample,

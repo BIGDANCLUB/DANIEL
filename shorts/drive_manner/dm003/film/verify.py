@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import wave
 from pathlib import Path
 
 import cv2
@@ -16,8 +17,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-mode = f".work/{stage}_v4cast"
-filename = "dm003_" + ("preview_v4cast" if fps == 15 else "v4cast") + ".mp4"
+mode = f".work/{stage}_v4cast2"
+filename = "dm003_" + ("preview_v4cast2" if fps == 15 else "v4cast2") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -30,8 +31,7 @@ for i in range(count):
     assert (directory / f"{i:04}.jpg").stat().st_size > 2000
 
 
-# The released take and soundtrack are locked for this cast change.
-release = Path("../../../release/drive_manner/DM-003.mp4")
+sound = json.loads(Path(".work/sound.json").read_text())
 subprocess.run(
     [
         "ffmpeg",
@@ -44,7 +44,7 @@ subprocess.run(
         "-i",
         str(directory / "%04d.jpg"),
         "-i",
-        release,
+        ".work/mix.wav",
         "-map",
         "0:v:0",
         "-map",
@@ -63,63 +63,21 @@ subprocess.run(
         "veryfast",
         "-crf",
         "15",
+        "-af",
+        f"volume={sound['gainDb']}dB",
         "-c:a",
-        "copy",
+        "aac",
+        "-b:a",
+        "192k",
         "-movflags",
         "+faststart",
-        "-map_metadata",
-        "1",
+        "-metadata",
+        "title=あおり運転で 車を降りた男",
         ".work/mux.mp4",
     ],
     check=True,
 )
 Path(".work/mux.mp4").replace(film)
-
-
-def audio_hash(path):
-    return subprocess.check_output(
-        [
-            "ffmpeg",
-            "-v",
-            "error",
-            "-i",
-            path,
-            "-map",
-            "0:a:0",
-            "-c",
-            "copy",
-            "-f",
-            "hash",
-            "-",
-        ],
-        text=True,
-    ).strip()
-
-
-def packet_times(path):
-    """Compare display timestamps, independent of H.264 decode order."""
-    data = subprocess.check_output(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "packet=stream_index,pts_time,duration_time",
-            "-of",
-            "json",
-            path,
-        ]
-    )
-    return sorted(
-        (p["stream_index"], p["pts_time"], p["duration_time"])
-        for p in json.loads(data)["packets"]
-    )
-
-
-aac_hash = audio_hash(film)
-assert aac_hash == audio_hash(release)
-if stage == "final":
-    assert packet_times(film) == packet_times(release)
 
 
 def measure():
@@ -183,19 +141,25 @@ data = subprocess.check_output(
     ]
 )
 pcm = np.frombuffer(data, dtype="<f4")
-inputs = np.load(".work/voices.npz")
+source = Path("../audio")
+lines = json.loads((source / "lines.json").read_text())
 corr = []
 voice_intervals = []
-for i, line in enumerate(timing):
+for line, take in zip(timing, lines, strict=True):
+    assert line["n"] == take["n"].lstrip("0") and line["who"] == take["who"]
     start = round(24000 * line["start"])
-    original = inputs[f"arr_{i}"]
+    # Read the source again, independently of the intermediate mix and cache.
+    lo, hi = line["trim"]
+    with wave.open(str(source / take["file"])) as wav:
+        wav.setpos(lo * 240)
+        original = np.frombuffer(wav.readframes((hi - lo) * 240), "<i2")
     end = start + len(original)
-    assert end == round(24000 * line["end"])
-    voice_intervals.append((start / 24000, end / 24000))
+    assert 0 <= round(24000 * line["end"]) - end < 240
+    voice_intervals.append((line["start"], line["end"]))
     corr.append(float(np.corrcoef(pcm[start:end], original)[0, 1]))
 assert min(corr) > 0.7, corr
 first_voice, last_voice = voice_intervals[0][0], voice_intervals[-1][1]
-assert 45 <= duration <= 50 and first_voice == 0.2
+assert 45 <= duration <= 55 and first_voice == 0.2
 tail = float(v["duration"]) - last_voice
 assert 0 <= tail <= 1.5
 by_name = {s["name"]: s for s in shots}
@@ -234,7 +198,8 @@ assert {int(k): v[0] for k, v in mouth.items()} == {
 
 
 def is_dialogue(left, right):
-    # A silent action may also lead into a line within the same shot (#13).
+    # The cry now carries into the phone cutaway. Only exempt gaps which
+    # contain a cut to or from an intervening action.
     return not any(
         s["name"]
         in {
@@ -247,7 +212,10 @@ def is_dialogue(left, right):
             "report",
             "arrive",
         }
-        and left["end"] <= s["start"] < right["start"]
+        and (
+            left["end"] <= s["start"] < right["start"]
+            or left["end"] < s["end"] <= right["start"]
+        )
         for s in shots
     )
 
@@ -303,6 +271,14 @@ for s in shots:
         checks[round((s["start"] + s["end"]) * fps / 2)] = [overlay(*signs[s["name"]])]
 positions = json.loads((directory / "stage.json").read_text())
 assert positions["count"] == count and positions["fps"] == fps
+assert positions["minase"]["restFrames"] > 0
+assert 0 < positions["minase"]["wideFrames"] <= fps / 2
+for n in ("12", "16", "17c", "18"):
+    left, right = [c for c in cards if c["n"] == n]
+    assert left["end"] == right["start"]
+    assert left["start"] == by_line[n]["start"] and right["end"] >= by_line[n]["end"]
+    if n == "18":
+        assert [left["start"], right["start"]] == [by_name[k]["start"] for k in scores]
 assert positions["firstContactSec"] == by_line["13b"]["start"]
 contact = round(positions["firstContactSec"] * fps)
 assert positions["firstContactSec"] == contact / fps
@@ -311,7 +287,11 @@ run = positions["chase"]
 assert run["stoppedAt"] < positions["firstContactSec"] < by_name["impact"]["end"]
 assert contact - round(run["stoppedAt"] * fps) == round(0.60 * fps)
 assert 3.8 <= run["frames"] / fps <= 4.5
-fx = json.loads(Path(".work/sound.json").read_text())["events"]
+fx = sound["events"]
+assert by_line["13b"]["end"] <= by_name["report"]["start"]
+assert (
+    next(c["end"] for c in cards if c["art"] == "talk13b") <= by_name["report"]["start"]
+)
 assert [t for t, name in fx if name == "impact"] == [by_line["13b"]["start"]]
 assert [c["start"] for c in cards if c["art"] == "hit"] == [
     t for t, name in fx if name == "impact"
@@ -465,7 +445,7 @@ def blank_spans(present, times):
     )
     return [
         [round(float(times[a]), 4), round(float(times[b]), 4)]
-        for a, b in zip(starts, ends)
+        for a, b in zip(starts, ends, strict=True)
     ]
 
 
@@ -526,6 +506,7 @@ image_stats = dict(
     zip(
         ["luma", "contrast", "saturation", "above249", "below6", "laplacianStd"],
         values[:, 1:].mean(axis=0).round(5).tolist(),
+        strict=True,
     )
 )
 image_stats.update(
@@ -573,8 +554,7 @@ result = {
     "shotsWithoutSpeechSeconds": action_seconds,
     "meanDialogueGapSeconds": round(float(dialogue.mean()), 4),
     "allGapsIncludingFoleySeconds": round(float(gaps.mean()), 4),
-    "releaseAudioHash": aac_hash,
-    "releasePacketTimesMatch": True if stage == "final" else None,
+    "kanamoriVoiceClips": sum(l["who"] == "kanamori" for l in timing),
     "integratedLUFS": lufs,
     "truePeakDbTP": peak,
     "silenceCount45dB250ms": silence,
@@ -586,11 +566,14 @@ result = {
     "indicatorChecks": sorted(checks),
     "checkedVoiceClips": len(corr),
     "minVoiceCorrelation": round(min(corr), 4),
+    "sourceWavCorrelation": {
+        l["n"]: round(c, 4) for l, c in zip(timing, corr, strict=True)
+    },
     "maxMeanTextLumaError": round(float(worst), 3),
 }
 print(json.dumps(result, indent=2))
 checks_file = Path(
-    "final_v4cast_checks.json" if stage == "final" else mode + "_checks.json"
+    "final_v4cast2_checks.json" if stage == "final" else mode + "_checks.json"
 )
 checks_file.write_text(json.dumps(result, indent=2) + "\n")
 

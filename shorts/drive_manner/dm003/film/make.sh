@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1
 mkdir -p .work /home/user/out/drive_manner
 python3 edit.py
+python3 mix.py
 python3 art.py
 assets=$(sha256sum *.mjs render.cjs .work/art/*.png \
   ../../dm002/film/props.mjs ../../draft4_r3/lens.js ../../highway3d/*.mjs \
@@ -23,7 +24,6 @@ build(){
     mkdir -p "$dir"
     echo "$assets-$key" > "$dir/key"
     PREVIOUS="$previous" ASSETS="$assets" node render.cjs "$mode" | tee -a ".work/$mode.log"
-    python3 mix.py
     python3 verify.py "$mode"
     if [[ "$mode" == final ]]; then python3 compare.py; fi
 }

@@ -4,13 +4,13 @@
     "caption": "おっせぇな！",
     "highlight": "おっせぇ",
     "trim": [
-      0,
-      153
+      6,
+      211
     ],
     "skip": null,
     "n": "1",
     "start": 0.2,
-    "end": 1.73
+    "end": 2.25
   },
   {
     "who": "minase",
@@ -22,21 +22,21 @@
     ],
     "skip": null,
     "n": "3",
-    "start": 3.03,
-    "end": 4.24
+    "start": 3.55,
+    "end": 4.76
   },
   {
     "who": "kanamori",
     "caption": "どけって／言ってんだよ！",
     "highlight": "どけ",
     "trim": [
-      6,
-      170
+      0,
+      191
     ],
     "skip": null,
     "n": "4",
-    "start": 4.5,
-    "end": 6.14
+    "start": 5.02,
+    "end": 6.93
   },
   {
     "who": "minase",
@@ -48,24 +48,21 @@
     ],
     "skip": null,
     "n": "5",
-    "start": 6.34,
-    "end": 7.94
+    "start": 7.13,
+    "end": 8.73
   },
   {
     "who": "kanamori",
     "caption": "チッ、赤かよ",
     "highlight": "赤",
     "trim": [
-      0,
-      186
+      6,
+      182
     ],
-    "skip": [
-      28,
-      73
-    ],
+    "skip": null,
     "n": "6b",
-    "start": 8.87,
-    "end": 10.28
+    "start": 9.66,
+    "end": 11.42
   },
   {
     "who": "kanamori",
@@ -73,12 +70,12 @@
     "highlight": "話",
     "trim": [
       6,
-      145
+      155
     ],
     "skip": null,
     "n": "7",
-    "start": 11.03,
-    "end": 12.42
+    "start": 12.17,
+    "end": 13.66
   },
   {
     "who": "kanamori",
@@ -86,12 +83,12 @@
     "highlight": "降りろ",
     "trim": [
       6,
-      137
+      128
     ],
     "skip": null,
     "n": "8",
-    "start": 14.0,
-    "end": 15.31
+    "start": 15.24,
+    "end": 16.46
   },
   {
     "who": "minase",
@@ -103,8 +100,8 @@
     ],
     "skip": null,
     "n": "8b",
-    "start": 15.54,
-    "end": 16.89
+    "start": 16.69,
+    "end": 18.04
   },
   {
     "who": "minase",
@@ -116,8 +113,8 @@
     ],
     "skip": null,
     "n": "9",
-    "start": 17.08,
-    "end": 19.16
+    "start": 18.23,
+    "end": 20.31
   },
   {
     "who": "minase",
@@ -129,76 +126,73 @@
     ],
     "skip": null,
     "n": "10",
-    "start": 19.42,
-    "end": 21.26
+    "start": 20.57,
+    "end": 22.41
   },
   {
     "who": "kanamori",
     "caption": "は？…／うそだろ！？",
     "highlight": "うそだろ",
     "trim": [
-      5,
-      199
+      0,
+      180
     ],
     "skip": null,
     "n": "11",
-    "start": 21.48,
-    "end": 23.42
+    "start": 22.63,
+    "end": 24.43
   },
   {
     "who": "kanamori",
-    "caption": "待て待て待てっ！",
+    "caption": "待て待て／待てっ！",
     "highlight": "待てっ",
     "trim": [
-      2,
-      253
+      0,
+      417
     ],
-    "skip": [
-      100,
-      110
-    ],
+    "skip": null,
     "n": "12",
-    "start": 23.61,
-    "end": 26.02
+    "start": 24.65,
+    "end": 28.82
   },
   {
     "who": "kanamori",
     "caption": "あぁぁ…！",
     "highlight": "あぁぁ",
     "trim": [
-      1,
-      104
+      6,
+      176
     ],
     "skip": null,
     "n": "13b",
-    "start": 26.2,
-    "end": 27.23
+    "start": 29.0,
+    "end": 30.7
   },
   {
     "who": "kanamori",
     "caption": "ガードレールに／当てました…",
     "highlight": "ガードレール",
     "trim": [
-      6,
-      243
+      0,
+      247
     ],
     "skip": null,
     "n": "15",
-    "start": 28.58,
-    "end": 30.95
+    "start": 31.38,
+    "end": 33.85
   },
   {
     "who": "kanamori",
     "caption": "俺の…／残クレが…",
     "highlight": "残クレ",
     "trim": [
-      6,
-      215
+      1,
+      332
     ],
     "skip": null,
     "n": "16",
-    "start": 31.22,
-    "end": 33.31
+    "start": 34.12,
+    "end": 37.43
   },
   {
     "who": "minase",
@@ -210,8 +204,8 @@
     ],
     "skip": null,
     "n": "17",
-    "start": 33.59,
-    "end": 36.44
+    "start": 37.71,
+    "end": 40.56
   },
   {
     "who": "police",
@@ -223,33 +217,33 @@
     ],
     "skip": null,
     "n": "17b",
-    "start": 38.19,
-    "end": 41.62
+    "start": 42.31,
+    "end": 45.74
   },
   {
     "who": "kanamori",
-    "caption": "りょ、両方…？",
+    "caption": "りょ、／両方…？",
     "highlight": "両方",
     "trim": [
       0,
-      97
+      316
     ],
     "skip": null,
     "n": "17c",
-    "start": 41.86,
-    "end": 42.83
+    "start": 45.98,
+    "end": 49.14
   },
   {
     "who": "kanamori",
     "caption": "返す時、／どうすんだよ…",
     "highlight": "返す時",
     "trim": [
-      6,
-      260
+      0,
+      347
     ],
     "skip": null,
     "n": "18",
-    "start": 43.09,
-    "end": 45.63
+    "start": 49.4,
+    "end": 52.87
   }
 ]

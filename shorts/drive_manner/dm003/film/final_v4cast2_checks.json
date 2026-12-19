@@ -1,0 +1,412 @@
+{
+  "picture": {
+    "luma": 87.54848,
+    "contrast": 53.26668,
+    "saturation": 80.41378,
+    "above249": 0.00038,
+    "below6": 0.03444,
+    "laplacianStd": 43.84132,
+    "medianChange": 2.188,
+    "p90Change": 8.274,
+    "changeBelowPoint45": 0.0403,
+    "changeBelowPoint10": 0.03715,
+    "loopChange": 22.599,
+    "detectedCuts": [
+      32,
+      77,
+      107,
+      151,
+      214,
+      269,
+      290,
+      343,
+      366,
+      418,
+      458,
+      501,
+      522,
+      547,
+      618,
+      648,
+      679,
+      762,
+      834,
+      891,
+      921,
+      942,
+      981,
+      1024,
+      1132,
+      1150,
+      1168,
+      1187,
+      1225,
+      1270,
+      1302,
+      1380,
+      1482,
+      1535,
+      1602
+    ],
+    "missedTransitions": [],
+    "extraTransitions": []
+  },
+  "dashcamOverlayFrames": 158,
+  "replayFrames": 37,
+  "maxReplayMeanPixelError": 1.3174,
+  "film": "dm003_v4cast2.mp4",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1628,
+  "videoSeconds": 54.266667,
+  "audioSeconds": 54.266,
+  "cuts": 36,
+  "dialogueCards": 25,
+  "noteCards": 3,
+  "captionCheck": {
+    "firstSec": 0.2,
+    "gapAcrossLoopSec": 1.0667,
+    "sampleCount100ms": 543,
+    "maxGapSec100ms": 1.1,
+    "gaps100ms": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        2.6,
+        3.6
+      ],
+      [
+        4.8,
+        5.1
+      ],
+      [
+        7.0,
+        7.2
+      ],
+      [
+        9.0,
+        9.7
+      ],
+      [
+        13.9,
+        14.0
+      ],
+      [
+        16.5,
+        16.7
+      ],
+      [
+        18.2,
+        18.3
+      ],
+      [
+        20.4,
+        20.6
+      ],
+      [
+        22.5,
+        22.7
+      ],
+      [
+        24.5,
+        24.7
+      ],
+      [
+        28.9,
+        29.0
+      ],
+      [
+        30.7,
+        31.4
+      ],
+      [
+        33.9,
+        34.2
+      ],
+      [
+        37.5,
+        37.8
+      ],
+      [
+        41.3,
+        42.4
+      ],
+      [
+        45.8,
+        46.0
+      ],
+      [
+        49.3,
+        49.4
+      ],
+      [
+        53.4,
+        54.2667
+      ]
+    ],
+    "maxGapSecAllFrames": 1.1,
+    "gapsAllFrames": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        2.5667,
+        3.5667
+      ],
+      [
+        4.7667,
+        5.0333
+      ],
+      [
+        6.9333,
+        7.1333
+      ],
+      [
+        8.9667,
+        9.6667
+      ],
+      [
+        13.8333,
+        13.9333
+      ],
+      [
+        16.4667,
+        16.7
+      ],
+      [
+        18.1667,
+        18.2333
+      ],
+      [
+        20.3333,
+        20.6
+      ],
+      [
+        22.4333,
+        22.6333
+      ],
+      [
+        24.4333,
+        24.6667
+      ],
+      [
+        28.8333,
+        29.0
+      ],
+      [
+        30.7,
+        31.4
+      ],
+      [
+        33.8667,
+        34.1333
+      ],
+      [
+        37.4333,
+        37.7333
+      ],
+      [
+        41.2333,
+        42.3333
+      ],
+      [
+        45.7667,
+        46.0
+      ],
+      [
+        49.3,
+        49.4
+      ],
+      [
+        53.4,
+        54.2667
+      ]
+    ],
+    "maxDialogueCardSec": 2.4667,
+    "framesPerCard": {
+      "talk1": 71,
+      "talk3": 36,
+      "talk4": 57,
+      "talk5": 55,
+      "talk6b": 53,
+      "neutral": 23,
+      "talk7": 49,
+      "note": 40,
+      "talk8": 36,
+      "talk8b": 44,
+      "talk9": 63,
+      "talk10": 55,
+      "talk11": 54,
+      "talk12a": 60,
+      "talk12b": 65,
+      "talk13b": 51,
+      "hit": 21,
+      "talk15": 74,
+      "talk16a": 52,
+      "talk16b": 47,
+      "talk17a": 42,
+      "talk17b": 63,
+      "talk17ba": 32,
+      "talk17bb": 71,
+      "talk17ca": 42,
+      "talk17cb": 57,
+      "talk18a": 53,
+      "talk18b": 67
+    }
+  },
+  "firstVoiceStartSec": 0.2,
+  "lastVoiceEndSec": 52.87,
+  "tailSec": 1.3967,
+  "meanShotSeconds": 1.5074,
+  "dialogueGaps": 12,
+  "minDialogueGapSeconds": 0.18,
+  "maxDialogueGapSeconds": 0.28,
+  "shotsWithoutSpeechSeconds": {
+    "mirror": 1.0,
+    "grade": 0.7,
+    "neutral": 0.75,
+    "foot": 1.32,
+    "report": 0.68,
+    "arrive": 1.5,
+    "loop": 0.87
+  },
+  "meanDialogueGapSeconds": 0.2342,
+  "allGapsIncludingFoleySeconds": 0.5444,
+  "kanamoriVoiceClips": 12,
+  "integratedLUFS": -14.0,
+  "truePeakDbTP": -2.5,
+  "silenceCount45dB250ms": 0,
+  "speechSeconds": 42.87,
+  "stage": {
+    "fps": 30,
+    "count": 1628,
+    "minStoppedGapM": 2.780000000000001,
+    "stopClearanceM": 0.7389999999999999,
+    "unoccupiedFrames": 473,
+    "wheelTurnRad": 0.4723401831895415,
+    "stopLineCrossings": 1,
+    "firstContactSec": 29,
+    "minase": {
+      "restFrames": 1389,
+      "closedFrames": 1422,
+      "wideFrames": 7,
+      "maxOther": 0.72
+    },
+    "chase": {
+      "frames": 129,
+      "landings": 11,
+      "minSoleM": 0.0011212927085216262,
+      "maxPlantedClearanceM": 0.0023326128862579953,
+      "maxPlantShiftM": 1.790180836524724e-15,
+      "minRearGapM": 3.4542396554045993,
+      "minPoleClearanceM": 0.6513838675151302,
+      "minX": -5.335096617822547,
+      "maxX": -4.38589822856341,
+      "maxZ": -2.0887346842541277,
+      "minReachM": 0.27321257807042754,
+      "fromZ": -13.20999999888,
+      "toZ": -2.5700000000000003,
+      "stoppedAt": 28.4
+    },
+    "actorOriginInsideFenceM": 0.7599999999999998,
+    "vanCenterZ": {
+      "foot": {
+        "from": -9.903062179497704,
+        "to": -9.72925679406001
+      },
+      "approach": {
+        "from": -9.727503920601109,
+        "to": -9.719683697594549
+      },
+      "lock": {
+        "from": -9.719497501808679,
+        "to": -9.715675573644624
+      },
+      "dial": {
+        "from": -9.71548306077728,
+        "to": -9.710862751961052
+      },
+      "help": {
+        "from": -9.71067023909371,
+        "to": -9.696917550367555
+      },
+      "behind": {
+        "from": -9.68410916100328,
+        "to": -9.072420134177687
+      },
+      "empty": {
+        "from": -9.044427159432717,
+        "to": -7.990448331761634
+      },
+      "turn": {
+        "from": -7.948183053783742,
+        "to": -2.989291454463701
+      },
+      "chase": {
+        "from": -2.9141474188697707,
+        "to": 2.5892757117850245
+      },
+      "impact": {
+        "from": 2.665981446332678,
+        "to": 5.542066050485871
+      }
+    },
+    "arrival": {
+      "stopClearanceM": 0.9519999999999991,
+      "officerInsideFenceM": 0.9199999999999999,
+      "fromZ": -16.762645073413054,
+      "stopZ": -10.11
+    }
+  },
+  "contactFrames": 193,
+  "footContactFrames": 129,
+  "scoreIntervals": [
+    [
+      49.4,
+      51.16
+    ],
+    [
+      51.16,
+      53.4
+    ]
+  ],
+  "indicatorChecks": [
+    16,
+    182,
+    931,
+    961,
+    1159,
+    1177,
+    1615
+  ],
+  "checkedVoiceClips": 19,
+  "minVoiceCorrelation": 0.9289,
+  "sourceWavCorrelation": {
+    "1": 0.9519,
+    "3": 0.9783,
+    "4": 0.9292,
+    "5": 0.9879,
+    "6b": 0.9682,
+    "7": 0.9784,
+    "8": 0.989,
+    "8b": 0.9775,
+    "9": 0.9974,
+    "10": 0.9954,
+    "11": 0.9778,
+    "12": 0.9713,
+    "13b": 0.9289,
+    "15": 0.9959,
+    "16": 0.9931,
+    "17": 0.9942,
+    "17b": 0.9885,
+    "17c": 0.9882,
+    "18": 0.9884
+  },
+  "maxMeanTextLumaError": 3.754
+}

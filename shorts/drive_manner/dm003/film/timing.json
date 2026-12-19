@@ -44,12 +44,12 @@
     "highlight": "きゃーっ",
     "trim": [
       0,
-      160
+      161
     ],
     "skip": null,
     "n": "5",
     "start": 6.34,
-    "end": 7.94
+    "end": 7.95
   },
   {
     "who": "kanamori",
@@ -64,8 +64,8 @@
       73
     ],
     "n": "6b",
-    "start": 8.87,
-    "end": 10.28
+    "start": 8.88,
+    "end": 10.29
   },
   {
     "who": "kanamori",
@@ -77,8 +77,8 @@
     ],
     "skip": null,
     "n": "7",
-    "start": 11.03,
-    "end": 12.42
+    "start": 11.04,
+    "end": 12.43
   },
   {
     "who": "kanamori",
@@ -90,8 +90,8 @@
     ],
     "skip": null,
     "n": "8",
-    "start": 14.0,
-    "end": 15.31
+    "start": 14.01,
+    "end": 15.32
   },
   {
     "who": "minase",
@@ -103,8 +103,8 @@
     ],
     "skip": null,
     "n": "8b",
-    "start": 15.54,
-    "end": 16.89
+    "start": 15.55,
+    "end": 16.9
   },
   {
     "who": "minase",
@@ -116,8 +116,8 @@
     ],
     "skip": null,
     "n": "9",
-    "start": 17.08,
-    "end": 19.16
+    "start": 17.09,
+    "end": 19.17
   },
   {
     "who": "minase",
@@ -129,8 +129,8 @@
     ],
     "skip": null,
     "n": "10",
-    "start": 19.42,
-    "end": 21.26
+    "start": 19.43,
+    "end": 21.27
   },
   {
     "who": "kanamori",
@@ -142,8 +142,8 @@
     ],
     "skip": null,
     "n": "11",
-    "start": 21.48,
-    "end": 23.42
+    "start": 21.49,
+    "end": 23.43
   },
   {
     "who": "kanamori",

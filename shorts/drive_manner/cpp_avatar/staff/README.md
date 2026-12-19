@@ -180,6 +180,18 @@ codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox \
 - VRM のメタ情報は v1 と同一です。作者「ざまぁドライブ」、商用利用 `personalProfit`、メタ情報内の版も `1.0` のままです。サムネイルは v2 の顔です。
 - glTF Validator は [VRM](out/v2/validator_vrm.json) がエラー０・警告０、[GLB](out/v2/validator_glb.json) がエラー０・警告１でした。GLB の `MULTIPLE_EXTENSIONS` は顔の材質に `KHR_materials_unlit` と `VRMC_materials_mtoon` を併記したためです。[VRM と揺れの拡張](out/v2/schema_vrm.json)もスキーマ検査に通りました。MToon は three-vrm の描画結果で確認しました。
 
+### １コマの書き出し時間
+
+| 条件 | 各版のコマ数 | v1 の中央値 | v2 の中央値 | 増減 |
+| --- | ---: | ---: | ---: | ---: |
+| DM-001 の窓の案内、背景と字幕込み | 36 | 211.30 ms | 230.35 ms | +9.02% |
+| 顔のみ、昼の光 | 60 | 225.20 ms | 247.45 ms | +9.88% |
+| 顔のみ、車内の光 | 60 | 227.05 ms | 254.60 ms | +12.13% |
+
+[全コマの時間と平均値](out/v2/timing.json)も保存しました。1080 × 1920、Chromium のソフトウェア描画（llvmpipe）で、各版の最初の４コマを除き、同じコマを描く順番を交互に入れ替えて測りました。姿勢の更新、WebGL 描画、JPEG への変換を含みます。モデルの読み込み、ファイルの保存と動画圧縮は含みません。
+
+本編は毎秒30コマの714〜749コマ目（約23.80〜24.97秒、JPEG 品質0.97）です。顔だけの２条件では背景なしで `Vowels` を再生しました（JPEG 品質0.975）。所要時間は場面や端末、ほかの処理の負荷で変わります。
+
 ### v2 を作り直すとき
 
 `shorts/drive_manner/cpp_avatar/staff/` で実行します。[v2 の生成コード](v2/main.cpp)から v1 の体、服、骨、動作、書き出し処理を使います。必要なライブラリは v1 と共通です。確認環境は Node.js 22、Playwright 1.63.0、Three.js r180、three-vrm 3.4.2 です。

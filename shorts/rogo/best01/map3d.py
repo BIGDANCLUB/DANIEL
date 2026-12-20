@@ -12,6 +12,7 @@ import subprocess
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from copy import copy
 from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -256,6 +257,8 @@ class Patch:
                 u, v = (POINTS[j] - self.origin) * self.scale
                 yy, xx = np.ogrid[: h * 256, : w * 256]
                 mix *= smooth((515 - np.hypot(xx - u, yy - v)) / 320)
+            if z == 9:
+                self.coverage = mix
             under = expand(parent.color[:, :, :3]).astype("f")
             if z == 14:
                 # 空中写真と衛星写真の色を合わせつつ、細部は残す。
@@ -694,11 +697,41 @@ def overview_height(j):
     return float(base.height[y, x])
 
 
+def join_regions(first, second):
+    """箱根と軽井沢のように広域図が重なる場合、手前の地図の端まで隣の地図を延ばす。"""
+    dx, dy = np.rint((second.origin - first.origin) * first.scale).astype(int)
+    h, w = first.height.shape
+    if abs(dx) >= w or abs(dy) >= h:
+        return first
+
+    def window(x, y, step):
+        return np.s_[
+            max(y, 0) // step : (h + min(y, 0)) // step, max(x, 0) // step : (w + min(x, 0)) // step
+        ]
+
+    a, b = window(dx, dy, 1), window(-dx, -dy, 1)
+    take = second.coverage[b] > first.coverage[a]
+    joined = copy(first)
+    joined.height = first.height.copy()
+    np.copyto(joined.height[a], second.height[b], where=take)
+    joined.levels = []
+    for m, (left, right) in enumerate(zip(first.levels, second.levels)):
+        dst = left.copy()
+        step = 2**m
+        mask = take[::step, ::step, None]
+        np.copyto(dst[window(dx, dy, step)], right[window(-dx, -dy, step)], where=mask)
+        joined.levels.append(dst)
+    joined.color = joined.levels[0]
+    return joined
+
+
 class Shot:
     def __init__(self, i):
         self.i = i
         indices = [j for j in (i - 2, i - 1) if 0 <= j < 10]
         self.patches = sorted([p for j in indices for p in region(j)], key=lambda p: -p.scale) + [japan()]
+        if len(indices) == 2:
+            self.patches[-3] = join_regions(self.patches[-3], self.patches[-2])
         self.layers = (Layer * len(self.patches))()
         for l, p in zip(self.layers, self.patches):
             l.scale = p.scale

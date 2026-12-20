@@ -48,6 +48,7 @@
    0.42
   ]
  },
+ "S08_ujibashi": {},
  "P08b_okage": {},
  "P08c_kashikojima": {
   "夫": [
@@ -61,6 +62,7 @@
    1.1
   ]
  },
+ "S08_iseebi": {},
  "P08d_gekuu": {
   "夫": [
    0.31,
@@ -71,6 +73,7 @@
    0.46
   ]
  },
+ "S08_ago_bay": {},
  "P07a_horikawa": {
   "夫": [
    0.2,
@@ -81,6 +84,7 @@
    0.51
   ]
  },
+ "S07_matsue_castle": {},
  "P07b_shinjiko": {},
  "P07c_izumo": {
   "夫": [
@@ -93,6 +97,7 @@
   ]
  },
  "P07d_soba": {},
+ "S07_izumo_taisha": {},
  "P06a_tamatebako": {
   "夫": [
    0.28,
@@ -126,6 +131,7 @@
   ]
  },
  "P06d_kurobuta": {},
+ "S06_nagasakibana": {},
  "P05a_honkan": {
   "夫": [
    0.14,
@@ -157,6 +163,7 @@
   ]
  },
  "P05d_tart": {},
+ "S05_honkan_night": {},
  "P04a_tozan": {},
  "P04b_owakudani": {
   "夫": [
@@ -170,7 +177,9 @@
    1.5
   ]
  },
+ "S04_owakudani": {},
  "P04c_ashinoko": {},
+ "S04_hakone_jinja": {},
  "P04d_museum": {
   "夫": [
    0.36,
@@ -181,6 +190,7 @@
    0.27
   ]
  },
+ "S04_yumoto": {},
  "P03a_kumoba": {
   "夫": [
    0.18,
@@ -214,8 +224,10 @@
    0.3
   ]
  },
+ "S03_lawn_outlet": {},
  "P02a_kinrinko": {},
  "P02b_beppu_jigoku": {},
+ "S02_jigokumushi": {},
  "P02c_ryokan": {
   "夫": [
    0.18,
@@ -227,6 +239,7 @@
   ]
  },
  "P02d_toriten": {},
+ "S02_yufudake": {},
  "P01a_kenrokuen": {
   "夫": [
    0.12,
@@ -250,7 +263,10 @@
    1.8
   ]
  },
+ "S01_tsuzumimon": {},
+ "S01_yamashiro": {},
  "P01d_kaga": {},
+ "S01_yukizuri": {},
  "OUTRO_couple": {
   "夫": [
    0.2,

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DM-005　 一方通行を 逆走した男</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --blue: #7cdac8;
+      --ink: #111820;
+      --hair: #2a3543;
+    }
+    body {
+      margin: 0 auto;
+      padding: 36px clamp(16px, 4vw, 56px);
+      background: var(--ink);
+      color: #f5f4ef;
+      max-width: 1550px;
+      font:
+        16px/1.7 system-ui,
+        'Noto Sans CJK JP',
+        sans-serif;
+    }
+    b {
+      font: 700 0.88em system-ui;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      margin-right: 1em;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3.5vw, 52px);
+      line-height: 1.4;
+    }
+    h2 {
+      font-size: clamp(20px, 2.2vw, 32px);
+    }
+    p,
+    footer {
+      color: #b2c1d0;
+    }
+    p {
+      margin: 5px 0 22px;
+    }
+    a {
+      color: var(--blue);
+      text-underline-offset: 0.35em;
+    }
+    header,
+    nav,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px 26px;
+      flex-wrap: wrap;
+    }
+    header b {
+      font-size: 1.13em;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+    }
+    header strong {
+      margin-left: auto;
+      color: #d5dfe9;
+    }
+    nav {
+      border-block: 1px solid var(--hair);
+      padding: 16px 0;
+      margin: 23px 0 28px;
+      gap: 8px 22px;
+    }
+    nav a,
+    .card {
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus-visible,
+    .card:hover span,
+    button:hover {
+      color: var(--blue);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.25fr) minmax(245px, 1fr);
+      gap: clamp(20px, 4vw, 54px);
+      align-items: center;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0a0e14;
+      border-radius: 8px;
+    }
+    .resources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+    }
+    small {
+      display: block;
+      color: #b2c1d0;
+      line-height: 1.8;
+      margin-top: 24px;
+    }
+    section,
+    footer {
+      margin-top: 40px;
+      padding: 24px 0 0;
+      border-top: 1px solid var(--hair);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 314px), 1fr));
+      gap: 24px 14px;
+    }
+    .card {
+      display: block;
+      min-width: 0;
+      background: #19222e;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.68;
+      object-fit: contain;
+      background: #090e16;
+    }
+    .card span {
+      display: flex;
+      padding: 11px 14px;
+      align-items: baseline;
+      line-height: 1.4;
+      font-size: 15px;
+    }
+    dialog {
+      width: 100%;
+      max-width: 100vw;
+      max-height: 100dvh;
+      background: #0a0e14;
+      color: inherit;
+      padding: 14px;
+      border: 0;
+    }
+    dialog::backdrop {
+      background: #06090d;
+    }
+    dialog img {
+      width: 100%;
+      height: calc(100dvh - 119px);
+      display: block;
+      object-fit: contain;
+    }
+    .controls {
+      justify-content: center;
+      margin-top: 12px;
+      gap: 8px 16px;
+    }
+    button {
+      background: #1e2b39;
+      font: inherit;
+      border: 1px solid var(--hair);
+      padding: 5px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    dialog a {
+      margin-right: 12px;
+    }
+    @media (max-width: 780px) {
+      .hero {
+        display: block;
+      }
+      video {
+        margin-bottom: 20px;
+      }
+      header {
+        display: block;
+      }
+      header strong {
+        display: none;
+      }
+      .controls {
+        gap: 4px 8px;
+        font-size: 14px;
+      }
+      .controls a {
+        width: 100%;
+        text-align: center;
+      }
+      section {
+        margin-top: 24px;
+      }
+      nav {
+        font-size: 14px;
+      }
+    }
+    .sheet {
+      padding: 32px 42px 40px;
+      max-width: none;
+    }
+    .sheet header {
+      padding-bottom: 26px;
+      gap: 20px;
+      font-size: 26px;
+    }
+    .sheet .grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .sheet .card span {
+      font-size: 22px;
+      padding: 12px 17px;
+    }
+  </style>
+  <header>
+    <b>DM-005</b>
+    <h1>一方通行を 逆走した男</h1>
+    <strong>3D 部品の確認</strong>
+  </header>
+  <nav><a href="#g0">大通り</a><a href="#g1">一方通行の出口</a><a href="#g2">鉢合わせ</a><a href="#g3">後ろを確かめる</a><a href="#g4">元の車線へ</a><a href="#g5">第2稿用の差し替え</a></nav>
+  <main>
+    <div class="hero">
+      <video controls playsinline preload="metadata" poster="views/avenue.jpg" src="motion.mp4"></video>
+      <div>
+        <b>01　/　動画</b>
+        <h2>逆走から大通りに戻るまで</h2>
+        <p>
+          動きを約25秒にまとめました。音はクラクションとバックの警告音です。ハザードを点滅させる設定で撮っています。
+        </p>
+        <div class="resources">
+          <a href="motion.mp4">動画を開く</a><a href="overview.jpg">見本16枚</a
+          ><a href="../README.md">部品の使い方</a>
+        </div>
+        <small
+          >画像を選ぶと拡大できます。左右の矢印キーで移動し、Esc キーで閉じます。<br />大通りへのバックは危険です。まねしないでください。</small
+        >
+      </div>
+    </div>
+    <section id="g0"><h2>大通り</h2><p>片側2車線。信号は細い道の左右、32 m先の横断歩道にあります。</p><div class="grid"><a class="card" href="views/above.jpg"><img alt="上空から" src="views/above.jpg"><span><b>01</b>上空から</span></a><a class="card" href="views/map.jpg"><img alt="丁字路と左右の信号" src="views/map.jpg"><span><b>02</b>丁字路と左右の信号</span></a><a class="card" href="views/side.jpg"><img alt="向かいの歩道から" src="views/side.jpg"><span><b>03</b>向かいの歩道から</span></a><a class="card" href="views/avenue.jpg"><img alt="手前の車線" src="views/avenue.jpg"><span><b>04</b>手前の車線</span></a><a class="card" href="views/green.jpg"><img alt="青" src="views/green.jpg"><span><b>05</b>青</span></a><a class="card" href="views/yellow.jpg"><img alt="黄" src="views/yellow.jpg"><span><b>06</b>黄</span></a><a class="card" href="views/red.jpg"><img alt="赤" src="views/red.jpg"><span><b>07</b>赤</span></a><a class="card" href="views/queue.jpg"><img alt="停止線の手前に並ぶ車" src="views/queue.jpg"><span><b>08</b>停止線の手前に並ぶ車</span></a></div></section>
+<section id="g1"><h2>一方通行の出口</h2><p>赤い標識は大通りを向き、青い標識と白い矢印は大通りを指します。</p><div class="grid"><a class="card" href="views/entrance.jpg"><img alt="大通りから見た入口" src="views/entrance.jpg"><span><b>09</b>大通りから見た入口</span></a><a class="card" href="views/noEntry.jpg"><img alt="車両進入禁止" src="views/noEntry.jpg"><span><b>10</b>車両進入禁止</span></a><a class="card" href="views/oneWay.jpg"><img alt="一方通行" src="views/oneWay.jpg"><span><b>11</b>一方通行</span></a><a class="card" href="views/lane.jpg"><img alt="塀の間の道" src="views/lane.jpg"><span><b>12</b>塀の間の道</span></a><a class="card" href="views/arrow.jpg"><img alt="路面の矢印" src="views/arrow.jpg"><span><b>13</b>路面の矢印</span></a><a class="card" href="views/into.jpg"><img alt="左折する金森" src="views/into.jpg"><span><b>14</b>左折する金森</span></a><a class="card" href="views/wrongWay.jpg"><img alt="矢印と反対に進む" src="views/wrongWay.jpg"><span><b>15</b>矢印と反対に進む</span></a></div></section>
+<section id="g2"><h2>鉢合わせ</h2><p>セダンが先に止まります。クラクションが短く1回鳴り、金森が止まります。</p><div class="grid"><a class="card" href="views/approach.jpg"><img alt="金森の目線" src="views/approach.jpg"><span><b>16</b>金森の目線</span></a><a class="card" href="views/inside.jpg"><img alt="車内から見たセダン" src="views/inside.jpg"><span><b>17</b>車内から見たセダン</span></a><a class="card" href="views/panic.jpg"><img alt="金森が固まる" src="views/panic.jpg"><span><b>18</b>金森が固まる</span></a><a class="card" href="views/meet.jpg"><img alt="上から見た2台" src="views/meet.jpg"><span><b>19</b>上から見た2台</span></a><a class="card" href="views/close.jpg"><img alt="鼻先のすき間" src="views/close.jpg"><span><b>20</b>鼻先のすき間</span></a><a class="card" href="views/fromWindow.jpg"><img alt="セダンの窓から金森を見る" src="views/fromWindow.jpg"><span><b>21</b>セダンの窓から金森を見る</span></a><a class="card" href="views/shut.jpg"><img alt="運転席の窓が閉まった状態" src="views/shut.jpg"><span><b>22</b>運転席の窓が閉まった状態</span></a><a class="card" href="views/half.jpg"><img alt="窓が下がる途中" src="views/half.jpg"><span><b>23</b>窓が下がる途中</span></a><a class="card" href="views/window.jpg"><img alt="顔を出す" src="views/window.jpg"><span><b>24</b>顔を出す</span></a><a class="card" href="views/folded.jpg"><img alt="腕を組んで待つ" src="views/folded.jpg"><span><b>25</b>腕を組んで待つ</span></a><a class="card" href="views/glasses.jpg"><img alt="サングラスを下げる" src="views/glasses.jpg"><span><b>26</b>サングラスを下げる</span></a></div></section>
+<section id="g3"><h2>後ろを確かめる</h2><p>車内の画面にはミニバンの後ろのカメラの映像を左右反転して表示します。</p><div class="grid"><a class="card" href="views/glance.jpg"><img alt="振り向く金森" src="views/glance.jpg"><span><b>27</b>振り向く金森</span></a><a class="card" href="views/hazard.jpg"><img alt="ハザードと白い後退灯" src="views/hazard.jpg"><span><b>28</b>ハザードと白い後退灯</span></a><a class="card" href="views/monitor.jpg"><img alt="バックを始める" src="views/monitor.jpg"><span><b>29</b>バックを始める</span></a><a class="card" href="views/waiting.jpg"><img alt="歩道の手前で停止" src="views/waiting.jpg"><span><b>30</b>歩道の手前で停止</span></a><a class="card" href="views/guides.jpg"><img alt="ハンドルを切ったときの線" src="views/guides.jpg"><span><b>31</b>ハンドルを切ったときの線</span></a><a class="card" href="views/traffic.jpg"><img alt="次々に車が通る" src="views/traffic.jpg"><span><b>32</b>次々に車が通る</span></a><a class="card" href="views/clear.jpg"><img alt="最後の車が通り過ぎる" src="views/clear.jpg"><span><b>33</b>最後の車が通り過ぎる</span></a></div></section>
+<section id="g4"><h2>元の車線へ</h2><p>最初の2枚は同じ43.6秒の比較です。車の流れを変えると、ミニバンの動きも変わります。</p><div class="grid"><a class="card" href="views/constant.jpg"><img alt="車が途切れず停止を続ける" src="views/constant.jpg"><span><b>34</b>車が途切れず停止を続ける</span></a><a class="card" href="views/backOut.jpg"><img alt="車が途切れてバックで出る" src="views/backOut.jpg"><span><b>35</b>車が途切れてバックで出る</span></a><a class="card" href="views/gap.jpg"><img alt="後退を再開する直前" src="views/gap.jpg"><span><b>36</b>後退を再開する直前</span></a><a class="card" href="views/turn.jpg"><img alt="車体の向きが変わる" src="views/turn.jpg"><span><b>37</b>車体の向きが変わる</span></a><a class="card" href="views/straight.jpg"><img alt="車線に沿って停止" src="views/straight.jpg"><span><b>38</b>車線に沿って停止</span></a><a class="card" href="views/away.jpg"><img alt="前へ発進" src="views/away.jpg"><span><b>39</b>前へ発進</span></a><a class="card" href="views/legal.jpg"><img alt="セダンが正しい向きで左折" src="views/legal.jpg"><span><b>40</b>セダンが正しい向きで左折</span></a></div></section>
+<section id="g5"><h2>第2稿用の差し替え</h2><p>白い後退灯だけを点灯する設定です。自転車の通過を待ち、歩道の店員が合図を出します。</p><div class="grid"><a class="card" href="views/reverseOnly.jpg"><img alt="白い後退灯" src="views/reverseOnly.jpg"><span><b>41</b>白い後退灯</span></a><a class="card" href="views/cyclist.jpg"><img alt="自転車を待つ" src="views/cyclist.jpg"><span><b>42</b>自転車を待つ</span></a><a class="card" href="views/helper.jpg"><img alt="角の店の店員" src="views/helper.jpg"><span><b>43</b>角の店の店員</span></a><a class="card" href="views/guiding.jpg"><img alt="歩道からの誘導" src="views/guiding.jpg"><span><b>44</b>歩道からの誘導</span></a></div></section>
+  </main>
+  <footer>
+    DM-005　 /　 <a href="oneway.glb">道路と町の GLB</a>　　 <a href="cues.json">効果音のタイミング</a>　　
+    <a href="../LICENSES.md">素材一覧</a>
+  </footer>
+  <dialog aria-label="拡大画像">
+    <img alt="" />
+    <div class="controls">
+      <a id="original" target="_blank" rel="noopener"></a>
+      <button id="prev">前へ</button><button id="next">次へ</button><button id="end">閉じる</button>
+    </div>
+  </dialog>
+  <script>
+    const dialog = document.querySelector('dialog'),
+      cards = [...document.querySelectorAll('.card')]
+    let current = 0
+    function show(i) {
+      current = (i + cards.length) % cards.length
+      const card = cards[current],
+        photo = dialog.querySelector('img'),
+        link = dialog.querySelector('a')
+      photo.alt = card.querySelector('img').alt
+      link.href = photo.src = card.href
+      link.textContent = photo.alt + '　↗'
+      if (!dialog.open) dialog.showModal()
+    }
+    cards.forEach((card, i) =>
+      card.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return
+        e.preventDefault()
+        show(i)
+      }),
+    )
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1)
+      if (e.key === 'ArrowRight') show(current + 1)
+    })
+    document.getElementById('prev').onclick = () => show(current - 1)
+    document.getElementById('next').onclick = () => show(current + 1)
+    document.getElementById('end').onclick = () => dialog.close()
+  </script>
+</html>

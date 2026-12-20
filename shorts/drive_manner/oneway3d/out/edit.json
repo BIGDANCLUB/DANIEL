@@ -1,0 +1,132 @@
+{
+  "fps": 24,
+  "count": 609,
+  "edit": [
+    {
+      "name": "avenue",
+      "frame": 0,
+      "frames": 20,
+      "inTime": 0.08,
+      "outTime": 1.14
+    },
+    {
+      "name": "noEntry",
+      "frame": 20,
+      "frames": 16,
+      "inTime": 1.25,
+      "outTime": 2.37
+    },
+    {
+      "name": "enter",
+      "frame": 36,
+      "frames": 58,
+      "inTime": 2.49,
+      "outTime": 7.87
+    },
+    {
+      "name": "approach",
+      "frame": 94,
+      "frames": 28,
+      "inTime": 7.93,
+      "outTime": 9.44
+    },
+    {
+      "name": "noses",
+      "frame": 122,
+      "frames": 24,
+      "inTime": 9.44,
+      "outTime": 10.98
+    },
+    {
+      "name": "window",
+      "frame": 146,
+      "frames": 52,
+      "inTime": 10.98,
+      "outTime": 14.31
+    },
+    {
+      "name": "fromWindow",
+      "frame": 198,
+      "frames": 17,
+      "inTime": 14.31,
+      "outTime": 15.27
+    },
+    {
+      "name": "folded",
+      "frame": 215,
+      "frames": 31,
+      "inTime": 16.74,
+      "outTime": 18.21
+    },
+    {
+      "name": "glance",
+      "frame": 246,
+      "frames": 15,
+      "inTime": 18.21,
+      "outTime": 18.99
+    },
+    {
+      "name": "hazard",
+      "frame": 261,
+      "frames": 36,
+      "inTime": 19,
+      "outTime": 22.16
+    },
+    {
+      "name": "monitor",
+      "frame": 297,
+      "frames": 32,
+      "inTime": 22.16,
+      "outTime": 26.92
+    },
+    {
+      "name": "traffic",
+      "frame": 329,
+      "frames": 31,
+      "inTime": 27.2,
+      "outTime": 30.98
+    },
+    {
+      "name": "glasses",
+      "frame": 360,
+      "frames": 42,
+      "inTime": 31.21,
+      "outTime": 33.9
+    },
+    {
+      "name": "red",
+      "frame": 402,
+      "frames": 19,
+      "inTime": 36.35,
+      "outTime": 37.21
+    },
+    {
+      "name": "clearRoad",
+      "frame": 421,
+      "frames": 33,
+      "inTime": 37.21,
+      "outTime": 39.1
+    },
+    {
+      "name": "out",
+      "frame": 454,
+      "frames": 87,
+      "inTime": 39.1,
+      "outTime": 47.92
+    },
+    {
+      "name": "depart",
+      "frame": 541,
+      "frames": 32,
+      "inTime": 48.49,
+      "outTime": 52.65
+    },
+    {
+      "name": "exit",
+      "frame": 573,
+      "frames": 36,
+      "inTime": 52.65,
+      "outTime": 55.43
+    }
+  ]
+}

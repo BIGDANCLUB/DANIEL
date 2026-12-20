@@ -1,0 +1,136 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "25.375000",
+      "nb_frames": "609"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "avg_frame_rate": "0/0",
+      "duration": "25.375000",
+      "nb_frames": "1191"
+    }
+  ],
+  "decoded": 609,
+  "cuts": [
+    20,
+    36,
+    94,
+    122,
+    146,
+    198,
+    215,
+    246,
+    261,
+    297,
+    329,
+    360,
+    402,
+    421,
+    454,
+    541,
+    573
+  ],
+  "minContrast": 12.91,
+  "minCutDifference": 37.94,
+  "maxWithinShotDifference": 63.59,
+  "previewEvents": [
+    {
+      "id": "horn",
+      "start": 5.219697,
+      "duration": 0.146
+    },
+    {
+      "id": "reverse",
+      "start": 10.514423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 11.404423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 12.294423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 13.184423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 14.074423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 14.964423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 15.854423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 16.744423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 17.634423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 18.524423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 19.414423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 20.304423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 21.194423,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 22.084423,
+      "duration": 0.18
+    }
+  ],
+  "checkedPeaks": [
+    0.353,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.119,
+    0.12,
+    0.12,
+    0.119,
+    0.12,
+    0.12,
+    0.119,
+    0.119,
+    0.12,
+    0.12
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "cues": {
+    "turn": 2.65,
+    "meet": 10.3,
+    "horn": 9.65,
+    "glass": 11.05,
+    "lean": 12.21,
+    "fold": 16.72,
+    "gearR": 18.54,
+    "back": 19,
+    "wait": 27.2,
+    "glasses": 31.42,
+    "yellow": 34,
+    "red": 37,
+    "leave": 39.1,
+    "straight": 47.9,
+    "gearD": 48.16,
+    "drive": 48.54,
+    "sedanStart": 45.6,
+    "green": 50.35,
+    "end": 57.6
+  },
+  "events": [
+    {
+      "id": "horn",
+      "start": 9.65,
+      "duration": 0.146
+    },
+    {
+      "id": "reverse",
+      "start": 18.54,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 19.43,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 20.32,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 21.21,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 22.1,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 22.99,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 23.88,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 24.77,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 25.66,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 26.55,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 27.44,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 28.33,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 29.22,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 30.11,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 31,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 31.89,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 32.78,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 33.67,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 34.56,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 35.45,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 36.34,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 37.23,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 38.12,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 39.01,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 39.9,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 40.79,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 41.68,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 42.57,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 43.46,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 44.35,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 45.24,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 46.13,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 47.02,
+      "duration": 0.18
+    },
+    {
+      "id": "reverse",
+      "start": 47.91,
+      "duration": 0.18
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.tmp/
+.cache/
+.ruff_cache/
+__pycache__/
+!out/
+!out/**

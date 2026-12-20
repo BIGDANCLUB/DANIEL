@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 FONT = HERE.parents[1] / "fonts/MPLUSRounded1c-ExtraBold.ttf"
 sys.path.insert(0, str(HERE.parent))
 from chars import (
+    CAST,
     FACES,
     SPECS,
     box,
@@ -94,8 +95,8 @@ def render(scene, path):
         return im.convert("RGBA")
 
 
-def cast(person, style, pos, yaw=0, expression="neutral", action="stand"):
-    obj = build_character(SPECS[person], style)
+def cast(person, style, pos, yaw=0, expression="neutral", action="stand", *, legacy=True):
+    obj = build_character(SPECS[person], style, legacy=legacy)
     obj.location = pos
     obj.rotation_euler.z = radians(yaw)
     if expression != "neutral":
@@ -111,7 +112,7 @@ def group(style, turn=False):
     shader.inputs["Emission Color"].default_value = (*linear("e0faf5"), 1)
     shader.inputs["Emission Strength"].default_value = 0.78
     box(None, "floor", floor, (0, 0, -0.055), (200, 200, 0.11), 0)
-    for i, person in enumerate(SPECS):
+    for i, person in enumerate(CAST):
         yaw = ([0, 40, 90, 180] if turn else [13, -10, -11, -16])[i]
         cast("madoka" if turn else person, style, ((i - 1.5) * 1.894, 0, 0), yaw)
 
@@ -138,7 +139,7 @@ def lineup(scene, path, style, turn):
     group(style, turn)
     image = render(scene, path).convert("RGB")
     d = ImageDraw.Draw(image)
-    names = ["正面", "ななめ", "横", "後ろ"] if turn else [s["name"] for s in SPECS.values()]
+    names = ["正面", "ななめ", "横", "後ろ"] if turn else [SPECS[key]["name"] for key in CAST]
     for i, name in enumerate(names):
         x = round(960 + (i - 1.5) * 1.894 * 1920 / 7.8)
         color = ROSE if not turn and i == 1 else INK
@@ -197,7 +198,7 @@ def fence():
     box(None, "roof", "8a7885", (0, 0, -0.056), (18, 13, 0.11))
 
 
-def sunny_sky():
+def sunny_sky(sun=(1695, 520)):
     import random
 
     import numpy as np
@@ -213,7 +214,7 @@ def sunny_sky():
         (1080, (254, 173, 125)),
     ]
     sky = np.stack([np.interp(y, [z for z, c in stops], [c[i] for z, c in stops]) for i in range(3)], axis=-1)
-    dist = ((x - 1695) ** 2 + (y - 520) ** 2) ** 0.5
+    dist = ((x - sun[0]) ** 2 + (y - sun[1]) ** 2) ** 0.5
     sky += np.exp(-dist[:, :, None] / 252) * [115, 123, 54]
     sky[dist < 92] = (255, 255, 215)
     image = Image.fromarray(np.uint8(np.minimum(sky, 255)))

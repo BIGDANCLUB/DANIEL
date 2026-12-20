@@ -8,7 +8,7 @@ CLIPS = [
          se=[(0.30, "jump_low", -5), (0.85, "hit_dogo_maou", -4), (3.60, "fall_hyuu", -6), (4.10, "don_hit", -3)]),
     dict(name="toilet", t=(5.05, 10.45), cap=("窓から飛びおりたら", "着地点がトイレ"),
          se=[(5.05, "spring_byoin", -6), (5.85, "anime_shinchan_genkotsu", -5), (9.45, "dash_super_fast", -6)]),
-    dict(name="negaeri", t=(11.0, 16.25), cap=("寝返りを", "うちすぎた猫"),
+    dict(name="negaeri", t=(11.0, 16.25), cap=("もっとデカいの", "買え！"),   # 12/21 ユーザー指定
          se=[(13.45, "fall_hyuu", -6), (14.45, "don_hit", -3), (15.3, "question_mark_pop_confused_huh", -6)]),
     dict(name="mado", t=(16.8, 24.5), cap=("派手に落ちたのに", "何事もなかった顔"),
          se=[(17.85, J, -6), (18.55, "fall_hyuu", -6), (19.35, "don_hit", -3), (22.2, "question_mark_pop_confused_huh", -6)]),

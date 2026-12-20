@@ -37,7 +37,9 @@ def se_path(n):
 def band_png(cap, path):
     l1, l2 = cap
     rows = [("{w}" + l1, 92, Wd.BLACK, 100)]
-    if l2:
+    if l2 and not l1:   # 1行だけのときは ("", "雑巾") のように書くと黄色の大きな1行（12/20）
+        rows = [("{y}" + l2, 130, Wd.BLACK, 165)]
+    elif l2:
         rows.append(("{y}" + l2, 100, Wd.BLACK, 232))
     else:
         rows = [("{w}" + l1, 100, Wd.BLACK, 165)]

@@ -3,21 +3,25 @@
 import argparse
 import json
 import sys
-from math import sin, cos, radians as rad
+import tempfile
+from math import cos, sin
+from math import radians as rad
 from pathlib import Path
 from time import perf_counter
-
-from PIL import Image, ImageFilter
-from timeline import BY_NAME, SHOTS, OUT, FPS, ROOF, NIGHT, DAY, GIRL, BOY, MOM, ease
-
+from uuid import uuid4
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
+from PIL import Image, ImageFilter
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "design"))
-from make_sheet import setup, camera, lamp, fence, sunny_sky
-from chars import build_character, SPECS, set_face, linear
+from parts import BOY, DAY, FPS, GIRL, MOM, NIGHT, OUT, ROOF, ease
+from timeline import load_shots, script
+
+NARO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(NARO), str(NARO / "design")]
+from chars import SPECS, build_character, linear, set_face
+from make_sheet import camera, fence, lamp, setup, sunny_sky
 
 
 def prepare(s, dest, size):
@@ -167,7 +171,7 @@ def animate(s, a, cam, t, u):
         turn = -20 - 8 * ease(u)
         tilt -= 6 * ease((t - 0.6) / 1.3)
         pitch += 3 * sin(t * 2) * ease(t / 1.2)
-        width, z, x = 2.89 - 0.65 * u, 2.72, 0.24 - 0.19 * u
+        width, z, x = 3.19 - 0.50 * u, 2.59, 0.24 - 0.19 * u
         orbit = -4 + 9 * u
     elif s.fx == "install":
         r = ease((t - 0.62) / 0.48)
@@ -205,10 +209,21 @@ def animate(s, a, cam, t, u):
     bpy.context.view_layer.update()
     top = a["head"].matrix_world @ Vector((0, 0, 1.64 if s.actor == MOM else 1.30))
     p = world_to_camera_view(bpy.context.scene, cam, top)
-    return dict(x=p.x, y=1 - p.y, width=width)
+    return {"x": p.x, "y": 1 - p.y, "width": width}
+
+
+def sample_frames(s):
+    return [round(s.frames * k) for k in (0.22, 0.76)]
 
 
 def shoot(s, args):
+    renderer = None
+    if s.part != "p01":
+        from importlib import import_module
+
+        renderer = import_module(script(s.part).RENDERER)
+    signature = s.timing
+
     if not s.actor:
         print(s.name, "2D (compose.py)")
         return
@@ -216,25 +231,42 @@ def shoot(s, args):
     folder = (
         "frames"
         if args.scale == 1
-        else "frames_preview" if args.scale == 0.25 else f"frames_{size[0]}"
+        else "frames_preview"
+        if args.scale == 0.25
+        else f"frames_{size[0]}"
     )
     dest = OUT / folder / s.name
     dest.mkdir(parents=True, exist_ok=True)
     ready = False
-    for n in range(args.start, min(args.to, s.frames) + 1, args.step):
+    frames = range(args.start, min(args.to, s.frames) + 1, args.step)
+    if args.samples:
+        frames = sample_frames(s)
+    for n in frames:
         png = dest / f"{n:04}.png"
         info = png.with_suffix(".json")
-        if png.exists() and info.exists() and not args.force:
+        if (
+            png.exists()
+            and info.exists()
+            and not args.force
+            and (not renderer or json.loads(info.read_text()).get("timing") == signature)
+        ):
             continue
         if not ready:
             start = perf_counter()
-            scene, cam, a, bg = prepare(s, dest, size)
+            build = renderer.stage if renderer and s.place != DAY else prepare
+            with tempfile.TemporaryDirectory(dir=dest) as scratch:
+                scene, cam, a, bg = build(s, Path(scratch), size)
             print(s.name, "setup", round(perf_counter() - start, 3), flush=True)
             ready = True
         start = perf_counter()
         u = (n - 1) / (s.frames - 1)
-        track = animate(s, a, cam, (n - 1) / FPS, u)
-        tmp = dest / ".render.png"
+        t = (n - 1) / FPS
+        if renderer:
+            track = renderer.perform(s, a, cam, t, u, animate)
+            track["timing"] = signature
+        else:
+            track = animate(s, a, cam, t, u)
+        tmp = dest / f".render-{uuid4().hex}.png"
         scene.render.filepath = str(tmp)
         bpy.ops.render.render(write_still=True)
         # Move the distant layer by a smaller amount than the subject.
@@ -242,6 +274,8 @@ def shoot(s, args):
         w = 890 - 60 * k
         left = (960 - w) * (0.19 + 0.61 * u)
         top = (540 - w * 9 / 16) * 0.5
+        if "crop" in track:
+            left, top, w = track["crop"]
         frame = bg.resize(
             size, Image.Resampling.BICUBIC, box=(left, top, left + w, top + w * 9 / 16)
         )
@@ -259,45 +293,55 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     group = ap.add_mutually_exclusive_group(required=True)
     group.add_argument("--list", action="store_true")
-    group.add_argument("--shot", choices=[*BY_NAME, "all"])
+    group.add_argument("--shot")
+    ap.add_argument("--part", default="p01")
     group.add_argument("--still", metavar="s01:40")
     ap.add_argument("--from", dest="start", type=int, default=1)
     ap.add_argument("--to", type=int, default=10**6)
     ap.add_argument("--scale", type=float, default=1)
     ap.add_argument("--step", type=int, default=1)
+    ap.add_argument("--samples", action="store_true", help="render two frames per cut")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
+    shots = load_shots(args.part)
+    by_name = {s.name: s for s in shots}
+    if args.shot and args.shot != "all" and args.shot not in by_name:
+        ap.error("unknown shot")
     if args.list:
-        for s in SHOTS:
+        for s in shots:
             print(s.name, s.frames, s.place, s.fx)
         return
+    if args.samples and not args.shot:
+        ap.error("--samples requires --shot")
     if args.still:
         args.shot, _, n = args.still.partition(":")
         if (
-            args.shot not in BY_NAME
+            args.shot not in by_name
             or not n.isdigit()
-            or not 1 <= int(n) <= BY_NAME[args.shot].frames
+            or not 1 <= int(n) <= by_name[args.shot].frames
         ):
             ap.error("invalid still")
         args.start = args.to = int(n)
     if args.start < 1 or args.to < args.start or args.step < 1 or not 0.01 <= args.scale <= 1:
         ap.error("invalid frame range, step or scale")
-    for s in SHOTS if args.shot == "all" else [BY_NAME[args.shot]]:
+    for s in shots if args.shot == "all" else [by_name[args.shot]]:
         shoot(s, args)
-        if args.still and args.scale in (1, 0.25):
+        if not (args.still or args.samples) or args.scale not in (1, 0.25):
+            continue
+        for index in sample_frames(s) if args.samples else [args.start]:
             from compose import picture
 
             preview = args.scale == 0.25
             dest = OUT / ("stills_preview" if preview else "stills")
             dest.mkdir(exist_ok=True, parents=True)
-            png = dest / f"{s.name}_{args.start:04}.png"
-            if args.force or not png.exists():
+            png = dest / f"{s.name}_{index:04}.png"
+            if s.part != "p01" or args.force or not png.exists():
                 start = perf_counter()
-                frame = picture(s, args.start, preview)
+                frame = picture(s, index, preview)
                 temp = png.with_suffix(".part.png")
                 frame.save(temp, compress_level=1)
                 temp.replace(png)
-                print("STILL", s.name, args.start, round(perf_counter() - start, 3), png)
+                print("STILL", s.name, index, round(perf_counter() - start, 3), png)
 
 
 if __name__ == "__main__":

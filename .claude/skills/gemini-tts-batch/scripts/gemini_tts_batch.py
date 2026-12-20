@@ -18,7 +18,8 @@ lines.json の形（SKILL.md 参照）:
 - 1日の上限（429 per_day）に達したら、その場で止まる。作れた分は残る。
 - APIキーは環境変数 GEMINI_API_KEY。値は表示しない。
 """
-import base64, difflib, io, json, os, re, sys, time, urllib.error, urllib.request, wave
+import base64
+import time, difflib, io, json, os, re, sys, time, urllib.error, urllib.request, wave
 import numpy as np
 
 API = "https://generativelanguage.googleapis.com/v1beta"
@@ -57,8 +58,17 @@ def _tts(tc, prompt):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": tc["voice"]}}},
         },
     }
-    res = _request(f"models/{tc['model']}:generateContent", body)
-    part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
+    for attempt in range(4):
+        res = _request(f"models/{tc['model']}:generateContent", body)
+        try:
+            part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
+            break
+        except (KeyError, IndexError):
+            # たまに音声なしの空の返事が来る。少し待ってやり直す
+            if attempt == 3:
+                raise
+            print("  空の返事 → やり直し", flush=True)
+            time.sleep(3)
     pcm, ch, width, rate = decode_audio(base64.b64decode(part["data"]), part.get("mimeType", ""))
     assert ch == 1 and width == 2, (ch, width)
     return pcm, rate

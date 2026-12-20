@@ -1,17 +1,19 @@
 """Composite at 1920 x 1080 in design coordinates, then stream frames to ffmpeg."""
 
 import argparse
-from functools import lru_cache
 import json
-from math import cos, exp, pi, sin, tau
 import random
 import subprocess
-from time import perf_counter
 import wave
+from functools import lru_cache
+from math import cos, exp, pi, sin, tau
+from time import perf_counter
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
-from timeline import APP, GIRL, SHOTS, ROOF, OUT, FPS, FONT, ease
+
+from parts import APP, FONT, FPS, GIRL, OUT, ROOF, ease
+from timeline import load_shots
 
 HD = (1920, 1080)
 SMALL = (480, 270)
@@ -80,7 +82,7 @@ def loop(angle):
     return cos(angle), 0.423 * sin(2 * angle)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=40)
 def emblem(kind, cracks=0):
     """Bevel and glow are drawn once in local coordinates, including the fracture mask."""
     infinity = kind == "∞"
@@ -100,7 +102,7 @@ def emblem(kind, cracks=0):
     im = Image.new("RGBA", (w + 252, h + 252))
     alpha = Image.new("L", im.size)
     alpha.paste(mask, (126, 126))
-    gold = kind != "78"
+    gold = kind in ("100", "∞")
     for radius, color in [
         (51, "#ffa124" if gold else "#376778"),
         (20, "#ffe96d" if gold else "#354357"),
@@ -109,7 +111,12 @@ def emblem(kind, cracks=0):
         glow.putalpha(alpha.filter(ImageFilter.GaussianBlur(radius)))
         im = Image.alpha_composite(im, glow)
     rim = alpha.filter(ImageFilter.MaxFilter(27))
-    for depth, tone in [(31, "#cf5727"), (18, "#ff9820"), (5, "#ffde47"), (0, "#fff197")]:
+    for depth, tone in [
+        (31, "#cf5727"),
+        (18, "#ff9820"),
+        (5, "#ffde47"),
+        (0, "#fff197"),
+    ]:
         im.paste(tone if gold else "#38435b", (0, depth, *[im.width, im.height + depth]), rim)
     sheen = gradient((w, h), (255, 255, 255), (255, 228, 94) if gold else (222, 255, 255)).copy()
     stripes = ImageDraw.Draw(sheen, "RGBA")
@@ -147,7 +154,13 @@ def number(im, kind, x, y, w, t, cracks=0, angle=0):
         for j, (dx, dy) in enumerate(
             [(-0.55, 0.12), (-0.32, -0.49), (0.15, 0.49), (0.51, -0.32), (0.57, 0.25)]
         ):
-            star(d, x + dx * w, y + dy * h, (0.7 + 0.4 * sin(5 * t + j * 7)) * w * 0.066, "#fffef2")
+            star(
+                d,
+                x + dx * w,
+                y + dy * h,
+                (0.7 + 0.4 * sin(5 * t + j * 7)) * w * 0.066,
+                "#fffef2",
+            )
 
 
 @lru_cache(maxsize=1)
@@ -159,7 +172,8 @@ def close_sky():
         x = rng.randrange(-400, 1920)
         y = rng.randrange(0, 1080)
         d.ellipse(
-            (x, y, x + rng.randrange(140, 890), y + rng.randrange(5, 34)), (255, 209, 157, 80)
+            (x, y, x + rng.randrange(140, 890), y + rng.randrange(5, 34)),
+            (255, 209, 157, 80),
         )
     return sky.filter(ImageFilter.GaussianBlur(14))
 
@@ -175,7 +189,10 @@ def shards():
     for i in range(0, src.width, 108):
         for j in range(0, src.height, 102):
             tile = src.crop((i, j, i + 108, j + 102))
-            for points in [[(0, 0), (108, 0), (0, 102)], [(108, 0), (0, 102), (108, 102)]]:
+            for points in [
+                [(0, 0), (108, 0), (0, 102)],
+                [(108, 0), (0, 102), (108, 102)],
+            ]:
                 m = Image.new("L", tile.size)
                 ImageDraw.Draw(m).polygon(points, 255)
                 piece = tile.copy()
@@ -388,8 +405,133 @@ def score(im, s, t, track):
     number(im, "78", x + 22 * sway, y + 7 * sin(4 * t), max(w, 2), t, angle=-6 * sway)
 
 
+@lru_cache(maxsize=240)
+def digits(value, height):
+    src = emblem(str(value))
+    scale = height / (src.height - 252)
+    return src.resize(
+        (max(1, round(src.width * scale)), max(1, round(src.height * scale))),
+        Image.Resampling.LANCZOS,
+    )
+
+
+def school_fx(im, s, t, u, track):
+    d = ImageDraw.Draw(im, "RGBA")
+    for i, (value, px, py, h) in enumerate(track.get("labels", ())):
+        if s.fx in ("class", "puppy"):
+            age = t - s.sounds[i][0]
+            if age <= 0:
+                continue
+            h *= ease(age / 0.15) * (1 + 0.22 * exp(-7 * abs(age - 0.15)) * cos((age - 0.15) * 20))
+        if s.fx in ("hurry", "plus"):
+            h *= 0.635
+        if s.fx == "pet":
+            px -= 0.039
+        x = px * 1920
+        y = max(h * 0.63 + 16, py * 1080 + 5 * sin(4 * t + i))
+        change = {"plus": 1, "gain": 4, "drop": -2}.get(s.fx)
+        if change:
+            dt = t - s.sounds[0][0]
+            value += round(change * ease(dt / 0.62))
+            if 0 < dt < 1.41:
+                sign = 1 if change > 0 else -1
+                color = "#79ffab" if sign > 0 else "#83caff"
+                sx = x + h * 0.98 + 92
+                sy = y + sign * (36 - 54 * ease(dt / 0.57))
+                k = ease(dt / 0.15) * (1 - ease((dt - 1.1) / 0.29))
+                if k > 0.08:
+                    label(
+                        d,
+                        sx,
+                        sy,
+                        ("+" if sign > 0 else "−") + str(abs(change)),
+                        round(83 * k),
+                        color,
+                        6,
+                        "#253955",
+                    )
+                    ax = sx + 98
+                    for ink, r in (("#253955", 1.36), (color, 1)):
+                        a = k * r
+                        d.polygon(
+                            [
+                                (ax + dx * a, sy - sign * dy * a)
+                                for dx, dy in [
+                                    (-9, -34),
+                                    (9, -34),
+                                    (9, 5),
+                                    (26, 5),
+                                    (0, 37),
+                                    (-26, 5),
+                                    (-9, 5),
+                                ]
+                            ],
+                            ink,
+                        )
+                for j in range(10):
+                    angle = tau * j / 10
+                    r = 69 + 101 * ease((dt - 0.62) / 0.64)
+                    size = 15 * sin(pi * ease((dt - 0.52) / 0.86))
+                    if size > 0:
+                        star(
+                            d,
+                            sx + r * cos(angle),
+                            sy + 0.5 * r * sin(angle),
+                            size,
+                            color,
+                        )
+        scale = im.width / HD[0]
+        centre(im, digits(value, max(1, round(h * scale))), x * scale, y * scale)
+    if s.fx in ("hint", "meter"):
+        x = 940 + round(1020 * (1 - ease(t / 0.42))) if s.fx == "hint" else 940
+        y = 230 + round(7 * sin(t * 3))
+        d.rounded_rectangle((x, y, x + 844, y + 451), 44, (17, 35, 66, 222), "#9cfaff", 5)
+        heart(d, x + 83, y + 73, 38)
+        label(d, x + 149, y + 74, "スキメーター　ヒント", 45, "#adfcff", anchor="lm")
+        d.line((x + 44, y + 139, x + 800, y + 139), "#7eaccc", 3)
+        label(d, x + 422, y + 234, "行動で変わる好感度", 64, "white")
+        k = 0.53 if s.fx == "hint" else 0.53 + 0.33 * sin(t * 3)
+        d.rounded_rectangle((x + 155, y + 339, x + 689, y + 370), 15, "#4e6784")
+        d.rounded_rectangle((x + 155, y + 339, x + 155 + 534 * k, y + 370), 15, "#ff7b9e")
+        for dx, txt, c in [(91, "−", "#83caff"), (749, "+", "#79ffab")]:
+            label(d, x + dx, y + 352, txt, 71, c)
+    if s.fx == "light":
+        x, y = track["door"]
+        x, y = x * 1920, y * 1080
+        k = ease(u)
+        glow = Image.new("RGBA", HD)
+        beam = ImageDraw.Draw(glow)
+        beam.polygon(
+            [(x, y - 319), (x + 20, y + 321), (x - 680, 1080), (x - 1270, 1080)],
+            (255, 239, 174, round(104 * k)),
+        )
+        beam.ellipse((x - 105, y - 358, x + 104, y + 391), (255, 241, 179, round(167 * k)))
+        glow = glow.filter(ImageFilter.GaussianBlur(59))
+        im.paste(glow, mask=glow)
+        for j in range(33):
+            cx = x - 740 * (0.5 + 0.5 * sin(j * 38 + t * 0.37))
+            cy = y + 267 * sin(j * 5 + t * 0.52) + 0.37 * (x - cx)
+            d.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), (255, 248, 192, round(213 * k)))
+
+
 def frame_path(s, n, preview):
     return OUT / ("frames_preview" if preview else "frames") / s.name / f"{n:04}.png"
+
+
+@lru_cache(maxsize=8)
+def caption(line, color, small):
+    image = Image.new("RGBA", (1920, 128))
+    label(
+        ImageDraw.Draw(image),
+        960,
+        64,
+        line,
+        min(68, 1740 // len(line)),
+        color,
+        9,
+        "#140f1b",
+    )
+    return image.resize((480, 32), Image.Resampling.LANCZOS) if small else image
 
 
 def picture(s, n, preview=False):
@@ -400,11 +542,26 @@ def picture(s, n, preview=False):
     if s.actor:
         path = frame_path(s, n, preview)
         track = json.loads(path.with_suffix(".json").read_text())
+        if s.part != "p01" and track.get("timing") != s.timing:
+            raise SystemExit(
+                f"{s.name} 音声時刻が変わりました。film.py --part {s.part} --shot all を再実行してください"
+            )
         with Image.open(path) as src:
             if src.size != (SMALL if preview else HD):
                 raise ValueError(f"Unexpected dimensions: {path}")
-            im = src.resize(HD, Image.Resampling.BICUBIC) if preview else src.copy()
-    if s.place == ROOF:
+            # Simple score shots can be composited at the native preview resolution.
+            native = s.part != "p01" and s.fx not in (
+                "hint",
+                "meter",
+                "light",
+                "drop",
+                "plus",
+                "gain",
+            )
+            im = src.resize(HD, Image.Resampling.BICUBIC) if preview and not native else src.copy()
+    if s.part != "p01":
+        school_fx(im, s, t, u, track)
+    elif s.place == ROOF:
         im = rooftop(im, s, t, u, track)
     elif s.fx == "title":
         im = title(t, s)
@@ -418,11 +575,27 @@ def picture(s, n, preview=False):
         score(im, s, t, track)
     for start, end, speaker, words in s.captions:
         if start <= t < end:
-            d = ImageDraw.Draw(im)
             color = {GIRL: "#ffdfec", APP: "#c3faff"}.get(speaker, "white")
             for i, line in enumerate(reversed(words.splitlines())):
-                label(d, 960, 984 - i * 87, line, 68, color, 9, "#140f1b")
-    return im.resize(SMALL, Image.Resampling.LANCZOS) if preview else im
+                if s.part != "p01":
+                    centre(
+                        im,
+                        caption(line, color, im.size == SMALL),
+                        im.width / 2,
+                        (984 - i * 87) * im.width / 1920,
+                    )
+                else:
+                    label(
+                        ImageDraw.Draw(im),
+                        960,
+                        984 - i * 87,
+                        line,
+                        68,
+                        color,
+                        9,
+                        "#140f1b",
+                    )
+    return im.resize(SMALL, Image.Resampling.LANCZOS) if preview and im.size != SMALL else im
 
 
 def clock(duration):
@@ -433,8 +606,11 @@ def note(key):
     return 440 * 2 ** ((key - 69) / 12)
 
 
-def mix_audio(path):
-    length = sum(s.frames for s in SHOTS) * SR // FPS
+def mix_audio(path, shots):
+    school = shots[0].part != "p01"
+    length = sum(s.frames for s in shots) * SR // FPS
+    picture_end = length / SR
+    length += SR  # one second of music for the next part
     music = np.zeros(length, dtype=np.float32)
     effects = np.zeros_like(music)
     voices = np.zeros_like(music)
@@ -456,8 +632,8 @@ def mix_audio(path):
         )
 
     # Broken piano chords over a slowly beating pad, sustaining across the title.
-    night = next(i for i, s in enumerate(SHOTS) if s.fx == "install")
-    change = sum(s.seconds for s in SHOTS[:night])
+    night = next((i for i, s in enumerate(shots) if s.fx == "install"), 0)
+    change = sum(s.seconds for s in shots[:night])
     chords = [
         (50, 57, 64, 65, 72),
         (46, 53, 60, 62, 69),
@@ -469,11 +645,20 @@ def mix_audio(path):
         (48, 55, 59, 62, 67),
     ]
     bar = change / len(chords)
-    for i, chord in enumerate(chords):
+    for i, chord in enumerate(chords if night else []):
         start = i * bar
         for j, key in enumerate(chord):
             f = note(key)
-            tone(music, start + 0.055 * j, f, bar * 1.36, 0.061 / (1 + j * 0.13), 1.09, 0.004, 0.34)
+            tone(
+                music,
+                start + 0.055 * j,
+                f,
+                bar * 1.36,
+                0.061 / (1 + j * 0.13),
+                1.09,
+                0.004,
+                0.34,
+            )
             for detune in (0.998, 1.002):
                 t = clock(bar * 1.45)
                 put(
@@ -484,8 +669,14 @@ def mix_audio(path):
         for j, key in enumerate([chord[-2] + 12, chord[-1], chord[2] + 12]):
             tone(music, start + bar * (0.47 + 0.138 * j), note(key), 2.3, 0.029, 2)
     # A softer, syncopated pulse in the bedroom. Add the upper octave at breakfast.
-    morning = sum(s.seconds for s in SHOTS[: next(i for i, s in enumerate(SHOTS) if s.fx == "pop")])
-    for i, start in enumerate(np.arange(change, length / SR, 0.25)):
+    morning = (
+        0
+        if school
+        else sum(s.seconds for s in shots[: next(i for i, s in enumerate(shots) if s.fx == "pop")])
+    )
+    for i, start in enumerate(
+        np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
+    ):
         chord = [
             (50, 57, 62, 65, 69),
             (46, 53, 62, 65, 72),
@@ -502,7 +693,26 @@ def mix_audio(path):
             t = clock(0.104)
             put(music, start, 0.015 * rng.normal(size=t.size) * np.exp(-50 * t))
 
+        if school:
+            # Light offbeat chords and a short answering phrase every other bar.
+            if i % 8 in (2, 6):
+                for key in chord[2:4]:
+                    tone(music, start, note(key), 0.22, 0.023, 9, harmonic=0.46)
+            if i % 16 in (7, 10, 11, 13):
+                key = chord[(i // 16 + i) % 3 + 2]
+                tone(music, start + 0.033, note(key + 12), 0.33, 0.03, 6, slide=-14)
+    if school:
+        for key in (53, 60, 64, 69, 79):
+            tone(music, picture_end - 1, note(key), 2, 0.046, 1.16, attack=0.069)
+
     def effect(start, name):
+        if name == "fall":
+            tone(effects, start, 1060, 0.69, 0.16, 2, slide=-1280)
+            return
+        if name == "bell":
+            for i, key in enumerate((76, 72, 74, 67)):
+                tone(effects, start + 0.51 * i, note(key), 1.6, 0.121, 2.2, harmonic=0.39)
+            return
         if name in ("gleam", "gather", "ping", "deny"):
             keys = {
                 "gleam": [86, 93, 98, 101, 105],
@@ -556,7 +766,7 @@ def mix_audio(path):
             raise ValueError(name)
 
     offset = 0
-    for s in SHOTS:
+    for s in shots:
         for at, name in s.sounds:
             effect(offset + at, name)
         for ident, start, end, _, _ in s.lines():
@@ -580,10 +790,14 @@ def mix_audio(path):
                 ]
             )
             samples = np.frombuffer(data, "<f4")
-            if len(samples) > (end - start) * SR:
+            if len(samples) > round((end - start) * SR) + 1:
                 print("Voice exceeds subtitle duration:", ident)
             if samples.size:
-                put(voices, offset + start, samples * 0.58 / max(0.01, np.abs(samples).max()))
+                put(
+                    voices,
+                    offset + start,
+                    samples * 0.58 / max(0.01, np.abs(samples).max()),
+                )
         offset += s.seconds
 
     bed = music + effects
@@ -598,14 +812,16 @@ def mix_audio(path):
         stream.writeframes((np.tanh(stereo * 1.24) * 31100).astype("<i2").tobytes())
 
 
-def movie(preview):
+def movie(preview, part="p01"):
+    shots = load_shots(part)
     OUT.mkdir(exist_ok=True)
-    target = OUT / ("open_preview.mp4" if preview else "open.mp4")
+    stem = "open" if part == "p01" else part
+    target = OUT / (stem + ("_preview" if preview else "") + ".mp4")
     temp = target.with_suffix(".part.mp4")
     audio = target.with_suffix(".wav")
     step = 2 if preview else 1
     w, h = SMALL if preview else HD
-    for s in SHOTS:
+    for s in shots:
         if s.actor:
             for n in range(1, s.frames + 1, step):
                 path = frame_path(s, n, preview)
@@ -613,9 +829,10 @@ def movie(preview):
                     options = " --scale 0.25 --step 2" if preview else ""
                     raise SystemExit(
                         f"{s.name}:{n} の PNG または JSON がありません。"
-                        f"python3 film.py --shot all{options} で再開してください。"
+                        f"python3 film.py --part {part} --shot all{options} で再開してください。"
                     )
-    mix_audio(audio)
+    mix_audio(audio, shots)
+    duration = sum(s.frames for s in shots) / FPS
     cmd = [
         "ffmpeg",
         "-loglevel",
@@ -633,6 +850,10 @@ def movie(preview):
         "pipe:0",
         "-i",
         str(audio),
+        "-t",
+        str(duration),
+        "-af",
+        f"afade=t=out:st={duration - 0.12}:d=0.12",
         "-c:v",
         "libx264",
         "-threads",
@@ -650,7 +871,7 @@ def movie(preview):
         str(temp),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-        for s in SHOTS:
+        for s in shots:
             start = perf_counter()
             for n in range(1, s.frames + 1, step):
                 proc.stdin.write(picture(s, n, preview).tobytes())
@@ -661,7 +882,106 @@ def movie(preview):
     print(target)
 
 
+def join():
+    """Use video durations as the clock. Crossfade only the extra music handles."""
+    import re
+
+    files = sorted(
+        (p for p in OUT.glob("p*.mp4") if re.fullmatch(r"p\d+\.mp4", p.name)),
+        key=lambda p: int(p.stem[1:]),
+    )
+    if (OUT / "open.mp4").exists():
+        files.insert(0, OUT / "open.mp4")
+    if not files:
+        raise SystemExit("完成したパートがありません")
+    args = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-copyts",
+        "-protocol_whitelist",
+        "file,pipe",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "pipe:0",
+    ]
+    listing = ""
+    filters = []
+    previous = None
+    overlap = False
+    for i, path in enumerate(files, 1):
+        duration = float(
+            subprocess.check_output(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "v:0",
+                    "-show_entries",
+                    "stream=duration",
+                    "-of",
+                    "csv=p=0",
+                    str(path),
+                ]
+            )
+        )
+        listing += f"file 'file:{path}'\nduration {duration}\n"
+        # Part mixes have a one second release beyond picture end. Standalone MP4s
+        # remain sufficient when only the finished files have been checked out.
+        audio = path.with_suffix(".wav")
+        handle = False
+        if i < len(files) and audio.exists():
+            with wave.open(str(audio), "rb") as wav:
+                handle = abs(wav.getnframes() / wav.getframerate() - duration - 1) < 0.001
+        args += ["-i", str(audio if handle else path)]
+        filters.append(
+            f"[{i}:a]aresample={SR},apad,atrim=duration={duration + int(handle)},asetpts=PTS-STARTPTS[a{i}]"
+        )
+        if previous:
+            op = "acrossfade=d=1" if overlap else "concat=n=2:v=0:a=1"
+            filters.append(f"[{previous}][a{i}]{op}[mix{i}]")
+            previous = f"mix{i}"
+        else:
+            previous = f"a{i}"
+        overlap = handle
+    temp = OUT / "full.part.mp4"
+    args += [
+        "-filter_complex",
+        ";".join(filters),
+        "-map",
+        "0:v:0",
+        "-map",
+        f"[{previous}]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-movflags",
+        "+faststart",
+        str(temp),
+    ]
+    subprocess.run(args, input=listing.encode(), check=True)
+    temp.replace(OUT / "full.mp4")
+    print(*files, "→", OUT / "full.mp4")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--part", default="p01")
+    group.add_argument("--join", action="store_true")
     parser.add_argument("--preview", action="store_true")
-    movie(parser.parse_args().preview)
+    options = parser.parse_args()
+    if options.join:
+        if options.preview:
+            parser.error("--join は本番用です")
+        join()
+    else:
+        movie(options.preview, options.part)

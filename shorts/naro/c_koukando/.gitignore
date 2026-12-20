@@ -1,5 +1,8 @@
-# Override shorts/.gitignore for the two finished movies only.
+# Keep final movies trackable.
 !/out/
 /out/*
 !/out/open.mp4
 !/out/open_preview.mp4
+!/out/p*.mp4
+!/out/full.mp4
+/out/*.part.mp4

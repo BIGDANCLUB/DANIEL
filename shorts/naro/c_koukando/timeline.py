@@ -1,142 +1,149 @@
-"""24fps。字幕・効果音・演出時刻は各カットの先頭を0秒とする。"""
+"""パート別の読み台本と、WAV に同期したカット表を作る。"""
 
-from dataclasses import dataclass
+import argparse
+import json
+import re
+import sys
+import wave
+from importlib import import_module
+from math import ceil
 from pathlib import Path
 
-FPS = 24
-OUT = Path(__file__).resolve().parent / "out"
-FONT = OUT.parents[2] / "fonts/MPLUSRounded1c-ExtraBold.ttf"
+from parts import FPS, Shot
+from parts.p01 import SHOTS
 
-
-@dataclass(frozen=True)
-class Shot:
-    name: str
-    frames: int
-    place: str
-    actor: str | None
-    fx: str
-    captions: tuple = ()  # (start, end, speaker, text) 改行は字幕用
-    sounds: tuple = ()  # (time, effect)
-    blinks: tuple = ()
-
-    def lines(self):
-        for i, cue in enumerate(self.captions, 1):
-            yield (f"{self.name}_{i:02}", *cue)
-
-    def cue(self, effect):
-        return next(t for t, name in self.sounds if name == effect)
-
-    @property
-    def seconds(self):
-        return self.frames / FPS
-
-
-ROOF = "夕やけの屋上"
-NIGHT = "自分の部屋"
-DAY = "朝の台所"
-GIRL = "まどか"
-BOY = "あなた"
-APP = "アプリ"
-MOM = "母"
-SHOTS = [
-    Shot(
-        "s01",
-        96,
-        ROOF,
-        GIRL,
-        "gold",
-        ((0.35, 3.8, "N", "その数字は、最初からおかしかった。"),),
-        ((0, "gleam"),),
-        (3.12,),
-    ),
-    Shot("s02", 72, ROOF, BOY, "lookup", sounds=((0.64, "hit"),), blinks=(0.48, 2.45)),
-    Shot("s03", 96, ROOF, None, "crack", sounds=((1.08, "crack"), (2.49, "tick"))),
-    Shot("s04", 72, ROOF, BOY, "doubt", ((0.43, 2.72, BOY, "え……こわれた？"),), blinks=(1.16,)),
-    Shot(
-        "s05",
-        120,
-        ROOF,
-        GIRL,
-        "infinity",
-        sounds=((0.32, "shatter"), (1.44, "gather"), (3.14, "hit"), (3.18, "gleam")),
-        blinks=(0.46,),
-    ),
-    Shot(
-        "s06",
-        120,
-        ROOF,
-        GIRL,
-        "smile",
-        ((1.37, 3.64, GIRL, "やっと気づいた？"),),
-        ((4.32, "wash"),),
-        (0.79, 3.92),
-    ),
-    Shot(
-        "s07",
-        96,
-        "時間転換",
-        None,
-        "title",
-        ((0.08, 3.95, "N", "これは、ぼくが数字にふり回された、\n1か月の話だ。"),),
-        ((0.48, "gleam"),),
-    ),
-    Shot(
-        "s08",
-        144,
-        NIGHT,
-        BOY,
-        "install",
-        (
-            (0.82, 3.68, APP, "「スキメーター」を\nインストールしました。"),
-            (3.74, 5.92, BOY, "え？　なにも押してないけど。"),
-        ),
-        ((0.62, "ping"),),
-        (0.24, 1.09, 3.57, 5.6),
-    ),
-    Shot(
-        "s09",
-        120,
-        NIGHT,
-        None,
-        "delete",
-        (
-            (0.03, 2.10, "N", "消せない。あやしい。"),
-            (2.10, 4.97, "N", "でも、ねむかったので、そのままねた。"),
-        ),
-        ((0.74, "deny"), (2.08, "deny")),
-    ),
-    Shot("s10", 144, DAY, MOM, "pop", ((3.04, 5.55, BOY, "……なんだ、あれ。"),), ((1.58, "pop"),)),
-    Shot(
-        "s11",
-        192,
-        DAY,
-        BOY,
-        "explain",
-        (
-            (0.24, 2.31, APP, "好感度を表示します。"),
-            (2.31, 6.48, APP, "数字は、その人が「あなた」を\nどれくらい好きか。"),
-            (6.48, 7.96, APP, "0から100まで。"),
-        ),
-        ((0.12, "ping"), (6.47, "pop")),
-        (0.75, 2.09, 5.87, 7.4),
-    ),
-    Shot(
-        "s12",
-        168,
-        DAY,
-        MOM,
-        "sway",
-        (
-            (0.10, 2.50, "N", "母さんが78。"),
-            (2.50, 5.05, "N", "高いのか低いのか分からないけど、"),
-            (5.05, 6.95, "N", "ちょっと安心した。"),
-        ),
-        ((4.81, "gleam"),),
-    ),
-]
 BY_NAME = {s.name: s for s in SHOTS}
+ROOT = Path(__file__).resolve().parent
 
 
-def ease(x):
-    x = min(1, max(0, x))
-    return x * x * (3 - 2 * x)
+def script(part):
+    if not re.fullmatch(r"p\d{2,}", part) or not (ROOT / "parts" / f"{part}.py").is_file():
+        raise SystemExit(f"unknown part: {part}")
+    return import_module(f"parts.{part}")
+
+
+def cuts(part):
+    book = script(part)
+    index = 0
+    for place, group in book.SCENES:
+        for fx, who, words, tone, before, after in group:
+            index += 1
+            name = f"{part}_s{index:02}"
+            say = book.reading(words)
+            line = {
+                "id": name + "_01",
+                "who": who,
+                "say": say,
+                "text": words,
+                "tone": tone,
+                "out": f"out/voice/{name}_01.wav",
+                "slot": round(len(say) / 5.5, 3),
+            }
+            yield name, place, fx, line, before, after
+
+
+def voice_json(part):
+    config = json.loads((ROOT / "voice_lines.json").read_text())
+    if part != "p01":
+        for who, (voice, style) in script(part).VOICES.items():
+            config["voices"][who] = {
+                "gemini": voice,
+                "style": "# AUDIO PROFILE\n" + style,
+            }
+        config["lines"] = [line for _, _, _, line, _, _ in cuts(part) if line["who"]]
+    dest = ROOT / f"voice_lines_{part}.json"
+    dest.write_text(json.dumps(config, ensure_ascii=False, indent=1) + "\n")
+    print(dest, len(config["lines"]))
+
+
+def duration(path):
+    with wave.open(str(path), "rb") as f:
+        return f.getnframes() / f.getframerate()
+
+
+def load_shots(part, fit=False):
+    if part == "p01":
+        if fit:
+            raise SystemExit("p01 は既存の60秒固定タイムラインです")
+        return SHOTS
+    book = script(part)
+    dest = ROOT / "parts" / f"{part}_timing.json"
+    saved = {} if fit or not dest.exists() else json.loads(dest.read_text())
+    timing = {}
+    shots = []
+    missing = 0
+    for name, place, fx, line, start, pause in cuts(part):
+        who = line["who"]
+        path = ROOT / line["out"]
+        actual = duration(path) if who and path.exists() else None
+        missing += int(bool(who) and actual is None)
+        length = actual if actual is not None else line["slot"]
+        estimate = start + line["slot"] + pause
+        if actual is not None and start + actual > estimate:
+            print(
+                f"警告 {name} 見積もり {estimate:.2f}s を音声が超過、延長します",
+                file=sys.stderr,
+            )
+        end = start + length
+        frames = max(48, 2 * ceil((end + pause) * FPS / 2))
+        old = saved.get(name)
+        if old and old["wav_seconds"] == actual and old["say"] == line["say"]:
+            start, end, frames = old["start"], old["end"], old["frames"]
+        elif old:
+            print(
+                f"警告 {name} 音声または読みが変わりました。再計算します。--fit {part} 推奨",
+                file=sys.stderr,
+            )
+        if actual is not None:
+            end = start + actual
+        if end > frames / FPS:
+            print(f"警告 {name} 字幕がカットを超過、延長します", file=sys.stderr)
+            frames = 2 * ceil((end + pause) * FPS / 2)
+        if frames > 6 * FPS:
+            print(f"警告 {name} {frames / FPS:.2f}s（6秒超）", file=sys.stderr)
+        timing[name] = {
+            "frames": frames,
+            "seconds": frames / FPS,
+            "start": start,
+            "end": end,
+            "wav_seconds": actual,
+            "say": line["say"],
+        }
+        captions = ((start, end, who, line["text"]),) if who else ()
+        actor = book.lead(fx, who)
+        shots.append(
+            Shot(
+                name,
+                frames,
+                place,
+                actor,
+                fx,
+                captions,
+                book.SOUNDS.get(fx, ()),
+                (0.74, 3.15),
+            )
+        )
+    if fit:
+        dest.write_text(json.dumps(timing, ensure_ascii=False, indent=2) + "\n")
+        print(
+            dest,
+            len(shots),
+            "cuts",
+            sum(s.frames for s in shots) / FPS,
+            "sec",
+            missing,
+            "estimated",
+        )
+    return shots
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    option = ap.add_mutually_exclusive_group(required=True)
+    option.add_argument("--voice-json", metavar="PART")
+    option.add_argument("--fit", metavar="PART")
+    args = ap.parse_args()
+    if args.voice_json:
+        voice_json(args.voice_json)
+    else:
+        load_shots(args.fit, fit=True)

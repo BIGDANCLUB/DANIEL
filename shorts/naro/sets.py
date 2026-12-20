@@ -338,3 +338,102 @@ def mother():
         puff(arm, "hand", skin, (0, 0, -0.802), (0.24, 0.26, 0.31))
     puff(root, "knot", "ff9977", (0, 0.529, 1.589), (0.23, 0.17, 0.191))
     return root
+
+
+def street():
+    road = link("朝の通学路", None, (0, 0, 0))
+
+    def part(name, c, pos, dims, r=0.015):
+        return box(road, name, c, pos, dims, r)
+
+    part("asphalt", "969596", (0, 0, -0.085), (42, 40, 0.15))
+    part("stripe", "fff6db", (0, 1.68, 0.002), (42, 0.15, 0.008))
+    for i in range(-4, 5):
+        x = i * 5.4
+        part("curb", "d1c9b9", (x, 2.56, 0.07), (5.37, 1.2, 0.15))
+        part("house", ["ebcbb1", "fff1d7", "bacdd1"][i % 3], (x, 7, 3), (5, 4, 6))
+        for z in (3.63, 6.12):
+            part("eaves", "495867", (x, 6.8, z), (5.28, 4.6, 0.27))
+            for dx in (-1.45, 0.94):
+                part("sash", "fffbec", (x + dx, 4.92, z - 1.32), (1.62, 0.16, 1.56))
+                for k in (-0.37, 0.37):
+                    part(
+                        "glass",
+                        "83b3c5",
+                        (x + dx + k, 4.81, z - 1.32),
+                        (0.684, 0.08, 1.35),
+                    )
+        part("wall", "ddcfb7", (x + 1.7, 3.23, 1.13), (3.34, 0.32, 2))
+        part("cap", "9d9083", (x + 1.7, 3.21, 2.16), (3.45, 0.49, 0.114))
+        for j in range(11):
+            part(
+                "gate", "7a5350", (x - 1.96 + j * 0.19, 3.29, 1.02), (0.156, 0.16, 1.86)
+            )
+        for dx in (-2.04, 0.04):
+            part("post", "e2d7c6", (x + dx, 3.17, 1.31), (0.34, 0.5, 2.5))
+        part("mail", "496974", (x + 0.61, 3, 1.53), (0.67, 0.16, 0.27))
+        part("trunk", "886343", (x + 2.45, 3.85, 2), (0.3, 0.31, 4))
+        for j in range(9):
+            puff(
+                road,
+                "canopy",
+                ["76a25a", "adc95e", "578b58"][j % 3],
+                (
+                    x + 2.45 + sin(j * 4) * 0.88,
+                    3.75 + 0.45 * cos(j * 3),
+                    3.55 + 0.84 * cos(j * 4),
+                ),
+                (1.62, 1.49, 1.64),
+                1,
+            )
+        for j in range(6):
+            puff(
+                road,
+                "hedge",
+                ["7caa56", "93be65"][j % 2],
+                (x + 0.56 + 0.49 * j, 3.54, 2.28),
+                (0.93, 0.86, 0.86),
+            )
+    for x in (-4, 4.56):
+        part("utility pole", "817e7a", (x, 2.46, 4), (0.29, 0.29, 8))
+        part("warning", "e1aa47", (x, 2.46, 1.27), (0.311, 0.311, 0.69))
+        for z in (1.04, 1.42):
+            part("band", "3d3942", (x, 2.46, z), (0.32, 0.32, 0.133))
+        part("crossarm", "595459", (x, 2.46, 6.61), (1.29, 0.255, 0.152))
+    for j in range(3):
+        part("wire", "4d4850", (0, 2.5, 6.7 + 0.34 * j), (40, 0.047, 0.04))
+    return road
+
+
+def kiosk():
+    hall = link("昼の購買", None, (0, 0, 0))
+
+    def part(name, c, pos, dims):
+        box(hall, name, c, pos, dims, 0.02)
+
+    part("floor", "cca17c", (0, 0, 0), (26, 25, 0.08))
+    part("tiles", "efdebb", (0, 4, 3), (26, 0.2, 8))
+    for z in (0.88, 2.36, 3.85):
+        part("shelf", "966346", (0, 3.21, z), (8, 0.94, 0.102))
+        for j in range(13):
+            part(
+                "tin",
+                ["ce7458", "6d978f", "edcb81"][j % 3],
+                (0.56 * (j - 6), 3.23, z + 0.41),
+                (0.43, 0.4, 0.7),
+            )
+    for sg in (-1, 1):
+        x = sg * 3.26
+        part("wall", "ffedce", (x + sg * 4, -0.72, 3), (8, 0.32, 8))
+        part("panel", "84ada5", (x + sg * 4, -0.91, 0.73), (8, 0.28, 1.6))
+        part("frame", "864e36", (x, -0.88, 2.98), (0.25, 0.39, 6))
+        part("notice", "fffcde", (x + sg * 0.86, -0.92, 3.03), (1.05, 0.08, 1.39))
+        part("print", "ce6f53", (x + sg * 0.86, -0.98, 3.46), (0.88, 0.05, 0.24))
+    for i in range(-5, 6):
+        part(
+            "awning",
+            "e2694d" if i % 2 else "fff0cc",
+            (0.584 * i, -1.1, 5.26),
+            (0.584, 0.48, 0.87),
+        )
+    return hall

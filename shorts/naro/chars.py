@@ -2011,8 +2011,8 @@ def _chic_locks(root, p, s, tones, glow, blue):
         for i in range(8 if girl else 4):
             f = i / 7
             path = [
-                (0.154 + 0.04 * f, 0.023, 0.707, 0.053),
-                (0.312 + 0.146 * f, -0.361 + 0.203 * f, 0.625 - 0.054 * f, 0.083),
+                (0.154 + 0.04 * f, 0.023, 0.707 if girl else 0.60, 0.053),
+                (0.312 + 0.146 * f, -0.361 + 0.203 * f, (0.625 if girl else 0.548) - 0.054 * f, 0.083),
                 (0.495 + 0.168 * f, -0.504 + 0.267 * f, 0.406, 0.086),
                 (0.56 + 0.145 * f, -0.521 + 0.234 * f, 0.093, 0.092),
                 (0.54 + 0.173 * f, -0.501 + 0.247 * f, -0.227, 0.067),
@@ -2596,3 +2596,47 @@ def _school_knit(root, s):
         )
         puff(leg, "sole", "221d26", (0, -0.07, -1.21), (0.304, 0.48, 0.07), 0.47)
         box(leg, "strap", "644746", (0, -0.166, -1.027), (0.267, 0.092, 0.053), 0.025)
+
+
+# 朝の登校・教室・購買。C の体型と共通の制服をベースにする。
+for key, name, cut, hair, coat, accent, height in [
+    ("teacher", "先生", "part", "463841", "f4f2ec", "304c72", 1.13),
+    ("baker", "おばちゃん", "crop", "654539", "fff0dc", "cf6652", 1.01),
+    ("worker", "会社員", "part", "312935", "40434b", "43698d", 1.09),
+    ("student", "学生", "long", "69474a", "574d69", "db8b82", 0.94),
+    ("granny", "おばあさん", "part", "beb4b4", "876587", "d08f89", 0.88),
+    ("owner", "飼い主", "messy", "946451", "588978", "e6aa64", 1.03),
+]:
+    SPECS[key] = dict(
+        SPECS["you_c"],
+        name=name,
+        haircut=cut,
+        hair=hair,
+        coat=coat,
+        eyes="694738",
+        accent=accent,
+        height=height,
+    )
+for i, (cut, hair, eyes) in enumerate(
+    [
+        ("long", "734455", "93504b"),
+        ("crop", "333343", "364b53"),
+        ("part", "c49166", "845640"),
+        ("long", "393452", "66588e"),
+        ("messy", "50434a", "46535a"),
+        ("long", "885b3f", "664133"),
+        ("part", "464160", "617496"),
+        ("long", "ac7366", "805a63"),
+        ("crop", "604339", "71452e"),
+    ]
+):
+    SPECS[f"mate{i}"] = dict(
+        SPECS["you_c"],
+        name=f"同級生{i + 1}",
+        haircut=cut,
+        hair=hair,
+        eyes=eyes,
+        height=0.93 + 0.025 * (i % 4),
+        variant="c2" if cut == "long" else "c",
+    )
+SPECS["mutt"] = {"name": "犬", "fur": "c38960", "ears": "754538", "cream": "fff0d6"}

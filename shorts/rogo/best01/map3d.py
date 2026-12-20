@@ -31,7 +31,8 @@ SPOTS = sorted(json.loads((ROOT / "spots.json").read_text()), key=lambda s: -s["
 IDS = ["MAP00_japan", *(s["id"] for s in SPOTS), "MAP00_ending"]
 SOURCE = "地図：国土地理院（地理院タイル）を加工して作成"
 W, H, FPS = 1920, 1080, 30
-DEM, PHOTO = "dem_png", "seamlessphoto"
+DEM, FINE_DEM, PHOTO = "dem_png", "dem5a_png", "seamlessphoto"
+ZOOMS = (9, 11, 12, 13, 14, 15, 17, 18)
 
 
 def xy(lon, lat, z=7):
@@ -44,13 +45,15 @@ POINTS = np.array([xy(s["lon"], s["lat"]) for s in SPOTS])
 def bounds(j, z):
     if z == 7:
         return 107, 44, 11, 12
-    size = {9: 4, 11: 4, 12: 4, 13: 5, 14: 6}[z]
+    size = {9: 4, 11: 4, 12: 4, 13: 5, 14: 6, 15: 5, 17: 11, 18: 9}[z]
     x, y = np.floor(POINTS[j] * 2 ** (z - 7) - size / 2 + 0.5).astype(int)
     return x, y, size, size
 
 
 def tiles(j, z):
     x, y, w, h = bounds(j, z)
+    center = POINTS[j] * 2 ** (z - 7)
+    layers = {13: (PHOTO,), 15: (FINE_DEM, PHOTO), 17: (PHOTO,), 18: (PHOTO,)}
     for b in range(y, y + h):
         for a in range(x, x + w):
             if z == 7:  # 列島に沿って、海だけのタイルを省く
@@ -70,18 +73,22 @@ def tiles(j, z):
                 ][b - 44]
                 if not left <= a <= right:
                     continue
-            for layer in [PHOTO] if z >= 13 else [DEM, PHOTO]:
+            if z >= 17 and np.linalg.norm([a + 0.5, b + 0.5] - center) > (5.65 if z == 17 else 4.65):
+                continue
+            for layer in layers.get(z, (DEM, PHOTO)):
+                if z == 14 and layer == DEM and (a in (x, x + w - 1) or b in (y, y + h - 1)):
+                    continue
                 yield layer, z, a, b
 
 
 def path_for(layer, z, x, y):
-    return CACHE / layer / str(z) / str(x) / f"{y}.{'png' if layer == DEM else 'jpg'}"
+    return CACHE / layer / str(z) / str(x) / f"{y}.{'png' if layer != PHOTO else 'jpg'}"
 
 
 def prepare(indices):
     jobs = dict.fromkeys(tiles(0, 7))
     for j in indices:
-        for z in (9, 11, 12, 13, 14):
+        for z in ZOOMS:
             jobs.update(dict.fromkeys(tiles(j, z)))
     paths = [path_for(*job) for job in jobs]
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -141,7 +148,7 @@ def mosaic(j, z, layer):
     x, y, w, h = bounds(j, z)
     pic = np.zeros((h * 256, w * 256, 3), np.uint8)
     valid = np.zeros(pic.shape[:2], np.uint8)
-    if layer == DEM:
+    if layer != PHOTO:
         pic[:, :, 2] = 128
     for k, _, a, b in tiles(j, z):
         if layer != k:
@@ -208,6 +215,29 @@ def shade(pic, height, land, meters, z, lakes):
     return ocean + (base - ocean) * alpha[:, :, None]
 
 
+def town_color(pic, valid, j, z):
+    """道・屋根・樹冠の明暗を残す。山用の雲の除去や湖の塗りつぶしは行わない。"""
+    if SPOTS[j]["id"] == "MAP08_ise":
+        # 内宮の森を横切る、撮影日が異なる写真の色の段差をならす。
+        # 地物の輪郭をぼかさず、境の南北で測った平均色の差だけを補正。
+        row = {15: 651, 17: 1323, 18: 854}[z]
+        offset = (np.arange(len(pic), dtype="f") - row) / 2 ** (z - 17)
+        adjust = (0.5 - smooth((offset + 5) / 10)) * (1 - smooth(abs(offset) / 340))
+        pic = np.clip(pic + adjust[:, None, None] * np.float32([16, 9, 21]), 0, 255).astype("uint8")
+    y, cr, cb = cv.split(cv.cvtColor(pic, cv.COLOR_BGR2YCrCb))
+    # 海上など、写真の欠けた範囲は一段広い地図を見せる。
+    blank = cv.morphologyEx((y < 5).astype("uint8"), cv.MORPH_OPEN, np.ones((9, 9), "uint8"))
+    valid[blank != 0] = 0
+    local = cv.createCLAHE(1.6, (18, 18)).apply(y)
+    y = cv.addWeighted(y, 0.68, local, 0.38, 4)
+    if SPOTS[j]["id"] == "MAP01_kanazawa":
+        # 霞んだ兼六園の池と園路を見分けやすくする。
+        y = cv.addWeighted(y, 1.17, y, 0, -26)
+    y = cv.addWeighted(y, 1.42, cv.GaussianBlur(y, (5, 5), 1.1), -0.42, 0)
+    bgr = cv.cvtColor(cv.merge((y, cr, cb)), cv.COLOR_YCrCb2BGR)
+    return cv.addWeighted(bgr, 1.24, cv.cvtColor(y, cv.COLOR_GRAY2BGR), -0.24, 0)
+
+
 class Patch:
     """周囲の低倍率画像と境界をぼかし、距離に応じて使う縮小画像も準備する。"""
 
@@ -236,6 +266,15 @@ class Patch:
                 valid = present & (valid | ~land)
         else:
             height, land = expand(parent.height), expand(parent.land.astype("f")) > 0.5
+            if z in (14, 15):
+                # 5m メッシュに空白があれば、そこだけ z14 の標高を使う。
+                fine, measured, _ = mosaic(j, z, FINE_DEM if z == 15 else DEM)
+                measured[[0, -1], :] = measured[:, [0, -1]] = False
+                weight = smooth(cv.distanceTransform(measured.astype("uint8"), cv.DIST_L2, 3) / 22)
+                height += (fine - height) * weight
+                land |= measured
+                if z == 15:
+                    height = cv.GaussianBlur(height, (5, 5), 0.9)
         meters = 40075017 * math.cos(math.radians(SPOTS[j]["lat"] if parent else 36)) / (256 * 2**z)
         # 広く平らな湖面。田畑や建物の平面を拾わないよう、詳細段でも同じ輪郭を使う。
         if z in (11, 12):
@@ -247,19 +286,37 @@ class Patch:
             water = cv.dilate(big[labels].astype("uint8"), kernel)
             self.lakes = cv.GaussianBlur(water.astype("f"), (5, 5), 1.0)
         else:
-            self.lakes = expand(parent.lakes) if z > 12 else None
-        color = shade(pic, height, land, meters, z, self.lakes)
+            self.lakes = expand(parent.lakes) if 12 < z <= 14 else None
+        if z == 14 and SPOTS[j]["id"] == "MAP01_kanazawa":
+            # 金沢は z14 も同じ青みのある写真。広い範囲で町と色を合わせる。
+            color = town_color(pic, valid, j, z).astype("f")
+        elif z >= 15:
+            color = town_color(pic, valid, j, z)
+        else:
+            color = shade(pic, height, land, meters, z, self.lakes)
         if parent:
             valid[[0, -1], :] = valid[:, [0, -1]] = 0
             edge = cv.distanceTransform(valid, cv.DIST_L2, 3)
-            mix = smooth((edge - 10) / 145)
+            mix = smooth((edge - 10) / (230 if z >= 15 else 145))
             if z == 9:
                 u, v = (POINTS[j] - self.origin) * self.scale
                 yy, xx = np.ogrid[: h * 256, : w * 256]
                 mix *= smooth((515 - np.hypot(xx - u, yy - v)) / 320)
-            if z == 9:
                 self.coverage = mix
-            under = expand(parent.color[:, :, :3]).astype("f")
+            under = expand(parent.color[:, :, :3])
+            if z >= 15:
+                # 外縁だけ色温度と明るさをそろえ、中心は元の空中写真を生かす。
+                if z == 15 and SPOTS[j]["id"] == "MAP01_kanazawa":
+                    u, v = (POINTS[j] - self.origin) * self.scale
+                    yy, xx = np.ogrid[: h * 256, : w * 256]
+                    mix *= smooth((620 - np.hypot(xx - u, yy - v)) / 420)
+                if SPOTS[j]["id"] == "MAP06_ibusuki":
+                    # 指宿では沖合で海面写真が矩形に切り替わる。堤防と浜を残して沖を広域図につなぐ。
+                    offshore = cv.distanceTransform((~land).astype("uint8"), cv.DIST_L2, 5) * meters
+                    mix *= 1 - smooth((offshore - 65) / 230)
+                delta = cv.resize(under.astype("f") - color, (56, 56), interpolation=cv.INTER_AREA)
+                correction = cv.GaussianBlur(delta, (0, 0), 1.6)
+                color = color + cv.resize(correction, (256 * w, 256 * h)) * (1 - mix[:, :, None])
             if z == 14:
                 # 空中写真と衛星写真の色を合わせつつ、細部は残す。
                 u, v = (POINTS[j] - self.origin) * self.scale
@@ -281,10 +338,14 @@ class Patch:
             self.levels.append(cv.pyrDown(self.levels[-1]))
         if parent:
             # 最高縮小率では低倍率の地図につなぐ。
-            for m, a in ((2, 0.32), (3, 1.0)):
+            for m, a in ((2, 0.16), (3, 1.0)):
                 dst = self.levels[m]
-                low = cv.resize(under, (dst.shape[1], dst.shape[0]), interpolation=cv.INTER_AREA)
-                low = cv.cvtColor(low.astype("uint8"), cv.COLOR_BGR2BGRA)
+                level = max(0, m + int(math.log2(r)))
+                factor = r * 2 ** (m - level)
+                offset = rel / 2**level + (factor - 1) / 2
+                transform = np.array([[factor, 0, offset[0]], [0, factor, offset[1]]])
+                low = cv.warpAffine(parent.levels[level], transform, (dst.shape[1], dst.shape[0]),
+                                    flags=cv.INTER_LINEAR | cv.WARP_INVERSE_MAP, borderMode=cv.BORDER_REPLICATE)
                 self.levels[m] = cv.addWeighted(dst, 1 - a, low, a, 0)
 
 
@@ -293,11 +354,11 @@ def japan():
     return Patch(0, 7, None)
 
 
-@lru_cache(3)
+@lru_cache(2)
 def region(j):
     layers = [japan()]
-    for z in (9, 11, 12, 13, 14):
-        if z == 14 and not path_for(PHOTO, z, *np.floor(POINTS[j] * 128).astype(int)).exists():
+    for z in ZOOMS:
+        if z >= 17 and not any(path_for(*job).exists() for job in tiles(j, z)):
             continue
         layers.append(Patch(j, z, layers[-1]))
     return layers[1:][::-1]
@@ -353,11 +414,17 @@ struct Scene {
     uint32_t *out;
     float dist, f, wide;
     float elev(float x,float y) {
+        float value=0, weight=1;
         for(int n=0;n<count;n++){
             const Layer& l=layers[n];
-            if(l.scale*dist/f<6 && l.has(x,y,1))return l.elevation(x,y);
+            float ratio=l.scale*dist/f;
+            if((ratio>=7 && n<count-1) || !l.has(x,y,1))continue;
+            float fade=n<count-1 ? clamp((ratio-4)/3,0.f,1.f) : 0;
+            value+=weight*(1-fade)*l.elevation(x,y);
+            if(!fade)break;
+            weight*=fade;
         }
-        return 0;
+        return value;
     }
     void triangle(V a,V b,V c,int top,int bot) {
         float det=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
@@ -515,62 +582,57 @@ def mix(a, b, k):
 
 
 def geo_unit(point):
-    # z7 のタイルを長さの単位とし、緯度の違いを補正して標高を2.12倍にする。
-    return 2.12 * math.cosh(math.pi * (1 - point[1] / 64)) * 128 / 40075017
+    # 地上の1mを z7 のタイル単位に変換する。
+    return math.cosh(math.pi * (1 - point[1] / 64)) * 128 / 40075017
+
+
+# 町に入る方角と回り込む角度。神橋・港・堀・駅前などがピンの奥に来るようにする。
+ORBIT = [
+    (130, 35), (-112, 32), (-62, 30), (-48, 31), (5, 33),
+    (-155, 35), (136, 35), (-43, 34), (-55, 46), (-86, 32),
+]
 
 
 def landing(j, k=1.0):
-    # 各地でカメラを向ける方角（北から時計回り）、俯角、斜距離 km
-    heading, angle, km = [
-        (-55, 18, 15),
-        (-28, 17, 10),
-        (22, 17, 13),
-        (-82, 16, 12),
-        (-93, 17, 12),
-        (-50, 17, 12),
-        (-45, 18, 14),
-        (-40, 18, 14),
-        (30, 18, 13),
-        (-52, 17, 13),
-    ][j]
+    start, arc = ORBIT[j]
     p = POINTS[j]
-    d = km * 1000 * geo_unit(p) / 2.12
-    return p, d * (1 + 0.28 * (1 - k)), heading - 34 * (1 - k), angle + 5 * (1 - k)
+    return p, mix(1090, 765, k) * geo_unit(p), start + arc * k, mix(42, 39, k)
 
 
 def national(k):
-    return np.array([111.5, 50.9]), 24.7 - 1.65 * k, -21 + 8 * k, 54 - 6 * k
+    return np.array([111.5, 50.9]), 25.2 - 1.65 * k, -21 + 7 * k, 54 - 6 * k
 
 
 def camera(i, t):
-    """注視地点・斜距離・方位・俯角。ズームを対数補間し、各カットの終点を次の始点とする。"""
+    """注視地点・斜距離・方位・俯角。各カットの終点を次の始点とする。"""
     if i == 0:
         return national(smooth(t))
     if i == 11:
         p, d, yaw, angle = landing(9)
-        q, e, b, c = national(0.75)
-        u = smooth(t / 0.94)
+        q, e, b, c = national(0.55)
+        u = smooth(t / 0.67)
         return (
-            mix(p, q, smooth((t - 0.45) / 0.52)),
+            mix(p, q, smooth((t - 0.37) / 0.29)),
             d * (e / d) ** u,
-            mix(yaw, b, smooth(t)),
-            mix(angle, c, smooth(t / 0.69)) + 17 * math.sin(math.pi * u),
+            mix(yaw, b, u),
+            mix(angle, c, u) + 16 * math.sin(math.pi * u),
         )
+    p, d, yaw, angle = national(1) if i == 1 else landing(i - 2)
+    # 最後の約半分は地上約730〜480m。速度をつないで、ゆっくりピンの周囲を回る。
+    k = smooth((t - 0.47) / 0.53)
+    q, e, b, c = landing(i - 1, k)
+    arc = ORBIT[i - 1][1] * k
+    b = yaw + (b - arc - yaw + 180) % 360 - 180
+    rise = smooth(t / 0.235)
+    fly = smooth((t - 0.175) / 0.16)
+    drop = smooth((t - 0.27) / 0.26)
     if i == 1:
-        p, d, yaw, angle = national(1)
-    else:
-        p, d, yaw, angle = landing(i - 2)
-    q, e, b, c = landing(i - 1, smooth((t - 0.55) / 0.45))
-    b = yaw + (b - yaw + 180) % 360 - 180
-    rise = smooth(t / 0.305)
-    fly = smooth((t - 0.205) / 0.24)
-    drop = smooth((t - (0.0 if i == 1 else 0.36)) / (0.68 if i == 1 else 0.365))
-    if i == 1:
-        fly = smooth(t / 0.37)
+        fly = smooth(t / 0.27)
+        drop = smooth(t / 0.53)
     apex = d if i == 1 else np.linalg.norm(p - q) * 1.35 + 0.34
     distance = d * (apex / d) ** rise * (e / apex) ** drop
-    tilt = mix(mix(angle, 60, rise), c, drop)
-    return mix(p, q, fly), distance, mix(yaw, b, smooth((t - 0.04) / 0.56)), tilt
+    tilt = mix(mix(angle, 61, rise), c, drop)
+    return mix(p, q, fly), distance, mix(yaw, b, smooth(t / 0.48)) + arc, tilt
 
 
 def font(size, weight="Bold"):
@@ -664,7 +726,7 @@ def light(size, column):
 
 def decorate(frame, i, t, point, d, yaw, pitch, g, unit, cx, cy, focal):
     if i in (0, 11) or (i == 1 and t < 0.045):
-        alpha = 1 if not i else (1 - smooth(t / 0.045) if i == 1 else smooth((t - 0.855) / 0.09))
+        alpha = 1 if not i else (1 - smooth(t / 0.045) if i == 1 else smooth((t - 0.59) / 0.08))
         if alpha:
             for j, p in enumerate(POINTS):
                 x, y = p - point
@@ -673,15 +735,15 @@ def decorate(frame, i, t, point, d, yaw, pitch, g, unit, cx, cy, focal):
                 h = overview_height(j) * unit - g
                 m = focal / (d + forward * math.cos(pitch) - h * math.sin(pitch))
                 a, b = cx + right * m, cy - (forward * math.sin(pitch) + h * math.cos(pitch)) * m
-                glow, w, r = light(
-                    round(4 + 4 * math.cos(2 * math.pi * (t * (6 if i == 0 else 3) - j * 0.05))), False
-                )
+                # 結びは最後のコマで10点が同時に最も明るくなる。
+                phase = t * 6 - j * 0.05 if i == 0 else (t - 1) * 4
+                glow, w, r = light(round(4 + 4 * math.cos(2 * math.pi * phase)), False)
                 if w < a < W * 0.7 - 10 and r < b < H - w:
                     mat = np.float32([[1, 0, a - int(a)], [0, 1, b - int(b)]])
                     stamp = cv.warpAffine(glow, mat, (w * 2, w * 2))
                     over(frame, stamp, int(a) - w, int(b) - r, alpha * smooth((W * 0.7 - 10 - a) / 24))
     if 1 <= i <= 10:
-        alpha = smooth((t - 0.47) / 0.09)
+        alpha = smooth((t - 0.38) / 0.10)
         if alpha:
             glow, w, r = light(0, True)
             over(frame, glow, round(cx) - w, round(cy) - r, alpha)
@@ -750,12 +812,15 @@ class Shot:
         point, d, yaw, pitch = camera(self.i, t)
         for l, p in zip(self.layers, self.patches):
             l.x, l.y = p.origin - point
-        unit = geo_unit(point)
+        meters = d / geo_unit(point)
+        unit = geo_unit(point) * mix(1.07, 2.12, smooth((meters - 1300) / 11500))
         wide = smooth((math.log(d) + 1) / 4.0)
         g = self.altitude(point) * unit * (1 - smooth((d - 0.085) / 0.19))
         yaw, pitch = map(math.radians, (yaw, pitch))
         focal = mix(1510, 3420, wide)
         cx, cy = mix(810, 830, wide), mix(615, 570, wide)
+        near = 1 - smooth((meters - 1100) / 4100)
+        cx, cy = mix(cx, 760, near), mix(cy, 670, near)
         frame = np.empty((H, W, 4), np.uint8)
         renderer()(
             self.layers, len(self.layers), frame.ctypes.data, d, focal, yaw, pitch, g, unit, cx, cy, wide
@@ -790,7 +855,8 @@ def review(path, n, still, name):
             len(movie.streams),
         ) == (n, W, H, FPS, "h264", 1)
         stream.thread_type = "AUTO"
-        check = {round((n - 1) * k) for k in (0, 0.18, 0.32, 0.51, 0.71, 1.0)}
+        times = (0, 0.24, 0.44, 0.56, 0.78, 1) if name != "MAP00_ending" else (0, 0.27, 0.47, 0.6, 0.7, 1)
+        check = {round((n - 1) * k) for k in times}
         for idx, frame in enumerate(movie.decode(stream)):
             if idx in check:
                 img = frame.to_ndarray(format="bgr24")
@@ -841,6 +907,25 @@ def encode(i, seconds=None):
         print(name, n, size, f"{time.monotonic() - start:.1f}s", flush=True)
 
 
+def preview():
+    # 語りの尺を変更して一部だけ再作成したときも、最新の最終コマから並べる。
+    paths = [ROOT / "images" / f"{name}.png" for name in [*IDS[1:-1], IDS[0], IDS[-1]]]
+    if not all(p.exists() for p in paths):
+        return
+    sheet = np.full((6 * 360 + 7 * 8, 2 * 640 + 3 * 8, 3), (45, 28, 15), np.uint8)
+    for i, path in enumerate(paths):
+        x, y = 8 + i % 2 * 648, 8 + i // 2 * 368
+        tile = cv.resize(cv.imread(str(path)), (640, 360), interpolation=cv.INTER_AREA)
+        if i >= len(SPOTS):
+            title = "冒頭　日本全国" if i == len(SPOTS) else "結び　金沢から全国へ"
+            label = Image.new("RGBA", (240, 40))
+            ImageDraw.Draw(label).text((0, 0), title, font=font(19), fill="white")
+            over(tile, np.asarray(label), 28, 19)
+        sheet[y : y + 360, x : x + 640] = tile
+    if not cv.imwrite(str(WORK / "preview_detail.jpg"), sheet, [cv.IMWRITE_JPEG_QUALITY, 95]):
+        raise OSError("一覧を保存できませんでした")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*", help="例 MAP10_nikko MAP09_hakodate")
@@ -859,6 +944,7 @@ def main():
         raise RuntimeError("全国の標高タイルが不足しています")
     for i in indices:
         encode(i, args.seconds)
+    preview()
 
 
 if __name__ == "__main__":

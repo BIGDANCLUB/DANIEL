@@ -10,7 +10,7 @@ import numpy as np
 work = Path(".work")
 work.mkdir(exist_ok=True)
 source = Path("../audio")
-lines = json.loads(Path("draft2_lines.json").read_text())
+lines = json.loads((source / "lines.json").read_text())
 script = Path("../script_v2.md").read_text()
 # Emphasis, line break after the literal prefix, and spoken reading.
 readings = """合流？ ごうりゅう/いれるかよ
@@ -19,11 +19,13 @@ readings = """合流？ ごうりゅう/いれるかよ
 詰める えっそこつめるの
 行けねぇ ほらいけねえだろ
 うわっ うわっ
+ひっ ひっ
+前 まえみてました
+見てません みみてませんでした
 追突 ついとつしました
 また傷 うそだろ/またきずが
 ありがとう ありがとうございます
 交互 いちだいずつこうごにね
-よそ見 よそみ/してました
 車間 しゃかんつめすぎでしたね
 入れたく いれたくなかっただけで
 よそ見 よそみもきけんです
@@ -66,10 +68,10 @@ def write(path, obj):
 samples = []
 rows = {}
 for line, spec in zip(lines, readings, strict=True):
-    n = int(line["n"])
+    n = int(line["n"]) if line["n"].isdigit() else line["n"]
     word, kana_text = spec.split()
     who = line["who"]
-    person = {"kanamori": "金森", "minase": "水無瀬", "police": "警察官"}[who]
+    person = {"kanamori": "金森", "minase": "水無瀬", "police": "警察官", "kowamote": "こわもての男"}[who]
     text = line["text"]
     assert next(x for x in script.splitlines() if x.startswith(f"| {n} |")).split("|")[
         3:5
@@ -93,6 +95,10 @@ for line, spec in zip(lines, readings, strict=True):
         (v - 0.0057) / 0.016, 0, 1
     )
     phon = reading(kana_text.replace("/", ""))
+    # Both bursts of breath in 「ひっ…」 use the same vowel. The stop
+    # is already captured by the WAV envelope and has no duration of its own.
+    if n == "13a":
+        phon = reading("ひ")
     pos = np.cumsum(v > 0.0057) / max(1, np.sum(v > 0.0057))
     rows[n] = {
         "who": who,
@@ -107,7 +113,7 @@ for line, spec in zip(lines, readings, strict=True):
         ],
     }
     if b - a > 246:
-        ratio = {1: 0.57, 15: 0.48, 18: 0.74}[n]
+        ratio = {1: 0.57, 15: 0.48}[n]
         target = int((b - a) * ratio)
         pauses = [
             int(i + j) // 2 - a
@@ -116,7 +122,7 @@ for line, spec in zip(lines, readings, strict=True):
         ]
         rows[n]["split"] = min(pauses, key=lambda x: abs(x - target), default=target)
 np.savez(work / "voices.npz", *samples)
-assert list(rows) == [1, 2, 4, 5, 6, 9, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+assert list(rows) == [1, 2, 4, 5, 6, 9, "13a", "13b", "13c", 14, 15, 16, 17, 19, 20, 21, 22]
 notes = {
     3: ("渋滞時は先頭で／1台ずつ交互に（ファスナー合流）", 269),
     7: ("前の車が停止", 159),
@@ -124,7 +130,7 @@ notes = {
     10: ("後ろに知らせる", 212),
     11: ("広い路肩に退避", 221),
     12: ("後方に三角表示板", 177),
-    13: ("全員、柵の外へ", 211),
+    13: ("全員、柵の外へ", 301),
 }
 scenes = [
     "above",
@@ -139,12 +145,14 @@ scenes = [
     "warn",
     "park",
     "triangle",
-    "safe",
+    "exit",
+    "stare",
+    "question",
+    "attention",
     "call",
     "dent",
     "recheck",
     "pass",
-    "pair",
     "cop",
     "excuse",
     "firm",
@@ -155,11 +163,13 @@ inserts = {
     5: [("slow", 0.78)],
     6: [("smirk", 0.55)],
     10: [("flash", 0.48)],
+    13: [("safe", 0.71)],
+    "13a": [("flinch", 0.57)],
+    "13c": [("confess", 0.48)],
     14: [("phone", 0.4)],
-    15: [("loss", 0.43), ("despair", 0.72)],
+    15: [("scuff", 0.21), ("loss", 0.43), ("despair", 0.72)],
     16: [("merge", 0.32)],
     17: [("shoulder", 0.61)],
-    18: [("admit", 0.49)],
     22: [("regret", 0.42)],
 }
 shots, cards, timing, mouth = [], [], [], {}
@@ -180,11 +190,12 @@ def card(n, art, cap, a, b, highlight=""):
 
 
 cursor = 0
-for n, name in enumerate(scenes, 1):
+order = [*range(1, 14), "13a", "13b", "13c", *range(14, 18), *range(19, 24)]
+for n, name in zip(order, scenes, strict=True):
     start = cursor
     if n in rows:
         row = rows[n]
-        a = start + ({1: 20, 4: 15, 9: 0, 14: 13, 16: 15}.get(n, 11))
+        a = start + ({1: 20, 4: 15, 9: 0, "13a": 83, 14: 13, 16: 15}.get(n, 11))
         b = a + row["length"]
         cursor = b + (12 if n != 22 else 6)
         timing.append(
@@ -203,7 +214,7 @@ for n, name in enumerate(scenes, 1):
         )
         cap = row["text"]
         if "split" in row:
-            prefix = {1: "合流？", 15: "ウソだろ、", 18: "よそ見"}[n]
+            prefix = {1: "合流？", 15: "ウソだろ、"}[n]
             assert cap.startswith(prefix)
             cut = a + row["split"]
             card(n, f"talk{n}a", prefix, a, cut, row["highlight"])
@@ -213,7 +224,7 @@ for n, name in enumerate(scenes, 1):
     elif n in notes:
         cap, length = notes[n]
         cursor += length
-        show = start + 8
+        show = start + (51 if n == 13 else 8)
         if n == 8:
             show = round((start + 54) / 20) * 20
             cursor = show + 56
@@ -236,7 +247,7 @@ for n, name in enumerate(scenes, 1):
                 "sceneEnd": cursor / 100,
             }
         )
-assert 4500 <= cursor <= 5200, cursor
+assert 5000 <= cursor <= 5900, cursor
 for p, o in [
     ("timing", timing),
     ("captions", cards),

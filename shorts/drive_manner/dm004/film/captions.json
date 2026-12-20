@@ -107,96 +107,104 @@
     "n": 13,
     "art": "note13",
     "caption": "全員、柵の外へ",
-    "start": 22.72,
-    "end": 24.71,
+    "start": 23.15,
+    "end": 25.61,
     "highlight": ""
+  },
+  {
+    "n": "13a",
+    "art": "talk13a",
+    "caption": "ひっ…",
+    "start": 26.48,
+    "end": 28.1,
+    "highlight": "ひっ"
+  },
+  {
+    "n": "13b",
+    "art": "talk13b",
+    "caption": "前、見てました？",
+    "start": 28.27,
+    "end": 30.35,
+    "highlight": "前"
+  },
+  {
+    "n": "13c",
+    "art": "talk13c",
+    "caption": "み、見てませんでした…！",
+    "start": 30.52,
+    "end": 32.63,
+    "highlight": "見てません"
   },
   {
     "n": 14,
     "art": "talk14",
     "caption": "追突しました…",
-    "start": 24.88,
-    "end": 27.19,
+    "start": 32.82,
+    "end": 35.13,
     "highlight": "追突"
   },
   {
     "n": 15,
     "art": "talk15a",
     "caption": "ウソだろ、",
-    "start": 27.36,
-    "end": 29.23,
+    "start": 35.3,
+    "end": 37.17,
     "highlight": "また傷"
   },
   {
     "n": 15,
     "art": "talk15b",
     "caption": "また傷が…",
-    "start": 29.23,
-    "end": 31.32,
+    "start": 37.17,
+    "end": 39.26,
     "highlight": "また傷"
   },
   {
     "n": 16,
     "art": "talk16",
     "caption": "ありがとうございます！",
-    "start": 31.54,
-    "end": 32.86,
+    "start": 39.48,
+    "end": 40.8,
     "highlight": "ありがとう"
   },
   {
     "n": 17,
     "art": "talk17",
     "caption": "1台ずつ、交互にね",
-    "start": 33.03,
-    "end": 35.1,
+    "start": 40.97,
+    "end": 43.04,
     "highlight": "交互"
-  },
-  {
-    "n": 18,
-    "art": "talk18a",
-    "caption": "よそ見",
-    "start": 35.27,
-    "end": 37.18,
-    "highlight": "よそ見"
-  },
-  {
-    "n": 18,
-    "art": "talk18b",
-    "caption": "してました…",
-    "start": 37.18,
-    "end": 37.91,
-    "highlight": "よそ見"
   },
   {
     "n": 19,
     "art": "talk19",
     "caption": "車間、つめすぎでしたね",
-    "start": 38.09,
-    "end": 39.76,
+    "start": 43.21,
+    "end": 44.88,
     "highlight": "車間"
   },
   {
     "n": 20,
     "art": "talk20",
     "caption": "入れたくなかっただけで…",
-    "start": 39.93,
-    "end": 42.02,
+    "start": 45.05,
+    "end": 47.14,
     "highlight": "入れたく"
   },
   {
     "n": 21,
     "art": "talk21",
     "caption": "よそ見も危険です",
-    "start": 42.19,
-    "end": 43.37,
+    "start": 47.31,
+    "end": 48.49,
     "highlight": "よそ見"
   },
   {
     "n": 22,
     "art": "talk22",
     "caption": "車間、あけときゃ…",
-    "start": 43.54,
-    "end": 45.99,
+    "start": 48.66,
+    "end": 51.11,
     "highlight": "車間"
   }
 ]

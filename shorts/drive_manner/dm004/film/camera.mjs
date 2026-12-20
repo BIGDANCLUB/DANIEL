@@ -54,33 +54,43 @@ export function camera(q, actors, { name, u }) {
     case 'warn':
       return view([4.42, 26, -12], [2.71, 0, 16], 63, 47, 0.53)
     case 'flash':
-      return view([5.04, 8.31, 35.15], [1.67, 0.85, 45.65], 41, 13, 0.57)
+      return view([6.9, 14.2, 36.6], [1.67, 0.85, 46.15], 41, 16, 0.57)
     case 'park':
       return view([6.75, 9.21, 44.18], [4.4, 0.58, 57.7], 52, 20, 0.52)
     case 'triangle':
       return view([5.55, 0.64, 45.27], [5.05, 0.32, 46.83], 41, 6, 0.58, null, 1 + 0.123 * u)
+    case 'exit':
+      return local(q.sedan, [-4.57, 1.32, -1.91], [-1.15, 1.02, 0.08], 43, 8, 0.565)
     case 'safe':
       return view([11.98, 3.17, 47.27], [7.64, 0.98, 50.23], 49, 12, 0.56, [K, D])
+    case 'stare':
+      return portrait([8.72, 1.36, 49.22], [7.86, 1.51, 50.32], 44, [D], 1 + 0.14 * u)
+    case 'flinch':
+      return portrait([8.52, 1.79, 50.34], [8.19, 1.55, 49.21], 39, [K], 1 + 0.115 * u)
+    case 'question':
+      return portrait([8.22, 1.55, 49.34], [7.85, 1.68, 50.32], 37, [D], 1 + 0.106 * u)
+    case 'attention':
+      return view([9.82, 1.64, 51.56], [8.0, 0.95, 49.35], 53, 6, 0.54, [K, D], 1 + 0.026 * u)
+    case 'confess':
+      return portrait([8.65, 1.76, 50.54], [8.18, 1.47, 49.25], 41)
     case 'call':
       return portrait([10.03, 1.79, 50.84], [8.11, 1.31, 49.29], 49, [K, D])
     case 'phone':
       return portrait([8.92, 1.64, 50.31], [8.18, 1.536, 49.23], 40)
     case 'dent':
       return local(van, [0.96, 0.466, 3.22], [0.57, 0.285, 2.446], 40, 3.8, 0.52, [], 1 + 0.18 * u)
+    case 'scuff':
+      return local(q.sedan, [-0.64, 0.49, -3.2], [-0.36, 0.38, -2.46], 38, 3.8, 0.56, [], 1 + 0.12 * u)
     case 'loss':
       return portrait([9.44, 1.86, 51.04], [8.12, 1.39, 49.46], 44)
     case 'despair':
-      return portrait([8.29, 1.46, 50.52], [8.15, 1.44, 49.43], 35)
+      return portrait([8.29, 1.46, 50.52], [8.15, 1.49, 49.43], 35)
     case 'merge':
       return view([4.4, 40 - 3 * u, 18 + 10 * u], [2.6, 0, 29 + 8 * u], 82, 56, 0.565, null, 1 + 0.065 * u)
     case 'pass':
       return local(kei, [0.895, 1.267, 0.54], [-0.32, 1.158, 0.232], 44, 4, 0.535, null, 1 + 0.017 * u)
     case 'shoulder':
       return local(kei, [0.3, 1.277, 0.156], [3.34, 1.028, 5.27], 72, 16, 0.54, null, 1)
-    case 'pair':
-      return view([11.44, 1.93, 50.83], [7.93, 1.27, 49.99], 53, 9, 0.56, [K, P])
-    case 'admit':
-      return portrait([8.82, 1.78, 51.09], [8.16, 1.41, 49.31], 38)
     case 'cop':
       return portrait([8.99, 1.66, 49.61], [7.73, 1.45, 50.88], 38, [P])
     case 'excuse':

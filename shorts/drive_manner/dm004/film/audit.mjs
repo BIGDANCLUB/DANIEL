@@ -63,7 +63,7 @@ function checkView(q, actors, a) {
   for (const k of ['sedan', 'van']) {
     for (const x of [-1, 1])
       for (const y of [0, 2])
-        for (const z of [-2.5, 2.5]) {
+        for (const z of [-2.5, k === 'sedan' ? 2.71 : 2.53]) {
           const p = q[k].localToWorld(new T.Vector3(x, y, z)).project(cam)
           const screenY = cy - (p.y * zoom) / 2
           invariant(
@@ -99,13 +99,18 @@ function lips(root, kanamori = false) {
 export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
   const { K, M, D, P } = actors
   const count = Math.round(shots.at(-1).end * fps)
-  const gates = { kanamori: lips(K, true), minase: lips(M), police: lips(P) }
-  const rests = { kanamori: 0, minase: 0, police: 0 }
+  const gates = { kanamori: lips(K, true), minase: lips(M), police: lips(P), kowamote: lips(q.kowamote.actor) }
+  const rests = Object.fromEntries(Object.keys(gates).map((k) => [k, 0]))
   const talking = { ...rests }
   const minaseShots = { check: 0, surprise: 0, recheck: 0, pass: 0 }
+  const replies = { flinch: 0, question: 0, attention: 0, confess: 0 }
   const impacts = []
   const clearanceMm = cabinClearance(q, M)
   const aerialHazard = { on: 0, off: 0 }
+  const sedan = q.drives.sedan.car
+  invariant(sedan.userData.model === 'luxury_sedan' && !q.sedan.getObjectByName('BackgroundDriver'), 'Wrong sedan', 0)
+  const scratch = q.sedan.getObjectByName('RearScuff')
+  const acting = { door: 0, lowerGlasses: 0, brake: 0, scuff: 0 }
   let parked
   let contacting = false,
     turns = 0,
@@ -162,11 +167,28 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
       if (gates.minase() > 0.05) minaseShots[cut.name]++
       if (n === 17) invariant(Math.abs(M.getObjectByName('head').rotation.y) < 0.01, 'Looking away', t)
     }
-    if (n >= 13 && n <= 17) {
-      invariant(D.visible && !q.sedan.getObjectByName('BackgroundDriver').visible, 'Sedan driver', t)
+    if (cut.name in replies) {
+      const speaker = cut.name === 'question' ? gates.kowamote : gates.kanamori
+      if (speaker() > 0.05) replies[cut.name]++
     }
-    if (n >= 13 && n <= 22) {
-      for (const o of [K, n >= 18 ? P : D]) {
+    const driver = q.kowamote
+    const door = sedan.getObjectByName(sedan.userData.driver_door.node).rotation.y
+    if (cut.name === 'exit') {
+      invariant(driver.seat.visible && !D.visible && !current && !driver.seat.children[0].visible, 'Exit', t)
+      acting.door = Math.max(door, acting.door)
+    } else invariant(door === 0, 'Door', t)
+    if (cut.name === 'question') {
+      const lower = driver.player.vrm.expressionManager.getValue('lowerGlasses')
+      acting.lowerGlasses = Math.max(lower, acting.lowerGlasses)
+    }
+    if (n === 7 && lit.sedan.brake) acting.brake++
+    invariant(scratch.visible === (s.damage > 0), 'Rear damage', t)
+    if (cut.name === 'scuff' && scratch.visible) acting.scuff++
+    if (n >= 13 && n <= 17 && cut.name !== 'exit') {
+      invariant(D.visible && driver.actor.parent === D && !driver.seat.visible, 'Sedan driver', t)
+    }
+    if (n >= 13 && n <= 22 && cut.name !== 'exit') {
+      for (const o of [K, n >= 19 ? P : D]) {
         const p = o.getWorldPosition(V())
         closestVergeX = Math.min(closestVergeX, p.x)
         invariant(p.x > 7.1 && p.z < s.van.z - 2.5, 'Not behind guardrail', t)
@@ -218,7 +240,11 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
   )
   invariant(aerialHazard.on && aerialHazard.off, 'Missing hazard phase', count)
   invariant(passed && flash && turns && impacts.length === 1 && endGap < firstGap, 'Continuity', count)
+  invariant(Object.values(replies).every((v) => v > 0), 'Silent reaction shot', count)
+  invariant(acting.door > 1.2 && acting.lowerGlasses > 0.99 && acting.brake && acting.scuff, 'Sedan cues', count)
   return {
+    acting,
+    replies,
     castFlags,
     clearanceMm,
     aerialHazard,

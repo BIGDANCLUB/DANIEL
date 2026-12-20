@@ -8,7 +8,7 @@ python3 mix.py
 python3 art.py
 key=$(sha256sum *.mjs render.cjs .work/art/*.png shots.json captions.json timing.json .work/mouth.json \
  ../../{merge3d,highway3d}/{*.mjs,out/*.glb} ../../cars3d/{*.js,out/van.glb,out/kei_mint.glb} \
- ../../cpp_avatar/{out/minase_v4.vrm,kanamori/out/{kanamori_v2.vrm,poses.json},police/*.mjs,police/out/police_v2.vrm} \
+ ../../cpp_avatar/{out/minase_v4.vrm,kowamote/{out/kowamote_v1.vrm,player.mjs},kanamori/out/{kanamori_v2.vrm,poses.json},police/*.mjs,police/out/police_v2.vrm} \
  ../../dm002/film/props.mjs ../../draft4_r3/lens.js ../../town3d/out/day.hdr | sha256sum | cut -c1-24)
 build(){
     local mode=$1 dir=".work/$1"
@@ -29,9 +29,6 @@ build(){
     echo "$key" > "$dir/key"
     node render.cjs "$mode" | tee -a ".work/$mode.log"
     python3 verify.py "$mode"
-    if [[ "$mode" == final && -f /home/user/out/drive_manner/dm004_draft2.mp4 ]]; then
-        python3 compare.py
-    fi
 }
 case "${1:-all}" in
     preview|final) build "$1";;

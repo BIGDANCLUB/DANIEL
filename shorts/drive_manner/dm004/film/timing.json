@@ -72,6 +72,42 @@
     "file": "lines/09_kanamori.wav"
   },
   {
+    "n": "13a",
+    "who": "kanamori",
+    "text": "ひっ…",
+    "trim": [
+      1,
+      157
+    ],
+    "start": 26.48,
+    "end": 28.04,
+    "file": "lines/13a_kanamori.wav"
+  },
+  {
+    "n": "13b",
+    "who": "kowamote",
+    "text": "前、見てました？",
+    "trim": [
+      1,
+      203
+    ],
+    "start": 28.27,
+    "end": 30.29,
+    "file": "lines/13b_kowamote.wav"
+  },
+  {
+    "n": "13c",
+    "who": "kanamori",
+    "text": "み、見てませんでした…！",
+    "trim": [
+      0,
+      205
+    ],
+    "start": 30.52,
+    "end": 32.57,
+    "file": "lines/13c_kanamori.wav"
+  },
+  {
     "n": 14,
     "who": "kanamori",
     "text": "追突しました…",
@@ -79,8 +115,8 @@
       1,
       226
     ],
-    "start": 24.88,
-    "end": 27.13,
+    "start": 32.82,
+    "end": 35.07,
     "file": "lines/14_kanamori.wav"
   },
   {
@@ -91,8 +127,8 @@
       1,
       392
     ],
-    "start": 27.36,
-    "end": 31.27,
+    "start": 35.3,
+    "end": 39.21,
     "file": "lines/15_kanamori.wav"
   },
   {
@@ -103,8 +139,8 @@
       6,
       132
     ],
-    "start": 31.54,
-    "end": 32.8,
+    "start": 39.48,
+    "end": 40.74,
     "file": "lines/16_minase.wav"
   },
   {
@@ -115,21 +151,9 @@
       6,
       207
     ],
-    "start": 33.03,
-    "end": 35.04,
+    "start": 40.97,
+    "end": 42.98,
     "file": "lines/17_minase.wav"
-  },
-  {
-    "n": 18,
-    "who": "kanamori",
-    "text": "よそ見してました…",
-    "trim": [
-      2,
-      261
-    ],
-    "start": 35.27,
-    "end": 37.86,
-    "file": "lines/old/18_kanamori.wav"
   },
   {
     "n": 19,
@@ -139,8 +163,8 @@
       0,
       161
     ],
-    "start": 38.09,
-    "end": 39.7,
+    "start": 43.21,
+    "end": 44.82,
     "file": "lines/19_police.wav"
   },
   {
@@ -151,8 +175,8 @@
       0,
       203
     ],
-    "start": 39.93,
-    "end": 41.96,
+    "start": 45.05,
+    "end": 47.08,
     "file": "lines/20_kanamori.wav"
   },
   {
@@ -163,8 +187,8 @@
       6,
       118
     ],
-    "start": 42.19,
-    "end": 43.31,
+    "start": 47.31,
+    "end": 48.43,
     "file": "lines/21_police.wav"
   },
   {
@@ -175,8 +199,8 @@
       1,
       240
     ],
-    "start": 43.54,
-    "end": 45.93,
+    "start": 48.66,
+    "end": 51.05,
     "file": "lines/22_kanamori.wav"
   }
 ]

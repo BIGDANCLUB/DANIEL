@@ -23,7 +23,7 @@ export async function build(w, fps) {
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(50, w / H, 0.014, 190)
   const [q, light, mouth, shots, cards] = await Promise.all([
-    createSet({ lettering: false, thanks: false, distant: false }),
+    createSet({ luxury: true, withOfficer: true, distant: false }),
     daylight(scene, r, w === 1080 ? 1536 : 768),
     json('.work/mouth.json'),
     json('shots.json'),
@@ -46,7 +46,7 @@ export async function build(w, fps) {
   const lens0 = lens(r, w, H)
   r.shadowMap.autoUpdate = false
   const { K, M, P, D } = actors
-  const castFlags = [K, M, P].map((root) => {
+  const castFlags = [K, M, P, q.kowamote.actor].map((root) => {
     let skin = false,
       jaw = false
     root.traverse((o) => {
@@ -103,7 +103,7 @@ export async function build(w, fps) {
     ctx.globalCompositeOperation = 'screen'
     for (const k of keys) {
       const [x, y0, z] =
-        k === 'kei' ? [0.548, 0.894, -1.677] : k === 'van' ? [0.666, 1.049, -2.466] : [0.58, 0.768, -2.457]
+        k === 'kei' ? [0.548, 0.894, -1.677] : k === 'van' ? [0.666, 1.049, -2.466] : [0.63, 0.734, -2.43]
       for (const sign of [1, -1]) {
         if (!lamps[k][sign === 1 ? 'left' : 'right']) continue
         const p = q[k].localToWorld(new T.Vector3(x * sign, y0, z)).project(cam)

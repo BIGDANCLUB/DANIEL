@@ -6,7 +6,8 @@ export function action(q, shot, cards) {
   const hit = cards.find((c) => c.n === 8).start
   const progressTo = (t, a, b) => (t - a) / (b - a)
   return (cut, t) => {
-    const { n, name } = cut,
+    const { name } = cut,
+      n = parseInt(cut.n, 10),
       u = progress(cut, t),
       v = progressTo(t, cut.sceneStart, cut.sceneEnd)
     // Move whole traffic groups to the appropriate station. Match both
@@ -66,7 +67,7 @@ export function action(q, shot, cards) {
     }
     if (n === 12) s.roadside = true
     if (n >= 4 && n <= 6) {
-      // Before the two cars reach the end of the taper. The white car is
+      // Before the two cars reach the end of the taper. The sedan is
       // moving throughout, the van closes a 3.3 m gap to just over 1 m.
       s.van.z -= 2.3 * Math.pow(1 - Math.min(1, progressTo(t, shot.close.start, shot.close.end)), 1.45)
       s.kei.z += 0.78 * (n === 5 ? 1 - v : n === 4 ? 1 : 0)
@@ -85,8 +86,8 @@ export function action(q, shot, cards) {
       }
     }
     if (n === 3) {
-      // The first compact completes the merge before white waves the next gap through.
-      // Arrive at the tracking shot with the same gap to the white car.
+      // The first compact completes the merge before the sedan waves the next gap through.
+      // Arrive at the tracking shot with the same gap to the sedan.
       s.van.z -= 2.3 * v * v
       s.lead = q.sample(0.89 + 4.98 * v).lead
       s.ahead = s.lead.z - 3.04

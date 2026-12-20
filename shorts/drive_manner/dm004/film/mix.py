@@ -26,7 +26,9 @@ for i, line in enumerate(lines):
         9: 0.136,
         14: 0.111,
         15: 0.109,
-        18: 0.103,
+        "13a": 0.098,
+        "13b": 0.109,
+        "13c": 0.117,
         20: 0.109,
         22: 0.111,
     }.get(line["n"], 0.116)
@@ -211,10 +213,14 @@ cue("park", 0.72, "brake", 0.035, 0.54, pitch=0.85)
 cue("triangle", 0.16, "bird", 0.013, 0.23, pan=-0.24)
 cue("triangle", 0.42, "bird", 0.011, 0.15, pan=-0.22, pitch=0.86)
 cue("safe", 0.32, "whoosh", 0.021, 1.24, pan=0.32)
-cue("safe", 0.78, "ring", 0.029, 0.41)
+cue("exit", 0.055, "tread", 0.059, 0.23, pitch=0.68)
+cue("exit", 0.45, "tread", 0.038, 0.21, pitch=0.54)
+cue("exit", 0.64, "tread", 0.042, 0.23, pitch=0.6)
+cue("question", 0.38, "relay", 0.015, 0.11, pitch=2.28)
+sound(shots["call"]["start"] - 0.09, 0.2, "ring", 0.029)
 cue("loss", 0.12, "air", 0.043, 0.53)
 cue("pass", 0, "whoosh", 0.034, 1.43, pan=-0.45)
-cue("pair", 0.1, "bird", 0.012, 0.17, pan=0.4)
+cue("cop", 0.1, "bird", 0.012, 0.17, pan=0.4)
 cue("drop", 0.14, "whoosh", 0.031, 0.33)
 cue("regret", 0.48, "air", 0.031, 0.6)
 cue("loop", 0.27, "tread", 0.036, 0.16)

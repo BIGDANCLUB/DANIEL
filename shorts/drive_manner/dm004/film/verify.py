@@ -17,7 +17,7 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-filename = "dm004_" + ("preview" if fps == 15 else "draft3") + ".mp4"
+filename = "dm004_" + ("preview" if fps == 15 else "draft4") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -119,7 +119,7 @@ def measure():
 
 
 v, a, silence, lufs, peak = measure()
-assert abs(lufs + 14) <= 0.5 and peak <= -1 and silence == 0, (lufs, peak, silence)
+assert lufs == -14.0 and peak <= -1 and silence == 0, (lufs, peak, silence)
 # Compare each original trimmed waveform to the decoded soundtrack at the
 # scripted sample offset. No stretching, delay search or time warping.
 data = subprocess.check_output(
@@ -142,15 +142,16 @@ data = subprocess.check_output(
 )
 pcm = np.frombuffer(data, dtype="<f4")
 source = Path("../audio")
-lines = json.loads(Path("draft2_lines.json").read_text())
+lines = json.loads((source / "lines.json").read_text())
+assert len(lines) == 17
 corr = []
 voice_intervals = []
 for line, take in zip(timing, lines, strict=True):
-    assert line["n"] == int(take["n"]) and line["who"] == take["who"]
+    assert str(line["n"]) == take["n"].lstrip("0") and line["who"] == take["who"]
     start = round(24000 * line["start"])
     # Read the source again, independently of the intermediate mix and cache.
     lo, hi = line["trim"]
-    assert line["file"] == take["file"]
+    assert line["file"] == take["file"] and line["text"] == take["text"]
     with wave.open(str(source / take["file"])) as wav:
         if line["n"] == 4:
             assert take["file"] == "lines/04_kanamori.wav"
@@ -181,9 +182,17 @@ def overlay(name, x, y):
     return np.where(mask), luma[mask].astype(float)
 
 
-assert 45 <= duration <= 52 and first_voice == 0.2
+assert 50 <= duration <= 59 and first_voice == 0.2
 tail = float(v["duration"]) - last_voice
 assert 0 <= tail <= 1.5
+# The result artwork stays up with Kanamori through the last syllable.
+assert cards[-1]["art"] == "talk22"
+assert cards[-1]["start"] == timing[-1]["start"]
+assert last_voice <= cards[-1]["end"] == cuts[-2]
+assert [s["n"] for s in shots if s["name"] in ("safe", "stare", "question", "attention", "call")] == [
+    13, "13a", "13b", "13c", 14
+]
+assert all(s["n"] != 18 for s in shots)
 assert [s["n"] for s in cards if s["art"].startswith("note")] == [
     3,
     7,
@@ -198,7 +207,7 @@ for line in timing:
 gaps = [
     round(b["start"] - a["end"], 3)
     for a, b in itertools.pairwise(timing)
-    if b["n"] == a["n"] + 1
+    if b["n"] not in (4, 9, "13a")
 ]
 assert 0.1 <= min(gaps) <= max(gaps) <= 0.3
 assert [t for t, kind in sound["events"] if kind == "impact"] == [
@@ -224,6 +233,10 @@ fractions = {
     "grin": 0.43,
     "impact": 0.63,
     "flash": 0.48,
+    "exit": 0.77,
+    "stare": 0.73,
+    "question": 0.61,
+    "attention": 0.7,
     "park": 0.46,
     "merge": 0.69,
     "pass": 0.34,
@@ -238,7 +251,7 @@ for s in shots:
     )
     overview.add(frame)
     pick.add(frame)
-for n in [2, 5, 7, 8, 9, 10, 16, 17, 21]:
+for n in [2, 5, 7, 8, 9, 10, 13, "13a", "13b", "13c", 15, 16, 17, 21]:
     for s in shots:
         if s["n"] == n:
             pick.update(
@@ -334,7 +347,7 @@ assert visible.index(True) / fps == first_voice
 assert max(max(blank), wrap) / fps <= 1.2
 assert min(shown.values()) > 0 and max(shown.values()) / fps <= 2.5
 font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 15)
-prefix = Path("final" if stage == "final" else ".work/preview")
+prefix = Path("final_v21" if stage == "final" else ".work/preview")
 
 
 def contact_sheet(page, path):
@@ -345,7 +358,7 @@ def contact_sheet(page, path):
         y = 509 * (j // 5)
         draw.text(
             (x + 4, y),
-            f"#{n:02}     {f / fps:05.2f} s      F {f:04}",
+            f"#{str(n).zfill(2)}     {f / fps:05.2f} s      F {f:04}",
             fill="#f3d154",
             font=font,
         )

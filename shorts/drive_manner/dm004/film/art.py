@@ -68,7 +68,7 @@ def bake():
     d = ImageDraw.Draw(p)
     d.rectangle((9, 9, 990, 310), outline=WHITE, width=7)
     center(d, 500, 90, "車間を詰めて、よそ見", 85, WHITE)
-    center(d, 500, 225, "→ 追突", 139, GOLD)
+    center(d, 500, 225, "→ 高級車に追突", 119, GOLD)
     p.rotate(-2, resample=Image.Resampling.BICUBIC, expand=True).save(
         ART / "result.png"
     )

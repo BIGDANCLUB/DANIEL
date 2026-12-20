@@ -45,3 +45,102 @@
 | `Direction204` | 白い直進矢印。全長5 m、先端部の幅45 cm、軸の幅15 cm。先端は Z=13.36、33.6、55.5、76.1 です。4本とも −Z を指します。[道路施設の矢印標示図](https://www.douroshisetsu.co.jp/wp-content/themes/douro-shisetsu/pdf/kukakusenzu.pdf#page=1) |
 
 色は昼光の下で見分けやすい赤・青・白に調整しました。塗料の測色試験や反射性能の認証は行っていません。
+
+## 撮影で使う
+
+次の例は `shorts/drive_manner/` を起点にしています。three.js、three/ と @pixiv/three-vrm 用の import map は [render.cjs](render.cjs) にあります。書き出し用の全カメラは [views.mjs](views.mjs) の `shots` です。下の例はミニバンの運転席から見た2台の対面を描きます。
+
+```js
+import * as T from 'three'
+import { daylight } from './highway3d/studio.mjs'
+import { createSet, reflections } from './oneway3d/stage.mjs'
+
+const scene = new T.Scene()
+const renderer = new T.WebGLRenderer({ antialias: true })
+renderer.setSize(1680, 1000)
+document.body.appendChild(renderer.domElement)
+const light = await daylight(scene, renderer, 3072)
+const set = await createSet({ flow: 'signal' })
+scene.add(set.root)
+const probe = reflections(renderer, scene, set, 256)
+const camera = new T.PerspectiveCamera(44, 1.68, 0.012, 450)
+
+function draw(t) {
+  set.pose(t, { pov: 'van' })
+  probe.update()
+  const point = (x, y, z) => set.van.localToWorld(new T.Vector3(x, y, z))
+  camera.position.copy(point(-0.306, 1.486, 0.366))
+  const target = point(0.058, 1.001, 5.77)
+  camera.lookAt(target)
+  light.focus(target.toArray(), 13)
+  set.monitor.update(renderer, scene)
+  renderer.render(scene, camera)
+}
+draw(10.79)
+```
+
+- `set.pose(t)` は秒数から全体を置き直します。ひとつ前のコマは不要です。戻り値の `state` が2台と人物の状態、`surrounding` が周囲の車、`vanLamps` と `sedanLamps` がそのコマで点灯している合図とブレーキです。
+- `set.pose(set.sample(43.6, 'constant'))` は車が流れ続ける画です。`set.pose(set.sample(43.6, 'signal'))` は車が切れて金森が出る画です。`createSet({ flow: 'constant' })` なら最初から最後まで青で、金森は後退を再開せず待ち続けます。編集で待ち時間を延ばすときにも使えます。
+- `set.signal.set('green')`、`'yellow'`、`'red'`、`'off'` で全灯器を切り替えられます。色だけ変えるときは `pose` の後に呼びます。次の `pose` で台本どおりに戻ります。車列も止める場合は `flow: 'signal'` を使います。
+- `set.glass.set(0)` でセダン右前の窓を閉め、`set.glass.set(1)` で全開にします。途中の値も使えます。元の窓の湾曲に沿って上端と切り口を動かします。
+- 運転席の目線では `pov: 'van'` または `pov: 'sedan'` でその運転手とベルトを隠します。顔も撮るときは `pov` を省きます。`set.pose(t, { kanamoriFace: { aa: 0.3 }, kowamoteFace: { angry: 0.8 } })` のように表情を上書きできます。`actors: false` で主役2人を省けます。
+- `set.monitor.update(renderer, scene)` は後退中に、車体後端の `set.monitor.camera` から描いた映像をダッシュボードに反映します。モニターが映らない撮影では省略できます。ガイド線は後ろのカメラ専用のレイヤー5に置き、前輪の角度とホイールベースから曲がり方を計算します。使い終えたら `set.monitor.dispose()` と `probe.dispose()` を呼びます。
+- `createSet({ hazards: false })` は白い後退灯だけを使います。`createSet({ version: 'v2' })` ではさらに [bicycle.glb](out/bicycle.glb) と店員を読み、車が途切れてから自転車を待ちます。自転車の通過と店員の動きは [crossing.mjs](crossing.mjs) にあります。`constant` での交通量比較では2人を非表示にします。
+
+### 動きと効果音の秒数
+
+秒数は [motion.mjs](motion.mjs) の実時間です。[out/cues.json](out/cues.json) の `cues` が主な節目、`events` が音ごとの開始秒と長さです。
+
+| 時刻 | 動き |
+| --- | --- |
+| 0〜10.30 | 大通りを進み、2.65秒で左折開始。セダンが9.48秒に止まり、9.65秒に[短く1回鳴らす](out/horn.wav)。金森は10.30秒に停止 |
+| 11.05〜18.46 | 12.16秒までに窓が開く。こわもての男が顔を出し、あごを動かして座席に戻る。腕を組む |
+| 18.54〜27.20 | 後退に入れて白い後退灯、左右同時の点滅と警告音を開始。19.00秒から約9.1 m下がり、歩道の手前で停止 |
+| 27.20〜39.10 | 車列を待つ。31.42秒から右手を上げてサングラスを下げる。34秒に黄、37秒に赤。第2稿では37.69秒に自転車が正面を横切る |
+| 39.10〜48.54 | バックを再開し、47.90秒に元の車線に沿って停止。48.16秒に後退灯と警告音が消え、48.54秒から前進 |
+| 45.60〜57.60 | セダンが進み、出口でいったん止まる。大通りの信号は50.35秒に青に戻る。セダンは51.90秒から左折 |
+
+[バックの警告音](out/reverse.wav) は長さ0.18秒、間隔0.89秒です。停止中も後退に入っている間は鳴ります。`soundCues('constant', 長さ)` で待ち時間を延ばした場合も計算できます。2種類の効果音は48 kHz、16 bit、モノラルです。ハザードは左右同時に0.36秒ずつ点灯と消灯を繰り返します。
+
+確認動画は57.6秒の動きから18カットを抜き出し、移動と待ち時間を短くした **25.375秒、1280×720、24 fps** の動画です。[カットごとの時刻](out/edit.json) と [確認動画用に鳴らし直した時刻](out/movie.json) を分けて保存しています。本編のせりふ、字幕、口パク、音楽は入れていません。
+
+## 検査と書き出し時間
+
+- [GLB の検査結果](out/stats.json) では道路と町が **346,855三角形**、追加の自転車と乗り手が **26,218三角形** です。glTF Validator のエラー・警告はどちらも0件です。
+- [動きと車間の検査結果](out/checks.json) の `time` は表示対象のメッシュを全部足した数です。既定の `detail: 21` で0秒の時点では、主役2台と2人、一般車57台、接地影などを含めて **3,094,506三角形** です。カメラの外も数えます。静止画では入口から左右50 m、動画では25 m以内の一般車に近景モデルと運転手を使います。
+- 2種類の流れを各57.6秒、毎秒60回、両端を含めて各3,457回調べました。ミラーを含む車体を上から囲む長方形を車の向きに合わせ、2台間、一般車同士、主役と一般車のすき間を計算しました。サンプルの間まで保証する連続判定ではありません。
+- ミニバンと一般車のすき間の最小値は全体で **1.16 m**、大通りへバックする39.10〜47.90秒では **4.73 m** です。ミニバンと縁石の最小値は約18 cm、バックの最高速度は約5.86 km/hです。第2稿の自転車と車のすき間は最小約67 cm、店員の立ち位置を囲む一辺1.2 mの範囲と主役の車は最小約1.08 mです。
+- 後退灯とモニター、ハザードの左右、窓ガラスの高さ、顔と両手の位置、サングラス、信号の発光、矢印の向きも調べました。最後のカットはセダンまでの視線を一般車がふさがないことを全36コマで確認しました。動画は書き出したMP4を読み直し、全609コマの明暗、カットの切れ目、映像の急な飛び、効果音15回を検査しています。
+- 町と車は昼の空を映し、細い道と大通りで反射を切り替えます。人物は既存のアニメ調です。運転姿勢と芝居はこの撮影位置に合わせました。全方向からの布、指、座席、ハンドルの接触まで計算する物理シミュレーションは含みません。
+
+### 1コマの書き出し時間
+
+縦1080×1920の PNG を5場面で各1回予熱した後、各3回ずつ測りました。15回全体の中央値は **2.043秒** でした。4論理CPU、Chromium 158.0.8127.88、Mesa llvmpipe、影の解像度3072での値です。読み込みと反射用の初期撮影を除き、姿勢の計算、描画、PNG 変換、転送、ファイル保存を含みます。[15回の記録](out/benchmark.json)
+
+| 場面 | 主カメラに渡した三角形 | 1コマの中央値 |
+| --- | ---: | ---: |
+| 大通りの上空 | 2,476,263 | 2.115秒 |
+| 2台の対面 | 2,164,296 | 2.054秒 |
+| セダンの窓 | 1,433,290 | 1.793秒 |
+| 後ろのカメラの画面 | 1,643,227 | 2.870秒 |
+| 大通りに戻る所 | 1,568,271 | 1.495秒 |
+
+三角形の欄は主カメラの描画分です。モニターの行では後方用カメラの描画時間も計測に含みます。
+
+## 作り直す
+
+`shorts/drive_manner/oneway3d/` で実行します。確認画像と動画を見るだけならビルドは不要です。
+
+| 操作 | 結果 |
+| --- | --- |
+| `make models` | 道路と自転車の GLB を作成。道路は32サンプルで細かい陰影を計算 |
+| `make verify` | モデルの形式、向き、車間、信号、人物、音の時刻を検査して [stats.json](out/stats.json)、[checks.json](out/checks.json)、[cues.json](out/cues.json) を更新 |
+| `make views` | [out/views/](out/views/) に44枚の JPEG を出力。縦1080×1920、横1680×1000 |
+| `make motion` | 検査後、全コマと効果音を作り直して MP4 と検査結果を出力 |
+| `make bench` | 縦の PNG で1コマの書き出し時間を計測 |
+| `make album` | 確認ページと見本画像を作成。幅390と1410ピクセルで全画像の読み込みと操作を検査 |
+| `make all` | 上の6項目を順番に実行 |
+
+画像を選ぶ場合は `node render.cjs meet window monitor`、小さな試し撮りは `node render.cjs --quick meet window monitor` です。動画は `node render.cjs --quick --motion` で各カットの最初・中間・最後を `.tmp/stills/` に出せます。途中で止まった場合は、撮影条件が同じなら `node render.cjs --motion --resume` で `.tmp/frames/` に残ったコマを再利用できます。特定のカットだけを直すときは [edit.mjs](edit.mjs) の名前で `node render.cjs --motion exit` としてから `--motion --resume` でつなぎます。モデルや全体の時刻を変えたときは `make motion` を使います。
+
+生成環境は Python 3.13、NumPy、OpenCV、Pillow、embreex、Node.js 22、Playwright 1.63、Chromium、three.js 0.180.0、three-vrm、glTF Validator、FFmpeg と ffprobe です。[町の元画像と計算ライブラリ](../town3d/) は `.cache/polyhaven/` と `.cache/packages/`、three.js などは [staff](../cpp_avatar/staff/) の `.cache/node_modules/` から読みます。撮影には [cars3d](../cars3d/)、[highway3d](../highway3d/)、[merge3d](../merge3d/)、[cpp_avatar](../cpp_avatar/) の既存の出力と、[slope3d](../slope3d/) の生成コードを使います。

@@ -36,9 +36,9 @@
     541,
     573
   ],
-  "minContrast": 12.91,
+  "minContrast": 38.91,
   "minCutDifference": 37.94,
-  "maxWithinShotDifference": 63.59,
+  "maxWithinShotDifference": 19.35,
   "previewEvents": [
     {
       "id": "horn",

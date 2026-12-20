@@ -1,0 +1,156 @@
+{
+  "three": "180",
+  "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "shadowSize": 3072,
+  "antialias": true,
+  "chromium": "158.0.8127.88",
+  "cpu": 4,
+  "samplesPerView": 3,
+  "warmupsPerView": 1,
+  "format": "PNG",
+  "medianMs": 2043,
+  "medianMsByShot": {
+    "above": 2115,
+    "meet": 2054,
+    "window": 1793,
+    "monitor": 2870,
+    "turn": 1495
+  },
+  "records": [
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2476263,
+      "browserMs": 1943,
+      "totalMs": 2043,
+      "bytes": 4113499
+    },
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2476263,
+      "browserMs": 2112,
+      "totalMs": 2212,
+      "bytes": 4113499
+    },
+    {
+      "name": "above",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2476263,
+      "browserMs": 2008,
+      "totalMs": 2115,
+      "bytes": 4113499
+    },
+    {
+      "name": "meet",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2164296,
+      "browserMs": 1952,
+      "totalMs": 2054,
+      "bytes": 4338489
+    },
+    {
+      "name": "meet",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2164296,
+      "browserMs": 2218,
+      "totalMs": 2322,
+      "bytes": 4338489
+    },
+    {
+      "name": "meet",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 2164296,
+      "browserMs": 1915,
+      "totalMs": 2015,
+      "bytes": 4338489
+    },
+    {
+      "name": "window",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1433290,
+      "browserMs": 1655,
+      "totalMs": 1721,
+      "bytes": 2949842
+    },
+    {
+      "name": "window",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1433290,
+      "browserMs": 1714,
+      "totalMs": 1793,
+      "bytes": 2949842
+    },
+    {
+      "name": "window",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1433290,
+      "browserMs": 1739,
+      "totalMs": 1812,
+      "bytes": 2949842
+    },
+    {
+      "name": "monitor",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1643227,
+      "browserMs": 2725,
+      "totalMs": 2790,
+      "bytes": 2570451
+    },
+    {
+      "name": "monitor",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1643227,
+      "browserMs": 2899,
+      "totalMs": 2965,
+      "bytes": 2570451
+    },
+    {
+      "name": "monitor",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1643227,
+      "browserMs": 2812,
+      "totalMs": 2870,
+      "bytes": 2570451
+    },
+    {
+      "name": "turn",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1568271,
+      "browserMs": 1462,
+      "totalMs": 1553,
+      "bytes": 4008376
+    },
+    {
+      "name": "turn",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1568271,
+      "browserMs": 1331,
+      "totalMs": 1433,
+      "bytes": 4008376
+    },
+    {
+      "name": "turn",
+      "width": 1080,
+      "height": 1920,
+      "triangles": 1568271,
+      "browserMs": 1385,
+      "totalMs": 1495,
+      "bytes": 4008376
+    }
+  ]
+}

@@ -83,8 +83,10 @@ export function tour(bounds, flow, hz = 60) {
           if (c.unit.stop === null) continue
           save('line' + stop, Math.abs(stop - c.distance) - o.l, t, c.unit.id)
         }
-      if (flow === 'signal' && t >= cues.leave && t <= cues.straight)
+      if (flow === 'signal' && t >= cues.leave && t <= cues.straight) {
         save('mouth', Math.abs(c.x) - o.l, t, c.unit.id)
+        save('backOutToTraffic', gap(a, o), t, c.unit.id)
+      }
       for (const p of cars) {
         if (p.unit.id >= c.unit.id || Math.abs(p.x - c.x) > 17) continue
         if (Math.abs(p.z - c.z) > 3.6) continue

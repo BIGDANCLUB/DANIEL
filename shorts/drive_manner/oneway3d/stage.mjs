@@ -181,6 +181,7 @@ export async function createSet({
 // Keep traffic out of the cube maps so passing cars do not appear frozen.
 export function reflections(renderer, scene, set, size = 256) {
   const hidden = [set.van, set.sedan, set.traffic.group]
+  if (set.extras) hidden.push(set.extras.root)
   const was = hidden.map((o) => o.visible),
     auto = renderer.shadowMap.autoUpdate
   function capture(x, z) {

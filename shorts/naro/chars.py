@@ -225,17 +225,20 @@ def set_face(root, expression):
     if expression not in FACES:
         raise ValueError(expression)
     spec = json.loads(root["spec"])
+    chic = root.get("style") == "C"
     beauty = root.get("v2", False) or expression in ("wink", "teary")
     key = ".".join(
         [
-            "naro2" if beauty else "naro",
+            "naro3" if chic else "naro2" if beauty else "naro",
             *(spec.get(k, "") for k in ("haircut", "hair", "eyes", "skin", "glow")),
             expression,
         ]
     )
     tex = bpy.data.images.get(key)
     if tex is None:
-        pixels = (_beauty_portrait if beauty else _portrait)(spec, expression).convert("RGBA")
+        pixels = (_chic_portrait if chic else _beauty_portrait if beauty else _portrait)(
+            spec, expression
+        ).convert("RGBA")
         tex = bpy.data.images.new(key, *pixels.size)
         tex.pixels.foreach_set((np.asarray(pixels, dtype=np.float32)[::-1] / 255).ravel())
         tex.pack()
@@ -697,7 +700,11 @@ def pose(root, name):
     for side, sg in [("R", -1), ("L", 1)]:
         arm = root["arm." + side]
         leg = root["leg." + side]
-        arm.rotation_euler = (0, radians(-sg * (12 if root.get("v2", False) else 7)), 0)
+        arm.rotation_euler = (
+            0,
+            radians(-sg * (14 if root.get("style") == "C" else 12 if root.get("v2", False) else 7)),
+            0,
+        )
         leg.rotation_euler = (0, 0, 0)
         if name == "walk":
             arm.rotation_euler.x = radians(24 * sg)
@@ -711,8 +718,8 @@ def pose(root, name):
 
 
 def build_character(spec, style="A", *, legacy=False):
-    """B は改訂版。初版のシート再現時のみ legacy=True。"""
-    if style not in ("A", "B"):
+    """B は改訂版。初版の再現時のみ legacy=True。C 用の配色は madoka_c1 などを指定。"""
+    if style not in ("A", "B", "C"):
         raise ValueError(style)
     s = {**SPECS["you"], "skin": "ffdbc1", "height": 1, **spec}
     s.setdefault("bottom", "30365d" if s["outfit"] == "cardigan" else "595972")
@@ -721,6 +728,10 @@ def build_character(spec, style="A", *, legacy=False):
     root["spec"] = json.dumps(s)
     root["style"] = style
     root.scale = (s["height"],) * 3
+    if style == "C":
+        _chic(root, s)
+        pose(root, "stand")
+        return root
     if soft and not legacy:
         root["v2"] = True
         _doll(root, s)
@@ -1605,7 +1616,7 @@ def _body(root, s):
         )
         arm = link("arm." + suffix, root, (sg * (0.361 if girl else 0.397), 0, 2.019))
         root["arm." + suffix] = arm
-        _tailor(
+        sleeve = _tailor(
             arm,
             "sleeve",
             coat,
@@ -1618,6 +1629,8 @@ def _body(root, s):
                 (0.084, 0.044, 0.058),
             ],
         )
+        if root.get("style") == "C":
+            sleeve.scale = (1.21, 1.18, 1.028)
         cuff = mix(coat, "a7594e" if girl else "ffffff", 0.21)
         puff(arm, "cuff", cuff, (0, 0, -0.723), (0.258, 0.304, 0.139), 0.42)
         if girl:
@@ -1628,7 +1641,9 @@ def _body(root, s):
                 (-0.12, 0.016, "ffcf72"),
                 (-0.26, 0.016, "ffcf72"),
             ]:
-                puff(arm, "band", c, (0, 0, z), (0.29, 0.34, h), 0.52)
+                band = puff(arm, "band", c, (0, 0, z), (0.29, 0.34, h), 0.52)
+                if root.get("style") == "C":
+                    band.scale = (1.21, 1.18, 1)
         hand = -0.817 if girl else -0.867
         puff(arm, "mitten", skin, (0, 0, hand), (0.207, 0.23, 0.249))
         puff(
@@ -1696,3 +1711,686 @@ def _body(root, s):
                 (0.103, 0.042, 0.031),
                 0.01,
             )
+
+
+# C  既存のキャスト一覧と各色の既定値を保ち、専用の指定色を別キーにする。
+for key, base, hair, eyes, coat, bottom, accent in [
+    ("madoka_c1", "madoka", "c7ab91", "397977", "30394e", "282c3d", "8a3044"),
+    ("madoka_c2", "madoka", "202539", "8fbaca", "bdbec4", "262531", "293854"),
+    ("madoka_c3", "madoka", "d3b0b3", "aa6f33", "faf6f1", "282632", "2c2631"),
+    ("you_c", "you", "242333", "686977", "29354c", "303042", "514051"),
+    ("daichi_c", "daichi", "80503c", "806047", "424653", "33303b", "703441"),
+    ("kujo_c", "kujo", "c8a988", "607477", "dedad1", "393748", "263653"),
+]:
+    SPECS[key] = dict(
+        SPECS[base],
+        variant=key.split("_")[-1],
+        hair=hair,
+        eyes=eyes,
+        coat=coat,
+        bottom=bottom,
+        accent=accent,
+    )
+
+
+def _chic_portrait(s, emotion):
+    """顔の投影面と同じ単位で上下のまぶたを描き、虹彩をクリップする。"""
+    n = 3200
+    face = Image.new("RGB", (n, n), rgb(s["skin"]))
+    girl = s["haircut"] == "long"
+    ink = "30212a" if girl else "29222a"
+
+    def point(x, y):
+        return (round(n * (0.5 + x / 1.4)), round(n * (0.5 + y / 1.4)))
+
+    def ellipse(d, x, y, w, h, c):
+        d.ellipse([point(x - w, y - h), point(x + w, y + h)], fill=c)
+
+    if emotion in ("blush", "teary", "sad"):
+        tint = Image.new("L", face.size)
+        for i in (-1, 1):
+            ellipse(
+                ImageDraw.Draw(tint),
+                i * 0.305,
+                0.342,
+                0.098,
+                0.035,
+                152 if emotion == "blush" else 68,
+            )
+        face.paste("#ff7979", (0, 0, n, n), tint.filter(ImageFilter.GaussianBlur(77)))
+    pen = ImageDraw.Draw(face)
+    sad = emotion in ("sad", "teary")
+    angry = emotion == "angry"
+    surprise = emotion == "surprised"
+    for sg in (-1, 1):
+
+        def stroke(a, b, c, w, color, ends=(0.03, 0.03), sg=sg):
+            path = np.array(_arc(a, b, c))
+            diff = np.gradient(path, axis=0)
+            norm = diff[:, ::-1] * (-1, 1) / np.linalg.norm(diff, axis=1)[:, None]
+            t = np.linspace(0, 1, len(path))
+            width = np.maximum(np.sin(pi * t) ** 0.64, ends[0] * (1 - t) + ends[1] * t)
+            delta = norm * (w * 0.5 * width[:, None])
+            pen.polygon(
+                [point(sg * x, y) for x, y in np.vstack((path + delta, (path - delta)[::-1]))],
+                "#" + color,
+            )
+
+        x = 0.218
+        y = 0.257 if girl else 0.233
+        dy = 0.042 if sad else -0.056 if angry else -0.014
+        by = y - (0.16 if surprise else 0.122)
+        stroke(
+            (0.126, by - dy * 0.5),
+            (0.2, by - 0.026),
+            (0.303, by + dy * 0.5),
+            0.009 if girl else 0.014,
+            mix(s["hair"], ink, 0.55),
+        )
+        if sg == 1 and emotion == "wink":
+            stroke((0.102, y + 0.024), (0.217, y - 0.058), (0.344, y + 0.008), 0.018, ink)
+            stroke((0.289, y - 0.009), (0.33, y - 0.015), (0.35, y - 0.04), 0.011, ink)
+            continue
+        up = y - (0.088 if surprise else 0.049 if girl else 0.041)
+        slope = 0.044 if sad else -0.067 if angry else -0.021
+        left = (x - 0.107, up + 0.015 - slope * 0.5)
+        right = (x + 0.108, up + 0.005 + slope * 0.5)
+        top = _arc(left, (x, up - 0.023), right)
+        low = y + (0.09 if surprise else 0.071 if girl else 0.055)
+        bottom = _arc(left, (x - 0.112, low + 0.045), (x, low)) + _arc(
+            (x, low), (x + 0.113, low + 0.019), right
+        )
+        mask = Image.new("L", face.size)
+        ImageDraw.Draw(mask).polygon([point(sg * u, v) for u, v in top + bottom[::-1]], 255)
+        eye = Image.new("RGB", face.size, "#fffbf3")
+        d = ImageDraw.Draw(eye)
+        ix = sg * (x - 0.009) - 0.01
+        iy = y - (0 if surprise else 0.015)
+        w = 0.061 if surprise else 0.079 if girl else 0.068
+        h = w * 1.12
+        ellipse(d, ix, iy, w, h, "#" + ink)
+        for j in range(80, -1, -1):
+            t = j / 80
+            color = mix(mix(s["eyes"], "181221", 0.76), mix(s["eyes"], "fff4db", 0.45), t**1.65)
+            ellipse(
+                d,
+                ix,
+                iy - (1 - t) * h * 0.47,
+                (w - 0.006) * (0.75 + 0.25 * t),
+                (h - 0.006) * (0.53 + 0.47 * t),
+                "#" + color,
+            )
+        ellipse(d, ix, iy - 0.006, w * 0.39, h * 0.5, "#" + mix(s["eyes"], "100d19", 0.77))
+        ellipse(d, ix - 0.032, iy - 0.001, 0.009, 0.009, "#fff9ef")
+        ellipse(d, ix + 0.039, iy + 0.043, 0.005, 0.005, "#ffe6c9")
+        face.paste(eye, (0, 0), mask)
+        stroke(left, (x, up - 0.023), right, 0.019 if girl else 0.015, ink, (0.31, 1))
+        stroke(
+            (x + 0.08, right[1] - 0.006),
+            (x + 0.111, right[1] + 0.007),
+            (x + 0.139, right[1] - 0.025),
+            0.014,
+            ink,
+            (0.81, 0.02),
+        )
+        stroke((x + 0.077, low - 0.009), (x + 0.103, low - 0.017), right, 0.007, ink)
+        if girl:
+            stroke(
+                (x + 0.082, right[1] - 0.002),
+                (x + 0.108, right[1] - 0.013),
+                (x + 0.111, right[1] - 0.028),
+                0.008,
+                ink,
+            )
+            stroke(
+                (x - 0.081, left[1] - 0.031),
+                (x - 0.011, up - 0.038),
+                (x + 0.043, up - 0.031),
+                0.003,
+                "ad7360",
+            )
+        if emotion == "teary":
+            stroke(
+                (0.156, low - 0.01),
+                (0.235, low + 0.02),
+                (0.309, low - 0.021),
+                0.018,
+                "acd4dc",
+            )
+            stroke(
+                (0.161, low - 0.012),
+                (0.23, low + 0.01),
+                (0.302, low - 0.019),
+                0.006,
+                "ffffff",
+            )
+            ellipse(pen, sg * 0.292, low + 0.014, 0.014, 0.024, "#d0e7ee")
+            ellipse(pen, sg * 0.29, low + 0.01, 0.006, 0.009, "white")
+        if emotion == "blush":
+            for k in range(3):
+                a = 0.28 + 0.021 * k
+                stroke((a, 0.363), (a + 0.004, 0.35), (a + 0.01, 0.34), 0.004, "de8077")
+    mouth = "6e3c38"
+    if surprise:
+        ellipse(pen, 0, 0.426, 0.029, 0.037, "#8b514d")
+    elif sad or angry:
+        stroke((-0.056, 0.44), (0, 0.408), (0.055, 0.437), 0.007, mouth)
+    elif emotion in ("smile", "wink", "blush"):
+        stroke((-0.074, 0.421), (0.009, 0.462), (0.083, 0.405), 0.008, mouth)
+    else:
+        stroke((-0.052, 0.43), (0, 0.436), (0.05, 0.426), 0.006, mouth)
+    return face.resize((1600, 1600), Image.Resampling.LANCZOS)
+
+
+def _chic_hair(root, p, s):
+    """頭頂から放射状に後ろ髪を下ろし、前髪は分け目から斜めに流す。"""
+    girl = s["haircut"] == "long"
+    blue = s.get("variant") == "c2"
+    curl = s.get("variant") == "c3"
+    color = s["hair"]
+    tones = [
+        _soft_material(mix(color, "ffebce" if t > 0 else "301d2a", abs(t)), 0.145, 0.51, 0.16)
+        for t in (-0.11, -0.055, 0, 0.045, 0.095)
+    ]
+    glow = _soft_material(mix(color, "fff3da", 0.23 if blue else 0.52), 0.22, 0.46, 0.27)
+    lining = tones[1]
+    if blue:
+        # インナーカラーは耳の下で黒髪から水色へ。上を向いても頭に追従する。
+        lining = _soft_material(color, 0.16, 0.49, 0.18)
+        tree = lining.node_tree
+        tex = tree.nodes.new("ShaderNodeTexCoord")
+        tex.object = p
+        split = tree.nodes.new("ShaderNodeSeparateXYZ")
+        shade = tree.nodes.new("ShaderNodeMapRange")
+        shade.inputs[1].default_value = -0.711
+        shade.inputs[2].default_value = -0.247
+        ramp = tree.nodes.new("ShaderNodeValToRGB")
+        for e, c in zip(ramp.color_ramp.elements, ("a6cadd", color)):
+            e.color = (*linear(c), 1)
+        tree.links.new(tex.outputs["Object"], split.inputs[0])
+        tree.links.new(split.outputs["Z"], shade.inputs[0])
+        tree.links.new(shade.outputs[0], ramp.inputs[0])
+        for key in ("Base Color", "Emission Color"):
+            tree.links.new(ramp.outputs[0], tree.nodes["Principled BSDF"].inputs[key])
+    puff(p, "crown", tones[1], (0, 0.021, 0.21), (1.44, 1.269, 1.056), 0.9)
+    puff(p, "nape", tones[0], (0, 0.185, 0.008), (1.426, 1.014, 1.31), 0.84)
+    for k in range(-3, 4):
+        root[f"flow{k}"] = link("flow", p, (0, 0, 0))
+    count = 39 if girl else 29
+    for i, a in enumerate(np.linspace(1.04, 2 * pi - 1.04, count)):
+        x, y = sin(a), -cos(a)
+        axis = (x, y, 0)
+        group = root[f"flow{round(3 - 6 * i / (count - 1))}"]
+        wobble = sin(i * 2.31)
+        r = 0.762 + 0.007 * wobble
+
+        def radial(w, z, h, offset=0, shift=0, x=x, y=y, a=a):
+            lift = max(0, min(1, (-z - 0.147) / 0.745)) if girl else 0
+            sweep = max(0, 1.817 - min(a, 2 * pi - a)) * lift
+            return [
+                x * w + y * shift,
+                y * (w - 0.048) + 0.014 + offset - x * shift + 0.716 * sweep,
+                z,
+                h,
+            ]
+
+        path = [
+            radial(0.06, 0.705, 0.06),
+            radial(0.356, 0.679, 0.098),
+            radial(0.606, 0.49, 0.107),
+            radial(r - 0.034, 0.22, 0.096),
+            radial(r, -0.113, 0.087),
+        ]
+        if girl:
+            end = -1.88 + 0.18 * cos(i * 1.46) + 0.07 * wobble + 0.16 * abs(x)
+            wave = 0.058 * sin(i * 1.35)
+            path.extend(
+                [
+                    radial(r + 0.04, -0.63, 0.101, 0.088, wave),
+                    radial(r + 0.064, -1.15, 0.096, 0.155, 0.065 + wave),
+                    radial(r + 0.014, -1.48, 0.058, 0.208, 0.076 + wave),
+                    radial(
+                        r + (0.173 if curl else -0.081) + 0.035 * wobble,
+                        end,
+                        0.001,
+                        0.26,
+                        -0.04 + wave,
+                    ),
+                ]
+            )
+        else:
+            path.extend(
+                [
+                    radial(0.728, -0.36, 0.067),
+                    radial(0.653, -0.54 + 0.094 * wobble, 0.001, 0, 0.072),
+                ]
+            )
+        _strand(group, "cascade", tones[(i * 7) % 4], path, 0.49, axis)
+        if girl and i % 2 == 0:
+            _strand(
+                group,
+                "filament",
+                glow if i % 6 == 0 else tones[4],
+                [(u + x * 0.045, v + y * 0.045, z, h * 0.078) for u, v, z, h in path],
+                0.6,
+                axis,
+            )
+    for sg in (-1, 1):
+        side = link("temple", p, (0, 0, 0))
+        root[f"side{sg}"] = side
+        for i in range(8 if girl else 4):
+            f = i / 7
+            path = [
+                (0.154 + 0.04 * f, 0.023, 0.707, 0.053),
+                (0.312 + 0.146 * f, -0.361 + 0.203 * f, 0.625 - 0.054 * f, 0.083),
+                (0.495 + 0.168 * f, -0.504 + 0.267 * f, 0.406, 0.086),
+                (0.56 + 0.145 * f, -0.521 + 0.234 * f, 0.093, 0.092),
+                (0.54 + 0.173 * f, -0.501 + 0.247 * f, -0.227, 0.067),
+            ]
+            if girl:
+                path.extend(
+                    [
+                        (0.495 + 0.173 * f, -0.456 + 0.163 * f, -0.615, 0.061),
+                        (0.519 + 0.126 * f, -0.589 + 0.103 * f, -1.028, 0.047),
+                        (0.587 + 0.137 * f, -0.606 + 0.101 * f, -1.349, 0.039),
+                        (
+                            (0.768 if curl else 0.56) + 0.159 * f + 0.048 * sin(i * 3.79),
+                            -0.59 + 0.132 * f,
+                            -1.687 + (0.09 if curl else 0.157) * cos(i * 2.5 + sg),
+                            0.001,
+                        ),
+                    ]
+                )
+            else:
+                path.append(
+                    (
+                        0.56 + 0.12 * f,
+                        -0.4 + 0.16 * f,
+                        -0.414 + 0.08 * sin(i * 4),
+                        0.001,
+                    )
+                )
+
+            def side_path(dx, dy, w, path=path, sg=sg):
+                return [(sg * (x + dx), y + dy, z, r * w) for x, y, z, r in path]
+
+            _strand(
+                side,
+                "temple",
+                lining if i < 2 else tones[(i + 2) % 5],
+                side_path(0, 0, 1),
+                0.63,
+                (sg * 0.6, -0.8, 0),
+            )
+            if girl and i in (0, 2, 4, 7):
+                _strand(
+                    side,
+                    "flyaway",
+                    glow if i else lining,
+                    side_path(-0.048 if i == 0 else 0.055, -0.048, 0.068),
+                    0.63,
+                )
+        if girl:
+            for i in range(5):
+                _strand(
+                    side,
+                    "cheek",
+                    tones[2 + i % 3],
+                    [
+                        (sg * x, y, z, w)
+                        for x, y, z, w in [
+                            (0.535, -0.399, 0.33, 0.051),
+                            (0.495 + i * 0.026, -0.529, 0.01, 0.048),
+                            (0.399 + i * 0.03, -0.558, -0.233, 0.052),
+                            (0.365 + i * 0.04, -0.517, -0.417, 0.027),
+                            (
+                                0.158 + i * 0.075,
+                                -0.411,
+                                -0.537 - 0.02 * i + 0.023 * sin(i * 3.85),
+                                0.001,
+                            ),
+                        ]
+                    ],
+                    0.47,
+                )
+    # 前髪の高さは眉に沿って変え、こめかみと中央に細い先端を残す
+    tips = [
+        (-0.554, -0.446),
+        (-0.501, -0.373),
+        (-0.452, -0.328),
+        (-0.406, -0.297),
+        (-0.354, -0.237),
+        (-0.304, -0.187),
+        (-0.258, -0.142),
+        (-0.209, -0.092),
+        (-0.151, -0.1),
+        (-0.077, -0.143),
+        (0.007, -0.223),
+        (0.092, -0.233),
+        (0.149, -0.157),
+        (0.239, -0.124),
+        (0.302, -0.129),
+        (0.353, -0.177),
+        (0.398, -0.178),
+        (0.45, -0.288),
+        (0.523, -0.38),
+    ]
+    for i, (u, z) in enumerate(tips):
+        right = i > 7
+        if not girl:
+            z = {
+                "messy": -0.158 + 0.078 * sin(i * 2.97),
+                "crop": -0.015 + 0.05 * cos(i * 4),
+                "part": -0.042 - 0.32 * abs(u),
+            }[s["haircut"]]
+        part = -0.263 if not blue else -0.086
+        b = u - (0.257 if right else -0.006) * (1 - abs(u))
+
+        if s["haircut"] == "part":
+            part = 0.14
+            b = 0.67 * u + 0.125
+        if s["haircut"] == "crop":
+            b = u * 0.97
+        a = b * 0.74 + part * 0.26
+        c = b * 0.73 + u * 0.27
+
+        def fringe(x, h, w, front=0):
+            y = (
+                -0.676
+                * max(0.01, 1 - (x / 0.782) ** 2) ** 0.41
+                * max(0.01, 1 - (max(0, h - 0.06) / 0.7) ** 2) ** 0.46
+            )
+            return [x, y + front, h, w]
+
+        path = [
+            (part * 0.4 + 0.14 * b, 0.025, 0.698, 0.066),
+            (a * 0.71, -0.311, 0.666 - 0.13 * abs(a), 0.094),
+            fringe(a, 0.484, 0.097),
+            fringe(b, 0.236, 0.096),
+            fringe(c, 0.044 + 0.26 * z, 0.092),
+            fringe(0.41 * c + 0.59 * u, 0.68 * z, 0.046),
+            fringe(u, z, 0.0008, 0.032),
+        ]
+        _strand(p, "fringe", tones[2 + (i % 3 == 0)], path, 0.292)
+        if i in (1, 4, 8, 10, 11, 13, 14, 16, 18):
+            _strand(
+                p,
+                "wisp",
+                tones[4],
+                [(x + 0.034, y - 0.031, h - 0.031, w * 0.086) for x, y, h, w in path],
+                0.56,
+            )
+    if girl:
+        for sg in (-1, 1):
+            for i in range(4):
+                dx = 0.025 * i
+                _strand(
+                    p,
+                    "wisp",
+                    tones[2 + i % 2],
+                    [
+                        (sg * x, y, z, w)
+                        for x, y, z, w in [
+                            (0.134 + dx, -0.156, 0.711, 0.063),
+                            (0.312 + dx, -0.458, 0.574 - 0.27 * dx, 0.077),
+                            (0.446 + dx, -0.578 + dx * 0.47, 0.315, 0.081),
+                            (0.491 + dx, -0.572 + dx * 0.6, -0.016, 0.068),
+                            (0.476 + dx, -0.544 + dx * 0.6, -0.277, 0.049),
+                            (0.453 + dx, -0.528 + dx * 0.6, -0.48, 0.022),
+                            (0.493 + dx, -0.53, -0.816 + 0.053 * i, 0.001),
+                        ]
+                    ],
+                    0.41,
+                )
+    if s.get("pin"):
+        star = link("starlight", p, (-0.449, -0.61, 0.172))
+        star.rotation_euler = (radians(-11), radians(12), radians(-26))
+        gold = _soft_material("edb452", 0.52, 0.28, 0.38)
+        gold.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.53
+        for radius, y, mat in [
+            (0.088, 0, gold),
+            (0.068, -0.014, _soft_material("ffe298", 0.3, 0.3, 0.62)),
+        ]:
+            plate(
+                star,
+                "star",
+                mat,
+                [
+                    (radius * k * sin(i * pi / 5), radius * k * cos(i * pi / 5))
+                    for i, k in enumerate([1, 0.48] * 5)
+                ],
+                y,
+                0.018,
+                0.004,
+            )
+        puff(
+            star,
+            "pearl",
+            _soft_material("fff5d4", 0.24, 0.3, 0.61),
+            (0, -0.024, 0),
+            (0.042, 0.023, 0.042),
+            1,
+        )
+
+
+def _chic(root, s):
+    joint = link("neck pivot", root, (0, 0, 2.241))
+    root["head"] = joint
+    p = link("head", joint, (0, 0, 0.573))
+    p.scale = (0.86, 0.969, 0.93 if s["haircut"] == "crop" else 1)
+    _sculpt(root, p, s)
+    _chic_hair(root, p, s)
+    if s["haircut"] == "long":
+        _school_knit(root, s)
+    else:
+        _body(root, s)
+
+
+def _school_knit(root, s):
+    coat, accent = s["coat"], s["accent"]
+    variant = s.get("variant", "c1")
+    vest = variant == "c1"
+    hood = variant == "c3"
+    white = "faf6f1"
+    skin = _soft_material(s["skin"], 0.14, 0.55, 0.18)
+    puff(root, "neck", skin, (0, 0, 2.224), (0.252, 0.253, 0.317), 0.57)
+    _tailor(
+        root,
+        "knit",
+        coat,
+        [
+            (1.312, 0.383, 0.246),
+            (1.395, 0.411, 0.269),
+            (1.525, 0.399, 0.244),
+            (1.759, 0.372, 0.235),
+            (1.964, 0.426, 0.239),
+            (2.084, 0.411, 0.203),
+            (2.163, 0.31, 0.144),
+            (2.192, 0.114, 0.124),
+        ],
+    )
+    edging = mix(coat, "797480", 0.183)
+    _tailor(
+        root,
+        "hem",
+        edging,
+        [
+            (1.263, 0.374, 0.242),
+            (1.284, 0.391, 0.255),
+            (1.356, 0.397, 0.259),
+            (1.371, 0.399, 0.259),
+        ],
+    )
+    plate(
+        root,
+        "shirt",
+        white,
+        [(-0.208, 2.153), (0, 2.241), (0.208, 2.153), (0, 1.724)],
+        -0.164,
+        0.168,
+    )
+    if not vest:
+        box(root, "placket", edging, (0, -0.259, 1.526), (0.079, 0.044, 0.466), 0.016)
+        for z in [1.421, 1.613]:
+            puff(
+                root,
+                "button",
+                "af9a87" if hood else "686370",
+                (0, -0.283, z),
+                (0.05, 0.02, 0.05),
+            )
+    if hood:
+        puff(root, "hood", white, (0, 0.081, 2.098), (0.964, 0.661, 0.372))
+    if variant == "c2":
+        plate(
+            root,
+            "tie",
+            accent,
+            [
+                (-0.041, 2.118),
+                (0.041, 2.118),
+                (0.066, 1.781),
+                (0, 1.702),
+                (-0.066, 1.781),
+            ],
+            -0.29,
+        )
+        puff(root, "knot", accent, (0, -0.286, 2.102), (0.129, 0.099, 0.112), 0.52)
+    else:
+        ribbon = link("silk", root, (0, -0.325, 2.064))
+        puff(ribbon, "fastener", accent, (0, 0.041, 0), (0.05, 0.102, 0.052), 0.64)
+        for sg in (-1, 1):
+            _strand(
+                ribbon,
+                "tail",
+                accent,
+                [
+                    (sg * x, y, z, w)
+                    for x, y, z, w in [
+                        (0.003, 0, 0, 0.017),
+                        (0.049, -0.018, -0.068, 0.023),
+                        (0.064, -0.002, -0.179, 0.021),
+                        (0.099, 0.013, -0.295 + 0.023 * sg, 0.019),
+                    ]
+                ],
+                0.22,
+            )
+            _strand(
+                ribbon,
+                "loop",
+                accent,
+                [
+                    (sg * x, y, z, w * (1.27 if hood else 1))
+                    for x, y, z, w in [
+                        (0, 0, 0, 0.013),
+                        (0.117, -0.037, 0.065, 0.021),
+                        (0.173, -0.032, 0.047, 0.024),
+                        (0.157, -0.026, -0.006, 0.023),
+                        (0.095, -0.018, -0.021, 0.021),
+                        (0, -0.007, 0, 0.017),
+                    ]
+                ],
+                0.36,
+            )
+        puff(ribbon, "knot", accent, (0, -0.027, 0), (0.078, 0.059, 0.076), 0.56)
+    rows = []
+    for z, k in [(0.913, 1), (0.946, 0.992), (1.158, 0.816), (1.35, 0.611)]:
+        rows.append(
+            [
+                (0.541 * k * r * cos(t), 0.364 * k * r * sin(t), z)
+                for j in range(18)
+                for a, r in [(0, 0.89), (0.183, 1), (0.911, 1)]
+                for t in [(j + a) * pi / 9]
+            ]
+        )
+    skirt = rings(root, "pleats", s["bottom"], (0, 0, 0), rows)
+    for f in skirt.data.polygons:
+        f.use_smooth = False
+    for sg, suffix in [(-1, "R"), (1, "L")]:
+        plate(
+            root,
+            "v-neck",
+            edging,
+            [(sg * x, z) for x, z in [(0.235, 2.129), (0.19, 2.165), (0, 1.762), (0, 1.635)]],
+            -0.221,
+            0.093,
+            0.012,
+        )
+        plate(
+            root,
+            "collar",
+            white,
+            [(sg * x, z) for x, z in [(0, 2.122), (0.112, 2.234), (0.238, 2.15), (0.153, 1.976)]],
+            -0.205,
+            0.167,
+            0.009,
+        )
+        if hood:
+            _strand(
+                root,
+                "drawstring",
+                "ded6ce",
+                [
+                    (sg * 0.23, -0.248, 2.109, 0.012),
+                    (sg * 0.231, -0.294, 1.915, 0.009),
+                    (sg * 0.247, -0.292, 1.68, 0.011),
+                ],
+            )
+        arm = link("arm." + suffix, root, (sg * 0.409, 0, 2.005))
+        root["arm." + suffix] = arm
+        sleeve = white if vest else coat
+        _tailor(
+            arm,
+            "balloon sleeve",
+            sleeve,
+            [
+                (-0.806, 0.119, 0.124),
+                (-0.731, 0.194, 0.196),
+                (-0.592, 0.207, 0.193),
+                (-0.557, 0.198, 0.202),
+                (-0.512, 0.21, 0.212),
+                (-0.405, 0.181, 0.173),
+                (-0.369, 0.194, 0.185),
+                (-0.295, 0.179, 0.169),
+                (-0.113, 0.178, 0.175),
+                (0.036, 0.146, 0.158),
+                (0.116, 0.083, 0.091),
+                (0.136, 0.021, 0.027),
+            ],
+        )
+        puff(
+            arm,
+            "cuff",
+            mix(sleeve, "655452", 0.09),
+            (0, 0, -0.806),
+            (0.289, 0.308, 0.132),
+            0.46,
+        )
+        puff(arm, "hand", skin, (0, 0, -0.922), (0.207, 0.212, 0.231), 0.54)
+        puff(arm, "thumb", skin, (-sg * 0.059, -0.087, -0.917), (0.092, 0.076, 0.127))
+        leg = link("leg." + suffix, root, (sg * 0.164, 0, 1.245))
+        root["leg." + suffix] = leg
+        puff(leg, "leg", skin, (0, 0, -0.379), (0.232, 0.245, 0.677), 0.49)
+        sock = "373546" if not hood else "ece6de"
+        _tailor(
+            leg,
+            "sock",
+            sock,
+            [
+                (-1.13, 0.098, 0.102),
+                (-0.966, 0.102, 0.113),
+                (-0.75, 0.116, 0.122),
+                (-0.61, 0.115, 0.121),
+            ],
+        )
+        puff(leg, "welt", sock, (0, 0, -0.619), (0.242, 0.252, 0.056), 0.51)
+        puff(
+            leg,
+            "loafer",
+            _soft_material("433238"),
+            (0, -0.069, -1.118),
+            (0.297, 0.47, 0.213),
+            0.64,
+        )
+        puff(leg, "sole", "221d26", (0, -0.07, -1.21), (0.304, 0.48, 0.07), 0.47)
+        box(leg, "strap", "644746", (0, -0.166, -1.027), (0.267, 0.092, 0.053), 0.025)

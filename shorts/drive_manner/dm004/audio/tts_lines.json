@@ -89,6 +89,12 @@
    "out": "lines/15_kanamori.wav"
   },
   {
+   "who": "kanamori",
+   "say": "高級車の修理代、いくらすんだよ…",
+   "tone": "青ざめて、声をふるわせながら早口で（3秒以内で言い切る）",
+   "out": "lines/15b_kanamori.wav"
+  },
+  {
    "who": "minase",
    "say": "ありがとうございます！",
    "tone": "譲ってもらって、明るく感謝の独り言",

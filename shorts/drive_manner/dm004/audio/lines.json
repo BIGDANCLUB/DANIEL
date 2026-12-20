@@ -110,6 +110,16 @@
   "sec": 3.93
  },
  {
+  "n": "15b",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "高級車の修理代、いくらすんだよ…",
+  "tone": "青ざめて、声をふるわせながら早口で（3秒以内で言い切る）",
+  "file": "lines/15b_kanamori.wav",
+  "sec": 4.08
+ },
+ {
   "n": "16",
   "who": "minase",
   "voice": "Leda",

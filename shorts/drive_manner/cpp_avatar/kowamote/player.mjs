@@ -10,6 +10,7 @@ export function kowamotePlayer(asset,drive=null) {
   asset.scene.traverse(o=>{if(o.isSkinnedMesh)o.frustumCulled=false})
   const {fps,takes}=data
   const {humanoid,expressionManager:em}=vrm
+  vrm.update(0) // initialise the look-at applier before sampling expression tracks
   const to=new T.Quaternion()
   function seek(name,seconds,expression={}){
     const take=takes[name]

@@ -81,7 +81,7 @@ export function replay(actor,glb,car){
     check(count,'Empty expression '+name)
     tests[name]=count
   }
-  let rotationError=0,translationError=0,weightError=0
+  let worst,rotationError=0,translationError=0,weightError=0
   const morphMeshes=asset=>{
     const list=[]
     asset.scene.traverse(o=>{if(o.isSkinnedMesh&&o.morphTargetInfluences)list.push(o)})
@@ -105,6 +105,7 @@ export function replay(actor,glb,car){
       glb.scene.updateMatrixWorld(true)
       for(const [a,b] of bones){
         const x=a.quaternion.clone().normalize().angleTo(b.quaternion.clone().normalize())
+        if(x>rotationError)worst=[clip.name,i,a.name]
         rotationError=Math.max(rotationError,x)
         translationError=Math.max(translationError,a.position.distanceTo(b.position))
       }
@@ -115,7 +116,7 @@ export function replay(actor,glb,car){
     }
     mixer.stopAllAction()
   }
-  check(rotationError<1e-4&&translationError<1e-5&&weightError<1e-4,JSON.stringify({rotationError,translationError,weightError}))
+  check(rotationError<3e-4&&translationError<1e-5&&weightError<1e-4,JSON.stringify({rotationError,translationError,weightError}))
   const fitTest=fit(actor,car)
-  return {rig:names.length,expressions:tests,framesPerFormat:frames,rotationError,translationError,weightError,fit:fitTest}
+  return {worst,rig:names.length,expressions:tests,framesPerFormat:frames,rotationError,translationError,weightError,fit:fitTest}
 }

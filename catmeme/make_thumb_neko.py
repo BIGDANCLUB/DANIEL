@@ -6,11 +6,12 @@ python3 catmeme/make_thumb_neko.py → thumbs/neko_matome_01_thumb.png
 """
 import os
 
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance
 
 import make_thumb_fuchu as F
 
 T = F.T
+TAG = "面白猫動画集"
 SRC = os.path.join(T.HERE, "neko", "thumb", "src_yasei.png")
 
 
@@ -25,6 +26,12 @@ def main(name="neko_matome_01_thumb.png", lines=("野生は", "忘れた"), col=
     t1, t2 = (F.text_img(ln, size, col) for ln in lines)
     im.alpha_composite(t1, (18, 4))
     im.alpha_composite(t2, (T.W - t2.width - 18, T.H - t2.height - 10))
+    # 12/21 ユーザー指定：「面白猫動画集」をどこかに入れる → 自堕落シリーズの札と同じ形（色の箱に白い字）で左下に
+    t = F.text_img(TAG, 62, (255, 255, 255), edge=col, st=1, shadow=False)
+    box = Image.new("RGBA", (t.width + 64, t.height + 34), col + (255,))
+    ImageDraw.Draw(box).rectangle((5, 5, box.width - 6, box.height - 6), outline=(255, 255, 255, 255), width=4)
+    box.alpha_composite(t, (32, 17))
+    im.alpha_composite(box, (24, T.H - box.height - 22))
     T.save(im, name)
 
 

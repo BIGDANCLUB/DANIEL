@@ -1,17 +1,17 @@
 {
-  "image": "G01_harvest_cucumber.png",
+  "image": "THUMB_C2.png",
   "center": [
     0.5,
-    0.45
+    0.52
   ],
-  "zoom": 1.0,
+  "zoom": 1.05,
   "top": "65歳、[家庭菜園]をはじめた妻",
   "bottom": "スーパーなら、3本198円…",
   "labels": [
     {
       "text": "森本春江(65)",
       "xy": [
-        0.3,
+        0.85,
         0.66
       ],
       "size": 30
@@ -21,10 +21,10 @@
     {
       "text": "とれすぎて/配ったら…",
       "xy": [
-        0.75,
+        0.4,
         0.42
       ],
-      "size": 44
+      "size": 42
     }
   ],
   "out": "ROGO-009_thumb_C.png",

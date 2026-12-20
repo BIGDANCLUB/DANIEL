@@ -17,7 +17,7 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-filename = "dm004_" + ("preview" if fps == 15 else "draft1") + ".mp4"
+filename = "dm004_" + ("preview" if fps == 15 else "draft2") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -150,13 +150,13 @@ for line, take in zip(timing, lines, strict=True):
     start = round(24000 * line["start"])
     # Read the source again, independently of the intermediate mix and cache.
     lo, hi = line["trim"]
-    if line["spliced"]:
-        assert line["n"] == 4
-        original = np.load(".work/voices.npz")["arr_2"]
-    else:
-        with wave.open(str(source / take["file"])) as wav:
-            wav.setpos(lo * 240)
-            original = np.frombuffer(wav.readframes((hi - lo) * 240), "<i2")
+    assert line["file"] == take["file"]
+    with wave.open(str(source / take["file"])) as wav:
+        if line["n"] == 4:
+            assert take["file"] == "lines/04_kanamori.wav"
+            assert lo == 0 and hi == (wav.getnframes() + 239) // 240
+        wav.setpos(lo * 240)
+        original = np.frombuffer(wav.readframes((hi - lo) * 240), "<i2")
     end = start + len(original)
     assert 0 <= round(24000 * line["end"]) - end < 240
     voice_intervals.append((line["start"], line["end"]))
@@ -219,6 +219,9 @@ pick = set(range(0, count, round(fps * 0.46)))
 # Choose views that show e.g. the hazard ON state and the impact slate.
 fractions = {
     "above": 0.34,
+    "check": 0.8,
+    "return": 0.34,
+    "surprise": 0.63,
     "grin": 0.43,
     "impact": 0.63,
     "flash": 0.48,
@@ -235,7 +238,7 @@ for s in shots:
     )
     overview.add(frame)
     pick.add(frame)
-for n in [2, 7, 8, 9, 10, 16, 17, 21]:
+for n in [2, 5, 7, 8, 9, 10, 16, 17, 21]:
     for s in shots:
         if s["n"] == n:
             pick.update(

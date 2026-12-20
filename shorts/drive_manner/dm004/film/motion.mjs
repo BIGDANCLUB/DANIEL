@@ -48,7 +48,7 @@ export function action(q, shot, cards) {
             ? mix(6.25, 9.12, u)
             : mix(10.14, 14.98, u)
           : n === 17
-            ? mix(19.57, 24.91, v)
+            ? mix(19.95, 23.48, 0.6 * v + 0.4 * v * v)
             : n >= 18
               ? 25
               : 9

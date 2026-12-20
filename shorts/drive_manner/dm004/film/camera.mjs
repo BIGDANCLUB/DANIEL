@@ -1,6 +1,6 @@
 import * as T from 'three'
 const V = (a) => new T.Vector3(...a)
-export function camera(q, actors, { s, name, u, v }) {
+export function camera(q, actors, { name, u }) {
   const { K, M, P, D } = actors
   const { van, kei } = q
   const view = (eye, at, fov, span, cy = 0.55, dyn = null, zoom = 1 + 0.045 * u) => ({
@@ -22,7 +22,7 @@ export function camera(q, actors, { s, name, u, v }) {
     case 'recheck':
     case 'check':
     case 'return':
-      return local(kei, [-0.437, 1.274, 0.658], [-0.34, 1.212, 0.04], 51, 4, 0.59, [M])
+      return local(kei, [-0.49, 1.257, 0.59], [-0.36, 1.229, 0.054], 44, 4, 0.565, [M])
     case 'mirror':
       return local(kei, [-0.33, 1.282, 0.111], [-0.82, 1.106, 0.548], 32, 9, 0.58, [])
     case 'zip':
@@ -30,7 +30,7 @@ export function camera(q, actors, { s, name, u, v }) {
     case 'close':
       return view([-6.53, 4.05, 10.52], [1.8, 0.84, 10.52], 54, 14, 0.54)
     case 'surprise':
-      return local(kei, [-0.237, 1.243, 0.627], [-0.339, 1.18, 0.076], 55, 4, 0.56, [M], 1 + 0.11 * u)
+      return local(kei, [-0.215, 1.243, 0.64], [-0.339, 1.232, 0.065], 42, 4, 0.565, [M], 1 + 0.11 * u)
     case 'slow':
       return local(kei, [0.21, 6.59, -7.3], [-1.71, 0.88, 0.49], 53, 14, 0.53)
     case 'grin':
@@ -76,9 +76,9 @@ export function camera(q, actors, { s, name, u, v }) {
     case 'merge':
       return view([5.18, 14.6, 1.2], [2.86, 0, 15.8], 63, 29, 0.54)
     case 'pass':
-      return local(kei, [-0.27, 1.283, 0.21], [4.87, 1.13, 5.26 - 3.06 * u], 72, 14, 0.54, null, 1)
-    case 'drive':
-      return local(kei, [0.09, 1.3, 0.54], [-0.34, 1.24, 0.05], 53, 4, 0.56, [M])
+      // Shoot across the wheel from the right window. The left shoulder
+      // stays in the windshield as the car rolls past the guardrail.
+      return local(kei, [-0.623, 1.272, 0.108], [0.377, 1.162, 0.938], 106, 15, 0.518, null, 1)
     case 'pair':
       return view([11.44, 1.93, 50.83], [7.93, 1.27, 49.99], 53, 9, 0.56, [K, P])
     case 'admit':

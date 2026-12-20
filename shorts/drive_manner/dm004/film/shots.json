@@ -11,22 +11,22 @@
     "n": 2,
     "name": "check",
     "start": 2.9,
-    "end": 3.43,
+    "end": 3.51,
     "sceneStart": 2.9,
     "sceneEnd": 4.5
   },
   {
     "n": 2,
     "name": "mirror",
-    "start": 3.43,
-    "end": 3.86,
+    "start": 3.51,
+    "end": 3.78,
     "sceneStart": 2.9,
     "sceneEnd": 4.5
   },
   {
     "n": 2,
     "name": "return",
-    "start": 3.86,
+    "start": 3.78,
     "end": 4.5,
     "sceneStart": 2.9,
     "sceneEnd": 4.5
@@ -43,240 +43,232 @@
     "n": 4,
     "name": "close",
     "start": 7.19,
-    "end": 8.2,
+    "end": 8.87,
     "sceneStart": 7.19,
-    "sceneEnd": 8.2
+    "sceneEnd": 8.87
   },
   {
     "n": 5,
     "name": "surprise",
-    "start": 8.2,
-    "end": 8.94,
-    "sceneStart": 8.2,
-    "sceneEnd": 9.93
+    "start": 8.87,
+    "end": 10.22,
+    "sceneStart": 8.87,
+    "sceneEnd": 10.6
   },
   {
     "n": 5,
     "name": "slow",
-    "start": 8.94,
-    "end": 9.93,
-    "sceneStart": 8.2,
-    "sceneEnd": 9.93
+    "start": 10.22,
+    "end": 10.6,
+    "sceneStart": 8.87,
+    "sceneEnd": 10.6
   },
   {
     "n": 6,
     "name": "grin",
-    "start": 9.93,
-    "end": 11.2,
-    "sceneStart": 9.93,
-    "sceneEnd": 12.24
+    "start": 10.6,
+    "end": 11.87,
+    "sceneStart": 10.6,
+    "sceneEnd": 12.91
   },
   {
     "n": 6,
     "name": "smirk",
-    "start": 11.2,
-    "end": 12.24,
-    "sceneStart": 9.93,
-    "sceneEnd": 12.24
+    "start": 11.87,
+    "end": 12.91,
+    "sceneStart": 10.6,
+    "sceneEnd": 12.91
   },
   {
     "n": 7,
     "name": "stop",
-    "start": 12.24,
-    "end": 13.83,
-    "sceneStart": 12.24,
-    "sceneEnd": 13.83
+    "start": 12.91,
+    "end": 14.5,
+    "sceneStart": 12.91,
+    "sceneEnd": 14.5
   },
   {
     "n": 8,
     "name": "impact",
-    "start": 13.83,
-    "end": 14.96,
-    "sceneStart": 13.83,
-    "sceneEnd": 14.96
+    "start": 14.5,
+    "end": 15.56,
+    "sceneStart": 14.5,
+    "sceneEnd": 15.56
   },
   {
     "n": 9,
     "name": "shock",
-    "start": 14.96,
-    "end": 15.94,
-    "sceneStart": 14.96,
-    "sceneEnd": 15.94
+    "start": 15.56,
+    "end": 16.54,
+    "sceneStart": 15.56,
+    "sceneEnd": 16.54
   },
   {
     "n": 10,
     "name": "warn",
-    "start": 15.94,
-    "end": 16.96,
-    "sceneStart": 15.94,
-    "sceneEnd": 18.06
+    "start": 16.54,
+    "end": 17.56,
+    "sceneStart": 16.54,
+    "sceneEnd": 18.66
   },
   {
     "n": 10,
     "name": "flash",
-    "start": 16.96,
-    "end": 18.06,
-    "sceneStart": 15.94,
-    "sceneEnd": 18.06
+    "start": 17.56,
+    "end": 18.66,
+    "sceneStart": 16.54,
+    "sceneEnd": 18.66
   },
   {
     "n": 11,
     "name": "park",
-    "start": 18.06,
-    "end": 20.27,
-    "sceneStart": 18.06,
-    "sceneEnd": 20.27
+    "start": 18.66,
+    "end": 20.87,
+    "sceneStart": 18.66,
+    "sceneEnd": 20.87
   },
   {
     "n": 12,
     "name": "triangle",
-    "start": 20.27,
-    "end": 22.04,
-    "sceneStart": 20.27,
-    "sceneEnd": 22.04
+    "start": 20.87,
+    "end": 22.64,
+    "sceneStart": 20.87,
+    "sceneEnd": 22.64
   },
   {
     "n": 13,
     "name": "safe",
-    "start": 22.04,
-    "end": 24.15,
-    "sceneStart": 22.04,
-    "sceneEnd": 24.15
+    "start": 22.64,
+    "end": 24.75,
+    "sceneStart": 22.64,
+    "sceneEnd": 24.75
   },
   {
     "n": 14,
     "name": "call",
-    "start": 24.15,
-    "end": 25.15,
-    "sceneStart": 24.15,
-    "sceneEnd": 26.65
+    "start": 24.75,
+    "end": 25.75,
+    "sceneStart": 24.75,
+    "sceneEnd": 27.25
   },
   {
     "n": 14,
     "name": "phone",
-    "start": 25.15,
-    "end": 26.65,
-    "sceneStart": 24.15,
-    "sceneEnd": 26.65
+    "start": 25.75,
+    "end": 27.25,
+    "sceneStart": 24.75,
+    "sceneEnd": 27.25
   },
   {
     "n": 15,
     "name": "dent",
-    "start": 26.65,
-    "end": 28.43,
-    "sceneStart": 26.65,
-    "sceneEnd": 30.79
+    "start": 27.25,
+    "end": 29.03,
+    "sceneStart": 27.25,
+    "sceneEnd": 31.39
   },
   {
     "n": 15,
     "name": "loss",
-    "start": 28.43,
-    "end": 29.63,
-    "sceneStart": 26.65,
-    "sceneEnd": 30.79
+    "start": 29.03,
+    "end": 30.23,
+    "sceneStart": 27.25,
+    "sceneEnd": 31.39
   },
   {
     "n": 15,
     "name": "despair",
-    "start": 29.63,
-    "end": 30.79,
-    "sceneStart": 26.65,
-    "sceneEnd": 30.79
+    "start": 30.23,
+    "end": 31.39,
+    "sceneStart": 27.25,
+    "sceneEnd": 31.39
   },
   {
     "n": 16,
     "name": "recheck",
-    "start": 30.79,
-    "end": 31.28,
-    "sceneStart": 30.79,
-    "sceneEnd": 32.32
+    "start": 31.39,
+    "end": 31.88,
+    "sceneStart": 31.39,
+    "sceneEnd": 32.92
   },
   {
     "n": 16,
     "name": "merge",
-    "start": 31.28,
-    "end": 32.32,
-    "sceneStart": 30.79,
-    "sceneEnd": 32.32
+    "start": 31.88,
+    "end": 32.92,
+    "sceneStart": 31.39,
+    "sceneEnd": 32.92
   },
   {
     "n": 17,
     "name": "pass",
-    "start": 32.32,
-    "end": 34.13,
-    "sceneStart": 32.32,
-    "sceneEnd": 34.56
-  },
-  {
-    "n": 17,
-    "name": "drive",
-    "start": 34.13,
-    "end": 34.56,
-    "sceneStart": 32.32,
-    "sceneEnd": 34.56
+    "start": 32.92,
+    "end": 35.16,
+    "sceneStart": 32.92,
+    "sceneEnd": 35.16
   },
   {
     "n": 18,
     "name": "pair",
-    "start": 34.56,
-    "end": 35.94,
-    "sceneStart": 34.56,
-    "sceneEnd": 37.38
+    "start": 35.16,
+    "end": 36.54,
+    "sceneStart": 35.16,
+    "sceneEnd": 37.98
   },
   {
     "n": 18,
     "name": "admit",
-    "start": 35.94,
-    "end": 37.38,
-    "sceneStart": 34.56,
-    "sceneEnd": 37.38
+    "start": 36.54,
+    "end": 37.98,
+    "sceneStart": 35.16,
+    "sceneEnd": 37.98
   },
   {
     "n": 19,
     "name": "cop",
-    "start": 37.38,
-    "end": 39.22,
-    "sceneStart": 37.38,
-    "sceneEnd": 39.22
+    "start": 37.98,
+    "end": 39.82,
+    "sceneStart": 37.98,
+    "sceneEnd": 39.82
   },
   {
     "n": 20,
     "name": "excuse",
-    "start": 39.22,
-    "end": 41.48,
-    "sceneStart": 39.22,
-    "sceneEnd": 41.48
+    "start": 39.82,
+    "end": 42.08,
+    "sceneStart": 39.82,
+    "sceneEnd": 42.08
   },
   {
     "n": 21,
     "name": "firm",
-    "start": 41.48,
-    "end": 42.83,
-    "sceneStart": 41.48,
-    "sceneEnd": 42.83
+    "start": 42.08,
+    "end": 43.43,
+    "sceneStart": 42.08,
+    "sceneEnd": 43.43
   },
   {
     "n": 22,
     "name": "drop",
-    "start": 42.83,
-    "end": 43.91,
-    "sceneStart": 42.83,
-    "sceneEnd": 45.39
+    "start": 43.43,
+    "end": 44.51,
+    "sceneStart": 43.43,
+    "sceneEnd": 45.99
   },
   {
     "n": 22,
     "name": "regret",
-    "start": 43.91,
-    "end": 45.39,
-    "sceneStart": 42.83,
-    "sceneEnd": 45.39
+    "start": 44.51,
+    "end": 45.99,
+    "sceneStart": 43.43,
+    "sceneEnd": 45.99
   },
   {
     "n": 23,
     "name": "loop",
-    "start": 45.39,
-    "end": 46.4,
-    "sceneStart": 45.39,
-    "sceneEnd": 46.4
+    "start": 45.99,
+    "end": 47.0,
+    "sceneStart": 45.99,
+    "sceneEnd": 47.0
   }
 ]

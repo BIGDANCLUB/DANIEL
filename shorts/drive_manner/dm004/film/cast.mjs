@@ -1,7 +1,7 @@
 import * as T from 'three'
 const V = (...p) => new T.Vector3(...p),
   Q = () => new T.Quaternion()
-const { sin, cos, PI } = Math,
+const { sin } = Math,
   S = (a, b, t) => T.MathUtils.smoothstep(t, a, b)
 const keys = { a: 'aa', i: 'ih', u: 'ou', e: 'ee', o: 'oh' }
 const blink = (t, ...at) => Math.max(0, ...at.map((x) => 1 - S(0.013, 0.097, Math.abs(x - t))))
@@ -35,31 +35,143 @@ function expressions(actor, minase = false) {
     }
   }
 }
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { VRMLoaderPlugin } from '@pixiv/three-vrm'
-export async function cast(q, mouth, shot) {
+// The sedan's driver.glb ends at the waist and has both hands on a wheel.
+// Keep his head, neck and shirt colour. Give him a standing, arms-down pose.
+function roadsideDriver(sedan) {
+  const driver = new T.Group()
+  driver.name = 'RoadsideDriver'
+  const materials = {}
+  const seated = sedan.getObjectByName('BackgroundDriver')
+  seated.traverse((part) => {
+    if (!part.isMesh) return
+    const key = part.material.name
+    materials[key] = part.material
+    if (key !== 'Skin' && key !== 'Hair') return
+    const geo = part.geometry.clone()
+    // Forearms and hands are separate islands below the base of the neck.
+    const y = geo.attributes.position
+    geo.setIndex(Array.from(geo.index.array).filter((i) => y.getY(i) > 0.94))
+    geo.translate(0, 0.394, -0.076)
+    driver.add(new T.Mesh(geo, part.material))
+  })
+  const Shirt = new T.MeshStandardMaterial({ color: materials.Shirt.color, roughness: 0.93 })
+  const Skin = new T.MeshStandardMaterial({ color: materials.Skin.color, roughness: 0.88 })
+  const jeans = new T.MeshStandardMaterial({ color: 0x313646, roughness: 0.92 })
+  const shoe = new T.MeshStandardMaterial({ color: 0x29242b, roughness: 0.72 })
+  const collar = new T.MeshStandardMaterial({ color: 0x33495f, roughness: 0.91 })
+  // Elliptical cross-sections, from the feet up. Bend the elbows and knees
+  // gently without leaving seams at the joints.
+  function form(mat, rings) {
+    const pos = [],
+      idx = [],
+      sides = 16
+    for (const [j, [y, w, d, x = 0, z = 0]] of rings.entries()) {
+      for (let i = 0; i < sides; i++) {
+        const a = (2 * Math.PI * i) / sides
+        pos.push(x + w * Math.cos(a), y, z + d * sin(a))
+        if (!j) continue
+        const p = (j - 1) * sides + i,
+          q = (j - 1) * sides + ((i + 1) % sides)
+        idx.push(p, p + sides, q, q, p + sides, q + sides)
+      }
+    }
+    const end = (rings.length - 1) * sides
+    for (let i = 1; i < sides - 1; i++) idx.push(0, i, i + 1, end, end + i + 1, end + i)
+    const geo = new T.BufferGeometry()
+    geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+    geo.setIndex(idx)
+    geo.computeVertexNormals()
+    const mesh = new T.Mesh(geo, mat)
+    driver.add(mesh)
+  }
+  function oval(mat, x, y, z, w, h, d, lean = 0) {
+    const mesh = new T.Mesh(new T.SphereGeometry(1, 16, 12), mat)
+    mesh.position.set(x, y, z)
+    mesh.scale.set(w, h, d)
+    mesh.rotation.z = lean
+    driver.add(mesh)
+  }
+  form(jeans, [
+    [0.793, 0.14, 0.088],
+    [0.842, 0.174, 0.117],
+    [0.935, 0.169, 0.109],
+  ])
+  form(Shirt, [
+    [0.881, 0.18, 0.123],
+    [0.898, 0.182, 0.126],
+    [0.926, 0.176, 0.123],
+    [0.953, 0.183, 0.127],
+    [1.05, 0.17, 0.124],
+    [1.212, 0.194, 0.139],
+    [1.29, 0.206, 0.135],
+    [1.349, 0.201, 0.11],
+    [1.405, 0.084, 0.089],
+  ])
+  form(collar, [
+    [1.372, 0.097, 0.101],
+    [1.422, 0.078, 0.083],
+  ])
+  for (const y of [1.265, 1.314, 1.36])
+    oval(collar, 0, y, y < 1.3 ? 0.138 : y < 1.35 ? 0.123 : 0.106, 0.008, 0.008, 0.005)
+  for (const s of [-1, 1]) {
+    const z = 0.055 * s
+    const limb = (mat, rings) =>
+      form(
+        mat,
+        rings.map(([y, w, d, x, dz]) => [y, w, d, x * s, dz]),
+      )
+    limb(Shirt, [
+      [1.098, 0.069, 0.08, 0.226, 0],
+      [1.115, 0.071, 0.082, 0.224, 0],
+      [1.13, 0.069, 0.081, 0.222, 0],
+      [1.278, 0.078, 0.088, 0.194, 0],
+      [1.33, 0.058, 0.074, 0.189, 0],
+      [1.36, 0.032, 0.048, 0.177, 0],
+    ])
+    limb(Skin, [
+      [0.764, 0.03, 0.038, 0.218, 0.093],
+      [0.815, 0.034, 0.043, 0.229, 0.076],
+      [0.95, 0.051, 0.056, 0.244, 0.023],
+      [1.008, 0.046, 0.05, 0.239, 0],
+      [1.15, 0.056, 0.059, 0.221, 0],
+    ])
+    if (s === 1)
+      limb(shoe, [
+        [0.807, 0.039, 0.05, 0.228, 0.075],
+        [0.839, 0.043, 0.052, 0.232, 0.067],
+      ])
+    oval(Skin, 0.216 * s, 0.733, 0.103, 0.033, 0.078, 0.048, -s * 0.12)
+    oval(Skin, 0.206 * s, 0.735, 0.147, 0.015, 0.039, 0.017)
+    limb(jeans, [
+      [0.083, 0.075, 0.081, 0.123, z],
+      [0.134, 0.081, 0.085, 0.123, z],
+      [0.16, 0.075, 0.079, 0.122, z],
+      [0.357, 0.078, 0.089, 0.119, z * 0.76],
+      [0.477, 0.074, 0.081, 0.113, z * 0.57 + 0.029],
+      [0.538, 0.075, 0.092, 0.111, z * 0.56 + 0.026],
+      [0.79, 0.093, 0.108, 0.09, 0],
+      [0.891, 0.088, 0.112, 0.086, 0],
+    ])
+    limb(shoe, [
+      [0.001, 0.08, 0.149, 0.128, z + 0.057],
+      [0.053, 0.082, 0.152, 0.128, z + 0.057],
+      [0.082, 0.076, 0.132, 0.126, z + 0.043],
+      [0.127, 0.065, 0.083, 0.123, z],
+    ])
+  }
+  driver.traverse((o) => {
+    if (o.isMesh) o.castShadow = o.receiveShadow = true
+  })
+  return driver
+}
+
+export function cast(q, mouth, shot) {
   const { kanamori, minase, cop, verge } = q.people
   const K = kanamori.actor,
     M = minase.actor,
     P = cop.root
-  const asset = await new GLTFLoader()
-    .register((p) => new VRMLoaderPlugin(p))
-    .loadAsync('/cpp_avatar/staff/out/staff_v2.vrm')
-  const D = asset.scene
-  D.traverse((o) => {
-    if (o.isMesh) {
-      o.castShadow = true
-      o.frustumCulled = false
-      for (const m of [o.material].flat()) m.toneMapped = false
-    }
-  })
-  const joint = (k) => asset.userData.vrm.humanoid.getNormalizedBoneNode(k)
-  for (const side of ['left', 'right']) {
-    joint(side + 'UpperArm').rotation.z = side === 'left' ? -1.39 : 1.39
-    joint(side + 'LowerArm').rotation.x = -0.17
-  }
-  asset.userData.vrm.update(0)
-  const [ks, ps] = verge.children.filter((o) => o.isMesh)
+  const D = roadsideDriver(q.sedan)
+  const [, ps] = verge.children.filter((o) => o.isMesh)
   const ds = contact(verge, 7.81, 43.88, 0.79, 0.64, 0.014)
   verge.position.z = 7
   q.triangle.position.z += 7
@@ -114,7 +226,7 @@ export async function cast(q, mouth, shot) {
     cell.position.copy(K.worldToLocal(bone('leftHand').getWorldPosition(V()))).add(V(-0.017, 0.079, 0.045))
     cell.rotation.set(-0.04, 0.18, 0.14)
   }
-  function pose({ s, n, name, t, u, v }) {
+  function pose({ s, n, t, u, v }) {
     const outside = s.roadside
     verge.visible = outside && n >= 13
     ps.visible = P.visible = n >= 18 && n <= 22
@@ -132,18 +244,23 @@ export async function cast(q, mouth, shot) {
         : n === 16
           ? 1 - S(0.04, 0.28, v)
           : 0
-    const fear = n === 5 ? 1 - S(0.47, 0.98, v) * 0.3 : 0
+    const fear = n === 5 ? S(0, 0.09, v) * (1 - 0.28 * S(0.52, 0.88, v)) : 0
     M.getObjectByName('head').rotation.set(beat + 0.06 * turn - 0.1 * fear, -1.0 * turn, 0.036 + 0.045 * fear)
     const m = lips('minase', t)
     for (const k in m) m[k] *= n === 5 ? 0.96 : 0.72
     minFace(
       {
-        brows: { notice: 0.71 * turn + 0.65 * fear, sad: n === 2 ? 0.62 : 0.16, happy: n === 17 ? 0.63 : 0 },
-        sad: n === 2 ? 0.2 : 0,
+        brows: {
+          notice: 0.12 * turn,
+          surprised: 0.98 * fear,
+          sad: n === 2 ? 1 : 0.16,
+          happy: n === 17 ? 0.63 : 0,
+        },
+        sad: n === 2 ? 0.48 : 0,
         happy: n === 17 ? 0.52 : 0,
         lookRight: Math.min(1, turn * 1.6),
         surprised: 0.28 * turn + 0.92 * fear,
-        blink: blink(t, shot.return.start + 0.25, shot.surprise.start + 0.47, shot.drive.start + 0.29),
+        blink: blink(t, shot.return.start + 0.42, shot.surprise.start + 1.16, shot.pass.start + 1.72),
       },
       m,
     )

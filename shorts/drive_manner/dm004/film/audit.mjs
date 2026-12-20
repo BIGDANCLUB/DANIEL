@@ -28,6 +28,7 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
   const gates = { kanamori: lips(K, true), minase: lips(M), police: lips(P) }
   const rests = { kanamori: 0, minase: 0, police: 0 }
   const talking = { ...rests }
+  const minaseShots = { check: 0, return: 0, surprise: 0, recheck: 0, pass: 0 }
   const impacts = []
   let contacting = false,
     turns = 0,
@@ -46,7 +47,7 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
     const cut = shots.find((c) => c.start <= t && t < c.end)
     const a = sample(cut, t),
       { s, n } = a
-    const lit = q.pose(s)
+    const lit = q.pose(s, { pov: cut.name === 'mirror' ? 'kei' : n === 7 ? 'van' : null })
     actors.pose(a)
     const current = mouth[Math.floor(t * 100 + 1e-6)]
     for (const [who, get] of Object.entries(gates)) {
@@ -56,6 +57,14 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
         invariant(w < 1e-5, 'Idle mouth ' + who + ' ' + w, t)
         rests[who]++
       } else if (w > 0.05) talking[who]++
+    }
+    if (cut.name in minaseShots) {
+      invariant(q.people.minase.seat.visible, 'Minase hidden', t)
+      if (gates.minase() > 0.05) minaseShots[cut.name]++
+      if (n === 17) invariant(Math.abs(M.getObjectByName('head').rotation.y) < 0.01, 'Looking away', t)
+    }
+    if (n >= 13 && n <= 17) {
+      invariant(D.visible && !q.sedan.getObjectByName('BackgroundDriver').visible, 'Sedan driver', t)
     }
     if (n >= 13 && n <= 22) {
       for (const o of [K, n >= 18 ? P : D]) {
@@ -103,6 +112,11 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
     }
     if (n >= 17) invariant(s.kei.signal === 'off', 'Courtesy flash', t)
   }
+  invariant(
+    Object.values(minaseShots).every((x) => x > 0),
+    'Missing speaking pose',
+    count,
+  )
   invariant(passed && flash && turns && impacts.length === 1 && endGap < firstGap, 'Continuity', count)
   return {
     castFlags,
@@ -119,5 +133,6 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
     lastSignal,
     rests,
     talking,
+    minaseSpeakingFrames: minaseShots,
   }
 }

@@ -30,7 +30,7 @@ export async function build(w, fps) {
   ])
   const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
   const sample = action(q, shot, cards)
-  const actors = await cast(q, mouth, shot)
+  const actors = cast(q, mouth, shot)
   const [header, result, tel, ...subs] = await Promise.all(
     ['title', 'result', 'tel', ...cards.map((c) => c.art)].map(art),
   )
@@ -56,6 +56,11 @@ export async function build(w, fps) {
     })
     if (!skin || !jaw) throw Error('Missing MToon')
     return { skin, jaw }
+  })
+  const glass = new Map()
+  q.kei.traverse((o) => {
+    const m = o.material
+    if (m && ['Windshield', 'Glass'].includes(m.name)) glass.set(m, m.opacity)
   })
   let cached, flashback
   function arrow(on, high) {
@@ -129,7 +134,7 @@ export async function build(w, fps) {
   function draw(cut, t, init = false) {
     const a = sample(cut, t),
       { s, n, name, u } = a
-    const pov = name === 'mirror' || name === 'pass' ? 'kei' : name === 'stop' ? 'van' : null
+    const pov = name === 'mirror' ? 'kei' : name === 'stop' ? 'van' : null
     if (n === 21) recollection()
     const fresh = cached !== name
     const first = Math.ceil(cut.start * fps - 1e-7) / fps
@@ -168,6 +173,11 @@ export async function build(w, fps) {
       cam.updateMatrixWorld()
       bounce.intensity = dyn?.length ? 0.23 : name === 'dent' ? 0.18 : pov ? 0.2 : 0
       r.toneMappingExposure = dyn ? 1.18 : 1.09
+      for (const [m, opacity] of glass) m.opacity = name === 'pass' ? 0.04 : opacity
+      if (name === 'pass') {
+        bounce.intensity = 0.15
+        r.toneMappingExposure = 1.32
+      }
       light.focus(at.toArray(), span)
       cam.layers.set(0)
       scene.traverse((o) => o.layers.set(0))

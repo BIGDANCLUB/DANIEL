@@ -59,7 +59,6 @@ for name in [
     "shock",
     "recheck",
     "pass",
-    "drive",
 ]:
     a, b = (shots[name][key] for key in ["start", "end"])
     inside += np.clip((t - a + 0.05) * 10, 0, 1) - np.clip((t - b + 0.05) * 10, 0, 1)

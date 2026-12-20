@@ -1,6 +1,5 @@
 """Compile the approved script and current WAVs into one clock, in centiseconds."""
 
-import hashlib
 import json
 import wave
 from itertools import pairwise
@@ -60,25 +59,6 @@ def read(line):
         return x
 
 
-raw = {int(l["n"]): read(l) for l in lines}
-
-
-# The supplied 350 ms take is just a breath. Repair ONLY this exact set
-# of files. A new take automatically takes precedence.
-def signature():
-    return hashlib.sha256(b"".join(raw[n].tobytes() for n in (1, 4, 6))).hexdigest()
-
-
-repair = (
-    signature() == "2f468549d42fb6e519d04696fd42e81300a9ed4a0ac7fd78272809372e11f715"
-)
-
-
-def join(a, b):
-    w = np.linspace(0, 1, 240)
-    return np.concatenate([a[:-240], a[-240:] * (1 - w) + b[:240] * w, b[240:]])
-
-
 def write(path, obj):
     Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
 
@@ -95,17 +75,14 @@ for line, spec in zip(lines, readings, strict=True):
         3:5
     ] == [f" {person} ", f" {text} "]
     assert word in text
-    x = raw[n].astype(float) / 32768
-    if n == 4 and repair:
-        a, b = (raw[i].astype(float) / 32768 for i in [1, 6])
-        x = join(
-            join(a[161 * 240 : 205 * 240], b[129 * 240 : 151 * 240] * 0.88),
-            a[244 * 240 :],
-        )
+    x = read(line).astype(float) / 32768
     x = np.pad(x, (0, (-len(x)) % 240))
     power = np.sqrt(np.mean(x.reshape(-1, 240) ** 2, axis=1))
     live = np.flatnonzero(power > 10 ** (-45 / 20))
     a, b = int(live[0]), int(live[-1]) + 1
+    if n == 4:
+        # Retain the entire new take, including its quiet release.
+        a, b = 0, len(power)
     data = x[a * 240 : b * 240].copy()
     data[:48] *= np.linspace(0, 1, 48)
     data[-48:] *= np.linspace(1, 0, 48)
@@ -119,6 +96,7 @@ for line, spec in zip(lines, readings, strict=True):
     pos = np.cumsum(v > 0.0057) / max(1, np.sum(v > 0.0057))
     rows[n] = {
         "who": who,
+        "file": line["file"],
         "text": text,
         "highlight": word,
         "trim": [a, b],
@@ -174,14 +152,13 @@ scenes = [
     "loop",
 ]
 inserts = {
-    2: [("mirror", 0.33), ("return", 0.6)],
-    5: [("slow", 0.43)],
+    2: [("mirror", 0.38), ("return", 0.55)],
+    5: [("slow", 0.78)],
     6: [("smirk", 0.55)],
     10: [("flash", 0.48)],
     14: [("phone", 0.4)],
     15: [("loss", 0.43), ("despair", 0.72)],
     16: [("merge", 0.32)],
-    17: [("drive", 0.81)],
     18: [("admit", 0.49)],
     22: [("regret", 0.42)],
 }
@@ -207,7 +184,7 @@ for n, name in enumerate(scenes, 1):
     start = cursor
     if n in rows:
         row = rows[n]
-        a = start + ({1: 20, 4: 17, 9: 0, 14: 13, 16: 15}.get(n, 11))
+        a = start + ({1: 20, 4: 15, 9: 0, 14: 13, 16: 15}.get(n, 11))
         b = a + row["length"]
         cursor = b + (12 if n != 22 else 6)
         timing.append(
@@ -218,7 +195,7 @@ for n, name in enumerate(scenes, 1):
                 "trim": row["trim"],
                 "start": a / 100,
                 "end": b / 100,
-                "spliced": n == 4 and repair,
+                "file": row["file"],
             }
         )
         mouth.update(

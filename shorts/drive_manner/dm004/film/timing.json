@@ -132,6 +132,18 @@
     "file": "lines/15_kanamori.wav"
   },
   {
+    "n": "15b",
+    "who": "kanamori",
+    "text": "高級車の修理代、いくらすんだよ…",
+    "trim": [
+      0,
+      408
+    ],
+    "start": 39.44,
+    "end": 43.52,
+    "file": "lines/15b_kanamori.wav"
+  },
+  {
     "n": 16,
     "who": "minase",
     "text": "ありがとうございます！",
@@ -139,8 +151,8 @@
       6,
       132
     ],
-    "start": 39.48,
-    "end": 40.74,
+    "start": 43.79,
+    "end": 45.05,
     "file": "lines/16_minase.wav"
   },
   {
@@ -151,8 +163,8 @@
       6,
       207
     ],
-    "start": 40.97,
-    "end": 42.98,
+    "start": 45.28,
+    "end": 47.29,
     "file": "lines/17_minase.wav"
   },
   {
@@ -163,8 +175,8 @@
       0,
       161
     ],
-    "start": 43.21,
-    "end": 44.82,
+    "start": 47.52,
+    "end": 49.13,
     "file": "lines/19_police.wav"
   },
   {
@@ -175,8 +187,8 @@
       0,
       203
     ],
-    "start": 45.05,
-    "end": 47.08,
+    "start": 49.36,
+    "end": 51.39,
     "file": "lines/20_kanamori.wav"
   },
   {
@@ -187,8 +199,8 @@
       6,
       118
     ],
-    "start": 47.31,
-    "end": 48.43,
+    "start": 51.62,
+    "end": 52.74,
     "file": "lines/21_police.wav"
   },
   {
@@ -199,8 +211,8 @@
       1,
       240
     ],
-    "start": 48.66,
-    "end": 51.05,
+    "start": 52.97,
+    "end": 55.36,
     "file": "lines/22_kanamori.wav"
   }
 ]

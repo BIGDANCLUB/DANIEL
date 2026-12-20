@@ -20,7 +20,7 @@ export function action(q, shot, cards) {
     if (n === 2) time = 0.74 + 0.15 * v
     if (n === 3) {
       time = 0.89 + 3.5 * v
-      front = 4.6 * v
+      front = -1.25 * v
       main = ramp = 2 * v
     }
     if (n >= 4 && n <= 6) {
@@ -40,7 +40,6 @@ export function action(q, shot, cards) {
               : 6.81 + 0.57 * v
       main = 44
       ramp = 16
-      front = 44
     }
     if (n >= 11 && n < 23) {
       time =
@@ -55,7 +54,6 @@ export function action(q, shot, cards) {
               : 9
       main = 7
       ramp = 16
-      front = 44
     }
     let s = n >= 11 && n < 23 ? q.cleared(time) : q.sample(time)
     if (n === 11) {
@@ -77,12 +75,10 @@ export function action(q, shot, cards) {
       s.kei = { ...q.sample(6).kei, signal: 'off' }
       const wait = q.sample(3.75)
       s.give = wait.give
-      s.following = wait.following
       s.ramp = q.sample(6).ramp
       if (n === 10) {
         const d = 0.94 * (1 - Math.min(1, v * 1.8)) ** 2
         s.give.z -= d
-        s.following -= d
       }
     }
     if (n === 3) {
@@ -90,10 +86,9 @@ export function action(q, shot, cards) {
       // Arrive at the tracking shot with the same gap to the sedan.
       s.van.z -= 2.3 * v * v
       s.lead = q.sample(0.89 + 4.98 * v).lead
-      s.ahead = s.lead.z - 3.04
     }
     if (n === 23) {
-      // Same aerial, empty slot in the queue, mint car already on the main lane.
+      // Same aerial, accident vehicles out of the queue, mint car already on the main lane.
       s.kei.x = 1.75
       s.kei.z = -8.3 + 1.5 * u
       s.kei.yaw = 0
@@ -104,8 +99,6 @@ export function action(q, shot, cards) {
       s.roadside = true
       s.damage = 1
       s.lead = q.sample(5.85).lead
-      s.lead.z = 6.8 + 1.58 * u
-      s.ahead = s.lead.z - 3.04
     }
     for (const k of ['van', 'sedan']) {
       s[k].z += main
@@ -116,17 +109,30 @@ export function action(q, shot, cards) {
       s[k].distance += ramp
     }
     s.lead.z += front
-    s.lead.distance += front
-    s.passing += n === 23 ? 0 : n >= 7 && n <= 15 ? 44 + (t - shot.stop.start) * 0.76 : main
-    s.ahead += front
-    s.following += ramp
+    // Keep the blue wagon and its whole queue together as the view cuts
+    // downstream to the accident, then back to the merge point.
+    if (n >= 7 && n <= 10) {
+      s.give.z += 32
+      s.lead.z = s.sedan.z + 7.3 + Math.max(0, time - 5) * 0.38
+    } else if (n >= 11 && n <= 22) {
+      s.give.z = s.kei.z - 6.5
+      s.lead.z = s.kei.z + 6.2
+    } else if (n === 23) {
+      s.give.z = s.kei.z - 6.8
+      s.lead.z = s.kei.z + 6.6
+    }
+    s.ahead = s.lead.z - 3.04
+    s.following = s.give.z + 17.69
+    s.give.distance = s.following
+    s.lead.distance = s.ahead
+    // Each street view needs coverage all the way to both edges, even
+    // after the time jump while the drivers move behind the guardrail.
+    const station = n <= 6 || n === 23 ? 0 : n <= 10 ? 34 : 42
+    s.passing = n <= 6 ? s.passing + main : station + 1.32 * (t - cut.sceneStart)
+    s.opposing = 2.4 * (t - cut.sceneStart) - station
     s.ramp += ramp
     // The next car waits on the taper, even while the mint car pulls away.
     if (n >= 16 && n < 23) s.ramp = 23.15 + 4.7 * (n === 16 ? v : 1)
-    if (n >= 11 && n <= 15) {
-      s.lead.z += 7
-      s.ahead += 7
-    }
 
     if (n === 23 || n === 1 || (n >= 7 && n !== 16)) s.kei.signal = 'off'
     s.kei.phase = t - (n === 16 ? shot.recheck.start : shot.check.start)
@@ -137,7 +143,6 @@ export function action(q, shot, cards) {
         s[k].phase = t - shot.warn.start
         if (n >= 12) s[k].brake = false
       }
-    if (n >= 11 && n < 23) s.opposing += 9 * (t - shot.park.start)
     const touch = n === 8 && Math.abs(t - hit) < 1e-6
     if (touch && Math.abs(s.sedan.z - s.van.z - contactSpan) > 1e-6) throw Error('Contact')
     return { s, n, name, t, u, v, touch, edge: 3.5 + widening(q.layout, s.kei.z) }

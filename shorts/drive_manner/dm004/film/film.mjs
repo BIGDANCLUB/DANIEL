@@ -1,3 +1,4 @@
+import { queues } from './traffic.mjs'
 import { fitCabin } from './cabin.mjs'
 import { audit } from './audit.mjs'
 import * as T from 'three'
@@ -23,12 +24,13 @@ export async function build(w, fps) {
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(50, w / H, 0.014, 190)
   const [q, light, mouth, shots, cards] = await Promise.all([
-    createSet({ luxury: true, withOfficer: true, distant: false }),
+    createSet({ luxury: true, withOfficer: true, distant: true }),
     daylight(scene, r, w === 1080 ? 1536 : 768),
     json('.work/mouth.json'),
     json('shots.json'),
     json('captions.json'),
   ])
+  await queues(q)
   const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
   const sample = action(q, shot, cards)
   const actors = cast(q, mouth, shot)
@@ -132,6 +134,10 @@ export async function build(w, fps) {
     if (!init && fresh && t > first) draw(cut, first, true)
     const lamps = q.pose(s, { pov })
     actors.pose(a)
+    // The exit camera looks through the near lane towards the open door.
+    // Exclude foreground traffic between the lens and the shoulder.
+    for (const { car, lane } of q.flows)
+      car.visible = name !== 'exit' || lane !== 'ahead'
     for (const k of ['van', 'sedan', 'kei', 'give', 'lead']) q[k].visible = true
     if ((n >= 12 && n <= 15) || (n >= 18 && n <= 22)) q.kei.visible = false
     if (n === 3 || n === 1 || n === 23 || name === 'merge') {

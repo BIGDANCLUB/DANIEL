@@ -24,6 +24,7 @@ readings = """合流？ ごうりゅう/いれるかよ
 見てません みみてませんでした
 追突 ついとつしました
 また傷 うそだろ/またきずが
+修理代 こうきゅうしゃのしゅうりだい/いくらすんだよ
 ありがとう ありがとうございます
 交互 いちだいずつこうごにね
 車間 しゃかんつめすぎでしたね
@@ -73,16 +74,19 @@ for line, spec in zip(lines, readings, strict=True):
     who = line["who"]
     person = {"kanamori": "金森", "minase": "水無瀬", "police": "警察官", "kowamote": "こわもての男"}[who]
     text = line["text"]
-    assert next(x for x in script.splitlines() if x.startswith(f"| {n} |")).split("|")[
-        3:5
-    ] == [f" {person} ", f" {text} "]
+    if n == "15b":
+        assert who == "kanamori" and f"「{text}」" in script.split("## v2.2")[1]
+    else:
+        assert next(x for x in script.splitlines() if x.startswith(f"| {n} |")).split("|")[
+            3:5
+        ] == [f" {person} ", f" {text} "]
     assert word in text
     x = read(line).astype(float) / 32768
     x = np.pad(x, (0, (-len(x)) % 240))
     power = np.sqrt(np.mean(x.reshape(-1, 240) ** 2, axis=1))
     live = np.flatnonzero(power > 10 ** (-45 / 20))
     a, b = int(live[0]), int(live[-1]) + 1
-    if n == 4:
+    if n in (4, "15b"):
         # Retain the entire new take, including its quiet release.
         a, b = 0, len(power)
     data = x[a * 240 : b * 240].copy()
@@ -113,7 +117,7 @@ for line, spec in zip(lines, readings, strict=True):
         ],
     }
     if b - a > 246:
-        ratio = {1: 0.57, 15: 0.48}[n]
+        ratio = {1: 0.57, 15: 0.48, "15b": 0.5}[n]
         target = int((b - a) * ratio)
         pauses = [
             int(i + j) // 2 - a
@@ -122,7 +126,7 @@ for line, spec in zip(lines, readings, strict=True):
         ]
         rows[n]["split"] = min(pauses, key=lambda x: abs(x - target), default=target)
 np.savez(work / "voices.npz", *samples)
-assert list(rows) == [1, 2, 4, 5, 6, 9, "13a", "13b", "13c", 14, 15, 16, 17, 19, 20, 21, 22]
+assert list(rows) == [1, 2, 4, 5, 6, 9, "13a", "13b", "13c", 14, 15, "15b", 16, 17, 19, 20, 21, 22]
 notes = {
     3: ("渋滞時は先頭で／1台ずつ交互に（ファスナー合流）", 269),
     7: ("前の車が停止", 159),
@@ -151,6 +155,7 @@ scenes = [
     "attention",
     "call",
     "dent",
+    "scratch",
     "recheck",
     "pass",
     "cop",
@@ -168,6 +173,7 @@ inserts = {
     "13c": [("confess", 0.48)],
     14: [("phone", 0.4)],
     15: [("scuff", 0.21), ("loss", 0.43), ("despair", 0.72)],
+    "15b": [("pale", 0.33)],
     16: [("merge", 0.32)],
     17: [("shoulder", 0.61)],
     22: [("regret", 0.42)],
@@ -190,7 +196,7 @@ def card(n, art, cap, a, b, highlight=""):
 
 
 cursor = 0
-order = [*range(1, 14), "13a", "13b", "13c", *range(14, 18), *range(19, 24)]
+order = [*range(1, 14), "13a", "13b", "13c", 14, 15, "15b", 16, 17, *range(19, 24)]
 for n, name in zip(order, scenes, strict=True):
     start = cursor
     if n in rows:
@@ -214,7 +220,7 @@ for n, name in zip(order, scenes, strict=True):
         )
         cap = row["text"]
         if "split" in row:
-            prefix = {1: "合流？", 15: "ウソだろ、"}[n]
+            prefix = {1: "合流？", 15: "ウソだろ、", "15b": "高級車の修理代、"}[n]
             assert cap.startswith(prefix)
             cut = a + row["split"]
             card(n, f"talk{n}a", prefix, a, cut, row["highlight"])

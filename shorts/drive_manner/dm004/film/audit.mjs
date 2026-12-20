@@ -73,6 +73,45 @@ function checkView(q, actors, a) {
           )
         }
   }
+  // Project bumper intervals from the two through lanes. The gap for the
+  // mint car is allowed only in the near lane at the point of the merge.
+  const lanes = { left: [], right: [] }
+  function add(lane, car, length = car.getObjectByName('World').userData.size[2]) {
+    const ends = [-1, 1].map((sign) => {
+      const p = car.localToWorld(new T.Vector3(0, 0.8, (sign * length) / 2)).project(cam)
+      invariant(car.visible && Math.abs(p.x * zoom) < 1 && p.z < 1, 'Traffic outside view', a.t)
+      return cy - (p.y * zoom) / 2
+    })
+    lanes[lane].push(ends)
+  }
+  for (const { car, lane } of q.flows) {
+    if (car.position.z < -12 || car.position.z > 100) continue
+    if (lane === 'passing') add('right', car)
+    if (lane === 'ahead' || lane === 'following') add('left', car)
+  }
+  add('left', q.lead)
+  add('left', q.give)
+  if (q.kei.position.x < 3.5) add('left', q.kei, 3.4)
+  const counts = {}
+  for (const [lane, ranges] of Object.entries(lanes)) {
+    let last = 0.13,
+      gap = 0,
+      cars = 0
+    for (const [bottom, top] of ranges.sort((a, b) => a[1] - b[1])) {
+      if (top >= 1 || bottom < 0.13) continue
+      gap = Math.max(gap, top - last)
+      last = Math.max(last, bottom)
+      cars++
+    }
+    gap = Math.max(gap, 1 - last)
+    invariant(
+      cars >= 7 && gap < (lane === 'right' ? 0.065 : 0.15),
+      'Empty lane ' + lane + ' ' + cars + ' ' + gap,
+      a.t,
+    )
+    counts[lane] = cars
+  }
+  return counts
 }
 
 const invariant = (ok, msg, t) => {
@@ -99,16 +138,26 @@ function lips(root, kanamori = false) {
 export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
   const { K, M, D, P } = actors
   const count = Math.round(shots.at(-1).end * fps)
-  const gates = { kanamori: lips(K, true), minase: lips(M), police: lips(P), kowamote: lips(q.kowamote.actor) }
+  const gates = {
+    kanamori: lips(K, true),
+    minase: lips(M),
+    police: lips(P),
+    kowamote: lips(q.kowamote.actor),
+  }
   const rests = Object.fromEntries(Object.keys(gates).map((k) => [k, 0]))
   const talking = { ...rests }
   const minaseShots = { check: 0, surprise: 0, recheck: 0, pass: 0 }
-  const replies = { flinch: 0, question: 0, attention: 0, confess: 0 }
+  const replies = { flinch: 0, question: 0, attention: 0, confess: 0, pale: 0 }
   const impacts = []
   const clearanceMm = cabinClearance(q, M)
+  const aerialTraffic = []
   const aerialHazard = { on: 0, off: 0 }
   const sedan = q.drives.sedan.car
-  invariant(sedan.userData.model === 'luxury_sedan' && !q.sedan.getObjectByName('BackgroundDriver'), 'Wrong sedan', 0)
+  invariant(
+    sedan.userData.model === 'luxury_sedan' && !q.sedan.getObjectByName('BackgroundDriver'),
+    'Wrong sedan',
+    0,
+  )
   const scratch = q.sedan.getObjectByName('RearScuff')
   const acting = { door: 0, lowerGlasses: 0, brake: 0, scuff: 0 }
   let parked
@@ -158,7 +207,7 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
       )
     }
     if (cut.name === 'merge') {
-      checkView(q, actors, a)
+      aerialTraffic.push(checkView(q, actors, a))
       aerialHazard[lit.van.left ? 'on' : 'off']++
     }
     if (cut.name in minaseShots) {
@@ -182,8 +231,11 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
       acting.lowerGlasses = Math.max(lower, acting.lowerGlasses)
     }
     if (n === 7 && lit.sedan.brake) acting.brake++
-    invariant(scratch.visible === (s.damage > 0), 'Rear damage', t)
+    invariant(scratch.visible === s.damage > 0, 'Rear damage', t)
     if (cut.name === 'scuff' && scratch.visible) acting.scuff++
+    if (cut.name === 'scratch') invariant(scratch.visible, 'Missing scratch', t)
+    if (cut.name === 'pale' && a.u > 0.35) invariant(actors.pallor.value > 0.7, 'Missing pallor', t)
+    else if (cut.name !== 'pale') invariant(actors.pallor.value === 0, 'Pallor outside #15b', t)
     if (n >= 13 && n <= 17 && cut.name !== 'exit') {
       invariant(D.visible && driver.actor.parent === D && !driver.seat.visible, 'Sedan driver', t)
     }
@@ -240,14 +292,27 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
   )
   invariant(aerialHazard.on && aerialHazard.off, 'Missing hazard phase', count)
   invariant(passed && flash && turns && impacts.length === 1 && endGap < firstGap, 'Continuity', count)
-  invariant(Object.values(replies).every((v) => v > 0), 'Silent reaction shot', count)
-  invariant(acting.door > 1.2 && acting.lowerGlasses > 0.99 && acting.brake && acting.scuff, 'Sedan cues', count)
+  invariant(
+    Object.values(replies).every((v) => v > 0),
+    'Silent reaction shot',
+    count,
+  )
+  invariant(
+    acting.door > 1.2 && acting.lowerGlasses > 0.99 && acting.brake && acting.scuff,
+    'Sedan cues',
+    count,
+  )
   return {
     acting,
     replies,
     castFlags,
     clearanceMm,
     aerialHazard,
+    minCarsInMergeView: {
+      frames: aerialTraffic.length,
+      left: Math.min(...aerialTraffic.map((c) => c.left)),
+      right: Math.min(...aerialTraffic.map((c) => c.right)),
+    },
     count,
     fps,
     sign,

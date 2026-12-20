@@ -47,6 +47,31 @@ export function cast(q, mouth, shot) {
   const bone = (k) => K.getObjectByName(k)
   const kanFace = expressions(K),
     minFace = expressions(M, true)
+  // Cool the face only, leaving the glasses, hair and daylight unchanged.
+  const pallor = { value: 0 }
+  const skin = new Set()
+  K.traverse((o) => {
+    for (const m of [o.material].flat()) {
+      if (!m?.name.includes('skin and goatee') || m.isOutline || skin.has(m)) continue
+      skin.add(m)
+      m.uniforms.pallor = pallor
+      const output = 'gl_FragColor = vec4( col, diffuseColor.a );'
+      const ix = m.fragmentShader.lastIndexOf(output)
+      if (ix < 0) throw Error('Missing face colour output')
+      m.fragmentShader =
+        'uniform float pallor;\n' +
+        m.fragmentShader.slice(0, ix) +
+        `
+        float flesh = smoothstep(0.1,0.48,col.r);
+        vec3 cold = vec3(0.29,0.58,0.85)*dot(col,vec3(.5,.4,.1)) + vec3(.02,.05,.12);
+        float fade = smoothstep(0.43,0.91,vUv.y);
+        col = mix(col, cold, pallor*flesh*(1.0-0.81*fade));
+        ` +
+        m.fragmentShader.slice(ix)
+      m.needsUpdate = true
+    }
+  })
+  if (!skin.size) throw Error('Missing Kanamori skin')
   const cell = phone()
   K.add(cell)
   const lips = (who, t) => {
@@ -94,6 +119,7 @@ export function cast(q, mouth, shot) {
   }
   function pose({ s, n, name, t, u, v }) {
     const outside = s.roadside
+    pallor.value = name === 'pale' ? 0.78 * S(0.02, 0.32, u) : 0
     const exit = name === 'exit'
     verge.visible = outside && n >= 13 && !exit
     ps.visible = P.visible = n >= 19 && n <= 22
@@ -126,10 +152,13 @@ export function cast(q, mouth, shot) {
           ? 0.51 * (1 - S(0, 0.17, v))
           : 0
     const fear = n === 5 ? S(0, 0.09, v) * (1 - 0.28 * S(0.52, 0.88, v)) : 0
+    // Keep the original head tilt and nod at the same point in each line.
+    const mt = n === 16 || n === 17 ? t - (shot.recheck.start - 39.33) : t
+    const nod = 0.024 * sin(10 * mt) + 0.018 * sin(5 * mt)
     M.getObjectByName('head').rotation.set(
-      beat + 0.095 * turn - 0.068 * fear,
+      nod + 0.095 * turn - 0.068 * fear,
       -turn,
-      0.035 + 0.05 * fear + 0.052 * sin(5 * t),
+      0.035 + 0.05 * fear + 0.052 * sin(5 * mt),
     )
     const m = lips('minase', t)
     for (const k in m) m[k] *= n === 5 ? 0.96 : n === 16 ? 0.57 : 0.72
@@ -227,6 +256,18 @@ export function cast(q, mouth, shot) {
           bone(side + 'Hand').rotation.z += sign * 0.085 * snap
         }
       }
+      if (name === 'pale') {
+        const fright = S(0.02, 0.29, u)
+        const shake = fright * (sin(41 * t) + 0.28 * sin(61 * t))
+        face.blink = blink(u, 0.065, 0.73)
+        face.surprised = 0.42 + 0.57 * fright
+        face.sad = 1 - face.surprised
+        face.lookRight = 0.24
+        spine.rotation.set(0.14 - 0.19 * fright, 0, 0.022 * shake)
+        head.rotation.set(0.16 - 0.09 * fright + 0.034 * shake, 0.075, -0.04 + 0.029 * shake)
+        for (const side of ['left', 'right'])
+          bone(side + 'Shoulder').rotation.z += (side === 'left' ? 1 : -1) * (0.14 * fright + 0.055 * shake)
+      }
       if (cell.visible) {
         K.rotation.y = 0
         K.position.set(0, 0, 0)
@@ -237,5 +278,5 @@ export function cast(q, mouth, shot) {
     }
     kanFace(face, w)
   }
-  return { pose, K, M, P, D }
+  return { pose, K, M, P, D, pallor }
 }

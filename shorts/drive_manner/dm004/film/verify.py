@@ -1,5 +1,6 @@
 """Decode the delivered file, check text timing, audio and stream properties."""
 
+import filecmp
 import itertools
 import json
 import re
@@ -17,8 +18,8 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-filename = "dm004_" + ("preview" if fps == 15 else "draft4") + ".mp4"
-film = Path(".work") / filename
+filename = "dm004_" + ("preview" if fps == 15 else "draft5") + ".mp4"
+film = Path(".work") / stage / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
 cards = json.loads(Path("captions.json").read_text())
@@ -73,11 +74,11 @@ if "--check-only" not in sys.argv:
             "+faststart",
             "-metadata",
             "title=合流で 入れない男",
-            ".work/mux.mp4",
+            directory / "mux.mp4",
         ],
         check=True,
     )
-    Path(".work/mux.mp4").replace(film)
+    (directory / "mux.mp4").replace(film)
 
 
 def measure():
@@ -143,7 +144,7 @@ data = subprocess.check_output(
 pcm = np.frombuffer(data, dtype="<f4")
 source = Path("../audio")
 lines = json.loads((source / "lines.json").read_text())
-assert len(lines) == 17
+assert len(lines) == 18
 corr = []
 voice_intervals = []
 for line, take in zip(timing, lines, strict=True):
@@ -153,8 +154,8 @@ for line, take in zip(timing, lines, strict=True):
     lo, hi = line["trim"]
     assert line["file"] == take["file"] and line["text"] == take["text"]
     with wave.open(str(source / take["file"])) as wav:
-        if line["n"] == 4:
-            assert take["file"] == "lines/04_kanamori.wav"
+        if line["n"] in (4, "15b"):
+            assert take["file"] == f"lines/{str(line['n']).zfill(2)}_kanamori.wav"
             assert lo == 0 and hi == (wav.getnframes() + 239) // 240
         wav.setpos(lo * 240)
         original = np.frombuffer(wav.readframes((hi - lo) * 240), "<i2")
@@ -193,6 +194,10 @@ assert [s["n"] for s in shots if s["name"] in ("safe", "stare", "question", "att
     13, "13a", "13b", "13c", 14
 ]
 assert all(s["n"] != 18 for s in shots)
+assert [s["name"] for s in shots if s["n"] == "15b"] == ["scratch", "pale"]
+assert [s["caption"] for s in cards if s["n"] == "15b"] == [
+    "高級車の修理代、", "いくらすんだよ…"
+]
 assert [s["n"] for s in cards if s["art"].startswith("note")] == [
     3,
     7,
@@ -251,7 +256,7 @@ for s in shots:
     )
     overview.add(frame)
     pick.add(frame)
-for n in [2, 5, 7, 8, 9, 10, 13, "13a", "13b", "13c", 15, 16, 17, 21]:
+for n in [2, 5, 7, 8, 9, 10, 13, "13a", "13b", "13c", 15, "15b", 16, 17, 21]:
     for s in shots:
         if s["n"] == n:
             pick.update(
@@ -289,6 +294,7 @@ visible = []
 aerial = {"on": 0, "off": 0}
 shown = {k: 0 for k in templates}
 thumbs = []
+merge_frames = []
 worst = 0.0
 for i in range(count):
     ok, bgr = cap.read()
@@ -314,6 +320,7 @@ for i in range(count):
         shown[k] += 1
     active = shots[np.searchsorted(cuts, t, side="right") - 1]
     if active["name"] == "merge":
+        merge_frames.append((i, 16, Image.fromarray(small[:, :, ::-1])))
         # Sample the two separate rear lamp zones in the encoded picture.
         # Neither region includes the arrow, subtitle, or moving traffic.
         scale = 30 // fps
@@ -347,15 +354,15 @@ assert visible.index(True) / fps == first_voice
 assert max(max(blank), wrap) / fps <= 1.2
 assert min(shown.values()) > 0 and max(shown.values()) / fps <= 2.5
 font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 15)
-prefix = Path("final_v21" if stage == "final" else ".work/preview")
+prefix = Path("final_v22" if stage == "final" else ".work/preview")
 
 
-def contact_sheet(page, path):
-    sheet = Image.new("RGB", (5 * 274, ((len(page) + 4) // 5) * 509), "#18212c")
+def contact_sheet(page, path, columns=5):
+    sheet = Image.new("RGB", (columns * 274, ((len(page) + columns - 1) // columns) * 509), "#18212c")
     draw = ImageDraw.Draw(sheet)
     for j, (f, n, im) in enumerate(page):
-        x = 2 + 274 * (j % 5)
-        y = 509 * (j // 5)
+        x = 2 + 274 * (j % columns)
+        y = 509 * (j // columns)
         draw.text(
             (x + 4, y),
             f"#{str(n).zfill(2)}     {f / fps:05.2f} s      F {f:04}",
@@ -363,7 +370,7 @@ def contact_sheet(page, path):
             font=font,
         )
         sheet.paste(im, (x, y + 26))
-    sheet.save(path, quality=92, subsampling=0)
+    sheet.save(path, quality=89, optimize=True)
 
 
 for i in range(0, len(thumbs), 20):
@@ -373,6 +380,8 @@ assert len(cuts_only) == len(shots)
 contact_sheet(cuts_only, f"{prefix}_contact_all.jpg")
 audit = json.loads((directory / "stage.json").read_text())
 assert aerial == audit["aerialHazard"], aerial
+assert len(merge_frames) == audit["minCarsInMergeView"]["frames"]
+contact_sheet(merge_frames, f"{prefix}_merge.jpg", columns=8)
 assert (audit["fps"], audit["count"]) == (fps, count)
 assert audit["impacts"] == [c["start"] for c in cards if c["n"] == 8]
 assert all(audit["rests"].values()) and all(audit["talking"].values())
@@ -411,6 +420,8 @@ Path(f"{prefix}_checks.json").write_text(
     json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
 )
 out = Path("/home/user/out/drive_manner") / filename
-shutil.copyfile(film, out.with_suffix(".mp4.part"))
-out.with_suffix(".mp4.part").replace(out)
+# A repeat check of the same master should not need another full-size copy.
+if not out.is_file() or not filecmp.cmp(film, out, shallow=False):
+    shutil.copyfile(film, out.with_suffix(".mp4.part"))
+    out.with_suffix(".mp4.part").replace(out)
 print(out, summary)

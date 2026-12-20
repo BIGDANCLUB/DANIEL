@@ -29,6 +29,9 @@ build(){
     echo "$key" > "$dir/key"
     node render.cjs "$mode" | tee -a ".work/$mode.log"
     python3 verify.py "$mode"
+    if [[ "$mode" == final && -f /home/user/out/drive_manner/dm004_draft4.mp4 ]]; then
+        python3 compare_belt.py
+    fi
 }
 case "${1:-all}" in
     preview|final) build "$1";;

@@ -81,6 +81,10 @@ export function camera(q, actors, { name, u }) {
       return local(van, [0.96, 0.466, 3.22], [0.57, 0.285, 2.446], 40, 3.8, 0.52, [], 1 + 0.18 * u)
     case 'scuff':
       return local(q.sedan, [-0.64, 0.49, -3.2], [-0.36, 0.38, -2.46], 38, 3.8, 0.56, [], 1 + 0.12 * u)
+    case 'scratch':
+      return local(q.sedan, [-1.07, 0.54, -3.44], [-0.37, 0.375, -2.46], 39, 4, 0.55, [], 1 + 0.34 * u)
+    case 'pale':
+      return portrait([8.32, 1.65, 50.42], [8.14, 1.49, 49.33], 40, [K], 1 + 0.155 * u)
     case 'loss':
       return portrait([9.44, 1.86, 51.04], [8.12, 1.39, 49.46], 44)
     case 'despair':

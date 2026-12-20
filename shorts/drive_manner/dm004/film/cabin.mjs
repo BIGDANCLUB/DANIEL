@@ -20,6 +20,50 @@ const fit = [
   [136, 98, 68, 0.69, -0.51],
   [235, 3, 44, 0.69, -0.72],
 ]
+// Apply the pressure in seated coordinates to the knit and its outline.
+// Keep the full strap width supported, blending out towards the side seams.
+function pressure(y) {
+  return T.MathUtils.smoothstep(y, 173, 254) * (1 - T.MathUtils.smoothstep(y, 285, 354))
+}
+
+function tailor(actor, belt) {
+  const local = belt.matrixWorld.clone().invert()
+  actor.traverse((o) => {
+    if (!o.isSkinnedMesh || !o.name.startsWith('12__Rib_knit')) return
+    const g = o.geometry
+    const { position, skinIndex, skinWeight } = g.attributes
+    const toBelt = local.clone().multiply(o.matrixWorld)
+    const shade = g.attributes.color
+    o.skeleton.update()
+    for (let i = 0; i < position.count; i++) {
+      const p = o.getVertexPosition(i, new T.Vector3()).applyMatrix4(toBelt).multiplyScalar(1000)
+      const weight = pressure(p.y) * T.MathUtils.smoothstep(p.z, 45, 93)
+      if (!weight) continue
+      const d = Math.abs(p.x + (p.y - 278) * 0.75) * 0.8
+      const valley = 1 - T.MathUtils.smoothstep(d, 20, 49)
+      const ridge = Math.exp(-(((d - 53) / 24) ** 2))
+      const dz = weight * (0.006 * ridge - 0.021 * valley)
+      const factor = 1 - weight * (0.68 * valley - 0.095 * ridge)
+      shade.setXYZ(i, factor * shade.getX(i), factor * shade.getY(i), factor * shade.getZ(i))
+      // Transform the offset back through this vertex's weighted skin matrix.
+      const skin = new T.Matrix4().multiplyScalar(0)
+      for (let j = 0; j < 4; j++) {
+        const index = skinIndex.getComponent(i, j)
+        const w = skinWeight.getComponent(i, j)
+        if (!w) continue
+        for (let k = 0; k < 16; k++) skin.elements[k] += w * o.skeleton.boneMatrices[index * 16 + k]
+      }
+      skin.premultiply(o.bindMatrixInverse).premultiply(toBelt).multiply(o.bindMatrix)
+      const delta = new T.Vector3(0, 0, dz).applyMatrix3(new T.Matrix3().setFromMatrix4(skin).invert())
+      const vertex = new T.Vector3().fromBufferAttribute(position, i).add(delta)
+      position.setXYZ(i, vertex.x, vertex.y, vertex.z)
+    }
+    position.needsUpdate = true
+    g.computeVertexNormals()
+    shade.needsUpdate = true
+  })
+}
+
 function strapEdges() {
   const curve = (get) => new T.CatmullRomCurve3(fit.map(get), false, 'catmullrom')
   const seam = curve(([x, y, z]) => new T.Vector3(x, y, z).multiplyScalar(0.001))
@@ -29,7 +73,11 @@ function strapEdges() {
     const u = i / 224,
       p = seam.getPoint(u),
       across = roll.getPoint(u).normalize()
-    for (const side of [0, 1]) edges[side].push(p.clone().addScaledVector(across, side ? 0.0195 : -0.0195))
+    for (const side of [0, 1]) {
+      const edge = p.clone().addScaledVector(across, side ? 0.0195 : -0.0195)
+      edge.z -= 0.018 * pressure(edge.y * 1000)
+      edges[side].push(edge)
+    }
   }
   return edges
 }
@@ -95,6 +143,7 @@ function wheel(q) {
 }
 export function fitCabin(q) {
   portraitLight(q.people.minase.actor)
+  tailor(q.people.minase.actor, q.people.minase.seat.children[1])
   webbing(q.people.minase.seat.children[1])
   wheel(q)
 }

@@ -224,83 +224,99 @@
     "sceneEnd": 39.33
   },
   {
+    "n": "15b",
+    "name": "scratch",
+    "start": 39.33,
+    "end": 40.75,
+    "sceneStart": 39.33,
+    "sceneEnd": 43.64
+  },
+  {
+    "n": "15b",
+    "name": "pale",
+    "start": 40.75,
+    "end": 43.64,
+    "sceneStart": 39.33,
+    "sceneEnd": 43.64
+  },
+  {
     "n": 16,
     "name": "recheck",
-    "start": 39.33,
-    "end": 39.82,
-    "sceneStart": 39.33,
-    "sceneEnd": 40.86
+    "start": 43.64,
+    "end": 44.13,
+    "sceneStart": 43.64,
+    "sceneEnd": 45.17
   },
   {
     "n": 16,
     "name": "merge",
-    "start": 39.82,
-    "end": 40.86,
-    "sceneStart": 39.33,
-    "sceneEnd": 40.86
+    "start": 44.13,
+    "end": 45.17,
+    "sceneStart": 43.64,
+    "sceneEnd": 45.17
   },
   {
     "n": 17,
     "name": "pass",
-    "start": 40.86,
-    "end": 42.23,
-    "sceneStart": 40.86,
-    "sceneEnd": 43.1
+    "start": 45.17,
+    "end": 46.54,
+    "sceneStart": 45.17,
+    "sceneEnd": 47.41
   },
   {
     "n": 17,
     "name": "shoulder",
-    "start": 42.23,
-    "end": 43.1,
-    "sceneStart": 40.86,
-    "sceneEnd": 43.1
+    "start": 46.54,
+    "end": 47.41,
+    "sceneStart": 45.17,
+    "sceneEnd": 47.41
   },
   {
     "n": 19,
     "name": "cop",
-    "start": 43.1,
-    "end": 44.94,
-    "sceneStart": 43.1,
-    "sceneEnd": 44.94
+    "start": 47.41,
+    "end": 49.25,
+    "sceneStart": 47.41,
+    "sceneEnd": 49.25
   },
   {
     "n": 20,
     "name": "excuse",
-    "start": 44.94,
-    "end": 47.2,
-    "sceneStart": 44.94,
-    "sceneEnd": 47.2
+    "start": 49.25,
+    "end": 51.51,
+    "sceneStart": 49.25,
+    "sceneEnd": 51.51
   },
   {
     "n": 21,
     "name": "firm",
-    "start": 47.2,
-    "end": 48.55,
-    "sceneStart": 47.2,
-    "sceneEnd": 48.55
+    "start": 51.51,
+    "end": 52.86,
+    "sceneStart": 51.51,
+    "sceneEnd": 52.86
   },
   {
     "n": 22,
     "name": "drop",
-    "start": 48.55,
-    "end": 49.63,
-    "sceneStart": 48.55,
-    "sceneEnd": 51.11
+    "start": 52.86,
+    "end": 53.94,
+    "sceneStart": 52.86,
+    "sceneEnd": 55.42
   },
   {
     "n": 22,
     "name": "regret",
-    "start": 49.63,
-    "end": 51.11,
-    "sceneStart": 48.55,
-    "sceneEnd": 51.11
+    "start": 53.94,
+    "end": 55.42,
+    "sceneStart": 52.86,
+    "sceneEnd": 55.42
   },
   {
     "n": 23,
     "name": "loop",
-    "start": 51.11,
-    "end": 52.0,
-    "sceneStart": 51.11,
-    "sceneEnd": 52.0
+    "start": 55.42,
+    "end": 56.4,
+    "sceneStart": 55.42,
+    "sceneEnd": 56.4
   }
 ]

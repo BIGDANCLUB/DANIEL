@@ -1,0 +1,172 @@
+{
+  "duration": 56.4,
+  "frames": 1692,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cuts": 40,
+  "meanCutSec": 1.41,
+  "firstVoice": 0.2,
+  "firstSubtitle": 0.2,
+  "maxBlankSec": 0.9666666666666667,
+  "wrapGapSec": 1.1666666666666667,
+  "longestCardSec": 2.466666666666667,
+  "longestTalkSec": 2.433333333333333,
+  "voiceEnd": 55.36,
+  "tailSec": 1.04,
+  "loopShotSec": 55.43333333333333,
+  "dialogueGapsSec": [
+    0.23,
+    0.23,
+    0.23,
+    0.23,
+    0.23,
+    0.25,
+    0.23,
+    0.23,
+    0.27,
+    0.23,
+    0.23,
+    0.23,
+    0.23,
+    0.23
+  ],
+  "LUFS": -14.0,
+  "truePeakDbTP": -1.9,
+  "silenceCount45dB250ms": 0,
+  "cardFrames": {
+    "talk1a": 46,
+    "talk1b": 33,
+    "talk2": 43,
+    "note3": 74,
+    "talk4": 44,
+    "talk5": 47,
+    "talk6": 64,
+    "note7": 44,
+    "note8": 16,
+    "talk9": 28,
+    "note10": 60,
+    "note11": 62,
+    "note12": 49,
+    "note13": 74,
+    "talk13a": 48,
+    "talk13b": 62,
+    "talk13c": 63,
+    "talk14": 69,
+    "talk15a": 57,
+    "talk15b": 62,
+    "talk15ba": 61,
+    "talk15bb": 63,
+    "talk16": 40,
+    "talk17": 62,
+    "talk19": 50,
+    "talk20": 63,
+    "talk21": 35,
+    "talk22": 73
+  },
+  "captionMaxMeanError": 8.69,
+  "waveCorrelations": [
+    0.9533,
+    0.9949,
+    0.9628,
+    0.9903,
+    0.9967,
+    0.9967,
+    0.9578,
+    0.9602,
+    0.9838,
+    0.9815,
+    0.9727,
+    0.9947,
+    0.9882,
+    0.965,
+    0.9922,
+    0.9957,
+    0.9922,
+    0.9557
+  ],
+  "encodedAerialHazardFrames": {
+    "on": 15,
+    "off": 17
+  },
+  "stage": {
+    "acting": {
+      "door": 1.2200000000000002,
+      "lowerGlasses": 1,
+      "brake": 35,
+      "scuff": 28
+    },
+    "replies": {
+      "flinch": 14,
+      "question": 33,
+      "attention": 10,
+      "confess": 23,
+      "pale": 70
+    },
+    "castFlags": [
+      {
+        "skin": true,
+        "jaw": true
+      },
+      {
+        "skin": true,
+        "jaw": true
+      },
+      {
+        "skin": true,
+        "jaw": true
+      },
+      {
+        "skin": true,
+        "jaw": true
+      }
+    ],
+    "clearanceMm": {
+      "handsToWheel": 0.874,
+      "strapToTorso": 0.78
+    },
+    "aerialHazard": {
+      "on": 15,
+      "off": 17
+    },
+    "minCarsInMergeView": {
+      "frames": 32,
+      "left": 9,
+      "right": 8
+    },
+    "count": 1692,
+    "fps": 30,
+    "sign": true,
+    "impacts": [
+      15
+    ],
+    "firstGap": 3.2581467141978466,
+    "endGap": 0.980022566924327,
+    "closestVergeX": 7.71,
+    "passed": true,
+    "flash": 32,
+    "turns": 21,
+    "lastSignal": 44.7,
+    "rests": {
+      "kanamori": 1082,
+      "minase": 1543,
+      "police": 167,
+      "kowamote": 1657
+    },
+    "talking": {
+      "kanamori": 551,
+      "minase": 146,
+      "police": 67,
+      "kowamote": 33
+    },
+    "minaseSpeakingFrames": {
+      "check": 38,
+      "surprise": 22,
+      "recheck": 10,
+      "pass": 22
+    }
+  },
+  "contactFrames": 351,
+  "checkedVideoTimestamps": 1692,
+  "consecutiveDuplicateFrames": []
+}

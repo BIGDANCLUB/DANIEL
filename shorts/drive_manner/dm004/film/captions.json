@@ -160,51 +160,67 @@
     "highlight": "また傷"
   },
   {
+    "n": "15b",
+    "art": "talk15ba",
+    "caption": "高級車の修理代、",
+    "start": 39.44,
+    "end": 41.49,
+    "highlight": "修理代"
+  },
+  {
+    "n": "15b",
+    "art": "talk15bb",
+    "caption": "いくらすんだよ…",
+    "start": 41.49,
+    "end": 43.57,
+    "highlight": "修理代"
+  },
+  {
     "n": 16,
     "art": "talk16",
     "caption": "ありがとうございます！",
-    "start": 39.48,
-    "end": 40.8,
+    "start": 43.79,
+    "end": 45.11,
     "highlight": "ありがとう"
   },
   {
     "n": 17,
     "art": "talk17",
     "caption": "1台ずつ、交互にね",
-    "start": 40.97,
-    "end": 43.04,
+    "start": 45.28,
+    "end": 47.35,
     "highlight": "交互"
   },
   {
     "n": 19,
     "art": "talk19",
     "caption": "車間、つめすぎでしたね",
-    "start": 43.21,
-    "end": 44.88,
+    "start": 47.52,
+    "end": 49.19,
     "highlight": "車間"
   },
   {
     "n": 20,
     "art": "talk20",
     "caption": "入れたくなかっただけで…",
-    "start": 45.05,
-    "end": 47.14,
+    "start": 49.36,
+    "end": 51.45,
     "highlight": "入れたく"
   },
   {
     "n": 21,
     "art": "talk21",
     "caption": "よそ見も危険です",
-    "start": 47.31,
-    "end": 48.49,
+    "start": 51.62,
+    "end": 52.8,
     "highlight": "よそ見"
   },
   {
     "n": 22,
     "art": "talk22",
     "caption": "車間、あけときゃ…",
-    "start": 48.66,
-    "end": 51.11,
+    "start": 52.97,
+    "end": 55.42,
     "highlight": "車間"
   }
 ]

@@ -65,7 +65,8 @@ def make(cfg_path, only=None):
         band_png(c["cap"], png)
         out = os.path.join(out_dir, f"{tag}_{k:02d}_{c['name']}.mp4")
         ins = ["-ss", f"{a}", "-t", f"{dur}", "-i", src, "-i", png, "-f", "lavfi", "-t", f"{dur}", "-i", "anullsrc=r=44100:cl=stereo"]
-        fl = [f"[0:v]crop=iw:{cfg.CROP_H}:0:0,fps=30,split[v1][v2]",
+        top = getattr(cfg, "CROP_TOP", 0)   # 上に画面収録のボタンなどが写っているときに切る高さ（12/20）
+        fl = [f"[0:v]crop=iw:{cfg.CROP_H - top}:0:{top},fps=30,split[v1][v2]",
               f"[v1]scale={W}:{vh}:force_original_aspect_ratio=increase,crop={W}:{vh},gblur=sigma=28,eq=brightness=-0.12[bg]",
               f"[v2]scale=-2:{vh}:flags=lanczos[fg]",
               f"[bg][fg]overlay=(W-w)/2:0[vv]",

@@ -1,0 +1,20 @@
+{
+  "traffic": {
+    "vehicles": 94,
+    "samples": 1249,
+    "hz": 48,
+    "minSeparationM": 0.6081,
+    "names": [
+      "van",
+      "kei"
+    ],
+    "atSeconds": 10.729,
+    "railClearanceM": 0.1,
+    "closestToRail": "van",
+    "maxSteeringDeg": 17.272,
+    "impactSpeedKmh": 4.5
+  },
+  "driver": true,
+  "verge": true,
+  "noThanks": true
+}

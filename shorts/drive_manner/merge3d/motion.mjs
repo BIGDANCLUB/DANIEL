@@ -56,12 +56,13 @@ const vanX = 1.75 - lateral / 2,
   sedanX = 1.75 + lateral / 2
 const pullVan = path(vanX, 5.05, 23, 44, 1.465, 3)
 const pullSedan = path(sedanX, 5.05, 26, 46, 1.392, 2.823)
+const pullLuxury = path(sedanX, 5.05, 26, 46, 1.458, 3.129)
 const firstIn = path(5.25, 1.75, 3.5, 15, 1.217, 2.459)
 const secondIn = path(5.25, 1.75, -0.96, 10.52, 1.161, 2.189)
 const initialVanZ = -impact * approachSpeed - 0.98 * 3.2
 const keiStart = -8.81
 
-export function sample(seconds, { thanks: showThanks = true } = {}) {
+export function sample(seconds, { luxury = false, thanks: showThanks = !luxury } = {}) {
   if (!Number.isFinite(seconds)) throw TypeError('Expected seconds')
   const t = Math.max(0, seconds)
   const dt = t - impact
@@ -79,7 +80,7 @@ export function sample(seconds, { thanks: showThanks = true } = {}) {
     push +
     50.7 * move(t, 7.45, 9.25, 21.3, 23.2)
   const van = pullVan(vanZ),
-    sedan = pullSedan(sedanZ)
+    sedan = (luxury ? pullLuxury : pullSedan)(sedanZ)
   van.distance -= initialVanZ
   sedan.distance -= contactSpan - 1.28 * (brake + 0.32)
   const keiZ =

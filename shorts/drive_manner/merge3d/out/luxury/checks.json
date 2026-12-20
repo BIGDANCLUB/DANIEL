@@ -1,0 +1,44 @@
+{
+  "lampCircuits": {
+    "left": 5,
+    "right": 5,
+    "brake": 5
+  },
+  "on": {
+    "brake": true,
+    "left": true,
+    "right": true
+  },
+  "off": {
+    "brake": true,
+    "left": false,
+    "right": false
+  },
+  "contactTest": {
+    "measurements": [
+      {
+        "weight": 0,
+        "clearanceMm": 0.3707
+      },
+      {
+        "weight": 0.25,
+        "clearanceMm": 0.3707
+      },
+      {
+        "weight": 0.5,
+        "clearanceMm": 0.3707
+      },
+      {
+        "weight": 0.75,
+        "clearanceMm": 0.3707
+      },
+      {
+        "weight": 1,
+        "clearanceMm": 0.3708
+      }
+    ],
+    "changedVertices": 14488,
+    "maxDepthMm": 37.362,
+    "restored": true
+  }
+}

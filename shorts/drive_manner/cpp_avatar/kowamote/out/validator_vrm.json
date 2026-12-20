@@ -4,7 +4,7 @@
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
-    "numInfos": 4,
+    "numInfos": 3,
     "numHints": 0,
     "messages": [
       {
@@ -24,12 +24,6 @@
         "message": "This object may be unused.",
         "severity": 2,
         "pointer": "/images/2"
-      },
-      {
-        "code": "UNUSED_OBJECT",
-        "message": "This object may be unused.",
-        "severity": 2,
-        "pointer": "/materials/3"
       }
     ],
     "truncated": false
@@ -47,7 +41,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 12139788
+        "byteLength": 13130108
       },
       {
         "pointer": "/images/0",
@@ -95,9 +89,9 @@
     "hasSkins": true,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 48,
-    "totalVertexCount": 196184,
-    "totalTriangleCount": 348198,
+    "drawCallCount": 49,
+    "totalVertexCount": 214190,
+    "totalTriangleCount": 380622,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 6

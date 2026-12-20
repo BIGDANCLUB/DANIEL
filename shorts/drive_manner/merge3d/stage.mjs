@@ -76,7 +76,7 @@ function groupTraffic(distant) {
 }
 
 async function hero(type) {
-  const root = finish(await load('../cars3d/out/' + type))
+  const root = finish(type === 'luxury_sedan' ? await part(type) : await load('../cars3d/out/' + type))
   const drive = controls(root)
   const {
     size_m: [w, , d],
@@ -115,13 +115,14 @@ function behindWheel(template, car, index) {
 }
 
 export async function createSet({
+  luxury = false,
   actors = true,
-  withOfficer = true,
+  withOfficer = !luxury,
   distant = true,
-  thanks = true,
-  lettering = true,
+  thanks = !luxury,
+  lettering = !luxury,
 } = {}) {
-  const sample = (seconds) => timeSample(seconds, { thanks })
+  const sample = (seconds) => timeSample(seconds, { luxury, thanks })
   // Optional edit for script v2. Keep both cars parked for the later
   // merge and drive-by while the queue, wheels and indicators still run.
   function cleared(seconds) {
@@ -130,13 +131,13 @@ export async function createSet({
     return { ...state, van: parked.van, sedan: parked.sedan, damage: 1, shock: 0, roadside: true }
   }
   const group = groupTraffic(distant)
-  const [road, template, triangle, vanRig, keiRig, sedan, lead, give, units] = await Promise.all([
+  const [road, template, triangle, vanRig, keiRig, frontCar, lead, give, units] = await Promise.all([
     part('merge'),
     part('driver'),
     part('triangle'),
     hero('van'),
     hero('kei_mint'),
-    vehicle('sedan', 0xfcfcf7),
+    luxury ? hero('luxury_sedan') : vehicle('sedan', 0xfcfcf7),
     vehicle('compact', 0xb72d20),
     vehicle('wagon', 0x16568e),
     Promise.all(group.map(([, , type, c]) => vehicle(type, c))),
@@ -163,22 +164,26 @@ export async function createSet({
   const layout = road.getObjectByName('World').userData
   const van = vanRig.root,
     kei = keiRig.root
+  const sedan = luxury ? frontCar.root : frontCar
   const cars = { van, sedan, kei, lead, give }
   const mirrors = cabinMirrors(cars)
   const drives = { van: vanRig.drive, kei: keiRig.drive }
+  if (luxury) drives.sedan = frontCar.drive
   root.add(road, ...Object.values(cars), ...units)
   for (const [i, car] of [sedan, lead, give, ...units].entries())
-    if (!car.name.endsWith('_far')) behindWheel(template, car, i)
+    if (!(luxury && i === 0) && !car.name.endsWith('_far')) behindWheel(template, car, i)
   const sedanDriver = sedan.getObjectByName('BackgroundDriver')
   const damage = bumpers(van, sedan)
   const lights = Object.fromEntries(
     Object.entries(cars).map(([k, c]) => [k, lamps(c, drives[k] ? k : c.name)]),
   )
   const people = actors ? await cast(root, drives.van.car, drives.kei.car, withOfficer) : null
+  const kowamote =
+    luxury && people ? await (await import('./luxury_driver.mjs')).onSet(drives.sedan, people) : null
   const flows = group.map(([lane, origin], i) => ({ lane, origin, car: units[i] }))
   // The front wheels of the merging compact and sedan use their own steer
   // pivots. Visual travel remains the original traffic.mjs local X spin.
-  const steering = [lead, sedan].map((c, i) => {
+  const steering = (luxury ? [lead] : [lead, sedan]).map((c, i) => {
     const wheels = c.getObjectByName('World').children.filter((o) => /^Wheel_.*Front$/.test(o.name))
     for (const wheel of wheels) wheel.rotation.order = 'YXZ'
     return { key: i ? 'sedan' : 'lead', wheels }
@@ -202,7 +207,7 @@ export async function createSet({
     for (const { key, wheels } of steering) for (const wheel of wheels) wheel.rotation.y = s[key].turn
     damage.set(s.damage)
     triangle.visible = s.triangle ?? s.roadside
-    sedanDriver.visible = !s.roadside
+    if (sedanDriver) sedanDriver.visible = !s.roadside
     for (const [i, { lane, origin, car }] of flows.entries()) {
       const distance = s[lane]
       const z = origin + (lane === 'opposing' ? -distance : distance)
@@ -221,6 +226,7 @@ export async function createSet({
       car.travel(distance)
     }
     people?.pose(s, pov)
+    kowamote?.pose(s, pov)
     root.updateMatrixWorld(true)
     return lampsNow
   }
@@ -238,6 +244,7 @@ export async function createSet({
     damage,
     lights,
     people,
+    kowamote,
     pose,
     sample,
     cleared,

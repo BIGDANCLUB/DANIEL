@@ -219,7 +219,7 @@ function separated(a, b) {
   return Math.max(axis(a, b), axis(b, a))
 }
 
-function pathChecks(set) {
+export function pathChecks(set) {
   const vehicles = ['van', 'sedan', 'kei', 'lead', 'give'].map((name) => [name, set[name]])
   for (const [i, f] of set.flows.entries()) vehicles.push([f.lane + i, f.car])
   const boxes = vehicles.map(([name, car]) => {

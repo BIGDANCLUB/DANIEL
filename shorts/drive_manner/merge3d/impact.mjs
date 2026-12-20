@@ -43,7 +43,7 @@ function scuffMap(rear, dark) {
     const width = (0.1 + rand() ** 4) * Math.min(235, x - 25, 743 - x)
     const h = (i < 19 ? 5 : 1) * rand() + 0.8
     ctx.fillStyle = rear ? (rand() < 0.76 ? '#363432' : '#958e85') : rand() < 0.64 ? '#e3e1d7' : '#5a5651'
-    if (dark) ctx.fillStyle = i < 19 ? "#a29d99" : "#e8e4db"
+    if (dark) ctx.fillStyle = i < 19 ? '#a29d99' : '#e8e4db'
     ctx.globalAlpha = 0.35 + 0.64 * rand()
     ctx.save()
     ctx.translate(x, y)

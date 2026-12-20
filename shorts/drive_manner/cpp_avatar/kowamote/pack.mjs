@@ -1,102 +1,167 @@
 // Package the C++ geometry in VRM 1.0 and glTF 2.0. Both sample the same performances.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {performance} from './motion.mjs'
-const ext=process.argv[2]
-assert(['vrm','glb'].includes(ext))
-const vrm=ext==='vrm'
-const bytes=fs.readFileSync('.tmp/base.glb')
-const end=20+bytes.readUInt32LE(12)
-const doc=JSON.parse(bytes.subarray(20,end))
-const chunks=[bytes.subarray(end+8)]
-doc.skins[0].name=doc.scenes[0].name='Kowamote'
-doc.asset.generator='DM-004 / Kowamote Atelier C++17 v1'
-const car=JSON.parse(fs.readFileSync('../../merge3d/out/luxury_seats.json'))
-const motion=performance(doc,car)
-const index=Object.fromEntries(doc.nodes.map(({name},i)=>[name,i]))
-function view(data){
- const byteOffset=doc.buffers[0].byteLength,byteLength=data.length
- const pad=Buffer.alloc((4-byteLength%4)%4)
- chunks.push(data,pad)
- doc.buffers[0].byteLength+=byteLength+pad.length
- return doc.bufferViews.push({buffer:0,byteOffset,byteLength})-1
+import { performance } from './motion.mjs'
+const ext = process.argv[2]
+assert(['vrm', 'glb'].includes(ext))
+const vrm = ext === 'vrm'
+const bytes = fs.readFileSync('.tmp/base.glb')
+const end = 20 + bytes.readUInt32LE(12)
+const doc = JSON.parse(bytes.subarray(20, end))
+const chunks = [bytes.subarray(end + 8)]
+doc.skins[0].name = doc.scenes[0].name = 'Kowamote'
+doc.asset.generator = 'DM-004 / Kowamote Atelier C++17 v1'
+const car = JSON.parse(fs.readFileSync('../../merge3d/out/luxury_seats.json'))
+const motion = performance(doc, car)
+const index = Object.fromEntries(doc.nodes.map(({ name }, i) => [name, i]))
+function view(data) {
+  const byteOffset = doc.buffers[0].byteLength,
+    byteLength = data.length
+  const pad = Buffer.alloc((4 - (byteLength % 4)) % 4)
+  chunks.push(data, pad)
+  doc.buffers[0].byteLength += byteLength + pad.length
+  return doc.bufferViews.push({ buffer: 0, byteOffset, byteLength }) - 1
 }
-function accessor(data,n=1,bounds=false){
- assert(data.every(Number.isFinite))
- const bufferView=view(Buffer.from(new Float32Array(data).buffer))
- const count=data.length/n
- const type=n===1?'SCALAR':'VEC'+n
- return doc.accessors.push({bufferView,count,type,componentType:5126,...bounds&&{min:[0],max:[data.at(-1)]}})-1
+function accessor(data, n = 1, bounds = false) {
+  assert(data.every(Number.isFinite))
+  const bufferView = view(Buffer.from(new Float32Array(data).buffer))
+  const count = data.length / n
+  const type = n === 1 ? 'SCALAR' : 'VEC' + n
+  return (
+    doc.accessors.push({
+      bufferView,
+      count,
+      type,
+      componentType: 5126,
+      ...(bounds && { min: [0], max: [data.at(-1)] }),
+    }) - 1
+  )
 }
-const annotations=[]
-const groups=[]
-const preset={},custom={}
-for(const [node,info] of doc.nodes.entries()){
- if(info.mesh===undefined)continue
- const id=parseInt(info.name)
- annotations.push({node,type:id<=7||id>=20?'thirdPersonOnly':'both'})
- const names=doc.meshes[info.mesh].extras?.targetNames
- if(!names)continue
- groups.push([node,names])
- names.forEach((name,index)=>{
-   const dictionary=name==='lowerGlasses'?custom:preset
-   for(const key of name.startsWith('blink')?[name,'blink']:[name]){
-     dictionary[key]??={morphTargetBinds:[]}
-     dictionary[key].morphTargetBinds.push({node,index,weight:1})
-   }
- })
+const annotations = []
+const groups = []
+const preset = {},
+  custom = {}
+for (const [node, info] of doc.nodes.entries()) {
+  if (info.mesh === undefined) continue
+  const id = parseInt(info.name)
+  annotations.push({ node, type: id <= 7 || id >= 20 ? 'thirdPersonOnly' : 'both' })
+  const names = doc.meshes[info.mesh].extras?.targetNames
+  if (!names) continue
+  groups.push([node, names])
+  names.forEach((name, index) => {
+    const dictionary = name === 'lowerGlasses' ? custom : preset
+    for (const key of name.startsWith('blink') ? [name, 'blink'] : [name]) {
+      dictionary[key] ??= { morphTargetBinds: [] }
+      dictionary[key].morphTargetBinds.push({ node, index, weight: 1 })
+    }
+  })
 }
-if(vrm){
- doc.extras={kowamotePerformance:motion}
- doc.extensionsUsed.push('VRMC_vrm','VRMC_materials_mtoon')
- const thumbnailImage=doc.images.push({name:'Kowamote',mimeType:'image/png',bufferView:view(fs.readFileSync('.tmp/thumb.png'))})-1
- const humanBones=Object.fromEntries(doc.skins[0].joints.map(node=>[doc.nodes[node].name,{node}]))
- const meta={name:'こわもての男',version:'1.0',authors:['ざまぁドライブ'],commercialUsage:'personalProfit',
-   licenseUrl:'https://vrm.dev/licenses/1.0/',avatarPermission:'onlyAuthor',allowRedistribution:false,thumbnailImage}
- const range=inputMaxValue=>({inputMaxValue,outputScale:1})
- doc.extensions={VRMC_vrm:{specVersion:'1.0',meta,humanoid:{humanBones},firstPerson:{meshAnnotations:annotations},
-   lookAt:{type:'expression',offsetFromHeadBone:[0,.058,.099],rangeMapHorizontalInner:range(36),rangeMapHorizontalOuter:range(36),rangeMapVerticalDown:range(24),rangeMapVerticalUp:range(22)},
-   expressions:{preset,custom}}}
- const skin=doc.materials.find(m=>m.name.endsWith('complexion'))
- skin.emissiveFactor=[.011,.027,.183]
- skin.emissiveTexture=skin.pbrMetallicRoughness.baseColorTexture
- skin.extensions={VRMC_materials_mtoon:{specVersion:'1.0',shadeColorFactor:[.841,.744,.782],
-  shadeMultiplyTexture:skin.emissiveTexture,shadingShiftFactor:.733,shadingToonyFactor:.994,giEqualizationFactor:.95,outlineWidthMode:'none'}}
- doc.materials.find(m=>m.name.endsWith('jaw outline')).extensions={VRMC_materials_mtoon:{
-   specVersion:'1.0',outlineWidthMode:'screenCoordinates',outlineWidthFactor:.00127,
-   outlineColorFactor:[.139,.05,.038],outlineLightingMixFactor:0}}
-}else{
- // AnimationMixer plays bone rotations, pelvis translations and all facial weights.
- doc.animations=Object.entries(motion.takes).map(([name,{frames,tracks}])=>{
-   const channels=[],samplers=[]
-   const time=accessor(Array.from({length:frames+1},(_,i)=>i/motion.fps),1,true)
-   let once
-   const add=(node,path,row,n,single)=>{
-     if(single)once??=accessor([0],1,true)
-     const sampler=samplers.push({input:single?once:time,output:accessor(row,n),interpolation:'LINEAR'})-1
-     channels.push({sampler,target:{node,path}})
-   }
-   const em={}
-   const extras={}
-   for(const [key,row] of tracks){
-     if(key[0]==='$')em[key.slice(1)]=row
-     else if(key==='@door')Object.assign(extras,{doorRadians:row,fps:motion.fps})
-     else if(key==='@hips')add(index.hips,'translation',row,3,row.length===3)
-     else add(index[key],'rotation',row,4,row.length===4)
-   }
-   for(const [node,keys] of groups){
-     if(!keys.some(k=>em[k]))continue
-     const row=[]
-     for(let i=0;i<=frames;i++)for(const key of keys)row.push(em[key]?.[i]??em[key]?.[0]??0)
-     add(node,'weights',row,1,false)
-   }
-   return {name,channels,samplers,...extras.doorRadians&&{extras}}
- })
+if (vrm) {
+  doc.extras = { kowamotePerformance: motion }
+  doc.extensionsUsed.push('VRMC_vrm', 'VRMC_materials_mtoon')
+  const thumbnailImage =
+    doc.images.push({
+      name: 'Kowamote',
+      mimeType: 'image/png',
+      bufferView: view(fs.readFileSync('.tmp/thumb.png')),
+    }) - 1
+  const humanBones = Object.fromEntries(doc.skins[0].joints.map((node) => [doc.nodes[node].name, { node }]))
+  const meta = {
+    name: 'こわもての男',
+    version: '1.0',
+    authors: ['ざまぁドライブ'],
+    commercialUsage: 'personalProfit',
+    licenseUrl: 'https://vrm.dev/licenses/1.0/',
+    avatarPermission: 'onlyAuthor',
+    allowRedistribution: false,
+    thumbnailImage,
+  }
+  const range = (inputMaxValue) => ({ inputMaxValue, outputScale: 1 })
+  doc.extensions = {
+    VRMC_vrm: {
+      specVersion: '1.0',
+      meta,
+      humanoid: { humanBones },
+      firstPerson: { meshAnnotations: annotations },
+      lookAt: {
+        type: 'expression',
+        offsetFromHeadBone: [0, 0.058, 0.099],
+        rangeMapHorizontalInner: range(36),
+        rangeMapHorizontalOuter: range(36),
+        rangeMapVerticalDown: range(24),
+        rangeMapVerticalUp: range(22),
+      },
+      expressions: { preset, custom },
+    },
+  }
+  const skin = doc.materials.find((m) => m.name.endsWith('complexion'))
+  skin.emissiveFactor = [0.011, 0.027, 0.183]
+  skin.emissiveTexture = skin.pbrMetallicRoughness.baseColorTexture
+  skin.extensions = {
+    VRMC_materials_mtoon: {
+      specVersion: '1.0',
+      shadeColorFactor: [0.841, 0.744, 0.782],
+      shadeMultiplyTexture: skin.emissiveTexture,
+      shadingShiftFactor: 0.733,
+      shadingToonyFactor: 0.994,
+      giEqualizationFactor: 0.95,
+      outlineWidthMode: 'none',
+    },
+  }
+  doc.materials.find((m) => m.name.endsWith('jaw outline')).extensions = {
+    VRMC_materials_mtoon: {
+      specVersion: '1.0',
+      outlineWidthMode: 'screenCoordinates',
+      outlineWidthFactor: 0.00127,
+      outlineColorFactor: [0.139, 0.05, 0.038],
+      outlineLightingMixFactor: 0,
+    },
+  }
+} else {
+  // AnimationMixer plays bone rotations, pelvis translations and all facial weights.
+  doc.animations = Object.entries(motion.takes).map(([name, { frames, tracks }]) => {
+    const channels = [],
+      samplers = []
+    const time = accessor(
+      Array.from({ length: frames + 1 }, (_, i) => i / motion.fps),
+      1,
+      true,
+    )
+    let once
+    const add = (node, path, row, n, single) => {
+      if (single) once ??= accessor([0], 1, true)
+      const sampler =
+        samplers.push({ input: single ? once : time, output: accessor(row, n), interpolation: 'LINEAR' }) - 1
+      channels.push({ sampler, target: { node, path } })
+    }
+    const em = {}
+    const extras = {}
+    for (const [key, row] of tracks) {
+      if (key[0] === '$') em[key.slice(1)] = row
+      else if (key === '@door') Object.assign(extras, { doorRadians: row, fps: motion.fps })
+      else if (key === '@hips') add(index.hips, 'translation', row, 3, row.length === 3)
+      else add(index[key], 'rotation', row, 4, row.length === 4)
+    }
+    for (const [node, keys] of groups) {
+      if (!keys.some((k) => em[k])) continue
+      const row = []
+      for (let i = 0; i <= frames; i++) for (const key of keys) row.push(em[key]?.[i] ?? em[key]?.[0] ?? 0)
+      add(node, 'weights', row, 1, false)
+    }
+    return { name, channels, samplers, ...(extras.doorRadians && { extras }) }
+  })
 }
-const json=Buffer.from(JSON.stringify(doc))
-const pad=Buffer.alloc((4-json.length%4)%4,32)
-const size=doc.buffers[0].byteLength,len=json.length+pad.length
-const words=(...values)=>Buffer.from(new Uint32Array(values).buffer)
-const file=Buffer.concat([words(0x46546c67,2,size+len+28,len,0x4e4f534a),json,pad,words(size,0x004e4942),...chunks])
-assert.equal(file.length,size+len+28)
-fs.writeFileSync('out/kowamote_v1.'+ext,file)
+const json = Buffer.from(JSON.stringify(doc))
+const pad = Buffer.alloc((4 - (json.length % 4)) % 4, 32)
+const size = doc.buffers[0].byteLength,
+  len = json.length + pad.length
+const words = (...values) => Buffer.from(new Uint32Array(values).buffer)
+const file = Buffer.concat([
+  words(0x46546c67, 2, size + len + 28, len, 0x4e4f534a),
+  json,
+  pad,
+  words(size, 0x004e4942),
+  ...chunks,
+])
+assert.equal(file.length, size + len + 28)
+fs.writeFileSync('out/kowamote_v1.' + ext, file)

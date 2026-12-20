@@ -142,9 +142,9 @@ export function lamps(car, type) {
       separate('Door_R', 'Ribbon', () => 'right')
       separate('Door_L', 'Ribbon', () => 'left')
       for (const s of [-1, 1]) {
-        bank[side(s)].push(glow(car, 0xff8c02, [s * .63, .734, -2.43], .49, .18))
-        bank[side(s)].push(glow(car, 0xff8c02, [s * .697, .627, 2.62], .41, .19))
-        bank.brake.push(glow(car, 0xff0b12, [s * .527, .783, -2.46], .55, .23))
+        bank[side(s)].push(glow(car, 0xff8c02, [s * 0.63, 0.734, -2.43], 0.49, 0.18))
+        bank[side(s)].push(glow(car, 0xff8c02, [s * 0.697, 0.627, 2.62], 0.41, 0.19))
+        bank.brake.push(glow(car, 0xff0b12, [s * 0.527, 0.783, -2.46], 0.55, 0.23))
       }
     } else if (type === 'sedan')
       for (const s of [-1, 1]) {

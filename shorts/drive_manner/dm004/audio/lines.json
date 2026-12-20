@@ -25,9 +25,9 @@
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
   "text": "入れねぇよ！",
-  "tone": "意地悪く、強く言い放つ",
+  "tone": "意地悪く、はっきり大きな声で言い放つ（1秒以上、はっきり聞こえるように）",
   "file": "lines/04_kanamori.wav",
-  "sec": 0.35
+  "sec": 1.41
  },
  {
   "n": "05",

@@ -1,0 +1,121 @@
+{
+  "duration": 46.4,
+  "frames": 1392,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cuts": 35,
+  "meanCutSec": 1.3257,
+  "firstVoice": 0.2,
+  "firstSubtitle": 0.2,
+  "maxBlankSec": 1.0,
+  "wrapGapSec": 1.2,
+  "longestCardSec": 2.466666666666667,
+  "longestTalkSec": 2.433333333333333,
+  "voiceEnd": 45.33,
+  "tailSec": 1.07,
+  "loopShotSec": 45.4,
+  "dialogueGapsSec": [
+    0.23,
+    0.23,
+    0.23,
+    0.23,
+    0.27,
+    0.23,
+    0.23,
+    0.23,
+    0.23,
+    0.23,
+    0.23
+  ],
+  "LUFS": -14.0,
+  "truePeakDbTP": -1.5,
+  "silenceCount45dB250ms": 0,
+  "cardFrames": {
+    "talk1a": 46,
+    "talk1b": 33,
+    "talk2": 43,
+    "note3": 74,
+    "talk4": 24,
+    "talk5": 47,
+    "talk6": 64,
+    "note7": 44,
+    "note8": 16,
+    "talk9": 28,
+    "note10": 60,
+    "note11": 62,
+    "note12": 49,
+    "note13": 60,
+    "talk14": 69,
+    "talk15a": 56,
+    "talk15b": 63,
+    "talk16": 39,
+    "talk17": 62,
+    "talk18a": 57,
+    "talk18b": 22,
+    "talk19": 50,
+    "talk20": 63,
+    "talk21": 36,
+    "talk22": 73
+  },
+  "captionMaxMeanError": 6.55,
+  "waveCorrelations": [
+    0.9521,
+    0.9953,
+    0.9615,
+    0.9796,
+    0.9941,
+    0.9953,
+    0.9722,
+    0.9658,
+    0.9877,
+    0.9649,
+    0.9769,
+    0.9912,
+    0.9961,
+    0.9907,
+    0.9576
+  ],
+  "stage": {
+    "castFlags": [
+      {
+        "skin": true,
+        "jaw": true
+      },
+      {
+        "skin": true,
+        "jaw": true
+      },
+      {
+        "skin": true,
+        "jaw": true
+      }
+    ],
+    "count": 1392,
+    "fps": 30,
+    "sign": true,
+    "impacts": [
+      14.4
+    ],
+    "firstGap": 3.2450239917952883,
+    "endGap": 0.9948067630967641,
+    "closestVergeX": 7.71,
+    "passed": true,
+    "flash": 32,
+    "turns": 22,
+    "lastSignal": 31.866666666666667,
+    "rests": {
+      "kanamori": 949,
+      "minase": 1242,
+      "police": 253
+    },
+    "talking": {
+      "kanamori": 409,
+      "minase": 147,
+      "police": 66
+    }
+  },
+  "contactFrames": 207,
+  "checkedVideoTimestamps": 1392,
+  "consecutiveDuplicateFrames": []
+}

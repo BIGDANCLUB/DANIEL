@@ -1,0 +1,282 @@
+[
+  {
+    "n": 1,
+    "name": "above",
+    "start": 0.0,
+    "end": 2.9,
+    "sceneStart": 0.0,
+    "sceneEnd": 2.9
+  },
+  {
+    "n": 2,
+    "name": "check",
+    "start": 2.9,
+    "end": 3.43,
+    "sceneStart": 2.9,
+    "sceneEnd": 4.5
+  },
+  {
+    "n": 2,
+    "name": "mirror",
+    "start": 3.43,
+    "end": 3.86,
+    "sceneStart": 2.9,
+    "sceneEnd": 4.5
+  },
+  {
+    "n": 2,
+    "name": "return",
+    "start": 3.86,
+    "end": 4.5,
+    "sceneStart": 2.9,
+    "sceneEnd": 4.5
+  },
+  {
+    "n": 3,
+    "name": "zip",
+    "start": 4.5,
+    "end": 7.19,
+    "sceneStart": 4.5,
+    "sceneEnd": 7.19
+  },
+  {
+    "n": 4,
+    "name": "close",
+    "start": 7.19,
+    "end": 8.2,
+    "sceneStart": 7.19,
+    "sceneEnd": 8.2
+  },
+  {
+    "n": 5,
+    "name": "surprise",
+    "start": 8.2,
+    "end": 8.94,
+    "sceneStart": 8.2,
+    "sceneEnd": 9.93
+  },
+  {
+    "n": 5,
+    "name": "slow",
+    "start": 8.94,
+    "end": 9.93,
+    "sceneStart": 8.2,
+    "sceneEnd": 9.93
+  },
+  {
+    "n": 6,
+    "name": "grin",
+    "start": 9.93,
+    "end": 11.2,
+    "sceneStart": 9.93,
+    "sceneEnd": 12.24
+  },
+  {
+    "n": 6,
+    "name": "smirk",
+    "start": 11.2,
+    "end": 12.24,
+    "sceneStart": 9.93,
+    "sceneEnd": 12.24
+  },
+  {
+    "n": 7,
+    "name": "stop",
+    "start": 12.24,
+    "end": 13.83,
+    "sceneStart": 12.24,
+    "sceneEnd": 13.83
+  },
+  {
+    "n": 8,
+    "name": "impact",
+    "start": 13.83,
+    "end": 14.96,
+    "sceneStart": 13.83,
+    "sceneEnd": 14.96
+  },
+  {
+    "n": 9,
+    "name": "shock",
+    "start": 14.96,
+    "end": 15.94,
+    "sceneStart": 14.96,
+    "sceneEnd": 15.94
+  },
+  {
+    "n": 10,
+    "name": "warn",
+    "start": 15.94,
+    "end": 16.96,
+    "sceneStart": 15.94,
+    "sceneEnd": 18.06
+  },
+  {
+    "n": 10,
+    "name": "flash",
+    "start": 16.96,
+    "end": 18.06,
+    "sceneStart": 15.94,
+    "sceneEnd": 18.06
+  },
+  {
+    "n": 11,
+    "name": "park",
+    "start": 18.06,
+    "end": 20.27,
+    "sceneStart": 18.06,
+    "sceneEnd": 20.27
+  },
+  {
+    "n": 12,
+    "name": "triangle",
+    "start": 20.27,
+    "end": 22.04,
+    "sceneStart": 20.27,
+    "sceneEnd": 22.04
+  },
+  {
+    "n": 13,
+    "name": "safe",
+    "start": 22.04,
+    "end": 24.15,
+    "sceneStart": 22.04,
+    "sceneEnd": 24.15
+  },
+  {
+    "n": 14,
+    "name": "call",
+    "start": 24.15,
+    "end": 25.15,
+    "sceneStart": 24.15,
+    "sceneEnd": 26.65
+  },
+  {
+    "n": 14,
+    "name": "phone",
+    "start": 25.15,
+    "end": 26.65,
+    "sceneStart": 24.15,
+    "sceneEnd": 26.65
+  },
+  {
+    "n": 15,
+    "name": "dent",
+    "start": 26.65,
+    "end": 28.43,
+    "sceneStart": 26.65,
+    "sceneEnd": 30.79
+  },
+  {
+    "n": 15,
+    "name": "loss",
+    "start": 28.43,
+    "end": 29.63,
+    "sceneStart": 26.65,
+    "sceneEnd": 30.79
+  },
+  {
+    "n": 15,
+    "name": "despair",
+    "start": 29.63,
+    "end": 30.79,
+    "sceneStart": 26.65,
+    "sceneEnd": 30.79
+  },
+  {
+    "n": 16,
+    "name": "recheck",
+    "start": 30.79,
+    "end": 31.28,
+    "sceneStart": 30.79,
+    "sceneEnd": 32.32
+  },
+  {
+    "n": 16,
+    "name": "merge",
+    "start": 31.28,
+    "end": 32.32,
+    "sceneStart": 30.79,
+    "sceneEnd": 32.32
+  },
+  {
+    "n": 17,
+    "name": "pass",
+    "start": 32.32,
+    "end": 34.13,
+    "sceneStart": 32.32,
+    "sceneEnd": 34.56
+  },
+  {
+    "n": 17,
+    "name": "drive",
+    "start": 34.13,
+    "end": 34.56,
+    "sceneStart": 32.32,
+    "sceneEnd": 34.56
+  },
+  {
+    "n": 18,
+    "name": "pair",
+    "start": 34.56,
+    "end": 35.94,
+    "sceneStart": 34.56,
+    "sceneEnd": 37.38
+  },
+  {
+    "n": 18,
+    "name": "admit",
+    "start": 35.94,
+    "end": 37.38,
+    "sceneStart": 34.56,
+    "sceneEnd": 37.38
+  },
+  {
+    "n": 19,
+    "name": "cop",
+    "start": 37.38,
+    "end": 39.22,
+    "sceneStart": 37.38,
+    "sceneEnd": 39.22
+  },
+  {
+    "n": 20,
+    "name": "excuse",
+    "start": 39.22,
+    "end": 41.48,
+    "sceneStart": 39.22,
+    "sceneEnd": 41.48
+  },
+  {
+    "n": 21,
+    "name": "firm",
+    "start": 41.48,
+    "end": 42.83,
+    "sceneStart": 41.48,
+    "sceneEnd": 42.83
+  },
+  {
+    "n": 22,
+    "name": "drop",
+    "start": 42.83,
+    "end": 43.91,
+    "sceneStart": 42.83,
+    "sceneEnd": 45.39
+  },
+  {
+    "n": 22,
+    "name": "regret",
+    "start": 43.91,
+    "end": 45.39,
+    "sceneStart": 42.83,
+    "sceneEnd": 45.39
+  },
+  {
+    "n": 23,
+    "name": "loop",
+    "start": 45.39,
+    "end": 46.4,
+    "sceneStart": 45.39,
+    "sceneEnd": 46.4
+  }
+]

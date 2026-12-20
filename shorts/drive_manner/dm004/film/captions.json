@@ -1,0 +1,202 @@
+[
+  {
+    "n": 1,
+    "art": "talk1a",
+    "caption": "合流？",
+    "start": 0.2,
+    "end": 1.72,
+    "highlight": "合流？"
+  },
+  {
+    "n": 1,
+    "art": "talk1b",
+    "caption": "入れるかよ",
+    "start": 1.72,
+    "end": 2.83,
+    "highlight": "合流？"
+  },
+  {
+    "n": 2,
+    "art": "talk2",
+    "caption": "入れてもらえるかな…",
+    "start": 3.01,
+    "end": 4.44,
+    "highlight": "入れて"
+  },
+  {
+    "n": 3,
+    "art": "note3",
+    "caption": "渋滞時は先頭で／1台ずつ交互に（ファスナー合流）",
+    "start": 4.58,
+    "end": 7.04,
+    "highlight": ""
+  },
+  {
+    "n": 4,
+    "art": "talk4",
+    "caption": "入れねぇよ！",
+    "start": 7.36,
+    "end": 8.14,
+    "highlight": "入れねぇ"
+  },
+  {
+    "n": 5,
+    "art": "talk5",
+    "caption": "えっ、そこ詰めるの？",
+    "start": 8.31,
+    "end": 9.87,
+    "highlight": "詰める"
+  },
+  {
+    "n": 6,
+    "art": "talk6",
+    "caption": "ほら、行けねぇだろ",
+    "start": 10.04,
+    "end": 12.18,
+    "highlight": "行けねぇ"
+  },
+  {
+    "n": 7,
+    "art": "note7",
+    "caption": "前の車が停止",
+    "start": 12.32,
+    "end": 13.79,
+    "highlight": ""
+  },
+  {
+    "n": 8,
+    "art": "note8",
+    "caption": "ゴツッ",
+    "start": 14.4,
+    "end": 14.92,
+    "highlight": ""
+  },
+  {
+    "n": 9,
+    "art": "talk9",
+    "caption": "うわっ！？",
+    "start": 14.96,
+    "end": 15.88,
+    "highlight": "うわっ"
+  },
+  {
+    "n": 10,
+    "art": "note10",
+    "caption": "後ろに知らせる",
+    "start": 16.02,
+    "end": 18.02,
+    "highlight": ""
+  },
+  {
+    "n": 11,
+    "art": "note11",
+    "caption": "広い路肩に退避",
+    "start": 18.14,
+    "end": 20.23,
+    "highlight": ""
+  },
+  {
+    "n": 12,
+    "art": "note12",
+    "caption": "後方に三角表示板",
+    "start": 20.35,
+    "end": 22.0,
+    "highlight": ""
+  },
+  {
+    "n": 13,
+    "art": "note13",
+    "caption": "全員、柵の外へ",
+    "start": 22.12,
+    "end": 24.11,
+    "highlight": ""
+  },
+  {
+    "n": 14,
+    "art": "talk14",
+    "caption": "追突しました…",
+    "start": 24.28,
+    "end": 26.59,
+    "highlight": "追突"
+  },
+  {
+    "n": 15,
+    "art": "talk15a",
+    "caption": "ウソだろ、",
+    "start": 26.76,
+    "end": 28.63,
+    "highlight": "また傷"
+  },
+  {
+    "n": 15,
+    "art": "talk15b",
+    "caption": "また傷が…",
+    "start": 28.63,
+    "end": 30.72,
+    "highlight": "また傷"
+  },
+  {
+    "n": 16,
+    "art": "talk16",
+    "caption": "ありがとうございます！",
+    "start": 30.94,
+    "end": 32.26,
+    "highlight": "ありがとう"
+  },
+  {
+    "n": 17,
+    "art": "talk17",
+    "caption": "1台ずつ、交互にね",
+    "start": 32.43,
+    "end": 34.5,
+    "highlight": "交互"
+  },
+  {
+    "n": 18,
+    "art": "talk18a",
+    "caption": "よそ見",
+    "start": 34.67,
+    "end": 36.58,
+    "highlight": "よそ見"
+  },
+  {
+    "n": 18,
+    "art": "talk18b",
+    "caption": "してました…",
+    "start": 36.58,
+    "end": 37.31,
+    "highlight": "よそ見"
+  },
+  {
+    "n": 19,
+    "art": "talk19",
+    "caption": "車間、つめすぎでしたね",
+    "start": 37.49,
+    "end": 39.16,
+    "highlight": "車間"
+  },
+  {
+    "n": 20,
+    "art": "talk20",
+    "caption": "入れたくなかっただけで…",
+    "start": 39.33,
+    "end": 41.42,
+    "highlight": "入れたく"
+  },
+  {
+    "n": 21,
+    "art": "talk21",
+    "caption": "よそ見も危険です",
+    "start": 41.59,
+    "end": 42.77,
+    "highlight": "よそ見"
+  },
+  {
+    "n": 22,
+    "art": "talk22",
+    "caption": "車間、あけときゃ…",
+    "start": 42.94,
+    "end": 45.39,
+    "highlight": "車間"
+  }
+]

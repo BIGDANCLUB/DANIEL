@@ -1,0 +1,182 @@
+[
+  {
+    "n": 1,
+    "who": "kanamori",
+    "text": "合流？入れるかよ",
+    "trim": [
+      2,
+      260
+    ],
+    "start": 0.2,
+    "end": 2.78,
+    "spliced": false
+  },
+  {
+    "n": 2,
+    "who": "minase",
+    "text": "入れてもらえるかな…",
+    "trim": [
+      0,
+      137
+    ],
+    "start": 3.01,
+    "end": 4.38,
+    "spliced": false
+  },
+  {
+    "n": 4,
+    "who": "kanamori",
+    "text": "入れねぇよ！",
+    "trim": [
+      8,
+      80
+    ],
+    "start": 7.36,
+    "end": 8.08,
+    "spliced": true
+  },
+  {
+    "n": 5,
+    "who": "minase",
+    "text": "えっ、そこ詰めるの？",
+    "trim": [
+      5,
+      155
+    ],
+    "start": 8.31,
+    "end": 9.81,
+    "spliced": false
+  },
+  {
+    "n": 6,
+    "who": "kanamori",
+    "text": "ほら、行けねぇだろ",
+    "trim": [
+      1,
+      209
+    ],
+    "start": 10.04,
+    "end": 12.12,
+    "spliced": false
+  },
+  {
+    "n": 9,
+    "who": "kanamori",
+    "text": "うわっ！？",
+    "trim": [
+      0,
+      86
+    ],
+    "start": 14.96,
+    "end": 15.82,
+    "spliced": false
+  },
+  {
+    "n": 14,
+    "who": "kanamori",
+    "text": "追突しました…",
+    "trim": [
+      1,
+      226
+    ],
+    "start": 24.28,
+    "end": 26.53,
+    "spliced": false
+  },
+  {
+    "n": 15,
+    "who": "kanamori",
+    "text": "ウソだろ、また傷が…",
+    "trim": [
+      1,
+      392
+    ],
+    "start": 26.76,
+    "end": 30.67,
+    "spliced": false
+  },
+  {
+    "n": 16,
+    "who": "minase",
+    "text": "ありがとうございます！",
+    "trim": [
+      6,
+      132
+    ],
+    "start": 30.94,
+    "end": 32.2,
+    "spliced": false
+  },
+  {
+    "n": 17,
+    "who": "minase",
+    "text": "1台ずつ、交互にね",
+    "trim": [
+      6,
+      207
+    ],
+    "start": 32.43,
+    "end": 34.44,
+    "spliced": false
+  },
+  {
+    "n": 18,
+    "who": "kanamori",
+    "text": "よそ見してました…",
+    "trim": [
+      2,
+      261
+    ],
+    "start": 34.67,
+    "end": 37.26,
+    "spliced": false
+  },
+  {
+    "n": 19,
+    "who": "police",
+    "text": "車間、つめすぎでしたね",
+    "trim": [
+      0,
+      161
+    ],
+    "start": 37.49,
+    "end": 39.1,
+    "spliced": false
+  },
+  {
+    "n": 20,
+    "who": "kanamori",
+    "text": "入れたくなかっただけで…",
+    "trim": [
+      0,
+      203
+    ],
+    "start": 39.33,
+    "end": 41.36,
+    "spliced": false
+  },
+  {
+    "n": 21,
+    "who": "police",
+    "text": "よそ見も危険です",
+    "trim": [
+      6,
+      118
+    ],
+    "start": 41.59,
+    "end": 42.71,
+    "spliced": false
+  },
+  {
+    "n": 22,
+    "who": "kanamori",
+    "text": "車間、あけときゃ…",
+    "trim": [
+      1,
+      240
+    ],
+    "start": 42.94,
+    "end": 45.33,
+    "spliced": false
+  }
+]

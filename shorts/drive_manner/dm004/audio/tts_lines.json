@@ -31,9 +31,10 @@
   },
   {
    "who": "kanamori",
-   "say": "入れねぇよ！",
-   "tone": "意地悪く、強く言い放つ",
-   "out": "lines/04_kanamori.wav"
+   "say": "入れねぇよっ！",
+   "tone": "意地悪く、はっきり大きな声で言い放つ（1秒以上、はっきり聞こえるように）",
+   "out": "lines/04_kanamori.wav",
+   "text": "入れねぇよ！"
   },
   {
    "who": "minase",

@@ -14,6 +14,10 @@
   "police": {
    "gemini": "Schedar",
    "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  },
+  "kowamote": {
+   "gemini": "Charon",
+   "style": "# AUDIO PROFILE\n50代の日本人男性。こわもてで無口。とても低く落ち着いた声で、ていねいな言葉づかいだが、静かな迫力がある。怒鳴らない。"
   }
  },
  "lines": [
@@ -56,6 +60,24 @@
   },
   {
    "who": "kanamori",
+   "say": "ひっ…",
+   "tone": "こわもての男に見下ろされて、息をのむようにおびえる（短く）",
+   "out": "lines/13a_kanamori.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "前、見てました？",
+   "tone": "低く静かに、ゆっくり。静かな迫力",
+   "out": "lines/13b_kowamote.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "み、見てませんでした…！",
+   "tone": "気をつけの姿勢で、声をふるわせて必死に",
+   "out": "lines/13c_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
    "say": "追突しました…",
    "tone": "電話で、動揺して声が震える",
    "out": "lines/14_kanamori.wav"
@@ -77,12 +99,6 @@
    "say": "1台ずつ、交互にね",
    "tone": "おだやかに、少しあきれて",
    "out": "lines/17_minase.wav"
-  },
-  {
-   "who": "kanamori",
-   "say": "よそ見してました…",
-   "tone": "しょんぼりと小さく",
-   "out": "lines/18_kanamori.wav"
   },
   {
    "who": "police",

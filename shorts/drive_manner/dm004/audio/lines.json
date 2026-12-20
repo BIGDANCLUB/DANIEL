@@ -60,6 +60,36 @@
   "sec": 0.88
  },
  {
+  "n": "13a",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ひっ…",
+  "tone": "こわもての男に見下ろされて、息をのむようにおびえる（短く）",
+  "file": "lines/13a_kanamori.wav",
+  "sec": 1.63
+ },
+ {
+  "n": "13b",
+  "who": "kowamote",
+  "voice": "Charon",
+  "model": "gemini-3.8-flash-tts",
+  "text": "前、見てました？",
+  "tone": "低く静かに、ゆっくり。静かな迫力",
+  "file": "lines/13b_kowamote.wav",
+  "sec": 2.07
+ },
+ {
+  "n": "13c",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "み、見てませんでした…！",
+  "tone": "気をつけの姿勢で、声をふるわせて必死に",
+  "file": "lines/13c_kanamori.wav",
+  "sec": 2.05
+ },
+ {
   "n": "14",
   "who": "kanamori",
   "voice": "Algenib",
@@ -98,16 +128,6 @@
   "tone": "おだやかに、少しあきれて",
   "file": "lines/17_minase.wav",
   "sec": 2.12
- },
- {
-  "n": "18",
-  "who": "kanamori",
-  "voice": "Algenib",
-  "model": "gemini-3.8-flash-tts",
-  "text": "よそ見してました…",
-  "tone": "しょんぼりと小さく",
-  "file": "lines/18_kanamori.wav",
-  "sec": 2.65
  },
  {
   "n": "19",

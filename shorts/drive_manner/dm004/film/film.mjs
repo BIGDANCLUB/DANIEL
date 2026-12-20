@@ -62,7 +62,7 @@ export async function build(w, fps) {
     const m = o.material
     if (m && ['Windshield', 'Glass'].includes(m.name)) glass.set(m, m.opacity)
   })
-  let cached, flashback
+  let cached
   function arrow(on, high) {
     ctx.save()
     ctx.translate(882, high ? 765 : 1618)
@@ -120,22 +120,10 @@ export async function build(w, fps) {
     }
     ctx.restore()
   }
-  function recollection() {
-    if (flashback) return
-    const prev = shot.smirk
-    draw(prev, Math.ceil(prev.start * fps) / fps)
-    flashback = document.createElement('canvas')
-    flashback.width = w
-    flashback.height = w
-    flashback.getContext('2d').drawImage(canvas, 0, 0.68 * w, w, w, 0, 0, w, w)
-    cached = null
-  }
-
   function draw(cut, t, init = false) {
     const a = sample(cut, t),
       { s, n, name, u } = a
-    const pov = name === 'mirror' ? 'kei' : name === 'stop' ? 'van' : null
-    if (n === 21) recollection()
+    const pov = name === 'stop' ? 'van' : null
     const fresh = cached !== name
     const first = Math.ceil(cut.start * fps - 1e-7) / fps
     if (!init && fresh && t > first) draw(cut, first, true)
@@ -183,7 +171,6 @@ export async function build(w, fps) {
       scene.traverse((o) => o.layers.set(0))
       r.shadowMap.needsUpdate = true
       r.autoClear = true
-      if (name === 'mirror') q.mirrors.reflect(r, scene, 'kei', ['right'])
       if (dyn) {
         r.autoClear = false
         dyn.forEach((d) => d.traverse((o) => o.layers.set(1)))
@@ -214,19 +201,6 @@ export async function build(w, fps) {
     } else ctx.drawImage(header, 0, 0)
     if (name === 'merge' || name === 'flash' || name === 'park') indicators(a, lamps, zoom, cy)
     if (n === 2 || n === 16) arrow(lamps.kei.right, name === 'merge')
-    if (n === 21 && u < 0.53) {
-      ctx.save()
-      ctx.globalAlpha = Math.min(1, (0.53 - u) * 11)
-      ctx.translate(800, 1607)
-      ctx.rotate(-0.065)
-      ctx.fillStyle = 'black'
-      ctx.fillRect(-216, -216, 432, 432)
-      ctx.strokeStyle = '#ffda16'
-      ctx.lineWidth = 9
-      ctx.strokeRect(-207, -207, 414, 414)
-      ctx.drawImage(flashback, -201, -201, 402, 402)
-      ctx.restore()
-    }
     if (n === 14) ctx.drawImage(tel, 59, 1550)
     for (const [i, c] of cards.entries())
       if (t >= c.start && t < c.end) {

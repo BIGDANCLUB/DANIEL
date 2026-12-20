@@ -1,0 +1,119 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の町の、大通りと細い一方通行の道。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。感情の起伏がとても激しく、いらだち・あせり・絶望を声にそのまま出す。アニメの悪役のように大げさに、息づかいや声の震え・裏返りも入れる。"
+  },
+  "kowamote": {
+   "gemini": "Charon",
+   "style": "# AUDIO PROFILE\n50代の日本人男性。こわもてで無口。とても低く落ち着いた声で、ていねいな言葉づかいだが、静かな迫力がある。怒鳴らない。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kanamori",
+   "say": "ここ抜けりゃ、近道なんだよ",
+   "tone": "得意げに、にやにや",
+   "out": "lines/01_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "標識？知らねぇよ",
+   "tone": "鼻で笑って見下す",
+   "out": "lines/02_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "楽勝、楽勝",
+   "tone": "鼻歌まじりで、ごきげん",
+   "out": "lines/04_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "げっ…あの車…",
+   "tone": "顔が引きつり、声がしぼむ",
+   "out": "lines/05_kanamori.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "…また、あなたですか",
+   "tone": "とても低く静かに。あきれたように",
+   "out": "lines/07_kowamote.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "ひっ…！",
+   "tone": "息をのみ、声が裏返る短い悲鳴",
+   "out": "lines/08_kanamori.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "ここ、一方通行ですよ",
+   "tone": "低く、静かな迫力で。怒鳴らない",
+   "out": "lines/09_kowamote.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "す、すみません…！",
+   "tone": "あせって、どもりながら必死にあやまる",
+   "out": "lines/10_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "後ろ、見えねぇ…",
+   "tone": "あせって、泣きそうに",
+   "out": "lines/12_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "車、切れねぇ…！",
+   "tone": "絶望して、うめくように",
+   "out": "lines/14_kanamori.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "…後ろ、見えてます？",
+   "tone": "さらに低く、ゆっくり。静かなのにぞっとする",
+   "out": "lines/15_kowamote.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "み、見えねぇ…！",
+   "tone": "ふるえ声で、声が裏返る",
+   "out": "lines/16_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "あっ、自転車…！",
+   "tone": "はっとして、あわてて",
+   "out": "lines/17b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "すみません、誘導を…",
+   "tone": "おずおずと、小さくなって頼む",
+   "out": "lines/17c_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "もう一度、確認…",
+   "tone": "ふるえながら、自分に言い聞かせる",
+   "out": "lines/18a_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "やっと戻れた…",
+   "tone": "へなへなと力がぬけ、ほっとする",
+   "out": "lines/18c_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "もう二度と、近道しねぇ…！",
+   "tone": "半泣きで、しぼり出すように",
+   "out": "lines/19_kanamori.wav"
+  }
+ ]
+}

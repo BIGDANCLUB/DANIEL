@@ -365,7 +365,8 @@ def mobile(t, s):
 
 
 def explanation(im, s, t):
-    k = ease((t - s.cue("ping")) / 0.39)
+    full = s.part == "p03"
+    k = 1 if s.fx == "devotion" else ease((t - s.cue("ping")) / 0.39)
     if k == 0:
         return
     d = ImageDraw.Draw(im, "RGBA")
@@ -381,13 +382,27 @@ def explanation(im, s, t):
     heart(d, x + 90, y + 82, 44)
     label(d, x + 169, y + 80, "スキメーター", 49, aqua, anchor="lm")
     d.line((x + 45, y + 153, x + 880, y + 153), (163, 253, 255, 140), 3)
-    label(d, x + 462, y + 258, "好感度", 93, "white")
-    if t >= s.captions[1][0]:
+    label(
+        d,
+        x + 462,
+        y + 258,
+        "好感度 100" if full else "好感度",
+        93,
+        "#ffdf65" if full else "white",
+    )
+    if full:
+        text = "最大値" if s.fx == "maximum" else "あなたのためなら、なんでもできる"
+        label(d, x + 462, y + 377, text, 46, "#ffe1ee")
+    elif t >= s.captions[1][0]:
         label(d, x + 462, y + 377, "あなたをどれくらい好きか", 53, "#ffe1ee")
     d.rounded_rectangle((x + 98, y + 476, x + 826, y + 505), 13, "#486582")
-    r = 0.78 * ease((t - 0.64) / 1.55) + 0.22 * ease((t - s.captions[2][0]) / 0.84)
+    r = 1 if full else 0.78 * ease((t - 0.64) / 1.55) + 0.22 * ease((t - s.captions[2][0]) / 0.84)
     if r > 0:
-        d.rounded_rectangle((x + 98, y + 476, x + 98 + 728 * r, y + 505), 13, "#ff77a8")
+        d.rounded_rectangle(
+            (x + 98, y + 476, x + 98 + 728 * r, y + 505),
+            13,
+            "#ffda44" if full else "#ff77a8",
+        )
         star(d, x + 98 + 728 * r, y + 490, 27, "white")
     for xx, n in [(98, "0"), (826, "100")]:
         label(d, x + xx, y + 554, n, 49, aqua)
@@ -514,6 +529,169 @@ def school_fx(im, s, t, u, track):
             d.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), (255, 248, 192, round(213 * k)))
 
 
+@lru_cache(maxsize=2)
+def backlight():
+    # A soft fan of light across the floor from the sliding door.
+    layer = Image.new("RGBA", (480, 270))
+    d = ImageDraw.Draw(layer)
+    d.polygon([(242, 3), (335, 3), (424, 280), (-10, 280)], (255, 224, 151, 68))
+    d.ellipse((179, -43, 393, 301), (255, 244, 201, 121))
+    return layer.filter(ImageFilter.GaussianBlur(26)).resize(HD)
+
+
+def thump(im, dt):
+    if not 0 < dt < 1.62:
+        return
+    k = ease(dt / 0.15) * (1 - ease((dt - 1.09) / 0.53))
+    d = ImageDraw.Draw(im, "RGBA")
+    for i in range(28):
+        a = i * tau / 28
+        r = 1.22 - 0.41 * k + 0.12 * sin(i * 52)
+        points = [
+            (960 + 1010 * q * cos(a + b), 520 + 625 * q * sin(a + b))
+            for q, b in ((r, 0), (1.52, -0.038), (1.52, 0.038))
+        ]
+        d.polygon(points, (255, 243, 219, round(214 * k)))
+    for side in (-1, 1):
+        x, y = 960 + side * (430 + 154 * ease(dt / 0.76)), 415 + 47 * side
+        for size in (92, 121):
+            r = k * size / 16
+            pts = [
+                (
+                    x + 16 * r * sin(a) ** 3,
+                    y - r * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)),
+                )
+                for a in np.linspace(0, tau, 61)
+            ]
+            d.line(pts, (255, 101, 134, round(238 * k)), 12, joint="curve")
+    label(d, 960, 114, "！", max(1, round(k * 234)), "#ff5272", 12, "#fff2bb")
+
+
+def evening_phone(s, t, u):
+    im = gradient(HD, (128, 74, 112), (255, 180, 105)).copy()
+    d = ImageDraw.Draw(im, "RGBA")
+    for j in range(24):
+        x = (j * 733 + 18 * t) % 2120 - 100
+        y = j * 427 % 1180
+        r = 56 + j % 4 * 24
+        d.ellipse((x - r, y - r, x + r, y + r), (255, 220, 154, 32))
+    x = 960
+    y = 64 - round(37 * ease(u))
+    d.rounded_rectangle((x - 506, y, x + 506, 1500), 114, "#17192c", "#98a4c5", 10)
+    d.rounded_rectangle((x - 465, y + 40, x + 465, 1500), 82, "#413a72")
+    d.rounded_rectangle((x - 94, y + 53, x + 94, y + 96), 23, "#17192c")
+    label(d, x - 308, y + 88, "17:26", 35, "#f8f9ff")
+    for i in range(4):
+        p = x + 255 + 16 * i
+        d.rounded_rectangle((p, y + 93 - i * 7, p + 9, y + 106), 3, "white")
+    d.rounded_rectangle((x + 334, y + 77, x + 403, y + 106), 7, None, "white", 4)
+    d.rectangle((x + 341, y + 84, x + 382, y + 99), "#ffacb8")
+    heart(d, x - 200, y + 263, 60)
+    label(d, x + 70, y + 263, "スキメーター", 63, "white")
+    d.line((x - 382, y + 377, x + 382, y + 377), "#9788bc", 3)
+    label(d, x, y + 493, "白雪まどか", 88, "#ffde78", 4, "#6d3f49")
+    number(im, "100", x, y + 711, 472, t)
+    if s.fx == "notice":
+        k = ease((t - s.cue("ping")) / 0.29)
+        if k > 0:
+            top = y + 138 - round(497 * (1 - k))
+            d.rounded_rectangle(
+                (x - 439, top, x + 439, top + 249),
+                44,
+                (249, 249, 255, 253),
+                "#cce4fa",
+                4,
+            )
+            heart(d, x - 339, top + 124, 61)
+            for j, line in enumerate(("スキメーター：", "明日、あなたに大きな", "変化があります")):
+                label(
+                    d,
+                    x - 233,
+                    top + 50 + 70 * j,
+                    line,
+                    43 if j == 0 else 55,
+                    "#554a7c" if j == 0 else "#282445",
+                    anchor="lm",
+                )
+    return im
+
+
+@lru_cache(maxsize=1)
+def window_shade():
+    # Hold contrast behind the gold leaf against the west-facing windows.
+    shade = Image.new("RGBA", (320, 184), "#8e4739")
+    alpha = Image.new("L", shade.size)
+    ImageDraw.Draw(alpha).ellipse((48, 47, 272, 137), 142)
+    shade.putalpha(alpha.filter(ImageFilter.GaussianBlur(23)))
+    return shade
+
+
+def chapter_three(im, s, t, u, track):
+    f = s.fx
+    if im is None:
+        return evening_phone(s, t, u)
+    if f == "door":
+        im.paste(
+            backlight(),
+            mask=backlight()
+            .getchannel("A")
+            .point(lambda p: round(p * (0.5 + 0.49 * ease(t / 1.6)))),
+        )
+    if f in ("door", "entrance", "locks", "hello", "portrait", "kind"):
+        dust(im, t + int(s.name[-2:]) * 2)
+        if f != "door":
+            d = ImageDraw.Draw(im, "RGBA")
+            for j in range(14):
+                x = 960 + (1 if j % 2 else -1) * (514 + 304 * sin(j * 78) ** 2) + 37 * sin(t + j)
+                y = 110 + ((73 * j - 42 * t) % 835)
+                k = (0.5 + 0.5 * cos(4 * t + 17 * j)) ** 2
+                star(d, x, y, 47 * k, (255, 242, 162, 222))
+                star(d, x, y, 31 * k, (255, 255, 255, 255))
+    scale = im.width / 1920
+    for value, px, py, width in track["labels"]:
+        x = px * 1920 - (67 if f == "pat" else 0)
+        y = py * 1080
+        if value == 100:
+            # Deliberately no easing, idle drift, reaction or score change.
+            w = min(600, (1880 if f == "arrive" else 2230) / width)
+            if f != "reveal":
+                y = max(0.235 * w + 30, y)
+            if f in ("arrive", "fixed", "farewell"):
+                shade = window_shade().resize((round(w * scale * 1.65), round(w * scale * 0.95)))
+                centre(im, shade, x * scale, y * scale)
+            number(im, "100", x * scale, y * scale, w * scale, t)
+            continue
+        h = min(166, 890 / width)
+        y = max(0.69 * h + 29, y)
+        if f == "bounce":
+            y -= 57 * sin(pi * ease((t - 0.48) / 0.52))
+        if f in ("pocket", "pat"):
+            dt = t - s.sounds[0][0]
+            sign = 1 if f == "pat" else -1
+            if dt > 0.21:
+                value += sign
+            if 0 < dt < 1.14:
+                k = ease(dt / 0.18) * (1 - ease((dt - 0.81) / 0.33))
+                label(
+                    ImageDraw.Draw(im),
+                    x + h + 90,
+                    y + 12 - sign * 34 * k,
+                    f"{sign:+}",
+                    max(1, round(87 * k)),
+                    "#81ffbe" if sign == 1 else "#8bd7ff",
+                    6,
+                    "#242449",
+                )
+        centre(im, digits(value, max(1, round(h * scale))), x * scale, y * scale)
+    if f in ("maximum", "devotion"):
+        explanation(im, s, t)
+    if f == "heart":
+        thump(im, t - s.cue("pulse"))
+    if f == "sunset":
+        return Image.blend(im, Image.new("RGB", im.size), ease((t - s.seconds + 1.93) / 1.8))
+    return im
+
+
 def frame_path(s, n, preview):
     return OUT / ("frames_preview" if preview else "frames") / s.name / f"{n:04}.png"
 
@@ -551,6 +729,17 @@ def picture(s, n, preview=False):
                 raise ValueError(f"Unexpected dimensions: {path}")
             # Simple score shots can be composited at the native preview resolution.
             native = s.part != "p01" and s.fx not in (
+                "door",
+                "entrance",
+                "locks",
+                "hello",
+                "portrait",
+                "kind",
+                "maximum",
+                "devotion",
+                "heart",
+                "pocket",
+                "pat",
                 "hint",
                 "meter",
                 "light",
@@ -559,7 +748,9 @@ def picture(s, n, preview=False):
                 "gain",
             )
             im = src.resize(HD, Image.Resampling.BICUBIC) if preview and not native else src.copy()
-    if s.part != "p01":
+    if s.part == "p03":
+        im = chapter_three(im, s, t, u, track)
+    elif s.part != "p01":
         school_fx(im, s, t, u, track)
     elif s.place == ROOF:
         im = rooftop(im, s, t, u, track)
@@ -606,8 +797,100 @@ def note(key):
     return 440 * 2 ** ((key - 69) / 12)
 
 
+def chapter_music(shots, music, tone):
+    """Resolve p02's Fmaj9, then switch arrangements on the actual fitted cuts."""
+    starts = {}
+    end = 0
+    for s in shots:
+        starts[s.fx] = end
+        end += s.seconds
+    for j, key in enumerate((65, 69, 72, 76, 79, 84, 88, 91, 96)):
+        tone(music, 0.27 + 0.145 * j, note(key), 2.55, 0.044, 1.67, 0.012, 0.32)
+    chords = [
+        (41, 53, 60, 64, 69, 72),
+        (45, 57, 60, 64, 67, 72),
+        (46, 53, 58, 62, 65, 69),
+        (48, 55, 60, 64, 67, 74),
+        (50, 57, 62, 65, 69, 76),
+        (45, 52, 60, 64, 67, 72),
+        (43, 50, 58, 62, 65, 69),
+        (48, 55, 58, 62, 64, 67),
+    ]
+    for evening, start, stop, bar in (
+        (False, 1.61, starts["under"], 3.0),
+        (True, starts["alone"], end, 4.12),
+    ):
+        for i, at in enumerate(np.arange(start, stop - 0.4, bar)):
+            chord = chords[
+                ([4, 1, 2, 0, 6, 4, 2, 3] if evening else [0, 1, 2, 3, 4, 5, 6, 7])[i % 8]
+            ]
+            for j, key in enumerate(chord[:5]):
+                duration = min(bar * 1.27, stop - at + 0.52)
+                t = clock(duration)
+                pad = np.sin(pi * t / duration) ** 1.65
+                for detune in (0.997, 1.003):
+                    wave = np.sin(tau * note(key) * detune * t)
+                    pos = round(SR * at)
+                    music[pos : pos + len(t)] += 0.008 * wave * pad
+            for j, idx in enumerate((0, 2, 4, 3, 5, 4, 3, 2)):
+                if evening and j in (1, 3, 6):
+                    continue
+                when = at + bar * j / 8
+                if when < stop:
+                    key = chord[idx] + (12 if not evening and j == 4 else 0)
+                    tone(
+                        music,
+                        when,
+                        note(key),
+                        2.6,
+                        0.058 if not j else 0.036,
+                        1.51,
+                        0.014,
+                        0.22,
+                    )
+    # Short alternating bass and woodblock-like offbeats. Leave room for the holds.
+    for i, at in enumerate(np.arange(starts["under"], starts["alone"] - 0.38, 0.225)):
+        chord = chords[(i // 8) % 8]
+        beat = i % 8
+        if beat in (0, 4):
+            tone(
+                music,
+                at,
+                note(chord[0] + (7 if beat else 0)),
+                0.57,
+                0.072,
+                4.1,
+                0.009,
+                0.45,
+            )
+        if beat in (2, 6):
+            for key in chord[2:5]:
+                tone(music, at, note(key), 0.21, 0.025, 9, 0.012, 0.35)
+        if i % 16 in (0, 3, 5, 7, 10, 11, 14):
+            key = chord[2 + (i // 16 + i) % 4]
+            tone(
+                music,
+                at + 0.022,
+                note(key + 12),
+                0.42,
+                0.043,
+                7,
+                0.007,
+                0.24,
+                slide=-16,
+            )
+    for fx in ("reveal", "steady", "fixed", "heart", "pen", "notice"):
+        pos = round(starts[fx] * SR)
+        length = next(s.seconds for s in shots if s.fx == fx)
+        t = clock(length)
+        music[pos : pos + len(t)] *= 1 - 0.76 * np.sin(pi * t / length) ** 2
+    start = round((end - 1.93) * SR)
+    music[start:] *= np.clip(1 - clock((len(music) - start) / SR) / 1.8, 0, 1) ** 1.45
+
+
 def mix_audio(path, shots):
     school = shots[0].part != "p01"
+    chapter = shots[0].part == "p03"
     length = sum(s.frames for s in shots) * SR // FPS
     picture_end = length / SR
     length += SR  # one second of music for the next part
@@ -675,7 +958,7 @@ def mix_audio(path, shots):
         else sum(s.seconds for s in shots[: next(i for i, s in enumerate(shots) if s.fx == "pop")])
     )
     for i, start in enumerate(
-        np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
+        () if chapter else np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
     ):
         chord = [
             (50, 57, 62, 65, 69),
@@ -701,11 +984,57 @@ def mix_audio(path, shots):
             if i % 16 in (7, 10, 11, 13):
                 key = chord[(i // 16 + i) % 3 + 2]
                 tone(music, start + 0.033, note(key + 12), 0.33, 0.03, 6, slide=-14)
-    if school:
+    if chapter:
+        chapter_music(shots, music, tone)
+    elif school:
         for key in (53, 60, 64, 69, 79):
             tone(music, picture_end - 1, note(key), 2, 0.046, 1.16, attack=0.069)
 
     def effect(start, name):
+        if name == "fanfare":
+            for i, key in enumerate((41, 48, 53, 60, 65, 69, 72, 76, 84)):
+                tone(
+                    effects,
+                    start + 0.021 * i,
+                    note(key),
+                    2.46,
+                    0.108,
+                    1.52,
+                    0.007,
+                    0.39,
+                )
+            t = clock(1.84)
+            put(
+                effects,
+                start,
+                0.041 * np.diff(rng.normal(size=t.size + 1)) * np.exp(-3.8 * t),
+            )
+            return
+        if name == "pulse":
+            for delay, hz in ((0, 109), (0.19, 86)):
+                tone(effects, start + delay, hz, 0.34, 0.37, 9, 0.008, 0.27, -154)
+            return
+        if name in ("slide", "paper"):
+            for j in range(1 if name == "slide" else 5):
+                duration = 1.54 if name == "slide" else 0.41
+                t = clock(duration)
+                noise = rng.normal(size=t.size)
+                if name == "slide":
+                    noise = np.convolve(noise, np.ones(23) / 10, "same")
+                else:
+                    noise = np.diff(noise, prepend=0) * 0.27
+                put(
+                    effects,
+                    start + j * 0.175,
+                    0.061 * noise * np.sin(pi * t / duration) ** 2,
+                )
+            if name == "slide":
+                tone(effects, start + 1.55, 132, 0.2, 0.13, 21)
+            return
+        if name == "tap":
+            tone(effects, start, 728, 0.134, 0.114, 37, 0.002, 0.47)
+            tone(effects, start, 294, 0.127, 0.132, 43, 0.001)
+            return
         if name == "fall":
             tone(effects, start, 1060, 0.69, 0.16, 2, slide=-1280)
             return

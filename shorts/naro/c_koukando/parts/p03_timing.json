@@ -1,0 +1,522 @@
+{
+  "p03_s01": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 1.5,
+    "end": 3.682,
+    "wav_seconds": null,
+    "say": "しらゆきさん、おはよう！"
+  },
+  "p03_s02": {
+    "frames": 80,
+    "seconds": 3.3333333333333335,
+    "start": 0.65,
+    "end": 2.468,
+    "wav_seconds": null,
+    "say": "今日もかわいい……。"
+  },
+  "p03_s03": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.24,
+    "end": 2.785,
+    "wav_seconds": null,
+    "say": "テスト、またいちいだってさ。"
+  },
+  "p03_s04": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 1.43,
+    "end": 2.339,
+    "wav_seconds": null,
+    "say": "おはよう。"
+  },
+  "p03_s05": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s06": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.23,
+    "end": 3.685,
+    "wav_seconds": null,
+    "say": "しらゆきまどか。がっこういちの美少女。"
+  },
+  "p03_s07": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0.18,
+    "end": 1.8159999999999998,
+    "wav_seconds": null,
+    "say": "成績は学年いちい。"
+  },
+  "p03_s08": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.45,
+    "end": 3.177,
+    "wav_seconds": null,
+    "say": "だれにでも、同じやさしい笑顔。"
+  },
+  "p03_s09": {
+    "frames": 80,
+    "seconds": 3.3333333333333335,
+    "start": 0.32,
+    "end": 2.8649999999999998,
+    "wav_seconds": null,
+    "say": "ぼくとは、話したこともない。"
+  },
+  "p03_s10": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0.48,
+    "end": 2.662,
+    "wav_seconds": null,
+    "say": "席も、教室のはしとはし。"
+  },
+  "p03_s11": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.32,
+    "end": 3.2289999999999996,
+    "wav_seconds": null,
+    "say": "だから数字は、ゼロのはずだった。"
+  },
+  "p03_s12": {
+    "frames": 122,
+    "seconds": 5.083333333333333,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s13": {
+    "frames": 56,
+    "seconds": 2.3333333333333335,
+    "start": 0.6,
+    "end": 1.6909999999999998,
+    "wav_seconds": null,
+    "say": "……ひゃく？"
+  },
+  "p03_s14": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s15": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.48,
+    "end": 3.207,
+    "wav_seconds": null,
+    "say": "見まちがいじゃない。ひゃくだ。"
+  },
+  "p03_s16": {
+    "frames": 122,
+    "seconds": 5.083333333333333,
+    "start": 0.41,
+    "end": 4.5920000000000005,
+    "wav_seconds": null,
+    "say": "しかも金色。ほかの人の数字は、みんな白いのに。"
+  },
+  "p03_s17": {
+    "frames": 62,
+    "seconds": 2.5833333333333335,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s18": {
+    "frames": 98,
+    "seconds": 4.083333333333333,
+    "start": 0.65,
+    "end": 3.377,
+    "wav_seconds": null,
+    "say": "こうかんどひゃく。最大値です。"
+  },
+  "p03_s19": {
+    "frames": 124,
+    "seconds": 5.166666666666667,
+    "start": 0.34,
+    "end": 4.522,
+    "wav_seconds": null,
+    "say": "「あなたのためなら、なんでもできる」状態です。"
+  },
+  "p03_s20": {
+    "frames": 58,
+    "seconds": 2.4166666666666665,
+    "start": 0.55,
+    "end": 1.823,
+    "wav_seconds": null,
+    "say": "いやいやいや。"
+  },
+  "p03_s21": {
+    "frames": 76,
+    "seconds": 3.1666666666666665,
+    "start": 0.49,
+    "end": 2.49,
+    "wav_seconds": null,
+    "say": "話したこともないのに？"
+  },
+  "p03_s22": {
+    "frames": 74,
+    "seconds": 3.0833333333333335,
+    "start": 1.17,
+    "end": 2.4429999999999996,
+    "wav_seconds": null,
+    "say": "なに見てんだ？"
+  },
+  "p03_s23": {
+    "frames": 70,
+    "seconds": 2.9166666666666665,
+    "start": 0.22,
+    "end": 1.8559999999999999,
+    "wav_seconds": null,
+    "say": "な、なんでもない！"
+  },
+  "p03_s24": {
+    "frames": 88,
+    "seconds": 3.6666666666666665,
+    "start": 0.47,
+    "end": 3.0149999999999997,
+    "wav_seconds": null,
+    "say": "こわれている。きっとそうだ。"
+  },
+  "p03_s25": {
+    "frames": 130,
+    "seconds": 5.416666666666667,
+    "start": 0.56,
+    "end": 4.742000000000001,
+    "wav_seconds": null,
+    "say": "ぼくはその日、授業をひとつも聞いていなかった。"
+  },
+  "p03_s26": {
+    "frames": 118,
+    "seconds": 4.916666666666667,
+    "start": 0.34,
+    "end": 3.976,
+    "wav_seconds": null,
+    "say": "ずっと、しらゆきさんの頭の上を見ていた。"
+  },
+  "p03_s27": {
+    "frames": 144,
+    "seconds": 6.0,
+    "start": 0.14,
+    "end": 5.776,
+    "wav_seconds": null,
+    "say": "友だちが、ろくじゅうにとごじゅうはち。それでもじゅうぶん高い。"
+  },
+  "p03_s28": {
+    "frames": 118,
+    "seconds": 4.916666666666667,
+    "start": 0.41,
+    "end": 4.41,
+    "wav_seconds": null,
+    "say": "なのに、ぼくに向いている数字だけが、ひゃく。"
+  },
+  "p03_s29": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s30": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s31": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s32": {
+    "frames": 98,
+    "seconds": 4.083333333333333,
+    "start": 0.69,
+    "end": 3.235,
+    "wav_seconds": null,
+    "say": "来る。こっちに来る。なんで。"
+  },
+  "p03_s33": {
+    "frames": 82,
+    "seconds": 3.4166666666666665,
+    "start": 0.73,
+    "end": 2.73,
+    "wav_seconds": null,
+    "say": "……なにか、ついてる？"
+  },
+  "p03_s34": {
+    "frames": 52,
+    "seconds": 2.1666666666666665,
+    "start": 0.27,
+    "end": 1.725,
+    "wav_seconds": null,
+    "say": "えっ、あ、いや！"
+  },
+  "p03_s35": {
+    "frames": 100,
+    "seconds": 4.166666666666667,
+    "start": 0.22,
+    "end": 3.8560000000000003,
+    "wav_seconds": null,
+    "say": "数字が……じゃなくて、なんでもないです！"
+  },
+  "p03_s36": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.77,
+    "end": 1.315,
+    "wav_seconds": null,
+    "say": "数字？"
+  },
+  "p03_s37": {
+    "frames": 58,
+    "seconds": 2.4166666666666665,
+    "start": 0.24,
+    "end": 1.876,
+    "wav_seconds": null,
+    "say": "なんでもないです！"
+  },
+  "p03_s38": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.57,
+    "end": 2.025,
+    "wav_seconds": null,
+    "say": "ふふ。へんなの。"
+  },
+  "p03_s39": {
+    "frames": 98,
+    "seconds": 4.083333333333333,
+    "start": 0.33,
+    "end": 3.603,
+    "wav_seconds": null,
+    "say": "笑われた。ふつうなら、ここで下がる。"
+  },
+  "p03_s40": {
+    "frames": 124,
+    "seconds": 5.166666666666667,
+    "start": 0.35,
+    "end": 3.986,
+    "wav_seconds": null,
+    "say": "なのにひゃくのまま。いちミリも動かない。"
+  },
+  "p03_s41": {
+    "frames": 100,
+    "seconds": 4.166666666666667,
+    "start": 0.82,
+    "end": 3.7289999999999996,
+    "wav_seconds": null,
+    "say": "ぼくは、ためしてみることにした。"
+  },
+  "p03_s42": {
+    "frames": 124,
+    "seconds": 5.166666666666667,
+    "start": 0.39,
+    "end": 4.935,
+    "wav_seconds": null,
+    "say": "だいちの数字は、パンで上がって、ことわると下がる。"
+  },
+  "p03_s43": {
+    "frames": 76,
+    "seconds": 3.1666666666666665,
+    "start": 0.48,
+    "end": 2.48,
+    "wav_seconds": null,
+    "say": "なら、しらゆきさんは？"
+  },
+  "p03_s44": {
+    "frames": 70,
+    "seconds": 2.9166666666666665,
+    "start": 0.57,
+    "end": 1.115,
+    "wav_seconds": null,
+    "say": "あっ。"
+  },
+  "p03_s45": {
+    "frames": 58,
+    "seconds": 2.4166666666666665,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s46": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s47": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s48": {
+    "frames": 74,
+    "seconds": 3.0833333333333335,
+    "start": 0.74,
+    "end": 2.376,
+    "wav_seconds": null,
+    "say": "はい、落としたよ。"
+  },
+  "p03_s49": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.38,
+    "end": 1.835,
+    "wav_seconds": null,
+    "say": "あ、ありがとう。"
+  },
+  "p03_s50": {
+    "frames": 76,
+    "seconds": 3.1666666666666665,
+    "start": 1.08,
+    "end": 1.989,
+    "wav_seconds": null,
+    "say": "動かない。"
+  },
+  "p03_s51": {
+    "frames": 50,
+    "seconds": 2.0833333333333335,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s52": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s53": {
+    "frames": 88,
+    "seconds": 3.6666666666666665,
+    "start": 0.43,
+    "end": 3.157,
+    "wav_seconds": null,
+    "say": "はい。……今日、よく落とすね。"
+  },
+  "p03_s54": {
+    "frames": 56,
+    "seconds": 2.3333333333333335,
+    "start": 0.31,
+    "end": 1.7650000000000001,
+    "wav_seconds": null,
+    "say": "す、すみません。"
+  },
+  "p03_s55": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 0.41,
+    "end": 4.774,
+    "wav_seconds": null,
+    "say": "にかいやっても、ひゃく。上がりも下がりもしない。"
+  },
+  "p03_s56": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s57": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.84,
+    "end": 3.385,
+    "wav_seconds": null,
+    "say": "犬は、なでたらいち上がった。"
+  },
+  "p03_s58": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0.43,
+    "end": 1.7029999999999998,
+    "wav_seconds": null,
+    "say": "分かりやすい。"
+  },
+  "p03_s59": {
+    "frames": 128,
+    "seconds": 5.333333333333333,
+    "start": 0.43,
+    "end": 4.612,
+    "wav_seconds": null,
+    "say": "だいちも、母さんも、先生も。みんな理由がある。"
+  },
+  "p03_s60": {
+    "frames": 122,
+    "seconds": 5.083333333333333,
+    "start": 0.63,
+    "end": 4.266,
+    "wav_seconds": null,
+    "say": "でもしらゆきさんは、なにをしてもひゃく。"
+  },
+  "p03_s61": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0.72,
+    "end": 3.0839999999999996,
+    "wav_seconds": null,
+    "say": "理由が分からないひゃくは、"
+  },
+  "p03_s62": {
+    "frames": 98,
+    "seconds": 4.083333333333333,
+    "start": 0.22,
+    "end": 2.947,
+    "wav_seconds": null,
+    "say": "ゼロよりも、ずっとこわかった。"
+  },
+  "p03_s63": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p03_s64": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0.93,
+    "end": 1.839,
+    "wav_seconds": null,
+    "say": "……変化？"
+  },
+  "p03_s65": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  }
+}

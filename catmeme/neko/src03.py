@@ -3,5 +3,5 @@ SRC = "src/src03.mov"
 CROP_H = 1920   # 下の白い帯はないので全部使う
 CLIPS = [
     dict(name="keisan", t=(0.0, 5.75), cap=("計算通りですが", "なにか？"),
-         se=[(0.6, "game_mario_jump", -6), (0.95, "fall_hyuu", -8), (1.25, "don_hit", -3), (4.25, "shine_kiraan_maou", -8)]),
+         se=[(0.6, "jump_low", -5), (0.95, "fall_hyuu", -8), (1.25, "don_hit", -3), (4.25, "shine_kiraan_maou", -8)]),
 ]

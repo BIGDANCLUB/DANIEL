@@ -5,7 +5,7 @@ CROP_H = 975   # 12/20 ユーザー指定：左下の「AI生成」の表示が�
 CROP_TOP = 54   # 上の「リミックス」などのボタン（画面収録の写りこみ）を切る
 CLIPS = [
     dict(name="owarai", t=(0.0, 14.9), cap=("", "お笑い芸人"),
-         se=[(0.8, "boing_01", -8), (1.8, "whoosh_shu", -6), (2.55, "game_mario_jump", -6), (2.85, "fall_hyuu", -8),
+         se=[(0.8, "boing_01", -8), (1.8, "whoosh_shu", -6), (2.55, "game_mario_jump_retro_hop_excited", -6), (2.85, "fall_hyuu", -8),
              (3.3, "explosion_baan", -10), (5.4, "question_mark_pop_confused_huh", -6), (8.0, "chin_bell_failure_sad_ending", -5),
              (12.0, "deflate_hyororo", -8)]),
 ]

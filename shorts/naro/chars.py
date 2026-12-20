@@ -222,7 +222,10 @@ def _portrait(s, emotion):
 
 
 def set_face(root, expression):
-    if expression not in FACES:
+    if expression not in FACES and not (
+        root.get("style") == "C"
+        and expression in ("blink", "smile_open", "surprised_closed")
+    ):
         raise ValueError(expression)
     spec = json.loads(root["spec"])
     chic = root.get("style") == "C"
@@ -1775,7 +1778,7 @@ def _chic_portrait(s, emotion):
     pen = ImageDraw.Draw(face)
     sad = emotion in ("sad", "teary")
     angry = emotion == "angry"
-    surprise = emotion == "surprised"
+    surprise = emotion in ("surprised", "surprised_closed")
     for sg in (-1, 1):
 
         def stroke(a, b, c, w, color, ends=(0.03, 0.03), sg=sg):
@@ -1801,7 +1804,7 @@ def _chic_portrait(s, emotion):
             0.009 if girl else 0.014,
             mix(s["hair"], ink, 0.55),
         )
-        if sg == 1 and emotion == "wink":
+        if emotion == "blink" or (sg == 1 and emotion == "wink"):
             stroke((0.102, y + 0.024), (0.217, y - 0.058), (0.344, y + 0.008), 0.018, ink)
             stroke((0.289, y - 0.009), (0.33, y - 0.015), (0.35, y - 0.04), 0.011, ink)
             continue
@@ -1885,7 +1888,10 @@ def _chic_portrait(s, emotion):
                 a = 0.28 + 0.021 * k
                 stroke((a, 0.363), (a + 0.004, 0.35), (a + 0.01, 0.34), 0.004, "de8077")
     mouth = "6e3c38"
-    if surprise:
+    if emotion == "smile_open":
+        ellipse(pen, 0, 0.43, 0.063, 0.043, "#803836")
+        ellipse(pen, 0, 0.452, 0.043, 0.017, "#f09287")
+    elif emotion == "surprised":
         ellipse(pen, 0, 0.426, 0.029, 0.037, "#8b514d")
     elif sad or angry:
         stroke((-0.056, 0.44), (0, 0.408), (0.055, 0.437), 0.007, mouth)

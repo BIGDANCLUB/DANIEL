@@ -168,3 +168,173 @@ def build_classroom():
                 1,
             )
     return room
+
+
+def bedroom():
+    room = link("bedroom", None, (0, 0, 0))
+    box(room, "wall", "645d83", (0, 3, 3), (14, 0.1, 7))
+    box(room, "window", "353763", (-2.2, 2.8, 3.45), (3.9, 0.2, 3.5))
+    box(room, "midnight", _daylight("2d408e", 0.63), (-2.2, 2.68, 3.45), (3.7, 0.04, 3.3))
+    rand = random.Random(7)
+    for i in range(12):
+        x = -3.92 + i * 0.31
+        h = rand.uniform(0.35, 1.48)
+        box(room, "building", "252742", (x, 2.55, 1.8 + h / 2), (0.32, 0.08, h))
+        for j in range(int(h / 0.17)):
+            if rand.random() < 0.47:
+                box(
+                    room,
+                    "window",
+                    _daylight("ffd493", 1.2),
+                    (x, 2.5, 1.9 + j * 0.17),
+                    (0.12, 0.02, 0.063),
+                )
+    for x in (-3.92, -2.1, -0.57):
+        box(room, "sash", "36365a", (x, 2.42, 3.45), (0.083, 0.15, 3.46))
+    for i in range(7):
+        puff(room, "curtain", "7375a1", (-0.62 + 0.17 * i, 2.17, 3.3), (0.32, 0.32, 4.8), 0.24)
+    box(room, "bookcase", "784e67", (2.24, 2.3, 2.76), (2.95, 0.41, 3.17))
+    for z in (1.62, 2.45, 3.28):
+        box(room, "shelf", "ad765f", (2.2, 1.93, z), (2.91, 0.54, 0.09))
+        for i in range(13):
+            h = rand.uniform(0.41, 0.72)
+            box(
+                room,
+                "book",
+                rand.choice(["736990", "d79069", "698b9e", "efc495"]),
+                (1 + 0.19 * i, 1.95, z + 0.04 + h / 2),
+                (0.17, 0.32, h),
+            )
+    box(room, "headboard", "94645e", (0, 0.98, 1.53), (3.74, 0.2, 1.8), 0.09)
+    puff(room, "pillow", "cfdbff", (0, 0.58, 1.81), (3.38, 0.72, 1.26), 0.47)
+
+
+def phone(actor):
+    for child in actor.children:
+        if child.name.split(".")[0] in {
+            "tie",
+            "knot",
+            "shirt",
+            "lapel",
+            "brass",
+            "pocket",
+            "collar",
+        }:
+            child.hide_render = True
+    puff(actor, "hood", "506287", (0, 0.024, 2.076), (1, 0.71, 0.31))
+    puff(actor, "quilt", "8594ce", (0, -0.9, 1.15), (3.62, 3.32, 0.77), 0.43)
+    puff(actor, "fold", "b6c5dd", (0, -0.48, 1.37), (3.65, 0.68, 0.43), 0.46)
+    # Along the raised arm, the local -Z axis points towards the camera.
+    grip = link("phone", actor["arm.L"], (-0.117, 0.145, -0.925))
+    grip.rotation_euler.x = 1.48
+    box(grip, "case", "69789d", (0, 0, 0), (0.337, 0.063, 0.661), 0.029)
+    box(grip, "display", _daylight("b2ddff", 2), (0, 0.033, 0), (0.309, 0.008, 0.627))
+    box(grip, "camera module", "292944", (-0.079, -0.037, 0.231), (0.116, 0.028, 0.145), 0.013)
+    for z in (0.204, 0.261):
+        puff(grip, "lens", "53618a", (-0.079, -0.056, z), (0.042, 0.02, 0.042))
+
+
+def kitchen(reverse=False):
+    room = link("kitchen", None, (0, 0, 0))
+    box(room, "wall", "fff0de", (0, 3.5, 3), (18, 0.15, 7))
+    wood = "bb8157"
+    mint = "7cb7a8"
+    if reverse:
+        box(room, "doorway", wood, (1.3, 3.28, 2.22), (2.81, 0.24, 4.44))
+        box(room, "hall", "d19d7e", (1.3, 3.12, 2.15), (2.59, 0.14, 4.28))
+        for i in range(3):
+            box(room, "frame", wood, (-2.64 + i * 0.83, 3.31, 3.46 - i * 0.34), (0.72, 0.1, 0.96))
+            box(
+                room,
+                "print",
+                ("feb984", "a1d4d3", "eb9186")[i],
+                (-2.64 + i * 0.83, 3.24, 3.46 - i * 0.34),
+                (0.59, 0.07, 0.83),
+            )
+        return room
+    for i in range(-12, 13):
+        for j in range(5):
+            box(
+                room,
+                "backsplash",
+                "b6dcd2",
+                (i * 0.49, 3.31, 1.71 + j * 0.38),
+                (0.481, 0.07, 0.373),
+            )
+    for i in range(-5, 6):
+        x = i * 1.17
+        for z in (1, 4.58):
+            if z > 4 and -3.6 < x < 0.1:
+                continue
+            box(room, "cabinet", wood, (x, 2.83, z), (1.17, 0.87, 1.69))
+            box(room, "panel", "fff1d3" if z > 4 else mint, (x, 2.37, z), (1.14, 0.1, 1.62), 0.028)
+            box(room, "handle", "9c6946", (x, 2.28, 4 if z > 4 else 1.51), (0.43, 0.11, 0.069))
+    box(room, "worktop", "e9ba86", (0, 2.33, 1.86), (14, 1.96, 0.17), 0.05)
+    box(room, "window frame", wood, (-2.05, 3.11, 3.99), (4.38, 0.21, 3.36))
+    box(room, "sunlight", _daylight("fff6d6", 2), (-2.05, 2.98, 4), (4.16, 0.05, 3.17))
+    for x in (-3.36, -1.98, -0.6):
+        box(room, "mullion", "fff7e2", (x, 2.89, 4), (0.077, 0.14, 3.23))
+    box(room, "crossbar", "fff7e2", (-2.05, 2.87, 3.68), (4.18, 0.13, 0.09))
+    for i in range(4):
+        x = 1.52 + 0.49 * i
+        h = 0.48 + i % 2 * 0.15
+        puff(
+            room,
+            "canister",
+            ("f3ede2", "ffcc86")[i % 2],
+            (x, 2.14, 1.94 + h / 2),
+            (0.39, 0.41, h),
+            0.3,
+        )
+        puff(room, "lid", wood, (x, 2.14, 1.94 + h), (0.41, 0.45, 0.108), 0.35)
+    puff(room, "pot", "db6151", (-1.59, 1.87, 2.22), (1.18, 0.98, 0.56), 0.34)
+    puff(room, "lid", "f28163", (-1.59, 1.87, 2.531), (1.22, 1.09, 0.16))
+    puff(room, "knob", "583b3d", (-1.59, 1.87, 2.67), (0.21, 0.18, 0.16))
+    for sg in (-1, 1):
+        box(room, "handle", "563f44", (-1.59 + sg * 0.68, 1.87, 2.33), (0.32, 0.22, 0.113))
+    for x in (-3.25, 4):
+        puff(room, "planter", "eb9373", (x, 1.99, 2.23), (0.67, 0.61, 0.58), 0.5)
+        for i in range(-3, 4):
+            puff(
+                room,
+                "leaf",
+                "69a978" if i % 2 else "9abc5d",
+                (x + i * 0.123, 1.94, 2.76 - abs(i) * 0.048),
+                (0.23, 0.31, 0.71),
+                tilt=i * 21,
+            )
+    return room
+
+
+def mother():
+    root = link("mother", None, (0, 0, 0))
+    hair, skin, apron = "493036", "ffdcc4", "dc7967"
+    joint = link("neck", root, (0, 0, 2.43))
+    root["head"] = joint
+    puff(joint, "neck", skin, (0, 0, 0.023), (0.35, 0.37, 0.55))
+    puff(joint, "head", skin, (0, -0.034, 0.68), (1.14, 1.18, 1.27))
+    puff(joint, "hair", hair, (0, 0.062, 0.773), (1.29, 1.29, 1.32))
+    puff(joint, "band", "efb776", (0, 0.55, 1.08), (0.71, 0.43, 0.3))
+    puff(joint, "bun", hair, (0, 0.61, 1.238), (0.83, 0.7, 0.74))
+    for i in range(-3, 4):
+        puff(
+            joint,
+            "gathered lock",
+            "50353b",
+            (i * 0.141, 0.414, 0.726),
+            (0.247, 0.39, 0.94),
+            tilt=-i * 8,
+        )
+    puff(root, "blouse", "fff2db", (0, 0, 1.83), (1.07, 0.664, 1.19), 0.56)
+    puff(root, "apron", apron, (0, 0, 0.88), (1.29, 0.91, 1.58), 0.53)
+    puff(root, "sash", "ffac8c", (0, 0, 1.58), (1.16, 0.83, 0.226), 0.47)
+    for sg, side in ((-1, "R"), (1, "L")):
+        box(root, "strap", apron, (0.115 * sg, 0.365, 2.01), (0.134, 0.058, 0.944), 0.023, sg * 25)
+        puff(root, "bow", apron, (sg * 0.148, 0.467, 1.59), (0.348, 0.19, 0.237), 0.6, sg * -13)
+        box(root, "ribbon", apron, (sg * 0.104, 0.454, 1.35), (0.127, 0.073, 0.49), 0.018, -sg * 17)
+        arm = link("arm", root, (sg * 0.49, 0, 2.158))
+        root["arm." + side] = arm
+        puff(arm, "sleeve", "fff2db", (0, 0, -0.29), (0.394, 0.39, 0.937), 0.59)
+        puff(arm, "hand", skin, (0, 0, -0.802), (0.24, 0.26, 0.31))
+    puff(root, "knot", "ff9977", (0, 0.529, 1.589), (0.23, 0.17, 0.191))
+    return root

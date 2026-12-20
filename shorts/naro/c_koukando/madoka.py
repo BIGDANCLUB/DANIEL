@@ -5,12 +5,12 @@ from math import radians as rad
 
 import bpy
 import sets
-from chars import add_beauty_lights, box, linear, link, puff
+from chars import add_beauty_lights, box, linear, link, puff, set_face
 from make_sheet import camera, lamp, setup
 from mathutils import Vector
 from PIL import Image, ImageFilter
 
-from parts import BOY, GIRL, ease
+from parts import BOY, FPS, GIRL, ease
 from parts.p03 import DESK, DUSK, HALL, LESSON, MORNING, NOON, D
 from school import MATES, B, P, Y, bun, costume, speak
 
@@ -199,17 +199,17 @@ def morning(a, key, s, t, u, i):
             a.location.x = (0.65 - u * 1.28) if f == "entrance" else 0.37 - 0.78 * u
             a.location.y = 0.62 - 1.8 * u
             h.rotation_euler.z = rad(6 * sin(t))
-            return "neutral" if f == "locks" else "smile"
+            return "m_soft"
         if f == "hello":
             k = ease((t - 0.14) / 1.21)
             h.rotation_euler.z = rad(-10 + 34 * k)
             h.rotation_euler.y = rad(-5 * k + 1.2 * sin(t * 3))
             wave(a, t, ease((t - 0.85) / 0.73))
-            return "smile" if k > 0.65 else "neutral"
+            return "m_soft"
         if f == "portrait":
             h.rotation_euler.z = rad(-11 * u)
             h.rotation_euler.y = rad(3 - 8 * ease(u))
-            return "blush"
+            return "m_soft"
         if f == "kind":
             h.rotation_euler.x = rad(8 * sin(pi * ease((t - 0.51) / 1.3)))
             h.rotation_euler.z = rad(-6)
@@ -221,7 +221,7 @@ def morning(a, key, s, t, u, i):
             walk(a, t, 4.4, 1 - ease(u * 1.8))
             a.location.x = 0.54 * (1 - ease(u * 1.8))
             a.location.y = 0.5 - 1.15 * ease(u * 1.8)
-        return "smile"
+        return "m_soft"
     if f == "rub":
         k = ease(t / 0.44) * (1 - ease((u - 0.62) / 0.29))
         a["arm.R"].rotation_euler = (rad(-133 * k), 0, rad((17 + 7 * sin(t * 16)) * k))
@@ -231,6 +231,18 @@ def morning(a, key, s, t, u, i):
         h.rotation_euler.x = rad(-9 * ease(u * 2))
         return "surprised"
     return "neutral"
+
+
+def madoka_face(s, mood, t, phase):
+    # Keep the smile through speech and blinks. The lunch conversation is
+    # under narration, so give it its own rhythm.
+    opened = s.fx in ("friends", "lunchgold") and sin(5 * t + 1) > -0.35
+    for start, end, role, _ in s.captions:
+        if role == GIRL and start <= t < end:
+            opened = int((t - start) * FPS / 3) % 2 == 0
+    if mood == "m_soft" and any(0 <= t - b - phase < 0.115 for b in s.blinks):
+        mood = "m_blink"
+    return mood + "_open" if opened else mood
 
 
 def perform(s, actors, cam, t, u, animate):
@@ -274,8 +286,12 @@ def perform(s, actors, cam, t, u, animate):
             if s.place == MORNING
             else act(a, key, s, t, u, i, actors)
         )
-        if key != P:
-            speak(a, s, t, {M: GIRL, Y: BOY, B: D}.get(key, key), mood, 0.19 * i)
+        if key == M:
+            face = madoka_face(s, mood, t, 0.19 * i)
+            if a["expression"] != face:
+                set_face(a, face)
+        elif key != P:
+            speak(a, s, t, {Y: BOY, B: D}.get(key, key), mood, 0.19 * i)
         if score is None:
             continue
         # Track the floor mark instead of the animated hair. The gold never bobs.
@@ -482,7 +498,7 @@ def act(a, key, s, t, u, i, actors):
         return "neutral"
     if f in ("board", "stare"):
         h.rotation_euler.z = rad(8 * sin(t * 1.2))
-        return "neutral"
+        return "m_soft" if key == M else "neutral"
     if f in BREAD and key == Y:
         jolt = ease((t - 0.38) / 0.38) if f == "heart" else 0
         catch = ease((t - 0.78) / 0.39) if f == "heart" else 0
@@ -502,33 +518,38 @@ def act(a, key, s, t, u, i, actors):
         return "neutral" if f == "bite" and u < 0.53 else "surprised"
     if f == "friends":
         h.rotation_euler.z = rad(12 * sin(t * 1.7 + i))
+        if key == M:
+            return "m_soft"
         return "smile_open" if sin(5 * t + i) > 0.45 else "smile"
+    if f == "lunchgold":
+        return "m_beam" if 0.4 < u < 0.56 else "m_soft"
     if f == "eyes":
         k = ease((t - 0.25) / 1.34)
         h.rotation_euler.z = rad(-8 + 30 * k)
-        return "smile" if k < 0.58 else "surprised_closed"
+        return "m_soft" if k < 0.58 else "m_wonder"
     if f == "approach":
         k = ease(u * 4)
         a.location.z -= 0.36 * (1 - k)
         walk(a, t, 6, k)
         a.location.x = 0.63 - 0.82 * ease((u - 0.23) / 0.77)
         a.location.y = 1.35 - 2.64 * ease((u - 0.23) / 0.77)
-        return "surprised_closed"
+        return "m_soft"
     if f in ("question", "tilt"):
         k = ease((t - 0.25) / 0.78)
-        h.rotation_euler.y = rad((12 if f == "tilt" else -6) * k)
-        h.rotation_euler.x = rad(5 * k)
-        return "surprised_closed"
+        h.rotation_euler.y = rad((12 if f == "tilt" else -11) * k)
+        h.rotation_euler.x = rad(2 * k)
+        return "m_wonder"
     if f == "giggle":
         k = ease((t - 0.18) / 0.72) * (1 - ease((u - 0.72) / 0.26))
         reach(a, "R", (-0.58 + 0.55 * k, -0.25 - 0.53 * k, 1.27 + 1.07 * k))
         h.rotation_euler.y = rad(-5 * k)
         h.rotation_euler.x = rad(k * (4 + 2.7 * sin(12 * t)))
+        return "m_beam" if k > 0.65 else "m_soft"
     if f == "return":
         walk(a, t)
         a.location.x = -1.09 + 2.34 * u
         a.location.y = 2 * u
-    return "smile"
+    return "m_soft" if key == M else "smile"
 
 
 SHOTS.update(
@@ -825,6 +846,9 @@ def gather(a, actors, f, u):
     # Pick up the top sheet first. Each successive sheet lands on the left palm.
     k = ease((u - 0.09) / 0.67) if f == "stoop" else 1
     crouch(a, k)
+    if f == "collect":
+        # The overhead camera otherwise loses her smile behind the sleeve.
+        a["head"].rotation_euler.x -= rad(24 + 5 * ease(u))
     clock = 0 if f == "stoop" else 4 * u
     pile = Vector((0.47, -0.96, 0.49))
     for j, (x, y, angle) in enumerate(PAPERS):
@@ -870,7 +894,9 @@ def hallway_action(a, key, s, t, u, actors):
         a.location.x = (1.66 - 3.1 * u) if f == "arrive" else -1.64 + 3.65 * u
         a.location.y = (1.4 - 2.7 * u) if f == "arrive" else 3 * u
         if f == "farewell":
-            h.rotation_euler.z = rad(-12 * (1 - u))
+            turn = ease(t / 0.95) * (1 - ease((u - 0.51) / 0.31))
+            h.rotation_euler.z = rad(-12 * (1 - u) - 90 * turn)
+            h.rotation_euler.y = rad(-6 * turn)
             wave(a, t, ease(t / 0.63) * (1 - ease((u - 0.58) / 0.33)))
     if f == "scatter":
         fall(actors, t)
@@ -911,6 +937,7 @@ def hallway_action(a, key, s, t, u, actors):
         pen.rotation_euler.y = rad(-17)
         reach(a, "L", (0.29, pen.location.y, pen.location.z - 0.053))
         h.rotation_euler.y = rad(-7 * ease((u - 0.33) / 0.44))
+        return "m_beam" if 0.46 < u < 0.83 else "m_soft"
     if f == "sorry":
         h.rotation_euler.x = rad(22 * ease(t / 0.61))
-    return "smile" if key == M else "sad" if f in ("sorry", "thanks") else "neutral"
+    return "m_soft" if key == M else "sad" if f in ("sorry", "thanks") else "neutral"

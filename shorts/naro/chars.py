@@ -221,10 +221,20 @@ def _portrait(s, emotion):
     return img.resize((1024, 1024), Image.Resampling.LANCZOS)
 
 
+MADOKA_FACES = {
+    mood + suffix
+    for mood in ("m_soft", "m_beam", "m_wonder", "m_blink")
+    for suffix in ("", "_open")
+}
+
+
 def set_face(root, expression):
     if expression not in FACES and not (
         root.get("style") == "C"
-        and expression in ("blink", "smile_open", "surprised_closed")
+        and (
+            expression in ("blink", "smile_open", "surprised_closed")
+            or expression in MADOKA_FACES
+        )
     ):
         raise ValueError(expression)
     spec = json.loads(root["spec"])
@@ -1763,16 +1773,20 @@ def _chic_portrait(s, emotion):
     def ellipse(d, x, y, w, h, c):
         d.ellipse([point(x - w, y - h), point(x + w, y + h)], fill=c)
 
-    if emotion in ("blush", "teary", "sad"):
+    # Opt-in expressions only. The rooftop still uses the original C portrait.
+    soft = emotion in MADOKA_FACES
+    wonder = emotion in ("m_wonder", "m_wonder_open")
+    beam = emotion in ("m_beam", "m_beam_open")
+    if soft or emotion in ("blush", "teary", "sad"):
         tint = Image.new("L", face.size)
         for i in (-1, 1):
             ellipse(
                 ImageDraw.Draw(tint),
                 i * 0.305,
-                0.342,
+                0.357 if soft else 0.342,
                 0.098,
                 0.035,
-                152 if emotion == "blush" else 68,
+                125 if soft else 152 if emotion == "blush" else 68,
             )
         face.paste("#ff7979", (0, 0, n, n), tint.filter(ImageFilter.GaussianBlur(77)))
     pen = ImageDraw.Draw(face)
@@ -1795,8 +1809,12 @@ def _chic_portrait(s, emotion):
 
         x = 0.218
         y = 0.257 if girl else 0.233
-        dy = 0.042 if sad else -0.056 if angry else -0.014
-        by = y - (0.16 if surprise else 0.122)
+        if soft:
+            dy = 0.018
+            by = y - (0.164 if wonder else 0.131)
+        else:
+            dy = 0.042 if sad else -0.056 if angry else -0.014
+            by = y - (0.16 if surprise else 0.122)
         stroke(
             (0.126, by - dy * 0.5),
             (0.2, by - 0.026),
@@ -1804,26 +1822,44 @@ def _chic_portrait(s, emotion):
             0.009 if girl else 0.014,
             mix(s["hair"], ink, 0.55),
         )
-        if emotion == "blink" or (sg == 1 and emotion == "wink"):
+        if beam:
+            stroke((0.108, y + 0.028), (0.214, y - 0.105), (0.337, y + 0.018), 0.022, ink)
+            stroke((0.285, y - 0.019), (0.325, y + 0.001), (0.354, y - 0.026), 0.012, ink)
+            continue
+        if emotion in ("blink", "m_blink", "m_blink_open") or (sg == 1 and emotion == "wink"):
             stroke((0.102, y + 0.024), (0.217, y - 0.058), (0.344, y + 0.008), 0.018, ink)
             stroke((0.289, y - 0.009), (0.33, y - 0.015), (0.35, y - 0.04), 0.011, ink)
             continue
-        up = y - (0.088 if surprise else 0.049 if girl else 0.041)
-        slope = 0.044 if sad else -0.067 if angry else -0.021
-        left = (x - 0.107, up + 0.015 - slope * 0.5)
-        right = (x + 0.108, up + 0.005 + slope * 0.5)
-        top = _arc(left, (x, up - 0.023), right)
-        low = y + (0.09 if surprise else 0.071 if girl else 0.055)
-        bottom = _arc(left, (x - 0.112, low + 0.045), (x, low)) + _arc(
-            (x, low), (x + 0.113, low + 0.019), right
-        )
+        if soft:
+            # まつげの太さを含め、上まぶたが虹彩にかかるのは上1/4まで。
+            left = (x - 0.113, y - 0.025)
+            right = (x + 0.113, y - 0.022)
+            apex = (x, y - (0.168 if wonder else 0.146))
+            up = y - (0.092 if wonder else 0.081)
+            low = y + 0.08
+            bottom = _arc(left, (x - 0.112, low), (x, low)) + _arc(
+                (x, low), (x + 0.113, low), right
+            )
+            iy = y - 0.006
+            w = 0.075 if wonder else 0.081
+        else:
+            up = y - (0.088 if surprise else 0.049 if girl else 0.041)
+            slope = 0.044 if sad else -0.067 if angry else -0.021
+            left = (x - 0.107, up + 0.015 - slope * 0.5)
+            right = (x + 0.108, up + 0.005 + slope * 0.5)
+            apex = (x, up - 0.023)
+            low = y + (0.09 if surprise else 0.071 if girl else 0.055)
+            bottom = _arc(left, (x - 0.112, low + 0.045), (x, low)) + _arc(
+                (x, low), (x + 0.113, low + 0.019), right
+            )
+            iy = y - (0 if surprise else 0.015)
+            w = 0.061 if surprise else 0.079 if girl else 0.068
+        top = _arc(left, apex, right)
         mask = Image.new("L", face.size)
         ImageDraw.Draw(mask).polygon([point(sg * u, v) for u, v in top + bottom[::-1]], 255)
         eye = Image.new("RGB", face.size, "#fffbf3")
         d = ImageDraw.Draw(eye)
         ix = sg * (x - 0.009) - 0.01
-        iy = y - (0 if surprise else 0.015)
-        w = 0.061 if surprise else 0.079 if girl else 0.068
         h = w * 1.12
         ellipse(d, ix, iy, w, h, "#" + ink)
         for j in range(80, -1, -1):
@@ -1838,10 +1874,14 @@ def _chic_portrait(s, emotion):
                 "#" + color,
             )
         ellipse(d, ix, iy - 0.006, w * 0.39, h * 0.5, "#" + mix(s["eyes"], "100d19", 0.77))
-        ellipse(d, ix - 0.032, iy - 0.001, 0.009, 0.009, "#fff9ef")
-        ellipse(d, ix + 0.039, iy + 0.043, 0.005, 0.005, "#ffe6c9")
+        if soft:
+            ellipse(d, ix - 0.032, iy - 0.026, 0.016, 0.017, "#fffdfa")
+            ellipse(d, ix + 0.038, iy + 0.032, 0.008, 0.008, "#fff8dd")
+        else:
+            ellipse(d, ix - 0.032, iy - 0.001, 0.009, 0.009, "#fff9ef")
+            ellipse(d, ix + 0.039, iy + 0.043, 0.005, 0.005, "#ffe6c9")
         face.paste(eye, (0, 0), mask)
-        stroke(left, (x, up - 0.023), right, 0.019 if girl else 0.015, ink, (0.31, 1))
+        stroke(left, apex, right, 0.019 if girl else 0.015, ink, (0.31, 1))
         stroke(
             (x + 0.08, right[1] - 0.006),
             (x + 0.111, right[1] + 0.007),
@@ -1850,7 +1890,10 @@ def _chic_portrait(s, emotion):
             ink,
             (0.81, 0.02),
         )
-        stroke((x + 0.077, low - 0.009), (x + 0.103, low - 0.017), right, 0.007, ink)
+        if soft:
+            stroke((x + 0.065, low - 0.013), (x + 0.113, low - 0.036), right, 0.006, ink)
+        else:
+            stroke((x + 0.077, low - 0.009), (x + 0.103, low - 0.017), right, 0.007, ink)
         if girl:
             stroke(
                 (x + 0.082, right[1] - 0.002),
@@ -1859,13 +1902,22 @@ def _chic_portrait(s, emotion):
                 0.008,
                 ink,
             )
-            stroke(
-                (x - 0.081, left[1] - 0.031),
-                (x - 0.011, up - 0.038),
-                (x + 0.043, up - 0.031),
-                0.003,
-                "ad7360",
-            )
+            if soft:
+                stroke(
+                    (x - 0.073, up + 0.003),
+                    (x - 0.018, up - 0.038),
+                    (x + 0.044, up - 0.013),
+                    0.003,
+                    "ad7360",
+                )
+            else:
+                stroke(
+                    (x - 0.081, left[1] - 0.031),
+                    (x - 0.011, up - 0.038),
+                    (x + 0.043, up - 0.031),
+                    0.003,
+                    "ad7360",
+                )
         if emotion == "teary":
             stroke(
                 (0.156, low - 0.01),
@@ -1888,7 +1940,22 @@ def _chic_portrait(s, emotion):
                 a = 0.28 + 0.021 * k
                 stroke((a, 0.363), (a + 0.004, 0.35), (a + 0.01, 0.34), 0.004, "de8077")
     mouth = "6e3c38"
-    if emotion == "smile_open":
+    if wonder:
+        if emotion.endswith("_open"):
+            ellipse(pen, 0, 0.428, 0.028, 0.031, "#8b4648")
+            ellipse(pen, 0, 0.445, 0.018, 0.01, "#ee938b")
+        else:
+            stroke((-0.037, 0.424), (0, 0.444), (0.037, 0.424), 0.009, mouth)
+    elif soft and emotion.endswith("_open"):
+        a, b = (-0.083, 0.399), (0.083, 0.399)
+        smile = _arc(a, (0, 0.426), b) + _arc(b, (0, 0.563), a)
+        pen.polygon([point(*p) for p in smile], "#80363e")
+        tongue = _arc((-0.047, 0.45), (0, 0.425), (0.047, 0.45))
+        tongue += _arc((0.047, 0.45), (0, 0.495), (-0.047, 0.45))
+        pen.polygon([point(*p) for p in tongue], "#ff9994")
+    elif soft:
+        stroke((-0.089, 0.402), (0, 0.48), (0.089, 0.402), 0.011, mouth)
+    elif emotion == "smile_open":
         ellipse(pen, 0, 0.43, 0.063, 0.043, "#803836")
         ellipse(pen, 0, 0.452, 0.043, 0.017, "#f09287")
     elif emotion == "surprised":

@@ -15,9 +15,9 @@
       "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\nシニア向けの旅番組で、日本各地の旅先を、上空から紹介している。\n### DIRECTOR'S NOTES\n明るく、落ち着いて、旅のわくわく感を少しこめて。順位を言うところは、はっきり、少し間をとって。"
     }
   },
-  "gap": 0.35,
-  "gap_cut": 0.9,
-  "xfade": 0.5,
+  "gap": 0.25,
+  "gap_cut": 0.5,
+  "xfade": 0.4,
   "bgm_plan": [
     {
       "file": "hi_heartwarming1.mp3",
@@ -38,5 +38,7 @@
   "clips": true,
   "pan_scale": 1.16,
   "zoom_amount": 0.14,
-  "face_box": 1.5
+  "face_box": 1.5,
+  "slide_pause": 0.6,
+  "se_dir": "../../catmeme/se"
 }

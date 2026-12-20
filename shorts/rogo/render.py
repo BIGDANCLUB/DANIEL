@@ -696,6 +696,20 @@ def make_audio(ep, tl, cfg, out):
                 a = read_wav(os.path.join(ep, it["wav"])) * 0.95
                 s = int(it["t"] * sr)
                 mix[s:s + len(a)] += a[:, None]
+    # 効果音（script の「! 名前 [dB]」）。ピークを 0.35×10^(dB/20) にそろえる
+    sed = os.path.join(HERE, cfg.get("se_dir", "../se"))
+    for c in tl["cuts"]:
+        for it in c["items"]:
+            if "se" in it:
+                f = next((os.path.join(sed, it["se"] + e) for e in (".mp3", ".wav") if os.path.exists(os.path.join(sed, it["se"] + e))), None)
+                if not f:
+                    print("効果音が見つからない:", it["se"])
+                    continue
+                a = decode(f)
+                a *= 0.35 * 10 ** (it.get("db", 0.0) / 20) / max(np.abs(a).max(), 1e-6)
+                s = int(it["t"] * sr)
+                e = min(n, s + len(a))
+                mix[s:e] += a[:e - s]
     # BGM（bgm_plan）：章ごとに曲を決め、ループ仕様の曲はすき間なくくり返す。曲の切りかえは数秒かけて重ねる
     plan = cfg.get("bgm_plan")
     if plan:

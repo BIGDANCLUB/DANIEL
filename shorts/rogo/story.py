@@ -29,6 +29,10 @@ def parse(ep):
         if s.startswith("~"):
             cuts[-1]["items"].append({"pause": float(s[1:])})
             continue
+        if s.startswith("! "):                          # 効果音：「! ファイル名 [音量dB]」。次の声と同時に鳴る
+            a = s[2:].split()
+            cuts[-1]["items"].append({"se": a[0], "db": float(a[1]) if len(a) > 1 else 0.0})
+            continue
         m = re.match(r"^([^:：]+)[:：]\s*(.*)$", s)
         if not m:
             sys.exit("読めない行: " + s)
@@ -47,7 +51,7 @@ def parse(ep):
     return cuts
 
 
-def expand_slides(ep, cuts):
+def expand_slides(ep, cuts, cfg=None):
     """#SLIDE の cut に、スライドの各行の読み上げを items として入れる。"""
     sl = json.load(open(os.path.join(ep, "slides.json"), encoding="utf-8"))
     for c in cuts:
@@ -61,7 +65,7 @@ def expand_slides(ep, cuts):
             items.append({"who": "N", "say": r["say"], "step": i + 1})
         if "total" in d:
             items.append({"who": "N", "say": d["total"]["say"], "step": len(rows) + 1})
-        items.append({"pause": 1.2})
+        items.append({"pause": cfg.get("slide_pause", 1.2) if cfg else 1.2})
         c["items"] = items
     return cuts
 
@@ -89,7 +93,7 @@ def dur(path):
 
 def build(ep, upto=None):
     cfg = json.load(open(os.path.join(ep, "config.json"), encoding="utf-8"))
-    cuts = expand_slides(ep, parse(ep))
+    cuts = expand_slides(ep, parse(ep), cfg)
     gem = cfg.get("engine") == "gemini"
     vdir = os.path.join(ep, "voice_gemini" if gem else "voice")
     os.makedirs(vdir, exist_ok=True)
@@ -118,6 +122,9 @@ def build(ep, upto=None):
         for it in c["items"]:
             if "pause" in it:
                 t += it["pause"]
+                continue
+            if "se" in it:
+                it["t"] = round(t, 3)
                 continue
             v = cfg["voices"][it["who"]]
             if gem:

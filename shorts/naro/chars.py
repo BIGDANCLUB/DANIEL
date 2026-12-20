@@ -1008,8 +1008,9 @@ def _sculpt(root, p, s):
                 x, _, z = data.vertices[data.loops[i].vertex_index].co
                 uv.data[i].uv = (0.5 + x / 1.4, 0.5 + z / 1.4)
     set_face(root, "neutral")
+    ear_x = 0.586 if s.get("variant") == "c4" else 0.63
     for sign in (-1, 1):
-        puff(p, "ear", s["skin"], (sign * 0.63, -0.04, -0.21), (0.17, 0.16, 0.235), 1)
+        puff(p, "ear", s["skin"], (sign * ear_x, -0.04, -0.21), (0.17, 0.16, 0.235), 1)
 
 
 def _spline(path, count=6):
@@ -1018,6 +1019,9 @@ def _spline(path, count=6):
         a, b, c, d = nodes[i : i + 4]
         for t in np.linspace(0, 1, count, endpoint=i == len(path) - 2):
             yield b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)))
+
+
+_STRAND_SIDES = 16
 
 
 def _strand(p, name, mat, path, depth=0.52, axis=(0, -1, 0)):
@@ -1033,7 +1037,7 @@ def _strand(p, name, mat, path, depth=0.52, axis=(0, -1, 0)):
     across /= np.linalg.norm(across, axis=1)[:, None]
     normal = np.cross(tangent, across)
     normal /= np.linalg.norm(normal, axis=1)[:, None]
-    angle = np.arange(16) * pi / 8
+    angle = np.arange(_STRAND_SIDES) * pi / (_STRAND_SIDES // 2)
     rows = coords[:, None, :] + np.maximum(0.001, curve[:, 3, None, None]) * (
         across[:, None, :] * np.cos(angle)[None, :, None]
         + depth * normal[:, None, :] * np.sin(angle)[None, :, None]
@@ -1733,6 +1737,16 @@ for key, base, hair, eyes, coat, bottom, accent in [
     )
 
 
+# A・B 用の madoka と v3 の候補はそのまま残す。
+SPECS["madoka_c4"] = dict(
+    SPECS["madoka_c2"],
+    variant="c4",
+    hair=SPECS["madoka_c1"]["hair"],
+    eyes=SPECS["madoka_c1"]["eyes"],
+    pin=SPECS["madoka_c1"]["pin"],
+)
+
+
 def _chic_portrait(s, emotion):
     """顔の投影面と同じ単位で上下のまぶたを描き、虹彩をクリップする。"""
     n = 3200
@@ -1884,15 +1898,25 @@ def _chic_portrait(s, emotion):
 
 def _chic_hair(root, p, s):
     """頭頂から放射状に後ろ髪を下ろし、前髪は分け目から斜めに流す。"""
-    girl = s["haircut"] == "long"
     blue = s.get("variant") == "c2"
-    curl = s.get("variant") == "c3"
     color = s["hair"]
     tones = [
         _soft_material(mix(color, "ffebce" if t > 0 else "301d2a", abs(t)), 0.145, 0.51, 0.16)
         for t in (-0.11, -0.055, 0, 0.045, 0.095)
     ]
     glow = _soft_material(mix(color, "fff3da", 0.23 if blue else 0.52), 0.22, 0.46, 0.27)
+    if s.get("variant") == "c4":
+        _madoka_hair(root, p, tones, glow)
+    else:
+        _chic_locks(root, p, s, tones, glow, blue)
+    if s.get("pin"):
+        _star_pin(p)
+
+
+def _chic_locks(root, p, s, tones, glow, blue):
+    girl = s["haircut"] == "long"
+    curl = s.get("variant") == "c3"
+    color = s["hair"]
     lining = tones[1]
     if blue:
         # インナーカラーは耳の下で黒髪から水色へ。上を向いても頭に追従する。
@@ -2142,35 +2166,204 @@ def _chic_hair(root, p, s):
                     ],
                     0.41,
                 )
-    if s.get("pin"):
-        star = link("starlight", p, (-0.449, -0.61, 0.172))
-        star.rotation_euler = (radians(-11), radians(12), radians(-26))
-        gold = _soft_material("edb452", 0.52, 0.28, 0.38)
-        gold.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.53
-        for radius, y, mat in [
-            (0.088, 0, gold),
-            (0.068, -0.014, _soft_material("ffe298", 0.3, 0.3, 0.62)),
-        ]:
-            plate(
-                star,
-                "star",
-                mat,
-                [
-                    (radius * k * sin(i * pi / 5), radius * k * cos(i * pi / 5))
-                    for i, k in enumerate([1, 0.48] * 5)
-                ],
-                y,
-                0.018,
-                0.004,
+
+
+def _madoka_hair(root, p, tones, glow):
+    """頭の曲面に沿う薄い地髪と、肩から先で枝分かれするロング。"""
+    # _sculpt と同じ断面で、額から襟足へ生え際を下げる。
+    rows = []
+    for t in np.linspace(0, 1, 40):
+        row = []
+        for a in np.arange(128) * pi / 64:
+            edge = min(1, max(0, (0.85 - cos(a)) / 0.8))
+            v = (0.19 - 1.15 * edge) * (1 - t) + 1.57 * t
+            k = cos(v) ** 0.89
+            z = 0.02 + 0.63 * sin(v)
+            row.append((0.727 * k * sin(a), -0.603 * k * sp(cos(a), 0.66), z))
+        rows.append(row)
+    rows.insert(0, [(x * 0.8, y * 0.8, z) for x, y, z in rows[0]])
+    rings(p, "hairline", tones[1], (0, 0, 0), rows)
+
+    for k in range(-3, 4):
+        root[f"flow{k}"] = link("flow", p, (0, 0, 0))
+    for i, a in enumerate(np.linspace(1.35, 2 * pi - 1.35, 17)):
+        x, y = sin(a), -cos(a)
+        group = root[f"flow{round(3 - 6 * i / 16)}"]
+        wave = sin(2.11 * i + 0.43)
+        end = -1.88 + 0.167 * cos(i * 1.83) + 0.098 * wave + 0.087 * abs(x)
+        path = [
+            (0.06 * x, 0.05 * y, 0.617, 0.013),
+            (0.33 * x, 0.28 * sp(y, 0.66), 0.56, 0.054),
+            (0.596 * x, 0.498 * sp(y, 0.66), 0.371, 0.077),
+            (0.718 * x, 0.6 * sp(y, 0.66), 0.04, 0.082),
+            (0.697 * x, 0.48 * sp(y, 0.66) + 0.139, -0.32, 0.077),
+            (0.641 * x + 0.018 * wave, 0.395 + y * 0.197, -0.72, 0.066),
+            (0.664 * x + 0.047 * wave, 0.403 + y * 0.105, -1.116, 0.053 + 0.011 * sin(i)),
+            (0.61 * x + 0.057 * wave + 0.036 * cos(i), 0.429 + y * 0.131, -1.416, 0.035 + 0.012 * wave),
+            (0.56 * x + 0.103 * sin(i * 1.36) - 0.048, 0.415 + y * 0.152, end, 0.001),
+        ]
+        axis = (x * 0.89, max(0.38, y), 0.55)
+        _strand(group, "cascade", tones[(i * 7) % 4], path, 0.32, axis)
+        if i % 3 == 0:
+            _strand(
+                group,
+                "filament",
+                tones[4],
+                [(u + x * 0.03, v + 0.021, z - 0.025, w * 0.073) for u, v, z, w in path],
+                0.6,
+                axis,
             )
-        puff(
-            star,
-            "pearl",
-            _soft_material("fff5d4", 0.24, 0.3, 0.61),
-            (0, -0.024, 0),
-            (0.042, 0.023, 0.042),
-            1,
+
+    for sg in (-1, 1):
+        side = link("temple", p, (0, 0, 0))
+        root[f"side{sg}"] = side
+        for i in range(3):
+            f = i / 2
+            path = [
+                (0.116, -0.085, 0.628, 0.021),
+                (0.328 + 0.063 * f, -0.274, 0.523, 0.059),
+                (0.533 + 0.093 * f, -0.441 + 0.102 * f, 0.263, 0.073),
+                (0.574 + 0.113 * f, -0.449 + 0.161 * f, -0.053, 0.064),
+                (0.529 + 0.123 * f, -0.421 + 0.149 * f, -0.324, 0.043),
+                (0.399 + 0.126 * f, -0.417 + 0.084 * f, -0.632, 0.039),
+                (0.35 + 0.147 * f, -0.463 + 0.079 * f, -1.094, 0.032),
+                (0.383 + 0.151 * f + 0.025 * sin(3 * f), -0.41 + 0.072 * f, -1.357, 0.023),
+                (
+                    0.32 + 0.196 * f + 0.026 * sg,
+                    -0.38 + 0.051 * f,
+                    -1.743 + 0.11 * cos(i * 2.5 + sg),
+                    0.001,
+                ),
+            ]
+            axis = (sg * 0.56, -0.83, 0)
+            _strand(
+                side,
+                "temple",
+                tones[i + 1],
+                [(sg * x, y, z, w * (1, 0.88, 0.55)[i]) for x, y, z, w in path],
+                0.43,
+                axis,
+            )
+            if i == 2:
+                _strand(
+                    side,
+                    "flyaway",
+                    glow,
+                    [(sg * (x + 0.043), y - 0.016, z, w * 0.07) for x, y, z, w in path],
+                    0.6,
+                    axis,
+                )
+        _strand(
+            side,
+            "cheek",
+            tones[3],
+            [
+                (sg * 0.496, -0.424, 0.314, 0.045),
+                (sg * 0.524, -0.489, -0.026, 0.063),
+                (sg * 0.464, -0.465, -0.263, 0.041),
+                (sg * 0.409, -0.452, -0.394, 0.021),
+                (sg * 0.265, -0.4, -0.513, 0.001),
+            ],
+            0.39,
         )
+
+    # 根元は頭に追従。肩から下では胴体の向きも混ぜて、振り向きで袖に巻き込ませない。
+    bpy.context.view_layer.update()
+    groups = [(root[f"flow{k}"], 0.76) for k in range(-3, 4)]
+    groups.extend((root[f"side{sg}"], 0.55) for sg in (-1, 1))
+    for group, strength in groups:
+        for lock in group.children:
+            if lock.name.startswith("cheek"):
+                continue
+            weights = lock.vertex_groups.new(name="shoulders")
+            # _strand の楕円断面ごとに同じ重みを与える。
+            for j in range(0, len(lock.data.vertices), _STRAND_SIDES):
+                z = lock.location.z + lock.data.vertices[j].co.z
+                t = min(1, max(0, (-z - 0.21) / 0.45))
+                if t:
+                    weights.add(list(range(j, j + _STRAND_SIDES)), t * t * (3 - 2 * t), "REPLACE")
+            hook = lock.modifiers.new("shoulders", "HOOK")
+            hook.object = root
+            hook.matrix_inverse = root.matrix_world.inverted() @ lock.matrix_world
+            hook.vertex_group = weights.name
+            hook.strength = strength
+
+    # C1 の左分けを残し、眉の上に隙間を空ける。
+    tips = [
+        (-0.521, -0.314),
+        (-0.454, -0.269),
+        (-0.381, -0.167),
+        (-0.299, -0.123),
+        (-0.232, -0.06),
+        (-0.061, -0.069),
+        (0.015, -0.146),
+        (0.109, -0.183),
+        (0.19, -0.088),
+        (0.291, -0.069),
+        (0.363, -0.111),
+        (0.449, -0.192),
+        (0.544, -0.312),
+    ]
+
+    def fringe(x, z, w):
+        k = (1 - (max(0, z - 0.02) / 0.65) ** 2) ** 0.445
+        y = -0.616 * k * max(0.01, 1 - (x / (0.759 * k)) ** 2) ** 0.33
+        return x, y + 0.105 * min(0, z), z, w
+
+    for i, (u, z) in enumerate(tips):
+        b = u - (0.19 if i > 4 else -0.033) * (1 - abs(u))
+        a = b * 0.74 - 0.068
+        c = b * 0.67 + u * 0.33
+        path = [
+            (-0.087 + 0.12 * b, 0.009, 0.64, 0.036),
+            fringe(a * 0.38, 0.614 - 0.068 * abs(a), 0.049),
+            fringe(a * 0.74, 0.538 - 0.097 * abs(a), 0.062),
+            fringe(a, 0.388, 0.078),
+            fringe(b, 0.191, 0.076),
+            fringe(c, 0.069 + 0.22 * z, 0.056),
+            fringe(0.49 * c + 0.51 * u, 0.558 * z, 0.024),
+            fringe(u, z, 0.001),
+        ]
+        _strand(p, "fringe", tones[2 + (i % 3 == 0)], path, 0.29)
+        if i in (1, 5, 7, 10, 12):
+            _strand(
+                p,
+                "wisp",
+                tones[4],
+                [(x + 0.018, y - 0.02, h - 0.023, w * 0.064) for x, y, h, w in path],
+                0.6,
+            )
+
+
+def _star_pin(p):
+    star = link("starlight", p, (-0.449, -0.61, 0.172))
+    star.rotation_euler = (radians(-11), radians(12), radians(-26))
+    gold = _soft_material("edb452", 0.52, 0.28, 0.38)
+    gold.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.53
+    for radius, y, mat in [
+        (0.088, 0, gold),
+        (0.068, -0.014, _soft_material("ffe298", 0.3, 0.3, 0.62)),
+    ]:
+        plate(
+            star,
+            "star",
+            mat,
+            [
+                (radius * k * sin(i * pi / 5), radius * k * cos(i * pi / 5))
+                for i, k in enumerate([1, 0.48] * 5)
+            ],
+            y,
+            0.018,
+            0.004,
+        )
+    puff(
+        star,
+        "pearl",
+        _soft_material("fff5d4", 0.24, 0.3, 0.61),
+        (0, -0.024, 0),
+        (0.042, 0.023, 0.042),
+        1,
+    )
 
 
 def _chic(root, s):
@@ -2241,7 +2434,7 @@ def _school_knit(root, s):
             )
     if hood:
         puff(root, "hood", white, (0, 0.081, 2.098), (0.964, 0.661, 0.372))
-    if variant == "c2":
+    if variant in ("c2", "c4"):
         plate(
             root,
             "tie",
@@ -2339,6 +2532,9 @@ def _school_knit(root, s):
         arm = link("arm." + suffix, root, (sg * 0.409, 0, 2.005))
         root["arm." + suffix] = arm
         sleeve = white if vest else coat
+        if variant == "c4":
+            # 肩の回転中心を覆い、腕を上げても身頃と袖山をつなぐ。
+            puff(root, "knit shoulder", sleeve, (sg * 0.381, 0, 2.009), (0.341, 0.323, 0.29))
         _tailor(
             arm,
             "balloon sleeve",

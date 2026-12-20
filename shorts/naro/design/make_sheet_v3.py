@@ -83,11 +83,11 @@ def classroom(scene, path):
     return bg
 
 
-def close(scene, path, index):
+def close(scene, path, index, *, model=None):
     daylight(scene)
     camera((0, -6, 2.965), (0.22, 0, 2.509), 45, False)
     bg = classroom(scene, path).filter(ImageFilter.GaussianBlur(7))
-    m = cast(MODELS[index], "C", (0, 0, 0), 48, "smile")
+    m = cast(model or MODELS[index], "C", (0, 0, 0), 48, "smile")
     m["head"].rotation_euler = (radians(-5), radians(-4), radians(-26))
     m["arm.L"].rotation_euler.x = radians(-17)
     m["arm.L"].rotation_euler.y = radians(-28)
@@ -95,11 +95,11 @@ def close(scene, path, index):
     return develop(composite(bg, render(scene, path)))
 
 
-def lineup(scene, path, name):
+def lineup(scene, path, name, *, model=MODELS[0]):
     daylight(scene)
     turn = name.endswith("turn")
     compare = name.endswith("compare")
-    people = MODELS if compare else [MODELS[0]] * 4 if turn else ["you_c", "madoka_c1", "daichi_c", "kujo_c"]
+    people = MODELS if compare else [model] * 4 if turn else ["you_c", model, "daichi_c", "kujo_c"]
     labels = (
         ["C1", "C2", "C3"]
         if compare
@@ -140,11 +140,11 @@ def lineup(scene, path, name):
     return img
 
 
-def faces(scene, path):
+def faces(scene, path, *, model=MODELS[0]):
     daylight(scene)
     scene.render.resolution_y = 464
     camera((0, -15, 2.822), (0, 0, 2.687), 7.74)
-    people = [cast(MODELS[0], "C", ((i - 1.5) * 1.935, 0, 0)) for i in range(4)]
+    people = [cast(model, "C", ((i - 1.5) * 1.935, 0, 0)) for i in range(4)]
     sheet = Image.new("RGB", (1920, 1080), "#fffcf5")
     d = ImageDraw.Draw(sheet)
     for row in range(2):
@@ -175,7 +175,7 @@ def wind(group, drift, depth):
         strand.data.update()
 
 
-def hook(scene, path):
+def hook(scene, path, *, model=MODELS[0], breeze=1.0):
     scene.view_settings.exposure = -0.55
     cam = camera((0, -4.55, 2.27), (0, 0, 2.917), 36, False)
     lamp((-3, -5, 4), 386, 5, "ffe5e2")
@@ -190,13 +190,13 @@ def hook(scene, path):
     for ob in list(scene.objects):
         if ob.type not in ("CAMERA", "LIGHT"):
             ob.hide_render = True
-    girl = cast("madoka_c1", "C", (-0.784, 0, 0), 58, "smile")
+    girl = cast(model, "C", (-0.784, 0, 0), 58, "smile")
     girl["head"].rotation_euler = (radians(2), radians(-5), radians(-39))
     girl["arm.R"].rotation_euler.x = radians(8)
 
     for k in range(-3, 4):
-        wind(girl[f"flow{k}"], 1.06 - 0.062 * k, 0.27)
-    wind(girl["side-1"], 0.59, -0.22)
+        wind(girl[f"flow{k}"], (1.06 - 0.062 * k) * breeze, 0.27 * breeze)
+    wind(girl["side-1"], 0.59 * breeze, -0.22 * breeze)
     gold_number(cam)
     img = composite(bg, render(scene, path))
     y, x = np.ogrid[:1080, :1920]

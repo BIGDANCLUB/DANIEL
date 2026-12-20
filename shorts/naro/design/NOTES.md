@@ -176,3 +176,36 @@ bpy 5.3.1、Cycles、CPU 4 スレッド、デノイズ有効。各画像を単�
 |4人集合|6（同時）|13.38|17.00|
 
 C1 の通常版と高速版で全画面の RGB 各成分の絶対差は平均 1.26 / 255。高速版は毛先や窓枠などの細い境界でわずかにざらつく。連番でのちらつきは未検証。
+
+## C　白雪まどか確定版 v4
+
+[前後比較](v4/before_after.png)　／　[振り向き](v4/taste_v4.png)　／　[全身](v4/madoka_v4_full.png)　／　[四方向](v4/madoka_v4_turn.png)　／　[8表情](v4/madoka_v4_faces.png)　／　[夕やけの屋上](v4/hook_v4.png)　／　[教室の4人](v4/cast_v4.png)
+
+本編では `madoka_c4` を指定する。旧版の `madoka` と v3 の C1〜C3 は従来通り。ミルクティーベージュの髪、青緑の目、星ピンと右へ流す前髪は C1 から引き継いだ。制服は C2 のライトグレーのカーディガン、白シャツ、紺のネクタイ、黒の無地プリーツスカート、紺のハイソックス。
+
+```python
+from shorts.naro.chars import SPECS, build_character, set_face
+
+madoka = build_character(SPECS["madoka_c4"], style="C")
+set_face(madoka, "smile")
+```
+
+### 書き出し
+
+リポジトリのルートから実行する。通常版は `design/v4/`、高速版は `design/v4/fast/` に 1920×1080 の PNG で保存する。既存画像はスキップし、`--force` で再生成する。`--only` は拡張子を除いたファイル名を指定する。
+
+```bash
+python3 shorts/naro/design/make_sheet_v4.py
+python3 shorts/naro/design/make_sheet_v4.py --only taste_v4 --force
+python3 shorts/naro/design/make_sheet_v4.py --only before_after --force
+python3 shorts/naro/design/make_sheet_v4.py --only hook_v4 --fast
+```
+
+前後比較は同じカメラの `taste_C1.png` と `taste_v4.png` から同じ範囲を等倍で切り出す。手元にない側だけ一時的に描画する。モデル更新後に比較も更新するときは上記の順で両方を再生成するか、全体に `--force` を指定する。
+
+### 調整と確認
+
+- 添付画像と振り向きを並べて確認した。初稿では横髪を片側8束から3束に減らしたが、同じ太さの束が重なっていた。次の試写では幅と曲がり方を変え、後ろ髪も C1 の39束から初稿19束、最終17束に絞った。腰より下で毛先の長さと向きを変え、肩と背中が束の間から見えるようにした。
+- 頭の形に合わせて地髪を作り、根元の段差を抑えた。直立時の頭部ローカル座標で頭のメッシュ上端から髪の最高点までの差は C1 の約 0.134 から約 0.028 に減った。額と眉が見えるよう前髪を短くし、真横で目の端が見えるよう頬の束を下げた。
+- 肩の回転軸をカーディガンと同色の生地で覆った。長い髪は Blender の Hook モディファイアで肩に近づくにつれて胴体の向きにも追従させた。直立、全身、教室と屋上の振り向き、左腕を上げて顔を約29度回した姿勢で、長い毛束と袖・袖口・身頃のメッシュが交差しないことを確認した。任意の動きに対する衝突判定は行わない。屋上の風は v3 と同じく静止画用。
+- 旧版の確認として v3 の C1 高速版を一時ファイルに再描画し、既存 PNG と RGB 全画素の一致を確認した。

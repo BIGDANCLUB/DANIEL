@@ -12,6 +12,16 @@ key=$(sha256sum *.mjs render.cjs .work/art/*.png shots.json captions.json timing
  ../../dm002/film/props.mjs ../../draft4_r3/lens.js ../../town3d/out/day.hdr | sha256sum | cut -c1-24)
 build(){
     local mode=$1 dir=".work/$1"
+    # The 1080p frame cache alone takes about 710 MiB. Re-create a
+    # temporary cache after a reboot if its directory has gone away.
+    if [[ -L "$dir" && ! -e "$dir" && "$(readlink "$dir")" == /dev/shm/dm004.* ]]; then
+        unlink "$dir"
+    fi
+    if [[ "$mode" == final && ! -e "$dir" && -w /dev/shm ]] &&
+        (( $(df -Pk .work | awk 'END {print $4}') < 1048576 &&
+           $(df -Pk /dev/shm | awk 'END {print $4}') > 1048576 )); then
+        ln -s "$(mktemp -d /dev/shm/dm004.XXXXXX)" "$dir"
+    fi
     mkdir -p "$dir"
     if [[ "$(cat "$dir/key" 2>/dev/null || true)" != "$key" ]]; then
         rm -f "$dir"/[0-9][0-9][0-9][0-9].jpg "$dir"/stage.json
@@ -19,6 +29,9 @@ build(){
     echo "$key" > "$dir/key"
     node render.cjs "$mode" | tee -a ".work/$mode.log"
     python3 verify.py "$mode"
+    if [[ "$mode" == final && -f /home/user/out/drive_manner/dm004_draft2.mp4 ]]; then
+        python3 compare.py
+    fi
 }
 case "${1:-all}" in
     preview|final) build "$1";;

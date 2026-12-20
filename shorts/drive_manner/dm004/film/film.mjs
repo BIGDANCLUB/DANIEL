@@ -1,3 +1,4 @@
+import { fitCabin } from './cabin.mjs'
 import { audit } from './audit.mjs'
 import * as T from 'three'
 import { createSet } from '/merge3d/stage.mjs'
@@ -31,6 +32,7 @@ export async function build(w, fps) {
   const shot = Object.fromEntries(shots.map((s) => [s.name, s]))
   const sample = action(q, shot, cards)
   const actors = cast(q, mouth, shot)
+  fitCabin(q)
   const [header, result, tel, ...subs] = await Promise.all(
     ['title', 'result', 'tel', ...cards.map((c) => c.art)].map(art),
   )
@@ -96,7 +98,7 @@ export async function build(w, fps) {
   // At high viewing angles a recessed amber lens can be hidden by
   // the tailgate. Keep its flare attached to the emitting lens in 3D.
   function indicators(a, lamps, zoom, cy) {
-    const keys = a.name === 'merge' ? ['kei'] : ['van', 'sedan']
+    const keys = a.name === 'merge' ? ['kei', 'van', 'sedan'] : ['van', 'sedan']
     ctx.save()
     ctx.globalCompositeOperation = 'screen'
     for (const k of keys) {
@@ -108,7 +110,8 @@ export async function build(w, fps) {
         if (p.z > 1 || p.z < 0) continue
         const cx = 540 * (1 + p.x * zoom)
         const py = 458 + 1462 * (cy + ((1 - p.y) / 2 - cy) * zoom)
-        const radius = k === 'kei' ? 32 : k === 'van' ? 54 : 42
+        const radius =
+          a.name === 'merge' || a.name === 'warn' ? (k === 'kei' ? 17 : 22) : k === 'van' ? 54 : 42
         const g = ctx.createRadialGradient(cx, py, 0, cx, py, radius)
         g.addColorStop(0, '#ffffb5')
         g.addColorStop(0.16, '#ffac06')
@@ -122,7 +125,7 @@ export async function build(w, fps) {
   }
   function draw(cut, t, init = false) {
     const a = sample(cut, t),
-      { s, n, name, u } = a
+      { s, n, name } = a
     const pov = name === 'stop' ? 'van' : null
     const fresh = cached !== name
     const first = Math.ceil(cut.start * fps - 1e-7) / fps
@@ -130,39 +133,45 @@ export async function build(w, fps) {
     const lamps = q.pose(s, { pov })
     actors.pose(a)
     for (const k of ['van', 'sedan', 'kei', 'give', 'lead']) q[k].visible = true
-    q.van.visible = n !== 23
-    for (const { car, lane } of q.flows) {
-      car.visible = lane !== 'ramp' || car.position.z < 16
-      if (name === 'close' && lane === 'passing') car.visible = false
-    }
-    if (name === 'close') q.kei.visible = false
     if ((n >= 12 && n <= 15) || (n >= 18 && n <= 22)) q.kei.visible = false
     if (n === 3 || n === 1 || n === 23 || name === 'merge') {
       q.people.minase.seat.visible = false
       q.people.kanamori.seat.visible = false
-    }
-    if (n === 23) {
-      q.sedan.visible = false
-      q.lead.visible = false
     }
     const { eye, at, fov, span, cy, dyn, zoom } = camera(q, actors, a)
     // A cabin plate is static in car space, but its origin moves in world space.
     // The live actor and the depth-tested belt share the same camera transform.
     cam.position.copy(eye)
     cam.lookAt(at)
-    bounce.position.copy(eye)
-    bounce.position.y += 0.18
+    const inCabin = dyn?.includes(M) || name === 'pass'
+    if (inCabin) bounce.position.copy(q.kei.localToWorld(new T.Vector3(-0.12, 1.46, 0.68)))
+    else {
+      bounce.position.copy(eye)
+      bounce.position.y += 0.18
+    }
     if (fresh || !dyn) {
       cam.fov = fov
-      cam.near = span > 19 ? 0.26 : span > 6 && pov === null ? 0.053 : 0.014
+      cam.near = inCabin
+        ? name === 'pass'
+          ? 0.43
+          : 0.445
+        : span > 19
+          ? 0.26
+          : span > 6 && pov === null
+            ? 0.053
+            : 0.014
       cam.updateProjectionMatrix()
       cam.projectionMatrix.elements[9] = 2 * cy - 1
       cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
       cam.updateMatrixWorld()
       bounce.intensity = dyn?.length ? 0.23 : name === 'dent' ? 0.18 : pov ? 0.2 : 0
       r.toneMappingExposure = dyn ? 1.18 : 1.09
-      for (const [m, opacity] of glass) m.opacity = name === 'pass' ? 0.04 : opacity
-      if (name === 'pass') {
+      for (const [m, opacity] of glass) m.opacity = name === 'shoulder' ? 0.04 : opacity
+      if (inCabin) {
+        bounce.intensity = 0.22
+        r.toneMappingExposure = 1.18
+      }
+      if (name === 'shoulder') {
         bounce.intensity = 0.15
         r.toneMappingExposure = 1.32
       }
@@ -199,7 +208,8 @@ export async function build(w, fps) {
       ctx.fillRect(0, 450, 1080, 8)
       ctx.drawImage(result, (1080 - result.width) / 2, 225 - result.height / 2)
     } else ctx.drawImage(header, 0, 0)
-    if (name === 'merge' || name === 'flash' || name === 'park') indicators(a, lamps, zoom, cy)
+    if (name === 'merge' || name === 'warn' || name === 'flash' || name === 'park')
+      indicators(a, lamps, zoom, cy)
     if (n === 2 || n === 16) arrow(lamps.kei.right, name === 'merge')
     if (n === 14) ctx.drawImage(tel, 59, 1550)
     for (const [i, c] of cards.entries())

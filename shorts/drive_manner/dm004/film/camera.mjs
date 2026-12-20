@@ -19,18 +19,16 @@ export function camera(q, actors, { name, u }) {
     case 'above':
     case 'loop':
       return view([5.2, 20, -25.4], [2.33, 0, -3.6], 60, 36, 0.52, null, 1 + 0.112 * u)
-    case 'recheck':
     case 'check':
-    case 'return':
-      return local(kei, [-0.49, 1.257, 0.59], [-0.36, 1.229, 0.054], 44, 4, 0.565, [M])
-    case 'mirror':
-      return local(kei, [-0.33, 1.282, 0.111], [-0.82, 1.106, 0.548], 32, 9, 0.58, [])
+      return local(kei, [-0.625, 1.283, 0.762], [-0.356, 1.15, 0.07], 47, 4, 0.582, [M])
+    case 'recheck':
+      return local(kei, [-0.506, 1.28, 0.777], [-0.352, 1.146, 0.07], 48, 4, 0.58, [M])
     case 'zip':
-      return view([4.8, 15.2, -2.81], [2.78, 0.6, 11.1], 63, 29, 0.53)
+      return view([4.8, 20.8, -12.4], [2.78, 0.6, 2.85], 67, 35, 0.54)
     case 'close':
-      return view([-6.53, 4.05, 10.52], [1.8, 0.84, 10.52], 54, 14, 0.54)
+      return view([-5.8, 6.56, 10.52], [1.8, 0.84, 10.52], 51, 15, 0.54)
     case 'surprise':
-      return local(kei, [-0.215, 1.243, 0.64], [-0.339, 1.232, 0.065], 42, 4, 0.565, [M], 1 + 0.11 * u)
+      return local(kei, [-0.037, 1.27, 0.746], [-0.332, 1.158, 0.065], 47, 4, 0.58, [M], 1 + 0.07 * u)
     case 'slow':
       return local(kei, [0.21, 6.59, -7.3], [-1.71, 0.88, 0.49], 53, 14, 0.53)
     case 'grin':
@@ -54,7 +52,7 @@ export function camera(q, actors, { name, u }) {
         1 + 0.09 * Math.sin(Math.PI * u),
       )
     case 'warn':
-      return view([4.42, 16, -12], [2.71, 0, 10], 60, 32, 0.51)
+      return view([4.42, 26, -12], [2.71, 0, 16], 63, 47, 0.53)
     case 'flash':
       return view([5.04, 8.31, 35.15], [1.67, 0.85, 45.65], 41, 13, 0.57)
     case 'park':
@@ -74,11 +72,11 @@ export function camera(q, actors, { name, u }) {
     case 'despair':
       return portrait([8.29, 1.46, 50.52], [8.15, 1.44, 49.43], 35)
     case 'merge':
-      return view([5.18, 14.6, 1.2], [2.86, 0, 15.8], 63, 29, 0.54)
+      return view([4.4, 40 - 3 * u, 18 + 10 * u], [2.6, 0, 29 + 8 * u], 82, 56, 0.565, null, 1 + 0.065 * u)
     case 'pass':
-      // Shoot across the wheel from the right window. The left shoulder
-      // stays in the windshield as the car rolls past the guardrail.
-      return local(kei, [-0.623, 1.272, 0.108], [0.377, 1.162, 0.938], 106, 15, 0.518, null, 1)
+      return local(kei, [0.895, 1.267, 0.54], [-0.32, 1.158, 0.232], 44, 4, 0.535, null, 1 + 0.017 * u)
+    case 'shoulder':
+      return local(kei, [0.3, 1.277, 0.156], [3.34, 1.028, 5.27], 72, 16, 0.54, null, 1)
     case 'pair':
       return view([11.44, 1.93, 50.83], [7.93, 1.27, 49.99], 53, 9, 0.56, [K, P])
     case 'admit':

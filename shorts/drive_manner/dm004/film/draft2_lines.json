@@ -1,0 +1,107 @@
+[
+  {
+    "n": "01",
+    "who": "kanamori",
+    "file": "lines/01_kanamori.wav",
+    "text": "合流？入れるかよ",
+    "sec": 2.65
+  },
+  {
+    "n": "02",
+    "who": "minase",
+    "file": "lines/02_minase.wav",
+    "text": "入れてもらえるかな…",
+    "sec": 1.42
+  },
+  {
+    "n": "04",
+    "who": "kanamori",
+    "file": "lines/04_kanamori.wav",
+    "text": "入れねぇよ！",
+    "sec": 1.41
+  },
+  {
+    "n": "05",
+    "who": "minase",
+    "file": "lines/05_minase.wav",
+    "text": "えっ、そこ詰めるの？",
+    "sec": 1.55
+  },
+  {
+    "n": "06",
+    "who": "kanamori",
+    "file": "lines/06_kanamori.wav",
+    "text": "ほら、行けねぇだろ",
+    "sec": 2.12
+  },
+  {
+    "n": "09",
+    "who": "kanamori",
+    "file": "lines/09_kanamori.wav",
+    "text": "うわっ！？",
+    "sec": 0.88
+  },
+  {
+    "n": "14",
+    "who": "kanamori",
+    "file": "lines/14_kanamori.wav",
+    "text": "追突しました…",
+    "sec": 2.32
+  },
+  {
+    "n": "15",
+    "who": "kanamori",
+    "file": "lines/15_kanamori.wav",
+    "text": "ウソだろ、また傷が…",
+    "sec": 3.93
+  },
+  {
+    "n": "16",
+    "who": "minase",
+    "file": "lines/16_minase.wav",
+    "text": "ありがとうございます！",
+    "sec": 1.37
+  },
+  {
+    "n": "17",
+    "who": "minase",
+    "file": "lines/17_minase.wav",
+    "text": "1台ずつ、交互にね",
+    "sec": 2.12
+  },
+  {
+    "n": "18",
+    "who": "kanamori",
+    "file": "lines/old/18_kanamori.wav",
+    "text": "よそ見してました…",
+    "sec": 2.65
+  },
+  {
+    "n": "19",
+    "who": "police",
+    "file": "lines/19_police.wav",
+    "text": "車間、つめすぎでしたね",
+    "sec": 1.66
+  },
+  {
+    "n": "20",
+    "who": "kanamori",
+    "file": "lines/20_kanamori.wav",
+    "text": "入れたくなかっただけで…",
+    "sec": 2.05
+  },
+  {
+    "n": "21",
+    "who": "police",
+    "file": "lines/21_police.wav",
+    "text": "よそ見も危険です",
+    "sec": 1.19
+  },
+  {
+    "n": "22",
+    "who": "kanamori",
+    "file": "lines/22_kanamori.wav",
+    "text": "車間、あけときゃ…",
+    "sec": 2.42
+  }
+]

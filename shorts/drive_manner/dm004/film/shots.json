@@ -11,22 +11,6 @@
     "n": 2,
     "name": "check",
     "start": 2.9,
-    "end": 3.51,
-    "sceneStart": 2.9,
-    "sceneEnd": 4.5
-  },
-  {
-    "n": 2,
-    "name": "mirror",
-    "start": 3.51,
-    "end": 3.78,
-    "sceneStart": 2.9,
-    "sceneEnd": 4.5
-  },
-  {
-    "n": 2,
-    "name": "return",
-    "start": 3.78,
     "end": 4.5,
     "sceneStart": 2.9,
     "sceneEnd": 4.5
@@ -203,6 +187,14 @@
     "n": 17,
     "name": "pass",
     "start": 32.92,
+    "end": 34.29,
+    "sceneStart": 32.92,
+    "sceneEnd": 35.16
+  },
+  {
+    "n": 17,
+    "name": "shoulder",
+    "start": 34.29,
     "end": 35.16,
     "sceneStart": 32.92,
     "sceneEnd": 35.16

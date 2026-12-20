@@ -17,7 +17,7 @@ cv2.setNumThreads(2)
 stage = sys.argv[1]
 assert stage in ("preview", "final")
 fps = 15 if stage == "preview" else 30
-filename = "dm004_" + ("preview" if fps == 15 else "draft2") + ".mp4"
+filename = "dm004_" + ("preview" if fps == 15 else "draft3") + ".mp4"
 film = Path(".work") / filename
 shots = json.loads(Path("shots.json").read_text())
 cuts = [s["start"] for s in shots] + [shots[-1]["end"]]
@@ -142,7 +142,7 @@ data = subprocess.check_output(
 )
 pcm = np.frombuffer(data, dtype="<f4")
 source = Path("../audio")
-lines = json.loads((source / "lines.json").read_text())
+lines = json.loads(Path("draft2_lines.json").read_text())
 corr = []
 voice_intervals = []
 for line, take in zip(timing, lines, strict=True):
@@ -219,15 +219,15 @@ pick = set(range(0, count, round(fps * 0.46)))
 # Choose views that show e.g. the hazard ON state and the impact slate.
 fractions = {
     "above": 0.34,
-    "check": 0.8,
-    "return": 0.34,
+    "check": 0.46,
     "surprise": 0.63,
     "grin": 0.43,
     "impact": 0.63,
     "flash": 0.48,
     "park": 0.46,
-    "merge": 0.34,
-    "pass": 0.15,
+    "merge": 0.69,
+    "pass": 0.34,
+    "shoulder": 0.09,
     "firm": 0.28,
     "regret": 0.71,
 }
@@ -273,6 +273,7 @@ prev = None
 duplicates = []
 cap = cv2.VideoCapture(str(film))
 visible = []
+aerial = {"on": 0, "off": 0}
 shown = {k: 0 for k in templates}
 thumbs = []
 worst = 0.0
@@ -299,6 +300,20 @@ for i in range(count):
     for k in matched:
         shown[k] += 1
     active = shots[np.searchsorted(cuts, t, side="right") - 1]
+    if active["name"] == "merge":
+        # Sample the two separate rear lamp zones in the encoded picture.
+        # Neither region includes the arrow, subtitle, or moving traffic.
+        scale = 30 // fps
+        states = []
+        for top, bottom in [(731, 837), (855, 990)]:
+            b, g, r = cv2.split(
+                bgr[top // scale : bottom // scale, 290 // scale : 480 // scale]
+            )
+            states.append(
+                np.count_nonzero((r > 212) & (g > 96) & (b < 105)) > 18 / scale**2
+            )
+        assert states[0] == states[1], ("Hazard mismatch", i, states)
+        aerial["on" if states[0] else "off"] += 1
     layers = [templates[k] for k in matched]
     layers.append(result if "talk22" in matched else title)
     if active["n"] == 14:
@@ -344,6 +359,7 @@ cuts_only = [cell for cell in thumbs if cell[0] in overview]
 assert len(cuts_only) == len(shots)
 contact_sheet(cuts_only, f"{prefix}_contact_all.jpg")
 audit = json.loads((directory / "stage.json").read_text())
+assert aerial == audit["aerialHazard"], aerial
 assert (audit["fps"], audit["count"]) == (fps, count)
 assert audit["impacts"] == [c["start"] for c in cards if c["n"] == 8]
 assert all(audit["rests"].values()) and all(audit["talking"].values())
@@ -372,6 +388,7 @@ summary = {
     "cardFrames": shown,
     "captionMaxMeanError": round(worst, 2),
     "waveCorrelations": [round(v, 4) for v in corr],
+    "encodedAerialHazardFrames": aerial,
     "stage": audit,
     "contactFrames": len(thumbs),
     "checkedVideoTimestamps": len(pts),

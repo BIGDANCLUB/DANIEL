@@ -10,7 +10,7 @@ import numpy as np
 work = Path(".work")
 work.mkdir(exist_ok=True)
 source = Path("../audio")
-lines = json.loads((source / "lines.json").read_text())
+lines = json.loads(Path("draft2_lines.json").read_text())
 script = Path("../script_v2.md").read_text()
 # Emphasis, line break after the literal prefix, and spoken reading.
 readings = """合流？ ごうりゅう/いれるかよ
@@ -152,13 +152,13 @@ scenes = [
     "loop",
 ]
 inserts = {
-    2: [("mirror", 0.38), ("return", 0.55)],
     5: [("slow", 0.78)],
     6: [("smirk", 0.55)],
     10: [("flash", 0.48)],
     14: [("phone", 0.4)],
     15: [("loss", 0.43), ("despair", 0.72)],
     16: [("merge", 0.32)],
+    17: [("shoulder", 0.61)],
     18: [("admit", 0.49)],
     22: [("regret", 0.42)],
 }

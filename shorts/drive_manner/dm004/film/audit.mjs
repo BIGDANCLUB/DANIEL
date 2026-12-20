@@ -1,6 +1,80 @@
 // Check the same transforms, lamp controls and morph weights as the renderer.
 import * as T from 'three'
 import { contactSpan, compression } from '/merge3d/motion.mjs'
+import { MeshBVH } from '/lib/three-mesh-bvh/build/index.module.js'
+import { camera } from './camera.mjs'
+
+// Evaluate the actual skinned Drive pose once. The head moves independently,
+// and the wheel is straight in every shot where we can see the hands.
+function cabinClearance(q, actor) {
+  const belt = q.people.minase.seat.children[1]
+  const local = belt.matrixWorld.clone().invert()
+  function posed(o) {
+    const g = o.geometry.clone()
+    if (o.isSkinnedMesh) {
+      o.skeleton.update()
+      const position = g.attributes.position
+      for (let i = 0; i < position.count; i++) {
+        const p = o.getVertexPosition(i, V())
+        position.setXYZ(i, p.x, p.y, p.z)
+      }
+    }
+    g.applyMatrix4(local.clone().multiply(o.matrixWorld))
+    g.boundsTree = new MeshBVH(g)
+    return g
+  }
+  const torso = [],
+    arms = []
+  actor.traverse((o) => {
+    if (!o.isSkinnedMesh || !/^(08|11|12|13)__/.test(o.name)) return
+    if ([o.material].flat()[0].name === 'Contour') return
+    const g = posed(o)
+    torso.push(g)
+    if (o.name.startsWith('08__')) arms.push(g)
+  })
+  const wheel = []
+  q.kei.getObjectByName('SteeringWheel').traverse((o) => {
+    if (o.isMesh) wheel.push(posed(o))
+  })
+  function distance(a, b) {
+    let d = Infinity
+    for (const x of a)
+      for (const y of b) {
+        const hit = x.boundsTree.closestPointToGeometry(y, new T.Matrix4(), {}, {}, 0, d)
+        if (hit) d = Math.min(d, hit.distance)
+      }
+    invariant(d > 0 && d < 0.002, 'Unexpected cabin clearance ' + d, 0)
+    return +(1000 * d).toFixed(3)
+  }
+  return {
+    handsToWheel: distance(wheel, arms),
+    strapToTorso: distance(belt.children.slice(0, 3).map(posed), torso),
+  }
+}
+
+// Project the full height and length of both cars, below the actual caption.
+// The camera shift and zoom match film.mjs, including the title crop.
+function checkView(q, actors, a) {
+  const { eye, at, fov, cy, zoom } = camera(q, actors, a)
+  const cam = new T.PerspectiveCamera(fov, 1080 / 1462, 0.26, 190)
+  cam.position.copy(eye)
+  cam.lookAt(at)
+  cam.updateMatrixWorld()
+  for (const k of ['sedan', 'van']) {
+    for (const x of [-1, 1])
+      for (const y of [0, 2])
+        for (const z of [-2.5, 2.5]) {
+          const p = q[k].localToWorld(new T.Vector3(x, y, z)).project(cam)
+          const screenY = cy - (p.y * zoom) / 2
+          invariant(
+            q[k].visible && Math.abs(p.x * zoom) < 1 && screenY > 0.13 && screenY < 1 && p.z < 1,
+            'Vehicle cropped ' + k,
+            a.t,
+          )
+        }
+  }
+}
+
 const invariant = (ok, msg, t) => {
   if (!ok) throw Error(msg + ' at ' + t)
 }
@@ -28,8 +102,11 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
   const gates = { kanamori: lips(K, true), minase: lips(M), police: lips(P) }
   const rests = { kanamori: 0, minase: 0, police: 0 }
   const talking = { ...rests }
-  const minaseShots = { check: 0, return: 0, surprise: 0, recheck: 0, pass: 0 }
+  const minaseShots = { check: 0, surprise: 0, recheck: 0, pass: 0 }
   const impacts = []
+  const clearanceMm = cabinClearance(q, M)
+  const aerialHazard = { on: 0, off: 0 }
+  let parked
   let contacting = false,
     turns = 0,
     flash = 0,
@@ -47,7 +124,7 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
     const cut = shots.find((c) => c.start <= t && t < c.end)
     const a = sample(cut, t),
       { s, n } = a
-    const lit = q.pose(s, { pov: cut.name === 'mirror' ? 'kei' : n === 7 ? 'van' : null })
+    const lit = q.pose(s, { pov: n === 7 ? 'van' : null })
     actors.pose(a)
     const current = mouth[Math.floor(t * 100 + 1e-6)]
     for (const [who, get] of Object.entries(gates)) {
@@ -58,7 +135,29 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
         rests[who]++
       } else if (w > 0.05) talking[who]++
     }
+    if (n >= 12 && n <= 22) {
+      const position = [s.van.x, s.van.z, s.sedan.x, s.sedan.z]
+      parked ??= position
+      invariant(
+        position.every((p, j) => Math.abs(p - parked[j]) < 1e-6),
+        'Parked cars moved',
+        t,
+      )
+      invariant(
+        [s.van, s.sedan].every((car) => car.signal === 'both') &&
+          lit.van.left === lit.van.right &&
+          lit.sedan.left === lit.sedan.right &&
+          lit.van.left === lit.sedan.left,
+        'Hazard',
+        t,
+      )
+    }
+    if (cut.name === 'merge') {
+      checkView(q, actors, a)
+      aerialHazard[lit.van.left ? 'on' : 'off']++
+    }
     if (cut.name in minaseShots) {
+      invariant(Math.abs(s.kei.turn) < 1e-5, 'Wheel rotated under hands', t)
       invariant(q.people.minase.seat.visible, 'Minase hidden', t)
       if (gates.minase() > 0.05) minaseShots[cut.name]++
       if (n === 17) invariant(Math.abs(M.getObjectByName('head').rotation.y) < 0.01, 'Looking away', t)
@@ -117,9 +216,12 @@ export function audit(q, actors, shots, sample, fps, mouth, castFlags) {
     'Missing speaking pose',
     count,
   )
+  invariant(aerialHazard.on && aerialHazard.off, 'Missing hazard phase', count)
   invariant(passed && flash && turns && impacts.length === 1 && endGap < firstGap, 'Continuity', count)
   return {
     castFlags,
+    clearanceMm,
+    aerialHazard,
     count,
     fps,
     sign,

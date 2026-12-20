@@ -48,7 +48,7 @@ export function action(q, shot, cards) {
             ? mix(6.25, 9.12, u)
             : mix(10.14, 14.98, u)
           : n === 17
-            ? mix(19.95, 23.48, 0.6 * v + 0.4 * v * v)
+            ? mix(17.08, 22.06, v)
             : n >= 18
               ? 25
               : 9
@@ -86,6 +86,8 @@ export function action(q, shot, cards) {
     }
     if (n === 3) {
       // The first compact completes the merge before white waves the next gap through.
+      // Arrive at the tracking shot with the same gap to the white car.
+      s.van.z -= 2.3 * v * v
       s.lead = q.sample(0.89 + 4.98 * v).lead
       s.ahead = s.lead.z - 3.04
     }
@@ -94,8 +96,15 @@ export function action(q, shot, cards) {
       s.kei.x = 1.75
       s.kei.z = -8.3 + 1.5 * u
       s.kei.yaw = 0
+      const parked = q.cleared(25)
+      s.van = parked.van
+      s.sedan = parked.sedan
+      main = 7
+      s.roadside = true
+      s.damage = 1
       s.lead = q.sample(5.85).lead
       s.lead.z = 6.8 + 1.58 * u
+      s.ahead = s.lead.z - 3.04
     }
     for (const k of ['van', 'sedan']) {
       s[k].z += main
@@ -107,10 +116,12 @@ export function action(q, shot, cards) {
     }
     s.lead.z += front
     s.lead.distance += front
-    s.passing += n >= 7 && n <= 15 ? 44 + (t - shot.stop.start) * 0.76 : main
+    s.passing += n === 23 ? 0 : n >= 7 && n <= 15 ? 44 + (t - shot.stop.start) * 0.76 : main
     s.ahead += front
     s.following += ramp
     s.ramp += ramp
+    // The next car waits on the taper, even while the mint car pulls away.
+    if (n >= 16 && n < 23) s.ramp = 23.15 + 4.7 * (n === 16 ? v : 1)
     if (n >= 11 && n <= 15) {
       s.lead.z += 7
       s.ahead += 7

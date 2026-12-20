@@ -30,7 +30,7 @@ function press(x, y, z, m) {
 // Uneven flaked edges and long, fine scratches in the direction of the scrape.
 // UVs are in the original local surface coordinates. All strips follow the actual
 // bumper triangles, including on the vertical and bevelled parts of the grille.
-function scuffMap(rear) {
+function scuffMap(rear, dark) {
   const c = document.createElement('canvas')
   c.width = 768
   c.height = 256
@@ -43,6 +43,7 @@ function scuffMap(rear) {
     const width = (0.1 + rand() ** 4) * Math.min(235, x - 25, 743 - x)
     const h = (i < 19 ? 5 : 1) * rand() + 0.8
     ctx.fillStyle = rear ? (rand() < 0.76 ? '#363432' : '#958e85') : rand() < 0.64 ? '#e3e1d7' : '#5a5651'
+    if (dark) ctx.fillStyle = i < 19 ? "#a29d99" : "#e8e4db"
     ctx.globalAlpha = 0.35 + 0.64 * rand()
     ctx.save()
     ctx.translate(x, y)
@@ -103,10 +104,10 @@ function scuff(root, rear, centre, width, height, material) {
   return layers
 }
 
-function abrasion(rear) {
+function abrasion(rear, dark = false) {
   return new T.MeshStandardMaterial({
     name: rear ? 'Paint transfer' : 'Primer',
-    map: scuffMap(rear),
+    map: scuffMap(rear, dark),
     transparent: true,
     depthWrite: false,
     side: T.DoubleSide,
@@ -154,7 +155,7 @@ export function bumpers(van, sedan) {
       pieces.push({ src, dest, change })
     })
   const front = abrasion(false),
-    back = abrasion(true)
+    back = abrasion(true, sedan.getObjectByName('Car')?.userData.model === 'luxury_sedan')
   const layers = [
     ...scuff(nose, false, [0.481, 0.219], 0.3, 0.098, front),
     ...scuff(sedan.getObjectByName('Fascia'), true, [-0.36, 0.372], 0.229, 0.076, back),

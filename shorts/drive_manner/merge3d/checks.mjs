@@ -66,7 +66,7 @@ function depth(car, front) {
   return field
 }
 
-function inspectBumpers(set) {
+export function inspectBumpers(set) {
   const rear = depth(set.sedan, false)
   const measurements = []
   let maxDepth = 0,

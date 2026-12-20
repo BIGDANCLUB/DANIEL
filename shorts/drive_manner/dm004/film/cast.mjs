@@ -20,7 +20,8 @@ function expressions(actor, minase = false) {
       // In Minase v4 both the jaw and lips include an open "surprised"
       // shape. Overwrite *all* mouth weights every frame, even at rest.
       if (minase && keys.aa != null) {
-        for (const [key, i] of Object.entries(keys)) o.morphTargetInfluences[i] = w[key] ?? 0
+        for (const [key, i] of Object.entries(keys))
+          o.morphTargetInfluences[i] = w[key] ?? (face.mouth[key] || 0) * (1 - strength)
         continue
       }
       const lids = keys.blinkLeft != null || keys.blinkRight != null
@@ -240,27 +241,40 @@ export function cast(q, mouth, shot) {
     const beat = 0.024 * sin(10 * t) + 0.018 * sin(5 * t)
     const turn =
       n === 2
-        ? S(0.08, 0.34, v) * 0.52 + 0.54 * S(0.46, 0.66, v) - 1.06 * S(0.69, 0.93, v)
+        ? S(0.08, 0.34, v) * 0.54 + 0.56 * S(0.46, 0.66, v) - 1.1 * S(0.69, 0.93, v)
         : n === 16
-          ? 1 - S(0.04, 0.28, v)
+          ? 0.51 * (1 - S(0, 0.17, v))
           : 0
     const fear = n === 5 ? S(0, 0.09, v) * (1 - 0.28 * S(0.52, 0.88, v)) : 0
-    M.getObjectByName('head').rotation.set(beat + 0.06 * turn - 0.1 * fear, -1.0 * turn, 0.036 + 0.045 * fear)
+    M.getObjectByName('head').rotation.set(
+      beat + 0.095 * turn - 0.068 * fear,
+      -turn,
+      0.035 + 0.05 * fear + 0.052 * sin(5 * t),
+    )
     const m = lips('minase', t)
-    for (const k in m) m[k] *= n === 5 ? 0.96 : 0.72
+    for (const k in m) m[k] *= n === 5 ? 0.96 : n === 16 ? 0.57 : 0.72
     minFace(
       {
         brows: {
           notice: 0.12 * turn,
           surprised: 0.98 * fear,
-          sad: n === 2 ? 1 : 0.16,
-          happy: n === 17 ? 0.63 : 0,
+          sad: n === 2 ? 0.84 : 0.08,
+          delight: n === 16 ? 1 : n === 17 ? 0.48 : 0,
         },
-        sad: n === 2 ? 0.48 : 0,
-        happy: n === 17 ? 0.52 : 0,
+        mouth:
+          n === 16
+            ? { delight: 1 }
+            : n === 17
+              ? { delight: 0.76 }
+              : n === 2
+                ? { notice: 0.32 }
+                : { relaxed: 0.5 },
+        sad: n === 2 ? 0.29 : 0,
+        delight: n === 16 ? 0.68 : n === 17 ? 0.42 : 0,
+        lookDown: n === 2 ? 0.48 * turn : 0,
         lookRight: Math.min(1, turn * 1.6),
         surprised: 0.28 * turn + 0.92 * fear,
-        blink: blink(t, shot.return.start + 0.42, shot.surprise.start + 1.16, shot.pass.start + 1.72),
+        blink: blink(t, shot.check.start + 1.24, shot.surprise.start + 1.16, shot.pass.start + 0.87),
       },
       m,
     )

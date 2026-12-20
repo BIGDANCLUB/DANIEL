@@ -138,7 +138,15 @@ export function lamps(car, type) {
     separate('Greenhouse', 'Stop', brake)
     separate('Fascia', 'Day running', (x, y, z) => (z < 0 && Math.abs(x) > 0.24 ? side(x) : null))
     separate('Fascia', 'Indicator', side)
-    if (type === 'sedan')
+    if (car.getObjectByName('Car')?.userData.model === 'luxury_sedan') {
+      separate('Door_R', 'Ribbon', () => 'right')
+      separate('Door_L', 'Ribbon', () => 'left')
+      for (const s of [-1, 1]) {
+        bank[side(s)].push(glow(car, 0xff8c02, [s * .63, .734, -2.43], .49, .18))
+        bank[side(s)].push(glow(car, 0xff8c02, [s * .697, .627, 2.62], .41, .19))
+        bank.brake.push(glow(car, 0xff0b12, [s * .527, .783, -2.46], .55, .23))
+      }
+    } else if (type === 'sedan')
       for (const s of [-1, 1]) {
         bank[side(s)].push(glow(car, 0xff8c02, [s * 0.58, 0.768, -2.457], 0.52, 0.22))
         bank.brake.push(glow(car, 0xff0b12, [s * 0.528, 0.84, -2.465], 0.62, 0.33))

@@ -51,14 +51,13 @@ t = np.arange(len(ambience)) / R
 inside = np.zeros_like(t)
 for name in [
     "check",
-    "mirror",
-    "return",
     "surprise",
     "grin",
     "smirk",
     "shock",
     "recheck",
     "pass",
+    "shoulder",
 ]:
     a, b = (shots[name][key] for key in ["start", "end"])
     inside += np.clip((t - a + 0.05) * 10, 0, 1) - np.clip((t - b + 0.05) * 10, 0, 1)
@@ -176,7 +175,7 @@ def sound(at, d, kind, level=0.08, pan=0, pitch=1):
 
 def cue(key, pos, kind, level, length=None, pan=0, pitch=1):
     shot = shots[key]
-    duration = shot["end"] - shot["start"]
+    duration = (shot["sceneEnd"] if key == "pass" else shot["end"]) - shot["start"]
     sound(
         shot["start"] + pos * duration,
         length or duration * (1 - pos),

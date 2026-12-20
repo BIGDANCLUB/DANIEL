@@ -4,8 +4,8 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "cuts": 34,
-  "meanCutSec": 1.3824,
+  "cuts": 33,
+  "meanCutSec": 1.4242,
   "firstVoice": 0.2,
   "firstSubtitle": 0.2,
   "maxBlankSec": 1.0,
@@ -76,6 +76,10 @@
     0.9915,
     0.9521
   ],
+  "encodedAerialHazardFrames": {
+    "on": 15,
+    "off": 16
+  },
   "stage": {
     "castFlags": [
       {
@@ -91,6 +95,14 @@
         "jaw": true
       }
     ],
+    "clearanceMm": {
+      "handsToWheel": 0.874,
+      "strapToTorso": 0.78
+    },
+    "aerialHazard": {
+      "on": 15,
+      "off": 16
+    },
     "count": 1410,
     "fps": 30,
     "sign": true,
@@ -115,14 +127,13 @@
       "police": 66
     },
     "minaseSpeakingFrames": {
-      "check": 13,
-      "return": 17,
+      "check": 38,
       "surprise": 22,
       "recheck": 10,
-      "pass": 44
+      "pass": 23
     }
   },
-  "contactFrames": 216,
+  "contactFrames": 217,
   "checkedVideoTimestamps": 1410,
   "consecutiveDuplicateFrames": []
 }

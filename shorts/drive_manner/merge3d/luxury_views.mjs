@@ -51,7 +51,7 @@ export async function showroom(quick) {
 }
 
 export async function proof(only, quick) {
-  if (only.includes('stage')) return stageProof(quick)
+  if (only.includes('stage')) return stageProof(quick, only.includes('verify'))
   const { car, sedan, lights, shot, drive } = await showroom(quick)
   const van = await car('/cars3d/out/van.glb')
   const damage = bumpers(van, sedan)
@@ -84,7 +84,7 @@ export async function proof(only, quick) {
   sedan.position.set(0, 0, 0)
   van.position.set(-lateral, 0, -contactSpan + 0.019)
   await take('touch', [-6.8, 1.04, -2.466], [0, 0.64, -2.48], 2.065, 1720, 906)
-  if (only.length) return
+  if (only.length && !only.includes('verify')) return
   const contactTest = inspectBumpers({ van, sedan, damage })
   return {
     lampCircuits: Object.fromEntries(Object.entries(lights.bank).map(([k, v]) => [k, v.length])),
@@ -94,7 +94,7 @@ export async function proof(only, quick) {
   }
 }
 
-async function stageProof(quick) {
+async function stageProof(quick, verifyOnly) {
   const { createSet } = await import('./stage.mjs')
   const { pathChecks } = await import('./checks.mjs')
   const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
@@ -104,6 +104,7 @@ async function stageProof(quick) {
   scene.add(set.root)
   async function frame(name, t, eye, at, fov, radius, w = 1664, h = 936) {
     const lamps = set.pose(t)
+    if (verifyOnly) return lamps
     const cam = new T.PerspectiveCamera(fov, w / h, 0.058, 1200)
     cam.position.fromArray(eye)
     cam.lookAt(...at)

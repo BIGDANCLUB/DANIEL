@@ -139,8 +139,17 @@ if (vrm) {
     for (const [key, row] of tracks) {
       if (key[0] === '$') em[key.slice(1)] = row
       else if (key === '@door') Object.assign(extras, { doorRadians: row, fps: motion.fps })
-      else if (key === '@hips') add(index.hips, 'translation', row, 3, row.length === 3)
-      else add(index[key], 'rotation', row, 4, row.length === 4)
+      else if (key === '@hips') {
+        // The seated pose is held for 1.5 s. Keep its full time range even
+        // when all rotations are constant and exported as single keys.
+        const positions =
+          row.length === 3
+            ? Array(frames + 1)
+                .fill(row)
+                .flat()
+            : row
+        add(index.hips, 'translation', positions, 3, false)
+      } else add(index[key], 'rotation', row, 4, row.length === 4)
     }
     for (const [node, keys] of groups) {
       if (!keys.some((k) => em[k])) continue

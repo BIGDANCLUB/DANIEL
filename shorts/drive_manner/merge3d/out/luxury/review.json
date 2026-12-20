@@ -1,0 +1,14 @@
+[
+  {
+    "width": 390,
+    "images": 42,
+    "controls": true,
+    "playback": true
+  },
+  {
+    "width": 1440,
+    "images": 42,
+    "controls": true,
+    "playback": true
+  }
+]

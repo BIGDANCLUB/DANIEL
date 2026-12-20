@@ -1,8 +1,8 @@
 CXXFLAGS := -std=c++17 -O1 -Wall -Wextra
 export PYTHONDONTWRITEBYTECODE := 1
 .NOTPARALLEL:
-.PHONY: all model views check
-all: views check
+.PHONY: all model views check movie
+all: views check movie
 
 .tmp/base.glb: src/main.cpp src/*.h ../kanamori/src/*.h ../kanamori/v2/face.h ../kanamori/v2/eyes.h
 	mkdir -p .tmp out
@@ -20,3 +20,7 @@ views: model
 	node ../../merge3d/proof.cjs man
 check: model
 	python3 verify.py
+	node validate.cjs
+	node ../../merge3d/proof.cjs man verify
+movie: model
+	node ../../merge3d/proof.cjs man movie

@@ -28,6 +28,13 @@
     "FoldArms": 73,
     "LowerGlasses": 82
   },
+  "seconds": {
+    "Drive": 1.5,
+    "ExitCar": 4.6,
+    "LookDown": 2.2,
+    "FoldArms": 2.4,
+    "LowerGlasses": 2.7
+  },
   "rotationError": 8.15625916922337e-7,
   "translationError": 1.0442215807305e-7,
   "weightError": 1.2323314424467213e-7,

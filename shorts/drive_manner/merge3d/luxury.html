@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒い高級セダンとこわもての男 ｜ DM-004</title>
+<style>
+  * {box-sizing:border-box}
+  html {background:#f8f7f3; color:#162436; font:16px/1.65 "Noto Sans CJK JP","Yu Gothic",sans-serif}
+  body, figure, h1, h2, p {margin:0}
+  header {background:#141e2d; color:white; border-top:4px solid #87c5bd}
+  header>div, main, footer {width:min(1200px,94%); margin:auto}
+  header>div, footer {display:flex; align-items:center; flex-wrap:wrap; gap:8px 22px; padding:22px 0}
+  h1 {font-size:clamp(18px,2.4vw,27px); line-height:1.35}
+  header b, h2 b {font-size:14px; letter-spacing:.1em; color:#9ddbd2}
+  nav, .options {display:flex; flex-wrap:wrap; gap:6px}
+  nav {margin-left:auto; gap:18px}
+  nav a {color:#daecee; font-weight:bold; font-size:14px}
+  main {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 26px; padding:10px 0 40px}
+  section {scroll-margin-top:14px; min-width:0}
+  h2 {display:flex; align-items:baseline; gap:12px; font-size:20px; padding:12px 0}
+  h2 b {color:#206c68}
+  a {color:#23595f; text-decoration-thickness:1px; text-underline-offset:.24em}
+  .image {display:block; overflow:hidden; background:#e7e6e2; aspect-ratio:1.38}
+  #car .image, #damage .image {background:#d6e2ec}
+  #damage .image, #scene .image {aspect-ratio:1.78}
+  #face .image {aspect-ratio:1}
+  #movie {align-self:center}
+  img, video {display:block; width:100%; height:100%; object-fit:contain}
+  video {height:auto; aspect-ratio:1.5; background:#141e2d}
+  button {font:inherit; font-weight:600; font-size:14px; padding:6px 12px; min-width:45px; min-height:39px;
+    border:1px solid #afbbc0; color:#203045; background:#fff; border-radius:5px; cursor:pointer}
+  button:hover {background:#ecf6f4}
+  button[aria-pressed=true] {color:white; background:#154e50; border-color:#154e50}
+  :focus-visible {outline:3px solid #d36c21; outline-offset:3px}
+  figcaption, #movie p, footer {font-size:14px; color:#445366}
+  figcaption, #movie p {margin:8px 0 12px}
+  footer {border-top:1px solid #b6c2c9; padding-bottom:40px}
+  @media(max-width:850px) {
+    main {grid-template-columns:1fr; width:min(94%,640px); gap:16px}
+    nav {margin-left:0}
+    header>div {display:grid; padding:14px 0}
+    button {font-size:14px; padding:7px 10px; min-height:43px}
+    h2 {font-size:18px}
+    #face .image {aspect-ratio:1.12}
+  }
+</style>
+<header><div>
+  <b>DM–004　/　v2.1</b>
+  <h1>黒い高級セダンとこわもての男</h1>
+  <nav><a href="#car">車</a><a href="#actor">金森と比較</a><a href="#damage">傷</a><a href="#face">表情</a><a href="#movie">動き</a></nav>
+</div></header>
+<main>
+  <section id="car"><h2><b>01</b>黒い高級セダン</h2></section>
+  <section id="actor"><h2><b>02</b>こわもての男と金森</h2></section>
+  <section id="damage"><h2><b>03</b>バンパーの傷とランプ</h2></section>
+  <section id="scene"><h2><b>04</b>合流から柵の外まで</h2></section>
+  <section id="face"><h2><b>05</b>サングラスと表情</h2></section>
+  <section id="movie">
+    <h2><b>06</b>動きを再生する</h2>
+    <video controls playsinline muted preload="metadata" poster="../cpp_avatar/kowamote/out/exit4.jpg" src="../cpp_avatar/kowamote/out/acting.mp4"></video>
+    <p>12.5秒の無音動画です。下のボタンで、見たい動きの先頭に移ります。</p>
+    <div class="options" id="clips">
+      <button data-frame="0">降りる</button><button data-frame="111">見下ろす</button>
+      <button data-frame="164">腕を組む</button><button data-frame="222">指で下げる</button>
+      <button id="slow" aria-pressed="false">半分の速さ</button>
+    </div>
+    <p><a href="../cpp_avatar/kowamote/out/acting.jpg">動きの一覧</a>　<a href="../cpp_avatar/kowamote/out/acting.mp4">動画を開く</a></p>
+  </section>
+</main>
+<footer>
+  <span>画像を押すと原寸で開きます。</span>
+  <a href="out/luxury_sedan.glb" download>セダン GLB</a>
+  <a href="../cpp_avatar/kowamote/out/kowamote_v1.vrm" download>人物 VRM</a>
+  <a href="../cpp_avatar/kowamote/out/kowamote_v1.glb" download>人物 GLB</a>
+  <a href="README.md">車の使い方</a><a href="../cpp_avatar/kowamote/README.md">人物の使い方</a>
+</footer>
+<script>
+const car = 'out/luxury/', man = '../cpp_avatar/kowamote/out/'
+function gallery(id, base, rows) {
+  const section = document.getElementById(id)
+  const figure = document.createElement('figure')
+  const link = document.createElement('a')
+  link.className = 'image'
+  link.target = '_blank'
+  link.rel = 'noopener'
+  const caption = document.createElement('figcaption')
+  caption.setAttribute('aria-live','polite')
+  const img = new Image()
+  link.append(img)
+  const options = document.createElement('div')
+  options.className = 'options'
+  figure.append(link, caption)
+  section.append(figure, options)
+  for (const [file, label, detail] of rows) {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.setAttribute('aria-pressed','false')
+    button.onclick = () => {
+      for (const other of options.children) other.setAttribute('aria-pressed',String(other === button))
+      link.href = img.src = base + file + '.jpg'
+      img.alt = caption.textContent = detail || label
+    }
+    options.append(button)
+  }
+  options.firstChild.click()
+}
+gallery('car',car,[
+  ['front','斜め前','全長 5.21 m、全高 1.48 m。光を映す黒い塗装とメッキのグリル。'],
+  ['side','横'],['rear','後ろ'],['back','斜め後ろ'],['top','真上'],
+  ['pair','ミニバンと比較','左が金森のミニバン、右がセダン。縮尺は同じです。'],
+  ['door','運転席のドア'],['overview','車の一覧']
+])
+gallery('actor',man,[
+  ['contrast','立ち方','左が肩を落とす金森、右が腕を組んだこわもての男。'],
+  ['pair','身長','金森は約180 cm、こわもての男は約196 cm。髪と靴を含みます。'],
+  ['twoFaces','顔を比較'],['body','正面'],['bodySide','横'],['bodyBack','後ろ'],
+  ['turnaround','全身と顔の一覧'],['compare_kanamori','比較の一覧']
+])
+gallery('damage',car,[
+  ['scuff0','傷 0','追突する前のバンパーです。'],
+  ['scuff50','傷 0.5','同じ位置で、うっすらと擦り傷が見えます。'],
+  ['scuff100','傷 1','追突したあとに残る小さな擦り傷です。'],
+  ['touch','接触面'],['brake','ブレーキ'],['hazard','ブレーキとハザード'],['signal','前のハザード'],['damage','傷とランプの一覧']
+])
+gallery('scene',car,[
+  ['verge','見下ろす','柵の外で、男が金森を無言で見下ろす場面。'],
+  ['question','目を見せる'],['road','合流部'],['impact','追突'],['parked','停車後'],
+  ['../../../cpp_avatar/kowamote/out/cabin','運転席の中']
+])
+gallery('face',man,[
+  ['neutral','無表情'],['glare','にらむ'],['eyes','目を見せる'],['blink','まばたき'],
+  ['aa','あ'],['ih','い'],['ou','う'],['ee','え'],['oh','お'],
+  ['hand2','指先'],['handSide','横から'],['expressions','表情の一覧']
+])
+const video = document.querySelector('video')
+for (const button of document.querySelectorAll('[data-frame]')) {
+  button.onclick = () => {
+    video.currentTime = Number(button.dataset.frame) / 24
+    video.play()
+  }
+}
+const slow = document.getElementById('slow')
+slow.onclick = () => {
+  video.playbackRate = video.playbackRate === 1 ? 0.5 : 1
+  slow.setAttribute('aria-pressed',String(video.playbackRate === 0.5))
+}
+</script>
+</html>

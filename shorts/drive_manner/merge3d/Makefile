@@ -1,7 +1,7 @@
 export TMPDIR := $(CURDIR)/.tmp
 export PYTHONDONTWRITEBYTECODE := 1
 export OPENBLAS_NUM_THREADS := 1
-.PHONY: all dirs models verify views motion bench album
+.PHONY: all dirs models verify views motion bench album luxury luxury-check
 .NOTPARALLEL:
 all: models verify views motion bench album
 
@@ -30,3 +30,17 @@ bench: dirs
 album: dirs
 	python3 album.py
 	node review.cjs
+
+luxury: dirs
+	python3 luxury.py
+	$(MAKE) -C ../cpp_avatar/kowamote all
+	node proof.cjs car
+	node proof.cjs car stage
+	node luxury_sheets.cjs
+	node luxury_review.cjs
+
+luxury-check: dirs
+	$(MAKE) -C ../cpp_avatar/kowamote check
+	node proof.cjs car verify
+	node proof.cjs car stage verify
+	node luxury_review.cjs

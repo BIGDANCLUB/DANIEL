@@ -1,5 +1,69 @@
 # DM-004　合流で 入れない男
 
+## v2.1　黒い高級セダンとこわもての男
+
+[確認ページを開く](luxury.html)　／　[セダンの GLB](out/luxury_sedan.glb)　／　[座席・車輪・ドアの位置](out/luxury_seats.json)　／　[人物の使い方](../cpp_avatar/kowamote/README.md)　／　[素材と利用条件](LICENSES.md)
+
+[台本の「v2.1 の変更」](../dm004/script_v2.md) に合わせて作った4ドアの架空の車です。ボンネット、低い屋根、独立したトランクの三つが真上から分かる形です。深い黒のクリア塗装、窓枠とグリルのメッキ、幅265 mmのタイヤと太いスポークを組み合わせました。ロゴ、エンブレム、車名は付けず、前後のプレートを無地にしました。
+
+| 見たいところ | 画像 |
+| --- | --- |
+| 車体 | [一覧](out/luxury/overview.jpg)・[上](out/luxury/top.jpg)・[横](out/luxury/side.jpg)・[後ろ](out/luxury/rear.jpg)・[斜め前](out/luxury/front.jpg)・[斜め後ろ](out/luxury/back.jpg) |
+| 金森のミニバンと比較 | [真上から同じ縮尺で2台](out/luxury/pair.jpg)・[合流部](out/luxury/road.jpg)・[停車後](out/luxury/parked.jpg) |
+| 傷 | [一覧](out/luxury/damage.jpg)・[0](out/luxury/scuff0.jpg)・[0.5](out/luxury/scuff50.jpg)・[1](out/luxury/scuff100.jpg)・[接触面](out/luxury/touch.jpg)・[追突](out/luxury/impact.jpg) |
+| ランプ | [ブレーキ](out/luxury/brake.jpg)・[ハザードとブレーキ](out/luxury/hazard.jpg)・[前のハザード](out/luxury/signal.jpg) |
+| 運転手 | [右前ドア](out/luxury/door.jpg)・[着座](../cpp_avatar/kowamote/out/cabin.jpg)・[降車などの動画](../cpp_avatar/kowamote/out/acting.mp4)・[金森との比較](../cpp_avatar/kowamote/out/compare_kanamori.jpg) |
+| 柵の外 | [#13a 見下ろす](out/luxury/verge.jpg)・[#13b 目を見せる](out/luxury/question.jpg) |
+
+### 合流の場面に入れる
+
+下の「three.js で動かす」と同じ照明とシーンを用意して、`createSet` に `luxury: true` を渡します。標識は図柄だけになり、軽のお礼の点滅は省きます。前の車にベルトを着けた男が乗り、24秒から柵の外へ場面が切り替わります。下の秒数は確認用のセット内の時間です。
+
+```js
+import { createSet } from './merge3d/stage.mjs'
+
+const set = await createSet({ luxury: true })
+scene.add(set.root)
+set.pose(6.045)  // 追突
+// 別のコマを見る時は set.pose(25.49) で #13a、set.pose(27.14) で #13b
+```
+
+- そのコマだけ変更する時は `set.pose(t)` のあとに `set.damage.set(0.5)`、`set.lights.sedan.set({ brake: true, signal: 'both', phase: t })` などを呼びます。次の `pose` で時刻に応じた状態に戻ります。台詞に合わせる時は `set.kowamote.player.seek('LowerGlasses', 1.54, { ee: 0.5 })` のように口を動かせます。
+- `withOfficer: true` は後半の警察官と金森のカット用です。`actors: false` で主要人物を省けます。引数なしの `createSet()` はこれまでの白いセダンの場面です。
+- 車から降りる動きは [独立した ExitCar クリップ](../cpp_avatar/kowamote/README.md) で使えます。合流セットは運転席と柵の外をカットでつなぎます。ガードレールまでの歩行や本編の音声は含みません。
+
+### 車単体で使う
+
+[車体](luxury.py) は全長5.206 m、幅1.922 m（ミラーを除く）、高さ1.483 m、描画時591,882三角形です。上は +Y、前は +Z、右は −X、地面が Y = 0 です。車両原点から前端まで2.709 m、後端まで2.497 mです。右の運転席の腰は (−0.438, 0.435, 0.019) m です。[座席表](out/luxury_seats.json) とノード `Car` の `userData` に座席とハンドル位置が入っています。前ドアは左右とも別部品で、後ろの2枚とトランクは固定です。
+
+GLB は無傷・消灯の初期状態です。塗装の映りこみには [daylight](../highway3d/studio.mjs) などの環境光を使います。車を単独で読み込む例では `sedan` と `van` はそれぞれ GLTFLoader の `.scene` です。下の3つの制御はそれぞれ一度だけ作ります。
+
+```js
+import { controls } from './cars3d/rig.js'
+import { lamps } from './merge3d/lights.mjs'
+import { bumpers } from './merge3d/impact.mjs'
+
+const drive = controls(sedan)
+const lights = lamps(sedan, 'sedan')
+const damage = bumpers(van, sedan)
+drive.door(1.22)   // 右前を約70度開く。0 で閉じる
+lights.set({ brake: true, signal: 'both', phase: 0.1 })
+damage.set(0.5)
+```
+
+`drive.turn` と `drive.steeringWheel` はラジアン、`drive.travel` は走行距離を m で指定します。ハザードの `phase` は点滅開始からの秒数です。追突量 0〜1 で金森の前がへこみ、黒いセダンの後ろには小さな擦り傷が浮きます。0に戻すと両方とも元に戻ります。
+
+### v2.1 の検査と再生成
+
+- [glTF Validator](out/luxury/validator.json) はエラー・警告ともに0件。[車間とランプの検査](out/luxury/checks.json) で追突量 0、0.25、0.5、0.75、1 の最短距離は約0.37 mm、ミニバンの最大のへこみは約3.74 cmです。[94台の走行検査](out/luxury/stage.json) は毎秒48回、計1,249回です。人物の検査は [こちら](../cpp_avatar/kowamote/out/checks.json) です。
+- [確認ページの検査](out/luxury/review.json) は横幅390と1440ピクセルで実施しました。42枚の切り替え、4つの動きの頭出し、半速再生ができます。一覧に載っていない画像もそれぞれの出力フォルダーに残しています。
+- このディレクトリから `make luxury-check` でモデル3点、表情、着座、動き、ランプ、追突、走行と確認ページを検査します。`make luxury` は車、人物、個別の画像と動画、検査結果、一覧画像を作り直します。車だけの再生成は `python3 luxury.py`、車の撮影は `node proof.cjs car` と `node proof.cjs car stage`、一覧の更新は `node luxury_sheets.cjs` です。
+- 既存の道路・人物・車・昼の空を使います。車の陰影の計算順を固定し、2回の生成で GLB と座席表がバイト単位で一致することを確かめました。車の生成には Python 3、NumPy、Pillow、g++ と OpenMP を使用します。[人物側の環境](../cpp_avatar/kowamote/README.md) も必要です。画像の日本語は Noto Sans CJK JP です。
+
+## 従来の合流セット（白いセダン）
+
+以下の画像、秒数、三角形の数、計測値は、引数なしで呼ぶ従来のセットのものです。
+
 [確認ページ](out/index.html)　／　[見本を1枚で見る](out/overview.jpg)　／　[合流と追突の動画](out/motion.mp4)　／　[素材の出典](LICENSES.md)
 
 確認ページはそのままブラウザで開けます。動画は縦720×1280、24 fps、14.25秒、無音です。合流、ブレーキ、追突、後続車が空けた間への合流、軽のハザード2回を順に見られます。ページのボタンで再生位置と速さを選べます。へこみの比較は2台を同時に 0、0.5、1 に切り替えます。

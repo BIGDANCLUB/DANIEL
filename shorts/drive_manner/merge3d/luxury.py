@@ -1,8 +1,14 @@
 """DM-004. An original three-box saloon, modelled closed in vehicle coordinates."""
 
-import sys
 import math
+import os
+import sys
 from pathlib import Path
+
+# shade.cpp accumulates visibility in floating point. Sum the 256 samples
+# in a fixed order so a fresh bake reproduces the same GLB byte for byte.
+if __name__ == "__main__":
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "cars3d"))

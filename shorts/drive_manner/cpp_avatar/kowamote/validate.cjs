@@ -1,6 +1,7 @@
 const fs = require('node:fs')
 const validator = require('../staff/.cache/node_modules/gltf-validator')
 async function check() {
+  fs.mkdirSync('../../merge3d/out/luxury', { recursive: true })
   for (const file of ['out/kowamote_v1.vrm', 'out/kowamote_v1.glb', '../../merge3d/out/luxury_sedan.glb']) {
     const data = fs.readFileSync(file)
     const report = await validator.validateBytes(data, { maxIssues: 1000, writeTimestamp: false })

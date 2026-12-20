@@ -1,5 +1,11 @@
 # DM-004 の素材と利用条件
 
+## v2.1 で追加した車と人物
+
+- [黒い高級セダン](out/luxury_sedan.glb) は DM-004 用に設計した架空の車です。[生成コード](luxury.py) では車体、窓、メッキ、灯火、ホイールの表面と内装を組み立てています。[cars3d](../cars3d/LICENSES.md) のメッシュ出力、タイヤ、シート、ハンドル、素材生成と陰影計算を利用しています。実車のデータやロゴ、外部の車体モデルは使っていません。
+- 擦り傷と点灯はこのディレクトリの [impact.mjs](impact.mjs) と [lights.mjs](lights.mjs) で描きます。運転手は別ファイルです。作者や利用設定は [こわもての男の素材表](../cpp_avatar/kowamote/LICENSES.md) に記載しました。
+- 確認画像と動画の昼の光、黒い塗装の映りこみには下表の Kloofendal 48d Partly Cloudy を使用しました。HDR 画像は車体の GLB に含めていません。比較画像の金森とミニバン、路上の背景と周囲の車は既存の素材です。以下で既存のセダンと呼んでいるのは白いセダンです。
+
 ## 外部の美術素材
 
 今回使った外部の画像素材は下の7点です。すべて [Poly Haven](https://polyhaven.com/license) の [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) です。[DM-002 の素材表](../highway3d/LICENSES.md) と [町の取得記録](../town3d/LICENSES.md) にある保存済みのデータを使いました。

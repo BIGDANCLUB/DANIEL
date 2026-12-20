@@ -124,9 +124,16 @@ export function replay(actor, glb, car) {
   const vrmMeshes = morphMeshes(actor),
     glbMeshes = morphMeshes(glb)
   const frames = {}
+  const seconds = {}
   check(glb.animations.length === Object.keys(player.takes).length, 'Clip count')
   for (const clip of glb.animations) {
     const take = player.takes[clip.name]
+    check(Math.abs(clip.duration - take.frames / player.fps) < 1e-5, 'Clip duration ' + clip.name)
+    seconds[clip.name] = +clip.duration.toFixed(3)
+    const extras = glb.parser.json.animations.find((a) => a.name === clip.name).extras
+    if (clip.name === 'ExitCar') {
+      check(extras?.fps === player.fps && extras.doorRadians.length === take.frames + 1, 'Door keys')
+    }
     const mixer = new T.AnimationMixer(glb.scene)
     const action = mixer.clipAction(clip)
     action.setLoop(T.LoopOnce, 1)
@@ -135,7 +142,8 @@ export function replay(actor, glb, car) {
     frames[clip.name] = take.frames + 1
     for (let i = 0; i <= take.frames; i++) {
       const t = i / player.fps
-      player.seek(clip.name, t)
+      const door = player.seek(clip.name, t)
+      if (clip.name === 'ExitCar') check(Math.abs(door - extras.doorRadians[i]) < 1e-6, 'Door sync')
       mixer.setTime(t)
       glb.scene.updateMatrixWorld(true)
       for (const [a, b] of bones) {
@@ -164,6 +172,7 @@ export function replay(actor, glb, car) {
     rig: names.length,
     expressions: tests,
     framesPerFormat: frames,
+    seconds,
     rotationError,
     translationError,
     weightError,

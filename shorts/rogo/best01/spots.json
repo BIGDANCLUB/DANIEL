@@ -1,0 +1,12 @@
+[
+ {"rank":10,"id":"MAP10_nikko","name":"日光","pref":"栃木県","lat":36.7580,"lon":139.5990},
+ {"rank":9,"id":"MAP09_hakodate","name":"函館","pref":"北海道","lat":41.7687,"lon":140.7288},
+ {"rank":8,"id":"MAP08_ise","name":"伊勢志摩","pref":"三重県","lat":34.4550,"lon":136.7250},
+ {"rank":7,"id":"MAP07_matsue","name":"松江・出雲","pref":"島根県","lat":35.4750,"lon":133.0500},
+ {"rank":6,"id":"MAP06_ibusuki","name":"指宿","pref":"鹿児島県","lat":31.2350,"lon":130.6420},
+ {"rank":5,"id":"MAP05_dogo","name":"道後温泉","pref":"愛媛県","lat":33.8520,"lon":132.7860},
+ {"rank":4,"id":"MAP04_hakone","name":"箱根","pref":"神奈川県","lat":35.2330,"lon":139.0250},
+ {"rank":3,"id":"MAP03_karuizawa","name":"軽井沢","pref":"長野県","lat":36.3480,"lon":138.5970},
+ {"rank":2,"id":"MAP02_yufuin","name":"由布院・別府","pref":"大分県","lat":33.2650,"lon":131.4000},
+ {"rank":1,"id":"MAP01_kanazawa","name":"金沢","pref":"石川県","lat":36.5620,"lon":136.6620}
+]

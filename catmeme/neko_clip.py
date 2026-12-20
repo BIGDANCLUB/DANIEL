@@ -2,6 +2,7 @@
 
 python3 catmeme/neko_clip.py neko/src01.py            → neko/clips/src01_01_〜.mp4 …（全部）
 python3 catmeme/neko_clip.py neko/src01.py 3 7        → 3番と7番だけ作り直す
+python3 catmeme/neko_clip.py neko/src01.py --yoko     → 横動画用（1920x1080・上の帯は190px）を neko/clips_yoko/ に作る（12/21）
 
 - 元の動画から映像の部分だけ切り出す（下の白い帯のテロップは切る・黒い「Funny cats」の画面は使わない）
 - ショートのように上に黒い帯：1行目は白、2行目は黄色（クリップごとに変える。指定がないときは内容に合わせてこちらで付ける）
@@ -25,6 +26,7 @@ import world_short as Wd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, BAND = 1080, 1920, 330
+YW, YH, YBAND = 1920, 1080, 190   # 横動画（--yoko）
 
 
 def se_path(n):
@@ -35,8 +37,20 @@ def se_path(n):
     raise FileNotFoundError(n)
 
 
-def band_png(cap, path):
+def band_png(cap, path, yoko=False):
     l1, l2 = cap
+    if yoko:   # 横動画（12/21）：横いっぱいの黒い帯に、白の行と黄色の行をまん中そろえで
+        from PIL import Image
+        im = Image.new("RGBA", (YW, YBAND), (0, 0, 0, 255))
+        if l1 and l2:
+            rows = [(l1, Wd.WHITE, 66, 52), (l2, Wd.YELLOW, 78, 132)]
+        else:
+            rows = [(l2 or l1, Wd.YELLOW if l2 else Wd.WHITE, 104, YBAND // 2)]
+        for t, col, size, cy in rows:
+            tx = Wd.rich([[(t, col)]], size, stroke=4, stroke_col=Wd.BLACK, max_w=YW - 80)
+            im.alpha_composite(tx, ((YW - tx.width) // 2, int(cy - tx.height / 2)))
+        im.save(path)
+        return
     rows = [("{w}" + l1, 92, Wd.BLACK, 100)]
     if l2 and not l1:   # 1行だけのときは ("", "雑巾") のように書くと黄色の大きな1行（12/20）
         rows = [("{y}" + l2, 130, Wd.BLACK, 165)]
@@ -47,15 +61,16 @@ def band_png(cap, path):
     Wd.rich_band(rows, 0, BAND).save(path)
 
 
-def make(cfg_path, only=None):
+def make(cfg_path, only=None, yoko=False):
     spec = importlib.util.spec_from_file_location("cfg", cfg_path)
     cfg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cfg)
     base = os.path.dirname(os.path.abspath(cfg_path))
     src = os.path.join(base, cfg.SRC)
     tag = os.path.splitext(os.path.basename(cfg_path))[0]
-    out_dir = os.path.join(base, "clips")
+    out_dir = os.path.join(base, "clips_yoko" if yoko else "clips")
     os.makedirs(out_dir, exist_ok=True)
+    W, H, BAND = (YW, YH, YBAND) if yoko else (globals()["W"], globals()["H"], globals()["BAND"])
     vh = H - BAND
     for k, c in enumerate(cfg.CLIPS, 1):
         if only and k not in only:
@@ -63,7 +78,7 @@ def make(cfg_path, only=None):
         a, b = c["t"]
         dur = b - a
         png = os.path.join(out_dir, f".band_{tag}_{k}.png")
-        band_png(c["cap"], png)
+        band_png(c["cap"], png, yoko)
         out = os.path.join(out_dir, f"{tag}_{k:02d}_{c['name']}.mp4")
         ins = ["-ss", f"{a}", "-t", f"{dur}", "-i", src, "-i", png, "-f", "lavfi", "-t", f"{dur}", "-i", "anullsrc=r=44100:cl=stereo"]
         top = getattr(cfg, "CROP_TOP", 0)   # 上に画面収録のボタンなどが写っているときに切る高さ（12/20）
@@ -88,4 +103,5 @@ def make(cfg_path, only=None):
 
 
 if __name__ == "__main__":
-    make(sys.argv[1], {int(x) for x in sys.argv[2:]} or None)
+    args = [x for x in sys.argv[2:] if x != "--yoko"]
+    make(sys.argv[1], {int(x) for x in args} or None, "--yoko" in sys.argv)

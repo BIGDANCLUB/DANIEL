@@ -1,8 +1,9 @@
 """面白猫動画集：neko/clips のクリップを暗転でつないで、BGM が終わるまでの長さの1本にする（12/21 ユーザー指定）。
 
-python3 catmeme/neko_matome.py → neko/out/neko_matome_01.mp4
+python3 catmeme/neko_matome.py → neko/out/neko_matome_01.mp4（縦）
+python3 catmeme/neko_matome.py --yoko → neko/out/neko_matome_01_yoko.mp4（横・neko/clips_yoko を使う）
 - クリップは全部使う。順番はランダム（12/21 ユーザー指定）。クリップの頭と終わりを 0.25秒でフェードし、あいだに黒い画面をはさむ（＝暗転）
-- 長さは BGM 3本（リコーダー脱力小人の行進 → こち亀のオチの BGM → 吉本新喜劇のテーマ・渡された順）が終わるまで。
+- 長さは BGM 3本（コミカルに追いかけっこ → リコーダー脱力小人の行進 → 吉本新喜劇のテーマ）が終わるまで。
   クリップの合計との差は、暗転の黒い時間で合わせる
 - BGM は小さめ（SE が聞こえるように）。3本の大きさをそろえる。こち亀は頭と終わりの無音を切る
 """
@@ -14,9 +15,11 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 N = os.path.join(HERE, "neko")
 TMP = os.path.join(N, "out", "tmp")
-BGMS = [("recorder_kobito.mp3", 0.0, None), ("kochikame_ochi.mp3", 0.74, 60.56), ("shinkigeki.mp3", 0.0, None)]   # (ファイル, 頭, 終わり)
+# 12/21 ユーザー指定：こち亀のオチの BGM → 「コミカルに追いかけっこ」に変更し、それを最初に
+BGMS = [("comical_oikakekko.mp3", 0.0, None), ("recorder_kobito.mp3", 0.0, None), ("shinkigeki.mp3", 0.0, None)]   # (ファイル, 頭, 終わり)
 BGM_LUFS, FADE = -24, 0.25
 SEED = 1221
+YOKO = "--yoko" in __import__("sys").argv   # 横動画（12/21 ユーザー指定：ショートではなく横動画で出す）
 
 
 def dur(p):
@@ -29,7 +32,7 @@ def run(*a):
 
 def main():
     os.makedirs(TMP, exist_ok=True)
-    clips = sorted(glob.glob(os.path.join(N, "clips", "src*.mp4")))
+    clips = sorted(glob.glob(os.path.join(N, "clips_yoko" if YOKO else "clips", "src*.mp4")))
     random.Random(SEED).shuffle(clips)   # 12/21 ユーザー指定：クリップの順番はランダム（SEED を変えると別の並びになる）
     for k, c in enumerate(clips, 1):
         print(k, os.path.basename(c))
@@ -57,7 +60,7 @@ def main():
             fh.write(f"file '{o}'\n")
     body = os.path.join(TMP, "body.mp4")
     run("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", body)
-    out = os.path.join(N, "out", "neko_matome_01.mp4")
+    out = os.path.join(N, "out", "neko_matome_01_yoko.mp4" if YOKO else "neko_matome_01.mp4")
     ins = ["-i", body] + sum((["-i", p] for p in parts), [])
     fl = (f"[1:a][2:a][3:a]concat=n=3:v=0:a=1,afade=t=out:st={total - 1.0:.2f}:d=1.0[bgm];"
           f"[0:a][bgm]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.95[a]")

@@ -1,106 +1,106 @@
 {
   "p05_s01": {
-    "frames": 78,
-    "seconds": 3.25,
+    "frames": 82,
+    "seconds": 3.4166666666666665,
     "start": 0.75,
-    "end": 2.932,
-    "wav_seconds": null,
+    "end": 3.02,
+    "wav_seconds": 2.27,
     "say": "文化祭まで、あととおか。"
   },
   "p05_s02": {
-    "frames": 130,
-    "seconds": 5.416666666666667,
+    "frames": 102,
+    "seconds": 4.25,
     "start": 0.14,
-    "end": 5.231,
-    "wav_seconds": null,
+    "end": 4.08,
+    "wav_seconds": 3.94,
     "say": "しらゆきさんのほっぺたには、きょうも絵の具がついている。"
   },
   "p05_s03": {
-    "frames": 64,
-    "seconds": 2.6666666666666665,
+    "frames": 62,
+    "seconds": 2.5833333333333335,
     "start": 0.14,
-    "end": 2.504,
-    "wav_seconds": null,
+    "end": 2.46,
+    "wav_seconds": 2.32,
     "say": "もう、言わないことにした。"
   },
   "p05_s04": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 70,
+    "seconds": 2.9166666666666665,
     "start": 0.14,
-    "end": 2.322,
-    "wav_seconds": null,
+    "end": 2.7,
+    "wav_seconds": 2.56,
     "say": "きゃー！　くじょう先輩！"
   },
   "p05_s05": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 68,
+    "seconds": 2.8333333333333335,
     "start": 0.14,
-    "end": 2.322,
-    "wav_seconds": null,
+    "end": 2.6100000000000003,
+    "wav_seconds": 2.47,
     "say": "きょうもかっこいい……！"
   },
   "p05_s06": {
-    "frames": 98,
-    "seconds": 4.083333333333333,
-    "start": 0.14,
-    "end": 3.958,
-    "wav_seconds": null,
-    "say": "やあ、がんばってるね。委員長のくじょうだ。"
-  },
-  "p05_s07": {
-    "frames": 68,
-    "seconds": 2.8333333333333335,
-    "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
-    "say": "くじょう先輩。さんねんせい。"
-  },
-  "p05_s08": {
     "frames": 96,
     "seconds": 4.0,
     "start": 0.14,
-    "end": 3.7760000000000002,
-    "wav_seconds": null,
-    "say": "文化祭の委員長で、がっこういちの人気者。"
+    "end": 3.8200000000000003,
+    "wav_seconds": 3.68,
+    "say": "やあ、がんばってるね。委員長のくじょうだ。"
   },
-  "p05_s09": {
+  "p05_s07": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0.14,
+    "end": 3.0500000000000003,
+    "wav_seconds": 2.91,
+    "say": "くじょう先輩。さんねんせい。"
+  },
+  "p05_s08": {
     "frames": 108,
     "seconds": 4.5,
     "start": 0.14,
-    "end": 4.322,
-    "wav_seconds": null,
+    "end": 4.25,
+    "wav_seconds": 4.11,
+    "say": "文化祭の委員長で、がっこういちの人気者。"
+  },
+  "p05_s09": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0.14,
+    "end": 4.07,
+    "wav_seconds": 3.93,
     "say": "しらゆきさん。ステージの司会、ぼくとやらない？"
   },
   "p05_s10": {
-    "frames": 50,
-    "seconds": 2.0833333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 1.9580000000000002,
-    "wav_seconds": null,
+    "end": 1.7799999999999998,
+    "wav_seconds": 1.64,
     "say": "きみなら、絵になる。"
   },
   "p05_s11": {
-    "frames": 78,
-    "seconds": 3.25,
+    "frames": 92,
+    "seconds": 3.8333333333333335,
     "start": 0.14,
-    "end": 3.049,
-    "wav_seconds": null,
+    "end": 3.62,
+    "wav_seconds": 3.48,
     "say": "え……でも、わたしは看板の係で。"
   },
   "p05_s12": {
-    "frames": 78,
-    "seconds": 3.25,
-    "start": 0.14,
-    "end": 3.049,
-    "wav_seconds": null,
-    "say": "そんなのは、彼にまかせればいい。"
-  },
-  "p05_s13": {
     "frames": 68,
     "seconds": 2.8333333333333335,
     "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
+    "end": 2.5900000000000003,
+    "wav_seconds": 2.45,
+    "say": "そんなのは、彼にまかせればいい。"
+  },
+  "p05_s13": {
+    "frames": 64,
+    "seconds": 2.6666666666666665,
+    "start": 0.14,
+    "end": 2.5300000000000002,
+    "wav_seconds": 2.39,
     "say": "ねえ、きみ。……だれだっけ。"
   },
   "p05_s14": {
@@ -112,83 +112,83 @@
     "say": ""
   },
   "p05_s15": {
-    "frames": 48,
-    "seconds": 2.0,
+    "frames": 54,
+    "seconds": 2.25,
     "start": 0.55,
-    "end": 1.459,
-    "wav_seconds": null,
+    "end": 1.6400000000000001,
+    "wav_seconds": 1.09,
     "say": "マイナス。"
   },
   "p05_s16": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 126,
+    "seconds": 5.25,
     "start": 0.14,
-    "end": 3.595,
-    "wav_seconds": null,
+    "end": 5.069999999999999,
+    "wav_seconds": 4.93,
     "say": "はじめて見た。ゼロより下が、あるのか。"
   },
   "p05_s17": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 82,
+    "seconds": 3.4166666666666665,
     "start": 0.14,
-    "end": 3.7760000000000002,
-    "wav_seconds": null,
+    "end": 3.12,
+    "wav_seconds": 2.98,
     "say": "会ってじゅうびょうで、まいなすごじゅう。"
   },
   "p05_s18": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 74,
+    "seconds": 3.0833333333333335,
     "start": 0.14,
-    "end": 2.322,
-    "wav_seconds": null,
+    "end": 2.87,
+    "wav_seconds": 2.73,
     "say": "ぼくは、なにをしたんだ。"
   },
   "p05_s19": {
-    "frames": 68,
-    "seconds": 2.8333333333333335,
+    "frames": 52,
+    "seconds": 2.1666666666666665,
     "start": 0.7,
-    "end": 2.7,
-    "wav_seconds": null,
+    "end": 2.02,
+    "wav_seconds": 1.32,
     "say": "レベルが上がりました。"
   },
   "p05_s20": {
-    "frames": 120,
-    "seconds": 5.0,
+    "frames": 78,
+    "seconds": 3.25,
     "start": 0.14,
-    "end": 4.867,
-    "wav_seconds": null,
+    "end": 3.04,
+    "wav_seconds": 2.9,
     "say": "ほかの人どうしのこうかんどが、見えるようになります。"
   },
   "p05_s21": {
-    "frames": 100,
-    "seconds": 4.166666666666667,
+    "frames": 160,
+    "seconds": 6.666666666666667,
     "start": 0.7,
-    "end": 3.973,
-    "wav_seconds": null,
+    "end": 6.49,
+    "wav_seconds": 5.79,
     "say": "先輩から、しらゆきさんへ。……さん。"
   },
   "p05_s22": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 78,
+    "seconds": 3.25,
     "start": 0.14,
-    "end": 2.867,
-    "wav_seconds": null,
+    "end": 3.0500000000000003,
+    "wav_seconds": 2.91,
     "say": "あんなにほめているのに、さん？"
   },
   "p05_s23": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 84,
+    "seconds": 3.5,
     "start": 0.14,
-    "end": 3.595,
-    "wav_seconds": null,
+    "end": 3.29,
+    "wav_seconds": 3.15,
     "say": "通学路の、知らない人より、少しだけ上。"
   },
   "p05_s24": {
-    "frames": 68,
-    "seconds": 2.8333333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
+    "end": 1.88,
+    "wav_seconds": 1.74,
     "say": "この人は、ウソをついている。"
   },
   "p05_s25": {
@@ -203,88 +203,88 @@
     "frames": 48,
     "seconds": 2.0,
     "start": 0.14,
-    "end": 1.049,
-    "wav_seconds": null,
+    "end": 0.98,
+    "wav_seconds": 0.84,
     "say": "……ふう。"
   },
   "p05_s27": {
-    "frames": 56,
-    "seconds": 2.3333333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 2.14,
-    "wav_seconds": null,
+    "end": 1.31,
+    "wav_seconds": 1.17,
     "say": "だいじょうぶ、ですか。"
   },
   "p05_s28": {
-    "frames": 82,
-    "seconds": 3.4166666666666665,
+    "frames": 72,
+    "seconds": 3.0,
     "start": 0.14,
-    "end": 3.2310000000000003,
-    "wav_seconds": null,
+    "end": 2.85,
+    "wav_seconds": 2.71,
     "say": "うん。へいき。いつものことだから。"
   },
   "p05_s29": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 60,
+    "seconds": 2.5,
     "start": 0.8,
-    "end": 2.6180000000000003,
-    "wav_seconds": null,
+    "end": 2.31,
+    "wav_seconds": 1.51,
     "say": "しらゆきさんは毎日、"
   },
   "p05_s30": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 66,
+    "seconds": 2.75,
     "start": 0.14,
-    "end": 3.049,
-    "wav_seconds": null,
+    "end": 2.23,
+    "wav_seconds": 2.09,
     "say": "看板のあとにノートを書いていた。"
   },
   "p05_s31": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.14,
-    "end": 1.7759999999999998,
-    "wav_seconds": null,
+    "end": 1.42,
+    "wav_seconds": 1.28,
     "say": "それ、なんですか。"
   },
   "p05_s32": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.14,
-    "end": 1.5950000000000002,
-    "wav_seconds": null,
+    "end": 1.37,
+    "wav_seconds": 1.23,
     "say": "ステージの企画。"
   },
   "p05_s33": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 100,
+    "seconds": 4.166666666666667,
     "start": 0.14,
-    "end": 3.595,
-    "wav_seconds": null,
+    "end": 3.95,
+    "wav_seconds": 3.81,
     "say": "体育館を暗くして、天井に星をうつすの。"
   },
   "p05_s34": {
-    "frames": 82,
-    "seconds": 3.4166666666666665,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 0.14,
-    "end": 3.2310000000000003,
-    "wav_seconds": null,
+    "end": 2.98,
+    "wav_seconds": 2.84,
     "say": "「星空のステージ」。……へんかな。"
   },
   "p05_s35": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.7,
-    "end": 2.336,
-    "wav_seconds": null,
+    "end": 2.1799999999999997,
+    "wav_seconds": 1.48,
     "say": "いいと、思います。"
   },
   "p05_s36": {
-    "frames": 104,
-    "seconds": 4.333333333333333,
+    "frames": 70,
+    "seconds": 2.9166666666666665,
     "start": 0.14,
-    "end": 4.14,
-    "wav_seconds": null,
+    "end": 2.7800000000000002,
+    "wav_seconds": 2.64,
     "say": "ほんと？　じゃあ、あした、先輩に出してみる。"
   },
   "p05_s37": {
@@ -296,35 +296,35 @@
     "say": ""
   },
   "p05_s38": {
-    "frames": 86,
-    "seconds": 3.5833333333333335,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 0.14,
-    "end": 3.4130000000000003,
-    "wav_seconds": null,
+    "end": 3.04,
+    "wav_seconds": 2.9,
     "say": "今年のステージ企画は、ぼくが考えた。"
   },
   "p05_s39": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 56,
+    "seconds": 2.3333333333333335,
     "start": 0.62,
-    "end": 2.62,
-    "wav_seconds": null,
+    "end": 2.17,
+    "wav_seconds": 1.55,
     "say": "「星空のステージ」だ。"
   },
   "p05_s40": {
-    "frames": 48,
-    "seconds": 2.0,
+    "frames": 54,
+    "seconds": 2.25,
     "start": 0.14,
-    "end": 0.867,
-    "wav_seconds": null,
+    "end": 1.05,
+    "wav_seconds": 0.91,
     "say": "すげえ！"
   },
   "p05_s41": {
-    "frames": 50,
-    "seconds": 2.0833333333333335,
+    "frames": 52,
+    "seconds": 2.1666666666666665,
     "start": 0.14,
-    "end": 1.9580000000000002,
-    "wav_seconds": null,
+    "end": 1.98,
+    "wav_seconds": 1.84,
     "say": "さすがくじょう先輩！"
   },
   "p05_s42": {
@@ -336,27 +336,27 @@
     "say": ""
   },
   "p05_s43": {
-    "frames": 80,
-    "seconds": 3.3333333333333335,
+    "frames": 90,
+    "seconds": 3.75,
     "start": 0.65,
-    "end": 3.195,
-    "wav_seconds": null,
+    "end": 3.6,
+    "wav_seconds": 2.95,
     "say": "それ……わたしが書いた……。"
   },
   "p05_s44": {
-    "frames": 108,
-    "seconds": 4.5,
+    "frames": 80,
+    "seconds": 3.3333333333333335,
     "start": 0.14,
-    "end": 4.322,
-    "wav_seconds": null,
+    "end": 3.0900000000000003,
+    "wav_seconds": 2.95,
     "say": "しらゆきさんが毎日、ノートに書いていた企画だ。"
   },
   "p05_s45": {
-    "frames": 64,
-    "seconds": 2.6666666666666665,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 2.504,
-    "wav_seconds": null,
+    "end": 1.7799999999999998,
+    "wav_seconds": 1.64,
     "say": "ぼくは、となりで見ていた。"
   },
   "p05_s46": {
@@ -368,59 +368,59 @@
     "say": ""
   },
   "p05_s47": {
-    "frames": 120,
-    "seconds": 5.0,
+    "frames": 102,
+    "seconds": 4.25,
     "start": 0.14,
-    "end": 4.867,
-    "wav_seconds": null,
+    "end": 4.08,
+    "wav_seconds": 3.94,
     "say": "きみの名前より、ぼくの名前のほうが、通りやすいんだ。"
   },
   "p05_s48": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.14,
-    "end": 1.2309999999999999,
-    "wav_seconds": null,
+    "end": 0.9400000000000001,
+    "wav_seconds": 0.8,
     "say": "分かるよね？"
   },
   "p05_s49": {
-    "frames": 62,
-    "seconds": 2.5833333333333335,
+    "frames": 52,
+    "seconds": 2.1666666666666665,
     "start": 1.5,
-    "end": 2.409,
-    "wav_seconds": null,
+    "end": 1.97,
+    "wav_seconds": 0.47,
     "say": "……はい。"
   },
   "p05_s50": {
-    "frames": 68,
-    "seconds": 2.8333333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
+    "end": 1.85,
+    "wav_seconds": 1.71,
     "say": "しらゆきさんは、笑っていた。"
   },
   "p05_s51": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 50,
+    "seconds": 2.0833333333333335,
     "start": 0.14,
-    "end": 2.322,
-    "wav_seconds": null,
+    "end": 1.8900000000000001,
+    "wav_seconds": 1.75,
     "say": "いつもの、教室の笑顔で。"
   },
   "p05_s52": {
-    "frames": 68,
-    "seconds": 2.8333333333333335,
+    "frames": 50,
+    "seconds": 2.0833333333333335,
     "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
+    "end": 1.9100000000000001,
+    "wav_seconds": 1.77,
     "say": "でも、ぼくはもう知っている。"
   },
   "p05_s53": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 62,
+    "seconds": 2.5833333333333335,
     "start": 0.14,
-    "end": 3.2310000000000003,
-    "wav_seconds": null,
+    "end": 2.27,
+    "wav_seconds": 2.13,
     "say": "あれは、がまんしているときの顔だ。"
   },
   "p05_s54": {
@@ -440,35 +440,35 @@
     "say": ""
   },
   "p05_s56": {
-    "frames": 68,
-    "seconds": 2.8333333333333335,
+    "frames": 54,
+    "seconds": 2.25,
     "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
+    "end": 2.05,
+    "wav_seconds": 1.91,
     "say": "だれだ、これをこわしたのは！"
   },
   "p05_s57": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 56,
+    "seconds": 2.3333333333333335,
     "start": 0.14,
-    "end": 2.867,
-    "wav_seconds": null,
+    "end": 2.19,
+    "wav_seconds": 2.05,
     "say": "にじゅうまんえんもするんだぞ！"
   },
   "p05_s58": {
-    "frames": 64,
-    "seconds": 2.6666666666666665,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.14,
-    "end": 2.504,
-    "wav_seconds": null,
+    "end": 2.29,
+    "wav_seconds": 2.15,
     "say": "先生。言いにくいんですが。"
   },
   "p05_s59": {
-    "frames": 120,
-    "seconds": 5.0,
+    "frames": 78,
+    "seconds": 3.25,
     "start": 0.14,
-    "end": 4.867,
-    "wav_seconds": null,
+    "end": 3.1,
+    "wav_seconds": 2.96,
     "say": "きのう、最後までのこっていたのは、しらゆきさんです。"
   },
   "p05_s60": {
@@ -480,43 +480,43 @@
     "say": ""
   },
   "p05_s61": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 78,
+    "seconds": 3.25,
     "start": 0.14,
-    "end": 2.867,
-    "wav_seconds": null,
+    "end": 3.06,
+    "wav_seconds": 2.92,
     "say": "ち、ちがいます。わたしは……。"
   },
   "p05_s62": {
-    "frames": 50,
-    "seconds": 2.0833333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 1.9580000000000002,
-    "wav_seconds": null,
+    "end": 1.5699999999999998,
+    "wav_seconds": 1.43,
     "say": "え、しらゆきさんが？"
   },
   "p05_s63": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.14,
-    "end": 1.049,
-    "wav_seconds": null,
+    "end": 1.0309583333333334,
+    "wav_seconds": 0.8909583333333333,
     "say": "うそ……。"
   },
   "p05_s64": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 74,
+    "seconds": 3.0833333333333335,
     "start": 1.3,
-    "end": 3.1180000000000003,
-    "wav_seconds": null,
+    "end": 2.6799999999999997,
+    "wav_seconds": 1.38,
     "say": "数字が、落ちていく。"
   },
   "p05_s65": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 68,
+    "seconds": 2.8333333333333335,
     "start": 0.14,
-    "end": 3.595,
-    "wav_seconds": null,
+    "end": 2.64,
+    "wav_seconds": 2.5,
     "say": "しらゆきさんは、なにもしていないのに。"
   },
   "p05_s66": {
@@ -528,19 +528,19 @@
     "say": ""
   },
   "p05_s67": {
-    "frames": 104,
-    "seconds": 4.333333333333333,
+    "frames": 88,
+    "seconds": 3.6666666666666665,
     "start": 0.14,
-    "end": 4.14,
-    "wav_seconds": null,
+    "end": 3.54,
+    "wav_seconds": 3.4,
     "say": "ぼくは目立たない。名前も、覚えられていない。"
   },
   "p05_s68": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 82,
+    "seconds": 3.4166666666666665,
     "start": 0.14,
-    "end": 3.595,
-    "wav_seconds": null,
+    "end": 3.18,
+    "wav_seconds": 3.04,
     "say": "前に出たら、きっと数字はもっと下がる。"
   },
   "p05_s69": {
@@ -552,19 +552,19 @@
     "say": ""
   },
   "p05_s70": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 70,
+    "seconds": 2.9166666666666665,
     "start": 0.14,
-    "end": 3.2310000000000003,
-    "wav_seconds": null,
+    "end": 2.6100000000000003,
+    "wav_seconds": 2.47,
     "say": "でも──数字なんか、どうでもいい。"
   },
   "p05_s71": {
-    "frames": 54,
-    "seconds": 2.25,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.4,
-    "end": 1.491,
-    "wav_seconds": null,
+    "end": 1.24,
+    "wav_seconds": 0.84,
     "say": "ちがいます！"
   },
   "p05_s72": {
@@ -576,35 +576,35 @@
     "say": ""
   },
   "p05_s73": {
-    "frames": 48,
-    "seconds": 2.0,
+    "frames": 74,
+    "seconds": 3.0833333333333335,
     "start": 0.14,
-    "end": 1.7759999999999998,
-    "wav_seconds": null,
+    "end": 2.83,
+    "wav_seconds": 2.69,
     "say": "きみは……ええと。"
   },
   "p05_s74": {
-    "frames": 50,
-    "seconds": 2.0833333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 1.9580000000000002,
-    "wav_seconds": null,
+    "end": 1.3900000000000001,
+    "wav_seconds": 1.25,
     "say": "にねんの、委員です。"
   },
   "p05_s75": {
-    "frames": 130,
-    "seconds": 5.416666666666667,
+    "frames": 104,
+    "seconds": 4.333333333333333,
     "start": 0.14,
-    "end": 5.231,
-    "wav_seconds": null,
+    "end": 4.21,
+    "wav_seconds": 4.07,
     "say": "しらゆきさんはきのう、ぼくといっしょにごじに帰りました。"
   },
   "p05_s76": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 0.14,
-    "end": 3.7760000000000002,
-    "wav_seconds": null,
+    "end": 2.87,
+    "wav_seconds": 2.73,
     "say": "委員会室のカギの記録に、のこっています。"
   },
   "p05_s77": {
@@ -616,27 +616,27 @@
     "say": ""
   },
   "p05_s78": {
-    "frames": 82,
-    "seconds": 3.4166666666666665,
+    "frames": 54,
+    "seconds": 2.25,
     "start": 0.14,
-    "end": 3.2310000000000003,
-    "wav_seconds": null,
+    "end": 2.13,
+    "wav_seconds": 1.99,
     "say": "そんなもの、あとから書けるだろう。"
   },
   "p05_s79": {
-    "frames": 130,
-    "seconds": 5.416666666666667,
+    "frames": 104,
+    "seconds": 4.333333333333333,
     "start": 0.14,
-    "end": 5.231,
-    "wav_seconds": null,
+    "end": 4.21,
+    "wav_seconds": 4.07,
     "say": "それから、「星空のステージ」は、しらゆきさんの企画です。"
   },
   "p05_s80": {
-    "frames": 78,
-    "seconds": 3.25,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 0.14,
-    "end": 3.049,
-    "wav_seconds": null,
+    "end": 2.95,
+    "wav_seconds": 2.81,
     "say": "これ、にしゅうかん前の写真です。"
   },
   "p05_s81": {
@@ -648,11 +648,11 @@
     "say": ""
   },
   "p05_s82": {
-    "frames": 98,
-    "seconds": 4.083333333333333,
+    "frames": 96,
+    "seconds": 4.0,
     "start": 0.14,
-    "end": 3.958,
-    "wav_seconds": null,
+    "end": 3.8600000000000003,
+    "wav_seconds": 3.72,
     "say": "そ、その写真は、消してって言ったのに……！"
   },
   "p05_s83": {
@@ -667,24 +667,24 @@
     "frames": 48,
     "seconds": 2.0,
     "start": 0.7,
-    "end": 1.609,
-    "wav_seconds": null,
+    "end": 1.54,
+    "wav_seconds": 0.84,
     "say": "くじょう。"
   },
   "p05_s85": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 102,
+    "seconds": 4.25,
     "start": 0.14,
-    "end": 3.595,
-    "wav_seconds": null,
+    "end": 4.05,
+    "wav_seconds": 3.91,
     "say": "きのうの夜、体育館のカギを借りたのは、"
   },
   "p05_s86": {
     "frames": 54,
     "seconds": 2.25,
     "start": 0.6,
-    "end": 2.055,
-    "wav_seconds": null,
+    "end": 2.01,
+    "wav_seconds": 1.41,
     "say": "おまえだけだな。"
   },
   "p05_s87": {
@@ -699,8 +699,8 @@
     "frames": 48,
     "seconds": 2.0,
     "start": 0.8,
-    "end": 1.709,
-    "wav_seconds": null,
+    "end": 1.34,
+    "wav_seconds": 0.54,
     "say": "……ちっ。"
   },
   "p05_s89": {
@@ -712,19 +712,19 @@
     "say": ""
   },
   "p05_s90": {
-    "frames": 50,
-    "seconds": 2.0833333333333335,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 1.9580000000000002,
-    "wav_seconds": null,
+    "end": 1.54,
+    "wav_seconds": 1.4,
     "say": "まいなすはちじゅう。"
   },
   "p05_s91": {
-    "frames": 82,
-    "seconds": 3.4166666666666665,
+    "frames": 60,
+    "seconds": 2.5,
     "start": 0.14,
-    "end": 3.2310000000000003,
-    "wav_seconds": null,
+    "end": 2.33,
+    "wav_seconds": 2.19,
     "say": "ふしぎと、ぜんぜんこわくなかった。"
   },
   "p05_s92": {
@@ -736,35 +736,35 @@
     "say": ""
   },
   "p05_s93": {
-    "frames": 90,
-    "seconds": 3.75,
+    "frames": 72,
+    "seconds": 3.0,
     "start": 0.72,
-    "end": 3.6289999999999996,
-    "wav_seconds": null,
+    "end": 2.87,
+    "wav_seconds": 2.15,
     "say": "おまえ、やるじゃん！　見直した！"
   },
   "p05_s94": {
-    "frames": 98,
-    "seconds": 4.083333333333333,
+    "frames": 68,
+    "seconds": 2.8333333333333335,
     "start": 0.14,
-    "end": 3.958,
-    "wav_seconds": null,
+    "end": 2.71,
+    "wav_seconds": 2.57,
     "say": "パンにじゅっこぶんくらい、一気に上がった。"
   },
   "p05_s95": {
-    "frames": 52,
-    "seconds": 2.1666666666666665,
+    "frames": 64,
+    "seconds": 2.6666666666666665,
     "start": 0.75,
-    "end": 2.0229999999999997,
-    "wav_seconds": null,
+    "end": 2.54,
+    "wav_seconds": 1.79,
     "say": "きみ、名前は。"
   },
   "p05_s96": {
-    "frames": 86,
-    "seconds": 3.5833333333333335,
+    "frames": 70,
+    "seconds": 2.9166666666666665,
     "start": 0.14,
-    "end": 3.4130000000000003,
-    "wav_seconds": null,
+    "end": 2.7800000000000002,
+    "wav_seconds": 2.64,
     "say": "先生が、はじめてぼくの名前を聞いた。"
   },
   "p05_s97": {
@@ -776,27 +776,27 @@
     "say": ""
   },
   "p05_s98": {
-    "frames": 64,
-    "seconds": 2.6666666666666665,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.14,
-    "end": 2.504,
-    "wav_seconds": null,
+    "end": 1.79,
+    "wav_seconds": 1.65,
     "say": "……どうして、分かったの？"
   },
   "p05_s99": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.76,
-    "end": 1.851,
-    "wav_seconds": null,
+    "end": 1.74,
+    "wav_seconds": 0.98,
     "say": "なんとなく。"
   },
   "p05_s100": {
-    "frames": 98,
-    "seconds": 4.083333333333333,
+    "frames": 70,
+    "seconds": 2.9166666666666665,
     "start": 0.14,
-    "end": 3.958,
-    "wav_seconds": null,
+    "end": 2.72,
+    "wav_seconds": 2.58,
     "say": "しらゆきさんが、がまんしてる顔だったから。"
   },
   "p05_s101": {
@@ -808,11 +808,11 @@
     "say": ""
   },
   "p05_s102": {
-    "frames": 126,
-    "seconds": 5.25,
+    "frames": 96,
+    "seconds": 4.0,
     "start": 0.14,
-    "end": 4.867,
-    "wav_seconds": null,
+    "end": 3.5900000000000003,
+    "wav_seconds": 3.45,
     "say": "……そんなの、だれにも気づかれたこと、なかったのに。"
   },
   "p05_s103": {
@@ -824,35 +824,35 @@
     "say": ""
   },
   "p05_s104": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 66,
+    "seconds": 2.75,
     "start": 0.8,
-    "end": 1.891,
-    "wav_seconds": null,
+    "end": 1.6400000000000001,
+    "wav_seconds": 0.84,
     "say": "ありがとう。"
   },
   "p05_s105": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 64,
+    "seconds": 2.6666666666666665,
     "start": 0.14,
-    "end": 2.14,
-    "wav_seconds": null,
+    "end": 1.75,
+    "wav_seconds": 1.61,
     "say": "数字は、ひゃくのまま。"
   },
   "p05_s106": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.14,
-    "end": 2.685,
-    "wav_seconds": null,
+    "end": 2.08,
+    "wav_seconds": 1.94,
     "say": "それなのに、どうしてだろう。"
   },
   "p05_s107": {
-    "frames": 120,
-    "seconds": 5.0,
+    "frames": 110,
+    "seconds": 4.583333333333333,
     "start": 0.54,
-    "end": 3.449,
-    "wav_seconds": null,
+    "end": 3.0,
+    "wav_seconds": 2.46,
     "say": "きのうより、ずっと大きく見えた。"
   }
 }

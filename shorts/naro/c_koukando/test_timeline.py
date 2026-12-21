@@ -21,7 +21,7 @@ class TimelineTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "out/voice").mkdir(parents=True)
         (self.root / "parts").mkdir()
-        for part in ("p02", "p03", "p04"):
+        for part in ("p02", "p03", "p04", "p05"):
             (self.root / f"parts/{part}.py").touch()
         self.source = timeline.ROOT
         (self.root / "voice_lines.json").write_bytes(
@@ -150,6 +150,63 @@ class TimelineTest(unittest.TestCase):
         fitted = timeline.load_shots("p04", fit=True)
         self.assertNotEqual(fitted[0].timing, shots[0].timing)
         self.assertEqual(fitted[1:], shots[1:])
+
+    def test_chapter_five(self):
+        timeline.voice_json("p05")
+        cfg = json.loads((self.root / "voice_lines_p05.json").read_text())
+        voices = cfg["voices"].copy()
+        self.assertEqual(voices.pop("九条")["gemini"], "Algieba")
+        old = json.loads((self.source / "voice_lines_p04.json").read_text())
+        self.assertEqual(voices, old["voices"])
+        self.assertEqual(cfg["model"], "gemini-3.1-flash-tts-preview")
+        lines = cfg["lines"]
+
+        def speech(rows):
+            return [
+                (who, "".join(row[1] for row in group))
+                for who, group in groupby(rows, lambda row: row[0])
+            ]
+
+        source = (self.source / "SCRIPT_p05.md").read_text().splitlines()
+        self.assertEqual(
+            speech(
+                row.split("：", 1)
+                for row in source
+                if row.partition("：")[0] in cfg["voices"]
+            ),
+            speech((line["who"], line["text"]) for line in lines),
+        )
+        self.assertEqual(
+            [line["text"] for line in lines if line["tone"] == "小声で、冷たく"],
+            ["きみの名前より、ぼくの名前のほうが、通りやすいんだ。", "分かるよね？"],
+        )
+        say = "".join(line["say"] for line in lines)
+        self.assertNotRegex(say, r"\d")
+        for word in (
+            "まいなすごじゅう",
+            "まいなすはちじゅう",
+            "にじゅうまんえん",
+            "にしゅうかん",
+            "ひゃく",
+        ):
+            self.assertIn(word, say)
+        shots = timeline.load_shots("p05", fit=True)
+        self.assertEqual(shots, timeline.load_shots("p05"))
+        self.assertTrue(300 <= sum(s.seconds for s in shots) <= 330)
+        self.assertEqual(len({s.fx for s in shots}), len(shots))
+        self.assertEqual(
+            [line["id"] for line in lines], [cue[0] for s in shots for cue in s.lines()]
+        )
+        for s in shots:
+            self.assertTrue(2 <= s.seconds <= 6 and s.frames % 2 == 0, s.name)
+            self.assertTrue(all(0 <= a < b <= s.seconds for a, b, *_ in s.captions))
+            self.assertTrue(all(0 <= a < s.seconds for a, _ in s.sounds))
+        with wave.open(str(self.root / lines[0]["out"]), "wb") as stream:
+            stream.setparams((1, 2, 24000, 0, "NONE", ""))
+            stream.writeframes(bytes(24000 * 2))
+        fitted = timeline.load_shots("p05", fit=True)
+        self.assertNotEqual(shots[0].timing, fitted[0].timing)
+        self.assertEqual(shots[1:], fitted[1:])
 
     def test_fit(self):
         before = timeline.load_shots("p02")

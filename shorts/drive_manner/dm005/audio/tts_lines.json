@@ -46,9 +46,10 @@
   },
   {
    "who": "kanamori",
-   "say": "ひっ…！",
-   "tone": "息をのみ、声が裏返る短い悲鳴",
-   "out": "lines/08_kanamori.wav"
+   "say": "ひぃぃっ！！",
+   "tone": "心臓が止まりそうなほどおびえ、のどが引きつって裏返った甲高い悲鳴。息をのんで叫ぶ。0.8秒以上はっきり",
+   "out": "lines/08_kanamori.wav",
+   "text": "ひぃっ！！"
   },
   {
    "who": "kowamote",
@@ -75,16 +76,16 @@
    "out": "lines/14_kanamori.wav"
   },
   {
-   "who": "kowamote",
-   "say": "…後ろ、見えてます？",
-   "tone": "さらに低く、ゆっくり。静かなのにぞっとする",
-   "out": "lines/15_kowamote.wav"
+   "who": "kanamori",
+   "say": "ええい、行っちまえ…！",
+   "tone": "恐怖でやけくそ。目をぎゅっとつぶって、運にまかせて叫ぶ",
+   "out": "lines/14b_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "み、見えねぇ…！",
-   "tone": "ふるえ声で、声が裏返る",
-   "out": "lines/16_kanamori.wav"
+   "say": "うわぁっ！す、すんません！",
+   "tone": "パッシングされて飛び上がるほどおどろき、声が裏返る。そのまま必死にあやまる",
+   "out": "lines/14c_kanamori.wav"
   },
   {
    "who": "kanamori",

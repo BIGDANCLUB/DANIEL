@@ -54,10 +54,10 @@
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
-  "text": "ひっ…！",
-  "tone": "息をのみ、声が裏返る短い悲鳴",
+  "text": "ひぃっ！！",
+  "tone": "心臓が止まりそうなほどおびえ、のどが引きつって裏返った甲高い悲鳴。息をのんで叫ぶ。0.8秒以上はっきり",
   "file": "lines/08_kanamori.wav",
-  "sec": 1.02
+  "sec": 0.92
  },
  {
   "n": "09",
@@ -100,24 +100,24 @@
   "sec": 2.97
  },
  {
-  "n": "15",
-  "who": "kowamote",
-  "voice": "Charon",
-  "model": "gemini-3.8-flash-tts",
-  "text": "…後ろ、見えてます？",
-  "tone": "さらに低く、ゆっくり。静かなのにぞっとする",
-  "file": "lines/15_kowamote.wav",
-  "sec": 1.59
- },
- {
-  "n": "16",
+  "n": "14b",
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
-  "text": "み、見えねぇ…！",
-  "tone": "ふるえ声で、声が裏返る",
-  "file": "lines/16_kanamori.wav",
-  "sec": 1.26
+  "text": "ええい、行っちまえ…！",
+  "tone": "恐怖でやけくそ。目をぎゅっとつぶって、運にまかせて叫ぶ",
+  "file": "lines/14b_kanamori.wav",
+  "sec": 2.01
+ },
+ {
+  "n": "14c",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "うわぁっ！す、すんません！",
+  "tone": "パッシングされて飛び上がるほどおどろき、声が裏返る。そのまま必死にあやまる",
+  "file": "lines/14c_kanamori.wav",
+  "sec": 2.13
  },
  {
   "n": "17b",

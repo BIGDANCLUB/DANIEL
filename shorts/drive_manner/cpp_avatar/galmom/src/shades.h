@@ -39,9 +39,9 @@ void shades(){
             [](double t){return 4.4+3.42*bell(t,.893,.091)+1.08*bell(t,.52,.14);},
             frame,N,.98,{.83,0x09080c});
         V hinge=at(5.72,1.,0);
-        vector<V> side{hinge, {s*96.,190.,hinge.z-7},{s*112.,230,53},{s*119.,265,16},{s*91.,292,-18}};
+        vector<V> side{hinge, {s*95.,190.,hinge.z-7},{s*108.,223,62},{s*109.,253,29},{s*84.,279,-15}};
         sweep(leather,10,32,[&](double t){return spline(side,t);},
-            [](double t){return (8.2-3.68*t)*(.15+.85*smooth(1.,.94,t));},
+            [](double t){return (7.83-3.41*t)*(.15+.85*smooth(1.,.94,t));},
             frame,X,.67,{.99,0x0c0a0e});
         ell(metal,hinge+N*6.8,{2.63,1.12,1.36},rgb(0xc6c5c9),12,6,{.46,0x120d12});
     }

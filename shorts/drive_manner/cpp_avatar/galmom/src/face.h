@@ -41,7 +41,7 @@ V blush(double x,double y){
     c=mix(c,rgb(0xc16442),.4*bell(a,41,22)*bell(y,328.-.268*(a-36),6.5));
     c=mix(c,rgb(0xffe4be),.94*bell(a,51,2.25)*bell(y,355.5,.57));
     double border=250+.0095*sq(x)+8*sin(.062*x);
-    c=mix(c,rgb(0xcc7449),.52*smooth(border+11,border+9,y)*smooth(322,278,y));
+    c=mix(c,rgb(0xcc7449),.35*smooth(border+7,border+3,y)*smooth(322,278,y));
     c=mix(c,warm,.47*smooth(.895,1,a/skull.w(y)));
     // Single angular cel on the nose and tiny reflected highlight.
     double k=y-368.;
@@ -120,11 +120,11 @@ void skinNormals(){
 void ears(){
     part("03 / Ears and hoops");
     for(int s:{-1,1}){
-        V center={77.*s,346,13},h{.56*s,0,-.829},n{.829*s,0,.56};
+        V center={80.*s,343,20},h{.56*s,0,-.829},n{.829*s,0,.56};
         auto ear=[&](double x,double y,double z){return center+h*x+Y*y+n*z;};
         auto point=[&](double a,double r){
             double y=-31*cos(a)*r;
-            double x=sin(a)*r*(20.-.137*y)-.23*y;
+            double x=sin(a)*r*(21.5-.137*y)-.23*y;
             return ear(x,y,6.5*bell(r,.81,.18)-1.46*bell(r,.29,.3)+3*bell(y,19,9));
         };
         grid(skin,38,14,[&](double u,double v){
@@ -143,10 +143,10 @@ void ears(){
         line({{-11,-6,2.9},{-3,-18,3.6},{9,-15,3},{13,-4,4},{8,6,4},{2,13,3},{-7,14,3}},rgb(0x693524),.87);
         line({{-10,-6,3},{-1,-3,2},{2,5,2},{-3,9,2}},rgb(0xffb47e),2.4);
         line({{-13,-7,3},{-5,-5,2},{0,3,2}},rgb(0x9d4b2e),.72);
-        V lobe{68.*s,372,25};
+        V lobe{65.*s,372,29};
         ell(metal,lobe,{5.1,5.3,5.7},rgb(0xffc22b),14,8,{.64,0x692f18});
-        V axis{.319*s,0,-.948};
-        chain([&](double t){return lobe+axis*(25*sin(tau*t))+Y*(30.*(1.-cos(tau*t)));},
+        V axis{.378*s,0,-.926};
+        chain([&](double t){return lobe+axis*(26.8*sin(tau*t))+Y*(30.*(1.-cos(tau*t)));},
             4.05,unit(cross(axis,Y)),54,1.05);
     }
 }

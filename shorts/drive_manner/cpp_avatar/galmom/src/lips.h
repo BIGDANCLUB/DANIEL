@@ -6,7 +6,7 @@ struct Lip {
     double width,center,rise,gap,round,tilt,purse;
 };
 const map<string,Lip> lips{
-    {"",{25.1,395.86,4.82,.062,.83,.65,0}},
+    {"",{25.85,395.86,4.2,.062,.83,.73,.77}},
     {"angry",{18.1,396.46,-3.71,.08,.67,.45,.58}},
     {"rant",{21.1,400.,-2.61,34.3,.43,.0,0}},
     {"happy",{27.22,394.,8.43,22.42,.71,4.42,.09}},
@@ -63,8 +63,8 @@ void mouth(){
                 h*=1.-.27*smooth(7,27,f.gap);
                 y+=bottom?gap+.07+v*h:.06-(1-v)*h;
                 double q=bottom?v:1-v;
-                off+=r*(2.61+2.25*sin(pi*q)-2.96*q);
-                c=mix(rgb(0x961038),bottom?rgb(0xe02b67):rgb(0xc21552),smooth(.01,.36,q));
+                off+=r*(2.92+2.53*sin(pi*q)-3.24*q);
+                c=mix(rgb(0x780932),bottom?rgb(0xee2968):rgb(0xd0155a),smooth(.01,.36,q));
                 c=mix(c,rgb(0x93103b),.78*smooth(.71,.996,q));
                 if(bottom){
                     double shine=oval(t,v,-.177,.412+t*.34,.123,.079);
@@ -72,9 +72,9 @@ void mouth(){
                     c=mix(c,rgb(0xffc1d6),smooth(1.57,.06,oval(t,v,.166,.41,.124,.084)));
                 }
             }else{
-                double width=(.32+.82*pow(r,.32))*(band==4?.63:1);
+                double width=(.56+.86*pow(r,.32))*(band==4?.63:1);
                 y+=(band==4?gap:0)+width*(v-.5);
-                off+=.19+3.05*r;
+                off+=.25+3.31*r;
                 c=band==4?rgb(0x751531):rgb(0x330b1a);
             }
             return Pt(facePoint(x,y)+Z*off,c,(t+1)*.5,v);
@@ -82,7 +82,7 @@ void mouth(){
     }
     for(int s:{-1,1})poseGrid(detail,7,4,[&](double u,double v,const string& k){
         const auto &f=lips.at(k);
-        double a=(u-.5)*1.38,y=f.center-f.rise-f.tilt*s+(v-.62)*1.46*pow(sin(pi*u),.59);
+        double a=(u-.5)*1.83,y=f.center-f.rise-f.tilt*s+(v-.62)*1.79*pow(sin(pi*u),.59);
         return Pt(facePoint(s*f.width+a,y)+Z*1.46,rgb(0x56212a));
     },1,keys);
 }

@@ -42,7 +42,16 @@
      "wav": "voice_gemini/60285c92433c.wav",
      "t": 10.83,
      "d": 5.53
-    },
+    }
+   ],
+   "start": 10.83,
+   "new_img": true,
+   "end": 16.61
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "選んだ/ものさしは、/4つ。/どれも、/年を重ねた/体に/負担に/なることを、/基準に/決めました。",
@@ -50,7 +59,16 @@
      "wav": "voice_gemini/737b0a66d776.wav",
      "t": 16.61,
      "d": 7.25
-    },
+    }
+   ],
+   "start": 16.61,
+   "new_img": false,
+   "end": 24.11
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "1つ目は、/移動の/らくさ。/乗りかえが/1回ふえるたびに、/重い荷物を持って/階段を/上り下りすることになり、/トイレの/心配も/ふえるからです。",
@@ -58,7 +76,16 @@
      "wav": "voice_gemini/0fff4aaf4c86.wav",
      "t": 24.11,
      "d": 11.61
-    },
+    }
+   ],
+   "start": 24.11,
+   "new_img": false,
+   "end": 35.97
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "2つ目は、/坂と/階段の/少なさ。/上りは/息が切れ、/下りは/ひざに/体重の/数倍の/負担が/かかります。",
@@ -66,7 +93,16 @@
      "wav": "voice_gemini/3c84facc5b12.wav",
      "t": 35.97,
      "d": 9.1
-    },
+    }
+   ],
+   "start": 35.97,
+   "new_img": false,
+   "end": 45.32
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "3つ目は、/温泉と/おいしいもの。/移動の/疲れを、/その日の/うちに/とれる/場所かどうか。",
@@ -74,7 +110,16 @@
      "wav": "voice_gemini/64fb714b351b.wav",
      "t": 45.32,
      "d": 6.76
-    },
+    }
+   ],
+   "start": 45.32,
+   "new_img": false,
+   "end": 52.33
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "4つ目は、/1か所に/ゆっくり/泊まれること。/毎日/宿を/かえると、/荷造りと/移動だけで/1日が/終わってしまいます。",
@@ -82,7 +127,16 @@
      "wav": "voice_gemini/9bb3476fb68f.wav",
      "t": 52.33,
      "d": 9.24
-    },
+    }
+   ],
+   "start": 52.33,
+   "new_img": false,
+   "end": 61.82
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "この4つを、/それぞれ/5点満点で/採点して、/合計点の/高い順に/並べました。",
@@ -90,7 +144,16 @@
      "wav": "voice_gemini/779c57d90a64.wav",
      "t": 61.82,
      "d": 6.23
-    },
+    }
+   ],
+   "start": 61.82,
+   "new_img": false,
+   "end": 68.3
+  },
+  {
+   "img": "INTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "それでは、/第10位から、/日本の空を、/飛んでいきましょう。",
@@ -100,8 +163,8 @@
      "d": 3.86
     }
    ],
-   "start": 10.83,
-   "new_img": true,
+   "start": 68.3,
+   "new_img": false,
    "end": 72.41
   },
   {
@@ -2611,7 +2674,16 @@
      "wav": "voice_gemini/7a178a35aa86.wav",
      "t": 1084.54,
      "d": 4.04
-    },
+    }
+   ],
+   "start": 1084.54,
+   "new_img": true,
+   "end": 1088.83
+  },
+  {
+   "img": "OUTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "行きたい所を/1つ/決めて、/1か所に、/2泊。/平日に、/ゆっくり/出かけること。",
@@ -2619,7 +2691,16 @@
      "wav": "voice_gemini/91c1abdd82c1.wav",
      "t": 1088.83,
      "d": 2.96
-    },
+    }
+   ],
+   "start": 1088.83,
+   "new_img": false,
+   "end": 1092.04
+  },
+  {
+   "img": "OUTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "冬の旅では、/寒い脱衣所から/いきなり/熱いお湯に/入らないこと。/お酒を/飲んだあとの/お風呂も/ひかえましょう。",
@@ -2627,7 +2708,16 @@
      "wav": "voice_gemini/e37a3ceac757.wav",
      "t": 1092.04,
      "d": 15.31
-    },
+    }
+   ],
+   "start": 1092.04,
+   "new_img": false,
+   "end": 1107.6
+  },
+  {
+   "img": "OUTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "函館や/金沢や/軽井沢や/奥日光は、/冬は/道が/こおります。/すべりにくい/靴で/出かけましょう。",
@@ -2635,7 +2725,16 @@
      "wav": "voice_gemini/be56cc1dbb7b.wav",
      "t": 1107.6,
      "d": 7.05
-    },
+    }
+   ],
+   "start": 1107.6,
+   "new_img": false,
+   "end": 1114.9
+  },
+  {
+   "img": "OUTRO_couple",
+   "chapter": null,
+   "items": [
     {
      "who": "N",
      "text": "あなたの/おすすめの/旅先も、/ぜひ、/コメントで/教えてください。",
@@ -2645,8 +2744,8 @@
      "d": 3.57
     }
    ],
-   "start": 1084.54,
-   "new_img": true,
+   "start": 1114.9,
+   "new_img": false,
    "end": 1118.72
   }
  ]

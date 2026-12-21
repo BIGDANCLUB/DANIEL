@@ -203,7 +203,7 @@ def cuts():
         beat(NIGHT, [M(SHI, S_SHAKKI)], 0, "この子は……！", se=[(0.0, "shakiin_01", -4)], fx={"up", "rays"}, dur=1.4),
         beat(NIGHT, [M(SHI, S_SHAKKI)], 0, "うちの子にする！！", se=[(0.0, "game_dq_level_up", -4), (0.3, "explosion_bokaan", -10)],
              fx={"up", "rays", "hype", "shake"}, col="red", dur=1.8),
-        beat(NIGHT, [L(HISHO, "joy_happy_happy_happy_cat"), M("家族", "happy_chipi_chapa_cat"), Rt(KISHA, "dance_happy_banana_cat")], None,
+        beat(NIGHT, [L(HISHO, "joy_happy_happy_happy_cat"), M("家族", "dance_edm_cat"), Rt(KISHA, "dance_happy_banana_cat")], None,
              "（おめでとーーー！！）", se=[(0.0, "bravo_applause", -8), (0.1, "cheer_applause", -10)], fx={"hype", "zoom"}, dur=1.8, col="yellow"),
         beat(TV, [M(ANA, ANC)], 0, "12月20日、市長は\n子猫を家族に迎えると発表", se=[(0.0, "short_start_chirin", -8)], fx={"flash"}, place="ニュース 12月20日"),
         beat(TV, [], None, "名前は\n「ニャアちゃん」", se=[(0.0, "fanfare_pararappara", -6)], fx={"big", "rays", "flash"}, col="yellow", dur=2.0),

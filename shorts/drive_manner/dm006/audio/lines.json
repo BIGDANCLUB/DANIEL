@@ -10,6 +10,16 @@
   "sec": 1.91
  },
  {
+  "n": "01b",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "先に行ってもらおう…",
+  "tone": "困りながらも落ち着いて、独り言",
+  "file": "lines/01b_minase.wav",
+  "sec": 1.76
+ },
+ {
   "n": "02",
   "who": "kirara",
   "voice": "Zephyr",
@@ -34,10 +44,10 @@
   "who": "minase",
   "voice": "Leda",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "きゃっ…！",
-  "tone": "急ブレーキで本気でおどろいた悲鳴。0.7秒以上、はっきり",
+  "text": "きゃーっ！！",
+  "tone": "DM-003 の甲高い悲鳴をそのまま使う（作り直さない）",
   "file": "lines/06_minase.wav",
-  "sec": 0.931
+  "sec": 1.67
  },
  {
   "n": "07",
@@ -188,6 +198,26 @@
   "tone": "相手のせいにして、まくしたてる",
   "file": "lines/20_kirara.wav",
   "sec": 1.66
+ },
+ {
+  "n": "20b",
+  "who": "husband",
+  "voice": "Iapetus",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ママ、もうやめなって…",
+  "tone": "後ろの席の窓から、おどおどと小声で",
+  "file": "lines/20b_husband.wav",
+  "sec": 1.93
+ },
+ {
+  "n": "20c",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あんたは黙ってて！",
+  "tone": "振り向きもせず、ぴしゃりとどなる",
+  "file": "lines/20c_kirara.wav",
+  "sec": 1.55
  },
  {
   "n": "21",

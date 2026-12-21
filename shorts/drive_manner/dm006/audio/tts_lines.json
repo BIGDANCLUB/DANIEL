@@ -14,6 +14,10 @@
   "kirara": {
    "gemini": "Zephyr",
    "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "husband": {
+   "gemini": "Iapetus",
+   "style": "# AUDIO PROFILE\n30歳の日本人男性。キララの夫。気が弱く、おどおどしている。小さめの声で、申し訳なさそうに話す。"
   }
  },
  "lines": [
@@ -22,6 +26,12 @@
    "say": "後ろの車、近すぎ…",
    "tone": "不安そうに、ミラーを見ながら独り言",
    "out": "lines/01_minase.wav"
+  },
+  {
+   "who": "minase",
+   "say": "先に行ってもらおう…",
+   "tone": "困りながらも落ち着いて、独り言",
+   "out": "lines/01b_minase.wav"
   },
   {
    "who": "kirara",
@@ -37,10 +47,10 @@
   },
   {
    "who": "minase",
-   "say": "きゃあっ…！",
-   "tone": "急ブレーキで本気でおどろいた悲鳴。0.7秒以上、はっきり",
+   "say": "きゃーっ！！",
+   "tone": "DM-003 の甲高い悲鳴をそのまま使う（作り直さない）",
    "out": "lines/06_minase.wav",
-   "text": "きゃっ…！"
+   "text": "きゃーっ！！"
   },
   {
    "who": "kirara",
@@ -131,6 +141,18 @@
    "say": "だいたい、あの子がトロいから！",
    "tone": "相手のせいにして、まくしたてる",
    "out": "lines/20_kirara.wav"
+  },
+  {
+   "who": "husband",
+   "say": "ママ、もうやめなって…",
+   "tone": "後ろの席の窓から、おどおどと小声で",
+   "out": "lines/20b_husband.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "あんたは黙ってて！",
+   "tone": "振り向きもせず、ぴしゃりとどなる",
+   "out": "lines/20c_kirara.wav"
   },
   {
    "who": "police",

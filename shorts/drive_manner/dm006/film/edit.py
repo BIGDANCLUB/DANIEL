@@ -14,9 +14,10 @@ source = Path("../audio")
 script = Path("../script_v2.md").read_text()
 lines = json.loads((source / "lines.json").read_text())
 readings = """近すぎ うしろのくるまちかすぎ
+先に さきにいってもらおう
 どいて おっそはやくどいてよ
 ちんたら ちんたらはしってんじゃないよ
-きゃっ きゃっ
+きゃーっ きゃあああ
 降りなさい ちょっとおりなさいよ
 ロック どあろっく
 子供 こっちはこどもがのってんのに
@@ -32,6 +33,8 @@ readings = """近すぎ うしろのくるまちかすぎ
 どうして どうしてとまったんですか
 泣いたら はこどもがないたらどうすんの
 トロい だいたいあのこがとろいから
+やめな ままもうやめなって
+黙って あんたはだまってて
 理由 あのとまったりゆうを
 聞いてんの きいてんの
 子供 こっちはこどもが""".splitlines()
@@ -85,7 +88,7 @@ dialogue = table(script)
 
 
 def label(n):
-    return n.translate(str.maketrans("ab", "①②"))
+    return n if n in dialogue else n.translate(str.maketrans("ab", "①②"))
 
 
 samples = []
@@ -94,7 +97,12 @@ for line, spec in zip(lines, readings, strict=True):
     n = line["n"].lstrip("0")
     word, kana_text = spec.split()
     who = line["who"]
-    person = {"kirara": "キララ", "minase": "水無瀬", "police": "警察官"}[who]
+    person = {
+        "kirara": "キララ",
+        "minase": "水無瀬",
+        "police": "警察官",
+        "husband": "夫",
+    }[who]
     text = line["text"]
     assert dialogue[label(n)] == (person, text), n
     assert word in text
@@ -103,6 +111,10 @@ for line, spec in zip(lines, readings, strict=True):
     power = np.sqrt(np.mean(x.reshape(-1, 240) ** 2, axis=1))
     live = np.flatnonzero(power > 10 ** (-45 / 20))
     a, b = int(live[0]), int(live[-1]) + 1
+    if n == "6":
+        # Keep the entire DM-003 take, including the inhale and short tail.
+        assert len(x) == 167 * 240
+        a, b = 0, 167
     data = x[a * 240 : b * 240].copy()
     data[:48] *= np.linspace(0, 1, 48)
     data[-48:] *= np.linspace(1, 0, 48)
@@ -112,6 +124,10 @@ for line, spec in zip(lines, readings, strict=True):
     amp = np.clip((rms / np.percentile(rms, 88)) ** 0.65, 0, 1) * np.clip(
         (v - 0.0057) / 0.016, 0, 1
     )
+    if n == "6":
+        # The loud, sustained vowel starts after the breath. Do not reopen
+        # for the faint reverb after the cut-off.
+        amp = np.where(v > 0.044, np.clip((rms - 0.04) * 7, 0, 1), 0)
     phon = reading(kana_text.replace("/", ""))
     pos = np.cumsum(v > 0.0057) / max(1, np.sum(v > 0.0057))
     rows[n] = {
@@ -129,57 +145,85 @@ for line, spec in zip(lines, readings, strict=True):
 np.savez(work / "voices.npz", *samples)
 # Durations of the six visual beats in hundredths. Each entry below is a
 # camera cut, its relative time and the action's interval on the aori3d clock.
-notes = {"3": 226, "5": 262, "12": 184, "13": 259, "17a": 220, "17b": 246}
+notes = {"3": 270, "5": 194, "12": 152, "13": 222, "17a": 163, "17b": 175}
+# Action without a new caption. The officer checks the rear seat before
+# reviewing the two recordings. The flashing starts before the #3 card.
+silent = {"16": 99, "3": 83}
 layout = {
-    "1": [("mirror", 0, 0, 1.82), ("uneasy", 0.59, 1.82, 2.05)],
-    "2": [
-        ("wheel", 0, 2.05, 2.13),
-        ("impatient", 0.22, 2.13, 2.39),
-        ("family", 0.62, 2.39, 2.63),
+    "1": [("mirror", 0, -2.3, -1.04), ("uneasy", 0.53, -1.04, -0.25)],
+    "1b": [
+        ("signal", 0, -0.25, 0.47),
+        ("yieldLeft", 0.39, 0.47, 1.23),
+        ("flash", 0.77, 1.23, 1.78),
     ],
-    "3": [("rear", 0, 2.63, 4.12), ("pass", 0.65, 4.12, 5.55)],
-    "4": [("beside", 0, 5.55, 6.36), ("glare", 0.38, 6.36, 7.35)],
-    "5": [("merge", 0, 7.35, 9.18), ("brake", 0.49, 9.18, 10.51)],
-    "6": [("flinch", 0, 10.51, 10.99), ("gap", 0.51, 10.99, 11.62)],
+    "2": [
+        ("wheel", 0, 1.78, 2.09),
+        ("impatient", 0.23, 2.09, 2.59),
+        ("family", 0.68, 2.59, 2.94),
+    ],
+    "3": [
+        ("dazzle", 0, 2.94, 3.43),
+        ("crowd", 0.30, 3.43, 4.02),
+        ("rear", 0.54, 4.02, 4.58),
+        ("pass", 0.76, 4.58, 5.60),
+    ],
+    "4": [("beside", 0, 5.60, 6.36), ("glare", 0.45, 6.36, 7.35)],
+    "5": [("merge", 0, 7.35, 9.18), ("brake", 0.52, 9.18, 9.99)],
+    "6": [
+        ("dive", 0, 9.99, 10.59),
+        ("flinch", 0.39, 10.59, 11.21),
+        ("gap", 0.83, 11.21, 11.64),
+    ],
     "7": [
         ("exit", 0, 11.82, 13.65),
-        ("round", 0.45, 15.6, 17.8),
+        ("round", 0.44, 15.6, 17.8),
         ("stride", 0.69, 19.63, 21.52),
     ],
     "8": [("check", 0, 21.52, 21.75), ("lock", 0.49, 21.75, 22.02)],
     "9a": [("accuse", 0, 22.02, 22.5), ("finger", 0.48, 22.5, 22.87)],
-    "9b": [("pane", 0, 22.87, 23.26)],
-    "10": [("me", 0, 23.26, 23.64)],
-    "11a": [("call", 0, 23.64, 23.97), ("report", 0.57, 23.97, 24.19)],
+    "9b": [("pane", 0, 22.87, 23.11), ("recoil", 0.62, 23.11, 23.26)],
+    "10": [("me", 0, 23.26, 23.48), ("protest", 0.56, 23.48, 23.64)],
+    "11a": [("call", 0, 23.64, 23.97), ("report", 0.51, 23.97, 24.19)],
     "11b": [("park", 0, 24.19, 24.48)],
-    "12": [("rec", 0, 24.48, 24.96)],
+    "12": [("rec", 0, 24.48, 24.75), ("evidence", 0.54, 24.75, 24.96)],
     "13": [
         ("patrol", 0, 25.17, 26.69),
-        ("walk", 0.4, 27.18, 29.13),
-        ("watch", 0.74, 29.13, 30.12),
+        ("walk", 0.38, 27.18, 29.13),
+        ("watch", 0.72, 29.13, 30.12),
     ],
     "14a": [("rush", 0, 30.12, 30.6)],
-    "14b": [("wagon", 0, 30.6, 31.31), ("defend", 0.52, 31.31, 31.92)],
+    "14b": [("wagon", 0, 30.6, 31.31), ("defend", 0.51, 31.31, 31.92)],
     "15": [("blame", 0, 31.92, 32.6)],
-    "16": [("ask", 0, 32.6, 33.29), ("nod", 0.63, 33.29, 34.25)],
-    "17a": [("rearRecord", 0, 0.24, 5.43)],
-    "17b": [("frontRecord", 0, 7.69, 11.45)],
-    "18a": [("turn", 0, 35, 35.99), ("fact", 0.43, 35.99, 37.51)],
-    "18b": [("why", 0, 37.51, 38.57), ("pen", 0.68, 38.57, 39.29)],
+    "16": [
+        ("ask", 0, 32.6, 33.29),
+        ("nod", 0.37, 33.29, 34.25),
+        ("bow", 0.69, 34.25, 35),
+    ],
+    "17a": [("rearRecord", 0, -1.14, 2.58), ("rearClose", 0.55, 2.58, 3.95)],
+    "17b": [("frontRecord", 0, 7.69, 10.06), ("frontClose", 0.61, 10.06, 11.45)],
+    "18a": [
+        ("turn", 0, 35, 35.99),
+        ("listen", 0.36, 35.99, 36.7),
+        ("fact", 0.61, 36.7, 37.51),
+    ],
+    "18b": [("why", 0, 37.51, 38.57), ("pen", 0.62, 38.57, 39.29)],
     "19": [
         ("fold", 0, 39.29, 40.39),
-        ("snub", 0.47, 40.39, 41.35),
-        ("asleep", 0.78, 41.35, 41.85),
+        ("snub", 0.41, 40.39, 41.35),
+        ("asleep", 0.72, 41.35, 41.85),
     ],
-    "20": [("point", 0, 41.85, 43.04), ("freeze", 0.67, 43.04, 43.72)],
-    "21": [("sigh", 0, 43.72, 44.56), ("retry", 0.4, 44.56, 46.03)],
+    "20": [("point", 0, 41.85, 43.04), ("freeze", 0.59, 43.04, 43.72)],
+    "20b": [("lower", 0, 43.72, 44.55), ("plead", 0.44, 44.55, 45.59)],
+    "20c": [("snap", 0, 45.59, 46.54), ("shut", 0.59, 46.54, 47.2)],
+    "21": [("sigh", 0, 43.72, 44.56), ("retry", 0.43, 44.56, 46.03)],
     "22a": [("interrupt", 0, 46.03, 46.9)],
-    "22b": [("look", 0, 46.9, 47.7), ("wide", 0.31, 47.7, 48.86)],
-    "24": [("loop", 0, 0, 0.01)],
+    "22b": [("look", 0, 46.9, 47.7), ("wide", 0.41, 47.7, 48.86)],
+    "24": [("loop", 0, -2.62, -2.3)],
 }
 # Only line wraps, no delayed text.
 wraps = {
     "1": 5,
+    "1b": 2,
     "2": 4,
     "4": 8,
     "7": 5,
@@ -193,9 +237,13 @@ wraps = {
     "18b": 4,
     "19": 5,
     "20": 5,
+    "20b": 3,
+    "20c": 4,
     "21": 3,
 }
 assert list(rows) == [i for i in layout if i not in notes and i != "24"]
+assert len(rows) == len(lines) == 25
+assert [label(n) for n in layout if n != "24"] + ["23", "24"] == list(dialogue)
 cursor = 0
 shots = []
 cards = []
@@ -205,11 +253,11 @@ for n, parts in layout.items():
     base = cursor
     if n in rows:
         row = rows[n]
-        start = cursor + (20 if n == "1" else 13 if n == "7" else 10)
+        start = cursor + (20 if n == "1" else 9 if n in ("2", "7", "21") else 6)
         end = start + row["length"]
-        cursor = end + (11 if n == "21" else 14)
+        cursor = end + (4 if n in ("21", "20b") else 6) + silent.get(n, 0)
         if n == "22b":
-            cursor = end + 96
+            cursor = end + 90
         timing.append(
             dict(
                 n=n,
@@ -230,14 +278,14 @@ for n, parts in layout.items():
                 caption=text,
                 highlight=row["highlight"],
                 start=start / 100,
-                end=min(start + 244, end + (61 if n == "22b" else 11)) / 100,
+                end=min(cursor, start + 244, end + (59 if n == "22b" else 7)) / 100,
             )
         )
     elif n in notes:
         cursor += notes[n]
         who, text = dialogue[label(n)]
         assert who == "札"
-        a = base + max(2, (notes[n] - 244) // 2)
+        a = base + silent.get(n, 2)
         cards.append(
             dict(
                 n=n,

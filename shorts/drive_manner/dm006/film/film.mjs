@@ -2,7 +2,8 @@ import { audit } from './audit.mjs'
 import { lens } from '/draft4_r3/lens.js'
 import * as T from 'three'
 import { createSet } from '/aori3d/stage.mjs'
-import { ease } from '/aori3d/motion.mjs'
+import { headlamps, rearPane } from './action.mjs'
+import { ease, sampleFilm } from '/aori3d/motion.mjs'
 import { daylight } from '/highway3d/studio.mjs'
 import { cabinMirrors } from '/merge3d/mirrors.mjs'
 import { cast, driverFactory } from './cast.mjs'
@@ -30,6 +31,8 @@ export async function build(w, fps) {
     json('shots.json'),
     json('captions.json'),
   ])
+  const beam = headlamps(q.wagon),
+    window = rearPane(q.wagon)
   const actors = cast(q, mouth),
     mirror = cabinMirrors({ kei: q.kei.root, van: q.wagon.root })
   const [header, result, ...subs] = await Promise.all(
@@ -56,6 +59,15 @@ export async function build(w, fps) {
     if (o.material?.name === 'Glass') glassParts.push(o)
   })
   const fixed = {
+    recoil: [M],
+    protest: [D],
+    evidence: [F],
+    listen: [D],
+    lower: [F, window.pane],
+    plead: [F, window.pane],
+    shut: [F, window.pane],
+    bow: [F, P, window.pane],
+    snap: [D],
     check: [M],
     lock: [M, lock],
     accuse: [D, M, ...glassParts],
@@ -102,7 +114,9 @@ export async function build(w, fps) {
     const c = at(t),
       u = (t - c.start) / (c.end - c.start),
       sec = c.src[0] + u * (c.src[1] - c.src[0])
-    const s = q.sample(sec)
+    const s = sampleFilm(sec)
+    s.windowDrop = window.pose(c.name, u)
+    beam(s)
     s.cut = { u, t, name: c.name }
     if (c.name === 'exit') {
       s.exitTime = 0.14 + u * 4.43
@@ -149,7 +163,9 @@ export async function build(w, fps) {
     if (n === 'round' || n === 'gap') M.visible = F.visible = false
     if (n === 'round') D.visible = true
     if (feed === 'front') D.visible = false
-    for (const [m, a] of glass) m.opacity = feed || mir ? 0.047 : a
+    for (const [m, a] of glass)
+      m.opacity =
+        feed || mir ? 0.047 : ['lower', 'plead', 'shut', 'bow'].includes(n) && m.name === 'Privacy' ? 0.28 : a
     if (cached !== n || !dyn) {
       cam.layers.set(0)
       if (cached !== n) {
@@ -249,7 +265,7 @@ export async function build(w, fps) {
     const { c, s, u } = stage(t),
       n = c.name
     paint(n, u, s)
-    if (n.endsWith('Record')) replay(u)
+    if (n.endsWith('Record')) replay(u * (n === 'rearRecord' ? 0.55 : 0.61))
     if (n === 'look') {
       ctx.drawImage(canvas, 0, y + 0.23 * H, w, 0.51 * H, 0, 458, 1080, 727)
       inset('reaction', u, s, 0, 1184, 1080, 736)

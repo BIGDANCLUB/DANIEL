@@ -122,8 +122,19 @@ def measure():
 v, a, silence, lufs, peak = measure()
 # loudnorm measures the PCM before limiting and AAC. Correct any small
 # remaining offset on the encoded track, always encoding from the master.
-if "--check-only" not in sys.argv and 0 < abs(lufs + 14) <= 0.5:
-    gain = sound["gainDb"] - 14 - lufs
+gain = sound["gainDb"]
+# The meter rounds to tenths. If a correction overshoots, halve the
+# adjustment when changing direction instead of bouncing between readings.
+step = 1.0
+last_error = 0
+for _ in range(4):
+    error = -14 - lufs
+    if "--check-only" in sys.argv or not 0 < abs(error) <= 0.5:
+        break
+    if error * last_error < 0:
+        step *= 0.5
+    last_error = error
+    gain = round(gain + step * error, 2)
     subprocess.run(
         [
             "ffmpeg",
@@ -179,7 +190,11 @@ data = subprocess.check_output(
 pcm = np.frombuffer(data, dtype="<f4")
 source = Path("../audio")
 lines = json.loads((source / "lines.json").read_text())
-assert len(lines) == 22
+assert len(lines) == 25
+by_id = {row["n"]: row for row in timing}
+assert by_id["6"]["trim"] == [0, 167] and by_id["6"]["text"] == "きゃーっ！！"
+assert by_id["20b"]["who"] == "husband" and by_id["20c"]["who"] == "kirara"
+assert max(row["end"] - row["start"] for row in timing) <= 2.5
 corr = []
 voice_intervals = []
 for line, take in zip(timing, lines, strict=True):
@@ -238,7 +253,12 @@ gaps = [
     for a, b in itertools.pairwise(timing)
     if b["n"] not in ["4", "6", "14a", "18a"]
 ]
-assert 0.1 <= min(gaps) <= max(gaps) <= 0.3
+assert len(gaps) == 20 and 0.1 <= min(gaps) <= max(gaps) <= 0.15
+assert all(a["end"] == b["start"] for a, b in itertools.pairwise(shots))
+boundaries = np.ceil(np.array(cuts) * fps - 1e-7).astype(int)
+lengths = np.diff(boundaries)
+assert min(lengths) > 0 and max(lengths) < fps * 2
+assert 0.75 <= duration / len(shots) <= 0.85
 
 
 def yloc(c):
@@ -256,7 +276,16 @@ result = overlay("result", 0, 225)
 pick = set(range(0, count, round(fps * 0.36)))
 fractions = {
     "brake": 0.94,
-    "rearRecord": 0.52,
+    "signal": 0.42,
+    "flash": 0.31,
+    "dazzle": 0.22,
+    "flinch": 0.62,
+    "bow": 0.55,
+    "lower": 0.62,
+    "plead": 0.56,
+    "snap": 0.79,
+    "shut": 0.76,
+    "rearRecord": 0.67,
     "frontRecord": 0.88,
     "fold": 0.92,
     "interrupt": 0.4,
@@ -283,6 +312,20 @@ for s in shots:
     a, b = [int(np.ceil(s[key] * fps - 1e-7)) for key in ("start", "end")]
     pick.update([a, b - 1])
     if s["name"] in [
+        "signal",
+        "yieldLeft",
+        "flash",
+        "dazzle",
+        "crowd",
+        "dive",
+        "flinch",
+        "bow",
+        "lower",
+        "plead",
+        "snap",
+        "shut",
+        "rearClose",
+        "frontClose",
         "merge",
         "pass",
         "glare",
@@ -306,6 +349,9 @@ for s in shots:
         "park",
     ]:
         pick.update(range(a, b, round(fps * 0.15)))
+for s in shots:
+    if s["name"] in ["flinch", "dazzle", "shut"]:
+        pick.update(range(int(s["start"] * fps), int(s["end"] * fps) + 1))
 pick.update([count - 1, round(fps * 0.2), round(fps * cards[-1]["start"]) + 1])
 # The encoded stream must contain one and only one presentation
 # timestamp per frame, even after the source render was resumed.
@@ -331,6 +377,10 @@ prev = None
 duplicates = []
 cap = cv2.VideoCapture(str(film))
 visible = []
+# Check the action area independently of caption and title changes.
+crossings = set(boundaries[1:-1])
+cut_deltas = []
+last_action = None
 result_frames = 0
 shown = {k: 0 for k in templates}
 thumbs = []
@@ -347,6 +397,10 @@ for i in range(count):
     small = cv2.resize(bgr, (270, 480), interpolation=cv2.INTER_AREA)
     y = small @ np.array([0.0722, 0.7152, 0.2126])
     assert y[196:400].std() > 8, i
+    action = y[120:355]
+    if i in crossings:
+        cut_deltas.append(float(abs(action - last_action).mean()))
+    last_action = action
     active = shots[np.searchsorted(cuts, t, side="right") - 1]
     templates["talk22b"] = reaction if active["name"] == "look" else regular
     errors = {k: float(abs(y[ix] - ref).mean()) for k, (ix, ref) in templates.items()}
@@ -371,6 +425,7 @@ for i in range(count):
         worst = max(worst, err)
     if i in pick:
         thumbs.append((i, active["n"], Image.fromarray(small[:, :, ::-1])))
+assert len(cut_deltas) == len(shots) - 1 and min(cut_deltas) > 3, cut_deltas
 assert not cap.read()[0]
 cap.release()
 blank = [
@@ -421,6 +476,10 @@ summary = {
     "height": v["height"],
     "cuts": len(shots),
     "meanCutSec": round(duration / len(shots), 4),
+    "longestCutSec": round(float(max(lengths)) / fps, 4),
+    "shortestCutSec": round(float(min(lengths)) / fps, 4),
+    "cutChanges": len(cut_deltas),
+    "minCutLumaChange": round(min(cut_deltas), 2),
     "firstVoice": first_voice,
     "firstSubtitle": visible.index(True) / fps,
     "maxBlankSec": max(blank) / fps,
@@ -439,6 +498,7 @@ summary = {
     "waveCorrelations": [round(v, 4) for v in corr],
     "resultFrames": result_frames,
     "resultStart": result_start,
+    "resultFirstFrameSec": round(float(np.ceil(result_start * fps)) / fps, 4),
     "loopFromVoiceEnd": round(np.ceil(cuts[-2] * fps) / fps - last_voice, 3),
     "stage": audit,
     "contactFrames": len(thumbs),

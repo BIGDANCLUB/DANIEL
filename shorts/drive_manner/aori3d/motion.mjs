@@ -43,24 +43,24 @@ function wagonPoint(t) {
   z -= 7.66 * (1 - ease(t, -0.81, cues.close))
   return [-3.5 * ease(t, ...cues.right) + 4.15 * ease(t, ...cues.return), z]
 }
-function increments(track) {
+function increments(track, first = 0) {
+  const steps = (12 - first) * 100
   const result = [0]
-  let prev = track(0)
-  for (let k = 1; k <= 1200; k++) {
-    const p = track(k / 100)
+  let prev = track(first)
+  for (let k = 1; k <= steps; k++) {
+    const p = track(first + k / 100)
     result.push(result[k - 1] + Math.hypot(p[0] - prev[0], p[1] - prev[1]))
     prev = p
   }
   return (t) => {
-    const u = clamp(t / 12) * 1200,
-      i = Math.min(1199, Math.floor(u))
+    const u = clamp((t - first) / (12 - first)) * steps,
+      i = Math.min(steps - 1, Math.floor(u))
     return mix(result[i], result[i + 1], u - i)
   }
 }
 const odometer = { kei: increments(keiPoint), wagon: increments(wagonPoint) }
-function car(t, kind) {
-  const w = kind === 'wagon',
-    fn = w ? wagonPoint : keiPoint
+function car(t, kind, fn, distance) {
+  const w = kind === 'wagon'
   const [x, z] = fn(t),
     [x0, z0] = fn(t - 0.01),
     [x1, z1] = fn(t + 0.01)
@@ -80,7 +80,7 @@ function car(t, kind) {
     z,
     yaw,
     speed: v,
-    distance: odometer[kind](t),
+    distance: distance(t),
     turn: [steer(-1), steer(1)],
     steering: steer(0),
     pitch: 0.014 * dip,
@@ -207,8 +207,52 @@ export function trafficAt(t) {
     .filter((a) => a.z > -218 && a.z < 167)
 }
 export function sample(t) {
-  const kei = car(t, 'kei'),
-    wagon = car(t, 'wagon')
+  return sceneAt(t, car(t, 'kei', keiPoint, odometer.kei), car(t, 'wagon', wagonPoint, odometer.wagon))
+}
+
+// Extended opening of DM-006 v2.1. The lead car eases from 13.7 to
+// 10.5 m/s. Integrate the extra speed back from the existing stop marks.
+function approach(t) {
+  const remaining = Math.max(0, 1.47 - t)
+  return -3.2 * (remaining > 1.5 ? remaining - 0.75 : remaining ** 2 / 3)
+}
+function yieldingKei(t) {
+  return [0.59 * ramp(t, -0.12, 1.49), keiPoint(t)[1] + approach(t)]
+}
+function pressingWagon(t) {
+  const [x, z] = wagonPoint(t)
+  const sway =
+    0.41 * ramp(t, 0, 1.73) -
+    0.67 * ramp(t, 1.73, 2.85) +
+    0.67 * ramp(t, 2.85, 3.84) -
+    0.41 * ramp(t, 3.84, 5.01)
+  const close =
+    7.66 * (1 - ease(t, -0.81, cues.close)) -
+    5.5 * (1 - ease(t, -2.75, 0.14)) -
+    2.16 * (1 - ease(t, 0, cues.close))
+  return [x + sway, z + approach(t) + close]
+}
+const approachDistance = [increments(yieldingKei, -3), increments(pressingWagon, -3)]
+export function sampleFilm(t) {
+  const kei = car(t, 'kei', yieldingKei, approachDistance[0])
+  const wagon = car(t, 'wagon', pressingWagon, approachDistance[1])
+  if (t >= -0.25 && t < 1.84) {
+    kei.signal = 'left'
+    kei.signalPhase = t + 0.25
+    kei.brake = t >= -0.03 && t < 1.47
+    kei.pitch = 0.005 * (ease(t, -0.03, 0.13) - ease(t, 1.47, 1.7))
+  }
+  wagon.highBeam = [
+    [1.28, 1.53],
+    [1.69, 1.95],
+    [2.99, 3.11],
+    [3.23, 3.36],
+  ].some(([a, b]) => t >= a && t < b)
+  wagon.headlights = wagon.highBeam || (t >= 4.03 && wagon.headlights)
+  return sceneAt(t, kei, wagon)
+}
+
+function sceneAt(t, kei, wagon) {
   const show = t >= cues.policeCut
   const walk = paced(t, 25.19, cues.officerArrives)
   return {

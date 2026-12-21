@@ -19,7 +19,7 @@ for i, line in enumerate(lines):
     x = voices[f"arr_{i}"]
     # Match active speech levels, retain the quieter mutter and loud outburst.
     blocks = np.mean(x.reshape(-1, 240) ** 2, axis=1)
-    gain = 0.116
+    gain = {"20b": 0.099, "20c": 0.128, "6": 0.137}.get(line["n"], 0.116)
     x = x * gain / np.sqrt(np.mean(blocks[blocks > 0.00014]))
     if line["n"] == "9b":
         # Soft glass roll-off. Symmetric FIR keeps lips and consonants aligned.
@@ -48,7 +48,7 @@ t = np.arange(len(ambience)) / R
 inside = np.zeros_like(t)
 for (
     name
-) in "mirror uneasy wheel impatient family flinch check lock pane me call report park rec nod watch asleep loop".split():
+) in "mirror uneasy wheel impatient family flinch check lock pane recoil me call report park rec nod watch asleep loop".split():
     a, b = (shots[name][key] for key in ["start", "end"])
     inside += np.clip((t - a + 0.05) * 10, 0, 1) - np.clip((t - b + 0.05) * 10, 0, 1)
 moving = np.clip((shots["gap"]["end"] - t) * 0.81, 0, 1)
@@ -113,6 +113,13 @@ def sound(at, d, kind, level=0.08, pan=0, pitch=1):
     elif kind == "relay":
         y = (0.7 * sine(554) + 0.45 * sine(831) + 0.54 * bright) * decay(58)
         y += 0.28 * low * decay(31)
+    elif kind == "window":
+        # Geared motor ramps up, then slows against the rubber stop.
+        climb = np.sin(np.pi * t / d)
+        phase = tau * (166 * p - 8 * np.cos(np.pi * t / d))
+        y = (
+            0.39 * low + 0.07 * noise + 0.51 * np.sin(phase) + 0.27 * np.sin(phase * 3)
+        ) * climb**0.55
     elif kind == "air":
         y = (
             (0.092 * bright + 0.24 * noise + 0.22 * low)
@@ -156,13 +163,26 @@ def cue(key, pos, kind, level, length=None, pan=0, pitch=1):
     )
 
 
-sound(0.01, 10.92, "engine", 0.010)
+sound(0.01, shots["brake"]["end"], "engine", 0.010)
+for i in range(5):
+    sound(
+        shots["signal"]["start"] + 0.36 * i,
+        0.092,
+        "relay",
+        0.043,
+        -0.18,
+        1.26 if i % 2 else 0.96,
+    )
+cue("lower", 0.03, "window", 0.02, 0.73, 0.13)
+cue("shut", 0.08, "window", 0.026, 0.56, 0.13, 0.88)
+cue("shut", 0.86, "relay", 0.037, 0.105, 0.13, 0.48)
+cue("bow", 0.23, "air", 0.016, 0.48, 0.14, 0.68)
 for name in ["mirror", "rear", "pass", "beside", "merge", "loop"]:
     cue(name, 0, "roll", 0.019)
 for i in range(3):
     cue("wheel", 0.11 + i * 0.36, "relay", 0.034, 0.085, pan=0.2, pitch=0.51)
 cue("pass", 0.29, "whoosh", 0.025, 1.6, 0.42)
-cue("brake", 0.33, "brake", 0.062, 1.56, 0, 0.89)
+cue("brake", 0.56, "brake", 0.068, 1.79, 0, 0.89)
 cue("flinch", 0.04, "air", 0.022, 0.44)
 cue("exit", 0.01, "relay", 0.072, 0.17)
 cue("round", 0.01, "tread", 0.067, 0.15, pitch=0.63)
@@ -179,7 +199,7 @@ for name in ["watch", "fold", "wide"]:
 for name in ["rearRecord", "frontRecord"]:
     cue(name, 0.01, "relay", 0.028, 0.12)
     cue(name, 0.05, "roll", 0.012)
-cue("frontRecord", 0.57, "brake", 0.028, 1.04)
+cue("frontRecord", 0.81, "brake", 0.028, 0.88)
 cue("sigh", 0.24, "air", 0.029, 0.56, pitch=0.64)
 cue("wide", 0.12, "air", 0.021, 0.63, pitch=0.77)
 

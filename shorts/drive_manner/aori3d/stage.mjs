@@ -39,7 +39,11 @@ function hero(model, wagon) {
     rig.steeringWheel(-s.steering * 10.9)
     return wagon
       ? rig.lights(s)
-      : bank.set({ brake: s.brake, signal: s.hazards ? 'both' : 'off', phase: s.seconds - 11.87 })
+      : bank.set({
+          brake: s.brake,
+          signal: s.hazards ? 'both' : s.signal,
+          phase: s.signalPhase ?? s.seconds - 11.87,
+        })
   }
   return { root, rig, pose, suspended }
 }

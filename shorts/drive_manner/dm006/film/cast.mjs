@@ -55,7 +55,7 @@ export async function driverFactory(car) {
       lookLeft: 0,
     }
     let clip = 'Drive',
-      a = f % 3
+      a = ((f % 3) + 3) % 3
     if (f >= 11.8 && f < 14.28) {
       clip = 'ExitCar'
       a = s.exitTime ?? 4.28
@@ -85,6 +85,13 @@ export async function driverFactory(car) {
           yaw = 2.96
         clip = 'Rant'
         a = 0.51 + ((f - 29) % 2.2)
+        if (n === 'snap') {
+          // Remain square to the officer. Cut the husband off with a
+          // short, emphatic hand gesture, without turning to the wagon.
+          clip = 'Rant'
+          a = 0.17 + 1.21 * u
+          yaw = 2.99
+        }
         if (n === 'rush') {
           z = 0.986 - 0.466 * E(u, 0, 0.9)
           a = 0.12 + u * 1.52
@@ -99,7 +106,7 @@ export async function driverFactory(car) {
           clip = 'Point'
           a = 0.17 + u * 1.49
         }
-        if (['ask', 'nod', 'turn', 'fact', 'why', 'pen', 'fold', 'snub', 'asleep'].includes(n)) {
+        if (['ask', 'nod', 'turn', 'listen', 'fact', 'why', 'pen', 'fold', 'snub', 'asleep'].includes(n)) {
           clip = 'FoldArms'
           a = n === 'fold' ? u * 1.45 : n === 'snub' ? 1.45 + u * 1.24 : n === 'asleep' ? 2.67 : 0.04
           if (['ask', 'nod'].includes(n)) {
@@ -175,6 +182,19 @@ export async function driverFactory(car) {
       neck.y += snub * 0.27
       head.x += -0.19 * snub + (f < 29 ? 0.11 : -0.07) + 0.049 * sin(10 * t)
       head.z += 0.038 * cos(11 * t)
+      if (n === 'snap') {
+        const jab = E(u, 0.03, 0.37) - E(u, 0.57, 0.99)
+        head.y = 0
+        neck.y = 0
+        head.x = -0.14 + 0.075 * jab
+        head.z = -0.09 * jab
+        bone('spine').rotation.x += 0.127 * jab
+      }
+      if (n === 'defend') {
+        const turn = 1 - E(u, 0, 0.59)
+        neck.y -= 0.3 * turn
+        head.y -= 0.53 * turn
+      }
       if (n === 'rush' || n === 'interrupt') bone('spine').rotation.x += 0.1 * E(u, 0, 0.58)
     }
   }
@@ -187,7 +207,7 @@ export function cast(q, mouth) {
     k = q.driver,
     b = m.bone,
     pb = (n) => p.root.getObjectByName(n)
-  const parts = [m.actor, k.group, p.root].map((root) => {
+  const parts = [m.actor, k.group, p.root, q.man.actor].map((root) => {
     const list = []
     let toon = 0
     root.traverse((o) => {
@@ -197,7 +217,14 @@ export function cast(q, mouth) {
     if (!toon || !list.length) throw Error('VRM material or viseme missing')
     return list
   })
-  function lips(who, index, t) {
+  // The eyelids, brows and irises have independent VRM targets. During
+  // the scream, raise the lids while keeping the inner brows tense.
+  const startled = []
+  m.actor.traverse((o) => {
+    const d = o.morphTargetDictionary
+    if (d?.surprised != null && d.aa == null) startled.push(o)
+  })
+  function lips(who, index, t, scream) {
     const i = Math.floor(t * 100 + 1e-6)
     const x = mouth[i],
       w = { aa: 0, ee: 0, ih: 0, oh: 0, ou: 0 }
@@ -209,13 +236,21 @@ export function cast(q, mouth) {
         w[key] += (v[2] * (4 - Math.abs(j))) / 16
       }
     }
+    if (scream && who === 'minase' && x?.[2] > 0.7) {
+      w.aa = 0.98 + 0.069 * sin(21 * t)
+      w.oh = 0.41
+      w.sad = 0.5
+    }
     const amp = Object.values(w).reduce((a, b) => a + b, 0)
     if (index === 1) {
       for (const a of Object.values(vowels)) w[a] *= 0.43
       w.rant = 0.57 * amp
       w.angry = 1 - amp
     } else {
-      w.press = 1 - amp
+      if (who === 'husband') {
+        w.sad = 1 - 0.78 * amp
+        for (const key of Object.values(vowels)) w[key] *= 0.78
+      } else w.press = Math.max(0, 1 - amp)
     }
     for (const mesh of parts[index])
       for (const [key, n] of Object.entries(mesh.morphTargetDictionary))
@@ -237,9 +272,9 @@ export function cast(q, mouth) {
     const look = n === 'look' || n === 'wide'
     const check = n === 'check' || n === 'lock',
       call = dev.phone.visible
-    const me = n === 'me',
+    const me = n === 'me' || n === 'recoil',
       panic = n === 'flinch',
-      shock = panic ? E(u, 0.01, 0.32) : 0
+      shock = panic ? E(u, 0, 0.42) - 0.63 * E(u, 0.63, 0.98) : 0
     const nod = n === 'nod' ? sin(PI * E(u, 0.04, 0.77)) : 0
     const eyes = m.vrm.expressionManager
     const turn = check
@@ -260,7 +295,7 @@ export function cast(q, mouth) {
         (me ? 0.16 : 0) -
         (f < 3 ? 0.06 : 0) +
         (check ? 0.32 : 0) +
-        0.17 * shock -
+        (panic ? -0.11 + 0.16 * shock : 0) -
         0.106 * (f < 3 || look) +
         0.026 * cos(9 * t) +
         0.24 * nod,
@@ -268,25 +303,38 @@ export function cast(q, mouth) {
       (me ? -0.137 * E(u, 0.24, 0.69) : 0.035) + 0.024 * sin(8 * t),
     )
     neck.set(0.079 * shock + 0.1 * nod, 0.341 * turn, 0.025 * sin(8 * t))
-    const close = Math.max(
-      blink(t, 1.48, 4.1, 9.11, 14.61, 17.37, 20.92, 22.36, 26.63, 34.91, 49.18, 53.14),
-      nod,
-      panic ? blink(u, 0.23) : 0,
-    )
+    const close = panic
+      ? 0
+      : Math.max(blink(t, 1.48, 4.1, 9.11, 14.61, 17.37, 20.92, 22.36, 26.63, 34.91, 49.18, 53.14), nod)
     const values = {
       blink: close,
-      sad: look ? 0.52 : 0.32,
-      notice: panic || me ? 0.39 : look ? 0.06 : 0.29,
+      sad: panic ? 0.56 : look ? 0.52 : 0.32,
+      notice: panic ? 0.37 : me ? 0.39 : look ? 0.06 : 0.29,
       lookLeft: turn > 0 ? 0.68 : 0,
       lookRight: turn < 0 ? 0.84 : 0,
       lookUp: check ? 0 : look ? 0.47 : f < 3 ? 0.59 : 0.23,
       lookDown: check ? 0.87 : 0,
-      surprised: me ? 0.99 : panic ? 0.62 : 0,
+      surprised: me ? 0.99 : panic ? 1 : 0,
       relaxed: look ? 0.72 : 0,
     }
     for (const [key, v] of Object.entries(values)) eyes.setValue(key, v)
     if (call || n === 'lock') eyes.setValue('wheelGrip', 0)
     eyes.update()
+    if (panic) {
+      for (const mesh of startled) {
+        const d = mesh.morphTargetDictionary,
+          values = mesh.morphTargetInfluences
+        if (d.lookDown != null) values[d.surprised] = 2.2 + 0.62 * shock
+        else if (d.blinkLeft != null && d.blinkRight != null) {
+          values[d.sad] = 0.92
+          values[d.notice] = 0.04
+        } else {
+          values[d.surprised] = 1.18
+          values[d.sad] = 0.06
+          values[d.notice] = 0
+        }
+      }
+    }
     if (n === 'lock') {
       reach(
         m.actor,
@@ -340,7 +388,7 @@ export function cast(q, mouth) {
       )
     }
     if (f >= 30.12) {
-      const window = n === 'ask' || n === 'nod'
+      const window = n === 'ask' || n === 'nod' || n === 'bow'
       const face = look ? E(f, 46.8, 47.18) : n === 'turn' ? 1 - E(u, 0.07, 0.84) : 0
       const lift = n === 'sigh' ? sin(PI * u) : 0
       p.player.seek(window ? 'Window' : 'Stand', window ? 1 + 0.08 * sin(5 * t) : 0.73, {
@@ -359,12 +407,44 @@ export function cast(q, mouth) {
       pb('head').rotation.y -= face * 0.48
       pb('head').rotation.z += 0.034 * sin(4 * t) + 0.092 * face
       pb('spine').rotation.x += 0.028 * lift + (look ? 0.061 * E(u, 0.2, 0.95) : 0)
+      if (n === 'bow') {
+        const lean = E(u, 0, 0.37) - 0.5 * E(u, 0.71, 1)
+        p.root.position.set(s.wagon.x - 1.41, 0.004, s.wagon.z - 0.882)
+        p.root.rotation.y = 1.12
+        pb('spine').rotation.x += 0.16 * lean
+        pb('head').rotation.x += 0.1 * lean
+      }
       const frozen = n === 'freeze' ? Math.min(0.19, u) : 0
       const writing = n === 'blame' || n === 'rush' || n === 'freeze' || n === 'point'
       note(n === 'freeze' ? 43.04 + frozen * 0.68 : writing ? f : 43.17, !window, writing ? 0.003 : 0.034)
     } else note(0, false, 0)
     if (n === 'wide') q.man.pose(f, 1 + 1.52 * E(u, 0.05, 0.73))
-    const speech = ['minase', 'kirara', 'police'].map((v, i) => lips(v, i, t))
+    if (['bow', 'lower', 'plead', 'snap', 'shut'].includes(n)) {
+      const h = q.man,
+        em = h.vrm.expressionManager
+      const bow = n === 'bow' ? E(u, 0.25, 0.55) - E(u, 0.61, 0.98) : 0
+      const down = n === 'shut' ? E(u, 0, 0.79) : 0
+      const nervous = n === 'plead' ? sin(12 * u) : 0
+      const rise = n === 'lower' ? E(u, 0, 0.62) : 1
+      h.pose(t, 0.69 - 0.54 * rise + 1.42 * down)
+      h.bone('upperChest').rotation.y = -0.23 * rise
+      h.bone('upperChest').rotation.x += 0.135 * bow + 0.07 * down
+      h.bone('neck').rotation.set(-0.04 + 0.18 * bow + 0.19 * down, -0.34 * rise, 0.017 * nervous, 'YXZ')
+      h.bone('head').rotation.set(
+        -0.143 + 0.39 * bow + 0.35 * down + 0.029 * nervous,
+        0.22 - (n === 'bow' ? 1.12 : 0.81) * rise + 0.069 * nervous + 0.45 * down,
+        -0.044 - 0.08 * down,
+        'YXZ',
+      )
+      em.setValue('lookLeft', 0)
+      em.setValue('lookRight', 0.55 * rise + 0.23 * nervous)
+      em.setValue('lookUp', 0.34 * rise * (1 - down))
+      em.setValue('lookDown', 0.93 * down + 0.53 * bow)
+      em.setValue('sad', 0.92)
+      em.setValue('blink', Math.max(bow, down, n === 'plead' ? blink(u, 0.32) : 0))
+      em.update()
+    }
+    const speech = ['minase', 'kirara', 'police', 'husband'].map((v, i) => lips(v, i, t, panic))
     q.root.updateMatrixWorld(true)
     return speech
   }

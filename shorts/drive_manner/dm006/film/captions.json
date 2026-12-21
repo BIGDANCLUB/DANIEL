@@ -5,216 +5,240 @@
     "caption": "後ろの車、／近すぎ…",
     "highlight": "近すぎ",
     "start": 0.2,
-    "end": 2.12
+    "end": 2.07
+  },
+  {
+    "n": "1b",
+    "art": "talk1b",
+    "caption": "先に／行ってもらおう…",
+    "highlight": "先に",
+    "start": 2.13,
+    "end": 3.86
   },
   {
     "n": "2",
     "art": "talk2",
     "caption": "おっそ！／早くどいてよ！",
     "highlight": "どいて",
-    "start": 2.25,
-    "end": 4.63
+    "start": 3.95,
+    "end": 6.28
   },
   {
     "n": "3",
     "art": "note3",
     "caption": "車間を詰めてくる",
-    "start": 4.68,
-    "end": 6.9
+    "start": 7.11,
+    "end": 8.96
   },
   {
     "n": "4",
     "art": "talk4",
     "caption": "ちんたら走ってん／じゃないよ！",
     "highlight": "ちんたら",
-    "start": 7.02,
-    "end": 8.91
+    "start": 9.04,
+    "end": 10.88
   },
   {
     "n": "5",
     "art": "note5",
     "caption": "前に入って急停止",
-    "start": 9.03,
-    "end": 11.47
+    "start": 10.9,
+    "end": 12.8
   },
   {
     "n": "6",
     "art": "talk6",
-    "caption": "きゃっ…！",
-    "highlight": "きゃっ",
-    "start": 11.66,
-    "end": 12.63
+    "caption": "きゃーっ！！",
+    "highlight": "きゃーっ",
+    "start": 12.88,
+    "end": 14.61
   },
   {
     "n": "7",
     "art": "talk7",
     "caption": "ちょっと！／降りなさいよ！",
     "highlight": "降りなさい",
-    "start": 12.79,
-    "end": 14.43
+    "start": 14.7,
+    "end": 16.29
   },
   {
     "n": "8",
     "art": "talk8",
     "caption": "ドア、ロック…！",
     "highlight": "ロック",
-    "start": 14.56,
-    "end": 15.71
+    "start": 16.35,
+    "end": 17.45
   },
   {
     "n": "9a",
     "art": "talk9a",
     "caption": "こっちは子供が／乗ってんのに！",
     "highlight": "子供",
-    "start": 15.84,
-    "end": 17.58
+    "start": 17.51,
+    "end": 19.2
   },
   {
     "n": "9b",
     "art": "talk9b",
     "caption": "危ない／運転しないでよ！",
     "highlight": "危ない",
-    "start": 17.71,
-    "end": 19.27
+    "start": 19.26,
+    "end": 20.77
   },
   {
     "n": "10",
     "art": "talk10",
     "caption": "え…私！？",
     "highlight": "私",
-    "start": 19.4,
-    "end": 21.33
+    "start": 20.83,
+    "end": 22.71
   },
   {
     "n": "11a",
     "art": "talk11a",
     "caption": "車を／止められました！",
     "highlight": "止められ",
-    "start": 21.46,
-    "end": 23.28
+    "start": 22.77,
+    "end": 24.54
   },
   {
     "n": "11b",
     "art": "talk11b",
     "caption": "あおば公園／の前です",
     "highlight": "あおば公園",
-    "start": 23.41,
-    "end": 24.76
+    "start": 24.6,
+    "end": 25.9
   },
   {
     "n": "12",
     "art": "note12",
     "caption": "ドラレコ 前後で録画中",
-    "start": 24.81,
-    "end": 26.61
+    "start": 25.92,
+    "end": 27.4
   },
   {
     "n": "13",
     "art": "note13",
     "caption": "警察官が到着",
-    "start": 26.7,
-    "end": 29.14
+    "start": 27.44,
+    "end": 29.62
   },
   {
     "n": "14a",
     "art": "talk14a",
     "caption": "おまわりさん！",
     "highlight": "おまわりさん",
-    "start": 29.32,
-    "end": 30.13
+    "start": 29.7,
+    "end": 30.46
   },
   {
     "n": "14b",
     "art": "talk14b",
     "caption": "こっちは子供が／乗ってんの！",
     "highlight": "子供",
-    "start": 30.26,
-    "end": 31.86
+    "start": 30.52,
+    "end": 32.07
   },
   {
     "n": "15",
     "art": "talk15",
     "caption": "悪いのは向こう！",
     "highlight": "向こう",
-    "start": 31.99,
-    "end": 32.97
+    "start": 32.13,
+    "end": 33.06
   },
   {
     "n": "16",
     "art": "talk16",
     "caption": "映像、／見せてもらえますか？",
     "highlight": "映像",
-    "start": 33.1,
-    "end": 35.26
+    "start": 33.12,
+    "end": 35.24
   },
   {
     "n": "17a",
     "art": "note17a",
     "caption": "後ろの記録",
-    "start": 35.31,
-    "end": 37.47
+    "start": 36.24,
+    "end": 37.83
   },
   {
     "n": "17b",
     "art": "note17b",
     "caption": "前の記録",
-    "start": 37.51,
-    "end": 39.93
+    "start": 37.87,
+    "end": 39.58
   },
   {
     "n": "18a",
     "art": "talk18a",
     "caption": "前に入って、／止まってますね",
     "highlight": "止まってます",
-    "start": 40.05,
-    "end": 42.49
+    "start": 39.66,
+    "end": 42.07
   },
   {
     "n": "18b",
     "art": "talk18b",
     "caption": "どうして／止まったんですか？",
     "highlight": "どうして",
-    "start": 42.64,
-    "end": 44.27
+    "start": 42.13,
+    "end": 43.71
   },
   {
     "n": "19",
     "art": "talk19",
     "caption": "は？子供が／泣いたらどうすんの！？",
     "highlight": "泣いたら",
-    "start": 44.4,
-    "end": 46.83
+    "start": 43.77,
+    "end": 46.15
   },
   {
     "n": "20",
     "art": "talk20",
     "caption": "だいたい、／あの子がトロいから！",
     "highlight": "トロい",
-    "start": 46.96,
-    "end": 48.69
+    "start": 46.21,
+    "end": 47.89
+  },
+  {
+    "n": "20b",
+    "art": "talk20b",
+    "caption": "ママ、／もうやめなって…",
+    "highlight": "やめな",
+    "start": 47.95,
+    "end": 49.82
+  },
+  {
+    "n": "20c",
+    "art": "talk20c",
+    "caption": "あんたは／黙ってて！",
+    "highlight": "黙って",
+    "start": 49.88,
+    "end": 51.4
   },
   {
     "n": "21",
     "art": "talk21",
     "caption": "あの、／止まった理由を…",
     "highlight": "理由",
-    "start": 48.82,
-    "end": 51.0
+    "start": 51.49,
+    "end": 53.6
   },
   {
     "n": "22a",
     "art": "talk22a",
     "caption": "聞いてんの！？",
     "highlight": "聞いてんの",
-    "start": 51.1,
-    "end": 51.85
+    "start": 53.66,
+    "end": 54.36
   },
   {
     "n": "22b",
     "art": "talk22b",
     "caption": "こっちは子供が…",
     "highlight": "子供",
-    "start": 51.98,
-    "end": 53.51
+    "start": 54.42,
+    "end": 55.93
   }
 ]

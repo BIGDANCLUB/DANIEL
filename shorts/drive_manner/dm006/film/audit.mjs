@@ -29,7 +29,7 @@ export function audit(stage, q, shots, fps, mouth, bounds) {
   const brakeShots = {},
     mouthPeak = [0, 0, 0]
   const distToGlass = [],
-    feet = []
+    walkClearances = []
   const windows = ['Pane_1_0', 'Pane_-1_0', 'Door_L', 'Door_R'].map((k) => q.kei.root.getObjectByName(k))
   const initial = windows.map((o) => o.matrix.clone())
   const pos = (o) => o.getWorldPosition(new T.Vector3())
@@ -63,8 +63,15 @@ export function audit(stage, q, shots, fps, mouth, bounds) {
     }
     if (c.name === 'round' || c.name === 'stride') {
       const hip = pos(q.driver.bone('hips'))
-      if (hip.x < 1.78 && hip.z < 6.63 && hip.z > 1.75) throw Error('Walking between vehicles ' + t)
-      feet.push(round(hip.x))
+      // Distance to the union of the two stationary bodies AND the gap.
+      // The outer (driver's) side of the wagon is clear before the front turn.
+      const x0 = Math.min(s.kei.x + bounds.keiBounds[0][0], s.wagon.x + bounds.wagonBounds[0][0])
+      const x1 = Math.max(s.kei.x + bounds.keiBounds[1][0], s.wagon.x + bounds.wagonBounds[1][0])
+      const z0 = s.kei.z + bounds.keiBounds[0][2],
+        z1 = s.wagon.z + bounds.wagonBounds[1][2]
+      const margin = Math.hypot(Math.max(0, x0 - hip.x, hip.x - x1), Math.max(0, z0 - hip.z, hip.z - z1))
+      if (margin < 0.25) throw Error('Walk clearance ' + t + ' ' + margin)
+      walkClearances.push(round(margin))
     }
     if (c.name === 'brake' || c.name === 'frontRecord') {
       const active = lamps.wagonLamps.Brake > 1
@@ -101,6 +108,6 @@ export function audit(stage, q, shots, fps, mouth, bounds) {
     arrival,
     closedWindows: true,
     pointToKeiBoxM: round(Math.min(...distToGlass)),
-    walkCenterMinX: Math.min(...feet),
+    walkCenterClearanceM: Math.min(...walkClearances),
   }
 }

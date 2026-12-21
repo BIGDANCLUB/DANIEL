@@ -1,0 +1,146 @@
+{
+  "duration": 54.2,
+  "frames": 1626,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cuts": 52,
+  "meanCutSec": 1.0423,
+  "firstVoice": 0.2,
+  "firstSubtitle": 0.2,
+  "maxBlankSec": 0.6666666666666666,
+  "wrapGapSec": 0.8666666666666667,
+  "longestCardSec": 2.466666666666667,
+  "longestTalkSec": 2.433333333333333,
+  "voiceEnd": 52.9,
+  "tailSec": 1.3,
+  "loopShotSec": 53.86666666666667,
+  "dialogueGapsSec": [
+    0.24,
+    0.27,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.24,
+    0.21,
+    0.24
+  ],
+  "LUFS": -14.0,
+  "truePeakDbTP": -2.5,
+  "silenceCount45dB250ms": 0,
+  "cardFrames": {
+    "talk1": 58,
+    "talk2": 71,
+    "note3": 66,
+    "talk4": 57,
+    "note5": 74,
+    "talk6": 29,
+    "talk7": 49,
+    "talk8": 35,
+    "talk9a": 52,
+    "talk9b": 47,
+    "talk10": 58,
+    "talk11a": 55,
+    "talk11b": 40,
+    "note12": 54,
+    "note13": 74,
+    "talk14a": 24,
+    "talk14b": 48,
+    "talk15": 30,
+    "talk16": 65,
+    "note17a": 65,
+    "note17b": 72,
+    "talk18a": 73,
+    "talk18b": 49,
+    "talk19": 73,
+    "talk20": 52,
+    "talk21": 65,
+    "talk22a": 23,
+    "talk22b": 46
+  },
+  "captionMaxMeanError": 4.76,
+  "waveCorrelations": [
+    0.986,
+    0.9869,
+    0.9715,
+    0.9919,
+    0.9894,
+    0.9862,
+    0.9778,
+    0.8898,
+    0.99,
+    0.9971,
+    0.999,
+    0.9967,
+    0.9895,
+    0.9886,
+    0.9843,
+    0.9857,
+    0.9953,
+    0.9878,
+    0.9916,
+    0.9914,
+    0.9913,
+    0.9482
+  ],
+  "resultFrames": 56,
+  "resultStart": 51.98,
+  "loopFromVoiceEnd": 0.967,
+  "stage": {
+    "fps": 30,
+    "count": 1626,
+    "talk": [
+      210,
+      416,
+      169
+    ],
+    "mouthPeak": [
+      1,
+      1,
+      1
+    ],
+    "passCount": 1,
+    "minimumGapM": 0.7271,
+    "stopGapM": 0.9676,
+    "followingM": 1.291,
+    "flash": true,
+    "brakeShots": {
+      "brake": [
+        {
+          "at": 10.2333,
+          "on": false
+        },
+        {
+          "at": 10.7,
+          "on": true
+        }
+      ],
+      "frontRecord": [
+        {
+          "at": 37.5,
+          "on": false
+        },
+        {
+          "at": 38.7667,
+          "on": true
+        }
+      ]
+    },
+    "arrival": true,
+    "closedWindows": true,
+    "pointToKeiBoxM": 0.0576,
+    "walkCenterClearanceM": 0.2938
+  },
+  "contactFrames": 426,
+  "checkedVideoTimestamps": 1626,
+  "consecutiveDuplicateFrames": []
+}

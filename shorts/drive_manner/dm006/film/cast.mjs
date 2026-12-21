@@ -86,7 +86,7 @@ export async function driverFactory(car) {
         clip = 'Rant'
         a = 0.51 + ((f - 29) % 2.2)
         if (n === 'rush') {
-          z = 1.11 - 0.59 * E(u, 0, 0.82)
+          z = 0.986 - 0.466 * E(u, 0, 0.9)
           a = 0.12 + u * 1.52
         }
         if (n === 'wagon') {
@@ -120,6 +120,25 @@ export async function driverFactory(car) {
     player.seek(clip, a, face)
     const neck = bone('neck').rotation,
       head = bone('head').rotation
+    // One quick step per foot. The planted shoe rolls off the ground
+    // only when the other foot is taking the weight.
+    if (n === 'rush') {
+      const shift = 0.466 * E(u, 0, 0.9)
+      for (const [side, start] of [
+        ['right', 0],
+        ['left', 0.4],
+      ]) {
+        const v = E(u, start, start + 0.5)
+        const lift = Math.sin(PI * v)
+        const advance = 0.466 * v - shift
+        const bend = 0.73 * lift + 0.105
+        const pitch = -Math.atan2(advance, 0.68) - bend * 0.55
+        bone(side + 'UpperLeg').rotation.x = pitch
+        bone(side + 'LowerLeg').rotation.x = bend
+        bone(side + 'Foot').rotation.x = -bend - pitch + 0.18 * lift
+      }
+      group.position.y -= 0.003 + 0.046 * sin((PI * shift) / 0.466) ** 2
+    }
     if (clip === 'Drive') {
       const glare = E(f, 5.84, 6.5) - E(f, 7.14, 7.73)
       head.y = 0.78 * glare + 0.044 * sin(t * 6)
@@ -266,15 +285,39 @@ export function cast(q, mouth) {
       relaxed: look ? 0.72 : 0,
     }
     for (const [key, v] of Object.entries(values)) eyes.setValue(key, v)
+    if (call || n === 'lock') eyes.setValue('wheelGrip', 0)
     eyes.update()
     if (n === 'lock') {
       reach(
         m.actor,
         q.kei.suspended,
         'right',
-        [-0.577, 0.996 + 0.013 * cos(7 * u), 0.078],
+        [-0.538, 0.99, 0.084],
         [-1, -1, -0.3],
-        [-0.05, -0.56, 0.84],
+        [-0.34, -0.48, 0.86],
+        [1, 0.3, 0.3],
+        0.78,
+        true,
+      )
+      const finger = b('rightIndexDistal')
+      // Place the fingertip against the central locking switch on the beat.
+      const tap = E(u, 0.02, 0.33) - E(u, 0.46, 0.94)
+      const axis = new T.Vector3(-0.34, -0.48, 0.86).normalize()
+      const tip = q.kei.suspended.worldToLocal(finger.localToWorld(new T.Vector3(-0.019, 0, 0)))
+      const target = new T.Vector3(
+        -0.583 + 0.032 * (1 - tap),
+        0.92 + 0.016 * (1 - tap),
+        0.177 - 0.032 * (1 - tap),
+      )
+      const wrist = q.kei.suspended.worldToLocal(b('rightHand').getWorldPosition(new T.Vector3()))
+      wrist.add(target).sub(tip)
+      reach(
+        m.actor,
+        q.kei.suspended,
+        'right',
+        wrist.toArray(),
+        [-1, -1, -0.3],
+        axis.toArray(),
         [1, 0.3, 0.3],
         0.78,
         true,
@@ -284,15 +327,16 @@ export function cast(q, mouth) {
       const low = n === 'nod' ? 0.052 : 0
       dev.phone.position.y -= low
       for (const digit of ['Metacarpal', 'Proximal', 'Distal']) b('leftThumb' + digit).rotation.set(0, 0, 0)
+      const local = (x, y, z) => new T.Vector3(x, y, z).applyQuaternion(dev.phone.quaternion)
       reach(
         m.actor,
         q.kei.suspended,
         'left',
-        [0.002, 1.085 - low, 0.152],
+        local(-0.054, -0.046, -0.022).add(dev.phone.position).toArray(),
         [0.72, -1, -0.37],
-        [0.64, 0.64, 0.13],
-        [-0.45, 0.49, -0.29],
-        0.62,
+        local(1, 0.22, -0.032).toArray(),
+        local(-0.25, 1, 0.19).toArray(),
+        0.68,
       )
     }
     if (f >= 30.12) {

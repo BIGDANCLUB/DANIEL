@@ -66,10 +66,7 @@ export async function build(w, fps) {
     report: [M, phone],
     park: [D, ...glassParts],
     rec: [dash],
-    rush: [D, P, M, ...glassParts],
-    wagon: [D],
     defend: [D],
-    blame: [D, P, M, ...glassParts],
     ask: [P, ...glassParts],
     nod: [M, phone],
     turn: [P],
@@ -257,7 +254,7 @@ export async function build(w, fps) {
       ctx.drawImage(canvas, 0, y + 0.23 * H, w, 0.51 * H, 0, 458, 1080, 727)
       inset('reaction', u, s, 0, 1184, 1080, 736)
     }
-    if (n === 'exit' || n === 'round') inset('inside', u, s, 30, 489, 425, 292)
+    if (n === 'exit') inset('inside', u, s, 30, 489, 425, 292)
     if (n === 'wide') inset('husband', u, s, 29, 490, 362, 310)
     ctx.drawImage(header, 0, 0)
     if (t >= cards.at(-1).start && n !== 'loop') {

@@ -699,7 +699,7 @@ def over(frame, stamp, x, y, opacity=1.0):
 
 
 @lru_cache(32)
-def light(size, column):
+def light(size, column, length=175):
     # 遠景は点、到着時は赤い光柱。足元の楕円は地表の目印。
     w, h = (80, 245) if column else (38, 38)
     y, x = np.indices((h + w, 2 * w), dtype="f")
@@ -713,7 +713,6 @@ def light(size, column):
         out[:, :, 3:] = out[:, :, 3:] * (1 - a) + a
 
     if column:
-        length = 175
         r = np.hypot(x, y * 2.8)
         paint(np.exp(-((r / 46) ** 2)) * 0.55, (26, 60, 252))
         paint((2 - abs(r - 48)) * 0.45, (155, 227, 255))
@@ -763,10 +762,12 @@ def decorate(frame, i, t, point, d, yaw, pitch, g, unit, cx, cy, focal):
     if 1 <= i <= 10:
         alpha = smooth((t - 0.38) / 0.10)
         if alpha:
-            glow, w, r = light(0, True)
+            # 指宿は長い列車案内の字幕に先端が隠れる。地表の位置は保つ。
+            glow, w, r = light(0, True, length=125 if IDS[i] == "MAP06_ibusuki" else 175)
             over(frame, glow, round(cx) - w, round(cy) - r, alpha)
-        if t > 0.025:
-            over(frame, plaque(i), 93, 858, smooth((t - 0.025) / 0.06))
+        # 全経路で目的地の真上に到着し、ピンが点灯した後に順位札を出す。
+        if t > 0.50:
+            over(frame, plaque(i), 93, 858, smooth((t - 0.50) / 0.06))
     over(frame, plaque(0), W - 638, 978)
 
 

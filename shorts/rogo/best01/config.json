@@ -16,7 +16,7 @@
     }
   },
   "gap": 0.25,
-  "gap_cut": 0.5,
+  "gap_cut": 0.35,
   "xfade": 0.4,
   "bgm_plan": [
     {
@@ -39,6 +39,6 @@
   "pan_scale": 1.16,
   "zoom_amount": 0.14,
   "face_box": 1.5,
-  "slide_pause": 0.6,
+  "slide_pause": 0.3,
   "se_dir": "../../catmeme/se"
 }

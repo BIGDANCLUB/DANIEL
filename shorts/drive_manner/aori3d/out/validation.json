@@ -10,7 +10,7 @@
   },
   "husband_v1.vrm": {
     "validator": "2.0.0-dev.3.10",
-    "bytes": 15080912,
+    "bytes": 15080924,
     "triangles": 362756,
     "numErrors": 0,
     "numWarnings": 0,

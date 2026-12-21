@@ -1,0 +1,33 @@
+{
+  "fps": 24,
+  "feeds": [
+    {
+      "side": "rear",
+      "from": 0,
+      "frames": 120,
+      "stream": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "5.000000",
+        "nb_read_frames": "120"
+      }
+    },
+    {
+      "side": "front",
+      "from": 7.25,
+      "frames": 114,
+      "stream": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "4.750000",
+        "nb_read_frames": "114"
+      }
+    }
+  ]
+}

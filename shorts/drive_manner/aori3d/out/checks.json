@@ -1,0 +1,91 @@
+{
+  "hz": 120,
+  "seconds": 34.28,
+  "combinedPasses": 1,
+  "closestTime": 5.233333333333333,
+  "minimumSeparatingAxis_m": 0.6941,
+  "closeFollowingGap_m": 1.2916,
+  "stoppedGap_m": 0.9676,
+  "patrolToKei_m": 3.2598,
+  "openDoorToDivider_m": 0.5698,
+  "driverToDivider_m": 0.7751,
+  "trafficClearance_m": 1.8216,
+  "rightLanePasses": 5,
+  "distanceFromWalkToBumperGap_m": 0.3057,
+  "wagonBounds": [
+    [
+      -1.0303424530029297,
+      -1.597404480913056e-8,
+      -1.9219028949737549
+    ],
+    [
+      1.0303424530029297,
+      1.9121332168579102,
+      1.9479999542236328
+    ]
+  ],
+  "keiBounds": [
+    [
+      -0.9482013559341431,
+      -1.3351440453224228e-8,
+      -1.70024836063385
+    ],
+    [
+      0.9482013559341431,
+      1.8555376529693604,
+      1.75
+    ]
+  ],
+  "cues": {
+    "close": 3.06,
+    "right": [
+      4.04,
+      6.12
+    ],
+    "return": [
+      7.35,
+      9.45
+    ],
+    "wagonBrake": 9.64,
+    "keiBrake": 9.96,
+    "wagonStop": 11.1,
+    "keiStop": 11.382,
+    "doorOpen": [
+      11.83,
+      12.42
+    ],
+    "stepOut": [
+      12.28,
+      13.62
+    ],
+    "doorClose": [
+      13.66,
+      14.24
+    ],
+    "walk": [
+      14.28,
+      21.69
+    ],
+    "point": 21.97,
+    "policeCut": 25,
+    "officerArrives": 30.12
+  },
+  "husbandHip": [
+    -0.349,
+    0.738,
+    -0.857
+  ],
+  "sticker": {
+    "widthAt720p": 210.3393,
+    "heightAt720p": 104.2717
+  },
+  "stickerAtRest": {
+    "widthAt720p": 208.0215,
+    "heightAt720p": 102.9075
+  },
+  "pointingFingerFromKeiCenter": [
+    0.8782,
+    1.1964,
+    -0.062
+  ]
+}

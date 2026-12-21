@@ -1,0 +1,32 @@
+{
+  "galmom_wagon": {
+    "world_bounds_m": [
+      [
+        -1.030342,
+        -0.0,
+        -1.921903
+      ],
+      [
+        1.030342,
+        1.912133,
+        1.948
+      ]
+    ],
+    "wheel_clearance_test": {
+      "wheels": [
+        "FR",
+        "FL",
+        "RR",
+        "RL"
+      ],
+      "front_angles_deg": [
+        -25,
+        -15,
+        0,
+        15,
+        25
+      ],
+      "approximate_intrusions": 0
+    }
+  }
+}

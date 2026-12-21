@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DM-006 あおば公園前の急停止</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0 auto;max-width:1440px;padding:0 3vw 6rem;background:#f3f5f3;color:#152e35;font-family:"Noto Sans CJK JP", "Yu Gothic", sans-serif}
+    h1{line-height:1.26;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.02em;margin:10px 0}
+    header{margin:2.4rem 0 1.2rem}small{font-size:.86rem;font-weight:800;letter-spacing:.1em;color:#176659}
+    p{font-size:1rem;line-height:1.8}a{color:#116358;text-underline-offset:.3em;font-weight:700}
+    .links{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:22px}
+    article{display:grid;grid-template-columns:1fr 224px;background:#0e282e;border-radius:14px;overflow:hidden}
+    video{width:100%;display:block;aspect-ratio:16/9;align-self:center;max-height:75vh;background:#0d2126}
+    nav{display:flex;flex-direction:column;gap:4px;overflow:auto;max-height:min(47vw,75vh);padding:14px}
+    button{cursor:pointer;flex:none;padding:7px 9px;text-align:left;font-family:"Noto Sans CJK JP", "Yu Gothic", sans-serif;font-size:15px;border-radius:6px;border:1px solid transparent;background:transparent;color:white}
+    time{font:14px monospace;color:#99cabb;display:inline-block;width:59px}
+    button[aria-current=true],button:hover{background:#235258}
+    h2{font-size:1.48rem;margin:2.8rem 0 1.2rem}
+    .row{display:flex;gap:1.2rem;margin-bottom:1.2rem}
+    .row a{display:block;min-width:0;flex:1;text-decoration:none;overflow:hidden;background:#fff;border-radius:9px;color:#132d32}
+    .row a:hover{outline:3px solid #25836f}img{display:block;width:100%}
+    .feeds{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    figure{margin:0;background:#fff;border-radius:12px;overflow:hidden}
+    figcaption{padding:13px 16px 16px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+    article nav{position:relative}
+    .caption{padding:12px 14px 16px;line-height:1.6}b{font:600 15px monospace;color:#207866;margin-right:14px}
+    @media(max-width:830px){article{display:block}nav{flex-direction:row;padding:10px}.row,.feeds{display:grid;grid-template-columns:1fr}.links{font-size:.87rem}}
+  </style>
+  <header><small>DM-006　/　舞台と車</small><h1>あおば公園前の急停止</h1>
+  <p>動きの確認用です。キララは仮の人形で、音声はありません。見たい場面を選ぶと、動画のその位置に移ります。</p></header>
+  <article><video id="movie" playsinline controls preload="metadata" poster="views/park.jpg" src="motion.mp4"></video><nav aria-label="動画の場面"><button data-time="0"><time>0.0s</time>ミラー</button><button data-time="1.4166666666666667"><time>1.4s</time>後方カメラ</button><button data-time="3.6666666666666665"><time>3.7s</time>夫と子ども</button><button data-time="5.125"><time>5.1s</time>追い越し</button><button data-time="8.125"><time>8.1s</time>割り込み</button><button data-time="9.708333333333334"><time>9.7s</time>前方カメラ</button><button data-time="12.125"><time>12.1s</time>停車の間隔</button><button data-time="12.791666666666666"><time>12.8s</time>降車</button><button data-time="15.041666666666666"><time>15.0s</time>歩道側へ</button><button data-time="22.291666666666668"><time>22.3s</time>助手席の窓</button><button data-time="23.583333333333332"><time>23.6s</time>水無瀬</button><button data-time="24.5"><time>24.5s</time>公園名</button><button data-time="27.208333333333332"><time>27.2s</time>時間を飛ばす</button><button data-time="29.375"><time>29.4s</time>警察官</button><button data-time="32.333333333333336"><time>32.3s</time>後席</button><button data-time="34.541666666666664"><time>34.5s</time>後ろの記録</button><button data-time="36.791666666666664"><time>36.8s</time>前の記録</button><button data-time="39.416666666666664"><time>39.4s</time>聞き取り</button></nav></article>
+  <div class="links"><a href="overview.jpg">確認画像一覧</a><a href="motion.mp4">動画を開く</a><a href="aori.glb" download>舞台の GLB</a><a href="../../wagon3d/out/galmom_wagon.glb" download>ワゴンの GLB</a><a href="../../cpp_avatar/husband/out/husband_v1.vrm" download>夫の VRM</a><a href="../viewer.html" id="live">3Dで確認</a></div>
+  <h2>軽のドラレコ映像</h2>
+  <p>前後とも等速です。再生中に見出しは入りません。</p>
+  <div class="feeds">
+  <figure><video id="rear" playsinline controls preload="metadata" poster="views/rear.jpg" src="dashcam_rear.mp4"></video><figcaption>後方　近づくワゴンの正面　5 秒<a href="dashcam_rear.mp4" download>映像を保存</a></figcaption></figure>
+  <figure><video id="front" playsinline controls preload="metadata" poster="views/front.jpg" src="dashcam_front.mp4"></video><figcaption>前方　割り込みと急停止　4.75 秒<a href="dashcam_front.mp4" download>映像を保存</a></figcaption></figure>
+  </div>
+  <h2>場面を確認する</h2><div class="row"><a href="views/park.jpg"><img alt="あおば公園前の退避スペース" src="views/park.jpg"><div class="caption"><b>01</b>あおば公園前の退避スペース</div></a><a href="views/rolling.jpg"><img alt="左車線で軽に迫るワゴン" src="views/rolling.jpg"><div class="caption"><b>02</b>左車線で軽に迫るワゴン</div></a></div><div class="row"><a href="views/rear.jpg"><img alt="軽の後方カメラ　ワゴンの正面" src="views/rear.jpg"><div class="caption"><b>03</b>軽の後方カメラ　ワゴンの正面</div></a><a href="views/front.jpg"><img alt="軽の前方カメラ　ステッカーとブレーキ灯" src="views/front.jpg"><div class="caption"><b>04</b>軽の前方カメラ　ステッカーとブレーキ灯</div></a></div><div class="row"><a href="views/overtake.jpg"><img alt="右車線から追い越す" src="views/overtake.jpg"><div class="caption"><b>05</b>右車線から追い越す</div></a><a href="views/return.jpg"><img alt="軽のすぐ前へ戻る" src="views/return.jpg"><div class="caption"><b>06</b>軽のすぐ前へ戻る</div></a><a href="views/space.jpg"><img alt="急停止後のすき間　約97 cm" src="views/space.jpg"><div class="caption"><b>07</b>急停止後のすき間　約97 cm</div></a></div><div class="row"><a href="views/exit.jpg"><img alt="運転席から降りる" src="views/exit.jpg"><div class="caption"><b>08</b>運転席から降りる</div></a><a href="views/window.jpg"><img alt="助手席の閉じた窓へ" src="views/window.jpg"><div class="caption"><b>09</b>助手席の閉じた窓へ</div></a><a href="views/landmark.jpg"><img alt="車内から見える公園名" src="views/landmark.jpg"><div class="caption"><b>10</b>車内から見える公園名</div></a></div><div class="row"><a href="views/inside.jpg"><img alt="後席に残る夫と子ども" src="views/inside.jpg"><div class="caption"><b>11</b>後席に残る夫と子ども</div></a><a href="views/feet.jpg"><img alt="日よけとブランケット" src="views/feet.jpg"><div class="caption"><b>12</b>日よけとブランケット</div></a><a href="views/patrol.jpg"><img alt="後ろにパトカーが停車" src="views/patrol.jpg"><div class="caption"><b>13</b>後ろにパトカーが停車</div></a></div><div class="row"><a href="views/arrive.jpg"><img alt="警察官が歩道側から近づく" src="views/arrive.jpg"><div class="caption"><b>14</b>警察官が歩道側から近づく</div></a><a href="views/hold.jpg"><img alt="話を聞く警察官とキララ" src="views/hold.jpg"><div class="caption"><b>15</b>話を聞く警察官とキララ</div></a></div>
+  <h2>ほかの角度から</h2><div class="row"><a href="views/mirror.jpg"><img alt="ルームミラーの中のワゴン" src="views/mirror.jpg"><div class="caption"><b>01</b>ルームミラーの中のワゴン</div></a><a href="views/bonnet.jpg"><img alt="接近時の車間" src="views/bonnet.jpg"><div class="caption"><b>02</b>接近時の車間</div></a><a href="views/beside.jpg"><img alt="並走する２台" src="views/beside.jpg"><div class="caption"><b>03</b>並走する２台</div></a></div><div class="row"><a href="views/topStop.jpg"><img alt="停止位置を真上から" src="views/topStop.jpg"><div class="caption"><b>04</b>停止位置を真上から</div></a><a href="views/back.jpg"><img alt="停車直後のワゴン" src="views/back.jpg"><div class="caption"><b>05</b>停車直後のワゴン</div></a><a href="views/beforeBrake.jpg"><img alt="ブレーキ直前" src="views/beforeBrake.jpg"><div class="caption"><b>06</b>ブレーキ直前</div></a></div><div class="row"><a href="views/red.jpg"><img alt="急ブレーキ" src="views/red.jpg"><div class="caption"><b>07</b>急ブレーキ</div></a><a href="views/rightLane.jpg"><img alt="後続車が右車線を通過" src="views/rightLane.jpg"><div class="caption"><b>08</b>後続車が右車線を通過</div></a><a href="views/door.jpg"><img alt="運転席のドアが開く" src="views/door.jpg"><div class="caption"><b>09</b>運転席のドアが開く</div></a></div><div class="row"><a href="views/open.jpg"><img alt="降車中のドア" src="views/open.jpg"><div class="caption"><b>10</b>降車中のドア</div></a><a href="views/around.jpg"><img alt="ワゴンの前を回る" src="views/around.jpg"><div class="caption"><b>11</b>ワゴンの前を回る</div></a><a href="views/approach.jpg"><img alt="歩道側から近づく" src="views/approach.jpg"><div class="caption"><b>12</b>歩道側から近づく</div></a></div><div class="row"><a href="views/driver.jpg"><img alt="車内の水無瀬" src="views/driver.jpg"><div class="caption"><b>13</b>車内の水無瀬</div></a><a href="views/entrance.jpg"><img alt="公園の入口" src="views/entrance.jpg"><div class="caption"><b>14</b>公園の入口</div></a><a href="views/closed.jpg"><img alt="閉じた窓" src="views/closed.jpg"><div class="caption"><b>15</b>閉じた窓</div></a></div><div class="row"><a href="views/watch.jpg"><img alt="到着後の後席" src="views/watch.jpg"><div class="caption"><b>16</b>到着後の後席</div></a><a href="views/police.jpg"><img alt="警察官とワゴンの運転者" src="views/police.jpg"><div class="caption"><b>17</b>警察官とワゴンの運転者</div></a></div>
+  <h2>ワゴンの外観と後席</h2><div class="row"><a href="../../wagon3d/out/views/wagonFront.jpg"><img alt="正面とヘッドライト" src="../../wagon3d/out/views/wagonFront.jpg"><div class="caption"><b>01</b>正面とヘッドライト</div></a><a href="../../wagon3d/out/views/wagonBack.jpg"><img alt="後ろガラスのステッカー" src="../../wagon3d/out/views/wagonBack.jpg"><div class="caption"><b>02</b>後ろガラスのステッカー</div></a></div><div class="row"><a href="../../wagon3d/out/views/wagonSide.jpg"><img alt="スライドレールとホイール" src="../../wagon3d/out/views/wagonSide.jpg"><div class="caption"><b>03</b>スライドレールとホイール</div></a><a href="../../wagon3d/out/views/lamps.jpg"><img alt="ブレーキ灯とハザード" src="../../wagon3d/out/views/lamps.jpg"><div class="caption"><b>04</b>ブレーキ灯とハザード</div></a></div><div class="row"><a href="../../wagon3d/out/views/door.jpg"><img alt="右前ドアを開く" src="../../wagon3d/out/views/door.jpg"><div class="caption"><b>05</b>右前ドアを開く</div></a><a href="../../wagon3d/out/views/window.jpg"><img alt="運転席の窓を全開にする" src="../../wagon3d/out/views/window.jpg"><div class="caption"><b>06</b>運転席の窓を全開にする</div></a></div><div class="row"><a href="../../wagon3d/out/views/rearSeat.jpg"><img alt="後席の夫とチャイルドシート" src="../../wagon3d/out/views/rearSeat.jpg"><div class="caption"><b>07</b>後席の夫とチャイルドシート</div></a><a href="../../wagon3d/out/views/child.jpg"><img alt="覆いと小さな足" src="../../wagon3d/out/views/child.jpg"><div class="caption"><b>08</b>覆いと小さな足</div></a><a href="../../wagon3d/out/views/father.jpg"><img alt="夫の表情とパーカー" src="../../wagon3d/out/views/father.jpg"><div class="caption"><b>09</b>夫の表情とパーカー</div></a></div>
+  <script>
+   const videos=[...document.querySelectorAll('video')]
+   for(const v of videos)v.onplay=()=>{for(const other of videos)if(other!==v)other.pause()}
+   const video=document.querySelector('#movie'), keys=[...document.querySelectorAll('button')];
+   function locate(){
+     const current=keys.findLast(b=>Number(b.dataset.time)<=video.currentTime+.001)
+     if(!current||current.getAttribute('aria-current')==='true')return
+     for(const b of keys)b.setAttribute("aria-current",String(b===current))
+     const nav=current.parentNode
+     if(current.offsetTop<nav.scrollTop||current.offsetTop+current.offsetHeight>nav.scrollTop+nav.clientHeight)
+       nav.scrollTop=current.offsetTop-12
+     if(current.offsetLeft<nav.scrollLeft||current.offsetLeft+current.offsetWidth>nav.scrollLeft+nav.clientWidth)
+       nav.scrollLeft=current.offsetLeft-12
+   }
+   for(const b of keys)b.onclick=()=>{video.currentTime=Number(b.dataset.time);video.play().catch(()=>{});locate()}
+   video.ontimeupdate=locate;locate()
+   if(location.protocol==='file:') document.querySelector('#live').remove()
+  </script></html>

@@ -1,0 +1,160 @@
+{
+  "fps": 24,
+  "count": 992,
+  "edit": [
+    {
+      "name": "mirror",
+      "from": 0,
+      "to": 1.42,
+      "frame": 0,
+      "frames": 34
+    },
+    {
+      "name": "rear",
+      "from": 1.42,
+      "to": 3.65,
+      "frame": 34,
+      "frames": 54
+    },
+    {
+      "name": "inside",
+      "from": 3.65,
+      "to": 4.39,
+      "frame": 88,
+      "frames": 35
+    },
+    {
+      "name": "overtake",
+      "from": 4.39,
+      "to": 6.18,
+      "frame": 123,
+      "frames": 43
+    },
+    {
+      "name": "beside",
+      "from": 6.18,
+      "to": 7.39,
+      "frame": 166,
+      "frames": 29
+    },
+    {
+      "name": "return",
+      "from": 7.39,
+      "to": 8.98,
+      "frame": 195,
+      "frames": 38
+    },
+    {
+      "name": "front",
+      "from": 8.98,
+      "to": 11.38,
+      "frame": 233,
+      "frames": 58
+    },
+    {
+      "name": "space",
+      "from": 11.38,
+      "to": 12.06,
+      "frame": 291,
+      "frames": 16
+    },
+    {
+      "name": "exit",
+      "from": 12.06,
+      "to": 14.29,
+      "frame": 307,
+      "frames": 54
+    },
+    {
+      "name": "around",
+      "from": 14.29,
+      "to": 17.98,
+      "frame": 361,
+      "frames": 89
+    },
+    {
+      "name": "approach",
+      "from": 17.98,
+      "to": 21.51,
+      "frame": 450,
+      "frames": 85
+    },
+    {
+      "name": "window",
+      "from": 21.51,
+      "to": 22.81,
+      "frame": 535,
+      "frames": 31
+    },
+    {
+      "name": "driver",
+      "from": 22.81,
+      "to": 23.18,
+      "frame": 566,
+      "frames": 22
+    },
+    {
+      "name": "landmark",
+      "from": 23.18,
+      "to": 23.99,
+      "frame": 588,
+      "frames": 32
+    },
+    {
+      "name": "park",
+      "from": 23.99,
+      "to": 24.99,
+      "frame": 620,
+      "frames": 33
+    },
+    {
+      "name": "patrol",
+      "from": 25,
+      "to": 27.18,
+      "frame": 653,
+      "frames": 52
+    },
+    {
+      "name": "arrive",
+      "from": 27.18,
+      "to": 30.15,
+      "frame": 705,
+      "frames": 71
+    },
+    {
+      "name": "feet",
+      "from": 30.15,
+      "to": 31.07,
+      "frame": 776,
+      "frames": 22
+    },
+    {
+      "name": "watch",
+      "from": 31.07,
+      "to": 32.35,
+      "frame": 798,
+      "frames": 31
+    },
+    {
+      "name": "rearRecord",
+      "from": 1.61,
+      "to": 4.85,
+      "frame": 829,
+      "frames": 54
+    },
+    {
+      "name": "frontRecord",
+      "from": 8.02,
+      "to": 11.44,
+      "frame": 883,
+      "frames": 63
+    },
+    {
+      "name": "hold",
+      "from": 32.35,
+      "to": 34.28,
+      "frame": 946,
+      "frames": 46
+    }
+  ]
+}

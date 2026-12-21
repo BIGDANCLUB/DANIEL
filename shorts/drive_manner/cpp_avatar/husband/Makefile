@@ -11,3 +11,9 @@ model: .tmp/husband
 portrait: model
 	node ../../aori3d/render.cjs --portrait
 	$(MAKE) model
+
+.PHONY: schema verify
+schema:
+	python3 -B check.py
+verify: schema
+	node ../../aori3d/validate.cjs ../cpp_avatar/husband/out/husband_v1.vrm

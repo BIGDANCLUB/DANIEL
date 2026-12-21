@@ -200,4 +200,4 @@ def cuts():
 if __name__ == "__main__":
     bs = cuts()
     out = os.path.join(D.HERE, "out", "dopa_01_shichou.mp4")
-    D.run(bs, out, bgm=BGM, bgm_gain=-20, preview=os.path.join(D.HERE, "out", "dopa_01_preview") if "--preview" in sys.argv else None)
+    D.run(bs, out, bgm=BGM, bgm_gain=-17, preview=os.path.join(D.HERE, "out", "dopa_01_preview") if "--preview" in sys.argv else None)

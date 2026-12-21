@@ -29,6 +29,7 @@ WHITE, BLACK, YELLOW, RED = (255, 255, 255), (0, 0, 0), (255, 225, 0), (230, 20,
 CAPCOL = {"white": (WHITE, BLACK), "yellow": (YELLOW, BLACK), "red": (RED, WHITE)}
 ROLECOL = {}   # 役名 → 札の色（台本で決める）
 CAT_H, CAT_BOTTOM = 760, 1010
+CROP_BOTTOM = {"meow_gray_white_kitten": 34}   # 12/21：下の黒い帯が字幕の横に線のように出たため
 
 
 def se_path(n):
@@ -86,6 +87,9 @@ def cat_frame(name, t, h, flip=False):
     fr, a = clip(name).frame(t)
     y0, y1, x0, x1 = _BBOX[name]
     fr, a = fr[y0:y1, x0:x1], a[y0:y1, x0:x1]
+    cb = CROP_BOTTOM.get(name, 0)   # 下に黒い帯がある素材は切る
+    if cb:
+        fr, a = fr[:-cb], a[:-cb]
     s = h / fr.shape[0]
     w2, h2 = max(1, int(fr.shape[1] * s)), max(1, int(h))
     fr = cv2.resize(fr, (w2, h2), interpolation=cv2.INTER_AREA)

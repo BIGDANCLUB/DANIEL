@@ -21,7 +21,7 @@ class TimelineTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "out/voice").mkdir(parents=True)
         (self.root / "parts").mkdir()
-        for part in ("p02", "p03"):
+        for part in ("p02", "p03", "p04"):
             (self.root / f"parts/{part}.py").touch()
         self.source = timeline.ROOT
         (self.root / "voice_lines.json").write_bytes(
@@ -98,6 +98,58 @@ class TimelineTest(unittest.TestCase):
         fitted = timeline.load_shots("p03", fit=True)
         self.assertNotEqual(shots[3].timing, fitted[3].timing)
         self.assertEqual(shots[:3] + shots[4:], fitted[:3] + fitted[4:])
+
+    def test_chapter_four(self):
+        timeline.voice_json("p04")
+        data = json.loads((self.root / "voice_lines_p04.json").read_text())
+        previous = json.loads((self.source / "voice_lines_p03.json").read_text())
+        self.assertEqual(data["voices"], previous["voices"])
+        self.assertEqual(data["model"], "gemini-3.1-flash-tts-preview")
+        lines = data["lines"]
+        self.assertEqual(
+            {x["who"] for x in lines},
+            {"N", "あなた", "先生", "まどか", "男子A", "大地"},
+        )
+        source = (self.source / "SCRIPT_p04.md").read_text().splitlines()
+        original = [
+            row.split("：", 1)
+            for row in source
+            if row.partition("：")[0] in data["voices"]
+        ]
+
+        def dialogue(rows):
+            return [
+                (key, "".join(text for _, text in group))
+                for key, group in groupby(rows, lambda item: item[0])
+            ]
+
+        self.assertEqual(
+            dialogue(original), dialogue((x["who"], x["text"]) for x in lines)
+        )
+        say = "".join(x["say"] for x in lines)
+        self.assertNotRegex(say, r"\d")
+        for word in ("ひゃく", "ひとり", "さんばい"):
+            self.assertIn(word, say)
+        shots = timeline.load_shots("p04", fit=True)
+        self.assertEqual(shots, timeline.load_shots("p04"))
+        self.assertEqual(
+            [x["id"] for x in lines], [c[0] for s in shots for c in s.lines()]
+        )
+        self.assertTrue(300 <= sum(s.seconds for s in shots) <= 320)
+        montage = {r[0] for _, group in timeline.script("p04").DAYS for r in group}
+        for s in shots:
+            self.assertTrue(2 <= s.seconds <= (3 if s.fx in montage else 6), s.name)
+            self.assertTrue(s.frames % 2 == 0)
+            self.assertTrue(all(0 <= at < s.seconds for at, _ in s.sounds))
+            self.assertTrue(
+                all(0 <= start < end <= s.seconds for start, end, *_ in s.captions)
+            )
+        with wave.open(str(self.root / lines[0]["out"]), "wb") as stream:
+            stream.setparams((1, 2, 24000, 0, "NONE", ""))
+            stream.writeframes(bytes(24000 * 2))
+        fitted = timeline.load_shots("p04", fit=True)
+        self.assertNotEqual(fitted[0].timing, shots[0].timing)
+        self.assertEqual(fitted[1:], shots[1:])
 
     def test_fit(self):
         before = timeline.load_shots("p02")

@@ -568,7 +568,11 @@ def thump(im, dt):
 
 
 def evening_phone(s, t, u):
-    im = gradient(HD, (128, 74, 112), (255, 180, 105)).copy()
+    night = s.fx == "screen4"
+    colors = (
+        ((32, 31, 79), (72, 81, 153)) if night else ((128, 74, 112), (255, 180, 105))
+    )
+    im = gradient(HD, *colors).copy()
     d = ImageDraw.Draw(im, "RGBA")
     for j in range(24):
         x = (j * 733 + 18 * t) % 2120 - 100
@@ -580,7 +584,7 @@ def evening_phone(s, t, u):
     d.rounded_rectangle((x - 506, y, x + 506, 1500), 114, "#17192c", "#98a4c5", 10)
     d.rounded_rectangle((x - 465, y + 40, x + 465, 1500), 82, "#413a72")
     d.rounded_rectangle((x - 94, y + 53, x + 94, y + 96), 23, "#17192c")
-    label(d, x - 308, y + 88, "17:26", 35, "#f8f9ff")
+    label(d, x - 308, y + 88, "22:14" if night else "17:26", 35, "#f8f9ff")
     for i in range(4):
         p = x + 255 + 16 * i
         d.rounded_rectangle((p, y + 93 - i * 7, p + 9, y + 106), 3, "white")
@@ -748,7 +752,11 @@ def picture(s, n, preview=False):
                 "gain",
             )
             im = src.resize(HD, Image.Resampling.BICUBIC) if preview and not native else src.copy()
-    if s.part == "p03":
+    if s.part == "p04":
+        import committee_fx
+
+        im = committee_fx.picture(im, s, t, u, track)
+    elif s.part == "p03":
         im = chapter_three(im, s, t, u, track)
     elif s.part != "p01":
         school_fx(im, s, t, u, track)
@@ -890,6 +898,7 @@ def chapter_music(shots, music, tone):
 
 def mix_audio(path, shots):
     school = shots[0].part != "p01"
+    committee = shots[0].part == "p04"
     chapter = shots[0].part == "p03"
     length = sum(s.frames for s in shots) * SR // FPS
     picture_end = length / SR
@@ -958,7 +967,9 @@ def mix_audio(path, shots):
         else sum(s.seconds for s in shots[: next(i for i, s in enumerate(shots) if s.fx == "pop")])
     )
     for i, start in enumerate(
-        () if chapter else np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
+        ()
+        if chapter or committee
+        else np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
     ):
         chord = [
             (50, 57, 62, 65, 69),
@@ -984,13 +995,20 @@ def mix_audio(path, shots):
             if i % 16 in (7, 10, 11, 13):
                 key = chord[(i // 16 + i) % 3 + 2]
                 tone(music, start + 0.033, note(key + 12), 0.33, 0.03, 6, slide=-14)
-    if chapter:
+    if committee:
+        import committee_audio
+
+        committee_audio.score(shots, music, effects, tone, put, rng)
+    elif chapter:
         chapter_music(shots, music, tone)
     elif school:
         for key in (53, 60, 64, 69, 79):
             tone(music, picture_end - 1, note(key), 2, 0.046, 1.16, attack=0.069)
 
     def effect(start, name):
+        if committee and name in ("page", "puff", "crowd", "chair"):
+            committee_audio.effect(name, start, effects, tone, put, rng)
+            return
         if name == "fanfare":
             for i, key in enumerate((41, 48, 53, 60, 65, 69, 72, 76, 84)):
                 tone(

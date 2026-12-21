@@ -1,29 +1,29 @@
 {
-  "reverseLampOff": 52.06666666666667,
-  "incidentReverseOn": 35.2,
-  "incidentReverseOff": 39.46666666666667,
+  "reverseLampOff": 52.03333333333333,
+  "incidentReverseOn": 35.166666666666664,
+  "incidentReverseOff": 39.4,
   "headlightChanges": [
     [
-      37.233333333333334,
+      37.2,
       true
     ],
     [
-      37.46666666666667,
+      37.43333333333333,
       false
     ],
     [
-      37.7,
+      37.666666666666664,
       true
     ],
     [
-      37.96666666666667,
+      37.9,
       false
     ]
   ],
-  "leftTurnAmberFrames": 17,
+  "leftTurnAmberFrames": 18,
   "minimumStorefrontPixels270x480": {
-    "shop": 7866,
-    "same": 6045
+    "shop": 7977,
+    "same": 6056
   },
   "duration": 58.8,
   "frames": 1764,
@@ -34,13 +34,13 @@
   "meanCutSec": 1.1308,
   "firstVoice": 0.2,
   "firstSubtitle": 0.2,
-  "maxBlankSec": 0.7333333333333333,
-  "wrapGapSec": 0.9333333333333333,
+  "maxBlankSec": 0.8,
+  "wrapGapSec": 1.0,
   "longestCardSec": 2.433333333333333,
   "longestTalkSec": 2.433333333333333,
-  "voiceEnd": 57.45,
-  "tailSec": 1.35,
-  "loopShotSec": 58.333333333333336,
+  "voiceEnd": 57.4,
+  "tailSec": 1.4,
+  "loopShotSec": 58.3,
   "dialogueGapsSec": [
     0.24,
     0.24,
@@ -53,77 +53,77 @@
     0.24
   ],
   "LUFS": -14.0,
-  "truePeakDbTP": -2.6,
+  "truePeakDbTP": -2.5,
   "silenceCount45dB250ms": 0,
   "cardFrames": {
-    "talk1_a": 61,
-    "talk1_b": 72,
+    "talk1_a": 53,
+    "talk1_b": 73,
     "talk2_a": 29,
     "talk2_b": 55,
     "note3": 67,
     "talk4": 58,
-    "talk5": 47,
-    "note6": 27,
-    "talk7": 59,
-    "talk8": 28,
+    "talk5": 48,
+    "note6": 28,
+    "talk7": 60,
+    "talk8": 29,
     "talk9": 64,
     "talk10": 57,
     "note11a": 71,
-    "note11b": 52,
+    "note11b": 53,
     "talk12": 42,
-    "note13": 52,
-    "talk14_a": 50,
-    "talk14_b": 40,
+    "note13": 51,
+    "talk14_a": 49,
+    "talk14_b": 41,
     "talk14b_a": 29,
     "talk14b_b": 32,
-    "note14n": 48,
-    "note14p": 42,
-    "talk14c_a": 18,
-    "talk14c_b": 47,
+    "note14n": 47,
+    "note14p": 43,
+    "talk14c_a": 19,
+    "talk14c_b": 46,
     "note17a": 54,
-    "talk17b": 47,
+    "talk17b": 46,
     "talk17c_a": 73,
-    "talk17c_b": 36,
-    "talk18a": 34,
-    "note18b": 67,
+    "talk17c_b": 35,
+    "talk18a": 35,
+    "note18b": 66,
     "talk18c": 61,
-    "talk19_a": 62,
-    "talk19_b": 55
+    "talk19_a": 63,
+    "talk19_b": 54
   },
-  "captionMaxMeanError": 5.85,
+  "captionMaxMeanError": 5.9,
   "waveCorrelations": [
-    0.9804,
-    0.97,
-    0.995,
+    0.9883,
+    0.9712,
+    0.9951,
     0.9863,
-    0.9793,
-    0.9961,
-    0.988,
-    0.9974,
-    0.9842,
-    0.9744,
-    0.9957,
-    0.9736,
-    0.978,
-    0.9942,
-    0.9845,
+    0.9807,
+    0.9962,
+    0.9878,
+    0.9975,
+    0.9849,
+    0.9745,
     0.9959,
-    0.9848
+    0.9708,
+    0.9771,
+    0.9941,
+    0.9843,
+    0.9957,
+    0.9844
   ],
   "resultFrames": 72,
-  "resultStart": 55.92,
-  "loopFromVoiceEnd": 0.883,
+  "resultStart": 55.870000000000005,
+  "loopFromVoiceEnd": 0.9,
   "stage": {
     "fps": 30,
     "count": 1764,
-    "stop": 14.45179775280899,
-    "hornSec": 13.94,
+    "stop": 14.40179775280899,
+    "hornSec": 13.89,
     "hornCount": 1,
     "noseGapM": 0.6959998130798333,
     "hazardFrames": 0,
     "reverseFrames": 348,
     "reverseWithIndicator": 0,
-    "guideGapM": 2.035134023299576,
+    "guideGapM": 2.042497916470438,
     "guidePoint": [
       -3.76,
       0.13,
@@ -131,6 +131,8 @@
     ],
     "guideOcclusions": [],
     "bikeCrossing": [
+      43.03333333333333,
+      43.06666666666667,
       43.1,
       43.13333333333333,
       43.166666666666664,
@@ -159,63 +161,61 @@
       43.93333333333333,
       43.96666666666667,
       44,
-      44.03333333333333,
-      44.06666666666667,
-      44.1
+      44.03333333333333
     ],
     "waitingDriftM": 0,
     "intrusionM": 0.9989094734191877,
     "whiteStopGapM": 3.411940541267395,
-    "whiteStopSec": 38.63333333333333,
-    "whitePassSec": 42.3,
+    "whiteStopSec": 38.6,
+    "whitePassSec": 42.233333333333334,
     "whiteFlashStarts": [
-      37.233333333333334,
-      37.7
+      37.2,
+      37.666666666666664
     ],
     "sedanDriftM": 0,
     "reverseChanges": [
       [
-        23.733333333333334,
+        23.7,
         true
       ],
       [
-        28.333333333333332,
+        28.3,
         false
       ],
       [
-        35.2,
+        35.166666666666664,
         true
       ],
       [
-        39.46666666666667,
+        39.4,
         false
       ],
       [
-        49.333333333333336,
+        49.266666666666666,
         true
       ],
       [
-        52.06666666666667,
+        52.03333333333333,
         false
       ]
     ],
-    "vanToTrafficM": 1.1614527628251108,
+    "vanToTrafficM": 1.1619354035288425,
     "turnLights": {
       "avenue": 18,
-      "legal": 26
+      "legal": 27
     },
     "closed": [
-      989,
+      993,
       1670,
       1764
     ],
     "talk": [
-      775,
+      771,
       94,
       0
     ]
   },
-  "contactFrames": 454,
+  "contactFrames": 443,
   "checkedVideoTimestamps": 1764,
   "consecutiveDuplicateFrames": []
 }

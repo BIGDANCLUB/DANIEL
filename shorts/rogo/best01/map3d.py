@@ -25,8 +25,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 cv.setNumThreads(2)
 ROOT = Path(__file__).resolve().parent
-WORK = ROOT.parents[2] / "_work/best01_map"
+WORK = ROOT.parents[2] / "_work/best01_motion"
+# 既存のタイルを読み、新規の取得分だけ作業フォルダに置く。
 CACHE = WORK / "tiles"
+SAVED = ROOT.parents[2] / "_work/best01_map/tiles"
 SPOTS = sorted(json.loads((ROOT / "spots.json").read_text()), key=lambda s: -s["rank"])
 IDS = ["MAP00_japan", *(s["id"] for s in SPOTS), "MAP00_ending"]
 SOURCE = "地図：国土地理院（地理院タイル）を加工して作成"
@@ -82,7 +84,10 @@ def tiles(j, z):
 
 
 def path_for(layer, z, x, y):
-    return CACHE / layer / str(z) / str(x) / f"{y}.{'png' if layer != PHOTO else 'jpg'}"
+    key = Path(layer) / str(z) / str(x) / f"{y}.{'png' if layer != PHOTO else 'jpg'}"
+    if (SAVED / key).exists() or (SAVED / key).with_suffix(".404").exists():
+        return SAVED / key
+    return CACHE / key
 
 
 def prepare(indices):
@@ -603,6 +608,14 @@ def national(k):
     return np.array([111.5, 50.9]), 25.2 - 1.65 * k, -21 + 7 * k, 54 - 6 * k
 
 
+def cruise(t, ramp=0.20):
+    """短尺の上昇と降下は、始めと終わりに加減速し、中央の最高速を抑える。"""
+    u = min(1., max(0., t))
+    a = min(u, 1-u)
+    v = (a*a/(2*ramp) if a < ramp else a-ramp/2) / (1-ramp)
+    return v if u <= 0.5 else 1-v
+
+
 def camera(i, t):
     """注視地点・斜距離・方位・俯角。各カットの終点を次の始点とする。"""
     if i == 0:
@@ -610,29 +623,34 @@ def camera(i, t):
     if i == 11:
         p, d, yaw, angle = landing(9)
         q, e, b, c = national(0.55)
-        u = smooth(t / 0.67)
+        u = cruise(t / 0.83, 0.16)
         return (
-            mix(p, q, smooth((t - 0.37) / 0.29)),
+            mix(p, q, smooth((t - 0.50) / 0.33)),
             d * (e / d) ** u,
             mix(yaw, b, u),
-            mix(angle, c, u) + 16 * math.sin(math.pi * u),
+            mix(angle, c, u) + 10 * math.sin(math.pi * u),
         )
     p, d, yaw, angle = national(1) if i == 1 else landing(i - 2)
     # 最後の約半分は地上約730〜480m。速度をつないで、ゆっくりピンの周囲を回る。
-    k = smooth((t - 0.47) / 0.53)
+    # 箱根から軽井沢は方位の変化も大きい。上空と低空の両方で急旋回を避ける。
+    k = cruise((t - 0.51) / 0.49) if i == 8 else smooth((t - 0.47) / 0.53)
     q, e, b, c = landing(i - 1, k)
     arc = ORBIT[i - 1][1] * k
     b = yaw + (b - arc - yaw + 180) % 360 - 180
     rise = smooth(t / 0.235)
     fly = smooth((t - 0.175) / 0.16)
     drop = smooth((t - 0.27) / 0.26)
+    turn = smooth(t / 0.48)
+    if i == 8:
+        rise, fly, drop = cruise(t / 0.25), smooth((t - 0.18) / 0.17), cruise((t - 0.28) / 0.28)
+        turn = cruise(t / 0.54)
     if i == 1:
         fly = smooth(t / 0.27)
         drop = smooth(t / 0.53)
     apex = d if i == 1 else np.linalg.norm(p - q) * 1.35 + 0.34
     distance = d * (apex / d) ** rise * (e / apex) ** drop
     tilt = mix(mix(angle, 61, rise), c, drop)
-    return mix(p, q, fly), distance, mix(yaw, b, smooth(t / 0.48)) + arc, tilt
+    return mix(p, q, fly), distance, mix(yaw, b, turn) + arc, tilt
 
 
 def font(size, weight="Bold"):
@@ -681,7 +699,7 @@ def over(frame, stamp, x, y, opacity=1.0):
 
 
 @lru_cache(32)
-def light(size, column):
+def light(size, column, length=175):
     # 遠景は点、到着時は赤い光柱。足元の楕円は地表の目印。
     w, h = (80, 245) if column else (38, 38)
     y, x = np.indices((h + w, 2 * w), dtype="f")
@@ -695,7 +713,6 @@ def light(size, column):
         out[:, :, 3:] = out[:, :, 3:] * (1 - a) + a
 
     if column:
-        length = 175
         r = np.hypot(x, y * 2.8)
         paint(np.exp(-((r / 46) ** 2)) * 0.55, (26, 60, 252))
         paint((2 - abs(r - 48)) * 0.45, (155, 227, 255))
@@ -726,7 +743,7 @@ def light(size, column):
 
 def decorate(frame, i, t, point, d, yaw, pitch, g, unit, cx, cy, focal):
     if i in (0, 11) or (i == 1 and t < 0.045):
-        alpha = 1 if not i else (1 - smooth(t / 0.045) if i == 1 else smooth((t - 0.59) / 0.08))
+        alpha = 1 if not i else (1 - smooth(t / 0.045) if i == 1 else smooth((t - 0.74) / 0.09))
         if alpha:
             for j, p in enumerate(POINTS):
                 x, y = p - point
@@ -736,7 +753,7 @@ def decorate(frame, i, t, point, d, yaw, pitch, g, unit, cx, cy, focal):
                 m = focal / (d + forward * math.cos(pitch) - h * math.sin(pitch))
                 a, b = cx + right * m, cy - (forward * math.sin(pitch) + h * math.cos(pitch)) * m
                 # 結びは最後のコマで10点が同時に最も明るくなる。
-                phase = t * 6 - j * 0.05 if i == 0 else (t - 1) * 4
+                phase = t * 3 - j * 0.05 if i == 0 else (t - 1) * 2
                 glow, w, r = light(round(4 + 4 * math.cos(2 * math.pi * phase)), False)
                 if w < a < W * 0.7 - 10 and r < b < H - w:
                     mat = np.float32([[1, 0, a - int(a)], [0, 1, b - int(b)]])
@@ -745,10 +762,12 @@ def decorate(frame, i, t, point, d, yaw, pitch, g, unit, cx, cy, focal):
     if 1 <= i <= 10:
         alpha = smooth((t - 0.38) / 0.10)
         if alpha:
-            glow, w, r = light(0, True)
+            # 指宿は長い列車案内の字幕に先端が隠れる。地表の位置は保つ。
+            glow, w, r = light(0, True, length=125 if IDS[i] == "MAP06_ibusuki" else 175)
             over(frame, glow, round(cx) - w, round(cy) - r, alpha)
-        if t > 0.025:
-            over(frame, plaque(i), 93, 858, smooth((t - 0.025) / 0.06))
+        # 全経路で目的地の真上に到着し、ピンが点灯した後に順位札を出す。
+        if t > 0.50:
+            over(frame, plaque(i), 93, 858, smooth((t - 0.50) / 0.06))
     over(frame, plaque(0), W - 638, 978)
 
 
@@ -882,7 +901,7 @@ def encode(i, seconds=None):
         ) as movie:
             v = movie.add_stream("libx264", rate=FPS)
             v.width, v.height, v.pix_fmt = W, H, "yuv420p"
-            rate = min(15500, int(186000 * FPS / n))
+            rate = min(15500, int(77000 / (n / FPS + 0.5)))
             v.options = {
                 "preset": "veryfast",
                 "crf": "18",
@@ -899,17 +918,17 @@ def encode(i, seconds=None):
                 movie.mux(v.encode(frame))
             movie.mux(v.encode())
         size = path.stat().st_size
-        if size > 25_000_000:
+        if size > 10_000_000:
             raise ValueError(f"{name} {size} bytes")
         review(path, n, still, name)
         path.replace(ROOT / "clips" / f"{name}.mp4")
-        still.replace(ROOT / "images" / f"{name}.png")
+        still.replace(WORK / f"{name}.png")
         print(name, n, size, f"{time.monotonic() - start:.1f}s", flush=True)
 
 
 def preview():
     # 語りの尺を変更して一部だけ再作成したときも、最新の最終コマから並べる。
-    paths = [ROOT / "images" / f"{name}.png" for name in [*IDS[1:-1], IDS[0], IDS[-1]]]
+    paths = [WORK / f"{name}.png" for name in [*IDS[1:-1], IDS[0], IDS[-1]]]
     if not all(p.exists() for p in paths):
         return
     sheet = np.full((6 * 360 + 7 * 8, 2 * 640 + 3 * 8, 3), (45, 28, 15), np.uint8)
@@ -936,7 +955,7 @@ def main():
         if name not in IDS:
             parser.error(f"不明なID {name}")
     indices = [IDS.index(s) for s in args.ids or IDS]
-    for path in [WORK, ROOT / "clips", ROOT / "images"]:
+    for path in [WORK, ROOT / "clips"]:
         path.mkdir(parents=True, exist_ok=True)
     if not args.offline:
         prepare(sorted({j for i in indices for j in (i - 2, i - 1) if 0 <= j < 10}))

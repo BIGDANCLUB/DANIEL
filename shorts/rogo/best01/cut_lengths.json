@@ -1,0 +1,286 @@
+{
+ "MAP00_japan": {
+  "first_start": 0.0,
+  "longest_sec": 10.58
+ },
+ "INTRO_couple": {
+  "first_start": 10.83,
+  "longest_sec": 61.58
+ },
+ "MAP10_nikko": {
+  "first_start": 72.66,
+  "longest_sec": 15.46
+ },
+ "P10a_toshogu": {
+  "first_start": 88.37,
+  "longest_sec": 18.95
+ },
+ "P10b_chuzenji": {
+  "first_start": 107.57,
+  "longest_sec": 11.15
+ },
+ "P10c_yuba": {
+  "first_start": 118.97,
+  "longest_sec": 8.79
+ },
+ "P10d_kirifuri": {
+  "first_start": 128.01,
+  "longest_sec": 19.31
+ },
+ "MAP09_hakodate": {
+  "first_start": 186.83,
+  "longest_sec": 20.51
+ },
+ "P09a_morning_market": {
+  "first_start": 207.59,
+  "longest_sec": 6.29
+ },
+ "P09b_night_view": {
+  "first_start": 214.13,
+  "longest_sec": 21.05
+ },
+ "P09e_goryokaku": {
+  "first_start": 235.43,
+  "longest_sec": 10.05
+ },
+ "P09c_yunokawa": {
+  "first_start": 245.73,
+  "longest_sec": 5.87
+ },
+ "P09d_tram": {
+  "first_start": 251.85,
+  "longest_sec": 14.24
+ },
+ "MAP08_ise": {
+  "first_start": 298.71,
+  "longest_sec": 18.62
+ },
+ "P08a_naiku": {
+  "first_start": 317.58,
+  "longest_sec": 8.44
+ },
+ "S08_ujibashi": {
+  "first_start": 326.27,
+  "longest_sec": 5.96
+ },
+ "P08b_okage": {
+  "first_start": 332.48,
+  "longest_sec": 4.4
+ },
+ "P08c_kashikojima": {
+  "first_start": 337.13,
+  "longest_sec": 7.63
+ },
+ "S08_iseebi": {
+  "first_start": 345.01,
+  "longest_sec": 4.05
+ },
+ "P08d_gekuu": {
+  "first_start": 349.31,
+  "longest_sec": 11.74
+ },
+ "S08_ago_bay": {
+  "first_start": 361.3,
+  "longest_sec": 5.53
+ },
+ "MAP07_matsue": {
+  "first_start": 400.71,
+  "longest_sec": 17.39
+ },
+ "P07a_horikawa": {
+  "first_start": 418.35,
+  "longest_sec": 5.29
+ },
+ "S07_matsue_castle": {
+  "first_start": 423.89,
+  "longest_sec": 10.81
+ },
+ "P07b_shinjiko": {
+  "first_start": 434.95,
+  "longest_sec": 6.96
+ },
+ "P07c_izumo": {
+  "first_start": 442.16,
+  "longest_sec": 7.59
+ },
+ "P07d_soba": {
+  "first_start": 450.0,
+  "longest_sec": 7.5
+ },
+ "S07_izumo_taisha": {
+  "first_start": 457.75,
+  "longest_sec": 9.11
+ },
+ "MAP06_ibusuki": {
+  "first_start": 500.47,
+  "longest_sec": 20.74
+ },
+ "P06a_tamatebako": {
+  "first_start": 521.46,
+  "longest_sec": 8.78
+ },
+ "P06b_sunamushi": {
+  "first_start": 530.49,
+  "longest_sec": 8.96
+ },
+ "P06c_kaimon": {
+  "first_start": 539.7,
+  "longest_sec": 8.2
+ },
+ "P06d_kurobuta": {
+  "first_start": 548.15,
+  "longest_sec": 4.16
+ },
+ "S06_nagasakibana": {
+  "first_start": 552.56,
+  "longest_sec": 8.4
+ },
+ "MAP05_dogo": {
+  "first_start": 590.73,
+  "longest_sec": 22.49
+ },
+ "P05a_honkan": {
+  "first_start": 613.47,
+  "longest_sec": 7.49
+ },
+ "P05b_botchan": {
+  "first_start": 621.21,
+  "longest_sec": 10.19
+ },
+ "P05c_shopping": {
+  "first_start": 631.65,
+  "longest_sec": 6.79
+ },
+ "P05d_tart": {
+  "first_start": 638.69,
+  "longest_sec": 6.67
+ },
+ "S05_honkan_night": {
+  "first_start": 645.61,
+  "longest_sec": 6.11
+ },
+ "MAP04_hakone": {
+  "first_start": 684.1,
+  "longest_sec": 20.6
+ },
+ "P04a_tozan": {
+  "first_start": 704.95,
+  "longest_sec": 7.52
+ },
+ "P04b_owakudani": {
+  "first_start": 712.72,
+  "longest_sec": 8.13
+ },
+ "S04_owakudani": {
+  "first_start": 721.1,
+  "longest_sec": 17.31
+ },
+ "P04c_ashinoko": {
+  "first_start": 738.66,
+  "longest_sec": 2.07
+ },
+ "S04_hakone_jinja": {
+  "first_start": 740.98,
+  "longest_sec": 2.46
+ },
+ "P04d_museum": {
+  "first_start": 743.69,
+  "longest_sec": 12.91
+ },
+ "S04_yumoto": {
+  "first_start": 756.85,
+  "longest_sec": 4.91
+ },
+ "MAP03_karuizawa": {
+  "first_start": 792.28,
+  "longest_sec": 9.49
+ },
+ "P03a_kumoba": {
+  "first_start": 802.02,
+  "longest_sec": 14.91
+ },
+ "P03b_ginza": {
+  "first_start": 817.18,
+  "longest_sec": 5.21
+ },
+ "P03c_autumn": {
+  "first_start": 822.64,
+  "longest_sec": 6.95
+ },
+ "P03d_church": {
+  "first_start": 829.84,
+  "longest_sec": 9.45
+ },
+ "S03_lawn_outlet": {
+  "first_start": 839.54,
+  "longest_sec": 7.5
+ },
+ "MAP02_yufuin": {
+  "first_start": 879.44,
+  "longest_sec": 28.01
+ },
+ "P02a_kinrinko": {
+  "first_start": 907.7,
+  "longest_sec": 5.42
+ },
+ "P02b_beppu_jigoku": {
+  "first_start": 913.37,
+  "longest_sec": 4.97
+ },
+ "S02_jigokumushi": {
+  "first_start": 918.59,
+  "longest_sec": 4.56
+ },
+ "P02c_ryokan": {
+  "first_start": 923.4,
+  "longest_sec": 6.96
+ },
+ "P02d_toriten": {
+  "first_start": 930.61,
+  "longest_sec": 6.44
+ },
+ "S02_yufudake": {
+  "first_start": 937.3,
+  "longest_sec": 8.05
+ },
+ "MAP01_kanazawa": {
+  "first_start": 982.44,
+  "longest_sec": 16.68
+ },
+ "P01a_kenrokuen": {
+  "first_start": 999.37,
+  "longest_sec": 11.26
+ },
+ "P01b_omicho": {
+  "first_start": 1010.88,
+  "longest_sec": 6.29
+ },
+ "P01c_higashi": {
+  "first_start": 1017.42,
+  "longest_sec": 3.89
+ },
+ "S01_tsuzumimon": {
+  "first_start": 1021.56,
+  "longest_sec": 7.88
+ },
+ "S01_yamashiro": {
+  "first_start": 1029.69,
+  "longest_sec": 5.99
+ },
+ "P01d_kaga": {
+  "first_start": 1035.93,
+  "longest_sec": 3.98
+ },
+ "S01_yukizuri": {
+  "first_start": 1040.16,
+  "longest_sec": 6.15
+ },
+ "MAP00_ending": {
+  "first_start": 1080.66,
+  "longest_sec": 3.63
+ },
+ "OUTRO_couple": {
+  "first_start": 1084.54,
+  "longest_sec": 34.18
+ }
+}

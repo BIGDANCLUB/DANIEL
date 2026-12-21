@@ -1,0 +1,222 @@
+[
+ {
+  "n": "01",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "後ろの車、近すぎ…",
+  "tone": "不安そうに、ミラーを見ながら独り言",
+  "file": "lines/01_minase.wav",
+  "sec": 1.91
+ },
+ {
+  "n": "02",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "おっそ！早くどいてよ！",
+  "tone": "いらいらして吐き捨てる",
+  "file": "lines/02_kirara.wav",
+  "sec": 2.38
+ },
+ {
+  "n": "04",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ちんたら走ってんじゃないよ！",
+  "tone": "窓ごしににらんで、どなる",
+  "file": "lines/04_kirara.wav",
+  "sec": 1.86
+ },
+ {
+  "n": "06",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "きゃっ…！",
+  "tone": "急ブレーキで本気でおどろいた悲鳴。0.7秒以上、はっきり",
+  "file": "lines/06_minase.wav",
+  "sec": 0.931
+ },
+ {
+  "n": "07",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ちょっと！降りなさいよ！",
+  "tone": "車から降りて、けんか腰で大声",
+  "file": "lines/07_kirara.wav",
+  "sec": 1.62
+ },
+ {
+  "n": "08",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ドア、ロック…！",
+  "tone": "あせって、自分に言い聞かせる小声",
+  "file": "lines/08_minase.wav",
+  "sec": 1.15
+ },
+ {
+  "n": "09a",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "こっちは子供が乗ってんのに！",
+  "tone": "逆ギレして、早口でまくしたてる",
+  "file": "lines/09a_kirara.wav",
+  "sec": 1.74
+ },
+ {
+  "n": "09b",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "危ない運転しないでよ！",
+  "tone": "さらに声を張って、相手のせいにする",
+  "file": "lines/09b_kirara.wav",
+  "sec": 1.53
+ },
+ {
+  "n": "10",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "え…私！？",
+  "tone": "目をまるくして、あっけにとられる",
+  "file": "lines/10_minase.wav",
+  "sec": 1.93
+ },
+ {
+  "n": "11a",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "車を止められました！",
+  "tone": "110番で、ふるえながらもはっきり",
+  "file": "lines/11a_minase.wav",
+  "sec": 1.82
+ },
+ {
+  "n": "11b",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あおば公園の前です",
+  "tone": "落ち着こうとしながら、はっきり",
+  "file": "lines/11b_minase.wav",
+  "sec": 1.33
+ },
+ {
+  "n": "14a",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "おまわりさん！",
+  "tone": "警察官に詰め寄って、かん高く",
+  "file": "lines/14a_kirara.wav",
+  "sec": 0.81
+ },
+ {
+  "n": "14b",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "こっちは子供が乗ってんの！",
+  "tone": "被害者ぶって、まくしたてる",
+  "file": "lines/14b_kirara.wav",
+  "sec": 1.59
+ },
+ {
+  "n": "15",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "悪いのは向こう！",
+  "tone": "指さして、きっぱり逆ギレ",
+  "file": "lines/15_kirara.wav",
+  "sec": 0.99
+ },
+ {
+  "n": "16",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "映像、見せてもらえますか？",
+  "tone": "落ち着いて、ていねいに",
+  "file": "lines/16_police.wav",
+  "sec": 2.14
+ },
+ {
+  "n": "18a",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "前に入って、止まってますね",
+  "tone": "淡々と、事実だけを確かめる",
+  "file": "lines/18a_police.wav",
+  "sec": 2.43
+ },
+ {
+  "n": "18b",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "どうして止まったんですか？",
+  "tone": "静かに、ていねいにたずねる",
+  "file": "lines/18b_police.wav",
+  "sec": 1.63
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "は？子供が泣いたらどうすんの！？",
+  "tone": "見下して、ヒステリックに",
+  "file": "lines/19_kirara.wav",
+  "sec": 2.4
+ },
+ {
+  "n": "20",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "だいたい、あの子がトロいから！",
+  "tone": "相手のせいにして、まくしたてる",
+  "file": "lines/20_kirara.wav",
+  "sec": 1.66
+ },
+ {
+  "n": "21",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あの、止まった理由を…",
+  "tone": "ひと息ついて、あきれ気味に聞き直す",
+  "file": "lines/21_police.wav",
+  "sec": 2.17
+ },
+ {
+  "n": "22a",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "聞いてんの！？",
+  "tone": "さえぎって、かん高く",
+  "file": "lines/22a_kirara.wav",
+  "sec": 0.72
+ },
+ {
+  "n": "22b",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "こっちは子供が…",
+  "tone": "まだ言い続けるが、だんだん声が小さくなる",
+  "file": "lines/22b_kirara.wav",
+  "sec": 1.03
+ }
+]

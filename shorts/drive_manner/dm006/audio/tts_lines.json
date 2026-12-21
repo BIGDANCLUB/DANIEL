@@ -1,0 +1,154 @@
+{
+ "model": "gemini-2.5-pro-preview-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の一般道。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "minase": {
+   "gemini": "Leda",
+   "style": "# AUDIO PROFILE\n19歳の日本人女子大生。アニメのヒロインを演じる声優のような、高めで澄んだ、かわいい声。まっすぐで正義感がある。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  },
+  "kirara": {
+   "gemini": "Zephyr",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  }
+ },
+ "lines": [
+  {
+   "who": "minase",
+   "say": "後ろの車、近すぎ…",
+   "tone": "不安そうに、ミラーを見ながら独り言",
+   "out": "lines/01_minase.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして吐き捨てる",
+   "out": "lines/02_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "ちんたら走ってんじゃないよ！",
+   "tone": "窓ごしににらんで、どなる",
+   "out": "lines/04_kirara.wav"
+  },
+  {
+   "who": "minase",
+   "say": "きゃあっ…！",
+   "tone": "急ブレーキで本気でおどろいた悲鳴。0.7秒以上、はっきり",
+   "out": "lines/06_minase.wav",
+   "text": "きゃっ…！"
+  },
+  {
+   "who": "kirara",
+   "say": "ちょっと！降りなさいよ！",
+   "tone": "車から降りて、けんか腰で大声",
+   "out": "lines/07_kirara.wav"
+  },
+  {
+   "who": "minase",
+   "say": "ドア、ロック…！",
+   "tone": "あせって、自分に言い聞かせる小声",
+   "out": "lines/08_minase.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "こっちは子供が乗ってんのに！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/09a_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "危ない運転しないでよ！",
+   "tone": "さらに声を張って、相手のせいにする",
+   "out": "lines/09b_kirara.wav"
+  },
+  {
+   "who": "minase",
+   "say": "え…私！？",
+   "tone": "目をまるくして、あっけにとられる",
+   "out": "lines/10_minase.wav"
+  },
+  {
+   "who": "minase",
+   "say": "車を止められました！",
+   "tone": "110番で、ふるえながらもはっきり",
+   "out": "lines/11a_minase.wav"
+  },
+  {
+   "who": "minase",
+   "say": "あおば公園の前です",
+   "tone": "落ち着こうとしながら、はっきり",
+   "out": "lines/11b_minase.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "おまわりさん！",
+   "tone": "警察官に詰め寄って、かん高く",
+   "out": "lines/14a_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "こっちは子供が乗ってんの！",
+   "tone": "被害者ぶって、まくしたてる",
+   "out": "lines/14b_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "悪いのは向こう！",
+   "tone": "指さして、きっぱり逆ギレ",
+   "out": "lines/15_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "映像、見せてもらえますか？",
+   "tone": "落ち着いて、ていねいに",
+   "out": "lines/16_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "前に入って、止まってますね",
+   "tone": "淡々と、事実だけを確かめる",
+   "out": "lines/18a_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "どうして止まったんですか？",
+   "tone": "静かに、ていねいにたずねる",
+   "out": "lines/18b_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/19_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "だいたい、あの子がトロいから！",
+   "tone": "相手のせいにして、まくしたてる",
+   "out": "lines/20_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "あの、止まった理由を…",
+   "tone": "ひと息ついて、あきれ気味に聞き直す",
+   "out": "lines/21_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "聞いてんの！？",
+   "tone": "さえぎって、かん高く",
+   "out": "lines/22a_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "こっちは子供が…",
+   "tone": "まだ言い続けるが、だんだん声が小さくなる",
+   "out": "lines/22b_kirara.wav"
+  }
+ ]
+}

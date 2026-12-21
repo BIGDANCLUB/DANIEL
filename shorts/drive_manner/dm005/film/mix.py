@@ -54,8 +54,9 @@ for name in [
     "monitor",
     "sweat",
     "despair",
-    "glasses",
-    "tremble",
+    "watch",
+    "resolve",
+    "startle",
     "recheck",
     "same",
     "relief",
@@ -197,7 +198,14 @@ cue("window", 0.01, "roll", 0.018, 0.85, pitch=1.21)
 cue("shock", 0.02, "air", 0.037, 0.42)
 cue("arrow", 0.1, "bird", 0.01, 0.23, pan=0.25)
 cue("mirror", 0, "relay", 0.045, 0.14)
-cue("glasses", 0.52, "relay", 0.025, 0.14, pitch=1.95)
+cue("engage", 0.3, "relay", 0.065, 0.14)
+cue("intrude", 0, "roll", 0.034)
+cue("flash", 0, "brake", 0.06, 1.41, pitch=0.82)
+cue("startle", 0.12, "air", 0.042, 0.4)
+cue("disengage", 0.33, "relay", 0.055, 0.14)
+cue("recover", 0, "engine", 0.019)
+cue("recover", 0, "roll", 0.032)
+cue("release", 0, "engine", 0.021)
 for name in ["flow", "last"]:
     cue(name, 0.01, "whoosh", 0.046, 1.03, pan=0.33)
     cue(name, 0.31, "roll", 0.035, 1.13, pan=-0.3)
@@ -207,16 +215,20 @@ cue("staff", 0.1, "bird", 0.013, 0.25, pan=-0.21)
 cue("staff", 0.37, "bird", 0.011, 0.22, pan=-0.24, pitch=0.88)
 cue("lamp", 0.33, "relay", 0.051, 0.15)
 cue("loop", 0.1, "roll", 0.012)
-for a in np.arange(shots["monitor"]["start"], shots["lamp"]["start"] + 0.10, 0.89):
+for a in np.concatenate(
+    [
+        np.arange(shots["monitor"]["start"], shots["flow"]["start"] - 0.18, 0.89),
+        np.arange(
+            shots["engage"]["start"] + 0.12, shots["disengage"]["start"] - 0.04, 0.89
+        ),
+        np.arange(shots["guide"]["start"] - 0.26, shots["lamp"]["start"] - 0.08, 0.89),
+    ]
+):
     name = next(key for key, s in shots.items() if s["start"] <= a < s["end"])
     clip(
         a,
         "reverse",
-        (
-            0.058
-            if name in ("monitor", "sweat", "tremble", "recheck", "despair")
-            else 0.021
-        ),
+        (0.058 if name in ("monitor", "startle", "recheck") else 0.021),
     )
 
 
@@ -263,7 +275,12 @@ params = ":".join(
     "measured_" + k + "=" + a["input_" + k] for k in ("i", "lra", "tp", "thresh")
 )
 b = normalize(
-    normalizer + ":" + params + ":offset=" + a["target_offset"] + ":linear=true"
+    normalizer
+    + ":"
+    + params
+    + ":offset="
+    + a["target_offset"]
+    + ":linear=true"
     # Safety limiter: keep true peak under -1 dBTP even when a take has a sharp transient.
     + ",alimiter=limit=0.7:attack=1:release=50:level=false:latency=1",
     ["-c:a", "pcm_s24le", str(P / "mix.wav")],

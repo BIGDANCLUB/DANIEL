@@ -1,234 +1,266 @@
 [
   {
     "n": 1,
-    "art": "talk1a",
+    "art": "talk1_a",
     "caption": "一方通行だけど、",
     "start": 0.2,
-    "end": 2.23,
+    "end": 1.94,
     "highlight": "近道"
   },
   {
     "n": 1,
-    "art": "talk1b",
+    "art": "talk1_b",
     "caption": "ここ抜けりゃ近道なんだよなぁ！",
-    "start": 2.23,
-    "end": 4.61,
+    "start": 1.94,
+    "end": 4.4,
     "highlight": "近道"
   },
   {
     "n": 2,
-    "art": "talk2a",
+    "art": "talk2_a",
     "caption": "標識？",
-    "start": 4.77,
-    "end": 5.74,
+    "start": 4.72,
+    "end": 5.69,
     "highlight": "標識"
   },
   {
     "n": 2,
-    "art": "talk2b",
+    "art": "talk2_b",
     "caption": "知らねぇよ",
-    "start": 5.74,
-    "end": 7.58,
+    "start": 5.69,
+    "end": 7.53,
     "highlight": "標識"
   },
   {
     "n": 3,
     "art": "note3",
     "caption": "一方通行を逆走",
-    "start": 7.81,
-    "end": 10.25,
+    "start": 7.61,
+    "end": 9.84,
     "highlight": ""
   },
   {
     "n": 4,
     "art": "talk4",
     "caption": "楽勝、楽勝",
-    "start": 10.57,
-    "end": 12.51,
+    "start": 9.99,
+    "end": 11.93,
     "highlight": "楽勝"
   },
   {
     "n": 5,
     "art": "talk5",
     "caption": "げっ…あの車…",
-    "start": 12.67,
-    "end": 14.26,
+    "start": 12.09,
+    "end": 13.68,
     "highlight": "あの車"
   },
   {
     "n": 6,
     "art": "note6",
     "caption": "プッ！",
-    "start": 14.47,
-    "end": 15.63,
+    "start": 13.89,
+    "end": 14.81,
     "highlight": ""
   },
   {
     "n": 7,
     "art": "talk7",
     "caption": "…また、あなたですか",
-    "start": 15.78,
-    "end": 17.76,
+    "start": 14.96,
+    "end": 16.94,
     "highlight": "また"
   },
   {
     "n": 8,
     "art": "talk8",
-    "caption": "ひっ…！",
-    "start": 17.92,
-    "end": 18.97,
-    "highlight": "ひっ"
+    "caption": "ひぃっ！！",
+    "start": 17.1,
+    "end": 18.04,
+    "highlight": "ひぃっ"
   },
   {
     "n": 9,
     "art": "talk9",
     "caption": "ここ、一方通行ですよ",
-    "start": 19.13,
-    "end": 21.26,
+    "start": 18.2,
+    "end": 20.33,
     "highlight": "一方通行"
   },
   {
     "n": 10,
     "art": "talk10",
     "caption": "す、すみません…！",
-    "start": 21.42,
-    "end": 23.33,
+    "start": 20.49,
+    "end": 22.4,
     "highlight": "すみません"
   },
   {
     "n": "11a",
     "art": "note11a",
     "caption": "後ろと左右を確認",
-    "start": 23.57,
-    "end": 26.01,
+    "start": 22.48,
+    "end": 24.85,
     "highlight": ""
   },
   {
     "n": "11b",
     "art": "note11b",
     "caption": "ゆっくり後退",
-    "start": 26.25,
-    "end": 28.66,
+    "start": 24.92,
+    "end": 26.68,
     "highlight": ""
   },
   {
     "n": 12,
     "art": "talk12",
     "caption": "後ろ、見えねぇ…",
-    "start": 28.81,
-    "end": 30.21,
+    "start": 26.83,
+    "end": 28.23,
     "highlight": "見えねぇ"
   },
   {
     "n": 13,
     "art": "note13",
     "caption": "大通りの手前で停止",
-    "start": 30.29,
-    "end": 32.31,
+    "start": 28.31,
+    "end": 30.03,
     "highlight": ""
   },
   {
     "n": 14,
-    "art": "talk14a",
+    "art": "talk14_a",
     "caption": "車、",
-    "start": 32.46,
-    "end": 34.1,
+    "start": 30.18,
+    "end": 31.82,
     "highlight": "切れねぇ"
   },
   {
     "n": 14,
-    "art": "talk14b",
+    "art": "talk14_b",
     "caption": "切れねぇ…！",
-    "start": 34.1,
-    "end": 35.46,
+    "start": 31.82,
+    "end": 33.18,
     "highlight": "切れねぇ"
   },
   {
-    "n": 15,
-    "art": "talk15",
-    "caption": "…後ろ、見えてます？",
-    "start": 35.62,
-    "end": 37.22,
-    "highlight": "後ろ"
+    "n": "14b",
+    "art": "talk14b_a",
+    "caption": "ええい、",
+    "start": 33.34,
+    "end": 34.31,
+    "highlight": "行っちまえ"
   },
   {
-    "n": 16,
-    "art": "talk16",
-    "caption": "み、見えねぇ…！",
-    "start": 37.38,
-    "end": 38.69,
-    "highlight": "見えねぇ"
+    "n": "14b",
+    "art": "talk14b_b",
+    "caption": "行っちまえ…！",
+    "start": 34.31,
+    "end": 35.37,
+    "highlight": "行っちまえ"
+  },
+  {
+    "n": "14n",
+    "art": "note14n",
+    "caption": "確認せずにバック",
+    "start": 35.45,
+    "end": 37.03,
+    "highlight": ""
+  },
+  {
+    "n": "14p",
+    "art": "note14p",
+    "caption": "パッシング！",
+    "start": 37.1,
+    "end": 38.51,
+    "highlight": ""
+  },
+  {
+    "n": "14c",
+    "art": "talk14c_a",
+    "caption": "うわぁっ！",
+    "start": 38.66,
+    "end": 39.28,
+    "highlight": "うわぁっ"
+  },
+  {
+    "n": "14c",
+    "art": "talk14c_b",
+    "caption": "す、すんません！",
+    "start": 39.28,
+    "end": 40.82,
+    "highlight": "うわぁっ"
   },
   {
     "n": "17a",
     "art": "note17a",
     "caption": "車が途切れた…",
-    "start": 38.77,
-    "end": 40.36,
+    "start": 40.9,
+    "end": 42.7,
     "highlight": ""
   },
   {
     "n": "17b",
     "art": "talk17b",
     "caption": "あっ、自転車…！",
-    "start": 40.51,
-    "end": 42.05,
+    "start": 42.85,
+    "end": 44.39,
     "highlight": "自転車"
   },
   {
     "n": "17c",
-    "art": "talk17ca",
+    "art": "talk17c_a",
     "caption": "すみません、",
-    "start": 42.21,
-    "end": 44.63,
+    "start": 44.55,
+    "end": 46.97,
     "highlight": "誘導"
   },
   {
     "n": "17c",
-    "art": "talk17cb",
+    "art": "talk17c_b",
     "caption": "誘導を…",
-    "start": 44.63,
-    "end": 45.82,
+    "start": 46.97,
+    "end": 48.16,
     "highlight": "誘導"
   },
   {
     "n": "18a",
     "art": "talk18a",
     "caption": "もう一度、確認…",
-    "start": 45.98,
-    "end": 47.13,
+    "start": 48.32,
+    "end": 49.47,
     "highlight": "確認"
   },
   {
     "n": "18b",
     "art": "note18b",
     "caption": "大通りへのバックは危険",
-    "start": 47.23,
-    "end": 49.67,
+    "start": 49.55,
+    "end": 51.76,
     "highlight": ""
   },
   {
     "n": "18c",
     "art": "talk18c",
     "caption": "やっと戻れた…",
-    "start": 49.86,
-    "end": 51.89,
+    "start": 51.91,
+    "end": 53.94,
     "highlight": "戻れた"
   },
   {
     "n": 19,
-    "art": "talk19a",
+    "art": "talk19_a",
     "caption": "もう二度と、",
-    "start": 52.05,
-    "end": 54.12,
+    "start": 54.1,
+    "end": 56.17,
     "highlight": "二度と"
   },
   {
     "n": 19,
-    "art": "talk19b",
+    "art": "talk19_b",
     "caption": "近道しねぇ…！",
-    "start": 54.12,
-    "end": 55.94,
+    "start": 56.17,
+    "end": 57.99,
     "highlight": "二度と"
   }
 ]

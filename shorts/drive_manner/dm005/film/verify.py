@@ -120,7 +120,42 @@ def measure():
 
 
 v, a, silence, lufs, peak = measure()
-assert abs(lufs + 14) <= 0.5 and peak <= -1 and silence == 0, (lufs, peak, silence)
+# loudnorm measures the PCM before limiting and AAC. Correct any small
+# remaining offset on the encoded track, always encoding from the master.
+if "--check-only" not in sys.argv and 0 < abs(lufs + 14) <= 0.5:
+    gain = sound["gainDb"] - 14 - lufs
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-nostdin",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            film,
+            "-i",
+            ".work/mix.wav",
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-c:v",
+            "copy",
+            "-af",
+            f"volume={gain:.2f}dB",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            directory / "mux.mp4",
+        ],
+        check=True,
+    )
+    (directory / "mux.mp4").replace(film)
+    v, a, silence, lufs, peak = measure()
+assert lufs == -14 and peak <= -1 and silence == 0, (lufs, peak, silence)
 # Compare each original trimmed waveform to the decoded soundtrack at the
 # scripted sample offset. No stretching, delay search or time warping.
 data = subprocess.check_output(
@@ -192,6 +227,8 @@ assert [c["caption"] for c in cards if c["art"].startswith("note")] == [
     "後ろと左右を確認",
     "ゆっくり後退",
     "大通りの手前で停止",
+    "確認せずにバック",
+    "パッシング！",
     "車が途切れた…",
     "大通りへのバックは危険",
 ]
@@ -200,7 +237,7 @@ for line in timing:
 gaps = [
     round(b["start"] - a["end"], 3)
     for a, b in itertools.pairwise(timing)
-    if b["n"] not in (4, 7, 12, 14, "17b", "18c")
+    if b["n"] not in (4, 7, 12, 14, "14c", "17b", "18c")
 ]
 assert 0.1 <= min(gaps) <= max(gaps) <= 0.3
 templates = {
@@ -219,10 +256,17 @@ fractions = {
     "wrong": 0.15,
     "grin": 0.55,
     "flow": 0.87,
-    "glasses": 0.77,
+    "shock": 0.56,
+    "intrude": 0.94,
+    "flash": 0.68,
+    "engage": 0.74,
+    "disengage": 0.69,
+    "startle": 0.53,
+    "resolve": 0.83,
+    "recover": 0.83,
+    "last": 0.6,
     "staff": 0.26,
     "noses": 0.27,
-    "last": 0.77,
     "lamp": 0.15,
     "tears": 0.69,
     "legal": 0.55,
@@ -238,8 +282,16 @@ for s in shots:
 for s in shots:
     a, b = [int(np.ceil(s[key] * fps - 1e-7)) for key in ("start", "end")]
     pick.update([a, b - 1])
+    if s["name"] == "flash":
+        pick.update(range(a, b))
     if s["name"] in (
-        "glasses",
+        "engage",
+        "intrude",
+        "clearance",
+        "disengage",
+        "startle",
+        "recover",
+        "last",
         "noses",
         "reverse",
         "guide",
@@ -247,7 +299,7 @@ for s in shots:
         "lamp",
         "legal",
         "plea",
-        "tremble",
+        "resolve",
         "shock",
         "bike",
         "staff",
@@ -283,7 +335,8 @@ shown = {k: 0 for k in templates}
 thumbs = []
 
 # Cross-check small, easily obscured props in the decoded film as well as in 3D.
-lamp_states = []
+lamp_states = {name: [] for name in ("engage", "disengage", "lamp")}
+headlights = []
 sign_areas = {"shop": [], "same": []}
 legal_flash = []
 worst = 0.0
@@ -311,11 +364,17 @@ for i in range(count):
         shown[k] += 1
     active = shots[np.searchsorted(cuts, t, side="right") - 1]
     shot = active["name"]
-    if shot == "lamp":
+    if shot == "flash":
+        # Test both beams independently on the encoded frame, below the bonnet.
+        bright = small[300:374].min(axis=2) > 236
+        pair = [int(bright[:, lo:hi].sum()) > 240 for lo, hi in [(30, 135), (135, 240)]]
+        assert pair[0] == pair[1], (i, pair)
+        headlights.append((i, pair[0]))
+    if shot in lamp_states:
         white = small[311:332].min(axis=2) > 210
         pair = [int(white[:, lo:hi].sum()) > 20 for lo, hi in [(65, 108), (176, 220)]]
         assert pair[0] == pair[1], (i, pair)
-        lamp_states.append((i, pair[0]))
+        lamp_states[shot].append((i, pair[0]))
     if shot in sign_areas:
         b, g, red = cv2.split(small[245:345].astype(np.int16))
         area = int(np.count_nonzero((g - red > 47) & (b - red > 44) & (g > 75)))
@@ -380,13 +439,28 @@ assert (
 )
 assert audit["noseGapM"] > 0.68 and audit["waitingDriftM"] == 0
 assert result_frames / fps <= 2.5
-assert [key for key, _ in itertools.groupby(on for i, on in lamp_states)] == [
-    True,
-    False,
-]
+
+
+def changes(states):
+    return [
+        (next(group)[0] / fps, state)
+        for state, group in itertools.groupby(states, lambda p: p[1])
+    ]
+
+
+for shot, states in lamp_states.items():
+    on = shot != "engage"
+    assert [v for t, v in changes(states)] == [on, not on], shot
+assert [v for t, v in changes(headlights)] == [False, True, False, True, False]
+assert [t for t, v in changes(headlights) if v] == audit["whiteFlashStarts"]
+assert audit["whiteStopGapM"] >= 3 and 0.9 <= audit["intrusionM"] <= 1.1
+assert not duplicates, duplicates
 assert any(legal_flash) and not all(legal_flash)
 summary = {
-    "reverseLampOff": next(i / fps for i, on in lamp_states if not on),
+    "reverseLampOff": changes(lamp_states["lamp"])[1][0],
+    "incidentReverseOn": changes(lamp_states["engage"])[1][0],
+    "incidentReverseOff": changes(lamp_states["disengage"])[1][0],
+    "headlightChanges": changes(headlights)[1:],
     "leftTurnAmberFrames": sum(legal_flash),
     "minimumStorefrontPixels270x480": {k: min(a) for k, a in sign_areas.items()},
     "duration": duration,

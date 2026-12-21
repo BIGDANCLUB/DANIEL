@@ -8,6 +8,10 @@ export function cast(q, mouth) {
     D = q.kowamote.actor,
     staff = q.extras.staff.root
   const bone = (k) => K.getObjectByName(k)
+  const spine = bone('upperChest'),
+    rest = spine.rotation.clone()
+  const torso = bone('spine'),
+    torsoY = torso.position.y
   const mouths = [K, D, staff].map((root) => {
     let n = 0
     const list = []
@@ -56,11 +60,18 @@ export function cast(q, mouth) {
   }
   function pose(c, t, u, s) {
     const name = c.name
-    const cry = ['tears', 'relief', 'despair', 'tremble'].includes(name)
-    const shock = name === 'shock' ? S(0, 0.16, u) : 0
+    const cry = ['tears', 'relief', 'despair'].includes(name)
+    const scream = name === 'shock',
+      jump = name === 'startle'
+    const squeeze = name === 'resolve' ? S(0.12, 0.33, u) : 0
+    const shock = scream ? S(0.2, 0.37, u) : jump ? S(0.11, 0.3, u) : 0
+    const recoil = shock * (1 - 0.64 * S(0.52, 0.96, u))
+    spine.rotation.copy(rest)
+    spine.rotation.x -= 0.175 * recoil
+    torso.position.y = torsoY + (jump ? 0.036 : 0.008) * recoil
     const fear = s.seconds > 8.2,
       happy = !fear
-    const shake = sin(44 * t) * (name === 'tremble' ? 0.056 : shock * 0.021 + (cry ? 0.014 : 0))
+    const shake = sin(44 * t) * (name === 'resolve' ? 0.038 : shock * 0.021 + (cry ? 0.014 : 0))
     const bow = name === 'bow' ? S(0.13, 0.44, u) - S(0.57, 0.94, u) : 0
     let turn = 0
     if (name === 'glance') turn = -0.47 + 1.96 * S(0.13, 0.7, u)
@@ -71,12 +82,16 @@ export function cast(q, mouth) {
     if (name === 'sweat') turn = 0.38 - 0.61 * S(0.2, 0.56, u)
     const beat = 0.034 * sin(7 * t) + 0.021 * sin(12 * t)
     bone('head').rotation.set(
-      0.045 + beat + 0.4 * bow - 0.21 * shock + 0.12 * (cry ? 1 : 0) + shake,
+      0.045 + beat + 0.4 * bow - 0.22 * recoil + 0.18 * squeeze + 0.12 * (cry ? 1 : 0) + shake,
       0.65 * turn + 0.06 * sin(4 * t),
       -0.052 + 0.04 * sin(6 * t) + shake,
     )
     bone('neck').rotation.set(0.19 * bow, 0.35 * turn, 0.006)
-    const b = blink(u, ...(name === 'bow' ? [0.32, 0.51] : name === 'shock' ? [0.09] : [0.71]))
+    const b = jump
+      ? 1 - S(0.04, 0.19, u)
+      : name === 'resolve'
+        ? squeeze
+        : blink(u, ...(name === 'bow' ? [0.32, 0.51] : scream ? [0.14] : [0.71]))
     const eye = {
       surprised: fear ? (cry ? 0.24 : 0.96) : 0,
       sad: fear ? (cry ? 0.95 : 0.15) : 0,
@@ -85,13 +100,22 @@ export function cast(q, mouth) {
       lookRight: Math.max(0, -turn),
       lookUp: cry ? 0.3 : 0,
     }
-    if (name === 'shock') eye.lookRight = S(0.43, 0.56, u) - S(0.72, 0.86, u)
+    if (scream || jump) {
+      eye.surprised = 0.52 + 0.68 * shock
+      eye.sad = 0.32
+    }
     K.traverse((o) => {
       if (!o.morphTargetDictionary || o.morphTargetDictionary.aa != null) return
       for (const [k, i] of Object.entries(o.morphTargetDictionary))
-        o.morphTargetInfluences[i] = k.startsWith('blink') ? b : (eye[k] || 0) * (1 - b)
+        o.morphTargetInfluences[i] = k.startsWith('blink')
+          ? b
+          : k === 'angry' &&
+              o.morphTargetDictionary.blinkLeft == null &&
+              o.morphTargetDictionary.blinkRight == null
+            ? 0.95 * squeeze
+            : (eye[k] || 0) * (1 - b)
     })
-    pallor.value = name === 'shock' ? shock * 0.89 : cry ? 0.47 : name === 'sweat' ? 0.48 : 0
+    pallor.value = scream || jump ? shock * 0.89 : squeeze ? 0.55 : cry ? 0.47 : name === 'sweat' ? 0.48 : 0
     if (name === 'look') {
       const v = q.kowamote.player.vrm
       v.humanoid.getNormalizedBoneNode('head').rotation.y += -0.67 + 1.42 * S(0.07, 0.77, u)
@@ -101,7 +125,11 @@ export function cast(q, mouth) {
     for (const [j, parts] of mouths.entries()) {
       const w = poses[j],
         amp = Object.values(w).reduce((a, b) => a + b, 0)
-      if (!j && fear) w.aa += Math.min(1 - amp, 0.38 * amp)
+      if (!j && (scream || jump)) {
+        for (const k of Object.values(keys)) w[k] *= 0.12
+        w.surprised = 0.88 * amp
+      }
+      if (!j && fear && !jump && !scream) w.aa += Math.min(1 - amp, 0.38 * amp)
       if (!j) w[fear ? 'sad' : 'relaxed'] = Math.max(0, 1 - Object.values(w).reduce((a, b) => a + b, 0))
       if (j === 2) w.press = 1
       for (const o of parts) {
@@ -113,7 +141,9 @@ export function cast(q, mouth) {
     return mouths.map((list) =>
       Math.max(
         ...list.flatMap((o) =>
-          Object.values(keys).map((k) => o.morphTargetInfluences[o.morphTargetDictionary[k]]),
+          [...Object.values(keys), 'surprised'].map(
+            (k) => o.morphTargetInfluences[o.morphTargetDictionary[k]] ?? 0,
+          ),
         ),
       ),
     )

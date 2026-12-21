@@ -1,3 +1,4 @@
+import { whiteId } from './incident.mjs'
 import * as T from 'three'
 import { box, gap } from '/oneway3d/clearance.mjs'
 import { guidePoint, cyclist } from '/oneway3d/crossing.mjs'
@@ -26,6 +27,13 @@ export async function audit(stage, q, shots, fps, mouth, json) {
     guideOcclusions: [],
     bikeCrossing: [],
     waitingDriftM: 0,
+    intrusionM: 0,
+    whiteStopGapM: 100,
+    whiteStopSec: null,
+    whitePassSec: null,
+    whiteFlashStarts: [],
+    sedanDriftM: 0,
+    reverseChanges: [],
     vanToTrafficM: 100,
     turnLights: {},
     closed: [0, 0, 0],
@@ -38,6 +46,11 @@ export async function audit(stage, q, shots, fps, mouth, json) {
   const guide = box({ x: guidePoint[0], z: guidePoint[2], yaw: 0 }, [-0.6, -0.6, 0.6, 0.6])
   const frame = (c, t) => stage(c, t)
   const wait = q.sample(28).van
+  const sedan = q.sample(28).sedan
+  let lastFlash = false,
+    reverse = false,
+    previousX,
+    previousSpeed
   const ray = new T.Raycaster()
   for (let i = 0; i < count; i++) {
     const t = i / fps,
@@ -61,7 +74,38 @@ export async function audit(stage, q, shots, fps, mouth, json) {
       if (v.left) audit.turnLights[key] = (audit.turnLights[key] || 0) + 1
       assert(!v.right, 'wrong turn')
     }
-    if (t >= cut('flow').start && t < cut('guide').start) {
+    if (s.van.reverse !== reverse) {
+      reverse = s.van.reverse
+      audit.reverseChanges.push([t, reverse])
+    }
+    if (t >= cut('watch').start && t < cut('bike').start) {
+      audit.sedanDriftM = Math.max(audit.sedanDriftM, Math.hypot(s.sedan.x - sedan.x, s.sedan.z - sedan.z))
+      assert(s.sedan.brake && !s.lean && !s.glasses && !s.lower, 'sedan must wait')
+      const car = lamps.surrounding.find((x) => x.unit.id === whiteId)
+      assert(car.z === 5.25 && car.unit.color === 0xffffff, 'white car lane')
+      if (s.flash && !lastFlash) audit.whiteFlashStarts.push(t)
+      lastFlash = s.flash
+      audit.intrusionM = Math.max(audit.intrusionM, 7 - (a.z - a.l))
+      if (t >= cut('intrude').start && t < cut('release').start) {
+        const clearance = gap(a, box(car, boxes[car.unit.type + '_traffic']))
+        audit.whiteStopGapM = Math.min(audit.whiteStopGapM, clearance)
+        if (previousX !== undefined) {
+          const speed = fps * (previousX - car.x)
+          assert(speed >= -1e-6 && !(speed > previousSpeed + 1e-5), 'white deceleration')
+          if (speed === 0 && audit.whiteStopSec === null) audit.whiteStopSec = t
+          previousSpeed = speed
+        }
+        previousX = car.x
+        if (t >= cut('startle').start) assert(car.brake && car.x === 7.25, 'white must wait')
+        if (t < cut('startle').start) assert(s.van.reverse, 'reverse gear')
+        if (c.name === 'recover') assert(!s.van.reverse, 'drive gear')
+      }
+      if (car.x < 0 && audit.whitePassSec === null) audit.whitePassSec = t
+    }
+    if (
+      (t >= cut('flow').start && t < cut('intrude').start) ||
+      (t >= cut('release').start && t < cut('guide').start)
+    ) {
       audit.waitingDriftM = Math.max(audit.waitingDriftM, Math.hypot(s.van.x - wait.x, s.van.z - wait.z))
       assert(s.van.brake, 'brake ' + i)
       if (Math.abs(cyclist(s.seconds).x) < 2.7) audit.bikeCrossing.push(t)
@@ -99,6 +143,14 @@ export async function audit(stage, q, shots, fps, mouth, json) {
   assert(
     !audit.hazardFrames && !audit.reverseWithIndicator && audit.turnLights.avenue && audit.turnLights.legal,
     'indicator',
+  )
+  assert(audit.whiteStopGapM >= 3 && audit.intrusionM > 0.9 && audit.intrusionM < 1.1, 'distance')
+  assert(
+    audit.whiteFlashStarts.length === 2 &&
+      audit.whiteStopSec > audit.whiteFlashStarts[1] &&
+      audit.whitePassSec > cut('release').start &&
+      audit.sedanDriftM === 0,
+    'passing order',
   )
   return audit
 }

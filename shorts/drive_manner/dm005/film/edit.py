@@ -1,6 +1,7 @@
 """WAV analysis, script validation and edit decisions. Times are in 10 ms units."""
 
 import json
+import re
 import wave
 from itertools import pairwise
 from pathlib import Path
@@ -17,13 +18,13 @@ readings = """近道 いっぽうつうこうだけどここぬけりゃちか�
 楽勝 らくしょうらくしょう
 あの車 げあのくるま
 また またあなたですか
-ひっ ひ
+ひぃっ ひい
 一方通行 ここいっぽうつうこうですよ
 すみません すすみません
 見えねぇ うしろみえねえ
 切れねぇ うくるまきれねえ
-後ろ うしろみえてます
-見えねぇ みみえねえ
+行っちまえ ええいいっちまえ
+うわぁっ うわあっすすんません
 自転車 あじてんしゃ
 誘導 うすすみませんゆうどうお
 確認 もういちどかくにん
@@ -64,6 +65,39 @@ def write(path, obj):
     Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
 
 
+# The base table still includes the v2 takes. Apply the written v2.2 errata
+# before validating both the voice manifest and the cards against the script.
+base, changes = script.split("## v2.2 の変更")
+
+
+def table(section):
+    return {
+        idx: (person, text)
+        for idx, _, person, text in re.findall(
+            r"^\| ([0-9]+[①②③a-z]?) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$",
+            section,
+            re.MULTILINE,
+        )
+    }
+
+
+dialogue = table(base)
+dialogue.update(table(changes))
+dialogue["8"] = ("金森", re.search(r"#8 .*?「([^」]+)」", changes)[1])
+for idx in ("15", "16"):
+    assert f"#{idx}「{dialogue.pop(idx)[1]}」" in changes
+
+
+def label(n):
+    return (
+        str(n)
+        if str(n).startswith("14")
+        else str(n).translate(str.maketrans("abc", "①②③"))
+    )
+
+
+# Only discard non-verbal lead-ins. Keep the breath of #8 and both new takes.
+skip = {2: 124, 7: 91, "18c": 90}
 samples = []
 rows = {}
 for line, spec in zip(lines, readings, strict=True):
@@ -72,10 +106,7 @@ for line, spec in zip(lines, readings, strict=True):
     who = line["who"]
     person = {"kanamori": "金森", "kowamote": "こわもて"}[who]
     text = line["text"]
-    idx = str(n).translate(str.maketrans("abc", "①②③"))
-    assert next(x for x in script.splitlines() if x.startswith(f"| {idx} |")).split(
-        "|"
-    )[3:5] == [f" {person} ", f" {text} "]
+    assert dialogue[label(n)] == (person, text), n
     assert word in text
     x = read(line).astype(float) / 32768
     x = np.pad(x, (0, (-len(x)) % 240))
@@ -83,7 +114,7 @@ for line, spec in zip(lines, readings, strict=True):
     live = np.flatnonzero(power > 10 ** (-45 / 20))
     a, b = int(live[0]), int(live[-1]) + 1
     # Omit non-verbal takes before the first word (laugh, exhale, grunt, sigh).
-    a = max(a, {2: 124, 7: 91, "18c": 90}.get(n, 0))
+    a = max(a, skip.get(n, 0))
     data = x[a * 240 : b * 240].copy()
     data[:48] *= np.linspace(0, 1, 48)
     data[-48:] *= np.linspace(1, 0, 48)
@@ -110,20 +141,24 @@ for line, spec in zip(lines, readings, strict=True):
 np.savez(work / "voices.npz", *samples)
 # Mark the audible phrase changes in the supplied takes, measured from WAV start.
 splits = {
-    1: ("一方通行だけど、", 211),
+    1: ("一方通行だけど、", 185),
     2: ("標識？", 221),
     14: ("車、", 164),
+    "14b": ("ええい、", 100),
+    "14c": ("うわぁっ！", 67),
     "17c": ("すみません、", 242),
     19: ("もう二度と、", 207),
 }
 notes = {
-    3: ("一方通行を逆走", 283),
-    6: ("プッ！", 136),
-    "11a": ("後ろと左右を確認", 284),
-    "11b": ("ゆっくり後退", 248),
-    13: ("大通りの手前で停止", 209),
-    "17a": ("車が途切れた…", 166),
-    "18b": ("大通りへのバックは危険", 257),
+    3: ("一方通行を逆走", 230),
+    6: ("プッ！", 112),
+    "11a": ("後ろと左右を確認", 244),
+    "11b": ("ゆっくり後退", 183),
+    13: ("大通りの手前で停止", 179),
+    "14n": ("確認せずにバック", 165),
+    "14p": ("パッシング！", 148),
+    "17a": ("車が途切れた…", 187),
+    "18b": ("大通りへのバックは危険", 228),
 }
 # Scene clock to the motion timeline of oneway3d. Ellipses occur on cuts only.
 layout = {
@@ -151,9 +186,19 @@ layout = {
     12: [("wall", 0, 25.92, 27.32)],
     13: [("flow", 0, 27.32, 29.41)],
     14: [("sweat", 0, 29.41, 30.39), ("despair", 0.54, 30.39, 31.41)],
-    15: [("glasses", 0, 31.45, 33.29)],
-    16: [("tremble", 0, 33.29, 34.96)],
-    "17a": [("last", 0, 34.96, 36.91)],
+    "14b": [
+        ("watch", 0, 31.41, 32.27),
+        ("resolve", 0.26, 32.27, 34.05),
+        ("engage", 0.82, 34.05, 34.65),
+    ],
+    "14n": [("intrude", 0, 34.65, 35.17)],
+    "14p": [("flash", 0, 35.17, 35.49), ("clearance", 0.7, 35.49, 35.58)],
+    "14c": [
+        ("startle", 0, 35.58, 35.63),
+        ("disengage", 0.31, 35.63, 35.68),
+        ("recover", 0.49, 35.68, 35.85),
+    ],
+    "17a": [("release", 0, 35.85, 36.05), ("last", 0.32, 36.05, 36.91)],
     "17b": [("bike", 0, 36.91, 38.58)],
     "17c": [("plea", 0, 38.58, 38.78), ("staff", 0.64, 38.78, 38.92)],
     "18a": [("recheck", 0, 38.92, 39.1)],
@@ -213,10 +258,10 @@ for n, cuts in layout.items():
             prefix, offset = splits[n]
             assert cap.startswith(prefix)
             cut = a + offset - row["trim"][0]
-            card(n, f"talk{n}a", prefix, a, cut, word)
+            card(n, f"talk{n}_a", prefix, a, cut, word)
             card(
                 n,
-                f"talk{n}b",
+                f"talk{n}_b",
                 cap[len(prefix) :],
                 cut,
                 min(b + (59 if n == 19 else 8), cut + 246),
@@ -226,7 +271,7 @@ for n, cuts in layout.items():
             card(n, f"talk{n}", cap, a, min(b + 8, a + 246), word)
     elif n in notes:
         cap, d = notes[n]
-        assert cap in script
+        assert dialogue[label(n)] == ("札", cap), n
         cursor += d
         show = start + (17 if n == 6 else max(4, (d - 244) // 2))
         card(n, f"note{n}", cap, show, min(cursor - 3, show + 244))
@@ -248,6 +293,7 @@ for n, cuts in layout.items():
         )
 print(cursor / 100, len(shots), [(s["n"], s["start"], s["end"]) for s in timing])
 assert 5000 <= cursor <= 5900
+assert len({c["art"] for c in cards}) == len(cards)
 for p, o in [
     ("timing", timing),
     ("captions", cards),

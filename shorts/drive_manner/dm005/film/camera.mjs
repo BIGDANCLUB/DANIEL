@@ -44,7 +44,7 @@ export function shotCamera(q, name, u) {
     case 'again':
       return d([0.016, 1.166, 0.58], [-0.45, 1.132, -0.02], 46)
     case 'shock':
-      return k([-0.235, 1.46, 1.08], [-0.43, 1.25, 0.33], 61, 0.43, 0.14)
+      return k([-0.23, 1.425, 0.924], [-0.43, 1.37, 0.21], 43, 0.43, 0.16)
     case 'quiet':
       return d([0.23, 1.17, 0.59], [-0.46, 1.116, -0.04], 37)
     case 'arrow':
@@ -71,10 +71,24 @@ export function shotCamera(q, name, u) {
       return k([0.2, 1.414, 0.73], [-0.43, 1.39, 0.22], 42, 0.44)
     case 'despair':
       return k([-0.28, 1.388, 0.862], [-0.433, 1.393, 0.243], 41, 0.41, 0.15)
-    case 'glasses':
-      return d([-0.092, 1.182, 0.558], [-0.471, 1.159, -0.067], 44, 0.45)
-    case 'tremble':
-      return k([-0.07, 1.44, 0.938], [-0.425, 1.35, 0.235], 45, 0.41, 0.13)
+    case 'watch':
+      return view([0, 1.13, 0.11], [0, 1.22, 12], 49, 18, [], 'sedan', 0.46)
+    case 'resolve':
+      return k([0.02, 1.44, 0.888], [-0.425, 1.35, 0.235], 43, 0.41, 0.13)
+    case 'engage':
+    case 'disengage':
+      return view([-0.57, 1.33, -5.82], [-0.045, 1.095, -2.46], 48, 12, [q.van], 'van', 0.45)
+    case 'intrude':
+      return view([-3, 10.5, 1.63], [0, 0, 9.36], 50, 22, wide, null, 0.47, 0.08)
+    case 'flash':
+      return view([0.5, 1.06, 4.58], [6.1, 0.85, 5.31], 43, 18, [traffic], null, 0.44, 0)
+    case 'clearance':
+    case 'release':
+      return view([4.16, 14.5, 4.7], [4.16, 0, 7.52], 63, 23, wide, null, 0.47, 0.06)
+    case 'startle':
+      return k([-0.31, 1.41, 0.87], [-0.43, 1.4, 0.195], 47, 0.44, 0.13)
+    case 'recover':
+      return view([-3.1, 8.5, 0.44], [2.56, 0.04, 8.85], 64, 25, wide, null, 0.48, 0.05)
     case 'last':
       return view([1.09, 4.54, -3.47], [0.16, 1.1, 8.82], 44, 22, [traffic, B], null, 0.48)
     case 'bike':

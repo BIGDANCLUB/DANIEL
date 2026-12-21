@@ -1,5 +1,6 @@
 import { audit } from './audit.mjs'
-import { reflect } from './mirror.mjs'
+import { incident, whiteId } from './incident.mjs'
+import { reflect, watchMirror } from './mirror.mjs'
 import * as T from 'three'
 import { createSet } from '/oneway3d/stage.mjs'
 import { daylight } from '/highway3d/studio.mjs'
@@ -29,6 +30,7 @@ export async function build(w, fps) {
     json('captions.json'),
   ])
   const actors = cast(q, mouth)
+  const updateIncident = incident(shots)
   const [header, result, ...subs] = await Promise.all(
     ['title', 'result', ...cards.map((c) => c.art)].map(art),
   )
@@ -62,12 +64,13 @@ export async function build(w, fps) {
     strip.position.set(9.62, 3.37, z)
     q.road.add(strip)
   }
-  let cached
+  let cached, mirrorImage
   function stage(c, t) {
     const { name, src } = c,
       u = (t - c.start) / (c.end - c.start),
       sec = src[0] + u * (src[1] - src[0])
     const s = q.sample(sec)
+    updateIncident(s, t)
     s.lean = 0
     s.chin = 0
     const pov = ['shop', 'same', 'sight', 'approach', 'monitor', 'passenger', 'mirror', 'staff'].includes(
@@ -91,6 +94,11 @@ export async function build(w, fps) {
       'loop',
       'turn',
       'flow',
+      'intrude',
+      'flash',
+      'clearance',
+      'recover',
+      'release',
       'last',
       'bike',
       'monitor',
@@ -137,14 +145,27 @@ export async function build(w, fps) {
     ].includes(name)
     q.extras.cycle.root.visible = ['last', 'bike', 'plea'].includes(name)
     for (const car of q.traffic.group.children) if (Math.abs(car.position.x) > 34) car.visible = false
-    return { s, u, lamps, open }
+    const white = q.traffic.group.children.find((car) => car.visible && car.userData.vehicleID === whiteId)
+    if (name === 'flash') {
+      // The high beams belong only to this car. Clone the shared projector material.
+      white.traverse((o) => {
+        if (o.material?.name !== 'Projector') return
+        if (!o.userData.restBeam) {
+          o.userData.restBeam = o.material
+          o.material = o.material.clone()
+        }
+        o.material.emissive.setHex(s.flash ? 0xe5f6ff : 0)
+        o.material.emissiveIntensity = s.flash ? 12 : 0
+      })
+    }
+    return { s, u, lamps, open, white }
   }
   function draw(c, t, init = false) {
     const { name } = c,
       fresh = cached !== name
     const first = Math.ceil(c.start * fps - 1e-7) / fps
     if (!init && fresh && t > first) draw(c, first, true)
-    const { s, u, lamps } = stage(c, t)
+    const { s, u, lamps, white } = stage(c, t)
     const { eye, at, fov, span, dyn, local, cy: up, zoom } = shotCamera(q, name, u)
     const cy = 1 - up
     cam.position.copy(eye)
@@ -180,6 +201,7 @@ export async function build(w, fps) {
       const restore = ['mirror', 'passenger'].includes(name)
         ? reflect(q, scene, r, name === 'mirror' ? -1 : 1)
         : null
+      if (name === 'watch') mirrorImage = watchMirror(q, scene, r, bounce, w)
       if (name === 'monitor') q.monitor.update(r, scene)
       if (dyn) {
         r.autoClear = false
@@ -207,7 +229,8 @@ export async function build(w, fps) {
     ctx.drawImage(r.domElement, w * (1 - zoom) * 0.5, y + H * (1 - zoom) * cy, w * zoom, H * zoom)
     ctx.save()
     ctx.scale(w / 1080, w / 1080)
-    if (['sweat', 'despair', 'tremble', 'tears'].includes(name)) {
+    if (name === 'watch') mirrorImage(ctx, u)
+    if (['sweat', 'despair', 'resolve', 'shock', 'startle', 'tears'].includes(name)) {
       const point = q.kanamori.actor.getObjectByName('head').getWorldPosition(new T.Vector3()).project(cam)
       const x = 540 * (1 + point.x * zoom),
         py = 458 + 1462 * (cy + ((1 - point.y) / 2 - cy) * zoom)
@@ -245,13 +268,32 @@ export async function build(w, fps) {
     if (lamps.vanLamps.left && ['avenue', 'turn'].includes(name))
       flares.push([q.van, 0.666, 1.049, -2.466, 33, 0])
     if (lamps.sedanLamps.left && name === 'legal') flares.push([q.sedan, 0.697, 0.627, 2.62, 35, 0])
-    if (s.van.reverse && ['reverse', 'lamp', 'wall'].includes(name))
+    if (s.van.reverse && ['reverse', 'lamp', 'wall', 'engage', 'disengage'].includes(name))
       for (const k of [-1, 1]) flares.push([q.van, k * 0.463, 1.027, -2.461, 47, 1])
+    if (name === 'intrude' && s.van.reverse)
+      for (const k of [-1, 1]) flares.push([q.van, k * 0.463, 1.027, -2.461, 18, 1])
+    if (name === 'flash' && s.flash)
+      for (const k of [-1, 1]) flares.push([white, k * 0.61, 0.6, 2.435, 120, 2])
     for (const [root, dx, dy, dz, radius, white] of flares) {
       const p = root.localToWorld(new T.Vector3(dx, dy, dz)).project(cam)
       const x = 540 * (1 + p.x * zoom),
         y0 = 458 + 1462 * (cy + ((1 - p.y) / 2 - cy) * zoom)
       const g = ctx.createRadialGradient(x, y0, 0, x, y0, radius)
+      if (white === 2) {
+        g.addColorStop(0, '#ffffff')
+        g.addColorStop(0.25, '#ffffff')
+        g.addColorStop(0.48, '#e1f6ffba')
+        g.addColorStop(1, '#a9deff00')
+        ctx.save()
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.fillStyle = g
+        ctx.fillRect(x - radius, y0 - radius, radius * 2, radius * 2)
+        ctx.translate(x, y0)
+        ctx.scale(1.75, 0.07)
+        ctx.fillRect(-radius, -radius, radius * 2, radius * 2)
+        ctx.restore()
+        continue
+      }
       g.addColorStop(0, '#fffdda')
       g.addColorStop(0.23, white ? '#edffffda' : '#ffb609')
       g.addColorStop(1, white ? '#7feaff00' : '#ff880000')

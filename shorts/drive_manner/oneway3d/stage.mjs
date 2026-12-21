@@ -88,13 +88,14 @@ async function background(detail) {
       },
     }
   }
-  function pose(t, flow) {
+  function pose(t, flow, adjustTraffic) {
     for (const pool of pools.values()) {
       for (const item of pool.items) item.car.visible = false
       pool.used = 0
     }
     const cars = trafficAt(t, flow)
     for (const c of cars) {
+      adjustTraffic?.(c)
       const name = c.unit.type + (Math.abs(c.x) < detail ? '' : '_far')
       if (!pools.has(name)) pools.set(name, { items: [], used: 0 })
       const pool = pools.get(name)
@@ -141,7 +142,7 @@ export async function createSet({
     const s = typeof input === 'number' ? at(input) : input
     signal.set(s.color)
     extras?.pose(s)
-    const surrounding = traffic.pose(s.seconds, s.flow)
+    const surrounding = traffic.pose(s.seconds, s.flow, s.adjustTraffic)
     const vanLamps = v.apply(s.van),
       sedanLamps = d.apply(s.sedan)
     glass.set(s.window)

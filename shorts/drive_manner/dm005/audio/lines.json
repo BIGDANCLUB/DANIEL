@@ -1,0 +1,172 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ここ抜けりゃ、近道なんだよ",
+  "tone": "得意げに、にやにや",
+  "file": "lines/01_kanamori.wav",
+  "sec": 5.47
+ },
+ {
+  "n": "02",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "標識？知らねぇよ",
+  "tone": "鼻で笑って見下す",
+  "file": "lines/02_kanamori.wav",
+  "sec": 3.99
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "楽勝、楽勝",
+  "tone": "鼻歌まじりで、ごきげん",
+  "file": "lines/04_kanamori.wav",
+  "sec": 1.95
+ },
+ {
+  "n": "05",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "げっ…あの車…",
+  "tone": "顔が引きつり、声がしぼむ",
+  "file": "lines/05_kanamori.wav",
+  "sec": 1.56
+ },
+ {
+  "n": "07",
+  "who": "kowamote",
+  "voice": "Charon",
+  "model": "gemini-3.8-flash-tts",
+  "text": "…また、あなたですか",
+  "tone": "とても低く静かに。あきれたように",
+  "file": "lines/07_kowamote.wav",
+  "sec": 2.87
+ },
+ {
+  "n": "08",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ひっ…！",
+  "tone": "息をのみ、声が裏返る短い悲鳴",
+  "file": "lines/08_kanamori.wav",
+  "sec": 1.02
+ },
+ {
+  "n": "09",
+  "who": "kowamote",
+  "voice": "Charon",
+  "model": "gemini-3.8-flash-tts",
+  "text": "ここ、一方通行ですよ",
+  "tone": "低く、静かな迫力で。怒鳴らない",
+  "file": "lines/09_kowamote.wav",
+  "sec": 2.17
+ },
+ {
+  "n": "10",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "す、すみません…！",
+  "tone": "あせって、どもりながら必死にあやまる",
+  "file": "lines/10_kanamori.wav",
+  "sec": 1.84
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "後ろ、見えねぇ…",
+  "tone": "あせって、泣きそうに",
+  "file": "lines/12_kanamori.wav",
+  "sec": 1.39
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "車、切れねぇ…！",
+  "tone": "絶望して、うめくように",
+  "file": "lines/14_kanamori.wav",
+  "sec": 2.97
+ },
+ {
+  "n": "15",
+  "who": "kowamote",
+  "voice": "Charon",
+  "model": "gemini-3.8-flash-tts",
+  "text": "…後ろ、見えてます？",
+  "tone": "さらに低く、ゆっくり。静かなのにぞっとする",
+  "file": "lines/15_kowamote.wav",
+  "sec": 1.59
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "み、見えねぇ…！",
+  "tone": "ふるえ声で、声が裏返る",
+  "file": "lines/16_kanamori.wav",
+  "sec": 1.26
+ },
+ {
+  "n": "17b",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "あっ、自転車…！",
+  "tone": "はっとして、あわてて",
+  "file": "lines/17b_kanamori.wav",
+  "sec": 1.5
+ },
+ {
+  "n": "17c",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "すみません、誘導を…",
+  "tone": "おずおずと、小さくなって頼む",
+  "file": "lines/17c_kanamori.wav",
+  "sec": 3.57
+ },
+ {
+  "n": "18a",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "もう一度、確認…",
+  "tone": "ふるえながら、自分に言い聞かせる",
+  "file": "lines/18a_kanamori.wav",
+  "sec": 1.14
+ },
+ {
+  "n": "18c",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "やっと戻れた…",
+  "tone": "へなへなと力がぬけ、ほっとする",
+  "file": "lines/18c_kanamori.wav",
+  "sec": 2.85
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "もう二度と、近道しねぇ…！",
+  "tone": "半泣きで、しぼり出すように",
+  "file": "lines/19_kanamori.wav",
+  "sec": 3.32
+ }
+]

@@ -42,7 +42,7 @@ S_N, S_DOYA, S_BIKKURI, S_DERE, S_KOMARU, S_SHAKKI = ("stare_interviewer_cat", "
                                                       "happy_hamster_open_arms", "confused_i_dont_know_cat", "showoff_gojo_cosplay_cat")
 K_N, K_ME, K_JOY = "meow_gray_white_kitten", "stare_big_eyes_tabby_kitten", "dance_three_kittens"
 H_N, H_TYPE = "talk_orange_white_sitting_cat", "work_typing_cat"
-MEOW = cat(K_N, 0.05, -2, 0.0, 1.0)            # 子猫の「ミャー」（素材の声）
+MEOW = cat(K_N, 0.05, -2, 0.0, None)           # 子猫の「ミャー」（素材の声・12/21 ユーザー指定で最後まで鳴らす）
 CONAN = renda("anime_conan_hirameki_idea_realize_truth", 4, 0.13, 0.0, -5, cut=0.25)     # コナン連打
 PARIN = renda("game_persona5_cutin_dramatic_entrance", 5, 0.11, 0.0, -4, cut=0.16)        # パリパリパリパリーン
 DON = (0.0, "don_hit", -4)

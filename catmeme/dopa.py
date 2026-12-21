@@ -245,11 +245,23 @@ def build_audio(beats, starts, total, bgm, bgm_gain, wav):
         a[int(total * R.SR):] = 0
         full += a
     cache = {}
-    for b, s in zip(beats, starts):
-        for e in b["se"]:
-            t, name, gain = e[:3]
+    evs = sorted(((s + e[0], e) for b, s in zip(beats, starts) for e in b["se"]), key=lambda v: v[0])
+    # 12/21 ユーザー指定：猫の声は最後まで鳴らす。同じ猫の声が次に鳴る所で前の声を止める（重ならない）
+    nxt = {}
+    for k, (at, e) in enumerate(evs):
+        if e[1].startswith("cat:"):
+            for at2, e2 in evs[k + 1:]:
+                if e2[1] == e[1]:
+                    nxt[k] = at2 - at
+                    break
+    for k, (at, e) in enumerate(evs):
+        if True:
+            t, name, gain = 0.0, e[1], e[2]
+            s = at
             cut = e[3] if len(e) > 3 else None
             ss = e[4] if len(e) > 4 else 0.0
+            if k in nxt and (cut is None or cut > nxt[k]):
+                cut = nxt[k]
             if name not in cache:
                 if name.startswith("cat:"):
                     x = R.cat_audio(name[4:])

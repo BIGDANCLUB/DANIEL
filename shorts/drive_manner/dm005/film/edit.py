@@ -12,7 +12,7 @@ work.mkdir(exist_ok=True)
 source = Path("../audio")
 script = Path("../script_v2.md").read_text()
 lines = json.loads((source / "lines.json").read_text())
-readings = """近道 ここぬけりゃちかみちなんだよ
+readings = """近道 いっぽうつうこうだけどここぬけりゃちかみちなんだよなあ
 標識 ひょうしきしらねえよ
 楽勝 らくしょうらくしょう
 あの車 げあのくるま
@@ -83,7 +83,7 @@ for line, spec in zip(lines, readings, strict=True):
     live = np.flatnonzero(power > 10 ** (-45 / 20))
     a, b = int(live[0]), int(live[-1]) + 1
     # Omit non-verbal takes before the first word (laugh, exhale, grunt, sigh).
-    a = max(a, {1: 253, 2: 124, 7: 91, "18c": 90}.get(n, 0))
+    a = max(a, {2: 124, 7: 91, "18c": 90}.get(n, 0))
     data = x[a * 240 : b * 240].copy()
     data[:48] *= np.linspace(0, 1, 48)
     data[-48:] *= np.linspace(1, 0, 48)
@@ -110,7 +110,7 @@ for line, spec in zip(lines, readings, strict=True):
 np.savez(work / "voices.npz", *samples)
 # Mark the audible phrase changes in the supplied takes, measured from WAV start.
 splits = {
-    1: ("ここ抜けりゃ、", 395),
+    1: ("一方通行だけど、", 211),
     2: ("標識？", 221),
     14: ("車、", 164),
     "17c": ("すみません、", 242),

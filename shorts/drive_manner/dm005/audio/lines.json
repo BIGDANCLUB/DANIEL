@@ -4,10 +4,10 @@
   "who": "kanamori",
   "voice": "Algenib",
   "model": "gemini-3.8-flash-tts",
-  "text": "ここ抜けりゃ、近道なんだよ",
-  "tone": "得意げに、にやにや",
+  "text": "一方通行だけど、ここ抜けりゃ近道なんだよなぁ！",
+  "tone": "得意げに、にやにや。テンポよく一気に言う",
   "file": "lines/01_kanamori.wav",
-  "sec": 5.47
+  "sec": 4.46
  },
  {
   "n": "02",

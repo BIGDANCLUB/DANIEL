@@ -113,11 +113,11 @@ def txt(text, size, col):
 def role_tag(role):
     key = ("tag", role)
     if key not in _TXT:
-        t = T.text_img(role, 46, fill=WHITE, stroke=0)
+        t = T.text_img(role, 66, fill=WHITE, stroke=0)   # 12/21 ユーザー指定：名前をもう少し大きく（46 → 66）
         col = ROLECOL.get(role, (40, 40, 40))
-        box = Image.new("RGBA", (t.width + 36, t.height + 18), col + (255,))
-        ImageDraw.Draw(box).rectangle((3, 3, box.width - 4, box.height - 4), outline=WHITE + (255,), width=3)
-        box.alpha_composite(t, (18, 9))
+        box = Image.new("RGBA", (t.width + 44, t.height + 24), col + (255,))
+        ImageDraw.Draw(box).rectangle((3, 3, box.width - 4, box.height - 4), outline=WHITE + (255,), width=4)
+        box.alpha_composite(t, (22, 12))
         _TXT[key] = R.to_np(box)
     return _TXT[key]
 
@@ -185,7 +185,7 @@ def frame(b, t, rng):
             h = CAT_H * (1.0 + (0.05 * max(0.0, 1 - t / 0.15) if k == b["spk"] else 0.0))
             img, a = cat_frame(name, t, h, flip)
             I.over(out, img, a, int(x - a.shape[1] / 2), int(CAT_BOTTOM - a.shape[0]))
-            put_np(out, role_tag(role), x, CAT_BOTTOM - h - 34)
+            put_np(out, role_tag(role), x, CAT_BOTTOM - h - 46)
     # セリフ
     if b["text"]:
         role = cats[b["spk"]][0] if b["spk"] is not None else None
@@ -197,7 +197,7 @@ def frame(b, t, rng):
             cy = H - 40 - tp[1].shape[0] / 2
             put_np(out, tp, W / 2, cy, k2)
             if role:
-                put_np(out, role_tag(role), W / 2, cy - tp[1].shape[0] / 2 - 30)
+                put_np(out, role_tag(role), W / 2, cy - tp[1].shape[0] / 2 - 44)
     if b.get("place"):
         put_np(out, small(b["place"]), 40 + small(b["place"])[1].shape[1] / 2, 44)
     if b.get("note"):

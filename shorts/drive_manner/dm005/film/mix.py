@@ -263,7 +263,9 @@ params = ":".join(
     "measured_" + k + "=" + a["input_" + k] for k in ("i", "lra", "tp", "thresh")
 )
 b = normalize(
-    normalizer + ":" + params + ":offset=" + a["target_offset"] + ":linear=true",
+    normalizer + ":" + params + ":offset=" + a["target_offset"] + ":linear=true"
+    # Safety limiter: keep true peak under -1 dBTP even when a take has a sharp transient.
+    + ",aresample=192000,alimiter=limit=0.75:attack=1:release=50:level=false,aresample=48000",
     ["-c:a", "pcm_s24le", str(P / "mix.wav")],
 )
 print(b)

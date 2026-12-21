@@ -1,0 +1,141 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。ナレーションなし。アニメのように感情をはっきり、テンポよく。すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "Kore": {
+   "gemini": "Kore",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "Zephyr": {
+   "gemini": "Zephyr",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "Autonoe": {
+   "gemini": "Autonoe",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "Despina": {
+   "gemini": "Despina",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "Erinome": {
+   "gemini": "Erinome",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "Sulafat": {
+   "gemini": "Sulafat",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  }
+ },
+ "lines": [
+  {
+   "who": "Kore",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして、ガムをかみながら吐き捨てる",
+   "out": "lines/Kore_0.wav"
+  },
+  {
+   "who": "Kore",
+   "say": "こっちは子供が乗ってんのに、危ない運転しないでよ！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/Kore_1.wav"
+  },
+  {
+   "who": "Kore",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/Kore_2.wav"
+  },
+  {
+   "who": "Zephyr",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして、ガムをかみながら吐き捨てる",
+   "out": "lines/Zephyr_0.wav"
+  },
+  {
+   "who": "Zephyr",
+   "say": "こっちは子供が乗ってんのに、危ない運転しないでよ！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/Zephyr_1.wav"
+  },
+  {
+   "who": "Zephyr",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/Zephyr_2.wav"
+  },
+  {
+   "who": "Autonoe",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして、ガムをかみながら吐き捨てる",
+   "out": "lines/Autonoe_0.wav"
+  },
+  {
+   "who": "Autonoe",
+   "say": "こっちは子供が乗ってんのに、危ない運転しないでよ！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/Autonoe_1.wav"
+  },
+  {
+   "who": "Autonoe",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/Autonoe_2.wav"
+  },
+  {
+   "who": "Despina",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして、ガムをかみながら吐き捨てる",
+   "out": "lines/Despina_0.wav"
+  },
+  {
+   "who": "Despina",
+   "say": "こっちは子供が乗ってんのに、危ない運転しないでよ！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/Despina_1.wav"
+  },
+  {
+   "who": "Despina",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/Despina_2.wav"
+  },
+  {
+   "who": "Erinome",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして、ガムをかみながら吐き捨てる",
+   "out": "lines/Erinome_0.wav"
+  },
+  {
+   "who": "Erinome",
+   "say": "こっちは子供が乗ってんのに、危ない運転しないでよ！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/Erinome_1.wav"
+  },
+  {
+   "who": "Erinome",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/Erinome_2.wav"
+  },
+  {
+   "who": "Sulafat",
+   "say": "おっそ！早くどいてよ！",
+   "tone": "いらいらして、ガムをかみながら吐き捨てる",
+   "out": "lines/Sulafat_0.wav"
+  },
+  {
+   "who": "Sulafat",
+   "say": "こっちは子供が乗ってんのに、危ない運転しないでよ！",
+   "tone": "逆ギレして、早口でまくしたてる",
+   "out": "lines/Sulafat_1.wav"
+  },
+  {
+   "who": "Sulafat",
+   "say": "は？子供が泣いたらどうすんの！？",
+   "tone": "見下して、ヒステリックに",
+   "out": "lines/Sulafat_2.wav"
+  }
+ ]
+}

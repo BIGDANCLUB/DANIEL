@@ -5,26 +5,31 @@ import { performance } from './motion.mjs'
 const ext = process.argv[2]
 assert(['vrm', 'glb'].includes(ext))
 const vrm = ext === 'vrm'
-const read = file => JSON.parse(fs.readFileSync(file))
+const read = (file) => JSON.parse(fs.readFileSync(file))
 const doc = read('.tmp/geometry.json')
 const chunks = [fs.readFileSync('.tmp/geometry.bin')]
 doc.scene = 0
 doc.skins[0].name = doc.scenes[0].name = 'Kirara'
 doc.asset = { version: '2.0', generator: 'Himeno Kirara / C++17 v1' }
 doc.extensionsUsed = ['KHR_materials_unlit']
-doc.textures = doc.images.map((_,source) => ({source,sampler:0}))
-doc.samplers = [{wrapS:33071,wrapT:33071,magFilter:9729,minFilter:9987}]
-doc.materials = doc.materials.map(({name,texture,doubleSided})=>({
-  name, doubleSided,
-  pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:1,...(texture<0?{}:{baseColorTexture:{index:texture}})},
-  extensions:{KHR_materials_unlit:{}},
+doc.textures = doc.images.map((_, source) => ({ source, sampler: 0 }))
+doc.samplers = [{ wrapS: 33071, wrapT: 33071, magFilter: 9729, minFilter: 9987 }]
+doc.materials = doc.materials.map(({ name, texture, doubleSided }) => ({
+  name,
+  doubleSided,
+  pbrMetallicRoughness: {
+    metallicFactor: 0,
+    roughnessFactor: 1,
+    ...(texture < 0 ? {} : { baseColorTexture: { index: texture } }),
+  },
+  extensions: { KHR_materials_unlit: {} },
 }))
 for (const m of doc.meshes) {
   if (!m.extras.targetNames.length) delete m.extras
-  else m.weights = m.extras.targetNames.map(()=>0)
+  else m.weights = m.extras.targetNames.map(() => 0)
 }
 const seat = read('../../wagon3d/out/seats.json').cars.galmom_wagon
-const motion = performance(doc,seat)
+const motion = performance(doc, seat)
 const index = Object.fromEntries(doc.nodes.map(({ name }, i) => [name, i]))
 function view(data) {
   const byteOffset = doc.buffers[0].byteLength,
@@ -61,9 +66,9 @@ for (const [node, info] of doc.nodes.entries()) {
   if (!names) continue
   groups.push([node, names])
   names.forEach((name, index) => {
-    const dictionary = ['rant','phone'].includes(name) ? custom : preset
+    const dictionary = ['rant', 'phone'].includes(name) ? custom : preset
     for (const key of name.startsWith('blink') ? [name, 'blink'] : [name]) {
-      dictionary[key] ??= { morphTargetBinds: [], ...(name === 'phone' && {isBinary:true}) }
+      dictionary[key] ??= { morphTargetBinds: [], ...(name === 'phone' && { isBinary: true }) }
       dictionary[key].morphTargetBinds.push({ node, index, weight: 1 })
     }
   })
@@ -151,10 +156,9 @@ if (vrm) {
     for (const [key, row] of tracks) {
       if (key[0] === '$') em[key.slice(1)] = row
       else if (key === '@door' || key === '@window' || key === '@wheel') {
-        extras[{ '@door':'doorRadians','@window':'windowFraction','@wheel':'wheelRadians' }[key]] = row
-        extras.fps=motion.fps
-      }
-      else if (key === '@hips') {
+        extras[{ '@door': 'doorRadians', '@window': 'windowFraction', '@wheel': 'wheelRadians' }[key]] = row
+        extras.fps = motion.fps
+      } else if (key === '@hips') {
         // Preserve the duration even if the hip track is constant.
         const positions =
           row.length === 3
@@ -165,7 +169,7 @@ if (vrm) {
         add(index.hips, 'translation', positions, 3, false)
       } else add(index[key], 'rotation', row, 4, row.length === 4)
     }
-    if (em.blink) em.blinkLeft=em.blinkRight=em.blink
+    if (em.blink) em.blinkLeft = em.blinkRight = em.blink
     for (const [node, keys] of groups) {
       if (!keys.some((k) => em[k])) continue
       const row = []

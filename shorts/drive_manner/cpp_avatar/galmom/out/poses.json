@@ -1,0 +1,3488 @@
+{
+  "model": "galmom_v1.vrm",
+  "units": "metres",
+  "localRotations": "xyzw",
+  "frame": "VRM 1.0 normalized humanoid, +Y up, +Z forward. Driving poses in Car space.",
+  "steeringWheel": {
+    "center": [
+      -0.361,
+      1.02495,
+      0.522475
+    ],
+    "axis": [
+      0,
+      -0.33706526051221875,
+      0.9414812850799691
+    ],
+    "radius": 0.172008
+  },
+  "poses": {
+    "stand": {
+      "bones": {
+        "hips": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "chest": {
+          "rotation": [
+            0.000071025,
+            -0.000169954,
+            2.69e-7,
+            0.999999983
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.000103998,
+            -0.000348783,
+            8.09e-7,
+            0.999999934
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            0.001071774,
+            -0.000087709,
+            -0.612792557,
+            0.79024308
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            -0.037919868,
+            -0.001966377,
+            -0.00698199,
+            0.999254456
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            -0.179425627,
+            -0.027075903,
+            -0.024117854,
+            0.983103082
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            -0.000006988,
+            0.000367763,
+            -0.000047857,
+            0.999999931
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.000869814,
+            0.000466612,
+            0.612591038,
+            0.790399421
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            -0.037902436,
+            0.001585272,
+            0.006978781,
+            0.999255818
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            0.178314216,
+            0.019430708,
+            0.014876984,
+            0.983669235
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.073983991,
+            0.997259429
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.129227978,
+            0.99161491
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.068854653,
+            0.997626702
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.080851829,
+            0.996726132
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.141172138,
+            0.989985064
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.075248137,
+            0.99716484
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.08771583,
+            0.996145538
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.153095782,
+            0.988211355
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.08163853,
+            0.996662004
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.094575669,
+            0.995517676
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.164997178,
+            0.986294039
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.088025568,
+            0.996118216
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0.000336219,
+            -0.0001296,
+            0.000609478,
+            0.999999749
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0.000594479,
+            -0.000559573,
+            0.000438192,
+            0.999999571
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0.000069534,
+            -0.00018561,
+            0.000258912,
+            0.999999947
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            4.83e-7,
+            0.000055378,
+            0.073761814,
+            0.997275885
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.128868758,
+            0.991661658
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.068671422,
+            0.997639332
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.082217306,
+            0.996614426
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.142614309,
+            0.989778338
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.076257727,
+            0.99708814
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            -0.00001179,
+            -0.000015646,
+            0.089057795,
+            0.99602646
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.154495984,
+            0.987993416
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.082626482,
+            0.996580586
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            -0.00002355,
+            -0.000031252,
+            0.095894034,
+            0.995391547
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.166355354,
+            0.986065868
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.088991864,
+            0.996032353
+          ]
+        }
+      },
+      "expressions": {},
+      "clip": "Point",
+      "seconds": 0,
+      "vehicle": {
+        "door": 0,
+        "window": 0,
+        "wheel": 0
+      }
+    },
+    "drive": {
+      "bones": {
+        "hips": {
+          "position": [
+            -0.361,
+            -0.12365515140000005,
+            0.10120689660000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "spine": {
+          "rotation": [
+            -0.050478538,
+            0,
+            0,
+            0.998725146
+          ]
+        },
+        "chest": {
+          "rotation": [
+            -0.030495271,
+            0,
+            0,
+            0.999534911
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            0.042487207,
+            0,
+            0,
+            0.999097011
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.03849049,
+            0,
+            0,
+            0.999258967
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            -0.737432293,
+            -0.001190628,
+            0.095766937,
+            0.668596208
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0.533042819,
+            0.075569832,
+            -0.132718045,
+            0.832190167
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            0.263071823,
+            0.016051649,
+            0.069274204,
+            0.96215209
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            -0.737432293,
+            0.001190628,
+            -0.095766937,
+            0.668596208
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0.533042819,
+            -0.075569832,
+            0.132718045,
+            0.832190167
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0.263071823,
+            -0.016051649,
+            -0.069274204,
+            0.96215209
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            -0.308429009,
+            -0.362444282,
+            -0.515651153,
+            0.712467246
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            0,
+            -0.320065028,
+            0,
+            0.947395576
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            -0.130283002,
+            0.286055143,
+            -0.062076175,
+            0.947283138
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.308429009,
+            0.362444282,
+            0.515651153,
+            0.712467246
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.320065028,
+            0,
+            0.947395576
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            -0.130283002,
+            -0.286055143,
+            0.062076175,
+            0.947283138
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0.07560557,
+            0.02096728,
+            -0.26641457,
+            0.9606599
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0.02832602,
+            0.0331538,
+            -0.21746957,
+            0.97509253
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0.07140906,
+            0.06133437,
+            -0.11725153,
+            0.98863083
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0.00315578,
+            -0.00661624,
+            -0.43049953,
+            0.90256103
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.45204555,
+            0.89199486
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.47139674,
+            0.88192126
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.48862124,
+            0.87249601
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.52806785,
+            0.84920218
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.49242356,
+            0.8703557
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            -0.00319902,
+            0.00659544,
+            -0.43639752,
+            0.89972411
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.50188818,
+            0.86493251
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.48480962,
+            0.87461971
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            -0.00522389,
+            0.01369794,
+            -0.35629205,
+            0.93425963
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.33791672,
+            0.94117602
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.44033097,
+            0.89783553
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0.07560557,
+            -0.02096728,
+            0.26641457,
+            0.9606599
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0.02832602,
+            -0.0331538,
+            0.21746957,
+            0.97509253
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0.07140906,
+            -0.06133437,
+            0.11725153,
+            0.98863083
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            0.00315578,
+            0.00661624,
+            0.43049953,
+            0.90256103
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.45204555,
+            0.89199486
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.47139674,
+            0.88192126
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.48862124,
+            0.87249601
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.52806785,
+            0.84920218
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.49242356,
+            0.8703557
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            -0.00319902,
+            -0.00659544,
+            0.43639752,
+            0.89972411
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.50188818,
+            0.86493251
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.48480962,
+            0.87461971
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            -0.00522389,
+            -0.01369794,
+            0.35629205,
+            0.93425963
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.33791672,
+            0.94117602
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.44033097,
+            0.89783553
+          ]
+        }
+      },
+      "expressions": {},
+      "clip": "Drive",
+      "seconds": 0,
+      "vehicle": {
+        "door": 0,
+        "window": 0,
+        "wheel": 0
+      }
+    },
+    "window": {
+      "bones": {
+        "hips": {
+          "position": [
+            -0.494,
+            0.17134484859999988,
+            0.1762068966
+          ],
+          "rotation": [
+            0.06352775,
+            -0.254087957,
+            0.23408929,
+            0.936272257
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0.123104606,
+            -0.175807799,
+            0.143223386,
+            0.966138673
+          ]
+        },
+        "chest": {
+          "rotation": [
+            0.055792645,
+            -0.168835982,
+            0.031266458,
+            0.983566978
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            -0.175797752,
+            -0.058951796,
+            -0.050703007,
+            0.981350621
+          ]
+        },
+        "head": {
+          "rotation": [
+            -0.256766564,
+            0.070861939,
+            -0.158121849,
+            0.950813861
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            -0.266041668,
+            0.326623282,
+            -0.050760367,
+            0.905517779
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0.109045139,
+            -0.018944177,
+            -0.035959137,
+            0.993205526
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            0.148758981,
+            0.017183083,
+            -0.082423157,
+            0.985282665
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            -0.457091107,
+            0.326733437,
+            -0.069372223,
+            0.824318188
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0.312497737,
+            -0.065866576,
+            0.083424936,
+            0.943952879
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0.12450737,
+            -0.000524412,
+            -0.138874653,
+            0.982451765
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            -0.571751513,
+            0.499824288,
+            -0.477411956,
+            0.441988362
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            0,
+            -0.500952993,
+            0,
+            0.865474493
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            0.396310934,
+            -0.188898757,
+            -0.26066709,
+            0.859829967
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.163982863,
+            0.800835689,
+            -0.009727653,
+            0.575914223
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.498936081,
+            0,
+            0.866638787
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            0.332171197,
+            -0.386712173,
+            0.139857445,
+            0.848855633
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0.07560557,
+            0.02096728,
+            -0.266414571,
+            0.960659902
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0.02832602,
+            0.0331538,
+            -0.217469571,
+            0.975092533
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0.07140906,
+            0.06133437,
+            -0.11725153,
+            0.988630831
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.269089946,
+            0.963115051
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.458924217,
+            0.888475415
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.250820735,
+            0.968033552
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.293410105,
+            0.955986668
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.49786566,
+            0.867254164
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.273578972,
+            0.961849544
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.317541811,
+            0.948244271
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.535827911,
+            0.844327217
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.296185049,
+            0.955130576
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.341469565,
+            0.939892832
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.572736309,
+            0.819739666
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.318626395,
+            0.947880383
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0.07560557,
+            -0.02096728,
+            0.266414571,
+            0.960659902
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0.02832602,
+            -0.0331538,
+            0.217469571,
+            0.975092533
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0.07140906,
+            -0.06133437,
+            0.11725153,
+            0.988630831
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            0.068059348,
+            0.997681274
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.118913951,
+            0.992904564
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.063339571,
+            0.997992033
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.074379248,
+            0.997230027
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.129915741,
+            0.991525038
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.069222597,
+            0.997601239
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            0,
+            0,
+            0.080696162,
+            0.996738747
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.140901559,
+            0.990023611
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.075103217,
+            0.997175765
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.087009837,
+            0.996207452
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.151870055,
+            0.988400469
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.080981226,
+            0.996715627
+          ]
+        }
+      },
+      "expressions": {
+        "angry": 0.008360153,
+        "rant": 0.961639847
+      },
+      "clip": "Window",
+      "seconds": 2.4,
+      "vehicle": {
+        "door": 0,
+        "window": 1,
+        "wheel": 0
+      }
+    },
+    "exitCar": {
+      "bones": {
+        "hips": {
+          "position": [
+            -0.9032234100000001,
+            -0.03467862420000001,
+            0.031184816599999998
+          ],
+          "rotation": [
+            0,
+            -0.6925369990027921,
+            0,
+            0.7213823570029084
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0.13706714101019588,
+            0,
+            0,
+            0.9905617590736837
+          ]
+        },
+        "chest": {
+          "rotation": [
+            0.112212331,
+            -0.00336738,
+            0.029805885,
+            0.993231425
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            0.07293518100134265,
+            0,
+            0,
+            0.9973366830183598
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.07044161400320242,
+            0,
+            0,
+            0.9975159040453491
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            -0.5140449379178132,
+            0.011512384781110866,
+            0.08797250768979832,
+            0.853162413952191
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0.5841716556450699,
+            -0.007624413134525316,
+            -0.05333734990152589,
+            0.8098397817765592
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            -0.08153142561921038,
+            -0.0048275631211245566,
+            -0.023677155769238144,
+            0.9963777967020848
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            -0.1637783006601209,
+            -0.022497860679316424,
+            -0.06766393492167326,
+            0.9839167174669086
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            -0.0444805801835679,
+            0.009908712758428287,
+            0.02818755735463508,
+            0.9985633464922967
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0.20824931446715575,
+            -0.018853553965276118,
+            0.037366622142854036,
+            0.9771798720170978
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            -0.17351760716321665,
+            -0.10190681876963209,
+            -0.4044364876839262,
+            0.8921534440235526
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            0,
+            -0.736847906435696,
+            0,
+            0.6760585495887754
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            0.10773487119452667,
+            0.23516956588306803,
+            -0.1980528793429886,
+            0.9454435626654845
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.18370932953442376,
+            0.12933741650277786,
+            0.347404045269177,
+            0.9104027371815908
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.7511228438891446,
+            0,
+            0.6601624601545706
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            0.10030287533352214,
+            -0.2751998771495995,
+            0.2118243708849707,
+            0.9323812507472732
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0.07560557000003161,
+            0.02096728000000877,
+            -0.26641457100011134,
+            0.9606599020004016
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0.02832602,
+            0.0331538,
+            -0.217469571,
+            0.975092533
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0.07140906,
+            0.06133437,
+            -0.11725153,
+            0.988630831
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.129665873,
+            0.991557745
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.225597204,
+            0.974220664
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.120706941,
+            0.992688186
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.141649977,
+            0.989916807
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.24616742602135358,
+            0.9692273200840749
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.1318727570125317,
+            0.9912666520941987
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.15361335601123302,
+            0.9881310320722573
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.266627348,
+            0.963799698
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.143021865001097,
+            0.9897195290075915
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.16555426,
+            0.986200683
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.286967803,
+            0.957940228
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.154152853,
+            0.988047012
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0.07560557000003161,
+            -0.02096728000000877,
+            0.26641457100011134,
+            0.9606599020004016
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0.02832602,
+            -0.0331538,
+            0.217469571,
+            0.975092533
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0.07140906,
+            -0.06133437,
+            0.11725153,
+            0.988630831
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            0.129665873,
+            0.991557745
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.225597204,
+            0.974220664
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.120706941,
+            0.992688186
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.141649977,
+            0.989916807
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.24616742602135358,
+            0.9692273200840749
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.1318727570125317,
+            0.9912666520941987
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            0,
+            0,
+            0.15361335601123302,
+            0.9881310320722573
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.266627348,
+            0.963799698
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.143021865001097,
+            0.9897195290075915
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.16555426,
+            0.986200683
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.286967803,
+            0.957940228
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.154152853,
+            0.988047012
+          ]
+        }
+      },
+      "expressions": {
+        "lookDown": 0.61,
+        "angry": 0.84
+      },
+      "clip": "ExitCar",
+      "seconds": 2.76,
+      "vehicle": {
+        "door": 1.082104136,
+        "window": 0,
+        "wheel": 0
+      }
+    },
+    "point": {
+      "bones": {
+        "hips": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "chest": {
+          "rotation": [
+            0.027933527,
+            -0.066923641,
+            0.001874352,
+            0.997365245
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.037182347708201155,
+            -0.13791955841725226,
+            0.030236415462154182,
+            0.9892832895399715
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            0.39095717,
+            0.019972176,
+            -0.455920003,
+            0.799306296
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            -0.004179922,
+            -0.62707621,
+            -0.000769628,
+            0.778946316
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            -0.5181123,
+            -0.008046465,
+            -0.072986638,
+            0.852154828
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            -0.002745191000000203,
+            0.14446635000001068,
+            -0.018799481000001388,
+            0.989327305000073
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.38360543352247983,
+            0.336850606332934,
+            0.30024184103314694,
+            0.8057501954077679
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.2799289643462216,
+            0,
+            0.9600207154052979
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            -0.28128455975248723,
+            -0.1583135327920825,
+            -0.11088710245309687,
+            0.9399573781159529
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.096414239,
+            0.995341296
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.16818427900000957,
+            0.985755572000056
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.089737511,
+            0.995965451
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.105351101,
+            0.994435089
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.183658702,
+            0.982990072
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.09805947500000316,
+            0.9951805560000322
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.11427946200000312,
+            0.9934486420000272
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.199087742,
+            0.979981669
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.10637458700000432,
+            0.9943261270000403
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.12319860300001023,
+            0.9923820350000823
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.21446758700001498,
+            0.9767311060000682
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.114682267,
+            0.993402224
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0.13083747,
+            -0.05043309,
+            0.23717428,
+            0.961294139
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0.2292001,
+            -0.2157422,
+            0.16894398,
+            0.934013142
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0.02733667,
+            -0.07297118,
+            0.10178919,
+            0.991749401
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            0.00019037000000001107,
+            0.02181405000000127,
+            0.008724460000000506,
+            0.9997239590000581
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.02617695,
+            0.999657325
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.01745241000000033,
+            0.9998476950000188
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.601815021,
+            0.798635512
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.6883545780000822,
+            0.7253743680000867
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.4771587610000218,
+            0.8788171120000402
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            -0.0044115,
+            -0.00585425,
+            0.601798853,
+            0.798614054
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.6883545780000822,
+            0.7253743680000867
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.4771587610000218,
+            0.8788171120000402
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            -0.00882275,
+            -0.01170819,
+            0.601750351,
+            0.798549681
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.6883545780000822,
+            0.7253743680000867
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.4771587610000218,
+            0.8788171120000402
+          ]
+        }
+      },
+      "expressions": {
+        "lookRight": 0.67,
+        "angry": 0.05646271843220086,
+        "rant": 0.9135372815677991
+      },
+      "clip": "Point",
+      "seconds": 0.86667,
+      "vehicle": {
+        "door": 0,
+        "window": 0,
+        "wheel": 0
+      }
+    },
+    "foldArms": {
+      "bones": {
+        "hips": {
+          "position": [
+            -0.012,
+            -0.012000000400000044,
+            -4.0000000013640236e-10
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "chest": {
+          "rotation": [
+            -0.035464154,
+            -0.039964139,
+            -0.001419323,
+            0.998570552
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            -0.020966704,
+            0.054960154,
+            0.001154333,
+            0.998267723
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.024492602,
+            -0.032657943,
+            0.047262369,
+            0.998048015
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            -0.039270288,
+            0.072406012,
+            0.084562655,
+            0.99300774
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0.060376715000603765,
+            -0.005937202000059373,
+            -0.04486198400044862,
+            0.9971493390099717
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            -0.015476569000763793,
+            0.0012390180000611474,
+            -0.03682551000181739,
+            0.999201092049312
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            -0.058855242,
+            -0.071512226,
+            -0.072487411,
+            0.993059735
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0.098782847,
+            0.002783915,
+            0.050708144,
+            0.993812298
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            -0.035041930003132694,
+            0.0015991720001429636,
+            0.017311834001547653,
+            0.99923461008933
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            -0.154380099,
+            0,
+            0.988011531
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            0.179465176,
+            -0.403927729,
+            -0.561287187,
+            0.699708035
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            0,
+            -0.5504566260161406,
+            0,
+            0.8348637630244802
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            -0.171742609,
+            -0.216196059,
+            -0.385143854,
+            0.88058387
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            0,
+            0.154380099,
+            0,
+            0.988011531
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            0.031364734,
+            0.63798103,
+            0.264599554,
+            0.722484281
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.612378796,
+            0,
+            0.790564489
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            -0.5544914530606674,
+            0.15291653401673072,
+            0.26329776902880764,
+            0.7744869570847372
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.080409098,
+            0.996761946
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.140402569,
+            0.9900945
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.07483597100406848,
+            0.997195857054213
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.0878705270067079,
+            0.9961319040760431
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.1533643420318415,
+            0.9881697112051637
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.081782559,
+            0.996650196
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.0953270300118362,
+            0.9954460091235988
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.1662997800114385,
+            0.9860752420678245
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.088725176,
+            0.996056145
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.102778187,
+            0.9947043
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.179206662,
+            0.983811452
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.095663485,
+            0.995413732
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            0.080409098,
+            0.996761946
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.140402569,
+            0.9900945
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.07483597100406848,
+            0.997195857054213
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.0878705270067079,
+            0.9961319040760431
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.1533643420318415,
+            0.9881697112051637
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.081782559,
+            0.996650196
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            0,
+            0,
+            0.0953270300118362,
+            0.9954460091235988
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.1662997800114385,
+            0.9860752420678245
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.088725176,
+            0.996056145
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.102778187,
+            0.9947043
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.179206662,
+            0.983811452
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.095663485,
+            0.995413732
+          ]
+        }
+      },
+      "expressions": {
+        "happy": 0.48,
+        "lookDown": 0.82
+      },
+      "clip": "FoldArms",
+      "seconds": 2.48,
+      "vehicle": {
+        "door": 0,
+        "window": 0,
+        "wheel": 0
+      }
+    },
+    "rant": {
+      "bones": {
+        "hips": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0.048869173588450256,
+            0.041622686514055034,
+            -0.002055405029679644,
+            0.9979354345702373
+          ]
+        },
+        "chest": {
+          "rotation": [
+            0.04618913196806157,
+            0.058797766241839945,
+            0.010826956689010209,
+            0.9971419980930272
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.030400981930604275,
+            -0.14014735405318235,
+            -0.04160412380217793,
+            0.9887889545980585
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            -0.35542495761946735,
+            -0.340704804436291,
+            -0.2899455509443526,
+            0.8206856360290307
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            0,
+            -0.6314119875895834,
+            0,
+            0.7754475496054017
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            0.3282683159890335,
+            -0.10066949605501728,
+            0.06384311501973305,
+            0.9370323484668052
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.3552316575521775,
+            0.20262838322664598,
+            0.2662581532506045,
+            0.8728452346547297
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.27663054523754305,
+            0,
+            0.9609763480659551
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            0.5638369911420146,
+            0.3415255987403237,
+            -0.05850061084840095,
+            0.7496837946153229
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            -0.0035150833758814154,
+            -0.0956735898986732,
+            -0.036546949879891995,
+            0.9947354062145661
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.06422201052977462,
+            0.9979356359451563
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.03416695353235574,
+            0.9994161389493915
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            -0.0012993573820834722,
+            -0.03235325769016439,
+            -0.040108177838383226,
+            0.998670572576972
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.07018658116988276,
+            0.9975338813285335
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.03734383583067238,
+            0.9993024759059939
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0.0013546020245301458,
+            0.031080474377153878,
+            -0.04352128610751935,
+            0.9985680083244243
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.07614860088925399,
+            0.9970964799287748
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.040520333695782444,
+            0.9991787138696414
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0.004436020221541421,
+            0.09436969372165464,
+            -0.046744973331470714,
+            0.9944292784673017
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.08210785364465137,
+            0.9966234498439354
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.04369641512490332,
+            0.9990448554080886
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            -0.007431994532536139,
+            0.09544923821688983,
+            0.07727177785906983,
+            0.9924027813443757
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.13556815495412416,
+            0.9907680227363409
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.0722472368863327,
+            0.997386753790056
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            -0.0027468367521262483,
+            0.03226261758088917,
+            0.0847885151019531,
+            0.9958727257255515
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.14809027280143755,
+            0.9889738473129488
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.07895452833689018,
+            0.996878218154972
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            0.0028631515506295654,
+            -0.03097794713738896,
+            0.09198866219014763,
+            0.9952739598254929
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.16058872940086705,
+            0.9870214080964257
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.08565825300700844,
+            0.9963245776109277
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            0.00937451415273366,
+            -0.09400763721748712,
+            0.09878480398457193,
+            0.9906140745609763
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.17306152841196576,
+            0.9849110151778293
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.09235810828755972,
+            0.995725855648178
+          ]
+        }
+      },
+      "expressions": {
+        "lookRight": 0.3533560868,
+        "angry": 0.05244767680000056,
+        "blink": 0.00015413660000000178,
+        "rant": 0.9175523231999996
+      },
+      "clip": "Rant",
+      "seconds": 1.76,
+      "vehicle": {
+        "door": 0,
+        "window": 0,
+        "wheel": 0
+      }
+    },
+    "phone": {
+      "bones": {
+        "hips": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "chest": {
+          "rotation": [
+            0.01546303,
+            -0.068438221,
+            0.001060877,
+            0.997534951
+          ]
+        },
+        "upperChest": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "neck": {
+          "rotation": [
+            0.040454068,
+            -0.041454068,
+            0.001679808,
+            0.998319692
+          ]
+        },
+        "head": {
+          "rotation": [
+            0.073119504,
+            -0.067390368,
+            -0.027864728,
+            0.994653524
+          ]
+        },
+        "leftUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightLowerLeg": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightFoot": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightToes": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftUpperArm": {
+          "rotation": [
+            0,
+            0,
+            -0.613116852,
+            0.789992231
+          ]
+        },
+        "leftLowerArm": {
+          "rotation": [
+            -0.037989925,
+            -0.000265934,
+            -0.006994889,
+            0.999253605
+          ]
+        },
+        "leftHand": {
+          "rotation": [
+            -0.178470053,
+            -0.027184582,
+            -0.023965334,
+            0.983277734
+          ]
+        },
+        "rightShoulder": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightUpperArm": {
+          "rotation": [
+            -0.141340769,
+            0.357234253,
+            0.446561481,
+            0.808077546
+          ]
+        },
+        "rightLowerArm": {
+          "rotation": [
+            0,
+            0.465099583,
+            0,
+            0.885258368
+          ]
+        },
+        "rightHand": {
+          "rotation": [
+            -0.42762927,
+            0.110715279,
+            0.560301342,
+            0.700669495
+          ]
+        },
+        "leftThumbMetacarpal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbProximal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "leftIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.073926896,
+            0.997263663
+          ]
+        },
+        "leftIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.129128628,
+            0.991627852
+          ]
+        },
+        "leftIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.068801504,
+            0.997630369
+          ]
+        },
+        "leftMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.080789456,
+            0.996731189
+          ]
+        },
+        "leftMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.141063723,
+            0.990000518
+          ]
+        },
+        "leftMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.075190071,
+            0.99716922
+          ]
+        },
+        "leftRingProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.087648188,
+            0.996151492
+          ]
+        },
+        "leftRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.152978351,
+            0.98822954
+          ]
+        },
+        "leftRingDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.081575553,
+            0.996667161
+          ]
+        },
+        "leftLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            -0.094502768,
+            0.995524599
+          ]
+        },
+        "leftLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            -0.164870783,
+            0.986315175
+          ]
+        },
+        "leftLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            -0.087957688,
+            0.996124212
+          ]
+        },
+        "rightThumbMetacarpal": {
+          "rotation": [
+            -0.141000531,
+            0.002353362,
+            0.401519989,
+            0.90492818
+          ]
+        },
+        "rightThumbProximal": {
+          "rotation": [
+            0.073821657,
+            0.137593666,
+            0.325901518,
+            0.932419727
+          ]
+        },
+        "rightThumbDistal": {
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "rightIndexProximal": {
+          "rotation": [
+            0,
+            0,
+            0.040237135,
+            0.999190159
+          ]
+        },
+        "rightIndexIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.070375778,
+            0.997520551
+          ]
+        },
+        "rightIndexDistal": {
+          "rotation": [
+            0,
+            0,
+            0.037444245,
+            0.999298718
+          ]
+        },
+        "rightMiddleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.043977812,
+            0.999032508
+          ]
+        },
+        "rightMiddleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.076909975,
+            0.997038041
+          ]
+        },
+        "rightMiddleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.040925567,
+            0.999162198
+          ]
+        },
+        "rightRingProximal": {
+          "rotation": [
+            0,
+            0,
+            0.047717873,
+            0.998860853
+          ]
+        },
+        "rightRingIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.083440871,
+            0.99651273
+          ]
+        },
+        "rightRingDistal": {
+          "rotation": [
+            0,
+            0,
+            0.044406393,
+            0.99901355
+          ]
+        },
+        "rightLittleProximal": {
+          "rotation": [
+            0,
+            0,
+            0.051457264,
+            0.998675197
+          ]
+        },
+        "rightLittleIntermediate": {
+          "rotation": [
+            0,
+            0,
+            0.089968185,
+            0.99594464
+          ]
+        },
+        "rightLittleDistal": {
+          "rotation": [
+            0,
+            0,
+            0.047886679,
+            0.998852775
+          ]
+        }
+      },
+      "expressions": {
+        "lookRight": 0.43,
+        "lookDown": 0.87,
+        "relaxed": 0.42,
+        "phone": 1
+      },
+      "clip": "Phone",
+      "seconds": 1.3,
+      "vehicle": {
+        "door": 0,
+        "window": 0,
+        "wheel": 0
+      }
+    }
+  }
+}

@@ -21,7 +21,9 @@ export function galmomPlayer(asset, drive = null) {
     const i = Math.floor(sample),
       j = Math.ceil(sample),
       f = sample - i
-    let door = 0, pane = 0, wheel = 0
+    let door = 0,
+      pane = 0,
+      wheel = 0
     humanoid.resetNormalizedPose()
     em.resetValues()
     for (const [key, a] of take.tracks) {
@@ -30,8 +32,8 @@ export function galmomPlayer(asset, drive = null) {
         r = a.length === width ? 0 : j * width
       const value = (k) => T.MathUtils.lerp(a[l + k], a[r + k], f)
       if (key === '@door') door = value(0)
-      else if(key==='@window') pane=value(0)
-      else if(key==='@wheel') wheel=value(0)
+      else if (key === '@window') pane = value(0)
+      else if (key === '@wheel') wheel = value(0)
       else if (key === '@hips')
         humanoid.getNormalizedBoneNode('hips').position.set(value(0), value(1), value(2))
       else if (key[0] === '$') em.setValue(key.slice(1), value(0))
@@ -43,7 +45,7 @@ export function galmomPlayer(asset, drive = null) {
     drive?.steeringWheel?.(wheel)
     vrm.update(0)
     asset.scene.updateMatrixWorld(true)
-    return {door,window:pane,wheel}
+    return { door, window: pane, wheel }
   }
   return { seek, takes, fps, vrm }
 }

@@ -16,6 +16,20 @@
     "../out/minase_v4.vrm",
     "../kanamori/out/kanamori_v2.vrm"
   ],
+  "jointCounts": {
+    "galmom_v1": {
+      "humanoid": 52,
+      "skin": 52
+    },
+    "minase_v4": {
+      "humanoid": 52,
+      "skin": 73
+    },
+    "kanamori_v2": {
+      "humanoid": 52,
+      "skin": 55
+    }
+  },
   "parents": {
     "hips": null,
     "spine": "hips",
@@ -107,7 +121,7 @@
     "giEqualizationFactor": 0.95,
     "outlineWidthMode": "none"
   },
-  "vertices": 287102,
+  "vertices": 300462,
   "meshes": 23,
-  "triangles": 516185
+  "triangles": 539565
 }

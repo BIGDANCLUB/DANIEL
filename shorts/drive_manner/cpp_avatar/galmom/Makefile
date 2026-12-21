@@ -1,7 +1,8 @@
 CXXFLAGS := -std=c++17 -O1 -Wall -Wextra
-.PHONY: model all check views time movie deps
+.PHONY: model all check views time movie deps viewer
+.DELETE_ON_ERROR:
 .NOTPARALLEL:
-all: model views check time movie
+all: model views check time movie viewer
 
 deps:
 	cd .. && node v4/deps.cjs
@@ -11,10 +12,11 @@ deps:
 	$(CXX) $(CXXFLAGS) src/main.cpp -lpng -o .tmp/model
 	.tmp/model
 
-out/galmom_v1.glb: .tmp/geometry.json pack.mjs motion.mjs ../../wagon3d/out/seats.json
+out/galmom_v1.glb: .tmp/geometry.json pack.mjs motion.mjs dependencies.cjs ../kanamori/out/poses.json ../../wagon3d/out/seats.json
+	mkdir -p out
 	node pack.mjs glb
 
-.tmp/thumb.png: out/galmom_v1.glb studio.mjs render.cjs
+.tmp/thumb.png: out/galmom_v1.glb studio.mjs set.mjs render.cjs ../v4/light.mjs
 	node render.cjs thumb
 
 out/galmom_v1.vrm: .tmp/thumb.png pack.mjs
@@ -34,3 +36,7 @@ time: model
 
 movie: model
 	node render.cjs movie
+
+viewer: model
+	node preview.cjs
+	node test-viewer.cjs

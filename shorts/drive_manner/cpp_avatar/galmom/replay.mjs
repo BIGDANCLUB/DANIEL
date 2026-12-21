@@ -1,5 +1,7 @@
 import * as T from 'three'
 import { galmomPlayer } from './player.mjs'
+import { applyPose } from '../kanamori/v2/faces.mjs'
+import { performances } from './shots.mjs'
 
 function check(pass, message) {
   if (!pass) throw Error(message)
@@ -26,6 +28,10 @@ function fit(actor, car) {
   }
   player.seek('Point', 0)
   const standing = height()
+  check(Math.abs(standing - 1.6) < 0.005, 'Standing height')
+  let bottom = 10
+  sample(actor, '18', (p) => (bottom = Math.min(bottom, p.y)))
+  check(Math.abs(bottom) < 0.002, 'Sole alignment')
   player.seek('Drive', 0)
   const seatHip = player.vrm.humanoid.getRawBoneNode('hips').getWorldPosition(vec()).toArray()
   check(
@@ -57,6 +63,25 @@ function fit(actor, car) {
     .intersectObject(car.getObjectByName('Frame'))
     .find((hit) => hit.object.material.name === 'Liner')
   const headroom = roof?.distance
+  // The sill is tested in the strip occupied by the closed pane. Sample
+  // the moving clothes and hair, not just the head and elbow pivots.
+  const pane = new T.Box3().setFromObject(car.getObjectByName(spec.driver_window.node))
+  const windowFit = { aboveSill: 10, belowHeader: 10, vertices: 0 }
+  for (let i = 0; i <= player.takes.Window.frames; i++) {
+    const controls = player.seek('Window', i / player.fps)
+    const sill = Math.max(pane.min.y, pane.max.y + controls.window * spec.driver_window.open_delta[1])
+    for (const part of ['04', '05', '06', '11', '12', '14'])
+      sample(actor, part, (p) => {
+        if (p.x < pane.min.x || p.x > pane.max.x || p.z < pane.min.z || p.z > pane.max.z) return
+        windowFit.vertices++
+        windowFit.aboveSill = Math.min(windowFit.aboveSill, p.y - sill)
+        windowFit.belowHeader = Math.min(windowFit.belowHeader, pane.max.y - p.y)
+      })
+  }
+  check(
+    windowFit.vertices > 0 && windowFit.aboveSill > 0 && windowFit.belowHeader > 0,
+    JSON.stringify(windowFit),
+  )
   const headTrack = []
   for (let i = 0; i < 32; i++) {
     player.seek('ExitCar', i / 10)
@@ -64,16 +89,17 @@ function fit(actor, car) {
     if (i % 3 === 0) headTrack.push(crown.toArray().map((x) => +x.toFixed(3)))
   }
   player.seek('Window', 2.38)
-  const windowHead=player.vrm.humanoid.getRawBoneNode('head').getWorldPosition(vec())
-  const pane=new T.Box3().setFromObject(car.getObjectByName(spec.driver_window.node))
-  check(windowHead.x < pane.min.x && windowHead.y > pane.min.y && windowHead.y < pane.max.y,'Open window')
+  const windowHead = player.vrm.humanoid.getRawBoneNode('head').getWorldPosition(vec())
+  check(windowHead.x < pane.min.x && windowHead.y > pane.min.y && windowHead.y < pane.max.y, 'Open window')
   player.seek('ExitCar', 4.8)
   const ground = [10, 10]
   sample(actor, '18', (p) => {
     const k = Number(p.z > 0)
     ground[k] = Math.min(ground[k], p.y)
   })
-  console.log(JSON.stringify({standing,seatHip,seatHeight,headroom,shoes,knees,hands,ground}))
+  console.log(
+    JSON.stringify({ standing, seatHip, seatHeight, headroom, shoes, knees, hands, ground, windowFit }),
+  )
   check(headroom > 0.025 && shoes > spec.floor_y && knees > 0.01, 'Check vertical fit')
   check(
     hands.every((x) => x < 0.002) && ground.every((v) => Math.abs(v) < 0.002),
@@ -81,8 +107,10 @@ function fit(actor, car) {
   )
   return {
     standing,
+    bottom,
+    windowFit,
     seatHip,
-    windowHead:windowHead.toArray(),
+    windowHead: windowHead.toArray(),
     seatHeight,
     headroom,
     shoesToFloor: shoes - spec.floor_y,
@@ -93,6 +121,56 @@ function fit(actor, car) {
   }
 }
 
+// Extract normalized poses and check each one with Kanamori's unmodified
+// pose assembler. Hips.position is the offset from rest required by three-vrm.
+export function poses(actor, car) {
+  const { vrm, seek } = galmomPlayer(actor)
+  const spec = car.getObjectByName('Car').userData
+  const poses = {}
+  const names = Object.keys(vrm.humanoid.humanBones)
+  const snapshot = () => names.map((key) => vrm.humanoid.getRawBoneNode(key).matrixWorld.clone())
+  const list = {
+    stand: { clip: 'Point', t: 0 },
+    drive: { clip: 'Drive', t: 0 },
+    window: performances.Window,
+    exitCar: performances.Step,
+    point: performances.Point,
+    foldArms: performances.FoldArms,
+    rant: performances.Rant,
+    phone: performances.Phone,
+  }
+  for (const [name, { clip, t }] of Object.entries(list)) {
+    const vehicle = seek(clip, t)
+    const bones = vrm.humanoid.getNormalizedPose()
+    check(Object.keys(bones).length === 52, 'Pose length')
+    for (const b of Object.values(bones)) if (b.position.every((x) => Math.abs(x) < 1e-8)) delete b.position
+    const expressions = {}
+    for (const key of Object.keys(vrm.expressionManager.expressionMap)) {
+      const f = vrm.expressionManager.getValue(key)
+      if (f > 1e-8) expressions[key] = f
+    }
+    const preset = (poses[name] = { bones, expressions, clip, seconds: t, vehicle })
+    const before = snapshot()
+    seek('Drive', 0.5)
+    applyPose(vrm, preset, {})
+    snapshot().forEach((m, i) => {
+      check(
+        m.elements.every((x, k) => Math.abs(x - before[i].elements[k]) < 1e-6),
+        'Pose mismatch ' + name + ' ' + names[i],
+      )
+    })
+    for (const [key, f] of Object.entries(expressions))
+      check(Math.abs(vrm.expressionManager.getValue(key) - f) < 1e-6, key)
+  }
+  return {
+    model: 'galmom_v1.vrm',
+    units: 'metres',
+    localRotations: 'xyzw',
+    frame: 'VRM 1.0 normalized humanoid, +Y up, +Z forward. Driving poses in Car space.',
+    steeringWheel: { center: spec.steering_center, axis: spec.steering_axis, radius: spec.steering_radius },
+    poses,
+  }
+}
 export function replay(actor, glb, car) {
   const player = galmomPlayer(actor)
   const vrm = player.vrm
@@ -131,6 +209,7 @@ export function replay(actor, glb, car) {
     glbMeshes = morphMeshes(glb)
   const frames = {}
   const seconds = {}
+  const peakAngleDegrees = {}
   check(glb.animations.length === Object.keys(player.takes).length, 'Clip count')
   for (const clip of glb.animations) {
     const take = player.takes[clip.name]
@@ -146,15 +225,20 @@ export function replay(actor, glb, car) {
     action.clampWhenFinished = true
     action.play()
     frames[clip.name] = take.frames + 1
+    const previous = bones.map(() => new T.Quaternion())
+    let peak = 0
     for (let i = 0; i <= take.frames; i++) {
       const t = i / player.fps
-      const {door,window,wheel} = player.seek(clip.name, t)
+      const { door, window, wheel } = player.seek(clip.name, t)
       if (clip.name === 'ExitCar') check(Math.abs(door - extras.doorRadians[i]) < 1e-6, 'Door sync')
-      if(clip.name==='Window')check(Math.abs(window-extras.windowFraction[i])<1e-6,'Window sync')
-      if(clip.name==='Drive')check(Math.abs(wheel-extras.wheelRadians[i])<1e-6,'Steering sync')
+      if (clip.name === 'Window') check(Math.abs(window - extras.windowFraction[i]) < 1e-6, 'Window sync')
+      if (clip.name === 'Drive') check(Math.abs(wheel - extras.wheelRadians[i]) < 1e-6, 'Steering sync')
       mixer.setTime(t)
       glb.scene.updateMatrixWorld(true)
-      for (const [a, b] of bones) {
+      for (const [number, [a, b]] of bones.entries()) {
+        const old = previous[number]
+        if (i) peak = Math.max(peak, T.MathUtils.radToDeg(old.angleTo(a.quaternion.clone().normalize())))
+        old.copy(a.quaternion).normalize()
         const x = a.quaternion.clone().normalize().angleTo(b.quaternion.clone().normalize())
         if (x > rotationError) worst = [clip.name, i, a.name]
         rotationError = Math.max(rotationError, x)
@@ -168,6 +252,8 @@ export function replay(actor, glb, car) {
           )
         }
     }
+    peakAngleDegrees[clip.name] = +peak.toFixed(3)
+    check(peak < 20, 'Excessive angle change in ' + clip.name)
     mixer.stopAllAction()
   }
   check(
@@ -180,6 +266,7 @@ export function replay(actor, glb, car) {
     rig: names.length,
     expressions: tests,
     framesPerFormat: frames,
+    peakAngleDegrees,
     seconds,
     rotationError,
     translationError,
@@ -187,4 +274,3 @@ export function replay(actor, glb, car) {
     fit: fitTest,
   }
 }
-

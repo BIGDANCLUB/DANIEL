@@ -1,0 +1,220 @@
+[
+  {
+    "n": "1",
+    "art": "talk1",
+    "caption": "後ろの車、／近すぎ…",
+    "highlight": "近すぎ",
+    "start": 0.2,
+    "end": 2.12
+  },
+  {
+    "n": "2",
+    "art": "talk2",
+    "caption": "おっそ！／早くどいてよ！",
+    "highlight": "どいて",
+    "start": 2.25,
+    "end": 4.63
+  },
+  {
+    "n": "3",
+    "art": "note3",
+    "caption": "車間を詰めてくる",
+    "start": 4.68,
+    "end": 6.9
+  },
+  {
+    "n": "4",
+    "art": "talk4",
+    "caption": "ちんたら走ってん／じゃないよ！",
+    "highlight": "ちんたら",
+    "start": 7.02,
+    "end": 8.91
+  },
+  {
+    "n": "5",
+    "art": "note5",
+    "caption": "前に入って急停止",
+    "start": 9.03,
+    "end": 11.47
+  },
+  {
+    "n": "6",
+    "art": "talk6",
+    "caption": "きゃっ…！",
+    "highlight": "きゃっ",
+    "start": 11.66,
+    "end": 12.63
+  },
+  {
+    "n": "7",
+    "art": "talk7",
+    "caption": "ちょっと！／降りなさいよ！",
+    "highlight": "降りなさい",
+    "start": 12.79,
+    "end": 14.43
+  },
+  {
+    "n": "8",
+    "art": "talk8",
+    "caption": "ドア、ロック…！",
+    "highlight": "ロック",
+    "start": 14.56,
+    "end": 15.71
+  },
+  {
+    "n": "9a",
+    "art": "talk9a",
+    "caption": "こっちは子供が／乗ってんのに！",
+    "highlight": "子供",
+    "start": 15.84,
+    "end": 17.58
+  },
+  {
+    "n": "9b",
+    "art": "talk9b",
+    "caption": "危ない／運転しないでよ！",
+    "highlight": "危ない",
+    "start": 17.71,
+    "end": 19.27
+  },
+  {
+    "n": "10",
+    "art": "talk10",
+    "caption": "え…私！？",
+    "highlight": "私",
+    "start": 19.4,
+    "end": 21.33
+  },
+  {
+    "n": "11a",
+    "art": "talk11a",
+    "caption": "車を／止められました！",
+    "highlight": "止められ",
+    "start": 21.46,
+    "end": 23.28
+  },
+  {
+    "n": "11b",
+    "art": "talk11b",
+    "caption": "あおば公園／の前です",
+    "highlight": "あおば公園",
+    "start": 23.41,
+    "end": 24.76
+  },
+  {
+    "n": "12",
+    "art": "note12",
+    "caption": "ドラレコ 前後で録画中",
+    "start": 24.81,
+    "end": 26.61
+  },
+  {
+    "n": "13",
+    "art": "note13",
+    "caption": "警察官が到着",
+    "start": 26.7,
+    "end": 29.14
+  },
+  {
+    "n": "14a",
+    "art": "talk14a",
+    "caption": "おまわりさん！",
+    "highlight": "おまわりさん",
+    "start": 29.32,
+    "end": 30.13
+  },
+  {
+    "n": "14b",
+    "art": "talk14b",
+    "caption": "こっちは子供が／乗ってんの！",
+    "highlight": "子供",
+    "start": 30.26,
+    "end": 31.86
+  },
+  {
+    "n": "15",
+    "art": "talk15",
+    "caption": "悪いのは向こう！",
+    "highlight": "向こう",
+    "start": 31.99,
+    "end": 32.97
+  },
+  {
+    "n": "16",
+    "art": "talk16",
+    "caption": "映像、／見せてもらえますか？",
+    "highlight": "映像",
+    "start": 33.1,
+    "end": 35.26
+  },
+  {
+    "n": "17a",
+    "art": "note17a",
+    "caption": "後ろの記録",
+    "start": 35.31,
+    "end": 37.47
+  },
+  {
+    "n": "17b",
+    "art": "note17b",
+    "caption": "前の記録",
+    "start": 37.51,
+    "end": 39.93
+  },
+  {
+    "n": "18a",
+    "art": "talk18a",
+    "caption": "前に入って、／止まってますね",
+    "highlight": "止まってます",
+    "start": 40.05,
+    "end": 42.49
+  },
+  {
+    "n": "18b",
+    "art": "talk18b",
+    "caption": "どうして／止まったんですか？",
+    "highlight": "どうして",
+    "start": 42.64,
+    "end": 44.27
+  },
+  {
+    "n": "19",
+    "art": "talk19",
+    "caption": "は？子供が／泣いたらどうすんの！？",
+    "highlight": "泣いたら",
+    "start": 44.4,
+    "end": 46.83
+  },
+  {
+    "n": "20",
+    "art": "talk20",
+    "caption": "だいたい、／あの子がトロいから！",
+    "highlight": "トロい",
+    "start": 46.96,
+    "end": 48.69
+  },
+  {
+    "n": "21",
+    "art": "talk21",
+    "caption": "あの、／止まった理由を…",
+    "highlight": "理由",
+    "start": 48.82,
+    "end": 51.0
+  },
+  {
+    "n": "22a",
+    "art": "talk22a",
+    "caption": "聞いてんの！？",
+    "highlight": "聞いてんの",
+    "start": 51.1,
+    "end": 51.85
+  },
+  {
+    "n": "22b",
+    "art": "talk22b",
+    "caption": "こっちは子供が…",
+    "highlight": "子供",
+    "start": 51.98,
+    "end": 53.51
+  }
+]

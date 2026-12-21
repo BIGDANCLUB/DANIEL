@@ -1,0 +1,266 @@
+[
+  {
+    "n": "1",
+    "start": 0.2,
+    "end": 2.01,
+    "trim": [
+      5,
+      186
+    ],
+    "who": "minase",
+    "file": "lines/01_minase.wav",
+    "text": "後ろの車、近すぎ…"
+  },
+  {
+    "n": "2",
+    "start": 2.25,
+    "end": 4.52,
+    "trim": [
+      6,
+      233
+    ],
+    "who": "kirara",
+    "file": "lines/02_kirara.wav",
+    "text": "おっそ！早くどいてよ！"
+  },
+  {
+    "n": "4",
+    "start": 7.02,
+    "end": 8.8,
+    "trim": [
+      5,
+      183
+    ],
+    "who": "kirara",
+    "file": "lines/04_kirara.wav",
+    "text": "ちんたら走ってんじゃないよ！"
+  },
+  {
+    "n": "6",
+    "start": 11.66,
+    "end": 12.52,
+    "trim": [
+      6,
+      92
+    ],
+    "who": "minase",
+    "file": "lines/06_minase.wav",
+    "text": "きゃっ…！"
+  },
+  {
+    "n": "7",
+    "start": 12.79,
+    "end": 14.32,
+    "trim": [
+      5,
+      158
+    ],
+    "who": "kirara",
+    "file": "lines/07_kirara.wav",
+    "text": "ちょっと！降りなさいよ！"
+  },
+  {
+    "n": "8",
+    "start": 14.56,
+    "end": 15.6,
+    "trim": [
+      6,
+      110
+    ],
+    "who": "minase",
+    "file": "lines/08_minase.wav",
+    "text": "ドア、ロック…！"
+  },
+  {
+    "n": "9a",
+    "start": 15.84,
+    "end": 17.47,
+    "trim": [
+      6,
+      169
+    ],
+    "who": "kirara",
+    "file": "lines/09a_kirara.wav",
+    "text": "こっちは子供が乗ってんのに！"
+  },
+  {
+    "n": "9b",
+    "start": 17.71,
+    "end": 19.16,
+    "trim": [
+      6,
+      151
+    ],
+    "who": "kirara",
+    "file": "lines/09b_kirara.wav",
+    "text": "危ない運転しないでよ！"
+  },
+  {
+    "n": "10",
+    "start": 19.4,
+    "end": 21.22,
+    "trim": [
+      6,
+      188
+    ],
+    "who": "minase",
+    "file": "lines/10_minase.wav",
+    "text": "え…私！？"
+  },
+  {
+    "n": "11a",
+    "start": 21.46,
+    "end": 23.17,
+    "trim": [
+      6,
+      177
+    ],
+    "who": "minase",
+    "file": "lines/11a_minase.wav",
+    "text": "車を止められました！"
+  },
+  {
+    "n": "11b",
+    "start": 23.41,
+    "end": 24.65,
+    "trim": [
+      5,
+      129
+    ],
+    "who": "minase",
+    "file": "lines/11b_minase.wav",
+    "text": "あおば公園の前です"
+  },
+  {
+    "n": "14a",
+    "start": 29.32,
+    "end": 30.02,
+    "trim": [
+      6,
+      76
+    ],
+    "who": "kirara",
+    "file": "lines/14a_kirara.wav",
+    "text": "おまわりさん！"
+  },
+  {
+    "n": "14b",
+    "start": 30.26,
+    "end": 31.75,
+    "trim": [
+      6,
+      155
+    ],
+    "who": "kirara",
+    "file": "lines/14b_kirara.wav",
+    "text": "こっちは子供が乗ってんの！"
+  },
+  {
+    "n": "15",
+    "start": 31.99,
+    "end": 32.86,
+    "trim": [
+      6,
+      93
+    ],
+    "who": "kirara",
+    "file": "lines/15_kirara.wav",
+    "text": "悪いのは向こう！"
+  },
+  {
+    "n": "16",
+    "start": 33.1,
+    "end": 35.15,
+    "trim": [
+      4,
+      209
+    ],
+    "who": "police",
+    "file": "lines/16_police.wav",
+    "text": "映像、見せてもらえますか？"
+  },
+  {
+    "n": "18a",
+    "start": 40.05,
+    "end": 42.4,
+    "trim": [
+      6,
+      241
+    ],
+    "who": "police",
+    "file": "lines/18a_police.wav",
+    "text": "前に入って、止まってますね"
+  },
+  {
+    "n": "18b",
+    "start": 42.64,
+    "end": 44.16,
+    "trim": [
+      6,
+      158
+    ],
+    "who": "police",
+    "file": "lines/18b_police.wav",
+    "text": "どうして止まったんですか？"
+  },
+  {
+    "n": "19",
+    "start": 44.4,
+    "end": 46.72,
+    "trim": [
+      4,
+      236
+    ],
+    "who": "kirara",
+    "file": "lines/19_kirara.wav",
+    "text": "は？子供が泣いたらどうすんの！？"
+  },
+  {
+    "n": "20",
+    "start": 46.96,
+    "end": 48.58,
+    "trim": [
+      1,
+      163
+    ],
+    "who": "kirara",
+    "file": "lines/20_kirara.wav",
+    "text": "だいたい、あの子がトロいから！"
+  },
+  {
+    "n": "21",
+    "start": 48.82,
+    "end": 50.89,
+    "trim": [
+      6,
+      213
+    ],
+    "who": "police",
+    "file": "lines/21_police.wav",
+    "text": "あの、止まった理由を…"
+  },
+  {
+    "n": "22a",
+    "start": 51.1,
+    "end": 51.74,
+    "trim": [
+      6,
+      70
+    ],
+    "who": "kirara",
+    "file": "lines/22a_kirara.wav",
+    "text": "聞いてんの！？"
+  },
+  {
+    "n": "22b",
+    "start": 51.98,
+    "end": 52.9,
+    "trim": [
+      6,
+      98
+    ],
+    "who": "kirara",
+    "file": "lines/22b_kirara.wav",
+    "text": "こっちは子供が…"
+  }
+]

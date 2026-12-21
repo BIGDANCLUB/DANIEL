@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>姫野キララ ｜ ざまぁドライブ</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--ink:#302536;--wine:#a22753;--sub:#6b5a68;--rule:#e5dae1}
+    body{margin:0;background:#f6f2f3;color:var(--ink);font:15px/1.5 "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif}
+    main{max-width:1500px;padding:18px clamp(16px,3vw,50px);margin:auto}
+    button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;border:1px solid var(--rule);padding:8px 13px;background:white;border-radius:9px;min-height:39px}
+    button,select,input{cursor:pointer;accent-color:var(--wine)}
+    button:hover:not(:disabled),select:hover{background:#fdf1f3;border-color:#c0758f}
+    button.on,button.on:hover,#play:not(:disabled){background:var(--wine);color:white;border-color:var(--wine)}
+    button:disabled,input:disabled{opacity:.47;cursor:default}
+    :focus-visible{outline:3px solid #cc77a4;outline-offset:3px}
+    header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    h1{font-size:26px;letter-spacing:.08em;margin:0;line-height:1.35}
+    .brand{color:var(--wine);font-weight:bold;font-size:13px;letter-spacing:.15em}
+    .main{display:grid;grid-template-columns:minmax(0,1fr) 337px;gap:16px;margin:16px 0}
+    aside,article{overflow:hidden;background:white;border:1px solid var(--rule);border-radius:17px}
+    article{display:flex;flex-direction:column}
+    aside{padding:4px 22px 12px}
+    section{padding:17px 0}
+    section+section,nav{border-top:1px solid var(--rule)}
+    section h2{font-size:16px;margin:0 0 12px;letter-spacing:.08em}
+    .stage{flex:1;position:relative;min-height:max(485px,calc(100dvh - 247px));background:radial-gradient(ellipse at 50% 35%,#fff 33%,#f6f0f5 100%)}
+    canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+    canvas:active{cursor:grabbing}
+    #status{position:absolute;top:10px;left:15px;pointer-events:none;color:var(--sub);border-radius:6px;padding:4px 8px;background:#fffd;font-size:13px}
+    nav{padding:12px 18px}
+    #play{width:92px;flex-shrink:0}
+    .step{padding:4px 8px;min-width:32px;font-size:19px;line-height:1}
+    input[type=range]{width:100%}
+    input{min-width:0;flex:1}
+    #clock,output{display:inline-block;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+    #clock{min-width:94px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .grid button{padding:8px 5px}
+    .three{grid-template-columns:repeat(3,1fr)}
+    .row{margin-top:10px;font-size:14px}
+    #mood{width:100%}
+    label{font-weight:bold;font-size:14px}
+    small,footer{font-size:13px;color:var(--sub)}
+    footer{flex-wrap:wrap}
+    a{color:inherit}
+    details{margin-top:13px;color:var(--sub);font-size:12px}
+    summary{cursor:pointer}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    @media(max-width:785px){
+      main{padding:12px}.main{grid-template-columns:100%;gap:11px;margin:12px 0}
+      .stage{min-height:clamp(278px,54dvh,520px)}h1{font-size:22px}
+      nav{padding:9px;gap:6px}#clock{min-width:84px}#play{width:68px;padding:5px 2px}.step{padding:2px;min-width:25px}
+      section{padding:11px 0}aside{padding:4px 13px}.grid{gap:6px}.grid button{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="brand">ざまぁドライブ</div><h1>姫野キララ</h1></div>
+    <button id="reset">最初に戻す</button>
+  </header>
+  <div class="main">
+    <article>
+      <div class="stage">
+        <canvas id="view" aria-label="キララの3Dモデル"></canvas>
+        <div role="status" id="status">モデルを読み込んでいます…</div>
+      </div>
+      <nav aria-label="時間の調整">
+        <button id="play" disabled>再生</button>
+        <button id="prev" class="step" aria-label="1コマ戻る" title="1コマ戻る" disabled>‹</button><input type="range" id="time" min="0" max="1" step="0.001" value="0" aria-label="再生位置" disabled>
+        <button id="next" class="step" aria-label="1コマ進む" title="1コマ進む" disabled>›</button><span id="clock">0.00 / 0.00 秒</span>
+      </nav>
+    </article>
+    <aside>
+      <section><h2>動き</h2><div id="takes" class="grid"></div></section>
+      <section><h2>表情と目線</h2>
+        <select aria-label="表情" id="mood"></select>
+        <div class="row"><label for="amount">強さ</label><input type="range" id="amount" min="0" max="1" step="0.01" value="1"><output for="amount" id="value">100%</output></div>
+      </section>
+      <section><h2>カメラ</h2>
+        <div class="grid three" id="zoom"><button data-key="scene">基本</button><button data-key="full">全身</button><button data-key="face">顔</button></div>
+        <div class="row"><label for="yaw">回転</label><input type="range" id="yaw" min="0" max="360" step="1" value="0"><output id="angle" for="yaw">0°</output></div>
+        <div class="row"><label><input type="checkbox" id="auto"> 自動回転</label><label><input type="checkbox" id="vehicle"> ワゴンを表示</label></div>
+        <div class="row"><small>ドラッグで回転、ホイールかピンチで拡大</small></div>
+      </section>
+    </aside>
+  </div>
+  <footer><span>姫野キララ v1　／　VRM 1.0　／　約160 cm</span><span>作者専用・再配布禁止</span></footer>
+  <details><summary>表示に使ったソフトウェアの利用条件</summary><pre>__NOTICES__</pre></details>
+</main>
+<script id="actor" type="application/octet-stream">__ACTOR__</script>
+<script id="car" type="application/octet-stream">__CAR__</script>
+<script>__APP__</script>
+</body></html>

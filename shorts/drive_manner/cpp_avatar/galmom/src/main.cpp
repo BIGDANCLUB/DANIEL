@@ -11,9 +11,9 @@
 #include "phone.h"
 using namespace atelier;
 using namespace atelier::kirara;
-int main(){
-    materials[hair].name="Milk tea";
-    materials[leather].name="Platform sole";
+int main() {
+    materials[hair].name = "Milk tea";
+    materials[leather].name = "Platform sole";
     face();
     eyes();
     mouth();

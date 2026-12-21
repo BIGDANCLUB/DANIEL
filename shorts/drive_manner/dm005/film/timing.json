@@ -1,0 +1,206 @@
+[
+  {
+    "n": 1,
+    "start": 0.2,
+    "end": 3.11,
+    "who": "kanamori",
+    "text": "ここ抜けりゃ、近道なんだよ",
+    "trim": [
+      253,
+      544
+    ],
+    "file": "lines/01_kanamori.wav"
+  },
+  {
+    "n": 2,
+    "start": 3.35,
+    "end": 6.08,
+    "who": "kanamori",
+    "text": "標識？知らねぇよ",
+    "trim": [
+      124,
+      397
+    ],
+    "file": "lines/02_kanamori.wav"
+  },
+  {
+    "n": 4,
+    "start": 9.15,
+    "end": 11.01,
+    "who": "kanamori",
+    "text": "楽勝、楽勝",
+    "trim": [
+      3,
+      189
+    ],
+    "file": "lines/04_kanamori.wav"
+  },
+  {
+    "n": 5,
+    "start": 11.25,
+    "end": 12.76,
+    "who": "kanamori",
+    "text": "げっ…あの車…",
+    "trim": [
+      0,
+      151
+    ],
+    "file": "lines/05_kanamori.wav"
+  },
+  {
+    "n": 7,
+    "start": 14.36,
+    "end": 16.26,
+    "who": "kowamote",
+    "text": "…また、あなたですか",
+    "trim": [
+      91,
+      281
+    ],
+    "file": "lines/07_kowamote.wav"
+  },
+  {
+    "n": 8,
+    "start": 16.5,
+    "end": 17.47,
+    "who": "kanamori",
+    "text": "ひっ…！",
+    "trim": [
+      0,
+      97
+    ],
+    "file": "lines/08_kanamori.wav"
+  },
+  {
+    "n": 9,
+    "start": 17.71,
+    "end": 19.76,
+    "who": "kowamote",
+    "text": "ここ、一方通行ですよ",
+    "trim": [
+      6,
+      211
+    ],
+    "file": "lines/09_kowamote.wav"
+  },
+  {
+    "n": 10,
+    "start": 20.0,
+    "end": 21.83,
+    "who": "kanamori",
+    "text": "す、すみません…！",
+    "trim": [
+      1,
+      184
+    ],
+    "file": "lines/10_kanamori.wav"
+  },
+  {
+    "n": 12,
+    "start": 27.39,
+    "end": 28.71,
+    "who": "kanamori",
+    "text": "後ろ、見えねぇ…",
+    "trim": [
+      4,
+      136
+    ],
+    "file": "lines/12_kanamori.wav"
+  },
+  {
+    "n": 14,
+    "start": 31.04,
+    "end": 33.96,
+    "who": "kanamori",
+    "text": "車、切れねぇ…！",
+    "trim": [
+      0,
+      292
+    ],
+    "file": "lines/14_kanamori.wav"
+  },
+  {
+    "n": 15,
+    "start": 34.2,
+    "end": 35.72,
+    "who": "kowamote",
+    "text": "…後ろ、見えてます？",
+    "trim": [
+      6,
+      158
+    ],
+    "file": "lines/15_kowamote.wav"
+  },
+  {
+    "n": 16,
+    "start": 35.96,
+    "end": 37.19,
+    "who": "kanamori",
+    "text": "み、見えねぇ…！",
+    "trim": [
+      0,
+      123
+    ],
+    "file": "lines/16_kanamori.wav"
+  },
+  {
+    "n": "17b",
+    "start": 39.09,
+    "end": 40.55,
+    "who": "kanamori",
+    "text": "あっ、自転車…！",
+    "trim": [
+      0,
+      146
+    ],
+    "file": "lines/17b_kanamori.wav"
+  },
+  {
+    "n": "17c",
+    "start": 40.79,
+    "end": 44.32,
+    "who": "kanamori",
+    "text": "すみません、誘導を…",
+    "trim": [
+      0,
+      353
+    ],
+    "file": "lines/17c_kanamori.wav"
+  },
+  {
+    "n": "18a",
+    "start": 44.56,
+    "end": 45.63,
+    "who": "kanamori",
+    "text": "もう一度、確認…",
+    "trim": [
+      6,
+      113
+    ],
+    "file": "lines/18a_kanamori.wav"
+  },
+  {
+    "n": "18c",
+    "start": 48.44,
+    "end": 50.39,
+    "who": "kanamori",
+    "text": "やっと戻れた…",
+    "trim": [
+      90,
+      285
+    ],
+    "file": "lines/18c_kanamori.wav"
+  },
+  {
+    "n": 19,
+    "start": 50.63,
+    "end": 53.93,
+    "who": "kanamori",
+    "text": "もう二度と、近道しねぇ…！",
+    "trim": [
+      0,
+      330
+    ],
+    "file": "lines/19_kanamori.wav"
+  }
+]

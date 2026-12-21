@@ -188,7 +188,6 @@ def frame(b, t, rng):
             put_np(out, role_tag(role), x, CAT_BOTTOM - h - 46)
     # セリフ
     if b["text"]:
-        role = cats[b["spk"]][0] if b["spk"] is not None else None
         k2 = 1.0 if t > 0.1 else 0.6 + 0.4 * t / 0.1
         if "big" in fx:
             put_np(out, txt(b["text"], 200, b["col"]), W / 2, H * 0.42, k2)   # 170 → 200
@@ -196,8 +195,7 @@ def frame(b, t, rng):
             tp = txt(b["text"], 132, b["col"])   # 12/21 ユーザー指定：字幕をもっと大きく（96 → 132）
             cy = H - 40 - tp[1].shape[0] / 2
             put_np(out, tp, W / 2, cy, k2)
-            if role:
-                put_np(out, role_tag(role), W / 2, cy - tp[1].shape[0] / 2 - 44)
+            # 12/21 ユーザー指定：字幕の上の名札はいらない（猫の頭の上の名札だけ）
     if b.get("place"):
         put_np(out, small(b["place"]), 40 + small(b["place"])[1].shape[1] / 2, 44)
     if b.get("note"):

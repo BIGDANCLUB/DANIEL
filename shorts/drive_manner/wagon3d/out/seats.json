@@ -1,0 +1,172 @@
+{
+  "units": "m",
+  "up": "+Y",
+  "forward": "+Z",
+  "right": "-X",
+  "cars": {
+    "galmom_wagon": {
+      "size_m": [
+        1.64,
+        1.87,
+        3.8
+      ],
+      "body_width_excludes_mirrors": true,
+      "floor_y": 0.28,
+      "driver_hip": [
+        -0.361,
+        0.726,
+        0.115
+      ],
+      "seats": [
+        {
+          "row": 1,
+          "position": "driver",
+          "hip": [
+            -0.361,
+            0.726,
+            0.115
+          ],
+          "cushion_top": [
+            -0.361,
+            0.6455,
+            0.181
+          ]
+        },
+        {
+          "row": 1,
+          "position": "passenger",
+          "hip": [
+            0.361,
+            0.726,
+            0.115
+          ],
+          "cushion_top": [
+            0.361,
+            0.6455,
+            0.181
+          ]
+        },
+        {
+          "row": 2,
+          "position": "right",
+          "hip": [
+            -0.349,
+            0.738,
+            -0.857
+          ],
+          "cushion_top": [
+            -0.349,
+            0.6575,
+            -0.791
+          ]
+        },
+        {
+          "row": 2,
+          "position": "left",
+          "hip": [
+            0.349,
+            0.738,
+            -0.857
+          ],
+          "cushion_top": [
+            0.349,
+            0.6575,
+            -0.791
+          ]
+        }
+      ],
+      "steering_center": [
+        -0.361,
+        1.02495,
+        0.522475
+      ],
+      "steering_axis": [
+        0,
+        -0.33706526051221875,
+        0.9414812850799691
+      ],
+      "steering_radius": 0.172008,
+      "driver_door": {
+        "node": "Door_R",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          -0.7679999999999999,
+          0.221,
+          0.785
+        ],
+        "open_degrees": 62
+      },
+      "wheels": {
+        "radius": 0.302,
+        "steer_nodes": [
+          "Steer_FR",
+          "Steer_FL"
+        ],
+        "spin_nodes": [
+          "Roll_FR",
+          "Roll_FL",
+          "Roll_RR",
+          "Roll_RL"
+        ],
+        "centers": {
+          "FR": [
+            -0.712,
+            0.302,
+            1.23
+          ],
+          "FL": [
+            0.712,
+            0.302,
+            1.23
+          ],
+          "RR": [
+            -0.712,
+            0.302,
+            -1.36
+          ],
+          "RL": [
+            0.712,
+            0.302,
+            -1.36
+          ]
+        },
+        "steering_range_deg": [
+          -25,
+          25
+        ],
+        "forward_roll_axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "steering_node": "SteeringWheel",
+      "driver_window": {
+        "node": "Pane_-1_2",
+        "open_delta": [
+          0.008,
+          -0.654,
+          0
+        ]
+      },
+      "sticker": {
+        "node": "BabyInCar",
+        "text": "BABY IN CAR"
+      },
+      "child_seat": "ChildSeat",
+      "rear_adult": "right",
+      "front_passenger_door": "Door_L",
+      "mesh": {
+        "triangles": 684686,
+        "bytes": 18754656,
+        "nodes": 41,
+        "materials": 59,
+        "unique_triangles": 583022
+      }
+    }
+  }
+}

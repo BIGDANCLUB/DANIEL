@@ -322,7 +322,7 @@ def console(c):
         for j in range(-2,3):
             box('Graphite',np.array(o)+rot(X,.371)@np.array([0,.015*j,-.015]),(.057,.005,.003),.001,n=1)
 
-def interior(c):
+def interior(c,second_row=None):
     v=c.v
     part('Cabin',parent='Car')
     # Floor/build-ups inside the rear quarter panels
@@ -349,7 +349,8 @@ def interior(c):
         door_card(c,s)
         part('Cabin')
         seat(c,s*c.seatX,c.hipY,c.hipZ,.569 if v else .466,True,1,'driver' if s<0 else 'passenger')
-        seat(c,s*(.424 if v else .318),c.hipY-.007,c.hipZ-(1.074 if v else .802),.579 if v else .479,False,2,'right' if s<0 else 'left')
+        x2,y2,z2,w2=second_row or ((.424 if v else .318),c.hipY-.007,c.hipZ-(1.074 if v else .802),.579 if v else .479)
+        seat(c,s*x2,y2,z2,w2,False,2,'right' if s<0 else 'left')
         if v:seat(c,s*.321,c.hipY+.041,-1.799,.54,False,3,'right' if s<0 else 'left')
     part('Cockpit',parent='Car')
     console(c)

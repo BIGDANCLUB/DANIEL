@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="736" viewBox="0 0 800 368">
+  <title>BABY IN CAR</title>
+  <rect x="3" y="3" width="794" height="362" rx="63" fill="#fff9dd"/>
+  <rect x="10" y="10" width="780" height="348" rx="56" fill="#1d2134"/>
+  <rect x="24" y="24" width="752" height="320" rx="43" fill="#ffdc19"/>
+  <g stroke="#242136" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Small sleeping face in a crescent bib -->
+    <path fill="#ff9160" stroke-width="12" d="M56 224Q145 183 279 226C267 322 123 373 56 224Z"/>
+    <path fill="#fffdf0" stroke="none" d="M81 241Q174 223 251 245Q213 283 180 280Q107 282 81 241Z"/>
+    <g transform="rotate(-9 166 184)">
+      <path fill="#ffe5bb" stroke-width="12" d="M60 164C73 30 265 30 272 168C306 153 309 217 271 211C250 292 83 292 60 211C24 217 26 150 60 164Z"/>
+      <path fill="none" stroke-width="10" d="M172 71C182 92 145 109 143 83C134 43 196 32 201 65"/>
+      <g stroke="none" fill="#ff9879">
+        <ellipse cx="94" cy="201" rx="20" ry="11"/><ellipse cx="237" cy="201" rx="20" ry="11"/>
+      </g>
+      <path fill="none" stroke-width="12" d="M92 167Q108 190 130 169 M202 169Q219 190 238 167"/>
+      <path fill="none" stroke-width="7" d="M158 193Q165 188 171 193"/>
+      <ellipse cx="166" cy="228" rx="37" ry="22" fill="#75e3dc" stroke-width="8"/>
+      <circle cx="166" cy="242" r="18" fill="#fffdf8" stroke-width="7"/>
+      <circle cx="166" cy="243" r="7" fill="#f1b370" stroke="none"/>
+    </g>
+  </g>
+  <g fill="#fffdf0"><path d="M63 54L71 77L92 84L71 91L63 115L55 91L35 84L55 77Z"/>
+  <path d="M270 44L277 64L297 70L277 76L270 96L263 76L243 70L263 64Z"/></g>
+  <!-- Original hand-lettered paths. No font dependency. -->
+  <g fill="none" stroke="#15192c" stroke-width="29" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M334 165V65H372C414 65 413 113 376 113H334H380C423 113 421 165 378 165Z"/>
+    <path d="M441 165L477 65H486L521 165M453 137H509"/>
+    <path d="M557 165V65H595C637 65 636 113 599 113H557H603C646 113 644 165 601 165Z"/>
+    <path d="M658 65L699 120L741 65M699 121V165"/>
+    <g stroke-width="24">
+      <path d="M331 220V305 M371 305V220L430 305V220"/>
+      <path d="M542 231C521 205 482 223 482 262C482 303 519 323 544 294"/>
+      <path d="M570 305L600 220H607L637 305M582 281H627"/>
+      <path d="M670 305V220H704C750 220 746 268 706 268H671M700 268L736 305"/>
+    </g>
+  </g>
+</svg>

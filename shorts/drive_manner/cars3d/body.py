@@ -38,7 +38,7 @@ def endcaps(c,s,back):
     for u in ([.894] if v else []):
         pipe('Seal',[bow(c,s,u+.054*t,t) for t in lin(0,1,28)],.0027,6)
 
-def lower(c,s):
+def lower(c,s,sliding=False):
     # Continuous body section trimmed around both wheel houses.
     v=c.v
     r=c.R+(.046 if v else .037)
@@ -135,11 +135,11 @@ def lower(c,s):
         w=.189 if v else .166
         ball('Graphite' if v else 'Body',(s*(x-.009),y,z),(.012,.046,.073),n=32)
         for t in (-1,1):
-            box('Chrome' if v else 'Body',(s*(x+.011),y,z+t*(w/2-.02)),(.035,.027,.035),.011)
-        ball('Chrome' if v else 'Body',(s*(x+.031),y,z),(.015,.017,w/2),power=.54,n=32)
+            box('Chrome' if v or sliding else 'Body',(s*(x+.011),y,z+t*(w/2-.02)),(.035,.027,.035),.011)
+        ball('Chrome' if v or sliding else 'Body',(s*(x+.031),y,z),(.015,.017,w/2),power=.54,n=32)
         pipe('Piano' if v else 'Chrome',[(s*(x+.045),y-.003,z+t*w) for t in lin(-.41,.41,10)],.0022,6)
         if leaf:box('Seal',(s*(x+.046),y,z-.056),(.004,.009,.011),.001)
-    handle(b-(.137 if v else .589),False)
+    handle(b-(.137 if v or sliding else .589),False)
     # Fuel flap on passenger side
     if s>0:
         z=-1.986 if v else -1.201
@@ -335,13 +335,13 @@ def sideglass(c,s,door):
         patch('Roof',lin(.87,.96,9),lin(0,1,56),lambda u,t:c.upper(s,mix(left(t),edge(t),u),t,.007))
         pipe('Roof',[c.upper(s,mix(left(.875),edge(.875),u),.875,.002) for u in lin(0,1,41)],.0094,10)
 
-def exterior(c):
+def exterior(c,sliding=False):
     part('Frame',parent='Car')
     for s in (-1,1):
         part('Frame')
         endcaps(c,s,False)
         endcaps(c,s,True)
-        door=lower(c,s)
+        door=lower(c,s,sliding)
         part('Frame')
         canopy(c,s)
         sideglass(c,s,door)

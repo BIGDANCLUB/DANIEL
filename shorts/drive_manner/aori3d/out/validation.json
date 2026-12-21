@@ -1,0 +1,29 @@
+{
+  "galmom_wagon.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 18754656,
+    "triangles": 684686,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 2,
+    "problems": []
+  },
+  "husband_v1.vrm": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 15080912,
+    "triangles": 362756,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 5,
+    "problems": []
+  },
+  "aori.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 37611192,
+    "triangles": 430356,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 8,
+    "problems": []
+  }
+}

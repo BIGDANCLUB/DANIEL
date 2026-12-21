@@ -15,9 +15,10 @@
  "lines": [
   {
    "who": "kanamori",
-   "say": "ここ抜けりゃ、近道なんだよ",
-   "tone": "得意げに、にやにや",
-   "out": "lines/01_kanamori.wav"
+   "say": "一方通行だけど、ここ抜けりゃ近道なんだよなぁ！",
+   "tone": "得意げに、にやにや。テンポよく一気に言う",
+   "out": "lines/01_kanamori.wav",
+   "text": "一方通行だけど、ここ抜けりゃ近道なんだよなぁ！"
   },
   {
    "who": "kanamori",

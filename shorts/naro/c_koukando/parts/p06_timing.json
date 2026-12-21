@@ -1,0 +1,682 @@
+{
+  "p06_s01": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 0.6,
+    "end": 4.782,
+    "wav_seconds": null,
+    "say": "その日の夕方。二人で、委員会室を片づけていた。"
+  },
+  "p06_s02": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.38,
+    "wav_seconds": null,
+    "say": "きょうは、ありがとう。"
+  },
+  "p06_s03": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s04": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 1.1,
+    "end": 2.555,
+    "wav_seconds": null,
+    "say": "かっこよかった。"
+  },
+  "p06_s05": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s06": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 2.925,
+    "wav_seconds": null,
+    "say": "い、いや。ぼくは、ただ……。"
+  },
+  "p06_s07": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s08": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s09": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0.38,
+    "end": 1.471,
+    "wav_seconds": null,
+    "say": "落としたよ。"
+  },
+  "p06_s10": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s11": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.87,
+    "end": 1.9609999999999999,
+    "wav_seconds": null,
+    "say": "あれ。これ。"
+  },
+  "p06_s12": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0.38,
+    "end": 2.198,
+    "wav_seconds": null,
+    "say": "ほしのキーホルダー。"
+  },
+  "p06_s13": {
+    "frames": 138,
+    "seconds": 5.75,
+    "start": 0.16,
+    "end": 5.251,
+    "wav_seconds": null,
+    "say": "見おぼえがある。むかし、ぼくが持っていたものと、同じだ。"
+  },
+  "p06_s14": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s15": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0.93,
+    "end": 3.294,
+    "wav_seconds": null,
+    "say": "やっぱり、覚えてないよね。"
+  },
+  "p06_s16": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s17": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 1,
+    "end": 3.727,
+    "wav_seconds": null,
+    "say": "じゅうねんまえ。ななさいの夏。"
+  },
+  "p06_s18": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s19": {
+    "frames": 114,
+    "seconds": 4.75,
+    "start": 0.38,
+    "end": 3.835,
+    "wav_seconds": null,
+    "say": "お祭りで、泣いている女の子を見つけた。"
+  },
+  "p06_s20": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 1.1,
+    "end": 2.918,
+    "wav_seconds": null,
+    "say": "どうしたの？　迷子？"
+  },
+  "p06_s21": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0.87,
+    "end": 3.052,
+    "wav_seconds": null,
+    "say": "おかあさんが、いないの。"
+  },
+  "p06_s22": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.38,
+    "end": 3.653,
+    "wav_seconds": null,
+    "say": "だいじょうぶ。いっしょに、さがそう。"
+  },
+  "p06_s23": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s24": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.77,
+    "end": 2.043,
+    "wav_seconds": null,
+    "say": "これ、あげる。"
+  },
+  "p06_s25": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s26": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0.38,
+    "end": 4.198,
+    "wav_seconds": null,
+    "say": "ほしを持ってたら、もう、迷わないんだって。"
+  },
+  "p06_s27": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s28": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 1.2,
+    "end": 1.927,
+    "wav_seconds": null,
+    "say": "ほんと？"
+  },
+  "p06_s29": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.38,
+    "end": 1.107,
+    "wav_seconds": null,
+    "say": "ほんと。"
+  },
+  "p06_s30": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s31": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s32": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s33": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0.38,
+    "end": 2.198,
+    "wav_seconds": null,
+    "say": "きみ、よくころぶね。"
+  },
+  "p06_s34": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 1.1,
+    "end": 1.645,
+    "wav_seconds": null,
+    "say": "うん。"
+  },
+  "p06_s35": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s36": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s37": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s38": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 1.32,
+    "end": 2.047,
+    "wav_seconds": null,
+    "say": "きれい。"
+  },
+  "p06_s39": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s40": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s41": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 1.22,
+    "end": 3.5839999999999996,
+    "wav_seconds": null,
+    "say": "ねえ！　なまえ、おしえて！"
+  },
+  "p06_s42": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s43": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0.38,
+    "end": 3.2889999999999997,
+    "wav_seconds": null,
+    "say": "ぼくの名前は、花火の音で消えた。"
+  },
+  "p06_s44": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s45": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s46": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.69,
+    "end": 2.872,
+    "wav_seconds": null,
+    "say": "あのときの……迷子の子。"
+  },
+  "p06_s47": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0.78,
+    "end": 1.3250000000000002,
+    "wav_seconds": null,
+    "say": "うん。"
+  },
+  "p06_s48": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.7439999999999998,
+    "wav_seconds": null,
+    "say": "名前は、聞こえなかったの。"
+  },
+  "p06_s49": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 2.925,
+    "wav_seconds": null,
+    "say": "でも、顔は、ずっと覚えてた。"
+  },
+  "p06_s50": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 2.925,
+    "wav_seconds": null,
+    "say": "高校の入学式で見つけたとき、"
+  },
+  "p06_s51": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 3.1069999999999998,
+    "wav_seconds": null,
+    "say": "しんぞうが、止まるかと思った。"
+  },
+  "p06_s52": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.38,
+    "end": 3.653,
+    "wav_seconds": null,
+    "say": "入学式って……いちねんいじょう、前？"
+  },
+  "p06_s53": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s54": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0.38,
+    "end": 2.7439999999999998,
+    "wav_seconds": null,
+    "say": "ずっと、話しかけたかった。"
+  },
+  "p06_s55": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.7439999999999998,
+    "wav_seconds": null,
+    "say": "でも、わたし、ドジだから。"
+  },
+  "p06_s56": {
+    "frames": 126,
+    "seconds": 5.25,
+    "start": 0.38,
+    "end": 4.38,
+    "wav_seconds": null,
+    "say": "へんなところを見せたら、きらわれると思って。"
+  },
+  "p06_s57": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.38,
+    "end": 2.198,
+    "wav_seconds": null,
+    "say": "だから、練習したの。"
+  },
+  "p06_s58": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s59": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 2.562,
+    "wav_seconds": null,
+    "say": "勉強も。笑顔も。ぜんぶ。"
+  },
+  "p06_s60": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s61": {
+    "frames": 138,
+    "seconds": 5.75,
+    "start": 0.25,
+    "end": 5.159,
+    "wav_seconds": null,
+    "say": "あなたの前に立っても、はずかしくない人に、なりたくて。"
+  },
+  "p06_s62": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s63": {
+    "frames": 138,
+    "seconds": 5.75,
+    "start": 0.16,
+    "end": 5.251,
+    "wav_seconds": null,
+    "say": "がっこういちの美少女は、最初から完璧だったわけじゃない。"
+  },
+  "p06_s64": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.38,
+    "end": 2.562,
+    "wav_seconds": null,
+    "say": "ぼくに話しかけるために、"
+  },
+  "p06_s65": {
+    "frames": 114,
+    "seconds": 4.75,
+    "start": 0.38,
+    "end": 3.471,
+    "wav_seconds": null,
+    "say": "いちねんかけて、完璧になったんだ。"
+  },
+  "p06_s66": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s67": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.95,
+    "end": 1.677,
+    "wav_seconds": null,
+    "say": "ぼくは。"
+  },
+  "p06_s68": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0.38,
+    "end": 4.38,
+    "wav_seconds": null,
+    "say": "ドジなしらゆきさんのほうが、話しやすいけど。"
+  },
+  "p06_s69": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.88,
+    "end": 1.425,
+    "wav_seconds": null,
+    "say": "えっ。"
+  },
+  "p06_s70": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 3.471,
+    "wav_seconds": null,
+    "say": "ポスターを、さかさまに貼るほうが。"
+  },
+  "p06_s71": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 1.07,
+    "end": 3.434,
+    "wav_seconds": null,
+    "say": "も、もう！　それは忘れて！"
+  },
+  "p06_s72": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.7439999999999998,
+    "wav_seconds": null,
+    "say": "ほっぺが、両方青いほうが。"
+  },
+  "p06_s73": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0.6,
+    "end": 1.509,
+    "wav_seconds": null,
+    "say": "わすれて！"
+  },
+  "p06_s74": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s75": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s76": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s77": {
+    "frames": 90,
+    "seconds": 3.75,
+    "start": 0.38,
+    "end": 2.38,
+    "wav_seconds": null,
+    "say": "これ、まだ持っててよ。"
+  },
+  "p06_s78": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.38,
+    "wav_seconds": null,
+    "say": "もう、迷わないように。"
+  },
+  "p06_s79": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p06_s80": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 2.12,
+    "end": 2.665,
+    "wav_seconds": null,
+    "say": "うん。"
+  },
+  "p06_s81": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.7439999999999998,
+    "wav_seconds": null,
+    "say": "ひゃくの理由は、分かった。"
+  },
+  "p06_s82": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.38,
+    "end": 2.925,
+    "wav_seconds": null,
+    "say": "でもぼくは、自分の気持ちを、"
+  },
+  "p06_s83": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.38,
+    "end": 3.471,
+    "wav_seconds": null,
+    "say": "まだ、数字でしか考えていなかった。"
+  },
+  "p06_s84": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 1.23,
+    "end": 4.321,
+    "wav_seconds": null,
+    "say": "おためし期間、のこりいちにちです。"
+  },
+  "p06_s85": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  }
+}

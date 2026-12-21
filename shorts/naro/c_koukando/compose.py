@@ -752,7 +752,11 @@ def picture(s, n, preview=False):
                 "gain",
             )
             im = src.resize(HD, Image.Resampling.BICUBIC) if preview and not native else src.copy()
-    if s.part == "p05":
+    if s.part == "p06":
+        import keepsake_fx
+
+        im = keepsake_fx.picture(im, s, t, u, track)
+    elif s.part == "p05":
         import festival_fx
 
         im = festival_fx.picture(im, s, t, u, track)
@@ -778,7 +782,7 @@ def picture(s, n, preview=False):
         score(im, s, t, track)
     for start, end, speaker, words in s.captions:
         if start <= t < end:
-            color = {GIRL: "#ffdfec", APP: "#c3faff"}.get(speaker, "white")
+            color = {GIRL: "#ffdfec", "小さいまどか": "#ffdfec", APP: "#c3faff"}.get(speaker, "white")
             for i, line in enumerate(reversed(words.splitlines())):
                 if s.part != "p01":
                     centre(
@@ -902,6 +906,7 @@ def chapter_music(shots, music, tone):
 
 def mix_audio(path, shots):
     school = shots[0].part != "p01"
+    keepsake = shots[0].part == "p06"
     festival = shots[0].part == "p05"
     committee = shots[0].part == "p04"
     chapter = shots[0].part == "p03"
@@ -973,7 +978,7 @@ def mix_audio(path, shots):
     )
     for i, start in enumerate(
         ()
-        if chapter or committee or festival
+        if chapter or committee or festival or keepsake
         else np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
     ):
         chord = [
@@ -1000,7 +1005,11 @@ def mix_audio(path, shots):
             if i % 16 in (7, 10, 11, 13):
                 key = chord[(i // 16 + i) % 3 + 2]
                 tone(music, start + 0.033, note(key + 12), 0.33, 0.03, 6, slide=-14)
-    if festival:
+    if keepsake:
+        import keepsake_audio
+
+        keepsake_audio.score(shots, music, effects, tone, put, rng)
+    elif festival:
         import festival_audio
 
         festival_audio.score(shots, music, effects, tone, put, rng)
@@ -1015,6 +1024,9 @@ def mix_audio(path, shots):
             tone(music, picture_end - 1, note(key), 2, 0.046, 1.16, attack=0.069)
 
     def effect(start, name):
+        if keepsake:
+            keepsake_audio.effect(name, start, effects, tone, put, rng)
+            return
         if festival:
             festival_audio.effect(name, start, effects, tone, put, rng)
             return

@@ -267,21 +267,24 @@ def shoot(s, args):
         else:
             track = animate(s, a, cam, t, u)
         tmp = dest / f".render-{uuid4().hex}.png"
-        scene.render.filepath = str(tmp)
-        bpy.ops.render.render(write_still=True)
-        # Move the distant layer by a smaller amount than the subject.
-        k = 1 - u if s.fx == "infinity" else u
-        w = 890 - 60 * k
-        left = (960 - w) * (0.19 + 0.61 * u)
-        top = (540 - w * 9 / 16) * 0.5
-        if "crop" in track:
-            left, top, w = track["crop"]
-        frame = bg.resize(
-            size, Image.Resampling.BICUBIC, box=(left, top, left + w, top + w * 9 / 16)
-        )
-        with Image.open(tmp) as im:
-            frame.paste(im, mask=im.getchannel("A"))
-        frame.save(tmp, compress_level=1)
+        if renderer and hasattr(renderer, "render_frame"):
+            frame = renderer.render_frame(s, a, t, u, size, track)
+        else:
+            scene.render.filepath = str(tmp)
+            bpy.ops.render.render(write_still=True)
+            # Move the distant layer by a smaller amount than the subject.
+            k = 1 - u if s.fx == "infinity" else u
+            w = 890 - 60 * k
+            left = (960 - w) * (0.19 + 0.61 * u)
+            top = (540 - w * 9 / 16) * 0.5
+            if "crop" in track:
+                left, top, w = track["crop"]
+            frame = bg.resize(
+                size, Image.Resampling.BICUBIC, box=(left, top, left + w, top + w * 9 / 16)
+            )
+            with Image.open(tmp) as im:
+                frame.paste(im, mask=im.getchannel("A"))
+        frame.save(tmp, compress_level=6 if s.part == "p06" and args.scale == 1 else 1)
         tmpinfo = tmp.with_suffix(".json")
         tmpinfo.write_text(json.dumps(track))
         tmpinfo.replace(info)

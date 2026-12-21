@@ -21,7 +21,7 @@ class TimelineTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "out/voice").mkdir(parents=True)
         (self.root / "parts").mkdir()
-        for part in ("p02", "p03", "p04", "p05"):
+        for part in ("p02", "p03", "p04", "p05", "p06"):
             (self.root / f"parts/{part}.py").touch()
         self.source = timeline.ROOT
         (self.root / "voice_lines.json").write_bytes(
@@ -73,9 +73,13 @@ class TimelineTest(unittest.TestCase):
 
         source = (self.source / "SCRIPT_p03.md").read_text().splitlines()
         expected = group_speech(
-            line.split("：", 1) for line in source if line.partition("：")[0] in data["voices"]
+            line.split("：", 1)
+            for line in source
+            if line.partition("：")[0] in data["voices"]
         )
-        self.assertEqual(expected, group_speech((line["who"], line["text"]) for line in lines))
+        self.assertEqual(
+            expected, group_speech((line["who"], line["text"]) for line in lines)
+        )
         say = "".join(line["say"] for line in lines)
         self.assertNotRegex(say, r"\d")
         for kana in ("ひゃく", "ろくじゅうに", "ごじゅうはち"):
@@ -207,6 +211,69 @@ class TimelineTest(unittest.TestCase):
         fitted = timeline.load_shots("p05", fit=True)
         self.assertNotEqual(shots[0].timing, fitted[0].timing)
         self.assertEqual(shots[1:], fitted[1:])
+
+    def test_chapter_six(self):
+        timeline.voice_json("p06")
+        cfg = json.loads((self.root / "voice_lines_p06.json").read_text())
+        voices = cfg["voices"].copy()
+        self.assertEqual(voices.pop("小さいあなた")["gemini"], "Laomedeia")
+        self.assertEqual(voices.pop("小さいまどか")["gemini"], "Leda")
+        self.assertEqual(
+            voices,
+            json.loads((self.source / "voice_lines_p05.json").read_text())["voices"],
+        )
+        self.assertEqual(cfg["model"], "gemini-3.1-flash-tts-preview")
+        lines = cfg["lines"]
+        source = (self.source / "SCRIPT_p06.md").read_text().splitlines()
+
+        # Long lines may span cuts. Preserve every character and speaker change.
+        def speech(rows):
+            return [(who, letter) for who, words in rows for letter in words]
+
+        self.assertEqual(
+            speech(
+                row.split("：", 1)
+                for row in source
+                if row.partition("：")[0] in cfg["voices"]
+            ),
+            speech((line["who"], line["text"]) for line in lines),
+        )
+        say = "".join(line["say"] for line in lines)
+        self.assertNotRegex(say, r"\d")
+        for token in (
+            "じゅうねんまえ",
+            "ななさい",
+            "ひゃく",
+            "いちねん",
+            "いちにち",
+            "わすれて！",
+        ):
+            self.assertIn(token, say)
+        self.assertTrue(
+            all(line["say"] == "うん。" for line in lines if line["text"] == "……うん。")
+        )
+        shots = timeline.load_shots("p06", fit=True)
+        self.assertEqual(shots, timeline.load_shots("p06"))
+        self.assertEqual(
+            [line["id"] for line in lines], [cue[0] for s in shots for cue in s.lines()]
+        )
+        self.assertTrue(290 <= sum(s.seconds for s in shots) <= 310)
+        self.assertEqual(len(shots), len({s.fx for s in shots}))
+        for s in shots:
+            self.assertTrue(2 <= s.seconds <= 6 and s.frames % 2 == 0, s.name)
+            self.assertTrue(
+                all(0 <= start < end <= s.seconds for start, end, *_ in s.captions)
+            )
+            self.assertTrue(all(0 <= start < s.seconds for start, _ in s.sounds))
+            if s.fx == "inaudible":
+                self.assertFalse(s.captions)
+                self.assertIn("boom", dict(s.sounds).values())
+        with wave.open(str(self.root / lines[0]["out"]), "wb") as stream:
+            stream.setparams((1, 2, 24000, 0, "NONE", ""))
+            stream.writeframes(bytes(24000 * 2))
+        fitted = timeline.load_shots("p06", fit=True)
+        self.assertNotEqual(fitted[0].timing, shots[0].timing)
+        self.assertEqual(fitted[1:], shots[1:])
 
     def test_fit(self):
         before = timeline.load_shots("p02")

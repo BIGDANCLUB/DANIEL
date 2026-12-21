@@ -125,7 +125,7 @@ def role_tag(role):
 def small(text):
     key = ("small", text)
     if key not in _TXT:
-        _TXT[key] = R.to_np(T.text_img(text, 34, fill=WHITE, stroke=5, stroke_col=BLACK))
+        _TXT[key] = R.to_np(T.text_img(text, 44, fill=WHITE, stroke=6, stroke_col=BLACK))   # 34 → 44
     return _TXT[key]
 
 
@@ -191,9 +191,9 @@ def frame(b, t, rng):
         role = cats[b["spk"]][0] if b["spk"] is not None else None
         k2 = 1.0 if t > 0.1 else 0.6 + 0.4 * t / 0.1
         if "big" in fx:
-            put_np(out, txt(b["text"], 170, b["col"]), W / 2, H * 0.42, k2)
+            put_np(out, txt(b["text"], 200, b["col"]), W / 2, H * 0.42, k2)   # 170 → 200
         else:
-            tp = txt(b["text"], 96, b["col"])
+            tp = txt(b["text"], 132, b["col"])   # 12/21 ユーザー指定：字幕をもっと大きく（96 → 132）
             cy = H - 40 - tp[1].shape[0] / 2
             put_np(out, tp, W / 2, cy, k2)
             if role:

@@ -1,34 +1,34 @@
 {
   "p04_s01": {
-    "frames": 114,
-    "seconds": 4.75,
+    "frames": 100,
+    "seconds": 4.166666666666667,
     "start": 0.8,
-    "end": 4.073,
-    "wav_seconds": null,
+    "end": 3.4699999999999998,
+    "wav_seconds": 2.67,
     "say": "文化祭の実行委員を、くじで決めるぞ。"
   },
   "p04_s02": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 50,
+    "seconds": 2.0833333333333335,
     "start": 0.35,
-    "end": 1.9859999999999998,
-    "wav_seconds": null,
+    "end": 1.56,
+    "wav_seconds": 1.21,
     "say": "男女ひとりずつだ。"
   },
   "p04_s03": {
-    "frames": 92,
-    "seconds": 3.8333333333333335,
+    "frames": 96,
+    "seconds": 4.0,
     "start": 0.35,
-    "end": 3.623,
-    "wav_seconds": null,
+    "end": 3.8000000000000003,
+    "wav_seconds": 3.45,
     "say": "大きな変化。アプリはそう言っていた。"
   },
   "p04_s04": {
     "frames": 110,
     "seconds": 4.583333333333333,
     "start": 0.35,
-    "end": 4.35,
-    "wav_seconds": null,
+    "end": 4.34,
+    "wav_seconds": 3.99,
     "say": "でも、ぼくにかぎって、くじが当たるわけが——"
   },
   "p04_s05": {
@@ -40,35 +40,35 @@
     "say": ""
   },
   "p04_s06": {
-    "frames": 100,
-    "seconds": 4.166666666666667,
+    "frames": 126,
+    "seconds": 5.25,
     "start": 0.35,
-    "end": 3.986,
-    "wav_seconds": null,
+    "end": 5.029999999999999,
+    "wav_seconds": 4.68,
     "say": "男子は……ええと。これ、なんて読むんだ。"
   },
   "p04_s07": {
-    "frames": 54,
-    "seconds": 2.25,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.35,
-    "end": 1.6229999999999998,
-    "wav_seconds": null,
+    "end": 1.73,
+    "wav_seconds": 1.38,
     "say": "きみだ。きみ。"
   },
   "p04_s08": {
-    "frames": 100,
-    "seconds": 4.166666666666667,
+    "frames": 118,
+    "seconds": 4.916666666666667,
     "start": 0.35,
-    "end": 3.986,
-    "wav_seconds": null,
+    "end": 4.67,
+    "wav_seconds": 4.32,
     "say": "当たった。名前は、まだ覚えられていない。"
   },
   "p04_s09": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 92,
+    "seconds": 3.8333333333333335,
     "start": 1.35,
-    "end": 2.9859999999999998,
-    "wav_seconds": null,
+    "end": 3.25,
+    "wav_seconds": 1.9,
     "say": "女子は、しらゆき。"
   },
   "p04_s10": {
@@ -83,8 +83,8 @@
     "frames": 48,
     "seconds": 2.0,
     "start": 0.35,
-    "end": 1.4409999999999998,
-    "wav_seconds": null,
+    "end": 1.42,
+    "wav_seconds": 1.07,
     "say": "うそだろ！？"
   },
   "p04_s12": {
@@ -96,51 +96,51 @@
     "say": ""
   },
   "p04_s13": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 74,
+    "seconds": 3.0833333333333335,
     "start": 0.35,
-    "end": 2.532,
-    "wav_seconds": null,
+    "end": 2.9,
+    "wav_seconds": 2.55,
     "say": "男子全員のこうかんどが、"
   },
   "p04_s14": {
-    "frames": 54,
-    "seconds": 2.25,
+    "frames": 50,
+    "seconds": 2.0833333333333335,
     "start": 0.35,
-    "end": 1.9859999999999998,
-    "wav_seconds": null,
+    "end": 1.77,
+    "wav_seconds": 1.42,
     "say": "いっせいに落ちた。"
   },
   "p04_s15": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 70,
+    "seconds": 2.9166666666666665,
     "start": 0.95,
-    "end": 2.4050000000000002,
-    "wav_seconds": null,
+    "end": 2.49,
+    "wav_seconds": 1.54,
     "say": "うらぎり者……。"
   },
   "p04_s16": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.12,
-    "end": 1.2109999999999999,
-    "wav_seconds": null,
+    "end": 1.04,
+    "wav_seconds": 0.92,
     "say": "くじだぞ！？"
   },
   "p04_s17": {
     "frames": 132,
     "seconds": 5.5,
     "start": 0.35,
-    "end": 4.532,
-    "wav_seconds": null,
+    "end": 4.5,
+    "wav_seconds": 4.15,
     "say": "しらゆきさんだけが、ひゃくのまま、笑っていた。"
   },
   "p04_s18": {
-    "frames": 102,
-    "seconds": 4.25,
+    "frames": 144,
+    "seconds": 6.0,
     "start": 0.35,
-    "end": 2.895,
-    "wav_seconds": null,
+    "end": 4.64,
+    "wav_seconds": 4.29,
     "say": "放課後。委員会室。二人きり。"
   },
   "p04_s19": {
@@ -152,51 +152,51 @@
     "say": ""
   },
   "p04_s20": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 100,
+    "seconds": 4.166666666666667,
     "start": 0.35,
-    "end": 3.077,
-    "wav_seconds": null,
+    "end": 3.21,
+    "wav_seconds": 2.86,
     "say": "心ぞうの音が、時計より大きい。"
   },
   "p04_s21": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 74,
+    "seconds": 3.0833333333333335,
     "start": 0.35,
-    "end": 3.4410000000000003,
-    "wav_seconds": null,
+    "end": 2.49,
+    "wav_seconds": 2.14,
     "say": "よろしくね。いっしょにがんばろう。"
   },
   "p04_s22": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 78,
+    "seconds": 3.25,
     "start": 0.35,
-    "end": 2.714,
-    "wav_seconds": null,
+    "end": 2.45,
+    "wav_seconds": 2.1,
     "say": "よ、よろしくお願いします。"
   },
   "p04_s23": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 92,
+    "seconds": 3.8333333333333335,
     "start": 0.35,
-    "end": 2.532,
-    "wav_seconds": null,
+    "end": 3.31,
+    "wav_seconds": 2.96,
     "say": "同じクラスなのに、敬語？"
   },
   "p04_s24": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 94,
+    "seconds": 3.9166666666666665,
     "start": 0.35,
-    "end": 2.532,
-    "wav_seconds": null,
+    "end": 3.39,
+    "wav_seconds": 3.04,
     "say": "あ、えっと……よろしく。"
   },
   "p04_s25": {
     "frames": 66,
     "seconds": 2.75,
     "start": 0.35,
-    "end": 1.8050000000000002,
-    "wav_seconds": null,
+    "end": 1.75,
+    "wav_seconds": 1.4,
     "say": "うん。よろしく。"
   },
   "p04_s26": {
@@ -208,11 +208,11 @@
     "say": ""
   },
   "p04_s27": {
-    "frames": 108,
-    "seconds": 4.5,
+    "frames": 128,
+    "seconds": 5.333333333333333,
     "start": 0.35,
-    "end": 3.623,
-    "wav_seconds": null,
+    "end": 4.409999999999999,
+    "wav_seconds": 4.06,
     "say": "近くで見てもひゃく。金色がまぶしい。"
   },
   "p04_s28": {
@@ -224,27 +224,27 @@
     "say": ""
   },
   "p04_s29": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 92,
+    "seconds": 3.8333333333333335,
     "start": 0.9,
-    "end": 2.173,
-    "wav_seconds": null,
+    "end": 3.21,
+    "wav_seconds": 2.31,
     "say": "よし、できた。"
   },
   "p04_s30": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 86,
+    "seconds": 3.5833333333333335,
     "start": 0.35,
-    "end": 2.895,
-    "wav_seconds": null,
+    "end": 2.92,
+    "wav_seconds": 2.57,
     "say": "あの……それ、さかさまです。"
   },
   "p04_s31": {
     "frames": 48,
     "seconds": 2.0,
     "start": 0.35,
-    "end": 1.077,
-    "wav_seconds": null,
+    "end": 0.8,
+    "wav_seconds": 0.45,
     "say": "えっ！？"
   },
   "p04_s32": {
@@ -264,11 +264,11 @@
     "say": ""
   },
   "p04_s34": {
-    "frames": 78,
-    "seconds": 3.25,
+    "frames": 68,
+    "seconds": 2.8333333333333335,
     "start": 0.7,
-    "end": 2.336,
-    "wav_seconds": null,
+    "end": 1.91,
+    "wav_seconds": 1.21,
     "say": "……ほんとだ……。"
   },
   "p04_s35": {
@@ -280,11 +280,11 @@
     "say": ""
   },
   "p04_s36": {
-    "frames": 114,
-    "seconds": 4.75,
+    "frames": 112,
+    "seconds": 4.666666666666667,
     "start": 0.35,
-    "end": 4.168,
-    "wav_seconds": null,
+    "end": 4.01,
+    "wav_seconds": 3.66,
     "say": "あれ？　完璧なしらゆきさんが、まちがえた。"
   },
   "p04_s37": {
@@ -312,35 +312,35 @@
     "say": ""
   },
   "p04_s40": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 72,
+    "seconds": 3.0,
     "start": 0.35,
-    "end": 2.35,
-    "wav_seconds": null,
+    "end": 2.54,
+    "wav_seconds": 2.19,
     "say": "ほっぺに、ついてます。"
   },
   "p04_s41": {
     "frames": 54,
     "seconds": 2.25,
     "start": 0.35,
-    "end": 1.8050000000000002,
-    "wav_seconds": null,
+    "end": 1.75,
+    "wav_seconds": 1.4,
     "say": "うそ！　どこ！？"
   },
   "p04_s42": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 1,
-    "end": 2.091,
-    "wav_seconds": null,
+    "end": 2.25,
+    "wav_seconds": 1.25,
     "say": "……こっち？"
   },
   "p04_s43": {
     "frames": 54,
     "seconds": 2.25,
     "start": 0.35,
-    "end": 1.259,
-    "wav_seconds": null,
+    "end": 1.24,
+    "wav_seconds": 0.89,
     "say": "反対です。"
   },
   "p04_s44": {
@@ -352,19 +352,19 @@
     "say": ""
   },
   "p04_s45": {
-    "frames": 54,
-    "seconds": 2.25,
+    "frames": 52,
+    "seconds": 2.1666666666666665,
     "start": 0.8,
-    "end": 1.709,
-    "wav_seconds": null,
+    "end": 1.59,
+    "wav_seconds": 0.79,
     "say": "……ふっ。"
   },
   "p04_s46": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 0.35,
-    "end": 1.8050000000000002,
-    "wav_seconds": null,
+    "end": 2.16,
+    "wav_seconds": 1.81,
     "say": "わ、笑わないで！"
   },
   "p04_s47": {
@@ -376,19 +376,19 @@
     "say": ""
   },
   "p04_s48": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 56,
+    "seconds": 2.3333333333333335,
     "start": 0.35,
-    "end": 1.6229999999999998,
-    "wav_seconds": null,
+    "end": 1.1400000000000001,
+    "wav_seconds": 0.79,
     "say": "これ、使って。"
   },
   "p04_s49": {
-    "frames": 66,
-    "seconds": 2.75,
+    "frames": 92,
+    "seconds": 3.8333333333333335,
     "start": 0.35,
-    "end": 1.8050000000000002,
-    "wav_seconds": null,
+    "end": 2.87,
+    "wav_seconds": 2.52,
     "say": "……ありがとう。"
   },
   "p04_s50": {
@@ -400,27 +400,27 @@
     "say": ""
   },
   "p04_s51": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 98,
+    "seconds": 4.083333333333333,
     "start": 0.35,
-    "end": 3.259,
-    "wav_seconds": null,
+    "end": 3.3000000000000003,
+    "wav_seconds": 2.95,
     "say": "……教室では、ちゃんとしてるの。"
   },
   "p04_s52": {
-    "frames": 102,
-    "seconds": 4.25,
+    "frames": 94,
+    "seconds": 3.9166666666666665,
     "start": 0.35,
-    "end": 3.623,
-    "wav_seconds": null,
+    "end": 3.2800000000000002,
+    "wav_seconds": 2.93,
     "say": "だから、みんなには、ないしょにして。"
   },
   "p04_s53": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.35,
-    "end": 2.35,
-    "wav_seconds": null,
+    "end": 1.7000000000000002,
+    "wav_seconds": 1.35,
     "say": "言いません。だれにも。"
   },
   "p04_s54": {
@@ -432,35 +432,35 @@
     "say": ""
   },
   "p04_s55": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 68,
+    "seconds": 2.8333333333333335,
     "start": 0.35,
-    "end": 2.532,
-    "wav_seconds": null,
+    "end": 2.34,
+    "wav_seconds": 1.99,
     "say": "教室の笑顔とは、ちがう。"
   },
   "p04_s56": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 66,
+    "seconds": 2.75,
     "start": 0.35,
-    "end": 3.623,
-    "wav_seconds": null,
+    "end": 2.37,
+    "wav_seconds": 2.02,
     "say": "こっちのほうが、ずっといいと思った。"
   },
   "p04_s57": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 56,
+    "seconds": 2.3333333333333335,
     "start": 0.35,
-    "end": 1.6229999999999998,
-    "wav_seconds": null,
+    "end": 1.4300000000000002,
+    "wav_seconds": 1.08,
     "say": "それから毎日、"
   },
   "p04_s58": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 62,
+    "seconds": 2.5833333333333335,
     "start": 0.15,
-    "end": 2.514,
-    "wav_seconds": null,
+    "end": 2.05,
+    "wav_seconds": 1.9,
     "say": "放課後は二人で作業をした。"
   },
   "p04_s59": {
@@ -520,27 +520,27 @@
     "say": ""
   },
   "p04_s66": {
-    "frames": 54,
-    "seconds": 2.25,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.35,
-    "end": 1.8050000000000002,
-    "wav_seconds": null,
+    "end": 1.26,
+    "wav_seconds": 0.91,
     "say": "しらゆきさんは、"
   },
   "p04_s67": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.07,
-    "end": 2.7969999999999997,
-    "wav_seconds": null,
+    "end": 2.1599999999999997,
+    "wav_seconds": 2.09,
     "say": "びっくりするほど不器用だった。"
   },
   "p04_s68": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 48,
+    "seconds": 2.0,
     "start": 0.07,
-    "end": 2.7969999999999997,
-    "wav_seconds": null,
+    "end": 1.72,
+    "wav_seconds": 1.65,
     "say": "でも、ぜったいにあきらめない。"
   },
   "p04_s69": {
@@ -552,35 +552,35 @@
     "say": ""
   },
   "p04_s70": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 56,
+    "seconds": 2.3333333333333335,
     "start": 0.07,
-    "end": 2.7969999999999997,
-    "wav_seconds": null,
+    "end": 2.1199999999999997,
+    "wav_seconds": 2.05,
     "say": "できるまで、何回でもやり直す。"
   },
   "p04_s71": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 122,
+    "seconds": 5.083333333333333,
     "start": 0.07,
-    "end": 2.7969999999999997,
-    "wav_seconds": null,
+    "end": 4.800000000000001,
+    "wav_seconds": 4.73,
     "say": "わたしね、ほんとは不器用なの。"
   },
   "p04_s72": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.35,
-    "end": 2.168,
-    "wav_seconds": null,
+    "end": 2.02,
+    "wav_seconds": 1.67,
     "say": "だから人のさんばい、"
   },
   "p04_s73": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.35,
-    "end": 1.6229999999999998,
-    "wav_seconds": null,
+    "end": 1.54,
+    "wav_seconds": 1.19,
     "say": "練習するだけ。"
   },
   "p04_s74": {
@@ -600,51 +600,51 @@
     "say": ""
   },
   "p04_s76": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.18,
-    "end": 2.725,
-    "wav_seconds": null,
+    "end": 2.11,
+    "wav_seconds": 1.93,
     "say": "完璧な人なんかじゃなかった。"
   },
   "p04_s77": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 52,
+    "seconds": 2.1666666666666665,
     "start": 0.35,
-    "end": 2.532,
-    "wav_seconds": null,
+    "end": 1.67,
+    "wav_seconds": 1.32,
     "say": "がんばっている人だった。"
   },
   "p04_s78": {
-    "frames": 110,
-    "seconds": 4.583333333333333,
+    "frames": 82,
+    "seconds": 3.4166666666666665,
     "start": 0.35,
-    "end": 4.35,
-    "wav_seconds": null,
+    "end": 3.18,
+    "wav_seconds": 2.83,
     "say": "それでも、数字のことが頭からはなれなかった。"
   },
   "p04_s79": {
-    "frames": 72,
-    "seconds": 3.0,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.35,
-    "end": 2.714,
-    "wav_seconds": null,
+    "end": 2.09,
+    "wav_seconds": 1.74,
     "say": "このひゃくは、本物なのか。"
   },
   "p04_s80": {
-    "frames": 80,
-    "seconds": 3.3333333333333335,
+    "frames": 52,
+    "seconds": 2.1666666666666665,
     "start": 0.35,
-    "end": 3.077,
-    "wav_seconds": null,
+    "end": 1.94,
+    "wav_seconds": 1.59,
     "say": "こわれているだけじゃないのか。"
   },
   "p04_s81": {
-    "frames": 84,
-    "seconds": 3.5,
+    "frames": 60,
+    "seconds": 2.5,
     "start": 0.35,
-    "end": 3.077,
-    "wav_seconds": null,
+    "end": 2.06,
+    "wav_seconds": 1.71,
     "say": "ぼくは、ためしてみたくなった。"
   },
   "p04_s82": {
@@ -656,19 +656,19 @@
     "say": ""
   },
   "p04_s83": {
-    "frames": 102,
-    "seconds": 4.25,
+    "frames": 88,
+    "seconds": 3.6666666666666665,
     "start": 0.35,
-    "end": 3.623,
-    "wav_seconds": null,
+    "end": 3.0100000000000002,
+    "wav_seconds": 2.66,
     "say": "ねえ、ここの色、どっちがいいと思う？"
   },
   "p04_s84": {
-    "frames": 108,
-    "seconds": 4.5,
+    "frames": 76,
+    "seconds": 3.1666666666666665,
     "start": 0.7,
-    "end": 4.155,
-    "wav_seconds": null,
+    "end": 2.79,
+    "wav_seconds": 2.09,
     "say": "……どっちでも、いいんじゃないですか。"
   },
   "p04_s85": {
@@ -680,19 +680,19 @@
     "say": ""
   },
   "p04_s86": {
-    "frames": 78,
-    "seconds": 3.25,
+    "frames": 82,
+    "seconds": 3.4166666666666665,
     "start": 1.2,
-    "end": 2.291,
-    "wav_seconds": null,
+    "end": 2.44,
+    "wav_seconds": 1.24,
     "say": "……そっか。"
   },
   "p04_s87": {
     "frames": 78,
     "seconds": 3.25,
     "start": 0.35,
-    "end": 2.895,
-    "wav_seconds": null,
+    "end": 2.83,
+    "wav_seconds": 2.48,
     "say": "ごめんね、じゃましちゃった。"
   },
   "p04_s88": {
@@ -704,35 +704,35 @@
     "say": ""
   },
   "p04_s89": {
-    "frames": 96,
-    "seconds": 4.0,
+    "frames": 82,
+    "seconds": 3.4166666666666665,
     "start": 0.35,
-    "end": 2.532,
-    "wav_seconds": null,
+    "end": 1.88,
+    "wav_seconds": 1.53,
     "say": "数字は、下がらなかった。"
   },
   "p04_s90": {
-    "frames": 108,
-    "seconds": 4.5,
-    "start": 0.35,
-    "end": 4.168,
-    "wav_seconds": null,
-    "say": "でもしらゆきさんは、かなしそうな顔をした。"
-  },
-  "p04_s91": {
     "frames": 84,
     "seconds": 3.5,
     "start": 0.35,
-    "end": 3.077,
-    "wav_seconds": null,
+    "end": 3.14,
+    "wav_seconds": 2.79,
+    "say": "でもしらゆきさんは、かなしそうな顔をした。"
+  },
+  "p04_s91": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.35,
+    "end": 2.0,
+    "wav_seconds": 1.65,
     "say": "ぼくは、なにをやっているんだ。"
   },
   "p04_s92": {
-    "frames": 60,
-    "seconds": 2.5,
+    "frames": 58,
+    "seconds": 2.4166666666666665,
     "start": 0.8,
-    "end": 1.3450000000000002,
-    "wav_seconds": null,
+    "end": 1.24,
+    "wav_seconds": 0.44,
     "say": "あの！"
   },
   "p04_s93": {
@@ -744,19 +744,19 @@
     "say": ""
   },
   "p04_s94": {
-    "frames": 108,
-    "seconds": 4.5,
+    "frames": 90,
+    "seconds": 3.75,
     "start": 0.35,
-    "end": 3.805,
-    "wav_seconds": null,
+    "end": 2.99,
+    "wav_seconds": 2.64,
     "say": "……さっきは、ごめん。青がいいと思う。"
   },
   "p04_s95": {
-    "frames": 80,
-    "seconds": 3.3333333333333335,
+    "frames": 56,
+    "seconds": 2.3333333333333335,
     "start": 0.35,
-    "end": 3.077,
-    "wav_seconds": null,
+    "end": 2.08,
+    "wav_seconds": 1.73,
     "say": "しらゆきさんの絵に、合うから。"
   },
   "p04_s96": {
@@ -768,27 +768,27 @@
     "say": ""
   },
   "p04_s97": {
-    "frames": 102,
-    "seconds": 4.25,
+    "frames": 122,
+    "seconds": 5.083333333333333,
     "start": 0.65,
-    "end": 3.377,
-    "wav_seconds": null,
+    "end": 4.18,
+    "wav_seconds": 3.53,
     "say": "……うん。じゃあ、青にするね。"
   },
   "p04_s98": {
-    "frames": 120,
-    "seconds": 5.0,
+    "frames": 98,
+    "seconds": 4.083333333333333,
     "start": 0.35,
-    "end": 4.532,
-    "wav_seconds": null,
+    "end": 3.5900000000000003,
+    "wav_seconds": 3.24,
     "say": "数字を見るのをやめて、顔を見ればよかったんだ。"
   },
   "p04_s99": {
-    "frames": 138,
-    "seconds": 5.75,
+    "frames": 110,
+    "seconds": 4.583333333333333,
     "start": 0.35,
-    "end": 4.895,
-    "wav_seconds": null,
+    "end": 3.7,
+    "wav_seconds": 3.35,
     "say": "このときのぼくは、まだ、それに気づいていなかった。"
   }
 }

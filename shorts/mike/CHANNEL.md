@@ -27,4 +27,4 @@ survival, how to survive, survival tips, disaster, escape, emergency, bus crash,
 
 ## アイコンとバナー（2026-12-23 に依頼主が B に決定）
 - どちらも **B案（抱擁）**。アイコンは2人がほほを寄せる寄り、バナーは夕方の玄関先で抱き合う画（動画の最後と同じポーズ）。
-- 仕上がり：`shorts/mike/channel/icon.png`（800x800）、`shorts/mike/channel/banner`（2560x1440）。
+- 仕上がり：`shorts/mike/channel/icon.png`（800x800）、`shorts/mike/channel/banner.png`（2560x1440）。

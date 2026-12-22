@@ -282,5 +282,13 @@
  "OUTRO_couple": {
   "first_start": 1084.54,
   "longest_sec": 34.18
+ },
+ "OPEN01_night": {
+  "first_start": 0.0,
+  "longest_sec": 3.88
+ },
+ "OPEN02_dawn": {
+  "first_start": 3.98,
+  "longest_sec": 6.7
  }
 }

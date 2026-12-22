@@ -1,0 +1,262 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "並んでられるかよ！",
+  "tone": "いらいらして吐き捨てる、大きな声",
+  "file": "lines/01_kanamori.wav",
+  "sec": 2.13
+ },
+ {
+  "n": "02",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "出口、すごい列…",
+  "tone": "困って、ため息まじりの独り言",
+  "file": "lines/02_minase.wav",
+  "sec": 2.251
+ },
+ {
+  "n": "03",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "焼肉の予約があんだよ！",
+  "tone": "いらだって、自分勝手に",
+  "file": "lines/03_kanamori.wav",
+  "sec": 2.38
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "お先〜！",
+  "tone": "得意げに、人をばかにして",
+  "file": "lines/04_kanamori.wav",
+  "sec": 1.03
+ },
+ {
+  "n": "05",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "えっ、並ばないの？",
+  "tone": "びっくりして、目で追いながら",
+  "file": "lines/05_minase.wav",
+  "sec": 1.961
+ },
+ {
+  "n": "06",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "この辺で入れてもらお",
+  "tone": "ずるそうに、にやにや",
+  "file": "lines/06_kanamori.wav",
+  "sec": 1.53
+ },
+ {
+  "n": "07",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "おーい、入れて〜",
+  "tone": "急に猫なで声、愛想よく",
+  "file": "lines/07_kanamori.wav",
+  "sec": 1.23
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "チッ、1台くらいいいだろ！",
+  "tone": "舌打ちして逆ギレ",
+  "file": "lines/11_kanamori.wav",
+  "sec": 2.36
+ },
+ {
+  "n": "12b",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "なんで入れねぇんだよ！",
+  "tone": "あせって怒る、声が裏返る",
+  "file": "lines/12b_kanamori.wav",
+  "sec": 1.51
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "うわっ、まぶしっ！",
+  "tone": "びっくりして、ひるむ",
+  "file": "lines/14_kanamori.wav",
+  "sec": 1.51
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "待てって！今入るから！",
+  "tone": "あせってどなり返す",
+  "file": "lines/15_kanamori.wav",
+  "sec": 2.25
+ },
+ {
+  "n": "16",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "本線で止まったら、危ない…！",
+  "tone": "心配して、息をのむ",
+  "file": "lines/16_minase.wav",
+  "sec": 2.17
+ },
+ {
+  "n": "17",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "わかった！行く、行くって！",
+  "tone": "追いつめられてパニック、早口",
+  "file": "lines/17_kanamori.wav",
+  "sec": 1.99
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あっ…出口！？",
+  "tone": "はっと気づいて、すっとんきょうな声",
+  "file": "lines/18_kanamori.wav",
+  "sec": 1.54
+ },
+ {
+  "n": "20",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "うそだろ、戻れねぇ！",
+  "tone": "絶望してさけぶ",
+  "file": "lines/20_kanamori.wav",
+  "sec": 1.73
+ },
+ {
+  "n": "21",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "えっ、12キロ！？",
+  "tone": "びっくりして声が裏返る",
+  "file": "lines/21_kanamori.wav",
+  "sec": 1.54
+ },
+ {
+  "n": "22",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "やっと出られた〜",
+  "tone": "ほっとして、うれしそうに",
+  "file": "lines/22_minase.wav",
+  "sec": 1.69
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "店、見えてんのに…",
+  "tone": "泣きそうに、なさけない声",
+  "file": "lines/23_kanamori.wav",
+  "sec": 2.26
+ },
+ {
+  "n": "24",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "予約、もう時間だ…",
+  "tone": "力がぬけて、消え入りそうに",
+  "file": "lines/24_kanamori.wav",
+  "sec": 3.77
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "voice": "Algenib",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "並んどきゃよかった…",
+  "tone": "半泣きで後悔",
+  "file": "lines/25_kanamori.wav",
+  "sec": 2.58
+ },
+ {
+  "n": "08",
+  "who": "mob1",
+  "voice": "Orus",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "はぁ？",
+  "tone": "思いきり不機嫌に、語尾を上げて",
+  "file": "lines/08_mob1.wav",
+  "sec": 0.66
+ },
+ {
+  "n": "09",
+  "who": "mob2",
+  "voice": "Kore",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "はぁ？",
+  "tone": "思いきり不機嫌に、語尾を上げて",
+  "file": "lines/09_mob2.wav",
+  "sec": 0.64
+ },
+ {
+  "n": "10",
+  "who": "mob3",
+  "voice": "Fenrir",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "はぁ？",
+  "tone": "思いきり不機嫌に、語尾を上げて",
+  "file": "lines/10_mob3.wav",
+  "sec": 0.73
+ },
+ {
+  "n": "12a",
+  "who": "mob1",
+  "voice": "Orus",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "はぁ？",
+  "tone": "もっと強く、あきれて怒って",
+  "file": "lines/12a_mob1.wav",
+  "sec": 0.99
+ },
+ {
+  "n": "12c",
+  "who": "mob2",
+  "voice": "Kore",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "はぁ？",
+  "tone": "もっと強く、あきれて怒って",
+  "file": "lines/12c_mob2.wav",
+  "sec": 0.83
+ },
+ {
+  "n": "12d",
+  "who": "mob3",
+  "voice": "Fenrir",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "はぁ？",
+  "tone": "もっと強く、あきれて怒って",
+  "file": "lines/12d_mob3.wav",
+  "sec": 0.71
+ }
+]

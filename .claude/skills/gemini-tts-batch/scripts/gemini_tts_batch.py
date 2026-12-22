@@ -57,8 +57,18 @@ def _tts(tc, prompt):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": tc["voice"]}}},
         },
     }
-    res = _request(f"models/{tc['model']}:generateContent", body)
-    part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
+    for attempt in range(4):
+        res = _request(f"models/{tc['model']}:generateContent", body)
+        cand = (res.get("candidates") or [{}])[0]
+        parts = (cand.get("content") or {}).get("parts") or []
+        part = next((p["inlineData"] for p in parts if "inlineData" in p), None)
+        if part:
+            break
+        # 音声が空で返ることがある（短い文に多い）。止めずにもう一度頼む
+        print(f"  音声が空（{cand.get('finishReason', '?')}）→ もう一度", flush=True)
+        time.sleep(3)
+    else:
+        return None, None
     pcm, ch, width, rate = decode_audio(base64.b64decode(part["data"]), part.get("mimeType", ""))
     assert ch == 1 and width == 2, (ch, width)
     return pcm, rate
@@ -268,7 +278,9 @@ def gen_group(cfg, who, grp, depth=0):
     pcm = rate = None
     for attempt in range(2):
         pcm, rate = _tts(tc, prompt_for(v.get("style", ""), cfg.get("common", ""), items))
-        if len(grp) == 1:
+        if pcm is None:
+            parts = None
+        elif len(grp) == 1:
             parts = [pcm] if plausible(pcm, rate, says[0]) else None
         else:
             parts = split_longest(pcm, rate, says) or split_by_pauses(pcm, rate, says)
@@ -284,6 +296,9 @@ def gen_group(cfg, who, grp, depth=0):
         if len(grp) > 1:
             break
         print(f"{'  ' * depth}  作り直します", flush=True)
+    if len(grp) == 1 and pcm is None:
+        print(f"{'  ' * depth}  ※音声が作れなかった: {grp[0][0]}", flush=True)
+        return
     if len(grp) == 1:
         _write(grp[0][2], trim(pcm, rate), rate)   # 2回だめでも最後のものを置く（verify_lines.py で確かめる）
         print(f"{'  ' * depth}  ※確認が必要: {grp[0][0]}", flush=True)

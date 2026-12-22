@@ -22,9 +22,9 @@ from embrace6 import embrace
 # Width, height, vertical coverage in metres at eye level, camera distance,
 # minimum target samples for a full-quality portrait.
 FRAMES = {
-    "icon_A": (800,800,.34,1.04,32),
-    "icon_B": (800,800,.475,1.29,30),
-    "icon_C": (800,800,.63,1.56,28),
+    "icon_A": (800,800,.32,1.04,32),
+    "icon_B": (800,800,.423,1.29,30),
+    "icon_C": (800,800,.599,1.56,28),
     "walk": (880,1440,1.885,3.31,22),
     "wait": (816,1440,2.10,3.55,22),
     "hug": (1232,1440,1.65,3.25,24),
@@ -46,42 +46,48 @@ def portrait(name, full):
     if couple:
         embrace(m,e,run_in)(SHOTS["hug"][1]-.12,.96,"hug")
         at=centre(m).lerp(centre(e),.5)
-        at.z-=.015 if name=="icon_B" else .024
+        at.z-=.021 if name=="icon_B" else .024
         az=rad(12)
         tilt=.048
     elif name=="wait":
         e.rotation_euler.z=rad(-39)
         rotate(e,"Spine2",xyz(-2,2,-6))
-        absolute(e,"Head",xyz(-5,-4,-11))
+        absolute(e,"Head",xyz(-4,-4,-5))
         face(e,0,look=-8,down=-4,Smile=.35,Relief=.13,JoyTears=.28,OpenMouth=.035)
         at=centre(e)
-        at.z+=.042
+        at.z+=.023
         az=0
         tilt=-.028
     else:
         if name=="icon_A":
             m.rotation_euler.z=rad(-19)
             absolute(m,"Head",xyz(1,4,35))
-            face(m,0,look=-15,down=-2,Smile=.68,Focus=.14,OpenMouth=0)
+            face(m,0,look=-11,down=-1,Smile=.55,Focus=.14,OpenMouth=0)
         if name=="icon_C":
             rotate(m,"LeftShoulder",xyz(0,-4,-15))
-            reach(m,"Left",(.083,-.285,1.45),(.36,-.26,1.13),
-                  (-.78,.19,.52),(.1,1,-.2))
-            curl(m,"Left",42)
+            reach(m,"Left",(.058,-.242,1.471),(.36,-.26,1.13),
+                  (-.98,-.025,.17),(.1,1,-.05))
+            curl(m,"Left",6)
+            for j in (1,2,3):
+                rig.point(m,"LeftHandThumb"+str(j),(-.76,.22,.54 if j==1 else .22))
             m.rotation_euler.z=rad(-7)
             absolute(m,"Head",xyz(4,-3,-3))
             face(m,0,look=9,down=-4,Focus=.51,Smile=.27,OpenMouth=0)
         if name=="walk":
-            gait(m,0,(0,0,0),61,1.21,1.18,phase=.088)
-            absolute(m,"Head",xyz(-4,-1,-7))
-            face(m,0,look=9,down=2,Relief=.25,Smile=.37,OpenMouth=.01)
+            gait(m,0,(0,0,0),61,1.21,1.18,phase=.125)
+            absolute(m,"Head",xyz(-2,-1,-14))
+            rig.point(m,"RightHand",(-.07,-.43,-1))
+            curl(m,"Right",29)
+            face(m,0,look=7,down=3,Relief=.25,Smile=.37,OpenMouth=.01)
         if name=="hero":
             gait(m,0,(0,0,0),-4,1.34,1.12,phase=.55)
             absolute(m,"Head",xyz(6,1,4))
             face(m,0,down=-5,Focus=.85,OpenMouth=0)
-            reach(m,"Left",(.302,-.457,1.187),(.408,-.09,1.15),
-                  (-.23,-.84,-.58),(-1,.1,.2))
-            curl(m,"Left",38)
+            reach(m,"Left",(.292,-.411,1.135),(.32,-.04,1.15),
+                  (-.27,-.71,-.76),(-1,.15,.17))
+            curl(m,"Left",61)
+            for j in (1,2,3):
+                rig.point(m,"LeftHandThumb"+str(j),(-.79,-.47,-.37*j))
         at=centre(m)
         at.z-=dict(icon_A=.017,icon_C=.136,walk=.021,hero=.008)[name]
         az=0
@@ -97,18 +103,19 @@ def portrait(name, full):
     def soft(delta,power,h,size):
         lamp(at+V(delta),power,h,size,at)
     if hot:
-        soft((-.85,.52,.24),300 if name!="hero" else 460,"ff741d",.67)
-        soft((1.05,.36,.41),190 if name!="hero" else 360,
+        soft((-.85,.52,.24),175 if name!="hero" else 340,"ff650e",.67)
+        soft((1.05,.36,.41),126 if name!="hero" else 280,
              "ff9a38" if name in ("hero","icon_A") else "91aaff",.72)
         soft((.71,-1.15,.74),95 if name!="hero" else 63,"ffe2c7",1.06)
         soft((-.87,-1.04,.21),27,"9dcfff",1.34)
         soft((-.08,-1.55,.097),8,"ffecd9",.46)
     else:
-        soft((.76,.49,.34),305,"ffad4c",.75)
+        soft((.76,.49,.34),196,"ff9e37",.75)
         soft((-.96,.26,.58),130,"9ecaff",1.12)
         soft((-.72,-1.18,.56),104,"ffe1c1",1.15)
         soft((.74,-1.18,.11),41,"ffe5ce",1.19)
     sc.world.node_tree.nodes["Background"].inputs[0].default_value=(.058,.087,.158,1)
+    sc.view_settings.exposure = -1.07 if name!="hero" else -.84
     sc.render.film_transparent=True
 
 def draw(name, full):

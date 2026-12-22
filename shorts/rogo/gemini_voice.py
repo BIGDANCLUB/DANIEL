@@ -117,9 +117,18 @@ def split_longest(pcm, rate, says):
     w = np.array([len(tg._norm(t)) + 1 for t in says], float)
     d = np.array([len(trim(p, rate)) / 2 / rate for p in parts])
     r = (d / d.sum()) / (w / w.sum())
-    if (r < 0.4).any() or (r > 2.5).any():
+    if (r < 0.6).any() or (r > 2.5).any():
         return None
     return parts
+
+
+def even_rate(parts, rate, says):
+    """切り分けた各文の「1文字あたりの秒数」が、まとまりの中で大きくちがわないか。
+    ずれて切ると、短すぎる文と長すぎる文が対になって出る（旅ベスト10で13行起きた）。"""
+    w = np.array([len(tg._norm(t)) + 1 for t in says], float)
+    d = np.array([len(trim(p, rate)) / 2 / rate for p in parts])
+    r = (d / w) / np.median(d / w)
+    return bool((r > 0.6).all() and (r < 2.5).all())
 
 
 def gen_group(cfg, who, grp, vdir, depth=0):
@@ -141,6 +150,9 @@ def gen_group(cfg, who, grp, vdir, depth=0):
                 print(f"{'  ' * depth}  理由: 無音で切り分けられない", flush=True)
             elif not all(tg.plausible(p, rate, s) for p, s in zip(parts, says)):
                 print(f"{'  ' * depth}  理由: 長すぎる文がある", flush=True)
+                parts = None
+            elif len(says) >= 3 and not even_rate(parts, rate, says):
+                print(f"{'  ' * depth}  理由: 切れ目がずれている（話す速さが文ごとにばらつく）", flush=True)
                 parts = None
         if parts and check_whole(pcm, rate, says, [t for _, t in items]):
             for p, (_, _, out) in zip(parts, grp):

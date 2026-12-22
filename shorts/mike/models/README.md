@@ -1,0 +1,86 @@
+# Mike Always Comes Home の人物モデル
+
+## ほかのシーンへ読み込む
+
+Blender 5.3.1 で「ファイル → アペンド」から `_work/mike/models/mike.blend` の `Collection/mike` を選ぶ。Emily は `emily.blend` の `Collection/emily` を選ぶ。乗客の名前は `npc_man`（眼鏡と鞄）、`npc_woman`（緑のコート）、`npc_a`、`npc_b`。各コレクションに同名のアーマチュアがあり、カメラと照明はコレクションの外にある。画像はすべてファイルに内蔵した。
+
+1 単位が 1 m、Z が上、視線はおおむね −Y、本人の左は +X。初期姿勢は腕を開いた A ポーズ。単体ファイルを開いたときは F12 でスタジオ撮影できる。細い毛、肌、汗の確認には Cycles を使う。骨を表示するにはビューポートのオーバーレイをオンにする。
+
+### 例　立ち姿と視線
+
+下のコードはモデルをアペンドした後に Blender のテキストエディターで実行する。パスはこの作業環境用。別の環境では `pose.py` のあるディレクトリを指定する。ポーズ操作だけなら Blender 標準の Python で使える。
+
+```python
+import bpy, sys
+sys.path.insert(0, "/home/user/daniel/shorts/mike/models")
+from pose import pose, part, lite, rotate, xyz_rotation, embrace
+
+m = bpy.data.objects["mike"]
+pose(m, "stand")
+for eye in ("LeftEye", "RightEye"):
+    rotate(m, eye, xyz_rotation(x=-3, z=6))
+skin = part(m, "Skin").data.shape_keys.key_blocks
+skin["Smile"].value = 0.45
+skin["Smile"].keyframe_insert(data_path="value", frame=1)
+bpy.context.view_layer.update()
+```
+
+同名オブジェクトが既にある場合はアペンドしたコレクション内のアーマチュアを使う。子オブジェクトは名前に連番が付いても `part` で取得できる。
+
+### 骨と姿勢
+
+全員に 54 本。左右は `Left` または `Right` を先頭に付ける。
+
+|部位|名前|
+|---|---|
+|胴と頭|Hips、Spine、Spine1、Spine2、Neck、Head|
+|目|LeftEye、RightEye|
+|腕|Shoulder、Arm、ForeArm、Hand|
+|手指|HandThumb、HandIndex、HandMiddle、HandRing、HandPinky の末尾に 1〜3。例は LeftHandIndex2|
+|脚|UpLeg、Leg、Foot、ToeBase|
+
+`pose(rig, action)` は初期位置と回転をリセットする。シーンでの配置、接地、視線、キーフレームは姿勢を付けた後に設定する。引数は `stand`、`walk`、`run`、`sit`、`squat`、`crawl`、`hang`、`pushup`、`hug`。初期姿勢に戻すには `rest`。各ポーズは静止状態で、歩きなどの一周期は収録していない。`hang` は Mike の肩まわりの補正キー `Overhead` を有効にする。手動で上げ下げする場合はこのキーも補間する。
+
+`rotate(rig, "Head", xyz_rotation(x=3, z=12))` の角度は度。親の姿勢から、アーマチュアの静止時の座標軸を基準に回す。指は `pose.py` の `curl(rig, "Left", 30)` でまとめて曲げられる。左右の手首を相手に合わせる 2 人用の抱擁には `embrace(m, e)` を使う。腕の届く範囲で手首の目標、ひじを向ける点、指の方向、手のひらの法線を `reach` に渡している。実際の床へ合わせる例は `scene.py` の `hug` にある。
+
+### 表情と救出後の切替
+
+主役の `Skin` でキーを 0〜1 にする。歯、舌、まぶたなどの追従はドライバーで設定済み。笑顔は `Smile`、真剣は `Focus`、叫びは `Shout`、痛みは `Pain`、安堵は `Relief`、閉眼は `CloseEyes`、まばたきは `Blink`、開口は `OpenMouth`。まばたきは 0 → 1 → 0 を数フレームで打つ。閉眼同士や叫びと開口の重ね過ぎは避ける。目線には上記の目の骨を使う。
+
+```python
+m["Rescue"] = True
+m.update_tag()
+bpy.context.view_layer.update()
+```
+
+Mike の顔と服のすす、汗粒、シャツの小さな裂け目が同時に出る。`False` で通常に戻る。左手首の赤いヘアゴムと右手首の黒い時計は常時表示する。
+
+### 髪と軽量版
+
+```python
+e = bpy.data.objects["emily"]
+lite(m, True)
+lite(e, True)
+keys = part(e, "Flow controls").data.shape_keys.key_blocks
+keys["SwayLeft"].value = 0.35
+keys["FallForward"].value = 0.15
+bpy.context.view_layer.update()
+```
+
+`lite(rig, False)` で通常の本数に戻る。通常版と軽量版は同じファイルに入り、表示とレンダーを切り替える。遠景用の乗客は 1 種類。Emily の `Flow controls` はガイドの補助メッシュで、首と上体の動きを Geometry Nodes で髪に渡す。なびきは `SwayLeft`、`SwayRight`、`FallForward`。肩へのかけ方は `DrapeRight` と `TuckBack`。これらは手動の演出用で、カメラ角度から自動選択しない。衝突シミュレーションは行わない。
+
+## 再生成
+
+リポジトリのルートで以下を実行すると 6 個の .blend を作り直し、再読込検査をする。出力先は `_work/mike/models/`。編集したモデルを残す場合は別名で保存しておく。
+
+```sh
+bash shorts/mike/models/rebuild.sh
+```
+
+`--checks` を付けると測定表、最終比較画像、姿勢、表情、集合写真、抱擁、回転映像も再生成する。途中で確認済みの段階画像、合図用ファイル、手書きの報告書は更新しない。作業用の画像は出力先の `tmp/` を使う。
+
+- 動作環境は Python 3.13、bpy 5.3.1、NumPy、Pillow、OpenCV、SciPy、g++。検査画像と動画には DejaVu Sans Bold と FFmpeg が必要。SciPy がなければスクリプトが出力先の `.deps/` に入れる。
+- 入力は `_work/mike/assets/{mpfb_data,mh_system}` の CC0 データと `_work/mike/turn/` のオリジナル設定画。体の比較はその下の `source/` を使う。読み込みと対応付けはこのディレクトリのコードで行う。
+- `landmarks.py` と `solve.py` は 3 方向同時の最小二乗と薄板スプライン。`bake.py` は顔の投影と UV 焼き込み。`hair.py` は毛の生成、`haircheck.py` は比較用の色とマスクの独立描画。`build.py` は服、表情、骨を含めて保存する。
+- `gallery.load(name, light=True)` でアペンドし、`gallery.ground(rig)` で最低点を床に合わせられる。`studio.reset()` はシーンを初期化するため、検査スクリプトは独立した Python プロセスで実行する。
+- 最終画像を再現するコマンドは `rebuild.sh` に記載。`turn.py` は 16 方向の Cycles 撮影と各フレームの 3D 深度計算を使う。髪は基本形で固定し、軽量版を使う。

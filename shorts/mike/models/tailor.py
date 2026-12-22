@@ -143,6 +143,11 @@ def foundation(w,top,bottom):
     x0,y0,z0=w.v[F].mean(1).T
     a,b=edges(w,np.c_[x0,y0,z0])
     keep=((a>-3)&(abs(x0)> (14.7 if w.fem else 19.5))&(z0>70))|((b<3)&(z0>119))
+    if w.main:
+        arm_ids=[j for j,k in enumerate(weights) if k.endswith(('Arm','Hand','Shoulder'))]
+        arm_factor=w.w[F].mean(1)[:,arm_ids].sum(1)
+        keep&=((arm_factor>.52)|(b<3)|(abs(x0)>32))
+        keep&=~((z0<(138 if w.fem else 152))&(z0>(120 if w.fem else 128))&(abs(x0)>(14 if w.fem else 17))&(arm_factor<.76))
     if w.name=='emily':
         keep|=(z0<63)&(z0>6)
         face.skin(w,keep)

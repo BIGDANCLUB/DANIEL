@@ -36,7 +36,7 @@ def test(n,quick):
     def diff(p):return np.linalg.norm(p[:5].mean(0)-p[5])
     out+=f'\n顔5部位の平均 Lab と首の差は手本 {diff(a):.2f}、描画 {diff(b):.2f}。\n'
     if n=='emily':
-        out+='\n### 髪の色\n\n|場所|目標|描画 sRGB|ΔE76|\n|---|---|---|---:|\n'
+        out+='\n### 髪の旧採取点（参考）\n\n髪の判定は hair.md にある全領域の分布を使用。\n\n|場所|目標|描画 sRGB|ΔE76|\n|---|---|---|---:|\n'
         for tag,(cx,cy),c in zip(['根元','中間','明るい筋'],[(654,161),(407,223),(627,81)],['7A5C38','B08D57','E3C48E']):
             ref=bytes.fromhex(c)
             pix=y[cy-24:cy+24,cx-186:cx-138,:3].reshape(-1,3)

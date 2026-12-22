@@ -1,9 +1,10 @@
 from gallery import *
-def render_looks(name,fast=False):
+def render_looks(name,fast=False,only=None):
     reset();w=load(name)
     cam=studio()
     actions=['Smile','Focus','Shout','Pain','Relief','CloseEyes','Blink','OpenMouth']
     for k,a in enumerate(actions):
+        if only and a not in only: continue
         expression(w,**{a:1})
         if name=='mike':
             w['Rescue']=a in ('Shout','Pain')

@@ -1,0 +1,37 @@
+"""Smoke test the distributed collections, independently of scene names."""
+from gallery import *
+from expression import presets
+
+def audit():
+    rows=[]
+    for name in HEIGHT:
+        reset()
+        r=load(name,False)
+        assert r['actor']==name
+        assert {'LeftEye','RightEye','Head','Hips','LeftHandThumb3','RightHandPinky3'}<=set(r.pose.bones.keys())
+        imgs=[im for im in bpy.data.images if im.source=='FILE' and im.users]
+        assert imgs and all(im.packed_file for im in imgs)
+        hair=part(r,'Hair')
+        assert hair.parent_bone=='Head'
+        preview=part(r,'Hair.preview')
+        if name in ('mike','emily'):
+            assert set(presets)<=set(part(r,'Skin').data.shape_keys.key_blocks.keys())
+            lite(r)
+            assert hair.hide_render and not preview.hide_render
+            lite(r,False)
+            assert not hair.hide_render and preview.hide_render
+            expression(r,Smile=.5,Blink=.18)
+            if name=='emily':
+                keys=part(r,'Flow controls').data.shape_keys.key_blocks
+                assert {'SwayRight','SwayLeft','FallForward','TuckBack','DrapeRight'}<=set(keys.keys())
+            else:
+                assert not r['Rescue']
+                r['Rescue']=True
+                r.update_tag()
+        for action in ['stand','walk','run','sit','squat','crawl','hang','pushup','hug','rest']:
+            pose(r,action)
+            assert np.isfinite(np.array([b.matrix[:] for b in r.pose.bones])).all()
+        rows.append(f"|{name}|{HEIGHT[name]}|{r['base_faces']}|{len(r.pose.bones)}|{len(imgs)}|{len(hair.data.curves)}|{len(preview.data.curves) if preview else '—'}|")
+        print(rows[-1],flush=True)
+    (OUT/'assets.md').write_text('# 保存ファイルの再読込検査\n\n全員のコレクション、目と指の骨、画像のパック、頭への髪の接続、9姿勢と初期姿勢の骨行列を検査。主役は表情と軽量表示の切替も検査。面数はモディファイア適用前のメッシュ合計。高さは素体の設定値。\n\n|人物|cm|面|骨|内蔵画像|毛髪|軽量版|\n|---|---:|---:|---:|---:|---:|---:|\n'+'\n'.join(rows)+'\n')
+if __name__=='__main__':audit()

@@ -95,4 +95,4 @@ if __name__=='__main__':
             maskpass()
             shoot(w,cam,627 if quick else 1254,1,True)
             measure()
-        if not quick:sheet(n)
+        if not quick and 'loose' not in sys.argv:sheet(n)

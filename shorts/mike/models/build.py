@@ -16,6 +16,9 @@ def make(n):
     rig.rig(w)
     if w.main:expression.actions(w)
     if n=='mike':rescue.controls(w)
+    if n=='mike':
+        import correction
+        correction.overhead(w.rig)
     rig.export(w)
 if __name__=='__main__':
     for n in sys.argv[1:] or HEIGHT:make(n)

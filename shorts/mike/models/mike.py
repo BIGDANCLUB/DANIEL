@@ -94,21 +94,24 @@ def outfit(w):
         edge=np.array([tree.ray_cast((side*30,y,z),(-side,0,0))[0] or q for q in p for x,y,z in [q]])
         seam(w,edge,.096,denim,'Outseam')
         seam(w,edge+[.041*side,0,0],.037,thread,'Selvedge')
-    seam(w,pants([0]*24,np.linspace(88,105,24),1,.14),.11,thread)
-    seam(w,pants(spline([[.1,88],[1.6,90],[2,95],[2,104]],26)[:,0],np.linspace(88,104,26),-1,.11),.081,thread)
+    seam(w,pants([0]*24,np.linspace(92,105,24),1,.14),.11,thread)
+    seam(w,pants(spline([[.1,91],[1.6,92],[2,95],[2,104]],26)[:,0],np.linspace(91,104,26),-1,.11),.081,thread)
     t=np.linspace(0,2*pi,81)
     p=np.stack([ellipse(t,19.6-.19*(z-105),14.99-.073*(z-105),-3.26-.21*(z-105),z) for z in (104.3,104.6,108.3,108.6)])
     # Fit the back of the belt to the actual waist, retaining a rounded front.
     p[:,:,1]+=np.maximum(0,-np.cos(t))[None,:]**.69*(1.04+1.18*np.sin(t)[None,:]**2)
     p[:,:,0]*=1+.039*np.maximum(0,-np.cos(t))[None,:]
-    solid(grid('Belt',p,leather,bind='Hips'),.73)
+    solid(grid('Belt',p,leather,bind='Hips'),1.02)
+    for row in [p[0],p[-1]]:
+        inner=row.copy();inner[:,:2]*=.81
+        grid('Lining',[row,inner],leather,bind='Hips')
     for a in (-2.57,-1.31,-.64,.64,1.31,2.57,pi):
-        line=ellipse(a,19.48,15.4,-3.65,106.42)
-        line[1]+=max(0,-cos(a))**.69*(1.31+1.18*sin(a)**2)
+        line=ellipse(a,19.42,14.68,-3.65,106.42)
+        line[1]+=max(0,-cos(a))**.69*(1.07+1.16*sin(a)**2)
         line[0]*=1+.041*max(0,-cos(a))
-        rounded('Keeper',line,[1.6,1.47,5.68],denim,'Hips',.25)
-    c=np.array([0,-19,106.38])
+        rounded('Keeper',line,[1.63,1.94,5.12],denim,'Hips',.25)
+    c=np.array([0,-18.49,106.38])
     for dy,dz,dx,lx,lz in [(0,-2.22,0,6,.47),(0,2.22,0,6,.47),(0,0,-3,.48,4.75),(0,0,3,.48,4.75),(-.21,0,-1.3,3.72,.32)]:
-        rounded('Buckle',c+[dx,dy,dz],[lx,.55,lz],metal,'Hips')
+        rounded('Buckle',c+[dx,dy,dz],[lx,.85,lz],metal,'Hips')
     boots(w,leather,metal)
     wrist(w)

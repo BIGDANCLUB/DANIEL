@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[3]/'_work/mike'
 OUT=ROOT/'models'
 TMP=OUT/'tmp'
 TMP.mkdir(exist_ok=True,parents=True)
-sys.path.insert(0,str(TMP/'lib'))
+sys.path.insert(0,str(OUT/'.deps'))
 MP=ROOT/'assets/mpfb_data'
 MH=ROOT/'assets/mh_system'
 SRC=ROOT/'turn/source'

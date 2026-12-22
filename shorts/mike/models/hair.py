@@ -73,6 +73,8 @@ def palette(w):
     colors=[np.percentile(p[y-24:y+24,x-24:x+24,:3].reshape(-1,3),pct,axis=0) for x,y,pct in patches]
     if w.name=='emily':
         colors=[[85,49,29],[155,111,75],[161,115,74],[225,189,147]]
+    if w.name=='npc_woman':colors=[[59,41,34],[92,61,49],[113,86,70],[181,163,143]]
+    if w.name=='npc_b':colors=[[48,35,32],[78,45,37],[90,53,43],[133,75,47]]
     return (np.array(colors)/255)**2.2
 
 def shader(w,colors):
@@ -370,6 +372,72 @@ def grow(sc,colors):
                 p[:,:,1]-=.35*gauss((p[:,:,2]-3.1)/2.28)
         if sc.w.name=='emily' and steps>=36:
             p=gaussian_filter(p,(0,1.49 if steps==50 else .81,0),mode='nearest')
+        if sc.w.name=='mike':
+            x,y,z=p.transpose(2,0,1)
+            if steps==32:
+                k=smooth((x-3)/2.7)*smooth((5-y)/4)*gauss((z-6.8)/3.23)
+                y+=1.04*k
+                z-=.54*k
+                x+=.57*k
+            if steps==19:
+                x+=.23*gauss((z-3)/2)*smooth((x-5)/2)
+                y-=.71*gauss((z-3)/2)*smooth((x-5)/2)
+                c*=1-.35*gauss((z[:,:,None]-3)/2)*smooth((x[:,:,None]-5)/2)
+        if sc.w.name=='emily':
+            x,y,z=p.transpose(2,0,1)
+            pigment=c[:,:,0:1]
+            dark=smooth((.68-pigment)/.6)
+            c*=1+dark*np.array([.055,-.023,.003])
+            c/=1+.092*np.maximum(pigment-1.25,0)
+            if steps==50:
+                # Open the surface wave behind the ear; spread the inner root
+                # lines across the transition from crown to forehead.
+                k=smooth((u[:,None]-11)/9)*gauss((z-4.6)/3.72)
+                x-=.85*k
+                y+=.7*k
+                y+=.77*gauss((z+7)/2.73)
+                y-=.68*gauss((z+13)/4.4)
+            if steps==40 and lines[0,4,0]<0:
+                k=smooth((10-u[:,None])/9)*gauss((z-3.8)/3.17)
+                x+=1.19*k
+                y-=1.96*k
+            if steps==36:
+                # A fine outer lock in front of the right shoulder.
+                pick=u<3.5
+                c[pick]*=1-.55*smooth((t-.36)/.35)
+                v=u[pick,None]/3.5
+                t0=np.linspace(0,1,steps)
+                tip=np.array([[9.71,6,-4.43],[9.09,4.47,-7.64],[9.51,3.22,-11.22],[11.35,.47,-14.1],[11.73,-2.98,-17.2],[10.02,-4.9,-19.57],[9.15,-6.02,-22.35]])
+                wave=spline(tip,steps)
+                v0=smooth((t0-.33)/.2)[None,:]
+                for j,k in enumerate([x,y,z]):
+                    val=np.interp(np.clip((t0-.38)/.62,0,1),t0,wave[:,j])[None,:]
+                    delta=(v-.5)*[1.87,1.24,5.63][j]+np.sin(v*14+t0*7)*[.34,.29,.71][j]
+                    k[pick]+=v0*(val+delta-k[pick])
+            if steps==40:
+                z+=np.sin(u[:,None]*1.66)*.56*smooth((-z-10)/4)
+            if steps>=36:
+                x+=.67*gauss((x+4.5)/2.1)*gauss((z-2.37)/3.1)
+                x+=.98*gauss((x+12.6)/3.2)*gauss((z+8.14)/2.14)
+                x-=.86*gauss((x+13.95)/2.63)*gauss((z+17.4)/2.19)
+                x+=.84*gauss((x-11.64)/2.97)*gauss((z+5.26)/2.62)
+                x+=.47*gauss((x+4.43)/1.85)*gauss((z-1.28)/1.75)
+                x-=.54*gauss((x+5.5)/1.58)*gauss((z+6)/2.49)
+                y-=.71*gauss((x+6)/2.44)*gauss((z-.38)/1.46)*smooth((7-y)/5)
+                x-=.82*gauss((x+10.47)/2.18)*gauss((z+25.4)/2.45)
+                x-=1.1*gauss((x-12.6)/3.6)*gauss((z+8.37)/3.05)
+                x-=.75*gauss((x+4.72)/2.9)*gauss((z+8.56)/3.42)
+                x+=.86*gauss((x+6.55)/3.17)*gauss((z+21.5)/3.71)
+                x-=.94*gauss((x+9.3)/3.2)*gauss((z+28.9)/3.33)
+                x+=.73*gauss((x+12.4)/3)*gauss((z+25.6)/2.53)
+                x-=.43*gauss((x-5.89)/2.75)*gauss((z-9)/3.3)
+                x-=.72*gauss((x-6.58)/3.1)*gauss((z+13.2)/2.32)
+                y-=.51*gauss((x+5.2)/2.51)*gauss((z-.85)/2.33)
+        if sc.w.name=='emily' and steps==40:
+            # Maintain clearance behind the dressed shoulder blades.
+            x,y,z=p.transpose(2,0,1)
+            alpha=smooth((-z-12)/7)*smooth((y-8)/6)
+            y+=alpha*np.maximum(0,22.22+.27*np.sin(x+z*.4)-y)
         pos.append(p);rad.append(r);col.append(c)
         counts.extend([steps]*num)
         guides_data.append(lines.reshape(-1,3))
@@ -415,12 +483,15 @@ def rig_guides(w,ob,points):
     frac=np.zeros_like(x)
     frac[begin:begin+24*50]=np.repeat(np.linspace(-1,1,24),50)
     dest[:,1]+=fore*smooth((-z-14)/5)*(-.44+2.66*frac-4.13*gauss((z+19.4)/3.35)+1.66*gauss((z+26)/4.2))
-    dest[:,1]+=fore*(3.41*gauss((z+4.3)/2)-2.85*gauss((z+15)/4.21)-4.47*gauss((z+26)/6))
+    dest[:,1]+=fore*(2.48*gauss((z+4.3)/2.45)-2.85*gauss((z+15)/4.21)-4.47*gauss((z+26)/6))
+    drape=slice(begin+24*50,begin+24*50+4*36)
+    dest[drape,1]+=np.tile(26*smooth((np.linspace(0,1,36)-.4)/.55),4)
     key=driver.shape_key_add(name='TuckBack',from_mix=False)
     key.value=0
     key.data.foreach_set('co',(dest*.01).astype('f').ravel())
     # Swivel in the other reference as a separate pin-able shoulder drape.
     dest=points.copy()
+    dest[drape,1]+=np.tile(25*smooth((np.linspace(0,1,36)-.39)/.56),4)
     u=smooth((-z-6)/8)
     dest[:,0]-=u*fore*(3.22-.95*gauss((z+13)/4)-.64*gauss((z+22)/3))
     dest[:,0]-=smooth((8-z)/7)*gauss((z+10)/5)*smooth((x-4)/3)*2.03

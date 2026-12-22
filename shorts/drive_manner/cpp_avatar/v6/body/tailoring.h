@@ -331,7 +331,7 @@ void highNeck(){
     },-1,{},true);
     grid(rib,n,5,[&](double u,double t){
         V p=fold(u,1);double a=tau*u;
-        p+=Y*(.89*sin(pi*t)+.42*t)-V{sin(a),0,cos(a)}*(4.7*t);
+        p+=Y*(.95*sin(pi*t)+2.48*t)-V{sin(a),0,cos(a)}*(7.9*t);
         return attach(Pt(p,rgb(0x862035)*(.964-.34*t),1-abs(2*u-1),.16+.01*t),collarWeights(p.y));
     },1,{},true);
 }

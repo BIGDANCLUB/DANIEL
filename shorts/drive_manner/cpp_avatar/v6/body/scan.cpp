@@ -186,6 +186,8 @@ struct Hits{
 };
 bool compare(int a,int b){
     if(a>b)swap(a,b);
+    if(a==2)return b==11;
+    if(a==3)return b>=4&&b<=7;
     if(a>=4&&a<=7)return b==8||(b>=11&&b<=16);
     if(a==8)return b>=11&&b<=19;
     if(a==16)return b>=17&&b<=19;

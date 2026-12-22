@@ -26,6 +26,8 @@ module.exports=async env=>{
     for(const [n,label] of frames) {
       const data=await p.evaluate(t=>window.frame(t),n/30)
       if(data.length<4000)throw Error(id+' returned empty data')
+      if(process.env.FACE_DETAIL==='1'&&![538,697].includes(n))
+        env.binary(path.join(env.tmp,id+'-'+n+'.jpg'),data)
       tests.push({id,n,label,data:'data:image/jpeg;base64,'+data})
     }
     await p.close()

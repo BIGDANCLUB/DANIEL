@@ -4,7 +4,7 @@ const {chromium}=require('playwright')
 const lib=ROOT+'/v3/.cache/node_modules/'
 const base=path.resolve(ROOT,'..')
 const imports={three:'/lib/three/build/three.module.js','three/':'/lib/three/','@pixiv/three-vrm':'/lib/@pixiv/three-vrm/lib/three-vrm.module.js'}
-const tmp=__dirname+'/.tmp/',out=__dirname+'/out/'
+const tmp=__dirname+'/.tmp/',out=path.resolve(__dirname,['v6','glb'].includes(process.argv[3])?'../merge/out':'out')+'/'
 function route(req,res) {
   const p=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname).slice(1)
   if(!p)return res.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script type="importmap">'+JSON.stringify({imports})+'</script>')
@@ -56,7 +56,7 @@ if(require.main===module)run(async({tab,studio})=>{
       binary(tmp+name+'.jpg',await call('still',key,o))
   }else if(mode==='check'||mode==='fit'){
     const result=await call(mode,key)
-    fs.writeFileSync(out+mode+'.json',JSON.stringify(result,null,2)+'\n')
+    fs.writeFileSync(out+mode+(key==='glb'?'_glb':'')+'.json',JSON.stringify(result,null,2)+'\n')
     console.log(JSON.stringify(result).slice(0,980))
   }else if(mode==='sheet'){
     await require('./sheets.cjs')({call,key,out,tmp,binary},process.argv.slice(4))

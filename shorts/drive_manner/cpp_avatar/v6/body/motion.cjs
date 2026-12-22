@@ -31,7 +31,7 @@ function motion(file,options={}){
   const primitiveList=[]
   g.meshes.forEach((m,mi)=>{
     const part=parseInt(m.name)
-    if(!(part===8||part>=11&&part<=19||options.hair&&part>=4&&part<=7))return
+    if(!(part===8||part>=11&&part<=19||options.hair&&part>=2&&part<=7))return
     const node=g.nodes.findIndex(o=>o.mesh===mi)
     for(const [i,p]of m.primitives.entries()){
       const material=g.materials[p.material].name

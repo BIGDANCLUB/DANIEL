@@ -1,0 +1,25 @@
+{
+  "image": "THUMB_main.png",
+  "center": [
+    0.5,
+    0.55
+  ],
+  "zoom": 1.1,
+  "top": "[体にやさしい]国内の旅先ベスト10",
+  "bottom": "坂と階段が少ない旅先は、ここ",
+  "labels": [],
+  "bubbles": [
+    {
+      "text": "第1位は/どこ？",
+      "xy": [
+        0.14,
+        0.42
+      ],
+      "size": 46
+    }
+  ],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-B01_thumb_A.png"
+}

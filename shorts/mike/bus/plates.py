@@ -95,12 +95,8 @@ def exposure(s, n, tmp):
     bg = cv2.resize(bg, (720, 1280), interpolation=cv2.INTER_CUBIC)
     for o, v in props.items():
         o.visible_camera = v and o in actors
-        # Keep the projected contact shadows above. Lower the indirect bounce
-        # plane for the foreground only so no part of either shoe is masked
-        # or shaded from below the floor during the dip into the catch.
-        if n == "catch" and o.get("deck"):
-            o.location.z -= .139
-        elif o.get("deck"):
+        # Both actors now stand on the real porch plane throughout contact.
+        if o.get("deck"):
             o.visible_camera = True
             o.is_holdout = True
     dof.use_dof = focus
@@ -110,9 +106,7 @@ def exposure(s, n, tmp):
     render(path)
     for o, v in props.items():
         o.visible_camera = v
-        if n == "catch" and o.get("deck"):
-            o.location.z += .139
-        elif o.get("deck"):
+        if o.get("deck"):
             o.is_holdout = False
     fg = cv2.imread(str(path), -1).astype("f")
     alpha = fg[:, :, 3:4] / 255

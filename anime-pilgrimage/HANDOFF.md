@@ -17,7 +17,7 @@
 - `cache/` `build/` `node_modules/` はgitに入れていない（上の手順で作り直せる）
 
 ## 手作りのモデル（`3d/web/models/`）
-GPT-6.3-Astra（Codex CLI、`codex exec -m gpt-6.3-astra`）に、国土地理院の輪郭と空中写真を渡して作らせ、こちらで検品・組み込み・修正をした。
+Codex CLI（`codex exec`）に、国土地理院の輪郭と空中写真を渡して作らせ、こちらで検品・組み込み・修正をした。
 | ファイル | 中身 | 実測（写真・輪郭） | 推定 |
 |---|---|---|---|
 | `gym.js` | 秋葉台文化体育館 | 平面形、2本の稜線、継ぎ目、換気口 | 高さ（最高部 約20m）、断面、窓 |
@@ -25,6 +25,8 @@ GPT-6.3-Astra（Codex CLI、`codex exec -m gpt-6.3-astra`）に、国土地理�
 | `street.js` | 車道、歩道、公園、植栽、砂浜、車 | 道の縁、敷地の区画、緑の範囲 | 色、木の形と本数、ベンチ、車の位置 |
 | `train.js` | 緑とクリームの4両編成 | なし（特定の形式の再現ではない） | すべて |
 - 検品: `node render.mjs model out.png '[{"model":"gym","az":160,"el":30,"dist":210}]'`、構図の試し: `node render.mjs cam out.png '[{"t":2.5,"cam":{"heading":178}}]'`
+- カメラの当たり確認: `node render.mjs clearance 0 56 0.1`（建物に40m以内まで近づく時刻を出す）
+- 踏切の模型は前後50mまで。その先400mまでの線路は `main.js` の `buildTrack` で延ばしている
 - `street.js` の砂の色は、写真に合わせてこちらで変えた
 - 踏切のまわりは、標高データのこぶを線路の高さにならし、写真の地面を0.9m沈めている（`main.js` の `levelTrackBed` と `sink`）
 - 建物の窓は模様で、実際の窓の位置ではない

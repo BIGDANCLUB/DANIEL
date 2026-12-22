@@ -74,6 +74,11 @@ if (mode === 'stills') {
   await page.setContent(`<body style="margin:0;display:flex;width:${540 * shots.length}px">${shots.map(u => `<img src="${u}" style="width:540px;height:960px">`).join('')}`);
   await page.setViewportSize({ width: 540 * shots.length, height: 960 });
   await page.screenshot({ path: rest[0] });
+} else if (mode === 'clearance') {
+  // node render.mjs clearance 0 56 0.1  -> times when the camera gets within 40 m of a building
+  const [a, b, dt] = rest.map(Number);
+  const r = await page.evaluate(o => window.clearance(o.a, o.b, o.dt), { a, b, dt });
+  console.log(r.length ? r.map(q => q.join(' s: ') + ' m').join('\n') : 'clear: no building within 40 m');
 } else if (mode === 'probe') {
   // node render.mjs probe '[{"x":..,"z":..,"heading":..,"pitch":..,"dist":..}, ...]'  -> where key places land on screen
   const cams = JSON.parse(rest[0]);

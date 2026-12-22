@@ -139,10 +139,10 @@ function sink(x, z) {
 // The 5 m elevation grid has bumps on the track bed; ease it to the smoothed track level near the crossing.
 function levelTrackBed(p) {
   const m = p.meta, [x0, z0, x1, z1] = m.rect, dx = (x1 - x0) / (m.gw - 1), dz = (z1 - z0) / (m.gh - 1);
-  for (let j = Math.floor((CROSSING.z - 60 - z0) / dz); j <= (CROSSING.z + 60 - z0) / dz; j++)
-    for (let i = Math.floor((CROSSING.x - 120 - x0) / dx); i <= (CROSSING.x + 120 - x0) / dx; i++) {
+  for (let j = Math.floor((CROSSING.z - 160 - z0) / dz); j <= (CROSSING.z + 160 - z0) / dz; j++)
+    for (let i = Math.floor((CROSSING.x - 450 - x0) / dx); i <= (CROSSING.x + 450 - x0) / dx; i++) {
       const x = x0 + i * dx, z = z0 + j * dz, t = enoden.at(enoden.project(x, z)), d = Math.hypot(t.x - x, t.z - z);
-      const k = Math.min(Math.max((d - 6) / 9, 0), 1), e = k * k * (3 - 2 * k), side = Math.min(1, (120 - Math.abs(x - CROSSING.x)) / 25);
+      const k = Math.min(Math.max((d - 6) / 9, 0), 1), e = k * k * (3 - 2 * k), side = Math.min(1, (450 - Math.abs(x - CROSSING.x)) / 40);
       const q = j * m.gw + i; p.heights[q] += (t.y - p.heights[q]) * (1 - e) * Math.max(side, 0);
     }
 }
@@ -411,7 +411,33 @@ function placeTrain(sCenter) {
   });
 }
 
-// ---------------------------------------------------------------- hand-made models (Astra) placed on the map
+// Plain track continuing the crossing model (which covers +-50 m) to +-400 m, same gauge and rail height
+function buildTrack() {
+  const s0 = enoden.nearest(CROSSING.x, CROSSING.z), g = new THREE.Group();
+  const lam = c => new THREE.MeshLambertMaterial({ color: c });
+  const ribbon = (sa, sb, off, w, y, mat) => {
+    const pos = [], idx = [], n = Math.ceil((sb - sa) / 4);
+    for (let i = 0; i <= n; i++) {
+      const p = enoden.at(sa + (sb - sa) * i / n), L = Math.hypot(p.dx, p.dz), nx = -p.dz / L, nz = p.dx / L;
+      for (const e of [-1, 1]) pos.push(p.x + nx * (off + e * w / 2), p.y + y, p.z + nz * (off + e * w / 2));
+      if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); geo.setIndex(idx);
+    g.add(new THREE.Mesh(geo, mat));
+  };
+  const bed = lam(0x7b6a5c), rail = lam(0xa08f80), wood = lam(0x54443a), M = new THREE.Matrix4(), q = [];
+  for (const [a, b] of [[s0 - 400, s0 - 49.5], [s0 + 49.5, s0 + 400]]) {
+    ribbon(a, b, 0, 3.2, 0.10, bed);
+    for (const o of [-0.567, 0.567]) ribbon(a, b, o, 0.09, RAIL_TOP, rail);
+    for (let s = a; s < b; s += 0.62) { const p = enoden.at(s); q.push([p.x, p.y + 0.16, p.z, Math.atan2(p.dx, p.dz)]); }
+  }
+  const sl = new THREE.InstancedMesh(new THREE.BoxGeometry(2.1, 0.14, 0.22), wood, q.length);
+  q.forEach((v, i) => sl.setMatrixAt(i, M.makeRotationY(v[3]).setPosition(v[0], v[1], v[2]))); sl.frustumCulled = false; g.add(sl);
+  scene.add(adopt(g)); detail.push(g);
+}
+
+// ---------------------------------------------------------------- hand-made models placed on the map
 const detail = [];                     // small objects: only drawn when the camera is close
 function buildModels(sites) {
   const g = sites.find(s => s.key === 'gym');
@@ -541,6 +567,23 @@ window.projectPoint = (x, z, up = 0) => {
   const v = new THREE.Vector3(x, groundHeight(x, z) + up - (x * x + z * z) * CURV, z).project(camera);
   return [Math.round((v.x * 0.5 + 0.5) * W), Math.round((-v.y * 0.5 + 0.5) * H), +v.z.toFixed(4)];
 };
+// Near-miss check: closest building/terrain hit along a few view rays, for every sampled time (metres)
+window.clearance = (t0, t1, dt) => {
+  const rc = new THREE.Raycaster(), out = [], d = new THREE.Vector3();
+  const near = buildingMeshes.filter(m => { m.geometry.boundingSphere || m.geometry.computeBoundingSphere(); return true; });
+  for (let t = t0; t < t1; t += dt) {
+    const c = TL.frame(t).cam; if (c.dist > 900) continue;
+    applyCamera(c); let best = 1e9;
+    for (const [x, y] of [[0, 0], [-.8, 0], [.8, 0], [0, -.5], [-.8, -.8], [.8, -.8]]) {
+      rc.setFromCamera(new THREE.Vector2(x, y), camera); rc.far = 40; rc.near = 0;
+      for (const m of near) m.material.side = THREE.DoubleSide;
+      const h = rc.intersectObjects(near, false)[0]; if (h) best = Math.min(best, h.distance);
+    }
+    for (const m of near) m.material.side = THREE.FrontSide;
+    if (best < 40) out.push([+t.toFixed(2), +best.toFixed(1)]);
+  }
+  return out;
+};
 window.camTest = c => { applyCamera({ fov: 42, ...c, y: c.y ?? groundHeight(c.x, c.z) }); };
 
 async function init() {
@@ -550,7 +593,7 @@ async function init() {
   enoden = polyline(sc.rail.enoden[0]);
   for (const m of metas) await buildPatch(m, metas);
   await buildBuildings(Object.values(sc.buildings));
-  buildSea(); buildRail(sc.rail.enoden); buildTrain(); buildModels(sc.sites); buildRing();
+  buildSea(); buildRail(sc.rail.enoden); buildTrain(); buildModels(sc.sites); buildTrack(); buildRing();
   const sh = sc.patches.strip.shore;
   if (sh) {
     const t = await new Promise(r => texLoader.load(BUILD + sh.file, r));

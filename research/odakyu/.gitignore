@@ -1,0 +1,11 @@
+# 大きい素材・音声・書き出しは公開リポジトリに入れない
+geo_raw/
+node_modules/
+.pydeps/
+out/
+se/
+bgm/
+__pycache__/
+*.png.tmp
+**/graphics/geo
+**/graphics/vendor

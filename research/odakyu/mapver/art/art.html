@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>art</title>
+<style>
+  html,body{margin:0;overflow:hidden;background:#0b1b33}
+  svg{display:block}
+  text{font-family:"Noto Sans JP",sans-serif;font-weight:900;stroke-linejoin:round;stroke-linecap:round}
+</style>
+</head>
+<body>
+<script>
+// サムネイル・アイコン・バナー。東海道線 MAP 版のサムネイル。?id=thumb_a などで 1 枚ずつ描く。数字は CSV（2001→2024 年度）と一致させる。
+const NS='http://www.w3.org/2000/svg';
+const q=new URLSearchParams(location.search), id=q.get('id')||'thumb_a';
+const GREEN='#8fd61f', RED='#ff3b1f', ORANGE='#ff8a00', BLUE='#1f7bff', YEL='#ffe600';
+const [kind,variant]=id.split('_');
+const SIZE={thumb:[1280,720],icon:[800,800],banner:[2560,1440]}[kind];
+const [W,H]=SIZE;
+const svg=document.createElementNS(NS,'svg');
+svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+document.body.append(svg);
+const defs=el('defs',{});svg.append(defs);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.append(e);return e;}
+// 袋文字：外の黒縁 → 内の白縁 → 塗り
+function T(x,y,str,size,o={}){
+  const {fill='#fff',inner=null,innerW=0,outer='#0a0a0a',outerW=size*.16,anchor='middle',ls=0,parent=svg,rot=0,shadow=true}=o;
+  const g=el('g',rot?{transform:`rotate(${rot} ${x} ${y})`}:{},parent);
+  const base={x,y,'font-size':size,'text-anchor':anchor,'letter-spacing':ls};
+  const add=a=>{const t=el('text',{...base,...a},g);t.textContent=str;return t;};
+  if(shadow)add({fill:'#000',stroke:'#000','stroke-width':outerW+(inner?innerW:0),opacity:.35,transform:`translate(${size*.03} ${size*.06})`});
+  add({fill:outer,stroke:outer,'stroke-width':outerW+(inner?innerW:0)});
+  if(inner)add({fill:inner,stroke:inner,'stroke-width':innerW});
+  add({fill});
+  return g;
+}
+function measure(str,size,ls=0){const t=el('text',{'font-size':size,'letter-spacing':ls,x:0,y:-999},svg);t.textContent=str;const w=t.getComputedTextLength();t.remove();return w;}
+function Tmix(cx,y,parts,o={}){ // parts: [[文字, 大きさ, 字間]]
+  const ws=parts.map(([str,size,ls=0])=>measure(str,size,ls)), gap=o.gap||0, total=ws.reduce((a,b)=>a+b,0)+gap*(parts.length-1);
+  let x=cx-total/2;
+  // 縁を先に全部、塗りを後に（隣の字の縁が塗りにかぶらないように）
+  for(const pass of ['shadow','outer','inner','fill']){let xx=x;
+    parts.forEach(([str,size,ls=0,pf],i)=>{const ow=o.outerW??size*.1, iw=o.inner?(o.innerW??size*.1):0;
+      const base={x:xx,y,'font-size':size,'text-anchor':'start','letter-spacing':ls};
+      const add=a=>{const t=el('text',{...base,...a},svg);t.textContent=str;};
+      if(pass==='shadow'&&o.shadow!==false){const sh=o.sh||[size*.03,size*.06,.35];add({fill:'#000',stroke:'#000','stroke-width':ow+iw,opacity:sh[2],transform:`translate(${sh[0]} ${sh[1]})`});}
+      if(pass==='outer')add({fill:'#0a0a0a',stroke:'#0a0a0a','stroke-width':ow+iw});
+      if(pass==='inner'&&o.inner)add({fill:o.inner,stroke:o.inner,'stroke-width':iw});
+      if(pass==='fill')add({fill:pf||o.fill||'#fff'});
+      xx+=ws[i]+gap;});}
+}
+function img(href,x,y,w,h,o={}){return el('image',{href,x,y,width:w,height:h,preserveAspectRatio:o.par||'xMidYMid slice',...(o.clip?{'clip-path':`url(#${o.clip})`}:{}),...(o.filter?{filter:o.filter}:{})},o.parent||svg);}
+function grad(name,stops,x1=0,y1=0,x2=0,y2=1){const g=el('linearGradient',{id:name,x1,y1,x2,y2},defs);for(const [off,col,op=1] of stops)el('stop',{offset:off,'stop-color':col,'stop-opacity':op},g);return `url(#${name})`;}
+// 山手線の輪（実際の駅の位置から）
+function loop(cx,cy,h,o={}){
+  const S=window.STATIONS, lat0=S.reduce((a,s)=>a+s.lat,0)/S.length, k=Math.cos(lat0*Math.PI/180);
+  const xs=S.map(s=>s.lon*k), ys=S.map(s=>-s.lat);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=h/(maxy-miny), P=S.map((s,i)=>[cx+(xs[i]-(minx+maxx)/2)*sc, cy+(ys[i]-(miny+maxy)/2)*sc]);
+  // Catmull-Rom → ベジェ
+  let d='';const n=P.length;
+  for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+    if(!i)d+=`M${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+    d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;}
+  d+='Z';
+  const w=o.w||h*.05, g=el('g',{},o.parent||svg);
+  el('path',{d,fill:'none',stroke:'#0a0a0a','stroke-width':w*2.3,'stroke-linejoin':'round'},g);
+  el('path',{d,fill:'none',stroke:'#fff','stroke-width':w*1.7,'stroke-linejoin':'round'},g);
+  el('path',{d,fill:'none',stroke:GREEN,'stroke-width':w,'stroke-linejoin':'round'},g);
+  if(o.dots)for(const p of P)el('circle',{cx:p[0],cy:p[1],r:w*.34,fill:'#fff',stroke:'#0a0a0a','stroke-width':w*.12},g);
+  return {P,g};
+}
+function bar(x,y,w,h,col,parent=svg){ // 下端 (x,y) から上へ伸びる柱
+  el('rect',{x:x-w/2-w*.14,y:y-h-w*.14,width:w*1.28,height:h+w*.28,rx:w*.3,fill:'#0a0a0a'},parent);
+  el('rect',{x:x-w/2,y:y-h,width:w,height:h,rx:w*.2,fill:col},parent);
+  el('rect',{x:x-w/2,y:y-h,width:w*.38,height:h,rx:w*.2,fill:'#fff',opacity:.28},parent);
+}
+function pill(x,y,w,h,col,parent=svg){el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:h*.22,fill:col,stroke:'#0a0a0a','stroke-width':h*.09},parent);}
+
+function arrow(cx,top,w,h,col,up){ // 太い矢印（下向き。up=true で上向き）
+  const pts=[[-.28,0],[.28,0],[.28,.55],[.5,.55],[0,1],[-.5,.55],[-.28,.55]].map(([x,y])=>[cx+x*w,top+(up?1-y:y)*h]);
+  const d=pts.map(p=>p.join(',')).join(' ');
+  el('polygon',{points:d,fill:'#0a0a0a',stroke:'#0a0a0a','stroke-width':w*.3,'stroke-linejoin':'round'},svg);
+  el('polygon',{points:d,fill:'#fff',stroke:'#fff','stroke-width':w*.16,'stroke-linejoin':'round'},svg);
+  el('polygon',{points:d,fill:col},svg);
+}
+
+function arrow2(x1,y1,x2,y2,w,col){ // (x1,y1) から (x2,y2) を指す太い矢印
+  const L=Math.hypot(x2-x1,y2-y1), a=Math.atan2(y2-y1,x2-x1)*180/Math.PI, hl=Math.min(L*.55,w*1.5);
+  const d=[[0,-w*.3],[L-hl,-w*.3],[L-hl,-w*.72],[L,0],[L-hl,w*.72],[L-hl,w*.3],[0,w*.3]].map(p=>p.join(',')).join(' ');
+  const g=el('g',{transform:`translate(${x1} ${y1}) rotate(${a})`},svg);
+  el('polygon',{points:d,fill:'#0a0a0a',stroke:'#0a0a0a','stroke-width':w*.42,'stroke-linejoin':'round'},g);
+  el('polygon',{points:d,fill:'#fff',stroke:'#fff','stroke-width':w*.22,'stroke-linejoin':'round'},g);
+  el('polygon',{points:d,fill:col},g);
+}
+
+function band(){ // 上の帯：山手線の確定サムネイルと同じ形で、東海道線のオレンジ
+  const x=22,y=12,w=W-44,h=140,r=26,cy=y+h/2;
+  el('rect',{x:x+2,y:y+12,width:w,height:h,rx:r,fill:'#000',opacity:.55},svg);
+  el('rect',{x:x-7,y:y-7,width:w+14,height:h+14,rx:r+7,fill:'#0a0a0a'},svg);
+  el('rect',{x,y,width:w,height:h,rx:r,fill:'#fff'},svg);
+  el('rect',{x:x+7,y:y+7,width:w-14,height:h-14,rx:r-6,fill:grad('bg2o',[[0,'#ff7f0a'],[1,'#c23c00']])},svg);
+  Tmix(640,cy+33,[['21世紀の',78,-2],['東海道線',92,-3],['　',18],['20駅',108,-4,YEL],['乗車数',78,-2]],{fill:'#fff',outerW:16,sh:[5,8,.6]});
+}
+function make(o){
+  img('plates/'+o.plate,o.at[0],o.at[1],o.w||1800,(o.w||1800)*9/16);
+  el('rect',{x:0,y:0,width:W,height:H,fill:grad('gn',[[0,'#1a0800',.82],[.40,'#1a0800',.55],[.60,'#1a0800',.08],[.84,'#1a0800',.22],[1,'#000a1c',.72]])},svg);
+  band();
+  Tmix(640,o.y||280,o.head,{fill:'#fff',outerW:24});
+  T(o.numX||640,o.numY||398,o.num,o.numSize||104,{fill:o.numCol,inner:'#fff',innerW:16,outerW:16,rot:-5,ls:-2});
+  T(940,618,'ココ！',204,{fill:YEL,outerW:32,ls:-6});
+  arrow2(636,o.tip[1]>450?590:566,o.tip[0],o.tip[1],92,RED);
+  T(W-22,702,o.foot,o.footSize||68,{fill:o.footCol,outerW:16,anchor:'end',ls:-2});
+}
+const draw={
+  // 辻堂 +25.3%（20 駅で最大）、真鶴 −40.5%（20 駅で最小）
+  thumb_a(){ make({plate:'tsujido.png',at:[-470,-130],head:[['いちばん',118,-4],['増えた',128,-4,YEL],['駅は',118,-4]],num:'+25%⁉',numCol:RED,tip:[440,424],foot:'真鶴はまさかの4割減…',footCol:'#7fc4ff'}); },
+  thumb_b(){ make({plate:'manazuru.png',at:[-470,-130],head:[['4割',126,-4,'#6fc0ff'],['も',112,-4],['減った',126,-4,'#6fc0ff'],['駅は',118,-4]],num:'−40%⁉',numCol:BLUE,tip:[430,430],foot:'増加1位は意外なあの駅',footCol:'#ffb44a'}); },
+  // 2024 年度が 2019 年度を超えたのは熱海だけ
+  thumb_c(){ make({plate:'atami.png',w:1640,at:[-300,-6],head:[['コロナ前',118,-5,YEL],['を超えた駅は',104,-5]],num:'1駅だけ⁉',numSize:96,numCol:RED,tip:[452,478],foot:'東京も横浜も届かず…',footCol:'#7fc4ff'}); }
+};
+(async()=>{
+  await document.fonts.load('900 64px "Noto Sans JP"','21世紀の東海道線20駅乗車数一番増えた駅はココ！コロナ前を超割減真鶴辻堂熱海+−%⁉');
+  await document.fonts.ready;
+  (draw[id]||draw[kind])();
+  await Promise.all([...svg.querySelectorAll('image')].map(i=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=i.getAttribute('href');})));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__ready=true;}));
+})();
+</script>
+</body>
+</html>

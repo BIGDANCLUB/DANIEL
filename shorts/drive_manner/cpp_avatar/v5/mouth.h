@@ -9,7 +9,7 @@ struct Drawing {
 // All targets share a parametric strip. Even a nearly closed mouth retains
 // its full topology, including the inside of the mouth and the teeth.
 const map<string, Drawing> mouths{
-    {"", {8.86, 142.62, .46, .011, .82, .53}},
+    {"", {9.56, 142.98, 1.49, .011, .82, .51}},
     {"aa", {11.36, 141.86, .69, 13.28, .62, .66}},
     {"ih", {11.39, 142.01, 1.16, 3.87, .72, .6}},
     {"ou", {4.34, 142.43, .11, 5.03, .57, .66}},

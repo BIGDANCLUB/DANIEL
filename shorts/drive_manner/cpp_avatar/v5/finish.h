@@ -72,14 +72,14 @@ void finish() {
                 V p = v.bind, n = v.n;
                 double a = abs(p.x), y = p.y;
                 if (mat == skin) {
-                    v.c = mul(v.c, V{.968, .899, .892});
+                    v.c = mul(v.c, V{.994, .981, .992});
                     double exposure = dot(n, unit({.41, -.91, .28}));
-                    double occlusion = (.089 + .067 * smooth(212, 276, y)) * smooth(-.17, -.43, exposure);
-                    v.c = mix(v.c, rgb(0xc26859), occlusion);
+                    double occlusion = (.068 + .05 * smooth(212, 276, y)) * smooth(-.17, -.43, exposure);
+                    v.c = mix(v.c, rgb(0xd28274), occlusion);
                     if (id == 2) {
                         // Keep the stud and lobe together. Shade the ear under the temple fan.
                         double shade = bell(y, 108., 14.5) * (.52 + .43 * smooth(36., 54., a));
-                        v.c = mul(v.c, V{.96, .89, .87} - V{.068, .139, .127} * shade);
+                        v.c = mul(v.c, V{.97, .945, .941} - V{.051, .115, .108} * shade);
                     }
                     if (id == 8 || id == 17) {
                         double crescent = bell(n.z, .01, .31) * smooth(.59, .965, abs(n.x));
@@ -93,6 +93,15 @@ void finish() {
                             v.c = mix(v.c, rgb(0xdf937e), .19 * bell(y, 345., 10.4));
                     }
                 }
+                if (id == 2) {
+                    // Turn the helix towards the skull, keeping its lower
+                    // edge next to the stud and the tragus within the cheek.
+                    const double side = sgn(p.x);
+                    v.p.x = side * (46.4 + .73 * (side * v.p.x - 47.49) + .074 * (p.z + 11.29));
+                    v.p.y = 115.55 + .82 * (v.p.y - 115.91);
+                    v.p.z = -9.84 + .83 * (v.p.z + 11.29);
+                    v.bind = v.p;
+                }
                 if (id == 3) {
                     // A short blue lozenge swinging from the original gold stud.
                     double t = smooth(131., 139., y);
@@ -101,8 +110,9 @@ void finish() {
                     v.p.z -= .19 * (v.p.z + 6.6) * t;
                     // Put the stud on the outside of the lobe. The unchanged
                     // pendant pivot still carries the drop during the swing.
-                    v.p.x += sgn(p.x) * mix(4.64, 1.59, t);
-                    v.p.z += mix(3.59, 1.08, t);
+                    v.p.x += sgn(p.x) * mix(3.17, .57, t);
+                    v.p.z += mix(3.46, 1.12, t);
+                    v.p.y -= mix(2.82, .29, t);
                     if (v.c.z > v.c.x + 14.) {
                         v.c = mul(v.c, V{.98, .65, .93}) + V{14, 2, 1};
                     }

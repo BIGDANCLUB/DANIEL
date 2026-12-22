@@ -44,8 +44,10 @@ struct Writer : GLB {
         s << "}";
         // GLTFLoader uses KHR_materials_unlit. VRMLoaderPlugin removes that
         // fallback from MToon materials before constructing its shaders.
+        if (m.name == "Minase | fine fringe")
+            s << R"(,"alphaMode":"BLEND")";
         if (face)
-            s << R"(,"emissiveFactor":[0.012,0.014,0.052])";
+            s << R"(,"emissiveFactor":[0.021,0.029,0.057])";
         if (m.name == "Minase | jaw outline") {
             s << R"(,"extensions":{"VRMC_materials_mtoon":{"specVersion":"1.0",)"
                  R"("outlineWidthMode":"screenCoordinates","outlineWidthFactor":0.00127,)"
@@ -54,18 +56,18 @@ struct Writer : GLB {
             s << R"(,"extensions":{"KHR_materials_unlit":{})";
         if (face) {
             s << R"(,"VRMC_materials_mtoon":{"specVersion":"1.0",)"
-                 R"("shadeColorFactor":[0.826,0.68,0.703],"shadeMultiplyTexture":)"
+                 R"("shadeColorFactor":[0.935,0.844,0.879],"shadeMultiplyTexture":)"
               << tex
-              << R"(,"shadingShiftFactor":0.727,"shadingToonyFactor":0.973,"giEqualizationFactor":0.95,)"
+              << R"(,"shadingShiftFactor":0.754,"shadingToonyFactor":0.948,"giEqualizationFactor":0.95,)"
                  R"("outlineWidthMode":"none"})";
         }
         if (satin) {
             s << R"(,"VRMC_materials_mtoon":{"specVersion":"1.0",)"
-                 R"("shadeColorFactor":[0.66,0.65,0.77],"shadeMultiplyTexture":)"
+                 R"("shadeColorFactor":[0.72,0.74,0.91],"shadeMultiplyTexture":)"
               << tex
               << R"(,"shadingShiftFactor":0.52,"shadingToonyFactor":0.925,"giEqualizationFactor":0.92,)"
-                 R"("parametricRimColorFactor":[0.95,0.57,0.312],"rimLightingMixFactor":0.47,)"
-                 R"("parametricRimFresnelPowerFactor":5.4,"parametricRimLiftFactor":0.0,)"
+                 R"("parametricRimColorFactor":[0.196,0.154,0.19],"rimLightingMixFactor":0.25,)"
+                 R"("parametricRimFresnelPowerFactor":17.5,"parametricRimLiftFactor":-0.024,)"
                  R"("outlineWidthMode":"none"})";
         }
         s << "}}";

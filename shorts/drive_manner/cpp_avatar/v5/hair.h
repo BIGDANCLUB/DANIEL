@@ -5,21 +5,21 @@
 namespace atelier::v5 {
 // Each lock's original UV bends around the scalp. Interrupt the highlight
 // with tapered gaps in brush space rather than painting a stripe in world Y.
-void highlights() {
-    Bitmap atlas(variants * 256, 1024);
+int highlights() {
+    Bitmap atlas(variants * 128, 1024);
     for (int j = 0; j < atlas.h; j++)
         for (int i = 0; i < atlas.w; i++) {
             double v = (j + .5) / atlas.h, y = v < .58 ? v / .0058 : 100 + (v - .58) / .00121;
-            int k = (i / 128) % variants;
+            int k = i / 128;
             double u = sat(((i % 128 + .5) / 128. - .013) / .974);
             double ridge = sin(pi * u), e = min(u, 1 - u);
             double strand = u + ridge * (.032 * sin(.036 * y + 1.63 * k) + .012 * sin(.072 * y + k));
             double a = strand + 1.764 * k;
             double grain = .91 * sin(9.5 * a) + .75 * cos(31 * a) + .41 * sin(121 * a) + .61 * sin(88 * a);
             double shine = 1.82 * bell(y, 49, 21) + 1.0 * bell(y, 210, 108) - 3.92 * smooth(320, 405, y);
-            V c = rgb(0x221f2a) + V{1, 1, 1} * (grain + shine + 5.74 * ridge - 5.23 * sq(1 - ridge));
-            c = mix(c, rgb(0x110d18), .95 * bell(e, 0, .028 + .061 * smooth(37, 7, y)));
-            c += V{6, 4, 7} * bell(u, .128, .041) * bell(y, 74, 61);
+            V c = rgb(0x171826) + V{1, 1, 1} * (grain + shine + 4.35 * ridge - 4.41 * sq(1 - ridge));
+            c = mix(c, rgb(0x0e0d19), .82 * bell(e, 0, .028 + .061 * smooth(37, 7, y)));
+            c += V{5, 5, 9} * bell(u, .128, .041) * bell(y, 74, 61);
             // A broad satin reflection, then a broken band and a few sharp
             // slivers through it. The dark stroke underneath splits broad tips.
             double t = .88 * u + 1.37 * k;
@@ -27,147 +27,208 @@ void highlights() {
             double center = 48.82 + 1.39 * sin(t * 3.71) + 1.39 * z;
             double w = 3.21 + 2.11 * zig(t * 2.04) + 1.71 * zig(t * 4.03) + 1.48 * zig(t * 8.2) +
                        .71 * zig(16.54 * t);
-            double band = smooth(w + .27, w - .24, abs(y - center)) * smooth(.021, .34, ridge);
+            double band = smooth(w + .78, w - .78, abs(y - center)) * smooth(.021, .34, ridge);
             double sheen = bell(y, center, 8.9) * (.63 + .33 * zig(t * 3.65));
             double glint = bell(y, center - 1.34, 5.79) * pow(sat(.52 * zig(t * 11.2) + .51), 4.);
             double power = (.72 + .19 * cos(3.37 * k) + .16 * zig(t * 6.46)) * smooth(.0, .11, e);
-            c += V{48, 42, 81} * ((.75 * band + .39 * sheen + .62 * glint) * power);
-            c += V{25, 19, 31} * bell(y, 300 + 13 * zig(t * 1.64), 44) * bell(strand, .62, .138);
-            c *= 1. - .27 * bell(strand, .72 - .13 * sin(k * 1.99), .009) * bell(y, 312, 105);
-            c *= 1. - .19 * bell(strand, .24 + .089 * cos(k * 2.34), .011) * bell(y, 84, 62);
-            c *= 1. - .39 * smooth(281 + 31 * sin(3 * t), 401, y) * sq(1 - ridge);
-            c *= 1. + .094 * cos(3.51 * k) * smooth(239., 354., y);
-            // A second, dimmer band on the loose lengths. The fine streaks
-            // at the tips warm towards copper as the bundle becomes thinner.
-            c += V{24, 20, 36} * bell(y, 256 + 12 * sin(4.56 * t) + 6 * z, 18.) * (.42 + .31 * zig(3.3 * t)) *
-                 ridge;
-            double tip = smooth(285. + 22 * sin(3 * t), 424., y);
-            c += V{84, 45, 29} * sq(tip) * (.5 + .26 * zig(4 * t) + .23 * cos(2.17 * k));
-            c += V{69, 31, 13} * tip * bell(e, .083, .039) * (.48 + .34 * sin(2 * k));
-            c += V{33, 17, 12} * (.71 + .39 * cos(k * 1.3)) * bell(y, 94, 15) * ridge;
-            c += V{25, 14, 10} * bell(strand, .318 + .13 * sin(k * 1.71), .014) * bell(y, 61., 55.);
-            // Individual brush hairs carry a little backlight through
-            // the parting, breaking the wide highlight into narrow arcs.
+            c += V{41, 38, 70} * ((.70 * band + .55 * sheen + .44 * glint) * power);
+            // Low-contrast secondary reflections travel across several
+            // bundles. Only the last, thread-thin taper picks up warm light.
+            c += V{15, 13, 22} * bell(y, 304 + 16 * zig(t * 1.64), 41) * bell(strand, .62, .138);
+            c *= 1. - .23 * bell(strand, .72 - .13 * sin(k * 1.99), .009) * bell(y, 312, 105);
+            c *= 1. - .18 * bell(strand, .24 + .089 * cos(k * 2.34), .011) * bell(y, 84, 62);
+            c *= 1. - .24 * smooth(281 + 31 * sin(3 * t), 401, y) * sq(1 - ridge);
+            c *= 1. + .093 * cos(3.51 * k) * smooth(239., 354., y);
+            c += V{17, 15, 27} * bell(y, 254 + 12 * sin(4.56 * t) + 6 * z, 24.) *
+                 (.42 + .31 * zig(3.3 * t)) * ridge;
+            double tip = smooth(366. + 13 * sin(3 * t), 421., y);
+            c += V{60, 32, 14} * tip * bell(e, .085, .034) * (.61 + .26 * sin(2 * k));
+            c += V{12, 11, 15} * (.71 + .39 * cos(k * 1.3)) * bell(y, 94, 18) * ridge;
+            c += V{12, 11, 19} * bell(strand, .318 + .13 * sin(k * 1.71), .014) * bell(y, 61., 55.);
             double glimmer = bell(y, 18. + 5.4 * zig(t * .72), 10.1);
-            c += V{38, 22, 16} * glimmer * (.41 + .29 * sin(k * 2.31) + .21 * zig(t * 8.4));
-            c += V{17, 13, 18} * bell(y, 31. + 1.3 * z, 2.1) * ridge * (.46 + .26 * zig(5.4 * t));
-            c += V{14, 10, 15} * bell(y, 192. + 8 * sin(3 * t), 61.) *
+            c += V{13, 12, 21} * glimmer * (.41 + .29 * sin(k * 2.31) + .21 * zig(t * 8.4));
+            c += V{12, 10, 19} * bell(y, 31. + 1.3 * z, 2.1) * ridge * (.46 + .26 * zig(5.4 * t));
+            c += V{9, 9, 16} * bell(y, 192. + 8 * sin(3 * t), 61.) *
                  bell(strand, .41 + .2 * cos(1.5 * k), .063);
-            if (i >= atlas.w / 2) {
-                // Key-side locks catch an irregular edge of sunlight.
-                // The comb's sharp inner edge fades into a broad penumbra.
-                double rake = y - 28. - 9. * cos(3.1 * k) - 19. * (u - .5);
-                double sail = 7.8 + 3.8 * zig(2.4 * t) + 5.3 * zig(5.2 * t) + 1.8 * zig(12.7 * t);
-                double warm = bell(rake, 0, 17.) * (.35 + .37 * ridge) +
-                              .55 * smooth(sail + .6, sail - .6, abs(rake - z));
-                double split = bell(e, .074, .037) + .41 * bell(e, .153, .014);
-                double p = .63 + .27 * cos(k * 4.72) + .18 * zig(8.23 * t);
-                c += V{232, 167, 124} * (warm * p * ridge + split * (.48 * bell(y, 41., 36.) + .095));
-                c += V{111, 69, 45} * bell(y, 14, 8) * pow(ridge, 2.4);
-                c += V{37, 21, 15} * bell(y, 105, 38) * ridge * (.54 + .38 * zig(t * 3.7));
-                c += V{36, 19, 13} * tip * ridge;
-            }
             atlas.set(i, j, c);
         }
     locks = paint("Minase | raven satin", atlas);
+    return sheerFringe(atlas);
 }
-// Loose layers behind the ears run across the join of the side and back
-// falls. Each follows the slope of the skull and opens out at the nape.
-void nape() {
+// A continuous cross-section around the back of the skull. The lengths
+// share this arc with the side hair all the way down to the shoulders.
+V fall(double t, double y) {
+    static const Curve width{{9, .24}, {12, 20.1}, {21, 36.3}, {31, 45.4}, {45, 53.7}, {60, 58.2},
+                             {84, 60.3}, {109, 58.9}, {146, 54.2}, {187, 53}, {248, 55.7},
+                             {303, 58.7}, {359, 57.7}, {414, 53.5}};
+    static const Curve front{{9, -7.5}, {43, -5.9}, {69, -5.6}, {87, -9.7}, {106, -19.7}, {119, -19.6},
+                             {147, -15.2}, {181, -21.8}, {215, -31}, {249, -38}, {337, -33}, {424, -41}};
+    double a = 1.545 * t, z = mix(front(y), skullZ(y), cos(a));
+    double x = width(y) * sin(a);
+    // A little movement through the entire fall, then the ends sweep
+    // over to one side as in the wind on the balcony.
+    double flow = smooth(82., 302., y);
+    x += flow * (3.8 * sin(.021 * y + 2.7 * t) - 3.4 * cos(.022 * y - 2.1 * t));
+    x += 10.7 * smooth(312., 428., y);
+    z += 3.4 * flow * sin(4.2 * t - .019 * y);
+    return {x, y, z};
+}
+void lining() {
+    part("04 / Hair underlayer");
+    ell(hair, {0, 14.35, -7.45}, {16.1, 5.18, 19.4}, rgb(0x252333), 26, 9);
+    grid(hair, 38, 17, [](double u, double v) {
+        double a = (u - .5) * pi, y = 9.03 + (38 + 52 * pow(sin(a), 6)) * v * v;
+        V p = crown(a, y);
+        p.y += .38 * smooth(34, 9, y);
+        p.x *= 1. - .11 * smooth(43., 89., y);
+        p.z -= smooth(18, 55, y) * (4.42 + 5.61 * cos(a));
+        return Pt(p, mix(rgb(0x292834), shadowHair, v));
+    });
+    // The inner surface faces the neck. Its outer hem splits into
+    // short pointed locks under the longer, more translucent tips.
+    auto inside = [](double t, double y) {
+        V p = fall(t, y);
+        double a = 1.545 * t;
+        double depth = smooth(11., 89., y) * (3.1 + 13.6 * smooth(77., 164., y));
+        p.x -= sin(a) * depth * .74;
+        p.z += cos(a) * depth;
+        p.y += .6 * smooth(26., 9., y);
+        return Pt(p, rgb(0x1d1b23) * (.98 + .13 * sin(24 * t + y * .019)));
+    };
+    grid(ends, 31, 38, [&](double u, double v) {
+        return inside(u * 2. - 1., lengthY(v * .758));
+    });
+    for (int k = 0; k < 9; k++) {
+        grid(ends, 5, 13, [&](double u, double v) {
+            double t = (k - 4 + (u - .5) * 1.29 * (1. - .997 * sq(v))) / 4.5;
+            Pt p = inside(t, mix(263., 389. + 9.3 * sin(4.6 * k), v));
+            p.p.x += (6.3 * cos(k * 4.) - t * 15.) * pow(v, 3.);
+            p.p.z += 9.3 * pow(v, 3.);
+            return p;
+        });
+    }
     for (int s : {-1, 1}) {
-        const double lean = 2.2 * s;
-        lock(6,
-             {{36, 42, -48, .11},
-              {42, 62, -54, 2.6},
-              {43.8, 92, -59.12, 5.75},
-              {43.75, 116, -59.22, 6.6},
-              {41.14, 144, -57.44, 7.2},
-              {41.92, 185, -58.94, 6.9},
-              {40.16 + lean, 252, -67.2, 5.4},
-              {35.11 + lean, 312, -76.5, 2.88},
-              {31, 376 + 3 * lean, -78.24, .01}},
-             .98, s, .34, .97);
-        lock(9,
-             {{48, 49, -37, .08},
-              {49.74, 71, -47.9, 4.77},
-              {51.3, 104, -51.66, 6.48},
-              {50.31, 137, -51.78, 7.08},
-              {49.52, 162, -50.74, 7.7},
-              {48.49 + lean, 217, -53.73, 8.4},
-              {48.82 + lean, 280, -59.99, 7.4},
-              {45.22 + lean, 332, -67.74, 5.93},
-              {40.14 + lean, 376, -68.91, 3.3},
-              {29.71 + lean, 399 + 1.9 * lean, -60.33, .02}},
-             1.07, s, .37, .86);
-        lock(4,
-             {{50., 62., -39., .02},
-              {54.49, 93.35, -46.75, 3.9},
-              {56.78, 120.26, -46.9, 5.07},
-              {55.87, 169.21, -46.77, 5.89},
-              {56.6, 210.58, -47.38, 5.8},
-              {59.4 + lean, 274, -51.04, 4.6},
-              {60.39 + lean, 333, -57.27, 3.9},
-              {53.9, 367, -58.12, 2.38},
-              {45.15 + lean, 386 + 2 * lean, -49.24, .02}},
-             1.04, s, .43, .72);
-        lock(13,
-             {{44.1, 77.1, -54.9, .04},
-              {46.6, 109.59, -57.81, .64},
-              {46.91, 140.2, -57.81, .96},
-              {44.34 + lean, 194, -58.92, .79},
-              {41.84 + lean, 242, -65.01, .61},
-              {35.14 + lean, 319.47, -75.38, .21},
-              {32.63, 347, -78.4, .02}},
-             1.25, s, .33, 1.05);
+        // Return the outer edge behind the ear and into the nape.
+        grid(ends, 12, 30, [&](double u, double v) {
+            double y = 58. + 227. * v, z = -5.1 - 19.5 * smooth(137., 184., y);
+            V a = fall(.862, y);
+            V b{40.8 - 7.4 * smooth(91., 156., y), y, z};
+            V p = mix(a, b, u);
+            p.x += 4.2 * sin(pi * u);
+            p.x *= s;
+            return Pt(p, shadowHair * (.72 + .17 * sin(u * pi)));
+        }, s);
+        // Round the hairline over the helix. The wisps in front are
+        // independent, so turning the head never opens a hole in the cap.
+        grid(ends, 24, 12, [&](double u, double v) {
+            static const Curve arch{{-38, 148}, {-27, 135}, {-20, 109.7}, {-15, 102.4}, {-11, 102.1},
+                                    {-4, 104.5}, {2, 107.9}, {7, 109.8}, {15, 101}, {24, 88}};
+            double z = mix(-38., 24., u), y = mix(59., arch(z), v);
+            double x = 54.2 - .0063 * sq(z + 3.) - 3.39 * smooth(86., 117., y);
+            return Pt({s * x, y, z}, mix(rgb(0x242432), rgb(0x171622), v));
+        }, s);
     }
 }
-// The tips separate from the main fall. They use the same weights as
-// the nape and follow the back in the seated and walking clips.
-void endsOfHair() {
+// A guide is specified in terms of arc position, half width, end height,
+// sideward drift and distance from the back of the head. The two skins
+// join along each edge and actually narrow in both dimensions at the tip.
+void backLock(int id, double center, double radius, double start, double end,
+              double drift, double layer) {
+    double phase = id * 2.39 + 13.2 * center;
+    auto surface = [&](double u, double v, bool inside) {
+        double y = start < 10. ? lengthY(v) + (end - 414.) * smooth(.655, 1., v) : mix(start, end, v);
+        double down = smooth(24., 150., y);
+        double head = start < 10. ? smooth(9.1, 36., y) : smooth(0., .23, v);
+        double taper = sat((y - end + 128.) / 128.);
+        double width = (start < 10. ? 1. : head) * (1. - .995 * pow(taper, 2.37)) + .003;
+        double driftT = smooth(start, end, y);
+        double mid = center + down * (.057 * sin(3.3 * center + .017 * y) + .029 * sin(phase + .018 * y));
+        mid += drift * driftT;
+        double t = mid + radius * width * (u * 2 - 1);
+        V p = fall(t, y);
+        double turn = pow(taper, 3.4);
+        p.x += turn * (13.5 * sin(phase) - 23.6 * mid + 8.4);
+        p.z += turn * (10.3 + 7.4 * cos(phase));
+        V n{sin(1.545 * t), 0, -cos(1.545 * t)};
+        double h = sin(pi * u), height = h * (1.63 + .68 * cos(phase));
+        double separation = layer * (1. + .48 * sin(.024 * y + phase));
+        double amplitude = layer > 0 ? smooth(0., .25, v) : 1.;
+        p += n * (head * (separation * amplitude + height * width - (inside ? h * width * (5. + 8. * down) : 0.)));
+        double band = y - 3.12 + 10.2 * sq(p.x / 67.) + 1.46 * cos(phase);
+        V c = inside ? shadowHair * (.67 + .22 * h) : white * (.95 + .05 * cos(phase));
+        return Pt(p, c, hairU(id, u), hairV(band));
+    };
+    int segments = start < 10. ? 50 : 32;
+    grid(locks, 7, segments, [&](double u, double v) { return surface(u, v, false); }, -1,
+         {.33, 0x151420});
+    grid(hair, 4, segments, [&](double u, double v) { return surface(u, v, true); });
+}
+void lengths() {
+    part("05 / Hair lengths");
+    const double seams[] = {-1., -.91, -.739, -.613, -.49, -.265, -.19, -.034, .18,
+                             .284, .43, .59, .665, .84, .93, 1.};
+    const double end[] = {370., 402., 382., 397., 416., 387., 407., 426.,
+                          406., 401., 415., 399., 377., 395., 361.};
+    for (int i = 0; i < 15; i++)
+        backLock(i, (seams[i] + seams[i+1]) / 2., (seams[i+1] - seams[i]) * .74 + .012,
+                 9.013, end[i], .028 * sin(i * 2.97), 0.);
+    // Overlapping diagonal sweeps break up the vertical part lines.
+    backLock(12, -.58, .131, 40, 391, .27, 2.85);
+    backLock(3, -.21, .092, 63, 421, .15, 3.14);
+    backLock(2, .25, .135, 49, 389, -.19, 3.72);
+    backLock(10, .79, .125, 60, 412, -.27, 2.86);
+    backLock(7, -.81, .078, 65, 369, -.02, 2.17);
+    backLock(4, .98, .091, 60, 374, -.014, 2.18);
     for (int s : {-1, 1}) {
-        for (int i = 0; i < 6; i++) {
-            double r = i * .178, a = 8. + 8.9 * i, q = s * sin(2.9 * i + .4 * s);
-            double end = 428. - 18 * r + 8.7 * q;
-            double z = -98. + r * r * 26.;
-            lock(i + (s == 1 ? 4 : 8),
-                 {{a, 230, z + 14, .03},
-                  {a + 3 * q, 283, z + 4, 1.16},
-                  {a + 3.27 * q, 331, z - 2, 1.62},
-                  {a + 5 * q, 371, z - 1, 1.39},
-                  {.91 * a + 6 * q, end - 12, z + 7, .78},
-                  {.53 * a + 10 * q, end, z + 21, .012}},
-                 1.12, s, .38, -1.06);
-        }
-        lock(11,
-             {{56.1, 117, -31, .018},
-              {62.6, 181, -41, .92},
-              {67.8, 246, -46, 1.28},
-              {79., 305, -53, 1.57},
-              {84., 354, -54, .91},
-              {76., 390, -49, .37},
-              {58., 404, -43, .02}},
-             1.05, s, .64);
-        lock(8,
-             {{54., 74., 18., .02},
-              {64., 97., -6., .51},
-              {68.7, 141., -25., .56},
-              {66.3, 181., -37., .49},
-              {69.1, 233., -44., .52},
-              {80.3, 277., -51., .43},
-              {87.1, 333., -59., .26},
-              {84.5, 366., -61., .018}},
-             1.04, s, .4);
-        lock(7,
-             {{58.4, 199., -55., .04},
-              {66.3, 280., -78., 1.36},
-              {73.9, 328., -85., 1.19},
-              {74.3, 373., -79., .83},
-              {64.8, 399., -61., .44},
-              {46.63, 413., -48., .019}},
-             1.19, s, .47, -.59);
+        double bias = s > 0 ? 1. : -1.;
+        // Thin separated strands start within the shoulder silhouette.
+        lock(5, {{48, 142, -29, .05}, {51, 193, -36, 2.9}, {58, 258, -42, 4.9},
+                 {66 + 5*bias, 305, -46, 4.1}, {68 + 4*bias, 340, -41, 2.38},
+                 {60 + 4*bias, 365, -37, 1.05}, {43 + 3*bias, 385 + 7*bias, -38, .02}}, 1., s, .54, -.69);
+        lock(11, {{49, 157, -33, .02}, {52.9, 204, -39, .49}, {58, 245, -47, .74},
+                  {68, 298, -51, .91}, {73 + 5*bias, 334, -48, .7}, {63, 371, -38, .39},
+                  {45, 390, -32, .02}}, 1.09, s, .46);
+        lock(8, {{48, 89, -17, .04}, {56.8, 124, -24, .37}, {57.1, 169, -28, .34},
+                 {53, 210, -39, .42}, {58, 254, -42, .41}, {62, 296, -44, .02}}, 1., s, .35);
     }
 }
-V grooming(V p, bool centre) {
+// The broad temple locks leave the parting, turn above the lobe and
+// continue down the back. No cap edge or blunt ends sit on the ear.
+void temples() {
+    part("06 / Hair frame");
+    for (int s : {-1, 1}) {
+        lock(5, {{.5,10.06,-5.1,.2},{12,10.98,-3.3,5},{27,17.36,-1,9},{43,30.36,-2.3,12},
+                 {55.2,49.71,-8,13},{59.2,74,-19,12.1},{58.4,96,-29.5,9.6},
+                 {56.3,124,-33.5,9.1},{52.6,165,-37.8,6.3},{50.6,211,-41,.02}},1,s,.243);
+        lock(10, {{.45,10.32,1.1,.1},{10.4,11.24,8.,5},{29,18.76,11.6,9.32},{46,32,10,13},
+                  {55.56,55.,4.8,13.1},{58.5,73.,-4.7,13.6},{58.3,92.8,-17.4,12.3},
+                  {57.2,117.1,-24.7,9.2},{54.7,146.5,-28.5,6.3},{51.2,184,-34.,3.81},
+                  {48.6,218,-42,.02}},1.034,s,.25);
+        lock(13, {{.24,11.07,7.23,.14},{13,13.98,18.2,6.52},{28.8,21.92,24.95,10.26},
+                  {44.8,36.,25.6,12.6},{53.4,55.7,20.2,13.3},{55.34,73.1,11.4,12.3},
+                  {55.28,86.3,-2.5,11.91},{54.89,98.1,-16.9,9.6},{54.2,116.,-22.5,6.7},
+                  {51.4,145.4,-23.4,4.5},{48.2,186.,-31.5,.03}},1.,s,.27);
+        lock(3, {{.2,12.61,15,.2},{13.4,15.6,25.3,5.56},{29,24.53,34.7,9.26},
+                 {42.9,41.06,37.86,11.66},{49.91,61.1,33.5,12.7},{52.11,77.8,24.1,11.21},
+                 {52.7,89.,11.6,10.4},{52.15,95.2,.71,8.4},{51.47,98.1,-12.2,5.74},
+                 {51.1,106.,-23.71,3.28},{50.9,127.,-27.1,.02}},.966,s,.32);
+        lock(7, {{34.7,43.,40.,.12},{44.42,64.,34.3,4.9},{49.2,85.,23.,8.5},
+                 {49.91,97.31,12.87,8.1},{48.42,103.6,6.95,5.25},{46.38,107.1,.51,2.14},
+                 {46.,107.7,-5.2,.02}},.92,s,.37);
+        lock(6, {{47.1,71.,24.4,.08},{49.83,91.52,15.3,3.86},{48.21,107.,13.5,2.58},
+                 {46.4,116.,14.4,1.2},{43.18,121.46,17.34,.04}},.91,s,.32);
+        lock(12, {{46.5,64.5,35.3,.04},{49.,83.,26.4,2.1},{50.9,93.7,16.24,2.},
+                  {50.61,100.3,5.8,1.17},{48.9,103.1,-3.5,.02}},.91,s,.34);
+        // A thin pair rising away from the crown, then disappearing into
+        // the longer hair. Kept close to the head in three-quarter views.
+        lock(5, {{9.,13.,17.,.019},{23.,12.64,17.,.21},{41.,25.,18.,.29},
+                 {52.,40.,16.,.32},{60.9,61.,8.,.24},{63.,91.,-11.,.21},
+                 {59.,120.,-25.,.014}},1.15,s,.47);
+        lock(4, {{7.,15.,22.,.02},{24.,17.,31.,.14},{42.,31.,38.,.25},{52.,56.,36.,.29},
+                 {52.5,84.,23.,.19},{48.2,114.,15.,.017}},1.35,s,.33);
+    }
+}
+V grooming(V p) {
     double y = p.y;
     if (p.z > 0 && y > 139) {
         // Follow the chest near the tips of the face-framing locks.
@@ -184,44 +245,21 @@ V grooming(V p, bool centre) {
         }
         return p;
     }
-    p = coiffure(p);
-    // Reduce the pinching below the ears. Avoid a tied or braided
-    // silhouette, allowing independent straight strands to fall freely.
-    if (p.z < 0) {
-        double tuck = smooth(98., 119., y) * smooth(285., 203., y);
-        double dropWidth = 50.13 + .013 * (y - 103.) - .54 * bell(y, 150., 37.);
-        double follow = centre ? smooth(-47., -56., p.z) : 0.;
-        p.x *= 1. + .062 * bell(y, 153., 49.) * smooth(-11., -45., p.z) * (1. - follow) +
-               (dropWidth / fallWidth(y) - 1.) * follow * tuck;
-        // Very broad bends down the lengths. Keep the gradient small
-        // where locks turn under, so the tips remain smooth even in profile.
-        double t = smooth(202., 406., y), x = p.x, z = p.z;
-        p.x += t * (3.86 * sin(.065 * x + .018 * z + .014 * y) + 1.82 * sin(.063 * z + .006 * y));
-        p.z += t * (1.57 * sin(.109 * x + .053 * z) - 4.31 * bell(x, 0, 63));
-        p.y += t * (3.3 * sin(.069 * x - .051 * z) + 2.67 * sin(.024 * x + .057 * z) + 5.7);
-        p.z += smooth(-81., -44., z) * smooth(-7., -22., z) * bell(y, 212, 68.) * 12.2;
-        p.y -= t * 11.31 * smooth(36, 71, abs(x));
+    // Crown shaping matches the original root height. Apply the same
+    // continuous bend to the outer lock, its inner surface and the ink.
+    double t = bell(y, 33., 23.6), forward = smooth(-46, 47, p.z);
+    p.x *= 1. - .076*t - .023*bell(y, 67., 32.) - .021*smooth(36., 60., abs(p.x))*bell(y, 95., 78.);
+    p.x -= mix(-.52, 2.84, forward)*t + .32*forward*bell(y, 89, 37);
+    p.z -= (5.12*bell(y, 22, 18.44) + 1.77*bell(y, 40.9, 13.7))*smooth(-9, 27, p.z);
+    p.z += 1.73*bell(abs(p.x),38.,10.)*bell(y,71.,21.)*smooth(22.,43.,p.z);
+    if (y > 146.) {
+        double front = -9.7 - 28*smooth(146,190,y) - 9.41*smooth(190,218,y)
+                       + 5.8*smooth(291,352,y) - 8.9*smooth(363,407,y);
+        double gap = p.z - front;
+        p.z -= smooth(146.,198.,y)*.5*(gap + sqrt(gap*gap + 31.4));
     }
+    p.y += 1.18*bell(p.x+.34,0,3.82)*bell(y,10,5.28);
     return p;
-}
-// A sweep is one connected triangle grid. Keep all its vertices in the
-// same atlas tile so there is no interpolation through neighbouring locks.
-void assignLight(Mesh &m) {
-    for (size_t i = 0; i < m.idx.size();) {
-        unsigned start = m.idx[i], last = start;
-        do {
-            last = max({last, m.idx[i], m.idx[i + 1], m.idx[i + 2]});
-            i += 3;
-        } while (i < m.idx.size() && m.idx[i] <= last);
-        double extent = -1000;
-        for (unsigned j = start; j <= last; j++) {
-            V p = m.pts[j].p;
-            if (p.y < 80. || p.y > 211.)
-                extent = max(extent, p.x);
-        }
-        for (unsigned j = start; j <= last; j++)
-            m.pts[j].u = (m.pts[j].u + (extent > 40.7 ? 1. : 0.)) * .5;
-    }
 }
 // The existing seatDrape weight is 1 in Drive and 0 when standing.
 // Leave the long front locks on top of the webbing. Guide the fall
@@ -252,140 +290,12 @@ void seatedLocks(Part &section) {
     expressions[id].push_back(move(m));
 }
 void hairAndInk() {
-    highlights();
-    backHair();
-    // Only the original grids of part 05 use the width profile in v3.
-    // The extra layers have their own guide curves at the nape.
-    map<int, size_t> baseLengths;
-    for (auto &[mat, mesh] : parts.back().primitives)
-        baseLengths[mat] = mesh.pts.size();
-    nape();
-    endsOfHair();
-    for (int s : {-1, 1})
-        grid(
-            hair, 12, 24,
-            [&](double u, double v) {
-                double y = 115 + v * 170;
-                V p = mix(fallPoint(.65, y), sidePoint(.74, y), u);
-                p.z += 5. + 9 * sin(pi * u);
-                p.x *= s;
-                return Pt(p, shadowHair * (.84 + .14 * sin(pi * u)));
-            },
-            -s);
-    atelier::fringe();
-    // Keep the v3 temple fan and cheek wisps in part 06. Replace
-    // just part 07 with a centre parting, then add longer cheek locks.
-    if (parts.back().name != "07 / Fringe")
-        throw runtime_error("Unexpected hair layout");
-    parts.pop_back();
+    int sheer = highlights();
+    lining();
+    lengths();
+    temples();
     longLocks();
-    for (int s : {-1, 1}) {
-        // Behind the earlobe the fine inner fall rests on the back of
-        // the shoulder, hiding the old open wedge below the nape.
-        lock(3,
-             {{42., 129., -14., .02},
-              {39., 156., -17., 5.4},
-              {39.7, 184., -25.7, 8.4},
-              {41., 204., -36., 9.4},
-              {47., 252., -46., 6.7},
-              {52., 302., -46., .03}},
-             .72, s, .31, -1.12);
-        lock(7,
-             {{44., 140., -18., .06},
-              {39.2, 165., -15., .93},
-              {37., 187., -19., 1.28},
-              {34.4, 199., -23.95, .77},
-              {29.21, 202.3, -25.64, .027}},
-             1.09, s, .43, -.77);
-        double d = 5.1 * s;
-        lock(12,
-             {{58., 156., -37., .08},
-              {63., 198., -43., 1.5},
-              {65. + d, 250., -52., 2.6},
-              {73. + d, 296., -59., 3.6},
-              {85. + d, 339., -61., 2.8},
-              {85. + d, 371., -54., 1.34},
-              {71. + d, 397. + d, -43., .012}},
-             1.12, s, .36, -.3);
-        lock(14,
-             {{45., 153., -55., .02},
-              {55., 202., -73., 1.5},
-              {63., 246., -87., 1.4},
-              {66.5, 293., -94., 1.36},
-              {69. + d, 331., -96., .88},
-              {63. + d, 368., -91., .47},
-              {53. + d, 390. + d, -78., .011}},
-             1.08, s, .52, -1.13);
-        lock(1,
-             {{37., 205., -77., .06},
-              {52., 271., -88., 1.4},
-              {71., 328., -81., 1.62},
-              {82. + d, 369., -63., .89},
-              {80. + d, 390., -47., .47},
-              {67. + d, 403., -35., .019}},
-             1.04, s, .44, -.28);
-    }
-    // Sparse filaments in front of the ears and over the crown.
-    for (int s : {-1, 1}) {
-        lock(4,
-             {{45., 57., 28., .025},
-              {56., 74., 19., .42},
-              {57.6, 87., 4.45, .35},
-              {53., 94., -12., .28},
-              {51., 108., -23., .17},
-              {50.8, 125., -27., .014}},
-             1.27, s, .32);
-        lock(5,
-             {{9., 13., 17., .019},
-              {23., 12.64, 17., .21},
-              {41., 25., 18., .29},
-              {52., 40., 16., .32},
-              {63., 61., 8., .26},
-              {67., 91., -13., .16},
-              {63., 119., -24., .014}},
-             1.1, s, .47);
-        lock(12,
-             {{42., 95., 37., .022},
-              {40.52, 109., 35., .39},
-              {37.9, 123., 36., .34},
-              {34.4, 129.48, 37.4, .24},
-              {28.17, 133.34, 40.4, .021}},
-             1.19, s, .26);
-        lock(2,
-             {{38.9, 75.6, 51.2, .048},
-              {39.8, 98.1, 42.72, .63},
-              {39.3, 112.4, 36.55, .51},
-              {36.7, 119.4, 36.88, .34},
-              {31.77, 124.32, 40.62, .021}},
-             1.1, s, .33);
-    }
-    for (int s : {-1, 1}) {
-        lock(12,
-             {{44.5, 53, 37, .02},
-              {52.83, 74.37, 28.42, .64},
-              {54.25, 88.31, 15.7, .84},
-              {52.24, 95.04, 9.3, .72},
-              {51.44, 102.87, 5.52, .37},
-              {47.8, 115.41, 3.12, .02}},
-             1.09, s, .33);
-        lock(4,
-             {{48.21, 48.12, 28.47, .02},
-              {54.87, 67.39, 21.61, .62},
-              {56.11, 82.4, 13.42, .8},
-              {55.07, 91.37, 7.71, .78},
-              {54.03, 97.06, .62, .46},
-              {51.68, 102.55, -6.09, .03}},
-             1.12, s, .31);
-        lock(2,
-             {{50.73, 76., 27.54, .11},
-              {52.31, 92.53, 17.11, .67},
-              {51.89, 101.33, 11.43, .76},
-              {49.81, 109.37, 6.1, .52},
-              {47.02, 115.15, 3.01, .16},
-              {44.8, 119.5, 2.67, .02}},
-             .89, s, .35);
-    }
-    partedFringe();
+    partedFringe(sheer);
     Brush brush(locks);
     part("07.5 / Hair detail");
     for (int s : {-1, 1}) {
@@ -400,17 +310,14 @@ void hairAndInk() {
             {{.2, 10.6, -7}, {14, 11.2, -11}, {34, 21.2, -15.4}, {51, 43.3, -31.6}, {58, 79.1, -37.8}}, s,
             .241, 0x17121b);
         brush.strokeOn({{2, 11, -3}, {9, 11.7, 1}, {21, 14., -2.3}, {32., 18., -3.4}, {47., 34., -6.2}}, s,
-                       .167, 0xb87c69);
+                       .167, 0x544e6e);
         brush.strokeOn({{.2, 17.2, 29}, {7, 17.6, 36}, {15, 21, 43}, {26, 29.1, 46}}, s, .147, 0x120f16);
     }
     for (auto &part : parts) {
         int id = stoi(part.name);
         if (id < 4 || id > 7)
             continue;
-        if (part.primitives.count(locks))
-            assignLight(part.primitives.at(locks));
         for (auto &[mat, mesh] : part.primitives) {
-            const size_t baseCount = id == 5 ? baseLengths[mat] : 0;
             for (size_t j = 0; j < mesh.pts.size(); ++j) {
                 auto &v = mesh.pts[j];
                 V a = unit(cross(v.n, abs(v.n.z) > .72 ? Y : Z)), b = cross(v.n, a);
@@ -424,9 +331,9 @@ void hairAndInk() {
                     // Match the v4 crown exactly including its outline.
                     width = mix(width, .93, smooth(21., 12., v.bind.y));
                     v.p = v.bind - v.n * width;
-                    v.c = rgb(0x231520);
+                    v.c = rgb(0x161321);
                 }
-                auto shape = [&](V p) { return grooming(p, j < baseCount); };
+                auto shape = grooming;
                 V p = shape(v.p);
                 v.n = unit(cross(shape(v.p + a * .001) - p, shape(v.p + b * .001) - p));
                 if (mat == locks) {
@@ -439,25 +346,11 @@ void hairAndInk() {
                         v.n = unit(mix(v.n, cap, ray));
                     if (p.y > 90 && p.z < 0 && v.n.z > 0)
                         v.n = unit(v.n + Z * (.53 * smooth(90., 134., p.y)));
-                    double edge = smooth(42., 66., abs(p.x));
-                    double amber = edge * (.22 + .42 * smooth(118., 32., p.y)) + .34 * smooth(31., 9., p.y);
-                    v.c = mul(v.c, V{1, 1, 1} + V{1.68, .88, .32} * amber);
                 }
-                if (mat == hair) {
-                    double end = smooth(276., 427., p.y);
-                    v.c = mix(v.c, rgb(0x714639), .49 * end);
-                }
-                if (mat == ends && id == 6) {
-                    // Bring the short strokes on the temple fan back under its
-                    // surface before they turn around the ear.
-                    double fade = smooth(41., 53., abs(p.x)) * smooth(29., 14., p.z);
-                    p.x -= sgn(p.x) * .41 * fade;
-                    v.c = mix(v.c, rgb(0x462f2c), .9 * fade);
-                }
-                if (mat == ends && id == 4 && p.y < 120.) {
-                    double fine = .56 + .2 * sin(4.3 * p.z + .86 * p.y) + .24 * sin(p.z * 1.29 + .8 * p.y);
-                    double fade = smooth(88., 108., p.y) * smooth(-11., 8., p.z);
-                    v.c = mix(v.c, rgb(0x623833), (.38 + .5 * fine) * fade);
+                if (mat == hair || mat == ends) {
+                    // Match the untextured inner shells and fine strokes
+                    // to the deep blue of the outer, textured surfaces.
+                    v.c = mul(v.c, V{.76, .81, 1.06});
                 }
                 v.p = p;
                 v.bind = shape(v.bind);

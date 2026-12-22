@@ -24,8 +24,9 @@ double lipSurface(double x, double y) {
 }
 double jawX(double x, double y) {
     double a = abs(x);
-    return x * (1. + .09 * bell(y, 161.4, 3.73) * smooth(1., 6., a) -
-                .026 * bell(y, 149.3, 11) * smooth(9, 22, a) + .026 * bell(y, 129., 12.) * smooth(24, 42, a));
+    // Taper below the cheekbone and leave a short rounded chin.
+    double taper = .065 * bell(y, 139.2, 14.4) + .045 * bell(y, 152.1, 7.2);
+    return x * (1. - taper * smooth(12., 30., a) + .039 * bell(y, 161.6, 3.1));
 }
 V surface(double x, double y) {
     V p = facePoint(x, y);
@@ -67,22 +68,22 @@ void transferNormals() {
 }
 
 V skinColor(double x, double y) {
-    double a = abs(x), edge = a / head.w(y);
-    V c = mix(rgb(0xf1c9b4), rgb(0xecb8a4), bell(y, 107, 22));
-    c += V{5, 8, 6} * bell(a, 5, 21) * bell(y, 123, 27);
+    double a = abs(x), edge = a / jawX(head.w(y), y);
+    V c = mix(rgb(0xf4d9cb), rgb(0xf2cdc0), bell(y, 107, 22));
+    c += V{4, 6, 5} * bell(a, 5, 21) * bell(y, 123, 27);
     // Warm reflected light, low-contrast cheek hatching and tiny glints.
-    double blush = bell(a, 28.3, 14.) * bell(y, 121.4, 8.8);
-    c = mix(c, rgb(0xed7567), .355 * blush);
+    double blush = bell(a, 28.1, 11.8) * bell(y, 120.7, 6.52);
+    c = mix(c, rgb(0xff877c), .313 * blush);
     c = mix(c, rgb(0xd46e65),
             .12 * blush * bell(zig(.49 * x + .134 * y), 0, .195) * bell(a, 32, 7) * bell(y, 123, 3.8));
     c = mix(c, rgb(0xffead0), .8 * bell(a, 31.3, .61) * bell(y, 119.82, .33));
     c = mix(c, rgb(0xffedda), .49 * bell(a, 29.7, .34) * bell(y, 120.17, .25));
-    c = mix(c, rgb(0xb9574b), .49 * bell(a, 25, 15.1) * bell(y, 100., 4.55));
-    c = mix(c, rgb(0xdb6862), .32 * bell(a, 25, 12.5) * bell(y, 114., 2.4));
-    c = mix(c, rgb(0xbd4542), .48 * bell(a, 36.7, 4.6) * bell(y, 107, 4.7));
-    c = mix(c, rgb(0xe3957f), .56 * smooth(.873, .981, edge));
-    c = mix(c, rgb(0xffead5), .46 * smooth(.982, 1., edge) * smooth(102., 135., y));
-    c = mix(c, rgb(0xe59985), .32 * smooth(97., 68., y - 13 * sq(a / 44.)));
+    c = mix(c, rgb(0xba635c), .39 * bell(a, 25, 15.1) * bell(y, 100., 4.55));
+    c = mix(c, rgb(0xe98b81), .22 * bell(a, 25, 12.5) * bell(y, 114., 2.4));
+    c = mix(c, rgb(0xc85d56), .34 * bell(a, 36.7, 4.6) * bell(y, 107, 4.7));
+    c = mix(c, rgb(0xecad9d), .39 * smooth(.873, .981, edge));
+    c = mix(c, rgb(0xffead5), .21 * smooth(.967, 1., edge) * smooth(102., 135., y));
+    c = mix(c, rgb(0xeca995), .23 * smooth(97., 68., y - 13 * sq(a / 44.)));
     // A pointed glint and a short warm mark under the nose.
     double glint = pow(abs(x + 1.65 - .18 * (122.7 - y)) / 1.37, 1.41) + pow(abs(y - 122.7) / 2.51, 1.3);
     c = mix(c, rgb(0xffefd2), .43 * bell(glint, 0, 2.1));
@@ -103,7 +104,7 @@ void headAndSkin() {
             V c = skinColor(x, y);
             if (y < 136 && abs(x) < head.w(y)) {
                 double f = cast.sample(surface(x, y)) * smooth(132, 105, y);
-                c = mix(c, rgb(0xc87562), .46 * smooth(.08, .92, f));
+                c = mix(c, rgb(0xd48171), .29 * smooth(.08, .92, f));
             }
             map.set(i, j, c);
         }
@@ -128,7 +129,7 @@ void headAndSkin() {
             double a = (u + .5) * pi, y = height(v);
             double m = mix(head.b(y), head.f(y), .49 + .035 * bell(y, 124, 22));
             V p{jawX(head.w(y) * sin(a), y), y, m + (m - head.b(y)) * cos(a)};
-            V c = mix(rgb(0xe9a38d), rgb(0xf5c1ae), smooth(.87, 0., -cos(a)));
+            V c = mix(rgb(0xefaf9e), rgb(0xfad3bf), smooth(.87, 0., -cos(a)));
             double under = smooth(-15., -22., p.z) * smooth(122., 115., p.y);
             return Pt(p, mix(c, rgb(0x251f26), under));
         },
@@ -182,7 +183,7 @@ void neckShadow() {
                     continue;
                 double border = 156 + .82 * v.p.z - .12 * abs(v.p.x);
                 double t = smooth(border - 4.6, border + 4.3, v.p.y);
-                v.c = mix(rgb(0xe29884), v.c, t);
+                v.c = mix(rgb(0xf0b4a2), v.c, t);
             }
 }
 } // namespace atelier::v5

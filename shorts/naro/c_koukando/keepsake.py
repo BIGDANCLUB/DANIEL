@@ -121,7 +121,7 @@ SHOTS = {
     "reason": pair(5.94, 2.48, "smile", "softest", angle=15),
     "feelings": solo(Y, "neutral", 23, 3.03),
     "numbers": pair(8.16, 2, "neutral", "softest", angle=26),
-    "trial": solo(Y, "sleep", 0, 2.51, 1.68, 0.55),
+    "trial": solo(Y, "sleep", 0, 2.51, 1.68, -0.04),
     "asleep": solo(Y, "sleep", 0, 5.04, 2.07, 0),
 }
 
@@ -360,7 +360,7 @@ def pose(s, actors, props, t, u, track):
     if f in ("study", "doze"):
         props.place("desk", pos(0, -0.78, 1.38))
     if night:
-        props.place("sleeping" if f == "asleep" else "bed", pos(0, 0, 1.32))
+        props.place("sleeping", pos(0, 0, 1.32))
         track["screen"] = project((0.627, 0, 1.604))
 
     for who, mood, yaw, px in SHOTS[f][3]:
@@ -471,10 +471,6 @@ def pose(s, actors, props, t, u, track):
             elif u > 0.67:
                 tilt -= 3.5 * ease((u - 0.67) / 0.25)
         if night:
-            bob = -0.727 + 0.016 * breath
-            tilt = 15
-            px = -0.39
-        if f == "asleep":
             # 枕のくぼみに左のこめかみを預け、首から右へ布団の中に続く。
             bob, tilt, px = -0.81 + 0.009 * breath, -69, -0.94
             pitch, turn = 3, -8

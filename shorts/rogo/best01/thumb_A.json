@@ -1,13 +1,12 @@
 {
-  "image": "THUMB_main.png",
+  "image": "OPEN02_dawn.png",
   "center": [
-    0.5,
-    0.55
+    0.6,
+    0.45
   ],
-  "zoom": 1.1,
+  "zoom": 1.05,
   "top": "[体にやさしい]国内の旅先ベスト10",
   "bottom": "坂と階段が少ない旅先は、ここ",
-  "labels": [],
   "bubbles": [
     {
       "text": "第1位は/どこ？",
@@ -18,6 +17,7 @@
       "size": 46
     }
   ],
+  "labels": [],
   "shock": [],
   "band": 0.2,
   "bottom_size": 140,

@@ -1,0 +1,101 @@
+"""Olive Henley, selvedge jeans, work boots and the two wrist props."""
+from tailor import *
+def wrist(w):
+    black=mat('Graphite','1b1c21',.37,.23)
+    steel=mat('Case','464348',.29,.81)
+    dial=mat('Watch face','182126',.15)
+    silver=mat('Hands','dfd9c3',.32,.5)
+    velvet=textile('Crimson','ae1022')
+    for s,side in [(1,'Left'),(-1,'Right')]:
+        k=side+'ForeArm'
+        h=joint(w.v,side+'Hand')
+        axis=norm(joint(w.v,k)-h)
+        ctr=h+axis*2.65
+        a=norm(np.cross(axis,[0,-1,0]));b=np.cross(axis,a)
+        t=np.linspace(0,2*pi,121)[:,None]
+        if s==1:
+            p=ctr+(4.39+.47*np.sin(13*t))*np.cos(t)*a+(3.64+.36*np.cos(13*t))*np.sin(t)*b+.74*np.cos(16*t)*axis
+            tube('Red hair tie',p,.81+.24*np.cos(14*t[:,0]),velvet,k,8,sub=1)
+            tube('Elastic',ctr+4.02*np.cos(t)*a+3.28*np.sin(t)*b,.46,velvet,k)
+        else:
+            line=ctr+3.86*np.cos(t)*a+3.37*np.sin(t)*b
+            solid(grid('Watchband',np.stack([line+axis*r for r in (-1.51,1.51)]),black,bind=k),.38)
+            b=norm(-.55*a+.84*b)
+            a=np.cross(b,axis)
+            basis=np.stack([a,axis,b])
+            c=ctr+3.35*b
+            for r,h,z,m in [(2.72,.62,.05,black),(2.47,.38,.51,steel),(2.12,.15,.83,dial)]:
+                ball('Chronograph',c+b*z,[r,r,h],m,k,28,basis)
+            for j in range(12):
+                d=cos(j*pi/6)*a+sin(j*pi/6)*axis
+                tube('Hour mark',[c+b*.96+d*i for i in (1.64,1.91)],.081,silver,k,5)
+            for d in (axis*1.27-a*.81,-a-.36*axis):
+                tube('Hand',[c+b,c+b+d],.085,silver,k,5)
+def boots(w,leather,metal):
+    rubber=mat('Treads','211c1b',.67,bump=.36)
+    cord=mat('Waxed laces','a8744a',.6)
+    for s,key in [(1,'LeftFoot'),(-1,'RightFoot')]:
+        x,y,_=joint(w.v,key)
+        foot=[[x,y-6,0,6.05,14.12],[x,y-6,.17,6.47,14.5],[x,y-6,2.77,6.5,14.62],[x,y-6,3.28,6.22,14.51]]
+        grid('Outsole',rings(foot),rubber,bind=key)
+        for a in np.arange(-17,6,2.35):
+            width=12.7*np.sqrt(1-((a+6)/14.5)**2)
+            rounded('Tread',[x,y+a,1],[width,1.64,2],rubber,key,.23)
+        rows=foot[2:]+[[x,y-6,3.46,6.15,14.27],[x,y-6,5.91,6.01,14.12],[x,y-5.5,7.72,5.84,13.4],[x,y-2,9.25,5.33,9.31],[x,y-.48,11.5,5.04,6.67],[x,y,15,4.9,5.94],[x,y,18,4.71,5.41],[x,y,21,4.34,4.61],[x,y,22,.1,.2]]
+        p=rings(rows)
+        grid('Lace up',p,leather,bind=key,sub=1)
+        tube('Welt',np.vstack([p[2],p[2,:1]]),.14,cord,key,6)
+        if not w.main:continue
+        def eye(i,s):
+            return np.array([x+s*2.13,y-6.1-5.8*np.exp(-.8*i),8.9+i*1.42])
+        for i in range(6):
+            for j in [-1,1]:
+                a=eye(i,j)
+                ball('Eyelet',a,.37,metal,key,10)
+                if i<5:
+                    b=eye(i+1,-j)
+                    tube('Lace',spline([a,(a+b)*.5+[0,-.72,.04],b],7),.127,cord,key,6)
+        for j in [-1,1]:
+            tube('Facing',np.array([eye(i,j) for i in range(6)])+[j*.72,.47,0],.28,leather,key)
+
+def outfit(w):
+    olive=textile('Olive jersey','504b36')
+    denim=textile('Indigo','242c46')
+    leather=mat('Walnut','56382b',.51,bump=.42)
+    metal=mat('Pewter','a09a8f',.36,.73)
+    thread=mat('Topstitch','a67745',.71)
+    shadow=mat('Piping','28241b',.65)
+    placket,pants=foundation(w,olive,denim)
+    z,x=np.meshgrid(np.linspace(140,150,22),np.linspace(-1.5,1.5,6),indexing='ij')
+    q=placket(x,z,off=.19)
+    solid(grid('Placket',q,olive,False,bind=w.near(q)),.19)
+    for line in [q[:,0],q[:,-1],q[0]]:
+        seam(w,line,.069,shadow)
+    for z in (141.7,145.2,148.7):
+        pos=placket(.14,z,off=.35)
+        for r,a,m in [(.69,.0,shadow),(.58,-.125,leather),(.24,-.205,metal)]:
+            ball('Button',pos+[0,a,0],[r,.122,r],m,'Spine2')
+    for s in [-1,1]:
+        # Unbranded rear patch with a single horizontal bar, no curved motif.
+        xx,zz=np.meshgrid(np.linspace(4.2,16.8,13)*s,np.linspace(87,100.3,16))
+        p=pants(xx,zz,1,.18)
+        solid(grid('Patch pocket',p,denim,False,flip=s==1,bind=w.near(p)),.13)
+        for line in [p[:,0],p[:,-1],p[0],p[-1],p[-3]]:
+            seam(w,line+[0,.06,0],.077,thread)
+        t=np.linspace(0,1,24)
+        for h in (0,.34):
+            seam(w,pants(s*(9+8*t),104-5*np.sin(t*pi/2)+h,-1,.13),.066,thread)
+        ball('Rivet',pants(9*s,104,-1,.12),.26,metal,'Hips')
+    seam(w,pants([0]*24,np.linspace(88,105,24),1,.14),.11,thread)
+    seam(w,pants(spline([[.1,88],[1.6,90],[2,95],[2,104]],26)[:,0],np.linspace(88,104,26),-1,.11),.081,thread)
+    t=np.linspace(0,2*pi,81)
+    p=np.stack([ellipse(t,19.6-.19*(z-105),14.99-.073*(z-105),-3.26-.21*(z-105),z) for z in (104.3,104.6,108.3,108.6)])
+    solid(grid('Belt',p,leather,bind='Hips'),.73)
+    for a in (-2.57,-1.31,-.64,.64,1.31,2.57,pi):
+        line=ellipse(a,19.48,15.4,-3.65,106.42)
+        rounded('Keeper',line,[1.6,1.47,5.68],denim,'Hips',.25)
+    c=np.array([0,-19,106.38])
+    for dy,dz,dx,lx,lz in [(0,-2.22,0,6,.47),(0,2.22,0,6,.47),(0,0,-3,.48,4.75),(0,0,3,.48,4.75),(-.21,0,-1.3,3.72,.32)]:
+        rounded('Buckle',c+[dx,dy,dz],[lx,.55,lz],metal,'Hips')
+    boots(w,leather,metal)
+    wrist(w)

@@ -21,14 +21,14 @@ def reset():
     s.render.resolution_percentage=100
     s.render.image_settings.file_format='JPEG'
     s.render.image_settings.quality=96
-    s.view_settings.view_transform='AgX'
-    s.view_settings.look='AgX - Medium High Contrast'
-    s.view_settings.exposure=-.24
+    s.view_settings.view_transform='Standard'
+    s.view_settings.look='None'
+    s.view_settings.exposure=-.455
     s.cycles_curves.shape='THICK'
     s.cycles_curves.subdivisions=1
     s.world=bpy.data.worlds.new('Fill')
     s.world.use_nodes=True
-    s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.40,.41,.45,1)
+    s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.43,.44,.46,1)
     return s
 
 def link(data,name):
@@ -52,9 +52,9 @@ def studio(evening=False):
         d.size=size
         d.color=color
         aim(o,target)
-    area('Window',(-1.7,-2.1,3.45),118,2.4,(1,.96,.92))
-    area('Book light',(2,-2,1.85),74,2.3,(.87,.94,1))
-    area('Edge',(1.15,.95,2.8),140,2,(1,.94,.84))
+    area('Window',(-1.7,-2.1,3.45),115,2.95,(1,.984,.962))
+    area('Book light',(2,-2,1.85),78,2.8,(.97,.986,1))
+    area('Edge',(1.15,.95,2.8),117,2.4,(1,.98,.95))
     if evening:
         area('Sunset',(-1,1,2.4),360,1,(1,.43,.16))
         bpy.context.scene.world.color=(.2,.15,.21)

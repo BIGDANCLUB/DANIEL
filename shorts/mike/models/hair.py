@@ -18,8 +18,8 @@ class Scalp:
         # Boundary azimuths picked from the three fitted portraits. The second
         # dip runs in front of the helix, the last follows the nape.
         t=np.array([0,.31,.6,.82,1.01,1.12,1.21,1.28,1.4,1.62,1.86,2.02,2.23,2.53,pi])
-        z=np.array([29,32,32,23,13,1,-25,-14,-6,-3,-4,-18,-35,-48,-51])
-        if w.fem:z=np.array([29,32,30,22,11,4,-6,-8,-7,-7,-12,-21,-35,-49,-52])
+        z=np.array([29,32,32,23,9,-3,-27,-16,-8,-6,-6,-18,-35,-48,-51])
+        if w.fem:z=np.array([29,32,30,22,6,0,-7,-8,-7,-7,-12,-21,-35,-49,-52])
         self.bounds=(t,np.radians(z))
     def edge(self,a):
         return np.interp(abs((a+pi)%(2*pi)-pi),*self.bounds)
@@ -34,8 +34,8 @@ class Scalp:
     def cap(self,color):
         a=np.arange(160)*pi/80
         t=np.linspace(0,1,40)[:,None]
-        edge=self.edge(a)+.028+.016*np.sin(a*23)+.017*np.cos(a*43)
-        p=self.on(a,edge+(pi/2-edge)*t,.053-.135*gauss(t/.024))
+        edge=self.edge(a)+.005+.016*np.sin(a*23)+.017*np.cos(a*43)
+        p=self.on(a,edge+(pi/2-edge)*t,.142-.205*gauss(t/.024))
         o=grid('Pigmented scalp',p+self.w.O,mat('Hair roots',color,.76),sub=1)
         return o
     def clear(self,q):
@@ -58,7 +58,7 @@ class Scalp:
             z-=smooth((z-2)/5)*smooth((y-9)/7)*(1.7+1.2*smooth((y-14)/2))
             y+=smooth((z-3)/5)*gauss((y+2.8)/2)*.76
             y-=smooth((y-12)/5)*smooth((z-3)/4)*.66
-            x-=.74*gauss((z-2)/3)*smooth((6-y)/6)*smooth((-x-3)/3)*-1
+            x-=.31*gauss((z-2)/3)*smooth((6-y)/6)*smooth((-x-3)/3)*-1
         else:
             x,y,z=q.transpose(2,0,1)
             x*=1-.052*gauss((z-1.9)/2)*smooth((y-5)/3)*smooth((abs(x)-7.2)/1.35)
@@ -69,6 +69,8 @@ def palette(w):
     p=np.asarray(Image.open(ROOT/'turn'/(('emily' if w.fem else 'mike')+'_face_front.png')))
     patches=[(654,161,50),(407,223,50),(355,723,65),(627,81,84)] if w.fem else [(710,154,39),(540,105,58),(400,245,74),(672,76,69)]
     colors=[np.percentile(p[y-24:y+24,x-24:x+24,:3].reshape(-1,3),pct,axis=0) for x,y,pct in patches]
+    if w.name=='emily':
+        colors=[[122,92,56],[176,141,87],[180,139,83],[227,196,142]]
     return (np.array(colors)/255)**2.2
 
 def shader(w,colors):
@@ -89,7 +91,7 @@ def shader(w,colors):
     sheen=nt.nodes.new('ShaderNodeBsdfHair')
     sheen.inputs['RoughnessU'].default_value=.22
     sheen.inputs['RoughnessV'].default_value=.44
-    sheen.inputs['Color'].default_value=(.104,.091,.073,1) if w.fem else (.071,.061,.055,1)
+    sheen.inputs['Color'].default_value=(.097,.076,.038,1) if w.fem else (.071,.061,.055,1)
     top=nt.nodes.new('ShaderNodeAddShader')
     nt.links.new(sheen.outputs[0],top.inputs[0])
     nt.links.new(add.outputs[0],top.inputs[1])
@@ -107,29 +109,29 @@ def guides(sc):
             x=t*5.96;k=t*t
             a=t*.86
             r=sc.on(np.array([a]),sc.edge(a))[0]
-            h=.55*sin(t*5)+.15*cos(t*10)
-            lines.append([r,r+[.35,-.59,.95],[x+.86,-1.85+3.3*k,8.22-k+h*.4],
+            h=.56*sin(t*6)+.29*cos(t*16)+.26*sin(t*21)
+            lines.append([r,r+[.74,-.45,.75],[x+.86,-1.85+3.3*k,8.22-k+h*.4],
                 [x+.44,-1.11+3.6*k,10.46-2.2*k+h],[x-.85,2.7+2*k,11.58-2.56*k+h],
                 [x*1.08-.54,6.4,11.32-2.95*k],[x*1.18+.17,9.9,11.26-3.2*k],
                 [x*1.15,13.1-k,9.56-3*k],[x*1.08,15.9-1.3*k,6.7-2.6*k],
                 [x*.97,17.45-k*2.4,3.58-2*k]])
-        yield lines,6450,.58,27
+        yield lines,6040,.72,32
         for s in [-1,1]:
             lines=[]
             for t in np.linspace(0,1,17):
-                a=s*(1.26-.73*t)
-                b=-.10+.91*t
+                a=s*(1.19-.71*t)
+                b=-.16+1.04*t
                 u=np.linspace(0,1,10)
                 arc=a+s*(1.38+.28*t)*u
                 lat=b+.115*np.sin(u*pi)-.24*u**3+.045*np.sin(12*u+t*3)
                 line=sc.on(arc,lat,.08+(.3+1.06*t)*np.sin(pi*u)**.7)
                 lines.append(line)
-            yield lines,2260,.33,19
+            yield lines,2490,.48,19
             lines=[]
             for a in s*np.linspace(1.04,1.38,7):
                 b=sc.edge(a)
                 u=np.linspace(0,1,7)
-                line=sc.on(a+.08*s*(1-u),b+.405*(1-u)-.13*u,.055+.18*np.sin(u*pi))
+                line=sc.on(a+.03*s*(1-u),b+.46*(1-u)-.135*u,.025+.12*np.sin(u*pi))
                 lines.append(line)
             yield lines,600,.139,10
         lines=[]
@@ -138,7 +140,7 @@ def guides(sc):
             lat=1.33*(1-u)+sc.edge(a)*u
             line=sc.on(a+.13*np.sin(6*u+2*a)*(1-u),lat,.075+.91*np.sin(u*pi)**.81)
             lines.append(line)
-        yield lines,4600,.47,21
+        yield lines,4750,.51,26
     else:
         for s in [-1,1]:
             lines=[]
@@ -155,19 +157,19 @@ def guides(sc):
                     p.append([s*(x+1.74*sin(k)+.22*i-1.12*f),y+2.8+1.25*cos(k)+i*.55,-5.14-i*(3.65+.38*sin(5*t+s))])
                 p=np.array(p)+rng.normal(size=(len(p),3))*.19
                 p[-1,2]+=rng.normal()*1.25
-                lines.append(p)
+                lines.append(spline(p,24))
             yield lines,7540,1.11,40
         lines=[]
         # Quiff, part to the right, then a broad S across her far shoulder.
         for t in np.linspace(0,1,24):
-            x=1.93-6.15*t**1.34
+            x=1.88-6.15*t**1.34
             a=-.63*t**1.46+.19
             root=sc.on(np.array([a]),sc.edge(a))[0]
-            p=[root,[x+.13,-2.4+.91*t,7.82-t*.52],[x-.62,-2.87+2*t,10.82-2.56*t],
+            p=[root,[x-.85,-2.1+.88*t,7.58-t*.58],[x-1.51,-2.57+2*t,10.52-2.56*t],
                [-2.3-2.66*t,-2.15+2.7*t,10.8-3.16*t],[-4.63-1.84*t,-1.23+2.81*t,7.58-1.43*t],
                [-5.73-1.83*t,1+2.81*t,3.25-t],[-8.16-1.5*t,4.5+1.9*t,.35-.72*t],
-               [-10.46-1.27*t,6+1.68*t,-2.33],[-10.45-t,5.45+1.9*t,-5.35],
-               [-8.45-1.13*t,3.27+2.4*t,-9.3],[-9.04-1.21*t,1.38+1.35*t,-12.5],
+               [-9.91-1.27*t,5.8+1.68*t,-2.53],[-10.12-t,5.45+1.9*t,-5.27],
+               [-8.79-1.13*t,3.27+2.4*t,-9.3],[-9.04-1.21*t,1.38+1.35*t,-12.5],
                [-11.47-1.02*t,-1.05+1.25*t,-15.1],[-11.51-1.21*t,-2.35+1.01*t,-18.05],
                [-9.2-1.16*t,-4.88+t,-21.21],[-10.21-1.8*t,-7.1,-24.16],[-12.86-1.6*t,-10.8,-27.28],
                [-10.7-t,-13.55,-31.07],[-8.86-1.62*t,-14.1,-35.3+2.3*sin(9*t)]]
@@ -175,13 +177,18 @@ def guides(sc):
         yield lines,5700,1.03,50
         lines=[]
         for t in np.linspace(0,1,14):
-            a=.21+t*.62
+            a=.21+t*.72
             root=sc.on(np.array([a]),sc.edge(a))[0]
             lines.append([root,[3.61+1.93*t,-1.21+1.75*t,8.92-2.21*t],[5.62+t,.36+2.5*t,8.63-2.03*t],
-                [7.71+t,2.5+2*t,5.1],[9.72+t,4.1+2*t,1.24],[10.74+t,6.7+1.5*t,-2.52],
+                [7.52+t,1.93+2*t,4.37],[9.07+t,3.29+2*t,1.24],[10.74+t,6.7+1.5*t,-2.52],
                 [8.88+1.25*t,8.79+1.12*t,-7.34],[8.33+1.44*t,12+1.36*t,-11.52],
                 [10.38+t,17+1.31*t,-15.32],[12.1+t,22,-20.5],[11.2,22.7,-24.3],[8+t,21.63,-28.23+1.81*cos(6*t)]])
-        yield lines,3000,.83,36
+        yield lines,2400,.83,36
+        locks=[]
+        for a in [.86,1.11]:
+            u=np.linspace(0,1,18)
+            locks.append(sc.on(a+.35*u,sc.edge(a)+.55*(1-u)-.06*u,.04+.33*np.sin(pi*u)))
+        yield locks,600,.19,18
         # Additional strands curving out of the part, just above the hairline.
         for s in (1,-1):
             lines=[]
@@ -195,7 +202,7 @@ def guides(sc):
             u=np.linspace(0,1,6)
             line=sc.on(a+u*.27*s,sc.edge(a)+u*.26-.013,.03+.16*np.sin(u*pi))
             lines.append(line)
-        yield lines,1390,.117,8
+        yield lines,1290 if sc.w.name!="emily" else 1390,.117,8
 
 def grow(sc,colors):
     rng=np.random.default_rng(712)
@@ -218,21 +225,45 @@ def grow(sc,colors):
         p+=spread*amp*volume*(.39+.61*smooth(t/.15))
         p+=np.sin(17*t+phase)*rng.normal(size=(num,1,3))*.025*spread
         p+=norm(p[:,-1:]-p[:,-2:-1])*rng.normal(size=(num,1,1))*spread*1.3*t**4
+        if sc.w.name=='mike' and steps>=19:
+            # Locks break into overlapping tips at different distances from the crown.
+            angle=2*pi*u[:,None,None]/1.75
+            radial=norm(p-sc.C)
+            wave=(.28*np.sin(t*17+angle)+.19*np.cos(angle+t*6))*np.sin(t*pi)**.68
+            p+=radial*wave*(1 if steps==26 else .58)
+            p[:,:,0]+=(.24*np.sin(t*17+angle*.33)*np.sin(t*pi))[:,:,0]
+            if steps==26:
+                u0=rng.integers(0,4,controls*4)[cluster]
+                start=np.where(u0==0,0,.19*(u0-1))
+                end=np.where(u0==0,1,.56+.21*(u0-1))
+                ix=(start[:,None]+(end-start)[:,None]*t[:,:,0])*(steps-1)
+                a=np.minimum(ix.astype(int),steps-2)
+                i=np.arange(num)[:,None]
+                p=p[i,a]+(p[i,a+1]-p[i,a])*(ix-a)[:,:,None]
+                p+=norm(p-sc.C)*(.49*np.sin(pi*t)**.75)
+                # Stagger the tips over the long foundation, in 1–2 cm locks.
+                roll=rng.uniform(-1,1,(controls*4,1,1))[cluster]
+                n=norm(p-sc.C)
+                overlay=(u0[:,None,None]>0)*np.sin(pi*t)**.72
+                p+=overlay*(n*(.65+.38*roll)+np.cross(n,[0,0,1])*(.98*roll+.64*np.sin(8*t+angle)))
+
         if sc.w.name=='emily' and steps==50:
-            p[:,:,0]+=(.78*np.sin(np.linspace(0,3.5*pi,steps))[None,:])*smooth(t[:,:,0]/.16)
-            p[:,:,2]+=.44*gauss((t[:,:,0]-.21)/.07)
+            p[:,:,0]+=(.44*np.sin(np.linspace(0,3.5*pi,steps)[None,:]+.52*np.sin(u[:,None])))*smooth(t[:,:,0]/.16)
+            p[:,:,2]+=1.04*np.sin(u[:,None]*.72)*smooth(t[:,:,0]/.43)+.44*gauss((t[:,:,0]-.21)/.07)
         if steps==19:
             p[:,:,2]-=.48*gauss((p[:,:,2]-1)/1.55)
         p=sc.clear(p)
+        if sc.w.name=='emily' and steps>10:
+            p=gaussian_filter(p,(0,1.18,0),mode='nearest')
         root=norm(p[:,0]-sc.C)
         p[:,0]=sc.C+root*(sc.radius(root)-.038)[:,None]
         if steps==8:
             sign=np.sign(lines[-1,0,0])
             ang=rng.uniform(-.055,1.28,(num,1))*sign
-            b=sc.edge(ang)+rng.normal(-.026,.029,ang.shape)
+            b=sc.edge(ang)+rng.normal(.017,.037,ang.shape)
             dt=t[:,:,0]
-            phase0=rng.normal(.04,.045,ang.shape)+(sign*.14 if sc.w.name!='emily' else -.075)
-            p=sc.on(ang+phase0*dt,b+dt*rng.uniform(.14,.39,ang.shape),-.04+.38*np.sin(dt*2))
+            phase0=rng.normal(.035,.075,ang.shape)+(sign*.24 if sc.w.name!="emily" else np.where(ang>.19,.29,-.34))
+            p=sc.on(ang+phase0*dt,b+dt*rng.uniform(.05,.26,ang.shape),-.062+.245*np.sin(dt*2))
         if sc.w.name=='emily' and steps==40:
             # A few fibres are rooted along the hidden crown for fullness.
             p[:,0]=sc.on(np.arctan2(root[:,0],-root[:,1]),np.arcsin(root[:,2]),-.025)
@@ -243,7 +274,10 @@ def grow(sc,colors):
         streak=rng.uniform(0,1,(controls*4,1,1))[cluster]**4
         c=colors[0]+(colors[1]-colors[0])*smooth(t/.26)+(colors[2]-colors[1])*smooth((t-.47)/.51)
         c=(c+(colors[3]-c)*streak*smooth(t/.17)*.74)*tint
-        c*=np.array([1.37,1.44,1.49]) if sc.w.fem else np.array([1.53,1.61,1.72])
+        c*=np.array([1.54,1.65,1.86]) if sc.w.fem else np.array([1.53,1.61,1.72])
+        if sc.w.name=='emily':
+            zone=gauss((p[:,:,0:1]-1.1)/2.15)*gauss((p[:,:,2:3]-7.4)/1.65)*smooth((5-p[:,:,1:2])/4)
+            c*=np.array([1.27,1.42,1.66])*(1-np.array([.53,.63,.72])*zone)
         pos.append(p);rad.append(r);col.append(c)
         counts.extend([steps]*num)
         guides_data.append(lines.reshape(-1,3))

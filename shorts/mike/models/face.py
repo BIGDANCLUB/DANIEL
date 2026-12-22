@@ -5,6 +5,10 @@ def features(w):
         w.v,w.O,w.cams=readfit(w.name)
         w.tree=cKDTree(w.v[:N])
     else:w.O=w.eye*[0,1,1]
+    if w.name=='emily':
+        x,y,z=(w.v-w.O).T
+        w.v[:,2]+=.20*gauss((abs(x)-2.54)/1.08)*gauss((z+6.2)/1.28)*smooth((1-y)/1.2)
+        w.tree=cKDTree(w.v[:N])
     w.eye=loc(w.v,'helper-l-eye')
     w.parts={}
     w.pivots={}
@@ -24,8 +28,9 @@ def skin(w,keep=None):
     path=next((MH/f'skins/{shade}_caucasian_{sex}').glob('*.png'))
     m=mat('Complexion',(.64,.585,.56) if not w.fem else (.78,.73,.65),.51,texture=path,bump=.41)
     param(m,'Subsurface Weight',.055)
-    param(m,'Subsurface Scale',.003)
-    if keep is None:keep=v[F,2].mean(1)>w.eye[2]-17
+    param(m,'Subsurface Scale',.0022)
+    param(m,'Subsurface Radius',(1,.66,.47))
+    if keep is None:keep=v[F,2].mean(1)>w.eye[2]-21
     used,f=np.unique(F[keep],return_inverse=True)
     uv=UV.reshape(-1,4,2)[keep]
     o=geo('Skin',v[used],f.reshape(-1,4),m,uv,1,w.w[used])
@@ -50,14 +55,38 @@ def skin(w,keep=None):
     tone=nt.nodes.new('ShaderNodeMixRGB')
     tone.blend_type='MULTIPLY'
     tone.inputs[0].default_value=1
-    tone.inputs[2].default_value=(1.53,.91,.71,1) if w.fem else (1.33,.906,.69,1)
+    import tone as calibration
+    coord=proj(v[used]-w.O,w.cams[0])
+    adjust=calibration.field(w.name,coord)
+    base=[1.01,.995,.96] if w.fem else [.88,.905,.89]
+    tint=base*(1+(adjust-1)*smooth((14-y[:,None])/8))
+    pigment=o.data.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='POINT')
+    pigment.data.foreach_set('color',np.c_[tint,np.ones(len(x))].astype('f').ravel())
+    at=nt.nodes.new('ShaderNodeVertexColor');at.layer_name='Pigment'
+    nt.links.new(at.outputs[0],tone.inputs[2])
     nt.links.new(mix.outputs[0],tone.inputs[1])
-    nt.links.new(tone.outputs[0],p.inputs[0])
+    desat=nt.nodes.new('ShaderNodeHueSaturation')
+    desat.inputs['Saturation'].default_value=.934
+    nt.links.new(tone.outputs[0],desat.inputs['Color'])
+    noise=nt.nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value=690
+    noise.inputs['Detail'].default_value=2
+    nt.links.new(nt.nodes.get('Texture Coordinate').outputs['Object'],noise.inputs[0])
+    ramp=nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position=.208
+    ramp.color_ramp.elements[0].color=(.56,.43,.39,1)
+    ramp.color_ramp.elements[1].position=.37
+    nt.links.new(noise.outputs[0],ramp.inputs[0])
+    flecks=nt.nodes.new('ShaderNodeMixRGB');flecks.blend_type='MULTIPLY'
+    flecks.inputs[0].default_value=.62
+    nt.links.new(ramp.outputs[0],flecks.inputs[2])
+    nt.links.new(desat.outputs[0],flecks.inputs[1])
+    nt.links.new(flecks.outputs[0],p.inputs[0])
     # Tint the lip seam with reflected colour. Keep the throat dark.
-    lip=gauss((z+(6.18 if w.fem else 6.58))/.48)*smooth((3.26-abs(x))/.57)*smooth((.2-y)/1.6)
+    lip=gauss((z+(6.18 if w.fem else 6.58))/.48)*smooth((3.26-abs(x))/.57)*smooth((1.26-y)/1.35)
     o.data.attributes.new('Vermilion','FLOAT','POINT').data.foreach_set('value',lip.astype('f'))
     at=nt.nodes.new('ShaderNodeAttribute');at.attribute_name='Vermilion'
-    p.inputs['Emission Color'].default_value=(.065,.016,.012,1)
+    p.inputs['Emission Color'].default_value=(.144,.048,.032,1)
     nt.links.new(at.outputs['Fac'],p.inputs['Emission Strength'])
     shine=.54-.16*gauss(x/2.1)*gauss((z+6.6)/1.1)*smooth(-y)-.20*gauss(x/1.25)*gauss((z+3)/2)-.07*gauss((z-4)/2)
     o.data.attributes.new('Gloss','FLOAT','POINT').data.foreach_set('value',shine.astype('f'))

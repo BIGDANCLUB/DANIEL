@@ -1,7 +1,7 @@
 from face import *
 import hair
 from PIL import Image
-def check(w,cam,path,height=785):
+def check(w,cam,path,height=880):
     width=930
     sheet=Image.new('RGB',(width*3,height*2),(208,208,210))
     for k,key in enumerate(views):

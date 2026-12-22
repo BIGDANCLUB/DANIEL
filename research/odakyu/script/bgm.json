@@ -1,0 +1,24 @@
+{
+ "note": "音声ファイルは公開リポジトリに入れない。音量は -14 LUFS 相当にそろえてから読み上げの下に敷く",
+ "tracks": [
+  {
+   "title": "西に浸る",
+   "artist": "まんぼう二等兵",
+   "from": "intro",
+   "until": "machida",
+   "seconds": 389.1,
+   "lufs": -5.6,
+   "gain_db": -8.4
+  },
+  {
+   "title": "星降る夜のホットココア",
+   "artist": null,
+   "from": "chuorinkan",
+   "until": "outro",
+   "seconds": 324.9,
+   "lufs": -13.3,
+   "gain_db": -0.7
+  }
+ ],
+ "crossfade_seconds": 2.0
+}

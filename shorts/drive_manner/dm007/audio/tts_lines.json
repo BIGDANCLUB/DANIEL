@@ -1,0 +1,187 @@
+{
+ "model": "gemini-2.5-pro-preview-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の高速道路、出口の渋滞。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。感情の起伏がとても激しく、いらだち・あせり・絶望を声にそのまま出す。アニメの悪役のように大げさに、息づかいや声の震え・裏返りも入れる。"
+  },
+  "minase": {
+   "gemini": "Leda",
+   "style": "# AUDIO PROFILE\n19歳の日本人女子大生。アニメのヒロインを演じる声優のような、高めで澄んだ、かわいい声。まっすぐで正義感がある。"
+  },
+  "mob1": {
+   "gemini": "Orus",
+   "style": "# AUDIO PROFILE\n40代の日本人男性の会社員。低く太い声。ずっと渋滞に並んでいて、とても不機嫌。"
+  },
+  "mob2": {
+   "gemini": "Kore",
+   "style": "# AUDIO PROFILE\n30代の日本人女性。きつく鋭い声。割りこもうとする人に、心底あきれて怒っている。"
+  },
+  "mob3": {
+   "gemini": "Fenrir",
+   "style": "# AUDIO PROFILE\n60代の日本人男性。軽トラに乗るおじさん。しゃがれた、がらがら声。頑固で怒りっぽい。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kanamori",
+   "say": "並んでられるかよ！",
+   "tone": "いらいらして吐き捨てる、大きな声",
+   "out": "lines/01_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "出口、すごい列…",
+   "tone": "困って、ため息まじりの独り言",
+   "out": "lines/02_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "焼肉の予約があんだよ！",
+   "tone": "いらだって、自分勝手に",
+   "out": "lines/03_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "お先〜！",
+   "tone": "得意げに、人をばかにして",
+   "out": "lines/04_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "えっ、並ばないの？",
+   "tone": "びっくりして、目で追いながら",
+   "out": "lines/05_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "この辺で入れてもらお",
+   "tone": "ずるそうに、にやにや",
+   "out": "lines/06_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "おーい、入れて〜",
+   "tone": "急に猫なで声、愛想よく",
+   "out": "lines/07_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "チッ、いちだいくらい、いいだろ！",
+   "tone": "舌打ちして逆ギレ",
+   "out": "lines/11_kanamori.wav",
+   "text": "チッ、1台くらいいいだろ！"
+  },
+  {
+   "who": "kanamori",
+   "say": "なんで入れねぇんだよ！",
+   "tone": "あせって怒る、声が裏返る",
+   "out": "lines/12b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "うわっ、まぶしっ！",
+   "tone": "びっくりして、ひるむ",
+   "out": "lines/14_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "待てって！今入るから！",
+   "tone": "あせってどなり返す",
+   "out": "lines/15_kanamori.wav"
+  },
+  {
+   "who": "minase",
+   "say": "本線で止まったら、危ない…！",
+   "tone": "心配して、息をのむ",
+   "out": "lines/16_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "わかった！行く、行くって！",
+   "tone": "追いつめられてパニック、早口",
+   "out": "lines/17_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "あっ…出口！？",
+   "tone": "はっと気づいて、すっとんきょうな声",
+   "out": "lines/18_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "うそだろ、戻れねぇ！",
+   "tone": "絶望してさけぶ",
+   "out": "lines/20_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "じゅ、じゅうにキロ！？",
+   "tone": "声が裏返る",
+   "out": "lines/21_kanamori.wav",
+   "text": "じゅ、12キロ！？"
+  },
+  {
+   "who": "minase",
+   "say": "やっと出られた〜",
+   "tone": "ほっとして、うれしそうに",
+   "out": "lines/22_minase.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "店、見えてんのに…",
+   "tone": "泣きそうに、なさけない声",
+   "out": "lines/23_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "予約、もう時間だ…",
+   "tone": "力がぬけて、消え入りそうに",
+   "out": "lines/24_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "並んどきゃよかった…",
+   "tone": "半泣きで後悔",
+   "out": "lines/25_kanamori.wav"
+  },
+  {
+   "who": "mob1",
+   "say": "はぁ？",
+   "tone": "思いきり不機嫌に、語尾を上げて",
+   "out": "lines/08_mob1.wav"
+  },
+  {
+   "who": "mob2",
+   "say": "はぁ？",
+   "tone": "思いきり不機嫌に、語尾を上げて",
+   "out": "lines/09_mob2.wav"
+  },
+  {
+   "who": "mob3",
+   "say": "はぁ？",
+   "tone": "思いきり不機嫌に、語尾を上げて",
+   "out": "lines/10_mob3.wav"
+  },
+  {
+   "who": "mob1",
+   "say": "はぁ？",
+   "tone": "もっと強く、あきれて怒って",
+   "out": "lines/12a_mob1.wav"
+  },
+  {
+   "who": "mob2",
+   "say": "はぁ？",
+   "tone": "もっと強く、あきれて怒って",
+   "out": "lines/12c_mob2.wav"
+  },
+  {
+   "who": "mob3",
+   "say": "はぁ？",
+   "tone": "もっと強く、あきれて怒って",
+   "out": "lines/12d_mob3.wav"
+  }
+ ]
+}

@@ -155,6 +155,10 @@ struct Retarget {
         // putting a seam at the elbow.
         V armPoint=mix(top,bottom,smooth(-.19,.19,.5*(u-1+v)));
         if(v>.6)armPoint=mix(armPoint,palm(p,index),smooth(.78,1.07,v));
+        // Keep some breadth over the styloids even in a turned wrist.
+        double carpus=bell(armPoint.x,c.x-4.,20.4);
+        armPoint.y+=(armPoint.y-c.y)*.169*carpus;
+        armPoint.z+=(armPoint.z-c.z)*.175*carpus;
         V q=mix(original,armPoint,shoulderBlend);
         if(u<.48){
             double cap=bell(q.x,75,20)*smooth(230.,202.,q.y);

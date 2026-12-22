@@ -21,7 +21,7 @@ class TimelineTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "out/voice").mkdir(parents=True)
         (self.root / "parts").mkdir()
-        for part in ("p02", "p03", "p04", "p05", "p06", "p07"):
+        for part in ("p02", "p03", "p04", "p05", "p06", "p07", "p08"):
             (self.root / f"parts/{part}.py").touch()
         self.source = timeline.ROOT
         (self.root / "voice_lines.json").write_bytes(
@@ -326,6 +326,52 @@ class TimelineTest(unittest.TestCase):
             + table["pico"].cue("ping")
         )
         self.assertTrue(2.5 <= rest <= 3)
+
+    def test_epilogue(self):
+        timeline.voice_json("p08")
+        path = self.root / "voice_lines_p08.json"
+        config = json.loads(path.read_text())
+        self.assertEqual(config["model"], "gemini-3.1-flash-tts-preview")
+        self.assertEqual(config["batch"], 12)
+        script = (self.source / "SCRIPT_p08.md").read_text()
+        lines = config["lines"]
+        self.assertEqual(
+            [(line["who"], line["text"]) for line in lines],
+            re.findall(r"^([^〔#\n：]+)：(.+)$", script, re.MULTILINE),
+        )
+        old = json.loads((self.source / "voice_lines_p07.json").read_text())
+        for line in lines:
+            who = line["who"]
+            self.assertEqual(config["voices"][who], old["voices"][who])
+            self.assertEqual(line["out"], "out/voice/" + line["id"] + ".wav")
+            self.assertTrue(line["say"] and len(line["tone"]) < 14)
+        for stem in ("s08_01", "s11_01"):
+            with wave.open(str(self.root / f"out/voice/{stem}.wav"), "wb") as wav:
+                wav.setparams((1, 2, 24000, 0, "NONE", ""))
+                wav.writeframes(bytes(96000))
+        timeline.voice_json("p08")
+        apps = [
+            line
+            for line in json.loads(path.read_text())["lines"]
+            if line["who"] == "アプリ"
+        ]
+        self.assertEqual(
+            [a["out"] for a in apps], ["out/voice/s08_01.wav", "out/voice/s11_01.wav"]
+        )
+        opening = json.loads((self.source / "voice_lines.json").read_text())
+        for app in apps:
+            source = next(
+                line for line in opening["lines"] if line["out"] == app["out"]
+            )
+            self.assertEqual(app["say"], source["say"])
+        shots = timeline.load_shots("p08", fit=True)
+        self.assertTrue(190 <= sum(s.seconds for s in shots) <= 210)
+        self.assertTrue(all(2 <= s.seconds <= 6 and s.frames % 2 == 0 for s in shots))
+        table = {s.fx: s for s in shots}
+        self.assertFalse(table["chime"].captions)
+        self.assertEqual(table["chime"].cue("bell"), 0.32)
+        self.assertGreater(table["wind"].seconds, 4)
+        self.assertEqual(shots[-1].fx, "ring")
 
     def test_fit(self):
         before = timeline.load_shots("p02")

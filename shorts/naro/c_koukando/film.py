@@ -238,6 +238,7 @@ def shoot(s, args):
     dest = OUT / folder / s.name
     dest.mkdir(parents=True, exist_ok=True)
     ready = False
+    held_frame = None
     frames = range(args.start, min(args.to, s.frames) + 1, args.step)
     if args.samples:
         frames = sample_frames(s)
@@ -267,7 +268,9 @@ def shoot(s, args):
         else:
             track = animate(s, a, cam, t, u)
         tmp = dest / f".render-{uuid4().hex}.png"
-        if callable(bg):
+        if held_frame is not None and track.get("held"):
+            frame = held_frame
+        elif callable(bg):
             frame = bg(t, u, track)
         else:
             # Move the distant layer by a smaller amount than the subject.
@@ -280,11 +283,14 @@ def shoot(s, args):
             frame = bg.resize(
                 size, Image.Resampling.BICUBIC, box=(left, top, left + w, top + w * 9 / 16)
             )
-        if scene is not None:
+        if scene is not None and frame is not held_frame:
             scene.render.filepath = str(tmp)
             bpy.ops.render.render(write_still=True)
             with Image.open(tmp) as im:
                 frame.paste(im, mask=im.getchannel("A"))
+        # A held pose keeps the Cycles plate. The composite and subtitles still advance.
+        if track.get("held") and not args.samples:
+            held_frame = frame
         frame.save(tmp, compress_level=1)
         tmpinfo = tmp.with_suffix(".json")
         tmpinfo.write_text(json.dumps(track))

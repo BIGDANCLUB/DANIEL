@@ -752,7 +752,11 @@ def picture(s, n, preview=False):
                 "gain",
             )
             im = src.resize(HD, Image.Resampling.BICUBIC) if preview and not native else src.copy()
-    if s.part == "p07":
+    if s.part == "p08":
+        import epilogue_fx
+
+        im = epilogue_fx.picture(im, s, t, u, track, preview)
+    elif s.part == "p07":
         import finale_fx
 
         im = finale_fx.picture(im, s, t, u, track, preview)
@@ -789,11 +793,13 @@ def picture(s, n, preview=False):
             color = {GIRL: "#ffdfec", "小さいまどか": "#ffdfec", APP: "#c3faff"}.get(speaker, "white")
             for i, line in enumerate(reversed(words.splitlines())):
                 if s.part != "p01":
+                    # Keep the final narration in the sky as the camera tilts up.
+                    top = s.part == "p08" and s.fx == "another"
                     centre(
                         im,
                         caption(line, color, im.size == SMALL),
                         im.width * 0.2 if s.part == "p07" and s.fx == "doubt" else im.width / 2,
-                        (984 - i * 87) * im.width / 1920,
+                        ((96 if top else 984) - i * 87) * im.width / 1920,
                     )
                 else:
                     label(
@@ -910,6 +916,7 @@ def chapter_music(shots, music, tone):
 
 def mix_audio(path, shots):
     school = shots[0].part != "p01"
+    epilogue = shots[0].part == "p08"
     finale = shots[0].part == "p07"
     keepsake = shots[0].part == "p06"
     festival = shots[0].part == "p05"
@@ -983,7 +990,7 @@ def mix_audio(path, shots):
     )
     for i, start in enumerate(
         ()
-        if chapter or committee or festival or keepsake or finale
+        if chapter or committee or festival or keepsake or finale or epilogue
         else np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
     ):
         chord = [
@@ -1010,7 +1017,11 @@ def mix_audio(path, shots):
             if i % 16 in (7, 10, 11, 13):
                 key = chord[(i // 16 + i) % 3 + 2]
                 tone(music, start + 0.033, note(key + 12), 0.33, 0.03, 6, slide=-14)
-    if finale:
+    if epilogue:
+        import epilogue_audio
+
+        epilogue_audio.score(shots, music, effects, tone, put, rng, chords)
+    elif finale:
         import finale_audio
 
         finale_audio.score(shots, music, effects, tone, put, rng, chords)
@@ -1147,9 +1158,13 @@ def mix_audio(path, shots):
 
     offset = 0
     reused = {}
-    if finale:
+    if finale or epilogue:
         from timeline import cuts
-        reused = {line["id"]: OUT.parent / line["out"] for _, _, _, line, *_ in cuts("p07")}
+
+        reused = {
+            line["id"]: OUT.parent / line["out"]
+            for _, _, _, line, *_ in cuts(shots[0].part)
+        }
     for s in shots:
         for at, name in s.sounds:
             effect(offset + at, name)
@@ -1278,6 +1293,14 @@ def join():
         files.insert(0, OUT / "open.mp4")
     if not files:
         raise SystemExit("完成したパートがありません")
+    if (OUT / "p08.mp4") in files:
+        expected = [OUT / "open.mp4"] + [OUT / f"p{i:02}.mp4" for i in range(2, 9)]
+        missing = [p.name for p in expected if p not in files]
+        if missing:
+            raise SystemExit("結合に必要な完成動画がありません " + ", ".join(missing))
+    # The earliest incoming line starts at 0.468 s. Keep the music transition
+    # inside that lead-in, including when the outgoing mix has a silent tail.
+    fade = 3 * SR // 8
     args = [
         "ffmpeg",
         "-v",
@@ -1319,15 +1342,19 @@ def join():
         # remain sufficient when only the finished files have been checked out.
         audio = path.with_suffix(".wav")
         handle = False
-        if i < len(files) and audio.exists():
+        if audio.exists():
             with wave.open(str(audio), "rb") as wav:
                 handle = abs(wav.getnframes() / wav.getframerate() - duration - 1) < 0.001
-        args += ["-i", str(audio if handle else path)]
+        source = audio if handle else path
+        print(f"{path.name}  {duration:.6f}s  音源 {source.name}")
+        args += ["-i", str(source)]
+        handle = handle and i < len(files)
+        samples = round(duration * SR) + (fade if handle else 0)
         filters.append(
-            f"[{i}:a]aresample={SR},apad,atrim=duration={duration + int(handle)},asetpts=PTS-STARTPTS[a{i}]"
+            f"[{i}:a]aresample={SR},apad,atrim=end_sample={samples},asetpts=N/SR/TB[a{i}]"
         )
         if previous:
-            op = "acrossfade=d=1" if overlap else "concat=n=2:v=0:a=1"
+            op = f"acrossfade=ns={fade}" if overlap else "concat=n=2:v=0:a=1"
             filters.append(f"[{previous}][a{i}]{op}[mix{i}]")
             previous = f"mix{i}"
         else:

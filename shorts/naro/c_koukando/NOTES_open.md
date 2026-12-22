@@ -754,3 +754,108 @@ Blender 5.3.1、Cycles CPU 4スレッド。フルHD撮影の対象は80カット
 for n in 84 85; do python3 film.py --part p06 --shot "p06_s$n" --force || break; done
 for n in 01 02 12 16 21 29 31 44 45 46 47 49 53; do python3 film.py --part p07 --shot "p07_s$n" --force || break; done
 ```
+
+## 第8章「後日談」　2026-12-22
+
+`shorts/naro/c_koukando/` で実行する。第7章の本番とは別に第8章だけを準備した。第1章の台所 s10・s12 は同じレンズとカメラ軌道を使う。母の髪は主人公に合わせて黒に変更。屋上は同じフェンスと昼の空、ベンチ、弁当2個と第6章の古い星。人物は従来の C モデルと Cycles。第8章は全編で数字の描画を呼ばない。最後の金色は瞳の反射、照明と粒子で表現した。
+
+|区間|カット|仮尺|24 fps のコマ数|
+|---|---|---:|---:|
+|A 台所|s01〜09|30.00秒|720|
+|B 教室|s10〜27|56.33秒|1,352|
+|C 屋上|s28〜47|71.00秒|1,704|
+|D つづく？|s48〜62|51.08秒|1,226|
+|計|62カット|208.42秒|5,002|
+
+s61 の96コマは合成時に描く。残り4,906コマ分を film.py に渡す。s13 の凍結後、s58 の「ないしょ」の後から s59 までは止め絵。止め絵では同じカット内の Cycles 撮影結果を再使用し、効果と字幕は個別に合成する。
+
+### Claude の本番手順
+
+1. 既存章の撮影・合成を再実行する必要はない。第8章の読み台本を準備する。
+
+```bash
+python3 -m unittest test_timeline test_join
+python3 timeline.py --voice-json p08
+```
+
+2. 今回の試写はオフライン。全41行のうちアプリ2行のみ収録済み。s48、s51 は第1章と同じ文なので `out/voice/s08_01.wav` と `out/voice/s11_01.wav` をそのまま使う。ファイルがない環境では手順1で第8章専用の出力先に切り替わる。s25 の名前は無声で口を動かし、既存のチャイムを鳴らす。以下は後日、Gemini TTS が使える収録環境で不足分だけを作るコマンド。モデルは `gemini-3.1-flash-tts-preview`、JSON の batch は12。個別に収録する場合も同じ声と読みを指定する。
+
+```bash
+PYTHONPATH=../.. python3 - <<'PY'
+import json
+from pathlib import Path
+from tts_gemini import synthesize
+
+cfg = json.loads(Path("voice_lines_p08.json").read_text())
+Path("out/voice").mkdir(parents=True, exist_ok=True)
+for line in cfg["lines"]:
+    if Path(line["out"]).is_file():
+        continue
+    voice = cfg["voices"][line["who"]]
+    tc = {"model": cfg["model"], "voice": voice["gemini"],
+          "style": voice["style"] + "\n" + cfg["common"] + "\n"}
+    synthesize(tc, line["say"], line["out"], line["tone"])
+PY
+```
+
+3. 実尺で `0 estimated` を確認する。長さが6秒を超えた行、短い s14・44・52・54・58 の発音、指示文の読み上げがないかを確認する。録り直したら再度 fit する。
+
+```bash
+python3 timeline.py --fit p08
+python3 film.py --part p08 --list
+python3 film.py --part p08 --shot all --samples &&
+python3 film.py --part p08 --shot all --scale 0.25 --step 2 &&
+python3 compose.py --part p08 --preview &&
+python3 check_p08.py --preview
+```
+
+4. 試写と空き容量を確認した後、第8章だけを本番撮影・合成する。途中で撮影が止まったときは同じコマンドで続きから撮れる。
+
+```bash
+df -h .
+python3 film.py --part p08 --shot all &&
+python3 compose.py --part p08
+```
+
+5. 第7・8章の本番 MP4 と音声が確定した後、全編を結合する。先頭は `open.mp4`。プレビューを含めず `open.mp4`、`p02.mp4` 〜 `p08.mp4` の8本を順番につなぐ。既存の `out/full.mp4` は成功後に置き換わる。
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import subprocess
+files = [Path("out/open.mp4"), *(Path(f"out/p{i:02}.mp4") for i in range(2, 9))]
+for path in files:
+    if not path.is_file():
+        raise SystemExit(f"未完成 {path}")
+print("概算 MB", round(sum(p.stat().st_size for p in files) / 1e6))
+subprocess.run(["python3", "compose.py", "--join"], check=True)
+subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                "stream=codec_name,duration,nb_frames:format=duration,size", "out/full.mp4"], check=True)
+PY
+```
+
+### 結合と音声
+
+- 映像は各完成 MP4 の H.264 をコピーする。元のコマ、セリフ単体の WAV、試写は不要。第1〜6章の完成動画はすべて 1920×1080、24 fps。6本で約361 MB、1,393.5秒。第7章の現行時間割325.75秒と第8章の仮尺を足すと **32分07.67秒**。同程度の平均ビットレートで全編は **約500 MB**。実際は8本のファイルサイズの和に近くなる。結合用に別途1 GB程度の余裕をみる。
+- 章ごとのミックス `out/open.wav`、`out/p02.wav` 〜 `out/p08.wav` が映像尺＋1秒なら優先する。第1〜6章は全件一致。第7・8章は本番の compose.py が作る。欠落または尺違いの場合はその章の MP4 の音声を使う。各章の音源名は結合時に表示される。同じ尺の古い音声と混同しないよう、WAV は完成 MP4 と同じ合成時のものを置く。
+- 映像の境界を基準に48 kHzのサンプル数で切る。次章の最初の声は最短で0.468秒後。余韻がある場合だけ先頭の0.375秒（18,000サンプル）とクロスフェードする。余韻のない MP4 音声からは重ねずにつなぐ。最終章は鈴の余韻が暗転までに消え、余分な1秒は出力に入れない。第3・6章の終わりにはもともと静かな間がある。
+- `test_join.py` は別フォルダの短い8本で7境界を確認する。WAV と MP4 内音声の混在、前章末と次章冒頭の音量、余韻の終点、映像コマ数と音声尺を検査。実作品の全編結合は本番後に行う。
+
+### 撮影時間と容量の見込み
+
+Cycles CPU 4スレッド設定、他の書き出しとCPUを共有。フルHDの各カット22%・76%付近の計124枚を確認。撮影対象の122枚は演技・Cycles・背景・PNG・JSON保存を含む。各カットの平均をコマ数で加重した参考値。止め絵の再使用による短縮は見積もりに入れていない。
+
+|区間|撮影コマ数|準備計（秒）|平均（秒/コマ）|最大（秒/コマ）|準備込み（分）|
+|---|---:|---:|---:|---:|---:|
+|A|720|23.81|2.251|3.098|27.4|
+|B|1,352|70.87|2.947|8.651|67.6|
+|C|1,704|37.29|2.623|3.819|75.1|
+|D|1,130|21.95|2.374|4.068|45.1|
+|計|4,906|153.92|2.600|8.651|215.2|
+
+平均は目標の3秒以内。122枚中21枚は超過し、特に10人が出る s10・13 の初回が重い。撮影 **約3時間35分**。字幕や光の合成と静止画保存は全尺換算で約11分。動画の合成とエンコードに15〜30分として本番 **約3時間50分〜4時間05分**。声の収録、試写、修正、全編の結合は別。フルHD撮影PNGは仮尺で約6.33 GB。WAV・動画・試写と余裕を含めて本番前に空きを再確認する。
+
+- `out/p08_face_check.png` は母を含む24枚。指の間から瞳が見えるように開き方を調整し、主人公の青ざめた表情はまぶたを上げた。 `out/p08_look_compare.png` は第1章の台所と第6・7章の表情5組。比較元は既存の `out/s10_112.png` と `out/stills/` の保存済み画像を使う。
+- 変更前の `9407738` と第1〜7章の時間割・定義と生成コードを照合（504カット）。第6章の全85カットは保存コマの55%付近を変更前後で合成し、画素の SHA-256 が全件一致。
+- `python3 -m unittest test_timeline test_join` は9件合格。試写の WAV でチャイム、約6秒の台詞の間（s42 終わりから s44 の声まで）、アプリ2行、赤面での主旋律、鈴の後の無音を確認した。新規39行は未収録。仮字幕と口の動きは見積もり尺なので、収録後の試写で再確認する。
+- `--scale 0.25 --step 2` の撮影素材2,453枚の時刻を照合。 `out/p08_preview.mp4` は約17 MB、480×270、H.264、12 fps、2,501コマ、208.416667秒。音声は48 kHzステレオ AAC、208.416秒。全カットの12%・50%・88%付近と最終コマの計187枚を抽出して点検。s60 の上昇時に字幕が顔に重なるため、このカットだけ空の側に移して再合成し、全編デコードと抜き取りを再確認した。確認用の個別コマは削除したので、再作成は手順3で行う。

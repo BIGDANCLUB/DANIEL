@@ -167,7 +167,7 @@ async function ratios() {
   const ref={key:'m6_17',top:71,chin:425,eyeY:302,H:354,W:300,F:205,D:123,headRatio:354/300,lowerRatio:123/205}
   const v5=await measure('v5'),v6=await measure('v6')
   const all=[v5,v6,ref]
-  const g=board('顔の比率','頭頂からあごまでを同じ高さに統一。細い浮き毛と耳を除き、目の中心の高さで幅を測定。',2*x0+3*w+2*gap,1538)
+  const g=board('顔の比率','頭頂からあごまでを同じ高さに統一。細い浮き毛と耳を除き、目の中心の高さで幅を測定。',2*x0+3*w+2*gap,1610)
   headings(g,['v5','v6','m6_17　動画'],x0,165,w,gap)
   for(const [i,m] of all.entries()){
     const x=x0+i*(w+gap),y=205
@@ -194,10 +194,17 @@ async function ratios() {
     items.forEach((t,j)=>g.text(cols[j],y+32,String(t),28,i===1?green:navy,(i===1||j>3)?700:500))
   })
   const relative=100*(1-v6.eyeRatio/v5.eyeRatio)
+  const baseline=await (await fetch(new URL('./baseline.json',import.meta.url))).json()
+  const mouth=100*(v6.mouthLevelWidth/baseline.mouthLevelWidth-1)
+  const opening=100*(v6.gap/baseline.gap-1)
+  const signed=p=>(p>=0?'＋':'−')+Math.abs(p).toFixed(1)+' %' 
   g.text(42,1399,'頭高を 1,000 とした換算値。緑の目印は瞳の高さと顔幅。動画は髪に隠れる部分を補った NOTES.md の概算値。',24,navy)
   g.text(42,1451,'まつげを除く目の開き　頭幅に対して v5 '+(v5.eyeRatio*100).toFixed(2)+' %　→　v6 '+(v6.eyeRatio*100).toFixed(2)+' %　（'+relative.toFixed(1)+' % 減）',27,green,700)
-  g.text(42,1500,'目の開きは左右の虹彩中央で測定。頭高は赤の目印の間。m6_17 は首の傾きがあるため、測定には数ピクセルの幅があります。',21,navy)
-  return {jpg:g.jpg(),metrics:{v5,v6,reference:ref,relativeReductionPct:+relative.toFixed(2),absoluteReductionPct:+(100*(1-v6.gap/v5.gap)).toFixed(2)}}
+  g.text(42,1506,'第1版からの変化　　口の高さの頬幅 '+signed(mouth)+'　　 目の開き '+signed(opening)+'　　 上まぶたが虹彩を隠す割合 '+(100*v6.upperCover).toFixed(1)+' %',27,green,700)
+  g.text(42,1562,'目の開きは左右の虹彩中央で測定。頭高は赤の目印の間。m6_17 は首の傾きがあるため、測定には数ピクセルの幅があります。',21,navy)
+  return {jpg:g.jpg(),metrics:{v5,v6,reference:ref,baseline,
+    eyeOpeningChangeVsEdition1Pct:+opening.toFixed(2),mouthLevelWidthChangePct:+mouth.toFixed(2),
+    relativeReductionPct:+relative.toFixed(2),absoluteReductionPct:+(100*(1-v6.gap/v5.gap)).toFixed(2)}}
 }
 async function eyes() {
   const w=1200,h=451,gap=10
@@ -238,14 +245,14 @@ async function videos() {
 }
 async function parts() {
   const cuts=[
-    ['上まぶたと虹彩　／　正面',[60,214,548,389],{x:-24,y:105,z:44,span:29.8}],
-    ['奥行き　／　45°',[626,214,548,389],{x:-24,y:105,z:45,yaw:45,span:30.7}],
-    ['半閉じ　／　50 %',[60,702,548,389],{x:-24,y:105,z:44,span:29.8,face:{blink:.5}}],
-    ['鼻先　／　正面',[60,1190,407,356],{x:0,y:122,z:56,span:27}],
-    ['鼻筋と口元　／　90°',[910,1190,407,356],{x:0,y:122,z:53,span:45,yaw:90}],
-    ['やわらかい笑み',[60,1644,548,356],{x:0,y:137,z:52,span:24,face:{smile:.7}}],
-    ['開いた口',[1192,1644,548,356],{x:0,y:139,z:52,span:33,face:{openSmile:1}}],
-    ['耳とイヤリング',[1334,1190,407,356],{x:-48,y:119,z:-6.8,yaw:78,span:54}],
+    ['上まぶたと虹彩　／　正面',[60,258,548,382],{x:-24,y:102.9,z:44,span:29.8}],
+    ['奥行き　／　45°',[626,258,548,382],{x:-24,y:102.9,z:45,yaw:45,span:30.7}],
+    ['半閉じ　／　50 %',[60,743,548,386],{x:-24,y:102.9,z:44,span:29.8,face:{blink:.5}}],
+    ['鼻先　／　正面',[60,1230,405,353],{x:0,y:120,z:56,span:26.7}],
+    ['鼻筋と口元　／　90°',[910,1230,405,353],{x:0,y:122,z:53,span:46.6,yaw:90}],
+    ['やわらかい笑み',[196,1746,279,184],{x:0,y:137,z:52,span:24,face:{smile:.7}}],
+    ['開いた口',[1312,1753,307,203],{x:0,y:139,z:52,span:33,face:{openSmile:1}}],
+    ['耳とイヤリング',[1334,1230,405,353],{x:-48,y:121.8,z:-6.8,yaw:78,span:57.1}],
   ]
   const w=674,h=444,x0=25,y0=210,step=12
   const g=board('顔のパーツ','まぶた、鼻、唇、耳を拡大。見本は parts_face.png の各部分。モデルは同じ倍率で表示。',2*x0+3*w+2*step,y0+(h+70)*cuts.length+10)
@@ -258,7 +265,7 @@ async function parts() {
     g.box(x0,y+54,w,h,'white')
     source(g,ref,sx,sy,sw,sh,x0+(w-sw*z)*.5,y+54+(h-sh*z)*.5,sw*z,sh*z)
     for(const [j,k] of ['v5','v6'].entries()){
-      const lens={w,h,...spec,y:spec.y+(k==='v5'?3.48:0),light:'paper'}
+      const lens={w,h,...spec,y:spec.y+(k==='v5'?[3.92,3.92,3.92,3.23,3.78,5.58,5.58,5.5][i]:0),light:'paper'}
       g.place(await pic(k,lens),x0+(w+step)*(j+1),y+54)
     }
   }

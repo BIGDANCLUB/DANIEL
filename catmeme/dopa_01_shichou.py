@@ -95,9 +95,9 @@ def cuts():
     bs += [
         F(PHONE, [M("住民", "sad_looking_away_tabby")], 0, "この子の里親を\n探してもらえませんか", se=[(0.0, "pikoon_retro", -6)], fx={"whip"}, place="SNSでの相談（再現）"),
         F(PHONE, [M(SHI, S_DOYA)], 0, "わかりました！\nおまかせください", se=[(0.0, "shine_kira_01", -8)], fx={"whip"}),
-        F(OFFICE, [L(SHI, S_N), Rt(KO, K_ME)], 1, "ミャ", se=[MEOW], fx={"flash", "zoom"}, dur=1.0, place="市長の事務所"),
+        F(OFFICE, [L(SHI, S_N), Rt(KO, K_N)], 1, "ミャ", se=[MEOW], fx={"flash", "zoom"}, dur=1.0, place="市長の事務所"),
         F(OFFICE, [M(SHI, S_DOYA)], 0, "まずは里親探しだな", se=[(0.0, "click_tap_select_button", -6)], dur=1.3),
-        F(OFFICE, [L(SHI, S_N), Rt(KO, K_N)], 1, "（スリスリスリ）", se=[(0.0, "puni", -6)], fx={"zoom"}, dur=1.2),
+        F(OFFICE, [L(SHI, S_N), Rt(KO, K_N)], 1, "（スリスリスリ）", se=[MEOW, (0.0, "puni", -10)], fx={"zoom"}, dur=1.2),
         F(OFFICE, [M(SHI, S_BIKKURI)], 0, "……距離、近くない？", se=Q, fx={"up"}),
         F(OFFICE, [L(SHI, S_BIKKURI), Rt(KO, K_ME)], 1, "（ゴロゴロゴロ）", se=[(0.0, "sit_cute_chokon", -6)], dur=1.2),
         F(OFFICE, [M(SHI, S_SHAKKI)], 0, "お前、もう\n決めたの！？", se=[(0.0, "game_mgs_alert", -6)], fx={"up", "rays", "shake"}, col="yellow"),
@@ -115,7 +115,7 @@ def cuts():
           place="SNSの反応（脚色）", dur=1.3),
         F(PHONE, [M(Bm, "laugh_laughing_dog")], 0, "もう里親、\n決まってない？", se=[(0.0, "button_09", -6)], fx={"whip"}, dur=1.4),
         F(PHONE, [M(C, "dance_edm_cat")], 0, "市長さんがいい！", se=[(0.0, "air_horn", -10)], fx={"whip", "hype"}, col="yellow", dur=1.4),
-        F(OFFICE, [M(SHI, S_BIKKURI)], 0, "わ、私！？", se=[(0.0, "anime_broly_dedeen", -8)], fx={"up", "shake"}, dur=1.3, col="yellow"),
+        F(OFFICE, [M(SHI, S_BIKKURI)], 0, "わ、私！？", se=[(0.0, "anime_broly_dedeen", -8, 4.5, 2.0)], fx={"up", "shake"}, dur=4.5, col="yellow"),   # 12/21 ユーザー指定：デデーンを頭から（素材の前の2秒の無音を飛ばす）・デデーンが終わるまでこの猫を出し、猫が終わったら音も切る
         beat(TV, [M(ANA, ANC)], 0, "投稿は\n5000万回表示を突破！", se=[(0.0, "pinpoon_correct", -8)], fx={"whip"}, place="ニュース", dur=2.2),
     ]
     # ---- 4. 逆面接（想像） ----
@@ -133,7 +133,7 @@ def cuts():
         F(OFFICE, [M(SHI, S_BIKKURI)], 0, "……ん？", se=CONAN, fx={"up", "zoom"}, dur=1.3),
         F(OFFICE, [M(SHI, S_SHAKKI)], 0, "なんで私が\n面接されてる！？", se=[(0.0, "game_aceattorney_desk_slam", -3)], fx={"up", "rays", "shake"}, col="red"),
         F(OFFICE, [L(HISHO, "smug_squint_bicolor_cat"), Rt(SHI, S_BIKKURI)], 0, "ちなみに、\n面接官はこちらです", se=Q, fx={"zoom"}, dur=1.5),
-        F(OFFICE, [M("面接官", K_ME)], 0, "ミャ", se=[MEOW, (0.0, "shakiin_01", -8)], fx={"up", "rays"}, dur=1.3),
+        F(OFFICE, [M("面接官", K_N)], 0, "ミャ", se=[MEOW, (0.0, "shakiin_01", -8)], fx={"up", "rays"}, dur=1.3),
     ]
     # ---- 5. 取材（事実：12/17） ----
     bs += [
@@ -144,14 +144,14 @@ def cuts():
     # ---- 6. 家族会議（想像） ----
     bs += [
         F(HOME, [], None, "家族会議", se=[(0.0, "gong_match_start", -8)], fx={"big", "flash", "rays"}, dur=1.3, col="yellow", place="市長の家"),
-        F(HOME, [L("家族", "meow_ragdoll_chubby_cat"), Rt(SHI, S_N)], 1, "この子を\n迎えたいんだけど……", se=Q),
-        F(HOME, [L("家族", "meow_ragdoll_chubby_cat"), Rt(SHI, S_N)], 0, "お世話の分担は？", se=[(0.0, "game_aceattorney_ping", -4)], dur=1.4),
-        F(HOME, [L("家族", "meow_ragdoll_chubby_cat"), Rt(SHI, S_SHAKKI)], 1, "ごはんもトイレも\n私がやる！", se=[(0.0, "power_up", -8)], dur=1.5),
-        F(HOME, [L("家族", "glare_disgusted_cat"), Rt(SHI, S_N)], 0, "寝る場所は？", se=Q, dur=1.1),
-        F(HOME, [L("家族", "glare_disgusted_cat"), Rt(SHI, S_DOYA)], 1, "猫用ベッドを\n買って……", se=Q, dur=1.3),
+        F(HOME, [L("家族", "meow_ragdoll_chubby_cat"), Rt(SHI, S_N)], 1, "この子を\n迎えたいんだけど……", se=Q, col="blue"),
+        F(HOME, [L("家族", "meow_ragdoll_chubby_cat"), Rt(SHI, S_N)], 0, "お世話の分担は？", se=[(0.0, "game_aceattorney_ping", -4)], dur=1.4, col="pink"),
+        F(HOME, [L("家族", "meow_ragdoll_chubby_cat"), Rt(SHI, S_SHAKKI)], 1, "ごはんもトイレも\n私がやる！", se=[(0.0, "power_up", -8)], dur=1.5, col="blue"),
+        F(HOME, [L("家族", "glare_disgusted_cat"), Rt(SHI, S_N)], 0, "寝る場所は？", se=Q, dur=1.1, col="pink"),
+        F(HOME, [L("家族", "glare_disgusted_cat"), Rt(SHI, S_DOYA)], 1, "猫用ベッドを\n買って……", se=Q, dur=1.3, col="blue"),
         F(HOME, [L(SHI, S_N), Rt(KO, "sleep_sleeping_cat")], 1, "（市長のひざで熟睡）", se=[(0.0, "puni", -10)], fx={"zoom"}, dur=1.5),
-        F(HOME, [M("家族", "happy_hamster_open_arms")], 0, "もう決まってるね", se=[(0.0, "chiin_01", -6)], fx={"up"}, dur=1.3),
-        F(HOME, [M(SHI, S_BIKKURI)], 0, "私、ベッドなの！？", se=[(0.0, "tsukkomi_bashi", -4)], fx={"up", "shake"}, col="yellow", dur=1.4),
+        F(HOME, [M("家族", "happy_hamster_open_arms")], 0, "もう決まってるね", se=[(0.0, "chiin_01", -6)], fx={"up"}, dur=1.3, col="pink"),
+        F(HOME, [M(SHI, S_BIKKURI)], 0, "私、ベッドなの！？", se=[(0.0, "tsukkomi_bashi", -4)], fx={"up", "shake"}, col="blue", dur=1.4),
     ]
     # ---- 7. 結末（事実：12/20）＋面接の結果（想像） ----
     bs += [
@@ -162,6 +162,9 @@ def cuts():
         F(OFFICE, [L(SHI, S_DERE), Rt("面接官", K_N)], 1, "ミャ（ペタッ）", se=[(0.0, "peta", -4)], fx={"zoom"}, dur=1.2),
         F(OFFICE, [], None, "採用\n総社市長 様", se=PARIN, fx={"big", "rays", "hype", "shake"}, col="red", dur=1.6),
         F(OFFICE, [M(SHI, S_BIKKURI)], 0, "採用されたの\n私！？", se=[(0.5, "tv_dokkiri_tettere", -10)], fx={"up", "shake"}, col="yellow", dur=2.4),
+        # 12/21 ユーザー指定：最後に「想像の再現ドラマです」の画面
+        beat(OFFICE, [], None, "この動画は\n実際のニュースをもとにした\n想像の再現ドラマです", se=[(0.0, "chime_announce", -12)],
+             fx={"big", "dark", "flash"}, col="white", dur=3.0),
     ]
     return bs
 

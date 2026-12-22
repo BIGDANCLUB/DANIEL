@@ -26,7 +26,8 @@ import story_style as T
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1920, 1080, 30
 WHITE, BLACK, YELLOW, RED = (255, 255, 255), (0, 0, 0), (255, 225, 0), (230, 20, 20)
-CAPCOL = {"white": (WHITE, BLACK), "yellow": (YELLOW, BLACK), "red": (RED, WHITE)}
+CAPCOL = {"white": (WHITE, BLACK), "yellow": (YELLOW, BLACK), "red": (RED, WHITE),
+          "blue": ((120, 205, 255), BLACK), "pink": ((255, 150, 200), BLACK)}   # 12/21 話す人で字幕の色を分ける
 ROLECOL = {}   # 役名 → 札の色（台本で決める）
 CAT_H, CAT_BOTTOM = 760, 1010
 CROP_BOTTOM = {"meow_gray_white_kitten": 34}   # 12/21：下の黒い帯が字幕の横に線のように出たため

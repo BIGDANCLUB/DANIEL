@@ -9,6 +9,9 @@ for name in sys.argv[1:] or ['mike','emily']:
         import hair
         hair.make(w)
     cam=studio()
-    for r in (0,45,90):
-        view(cam,w.eye[2]*.01-.012,.30,r,y=-.056)
-        render(TMP/f'{name}{r}.jpg',480,480,5)
+    for k,r in enumerate((0,34,90)):
+        portrait(w,cam,k)
+        cam.data.lens*=1.46
+        cam.data.shift_x*=1.46
+        cam.data.shift_y=(w.cams[k,1]-414)/1254*1.46
+        render(TMP/f'{name}{r}.jpg',560,560,5)

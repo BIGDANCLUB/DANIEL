@@ -24,7 +24,8 @@ def reset():
     s.view_settings.view_transform='AgX'
     s.view_settings.look='AgX - Medium High Contrast'
     s.world=bpy.data.worlds.new('Fill')
-    s.world.color=(.48,.52,.61)
+    s.world.use_nodes=True
+    s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.40,.41,.45,1)
     return s
 
 def link(data,name):
@@ -48,9 +49,9 @@ def studio(evening=False):
         d.size=size
         d.color=color
         aim(o,target)
-    area('Window',(-1.7,-2.1,3.45),210,2.2,(1,.8,.63))
-    area('Book light',(2,-2,1.85),100,1.8,(.81,.9,1))
-    area('Edge',(1.15,.95,2.8),195,1.5,(1,.85,.65))
+    area('Window',(-1.7,-2.1,3.45),118,2.4,(1,.96,.92))
+    area('Book light',(2,-2,1.85),74,2.3,(.87,.94,1))
+    area('Edge',(1.15,.95,2.8),140,2,(1,.94,.84))
     if evening:
         area('Sunset',(-1,1,2.4),360,1,(1,.43,.16))
         bpy.context.scene.world.color=(.2,.15,.21)
@@ -188,3 +189,17 @@ class Actor:
         d,i=self.tree.query(np.array(v).reshape(-1,3),k=k)
         w=1/(d**2+.06)
         return (self.w[i]*w[:,:,None]).sum(1)/w.sum(1)[:,None]
+
+class Bundle:
+    """Combine many tapered strokes into one mesh with a shared material."""
+    def __init__(self):
+        self.v=[];self.f=[];self.size=0;self.uv=[]
+    def add(self,v,uv=None,wrap=True):
+        v=np.asarray(v)
+        f=grids(*v.shape[:2],wrap)
+        self.v.append(v.reshape(-1,3))
+        if uv is not None:self.uv.append(uv.reshape(-1,2)[f])
+        self.f.append(f+self.size)
+        self.size+=v.size//3
+    def create(self,label,m,**kw):
+        return geo(label,np.vstack(self.v),np.vstack(self.f),m,np.vstack(self.uv) if self.uv else None,**kw)

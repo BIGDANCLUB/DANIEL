@@ -1,129 +1,161 @@
 from studio import *
+from bake import lo,span,readfit,axes,proj,iris,views
 def features(w):
-    v=w.v
-    fem=w.fem
     if w.main:
-        mix(v,{'head/head-oval':.24 if fem else 0,'head/head-square':0 if fem else .35,
-          'chin/chin-width-incr':0 if fem else .26,'chin/chin-prominent-incr':.14 if fem else .34,
-          'cheek/*-cheek-bones-incr':.32,'cheek/*-cheek-volume-incr':.15 if fem else 0,
-          'eyes/*-eye-scale-incr':.39 if fem else .14,'eyes/*-eye-corner2-up':.18,
-          'nose/nose-scale-horiz-decr':.27 if fem else .07,'nose/nose-point-up':.17 if fem else 0,
-          'nose/nose-scale-vert-decr':.16 if fem else 0,'nose/nose-greek-incr':.15,
-          'mouth/mouth-scale-horiz-incr':.12 if fem else .23,'mouth/mouth-angles-up':.28,
-          'mouth/mouth-upperlip-volume-incr':.36 if fem else .09,
-          'mouth/mouth-lowerlip-volume-incr':.31 if fem else .06,
-          'eyebrows/eyebrows-angle-up':.21})
-        x,y,z=v.T.copy()
-        d=z-w.eye[2]; r=abs(x)
-        front=smooth((-y-6)/6)
-        if fem:
-            v[:,0]*=1-.08*gauss((d+8)/4)
-            v[:,1]+=.58*gauss(x/2)*gauss((d+2)/3.5)*front
-            v[:,2]-=.24*gauss((d+4)/2)*gauss(x/2)*front
-            v[:,1]-=.38*gauss((d+9)/2)*front
-        else:
-            v[:,2]+=.54*gauss((d+7)/3)*front
-            v[:,1]-=.22*gauss((d+8)/3)*front
-        v[:,2]+=gauss((d+10)/5)*front*(.34 if fem else .69)
-        v[:,1]-=.36*gauss((r-4.5)/2.6)*gauss((d+2.3)/2.1)*front
-        v[:,1]+=.19*gauss((r-3)/1.65)*gauss(d/1.1)*front
-        v[:,0]*=1+.07*gauss((d+6)/2.4)*front*gauss(r/4.2)
-        v[:,2]+=(.31 if fem else .21)*gauss((r-2.65)/1.25)*gauss((d+(6 if fem else 7))/1.8)*front
-        v[:,2]+=(.08 if fem else .1)*gauss((r-3.25)/1.45)*gauss((d-.35)/.5)*front
-    w.eye=loc(v,'helper-l-eye')
-    w.tree=cKDTree(v[:N])
+        w.v,w.O,w.cams=readfit(w.name)
+        w.tree=cKDTree(w.v[:N])
+    else:w.O=w.eye*[0,1,1]
+    w.eye=loc(w.v,'helper-l-eye')
+    w.parts={}
+    w.pivots={}
+def portrait(w,cam,k):
+    c=w.cams[k]
+    r=axes(c)
+    cam.data.type='PERSP'
+    cam.data.lens=c[2]*c[-1]*36/1254
+    cam.data.shift_x=(627-c[0])/1254
+    cam.data.shift_y=(c[1]-627)/1254
+    cam.location=(w.O-r[2]*c[-1])*.01
+    cam.rotation_euler=Matrix((r*[ [1],[-1],[-1]]).T).to_euler()
 def skin(w,keep=None):
     v=w.v[:N]
     shade='middleage' if w.name in ('npc_man','npc_woman') else 'young'
     sex='female' if w.fem else 'male'
     path=next((MH/f'skins/{shade}_caucasian_{sex}').glob('*.png'))
-    m=mat('Complexion',(.75,.62,.55) if not w.fem else (1,.77,.66),.5,texture=path,bump=.15)
-    param(m,'Subsurface Weight',.06)
+    m=mat('Complexion',(.71,.55,.48) if not w.fem else (.87,.7,.59),.51,texture=path,bump=.18)
+    param(m,'Subsurface Weight',.055)
     param(m,'Subsurface Scale',.003)
     if keep is None:keep=v[F,2].mean(1)>w.eye[2]-17
     used,f=np.unique(F[keep],return_inverse=True)
-    o=geo('Skin',v[used],f.reshape(-1,4),m,UV.reshape(-1,4,2)[keep],2 if w.main else 1,w.w[used])
-    complexion(w,o,m,used)
+    uv=UV.reshape(-1,4,2)[keep]
+    o=geo('Skin',v[used],f.reshape(-1,4),m,uv,1,w.w[used])
     w.skin=o;w.used=used
+    if not w.main:return o
+    u=o.data.uv_layers.new(name='Portrait')
+    u.data.foreach_set('uv',np.array((uv-lo)/span,'f').ravel())
+    nt=m.node_tree
+    p=nt.nodes.get('Principled BSDF')
+    t=nt.nodes.new('ShaderNodeTexImage')
+    t.extension='CLIP'
+    t.image=bpy.data.images.load(str(TMP/(w.name+'-skin.png')))
+    src=nt.nodes.new('ShaderNodeUVMap')
+    src.uv_map='Portrait'
+    nt.links.new(src.outputs[0],t.inputs[0])
+    mix=nt.nodes.new('ShaderNodeMixRGB')
+    nt.links.new(t.outputs[1],mix.inputs[0])
+    nt.links.new(p.inputs[0].links[0].from_socket,mix.inputs[1])
+    nt.links.new(t.outputs[0],mix.inputs[2])
+    nt.links.new(mix.outputs[0],p.inputs[0])
+    x,y,z=(v[used]-w.O).T
+    shine=.54-.16*gauss(x/2.1)*gauss((z+6.6)/1.1)*smooth(-y)-.095*gauss(x/1.25)*gauss((z+3)/2)-.07*gauss((z-4)/2)
+    o.data.attributes.new('Gloss','FLOAT','POINT').data.foreach_set('value',shine.astype('f'))
+    at=nt.nodes.new('ShaderNodeAttribute');at.attribute_name='Gloss'
+    nt.links.new(at.outputs['Fac'],p.inputs['Roughness'])
     return o
 def details(w):
     v=w.v
-    fem=w.fem
-    for path,label,c in [('eyebrows/eyebrow00'+('3' if fem else '9'),'Brows','674029' if fem else '321f19'),
-                          ('eyelashes/eyelashes0'+'1','Lashes','261414'),
-                          ('teeth/teeth_base','Teeth','fffffa'),('tongue/tongue01','Tongue','a44746')]:
+    paths=[('teeth/teeth_base','Teeth','ffffff'),('tongue/tongue01','Tongue','a44746')]
+    if not w.main:paths+=[('eyebrows/eyebrow009','Brows','49312a')]
+    for path,label,c in paths:
         a,f,uv=proxy(v,path)
-        if label=='Brows':a[:,1]-=.08
-        m=mat(label,c,.5,texture=next((MH/path).glob('*.png')),cut=label in ('Brows','Lashes'))
-        geo(label,a,f,m,uv,1 if w.main else 0)
-    a,f,uv=proxy(v,'eyes/high-poly')
-    m=mat('Iris',(.97,.96,.92),.24,texture=MH/('eyes/materials/green_eye.png' if fem else 'eyes/materials/blue_eye.png'))
-    nt=m.node_tree
-    p=nt.nodes.get('Principled BSDF')
-    nt.links.new(p.inputs['Base Color'].links[0].from_socket,p.inputs['Emission Color'])
-    p.inputs['Emission Strength'].default_value=.095
-    glass=mat('Tear film','ffffff',.09)
+        if label=='Teeth' and w.main:
+            a[:,1]+=(.14 if w.fem else .24)+.51*smooth((abs(a[:,0])-1.3)/.95)
+        m=mat(label,c,.5,texture=next((MH/path).glob('*.png')),cut=label=='Brows')
+        w.parts[label]=geo(label,a,f,m,uv,0)
+    eyes(w)
+    if w.main:whiskers(w)
+def eyes(w):
+    glass=mat('Corneal film','ffffff',.09)
     nt=glass.node_tree
-    p=nt.nodes.get('Principled BSDF')
-    p.inputs['Transmission Weight'].default_value=1
-    p.inputs['IOR'].default_value=1.04
     mix=nt.nodes.new('ShaderNodeMixShader')
     glossy=nt.nodes.new('ShaderNodeBsdfAnisotropic')
-    glossy.inputs['Roughness'].default_value=.09
-    mix.inputs[0].default_value=.055
+    glossy.inputs['Roughness'].default_value=.085
+    mix.inputs[0].default_value=.015
     nt.links.new(nt.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[1])
     nt.links.new(glossy.outputs[0],mix.inputs[2])
     nt.links.new(mix.outputs[0],nt.nodes.get('Material Output').inputs['Surface'])
-    f=np.array(f);uv=uv.reshape(-1,4,2)
-    outer=(uv[:,:,0].mean(1)>.825)&(uv[:,:,1].mean(1)<.18)
-    for sel,label,shader in [(outer,'Cornea',glass),(~outer,'Eyes',m)]:
-        ix,fi=np.unique(f[sel],return_inverse=True)
-        q=a[ix].copy()
-        q[:,2]-=.085 if fem else .21
-        q[:,0]-=.073*np.sign(q[:,0])
-        q[:,1]+=.12
-        o=geo(label,q,fi.reshape(-1,4),shader,uv[sel],1,None)
-        for side,s in [('Left',1),('Right',-1)]:
-            o.vertex_groups.new(name=side+'Eye').add(np.where(q[:,0]*s>0)[0].tolist(),1,'REPLACE')
-
-def field(o,name,a):
-    attr=o.data.attributes.new(name,'FLOAT','POINT')
-    attr.data.foreach_set('value',np.array(a,'f'))
-    nt=o.data.materials[0].node_tree
-    at=nt.nodes.new('ShaderNodeAttribute')
-    at.attribute_name=name
-    return at.outputs['Fac']
-def tint(m,mask,c):
+    m=mat('Iris','ffffff',.53)
+    param(m,'Specular IOR Level',.13)
     nt=m.node_tree
+    at=nt.nodes.new('ShaderNodeVertexColor')
+    at.layer_name='Iris'
     p=nt.nodes.get('Principled BSDF')
-    a=nt.nodes.new('ShaderNodeMixRGB')
-    a.blend_type='MULTIPLY'
-    a.inputs[2].default_value=(*c,1)
-    nt.links.new(mask,a.inputs[0])
-    nt.links.new(p.inputs[0].links[0].from_socket,a.inputs[1])
-    nt.links.new(a.outputs[0],p.inputs[0])
-def complexion(w,o,m,ix):
-    x,y,z=w.v[ix].T
-    r=abs(x); d=z-w.eye[2]; fem=w.fem
-    front=smooth((-y-7)/5)
-    lip=(d+(6.12 if fem else 6.61)-.19*gauss((r-2.6)/1.3))
-    a=smooth((1.32-.22*r-abs(lip))/.32)*smooth((2.9-r)/.65)*front
-    tint(m,field(o,'Lips',a),(1.03,.34,.46) if fem else (.9,.76,.75))
-    cheek=gauss((d+2.5)/2.4)*gauss((r-5)/2)*front
-    tint(m,field(o,'Blush',cheek),(1.15,.63,.63) if fem else (1,.86,.8))
-    nt=m.node_tree
-    p=nt.nodes.get('Principled BSDF')
-    sheen=.54-a*.23-.11*front*(gauss((d-3)/2)+gauss(x/1.4)*gauss((d+2)/2))
-    nt.links.new(field(o,'Sheen',sheen),p.inputs['Roughness'])
+    nt.links.new(at.outputs[0],p.inputs[0])
+    nt.links.new(at.outputs[0],p.inputs['Emission Color'])
+    p.inputs['Emission Strength'].default_value=.08
+    fem=w.fem
+    for side,s in [('Right',-1),('Left',1)]:
+        bone=side+'Eye'
+        if w.main:
+            diameter=1.1*iris[w.name][0][2]/w.cams[0][2]
+            center=w.O+[s*(2.88 if fem else 2.91),1.17,.145 if fem else -.035]
+        else:
+            center=w.eye*[s,1,1]+[0,0,-.07]
+            diameter=1.24
+        w.pivots[bone]=center
+        radius=1.91 if w.main else 1.70
+        ns=88 if w.main else 28
+        theta=np.arange(ns)*2*pi/ns
+        r=np.r_[.0001,.385,.405,.47,.57,.66,.8,.88,.94,1.,1.025,1.16,1.45,1.8,2.05,2.25,2.45,2.6]*diameter/2
+        a=np.r_[np.arcsin(np.minimum(r/radius,.996)),np.linspace(1.42,pi-.002,10)][:,None]
+        x,z=np.sin(a)*np.cos(theta)*radius,np.sin(a)*np.sin(theta)*radius
+        y=-np.cos(a)*radius+.16*s*x
+        q=np.stack([x*(.92 if w.main else 1),y,z],axis=2)
+        t=np.sin(a)*radius*2/diameter
+        rad=np.random.default_rng(133).random(ns)
+        base=np.array([.124,.132,.054] if fem else [.048,.089,.146])
+        colors=base*(.64+rad*1.05)[None,:,None]*(.95-.28*np.sin(theta))[None,:,None]*np.ones_like(q)
+        colors*=np.where(t>.86,.3,1)[:,:,None]
+        colors[t[:,0]<.401]=.001
+        colors[(t[:,0]>1.01)|(a[:,0]>1.2)]=[.31,.29,.255]
+        colors*=np.clip(1-.72*smooth((z+.26)/.65),.25,1)[:,:,None]
+        o=grid('Globe.'+side,q+center,m,bind=bone)
+        attr=o.data.color_attributes.new(name='Iris',type='FLOAT_COLOR',domain='POINT')
+        attr.data.foreach_set('color',np.c_[colors.reshape(-1,3),np.ones(x.size)].astype('f').ravel())
+        if w.main:
+            q[:,:,1]-=.025+.034*gauss(t/.96)
+            light=mat('Window glint','ffffff',.19)
+            param(light,'Emission Color',(1,1,1,1))
+            param(light,'Emission Strength',2.6)
+            ball('Catchlight',center+[-.157,-1.951-.027*s,.165],[.064,.024,.053],light,bone,10)
+            grid('Cornea.' +side,q[:17:2,::2]+center,glass,bind=bone)
+def whiskers(w):
+    from mathutils.bvhtree import BVHTree
+    rng=np.random.default_rng(46)
+    v=w.v-w.O
+    bvh=BVHTree.FromPolygons(v.tolist(),F.tolist())
+    def plant(x,z,dx,dz,r,hair):
+        p,n,_,_=bvh.ray_cast(Vector((x,-12,z)),Vector((0,1,0)))
+        if p is None:return
+        d=np.array((dx,0,dz));d-=np.dot(n,d)*np.array(n)
+        u=np.array(p)+np.array(n)*.024
+        hair.add(sweep(np.array([u,u+d*.5+np.array(n)*.04,u+d])+w.O,[r,r*.83,.001],3))
+    brow=Bundle();lash=Bundle();rim=Bundle()
+    for s in [-1,1]:
+        ctrl=v[[6984,6980,6981,6987]].copy()
+        path=spline(ctrl,450)
+        for j,(x,y,z) in enumerate(path):
+            t=j/len(path)
+            plant(s*x,z+rng.normal(0,(1-t*.66)*(.14 if w.fem else .205)),s*rng.uniform(.11,.36),.22-.39*t,.009 if w.fem else .014,brow)
+        upper=v[[6848,6841,6838,6785,6784,6790,6793,6796,6799,6805]]
+        lower=v[[6852,6857,6834,6831,6828,6825,6820,6814,6805]]
+        border=spline(lower,26)*[s,1,1]+w.O+[0,-.046,.018]
+        rim.add(sweep(border,.035*np.sin(np.linspace(.05,pi-.05,26))**.4,6))
+        path=spline(upper,64)*[s,1,1]+w.O+[0,-.04,.012]
+        lash.add(sweep(path,(.065 if w.fem else .039)*np.sin(np.linspace(.02,pi-.02,64))**.5,6))
+        for j,p in enumerate(path[4:-2]):
+            t=j/60
+            d=(.85 if w.fem else .38)*rng.uniform(.6,1.1)*(.52+t*.62)
+            end=d*np.array([s*(t*.89-.22+rng.normal(0,.13)),-.45,.58+rng.normal(0,.11)])
+            lash.add(sweep(spline([p,p+end*.54+[0,-.08,-.084],p+end],5),np.linspace(.022,.001,5),4))
+    for group,label,col,rough in [(brow,'Brows','72452c' if w.fem else '301d17',.58),(lash,'Lashes','241416',.53),(rim,'Waterline','b26e5f',.23)]:
+        w.parts[label]=group.create(label,mat(label,col,rough))
     if w.name=='mike':
-        beard=smooth((-d-5.2+1.6*gauss((r-6)/1.7)+1.5*gauss(r/2))/1.7)*smooth((d+13.8)/2)*smooth((-y-2)/4)*(1-a)
-        noise=nt.nodes.get('Noise Texture')
-        ramp=nt.nodes.new('ShaderNodeValToRGB')
-        for e,t,c in zip(ramp.color_ramp.elements,[.43,.57],[.18,.86]):
-            e.position=t;e.color=(c,c,c,1)
-        nt.links.new(noise.outputs[0],ramp.inputs[0])
-        mult=nt.nodes.new('ShaderNodeMath')
-        mult.operation='MULTIPLY'
-        nt.links.new(field(o,'Beard',beard),mult.inputs[0])
-        nt.links.new(ramp.outputs[0],mult.inputs[1])
-        tint(m,mult.outputs[0],(.07,.115,.17))
+        beard=Bundle()
+        for _ in range(4600):
+            x=rng.uniform(-6.4,6.4);z=rng.uniform(-11.5,-4.2)
+            if -z<7.6-3.2*gauss((abs(x)-6.5)/1.6)-2.8*gauss(x/2.4):continue
+            if abs(x)<3.35 and abs(z+6.6)<1.1-.13*abs(x):continue
+            if (x/6.5)**2+((z+5)/6.5)**2>1:continue
+            plant(x,z,.045*x/3+rng.normal(0,.06),rng.uniform(-.19,-.06),rng.uniform(.005,.014),beard)
+        w.parts['Stubble']=beard.create('Stubble',mat('Chestnut','392419',.62))

@@ -12,13 +12,22 @@ def contours(n):
         h=HEIGHT[n]
         px=np.ptp(y)/h
         cx=(x.max()+x.min())/2 if angle in (0,180) else x[y<y.min()+15*px].mean()
-        v=body(n)[:N]
+        cache=TMP/(n+"fit.npz")
+        v=np.load(cache)["v"][:N] if cache.exists() else body(n)[:N]
         r=np.radians(angle)
         xx=v[:,0]*np.cos(r)-v[:,1]*np.sin(r)
         if angle in (45,90): cx-=xx[v[:,2]>h-15].mean()*px
         pts=np.stack([cx+px*xx,y.max()-v[:,2]*px],1).round().astype('int32')
         b=np.zeros_like(a)
         for p in pts[F]:cv2.fillConvexPoly(b,p,1)
+        # Cross-correlate the complete masks for horizontal registration.
+        # Vertical and scale come from the soles and crown.
+        if angle in (45,90):
+            r=cv2.matchTemplate(np.pad(a,((0,0),(260,260))),b,cv2.TM_CCORR)
+            dx=int(r.argmax()-260)
+            b=cv2.warpAffine(b,np.float32([[1,0,dx],[0,1,0]]),a.shape[::-1])
+            print(n,angle,dx,(a&b).sum()/(a|b).sum())
+            data.append(f'|{n}|IoU {angle}°|水平 {dx:+d}px|—|{(a&b).sum()/(a|b).sum():.3f}|—|')
         line=np.zeros_like(a)
         cv2.drawContours(line,cv2.findContours(b,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0],-1,255,6,cv2.LINE_AA)
         alpha=.78*line[:,:,None]/255

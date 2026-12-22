@@ -53,7 +53,17 @@ struct Export: GLB {
             eating.local[leg.knee]=thigh.inverse()*shin;
             eating.local[leg.ankle]=shin.inverse()*rot(0,3.85*sign);
         }
-        eating.fk();
+        // Match the axial roll transfer made in pack.cjs before computing
+        // the skinned pose and its elbow and shoulder correctives.
+        for(auto p:{&driver,&eating}){
+            for(auto arm:{rig.left,rig.right}){
+                auto &u=p->local[arm.arm];
+                Q t=Q::axis(X,2.*(p==&driver?.71:.745)*atan2(u.x,u.w)/rad);
+                p->local[arm.elbow]=t*p->local[arm.elbow];
+                u=u*t.inverse();
+            }
+            p->fk();
+        }
     }
     string morphs(int id,int mat,Mesh&m){
         auto normals=poseNormals(*this,id,mat,m);

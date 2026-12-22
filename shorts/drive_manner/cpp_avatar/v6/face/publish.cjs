@@ -9,7 +9,7 @@ process.chdir(__dirname)
 const draft='.tmp/draft/',name='minase_v6_face.vrm'
 const stage=f=>draft+f
 const evidence=['measurements','checks','schema_vrm','validator','films','benchmark']
-const boards=['ratio','face','eye_shape','parts','video','expressions','films']
+const boards=['ratio','face','eye_shape','parts','video','expressions','films','blends','mixes','depth','lights','hair']
 const release=Number(process.argv[2])
 const notes=process.argv[3]
 assert.ok(Number.isInteger(release)&&release>=2&&notes,'Use node publish.cjs <edition> "<changes>"')

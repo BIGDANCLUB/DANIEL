@@ -140,6 +140,24 @@ function stand(g) {
   const deg=Math.PI/180
   const q=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x*deg,y*deg,z*deg,'YXZ'))
   for(const [label,take] of Object.entries(g.extras.minasePerformance.takes)) {
+    if(label==='Drive'||label==='Itadakimasu'){
+      // Transfer part of the axial twist out of the shoulder. The lower
+      // arm compensates in place, retaining wrist and fingertip paths.
+      for(const side of ['left','right']){
+        const a=take.tracks.find(([k])=>k===side+'UpperArm')
+        const b=take.tracks.find(([k])=>k===side+'LowerArm')
+        const upper=[],lower=[],frames=Math.max(a[1].length,b[1].length)
+        for(let i=0;i<frames;i+=4){
+          const read=([,data])=>new T.Quaternion().fromArray(data,data.length===4?0:i)
+          const u=read(a),l=read(b)
+          const f=label==='Drive'?.71:.745
+          const t=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),2*f*Math.atan2(u.x,u.w))
+          lower.push(...l.premultiply(t).toArray())
+          upper.push(...u.multiply(t.invert()).toArray())
+        }
+        a[1]=upper;b[1]=lower
+      }
+    }
     if(!['Vowels','Waiting','CallStaff','Turn','RaiseHand','Notice','Itadakimasu'].includes(label))continue
     for(const [s,side] of [[1,'left'],[-1,'right']]) {
       const set=(key,rot)=>{
@@ -193,8 +211,8 @@ function stand(g) {
       }
       set('LowerArm',q(0,-17*s,4.8*s))
       set('Hand',q(0,0,-2.25*s))
-      set('ThumbMetacarpal',q(-11,24*s,10*s))
-      set('ThumbProximal',q(0,6*s,-1*s))
+      set('ThumbMetacarpal',q(-11,10.5*s,6*s))
+      set('ThumbProximal',q(0,3*s,-2*s))
       for(const [i,n] of ['Index','Middle','Ring','Little'].entries()){
         set(n+'Proximal',q(0,(1.5-i)*2.15*s,-s*(3.7+i*1.7)))
         set(n+'Intermediate',q(0,0,-s*(10.5+i*1.65)))

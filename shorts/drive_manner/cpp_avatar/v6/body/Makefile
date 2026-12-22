@@ -22,3 +22,20 @@ out/minase_v6_body.vrm: .tmp/build pack.cjs $(INPUT) $(DATA) | out
 .PHONY: scan
 scan: model .tmp/scan
 	node motion.cjs
+
+# Reuse the local, installed Three/VRM stack and the film timing data.
+stage: .tmp/films.ready
+.tmp/films.ready: stage.py ../../../dm003/film/edit.py ../../../dm006/film/edit.py | .tmp
+	python3 -B stage.py
+	touch $@
+compare: model
+	node render.cjs sheet body
+check: model .tmp/scan
+	node validate.cjs
+	node render.cjs check body
+	node motion.cjs
+	node render.cjs fit body
+films: model stage
+	node render.cjs films body
+time: model stage
+	node render.cjs time body 9

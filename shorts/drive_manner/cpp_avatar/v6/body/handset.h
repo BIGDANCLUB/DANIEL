@@ -40,30 +40,42 @@ struct Handset {
                       array<double,4>{12.45,2.,-8.64,-17.31}[i],smooth(.08,.93,t));
         // A sloping row of metacarpals. The long index runs up the
         // device. The shorter little finger hooks at the bottom corner.
-        double level=array<double,4>{7.4,-7.1,-21.3,-34.7}[i];
-        double arc=array<double,4>{18.1,10.5,7.9,5.1}[i];
-        double stop=array<double,4>{32.1,25.9,27.5,35.5}[i];
-        vector<V> path{{6.+2.4*i,0,-18.85},{17.1+i*2.,0,-16.8},{28.5+i*1.6,0,-14.27},
-            {39.6+i*.48,0,-12.88},{47.,0,-6.6},{48.4,0,3.2},{44.4,0,11.6},{stop,0,11.8}};
-        if(i==1){path[5].x+=.71;path[6].x-=4.5;path[6].z+=2.7;path[7].z+=.5;}
-        if(i==2){path[6].x-=2.8;path[6].z+=1.5;path[7].z-=.06;}
-        if(i==3){path[4].x-=.7;path[5].x-=1.12;path[6].z+=.12;}
-        if(i==0){path[5].x+=.79;path[6].x+=.4;path[6].z+=.6;}
-        V d=unit(spline(path,t+.0001)-spline(path,t-.0001));
-        V point=spline(path,t)+V{-d.z,0,d.x}*((v.y-cy)*1.58)+Y*((v.z-cz)*1.56);
-        double tip=array<double,4>{3.2,4.,5.7,9.7}[i];
-        point.y+=level+arc*(1-sq(1.-min(1.,1.76*t)))-tip*smooth(.53,1.,t);
-        if(point.x<43.){
-            if(t>.57)point.z=max(point.z,7.39);
-            if(t<.55)point.z=min(point.z,-9.55);
+        double level=array<double,4>{6.7,-7.9,-22.2,-35.2}[i];
+        double arc=array<double,4>{26.1,17.1,11.9,7.4}[i];
+        double stop=array<double,4>{32.1,24.4,25.9,34.1}[i];
+        // Develop the phone cross section into a straight strip, then
+        // rewrap it by distance. A minimum turning radius leaves space
+        // on the inside of the bent knuckle for the fingertip volume.
+        double begin=5.3+2.3*i,cx=39.5,cz0=4.38;
+        double rad=array<double,4>{9.58,9.79,9.38,8.64}[i];
+        double span=(cx-begin)+pi*rad+2*cz0+(cx-stop);
+        double s=t*span-(cx-begin);
+        double radius=rad-(v.y-cy)*1.55;
+        V point{};
+        if(s<0){
+            double f=-s/(cx-begin);
+            point={cx+s,0,-cz0-radius-4.78*f*f};
+        }else if(s<pi*.5*rad){
+            double a=s/rad;
+            point={cx+radius*sin(a),0,-cz0-radius*cos(a)};
+        }else if(s<pi*.5*rad+2*cz0){
+            point={cx+radius,0,-cz0+s-pi*.5*rad};
+        }else if(s<pi*rad+2*cz0){
+            double a=(s-2*cz0)/rad;
+            point={cx+radius*sin(a),0,cz0-radius*cos(a)};
+        }else{
+            double f=s-pi*rad-2*cz0;
+            point={cx-f,0,cz0+radius-1.65*smooth(0.,cx-stop,f)};
         }
+        double tip=array<double,4>{4.5,5.6,6.8,10.4}[i];
+        point.y=(v.z-cz)*1.59+level+arc*(1-sq(1.-min(1.,1.56*t)))-tip*smooth(.59,1.,t);
         return point;
     }
     V oppose(V v)const{
         const V axis=unit({38,21,21}),across=unit(cross(Z,axis)),n=cross(axis,across);
         double l=dot(v,axis);
-        const static vector<V> path{{-44,-30,-16.5},{-47.5,-16.,-12.3},{-48.8,-2,-7.4},
-            {-48.8,10.6,-.5},{-46.1,21.4,9.1},{-38.6,28.7,14.7},{-28.6,34.1,12.5}};
+        const static vector<V> path{{-43.2,-29.4,-16.8},{-47.1,-12.,-12.9},{-48.6,5.,-8.1},
+            {-48.7,19.4,-2.4},{-46.65,30.8,7.3},{-40.9,37.4,14.7},{-30.7,41.8,13.8}};
         double t=sat((l-12)/55.35);
         V d=unit(spline(path,t+.0001)-spline(path,t-.0001));
         V out=unit(cross(d,Y+X*.14));
@@ -98,7 +110,7 @@ struct Handset {
         // Distribute the compression over the thenar pad and distal palm.
         double sweep=smooth(-4.,50.,v.x);
         desired.x-=(13.8+.11*v.z)*sweep;
-        desired.y+=19.9*sweep+1.45*bell(v.x,35.,18.);
+        desired.y+=18.1*sweep+1.45*bell(v.x,35.,18.);
         double arch=bell(v.x,30.,18.)*bell(v.z,.0,14.8);
         desired.z-=7.4*smooth(1.,22.,v.x)*(.42+.57*smooth(-15.,10.,v.z));
         desired.z-=4.92*arch+1.7*bell(v.x,49.,4.)*cos(v.z*.66);

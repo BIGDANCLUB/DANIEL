@@ -1,0 +1,44 @@
+export TMPDIR := $(CURDIR)/.tmp
+export XDG_CACHE_HOME := $(CURDIR)/.tmp/cache
+export OPENBLAS_NUM_THREADS := 1
+export OMP_NUM_THREADS := 1
+export PYTHONDONTWRITEBYTECODE := 1
+export LP_NUM_THREADS := 2
+BODY := ../body
+HEAD := ../face/out/minase_v6_face.vrm
+MODEL := out/minase_v6.vrm
+BINARY := out/minase_v6.glb
+BODY_SRC := $(wildcard $(BODY)/*.h $(BODY)/*.cpp ../../v3/*.h)
+DATA := $(wildcard ../base_cc0/*.obj ../base_cc0/*.mh* ../base_cc0/targets/*.target)
+.PHONY: all model compare check films time video scan stage
+all: model
+model: $(MODEL) $(BINARY)
+.tmp out:
+	mkdir -p $@
+$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs | .tmp out
+	$(MAKE) -C $(BODY) .tmp/build
+	node assemble.cjs
+	node seam.cjs
+$(BINARY): $(MODEL) animation.cjs
+	node animation.cjs
+scan: $(MODEL)
+	$(MAKE) -C $(BODY) .tmp/scan
+	cd $(BODY) && MODEL=../merge/$(MODEL) HAIR=1 REPORTS=../merge/out node motion.cjs
+check: model scan
+	node seam.cjs
+	node $(BODY)/validate.cjs $(MODEL)
+	node $(BODY)/validate.cjs $(BINARY)
+	node $(BODY)/render.cjs check v6
+	node $(BODY)/render.cjs check glb
+	node $(BODY)/render.cjs fit v6
+compare: model
+	node $(BODY)/render.cjs sheet v6 overview face body hands shoulder seated lower moves expressions light
+stage:
+	$(MAKE) -C $(BODY) stage
+films: model stage
+	node $(BODY)/render.cjs films v6
+time: model stage
+	node $(BODY)/render.cjs time v6 9
+video: model
+	node spin.cjs body
+	node spin.cjs face

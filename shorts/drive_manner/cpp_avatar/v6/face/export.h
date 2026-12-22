@@ -8,6 +8,21 @@ namespace atelier::face {
 struct Writer : v5::Writer {
     // Vertex layout follows v3/glb.h. The C++ skin is also the authoritative
     // source for the shared boundary, including the row's exact float values.
+    // Like closedSmile, happy and smilingEyes already shut both lids.
+    // Avoid adding a second complete blink or vowel on top of that pose.
+    // Only the expression objects are changed. VRMC_vrm.meta is retained.
+    string faceJSON(int thumb) const {
+        string json=avatarJSON(thumb);
+        for (string key:{"happy","smilingEyes"}) {
+            string tag="\""+key+"\":{";
+            auto pos=json.find(tag);
+            if(pos==string::npos) throw runtime_error("Missing "+key);
+            string option=R"("overrideBlink":"blend",)";
+            if(key=="happy") option+=R"("overrideMouth":"blend",)";
+            json.insert(pos+tag.size(),option);
+        }
+        return json;
+    }
     void geometry(){
         for(auto &part:parts){
             JsonList primitives;
@@ -101,7 +116,7 @@ struct Writer : v5::Writer {
         ostringstream s;
         s << R"({"asset":{"version":"2.0","generator":"Minase Atelier / C++17 v6 face"},)"
              R"("extensionsUsed":["KHR_materials_unlit","VRMC_materials_mtoon","VRMC_vrm","VRMC_springBone"],)"
-             R"("extensions":{)" << avatarJSON(thumb) << "," << avatar.springs(rig)
+             R"("extensions":{)" << faceJSON(thumb) << "," << avatar.springs(rig)
           << R"(},"extras":{"minasePerformance":)" << vrmTakes << "},"
           << R"("scene":0,"scenes":[{"name":"Minase","nodes":)" << roots.str() << R"(}],"nodes":)"
           << nodes.str() << R"(,"meshes":)" << meshes.str() << R"(,"skins":)" << skins.str()

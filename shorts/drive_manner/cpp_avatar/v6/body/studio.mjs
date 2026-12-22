@@ -62,9 +62,34 @@ function pose(key,o) {
   root.updateMatrixWorld(true)
   return root
 }
+// Orthographic studio sweep in camera space. Keep the comparison boards
+// on plain paper, and add contact shadows for standing movie frames only.
+const sweep=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+  depthTest:false,depthWrite:false,
+  uniforms:{baseLine:{value:0},body:{value:0},bearing:{value:0}},
+  vertexShader:"varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.9999,1.);}",
+  fragmentShader:`varying vec2 coord;
+    uniform float baseLine,body,bearing;
+    void main(){
+      vec3 low=vec3(.862,.857,.888),high=vec3(.969,.960,.947);
+      vec3 col=mix(low,high,smoothstep(-.08,.72,coord.y));
+      col+=.034*exp(-dot(coord-.5,coord-.5)*5.);
+      vec2 d=vec2(coord.x-.5,coord.y-baseLine);
+      float halfGap=.052*cos(bearing);
+      d.x+=.017*sin(bearing);
+      col-=body*(.097*exp(-d.x*d.x*30.-d.y*d.y*1485.)+
+        .117*exp(-pow(abs(abs(d.x)-abs(halfGap)),2.)*320.-d.y*d.y*11000.));
+      gl_FragColor=vec4(col,1.);
+    }`
+}))
+sweep.frustumCulled=false;sweep.renderOrder=-100;scene.add(sweep)
 export function draw(key,o={}) {
   const {w=720,h=1040,x=0,y=511,z=0,span=1070,yaw=0,pitch=0,light='paper',bg=0xf6f5f3,roll=0}=o
   const root=pose(key,o)
+  sweep.visible=!!o.stage
+  sweep.material.uniforms.body.value=span>1000?1:0
+  sweep.material.uniforms.baseLine.value=(y+.5*span-1014.74)/span
+  sweep.material.uniforms.bearing.value=rad*yaw
   referenceLight(sun,sky,light,yaw)
   const height=S*span/2,width=height*w/h
   const cam=new T.OrthographicCamera(-width,width,height,-height,o.cut?1.45-o.cut*S:.005,20)
@@ -85,8 +110,28 @@ export function draw(key,o={}) {
 }
 export function still(key,o={}){return draw(key,o).toDataURL(o.png?'image/png':'image/jpeg',.965)}
 export function check(key) {
-  const {actor,root,info}=pool[key]
+  const {actor,root,info,asset,mixer}=pool[key]
   const frames={}
+  if(!actor){
+    for(const clip of asset.animations){
+      mixer.stopAllAction()
+      const action=mixer.clipAction(clip)
+      action.setLoop(T.LoopOnce,1)
+      action.clampWhenFinished=true
+      action.reset().play()
+      const end=Math.round(clip.duration*30)
+      for(let i=0;i<=end;i++){
+        mixer.setTime(i/30)
+        root.updateMatrixWorld(true)
+        root.traverse(o=>{
+          if(!o.matrixWorld.elements.every(Number.isFinite)||o.morphTargetInfluences?.some(v=>!Number.isFinite(v)))throw Error(clip.name+' '+o.name)
+        })
+      }
+      frames[clip.name]=end+1
+    }
+    draw(key,{w:400,h:680,take:'Drive'})
+    return {...info,frames,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
+  }
   for(const [take,d] of Object.entries(actor.takes)){
     for(let i=0;i<=d.frames;i++){
       actor.seek(take,i/actor.fps)
@@ -121,7 +166,9 @@ function phonePose(root){
 export async function sheet(name,key,opts={}){
   const s=await import('./sheets.mjs')
   await open('v5');await open(key)
-  return s[name](draw,key,opts)
+  if(name in s)return s[name](draw,key,opts)
+  const gallery=await import('../merge/gallery.mjs')
+  return gallery[name](draw,key,opts)
 }
 // Contact diagnostics use the actual skinned vertices after the film's
 // reach() override, in the coordinate system of the handset, in mm.
@@ -167,4 +214,15 @@ export function fit(key){
   const group=belt({driver_hip:root.getObjectByName('hips').getWorldPosition(V()).toArray()},false)
   const webbing=belts(root,group,true)
   return {phoneBox,wheelFit,webbing}
+}
+// A proof pose may include prop IK (e.g. the DM-006 handset). Record the raw
+// joint transforms so the same intersection test can be run on those poses.
+export function record(key,options) {
+  const root=pose(key,options)
+  let bones
+  root.traverse(o=>{if(o.isSkinnedMesh&&!bones)bones=o.skeleton.bones})
+  const tracks=[['@hips',bones[0].position.toArray()]]
+  bones.forEach(b=>tracks.push([b.name,b.quaternion.toArray()]))
+  for(const n of ['seatDrape','wheelGrip','spoonHold'])tracks.push(['$'+n,[pool[key].vrm.expressionManager.getValue(n)||0]])
+  return {tracks}
 }

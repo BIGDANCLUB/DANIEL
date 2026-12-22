@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdlib>
 #include <cstdint>
 #include <fstream>
 #include <iomanip>
@@ -154,9 +155,11 @@ bool intersects(const Face&a,const Face&b,Point&location){
 struct Hits{
     const Skin&a;const Skin&b;
     int count=0;
+    bool trace=false;
     Box location{},bindA{},bindB{};
     void test(int i=0,int j=0){
         auto &s=a.bvh[i],&t=b.bvh[j];
+        if(&a==&b&&s.begin>=t.end)return;
         if(!s.box.touches(t.box))return;
         if(!s.leaf()&&(s.size()>=t.size()||t.leaf())){
             test(s.left,j);test(s.right,j);return;
@@ -166,10 +169,17 @@ struct Hits{
             auto&tri=a.faces[k];
             if(!a.areas[k].touches(t.box))continue;
             for(int h=t.begin;h<t.end;h++){
+                if(&a==&b&&h<=k)continue;
                 if(!a.areas[k].touches(b.areas[h]))continue;
                 auto&other=b.faces[h];
                 Point where{};
                 if(!intersects(Face(tri,a),Face(other,b),where))continue;
+                if(trace){
+                    cerr<<where.x<<" "<<where.y<<" "<<where.z;
+                    for(auto pt:{tri.center(a.neutral).drawing(),other.center(b.neutral).drawing()})
+                        cerr<<" "<<pt.x<<" "<<pt.y<<" "<<pt.z;
+                    cerr<<"\n";
+                }
                 location.expand(where);
                 for(auto n:tri.v)bindA.expand(a.neutral[n].drawing());
                 for(auto n:other.v)bindB.expand(b.neutral[n].drawing());
@@ -199,11 +209,20 @@ int main(int argc,char**argv){
     dataIn.open(argv[1],ios::binary);
     unsigned count=integer(),joints=integer(),poses=integer();
     vector<Skin> parts(count);
+    const int self=getenv("SELF")?atoi(getenv("SELF")):0;
     cout<<fixed<<setprecision(3);
     for(unsigned i=0;i<poses;i++){
         float morph[3];input(morph,3);
         auto matrices=arrayOf<Matrix>(joints);
         for(auto&m:parts)m.deform(matrices,morph);
+        if(self){
+            for(unsigned a=0;a<count;a++)if(parts[a].part==self){
+                Hits hits{parts[a],parts[a]};
+                hits.trace=getenv("TRACE_HITS")!=nullptr;
+                hits.test();hits.emit(i,a,a);
+            }
+            continue;
+        }
         for(unsigned a=0;a<count;a++)for(unsigned b=a+1;b<count;b++)if(compare(parts[a].part,parts[b].part)){
             Hits hits{parts[a],parts[b]};hits.test();hits.emit(i,a,b);
         }

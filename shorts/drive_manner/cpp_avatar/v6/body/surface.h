@@ -23,6 +23,7 @@ struct Surface {
         }
         subdivide();
         levelShoulders();
+        armpit();
         updateNormals();
     }
     void subdivide(){
@@ -92,6 +93,38 @@ struct Surface {
                 changes.push_back(blendSample(points[i],avg,amount[i]));
             }
             int k=0;for(int i:region)points[i]=move(changes[k++]);
+        }
+    }
+    // Let the medial fold move in ahead of the underside of the deltoid
+    // as the arm comes down. Otherwise the two arcs invert at adduction.
+    void armpit(){
+        for(auto &v:points){
+            V p=v.p;
+            double x=abs(p.x),y=p.y;
+            if(x<57||x>139||y>280||y<205)continue;
+            double medial=bell(x,76.,10.7)*smooth(228.,251.,y)*smooth(62.,74.,x);
+            v.w=blended(v.w,{{side(sgn(p.x)).arm,1}},.247*medial);
+            v.p.y-=3.67*bell(x,97.,12.)*smooth(220.,237.,y);
+        }
+        // Redistribute the densely folded loops of the axilla. Smooth the
+        // skinning field with the geometry to avoid hard bands in T and FK.
+        vector<vector<int>> adjacent(points.size());
+        for(auto q:faces)for(int j=0;j<4;j++)adjacent[q[j]].push_back(q[(j+1)%4]);
+        vector<pair<int,double>> active;
+        for(int i=0;i<int(points.size());i++){
+            auto v=points[i].p;
+            double f=bell(abs(v.x),84.1,12.8)*bell(v.y,236.,18.2)*smooth(-13.,10.,v.z);
+            if(f>.003&&!adjacent[i].empty())active.emplace_back(i,.68*f);
+        }
+        for(int step=0;step<8;step++){
+            vector<Sample> relaxed;
+            for(auto [i,f]:active){
+                Sample avg;
+                for(int j:adjacent[i])avg.add(points[j],1./adjacent[i].size());
+                relaxed.push_back(blendSample(points[i],avg,f));
+            }
+            size_t k=0;
+            for(auto [i,f]:active)points[i]=move(relaxed[k++]);
         }
     }
     void updateNormals(){

@@ -36,9 +36,24 @@ export function board(width,height){
   return {canvas,box,label,place,title,jpg:()=>canvas.toDataURL('image/jpeg',.953)}
 }
 export async function filmSheet(results,images,key){
-  const w=352,h=626,g=14,x0=32,top=114,row=h+90
+  const w=352,h=626,g=14,x0=32,top=key==="v6"?435:114,row=h+90
   const {box,label,place,title,jpg}=board(2*x0+4*(w*2+g)-g,top+row*4+10)
   title('水無瀬　 車内のカット', 'DM-003   /   DM-006       •       左   v5 r3       右   '+(key==='body'?'v6  体':'v6'))
+  if(key==='v6'){
+    const refs=[['m6_17',[130,22,424,444]],['m3_20',[35,0,560,586]],['m2_01',[110,48,422,442]]]
+    const sum=results.reduce((s,r)=>s+r.crossings,0)
+    for(const [i,[name,crop]]of refs.entries()){
+      const ref=await picture('/art/minase_ref/frames/'+name+'.jpg')
+      const x=32+i*302
+      place(ref,x,112,280,293,crop)
+      box(x+8,366,124,31,'#262439')
+      label('見本  '+name,x+16,382,20,'white')
+    }
+    box(944,112,1890,293,'#f7f5f5')
+    label('車内の照明と表情',980,178,36)
+    label('各場面の左は v5 r3、右は同じコマの v6。画角と照明、字幕は本編と共通です。',980,249,28)
+    label('16 コマの肩・腰ベルトと縁の交差　'+sum+' 件',980,338,30,'#952340')
+  }
   for(const [i,r]of results.entries()){
     const x=x0+(i%4)*(w*2+g),y=top+row*Math.floor(i/4)
     label(r.id+'    '+String(r.frame).padStart(4,'0')+'  f',x,y+22,22,'#922640')
@@ -58,7 +73,7 @@ export async function filmSheet(results,images,key){
 function legend(k){
   return k==='body'?'v6  体':k==='v5'?'v5  r3':k==='ref'?'見本':'v6'
 }
-function comparison(cols,rows,w,h,names,keys,heading,sub){
+export function comparison(cols,rows,w,h,names,keys,heading,sub){
   const pad=32,margin=122,top=158,gap=8,gutter=12
   const b=board(2*pad+margin+cols*w+gap*(cols-1),top+rows*h+(rows-1)*gutter+pad)
   b.title(heading,sub)

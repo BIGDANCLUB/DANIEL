@@ -72,12 +72,12 @@ struct Eye {
         // The canthi meet the same points in every pose. Independently
         // shaped arcs keep the upper lid level across the iris and give
         // the lower lid a soft, almost straight central segment.
-        static const Curve upper{{0.,106.72},{.03125,105.32},{.122,103.59},
+        static const Curve upper{{0.,106.72},{.03125,105.13},{.122,103.37},
             {.25,102.27},{.38,101.592},{.494,101.335},{.63,101.563},
-            {.757,102.21},{.884,103.68},{.967,105.67},{1.,outerCorner}};
-        static const Curve lower{{0.,106.72},{.03125,108.16},{.119,110.19},
+            {.757,102.26},{.884,103.65},{.967,105.53},{1.,outerCorner}};
+        static const Curve lower{{0.,106.72},{.03125,108.25},{.119,110.27},
             {.276,112.21},{.422,112.841},{.528,112.91},{.678,112.69},
-            {.81,111.92},{.918,110.49},{.976,108.89},{1.,outerCorner}};
+            {.81,111.88},{.918,110.67},{.976,109.29},{1.,outerCorner}};
         double line=mix(106.72,outerCorner,t);
         double arch=pow(max(0.,4*t*(1-t)),.84);
         if(shut(k)){
@@ -103,12 +103,18 @@ struct Eye {
     }
     void sclera()const{
         grid(detail,36,16,[&](double t,double v){
-            double y=mix(95.7,118.,v);
+            // Conform the hidden edge to the widest aperture, bringing
+            // it back underneath the outer corner. A rectangular cap
+            // can otherwise cross the cheek below the temporal canthus.
+            double top=edge(t,true,"scream")-.84;
+            double bottom=edge(t,false,"scream")+.91;
+            double y=mix(top,bottom,v);
+            double inset=.317*smooth(.361,.5,abs(v-.5));
             // A short fade into the inner and outer tear ducts.
             V c=mix(rgb(0xf6e4df),rgb(0xd49c91),.866*pow(abs(2*t-1.),3.2));
             c=mix(c,rgb(0x896d84),.48*smooth(108.,99.5,y));
             c=mix(c,rgb(0xeecac8),.32*smooth(110.5,115.5,y));
-            return Pt(onEye(x(t),y,0.),c);
+            return Pt(onEye(x(t),y,-inset),c);
         },s);
     }
     void iris(int mat)const{
@@ -176,7 +182,7 @@ struct Eye {
             return Pt(onEye(x(t),y,.427),white,t,v);
         },s,keys);
         // One continuous line with a long taper at the inner corner and
-        // a very small upsweep at the tail. Unlike a tube it has a soft,
+        // a gently drooping tail at the outer corner. Unlike a tube it has a soft,
         // warm edge and no repeating cylinders above the iris.
         poseGrid(detail,52,6,[&](double u,double v,const string &k){
             double t=min(1.,u*52./48.);
@@ -184,15 +190,15 @@ struct Eye {
             double w=.067+2.36*pow(sin(.846*pi*t),.821)*(.633+.587*t)+.417*bell(t,.846,.169);
             w*=(shut(k)?.84:1.)*pow(1.-.999*wing,.936);
             double y=edge(t,true,k)+w*(v-.784)+.117*bell(t,.128,.103);
-            y+=wing*(shut(k)?.062:.412)-.752*wing*wing;
+            y+=wing*(shut(k)?.09:.814)-.253*wing*wing;
             double h=pow(max(0.,sin(pi*t)),.53);
             double curl=shut(k)?.12:.34;
             double innerRamp=smooth(0.,.291,t);
             double under=.851+.168*h;
             double outDepth=1.287+h*(.234+curl*pow(v,2))+.28*smooth(.74,1.,t);
             V p=onEye(x(t),y,mix(under,outDepth,innerRamp));
-            p.x+=s*1.891*wing;
-            p.z-=1.99*wing+.46*wing*wing;
+            p.x+=s*1.742*wing;
+            p.z-=1.69*wing+.39*wing*wing;
             V c=mix(rgb(0x291523),rgb(0x743938),.82*bell(v,.062,.249));
             c=mix(c,rgb(0xc38374),.78*smooth(.134,0.,t));
             c+=V{28,17,19}*bell(v,.31,.226)*bell(t,.645,.21);
@@ -201,8 +207,8 @@ struct Eye {
         // The two shorter lashes grow from within the liner and share the
         // root tangent. Their tips turn outwards rather than standing up.
         struct Flick {double root,length,rise,weight,curl;};
-        for(Flick f:vector<Flick>{{.919,3.13,-.83,.977,1.91},
-                                   {.812,2.82,-1.14,.881,1.77},{.72,2.14,-1.38,.61,1.68}}){
+        for(Flick f:vector<Flick>{{.912,2.71,-.56,.967,1.93},
+                                   {.811,2.56,-.92,.841,1.79},{.72,2.14,-1.38,.61,1.68}}){
             poseGrid(detail,12,2,[&](double u,double v,const string &k){
                 double dx=f.length,dy=f.rise+(shut(k)?1.56:0.);
                 double t=f.root;
@@ -251,7 +257,7 @@ struct Eye {
         poseGrid(detail,24,4,[&](double u,double v,const string &k){
             double t=.26+.599*u;
             double y=edge(t,false,k)-(.05+1.26*(1.-v))*sin(pi*u);
-            double z=k=="sad"?1.38:-1.93;
+            double z=k=="sad"?1.38:shut(k)?-6.55:-1.93;
             V c=mix(rgb(0x9e9fb6),rgb(0xfffdf8),smooth(.1,.86,v));
             return Pt(onEye(x(t),y,z),c);
         },s,keys);

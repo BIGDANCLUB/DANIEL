@@ -30,7 +30,15 @@ const server = http.createServer((req,res)=>{
   const mime = {js:'text/javascript',mjs:'text/javascript',png:'image/png',jpg:'image/jpeg',json:'application/json'}
   res.setHeader('Content-Type',mime[p.split('.').at(-1)] || 'application/octet-stream')
   // Expose the studio's own canvas for measurements and lossless board assembly.
-  if (p==='cpp_avatar/v5/studio.mjs') return res.end(fs.readFileSync(file,'utf8')+'\nexport {draw, models, renderer}\n')
+  if (p==='cpp_avatar/v5/studio.mjs') {
+    let studio=fs.readFileSync(file,'utf8')
+    if(mode==='matrix'){
+      const anchor='  pose(key, options)\n'
+      if(!studio.includes(anchor))throw Error('Missing pose in the studio')
+      studio=studio.replace(anchor,anchor+'  if (options.afterPose) options.afterPose(models[key])\n')
+    }
+    return res.end(studio+'\nexport {draw, models, renderer, camera}\n')
+  }
   fs.createReadStream(file).on('error',fail).pipe(res)
 })
 const binary = (file,data) => {

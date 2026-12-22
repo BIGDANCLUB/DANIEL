@@ -68,11 +68,13 @@ async function turntable(angles,only) {
   return {jpg:g.jpg()}
 }
 export function tasks(mode,argv) {
+  if(mode==='matrix')return ['blends','mixes','lights','hair','depth'].filter(k=>!argv.length||argv.includes(k)).map(type=>({name:'compare_'+type,type,detail:true}))
   if(mode==='review')return [{name:'review',type:'turn',temp:true,only:true,angles:argv.length?argv.map(Number).filter(Number.isFinite):[0,45,90]}]
   const jobs=[{name:'compare_ratio',type:'ratio'},{name:'compare_eye_shape',type:'eyes'},{name:'compare_face',type:'turn',angles:directions},{name:'compare_video',type:'video'},{name:'compare_parts',type:'parts'},{name:'compare_expressions',type:'expressions'}]
   return argv.length?jobs.filter(j=>argv.includes(j.type)):jobs
 }
 export async function build(job) {
+  if(job.detail)return (await import('./tests.mjs')).matrix(job.type,{board,headings,strip,pic,open,load,source})
   if(job.type==='turn')return turntable(job.angles,job.only)
   if(job.type==='ratio')return ratios()
   if(job.type==='eyes')return eyes()
@@ -90,7 +92,7 @@ async function measure(key) {
   const {asset,root}=models[key]
   const n=12,w=150*n,h=174*n
   const original=[],inks=new Map()
-  let eyeY=0,eyeX=0,diameter=0,vertical=0
+  let eyeY=0,eyeX=0,diameter=0,vertical=0,aperture=0
   root.traverse(o=>{
     if(!o.isSkinnedMesh)return
     original.push([o,o.material,o.visible])
@@ -98,6 +100,16 @@ async function measure(key) {
     const id=parseInt(asset.parser.json.meshes[asset.parser.associations.get(o).meshes].name)
     if(m.name==='Minase | lid shadow'||m.name==='Minase | jaw outline'){o.visible=false;return}
     let col=(id===1||id>=20)?0xffff00:id<=7?0xff0000:0
+    if(id===20){
+      const xyz=o.geometry.attributes.position
+      let inside=1,outside=0
+      for(let i=0;i<xyz.count;i++){
+        const x=Math.abs(xyz.getX(i))
+        inside=Math.min(inside,x)
+        outside=Math.max(outside,x)
+      }
+      aperture=Math.max(aperture,(outside-inside)*1006/1.68)
+    }
     if(id===21) {
       col=0xffffff
       const b=o.geometry.attributes.position
@@ -160,7 +172,7 @@ async function measure(key) {
   return {key,scale:n,top:fix(top/n),chin:fix((chin+1)/n),eyeY:fix(eyeY/n),
       H:fix(H/n),W:fix(W/n),F:fix(F/n),mouthLevelWidth:fix(M/n),D:fix(D/n),gap:fix(gap/n),iris:fix(diameter/n),irisHeight:fix(vertical/n),
       headRatio:fix(H/W,4),lowerRatio:fix(D/F,4),eyeRatio:fix(gap/W,5),
-      upperCover:fix(.5+(median(starts)-eyeY)/vertical,3)}
+      scleraSpan:fix(aperture),irisToSpan:fix(diameter/n/aperture,4),upperCover:fix(.5+(median(starts)-eyeY)/vertical,3)}
 }
 async function ratios() {
   const w=703,h=861,gap=16,x0=30,H=773
@@ -203,6 +215,7 @@ async function ratios() {
   g.text(42,1506,'第1版からの変化　　口の高さの頬幅 '+signed(mouth)+'　　 目の開き '+signed(opening)+'　　 上まぶたが虹彩を隠す割合 '+(100*v6.upperCover).toFixed(1)+' %',27,green,700)
   g.text(42,1562,'目の開きは左右の虹彩中央で測定。頭高は赤の目印の間。m6_17 は首の傾きがあるため、測定には数ピクセルの幅があります。',21,navy)
   return {jpg:g.jpg(),metrics:{v5,v6,reference:ref,baseline,
+    trial9ScleraSpan:26.04,eyeWidthChangeVsTrial9Pct:+(100*(v6.scleraSpan/26.04-1)).toFixed(2),
     eyeOpeningChangeVsEdition1Pct:+opening.toFixed(2),mouthLevelWidthChangePct:+mouth.toFixed(2),
     relativeReductionPct:+relative.toFixed(2),absoluteReductionPct:+(100*(1-v6.gap/v5.gap)).toFixed(2)}}
 }

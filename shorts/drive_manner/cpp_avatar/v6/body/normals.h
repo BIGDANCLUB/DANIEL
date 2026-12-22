@@ -79,7 +79,7 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
     auto calculate=[&](const string &name,const Pose&pose){
         const bool seat=name=="seatDrape";
         vector<V> points(count),original(count);
-        vector<double> mask(count),smoothFactor(count);
+        vector<double> mask(count),smoothFactor(count),socket(count);
         for(unsigned i=0;i<count;i++){
             auto &a=m.pts[i];
             V v=a.p;
@@ -90,15 +90,27 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                 Contact c(v,binds[i]);
                 double t=c.v.x;
                 bool active=name=="wheelGrip"||(seat&&v.x>0)||(!seat&&v.x<0&&c.digit==4);
-                if(!seat&&abs(abs(v.x)-pivot(side(1).elbow).x)<44){
+                if(!seat&&abs(v.x)>58&&abs(v.x)<138&&v.y<276){
+                    double f=smooth(59.,73.,abs(v.x))*smooth(133.,99.,abs(v.x))
+                        *smooth(191.,223.,v.y)*smooth(259.,246.,v.y)
+                        *smooth(-1.,-12.,opening(v))*(.27+.73*smooth(-29.,9.,v.z));
+                    socket[i]=.49*f;
+                    mask[i]=f;
+                }else if(!seat&&abs(abs(v.x)-pivot(side(1).elbow).x)<44){
                     mask[i]=smooth(44.,32.,abs(abs(v.x)-pivot(side(1).elbow).x));
                     smoothFactor[i]=.087*mask[i];
+                }else if(t>0&&v.x<0&&name=="spoonHold"){
+                    mask[i]=smooth(0.,12.,t);
+                    socket[i]=.65*bell(t,21.5,13.)*smooth(-9.,8.,v.z)+.24*bell(t,72,6.4);
                 }else if(active){
                     mask[i]=smooth(-3.,12.,t);
                     if(name=="wheelGrip"){
                         mask[i]=smooth(-35.,-18.,t);
+                        socket[i]=.467*bell(t,36.,8.3)*bell(v.y,236.,7.4)*bell(v.z,6.,8.1);
                         smoothFactor[i]=(.29*bell(t,-1,24)+.18*bell(t,44,14))*mask[i];
                     }else if(seat){
+                        socket[i]=.59*bell(t,36.,10.6)*bell(v.z,7.4,10.)*bell(v.y,237.,11.);
+                        socket[i]+=.34*bell(t,11.,9.2)*smooth(-10.,1.,v.z);
                         double thumb=smooth(.03,.69,c.fingerWeight)*(c.digit==4?1.:0.);
                         smoothFactor[i]=(.49*thumb*bell(t,25,13)+.31*bell(t,12.,13.))*mask[i];
                     }
@@ -106,8 +118,11 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
             }else if(id==16)mask[i]=1;
             else mask[i]=smooth(790.,758.,v.y);
         }
-        if(id==8)graph.relax(points,smoothFactor,3);
-        if(id==8&&seat)for(unsigned i=0;i<count;i++)if(smoothFactor[i]>.01){
+        if(id==8){
+            graph.relax(points,smoothFactor,3);
+            graph.relax(points,socket,14);
+        }
+        if(id==8&&seat)for(unsigned i=0;i<count;i++)if(smoothFactor[i]>.01||socket[i]>.015){
             // Tangential relaxation can shorten a chord through the casing.
             // Project the thenar pad onto a gently rounded safety envelope.
             V p=phone.local(points[i]);

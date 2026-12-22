@@ -49,6 +49,10 @@ function motion(file,options={}){
       primitiveList.push({part,index:i,p,indices,targets,material})
     }
   })
+  if(process.env.PROPS){
+    const propPoses=JSON.parse(fs.readFileSync(process.env.PROPS))
+    for(const [name,t]of Object.entries(propPoses))if(!options.only||options.only.includes(name))poses.push({name,t,i:0})
+  }
   for(const [name,t]of Object.entries(motions)){
     if(options.only&&!options.only.includes(name))continue
     const frames=options.fast?[0,Math.floor(.25*t.frames),Math.floor(.54*t.frames),Math.floor(.77*t.frames),t.frames]:Array.from({length:t.frames+1},(_,i)=>i)
@@ -117,8 +121,8 @@ function motion(file,options={}){
     }
   }
   const info={samples:poses.length,counts,coordinates:'v3 drawing units, hip at (0,438,4)',parts:primitiveList.map(({part,index,material})=>[part+'.'+index,material]),hits}
-  const out=options.out||path.join(__dirname,'out')
-  fs.writeFileSync(path.join(out,options.fast||options.only?'scan_preview.json':'motion.json'),JSON.stringify(info,null,2)+'\n')
+  const out=process.env.SELF?tmp:options.out||path.join(__dirname,'out')
+  fs.writeFileSync(path.join(out,process.env.SELF?'self'+process.env.SELF+'.json':options.fast||options.only?'scan_preview.json':'motion.json'),JSON.stringify(info,null,2)+'\n')
   console.log(poses.length,'poses tested')
   for(const [pair,table]of Object.entries(hits))console.log(pair,Object.entries(table).map(([k,r])=>k+' '+r.frames+'x'+r.peak+'@'+r.at).join(', '))
   return info

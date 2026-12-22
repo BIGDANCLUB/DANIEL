@@ -9,7 +9,7 @@ export LP_NUM_THREADS := 2
 # All subprocesses, including Chromium, inherit this CPU set.
 CPUS ?= 2,3
 RUN = taskset -c $(CPUS)
-.PHONY: model quick proof check compare films bench all
+.PHONY: model quick proof check compare films bench matrix all
 model: out/minase_v6_face.vrm
 .tmp out .tmp/draft:
 	mkdir -p .tmp/cache .tmp/draft out
@@ -25,6 +25,8 @@ proof: model
 	$(RUN) node render.cjs proof '$(VIEWS)'
 check: model
 	$(RUN) node render.cjs check
+matrix: model
+	$(RUN) node render.cjs matrix $(ARGS)
 compare: model
 	$(RUN) node render.cjs compare
 .tmp/staged: stage.py | .tmp

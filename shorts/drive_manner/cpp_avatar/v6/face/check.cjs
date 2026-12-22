@@ -73,7 +73,11 @@ module.exports=async function(env){
     assert.deepEqual(Object.keys(e).sort(),Object.keys(original).sort())
     for(const [k,value] of Object.entries(e)){
       keys.push(k)
-      for(const p of ['overrideBlink','overrideMouth','overrideLookAt','isBinary'])assert.equal(value[p],original[k][p])
+      for(const p of ['overrideBlink','overrideMouth','overrideLookAt','isBinary']){
+        const closes=p==='overrideBlink'&&['happy','smilingEyes'].includes(k)
+        const opens=p==='overrideMouth'&&k==='happy'
+        assert.equal(value[p],closes||opens?'blend':original[k][p],k+'.'+p)
+      }
       for(const bind of value.morphTargetBinds){
         const mesh=y.meshes[y.nodes[bind.node].mesh]
         const target=mesh.extras.targetNames[bind.index]

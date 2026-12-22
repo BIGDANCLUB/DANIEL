@@ -11,7 +11,7 @@ namespace atelier::face {
 constexpr int inner=10, eyeN=32, outside=12, halfN=inner+eyeN+outside;
 constexpr int mouthN=18, cheekN=32;
 constexpr int upperRows=14, lowerRows=11, lipRows=14;
-constexpr double inEye=11.12,outEye=37.16,outerCorner=107.28;
+constexpr double inEye=11.89,outEye=36.09,outerCorner=107.63;
 constexpr double browY=88.5, orbitalFloor=121.6, lipStart=126.4, lipCenter=137.4, lipEnd=151.6;
 constexpr double chin=155.75;
 constexpr double throat=164.115+.020*1006/1.68;
@@ -23,12 +23,12 @@ const V skinBase=rgb(0xf4d9cb);
 const Profile cranium{
     {17., .04, -5., -5.1},{20.,18.,14.,-25.},{29.,32.3,35.,-41.8},{42.,43.7,48.2,-53.7},
     {56.,49.83,54.34,-60.7},{72.,52.29,56.52,-63.14},{83.,52.46,55.73,-62.24},
-    {91.,52.21,54.23,-60.1},{99.,51.87,52.68,-57.73},{105.,51.35,52.05,-55.1},
-    {111.,50.36,52.43,-51.37},{117.,48.38,53.19,-46.86},{122.,45.91,53.83,-40.82},
-    {127.,42.50,54.07,-34.21},{131.,38.97,54.30,-28.43},{135.,34.86,54.47,-21.62},
-    {139.,30.23,54.01,-14.34},{143.,25.14,51.72,-6.2},{147.,19.39,50.31,3.7},
-    {150.,14.24,50.1,12.45},{152.5,9.39,49.72,21.38},{154.1,5.98,49.08,30.91},
-    {155.1,3.38,47.97,37.59},{155.53,1.88,46.32,40.89},{155.70,.86,45.24,42.72},
+    {91.,52.21,54.23,-60.1},{99.,51.87,52.68,-57.73},{105.,51.23,52.05,-55.1},
+    {111.,49.91,52.43,-51.37},{117.,47.03,53.19,-46.86},{122.,43.94,53.83,-40.82},
+    {127.,41.37,54.07,-34.21},{131.,38.76,54.30,-28.43},{135.,34.96,54.47,-21.62},
+    {139.,29.96,54.01,-14.34},{143.,24.38,51.72,-6.2},{147.,17.78,50.31,3.7},
+    {150.,12.28,50.1,12.45},{152.5,7.96,49.72,21.38},{154.1,4.89,49.08,30.91},
+    {155.1,2.72,47.97,37.59},{155.53,1.43,46.32,40.89},{155.70,.661,45.24,42.72},
     {chin,0.,44.1,44.1}
 };
 double equator(double y) {
@@ -181,7 +181,7 @@ V moveJaw(V p,const string &key) {
 // Parameterisation of the face outside the active cavities.
 double eyeColumn(double i,double y) {
     double w=cranium.w(y);
-    double scale=min(1.,w/47.7);
+    double scale=min(1.,w/42.7);
     if(i<=inner)return inEye*scale*i/inner;
     if(i<=inner+eyeN)return mix(inEye,outEye,(i-inner)/eyeN)*scale;
     double phi=asin(outEye*scale/w);
@@ -215,7 +215,7 @@ const vector<double> yTable=[]{
 }();
 constexpr int backN=18,auralN=6;
 const int earFirst=lower_bound(yTable.begin(),yTable.end(),95.)-yTable.begin();
-const int earLast=lower_bound(yTable.begin(),yTable.end(),127.93)-yTable.begin();
+const int earLast=lower_bound(yTable.begin(),yTable.end(),121.89)-yTable.begin();
 V rear(int s,double col,double y){
     double a=.5*pi*(1.+col/backN),m=equator(y);
     return {s*cranium.w(y)*sin(a),y,m+(m-cranium.b(y))*cos(a)};
@@ -289,6 +289,13 @@ void makeFace(){
             width=max(width,.194*front);
             recess*=1.-front;
             if (u>1.)width*=smooth(1.41,1.17,u);
+            // All wedges meet the very same point at the pole.
+            // Finite differences on the collapsed quads have no unique
+            // tangent there. Give the last ring a common lower normal.
+            if (y>153.81) {
+                V pole=unit({-.151*a.p.x,-1.,-.078*(a.p.z-44.1)});
+                a.n=unit(mix(a.n,pole,smooth(153.81,155.68,y)));
+            }
             a.p-=a.n*width+Z*recess;
         }
         size_t keep=first;
@@ -309,7 +316,9 @@ void makeFace(){
         p.z-=pow(cos(a),1.47)*(.21+5.63*smooth(153.5,141.,y));
         // Never let the auxiliary screen-space outline enter the mouth
         // cavity, even for DM-006's additive raw-mesh speech weights.
-        p.z-=11.4*smooth(22.4,12.1,abs(p.x))*smooth(120.,128.,y)*smooth(154.6,147.,y);
+        double hollow=11.4*smooth(22.4,12.1,abs(p.x))*smooth(120.,128.,y)*smooth(154.6,147.,y);
+        p.z-=hollow*pow(cos(a),1.57);
+        p.x*=1.-.095*smooth(133.,145.,y)*smooth(154.3,148.9,y);
         return Pt(p,rgb(0x77433d));
     });
     for(auto &pt:parts.back().primitives.at(guide).pts)

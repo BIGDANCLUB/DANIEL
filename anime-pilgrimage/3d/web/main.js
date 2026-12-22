@@ -248,7 +248,7 @@ function buildSea() {
         vec3 N = normalize(vec3(-g.x, 1.0, -g.y)); float nv = max(dot(N, V), 0.03), fres = 0.02 + 0.98 * pow(1.0 - nv, 5.0) / (1.0 + 14.0 * rough);
         vec3 R = reflect(-V, N); R.y = abs(R.y) + sqrt(rough) * 0.55; vec3 skyc = skyBase(normalize(R)) * 0.88;
         vec3 Hh = normalize(V + SUN); float nh = max(dot(N, Hh), 0.0), nh2 = nh * nh, m2 = rough * 2.0, D = exp((nh2 - 1.0) / (m2 * nh2)) / (3.14159 * m2 * nh2 * nh2);
-        float F = 0.02 + 0.98 * pow(1.0 - max(dot(Hh, V), 0.0), 5.0); vec3 spec = uSunC * min(D * F / (4.0 * max(nv, 0.12)), 14.0);
+        float F = 0.02 + 0.98 * pow(1.0 - max(dot(Hh, V), 0.0), 5.0); vec3 spec = uSunC * min(D * F / (4.0 * max(nv, 0.12)), 14.0); spec = spec / (1.0 + 0.22 * dot(spec, vec3(0.333)));
         vec2 suv = (p - uShoreRect.xy) / (uShoreRect.zw - uShoreRect.xy); float sd = uShoreMax;
         if (suv.x > 0.0 && suv.x < 1.0 && suv.y > 0.0 && suv.y < 1.0) sd = texture2D(uShore, vec2(suv.x, 1.0 - suv.y)).r * uShoreMax;
         vec3 deep = vec3(0.006, 0.040, 0.066), shal = vec3(0.030, 0.150, 0.150); vec3 body = mix(shal, deep, smoothstep(20.0, 330.0, sd)) * (1.0 + 1.6 * max(g.y, 0.0));
@@ -328,7 +328,7 @@ function buildRail(pieces) {
   railMat = mk(0xffc400, 1.0, 1.4, 11);
 }
 
-let train;
+let train, gates = [];                  // gates: the crossing with its booms up, and with its booms down
 // adopt a hand-made model: shared curvature/shader patch + shadows
 function adopt(obj) {
   const seen = new Set();
@@ -389,7 +389,7 @@ function buildModels(sites) {
   const GYM = { roof: { roughness: 0.38, metalness: 0.35 }, glass: slots.glass, wall: { roughness: 0.85 }, frame: slots.frame };
   gym.traverse(m => { if (m.isMesh) m.material = patch(std({ vertexColors: true, ...(GYM[m.userData.slot] || GYM.roof) }), { vary: m.userData.slot === 'roof' }); }); gym.position.set(g.x, base, g.z); scene.add(gym);
   const y0 = enoden.at(enoden.nearest(CROSSING.x, CROSSING.z)).y, groundAt = (x, z) => groundHeight(CROSSING.x + x, CROSSING.z + z) - y0;
-  const c = adopt(buildCrossing(groundAt)); c.position.set(CROSSING.x, y0 + 0.05, CROSSING.z); scene.add(c); detail.push(c);
+  const c = new THREE.Group(); gates = [false, true].map(closed => { const k = adopt(buildCrossing(groundAt, closed)); c.add(k); return k; }); c.position.set(CROSSING.x, y0 + 0.05, CROSSING.z); scene.add(c); detail.push(c);
   const st = street; st.traverse(m => { if (m.isMesh && slots[m.userData.slot]) { m.material = material(m.userData.slot); m.castShadow = m.receiveShadow = true; } }); st.position.copy(c.position); scene.add(st); detail.push(st);
 }
 
@@ -482,6 +482,7 @@ window.renderAt = t => {
   for (const m of [railMat, railOutline]) { m.uniforms.uWidth.value = w; m.uniforms.uTime.value = t; m.uniforms.uOpacity.value = f0.rail; }
   railMat.visible = railOutline.visible = f0.rail > 0.01;
   for (const o of detail) o.visible = dist < 2500; if (cars) cars.group.visible = dist < 2500;
+  gates.forEach((g, i) => { g.visible = i === (f0.train != null ? 1 : 0); });
   train.visible = f0.train != null && dist < 4000; if (f0.train != null) placeTrain(f0.train); placeCars(t);
   ring.visible = !!f0.ring; if (f0.ring) { ring.position.set(f0.ring.x, f0.ring.y + 1.5, f0.ring.z); ring.scale.setScalar(f0.ring.r); ring.material.opacity = f0.ring.alpha; }
   drawShadows(focus, dist, cp);

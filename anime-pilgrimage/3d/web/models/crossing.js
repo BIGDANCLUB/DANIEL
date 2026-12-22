@@ -234,7 +234,8 @@ function trackSurfaces() {
   };
 }
 
-export function buildCrossing(groundAt = () => 0) {
+// closed: booms lowered across the road and the red lamps lit (a train is near)
+export function buildCrossing(groundAt = () => 0, closed = false) {
   const group = new THREE.Group();
   group.name = 'Kamakura-Koko-Mae level crossing';
   const {tri,finish}=batches(group,trackSurfaces(),c=>{
@@ -523,7 +524,7 @@ export function buildCrossing(groundAt = () => 0) {
       box(0,2.67,.085,1.02,.095,.116,iron);
       for (const lamp of sides) {
         const q = d => p(lamp*.292,2.67,d);
-        const lens=tint('Lens',0xb43533);
+        const lens=tint('Lens',closed ? 0xc8322c : 0x5c1f1e);
         rod(q(-.035),q(.18),.154,ink,16,.201);
         rod(q(.155),q(.227),.243,ink,24);
         rod(q(.214),q(.264),.162,iron,20,.152);
@@ -578,7 +579,7 @@ export function buildCrossing(groundAt = () => 0) {
       }
       for (let j=0;j<4;j++)
         beam(q(-.123,.406+j*.067,.215),q(.123,.406+j*.067,.215),.03,.066,iron,front);
-      const boom = t => q(-side*.17*t,1.04+.985*t,.261);
+      const boom = t => closed ? q(-side*.94*t,1.04+.012*t,.261) : q(-side*.16*t,1.04+.926*t,.261);
       beam(boom(-.49),boom(-.09),.196,.11,iron,front);
       rod(boom(-.12),boom(4.56),.048,stripes(15),10,.031);
       rod(boom(4.53),boom(4.68),.039,0xe85332);

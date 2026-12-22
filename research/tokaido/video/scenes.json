@@ -1,0 +1,761 @@
+{
+ "fps": 60,
+ "width": 1920,
+ "height": 1080,
+ "line_gap": 0.45,
+ "scenes": [
+  {
+   "id": "opening",
+   "kind": "overview",
+   "title": "東海道線 東京〜熱海 伸びた駅・減った駅 2001→2024",
+   "lines": [
+    "0-1",
+    "0-2",
+    "0-3",
+    "0-4"
+   ],
+   "lead": 0.2,
+   "tail": 0.4,
+   "mood": "neutral",
+   "stations": [
+    "熱海",
+    "辻堂"
+   ]
+  },
+  {
+   "id": "defs",
+   "kind": "panels",
+   "title": "乗車人員の数え方",
+   "lines": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4",
+    "1-5"
+   ],
+   "lead": 0.4,
+   "tail": 0.5,
+   "mood": "neutral",
+   "stations": [
+    "横浜",
+    "根府川"
+   ]
+  },
+  {
+   "id": "scale",
+   "kind": "scale",
+   "title": "20駅の規模",
+   "lines": [
+    "SC-1",
+    "SC-2",
+    "SC-3",
+    "SC-4"
+   ],
+   "lead": 0.5,
+   "tail": 0.45,
+   "mood": "neutral",
+   "stations": [
+    "東京",
+    "早川",
+    "新橋",
+    "品川",
+    "川崎",
+    "横浜"
+   ],
+   "from": 2024,
+   "to": 2024
+  },
+  {
+   "id": "p1_replay",
+   "kind": "replay",
+   "title": "第1部 2001年度→2012年度",
+   "lines": [
+    "P1-1",
+    "P1-2",
+    "P1-3"
+   ],
+   "lead": 0.8,
+   "tail": 0.5,
+   "mood": "neutral",
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_table",
+   "kind": "table",
+   "title": "2001→2012 駅別の増減",
+   "lines": [
+    "P1-4",
+    "P1-4b"
+   ],
+   "lead": 0.5,
+   "tail": 0.6,
+   "mood": "neutral",
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_shinagawa",
+   "kind": "station",
+   "title": "品川 +28.1%",
+   "lines": [
+    "S1-1",
+    "S1-2",
+    "S1-3",
+    "S1-4",
+    "S1-5"
+   ],
+   "lead": 1.0,
+   "tail": 0.5,
+   "mood": "growth",
+   "stations": [
+    "品川"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_tsujido",
+   "kind": "station",
+   "title": "辻堂 +21%",
+   "lines": [
+    "TJ-0",
+    "TJ-1",
+    "TJ-2",
+    "TJ-3",
+    "TJ-4",
+    "TJ-4b",
+    "TJ-5",
+    "TJ-6",
+    "TJ-6b",
+    "TJ-6c",
+    "TJ-7"
+   ],
+   "lead": 1.0,
+   "tail": 0.5,
+   "mood": "growth",
+   "stations": [
+    "辻堂"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_kawasaki",
+   "kind": "station",
+   "title": "川崎 +19.5%",
+   "lines": [
+    "KW-0",
+    "KW-1",
+    "KW-2",
+    "KW-3",
+    "KW-4",
+    "KW-5",
+    "KW-6"
+   ],
+   "lead": 0.9,
+   "tail": 0.5,
+   "mood": "growth",
+   "stations": [
+    "川崎"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_tokyo",
+   "kind": "station",
+   "title": "東京 +9%",
+   "lines": [
+    "T1-1",
+    "T1-2",
+    "T1-3"
+   ],
+   "lead": 0.9,
+   "tail": 0.45,
+   "mood": "growth",
+   "stations": [
+    "東京"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_shimbashi",
+   "kind": "station",
+   "title": "新橋 +11%",
+   "lines": [
+    "T1-4",
+    "T1-5"
+   ],
+   "lead": 0.8,
+   "tail": 0.45,
+   "mood": "growth",
+   "stations": [
+    "新橋"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_yokohama",
+   "kind": "station",
+   "title": "横浜 +5%",
+   "lines": [
+    "Y1-1",
+    "Y1-2",
+    "Y1-3",
+    "Y1-4"
+   ],
+   "lead": 0.9,
+   "tail": 0.5,
+   "mood": "neutral",
+   "stations": [
+    "横浜"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_ofuna",
+   "kind": "station",
+   "title": "大船 +13.8%",
+   "lines": [
+    "SN-1",
+    "SN-1b"
+   ],
+   "lead": 0.8,
+   "tail": 0.4,
+   "mood": "growth",
+   "stations": [
+    "大船"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_fujisawa",
+   "kind": "station",
+   "title": "藤沢 +13.1%",
+   "lines": [
+    "SN-2"
+   ],
+   "lead": 0.8,
+   "tail": 0.4,
+   "mood": "growth",
+   "stations": [
+    "藤沢"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_totsuka",
+   "kind": "station",
+   "title": "戸塚 +9.7%",
+   "lines": [
+    "SN-2b",
+    "SN-2c"
+   ],
+   "lead": 0.8,
+   "tail": 0.4,
+   "mood": "growth",
+   "stations": [
+    "戸塚"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_shonan",
+   "kind": "overview",
+   "title": "湘南新宿ライン 2001年12月〜",
+   "lines": [
+    "SN-3",
+    "SN-4",
+    "SN-5"
+   ],
+   "lead": 0.5,
+   "tail": 0.45,
+   "mood": "growth",
+   "stations": [
+    "戸塚",
+    "大船",
+    "藤沢"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_mid",
+   "kind": "overview",
+   "title": "茅ケ崎・平塚・大磯",
+   "lines": [
+    "MD-1",
+    "MD-2",
+    "MD-3"
+   ],
+   "lead": 0.5,
+   "tail": 0.4,
+   "mood": "neutral",
+   "stations": [
+    "茅ケ崎",
+    "平塚",
+    "大磯"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_odawara",
+   "kind": "station",
+   "title": "小田原 +6.8%",
+   "lines": [
+    "OD-1",
+    "OD-2",
+    "OD-3",
+    "OD-4"
+   ],
+   "lead": 0.9,
+   "tail": 0.45,
+   "mood": "growth",
+   "stations": [
+    "小田原",
+    "鴨宮"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p1_west",
+   "kind": "overview",
+   "title": "平塚より西 減った6駅",
+   "lines": [
+    "W1-1",
+    "W1-1b",
+    "W1-1c",
+    "W1-2",
+    "W1-2b",
+    "W1-3",
+    "W1-4"
+   ],
+   "lead": 0.5,
+   "tail": 0.5,
+   "mood": "decline",
+   "stations": [
+    "二宮",
+    "国府津",
+    "早川",
+    "真鶴",
+    "湯河原",
+    "熱海"
+   ],
+   "from": 2001,
+   "to": 2012
+  },
+  {
+   "id": "p2_replay",
+   "kind": "replay",
+   "title": "第2部 2012年度→2024年度",
+   "lines": [
+    "P2-1",
+    "P2-1b",
+    "P2-2",
+    "P2-3",
+    "P2-4"
+   ],
+   "lead": 1.0,
+   "tail": 0.5,
+   "mood": "neutral",
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_atami",
+   "kind": "station",
+   "title": "熱海 +25.7%",
+   "lines": [
+    "AT-0",
+    "AT-1",
+    "AT-2",
+    "AT-3",
+    "AT-4",
+    "AT-5",
+    "AT-6",
+    "AT-6b",
+    "AT-6c",
+    "AT-6d",
+    "AT-7",
+    "AT-8",
+    "AT-9"
+   ],
+   "lead": 1.0,
+   "tail": 0.5,
+   "mood": "growth",
+   "stations": [
+    "熱海"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_tokyo",
+   "kind": "station",
+   "title": "東京 +8%",
+   "lines": [
+    "TO-1",
+    "TO-2",
+    "TO-2b",
+    "TO-2c",
+    "TO-3",
+    "TO-4",
+    "TO-5"
+   ],
+   "lead": 0.9,
+   "tail": 0.5,
+   "mood": "growth",
+   "stations": [
+    "東京"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_yokohama",
+   "kind": "station",
+   "title": "横浜 −6.9%",
+   "lines": [
+    "YK-1",
+    "YK-2",
+    "YK-3",
+    "YK-4",
+    "YK-5",
+    "YK-6",
+    "YK-6b",
+    "YK-7"
+   ],
+   "lead": 0.9,
+   "tail": 0.5,
+   "mood": "decline",
+   "stations": [
+    "横浜"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_kawasaki",
+   "kind": "station",
+   "title": "川崎 +3.3%",
+   "lines": [
+    "KT-1",
+    "KT-2",
+    "KT-2b",
+    "KT-2c",
+    "KT-3"
+   ],
+   "lead": 0.9,
+   "tail": 0.45,
+   "mood": "growth",
+   "stations": [
+    "川崎"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_tsujido",
+   "kind": "station",
+   "title": "辻堂 +3.6%",
+   "lines": [
+    "KT-4",
+    "KT-4b",
+    "KT-5"
+   ],
+   "lead": 0.8,
+   "tail": 0.45,
+   "mood": "growth",
+   "stations": [
+    "辻堂"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_shinagawa",
+   "kind": "station",
+   "title": "品川 −12.7%",
+   "lines": [
+    "SG-1",
+    "SG-2",
+    "SG-3"
+   ],
+   "lead": 0.9,
+   "tail": 0.45,
+   "mood": "decline",
+   "stations": [
+    "品川"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_shimbashi",
+   "kind": "station",
+   "title": "新橋 −7.6%",
+   "lines": [
+    "SG-4",
+    "SG-4b",
+    "SG-5"
+   ],
+   "lead": 0.8,
+   "tail": 0.45,
+   "mood": "decline",
+   "stations": [
+    "新橋"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_shonan",
+   "kind": "overview",
+   "title": "戸塚・大船・藤沢 2012→2024",
+   "lines": [
+    "S2-1",
+    "S2-2",
+    "S2-3"
+   ],
+   "lead": 0.5,
+   "tail": 0.4,
+   "mood": "decline",
+   "stations": [
+    "戸塚",
+    "大船",
+    "藤沢"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_fujisawa",
+   "kind": "station",
+   "title": "藤沢 −1.2%",
+   "lines": [
+    "S2-4",
+    "S2-5"
+   ],
+   "lead": 0.8,
+   "tail": 0.45,
+   "mood": "neutral",
+   "stations": [
+    "藤沢"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_hiratsuka",
+   "kind": "station",
+   "title": "平塚 −6.6%",
+   "lines": [
+    "M2-1",
+    "M2-2",
+    "M2-3",
+    "M2-4"
+   ],
+   "lead": 0.9,
+   "tail": 0.45,
+   "mood": "decline",
+   "stations": [
+    "平塚",
+    "茅ケ崎"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_odawara",
+   "kind": "station",
+   "title": "小田原 −6.7%",
+   "lines": [
+    "O2-1",
+    "O2-2",
+    "O2-3",
+    "O2-4"
+   ],
+   "lead": 0.9,
+   "tail": 0.45,
+   "mood": "decline",
+   "stations": [
+    "小田原",
+    "鴨宮",
+    "早川"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_recovery",
+   "kind": "recovery",
+   "title": "2020年度の落ち込み方",
+   "lines": [
+    "RC-1",
+    "RC-2",
+    "RC-3",
+    "RC-4",
+    "RC-5",
+    "RC-6",
+    "RC-7"
+   ],
+   "lead": 0.5,
+   "tail": 0.5,
+   "mood": "neutral",
+   "stations": [
+    "東京",
+    "品川",
+    "藤沢",
+    "辻堂",
+    "茅ケ崎",
+    "平塚",
+    "鴨宮",
+    "二宮",
+    "熱海"
+   ],
+   "from": 2019,
+   "to": 2024
+  },
+  {
+   "id": "p2_west",
+   "kind": "overview",
+   "title": "西の小さな駅 2012→2024",
+   "lines": [
+    "W2-1",
+    "W2-2",
+    "W2-2b",
+    "W2-3",
+    "W2-3b",
+    "W2-4"
+   ],
+   "lead": 0.5,
+   "tail": 0.45,
+   "mood": "decline",
+   "stations": [
+    "真鶴",
+    "国府津",
+    "二宮",
+    "湯河原"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_yugawara",
+   "kind": "overview",
+   "title": "湯河原と熱海 隣どうしの駅",
+   "lines": [
+    "W2-5",
+    "W2-6"
+   ],
+   "lead": 0.5,
+   "tail": 0.5,
+   "mood": "neutral",
+   "stations": [
+    "湯河原",
+    "熱海"
+   ],
+   "from": 2012,
+   "to": 2024
+  },
+  {
+   "id": "p2_teiki",
+   "kind": "overview",
+   "title": "定期と定期外 2019→2024",
+   "lines": [
+    "TE-1",
+    "TE-2",
+    "TE-3",
+    "TE-4"
+   ],
+   "lead": 0.5,
+   "tail": 0.7,
+   "mood": "decline",
+   "from": 2019,
+   "to": 2024
+  },
+  {
+   "id": "ranking",
+   "kind": "ranking",
+   "title": "総括 2001年度→2024年度",
+   "lines": [
+    "R-1",
+    "R-2",
+    "R-3",
+    "R-3b",
+    "R-3c",
+    "R-3d",
+    "R-3e",
+    "R-3f",
+    "R-4",
+    "R-4b",
+    "R-5",
+    "R-5b",
+    "R-6",
+    "R-6b"
+   ],
+   "lead": 0.6,
+   "tail": 0.9,
+   "mood": "finale",
+   "from": 2001,
+   "to": 2024,
+   "gap_before": {
+    "R-4": 0.8,
+    "R-6": 1.0
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "overview",
+   "title": "増えた人数の順位",
+   "lines": [
+    "Z-1",
+    "Z-1b",
+    "Z-1c",
+    "Z-1d",
+    "Z-2",
+    "Z-3",
+    "Z-4",
+    "Z-5",
+    "Z-6"
+   ],
+   "lead": 0.4,
+   "tail": 0.4,
+   "mood": "finale",
+   "stations": [
+    "東京",
+    "川崎",
+    "品川",
+    "辻堂",
+    "横浜",
+    "熱海"
+   ],
+   "from": 2001,
+   "to": 2024,
+   "gap_before": {
+    "Z-2": 0.8,
+    "Z-5": 0.7
+   }
+  },
+  {
+   "id": "credits",
+   "kind": "credits",
+   "title": "あなたの駅は",
+   "lines": [
+    "Z-8"
+   ],
+   "lead": 0.4,
+   "tail": 8.0,
+   "mood": "credits"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import replace
-from math import cos, pi, sin
+from math import cos, pi, sin, tan
 from math import radians as rad
 
 import bpy
@@ -29,21 +29,29 @@ PLAN = {
 
 
 def mom(a):
+    from chars import material
+
+    skin = "eeb599"
+    for ob in a.children_recursive:
+        if ob.name.startswith(("blouse", "sleeve")):
+            ob.data.materials[0] = material("e6d3a6")
+        elif ob.type == "MESH" and ob.name.startswith(("neck", "hand")):
+            ob.data.materials[0] = material(skin)
     h = a["head"]
     hair = SPECS[Y]["hair"]
     for ob in h.children:
         if ob.name.startswith("head"):
             ob.hide_render = True
         if ob.name.startswith(("hair", "bun", "gathered")):
-            from chars import material
-
             ob.data.materials[0] = material(hair)
     p = link("母", h, (0, -0.139, 0.651))
     p.scale = (0.86, 1, 1.07)
-    spec = dict(SPECS[Y], skin="ffdcc4", haircut="long")
+    spec = dict(SPECS[Y], skin=skin, haircut="long")
     a["spec"] = json.dumps(spec)
     a["style"] = "C"
     _sculpt(a, p, spec)
+    shader = a["face_mesh"].active_material.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Emission Strength"].default_value = 0.13
     for j in (-1, 1):
         puff(
             p,
@@ -185,6 +193,9 @@ def perform(s, actors, cam, t, u, animate):
     if cast is ROOM:
         cam.rotation_euler.x = rad(82)
         cam.location.z = 3.08 + 16 * 0.14054
+    if f == "tumble":
+        cam.rotation_euler.x = rad(76)
+        cam.location.z += 16 * tan(rad(14))
     for i, (key, px, angle, mood) in enumerate(cast):
         a = actors[key]
         phase = t * 2.7 + i
@@ -239,18 +250,47 @@ def texture(a, name, draw):
 
 def mother_face(a, mood, opened, blink):
     def draw():
-        im = base(
-            Y, ("m_blink" if blink else "m_" + mood) + ("_open" if opened else "")
-        ).copy()
-        from PIL import ImageDraw
+        from chars import _chic_portrait
 
-        for x in (552, 1048):
-            eyes = im.crop((x - 214, 780, x + 214, 1210))
-            ImageDraw.Draw(im).rectangle((x - 214, 780, x + 214, 1210), "#ffdbc1")
-            im.paste(eyes.resize((352, 347)), (x - 176, 831))
-        return im
+        style = "m_blink" if blink else "m_" + mood
+        return _chic_portrait(json.loads(a["spec"]), style + ("_open" if opened else ""))
 
     texture(a, f"mother.{mood}.{opened}.{blink}", draw)
+
+
+def startled(a, key, wide):
+    """ピシッ以降。上がった丸い眉と、白目の中に小さく残る各人の虹彩。"""
+    def draw():
+        from chars import _arc, mix
+        from PIL import Image, ImageDraw
+
+        spec = SPECS[key]
+        im = Image.new("RGB", (1600, 1600), "#" + spec.get("skin", "ffdbc1"))
+        d = ImageDraw.Draw(im)
+        ink = "#35232e"
+        for sign in (-1, 1):
+            x = 800 + sign * 254
+            d.line(_arc((x - sign * 109, 881), (x, 779), (x + sign * 116, 903)),
+                   ink, 15, joint="curve")
+            eye = (x - 160, 913, x + 160, 1191)
+            d.ellipse(eye, "#fffdf9", ink, 8)
+            d.arc(eye, 190, 350, ink, 17)
+            if spec["haircut"] == "long":
+                d.polygon([(x + sign * dx, y) for dx, y in
+                           ((122, 984), (188, 952), (145, 1012))], ink)
+            x -= sign * 13
+            d.ellipse((x - 66, 981, x + 66, 1125), "#" + spec["eyes"], ink, 9)
+            d.ellipse((x - 47, 1071, x + 47, 1115),
+                      "#" + mix(spec["eyes"], "ffdf98", 0.56))
+            d.ellipse((x - 34, 1010, x + 34, 1093), "#21192a")
+            d.ellipse((x - 45, 1000, x - 8, 1037), "white")
+            d.ellipse((x + 24, 1075, x + 40, 1091), "#fffce3")
+        w, h = (119, 110) if wide else (88, 78)
+        d.ellipse((800 - w, 1290 - h, 800 + w, 1290 + h), "#70253d", ink, 10)
+        d.ellipse((800 - w * 0.68, 1290 + h * 0.2, 800 + w * 0.68, 1280 + h), "#ff8c92")
+        return im
+
+    texture(a, f"startled.{key}.{wide}", draw)
 
 
 # 手前の二人の間からも、奥の列の反応が見えるように。
@@ -274,7 +314,7 @@ PLAN.update(
         "ice": (12.36, 2.8, 0, ROOM),
         "eh": one(F, "wonder", 18, 3.93, 2.6),
         "snow": pair((X, "wonder"), ("mate3", "wonder"), 5.55, 2.57, 0.94, 16),
-        "tumble": one(B, "spit", 16, 7.7, 1.85, 0.08),
+        "tumble": one(B, "spit", -24, 7.1, 1.57, 0.55),
         "when": one(B, "spit", -12, 4.1, 2.65),
         "betray": one(B, "despair", 5, 5.35, 2.45),
         "blind": one(Y, "shy", 17, 3.84, 2.71),
@@ -324,6 +364,10 @@ def school_roof(s, dest, size):
     if cast is ROOM:
         cam.rotation_euler.x = rad(82)
         cam.location.z = 3.08 + 16 * 0.14054
+    if f == "tumble":
+        cam.rotation_euler.x = rad(76)
+        cam.location.z = 1.4 + 16 * tan(rad(14))
+        cam.data.ortho_scale = 8.6
     if roof:
         bg = roof_background(scene, cam, dest, size, s, w)
     else:
@@ -350,7 +394,9 @@ def school_roof(s, dest, size):
     }
     if roof:
         props(s, actors)
-    elif cast is ROOM or f in ("tumble", "enter", "quiet", "lost"):
+    elif f == "tumble":
+        falling_seat(scene, actors[B])
+    elif cast is ROOM or f in ("enter", "quiet", "lost"):
         for j, (_, px, *_) in enumerate(cast):
             if j == 1:
                 continue
@@ -400,12 +446,83 @@ def school_roof(s, dest, size):
     return ready(scene, cam, actors, bg)
 
 
+def falling_seat(scene, a):
+    import sets
+
+    # 手前の床板だけは人物と一緒に撮り、腰・手・靴の下に影を落とす。
+    for ob in scene.objects:
+        if ob.name.startswith("plank") and ob.location.y < 1.3:
+            ob.hide_render = False
+        if ob.name.startswith("underfloor"):
+            ob.location.y = -6.8
+            ob.hide_render = False
+    group = link("大地の席", None, (0, -0.89, 0))
+    sets._desk(group, 0, 0, 0)
+    desk = group.children[0]
+    pivot = link("椅子の左脚", group, (-0.393, 0.89, 0))
+    a["chair"] = pivot
+    for part in desk.children:
+        if part.name.startswith(("seat", "back", "chair leg", "rail", "bolt")):
+            part.parent = pivot
+            part.location -= pivot.location
+    desk.location.x = -0.53
+    desk.rotation_euler.z = rad(-16)
+    cloth = SPECS[B]["bottom"]
+    puff(a, "腰", cloth, (0, 0, 1.245), (0.69, 0.48, 0.41), 0.64)
+    for side in ("R", "L"):
+        leg = a["leg." + side]
+        knee = link("膝", leg, (0, 0, -0.54))
+        a["knee." + side] = knee
+        for ob in leg.children:
+            if ob == knee:
+                continue
+            if ob.name.startswith("trousers"):
+                ob.hide_render = True
+            else:
+                ob.parent = knee
+                ob.location -= knee.location
+        puff(leg, "太もも", cloth, (0, 0, -0.25), (0.32, 0.35, 0.78), 0.53)
+        puff(knee, "すね", cloth, (0, 0, -0.21), (0.29, 0.32, 0.67), 0.52)
+
+
+def tumble(a, t):
+    from mathutils import Vector
+
+    # 座面から横へ飛び出し、1秒の打音で腰を床に置く。反動は上体と脚だけ。
+    slide = ease((t - 0.26) / 0.74)
+    drop = min(1, max(0, (t - 0.55) / 0.45)) ** 2
+    kick = sin(pi * ease((t - 0.26) / 0.74))
+    settle = ease((t - 1) / 0.36)
+    hips = Vector((1.70 * slide, 0, 1.08 + 0.19 * kick - 0.88 * drop))
+    lean = 23 * slide + 9 * kick - 16 * settle
+    a.rotation_euler = (rad(-lean), 0, rad(-24 - 14 * slide))
+    a.location = hips - a.rotation_euler.to_matrix() @ Vector((0, 0, 1.245 * a.scale.z))
+    a["head"].rotation_euler.x += rad(-12 + lean * 0.55 + 11 * (drop - settle))
+    a["head"].rotation_euler.y += rad(13 * kick - 6 * settle)
+    a["chair"].rotation_euler.y = rad(-26 * sin(pi * ease((t - 0.34) / 0.8)))
+    for j, side in [(-1, "R"), (1, "L")]:
+        leg = a["leg." + side]
+        thigh = 83 + 21 * slide + 13 * kick + j * 5 * kick
+        leg.rotation_euler = (rad(lean - thigh), 0, rad(j * (6 + 11 * slide)))
+        a["knee." + side].rotation_euler.x = rad(thigh - 70 * slide - (23 + j * 9) * kick - 6 * settle)
+        flail = sin(pi * ease((t - 0.18) / 0.91))
+        reach(a, side, (j * (0.74 + 0.32 * flail), -0.41 + 0.52 * slide,
+                        1.42 + (1.28 + j * 0.19) * flail - 0.24 * drop))
+
+
 def direct(actors, f, t, u, track, w, z, x):
     if f == "ice":
         w *= 1 + 0.086 * (1 - ease(t * 5))
     if f == "tumble":
-        z -= 0.26 * ease(u * 2)
-        x += 0.93 * ease(u * 2)
+        follow = ease((t - 0.47) * 1.7)
+        z += 0.14 * sin(pi * ease((t - 0.26) / 0.74)) - 0.45 * follow
+        x += 0.39 * follow
+        # 背景の床と手前の板を同じ倍率で追う。
+        scale = 960 / 8.6
+        track["crop"] = [480 + (x - 0.55 - w / 2) * scale,
+                         270 + ((1.4 - z) * cos(rad(14)) - w * 9 / 32) * scale,
+                         w * scale]
+        track["impact"] = [0.5 + (1.59 - x) / w, 0.5 + z * cos(rad(14)) * 16 / (9 * w)]
     if f == "when":
         z -= 0.45
     if f == "betray":
@@ -446,12 +563,11 @@ def action(s, actors, k, mood, t, u, i, opened, blink):
                 h.rotation_euler.y = rad((i % 3 - 1) * 9 * r)
                 if i in (3, 5, 8):
                     reach(a, "R", (-0.54, -0.41, 1.4 + 0.84 * r))
-                if r > 0.25:
-                    mood = "wonder" if k != B else "spit"
-                opened = r > 0.3 and i % 3 != 0
             a.location.z -= 0.012 * sin(t * 2.7 + i)
             blink = False
             h.rotation_euler.x = h.rotation_euler.z = 0
+            if t >= 0.21:
+                return startled(a, k, True)
         elif k == M:
             walk(a, t, 7, 1 - ease((u - 0.65) * 3))
             a.location.x += 0.55 * (1 - u)
@@ -469,18 +585,21 @@ def action(s, actors, k, mood, t, u, i, opened, blink):
     if f == "invite":
         wave(a, t, 0.82 * (1 - ease(u * 2)))
         h.rotation_euler.y -= rad(7 * ease(u * 2))
-    if f in ("eh", "snow"):
-        a.location.z += 0.091 * sin(pi * ease(u * 4))
-        h.rotation_euler.y += rad(7 * (-1) ** i)
+    if f in ("eh", "snow", "when"):
+        recoil = ease(t * 5) * (1 - 0.46 * ease((t - 0.24) * 2.4))
+        side = 1 if i or f == "when" else -1
+        a.rotation_euler.x = rad(-16 * recoil)
+        a.rotation_euler.y = rad(side * 8 * recoil)
+        a.location.x -= side * 0.18 * recoil
+        a.location.z += 0.14 * recoil - (0.48 if f == "when" else 0)
+        h.rotation_euler.x += rad(10 * recoil)
+        h.rotation_euler.y += rad(side * 4 * recoil)
+        for j, arm in [(-1, "R"), (1, "L")]:
+            reach(a, arm, (j * 0.8, -0.57, 2.05 + (0.5 + j * side * 0.08) * recoil))
+        return startled(a, k, opened or t < 0.32)
     if f == "tumble":
-        r = ease((u - 0.11) * 2.35)
-        a.location.x += 0.85 * r
-        a.location.z -= 0.37 + 0.12 * r
-        a.rotation_euler.y = rad(55 * r)
-        wave(a, t, r)
-    if f == "when":
-        a.location.z -= 0.51 - 0.14 * sin(pi * u)
-        h.rotation_euler.y += rad(13 * (1 - u))
+        tumble(a, t)
+        return startled(a, k, t < 1.25)
     if f in ("betray", "minus") and k == B:
         a.location.z += 0.071 * sin(t * 15)
         h.rotation_euler.x -= rad(9)

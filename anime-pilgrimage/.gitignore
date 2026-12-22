@@ -1,0 +1,6 @@
+3d/cache/
+3d/build/
+3d/node_modules/
+__pycache__/
+3d/preview/
+3d/stills/*.png

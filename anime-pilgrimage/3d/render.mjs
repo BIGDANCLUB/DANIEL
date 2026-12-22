@@ -1,0 +1,73 @@
+// Render stills (or frames) of the 3D map with headless Chromium.
+//   node render.mjs stills [name-filter]          -> stills/<name>.png
+//   node render.mjs at 12.0 26.0                   -> stills/t_12.00.png ...
+//   node render.mjs frames 0 56 60 out_dir         -> out_dir/f_000000.png ... (t0 t1 fps dir)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
+  '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream', '.f32': 'application/octet-stream' };
+const server = http.createServer((req, res) => {
+  const p = path.normalize(path.join(ROOT, decodeURIComponent(req.url.split('?')[0])));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;
+
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 400)); });
+page.on('pageerror', e => console.log('[pageerror]', String(e).slice(0, 600)));
+const t0 = Date.now();
+const SCALE = process.env.SCALE || '1';
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}`);
+await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
+const err = await page.evaluate(() => window.initError);
+if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }
+console.log('loaded in', ((Date.now() - t0) / 1000).toFixed(1), 's');
+
+const [mode, ...rest] = process.argv.slice(2);
+const stage = page.locator('#stage');
+async function shot(t, file) {
+  const s = Date.now();
+  const info = await page.evaluate(tt => window.renderAt(tt), t);
+  await stage.screenshot({ path: file });
+  console.log(path.basename(file), `t=${t}`, `${info.tris} tris`, `${Date.now() - s} ms`);
+}
+if (mode === 'stills') {
+  const list = await page.evaluate(() => window.STILLS);
+  fs.mkdirSync(path.join(ROOT, 'stills'), { recursive: true });
+  for (const [name, t] of list) if (!rest[0] || name.includes(rest[0])) await shot(t, path.join(ROOT, 'stills', name + '.png'));
+} else if (mode === 'at') {
+  for (const t of rest.map(Number)) await shot(t, path.join(ROOT, 'stills', `t_${t.toFixed(2)}.png`));
+} else if (mode === 'probe') {
+  // node render.mjs probe '[{"x":..,"z":..,"heading":..,"pitch":..,"dist":..}, ...]'  -> where key places land on screen
+  const cams = JSON.parse(rest[0]);
+  const out = await page.evaluate(cams => cams.map(c => {
+    window.camTest(c);
+    const pts = { X: [1098.2, 378.6], school: [1178, 167], gym: [-4157, -8784], beach: [-1800, -510], enoshima: [-915, 1087, 60], fuji: [-69300, -5600, 0] };
+    const r = {}; for (const k in pts) r[k] = window.projectPoint(pts[k][0], pts[k][1], pts[k][2] || 0);
+    return r;
+  }), cams);
+  out.forEach((o, i) => console.log(JSON.stringify(cams[i]), '\n   ', JSON.stringify(o)));
+} else if (mode === 'frames') {
+  const [a, b, fps, dir] = [Number(rest[0]), Number(rest[1]), Number(rest[2]), rest[3]];
+  fs.mkdirSync(dir, { recursive: true });
+  const n = Math.round((b - a) * fps), jpg = SCALE !== '1', started = Date.now();
+  for (let i = 0; i < n; i++) {
+    const t = a + i / fps, file = path.join(dir, `f_${String(i).padStart(6, '0')}.${jpg ? 'jpg' : 'png'}`);
+    if (fs.existsSync(file) || (process.env.PART && i % Number(process.env.PART.split('/')[1]) !== Number(process.env.PART.split('/')[0]))) continue;
+    await page.evaluate(tt => window.renderAt(tt), t);
+    await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: 88 } : { path: file });
+    if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(0)} s`);
+  }
+}
+await browser.close();
+server.close();

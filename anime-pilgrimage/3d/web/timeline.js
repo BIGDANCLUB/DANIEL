@@ -1,0 +1,131 @@
+// Timeline for "Slam Dunk in Real Life" (draft). Times in seconds; they will be re-timed to the voice track later.
+// Local coordinates: x = east, z = south (metres from the scene origin), heading 0 = looking north, 90 = east.
+
+const CREDIT = 'UNOFFICIAL FAN MAP  ·  MAP DATA: GSI JAPAN';
+
+// monotone cubic (PCHIP) through (t, v) keys: smooth, no overshoot
+function pchip(ts, vs) {
+  const n = ts.length, d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d.push((vs[i + 1] - vs[i]) / (ts[i + 1] - ts[i]));
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] > 0) {
+      const w1 = 2 * (ts[i + 1] - ts[i]) + (ts[i] - ts[i - 1]), w2 = (ts[i + 1] - ts[i]) + 2 * (ts[i] - ts[i - 1]);
+      m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+  }
+  return t => {
+    if (t <= ts[0]) return vs[0];
+    if (t >= ts[n - 1]) return vs[n - 1];
+    let i = 0; while (t > ts[i + 1]) i++;
+    const h = ts[i + 1] - ts[i], s = (t - ts[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * vs[i] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * vs[i + 1] + (s3 - s2) * h * m[i + 1];
+  };
+}
+const fade = (t, a, b, w = 0.35) => Math.max(0, Math.min(1, (t - a) / w, (b - t) / w));
+
+export function buildTimeline(sc, { groundHeight, enoden }) {
+  const site = Object.fromEntries(sc.sites.map(s => [s.key, s]));
+  const P = (x, z, up = 0) => ({ x, z, y: groundHeight(x, z) + up });
+  const X = P(1098.2, 378.6);                    // Kamakura-Koko-Mae No.1 crossing (rail x road, from GSI vector data)
+  const school = P(site.school.x - 25, site.school.z + 10);
+  const gym = P(site.gym.x, site.gym.z);
+  const beachA = P(-1950, -548), beachB = P(-1500, -338);   // along the Kugenuma shoreline, west -> east
+  const beachPin = P(-1800, -515);
+  const park = P(X.x - 28, X.z - 22);             // small park beside the crossing (position approximate, to be verified)
+  const mid = P(-1500, -4300);
+
+  // ---- camera keys: [t, target, heading, pitch, dist, fov]
+  const keys = [
+    [0.0, X, 180, 88, 5200],
+    [1.9, X, 180, 36, 430],
+    [3.0, X, 180, 31, 380],
+    [4.8, mid, 180, 52, 34000],
+    [7.4, mid, 180, 51, 33000],
+    [9.2, X, 168, 24, 500],
+    [13.0, X, 205, 17, 470],
+    [17.4, X, 261, 13, 740, 50],
+    [18.9, X, 267, 12.5, 760, 50],
+    [21.0, P((X.x + school.x) / 2, (X.z + school.z) / 2), 330, 24, 560],
+    [24.0, school, 378, 30, 500],
+    [28.0, school, 392, 32, 480],
+    [30.3, P(-1500, -4300), 345, 42, 4200],
+    [32.6, gym, 322, 38, 660],
+    [35.2, gym, 250, 33, 540],
+    [38.0, gym, 178, 34, 580],
+    [39.6, P(-2500, -3500), 150, 36, 3600],
+    [41.2, beachA, 118, 16, 680],
+    [46.8, beachB, 150, 11, 720],
+    [48.4, park, 70, 46, 340],
+    [52.0, park, 48, 44, 310],
+    [53.6, X, 120, 60, 1500],
+    [56.0, X, 180, 88, 5200],
+  ];
+  const ts = keys.map(k => k[0]);
+  const f = {
+    x: pchip(ts, keys.map(k => k[1].x)), y: pchip(ts, keys.map(k => k[1].y)), z: pchip(ts, keys.map(k => k[1].z)),
+    heading: pchip(ts, keys.map(k => k[2])), pitch: pchip(ts, keys.map(k => k[3])), ld: pchip(ts, keys.map(k => Math.log(k[4]))), fov: pchip(ts, keys.map(k => k[5] || 42)),
+  };
+  const sX = enoden.nearest(X.x, X.z);
+
+  // ---- scenes (top block)
+  const scenes = [
+    { a: 3.0, b: 8.0, title: 'SLAM DUNK<br><em>in Real Life</em>' },
+    { a: 8.0, b: 19.0, num: '1', title: 'The Opening', place: 'Kamakura-Koko-Mae crossing<span class="ja">鎌倉高校前の踏切</span>' },
+    { a: 19.0, b: 28.0, num: '2', title: 'Ryonan High', place: 'Kamakura High School<span class="ja">鎌倉高校</span>', tag: 'FANS SAY' },
+    { a: 28.0, b: 38.0, num: '3', title: 'The Game Arena', place: 'Akibadai Gymnasium<span class="ja">秋葉台文化体育館</span>', tag: 'REPORTED MODEL' },
+    { a: 38.0, b: 47.0, num: '4', title: 'The Final Chapter', place: 'Kugenuma Beach<span class="ja">鵠沼海岸</span>', tag: 'REPORTED SETTING' },
+    { a: 47.0, b: 52.0, title: 'Be a good fan', place: 'Koshigoe Rakko Park<span class="ja">腰越ラッコ公園</span>' },
+    { a: 52.0, b: 56.0, title: 'Which anime<br><em>next?</em>' },
+  ];
+  // ---- subtitles (draft wording; "said to be" where the link is not official)
+  const subs = [
+    [0.0, 1.7, 'You know <b>this crossing.</b>'],
+    [1.7, 3.0, "It's <b>real.</b>"],
+    [3.0, 8.0, '<b>Four</b> Slam Dunk spots,<br>one coastline near Tokyo.'],
+    [8.0, 12.5, 'Spot one: the crossing<br>from the <b>anime opening.</b>'],
+    [12.5, 19.0, '<b>Kamakura-Koko-Mae,</b><br>on the Enoden line.'],
+    [19.0, 23.5, 'Up the hill is<br><b>Kamakura High School.</b>'],
+    [23.5, 28.0, "Fans say it's the model<br>for <b>Ryonan High.</b>"],
+    [28.0, 32.5, 'Inland,<br><b>Akibadai Gymnasium:</b>'],
+    [32.5, 38.0, 'said to be the model<br>for a <b>game venue.</b>'],
+    [38.0, 42.0, 'And <b>Kugenuma Beach,</b>'],
+    [42.0, 47.0, "said to be the setting of<br>the manga's <b>final chapter.</b>"],
+    [47.0, 49.5, 'Please <b>stay off the road.</b>'],
+    [49.5, 52.0, 'Use the <b>photo spot</b><br>in the park next door.'],
+    [52.0, 56.0, 'Which anime should we<br><b>map next?</b>'],
+  ];
+  // ---- pins
+  const lab = (n, en, ja) => `${n ? `<i>${n}</i>` : ''}${en}${ja ? `<span class="ja">${ja}</span>` : ''}`;
+  const pins = [
+    { id: 'o1', a: 4.6, b: 7.9, p: X, html: lab('1', 'The Opening'), stem: 170, shift: -40, small: true },
+    { id: 'o2', a: 5.0, b: 7.9, p: school, html: lab('2', 'Ryonan High'), stem: 46, shift: -110, down: true, small: true },
+    { id: 'o3', a: 5.4, b: 7.9, p: gym, html: lab('3', 'The Game Arena'), stem: 70, shift: -60, small: true },
+    { id: 'o4', a: 5.8, b: 7.9, p: beachPin, html: lab('4', 'The Final Chapter'), stem: 60, shift: 150, small: true },
+    { id: 's1', a: 9.4, b: 18.9, p: X, html: lab('', 'The crossing', '鎌倉高校前1号踏切'), stem: 150 },
+    { id: 's2', a: 23.0, b: 27.9, p: school, up: 16, html: lab('', 'Kamakura High School', '県立鎌倉高校'), stem: 130 },
+    { id: 's3', a: 33.0, b: 37.9, p: gym, up: 22, html: lab('', 'Akibadai Gymnasium', '秋葉台文化体育館'), stem: 130 },
+    { id: 's4', a: 41.6, b: 46.9, p: P(-1640, -446), html: lab('', 'Kugenuma Beach', '鵠沼海岸'), stem: 150 },
+    { id: 's5', a: 48.8, b: 51.9, p: park, html: lab('', 'Photo spot', '撮影コーナー'), stem: 150 },
+  ];
+
+  function frame(t) {
+    const cam = { x: f.x(t), y: f.y(t), z: f.z(t), heading: f.heading(t), pitch: f.pitch(t), dist: Math.exp(f.ld(t)), fov: f.fov(t) };
+    const s = scenes.find(q => t >= q.a && t < q.b);
+    const ui = s ? { num: s.num, title: s.title, place: s.place, tag: s.tag, big: s.big, alpha: fade(t, s.a, s.b, 0.25) } : {};
+    const sub = subs.find(q => t >= q[0] && t < q[1]);
+    const ps = pins.filter(q => t >= q.a && t < q.b).map(q => ({ id: q.id, html: q.html, x: q.p.x, y: q.p.y + (q.up || 0), z: q.p.z, stem: q.stem, small: q.small, down: q.down, shift: q.shift, alpha: fade(t, q.a, q.b, 0.3) }));
+    // trains: one through the crossing in the hook, one the other way in scene 1
+    let train = null;
+    if (t < 4.2) train = sX + (t - 2.35) * 11;
+    else if (t > 8.5 && t < 19) train = sX - (t - 12.2) * 10;
+    else if (t > 52.5) train = sX + (t - 55.2) * 11;
+    const rail = Math.max(fade(t, 3.6, 8.6, 0.5), fade(t, 12.4, 22, 0.6) * 0.9, fade(t, 28.5, 32.5, 0.5), fade(t, 38.5, 48.2, 0.6) * 0.9);
+    const ring = t >= 48.6 && t < 52 ? { x: park.x, y: park.y, z: park.z, r: 20 + 3 * Math.sin(t * 5), alpha: fade(t, 48.6, 52, 0.3) } : null;
+    return { cam, ui, sub: sub ? sub[2] : '', pins: ps, train, rail, ring, credit: CREDIT };
+  }
+  return {
+    duration: 56, frame,
+    stills: [['00_top', 0.25], ['01_hook', 2.5], ['02_overview', 6.6], ['03_opening_sea', 12.0], ['04_opening_enoshima', 18.5],
+             ['05_ryonan', 26.0], ['06_arena', 35.0], ['07_final_chapter', 44.0], ['08_manners', 50.3], ['09_outro', 54.4]],
+  };
+}

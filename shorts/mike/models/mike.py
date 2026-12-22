@@ -14,13 +14,13 @@ def wrist(w):
         a=norm(np.cross(axis,[0,-1,0]));b=np.cross(axis,a)
         t=np.linspace(0,2*pi,121)[:,None]
         if s==1:
-            p=ctr+(4.39+.47*np.sin(13*t))*np.cos(t)*a+(3.64+.36*np.cos(13*t))*np.sin(t)*b+.74*np.cos(16*t)*axis
-            tube('Red hair tie',p,.81+.24*np.cos(14*t[:,0]),velvet,k,8,sub=1)
+            p=ctr+(4.12+.62*np.sin(13*t))*np.cos(t)*a+(3.36+.51*np.cos(13*t))*np.sin(t)*b+.74*np.cos(16*t)*axis
+            tube('Red hair tie',p,1.09+.33*np.cos(14*t[:,0]),velvet,k,8,sub=1)
             tube('Elastic',ctr+4.02*np.cos(t)*a+3.28*np.sin(t)*b,.46,velvet,k)
         else:
             line=ctr+3.86*np.cos(t)*a+3.37*np.sin(t)*b
             solid(grid('Watchband',np.stack([line+axis*r for r in (-1.51,1.51)]),black,bind=k),.38)
-            b=norm(-.55*a+.84*b)
+            b=norm(-.68*a-.735*b)
             a=np.cross(b,axis)
             basis=np.stack([a,axis,b])
             c=ctr+3.35*b
@@ -66,7 +66,7 @@ def outfit(w):
     thread=mat('Topstitch','a67745',.71)
     shadow=mat('Piping','28241b',.65)
     placket,pants=foundation(w,olive,denim)
-    z,x=np.meshgrid(np.linspace(140,150,22),np.linspace(-1.5,1.5,6),indexing='ij')
+    z,x=np.meshgrid(np.linspace(139.88,151.6,22),np.linspace(-1.5,1.5,6),indexing='ij')
     q=placket(x,z,off=.19)
     solid(grid('Placket',q,olive,False,bind=w.near(q)),.19)
     for line in [q[:,0],q[:,-1],q[0]]:
@@ -86,13 +86,26 @@ def outfit(w):
         for h in (0,.34):
             seam(w,pants(s*(9+8*t),104-5*np.sin(t*pi/2)+h,-1,.13),.066,thread)
         ball('Rivet',pants(9*s,104,-1,.12),.26,metal,'Hips')
+    for side in (-1,1):
+        z=np.linspace(17.4,104,122)
+        p=np.stack([np.interp(z,[17,24,37,52,66,80,92,104],[24.35,24.51,25.01,22.12,21.33,22.44,22.23,19.74])*side,np.interp(z,[17,34,55,80,104],[-1,.66,-2.35,-3.77,-2.67]),z],1)
+        denim_mesh=bpy.data.objects['Denim'].data
+        tree=__import__('mathutils').bvhtree.BVHTree.FromPolygons([v.co*100 for v in denim_mesh.vertices],[list(f.vertices) for f in denim_mesh.polygons])
+        edge=np.array([tree.ray_cast((side*30,y,z),(-side,0,0))[0] or q for q in p for x,y,z in [q]])
+        seam(w,edge,.096,denim,'Outseam')
+        seam(w,edge+[.041*side,0,0],.037,thread,'Selvedge')
     seam(w,pants([0]*24,np.linspace(88,105,24),1,.14),.11,thread)
     seam(w,pants(spline([[.1,88],[1.6,90],[2,95],[2,104]],26)[:,0],np.linspace(88,104,26),-1,.11),.081,thread)
     t=np.linspace(0,2*pi,81)
     p=np.stack([ellipse(t,19.6-.19*(z-105),14.99-.073*(z-105),-3.26-.21*(z-105),z) for z in (104.3,104.6,108.3,108.6)])
+    # Fit the back of the belt to the actual waist, retaining a rounded front.
+    p[:,:,1]+=np.maximum(0,-np.cos(t))[None,:]**.69*(1.04+1.18*np.sin(t)[None,:]**2)
+    p[:,:,0]*=1+.039*np.maximum(0,-np.cos(t))[None,:]
     solid(grid('Belt',p,leather,bind='Hips'),.73)
     for a in (-2.57,-1.31,-.64,.64,1.31,2.57,pi):
         line=ellipse(a,19.48,15.4,-3.65,106.42)
+        line[1]+=max(0,-cos(a))**.69*(1.31+1.18*sin(a)**2)
+        line[0]*=1+.041*max(0,-cos(a))
         rounded('Keeper',line,[1.6,1.47,5.68],denim,'Hips',.25)
     c=np.array([0,-19,106.38])
     for dy,dz,dx,lx,lz in [(0,-2.22,0,6,.47),(0,2.22,0,6,.47),(0,0,-3,.48,4.75),(0,0,3,.48,4.75),(-.21,0,-1.3,3.72,.32)]:

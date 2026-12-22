@@ -30,7 +30,7 @@ def skirt(w,m):
     z=55.28+v*57.97+5.32*u**5*(1-v)
     t=-1.76+u*(1.65+1.13*np.sqrt(v+.001))
     sew('Overlap',panel(t,z,.24+.22*u**7),False)
-    p=rings([[0,-6.5,108,14.11,11.49],[0,-6.5,109,14.04,11.24],[0,-6.42,111,13.79,11.58],[0,-6.47,112.5,13.62,11.48],[0,-6.5,113.8,13.66,11.63]],80)
+    p=rings([[0,-6.5,108,14.61,11.95],[0,-6.5,109,14.35,11.84],[0,-6.42,111,14.23,11.92],[0,-6.47,112.5,13.96,11.81],[0,-6.5,113.8,13.9,11.94]],80)
     solid(grid('Sash',p,m,bind=w.near(p)),.22)
     c=np.array([11.9,-13.15,111.53])
     ball('Knot',c,[2.66,2.17,2.38],m,'Spine')
@@ -49,7 +49,7 @@ def necklace(w):
     z=138.68+.71*np.abs(x)
     q=front(x,z,off=.33)
     seam(w,q,.093,gold,'Chain')
-    p=q[27]+[0,-.51,-1.04]
+    p=q[27]+[0,-1.29,-1.04]
     a=np.linspace(0,2*pi,42)
     seam(w,p+np.stack([np.sin(a),np.zeros_like(a),np.cos(a)],1),.178,gold,'Pendant')
     ball('Citrine',p,[.72,.39,.72],mat('Gem','ffd483',.16,.17),'Spine2')
@@ -64,9 +64,11 @@ def shoes(w):
         p=rings([[x,y+3,0,1.23,1.24],[x,y+3,.7,1.42,1.41],[x,y+3,4.6,2.02,2.35],[x,y+2,5.64,3.74,4.13]])
         grid('Heel',p,leather,bind=side)
         ball('Heel tap',[x,y+3,.24],[1.47,1.54,.24],sole,side)
-        skin=w.skin.data.materials[0]
+        ball('Fore sole',[x,y-13.2,.65],[3.86,4.9,.65],sole,side)
+        ball('Vamp',[x,y-12.5,3.45],[4.18,5.44,2.18],leather,side,28)
+
         # Domed instep fills the opening of the pump.
-        ball('Instep',[x,y-4.5,6.85],[3.48,8.42,3.63],mat('Instep skin','c89276',.58),side,24)
+        ball('Instep',[x,y-4.35,6.46],[3.57,8.51,3.48],mat('Instep skin','c89276',.58),side,24,basis=rotation(np.array([0.,-1,0]),np.array([0.,-1,-.36])).T)
 def outfit(w):
     m=textile('Scarlet crepe','ac0b27')
     shirt,_=foundation(w,m,m)

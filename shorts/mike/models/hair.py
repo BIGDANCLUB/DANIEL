@@ -18,7 +18,7 @@ class Scalp:
         # Boundary azimuths picked from the three fitted portraits. The second
         # dip runs in front of the helix, the last follows the nape.
         t=np.array([0,.31,.6,.82,1.01,1.12,1.21,1.28,1.4,1.62,1.86,2.02,2.23,2.53,pi])
-        z=np.array([29,32,32,23,9,-3,-27,-16,-8,-6,-6,-18,-35,-48,-51])
+        z=np.array([29,32,32,23,8,-4,-27,-17,-9,-7,-6,-18,-35,-48,-51])
         if w.fem:z=np.array([29,32,30,22,6,0,-7,-8,-7,-7,-12,-21,-35,-49,-52])
         self.bounds=(t,np.radians(z))
     def edge(self,a):
@@ -62,6 +62,8 @@ class Scalp:
         else:
             x,y,z=q.transpose(2,0,1)
             x*=1-.052*gauss((z-1.9)/2)*smooth((y-5)/3)*smooth((abs(x)-7.2)/1.35)
+            z-=1.34*smooth((z-6)/5)*smooth((14-y)/9)
+            y-=1.26*smooth((y-11)/6)*smooth((z+8)/6)
         return q
 
 def palette(w):
@@ -70,7 +72,7 @@ def palette(w):
     patches=[(654,161,50),(407,223,50),(355,723,65),(627,81,84)] if w.fem else [(710,154,39),(540,105,58),(400,245,74),(672,76,69)]
     colors=[np.percentile(p[y-24:y+24,x-24:x+24,:3].reshape(-1,3),pct,axis=0) for x,y,pct in patches]
     if w.name=='emily':
-        colors=[[122,92,56],[176,141,87],[180,139,83],[227,196,142]]
+        colors=[[85,49,29],[155,111,75],[161,115,74],[225,189,147]]
     return (np.array(colors)/255)**2.2
 
 def shader(w,colors):
@@ -91,7 +93,7 @@ def shader(w,colors):
     sheen=nt.nodes.new('ShaderNodeBsdfHair')
     sheen.inputs['RoughnessU'].default_value=.22
     sheen.inputs['RoughnessV'].default_value=.44
-    sheen.inputs['Color'].default_value=(.097,.076,.038,1) if w.fem else (.071,.061,.055,1)
+    sheen.inputs['Color'].default_value=(.054,.035,.026,1) if w.fem else (.071,.061,.055,1)
     top=nt.nodes.new('ShaderNodeAddShader')
     nt.links.new(sheen.outputs[0],top.inputs[0])
     nt.links.new(add.outputs[0],top.inputs[1])
@@ -119,7 +121,7 @@ def guides(sc):
         for s in [-1,1]:
             lines=[]
             for t in np.linspace(0,1,17):
-                a=s*(1.19-.71*t)
+                a=s*(1.17-.75*t)
                 b=-.16+1.04*t
                 u=np.linspace(0,1,10)
                 arc=a+s*(1.38+.28*t)*u
@@ -146,11 +148,11 @@ def guides(sc):
             lines=[]
             for t in np.linspace(0,1,29):
                 f=sin(t*pi*.5);c=cos(t*pi*.5)
-                x=10.25*c; y=6.6+10.4*f
-                a=1.92-.89*t
+                x=10.12*c; y=6.6+10.4*f
+                a=3.78-2.36*t
                 root=[a,-1.32+14*t,6.4+4.37*sin(pi*t*.88)]
-                p=[root,[a+2*s,-1+14*t,9.35+2.47*sin(t*pi*.9)],
-                    [a+s*(4.86*c+.86),.52+14*f,9.01+2.33*f],[s*(8.33*c+.85),2.87+13*f,6.72+3.6*f],
+                p=[root,[a+2*s,-1+14*t,8.45+2.57*sin(t*pi*.9)],
+                    [a+s*(4.26*c+.56)-1.72*c,.52+14*f,8.27+2.85*f],[s*(8.33*c+.85),2.87+13*f,6.72+3.6*f],
                     [s*(9.72*c+.53),4.62+12.3*f,3.45+3.43*f],[s*(x+1.12),y+1.4,-.48+1.59*f],[s*x,y+1.9,-5.14]]
                 for i in range(1,8):
                     k=i*1.59+2.5*t+s*.3
@@ -162,25 +164,26 @@ def guides(sc):
         lines=[]
         # Quiff, part to the right, then a broad S across her far shoulder.
         for t in np.linspace(0,1,24):
-            x=1.88-6.15*t**1.34
-            a=-.63*t**1.46+.19
+            x=3.63-2.87*t**1.4
+            a=-.36*t**1.44+.37
             root=sc.on(np.array([a]),sc.edge(a))[0]
-            p=[root,[x-.85,-2.1+.88*t,7.58-t*.58],[x-1.51,-2.57+2*t,10.52-2.56*t],
-               [-2.3-2.66*t,-2.15+2.7*t,10.8-3.16*t],[-4.63-1.84*t,-1.23+2.81*t,7.58-1.43*t],
-               [-5.73-1.83*t,1+2.81*t,3.25-t],[-8.16-1.5*t,4.5+1.9*t,.35-.72*t],
-               [-9.91-1.27*t,5.8+1.68*t,-2.53],[-10.12-t,5.45+1.9*t,-5.27],
-               [-8.79-1.13*t,3.27+2.4*t,-9.3],[-9.04-1.21*t,1.38+1.35*t,-12.5],
-               [-11.47-1.02*t,-1.05+1.25*t,-15.1],[-11.51-1.21*t,-2.35+1.01*t,-18.05],
-               [-9.2-1.16*t,-4.88+t,-21.21],[-10.21-1.8*t,-7.1,-24.16],[-12.86-1.6*t,-10.8,-27.28],
-               [-10.7-t,-13.55,-31.07],[-8.86-1.62*t,-14.1,-35.3+2.3*sin(9*t)]]
+            p=[root,[x+.16,-1.69+2.11*t,7.47-t*.31],[x-.91,-2.1+3.68*t,9.41+t*.13],
+               [-.51-2.22*t,-1.76+4.94*t,10.73-.64*t],[-2.87-2.14*t,-.45+4.66*t,9.29-.64*t],
+               [-4.28-1.74*t,.53+3.13*t,5.78-.67*t],[-4.69-1.84*t,1.54+3.52*t,2.71-t],
+               [-6.64-1.94*t,2.65+2.76*t,.12-.69*t],[-10.78-.84*t,5.77+2.45*t,-1.06],
+               [-12.31-.61*t,6.53+1.75*t,-4.06],[-11.96-.52*t,5.97+1.61*t,-6.64],
+               [-9.28-2.12*t,5.07+1.3*t,-8.58],[-7.25-6.15*t,2.07+1.5*t,-11.94],
+               [-5.62-9.12*t,-1.06+1.12*t,-14.69],[-5.21-9.27*t,-4.26+1.3*t,-17.3],
+               [-5.03-7.82*t,-6.23+t,-20.48],[-7.62-6.84*t,-8.91,-23.56],[-11.83-4.14*t,-11.94,-26.21],
+               [-11.54-3.05*t,-13.55,-28.22],[-10.57-1.21*t,-14.11,-30.41+1.55*sin(9*t)]]
             lines.append(p)
         yield lines,5700,1.03,50
         lines=[]
         for t in np.linspace(0,1,14):
-            a=.21+t*.72
+            a=.34+t*.61
             root=sc.on(np.array([a]),sc.edge(a))[0]
-            lines.append([root,[3.61+1.93*t,-1.21+1.75*t,8.92-2.21*t],[5.62+t,.36+2.5*t,8.63-2.03*t],
-                [7.52+t,1.93+2*t,4.37],[9.07+t,3.29+2*t,1.24],[10.74+t,6.7+1.5*t,-2.52],
+            lines.append([root,[4.79+1.55*t,.29+1.86*t,7.91-1.72*t],[6.88+t,1.41+2.31*t,7.47-2.35*t],
+                [7.15+t,2.31+1.54*t,4.57],[7.85+t,3.45+1.41*t,1.69],[9.26+t,5.53+1.46*t,-2.73],
                 [8.88+1.25*t,8.79+1.12*t,-7.34],[8.33+1.44*t,12+1.36*t,-11.52],
                 [10.38+t,17+1.31*t,-15.32],[12.1+t,22,-20.5],[11.2,22.7,-24.3],[8+t,21.63,-28.23+1.81*cos(6*t)]])
         yield lines,2400,.83,36
@@ -254,7 +257,80 @@ def grow(sc,colors):
             p[:,:,2]-=.48*gauss((p[:,:,2]-1)/1.55)
         p=sc.clear(p)
         if sc.w.name=='emily' and steps>10:
-            p=gaussian_filter(p,(0,1.18,0),mode='nearest')
+            if steps==40:
+                x,y,z=p.transpose(2,0,1)
+                x*=1-.105*smooth((-z-5)/12)
+                x+=smooth((x-3)/5)*1.46*gauss((z+14)/3.3)
+                y-=3.9*smooth((-z-15)/8)*smooth((20-y)/6+.66)
+                p[:,:,2]+=2.5*smooth((-p[:,:,2]-11)/20)
+            if steps==50:
+                p[:,:,1]-=.64*smooth((p[:,:,2]+7)/4)*smooth((7-p[:,:,2])/5)
+            if steps==36:
+                p[:,:,1]-=1.01*gauss((p[:,:,2]+2)/4)
+
+            p=gaussian_filter(p,(0,1.11,0),mode='nearest')
+            if steps==50:
+                p[:,:,0]+=norm(p-sc.C)[:,:,0]*.44*gauss((p[:,:,2]+8)/2.7)
+                p[:,:,1]-=.86*gauss((p[:,:,2]-6.98)/2.11)
+                p[:,:,2]-=.44*gauss((p[:,:,2]-6.98)/1.28)
+            x,y,z=p.transpose(2,0,1)
+            x-=1.64*gauss((z-5)/3.44)*smooth((x-5)/5)*smooth((y-3)/4)
+            x+=1.03*gauss((z-5)/3.19)*smooth((-x-5)/5)*smooth((y-3)/4)
+            z+=1.65*smooth((z-5)/5)*smooth((y-.8)/5)*gauss((x+1)/6.55)*smooth((14-y)/5)
+            x+=1.35*gauss((z+.13)/3.5)*gauss((x+6.9)/2.7)
+            if steps==50:
+                y-=.74*gauss((z-.32)/2.75)*gauss((x+6.6)/3.4)
+                y+=.97*gauss((z+2.23)/2.79)
+                x+=.61*gauss((z+1.64)/1.83)
+                x-=.48*gauss((z-2)/2)
+                x-=.84*gauss((z+27)/3.3)
+                x-=.71*gauss((z+8)/2.21)*smooth((x+10)/4)
+                x+=.36*gauss((z-.72)/2.8)
+                x-=.63*gauss((z+24)/2.15)
+                z+=.86*gauss((z+24.1)/4)
+                y-=.78*gauss((z-7.11)/1.84)*gauss((x+.8)/2)
+            x-=.18*gauss((z+1)/3.1)*gauss((x-8)/1.2)
+            if steps==40:
+                z-=.84*gauss((z+14)/2.6)*smooth((x-4)/5)
+                y-=.88*gauss((z+14)/3.3)*smooth((x-4)/5)
+            x-=1.01*gauss((z-5)/2.95)*smooth((x-5.2)/3)
+            x-=.92*gauss((z+7.82)/2.79)*smooth((x-5.2)/3)
+            x+=1.67*gauss((z+14.32)/2.84)*smooth((x-6.2)/4)
+            if steps==50:
+                x-=.48*smooth((-z-11)/5)+1.34*gauss((z+25)/2.9)*smooth((x+13)/3)
+                x+=2.93*gauss((z+24)/3.5)*smooth((-x-10)/4)
+                x-=1.23*gauss((z+12.9)/2.83)*smooth((-x-9)/4)
+                x+=.89*gauss((z+14)/3.2)*smooth((x+9)/4)
+                x-=.85*gauss((z+6)/2.4)*smooth((x+10)/2)
+                x+=1.31*gauss((z+29)/2.9)
+                y+=2.21*smooth((-z-8)/5)
+                z+=1.26*smooth((-z-18)/8)
+            if steps==40:
+                y-=4.43*smooth((-z-10)/10)*smooth((y-16)/6)
+                y+=.92*gauss((z+16)/2.8)
+                z-=3*smooth((-z-9)/8)*smooth((x-5)/4)
+                x-=.69*smooth((z-5)/4)*smooth((11-y)/6)
+                x+=.89*smooth((-x-4)/3)*gauss((z-7.24)/2.64)
+                z-=1.59*smooth((y-8)/5)*smooth((z-6)/4)
+                z+=.83*gauss((z-11)/2.5)*smooth((10-y)/5)*gauss(x/5)
+                x+=.93*smooth((x-6)/4)*gauss((z+3)/3.7)
+                x+=1.77*gauss((z+14)/3.2)*smooth((x-7)/4)
+                y-=gauss((z+14.6)/3.37)*smooth((x-4)/5)*(6.33*smooth((12-x)/5)+2.74)
+                tlong=smooth((-z-15)/4)
+                y+=tlong*(2.31*gauss((z+20)/3.1)-1.11*gauss((z+28)/3.4))
+                y-=tlong*smooth((-x-4)/6)*2.34
+                if lines[0,4,0]<0:
+                    # Fan the inner sheets into the forelock.
+                    fan=smooth((7-u[:,None])/7)*gauss((z-6.15)/4.72)
+                    y-=fan*4.15
+                    x+=fan*1.18
+            y+=.5*smooth((z-4)/5)*smooth((2-y)/3)
+            z+=.91*gauss((z-8)/2.46)*smooth((5-y)/5)*gauss(x/4)
+            
+            z-=.52*smooth((z-6)/4)*smooth((2-y)/3)
+            y-=.94*smooth((z-6)/3)*smooth((2-y)/4)
+            x-=.78*gauss((z+1)/2.7)*smooth((x-5)/3)*smooth((7-y)/3)
+
         root=norm(p[:,0]-sc.C)
         p[:,0]=sc.C+root*(sc.radius(root)-.038)[:,None]
         if steps==8:
@@ -262,13 +338,13 @@ def grow(sc,colors):
             ang=rng.uniform(-.055,1.28,(num,1))*sign
             b=sc.edge(ang)+rng.normal(.017,.037,ang.shape)
             dt=t[:,:,0]
-            phase0=rng.normal(.035,.075,ang.shape)+(sign*.24 if sc.w.name!="emily" else np.where(ang>.19,.29,-.34))
+            phase0=rng.normal(.035,.075,ang.shape)+(sign*.24 if sc.w.name!="emily" else np.where(ang>.34,.29,-.34))
             p=sc.on(ang+phase0*dt,b+dt*rng.uniform(.05,.26,ang.shape),-.062+.245*np.sin(dt*2))
         if sc.w.name=='emily' and steps==40:
             # A few fibres are rooted along the hidden crown for fullness.
             p[:,0]=sc.on(np.arctan2(root[:,0],-root[:,1]),np.arcsin(root[:,2]),-.025)
         thick=.0115 if sc.w.name=='emily' else .0095
-        if steps<11:thick*=.66
+        if steps<11:thick*=.43 if sc.w.name=="emily" else .66
         r=.88*thick*(.05+.95*(1-smooth((t-.57)/.45))**.61)*rng.uniform(.71,1.3,(num,1,1))
         tint=rng.normal(1,.22,(controls*4,1,1))[cluster]*rng.uniform(.7,1.32,(num,1,1))
         streak=rng.uniform(0,1,(controls*4,1,1))[cluster]**4
@@ -277,7 +353,23 @@ def grow(sc,colors):
         c*=np.array([1.54,1.65,1.86]) if sc.w.fem else np.array([1.53,1.61,1.72])
         if sc.w.name=='emily':
             zone=gauss((p[:,:,0:1]-1.1)/2.15)*gauss((p[:,:,2:3]-7.4)/1.65)*smooth((5-p[:,:,1:2])/4)
-            c*=np.array([1.27,1.42,1.66])*(1-np.array([.53,.63,.72])*zone)
+            c*=np.array([1.26,1.38,1.29])*(1-.55*zone)
+            c*=1-.33*gauss((p[:,:,1:2]-9)/5.7)*gauss((p[:,:,2:3]+9)/10)
+            c*=1-.10*gauss((p[:,:,2:3]+24)/7)
+            c*=1-.44*gauss((p[:,:,2:3]+4)/5)*smooth((p[:,:,1:2]-6)/6)
+            c*=1-.59*gauss((p[:,:,2:3]-6.42)/1.21)*gauss((p[:,:,0:1]+.48)/2.43)*smooth((5-p[:,:,1:2])/5)
+            c[:,:,2:3]*=.968+.275*smooth((c[:,:,0:1]-.61)/.75)-.18*smooth((.49-c[:,:,0:1])/.34)
+            c*=1+.12*smooth((p[:,:,2:3]+18)/5)*smooth((8-p[:,:,1:2])/5)
+            c*=rng.uniform(.161,1.845,(controls*4,1,1))[cluster]
+            if steps<=9:c*=.265
+            c*=1-.098*smooth((p[:,:,1:2]-7)/7)*smooth((c[:,:,0:1]-.39)/.6)
+            c[:,:,2:3]*=.937+.061*smooth((c[:,:,0:1]-.52)/.51)-.091*smooth((.63-c[:,:,0:1])/.47)
+            c[:,:,2:3]*=1-.104*smooth((.41-c[:,:,0:1])/.38)
+            if steps==50:
+                p[:,:,0]-=.68*gauss((p[:,:,2]-2.2)/1.89)
+                p[:,:,1]-=.35*gauss((p[:,:,2]-3.1)/2.28)
+        if sc.w.name=='emily' and steps>=36:
+            p=gaussian_filter(p,(0,1.49 if steps==50 else .81,0),mode='nearest')
         pos.append(p);rad.append(r);col.append(c)
         counts.extend([steps]*num)
         guides_data.append(lines.reshape(-1,3))
@@ -304,6 +396,61 @@ def rig_guides(w,ob,points):
         key=driver.shape_key_add(name=label)
         key.value=0
         key.data.foreach_set('co',((points+u[:,None]*d)*.01).astype('f').ravel())
+    # The side drawing carries the long wave behind her shoulder.
+    # Blend in a second physical drape with the same roots and strand IDs.
+    q=points-w.O
+    fore=np.zeros(len(q))
+    begin=2*29*40
+    fore[begin:begin+24*50]=1
+    h=smooth((-z-1.2)/10)*fore
+    dest=points.copy()
+    dest[:,1]+=h*(np.interp(-z,[1,5,8,12,17,21,27,31],[6.2,10,11,11.6,15,18.2,20.1,21.1])-y)
+    dest[:,0]+=h*(-x*.17)
+    dest[:,1]+=fore*(.84*gauss((z+.5)/2.6)-2.37*gauss((z+15.3)/4.17)+2.41*gauss((z+20.17)/3.25)-2.98*gauss((z+25.48)/3.6))
+    dest[:,1]+=(1-fore)*gauss((z+14)/4.33)*smooth((x-1)/6)*3.64
+    dest[:,1]+=(1-fore)*gauss((z-9)/2.31)*smooth((y-7)/6)*.48
+    dest[:,2]-=.71*smooth((z-8)/3.1)*smooth((y-1.6)/4)
+    dest[:,1]-=fore*1.09*gauss((z+14)/2.8)
+    dest[:,0]-=fore*smooth((-z-9)/9)*smooth((z+34)/7)*(14.8+.63*(x+10))
+    frac=np.zeros_like(x)
+    frac[begin:begin+24*50]=np.repeat(np.linspace(-1,1,24),50)
+    dest[:,1]+=fore*smooth((-z-14)/5)*(-.44+2.66*frac-4.13*gauss((z+19.4)/3.35)+1.66*gauss((z+26)/4.2))
+    dest[:,1]+=fore*(3.41*gauss((z+4.3)/2)-2.85*gauss((z+15)/4.21)-4.47*gauss((z+26)/6))
+    key=driver.shape_key_add(name='TuckBack',from_mix=False)
+    key.value=0
+    key.data.foreach_set('co',(dest*.01).astype('f').ravel())
+    # Swivel in the other reference as a separate pin-able shoulder drape.
+    dest=points.copy()
+    u=smooth((-z-6)/8)
+    dest[:,0]-=u*fore*(3.22-.95*gauss((z+13)/4)-.64*gauss((z+22)/3))
+    dest[:,0]-=smooth((8-z)/7)*gauss((z+10)/5)*smooth((x-4)/3)*2.03
+    dest[:,0]-=smooth((z+6)/6)*smooth((abs(x)-5)/3)*1.23
+    dest[:,0]-=gauss((z-9)/3)*smooth((4-x)/4)*1.48
+    dest[:,0]-=gauss((z+26)/3)*fore*.31
+    dest[:,0]+=gauss((z+14.1)/3)*fore*.36
+    dest[:,0]+=gauss((z-1)/2.62)*gauss((x+6)/2.9)*.91
+    dest[:,0]-=gauss((z+8)/3.8)*gauss((x+7)/3)*.66
+    dest[:,0]+=fore*(1.34*gauss((z+1.4)/2.41)+1.32*gauss((z+24.6)/2.36))
+    dest[:,0]-=fore*.95*gauss((z+7.9)/3.31)
+    dest[:,0]-=smooth((x-2)/3)*gauss((z+12.1)/4)*1.27
+    dest[:,2]+=smooth((-x-1)/4)*gauss((z-9)/2.4)*.38
+    dest[:,0]+=fore*(.97*gauss((z+1.7)/1.87)*smooth((x+10)/3)-1.1*gauss((z+6)/2.64)*smooth((x+11)/4)+1.05*gauss((z+10.45)/2.46)*smooth((-x-8)/3))
+    dest[:,0]-=fore*(1.59*gauss((z+26.94)/3.51)+.61*gauss((z+2.15)/2.86)*smooth((-x-9)/2))
+    dest[:,0]+=.96*gauss((z-9.1)/2.65)*smooth((-x-4)/2)
+    dest[:,0]-=.78*smooth((x-5)/3)*gauss((z-6)/3.71)
+    dest[:,0]-=.66*smooth((x-5)/3)*gauss((z+13)/4)
+    dest[:,2]-=1.22*smooth((x-5)/3)*gauss((z+16)/4.1)
+    dest[:,2]+=.61*gauss((z-6.4)/1.61)*smooth((4-y)/4)
+    for start,count,steps in [(0,58,40),(begin,24,50),(begin+1200,14,36)]:
+        sl=slice(start,start+steps*count)
+        for k in (driver.data.shape_keys.key_blocks['TuckBack'],):
+            a=np.array([p.co[:] for p in k.data])*100
+            a[sl]=points[sl]+gaussian_filter((a[sl]-points[sl]).reshape(count,steps,3),(0,1.46,0),mode='nearest').reshape(-1,3)
+            k.data.foreach_set('co',(a*.01).astype('f').ravel())
+        dest[sl]=points[sl]+gaussian_filter((dest[sl]-points[sl]).reshape(count,steps,3),(0,1.25,0),mode='nearest').reshape(-1,3)
+    key=driver.shape_key_add(name='DrapeRight',from_mix=False)
+    key.value=0
+    key.data.foreach_set('co',(dest*.01).astype('f').ravel())
     influence=smooth((-z-3)/17)
     for k,wt in [('Head',1-.81*influence),('Neck',.26*influence),('Spine2',.55*influence)]:
         vg=driver.vertex_groups.new(name=k)

@@ -15,8 +15,8 @@ def textile(label,col):
     noise.inputs['Detail'].default_value=6
     mix=nt.nodes.new('ShaderNodeMixRGB')
     c=np.asarray(rgb(col))
-    mix.inputs[1].default_value=tuple(c*.49)+(1,)
-    mix.inputs[2].default_value=tuple(c*1.52)+(1,)
+    mix.inputs[1].default_value=tuple(c*.79)+(1,)
+    mix.inputs[2].default_value=tuple(c*1.23)+(1,)
     nt.links.new(noise.outputs[0],mix.inputs[0])
     nt.links.new(mix.outputs[0],nt.nodes.get('Principled BSDF').inputs[0])
     return m
@@ -138,6 +138,7 @@ def foundation(w,top,bottom):
     disp+=.21*np.sin(cuff*2.27-.57*y)*gauss((cuff+2.35)/3)
     if not w.main:disp+=.78
     p=v+n*disp[:,None]
+    p+=n*(.30*gauss((cuff+1.4)/.73)+.23*gauss((neck-1.31)/.65))[:,None]
     _,front=shell(w,'Bodice' if w.name=='emily' else 'Henley' if w.main else 'Jacket',p,f,d,top,.25)
     x0,y0,z0=w.v[F].mean(1).T
     a,b=edges(w,np.c_[x0,y0,z0])

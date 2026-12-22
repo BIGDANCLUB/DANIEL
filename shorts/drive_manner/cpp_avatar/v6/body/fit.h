@@ -161,8 +161,15 @@ struct Retarget {
         armPoint.z+=(armPoint.z-c.z)*.175*carpus;
         V q=mix(original,armPoint,shoulderBlend);
         if(u<.48){
+            double plane=194.6+.277*(q.x-24.)+.0138*sq(q.z+10.4);
+            double shoulder=smooth(23.,42.,q.x)*smooth(84.,56.,q.x)*smooth(216.,196.,q.y);
+            q.y+=shoulder*.945*(plane-q.y);
             double cap=bell(q.x,75,20)*smooth(230.,202.,q.y);
-            q.y-=4.2*cap;
+            q.y-=3.7*cap;
+            // Leave room under the arm for the axillary fold during
+            // adduction. Do not displace the lateral deltoid contour.
+            q.y-=5.2*bell(q.x,109.,23.)*smooth(222.,244.,q.y);
+            q.y-=1.5*bell(q.x,110.,24.)*smooth(232.,201.,q.y);
         }
         return q;
     }
@@ -176,6 +183,12 @@ struct Retarget {
             0,w.z*49+1.6*bell(u,.38,.27)};
         V q=mix(thigh,calf,smooth(-.075,.09,(t-1+u)*.5));
         q.x-=2.2*bell(q.y,734,50);
+        double calfFull=bell(q.y,795,64);
+        double tendons=bell(q.y,893.,34.);
+        double centerX=55.48+3.22*smooth(779.,871.,q.y);
+        q.x+=(q.x-centerX)*(.122*calfFull+.183*tendons);
+        q.z+=(q.z+5.7)*(.045*calfFull+.059*tendons);
+        q.x-=.62*calfFull;
         return q;
     }
     Sample vertex(int index)const{
@@ -194,7 +207,7 @@ struct Retarget {
                 double arm=findWeight(w,a.arm);
                 double inner=smooth(233.,250.,q.y);
                 double outer=smooth(236.,210.,q.y);
-                double c=mix(76.,84.,inner)-outer*6;
+                double c=mix(76.,88.,inner)-outer*5.4;
                 double roll=smooth(c-19,c+25,q.x);
                 double upperWeight=mix(arm,roll,.57);
                 upperWeight*=smooth(46.,76.,q.x)*smooth(267.,234.,q.y);

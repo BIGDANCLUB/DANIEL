@@ -8,7 +8,7 @@ struct Articulation {
     double width,mid,rise,gap,curve,up,purse,teeth;
 };
 const map<string,Articulation> speech{
-    {"",         {9.59,137.40,1.64,.042,.82,.42,0.,0.}},
+    {"",         {8.95,137.40,1.87,.042,.82,.42,0.,0.}},
     {"aa",       {11.16,137.07,.64,11.73,.68,.42,.02,.145}},
     {"ih",       {11.42,137.38,1.31,3.37,.76,.51,.02,.81}},
     {"ou",       {4.83,137.06,.13,4.56,.59,.47,1.60,.01}},
@@ -20,9 +20,9 @@ const map<string,Articulation> speech{
     {"happy",    {12.94,137.08,3.65,12.38,.68,.35,.13,.18}},
     {"angry",    {8.69,136.78,-2.25,.041,1.,.42,-.23,0.}},
     {"sad",      {11.01,136.97,-2.06,7.89,.52,.47,.09,.217}},
-    {"relaxed",  {8.39,137.58,1.84,.045,.89,.42,.06,0.}},
+    {"relaxed",  {8.91,137.58,1.91,.045,.89,.42,.06,0.}},
     {"surprised",{3.87,137.28,-.08,6.36,.52,.44,1.05,.067}},
-    {"smile",    {10.93,137.53,2.58,.041,.79,.42,.13,0.}},
+    {"smile",    {9.81,137.53,2.43,.041,.79,.42,.13,0.}},
     {"grin",     {13.02,137.41,3.01,5.46,.79,.38,.15,.93}},
     {"closedSmile",{11.23,137.53,3.18,.046,.84,.42,.18,0.}},
     {"openSmile",{12.61,137.13,4.17,14.28,.64,.39,.13,.158}},
@@ -39,7 +39,7 @@ struct Mouth {
         return f.gap*d*widen;
     }
     double edge(double t,bool upper)const{
-        double arch=restingMouth(t)-lipCenter+1.64*sq(t);
+        double arch=restingMouth(t)-lipCenter+1.87*sq(t);
         double y=f.mid-f.rise*t*t+arch*(1.-.61*smooth(.1,7.,f.gap));
         if(key=="sad"||key=="scream")y-=.78*bell(abs(t),.56,.39);
         if(key=="worried")y+=.56*sin(2.73*pi*t)+.16*sin(4.1*pi*t);
@@ -68,15 +68,16 @@ struct Mouth {
         double masked=(1.-smooth(.71,1.,v))*(1.-smooth(.1,.95,q));
         double roll=upper ? (.73*bell(distance,0.,1.71)+.962*bell(distance,1.32,.99)
                                   +.15*bell(a,.32,.21)*bell(distance,1.62,.74))
-                          : (.547*bell(distance,0.,1.77)+1.08*bell(distance,1.41,1.16)
-                                  -.51*bell(distance,3.89,1.53));
+                          : (.487*bell(distance,0.,1.77)+.876*bell(distance,1.403,1.25)
+                                  -.332*bell(distance,3.82,1.57));
         double corner=bell(a,1.,.14)*bell(q,0.,.147)*bell(distance,.17,1.29);
         double purse=f.purse*bell(distance,.56,2.19)*width;
         p.z+=masked*(roll*center+purse-.506*corner);
         if(v==0.&&i<=mouthN){
             // Share exactly one point at the corner and a small, level
             // edge at rest. A split of 0.04 keeps the interior triangulated.
-            p.z=faceSurface(sgn(j)*x,y).z+.72*center+.91*f.purse*width-.506*corner;
+            p.z=faceSurface(sgn(j)*x,y).z+(.942-.12*smooth(.13,8.,f.gap))*center
+                +.91*f.purse*width-.506*corner;
         }
         // Match the jaw on the fixed seam. Grow from the *resting* row,
         // independent of how many vowel deltas are added by the film.
@@ -88,7 +89,7 @@ struct Mouth {
         V top=surface(mouthN*t,0,true),bottom=surface(mouthN*t,0,false);
         V p=mix(top,bottom,v);
         double room=opening(sin(pi*.5*t));
-        double depth=min(5.13,.46*room);
+        double depth=min(5.1,.45*room);
         p.z-=depth*pow(max(0.,sin(pi*v)),.72);
         return p;
     }
@@ -140,15 +141,15 @@ void makeMouth(){
     // lower edge on open vowels. Never stretch teeth all the way to the
     // corners. The dark well remains behind the tongue from both sides.
     for(bool upper:{true,false}) {
-        poseGrid(detail,30,5,[&](double u,double v,const string &k){
+        poseGrid(detail,40,5,[&](double u,double v,const string &k){
             Mouth m(k);
-            double t=(2.*u-1.)*(upper?.687:.468);
+            double t=(2.*u-1.)*(upper?.662:.462);
             double span=upper?m.f.teeth:.042*smooth(4.,9.,m.f.gap);
-            double h=(.007+span)*(1.-.31*t*t)*smooth(1.,.774,abs(2.*u-1.));
+            double h=(.007+span)*(1.-.31*t*t)*smooth(1.,.712,abs(2.*u-1.));
             double v0=upper?.023+v*h:.985-(1.-v)*h;
             double amt=min(.91,.15*m.opening(t));
             V p=m.lining(t,v0);
-            p.z+=amt*(.24+.52*sin(pi*v0)+.13*sin(pi*u));
+            p.z+=amt*(.24+.52*sin(pi*v0)+.13*sin(pi*u))*smooth(1.,.744,abs(2.*u-1.));
             V c=mix(rgb(0xb19095),rgb(0xfff6ec),.22+.77*smooth(.0,.74,v));
             if(!upper)c=mix(rgb(0xfad6c2),rgb(0xe6978b),.56*v);
             if(m.f.teeth>.6)c+=V{4,8,6}*bell(v,.31,.31);
@@ -156,14 +157,15 @@ void makeMouth(){
             return Pt(p,c);
         },1,keys);
     }
-    poseGrid(detail,32,9,[&](double u,double v,const string &k){
+    poseGrid(detail,38,11,[&](double u,double v,const string &k){
         Mouth m(k);
-        double t=(2*u-1.)*.81;
-        double y0=.531+.398*t*t+.041*bell(t,0.,.125);
+        double t=(2*u-1.)*.749;
+        double y0=.546+.417*t*t+.028*bell(t,0.,.148);
         double y=mix(y0,.959,v);
         V p=m.lining(t,y);
         double amt=min(1.89,.165*m.opening(t));
-        p.z+=amt*(.23+.72*pow(sin(pi*v),.8))*sin(pi*u);
+        double round=pow(sin(pi*u),.737);
+        p.z+=amt*(.213+.577*pow(sin(pi*v),.87))*round-.72*(1.-round)*smooth(2.,8.,m.f.gap);
         V c=mix(rgb(0xbe525a),rgb(0xff998f),smooth(.06,.97,v));
         c=mix(c,rgb(0x8e3840),.73*pow(abs(t),2.9));
         c+=V{19,11,9}*bell(abs(t),.26,.229)*bell(v,.214,.161);
@@ -176,10 +178,10 @@ void makeMouth(){
             double t=2*u-1.;
             V p=m.surface(t*mouthN,0.,top);
             double a=abs(sin(.5*pi*t)),opening=smooth(.12,9.,m.f.gap);
-            double width=(.065+.417*pow(sin(pi*u),.427))*(.81+.41*opening+.796*bell(a,.907,.09));
+            double width=(.056+.391*pow(sin(pi*u),.427))*(.81+.41*opening+.855*bell(a,.921,.101));
             p.y+=width*(v-.51)*(top?1.:.62);
             p.z+=.135+(top?.064:0.);
-            V c=top?mix(rgb(0x682e29),rgb(0xc06258),.9*bell(a,0.,.648))
+            V c=top?mix(rgb(0x682e29),rgb(0xc06e60),.9*bell(a,0.,.648))
                    :mix(rgb(0x843633),rgb(0xea8371),.95*bell(a,0.,.57));
             return Pt(p,c);
         },1,keys);

@@ -49,7 +49,8 @@ export function phoneCheck(root,phone){
         let list=[]
         for(let k=0;k<poly.length;k++){
           const u=poly[k],v=poly[(k+1)%poly.length]
-          let d=sign*u.getComponent(j)-range[j],e=sign*v.getComponent(j)-range[j]
+          const radius=j===2?(sign===1?.0066:.0085):range[j]
+          let d=sign*u.getComponent(j)-radius,e=sign*v.getComponent(j)-radius
           if(d<0)list.push(u)
           if(d<0!==e<0)list.push(u.clone().lerp(v,d/(d-e)))
         }

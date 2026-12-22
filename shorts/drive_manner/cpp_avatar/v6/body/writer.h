@@ -45,7 +45,15 @@ void atlas(){
 }
 struct Export: GLB {
     Export(){
-        pose.init(rig,true);idle.fk();driver.drive();cafe(eating,1.1);eating.fk();
+        pose.init(rig,true);idle.fk();driver.drive();cafe(eating,1.1);
+        for(int sign:{-1,1}){
+            auto &leg=sign>0?rig.left:rig.right;
+            Q thigh=rot(88.,0,5.15*sign),shin=rot(-1.7,0,1.27*sign);
+            eating.local[leg.thigh]=thigh;
+            eating.local[leg.knee]=thigh.inverse()*shin;
+            eating.local[leg.ankle]=shin.inverse()*rot(0,3.85*sign);
+        }
+        eating.fk();
     }
     string morphs(int id,int mat,Mesh&m){
         auto normals=poseNormals(*this,id,mat,m);

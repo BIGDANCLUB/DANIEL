@@ -42,8 +42,8 @@ struct Ear {
         double lobe=bell(u,-.093,.52)*bell(v,.804,.246);
         double relief=1.38+2.59*roll-1.26*bowl+.86*anti+.69*arc+.85*fork+
                       1.34*tragus-.72*canal+1.04*lobe-.82*bell(r,1.,.071);
-        double shade=.236+.326*bowl+.198*canal+.262*bell(r,.682,.115)*smooth(.53,.21,v)
-                    -.184*roll-.116*anti-.041*fork-.092*arc-.111*tragus-.142*lobe;
+        double shade=.222+.407*bowl+.269*canal+.319*bell(r,.682,.118)*smooth(.53,.21,v)
+                    -.191*roll-.152*anti-.061*fork-.131*arc-.12*tragus-.15*lobe;
         V center{49.74*s,113.97,-6.96};
         V p=center+horizontal()*x+vertical()*y+outward()*relief;
         return {p,shade};
@@ -83,8 +83,17 @@ struct Ear {
             V h=horizontal()*(sin(a)*1.77)-Y*(cos(a)*2.68);
             V mid=outer-outward()*3.24-h*.21;
             V pos=hermite(outer,p,mid-outer+h, (p-mid)*1.3,v);
-            double sh=mix(shade,.195,v)+.093*sin(pi*v);
-            Pt q=swatch(pos,sh,.19);
+            // Reconstruct the colour at the cut-out using exactly the
+            // same latitude and circumferential coordinate as rear().
+            double w=cranium.w(p.y);
+            double angle=acos(clamp(abs(p.x)/w,0.,1.));
+            double arc=smooth(0.,.51,angle/(.5*pi));
+            V c=mix(pigment(s*w,p.y),rgb(0xdfaa9a),.68*smooth(.0,.68,arc)*smooth(155.,143.,p.y));
+            double amount=(skinBase.x-c.x+1.5*(skinBase.y-c.y))/303.;
+            double warmth=clamp((c.x-skinBase.x+99.*amount)/9.,-.968,.968);
+            double t=smooth(.23,.94,v);
+            double sh=mix(shade,amount,t)+.123*sin(pi*v)*(1.-t);
+            Pt q=swatch(pos,sh,mix(.09,warmth,t));
             q.n=unit(mix(outward(),rearNormal(p),smooth(.24,.99,v)));
             return q;
         },-s,{},true);
@@ -110,8 +119,9 @@ void upperNeck(){
         double rz=19.96+1.04*low+1.93*smooth(.57,.15,v);
         double center=-5.5+1.92*smooth(.91,.13,v);
         V p{rx*sin(a),y,center+rz*cos(a)};
-        double edge=149.1+.74*p.z-.082*abs(p.x);
-        double shadow=.302*smooth(edge+8.38,edge-9.12,y)+.116*smooth(.21,-.85,cos(a));
+        double edge=149.46+.69*p.z-.069*abs(p.x);
+        double shadow=.348*smooth(edge+8.64,edge-7.21,y)+.131*smooth(.21,-.85,cos(a));
+        shadow+=.117*bell(y,149.6+.28*p.z,5.24)*smooth(.96,.18,cos(a));
         shadow*=smooth(.94,.637,v);
         Pt q=swatch(j==nv?seam:p,shadow,.25*smooth(.914,.58,v));
         q.n=unit({sin(a)/rx,0.,cos(a)/rz});

@@ -11,7 +11,7 @@ namespace atelier::face {
 constexpr int inner=10, eyeN=32, outside=12, halfN=inner+eyeN+outside;
 constexpr int mouthN=18, cheekN=32;
 constexpr int upperRows=14, lowerRows=11, lipRows=14;
-constexpr double inEye=10.78,outEye=37.55;
+constexpr double inEye=11.12,outEye=37.16,outerCorner=107.28;
 constexpr double browY=88.5, orbitalFloor=121.6, lipStart=126.4, lipCenter=137.4, lipEnd=151.6;
 constexpr double chin=155.75;
 constexpr double throat=164.115+.020*1006/1.68;
@@ -24,12 +24,12 @@ const Profile cranium{
     {17., .04, -5., -5.1},{20.,18.,14.,-25.},{29.,32.3,35.,-41.8},{42.,43.7,48.2,-53.7},
     {56.,49.83,54.34,-60.7},{72.,52.29,56.52,-63.14},{83.,52.46,55.73,-62.24},
     {91.,52.21,54.23,-60.1},{99.,51.87,52.68,-57.73},{105.,51.35,52.05,-55.1},
-    {111.,50.54,52.43,-51.37},{117.,49.23,53.19,-46.86},{122.,47.61,53.83,-40.82},
-    {127.,45.10,54.07,-34.21},{131.,42.34,54.30,-27.92},{135.,38.62,54.52,-20.08},
-    {139.,33.68,54.22,-12.51},{143.,27.45,53.0,-4.68},{147.,20.14,52.23,4.3},
-    {150.,14.14,52.07,13.4},{152.5,9.02,51.85,23.31},{154.1,5.51,51.08,32.4},
-    {155.1,3.03,49.81,39.31},{155.53,1.67,48.53,42.82},{155.70,.79,47.23,44.6},
-    {chin,0.,46.1,46.1}
+    {111.,50.36,52.43,-51.37},{117.,48.38,53.19,-46.86},{122.,45.91,53.83,-40.82},
+    {127.,42.50,54.07,-34.21},{131.,38.97,54.30,-28.43},{135.,34.86,54.47,-21.62},
+    {139.,30.23,54.01,-14.34},{143.,25.14,51.72,-6.2},{147.,19.39,50.31,3.7},
+    {150.,14.24,50.1,12.45},{152.5,9.39,49.72,21.38},{154.1,5.98,49.08,30.91},
+    {155.1,3.38,47.97,37.59},{155.53,1.88,46.32,40.89},{155.70,.86,45.24,42.72},
+    {chin,0.,44.1,44.1}
 };
 double equator(double y) {
     return mix(cranium.b(y),cranium.f(y),.484+.027*bell(y,124.,18.));
@@ -57,9 +57,9 @@ double globe(double a, double y) {
 double meridian(double y) {
     static const Curve tip{
         {84.,55.62},{92.,54.36},{99.36,52.7},{104.,52.15},{107.5,52.21},
-        {111.,52.81},{114.37,53.97},{116.64,55.31},{119.15,57.67},
-        {120.54,58.97},{121.96,59.61},{123.12,59.69},
-        {124.17,59.42},{125.83,58.15},{127.8,56.49},{129.6,55.52},
+        {111.,52.81},{114.37,54.35},{116.64,55.83},{119.15,58.19},
+        {120.54,59.47},{121.96,60.21},{123.12,60.29},
+        {124.17,59.90},{125.83,58.51},{127.8,56.67},{129.6,55.52},
         {131.8,54.98},{134.26,54.94},{136.16,54.76},{138.,54.31}};
     return tip(y);
 }
@@ -99,7 +99,7 @@ Pt swatch(V p,double shade,double warmth=0.) {
     return Pt(p,white,.10+.80*sat(shade),.919+.065*clamp(warmth,-1.,1.));
 }
 double restingMouth(double t) {
-    return lipCenter-1.64*sq(t)+.13*bell(t,0.,.19)-.12*bell(abs(t),.36,.19);
+    return lipCenter-1.87*sq(t)*(.86+.14*sq(t));
 }
 V pigment(double x,double y) {
     double a=abs(x), q=a/max(.4,cranium.w(y));
@@ -119,23 +119,21 @@ V pigment(double x,double y) {
     c=mix(c,rgb(0xeca38f),.19*smooth(95.,66.,y-11.*sq(a/45.)));
     c=mix(c,rgb(0xe79885),.25*smooth(.86,1.02,q));
     c=mix(c,rgb(0xffead9),.17*smooth(.955,1.,q)*smooth(111.,140.,y));
-    // Two tiny warm accents beneath the wings and a soft, oblique reflection.
-    // Do not mark the centre of the nose with a single isolated dot.
-    c=mix(c,rgb(0xe08d7d),.21*bell(x,0.,5.42)*bell(y,126.61,1.91));
-    c=mix(c,rgb(0xd08c83),.095*bell(x,3.5,2.36)*bell(y,121.21,4.2));
-    c=mix(c,rgb(0xf2ad9e),.25*bell(a,4.27,1.62)*bell(y,125.9,1.52));
-    c=mix(c,rgb(0xa7645b),(.132+.36*smooth(-3.,3.,x))*bell(a,1.67,.741)*bell(y,126.97-.34*(a-1.48),.217));
-    c=mix(c,rgb(0xfff3e6),.54*bell(x,-1.18-.19*(y-121.5),1.19)*bell(y,121.5,2.38));
-    c=mix(c,rgb(0xfff8ee),.93*bell(x,-1.19-.21*(y-121.4),.811)*bell(y,121.4,1.77));
-    c=mix(c,rgb(0xffeddf),.25*bell(x,-.81,.99)*bell(y,115.4,5.21));
+    // One small, oblique highlight. Keep a short warm break just
+    // underneath it, with no broad specular patch over the bridge.
+    c=mix(c,rgb(0xdb8977),.129*bell(x,.24,2.51)*bell(y,126.42,1.29));
+    c=mix(c,rgb(0xce8a81),.056*bell(x,3.28,2.29)*bell(y,121.15,4.1));
+    c=mix(c,rgb(0xae5f54),.625*bell(x,.48,.398)*bell(y,126.57+.43*(x-.48),.33));
+    double glint=hypot((x+.86+.22*(y-121.87))/.791,(y-121.87)/1.618);
+    c=mix(c,rgb(0xfff9ef),.87*smooth(1.38,.547,glint)+.115*bell(glint,0.,1.57));
     // Lip pigment is painted in the coordinates of the resting edge loops.
     // UVs stay put on the moving skin as the mouth opens.
-    double t=x/9.59, d=y-restingMouth(clamp(t,-1.,1.)), cover=smooth(1.14,.50,abs(t));
+    double t=x/8.95, d=y-restingMouth(clamp(t,-1.,1.)), cover=smooth(1.14,.50,abs(t));
     c=mix(c,rgb(0xff9186),.26*cover*bell(d,1.13,2.22));
-    c=mix(c,rgb(0xd27672),.22*cover*bell(d,-.23-.26*bell(abs(t),.37,.23),.69));
-    c=mix(c,rgb(0xf77c70),.4*cover*bell(d,.71,1.05));
+    c=mix(c,rgb(0xd27672),.181*cover*bell(d,-.23-.26*bell(abs(t),.37,.23),.69));
+    c=mix(c,rgb(0xf77c70),.315*cover*bell(d,.71,1.05));
     c=mix(c,rgb(0xc17e73),.19*bell(t,0.,.48)*bell(d,3.61,.91));
-    c=mix(c,rgb(0xcc756b),.32*bell(a,9.44,.81)*bell(d,-.09,.53));
+    c=mix(c,rgb(0xcc756b),.32*bell(a,8.88,.72)*bell(d,-.09,.53));
     c=mix(c,rgb(0xfff3e4),.83*bell(t,-.127,.126)*bell(d,1.64,.235));
     c=mix(c,rgb(0xfff8ee),.55*bell(t,.141,.062)*bell(d,1.53,.189));
     return c;
@@ -199,7 +197,7 @@ double lowerColumn(double i,double y) {
     return w*sin(mix(asin(seam/w),pi/2,(i-cheekN)/(halfN-cheekN)));
 }
 double aroundSocket(bool top,double v) {
-    return mix(106.6,top?browY:orbitalFloor,.38*v+.62*v*v);
+    return mix(outerCorner,top?browY:orbitalFloor,.38*v+.62*v*v);
 }
 double lipLevel(bool top,double v) {
     return mix(lipCenter,top?lipStart:lipEnd,.27*v+.73*v*v);
@@ -217,7 +215,7 @@ const vector<double> yTable=[]{
 }();
 constexpr int backN=18,auralN=6;
 const int earFirst=lower_bound(yTable.begin(),yTable.end(),95.)-yTable.begin();
-const int earLast=lower_bound(yTable.begin(),yTable.end(),131.4)-yTable.begin();
+const int earLast=lower_bound(yTable.begin(),yTable.end(),127.93)-yTable.begin();
 V rear(int s,double col,double y){
     double a=.5*pi*(1.+col/backN),m=equator(y);
     return {s*cranium.w(y)*sin(a),y,m+(m-cranium.b(y))*cos(a)};
@@ -309,6 +307,9 @@ void makeFace(){
         double a=pi*(u-.5), y=chin-.011-37.1*sq(1.-v);
         V p=faceSurface(sin(a)*cranium.w(y),y);
         p.z-=pow(cos(a),1.47)*(.21+5.63*smooth(153.5,141.,y));
+        // Never let the auxiliary screen-space outline enter the mouth
+        // cavity, even for DM-006's additive raw-mesh speech weights.
+        p.z-=11.4*smooth(22.4,12.1,abs(p.x))*smooth(120.,128.,y)*smooth(154.6,147.,y);
         return Pt(p,rgb(0x77433d));
     });
     for(auto &pt:parts.back().primitives.at(guide).pts)

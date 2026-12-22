@@ -9,27 +9,28 @@ int eyeAtlas() {
         double r=hypot(x,y),a=atan2(y,x);
         // Brightness rises continuously to the lower rim. The pupil is
         // round in projected space, with a diffuse transition in the shadow.
-        double light=y+.13*x*x;
-        V c=mix(rgb(0x1d182a),rgb(0x544761),smooth(-.72,.05,light));
-        c=mix(c,rgb(0xad9db2),smooth(-.144,.68,light));
-        c=mix(c,rgb(0xd4b6b6),.56*smooth(.37,.91,y));
+        double light=y+.125*x*x;
+        V c=mix(rgb(0x141320),rgb(0x44374f),smooth(-.59,.025,light));
+        c=mix(c,rgb(0xb7a4ba),smooth(-.119,.636,light));
+        c=mix(c,rgb(0xe5bdad),.57*smooth(.36,.91,y));
         double fibre=.52*sin(47*a)+.29*sin(97*a+.6)+.38*cos(18*a+.4);
-        c+=V{6,5,8}*(bell(r,.654,.23)*fibre*smooth(-.45,.46,light));
+        c+=V{8,6,10}*(bell(r,.654,.23)*fibre*smooth(-.45,.46,light));
         c+=V{13,11,16}*bell(r,.731,.13)*smooth(-.14,-.4,y);
         c*=1.-.19*smooth(.021,-.24,y-.24*x*x);
-        double pupil=hypot(x,(y-.008)*.988);
+        double pupil=hypot(x,(y-.001)*1.039);
         c=mix(c,mix(rgb(0x181422),rgb(0x3a2c40),smooth(-.03,.32,y)),smooth(.257,.164,pupil));
         c+=V{13,11,16}*bell(pupil,.27,.031)*smooth(.03,.29,y);
-        double limbus=smooth(.81,.989,r);
-        c=mix(c,mix(rgb(0x241c2d),rgb(0x635064),smooth(.24,.94,y)),limbus);
-        c+=V{21,16,20}*bell(r,.935,.032)*smooth(.26,.8,y);
+        double limbus=smooth(.793,.984,r);
+        c=mix(c,mix(rgb(0x241c2d),rgb(0x604c60),smooth(.35,.96,y)),limbus);
+        c+=V{16,13,17}*bell(r,.947,.029)*smooth(.39,.84,y);
+        c+=V{21,16,21}*bell(r,.79,.057)*bell(y,.31,.216);
         // Two restrained reflections from the same side on both eyes.
-        double key=hypot((x+.232)/.112,(y+.217)/.112);
-        double fill=hypot((x-.425)/.083,(y+.171-.42*(x-.425))/.057);
-        c+=V{70,64,81}*(bell(key,0.,1.89)+.41*bell(fill,0.,1.76));
+        double key=hypot((x+.276)/.122,(y+.207)/.119);
+        double fill=hypot((x-.588)/.067,(y-.385-.36*(x-.588))/.057);
+        c+=V{66,60,77}*(bell(key,0.,1.73)+.46*bell(fill,0.,1.51));
         c=mix(c,rgb(0xfffefd),smooth(1.16,.72,key));
-        c=mix(c,rgb(0xcfc5d2),smooth(1.13,.46,fill));
-        c+=V{34,28,36}*bell(abs(x),.705,.081)*bell(y,.411,.11);
+        c=mix(c,rgb(0xfff7ee),smooth(1.27,.66,fill));
+        c+=V{21,17,25}*bell(abs(x),.703,.085)*bell(y,.38,.17);
         tex.set(i,j,c);
     }
     return paint("Minase | violet slate iris",tex);
@@ -41,7 +42,7 @@ int shadeAtlas() {
         double u=(i+.5)/w,v=(j+.5)/h;
         size_t p=(j*w+i)*4;
         bytes[p]=57;bytes[p+1]=30;bytes[p+2]=53;
-        bytes[p+3]=lround(75*pow(sin(pi*u),.36)*smooth(1.,.04,v));
+        bytes[p+3]=lround(91*pow(sin(pi*u),.36)*smooth(1.,.04,v));
     }
     png_image png{};png.version=PNG_IMAGE_VERSION;png.width=w;png.height=h;png.format=PNG_FORMAT_RGBA;
     size_t n=0;
@@ -71,13 +72,13 @@ struct Eye {
         // The canthi meet the same points in every pose. Independently
         // shaped arcs keep the upper lid level across the iris and give
         // the lower lid a soft, almost straight central segment.
-        static const Curve upper{{0.,108.18},{.07,106.56},{.18,104.75},
-            {.29,103.57},{.41,102.87},{.52,102.61},{.64,102.73},
-            {.753,103.24},{.87,104.37},{.94,105.49},{1.,106.6}};
-        static const Curve lower{{0.,108.18},{.081,109.96},{.178,111.59},
-            {.31,112.99},{.452,113.49},{.553,113.54},{.676,113.31},
-            {.79,112.43},{.89,110.7},{.96,108.51},{1.,106.6}};
-        double line=mix(108.18,106.6,t);
+        static const Curve upper{{0.,106.72},{.03125,105.32},{.122,103.59},
+            {.25,102.27},{.38,101.592},{.494,101.335},{.63,101.563},
+            {.757,102.21},{.884,103.68},{.967,105.67},{1.,outerCorner}};
+        static const Curve lower{{0.,106.72},{.03125,108.16},{.119,110.19},
+            {.276,112.21},{.422,112.841},{.528,112.91},{.678,112.69},
+            {.81,111.92},{.918,110.49},{.976,108.89},{1.,outerCorner}};
+        double line=mix(106.72,outerCorner,t);
         double arch=pow(max(0.,4*t*(1-t)),.84);
         if(shut(k)){
             double arc=k==keys.front()?3.49:k=="closedSmile"?-3.05:-3.77;
@@ -86,12 +87,12 @@ struct Eye {
         double f=0.;
         if(k=="surprised"||k=="scream")f+=top?-3.3:1.91;
         if(k=="scream")f+=top?-.73:.61;
-        if(k=="relaxed")f+=top?2.16:-.29;
+        if(k=="relaxed")f+=top?1.92:-.33;
         if(k=="smile")f+=top?.14:-.48;
         if(k=="grin")f+=top?1.09:-2.1;
-        if(k=="openSmile")f+=top?.26:-1.13;
+        if(k=="openSmile")f+=top?.23:-.96;
         if(k=="delight")f+=top?.82:-1.99;
-        if(k=="worried")f+=top?1.27+3.45*(t-.5):-.86+2.65*(t-.5);
+        if(k=="worried")f+=top?1.27+3.024*(t-.5):-.86+2.65*(t-.5);
         if(k=="notice")f+=top?.93+4.61*(.5-t)+.15*s:-.67+1.7*(.5-t);
         if(k=="angry")f+=top?1.91+8.43*(.5-t):-.53+3.47*(.5-t);
         if(k=="sad")f+=top?1.06+4.76*(t-.5): -1.48+3.02*(t-.5);
@@ -104,15 +105,15 @@ struct Eye {
         grid(detail,36,16,[&](double t,double v){
             double y=mix(95.7,118.,v);
             // A short fade into the inner and outer tear ducts.
-            V c=mix(rgb(0xf8ebe8),rgb(0xdca9a3),.74*pow(abs(2*t-1.),3.5));
-            c=mix(c,rgb(0x927d8f),.35*smooth(106.,99.,y));
+            V c=mix(rgb(0xf6e4df),rgb(0xd49c91),.866*pow(abs(2*t-1.),3.2));
+            c=mix(c,rgb(0x896d84),.48*smooth(108.,99.5,y));
             c=mix(c,rgb(0xeecac8),.32*smooth(110.5,115.5,y));
             return Pt(onEye(x(t),y,0.),c);
         },s);
     }
     void iris(int mat)const{
         vector<string> gaze{"lookLeft","lookRight","lookDown","lookUp","surprised",keys.front(),
-            "smilingEyes","scream","worried","closedSmile","angry"};
+            "smilingEyes","scream","worried","closedSmile","angry","relaxed"};
         poseGrid(mat,48,10,[&](double u,double v,const string &k){
             double r=.00055+.99945*v,b=cos(tau*u)*r,h=sin(tau*u)*r;
             double dx=k=="lookLeft"?3.83:k=="lookRight"?-3.83:0.;
@@ -121,9 +122,10 @@ struct Eye {
             double size=k=="surprised"?.891:k=="scream"?.548:1.;
             if(k=="surprised"||k=="scream")dy+=.365;
             if(k=="worried")dy+=.88;
+            if(k=="relaxed")dy+=.33;
             if(k=="angry")dy+=.49;
-            double a=23.62+7.11*b*size+s*dx;
-            double y=107.12+7.02*h*size+dy;
+            double a=23.52+7.14*b*size+s*dx;
+            double y=106.35+7.417*h*size+dy;
             double depth=.218+.035*(1.-r*r);
             if(shut(k))depth-=.069;
             return Pt(onEye(a,y,depth),white,.5+.5*s*b,.5+.5*h);
@@ -132,7 +134,7 @@ struct Eye {
     Pt skin(double i,double v,bool top,const string &k)const{
         double t=sat((i-inner)/eyeN);
         double margin=edge(t,top,k),duration=.38*v+.62*v*v;
-        double corner=mix(106.6,margin,smooth(3.4,double(inner),i));
+        double corner=mix(outerCorner,margin,smooth(3.4,double(inner),i));
         double y=mix(corner,top?browY:orbitalFloor,duration);
         double a=eyeColumn(i,y);
         V p=faceSurface(s*a,y);
@@ -170,7 +172,7 @@ struct Eye {
     void lashes(int shade)const{
         poseGrid(shade,32,3,[&](double t,double v,const string &k){
             double h=pow(max(0.,sin(pi*t)),.55);
-            double y=edge(t,true,k)+v*(shut(k)?.045:2.96)*h;
+            double y=edge(t,true,k)+v*(shut(k)?.045:3.26)*h;
             return Pt(onEye(x(t),y,.427),white,t,v);
         },s,keys);
         // One continuous line with a long taper at the inner corner and
@@ -179,30 +181,34 @@ struct Eye {
         poseGrid(detail,52,6,[&](double u,double v,const string &k){
             double t=min(1.,u*52./48.);
             double wing=sat((u*52.-48.)/4.);
-            double w=.034+2.36*pow(sin(.824*pi*t),.82)*(.59+.63*t)+.47*bell(t,.883,.158);
-            w*=(shut(k)?.84:1.)*pow(1.-.999*wing,.79);
-            double y=edge(t,true,k)+w*(v-.784);
-            y-=wing*(shut(k)?.06:.128)+.92*wing*wing;
+            double w=.067+2.36*pow(sin(.846*pi*t),.821)*(.633+.587*t)+.417*bell(t,.846,.169);
+            w*=(shut(k)?.84:1.)*pow(1.-.999*wing,.936);
+            double y=edge(t,true,k)+w*(v-.784)+.117*bell(t,.128,.103);
+            y+=wing*(shut(k)?.062:.412)-.752*wing*wing;
             double h=pow(max(0.,sin(pi*t)),.53);
             double curl=shut(k)?.12:.34;
-            V p=onEye(x(t),y,1.32+h*(.22+curl*pow(v,2))+.32*smooth(.74,1.,t));
-            p.x+=s*2.68*wing;
-            p.z-=2.9*wing+.44*wing*wing;
-            V c=mix(rgb(0x25121f),rgb(0x673334),.8*bell(v,.062,.249));
+            double innerRamp=smooth(0.,.291,t);
+            double under=.851+.168*h;
+            double outDepth=1.287+h*(.234+curl*pow(v,2))+.28*smooth(.74,1.,t);
+            V p=onEye(x(t),y,mix(under,outDepth,innerRamp));
+            p.x+=s*1.891*wing;
+            p.z-=1.99*wing+.46*wing*wing;
+            V c=mix(rgb(0x291523),rgb(0x743938),.82*bell(v,.062,.249));
+            c=mix(c,rgb(0xc38374),.78*smooth(.134,0.,t));
             c+=V{28,17,19}*bell(v,.31,.226)*bell(t,.645,.21);
             return Pt(p,c);
         },s,keys);
         // The two shorter lashes grow from within the liner and share the
         // root tangent. Their tips turn outwards rather than standing up.
         struct Flick {double root,length,rise,weight,curl;};
-        for(Flick f:vector<Flick>{{.92,3.06,-.88,.928,2.01},
-                                   {.818,2.79,-1.23,.81,1.78},{.713,2.24,-1.44,.643,1.87}}){
+        for(Flick f:vector<Flick>{{.919,3.13,-.83,.977,1.91},
+                                   {.812,2.82,-1.14,.881,1.77},{.72,2.14,-1.38,.61,1.68}}){
             poseGrid(detail,12,2,[&](double u,double v,const string &k){
                 double dx=f.length,dy=f.rise+(shut(k)?1.56:0.);
                 double t=f.root;
                 double width=f.weight*(v-.5)*pow(1.-.999*u,.94)/hypot(dx,dy);
                 double a=x(t)+dx*u-dy*width;
-                double y=edge(t,true,k)-.91+dy*u+.473*sin(pi*u)+dx*width;
+                double y=edge(t,true,k)-.79+dy*u+.389*sin(pi*u)+dx*width;
                 V p=onEye(a,y,1.87+f.curl*u);
                 p.z=max(p.z,globe(x(t),y)+1.51-3.71*u);
                 return Pt(p,mix(rgb(0x2a1521),rgb(0x613339),.56*u));
@@ -211,7 +217,7 @@ struct Eye {
         // The lid crease lies on the upper roll. Move less than the lash
         // so that its arc broadens during a half blink.
         poseGrid(detail,34,2,[&](double u,double v,const string &k){
-            double t=.032+.872*u;
+            double t=.052+.847*u;
             double h=sin(pi*u);
             double y=mix(edge(t,true,""),edge(t,true,k),shut(k)?.68:.91)
                      -1.72-1.87*sqrt(h)+.353*(v-.5)*h;
@@ -221,9 +227,9 @@ struct Eye {
             return Pt(p,c);
         },s,keys);
         poseGrid(detail,40,3,[&](double t,double v,const string &k){
-            double w=(.127+.23*t+.53*smooth(.72,1.,t))*pow(t,.32);
+            double w=(.119+.19*t+.451*smooth(.72,1.,t))*pow(t,.37);
             double y=edge(t,false,k)+(v-.48)*w;
-            V c=mix(rgb(0xe3a195),rgb(0x82423f),.08+.78*smooth(.57,.949,t));
+            V c=mix(rgb(0xe3a195),rgb(0x844745),.055+.697*smooth(.57,.949,t));
             return Pt(onEye(x(t),y,shut(k)?.06:1.21),c);
         },s,keys);
         for(double t:{.626,.736,.826,.886}){
@@ -271,7 +277,7 @@ struct Eye {
         poseGrid(detail,36,5,[&](double t,double v,const string &k){
             double a=mix(8.84,38.59,t);
             double arch=sin(pi*pow(t,.86));
-            double y=89.43-2.26*arch+3.18*t+.23*s;
+            double y=87.81-2.06*arch+3.14*t+.23*s;
             if(k=="notice"){a-=1.06*(1.-t);y+=7.47-11.8*t+.57*s;}
             if(k=="delight")y+=.64-2.43*arch;
             if(k=="angry")y+=13.24-16.37*t+.54*arch;

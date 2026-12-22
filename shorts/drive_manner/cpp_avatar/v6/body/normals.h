@@ -90,7 +90,10 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                 Contact c(v,binds[i]);
                 double t=c.v.x;
                 bool active=name=="wheelGrip"||(seat&&v.x>0)||(!seat&&v.x<0&&c.digit==4);
-                if(active){
+                if(!seat&&abs(abs(v.x)-pivot(side(1).elbow).x)<44){
+                    mask[i]=smooth(44.,32.,abs(abs(v.x)-pivot(side(1).elbow).x));
+                    smoothFactor[i]=.087*mask[i];
+                }else if(active){
                     mask[i]=smooth(-3.,12.,t);
                     if(name=="wheelGrip"){
                         mask[i]=smooth(-35.,-18.,t);
@@ -111,7 +114,7 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
             if(p.x>=-18.||p.z>0)continue;
             V axis{max(-35.6,p.x),p.y,0};
             V d=p-axis;
-            double limit=8.25+4.1*smooth(-18.,-36.,p.x);
+            double limit=9.72+3.24*smooth(-18.,-36.,p.x);
             double r=len(d);
             if(r<=.01)continue;
             double extra=.5*(limit-r+sqrt(sq(r-limit)+.112));
@@ -136,7 +139,8 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
         }
     };
     calculate("seatDrape",id==8?phone.hand:glb.driver);
-    if(id==8){calculate("wheelGrip",glb.driver);calculate("spoonHold",glb.eating);}
+    if(id==8)calculate("wheelGrip",glb.driver);
+    calculate("spoonHold",glb.eating);
     return result;
 }
 }

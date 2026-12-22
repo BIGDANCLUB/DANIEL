@@ -22,6 +22,7 @@ struct Surface {
             faces.push_back(q);
         }
         subdivide();
+        levelShoulders();
         updateNormals();
     }
     void subdivide(){
@@ -67,6 +68,31 @@ struct Surface {
         }
         move(smooth.begin(),smooth.end(),points.begin());
         faces.swap(refined);
+    }
+    // Smooth the transition from trunk space to humeral space, including
+    // the weights. Tangential redistribution alone leaves a ridge when the
+    // arm is lowered. Leave the clavicle and the elbow landmarks intact.
+    void levelShoulders(){
+        vector<vector<int>> near(points.size());
+        for(auto q:faces)for(int j=0;j<4;j++)near[q[j]].push_back(q[(j+1)%4]);
+        vector<int> region;
+        vector<double> amount(points.size());
+        for(int i=0;i<int(points.size());i++){
+            V v=points[i].p;
+            double x=abs(v.x),y=v.y;
+            amount[i]=smooth(31,51,x)*smooth(142.,98.,x)*smooth(273.,236.,y)*
+                (.38+.21*smooth(227.,203.,y));
+            if(amount[i]>.003&&!near[i].empty())region.push_back(i);
+        }
+        for(int iter=0;iter<5;iter++){
+            vector<Sample> changes;
+            for(auto i:region){
+                Sample avg;
+                for(int j:near[i])avg.add(points[j],1./near[i].size());
+                changes.push_back(blendSample(points[i],avg,amount[i]));
+            }
+            int k=0;for(int i:region)points[i]=move(changes[k++]);
+        }
     }
     void updateNormals(){
         normals.assign(points.size(),{});

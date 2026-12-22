@@ -140,12 +140,19 @@ function stand(g) {
   const deg=Math.PI/180
   const q=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x*deg,y*deg,z*deg,'YXZ'))
   for(const [label,take] of Object.entries(g.extras.minasePerformance.takes)) {
-    if(!['Vowels','Waiting','CallStaff','Turn','RaiseHand','Notice'].includes(label))continue
+    if(!['Vowels','Waiting','CallStaff','Turn','RaiseHand','Notice','Itadakimasu'].includes(label))continue
     for(const [s,side] of [[1,'left'],[-1,'right']]) {
       const set=(key,rot)=>{
         const track=take.tracks.find(([k])=>k===side+key)
         if(track)track[1]=rot.toArray()
         else take.tracks.push([side+key,rot.toArray()])
+      }
+      if(label==='Itadakimasu'){
+        const thigh=q(-88,0,-5.15*s),shin=q(1.7,0,-1.27*s)
+        set('UpperLeg',thigh)
+        set('LowerLeg',thigh.clone().invert().multiply(shin))
+        set('Foot',shin.clone().invert().multiply(q(0,3.85*s,0)))
+        continue
       }
       const leg=q(0,0,-s*3.15)
       set('UpperLeg',leg)
@@ -169,7 +176,21 @@ function stand(g) {
         for(const [k,a]of Object.entries(out))take.tracks.find(([n])=>n===side+k)[1]=a
         continue
       }
+      // Compensate the upper chest turn on the arm that would otherwise
+      // sweep most deeply into the near side of the skirt.
       set('UpperArm',q(1.7,1*s,-84.7*s))
+      if(['RaiseHand','Turn','Notice'].includes(label)){
+        const torso=take.tracks.find(([n])=>n==='upperChest')[1]
+        const upper=take.tracks.find(([n])=>n===side+'UpperArm')
+        const rotations=[]
+        for(let j=0;j<=take.frames;j++){
+          const turn=label==='Turn'?Math.abs(torso[j*4+1])/.0958421:0
+          const wave=label==='RaiseHand'?Math.abs(torso[j*4+2])/.01221244:0
+          const clearance=wave*3.58+turn*(s<0?4.93:.908)+(label==='Notice'?.57:0)
+          rotations.push(...q(1.7-1.1*wave,1*s-3.1*turn,(-84.7+clearance)*s).toArray())
+        }
+        upper[1]=rotations
+      }
       set('LowerArm',q(0,-17*s,4.8*s))
       set('Hand',q(0,0,-2.25*s))
       set('ThumbMetacarpal',q(-11,24*s,10*s))

@@ -4,7 +4,26 @@ namespace atelier::body {
 // Dorsal and palmar projection charts in the straight T. The thumb
 // has an oblique plane of its own, perpendicular to its nail.
 struct HandPaint {
-    static constexpr int height=1024;
+    static constexpr int height=1024+416;
+    static constexpr double elbowU=8.7,elbowV=54.6;
+    // Parametrize the skin by distance along the arm and angle about it.
+    // The crease wraps towards the biceps, with a softer secondary fold.
+    V elbowColor(double dx,double angle)const{
+        V n{0,-cos(angle),sin(angle)};
+        V p=V{196.24+dx,227.36,-9.73}+n*15.68;
+        V c=skinColor(p,n);
+        double h=angle-.33;
+        double d=dx-2.4*sin(1.74*h)+.86*sin(4.31*h)+.48;
+        double w=bell(h,-.22,.79)*smooth(1.67,1.32,abs(h));
+        double r=bell(d,-.11,.338)+.66*bell(d,2.4+sin(h*2.2),.458);
+        c=mix(c,rgb(0x914f48),.464*w*r);
+        c=mix(c,rgb(0xc46a64),.224*w*bell(d,.33,2.8));
+        c=mix(c,rgb(0xffedcf),.495*w*bell(d,-1.04,.482));
+        double angle2=angle< -pi*.5?angle+tau:angle;
+        c=mix(c,rgb(0xd48773),.198*bell(dx,1.42,9.)*bell(angle2,3.79,.72));
+        c=mix(c,rgb(0xffedde),.397*bell(dx,1.13,4.52)*bell(angle2,3.64,.4));
+        return c;
+    }
     static constexpr double step=6.67;
     const V longAxis=unit(V{38,21,21}),sideAxis=unit(cross(Z,longAxis)),radial=cross(longAxis,sideAxis);
     struct Finger{double tip,z,pip,dip,width;};
@@ -73,19 +92,28 @@ struct HandPaint {
             for(double hinge:{f.pip,f.dip}){
                 double h=x-hinge-.38*sq(w)+.12*w;
                 double r=bell(h,0,3.36)*k;
-                c=mix(c,rgb(0xe9a28c),.29*r);
+                c=mix(c,rgb(0xe9a28c),.335*r);
                 double arc=h+.64*cos(2.5*w);
                 double crease=bell(arc,-.68,.235)+.75*bell(arc,.36,.177);
-                c=mix(c,rgb(0xb46953),(back?.28:.39)*crease*bell(w,0,.48));
+                c=mix(c,rgb(0xb46953),(back?.4:.48)*crease*bell(w,0,.48));
                 c=mix(c,rgb(0xffefda),.49*bell(h,1.41,.75)*bell(w,.15,.56));
             }
             c=mix(c,rgb(0xffebd7),.34*k*bell(w,.13,.48)*bell(t,17.,11.));
             if(!back)c=mix(c,rgb(0xc28169),.33*bell(x-52+.67*sq(w),0.,.31)*k);
             if(back)c=nail(c,t,z-center,f.width,f.width*3.58);
         }
-        return mix(c,rgb(0xeaab9e),spread*.42);
+        c=mix(c,rgb(0xeaab9e),spread*.42);
+        if(!thumb){
+            // The edge of the two wrist charts lies on uneven mesh loops.
+            // Both charts meet in a neutral strip wider than a triangle.
+            c=mix(rgb(0xf4d9cb),c,smooth(-3.0,8.,x));
+            c=mix(c,rgb(0xe2a197),.119*bell(x,3.1,4.8)*smooth(-5.,0.,x));
+        }
+        return c;
     }
     void paint(Bitmap&atlas,int offset)const{
+        for(int j=0;j<416;j++)for(int i=0;i<atlas.w;i++)
+            atlas.set(i,offset+1024+j,elbowColor((i+.5-512)/elbowU,(j+.5-208)/elbowV));
         for(int row=0;row<2;row++)
             for(int j=0;j<512;j++)for(int i=0;i<atlas.w;i++){
                 bool thumb=i>=810;
@@ -109,12 +137,19 @@ struct HandPaint {
             bool thumb=q.x>19&&q.x<59&&q.z>15.31&&q.y>8.;
             bool back=thumb?dot(n,radial)>0:n.y<0;
             int domain=q.x< -9?0:1+int(!back)+2*int(thumb);
+            double angle=atan2(v.z+9.73,227.36-v.y);
+            if(abs(abs(v.x)-196.24)<44.8)domain=angle<0?5:6;
             for(int j=0;j<3;j++){
                 auto id=m.idx[k+j];
                 auto [it,added]=index.emplace(make_pair(id,domain),next.pts.size());
                 if(added){
                     auto a=m.pts[id];V t=mirror(a.p,s)-hand;
-                    if(domain){
+                    if(domain>4){
+                        double phi=atan2(a.p.z+9.73,227.36-a.p.y);
+                        phi+=tau*round((angle-phi)/tau);
+                        a.u=(512.+elbowU*(abs(a.p.x)-196.24))/w;
+                        a.v=(offset+1024+208+elbowV*phi)/h;
+                    }else if(domain){
                         double x=thumb?dot(t,longAxis):t.x;
                         double z=thumb?dot(t,sideAxis):t.z;
                         a.u=(thumb?910+step*z:101+step*x)/w;

@@ -22,16 +22,15 @@ Weights collarWeights(double y){
     return blended({{skeleton.neck,1}},{{skeleton.upper,1}},smooth(joinY+5.55,207,y));
 }
 double opening(V p){
-    // Signed distance across the binding. Close the armhole around the
-    // axillary fold rather than at a single crease on the chest.
     double x=abs(p.x),y=p.y;
-    if(x>109)return -50;
-    static const Curve edge{{160,43.2},{185,45.},{198,47.6},{214,48.62},
-        {227,51.05},{238,55.54},{248,61.73},{263,68.9}};
-    double r=sqrt(sq(p.z+3.)+16.);
-    double cheek=edge(y)-x+.13*(r-19.)-2.6*smooth(-8.,-39.,p.z);
-    double underarm=(y-260.)+.10*r;
-    return .45*(cheek+underarm+sqrt(sq(cheek-underarm)+sq(9.8)));
+    if(x>110)return -50.;
+    static const Curve edge{{160,44.2},{187,46.8},{203,48.3},{218,48.9},
+        {231,50.1},{241,53.4},{253,57.3},{267,61.4}};
+    double r=hypot(p.z+5.8,3.);
+    double cheek=edge(y)-x+.072*(r-14.)-1.9*smooth(-8.,-39.,p.z);
+    // An elliptical lower armhole, tangent to the straight upper part.
+    double pit=y-266.4+.0147*sq(r);
+    return .5*(cheek+pit+hypot(cheek-pit,14.4));
 }
 V skinColor(V p,V n){
     double x=abs(p.x),y=p.y,z=p.z;
@@ -44,13 +43,24 @@ V skinColor(V p,V n){
             light+=.23*bell(y,ridge-3.,3.54)*bell(x,39,21)*front;
             light-=.57*bell(y,ridge+1.7,2.71)*bell(x,42,19)*front;
             light-=.135*hollow;
-            double pit=bell(x,75,16)*bell(y,246,18);
-            light-=.28*pit+.34*bell(opening(p),.5,4.4);
-            rose+=.20*pit+.12*hollow;
+            double pit=bell(x,76,18)*bell(y,246,20);
+            double hollowCurve=y-(241.+.053*sq(x-77.)-.27*z);
+            double pinch=bell(hollowCurve,0.,4.6)*bell(x,78,15)*smooth(-7,7,z);
+            light+=.102*bell(hollowCurve,-5.,5.)*bell(x,77.,15.)*front-.161*pinch;
+            light-=.232*pit+.204*bell(opening(p),.4,3.8);
+            rose+=.159*pit+.084*hollow;
             light+=.33*bell(y,207,9)*bell(x,77,15);
         }
         double elbow=bell(x,196,16), wrist=bell(x,333,11);
-        rose+=.36*elbow+.19*wrist;
+        rose+=.327*elbow+.19*wrist;
+        double t=(z+10.-(y-226))*.707;
+        double tangent=(z+10.+(y-226))*.707;
+        double bend=x-196.25+.179*tangent;
+        double fold=smooth(6.,14.,t)*bell(tangent,.5,9.);
+        light+=fold*(.146*bell(bend,-3.2,1.96)-.436*bell(bend,.3,1.32)
+            +.14*bell(bend,2.8,1.14)-.169*bell(bend,5.3,1.2));
+        light+=smooth(-9.,-16.,t)*(.214*bell(bend,-2.33,5.)-.13*bell(bend,4.88,4.81));
+        rose+=.094*bell(bend,-1.,5.9)*fold;
         light-=.15*elbow*smooth(-18,4,z)+.1*wrist;
         light+=.093*bell(x,216,21)*smooth(230,212,y);
         double palm=smooth(328,362,x);
@@ -63,16 +73,46 @@ V skinColor(V p,V n){
         light+=.093*bell(y,816,56)*smooth(-16,8,z);
     }
     light+=.105*dot(n,unit({sgn(p.x)*.29,-.75,.65}));
-    return rgb(0xf4d9cb)+V{28,54,57}*light+V{3,-53,-44}*rose;
+    V tint=rgb(0xf4d9cb)+V{28,54,57}*light+V{3,-53,-44}*rose;
+    return mix(tint,rgb(0xf4d9cb),y<400?smooth(301.,318.,x):0.);
 }
-void neckExtension(){
-    // Independent upper strip for the temporary v5 head only.
-    grid(skin,64,13,[](double u,double t){
-        V r=neckRing(tau*u),p=mix(V{18.45*sin(tau*u),133,-2+20.3*cos(tau*u)},r,t);
-        double cast=smooth(5.,-6.,p.y-151-.51*p.z+.1*abs(p.x));
-        V tint=mix(rgb(0xf4d9cb),rgb(0xdfa898),.84*cast);
-        return attach(Pt(p,tint),{{skeleton.head,smooth(168,136,p.y)},{skeleton.neck,smooth(136,168,p.y)}});
-    },1,{.30,0x985f55},true);
+// The temporary head and the production head both meet the same 64-point
+// loop, exactly two centimetres below the top lip. Only a very short strip
+// continues into the folded collar. Its top edge has no duplicated UV seam.
+void joinNeck(bool temporary){
+    auto& m=parts.back().primitives[skin];
+    auto& line=parts.back().primitives[ink];
+    constexpr unsigned nu=64;
+    int first=temporary?-15:0;
+    for(int j=first;j<=1;j++){
+        unsigned start=m.pts.size(),outline=line.pts.size();
+        for(unsigned i=0;i<nu;i++){
+            double a=tau*i/nu;
+            V r=neckRing(a);
+            double y=j==1?r.y+2.6:mix(r.y,132.5,-j/15.);
+            double taper=smooth(156.,133.,y);
+            V p{(19.5-1.1*taper+.17*max(j,0))*sin(a),y,
+                -5.5+3.14*taper+(21.-.73*taper+.18*max(j,0))*cos(a)};
+            double cast=smooth(5.,-6.,p.y-151-.51*p.z+.1*abs(p.x))*smooth(0.,-5.,j);
+            Pt v(p,mix(rgb(0xf4d9cb),rgb(0xdfa898),.78*cast));
+            v.n=unit({sin(a)/19.5,0,cos(a)/21});
+            v=attach(v,{{skeleton.head,taper},{skeleton.neck,1.-taper}});
+            m.pts.push_back(v);
+            if(j<0){
+                v.c=rgb(0x874d44);v.p+=v.n*(.396*smooth(-1.,-3.,j));
+                v.n=-v.n;line.pts.push_back(v);
+            }
+        }
+        if(j==first)continue;
+        for(unsigned i=0;i<nu;i++){
+            unsigned a=start+i,b=start+(i+1)%nu;
+            m.idx.insert(m.idx.end(),{a-nu,b-nu,a,b-nu,b,a});
+            if(j<0){
+                a=outline+i;b=outline+(i+1)%nu;
+                line.idx.insert(line.idx.end(),{a,b-nu,a-nu,a,b,b-nu});
+            }
+        }
+    }
 }
 struct Corner {
     Sample point;
@@ -139,7 +179,7 @@ struct Builder{
             double r=line.r;
             if(mat==skin){
                 if(a.p.y<400){
-                    r*=1.-.32*smooth(336,398,abs(a.p.x));
+                    r*=1.-.23*smooth(336,398,abs(a.p.x));
                     r*=1.-.92*bell(opening(a.p),0,3);
                 }
             }
@@ -152,7 +192,7 @@ struct Builder{
 // Stretch-knit eases over the chest instead of tracing the centre depression.
 // Fit the cross sections of the garment to the smoothed body and roll the
 // final centimetre of ease under the waistband.
-Pt garment(const Corner &c,bool tape){
+Pt garment(const Corner &c){
     V p=c.point.p; double x=abs(p.x),y=p.y;
     static const Profile envelope{
         {182,24,19,-30},{197,32,22,-35},{219,48,36,-39},{236,55,54,-42},
@@ -167,7 +207,7 @@ Pt garment(const Corner &c,bool tape){
     double cup=3.44*sq(sin(a*2))*bell(y,275,29)*front;
     drape.z+=cup;
     double gathered=bell(y,346-2.6*cos(4.2*a),10);
-    double fold=sin(12*a+.19*y+.3*sin(4*a))*gathered*.69;
+    double fold=(sin(12*a+.19*y+.3*sin(4*a))*.66+.22*cos(17*a-.15*y))*gathered;
     double amt=smooth(204,269,y);
     double distance=1.92+1.13*bell(y,223,27)+.3*cos(a);
     V n=unit({sin(a),0,cos(a)});
@@ -178,23 +218,67 @@ Pt garment(const Corner &c,bool tape){
     double ridge=210.4-.14*x+1.51*cos(.127*x);
     double clavicle=bell(y,ridge,3.01)*bell(x,31.,19.)*front;
     q+=n*radius+Z*(1.6*clavicle);
-    double hem=348.1+1.79*sin(3*a+.39)+.95*sin(7*a);
+    double hem=347.6+1.45*sin(3*a+.39)+.87*sin(7*a)-.32*cos(12*a);
     double crease=bell(y,hem,2.22)*front;
-    q+=n*(.87*crease-.46*bell(y,hem-4.1,2.06)*front);
-    double u=phase+.0043*gathered*sin(4.7*a+.156*y);
+    double roll=bell(y,hem+.24,3.6);
+    double pinch=bell(y,hem+4.73,2.03);
+    double wrinkle=bell(y,hem-5.26,2.9)*bell(abs(a),1.,.88);
+    q+=n*(1.28*roll-.35*pinch-.55*wrinkle);
+    q.y+=.72*sin(7*a+.72)*bell(y,344,8);
+    double u=phase+.0055*gathered*sin(4.7*a+.156*y)*smooth(0.,.28,abs(a));
     double shade=.93+.081*cos(a)+.034*cos(4.5*a)*front-.084*bell(y,192,6)
         -.27*bell(y,311-3.1*sq(sin(a*2)),19)*front-.11*bell(y,354.,4.)
         +.049*fold-.063*bell(c.d,5.,4.);
     shade+=.077*bell(y,266,16)*front*bell(x,34,20);
     shade+=.063*clavicle-.093*bell(y,ridge+2.9,2.4)*front*bell(x,34,23);
-    shade+=.064*crease-.087*bell(y,hem+3.1,2.3)*front;
+    shade+=.043*crease+.079*roll-.129*pinch-.088*wrinkle;
     V color=mix(rgb(0xa52b3d),rgb(0x781931),.23*smooth(.59,1.44,abs(a)))*shade;
-    if(tape){
-        double v=sat(c.d/4.3);
-        q+=unit(mix(c.normal,n,amt))*(.47+.59*sin(pi*v));
-        color=rgb(0x292f4b)*(.85+.145*sin(pi*v)+.122*bell(v,.28,.09)-.19*bell(v,.0,.09));
-    }
     return Pt(q,color,u,sat((y-177)/183.));
+}
+// The edge is a sweep along one cut. A single local frame and one set of
+// skin weights are shared by the exposed shoulder, return and garment. The
+// width is measured in the surface tangent plane, independent of UV stretch.
+V seamAxis(const Corner&v){
+    V p=v.point.p,n=v.normal;
+    V g{opening(p+X)-opening(p-X),opening(p+Y)-opening(p-Y),opening(p+Z)-opening(p-Z)};
+    return unit(g-n*dot(g,n));
+}
+constexpr double tapeWidth=2.78;
+Pt outside(const Corner&v){
+    Pt out=garment(v);
+    if(v.d<13.&&v.point.p.y<290.)
+        out.p+=seamAxis(v)*(tapeWidth*smooth(13.,0.,v.d));
+    return out;
+}
+Pt skinPoint(const Corner&v){
+    V p=v.point.p;
+    if(v.d> -21.&&p.y<307.&&abs(p.x)<110){
+        double amt=smooth(202.,266.,p.y);
+        V covered=garment(v).p-v.normal*(1.26-.42*amt);
+        p=mix(p,covered,smooth(-20.,0.,v.d));
+    }
+    Pt t(p,skinColor(v.point.p,v.normal));t.n=v.normal*3;
+    return t;
+}
+void piping(Builder&band,Builder&lining,const Corner&a,const Corner&b){
+    // The narrow binding rolls over the outer cut and ends flush against
+    // the visible knit. The return is two-sided even inside the armhole.
+    auto edge=[](const Corner&v,int k){
+        V p=garment(v).p,axis=seamAxis(v);
+        V n=unit(v.normal+unit({p.x,0,p.z-8})*(.54*smooth(218.,263.,p.y)));
+        static const double u[]={0,-.044,-.037,.027,.137,.52,.882,.979,1};
+        static const double r[]={0,-.49,-.025,.219,.31,.332,.253,.139,0};
+        static const double shade[]={.55,.635,.754,.891,1.,.956,.883,.791,.68};
+        V q=k==0?skinPoint(v).p:p+axis*(u[k]*tapeWidth)+n*r[k];
+        if(k==8)q=outside(v).p;
+        return Pt(q,rgb(0x2a2d4a)*shade[k]);
+    };
+    for(int j=0;j<8;j++){
+        Builder &mesh=j<2?lining:band;
+        int p=mesh.add(edge(a,j),a.point.w),q=mesh.add(edge(b,j),b.point.w);
+        int r=mesh.add(edge(a,j+1),a.point.w),s=mesh.add(edge(b,j+1),b.point.w);
+        mesh.triangle(p,q,s);mesh.triangle(p,s,r);
+    }
 }
 void merinoMap(){
     Bitmap map(1024,512);
@@ -209,40 +293,64 @@ void merinoMap(){
 }
 void highNeck(){
     part("11 / High neck");
-    auto ring=[](double u,double v,double extra){
-        double a=tau*u,r=22.55+3.89*pow(sat(v),2.6)+extra;
-        return V{r*sin(a),164.115+28.14*v+(5.55+1.4*v)*cos(a),-5.5+(r+1.2)*cos(a)};
+    // The ribs keep going down the fold. Leave a narrow cast shadow
+    // underneath it, with no separate ring sitting over the yarn.
+    auto fold=[](double u,double t){
+        double a=tau*u;
+        double edge=t+.027*sin(a*3-.33)*smooth(.36,.86,t)+.014*sin(a*6.1)*smooth(.56,.87,t);
+        double ease=.38*sin(8*a+2*t)*bell(t,.81,.31)+.12*cos(28*a);
+        double r=22.16+5.04*t*t+.67*t+1.88*bell(edge,.877,.158)-.42*bell(edge,.57,.142)+ease;
+        double y=164.115+27.1*t+(5.55+1.31*t)*cos(a)+1.08*sin(3*a+.5)*t*t;
+        y+=.33*sin(7*a+4.1*t)*t;
+        return V{r*sin(a),y,-5.5+(r+1.24)*cos(a)};
     };
-    grid(rib,64,10,[&](double u,double v){
-        return attach(Pt(ring(u,v,0),rgb(0xa0253c)*(.94+.1*cos(tau*u)-.09*bell(v,.88,.25)),
-                    1-abs(2*u-1),.15*v),collarWeights(ring(u,v,0).y));
-    },1,{.42,0x53172a},true);
-    for(int edge:{0,1}){
-        grid(cloth,64,8,[&](double u,double v){
-            double h=edge?.807+.196*v:.107*v;
-            V p=ring(u,h,.43+.88*sin(pi*v)+.54*edge);
-            V tint=edge?rgb(0x7d192e)*(.91+.26*sin(pi*v)-.27*bell(v,.87,.15)):binding;
-            return attach(Pt(p,tint*(.86+.1*cos(tau*u)+.086*sin(pi*v))),collarWeights(p.y));
-        },1,{.42,0x201b32},true);
-        grid(cloth,64,3,[&](double u,double v){
-            V p=ring(u,edge?1.003:0,.44+.54*edge-(edge?6.3:4.55)*v);
-            p.y+=.4*v;
-            return attach(Pt(p,(edge?rgb(0x60142a):binding)*(.95-.42*v)),collarWeights(p.y));
-        },edge?-1:1,{},true);
+    constexpr int n=96;
+    grid(rib,n,19,[&](double u,double t){
+        V p=fold(u,t);
+        double a=tau*u;
+        double shade=.922+.073*cos(a)-.067*bell(t,.065,.096)+.060*bell(t,.663,.206)
+            -.194*bell(t,1.,.082)+.033*sin(6*a+t*3)*t;
+        return attach(Pt(p,rgb(0xa72a3e)*shade,1-abs(2*u-1),.16*t),collarWeights(p.y));
+    },1,{.32,0x4c1826},true);
+    grid(cloth,n,7,[&](double u,double v){
+        V p=fold(u,.093*v);
+        V d{sin(tau*u),0,cos(tau*u)};
+        p+=d*(.21+.455*sin(pi*v));
+        return attach(Pt(p,binding*(.91+.098*cos(tau*u)+.089*sin(pi*v))),collarWeights(p.y));
+    },1,{.32,0x211c35},true);
+    grid(cloth,n,5,[&](double u,double t){
+        double a=tau*u;V p=fold(u,0)+V{sin(a),0,cos(a)}*.21;
+        V inner{20.54*sin(a),p.y+.6,-5.5+21.92*cos(a)};
+        p=mix(p,inner,t)-Y*(.226*sin(pi*t));
+        return attach(Pt(p,binding*(.88-.34*t)),{{skeleton.neck,1}});
+    },1,{},true);
+    grid(cloth,n,2,[&](double u,double t){
+        double a=tau*u;
+        V p{20.54*sin(a),164.715+5.55*cos(a)+t*11.37,-5.5+21.92*cos(a)};
+        return attach(Pt(p,mix(binding,rgb(0x421425),t)*.66),{{skeleton.neck,1}});
+    },-1,{},true);
+    grid(rib,n,5,[&](double u,double t){
+        V p=fold(u,1);double a=tau*u;
+        p+=Y*(.89*sin(pi*t)+.42*t)-V{sin(a),0,cos(a)}*(4.7*t);
+        return attach(Pt(p,rgb(0x862035)*(.964-.34*t),1-abs(2*u-1),.16+.01*t),collarWeights(p.y));
+    },1,{},true);
+}
+void waistband(){
+    belt(); // original belt, loops, holes, tongue and metal rim
+    Mesh &strap=parts[parts.size()-2].primitives[leather];
+    for(auto& pt:strap.pts){
+        V p=pt.p;
+        double y=p.y;
+        double a=atan2(p.x,p.z-18.);
+        double sheen=.49+.25*cos(5.8*a+.7)+.12*cos(2*a);
+        if(y<361.||y>370.||len(pt.c)>34.){
+            pt.c+=V{27.,17.,14.}*(sheen*(.59+.36*bell(y,358.,1.25))+.15);
+            pt.c*=1.-.19*bell(y,373.,1.16)-.18*bell(y,356.6,1.);
+        }
     }
 }
 void tailor(const Surface&mesh,bool withHead){
     Builder arms,legs,knit,tape,returnEdge;
-    auto skinPoint=[](const Corner&c){
-        V p=c.point.p;
-        if(c.d> -19 && p.y<370 && abs(p.x)<110){
-            double amt=smooth(204,269,p.y)*smooth(-19,11,c.d);
-            V q=garment(c,false).p;
-            p=q-c.normal*(1.92*(1.-amt)+1.28*amt);
-        }
-        Pt t(p,skinColor(c.point.p,c.normal));t.n=c.normal*3;
-        return t;
-    };
     for(auto &face:mesh.faces){
         Patch poly;
         double averageY=0;
@@ -262,7 +370,7 @@ void tailor(const Surface&mesh,bool withHead){
         poly=trim(poly,[](auto&v){return 362.-v.point.p.y;});
         if(poly.empty())continue;
         for(auto &v:poly)if(v.top<32){
-            double a=neckAngle(v.point.p),f=smooth(0.,31.,v.top);
+            double a=neckAngle(v.point.p),f=max(smooth(0.,25.,v.top),smooth(22.,38.,abs(v.point.p.x)));
             V ring=neckRing(a)+Y*v.top;
             v.point.p=mix(ring,v.point.p,f);
             v.point.w=blended(collarWeights(ring.y),v.point.w,f);
@@ -272,36 +380,30 @@ void tailor(const Surface&mesh,bool withHead){
         arms.fan(exposed,skinPoint);
         auto band=trim(poly,[](auto&v){return v.d;});
         if(band.empty())continue;
-        auto panel=trim(band,[](auto&v){return v.d-4.3;});
-        knit.fan(panel,[](auto &v){return garment(v,false);});
-        band=trim(band,[](auto&v){return 4.3-v.d;});
-        tape.fan(band,[](auto&v){return garment(v,true);});
-        // Both edges of the piping have a rolled return. Its four corners
-        // are evaluated on the very same clipped edges, with the same weights.
+        // Add course rows at the gathered hem. Both neighbours of a cut
+        // use the same interpolation along the underlying skin edge.
+        auto emit=[](auto&v){return outside(v);};
+        if(averageY>310){
+            Patch rest=band;
+            for(double y=321.04;y<358.8&&rest.size()>=3;y+=1.87){
+                auto strip=trim(rest,[&](auto&v){return y-v.point.p.y;});
+                if(strip.empty())continue;
+                knit.fan(strip,emit);
+                rest=trim(rest,[&](auto&v){return v.point.p.y-y;});
+            }
+            knit.fan(rest,emit);
+        }else knit.fan(band,emit);
         for(size_t i=0;i<band.size();++i){
             auto &a=band[i],&b=band[(i+1)%band.size()];
-            if(abs(a.d-b.d)>1.e-6||min(abs(a.d),abs(a.d-4.3))>1.e-6)continue;
-            int prevL=0,prevR=0;
-            for(int k=0;k<=3;k++){
-                double t=k/3.;
-                auto rolled=[&](const Corner&v){
-                    V outer=garment(v,true).p;
-                    V inner=v.d<1?skinPoint(v).p:garment(v,false).p;
-                    V pos=mix(outer,inner,t)+v.normal*(.23*sin(pi*t));
-                    return returnEdge.add(Pt(pos,binding*(.89-.36*t)),v.point.w);
-                };
-                int l=rolled(a),r=rolled(b);
-                if(k){returnEdge.triangle(prevR,prevL,l);returnEdge.triangle(prevR,l,r);}
-                prevL=l;prevR=r;
-            }
+            if(abs(a.d)<1e-6&&abs(b.d)<1e-6)piping(tape,returnEdge,a,b);
         }
     }
     part("08 / Neck shoulders arms and hands");
-    arms.publish(skin,{.35,0x93594e});
-    if(withHead)neckExtension();
+    arms.publish(skin,{.46,0x804941});
+    joinNeck(withHead);
     highNeck();
     part("12 / Rib knit");knit.publish(rib,{.39,0x501829});
     part("13 / Armhole piping");tape.publish(cloth);returnEdge.publish(ends);
-    part("17 / Legs");legs.publish(skin,{.38,0x995f54});
+    part("17 / Legs");legs.publish(skin,{.44,0x8b5047});
 }
 } // namespace atelier::body

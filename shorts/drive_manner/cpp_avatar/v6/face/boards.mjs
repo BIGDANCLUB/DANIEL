@@ -136,17 +136,17 @@ async function measure(key) {
   }
   for(;chin>0;chin--)if(at(w/2,chin,1))break
   const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)]
-  const runs=ch=>{
+  const runs=(ch,height=eyeY)=>{
     const r=[]
     for(let y=-3;y<=3;y++){
       let left=w/2,right=w/2
-      while(left>0&&at(left-1,eyeY+y,ch))left--
-      while(right<w&&at(right,eyeY+y,ch))right++
+      while(left>0&&at(left-1,height+y,ch))left--
+      while(right<w&&at(right,height+y,ch))right++
       r.push(right-left)
     }
     return median(r)
   }
-  const W=runs(0),F=runs(1),H=chin+1-top,D=chin+.5-eyeY
+  const W=runs(0),F=runs(1),M=runs(1,n*(key==="v5"?142.98:137.4)),H=chin+1-top,D=chin+.5-eyeY
   const gaps=[],starts=[]
   for(const sign of [1,-1])for(let x=-4;x<=4;x++){
     let length=0,first=h
@@ -158,7 +158,7 @@ async function measure(key) {
   const gap=median(gaps)
   const fix=(v,d=3)=>Number(v.toFixed(d))
   return {key,scale:n,top:fix(top/n),chin:fix((chin+1)/n),eyeY:fix(eyeY/n),
-      H:fix(H/n),W:fix(W/n),F:fix(F/n),D:fix(D/n),gap:fix(gap/n),iris:fix(diameter/n),irisHeight:fix(vertical/n),
+      H:fix(H/n),W:fix(W/n),F:fix(F/n),mouthLevelWidth:fix(M/n),D:fix(D/n),gap:fix(gap/n),iris:fix(diameter/n),irisHeight:fix(vertical/n),
       headRatio:fix(H/W,4),lowerRatio:fix(D/F,4),eyeRatio:fix(gap/W,5),
       upperCover:fix(.5+(median(starts)-eyeY)/vertical,3)}
 }

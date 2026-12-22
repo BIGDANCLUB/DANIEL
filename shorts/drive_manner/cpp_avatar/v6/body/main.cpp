@@ -11,7 +11,7 @@ int main(int argc,char**argv){
     body::Surface surface(base,fit);
     body::merinoMap();
     body::tailor(surface,temporary);
-    belt();
+    body::waistband();
     body::makeSkirt();
     for(int s:{-1,1})body::Last(s,fit).make();
     body::atlas();

@@ -1,0 +1,21 @@
+{
+  "version": "v6 face 1",
+  "sha256": "1b4c58905a4b2efc40e81f71faba7be6e3f14ed43880dc53d1219c413d601f2e",
+  "key": "v6",
+  "scale": 12,
+  "top": 8.75,
+  "chin": 156.083,
+  "eyeY": 107.12,
+  "H": 147.333,
+  "W": 125.5,
+  "F": 85.833,
+  "mouthLevelWidth": 72.833,
+  "D": 48.922,
+  "gap": 10.333,
+  "iris": 15.12,
+  "irisHeight": 15.66,
+  "headRatio": 1.174,
+  "lowerRatio": 0.57,
+  "eyeRatio": 0.08234,
+  "upperCover": 0.221
+}

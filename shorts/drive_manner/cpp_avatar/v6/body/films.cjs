@@ -53,13 +53,14 @@ async function stage(tab, module, version, w, inspect = false) {
         if (e.detail?.isScene) scenes.push(e.detail)
       })
       const { contact } = await import('/cpp_avatar/v5/contact.mjs')
+      const { belts } = await import('/cpp_avatar/v6/body/contacts.mjs')
       window.beltCheck = () => {
         for (const scene of scenes) {
           const g = scene.getObjectByName('Minase')
           const strap = g?.children[1]?.children[0]
           if (strap?.isMesh && strap.geometry.index?.count === 384) {
             scene.updateMatrixWorld(true)
-            return contact(g.children[0], strap)
+            return {upper:contact(g.children[0], strap),whole:belts(g.children[0],g.children[1],true)}
           }
         }
         throw Error('Could not find the Minase belt')
@@ -110,8 +111,8 @@ async function shots(tab,key,w,episodeList=episodes,withAudit=false){
           if(data.length<4000)throw Error('Empty frame')
           return {data,belt:window.beltCheck()}
         },frame/30)
-        const crossings=Object.values(belt).reduce((n,c)=>n+c.intersections,0)
-        results.push({id,frame,caption,crossings,belt})
+        const crossings=belt.whole.crossings+belt.whole.edges
+        results.push({id,frame,caption,crossings,belt:belt.whole,shoulder: Object.values(belt.upper).reduce((n,c)=>n+c.intersections,0)})
         images.push('data:image/jpeg;base64,'+data)
         console.log(id,frame,crossings)
       }

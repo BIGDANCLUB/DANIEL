@@ -1,5 +1,6 @@
 #pragma once
 #include "handset.h"
+#include "elbow.h"
 namespace atelier::body {
 struct Contact {
     int sign;
@@ -94,7 +95,23 @@ void corrections(GLB& writer,int id,int mat,Mesh& mesh){
             fix(writer.driver,"wheelGrip",contact.wheel(writer.driver,a.p,b));
             fix(writer.eating,"spoonHold",contact.spoon(writer.eating,a.p,b));
             appendMorph(id,mat,"seatDrape",i,d);
-        }else if(id==17)kneeKey(writer.driver,mat,i,a,a.p,b);
+        }else if(id==8&&abs(abs(a.p.x)-pivot(side(1).elbow).x)<41){
+            auto bend=[&](Pose&pose,string name){
+                V goal=flexion(pose,a.p,b);
+                appendMorph(id,mat,name,i,pose.corrective(a.p,goal,b));
+            };
+            bend(writer.driver,"wheelGrip");
+            bend(writer.eating,"spoonHold");
+        }else if(id==17){
+            kneeKey(writer.driver,mat,i,a,a.p,b);
+            if(a.p.y<=779.&&a.p.y>=658.){
+                V original=expressions[17].front().offsets[mat][i];
+                kneeKey(writer.eating,mat,i,a,a.p,b);
+                V difference=expressions[17].front().offsets[mat][i]-original;
+                expressions[17].front().offsets[mat][i]=original;
+                appendMorph(17,mat,"spoonHold",i,difference);
+            }
+        }
         i++;
     }
 }

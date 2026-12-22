@@ -4,14 +4,15 @@
 使い方:
   python3 verify_lines.py lines.json
 最後に「作り直す N」と出る。N が 0 になるまで、
-  TTS_BATCH=1 python3 gemini_tts_batch.py lines.json && python3 verify_lines.py lines.json
+  TTS_BATCH=4 python3 gemini_tts_batch.py lines.json && python3 verify_lines.py lines.json
 をくり返す（最大5回くらい）。
 
 - OK だった行は lines.json と同じフォルダの _verify_ok.json に記録し、次からは聞かない。
+- 先に、話す速さ（1文字あたりの秒数）が全体の中央値の0.65倍より速い行を NG にする（切り分けがずれて、声の一部を前後の行に取られた行。書き起こしでは見のがすことがある）。
 - 判定は「台本の文を最初から最後まで読んでいて、ほかの文が混ざっていないか」。漢字・数字の書き方や語尾の小さなゆれは問わない。
 - APIキーは環境変数 GEMINI_API_KEY。値は表示しない。ffmpeg が必要。
 """
-import base64, json, os, subprocess, sys, tempfile, time, urllib.request
+import base64, json, os, re, statistics, subprocess, sys, tempfile, time, urllib.request, wave
 
 MODEL = os.environ.get("VERIFY_MODEL", "gemini-3.8-flash")
 
@@ -40,12 +41,38 @@ def judge(wav, text):
     return "OK\n(判定できず)"
 
 
+def secs(w):
+    with wave.open(w) as f:
+        return f.getnframes() / f.getframerate()
+
+
+def chars(t):
+    """読む長さの目安。漢字は1字でかな約2字分に数える（読みがなの文と漢字まじりの文をそろえる）。数字も同じ。"""
+    t = re.sub(r"[、。，．,.!?！？\s「」『』（）()・…〜]", "", t)
+    heavy = len(re.findall(r"[\u4e00-\u9fff0-9０-９]", t))
+    return len(t) + heavy + 1
+
+
+def too_fast(cfg, base):
+    """話す速さが中央値の0.65倍より速い行（切り分けのずれ）の WAV のパス。"""
+    rs = {}
+    for ln in cfg["lines"]:
+        w = os.path.join(base, ln["out"])
+        if os.path.exists(w):
+            rs[w] = secs(w) / chars(ln["say"])
+    if len(rs) < 5:
+        return set()
+    m = statistics.median(rs.values())
+    return {w for w, r in rs.items() if r < m * 0.65}
+
+
 def main(path):
     cfg = json.load(open(path, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(path))
     okp = os.path.join(base, "_verify_ok.json")
     ok = set(json.load(open(okp))) if os.path.exists(okp) else set()
     bad, missing, seen = [], 0, set()
+    fast = too_fast(cfg, base)
     for ln in cfg["lines"]:
         rel = ln["out"]
         if rel in seen:
@@ -54,6 +81,12 @@ def main(path):
         w = os.path.join(base, rel)
         if not os.path.exists(w):
             missing += 1
+            continue
+        if w in fast:
+            ok.discard(rel)
+            json.dump(sorted(ok), open(okp, "w"))
+            bad.append(w)
+            print("NG", ln["who"], ln.get("text") or ln["say"], "=> 話す速さが速すぎる（切り分けのずれ）", flush=True)
             continue
         if rel in ok:
             continue

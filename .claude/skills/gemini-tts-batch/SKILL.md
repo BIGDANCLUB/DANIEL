@@ -1,20 +1,21 @@
 ---
 name: gemini-tts-batch
-description: Gemini TTS で台本の声を作るとき、同じ声の文を12行ずつまとめて1回で読ませ、無音で1行ずつの WAV に切り分ける（API の回数と1日の上限を約12分の1に節約）。作ったあと1行ずつ Gemini に聞かせて台本とくらべ、ずれた行だけ作り直す。Gemini で読み上げ・ナレーション・セリフの音声を作るとき、1日の上限（429 per_day）で止まったときに使う。
+description: Gemini TTS で台本の声を作るとき、同じ声の文を24行ずつまとめて1回で読ませ、無音で1行ずつの WAV に切り分ける（API の回数と1日の上限を約24分の1に節約）。作ったあと1行ずつ Gemini に聞かせて台本とくらべ、ずれた行だけ作り直す。Gemini で読み上げ・ナレーション・セリフの音声を作るとき、1日の上限（429 per_day）で止まったときに使う。
 ---
 
-# Gemini TTS を12行ずつまとめて作る
+# Gemini TTS を24行ずつまとめて作る
 
 Gemini TTS は1行ずつ頼むと、すぐに1日の上限（`429 ... per_day`）に届く。
-このスキルでは、**同じ声の文を最大12行まとめて1回で読ませ**、行と行の間の無音で切り分けて1行ずつの WAV にする。1回で12行作れるので、上限まで作れる量が約12倍になる。
+このスキルでは、**同じ声の文を最大24行まとめて1回で読ませ**、行と行の間の無音で切り分けて1行ずつの WAV にする。1回で24行作れるので、上限まで作れる量が約24倍になる。
 
 ## 仕組み
-1. 声（話す人）ごとに、台本の順で最大12行ずつまとめる（13行なら7＋6のように大きさをそろえる）。
+1. 声（話す人）ごとに、台本の順で最大24行ずつまとめる（25行なら13＋12のように大きさをそろえる）。
 2. プロンプトで「行と行の間は2秒の完全な無音」「指示文は読まない」と指示し、TRANSCRIPT に行を並べて1回で読ませる。
 3. 長い無音から順に「行数−1」か所を選んで切る。だめなら文字数の比率で切れ目を探す。各行の長さが文字数と合わなければ失敗とする。
+   さらに、3行以上のまとまりでは、1文字あたりの話す速さが中央値の0.6倍より速い行があれば失敗とする。切れ目がずれると、前後の行に声を取られて「短すぎる行」が必ず出るため（書き起こしでは見のがすことがある。24行にしたときの一番の失敗）。
 4. まとまり全体を1回だけ書き起こし、台本とくらべる（指示文を読んだ・読み落とした、を弾く）。
 5. 失敗したまとまりは半分に分けて作り直す（1行まで）。
-6. 全部できたら `verify_lines.py` で1行ずつ聞き直し、ずれた行の WAV を消して、1行ずつ作り直す。
+6. 全部できたら `verify_lines.py` で、まず話す速さが全体の中央値の0.65倍より速い行を NG にし（漢字・数字は1字をかな2字分に数える）、残りを1行ずつ聞き直す。ずれた行の WAV を消して、4行ずつ作り直す。
 
 ## 使い方
 
@@ -24,7 +25,7 @@ Gemini TTS は1行ずつ頼むと、すぐに1日の上限（`429 ... per_day`�
 ```json
 {
   "model": "gemini-3.8-flash-tts",
-  "batch": 12,
+  "batch": 24,
   "common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
   "voices": {
     "N":  {"gemini": "Rasalgethi", "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やか。"},
@@ -41,7 +42,7 @@ Gemini TTS は1行ずつ頼むと、すぐに1日の上限（`429 ... per_day`�
 - `tone` はその行の演技の指示（なくてよい）。
 - すでにある WAV は作らない。作り直したい行は WAV を消す。
 
-### 2. まとめて作る（12行ずつ）
+### 2. まとめて作る（24行ずつ）
 ```bash
 python3 .claude/skills/gemini-tts-batch/scripts/gemini_tts_batch.py path/to/lines.json
 ```
@@ -51,10 +52,10 @@ python3 .claude/skills/gemini-tts-batch/scripts/gemini_tts_batch.py path/to/line
 for r in 1 2 3 4 5; do
   python3 .claude/skills/gemini-tts-batch/scripts/verify_lines.py path/to/lines.json | tee /tmp/v.log
   grep -q "作り直す 0" /tmp/v.log && break
-  TTS_BATCH=1 python3 .claude/skills/gemini-tts-batch/scripts/gemini_tts_batch.py path/to/lines.json
+  TTS_BATCH=4 python3 .claude/skills/gemini-tts-batch/scripts/gemini_tts_batch.py path/to/lines.json
 done
 ```
-- 作り直しは1行ずつ（`TTS_BATCH=1`）。まとめると、同じ失敗をくり返しやすいため。
+- 作り直しは4行ずつ（`TTS_BATCH=4`）。1行ずつ頼むと、それだけで1日の上限を使ってしまうため。4行でも、切り分けに失敗すれば自動で2行・1行に分けて作り直す。
 - 長い処理なので、バックグラウンドで回す。
 
 ## 守ること
@@ -64,4 +65,4 @@ done
 - 必要なもの：Python 3、numpy、ffmpeg（verify_lines.py だけ）。
 
 ## このリポジトリで使っている例
-`shorts/rogo/gemini_voice.py`（老後シリーズ。`config.json` の `tts_batch: 12`）が同じ仕組み。`TTS_BATCH=1` で1行ずつに切りかえられる。
+`shorts/rogo/gemini_voice.py`（老後シリーズ。`config.json` の `tts_batch`（旅ベスト10は24））が同じ仕組み。`TTS_BATCH=4` で4行ずつに切りかえられる。

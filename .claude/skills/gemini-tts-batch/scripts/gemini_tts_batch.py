@@ -4,12 +4,12 @@ API の回数（1日の上限）を約12分の1に節約する。
 
 使い方:
   python3 gemini_tts_batch.py lines.json            # 足りない WAV だけ作る
-  TTS_BATCH=1 python3 gemini_tts_batch.py lines.json  # 1行ずつ作る（作り直し用）
+  TTS_BATCH=4 python3 gemini_tts_batch.py lines.json  # 4行ずつ作る（作り直し用）
 
 lines.json の形（SKILL.md 参照）:
 {
   "model": "gemini-3.8-flash-tts",          # 省略可
-  "batch": 12,                              # 省略可（環境変数 TTS_BATCH が優先）
+  "batch": 24,                              # 省略可（環境変数 TTS_BATCH が優先）
   "common": "日本語の朗読。若干速めのテンポ。",  # 全員に付ける指示（省略可）
   "voices": {"N": {"gemini": "Rasalgethi", "style": "# AUDIO PROFILE\\n55歳の男性ナレーター…"}},
   "lines": [{"who": "N", "say": "読み上げる文", "tone": "その文の演技（省略可）", "out": "voice/001.wav"}]
@@ -251,9 +251,19 @@ def split_longest(pcm, rate, says):
     w = np.array([len(_norm(t)) + 1 for t in says], float)
     d = np.array([len(trim(p, rate)) / 2 / rate for p in parts])
     r = (d / d.sum()) / (w / w.sum())
-    if (r < 0.4).any() or (r > 2.5).any():
+    if (r < 0.6).any() or (r > 2.5).any():
         return None
     return parts
+
+
+def even_rate(parts, rate, says):
+    """切り分けた各文の「1文字あたりの秒数」が、まとまりの中で大きくちがわないか。
+    切れ目がずれると、短すぎる文（前後の文に声を取られた文）が出る。
+    「第1位。」のように間をとって読む文はおそくなるので、上はゆるめ（2.5倍）。"""
+    w = np.array([len(_norm(t)) + 1 for t in says], float)
+    d = np.array([len(trim(p, rate)) / 2 / rate for p in parts])
+    r = (d / w) / np.median(d / w)
+    return bool((r > 0.6).all() and (r < 2.5).all())
 
 
 def prompt_for(style, common, items):
@@ -295,6 +305,9 @@ def gen_group(cfg, who, grp, depth=0):
             elif not all(plausible(p, rate, s) for p, s in zip(parts, says)):
                 print(f"{'  ' * depth}  理由: 長すぎる文がある", flush=True)
                 parts = None
+            elif len(says) >= 3 and not even_rate(parts, rate, says):
+                print(f"{'  ' * depth}  理由: 切れ目がずれている（話す速さが文ごとにばらつく）", flush=True)
+                parts = None
         if parts and check_whole(pcm, rate, says, [t for _, t in items]):
             for p, (_, _, out) in zip(parts, grp):
                 _write(out, trim(p, rate), rate)
@@ -315,7 +328,7 @@ def gen_group(cfg, who, grp, depth=0):
 def main(path):
     cfg = json.load(open(path, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(path))
-    batch = int(os.environ.get("TTS_BATCH") or cfg.get("batch", 12))
+    batch = int(os.environ.get("TTS_BATCH") or cfg.get("batch", 24))
     todo = {}
     for ln in cfg["lines"]:
         out = os.path.join(base, ln["out"])

@@ -21,7 +21,7 @@ class TimelineTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "out/voice").mkdir(parents=True)
         (self.root / "parts").mkdir()
-        for part in ("p02", "p03", "p04", "p05", "p06"):
+        for part in ("p02", "p03", "p04", "p05", "p06", "p07"):
             (self.root / f"parts/{part}.py").touch()
         self.source = timeline.ROOT
         (self.root / "voice_lines.json").write_bytes(
@@ -274,6 +274,58 @@ class TimelineTest(unittest.TestCase):
         fitted = timeline.load_shots("p06", fit=True)
         self.assertNotEqual(fitted[0].timing, shots[0].timing)
         self.assertEqual(fitted[1:], shots[1:])
+
+    def test_chapter_seven(self):
+        timeline.voice_json("p07")
+        config = json.loads((self.root / "voice_lines_p07.json").read_text())
+        lines = config["lines"]
+        self.assertEqual(config["batch"], 12)
+        self.assertEqual(config["model"], "gemini-3.1-flash-tts-preview")
+        self.assertEqual(
+            config["voices"],
+            json.loads((self.source / "voice_lines_p06.json").read_text())["voices"],
+        )
+        text = (self.source / "SCRIPT_p07.md").read_text().replace("（メッセージ）", "")
+        self.assertEqual(
+            [
+                row.split("：", 1)
+                for row in text.splitlines()
+                if row.partition("：")[0] in config["voices"]
+            ],
+            [[line["who"], line["text"]] for line in lines],
+        )
+        say = "".join(line["say"] for line in lines)
+        self.assertNotRegex(say, r"\d")
+        for token in ("じゅうねんまえ", "にじゅうさん", "ひゃく"):
+            self.assertIn(token, say)
+        self.assertTrue(all(len(line["tone"]) <= 10 for line in lines))
+        self.assertTrue(all("p07_" in line["out"] for line in lines))
+        for name, seconds in [("s04", 2.07), ("s06", 1.61), ("p07_s73", 3.52)]:
+            with wave.open(str(self.root / f"out/voice/{name}_01.wav"), "wb") as wav:
+                wav.setparams((1, 2, 24000, 0, "NONE", ""))
+                wav.writeframes(bytes(2 * round(seconds * 24000)))
+        paths = {fx: line["out"] for _, _, fx, line, *_ in timeline.cuts("p07")}
+        self.assertEqual(paths["doubt"], "out/voice/s04_01.wav")
+        self.assertEqual(paths["smile"], "out/voice/s06_01.wav")
+        shots = timeline.load_shots("p07", fit=True)
+        self.assertEqual(shots, timeline.load_shots("p07"))
+        self.assertTrue(300 <= sum(s.seconds for s in shots) <= 320)
+        self.assertEqual(len({s.fx for s in shots}), len(shots))
+        table = {s.fx: s for s in shots}
+        for s in shots:
+            self.assertTrue(2 <= s.seconds <= 6 and s.frames % 2 == 0, s.name)
+            self.assertTrue(all(0 <= a < b <= s.seconds for a, b, *_ in s.captions))
+            self.assertTrue(all(0 <= a < s.seconds for a, _ in s.sounds))
+        for fx in ("inverted", "pout", "forced", "treasure"):
+            self.assertEqual(table[fx].seconds, 2)
+        love = table["confess"]
+        rest = (
+            love.seconds
+            - love.captions[0][1]
+            + table["teardrop"].seconds
+            + table["pico"].cue("ping")
+        )
+        self.assertTrue(2.5 <= rest <= 3)
 
     def test_fit(self):
         before = timeline.load_shots("p02")

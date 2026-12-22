@@ -752,7 +752,11 @@ def picture(s, n, preview=False):
                 "gain",
             )
             im = src.resize(HD, Image.Resampling.BICUBIC) if preview and not native else src.copy()
-    if s.part == "p06":
+    if s.part == "p07":
+        import finale_fx
+
+        im = finale_fx.picture(im, s, t, u, track, preview)
+    elif s.part == "p06":
         import keepsake_fx
 
         im = keepsake_fx.picture(im, s, t, u, track)
@@ -788,7 +792,7 @@ def picture(s, n, preview=False):
                     centre(
                         im,
                         caption(line, color, im.size == SMALL),
-                        im.width / 2,
+                        im.width * 0.2 if s.part == "p07" and s.fx == "doubt" else im.width / 2,
                         (984 - i * 87) * im.width / 1920,
                     )
                 else:
@@ -906,6 +910,7 @@ def chapter_music(shots, music, tone):
 
 def mix_audio(path, shots):
     school = shots[0].part != "p01"
+    finale = shots[0].part == "p07"
     keepsake = shots[0].part == "p06"
     festival = shots[0].part == "p05"
     committee = shots[0].part == "p04"
@@ -978,7 +983,7 @@ def mix_audio(path, shots):
     )
     for i, start in enumerate(
         ()
-        if chapter or committee or festival or keepsake
+        if chapter or committee or festival or keepsake or finale
         else np.arange(change, picture_end - 1 if school else picture_end + 1, 0.25)
     ):
         chord = [
@@ -1005,7 +1010,11 @@ def mix_audio(path, shots):
             if i % 16 in (7, 10, 11, 13):
                 key = chord[(i // 16 + i) % 3 + 2]
                 tone(music, start + 0.033, note(key + 12), 0.33, 0.03, 6, slide=-14)
-    if keepsake:
+    if finale:
+        import finale_audio
+
+        finale_audio.score(shots, music, effects, tone, put, rng, chords)
+    elif keepsake:
         import keepsake_audio
 
         keepsake_audio.score(shots, music, effects, tone, put, rng)
@@ -1137,11 +1146,15 @@ def mix_audio(path, shots):
             raise ValueError(name)
 
     offset = 0
+    reused = {}
+    if finale:
+        from timeline import cuts
+        reused = {line["id"]: OUT.parent / line["out"] for _, _, _, line, *_ in cuts("p07")}
     for s in shots:
         for at, name in s.sounds:
             effect(offset + at, name)
         for ident, start, end, _, _ in s.lines():
-            src = OUT / "voice" / f"{ident}.wav"
+            src = reused.get(ident, OUT / "voice" / f"{ident}.wav")
             if not src.is_file():
                 continue
             data = subprocess.check_output(

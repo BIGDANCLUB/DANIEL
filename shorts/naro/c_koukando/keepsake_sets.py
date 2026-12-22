@@ -6,9 +6,6 @@ from math import cos, exp, pi, sin
 from pathlib import Path
 from random import Random
 
-import bpy
-from chars import linear
-from make_sheet import camera, lamp, setup
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from compose import gradient, label
@@ -21,6 +18,9 @@ from parts.p06 import FAIR, ROOM
 def interior(place):
     from types import SimpleNamespace
 
+    import bpy
+    from chars import linear
+    from make_sheet import camera, lamp, setup
     from sets import bedroom
 
     from committee import committee_room

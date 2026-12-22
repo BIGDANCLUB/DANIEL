@@ -39,6 +39,10 @@ def cuts(part):
                 "out": f"out/voice/{name}_01.wav",
                 "slot": round(len(say) / 5.5, 3),
             }
+            source = getattr(book, "REUSE", {}).get(fx)
+            if source and (ROOT / "out/voice" / f"{source}.wav").is_file():
+                line["out"] = f"out/voice/{source}.wav"
+                line["slot"] = duration(ROOT / line["out"])
             yield name, place, fx, line, before, after
 
 

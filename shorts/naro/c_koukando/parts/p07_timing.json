@@ -1,0 +1,698 @@
+{
+  "p07_s01": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 1,
+    "end": 3.182,
+    "wav_seconds": null,
+    "say": "次の日。文化祭の、当日。"
+  },
+  "p07_s02": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 2.814,
+    "wav_seconds": null,
+    "say": "校庭は、数字だらけだった。"
+  },
+  "p07_s03": {
+    "frames": 126,
+    "seconds": 5.25,
+    "start": 0.45,
+    "end": 4.268,
+    "wav_seconds": null,
+    "say": "おはよう！　夕方のステージ、がんばろうね。"
+  },
+  "p07_s04": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.45,
+    "end": 2.086,
+    "wav_seconds": null,
+    "say": "うん。がんばろう。"
+  },
+  "p07_s05": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 2.814,
+    "wav_seconds": null,
+    "say": "ひゃく。きょうも、ひゃく。"
+  },
+  "p07_s06": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "その数字を見ると、ぼくは、ほっとした。"
+  },
+  "p07_s07": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s08": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0.45,
+    "end": 3.177,
+    "wav_seconds": null,
+    "say": "おためし期間が、終わりました。"
+  },
+  "p07_s09": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 3.359,
+    "wav_seconds": null,
+    "say": "ご利用、ありがとうございました。"
+  },
+  "p07_s10": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.45,
+    "end": 2.45,
+    "wav_seconds": null,
+    "say": "え？　ちょっと待って！"
+  },
+  "p07_s11": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s12": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s13": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s14": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.88,
+    "end": 2.335,
+    "wav_seconds": null,
+    "say": "数字が、消えた。"
+  },
+  "p07_s15": {
+    "frames": 102,
+    "seconds": 4.25,
+    "start": 0.45,
+    "end": 3.359,
+    "wav_seconds": null,
+    "say": "だれの気持ちも、もう、見えない。"
+  },
+  "p07_s16": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s17": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 2.632,
+    "wav_seconds": null,
+    "say": "きゅうに、こわくなった。"
+  },
+  "p07_s18": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0.45,
+    "end": 4.632000000000001,
+    "wav_seconds": null,
+    "say": "きのうまでのひゃくは、きょうも、ひゃくなのか。"
+  },
+  "p07_s19": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.632,
+    "wav_seconds": null,
+    "say": "あの笑顔は、本物なのか。"
+  },
+  "p07_s20": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s21": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.45,
+    "wav_seconds": null,
+    "say": "なに、暗い顔してんだ。"
+  },
+  "p07_s22": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.45,
+    "end": 1.7229999999999999,
+    "wav_seconds": null,
+    "say": "なあ、だいち。"
+  },
+  "p07_s23": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 2.995,
+    "wav_seconds": null,
+    "say": "ぼくのこと、どれくらい好き？"
+  },
+  "p07_s24": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.5410000000000004,
+    "wav_seconds": null,
+    "say": "ぶっ！　気持ち悪いこと、聞くなよ！"
+  },
+  "p07_s25": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.45,
+    "end": 1.7229999999999999,
+    "wav_seconds": null,
+    "say": "数字で言うと。"
+  },
+  "p07_s26": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "数字？　そんなもん、あるわけないだろ。"
+  },
+  "p07_s27": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 3.177,
+    "wav_seconds": null,
+    "say": "顔見りゃ、分かるだろ。ふつう。"
+  },
+  "p07_s28": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s29": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.632,
+    "wav_seconds": null,
+    "say": "ほら、食え。パンの礼だ。"
+  },
+  "p07_s30": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s31": {
+    "frames": 138,
+    "seconds": 5.75,
+    "start": 0.18,
+    "end": 5.452999999999999,
+    "wav_seconds": null,
+    "say": "はじめはにじゅうさんだったやつが、やきそばを、半分くれた。"
+  },
+  "p07_s32": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s33": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0.86,
+    "end": 3.7689999999999997,
+    "wav_seconds": null,
+    "say": "悪かった。あれは、きみの企画だ。"
+  },
+  "p07_s34": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0.85,
+    "end": 1.395,
+    "wav_seconds": null,
+    "say": "はい。"
+  },
+  "p07_s35": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 2.995,
+    "wav_seconds": null,
+    "say": "照明、手伝ってもらえますか。"
+  },
+  "p07_s36": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 1.41,
+    "end": 1.955,
+    "wav_seconds": null,
+    "say": "ああ。"
+  },
+  "p07_s37": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 3.177,
+    "wav_seconds": null,
+    "say": "先輩の数字も、もう、見えない。"
+  },
+  "p07_s38": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.995,
+    "wav_seconds": null,
+    "say": "でも、先輩の耳は、赤かった。"
+  },
+  "p07_s39": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.814,
+    "wav_seconds": null,
+    "say": "そうか。みんな、最初から、"
+  },
+  "p07_s40": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "数字なんてなしで、人と話していたんだ。"
+  },
+  "p07_s41": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s42": {
+    "frames": 144,
+    "seconds": 6.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s43": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s44": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.45,
+    "end": 1.541,
+    "wav_seconds": null,
+    "say": "きれい……。"
+  },
+  "p07_s45": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.814,
+    "wav_seconds": null,
+    "say": "しらゆきさんの企画、最高！"
+  },
+  "p07_s46": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s47": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s48": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s49": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 4.086,
+    "wav_seconds": null,
+    "say": "しらゆきさんが、ぼくを見つけて、笑った。"
+  },
+  "p07_s50": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.45,
+    "end": 2.086,
+    "wav_seconds": null,
+    "say": "数字は、なかった。"
+  },
+  "p07_s51": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.83,
+    "end": 2.648,
+    "wav_seconds": null,
+    "say": "屋上に、来てくれる？"
+  },
+  "p07_s52": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s53": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s54": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s55": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 2.28,
+    "end": 3.3709999999999996,
+    "wav_seconds": null,
+    "say": "来てくれた。"
+  },
+  "p07_s56": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.45,
+    "end": 1.7229999999999999,
+    "wav_seconds": null,
+    "say": "しらゆきさん。"
+  },
+  "p07_s57": {
+    "frames": 114,
+    "seconds": 4.75,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "ぼく、言わなきゃいけないことが、ある。"
+  },
+  "p07_s58": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.7230000000000003,
+    "wav_seconds": null,
+    "say": "数字は、もうない。答えは、見えない。"
+  },
+  "p07_s59": {
+    "frames": 60,
+    "seconds": 2.5,
+    "start": 0.45,
+    "end": 1.359,
+    "wav_seconds": null,
+    "say": "それでも。"
+  },
+  "p07_s60": {
+    "frames": 132,
+    "seconds": 5.5,
+    "start": 0.45,
+    "end": 4.814,
+    "wav_seconds": null,
+    "say": "ぼくは、きみの気持ちを、ずっと、ズルして見てた。"
+  },
+  "p07_s61": {
+    "frames": 66,
+    "seconds": 2.75,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s62": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "でもきょう、見えなくなって、分かった。"
+  },
+  "p07_s63": {
+    "frames": 78,
+    "seconds": 3.25,
+    "start": 0.45,
+    "end": 2.814,
+    "wav_seconds": null,
+    "say": "数字があっても、なくても。"
+  },
+  "p07_s64": {
+    "frames": 108,
+    "seconds": 4.5,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "ぼくは、しらゆきさんといると、楽しい。"
+  },
+  "p07_s65": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s66": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s67": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s68": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s69": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.45,
+    "end": 3.5410000000000004,
+    "wav_seconds": null,
+    "say": "ドジなところも。がんばるところも。"
+  },
+  "p07_s70": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0.45,
+    "end": 2.814,
+    "wav_seconds": null,
+    "say": "がまんして、笑うところも。"
+  },
+  "p07_s71": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.45,
+    "end": 2.086,
+    "wav_seconds": null,
+    "say": "もっと、知りたい。"
+  },
+  "p07_s72": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s73": {
+    "frames": 118,
+    "seconds": 4.916666666666667,
+    "start": 1.35,
+    "end": 4.441000000000001,
+    "wav_seconds": null,
+    "say": "ぼくは、しらゆきさんが、好きです。"
+  },
+  "p07_s74": {
+    "frames": 54,
+    "seconds": 2.25,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s75": {
+    "frames": 48,
+    "seconds": 2.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s76": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s77": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s78": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0.43,
+    "end": 2.5,
+    "wav_seconds": 2.07,
+    "say": "え……こわれた？"
+  },
+  "p07_s79": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s80": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 1.37,
+    "end": 2.9800000000000004,
+    "wav_seconds": 1.61,
+    "say": "やっと気づいた？"
+  },
+  "p07_s81": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0.82,
+    "end": 3.5469999999999997,
+    "wav_seconds": null,
+    "say": "わたしは、じゅうねんまえから、"
+  },
+  "p07_s82": {
+    "frames": 120,
+    "seconds": 5.0,
+    "start": 1.1,
+    "end": 2.7359999999999998,
+    "wav_seconds": null,
+    "say": "ずっと、そうだよ。"
+  },
+  "p07_s83": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s84": {
+    "frames": 84,
+    "seconds": 3.5,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s85": {
+    "frames": 72,
+    "seconds": 3.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  },
+  "p07_s86": {
+    "frames": 126,
+    "seconds": 5.25,
+    "start": 0.45,
+    "end": 3.9050000000000002,
+    "wav_seconds": null,
+    "say": "それが、ぼくが見た、最後の数字だった。"
+  },
+  "p07_s87": {
+    "frames": 96,
+    "seconds": 4.0,
+    "start": 0,
+    "end": 0.0,
+    "wav_seconds": null,
+    "say": ""
+  }
+}

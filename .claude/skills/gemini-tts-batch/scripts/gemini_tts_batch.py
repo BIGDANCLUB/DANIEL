@@ -49,8 +49,8 @@ def _request(path, body=None):
             sys.exit(f"Gemini API エラー {e.code}: {msg[:500]}")
 
 
-def _tts(tc, prompt):
-    """プロンプトを読ませて (PCM16 bytes, rate) を返す。"""
+def _tts(tc, prompt, tries=4):
+    """プロンプトを読ませて (PCM16 bytes, rate) を返す。tries 回とも空の返事なら KeyError / IndexError。"""
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -58,16 +58,17 @@ def _tts(tc, prompt):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": tc["voice"]}}},
         },
     }
-    for attempt in range(4):
+    for attempt in range(tries):
         res = _request(f"models/{tc['model']}:generateContent", body)
         try:
             part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
             break
         except (KeyError, IndexError):
             # たまに音声なしの空の返事が来る。少し待ってやり直す
-            if attempt == 3:
+            why = (res.get("candidates") or [{}])[0].get("finishReason") or res.get("promptFeedback")
+            print(f"  空の返事（{why}）", flush=True)
+            if attempt == tries - 1:
                 raise
-            print("  空の返事 → やり直し", flush=True)
             time.sleep(3)
     pcm, ch, width, rate = decode_audio(base64.b64decode(part["data"]), part.get("mimeType", ""))
     assert ch == 1 and width == 2, (ch, width)
@@ -277,7 +278,14 @@ def gen_group(cfg, who, grp, depth=0):
     print(f"{'  ' * depth}[{who}] {len(grp)}行まとめて生成: {grp[0][0][:16]}…", flush=True)
     pcm = rate = None
     for attempt in range(2):
-        pcm, rate = _tts(tc, prompt_for(v.get("style", ""), cfg.get("common", ""), items))
+        try:
+            # まとめ読みで空が続くときは、同じ文で回数を使わず半分に分ける
+            pcm, rate = _tts(tc, prompt_for(v.get("style", ""), cfg.get("common", ""), items), 2 if len(grp) > 1 else 4)
+        except (KeyError, IndexError):
+            if len(grp) > 1:
+                break
+            print(f"{'  ' * depth}  ※作れなかった（あとで再実行）: {grp[0][0]}", flush=True)
+            return
         if len(grp) == 1:
             parts = [pcm] if plausible(pcm, rate, says[0]) else None
         else:

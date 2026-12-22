@@ -35,7 +35,7 @@ def skid(n,bus,axles,fire):
                 o=ball((0,0,0),(.014,.016,random.uniform(.018,.113)),material,bus)
             else:
                 o=box((0,0,0),(random.uniform(.008,.042),.009,random.uniform(.031,.267)),material)
-            v=V((random.uniform(.4,3.7) if spray else random.uniform(-5.16,4.6),random.uniform(2.6,11),random.uniform(.26,5.8)))
+            v=V((random.uniform(.4,3.7) if spray else random.uniform(-4.6,6.4),random.uniform(2.6,11),random.uniform(.26,5.8)))
             drops.append((o,random.random(),random.uniform(-5.73,5.31),v))
     impact=when(4,"slams")
     stop=when(4,"flames")
@@ -53,8 +53,8 @@ def skid(n,bus,axles,fire):
             y=6-11.8*u
             x=-2.081+1.72*u*u
             yaw=.14-.37*ease(u)
-            angle=.077*ease(u)+.016*cos(8*u)
-            compress=.12*smooth(u,.17,.54)-.077*smooth(u,.54,.88)
+            angle=.028*ease(u)+.013*cos(8*u)
+            compress=.077*smooth(u,.17,.54)-.055*smooth(u,.54,.88)
             rot=xyz(0,0,math.degrees(yaw))
             cam(V((x,y,0))+rot@V((3.91-.74*u,1.39+1.67*u,.29)),V((x,y,0))+rot@V((1.37,3.24,.74)),30,6-10*u,.01)
         if n=="roll":
@@ -67,7 +67,7 @@ def skid(n,bus,axles,fire):
             x=1.21-1.76*f
             yaw=-.29+.31*f
             shake=.007+(.098*math.exp(-8*dt) if dt>=0 else 0)
-            cam((-4.36,-4.91+.27*u,.225-.1*f),(x-1.52*f,y-5.05,1.471),35+1.31*f,-8+10*f,shake)
+            cam((-4.36,-4.91+.27*u,.225-.1*f),(x-1.52*f-1.38*(1-f),y-5.05,1.471),34+1.1*f,-8+10*f,shake)
         if n=="engine":
             f=clamp((t-SHOTS[n][0])/(stop-SHOTS[n][0]))
             y=8.1*(1-f)**2
@@ -90,7 +90,7 @@ def skid(n,bus,axles,fire):
                 o.hide_render=False
             else:
                 age=(seed*.69+dt)%.613
-                o.location=V((x-1.59+dy*.24,y+dy,.043))+age*v
+                o.location=V((x-(.33 if n=="engine" else 2.47)+dy*.12,y+dy,.043))+age*v
                 o.hide_render=dt<-.037 or t>stop-.4+.73*seed
             o.location.z=max(.023,o.location.z-6*age*age)
             o.rotation_euler=(v-V((0,0,12*age))).to_track_quat('Z','Y').to_euler()

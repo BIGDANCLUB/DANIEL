@@ -52,6 +52,10 @@ def draw(n, mode, values=None):
         diagram_shader()
         s.cycles.samples=8 if full else 3
         s.cycles.use_denoising=False
+    if full and n not in ("hug","react","porch","catch","chase","circus"):
+        s.cycles.glossy_bounces=3
+        s.cycles.diffuse_bounces=0
+        s.cycles.sample_clamp_indirect=4.0
     if full and n in ("hug","react","hero"):s.cycles.samples=8
     if mode == "draft":
         frames = [

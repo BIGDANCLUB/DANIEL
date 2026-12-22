@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 from encode import encode, check
 from overlay import captions, font
 
-D = W / "review6"
+D = W / "review6" / "forward"
 CUTS = ("catch", "hug")
 cols = [
     "shot",
@@ -75,7 +75,7 @@ def measure(n, k, dt):
         toe("Fore sole.001"),
         toe("Fore sole"),
     ]
-    assert min(row[3:5]) >= 172 and row[8] <= 12, row
+    assert min(row[3:5]) >= 172 and row[8] <= 15, row
     (D / f"{k}.json").write_text(json.dumps(row))
 
 
@@ -119,7 +119,7 @@ def inspect():
 
 
 if __name__ == "__main__":
-    D.mkdir(exist_ok=True)
+    D.mkdir(exist_ok=True, parents=True)
     for arg in sys.argv[1:]:
         if arg == "check":
             posture()

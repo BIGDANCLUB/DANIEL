@@ -11,12 +11,8 @@
 
 namespace atelier::drivers {
 int driver;
-double choose(double one, double two, double three) {
-    return driver == 1 ? one : driver == 2 ? two : three;
-}
-V palette(unsigned a, unsigned b, unsigned c) {
-    return rgb(driver == 1 ? a : driver == 2 ? b : c);
-}
+double choose(double one, double two, double three) { return driver == 1 ? one : driver == 2 ? two : three; }
+V palette(unsigned a, unsigned b, unsigned c) { return rgb(driver == 1 ? a : driver == 2 ? b : c); }
 } // namespace atelier::drivers
 #include "cut.h"
 #include "eyes.h"
@@ -24,7 +20,7 @@ V palette(unsigned a, unsigned b, unsigned c) {
 #include "clothes.h"
 
 using namespace atelier;
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
     if (argc != 2 || (drivers::driver = stoi(argv[1])) < 1 || drivers::driver > 3)
         throw runtime_error("Choose a driver 1, 2 or 3");
     drivers::haircut();
@@ -40,6 +36,6 @@ int main(int argc, char** argv) {
     trousers::make();
     oxford::make();
     drivers::finishBody();
-    sort(parts.begin(), parts.end(), [](const Part& a,const Part& b){return a.name < b.name;});
-    GLB().write(".tmp/base.vrm",true);
+    sort(parts.begin(), parts.end(), [](const Part &a, const Part &b) { return a.name < b.name; });
+    GLB().write(".tmp/base.vrm", true);
 }

@@ -1,0 +1,534 @@
+{
+  "fps": 24,
+  "frames": 1281,
+  "edit": [
+    {
+      "id": "1",
+      "name": "opening",
+      "frame": 0,
+      "frames": 31,
+      "from": 0,
+      "to": 1.2916666666666667
+    },
+    {
+      "id": "1",
+      "name": "tail",
+      "frame": 31,
+      "frames": 20,
+      "from": 1.27,
+      "to": 1.99
+    },
+    {
+      "id": "2",
+      "name": "mint",
+      "frame": 51,
+      "frames": 20,
+      "from": 1.95,
+      "to": 2.783333333333333
+    },
+    {
+      "id": "2",
+      "name": "minase",
+      "frame": 71,
+      "frames": 26,
+      "from": 2.3,
+      "to": 3.01
+    },
+    {
+      "id": "3",
+      "name": "front",
+      "frame": 97,
+      "frames": 20,
+      "from": 2.97,
+      "to": 3.65
+    },
+    {
+      "id": "3",
+      "name": "grip",
+      "frame": 117,
+      "frames": 18,
+      "from": 3.34,
+      "to": 3.87
+    },
+    {
+      "id": "3",
+      "name": "watch",
+      "frame": 135,
+      "frames": 19,
+      "from": 3.85,
+      "to": 4.52
+    },
+    {
+      "id": "4",
+      "name": "fly",
+      "frame": 154,
+      "frames": 20,
+      "from": 4.1,
+      "to": 4.85
+    },
+    {
+      "id": "4",
+      "name": "flank",
+      "frame": 174,
+      "frames": 19,
+      "from": 4.85,
+      "to": 5.67
+    },
+    {
+      "id": "5",
+      "name": "window",
+      "frame": 193,
+      "frames": 24,
+      "from": 5.622,
+      "to": 6.54
+    },
+    {
+      "id": "5",
+      "name": "minase",
+      "frame": 217,
+      "frames": 22,
+      "from": 6.27,
+      "to": 7.1
+    },
+    {
+      "id": "6",
+      "name": "brakes",
+      "frame": 239,
+      "frames": 27,
+      "from": 7.09,
+      "to": 9.12
+    },
+    {
+      "id": "6",
+      "name": "amber",
+      "frame": 266,
+      "frames": 26,
+      "from": 11.71,
+      "to": 12.85
+    },
+    {
+      "id": "7",
+      "name": "creep",
+      "frame": 292,
+      "frames": 17,
+      "from": 13.12,
+      "to": 13.68
+    },
+    {
+      "id": "7",
+      "name": "plead",
+      "frame": 309,
+      "frames": 29,
+      "from": 13.39,
+      "to": 14.67
+    },
+    {
+      "id": "8",
+      "name": "sedanMirror",
+      "frame": 338,
+      "frames": 16,
+      "from": 13.07,
+      "to": 13.75
+    },
+    {
+      "id": "8",
+      "name": "mob1",
+      "frame": 354,
+      "frames": 23,
+      "from": 14.15,
+      "to": 15.11
+    },
+    {
+      "id": "9",
+      "name": "compact",
+      "frame": 377,
+      "frames": 14,
+      "from": 15.19,
+      "to": 15.76
+    },
+    {
+      "id": "9",
+      "name": "mob2",
+      "frame": 391,
+      "frames": 25,
+      "from": 15.72,
+      "to": 16.81
+    },
+    {
+      "id": "10",
+      "name": "truckBack",
+      "frame": 416,
+      "frames": 18,
+      "from": 14.24,
+      "to": 15.08
+    },
+    {
+      "id": "10",
+      "name": "mob3",
+      "frame": 434,
+      "frames": 21,
+      "from": 14.61,
+      "to": 15.53
+    },
+    {
+      "id": "11",
+      "name": "front",
+      "frame": 455,
+      "frames": 18,
+      "from": 18.52,
+      "to": 19.34
+    },
+    {
+      "id": "11",
+      "name": "leftMirror",
+      "frame": 473,
+      "frames": 14,
+      "from": 19.33,
+      "to": 19.78
+    },
+    {
+      "id": "11",
+      "name": "creep",
+      "frame": 487,
+      "frames": 21,
+      "from": 19.67,
+      "to": 20.52
+    },
+    {
+      "id": "12",
+      "name": "blink1",
+      "frame": 508,
+      "frames": 13,
+      "from": 20.29,
+      "to": 20.86
+    },
+    {
+      "id": "12",
+      "name": "blink2",
+      "frame": 521,
+      "frames": 13,
+      "from": 20.59,
+      "to": 21.16
+    },
+    {
+      "id": "12",
+      "name": "blink3",
+      "frame": 534,
+      "frames": 13,
+      "from": 20.85,
+      "to": 21.42
+    },
+    {
+      "id": "12b",
+      "name": "roll",
+      "frame": 547,
+      "frames": 31,
+      "from": 21.82,
+      "to": 23.75
+    },
+    {
+      "id": "12b",
+      "name": "creep",
+      "frame": 578,
+      "frames": 22,
+      "from": 23.76,
+      "to": 25.18
+    },
+    {
+      "id": "13",
+      "name": "wheelStop",
+      "frame": 600,
+      "frames": 16,
+      "from": 25.12,
+      "to": 25.93
+    },
+    {
+      "id": "13",
+      "name": "stop",
+      "frame": 616,
+      "frames": 18,
+      "from": 25.94,
+      "to": 26.744
+    },
+    {
+      "id": "13",
+      "name": "delay",
+      "frame": 634,
+      "frames": 12,
+      "from": 26.75,
+      "to": 27.36
+    },
+    {
+      "id": "14",
+      "name": "approach",
+      "frame": 646,
+      "frames": 22,
+      "from": 27.13,
+      "to": 28.42
+    },
+    {
+      "id": "14",
+      "name": "flashA",
+      "frame": 668,
+      "frames": 8,
+      "from": 28.393,
+      "to": 28.645
+    },
+    {
+      "id": "14",
+      "name": "mirror",
+      "frame": 676,
+      "frames": 14,
+      "from": 28.646,
+      "to": 29.076
+    },
+    {
+      "id": "15",
+      "name": "cab",
+      "frame": 690,
+      "frames": 20,
+      "from": 28.92,
+      "to": 29.82
+    },
+    {
+      "id": "15",
+      "name": "lineStop",
+      "frame": 710,
+      "frames": 17,
+      "from": 30.64,
+      "to": 31.84
+    },
+    {
+      "id": "15",
+      "name": "panic",
+      "frame": 727,
+      "frames": 16,
+      "from": 31.49,
+      "to": 32.22
+    },
+    {
+      "id": "16",
+      "name": "minase",
+      "frame": 743,
+      "frames": 19,
+      "from": 30.05,
+      "to": 30.78
+    },
+    {
+      "id": "16",
+      "name": "warning",
+      "frame": 762,
+      "frames": 20,
+      "from": 30.29,
+      "to": 31.33
+    },
+    {
+      "id": "16",
+      "name": "hazards",
+      "frame": 782,
+      "frames": 17,
+      "from": 33.95,
+      "to": 34.77
+    },
+    {
+      "id": "17",
+      "name": "flashB",
+      "frame": 799,
+      "frames": 8,
+      "from": 29.526,
+      "to": 29.859
+    },
+    {
+      "id": "17",
+      "name": "flashC",
+      "frame": 807,
+      "frames": 8,
+      "from": 30.526,
+      "to": 30.859
+    },
+    {
+      "id": "17",
+      "name": "flashD",
+      "frame": 815,
+      "frames": 8,
+      "from": 31.285999999999998,
+      "to": 31.619
+    },
+    {
+      "id": "17",
+      "name": "flashE",
+      "frame": 823,
+      "frames": 8,
+      "from": 32.036,
+      "to": 32.369
+    },
+    {
+      "id": "17",
+      "name": "flashF",
+      "frame": 831,
+      "frames": 8,
+      "from": 32.766000000000005,
+      "to": 33.099000000000004
+    },
+    {
+      "id": "17",
+      "name": "flashG",
+      "frame": 839,
+      "frames": 8,
+      "from": 33.516000000000005,
+      "to": 33.849000000000004
+    },
+    {
+      "id": "17",
+      "name": "stopped",
+      "frame": 847,
+      "frames": 14,
+      "from": 35.52,
+      "to": 36.11
+    },
+    {
+      "id": "17",
+      "name": "clear",
+      "frame": 861,
+      "frames": 18,
+      "from": 35.503,
+      "to": 35.874
+    },
+    {
+      "id": "18",
+      "name": "go",
+      "frame": 879,
+      "frames": 22,
+      "from": 35.874,
+      "to": 37.88
+    },
+    {
+      "id": "18",
+      "name": "miss",
+      "frame": 901,
+      "frames": 24,
+      "from": 38.19,
+      "to": 39.58
+    },
+    {
+      "id": "19",
+      "name": "leave",
+      "frame": 925,
+      "frames": 16,
+      "from": 40.49,
+      "to": 41.38
+    },
+    {
+      "id": "19",
+      "name": "fork",
+      "frame": 941,
+      "frames": 25,
+      "from": 41.61,
+      "to": 42.98
+    },
+    {
+      "id": "20",
+      "name": "ramp",
+      "frame": 966,
+      "frames": 16,
+      "from": 42.92,
+      "to": 43.59
+    },
+    {
+      "id": "20",
+      "name": "shock",
+      "frame": 982,
+      "frames": 32,
+      "from": 43.59,
+      "to": 45.31
+    },
+    {
+      "id": "21",
+      "name": "distance",
+      "frame": 1014,
+      "frames": 21,
+      "from": 84.24,
+      "to": 84.59
+    },
+    {
+      "id": "21",
+      "name": "twelve",
+      "frame": 1035,
+      "frames": 27,
+      "from": 84.64,
+      "to": 84.83
+    },
+    {
+      "id": "22",
+      "name": "mintExit",
+      "frame": 1062,
+      "frames": 19,
+      "from": 75.38,
+      "to": 76.5
+    },
+    {
+      "id": "22",
+      "name": "mintRamp",
+      "frame": 1081,
+      "frames": 16,
+      "from": 77.45,
+      "to": 78.15
+    },
+    {
+      "id": "22",
+      "name": "relief",
+      "frame": 1097,
+      "frames": 13,
+      "from": 78.15,
+      "to": 78.7
+    },
+    {
+      "id": "23",
+      "name": "shop",
+      "frame": 1110,
+      "frames": 21,
+      "from": 88.55,
+      "to": 89.12
+    },
+    {
+      "id": "23",
+      "name": "passShop",
+      "frame": 1131,
+      "frames": 27,
+      "from": 89.124,
+      "to": 89.85
+    },
+    {
+      "id": "24",
+      "name": "later",
+      "frame": 1158,
+      "frames": 21,
+      "from": 91.59,
+      "to": 92.42
+    },
+    {
+      "id": "24",
+      "name": "regret",
+      "frame": 1179,
+      "frames": 30,
+      "from": 92.42,
+      "to": 93.87
+    },
+    {
+      "id": "25",
+      "name": "alone",
+      "frame": 1209,
+      "frames": 53,
+      "from": 94.49,
+      "to": 96.98
+    },
+    {
+      "id": "26",
+      "name": "opening",
+      "frame": 1262,
+      "frames": 19,
+      "from": 0,
+      "to": 0.7916666666666666
+    }
+  ]
+}

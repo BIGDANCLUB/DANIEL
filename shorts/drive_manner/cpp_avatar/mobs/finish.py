@@ -1,4 +1,5 @@
 """Build one VRM at a time. Retain the humanoid and discard the café props."""
+
 import json
 import struct
 import subprocess
@@ -53,9 +54,16 @@ def build(i):
                 view = m["pbrMetallicRoughness"][tex]
                 original["pbrMetallicRoughness"][tex] = view
                 original["emissiveTexture"] = view
+                # The worker is weathered by sun. MToon emission bypasses vertex tint.
+                tint = [[0.99, 0.977, 0.944], [1, 0.99, 0.967], [0.897, 0.711, 0.552]][i - 1]
+                original["emissiveFactor"] = [
+                    round(x * y, 6) for x, y in zip(original["emissiveFactor"], tint)
+                ]
                 original["extensions"]["VRMC_materials_mtoon"]["shadeMultiplyTexture"] = view
             doc["materials"][j] = original
-        doc["materials"][j]["name"] = stem + " | " + name.replace("Haakari | ", "").replace("Black silk", "Hair")
+        doc["materials"][j]["name"] = (
+            stem + " | " + name.replace("Haakari | ", "").replace("Black silk", "Hair")
+        )
     # Same remapping as husband v1. Remove the auxiliary joints and end markers.
     nodes = doc["nodes"]
     skin = doc["skins"][0]
@@ -84,7 +92,9 @@ def build(i):
             for target in channel["morphTargetBinds"]:
                 target["node"] = remap[target["node"]]
     result = subprocess.run(
-        ["node", "bake.mjs"], check=True, capture_output=True,
+        ["node", "bake.mjs"],
+        check=True,
+        stdout=subprocess.PIPE,
         input=json.dumps({"id": i, "nodes": doc["nodes"][:52]}).encode(),
     )
     doc["extras"] = {"driver": json.loads(result.stdout)}

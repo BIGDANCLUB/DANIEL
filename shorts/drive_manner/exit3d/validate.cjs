@@ -2,7 +2,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 const validator = require('../cpp_avatar/staff/.cache/node_modules/gltf-validator')
 process.chdir(__dirname)
-const paths = ["exit", "mob1_sedan", "mob2_compact", "kei_truck", "gold_watch"].map(key => "out/" + key + ".glb")
+const paths = ['exit', 'mob1_sedan', 'mob2_compact', 'kei_truck', 'gold_watch'].map(
+  (key) => 'out/' + key + '.glb',
+)
 async function check() {
   const stats = {}
   for (const file of process.argv.length > 2 ? process.argv.slice(2) : paths) {
@@ -42,7 +44,8 @@ async function check() {
     }
     if (numErrors || numWarnings) process.exitCode = 1
   }
-  if (process.argv.length <= 2) fs.writeFileSync('out/validation.json', JSON.stringify(stats, null, 2) + '\n')
+  if (process.argv.length <= 2)
+    fs.writeFileSync('out/validation.json', JSON.stringify(stats, null, 2) + '\n')
 }
 check().catch((e) => {
   console.error(e)

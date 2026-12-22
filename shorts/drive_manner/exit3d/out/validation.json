@@ -1,0 +1,47 @@
+{
+  "exit.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 41780636,
+    "triangles": 1922264,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 8,
+    "problems": []
+  },
+  "mob1_sedan.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 2175940,
+    "triangles": 78972,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "problems": []
+  },
+  "mob2_compact.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 2127252,
+    "triangles": 77828,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "problems": []
+  },
+  "kei_truck.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 1724836,
+    "triangles": 58710,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "problems": []
+  },
+  "gold_watch.glb": {
+    "validator": "2.0.0-dev.3.10",
+    "bytes": 576436,
+    "triangles": 7607,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "problems": []
+  }
+}

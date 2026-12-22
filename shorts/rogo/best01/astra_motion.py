@@ -83,6 +83,8 @@ def scaled(area):
 
 # 元絵と照合する箇所。手、顔、茶器、料理、柱などの輪郭を基準にする。
 CHECKS = {
+    "OPEN01_night": [(299, 174), (207, 218), (157, 122), (570, 160)],
+    "OPEN02_dawn": [(429, 106), (235, 174), (103, 85), (411, 274), (574, 301)],
     "INTRO_couple": [(93, 217), (143, 84), (218, 102), (271, 222)],
     "P10a_toshogu": [(202, 246)],
     "P10c_yuba": [(187, 180), (361, 322)],
@@ -255,6 +257,7 @@ class Shot:
 
     def frame(self, i, n):
         self.t = i / 30
+        self.remaining = (n - 1 - i) / 30
         self.progress = i / (n - 1)
         self.light = np.zeros_like(X)
         self.f = float(ease((n - 1 - i) / 17))
@@ -455,9 +458,86 @@ class Shot:
         alpha = cv.GaussianBlur(streaks, (3, 3), 0.55) * coverage * (self.f / 255)
         cv.add(dst, cv.multiply(cv.subtract(hot, dst), cv.merge((alpha, alpha, alpha)), dtype=cv.CV_8U), dst)
 
+    def onsen_night(self):
+        water = poly(
+            105, 289, 142, 277, 203, 273, 230, 274, 226, 265, 282, 251, 378, 248,
+            379, 266, 401, 272, 488, 277, 639, 288, 639, 359, 117, 359, 112, 346,
+            159, 345, 151, 333, 94, 339, 90, 318, 112, 311,
+        )
+        gold = ease((self.gray - 65) / 110)
+        self.waves(water * (0.48 + gold), 1.25, 0.85, 1.2)
+        for x, y, r in [(66, 101, 36), (92, 165, 25), (155, 181, 21), (241, 158, 16),
+                        (268, 183, 12), (495, 201, 12), (536, 209, 19), (617, 188, 20)]:
+            self.glow(x, y, r, r, 18)
+        windows = (rect(0, 48, 221, 192) + rect(551, 125, 639, 219)) * (1 - self.blue) * gold
+        self.light += windows * (6 * np.sin(0.07 * X + 2 * self.t) + 3 * cos(3.2 * self.t))
+        self.steam(505, 268, 33, 102, 23, 0.39, 0.66)
+        self.steam(454, 274, 23, 61, 10, 0.29, 0.51)
+        self.steam(385, 266, 22, 39, 9, 0.28, 0.48)
+        self.steam(407, 199, 28, 55, 13, 0.21, 0.58)
+
+        # 遠近で粒の大きさと落ちる速さを変え、画素の間でも滑らかに雪を動かす。
+        t = self.t
+        for seeds, radius, speed, opacity in (
+            (self.seeds[:385], 0.6, 16, 0.49),
+            (self.seeds[385:542], 1.02, 29, 0.65),
+            (self.seeds[542:578], 1.8, 43, 0.41),
+        ):
+            a, b, c, d, e, g = seeds.T
+            u = (a * 660 + 0.26 * speed * t + 6 * np.sin(6 * d + (0.85 + e) * t)) % 660
+            v = (b * 380 + speed * (0.7 + 0.52 * c) * t + 2 * np.sin(6 * g + 1.4 * t)) % 380
+            x, y = u.astype(int), v.astype(int)
+            m = np.zeros((381, 661), "f")
+            for dx in (0, 1):
+                for dy in (0, 1):
+                    weight = (1 - abs(u - x - dx)) * (1 - abs(v - y - dy))
+                    np.add.at(m, (y + dy, x + dx), weight * (0.55 + 0.45 * g))
+            flakes = cv.GaussianBlur(m, (0, 0), radius)[10:370, 10:650]
+            self.paint(flakes * (6.28 * radius**2 * opacity), (255, 252, 242))
+
+    def fuji_dawn(self):
+        # 雲だけを遠景と近景に分け、元絵の位置に向かって右へ流す。
+        if not hasattr(self, "clouds"):
+            border = poly(
+                144, 197, 212, 188, 295, 185, 360, 170, 463, 171, 516, 190,
+                639, 192, 639, 257, 598, 262, 527, 254, 518, 281, 498, 281,
+                450, 265, 413, 258, 363, 264, 320, 247, 280, 239, 238, 241,
+                195, 231, 158, 228, 124, 216,
+            )
+            cloud = cv.GaussianBlur(border, (0, 0), 3.2)
+            near = ease((Y - 185) / 48)
+            self.clouds = [
+                (cv.resize(cloud * layer, (1920, 1080))[480:885, :, None], speed)
+                for layer, speed in [(1 - near, 2.5), (near, 6.5)]
+            ]
+            self.cloud = cloud
+        src = self.src[480:885]
+        dst = self.pic[480:885]
+        for layer, speed in self.clouds:
+            offset = self.remaining * speed
+            shifted = cv.warpAffine(
+                src, np.float32([[1, 0, -offset], [0, 1, 0.12 * offset]]),
+                src.shape[1::-1], borderMode=cv.BORDER_REFLECT,
+            )
+            cv.add(dst, (shifted.astype("f") - src) * layer, dst, dtype=cv.CV_8U)
+        self.fog(393, 227, 327, 98, 13, 6, 1.8)
+        self.light *= self.cloud
+        # 最後が元絵の明るさ。太陽の輪郭は保ち、雲の金色の部分から明るくする。
+        sun = oval(150, 158, 198, 119)
+        gray = cv.resize(cv.cvtColor(dst, cv.COLOR_BGR2GRAY), (640, 135), interpolation=cv.INTER_AREA)
+        highlights = ease((gray.astype("f") - 93) / 120)
+        shade = 4 + 22 * sun * (1 - 0.8 * oval(150, 158, 10, 9, 0.5))
+        shade[160:295] += 18 * self.cloud[160:295] * highlights
+        self.light -= (1 - ease(self.progress)) * shade
+        self.breeze(-16, 15, 365, 350, 1 - oval(150, 158, 34, 26), 13, "pink", 0.60, 1.05)
+
     def scene(self):
         k = self.key
-        if k == "INTRO_couple":
+        if k == "OPEN01_night":
+            self.onsen_night()
+        elif k == "OPEN02_dawn":
+            self.fuji_dawn()
+        elif k == "INTRO_couple":
             self.waves(poly(426, 193, 639, 191, 639, 225, 582, 220, 549, 219, 485, 216, 456, 215), 1.05)
             self.steam(310, 227, 41, 88, -13, 0.42, 0.88)
             self.steam(381, 238, 46, 87, 8, 0.29, 0.8)

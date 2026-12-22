@@ -107,7 +107,9 @@ export async function createCities(renderer) {
   const cities=new Map();
   const styles=await local('materials','.json',json);
   const fringe=await local('fringe','.json',json);
-  const files=await Promise.all(visits.map(async s=>{
+  // ?lo=秒&hi=秒：その区間に映る街だけを読み込む（並行して書き出すときのメモリを抑える）
+  const q=new URLSearchParams(location.search),lo=+(q.get('lo')??-1e9),hi=+(q.get('hi')??1e9);
+  const files=await Promise.all(visits.filter(s=>s.end>lo-1.5&&s.start<hi+3).map(async s=>{
     const slug=window.STATIONS.find(d=>d.name===s.station).slug;
     const [meta,surface]=await Promise.all([local(slug,'.json',json),local(slug,'_ground.json',json)]);
     if(fringe[slug]){

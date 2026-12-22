@@ -256,7 +256,8 @@ def main():
             print(chrome.eval("(()=>{const c=document.createElement('canvas');const g=c.getContext('webgl2');if(!g)return 'WebGL2 なし';"
                               "const e=g.getExtension('WEBGL_debug_renderer_info');return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'不明'})()"))
             return
-        chrome.open(url)
+        if not a.all:
+            chrome.open(url)
         if a.still is not None:
             (OUT / "stills").mkdir(parents=True, exist_ok=True)
             for t in a.still:
@@ -273,6 +274,7 @@ def main():
                 t1 = min(t + a.chunk, tl["duration"])
                 p = OUT / "chunks" / f"chunk_{int(round(t)):05d}.mp4"
                 if (a.redo or not p.exists()) and (not part or len(parts) % part[1] == part[0]):
+                    chrome.open(url + ("&" if "?" in url else "?") + f"lo={t}&hi={t1}&t={t}")
                     encode(chrome, tl, t, t1, p, with_audio=False)
                 parts.append(p)
                 t = t1

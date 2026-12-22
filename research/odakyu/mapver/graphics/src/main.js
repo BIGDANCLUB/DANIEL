@@ -76,7 +76,7 @@ export async function start(){
       await releaseCapture();
       cities.prepare(d);
       const next=d.opening?visits[0]:visits[d.index+1];
-      if(next&&t>=next.start-1.8&&t<=next.start-1){
+      if(next&&cities.district(next.station)&&t>=next.start-1.8&&t<=next.start-1){
         optics.view('city');
         cities.warm(direct(next.start+1));
       }
@@ -123,7 +123,7 @@ export async function start(){
   // Compile the city's shared PBR, instancing, sky filtering and shadow
   // shaders during setup. Only this first station becomes GPU-resident.
   const firstCity=visits.find(s=>s.end>offset);
-  if(firstCity){
+  if(firstCity&&cities.district(firstCity.station)){
     const warm=direct(firstCity.start+7);
     cities.prepare(warm);
     optics.view('city');

@@ -97,6 +97,68 @@ def freeze(im, t):
     return im
 
 
+def surprise_lines(im, f, t):
+    age = t - (0.36 if f == "when" else 0)
+    k = ease(age * 8) * (1 - ease((age - 0.37) * 3))
+    if not k:
+        return
+    w, h = im.size
+    d = ImageDraw.Draw(im)
+    tips = {
+        "eh": [(0.53, 0.33, 1)],
+        "snow": [(0.15, 0.37, -1), (0.86, 0.32, 1)],
+        "when": [(0.43, 0.35, -1)],
+    }
+    for x, y, side in tips[f]:
+        r = w * k * (0.068 if f == "snow" else 0.091)
+        for i in (-1, 0, 1):
+            a = 0.51 + 0.51 * i
+            dx, dy = side * cos(a), -sin(a)
+            l = r * (1.35 - 0.34 * abs(i))
+            end = [
+                (x * w + l * dx + j * dy * 0.12 * r, y * h + l * dy - j * dx * 0.12 * r)
+                for j in (-1, 1)
+            ]
+            d.polygon(
+                [(x * w + 0.34 * r * dx, y * h + 0.34 * r * dy), *end],
+                "#ffd241",
+                "#fffdf3",
+                max(1, round(r * 0.035)),
+            )
+
+
+def landing(im, t, impact):
+    age = (t - 1) / 0.46
+    if not 0 <= age < 1:
+        return im
+    w, h = im.size
+    x, y = impact
+    dust = Image.new("RGBA", im.size)
+    d = ImageDraw.Draw(dust)
+    for side in (-1, 1):
+        for i in range(7):
+            u = (0.060 + 0.012 * i) * (0.55 + 1.45 * age**0.5)
+            cx = w * (x + side * u)
+            cy = h * (y + 0.01 - age * (0.11 + 0.10 * sin(4 * i + side)))
+            r = w * (0.016 - 0.002 * i) * (1.1 - 0.5 * age)
+            d.ellipse(
+                (cx - r, cy - 0.7 * r, cx + r, cy + 0.7 * r),
+                (255, 243, 209, round(187 * (1 - ease(age)))),
+            )
+    dust = dust.filter(ImageFilter.GaussianBlur(w * 0.0016))
+    im.paste(dust, mask=dust)
+    # 衝撃の数コマだけ、画面の端が出ない範囲で上下に振る。
+    pad = h * 0.014 * (1 - ease(age * 1.65))
+    if pad:
+        dy = pad * cos(age * 27)
+        im = im.resize(
+            im.size,
+            Image.Resampling.BICUBIC,
+            box=(pad * w / h, pad + dy, w - pad * w / h, h - pad + dy),
+        )
+    return im
+
+
 def glints(im, t, k):
     w, h = im.size
     d = ImageDraw.Draw(im, "RGBA")
@@ -163,6 +225,10 @@ def picture(im, s, t, u, track, preview):
     f = s.fx
     if f == "ice":
         return freeze(im, t)
+    if f in ("eh", "snow", "when"):
+        surprise_lines(im, f, t)
+    if f == "tumble" and "impact" in track:
+        return landing(im, t, track["impact"])
     if f == "continue":
         size = SMALL if preview else HD
         im = blue(size, 0.33 + 0.03 * u, 1)

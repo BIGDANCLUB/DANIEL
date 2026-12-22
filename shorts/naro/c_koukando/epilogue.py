@@ -253,13 +253,16 @@ def mother_face(a, mood, opened, blink):
         from chars import _chic_portrait
 
         style = "m_blink" if blink else "m_" + mood
-        return _chic_portrait(json.loads(a["spec"]), style + ("_open" if opened else ""))
+        return _chic_portrait(
+            json.loads(a["spec"]), style + ("_open" if opened else "")
+        )
 
     texture(a, f"mother.{mood}.{opened}.{blink}", draw)
 
 
 def startled(a, key, wide):
     """ピシッ以降。上がった丸い眉と、白目の中に小さく残る各人の虹彩。"""
+
     def draw():
         from chars import _arc, mix
         from PIL import Image, ImageDraw
@@ -270,18 +273,28 @@ def startled(a, key, wide):
         ink = "#35232e"
         for sign in (-1, 1):
             x = 800 + sign * 254
-            d.line(_arc((x - sign * 109, 881), (x, 779), (x + sign * 116, 903)),
-                   ink, 15, joint="curve")
+            d.line(
+                _arc((x - sign * 109, 881), (x, 779), (x + sign * 116, 903)),
+                ink,
+                15,
+                joint="curve",
+            )
             eye = (x - 160, 913, x + 160, 1191)
             d.ellipse(eye, "#fffdf9", ink, 8)
             d.arc(eye, 190, 350, ink, 17)
             if spec["haircut"] == "long":
-                d.polygon([(x + sign * dx, y) for dx, y in
-                           ((122, 984), (188, 952), (145, 1012))], ink)
+                d.polygon(
+                    [
+                        (x + sign * dx, y)
+                        for dx, y in ((122, 984), (188, 952), (145, 1012))
+                    ],
+                    ink,
+                )
             x -= sign * 13
             d.ellipse((x - 66, 981, x + 66, 1125), "#" + spec["eyes"], ink, 9)
-            d.ellipse((x - 47, 1071, x + 47, 1115),
-                      "#" + mix(spec["eyes"], "ffdf98", 0.56))
+            d.ellipse(
+                (x - 47, 1071, x + 47, 1115), "#" + mix(spec["eyes"], "ffdf98", 0.56)
+            )
             d.ellipse((x - 34, 1010, x + 34, 1093), "#21192a")
             d.ellipse((x - 45, 1000, x - 8, 1037), "white")
             d.ellipse((x + 24, 1075, x + 40, 1091), "#fffce3")
@@ -446,6 +459,9 @@ def school_roof(s, dest, size):
     return ready(scene, cam, actors, bg)
 
 
+LANDING_X = 1.7
+
+
 def falling_seat(scene, a):
     import sets
 
@@ -491,9 +507,9 @@ def tumble(a, t):
     # 座面から横へ飛び出し、1秒の打音で腰を床に置く。反動は上体と脚だけ。
     slide = ease((t - 0.26) / 0.74)
     drop = min(1, max(0, (t - 0.55) / 0.45)) ** 2
-    kick = sin(pi * ease((t - 0.26) / 0.74))
+    kick = sin(pi * slide)
     settle = ease((t - 1) / 0.36)
-    hips = Vector((1.70 * slide, 0, 1.08 + 0.19 * kick - 0.88 * drop))
+    hips = Vector((LANDING_X * slide, 0, 1.08 + 0.19 * kick - 0.88 * drop))
     lean = 23 * slide + 9 * kick - 16 * settle
     a.rotation_euler = (rad(-lean), 0, rad(-24 - 14 * slide))
     a.location = hips - a.rotation_euler.to_matrix() @ Vector((0, 0, 1.245 * a.scale.z))
@@ -504,10 +520,19 @@ def tumble(a, t):
         leg = a["leg." + side]
         thigh = 83 + 21 * slide + 13 * kick + j * 5 * kick
         leg.rotation_euler = (rad(lean - thigh), 0, rad(j * (6 + 11 * slide)))
-        a["knee." + side].rotation_euler.x = rad(thigh - 70 * slide - (23 + j * 9) * kick - 6 * settle)
+        a["knee." + side].rotation_euler.x = rad(
+            thigh - 70 * slide - (23 + j * 9) * kick - 6 * settle
+        )
         flail = sin(pi * ease((t - 0.18) / 0.91))
-        reach(a, side, (j * (0.74 + 0.32 * flail), -0.41 + 0.52 * slide,
-                        1.42 + (1.28 + j * 0.19) * flail - 0.24 * drop))
+        reach(
+            a,
+            side,
+            (
+                j * (0.74 + 0.32 * flail),
+                -0.41 + 0.52 * slide,
+                1.42 + (1.28 + j * 0.19) * flail - 0.24 * drop - 0.051 * settle,
+            ),
+        )
 
 
 def direct(actors, f, t, u, track, w, z, x):
@@ -519,10 +544,15 @@ def direct(actors, f, t, u, track, w, z, x):
         x += 0.39 * follow
         # 背景の床と手前の板を同じ倍率で追う。
         scale = 960 / 8.6
-        track["crop"] = [480 + (x - 0.55 - w / 2) * scale,
-                         270 + ((1.4 - z) * cos(rad(14)) - w * 9 / 32) * scale,
-                         w * scale]
-        track["impact"] = [0.5 + (1.59 - x) / w, 0.5 + z * cos(rad(14)) * 16 / (9 * w)]
+        track["crop"] = [
+            480 + (x - 0.55 - w / 2) * scale,
+            270 + ((1.4 - z) * cos(rad(14)) - w * 9 / 32) * scale,
+            w * scale,
+        ]
+        track["impact"] = [
+            0.5 + (LANDING_X - x) / w,
+            0.5 + z * cos(rad(14)) * 16 / (9 * w),
+        ]
     if f == "when":
         z -= 0.45
     if f == "betray":
@@ -566,7 +596,8 @@ def action(s, actors, k, mood, t, u, i, opened, blink):
             a.location.z -= 0.012 * sin(t * 2.7 + i)
             blink = False
             h.rotation_euler.x = h.rotation_euler.z = 0
-            if t >= 0.21:
+            # さそった本人のまどかだけは、おどろかない。
+            if t >= 0.21 and k != M:
                 return startled(a, k, True)
         elif k == M:
             walk(a, t, 7, 1 - ease((u - 0.65) * 3))

@@ -1,0 +1,22 @@
+"""書き出した区間をつなぎ、チャンネルアイコンを重ねて、音を付ける → out/final.mp4
+アイコンは graphics/channel_icon_ekimachi3d.png。区間は RENDER_QUERY に nologo を付けて作っておく。"""
+import json, subprocess, sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+R = Path(__file__).resolve().parent.parent; O = R / "out"; S = 4
+tl = json.loads((O / "timeline.json").read_text(encoding="utf-8")); D = tl["duration"]
+cs = sorted((O / "chunks").glob("chunk_?????.mp4"))
+(O / "chunks/list.txt").write_text("".join(f"file '{c.name}'\n" for c in cs))
+n = 124 * S; im = Image.new("RGBA", (n, n)); d = ImageDraw.Draw(im); c = n / 2
+for r, col in ((62, "#07121b"), (59, "#fff")): d.ellipse([c - r*S, c - r*S, c + r*S, c + r*S], fill=col)
+ic = Image.open(R / "graphics/channel_icon_ekimachi3d.png").convert("RGBA").resize((110*S, 110*S), Image.LANCZOS)
+m = Image.new("L", ic.size); ImageDraw.Draw(m).ellipse([0, 0, 110*S - 1, 110*S - 1], fill=255)
+ly = Image.new("RGBA", im.size); ly.paste(ic, (7*S, 7*S), m); im = Image.alpha_composite(im, ly).resize((124, 124), Image.LANCZOS); im.save(O / "logo.png")
+op, end = tl["scenes"][0]["end"], tl["scenes"][-1]["start"]
+# 冒頭の板と一緒に出入りし、駅の場面は出たまま、まとめで消える
+f = (f"[1:v]format=rgba,split[a][b];[a]fade=in:st=.15:d=.4:alpha=1,fade=out:st={op-.75:.3f}:d=.55:alpha=1[a1];[b]fade=out:st={end:.3f}:d=.6:alpha=1[b1];"
+     f"[0:v][a1]overlay=1749:907:enable='lt(t,{op:.3f})':shortest=1[v1];[v1][b1]overlay=1749:907:enable='between(t,{op:.3f},{end+.6:.3f})':shortest=1[v]")
+r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(O / "chunks/list.txt"), "-loop", "1", "-framerate", "30", "-i", str(O / "logo.png"),
+    "-i", str(O / "mix.wav"), "-filter_complex", f, "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30",
+    "-c:a", "aac", "-b:a", "256k", "-t", f"{D:.3f}", "-movflags", "+faststart", str(O / "final.mp4")])
+sys.exit(r.returncode)

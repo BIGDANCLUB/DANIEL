@@ -54,7 +54,10 @@ function stationName(g,r,dt){
   g.restore();
 }
 
+// ?nologo=1：アイコンを描かない（tools/finish.py が最後に重ねる）。
+const nologo=new URLSearchParams(location.search).has('nologo');
 function logo(g,icon){
+  if(nologo)return;
   const x=1811,y=bigY+1;
   circle(g,x,y,62,'#07121b');
   circle(g,x,y,59,'#fff');

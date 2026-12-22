@@ -218,7 +218,7 @@ def encode(chrome, tl, t0, t1, dest, with_audio=True):
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-"]
     if with_audio:
         cmd += ["-ss", f"{t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", str(audio_path()), "-c:a", "aac", "-b:a", "192k"]
-    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-r", str(fps), str(tmp)]
+    cmd += ["-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "slow"), "-crf", os.environ.get("RENDER_CRF", "15"), "-pix_fmt", "yuv420p", "-r", str(fps), str(tmp)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(round((t1 - t0) * fps))
     started = time.time()

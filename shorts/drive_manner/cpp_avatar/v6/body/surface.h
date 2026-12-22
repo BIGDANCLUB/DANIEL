@@ -1,0 +1,81 @@
+#pragma once
+#include "fit.h"
+namespace atelier::body {
+struct Surface {
+    vector<Sample> points;
+    vector<Quad> faces;
+    vector<V> normals;
+    int append(Sample t){points.push_back(move(t));return int(points.size())-1;}
+    Surface(const Source&m,const Retarget&fit){
+        vector<int> ids(m.p.size(),-1);
+        for(auto q:m.quads){
+            V p;
+            for(int i:q)p+=m.p[i]*.25;
+            if(p.y>4.85||p.y< -7.48)continue;
+            if(abs(p.x)<2.48&&p.y<.83&&p.y> -2.37)continue;
+            for(int &i:q){
+                if(ids[i]<0)ids[i]=append(fit.vertex(i));
+                i=ids[i];
+            }
+            // The conversion to drawing coordinates flips winding once.
+            swap(q[1],q[3]);
+            faces.push_back(q);
+        }
+        subdivide();
+        updateNormals();
+    }
+    void subdivide(){
+        // One Catmull-Clark pass with the same stencil for position and weights.
+        int n=points.size();
+        vector<vector<int>> adjacent(n),around(n);
+        map<pair<int,int>,int> edges;
+        vector<Quad> refined;
+        vector<int> centers;
+        for(auto &face:faces){
+            Sample center;
+            for(int k:face)center.add(points[k],.25);
+            centers.push_back(append(move(center)));
+        }
+        int j=0;
+        for(auto &face:faces){
+            int f=centers[j++];
+            int e[4];
+            for(int k=0;k<4;k++){
+                int a=face[k],b=face[(k+1)%4];
+                auto pair=minmax(a,b);int &mid=edges[pair];
+                if(!mid){
+                    Sample v;v.add(points[a],.25).add(points[b],.25);
+                    mid=append(move(v));
+                    adjacent[a].push_back(b);adjacent[b].push_back(a);
+                }
+                points[mid].add(points[f],.25);e[k]=mid;
+                around[a].push_back(f);
+            }
+            for(int k=0;k<4;k++)refined.push_back({face[k],e[k],f,e[(k+3)%4]});
+        }
+        for(auto &[ab,mid]:edges){
+            double total=0;for(auto [k,v]:points[mid].w)total+=v;
+            if(total<.88)points[mid]=blendSample(points[ab.first],points[ab.second],.5);
+        }
+        vector<Sample> smooth(n);
+        for(int i=0;i<n;i++){
+            int count=adjacent[i].size();
+            if(int(around[i].size())!=count){smooth[i]=points[i];continue;}
+            smooth[i].add(points[i],1.-2./count);
+            for(int v:adjacent[i])smooth[i].add(points[v],1./sq(count));
+            for(int v:around[i])smooth[i].add(points[v],1./sq(count));
+        }
+        move(smooth.begin(),smooth.end(),points.begin());
+        faces.swap(refined);
+    }
+    void updateNormals(){
+        normals.assign(points.size(),{});
+        for(auto f:faces){
+            auto at=[&](int k){return points[f[k]].p;};
+            V n=cross(at(2)-at(0),at(3)-at(1));
+            for(auto i:f)normals[i]+=n;
+        }
+        for(auto &v:normals)v=unit(v);
+    }
+};
+} // namespace atelier::body

@@ -25,3 +25,6 @@ SITES = [
     dict(key='fujisawa', lat=35.33889, lon=139.48722, en='Fujisawa', ja='藤沢'),
     dict(key='kamakura', lat=35.31903, lon=139.55042, en='Kamakura', ja='鎌倉'),
 ]
+
+# GSI footprints replaced by hand-made models (web/models/): any footprint containing one of these points is skipped
+MODELLED = [dict(key='gym', lat=35.38919, lon=139.44427)]

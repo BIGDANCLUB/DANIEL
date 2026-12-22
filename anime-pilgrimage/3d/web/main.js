@@ -1,10 +1,16 @@
 import * as THREE from 'three';
 import { buildTimeline } from './timeline.js';
+import { buildGym } from './models/gym.js';
+import { buildCrossing } from './models/crossing.js';
+import { buildCar } from './models/train.js';
+import { buildStreet } from './models/street.js';
 
 const W = 1080, H = 1920;
 const CURV = 1 / (2 * 7.4e6);          // earth curvature drop (with standard refraction)
 const BUILD = '/build/';
 const SUN_AZ = 118, SUN_EL = 47;       // late-morning sun from the east-south-east
+
+const CROSSING = { x: 1098.2, z: 378.6 };   // rail x road, from GSI vector data
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -30,28 +36,60 @@ sun.shadow.normalBias = 0.6;
 scene.add(sun, sun.target);
 const hemi = new THREE.HemisphereLight(0xdcebff, 0xb5ab9c, 1.5);
 scene.add(hemi);
+const fill = new THREE.DirectionalLight(0xeaf2ff, 1.0);   // soft bounce from the north, so the seaward shots are not black
+fill.position.set(-0.35, 0.45, -1); scene.add(fill);
 
 // ---------------------------------------------------------------- material patching
 function patch(mat, opt = {}) {
   const rects = opt.rects || [];
-  const key = `p${rects.length}${opt.sea ? 's' : ''}${opt.grade ? 'g' : ''}`;
+  const key = `p${rects.length}${opt.sea ? 's' : ''}${opt.grade ? 'g' : ''}${opt.facade ? 'f' : ''}`;
   mat.onBeforeCompile = sh => {
     sh.uniforms.uCurv = { value: CURV };
     sh.uniforms.uRects = { value: rects.length ? rects : [new THREE.Vector4()] };
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWp;\nuniform float uCurv;')
       .replace('#include <project_vertex>', `
-        vec4 wpC = modelMatrix * vec4(transformed, 1.0);
+        vec4 wpC = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          wpC = instanceMatrix * wpC;
+        #endif
+        wpC = modelMatrix * wpC;
         vWp = wpC.xyz;
         wpC.y -= dot(wpC.xz, wpC.xz) * uCurv;
         vec4 mvPosition = viewMatrix * wpC;
         gl_Position = projectionMatrix * mvPosition;`);
+    if (opt.facade) {
+      sh.vertexShader = sh.vertexShader.replace('varying vec3 vWp;', 'varying vec3 vWp;\nattribute vec4 aFac; varying vec4 vFac;').replace('vWp = wpC.xyz;', 'vWp = wpC.xyz; vFac = aFac;');
+    }
     let fs = sh.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vWp;
       uniform vec4 uRects[${Math.max(1, rects.length)}];`);
     let pre = '';
     if (rects.length) pre += `for (int i = 0; i < ${rects.length}; i++) { vec4 r = uRects[i]; if (vWp.x > r.x && vWp.x < r.z && vWp.z > r.y && vWp.z < r.w) discard; }\n`;
     if (opt.sea) pre += 'if (vWp.y < -0.8) discard;\n';
+    if (opt.facade) {
+      fs = fs.replace('varying vec3 vWp;', 'varying vec3 vWp; varying vec4 vFac;');
+      // generic windows (illustrative, not surveyed): one row per ~2.9 m floor, faded out before they alias
+      fs = fs.replace('#include <color_fragment>', `#include <color_fragment>
+        {
+          float floors = max(1.0, floor(vFac.w / 2.75)), fh = vFac.w / floors;
+          float bays = max(1.0, floor(vFac.z / 2.9)), bw = vFac.z / bays;
+          vec2 c = vec2(vFac.x / bw, vFac.y / fh), id = floor(c), f = fract(c);
+          vec2 px = fwidth(vec2(vFac.x, vFac.y));
+          float vis = (1.0 - smoothstep(0.35, 0.9, max(px.x, px.y))) * step(2.2, vFac.z) * step(0.0, vFac.y);
+          float h1 = fract(sin(dot(id + floor(vFac.zw * 10.0), vec2(12.9898, 78.233))) * 43758.5453);
+          vec2 m = vec2(f.x * bw, f.y * fh), hw = vec2(mix(0.55, 0.95, h1), 0.6), ctr = vec2(bw * 0.5, fh * 0.55);
+          vec2 d = abs(m - ctr) - hw, aa = px * 0.7 + 0.004;
+          float has = step(0.16, h1);
+          float frame = has * (1.0 - smoothstep(0.07 - aa.x, 0.07 + aa.x, d.x)) * (1.0 - smoothstep(0.07 - aa.y, 0.07 + aa.y, d.y));
+          float glass = has * (1.0 - smoothstep(-aa.x, aa.x, d.x)) * (1.0 - smoothstep(-aa.y, aa.y, d.y));
+          float mull = 1.0 - smoothstep(0.03, 0.03 + aa.x, abs(m.x - ctr.x));
+          vec3 gl = mix(vec3(0.030, 0.055, 0.080), vec3(0.16, 0.22, 0.27), fract(h1 * 7.3) * 0.7 + 0.3 * (m.y / fh));
+          vec3 w = mix(diffuseColor.rgb, vec3(0.75), frame * 0.8);
+          w = mix(w, gl, glass * (1.0 - mull * 0.85));
+          diffuseColor.rgb = mix(diffuseColor.rgb, w, vis);
+        }`);
+    }
     fs = fs.replace('#include <map_fragment>', pre + `#include <map_fragment>
       ${opt.grade ? `{
         vec3 c = diffuseColor.rgb;
@@ -93,9 +131,25 @@ function loadTex(url) {
   }, undefined, rej));
 }
 
+// Under the hand-made street surfaces the photo terrain is drawn slightly lower, so it cannot poke through them.
+function sink(x, z) {
+  const dx = Math.abs(x - CROSSING.x), dz = z - CROSSING.z, e = v => Math.min(Math.max(v, 0), 1);
+  return 0.9 * Math.min(e((90 - dx) / 6), e((dz + 92) / 6), e((34 - dz) / 8));
+}
+// The 5 m elevation grid has bumps on the track bed; ease it to the smoothed track level near the crossing.
+function levelTrackBed(p) {
+  const m = p.meta, [x0, z0, x1, z1] = m.rect, dx = (x1 - x0) / (m.gw - 1), dz = (z1 - z0) / (m.gh - 1);
+  for (let j = Math.floor((CROSSING.z - 60 - z0) / dz); j <= (CROSSING.z + 60 - z0) / dz; j++)
+    for (let i = Math.floor((CROSSING.x - 120 - x0) / dx); i <= (CROSSING.x + 120 - x0) / dx; i++) {
+      const x = x0 + i * dx, z = z0 + j * dz, t = enoden.at(enoden.project(x, z)), d = Math.hypot(t.x - x, t.z - z);
+      const k = Math.min(Math.max((d - 6) / 9, 0), 1), e = k * k * (3 - 2 * k), side = Math.min(1, (120 - Math.abs(x - CROSSING.x)) / 25);
+      const q = j * m.gw + i; p.heights[q] += (t.y - p.heights[q]) * (1 - e) * Math.max(side, 0);
+    }
+}
 async function buildPatch(meta, all) {
   const heights = new Float32Array(await (await fetch(BUILD + meta.heights)).arrayBuffer());
   const p = patches[meta.name] = { meta, heights };
+  if (meta.name === 'strip') levelTrackBed(p);
   const step = (meta.rect[2] - meta.rect[0]) / (meta.gw - 1);
   // lower-priority patches are cut away under higher-priority ones (inset so borders overlap)
   const rects = all.filter(o => o.prio > meta.prio).map(o => {
@@ -109,7 +163,7 @@ async function buildPatch(meta, all) {
     let k = 0, u = 0;
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
       const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz;
-      pos[k++] = x; pos[k++] = sampleGrid(p, x, z); pos[k++] = z;
+      pos[k++] = x; pos[k++] = sampleGrid(p, x, z) - (meta.prio >= 3 ? sink(x, z) : 0); pos[k++] = z;
       uv[u++] = i / nx; uv[u++] = 1 - j / nz;
     }
     const idx = new Uint32Array(nx * nz * 6); let q = 0;
@@ -136,7 +190,7 @@ async function buildPatch(meta, all) {
 const buildingMeshes = [];
 const texCache = {};
 async function buildBuildings(groups) {
-  const wallMat = patch(new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const wallMat = patch(new THREE.MeshLambertMaterial({ vertexColors: true }), { facade: true });
   for (const grp of groups) {
     await Promise.all(grp.walls.map(async b => {
       const buf = await (await fetch(BUILD + b.file)).arrayBuffer();
@@ -144,11 +198,13 @@ async function buildBuildings(groups) {
       const pos = new Float32Array(buf, o, b.nv * 3); o += b.nv * 12;
       const nor = new Float32Array(buf, o, b.nv * 3); o += b.nv * 12;
       const col = new Float32Array(buf, o, b.nv * 3); o += b.nv * 12;
+      const fac = new Float32Array(buf, o, b.nv * 4); o += b.nv * 16;
       const idx = new Uint32Array(buf, o, b.ni);
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      g.setAttribute('aFac', new THREE.BufferAttribute(fac, 4));
       g.setIndex(new THREE.BufferAttribute(idx, 1));
       g.computeBoundingSphere();
       const m = new THREE.Mesh(g, wallMat);
@@ -279,10 +335,19 @@ function polyline(pts) {
       let best = 1e18, bs = 0;
       for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - x) ** 2 + (pts[i][2] - z) ** 2; if (d < best) { best = d; bs = cum[i]; } }
       return bs;
+    },
+    project(x, z) {                    // exact foot of the perpendicular (arc length)
+      let best = 1e18, bs = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dz = b[2] - a[2], L2 = dx * dx + dz * dz || 1;
+        const f = Math.min(Math.max(((x - a[0]) * dx + (z - a[2]) * dz) / L2, 0), 1);
+        const d = (a[0] + dx * f - x) ** 2 + (a[2] + dz * f - z) ** 2;
+        if (d < best) { best = d; bs = cum[i - 1] + Math.sqrt(L2) * f; }
+      }
+      return bs;
     } };
 }
 function buildRail(pieces) {
-  enoden = polyline(pieces[0]);
   const pts = enoden.pts, n = pts.length;
   const pos = new Float32Array(n * 2 * 3), dir = new Float32Array(n * 2 * 2), side = new Float32Array(n * 2), along = new Float32Array(n * 2);
   for (let i = 0; i < n; i++) {
@@ -321,31 +386,43 @@ function buildRail(pieces) {
 }
 
 let train;
+// adopt a hand-made model: shared curvature/shader patch + shadows
+function adopt(obj) {
+  const seen = new Set();
+  obj.traverse(m => {
+    if (!m.isMesh) return;
+    m.castShadow = m.receiveShadow = true;
+    for (const mat of Array.isArray(m.material) ? m.material : [m.material]) if (!seen.has(mat)) { seen.add(mat); patch(mat); }
+  });
+  return obj;
+}
+const RAIL_TOP = 0.363;                // rail head above the track-bed height used by the crossing model
 function buildTrain() {
   train = new THREE.Group();
-  const lam = c => patch(new THREE.MeshLambertMaterial({ color: c }));
-  const mats = { green: lam(0x2f6b45), cream: lam(0xf1e7c6), glass: lam(0x1d2a33), roof: lam(0xa9aaa4), under: lam(0x2b2b2b) };
-  const box = (w, h, l, m, y, x = 0, z = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; return b; };
-  train.cars = [];
-  for (let i = 0; i < 4; i++) {
-    const car = new THREE.Group(), L = 12.4, Wd = 2.5;
-    car.add(box(Wd * 0.8, 0.7, L * 0.9, mats.under, 0.45));
-    car.add(box(Wd, 1.15, L, mats.green, 1.37));
-    car.add(box(Wd, 1.45, L, mats.cream, 2.67));
-    car.add(box(Wd + 0.06, 0.8, L * 0.86, mats.glass, 2.75));
-    car.add(box(Wd - 0.2, 0.28, L - 0.3, mats.roof, 3.53));
-    for (let k = -3; k <= 3; k++) car.add(box(Wd + 0.1, 0.84, 0.22, mats.cream, 2.75, 0, k * L * 0.86 / 7));
-    train.add(car); train.cars.push(car);
-  }
+  train.cars = ['rear', 'none', 'none', 'front'].map(cab => { const c = adopt(buildCar({ cab })); train.add(c); return c; });
   scene.add(train);
 }
 function placeTrain(sCenter) {
-  const gap = 13.1;
+  const gap = 12.8, half = 4.2;        // sit each car on its two bogies
   train.cars.forEach((car, i) => {
-    const s = sCenter + (i - 1.5) * gap, p = enoden.at(s);
-    car.position.set(p.x, p.y + 0.25, p.z);
-    car.rotation.y = Math.atan2(p.dx, p.dz);
+    const s = sCenter + (i - 1.5) * gap, a = enoden.at(s - half), b = enoden.at(s + half);
+    car.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + RAIL_TOP, (a.z + b.z) / 2);
+    car.rotation.set(-Math.atan2(b.y - a.y, 2 * half), Math.atan2(b.x - a.x, b.z - a.z), 0, 'YXZ');
   });
+}
+
+// ---------------------------------------------------------------- hand-made models (Astra) placed on the map
+const detail = [];                     // small objects: only drawn when the camera is close
+function buildModels(sites) {
+  const g = sites.find(s => s.key === 'gym');
+  let base = 0; const pts = [[0, 0], [30, -25], [-27, 20], [-3, 90], [50, 68]];
+  for (const [x, z] of pts) base += groundHeight(g.x + x, g.z + z) / pts.length;
+  const gym = adopt(buildGym()); gym.position.set(g.x, base, g.z); scene.add(gym);
+
+  const y0 = enoden.at(enoden.nearest(CROSSING.x, CROSSING.z)).y;
+  const groundAt = (x, z) => groundHeight(CROSSING.x + x, CROSSING.z + z) - y0;
+  const c = adopt(buildCrossing(groundAt)); c.position.set(CROSSING.x, y0 + 0.05, CROSSING.z); scene.add(c); detail.push(c);
+  const st = adopt(buildStreet(groundAt)); st.position.copy(c.position); scene.add(st); detail.push(st);
 }
 
 // ---------------------------------------------------------------- highlight ring (photo area etc.)
@@ -406,8 +483,9 @@ function applyCamera(c) {
   tmpT.set(c.x, c.y, c.z);
   camera.position.copy(tmpT).addScaledVector(dir, -c.dist);
   const gh = groundHeight(camera.position.x, camera.position.z);
-  if (camera.position.y < gh + 12) camera.position.y = gh + 12;
-  camera.fov = c.fov; camera.near = Math.min(Math.max(c.dist * 0.02, 2), 300); camera.far = 420000;
+  const clear = c.dist < 200 ? 5 : 12;
+  if (camera.position.y < gh + clear) camera.position.y = gh + clear;
+  camera.fov = c.fov; camera.near = Math.min(Math.max(c.dist * 0.02, 1.5), 300); camera.far = 420000;
   // curvature: the world sinks away from the origin, so sink the camera + target the same way
   const drop = (c.x * c.x + c.z * c.z) * CURV;
   camera.position.y -= drop;
@@ -417,7 +495,7 @@ function applyCamera(c) {
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   // shadow box follows the target
-  const S = Math.min(Math.max(c.dist * 0.85, 220), 5000);
+  const S = Math.min(Math.max(c.dist * 0.85, 110), 5000);
   const sc = sun.shadow.camera;
   sc.left = -S; sc.right = S; sc.top = S; sc.bottom = -S; sc.near = 100; sc.far = S * 6 + 4000; sc.updateProjectionMatrix();
   sun.target.position.set(c.x, c.y, c.z);
@@ -428,6 +506,7 @@ function applyCamera(c) {
 
 window.renderAt = t => {
   const f = TL.frame(t);
+  if (window.CAM) { Object.assign(f.cam, window.CAM); f.cam.y = groundHeight(f.cam.x, f.cam.z) + (window.CAM.up || 0); }
   applyCamera(f.cam);
   // buildings only where they matter
   const maxD = Math.max(2500, f.cam.dist * 3.2);
@@ -436,8 +515,9 @@ window.renderAt = t => {
   const w = Math.min(Math.max(f.cam.dist * 0.0075, 2.6), 150) * (f.railWidth ?? 1);
   for (const m of [railMat, railOutline]) { m.uniforms.uWidth.value = w; m.uniforms.uTime.value = t; m.uniforms.uOpacity.value = f.rail; }
   railMat.visible = railOutline.visible = f.rail > 0.01;
+  for (const o of detail) o.visible = f.cam.dist < 2500;
   // train
-  train.visible = f.train != null;
+  train.visible = f.train != null && f.cam.dist < 4000;
   if (f.train != null) placeTrain(f.train);
   // ring
   ring.visible = !!f.ring;
@@ -467,9 +547,10 @@ async function init() {
   const sc = await (await fetch(BUILD + 'scene.json')).json();
   const metas = Object.values(sc.patches);
   buildSky();
+  enoden = polyline(sc.rail.enoden[0]);
   for (const m of metas) await buildPatch(m, metas);
   await buildBuildings(Object.values(sc.buildings));
-  buildSea(); buildRail(sc.rail.enoden); buildTrain(); buildRing();
+  buildSea(); buildRail(sc.rail.enoden); buildTrain(); buildModels(sc.sites); buildRing();
   const sh = sc.patches.strip.shore;
   if (sh) {
     const t = await new Promise(r => texLoader.load(BUILD + sh.file, r));

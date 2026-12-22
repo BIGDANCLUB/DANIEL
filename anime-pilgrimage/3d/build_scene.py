@@ -7,7 +7,7 @@ import sys, os, json, math, hashlib
 import numpy as np
 from PIL import Image
 import mapbox_vector_tile, mapbox_earcut
-from shapely.geometry import shape, box, Polygon, MultiPolygon, LineString, MultiLineString
+from shapely.geometry import shape, box, Point, Polygon, MultiPolygon, LineString, MultiLineString
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union, linemerge
 from shapely import affinity
@@ -222,10 +222,13 @@ def build_buildings(name, bbox, dem, M, bounds, z_photo, chunks):
                 by.setdefault(pr.get('ftCode', 3101), []).append(g)
     polys = []
     for ft, gs in by.items():
-        u = unary_union(gs)
+        # close the hairline gaps left where vector tiles cut a building in two
+        u = unary_union([g.buffer(0.15, join_style=2) for g in gs]).buffer(-0.15, join_style=2)
         for g in (u.geoms if u.geom_type == 'MultiPolygon' else [u]):
             if g.geom_type == 'Polygon' and g.area > 8:
                 polys.append((ft, g))
+    skip = [Point(*geo.to_local(m['lat'], m['lon'])) for m in config.MODELLED]
+    polys = [(ft, g) for ft, g in polys if not any(g.distance(q) < 0.5 for q in skip)]
     print(f'    buildings: {len(polys)}', flush=True)
     # photo colour lookup (downsampled mosaic)
     ds = 4
@@ -278,7 +281,7 @@ def build_buildings(name, bbox, dem, M, bounds, z_photo, chunks):
         rf['idx'].append(tri.reshape(-1).astype(np.uint32) + rf['n'])
         rf['n'] += len(flat)
         key = (int(c.x // 500), int(c.y // 500))
-        cell = cells.setdefault(key, dict(pos=[], nor=[], col=[], idx=[], n=0))
+        cell = cells.setdefault(key, dict(pos=[], nor=[], col=[], fac=[], idx=[], n=0))
         wl, dk = lin(wall), lin(np.clip(wall * 0.86, 0, 255))
         for ring in rings:
             m = len(ring)
@@ -293,14 +296,17 @@ def build_buildings(name, bbox, dem, M, bounds, z_photo, chunks):
                 cell['pos'].append(np.asarray([(a[0], base - 1, a[1]), (b2[0], base - 1, b2[1]), (b2[0], top, b2[1]), (a[0], top, a[1])], np.float32))
                 cell['nor'].append(np.asarray([nrm] * 4, np.float32))
                 cell['col'].append(np.asarray([dk, dk, wl, wl], np.float32))
+                # facade coordinates for the window pattern: metres along the wall, metres above ground, wall length, wall height
+                H_ = top - base
+                cell['fac'].append(np.asarray([(0, -1, L, H_), (L, -1, L, H_), (L, H_, L, H_), (0, H_, L, H_)], np.float32))
                 cell['idx'].append(np.asarray([0, 2, 1, 0, 3, 2], np.uint32) + o)
                 cell['n'] += 4
     walls = []
     for key, cell in cells.items():
-        pos = np.vstack(cell['pos']); nor = np.vstack(cell['nor']); col = np.vstack(cell['col']); idx = np.concatenate(cell['idx'])
+        pos = np.vstack(cell['pos']); nor = np.vstack(cell['nor']); col = np.vstack(cell['col']); fac = np.vstack(cell['fac']); idx = np.concatenate(cell['idx'])
         fn = f'bld_{name}_{key[0]}_{key[1]}.bin'
         with open(os.path.join(OUT, fn), 'wb') as f:
-            f.write(pos.tobytes()); f.write(nor.tobytes()); f.write(col.tobytes()); f.write(idx.tobytes())
+            f.write(pos.tobytes()); f.write(nor.tobytes()); f.write(col.tobytes()); f.write(fac.tobytes()); f.write(idx.tobytes())
         walls.append(dict(file=fn, nv=int(len(pos)), ni=int(len(idx)),
                           center=[float(pos[:, 0].mean()), float(pos[:, 1].mean()), float(pos[:, 2].mean())]))
     rmeta = []
@@ -343,6 +349,9 @@ def build_rail(dems):
             s = s.segmentize(8.0)
             c = np.asarray(s.coords)
             h = sample_best(dems, c[:, 0], c[:, 1])
+            if len(h) > 9:
+                w = np.hanning(11)[1:-1]; w /= w.sum()
+                h = np.convolve(np.pad(h, 4, mode='edge'), w, mode='valid')
             res.append([[round(float(x), 1), round(float(y), 2), round(float(z), 1)] for (x, z), y in zip(c, h)])
         out[k] = res
         print(f'    rail {k}: {len(res)} pieces, {sum(s.length for s in segs) / 1000:.1f} km', flush=True)

@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>model viewer</title><style>body{margin:0;background:#000}</style>
+<canvas id="c" width="1000" height="700"></canvas>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+// Inspect one model: window.view({ model, az, el, dist, tx, ty, tz, fov, ortho })
+import * as THREE from 'three';
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.shadowMap.enabled = true;
+const rad = d => d * Math.PI / 180, cache = {};
+const make = {
+  gym: async () => (await import('./models/gym.js')).buildGym(),
+  crossing: async () => (await import('./models/crossing.js')).buildCrossing((x, z) => Math.max(0, -z) * 0.04),
+  train: async () => { const { buildCar } = await import('./models/train.js'); const g = new THREE.Group();
+    ['rear', 'none', 'none', 'front'].forEach((cab, i) => { const c = buildCar({ cab }); c.position.z = (i - 1.5) * 12.8; g.add(c); }); return g; },
+};
+window.view = async o => {
+  const m = cache[o.model] ??= await make[o.model]();
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x9cc4e8); s.add(m);
+  const sun = new THREE.DirectionalLight(0xfff1d8, 3); sun.position.set(180, 220, 95); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  const S = o.shadow || 120; Object.assign(sun.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 900 }); sun.shadow.normalBias = 0.05;
+  s.add(sun, new THREE.HemisphereLight(0xdcebff, 0xb5ab9c, 1.5));
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshLambertMaterial({ color: 0x8b8a80 })); g.rotation.x = -Math.PI / 2; g.position.y = -0.06; g.receiveShadow = true; s.add(g);
+  m.traverse(q => { if (q.isMesh) q.castShadow = q.receiveShadow = true; });
+  const cam = new THREE.PerspectiveCamera(o.fov || 35, 1000 / 700, 0.5, 3000), a = rad(o.az), e = rad(o.el), t = new THREE.Vector3(o.tx || 0, o.ty || 0, o.tz || 0);
+  cam.position.set(t.x + Math.sin(a) * Math.cos(e) * o.dist, t.y + Math.sin(e) * o.dist, t.z - Math.cos(a) * Math.cos(e) * o.dist); if (o.el > 89) cam.up.set(0, 0, -1); cam.lookAt(t);
+  r.render(s, cam);
+  let meshes = 0, bad = 0; m.traverse(q => { if (q.isMesh) { meshes++; for (const v of q.geometry.attributes.position.array) if (!Number.isFinite(v)) bad++; } });
+  const b = new THREE.Box3().setFromObject(m);
+  return { tris: r.info.render.triangles, meshes, bad, min: b.min.toArray().map(v => +v.toFixed(1)), max: b.max.toArray().map(v => +v.toFixed(1)) };
+};
+window.ready = true;
+</script>

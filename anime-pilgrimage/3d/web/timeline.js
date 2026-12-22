@@ -28,35 +28,39 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
   const P = (x, z, up = 0) => ({ x, z, y: groundHeight(x, z) + up });
   const X = P(1098.2, 378.6);                    // Kamakura-Koko-Mae No.1 crossing (rail x road, from GSI vector data)
   const school = P(site.school.x - 25, site.school.z + 10);
-  const gym = P(site.gym.x, site.gym.z);
+  const gym = P(site.gym.x, site.gym.z), gymU = P(site.gym.x + 5, site.gym.z + 20, 6);
+  const XU = P(X.x - 1, X.z, 4);
   const beachA = P(-1950, -548), beachB = P(-1500, -338);   // along the Kugenuma shoreline, west -> east
   const beachPin = P(-1800, -515);
-  const park = P(X.x - 28, X.z - 22);             // small park beside the crossing (position approximate, to be verified)
+  const park = P(X.x - 17, X.z - 18);             // open plot north-west of the crossing, read from the aerial photo; that it is the park is inferred
   const mid = P(-1500, -4300);
 
   // ---- camera keys: [t, target, heading, pitch, dist, fov]
   const keys = [
     [0.0, X, 180, 88, 5200],
-    [1.9, X, 180, 36, 430],
-    [3.0, X, 180, 31, 380],
+    [1.8, XU, 179, 16, 125, 46],
+    [3.2, XU, 177, 10, 74, 46],
     [4.8, mid, 180, 52, 34000],
     [7.4, mid, 180, 51, 33000],
-    [9.2, X, 168, 24, 500],
-    [13.0, X, 205, 17, 470],
+    [9.6, XU, 96, 13, 88, 44],
+    [11.0, XU, 138, 36, 125, 44],
+    [12.6, XU, 178, 14, 90, 44],
+    [13.5, XU, 186, 27, 190, 45],
+    [14.6, X, 212, 17, 420, 46],
     [17.4, X, 261, 13, 740, 50],
     [18.9, X, 267, 12.5, 760, 50],
     [21.0, P((X.x + school.x) / 2, (X.z + school.z) / 2), 330, 24, 560],
     [24.0, school, 378, 30, 500],
     [28.0, school, 392, 32, 480],
     [30.3, P(-1500, -4300), 345, 42, 4200],
-    [32.6, gym, 322, 38, 660],
-    [35.2, gym, 250, 33, 540],
-    [38.0, gym, 178, 34, 580],
+    [32.4, gymU, 338, 26, 330],
+    [35.2, gymU, 300, 19, 270],
+    [38.0, gymU, 262, 22, 320],
     [39.6, P(-2500, -3500), 150, 36, 3600],
     [41.2, beachA, 118, 16, 680],
     [46.8, beachB, 150, 11, 720],
-    [48.4, park, 70, 46, 340],
-    [52.0, park, 48, 44, 310],
+    [48.6, park, 62, 40, 170],
+    [52.0, park, 38, 38, 135],
     [53.6, X, 120, 60, 1500],
     [56.0, X, 180, 88, 5200],
   ];
@@ -116,16 +120,16 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
     const ps = pins.filter(q => t >= q.a && t < q.b).map(q => ({ id: q.id, html: q.html, x: q.p.x, y: q.p.y + (q.up || 0), z: q.p.z, stem: q.stem, small: q.small, down: q.down, shift: q.shift, alpha: fade(t, q.a, q.b, 0.3) }));
     // trains: one through the crossing in the hook, one the other way in scene 1
     let train = null;
-    if (t < 4.2) train = sX + (t - 2.35) * 11;
+    if (t < 4.2) train = sX + (t - 2.5) * 11;
     else if (t > 8.5 && t < 19) train = sX - (t - 12.2) * 10;
     else if (t > 52.5) train = sX + (t - 55.2) * 11;
     const rail = Math.max(fade(t, 3.6, 8.6, 0.5), fade(t, 12.4, 22, 0.6) * 0.9, fade(t, 28.5, 32.5, 0.5), fade(t, 38.5, 48.2, 0.6) * 0.9);
-    const ring = t >= 48.6 && t < 52 ? { x: park.x, y: park.y, z: park.z, r: 20 + 3 * Math.sin(t * 5), alpha: fade(t, 48.6, 52, 0.3) } : null;
+    const ring = t >= 48.6 && t < 52 ? { x: park.x, y: park.y, z: park.z, r: 17 + 1.2 * Math.sin(t * 5), alpha: fade(t, 48.6, 52, 0.3) } : null;
     return { cam, ui, sub: sub ? sub[2] : '', pins: ps, train, rail, ring, credit: CREDIT };
   }
   return {
     duration: 56, frame,
-    stills: [['00_top', 0.25], ['01_hook', 2.5], ['02_overview', 6.6], ['03_opening_sea', 12.0], ['04_opening_enoshima', 18.5],
+    stills: [['00_top', 0.25], ['01_hook', 2.5], ['02_overview', 6.6], ['03_opening_sea', 11.6], ['04_opening_enoshima', 18.5],
              ['05_ryonan', 26.0], ['06_arena', 35.0], ['07_final_chapter', 44.0], ['08_manners', 50.3], ['09_outro', 54.4]],
   };
 }

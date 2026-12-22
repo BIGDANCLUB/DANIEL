@@ -24,8 +24,24 @@ const port = server.address().port;
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 400)); });
-page.on('pageerror', e => console.log('[pageerror]', String(e).slice(0, 600)));
+let ready = false;
+page.on('pageerror', e => { console.log('[pageerror]', String(e).slice(0, 600)); if (!ready) process.exit(1); });
 const t0 = Date.now();
+if (process.argv[2] === 'model') {
+  // node render.mjs model out.png '[{"model":"gym","az":200,"el":35,"dist":160}, ...]'  -> 2-column sheet for inspection
+  const views = JSON.parse(process.argv[4]);
+  await page.goto(`http://127.0.0.1:${port}/web/viewer.html`);
+  await page.waitForFunction(() => window.ready);
+  const shots = [];
+  for (const v of views) {
+    console.log(JSON.stringify(v), JSON.stringify(await page.evaluate(o => window.view(o), v)));
+    shots.push(await page.evaluate(() => document.getElementById('c').toDataURL('image/jpeg', 0.9)));
+  }
+  await page.setContent(`<body style="margin:0;width:2000px;display:flex;flex-wrap:wrap">${shots.map(u => `<img src="${u}" style="width:1000px;height:700px">`).join('')}`);
+  await page.setViewportSize({ width: 2000, height: 700 * Math.ceil(shots.length / 2) });
+  await page.screenshot({ path: process.argv[3] });
+  await browser.close(); server.close(); process.exit(0);
+}
 const SCALE = process.env.SCALE || '1';
 await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
@@ -33,6 +49,7 @@ const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }
 console.log('loaded in', ((Date.now() - t0) / 1000).toFixed(1), 's');
 
+ready = true;
 const [mode, ...rest] = process.argv.slice(2);
 const stage = page.locator('#stage');
 async function shot(t, file) {
@@ -46,7 +63,17 @@ if (mode === 'stills') {
   fs.mkdirSync(path.join(ROOT, 'stills'), { recursive: true });
   for (const [name, t] of list) if (!rest[0] || name.includes(rest[0])) await shot(t, path.join(ROOT, 'stills', name + '.png'));
 } else if (mode === 'at') {
+  // extra camera override for framing tests: node render.mjs at 2.5 '{"x":..}' is done with 'cam'
   for (const t of rest.map(Number)) await shot(t, path.join(ROOT, 'stills', `t_${t.toFixed(2)}.png`));
+} else if (mode === 'cam') {
+  // node render.mjs cam out.png '[{"t":2.3,"cam":{...}}, ...]'  -> small framing tests side by side
+  const shots = [];
+  for (const v of JSON.parse(rest[1])) {
+    shots.push(await page.evaluate(o => { window.CAM = o.cam; window.renderAt(o.t); const u = document.getElementById('c').toDataURL('image/jpeg', 0.9); window.CAM = null; return u; }, v));
+  }
+  await page.setContent(`<body style="margin:0;display:flex;width:${540 * shots.length}px">${shots.map(u => `<img src="${u}" style="width:540px;height:960px">`).join('')}`);
+  await page.setViewportSize({ width: 540 * shots.length, height: 960 });
+  await page.screenshot({ path: rest[0] });
 } else if (mode === 'probe') {
   // node render.mjs probe '[{"x":..,"z":..,"heading":..,"pitch":..,"dist":..}, ...]'  -> where key places land on screen
   const cams = JSON.parse(rest[0]);

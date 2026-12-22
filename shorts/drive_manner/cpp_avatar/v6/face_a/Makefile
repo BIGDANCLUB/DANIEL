@@ -69,3 +69,11 @@ motion: integration
 	FACE_FIT=1 $(RUN) node render.cjs motion
 draft-motion: draft-integration
 	FACE_DRAFT=1 FACE_FIT=1 $(RUN) node render.cjs motion
+
+# Each sweep uses one loader, one camera family and the same assembled VRM.
+.PHONY: closure raw-closure draft-closure draft-raw-closure
+VIEW ?= horizon
+closure raw-closure: integration
+	FACE_FIT=1 $(RUN) node render.cjs closure $(if $(findstring raw,$@),raw6,v6) $(VIEW)
+draft-closure draft-raw-closure: draft-integration
+	FACE_DRAFT=1 FACE_FIT=1 $(RUN) node render.cjs closure $(if $(findstring raw,$@),raw6,v6) $(VIEW)

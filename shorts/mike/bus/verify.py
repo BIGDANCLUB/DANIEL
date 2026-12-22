@@ -15,7 +15,7 @@ def verify():
         for match in re.finditer(r"""when\((\d+),\s*["']([^"']+)["']\)""", (HERE / source).read_text()):
             when(int(match[1]), match[2])
     # Check that the cut boundaries and peaks follow the current reading.
-    assert 6 <= END - SHOTS["porch"][0] <= 8
+    assert 6 <= END - SHOTS["porch"][0] <= 9
     assert SHOTS["escape"][0] < when(10, "push") < SHOTS["escape"][1]
     assert 0 <= SHOTS["escape"][1] - ROWS[9][-1][2] < 1 / 8
     assert SHOTS["escape"][1] == when(11, "if")

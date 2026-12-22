@@ -9,6 +9,7 @@ from random import Random
 import bpy
 from chars import SPECS, box, build_character, linear, link, puff
 from make_sheet import camera, lamp, setup
+from mathutils import Vector
 from PIL import Image, ImageDraw, ImageFilter
 
 from committee import lighting
@@ -62,19 +63,25 @@ def stage(s, dest, size, plan):
                     size, box=(left, top, left + span, top + span * 9 / 16)
                 )
                 pen = ImageDraw.Draw(im, "RGBA")
-                for j, mark in enumerate(track["marks"].values()):
+                for mark in track["marks"].values():
                     x, y = mark["feet"]
                     x *= size[0]
                     y *= size[1]
-                    r = size[0] * (1 - 0.105 * (j // 2)) / track["width"]
+                    r = (y - mark["top"][1] * size[1]) / 3.556
                     pen.ellipse(
                         (x - 0.58 * r, y - 0.095 * r, x + 0.87 * r, y + 0.044 * r),
                         (81, 47, 74, 76),
                     )
                 return im
 
+    madoka_wing = f in ("applause", "seeking", "found")
     if s.place in (SHOW, WING):
-        lamp((-3, -4, 5), 407, 5, "fff2ee")
+        if madoka_wing:
+            # 客席からの暖色の返りを顔に入れ、縁は投影の青のままにする。
+            lamp((-3, -4, 5), 388, 5, "ffdfcb")
+            lamp((0, -3, 1.6), 47, 4, "ffb2a6")
+        else:
+            lamp((-3, -4, 5), 407, 5, "fff2ee")
         lamp((3, -4, 4), 263, 4, "bdceff")
         lamp((-2, 2, 5), 910, 3, "b9a9ff")
         lamp((4, 2, 4), 492, 3, "ffe9d7")
@@ -83,21 +90,92 @@ def stage(s, dest, size, plan):
     scene.render.resolution_x, scene.render.resolution_y = size
     scene.cycles.samples = 1 if size[0] < 960 else 2
     scene.render.use_persistent_data = True
-    actors = {k: build_character(SPECS[k], style="C") for k, *_ in cast}
+    actors = {}
+    for k, *_ in cast:
+        spec = SPECS[k]
+        if madoka_wing and k == M:
+            spec = dict(spec, hair="cda791")
+        actors[k] = build_character(spec, style="C")
     if f == "stairs":
-        for j in range(9):
-            height = 0.21 * j
-            box(
-                None,
-                "段",
-                "bc7e53",
-                (1.78 - 0.57 * j, 0.2, height - 1.5),
-                (0.57, 3, 3.0),
-            )
-        beam(None, (2.21, 1.14, 0.97), (-3.72, 1.14, 3.14), 0.1, "885349")
+        staircase(actors[Y])
     if s.place in (YARD, BENCH, BACK):
         props(actors, s)
     return scene, cam, actors, bg
+
+
+RUN, RISE = 0.65, 0.27
+STEPS = 8
+
+
+def tread(j):
+    return Vector(((STEPS / 2 - j) * RUN, 0, j * RISE))
+
+
+def staircase(a):
+    for j in range(-5, STEPS + 6):
+        p = tread(j)
+        box(None, "段", "ae6646", p + Vector((0, 0, -2.05)), (RUN, 2.5, 4))
+        box(None, "踏面", "e5a567", p + Vector((0, 0, -0.035)), (RUN, 2.54, 0.07))
+        if j % 2 == 0:
+            beam(None, p + Vector((0, 1, 0)), p + Vector((0, 1, 1.43)), 0.063, "713d38")
+    lift = Vector((0, 1, 1.43))
+    beam(None, tread(-5) + lift, tread(STEPS + 5) + lift, 0.12, "833933")
+
+    # 靴底を基準にして靴一式を移動し、ズボンは膝で曲げられるようにする。
+    for side in ("L", "R"):
+        leg = a["leg." + side]
+        shoe = link("靴底", leg, (0, 0, 0))
+        for ob in list(leg.children):
+            if ob.name.startswith("trousers"):
+                ob.hide_render = True
+            elif ob != shoe:
+                ob.parent = shoe
+                ob.location.z += leg.location.z
+        leg["shoe"] = shoe
+        for part in ("thigh", "shin"):
+            leg[part] = puff(
+                leg, part, SPECS[Y]["bottom"], (0, 0, 0), (0.31, 0.33, 1), 0.54
+            )
+
+
+def climb(a, cam, u):
+    step = STEPS * u
+    j = int(step)
+    phase = step - j
+    lean = rad(16)
+    hip = tread(step - 0.36)
+    hip.z += 1.12 + 0.08 * sin(pi * phase)
+    a.rotation_euler.x = lean
+    a.location = hip - a.rotation_euler.to_matrix() @ Vector(
+        (0, 0, a["leg.L"].location.z)
+    )
+    a["head"].rotation_euler.x -= rad(23)
+
+    for i, side in enumerate(("L", "R")):
+        leg = a["leg." + side]
+        leg.rotation_euler.x = -lean
+        # 支持足は一段に固定。遊脚は段鼻を越えてから次の段に下ろす。
+        foot = tread(j)
+        if j % 2 != i:
+            foot = tread(j - 1).lerp(tread(j + 1), ease((phase - 0.17) / 0.82))
+            foot.z += 0.42 * sin(pi * phase)
+        sole = Vector((0, foot.x - hip.x + 0.066, foot.z - hip.z))
+        leg["shoe"].location = sole
+        ankle = sole + Vector((0, 0, 0.16))
+        forward = Vector((0, ankle.z, -ankle.y)).normalized()
+        knee = ankle / 2 + forward * max(0, 0.55**2 - ankle.length_squared / 4) ** 0.5
+        for part, start, end in (("thigh", Vector(), knee), ("shin", knee, ankle)):
+            piece = leg[part]
+            piece.location = (start + end) / 2
+            piece.rotation_euler = (end - start).to_track_quat("Z", "Y").to_euler()
+            piece.scale.z = (end - start).length + 0.18
+        a["arm." + side].rotation_euler.x = rad(-17 + 48 * cos(pi * (step + i)))
+
+    centre = tread(step)
+    centre.x *= 0.51
+    centre.z += 1.7
+    cam.location = centre + Vector((0, -16, 2.4))
+    cam.rotation_euler = (centre - cam.location).to_track_quat("-Z", "Y").to_euler()
 
 
 @lru_cache(maxsize=3)

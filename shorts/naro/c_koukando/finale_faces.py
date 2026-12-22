@@ -2,6 +2,7 @@
 
 import bpy
 import numpy as np
+from chars import SPECS, _arc
 from PIL import ImageDraw
 
 from festival_faces import base, portrait
@@ -10,26 +11,43 @@ from parts import BOY, GIRL
 from school import B, Y
 
 
+def grin(opened, blink):
+    # 口を閉じるコマでも、両端を上げた歯の白い帯を残す。
+    im = base(B, "m_blink" if blink else "m_soft").copy()
+    d = ImageDraw.Draw(im)
+    d.rectangle((682, 1249, 918, 1332), "#" + SPECS[B]["skin"])
+    left, right = (657, 1250), (943, 1241)
+    top = _arc(left, (800, 1300), right)
+    d.polygon(top + _arc(right, (800, 1481 if opened else 1410), left), "#79363c")
+    d.polygon(
+        _arc((678, 1260), (800, 1302), (922, 1253))
+        + _arc((922, 1253), (800, 1340 if opened else 1381), (678, 1260)),
+        "#fffdf4",
+    )
+    if opened:
+        d.ellipse((748, 1321, 852, 1354), "#ff9994")
+    return im
+
+
 def apply(a, key, mood, opened, blink):
     node = a["face_mesh"].active_material.node_tree.nodes["portrait"]
     name = f"finale.{key}.{mood}.{opened}.{blink}"
     tex = bpy.data.images.get(name)
     if tex is None:
-        if key == B:
-            im = base(
-                key,
-                "blink"
-                if blink
-                else (
-                    "surprised"
-                    if mood == "spit"
-                    else "smile_open"
-                    if opened
-                    else "neutral"
-                    if mood == "dry"
-                    else "smile"
-                ),
-            ).copy()
+        if key.startswith("mate"):
+            eyes = {"laugh": "beam", "wonder": "wonder"}.get(mood, "soft")
+            style = "m_blink" if blink else "m_" + eyes
+            im = base(key, style + ("_open" if opened else ""))
+        elif key == B:
+            if mood == "toothy":
+                im = grin(opened, blink)
+            else:
+                style = "neutral" if mood == "dry" else "smile"
+                if opened:
+                    style = "smile_open"
+                if mood == "spit":
+                    style = "surprised"
+                im = base(key, "blink" if blink else style).copy()
             d = ImageDraw.Draw(im)
             for i, (x, y) in enumerate(
                 ((645, 1281), (619, 1315), (943, 1285), (960, 1257), (906, 1325))

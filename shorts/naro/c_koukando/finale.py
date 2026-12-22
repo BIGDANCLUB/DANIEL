@@ -260,6 +260,10 @@ def act(s, actors, cam, t, u):
                 )
         else:
             mood = school_action(s, actors, key, mood, t, u, i)
+            if f == "stairs":
+                from finale_sets import climb
+
+                climb(a, cam, u)
         blink = f not in (
             "confess",
             "forever",
@@ -274,7 +278,15 @@ def act(s, actors, cam, t, u):
         )
         if f in ("bite", "half7"):
             opened = cos(4 * t) > 0.57
-        if (
+        if key.startswith("mate") and (
+            cast is YARD_CAST or f in ("friends7", "wow", "best")
+        ):
+            if f == "friends7":
+                opened = sin(8 * t + 0.6) > 0
+            elif cast is YARD_CAST:
+                opened = key in (X, "mate3", "mate7") and sin(5 * t + i) > 0
+            finale_faces.apply(a, key, mood, opened, blink)
+        elif (
             key == B
             or (key == Y and mood != "pale")
             or f in ("confess", "forever", "teardrop", "closer", "return7")
@@ -301,21 +313,19 @@ def act(s, actors, cam, t, u):
     return track
 
 
-# 遠い列は小さく高く、左右手前の生徒から消す。頭上マーカーも同じ変換を通す。
-YARD_CAST = [
-    (k, px, angle, "smile")
-    for k, px, angle in (
-        (X, -5.6, 17),
-        (F, 5.56, -25),
-        ("mate3", -3.93, 19),
-        ("mate2", 3.92, -14),
-        ("mate4", -2.55, 28),
-        ("mate5", 2.55, -19),
-        ("mate6", -1.39, 16),
-        ("mate7", 1.39, -26),
-        (M, 0, -6),
-    )
-]
+# 数字が消える順。横位置、足元の高さ（奥行き）、体の向き、表情。
+YARD_POSITIONS = {
+    X: (-4.78, -0.15, 51, "laugh"),
+    F: (-3.06, 0.02, -43, "smile"),
+    "mate3": (6.02, 0.28, -50, "smile"),
+    "mate2": (4.16, 0.64, 36, "laugh"),
+    "mate4": (-1.48, 0.98, -132, "smile"),
+    "mate5": (1.61, 1.2, -144, "smile"),
+    "mate6": (-6.24, 1.60, 64, "smile"),
+    "mate7": (2.85, 1.76, 143, "smile"),
+    M: (0, 1.92, -12, "bloom"),
+}
+YARD_CAST = [(k, px, angle, mood) for k, (px, _, angle, mood) in YARD_POSITIONS.items()]
 SEATS = (Y, "neutral"), (B, "dry")
 SENIORS = (K, "doubt"), (M, "soft")
 AUDIENCE = [
@@ -340,12 +350,12 @@ PLAN.update(
             0,
             [(Y, -2, 162, "neutral"), (M, 1.7, 18, "bloom"), (F, 3.48, -25, "smile")],
         ),
-        "friends7": pair((M, "laugh"), (F, "smile"), 5.54, 2.54, 0.97, 22),
+        "friends7": pair((M, "laugh"), (F, "laugh"), 5.54, 2.54, 0.97, 22),
         "alone": one(Y, "pale", 17, 8, 1.94, 0.94),
         "afraid": one(Y, "neutral", 9, 3.59, 2.25, 0.1),
         "real": one(M, "soft", -19, 4.54, 2.55),
         "noodles": one(B, "grin", -4, 1.94, 1.68, 0),
-        "daichi": one(B, "grin", -18, 5.58, 2.31),
+        "daichi": one(B, "toothy", -18, 5.58, 2.31),
         "listen7": one(Y, "neutral", 22, 3.82, 2.15),
         "like": pair(*SEATS, 6.1, 2.11, 1.16),
         "spit": one(B, "spit", -14, 4.57, 2.53),
@@ -353,9 +363,9 @@ PLAN.update(
         "absurd": one(B, "dry", -23, 3.67, 2.77),
         "face7": pair(*SEATS, 6.86, 2.02, 1.16, 27),
         "struck": one(Y, "surprise", 5, 3.36, 2.28, 0.1),
-        "share": pair((Y, "surprise"), (B, "grin"), 5.98, 2.04, 1.19, 14),
+        "share": pair((Y, "surprise"), (B, "toothy"), 5.98, 2.04, 1.19, 14),
         "bite": one(Y, "smile", 6, 4.13, 2.075, 0.03),
-        "half7": pair((Y, "smile"), (B, "grin"), 7.64, 1.79, 1.01, 8),
+        "half7": pair((Y, "smile"), (B, "toothy"), 7.64, 1.79, 1.01, 8),
         "notice7": (
             11.2,
             2.53,
@@ -373,15 +383,15 @@ PLAN.update(
         "blackout": (19, 4.7, 0, AUDIENCE),
         "galaxy": (25, 6.21, 0, AUDIENCE),
         "dome": (19, 6.86, 0, AUDIENCE),
-        "wow": one(F, "surprised", -16, 4.38, 2.59),
-        "best": pair((X, "smile"), (F, "smile"), 6.45, 2.3, 1.04, 12),
+        "wow": one(F, "wonder", -16, 4.38, 2.59),
+        "best": pair((X, "laugh"), (F, "smile"), 6.45, 2.3, 1.04, 12),
         "applause": one(M, "stars", -14, 3.83, 2.76),
         "seeking": one(M, "worried", -16, 5.14, 2.38),
         "here": one(Y, "smile", 19, 4.94, 2.4),
         "found": one(M, "bloom", -9, 3.54, 2.8),
         "empty": one(Y, "smile", 7, 3.81, 2.77),
         "run7": one(Y, "neutral", -18, 7.83, 2, 0),
-        "stairs": one(Y, "neutral", -158, 9.24, 2.63, 0),
+        "stairs": one(Y, "neutral", -90, 8.67, 2.63, 0),
     }
 )
 
@@ -391,10 +401,20 @@ def school_action(s, actors, key, mood, t, u, i):
     h = a["head"]
     f = s.fx
     if f in ("morning7", "crowd7", "erase"):
-        depth = i // 2
-        a.scale = (1 - 0.105 * depth,) * 3
-        a.location.z += 0.42 * depth
-        a.location.x += 0.07 * sin(1.8 * t + i)
+        depth = YARD_POSITIONS[key][1]
+        a.scale = (1 - 0.155 * depth,) * 3
+        a.location.y = 3 * depth
+        a.location.z += depth
+        if key in ("mate3", "mate6"):
+            walk(a, t + i, 5, 0.55)
+            a.location.x += (0.48 if key == "mate6" else -0.48) * (u - 0.5)
+        elif key in (X, "mate2"):
+            h.rotation_euler.z += rad(9 * sin(2 * t + i))
+            reach(a, "R", (-0.49, -0.63, 1.78 + 0.13 * sin(4 * t + i)))
+        elif key == M:
+            wave(a, t, 0.78)
+        else:
+            h.rotation_euler.x += rad(5 * sin(2.8 * t + i))
     if f in ("closed", "wait7"):
         phone_pose(a, 0.78 + 0.055 * sin(4 * t))
         h.rotation_euler.x += rad(9 if f == "closed" else 7 - 13 * ease(u * 2))
@@ -465,9 +485,7 @@ def school_action(s, actors, key, mood, t, u, i):
         h.rotation_euler.y -= rad(6 * ease((u - 0.23) / 0.46))
     if f == "here":
         wave(a, t, ease((u - 0.09) * 2))
-    if f in ("run7", "stairs"):
+    if f == "run7":
         a.location.x += 1.7 - 3.4 * u
         walk(a, t, 10, 1.5)
-        if f == "stairs":
-            a.location.z += 0.21 * int(u * 6)
     return mood

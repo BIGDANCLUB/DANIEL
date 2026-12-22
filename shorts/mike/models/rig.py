@@ -78,4 +78,7 @@ def export(w):
     s.render.resolution_x=880;s.render.resolution_y=1280
     s.cycles.samples=6
     s.render.filepath='//'+w.name+'-frame.jpg'
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/(w.name+'.blend')),compress=True,relative_remap=True)
+    temp=OUT/('.'+w.name+'.build.blend')
+    bpy.ops.wm.save_as_mainfile(filepath=str(temp),compress=True,relative_remap=True)
+    import subprocess
+    subprocess.run(['mv','-f',str(temp),str(OUT/(w.name+'.blend'))],check=True)

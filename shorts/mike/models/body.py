@@ -8,6 +8,9 @@ OUT=ROOT/'models'
 TMP=OUT/'tmp'
 TMP.mkdir(exist_ok=True,parents=True)
 sys.path.insert(0,str(OUT/'.deps'))
+if __import__('os').getenv('MIKE_PREP')=='1':
+    OUT=TMP/'next'
+    OUT.mkdir(exist_ok=True)
 MP=ROOT/'assets/mpfb_data'
 MH=ROOT/'assets/mh_system'
 SRC=ROOT/'turn/source'

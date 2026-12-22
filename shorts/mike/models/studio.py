@@ -12,6 +12,8 @@ def reset():
     bpy.context.preferences.filepaths.temporary_directory=str(TMP)
     s=bpy.context.scene
     s.render.engine='CYCLES'
+    s.render.threads_mode='FIXED'
+    s.render.threads=2
     s.cycles.max_bounces=3
     s.cycles.diffuse_bounces=1
     s.cycles.glossy_bounces=2

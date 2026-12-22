@@ -7,22 +7,39 @@ def diagram(n):
     rider = obj(None, (0.7, 0, 0.57), root)
     yellow = led("ffc332", 0.75)
     ball((0, 0, 0.611), (0.222, 0.224, 0.277), yellow, rider)
-    ball((0,0,.324),(.412,.22,.344),yellow,rider)
-    ball((0,0,.158),(.292,.192,.381),yellow,rider)
-    ball((0,0,.005),(.365,.216,.205),yellow,rider)
-    cyl((0,0,.472),.071,.149,yellow,rider)
-    ball((0,-.108,.602),(.044,.046,.06),yellow,rider)
-    for i in (-1,1):
-        ball((.108*i,0,.618),(.043,.051,.078),yellow,rider)
-        for path,widths in [
-            ([(.164,-.02,.405),(.241,-.086,.161),(.144,-.348,.096),(.105,-.394,.088)],[.069,.052,.043]),
-            ([(.083,0,.021),(.121,-.369,-.014),(.14,-.334,-.426),(.14,-.461,-.453)],[.089,.066,.053])]:
-            pts=[(i*x,y,z) for x,y,z in path]
-            for j,d in enumerate(widths):
-                rod(pts[j],pts[j+1],d,yellow,rider)
-                ball(pts[j],(2*d,)*3,yellow,rider)
-                ball(pts[j+1],(2*d,)*3,yellow,rider)
-    rod((.172,-.121,.428),(-.151,-.157,.039),.026,seal,rider)
+    ball((0, 0, 0.324), (0.412, 0.22, 0.344), yellow, rider)
+    ball((0, 0, 0.158), (0.292, 0.192, 0.381), yellow, rider)
+    ball((0, 0, 0.005), (0.365, 0.216, 0.205), yellow, rider)
+    cyl((0, 0, 0.472), 0.071, 0.149, yellow, rider)
+    ball((0, -0.108, 0.602), (0.044, 0.046, 0.06), yellow, rider)
+    for i in (-1, 1):
+        ball((0.108 * i, 0, 0.618), (0.043, 0.051, 0.078), yellow, rider)
+        for path, widths in [
+            (
+                [
+                    (0.164, -0.02, 0.405),
+                    (0.241, -0.086, 0.161),
+                    (0.144, -0.348, 0.096),
+                    (0.105, -0.394, 0.088),
+                ],
+                [0.069, 0.052, 0.043],
+            ),
+            (
+                [
+                    (0.083, 0, 0.021),
+                    (0.121, -0.369, -0.014),
+                    (0.14, -0.334, -0.426),
+                    (0.14, -0.461, -0.453),
+                ],
+                [0.089, 0.066, 0.053],
+            ),
+        ]:
+            pts = [(i * x, y, z) for x, y, z in path]
+            for j, d in enumerate(widths):
+                rod(pts[j], pts[j + 1], d, yellow, rider)
+                ball(pts[j], (2 * d,) * 3, yellow, rider)
+                ball(pts[j + 1], (2 * d,) * 3, yellow, rider)
+    rod((0.172, -0.121, 0.428), (-0.151, -0.157, 0.039), 0.026, seal, rider)
     lamp((1, -2, 3), 220, "fff4e8", 3, (0, 0, 1))
     lamp((-3, -1, 1), 140, "9adeff", 2, (0, 0, 1))
 
@@ -40,9 +57,11 @@ def diagram(n):
 
 
 def setup(n):
+    if n == "inside":
+        return skid_inside()
     if n in ["section", "plunge", "turn"]:
         return diagram(n)
-    if n in ["curve", "roll", "wheel", "engine", "aid","verge"]:
+    if n in ["curve", "roll", "wheel", "engine", "aid", "verge"]:
         return outside(n)
     if n == "circus":
         return circus()
@@ -53,7 +72,9 @@ def setup(n):
 
 def road(n=""):
     bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (
-        .027,.061,.123,
+        0.027,
+        0.061,
+        0.123,
         1,
     )
     asphalt = mat("374250", 0.215, 0.34, grain=3)
@@ -71,12 +92,12 @@ def road(n=""):
         for j in [-1, 1]:
             strip(6.58 * j, 0.147, 3.09, shell, 0.011)
             strip(0.23 * j, 0.056, 3.09, gold, 0.009)
-            if not ((-6 if n in ("aid","verge") else -3) <= k <= 2 and j == -1):
+            if not ((-6 if n in ("aid", "verge") else -3) <= k <= 2 and j == -1):
                 rod((x + 7 * j, y, 0.022), (x + 7 * j, y, 0.887), 0.067, steel)
                 for z in [0.51, 0.762]:
                     rod((x + 7 * j, y, z), (-0.008 * (y + 3) ** 2 + 7 * j, y + 3, z), 0.068, steel)
                 box((x + 7 * j, y, 0.863), (0.148, 0.138, 0.071), led("ffa137", 3))
-            if k % 4 == 0 and k != 0 and not (n in ("aid","verge") and k == -4 and j == -1):
+            if k % 4 == 0 and k != 0 and not (n in ("aid", "verge") and k == -4 and j == -1):
                 rod((x + 8 * j, y, 0), (x + 8 * j, y, 7.3), 0.097, steel)
                 rod((x + 8 * j, y, 7.3), (x + 5.8 * j, y, 7.49), 0.061, steel)
                 box((x + 5.8 * j, y, 7.48), (0.854, 0.36, 0.142), led("ffca81", 8), 0.032)
@@ -123,16 +144,17 @@ def blaze(p, w, h, angle=0, par=None, seed=0):
 
 def outside(n):
     road(n)
-    from crash import light_street,skid,assist
+    from crash import light_street, skid, assist
+
     light_street()
     bus = coach()
-    axles=coach_detail(bus)
+    axles = coach_detail(bus)
     lamp((-3, -12, 4.5), 820, "c7eaff", 4, (0, 0, 1))
     lamp((4, 4, 4), 1450, "ff802d", 3, (0, 0, 1))
     fire = []
     if n == "engine":
         fire = [blaze((-1, 5.78, 0.4), 3.37, 4.7, 2.9), blaze((-2.3, 5.86, 0.75), 2.2, 3, 3.5, seed=1)]
-    if n in ("aid","verge"):
+    if n in ("aid", "verge"):
         fire = [
             blaze((-1.42, y, 1.62), 4.25, h, -0.69, seed=y)
             for y, h in [(-2.6, 3.7), (0.08, 5.6), (2.7, 6.2), (5.2, 5.8)]
@@ -141,21 +163,27 @@ def outside(n):
             blaze((-3.62, y, 0.48), 3.38, h, -0.94, seed=y) for y, h in [(1.71, 3.67), (4.06, 4.21)]
         )
         people = [cast(k, True) for k in ("mike", "npc_woman", "npc_a")]
-        lamp((-9, -10, 3.51), 1061, "c4e0ff", 3, (-6, -4, 1))
-        bus.location.z=1.36
-        bus.rotation_euler.y=-pi/2
-        return assist(n,people,fire)
-    return skid(n,bus,axles,fire)
+        lamp((-7.72, -8.58, 2.52), 103, "ffdfba", 2.08, (-5.72, -4.79, 1.32))
+        lamp((-4.68, -4.66, 2.47), 167, "ff983d", 1.73, (-6, -6, 1.23))
+        lamp((-9, -10, 3.51), 222, "c4e0ff", 3, (-6, -4, 1))
+        bus.location.z = 1.36
+        bus.rotation_euler.y = -pi / 2
+        return assist(n, people, fire)
+    return skid(n, bus, axles, fire)
 
 
-def light_inside(on=True):
+def light_inside(on=True, behind=False):
     lamp((-0.97, -1.34, 2.12), 49, "b6dfff", 1.64, (-1, 0, 1.47))
     lamp((-0.24, -1.02, 0.93), 27, "ffd7b6", 1.04, (-1, 0, 1.49))
     lamp((-1.93, -2.47, 1.48), 41, "c2dfff", 0.72, (-1, -2, 1))
     lamp((-1.83, 0.85, 2.26), 88, "9edbff", 0.88, (-1, 0, 1))
     if on:
         warm = lamp((-1.86, -0.32, 1.54), 41, "ff8630", 0.62, (-1.08, 0, 1.49))
-        f = blaze((-1.61, 1.13, 0.54), 1.61, 2.1)
+        f = (
+            blaze((-1.676, 1.927, 0.156), 1.49, 2.43)
+            if behind
+            else blaze((-1.61, 1.13, 0.54), 1.61, 2.1)
+        )
 
         def fire(t):
             warm.data.energy = 38 + 10 * sin(17 * t) + 7 * sin(26 * t)
@@ -164,7 +192,7 @@ def light_inside(on=True):
         return fire
 
 
-def harness(base):
+def harness(base, shoulder=False):
     belt = obj(None, par=base)
     matl = mat("1a2028", 0.68, grain=175)
 
@@ -175,7 +203,20 @@ def harness(base):
             o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
 
     webbing(
-        [(0.903, 0.05, 1.27), (0.849, -0.325, 1.178), (0.714, -0.422, 1.012), (0.472, -0.369, 0.666)],
+        [
+            (0.903, 0.05, 1.27),
+            (0.779, -0.358, 1.194),
+            (0.729, -0.442, 1.129),
+            (0.654, -0.472, 1.011),
+            (0.472, -0.369, 0.666),
+        ]
+        if shoulder
+        else [
+            (0.903, 0.05, 1.27),
+            (0.849, -0.325, 1.178),
+            (0.714, -0.422, 1.012),
+            (0.472, -0.369, 0.666),
+        ],
         0.064,
     )
     webbing(
@@ -187,7 +228,7 @@ def harness(base):
     box((0, -0.034, 0), (0.099, 0.015, 0.123), chrome(), 0.007, buckle)
     red = box((0, -0.048, 0), (0.082, 0.023, 0.103), led("ff2012", 0.52), 0.011, buckle)
     label("PRESS", (0, -0.062, 0.006), 0.019, "ffe7c7", buckle)
-    box((0, 0, 0.094), (0.075, 0.023, 0.056), chrome(), 0.005, buckle)
+    box((0, 0, 0.084), (0.09, 0.033, 0.007), rubber, 0.003, buckle)
     return belt, buckle, red
 
 
@@ -198,14 +239,71 @@ def belted(n):
     r = cast("npc_man" if man else "mike")
     rig.pose(r, "sit")
     state0 = capture(r)
-    belt, buckle, red = harness(base)
+    belt, buckle, red = harness(base, n in ("hero", "brace", "release"))
+    if n in ("stat", "fasten", "brace", "release"):
+        buckle.location = (0.381, -0.492, 0.706)
+        if n != "fasten":
+            rod((0.381, -0.49, 0.736), (0.466, -0.389, 0.69), 0.029, rubber, belt)
+    if n == "fasten":
+        # Pull both straps through the moving tongue, with their opposite ends fixed.
+        runs = []
+        for segment in belt.children:
+            if segment.location.x < 0.61:
+                segment.hide_render = True
+        for anchor in ((0.714, -0.422, 1.012), (0.684, -0.362, 0.634)):
+            band = box((0, 0, 0), (0.064, 0.014, 1), mat("1a2028", 0.68, grain=175), 0.004, base)
+            runs.append((band, V(anchor)))
+        tongue = obj(None, par=base)
+        box((0, 0, 0.064), (0.091, 0.032, 0.073), rubber, 0.008, tongue)
+        for i in (-1, 1):
+            box((0.025 * i, 0, 0), (0.014, 0.013, 0.068), chrome(), 0.004, tongue)
+        box((0, 0, -0.031), (0.058, 0.014, 0.018), chrome(), 0.005, tongue)
+    rail_x = 0.839 if n == "hero" else 0.965
+    if not up:
+        rod((rail_x, -0.553, 0.605), (rail_x, -0.553, 1.313), 0.023, chrome(), base)
+        for z in (0.605, 1.313):
+            rod((rail_x, -0.553, z), (rail_x, -0.836, z), 0.024, seal, base)
+        box((rail_x, -0.553, 1.115), (0.048, 0.049, 0.173), gold, 0.017, base)
+    if n == "hero":
+        # Lower the resting lip corners for the concentrated close-up. Local shot data only.
+        skin = part(r, "Skin")
+        eyes = (r.data.bones["RightEye"].head_local + r.data.bones["LeftEye"].head_local) * 0.5
+        key = skin.shape_key_add(name="Resolve", from_mix=False)
+        vv = np.empty((len(key.data), 3), "f")
+        key.data.foreach_get("co", vv.ravel())
+        x, y, z = (np.array(skin.matrix_basis.to_3x3()) @ vv.T) - np.array(eyes)[:, None]
+        vv[:, 2] -= 0.0063 * np.exp(
+            -(((np.abs(x) - 0.028) / 0.013) ** 2)
+            - ((z + 0.067) / 0.017) ** 2
+            - ((y + 0.012) / 0.044) ** 2
+        )
+        key.data.foreach_set("co", vv.ravel())
+        key.value = 1
+        glow = lamp((-1.6, -0.669, 1.64), 12, "ff852b", 0.28, (-1.26, -0.34, 1.918))
     if up:
         lamp((0.28, -1.07, 1.83), 71, "c2e4ff", 1.17, (0.6, 0, 0.9))
         lamp((1.13, -0.39, 0.83), 23, "ffc186", 0.54, (0.63, 0, 1.05))
     else:
         fire = light_inside()
     if n in ("brace", "release"):
-        seat(base, -0.213, -0.27, True)
+        seat(base, -0.301, -0.323, True)
+        box((-0.031, -0.543, 0.529), (0.064, 0.612, 0.426), mat("28536b", grain=183), 0.031, base)
+        for j in (-1, 1):
+            rod(
+                (-0.048, -0.538 + j * 0.28, 0.339),
+                (-0.048, -0.538 + j * 0.28, 0.744),
+                0.025,
+                chrome(),
+                base,
+            )
+            rod(
+                (-0.051, -0.538 + j * 0.28, 0.493),
+                (-0.279, -0.521 + j * 0.21, 0.471),
+                0.026,
+                chrome(),
+                base,
+            )
+        rod((0.938, -0.394, 0.694), (0.938, -0.394, 1.294), 0.023, gold, base)
         rod((0.991, -0.41, 1.185), (0.991, 0.18, 1.185), 0.024, gold, base)
     for o in r.children:
         if o.get("part") == "Tailoring.005" and not up:
@@ -265,40 +363,130 @@ def belted(n):
                 -15 + 9 * cos(t * 3 - 0.74) + 24 * drop,
             ),
         )
+        if n == "hero":
+            absolute(r, "Head", xyz(4 - 8 * smooth(u, 0.25, 0.78), -7, -7 - 18 * smooth(u, 0.23, 0.68)))
+            glow.data.energy = 11 + 4 * sin(22 * t) + 3 * sin(13 * t)
         face(r, t, -6 + 6 * sin(4 * t), 5 + 12 * press, Focus=0.71, Pain=0.23 * release)
-        update()
+        if n == "hero":
+            face(r, t, -8 - 6 * smooth(u, 0.09, 0.35), -4, Focus=1, Smile=0, Relief=0, OpenMouth=0)
         for s, i in sides:
             k = brace if i > 0 else smooth(brace, 0, 0.78)
             target = loc(
                 (0.68 + i * 0.165 - 0.11 * (not up), -0.537, 0.104),
-                (0.108, -0.56 + i * 0.116, 0.41 + i * 0.087),
+                (0.098, -0.537 + i * 0.071, 0.546 + i * 0.109),
                 k,
             )
             target.x -= drop * 1.25 + 0.47 * release
             target.y -= 0.55 * drop
             target.z += 0.08 * sin(4 * t + i) * (not up) * (1 - k) + 0.29 * drop
-            ankle(r, s, target, 0, -78 * k, pole=(0.3 * i, -1, 0.25))
-        p = loc((0.264, -0.421, 0.96), (0.442, -0.545, 0.812), press)
-        p.x += 0.022 * sin(9 * t) * (1 - press) - 1.24 * drop - 0.81 * release
-        p.y -= 0.57 * drop + 0.62 * release
-        p.z += 0.19 * drop + 0.13 * release
-        reach(r, "Right", p, (p.x - 0.35, p.y + 0.19, p.z + 0.02), (-0.07, 0.68, -1), (0.23, 1, 0.33))
-        curl(r, "Right", 37)
-        for k in range(1, 4):
-            rotate(r, "RightHandIndex" + str(k), xyz(0, -4))
-        q = loc(
-            (0.808 - 0.286 * sin(pi * u), -0.525, 1.032) if n == "hero" else (1.012, -0.433, 0.897),
-            (0.998, -0.382, 1.268),
-            grab,
-        )
-        q.x += 0.075 * sin(t * 3) * (1 - grab) - 0.97 * drop - 0.65 * release
-        q.y -= 0.46 * drop + 0.49 * release
-        q.z += 0.046 * cos(t * 4 - 0.75) * (1 - grab) + 0.36 * drop + 0.06 * release
-        reach(r, "Left", q, (1.22, -0.34, 0.831), (-0.21, 0.57, -1), (-1, 0.4, 0))
-        curl(r, "Left", 14 + 44 * grab)
-        detach = smooth(u, 0.59, 0.96) if n == "fasten" else 1
+            avoid = n in ("hook", "button") and i < 0
+            if avoid:
+                target.x += 0.153
+            ankle(r, s, target, 0, 85 * k, pole=(0.156 if avoid else 0.3 * i, -1, 0.25))
+        if n == "fasten":
+            insert = smooth(u, 0.24, 0.837)
+            at = loc((0.559, -0.536, 0.956), (0.381, -0.492, 0.803), insert)
+            tongue.location = at
+            tongue.rotation_euler.y = 0.36 * (1 - insert)
+            contact(
+                r,
+                "Right",
+                at + V((0.003, -0.018, 0.062)),
+                (0.135, -0.394, 0.822),
+                (0.76, 0.14, -0.63),
+                (0.15, 1, 0),
+                38,
+            )
+            for j, v in enumerate(((0.55, -0.34, -0.23), (0.37, -0.07, -0.46), (0.21, 0.37, -0.49)), 1):
+                point(r, "RightHandThumb" + str(j), v)
+            contact(
+                r,
+                "Left",
+                (0.845, -0.347, 0.74),
+                (1.106, -0.195, 0.71),
+                (-0.39, -0.49, -1),
+                (0, 0.2, -1),
+                9,
+            )
+            eye = at + tongue.rotation_euler.to_quaternion() @ V((0, 0.018, 0.078))
+            for band, anchor in runs:
+                d = anchor - eye
+                band.location = eye + d * 0.5
+                band.scale.z = d.length + 0.008
+                band.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        elif n == "stat":
+            for side, i in sides:
+                contact(
+                    r,
+                    side,
+                    (0.683 + i * 0.149, -0.394, 0.729),
+                    (0.69 + i * 0.391, -0.18, 0.774),
+                    (-i * 0.166, -0.84, -0.5),
+                    (0, 0.23, -1),
+                    9,
+                )
+        else:
+            if n == "hero" or (n == "brace" and not grab):
+                contact(
+                    r,
+                    "Right",
+                    (0.636, -0.465, 0.977),
+                    (0.213, -0.302, 0.731),
+                    (0.73, 0.21, 0.44),
+                    (0.16, 0.99, -0.18),
+                    46,
+                )
+                # The thumb crosses back to the webbing, opposing the wrapped fingers.
+                for j, v in enumerate(((0.12, 0.14, 0.73), (0.62, 0.33, 0.54), (0.47, 0.81, 0.12)), 1):
+                    point(r, "RightHandThumb" + str(j), v)
+            else:
+                # The index fingertip is the constraint. Uncurl only this digit.
+                reach_button = press if n != "brace" else grab
+                p = loc((0.418, -0.532, 0.71), (0.446, -0.459, 0.673), reach_button)
+                if n in ("brace", "release"):
+                    p += V((-0.068, -0.101, 0.04))
+                if n == "brace":
+                    p = loc((0.636, -0.465, 0.977), p, grab)
+                p += V(
+                    (
+                        -0.884 * drop - 0.852 * release,
+                        -0.59 * drop - 0.57 * release,
+                        0.17 * drop + 0.13 * release,
+                    )
+                )
+                contact(
+                    r,
+                    "Right",
+                    p,
+                    (p.x - 0.34, p.y + 0.264, p.z + 0.197),
+                    (0.47, 0.37, -0.93),
+                    (0.53, 0.61, 0.38),
+                    47,
+                    True,
+                )
+                for j, v in enumerate(
+                    ((0.57, -0.22, -0.71), (0.22, 0.13, -0.84), (0.04, 0.54, -0.49)), 1
+                ):
+                    point(r, "RightHandThumb" + str(j), v)
+            rail = loc((rail_x, -0.553, 1.046), (0.938, -0.394, 1.228), grab)
+            rail += V(
+                (
+                    -0.942 * drop - 0.427 * release,
+                    -0.53 * drop - 0.48 * release,
+                    0.061 * drop + 0.156 * release,
+                )
+            )
+            contact(
+                r,
+                "Left",
+                rail,
+                loc((1.247, -0.381, 0.815), (1.201, -0.241, 0.702), grab),
+                (-0.528, -1, 0.04),
+                (-1, 0.38, 0.03),
+                53,
+            )
         retract = max(smooth(fall, 0, 0.41), smooth(release, 0, 0.25))
-        belt.scale.x = detach * (1 - retract)
+        belt.scale.x = 1 - retract
         belt.location.x = 0.896 * (1 - belt.scale.x)
         red.location.y = -0.048 + 0.008 * press
         if not up:
@@ -308,36 +496,41 @@ def belted(n):
             r.rotation_euler = rot.to_euler()
         if n == "hook":
             cam(
-                (-1.06 - 0.21 * u, -2.09 + 0.34 * u, 1.03 + 0.22 * u),
-                (-1.014, -0.185, 1.786),
+                (-1.141 - 0.12 * u, -1.849 + 0.215 * u, 1.09 + 0.14 * u),
+                (-1.031, -0.228, 1.859),
                 35 + 2 * u,
                 43 + 12 * u,
                 0.005,
             )
         if n == "button":
-            cam((-0.964, -1.116 + 0.12 * u, 1.466), (-0.702, -0.403, 1.724), 43 + 6 * u, 23, 0.001)
+            cam((-0.843, -1.114 + 0.09 * u, 1.483), (-0.719, -0.424, 1.702), 43 + 6 * u, 21, 0.001)
         if n == "hero":
+            focal = joint(r, "LeftEye").lerp(joint(r, "RightEye"), 0.5)
+            reveal = 1 - smooth(u, 0.16, 0.548)
             cam(
-                (-1.46 + 0.26 * u, -1.44 + 0.23 * u, 1.395 + 0.15 * u),
-                (-1.154, -0.314, 1.805),
-                41 + 3 * u,
-                58 - 26 * u,
-                0.002,
-                4.5,
+                focal + V((-0.251 + 0.122 * u, -1.061 + 0.24 * u - 0.297 * reveal, -0.178)),
+                focal + V((0.083 + 0.104 * reveal, 0.015, 0.154 * reveal - 0.018)),
+                45 + 7 * u - 7 * reveal,
+                68 + 5 * u,
+                0.0013,
+                3.6,
             )
-        if n == "inside":
-            cam((-0.26, -1.39, 1.39), (0.677, -0.19, 1.092), 43, 4 + u * 12, 0.01)
         if n == "fasten":
-            cam((0.23, -1.25 + 0.21 * u, 1.177), (0.515, -0.357, 0.788), 46, -9 * u)
+            cam(
+                (0.321, -1.245 + 0.133 * u, 1.103),
+                (0.443 + 0.061 * (1 - press), -0.483, 0.901 - 0.057 * press),
+                42 + 5 * press,
+                -7 * u,
+            )
         if n == "stat":
             cam((-0.32 + 0.29 * u, -1.97, 1.47), (0.568, -0.2, 1.006), 42 + 6 * u, -5)
         if n in ("fall", "release", "brace"):
             side = drop + release
             if n == "brace":
                 cam(
-                    (-0.5 - 0.85 * u, -3.04 + 0.49 * u, 1.33 + 0.54 * u),
-                    (-0.735 - 0.224 * grab, -0.25, 1.64),
-                    34 + 4 * grab,
+                    (-0.287 - 0.899 * u, -3.227 + 0.13 * u, 1.72 - 0.446 * u),
+                    (-0.806 - 0.026 * grab, -0.25, 1.617),
+                    34 + grab,
                     7 - 13 * u,
                 )
             else:
@@ -382,7 +575,9 @@ def low_walk(r, t, hip, yaw, cycle=0.96, progress=0, reach_door=0):
         k = clamp((w - 0.61) / 0.39)
         offset = (0.305 - w + ease(k)) * progress * cycle
         hand = V(hip) + left * i * 0.285 + f * (0.68 + offset)
-        hand.z = 0.138 + 0.15 * sin(pi * k)
+        hand.z = (
+            0.082 + 0.109 * smooth(-hand.y, 1.403, 1.59) if not reach_door else 0.173
+        ) + 0.122 * sin(pi * k)
         if i == 1:
             hand += f * reach_door * 0.192
         reach(
@@ -454,17 +649,60 @@ def aisle(n):
     if n == "call":
         road()
         o = phone()
-        lamp((-0.45, -0.19, 1.64), 8, "ffad78", 0.25, (0, 0, 1.3))
+        o.scale = (1.17, 1.17, 1.17)
+        r = cast("mike", True)
+        # Three-quarter split angle. Put the display in front of his cheek.
+        lamp((0.82, 0.44, 2.18), 88, "ff9237", 0.68, (0, 0, 1.62))
+        glow = lamp((-0.108, -0.37, 1.473), 5, "95eaff", 0.192, (0, 0, 1.68))
+        lamp((0.72, -0.793, 1.52), 15, "afcaff", 0.8, (0, 0, 1.55))
 
         def call(t, u, n):
-            o.rotation_euler = (0.13 * sin(t * 4), -0.108 + 0.083 * u, 0.172 - 0.25 * u)
-            o.location.z = 1.38 + 0.004 * sin(t * 8)
-            cam((0.047 - 0.052 * u, -0.382 + 0.1 * u, 1.394), (0, 0, 1.38), 55, -6 * u, 0.0006, 3.8)
+            z = smooth(u, 0.04, 0.59)
+            tap = smooth(t, when(12, "nine"), when(12, "one one"))
+            r.location.z = -0.038 + 0.008 * sin(4 * t)
+            absolute(r, "Head", xyz(24 - 6 * z, 2, -19))
+            rotate(r, "Spine", xyz(4, 0, -9))
+            face(r, t, look=-5, down=9, Focus=0.93, OpenMouth=0.028)
+            o.rotation_euler = (0.21, -0.167 + 0.103 * z, 0.51)
+            o.location = (-0.138, -0.494 + 0.026 * z, 1.375 + 0.092 * z + 0.004 * sin(6 * t))
+            glow.data.energy = 0.69 + 0.57 * tap
+            update()
+
+            def to(p):
+                return o.matrix_world @ V(p)
+
+            contact(
+                r,
+                "Right",
+                to((-0.032, 0.006, -0.007)),
+                (-0.49, -0.266, 1.142),
+                o.matrix_world.to_quaternion() @ V((-0.92, -0.22, 0.21)),
+                o.matrix_world.to_quaternion() @ V((0, -1, 0)),
+                61,
+            )
+            contact(
+                r,
+                "Left",
+                to((0.008 + 0.043 * (1 - tap), -0.016 - 0.035 * (1 - tap), -0.04)),
+                (0.29, -0.452, 1.22),
+                (-1, -0.05, 0.61),
+                (0, 1, -0.64),
+                36,
+                True,
+            )
+            cam(
+                (0.226 - 0.156 * z, -1.382 + 0.153 * z, 1.632),
+                (-0.106, -0.336, 1.57 + 0.034 * z),
+                45 + 2 * u,
+                0,
+                0.0006,
+                8,
+            )
 
         return call
     window = n in ("window", "support")
     base, (h, sp) = cabin(empty=True, vent=window)
-    fire = light_inside()
+    fire = light_inside(behind=n == "low")
     if n not in ("escape", "glasses", "case", "handle") and not window:
         haze = smoke()
     else:
@@ -492,7 +730,8 @@ def aisle(n):
         lamp((-4, 3, 3.21), 414, "8cd3ff", 0.68, (-4, 2, 0))
     if n == "escape":
         box((-3.8, 0, -0.08), (3, 6, 0.145), mat("34475a", 0.2, 0.4, grain=6))
-        lamp((-3.84, 0, 1.36), 124, "bbeaff", 0.74, (-1.6, 0, 1))
+        lamp((-4.38, -0.697, 2.273), 41, "92d6ff", 1.24, (-2.49, 0, 1.17))
+        lamp((-2.758, 1.132, 1.914), 16, "ffad5c", 0.74, (-2.65, 0, 1.22))
     if window:
         w = obj(None, (-1.77, -0.93, 2.45))
         box((0.517, 0, 0.01), (1.053, 1.473, 0.041), mat("355067", 0.163, 0.34), 0.016, w)
@@ -502,13 +741,19 @@ def aisle(n):
         sign = label("EMERGENCY EXIT", (0.918, 0, -0.044), 0.126, led("ffffff", 1.52), w)
         sign.rotation_euler = (-pi, 0, pi / 2)
         rod((0.717, -0.25, -0.079), (0.717, 0.25, -0.079), 0.028, gold, w)
+        rod((-0.675, -1.307, 1.84), (-0.675, -0.51, 1.84), 0.024, chrome())
+        for side_y in (-1.307, -0.51):
+            rod((-0.675, side_y, 1.84), (-0.47, side_y, 1.84), 0.021, chrome())
+            rod((-0.47, side_y, 1.838), (-0.47, side_y, 2.42), 0.021, chrome())
+            for x in (-0.675, -0.47):
+                ball((x, side_y, 1.84), (0.064,) * 3, seal)
         lamp((-0.9, -1.1, 3.21), 179, "abdbff", 1, (-1, -1, 1.5))
     if n == "case":
         b = bag()
     if n == "glasses":
         g = glasses()
         box((-1.22, -2.08, 0.22), (0.202, 0.025, 0.014), led("ff7628", 8), 0.005)
-        lamp((-1.19, -1.695, 0.213), 1.4, "ff7628", 0.087)
+        lamp((-1.19, -1.695, 0.242), 1.4, "ff7628", 0.087)
 
     def step(t, u, n):
         fire(t)
@@ -520,7 +765,7 @@ def aisle(n):
             speed = 0.532 if atdoor else 0.651
             a, btime = SHOTS[n]
             travel = min(t - a, when(5, "door") - a) if atdoor else t - a
-            y = (0.01 if atdoor else 1.62) - travel * speed
+            y = (0.01 if atdoor else 0.847) - travel * speed
             low_walk(r, t, (-1.13, y, 0.573), 0, 1.104, speed * (1 - v), v)
             if atdoor:
                 cam(
@@ -552,13 +797,21 @@ def aisle(n):
             update()
             for s, i in sides:
                 ankle(r, s, (-1.12 + i * 0.164, -1.933 + i * 0.115, 0.223), pole=(0.33 * i, -1, 0))
-                q = loc(
-                    (-0.011 * i - 1.12, -2.37, 0.891),
-                    (-1.21 + i * 0.28, -2.061, 2.15),
-                    up * (1 - cough),
-                )
-                q.z -= d * 0.54
-                reach(r, s, q, (-1.12 + i * 0.49, -2, 1.1), (i * 0.2, -0.2, 1), (0, -1, 0))
+                knee = joint(r, s + "Leg") + V((0, -0.085, 0.047))
+                rim = V((-1.149 + i * 0.313, -2.061, 2.425))
+                action = smooth(up, 0.03, 0.99)
+                q = knee.lerp(rim, action)
+                mouth = joint(r, "Head") + V((-0.006, -0.148, 0.046))
+                guard = mouth if i < 0 else joint(r, "Spine2") + V((0.091, -0.161, 0.053))
+                q = q.lerp(guard, cough)
+                q = q.lerp(V((-1.123 + i * 0.317, -2.499, 0.168)), smooth(d, 0.1, 0.97))
+                elbow = joint(r, s + "Arm") + V((0.32 * i, -0.224, -0.286))
+                toward = V((-0.19 * i, -0.66, -1)).lerp(V((0.16 * i, -1, 0.195)), action)
+                toward = toward.lerp(V((-0.76 * i, 0.09, 0.571)), cough * (1 - d))
+                normal = V((0, 1, -0.25)).lerp(V((0, 0, 1)), action)
+                normal = normal.lerp(V((0, 1, -0.29)), cough)
+                normal = normal.lerp(V((0, 0, -1)), d)
+                contact(r, s, q, elbow, toward, normal, 6 + 13 * cough * (1 - d))
             cam(
                 (-0.56, -3.39, 1.32 - 0.51 * rise + 0.72 * d),
                 (-1.12, -1.96, 1.05 + 0.41 * rise - 0.83 * d),
@@ -567,7 +820,7 @@ def aisle(n):
             )
         if n == "glasses":
             g.location.z = (
-                0.136
+                0.17
                 + 0.215 * max(0, 1 - 8 * u * u)
                 + 0.024 * abs(sin(37 * (u - 0.35))) * max(0, 1 - u * 1.53)
             )
@@ -577,8 +830,8 @@ def aisle(n):
                 -0.19,
             )
             cam(
-                (-1.267 + 0.08 * u, -1.981 + 0.091 * u, 0.209),
-                (-1.211, -1.635, 0.142),
+                (-1.267 + 0.08 * u, -1.981 + 0.091 * u, 0.229),
+                (-1.211, -1.635, 0.171),
                 44,
                 4,
                 0.0003,
@@ -594,27 +847,36 @@ def aisle(n):
             )
         if n in ("handle", "escape"):
             twist = smooth(t, when(10, "turn"), when(10, "handle"))
-            push = smooth(t, when(10, "handle"), when(10, "push") + 0.18)
+            push = smooth(t, when(10, "handle"), when(10, "push"))
+            drive = smooth(t, when(10, "turn"), when(10, "handle"))
             sp.rotation_euler.x = pi * 0.5 * twist
             h.rotation_euler.y = 1.39 * push
             if n == "handle":
                 r.location = (
-                    -1.41 - 0.544 * push,
+                    -1.412 - 0.217 * drive - 0.383 * push,
                     0.046 - 0.116 * push,
                     -0.186 + 0.037 * sin(t * 5) - 0.09 * push,
                 )
                 r.rotation_euler.z = -pi / 2
                 rotate(r, "Hips", xyz(8 + push * 9, -6 * twist, 2))
-                rotate(r, "Spine", xyz(8 + 12 * push, 3, 11 * push + 5 * twist))
+                rotate(r, "Spine", xyz(8 + 11 * push, 3, 18 * drive + 9 * push))
                 absolute(r, "Head", xyz(26 - 18 * push, 6, -17 + 24 * push))
                 face(r, t, Focus=0.93, Pain=0.49 * push, down=12)
                 update()
                 for s, i in sides:
                     ankle(r, s, (-1.397 - 0.143 * i, -i * 0.232, 0.162), pole=(i * 0.31, -1, 0))
-                    goal = sp.matrix_world @ V((0.152, -i * 0.16, 0.024))
+                    goal = sp.matrix_world @ V((0.094, -i * 0.144, 0.014))
                     target = loc((-1.73, -i * 0.301, 1.023), goal, smooth(u, 0.04, 0.42))
-                    reach(r, s, target, (-1.54, -i * 0.54, 0.83), (-1, 0, 0.32), (0, i, -0.5))
-                    curl(r, s, 8 + 40 * smooth(u, 0.26, 0.48))
+                    rot = sp.matrix_world.to_quaternion()
+                    contact(
+                        r,
+                        s,
+                        target,
+                        (-1.54, -i * 0.54, 0.83),
+                        rot @ V((-0.76, 0, 0.68)),
+                        rot @ V((-0.48, 0, -1)),
+                        8 + 42 * smooth(u, 0.26, 0.48),
+                    )
                 cam(
                     (-0.811 - 0.31 * u, -1.211 - 0.25 * u, 1.82 - 0.33 * u),
                     (-1.924 - 0.464 * push, -0.05, 1.243 + 0.12 * push),
@@ -622,11 +884,35 @@ def aisle(n):
                     -9 + 12 * u,
                 )
             else:
-                low_walk(r, t, (-1.34 - 1.72 * u, 0, 0.979), -90, 0.8, 1.16)
-                cam((-3.66 - 0.76 * u, -0.39, 0.984 + 0.232 * u), (-2.23, 0, 1.154), 31, -3 + 6 * u)
+                out = smooth(u, 0.53, 0.97)
+                x = -1.791 - 1.54 * u
+                r.rotation_euler.z = -pi / 2
+                r.location = (x, 0, 1.034 - r.data.bones["Hips"].head_local.z - 0.327 * out)
+                rotate(r, "Hips", xyz(34 - 25 * out, 0, -6))
+                rotate(r, "Spine", xyz(22 - 9 * out, 7 * sin(9 * u), 4))
+                absolute(r, "Head", xyz(9 + 12 * out, 5, 8))
+                face(r, t, down=12, OpenMouth=0.21)
+                for side, i in sides:
+                    advance = smooth(u, 0.08 + 0.23 * (i < 0), 0.71 + 0.21 * (i < 0))
+                    ground = smooth(u, 0.414 + 0.171 * (i < 0), 0.779 + 0.166 * (i < 0))
+                    foot = (-1.826 - 1.15 * advance, -0.148 * i, 0.86 - 0.757 * ground)
+                    ankle(r, side, foot, 46 * (1 - ground), pole=(0.22 * i, -1, 0.26))
+                    release = smooth(u, 0.41 + 0.064 * i, 0.82 + 0.06 * i)
+                    target = loc(
+                        (-2.349, -0.381 * i, 0.748), (x - 0.45, -0.29 * i, 0.628 + 0.24 * i), release
+                    )
+                    contact(
+                        r, side, target, (x - 0.084, -i * 0.49, 1.166), (-1, 0, -0.17), (0, 0, -1), 10
+                    )
+                cam(
+                    (-4.129 - 1.12 * u, -0.263, 1.119 + 0.201 * u),
+                    (-2.46 - 1.24 * u, 0, 1.151),
+                    28,
+                    -3 + 6 * u,
+                )
         if window:
             v = smooth(t, when(11, "and have"), when(11, "hold"))
-            w.rotation_euler.y = -0.34 * v + 0.032 * sin(16 * t) * v
+            w.rotation_euler.y = -0.216 * v + 0.021 * sin(16 * t) * v
             if n == "window":
                 cam((-0.22, -0.93, 0.685 + 0.389 * u), (-0.961, -0.93, 2.45), 24, 0)
             else:
@@ -640,15 +926,28 @@ def aisle(n):
                 update()
                 for s, i in sides:
                     ankle(r, s, (-1 + i * 0.156, -0.85 + i * 0.067, 0.373))
-                reach(
+                rot = w.matrix_world.to_quaternion()
+                contact(
                     r,
                     "Right",
-                    w.matrix_world @ V((0.72, 0.05, -0.148)),
+                    w.matrix_world @ V((0.53, -0.086, -0.053)),
                     (-1.52, -1.13, 1.93),
-                    (0.56, 0, 1),
-                    (0, 1, 0.26),
+                    rot @ V((0.91, -0.35, 0)),
+                    rot @ V((0, 0, 1)),
+                    4,
                 )
-                cam((-0.47, -2.41 + 0.23 * u, 1.295 + 0.28 * u), (-1.123, -0.932, 2.02), 29, -8 + 6 * u)
+                contact(
+                    r,
+                    "Left",
+                    (-0.672, -0.984, 1.842),
+                    (-0.56, -0.892, 1.293),
+                    (0.78, 0.07, 0.58),
+                    (0.77, 0, -1),
+                    52,
+                )
+                cam(
+                    (-0.385, -2.67 + 0.12 * u, 1.396 + 0.19 * u), (-0.995, -0.937, 1.98), 27, -8 + 6 * u
+                )
         if n == "case":
             b.rotation_euler.z = 0.343
             cam((-0.811, -2 + 0.15 * u, 0.966), (-1.193, -0.932, 0.292), 37, 8)
@@ -744,6 +1043,71 @@ def circus():
             (0, 0, 1.471 + 0.25 * tuck),
             35 + 2 * u,
             3 * sin(2 * pi * u),
+        )
+
+    return step
+
+
+def skid_inside():
+    base, _ = cabin(up=True)
+    characters = []
+    for name, x, y in (("mike", 0.69, 0), ("npc_woman", -0.69, 0), ("npc_man", 0.245, 1.23)):
+        r = cast(name)
+        rig.pose(r, "sit")
+        anchor = obj(None, (x - 0.69, y, 0), base)
+        harness(anchor)
+        rod((0.421, -0.59, 0.943), (0.96, -0.59, 0.943), 0.02, chrome(), anchor)
+        for dx in (0.421, 0.96):
+            rod((dx, -0.59, 0.943), (dx, -0.59, 0.23), 0.023, seal, anchor)
+        characters.append((r, x, y))
+    thrown = bag()
+    cup = obj()
+    cyl((0, 0, 0), 0.048, 0.124, "c45d34", cup)
+    cyl((0, 0, 0.062), 0.053, 0.013, shell, cup)
+    lamp((0.3, -0.613, 1.029), 48, "ff5929", 0.51)
+    lights = [lamp((x, -0.88, 1.85), 64, "c7eaff", 0.91, (x, 0, 0.94)) for x in (0.7, -0.7)]
+
+    def step(t, u, n):
+        f = smooth(u, 0.08, 0.92)
+        for j, (r, x, y) in enumerate(characters):
+            whiplash = sin(pi * min(1, u * 1.26 - 0.064 * j))
+            r.location = (
+                x - 0.062 * f,
+                y - 0.107,
+                0.59 - r.data.bones["Hips"].head_local.z - 0.043 * f,
+            )
+            rotate(r, "Hips", xyz(4 * f, -7 * f, 0))
+            rotate(r, "Spine", xyz(7 + 5 * whiplash, -17 * whiplash - 5 * f, 3 * whiplash))
+            absolute(r, "Head", xyz(2 + 14 * f, -26 * smooth(u, 0.26, 0.94), -9 - 11 * whiplash))
+            face(r, t + j, down=-5, look=-11, Shout=0.43 * f, Blink=0.84 * smooth(u, 0.52, 0.87))
+            for side, i in sides:
+                ankle(r, side, (x + 0.168 * i - 0.064 * f, y - 0.485, 0.104))
+                contact(
+                    r,
+                    side,
+                    (x + 0.195 * i, y - 0.59, 0.943),
+                    (x + i * 0.407, y - 0.311, 0.651),
+                    (0, -1, -0.48),
+                    (0, 0, -1),
+                    51,
+                )
+        thrown.location = (1.12 - 2.42 * f, -0.75 - 0.28 * f, 1.977 - 0.503 * f * f)
+        thrown.rotation_euler = (2.84 * f, 0.28 + 4.2 * f, 0.26)
+        cup.location = (0.41 - 1.58 * u, -0.541, 1.239 + 0.53 * sin(pi * u))
+        cup.rotation_euler = (3 * u, 6 * u, 1)
+        flash = 0.13 if int(12 * u) in (3, 6, 7, 10) else 1
+        for l in lights:
+            l.data.energy = 79 * flash
+        for m in mats.values():
+            bs = m.node_tree.nodes.get("Principled BSDF")
+            if m.name.startswith("cff5ff"):
+                bs.inputs["Emission Strength"].default_value = flash * 4
+        cam(
+            (-0.175 + 0.29 * u, -2.55 + 0.131 * f, 1.17 + 0.081 * f),
+            (0, 0.236, 1.1),
+            19.2,
+            -4 - 17 * f,
+            0.019,
         )
 
     return step

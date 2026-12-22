@@ -59,20 +59,52 @@ def boots(w,leather,metal):
             tube('Facing',np.array([eye(i,j) for i in range(6)])+[j*.72,.47,0],.28,leather,key)
 
 def outfit(w):
-    olive=textile('Olive jersey','504b36')
+    import jersey
+    olive=textile('Olive jersey','413b2b')
+    jersey.knit(olive)
     denim=textile('Indigo','141e34')
+    # Denim is matte. A fine mottled yarn breaks up the broad thigh fade.
+    param(denim,'Roughness',.78)
+    param(denim,'Specular IOR Level',.24)
+    nt=denim.node_tree
+    bs=nt.nodes['Principled BSDF']
+    fleck=nt.nodes.new('ShaderNodeTexNoise')
+    fleck.inputs['Scale'].default_value=273
+    fleck.inputs['Detail'].default_value=2.5
+    nt.links.new(nt.nodes['Texture Coordinate'].outputs['Object'],fleck.inputs[0])
+    yarn=nt.nodes.new('ShaderNodeMapRange')
+    yarn.inputs['From Min'].default_value=.27
+    yarn.inputs['From Max'].default_value=.75
+    yarn.inputs['To Min'].default_value=.74
+    yarn.inputs['To Max'].default_value=1.64
+    nt.links.new(fleck.outputs[0],yarn.inputs[0])
+    mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY'
+    mix.inputs[0].default_value=1
+    nt.links.new(bs.inputs[0].links[0].from_socket,mix.inputs[1])
+    nt.links.new(yarn.outputs[0],mix.inputs[2])
+    nt.links.new(mix.outputs[0],bs.inputs[0])
     leather=mat('Walnut','56382b',.51,bump=.42)
     metal=mat('Pewter','a09a8f',.36,.73)
     thread=mat('Topstitch','a67745',.71)
-    shadow=mat('Piping','28241b',.65)
+    shadow=mat('Piping','302c1d',.65)
     placket,pants=foundation(w,olive,denim)
-    z,x=np.meshgrid(np.linspace(139.88,151.6,22),np.linspace(-1.5,1.5,6),indexing='ij')
+    z,x=np.meshgrid(np.linspace(141.97,152.59,32),np.linspace(-1.5,1.5,6),indexing='ij')
     q=placket(x,z,off=.19)
     solid(grid('Placket',q,olive,False,bind=w.near(q)),.19)
     for line in [q[:,0],q[:,-1],q[0]]:
         seam(w,line,.069,shadow)
-    for z in (141.7,145.2,148.7):
-        pos=placket(.14,z,off=.35)
+    # The unfastened top folds apart around the opening.
+    for sign in [-1,1]:
+        u,s=np.meshgrid(np.linspace(0,1,7),np.linspace(0,1,28))
+        x=sign*(.21+1.65*s+u*1.37)
+        z=149.87+s*(6.24-.45*u)
+        lap=placket(x,z,off=.31+.19*s+.098*u)
+        solid(grid('Open tab',lap,olive,False,flip=sign<0,bind=w.near(lap)),.137)
+        seam(w,lap[:,0],.047,shadow,'Fold stitch')
+        seam(w,lap[:,-1],.039,shadow,'Fold stitch')
+    seam(w,placket(np.linspace(1.53,2.43,11),153.88,off=.6),.096,shadow,'Buttonhole')
+    for x,z in [(.14,144.24),(.14,149.03),(-1.89,153.97)]:
+        pos=placket(x,z,off=.45 if x>0 else .64)
         for r,a,m in [(.69,.0,shadow),(.58,-.125,leather),(.24,-.205,metal)]:
             ball('Button',pos+[0,a,0],[r,.122,r],m,'Spine2')
     for s in [-1,1]:

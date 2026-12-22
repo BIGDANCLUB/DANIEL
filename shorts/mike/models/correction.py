@@ -26,7 +26,10 @@ def overhead(r):
         envelope=np.interp(z,[124,130,136,142,148,151,154,157,161,166,174],[17,19,20,21.5,22.6,23.6,25.5,29,35,40,42])
         dx=-np.maximum(0,abs(x)-envelope)*.56*np.sign(x)
         dz=gauss((z-145)/12)*smooth((abs(x)-19)/13)*3.13
+        # The opening follows the same interpolated arm weights as the biceps.
+        # Correct only the underarm, not the moving ribbed edge.
         delta=np.stack([dx,np.zeros_like(dx),dz],axis=1)
+        delta*=.28*smooth((z-132)/6)[:,None]*smooth((154-z)/8)[:,None]
         grad=np.stack([calc(q+a)-p for a in np.eye(3)],axis=2)
         offset=(np.linalg.pinv(grad,rcond=.08)@delta[:,:,None])[:,:,0]
         key.data.foreach_set('co',((q+offset)*.01).astype('f').ravel())

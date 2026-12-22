@@ -127,64 +127,67 @@ def edges(w,p):
 def foundation(w,top,bottom):
     v,f=pattern(w)
     if w.name=="mike":
-        import physique
-        physique.sculpt(v);physique.shirt(v)
+        import physique,jersey
+        physique.sculpt(v)
     x,y,z=v.T
     n=normals(v,f)
-    cuff,neck=edges(w,v)
-    hem=(110 if w.name=='emily' else 109 if w.main else joint(w.v,'Hips')[2]-10)
-    if not w.main:hem=np.where(abs(x)>21,hem-18,hem)
-    d=np.minimum.reduce([-cuff,neck,z-hem])
-    # Short folds running from the underarm and across the waistband.
-    r=np.abs(x)
-    disp=.22+.11*np.cos(.73*x+1.89*z)*gauss((z-118)/8)
-    if w.name=='emily':
-        ang=np.arctan2(z-113,np.maximum(.1,14-x))
-        disp+=.47*np.sin(23*ang+.14*x)*gauss((z-120)/10)*smooth((-y-1)/6)
-        disp+=.52*gauss((x+.71*(z-131))/1.28)*smooth((-y-4)/6)
+    r=abs(x)
+    if w.name=='mike':
+        front=jersey.make(w,top)
+        face.skin(w,jersey.skin_margin(w))
     else:
-        disp+=.52*gauss((z-111)/2.1)+(.24*np.sin(2*z-.55*r)+.17*np.sin(1.32*z+.83*r))*gauss((z-116)/8)
-        disp+=.28*np.sin(1.62*z-.49*r)*gauss((r-16)/5)*gauss((z-125)/12)
-    disp+=.21*np.sin(cuff*2.27-.57*y)*gauss((cuff+2.35)/3)
-    if w.name=="mike":disp+=physique.tension(v)
-    if not w.main:disp+=.78+.77*smooth((joint(w.v,'Hips')[2]+3-z)/11)
-    p=v+n*disp[:,None]
-    p+=n*(.30*gauss((cuff+1.4)/.73)+.23*gauss((neck-1.31)/.65))[:,None]
-    if w.name=="mike":
-        p+=n*(.83*gauss((cuff+1.74)/3.1)*smooth((abs(x)-20)/5))[:,None]
-    if w.name=='emily':
-        # Tuck the cut edge into the continuous waistband, including the back.
-        t=np.arctan2(p[:,0]/13.35,-(p[:,1]+6.5)/11.13)
-        tuck=smooth((118-p[:,2])/6)
-        p[:,0]+=(13.35*np.sin(t)-p[:,0])*tuck
-        p[:,1]+=(-6.5-11.13*np.cos(t)-p[:,1])*tuck
-    _,front=shell(w,'Bodice' if w.name=='emily' else 'Henley' if w.main else 'Jacket',p,f,d,top,.25)
-    x0,y0,z0=w.v[F].mean(1).T
-    a,b=edges(w,np.c_[x0,y0,z0])
-    keep=((a>-3)&(abs(x0)> (14.7 if w.fem else 19.5))&(z0>70))|((b<3)&(z0>119))
-    if w.main:
-        arm_ids=[j for j,k in enumerate(weights) if k.endswith(('Arm','Hand','Shoulder'))]
-        arm_factor=w.w[F].mean(1)[:,arm_ids].sum(1)
-        keep&=((arm_factor>.52)|(b<3)|(abs(x0)>32))
-        keep&=~((z0<(138 if w.fem else 152))&(z0>(120 if w.fem else 128))&(abs(x0)>(14 if w.fem else 17))&(arm_factor<.76))
-    if w.name=='emily':
-        keep|=(z0<58.6)&(z0>6)
-        # Taper only the hidden upper margin of the legs into the lined hem.
-        shank=w.v[:N];edge=smooth((shank[:,2]-54.5)/3.7)*smooth((65-shank[:,2])/4)
-        shank[:,0]*=1-.14*edge
-        shank[:,1]-=.14*(shank[:,1]+5.9)*edge
+        cuff,neck=edges(w,v)
+        hem=110 if w.name=='emily' else joint(w.v,'Hips')[2]-10
+        if not w.main:hem=np.where(abs(x)>21,hem-18,hem)
+        d=np.minimum.reduce([-cuff,neck,z-hem])
+        # Short folds running from the underarm and across the waistband.
+        disp=.22+.11*np.cos(.73*x+1.89*z)*gauss((z-118)/8)
+        if w.name=='emily':
+            ang=np.arctan2(z-113,np.maximum(.1,14-x))
+            disp+=.47*np.sin(23*ang+.14*x)*gauss((z-120)/10)*smooth((-y-1)/6)
+            disp+=.52*gauss((x+.71*(z-131))/1.28)*smooth((-y-4)/6)
+        else:
+            disp+=.52*gauss((z-111)/2.1)+(.24*np.sin(2*z-.55*r)+.17*np.sin(1.32*z+.83*r))*gauss((z-116)/8)
+            disp+=.28*np.sin(1.62*z-.49*r)*gauss((r-16)/5)*gauss((z-125)/12)
+        disp+=.21*np.sin(cuff*2.27-.57*y)*gauss((cuff+2.35)/3)
+        if not w.main:disp+=.78+.77*smooth((joint(w.v,'Hips')[2]+3-z)/11)
+        p=v+n*disp[:,None]
+        p+=n*(.30*gauss((cuff+1.4)/.73)+.23*gauss((neck-1.31)/.65))[:,None]
+        if w.name=='emily':
+            # Tuck the cut edge into the continuous waistband, including the back.
+            t=np.arctan2(p[:,0]/13.35,-(p[:,1]+6.5)/11.13)
+            tuck=smooth((118-p[:,2])/6)
+            p[:,0]+=(13.35*np.sin(t)-p[:,0])*tuck
+            p[:,1]+=(-6.5-11.13*np.cos(t)-p[:,1])*tuck
+        _,front=shell(w,'Bodice' if w.name=='emily' else 'Jacket',p,f,d,top,.25)
+        x0,y0,z0=w.v[F].mean(1).T
+        a,b=edges(w,np.c_[x0,y0,z0])
+        keep=((a>-3)&(abs(x0)> (14.7 if w.fem else 19.5))&(z0>70))|((b<3)&(z0>119))
+        if w.main:
+            arm_ids=[j for j,k in enumerate(weights) if k.endswith(('Arm','Hand','Shoulder'))]
+            arm_factor=w.w[F].mean(1)[:,arm_ids].sum(1)
+            keep&=((arm_factor>.52)|(b<3)|(abs(x0)>32))
+            keep&=~((z0<(138 if w.fem else 152))&(z0>(120 if w.fem else 128))&(abs(x0)>(14 if w.fem else 17))&(arm_factor<.76))
+        if w.name=='emily':
+            keep|=(z0<58.6)&(z0>6)
+            # Taper only the hidden upper margin of the legs into the lined hem.
+            shank=w.v[:N];edge=smooth((shank[:,2]-54.5)/3.7)*smooth((65-shank[:,2])/4)
+            shank[:,0]*=1-.14*edge
+            shank[:,1]-=.14*(shank[:,1]+5.9)*edge
+            face.skin(w,keep)
+            return front,None
         face.skin(w,keep)
-        return front,None
-    face.skin(w,keep)
-    belt=110 if w.main else joint(w.v,'Hips')[2]+1
+    belt=108.04 if w.main else joint(w.v,'Hips')[2]+1
     d=np.minimum.reduce([belt-z,z-(17 if w.main else 8.5),28-r])
     fold=.28*np.sin(1.57*z+.86*y+.25*x)+.34*np.sin(1.26*z-.63*r-.47*y)
     disp=.36+.52*gauss((z-52)/10)+1.45*smooth((36-z)/15)
-    disp+=fold*(gauss((z-54)/8)+gauss((z-22)/8)+.52*gauss((z-91)/6))
-    disp+=.23*np.sin(1.93*z+.32*x+.37*y)*gauss((z-93)/6)
+    disp+=fold*(gauss((z-54)/8)+gauss((z-22)/8))
     if w.name=="mike":
+        disp+=physique.whiskers(r,z,x)*smooth((-y-5)/7)
         disp+=fold*(1.15*gauss((z-52)/7.22)*smooth((y+4)/4)+.92*gauss((z-23)/6.31))
-    if not w.main:disp+=.97-1.02*smooth((z-belt+18)/5)
+    else:
+        disp+=fold*.52*gauss((z-91)/6)+.23*np.sin(1.93*z+.32*x+.37*y)*gauss((z-93)/6)
+        disp+=.97-1.02*smooth((z-belt+18)/5)
     p=v+n*disp[:,None]
     pants,back=shell(w,'Denim' if w.main else 'Trousers',p,f,d,bottom,.18)
     return front,back

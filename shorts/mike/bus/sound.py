@@ -162,12 +162,12 @@ def events():
     hit(0, 0.7)
     for a, b in [
         ("hook", "button"),
-        ("engine", "glasses"),
         ("hero", "hero"),
         ("brace", "support"),
         ("case", "verge"),
     ]:
         flames(SHOTS[a][0], SHOTS[b][1])
+    flames(when(4, "flames"), SHOTS["glasses"][1])
     for name in ["fall", "door", "fumes", "brace", "low", "find", "case"]:
         cue(SHOTS[name][0], name in ("brace", "low", "find"))
     for n, k in [(5, "buckle"), (8, "clicks"), (10, "handle"), (12, "nine")]:
@@ -188,7 +188,7 @@ def events():
         )
     for a, b in [
         (when(4, "friday"), when(5, "he punches")),
-        (when(12, "get"), when(13, "another day")),
+        (when(12, "get"), SHOTS["porch"][0]),
     ]:
         t = axis(b - a)
         for side in [-0.9, 0.9]:
@@ -200,7 +200,34 @@ def events():
         0.078,
     )
     impact = when(4, "slams")
+    # Tire wash pans past the lens. Low, resonant body drag outlasts the glass.
+    wash = axis(SHOTS["wheel"][1] - SHOTS["wheel"][0])
+    put(
+        when(4, "riding"),
+        (noise(wash, 130, 920) + 0.39 * noise(wash, 1900, 9000)) * env(wash, 0.23, 0.22),
+        0.071,
+        -0.48,
+    )
+    creak(when(4, "curve"), 0.71)
+    creak(when(4, "on a wet"), 0.59)
     hit(impact, 1.46)
+    drag = axis(when(4, "flames") - impact)
+    q = drag / drag[-1]
+    a = (
+        (
+            noise(drag, 58, 379)
+            + 0.45 * noise(drag, 1343, 3498)
+            + 0.66 * osc(drag, 116 - 38 * q + osc(drag, 13))
+        )
+        * env(drag, 0.022, 0.33)
+        * (1 - q) ** 0.6
+    )
+    put(impact, a * (1 - q), 0.105, -0.81)
+    put(impact, a * q, 0.17, 0.84)
+    hit(when(4, "flames") - 0.21, 0.42)
+    creak(when(4, "flames") - 0.17, 0.37)
+    puff = axis(0.81)
+    put(when(10, "and push"), noise(puff, 690, 7027) * env(puff, 0.097, 0.54), 0.038, -0.63)
     for j in range(124):
         t = axis(0.24)
         f = rng.uniform(1387, 8486)
@@ -223,14 +250,14 @@ def events():
             0.116,
         )
     hit(when(10, "push"), 0.41)
-    t = axis(when(13, "another day") - when(12, "upwind"))
+    t = axis(SHOTS["porch"][0] - when(12, "upwind"))
     put(
         when(12, "upwind"),
         np.sin(2 * np.pi * np.cumsum(617 + 157 * osc(t, 0.51)) / R) * env(t, 0.69, 1.25),
         0.015,
         0.49,
     )
-    for n in ("verge", "porch"):
+    for n in ("aid", "verge", "porch", "chase"):
         for i in range(5):
             t = axis(0.145)
             put(
@@ -240,7 +267,27 @@ def events():
                 (-1) ** i * 0.23,
             )
     t = axis(0.79)
-    put(when(13, "mike"), noise(t, 185, 1380) * env(t, 0.21, 0.53), 0.024)
+    put(mix_shot("catch", 0.04), noise(t, 185, 1380) * env(t, 0.21, 0.53), 0.024)
+    for i, f in enumerate((493.88, 554.37, 659.26, 880, 1108.73)):
+        a = mix_shot("react", 0.28) + i * 0.236
+        t = axis(END - a)
+        put(
+            a,
+            (osc(t, f) + 0.28 * osc(t, 2 * f + 0.38)) * env(t, 0.012, 0.73) * np.exp(-1.38 * t),
+            0.068,
+            0.39 * (-1) ** i,
+            music,
+        )
+    for i, f in enumerate((164.81, 246.94, 329.63, 415.3, 493.88, 659.26)):
+        a = mix_shot("catch", 0.32) + i * 0.052
+        t = axis(END - a)
+        put(
+            a,
+            (osc(t, f) + 0.58 * osc(t, f + 0.44)) * env(t, 0.14, 1.16) * np.exp(-0.48 * t),
+            0.069,
+            0.29 * (-1) ** i,
+            music,
+        )
 
 
 def mix_shot(n, f):
@@ -262,7 +309,7 @@ def master():
     music[:] *= target * 10 ** (-26 / 20) / np.std(music)
     result += music
     result[:] = np.tanh(1.43 * result)
-    (W / "mix.f32").write_bytes(result.astype("<f4").tobytes())
+    (W / "mix2.f32").write_bytes(result.astype("<f4").tobytes())
     cmd = [
         "ffmpeg",
         "-threads",
@@ -277,7 +324,7 @@ def master():
         "-ac",
         "2",
         "-i",
-        str(W / "mix.f32"),
+        str(W / "mix2.f32"),
         "-af",
     ]
     effect = "loudnorm=I=-14:TP=-2.0:LRA=9:print_format=json"
@@ -290,7 +337,7 @@ def master():
     effect += ":measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true".format(
         **data
     )
-    print(run(effect, ["-ar", "48000", str(W / "mix.wav")]))
+    print(run(effect, ["-ar", "48000", str(W / "mix2.wav")]))
 
 
 if __name__ == "__main__":

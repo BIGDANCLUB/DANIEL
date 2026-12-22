@@ -55,7 +55,8 @@ def provisional():
         t = 0
         a = []
         for w, k in zip(ws, weights):
-            if i == 3 and w == 'flames': t+=SLIDE_PAUSE
+            if i == 3 and w == "flames":
+                t += SLIDE_PAUSE
             a.append((w, t, t + d * k))
             t += d * k
         marks.append(a)
@@ -70,7 +71,10 @@ CUTS = [
     ("plunge", 2, "let"),
     ("circus", 3, "the"),
     ("curve", 4, "friday"),
-    ("wheel",4,"riding"),("inside", 4, "when"),("roll", 4, "on a wet"),("engine", 4, "down"),
+    ("wheel", 4, "riding"),
+    ("inside", 4, "when"),
+    ("roll", 4, "on a wet"),
+    ("engine", 4, "down"),
     ("fall", 5, "he punches"),
     ("door", 5, "he crawls"),
     ("fumes", 5, "so"),
@@ -85,13 +89,17 @@ CUTS = [
     ("turn", 10, "most"),
     ("handle", 10, "wall"),
     ("escape", 10, "push"),
-    ("window",11,"if"),
+    ("window", 11, "if"),
     ("support", 11, "and have"),
     ("case", 12, "leave"),
-    ("aid",12,"get"),("verge",12,"upwind"),
+    ("aid", 12, "get"),
+    ("verge", 12, "upwind"),
     ("call", 12, "and call"),
     ("porch", 13, "another day"),
-    ("react",13,"another day"),("chase",13,"another day"),("catch",13,"another disaster"),("hug",13,"always"),
+    ("react", 13, "another day"),
+    ("chase", 13, "another day"),
+    ("catch", 13, "another disaster"),
+    ("hug", 13, "always"),
 ]
 
 
@@ -113,8 +121,8 @@ def load():
     END = DATA["duration"]
     starts = [when(n, k) for _, n, k in CUTS] + [END]
     starts[0] = 0
-    for i,lead in enumerate((.895,.49,.166)):
-        starts[-6+i]-=lead*GAPS[11]
+    for i, lead in enumerate((0.895, 0.49, 0.166)):
+        starts[-6 + i] -= lead * GAPS[11]
     SHOTS = {nm: (a, b) for (nm, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0
 

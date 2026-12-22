@@ -40,13 +40,27 @@ def dental(w):
     ball('Palate',w.O+([0,1.45,-6.82] if w.fem else [0,1.92,-7.11]),[3.02,.83,2.08] if w.fem else [3.55,1.18,3.72],m,'Head',24)
 def crowns(w,key,p):
     off=np.zeros_like(p)
-    if key not in ('Shout','OpenMouth','Pain','Smile'):return off
+    if key not in ('Shout','OpenMouth','Pain','Smile','JoyTears'):return off
     b=w.bottom
-    y,z={'Shout':(.75,-2.04),'OpenMouth':(.81,-1.96),'Pain':(.02,-.035),'Smile':(.05,-.50)}[key]
+    y,z={'Shout':(.75,-2.04),'OpenMouth':(.81,-1.96),'Pain':(.02,-.035),'Smile':(.14,-.65),'JoyTears':(.18,-.35)}[key]
     off[b,2]=z
     off[b,1]=y
     off[~b,2]=.011 if key=='Pain' else .067 if key=='Smile' else .014
-    if key=='Smile':off[~b,1]=.11
+    if key in ('Smile','JoyTears'):
+        # Restore incisal width along the lower row of rings. Blend neighbouring
+        # crowns along one shallow arch with a soft bevel and narrow contacts.
+        q=p[~b].reshape(10,11,20,3).copy()
+        rings=q.mean(2,keepdims=True)
+        center=q[:,5:6].mean(2,keepdims=True)
+        left=q[:,5:6]-center
+        q[:,:5]=rings[:,:5]+left*np.array([.86,.97,1.005,1.015,1.01])[None,:,None,None]
+        level=(-6.64 if w.fem else -7.04)+w.O[2]
+        if key=='JoyTears':level+=.052
+        front=level+(.064 if key=="JoyTears" else .027)*q[:,:1,:,0]**2
+        new=np.array([0,.039,.124,.228,.35])[None,:,None]
+        q[:,:5,:,2]=front+new
+        q[:,:, :,1]+=.073 if key=='Smile' else .16
+        off[~b]=q.reshape(-1,3)-p[~b]
     if key=='OpenMouth':off[~b,2]-=.157 if w.fem else .208
     if key=='Shout':off[~b,2]-=.049 if w.fem else .144
     return off

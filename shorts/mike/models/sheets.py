@@ -41,13 +41,27 @@ def poses(test=False):
         items.append((path,a.upper()))
         for o in set(bpy.context.scene.objects)-old:bpy.data.objects.remove(o,do_unlink=True)
     tile(items,3,TMP/'posegrid.jpg' if test else OUT/'poses.jpg',360 if test else 650,360 if test else 650)
+def joy_steps():
+    reset();r=load('emily');cam=studio()
+    result=[]
+    for amount,angle in [(.33,0),(.67,0),(1,0),(1,27)]:
+        path=TMP/'emilyJoyTears.jpg'
+        if amount!=1 or angle:
+            expression(r,JoyTears=amount)
+            view(cam,1.589,.293,angle,y=-.085)
+            path=TMP/f'joy_{amount}_{angle}.jpg'
+            render(path,496,496,4)
+        tag=f'JoyTears  {amount:.2f}'+(f'   {angle}°' if angle else '')
+        result.append((path,tag))
+    return result
+
 def looks():
     from checks import render_looks
     items=[]
     for n in ['mike','emily']:
         render_looks(n)
         for a in presets:items.append((TMP/f'{n}{a}.jpg',a))
-    tile(items,4,OUT/'expressions.jpg',496,496)
+    tile(items+joy_steps(),4,OUT/'expressions.jpg',496,496)
 if __name__=='__main__':
     for m in sys.argv[1:]:
         if m=='looks':looks()

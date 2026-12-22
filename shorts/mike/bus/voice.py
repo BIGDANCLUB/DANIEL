@@ -198,11 +198,11 @@ def master(paths):
         m = align(z, words(l))
         a = [(w, s / 100, e / 100) for w, s, e in m]
         a[-1] = (a[-1][0], a[-1][1], len(z) / R)
-        if len(marks)==3:
-            j=index(4,"flames")
-            k=round((a[j-1][2]+a[j][1])*R/2)
-            z=np.r_[z[:k],np.zeros(round(R*SLIDE_PAUSE)),z[k:]]
-            a[j:]=[(w,s+SLIDE_PAUSE,e+SLIDE_PAUSE) for w,s,e in a[j:]]
+        if len(marks) == 3:
+            j = index(4, "flames")
+            k = round((a[j - 1][2] + a[j][1]) * R / 2)
+            z = np.r_[z[:k], np.zeros(round(R * SLIDE_PAUSE)), z[k:]]
+            a[j:] = [(w, s + SLIDE_PAUSE, e + SLIDE_PAUSE) for w, s, e in a[j:]]
         marks.append(a)
         out[start : start + len(z)] = z
         start += len(z) + round(gap * R)

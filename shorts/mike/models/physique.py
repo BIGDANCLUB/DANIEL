@@ -55,11 +55,11 @@ def shirt(p):
     x,y,z=p.T.copy()
     r=abs(x)
     # Flatten the front plate, sweep up the lower costal edge toward the sternum.
-    e=z-(137.8+2.21*gauss(r/5)-.013*(r-10)**2+.06*r)
+    e=z-(138.14+1.36*gauss(r/5)+.003*(r-10)**2-.018*r)
     k=smooth((-y-7)/8)*smooth((22-r)/4)
     target=-20.37+.021*(r-8.9)**2+1.89*gauss((r-19.7)/3.41)+.041*(z-144)**2
     p[:,1]+=(target-y)*k*.89*smooth((e+2)/4)*smooth((153-z)/6)
-    p[:,1]+=k*(1.18*gauss((e+1.1)/1.4)-.74*gauss((e-1.45)/1.88))*(.46+.54*smooth(r/4))
+    p[:,1]+=k*(1.13*gauss((e+1.1)/1.4)-.65*gauss((e-1.45)/1.88))*(.46+.54*smooth(r/4))
     p[:,1]+=k*.8*gauss(r/1.35)*gauss((z-142)/6.85)
     p[:,1]+=k*.49*gauss((e+3.7)/2)
     border=r-19.6+.28*(z-146)
@@ -80,31 +80,54 @@ def apply(w):
 def tension(v):
     x,y,z=v.T
     r=abs(x)
-    a=np.arctan2(z-136.9,24-r)
-    folds=.27*np.sin(a*27+.26*r+.49)*gauss((z-137)/7.31)*gauss((r-17.9)/5.5)
-    return folds+.16*np.sin(z*2.51-.75*r)*gauss((r-16)/6.2)*gauss((z-131.2)/6.3)
+    # Unequal folds from a few local compression points along the belt.
+    folds=np.zeros_like(x)
+    for h,tilt,curv,center,length,wide,amp in [
+            (110.5,.035,.004,1,14,.88,.42),(113.9,-.23,.015,-9,9,1.08,.46),
+            (115.2,.21,-.008,10,7.1,.74,.36),(119.6,.32,.014,16,6.5,1.15,.24)]:
+        u=x-center
+        d=(z-h-tilt*u-curv*u**2-.46*np.tanh(y/6))/wide
+        folds+=amp*(gauss(d)-.56*gauss((d+.99)*1.2))*gauss(u/length)
+    folds+=.22*gauss((z-113.6+.3*x)/1.14)*gauss((x+15)/6.4)
+    # Axilla tension radiates both into the chest and the sleeve.
+    for j,(slope,reach,width,amp) in enumerate([(-1.02,8,.82,.23),(-.44,11,.76,.25),(.12,10,.67,.21),(.82,7.6,.62,.22),(2.21,5,.63,.18)]):
+        u=21.65-r
+        d=(z-136.65-slope*u-.24*j-.28*np.sign(x))/np.hypot(1,slope)
+        folds+=amp*(gauss(d/width)-.56*gauss((d+.74)/width))*gauss(u/reach)*gauss((z-137)/8.3)
+    return folds
+
+def whiskers(r,z,x):
+    waves=np.zeros_like(r)
+    for level,slope,curve,reach,width,amp in [(90.9,.54,-.013,17,.73,.32),(90.4,.14,.002,13,.57,.30),
+            (90.1,-.37,.008,13,.83,.3),(88,-.68,.012,9,.63,.23)]:
+        d=(z-level-slope*r-curve*r*r-.52*np.sign(x))/width
+        waves+=amp*(gauss(d)-.55*gauss((d+1.32)*.9))*gauss((r-4.7)/reach)
+    return waves*smooth(r/3)*smooth((22-r)/6)
+
+def bend(p,sign):
+    x,y,z=p.T
+    t,h,a,b=arm_frame(p)
+    fac=gauss((t-18.75)/5.3)*smooth((x*sign-19)/5.4)*smooth((z-124)/4)
+    return fac[:,None]*np.stack([sign*(a*.106+1.83*gauss((a-3)/4)),
+           -(2.27*gauss((a+.1)/4.87)*smooth((-y-3.2)/4.6)+.44*smooth((y+1)/4)),np.full_like(a,1.1)],1)
 
 def corrective(w):
     # Elbow flexion is independent of global and parent rotations.
     from expression import add,array
     o=w.skin
     p=array(o)
-    t,h,a,b=arm_frame(p)
-    x,y,z=p.T
     for sign,side in [(1,'Left'),(-1,'Right')]:
-        v=p.copy()
-        fac=gauss((t-18.75)/5.3)*smooth((x*sign-19)/5.4)*smooth((z-124)/4)
-        v[:,1]-=fac*(2.27*gauss((a+.1)/4.87)*smooth((-y-3.2)/4.6)+.44*smooth((y+1)/4))
-        v[:,0]+=sign*(a*.106+1.83*gauss((a-3)/4))*fac
-        v[:,2]+=1.1*fac
         label='Flex.'+side
-        add(o,label,v)
+        add(o,label,p+bend(p,sign))
         key=o.data.shape_keys.key_blocks[label]
         drv=key.driver_add('value').driver
         var=drv.variables.new();var.name='bend';var.type='TRANSFORMS'
         target=var.targets[0];target.id=w.rig;target.bone_target=side+'ForeArm'
         target.transform_type='ROT_W';target.rotation_mode='QUATERNION';target.transform_space='LOCAL_SPACE'
         drv.expression='min(1,max(0,(1-abs(bend))*2.75))'
+        for obj,orig,arm in w.knit:
+            offset=bend(orig,sign)*smooth((arm[:,None]-.25)/.5)
+            if abs(offset).max()>.001:add(obj,label,array(obj)+offset,w.skin)
 
 def sleeve_weights(p,base):
     r,y,z=p.T.copy(); side=r>0;r=abs(r)
@@ -152,27 +175,42 @@ def relief(kind,r,z,back):
         gate=smooth((r-19)/4)*smooth((z-102)/7)*smooth((149-z)/6)
         return (height+vessel)*gate,1+(tint-1-vessel*.89)*gate
     if kind=='Henley':
-        e=z-(137.8+2.21*g(r/5)-.013*(r-10)**2+.06*r)
+        e=z-(138.14+1.36*g(r/5)+.003*(r-10)**2-.018*r)
         q=r-19.8+.28*(z-146)
         gate=smooth((22-r)/4)
         if not back:
             lower=g((e+.8)/1.09)*gate
             height=(-.31*lower+.4*g((e-1.52)/2.52)*gate-.41*g(r/1.31)*g((z-144)/6.71))
             height-=.59*g(q/1.46)*g((z-146)/6.5)
-            tint-=.23*lower+.21*g(q/1.67)*g((z-146)/7.1)+.20*g(r/1.53)*g((z-141)/4.3)
+            tint-=.13*lower+.21*g(q/1.67)*g((z-146)/7.1)+.20*g(r/1.53)*g((z-141)/4.3)
         else:
             valley=g((r-10-.51*(z-142))/1.95)*g((z-143)/8.5)
             height=.77*g((r-14.3-.38*(z-136))/4.3)*g((z-135)/10.72)-.55*valley-.38*g(r/1.5)*g((z-144)/11)
-            tint-=.22*valley+.15*g(r/2.1)*g((z-144)/11)
-        crease=np.arctan2(z-136.7,23-r)
-        height+=.18*np.sin(20*crease+.23*r)*g((r-16.3)/5.1)*g((z-135.41)/6.48)
+            tint-=.17*valley+.13*g(r/2.1)*g((z-144)/11)+.236*smooth((r-15)/5)*smooth((z-135)/6)
+        # At the underarm the grain compresses along the lines of pull.
+        pleats=tension(np.stack([r,np.full_like(r,10 if back else -10),z],axis=-1).reshape(-1,3)).reshape(r.shape)*g((z-138)/11)
+        for m,offset,amp in [(.45,-.62,.32),(.95,.28,.35),(2.39,-1.07,.31),(-1.28,.38,.22)]:
+            d=(z-136.7-m*(r-20.6)-offset)/np.hypot(1,m)
+            pleats+=amp*(g(d/.74)-.87*g((d-.8)/.53))*g((r-22.8)/6.9)*g((z-139.5)/7.51)
+        # Gathered cloth is brightest on a ridge and darkens in the fold.
+        # The rays get wider as they extend up and out across the deltoid.
+        u=r-20.74
+        for m,dy in [(.52,1.04),(.91,1.49),(1.61,1.61),(3.37,1.24)]:
+            dist=(z-137.8-dy-m*u-.018*u*u)/np.hypot(1,m)
+            spread=.34+.24*smooth(u/7)
+            fold=g((dist-.65)/(spread*1.3))-.96*g(dist/spread)
+            pleats+=.4*fold*g((r-24)/6.8)*g((z-142.65)/6.7)*smooth((u+.4)/2.9)
+        height+=.98*pleats
+        tint+=.95*pleats
         return height,tint
     if kind=='Denim':
-        thigh=g((r-13.9)/6.11)*g((z-77)/17)
-        wrinkles=g((z-54)/6.26)*(1 if back else .54)+.95*g((z-22)/6.16)+.72*g((z-91)/6.11)
+        thigh=g((r-12.36)/6.5)*g((z-77.8)/18.7)
+        wrinkles=g((z-54)/6.26)*(1 if back else .54)+.95*g((z-22)/6.16)
         k=np.sin(2.14*z+.85*r)+.63*np.sin(3.32*z-.52*r)
-        tint+=.47*thigh+.49*g((r-15.7)/5.4)*g((z-56)/7.5)+wrinkles*(.37+.28*k)
-        return .164*wrinkles*k+.84*thigh-.27*g((r-10.18-.08*(z-72))/1.46)*g((z-72)/11),tint
+        tint+=(.15 if back else .97)*thigh+.49*g((r-15.7)/5.4)*g((z-56)/7.5)+wrinkles*(.37+.28*k)
+        if not back:
+            tint+=.97*whiskers(r,z,r)-.15*g((r-4)/6)*g((z-83)/15)
+        return .164*wrinkles*k+(.0 if back else .49)*whiskers(r,z,r)+.84*thigh-.27*g((r-10.18-.08*(z-72))/1.46)*g((z-72)/11),tint
     t=np.arctan2(111-z,abs(12-r)+1.6)
     return .26*np.sin(t*22+.064*r+.002*(z-113)**2)*g((z-101)/17)+.145*np.cos(.76*r-.086*z)*g((z-63)/12),tint
 def atlas(kind):

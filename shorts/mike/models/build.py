@@ -20,7 +20,9 @@ def make(n):
     rig.rig(w)
     if n=='emily':emily.tear_control(w)
     if w.main:expression.actions(w)
-    if n=='emily':oral.lid_colour(w)
+    if n=='emily':
+        oral.lid_colour(w)
+        emily.wet_eyes(w)
     if n=='mike':rescue.controls(w)
     if n=='mike':
         import correction

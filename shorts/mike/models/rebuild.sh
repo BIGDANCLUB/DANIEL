@@ -22,6 +22,7 @@ if [[ ${1:-} == --checks ]]; then
   python fit.py
   python girth.py
   python arms.py
+  python cloth_check.py
   python haircheck.py emily loose
   python haircheck.py mike emily
   python tone.py

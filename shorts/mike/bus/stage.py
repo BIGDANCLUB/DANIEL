@@ -1,8 +1,8 @@
 from script import *
 import os
 
-THREADS=4 if (W.parent/"models/done.flag").is_file() else 2
-os.environ['OMP_NUM_THREADS']=str(THREADS)
+THREADS = 4 if (W.parent / "models/done.flag").is_file() else 2
+os.environ["OMP_NUM_THREADS"] = str(THREADS)
 if hasattr(os, "sched_setaffinity"):
     os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[:THREADS])
 import bpy, bmesh, math, random, time, cv2, numpy as np
@@ -240,9 +240,11 @@ def render(path):
     return time.perf_counter() - t
 
 
-def draft_lighting():
+def draft_lighting(actors_only=False):
     """Low-noise Cycles preview shader, world-space sky, key and fire rim."""
     for m in list(bpy.data.materials):
+        if actors_only and m in mats.values():
+            continue
         if not m.node_tree:
             continue
         nt = m.node_tree
@@ -257,7 +259,9 @@ def draft_lighting():
             continue
         if not out.inputs[0].links or out.inputs[0].links[0].from_node != bs:
             continue
-        if bs.inputs["Alpha"].is_linked or bs.inputs["Alpha"].default_value < 0.99:
+        if (bs.inputs["Alpha"].is_linked and "Rescue" not in nt.nodes) or bs.inputs[
+            "Alpha"
+        ].default_value < 0.99:
             continue
         normal = node(m, "NewGeometry")
         key = node(m, "VectorMath")
@@ -268,8 +272,8 @@ def draft_lighting():
         a, b = ramp.color_ramp.elements
         a.position = 0
         b.position = 1
-        a.color = (0.11, 0.16, 0.25, 1)
-        b.color = (1.38, 1.24, 1.17, 1)
+        a.color = (0.138, 0.202, 0.306, 1) if actors_only else (0.11, 0.16, 0.25, 1)
+        b.color = (1.36, 1.25, 1.18, 1)
         wire(m, key, ramp, "Value", 0)
         rim = node(m, "VectorMath")
         rim.operation = "DOT_PRODUCT"
@@ -298,6 +302,6 @@ def draft_lighting():
 def diagram_shader():
     # Direct normal-based shading, including glowing trim. Supersample the edges.
     for m in bpy.data.materials:
-        if m.node_tree and (bs:=m.node_tree.nodes.get('Principled BSDF')):
-            bs.inputs["Emission Strength"].default_value=0
+        if m.node_tree and (bs := m.node_tree.nodes.get("Principled BSDF")):
+            bs.inputs["Emission Strength"].default_value = 0
     draft_lighting()

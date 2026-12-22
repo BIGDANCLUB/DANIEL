@@ -37,7 +37,20 @@ class Scalp:
         t=np.linspace(0,1,40)[:,None]
         edge=self.edge(a)+.005+.016*np.sin(a*23)+.017*np.cos(a*43)
         p=self.on(a,edge+(pi/2-edge)*t,.142-.205*gauss(t/.024))
-        o=grid('Pigmented scalp',p+self.w.O,mat('Hair roots',color,.76),sub=1)
+        m=mat('Hair roots',color,.76)
+        if self.w.name=='emily':
+            # Fade the pigmented area below the first row of real hair.
+            front=smooth((np.cos(a)-.25)/.6)
+            edge=self.edge(a)+.014+.006*np.cos(16*a)
+            b=edge+(pi/2-edge)*t
+            p=self.on(a,b,.115-.15*gauss(t/.041))
+        o=grid('Pigmented scalp',p+self.w.O,m,sub=1)
+        if self.w.name=='emily':
+            coverage=smooth(t/(.128*front+.02))
+            attrib(o.data,'Scalp coverage','FLOAT','POINT','value',coverage.ravel())
+            nt=m.node_tree
+            mask=nt.nodes.new('ShaderNodeAttribute');mask.attribute_name='Scalp coverage'
+            nt.links.new(mask.outputs['Fac'],nt.nodes['Principled BSDF'].inputs['Alpha'])
         return o
     def clear(self,q):
         v=q-self.C
@@ -558,6 +571,8 @@ def make(w,light=False):
     colors=palette(w)
     sc.cap(colors[0])
     pos,rad,col,counts,rest,indices=(grow if w.main else passengers)(sc,colors)
+    if w.name=='emily':
+        soften_hairline(sc,colors,pos,rad,col,rest,indices)
     material=shader(w,colors)
     for stride in ([1,4] if light and w.main else [1]):
         label='Hair' if stride==1 else 'Hair.preview'
@@ -665,3 +680,41 @@ def passengers(sc,colors):
                     .1+(.38+.56*smooth(b))*np.sin(t*2.66)*rng.uniform(.7,1.42,(n,1)))
             emit(p,.034)
     return pos,rad,col,None,None,None
+
+def soften_hairline(sc,palette,pos,rad,col,rest,indices):
+    # Only the roots of the fringe move with the scalp. Keep the original
+    # numbered guides so existing shots retain their hand-set hair motion.
+    rng=np.random.default_rng(622)
+    tree=cKDTree(rest)
+    def emit(p,diameter,tone):
+        n,count=p.shape[:2]
+        u=np.linspace(0,1,count)[None,:]
+        indices.append(np.broadcast_to(tree.query(p[:,0])[1][:,None],(n,count)))
+        pos.append(p)
+        rad.append(diameter*rng.uniform(.77,1.26,(n,1))*(1-.94*smooth((u-.44)/.57)))
+        variation=rng.uniform(.61,1.25,(n,1,1))
+        c=palette[0]+(palette[1]-palette[0])*smooth(u[...,None]/.48)*tone
+        col.append(c*variation*np.array([1.65,1.52,1.31]))
+    # Fine hairs at varied heights, arcing away from a lateral part.
+    n=1456
+    t=np.linspace(0,1,15)[None,:]
+    a=rng.uniform(-.79,.77,(n,1))
+    start=sc.edge(a)+rng.normal(-.009,.032,(n,1))+.006*np.sin(a*18)-.028*gauss((a-.09)/.21)
+    direction=np.where(a<.314,-1,1)
+    length=rng.uniform(.065,.36,(n,1))
+    az=a+direction*length*(.44*t+.56*t**2)
+    lat=start+(.078+length*.61)*t+.054*np.sin(np.pi*t)
+    depth=-.054+(.21+length*.87)*np.sin(t*2.27)
+    p=sc.on(az,lat,depth)
+    emit(p,.0047,.92)
+    # A second, recessed lock crosses the shadow behind the quiff in 3/4 view.
+    n=1168
+    t=np.linspace(0,1,24)[None,:]
+    u=rng.random((n,1))
+    anchors=np.array([[-2.28,1.36,8.44],[-4.73,1.17,7.53],[-6.38,2.14,5.79],
+                      [-7.24,3.66,3.81],[-7.99,4.63,1.49],[-9.02,5.5,-.43],[-10.38,6.45,-2.79]])
+    p=spline(anchors,24)[None,:,:]+(u-.5)[:,:,None]*[-1.68,3.37,1.04]
+    p+=rng.normal(0,.128,(n,1,3))+.084*np.sin(25*u+9*t)[...,None]
+    p[:,0]=sc.on(-.31-.2*u[:,0],.946+.16*u[:,0],-.041)
+    p=sc.clear(p)
+    emit(p,.0093,1.06)

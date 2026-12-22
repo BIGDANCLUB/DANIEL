@@ -135,12 +135,16 @@ def captions(frame, t, n, u):
             ]
             d.polygon(pts, R, outline=K, width=6)
     if n == "turn":
-        txt("ROOF HATCH" if u < 0.52 else "EXIT", 393, 75, Y, 8)
-        if u > 0.64:
-            d.line([(462, 447), (132, 725), (113, 979)], fill=Y, width=10)
+        if u < 0.64:
+            txt("ROOF HATCH", 333, 75, Y, 8)
+        else:
+            txt("EXIT", 978, 81, Y, 8, x=309)
+            d.line([(185, 978), (111, 978)], fill=K, width=21)
+            d.line([(185, 978), (111, 978)], fill=Y, width=10)
+            d.ellipse((103, 969, 121, 987), fill=Y)
     if n == "stat":
-        txt("−77%", 334, 234, Y, 14)
-        txt("estimated risk of death in a rollover (NHTSA)", 460, 43, F, 6)
+        txt("−77%", 300, 234, Y, 14)
+        txt("estimated risk of death in a rollover (NHTSA)", 414, 43, F, 6)
     if n == "case":
         mark(541, 896, True, 164)
     if n == "verge":
@@ -151,16 +155,40 @@ def captions(frame, t, n, u):
     y = {
         "section": 0.848,
         "plunge": 0.848,
-        "hook": 0.79,
-        "brace": 0.806,
-        "fasten": 0.81,
-        "hero": 0.844,
-        "door": 0.8,
-        "handle": 0.793,
-        "verge": 0.831,
-        "low": 0.893,
-        "hug": 0.636 if t >= when(13, "comes") else 0.824,
-    }.get(n, 0.724)
+        "turn": 0.836,
+        "hook": 0.865,
+        "button": 0.836,
+        "circus": 0.859,
+        "curve": 0.83,
+        "wheel": 0.833,
+        "inside": 0.84,
+        "roll": 0.832,
+        "engine": 0.83,
+        "fall": 0.867,
+        "brace": 0.851,
+        "release": 0.855,
+        "fasten": 0.136,
+        "hero": 0.899,
+        "stat": 0.919,
+        "door": 0.865,
+        "handle": 0.866,
+        "escape": 0.873,
+        "verge": 0.842,
+        "aid": 0.878,
+        "low": 0.919,
+        "find": 0.846,
+        "window": 0.823,
+        "support": 0.854,
+        "glasses": 0.838,
+        "case": 0.847,
+        "fumes": 0.873,
+        "call": 0.915,
+        "porch": 0.849,
+        "react": 0.846,
+        "chase": 0.855,
+        "catch": 0.706,
+        "hug": 0.899,
+    }.get(n, 0.79)
     for start, end, s, c in reversed(CAPS):
         if start <= t or t == 0 and start == CAPS[0][0]:
             if t < end + 0.157:
@@ -186,9 +214,22 @@ def captions(frame, t, n, u):
 
 
 def fx(raw, t, n, u, draft):
+    if n in ("section", "plunge", "turn"):
+        return cv2.bilateralFilter(raw, 5, 33, 2)
     if draft:
+        if n in ("aid", "verge"):
+            blurred = cv2.GaussianBlur(raw, (0, 0), 0.964)
+            filtered = cv2.bilateralFilter(blurred, 11, 53, 4)
+            raw = cv2.addWeighted(filtered, 1.23, cv2.GaussianBlur(filtered, (0, 0), 2.94), -0.23, 0)
         a = cv2.medianBlur(raw, 3)
         if n in (
+            "react",
+            "chase",
+            "catch",
+            "aid",
+            "wheel",
+            "inside",
+            "call",
             "porch",
             "hug",
             "verge",
@@ -211,17 +252,23 @@ def fx(raw, t, n, u, draft):
         a = cv2.bilateralFilter(a, 7, 47, 3)
         raw = cv2.addWeighted(a, 1.26, cv2.GaussianBlur(a, (7, 7), 2.1), -0.26, 0)
     else:
-        raw = cv2.bilateralFilter(raw, 5, 31, 2.7)
+        raw = cv2.addWeighted(raw, 1.27, cv2.GaussianBlur(raw, (5, 5), 1.22), -0.27, 0)
     a = raw.astype("f")
     h, w = a.shape[:2]
     sc = w / 360
     yy, xx = np.mgrid[-1 : 1 : h * 1j, -1 : 1 : w * 1j].astype("f")
     a *= (1 - 0.127 * xx**2 - 0.104 * yy**2)[:, :, None]
-    if n in ("curve", "engine", "roll", "verge", "call"):
+    if n in ("curve", "engine", "roll", "wheel", "verge", "aid", "call", "escape") or (
+        n == "handle" and t > when(10, "handle")
+    ):
         rng = np.random.default_rng(round(t * 240))
         drops = np.zeros((h, w), np.uint8)
         for x, y, k in rng.random((530, 3)):
             X, Y1 = int(x * w), int(y * h)
+            if n == "handle" and (x > 0.5 or y < 0.29 or y > 0.78):
+                continue
+            if n == "call" and y > 0.28:
+                continue
             length = round((3 + 20 * k**4) * sc)
             cv2.line(
                 drops,
@@ -232,7 +279,7 @@ def fx(raw, t, n, u, draft):
                 cv2.LINE_AA,
             )
         a += drops[:, :, None] * np.array([0.65, 0.88, 1], np.float32)
-        if n in ("verge", "engine"):
+        if n in ("verge", "aid") or (n == "engine" and t >= when(4, "flames")):
             sparks = np.zeros((h, w, 3), "f")
             for x, y, k in rng.random((136, 3)):
                 px, py = int(w * (0.2 + x * 0.52 - 0.14 * y)), int(h * (0.557 - 0.373 * y))
@@ -245,27 +292,88 @@ def fx(raw, t, n, u, draft):
                     cv2.LINE_AA,
                 )
             a += sparks + cv2.GaussianBlur(sparks, (0, 0), 2 * sc)
-        if n == "roll":
+        if n in ("roll", "engine", "curve", "wheel"):
+            # A short shutter streak with a sharp core. Nothing crosses an edit point.
+            strength = {
+                "curve": 0.23 + 0.19 * u,
+                "wheel": 0.47,
+                "roll": 0.41 * min(1, u * u * 1.7),
+                "engine": 0.47 * max(0, 1 - u * 2.04),
+            }[n]
+            size = round(sc * strength * 19) * 2 + 1
+            streak = np.zeros((size, size), np.float32)
+            end = size - 1
+            cv2.line(
+                streak,
+                (0, int(end * (0.18 if n == "roll" else 0.43))),
+                (end, int(end * (0.82 if n == "roll" else 0.57))),
+                1.0,
+                1,
+            )
+            a = cv2.addWeighted(
+                a, 1 - strength, cv2.filter2D(a, -1, streak / streak.sum()), strength, 0
+            )
+        if n == "wheel":
+            spray = np.zeros_like(a)
+            for f, g, k in rng.random((624, 3)):
+                x1 = int((0.308 + 0.8 * f) * w)
+                y1 = int((0.692 - 0.365 * g * f + 0.12 * f * f) * h)
+                cv2.line(
+                    spray,
+                    (x1, y1),
+                    (x1 + round(15 * k * sc), y1 - round((g - 0.43) * 19 * k * sc)),
+                    (71 * k, 126 * k, 184 * k),
+                    max(1, int(sc)),
+                )
+            a += 0.63 * spray + 0.42 * cv2.GaussianBlur(spray, (0, 0), 3 * sc)
+        if n in ("roll", "engine"):
             d = t - when(4, "slams")
-            if -0.11 < d < 1.01:
+            if -0.056 < d < when(4, "flames") - when(4, "slams") - 0.09:
                 hot = np.zeros_like(raw)
+                # Fragments move ballistically. Vary their length with the turning face.
+                direction = -1 if n == "roll" else 1
+                burst = min(1, max(0, d + 0.06) * 1.6)
+                origin = 0.236 if n == "roll" else 0.64 - 0.33 * burst
+                glass = np.zeros_like(raw)
+                stream = np.random.default_rng(518)
+                for phase, velocity, lift, twist in stream.random((92, 4)):
+                    age = (d - phase * 0.83) % 0.73
+                    px = (origin + direction * (velocity - 0.41) * age * 1.59) * w
+                    py = (0.635 + 0.18 * age - lift * age * 0.91 + age * age * 0.99) * h
+                    angle = twist * 5 + age * (3 + phase * 11)
+                    dx = math.sin(angle) * sc * 5
+                    dy = math.cos(angle) * sc * 5
+                    corners = np.array(
+                        [(px + dx, py + dy), (px - dx, py - dy), (px - dy * twist, py + dx * twist)],
+                        np.int32,
+                    )
+                    cv2.fillConvexPoly(glass, corners, (93, 165, 205))
+                a += (
+                    glass
+                    * (0.45 + 0.42 * math.cos(d * 15) ** 2)
+                    * min(1, (when(4, "flames") - t) * 1.37)
+                )
                 for x, y, k in rng.random((128, 3)):
                     v = x**2
-                    X, Y1 = int(w * (0.311 - 0.37 * v)), int(h * (0.661 - y * 0.26 * v + 0.085 * v * v))
+                    X, Y1 = (
+                        int(w * (origin + direction * (0.42 * v + 0.092 * math.sin(29 * t)))),
+                        int(h * (0.661 - y * 0.26 * v + 0.085 * v * v)),
+                    )
                     cv2.line(
                         hot,
                         (X, Y1),
-                        (X - int(27 * k * sc), Y1 + int((0.52 - y) * 28 * k * sc)),
+                        (
+                            X + (-1 if n == "roll" else 1) * int(33 * k * sc),
+                            Y1 + int((0.52 - y) * 28 * k * sc),
+                        ),
                         (255, int(112 + 120 * k), 58),
                         max(1, int(sc)),
                         cv2.LINE_AA,
                     )
-                a += hot * min(1, (1.01 - d) * 2)
-                a += cv2.GaussianBlur(hot, (0, 0), 3 * sc) * 1.1
+                a += hot * min(1, (when(4, "flames") - t) * 1.37)
+                a += cv2.GaussianBlur(hot, (0, 0), 3 * sc) * min(1, (when(4, "flames") - t) * 1.37)
     if n == "glasses":
         a *= min(1, max(0, (1 - u) * 2.14))
-    if n in ("section", "plunge", "turn"):
-        a *= np.array([0.77, 0.89, 1.01], "f")
     if n in (
         "hook",
         "hero",
@@ -283,9 +391,29 @@ def fx(raw, t, n, u, draft):
         "support",
     ):
         a *= np.array([1.11, 1.038, 0.99], "f") if draft else np.array([1.01, 0.994, 0.99], "f")
-    bloom = np.maximum(a - 169, 0)
+    if n == "inside":
+        a *= 1 if int(u * 12) not in (3, 6, 7, 10) else 0.59
+    if n == "hero" and draft:
+        a[:, :, 0] *= 1 + 0.155 * np.maximum(0.7 - xx, 0) * (
+            0.64 + 0.28 * math.sin(t * 17) + 0.18 * math.sin(t * 31)
+        )
+    if n in ("curve", "wheel", "roll", "engine", "aid", "verge", "call") and draft:
+        a *= 1.24
+    if not draft and n in ("hero", "button", "hook", "porch", "call"):
+        strength = {"hero": 0.31, "button": 0.21, "hook": 0.135, "porch": 0.15, "call": 0.17}[n]
+        a *= 1 - strength * np.clip(1 - a / 256, 0, 1)
+        if n in ("hook", "button"):
+            # Keep the illuminated switch distinct from the nickel plate.
+            red = np.clip((a[:, :, 0] - a[:, :, 1] - 54) / 39, 0, 1) * np.clip(
+                (21 - np.abs(a[:, :, 1] - a[:, :, 2])) / 12, 0, 1
+            )
+            a[:, :, 1:] *= 1 - 0.47 * red[:, :, None]
+    if not draft and n == "inside":
+        a *= 1 + 0.36 * np.clip(1 - a / 245, 0, 1)
+    a = 1.05 * a - 6
+    bloom = np.maximum(a - 202, 0)
     sm = cv2.resize(bloom, (180, 320), interpolation=cv2.INTER_AREA)
-    gl = 0.34 * cv2.GaussianBlur(sm, (0, 0), 3) + 0.45 * cv2.GaussianBlur(sm, (0, 0), 12)
+    gl = 0.18 * cv2.GaussianBlur(sm, (0, 0), 3) + 0.115 * cv2.GaussianBlur(sm, (0, 0), 12)
     a += cv2.resize(gl, (w, h)) * (1 - a / 330)
     return np.uint8(np.clip(a, 0, 255))
 

@@ -131,3 +131,16 @@ def tear_control(w):
                 v=d.variables.new();v.name='tear';v.type='SINGLE_PROP'
                 v.targets[0].id=w.rig;v.targets[0].data_path='["Tear"]'
                 d.expression='1-tear'
+
+def wet_eyes(w):
+    """Expose the moist lower lash line as JoyTears rises, independently of Tear."""
+    material=w.parts['Waterline'].data.materials[0]
+    p=material.node_tree.nodes['Principled BSDF']
+    for socket,fn in [('Coat Weight','joy'),('Roughness','.23-.17*joy'),('Emission Strength','.6*joy')]:
+        d=p.inputs[socket].driver_add('default_value').driver
+        v=d.variables.new();v.name='joy';v.type='SINGLE_PROP'
+        v.targets[0].id=w.skin
+        v.targets[0].data_path='data.shape_keys.key_blocks["JoyTears"].value'
+        d.expression=fn
+    param(material,'Coat Roughness',.062)
+    param(material,'Emission Color',(.52,.47,.41,1))

@@ -43,7 +43,9 @@ bpy.context.view_layer.update()
 
 `rotate(rig, "Head", xyz_rotation(x=3, z=12))` の角度は度。親の姿勢から、アーマチュアの静止時の座標軸を基準に回す。指は `pose.py` の `curl(rig, "Left", 30)` でまとめて曲げられる。左右の手首を相手に合わせる 2 人用の抱擁には `embrace(m, e)` を使う。腕の届く範囲で手首の目標、ひじを向ける点、指の方向、手のひらの法線を `reach` に渡している。実際の床へ合わせる例は `scene.py` の `hug` にある。
 
-Mike の上腕の補正は `Skin` の末尾に追加した `Flex.Left` と `Flex.Right`。左右の `ForeArm` の親に対する回転に応じてドライバーが動かす。前腕のひねりも回転量に含む。手動でキーフレームを打つ必要はない。
+Mike の上腕の補正は `Skin` の末尾に追加した `Flex.Left` と `Flex.Right`。左右の `ForeArm` の親に対する回転に応じてドライバーが動かす。前腕のひねりも回転量に含む。上腕だけでなく、シャツ本体 `Henley` と袖口の縁取りも連動する。手動でキーフレームを打つ必要はない。
+
+シャツは肩と袖を一続きにした。首に沿う約2 cm のリブと前立ての上ボタンは開いた状態で固定している。ワッフル織り、ラグランの縫い目、ジーンズの色落ちは衣装の座標に固定されている。今回の更新で既存の骨・部品・キーの名前は維持したが、シャツの頂点配列は変わっている。すでにアペンドしたモデルは保存済みの複製なので、新しい衣装や表情を使うには更新版のコレクションを読み込む。
 
 ### 表情と救出後の切替
 
@@ -56,6 +58,21 @@ bpy.context.view_layer.update()
 ```
 
 Mike の顔と服のすす、薄い汗のつや、シャツの小さな裂け目が同時に出る。`False` で通常に戻る。左手首の赤いヘアゴムと右手首の黒い時計は常時表示する。
+
+#### Emily が気づいて涙ぐむ場面
+
+Emily の `Skin` にだけ `JoyTears` を加えた。値を上げると目が大きく開き、眉頭が寄りながら上がる。下まぶたのふちが光り、口が少し開いて笑い始める。自然に笑顔へ移すには `JoyTears` を下げながら `Smile` を上げる。次の例は読み込んだ直後の Emily を使用する。
+
+```python
+e = bpy.data.objects["emily"]
+face = part(e, "Skin").data.shape_keys.key_blocks
+for frame, joy, smile in [(1, 0, 0), (10, 0.67, 0), (17, 1, 0), (30, 0, 0.7)]:
+    for name, amount in [("JoyTears", joy), ("Smile", smile)]:
+        face[name].value = amount
+        face[name].keyframe_insert(data_path="value", frame=frame)
+```
+
+[表情一覧](../../../_work/mike/models/expressions.jpg) の最下段は `JoyTears` の正面 0.33、0.67、1 と、斜め 27 度での 1。検査用スクリプトでは `gallery.expression(e, JoyTears=1)` で呼び出せる。この関数は指定のない表情をゼロに戻す。
 
 Emily の目尻の涙は `e["Tear"]` で切り替える。`embrace(m, e)` はオンに、`pose(e, action)` はオフにする。手動で変更したら `e.update_tag()` と `bpy.context.view_layer.update()` を実行する。抱擁時は `CloseEyes` を 1、`Smile` を 0.04 にする。旧ファイルを読み込んだシーンでも `embrace` を使える。
 
@@ -88,8 +105,7 @@ bash shorts/mike/models/rebuild.sh
 - `landmarks.py` と `solve.py` は 3 方向同時の最小二乗と薄板スプライン。`bake.py` は顔の投影と UV 焼き込み。`hair.py` は毛の生成、`haircheck.py` は比較用の色とマスクの独立描画。`build.py` は服、表情、骨を含めて保存する。
 - `gallery.load(name, light=True)` でアペンドし、`gallery.ground(rig)` で最低点を床に合わせられる。`studio.reset()` はシーンを初期化するため、検査スクリプトは独立した Python プロセスで実行する。
 - 最終画像を再現するコマンドは `rebuild.sh` に記載。`turn.py` は 16 方向の Cycles 撮影と各フレームの 3D 深度計算を使う。髪は基本形で固定し、軽量版を使う。
-
-- `physique.py` は体、袖、法線マップと肘の補正、`oral.py` は口腔と閉眼時のまつげを扱う。`girth.py` は衣装込みの水平断面を比較し、`arms.py` は上段に設定画、中段に同じ向きのモデル、下段に屈曲と拡大を並べる。
+- `jersey.py` は Mike のシャツ、`physique.py` は体、法線マップと肘の補正、`oral.py` は口腔と閉眼時のまつげを扱う。`girth.py` は衣装込みの水平断面を比較し、`arms.py` は上段に設定画、中段に同じ向きのモデル、下段に屈曲と拡大を並べる。続く `cloth_check.py` は左右の袖口の径と正面・背中のシャツの色差を [shirt.md](../../../_work/mike/models/shirt.md) に記録する。
 - 既存データと照合する場合は、変更前にこのディレクトリで `python contract.py record` を実行し、作り直した後で `python contract.py` を実行する。既存の関数の引数、骨、部品とキーの名前を照合する。
 - `python scene.py bench` は軽量髪と3サンプルで2人の抱擁を計測する。`python scene.py draft` は同じ構図で1サンプル、カーブとメッシュの追加分割なし、直接照明のみの下書き用。どちらも 720×1280。顔と手を確認するときは `python scene.py final` を使う。
 - `python scene.py draft sequence` は下書き1枚の後でカメラを0.5度ずつ回した2枚を追加し、Cycles のシーンデータを再利用する連続撮影を計測する。

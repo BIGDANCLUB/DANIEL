@@ -16,20 +16,30 @@ def damage(w):
         p,n,_,_=tree.ray_cast(w.O+[x,-15,z],(0,1,0))
         if p is not None:
             r=rng.uniform(.044,.108)
-            ball('Sweat',np.array(p),[r,.85*r,r*rng.uniform(1.3,2.25)],wet,'Head',10)
+            ball('Sweat',np.array(p)-np.array(n)*.31,[r,.85*r,r*rng.uniform(1.3,2.25)],wet,'Head',10)
     for ob in list(bpy.context.scene.objects):
         if ob.name not in ('Skin','Henley','Denim'):continue
         v=array(ob)
         if ob.name=='Skin':
             x,y,z=(v-w.O).T
-            dirt=.72*gauss((x+4)/2.31)*gauss((z+1.9+.52*(x+4))/.88)+.51*gauss((x-3)/2.75)*gauss((z-3.4+.33*x)/1.2)
-            dirt+=.79*gauss((z+3.4-.53*(x-4))/.76)*gauss((x-4)/1.37)
-            dirt+=.66*smooth((-z-14)/10)
+            # Broad low-contrast smears, with a clean eye and lip margin.
+            dirt=.83*gauss((x+4.25)/2.38)*gauss((z+2.1-.51*(x+4.25))/1.09)
+            dirt+=.42*gauss((x+4.12)/2.19)*gauss((z+3.46-.52*(x+4.12))/.49)
+            dirt+=.73*gauss((x-3.74)/2.56)*gauss((z-3.69+.31*(x-3.74))/.91)
+            dirt+=.56*gauss((x-2.41)/2.37)*gauss((z+9.12-.29*x)/1.22)
+            dirt*=smooth((5.4-y)/4)*(.90+.08*np.cos(x*1.51+z*.83))
+            from physique import arm_frame
+            _,h,_,b=arm_frame(v)
+            for i in (0,1,2):
+                line=b+1.33*i-1.9+.33*(h-10)
+                dirt+=(.32-.043*i)*gauss(line/.77)*gauss((h-10-2*np.sign(x))/5.47)*smooth((-v[:,1]-2)/4)
+            for i in (0,1):
+                dirt+=.29*gauss((v[:,2]-97.5+i*1.34+.46*v[:,1])/.82)*gauss((v[:,1]+2)/3.02)*smooth((abs(x)-53)/3.33)
         else:
             x,y,z=v.T
             dirt=.42+.29*np.sin(.31*x+.13*z+.4*y)*np.sin(.34*z+.28*y)
             dirt+=.36*gauss((z-139)/9)*gauss((x-13)/8)
-        dirt*=np.clip(.76+.29*np.cos(3*x+1.5*y)*np.sin(z*3.5)+rng.normal(0,.17,len(v)),0,1.24)
+            dirt*=np.clip(.76+.29*np.cos(3*x+1.5*y)*np.sin(z*3.5)+rng.normal(0,.17,len(v)),0,1.24)
         ob.data.attributes.new('Ash','FLOAT','POINT').data.foreach_set('value',np.minimum(.95,dirt).astype('f'))
         if ob.name=='Henley':
             tear=np.zeros(len(v))
@@ -53,6 +63,12 @@ def damage(w):
         wire(p.inputs[0].links[0].from_socket,mix.inputs[1])
         mix.inputs[2].default_value=(.008,.006,.004,1)
         wire(mix.outputs[0],p.inputs[0])
+        if ob.name=='Skin':
+            # Perspiration is a thin reflective layer. Keep the legacy droplet
+            # objects embedded so their names and animation links are preserved.
+            gain=node('ShaderNodeMath');gain.operation='MULTIPLY';gain.inputs[1].default_value=.16
+            wire(flag.outputs[0],gain.inputs[0]);wire(gain.outputs[0],p.inputs['Coat Weight'])
+            p.inputs['Coat Roughness'].default_value=.265
         if ob.name=='Henley':
             alpha=node('ShaderNodeMath');alpha.operation='LESS_THAN'
             alpha.inputs[1].default_value=.41

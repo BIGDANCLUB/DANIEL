@@ -2,7 +2,7 @@
 # From a checkout with the original CC0 data and portrait references.
 set -euo pipefail
 cd "$(dirname "$0")"
-export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
 out="$(realpath -m ../../../_work/mike/models)"
 tmp="$out/tmp"
 mkdir -p "$tmp"
@@ -20,6 +20,8 @@ python build.py
 python validate.py
 if [[ ${1:-} == --checks ]]; then
   python fit.py
+  python girth.py
+  python arms.py
   python haircheck.py emily loose
   python haircheck.py mike emily
   python tone.py

@@ -11,7 +11,7 @@ def render_looks(name,fast=False,only=None):
             w.update_tag()
         view(cam,1.744 if name=='mike' else 1.589,.293,0 if k in [0,3,5,6,7] else 21,y=-.085)
         path=TMP/f'{name}{a}.jpg'
-        render(path,288 if fast else 496,288 if fast else 496,3 if fast else 6)
+        render(path,288 if fast else 496,288 if fast else 496,3 if fast else 4)
 def render_pose(name):
     reset();w=load('mike');cam=studio()
     pose(w,name)

@@ -43,6 +43,8 @@ bpy.context.view_layer.update()
 
 `rotate(rig, "Head", xyz_rotation(x=3, z=12))` の角度は度。親の姿勢から、アーマチュアの静止時の座標軸を基準に回す。指は `pose.py` の `curl(rig, "Left", 30)` でまとめて曲げられる。左右の手首を相手に合わせる 2 人用の抱擁には `embrace(m, e)` を使う。腕の届く範囲で手首の目標、ひじを向ける点、指の方向、手のひらの法線を `reach` に渡している。実際の床へ合わせる例は `scene.py` の `hug` にある。
 
+Mike の上腕の補正は `Skin` の末尾に追加した `Flex.Left` と `Flex.Right`。左右の `ForeArm` の親に対する回転に応じてドライバーが動かす。前腕のひねりも回転量に含む。手動でキーフレームを打つ必要はない。
+
 ### 表情と救出後の切替
 
 主役の `Skin` でキーを 0〜1 にする。歯、舌、まぶたなどの追従はドライバーで設定済み。笑顔は `Smile`、真剣は `Focus`、叫びは `Shout`、痛みは `Pain`、安堵は `Relief`、閉眼は `CloseEyes`、まばたきは `Blink`、開口は `OpenMouth`。まばたきは 0 → 1 → 0 を数フレームで打つ。閉眼同士や叫びと開口の重ね過ぎは避ける。目線には上記の目の骨を使う。
@@ -53,7 +55,9 @@ m.update_tag()
 bpy.context.view_layer.update()
 ```
 
-Mike の顔と服のすす、汗粒、シャツの小さな裂け目が同時に出る。`False` で通常に戻る。左手首の赤いヘアゴムと右手首の黒い時計は常時表示する。
+Mike の顔と服のすす、薄い汗のつや、シャツの小さな裂け目が同時に出る。`False` で通常に戻る。左手首の赤いヘアゴムと右手首の黒い時計は常時表示する。
+
+Emily の目尻の涙は `e["Tear"]` で切り替える。`embrace(m, e)` はオンに、`pose(e, action)` はオフにする。手動で変更したら `e.update_tag()` と `bpy.context.view_layer.update()` を実行する。抱擁時は `CloseEyes` を 1、`Smile` を 0.04 にする。旧ファイルを読み込んだシーンでも `embrace` を使える。
 
 ### 髪と軽量版
 
@@ -71,16 +75,19 @@ bpy.context.view_layer.update()
 
 ## 再生成
 
-リポジトリのルートで以下を実行すると 6 個の .blend を作り直し、再読込検査をする。出力先は `_work/mike/models/`。編集したモデルを残す場合は別名で保存しておく。
+リポジトリのルートで以下を実行すると 6 個の .blend を作り直し、再読込検査をする。出力先は `_work/mike/models/`。各ファイルは同じディレクトリの一時ファイルに書き、保存が完了してから mv で置き換える。編集したモデルを残す場合は別名で保存しておく。
 
 ```sh
 bash shorts/mike/models/rebuild.sh
 ```
 
-`--checks` を付けると測定表、最終比較画像、姿勢、表情、集合写真、抱擁、回転映像も再生成する。途中で確認済みの段階画像、合図用ファイル、手書きの報告書は更新しない。作業用の画像は出力先の `tmp/` を使う。
+`--checks` を付けると測定表、腕の比較画像、最終比較画像、姿勢、表情、集合写真、抱擁、回転映像も再生成する。途中で確認済みの段階画像、合図用ファイル、手書きの報告書は更新しない。作業用の画像は出力先の `tmp/` を使う。
 
 - 動作環境は Python 3.13、bpy 5.3.1、NumPy、Pillow、OpenCV、SciPy、g++。検査画像と動画には DejaVu Sans Bold と FFmpeg が必要。SciPy がなければスクリプトが出力先の `.deps/` に入れる。
 - 入力は `_work/mike/assets/{mpfb_data,mh_system}` の CC0 データと `_work/mike/turn/` のオリジナル設定画。体の比較はその下の `source/` を使う。読み込みと対応付けはこのディレクトリのコードで行う。
 - `landmarks.py` と `solve.py` は 3 方向同時の最小二乗と薄板スプライン。`bake.py` は顔の投影と UV 焼き込み。`hair.py` は毛の生成、`haircheck.py` は比較用の色とマスクの独立描画。`build.py` は服、表情、骨を含めて保存する。
 - `gallery.load(name, light=True)` でアペンドし、`gallery.ground(rig)` で最低点を床に合わせられる。`studio.reset()` はシーンを初期化するため、検査スクリプトは独立した Python プロセスで実行する。
 - 最終画像を再現するコマンドは `rebuild.sh` に記載。`turn.py` は 16 方向の Cycles 撮影と各フレームの 3D 深度計算を使う。髪は基本形で固定し、軽量版を使う。
+
+- `physique.py` は体、袖、法線マップと肘の補正、`oral.py` は口腔と閉眼時のまつげを扱う。`girth.py` は衣装込みの水平断面を比較し、`arms.py` は上段に設定画、中段に同じ向きのモデル、下段に屈曲と拡大を並べる。
+- 既存データと照合する場合は、変更前にこのディレクトリで `python contract.py record` を実行し、作り直した後で `python contract.py` を実行する。既存の関数の引数、骨、部品とキーの名前を照合する。

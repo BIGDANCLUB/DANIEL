@@ -22,7 +22,7 @@ def hug(final=False):
     for o in (e,m):ground(o)
     m['Rescue']=True;m.update_tag()
     expression(m,CloseEyes=1,Smile=.24)
-    expression(e,CloseEyes=1,Smile=.73)
+    expression(e,CloseEyes=1,Smile=.04)
     foyer()
     view(cam,.953,2.13,4,pitch=2)
     if "bench" in sys.argv:
@@ -61,6 +61,8 @@ def cast(final=False):
     for x,n in zip([-1.97,-1.22,-.395,.419,1.28,2.03],names):
         r=load(n);pose(r,'stand');r.location.x=x
         if n=='npc_man':curl(r,'Right',64)
+        if n=='npc_b':absolute(r,'Head',xyz_rotation(0,0,-29))
+        if n=='npc_woman':absolute(r,'Head',xyz_rotation(0,0,11))
         ground(r)
     view(cam,.961,4.98,0,pitch=2.2)
-    render(OUT/'cast.jpg' if final else TMP/'casttest.jpg',2820 if final else 1520,1260 if final else 688,7 if final else 3)
+    render(OUT/'cast.jpg' if final else TMP/'casttest.jpg',2820 if final else 1520,1260 if final else 688,4 if final else 2)

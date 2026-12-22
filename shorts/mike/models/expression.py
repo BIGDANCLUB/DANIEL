@@ -1,10 +1,11 @@
 """Facial actions with linked accessory keys. Rest position is the approved fit."""
 from studio import *
+import oral
 presets={
-    'Smile':{'mouth-corner-puller':.66,'mouth-elevation':.26,'mouth-open':.18,'eyebrows-*-up':.17},
+    'Smile':{'mouth-corner-puller':.52,'mouth-elevation':.33,'mouth-open':.187,'eyebrows-*-up':.17},
     'Focus':{'eyebrows-*-down':.81,'mouth-compression':.26,'mouth-depression':.31},
-    'Shout':{'mouth-open':.88,'mouth-elevation':.57,'mouth-retraction':.46,'eyebrows-*-up':.53,'eyebrows-*-inner-up':.64,'nose-*-dilatation':.24},
-    'Pain':{'mouth-open':.31,'mouth-retraction':.65,'eyebrows-*-inner-up':.73,'eyebrows-*-down':.67,'mouth-depression':.47,'eye-*-closure':1},
+    'Shout':{'mouth-open':.88,'mouth-elevation':.57,'mouth-retraction':.46,'eyebrows-*-down':.68,'eye-*-opened-up':.49,'eyebrows-*-inner-up':.19,'nose-*-dilatation':.24},
+    'Pain':{'mouth-open':.205,'mouth-retraction':.73,'mouth-elevation':.62,'eyebrows-*-inner-up':.08,'eyebrows-*-down':1.11,'nose-*-elevation':.51,'mouth-depression':.28,'eye-*-closure':1},
     'Relief':{'mouth-corner-puller':.42,'eyebrows-*-inner-up':.52,'eye-*-closure':.24},
     'CloseEyes':{'eye-*-closure':1},
     'Blink':{'eye-*-closure':1},
@@ -29,14 +30,11 @@ def add(ob,key,v,source=None):
 def actions(w):
     v=w.v
     table={}
-    kind='teeth/teeth_base'
-    teeth=proxy(v,kind)[0]
-    lower=(proxy(v+target('expression/units/caucasian/mouth-open'),kind)[0]-teeth)[:,2]<-1
     m=w.parts['Teeth'].data.materials[0]
     nt=m.node_tree
     bs=nt.nodes.get('Principled BSDF')
     nt.links.new(bs.inputs[0].links[0].from_socket,bs.inputs['Emission Color'])
-    bs.inputs['Emission Strength'].default_value=.24
+    bs.inputs['Emission Strength'].default_value=.39
     for name,ob in w.parts.items():
         p=array(ob)
         d,i=w.tree.query(p,k=6)
@@ -61,35 +59,41 @@ def actions(w):
             weight*=.38 if name=='Pain' else 1
             d[inner,0]-=.53*np.sign(x)*weight
             d[inner,1]+=.39*weight
+        if name in ('Pain','Shout'):
+            x,y,z=(v-w.O).T
+            bridge=gauss((abs(x)-1.71)/1.7)*gauss((z-1.67)/.99)*smooth((2-y)/2)
+            d[:,0]-=.37*bridge*np.sign(x)
+            d[:,2]-=(.39 if name=='Pain' else .2)*bridge
+            if name=='Pain':
+                d[:,2]+=.26*gauss((abs(x)-3.73)/1.82)*gauss((z+1.25)/.93)*smooth((2-y)/2)
+        if name in ('Shout','OpenMouth','Pain','Smile'):
+            x,y,z=(v-w.O).T
+            # Smooth the corner displacement without changing the rest lips.
+            neighbours=np.roll(F,1,axis=1).ravel()
+            source=F.ravel()
+            totals=np.bincount(source,minlength=len(v))
+            for i in range(2):
+                avg=np.stack([np.bincount(source,weights=q[neighbours],minlength=len(v)) for q in d.T],1)/np.maximum(1,totals[:,None])
+                d+=(avg-d)*(.52*gauss((abs(x)-2.58)/.92)*gauss((z+6.51)/1.38)*smooth((2-y)/2))[:,None]
         add(w.skin,name,(v+d)[w.used])
         for label,ob in w.parts.items():
             p,i,a=table[label]
             off=(d[i]*a).sum(1)
-            if label in ('Teeth','Tongue'):
-                kind='teeth/teeth_base' if label=='Teeth' else 'tongue/tongue01'
-                off=proxy(v+d,kind)[0]-proxy(v,kind)[0]
-            if label=='Teeth':
-                opened=factors.get('mouth-open',0)
-                off[~lower]=0
-                if opened:
-                    off[~lower,2]=-.23 if name=='Smile' else -.15
-                    off[~lower,1]=-.16 if name=='Smile' else -.06
-                    off[lower,2]-=.13
-                    # Keep the lower gum behind the moving cheek on wide vowels.
-                    wide=max(0,(opened-.35)/.53)
-                    off[lower,0]-=.195*wide*p[lower,0]*smooth((abs(p[lower,0])-1.1)/1.45)
-                    off[lower,1]+=.48*wide*smooth((abs(p[lower,0])-1.2)/1.42)
+            if label=='Teeth':off=oral.crowns(w,name,p)
             if label=="Tongue":
                 # Keep the tip close to the lower incisors. The back stays anchored.
-                wide=max(0,(factors.get("mouth-open",0)-.35)/.53)
-                freedom=smooth((5.8-(p[:,1]-w.O[1]))/6)
-                off[:,2]-=2.08*wide*freedom
-                off[:,1]+=.59*wide*freedom
+                off=np.zeros_like(p)
+                if 'mouth-open' in factors:
+                    wide=factors['mouth-open']
+                    front=smooth((5.8-(p[:,1]-w.O[1]))/6)
+                    off[:,2]-=1.57*wide*front
+                    off[:,1]+=.41*wide*front
+                    off[:,1]-=.95*front*gauss((p[:,0]/1.35)) if name in ('Shout','OpenMouth') else 0
             if label=='Lashes' and 'eye-*-closure' in factors:
                 x,y,z=(p-w.O).T
                 ctrl=v[[6848,6841,6838,6785,6784,6790,6793,6796,6799,6805]]-w.O
-                off[:,2]=-np.interp(abs(x),ctrl[:,0],ctrl[:,2]-np.linspace(-.52,-.28,10))*factors['eye-*-closure']
-                off[:,1]-=.06
+                off=oral.closed_lashes(p,w,ctrl)*factors['eye-*-closure']
+            if label=='Waterline' and name=='Shout':continue
             if np.max(abs(off))>.00001:add(ob,name,p+off,w.skin)
         if 'eye-*-closure' in factors:
             for ob in bpy.context.scene.objects:

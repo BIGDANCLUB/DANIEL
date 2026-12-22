@@ -13,11 +13,15 @@ def make(n):
     else:
         import npc
         npc.outfit(w)
+    if w.main:__import__("physique").relief_maps(w)
     face.details(w)
     hair.make(w,True)
     if n=='mike':rescue.damage(w)
+    if n=='emily':emily.tear(w)
     rig.rig(w)
+    if n=='emily':emily.tear_control(w)
     if w.main:expression.actions(w)
+    if n=='emily':__import__('oral').lid_colour(w)
     if n=='mike':rescue.controls(w)
     if n=='mike':
         import correction

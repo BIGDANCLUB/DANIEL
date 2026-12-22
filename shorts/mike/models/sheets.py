@@ -27,7 +27,7 @@ def poses(test=False):
             e=load('emily')
             embrace(r,e)
             ground(e)
-            expression(e,CloseEyes=1,Smile=.6);expression(r,CloseEyes=1,Smile=.25)
+            expression(e,CloseEyes=1,Smile=.04);expression(r,CloseEyes=1,Smile=.25)
         else:pose(r,a)
         ground(r,.32 if a=='hang' else .002)
         old=set(bpy.context.scene.objects)
@@ -37,7 +37,7 @@ def poses(test=False):
             'hang':(1.32,2.96,22,-.05),'pushup':(.43,2.18,63,.035),'hug':(.97,2.09,4,0)}[a]
         view(cam,z,span,az,y,pitch=7 if a in ['crawl','pushup','squat'] else 2)
         path=TMP/f'motion_{a}.jpg'
-        render(path,360 if test else 650,360 if test else 650,2 if test else 5)
+        render(path,360 if test else 650,360 if test else 650,2 if test else 3)
         items.append((path,a.upper()))
         for o in set(bpy.context.scene.objects)-old:bpy.data.objects.remove(o,do_unlink=True)
     tile(items,3,TMP/'posegrid.jpg' if test else OUT/'poses.jpg',360 if test else 650,360 if test else 650)

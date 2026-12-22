@@ -20,6 +20,7 @@ class Scalp:
         t=np.array([0,.31,.6,.82,1.01,1.12,1.21,1.28,1.4,1.62,1.86,2.02,2.23,2.53,pi])
         z=np.array([29,32,32,23,8,-4,-27,-17,-9,-7,-6,-18,-35,-48,-51])
         if w.fem:z=np.array([29,32,30,22,6,0,-7,-8,-7,-7,-12,-21,-35,-49,-52])
+        if w.name=='npc_man':z[:5]+=[9,14,21,17,6]
         self.bounds=(t,np.radians(z))
     def edge(self,a):
         return np.interp(abs((a+pi)%(2*pi)-pi),*self.bounds)
@@ -73,7 +74,9 @@ def palette(w):
     colors=[np.percentile(p[y-24:y+24,x-24:x+24,:3].reshape(-1,3),pct,axis=0) for x,y,pct in patches]
     if w.name=='emily':
         colors=[[85,49,29],[155,111,75],[161,115,74],[225,189,147]]
-    if w.name=='npc_woman':colors=[[59,41,34],[92,61,49],[113,86,70],[181,163,143]]
+    if w.name=='npc_woman':colors=[[55,43,38],[82,68,59],[135,129,124],[195,188,180]]
+    if w.name=='npc_a':colors=[[14,9,7],[26,17,13],[34,24,16],[55,36,25]]
+    if w.name=='npc_man':colors=[[53,37,29],[76,54,41],[91,70,54],[155,147,133]]
     if w.name=='npc_b':colors=[[48,35,32],[78,45,37],[90,53,43],[133,75,47]]
     return (np.array(colors)/255)**2.2
 
@@ -554,7 +557,7 @@ def make(w,light=False):
     sc=Scalp(w)
     colors=palette(w)
     sc.cap(colors[0])
-    pos,rad,col,counts,rest,indices=grow(sc,colors)
+    pos,rad,col,counts,rest,indices=(grow if w.main else passengers)(sc,colors)
     material=shader(w,colors)
     for stride in ([1,4] if light and w.main else [1]):
         label='Hair' if stride==1 else 'Hair.preview'
@@ -570,10 +573,95 @@ def make(w,light=False):
         ob=link(h,label)
         h.materials.append(material)
         ob['strand_count']=len(size)
-        ob['guide_count']=sum(len(t[0]) for t in guides(sc))
+        ob['guide_count']=sum(len(t[0]) for t in guides(sc)) if w.main else 0
         print(label,len(size),'curves',len(p),'points',ob['guide_count'],'guides',flush=True)
         if w.name=='emily':
             attrib(h,'guide','INT','POINT','value',np.concatenate([t[::stride].ravel() for t in indices]))
             if stride==1:gn=rig_guides(w,ob,rest+w.O)
             else:ob.modifiers.new('Follow guides','NODES').node_group=gn
         if stride==4:ob.hide_render=True;ob.hide_viewport=True
+
+def passengers(sc,colors):
+    """Distinct medium-distance haircuts in head space, with tapered ends."""
+    name=sc.w.name
+    rng=np.random.default_rng(837)
+    pos=[];rad=[];col=[]
+    def emit(p,r):
+        n,l=p.shape[:2]
+        t=np.linspace(0,1,l)[None,:]
+        p+=rng.normal(0,.019,p.shape)
+        pos.append(p)
+        rad.append(r*rng.uniform(.76,1.2,(n,1))*(1-.92*smooth((t-.69)/.31)))
+        tone=rng.choice([1,2,3],n,p=[.45,.29,.26] if name=='npc_woman' else [.62,.29,.09])
+        c=colors[tone][:,None]*rng.uniform(.74,1.32,(n,1,1))
+        col.append(colors[0]+(c-colors[0])*smooth(t/.32)[...,None])
+    if name=='npc_woman':
+        # Crown part and full, inward-curving hem at the jaw.
+        n=5350;t=np.linspace(0,1,26)[None,:]
+        a=rng.choice([-1,1],(n,1))*rng.uniform(.83,pi,(n,1))
+        length=rng.normal(0,.38,(n,1))+.38*np.cos(17*a)
+        b=1.57-1.65*np.minimum(t/.58,1)
+        d=rng.uniform(.78,2.22,(n,1))+.28*np.sin(15*a)
+        p=sc.on(a-.14*np.sign(a)*(1-t),b,d*smooth(t/.26)+.2)
+        u=np.maximum(0,(t-.58)/.42)
+        r=1+.059*np.sin(u*pi)-.224*u**4
+        p[:,:,:2]=sc.C[:2]+(p[:,:,:2]-sc.C[:2])*r[...,None]
+        p[:,:,2]-=u*(11.62+length)
+        p[:,:,0]+=1.07*(1-smooth(t/.48))
+        p=gaussian_filter(p,(0,1.2,0),mode='nearest')
+        emit(p,.038)
+        n=1550;t=np.linspace(0,1,21)[None,:]
+        a=rng.choice([-1,1],(n,1),p=[.7,.3])
+        v=rng.uniform(.22,.99,(n,1))
+        p=sc.on(.23+(a*1.29-.23)*t,.41+.75*v-(.62+.44*v)*t**2,
+                .21+(1.12+.97*v)*np.sin(t*2.3))
+        emit(p,.034)
+    elif name=='npc_b':
+        n=4260;t=np.linspace(0,1,24)[None,:]
+        a=rng.uniform(-pi,pi,(n,1));b=sc.edge(a)+rng.uniform(-.02,.06,(n,1))
+        h=np.abs(a)
+        # Travel over the crown from the fringe and around from the nape.
+        turn=smooth((h-.13)/1.15)
+        phi=a+(np.sign(a)*pi-a)*t
+        lat=b*(1-t)+.41*t+(1.07-.91*turn)*np.sin(pi*t)
+        p=sc.on(phi,lat,.14+(.63+rng.random((n,1))*.71)*np.sin(pi*t))
+        tie=np.array([0,17.91,5.25])
+        p+=(tie-p)*smooth((t-.66)/.34)[...,None]
+        emit(p,.038)
+        # Comb across the crown in a second coordinate system. Azimuth is
+        # singular at the top, so a single radial fan leaves a bare triangle.
+        n=2080;t=np.linspace(0,1,29)[None,:]
+        x=rng.uniform(-.67,.67,(n,1))
+        theta=.605-.17*abs(x)+2.19*t
+        side=x*(1-.82*smooth((t-.48)/.55))
+        direction=np.stack([side,-np.cos(theta),np.sin(theta)],-1)
+        unit=norm(direction)
+        lift=.22+(.88+.71*rng.random((n,1)))*np.sin(pi*t)**.74
+        p=sc.C+unit*(sc.radius(unit)+lift)[...,None]
+        p+=(tie-p)*smooth((t-.77)/.23)[...,None]
+        emit(p,.032)
+        n=2800;t=np.linspace(0,1,29)[None,:]
+        a=rng.uniform(0,pi*2,(n,1))
+        length=rng.normal(0,1,(n,1))
+        r=np.sqrt(rng.random((n,1)))*(1.24+1.76*np.sin(2.85*t))*(1-.83*t**5)
+        p=np.stack([r*np.cos(a)+9.4*smooth(t)+1.43*np.sin(t*6),
+                    r*np.sin(a)+4.64*smooth(t/.34)-2.45*t**3,
+                    2.42*np.sin(t*5.4)-(18.7+length)*t**1.8],2)
+        emit(p+tie,.039)
+        a=np.linspace(0,2*pi,30)
+        tube('Hair tie',sc.w.O+tie+np.stack([1.51*np.cos(a),np.sin(a)*1.05,-1.04*np.sin(a)],-1),.34,mat('Elastic','302331'))
+    else:
+        n=8200;t=np.linspace(0,1,16)[None,:]
+        a=rng.uniform(-pi,pi,(n,1))
+        b=sc.edge(a)+(1.57-sc.edge(a))*rng.random((n,1))**1.29
+        if name=='npc_a':
+            phase=rng.uniform(0,2*pi,(n,1))+t*13
+            d=rng.uniform(.46,1.65,(n,1))*(.67+.5*smooth(b))
+            p=sc.on(a+.039*np.sin(phase),b+.029*np.cos(phase),.12+d*t)
+            emit(p,.052)
+        else:
+            delta=.12+.56*smooth(b)
+            p=sc.on(a+np.sign(a)*t*.28,b+np.cos(a)*delta*t,
+                    .1+(.38+.56*smooth(b))*np.sin(t*2.66)*rng.uniform(.7,1.42,(n,1)))
+            emit(p,.034)
+    return pos,rad,col,None,None,None

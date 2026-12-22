@@ -65,9 +65,9 @@ def form(name):
     sex='female' if fem else 'male'
     v=xyz(base)
     macro='macrodetails/'
-    age=.42 if name=='npc_woman' else .26 if name=='npc_man' else 0
+    age={'npc_woman':.52,'npc_man':.31,'npc_a':.11}.get(name,0)
     for a,f in [('young',1-age),('old',age)]:
-        mix(v,{macro+'caucasian-'+sex+'-'+a:f})
+        mix(v,{macro+('african-' if name=='npc_a' else 'caucasian-')+sex+'-'+a:f})
         if mike: mix(v,{macro+'universal-male-young-maxmuscle-averageweight':.78*f,
                        macro+'universal-male-young-maxmuscle-maxweight':.22*f})
     if mike:
@@ -79,8 +79,21 @@ def form(name):
         mix(v,{'breast/female-young-averagemuscle-averageweight-maxcup-maxfirmness':.51,
             'torso/measure-waist-circ-decr':.34,'hip/hip-scale-horiz-incr':.16,
             'buttocks/buttocks-volume-incr':.19})
-    elif name in ('npc_man','npc_woman'):
-        mix(v,{'torso/measure-waist-circ-incr':.48,'head/head-fat-incr':.28})
+    else:
+        mix(v,{'eyes/*-eye-scale-incr':.49 if fem else .33,'eyes/*-eye-height2-incr':.25})
+        if fem:
+            mix(v,{'chin/chin-width-decr':.47,'breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness':.39,
+                   'hip/hip-scale-horiz-incr':.21,'neck/neck-scale-horiz-decr':.29,'mouth/mouth-angles-up':.19})
+        if name=='npc_woman':
+            mix(v,{'head/head-age-incr':.19,'cheek/*-cheek-trans-down':.56,'cheek/*-cheek-volume-incr':.25,
+                   'mouth/mouth-laugh-lines-in':.41,'torso/measure-waist-circ-incr':.31})
+        if name=='npc_b':
+            mix(v,{'head/head-round':.22,'torso/measure-waist-circ-decr':.45,'cheek/*-cheek-bones-incr':.29})
+        if name=='npc_man':
+            mix(v,{'torso/measure-waist-circ-incr':.66,'head/head-fat-incr':.45,'head/head-round':.46})
+        if name=='npc_a':
+            mix(v,{'torso/torso-vshape-incr':.46,'arms/*-upperarm-muscle-incr':.36,
+                   macro+'universal-male-young-maxmuscle-averageweight':.36})
     return v
 HEIGHT=dict(mike=188,emily=172,npc_man=178,npc_woman=164,npc_a=182,npc_b=169)
 def rotation(a,b):

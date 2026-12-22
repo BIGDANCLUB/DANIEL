@@ -24,7 +24,7 @@ def overhead(r):
         p=calc(q)
         x,y,z=p.T
         envelope=np.interp(z,[124,130,136,142,148,151,154,157,161,166,174],[17,19,20,21.5,22.6,23.6,25.5,29,35,40,42])
-        dx=-np.maximum(0,abs(x)-envelope)*.94*np.sign(x)
+        dx=-np.maximum(0,abs(x)-envelope)*.56*np.sign(x)
         dz=gauss((z-145)/12)*smooth((abs(x)-19)/13)*3.13
         delta=np.stack([dx,np.zeros_like(dx),dz],axis=1)
         grad=np.stack([calc(q+a)-p for a in np.eye(3)],axis=2)

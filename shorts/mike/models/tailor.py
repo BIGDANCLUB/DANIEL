@@ -83,11 +83,16 @@ def seam(w,p,r,m,label='Seam',bone=None):
     return grid(label,v,m,bind=bone if bone else w.near(v))
 def shell(w,name,v,f,d,m,r):
     p,fs,loops=cut(v,f,d)
-    o=geo(name,p,fs,m,bind=w.near(p,8))
+    wt=w.near(p,8)
+    if name=='Henley':wt=__import__('physique').sleeve_weights(p,wt)
+    o=geo(name,p,fs,m,bind=wt)
     solid(o,.15)
     for ring in loops:
         q=gaussian_filter1d(p[ring],.8,axis=0)
-        seam(w,q,r,m,'Binding')
+        if name=='Henley':
+            edge=sweep(q,r,6)
+            grid('Binding',edge,m,bind=__import__('physique').sleeve_weights(edge.reshape(-1,3),w.near(edge)))
+        else:seam(w,q,r,m,'Binding')
     return o,surface(p,fs)
 
 def ellipse(t,rx,ry,cy,z,cx=0):
@@ -106,6 +111,7 @@ def edges(w,p):
     a=joint(w.v,'LeftArm')
     arm=(x-a[0])*.44+(a[2]-z)*.9
     inarm=x-(16 if w.fem else 21.2)-.20*np.maximum(0,a[2]-z-19)
+    if w.name=="mike":inarm=x-20.12-.23*np.maximum(0,133-z)
     if w.main:
         cuff=np.minimum(arm-(12 if w.fem else 13),inarm)
         if w.fem:
@@ -115,6 +121,7 @@ def edges(w,p):
     else:
         cuff=np.minimum(joint(w.v,'LeftHand')[2]+2-z,x-21)
         neck=joint(w.v,'Neck')[2]-1+.19*y+.038*x*x
+        if w.name in ('npc_woman','npc_man'):neck-=3.05*smooth((-y-2)/4)*smooth((11-x)/4)
     return cuff,neck-z
 
 def foundation(w,top,bottom):
@@ -140,9 +147,17 @@ def foundation(w,top,bottom):
         disp+=.28*np.sin(1.62*z-.49*r)*gauss((r-16)/5)*gauss((z-125)/12)
     disp+=.21*np.sin(cuff*2.27-.57*y)*gauss((cuff+2.35)/3)
     if w.name=="mike":disp+=physique.tension(v)
-    if not w.main:disp+=.78
+    if not w.main:disp+=.78+.77*smooth((joint(w.v,'Hips')[2]+3-z)/11)
     p=v+n*disp[:,None]
     p+=n*(.30*gauss((cuff+1.4)/.73)+.23*gauss((neck-1.31)/.65))[:,None]
+    if w.name=="mike":
+        p+=n*(.83*gauss((cuff+1.74)/3.1)*smooth((abs(x)-20)/5))[:,None]
+    if w.name=='emily':
+        # Tuck the cut edge into the continuous waistband, including the back.
+        t=np.arctan2(p[:,0]/13.35,-(p[:,1]+6.5)/11.13)
+        tuck=smooth((118-p[:,2])/6)
+        p[:,0]+=(13.35*np.sin(t)-p[:,0])*tuck
+        p[:,1]+=(-6.5-11.13*np.cos(t)-p[:,1])*tuck
     _,front=shell(w,'Bodice' if w.name=='emily' else 'Henley' if w.main else 'Jacket',p,f,d,top,.25)
     x0,y0,z0=w.v[F].mean(1).T
     a,b=edges(w,np.c_[x0,y0,z0])
@@ -153,7 +168,11 @@ def foundation(w,top,bottom):
         keep&=((arm_factor>.52)|(b<3)|(abs(x0)>32))
         keep&=~((z0<(138 if w.fem else 152))&(z0>(120 if w.fem else 128))&(abs(x0)>(14 if w.fem else 17))&(arm_factor<.76))
     if w.name=='emily':
-        keep|=(z0<63)&(z0>6)
+        keep|=(z0<58.6)&(z0>6)
+        # Taper only the hidden upper margin of the legs into the lined hem.
+        shank=w.v[:N];edge=smooth((shank[:,2]-54.5)/3.7)*smooth((65-shank[:,2])/4)
+        shank[:,0]*=1-.14*edge
+        shank[:,1]-=.14*(shank[:,1]+5.9)*edge
         face.skin(w,keep)
         return front,None
     face.skin(w,keep)
@@ -165,7 +184,7 @@ def foundation(w,top,bottom):
     disp+=.23*np.sin(1.93*z+.32*x+.37*y)*gauss((z-93)/6)
     if w.name=="mike":
         disp+=fold*(1.15*gauss((z-52)/7.22)*smooth((y+4)/4)+.92*gauss((z-23)/6.31))
-    if not w.main:disp+=.97
+    if not w.main:disp+=.97-1.02*smooth((z-belt+18)/5)
     p=v+n*disp[:,None]
     pants,back=shell(w,'Denim' if w.main else 'Trousers',p,f,d,bottom,.18)
     return front,back

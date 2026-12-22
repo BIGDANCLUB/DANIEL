@@ -1,0 +1,813 @@
+from set_bus import *
+from acting import *
+
+
+def diagram(n):
+    root, _ = cabin(True)
+    rider = obj(None, (0.7, 0, 0.57), root)
+    yellow = led("ffc332", 0.75)
+    ball((0, 0, 0.611), (0.222, 0.224, 0.277), yellow, rider)
+    box((0, 0, 0.233), (0.391, 0.219, 0.48), yellow, 0.095, rider)
+    for i in [-1, 1]:
+        rod((0.151 * i, -0.038, 0.41), (0.24 * i, -0.13, 0.035), 0.052, yellow, rider)
+        rod((0.115 * i, 0, 0), (0.125 * i, -0.406, -0.044), 0.094, yellow, rider)
+        rod((0.125 * i, -0.4, -0.04), (0.14 * i, -0.369, -0.47), 0.077, yellow, rider)
+    lamp((1, -2, 3), 220, "fff4e8", 3, (0, 0, 1))
+    lamp((-3, -1, 1), 140, "9adeff", 2, (0, 0, 1))
+
+    def step(t, u, n):
+        a = pi / 2 * (smooth(u, 0.17, 0.64) if n == "turn" else 1)
+        root.rotation_euler.y = -a
+        root.location = (1.12 * sin(a), 0, 1.36 - 1.12 * cos(a))
+        if n == "plunge":
+            d = clamp((t - when(2, "fall")) / (SHOTS[n][1] - when(2, "fall")))
+            rider.location.x = 0.7 - 1.37 * min(1, 2 * d * d)
+            rider.rotation_euler.y = 0.44 * sin(pi * d)
+        cam((0.59 * cos(3 * u), -5.99 + 0.35 * u, 1.74), (0, 0, 1.22), 36 + 1.2 * u, shake=0)
+
+    return step
+
+
+def setup(n):
+    if n in ["section", "plunge", "turn"]:
+        return diagram(n)
+    if n in ["curve", "roll", "engine", "verge"]:
+        return outside(n)
+    if n == "circus":
+        return circus()
+    if n in ["hook", "button", "hero", "fasten", "stat", "inside", "brace", "fall", "release"]:
+        return belted(n)
+    return aisle(n)
+
+
+def road(n=""):
+    bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (
+        0.009,
+        0.023,
+        0.057,
+        1,
+    )
+    asphalt = mat("374250", 0.215, 0.34, grain=3)
+    box((0, 0, -0.1), (100, 180, 0.2), asphalt)
+    steel = chrome()
+    for k in range(-14, 19):
+        y = k * 3
+        x = -0.008 * y * y
+
+        def strip(dx, w, length, c, z):
+            q = box((x + dx, y, z), (w, length, 0.013), c)
+            q.rotation_euler.z = math.atan(0.016 * y)
+
+        strip(0, 0.127, 1.68, shell, 0.009)
+        for j in [-1, 1]:
+            strip(6.58 * j, 0.147, 3.09, shell, 0.011)
+            strip(0.23 * j, 0.056, 3.09, gold, 0.009)
+            if not ((-6 if n == "verge" else -3) <= k <= 2 and j == -1):
+                rod((x + 7 * j, y, 0.022), (x + 7 * j, y, 0.887), 0.067, steel)
+                for z in [0.51, 0.762]:
+                    rod((x + 7 * j, y, z), (-0.008 * (y + 3) ** 2 + 7 * j, y + 3, z), 0.068, steel)
+                box((x + 7 * j, y, 0.863), (0.148, 0.138, 0.071), led("ffa137", 3))
+            if k % 4 == 0 and k != 0 and not (n == "verge" and k == -4 and j == -1):
+                rod((x + 8 * j, y, 0), (x + 8 * j, y, 7.3), 0.097, steel)
+                rod((x + 8 * j, y, 7.3), (x + 5.8 * j, y, 7.49), 0.061, steel)
+                box((x + 5.8 * j, y, 7.48), (0.854, 0.36, 0.142), led("ffca81", 8), 0.032)
+                if abs(y) < 32:
+                    lamp((x + 5.8 * j, y, 7.23), 712, "ffcb85", 1.24, (x + 4 * j, y, 0))
+            if j < 0 and -19 < y < 6:
+                continue
+            h = random.uniform(4, 17)
+            block = obj(None, (x + j * random.uniform(14, 23), y, h * 0.5))
+            box((0, 0, 0), (6, 4, h), random.choice(["172a38", "263d49", "252d33"]), 0.08, block)
+            for f in range(2, int(h), 2):
+                if random.random() < 0.71:
+                    box(
+                        (-j * 3.01, 0, f - h * 0.5),
+                        (0.1, 2.73, 0.67),
+                        led(random.choice(["ffc977", "79c9fb"]), 1.4),
+                        0,
+                        block,
+                    )
+    lamp((2, -7, 9), 1350, "addbff", 8, (0, 0, 0))
+    lamp((-7, 6, 7), 1700, "69beff", 6, (0, 3, 0))
+
+
+def blaze(p, w, h, angle=0, par=None, seed=0):
+    center = obj(None, p, par)
+    center.rotation_euler.z = angle
+    layers = [
+        layer((0, 0.15, 0.18 * h), w * 1.91, h * 1.76, True, center, 0, seed),
+        layer((0, 0, 0), w, h, False, center, 0.06, seed + 1),
+        layer((0.06, -0.21, 0.014), w * 0.91, h * 0.73, False, center, -0.35, seed + 4),
+    ]
+    l = lamp((0, -0.35, 0.23 * h), 78 * h * h, "ff841e", w * 0.36, par=center)
+
+    def step(t, s=1):
+        center.scale = (s,) * 3
+        for _, f in layers:
+            f(t)
+        l.data.energy = (
+            (8 if h > 3 else 63) * h * h * s * s * (1 + 0.19 * sin(23 * t) + 0.12 * cos(33 * t))
+        )
+
+    return step
+
+
+def outside(n):
+    road(n)
+    bus = coach()
+    lamp((-3, -12, 4.5), 820, "c7eaff", 4, (0, 0, 1))
+    lamp((4, 4, 4), 1450, "ff802d", 3, (0, 0, 1))
+    fire = []
+    if n == "engine":
+        fire = [blaze((-1, 5.78, 0.4), 3.37, 4.7, 2.9), blaze((-2.3, 5.86, 0.75), 2.2, 3, 2.4, seed=1)]
+    if n == "verge":
+        fire = [
+            blaze((-1.42, y, 1.62), 4.25, h, -0.69, seed=y)
+            for y, h in [(-2.6, 3.7), (0.08, 5.6), (2.7, 6.2), (5.2, 5.8)]
+        ]
+        fire.extend(
+            blaze((-3.62, y, 0.48), 3.38, h, -0.94, seed=y) for y, h in [(1.71, 3.67), (4.06, 4.21)]
+        )
+        people = [cast(k, True) for k in ("mike", "npc_woman", "npc_a")]
+        lamp((-9, -10, 3.51), 1061, "c4e0ff", 3, (-6, -4, 1))
+    shards = []
+    if n == "roll":
+        for i in range(260):
+            matl = random.choice([led("ff871b", 7), led("ffc535", 4), chrome(), led("cfecff", 1.7)])
+            q = box((0, 0, 0), (0.021, random.uniform(0.03, 0.34), 0.009), matl)
+            shards.append(
+                (
+                    q,
+                    random.random(),
+                    random.uniform(-6.2, -4.6),
+                    V((random.uniform(-5, 2), random.uniform(-3, 7), random.uniform(0.42, 5.75))),
+                )
+            )
+
+    def step(t, u, n):
+        ang = pi / 2
+        theta = 0
+        x, y = 0, 0
+        if n == "curve":
+            y = 34 - 14 * u
+            x = -0.008 * y * y - 2.54
+            theta = math.atan(0.016 * y)
+            ang = 0.031 * sin(5 * u)
+            cam((x + 4.78, y - 13.4 + u, 1.39 + 0.58 * u), (x, y - 2, 1.42), 32, -4 + 4 * u)
+        if n == "roll":
+            start = when(4, "wet")
+            impact = when(4, "slams")
+            d = clamp((t - start) / (impact - start))
+            aft = clamp((t - impact) / (SHOTS[n][1] - impact))
+            ang = (
+                0.09 * u + 1.5 * d**1.7
+                if d < 1
+                else pi / 2 - 0.105 * abs(sin(aft * 12)) * math.exp(-aft * 4)
+            )
+            y = 17 * (1 - u) ** 1.45
+            x = -0.008 * y * y - 2.3 * (1 - u)
+            theta = 0.44 * sin(pi * (u + 0.14)) * (1 - u)
+            shake = math.exp(-aft * 9) * 0.077 if d == 1 else 0.009
+            cam(
+                (x - 0.76 - 4.5 * u, y - 14.1, 1.01 + 1.21 * u),
+                (x - 1.98 * u, y - 3.18, 1.68),
+                32,
+                -6 + 12 * u,
+                shake,
+            )
+            for q, phase, dy, vel in shards:
+                ft = (t - impact + 0.185) - phase * 0.6
+                q.hide_render = ft < 0
+                ft = max(0, ft)
+                q.location = V((x - 3.32, y + dy, 0.064)) + vel * ft
+                q.location.z = max(0.036, q.location.z - 4.9 * ft * ft)
+                q.rotation_euler = (sin(ft * 6), phase * 4, ft * 8)
+        if n == "engine":
+            cam(
+                (-6.07 + 2.81 * u, 13.71 - 1.4 * u, 1.59 + 1.47 * u), (-1.76, 5.32, 1.72), 32, 6 - 7 * u
+            )
+        if n == "verge":
+            for j, r in enumerate(people):
+                gait(
+                    r,
+                    t - SHOTS[n][0],
+                    (-5.83 + 0.78 * j, [-3.85, -0.42, -4.79][j], 0.015),
+                    -43 + 9 * j,
+                    1.76 - 0.07 * j,
+                    0.74,
+                    True,
+                    0.31 * j,
+                )
+            cam(
+                (-10.3 - 2.1 * u, -14.8 - 2 * u, 1.36 + 0.62 * u),
+                (-3.72 - 2.08 * u, -2.76 - 2.21 * u, 1.99),
+                26 + 4 * u,
+                -3 + 4 * u,
+            )
+        for f in fire:
+            f(t, 0.35 + 0.65 * ease(u * 1.7) if n == "engine" else 1)
+        bus.location = (x, y, abs(sin(ang)) * 1.33)
+        bus.rotation_euler = (0, -ang, theta)
+
+    return step
+
+
+def light_inside(on=True):
+    lamp((-0.97, -1.34, 2.12), 49, "b6dfff", 1.64, (-1, 0, 1.47))
+    lamp((-0.24, -1.02, 0.93), 27, "ffd7b6", 1.04, (-1, 0, 1.49))
+    lamp((-1.93, -2.47, 1.48), 41, "c2dfff", 0.72, (-1, -2, 1))
+    lamp((-1.83, 0.85, 2.26), 88, "9edbff", 0.88, (-1, 0, 1))
+    if on:
+        warm = lamp((-1.86, -0.32, 1.54), 41, "ff8630", 0.62, (-1.08, 0, 1.49))
+        f = blaze((-1.61, 1.13, 0.54), 1.61, 2.1)
+
+        def fire(t):
+            warm.data.energy = 38 + 10 * sin(17 * t) + 7 * sin(26 * t)
+            f(t)
+
+        return fire
+
+
+def harness(base):
+    belt = obj(None, par=base)
+    matl = mat("1a2028", 0.68, grain=175)
+
+    def webbing(pts, w):
+        for a, b in zip(pts, pts[1:]):
+            d = V(b) - V(a)
+            o = box((V(a) + V(b)) * 0.5, (w, 0.014, d.length + 0.016), matl, 0.004, belt)
+            o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+
+    webbing(
+        [(0.903, 0.05, 1.27), (0.849, -0.325, 1.178), (0.714, -0.422, 1.012), (0.472, -0.369, 0.666)],
+        0.064,
+    )
+    webbing(
+        [(0.458, -0.358, 0.646), (0.684, -0.362, 0.634), (0.89, -0.287, 0.61), (0.927, 0.05, 0.55)],
+        0.066,
+    )
+    buckle = obj(None, (0.449, -0.389, 0.666), base)
+    box((0, 0, 0), (0.128, 0.065, 0.165), rubber, 0.021, buckle)
+    box((0, -0.034, 0), (0.099, 0.015, 0.123), chrome(), 0.007, buckle)
+    red = box((0, -0.048, 0), (0.082, 0.023, 0.103), led("ff2012", 0.52), 0.011, buckle)
+    label("PRESS", (0, -0.062, 0.006), 0.019, "ffe7c7", buckle)
+    box((0, 0, 0.094), (0.075, 0.023, 0.056), chrome(), 0.005, buckle)
+    return belt, buckle, red
+
+
+def belted(n):
+    up = n in ("fasten", "stat", "inside")
+    base, _ = cabin(up=up)
+    man = n in ("hook", "button", "inside", "fall")
+    r = cast("npc_man" if man else "mike")
+    rig.pose(r, "sit")
+    state0 = capture(r)
+    belt, buckle, red = harness(base)
+    if up:
+        lamp((0.28, -1.07, 1.83), 71, "c2e4ff", 1.17, (0.6, 0, 0.9))
+        lamp((1.13, -0.39, 0.83), 23, "ffc186", 0.54, (0.63, 0, 1.05))
+    else:
+        fire = light_inside()
+    if n in ("brace", "release"):
+        seat(base, -0.213, -0.27, True)
+        rod((0.991, -0.41, 1.185), (0.991, 0.18, 1.185), 0.024, gold, base)
+    for o in r.children:
+        if o.get("part") == "Tailoring.005" and not up:
+            # The loose end drops across the shirt along world gravity.
+            verts = o.data.vertices
+            hi = max(v.co.z for v in verts)
+            for vertex in verts:
+                f = max(0, hi - vertex.co.z)
+                vertex.co.x -= f * 0.62
+                vertex.co.y -= f * 0.27
+                vertex.co.z += f * 0.23
+
+    def step(t, u, n):
+        blend(r, state0, state0, 0)
+        fall = release = 0
+        if not up:
+            fire(t)
+        if n == "fall":
+            fall = clamp((t - when(5, "and drops")) / (when(5, "there") - when(5, "and drops")))
+        if n == "release":
+            release = smooth(t, when(8, "open"), when(8, "slow") + 0.2)
+        press = {
+            "hook": 0.27 + 0.47 * ease(u),
+            "button": 0.74 + 0.24 * ease(u),
+            "fasten": smooth(u, 0.1, 0.86),
+            "fall": smooth(t, when(5, "punches"), when(5, "buckle")),
+            "release": smooth(u, 0, 0.18),
+        }.get(n, 0)
+        brace = (
+            1 if n == "release" else smooth(t, when(8, "feet"), when(8, "below")) if n == "brace" else 0
+        )
+        grab = (
+            1
+            if n == "release"
+            else smooth(t, when(8, "one arm"), when(8, "locked") + 0.21)
+            if n == "brace"
+            else 0
+        )
+        drop = min(1, fall * fall * 1.4)
+        dip = 0.044 * sin(10 * fall) * (fall > 0.8)
+        breath = sin(t * 5.5)
+        sway = 0.016 * sin(6 * t) if not up else 0.005 * cos(5 * t)
+        r.location = (
+            0.675 + sway - 1.32 * drop - 0.94 * release + dip,
+            -0.113 - 0.47 * drop - 0.57 * release,
+            0.593 - r.data.bones["Hips"].head_local.z + 0.011 * breath + 0.31 * release + 0.234 * drop,
+        )
+        tilt = 10 * (not up) + 11 * press + 4 * breath + 15 * release
+        rotate(r, "Spine", xyz(tilt, -6 + 2 * sin(t * 6 - 0.7) + 23 * drop, 3 * sin(5 * t)))
+        rotate(r, "Spine2", xyz(1.8 * breath, -2, 3 * sin(4 * t - 0.4)))
+        absolute(
+            r,
+            "Head",
+            xyz(
+                (9 if not man else 17) + 11 * sin(t * 2.6 - 0.63) + 11 * press,
+                -9 + 8 * sin(4 * t - 0.83),
+                -15 + 9 * cos(t * 3 - 0.74) + 24 * drop,
+            ),
+        )
+        face(r, t, -6 + 6 * sin(4 * t), 5 + 12 * press, Focus=0.71, Pain=0.23 * release)
+        update()
+        for s, i in sides:
+            k = brace if i > 0 else smooth(brace, 0, 0.78)
+            target = loc(
+                (0.68 + i * 0.165 - 0.11 * (not up), -0.537, 0.104),
+                (0.108, -0.56 + i * 0.116, 0.41 + i * 0.087),
+                k,
+            )
+            target.x -= drop * 1.25 + 0.47 * release
+            target.y -= 0.55 * drop
+            target.z += 0.08 * sin(4 * t + i) * (not up) * (1 - k) + 0.29 * drop
+            ankle(r, s, target, 0, -78 * k, pole=(0.3 * i, -1, 0.25))
+        p = loc((0.264, -0.421, 0.96), (0.442, -0.545, 0.812), press)
+        p.x += 0.022 * sin(9 * t) * (1 - press) - 1.24 * drop - 0.81 * release
+        p.y -= 0.57 * drop + 0.62 * release
+        p.z += 0.19 * drop + 0.13 * release
+        reach(r, "Right", p, (p.x - 0.35, p.y + 0.19, p.z + 0.02), (-0.07, 0.68, -1), (0.23, 1, 0.33))
+        curl(r, "Right", 37)
+        for k in range(1, 4):
+            rotate(r, "RightHandIndex" + str(k), xyz(0, -4))
+        q = loc(
+            (0.808 - 0.286 * sin(pi * u), -0.525, 1.032) if n == "hero" else (1.012, -0.433, 0.897),
+            (0.998, -0.382, 1.268),
+            grab,
+        )
+        q.x += 0.075 * sin(t * 3) * (1 - grab) - 0.97 * drop - 0.65 * release
+        q.y -= 0.46 * drop + 0.49 * release
+        q.z += 0.046 * cos(t * 4 - 0.75) * (1 - grab) + 0.36 * drop + 0.06 * release
+        reach(r, "Left", q, (1.22, -0.34, 0.831), (-0.21, 0.57, -1), (-1, 0.4, 0))
+        curl(r, "Left", 14 + 44 * grab)
+        detach = smooth(u, 0.59, 0.96) if n == "fasten" else 1
+        retract = max(smooth(fall, 0, 0.41), smooth(release, 0, 0.25))
+        belt.scale.x = detach * (1 - retract)
+        belt.location.x = 0.896 * (1 - belt.scale.x)
+        red.location.y = -0.048 + 0.008 * press
+        if not up:
+            rot = xyz(0, -90 + 63 * drop + 51 * release)
+            hip = r.data.bones["Hips"].head_local
+            r.location = V((0, 0, 1.26)) + xyz(0, -90) @ (r.location + hip) - rot @ hip
+            r.rotation_euler = rot.to_euler()
+        if n == "hook":
+            cam(
+                (-1.06 - 0.21 * u, -2.09 + 0.34 * u, 1.03 + 0.22 * u),
+                (-1.014, -0.185, 1.786),
+                35 + 2 * u,
+                43 + 12 * u,
+                0.005,
+            )
+        if n == "button":
+            cam((-0.964, -1.116 + 0.12 * u, 1.466), (-0.702, -0.403, 1.724), 43 + 6 * u, 23, 0.001)
+        if n == "hero":
+            cam(
+                (-1.46 + 0.26 * u, -1.44 + 0.23 * u, 1.395 + 0.15 * u),
+                (-1.154, -0.314, 1.805),
+                41 + 3 * u,
+                58 - 26 * u,
+                0.002,
+                4.5,
+            )
+        if n == "inside":
+            cam((-0.26, -1.39, 1.39), (0.677, -0.19, 1.092), 43, 4 + u * 12, 0.01)
+        if n == "fasten":
+            cam((0.23, -1.25 + 0.21 * u, 1.177), (0.515, -0.357, 0.788), 46, -9 * u)
+        if n == "stat":
+            cam((-0.32 + 0.29 * u, -1.97, 1.47), (0.568, -0.2, 1.006), 42 + 6 * u, -5)
+        if n in ("fall", "release", "brace"):
+            side = drop + release
+            if n == "brace":
+                cam(
+                    (-0.5 - 0.85 * u, -3.04 + 0.49 * u, 1.33 + 0.54 * u),
+                    (-0.735 - 0.224 * grab, -0.25, 1.64),
+                    34 + 4 * grab,
+                    7 - 13 * u,
+                )
+            else:
+                cam(
+                    (-1.27, -3.49 + 0.53 * u, 1.77 - 0.64 * side),
+                    (-1.101, -0.25, 1.41 - 0.45 * side),
+                    35,
+                    4 - 12 * side,
+                    0.003 + 0.019 * sin(fall * pi) ** 6,
+                )
+
+    return step
+
+
+def low_walk(r, t, hip, yaw, cycle=0.96, progress=0, reach_door=0):
+    z = rad(yaw)
+    u = t / cycle
+    a = pi * 2 * u
+    f = V((sin(z), -cos(z), 0))
+    left = V((cos(z), sin(z), 0))
+    r.rotation_euler = (0, 0, z)
+    r.location = (
+        V(hip)
+        - V((0, 0, r.data.bones["Hips"].head_local.z))
+        + left * 0.047 * sin(a)
+        + V((0, 0, 0.031 * cos(a * 2)))
+    )
+    rotate(r, "Hips", xyz(53, 4 * sin(a), -6 * cos(a)))
+    rotate(r, "Spine", xyz(16 + 2 * sin(t * 5), 0, 11 * cos(a - 0.46)))
+    absolute(
+        r, "Head", xyz(21 - 15 * reach_door + 5 * sin(a - 0.7), 7 * sin(a - 0.41), 9 * cos(a - 0.82))
+    )
+    update()
+    for side, i in sides:
+        v = (u + 0.5 * (i < 0)) % 1
+        k = clamp((v - 0.61) / 0.39)
+        offset = (0.305 - v + ease(k)) * progress * cycle
+        foot = V(hip) + left * (i * 0.173) + f * (-0.46 + offset)
+        foot.z = 0.221 + 0.086 * sin(pi * k)
+        ankle(r, side, foot, 74, pole=(0.22 * i, -0.12, -1))
+        w = (v + 0.5) % 1
+        k = clamp((w - 0.61) / 0.39)
+        offset = (0.305 - w + ease(k)) * progress * cycle
+        hand = V(hip) + left * i * 0.285 + f * (0.68 + offset)
+        hand.z = 0.138 + 0.15 * sin(pi * k)
+        if i == 1:
+            hand += f * reach_door * 0.192
+        reach(
+            r,
+            side,
+            hand,
+            hand + left * i * 0.241 - f * 0.22 + V((0, 0, 0.28)),
+            f + left * 0.06 * i,
+            (0, 0, -1),
+        )
+    face(r, t, look=8 * cos(a - 0.64), Focus=0.77, OpenMouth=0.2 + 0.14 * sin(t * 7))
+
+
+def smoke():
+    panels = []
+    for i, y in enumerate([-0.68, 0.58, 1.91, -2.27]):
+        o, f = layer((-1.16, y, 1.27 + 0.114 * i), 4.38, 1.87, True, angle=0.048 * i, seed=i)
+        panels.append((o, f))
+
+    def move(t):
+        for i, (o, f) in enumerate(panels):
+            o.location.z = 1.294 + 0.069 * i + 0.057 * sin(3 * t + i)
+            f(t * 0.71)
+
+    return move
+
+
+def bag():
+    leather = mat("955733", grain=67)
+    b = obj(None, (-1.19, -0.94, 0.226))
+    box((0, 0, 0), (0.62, 0.188, 0.39), leather, 0.026, b)
+    box((0, -0.095, 0.085), (0.589, 0.031, 0.171), "76412b", 0.011, b)
+    for i in [-1, 1]:
+        box((i * 0.184, -0.112, 0), (0.056, 0.022, 0.086), mat("ebc47e", 0.32, 0.8), 0.007, b)
+        rod((i * 0.108, 0, 0.175), (i * 0.097, 0, 0.245), 0.016, leather, b)
+    rod((-0.097, 0, 0.245), (0.097, 0, 0.245), 0.018, leather, b)
+    return b
+
+
+def glasses():
+    o = obj(None, (-1.21, -1.64, 0.111))
+    m = mat("422520", 0.128, 0.39)
+    for i in [-1, 1]:
+
+        def pt(k):
+            return (0.033 * i + 0.029 * sin(k * pi / 14), 0, 0.019 * cos(k * pi / 14))
+
+        for k in range(28):
+            rod(pt(k), pt(k + 1), 0.00172, m, o)
+        rod((i * 0.061, 0, 0.007), (i * 0.069, 0.126, -0.013), 0.00144, m, o)
+        ball((i * 0.033, 0, 0), (0.056, 0.005, 0.036), mat("513221", 0.077, 0.89), o)
+    rod((-0.006, 0, 0.006), (0.006, 0, 0.006), 0.00172, m, o)
+    return o
+
+
+def phone():
+    o = obj(None, (0, 0, 1.38))
+    box((0, 0, 0), (0.084, 0.013, 0.171), chrome(), 0.006, o)
+    box((0, -0.0068, 0), (0.081, 0.003, 0.168), rubber, 0.0014, o)
+    box((0, -0.0085, 0), (0.075, 0.001, 0.156), led("173843", 0.6), 0, o)
+    label("911", (0, -0.01, 0.032), 0.032, led("ffffff", 2), o)
+    label("EMERGENCY", (0, -0.01, 0.058), 0.0075, led("e4f9ff", 1.2), o)
+    rod((0, -0.01, -0.038), (0, -0.011, -0.038), 0.015, led("27d783", 1.2), o)
+    label("CALL", (0, -0.012, -0.038), 0.0076, "ffffff", o)
+    return o
+
+
+def aisle(n):
+    if n == "call":
+        road()
+        o = phone()
+        lamp((-0.45, -0.19, 1.64), 8, "ffad78", 0.25, (0, 0, 1.3))
+
+        def call(t, u, n):
+            o.rotation_euler = (0.13 * sin(t * 4), -0.108 + 0.083 * u, 0.172 - 0.25 * u)
+            o.location.z = 1.38 + 0.004 * sin(t * 8)
+            cam((0.047 - 0.052 * u, -0.382 + 0.1 * u, 1.394), (0, 0, 1.38), 55, -6 * u, 0.0006, 3.8)
+
+        return call
+    window = n in ("window", "support")
+    base, (h, sp) = cabin(empty=True, vent=window)
+    fire = light_inside()
+    if n not in ("escape", "glasses", "case", "handle") and not window:
+        haze = smoke()
+    else:
+        haze = None
+    if n in ("door", "fumes", "low", "handle", "escape", "support"):
+        r = cast(
+            "npc_man" if n in ("door", "fumes") else "npc_woman" if n == "escape" else "mike", True
+        )
+    if n == "handle":
+        # View through the opening, just beyond the overturned roof.
+        box((-10, 0, -0.053), (16, 28, 0.095), mat("293948", 0.23, 0.38, grain=6))
+        box((-4, 0, 0.008), (0.127, 22, 0.012), shell)
+        for j in range(-1, 6):
+            y = 2 * j
+            rod((-6.4, y, 0.05), (-6.4, y, 0.85), 0.064, chrome())
+            rod((-6.4, y, 0.67), (-6.4, y + 2, 0.67), 0.073, chrome())
+            box((-6.4, y, 0.85), (0.081, 0.174, 0.063), led("ffb33f", 2))
+            box((-9.1, y, 3.5), (2, 2.03, 7.1), "192638")
+            for k in range(3):
+                box(
+                    (-8.088, y, 1.27 + 1.8 * k),
+                    (0.053, 1.23, 0.68),
+                    led(["ffd08d", "68cfff"][(j + k) % 2], 1.5),
+                )
+        lamp((-4, 3, 3.21), 414, "8cd3ff", 0.68, (-4, 2, 0))
+    if n == "escape":
+        box((-3.8, 0, -0.08), (3, 6, 0.145), mat("34475a", 0.2, 0.4, grain=6))
+        lamp((-3.84, 0, 1.36), 124, "bbeaff", 0.74, (-1.6, 0, 1))
+    if window:
+        w = obj(None, (-1.77, -0.93, 2.45))
+        box((0.517, 0, 0.01), (1.053, 1.473, 0.041), mat("355067", 0.163, 0.34), 0.016, w)
+        for j in [-1, 1]:
+            box((0.517, j * 0.711, 0), (1.13, 0.052, 0.082), chrome(), 0.018, w)
+        box((0.918, 0, -0.028), (0.139, 1.33, 0.021), led("ba241a", 0.74), 0.01, w)
+        sign = label("EMERGENCY EXIT", (0.918, 0, -0.044), 0.126, led("ffffff", 1.52), w)
+        sign.rotation_euler = (-pi, 0, pi / 2)
+        rod((0.717, -0.25, -0.079), (0.717, 0.25, -0.079), 0.028, gold, w)
+        lamp((-0.9, -1.1, 3.21), 179, "abdbff", 1, (-1, -1, 1.5))
+    if n == "case":
+        b = bag()
+    if n == "glasses":
+        g = glasses()
+        box((-1.22, -2.08, 0.22), (0.202, 0.025, 0.014), led("ff7628", 8), 0.005)
+        lamp((-1.19, -1.695, 0.213), 1.4, "ff7628", 0.087)
+
+    def step(t, u, n):
+        fire(t)
+        if haze:
+            haze(t)
+        if n in ("low", "door"):
+            atdoor = n == "door"
+            v = smooth(t, when(5, "door"), when(5, "flat")) if atdoor else 0
+            speed = 0.532 if atdoor else 0.651
+            a, btime = SHOTS[n]
+            travel = min(t - a, when(5, "door") - a) if atdoor else t - a
+            y = (0.01 if atdoor else 1.62) - travel * speed
+            low_walk(r, t, (-1.13, y, 0.573), 0, 1.104, speed * (1 - v), v)
+            if atdoor:
+                cam(
+                    (-0.39, -2.92 - 0.18 * u, 1.99 + 0.27 * u),
+                    (-1.13, y - 0.721 - v * 0.43, 0.49 - v * 0.29),
+                    36,
+                    -13 + 28 * u,
+                )
+            else:
+                cam(
+                    (-1.73 + 0.29 * u, y - 2.47, 0.31 + 0.4 * u),
+                    (-1.12, y - 0.57, 0.914),
+                    32,
+                    5 - 7 * u,
+                )
+        if n == "fumes":
+            rise = smooth(t, when(5, "stands"), when(5, "windows"))
+            up = smooth(t, when(5, "reach"), when(5, "overhead"))
+            cough = smooth(t, when(5, "smoke"), when(5, "breaths"))
+            d = smooth(t, when(5, "breaths"), when(5, "he never"))
+            r.location = (
+                -1.12 + 0.088 * sin(5 * t),
+                -1.883,
+                0.16 - 0.53 * (1 - rise) - 0.77 * d + 0.029 * sin(12 * t) * cough,
+            )
+            rotate(r, "Hips", xyz(13 * (1 - rise), -4 * sin(t * 5), 0))
+            rotate(r, "Spine", xyz(29 * (1 - rise) + cough * 16 + 53 * d, 13 * d, 0))
+            absolute(r, "Head", xyz(-36 * rise + 63 * cough + 22 * d + 6 * sin(8 * t), 6, 7))
+            update()
+            for s, i in sides:
+                ankle(r, s, (-1.12 + i * 0.164, -1.933 + i * 0.115, 0.223), pole=(0.33 * i, -1, 0))
+                q = loc(
+                    (-0.011 * i - 1.12, -2.37, 0.891),
+                    (-1.21 + i * 0.28, -2.061, 2.15),
+                    up * (1 - cough),
+                )
+                q.z -= d * 0.54
+                reach(r, s, q, (-1.12 + i * 0.49, -2, 1.1), (i * 0.2, -0.2, 1), (0, -1, 0))
+            cam(
+                (-0.56, -3.39, 1.32 - 0.51 * rise + 0.72 * d),
+                (-1.12, -1.96, 1.05 + 0.41 * rise - 0.83 * d),
+                27 + u * 3,
+                -7 + 16 * d,
+            )
+        if n == "glasses":
+            g.location.z = (
+                0.136
+                + 0.215 * max(0, 1 - 8 * u * u)
+                + 0.024 * abs(sin(37 * (u - 0.35))) * max(0, 1 - u * 1.53)
+            )
+            g.rotation_euler = (
+                0.15 + 1.2 * (1 - smooth(u, 0, 0.43)),
+                0.34 * (1 - smooth(u, 0, 0.35)),
+                -0.19,
+            )
+            cam(
+                (-1.267 + 0.08 * u, -1.981 + 0.091 * u, 0.209),
+                (-1.211, -1.635, 0.142),
+                44,
+                4,
+                0.0003,
+                6,
+            )
+        if n == "find":
+            q = smooth(t, when(10, "front"), when(10, "hatch most"))
+            cam(
+                (-0.477, -1.38 + 0.83 * q, 0.816 + 0.383 * q),
+                loc((-1.12, -2.49, 0.093), (-2.219, 0, 1.261), q),
+                27 + 8 * q,
+                5 * sin(pi * q),
+            )
+        if n in ("handle", "escape"):
+            twist = smooth(t, when(10, "turn"), when(10, "handle"))
+            push = smooth(t, when(10, "handle"), when(10, "push") + 0.18)
+            sp.rotation_euler.x = pi * 0.5 * twist
+            h.rotation_euler.y = 1.39 * push
+            if n == "handle":
+                r.location = (
+                    -1.41 - 0.544 * push,
+                    0.046 - 0.116 * push,
+                    -0.186 + 0.037 * sin(t * 5) - 0.09 * push,
+                )
+                r.rotation_euler.z = -pi / 2
+                rotate(r, "Hips", xyz(8 + push * 9, -6 * twist, 2))
+                rotate(r, "Spine", xyz(8 + 12 * push, 3, 11 * push + 5 * twist))
+                absolute(r, "Head", xyz(26 - 18 * push, 6, -17 + 24 * push))
+                face(r, t, Focus=0.93, Pain=0.49 * push, down=12)
+                update()
+                for s, i in sides:
+                    ankle(r, s, (-1.397 - 0.143 * i, -i * 0.232, 0.162), pole=(i * 0.31, -1, 0))
+                    goal = sp.matrix_world @ V((0.152, -i * 0.16, 0.024))
+                    target = loc((-1.73, -i * 0.301, 1.023), goal, smooth(u, 0.04, 0.42))
+                    reach(r, s, target, (-1.54, -i * 0.54, 0.83), (-1, 0, 0.32), (0, i, -0.5))
+                    curl(r, s, 8 + 40 * smooth(u, 0.26, 0.48))
+                cam(
+                    (-0.811 - 0.31 * u, -1.211 - 0.25 * u, 1.82 - 0.33 * u),
+                    (-1.924 - 0.464 * push, -0.05, 1.243 + 0.12 * push),
+                    34 + 2 * twist - 3 * push,
+                    -9 + 12 * u,
+                )
+            else:
+                low_walk(r, t, (-1.34 - 1.72 * u, 0, 0.979), -90, 0.8, 1.16)
+                cam((-3.66 - 0.76 * u, -0.39, 0.984 + 0.232 * u), (-2.23, 0, 1.154), 31, -3 + 6 * u)
+        if window:
+            v = smooth(t, when(11, "and have"), when(11, "hold"))
+            w.rotation_euler.y = -0.34 * v + 0.032 * sin(16 * t) * v
+            if n == "window":
+                cam((-0.22, -0.93, 0.685 + 0.389 * u), (-0.961, -0.93, 2.45), 24, 0)
+            else:
+                r.location = (-0.982, -0.863, 0.283 + 0.05 * v)
+                boxpos = V((-1, -0.853, 0.14))
+                if not hasattr(step, "podium"):
+                    step.podium = box(boxpos, (0.93, 0.877, 0.28), seal, 0.036)
+                absolute(r, "Head", xyz(-32 + 8 * cos(t * 4), -5, -12))
+                rotate(r, "Spine", xyz(3, 5 * sin(4 * t), 5))
+                face(r, t, down=-14, Focus=0.71)
+                update()
+                for s, i in sides:
+                    ankle(r, s, (-1 + i * 0.156, -0.85 + i * 0.067, 0.373))
+                reach(
+                    r,
+                    "Right",
+                    w.matrix_world @ V((0.72, 0.05, -0.148)),
+                    (-1.52, -1.13, 1.93),
+                    (0.56, 0, 1),
+                    (0, 1, 0.26),
+                )
+                cam((-0.47, -2.41 + 0.23 * u, 1.295 + 0.28 * u), (-1.123, -0.932, 2.02), 29, -8 + 6 * u)
+        if n == "case":
+            b.rotation_euler.z = 0.343
+            cam((-0.811, -2 + 0.15 * u, 0.966), (-1.193, -0.932, 0.292), 37, 8)
+
+    return step
+
+
+def circus():
+    r = cast("npc_b")
+    # A bespoke cobalt unitard on the extra's body.
+    silk = mat("2255af", 0.29, 0.14)
+    for o in r.children:
+        if o.get("part") in ("Jacket", "Trousers", "Coat skirts", "Tailoring"):
+            for i in range(len(o.data.materials)):
+                o.data.materials[i] = silk
+    gilt = mat("efbd4c", 0.35, 0.53)
+    cyl((0, 0, -0.11), 2.8, 0.21, gilt)
+    cyl((0, 0, -0.049), 2.72, 0.098, "82243e")
+    cyl((0, 0, -0.027), 1.91, 0.057, "d4a15c")
+    for i in range(-30, 31):
+        ball((i * 0.235, 3.21 + 0.151 * sin(i * 2), 2.3), (0.434, 0.41, 8), ["7a142c", "531833"][i % 2])
+        ball((i * 0.225, 2.836, 3.48 + 0.142 * cos(i * 0.34)), (0.1,) * 3, led("ffce75", 5))
+    cats = []
+    for i in range(3):
+        x = (i - 1) * 0.784
+        z = [1.39, 1.86, 1.39][i]
+        fur = ["d98140", "efe6d7", "646373"][i]
+        cyl((x, 1.235, z / 2), 0.281, z, "184f69")
+        cyl((x, 1.235, z), 0.317, 0.075, gilt)
+        c = obj(None, (x, 1.212, z))
+        ball((0, 0, 0.184), (0.292, 0.266, 0.372), fur, c)
+        ball((0, -0.075, 0.42), (0.413, 0.337, 0.359), fur, c)
+        for j in [-1, 1]:
+            ball((j * 0.091, -0.223, 0.455), (0.069, 0.048, 0.082), rubber, c)
+            ball((j * 0.079, -0.245, 0.473), (0.019,) * 3, "ffffff", c)
+            ball((j * 0.042, -0.231, 0.371), (0.103, 0.066, 0.075), "fae0c8", c)
+            mesh(
+                (0, 0, 0),
+                [
+                    (j * 0.174, -0.088, 0.682),
+                    (j * 0.024, -0.172, 0.504),
+                    (j * 0.196, -0.181, 0.461),
+                    (j * 0.133, 0.05, 0.452),
+                ],
+                [(0, 1, 2), (2, 3, 0), (0, 3, 1)],
+                fur,
+                c,
+            )
+            for k in range(3):
+                rod((j * 0.069, -0.26, 0.38), (j * 0.255, -0.25, 0.34 + k * 0.042), 0.003, "ffffff", c)
+        ball((0, -0.265, 0.402), (0.041, 0.033, 0.034), "ad6561", c)
+        sign = obj(None, (0.17, -0.152, 0.16), c)
+        rod((0, 0, 0), (0, 0, 0.591), 0.021, gilt, sign)
+        box((0, 0, 0.692), (0.427, 0.04, 0.326), gilt, 0.02, sign)
+        box((0, -0.019, 0.692), (0.391, 0.024, 0.291), "fffee4", 0.012, sign)
+        label("10", (0, -0.038, 0.693), 0.27, "151a27", sign)
+        cats.append((c, sign))
+    lamp((0, -1.41, 4.71), 525, "ffdeb7", 1.7, (0, 0, 0.2))
+    lamp((-1.74, 0.46, 2.96), 183, "9bbaff", 1.04, (0, 0, 1))
+    d = bpy.data.lights.new("Spot", "SPOT")
+    d.energy = 1360
+    d.spot_size = 0.79
+    d.spot_blend = 0.29
+    obj(d, (0, -0.56, 4.21))
+
+    def step(t, u, n):
+        lift = clamp((u - 0.119) / 0.486)
+        tuck = sin(pi * lift) ** 2
+        bend = 0.196 * (sin(pi * clamp(u / 0.13)) + sin(pi * clamp((u - 0.594) / 0.17)))
+        show = smooth(u, 0.583, 0.862)
+        for i, (c, sign) in enumerate(cats):
+            c.rotation_euler.z = 0.18 * sin(9 * t + i)
+            sign.rotation_euler.y = 1.66 * (
+                1 - smooth(u, 0.63 + 0.045 * i, 0.81 + 0.045 * i)
+            ) + 0.076 * sin(i + 13 * t)
+        rot = xyz(360 * ease(lift))
+        hip = r.data.bones["Hips"].head_local
+        r.rotation_euler = rot.to_euler()
+        r.location = (
+            V((-0.32 + 0.64 * lift, -0.681, hip.z - bend + 1.28 * 4 * lift * (1 - lift))) - rot @ hip
+        )
+        rotate(r, "Spine", xyz(31 * tuck + 76 * bend, 0, 0))
+        absolute(r, "Head", xyz(18 * tuck - 5 * show))
+        for s, i in sides:
+            point(r, s + "Arm", (i * (0.31 + show), -0.84 * tuck, -0.881 + 1.42 * show - 0.73 * tuck))
+            point(r, s + "ForeArm", (i * (0.24 + show), -0.28, -0.98 + 1.51 * show + 1.13 * tuck))
+            point(r, s + "UpLeg", (i * 0.098, -1.52 * tuck - 3 * bend, -1 + 1.755 * tuck))
+            point(r, s + "Leg", (i * 0.04, 1.16 * tuck + 3 * bend, -1 + 0.38 * tuck))
+            absolute(r, s + "Foot", xyz(34 * tuck))
+        face(r, t)
+        cam(
+            (0.81 - 1.21 * u, -5.34 + 0.41 * u, 1.64),
+            (0, 0, 1.471 + 0.25 * tuck),
+            35 + 2 * u,
+            3 * sin(2 * pi * u),
+        )
+
+    return step

@@ -35,7 +35,26 @@ def skin(w,keep=None):
     uv=UV.reshape(-1,4,2)[keep]
     o=geo('Skin',v[used],f.reshape(-1,4),m,uv,1,w.w[used])
     w.skin=o;w.used=used
-    if not w.main:return o
+    if not w.main:
+        if w.name=='npc_a':
+            m.node_tree.nodes['Principled BSDF'].inputs[0].links[0].from_node.inputs[2].default_value=(.194,.095,.067,1)
+        if w.fem:
+            x,y,z=(v[used]-w.O).T
+            lips=gauss((x/2.62)**4)*gauss((z+6.2)/.68)*smooth((2-y)/1.55)
+            blush=gauss((abs(x)-4.3)/2.1)*gauss((z+2.6)/1.16)*smooth((4-y)/1.6)
+            color=1-lips[:,None]*[.13,.64,.5]-blush[:,None]*[.015,.167,.128]
+            if w.name=='npc_woman':
+                lines=gauss((abs(x)-(1.95-.44*(z+4.55)))/.19)*gauss((z+5.8)/1.75)*smooth((2-y)/2)
+                color-=lines[:,None]*.21
+            attr=o.data.color_attributes.new(name='Rouge',type='FLOAT_COLOR',domain='POINT')
+            attr.data.foreach_set('color',np.c_[color,np.ones(len(color))].astype('f').ravel())
+            nt=m.node_tree
+            bs=nt.nodes['Principled BSDF']
+            tint=nt.nodes.new('ShaderNodeVertexColor');tint.layer_name='Rouge'
+            mul=nt.nodes.new('ShaderNodeMixRGB');mul.blend_type='MULTIPLY';mul.inputs[0].default_value=1
+            nt.links.new(bs.inputs[0].links[0].from_socket,mul.inputs[1])
+            nt.links.new(tint.outputs[0],mul.inputs[2]);nt.links.new(mul.outputs[0],bs.inputs[0])
+        return o
     u=o.data.uv_layers.new(name='Portrait')
     u.data.foreach_set('uv',np.array((uv-lo)/span,'f').ravel())
     nt=m.node_tree
@@ -96,6 +115,9 @@ def skin(w,keep=None):
 def details(w):
     v=w.v
     paths=[('teeth/teeth_base','Teeth','ffffff'),('tongue/tongue01','Tongue','a44746')]
+    if w.main:
+        __import__('oral').dental(w)
+        paths=paths[1:]
     if not w.main:paths+=[('eyebrows/eyebrow009','Brows','49312a')]
     for path,label,c in paths:
         a,f,uv=proxy(v,path)
@@ -132,7 +154,7 @@ def eyes(w):
             center=w.O+[s*(2.88 if fem else 2.91),1.17,.145 if fem else -.035]
         else:
             center=w.eye*[s,1,1]+[0,0,-.07]
-            diameter=1.24
+            diameter=1.43 if fem else 1.36
         w.pivots[bone]=center
         radius=1.91 if w.main else 1.70
         ns=88 if w.main else 28
@@ -145,6 +167,7 @@ def eyes(w):
         t=np.sin(a)*radius*2/diameter
         rad=np.random.default_rng(133).random(ns)
         base=np.array([.124,.132,.054] if fem else [.048,.089,.146])
+        if w.name in ('npc_a','npc_b'):base=np.array([.099,.048,.021])
         colors=base*(.64+rad*1.05)[None,:,None]*(.95-.28*np.sin(theta))[None,:,None]*np.ones_like(q)
         colors*=np.where(t>.86,.3,1)[:,:,None]
         colors[t[:,0]<.401]=.001
@@ -153,6 +176,11 @@ def eyes(w):
         o=grid('Globe.'+side,q+center,m,bind=bone)
         attr=o.data.color_attributes.new(name='Iris',type='FLOAT_COLOR',domain='POINT')
         attr.data.foreach_set('color',np.c_[colors.reshape(-1,3),np.ones(x.size)].astype('f').ravel())
+        if not w.main:
+            light=mat('Eye reflection','fbf6ea',.17)
+            param(light,'Emission Color',(1,.94,.86,1))
+            param(light,'Emission Strength',1.32)
+            ball('Eye spark',center+[-.16,-1.702-.024*s,.163],[.082,.038,.057],light,bone,10)
         if w.main:
             q[:,:,1]-=.025+.034*gauss(t/.96)
             light=mat('Window glint','ffffff',.19)

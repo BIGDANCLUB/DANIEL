@@ -23,10 +23,10 @@ def sculpt(p):
     fore=gauss((h-9.6)/8.7)
     cap=gauss((t-5)/6.8)
     sag=gauss((t-23)/4)
-    rho=1+.23*upper+.195*fore-.092*gauss((t-27)/3.3)-.055*cap
+    rho=1+.276*upper+.225*fore-.092*gauss((t-27)/3.3)-.055*cap
     blend=smooth((t-23)/9)
     ax=a*(1-blend)+b*blend
-    dx=((rho-1)*ax*(1.11+.14*front)+.25*upper+.16*fore)
+    dx=((rho-1)*ax*(1.11+.14*front)+.51*upper+.16*fore)
     # Distinct outer triceps head and brachioradialis.
     dx+=.62*gauss((a-5.8)/2.3)*gauss((t-14.8)/6.1)
     dx+=.54*gauss((b-4.7)/2.7)*gauss((h-5.1)/5.8)
@@ -51,6 +51,7 @@ def sculpt(p):
     return p
 
 def shirt(p):
+    p[:,0]-=np.sign(p[:,0])*.94*gauss((abs(p[:,0])-20.61)/2.84)*gauss((p[:,2]-134.21)/3.29)
     x,y,z=p.T.copy()
     r=abs(x)
     # Flatten the front plate, sweep up the lower costal edge toward the sternum.
@@ -92,9 +93,10 @@ def corrective(w):
     x,y,z=p.T
     for sign,side in [(1,'Left'),(-1,'Right')]:
         v=p.copy()
-        fac=gauss((t-17.4)/6.33)*smooth((x*sign-19)/5.4)*smooth((z-127)/5.2)
+        fac=gauss((t-18.75)/5.3)*smooth((x*sign-19)/5.4)*smooth((z-124)/4)
         v[:,1]-=fac*(2.27*gauss((a+.1)/4.87)*smooth((-y-3.2)/4.6)+.44*smooth((y+1)/4))
-        v[:,0]+=sign*a*.106*fac
+        v[:,0]+=sign*(a*.106+1.83*gauss((a-3)/4))*fac
+        v[:,2]+=1.1*fac
         label='Flex.'+side
         add(o,label,v)
         key=o.data.shape_keys.key_blocks[label]
@@ -103,3 +105,127 @@ def corrective(w):
         target=var.targets[0];target.id=w.rig;target.bone_target=side+'ForeArm'
         target.transform_type='ROT_W';target.rotation_mode='QUATERNION';target.transform_space='LOCAL_SPACE'
         drv.expression='min(1,max(0,(1-abs(bend))*2.75))'
+
+def sleeve_weights(p,base):
+    r,y,z=p.T.copy(); side=r>0;r=abs(r)
+    t,h,a,b=arm_frame(p)
+    u=smooth((z-120)/9)*smooth((r-11)/7.6)
+    # Nonlinear blend across the deltoid, independent from the nearby rib cage.
+    arm=smooth((r-17.2-.18*(146-z).clip(0,24))/8.8)
+    arm=np.maximum(arm,smooth((t-6)/9)*smooth((r-21.7)/3.73))
+    arm*=smooth((z-132)/6.24)
+    shoulder=smooth((r-10)/12)*.68*smooth((z-132)/10)
+    buf=np.zeros_like(base)
+    for k,q in zip(['Right','Left'],[~side,side]):
+        buf[:,list(weights).index(k+'Arm')]=q*arm
+        buf[:,list(weights).index(k+'Shoulder')]=q*shoulder*(1-arm)
+    buf[:,list(weights).index('Spine2')]=(1-arm)*(1-shoulder)
+    return base+(buf-base)*u[:,None]
+
+def relief(kind,r,z,back):
+    # Analytic height in cm. The two halves of each atlas are anterior/posterior.
+    g=gauss
+    tint=np.ones_like(z)
+    if kind=='Skin':
+        t=(r-21.35)*.451+(150.51-z)*.893
+        h=(r-33.75)*.598+(125.97-z)*.802
+        a=(r-21.35)*.893+(z-150.51)*.451
+        b=(r-33.75)*.802+(z-125.97)*.598
+        peak=g((t-18.4)/6.38)
+        swell=g((h-8.6)/8.77)
+        if back:
+            height=peak*(.78*g((a+2.2)/3.25)+.56*g((a-3.6)/2.66)-.37*g((a+.32*(t-16))/1.39))
+            height+=.47*g((b+.33*h-3)/2.69)*swell-.24*g((b-.19*h+1.5)/1.31)*swell
+            vessel=.119*g((b-.91*np.sin(h*.27)-1.1)/.28)*g((h-14)/7.2)
+        else:
+            e=t-23.6+.27*a
+            height=.92*g((a+1.1)/4.17)*peak-.38*g((a-3.4-.11*(t-18))/1.46)*peak
+            height-=.39*g(e/1.22)*g((a+1)/4.6)
+            height+=swell*(.57*g((b-2.91+.17*h)/2.24)-.24*g((b+.22*h)/1.35)+.34*g((b+3.6)/2.38))
+            height-=.29*g((h+.55*b+.43)/1.05)*g(b/3.7)
+            path=a-1.62+.24*(t-17)+.44*np.sin(t*.6)
+            vessel=.104*g(path/.245)*g((t-19.8)/7.65)
+            vessel+=.11*g((b+.75+.65*np.cos(h*.49)-.08*h)/.285)*g((h-11)/9.03)
+            vessel+=.098*g((b-1.52+.32*(h-6)+.29*np.sin(.65*h))/.212)*g((h-8)/5.11)
+            vessel+=.08*g((b+2.9-.34*(h-6)+.21*np.sin(h*.7))/.21)*g((h-6)/5.4)
+            tint-=.13*g(e/1.32)*g((a+1)/4.3)+.08*g((h+.4*b)/1.53)*g(b/4)
+        gate=smooth((r-19)/4)*smooth((z-102)/7)*smooth((149-z)/6)
+        return (height+vessel)*gate,1+(tint-1-vessel*.89)*gate
+    if kind=='Henley':
+        e=z-(137.8+2.21*g(r/5)-.013*(r-10)**2+.06*r)
+        q=r-19.8+.28*(z-146)
+        gate=smooth((22-r)/4)
+        if not back:
+            lower=g((e+.8)/1.09)*gate
+            height=(-.31*lower+.4*g((e-1.52)/2.52)*gate-.41*g(r/1.31)*g((z-144)/6.71))
+            height-=.59*g(q/1.46)*g((z-146)/6.5)
+            tint-=.23*lower+.21*g(q/1.67)*g((z-146)/7.1)+.20*g(r/1.53)*g((z-141)/4.3)
+        else:
+            valley=g((r-10-.51*(z-142))/1.95)*g((z-143)/8.5)
+            height=.77*g((r-14.3-.38*(z-136))/4.3)*g((z-135)/10.72)-.55*valley-.38*g(r/1.5)*g((z-144)/11)
+            tint-=.22*valley+.15*g(r/2.1)*g((z-144)/11)
+        crease=np.arctan2(z-136.7,23-r)
+        height+=.18*np.sin(20*crease+.23*r)*g((r-16.3)/5.1)*g((z-135.41)/6.48)
+        return height,tint
+    if kind=='Denim':
+        thigh=g((r-13.9)/6.11)*g((z-77)/17)
+        wrinkles=g((z-54)/6.26)*(1 if back else .54)+.95*g((z-22)/6.16)+.72*g((z-91)/6.11)
+        k=np.sin(2.14*z+.85*r)+.63*np.sin(3.32*z-.52*r)
+        tint+=.47*thigh+.49*g((r-15.7)/5.4)*g((z-56)/7.5)+wrinkles*(.37+.28*k)
+        return .164*wrinkles*k+.84*thigh-.27*g((r-10.18-.08*(z-72))/1.46)*g((z-72)/11),tint
+    t=np.arctan2(111-z,abs(12-r)+1.6)
+    return .26*np.sin(t*22+.064*r+.002*(z-113)**2)*g((z-101)/17)+.145*np.cos(.76*r-.086*z)*g((z-63)/12),tint
+def atlas(kind):
+    import cv2
+    cv2.setNumThreads(1)
+    start,stop={'Skin':(95,156),'Henley':(105,168),'Denim':(12,114),'Crepe':(50,151)}[kind]
+    extent=60 if kind=='Skin' else 38
+    res=896
+    z,r=np.meshgrid(np.linspace(start,stop,res,dtype='f'),np.linspace(0,extent,res,dtype='f'),indexing='ij')
+    maps=[]
+    for rear in [False,True]:
+        H,tint=relief(kind,r,z,rear)
+        dy,dx=np.gradient(H,(stop-start)/(res-1),extent/(res-1))
+        n=norm(np.stack([-dx,-dy,np.ones_like(dx)],-1))
+        maps.append(np.dstack([.5+.5*n,tint*.495]))
+    pixels=np.hstack(maps)
+    path=TMP/(kind+'-relief.png')
+    cv2.imwrite(str(path),np.clip(pixels[::-1,:,[2,1,0,3]]*255,0,255).astype('uint8'))
+    image=bpy.data.images.load(str(path))
+    image.alpha_mode='CHANNEL_PACKED'
+    image.colorspace_settings.name='Non-Color'
+    return image,start,stop,extent
+
+def relief_maps(w):
+    from expression import array
+    for kind in (['Skin','Henley','Denim'] if w.name=='mike' else ['Crepe']):
+        image,lo,hi,extent=atlas(kind)
+        mats=set()
+        for label in (['Overlap','Skirt','Bodice'] if kind=='Crepe' else [kind]):
+            ob=bpy.data.objects[label]
+            p=array(ob);me=ob.data
+            m=me.materials[0]
+            ix=np.array([l.vertex_index for l in me.loops])
+            ny=np.repeat(np.array([f.normal.y for f in me.polygons]),[f.loop_total for f in me.polygons])
+            x,y,z=p[ix].T
+            if kind=='Crepe':x=x.copy()
+            uv=me.uv_layers.new(name='Sculpt')
+            uv.data.foreach_set('uv',np.c_[.5*(abs(x)/extent+(ny>0)),(z-lo)/(hi-lo)].astype('f').ravel())
+            if m in mats:continue
+            mats.add(m)
+            nt=m.node_tree;node=nt.nodes.new;wire=nt.links.new
+            tc=node('ShaderNodeUVMap');tc.uv_map='Sculpt'
+            tex=node('ShaderNodeTexImage');tex.image=image;tex.extension='EXTEND'
+            wire(tc.outputs[0],tex.inputs[0])
+            n=node('ShaderNodeNormalMap');n.uv_map='Sculpt'
+            wire(tex.outputs[0],n.inputs[1])
+            bs=nt.nodes['Principled BSDF']
+            bump=bs.inputs['Normal'].links[0].from_node
+            wire(n.outputs[0],bump.inputs['Normal'])
+            if kind=='Crepe':continue
+            mul=node('ShaderNodeMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=2.024
+            wire(tex.outputs['Alpha'],mul.inputs[0])
+            mix=node('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+            wire(bs.inputs[0].links[0].from_socket,mix.inputs[1])
+            wire(mul.outputs[0],mix.inputs[2])
+            wire(mix.outputs[0],bs.inputs[0])

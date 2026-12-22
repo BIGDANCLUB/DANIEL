@@ -44,6 +44,9 @@ def lite(root,enabled=True):
             ob.hide_render=hide
 def pose(rig,action='stand'):
     neutral(rig)
+    if 'Tear' in rig:
+        rig['Tear']=False
+        rig.update_tag()
     for o in rig.children:
         if o.type=='MESH' and o.data.shape_keys and 'Overhead' in o.data.shape_keys.key_blocks:
             o.data.shape_keys.key_blocks['Overhead'].value=float(action=='hang')
@@ -137,8 +140,8 @@ def reach(root,side,target,hint,fingers,normal):
 
 def embrace(m,e):
     for r in (m,e):pose(r,'stand')
-    m.location=(-.17,.079,0);m.rotation_euler.z=radians(65)
-    e.location=(.16,-.06,0);e.rotation_euler.z=radians(-76)
+    m.location=(-.158,.079,0);m.rotation_euler.z=radians(65)
+    e.location=(.148,-.06,0);e.rotation_euler.z=radians(-76)
     rotate(m,'Spine2',xyz_rotation(5,5,-3))
     rotate(m,'Neck',xyz_rotation(12,13,-13))
     absolute(m,'Head',xyz_rotation(20,14,-34))
@@ -155,8 +158,16 @@ def embrace(m,e):
     rotate(m,'RightShoulder',xyz_rotation(0,0,16))
     reach(m,'Right',(.119,-.264,1.148),(-.08,-.48,1.25),(.92,.59,.094),(-.35,1,0))
     reach(m,'Left',(.329,-.187,1.321),(.372,.152,1.218),(-.764,-.73,.1),(-.81,.72,0))
-    reach(e,'Left',(-.177,-.127,1.174),(.009,-.215,1.162),(-.94,.47,.18),(.52,.95,0))
-    reach(e,'Right',(-.117,.218,1.257),(.01,.201,1.147),(-1,-.22,.4),(.05,-1,.02))
+    reach(e,'Left',(-.157,-.142,1.223),(.009,-.25,1.162),(-.92,.44,.26),(.55,.94,.39))
+    reach(e,'Right',(-.117,.226,1.257),(.01,.201,1.147),(-1,-.22,.4),(.05,-1,.02))
+    curl(e,'Left',5)
+    for f,angle in zip(('Index','Middle','Ring','Pinky'),(8,1,-4,-10)):
+        rotate(e,'LeftHand'+f+'1',xyz_rotation(angle,2))
+    for j,direction in enumerate(((-.70,-.09,.83),(-.55,.03,.86),(-.58,.29,.79)),1):
+        point(e,'LeftHandThumb'+str(j),e.matrix_world.to_quaternion().inverted()@Vector(direction))
+    if 'Tear' in e:
+        e['Tear']=True
+        e.update_tag()
     flow=part(e,'Flow controls').data.shape_keys.key_blocks
     flow['SwayRight'].value=.42
     bpy.context.view_layer.update()

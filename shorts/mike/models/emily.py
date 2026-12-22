@@ -9,7 +9,10 @@ def skirt(w,m):
         ang=np.arctan2(113-z,np.maximum(.1,12-x))
         wave=np.sin(23*ang+.065*x+.002*(z-113)**2)
         fold=(.5*wave+.17*np.sin(39*ang))*gauss((z-110)/18)*smooth(np.cos(t)*1.66)
-        fold+=.17*np.sin(9*t+.08*z)*gauss((z-63)/22)+extra
+        s=smooth((112-z)/49)
+        phase=10*t+.4*np.sin(3*t)+.019*(z-74)
+        fold+=s*(.72*np.sin(phase)+.29*np.sin(2*phase+.7)+.23*np.sin(14*t+.04*z))+extra
+        fold*=1-.77*smooth((z-106)/5)
         return ellipse(t,a+fold,b+fold,c,z)
     t,z=np.meshgrid(np.linspace(-pi,pi,97)[:-1],np.linspace(55.4,113.5,64))
     def skirt_weights(q):
@@ -70,7 +73,26 @@ def shoes(w):
         # Domed instep fills the opening of the pump.
         ball('Instep',[x,y-4.35,6.46],[3.57,8.51,3.48],mat('Instep skin','c89276',.58),side,24,basis=rotation(np.array([0.,-1,0]),np.array([0.,-1,-.36])).T)
 def outfit(w):
-    m=textile('Scarlet crepe','ac0b27')
+    m=textile('Scarlet crepe','93091c')
+    param(m,'Roughness',.84)
+    param(m,'Specular IOR Level',.14)
+    param(m,'Sheen Weight',.062)
+    nt=m.node_tree;wire=nt.links.new
+    bump=nt.nodes['Principled BSDF'].inputs['Normal'].links[0].from_node
+    weave=nt.nodes.new('ShaderNodeMath');weave.operation='MULTIPLY'
+    for i,axis in enumerate('XZ'):
+        yarn=nt.nodes.new('ShaderNodeTexWave')
+        yarn.bands_direction=axis
+        yarn.inputs['Scale'].default_value=812+i*57
+        yarn.inputs['Distortion'].default_value=.48
+        wire(nt.nodes['Texture Coordinate'].outputs['Object'],yarn.inputs[0])
+        wire(yarn.outputs[0],weave.inputs[i])
+    grain=nt.nodes.new('ShaderNodeMixRGB')
+    grain.inputs[0].default_value=.66
+    wire(bump.inputs['Height'].links[0].from_socket,grain.inputs[1])
+    wire(weave.outputs[0],grain.inputs[2])
+    wire(grain.outputs[0],bump.inputs['Height'])
+    bump.inputs['Distance'].default_value=.00021
     shirt,_=foundation(w,m,m)
     x=np.linspace(.5,11.55,38)
     p=shirt(x,130.52-1.48*x,off=.11)
@@ -78,3 +100,34 @@ def outfit(w):
     skirt(w,m)
     necklace(w)
     shoes(w)
+
+def tear(w):
+    wet=mat('Tear film','90b5bd',.072)
+    param(wet,'IOR',1.333)
+    param(wet,'Coat Weight',.86)
+    param(wet,'Coat Roughness',.046)
+    nt=wet.node_tree
+    out=nt.nodes.get('Material Output')
+    mix=nt.nodes.new('ShaderNodeMixShader')
+    mix.inputs[0].default_value=.58
+    nt.links.new(nt.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[1])
+    nt.links.new(nt.nodes['Principled BSDF'].outputs[0],mix.inputs[2])
+    nt.links.new(mix.outputs[0],out.inputs[0])
+    z=w.O[2]-1.16
+    x=4.27
+    p=surface(w.v,F.tolist())(x,z,off=.115)
+    ball('Tear',p,[.192,.164,.37],wet,n=20)
+    gleam=mat('Reflection','fcfcf7',.13)
+    param(gleam,'Emission Color',(1.,.94,.88,1.))
+    param(gleam,'Emission Strength',1.21)
+    ball('Tear shine',p+[.109,-.136,.133],[.06,.054,.093],gleam)
+
+def tear_control(w):
+    w.rig['Tear']=False
+    for ob in w.rig.children:
+        if ob.name.startswith('Tear'):
+            for key in ('hide_render','hide_viewport'):
+                d=ob.driver_add(key).driver
+                v=d.variables.new();v.name='tear';v.type='SINGLE_PROP'
+                v.targets[0].id=w.rig;v.targets[0].data_path='["Tear"]'
+                d.expression='1-tear'

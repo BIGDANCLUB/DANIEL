@@ -203,6 +203,8 @@ struct Builder{
                     double lip=bell(abs(a.p.x),95.,15.)*bell(a.p.y,240.,8.9)*smooth(-8.,1.,a.p.z);
                     hue=mix(hue,rgb(0xefac9b),lip);
                     r*=1.-.84*lip;
+                    double fold=bell(abs(a.p.x),72.,7.6)*bell(a.p.y,251.,7.7)*smooth(3.,17.,a.p.z);
+                    hue=mix(hue,rgb(0xd28276),.82*fold);
                 }
             }
             a.p+=a.n*r;a.n=-a.n;a.c=hue;
@@ -256,7 +258,7 @@ Pt garment(const Corner &c){
     // Carry the front layer behind the rolled edge, across the small
     // valley between the pectoral fold and the inner upper arm.
     double foldEase=smooth(50.,61.,x)*bell(y,256.6,10.7)*bell(p.z,15.8,12.5);
-    q.x+=sgn(p.x)*5.65*foldEase;
+    q.x+=sgn(p.x)*5.92*foldEase*(.153+.847*smooth(-.81,4.97,c.d));
     double hem=346.51+1.85*sin(3*a+.39)+1.06*sin(7*a)-.39*cos(12*a);
     double crease=bell(y,hem,2.22)*front;
     double roll=bell(y,hem+.24,3.6);
@@ -449,11 +451,11 @@ void tailor(const Surface&mesh,bool withHead){
         }
     }
     part("08 / Neck shoulders arms and hands");
-    arms.publish(skin,{.705,0x864c45});
+    arms.publish(skin,{.745,0x82463f});
     joinNeck(withHead);
     highNeck();
     part("12 / Rib knit");knit.publish(rib,{.39,0x501829});
     part("13 / Armhole piping");tape.publish(cloth);returnEdge.publish(ends);
-    part("17 / Legs");legs.publish(skin,{.716,0x8b5047});
+    part("17 / Legs");legs.publish(skin,{.842,0x7f423f});
 }
 } // namespace atelier::body

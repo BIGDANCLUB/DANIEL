@@ -54,6 +54,12 @@ struct Last {
         y+=.26*roll;
         y-=1.08*roll*sq(x/20.4);
         y-=1.18*sq(x/22.)*smooth(986.,1006.,h)*smooth(27.,58.,station);
+        // Roll the outer quarters of the cap into the welt. The ball
+        // of the foot remains flat, with an upturn under the toe.
+        double toeBox=smooth(21.,61.,station)*smooth(970.,999.,h);
+        x*=1.-.05*toeBox;
+        z-=1.62*smooth(996.,1008.,h)*smooth(58.,75.,station);
+        y-=(1.18*sq(x/22.)*smooth(14.,44.,station)+2.24*smooth(46.,78.,station))*smooth(985.,1007.,h);
         return {x,y,z};
     }
     V place(V p)const{
@@ -72,7 +78,7 @@ struct Last {
         double cap=p.z+.021*sq(p.x)-53.;
         double shown=smooth(971.,987.,h)*smooth(1005.,998.,h);
         shine+=.83*bell(p.z,69.,11.3)*bell(h,993.,6.48)*shown;
-        shine+=.64*bell(p.x,-1.5,7.6)*bell(h,996.2,1.92)*smooth(62.,75.,p.z);
+        shine+=.97*bell(p.x,-1.6,5.8)*bell(h,996.2,2.13)*smooth(61.,71.,p.z);
         shine+=.26*bell(p.x,-.8,5.7)*smooth(970.,949.,h);
         shine+=.26*bell(p.z,43.,16.)*bell(h,985.,5.84);
         shine+=.415*bell(p.z,43.,15.)*bell(h,983.,5.88)*smooth(.21,.85,c);
@@ -142,24 +148,31 @@ struct Last {
                 [&](double){return dz?.152:.318;},
                 [&](V,double){return rgb(dz?0x85574a:0x351f1c);},Y);
         }
+        auto floorY=[&](V p){
+            double arch=min(1014.5125,sole(p.z)+6.7);
+            double edge=2.74*sq(smooth(14.2,23.,abs(p.x)))*smooth(9.,37.,p.z);
+            return arch-edge-3.94*smooth(48.,81.,p.z);
+        };
         auto tread=[&](double u,double t){
             double a=u*tau;
             V p=local(a,1008.1);
             p+=V{sin(a),0,cos(a)}*(.2+.79*sin(pi*t));
             // Flatten only the part of the outsole in contact with the floor.
-            double end=min(1014.5125,p.y+6.48+.169*bell(p.z,47.,11.));
-            end-=1.24*smooth(51.,82.,p.z)+1.27*sq(p.x/22.)*smooth(39.,67.,p.z);
-            p.x*=1.-.031*smooth(.69,1.,t)*smooth(18.,54.,p.z);
-            p.y=mix(p.y-.39,end,t);
+            p.x*=1.-.038*smooth(.23,1.,t)*smooth(12.,37.,p.z);
+            p.z-=1.08*smooth(.31,1.,t)*smooth(42.,71.,p.z);
+            p.y=mix(p.y-.39,floorY(p),t);
             return p;
         };
         grid(leather,nu,9,[&](double u,double v){
             V c=rgb(0x432b28)*(.94+.37*bell(v,.31,.091)-.27*bell(v,.57,.062)-.22*smooth(.74,1.,v));
             return Pt(place(tread(u,v)),c);
         },s,{},true);
-        grid(leather,nu,3,[&](double u,double v){
+        grid(leather,nu,9,[&](double u,double v){
             V p=tread(u,1.);
             p.x*=1-v;
+            // Set the bearing surface of the ball at heel level. The welt
+            // stays slightly off the ground on the medial and lateral edges.
+            p.y=floorY(p);
             return Pt(place(p),rgb(0x291e1e));
         },s,{},true);
         auto block=[](double a,double v){

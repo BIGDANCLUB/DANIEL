@@ -7,6 +7,8 @@ export LP_NUM_THREADS := 2
 BODY := ../body
 FACE ?= ../face_a/out/minase_v6_face_a.vrm
 export FACE
+# 髪を下げた後の背の高さ
+export HEIGHT := 1.665
 HEAD := $(FACE)
 MODEL := out/minase_v6.vrm
 BINARY := out/minase_v6.glb
@@ -17,10 +19,14 @@ all: model
 model: $(MODEL) $(BINARY)
 .tmp out:
 	mkdir -p $@
-$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs lengths.cjs satin.cjs jaw.cjs | .tmp out
+$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs lengths.cjs satin.cjs jaw.cjs ../crown/lower_crown.py | .tmp out
 	$(MAKE) -C $(BODY) .tmp/build
 	node assemble.cjs
 	node seam.cjs
+	node identity.cjs
+	# 髪の高さ（ユーザー決定②）。合体の最後に1回だけかける
+	python3 ../crown/lower_crown.py $@ .tmp/crown.vrm 15 1.549 0.09
+	mv .tmp/crown.vrm $@
 $(BINARY): $(MODEL) animation.cjs
 	node animation.cjs
 scan: $(MODEL)
@@ -29,13 +35,13 @@ scan: $(MODEL)
 	cd $(BODY) && PROPS=.tmp/props-v6.json MODEL=../merge/$(MODEL) HAIR=1 REPORTS=../merge/out node motion.cjs
 check: model scan
 	node seam.cjs
-	node identity.cjs
 	node $(BODY)/validate.cjs $(MODEL)
 	node $(BODY)/validate.cjs $(BINARY)
 	node $(BODY)/render.cjs check v6
 	node $(BODY)/render.cjs check glb
 	node playback.cjs
 	node midpoints.cjs
+	node elevation.cjs
 	node $(BODY)/render.cjs fit v6
 	node $(BODY)/render.cjs measure v6
 compare: model

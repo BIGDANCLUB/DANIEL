@@ -59,7 +59,7 @@ async function validate(file,where='out') {
   fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n')
   console.log(JSON.stringify({...report,takes:report.takes?.length,expressions:report.expressions?.length}))
   assert.equal(report.errors,0);assert(report.vsV4<=2.5)
-  assert(Math.abs(report.height-1.68)<.000001)
+  assert(Math.abs(report.height-(+process.env.HEIGHT||1.68))<.000001)
 }
 if(require.main===module)validate(process.argv[2]||'out/minase_v6_body.vrm',process.argv[3]).catch(e=>{console.error(e);process.exitCode=1})
 module.exports={validate}

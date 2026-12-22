@@ -125,9 +125,9 @@ function bindBody(g) {
   // Shading follows the normal targets on the seat and the unsupported folds.
   const skirt=g.materials.find(m=>m.name==='Minase | midnight twill')
   skirt.extensions.VRMC_materials_mtoon={
-    specVersion:'1.0',shadeColorFactor:[.355,.367,.421],
+    specVersion:'1.0',shadeColorFactor:[.337,.341,.388],
     shadeMultiplyTexture:{...skirt.pbrMetallicRoughness.baseColorTexture},
-    shadingShiftFactor:.458,shadingToonyFactor:.345,giEqualizationFactor:.84,outlineWidthMode:'none'
+    shadingShiftFactor:.335,shadingToonyFactor:.26,giEqualizationFactor:.84,outlineWidthMode:'none'
   }
   // Assign expressions by name including the new seated grip on mesh 08.
   const custom=g.extensions.VRMC_vrm.expressions.custom
@@ -237,7 +237,8 @@ function stand(g) {
       }
       set('LowerArm',q(11.67,-7.87*s,4.65*s))
       set('Hand',q(6.11,2.03*s,5.94*s))
-      set('ThumbMetacarpal',q(-13.35,8.13*s,11.99*s))
+      // Follow the asymmetrical pleat falling under each thumb.
+      set('ThumbMetacarpal',s>0?q(-13.35,9.08,10.64):q(-13.35,8.13*s,11.99*s))
       set('ThumbProximal',q(0,18.18*s,0))
       set('ThumbDistal',q(0,17.53*s,-s))
       for(const [i,n] of ['Index','Middle','Ring','Little'].entries()){

@@ -89,10 +89,10 @@ export async function turns(draw,key,frames){
   return b.jpg()
 }
 
-// Three close inspections that are hard to judge at full-body scale.
+// Inspect deformed details and thin contours at the same scale as the proofs.
 export async function detail(draw,key,frames){
   const w=692,h=530,row=650
-  const b=board(3*w+96,116+3*row)
+  const b=board(3*w+96,116+4*row)
   b.title('水無瀬　 動かしたときの形','12    /    CLOSE-UP     •     v6')
   function band(j,name,caption,labels,base,views){
     const top=112+row*j
@@ -116,6 +116,10 @@ export async function detail(draw,key,frames){
     ['正面を向く','DM-006　630 f','DM-006　1648 f'],
     {take:'Drive',face:null,yaw:133,span:207,y:155,z:-26},
     [{},{replay:frames['DM-006_630']},{replay:frames['DM-006_1648']}])
+  band(3,'白い背景での輪郭','横髪の反射、腕から指に続く線、ふくらはぎと靴底の丸みを拡大。',
+    ['横顔　90°','腕を下ろした手','脚とブーツ'],
+    {take:'Vowels',time:0,bg:0xffffff},
+    [{span:183,y:94,yaw:90,z:-5},{span:252,y:463,x:111,yaw:-4},{span:283,y:890,yaw:13,z:11}])
   return b.jpg()
 }
 

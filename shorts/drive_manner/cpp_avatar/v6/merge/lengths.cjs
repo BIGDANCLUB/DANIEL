@@ -77,6 +77,7 @@ module.exports=function lengths(d){
   for(const p of mesh.primitives){
     const a=p.attributes,pos=raw(a.POSITION,Float32Array)
     const j=raw(a.JOINTS_0,Uint8Array),w=raw(a.WEIGHTS_0,Uint16Array)
+    const colors=g.materials[p.material].name==='Minase | raven satin'?raw(a.COLOR_0,Uint16Array):null
     const seated=p.targets[mesh.extras.targetNames.indexOf('seatDrape')].POSITION
     const sm=raw(seated,Float32Array)
     assert.equal(g.accessors[p.indices].componentType,5123)
@@ -161,6 +162,44 @@ module.exports=function lengths(d){
           const part=ramp(142,191,y)
           sm[3*i]+=S*drop*5.3*part
           sm[3*i+2]-=S*drop*(12-6*ramp(130,213,y))*part
+        }
+        // A loose layer drops along the outside of the turn before
+        // merging into the fall below the shoulder.
+        const fall=ramp(155,222,y)*ramp(372,252,y)
+        const high=ramp(104,168,y)*ramp(284,196,y)
+        const fallSafe=fall*ramp(173,197,y)
+        const tuck=({15:10,16:8,17:8,19:-1,21:7,22:8,26:2})[strand]||0
+        sm[3*i]-=S*tuck*fallSafe
+        if(strand===17){
+          sm[3*i]-=S*high*5.1*ramp(157,206,y)
+          sm[3*i+2]-=S*high*7.4
+        }else if(strand===22){
+          sm[3*i]-=S*high*15.7
+          sm[3*i+2]-=S*high*7.6
+        }else if(strand===18){
+          sm[3*i]-=S*high*7
+        }else if(strand===16||strand===19){
+          sm[3*i+2]+=S*fallSafe*1.6
+        }
+        const liftBack=ramp(109,169,y)*ramp(272,205,y)
+        if(strand>=7&&strand<=12){
+          sm[3*i]-=S*liftBack*(2.8+4.6*Math.cos(2.6*strand))
+          sm[3*i+2]-=S*liftBack*(4.1+3.4*Math.sin(1.2*strand))
+        }
+        // Offset the far curtain on the outside of the arc.
+        const edge=({11:2,12:5,13:6.5,14:7,18:5,20:6,23:1.5})[strand]||0
+        const slack=edge*ramp(89,158,y)*ramp(248,156,y)
+        sm[3*i]+=S*.85*slack
+        sm[3*i+2]-=S*.8*slack
+        if(strand===18||strand===20){
+          sm[3*i+2]+=S*(strand===18?4.65:.82)*ramp(163,222,y)*ramp(320,249,y)
+        }
+        // Preserve the highlights on the crown. Below the jaw, a
+        // small difference in value helps separate overlapping locks.
+        if(colors){
+          const mask=ramp(109,176,y)*ramp(334,269,y)
+          const shade=1-mask*(.086+.084*Math.cos(strand*2.7))
+          for(let c=0;c<3;c++)colors[i*4+c]=Math.round(shade*colors[i*4+c])
         }
         changed++
       }

@@ -77,10 +77,12 @@ struct Drape {
         // The free edges of the valley open at the hem.
         ang-=(.029-.016*v)*sin(k)*fullness;
         double hem=779.4+1.83*cos(2*ang)+1.2*cos(4*ang)+.79*cos(3*ang-.27)+1.41*sin(6*ang+.87)
-                  -4.11*bell(d,0.,.196)-1.71*cos(k);
-        double y=mix(371.,hem,v);
+                  -3.84*bell(d,0.,.196)-1.57*cos(k)-5.74*sq(sin(ang))-4.97*smooth(.44,1.,-cos(ang));
+        // Concentrate the bottom two stations at the turned seam.
+        double band=smooth(.937,1.,v);
+        double y=mix(371.,hem,v+.866*(1.-v)*band);
         V p=silhouette.point(ang,y);
-        p+=V{sin(ang),0,cos(ang)}*radius;
+        p+=V{sin(ang),0,cos(ang)}*(radius-2.67*pow(v,91));
         // Give the resting fingers room along the side panel.
         p.x-=sgn(p.x)*6.13*bell(y,545.,76.)*bell(p.z,11.,29.)*smooth(72.,88.,abs(p.x));
         return p;
@@ -88,6 +90,10 @@ struct Drape {
     V lap(double angle,double v,bool cafe)const{
         // Material lines fan diagonally from the hip to the knee, then
         // turn down on the unsupported panel. Ease is largest at the rear.
+        // The length taken up at the outer hip releases diagonally
+        // over the lap. Carry the whole surface through the warp.
+        double sweepAngle=sin(angle);
+        angle+=.175*sweepAngle*bell(cos(angle),.525,.565)*bell(v,.228,.208)*smooth(.013,.126,v);
         double side=sin(angle);
         double a=angle+side*abs(side)*(
             .578*bell(v,.377,.249)-.327*bell(v,.691,.183)+.023*sin(4*angle+4*v)*sin(pi*v));
@@ -176,6 +182,17 @@ struct Drape {
             double u=smooth(117.,97.,z);
             y-=u*.5*(y-486.34+sqrt(sq(y-486.34)+.18));
         }
+        // Let the loose panel settle after the last point of support.
+        // Work in the local space of the draped cloth, so neighbouring
+        // pleats receive the same displacement along the knee bend.
+        double fall=smooth(91.,139.,z)*smooth(277.,163.,z);
+        double freeEdge=smooth(451.,534.,y)*smooth(286.,164.,z);
+        z-=freeEdge*(12.6+7.1*smooth(535.,601.,y));
+        y+=fall*6.9*bell(y,485.,51.)+freeEdge*14.2*smooth(523.,601.,y);
+        double arc=y+.00265*sq(z-37.)+.031*z;
+        double extent=smooth(51.,82.,abs(x))*bell(z,78.,87.);
+        x+=sgn(x)*extent*(3.31*bell(arc,449.,14.7)-5.4*bell(arc,467.,8.62)
+                    +3.01*bell(arc,477.,7.2)-2.96*bell(arc,426.,7.1));
         if(!cafe){
             // Take up the tension of the lap belt over a broad zone.
             double top=396.8+.00191*sq(x)+5.03*bell(z,116.,43.)-.139*max(0.,z-132.);
@@ -227,18 +244,41 @@ void makeSkirt(){
         double lip=bell(d,-.076-.048*t,.011+.02*t);
         double crest=bell(d,.227,.156);
         double shade=relax*(.62+.38*smooth(.1,.51,t));
-        double seatEase=1.-.868*pow(abs(sin(a)),2.5)*bell(t,.498,.253);
+        double seatEase=1.-.727*pow(abs(sin(a)),2.08)*bell(t,.401,.222);
         shade*=seatEase;
-        V base=mix(rgb(0x373757),rgb(0x404169),.49+.077*sin(3*a+.27)+.051*cos(7*a-.12));
-        V color=mix(base,rgb(0x171828),.915*shade*hollow);
-        color=mix(color,rgb(0x0e1020),.395*core*smooth(.005,.076,t)+.26*lip*shade);
+        V base=mix(rgb(0x39395a),rgb(0x43436b),.49+.077*sin(3*a+.27)+.051*cos(7*a-.12));
+        V color=mix(base,rgb(0x171828),.866*shade*hollow);
+        color=mix(color,rgb(0x0e1020),.348*core*smooth(.005,.076,t)*(.32+.68*seatEase)+.26*lip*shade);
         double twill=.007*sin(tau*(151*u+51*t))+.005*cos(tau*(269*u-77*t));
         color*=.996+.022*relax*crest+twill-.122*bell(t,0.,.054)-.334*bell(t,.998,.0032);
         fabric.set(i,j,color);
     }
     wool=paint("Minase | midnight twill",fabric);
     constexpr int n=24*Drape::panels,rows=52;
-    drapedPanel(wool,n,rows,[&](double u,double v,int sit){return shape.point(u,v,sit);},1);
+    // Relax only the compressed length beside the hip and around the
+    // seat. Keep both boundaries, the hem and the contact patch fixed.
+    vector<V> posed[2];
+    for(int k=0;k<2;k++){
+        vector<V>& p=posed[k];
+        for(int j=0;j<=rows;j++)for(int i=0;i<n;i++)
+            p.push_back(shape.lap(double(i)*tau/n,double(j)/rows,k==1));
+        for(int pass=0;pass<5;pass++){
+            auto q=p;
+            for(int j=1;j<rows;j++)for(int i=0;i<n;i++){
+                int id=i+j*n,l=(i+n-1)%n+j*n,r=(i+1)%n+j*n;
+                auto [x,y,z]=q[id];
+                double w=smooth(39.,79.,abs(x))*smooth(397.,439.,y)*smooth(553.,501.,y)
+                       *smooth(217.,121.,z)*smooth(.702,.597,double(j)/rows);
+                V lane=(q[l]+q[r])*.5, along=(q[id+n]+q[id-n])*.5;
+                p[id]=mix(q[id],mix(lane,along,.427),.858*w);
+            }
+        }
+    }
+    drapedPanel(wool,n,rows,[&](double u,double v,int sit){
+        auto p=shape.point(u,v,0);
+        if(sit)p.p=posed[sit-1][(int)round(v*rows)*n+(int)round(u*n)%n];
+        return p;
+    },1);
     drapedPanel(ends,n,12,[&](double u,double v,int sit){
         auto p=shape.point(u,.75+.25*v,sit,1.11+1.6*sq(1.-v));p.c=rgb(0x15182a)*(.76+.23*v);return p;
     },-1);

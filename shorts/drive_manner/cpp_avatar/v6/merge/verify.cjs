@@ -62,11 +62,18 @@ for(const key of ['body','v6']){
   assert(timing.count>=9&&timing.ratio<=1.6)
   rec.timing={medianMs:timing.v6Ms,v4Ms:timing.v4Ms,ratio:+timing.ratio.toFixed(4)}
   rec.proportions=read('proportions')[key]
+  rec.standingSupport=require('./support.cjs')(model)
+  const contacts=Object.values(rec.standingSupport)
+  assert.equal(contacts.length,4)
+  for(const area of contacts){
+    assert(area.nearFloorVertices>=3&&area.widthMm>0&&area.depthMm>0)
+    assert(Math.abs(area.minimumMm-contacts[0].minimumMm)<.05)
+  }
   if(key==='body'){
     scan('self8',740);scan('self16',740)
   }else{
     checkBin('out/minase_v6.glb','glb')
-    scan('turns',96);scan('belt_arcs',112);scan('midpoints',723)
+    scan('turns',96);scan('belt_arcs',112);scan('midpoints',723);scan('elevation',128)
     const p=read('playback')
     assert.equal(p.frames,734);assert.equal(p.bones,73)
     assert.equal(Object.keys(p.clips).length,11);assert(p.meshes>0)
@@ -86,6 +93,44 @@ for(const key of ['body','v6']){
     assert.equal(jaw.expected.name,'DM-006_420');assert(jaw.expected.diff>0)
     rec.faceIdentity=identity
     rec.jaw=jaw
+    // Check the actual animation channels independently of the studio
+    // samples. The in-car actor overwrites some weights after playback.
+    const {load}=require('../body/pack.cjs')
+    // The GLB exporter appends animation curves and removes the VRM thumbnail.
+    // Compare the remaining geometry, skinning and images by content.
+    const base=load(model),animated=load('out/minase_v6.glb')
+    for(const key of ['meshes','nodes','skins'])assert.deepEqual(base.g[key],animated.g[key])
+    for(const [i,entry]of base.g.accessors.entries()){
+      const {bufferView:source,...a}=entry
+      const {bufferView:dest,...b}=animated.g.accessors[i]
+      assert.deepEqual(a,b)
+      assert(base.buffers[source].equals(animated.buffers[dest]),'GLB geometry changed at accessor '+i)
+    }
+    const thumbnail=base.g.extensions.VRMC_vrm.meta.thumbnailImage
+    const shared=base.g.images.filter((_,i)=>i!==thumbnail)
+    assert.equal(shared.length,animated.g.images.length)
+    for(const {name,bufferView}of shared)
+      assert(base.buffers[bufferView].equals(animated.image(name)),'GLB image changed '+name)
+    rec.glbEquivalence={sharedMeshes:base.g.meshes.length,sharedAccessors:base.g.accessors.length,sharedImages:shared.length}
+    const takes=file=>load(file).g.extras.minasePerformance.takes
+    const prior='../../out/minase_v6_r1.vrm'
+    const old=takes(prior),clips=base.g.extras.minasePerformance.takes,signals=t=>Object.fromEntries(t.tracks.filter(([k])=>k.startsWith('$')))
+    const audit={r1Sha256:sha(prior),comparedFrames:0,threshold:a.jaw.threshold,clips:{}}
+    for(const [name,t] of Object.entries(clips)){
+      const values=signals(t)
+      assert.equal(t.frames,old[name].frames)
+      assert.deepEqual(values,signals(old[name]),'Expression channel changed in '+name)
+      let peak=0
+      for(let i=0;i<=t.frames;i++){
+        const at=k=>values[k]?.[i]??values[k]?.[0]??0
+        peak=Math.max(peak,at('$aa')+at('$oh')+.13*at('$sad'))
+        audit.comparedFrames++
+      }
+      assert(peak<audit.threshold)
+      audit.clips[name]={expressionChannels:Object.keys(values).length,maximumJawDrive:+peak.toFixed(7)}
+    }
+    assert.equal(audit.comparedFrames,734)
+    rec.expressionAudit=audit
     const input=process.env.FACE||'../face_a/out/minase_v6_face_a.vrm'
     assert.equal(sha(input),a.sha256,'The head source has been updated')
     boards.push('overview','face','expressions','light','turns','detail','r1_r2')

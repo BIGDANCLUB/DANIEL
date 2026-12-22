@@ -43,3 +43,12 @@ if __name__=='__main__':
     s='\n'.join(contours('mike')+contours('emily'))
     print(s)
     (OUT/'measurements.md').write_text('# 輪郭の水平断面（cm）\n\n|人物|部位|床から|手本|素体|差|\n|---|---|---:|---:|---:|---:|\n'+s+'\n\n手本は髪・服・靴を含む全高を設定身長に正規化。胸は横、ほかは正面。腕は斜めの上腕付近を水平に切った投影幅。髪や袖も含むため人体の実寸とは異なる。\n')
+
+def stage(name):
+    from PIL import Image,ImageOps
+    sheet=Image.new('RGB',(1800,1050),(35,35,35))
+    sheet.paste(Image.open(OUT/f'{name}_outline.jpg').resize((1800,675)),(0,0))
+    for i,angle in enumerate((0,45,90)):
+        a=Image.open(TMP/f'{name}{angle}.jpg')
+        sheet.paste(ImageOps.fit(a,(600,375),centering=(.5,.69)),(i*600,675))
+    sheet.save(OUT/f'stage1_{name}.jpg',quality=94)

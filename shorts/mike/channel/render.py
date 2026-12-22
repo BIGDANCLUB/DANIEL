@@ -28,7 +28,7 @@ FRAMES = {
     "walk": (880,1440,1.885,3.31,22),
     "wait": (816,1440,2.10,3.55,22),
     "hug": (1232,1440,1.65,3.25,24),
-    "hero": (1104,1440,1.415,2.76,28),
+    "hero": (1104,1440,1.50,2.76,28),
 }
 def centre(r):
     return joint(r,"LeftEye").lerp(joint(r,"RightEye"),.5)
@@ -68,8 +68,10 @@ def portrait(name, full):
             reach(m,"Left",(.058,-.242,1.471),(.36,-.26,1.13),
                   (-.98,-.025,.17),(.1,1,-.05))
             curl(m,"Left",6)
+            for f,a in zip(["Index","Middle","Ring","Pinky"],[5,0,-4,-7]):
+                rotate(m,"LeftHand"+f+"1",xyz(a,5))
             for j in (1,2,3):
-                rig.point(m,"LeftHandThumb"+str(j),(-.76,.22,.54 if j==1 else .22))
+                rig.point(m,"LeftHandThumb"+str(j),(-.66,.095,.81 if j==1 else .48))
             m.rotation_euler.z=rad(-7)
             absolute(m,"Head",xyz(4,-3,-3))
             face(m,0,look=9,down=-4,Focus=.51,Smile=.27,OpenMouth=0)
@@ -77,7 +79,9 @@ def portrait(name, full):
             gait(m,0,(0,0,0),61,1.21,1.18,phase=.125)
             absolute(m,"Head",xyz(-2,-1,-14))
             rig.point(m,"RightHand",(-.07,-.43,-1))
-            curl(m,"Right",29)
+            curl(m,"Right",25)
+            for j in (1,2,3):
+                rig.point(m,"RightHandThumb"+str(j),(.17,-.82,-.65*j))
             face(m,0,look=7,down=3,Relief=.25,Smile=.37,OpenMouth=.01)
         if name=="hero":
             gait(m,0,(0,0,0),-4,1.34,1.12,phase=.55)
@@ -89,7 +93,7 @@ def portrait(name, full):
             for j in (1,2,3):
                 rig.point(m,"LeftHandThumb"+str(j),(-.79,-.47,-.37*j))
         at=centre(m)
-        at.z-=dict(icon_A=.017,icon_C=.136,walk=.021,hero=.008)[name]
+        at.z-=dict(icon_A=.017,icon_C=.136,walk=.021,hero=.005)[name]
         az=0
         tilt=dict(icon_A=.011,icon_C=-.02,walk=-.06,hero=-.119)[name]
     update()

@@ -11,7 +11,9 @@ def environment(name):
         panorama(city=True)
         light_street("wreck")
         for o in bpy.context.scene.objects:
-            if o.type=="EMPTY" and o.location.x<0 or o.location.x < -5 and o.location.y < -1 and o.type=="MESH":
+            if ((o.type=="EMPTY" and o.location.x<0) or
+                    (o.type=="MESH" and (o.location.x < -5 or
+                    (5 < o.location.x < 10 and -8 < o.location.y < 15 and o.location.z < 1)))):
                 o.hide_render=True
                 for child in o.children:
                     child.hide_render=True

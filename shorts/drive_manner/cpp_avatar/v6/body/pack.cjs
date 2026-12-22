@@ -216,8 +216,8 @@ function stand(g) {
       // sweep most deeply into the near side of the skirt.
       // Elbow just behind the shoulder and hand beside the skirt. Most
       // of the resting axial roll occurs in the forearm, above the wrist.
-      const lift=85.55
-      set('UpperArm',q(3.15,2.35*s,-lift*s))
+      const lift=86.51
+      set('UpperArm',q(1.47,1.84*s,-lift*s))
       if(['RaiseHand','Turn','Notice'].includes(label)){
         const torso=take.tracks.find(([n])=>n==='upperChest')[1]
         const upper=take.tracks.find(([n])=>n===side+'UpperArm')
@@ -229,21 +229,21 @@ function stand(g) {
           // The skirt keeps swinging briefly after the chest has stopped.
           // Follow only the outward swing on this side of the body.
           const swayZ=sway?sway[j*4+2]*s:0
-          const follow=25*(swayZ+Math.hypot(swayZ,.0001))
+          const follow=34*(swayZ+Math.hypot(swayZ,.0001))
           const clearance=wave*3.58+turn*(s<0?4.65:.84)+(label==='Notice'?.57:0)+follow
-          rotations.push(...q(3.15-1.1*wave,2.35*s-3.1*turn,(-lift+clearance)*s).toArray())
+          rotations.push(...q(1.47-1.1*wave,1.84*s-3.1*turn,(-lift+clearance)*s).toArray())
         }
         upper[1]=rotations
       }
-      set('LowerArm',q(8.2,-11.51*s,5.44*s))
-      set('Hand',q(5.43,2.65*s,1.26*s))
-      set('ThumbMetacarpal',q(-12.8,8.92*s,11.9*s))
-      set('ThumbProximal',q(0,14.9*s,0))
-      set('ThumbDistal',q(0,14.25*s,-s))
+      set('LowerArm',q(11.67,-7.87*s,4.65*s))
+      set('Hand',q(6.11,2.03*s,5.94*s))
+      set('ThumbMetacarpal',q(-13.35,8.13*s,11.99*s))
+      set('ThumbProximal',q(0,18.18*s,0))
+      set('ThumbDistal',q(0,17.53*s,-s))
       for(const [i,n] of ['Index','Middle','Ring','Little'].entries()){
-        set(n+'Proximal',q(0,[8.35,2.86,-2.86,-10.9][i]*s,-s*(8.75+i*2.15)))
-        set(n+'Intermediate',q(0,0,-s*(15.4+i*1.95)))
-        set(n+'Distal',q(0,0,-s*(9.8+i*.8)))
+        set(n+'Proximal',q(0,[2.6,-2.87,-8.1,-16.2][i]*s,-s*(10.15+i*2.15)))
+        set(n+'Intermediate',q(0,0,-s*(17.43+i*1.95)))
+        set(n+'Distal',q(0,0,-s*(10.1+i*.8)))
       }
     }
   }

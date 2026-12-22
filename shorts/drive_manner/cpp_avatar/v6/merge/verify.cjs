@@ -77,9 +77,18 @@ for(const key of ['body','v6']){
     assert(seam.sameMToonAsV5);rec.seam=seam
     const a=read('assembly')
     rec.face=a.head;rec.headHash=a.sha256
+    const identity=read('face_identity'),jaw=read('jaw_check')
+    assert(identity.parts.includes('07 / Fringe')&&identity.parts.includes('25 / Lips'))
+    assert(identity.shoutEdits>0&&identity.morphs>=170&&identity.originalVertices>=57000)
+    assert.equal(identity.extraJawVertices,Object.values(a.jaw.changed).reduce((n,x)=>n+(x.extra||0),0))
+    assert.equal(jaw.samples,(30+7)*7+16)
+    assert.equal(jaw.unexpected,0)
+    assert.equal(jaw.expected.name,'DM-006_420');assert(jaw.expected.diff>0)
+    rec.faceIdentity=identity
+    rec.jaw=jaw
     const input=process.env.FACE||'../face_a/out/minase_v6_face_a.vrm'
     assert.equal(sha(input),a.sha256,'The head source has been updated')
-    boards.push('overview','face','expressions','light','turns','detail')
+    boards.push('overview','face','expressions','light','turns','detail','r1_r2')
     rec.video={}
     for(const name of ['body','face']){
       const f=current(dir+'spin_'+name+'.mp4')

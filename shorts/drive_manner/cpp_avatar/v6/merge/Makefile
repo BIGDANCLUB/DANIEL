@@ -12,12 +12,12 @@ MODEL := out/minase_v6.vrm
 BINARY := out/minase_v6.glb
 BODY_SRC := $(wildcard $(BODY)/*.h $(BODY)/main.cpp ../../v3/*.h)
 DATA := $(wildcard ../base_cc0/*.obj ../base_cc0/*.mh* ../base_cc0/targets/*.target)
-.PHONY: all model compare check films time video scan stage
+.PHONY: all model compare check films jaw time video scan stage
 all: model
 model: $(MODEL) $(BINARY)
 .tmp out:
 	mkdir -p $@
-$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs | .tmp out
+$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs lengths.cjs satin.cjs jaw.cjs | .tmp out
 	$(MAKE) -C $(BODY) .tmp/build
 	node assemble.cjs
 	node seam.cjs
@@ -29,6 +29,7 @@ scan: $(MODEL)
 	cd $(BODY) && PROPS=.tmp/props-v6.json MODEL=../merge/$(MODEL) HAIR=1 REPORTS=../merge/out node motion.cjs
 check: model scan
 	node seam.cjs
+	node identity.cjs
 	node $(BODY)/validate.cjs $(MODEL)
 	node $(BODY)/validate.cjs $(BINARY)
 	node $(BODY)/render.cjs check v6
@@ -48,7 +49,9 @@ films: model stage
 	node turns.cjs
 	node $(BODY)/record.cjs v6
 	node webbing.cjs
-	node $(BODY)/render.cjs sheet v6 turns detail
+	node $(BODY)/render.cjs sheet v6 turns detail r1_r2
+jaw: model
+	node jaw_check.cjs
 time: model stage
 	node $(BODY)/render.cjs time v6 9
 video: model

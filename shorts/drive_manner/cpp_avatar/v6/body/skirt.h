@@ -6,8 +6,8 @@ struct Drape {
     // are narrower than a cone with the same hip circumference.
     Profile silhouette{
         {371,49.9,62.6,-25.2},{376,53.4,65.5,-27.9},{390,60.9,68.8,-36.8},
-        {410,70.9,72.9,-49.1},{432,77.8,77.3,-60.1},{460,83.2,81.3,-67.5},
-        {502,89.8,87.6,-73.8},{560,98.2,96.9,-82.7},{635,111.3,106.1,-95.3},
+        {410,68.4,72.9,-49.1},{432,74.1,77.3,-60.1},{460,79.7,81.3,-67.5},
+        {502,87.5,87.6,-73.8},{560,97.8,96.9,-82.7},{635,111.3,106.1,-95.3},
         {711,126.8,116.2,-109.4},{775,138.3,126.5,-123.1}};
     // Stations along the warp. At the lap, front and back move past
     // the thigh at different speeds. Below the knees both turn down.
@@ -17,9 +17,9 @@ struct Drape {
     Curve frontZ{{0,62.6},{.043,66.8},{.096,79.3},{.162,109.7},{.27,164.3},
         {.454,243},{.54,275},{.61,301},{.674,319},{.764,339.4},{.876,363.3},{1,393.8}};
     Curve backY{{0,371},{.085,399},{.167,431},{.233,467},{.298,483.1},
-        {.383,486.22},{.524,486.36},{.596,493.7},{.66,509.4},{.75,537.4},{.86,568.2},{1,602.}};
+        {.372,486.24},{.437,484.6},{.532,486.12},{.596,498.4},{.66,524.4},{.75,552.7},{.86,575.6},{1,602.}};
     Curve backZ{{0,-25.2},{.092,-50.9},{.164,-65.1},{.222,-66.8},{.314,-50.2},
-        {.414,4.3},{.55,96.6},{.625,140.6},{.70,163.7},{.84,177.6},{1,185.2}};
+        {.414,4.3},{.55,96.6},{.625,129.5},{.70,145.9},{.84,170.6},{1,185.2}};
     Curve half{{0,49.9},{.07,62.1},{.145,77.6},{.213,88.8},{.34,95.3},{.455,96.8},
         {.552,97.4},{.665,99.8},{.801,104.8},{.92,109.6},{1,116.8}};
     // Horizontal projection of the forward edge of the existing car's
@@ -65,24 +65,24 @@ struct Drape {
     }
     V hang(double a,double v)const{
         const double d=groove(a),k=tau*d;
-        const double fullness=smooth(.0,.198,v);
-        const double spread=fullness*(.186+.814*pow(v,.80));
+        const double fullness=smooth(.0,.158,v);
+        const double spread=fullness*(.212+.788*pow(v,.814));
         const double depth=.96+.075*sin(5*a+.15)+.065*cos(3*a+.68);
-        const double cut=bell(d,0,.103+.044*v);
+        const double cut=bell(d,0,.108+.064*v);
         const double returnEdge=bell(d,-.047,.197);
         const double crest=bell(d,.235,.155);
         double radius=spread*depth*(3.25-14.68*cut-6.25*returnEdge+1.35*crest-.96*cos(k));
         double ang=a+.011*sin(2*a+1.3)+.009*sin(5*a+.31)+.014*sin(3*a+v*1.4)
                       +.012*v*cos(6*a+1.65)+.021*v*sin(2*a-.37);
         // The free edges of the valley open at the hem.
-        ang-=(.033-.017*v)*sin(k)*fullness;
+        ang-=(.029-.016*v)*sin(k)*fullness;
         double hem=779.4+1.83*cos(2*ang)+1.2*cos(4*ang)+.79*cos(3*ang-.27)+1.41*sin(6*ang+.87)
-                  -3.78*cut-1.49*cos(k);
+                  -4.11*bell(d,0.,.196)-1.71*cos(k);
         double y=mix(371.,hem,v);
         V p=silhouette.point(ang,y);
         p+=V{sin(ang),0,cos(ang)}*radius;
         // Give the resting fingers room along the side panel.
-        p.x-=sgn(p.x)*1.68*bell(y,536.,73.)*bell(p.z,16.,38.)*smooth(72.,88.,abs(p.x));
+        p.x-=sgn(p.x)*6.13*bell(y,545.,76.)*bell(p.z,11.,29.)*smooth(72.,88.,abs(p.x));
         return p;
     }
     V lap(double angle,double v,bool cafe)const{
@@ -90,7 +90,7 @@ struct Drape {
         // turn down on the unsupported panel. Ease is largest at the rear.
         double side=sin(angle);
         double a=angle+side*abs(side)*(
-            .855*bell(v,.367,.21)-.588*bell(v,.683,.147)+.037*sin(4*angle+4*v)*sin(pi*v));
+            .578*bell(v,.377,.249)-.327*bell(v,.691,.183)+.023*sin(4*angle+4*v)*sin(pi*v));
         double c=cos(a),s=sin(a);
         double hip=smooth(.035,.269,v),lower=smooth(.56,.879,v);
         double mid=hip*(1.-lower);
@@ -114,11 +114,12 @@ struct Drape {
         auto f=fold(angle,v);
         double pinch=bell(v,.183+.094*abs(s),.109);
         double tilt=v-.061*abs(s)-.016*sin(2*a);
-        double pleat=2.3*sin(73*tilt+.27)*bell(tilt,.178,.086)
-                +1.62*sin(55*tilt-.72)*bell(tilt,.559,.095);
+        double pleat=.53*sin(53*tilt+.27)*bell(tilt,.178,.096)
+                +.72*sin(46*tilt-.72)*bell(tilt,.559,.095);
         double knee=bell(v,.575,.18);
-        double ease=.248+.019*flank+.037*sin(4*a+2.);
-        double ripple=f.r*mix(ease,.942,lower)+1.16*mid*sin(12*angle+7*v);
+        double ease=.138+.03*flank+.023*sin(4*a+2.);
+        double flute=3.01-12.65*bell(groove(angle),0.,.16)+1.84*bell(groove(angle),.23,.18);
+        double ripple=f.r*ease*(1.-lower)+flute*lower+.86*mid*sin(12*angle+7*v);
         double sideFold=sin(3.2*a+29.1*v-.5)*1.61*bell(v,.37,.225);
         double drop=bell(v,.48,.21)*flank;
         double sweep=y+.226*z+.00067*sq(z-75.);
@@ -167,7 +168,21 @@ struct Drape {
         z+=flank*(-11.6*bell(v,.47,.2)+1.08*knee-13.32*bell(v,.79,.183));
         // Bias cut hem: the back hangs a little lower than the front.
         y+=smooth(.798,1.,v)*(3.72*cos(3*a+.55)+2.31*cos(5*a+1.65)+1.57*sin(8*a+.17));
-        if(!cafe)y=press(x,y,z);
+        // The chair carries the centre, while the free cloth near the
+        // knee turns down past the front edge of the seat.
+        double droop=bell(z,136.,85.)*bell(y,459.,43.)*smooth(.94,.15,c);
+        y+=droop*(9.3*flank*smooth(484.,451.,y)+7.6*smooth(97.,158.,z));
+        if(y>479.&&z<117.){
+            double u=smooth(117.,97.,z);
+            y-=u*.5*(y-486.34+sqrt(sq(y-486.34)+.18));
+        }
+        if(!cafe){
+            // Take up the tension of the lap belt over a broad zone.
+            double top=396.8+.00191*sq(x)+5.03*bell(z,116.,43.)-.139*max(0.,z-132.);
+            double support=fore*smooth(74.,111.,z)*smooth(189.,142.,z)*smooth(80.,51.,abs(x));
+            y=mix(y,top,support*.91);
+            y=press(x,y,z);
+        }
         return mix(hang(angle,v),V{x,y,z},smooth(.0,.069,v));
     }
     Pt point(double u,double t,int seated,double inward=0)const{
@@ -206,13 +221,13 @@ void makeSkirt(){
     for(int j=0;j<fabric.h;j++)for(int i=0;i<fabric.w;i++){
         double u=(i+.5)/fabric.w,t=(j+.5)/fabric.h,a=tau*u;
         double d=Drape::groove(a);
-        double relax=smooth(.006,.148,t);
+        double relax=smooth(.004,.116,t);
         double hollow=bell(d,-.007,.042+.131*pow(t,.78));
         double core=bell(d,.0,.011+.004*t);
         double lip=bell(d,-.076-.048*t,.011+.02*t);
         double crest=bell(d,.227,.156);
         double shade=relax*(.62+.38*smooth(.1,.51,t));
-        double seatEase=1.-.56*pow(sin(a),4)*bell(t,.465,.231);
+        double seatEase=1.-.868*pow(abs(sin(a)),2.5)*bell(t,.498,.253);
         shade*=seatEase;
         V base=mix(rgb(0x373757),rgb(0x404169),.49+.077*sin(3*a+.27)+.051*cos(7*a-.12));
         V color=mix(base,rgb(0x171828),.915*shade*hollow);

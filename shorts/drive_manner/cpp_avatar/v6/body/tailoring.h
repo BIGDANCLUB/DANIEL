@@ -188,13 +188,16 @@ struct Builder{
             if(mat==skin){
                 if(a.p.y<400){
                     r*=1.-.388*smooth(316,394,abs(a.p.x));
-                    r*=1.-.92*bell(opening(a.p),0,3);
+                    // The armhole finish hides the edge over the clavicle. The
+                    // return under the arm becomes a silhouette in elevation.
+                    double under=smooth(228.,247.,a.p.y)*smooth(16.,-4.,a.p.z);
+                    r*=1.-(.92-.51*under)*bell(opening(a.p),0,3);
                     double interior=smooth(50.,61.,abs(a.p.x))*smooth(117.,105.,abs(a.p.x))*
                         smooth(210.,224.,a.p.y)*smooth(-32.,-14.,a.p.z);
                     // In a raised pose the inner fold becomes the outside
                     // silhouette. Keep a narrow, warm edge in both poses.
-                    r*=1.-.661*interior;
-                    hue=mix(hue,rgb(0xcb897b),interior);
+                    r*=1.-(.472-.25*under)*interior;
+                    hue=mix(hue,rgb(0xb77970),interior*(1.-.72*under));
                 }
             }
             a.p+=a.n*r;a.n=-a.n;a.c=hue;
@@ -282,7 +285,7 @@ Pt skinPoint(const Corner&v){
     V p=v.point.p;
     if(v.d> -21.&&p.y<307.&&abs(p.x)<110){
         double amt=smooth(202.,266.,p.y);
-        V covered=garment(v).p-v.normal*(1.26-.42*amt-.84*smooth(225.,205.,p.y));
+        V covered=garment(v).p-v.normal*(1.26-.42*amt-.635*smooth(225.,205.,p.y));
         p=mix(p,covered,smooth(-20.,0.,v.d));
     }
     Pt t(p,skinColor(v.point.p,v.normal));t.n=v.normal*3;
@@ -295,7 +298,7 @@ void piping(Builder&band,Builder&lining,const Corner&a,const Corner&b){
         V p=garment(v).p,axis=seamAxis(v);
         V n=unit(v.normal+unit({p.x,0,p.z-8})*(.54*smooth(218.,263.,p.y)));
         static const double u[]={0,-.044,-.037,.027,.137,.52,.882,.979,1};
-        static const double r[]={0,-.49,-.025,.219,.31,.332,.253,.139,0};
+        static const double r[]={0,-.328,-.025,.219,.31,.332,.253,.139,0};
         static const double shade[]={.55,.635,.754,.891,1.,.956,.883,.791,.68};
         V q=k==0?skinPoint(v).p:p+axis*(u[k]*tapeWidth)+n*r[k];
         if(k==8)q=outside(v).p;

@@ -64,11 +64,18 @@ async function stage(tab, module, version, w, inspect = false) {
             // dashboard overrides, in the same BVH used for the eleven takes.
             const actor=g.children[0]
             let bones,phone
-            const shape={}
+            const shape={},facial={}
             actor.traverse(mesh=>{
               if(!mesh.isSkinnedMesh)return
               bones??=mesh.skeleton.bones
-              if((parseInt(mesh.name)||parseInt(mesh.parent.name))!==8)return
+              const id=parseInt(mesh.name)||parseInt(mesh.parent.name)
+              if(mesh.morphTargetDictionary&&id!==8&&id!==16&&id!==17){
+                // The film drives the mouth directly after the VRM mixer.
+                // Keep the exact expression weights for close-up replays.
+                facial[id]=Object.fromEntries(Object.entries(mesh.morphTargetDictionary)
+                  .map(([name,i])=>[name,mesh.morphTargetInfluences[i]]))
+              }
+              if(id!==8)return
               for(const [name,i]of Object.entries(mesh.morphTargetDictionary||{}))
                 shape[name]=mesh.morphTargetInfluences[i]
             })
@@ -79,7 +86,7 @@ async function stage(tab, module, version, w, inspect = false) {
               if(obj.isMesh&&obj.material?.color?.getHex()===0x4d8b87&&obj.parent.visible)phone=obj.parent
             })
             return {upper:contact(actor,strap),whole:belts(actor,g.children[1],true),
-                    pose:{tracks},phone:phone?phoneCheck(actor,phone):undefined}
+                    pose:{tracks,facial},phone:phone?phoneCheck(actor,phone):undefined}
           }
         }
         throw Error('Could not find the Minase belt')

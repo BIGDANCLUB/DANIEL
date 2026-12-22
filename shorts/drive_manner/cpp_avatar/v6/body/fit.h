@@ -151,6 +151,11 @@ struct Retarget {
         V bottom=radius.fit(p,b,c.x-b.x,50.4+4.36*bell(v,.258,.178)-2.26*smooth(.4,.86,v)+4.14*smooth(.77,.94,v));
         bottom.y+=1.25*bell(v,.19,.23);
         bottom.z+=2.67*bell(v,.36,.26);
+        // The proximal flexor mass is deeper than the flat section above
+        // the wrist. Add volume in the palm-to-back direction only.
+        double muscle=smooth(-.04,.20,v)*smooth(.92,.56,v);
+        bottom.z+=muscle*(.13*(bottom.z-b.z)-.36);
+        bottom.y+=muscle*.027*(bottom.y-b.y);
         // Interpolate the two segment frames over the olecranon instead of
         // putting a seam at the elbow.
         V armPoint=mix(top,bottom,smooth(-.19,.19,.5*(u-1+v)));

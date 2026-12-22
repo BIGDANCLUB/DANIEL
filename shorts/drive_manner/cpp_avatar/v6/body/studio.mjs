@@ -10,7 +10,7 @@ const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuf
 const scene=new T.Scene(),sun=new T.DirectionalLight(),sky=new T.HemisphereLight()
 scene.add(sun,sun.target,sky)
 const pool={}
-const files={body:'v6/body/out/minase_v6_body.vrm',v5:'out/minase_v5_r3.vrm',v4:'out/minase_v4.vrm',v6:'v6/merge/out/minase_v6.vrm',glb:'v6/merge/out/minase_v6.glb'}
+const files={r1:'out/minase_v6_r1.vrm',body:'v6/body/out/minase_v6_body.vrm',v5:'out/minase_v5_r3.vrm',v4:'out/minase_v4.vrm',v6:'v6/merge/out/minase_v6.vrm',glb:'v6/merge/out/minase_v6.glb'}
 export async function open(key){
   if(pool[key])return pool[key].info
   const loader=new GLTFLoader()
@@ -72,6 +72,13 @@ function pose(key,o) {
       else root.getObjectByName(name).quaternion.fromArray(v)
     }
     em.update()
+    if(o.replay.facial)root.traverse(mesh=>{
+      if(!mesh.isSkinnedMesh||!mesh.morphTargetDictionary)return
+      const tracks=o.replay.facial[parseInt(mesh.name)||parseInt(mesh.parent.name)]
+      if(tracks)for(const [name,i]of Object.entries(mesh.morphTargetDictionary)){
+        if(name in tracks)mesh.morphTargetInfluences[i]=tracks[name]
+      }
+    })
   }
   root.updateMatrixWorld(true)
   return root
@@ -179,7 +186,7 @@ function phonePose(root){
 }
 export async function sheet(name,key,opts={}){
   const s=await import('./sheets.mjs')
-  await open('v5');await open(key)
+  await open(name==='r1_r2'?'r1':'v5');await open(key)
   if(name in s)return s[name](draw,key,opts)
   const gallery=await import('../merge/gallery.mjs')
   return gallery[name](draw,key,opts)
@@ -466,4 +473,40 @@ export function playback(){
     }
   }
   return report
+}
+
+// Compare the same pose with and without the recessed jaw sections. This
+// measures the visible result after depth testing, before JPEG compression.
+export function jawSweep(key,changes,tests){
+  const root=pool[key].root,parts=[]
+  root.traverse(o=>{
+    if(!o.isSkinnedMesh||(parseInt(o.name)||parseInt(o.parent.name))!==1)return
+    const name=o.material.name,limit=changes[name]?.originalIndices
+    if(limit&&o.geometry.index.count>limit)parts.push([o.geometry,limit,o.geometry.drawRange.count])
+  })
+  if(parts.length<2)throw Error('Expected skin and ink on the jaw')
+  const gl=renderer.getContext(),stats=[]
+  function pixels(spec,on){
+    for(const [g,n,count] of parts)g.setDrawRange(0,on?count:n)
+    const view=draw(key,spec),w=view.width,h=view.height
+    const buf=new Uint8Array(4*w*h)
+    gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,buf)
+    return buf
+  }
+  try{
+    for(const [name,spec] of Object.entries(tests)){
+      const a=pixels(spec,false),b=pixels(spec,true)
+      let diff=0,peak=0,rect=[spec.w,spec.h,0,0]
+      for(let i=0;i<a.length;i+=4){
+        const error=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]))
+        if(error===0)continue
+        peak=Math.max(peak,error)
+        const x=(i/4)%spec.w,y=spec.h-1-Math.floor(i/4/spec.w)
+        rect=[Math.min(rect[0],x),Math.min(rect[1],y),Math.max(rect[2],x),Math.max(rect[3],y)]
+        diff++
+      }
+      stats.push({name,diff,peak,...(diff?{rect}:{})})
+    }
+  }finally{for(const [g,,count] of parts)g.setDrawRange(0,count)}
+  return stats
 }

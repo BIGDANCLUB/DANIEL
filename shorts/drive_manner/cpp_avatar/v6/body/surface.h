@@ -196,8 +196,11 @@ struct Surface {
             double x=abs(p.x),c=smooth(225.,208.,p.y)*smooth(39.,55.,x);
             if(c<.001||x>152)continue;
             double top=bell(p.z,-10.,22.);
-            double dome=bell(x,69.,16.9);
-            v.p.y-=c*top*(3.82*dome+.39*bell(x,91.,18.4));
+            double dome=bell(x,71.,18.45);
+            v.p.y-=c*top*(3.92*dome+.48*bell(x,93.,20.8));
+            double acromion=bell(x,64.2,14.1)*smooth(50.,59.,x);
+            v.p.y-=c*top*(1.16*acromion+.36*bell(x,78.,17.));
+            v.p.y-=c*bell(p.z,-17.,11.)*(.94*bell(x,80.,20.1)+.64*bell(x,62.,10.8));
         }
     }
     void elbowFold(){

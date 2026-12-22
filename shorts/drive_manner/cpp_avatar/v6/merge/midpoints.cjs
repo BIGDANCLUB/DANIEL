@@ -5,7 +5,8 @@ const {ROOT,load}=require('../body/pack.cjs')
 const {motion}=require('../body/motion.cjs')
 const T=require(path.join(ROOT,'v3/.cache/node_modules/three'))
 process.chdir(__dirname)
-const file='out/minase_v6.vrm',takes=load(file).g.extras.minasePerformance.takes
+const output=process.argv.includes('--preview')?'.tmp/':'out/'
+const file=output+'minase_v6.vrm',takes=load(file).g.extras.minasePerformance.takes
 const samples={}
 const start=new T.Quaternion(),end=new T.Quaternion()
 for(const [name,take]of Object.entries(takes)){
@@ -26,7 +27,7 @@ try{
   const r=motion(file,{only:Object.keys(samples),hair:true,out:'.tmp'})
   r.counts=Object.fromEntries(Object.entries(takes).map(([name,t])=>[name,t.frames]))
   r.offsetFrames=.5
-  fs.writeFileSync('out/midpoints.json',JSON.stringify(r,null,2)+'\n')
+  fs.writeFileSync(output+'midpoints.json',JSON.stringify(r,null,2)+'\n')
   if(r.samples!==723||Object.keys(r.hits).length)process.exitCode=1
 }finally{
   fs.unlinkSync(process.env.PROPS)

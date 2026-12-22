@@ -105,10 +105,10 @@ export async function detail(draw,key,frames){
     }
   }
   const arm={leftUpperArm:[0,1,31],leftLowerArm:[0,0,5]}
-  band(0,'肩先とわき','肩から上げたときと、上腕だけを回したときの肩先のくぼみを比較。髪は非表示。',['腕を下ろす','肩と上腕を上げる','上腕だけを上げる'],
+  band(0,'肩先とわき','腕の上げ方による肩先の丸みと袖ぐりの違い。髪は非表示。',['腕を下ろす','肩と上腕を上げる','上腕だけを上げる'],
     {hide:[4,5,6,7],span:131,y:211,x:65,yaw:-28},
     [{},{override:{...arm,leftUpperArm:[0,1,7],leftShoulder:[0,0,24]}},{override:arm}])
-  band(1,'腰から膝のひだ','膝の下で生地が落ちる位置と、太ももの下に残る水平な折れを比較。',
+  band(1,'腰から膝のひだ','座面に接する部分から膝裏への落ち方と、腰の前の生地の張りを比較。',
     ['着座　斜め','食事　横','運転　横'],
     {take:'Itadakimasu',time:.12,span:393,y:482,z:126,yaw:90,face:null},
     [{yaw:50,lap:{}},{time:1.12},{take:'Drive',time:0,z:151,span:424}])
@@ -116,5 +116,42 @@ export async function detail(draw,key,frames){
     ['正面を向く','DM-006　630 f','DM-006　1648 f'],
     {take:'Drive',face:null,yaw:133,span:207,y:155,z:-26},
     [{},{replay:frames['DM-006_630']},{replay:frames['DM-006_1648']}])
+  return b.jpg()
+}
+
+// Every pair uses identical lens, lighting, world scale and clip time.
+// For the two acting close-ups, replay the post-IK joint and facial tracks.
+export async function r1_r2(draw,key,frames){
+  const inset=32,g=28,gutter=6,sw=397,sh=1016,small=2*sw+gutter
+  const large=small*2+g,w=(large-gutter)/2,h=632
+  const offset=114,sub=offset+sh+98,band=h+94
+  const b=board(2*inset+4*small+3*g,sub+2*band+14)
+  b.title('水無瀬　 立ち姿と動作の比較','v6      /      左　R1  　　右　R2')
+  function pair(x,y,width,height,title,opts){
+    const total=2*width+gutter
+    b.box(x,y,total,2,'#e1dade')
+    b.label(title,x+total/2,y+32,26,'#323048','center')
+    for(const [i,source]of ['r1',key].entries()){
+      const col=x+i*(width+gutter)
+      const img=draw(source,{w:Math.round(1.45*width),h:Math.round(1.45*height),
+        bg:0xf9f8f6,take:'Vowels',time:0,...opts})
+      b.place(img,col,y+62,width,height)
+      b.box(i?x+total-72:x,y+12,72,40,i?'#9c2945':'#4d4a63')
+      b.label('R'+(i+1),i?x+total-36:x+36,y+32,23,'#fff','center')
+    }
+  }
+  for(const [i,yaw]of [0,45,90,180].entries()){
+    pair(inset+i*(small+g),offset,sw,sh,['正面','斜め 45°','横 90°','後ろ 180°'][i],
+      {span:1072,y:511,yaw})
+  }
+  const same={take:'Drive',face:null}
+  pair(inset,sub,w,h,'着座　腰から膝のひだ',
+    {take:'Itadakimasu',time:.12,lap:{},span:438,y:472,z:120,yaw:68,face:null})
+  pair(inset+large+g,sub,w,h,'上腕を上げた肩先　髪は非表示',
+    {hide:[4,5,6,7],span:133,y:211,x:65,yaw:-28,override:{leftUpperArm:[0,1,31],leftLowerArm:[0,0,5]}})
+  pair(inset,sub+band,w,h,'振り向いた襟足　DM-006　630 f',
+    {...same,replay:frames['DM-006_630'],yaw:133,y:154,z:-26,span:218})
+  pair(inset+large+g,sub+band,w,h,'悲鳴　DM-006　420 f',
+    {...same,replay:frames['DM-006_420'],yaw:0,pitch:6,y:133,z:35,span:128})
   return b.jpg()
 }

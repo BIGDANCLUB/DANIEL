@@ -360,7 +360,7 @@ def pose(s, actors, props, t, u, track):
     if f in ("study", "doze"):
         props.place("desk", pos(0, -0.78, 1.38))
     if night:
-        props.place("bed", pos(0, 0, 1.32))
+        props.place("sleeping" if f == "asleep" else "bed", pos(0, 0, 1.32))
         track["screen"] = project((0.627, 0, 1.604))
 
     for who, mood, yaw, px in SHOTS[f][3]:
@@ -474,6 +474,11 @@ def pose(s, actors, props, t, u, track):
             bob = -0.727 + 0.016 * breath
             tilt = 15
             px = -0.39
+        if f == "asleep":
+            # 枕のくぼみに左のこめかみを預け、首から右へ布団の中に続く。
+            bob, tilt, px = -0.81 + 0.009 * breath, -69, -0.94
+            pitch, turn = 3, -8
+            props.place("sleeper", pos(0, 0, 0.017 * breath))
         base = pos(px, 0, bob) @ rot(lean, "Y") @ rot(yaw)
         head, face, body = actors[who]
         headsize = scale(0.893, 0.926, 0.916) if kid else scale(0.86, 0.969, 1)

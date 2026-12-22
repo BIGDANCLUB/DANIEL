@@ -236,9 +236,30 @@ void headAndSkin() {
         pt.p -= pt.n * .31;
     for (const auto &[name, amount] : openings) {
         Morph jaw{name, {}};
+        // Only shorten the chin below a wide opening. The lips use the
+        // original motion, including when the film mixes aa, oh and sad.
+        // Leave more clearance under the very deep scream aperture.
+        double lift = 0.;
+        if (name == "scream")
+            lift = .25 * amount;
+        else if (name == "openSmile" || name == "happy")
+            lift = .56 * amount;
+        else if (name == "aa" || name == "oh")
+            lift = .57 * amount;
         for (auto &[mat, mesh] : parts.back().primitives)
             for (size_t i = 0; i < mesh.pts.size(); ++i) {
-                V delta = jawMotion(mesh.pts[i].bind, name);
+                V p = mesh.pts[i].bind;
+                V delta = jawMotion(p, name);
+                if (lift && p.y > 151.) {
+                    double lip = smooth(45., 50., p.z) * smooth(10., 4., abs(p.x));
+                    double start = mix(151., name == "scream" ? 160.67 : 156.8, lip);
+                    double chin = lift * smooth(-6., 38., p.z) * smooth(start, 164., p.y);
+                    delta.y -= chin * (.82 + .18 * bell(p.x, 0., 6.1));
+                    delta.x += chin * .044 * p.x * bell(p.y, 161., 5.2);
+                    // Roll the shortened profile forward just under the lip.
+                    if (name == "scream")
+                        delta.z += .84 * bell(p.y, 162.31, 1.34) * bell(p.x, 0., 7.6) * lip;
+                }
                 if (len(delta) > .00001)
                     jaw.offsets[mat][i] = delta;
             }

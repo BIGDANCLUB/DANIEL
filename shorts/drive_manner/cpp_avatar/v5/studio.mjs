@@ -20,8 +20,8 @@ export async function open(key) {
     plain = key.startsWith('raw')
   const loader = new GLTFLoader()
   if (!plain && !glb) loader.register((p) => new VRMLoaderPlugin(p))
-  const uri =
-    key === 'v5_r1' ? '../out/minase_v5_r1.vrm' : '../out/minase_v' + key.at(-1) + (glb ? '.glb' : '.vrm')
+  const filename = ['v5_r1', 'v5_r2'].includes(key) ? key : 'v' + key.at(-1)
+  const uri = '../out/minase_' + filename + (glb ? '.glb' : '.vrm')
   const asset = await loader.loadAsync(new URL(uri, import.meta.url).href)
   const root = asset.scene,
     vrm = asset.userData.vrm

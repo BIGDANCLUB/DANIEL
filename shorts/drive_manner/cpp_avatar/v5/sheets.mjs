@@ -705,16 +705,16 @@ async function rounds(draw, background) {
     dy = h + 16,
     top = 207,
     left = 186
-  const { ctx, header, text, box, place, jpg } = sheet(left + 4 * step + 24, top + 8 * dy + 23)
+  const { ctx, header, text, box, place, jpg } = sheet(left + 5 * step + 24, top + 8 * dy + 23)
   header(
     '水無瀬   /   顔と髪の変化',
-    '右の3列は各段で同じカメラと光を使いました。v4 にない表情は、既存の表情と口の動きで近づけています。',
+    '右の4列は各段で同じカメラと光を使いました。v4 にない表情は、既存の表情と口の動きで近づけています。',
   )
-  const columns = ['動画・見本', 'v4', 'v5   1 回目', 'v5   2 回目']
+  const columns = ['動画・見本', 'v4', 'v5   1 回目', 'v5   2 回目', 'v5   3 回目']
   for (const [i, label] of columns.entries()) {
     const x = left + i * step
-    text(x + w / 2, 165, label, 29, i === 3 ? blue : navy, 700, 'center')
-    box(x, top - 7, w, 4, i === 3 ? blue : '#d8d4ce')
+    text(x + w / 2, 165, label, 29, i === 4 ? blue : navy, 700, 'center')
+    box(x, top - 7, w, 4, i === 4 ? blue : '#d8d4ce')
   }
   const drawings = await reference('/art/minase3d/spin_v5/expressions.png')
   const rows = [
@@ -770,7 +770,7 @@ async function rounds(draw, background) {
     text(28, y + 126, name, 21, gray)
     box(left, y, w, h, '#fff')
     ctx.drawImage(...src, left + (w - refWidth) / 2, y, refWidth, h)
-    for (const [j, key] of ['v4', 'v5_r1', 'v5'].entries()) {
+    for (const [j, key] of ['v4', 'v5_r1', 'v5_r2', 'v5'].entries()) {
       const x = left + (j + 1) * step
       if (plate) place(plate, x, y, w, h)
       place(draw(key, { ...options, face: j === 0 ? oldFace : options.face }), x, y, w, h)

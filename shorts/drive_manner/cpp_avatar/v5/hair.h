@@ -6,7 +6,7 @@ namespace atelier::v5 {
 // Each lock's original UV bends around the scalp. Interrupt the highlight
 // with tapered gaps in brush space rather than painting a stripe in world Y.
 int highlights() {
-    Bitmap atlas(variants * 128, 1024);
+    Bitmap atlas(variants * 128, 1024), fringe(atlas.w, atlas.h);
     for (int j = 0; j < atlas.h; j++)
         for (int i = 0; i < atlas.w; i++) {
             double v = (j + .5) / atlas.h, y = v < .58 ? v / .0058 : 100 + (v - .58) / .00121;
@@ -32,8 +32,7 @@ int highlights() {
             double glint = bell(y, center - 1.34, 5.79) * pow(sat(.52 * zig(t * 11.2) + .51), 4.);
             double power = (.75 + .107 * cos(3.37 * k) + .131 * zig(t * 6.46)) * smooth(.0, .11, e);
             c += V{41, 37, 66} * ((.70 * band + .55 * sheen + .44 * glint) * power);
-            // Low-contrast secondary reflections travel across several
-            // bundles. Only the last, thread-thin taper picks up warm light.
+            // Low-contrast secondary reflections travel across several bundles.
             c += V{19, 17, 25} * bell(y, 304 + 16 * zig(t * 1.64), 41) * bell(strand, .62, .138);
             c *= 1. - .23 * bell(strand, .72 - .13 * sin(k * 1.99), .009) * bell(y, 312, 105);
             c *= 1. - .18 * bell(strand, .24 + .089 * cos(k * 2.34), .011) * bell(y, 84, 62);
@@ -42,7 +41,7 @@ int highlights() {
             c += V{17, 15, 27} * bell(y, 254 + 12 * sin(4.56 * t) + 6 * z, 24.) * (.42 + .31 * zig(3.3 * t)) *
                  ridge;
             double tip = smooth(366. + 13 * sin(3 * t), 421., y);
-            c += V{60, 32, 14} * tip * bell(e, .085, .034) * (.61 + .26 * sin(2 * k));
+            c += V{31, 30, 44} * tip * bell(e, .085, .034) * (.61 + .26 * sin(2 * k));
             c += V{11, 10, 12} * (.71 + .39 * cos(k * 1.3)) * bell(y, 94, 18) * ridge;
             c += V{12, 11, 19} * bell(strand, .318 + .13 * sin(k * 1.71), .014) * bell(y, 61., 55.);
             double glimmer = bell(y, 18. + 5.4 * zig(t * .72), 10.1);
@@ -50,10 +49,18 @@ int highlights() {
             c += V{12, 10, 19} * bell(y, 31. + 1.3 * z, 2.1) * ridge * (.46 + .26 * zig(5.4 * t));
             c += V{14, 14, 19} * bell(y, 192. + 8 * sin(3 * t), 61.) *
                  bell(strand, .41 + .2 * cos(1.5 * k), .063);
+            fringe.set(i, j, c);
+            // A broken, off-centre ridge on the opaque locks. Keep the
+            // transparent fringe and the reflection across the crown intact.
+            double crest = .47 + .19 * sin(k * 2.73 + .012 * y);
+            double lobe = bell(strand, crest, .198 + .065 * cos(4.61 * k));
+            double relief = lobe * (.91 + .26 * sin(.032 * y + 2.37 * k)) +
+                            .22 * ridge - .34 * sq(1. - ridge);
+            c += V{6.1, 5.9, 8.4} * relief * smooth(53., 79., y) * smooth(378., 275., y);
             atlas.set(i, j, c);
         }
     locks = paint("Minase | raven satin", atlas);
-    return sheerFringe(atlas);
+    return sheerFringe(fringe);
 }
 // A continuous cross-section around the back of the skull. The lengths
 // share this arc with the side hair all the way down to the shoulders.
@@ -100,10 +107,16 @@ void lining() {
     grid(ends, 31, 38, [&](double u, double v) { return inside(u * 2. - 1., lengthY(v * .758)); });
     for (int k = 0; k < 9; k++) {
         grid(ends, 5, 13, [&](double u, double v) {
-            double t = (k - 4 + (u - .5) * 1.29 * (1. - .997 * sq(v))) / 4.5;
-            Pt p = inside(t, mix(263., 378. + 15.6 * sin(4.6 * k), v));
-            p.p.x += (12.3 * cos(k * 4.) - t * 16. + 12.) * pow(v, 3.);
-            p.p.z += 9.3 * pow(v, 3.);
+            // Keep the inner locks overlapped down to the top of the belt.
+            // Split them below the ribbing and follow the longer outer tips.
+            double end = 386. + 12.46 * sin(4.6 * k);
+            double y = mix(263., end, v), split = smooth(359., end, y);
+            double t = (k - 4 + (u - .5) * 1.32 * (1. - .997 * split)) / 4.5;
+            Pt p = inside(t, y);
+            double wind = 8.6 - t * 18. - 14.4 * smooth(-.24, -.86, t);
+            p.p.x += wind * smooth(293., 382., y) + 7.3 * cos(k * 4.) * split;
+            p.p.z += 5.6 * pow(v, 3.);
+            p.c *= .88 + .32 * sin(pi * u);
             return p;
         });
     }

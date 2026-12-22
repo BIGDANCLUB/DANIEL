@@ -42,6 +42,7 @@ module.exports = async function ({ invoke, binary, out }, selection = []) {
   }
   if (requested('rounds')) {
     await invoke('open', 'v5_r1')
+    await invoke('open', 'v5_r2')
     await shoot('rounds')
   }
   if (requested('overview')) await shoot('overview', 'highlights')

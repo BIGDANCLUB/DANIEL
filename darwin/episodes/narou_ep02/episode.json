@@ -1,0 +1,293 @@
+{
+  "id": "narou_ep02",
+  "title": "異世界の主人公になろう 第2話（錆びた剣の鍛冶屋）H3 計画",
+  "format": {
+    "h3": {
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "rules": "1本12秒まで・フレーム数は17k+5・24fps。LoRA lightx2v 4 step、chest/expressive/add_style は False、音楽なし。真っ黒なら seed を変えて2回まで。",
+  "sections": [
+    {
+      "id": "A01_gilard_laugh",
+      "label": "冒頭：指さして大笑いするギラード",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "0:00",
+      "cut_seconds": 4.2,
+      "video_prompt": "Static camera. The nobleman in gold armor throws his head back laughing, his pointing arm shaking with each laugh, the knights behind him snicker. Movement starts immediately in the first frame.",
+      "soundscape": "Smithy ambience, crackling forge, without intelligible words or music."
+    },
+    {
+      "id": "A02_swords_scrap",
+      "label": "冒頭：剣がくず鉄の荷車に投げこまれる",
+      "duration": 6.58,
+      "frames": 158,
+      "start_in_video": "0:04",
+      "cut_seconds": 6.1,
+      "video_prompt": "Static camera. Servants toss bundles of dark red swords into the cart one after another, the blades clattering and bouncing. Movement starts immediately in the first frame.",
+      "soundscape": "Clanging metal, cart creaking, without intelligible words or music."
+    },
+    {
+      "id": "A03_forge_doused",
+      "label": "冒頭：炉に水がかけられ湯気が上がる",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "0:11",
+      "cut_seconds": 4.3,
+      "video_prompt": "Static camera. Water splashes into the glowing furnace and a huge cloud of white steam bursts out and billows upward. Movement starts immediately in the first frame.",
+      "soundscape": "Loud hiss of steam, splashing water, without intelligible words or music."
+    },
+    {
+      "id": "A04_dorf_rain_gate",
+      "label": "冒頭：雨の中、火の壺を抱いて門を出る",
+      "duration": 5.88,
+      "frames": 141,
+      "start_in_video": "0:16",
+      "cut_seconds": 4.9,
+      "video_prompt": "Static camera. The blacksmith walks slowly away through the gate in heavy rain, cloak swaying, the faint red glow of the pot in his arms flickering. Movement starts immediately in the first frame.",
+      "soundscape": "Heavy rain, footsteps on wet stone, without intelligible words or music."
+    },
+    {
+      "id": "A05_dragon_descend",
+      "label": "冒頭：赤い空から竜王が降りてくる",
+      "duration": 4.46,
+      "frames": 107,
+      "start_in_video": "0:21",
+      "cut_seconds": 3.7,
+      "video_prompt": "Slow push-in. The huge red dragon descends toward the castle, wings beating powerfully, embers and clouds swirling. Movement starts immediately in the first frame.",
+      "soundscape": "Mighty wingbeats, rumbling wind, without intelligible words or music."
+    },
+    {
+      "id": "A06_dragon_king_human",
+      "label": "冒頭：人の姿の竜王（髪が炎のようになびく）",
+      "duration": 4.46,
+      "frames": 107,
+      "start_in_video": "0:25",
+      "cut_seconds": 3.8,
+      "video_prompt": "Slow push-in from a low angle. His long crimson hair and robe whip in a hot wind like flames, his golden eyes narrow, embers drift past. Movement starts immediately in the first frame.",
+      "soundscape": "Hot wind, crackling embers, without intelligible words or music."
+    },
+    {
+      "id": "A07_dorf_firepot",
+      "label": "冒頭：火の壺を差し出す（決めゼリフ）",
+      "duration": 2.33,
+      "frames": 56,
+      "start_in_video": "0:30",
+      "cut_seconds": 1.7,
+      "video_prompt": "Static close shot. The small flame inside the clay pot flickers and brightens, its red light pulsing on the man's hands and calm face. Movement starts immediately in the first frame.",
+      "soundscape": "Soft crackle of a small flame, without intelligible words or music."
+    },
+    {
+      "id": "A08_thousand_strikes",
+      "label": "冒頭：火花の中でハンマーをふるう",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "0:32",
+      "cut_seconds": 4.4,
+      "video_prompt": "Static camera. The blacksmith brings the hammer down on the glowing blade, a fountain of bright sparks bursts out, then he raises the hammer again. Movement starts immediately in the first frame.",
+      "soundscape": "Rhythmic hammer strikes on an anvil, roaring forge, without intelligible words or music."
+    },
+    {
+      "id": "A09_knights_awe",
+      "label": "冒頭：見とれる騎士たち",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "0:37",
+      "cut_seconds": 4.0,
+      "video_prompt": "Static camera. The knights at the doorway stare in awe, their faces flickering with orange spark light, one slowly lowers his sword. Movement starts immediately in the first frame.",
+      "soundscape": "Distant hammer strikes, crackling fire, without intelligible words or music."
+    },
+    {
+      "id": "A10_gilard_pale",
+      "label": "冒頭：青ざめるギラード",
+      "duration": 7.29,
+      "frames": 175,
+      "start_in_video": "0:42",
+      "cut_seconds": 6.7,
+      "video_prompt": "Static camera. The nobleman trembles behind the pillar, a drop of sweat runs down his pale face, his eyes dart sideways. Movement starts immediately in the first frame.",
+      "soundscape": "Tense silence, faint wind, without intelligible words or music."
+    },
+    {
+      "id": "B01_kingdom_view",
+      "label": "国の説明：王国と北の裂け目",
+      "duration": 8.71,
+      "frames": 209,
+      "start_in_video": "0:49",
+      "cut_seconds": 8.1,
+      "video_prompt": "Very slow aerial push-in. Mist drifts over the valley, smoke rises from the town, dark clouds swirl over the rift in the northern mountains. Movement starts immediately in the first frame.",
+      "soundscape": "Wind over mountains, distant birds, without intelligible words or music."
+    },
+    {
+      "id": "B02_castle_morning",
+      "label": "鍛冶場の朝（煙・鳥）",
+      "duration": 3.75,
+      "frames": 90,
+      "start_in_video": "0:57",
+      "cut_seconds": 3.2,
+      "video_prompt": "Static camera. Reddish smoke curls up from the smithy chimney and birds fly across the morning sky. Movement starts immediately in the first frame.",
+      "soundscape": "Morning birds, faint hammering, without intelligible words or music."
+    },
+    {
+      "id": "B03_dorf_intro",
+      "label": "自己紹介：鍛冶場に立つドルフ",
+      "duration": 7.29,
+      "frames": 175,
+      "start_in_video": "1:01",
+      "cut_seconds": 6.8,
+      "video_prompt": "Static camera. The blacksmith shifts his grip on the hammer and gives a slight calm nod; the furnace behind him flickers. Movement starts immediately in the first frame.",
+      "soundscape": "Crackling forge, without intelligible words or music."
+    },
+    {
+      "id": "B04_forge_fire",
+      "label": "赤く重い炉の火",
+      "duration": 6.58,
+      "frames": 158,
+      "start_in_video": "1:09",
+      "cut_seconds": 5.8,
+      "video_prompt": "Static close-up. The deep crimson flame rolls slowly and heavily, embers swirling upward. Movement starts immediately in the first frame.",
+      "soundscape": "Low roar of a furnace, without intelligible words or music."
+    },
+    {
+      "id": "B05_dorf_hammer",
+      "label": "鉄を打つドルフ",
+      "duration": 11.54,
+      "frames": 277,
+      "start_in_video": "1:15",
+      "cut_seconds": 10.8,
+      "video_prompt": "Static camera. The blacksmith strikes the glowing blade, sparks scatter, and he turns it with tongs. Movement starts immediately in the first frame.",
+      "soundscape": "Hammer strikes, sparks, without intelligible words or music."
+    },
+    {
+      "id": "D12_dorf_middle_age",
+      "label": "回想：火が応えた日",
+      "duration": 11.54,
+      "frames": 277,
+      "start_in_video": "7:47",
+      "cut_seconds": 11.0,
+      "video_prompt": "Static camera. The crimson flame leaps up toward his hammer as if alive, the young blacksmith's eyes widen. Movement starts immediately in the first frame.",
+      "soundscape": "Whoosh of rising flame, without intelligible words or music."
+    },
+    {
+      "id": "G09_firepot_glow",
+      "label": "見せ場：布をほどくと種火が光る",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "11:56",
+      "cut_seconds": 4.0,
+      "video_prompt": "Static close-up. The cloth slides away and the small ember flares bright red, sparks rising. Movement starts immediately in the first frame.",
+      "soundscape": "Soft whoosh, crackle, without intelligible words or music."
+    },
+    {
+      "id": "H03_fire_roar",
+      "label": "千回打ち：炉が燃え上がる",
+      "duration": 3.04,
+      "frames": 73,
+      "start_in_video": "12:53",
+      "cut_seconds": 2.1,
+      "video_prompt": "Static camera. The cold furnace roars back to life, a tall crimson flame surges up and lights the whole smithy. Movement starts immediately in the first frame.",
+      "soundscape": "Roaring fire, without intelligible words or music."
+    },
+    {
+      "id": "H05_sparks_night",
+      "label": "千回打ち：夜の鍛冶場から火花",
+      "duration": 4.46,
+      "frames": 107,
+      "start_in_video": "13:10",
+      "cut_seconds": 3.4,
+      "video_prompt": "Static wide shot. Bright sparks burst rhythmically out of the smithy door into the dark courtyard. Movement starts immediately in the first frame.",
+      "soundscape": "Rhythmic hammering at night, without intelligible words or music."
+    },
+    {
+      "id": "H08_rine_awe",
+      "label": "千回打ち：見とれるリーネ",
+      "duration": 5.88,
+      "frames": 141,
+      "start_in_video": "13:39",
+      "cut_seconds": 4.8,
+      "video_prompt": "Static camera. The princess slowly lowers her sword, her eyes shining in the firelight, her hair moving slightly. Movement starts immediately in the first frame.",
+      "soundscape": "Hammering, crackling fire, without intelligible words or music."
+    },
+    {
+      "id": "H11_sword_glow",
+      "label": "千回打ち：朝日の中で光る剣",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "14:14",
+      "cut_seconds": 4.0,
+      "video_prompt": "Slow push-in. The red-black blade glows crimson as morning light hits it, a shimmer runs along the edge. Movement starts immediately in the first frame.",
+      "soundscape": "Quiet morning, soft ringing metal, without intelligible words or music."
+    },
+    {
+      "id": "H14_rine_slay_boss",
+      "label": "スカッと：魔物の主を斬る",
+      "duration": 5.88,
+      "frames": 141,
+      "start_in_video": "14:27",
+      "cut_seconds": 5.0,
+      "video_prompt": "Static camera. The princess slashes down and the giant beast's rocky hide splits with a red flash, rock fragments flying. Movement starts immediately in the first frame.",
+      "soundscape": "Powerful slash, cracking rock, without intelligible words or music."
+    },
+    {
+      "id": "G03_dragon_transform",
+      "label": "スカッと：炎に包まれて人の姿に",
+      "duration": 7.29,
+      "frames": 175,
+      "start_in_video": "11:12",
+      "cut_seconds": 6.6,
+      "video_prompt": "Static camera. A pillar of flame engulfs the dragon and shrinks into the silhouette of a tall man, embers swirling. Movement starts immediately in the first frame.",
+      "soundscape": "Roaring flame, without intelligible words or music."
+    },
+    {
+      "id": "I10_gilard_collapse",
+      "label": "ざまぁ：くずれ落ちるギラード",
+      "duration": 4.46,
+      "frames": 107,
+      "start_in_video": "15:51",
+      "cut_seconds": 3.6,
+      "video_prompt": "Static camera. The nobleman sinks onto all fours, shaking, his head drooping. Movement starts immediately in the first frame.",
+      "soundscape": "Murmuring court, without intelligible words or music."
+    },
+    {
+      "id": "K02_gilard_sweat",
+      "label": "ざまぁ：トカゲにおどろくギラード",
+      "duration": 9.42,
+      "frames": 226,
+      "start_in_video": "17:10",
+      "cut_seconds": 8.3,
+      "video_prompt": "Static camera. Lizards scurry out from under the rock and the man jumps back in panic, dropping his pickaxe. Movement starts immediately in the first frame.",
+      "soundscape": "Mountain wind, clatter of a pickaxe, without intelligible words or music."
+    },
+    {
+      "id": "K05_festival_forge",
+      "label": "祭り：いっせいにハンマーを鳴らす",
+      "duration": 8.0,
+      "frames": 192,
+      "start_in_video": "17:44",
+      "cut_seconds": 7.5,
+      "video_prompt": "Static wide shot. Smiths across the square swing hammers in unison, sparks flying everywhere, banners waving. Movement starts immediately in the first frame.",
+      "soundscape": "Many hammers ringing, festive crowd, without intelligible words or music."
+    },
+    {
+      "id": "K06_dragon_over_festival",
+      "label": "祭り：町の上を飛ぶ竜王",
+      "duration": 4.46,
+      "frames": 107,
+      "start_in_video": "17:52",
+      "cut_seconds": 3.9,
+      "video_prompt": "Slow pan. The red dragon glides over the festive town, people waving and petals drifting. Movement starts immediately in the first frame.",
+      "soundscape": "Cheering crowd, wingbeats, without intelligible words or music."
+    },
+    {
+      "id": "L07_dragon_tobi",
+      "label": "最後：頂上で待つ竜王とトビ",
+      "duration": 5.17,
+      "frames": 124,
+      "start_in_video": "18:51",
+      "cut_seconds": 4.1,
+      "video_prompt": "Very slow push-in. Sunlight sweeps across the summit, the dragon slowly lowers its head toward the bowing young man. Movement starts immediately in the first frame.",
+      "soundscape": "Mountain wind, without intelligible words or music."
+    }
+  ]
+}

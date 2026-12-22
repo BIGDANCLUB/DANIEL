@@ -68,7 +68,9 @@ const band = (a,b) => a.concat(b.slice().reverse());
 const blend = (a,b,t) => a+(b-a)*t;
 const unit = t => Math.min(1,Math.max(0,t));
 function zAt(path,x) {
+  if (x<=path[0][0]) return path[0][1];
   const i = path.findIndex(p=>p[0]>=x);
+  if (i<0) return path.at(-1)[1];
   const [u,v] = path[i-1], [w,y] = path[i];
   return blend(v,y,(x-u)/(w-u));
 }
@@ -90,29 +92,14 @@ function layout() {
     regions.push({type,p, left:Math.min(...xs), right:Math.max(...xs),
       top:Math.min(...zs), bottom:Math.max(...zs)});
   }
-  add('yard',[[-96,-96],[96,-96],[96,52],[-96,52]]);
-  // School gardens, the bank above the switchback and small private plots.
-  add('bank',[[-95,-96],[-69,-96],[-69,-80],[-34,-79],[-34,-56],[-84,-53],[-87,-36],[-95,-35]]);
-  add('path',[[-84,-64],[-79,-68],[-66,-69],[-59,-67],[-48,-68],[-37,-70],[-37,-68.6],
-    [-48,-66.4],[-59,-65.4],[-66,-67.3],[-78,-66.5],[-84,-62.3]]);
-  add('bank',[[-87,-46],[-18,-44],[-16,-33],[-32,-35],[-34,-33],[-86,-36]]);
+  // Hardstand and paths. Keep the school grounds and all planting beds open.
   add('lot',[[-27,-84],[-12,-86],[-10,-59],[-9,-36],[-17,-35],[-17,-55],[-27,-55]]);
-  add('bank',[[-12.2,-95],[-6,-95],[-3,-38],[-8.2,-34],[-9,-55]]);
-  add('bank',[[-3,-95],[12,-95],[13,-81],[25,-78],[25,-69],[15,-63],[5,-61],[8,-48],[1,-39]]);
-  add('bank',[[29,-94],[40,-94],[47,-67],[39,-62],[34,-72],[21,-73]]);
-  add('bank',[[61,-95],[72,-95],[74,-65],[65,-62]]);
-  add('bank',[[79,-60],[87,-62],[92,-54],[90,-42],[80,-40]]);
-  add('bank',[[4,-54],[8,-56],[13,-49],[23,-41],[29,-38],[38,-41],
-    [38,-34],[54,-37],[60,-42],[68,-41],[58,-30],[28,-24],[9,-36]]);
-  add('bank',[[26,-53],[32,-51],[40,-50],[55,-53],[65,-57],[66,-54],[48,-48],[31,-45],[24,-48]]);
   add('lot',[[69,-94],[95,-94],[95,-66],[72,-66]]);
   add('lot',[[6,-18],[25,-18],[26,-4],[11,-2],[5,-3]]);
-  add('bank',[[7,-6],[11,-7],[11,-2],[25,-2],[28,-1],[42,-.4],[55,1],[65,2],
+  add(null,[[7,-6],[11,-7],[11,-2],[25,-2],[28,-1],[42,-.4],[55,1],[65,2],
     [71,1],[93,4],[93,14],[6,1]]);
-  add('bank',[[-36,-26],[-31,-26],[-30,-12],[-35,-12]]);
-  add('lawn',park);
-  add('earth',[[-24,-22.9],[-18,-23.5],[-11,-22.8],[-7.4,-20.8],[-7,-16.5],
-    [-11,-15.2],[-21,-15.7],[-24.3,-17.4]]);
+  add('path',[[-84,-64],[-79,-68],[-66,-69],[-59,-67],[-48,-68],[-37,-70],[-37,-68.6],
+    [-48,-66.4],[-59,-65.4],[-66,-67.3],[-78,-66.5],[-84,-62.3]]);
   add('path',[[-26.5,-12],[-26,-24],[-25,-24],[-25.3,-18],[-23,-18.5],[-23,-17.3],[-25.4,-16.7],[-25.6,-11]]);
   add('path',[[-8,-20],[-4,-22],[-4,-20.5],[-7.4,-18.8]]);
   // Public roads. The mouths on both sides of the level crossing stay open.
@@ -125,27 +112,27 @@ function layout() {
     [-5.3,-30.5],[-4.73,-30.65],...edges[0].slice(0,5).reverse()]);
   add('walk',[[-95,-13.3],[-46,-10.2],[-26,-8.2],[-10.2,-6.1],[-4,-6.4],
     [-3.3,-4.9],...edges[3].slice(5)]);
-  add('walk',[[3,-56],[4.3,-42],[5.1,-30.6],[5.5,-24],[5.8,-23.4],
+  add('plaza',[[3,-56],[4.3,-42],[5.1,-30.6],[5.5,-24],[5.8,-23.4],
     [5.9,-16.2],[5.1,-13.4],[6.3,-10.2],[7.7,-12.2],[10.1,-14.1],
-    [12.5,-15.1],[20.6,-17.7],[25.2,-18.3],[32,-17.53],[35,-18.7],[37,-20.2],[38.4,-22.4],[39,-25.7],[39,-29.6],
+    [12.5,-15.1],[20.6,-17.7],[25.2,-18.3],[32,-17.53],[35,-18.7],[36,-20.2],[36.2,-22.4],[36.5,-25.7],[39,-27.7],[39,-29.6],
     ...edges[10].slice(2,9).reverse()]);
   add('walk',[[39,-29.6],...edges[10].slice(9),[95,-40.9],[75,-41],[68,-39.9],
     [64,-37.6],[57,-32.7],[49,-29.4],[40,-28.1]]);
   add('walk',[[58,-24.2],[58.2,-25],...edges[12].slice(0,4).reverse(),
     [95,-35],[74,-35.3],[70,-34.5],[67,-33.2],[57.3,-25.8],[56.95,-24.6]]);
   add('walk',[[95,-12], [41,-18.45],[29,-19.35],[25.2,-18.3],...edges[13].slice(0,3).reverse()]);
-  add('lawn',edges[5]);
+  add(null,edges[5]);
 
-  // Reservation, masonry apron and the beach. The bed and deck already
+  // Leave the railway reservation open. The bed and deck already
   // modelled in the crossing are holes, including the skew deck corners.
-  add('grit',edges[3]);
-  add('grit',[[5,-1.5],[6.38,-1.74],[15,-.52],[26,1.05],[35,2.34],
+  add(null,edges[3]);
+  add(null,[[5,-1.5],[6.38,-1.74],[15,-.52],[26,1.05],[35,2.34],
     [62.5,6.15],[95,10.8],[95,15.7],[5.53,3.356]]);
   add('walk',band(north.slice(0,4),shift(north.slice(0,4),.68)));
   add('walk',band([[5.53,3.356],[95,15.7]],[[5.53,4.04],[95,16.38]]));
-  add('wall',band(sea,shift(sea,1.52)));
+  add('wall',band(shift(sea,-1.19),shift(sea,1.52)));
   add('apron',band(shift(sea,1.52),shift(sea,2.38)));
-  add('sand',[...shift(sea,2.38),[95,54],[-95,54]]);
+
   const bed=[[-50,zAt(track,-50)],...track.filter(p=>Math.abs(p[0])<50),[50,zAt(track,50)]];
   add(null,band(shift(bed,-1.32),shift(bed,1.32)));
   const c=1/Math.hypot(1,.15);
@@ -195,17 +182,21 @@ function mean(poly) {
   return [x/poly.length,z/poly.length];
 }
 function groundMesh(regions,emit) {
-  const nx=120,nz=96;
-  const X=i=>-90+i*180/nx, Z=j=>-92+j*142/nz;
+  const nx=144,nz=100;
+  const X=i=>-90+i*180/nx, Z=j=>-92+j*125/nz;
   const cells=[], seams=new Map();
+  // Force intermediate vertices through the wheel paths and patch boundaries.
+  // Breaklines split cells without changing the material priority.
+  const cuts = [...patches.map(p=>[...p,p[0]]), ...[-.8,.8,2.2,3.8,5.4,6.2,7.1,8.7].map(d=>shift(shoulder,d))];
+  const lines = cuts.map(p=>({p, open:true}));
   // Record the break points on both sides of a tile boundary. Splitting
   // both incident faces at those same points prevents cracks on hillsides.
   for (let j=0;j<nz;j++) {
     const t=Z(j), b=Z(j+1);
     const row=regions.filter(r=>r.top<b && r.bottom>t);
     const segments=[];
-    for (const {p} of row) {
-      for (let k=0;k<p.length;k++) {
+    for (const {p,open} of [...row,...lines]) {
+      for (let k=0;k<p.length-(open?1:0);k++) {
         const v=p[k], w=p[(k+1)%p.length];
         if (Math.min(v[1],w[1])>=b || Math.max(v[1],w[1])<=t) continue;
         const at=z=>blend(v[0],w[0],unit((z-v[1])/(w[1]-v[1])));
@@ -265,374 +256,689 @@ function groundMesh(regions,emit) {
   }
 }
 
-const tones = {
-  highway:0x797b7b, road:0x818380, lane:0x858682, lot:0x757878, yard:0xaca89c,
-  walk:0xccc9bc, bank:0x7c864f, path:0xbab29b, earth:0xb1a282, lawn:0x8e995a,
-  wall:0xbdb8ab, apron:0x9e9b91, sand:0xa8a59b, grit:0x837769
-};
-function tint(type,x,z) {
-  const color = new THREE.Color(tones[type]);
-  const fleck=Math.sin(x*71.3+z*29.67)*Math.cos(z*67.12-x*41.21);
-  const swell=Math.sin(x*.39+z*.17)+Math.sin(z*.62-x*.19);
-  if (type==='sand') {
-    const beach=z-zAt(sea,x);
-    const wet=unit((z-36-.14*x-2*Math.sin(x*.07)+.8*swell)/9);
-    color.lerp(new THREE.Color(0x7d776d),wet*.82);
-    return color.multiplyScalar(1+.03*fleck+.039*Math.sin(beach*1.1+swell*.7)-.14*Math.exp(-beach+2.4));
+// Positions picked on the centre of the pale shoulder stripe, 12 px/m.
+const shoulder=[[-95,-1.6],[-71,-.64],[-60,.32],[-45,2.08],[-35,3.12],[-25,4.56],
+  [-13.1,5.99],[-9.3,6.46],[8.65,9.57],[22.4,11.25],[35,12.93],[46,14.46],[73,18.05],[95,19.56]];
+const patches=[
+  [[-54,1.9],[-44.4,2.78],[-44.92,5.4],[-54.28,4.35]],
+  [[-32.3,8],[-28.1,8.5],[-28.48,11.74],[-32.62,11.11]],
+  [[-15.4,3.2],[-10.9,3.9],[-11.2,5.38],[-15.6,4.78]],
+  [[13.7,11.2],[26.7,12.9],[26.1,15.39],[13.38,13.74]],
+  [[29,16.5],[30.3,16.7],[29.8,20.4],[28.56,20.21]],
+  [[56.4,15.7],[71.2,17.8],[70.7,20.9],[56.05,18.7]],
+  [[-2.91,-22.6],[.64,-22.8],[.84,-17.1],[-2.7,-16.96]],
+  [[-.7,-7.5],[2.67,-7.3],[2.41,-4.27],[-.87,-4.51]],
+  [[-36,-11.3],[-28,-10.5],[-28.2,-9.44],[-36.1,-10.13]]
+];
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const lerp2=(a,b,t)=>[blend(a[0],b[0],t),blend(a[1],b[1],t)];
+const V=(...p)=>new THREE.Vector3(...p);
+const gray=v=>[v,v,v];
+const smooth=t=>unit(t)**2*(3-2*unit(t));
+const fall=(x,w)=>Math.exp(-((x/w)**2));
+function generator(seed) {
+  return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+}
+function noise(x,z) {
+  const i=Math.floor(x), j=Math.floor(z);
+  function hash(a,b) {
+    let k=Math.imul(a,1619)^Math.imul(b,31337);
+    k=Math.imul(k^(k>>>16),0x45d9f3b);
+    return (Math.imul(k^(k>>>16),0x45d9f3b)|0)/2147483648;
   }
-  if (type==='bank' || type==='lawn' || type==='earth') {
-    if (type==='bank') color.lerp(new THREE.Color(0xafa079),unit(.3+.29*swell+.2*fleck));
-    return color.multiplyScalar(1+.062*swell+.1*fleck);
-  }
-  if (type==='grit') return color.multiplyScalar(.97+.22*fleck+.04*swell);
-  return color.multiplyScalar(.99+.025*swell+.046*fleck);
+  const row=b=>blend(hash(i,b),hash(i+1,b),smooth(x-i));
+  return blend(row(j),row(j+1),smooth(z-j));
 }
 
-// The reference paint is at +.038. Ease down the adjoining pavement
-// below it, keeping the 5 cm nominal lift away from the painted approaches.
-function lift(x,z) {
-  const coastal=Math.max(Math.abs(x)-37, Math.abs(z-.145*x-9)-9);
-  const hill=Math.max(Math.abs(x)-8, -37-z, z-5);
-  return .008+.042*unit(Math.min(coastal,hill)/3);
-}
-const V=(...p)=>new THREE.Vector3(...p);
-function batch(group,name) {
-  const pos=[],colors=[];
-  function tri(a,b,c,ca,cb=ca,cc=ca) {
-    for (const p of [a,b,c]) pos.push(p.x,p.y,p.z);
-    for (let col of [ca,cb,cc]) {
-      if (typeof col==='number') col=new THREE.Color(col);
-      colors.push(col.r,col.g,col.b);
+function batch(group,slot) {
+  const pos=[], color=[], uv=[], normal=[];
+  // Horizontal maps share one world origin across material and batch seams.
+  // Vertical faces use horizontal distance on the wall and absolute height.
+  function tri(a,b,c,t,u=t,v=t,axis=null) {
+    const n=V().subVectors(b,a).cross(V().subVectors(c,a));
+    if(n.lengthSq()<1e-17) return;
+    n.normalize();
+    const wall=slot!=='roadPaint' && Math.abs(n.y)<.68;
+    const dir=wall && (axis || V(-n.z,0,n.x).normalize());
+    for(const p of [a,b,c]) {
+      const m=p.smoothNormal||n;
+      pos.push(p.x,p.y,p.z);
+      normal.push(m.x,m.y,m.z);
+      if(wall) uv.push(p.dot(dir),p.y);
+      else uv.push(p.x,p.z);
     }
+    color.push(...t,...u,...v);
   }
-  function quad(a,b,c,d,col) {
-    tri(a,b,c,col);
-    tri(a,c,d,col);
+  function quad(a,b,c,d,t,axis) {
+    tri(a,b,c,t,t,t,axis);
+    tri(a,c,d,t,t,t,axis);
   }
-  function finish(shadows=false) {
-    const g=new THREE.BufferGeometry();
-    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-    g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-    g.computeVertexNormals();
-    const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
-    mesh.name=name;
+  function finish(){
+    const geometry=new THREE.BufferGeometry();
+    for(const [name,data,size] of [['position',pos,3],['normal',normal,3],['uv',uv,2],['color',color,3]])
+      geometry.setAttribute(name,new THREE.Float32BufferAttribute(data,size));
+    geometry.computeBoundingSphere();
+    const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86}));
+    mesh.name='Street / '+slot;
+    mesh.userData.slot=slot;
+    mesh.castShadow=slot!=='roadPaint';
     mesh.receiveShadow=true;
-    mesh.castShadow=shadows;
     group.add(mesh);
   }
   return {tri,quad,finish};
 }
 
-function markings(group,at) {
-  const {tri,quad,finish}=batch(group,'Lane lines and approaches');
-  const white=0xeeeade;
-  const painted=([x,z])=>at(x,z,.03+.009*unit((lift(x,z)-.008)/.042));
-  // Stroke a polyline with common mitres at bends, including those at
-  // the join with the crossing's shoulder lines.
-  function line(p,width) {
-    const d=p.slice(1).map(([x,z],i)=>{
-      const u=x-p[i][0], v=z-p[i][1], len=Math.hypot(u,v);
-      return [-v/len,u/len,len];
+function rise(x,z) {
+  const d=z-zAt(shoulder,x);
+  const main=.074*fall(d-4.1,4.45);
+  const hill=.045*fall(x-.055*z,3.9)*smooth((-z-2)/5);
+  const side=.035*fall(z-zAt(edges[0].slice(0,5),x)-2.3,2)*smooth((-x-3)/5);
+  // Feather into the deck's low bevel.
+  return blend(.038,.063+main+hill+side,smooth((Math.abs(z-.15*x-.12)-1.8)/2.2+Math.max(0,Math.abs(x-1.58)-4)));
+}
+function curbLift(x,z) {
+  return .1*smooth((Math.abs(x+19.95)-1.95)/1.55);
+}
+const paving=new Set(['walk','path','plaza','wall','apron']);
+function pavementHeight(type,x,z){
+  if(type==='wall'||type==='apron') return curbLift(x,z);
+  if(type==='walk') return .093;
+  return 0;
+}
+function tint(type,x,z,repair) {
+  const fine=noise(x*1.31,z*1.31), broad=noise(x*.19,z*.22), d=z-zAt(shoulder,x);
+  const fleck=.036*fine+.069*broad;
+  if(paving.has(type)) {
+    const a=({plaza:1.09,walk:.96,wall:.95,apron:.85,path:.89})[type]+fleck;
+    const sand=smooth((z-zAt(sea,x)+1.26)/2)*(.5+.42*noise(.35*x,.8*z)+.16*fine);
+    return [a+.115*sand,a+.033*sand,a-.11*sand];
+  }
+  let a=({lot:.98,highway:1.06,road:1.17,lane:1.21})[type]+fleck+.05*noise(.049*x,.083*z);
+  const lane=type==='highway' ? d : x-.055*z;
+  const paths=type==='highway'?[.8,2.2,5.4,7.1]:[-2.42,-.87,.85,2.4];
+  if(type==='highway'||type==='road') {
+    const drift=.12*noise(.12*x,.13*z);
+    for(const q of paths) a-=.158*fall(lane-q+drift,.44);
+    if(type==='highway'){
+      // Turning traffic fans out from the deck and merges into the near lane.
+      const arc=Math.hypot(x-7.9,z-3.35);
+      const flow=smooth((x+2)*.65)*smooth((12-x)*.3)*smooth((z-2)*.5);
+      a-=.115*flow*(fall(arc-6.48,.61)+fall(arc-8.03,.61));
+    }
+  }
+  const edge=type==='highway'?Math.max(fall(d+.5,1.18),fall(z-zAt(sea,x)+1.14,1.14)):
+    type==='road'?fall(Math.abs(lane)-4.1,1.03):0;
+  const dust=edge*(.87+.31*fine+.32*broad);
+  a*=repair;
+  return [a+.25*dust,a+.183*dust,a+.078*dust];
+}
+
+function buildPaving(parts,at) {
+  const faces=[], rim=new Map(), vertices=new Map(), bins=new Map(), ids=new Map();
+  function vertex([x,z],type){
+    x=Math.fround(x); z=Math.fround(z);
+    const lift=pavementHeight(type,x,z);
+    const key=x+','+z+'/'+lift;
+    if(!vertices.has(key)){
+      const p=at(x,z,lift);
+      const plan=x+','+z;
+      if(!ids.has(plan)) ids.set(plan,ids.size);
+      p.id=ids.get(plan);
+      p.smoothNormal=V();
+      vertices.set(key,p);
+    }
+    return vertices.get(key);
+  }
+  groundMesh(layout(),(a,b,c,type)=>{
+    const pts=[a,b,c].map(p=>vertex(p,type)), [p,q,r]=pts;
+    const n=V().subVectors(q,p).cross(V().subVectors(r,p));
+    if(n.y<1e-8) return;
+    for(let i=0;i<3;i++) {
+      const u=pts[i], v=pts[(i+1)%3];
+      u.smoothNormal.add(n);
+      const key=Math.min(u.id,v.id)*1e6+Math.max(u.id,v.id);
+      const pair=rim.get(key);
+      if(!pair) rim.set(key,[u,v,type]);
+      else {
+        rim.delete(key);
+        // At a change of level emit just the exposed riser, never two skirts.
+        const [a,b]=pair;
+        if(u.y+v.y>a.y+b.y) parts.concrete.quad(v.clone(),u.clone(),b.clone(),a.clone(),gray(.85));
+        if(u.y+v.y<a.y+b.y) parts.concrete.quad(b.clone(),a.clone(),v.clone(),u.clone(),gray(.85));
+      }
+    }
+    faces.push({pts,type});
+  });
+  for(const p of vertices.values()) p.smoothNormal.normalize();
+  for(const {pts,type} of faces) {
+    const poly=pts.map(p=>[p.x,p.z]), m=mean(poly);
+    const j=patches.findIndex(p=>inside(m,p));
+    const repair=j<0?1:[.84,.9,.77,.88,.79,.91,.84,.87,.78][j];
+    const part=paving.has(type)?parts.concrete:parts.asphalt;
+    part.tri(...pts,...poly.map(p=>tint(type,...p,repair)));
+    if(part===parts.asphalt||type==='plaza'){
+      const f={poly,pts};
+      visit(poly,k=>{
+        if(!bins.has(k)) bins.set(k,[]);
+        bins.get(k).push(f);
+      });
+    }
+  }
+  for(const [p,q,type] of rim.values()){
+    const a=p.clone(), b=q.clone();
+    a.y-=.15+pavementHeight(type,p.x,p.z);
+    b.y-=.15+pavementHeight(type,q.x,q.z);
+    (paving.has(type)?parts.concrete:parts.asphalt).quad(q.clone(),p.clone(),a,b,gray(.89));
+  }
+  return bins;
+}
+function visit(poly,fn){
+  const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
+  for(let i=Math.floor(Math.min(...xs)/2);i<=Math.floor(Math.max(...xs)/2);i++)
+    for(let j=Math.floor(Math.min(...zs)/2);j<=Math.floor(Math.max(...zs)/2);j++) fn(i*1000+j);
+}
+
+// Convex decals are cut at every underlying triangle edge. Interpolating
+// the actual surface keeps the offset constant even over a change of grade.
+const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+function clip(poly,a,b) {
+  const out=[];
+  let p=poly.at(-1), d=side(a,b,p);
+  for(const q of poly) {
+    const e=side(a,b,q);
+    if((d>0)!==(e>0)) out.push(lerp2(p,q,d/(d-e)));
+    if(e<=0) out.push(q);
+    d=e; p=q;
+  }
+  return out;
+}
+// Exclude areas already striped on this face (e.g. stop bars meeting
+// longitudinal lines). Return disjoint convex pieces of the new stroke.
+function subtract(poly,mask) {
+  const pieces=[];
+  let rest=poly;
+  for(let i=0;i<mask.length;i++){
+    const a=mask.at(i-1),b=mask[i];
+    if(rest.every(p=>side(a,b,p)>=-1e-10)) return [poly];
+    if(rest.some(p=>side(a,b,p)>1e-10)){
+      pieces.push(clip(rest,b,a));
+      rest=clip(rest,a,b);
+    }
+  }
+  return pieces;
+}
+function markings(mesh,bins) {
+  const rand=generator(43598);
+  function decal(poly,tone) {
+    const hits=new Set();
+    visit(poly,k=>{for(const f of bins.get(k)||[]) hits.add(f);});
+    for(const f of hits) {
+      const {poly:[a,b,c],pts:[p,q,r]}=f;
+      let piece=poly;
+      for(const [u,v] of [[a,b],[b,c],[c,a]]) {
+        piece=clip(piece,u,v);
+        if(piece.length<3) break;
+      }
+      if(piece.length<3) continue;
+      const masks=(f.masks ??= []);
+      let visible=[piece];
+      for(const mask of masks) visible=visible.flatMap(p=>subtract(p,mask));
+      masks.push(poly);
+      for(const part of visible) project(part,a,b,c,p,q,r,tone);
+    }
+  }
+  function project(piece,a,b,c,p,q,r,tone){
+    const det=side(a,b,c);
+    const pts=piece.map(s=>{
+      const u=side(c,a,s)/det, v=side(a,b,s)/det;
+      const y=p.y+u*(q.y-p.y)+v*(r.y-p.y);
+      const w=V(Math.fround(s[0]),y+.016,Math.fround(s[1]));
+      w.smoothNormal=p.smoothNormal.clone().multiplyScalar(1-u-v)
+        .addScaledVector(q.smoothNormal,u).addScaledVector(r.smoothNormal,v).normalize();
+      return w;
     });
-    const ends=p.map(([x,z],i)=>{
-      const a=d[i-1]||d[0], b=d[i]||a;
-      const k=width*.5/(1+a[0]*b[0]+a[1]*b[1]);
-      return [-1,1].map(s=>[x+s*k*(a[0]+b[0]),z+s*k*(a[1]+b[1])]);
-    });
-    for (let i=0;i<d.length;i++) {
-      const n=Math.ceil(d[i][2]/.85);
-      let [a,b]=ends[i].map(painted);
-      for (let j=1;j<=n;j++) {
-        const [c,e]=ends[i].map((p,k)=>painted(p.map((v,l)=>blend(v,ends[i+1][k][l],j/n))));
-        quad(a,b,e,c,white);
-        a=c; b=e;
+    for(let i=2;i<pts.length;i++) {
+      const u=pts[0],v=pts[i-1],w=pts[i];
+      const area=(v.z-u.z)*(w.x-u.x)-(v.x-u.x)*(w.z-u.z);
+      if(Math.abs(area)>2e-8) mesh.tri(u,area>0?v:w,area>0?w:v,tone);
+    }
+  }
+  const white=[.94,.94,.925];
+  function line(path,w,color=white) {
+    const ends=frames(path).map(({point})=>[point(-w/2),point(w/2)]);
+    for(let i=1;i<path.length;i++){
+      const length=dist(path[i-1],path[i]);
+      const n=Math.ceil(length/.52);
+      function section(t) {
+        const a=lerp2(ends[i-1][0],ends[i][0],t), b=lerp2(ends[i-1][1],ends[i][1],t);
+        const chip=()=>Math.min(.19,(.014*rand()+(rand()<.08?.052*rand():0))/w);
+        return [lerp2(a,b,chip()),lerp2(b,a,chip())];
+      }
+      let [a,b]=section(0);
+      for(let k=1;k<=n;k++){
+        const worn=rand()<.047 && length/n>.14;
+        const [c,d]=section((k-(worn?.035+.135*rand():0))/n);
+        const age=.946+.05*noise(a[0]*.5,a[1]*.5)-.086*rand();
+        decal([a,b,d,c],color.map(v=>v*age));
+        [a,b]=worn?section(k/n):[c,d];
       }
     }
   }
-  function arrow(x,z,t) {
-    const pt=(u,v)=>painted([x+Math.cos(t)*u-Math.sin(t)*v,z+Math.sin(t)*u+Math.cos(t)*v]);
-    line([[-1.95,0],[.6,0]].map(([u])=>[x+Math.cos(t)*u,z+Math.sin(t)*u]),.19);
-    tri(pt(.6,-.48),pt(.6,.48),pt(1.95,0),white);
+  function arrow(x,z,t,len=4.05){
+    const pt=(u,v)=>[x+Math.cos(t)*u-Math.sin(t)*v,z+Math.sin(t)*u+Math.cos(t)*v];
+    const stem=len*.5-1.3;
+    if(x>9&&x<16) {
+      line([pt(-len*.5,0),pt(-1.45,0)],.184);
+      line([pt(-1.31,0),pt(-.86,0)],.205);
+      line([pt(-.75,0),pt(stem,0)],.235);
+    }else line([pt(-len*.5,0),pt(stem,0)],.214);
+    decal([pt(len*.5-1.3,-.42),pt(len*.5-1.3,.42),pt(len*.5,0)],gray(.86));
   }
-  const left=[[-90,.16],[-71,.42],[-54,1.98],[-37,3.004],[-35,3.27]];
-  const right=[[35,13.08],[37,13.08+2*1.58/12.6],[46,14.46],[73,18.05],[90,19.18]];
-  line([[-89.97,.16],...left.slice(1)],.23);
-  line([...right.slice(0,-1),[89.97,19.18]],.23);
-  const west=[[-90,3.39],[-71,3.65],[-55,5.2],[-34,7.674]];
-  const east=[[35,16.38],[46,16.38+11*4.32/30.33],[73,22.03],[90,23.41]];
-  line([[-89.97,3.39],[-71,3.65],[-55,5.2]],.17);
-  line(east.slice(0,2),.17);
-  for (let x=-35.62;x>-55;x-=1.52) {
-    const k=unit((x+55)/10);
-    const z=zAt(west,x);
-    line([[x-.79*k,z+.83*k],[x+.79*k,z-.83*k]],.43);
+  // Four pedestrian crossings and stop bars.
+  for(let i=0;i<7;i++){
+    const x=-.68+.91*i;
+    line([[x,-13.19],[x+.04,-9.9]],.5);
   }
-  for (let x=46.8;x<89;x+=1.52) {
-    const k=unit((x-46)/13), z=zAt(east,x);
-    line([[x-.8*k,z+.87*k],[x+.8*k,z-.87*k]],.43);
+  for(let i=0;i<8;i++){
+    const x=-4.22+.91*i;
+    line([[x-.24,-55.27-.18*x],[x+.24,-51.56-.18*x]],.48);
   }
-  const verge=shift(sea,-.74);
-  verge[0]=[-89.94,zAt(verge,-89.94)];
-  verge[verge.length-1]=[89.94,zAt(verge,89.94)];
-  // End the extensions at the edges of the supplied crossing model.
-  line([verge[0],verge[1],verge[2],[-35,zAt(verge,-35)]],.15);
-  line([[35,zAt(verge,35)],...verge.slice(4)],.15);
-  arrow(-50,3.94,.108);
-  arrow(49,16.46,.124);
-  arrow(69,23.5,Math.PI+.12);
-  // Edge of the climbing street and short interrupted centre marks.
-  line([[-4.38,-34.91],[-4.51,-37.01],[-4.99,-48.7],[-6.36,-68],[-7.96,-91.96]],.14);
+  for(let i=0;i<8;i++){
+    const z=-25.93+i*.92;
+    line([[36.5-.06*i,z],[40.65-.06*i,z+.24]],.47);
+  }
+  for(let i=0;i<10;i++){
+    const z=5.86+.91*i,x=-18.96-.165*(z-5.86);
+    line([[x-2.01,z-.3],[x+2.01,z+.3]],.49);
+  }
+  line([[2.15,-14.78],[5.91,-14.78]],.46);
+  line([[-1.12,-6.54],[2.44,-6.42]],.44);
+  line([[1.27,-2.47],[4.66,-1.97]],.46);
+  line([[-3.41,2.38],[.51,2.95]],.46);
+  line([[-2.34,10.17],[1.54,10.7]],.44);
+  line([[42.92,-23.23],[42.69,-19.99]],.36);
+  line([[59.2,-31.1],[60.58,-29.22]],.34);
+  line([[-2.65,-48.65],[.51,-48.68]],.32);
+  line([[-26.5,4.65],[-26.89,6.96]],.37);
+  line([[-13.16,12.14],[-13.67,14.77]],.38);
+  line([[-90,-1.4],...shoulder.slice(1,6),[-20.89,5.04]],.282);
+  line([[-16.66,5.58],...shoulder.slice(6,8),[-8.22,6.47],[-7.47,6.21],
+    [-6.18,5.14],[-4.42,3.15]],.282);
+  line([[5.28,3.91],[5.38,6.58],[5.86,8],[6.45,8.82],[7.46,9.35],
+    ...shoulder.slice(8,-1),[90,19.18]],.282);
+  const verge=shift(sea,-1.747);
+  line([[-90,zAt(verge,-90)],...verge.slice(1,3),[-22.9,zAt(verge,-22.9)]],.145);
+  line([[-17.97,zAt(verge,-17.97)],...verge.slice(4,-1),[90,zAt(verge,90)]],.145);
+
+  // Tapered separators. Each diagonal ends against the inner edge of its border.
+  const west=[[-90,2.17],[-71,2.97],[-55,4.28],[-42,5.93],[-28,8],[-12,10.32],[-4.6,11.48]];
+  const east=[[5.55,12.03],[22,14.24],[39,16.65],[46,17.77],[60,20.62],[73,22.2],[90,23.47]];
+  function separator(path,xa,xb,radius){
+    const mid=x=>zAt(path,x);
+    const bound=(x,s)=>[x,mid(x)+s*radius(x)];
+    const xs=[xa,...path.map(p=>p[0]).filter(x=>x>xa&&x<xb),xb];
+    for(const s of [-1,1]) line(xs.map(x=>bound(x,s)),.157);
+    const count=Math.round((xb-xa)/1.69);
+    for(let i=0;i<count;i++){
+      const x=blend(xa+.98,xb-.98,i/(count-1));
+      const r=radius(x)-.075;
+      if(r<.16) continue;
+      const a=x-.94*r,b=x+.94*r;
+      line([[a,mid(a)+Math.max(.03,radius(a)-.118)],[b,mid(b)-Math.max(.03,radius(b)-.118)]],.423);
+    }
+  }
+  line(west.slice(0,3),.163);
+  const radius=x=>.083+.87*unit((x+55)/15);
+  west.splice(4,0,[-40,zAt(west,-40)]);
+  separator(west,-55,-22.18,radius);
+  separator(west,-17.26,-5.78,()=>.959);
+  line([[-5.78,10.31],[-4.61,10.52],[-5.31,11.45],[-6.32,12.17]],.19);
+  line([[-6.48,12.15],[-4.94,10.57]],.32);
+  line([[-2.53,11.31],[-3.42,12.14],[-4.84,12.86]],.265);
+  line([[-2.51,13.46],[.04,11.35],[1.78,12.97],[3.83,14.12],[-2.48,13.48]],.196);
+  line([[-.97,13.4],[.44,12.08]],.24);
+  line([[.6,13.56],[1.36,12.89]],.24);
+  line(east.slice(0,3),.184,[.96,.81,.6]);
+  separator(east,39,90,x=>.083+.989*unit((x-39)/17));
+  for(let j=0;j<4;j++) {
+    const x=8.22+1.96*j;
+    line([[x,13.8+.144*x],[x+1,13.8+.144*x+.15]],.22);
+  }
+  arrow(12.32,16.96,Math.PI+.14,4.51);
+  arrow(12.48,14.12,Math.PI+.14,4.11);
+  arrow(-.19,-29.91,Math.PI/2-.116,4.42);
+  arrow(69,25.08,Math.PI+.12);
+  line([[-4.12,-30.71],[-4.38,-34.91],[-4.51,-37.01],[-4.99,-48.7],[-6.36,-68],[-7.96,-91.96]],.14);
   line([[-1.8,-69],[-3.22,-91.95]],.12);
-  for (const p of [[[.37,-35.2],[.18,-38.2]], [[-.65,-47.8],[-1.1,-50.8]],
-                   [[-2.05,-56.4],[-2.55,-59.4]], [[-3.45,-65],[-3.76,-68]]]) line(p,.14);
-  arrow(-1.77,-25,Math.PI/2-.055);
-  line([[46.6,-21.35],[46.3,-18.16]],.36);
-  line([[59.2,-31.1],[60.85,-28.82]],.34);
-  line([[73.3,-40.38],[77,-40.55],[89.96,-40.24]],.14);
-  // Short bay dividers by the north-west car court.
-  for (let j=0;j<6;j++) {
+  for(const p of [[[.37,-35.2],[.18,-38.2]],
+      [[-.74,-49.33],[-1.1,-50.8]],[[-2.05,-56.4],[-2.55,-59.4]],[[-3.45,-65],[-3.76,-68]]]) line(p,.14);
+  line([[73.3,-39.93],[77,-40.13],[89.96,-40.24]],.14);
+  line([[89,-37.24],[91.4,-37.95],[93.8,-37.24],[91.4,-36.53],[89,-37.24]],.14);
+  for(let j=0;j<6;j++){
     const z=-57.7-2.63*j;
     line([[-22.45,z+.3],[-17.65,z]],.095);
   }
-  finish();
 }
 
-// Sweep an anticlockwise (height, cross-street) section along the street.
-// The basis points in the order travel, up, right.
-function sweep(mesh,rows,colors,cap) {
-  const start=rows[0], end=rows.at(-1);
-  for (let i=2;i<start.length;i++) {
-    mesh.tri(start[0],start[i],start[i-1],cap);
-    mesh.tri(end[0],end[i-1],end[i],cap);
+// Right-hand normal to travel in map coordinates. Use the same miter on
+// incident sections so both lips of a kerb meet even on the island corners.
+function frames(path,step=Infinity,closed=false) {
+  const normals=path.map((p,i)=>{
+    const q=path[(i+1)%path.length], l=dist(p,q);
+    return [(p[1]-q[1])/l,(q[0]-p[0])/l];
+  });
+  const ends=path.map(([x,z],i)=>{
+    const a=(!closed&&i===0)?normals[0]:normals.at(i-1);
+    const b=(!closed&&i===path.length-1)?a:normals[i];
+    const k=1/(1+a[0]*b[0]+a[1]*b[1]);
+    return d=>[x+d*(a[0]+b[0])*k,z+d*(a[1]+b[1])*k];
+  });
+  const result=[{point:ends[0]}];
+  for(let i=0;i<path.length-(closed?0:1);i++){
+    const j=(i+1)%path.length;
+    const n=Math.max(1,Math.ceil(dist(path[i],path[j])/step));
+    for(let k=1;k<=n;k++) result.push({point:d=>lerp2(ends[i](d),ends[j](d),k/n)});
   }
-  for (let i=1;i<rows.length;i++) {
+  return result;
+}
+const rectangle=(a,b,lo,hi)=>[[a,lo],[a,hi],[b,hi],[b,lo]];
+function sweep(mesh,rows,profile,tone,closed=false,finish=null){
+  if(!closed){
+    const caps=THREE.ShapeUtils.triangulateShape(profile.map(([d,h])=>new THREE.Vector2(h,d)),[]);
+    for(const [i,j,k] of caps){
+      const first=rows[0], last=rows.at(-1);
+      mesh.tri(first[k],first[j],first[i],tone);
+      mesh.tri(last[i],last[j],last[k],tone);
+    }
+  }
+  for(let i=1;i<rows.length;i++){
     const a=rows[i-1], b=rows[i];
-    for (let j=0;j<a.length;j++) {
+    const axis=V(b[0].x-a[0].x,0,b[0].z-a[0].z).normalize();
+    for(let j=0;j<a.length;j++){
       const k=(j+1)%a.length;
-      mesh.quad(a[j],a[k],b[k],b[j],colors[j]);
+      mesh.quad(a[j],a[k],b[k],b[j],finish?finish(j,i):tone,Math.abs(a[j].y-a[k].y)>.001?axis:null);
     }
   }
 }
-function rect(mesh,p,x,y,z,w,h,d,color) {
-  const rings=[x-w/2,x+w/2].map(u=>[p(u,y-h/2,z-d/2),p(u,y+h/2,z-d/2),
-    p(u,y+h/2,z+d/2),p(u,y-h/2,z+d/2)]);
-  sweep(mesh,rings,Array(4).fill(color),color);
+function strip(mesh,at,path,section,color,step=1.55,loop=false){
+  const rows=frames(path,step,loop).map(({point})=>section.map(([d,h])=>at(...point(d),h)));
+  sweep(mesh,rows,section,color,loop);
+}
+function box(mesh,pt,x,y,z,w,h,d,tone){
+  const section=rectangle(z-d/2,z+d/2,y-h/2,y+h/2);
+  sweep(mesh,[x-w/2,x+w/2].map(u=>section.map(([v,l])=>pt(u,l,v))),section,tone);
+}
+// Cylindrical pipe, with radial side normals and independent flat end caps.
+function pipe(mesh,a,b,r,tone,count=8,capStart=true,capEnd=true){
+  const axis=b.clone().sub(a).normalize();
+  const u=V().crossVectors(axis,Math.abs(axis.y)>.95?V(1,0,0):V(0,1,0)).normalize();
+  const v=V().crossVectors(axis,u);
+  const rings=[a,b].map(p=>Array.from({length:count},(_,i)=>{
+    const t=i*2*Math.PI/count;
+    const n=u.clone().multiplyScalar(Math.cos(t)).addScaledVector(v,Math.sin(t));
+    const q=p.clone().addScaledVector(n,r);
+    q.smoothNormal=n;
+    return q;
+  }));
+  const [s,e]=rings;
+  for(let i=0;i<count;i++){
+    const j=(i+1)%count;
+    mesh.quad(s[i],s[j],e[j],e[i],tone);
+    if(i>0&&j!==0){
+      if(capStart) mesh.tri(s[0].clone(),s[j].clone(),s[i].clone(),tone);
+      if(capEnd) mesh.tri(e[0].clone(),e[i].clone(),e[j].clone(),tone);
+    }
+  }
+}
+function range(path,l,r){
+  return [[l,zAt(path,l)],...path.filter(p=>p[0]>l&&p[0]<r),[r,zAt(path,r)]];
 }
 
-function parkFurniture(mesh,at) {
-  function hedge(x,z,u,v,w,h) {
-    const dx=u-x,dz=v-z,l=Math.hypot(dx,dz), n=Math.ceil(l/.78);
-    const rows=[];
-    for (let i=0;i<=n;i++) {
-      const t=i/n;
-      const top=h+.034*Math.sin(i*2.7), r=w*.5;
-      rows.push([[-.02,-r*.85],[top-.15,-r],[top,-r+.16],[top,r-.16],
-        [top-.15,r],[-.02,r*.85]].map(([y,d])=>at(x+t*dx-d*dz/l,z+t*dz+d*dx/l,y)));
-    }
-    sweep(mesh,rows,[0x395736,0x577338,0x66823e,0x577638,0x425f36,0x2c4226],0x4b6738);
-  }
-  hedge(-23,-14.47,-14.7,-13.46,1.44,1.1);
-  hedge(-14.38,-13.46,-7.3,-13.72,1.4,1.04);
-  hedge(-28.48,-14.19,-28.17,-22.83,1.33,1.31);
-  hedge(-25.65,-24.19,-18.8,-23.76,.86,.77);
-  const p=(u,h,v)=>at(-18.4+u-.065*v,-22.48+v+.065*u,h);
-  for (const x of [-.68,.68]) {
-    rect(mesh,p,x,.22,0,.14,.55,.44,0x505453);
-    rect(mesh,p,x,.63,-.231,.08,.58,.072,0x505453);
-  }
-  for (let i=-1;i<=1;i++) rect(mesh,p,0,.51,i*.156,1.88,.071,.138,0xa46f44);
-  for (const h of [.7,.87]) rect(mesh,p,0,h,-.183,1.88,.128,.064,0xbb8653);
-}
-function distanceToEdge(x,z,p) {
-  let best=Infinity;
-  for (let i=0;i<p.length;i++) {
-    const [a,b]=p[i], [c,d]=p[(i+1)%p.length];
-    const u=c-a,v=d-b;
-    const t=unit(((x-a)*u+(z-b)*v)/(u*u+v*v));
-    best=Math.min(best,(x-a-t*u)**2+(z-b-t*v)**2);
-  }
-  return Math.sqrt(best);
-}
-function gardens(group,mesh,at,regions) {
-  let seed=4027;
-  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  const tau=2*Math.PI, greens=[0x416335,0x55773e,0x728741,0x395e40];
-  const crowns=[], twigs=[], stems=[], occupied=[];
-  // Reject a site if even the *outside* of its crown could cross a road,
-  // rail boundary, building, wall or walkway.
-  const forbidden=regions.filter(s=>!['bank','earth','yard','lawn'].includes(s.type));
-  function clearance(x,z,r) {
-    r=Math.min(r,(89.96-Math.abs(x))*.78,(z+91.96)*.78);
-    for (const s of forbidden) {
-      if (x+r<s.left || x-r>s.right || z+r<s.top || z-r>s.bottom) continue;
-      r=Math.min(r,distanceToEdge(x,z,s.p)-.08);
-    }
-    return r;
-  }
-  function clump(list,x,y,z,rx,ry,rz,color) {
-    const m=new THREE.Matrix4().makeRotationY(random()*tau);
-    m.scale(V(rx,ry,rz)).setPosition(x,y,z);
-    list.push({m,color});
-  }
-  function plant(x,z,r,h,tree) {
-    const y=at(x,z).y;
-    const tone=Math.floor(4*random());
-    if (tree) clump(stems,x,y+.22*h,z,.045*h,.54*h,.045*h,0x6b5341);
-    const base=tree ? .32*h : 0;
-    const depth=h-base;
-    clump(crowns,x,y+base+(tree ? .52 : .43)*depth,z,.77*r,(tree ? .49 : .56)*depth,.8*r,greens[tone]);
-    const n=tree?5:3;
-    for (let k=0;k<n;k++) {
-      const a=(k+random()*.42)*tau/n, d=r*(.4+random()*.09);
-      const ry=depth*(.27+.1*random());
-      clump(twigs,x+Math.cos(a)*d,y+base+(.34+.21*random())*depth,z+Math.sin(a)*d,
-        .47*r,ry,.42*r,greens[random()<.65?tone:(tone+1)%4]);
-    }
-  }
-  // Elliptical clusters traced from the canopy patches. In narrow strips
-  // reduce the radius and use lower shrubs to keep the same footprint.
-  const patches=[
-    // Garden behind the long school block and western bank
-    [-85.6,-73,3.5,9,9,.44],[-88.1,-55,2,10,8,.24],
-    [-73,-72,8,6,11,.6],[-62,-75.5,7,3.4,7,.52],
-    [-50,-71.5,11,7,21,.58],[-78,-62.4,4.7,3.3,6,.2],
-    [-65,-62,8,3,10,.29],[-49,-62,11,2.9,15,.34],
-    [-71,-39.6,6.2,2.9,7,.16],[-56,-39.6,10,2.6,12,.33],
-    [-37,-38.7,9,2.5,11,.21],[-24,-38,5,1.7,6,.1],
-    [-33,-19,1.65,5.7,7,.09],
-    // Above the climb
-    [-9.6,-82,2.3,8.2,9,.27],[-8.2,-66,2.4,6,8,.24],
-    [-6.65,-48.4,1.8,7.3,8,.18],
-    [4,-86,4.4,7.1,9,.5],[6.5,-74,6.4,7.2,13,.49],
-    [16.1,-72,8.2,4.65,12,.47],[34,-80,3.9,6.6,6,.45],
-    [65.7,-77.4,3,12,8,.35],[85.7,-50.3,4,7,8,.46],
-    // Narrow gardens either side of the crescent and behind the railway
-    [10,-47.3,2,3.8,4,.1],[22,-38.2,5,3,6,.21],
-    [35,-33.1,6.6,2,6,.07],[47,-34.2,5.3,2,5,.14],
-    [39,-48.1,10,2.5,10,.24],[56,-52.8,6,3,6,.3],
-    [9,-3.6,1,1.16,3,0],[21,-1.4,4.2,1.36,5,0],[39,1.17,6,1.4,7,.06],
-    [53.3,2.63,5,1.33,6,0],[70,3.76,4.6,2.4,7,.12],[84,6.9,4,1.25,4,0]
-  ];
-  for (const [cx,cz,rx,rz,count,chance] of patches) {
-    let remaining=count;
-    for (let n=0;n<count*18 && remaining;n++) {
-      const a=random()*tau, rho=Math.sqrt(random());
-      const x=cx+rho*rx*Math.cos(a), z=cz+rho*rz*Math.sin(a);
-      if (regions.find(s=>inside([x,z],s.p))?.type!=='bank') continue;
-      const tree=random()<chance;
-      const r=clearance(x,z,tree?1.5+random()*1.46:.6+random()*.85);
-      if (r<(tree?1.18:.45) || occupied.some(([u,v,w])=>(x-u)**2+(z-v)**2<(.69*(w+r))**2)) continue;
-      const h=tree?Math.min(6.9,2.14*r+.6+random()*1.4):.55+r*random()*1.5;
-      plant(x,z,r,h,tree);
-      occupied.push([x,z,r]);
-      remaining--;
-    }
-  }
-  for (const [x,z,r,h] of [[-28,-23.5,1.1,1.69],[-28.3,-17,1.12,1.7],
-    [-22.9,-14.2,.89,1.34],[-7.37,-14,.97,1.47],[-6.56,-15.25,.81,1.32],
-    [-6.8,-22.16,.88,1.49],[-16.86,-23.43,.69,.83]]) plant(x,z,r,h,false);
-
-  function instances(name,geo,list) {
-    const pos=geo.attributes.position;
-    const colors=[];
-    for (let i=0;i<pos.count;i++) {
-      const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
-      if (list!==stems) {
-        const k=.984+.048*Math.sin(x*13+z*22+y*9)+.03*Math.sin(y*18+x*7);
-        pos.setXYZ(i,x*k,y*k,z*k);
+// Channel and bullnose are one section so there is no hidden layer
+// along the pavement edge. Positive side of the profile faces traffic.
+function streetEdges({concrete,metal,dark},at) {
+  function kerb(path,side=1,loop=false,channel=true){
+    let profile=[[-.118,-.07],[-.118,.151],[-.09,.176],[.075,.176],[.108,.145],
+      ...(channel ? [[.125,.05],[.44,.035],[.44,-.07]] : [[.113,-.07]])];
+    if(side<0) profile=profile.reverse().map(([d,h])=>[-d,h]);
+    strip(concrete,at,path,profile,gray(1.02),1.43,loop);
+    if(!channel)return;
+    let next=6.33;
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],L=dist(a,b);
+      const c=(b[0]-a[0])/L,s=(b[1]-a[1])/L;
+      for(;next<L;next+=13.76){
+        if(next<.47||next>L-.47) continue;
+        const [x,z]=lerp2(a,b,next/L);
+        const pt=(u,h,v)=>at(x+c*u-s*(v+side*.281),z+s*u+c*(v+side*.281),h);
+        // The narrow spaces between bearing bars expose the dark slot bed.
+        box(dark,pt,0,.052,0,.675,.049,.286,[.047,.05,.049]);
+        for(let j=-5;j<=5;j++) box(metal,pt,.061*j,.084,0,.029,.053,.243,[.165,.163,.148]);
+        for(const d of [-.128,.128]) box(metal,pt,0,.085,d,.69,.064,.037,[.191,.187,.165]);
       }
-      const v=.91+.26*y+.057*Math.sin(25*x-8*y-17*z);
-      colors.push(v,v,v);
+      next-=L;
     }
-    geo.computeVertexNormals();
-    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-    const m=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}),list.length);
-    m.name=name;
-    list.forEach(({m:matrix,color},i)=>{
-      m.setMatrixAt(i,matrix);
-      m.setColorAt(i,new THREE.Color(color));
-    });
-    m.castShadow=m.receiveShadow=true;
-    group.add(m);
   }
-  instances('Tree trunks',new THREE.CylinderGeometry(.56,1,1,7),stems);
-  instances('Broadleaf crowns',new THREE.IcosahedronGeometry(1,1),crowns);
-  instances('Outer leaf clusters',new THREE.IcosahedronGeometry(1,0),twigs);
-  parkFurniture(mesh,at);
+  kerb(range(edges[0].slice(0,5),-90,-26.65));
+  kerb([[-25.29,-12.22],...edges[0].slice(2,6),[-8.59,-92]]);
+  kerb([[-90,-12.98],[-46,-10.2],[-26,-8.2],[-10.2,-6.1],[-4,-6.4]],-1);
+  kerb(edges[5],1,true,false);
+  kerb([...edges[13].slice(3,11).reverse(),[35.3,-17.17]],-1);
+  kerb([[40.7,-16.6],[40.7,-17.2],[90,-11.48]],-1);
+  kerb([...edges[10].slice(2,9),[39,-29.6]],1,false,false);
+  kerb([[40,-28.1],[49,-29.4],[57,-32.7],[64,-37.6],[68,-39.9],[75,-41],[90,-40.92]]);
+  kerb([[57.3,-25.8],[67,-33.2],[70,-34.5],[74,-35.3],[90,-35.05]],-1);
+  kerb([park[0],park[1],...park.slice(2,6)],1,false,false);
+  // Small retaining walls against the uphill plots.
+  for(const path of [[[-90,-20],[-46,-16.2],[-31,-14.49]],
+    [[-5.9,-34],[-6.48,-47],[-8.28,-67],[-9.6,-91]],
+    [[7.96,-47.95],[12.91,-41.19],[17.83,-36.78],[20.32,-35.13],[25.92,-32.5],[31.32,-30.87],[36.22,-30.29]]]){
+    strip(concrete,at,path,[[-.2,-.17],[-.145,.74],[-.192,.76],[-.192,.87],[.18,.87],[.18,.76],[.12,.74],[.205,-.17]],gray(.84));
+  }
 }
-
-function traffic(mesh,at) {
-  // Local longitudinal coordinate points towards the bonnet. Use the
-  // grades under each pair of wheels to pitch and roll the rigid body.
-  function car(x,z,t,paint) {
-    const c=Math.cos(t),s=Math.sin(t);
-    const road=(u,v)=>at(x+u*c-v*s,z+u*s+v*c);
-    const dir=road(1.36,0).sub(road(-1.36,0)).normalize();
-    const normal=road(0,.68).sub(road(0,-.68)).cross(dir).normalize();
-    const right=dir.clone().cross(normal);
-    const base=road(0,0);
-    const p=(u,h,v)=>base.clone().addScaledVector(dir,u).addScaledVector(normal,h).addScaledVector(right,v);
-    const glass=0x344957, rubber=0x26252a, hub=0xa2a6a5;
-    const shell=[[-2.105,.72,.68],[-1.84,.785,.84],[1.77,.785,.84],[2.105,.75,.69]]
-      .map(([u,r,h])=>[[.2,-r+.08],[.31,-r],[h-.08,-r],[h,-r+.11],
-        [h,r-.11],[h-.08,r],[.31,r],[.2,r-.08]].map(([y,v])=>p(u,y,v)));
-    sweep(mesh,shell,[rubber,paint,paint,paint,paint,paint,rubber,rubber],paint);
-    const cabin=[[-1.76,.801,.7],[-1.16,1.4,.655],[-.9,1.47,.62],[.52,1.47,.62],
-      [.81,1.39,.65],[1.48,.801,.695]];
-    for (let i=1;i<cabin.length;i++) {
-      const [a,h,r]=cabin[i-1], [b,k,w]=cabin[i];
-      mesh.quad(p(a,h,-r),p(a,h,r),p(b,k,w),p(b,k,-w),i===1||i===5?glass:paint);
-      for (const side of [-1,1]) {
-        const pts=[p(a,.785,.738*side),p(a,h,r*side),p(b,k,w*side),p(b,.785,.738*side)];
-        mesh.quad(...(side>0?pts.reverse():pts),glass);
-      }
-    }
-    for (const side of [-1,1]) {
-      rect(mesh,p,-.28,1.13,.69*side,.092,.61,.155,paint);
-      rect(mesh,p,2.103,.558,.53*side,.09,.145,.318,0xfff5d9);
-      rect(mesh,p,-2.103,.535,.53*side,.09,.17,.306,0xb54435);
-      for (const u of [-1.36,1.36]) {
-        function wheel(v,r,col) {
-          const rows=[v-.084,v+.084].map(q=>Array.from({length:10},(_,j)=>{
-            const angle=j*Math.PI/5;
-            return p(u+r*Math.cos(angle),.314+r*Math.sin(angle),q);
-          }));
-          sweep(mesh,rows,Array(10).fill(col),col);
+function barriers({concrete,metal},at){
+  const enamel=[.71,.701,.645], zinc=[.366,.386,.379];
+  function fence(path,pickets){
+    strip(concrete,at,path,rectangle(-.107,.107,-.075,.224),gray(.8));
+    const line=frames(path,2.02).map(f=>f.point(0));
+    for(let i=0;i<line.length;i++){
+      const q=line[i];
+      pipe(metal,at(...q,.184),at(...q,1.136),.051,zinc);
+      if(!i) continue;
+      const p=line[i-1];
+      // Open inside the post, so two pipe ends never share a cap face.
+      for(const h of [.448,1.058]) pipe(metal,at(...p,h),at(...q,h),.034,enamel,7,false,false);
+      if(pickets){
+        const count=Math.ceil(dist(p,q)/.319);
+        for(let j=1;j<count;j++){
+          const a=lerp2(p,q,j/count);
+          pipe(metal,at(...a,.444),at(...a,1.06),.019,zinc,5);
         }
-        wheel(.735*side,.317,rubber);
-        wheel(.772*side,.179,hub);
       }
     }
-    rect(mesh,p,2.105,.37,0,.09,.14,.71,0x3b3e43);
   }
-  car(-85,1.96,.03,0xd8d7ce);
-  car(-75,-1.56,.05,0xb7c2c4);
-  car(-61.8,3.08,.088,0x516471);
-  car(-43.15,9.08,Math.PI+.15,0x46505a);
-  car(-38.25,4.98,.119,0xe3e2d9);
-  car(8.85,16.4,Math.PI+.14,0x3b4350);
-  car(22.4,18.18,Math.PI+.14,0xc3c8c9);
-  car(40.3,11.6,.13,0x425564);
-  car(84,20.5,.094,0xe6e3d9);
+  fence(range(north,-90,-4.4),true);
+  fence(range(north,5.53,90),true);
+  fence([[-90,-11.59],[-46.4,-8.8],[-26,-6.7],[-10.7,-4.5],[-10.5,-5.8],[-4.3,-5.02]],false);
+  fence([[6.38,-1.74],[15,-.52],[26,1.05],[35,2.34],[62.5,6.15],[90,10.08]],false);
+  function guard(path,side){
+    let section=[[-.012,.45],[-.012,.793],[.051,.793],[.134,.743],[.134,.689],
+      [.066,.625],[.134,.559],[.134,.498],[.051,.45]];
+    if(side<0) section=section.reverse().map(([d,h])=>[-d,h]);
+    strip(metal,at,path,section,enamel,1.91);
+    const rows=frames(path,1.91);
+    rows.forEach(({point},i)=>{
+      const q=point(-side*.048);
+      pipe(metal,at(...q,.021),at(...q,.858),.069,zinc);
+      if(i%6===3 && rows.length>9){
+        const p=at(...q,1.068);
+        pipe(metal,at(...q,.82),p,.024,zinc,6);
+        const along=V(.105,0,.014);
+        pipe(metal,p.clone().sub(along),p.clone().add(along),.083,enamel,10);
+        pipe(metal,p.clone().addScaledVector(along,.97),p.clone().addScaledVector(along,1.32),.062,[.68,.224,.037],10);
+      }
+      if(i===0||i===rows.length-1){
+        const b=point(side*.072);
+        pipe(metal,at(...b,.411),at(...b,.825),.131,[.638,.632,.59],10);
+      }
+    });
+  }
+  for(const [a,b] of [[-90,-22.59],[-17.54,90]]) guard(shift(range(sea,a,b),.332),-1);
+  guard([[-10.15,1.44],[-5.03,2.1],[-4.83,2.57]],1);
+  guard([[5.82,3.77],[8.27,4.1],[15.6,5.12]],1);
+}
+
+function seawall({concrete,metal},at){
+  const rand=generator(1954);
+  const section=[[-.15,-.18],[-.15,.147],[.118,.147],[.15,.117],[.15,-.18]];
+  const profile=[[1.03,-1.78],[1.03,.659],[.985,.69],[.985,.782],[1.021,.811],
+    [1.474,.811],[1.505,.782],[1.505,.655],[1.46,.623],[1.57,-1.78]];
+  for(const [a,b] of [[-90,-22.59],[-17.54,90]]){
+    strip(concrete,at,shift(range(sea,a,b),-1.19),section,gray(.95));
+    const n=Math.ceil((b-a)/6.55);
+    for(let i=0;i<n;i++){
+      const start=blend(a,b,i/n),end=blend(a,b,(i+1)/n)-.049;
+      const course=range(sea,start,end);
+      const base=.78+.153*rand();
+      // Found on the road datum even when the beach drops below the parapet.
+      const rows=frames(course,1.37).map(({point})=>{
+        const h=at(...point(0)).y;
+        return profile.map(([d,y])=>{const [x,z]=point(d);return V(x,h+y,z);});
+      });
+      sweep(concrete,rows,profile,gray(base),false,(j,k)=>{
+        const stain=noise(start+k*.86,5)*.065;
+        if(j>=1&&j<=7) return gray(1.06+stain);
+        return [base+stain,base+stain-.022,base+stain-.071];
+      });
+    }
+  }
+  // Access from the pedestrian crossing. Fit the flight to the host's
+  // beach grade. A level test site gets a single step down off the landing.
+  const x=-20.18,z=zAt(sea,x)+2.25;
+  const top=at(x,z-.79,.163).y;
+  const foot=at(x-.52,z+2.49,-.06).y;
+  const n=Math.min(10,Math.max(1,Math.round((top-foot)/.158)));
+  const dy=Math.min(.185,Math.max(.115,(top-foot)/n));
+  const pt=(u,h,v)=>V(x+u-.18*v,top+h,z+v+.18*u);
+  function tread(width,v0,v1,y,depth,tone){
+    const section=rectangle(v0,v1,y-depth,y);
+    sweep(concrete,[-width/2,0,width/2].map(u=>section.map(([v,h])=>pt(u,h,v))),section,tone);
+  }
+  tread(3.81,-1.274,0,0,.314,gray(1));
+  for(let j=1;j<=n;j++){
+    const v=(j-.5)*.32;
+    tread(3.73,v-.156,v+.156,-j*dy,.406,gray(.92+.08*rand()));
+  }
+  for(const s of [-1,1]){
+    const cheek=[[-.176,-.72],[-.176,.152],[-.13,.196],[.13,.196],[.176,.152],[.176,-.72]];
+    const rows=[[-1.4,0],[0,0],[.16*n,-n*dy*.5],[.32*n,-n*dy]].map(([v,h])=>
+      cheek.map(([w,y])=>pt(2.073*s-w,h+y,v)));
+    sweep(concrete,rows,cheek,gray(.93));
+    const u=1.75*s;
+    const rail=[[u,.967,-1],[u,.967,0]];
+    if(n>6) rail.push([u,.967-n*dy*.5,n*.16]);
+    rail.push([u,.967-n*dy,n*.32]);
+    for(const [a,h,b] of rail) pipe(metal,pt(a,h-1.14,b),pt(a,h,b),.045,[.37,.396,.401]);
+    for(let j=1;j<rail.length;j++)pipe(metal,pt(...rail[j-1]),pt(...rail[j]),.04,[.55,.574,.557],8,j===1,j===rail.length-1);
+  }
+}
+
+function furniture({wood,metal,dark},at) {
+  const steel=[.146,.16,.162], rim=[.227,.232,.228];
+  function utility(x,z,angle,h=0){
+    const c=Math.cos(angle),s=Math.sin(angle);
+    const pt=(u,y,v)=>at(x+c*u-s*v,z+s*u+c*v,y+h);
+    box(dark,pt,0,.008,0,.97,.063,.566,[.081,.086,.08]);
+    for(const u of [-.219,.219]){
+      box(metal,pt,u,.051,0,.409,.048,.486,rim);
+      for(let j=-3;j<=3;j++)box(metal,pt,u+.048*j,.077,0,.021,.064,.378,steel);
+    }
+  }
+  for(const [x,z,t,h] of [[-7.98,2.21,.135],[-17.4,2.1,.13],[-29.4,1.1,.14],
+    [7.84,4.65,.13],[17.92,6.7,.14],[45,11,.14],[-4.78,-19,1.52,.093],
+    [-28.44,-13.44,.13,.093],[18.4,-25.6,.25],[31.48,-21.3,.1]]) utility(x,z,t,h);
+  // Flush annuli and the unlettered raised lozenges of cast lids.
+  const iron=[.083,.089,.087];
+  for(const [x,z,r] of [[8.72,-38.14,.43],[7.91,-40.91,.202],[11.7,-20.7,.28],
+    [21.15,-21.36,.26],[30.9,-21.27,.265],[-1.98,-42.14,.28],[-2.42,-32.85,.32],
+    [-2.17,-19.81,.33],[4.97,-7.6,.295],[-12.1,-8.07,.3],[-31.42,-10.93,.318],
+    [-54.5,-12.73,.26],[-66.41,3.46,.32],[-22.92,3.32,.34],[6.9,5.73,.297],
+    [35.8,9.82,.34],[52,-23,.285],[78,-36.71,.3],[-3.6,-77.4,.29]]){
+    const ring=(i,d,h)=>at(x+r*d*Math.cos(i*Math.PI/12),z+r*d*Math.sin(i*Math.PI/12),h);
+    const center=at(x,z,.041);
+    for(let i=0;i<24;i++){
+      const a=ring(i,1,.041),b=ring(i+1,1,.041),c=ring(i,.843,.041),d=ring(i+1,.843,.041);
+      metal.quad(a,b,ring(i+1,1,-.03),ring(i,1,-.03),steel);
+      metal.quad(b,a,c,d,rim);
+      dark.tri(center,d,c,iron);
+    }
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){
+      if(i*i+j*j>7)continue;
+      const u=x+i*r*.26,v=z+j*r*.26;
+      const p=(dx,dz,h)=>at(u+r*dx,v+r*dz,h);
+      const l=[[-.097,0],[0,.127],[.097,0],[0,-.127]];
+      for(let k=0;k<4;k++)metal.tri(p(...l[k],.041),p(...l[(k+1)%4],.041),p(0,0,.054),steel);
+    }
+  }
+  const level=at(-18.4,-22.48).y;
+  const bench=(u,h,v)=>V(-18.4+u-.065*v,level+h,-22.48+v+.065*u);
+  for(const x of [-.68,.68]){
+    box(metal,bench,x,.22,0,.14,.55,.44,steel);
+    box(metal,bench,x,.63,-.231,.08,.58,.072,steel);
+  }
+  for(let i=-1;i<=1;i++)box(wood,bench,0,.51,i*.156,1.88,.071,.138,[1,.91,.776]);
+  for(const h of [.7,.87])box(wood,bench,0,h,-.183,1.88,.128,.064,[1.04,.97,.837]);
+}
+
+// Ochre ceramic warning blocks and ribbed guide tiles at the ramps.
+function tactile({metal},at){
+  const rand=generator(1382);
+  function panel(x,z,t,n,guide=false){
+    const c=Math.cos(t),s=Math.sin(t);
+    const pt=(u,y,v)=>at(x+c*u-s*v,z+s*u+c*v,y);
+    for(let i=0;i<n;i++){
+      const u=(i-(n-1)/2)*.3;
+      const tone=[.54+.075*rand(),.366+.046*rand(),.078];
+      box(metal,pt,u,.007,0,.294,.066,.295,tone);
+      if(guide){
+        for(const v of [-.094,0,.094]){
+          const shape=[[v-.023,.04],[v-.012,.047],[v+.012,.047],[v+.023,.04]];
+          const rows=[u-.132,u+.132].map(a=>shape.map(([b,h])=>pt(a,h,b)));
+          for(let j=0;j<3;j++)metal.quad(rows[0][j],rows[0][j+1],rows[1][j+1],rows[1][j],tone);
+        }
+      }else{
+        for(let j=-2;j<=2;j++) for(let k=-2;k<=2;k++){
+          const a=u+.055*j,b=.055*k;
+          const ring=[[a-.015,b],[a,b+.015],[a+.015,b],[a,b-.015]].map(([u,v])=>pt(u,.04,v));
+          for(let l=0;l<4;l++)metal.tri(ring[l],ring[(l+1)%4],pt(a,.048,b),tone);
+        }
+      }
+    }
+  }
+  panel(-18.84,4.34,.135,12);
+  panel(-18.84,4.04,.135,12);
+  panel(-18.65,3.01,-1.44,6,true);
+  panel(-20.55,15.79,.15,11);
+  panel(-20.60,16.09,.15,11);
+  panel(-5.74,3.78,-.845,6,true);
+  panel(5.89,5.25,1.4,8,true);
+  panel(-3.06,-3.68,1.69,5);
+  panel(5.04,-3.51,1.5,6);
 }
 
 export function buildStreet(groundAt=()=>0) {
   const group=new THREE.Group();
   group.name='Kamakura coast and hillside streets';
-  const at=(x,z,h=0)=>V(x,groundAt(x,z)+lift(x,z)+h,z);
-  const regions=layout();
-  const surfaces=batch(group,'Paving, ballast shoulders, gardens and foreshore');
-  groundMesh(regions,(a,b,c,type)=>{
-    const [p,q,r]=[a,b,c].map(([x,z])=>at(Math.fround(x),Math.fround(z)));
-    const area=(q.z-p.z)*(r.x-p.x)-(q.x-p.x)*(r.z-p.z);
-    if (area<=1e-10) return;
-    surfaces.tri(p,q,r,...[a,b,c].map(([x,z])=>tint(type,x,z)));
-  });
-  surfaces.finish();
-  markings(group,at);
-  const detail=batch(group,'Park furniture, clipped hedges and traffic');
-  gardens(group,detail,at,regions);
-  traffic(detail,at);
-  detail.finish(true);
+  const at=(x,z,h=0)=>V(x,groundAt(x,z)+rise(x,z)+h,z);
+  const parts={};
+  for(const slot of ['asphalt','concrete','roadPaint','metal','dark','wood']) parts[slot]=batch(group,slot);
+  const bins=buildPaving(parts,at);
+  markings(parts.roadPaint,bins);
+  streetEdges(parts,at);
+  barriers(parts,at);
+  seawall(parts,at);
+  furniture(parts,at);
+  tactile(parts,at);
+  for(const part of Object.values(parts)) part.finish();
   return group;
 }

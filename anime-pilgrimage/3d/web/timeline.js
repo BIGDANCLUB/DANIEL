@@ -1,7 +1,7 @@
 // Timeline for "Slam Dunk in Real Life" (draft). Times in seconds; they will be re-timed to the voice track later.
 // Local coordinates: x = east, z = south (metres from the scene origin), heading 0 = looking north, 90 = east.
 
-const CREDIT = 'UNOFFICIAL FAN MAP  ·  MAP DATA: GSI JAPAN';
+const CREDIT = 'UNOFFICIAL FAN MAP  ·  DATA: GSI JAPAN, KANAGAWA PREF.';
 
 // monotone cubic (PCHIP) through (t, v) keys: smooth, no overshoot
 function pchip(ts, vs) {
@@ -29,7 +29,7 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
   const X = P(1098.2, 378.6);                    // Kamakura-Koko-Mae No.1 crossing (rail x road, from GSI vector data)
   const school = P(site.school.x - 25, site.school.z + 10);
   const gym = P(site.gym.x, site.gym.z), gymU = P(site.gym.x + 5, site.gym.z + 20, 6);
-  const XU = P(X.x - 1, X.z, 4);
+  const XU = P(X.x - 1, X.z, 4), XR = P(X.x - 3.2, X.z - 6.6, 2.3);   // XR: seen from the slope, at about eye level above the road
   const beachA = P(-1950, -548), beachB = P(-1500, -338);   // along the Kugenuma shoreline, west -> east
   const beachPin = P(-1800, -515);
   const park = P(X.x - 17, X.z - 18);             // open plot north-west of the crossing, read from the aerial photo; that it is the park is inferred
@@ -38,16 +38,18 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
   // ---- camera keys: [t, target, heading, pitch, dist, fov]
   const keys = [
     [0.0, X, 180, 88, 5200],
-    [1.8, XU, 179, 16, 125, 46],
-    [3.0, XU, 177, 10, 74, 46],
-    [3.5, XU, 177, 30, 210, 45],
+    [1.6, XR, 185, 18, 82, 47],
+    [3.0, XR, 186, 6, 35, 50],
+    [3.6, XU, 183, 32, 230, 46],
     [4.8, mid, 180, 52, 34000],
     [7.4, mid, 180, 51, 33000],
     [9.0, XU, 104, 40, 330, 44],
     [10.0, XU, 97, 15, 88, 44],
     [11.3, XU, 138, 37, 128, 44],
-    [12.6, XU, 178, 14, 90, 44],
-    [13.5, XU, 186, 27, 190, 45],
+    [12.3, XR, 184, 13, 58, 47],
+    [12.7, XR, 185, 11, 54, 47],
+    [13.05, XR, 186, 24, 92, 47],
+    [13.5, XU, 188, 27, 200, 46],
     [14.6, X, 212, 17, 420, 46],
     [17.4, X, 261, 13, 740, 50],
     [18.9, X, 267, 12.5, 760, 50],
@@ -125,7 +127,7 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
     if (t < 4.2) train = sX + (t - 2.5) * 11;
     else if (t > 8.5 && t < 19) train = sX - (t - 12.2) * 10;
     else if (t > 52.5) train = sX + (t - 55.2) * 11;
-    const rail = Math.max(fade(t, 3.6, 8.6, 0.5), fade(t, 12.4, 22, 0.6) * 0.9, fade(t, 28.5, 32.5, 0.5), fade(t, 38.5, 48.2, 0.6) * 0.9);
+    const rail = Math.max(fade(t, 3.6, 8.6, 0.5), fade(t, 14.0, 22, 0.7) * 0.9, fade(t, 28.5, 32.5, 0.5), fade(t, 38.5, 48.2, 0.6) * 0.9);
     const ring = t >= 48.6 && t < 52 ? { x: park.x, y: park.y, z: park.z, r: 17 + 1.2 * Math.sin(t * 5), alpha: fade(t, 48.6, 52, 0.3) } : null;
     return { cam, ui, sub: sub ? sub[2] : '', pins: ps, train, rail, ring, credit: CREDIT };
   }

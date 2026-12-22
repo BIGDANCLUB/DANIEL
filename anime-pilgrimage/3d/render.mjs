@@ -43,7 +43,7 @@ if (process.argv[2] === 'model') {
   await browser.close(); server.close(); process.exit(0);
 }
 const SCALE = process.env.SCALE || '1';
-await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}`);
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&shutter=${process.argv[2] === 'frames' ? 0.5 / Number(process.argv[5]) : 0}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
 const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }
@@ -55,7 +55,7 @@ const stage = page.locator('#stage');
 async function shot(t, file) {
   const s = Date.now();
   const info = await page.evaluate(tt => window.renderAt(tt), t);
-  await stage.screenshot({ path: file });
+  await stage.screenshot({ path: file, timeout: 300000 });
   console.log(path.basename(file), `t=${t}`, `${info.tris} tris`, `${Date.now() - s} ms`);
 }
 if (mode === 'stills') {
@@ -74,6 +74,9 @@ if (mode === 'stills') {
   await page.setContent(`<body style="margin:0;display:flex;width:${540 * shots.length}px">${shots.map(u => `<img src="${u}" style="width:540px;height:960px">`).join('')}`);
   await page.setViewportSize({ width: 540 * shots.length, height: 960 });
   await page.screenshot({ path: rest[0] });
+} else if (mode === 'eval') {
+  // node render.mjs eval file.js   -> run a snippet in the page (for timing and debugging)
+  console.log(JSON.stringify(await page.evaluate(fs.readFileSync(rest[0], 'utf8')), null, 1));
 } else if (mode === 'clearance') {
   // node render.mjs clearance 0 56 0.1  -> times when the camera gets within 40 m of a building
   const [a, b, dt] = rest.map(Number);
@@ -93,12 +96,14 @@ if (mode === 'stills') {
   const [a, b, fps, dir] = [Number(rest[0]), Number(rest[1]), Number(rest[2]), rest[3]];
   fs.mkdirSync(dir, { recursive: true });
   const n = Math.round((b - a) * fps), jpg = SCALE !== '1', started = Date.now();
+  const [s0, s1] = (process.env.SKIP || '0-0').split('-').map(Number);          // seconds to leave out (e.g. while a model is being reworked)
   for (let i = 0; i < n; i++) {
+    if (a + i / fps >= s0 && a + i / fps < s1) continue;
     const t = a + i / fps, file = path.join(dir, `f_${String(i).padStart(6, '0')}.${jpg ? 'jpg' : 'png'}`);
     if (fs.existsSync(file) || (process.env.PART && i % Number(process.env.PART.split('/')[1]) !== Number(process.env.PART.split('/')[0]))) continue;
     await page.evaluate(tt => window.renderAt(tt), t);
     await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: 88 } : { path: file });
-    if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(0)} s`);
+    if (i % 60 < 3) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(0)} s`);
   }
 }
 await browser.close();

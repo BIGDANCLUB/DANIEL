@@ -181,22 +181,29 @@ def split(p, lines):
 
 def master(paths):
     xs = []
+    aligned = []
     for p, l in zip(paths, LINES):
         x = samples(read(p))
-        m = align(x, words(l))
+        m = [list(a) for a in align(x, words(l))]
         # Shorten only unvoiced gaps.
-        for a, b in reversed(list(zip(m, m[1:]))):
-            if b[1] - a[2] > 24:
-                x = np.r_[x[: (a[2] + 10) * 240], x[(b[1] - 10) * 240 :]]
+        for i in range(len(m) - 1, 0, -1):
+            a, b = m[i - 1][2], m[i][1]
+            if b - a > 24:
+                x = np.r_[x[: (a + 10) * 240], x[(b - 10) * 240 :]]
+                for k in m[i:]:
+                    k[1] -= b - a - 20
+                    k[2] -= b - a - 20
         xs.append(x)
+        aligned.append(m)
     tempo = sum(map(len, xs)) / R / (78 - sum(GAPS) - BEAT_TOTAL)
     out = np.zeros(80 * R)
     start = 0
     marks = []
-    for l, x, gap in zip(LINES, xs, GAPS):
+    for m, x, gap in zip(aligned, xs, GAPS):
         z = filter_audio(x, "atempo=%.6f,atempo=%.6f,highpass=f=70" % (tempo**0.5, tempo**0.5))
-        m = align(z, words(l))
-        a = [(w, s / 100, e / 100) for w, s, e in m]
+        # The tempo filter is linear, so carry the first alignment over instead of repeating it.
+        r = len(z) / len(x) / 100
+        a = [(w, s * r, e * r) for w, s, e in m]
         a[-1] = (a[-1][0], a[-1][1], len(z) / R)
         if len(marks) + 1 in BEATS:
             key, pause = BEATS[len(marks) + 1]

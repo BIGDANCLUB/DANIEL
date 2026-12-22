@@ -1,7 +1,7 @@
-# 海外向けチャンネル：Mike Always Comes Home（2026-12-23 案）
+# 海外向けチャンネル：Mike Always Comes Home（2026-12-23 決定）
 
 ## 名前
-- チャンネル名：**Mike Always Comes Home**（毎回の決めゼリフと同じ。仮題のまま使う案。依頼主の確認待ち）
+- チャンネル名：**Mike Always Comes Home**（毎回の決めゼリフと同じ。2026-12-23 に依頼主が決定）
 - ハンドルの案：`@mikealwayscomeshome`（2026-12-23 に YouTube のページが「見つからない」と返すのを確かめた。取れるかどうかは YouTube の画面で確かめる。商標と、ほかの SNS は調べていない）
 
 ## 概要欄（英語）

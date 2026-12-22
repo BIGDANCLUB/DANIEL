@@ -27,3 +27,11 @@
 - `make films` で本編の読み込みと再生を確かめます。字幕と口パク用の一時データも .tmp 内に作ります。
 
 検査値は [checks.json](out/checks.json)、[validator.json](out/validator.json)、[measurements.json](out/measurements.json) にあります。警告の MULTIPLE_EXTENSIONS は MToon と glTF 用の KHR_materials_unlit を併記する4素材です。接続仕様と本編の描画を保つため両方を残しています。
+- `make bench` で DM-003 の同じ9コマを v4 と交互に測ります。1080 × 1920、字幕合成と JPEG を含み、各3コマの予熱を除いた中央値を [benchmark.json](out/benchmark.json) に保存します。
+- 公開中の試着ファイルを保持して再検査する場合は `make -j2 draft-check draft-compare`、`make draft-films`、`make draft-bench` を使います。出力先は .tmp/draft/ です。重い処理は同時2件までとし、速度計測は個別に行います。
+
+## 数字の読み方
+
+第1版からの目の開きと、口の高さを通る頬幅の増減は [baseline.json](baseline.json) に記録した第1版を基準にした実寸比です。v5 からの変化は頭幅で正規化した比と実寸比を [measurements.json](out/measurements.json) に併記します。左右の細い浮き毛は幅に含めません。頭部の最大幅と目の高さの幅では結果に差が出ます。
+
+元の本編の全3,326コマの姿勢を検査し、顔や手元が映る16コマを実際に描画します。見本のフレームと衣装や背景は異なります。仮の体は v5 のため、新しい体と合体した後の容量、速度、服と髪の接触については合体用モデルで改めて確認が必要です。

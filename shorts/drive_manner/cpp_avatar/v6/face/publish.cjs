@@ -65,7 +65,7 @@ const summary=[
   'VRM の SHA-256 は `'+hashes[name]+'` です。確認用の画像と結果は [out/README.md](out/README.md) にあります。ご連絡はこのフォルダの REQUESTS.md へお願いします。'
 ].join('\n\n')+'\n'
 for(const file of files)replace('out/'+file,fs.readFileSync(stage(file)))
-replace('out/README.md',read('README.md').replaceAll('(out/','(').replaceAll('](READY.md)','](../READY.md)').replaceAll('](REVIEW.md)','](../REVIEW.md)').replaceAll('`out/','`'))
+replace('out/README.md',read('README.md').replaceAll('(out/','(').replaceAll('](baseline.json)','](../baseline.json)').replaceAll('](READY.md)','](../READY.md)').replaceAll('](REVIEW.md)','](../REVIEW.md)').replaceAll('`out/','`'))
 replace('out/release.json',JSON.stringify({release,stamp,notes,sha256:hashes},null,2)+'\n')
 replace('READY.md',summary)
 console.log('Ready',release,stamp,hashes[name])

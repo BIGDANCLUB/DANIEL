@@ -285,26 +285,28 @@ def slide_image(ep, data, step):
 
     if "rows" in data:
         y = T + 140
-        rh, gap = 64, 12
+        big = data.get("big")  # 採点スライドを大きな文字で（旅ベスト10）
+        rh, gap = (118, 18) if big else (64, 12)
         for i, r in enumerate(data["rows"]):
             if i + 1 > step:
                 break
             d.rounded_rectangle([L + 90, y, R - 90, y + rh], 10, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
-            marked(L + 125, y + rh / 2, r["label"], r.get("mark"), font(SANS_B, 32))
-            d.text((R - 125, y + rh / 2), r["value"], font=font(SANS_BL, 44), fill=(25, 25, 25), anchor="rm")
+            marked(L + 125, y + rh / 2, r["label"], r.get("mark"), font(SANS_B, 58 if big else 32))
+            d.text((R - 125, y + rh / 2), r["value"], font=font(SANS_BL, 80 if big else 44), fill=(25, 25, 25), anchor="rm")
             y += rh + gap
         if step > len(data["rows"]):
             t = data["total"]
             y = max(y, T + 140 + (rh + gap) * len(data["rows"])) + 8
-            d.rounded_rectangle([L + 60, y, R - 60, y + 178], 14, fill=(255, 255, 255), outline=(25, 25, 25), width=4)
-            f1, f2, f3 = font(SANS_B, 40), font(SANS_BL, 96), font(SANS_B, 36)
+            th = 236 if big else 178
+            d.rounded_rectangle([L + 60, y, R - 60, y + th], 14, fill=(255, 255, 255), outline=(25, 25, 25), width=4)
+            f1, f2, f3 = (font(SANS_B, 60), font(SANS_BL, 140), font(SANS_B, 50)) if big else (font(SANS_B, 40), font(SANS_BL, 96), font(SANS_B, 36))
             w1, w2, w3 = d.textlength(t["main"], font=f1), d.textlength(t["big"], font=f2), d.textlength(t["after"], font=f3)
             x = W / 2 - (w1 + w2 + w3 + 30) / 2
-            cy = y + 66
+            cy = y + (92 if big else 66)
             d.text((x, cy), t["main"], font=f1, fill=(25, 25, 25), anchor="ls" if False else "lm")
             d.text((x + w1 + 12, cy), t["big"], font=f2, fill=(200, 40, 30), anchor="lm")
             d.text((x + w1 + w2 + 30, cy), t["after"], font=f3, fill=(25, 25, 25), anchor="lm")
-            d.text((W / 2, y + 148), t["sub"], font=font(SANS_B, 30), fill=(40, 40, 40), anchor="mm")
+            d.text((W / 2, y + (200 if big else 148)), t["sub"], font=font(SANS_B, 36 if big else 30), fill=(40, 40, 40), anchor="mm")
     else:
         y = T + 150
         ih, gap = 118, 20

@@ -3,14 +3,23 @@
 module.exports = async function ({ invoke, binary, out }, selection = []) {
   const requested = (name) => !selection.length || selection.includes(name)
   await invoke('open', 'v5')
-  if (['day', 'cabin', 'vowels', 'articulation', 'overview', 'eyes'].some(requested))
+  if (['day', 'cabin', 'vowels', 'articulation', 'overview', 'eyes', 'rounds'].some(requested))
     await invoke('open', 'v4')
   const write = (name, data) => {
     binary(out + 'compare_' + name + '.jpg', data)
     console.log('Sheet', name)
   }
   const shoot = async (id, method = id, ...args) => write(id, await invoke('comparison', method, ...args))
-  for (const name of ['expressions', 'video', 'vowels', 'articulation', 'eyes', 'blends', 'movements'])
+  for (const name of [
+    'expressions',
+    'video',
+    'vowels',
+    'articulation',
+    'eyes',
+    'blends',
+    'movements',
+    'lights',
+  ])
     if (requested(name)) await shoot(name)
   for (const start of [0, 15, 30]) {
     const name = 'spin_face' + (start || '')
@@ -30,6 +39,10 @@ module.exports = async function ({ invoke, binary, out }, selection = []) {
       views.map((id) => [light, id]),
       light === 'day' ? '昼の町での見え方' : '車内での見え方',
     )
+  }
+  if (requested('rounds')) {
+    await invoke('open', 'v5_r1')
+    await shoot('rounds')
   }
   if (requested('overview')) await shoot('overview', 'highlights')
 }

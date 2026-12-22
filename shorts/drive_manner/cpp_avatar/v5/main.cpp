@@ -15,12 +15,14 @@ int main(int argc, char **argv) {
     v5::eyes();
     v5::transferNormals();
     v5::mouth();
+    v5::proportions();
     makeEars();
     makeBody();
     makeClothes();
     makeBoots();
     v5::finish();
     v5::neckShadow();
+    v5::skinPalette();
     sort(parts.begin(), parts.end(), [](const Part &a, const Part &b) { return a.name < b.name; });
     v5::Writer().save(vrm, materials.at(complexion).texture);
 }

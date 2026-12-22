@@ -142,4 +142,33 @@ void finish() {
             }
     }
 }
+// Three-vrm ignores vertex colours on MToon materials. Skin swatches
+// vary almost entirely in red and in the common lightness of green and
+// blue. Encode those two coordinates so the ears and body can receive
+// the same incident light as the face, including a blue night sky.
+void skinPalette() {
+    constexpr int n = 128;
+    Bitmap palette(n, n);
+    for (int y = 0; y < n; ++y)
+        for (int x = 0; x < n; ++x) {
+            double red = 255. * x / (n - 1), green = 255. * y / (n - 1);
+            double peach = smooth(48., 156., red);
+            V color{.971 * red, green + 3.1 * peach, green + 7. - 15. * peach};
+            palette.set(x, y, color);
+        }
+    for (auto &part : parts) {
+        auto it = part.primitives.find(skin);
+        if (it == part.primitives.end())
+            continue;
+        for (auto &v : it->second.pts) {
+            double peach = smooth(48., 156., v.c.x);
+            double g = .5 * (v.c.y + v.c.z + 25. * peach - 7.);
+            v.u = (.5 + (n - 1) * sat(v.c.x / 255.)) / n;
+            v.v = (.5 + (n - 1) * sat(g / 255.)) / n;
+            v.c = white;
+        }
+    }
+    materials[skin].texture = int(imgs.size());
+    imgs.emplace_back("Minase | porcelain", palette.png());
+}
 } // namespace atelier::v5

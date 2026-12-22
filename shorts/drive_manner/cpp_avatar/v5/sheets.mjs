@@ -107,7 +107,7 @@ export function photographer(draw, background) {
       versions.map((key, i) => ids.map(([light, id]) => rows[light + '_' + id][i])),
     )
   }
-  return { portrait, overview }
+  return { portrait, overview, rounds: () => rounds(draw, background) }
 }
 export function vowels(draw) {
   const w = 470,
@@ -290,15 +290,15 @@ const stills = [
     '花火を見上げる',
     [0, 0, 496],
     {
-      yaw: 74,
-      roll: -26,
+      yaw: 76,
+      roll: -31,
       pitch: -5,
-      span: 172,
-      y: 85,
+      span: 168,
+      y: 88,
       z: 3,
-      shiftX: 10,
+      shiftX: 14,
       shiftY: -5,
-      face: { openSmile: 0.88, lookUp: 0.42 },
+      face: { openSmile: 0.87, lookUp: 0.86, lookLeft: 0.87 },
     },
   ],
   [
@@ -694,4 +694,118 @@ export async function beltSheet(originals) {
     h,
     pairs,
   )
+}
+
+// The original pictures are placed once. Every version in a row uses
+// the same projection, light and background, including the film stills.
+async function rounds(draw, background) {
+  const w = 496,
+    h = 558,
+    step = w + 10,
+    dy = h + 16,
+    top = 207,
+    left = 186
+  const { ctx, header, text, box, place, jpg } = sheet(left + 4 * step + 24, top + 8 * dy + 23)
+  header(
+    '水無瀬   /   顔と髪の変化',
+    '右の3列は各段で同じカメラと光を使いました。v4 にない表情は、既存の表情と口の動きで近づけています。',
+  )
+  const columns = ['動画・見本', 'v4', 'v5   1 回目', 'v5   2 回目']
+  for (const [i, label] of columns.entries()) {
+    const x = left + i * step
+    text(x + w / 2, 165, label, 29, i === 3 ? blue : navy, 700, 'center')
+    box(x, top - 7, w, 4, i === 3 ? blue : '#d8d4ce')
+  }
+  const drawings = await reference('/art/minase3d/spin_v5/expressions.png')
+  const rows = [
+    ['正面', 1, { delight: 0.76, lookRight: 0.19 }],
+    ['斜め', 0, { delight: 0.61, relaxed: 0.57, lookRight: 0.65 }],
+    ['横顔', 2, { aa: 0.95, delight: 0.76, lookUp: 0.86, lookLeft: 0.87 }],
+    ['後ろ', 4, {}],
+    ['笑顔', 'grin', { delight: 0.91, ih: 0.94 }],
+    ['悲鳴', 'scream', { surprised: 1, sad: 0.85 }],
+    ['昼の町', 'day', {}],
+    ['車内', 'cabin', {}],
+  ]
+  for (const [i, [label, id, oldFace]] of rows.entries()) {
+    const y = top + dy * i
+    const options = { w: w * 2, h: h * 2, take: 'Vowels', bg: null }
+    let src,
+      name,
+      plate,
+      refWidth = w
+    if (typeof id === 'number') {
+      const [code, , crop, lens] = stills[id]
+      name = code
+      const image = await reference('/art/minase_ref/frames/' + code + '.jpg')
+      const [sx, sy, sw] = id === 4 ? [166, 201, 304] : crop
+      src = [image, sx, sy, sw, (sw * h) / w]
+      Object.assign(options, lens, { light: code.slice(0, 2) })
+      if (id === 4) Object.assign(options, { span: 476, y: 222, shiftX: -6 })
+      const bg = sheet(w, h)
+      bg.ctx.filter = 'blur(' + w * 0.079 + 'px)'
+      bg.place(image, -w * 0.23, -h * 0.23, w * 1.46, h * 1.46)
+      plate = bg.c
+    } else if (id === 'grin' || id === 'scream') {
+      name = id
+      src = [drawings, 45 + 536 * (i === 4 ? 1 : 3), i === 4 ? 180 : 1102, 521, 625]
+      refWidth = Math.round((h * 521) / 625)
+      Object.assign(options, { span: 180, y: 91, light: 'paper', face: { [id]: 1 }, bg: 0xffffff })
+    } else {
+      name = id === 'day' ? '正面  0°' : '斜め  315°'
+      const code = id === 'day' ? '000' : '315'
+      const ref = await reference('/art/minase3d/spin_v5/face/' + code + '.png')
+      // Retain the white margins when the source is narrower than the cell.
+      const span = 204,
+        height = 97,
+        sh = (ref.height * span) / 267,
+        sw = (sh * w) / h
+      src = [ref, (ref.width - sw) / 2, ((height + 23.5 - span / 2) * ref.height) / 267, sw, sh]
+      Object.assign(options, { yaw: id === 'day' ? 0 : -45, span, y: height, z: 8, light: id, distance: 832 })
+      plate = background(options)
+    }
+    box(30, y + 3, 40, 4, i >= 6 ? blue : plum)
+    text(29, y + 36, String(i + 1).padStart(2, '0'), 22, i >= 6 ? blue : plum, 700)
+    text(27, y + 85, label, 31, navy, 700)
+    text(28, y + 126, name, 21, gray)
+    box(left, y, w, h, '#fff')
+    ctx.drawImage(...src, left + (w - refWidth) / 2, y, refWidth, h)
+    for (const [j, key] of ['v4', 'v5_r1', 'v5'].entries()) {
+      const x = left + (j + 1) * step
+      if (plate) place(plate, x, y, w, h)
+      place(draw(key, { ...options, face: j === 0 ? oldFace : options.face }), x, y, w, h)
+    }
+  }
+  return jpg()
+}
+
+export function lights(draw) {
+  const w = 332,
+    h = 402,
+    left = 151,
+    top = 198
+  const { header, text, place, box, jpg } = sheet(left + 8 * (w + 8) + 22, top + 4 * (h + 11) + 20)
+  header(
+    '黒髪のつやと肌の色   /   4 通りの光',
+    '昼と車内は光を固定。夜と逆光はカメラから見た光の向きをそろえています。',
+  )
+  const rows = [
+    ['昼の町', 'day', 0xe8f0f0],
+    ['車内', 'cabin', 0xa69994],
+    ['夜', 'night', 0x24334b],
+    ['逆光', 'back', 0xffefe2],
+  ]
+  for (const [r, [name, light, bg]] of rows.entries()) {
+    const y = top + r * (h + 11)
+    box(34, y, 4, h, r % 2 ? gray : blue)
+    text(86, y + h / 2, name, 25, navy, 700, 'center')
+    for (let i = 0; i < 8; i++) {
+      const x = left + i * (w + 8),
+        yaw = i * 45
+      if (!r) text(x + w / 2, y - 36, yaw + '°', 25, navy, 700, 'center')
+      const frame = draw('v5', { w: 2 * w, h: 2 * h, yaw, span: 203, y: 98, take: 'Vowels', light, bg })
+      place(frame, x, y, w, h)
+    }
+  }
+  return jpg()
 }

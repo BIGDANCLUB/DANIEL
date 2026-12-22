@@ -35,6 +35,8 @@ struct Writer : GLB {
         string index = to_string(m.texture);
         string tex = R"({"index":)" + index + "}";
         bool face = m.texture == faceTexture;
+        bool body = m.name == "Porcelain";
+        bool fine = m.name == "Minase | fine fringe";
         bool satin = m.name == "Minase | raven satin";
         ostringstream s;
         s << R"({"name":")" << m.name << R"(","doubleSided":)" << (m.both ? "true" : "false")
@@ -44,31 +46,38 @@ struct Writer : GLB {
         s << "}";
         // GLTFLoader uses KHR_materials_unlit. VRMLoaderPlugin removes that
         // fallback from MToon materials before constructing its shaders.
-        if (m.name == "Minase | fine fringe")
+        if (fine)
             s << R"(,"alphaMode":"BLEND")";
         if (face)
-            s << R"(,"emissiveFactor":[0.021,0.029,0.057])";
+            s << R"(,"emissiveFactor":[0.126,0.059,0.056])";
+        if (body)
+            s << R"(,"emissiveFactor":[0.144,0.078,0.096],"emissiveTexture":)" << tex;
         if (m.name == "Minase | jaw outline") {
             s << R"(,"extensions":{"VRMC_materials_mtoon":{"specVersion":"1.0",)"
                  R"("outlineWidthMode":"screenCoordinates","outlineWidthFactor":0.00127,)"
                  R"("outlineColorFactor":[0.139,0.05,0.038],"outlineLightingMixFactor":0})";
         } else
             s << R"(,"extensions":{"KHR_materials_unlit":{})";
-        if (face) {
+        if (face || body) {
             s << R"(,"VRMC_materials_mtoon":{"specVersion":"1.0",)"
-                 R"("shadeColorFactor":[0.935,0.844,0.879],"shadeMultiplyTexture":)"
+                 R"("shadeColorFactor":[0.898,0.834,0.879],"shadeMultiplyTexture":)"
               << tex
-              << R"(,"shadingShiftFactor":0.754,"shadingToonyFactor":0.948,"giEqualizationFactor":0.95,)"
+              << R"(,"shadingShiftFactor":0.726,"shadingToonyFactor":0.948,"giEqualizationFactor":0.95,)"
                  R"("outlineWidthMode":"none"})";
         }
-        if (satin) {
+        if (fine || satin) {
+            // The fringe and the crown use the same shade curve. Reserve
+            // the warm, grazing reflection for the opaque silhouette.
             s << R"(,"VRMC_materials_mtoon":{"specVersion":"1.0",)"
-                 R"("shadeColorFactor":[0.72,0.74,0.91],"shadeMultiplyTexture":)"
+                 R"("shadeColorFactor":[0.76,0.76,0.84],"shadeMultiplyTexture":)"
               << tex
-              << R"(,"shadingShiftFactor":0.52,"shadingToonyFactor":0.925,"giEqualizationFactor":0.92,)"
-                 R"("parametricRimColorFactor":[0.196,0.154,0.19],"rimLightingMixFactor":0.25,)"
-                 R"("parametricRimFresnelPowerFactor":17.5,"parametricRimLiftFactor":-0.024,)"
-                 R"("outlineWidthMode":"none"})";
+              << R"(,"shadingShiftFactor":0.52,"shadingToonyFactor":0.925,"giEqualizationFactor":0.92,)";
+            if (fine)
+                s << R"("transparentWithZWrite":false,)";
+            else
+                s << R"("parametricRimColorFactor":[0.54,0.357,0.297],"rimLightingMixFactor":0.25,)"
+                     R"("parametricRimFresnelPowerFactor":12.8,"parametricRimLiftFactor":-0.012,)";
+            s << R"("outlineWidthMode":"none"})";
         }
         s << "}}";
         mats.add(s.str());
@@ -92,15 +101,27 @@ struct Writer : GLB {
             return images.add(R"({"name":")" + name + R"(","mimeType":"image/png","bufferView":)" +
                               to_string(view(data)) + "}");
         };
-        for (auto &[name, data] : imgs)
-            textures.add(R"({"source":)" + to_string(image(name, data)) + R"(,"sampler":0})");
+        // Retain the original image order, including VRM meta.thumbnailImage.
+        // Append the fringe and body palette after the original v4 set.
+        auto extra = [](const auto &img) {
+            return img.first == "Minase | fine fringe" || img.first == "Minase | porcelain";
+        };
+        vector<int> sources(imgs.size());
+        for (size_t i = 0; i < imgs.size(); ++i)
+            if (!extra(imgs[i]))
+                sources[i] = image(imgs[i].first, imgs[i].second);
+        int thumb = vrm ? image("Minase", Bitmap("v5/.tmp/thumb.png").png()) : -1;
+        for (size_t i = 0; i < imgs.size(); ++i) {
+            if (extra(imgs[i]))
+                sources[i] = image(imgs[i].first, imgs[i].second);
+            textures.add(R"({"source":)" + to_string(sources[i]) + R"(,"sampler":0})");
+        }
         for (const auto &m : materials)
             material(m, faceTexture);
         ostringstream s;
         s << R"({"asset":{"version":"2.0","generator":"Minase Atelier / C++17 v5"},)"
              R"("extensionsUsed":["KHR_materials_unlit","VRMC_materials_mtoon")";
         if (vrm) {
-            int thumb = image("Minase", Bitmap("v5/.tmp/thumb.png").png());
             s << R"(,"VRMC_vrm","VRMC_springBone"],"extensions":{)" << avatarJSON(thumb) << ","
               << avatar.springs(rig) << R"(},"extras":{"minasePerformance":)" << vrmTakes << "},";
         } else

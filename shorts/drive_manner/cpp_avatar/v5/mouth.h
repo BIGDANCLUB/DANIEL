@@ -2,34 +2,6 @@
 #include "face.h"
 
 namespace atelier::v5 {
-struct Drawing {
-    double width, y, rise, gap, round, line;
-};
-// Half-span, centre, corner lift, aperture, curvature and pen width.
-// All targets share a parametric strip. Even a nearly closed mouth retains
-// its full topology, including the inside of the mouth and the teeth.
-const map<string, Drawing> mouths{
-    {"", {9.56, 142.98, 1.49, .011, .82, .51}},
-    {"aa", {11.36, 141.86, .69, 13.28, .62, .66}},
-    {"ih", {11.39, 142.01, 1.16, 3.87, .72, .6}},
-    {"ou", {4.34, 142.43, .11, 5.03, .57, .66}},
-    {"ee", {11.57, 141.78, 1.53, 7.78, .67, .67}},
-    {"oh", {6.78, 142.04, .05, 10.85, .48, .72}},
-    {"notice", {8.47, 142.09, -1.38, .012, .95, .62}},
-    {"delight", {10.52, 143.04, 2.67, .013, .88, .58}},
-    {"press", {6.7, 142.73, -.86, .01, 1.2, .72}},
-    {"happy", {12.65, 141.73, 3.48, 15.56, .66, .8}},
-    {"angry", {7.66, 141.63, -2.34, .012, 1.1, .64}},
-    {"sad", {11.58, 141.13, -2.51, 9.48, .47, .81}},
-    {"relaxed", {7.63, 142.81, 1.81, .011, .82, .53}},
-    {"surprised", {3.19, 141.72, -.17, 6.87, .51, .58}},
-    {"smile", {11.03, 143.09, 2.42, .012, .87, .61}},
-    {"grin", {14.02, 141.73, 2.93, 6.44, .83, .68}},
-    {"closedSmile", {11.42, 143.07, 3.18, .016, .8, .62}},
-    {"openSmile", {12.68, 141.87, 4.48, 17.5, .61, .77}},
-    {"worried", {12.23, 142.89, -.55, .017, .87, .76}},
-    {"scream", {16.05, 143.54, -.28, 25.12, .435, .86}},
-};
 void mouth() {
     part("25 / Lips");
     vector<string> keys;
@@ -54,13 +26,16 @@ void mouth() {
             map.set(i, j, c);
         }
     int inside = paint("Minase | mouth interior", map);
-    enum { Cavity, Upper, Lower, Enamel, Glint, Tint };
-    for (int plane : {Cavity, Upper, Lower, Enamel, Glint, Tint}) {
+    enum { Cavity, Upper, Lower, Enamel, Glint, Tint, Profile };
+    for (int plane : {Cavity, Upper, Lower, Enamel, Glint, Tint, Profile}) {
+        // Tint shares the lit skin palette. Only the little wet glint
+        // should stay bright at night.
+        int layer = plane == Cavity ? inside : (plane == Tint ? skin : detail);
         poseGrid(
-            plane == Cavity ? inside : detail, 48,
-            plane == Cavity   ? 16
-            : plane == Enamel ? 8
-                              : 4,
+            layer, 48,
+            plane == Cavity || plane == Profile ? 16
+            : plane == Enamel || plane == Tint  ? 8
+                                                : 4,
             [&](double u, double v, const string &key) {
                 auto f = mouths.at(key);
                 double t = -cos(pi * u);
@@ -80,14 +55,20 @@ void mouth() {
                 double fraction = key == "scream" ? .465 : .401;
                 double y = mid - fraction * gap;
                 double w = f.line * (.18 + .82 * pow(sin(pi * u), .61)) * (.87 + .96 * pow(abs(t), 3));
-                double lift = .41 + .30 * open;
+                double lift = .35 + .18 * open;
                 V c = white;
-                if (plane == Cavity)
+                if (plane == Cavity || plane == Profile)
                     y += gap * v;
+                if (plane == Profile) {
+                    // An inward-facing edge around the aperture appears
+                    // only as the mouth turns away from the camera.
+                    lift += (.64 - .46 * smooth(.74, 1., v)) * open * smooth(.74, .19, abs(t));
+                    c = mix(rgb(0xffdbbb), rgb(0xffeed7), .91 * sin(pi * v));
+                }
                 if (plane == Upper) {
                     y += w * (v - .49);
                     c = mix(rgb(0x60201c), rgb(0xdb6b5c), .83 * bell(t, -.04, .52));
-                    lift += .16;
+                    lift += .12;
                 }
                 if (plane == Lower) {
                     y += gap + w * (v - .55) * .69;
@@ -107,29 +88,41 @@ void mouth() {
                 if (plane == Glint) {
                     y += gap + 1.44 + (v - .5) * .49 * sin(pi * u);
                     c = mix(rgb(0xf7a08a), rgb(0xffefdf), sin(pi * u));
-                    lift += .13;
+                    lift += .06;
                 }
                 if (plane == Tint) {
-                    y += gap + d * (.08 + v * 2.58);
-                    c = mix(rgb(0xe77565), rgb(0xf6c2ae), .21 + .71 * v);
-                    lift -= .11;
+                    y += gap + d * (.04 + v * (2.58 + 1.8 * open));
+                    c = mix(rgb(0xec8376), rgb(0xffddc6), .16 + .84 * smooth(.0, .76, v));
+                    lift = (lift - .11) * (1. - .95 * smooth(.11, 1., v));
                 }
-                // Roll the lip edges out and recede towards each corner.
-                // This is a curved patch with two visible halves in profile.
-                double z = lipSurface(x, y) + lift + .14 * bell(y, 144.9, 1.43) * bell(x, 0, 3.);
-                if (plane == Upper || plane == Lower)
-                    z += .14 * open * (1. - t * t);
-                double jaw = key == "scream"                          ? 5.15
-                             : (key == "openSmile" || key == "happy") ? 2.6
-                             : key == "grin"                          ? .83
-                             : key == "surprised"                     ? 1.18
-                                                                      : 0.;
-                if (key == "aa" || key == "ih" || key == "ou" || key == "ee" || key == "oh")
-                    jaw = mapJaw().at(key);
-                double shift = jaw * smooth(146., 163., y);
-                return Pt({jawX(x, y), y + shift, z - shift * .214}, c, .5 + .5 * t, v);
+                // Keep the sides clear of the cheek through wide blends.
+                // A small clearance at the lip centre lets the skin roll
+                // around the lower rim in profile.
+                lift *= 1. - .47 * open * bell(x, 0., 3.1);
+                lift += (key == "scream" ? 1.25 : .22 * open) * smooth(1.3, 7.4, abs(x));
+                // The rounded lower lip grows with the opening. Keeping
+                // all of its layers on the moving skin avoids an exposed
+                // flat edge at the silhouette.
+                V p{jawX(x, y), y, lipSurface(x, y)};
+                V delta = jawMotion(p, key);
+                if (speech(key)) {
+                    double roll = .32 * bell(y, mid - fraction * gap - .5, 2.14) -
+                                  .79 * bell(y, mid + 1.09, max(1.4, .35 * gap)) +
+                                  1.15 * bell(y, mid + (1. - fraction) * gap + 1.52, 2.68);
+                    // Curl away from the mouth and return to the skin
+                    // under the lower lip, including in the narrow vowels.
+                    double curl = smooth(2., 11., f.gap) * 1.13 * bell(y, mid + .599 * gap + 1.24, 1.97);
+                    double z = (.43 + .77 * roll + curl) * bell(x, 0., 5.82) * open - .108 * delta.y;
+                    delta.z = plane == Tint ? mix(z, delta.z, smooth(.29, .99, v)) : z;
+                }
+                p += delta;
+                p.z += lift;
+                Pt point(p, c, .5 + .5 * t, v);
+                if (plane == Tint)
+                    point.n = transferred(p);
+                return point;
             },
-            1, keys);
+            plane == Profile ? -1 : 1, keys);
     }
 }
 } // namespace atelier::v5

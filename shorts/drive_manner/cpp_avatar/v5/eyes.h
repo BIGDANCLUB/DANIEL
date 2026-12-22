@@ -12,7 +12,7 @@ int irisAtlas() {
             // warmer reflection is visible through the lower third.
             double band = y + .21 * x * x;
             V c = mix(rgb(0x1c182b), rgb(0x574c6c), smooth(-.69, -.06, band));
-            c = mix(c, rgb(0xa197b6), smooth(-.01, .597, band));
+            c = mix(c, rgb(0xa59ab5), smooth(-.01, .597, band));
             double spoke = .49 * sin(51 * a + .6) + .22 * cos(91 * a - 1.2) + .29 * sin(17 * a);
             c += V{21, 24, 30} * (spoke * bell(r, .685, .22) * smooth(-.26, .28, y));
             c += V{17, 18, 31} * bell(r, .708, .073) * smooth(-.14, -.4, y);
@@ -20,22 +20,24 @@ int irisAtlas() {
             c *= 1 - .134 * shadow;
             double pupil = oval(x, y, 0., -.019, .218, .338);
             c += V{46, 42, 56} * bell(pupil, 1.072, .15) * smooth(-.12, .28, y);
-            c = mix(c, mix(rgb(0x181327), rgb(0x553e64), smooth(.014, .52, y)), smooth(1.05, .92, pupil));
-            double pool = oval(x, y, 0., .723, .471, .365);
-            c = mix(c, rgb(0xecd1c9), .68 * smooth(1.13, .82, pool));
-            c = mix(c, rgb(0xffe0d6), .55 * bell(x, -.09, .29) * bell(y, .732, .21));
+            c = mix(c, mix(rgb(0x181327), rgb(0x614865), smooth(.005, .39, y)), smooth(1.05, .92, pupil));
+            double pool = oval(x, y, 0., .696, .465, .374);
+            c = mix(c, rgb(0xf4cfc4), .87 * smooth(1.13, .82, pool));
+            c = mix(c, rgb(0xffe0d6), .61 * bell(x, -.09, .29) * bell(y, .732, .21));
             c = mix(c, mix(rgb(0x221a31), rgb(0x5f506e), .83 * smooth(.42, .84, y)), smooth(.823, .935, r));
             c += V{48, 39, 43} * bell(r, .968, .024) * smooth(.22, .74, y);
             // The catchlights face the same way on both irises.
-            double key = oval(x, y, -.243, -.356, .113, .12);
-            double fill = oval(x, y, .497, -.309 + .41 * (x - .497), .136, .081);
+            double key = oval(x, y, -.231, -.299, .105, .112);
+            double fill = oval(x, y, .492, -.268 + .41 * (x - .497), .136, .081);
             c += V{81, 73, 99} * (bell(key, 0, 1.9) + .52 * bell(fill, 0, 1.7));
             c = mix(c, rgb(0xfffdf7), smooth(1.09, .87, key));
             c = mix(c, rgb(0xd5cbe7), smooth(1.05, .73, fill));
             c = mix(c, rgb(0xfffcff), smooth(1.21, .82, oval(x, y, .031, -.166, .056, .055)));
             c = mix(c, rgb(0xfff5ec), .98 * smooth(1.1, .52, oval(x, y, .121, .627, .063, .069)));
-            c = mix(c, rgb(0xfff5eb), .94 * smooth(1.14, .64, oval(x, y, -.775, .261 - .48 * (x + .775), .101, .039)));
-            c = mix(c, rgb(0xffeee6), .96 * smooth(1.1, .61, oval(x, y, .766, .282 + .52 * (x - .766), .093, .036)));
+            c = mix(c, rgb(0xfff5eb),
+                    .94 * smooth(1.14, .64, oval(x, y, -.775, .261 - .48 * (x + .775), .101, .039)));
+            c = mix(c, rgb(0xffeee6),
+                    .96 * smooth(1.1, .61, oval(x, y, .766, .282 + .52 * (x - .766), .093, .036)));
             c += V{57, 53, 85} * bell(x, .596, .081) * bell(y, .307, .157);
             c += V{62, 54, 49} * bell(x, -.53, .055) * bell(y, .45, .058);
             map.set(i, j, c);
@@ -61,24 +63,25 @@ struct InkEye {
                         "openSmile",
                         "worried",
                         "scream"} {}
-    double x(double t) const { return mix(10.47, 37.32, t); }
+    double x(double t) const { return mix(10.76, 36.78, t); }
     bool shut(const string &key) const {
         return key == keys.front() || key == "smilingEyes" || key == "closedSmile" || key == "happy";
     }
     double edge(double t, const string &key, bool top) const {
-        static const Curve upper{{0, 108.32},   {.077, 106.11}, {.232, 103.85}, {.419, 102.73},
-                                 {.58, 102.51}, {.735, 102.99}, {.876, 104.26}, {1, 106.01}};
-        static const Curve lower{{0, 108.32},    {.105, 110.91}, {.24, 112.72},  {.413, 113.68},
-                                 {.597, 113.77}, {.749, 112.91}, {.896, 110.09}, {1, 106.01}};
-        double y = top ? upper(t) - .74 * sin(pi * t) : lower(t) + .37 * sin(pi * t);
+        // The arc of the lid remains continuous into the outer wing.
+        // The lower lid rises later and meets it in a soft almond point.
+        static const Curve lower{{0, 108.32},   {.105, 110.91}, {.24, 112.74},  {.413, 113.81},
+                                 {.57, 113.88}, {.739, 113.11}, {.881, 110.88}, {1, 106.88}};
         double arch = sin(pi * t);
+        double upper = 108.32 - 1.44 * t - 6.21 * pow(4. * t * (1. - t), .88);
+        double y = top ? upper : lower(t) + .62 * arch;
         if (shut(key))
             return 108.32 - 2.31 * t + (key == keys.front() ? 4.28 : -3.66) * arch +
                    (key == "closedSmile" ? 1.97 * t : 0) + (top ? .22 : -.22);
         if (key == "surprised" || key == "scream")
-            y += (top ? -3.72 : 2.36) * pow(arch, .9) + 1.14 * t;
+            y += (top ? -3.35 : 1.89) * pow(arch, .9) + 1.14 * t;
         if (key == "smile")
-            y += (top ? -.82 : -.2) * arch;
+            y += (top ? -1.11 : -.04) * arch;
         if (key == "openSmile")
             y += (top ? -1.94 : .69) * arch;
         if (key == "grin")
@@ -123,14 +126,16 @@ struct InkEye {
             [&](double u, double v, const string &key) {
                 double r = .00035 + .99965 * v, h = cos(tau * u) * r, k = sin(tau * u) * r;
                 double dx = key == "lookLeft" ? 3.05 : key == "lookRight" ? -3.05 : 0;
-                double dy = key == "lookDown" ? 1.91 : key == "lookUp" ? -1.86 : 0;
-                double size = key == "surprised" ? .945 : key == "scream" ? .412 : 1.;
+                double dy = key == "lookDown" ? 1.91 : key == "lookUp" ? -2.59 : 0;
+                double size = key == "surprised" ? .937 : key == "scream" ? .383 : 1.;
                 // DM-006 drives the surprise iris beyond 2.2 in the scream.
                 // Leave the extreme contraction to the separate scream pose.
-                double a = 23.52 + 7.88 * h * size + s * dx;
-                double y = 107.92 + 8.95 * k * size + dy;
-                if (key == "surprised" || key == "scream") y += .31;
-                if (key == "worried" || key == "angry") y += 1.27;
+                double a = 23.52 + 8.77 * h * size + s * dx;
+                double y = 107.01 + 9.53 * k * size + dy;
+                if (key == "surprised" || key == "scream")
+                    y += .91;
+                if (key == "worried" || key == "angry")
+                    y += 1.27;
                 V p = place(a, y, .643 + .031 * (1 - r * r));
                 if (shut(key))
                     p.z -= .106;
@@ -165,12 +170,12 @@ struct InkEye {
         poseGrid(
             detail, 48, 5,
             [&](double t, double v, const string &key) {
-                double w = .059 + 2.42 * pow(sin(.904 * pi * t), .68) + .79 * bell(t, .81, .134);
+                double w = .069 + 2.78 * pow(sin(.904 * pi * t), .71) + .85 * bell(t, .805, .17);
                 if (shut(key))
-                    w *= .825;
+                    w *= .78;
                 double y = edge(t, key, true) + w * (v - .755);
-                V c = mix(rgb(0x26121c), rgb(0x632c27), .88 * bell(v, .14, .25));
-                c += V{58, 34, 28} * bell(t, .68, .13) * bell(v, .28, .18);
+                V c = mix(rgb(0x1e121d), rgb(0x542428), .75 * bell(v, .14, .25));
+                c += V{39, 24, 26} * bell(t, .68, .13) * bell(v, .28, .18);
                 return Pt(place(x(t), y, 1.256 + (shut(key) ? .44 : 0.) * sin(pi * t)), c);
             },
             s, keys);
@@ -187,8 +192,8 @@ struct InkEye {
         poseGrid(
             detail, 38, 2,
             [&](double t, double v, const string &key) {
-                double w = .29 * pow(t, .52) + 1.06 * smooth(.8, .995, t);
-                V c = mix(rgb(0xf5b6a8), rgb(0x994a47),
+                double w = .29 * pow(t, .52) + .58 * smooth(.86, .995, t);
+                V c = mix(rgb(0xf5b6a8), rgb(0xaa635d),
                           .07 + .19 * smooth(.21, .72, t) + .72 * smooth(.799, .94, t));
                 return Pt(place(x(t), edge(t, key, false) + w * (v - .36), shut(key) ? .31 : 1.092), c);
             },
@@ -205,24 +210,35 @@ struct InkEye {
             },
             s, keys);
         // Brush the long corner into a wing and two finer, upward lashes.
-        for (auto l : vector<array<double, 4>>{{.82, 9.26, -1.14, 2.68},
+        for (auto l : vector<array<double, 4>>{{.817, 7.82, .85, 2.89},
                                                {.788, 3.91, -4.22, .91},
-                                               {.892, 6.22, -2.49, .92},
-                                               {.684, 2.38, -4.14, .81},
-                                               {.589, 1.22, -3.65, .55},
-                                               {.485, .79, -3.05, .43},
-                                               {.353, .34, -2.99, .37},
+                                               {.862, 6.24, -2.06, 1.04},
+                                               {.684, 2.46, -4.71, .71},
+                                               {.582, 1.4, -4.65, .59},
+                                               {.479, .81, -4.39, .49},
+                                               {.372, .44, -3.72, .37},
                                                {.764, 2.84, -3.52, .71},
                                                {.88, 4.7, -3.07, .59}}) {
             poseGrid(
                 detail, 12, 2,
                 [&](double u, double v, const string &key) {
                     double a = x(l[0]) + l[1] * u;
-                    double y =
-                        edge(l[0], key, true) - .61 + (l[2] + (shut(key) ? 2.24 : 0)) * u + .55 * sin(pi * u);
-                    y += l[3] * (v - .5) * pow(1 - .998 * u, .88);
-                    return Pt(place(a, y, 1.27 + u * 1.36 + (shut(key) ? .44 : 0.)),
-                              mix(rgb(0x25131d), rgb(0x6b2a25), u * .54));
+                    double y = edge(l[0], key, true) - .61 + (l[2] + (shut(key) ? 2.24 : 0)) * u +
+                               (l[3] > 2. ? 1.06 : .53) * sin(pi * u);
+                    // Use the normal to each stroke for its width. The
+                    // short lashes curl forwards and read in profile too.
+                    double w = l[3] * (v - .5) * pow(1 - .998 * u, .88) / hypot(l[1], l[2]);
+                    a -= l[2] * w;
+                    y += l[1] * w;
+                    // Lift the wing off the socket beyond the outer corner.
+                    // Otherwise the strip wraps around to the temple in profile.
+                    double curl = smooth(.82, .41, l[0]) * (shut(key) ? .57 : 1.);
+                    V p = place(a, y, 1.27 + u * (2.03 + 2.16 * curl) + (shut(key) ? .44 : 0.));
+                    p.z += curl * (w * 4.3 + .27 * sin(pi * u));
+                    double limit = l[3] > 2. ? 39.02 - 2.57 * u : 41.3 - 1.76 * u;
+                    double dz = limit - p.z;
+                    p.z += .5 * (dz + sqrt(dz * dz + .36));
+                    return Pt(p, mix(rgb(0x25131d), rgb(0x6b2a25), u * .49));
                 },
                 s, keys);
         }
@@ -233,7 +249,7 @@ struct InkEye {
                 detail, 6, 1,
                 [&](double u, double v, const string &key) {
                     double dx = (t - .42) * 2.64 + .17 * sin(t * 29);
-                    double dy = 1.02 + .21 * cos(t * 43) + .24 * bell(t, .55, .22);
+                    double dy = .94 + .21 * cos(t * 43) + .24 * bell(t, .55, .22);
                     double w =
                         (.44 + .14 * sin(41.4 * t)) * (v - .5) * pow(1. - .999 * u, .72) / hypot(dx, dy);
                     double a = x(t) + dx * u - dy * w;

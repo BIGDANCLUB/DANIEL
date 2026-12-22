@@ -20,7 +20,8 @@ export async function open(key) {
     plain = key.startsWith('raw')
   const loader = new GLTFLoader()
   if (!plain && !glb) loader.register((p) => new VRMLoaderPlugin(p))
-  const uri = '../out/minase_v' + key.at(-1) + (glb ? '.glb' : '.vrm')
+  const uri =
+    key === 'v5_r1' ? '../out/minase_v5_r1.vrm' : '../out/minase_v' + key.at(-1) + (glb ? '.glb' : '.vrm')
   const asset = await loader.loadAsync(new URL(uri, import.meta.url).href)
   const root = asset.scene,
     vrm = asset.userData.vrm
@@ -161,6 +162,10 @@ export async function stress(key) {
     ...[0, 0.25, 0.5, 0.8, 1].map((blink) => ({
       yaw: -25,
       face: { happy: 0.95, blink, lookRight: 0.7, ih: 0.4 },
+    })),
+    ...[-80, -42, 0, 29, 65].map((yaw) => ({
+      yaw,
+      face: { aa: 0.99, oh: 0.41, sad: 0.5 },
     })),
     ...['aa', 'ih', 'ou', 'ee', 'oh'].map((vowel) => ({
       yaw: -42,
@@ -318,7 +323,7 @@ export async function benchmark(count, warmup) {
 let portraits
 export async function comparison(name, ...params) {
   const sheets = await import('./sheets.mjs')
-  if (name === 'portrait' || name === 'overview') {
+  if (['portrait', 'overview', 'rounds'].includes(name)) {
     if (!portraits) {
       const { location } = await import('./location.mjs')
       portraits = sheets.photographer(draw, await location())

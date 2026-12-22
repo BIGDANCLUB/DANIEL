@@ -27,6 +27,8 @@ export function referenceLight(sun, hemi, id, yaw) {
     m4: [0xffedd1, 2.76, 0xbccaff, 0xffdadb, 0.58, -0.84, 0.47, -0.41],
     m5: [0xfff4e6, 3.08, 0xb2dcff, 0xffbd99, 0.48, 0.73, 1.2, -0.32],
     m6: [0xffe0c9, 2.13, 0xffdfdc, 0xffbcac, 0.56, 0.93, 0.48, -0.66],
+    night: [0xb3c6ff, 1.53, 0x94b6ff, 0xc28292, 0.69, -0.81, 0.66, 0.34],
+    back: [0xffdbc1, 3.62, 0xdbe5ff, 0xffd3bb, 0.46, 0.23, 0.39, -1],
     paper: [0xffeee6, 3.02, 0xf4e8ff, 0xffd9ce, 0.47, 0.79, 0.84, -0.64],
   }
   if (!settings[id]) return illuminate(sun, hemi, id)

@@ -9,18 +9,75 @@ double orbit(double a, double y) {
     // Put the inner corners close to the bridge, then carry the outer
     // corners around the skull. Use a shallow, nearly ruled middle patch.
     // Both displaced irises and lids share this field through the turn.
-    double depth = 45.74 - .288 * (a - 24) + 1.16 * smooth(13.1, 8.4, a) - 8.8 * smooth(34.15, 39.9, a) -
-                   13.5 * smooth(38.1, 45., a);
+    double depth = 45.12 - .305 * (a - 24) + 1.16 * smooth(13.1, 8.4, a) - .054 * sq(max(0., a - 27.)) -
+                   4. * smooth(35.22, 40.42, a) - 5.64 * smooth(39.12, 45., a);
     double pitch = .022 + .004 * (clamp(a, 16., 32.) - 24);
     return depth + pitch * (y - 107) - .0014 * sq(y - 107);
 }
+struct Drawing {
+    double width, y, rise, gap, round, line;
+};
+// Half-span, centre, corner lift, aperture, curvature and pen width.
+// All targets share a parametric strip. Even a nearly closed mouth retains
+// its full topology, including the inside of the mouth and the teeth.
+const map<string, Drawing> mouths{
+    {"", {9.56, 142.98, 1.49, .011, .82, .51}},
+    {"aa", {11.36, 141.86, .69, 13.28, .62, .66}},
+    {"ih", {11.39, 142.01, 1.16, 3.87, .72, .6}},
+    {"ou", {4.34, 142.43, .11, 5.03, .57, .66}},
+    {"ee", {11.57, 141.78, 1.53, 7.78, .67, .67}},
+    {"oh", {6.78, 142.04, .05, 10.85, .48, .72}},
+    {"notice", {8.47, 142.09, -1.38, .012, .95, .62}},
+    {"delight", {10.52, 143.04, 2.67, .013, .88, .58}},
+    {"press", {6.7, 142.73, -.86, .01, 1.2, .72}},
+    {"happy", {12.65, 141.73, 3.48, 15.56, .66, .8}},
+    {"angry", {7.66, 141.63, -2.34, .012, 1.1, .64}},
+    {"sad", {11.58, 141.13, -2.51, 9.48, .47, .81}},
+    {"relaxed", {7.63, 142.81, 1.81, .011, .82, .53}},
+    {"surprised", {3.19, 141.72, -.17, 6.87, .51, .58}},
+    {"smile", {11.03, 143.09, 2.42, .012, .87, .61}},
+    {"grin", {14.02, 141.73, 2.93, 6.44, .83, .68}},
+    {"closedSmile", {11.42, 143.07, 3.18, .016, .8, .62}},
+    {"openSmile", {12.68, 141.87, 4.48, 17.5, .61, .77}},
+    {"worried", {12.23, 142.89, -.55, .017, .87, .76}},
+    {"scream", {16.05, 143.54, -.28, 25.12, .435, .86}},
+};
+// The meridian is shared by the head, lips and mouth lining. In
+// profile the upper lip sits back from the nose, and the chin rolls
+// forward again below the lower lip.
 double lipSurface(double x, double y) {
-    // Morph targets interpolate in 3D. Keep the vertical profile
-    // nearly linear across the aperture so no intermediate lip runs
-    // through the skin, even half-way to a wide-open scream.
-    double center = 56.07 - .318 * (y - 142.) + .293 * bell(y, 139.37, 2.34) - .139 * bell(y, 142.87, 1.49) -
-                    .014 * sq(max(0., y - 151.));
-    return center - .724 * (sqrt(sq(x) + 8.41) - 2.9);
+    static const Curve line{{125, 60.8},    {129, 58.46},    {132.4, 56.57},  {135., 56.03}, {137.9, 55.31},
+                            {141.8, 54.62}, {144.12, 54.16}, {150.03, 51.76}, {154., 51.21}, {159.7, 51.79},
+                            {162.2, 50.34}, {163.3, 48.73},  {164., 45.67}};
+    return line(y) - .706 * (sqrt(sq(x) + 7.84) - 2.8);
+}
+const map<string, double> openings{{"aa", 3.92},    {"ih", .65},         {"ou", 1.19},    {"ee", 2.03},
+                                   {"oh", 3.13},    {"surprised", 1.72}, {"scream", 6.4}, {"openSmile", 5.16},
+                                   {"happy", 4.64}, {"grin", .97},       {"sad", 2.46}};
+
+bool speech(const string &key) {
+    return key == "aa" || key == "ee" || key == "ih" || key == "oh" || key == "ou" || key == "sad" ||
+           key == "surprised";
+}
+V jawMotion(V p, const string &key) {
+    auto it = openings.find(key);
+    if (it == openings.end() || p.y < 125.)
+        return {};
+    double fall = it->second * smooth(144.2, 162., p.y) * smooth(-8., 39., p.z);
+    const auto &f = mouths.at(key);
+    double top = f.y - (key == "scream" ? .465 : .401) * f.gap, bottom = top + f.gap;
+    double amount = smooth(2., 15., f.gap);
+    double roll = 1.94 * bell(p.y, top - .42, 1.97) - 2.29 * bell(p.y, f.y + 1.17, .396 * f.gap) +
+                  3.92 * bell(p.y, bottom + 1.74, 2.87);
+    // In speech the five vowel shapes can add to each other and to
+    // "sad" (the distressed call uses aa + oh + sad). Skin is sampled
+    // at a fixed latitude but the lip strips travel with the aperture.
+    // Use one broad depression and put the lower roll below their sum.
+    if (speech(key)) {
+        roll = .21 * bell(p.y, 132., 2.8) - 1.21 * bell(p.y, 142.38, 6.64) + .74 * bell(p.y, 154.4, 3.77);
+    }
+    double depth = amount * roll * bell(p.x, 0., 5.82) * smooth(32., 45., p.z) * smooth(125., 131., p.y);
+    return {0, fall, depth - .113 * fall};
 }
 double jawX(double x, double y) {
     double a = abs(x);
@@ -32,15 +89,25 @@ V surface(double x, double y) {
     V p = facePoint(x, y);
     double a = abs(x);
     double eye = smooth(84, 96, y) * smooth(131., 115.8, y) * smooth(4, 10, a) * smooth(44, 37.7, a);
+    // Below the socket, join the cheek directly instead of interpolating
+    // twice through the much deeper v3 eye socket. Its rim used to draw
+    // an extra silhouette across both cheeks when the head dipped.
+    double c = sqrt(max(0., 1. - sq(x / head.w(y))));
+    double mid = mix(head.b(y), head.f(y), .49 + .035 * bell(y, 124, 22));
+    double cheek = mix(mid, head.f(y), c) + 1.08 * bell(a, 21, 15) * bell(y, 124, 10) * c;
+    p.z = mix(p.z, cheek, smooth(109., 116., y) * smooth(138., 129., y) * smooth(4., 10., a));
     p.z = mix(p.z, orbit(a, y), eye);
-    double lips = smooth(125.7, 130.8, y) * smooth(162.2, 150.1, y) *
-                  smooth(.92 * head.w(y), min(16.3, .56 * head.w(y)), a);
+    // Round off the nose and meet the cheek gradually on each side.
+    static const Curve bridge{{107., 52.4},    {112., 53.18},   {116., 55.64},   {119.4, 58.51},
+                              {121.73, 60.55}, {123.55, 60.99}, {125.08, 60.67}, {129., 58.38},
+                              {132.4, 56.57},  {135., 56.03}};
+    double nose = smooth(106., 112., y) * smooth(134., 129., y) * smooth(13.4, 4.5, a);
+    double base = head.f(y), height = bridge(y) - base;
+    double tip = base - .009 * sq(x) + height * bell(a, 0., 7.86);
+    p.z = mix(p.z, tip, nose);
+    double lips = smooth(126., 131., y) * smooth(.99 * head.w(y), min(16.3, .60 * head.w(y)), a);
     p.z = mix(p.z, lipSurface(x, y), lips);
-    // A small dip between the nose and upper lip rounds the silhouette.
-    p.z -= .82 * bell(y, 132.6, 3.38) * bell(x, 0., 5.7);
     p.x = jawX(x, y);
-    p.z += .14 * bell(y, 144.9, 1.43) * bell(a, 0, 3.) +
-           smooth(129., 125., y) * bell(y, 123., 5.9) * (1.46 * bell(a, 5.83, 3.6) - 1.22 * bell(a, 0., 4.));
     return p;
 }
 // Inverse-transpose normal of an ellipsoid, flattened across the centre
@@ -91,7 +158,7 @@ V skinColor(double x, double y) {
     double mark = sq((x - .24 + .15 * (y - 128.5)) / .24) + sq((y - 128.5) / .92);
     c = mix(c, rgb(0xe1836e), .45 * bell(x, .51, .91) * bell(y, 128.6, 1.05));
     c = mix(c, rgb(0x8e4f44), .95 * smooth(1.6, .41, mark));
-    c = mix(c, rgb(0xe86a64), .34 * bell(x, 0, 7.21) * bell(y, 143.53, 2.09));
+    c = mix(c, rgb(0xe86a64), .4 * bell(x, 0, 7.21) * bell(y, 143.53, 2.28));
     return c;
 }
 void headAndSkin() {
@@ -116,15 +183,18 @@ void headAndSkin() {
     };
     Line contour(.491, 0x7a3930);
     grid(
-        complexion, 84, 76,
+        complexion, 88, 88,
         [&](double u, double v) {
             double y = height(v), angle = (u - .5) * pi;
             angle -= .228 * sin(2. * angle);
-            return faceUV(surface(sin(angle) * head.w(y), y));
+            V p = surface(sin(angle) * head.w(y), y);
+            if (u == 0. || u == 1.)
+                p.z = mix(head.b(y), head.f(y), .49 + .035 * bell(y, 124, 22));
+            return faceUV(p);
         },
         1, contour);
     grid(
-        skin, 16, 76,
+        skin, 16, 88,
         [&](double u, double v) {
             double a = (u + .5) * pi, y = height(v);
             double m = mix(head.b(y), head.f(y), .49 + .035 * bell(y, 124, 22));
@@ -137,11 +207,20 @@ void headAndSkin() {
     for (auto &pt : parts.back().primitives.at(ink).pts) {
         // Taper the short nose break in three-quarter views.
         double fade = bell(pt.bind.x, 0, 8.3) * bell(pt.bind.y, 123.7, 6.31);
+        double cheek = smooth(109., 118., pt.bind.y) * smooth(140., 131., pt.bind.y) *
+                       smooth(.948, .72, abs(pt.bind.x) / head.w(pt.bind.y)) *
+                       smooth(1.2, 8., abs(pt.bind.x));
+        pt.p = mix(pt.p, pt.bind, .98 * cheek);
+        pt.c = mix(pt.c, rgb(0xe4a190), .86 * cheek);
         double inside = smooth(.94, .53, abs(pt.bind.x) / head.w(pt.bind.y)) * smooth(162, 157, pt.bind.y) *
                         smooth(126., 136., pt.bind.y);
-        pt.p = mix(pt.p, pt.bind, .82 * inside);
-        pt.p = mix(pt.p, pt.bind, .37 * fade);
+        pt.p = mix(pt.p, pt.bind, .92 * inside);
+        pt.p = mix(pt.p, pt.bind, .53 * fade);
         pt.c = mix(pt.c, rgb(0xc77c66), .90 * fade);
+        double seam = smooth(.93, .999, abs(pt.bind.x) / jawX(head.w(pt.bind.y), pt.bind.y)) *
+                      smooth(151., 132., pt.bind.y);
+        pt.p = mix(pt.p, pt.bind, .96 * seam);
+        pt.c = mix(pt.c, rgb(0xe9b19c), seam);
     }
     // An inset surface under the jaw provides a thin screen-space minimum
     // when the world-space contour falls below a pixel. No painted eyelids
@@ -155,22 +234,40 @@ void headAndSkin() {
     });
     for (auto &pt : parts.back().primitives.at(guide).pts)
         pt.p -= pt.n * .31;
-    auto openings = mapJaw();
-    openings["scream"] = 5.15;
-    openings["openSmile"] = openings["happy"] = 2.6;
-    openings["grin"] = .83;
-    openings["surprised"] = 1.18;
-    for (auto [name, amount] : openings) {
+    for (const auto &[name, amount] : openings) {
         Morph jaw{name, {}};
-        for (auto &[mat, mesh] : parts.back().primitives) {
-            for (int i = 0; i < int(mesh.pts.size()); i++) {
-                V p = mesh.pts[i].bind;
-                double l = amount * smooth(146., 163., p.y) * smooth(-8., 39., p.z);
-                if (l > .00001)
-                    jaw.offsets[mat][i] = {0, l, -l * .214};
+        for (auto &[mat, mesh] : parts.back().primitives)
+            for (size_t i = 0; i < mesh.pts.size(); ++i) {
+                V delta = jawMotion(mesh.pts[i].bind, name);
+                if (len(delta) > .00001)
+                    jaw.offsets[mat][i] = delta;
+            }
+        expressions[1].push_back(move(jaw));
+    }
+}
+// Lower the eyes together with their sockets, linework, and masks.
+// The turntable and the stills share a fixed crown. Shorten only the
+// lower face, preserving the path of the jaw through every mouth pose.
+void proportions() {
+    auto height = [](double y) {
+        return y + 3.35 * smooth(63., 102., y) * smooth(136., 115., y) - 3.53 * smooth(136., 163., y);
+    };
+    for (auto &part : parts) {
+        const int id = stoi(part.name);
+        if (id != 1 && (id < 20 || id > 25))
+            continue;
+        for (auto &[mat, mesh] : part.primitives) {
+            for (auto &m : expressions[id])
+                if (auto it = m.offsets.find(mat); it != m.offsets.end())
+                    for (auto &[i, delta] : it->second) {
+                        double y = mesh.pts.at(i).p.y;
+                        delta.y = height(y + delta.y) - height(y);
+                    }
+            for (auto &p : mesh.pts) {
+                p.p.y = height(p.p.y);
+                p.bind.y = height(p.bind.y);
             }
         }
-        expressions[1].push_back(move(jaw));
     }
 }
 void neckShadow() {
@@ -179,11 +276,12 @@ void neckShadow() {
     for (auto &part : parts)
         if (stoi(part.name) == 8)
             for (auto &v : part.primitives.at(skin).pts) {
-                if (v.p.y > 178)
+                if (v.p.y > 185)
                     continue;
-                double border = 156 + .82 * v.p.z - .12 * abs(v.p.x);
-                double t = smooth(border - 4.6, border + 4.3, v.p.y);
-                v.c = mix(rgb(0xf0b4a2), v.c, t);
+                double border = 153 + .62 * v.p.z - .14 * abs(v.p.x);
+                double t = smooth(border - 5.7, border + 5.9, v.p.y);
+                V peach = mix(rgb(0xf0bfae), rgb(0xffdfca), t);
+                v.c = mix(peach, v.c, smooth(170., 185., v.p.y));
             }
 }
 } // namespace atelier::v5

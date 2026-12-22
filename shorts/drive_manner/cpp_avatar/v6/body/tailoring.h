@@ -198,6 +198,11 @@ struct Builder{
                     // silhouette. Keep a narrow, warm edge in both poses.
                     r*=1.-(.472-.25*under)*interior;
                     hue=mix(hue,rgb(0xb77970),interior*(1.-.72*under));
+                    // The front of the axillary fold is seen against the
+                    // upper arm, so it gets a short soft crease, not a rim.
+                    double lip=bell(abs(a.p.x),95.,15.)*bell(a.p.y,240.,8.9)*smooth(-8.,1.,a.p.z);
+                    hue=mix(hue,rgb(0xefac9b),lip);
+                    r*=1.-.84*lip;
                 }
             }
             a.p+=a.n*r;a.n=-a.n;a.c=hue;
@@ -250,8 +255,8 @@ Pt garment(const Corner &c){
     q.z+=.28*frontTurn;
     // Carry the front layer behind the rolled edge, across the small
     // valley between the pectoral fold and the inner upper arm.
-    double foldEase=smooth(50.,62.,x)*bell(y,255.4,10.3)*bell(p.z,19.,10.);
-    q.x+=sgn(p.x)*3.48*foldEase;
+    double foldEase=smooth(50.,61.,x)*bell(y,256.6,10.7)*bell(p.z,15.8,12.5);
+    q.x+=sgn(p.x)*5.65*foldEase;
     double hem=346.51+1.85*sin(3*a+.39)+1.06*sin(7*a)-.39*cos(12*a);
     double crease=bell(y,hem,2.22)*front;
     double roll=bell(y,hem+.24,3.6);

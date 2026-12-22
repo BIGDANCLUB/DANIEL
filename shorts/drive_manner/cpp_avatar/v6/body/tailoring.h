@@ -248,6 +248,10 @@ Pt garment(const Corner &c){
     double frontTurn=smooth(-8.,12.,p.z)*bell(x,66.7,14.2)*bell(y,246.3,9.7);
     q.x-=sgn(p.x)*3.84*frontTurn;
     q.z+=.28*frontTurn;
+    // Carry the front layer behind the rolled edge, across the small
+    // valley between the pectoral fold and the inner upper arm.
+    double foldEase=smooth(50.,62.,x)*bell(y,255.4,10.3)*bell(p.z,19.,10.);
+    q.x+=sgn(p.x)*3.48*foldEase;
     double hem=346.51+1.85*sin(3*a+.39)+1.06*sin(7*a)-.39*cos(12*a);
     double crease=bell(y,hem,2.22)*front;
     double roll=bell(y,hem+.24,3.6);

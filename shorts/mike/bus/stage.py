@@ -99,9 +99,9 @@ def mesh(p, v, f, m, par=None):
     return obj(d, p, par)
 
 
-def shape(kind, p, d, m, bevel=0, par=None):
+def shape(kind, p, d, m, bevel=0, par=None, profile=0.0):
     m = mat(m)
-    key = (kind, tuple(d), m, bevel)
+    key = (kind, tuple(d), m, bevel, profile)
     if key not in cache:
         g = bmesh.new()
         if kind == "box":
@@ -113,7 +113,12 @@ def shape(kind, p, d, m, bevel=0, par=None):
         bmesh.ops.scale(g, vec=V(d), verts=g.verts[:])
         if bevel:
             bmesh.ops.bevel(
-                g, geom=g.edges[:], offset=min(bevel, min(d) * 0.49), segments=4, affect="EDGES"
+                g,
+                geom=g.edges[:],
+                offset=min(bevel, min(d) * 0.49),
+                segments=4,
+                affect="EDGES",
+                profile=profile,
             )
         for f in g.faces:
             f.smooth = kind == "ball" or kind == "tube" and len(f.verts) == 4
@@ -124,8 +129,9 @@ def shape(kind, p, d, m, bevel=0, par=None):
     return obj(cache[key], p, par)
 
 
-def box(p, d, m, b=0, par=None):
-    return shape("box", p, d, m, b, par)
+def box(p, d, m, b=0, par=None, profile=0.0):
+    # Profile 0 cuts a stepped notch along every edge. Use 0.5 for a round edge.
+    return shape("box", p, d, m, b, par, profile)
 
 
 def ball(p, d, m, par=None):

@@ -30,12 +30,40 @@ def wiki(n):
             d[int(m[1])]=[cell(x) for x in c]
         if d:out.append((re.sub(r'\s+',' ',rows[0]+(rows[1] if len(rows)>1 else ''))[:400],d))
     return out
+# 乗車表の列位置（見出しを目視確認）。書いていない駅は小田急単独で 0=乗降,1=乗車
+BOARD={'登戸':[1],'相模大野':[0,1],'海老名':[0],'厚木':[0],'小田原':[2],'中央林間':[0],'湘南台':[0],'藤沢':[1],'大和':[0]}
+def kana(s):
+    """{年:(乗降,乗車)}（小田急分のみ）"""
+    out={}
+    for h,d in wiki(s):
+        cap=h[:h.find('!')]if '!' in h else h
+        combo='乗降・乗車' in h or ('乗降' in h and '乗車' in h)
+        for y,c in d.items():
+            a=out.setdefault(y,[None,None])
+            if combo and s not in BOARD:
+                a[0]=a[0] or (c[0] if c else None);k=3 if '順位' in h else 1
+                a[1]=a[1] or (c[k] if len(c)>k else None)
+            elif '乗降' in h:a[0]=a[0] or (c[0] if c else None)
+            else:
+                v=[c[k] if len(c)>k else None for k in BOARD.get(s,[0])]
+                if all(v):a[1]=a[1] or sum(v)
+    return out
 if __name__=='__main__':
-    res=[]
+    rows=[];wide=[]
     for l,ss in LINES.items():
         for s in ss.split():
-            if s in T:res.append((l,s,'yearbook',T[s]));continue
-            p=f'{W}/{s}.txt'
-            if not os.path.exists(p):print('未取得',s);continue
-            w=wiki(s);print(s,[(h[:0]+str(len(d)),d.get(2001),d.get(2024)) for h,d in w])
-    print({s:len(d) for _,s,_,d in res})
+            if s in T:src='東京都統計年鑑';g=lambda y:(T[s].get(y),'乗降')
+            else:
+                k=kana(s);src='Wikipedia(二次資料)'
+                def g(y,k=k):
+                    a=k.get(y,[None,None]);return (a[0],'乗降') if a[0] else (a[1]*2,'乗車×2推定') if a[1] else (None,'なし')
+            for y in range(2001,2025):
+                v,b=g(y);wide.append((l,s,y,v or '',b,src))
+            (a,ba),(m,_),(z,_)=g(2001),g(2019),g(2024);rows.append((l,s,a,ba,m,z,src))
+    with open(H+'/odakyu_stations_fy2001-2024.csv','w',newline='',encoding='utf-8-sig') as f:
+        w=csv.writer(f);w.writerow(['路線','駅','年度','1日平均乗降人員','数字の種類','出典']);w.writerows(wide)
+    print('2001か2024が無い駅:',[(r[1],r[2],r[5]) for r in rows if not(r[2] and r[5])])
+    ok=[r for r in rows if r[2] and r[5]];print(len(rows),'駅中',len(ok))
+    for t,key in(('人数順',lambda r:r[5]-r[2]),('率順',lambda r:r[5]/r[2])):
+        o=sorted(ok,key=key,reverse=True);print('##',t)
+        for r in o[:16]+o[-14:]:print(r[1],f'{r[2]:,}{"*" if "推定" in r[3] else ""}',f'{r[4]:,}' if r[4] else '-',f'{r[5]:,}',f'{r[5]-r[2]:+,}',f'{(r[5]/r[2]-1)*100:+.1f}%')

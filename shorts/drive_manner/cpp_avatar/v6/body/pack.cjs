@@ -179,15 +179,26 @@ function stand(g) {
         // Share pronation between radius and wrist; retain wrist position
         // and the original timings and arc of the wave.
         const track=k=>take.tracks.find(([n])=>n===side+k)[1]
-        const out={LowerArm:[],Hand:[],ThumbMetacarpal:[],ThumbProximal:[]}
+        const out={UpperArm:[],LowerArm:[],Hand:[],ThumbMetacarpal:[],ThumbProximal:[]}
         for(let i=0;i<=take.frames;i++){
           const read=k=>new T.Quaternion().fromArray(track(k),track(k).length===4?0:4*i)
           const h=read('Hand')
           const f=Math.min(1,Math.abs(h.x)*1.45)
           const twist=new T.Quaternion(h.x,0,0,h.w).normalize()
           const turn=new T.Quaternion().slerp(twist,.55)
-          out.LowerArm.push(...read('LowerArm').multiply(turn).toArray())
-          out.Hand.push(...turn.clone().invert().multiply(h).multiply(q(14*f,0,-2*f)).toArray())
+          const l=read('LowerArm').multiply(turn),u=read('UpperArm')
+          const x=new T.Vector3(1,0,0),v=x.clone().applyQuaternion(l)
+          const angle=Math.acos(Math.min(1,Math.max(-1,v.x)))/deg
+          const axis=x.cross(v).normalize()
+          const amount=Math.max(0,angle-94)
+          const open=amount-21*Math.tanh(amount/21)
+          const old=u.clone().multiply(l)
+          u.multiply(new T.Quaternion().setFromAxisAngle(axis,open*deg*.32))
+          l.premultiply(new T.Quaternion().setFromAxisAngle(axis,-open*deg))
+          const keep=u.clone().multiply(l).invert().multiply(old)
+          out.UpperArm.push(...u.toArray())
+          out.LowerArm.push(...l.toArray())
+          out.Hand.push(...keep.multiply(turn.clone().invert()).multiply(h).multiply(q(14*f,0,-2*f)).toArray())
           out.ThumbMetacarpal.push(...q(-5*f,3.1*f,5*f).toArray())
           out.ThumbProximal.push(...q(0,2*f,1.6*f).toArray())
         }

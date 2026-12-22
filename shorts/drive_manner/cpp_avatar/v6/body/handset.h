@@ -69,6 +69,9 @@ struct Handset {
         }
         double tip=array<double,4>{4.5,5.6,6.8,10.4}[i];
         point.y=(v.z-cz)*1.59+level+arc*(1-sq(1.-min(1.,1.56*t)))-tip*smooth(.59,1.,t);
+        // Leave room for the slightly raised rear camera surround.
+        double offset=9.22+point.z;
+        point.z-=.5*(offset+hypot(offset,.53))*smooth(45.,40.,point.x)*smooth(-1.,-5.,point.z);
         return point;
     }
     V oppose(V v)const{

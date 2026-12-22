@@ -79,7 +79,7 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
     auto calculate=[&](const string &name,const Pose&pose){
         const bool seat=name=="seatDrape";
         vector<V> points(count),original(count);
-        vector<double> mask(count),smoothFactor(count),socket(count);
+        vector<double> mask(count),smoothFactor(count),socket(count),pad(count);
         for(unsigned i=0;i<count;i++){
             auto &a=m.pts[i];
             V v=a.p;
@@ -101,7 +101,8 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                     smoothFactor[i]=.087*mask[i];
                 }else if(t>0&&v.x<0&&name=="spoonHold"){
                     mask[i]=smooth(0.,12.,t);
-                    socket[i]=.65*bell(t,21.5,13.)*smooth(-9.,8.,v.z)+.24*bell(t,72,6.4);
+                    socket[i]=.7*bell(t,21.,15.)*smooth(-10.,5.,v.z)+.24*bell(t,72,6.4);
+                    pad[i]=.16*bell(t,18.,11.)*smooth(-8.,6.,v.z);
                 }else if(active){
                     mask[i]=smooth(-3.,12.,t);
                     if(name=="wheelGrip"){
@@ -109,8 +110,10 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                         socket[i]=.467*bell(t,36.,8.3)*bell(v.y,236.,7.4)*bell(v.z,6.,8.1);
                         smoothFactor[i]=(.29*bell(t,-1,24)+.18*bell(t,44,14))*mask[i];
                     }else if(seat){
-                        socket[i]=.59*bell(t,36.,10.6)*bell(v.z,7.4,10.)*bell(v.y,237.,11.);
-                        socket[i]+=.34*bell(t,11.,9.2)*smooth(-10.,1.,v.z);
+                        socket[i]=.63*bell(t,34.,14.7)*bell(v.z,7.4,13.)*bell(v.y,237.,12.);
+                        socket[i]+=.36*bell(t,11.,9.2)*smooth(-10.,1.,v.z);
+                        pad[i]=.64*bell(t,34.,12.5)*bell(v.z,7.4,12.)*bell(v.y,237.,12.);
+                        pad[i]+=.27*bell(t,51.,6.8)*smooth(228.,232.,v.y);
                         double thumb=smooth(.03,.69,c.fingerWeight)*(c.digit==4?1.:0.);
                         smoothFactor[i]=(.49*thumb*bell(t,25,13)+.31*bell(t,12.,13.))*mask[i];
                     }
@@ -121,6 +124,7 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
         if(id==8){
             graph.relax(points,smoothFactor,3);
             graph.relax(points,socket,14);
+            graph.relax(points,pad,15);
         }
         if(id==8&&seat)for(unsigned i=0;i<count;i++)if(smoothFactor[i]>.01||socket[i]>.015){
             // Tangential relaxation can shorten a chord through the casing.

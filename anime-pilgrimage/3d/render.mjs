@@ -43,7 +43,7 @@ if (process.argv[2] === 'model') {
   await browser.close(); server.close(); process.exit(0);
 }
 const SCALE = process.env.SCALE || '1';
-await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&shutter=${process.argv[2] === 'frames' ? 0.5 / Number(process.argv[5]) : 0}`);
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
 const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }

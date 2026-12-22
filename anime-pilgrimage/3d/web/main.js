@@ -384,8 +384,7 @@ function buildTrack() {
 const detail = [];                     // small objects: only drawn when the camera is close
 function buildModels(sites) {
   const g = sites.find(s => s.key === 'gym');
-  let base = 0; const pts = [[0, 0], [30, -25], [-27, 20], [-3, 90], [50, 68]];
-  for (const [x, z] of pts) base += groundHeight(g.x + x, g.z + z) / pts.length;
+  const base = 34.35;                  // metres above sea level of the gym model's y = 0: the datum its measured roof heights were fitted to
   const gym = buildGym(); adopt(gym);
   const GYM = { roof: { roughness: 0.38, metalness: 0.35 }, glass: slots.glass, wall: { roughness: 0.85 }, frame: slots.frame };
   gym.traverse(m => { if (m.isMesh) m.material = patch(std({ vertexColors: true, ...(GYM[m.userData.slot] || GYM.roof) }), { vary: m.userData.slot === 'roof' }); }); gym.position.set(g.x, base, g.z); scene.add(gym);

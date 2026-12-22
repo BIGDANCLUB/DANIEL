@@ -119,6 +119,9 @@ def edges(w,p):
 
 def foundation(w,top,bottom):
     v,f=pattern(w)
+    if w.name=="mike":
+        import physique
+        physique.sculpt(v);physique.shirt(v)
     x,y,z=v.T
     n=normals(v,f)
     cuff,neck=edges(w,v)
@@ -136,6 +139,7 @@ def foundation(w,top,bottom):
         disp+=.52*gauss((z-111)/2.1)+(.24*np.sin(2*z-.55*r)+.17*np.sin(1.32*z+.83*r))*gauss((z-116)/8)
         disp+=.28*np.sin(1.62*z-.49*r)*gauss((r-16)/5)*gauss((z-125)/12)
     disp+=.21*np.sin(cuff*2.27-.57*y)*gauss((cuff+2.35)/3)
+    if w.name=="mike":disp+=physique.tension(v)
     if not w.main:disp+=.78
     p=v+n*disp[:,None]
     p+=n*(.30*gauss((cuff+1.4)/.73)+.23*gauss((neck-1.31)/.65))[:,None]
@@ -159,6 +163,8 @@ def foundation(w,top,bottom):
     disp=.36+.52*gauss((z-52)/10)+1.45*smooth((36-z)/15)
     disp+=fold*(gauss((z-54)/8)+gauss((z-22)/8)+.52*gauss((z-91)/6))
     disp+=.23*np.sin(1.93*z+.32*x+.37*y)*gauss((z-93)/6)
+    if w.name=="mike":
+        disp+=fold*(1.15*gauss((z-52)/7.22)*smooth((y+4)/4)+.92*gauss((z-23)/6.31))
     if not w.main:disp+=.97
     p=v+n*disp[:,None]
     pants,back=shell(w,'Denim' if w.main else 'Trousers',p,f,d,bottom,.18)

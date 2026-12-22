@@ -60,7 +60,7 @@ def boots(w,leather,metal):
 
 def outfit(w):
     olive=textile('Olive jersey','504b36')
-    denim=textile('Indigo','242c46')
+    denim=textile('Indigo','141e34')
     leather=mat('Walnut','56382b',.51,bump=.42)
     metal=mat('Pewter','a09a8f',.36,.73)
     thread=mat('Topstitch','a67745',.71)

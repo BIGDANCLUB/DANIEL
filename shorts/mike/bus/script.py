@@ -78,6 +78,7 @@ CUTS = [
     ("inside", 4, "when"),
     ("roll", 4, "on a wet"),
     ("engine", 4, "down"),
+    ("wreck", 4, "of the engine"),
     ("fall", 5, "he punches"),
     ("door", 5, "he crawls"),
     ("fumes", 5, "so"),
@@ -126,8 +127,9 @@ def load():
     starts[0] = 0
     # The passenger clears the hatch on the stressed word, before the window cue.
     starts[CUTS.index(("escape", 10, "push"))] -= EXIT_PAUSE
-    for i, lead in enumerate((0.895, 0.49, 0.166)):
+    for i, lead in enumerate((0.895, 0.548, 0.126)):
         starts[-6 + i] -= lead * GAPS[11]
+    starts[-5] = starts[-4] - 1.5  # reaction leads the run by one breath
     SHOTS = {nm: (a, b) for (nm, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0
 

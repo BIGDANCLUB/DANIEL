@@ -4,7 +4,7 @@ from set_bus import *
 from acting import *
 
 
-def light_street():
+def light_street(n):
     for x, y, c in [
         (-7, 3, "ffae43"),
         (7, 8, "38dfff"),
@@ -13,6 +13,8 @@ def light_street():
         (-6, 18, "ffa76a"),
     ]:
         lamp((x, y, 4), 1520, c, 3, (0, y - 1, 1))
+        if n == "wreck" and x > 0 and y > 0:
+            continue
         o = obj(None, (x, y, 3.8))
         o.rotation_euler.z = -math.copysign(1.17, x)
         box((0, 0, 0), (3.6, 0.19, 1.21), seal, 0.077, o)
@@ -22,7 +24,7 @@ def light_street():
             for i in (-1, 1):
                 box(
                     (k * 0.632, -0.109, 0.187 * i), (0.47, 0.03, 0.142), led(c, 4), 0.011, o
-                ).rotation_euler.y = 0.64 * i
+                ).rotation_euler.y = (0.64 * i)
         rod((0, 0, -3.81), (0, 0, -0.4), 0.063, chrome(), o)
     lamp((1.6, 8, 7.4), 3890, "9feaff", 4, (0, 0, 1.63))
     lamp((-1, -8, 6.2), 2460, "9bd5ff", 5, (0, -2, 0.61))
@@ -115,8 +117,10 @@ def skid(n, bus, axles, fire):
                 -8 + 10 * f,
                 shake,
             )
-        if n == "engine":
-            f = clamp((t - SHOTS[n][0]) / (stop - SHOTS[n][0]))
+        if n in ("engine", "wreck"):
+            f = clamp((t - SHOTS["engine"][0]) / (stop - SHOTS["engine"][0]))
+            partway = u
+            u = (t - SHOTS["engine"][0]) / (SHOTS["wreck"][1] - SHOTS["engine"][0])
             y = 8.1 * (1 - f) ** 2
             x = -0.65 * (1 - f)
             yaw = -0.076 * sin(f * pi)
@@ -134,14 +138,24 @@ def skid(n, bus, axles, fire):
                 7 - 9 * u,
                 0.004 + 0.026 * (1 - f),
             )
+            if n == "wreck":
+                cam(
+                    (11.52 + 1.32 * partway, 16.49 + 0.9 * partway, 2.98 + 1.74 * partway),
+                    (-1.69, 1.11, 2.51),
+                    31,
+                    0,
+                    0.002,
+                )
             for fn in fire:
-                fn(t, 0.004 + smooth(t, stop - 0.25, stop + 1.18))
+                fn(t, 0.004 + smooth(t, stop - 0.25, stop + 0.72))
         bus.location = (x, y, abs(sin(angle)) * 1.364 - compress)
         bus.rotation_euler = (0, -angle, yaw)
         axles.location.z = compress
+        if n in ("curve", "wheel"):
+            track_lenses(n, bus)
         for wheel in axles.children:
             if wheel.type == "EMPTY":
-                wheel.rotation_euler.x = -0.94 * y
+                wheel.rotation_euler.x = -y / 0.536 if spray else -0.94 * y
         for o, seed, dy, v in drops:
             if spray:
                 age = (0.61 * seed + t) % 0.535
@@ -161,6 +175,8 @@ def skid(n, bus, axles, fire):
 
 def assist(n, people, fire):
     m, w, *extra = people
+    wrap = coat_motion(w)
+    balance_olive(m)
 
     def move(t, u, n):
         for fn in fire:
@@ -184,9 +200,23 @@ def assist(n, people, fire):
             absolute(
                 r,
                 "Head",
-                xyz(13 + j * 6, (-1) ** j * 9, 34 - 41 * smooth(u, 0.08, 0.73) if not j else -14),
+                xyz(
+                    13 + j * 6,
+                    (-1) ** j * 9,
+                    (35 + 17 * smooth(u, 0.03, 0.56) - 8 * smooth(u, 0.72, 1)) if not j else -14,
+                ),
             )
-            face(r, t, Focus=0.72, Pain=0.25 + j * 0.23, down=6)
+            face(
+                r,
+                t,
+                look=11 if not j else 0,
+                Focus=0.23,
+                Pain=0.136 + j * 0.23,
+                Relief=0.31,
+                down=8,
+                OpenMouth=0.036,
+            )
+        wrap(t)
         update()
         arm = joint(w, "LeftArm")
         reach(
@@ -227,3 +257,60 @@ def assist(n, people, fire):
             )
 
     return move
+
+
+def track_lenses(n, bus):
+    """Screen space on the spinning plane and headlight beams, before postprocessing."""
+    from bpy_extras.object_utils import world_to_camera_view
+
+    update()
+    sc = bpy.context.scene
+
+    def proj(q):
+        p = world_to_camera_view(sc, sc.camera, bus.matrix_world @ V(q))
+        return (p.x, 1 - p.y)
+
+    if n == "curve":
+        values = [[proj((s * 0.96, -5.8, 0.875)), proj((s * 1.38, -8.48, 0.494))] for s in (-1, 1)]
+    else:
+        z = next(i for i in bus.children if i.type == "EMPTY" and len(i.children) > 9).location.z
+        values = [
+            [
+                proj((1.377, h + y * 0.541, z + 0.539 + x * 0.541))
+                for x, y in [(-1, -1), (-1, 1), (1, 1), (1, -1)]
+            ]
+            for h in (3.01, 4.16)
+        ]
+    dest = W / "tracking"
+    dest.mkdir(exist_ok=True)
+    (dest / f"{n}_{round(state.t*100000)}.json").write_text(json.dumps(values))
+
+
+def coat_motion(w):
+    """Flare the jacket below the waist and follow each thigh around the step."""
+    cloth = part(w, "Coat skirts")
+    if not cloth.data.shape_keys:
+        cloth.shape_key_add(name="Basis")
+    k = cloth.shape_key_add(name="Swing", from_mix=False)
+    k.value = 1
+    p = np.empty((len(k.data), 3), "f")
+    k.data.foreach_get("co", p.ravel())
+    low = p[:, 2].min()
+    h = w.data.bones["Hips"].head_local.z
+    hem = np.clip((h + 0.065 - p[:, 2]) / (h + 0.065 - low), 0, 1)
+    left = np.clip(0.5 + p[:, 0] / 0.137, 0, 1)
+
+    def wrap(t):
+        swing = []
+        for side, _ in sides:
+            delta = position(w, side + "Leg") - position(w, side + "UpLeg")
+            swing.append(min(0.21, max(-0.21, delta.y * 0.69)))
+        v = p.copy()
+        v[:, 2] -= 0.061 * hem
+        v[:, 0] *= 1 + 0.057 * hem
+        v[:, 1] += hem * ((p[:, 1] + 0.04) * 0.42 - 0.021 + left * swing[0] + (1 - left) * swing[1])
+        v[:, 1] += 0.009 * np.cos(55 * p[:, 0] + 6 * t) * hem
+        k.data.foreach_set("co", v.ravel())
+        cloth.data.update()
+
+    return wrap

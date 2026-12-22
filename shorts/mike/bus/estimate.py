@@ -1,109 +1,119 @@
-"""Build the review note from measured Cycles wall times and the decoded edit."""
+"""Report measured render costs and temporal checks for the third lighting review."""
 
-from script import *
-import math
-
-
-def read_costs():
-    results = {}
-    for line in (W / "cost2.tsv").read_text().splitlines():
-        name, threads, spp, depth, render, total, first = line.split()
-        results[name] = (int(threads), int(spp), int(depth), float(render), float(total), float(first))
-    return results
+from reel import *
+import numpy as np
 
 
 def runtime(seconds):
     minutes = round(seconds / 60)
-    return f"{minutes // 60}時間{minutes % 60:02d}分"
+    return f"{minutes//60}時間{minutes%60:02d}分"
+
+
+def costs():
+    old = {}
+    for row in (W / "cost2.tsv").read_text().splitlines():
+        n, threads, spp, b, render, dt, elapsed = row.split()
+        old[n] = (int(threads), int(spp), int(b), float(dt), float(elapsed))
+    result = {}
+    for row in (W / "cost3.tsv").read_text().splitlines():
+        n, k, threads, spp, b, render, dt, elapsed = row.split()
+        result.setdefault(n, {})[int(k)] = (int(threads), int(spp), int(b), float(dt), float(elapsed))
+    return old, result
 
 
 def report():
-    costs = read_costs()
-    assert costs.keys() == SHOTS.keys()
-    fps = 24
-    count = math.ceil(END * fps)
-    unique = math.ceil(ROWS[-1][-1][-1] * fps) + 1
-    audio = json.loads((W / "audio2_measurement.json").read_text())
+    old, result = costs()
+    timing = []
+    motion = []
+    drawing = setup = 0
+    count = math.ceil(END * FPS)
+    for i, (n, (a, b)) in enumerate(SHOTS.items(), 1):
+        frames = math.ceil(b * FPS) - math.ceil(a * FPS)
+        changed = n in CHANGED
+        logs = list(result[n].values()) if changed else [old[n]]
+        if changed:
+            keys, run = indices(n)
+            assert all(k in result[n] for k in keys + run)
+            if n == "hug":
+                assert len(logs) == frames
+        assert all(th == 4 and s in (6, 8) and depth == 3 for th, s, depth, _, _ in logs)
+        seconds = np.mean([dt for *_, dt, wall in logs])
+        setup += min(wall - dt for *_, dt, wall in logs)
+        drawing += seconds * frames
+        timing.append(
+            f"|{i:02} {n}|{frames}|{len(logs) if changed else '第2稿'}|{logs[0][1]}|{seconds:.2f}|{seconds*frames/60:.1f}|"
+        )
+    temporal = 0
+    for n in SERIES:
+        j = json.loads((DIR / "compare" / (n + ".json")).read_text())
+        a, b = SHOTS[n]
+        x = np.array(j["stats"])
+        assert x.shape == (5, 9) and np.isfinite(x).all()
+        temporal += j["seconds"] / 6 * (math.ceil(b * FPS) - math.ceil(a * FPS))
+        valid, before, fine, lo, p95, after, fine2, lo2, q95 = x.mean(0)
+        motion.append(
+            f'|{n}|{j["frames"][0]}–{j["frames"][-1]}|{valid:.0%}|{before:.2f} → {after:.2f}|{fine:.2f} → {fine2:.2f}|{lo:.2f} → {lo2:.2f}|{p95:.2f} → {q95:.2f}|'
+        )
+    total = (drawing + setup + temporal) * 1.15
+    poses = json.loads((DIR / "hug3.json").read_text())
+    prev = (W / "PLAN_v2.md").read_text()
+    rec = prev[prev.index("リポジトリ直下で実行") : prev.index("`python -B shorts/mike/bus/draft.py`")]
+    note = f"""# BUS-001　第3稿の画質・動きの確認
 
-    def calc(factor, save_hold=True):
-        table = []
-        time = load = 0
-        for i, (name, (a, b)) in enumerate(SHOTS.items(), 1):
-            threads, spp, depth, dt, wall, first = costs[name]
-            frames = math.ceil(b * fps) - math.ceil(a * fps)
-            if save_hold and name == "hug":
-                frames -= count - unique
-            cost = dt / (factor if threads == 2 else 1) + wall - dt
-            load += first - wall
-            time += cost * frames
-            table.append(
-                f"|{i:02d} {name}|{b - a:.2f}|{frames}|{threads}|{spp}|{depth}|{dt:.2f}|{wall:.2f}|{cost * frames / 60:.1f}|"
-            )
-        return time, load, "\n".join(table)
+**仮尺{END:.3f}秒、{len(SHOTS)}カット。** 第2稿の映像と計測記録はそのまま残した。初回の炎・煙の比較は `PLAN_v1.md`、第2稿の計測表は `PLAN_v2.md`。本編の音声リクエスト、全編の本番描画は未実施。
 
-    time, load, table = calc(1.7)
-    slow = calc(1.45)[0]
-    nosave = calc(1.7, False)[0]
-    old = (W / "PLAN_v1.md").read_text()
-    gas = old[old.index("## 炎と煙") : old.index("## 仮編集")]
-    recording = old[old.index("リポジトリ直下で実行") : old.index("下書きを更新する場合")]
-    total = (time + load) * 1.15
-    actual = sum(record[0] == 4 for record in costs.values())
-    extrapolation = (
-        f"全{actual}カットを4スレッドで測り、1コマの更新込み時間を描画枚数で加重平均した。初回読込とシーン構築は各カット1回、合計{load:.1f}秒を別計上した。15%の予備は合成・保存・エンコードと負荷の変動に充てる。連続描画が各見本より一律10%遅い場合は、さらに予備を含めて{runtime((time * 1.10 + load) * 1.15)}になる。"
-        if actual == len(SHOTS)
-        else f"4スレッドで計測した{actual}カットは実測値を使った。残る{len(SHOTS) - actual}カットは2スレッドの計測で、描画だけ1.70倍の高速化を仮定した。動きの更新時間をそのまま加え、描画枚数で加重平均した。初回読込とシーン構築は各カット1回、合計{load:.1f}秒を別計上した。15%の予備は合成・保存・エンコードと負荷変動のために取った。速度比1.45倍なら予備込みで{runtime((slow + load) * 1.15)}を見込む。"
-    )
-    note = f"""# BUS-001　改訂下書きと本番時間の見積もり
+## 見本
 
-**{len(SHOTS)}カット、仮尺{END:.3f}秒。** まだ本番の連続描画と本録音は開始していない。初版の見積もりと試験記録は `PLAN_v1.md` に保存した。
+- `look3_カット名_01.jpg`、`02`、`03` は先頭・中央・末尾の実コマ。全{len(CHANGED)}カット、{3*len(CHANGED)}枚。720×1280で描画し、色調整と効果を加えて1080×1920へLanczos拡大。個別見本は字幕なし。`contact3.jpg` は仮字幕と札を入れた一覧で、横に3コマずつ時系列に並ぶ。
+- `gesture3.jpg` はハッチを回して押す、左右の足を順に移してから手を掛け替える、せき込んで身をかがめる動きの追加9枚。
+- `hug3.mp4` は寄りの全{len(poses)+1}コマ、24 fps、字幕・音声なし。1コマずつ描画した。完成ファイルもデコードして全隣接対に変化があることを確認した。最終行の発話後も同じコマの複製はない。
+- `review3/カット名/コマ番号.jpg` がCycles直後の画像。`review3/compare/カット名_pairs.jpg` は6コマの比較で上段が処理前、下段が処理後。比較は両段に同じ雨や火花を合成している。処理後の6枚も同じフォルダに保存。実測値は `cost3.tsv` と `review3/compare/カット名.json`。
 
-## 本番を24 fpsで描いた場合
+## 24 fpsでのちらつき検査
 
-4スレッドでの加重平均は **{time / unique:.2f}秒／描画コマ**。描画と動きの更新で **{runtime(time)}**、シーン準備と15%の予備を含めて **{runtime(total)}** を見込む。8時間枠に対する試算上の余裕は{(28800 - total) / 60:.0f}分。
+指定の2区間を10カットに分け、各カットで連続した6コマをカット境界を越えずに検査した。フレーム番号は冒頭を0とする。間隔は1/24秒。Cycles CPU、4スレッド、最大反射3回、固定6または8サンプル、AgX、OpenImageDenoise。乱数のシードは固定。顔や髪の寄りは8サンプル。背景の電飾は外し、街灯と向かいの家の窓を光源として配置した。
 
-- 仮尺を切り上げて{count:,}コマ。カメラは移動中の毎コマ更新する。最後は映像を1.875秒静止させるため、最後の姿勢を1枚描いて{count - unique}コマ分を複製する。描画対象は{unique:,}コマ。最後まで重複描画した場合は描画だけで{runtime(nosave)}。
-- 指定の平均16秒で{count:,}コマをすべて描くと{runtime(count * 16)}かかる。8時間を守るには、静止を除いた{unique:,}コマで平均{28800 / unique:.2f}秒以内、準備と15%の予備まで含めると平均{(28800 / 1.15 - load) / unique:.2f}秒以内が目安となる。
-- {extrapolation}
-- 並走する人物作業の負荷、構図、髪の量、モデル更新で時間は変わる。録音後の確定尺で再計算し、本番前には特に顔と髪の寄りで数コマ続けて確認する。余裕が足りなければ8サンプルの寄りを6で再測定する。JPEG品質96でカットごとに書き出し、動画にまとめて確認する。
+前後各1枚の画素を、双方向のオプティカルフローで中央の画素に合わせる。往復の位置誤差が大きい所、色が変わった所、隠れた所では混合を弱める。最大の重みは中央1に対して隣は各0.79。毎コマ元の画像から計算し、結果を次のコマへ戻さない。雨、火花、文字はその後で描く。カットをまたいだ混合はしない。先頭と末尾は片側だけで処理する。
 
-## 描画と見本
+表は同じ位置を追跡できた領域（信頼度0.36超）での輝度差の絶対値を0〜255で示す。5組の平均。細部は差分から標準偏差2.25画素のぼかしを引いた成分、低周波はぼかした成分。数値には、実際の光の変化と位置合わせの残差も含む。照明の明滅を含めた全画面の均一さを求める試験ではない。
 
-Cycles CPU、720×1280。6〜8サンプル、最大反射3回。人物には軽量髪を使い、AgXとOpenImageDenoiseで仕上げる。屋内と路面の大半は直接光と鏡面反射中心で、玄関とサーカスは拡散反射を1回まで計算。図は法線を使う簡易照明と8サンプルの輪郭処理で、ノイズ除去なし。にじみの範囲を高輝度部に限定し、黒レベルと細部を調整してLanczosで1080×1920へ拡大した。
+|画|連続コマ|追跡範囲|平均差 前→後|細部 前→後|低周波 前→後|95百分位 前→後|
+|---|---:|---:|---:|---:|---:|---:|
+{chr(10).join(motion)}
 
-`look2_カット名.jpg` が各カットの見本。図には説明を入れた。`contact2.jpg` は字幕・札入りの時系列一覧。原寸の描画結果は `stills2/`、計測は `cost2.tsv` のカットごとの最終行。表の「描画」は保存込み、「更新込」は動きも含む秒数で、いずれも実測。最後の列は4スレッドでカット全体に要する見込み時間（分）。
+{(DIR/"observations.md").read_text().strip()}
 
-|番号とカット|尺（秒）|描画枚数|実測スレッド|サンプル|最大反射|描画|更新込|見込み分|
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-{table}
+## 本番の所要時間
 
-## 演出と仮時刻
+全{count:,}コマを毎秒24コマで計算。静止の節約は計上していない。**描画と動きの更新で平均{drawing/count:.2f}秒／コマ、計{runtime(drawing)}**。初期化{setup:.0f}秒、見せ場の時間方向の処理約{temporal/60:.1f}分に、負荷変動・仕上げ・符号化の余裕15%を加えて **{runtime(total)}**。8時間枠との差は{(28800-total)/60:.0f}分。描画だけが一律10%遅くなると予備込み{runtime(total+drawing*.115)}。上限を守る目安は平均{(28800/1.15-setup-temporal)/count:.2f}秒／コマ。実声に差し替えたときは確定尺と各カットの枚数で再計算する。
 
-- 保存済みCharon試し録音は15語、{15 / DATA["reference_wps"]:.2f}秒、{DATA["reference_wps"]:.3f}語／秒。13段落289語から仮時刻を作り、最終段落の読みを0.65秒長くした。字幕は117組。カットと動きの起点を段落番号と語句で指定し、各カット内の進行率で追従させた。
-- 横転は{SHOTS["curve"][0]:.2f}〜{SHOTS["engine"][1]:.2f}秒。低い正面、後輪、車内、路面からの横転、横滑りから停止と発火までの5カット。接地は「slams」。第4段落の「side」と「Flames」の間に{SLIDE_PAUSE:.3f}秒の無音区間を声のトラックに挿入し、効果音を残す。煙と炎は車体後方から始まる。
-- 第10段落の「and」と「push」の間に段落末から{EXIT_PAUSE:.2f}秒を移した。肩でハッチを押し開け、緑のコートの女性が外へ降りたところに「push」が重なる。「If it's jammed」の頭で非常窓に切り替える。路肩は支え合う近景、引き、手の電話の順。
-- 帰宅は{SHOTS["porch"][0]:.2f}秒からの{END - SHOTS["porch"][0]:.2f}秒。足元から顔、Emilyの表情、横移動、抱きとめて持ち上げる回り込み、水平の寄り。声の前に和音を変え、閉眼後の静止を残した。新版のEmilyでは `JoyTears` を上げて目を開き、その後 `Smile` へ移行する。旧版では利用可能なキーだけを使う。
-- 車体前方は−Y、乗り口側は−X。Y軸回り−90度で右側を下に倒す。モデルはカット構築ごとにファイルから読み、差し替え中の読込失敗は待って再試行。手指、腕、足は骨の長さで解き、腰、胸、視線、まばたき、呼吸は位相をずらす。指と小道具の接触は目標点への位置合わせであり、服や指の衝突計算は行っていない。モデルの差し替え後は寄りで再確認する。
+変更した画は第3稿で実測した各コマの平均。ほかは第2稿の同設定での実測を再利用。シーンの準備はカットごとに1回とし、列の秒数には動作更新とJPEG保存を含めた。予算は実測に基づく推定。マシン負荷とカメラ位置で実時間は変わる。
 
-{gas}
-## 下書きの確認
+|カット|本番枚数|計測枚数または出典|サンプル|秒／枚|描画分|
+|---|---:|---:|---:|---:|---:|
+{chr(10).join(timing)}
 
-`animatic2.mp4` は360×640、8 fps、{math.ceil(END * 8)}コマ、{math.ceil(END * 8) / 8:.3f}秒。ステレオAAC、48 kHz。BGMと効果音は合成、本編の声は無音。AAC化後は **{audio["input_i"]} LUFS、{audio["input_tp"]} dBTP**（`audio2_measurement.json`）。実声を入れたときは再測定する。
+## 編集とモデル
 
-秒ごとの一覧は完成動画をデコードした `animatic2_sheet_01.jpg` から `04.jpg`。0秒から78秒まで。下書きはCycles 1サンプルを基本に、人物等に簡易照明を使う。髪や反射の粒、布の細部、炎の照り返しは見本で確認できる。終止の静止には今回の抱擁の見本を縮小して使った。素材と出どころは `shorts/mike/bus/ASSETS.md` に記載した。
+- 13段落289語の仮時刻を引き続き使用。横転と着地は承認時の時刻を維持し、「of the engine」で後部から車体全体へ切り替える。発火は先細りの21本の噴流を異なる位相で重ね、煙の幅を上ほど広げる。回転ぶれは車軸の向きに合わせた投影面で計算した。
+- 手の接触、踏み替え、すそや髪の流れは骨と形状の制御による近似。人物は各カットの構築時に読み込み、シーン内のシャツのRipをゼロにして下地も隠す。すすと汗はそのまま。元の人物ファイルに書き込まない。
+- 帰宅は{END-SHOTS["porch"][0]:.2f}秒。Emilyの反応は1.50秒。JoyTearsは0から0.8、まばたき1回、笑顔へ移行。3歩の接地に足音を同期する設定。抱き上げ後はMikeが息を吐き、Emilyがほおを寄せて指を曲げる。カメラは最後まで水平にゆっくり近づく。
 
-## 差し替えと再生成
+## 再生成
 
-{recording}
-`python -B shorts/mike/bus/draft.py` で音声・時刻・モデルの変更後に全カットの下書きを作り直せる。入力が同じときだけ `--resume` で再開可能。見本と静止画まで更新する場合は次の順に実行する。
+次は現在の時刻・モデルでの再生成例。入力を変えたときは古い途中結果を使わない。見せ場で連続描画を仕上げるときは `stability.stream` にカットごとの画像列を渡す。`hug3.py` が実装例。
 
 ```sh
-python -B shorts/mike/bus/film.py look all
-python -B shorts/mike/bus/edit.py --hold looks assemble sheets
-python -B shorts/mike/bus/estimate.py
+cd shorts/mike/bus
+python -B reel.py --whole $(python -B -c 'from reel import CHANGED; print(*CHANGED)')
+python -B finish3.py
+python -B hug3.py
+python -B estimate.py
 ```
 
-初版と今回のファイル名を分けた。今回の確認の印は `animatic2.flag`。本番の開始は別の指示を待つ。
+## 録音の準備
+
+{rec.strip()}
 """
     (W / "PLAN.md").write_text(note)
 

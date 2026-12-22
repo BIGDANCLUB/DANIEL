@@ -1,9 +1,9 @@
 from stage import *
 
-FRAMES = W / "raw2"
+FRAMES = W / "raw3"
 FRAMES.mkdir(exist_ok=True)
 FPS = 8
-STILLS = W / "stills2"
+STILLS = W / "stills3"
 STILLS.mkdir(exist_ok=True)
 LOOK = dict.fromkeys(SHOTS, 0.52)
 LOOK.update(
@@ -15,7 +15,8 @@ LOOK.update(
     wheel=0.63,
     inside=0.4,
     roll=0.78,
-    engine=0.83,
+    engine=0.923,
+    wreck=0.52,
     hero=0.69,
     fasten=0.666,
     brace=0.93,
@@ -46,7 +47,7 @@ def build(n):
 
 def draw(n, mode, values=None):
     a, b = SHOTS[n]
-    full = mode == "look"
+    full = mode in ("look", "test", "review")
     if (
         mode == "draft"
         and "--resume" in sys.argv
@@ -55,7 +56,7 @@ def draw(n, mode, values=None):
         )
     ):
         return
-    if full and "--resume" in sys.argv and (STILLS / f"look2_{n}.jpg").exists():
+    if mode == "look" and "--resume" in sys.argv and (STILLS / f"single3_{n}.jpg").exists():
         return
     start = time.perf_counter()
     s = reset(full)
@@ -70,6 +71,7 @@ def draw(n, mode, values=None):
         "roll",
         "verge",
         "engine",
+        "wreck",
         "hug",
         "porch",
         "glasses",
@@ -91,26 +93,28 @@ def draw(n, mode, values=None):
         s.cycles.sample_clamp_indirect = 4.0
     if full and n in ("hug", "react", "hero"):
         s.cycles.samples = 8
-    if mode == "draft":
+    if mode == "review":
+        frames = values
+    elif mode == "test":
+        s.render.resolution_percentage = 48
+        s.cycles.samples = 3
+        frames = values
+    elif mode == "draft":
         frames = [
             (k / FPS, FRAMES / f"{k:04}.jpg") for k in range(math.ceil(a * FPS), math.ceil(b * FPS))
         ]
     else:
         frames = [
-            (mix(a, b, u), (STILLS / f"look2_{n}.jpg" if full else W / f"probe_{n}_{int(100 * u)}.jpg"))
+            (
+                mix(a, b, u),
+                (STILLS / f"single3_{n}.jpg" if full else W / f"probe_{n}_{int(100 * u)}.jpg"),
+            )
             for u in (values or [LOOK.get(n, 0.52)])
         ]
-    frozen = None
     for t, path in frames:
-        if mode == "draft" and "--resume" in sys.argv and path.exists():
+        if "--resume" in sys.argv and path.exists():
             continue
         tick = time.perf_counter()
-        if n == "hug" and t >= ROWS[-1][-1][-1]:
-            if mode == "draft" and frozen:
-                path.write_bytes(frozen.read_bytes())
-                continue
-            frozen = path
-            t = ROWS[-1][-1][-1]
         if s.render.threads == 4 and not (W.parent / "models/done.flag").is_file():
             s.render.threads = 2
         state.t = t
@@ -125,8 +129,21 @@ def draw(n, mode, values=None):
             round(time.perf_counter() - start, 3),
             flush=True,
         )
-        if full:
-            with (W / "cost2.tsv").open("a") as f:
+        if mode == "review":
+            with (W / "cost3.tsv").open("a") as f:
+                print(
+                    n,
+                    path.stem,
+                    s.render.threads,
+                    s.cycles.samples,
+                    s.cycles.max_bounces,
+                    dt,
+                    time.perf_counter() - tick,
+                    time.perf_counter() - start,
+                    file=f,
+                )
+        elif mode == "look":
+            with (W / "single3.tsv").open("a") as f:
                 print(
                     n,
                     s.render.threads,

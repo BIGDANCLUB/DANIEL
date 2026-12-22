@@ -33,7 +33,7 @@ def field(t, smoke=False, n=256, detail=6):
     return out
 
 
-def layer(p, w, h, smoke=False, par=None, angle=0, seed=0, detail=6):
+def layer(p, w, h, smoke=False, par=None, angle=0, seed=0, detail=6, jets=False):
     n = 256 if state.full else 128
     im = bpy.data.images.new("gas", n, 2 * n, alpha=True, float_buffer=True)
     im.colorspace_settings.name = "Non-Color"
@@ -64,7 +64,7 @@ def layer(p, w, h, smoke=False, par=None, angle=0, seed=0, detail=6):
     o.visible_diffuse = False
 
     def step(t):
-        a = field(t + seed, smoke, n, detail)
+        a = rising(t + seed, smoke, n) if jets else field(t + seed, smoke, n, detail)
         im.pixels.foreach_set(a.ravel())
         im.update()
 
@@ -84,3 +84,80 @@ if __name__ == "__main__":
             for o, f in ls:
                 f(i * 0.12)
             print("test", deep, render(W / f"test{int(deep)}{i}.jpg"), flush=True)
+
+
+def rising(t, smoke, n):
+    """Exterior flame jets, each with its own height, shear and narrowing tips."""
+    y, x = np.mgrid[0 : 2 * n, 0:n].astype("f") / n
+    x = x * 2 - 1
+    rng = np.random.default_rng(1573)
+    out = np.ones((*x.shape, 4), "f")
+
+    def noise(scale, rate):
+        a = rng.standard_normal((128, 128), dtype="f")
+        return cv2.remap(
+            a,
+            x * scale + 45,
+            (y - rate * t) * scale * 0.84 + 50,
+            cv2.INTER_LINEAR,
+            borderMode=cv2.BORDER_WRAP,
+        )
+
+    if smoke:
+        f = (
+            0.49 * noise(5, 0.51)
+            + 0.28 * noise(12, 0.54)
+            + 0.16 * noise(24, 0.61)
+            + 0.07 * noise(57, 0.67)
+        )
+        width = 0.17 + 0.37 * y
+        mass = 0.87 - abs(x + 0.095 * y + 0.063 * f) / width + 0.33 * f
+        opacity = np.clip(mass * 2.25, 0, 1) * np.clip(y * 6, 0, 1) * np.clip((2 - y) * 2.67, 0, 1)
+        light = np.array((0.005, 0.007, 0.009)) + np.clip(0.57 + 0.45 * f, 0, 1)[
+            ..., None
+        ] ** 2 * np.array([0.025, 0.033, 0.042])
+        out[:, :, :3] = light + np.exp(-y[..., None] * 7) * [0.41, 0.072, 0.009]
+        out[:, :, 3] = opacity * np.clip((1 - abs(x)) * 11, 0, 1)
+        return out
+    v = (
+        noise(13, 1.38) * 0.57
+        + noise(29, 1.72) * 0.33
+        + noise(64, 1.84) * 0.15
+        + noise(136, 2.2) * 0.085
+    )
+    heat = np.zeros_like(x)
+    # Small overlapping jets without closed isotherms across the plume.
+    for j in range(21):
+        origin = -0.865 + 0.086 * j
+        phase = rng.uniform(-3.14, 3.14)
+        col = int((origin + 1) * 0.5 * n)
+        region = np.s_[:, max(0, col - n // 6) : col + n // 6]
+        xx = x[region]
+        yy = y[region]
+        high = (1 - 0.48 * abs(origin)) * (
+            1.28
+            + 0.32 * sin(7 * t + phase * 9)
+            + 0.24 * cos(11 * t + phase)
+            + 0.155 * sin(13 * t + 3 * j)
+        )
+        level = yy / high
+        centre = (
+            origin
+            + yy
+            * (
+                0.054 * np.sin(yy * 6 - 6 * t + phase)
+                + 0.052 * np.sin(yy * 9 - 9 * t + 4 * phase)
+                - 0.049
+            )
+            + v[region] * 0.019
+        )
+        width = np.maximum(0.003, (0.122 + 0.04 * sin(j * 2)) * (1 - level) + 0.012)
+        strength = np.clip(1.10 - level + 0.085 * v[region], 0, 1) * np.clip(
+            1.25 - np.abs(xx - centre) / width, 0, 1
+        )
+        heat[region] = np.maximum(heat[region], strength)
+    heat *= np.clip(y * 7, 0, 1) * np.clip((1 - abs(x)) * 12, 0, 1) * np.clip((2 - y) * 7, 0, 1)
+    out[:, :, 0] = heat**0.86 * 5.24
+    out[:, :, 1] = heat**1.94 * 1.82
+    out[:, :, 2] = heat**4 * 0.29
+    return out

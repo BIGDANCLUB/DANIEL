@@ -259,7 +259,7 @@ def coach():
     return root
 
 
-def coach_detail(root):
+def coach_detail(root, close=False):
     # The axle assembly stays on the road as the body settles on its springs.
     metal = chrome()
     gunmetal = mat("526372", 0.31, 0.64)
@@ -271,6 +271,8 @@ def coach_detail(root):
         ball((0, y, 0.34), (0.526, 0.447, 0.4), seal, axles)
         for i in (-1, 1):
             wheel = obj(None, (i * 1.198, y, 0.539), axles)
+            if close and i > 0 and y > 0:
+                retread(wheel, i)
             rod((-0.121, 0, 0), (0.121, 0, 0), 0.526, tires, wheel)
             for k in range(16):
                 a = 2 * pi * k / 16
@@ -355,6 +357,8 @@ def coach_detail(root):
             and abs(o.location.x) > 1
             and o.data.name.startswith(("tube", "ball"))
         ):
+            if close and o.location.x > 0 and o.location.y > 2 and o.location.y < 4.5:
+                o.hide_render = True
             o.parent = axles
     return axles
 
@@ -459,3 +463,67 @@ def fittings(base, up):
                     (0.023, 0.045, 0.009),
                     chrome(),
                 )
+
+
+def retread(wheel, side):
+    # Section swept about the live axle with a rounded shoulder and recessed beads.
+    compound = mat("0b0f15", 0.65, grain=76)
+    compound.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.13
+    profile = [
+        (0.128, 0.286),
+        (0.174, 0.305),
+        (0.178, 0.322),
+        (0.171, 0.331),
+        (0.174, 0.34),
+        (0.185, 0.363),
+        (0.19, 0.401),
+        (0.189, 0.406),
+        (0.185, 0.41),
+        (0.19, 0.415),
+        (0.186, 0.46),
+        (0.181, 0.47),
+        (0.176, 0.473),
+        (0.18, 0.48),
+        (0.17, 0.503),
+        (0.153, 0.526),
+        (0.13, 0.535),
+    ]
+    for z in (0.092, 0.031, -0.031, -0.092):
+        profile.extend([(z + 0.012, 0.536), (z + 0.006, 0.518), (z - 0.006, 0.518), (z - 0.012, 0.536)])
+    profile.extend([(-0.132, 0.534), (-0.162, 0.508), (-0.173, 0.32)])
+    v = []
+    f = []
+    for j, (x, r) in enumerate(profile):
+        for k in range(96):
+            a = k * pi / 48
+            v.append((side * x, r * cos(a), r * sin(a)))
+            if j:
+                b = j * 96 + k
+                c = j * 96 + (k + 1) % 96
+                f.append((b - 96, c - 96, c, b)[::side])
+    o = mesh((0, 0, 0), v, f, compound, wheel)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    grit = mat("453a30", 0.82, grain=151)
+    rng = random.Random(101)
+    for j in range(72):
+        a = j * pi / 36
+        for x, r, d, slant in (
+            (0.154, 0.525, (0.065, 0.033, 0.018), -0.47),
+            (0.177, 0.491, (0.012, 0.035, 0.053), 0.38),
+        ):
+            q = box((x * side, r * cos(a), r * sin(a)), d, compound, 0.003, wheel)
+            q.rotation_euler = (a - pi / 2, slant * side, 0.33)
+        for k in range(2):
+            b = a + rng.uniform(-0.06, 0.06)
+            r = rng.uniform(0.35, 0.486)
+            q = ball(
+                (side * (0.191 - 1.33 * (r - 0.405) ** 2), r * cos(b), r * sin(b)),
+                (0.004, rng.uniform(0.003, 0.032), rng.uniform(0.003, 0.011)),
+                grit,
+                wheel,
+            )
+            q.rotation_euler.x = b + 1.2
+    rod((side * 0.12, 0, 0), (side * 0.164, 0, 0), 0.309, mat("66798a", 0.31, 0.77), wheel)
+    rod((side * 0.162, 0, 0), (side * 0.185, 0, 0), 0.184, mat("303c47", 0.35, 0.69), wheel)
+    rod((side * 0.18, 0, 0), (side * 0.219, 0, 0), 0.104, chrome(), wheel)

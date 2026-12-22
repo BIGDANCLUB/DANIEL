@@ -258,10 +258,10 @@ def events():
         0.49,
     )
     for n in ("aid", "verge", "porch", "chase"):
-        for i in range(5):
+        for i in range(3 if n == "chase" else 5):
             t = axis(0.145)
             put(
-                mix_shot(n, 0.08 + i * 0.18),
+                mix_shot(n, (0.036 + i / 3) if n == "chase" else 0.08 + i * 0.18),
                 noise(t, 106, 456) * np.exp(-33 * t),
                 0.081,
                 (-1) ** i * 0.23,
@@ -309,7 +309,7 @@ def master():
     music[:] *= target * 10 ** (-26 / 20) / np.std(music)
     result += music
     result[:] = np.tanh(1.43 * result)
-    (W / "mix2.f32").write_bytes(result.astype("<f4").tobytes())
+    (W / "mix3.f32").write_bytes(result.astype("<f4").tobytes())
     cmd = [
         "ffmpeg",
         "-threads",
@@ -324,7 +324,7 @@ def master():
         "-ac",
         "2",
         "-i",
-        str(W / "mix2.f32"),
+        str(W / "mix3.f32"),
         "-af",
     ]
     effect = "loudnorm=I=-14:TP=-2.0:LRA=9:print_format=json"
@@ -337,7 +337,7 @@ def master():
     effect += ":measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true".format(
         **data
     )
-    print(run(effect, ["-ar", "48000", str(W / "mix2.wav")]))
+    print(run(effect, ["-ar", "48000", str(W / "mix3.wav")]))
 
 
 if __name__ == "__main__":

@@ -305,3 +305,54 @@ def diagram_shader():
         if m.node_tree and (bs := m.node_tree.nodes.get("Principled BSDF")):
             bs.inputs["Emission Strength"].default_value = 0
     draft_lighting()
+
+
+def panorama(dusk=False):
+    """Wrap a sky in scene space. Clouds and the horizon stay put through a moving shot."""
+    nx, ny = 2048, 512
+    rng = np.random.default_rng(228)
+    h = np.linspace(-0.18, 1.35, ny, dtype="f")[:, None]
+    cloud = np.zeros((ny, nx), "f")
+    for k in range(5):
+        a = rng.standard_normal((6 * 2**k, 17 * 2**k), dtype="f")
+        cloud += cv2.resize(a, (nx, ny), interpolation=cv2.INTER_CUBIC) * 0.54**k
+    soft = np.clip(0.57 + 0.23 * cloud, 0, 1)
+
+    def ramp(start, end, c, d):
+        u = np.clip((h - start) / (end - start), 0, 1) ** 0.84
+        return (1 - u[..., None]) * np.array(c) + u[..., None] * np.array(d)
+
+    if dusk:
+        sky = ramp(-0.01, 0.31, (1.6, 0.473, 0.154), (0.039, 0.175, 0.43))
+        sky = sky * (1 - 0.47 * soft[..., None])
+        sky += 0.17 * (1 - soft[..., None]) * np.exp(-abs(h[..., None] - 0.12) * 9)
+    else:
+        sky = ramp(0.03, 0.48, (0.045, 0.078, 0.114), (0.002, 0.006, 0.018))
+        sky = sky * (0.27 + 0.92 * soft[..., None] ** 2)
+        sky += np.array([0.045, 0.017, 0.008]) * np.exp(-abs(h[..., None]) * 13)
+    im = bpy.data.images.new("Twilight", nx, ny, float_buffer=True)
+    im.colorspace_settings.name = "Non-Color"
+    buf = np.ones((ny, nx, 4), "f")
+    buf[:, :, :3] = sky
+    im.pixels.foreach_set(buf.ravel())
+    im.update()
+    m = bpy.data.materials.new("Skyline")
+    m.use_nodes = True
+    m.cycles.emission_sampling = "NONE"
+    tex = node(m, "TexImage")
+    tex.image = im
+    em = node(m, "Emission")
+    wire(m, tex, em)
+    wire(m, em, m.node_tree.nodes["Material Output"])
+    v = []
+    for j in range(129):
+        a = j * pi / 64
+        for z in (-0.18, 1.35):
+            v.append((68 * cos(a), 68 * sin(a), 68 * z + 1.34))
+    o = mesh((0, 0, 0), v, [(k, k + 2, k + 3, k + 1) for k in range(0, 256, 2)], m)
+    o.visible_shadow = False
+    o.visible_diffuse = False
+    uv = o.data.uv_layers.new()
+    for loop in o.data.loops:
+        i = loop.vertex_index
+        uv.data[loop.index].uv = (i // 2 / 128, i % 2)

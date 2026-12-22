@@ -10,7 +10,8 @@ R = "#FF4A3D"
 G = "#4AF397"
 K = "#0b0c11"
 F = "#ffffff"
-PHRASES = """If your bus|flips over|and catches fire,|and you want|to live,|don't hit|that seat belt|button.
+PHRASES = (
+    """If your bus|flips over|and catches fire,|and you want|to live,|don't hit|that seat belt|button.
 The bus|is on its side.|You're not|sitting anymore.|You're hanging|from a wall.|Let go,|and you fall|across|the whole bus.
 The only people|who stick|that landing|were raised by|circus cats.
 Friday night.|A man is riding|the bus home|when it skids|on a wet curve,|tips,|and slams down|on its side.|Flames climb|out of the engine|in back.
@@ -23,6 +24,7 @@ Skip the|front door.|Look for|the roof hatch.|Most days,|it's stuck|up on the ce
 If it's jammed,|find a window|marked|emergency exit,|and have someone|hold it up,|because it can|swing shut.
 Leave the bag.|Get a hundred|feet away,|upwind|and clear|of traffic,|and call|nine one one.|Never go|back in.
 Another day,|another disaster.|And Mike always|comes home.""".splitlines()
+)
 
 
 def groups():
@@ -40,13 +42,15 @@ def groups():
                     s,
                     re.I,
                 )
-                else Y
-                if re.search(
-                    r"mike|home\.|low|braces|feet|arms?|hatch|handle|push|hold|911|upwind|cleaner|risk|seventy|belt|circus|knees|emergency|hundred|disaster|seat below|landing|buckle|frame",
-                    s,
-                    re.I,
+                else (
+                    Y
+                    if re.search(
+                        r"mike|home\.|low|braces|feet|arms?|hatch|handle|push|hold|911|upwind|cleaner|risk|seventy|belt|circus|knees|emergency|hundred|disaster|seat below|landing|buckle|frame",
+                        s,
+                        re.I,
+                    )
+                    else F
                 )
-                else F
             )
             out.append((row[j][1], row[j + len(a) - 1][2], text, c))
             j += len(a)
@@ -164,6 +168,7 @@ def captions(frame, t, n, u):
         "inside": 0.84,
         "roll": 0.832,
         "engine": 0.83,
+        "wreck": 0.83,
         "fall": 0.867,
         "brace": 0.851,
         "release": 0.855,
@@ -254,11 +259,15 @@ def fx(raw, t, n, u, draft):
     else:
         raw = cv2.addWeighted(raw, 1.27, cv2.GaussianBlur(raw, (5, 5), 1.22), -0.27, 0)
     a = raw.astype("f")
+    if not draft and n in ("porch", "hug", "react", "catch", "chase", "call"):
+        a = lens_background(a, n, u)
     h, w = a.shape[:2]
     sc = w / 360
     yy, xx = np.mgrid[-1 : 1 : h * 1j, -1 : 1 : w * 1j].astype("f")
     a *= (1 - 0.127 * xx**2 - 0.104 * yy**2)[:, :, None]
-    if n in ("curve", "engine", "roll", "wheel", "verge", "aid", "call", "escape") or (
+    if n in ("curve", "wheel"):
+        a = optics(a, t, n)
+    if n in ("curve", "engine", "wreck", "roll", "wheel", "verge", "aid", "call", "escape") or (
         n == "handle" and t > when(10, "handle")
     ):
         rng = np.random.default_rng(round(t * 240))
@@ -279,7 +288,7 @@ def fx(raw, t, n, u, draft):
                 cv2.LINE_AA,
             )
         a += drops[:, :, None] * np.array([0.65, 0.88, 1], np.float32)
-        if n in ("verge", "aid") or (n == "engine" and t >= when(4, "flames")):
+        if n in ("verge", "aid") or (n in ("engine", "wreck") and t >= when(4, "flames")):
             sparks = np.zeros((h, w, 3), "f")
             for x, y, k in rng.random((136, 3)):
                 px, py = int(w * (0.2 + x * 0.52 - 0.14 * y)), int(h * (0.557 - 0.373 * y))
@@ -397,7 +406,7 @@ def fx(raw, t, n, u, draft):
         a[:, :, 0] *= 1 + 0.155 * np.maximum(0.7 - xx, 0) * (
             0.64 + 0.28 * math.sin(t * 17) + 0.18 * math.sin(t * 31)
         )
-    if n in ("curve", "wheel", "roll", "engine", "aid", "verge", "call") and draft:
+    if n in ("curve", "wheel", "roll", "engine", "wreck", "aid", "verge", "call") and draft:
         a *= 1.24
     if not draft and n in ("hero", "button", "hook", "porch", "call"):
         strength = {"hero": 0.31, "button": 0.21, "hook": 0.135, "porch": 0.15, "call": 0.17}[n]
@@ -430,3 +439,96 @@ def process(raw, t, draft=True, copy=True):
 
 if __name__ == "__main__":
     print(len(CAPS), "caption groups")
+
+
+def optics(a, t, n):
+    h, w = a.shape[:2]
+    path = W / "tracking" / f"{n}_{round(t*100000)}.json"
+    if not path.exists():
+        return a
+    for group in json.loads(path.read_text()):
+        points = np.float32(group) * [w, h]
+        if n == "curve":
+            p, q = points
+            y, x = np.ogrid[:h, :w]
+            v = q - p
+            d = np.linalg.norm(v)
+            along = ((x - p[0]) * v[0] + (y - p[1]) * v[1]) / max(1, d * d)
+            across = np.abs((x - p[0]) * v[1] - (y - p[1]) * v[0]) / max(1, d)
+            cloud = np.exp(-((across / (w * 0.021 + np.maximum(0, along) * d * 0.19)) ** 2))
+            light = cloud * np.exp(-np.maximum(0, along) * 1.26) * np.clip(along * 14 + 1, 0, 1)
+            glow = np.exp(-np.hypot(x - p[0], y - p[1]) / (w * 0.043))
+            a += (glow * 126 + light * 152)[:, :, None] * np.array([0.71, 0.89, 1])
+        else:
+            # Shutter integration in the wheel plane, masked to the tyre and hub.
+            mat = cv2.getPerspectiveTransform(
+                np.float32([[-1, -1], [1, -1], [1, 1], [-1, 1]]), np.float32(points)
+            )
+            inv = np.linalg.inv(mat)
+            mask = np.zeros((h, w), "f")
+            q = np.linspace(0, 2 * math.pi, 96)
+            xy = cv2.perspectiveTransform(np.float32(np.stack((np.cos(q), np.sin(q)), 1))[None], mat)
+            cv2.fillConvexPoly(mask, np.int32(xy[0]), 1)
+            mask = cv2.GaussianBlur(mask, (0, 0), max(1, w * 0.006))[:, :, None]
+            blurred = np.zeros_like(a)
+            for theta in np.linspace(-0.171, 0.171, 11):
+                c, s = math.cos(theta), math.sin(theta)
+                blurred += cv2.warpPerspective(
+                    a,
+                    mat @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ inv,
+                    (w, h),
+                    borderMode=cv2.BORDER_REFLECT,
+                )
+            a += (blurred / 11 - a) * mask * 0.84
+    return a
+
+
+def lens_background(rgb, n, u):
+    """Defocus the garden/highlight edges outside the action, in normalized camera coordinates."""
+    h, w = rgb.shape[:2]
+    y, x = np.mgrid[:h, :w].astype("f")
+    x /= w
+    y /= h
+
+    def ease(v):
+        k = np.clip(v, 0, 1)
+        return k * k * (3 - 2 * k)
+
+    def surround(cx, cy, rx, ry):
+        return ease((((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 - 1.03) * 2.7)
+
+    if n == "hug":
+        push = 0.52 * ease(u / 0.343) + 0.48 * u
+        # Separate moving holdouts for the heads and a soft shoulder line below them.
+        gate = surround(
+            0.354 - 0.045 * push, 0.397 - 0.065 * push, 0.199 + 0.019 * push, 0.148 + 0.038 * push
+        )
+        gate *= surround(
+            0.613 - 0.034 * push, 0.414 - 0.054 * push, 0.217 + 0.044 * push, 0.159 + 0.041 * push
+        )
+        gate *= ease((0.454 - 0.069 * push - y) / 0.075)
+        # Faint warm discs against the canopy also occur just beside the cool hair rim.
+        # Keep an edge stop here, so no light from skin bleeds into the background.
+        warm = cv2.GaussianBlur(rgb, (0, 0), w * 0.006)
+        faint = ease((82 - warm[:, :, 0]) / 43) * ease((warm[:, :, 0] - warm[:, :, 2] + 1) / 6)
+        faint *= ease((0.39 - y) / 0.07) * ease((0.237 - x) / 0.054)
+        gate = np.maximum(gate, faint)
+    elif n == "porch":
+        gate = (
+            ease((u - 0.44) / 0.27) * ease((0.445 - y) / 0.114) * surround(0.518, 0.364, 0.253, 0.174)
+        )
+    elif n == "react":
+        gate = surround(0.477, 0.533, 0.377, 0.335) * ease((0.625 - y) / 0.21)
+    elif n == "catch":
+        gate = ease((0.256 - y) / 0.1) * ease((np.abs(x - 0.48) - 0.202) / 0.098) + ease(
+            (0.102 - y) / 0.071
+        )
+        gate = np.minimum(1, gate)
+    elif n == "call":
+        gate = ease((0.462 - x) / 0.083) * ease((0.535 - y) / 0.061)
+    elif n == "chase":
+        gate = ease((0.215 - y) / 0.068) * ease((0.475 - x) / 0.14)
+    else:
+        return rgb
+    radius = w * (0.0039 if n in ("porch", "hug") else 0.0029)
+    return rgb + (cv2.GaussianBlur(rgb, (0, 0), radius) - rgb) * gate[:, :, None]

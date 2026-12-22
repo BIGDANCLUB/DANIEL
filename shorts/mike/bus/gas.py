@@ -55,7 +55,9 @@ def layer(p, w, h, smoke=False, par=None, angle=0, seed=0, detail=6, jets=False)
         wire(m, em, op)
         wire(m, tr, op, 0, 1)
     wire(m, op, m.node_tree.nodes["Material Output"])
-    o = mesh(p, [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [(0, 1, 2, 3)], m, par)
+    o = mesh(
+        p, [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [(0, 1, 2, 3)], m, par
+    )
     uv = o.data.uv_layers.new()
     for l, v in zip(uv.data, [(0, 0), (1, 0), (1, 1), (0, 1)]):
         l.uv = v
@@ -77,7 +79,10 @@ if __name__ == "__main__":
         box((0, 0, -0.05), (12, 12, 0.1), mat("363943", 0.24, 0.27, grain=6))
         lamp((0, -0.3, 0.58), 140, "ff7727", 0.48)
         cam((1, -5, 1.12), (0, 0, 1.6), 44)
-        ls = [layer((0, 0.32, 0.5), 3.8, 4, True), layer((0, 0, 0), 2.5, 3, detail=6 if deep else 3)]
+        ls = [
+            layer((0, 0.32, 0.5), 3.8, 4, True),
+            layer((0, 0, 0), 2.5, 3, detail=6 if deep else 3),
+        ]
         if deep:
             ls.append(layer((0.1, -0.35, 0.02), 2.3, 2.1, seed=4, angle=0.47))
         for i in range(3):
@@ -119,45 +124,63 @@ def rising(t, smoke, n):
         out[:, :, :3] = light + np.exp(-y[..., None] * 7) * [0.41, 0.072, 0.009]
         out[:, :, 3] = opacity * np.clip((1 - abs(x)) * 11, 0, 1)
         return out
-    v = (
-        noise(13, 1.38) * 0.57
-        + noise(29, 1.72) * 0.33
-        + noise(64, 1.84) * 0.15
-        + noise(136, 2.2) * 0.085
+    # Transport sheets of hot gas upwards. The larger eddies pinch off the
+    # tips, the fine ones corrugate the edge. Independent fuel pockets keep
+    # the tip lengths irregular without changing the random field per frame.
+    coarse = noise(4.8, 1.47)
+    detail = (
+        0.56 * noise(11, 1.68)
+        + 0.32 * noise(25, 1.81)
+        + 0.2 * noise(51, 1.94)
+        + 0.12 * noise(88, 1.99)
     )
+    swirl = 0.048 * coarse + 0.034 * detail
+    velocity = 0.5 * noise(7, 1.52) + 0.44 * detail
     heat = np.zeros_like(x)
-    # Small overlapping jets without closed isotherms across the plume.
-    for j in range(21):
-        origin = -0.865 + 0.086 * j
-        phase = rng.uniform(-3.14, 3.14)
-        col = int((origin + 1) * 0.5 * n)
-        region = np.s_[:, max(0, col - n // 6) : col + n // 6]
-        xx = x[region]
-        yy = y[region]
-        high = (1 - 0.48 * abs(origin)) * (
-            1.28
-            + 0.32 * sin(7 * t + phase * 9)
-            + 0.24 * cos(11 * t + phase)
-            + 0.155 * sin(13 * t + 3 * j)
+    opacity = np.zeros_like(x)
+    for j in range(17):
+        broad = j < 6
+        origin = (-0.74 + 0.284 * j if broad else -0.85 + 0.168 * (j - 6)) + rng.uniform(
+            -0.055, 0.055
         )
-        level = yy / high
-        centre = (
-            origin
-            + yy
-            * (
-                0.054 * np.sin(yy * 6 - 6 * t + phase)
-                + 0.052 * np.sin(yy * 9 - 9 * t + 4 * phase)
-                - 0.049
-            )
-            + v[region] * 0.019
+        col = int((1 + origin) * n / 2)
+        sl = np.s_[:, max(0, col - n // 3) : col + n // 3]
+        xx, yy = x[sl], y[sl]
+        phase = rng.uniform(-math.pi, math.pi)
+        height = (1 - 0.33 * abs(origin)) * (
+            rng.uniform(1.18, 1.64) if broad else rng.uniform(0.61, 1.27)
         )
-        width = np.maximum(0.003, (0.122 + 0.04 * sin(j * 2)) * (1 - level) + 0.012)
-        strength = np.clip(1.10 - level + 0.085 * v[region], 0, 1) * np.clip(
-            1.25 - np.abs(xx - centre) / width, 0, 1
+        width = rng.uniform(0.185, 0.272) if broad else rng.uniform(0.066, 0.124)
+        z = yy[:, 0:1]
+        drift = phase + 6.5 * t - 4.2 * z
+        centre = origin + z * (0.046 * np.sin(drift) + 0.021 * np.sin(2.28 * drift + phase) - 0.041)
+        level = yy / (
+            height * (1 + 0.213 * np.sin(drift + phase) + 0.082 * np.cos(11 * t + 5 * phase))
         )
-        heat[region] = np.maximum(heat[region], strength)
-    heat *= np.clip(y * 7, 0, 1) * np.clip((1 - abs(x)) * 12, 0, 1) * np.clip((2 - y) * 7, 0, 1)
-    out[:, :, 0] = heat**0.86 * 5.24
-    out[:, :, 1] = heat**1.94 * 1.82
-    out[:, :, 2] = heat**4 * 0.29
+        d = abs(xx - centre + swirl[sl] * (0.58 + 0.44 * yy))
+        core = d / (width * np.maximum(0.105, 1.08 - 0.94 * level**1.64))
+        f = velocity[sl]
+        mass = np.minimum(1.04 - core + 0.29 * f, (1 - level + 0.15 * f) * 2.86)
+        dens = np.clip(1.66 * mass + 0.22, 0, 1)
+        temp = np.clip(1.075 - 0.71 * level - 0.30 * core + 0.18 * f, 0, 1)
+        np.maximum(heat[sl], temp * dens, out=heat[sl])
+        np.maximum(opacity[sl], dens, out=opacity[sl])
+    # Separate extinction from temperature, so even the soft edges of a
+    # bright lobe remain amber. Deep red is confined to detached cool tips.
+    q = heat / np.maximum(0.001, opacity)
+    q = np.clip(q + 0.075 * (1 - y), 0, 1)
+    fade = (
+        np.clip((y + 0.062 * detail - 0.047) * 5.5, 0, 1)
+        * np.clip((1 - abs(x)) * 5, 0, 1)
+        * np.clip((2 - y) * 5, 0, 1)
+    )
+    power = (
+        opacity
+        * fade
+        * (0.63 + 0.33 * np.clip(velocity + 0.37, 0, 1))
+        * np.clip(0.35 + 0.95 * q, 0, 1)
+    )
+    out[:, :, 0] = power * (0.69 + 2.58 * q + 1.36 * q**4)
+    out[:, :, 1] = power * (0.025 + 1.03 * q**1.32 + 1.51 * q**4)
+    out[:, :, 2] = power * (0.003 + 0.028 * q + 0.29 * q**7)
     return out

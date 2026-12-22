@@ -307,7 +307,7 @@ def diagram_shader():
     draft_lighting()
 
 
-def panorama(dusk=False):
+def panorama(dusk=False, city=False):
     """Wrap a sky in scene space. Clouds and the horizon stay put through a moving shot."""
     nx, ny = 2048, 512
     rng = np.random.default_rng(228)
@@ -330,6 +330,14 @@ def panorama(dusk=False):
         sky = ramp(0.03, 0.48, (0.045, 0.078, 0.114), (0.002, 0.006, 0.018))
         sky = sky * (0.27 + 0.92 * soft[..., None] ** 2)
         sky += np.array([0.045, 0.017, 0.008]) * np.exp(-abs(h[..., None]) * 13)
+    if city and not dusk:
+        # Light scattered up into the underside of low storm clouds.
+        az = np.linspace(0, 2 * pi, nx, dtype="f")[None, :]
+        pools = (0.5 + 0.25 * np.sin(7 * az - 1.9) + 0.25 * np.sin(13 * az + 0.2)) ** 2
+        low = (0.31 + 0.69 * pools) * np.exp(-abs(h - 0.104 + 0.046 * cloud) * 4.3)
+        breaklight = np.clip(0.54 + 0.29 * cloud, 0, 1) ** 2
+        sky += (0.19 + 0.81 * breaklight[..., None]) * np.array([0.022, 0.039, 0.064])
+        sky += (low * (0.36 + 0.98 * soft))[..., None] * np.array([0.117, 0.059, 0.024])
     im = bpy.data.images.new("Twilight", nx, ny, float_buffer=True)
     im.colorspace_settings.name = "Non-Color"
     buf = np.ones((ny, nx, 4), "f")

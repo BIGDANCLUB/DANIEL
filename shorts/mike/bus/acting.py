@@ -7,18 +7,6 @@ from pose import point, absolute, rotate, xyz_rotation as xyz, curl, part
 sides = [("Left", 1), ("Right", -1)]
 
 
-def balance_olive(r, green=1.31):
-    # Compensate the cast of practical tungsten and flame light on the loaded cloth.
-    m = part(r, "Henley").data.materials[0]
-    bs = m.node_tree.nodes["Principled BSDF"]
-    color = bs.inputs["Base Color"]
-    scale = node(m, "MixRGB")
-    scale.blend_type = "MULTIPLY"
-    scale.inputs[0].default_value = 1
-    scale.inputs[2].default_value = (0.64, green, 0.85, 1)
-    m.node_tree.links.new(color.links[0].from_socket, scale.inputs[1])
-    wire(m, scale, bs, 0, "Base Color")
-
 
 def cast(name, rescue=False):
     path = W.parent / "models" / f"{name}.blend"

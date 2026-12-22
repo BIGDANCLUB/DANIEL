@@ -295,7 +295,7 @@ def mix_shot(n, f):
     return a + (b - a) * f
 
 
-def master():
+def master(directory=W):
     score()
     events()
     # Calibrate the music to the recorded narration (or the same nominal VO level).
@@ -309,7 +309,7 @@ def master():
     music[:] *= target * 10 ** (-26 / 20) / np.std(music)
     result += music
     result[:] = np.tanh(1.43 * result)
-    (W / "mix3.f32").write_bytes(result.astype("<f4").tobytes())
+    (directory / "mix3.f32").write_bytes(result.astype("<f4").tobytes())
     cmd = [
         "ffmpeg",
         "-threads",
@@ -324,7 +324,7 @@ def master():
         "-ac",
         "2",
         "-i",
-        str(W / "mix3.f32"),
+        str(directory / "mix3.f32"),
         "-af",
     ]
     effect = "loudnorm=I=-14:TP=-2.0:LRA=9:print_format=json"
@@ -337,7 +337,7 @@ def master():
     effect += ":measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true".format(
         **data
     )
-    print(run(effect, ["-ar", "48000", str(W / "mix3.wav")]))
+    print(run(effect, ["-ar", "48000", str(directory / "mix3.wav")]))
 
 
 if __name__ == "__main__":

@@ -259,7 +259,7 @@ def fx(raw, t, n, u, draft):
     else:
         raw = cv2.addWeighted(raw, 1.27, cv2.GaussianBlur(raw, (5, 5), 1.22), -0.27, 0)
     a = raw.astype("f")
-    if not draft and n in ("porch", "hug", "react", "catch", "chase", "call"):
+    if not draft and n in ("react", "chase", "call"):
         a = lens_background(a, n, u)
     h, w = a.shape[:2]
     sc = w / 360
@@ -497,38 +497,13 @@ def lens_background(rgb, n, u):
     def surround(cx, cy, rx, ry):
         return ease((((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 - 1.03) * 2.7)
 
-    if n == "hug":
-        push = 0.52 * ease(u / 0.343) + 0.48 * u
-        # Separate moving holdouts for the heads and a soft shoulder line below them.
-        gate = surround(
-            0.354 - 0.045 * push, 0.397 - 0.065 * push, 0.199 + 0.019 * push, 0.148 + 0.038 * push
-        )
-        gate *= surround(
-            0.613 - 0.034 * push, 0.414 - 0.054 * push, 0.217 + 0.044 * push, 0.159 + 0.041 * push
-        )
-        gate *= ease((0.454 - 0.069 * push - y) / 0.075)
-        # Faint warm discs against the canopy also occur just beside the cool hair rim.
-        # Keep an edge stop here, so no light from skin bleeds into the background.
-        warm = cv2.GaussianBlur(rgb, (0, 0), w * 0.006)
-        faint = ease((82 - warm[:, :, 0]) / 43) * ease((warm[:, :, 0] - warm[:, :, 2] + 1) / 6)
-        faint *= ease((0.39 - y) / 0.07) * ease((0.237 - x) / 0.054)
-        gate = np.maximum(gate, faint)
-    elif n == "porch":
-        gate = (
-            ease((u - 0.44) / 0.27) * ease((0.445 - y) / 0.114) * surround(0.518, 0.364, 0.253, 0.174)
-        )
-    elif n == "react":
+    if n == "react":
         gate = surround(0.477, 0.533, 0.377, 0.335) * ease((0.625 - y) / 0.21)
-    elif n == "catch":
-        gate = ease((0.256 - y) / 0.1) * ease((np.abs(x - 0.48) - 0.202) / 0.098) + ease(
-            (0.102 - y) / 0.071
-        )
-        gate = np.minimum(1, gate)
     elif n == "call":
-        gate = ease((0.462 - x) / 0.083) * ease((0.535 - y) / 0.061)
+        gate = ease((0.462 - x) / 0.083) * ease((0.573 - y) / 0.037)
     elif n == "chase":
         gate = ease((0.215 - y) / 0.068) * ease((0.475 - x) / 0.14)
     else:
         return rgb
-    radius = w * (0.0039 if n in ("porch", "hug") else 0.0029)
+    radius = w * (0.0039 if n == "call" else 0.0029)
     return rgb + (cv2.GaussianBlur(rgb, (0, 0), radius) - rgb) * gate[:, :, None]

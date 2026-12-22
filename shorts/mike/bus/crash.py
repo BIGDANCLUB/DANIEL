@@ -176,7 +176,6 @@ def skid(n, bus, axles, fire):
 def assist(n, people, fire):
     m, w, *extra = people
     wrap = coat_motion(w)
-    balance_olive(m)
 
     def move(t, u, n):
         for fn in fire:

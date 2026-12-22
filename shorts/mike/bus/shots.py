@@ -160,7 +160,7 @@ def blaze(p, w, h, angle=0, par=None, seed=0, jets=False):
 
 def outside(n):
     road(n)
-    panorama()
+    panorama(city=n in ("roll", "engine", "wreck", "aid"))
     if n == "curve":
         rng = random.Random(913)
         for k in range(21):
@@ -301,7 +301,6 @@ def belted(n):
             rod((rail_x, -0.553, z), (rail_x, -0.836, z), 0.024, seal, base)
         box((rail_x, -0.553, 1.115), (0.048, 0.049, 0.173), gold, 0.017, base)
     if n == "hero":
-        balance_olive(r)
         lamp((-0.55, -0.82, 2.32), 46, "88ceff", 0.91, (-0.98, -0.29, 1.95))
         # The grip sits on a raised, rubber-coated section of the webbing.
         rod((0.533, -0.489, 0.824), (0.713, -0.512, 1.117), 0.026, mat("27323b", grain=121), base)
@@ -728,8 +727,7 @@ def aisle(n):
         lamp((0.82, 0.44, 2.18), 88, "ff9237", 0.68, (0, 0, 1.62))
         glow = lamp((-0.108, -0.37, 1.473), 5, "95eaff", 0.192, (0, 0, 1.68))
         lamp((0.72, -0.793, 1.52), 15, "afcaff", 0.8, (0, 0, 1.55))
-
-        balance_olive(r)
+        lamp((-0.49, -0.72, 2.13), 11, "ffda93", 0.76, (0, 0, 1.67))
 
         def call(t, u, n):
             background(t)

@@ -18,7 +18,7 @@ def foyer():
         for x, y, dx, dy in [(3.7, 0, 0.16, 10), (2.1, 2.53, 3.24, 0.16)]:
             box((x, y, i * 0.153), (dx, dy, 0.151), mat("36526a", grain=34), 0.008)
     for i in range(-26, 19):
-        box((0, i * 0.23, -0.041), (11, 0.226, 0.078), wood, 0.006)
+        box((0, i * 0.23, -0.041), (11, 0.226, 0.078), wood, 0.006)["deck"] = True
     for y in (-1.63, 1.63):
         for x in ((3.42,) if y < 0 else (1.93, 3.42)):
             box((x, y, 1.54), (0.157, 0.157, 3.1), trim, 0.008)
@@ -28,7 +28,9 @@ def foyer():
         for z in (1.67, 2.15):
             box((3.37, y * 0.74, z), (0.29, 0.32, 0.073), brass, 0.01)
         for i in (-1, 1):
-            rod((3.25, y * 0.74 + i * 0.113, 1.68), (3.25, y * 0.74 + i * 0.113, 2.14), 0.013, brass)
+            rod(
+                (3.25, y * 0.74 + i * 0.113, 1.68), (3.25, y * 0.74 + i * 0.113, 2.14), 0.013, brass
+            )
     box((3.51, 0, 1.27), (0.13, 1.4, 2.54), "234048", 0.026)
     for i in (-1, 1):
         box((3.39, i * 0.72, 1.28), (0.17, 0.093, 2.59), trim, 0.009)
@@ -68,7 +70,6 @@ def home(n):
     if n == "porch":
         lamp((-1.93, -1.18, 0.82), 48, "ffe5ba", 1.71, (-2.9, 0, 0.5))
         m = cast("mike", True)
-        balance_olive(m, 1.45)
 
         def walk(t, u, n):
             gait(m, t - SHOTS["catch"][0], (-0.158, 0.079, 0), 89, 0.77, 1.13, lean=7)
@@ -139,7 +140,7 @@ def home(n):
 
         return notice
     m, e = cast("mike", True), cast("emily")
-    balance_olive(m, 1.22)
+    lamp((-0.43, -1.35, 2.15), 34, "ffdc9c", 1.11, (-0.1, 0, 1.73))
     rig.embrace(m, e)
     wardrobe(e, n == "catch")
     rotate(m, "Neck", xyz(14, 6, -24))
@@ -147,12 +148,25 @@ def home(n):
     rotate(e, "Neck", xyz(8, -7, 20))
     absolute(e, "Head", xyz(5, -17, 47))
     reach(
-        m, "Left", (0.312, -0.243, 1.385), (0.347, 0.14, 1.27), (-0.84, -0.56, 0.155), (-0.51, 0.89, 0)
+        m,
+        "Left",
+        (0.312, -0.243, 1.385),
+        (0.347, 0.14, 1.27),
+        (-0.84, -0.56, 0.155),
+        (-0.51, 0.89, 0),
     )
     curl(m, "Left", 16)
     update()
     end = [capture(r) for r in (m, e)]
     flow = part(e, "Flow controls").data.shape_keys.key_blocks
+    # Use the tucked guides, not the rest hair. Keep the roots pinned.
+    fall = part(e, "Flow controls").shape_key_add(name="Settle", from_mix=False)
+    for v, tucked in zip(fall.data, flow["TuckBack"].data):
+        x, y, z = tucked.co
+        w = smooth(1.532 - z, 0, 0.231)
+        v.co.y -= w * (max(0, y - 0.096) * 0.87 + 0.014)
+        v.co.z -= w * (0.089 + 0.009 * sin(37 * x))
+        v.co.x -= w * 0.39 * x
     a, b = SHOTS["catch"]
 
     def together(t, u, n):
@@ -207,12 +221,23 @@ def home(n):
                             and o.data.shape_keys
                             and "Wake" in o.data.shape_keys.key_blocks
                         ):
-                            o.data.shape_keys.key_blocks["Wake"].value = 0.86 * (1 - smooth(h, 0, 0.4))
+                            o.data.shape_keys.key_blocks["Wake"].value = 0.86 * (
+                                1 - smooth(h, 0, 0.4)
+                            )
                 rotate(e, "Neck", xyz(8 + 2 * cheek, -7 - 2 * cheek, 20 - 1.5 * cheek))
                 absolute(e, "Head", xyz(5 + 3 * cheek, -17 - 3 * cheek, 47 - 4 * cheek))
                 curl(e, "Left", 6 + 17 * grip)
                 curl(e, "Right", 12 + 16 * grip)
-                flow["SwayRight"].value = 0.41 + 0.15 * sin(10 * h) * (1 - lift)
+                # Arrest, rebound, then a damped swing through the cut.
+                sway = (0.51 * cos(12 * h) + 0.28 * sin(8 * h)) * math.exp(-2.36 * h)
+                flow["SwayRight"].value = max(0, sway)
+                flow["SwayLeft"].value = max(0, -sway)
+                fall.value = clamp(
+                    0.44 * smooth(h, 0.08, 0.41)
+                    - 0.27 * sin(pi * lift)
+                    + 0.56 * smooth(h, 0.69, 1.39)
+                    - 0.025 * sin(pi * smooth(h, 1.39, 1.88))
+                )
                 flow["FallForward"].value = 0.45 * sin(tuck * pi)
                 for side, sg in sides:
                     rotate(

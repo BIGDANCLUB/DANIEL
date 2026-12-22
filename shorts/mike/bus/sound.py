@@ -249,7 +249,7 @@ def events():
             * np.exp(-3 * t),
             0.116,
         )
-    hit(when(10, "push"), 0.41)
+    hit(SHOTS["escape"][0], 0.41)
     t = axis(SHOTS["porch"][0] - when(12, "upwind"))
     put(
         when(12, "upwind"),

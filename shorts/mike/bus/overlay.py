@@ -409,7 +409,7 @@ def fx(raw, t, n, u, draft):
             )
             a[:, :, 1:] *= 1 - 0.47 * red[:, :, None]
     if not draft and n == "inside":
-        a *= 1 + 0.36 * np.clip(1 - a / 245, 0, 1)
+        a *= 1 + 0.12 * np.clip(1 - a / 245, 0, 1)
     a = 1.05 * a - 6
     bloom = np.maximum(a - 202, 0)
     sm = cv2.resize(bloom, (180, 320), interpolation=cv2.INTER_AREA)

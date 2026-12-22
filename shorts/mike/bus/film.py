@@ -28,7 +28,7 @@ LOOK.update(
     verge=0.32,
     call=0.64,
     porch=0.88,
-    react=0.79,
+    react=0.66,
     catch=0.78,
     hug=0.9,
 )

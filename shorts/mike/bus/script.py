@@ -24,8 +24,11 @@ def words(t):
 import wave, json
 
 TIMING = HERE / "timing.json"
-GAPS = [0.15, 0.19, 0.31, 0.12, 0.55, 0.24, 0.22, 0.21, 0.19, 0.89, 0.18, 3.55, 1.875]
+EXIT_PAUSE = 0.84
+GAPS = [0.15, 0.19, 0.31, 0.12, 0.55, 0.24, 0.22, 0.21, 0.19, 0.89 - EXIT_PAUSE, 0.18, 3.55, 1.875]
 SLIDE_PAUSE = 1.125
+BEATS = {4: ("flames", SLIDE_PAUSE), 10: ("push", EXIT_PAUSE)}
+BEAT_TOTAL = sum(delay for key, delay in BEATS.values())
 
 
 def save_timing(marks, mode, rate):
@@ -55,8 +58,8 @@ def provisional():
         t = 0
         a = []
         for w, k in zip(ws, weights):
-            if i == 3 and w == "flames":
-                t += SLIDE_PAUSE
+            if i + 1 in BEATS and w == BEATS[i + 1][0]:
+                t += BEATS[i + 1][1]
             a.append((w, t, t + d * k))
             t += d * k
         marks.append(a)
@@ -121,6 +124,8 @@ def load():
     END = DATA["duration"]
     starts = [when(n, k) for _, n, k in CUTS] + [END]
     starts[0] = 0
+    # The passenger clears the hatch on the stressed word, before the window cue.
+    starts[CUTS.index(("escape", 10, "push"))] -= EXIT_PAUSE
     for i, lead in enumerate((0.895, 0.49, 0.166)):
         starts[-6 + i] -= lead * GAPS[11]
     SHOTS = {nm: (a, b) for (nm, _, _), a, b in zip(CUTS, starts, starts[1:])}

@@ -111,17 +111,18 @@ def home(n):
                 z = smooth(u, 0, 0.38)
                 rotate(e, "Spine", xyz(4 + 8 * smooth(u, 0.73, 1) - 6 * z, 3, 4 - 14 * z))
                 absolute(e, "Head", xyz(11 - 16 * z - 5 * sin(pi * z), 4, -34 + 19 * z))
-                e["Tear"] = bool(u > 0.5)
+                e["Tear"] = bool(u > 0.39)
                 e.update_tag()
                 face(
                     e,
                     t,
                     -3 + 14 * (1 - z),
-                    down=-6 * z,
+                    down=-3 * z,
                     Blink=0.53 * (1 - z),
-                    Smile=0.64 * smooth(u, 0.35, 0.82),
-                    OpenMouth=0.34 * sin(pi * u) ** 2 + 0.04,
-                    Relief=0.11 * z,
+                    JoyTears=0.93 * z * (1 - smooth(u, 0.48, 0.945)),
+                    Smile=0.64 * smooth(u, 0.51, 0.94),
+                    OpenMouth=0.117 * sin(pi * u) ** 2 + 0.03,
+                    Relief=0.09 * smooth(u, 0.69, 0.94),
                 )
                 update()
                 p = joint(e, "LeftEye").lerp(joint(e, "RightEye"), 0.5)

@@ -847,7 +847,7 @@ def aisle(n):
             )
         if n in ("handle", "escape"):
             twist = smooth(t, when(10, "turn"), when(10, "handle"))
-            push = smooth(t, when(10, "handle"), when(10, "push"))
+            push = smooth(t, when(10, "handle"), SHOTS["escape"][0])
             drive = smooth(t, when(10, "turn"), when(10, "handle"))
             sp.rotation_euler.x = pi * 0.5 * twist
             h.rotation_euler.y = 1.39 * push

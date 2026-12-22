@@ -1,0 +1,25 @@
+{
+  "image": "P02a_kinrinko.png",
+  "center": [
+    0.5,
+    0.5
+  ],
+  "zoom": 1.05,
+  "top": "[60代から]の夫婦旅ベスト10",
+  "bottom": "乗りかえ0回で行ける温泉も…",
+  "labels": [],
+  "bubbles": [
+    {
+      "text": "ひざに/やさしい！",
+      "xy": [
+        0.14,
+        0.42
+      ],
+      "size": 46
+    }
+  ],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-B01_thumb_B.png"
+}

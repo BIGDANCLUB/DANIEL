@@ -1,0 +1,25 @@
+{
+  "image": "P04c_ashinoko.png",
+  "center": [
+    0.5,
+    0.5
+  ],
+  "zoom": 1.05,
+  "top": "[定年後]に行きたい旅先ベスト10",
+  "bottom": "箱根は第4位。では第1位は…",
+  "labels": [],
+  "bubbles": [
+    {
+      "text": "あまり/歩かない！",
+      "xy": [
+        0.14,
+        0.42
+      ],
+      "size": 46
+    }
+  ],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-B01_thumb_C.png"
+}

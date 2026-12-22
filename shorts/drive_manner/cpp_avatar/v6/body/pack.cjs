@@ -122,6 +122,13 @@ function mapUV(d,mesh,fn){
   }
 }
 function bindBody(g) {
+  // Shading follows the normal targets on the seat and the unsupported folds.
+  const skirt=g.materials.find(m=>m.name==='Minase | midnight twill')
+  skirt.extensions.VRMC_materials_mtoon={
+    specVersion:'1.0',shadeColorFactor:[.235,.249,.297],
+    shadeMultiplyTexture:{...skirt.pbrMetallicRoughness.baseColorTexture},
+    shadingShiftFactor:.417,shadingToonyFactor:.248,giEqualizationFactor:.84,outlineWidthMode:'none'
+  }
   // Assign expressions by name including the new seated grip on mesh 08.
   const custom=g.extensions.VRMC_vrm.expressions.custom
   const ids=g.nodes.flatMap((node,i)=>node.mesh!=null&&[8,11,12,13,14,15,16,17,18,19].includes(parseInt(node.name))?[i]:[])
@@ -166,7 +173,7 @@ function stand(g) {
         else take.tracks.push([side+key,rot.toArray()])
       }
       if(label==='Itadakimasu'){
-        const thigh=q(-88,0,-5.15*s),shin=q(1.7,0,-1.27*s)
+        const thigh=q(-88,0,-5.15*s),shin=q(1.7,0,-2.464*s)
         set('UpperLeg',thigh)
         set('LowerLeg',thigh.clone().invert().multiply(shin))
         set('Foot',shin.clone().invert().multiply(q(0,3.85*s,0)))
@@ -221,12 +228,13 @@ function stand(g) {
         upper[1]=rotations
       }
       set('LowerArm',q(0,-17*s,4.8*s))
-      set('Hand',q(0,0,-2.25*s))
-      set('ThumbMetacarpal',q(-11,10.5*s,6*s))
-      set('ThumbProximal',q(0,3*s,-2*s))
+      set('Hand',q(2.7,0,1.92*s))
+      set('ThumbMetacarpal',q(-14,7*s,8*s))
+      set('ThumbProximal',q(0,18*s,0))
+      set('ThumbDistal',q(0,17*s,-s))
       for(const [i,n] of ['Index','Middle','Ring','Little'].entries()){
-        set(n+'Proximal',q(0,(1.5-i)*2.15*s,-s*(3.7+i*1.7)))
-        set(n+'Intermediate',q(0,0,-s*(10.5+i*1.65)))
+        set(n+'Proximal',q(0,(1.5-i)*.96*s,-s*(6+i*1.77)))
+        set(n+'Intermediate',q(0,0,-s*(14.2+i*1.99)))
       }
     }
   }

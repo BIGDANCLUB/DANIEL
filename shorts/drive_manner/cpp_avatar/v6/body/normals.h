@@ -64,6 +64,10 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
     if(id==8&&mat!=skin&&mat!=ink)return result;
     const unsigned count=m.pts.size();
     static const Handset phone;
+    // A reference wrist roll in the actual DM-006 phone grip. In the
+    // wrist frame all five pads are invariant, while at the forearm end
+    // the circumferential compression depends on the radius and ulna.
+    const Q clasp=Q{.60758,.15024,.4752,.61843}.norm();
     Neighbours graph(m,id==8);
     auto&keys=expressions[id];
     auto delta=[&](const string &name,int i){
@@ -79,7 +83,7 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
     auto calculate=[&](const string &name,const Pose&pose){
         const bool seat=name=="seatDrape";
         vector<V> points(count),original(count);
-        vector<double> mask(count),smoothFactor(count),socket(count),pad(count);
+        vector<double> mask(count),smoothFactor(count),socket(count),pad(count),web(count);
         for(unsigned i=0;i<count;i++){
             auto &a=m.pts[i];
             V v=a.p;
@@ -99,6 +103,9 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                 }else if(!seat&&abs(abs(v.x)-pivot(side(1).elbow).x)<44){
                     mask[i]=smooth(44.,32.,abs(abs(v.x)-pivot(side(1).elbow).x));
                     smoothFactor[i]=.087*mask[i];
+                }else if(seat&&v.x<0&&t>-9.&&t<47.){
+                    mask[i]=smooth(-9.,1.,t)*smooth(47.,35.,t);
+                    web[i]=.65*bell(t,15.,10.7)*smooth(-8.,4.,v.z)*mask[i];
                 }else if(t>0&&v.x<0&&name=="spoonHold"){
                     mask[i]=smooth(0.,12.,t);
                     socket[i]=.7*bell(t,21.,15.)*smooth(-10.,5.,v.z)+.24*bell(t,72,6.4);
@@ -110,9 +117,13 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                         socket[i]=.467*bell(t,36.,8.3)*bell(v.y,236.,7.4)*bell(v.z,6.,8.1);
                         smoothFactor[i]=(.29*bell(t,-1,24)+.18*bell(t,44,14))*mask[i];
                     }else if(seat){
-                        socket[i]=.63*bell(t,34.,14.7)*bell(v.z,7.4,13.)*bell(v.y,237.,12.);
+                        // The inside of the bent wrist compresses around the carpal bones.
+                        // Blend across both sides of the wrist seam before fitting the pad.
+                        double carpus=bell(t,-.6,9.1)*(.43+.57*smooth(220.,233.,v.y));
+                        mask[i]=max(mask[i],carpus);
+                        socket[i]=.61*carpus+.63*bell(t,34.,14.7)*bell(v.z,7.4,13.)*bell(v.y,237.,12.);
                         socket[i]+=.36*bell(t,11.,9.2)*smooth(-10.,1.,v.z);
-                        pad[i]=.068*bell(t,34.,12.5)*bell(v.z,7.4,12.)*bell(v.y,237.,12.);
+                        web[i]=.73*bell(t,35.,10.9)*bell(v.z,7.5,8.6)*bell(v.y,237.,8.2);
                         pad[i]+=.27*bell(t,51.,6.8)*smooth(228.,232.,v.y);
                         double thumb=smooth(.03,.69,c.fingerWeight)*(c.digit==4?1.:0.);
                         smoothFactor[i]=(.49*thumb*bell(t,25,13)+.31*bell(t,12.,13.))*mask[i];
@@ -125,19 +136,20 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
             graph.relax(points,smoothFactor,3);
             graph.relax(points,socket,14);
             graph.relax(points,pad,15);
+            if(seat)graph.relax(points,web,17);
         }
-        if(id==8&&seat)for(unsigned i=0;i<count;i++)if(smoothFactor[i]>.01||socket[i]>.015){
+        if(id==8&&seat)for(unsigned i=0;i<count;i++)if(m.pts[i].p.x>300.&&(smoothFactor[i]>.01||socket[i]>.015||web[i]>.006)){
             // Tangential relaxation can shorten a chord through the casing.
             // Project the thenar pad onto a gently rounded safety envelope.
-            V p=phone.local(points[i]);
-            if(p.x>=-18.||p.z>0)continue;
+            V p=phone.local(phone.root+clasp.inverse()*(points[i]-phone.root));
+            if(p.x>=-17.)continue;
             V axis{max(-35.6,p.x),p.y,0};
             V d=p-axis;
-            double limit=9.72+3.24*smooth(-18.,-36.,p.x);
+            double limit=9.51+1.08*smooth(-16.,-36.,p.x)-1.74*smooth(-3.,9.,p.z);
             double r=len(d);
             if(r<=.01)continue;
-            double extra=.5*(limit-r+sqrt(sq(r-limit)+.112));
-            points[i]=phone.world(p+d*(extra/r));
+            double extra=.5*(limit-r+sqrt(sq(r-limit)+18.4))*smooth(-17.,-28.,p.x);
+            points[i]=phone.root+clasp*(phone.world(p+d*(extra/r))-phone.root);
         }
         for(unsigned i=0;i<count;i++)if(len(points[i]-original[i])>.0001){
             V dp=pose.corrective(m.pts[i].p+delta(name,i)+(seat?V{}:delta("seatDrape",i)),points[i],binds[i]);
@@ -157,7 +169,15 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
             if(seat)common[i]=dn;
         }
     };
-    calculate("seatDrape",id==8?phone.hand:glb.driver);
+    // DM-006 changes the left wrist and retains the driver FK on the
+    // opposite side. Correct the right thumb before baking grip overrides.
+    Pose holding=phone.hand;
+    holding.local[holding.rig.left.hand]=clasp;
+    auto& hand=holding.rig.right;
+    for(int j:{hand.arm,hand.elbow,hand.hand})holding.local[j]=glb.driver.local[j];
+    for(auto &chain:hand.fingers)for(int j:chain)holding.local[j]=glb.driver.local[j];
+    holding.fk();
+    calculate("seatDrape",id==8?holding:glb.driver);
     if(id==8)calculate("wheelGrip",glb.driver);
     calculate("spoonHold",glb.eating);
     return result;

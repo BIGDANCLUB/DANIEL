@@ -16,8 +16,8 @@ struct Drape {
         {.817,472.1},{.923,527.5},{1,562.4}};
     Curve frontZ{{0,62.6},{.043,66.8},{.096,79.3},{.162,109.7},{.27,164.3},
         {.454,243},{.54,275},{.61,301},{.674,319},{.764,339.4},{.876,363.3},{1,393.8}};
-    Curve backY{{0,371},{.085,399},{.167,431},{.233,459},{.298,479.1},
-        {.383,484.2},{.524,486.6},{.596,493.7},{.66,509.4},{.75,537.4},{.86,568.2},{1,602.}};
+    Curve backY{{0,371},{.085,399},{.167,431},{.233,467},{.298,483.1},
+        {.383,486.22},{.524,486.36},{.596,493.7},{.66,509.4},{.75,537.4},{.86,568.2},{1,602.}};
     Curve backZ{{0,-25.2},{.092,-50.9},{.164,-65.1},{.222,-66.8},{.314,-50.2},
         {.414,4.3},{.55,96.6},{.625,140.6},{.70,163.7},{.84,177.6},{1,185.2}};
     Curve half{{0,49.9},{.07,62.1},{.145,77.6},{.213,88.8},{.34,95.3},{.455,96.8},
@@ -36,7 +36,8 @@ struct Drape {
     }
     static double phase(double a,double t){
         return 13*a/tau+.39+.078*sin(3*a+.8)+.044*sin(5*a-2*t)
-            +.103*sin(a*2.+1.4*t-.7)*t+.029*sin(19*t+a*4)*bell(t,.33,.23);
+            +.103*sin(a*2.+1.4*t-.7)*t+.045*sin(17*t+a*4)*bell(t,.33,.23)
+            +.072*sin(9*t-a*2.48+.04)*pow(abs(sin(a)),4.)*bell(t,.48,.293);
     }
     struct Fold { double r,shade; };
     Fold fold(double a,double t)const{
@@ -50,12 +51,13 @@ struct Drape {
         double r=(2.8-11.3*pinch-2.45*cos(tau*u)+2.64*f+1.52*ridge)*deep;
         r-=2.15*bell(v,0,.235)*bell(t,.23,.16);
         r+=1.98*sin(5*a+.36+1.72*t)*smooth(.14,1,t);
-        double shade=1.-.337*pinch*(.17+deep)-.133*bell(u,-.121,.105)*deep+.095*ridge*deep;
+        double printed=1.-.55*pow(abs(sin(a)),2.)*bell(t,.43,.254);
+        double shade=1.-printed*(.314*pinch*(.17+deep)+.115*bell(u,-.121,.105)*deep-.097*ridge*deep);
         return {r,shade};
     }
     V hang(double a,double v)const{
-        double h=772.5+7.2*cos(2*a-.8)+2.15*cos(5*a+.45)+.98*sin(8*a+1.8)
-                    -.96*cos(tau*phase(a,1));
+        double h=773.8+3.3*cos(2*a-.8)+2.22*cos(5*a+.45)+.98*sin(8*a+1.8)
+                    -1.62*cos(tau*phase(a,1))+.52*sin(11*a-.44);
         double y=mix(371.,h,v);
         auto f=fold(a,v);
         a+=v*(.0098*sin(6*a+2.32*v)+.012*sin(3*a+1.37*v));
@@ -68,11 +70,11 @@ struct Drape {
         // turn down on the unsupported panel. Ease is largest at the rear.
         double side=sin(angle);
         double a=angle+side*abs(side)*(
-            .567*bell(v,.385,.174)-.319*bell(v,.622,.124)+.037*sin(4*angle+4*v)*sin(pi*v));
+            .855*bell(v,.367,.21)-.588*bell(v,.683,.147)+.037*sin(4*angle+4*v)*sin(pi*v));
         double c=cos(a),s=sin(a);
         double hip=smooth(.035,.269,v),lower=smooth(.56,.879,v);
         double mid=hip*(1.-lower);
-        double t=.5+.5*c/pow(.043+.957*c*c,.244*mid+.166*lower);
+        double t=.5+.5*c/pow(.043+.957*c*c,.244*mid+.142*lower);
         double x=half(v)*s/pow(.109+.891*s*s,.065*mid);
         double fy=frontY(v),fz=frontZ(v);
         double by=backY(v),bz=backZ(v);
@@ -81,7 +83,7 @@ struct Drape {
             // and knees closer together than at the wheel.
             fy+=5.2*smooth(.03,.19,v)+20.7*smooth(.16,.67,v)+18.*lower;
             fz-=66.5*smooth(.594,1.,v);
-            by+=21.3*smooth(.68,1.,v);
+            by+=14.2*smooth(.68,1.,v);
             bz-=23.*smooth(.616,1.,v);
             x*=1.-.11*smooth(.253,.734,v)+.024*lower;
         }
@@ -95,21 +97,54 @@ struct Drape {
         double pleat=2.3*sin(73*tilt+.27)*bell(tilt,.178,.086)
                 +1.62*sin(55*tilt-.72)*bell(tilt,.559,.095);
         double knee=bell(v,.575,.18);
-        double ease=.26+.163*flank+.037*sin(4*a+2.);
+        double ease=.248+.019*flank+.037*sin(4*a+2.);
         double ripple=f.r*mix(ease,.942,lower)+1.16*mid*sin(12*angle+7*v);
         double sideFold=sin(3.2*a+29.1*v-.5)*1.61*bell(v,.37,.225);
         double drop=bell(v,.48,.21)*flank;
-        double diagonal=bell(y+.28*z,477.,9.3)-.9*bell(y+.28*z,486.,8.3);
-        double fullness=drop*(3.2*diagonal+.59*sin(5*a+v*11));
-        x+=s*fullness;
+        double sweep=y+.226*z+.00067*sq(z-75.);
+        double diagonal=bell(sweep,472.,13.2)-.9*bell(sweep,487.,9.8)
+                         +.64*bell(sweep,503.,15.)-.58*bell(sweep,459.,7.);
+        double fullness=drop*smooth(-.76,-.34,c)*(4.1*diagonal+.59*sin(5*a+v*11));
+        // Slack across the side of the thigh. The fabric hangs in a
+        // shallow catenary between the waist seam and the bent knee.
+        double bow=y+.00282*sq(z-45.)+.043*z+2.4*s;
+        double valley=bell(bow,462.,10.2)+.58*bell(bow,432.,7.9);
+        double crest=bell(bow,447.,11.6)+.64*bell(bow,477.,10.5);
+        double pull=smooth(-.71,-.32,c)*smooth(.89,.32,c)*bell(z,63.,146.);
+        x+=s*pull*(6.2*crest-9.8*valley+2.1*bell(bow,416.,6.9));
+        // Allow the drapery to fall beside the seat instead of
+        // following the two individual thighs. Use a wider, round fold
+        // low on the hip and shallow folds at the knee.
+        double facing=smooth(.09,.86,s*s)*mid*smooth(-.72,-.38,c);
+        double cut=bell(v,.445,.22);
+        double flounce=sin(.063*z+.031*y+.74)*bell(v,.514,.211);
+        x+=s*(fullness*.66+facing*(1.65*flounce-3.08*cut));
+        x+=s*facing*bell(v,.615,.132)*1.35;
+        x-=s*facing*2.26*bell(v,.575,.097);
+        x-=s*bell(v,.412,.192)*flank*4.05;
+        // Folds gather on the seat. Avoid ballooning at the two sides.
+        x-=s*flank*pull*(3.6+.67*abs(crest));
+        y+=facing*(2.05*flounce+1.28*diagonal)*bell(v,.48,.22)*smooth(-.53,.1,c);
         x+=s*(ripple+flank*sideFold+.52*pinch*pleat);
         y+=fore*(mid*((cafe?3.1:4.3)*hollow-6.7*kneecap-.14*f.r)+pleat-1.65*pinch);
-        y+=flank*(4.2*bell(v,.358,.187)+22.*bell(v,.695,.216)
+        y+=flank*(8.94*bell(v,.349,.178)+21.3*bell(v,.691,.207)
                   +2.17*sin(7*a+4.33*v)*lower+.89*sideFold);
-        y+=flank*3.1*bell(v,.42,.24)*sin(4*a-.8);
+        y+=flank*1.8*bell(v,.42,.24)*sin(4*a-.8);
+        // A padded edge over the kneecap gives way to loose folds below.
+        y+=fore*bell(v,.576,.063)*(1.4*abs(s)+.41);
+        z-=fore*3.12*bell(v,.581,.072);
+        z+=smooth(.628,.994,v)*fore*12.1;
+        z-=smooth(.665,.978,v)*smooth(-.19,-.926,c)*10.2;
+        // At the bend, make the outer cloth drop a little sooner than
+        // the centre panel so the thigh does not project a straight shelf.
+        double overhang=smooth(.2,.9,c)*bell(z,267.,65.)*smooth(.523,.632,v);
+        y+=overhang*(cafe?3.5:2.7);
+        z-=overhang*3.65;
+        y+=smooth(.79,1.,v)*(7.2*fore-2.81*smooth(-.28,-1.,c));
+        x+=s*.86*flank*bell(v,.71,.104);
         z+=fore*(2.94*kneecap*bell(v,.677,.094)-2.22*hollow*mid+.29*pleat);
         z+=c*(ripple+lower*1.33*sin(23*v+6*a));
-        z+=flank*(-6.1*bell(v,.47,.2)+4.42*knee-13.32*bell(v,.79,.183));
+        z+=flank*(-11.6*bell(v,.47,.2)+1.08*knee-13.32*bell(v,.79,.183));
         // Bias cut hem: the back hangs a little lower than the front.
         y+=smooth(.798,1.,v)*(3.72*cos(3*a+.55)+2.31*cos(5*a+1.65)+1.57*sin(8*a+.17));
         if(!cafe)y=press(x,y,z);
@@ -153,11 +188,11 @@ void makeSkirt(){
         double u=(i+.5)/fabric.w,t=(j+.5)/fabric.h,a=tau*u;
         double q=Drape::phase(a,t),d=q-round(q);
         double side=smooth(.018,.71,t);
-        double crease=bell(d,-.035,.105)*side;
+        double crease=bell(d,-.035,.105)*side*(1.-.76*sq(sin(a))*bell(t,.449,.234));
         double narrow=bell(d,0,.013)*(.54+.46*cos(3*a))*smooth(.77,.06,t);
         double twill=.008*sin(tau*(151*u+51*t))+.006*cos(tau*(269*u-77*t));
         double shine=.038*bell(d,.302,.084)*side;
-        V base=mix(rgb(0x302c4b),rgb(0x454365),.41+.17*cos(a*4.1-.49)+.11*sin(a*3));
+        V base=mix(rgb(0x373553),rgb(0x51507b),.41+.17*cos(a*4.1-.49)+.11*sin(a*3));
         V color=mix(base,rgb(0x1c2035),.419*crease+.414*narrow);
         color*=.995+twill+shine-.154*bell(t,.991,.0028);
         fabric.set(i,j,color);

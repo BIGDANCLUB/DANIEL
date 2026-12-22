@@ -116,7 +116,7 @@ export async function shoulder(draw,key){
       {...clean,span:134,y:204,z:0},
       {...clean,span:135,y:225,x:55,yaw:-48},
       {...clean,span:146,y:226,x:52,yaw:-67,take:'Drive'},
-      {...clean,span:155,y:215,x:65,yaw:-25,override:{leftUpperArm:[0,1,31],leftLowerArm:[0,0,5]}},
+      {...clean,span:155,y:203,x:65,yaw:-25,override:{leftShoulder:[0,0,24],leftUpperArm:[0,1,7],leftLowerArm:[0,0,5]}},
       {...clean,span:138,follow:'rightLowerArm',offset:[0,25,10],yaw:80,take:'Itadakimasu',time:.68}
     ])
 }
@@ -142,15 +142,17 @@ export async function lower(draw,key){
 }
 export async function seated(draw,key){
   const w=614,h=822
-  const b=comparison(3,5,w,h,['正面','斜め','横'],['見本','v5  運転','v6  運転','v5  食事','v6  食事'],'水無瀬　 着座時の布の落ち方','05    /    DRIVE     •     ITADAKIMASU')
+  const b=comparison(3,6,w,h,['正面','斜め','横'],['見本','v6  着座','v5  運転','v6  運転','v5  食事','v6  食事'],'水無瀬　 着座時の布の落ち方','05    /    DRIVE     •     ITADAKIMASU')
   const ref=await picture(reference+'seated.png')
   for(const [i,yaw] of [0,43,90].entries()){
     const cut=[[85,444],[588,471],[1095,545]][i]
     const drawnW=cut[1]*h/951
     b.place(ref,154+i*(w+8)+(w-drawnW)/2,158,drawnW,h,[cut[0],0,cut[1],951])
+    b.tile(i,1,draw(key,{w:750,h:1004,span:812,y:371,z:114,bg:0xffffff,yaw,
+      take:'Itadakimasu',time:.12,lap:{}}))
     for(const [j,k]of ['v5',key,'v5',key].entries()){
       const drive=j<2
-      b.tile(i,j+1,draw(k,{w:744,h:996,span:805,y:369,z:155,bg:0xffffff,yaw,pitch:i===1?8:0,
+      b.tile(i,j+2,draw(k,{w:744,h:996,span:805,y:369,z:155,bg:0xffffff,yaw,pitch:i===1?8:0,
         take:drive?'Drive':'Itadakimasu',time:drive?0:1.12,wheel:drive,face:null}))
     }
   }
@@ -172,6 +174,21 @@ export async function moves(draw,key){
     if(take==='WalkToCafe')view.z=600
     b.label(take?take+'    '+time.toFixed(2)+' s':'T-pose',x+4,y+21,23)
     b.place(draw(key,view),x,y+48,w,h)
+  }
+  return b.jpg()
+}
+
+// Show both sides of each grasp. The same reach, camera and contact
+// geometry are used for the baseline actor and the rebuilt hands.
+export async function grip(draw,key){
+  const names=['ハンドル　親指側','ハンドル　指の腹','ハンドル　手の甲','スマホ　背面','スマホ　側面','スマホ　画面']
+  const b=comparison(6,2,487,552,names,['v5  r3',legend(key)],'水無瀬　 握った手を反対側から見る','10    /    GRIP     •     DRIVE & DM-006')
+  for(const [i,yaw]of [82,22,-114,-27,-67,155].entries()){
+    const wheel={wheel:true,offset:[-15,23,38],span:111,pitch:3,cut:93,roll:-10}
+    const phone={phone:true,face:{wheelGrip:0},offset:[-30,22,-10],span:134,pitch:7,cut:84}
+    for(const [j,k]of ['v5',key].entries()){
+      b.tile(i,j,draw(k,{w:730,h:828,follow:'leftHand',take:'Drive',yaw,bg:0xfaf9f7,...(i<3?wheel:phone)}))
+    }
   }
   return b.jpg()
 }

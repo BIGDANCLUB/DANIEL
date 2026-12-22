@@ -51,9 +51,15 @@ if(require.main===module)run(async({tab,studio})=>{
   const call=await studio(),key=process.argv[3]||'body'
   const info=await call('open',key)
   console.log(key,info.bones,'human bones,',info.meshes,'drawables,',info.takes?.length,'takes')
-  if(mode==='proof'){
+  if(mode==="extents"){console.log(await call("extents",key,JSON.parse(process.argv[4])))}else if(mode==="proof"){
     for(const [name,o]of Object.entries(JSON.parse(process.argv[4]||'{"front":{},"side":{"yaw":90},"upper":{"span":242,"y":248},"seat":{"take":"Drive","span":820,"y":355,"z":160,"yaw":65}}')))
+    {
+      if(o.fromFilm)o.replay=JSON.parse(fs.readFileSync(tmp+'film-v6.json'))[o.fromFilm]
       binary(tmp+name+'.jpg',await call('still',key,o))
+    }
+  }else if(mode==='measure'){
+    const r={};for(const k of ['v5',key]){await call('open',k);r[k]=await call('proportions',k)}
+    fs.writeFileSync(out+'proportions.json',JSON.stringify(r,null,2)+'\n');console.log(r)
   }else if(mode==='check'||mode==='fit'){
     const result=await call(mode,key)
     fs.writeFileSync(out+mode+(key==='glb'?'_glb':'')+'.json',JSON.stringify(result,null,2)+'\n')

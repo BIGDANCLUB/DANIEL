@@ -28,6 +28,9 @@ function followHead(head,j,w,i,f){
 module.exports=function fit(d){
   const {g}=d
   const head=g.skins[0].joints.indexOf(g.extensions.VRMC_vrm.humanoid.humanBones.head.node)
+  const neck=g.skins[0].joints.indexOf(g.extensions.VRMC_vrm.humanoid.humanBones.neck.node)
+  const anchor=g.skins[0].joints.findIndex(i=>g.nodes[i].name==='HairNape')
+  assert(anchor>=0)
   const array=(a,C)=>{
     const b=d.raw(a)
     return new C(b.buffer,b.byteOffset+(g.accessors[a].byteOffset||0),b.length/C.BYTES_PER_ELEMENT)
@@ -48,9 +51,41 @@ module.exports=function fit(d){
         const x=Math.abs(pos[k]/S),y=1014.7375-pos[k+1]/S,z=pos[k+2]/S
         // Let the locks behind the drop swing with the ear, then release
         // them gradually to the nape spring below the jaw.
-        const f=.92*ease(24,45,x)*ease(195,150,y)*ease(114,138,y)*ease(-57,-26,z)
-        if(f>0){followHead(head,j,w,k/3,f);stats.ear++}
+        // The nape bones descend from upperChest. Split the turn of the
+        // hanging length across head, neck, then spring, to avoid twisting
+        // the whole occipital surface into a point during a head check.
+        const long=id===4||id===5||(id===6&&z<0)
+        let n=long?ease(238,149,y):ease(215,131,y)
+        const drop=ease(22,43,x)*ease(-53,-23,z)*ease(9,-9,z)*ease(186,149,y)
+        const natural=long?ease(204,119,y):ease(201,116,y)
+        let f=natural+(1-natural)*drop
+        // The rear lengths pass behind the shoulder belt on a head check.
+        // Let them slide across the nape while the ear locks follow the jaw.
+        if(id===5){
+          const slide=ease(-29,-76,z)*ease(68,39,x)*ease(108,171,y)*ease(227,161,y)
+          f*=1-.507*slide
+          n*=1-.129*slide
+        }
+        if(y>=112&&n>0){
+          followHead(neck,j,w,k/3,n)
+          followHead(head,j,w,k/3,f)
+          stats.ear++
+        }
+        if(id===6&&z>5){
+          // A lock falling in front of the shoulder rests on the sweater.
+          // Allow it to slip around the neck as the driver turns away.
+          const slide=ease(7,24,z)*ease(143,186,y)*ease(236,199,y)
+          if(slide>0)followHead(anchor,j,w,k/3,.53*slide)
+        }
         let dz=0
+        if(id===4){
+          // Give the hidden lining a little ease beside the folded collar,
+          // including when turning in the opposite direction to DM-006.
+          const inner=ease(14,31,x)*ease(59,42,x)*ease(-53,-32,z)
+          const tuck=inner*ease(143,158,y)*ease(226,203,y)
+          dz-=tuck*(4.35+2.24*ease(177,198,y))
+          pos[k]+=Math.sign(pos[k])*S*tuck*1.9*ease(183,165,y)
+        }
         if(id===6){
           const easeOff=6.42*ease(174,244,y)*ease(13,49,z)
           if(easeOff){dz+=easeOff;pos[k+1]+=S*easeOff*.60;stats.tip++}

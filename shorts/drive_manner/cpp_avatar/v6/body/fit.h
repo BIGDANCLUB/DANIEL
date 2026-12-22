@@ -186,7 +186,7 @@ struct Retarget {
         double calfFull=bell(q.y,795,64);
         double tendons=bell(q.y,893.,34.);
         double centerX=55.48+3.22*smooth(779.,871.,q.y);
-        q.x+=(q.x-centerX)*(.122*calfFull+.183*tendons);
+        q.x+=(q.x-centerX)*(.156*calfFull+.301*tendons);
         q.z+=(q.z+5.7)*(.045*calfFull+.059*tendons);
         q.x-=.62*calfFull;
         return q;

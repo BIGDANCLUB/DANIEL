@@ -41,8 +41,8 @@ struct Handset {
         // A sloping row of metacarpals. The long index runs up the
         // device. The shorter little finger hooks at the bottom corner.
         double level=array<double,4>{6.7,-7.9,-22.2,-35.2}[i];
-        double arc=array<double,4>{26.1,17.1,11.9,7.4}[i];
-        double stop=array<double,4>{32.1,24.4,25.9,34.1}[i];
+        double arc=array<double,4>{24.4,17.5,12.8,8.3}[i];
+        double stop=array<double,4>{31.1,23.1,26.9,33.4}[i];
         // Develop the phone cross section into a straight strip, then
         // rewrap it by distance. A minimum turning radius leaves space
         // on the inside of the bent knuckle for the fingertip volume.
@@ -67,8 +67,8 @@ struct Handset {
             double f=s-pi*rad-2*cz0;
             point={cx-f,0,cz0+radius-1.65*smooth(0.,cx-stop,f)};
         }
-        double tip=array<double,4>{4.5,5.6,6.8,10.4}[i];
-        point.y=(v.z-cz)*1.59+level+arc*(1-sq(1.-min(1.,1.56*t)))-tip*smooth(.59,1.,t);
+        double tip=array<double,4>{4.3,6.2,7.8,9.5}[i];
+        point.y=(v.z-cz)*1.69+level+arc*(1-sq(1.-min(1.,1.56*t)))-tip*smooth(.59,1.,t);
         // Leave room for the slightly raised rear camera surround.
         double offset=9.22+point.z;
         point.z-=.5*(offset+hypot(offset,.53))*smooth(45.,40.,point.x)*smooth(-1.,-5.,point.z);
@@ -77,8 +77,8 @@ struct Handset {
     V oppose(V v)const{
         const V axis=unit({38,21,21}),across=unit(cross(Z,axis)),n=cross(axis,across);
         double l=dot(v,axis);
-        const static vector<V> path{{-43.2,-29.4,-16.8},{-47.1,-12.,-12.9},{-48.6,5.,-8.1},
-            {-48.7,19.4,-2.4},{-46.65,30.8,7.3},{-40.9,37.4,14.7},{-30.7,41.8,13.8}};
+        const static vector<V> path{{-43.2,-29.4,-16.8},{-47.1,-12.,-12.9},{-47.34,5.,-8.1},
+            {-46.65,19.4,-2.4},{-45.7,30.8,7.3},{-40.9,37.4,14.7},{-30.7,41.8,13.8}};
         double t=sat((l-12)/55.35);
         V d=unit(spline(path,t+.0001)-spline(path,t-.0001));
         V out=unit(cross(d,Y+X*.14));
@@ -98,7 +98,7 @@ struct Handset {
         else turn={atan2(-dx,-thumb.z)*scale,thumb.y,hypot(dx,thumb.z)};
         V uv=mix(flat,turn,t);
         double r=uv.z;
-        r=max(r,8.3+4.18*smooth(-8.,4.,uv.x)*smooth(45.,32.,uv.x));
+        r+=.54*bell(uv.x,9.5,12.6);
         if(uv.x<0)return {center-uv.x,uv.y,-r};
         if(uv.x>scale*pi)return {center+uv.x-scale*pi,uv.y,r};
         double a=uv.x/scale;

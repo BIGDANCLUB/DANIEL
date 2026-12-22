@@ -2,6 +2,7 @@
 #include "../../v3/glb.h"
 #include "normals.h"
 #include "hands.h"
+#include "shoulder.h"
 namespace atelier::body {
 void binaryFile(string path,const vector<uint8_t>&data){
     ofstream stream(path,ios::binary);
@@ -14,7 +15,7 @@ const int paletteHeight=192;
 void atlas(){
     Bitmap face(".tmp/face.png"),small(".tmp/porcelain.png");
     int offset=face.h+paletteHeight;
-    Bitmap atlas(face.w,offset+HandPaint::height);
+    Bitmap atlas(face.w,offset+HandPaint::height+ShoulderPaint::height);
     if(face.w<512||small.w!=128||small.h!=128)throw runtime_error("Unexpected v5 skin texture");
     for(int y=0;y<offset;y++)for(int x=0;x<atlas.w;x++){
         V c=face.at(x,y);
@@ -30,7 +31,6 @@ void atlas(){
     }
     HandPaint hands;
     hands.paint(atlas,offset);
-    binaryFile(".tmp/atlas.png",atlas.png());
     for(auto &part:parts)if(auto it=part.primitives.find(skin);it!=part.primitives.end()){
         for(auto &v:it->second.pts){
             V d=v.c-rgb(0xf4d9cb);
@@ -40,15 +40,19 @@ void atlas(){
             v.v=(face.h+40.5+127*sat(.16+r/1.42))/atlas.h;
             v.c=white;
         }
-        if(stoi(part.name)==8)hands.mapHand(it->second,offset,atlas.w,atlas.h);
+        if(stoi(part.name)==8){
+            hands.mapHand(it->second,offset,atlas.w,atlas.h);
+            ShoulderPaint::paint(it->second,atlas,offset+HandPaint::height);
+        }
     }
+    binaryFile(".tmp/atlas.png",atlas.png());
 }
 struct Export: GLB {
     Export(){
         pose.init(rig,true);idle.fk();driver.drive();cafe(eating,1.1);
         for(int sign:{-1,1}){
             auto &leg=sign>0?rig.left:rig.right;
-            Q thigh=rot(88.,0,5.15*sign),shin=rot(-1.7,0,1.27*sign);
+            Q thigh=rot(88.,0,5.15*sign),shin=rot(-1.7,0,2.464*sign);
             eating.local[leg.thigh]=thigh;
             eating.local[leg.knee]=thigh.inverse()*shin;
             eating.local[leg.ankle]=shin.inverse()*rot(0,3.85*sign);

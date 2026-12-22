@@ -24,6 +24,8 @@ struct Surface {
         subdivide();
         levelShoulders();
         armpit();
+        slope();
+        softenCrown();
         elbowFold();
         updateNormals();
     }
@@ -104,7 +106,7 @@ struct Surface {
             double x=abs(p.x),y=p.y;
             if(x<57||x>139||y>280||y<205)continue;
             double medial=bell(x,76.,10.7)*smooth(228.,251.,y)*smooth(62.,74.,x);
-            v.w=blended(v.w,{{side(sgn(p.x)).arm,1}},.247*medial);
+            v.w=blended(v.w,{{side(sgn(p.x)).arm,1}},.247*medial*(1.-.64*smooth(9.,23.,p.z)));
             v.p.y-=3.67*bell(x,97.,12.)*smooth(220.,237.,y);
         }
         // Redistribute the densely folded loops of the axilla. Smooth the
@@ -117,7 +119,7 @@ struct Surface {
             double f=bell(abs(v.x),84.1,12.8)*bell(v.y,236.,18.2)*smooth(-13.,10.,v.z);
             if(f>.003&&!adjacent[i].empty())active.emplace_back(i,.68*f);
         }
-        for(int step=0;step<8;step++){
+        for(int step=0;step<13;step++){
             vector<Sample> relaxed;
             for(auto [i,f]:active){
                 Sample avg;
@@ -126,6 +128,63 @@ struct Surface {
             }
             size_t k=0;
             for(auto [i,f]:active)points[i]=move(relaxed[k++]);
+        }
+    }
+    void slope(){
+        // T is horizontal. A small downward shift over the acromion
+        // brings the outside of the relaxed deltoid in over the humerus.
+        for(auto &v:points){
+            V p=v.p;
+            double x=abs(p.x),y=p.y;
+            if(x<32||x>190||y>286)continue;
+            double arm=smooth(53.,94.,x)*smooth(184.,143.,x);
+            double upper=smooth(228.,204.,y);
+            double shoulder=smooth(38.,72.,x)*smooth(135.,99.,x)*upper;
+            v.p.y+=4.4*arm*upper+3.35*shoulder;
+            v.p.y+=1.83*bell(x,141.,23.)*smooth(227.,205.,y);
+            double rear=smooth(2.,-21.,p.z);
+            // The posterior fold lies behind the anterior fold. The small
+            // depth-dependent shift keeps an air space inside the socket
+            // without exposing the long hair through the resting axilla.
+            v.p.y+=4.4*bell(x,97.,16.8)*smooth(222.,235.,y);
+            v.p.y+=7.74*bell(x,95.,15.3)*smooth(225.,237.,y)*rear;
+            v.p.y+=.66*bell(x,124.,22.)*smooth(220.,233.,y);
+            v.p.z-=.063*arm*(p.z+8.3);
+            // Reduce the deep fold of the posterior axilla in elevation.
+            // Keep it against the back of the arm as the humerus turns in.
+            double hollow=bell(x,92.,16.8)*smooth(223.,245.,y);
+            double cuff=bell(x,106.,18.)*smooth(225.,239.,y);
+            v.p.y-=hollow*(1.54*(1.-rear)-.84*rear)+.24*cuff;
+            v.w=blended(v.w,{{side(sgn(p.x)).arm,1}},hollow*.029*(1.-rear));
+            double crown=bell(x,85,17.)*smooth(225,207,y);
+            v.p.y-=1.16*crown;
+            v.p.y-=.9*bell(x,139.,22.)*smooth(227.,209.,y);
+            v.p.y-=1.25*bell(x,192.,17.4)*smooth(227.,240.,y);
+        }
+    }
+    // Smooth the joint axis and its skin together where the shoulder
+    // turns from a shallow resting slope into the top of a raised arm.
+    void softenCrown(){
+        vector<vector<int>> adjacent(points.size());
+        for(auto f:faces)for(int j=0;j<4;j++)adjacent[f[j]].push_back(f[(j+1)%4]);
+        vector<pair<int,double>> cap;
+        for(int i=0;i<int(points.size());i++){
+            V p=points[i].p;
+            double x=abs(p.x);
+            double k=smooth(47.,69.,x)*smooth(123.,96.,x)*smooth(227.,210.,p.y);
+            if(k<.001||adjacent[i].empty())continue;
+            points[i].p.y-=(2.73*bell(x,73.,13.9)+1.15*bell(x,63.,9.5))*k;
+            cap.push_back({i,k});
+        }
+        for(int j=0;j<12;j++){
+            vector<Sample> next;
+            for(auto [i,k]:cap){
+                Sample q;
+                for(int a:adjacent[i])q.add(points[a],1./adjacent[i].size());
+                next.push_back(blendSample(points[i],q,k*.54));
+            }
+            int u=0;
+            for(auto [i,k]:cap)points[i]=move(next[u++]);
         }
     }
     void elbowFold(){

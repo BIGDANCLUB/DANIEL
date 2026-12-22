@@ -4,7 +4,7 @@ const fs=require('node:fs'), path=require('node:path'), cp=require('node:child_p
 const assert=require('node:assert/strict'),crypto=require('node:crypto')
 const {V5,load,save,importMeshes,parse,compact,mapUV,stand,bindBody}=require('../body/pack.cjs')
 const S=1.68/1006
-const face=process.env.FACE||'../face/out/minase_v6_face.vrm'
+const face=process.env.FACE||'../face_a/out/minase_v6_face_a.vrm'
 const complexion='Minase | complexion'
 function position(d,p){
   const a=d.g.accessors[p.attributes.POSITION],b=d.raw(p.attributes.POSITION)
@@ -64,7 +64,8 @@ function join(){
   if(fs.existsSync('./clearance.cjs'))report.dressing=require('./clearance.cjs')(d)
   g.asset.generator='Minase Atelier / C++17 v6'
   compact(d)
-  save(d,'out/minase_v6.vrm')
-  fs.writeFileSync('out/assembly.json',JSON.stringify(report,null,2)+'\n')
+  const dest=process.argv.includes('--preview')?'.tmp/':'out/'
+  save(d,dest+'minase_v6.vrm')
+  fs.writeFileSync(dest+'assembly.json',JSON.stringify(report,null,2)+'\n')
 }
 if(require.main===module){process.chdir(__dirname);join()}

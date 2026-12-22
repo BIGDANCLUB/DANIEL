@@ -21,7 +21,14 @@ out/minase_v6_body.vrm: .tmp/build pack.cjs $(INPUT) $(DATA) | out
 	$(CXX) -std=c++17 -O3 -Wall -Wextra $< -o $@
 .PHONY: scan
 scan: model .tmp/scan
-	node motion.cjs
+	node record.cjs
+	PROPS=.tmp/props.json node motion.cjs
+.PHONY: self
+self: model .tmp/scan
+	node record.cjs
+	PROPS=.tmp/props.json SELF=8 node motion.cjs
+	PROPS=.tmp/props.json SELF=16 node motion.cjs
+	cp .tmp/self8.json .tmp/self16.json out/
 
 # Reuse the local, installed Three/VRM stack and the film timing data.
 stage: .tmp/films.ready
@@ -30,12 +37,13 @@ stage: .tmp/films.ready
 	touch $@
 compare: model
 	node render.cjs sheet body
-check: model .tmp/scan
+check: model scan
 	node validate.cjs
 	node render.cjs check body
-	node motion.cjs
 	node render.cjs fit body
-films: model stage
+	node render.cjs measure body
+films: model stage .tmp/scan
 	node render.cjs films body
+	node film_scan.cjs body
 time: model stage
 	node render.cjs time body 9

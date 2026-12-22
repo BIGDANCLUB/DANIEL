@@ -11,7 +11,7 @@ const S=1.68/1006
 function motion(file,options={}){
   const d=load(file),g=d.g,skin=g.skins[0],joints=skin.joints
   const tmp=options.tmp||path.resolve(__dirname,'.tmp')
-  const bin=path.join(tmp,'scan.bin'),fd=fs.openSync(bin,'w')
+  const bin=path.join(tmp,'scan-'+process.pid+'.bin'),fd=fs.openSync(bin,'w')
   const send=b=>fs.writeSync(fd,b)
   const int=(...n)=>send(Buffer.from(Uint32Array.from(n).buffer))
   const floats=a=>send(Buffer.from(Float32Array.from(a).buffer))
@@ -60,9 +60,11 @@ function motion(file,options={}){
   }
   if(!options.only)for(const [name,angles]of Object.entries({
     Bind:{},Raised:{leftUpperArm:[0,1,31],leftLowerArm:[0,0,5]},
+    Lifted:{leftShoulder:[0,0,24],leftUpperArm:[0,1,7],leftLowerArm:[0,0,5]},
     Forward:{leftUpperArm:[0,-82,-8],leftLowerArm:[0,-7,0]}
   }))poses.push({name,angles,t:name==='Bind'?{tracks:[]}:motions.Vowels,i:0})
-  int(primitiveList.length,joints.length,poses.length)
+  const strips=options.webbing||[]
+  int(primitiveList.length+strips.length,joints.length,poses.length)
   for(const {part,index,p,indices,targets}of primitiveList){
     const a=p.attributes,n=g.accessors[a.POSITION].count
     int(part,index,n,indices.length/3,targets.length)
@@ -72,6 +74,15 @@ function motion(file,options={}){
     floats(Float32Array.from(attr(a.WEIGHTS_0),x=>x*scale))
     send(Buffer.from(Uint32Array.from(indices).buffer))
     for(const [c,position]of targets){int(c);floats(attr(position))}
+  }
+  // The seat belt is fixed relative to the driver hip. Encode its
+  // geometry once in drawing space, then reuse it for every head turn.
+  for(const [index,{p,idx}]of strips.entries()){
+    const n=p.length/3
+    int(99,index,n,idx.length/3,0)
+    floats(p);send(Buffer.alloc(n*8));send(Buffer.alloc(n*16))
+    send(Buffer.from(Uint32Array.from(idx).buffer))
+    primitiveList.push({part:99,index,material:(index<3?'Shoulder':'Lap')+(index%3?' seam':'')})
   }
   for(const {i,t,angles}of poses){
     const q=actors.map(n=>new T.Quaternion(...(n.rotation||[0,0,0,1])))
@@ -99,7 +110,7 @@ function motion(file,options={}){
         -e[1]/S,-e[5]/S,-e[9]/S,438-(e[13]-v[0].y)/S,
         e[2]/S,e[6]/S,e[10]/S,4+(e[14]-v[0].z)/S)
     }
-    floats([...w,...palette])
+    floats([...w,...(t.relaxedHands?[0,0,0]:w),...palette])
   }
   fs.closeSync(fd)
   const data=cp.execFileSync(path.join(__dirname,'.tmp/scan'),[bin],{maxBuffer:64*1024*1024,encoding:'utf8'})

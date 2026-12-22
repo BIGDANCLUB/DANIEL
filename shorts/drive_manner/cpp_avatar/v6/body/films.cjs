@@ -53,14 +53,33 @@ async function stage(tab, module, version, w, inspect = false) {
         if (e.detail?.isScene) scenes.push(e.detail)
       })
       const { contact } = await import('/cpp_avatar/v5/contact.mjs')
-      const { belts } = await import('/cpp_avatar/v6/body/contacts.mjs')
+      const { belts, phoneCheck } = await import('/cpp_avatar/v6/body/contacts.mjs')
       window.beltCheck = () => {
         for (const scene of scenes) {
           const g = scene.getObjectByName('Minase')
           const strap = g?.children[1]?.children[0]
           if (strap?.isMesh && strap.geometry.index?.count === 384) {
             scene.updateMatrixWorld(true)
-            return {upper:contact(g.children[0], strap),whole:belts(g.children[0],g.children[1],true)}
+            // Replay the actual movie-space IK, including the phone and
+            // dashboard overrides, in the same BVH used for the eleven takes.
+            const actor=g.children[0]
+            let bones,phone
+            const shape={}
+            actor.traverse(mesh=>{
+              if(!mesh.isSkinnedMesh)return
+              bones??=mesh.skeleton.bones
+              if((parseInt(mesh.name)||parseInt(mesh.parent.name))!==8)return
+              for(const [name,i]of Object.entries(mesh.morphTargetDictionary||{}))
+                shape[name]=mesh.morphTargetInfluences[i]
+            })
+            const tracks=[['@hips',bones[0].position.toArray()]]
+            for(const b of bones)tracks.push([b.name,b.quaternion.toArray()])
+            for(const k of ['seatDrape','wheelGrip','spoonHold'])tracks.push(['$'+k,[shape[k]||0]])
+            scene.traverse(obj=>{
+              if(obj.isMesh&&obj.material?.color?.getHex()===0x4d8b87&&obj.parent.visible)phone=obj.parent
+            })
+            return {upper:contact(actor,strap),whole:belts(actor,g.children[1],true),
+                    pose:{tracks},phone:phone?phoneCheck(actor,phone):undefined}
           }
         }
         throw Error('Could not find the Minase belt')
@@ -100,7 +119,7 @@ async function benchmark(tab,key,width=1080,count=9,warm=2){
   return {episode:'DM-003',first:551,width,count,warm,runs,v4Ms:median(runs.v4),v6Ms:median(runs[key]),ratio:median(runs[key])/median(runs.v4)}
 }
 async function shots(tab,key,w,episodeList=episodes,withAudit=false){
-  const results=[],images=[]
+  const results=[],images=[],poses={}
   for(const [id,module,times]of episodeList){
     const page=await stage(tab,module,key,w,true)
     if(withAudit)console.log(id,await page.evaluate(()=>window.frame.audit().count),'timeline samples')
@@ -112,13 +131,14 @@ async function shots(tab,key,w,episodeList=episodes,withAudit=false){
           return {data,belt:window.beltCheck()}
         },frame/30)
         const crossings=belt.whole.crossings+belt.whole.edges
-        results.push({id,frame,caption,crossings,belt:belt.whole,shoulder: Object.values(belt.upper).reduce((n,c)=>n+c.intersections,0)})
+        poses[id+'_'+frame]=belt.pose
+        results.push({id,frame,caption,crossings,phone:belt.phone,belt:belt.whole,shoulder: Object.values(belt.upper).reduce((n,c)=>n+c.intersections,0)})
         images.push('data:image/jpeg;base64,'+data)
         console.log(id,frame,crossings)
       }
     }finally{await page.close()}
   }
-  return {images,results}
+  return {images,results,poses}
 }
 async function compare({tab,binary,mode,out},key=process.argv[3]||'body'){
   if(mode==='time'){
@@ -128,7 +148,9 @@ async function compare({tab,binary,mode,out},key=process.argv[3]||'body'){
     return
   }
   const w=Number(process.env.FILM_WIDTH||540)
-  const {images,results}=await shots(tab,key,w,episodes,!!process.env.FILM_AUDIT)
+  const {images,results,poses}=await shots(tab,key,w,episodes,!!process.env.FILM_AUDIT)
+  const poseFile=__dirname+'/.tmp/film-'+key+'.json'
+  fs.writeFileSync(poseFile,JSON.stringify(poses))
   const report={w,h:w*16/9,actor:key,results,intersections:results.reduce((n,r)=>n+r.crossings,0)}
   fs.writeFileSync(out+'films.json',JSON.stringify(report,null,2)+'\n')
   const page=await tab()

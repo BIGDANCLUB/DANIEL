@@ -16,6 +16,9 @@ export async function open(key){
   const loader=new GLTFLoader()
   if(key!=='glb')loader.register(p=>new VRMLoaderPlugin(p))
   const asset=await loader.loadAsync('/cpp_avatar/'+(files[key]||key)),root=asset.scene,vrm=asset.userData.vrm
+  // Let three-vrm apply the initial neutral gaze once, before the first
+  // authored lookDown / lookRight track is evaluated by minasePlayer.
+  vrm?.lookAt?.update(0)
   const actor=vrm?minasePlayer(asset):null
   const info={key,meshes:0,bones:vrm?Object.keys(vrm.humanoid.humanBones).length:0,takes:actor?Object.keys(actor.takes):asset.animations.map(x=>x.name),expressions:vrm?Object.keys(vrm.expressionManager.expressionMap):[]}
   root.traverse(o=>{
@@ -59,6 +62,17 @@ function pose(key,o) {
   wheel.visible=!!o.wheel
   phone.visible=!!o.phone
   if(o.phone)phonePose(root)
+  chair.visible=!!o.lap
+  if(o.lap)relaxOnLap(root,o.lap)
+  if(o.replay){
+    const em=vrm.expressionManager
+    for(const [name,v] of o.replay.tracks){
+      if(name==='@hips')root.getObjectByName('hips').position.fromArray(v)
+      else if(name.startsWith('$'))em.setValue(name.slice(1),v[0])
+      else root.getObjectByName(name).quaternion.fromArray(v)
+    }
+    em.update()
+  }
   root.updateMatrixWorld(true)
   return root
 }
@@ -224,5 +238,229 @@ export function record(key,options) {
   const tracks=[['@hips',bones[0].position.toArray()]]
   bones.forEach(b=>tracks.push([b.name,b.quaternion.toArray()]))
   for(const n of ['seatDrape','wheelGrip','spoonHold'])tracks.push(['$'+n,[pool[key].vrm.expressionManager.getValue(n)||0]])
-  return {tracks}
+  return {tracks,...(options.lap?{relaxedHands:true}:{})}
+}
+
+// An extra, static comparison with seated.png. It uses the café pose for
+// hip, knee and ankle, with hands at rest and no cutlery in the fingers.
+// The chair is a studio prop. Neither it nor this pose is embedded in VRM.
+function makeChair(){
+  const group=new T.Group()
+  function timber(width,height,depth,x,y,z,rotX=0,rotZ=0,radius=2.8,color=0xdca06e){
+    const mat=new T.MeshStandardMaterial({color,roughness:.54,emissive:color,emissiveIntensity:.43})
+    const block=new T.Mesh(new RoundedBoxGeometry(width*S,height*S,depth*S,4,radius*S),mat)
+    block.position.copy(world(x,y,z));block.rotation.set(rotX,0,rotZ);group.add(block)
+    return block
+  }
+  timber(237,17.5,210,0,495.3,-7,0,0,6.6,0xefbb8a)
+  timber(207,23,13,0,509,80,0,0,2.1,0xd19b6e)
+  for(const s of [1,-1]){
+    timber(13,19,183,s*96,510,-6,0,0,1.8,0xd09b6e)
+    timber(17,247,17,s*105,624,78,-.045,.074*s)
+    timber(17,247,17,s*105,624,-92,.068,.074*s)
+    timber(16,166,17,s*97,422,-102,-.14,0,3.8)
+    timber(10,10,183,s*105,611,-7,0,0,3.2,0xd49b68)
+  }
+  timber(226,89,21,0,343,-117,-.14,0,7.25,0xe7b181)
+  timber(208,11,11,0,609,-92,0,0,3.3,0xd7a071)
+  group.visible=false
+  scene.add(group);return group
+}
+const chair=makeChair()
+function relaxOnLap(root,opt){
+  const {x=56,y=379,z=163,dip=-.141,angle=.394,roll=.34,bend=.08,spread=.491,share=2.68}=opt
+  root.traverse(m=>{
+    if(m.isSkinnedMesh&&(parseInt(m.name)===8||parseInt(m.parent.name)===8))m.morphTargetInfluences?.fill(0)
+  })
+  for(const [s,side] of [[1,'left'],[-1,'right']]){
+    const node=suffix=>root.getObjectByName(side+suffix)
+    for(const part of ['Metacarpal','Proximal','Distal'])node('Thumb'+part).rotation.set(0,0,0)
+    reach(root,scene,side,world(s*x,y,z).toArray(),[s*spread,-1,-.32],[-s*angle,dip,1],[-s,roll,-angle],bend)
+    // Hand attitude is fixed in the frame of the lap. Move excess twist
+    // from the deltoid to the forearm without moving wrist or elbow.
+    const upper=node('UpperArm').quaternion,low=node('LowerArm').quaternion
+    const turn=new T.Quaternion().setFromAxisAngle(V(1,0,0),2*share*Math.atan2(upper.x,upper.w))
+    low.premultiply(turn);upper.multiply(turn.invert())
+    node('ThumbMetacarpal').rotation.set(-.16,s*.16,.005*s)
+    node('ThumbProximal').rotation.set(0,.042*s,-.086*s)
+    for(const [j,k] of ['Index','Middle','Ring','Little'].entries())
+      node(k+'Proximal').rotation.set(0,s*(j-1.5)*.011,-s*(bend*.7+[.202,.061,.008,.031][j]))
+  }
+}
+export function extents(key,opts){
+  const root=pose(key,opts),p=V(),report={}
+  root.traverse(m=>{
+    if(!m.isSkinnedMesh||!m.visible)return
+    const id=parseInt(m.name)||parseInt(m.parent.name)
+    if(![8,16,18,19].includes(id)||/Contour/.test(m.material.name))return
+    const a=m.geometry.attributes.position
+    const boxes=report[id]??={}
+    for(let i=0;i<a.count;i++){
+      m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld).divideScalar(S)
+      const x=p.x,y=1014.7375-p.y,z=p.z
+      if(id===8&&Math.abs(a.getX(i))<.558)continue
+      const k=id===8?Math.floor(z/20)*20:(id===16?Math.floor(z/50)*50:0)
+      const box=boxes[k]??=[Infinity,-Infinity,Infinity,-Infinity,Infinity,-Infinity]
+      for(const [n,t]of [x,y,z].entries()){
+        box[2*n]=Math.min(box[2*n],+t.toFixed(2));box[2*n+1]=Math.max(box[2*n+1],+t.toFixed(2))
+      }
+    }
+  })
+  return report
+}
+// Orthographic support test in the lap plane. Sample the topmost triangle
+// at each hand vertex, instead of using a single flat knee height.
+export function restingGaps(key,options) {
+  const root=pose(key,options),bins=new Map(),stats={}
+  root.traverse(m=>{
+    if(!m.isSkinnedMesh||!m.visible||(parseInt(m.name)||parseInt(m.parent.name))!==16)return
+    const ids=m.geometry.index.array,coords=[]
+    for(let i=0;i<m.geometry.attributes.position.count;i++){
+      const p=m.getVertexPosition(i,V()).applyMatrix4(m.matrixWorld).divideScalar(S)
+      coords.push(p)
+    }
+    for(let i=0;i<ids.length;i+=3){
+      const p=coords[ids[i]],q=coords[ids[i+1]],r=coords[ids[i+2]]
+      if(Math.max(p.y,q.y,r.y)<560)continue
+      const ax=q.x-p.x,az=q.z-p.z,bx=r.x-p.x,bz=r.z-p.z,d=ax*bz-az*bx
+      if(Math.abs(d)<.000001)continue
+      for(let x=Math.floor(Math.min(p.x,q.x,r.x)/10);x<=Math.floor(Math.max(p.x,q.x,r.x)/10);x++)
+        for(let z=Math.floor(Math.min(p.z,q.z,r.z)/10);z<=Math.floor(Math.max(p.z,q.z,r.z)/10);z++){
+          const k=x*1000+z
+          if(!bins.has(k))bins.set(k,[])
+          bins.get(k).push({p,q,r,ax,az,bx,bz,d})
+        }
+    }
+  })
+  root.traverse(m=>{
+    if(!m.isSkinnedMesh||!m.visible||(parseInt(m.name)||parseInt(m.parent.name))!==8||/Contour/.test(m.material.name))return
+    const a=m.geometry.attributes
+    for(let i=0;i<a.position.count;i++){
+      if(Math.abs(a.position.getX(i))<.502)continue
+      const p=m.getVertexPosition(i,V()).applyMatrix4(m.matrixWorld).divideScalar(S)
+      const key=Math.floor(p.x/10)*1000+Math.floor(p.z/10)
+      let gap=Infinity
+      for(const f of bins.get(key)||[]){
+        const x=p.x-f.p.x,z=p.z-f.p.z,u=(x*f.bz-z*f.bx)/f.d,v=(z*f.ax-x*f.az)/f.d
+        if(u<0||v<0||u+v>1)continue
+        gap=Math.min(gap,p.y-f.p.y-(f.q.y-f.p.y)*u-(f.r.y-f.p.y)*v)
+      }
+      if(!isFinite(gap))continue
+      let j=0
+      for(let n=1;n<4;n++)if(a.skinWeight.getComponent(i,n)>a.skinWeight.getComponent(i,j))j=n
+      const bone=m.skeleton.bones[a.skinIndex.getComponent(i,j)].name.replace(/Proximal|Intermediate|Distal|Metacarpal/,'')
+      const mm=+(gap*S*1000).toFixed(2)
+      if(!stats[bone]||stats[bone][0]>mm)stats[bone]=[mm,...[p.x,1014.7375-p.y,p.z].map(t=>+t.toFixed(1))]
+    }
+  })
+  return stats
+}
+
+// Orthographic spans in the standing pose. Exclude contour shells and
+// earrings so that thickness and ornament swing do not affect the ratio.
+export function proportions(key){
+  const root=pose(key,{take:'Vowels',time:0,face:null}),p=V()
+  const spans={}
+  function measure(k,v){
+    const a=spans[k]??=[1e9,-1e9]
+    a[0]=Math.min(a[0],v);a[1]=Math.max(a[1],v)
+  }
+  root.traverse(m=>{
+    if(!m.isSkinnedMesh||!m.visible||/Contour|outline/i.test(m.material.name))return
+    const part=parseInt(m.name)||parseInt(m.parent.name)
+    if(![1,4,5,6,7,8,14,16,17,18,19].includes(part))return
+    const pos=m.geometry.attributes.position
+    for(let i=0;i<pos.count;i++){
+      m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld).multiplyScalar(1000)
+      let {x,y,z}=p
+      measure('height',y)
+      if(part===1){
+        measure('head',y)
+        if(y>1482&&y<1540)measure('face',x)
+      }
+      if([4,5,6,7].includes(part)&&y>=1480){
+        measure('head',y)
+        if(y>1494&&y<1536)measure('hairAtEyes',x)
+      }
+      if(part===8&&y>=1279&&y<1362)measure('shoulders',x)
+      if(part===14)measure('belt',x)
+      if(part===16&&Math.abs(y-924)<9)measure('hipsDressed',x)
+      if(part===17&&x>0&&y<406&&y>295)measure('calf',x)
+      if(part===19)measure('bootLength',z)
+    }
+  })
+  const mm=Object.fromEntries(Object.entries(spans).map(([k,[a,b]])=>[k,+(b-a).toFixed(2)]))
+  const f=v=>+v.toFixed(4)
+  return {mm,heads:f(mm.height/mm.head),shoulderToFace:f(mm.shoulders/mm.face),
+    shoulderToHead:f(mm.shoulders/mm.hairAtEyes),shoulderToHeight:f(mm.shoulders/mm.height),
+    beltToShoulder:f(mm.belt/mm.shoulders),hipToShoulder:f(mm.hipsDressed/mm.shoulders)}
+}
+export function webbingMesh(){
+  const b=belt({driver_hip:[0,0,0]},false)
+  return b.children.slice(0,6).map(o=>{
+    o.updateMatrix()
+    const p=[],q=V(),a=o.geometry.attributes.position
+    for(let i=0;i<a.count;i++){
+      q.fromBufferAttribute(a,i).applyMatrix4(o.matrix).divideScalar(S)
+      p.push(q.x,438-q.y,4+q.z)
+    }
+    return {p,idx:Array.from(o.geometry.index.array)}
+  })
+}
+// Reproduce a saved film pose relative to the driver's hip. For rapid
+// iteration also retain the rest locations of any offending triangles.
+export function webbingReplay(key,replay,detail=false) {
+  const root=pose(key,{take:'Drive',face:null,replay})
+  const group=belt({driver_hip:root.getObjectByName('hips').getWorldPosition(V()).toArray()},false)
+  const result=belts(root,group,true,detail)
+  for(const o of group.children){o.geometry.dispose();o.material.dispose()}
+  return result
+}
+
+// Compare the decoded clips in both loaders. Checking the actual skeleton
+// excludes the extra normalized control nodes created by the VRM plugin.
+export function playback(){
+  function parts(key){
+    let bones
+    const morphs=new Map()
+    pool[key].root.traverse(o=>{
+      if(!o.isSkinnedMesh)return
+      bones??=o.skeleton.bones
+      if(o.morphTargetInfluences?.length){
+        const name=o.name
+        if(morphs.has(name))throw Error('Ambiguous morph mesh '+name)
+        morphs.set(name,o.morphTargetInfluences)
+      }
+    })
+    return {bones,morphs}
+  }
+  const vrm=parts('v6'),glb=parts('glb'),{actor}=pool.v6
+  const pairs=vrm.bones.map((o,i)=>{
+    if(glb.bones[i].name!==o.name)throw Error(o.name+' bone order')
+    return [o,glb.bones[i]]
+  })
+  const morphs=[...vrm.morphs].map(([name,a])=>{
+    const b=glb.morphs.get(name)
+    if(b?.length!==a.length)throw Error('Morph count '+name)
+    return [name,a,b]
+  })
+  const clips={},report={bones:pairs.length,meshes:morphs.length,frames:0,clips}
+  for(const [take,d] of Object.entries(actor.takes)){
+    const row=clips[take]={frames:d.frames+1,positionMm:0,rotationElement:0,targetWeight:0}
+    for(let i=0;i<row.frames;i++){
+      const opts={take,time:i/actor.fps,face:null}
+      pose('v6',opts);pose('glb',opts);report.frames++
+      for(const [a,b] of pairs){
+        const v=a.matrixWorld.elements,g=b.matrixWorld.elements
+        const mm=1000*Math.hypot(v[12]-g[12],v[13]-g[13],v[14]-g[14])
+        if(row.positionMm<mm){row.positionMm=mm;row.farthest=[a.name,i]}
+        for(let j=0;j<12;j++)row.rotationElement=Math.max(row.rotationElement,Math.abs(v[j]-g[j]))
+      }
+      for(const [name,a,b] of morphs)for(let j=0;j<a.length;j++){
+        const w=Math.abs(a[j]-b[j])
+        if(row.targetWeight<w){row.targetWeight=w;row.target=[name,j,i]}
+      }
+    }
+  }
+  return report
 }

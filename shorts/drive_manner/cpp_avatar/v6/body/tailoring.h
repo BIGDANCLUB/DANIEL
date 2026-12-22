@@ -24,13 +24,13 @@ Weights collarWeights(double y){
 double opening(V p){
     double x=abs(p.x),y=p.y;
     if(x>110)return -50.;
-    static const Curve edge{{160,44.2},{187,46.8},{203,48.3},{218,48.9},
-        {231,50.1},{241,53.4},{253,57.3},{267,61.4}};
+    static const Curve edge{{160,44.2},{187,46.8},{203,48.4},{218,49.16},
+        {231,50.68},{241,52.76},{253,56.13},{267,58.53}};
     double r=hypot(p.z+5.8,3.);
     double cheek=edge(y)-x+.072*(r-14.)-1.9*smooth(-8.,-39.,p.z);
     // An elliptical lower armhole, tangent to the straight upper part.
-    double pit=y-266.4+.0147*sq(r);
-    return .5*(cheek+pit+hypot(cheek-pit,14.4));
+    double pit=y-262.32+.0114*sq(r);
+    return .5*(cheek+pit+hypot(cheek-pit,25.32));
 }
 V skinColor(V p,V n){
     double x=abs(p.x),y=p.y,z=p.z;
@@ -47,8 +47,12 @@ V skinColor(V p,V n){
             double hollowCurve=y-(241.+.053*sq(x-77.)-.27*z);
             double pinch=bell(hollowCurve,0.,4.6)*bell(x,78,15)*smooth(-7,7,z);
             light+=.102*bell(hollowCurve,-5.,5.)*bell(x,77.,15.)*front-.161*pinch;
-            light-=.232*pit+.204*bell(opening(p),.4,3.8);
-            rose+=.159*pit+.084*hollow;
+            light-=.197*pit+.209*bell(opening(p),.4,3.1);
+            double axilla=bell(x,82.,16.3)*smooth(-6.,8.,z);
+            double deltoid=y+.014*sq(x-81.)-.39*(x-81.)+.48*z;
+            light+=axilla*(.184*bell(deltoid,237.,3.83)-.327*bell(deltoid,241.6,2.88)
+                -.217*bell(deltoid,244.,5.76));
+            rose+=.109*pit+.053*hollow;
             light+=.33*bell(y,207,9)*bell(x,77,15);
         }
         double elbow=bell(x,196,16), wrist=bell(x,333,11);
@@ -69,7 +73,10 @@ V skinColor(V p,V n){
     }else{
         double knee=bell(y,719,26);
         rose+=.35*knee+.13*bell(y,908,15);
-        light-=.42*smooth(808.,766.,y)+.21*bell(y,901,5);
+        light-=.41*smooth(805.,766.,y)+.38*bell(y,901,5);
+        double edge=787.1+.093*(x-52.)+.086*z;
+        light-=.54*smooth(edge+7.,edge-7.4,y)*smooth(751.,771.,y);
+        light-=.13*bell(y,edge-6.6,6.21)*smooth(-12.,8.,z);
         light+=.093*bell(y,816,56)*smooth(-16,8,z);
     }
     light+=.105*dot(n,unit({sgn(p.x)*.29,-.75,.65}));
@@ -177,16 +184,30 @@ struct Builder{
         auto &contour=parts.back().primitives[ink];start=contour.pts.size();
         for(auto a:mesh.pts){
             double r=line.r;
+            V hue=line.c;
             if(mat==skin){
                 if(a.p.y<400){
                     r*=1.-.23*smooth(336,398,abs(a.p.x));
                     r*=1.-.92*bell(opening(a.p),0,3);
+                    double interior=smooth(50.,61.,abs(a.p.x))*smooth(117.,105.,abs(a.p.x))*
+                        smooth(210.,224.,a.p.y)*smooth(-32.,-14.,a.p.z);
+                    // In a raised pose the inner fold becomes the outside
+                    // silhouette. Keep a narrow, warm edge in both poses.
+                    r*=1.-.562*interior;
+                    hue=mix(hue,rgb(0xcb897b),interior);
                 }
             }
-            a.p+=a.n*r;a.n=-a.n;a.c=line.c;
+            a.p+=a.n*r;a.n=-a.n;a.c=hue;
             contour.pts.push_back(a);
         }
-        for(auto i=mesh.idx.rbegin();i!=mesh.idx.rend();++i)contour.idx.push_back(*i+start);
+        for(size_t i=mesh.idx.size();i>0;i-=3){
+            bool flush=true;
+            for(int k=1;k<=3;k++){
+                auto j=mesh.idx[i-k];
+                if(len(contour.pts[start+j].p-mesh.pts[j].p)>(mat==skin?.092:.026))flush=false;
+            }
+            if(!flush)for(int k=1;k<=3;k++)contour.idx.push_back(start+mesh.idx[i-k]);
+        }
     }
 };
 // Stretch-knit eases over the chest instead of tracing the centre depression.
@@ -207,7 +228,7 @@ Pt garment(const Corner &c){
     double cup=3.44*sq(sin(a*2))*bell(y,275,29)*front;
     drape.z+=cup;
     double gathered=bell(y,346-2.6*cos(4.2*a),10);
-    double fold=(sin(12*a+.19*y+.3*sin(4*a))*.66+.22*cos(17*a-.15*y))*gathered;
+    double fold=(sin(12*a+.19*y+.3*sin(4*a))*.78+.38*cos(17*a-.15*y))*gathered;
     double amt=smooth(204,269,y);
     double distance=1.92+1.13*bell(y,223,27)+.3*cos(a);
     V n=unit({sin(a),0,cos(a)});
@@ -218,20 +239,26 @@ Pt garment(const Corner &c){
     double ridge=210.4-.14*x+1.51*cos(.127*x);
     double clavicle=bell(y,ridge,3.01)*bell(x,31.,19.)*front;
     q+=n*radius+Z*(1.6*clavicle);
-    double hem=347.6+1.45*sin(3*a+.39)+.87*sin(7*a)-.32*cos(12*a);
+    // Keep the binding tangent to the pectoral fold at the front.
+    // The skin shares this same profile over the last two centimetres.
+    double frontTurn=smooth(-8.,12.,p.z)*bell(x,66.7,14.2)*bell(y,246.3,9.7);
+    q.x-=sgn(p.x)*3.84*frontTurn;
+    q.z+=.28*frontTurn;
+    double hem=346.51+1.85*sin(3*a+.39)+1.06*sin(7*a)-.39*cos(12*a);
     double crease=bell(y,hem,2.22)*front;
     double roll=bell(y,hem+.24,3.6);
     double pinch=bell(y,hem+4.73,2.03);
     double wrinkle=bell(y,hem-5.26,2.9)*bell(abs(a),1.,.88);
-    q+=n*(1.28*roll-.35*pinch-.55*wrinkle);
+    q+=n*(1.02*roll-.42*pinch-.47*wrinkle);
     q.y+=.72*sin(7*a+.72)*bell(y,344,8);
-    double u=phase+.0055*gathered*sin(4.7*a+.156*y)*smooth(0.,.28,abs(a));
+    double u=phase+.0089*gathered*sin(4.7*a+.197*y)*smooth(0.,.28,abs(a));
     double shade=.93+.081*cos(a)+.034*cos(4.5*a)*front-.084*bell(y,192,6)
         -.27*bell(y,311-3.1*sq(sin(a*2)),19)*front-.11*bell(y,354.,4.)
         +.049*fold-.063*bell(c.d,5.,4.);
     shade+=.077*bell(y,266,16)*front*bell(x,34,20);
-    shade+=.063*clavicle-.093*bell(y,ridge+2.9,2.4)*front*bell(x,34,23);
-    shade+=.043*crease+.079*roll-.129*pinch-.088*wrinkle;
+    shade+=.114*clavicle-.147*bell(y,ridge+3.17,2.69)*front*bell(x,34,23);
+    shade+=.031*crease+.054*roll-.147*pinch-.079*wrinkle;
+    shade-=.045*bell(y,348.1,8.71)*bell(abs(a),.79,.52)*cos(6*a+.37*y);
     V color=mix(rgb(0xa52b3d),rgb(0x781931),.23*smooth(.59,1.44,abs(a)))*shade;
     return Pt(q,color,u,sat((y-177)/183.));
 }
@@ -284,8 +311,8 @@ void merinoMap(){
     Bitmap map(1024,512);
     for(int j=0;j<map.h;j++)for(int i=0;i<map.w;i++){
         double u=(i+.5)/map.w,v=(j+.5)/map.h;
-        double r=14*u,d=abs(r-round(r));
-        double yarn=.012*sin(tau*(r*6.+.117*zig(v*73)))+.007*cos(tau*71*v);
+        double r=16*u,d=abs(r-round(r));
+        double yarn=.023*sin(tau*(r*6.+.117*zig(v*73)))+.013*cos(tau*71*v);
         V c=white*(.974-.125*bell(d,0,.087)+.034*bell(d,.126,.066)+yarn);
         map.set(i,j,mix(c,V{165,125,141},.91*bell(d,0,.028)));
     }
@@ -299,7 +326,7 @@ void highNeck(){
         double a=tau*u;
         double edge=t+.027*sin(a*3-.33)*smooth(.36,.86,t)+.014*sin(a*6.1)*smooth(.56,.87,t);
         double ease=.38*sin(8*a+2*t)*bell(t,.81,.31)+.12*cos(28*a);
-        double r=22.16+5.04*t*t+.67*t+1.88*bell(edge,.877,.158)-.42*bell(edge,.57,.142)+ease;
+        double r=22.16+5.04*t*t+.67*t+1.45*bell(edge,.864,.186)-.42*bell(edge,.57,.142)+ease;
         double y=164.115+27.1*t+(5.55+1.31*t)*cos(a)+1.08*sin(3*a+.5)*t*t;
         y+=.33*sin(7*a+4.1*t)*t;
         return V{r*sin(a),y,-5.5+(r+1.24)*cos(a)};
@@ -337,15 +364,25 @@ void highNeck(){
 }
 void waistband(){
     belt(); // original belt, loops, holes, tongue and metal rim
+    // Keep the original casting, buckle position and tongue. Polish the
+    // upper bevel and give the inside of the opening a muted brass shadow.
+    for(auto& pt:parts.back().primitives[metal].pts){
+        const V p=pt.p;
+        double highlight=.35*bell(p.y,356.4,1.21)+.24*bell(p.x,-9.2,.72);
+        double sheen=bell(p.x+.46*(p.y-365.),-5.2,3.1)*smooth(66.55,67.52,p.z);
+        pt.c=mix(pt.c,rgb(0xffeab1),min(.8,highlight+.51*sheen));
+        pt.c*=.93+.09*smooth(66.,67.86,p.z)-.15*bell(p.y,372.31,.56);
+    }
     Mesh &strap=parts[parts.size()-2].primitives[leather];
     for(auto& pt:strap.pts){
         V p=pt.p;
         double y=p.y;
         double a=atan2(p.x,p.z-18.);
-        double sheen=.49+.25*cos(5.8*a+.7)+.12*cos(2*a);
+        double sheen=.56+.27*cos(5.8*a+.7)+.14*cos(2*a);
         if(y<361.||y>370.||len(pt.c)>34.){
-            pt.c+=V{27.,17.,14.}*(sheen*(.59+.36*bell(y,358.,1.25))+.15);
-            pt.c*=1.-.19*bell(y,373.,1.16)-.18*bell(y,356.6,1.);
+            pt.c+=V{26.,17.,13.}*(sheen*(.72+.53*bell(y,358.,1.41))+.19);
+            pt.c*=1.-.23*bell(y,373.,1.16)-.12*bell(y,356.6,1.);
+            pt.c+=V{17,14,11}*(.57+.43*cos(5.6*a-.85))*(bell(y,357.,.9)+bell(y,371.,.83));
         }
     }
 }

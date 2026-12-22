@@ -122,7 +122,7 @@ function bands(group,edges){
   }
   return strips
 }
-export function belts(root,belt,edges=true){
+export function belts(root,belt,edges=true,trace=false){
   belt.updateWorldMatrix(true,true)
   const strips=bands(belt,edges),box=new T.Box3()
   const result={tested:0,crossings:0,edges:0,regions:{}}
@@ -141,6 +141,12 @@ export function belts(root,belt,edges=true){
           if(!crossing(a,b,c,...v)&&!crossing(...v,a,b,c))continue
           const name=which+'/'+id+'/'+o.material.name
           add(result.regions[name]??=empty(),hit)
+          if(trace){
+            const a=o.geometry.attributes.position
+            const rec=result.regions[name].bind??=[]
+            const j=idx[i]
+            rec.push([a.getX(j)/S,1014.7375-a.getY(j)/S,a.getZ(j)/S].map(v=>+v.toFixed(1)))
+          }
           if(which.includes('Edge'))result.edges++
           else result.crossings++
           break

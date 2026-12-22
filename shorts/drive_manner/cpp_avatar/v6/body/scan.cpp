@@ -107,7 +107,7 @@ struct Skin{
             Point v=neutral[i],p{};
             for(auto&s:shapes)if(morph[s.type]!=0)v=v+s.delta[i]*morph[s.type];
             for(int k=0;k<4;k++)if(weights[i][k]>0)p=p+palette[joints[i][k]]*v*weights[i][k];
-            points[i]=p;
+            points[i]=part==99?v:p;
         }
         for(int i=int(bvh.size())-1;i>=0;i--){
             auto&n=bvh[i];
@@ -196,6 +196,7 @@ struct Hits{
 };
 bool compare(int a,int b){
     if(a>b)swap(a,b);
+    if(b==99)return a!=99;
     if(a==2)return b==11;
     if(a==3)return b>=4&&b<=7;
     if(a>=4&&a<=7)return b==8||(b>=11&&b<=16);
@@ -212,9 +213,9 @@ int main(int argc,char**argv){
     const int self=getenv("SELF")?atoi(getenv("SELF")):0;
     cout<<fixed<<setprecision(3);
     for(unsigned i=0;i<poses;i++){
-        float morph[3];input(morph,3);
+        float morph[6];input(morph,6);
         auto matrices=arrayOf<Matrix>(joints);
-        for(auto&m:parts)m.deform(matrices,morph);
+        for(auto&m:parts)m.deform(matrices,morph+(m.part==8?3:0));
         if(self){
             for(unsigned a=0;a<count;a++)if(parts[a].part==self){
                 Hits hits{parts[a],parts[a]};

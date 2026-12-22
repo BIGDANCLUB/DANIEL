@@ -1,0 +1,429 @@
+年度,Fiscal year,会社名,Company name,系統,Line,駅,Station,マーク Mark,乗車人員 Boarding passengers／総数 Total,乗車人員 Boarding passengers／定期 Commuter Pass,乗車人員 Boarding passengers／普通 Tickets,降車人員 Deboarding passengers／総数 Total,降車人員 Deboarding passengers／定期 Commuter Pass,降車人員 Deboarding passengers／普通 Tickets
+令和2,2020,総数,Total,,,,,,2199063,1350813,848250,2184675,1342639,842037
+令和3,2021,総数,Total,,,,,,2403476,1393990,1009485,2387228,1384992,1002234
+令和4,2022,総数,Total,,,,,,2695086,1501175,1193911,2677154,1491531,1185623
+令和5,2023,総数,Total,,,,,,2886192,1580913,1305273,2865964,1570853,1295112
+令和6,2024,総数,Total,,,,,,2980938,1626286,1354657,2958185,1616030,1342160
+令和6,2024,区部,Ku area only,,,,,,2405051,1297650,1107413,2382217,1287394,1094827
+令和6,2024,小田急電鉄,Odakyu Electric Railway,,,,,,321106,180249,140857,320874,180249,140625
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,,,,304880,170270,134610,305024,170270,134755
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,新宿,Shinjuku,※,83697,46896,36801,80902,46896,34006
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,南新宿,Minami-Shinjuku,※,685,183,502,748,183,565
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,参宮橋,Sangubashi,※,2369,879,1490,2443,879,1564
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,代々木八幡,Yoyogi-Hachiman,※,3435,1570,1865,3342,1570,1772
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,代々木上原,Yoyogi-Uehara,※,47638,27734,19905,50574,27734,22841
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,東北沢,Higashi-Kitazawa,※,1459,537,922,1471,537,934
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,下北沢,Shimo-Kitazawa,※,22102,9822,12281,22247,9822,12425
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,世田谷代田,Setagaya-Daita,※,1792,761,1031,1706,761,945
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,梅ヶ丘,Umegaoka,※,5926,3600,2327,5856,3600,2257
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,豪徳寺,Gotokuji,※,5116,2483,2633,4926,2483,2442
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,経堂,Kyodo,※,14955,8723,6232,15060,8723,6336
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,千歳船橋,Chitose-Funabashi,※,10270,5953,4316,10124,5953,4170
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,祖師ヶ谷大蔵,Soshigaya-Okura,※,8675,4931,3744,8704,4931,3773
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,成城学園前,Seijogakuen-Mae,※,14749,8661,6088,14639,8661,5978
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,喜多見,Kitami,※,5655,3265,2390,5583,3265,2318
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,狛江,Komae,,8120,4829,3291,8187,4829,3358
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,和泉多摩川,Izumi-Tamagawa,,2686,1659,1027,2597,1659,938
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,鶴川,Tsurukawa,,10991,6795,4197,11045,6795,4250
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,玉川学園前,Tamagawagakuen-Mae,,7516,4848,2668,7516,4848,2668
+令和6,2024,小田急電鉄,Odakyu Electric Railway,小田原線,Odawara Line,町田,Machida,,47043,26142,20901,47356,26142,21214
+令和6,2024,小田急電鉄,Odakyu Electric Railway,多摩線,Tama Line,,,,16226,9980,6246,15850,9980,5870
+令和6,2024,小田急電鉄,Odakyu Electric Railway,多摩線,Tama Line,小田急永山,Odakyu Nagayama,,4979,2880,2099,4953,2880,2073
+令和6,2024,小田急電鉄,Odakyu Electric Railway,多摩線,Tama Line,小田急多摩センタｰ,Odakyu Tama Center,,8625,5341,3284,8293,5341,2952
+令和6,2024,小田急電鉄,Odakyu Electric Railway,多摩線,Tama Line,唐木田,Karakida,,2622,1758,864,2603,1758,845
+令和6,2024,西武鉄道,Seibu Railway,,,,,,503949,300289,203661,503802,300289,203514
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,,,,216060,127743,88318,214366,127743,86623
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,池袋,Ikebukuro,※,79156,48471,30685,77108,48471,28638
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,椎名町,Shiinamachi,※,3811,1900,1911,3714,1900,1813
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,東長崎,Higashi-Nagasaki,※,4664,2702,1962,4660,2702,1959
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,江古田,Ekoda,※,5869,3423,2446,5875,3423,2452
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,桜台,Sakuradai,※,2758,1305,1453,2729,1305,1424
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,練馬,Nerima,◎※,16475,8723,7752,17156,8723,8433
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,中村橋,Nakamurabashi,※,7030,4155,2876,7006,4155,2851
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,富士見台,Fujimidai,※,5094,2802,2292,5027,2802,2225
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,練馬高野台,Nerima-Takanodai,※,4846,2525,2322,4779,2525,2255
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,石神井公園,Shakujii-Koen,※,14000,8361,5639,14008,8361,5646
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,大泉学園,Oizumi-Gakuen,※,14652,8519,6133,14634,8519,6115
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,保谷,Hoya,,10412,6619,3793,10378,6619,3759
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,ひばりケ丘,Hibarigaoka,,12551,7162,5389,12558,7162,5396
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,東久留米,Higashi-Kurume,,9352,5464,3887,9344,5464,3880
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,清瀬,Kiyose,,11423,7242,4182,11399,7242,4157
+令和6,2024,西武鉄道,Seibu Railway,池袋線,Ikebukuro Line,秋津,Akitsu,,13966,8370,5596,13991,8370,5622
+令和6,2024,西武鉄道,Seibu Railway,西武有楽町線,Seibu Yurakucho Line,,,※,31273,18941,12332,33178,18941,14237
+令和6,2024,西武鉄道,Seibu Railway,西武有楽町線,Seibu Yurakucho Line,小竹向原,Kotake-Mukaihara,,24120,14731,9388,26271,14731,11539
+令和6,2024,西武鉄道,Seibu Railway,西武有楽町線,Seibu Yurakucho Line,新桜台,Shin-Sakuradai,,1834,978,857,1768,978,790
+令和6,2024,西武鉄道,Seibu Railway,西武有楽町線,Seibu Yurakucho Line,練馬,Nerima,◎,5319,3232,2087,5140,3232,1908
+令和6,2024,西武鉄道,Seibu Railway,豊島線,Toshima Line,,,※,2996,1147,1849,2813,1147,1666
+令和6,2024,西武鉄道,Seibu Railway,豊島線,Toshima Line,練馬,Nerima,◎,118,3,114,139,3,136
+令和6,2024,西武鉄道,Seibu Railway,豊島線,Toshima Line,豊島園,Toshimaen,,2879,1144,1734,2674,1144,1530
+令和6,2024,西武鉄道,Seibu Railway,山口線,Yamaguchi Line,,,,58,26,32,61,26,35
+令和6,2024,西武鉄道,Seibu Railway,山口線,Yamaguchi Line,多摩湖,Tamako,◎,58,26,32,61,26,35
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,,,,173717,103365,70351,173813,103365,70448
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,西武新宿,Seibu-Shinjuku,※,28180,15988,12191,25618,15988,9629
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,高田馬場,Takadanobaba,※,48246,30261,17985,51805,30261,21544
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,下落合,Shimo-Ochiai,※,2274,951,1324,2063,951,1112
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,中井,Nakai,※,5026,2846,2179,5061,2846,2215
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,新井薬師前,Araiyakushi-Mae,※,3637,1955,1682,3557,1955,1602
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,沼袋,Numabukuro,※,3324,1703,1621,3247,1703,1544
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,野方,Nogata,※,4287,2296,1991,4259,2296,1963
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,都立家政,Toritsu-Kasei,※,3262,1943,1319,3241,1943,1298
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,鷺ノ宮,Saginomiya,※,5650,3343,2307,5442,3343,2099
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,下井草,Shimo-Igusa,※,4127,2594,1534,4085,2594,1491
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,井荻,Iogi,※,3436,1941,1496,3381,1941,1441
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,上井草,Kami-Igusa,※,3426,2126,1300,3443,2126,1318
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,上石神井,Kami-Shakujii,※,7649,4826,2823,7582,4826,2756
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,武蔵関,Musashi-Seki,※,5441,3309,2132,5304,3309,1994
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,東伏見,Higashi-Fushimi,,3996,2432,1563,3974,2432,1542
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,西武柳沢,Seibu-Yagisawa,,2942,1509,1432,2889,1509,1380
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,田無,Tanashi,,12431,7691,4740,12410,7691,4719
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,花小金井,Hana-Koganei,,9967,6142,3825,9923,6142,3781
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,小平,Kodaira,◎,4957,2832,2125,4962,2832,2129
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,久米川,Kumegawa,,5595,3054,2542,5674,3054,2620
+令和6,2024,西武鉄道,Seibu Railway,新宿線,Shinjuku Line,東村山,Higashi-Murayama,◎,5864,3623,2241,5894,3623,2271
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,,,,27289,16992,10297,27144,16992,10152
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,小平,Kodaira,◎,1534,805,729,1483,805,678
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,萩山,Hagiyama,◎,1085,595,491,1057,595,462
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,小川,Ogawa,◎,2496,1445,1051,2435,1445,990
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,東大和市,Higashi-Yamatoshi,,4398,2545,1853,4361,2545,1816
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,玉川上水,Tamagawajosui,,7191,4662,2529,7212,4662,2550
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,武蔵砂川,Musashi-Sunagawa,,2231,1436,795,2204,1436,768
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,西武立川,Seibu-Tachikawa,,2197,1399,798,2185,1399,786
+令和6,2024,西武鉄道,Seibu Railway,拝島線,Haijima Line,拝島,Haijima,,6158,4105,2053,6206,4105,2101
+令和6,2024,西武鉄道,Seibu Railway,西武園線,Seibuen Line,,,,642,325,318,619,325,295
+令和6,2024,西武鉄道,Seibu Railway,西武園線,Seibuen Line,東村山,Higashi-Murayama,◎,47,6,42,51,6,45
+令和6,2024,西武鉄道,Seibu Railway,西武園線,Seibuen Line,西武園,Seibuen,,595,319,276,568,319,249
+令和6,2024,西武鉄道,Seibu Railway,国分寺線,Kokubunji Line,,,,24367,15908,8459,24247,15908,8339
+令和6,2024,西武鉄道,Seibu Railway,国分寺線,Kokubunji Line,国分寺,Kokubunji,◎,12868,8461,4407,12746,8461,4285
+令和6,2024,西武鉄道,Seibu Railway,国分寺線,Kokubunji Line,恋ケ窪,Koigakubo,,2289,1368,921,2274,1368,906
+令和6,2024,西武鉄道,Seibu Railway,国分寺線,Kokubunji Line,鷹の台,Takanodai,,4454,3082,1372,4409,3082,1327
+令和6,2024,西武鉄道,Seibu Railway,国分寺線,Kokubunji Line,小川,Ogawa,◎,2488,1510,978,2479,1510,969
+令和6,2024,西武鉄道,Seibu Railway,国分寺線,Kokubunji Line,東村山,Higashi-Murayama,◎,2268,1487,782,2338,1487,852
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,,,,16155,9065,7090,16169,9065,7104
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,国分寺,Kokubunji,◎,7411,4159,3252,7562,4159,3403
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,一橋学園,Hitotsubashi-Gakuen,,3758,2083,1675,3677,2083,1594
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,青梅街道,Ome-Kaido,,1458,852,606,1457,852,605
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,萩山,Hagiyama,◎,620,229,390,588,229,359
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,八坂,Yasaka,,1157,642,515,1168,642,526
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,武蔵大和,Musashi-Yamato,,1375,871,504,1346,871,475
+令和6,2024,西武鉄道,Seibu Railway,多摩湖線,Tamako Line,多摩湖,Tamako,◎,377,229,148,372,229,143
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,,,,11392,6778,4615,11392,6778,4615
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,武蔵境,Musashi-Sakai,,5278,3224,2054,5307,3224,2083
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,新小金井,Shin-Koganei,,738,383,355,730,383,347
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,多磨,Tama　　　,,2370,1338,1032,2344,1338,1006
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,白糸台,Shiraitodai   ,,1179,674,505,1193,674,519
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,競艇場前,Kyoteijo-Mae,,548,250,299,538,250,289
+令和6,2024,西武鉄道,Seibu Railway,多摩川線,Tamagawa Line,是政,Koremasa,,1279,909,370,1280,909,371
+令和6,2024,東急電鉄,Tokyu Railways,,,,,,664691,356817,307878,644062,346561,297504
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,,,※,162562,80475,82088,161811,80475,81336
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,渋谷,Shibuya,◎,76063,39938,36125,75116,39938,35179
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,代官山,Daikan-Yama,,5037,1598,3438,5465,1598,3867
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,中目黒,Naka-Meguro,,32728,17218,15511,32428,17218,15210
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,祐天寺,Yutenji,,5472,2358,3114,5444,2358,3086
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,学芸大学,Gakugei-Daigaku,,13214,6403,6811,13320,6403,6917
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,都立大学,Toritsu-Daigaku,,8563,3687,4877,8370,3687,4683
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,自由が丘,Jiyugaoka,◎,15423,6661,8762,15767,6661,9105
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,田園調布,Den-En-Chofu,◎,3480,1668,1812,3495,1668,1827
+令和6,2024,東急電鉄,Tokyu Railways,東横線,Toyoko Line,多摩川,Tamagawa,◎,2582,944,1638,2406,944,1462
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,,,※,81798,44051,37748,82532,44051,38481
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,目黒,Meguro,,48929,27865,21064,50087,27865,22222
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,不動前,Fudo-Mae,,5481,2623,2859,5109,2623,2487
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,武蔵小山,Musashi-Koyama,,9758,4666,5092,9953,4666,5287
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,西小山,Nishi-Koyama,,6114,3571,2543,5933,3571,2362
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,洗足,Senzoku,,2608,1123,1484,2608,1123,1484
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,大岡山,Ookayama,◎,3894,1929,1965,3850,1929,1920
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,奥沢,Okusawa,,2206,975,1231,2228,975,1253
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,田園調布,Den-En-Chofu,◎,2014,997,1017,2038,997,1041
+令和6,2024,東急電鉄,Tokyu Railways,目黒線,Meguro Line,多摩川,Tamagawa　,◎,794,302,493,726,302,425
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,,,,213124,122479,90647,213451,122479,90972
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,渋谷,Shibuya,◎※,109868,67273,42595,110681,67273,43410
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,池尻大橋,Ikejiri-Ohashi,※,11716,6442,5275,11348,6442,4906
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,三軒茶屋,Sangen-Jaya,◎※,24835,12977,11858,24942,12977,11965
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,駒沢大学,Komazawa-Daigaku,※,13709,7887,5823,13398,7887,5511
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,桜新町,Sakura-Shimmachi,※,12478,7328,5150,12450,7328,5122
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,用賀,Yoga,※,11896,6252,5643,11852,6252,5599
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,二子玉川,Futako-Tamagawa  ,◎※,16191,7553,8638,16349,7553,8795
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,つくし野,Tsukushino,,1950,1223,728,1950,1223,727
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,すずかけ台,Suzukakedai,,1927,1208,719,1892,1208,684
+令和6,2024,東急電鉄,Tokyu Railways,田園都市線,Den-En-Toshi Line,南町田グランベリーパーク,Minami-Machida Grandberry Park,,8554,4336,4218,8589,4336,4253
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,,,※,80799,39251,41549,80196,39251,40944
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,大井町,Oimachi,,21464,11450,10014,21181,11450,9731
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,下神明,Shimo-Shimmei,,1707,884,824,1710,884,827
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,戸越公園,Togoshi-Koen,,2453,1114,1339,2510,1114,1396
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,中延,Nakanobu,,3853,2065,1787,3971,2065,1906
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,荏原町,Ebara-Machi,,2786,1470,1317,2754,1470,1284
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,旗の台,Hatanodai,◎,4779,2338,2441,4634,2338,2296
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,北千束,Kita-Senzoku,,1331,573,758,1321,573,748
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,大岡山,Ookayama,◎,4739,2540,2199,4808,2540,2268
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,緑が丘,Midorigaoka,,1899,781,1118,1784,781,1002
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,自由が丘,Jiyugaoka,◎,9383,3238,6146,9282,3238,6044
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,九品仏,Kuhombutsu,,2333,1145,1188,2313,1145,1168
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,尾山台,Oyamadai,,5687,3229,2458,5618,3229,2389
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,等々力,Todoroki,,4965,2651,2314,4926,2651,2275
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,上野毛,Kaminoge,,4079,2042,2037,4035,2042,1993
+令和6,2024,東急電鉄,Tokyu Railways,大井町線,Oimachi Line,二子玉川,Futako-Tamagawa ,◎,9341,3731,5609,9349,3731,5617
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,,,※,70226,39174,31051,70401,39174,31229
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,五反田,Gotanda,,17512,10866,6646,17427,10866,6561
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,大崎広小路,Osakihirokoji,,1348,515,834,1443,515,928
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,戸越銀座,Togoshi-Ginza,,3517,1644,1872,3554,1644,1909
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,荏原中延,Ebara-Nakanobu,,2336,1251,1085,2327,1251,1077
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,旗の台,Hatanodai,◎,2552,1064,1489,2393,1064,1330
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,長原,Nagahara,,2631,1381,1249,2800,1381,1419
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,洗足池,Senzoku-Ike,,3120,1805,1315,3098,1805,1294
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,石川台,Ishikawa-Dai,,2743,1285,1458,2687,1285,1402
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,雪が谷大塚,Yukigaya-Otsuka,,4025,2186,1839,4138,2186,1952
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,御嶽山,Ontakesan,,4271,2819,1452,4338,2819,1520
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,久が原,Kugahara,,2856,1344,1512,2853,1344,1508
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,千鳥町,Chidoricho,,2794,1581,1212,2760,1581,1179
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,池上,Ikegami,,6427,3439,2988,6414,3439,2975
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,蓮沼,Hasunuma,,1571,702,869,1441,702,739
+令和6,2024,東急電鉄,Tokyu Railways,池上線,Ikegami Line,蒲田,Kamata,◎,12523,7292,5231,12728,7292,5436
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,,,※,35614,21131,14483,35671,21131,14542
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,多摩川,Tamagawa　,◎,703,280,424,639,280,360
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,沼部,Numabe,,1892,1014,878,1863,1014,850
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,鵜の木,Unoki,,3568,1884,1684,3536,1884,1653
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,下丸子,Shimomaruko,,5757,3864,1893,5718,3864,1854
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,武蔵新田,Musashi-Nitta,,4730,2654,2075,4654,2654,2000
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,矢口渡,Yaguchi-No-Watashi,,4728,2665,2063,4582,2665,1916
+令和6,2024,東急電鉄,Tokyu Railways,東急多摩川線,Tokyu Tamagawa Line,蒲田,Kamata,◎,14236,8770,5466,14679,8770,5909
+令和6,2024,東急電鉄,Tokyu Railways,世田谷線,Setagaya Line,,,※,20568,10256,10312,-,-,-
+令和6,2024,京浜急行電鉄,Keikyu Corporation,,,,,,176460,77139,99321,175853,77139,98714
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,,,※,131824,63640,68184,130712,63640,67072
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,泉岳寺,Sengakuji,,34725,15674,19051,34447,15674,18773
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,品川,Shinagawa,,43947,20561,23386,43698,20561,23137
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,北品川,Kitashinagawa,,1630,979,651,1619,979,640
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,新馬場,Shimbamba,,2783,1335,1448,2691,1335,1356
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,青物横丁,Aomono-Yokocho,,6518,3627,2891,6510,3627,2883
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,鮫洲,Samezu,,1784,972,812,1722,972,750
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,立会川,Tachiaigawa,,3255,1707,1548,3147,1707,1440
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,大森海岸,Omorikaigan,,2479,1097,1382,2470,1097,1373
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,平和島,Heiwajima,,8034,4432,3602,7940,4432,3508
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,大森町,Omorimachi,,3966,2280,1686,3934,2280,1654
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,梅屋敷,Umeyashiki,,2984,1512,1472,2969,1512,1457
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,京急蒲田,Keikyu Kamata,◎,11169,4810,6359,11073,4810,6263
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,雑色,Zoshiki,,5589,3060,2529,5583,3060,2523
+令和6,2024,京浜急行電鉄,Keikyu Corporation,本線,Main Line,六郷土手,Rokugodote,,2961,1594,1367,2909,1594,1315
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,,,※,44636,13499,31137,45141,13499,31642
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,糀谷,Kojiya,,5121,2818,2303,5147,2818,2329
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,大鳥居,Otorii,,5537,2685,2852,5579,2685,2894
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,穴守稲荷,Anamori-Inari,,3650,1816,1834,3855,1816,2039
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,天空橋,Tenkubashi,,3413,1619,1794,3469,1619,1850
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,羽田空港第3ターミナル,Haneda Airport Terminal3,,6697,1475,5222,6626,1475,5151
+令和6,2024,京浜急行電鉄,Keikyu Corporation,空港線,Airport Line,羽田空港第1・第2ターミナル,Haneda Airport Terminal1・2,,20218,3086,17132,20465,3086,17379
+令和6,2024,京王電鉄,Keio Corporation,,,,,,563489,310253,253237,563295,310253,253043
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,,,,411870,229958,181912,411551,229958,181593
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,新宿,Shinjuku,※,122149,72247,49903,122482,72247,50235
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,初台,Hatsudai,※,10892,4995,5897,10791,4995,5796
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,幡ケ谷,Hatagaya,※,5547,2300,3247,5391,2300,3091
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,笹塚,Sasazuka,※,13358,7387,5971,13359,7387,5972
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,代田橋,Daitabashi,※,3174,1654,1521,3084,1654,1431
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,明大前,Meidaimae,◎※,9487,5746,3741,9410,5746,3664
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,下高井戸,Shimo-Takaido,※,7204,3760,3444,7110,3760,3350
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,桜上水,Sakurajosui,※,6640,4034,2607,6581,4034,2548
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,上北沢,Kami-Kitazawa,※,2688,1382,1306,2670,1382,1289
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,八幡山,Hachiman-Yama,※,6928,4222,2706,6839,4222,2617
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,芦花公園,Roka-Koen,※,2578,1170,1408,2538,1170,1367
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,千歳烏山,Chitose-Karasuyama,※,14563,7846,6717,14523,7846,6677
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,仙川,Sengawa,,12859,7731,5127,12951,7731,5220
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,つつじケ丘,Tsutsujigaoka,,7488,4011,3477,7341,4011,3330
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,柴崎,Shibasaki,,3000,1614,1386,2956,1614,1342
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,国領,Kokuryo,,6047,3661,2387,5995,3661,2335
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,布田,Fuda,,2518,1711,808,2408,1711,697
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,調布,Chofu,◎,21567,10387,11180,21712,10387,11324
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,西調布,Nishi-Chofu,,3085,1753,1333,2992,1753,1239
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,飛田給,Tobitakyu,,4824,2058,2766,4919,2058,2861
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,武蔵野台,Musashinodai,,4087,2537,1551,4073,2537,1536
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,多磨霊園,Tama-Reien,,2375,1124,1252,2314,1124,1190
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,東府中,Higashi-Fuchu,◎,3681,1812,1869,3598,1812,1786
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,府中競馬正門前,Fuchukeiba-Seimommae,,427,26,402,464,26,438
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,府中,Fuchu,,14850,7144,7706,14904,7144,7760
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,分倍河原,Bubaigawara,,15673,9696,5977,15690,9696,5995
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,中河原,Nakagawara,,4518,2528,1990,4534,2528,2006
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,聖蹟桜ケ丘,Seiseki-Sakuragaoka,,10592,5792,4800,10665,5792,4874
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,百草園,Mogusaen,,1380,688,692,1333,688,645
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,高幡不動,Takahatafudo,◎,9087,5594,3493,9115,5594,3520
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,多摩動物公園,Tama-Dobutsukoen,,738,360,378,724,360,364
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,南平,Minamidaira,,1786,1095,692,1776,1095,681
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,平山城址公園,Hirayamajoshi-Koen,,1419,783,636,1406,783,622
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,長沼,Naganuma,,716,352,364,686,352,334
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,北野,Kitano,◎,3751,1898,1853,3727,1898,1829
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王八王子,Keio-Hachioji,,8706,4851,3856,8750,4851,3899
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王片倉,Keio-Katakura,,933,498,435,943,498,445
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,山田,Yamada,,950,475,475,946,475,471
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,めじろ台,Mejirodai,,2600,1595,1005,2578,1595,983
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,狭間,Hazama,,1402,732,670,1453,732,721
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,高尾,Takao,,4182,2261,1921,4305,2261,2045
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,高尾山口,Takaosanguchi,,1963,245,1718,1938,245,1693
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王多摩川,Keio-Tamagawa,,2760,1590,1170,2708,1590,1118
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王よみうりランド,Keio-Yomiuri-Land,,2729,1073,1656,2682,1073,1608
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,稲城,Inagi,,3512,2127,1385,3516,2127,1390
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王永山,Keio-Nagayama,,7298,4117,3181,7345,4117,3228
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王多摩センター,Keio-Tama-Center,,14309,8165,6144,14453,8165,6288
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,京王堀之内,Keio-Horinouchi,,5272,2931,2340,5302,2931,2370
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,南大沢,Minami-Osawa,,9835,5791,4044,9848,5791,4057
+令和6,2024,京王電鉄,Keio Corporation,京王線,Keio Line,多摩境,Tamasakai,,3739,2413,1326,3723,2413,1310
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,,,,151620,80295,71325,151744,80295,71450
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,渋谷,Shibuya,※,52527,28750,23777,52203,28750,23453
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,神泉,Shinsen,※,1858,699,1159,2142,699,1443
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,駒場東大前,Komaba-Todaimae,※,6477,4150,2328,6372,4150,2223
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,池ノ上,Ikenoue,※,1696,656,1040,1654,656,997
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,下北沢,Shimo-Kitazawa,※,19497,8762,10735,19776,8762,11014
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,新代田,Shindaita,※,1632,623,1009,1567,623,944
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,東松原,Higashi-Matsubara,※,2861,1540,1321,2769,1540,1229
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,明大前,Meidaimae,◎※,7164,3909,3255,7215,3909,3306
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,永福町,Eifukucho,※,5450,2787,2663,5515,2787,2728
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,西永福,Nishi-Eifuku,※,3270,1675,1596,3153,1675,1478
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,浜田山,Hamadayama,※,5015,2617,2398,5046,2617,2429
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,高井戸,Takaido,※,6932,4250,2682,6860,4250,2610
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,富士見ヶ丘,Fujimigaoka,※,2405,1160,1245,2374,1160,1214
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,久我山,Kugayama,※,7003,3901,3102,6928,3901,3027
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,三鷹台,Mitakadai,,3622,2169,1454,3521,2169,1352
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,井の頭公園,Inokashira-Koen,,1222,587,635,1207,587,620
+令和6,2024,京王電鉄,Keio Corporation,井の頭線,Inokashira Line,吉祥寺,Kichijoji,,22988,12060,10928,23444,12060,11384
+令和6,2024,京成電鉄,Keisei Electric Railway,,,,,,150179,81119,69060,149724,81119,68605
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,,,※,83501,41579,41922,82584,41579,41005
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,京成上野,Keisei-Ueno,,9708,3542,6166,7985,3542,4443
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,日暮里,Nippori,,17478,9106,8372,19547,9106,10441
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,新三河島,Shim-Mikawashima,,1078,484,594,1068,484,584
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,町屋,Machiya,,3477,1800,1677,3645,1800,1845
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,千住大橋,Senjuohashi,,3074,1693,1381,3044,1693,1351
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,京成関屋,Keisei-Sekiya,,4257,2577,1680,4264,2577,1687
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,堀切菖蒲園,Horikirishobuen,,4047,2202,1845,4018,2202,1816
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,お花茶屋,Ohanajaya,,5979,3603,2376,5968,3603,2365
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,青砥,Aoto,◎,4970,2597,2373,5035,2597,2438
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,京成高砂,Keisei-Takasago,◎,24969,11399,13570,23616,11399,12217
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,京成小岩,Keisei-Koiwa,,3317,1904,1413,3267,1904,1363
+令和6,2024,京成電鉄,Keisei Electric Railway,本線,Main Line,江戸川,Edogawa,,1147,672,475,1127,672,455
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,,,※,60266,35931,24335,60732,35931,24801
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,押上,Oshiage,,40176,24206,15970,41157,24206,16951
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,京成曳舟,Keisei-Hikifune,,3725,1902,1823,3550,1902,1648
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,八広,Yahiro,,2705,1566,1139,2632,1566,1066
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,四ツ木,Yotsugi,,3357,1917,1440,3280,1917,1363
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,京成立石,Keisei-Tateishi,,6347,4226,2121,6289,4226,2063
+令和6,2024,京成電鉄,Keisei Electric Railway,押上線,Oshiage Line,青砥,Aoto,◎,3956,2114,1842,3824,2114,1710
+令和6,2024,京成電鉄,Keisei Electric Railway,金町線,Kanamachi Line,,,※,6412,3609,2803,6408,3609,2799
+令和6,2024,京成電鉄,Keisei Electric Railway,金町線,Kanamachi Line,京成高砂,Keisei-Takasago,◎,529,228,301,537,228,309
+令和6,2024,京成電鉄,Keisei Electric Railway,金町線,Kanamachi Line,柴又,Shibamata,,1580,715,865,1569,715,854
+令和6,2024,京成電鉄,Keisei Electric Railway,金町線,Kanamachi Line,京成金町,Keisei-Kanamachi,,4303,2666,1637,4302,2666,1636
+令和6,2024,東武鉄道,Tobu Railway ,,,,,,305370,183616,121754,304468,183616,120852
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,,,※,157216,94609,62607,157326,94609,62717
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,浅草,Asakusa,,7349,2717,4632,6915,2717,4198
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,とうきょうスカイツリｰ,Tokyo Skytree,,21920,13764,8156,21809,13764,8045
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,曳舟,Hikifune,◎,4432,2290,2142,4539,2290,2249
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,東向島,Higashi-Mukojima,,3488,1986,1502,3527,1986,1541
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,鐘ヶ淵,Kanegafuchi,,2382,1283,1099,2337,1283,1054
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,堀切,Horikiri,,773,536,237,766,536,230
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,牛田,Ushida,,3810,2243,1567,3790,2243,1547
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,北千住,Kita-Senju,,74931,46749,28182,75706,46749,28957
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,小菅,Kosuge,,1161,611,550,1124,611,513
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,五反野,Gotanno,,6720,4259,2461,6684,4259,2425
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,梅島,Umejima,,6499,4140,2359,6428,4140,2288
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,西新井,Nishiarai,◎,11409,6531,4878,11333,6531,4802
+令和6,2024,東武鉄道,Tobu Railway ,東武スカイツリｰライン,Tobu Skytree Line,竹ノ塚,Takenotsuka,,12342,7500,4842,12368,7500,4868
+令和6,2024,東武鉄道,Tobu Railway ,大師線,Daishi Line,,,※,2428,1442,986,2425,1442,983
+令和6,2024,東武鉄道,Tobu Railway ,大師線,Daishi Line,西新井,Nishiarai,◎,121,6,115,126,6,120
+令和6,2024,東武鉄道,Tobu Railway ,大師線,Daishi Line,大師前,Daishimae,,2307,1436,871,2299,1436,863
+令和6,2024,東武鉄道,Tobu Railway ,亀戸線,Kameido Line,,,※,10005,5803,4202,9947,5803,4144
+令和6,2024,東武鉄道,Tobu Railway ,亀戸線,Kameido Line,曳舟,Hikifune,◎,957,434,523,981,434,547
+令和6,2024,東武鉄道,Tobu Railway ,亀戸線,Kameido Line,小村井,Omurai,,2052,1284,768,2019,1284,735
+令和6,2024,東武鉄道,Tobu Railway ,亀戸線,Kameido Line,東あずま,Higashi-Azuma,,1478,824,654,1419,824,595
+令和6,2024,東武鉄道,Tobu Railway ,亀戸線,Kameido Line,亀戸水神,Kameidosuijin,,825,422,403,794,422,372
+令和6,2024,東武鉄道,Tobu Railway ,亀戸線,Kameido Line,亀戸,Kameido,,4693,2839,1854,4734,2839,1895
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,,,※,135721,81762,53959,134770,81762,53008
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,池袋,Ikebukuro,,76946,48669,28277,76169,48669,27500
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,北池袋,Kita-Ikebukuro,,1940,926,1014,1840,926,914
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,下板橋,Shimo-Itabashi,,2974,1575,1399,2883,1575,1308
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,大山,Oyama,,8869,4794,4075,8900,4794,4106
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,中板橋,Naka-Itabashi,,5149,2928,2221,4991,2928,2063
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,ときわ台,Tokiwadai,,7904,4735,3169,7890,4735,3155
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,上板橋,Kami-Itabashi,,9365,5520,3845,9335,5520,3815
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,東武練馬,Tobu-Nerima,,10238,6122,4116,10268,6122,4146
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,下赤塚,Shimo-Akatsuka,,2657,1245,1412,2718,1245,1473
+令和6,2024,東武鉄道,Tobu Railway ,東上線,Tojo Line,成増,Narimasu,,9679,5248,4431,9776,5248,4528
+令和6,2024,北総鉄道,Hokuso Railway,,,,,,12221,8007,4214,12451,8007,4444
+令和6,2024,北総鉄道,Hokuso Railway,北総線,Hokuso Line,,,※,12221,8007,4214,12451,8007,4444
+令和6,2024,北総鉄道,Hokuso Railway,北総線,Hokuso Line,京成高砂,Keisei-Takasago,,11197,7412,3785,11460,7412,4048
+令和6,2024,北総鉄道,Hokuso Railway,北総線,Hokuso Line,新柴又,Shin-Shibamata,,1024,595,429,991,595,396
+令和6,2024,高尾登山電鉄,Takao Tozan Railway,,,,,,1982,28,1954,1982,28,1954
+令和6,2024,高尾登山電鉄,Takao Tozan Railway,,,清滝,Kiyotaki,,559,14,545,626,14,612
+令和6,2024,高尾登山電鉄,Takao Tozan Railway,,,高尾山,Takaosan,,626,14,612,559,14,545
+令和6,2024,高尾登山電鉄,Takao Tozan Railway,,,山麓（リフト）,Sanroku (Chair Lift),,339,0,339,458,0,458
+令和6,2024,高尾登山電鉄,Takao Tozan Railway,,,山上（リフト）,Sanjo (Chair Lift),,458,0,458,339,0,339
+令和6,2024,東京モノレール,Tokyo Monorail,,,,,※,40968,15272,25696,40968,15272,25696
+令和6,2024,東京モノレール,Tokyo Monorail,,,モノレール浜松町,Monorail Hamamatsucho,,17422,6092,11330,16979,6092,10887
+令和6,2024,東京モノレール,Tokyo Monorail,,,天王洲アイル,Tennozu Isle,,4231,2098,2133,4205,2098,2107
+令和6,2024,東京モノレール,Tokyo Monorail,,,大井競馬場前,Oi Keibajo Mae,,2135,1031,1104,2182,1031,1151
+令和6,2024,東京モノレール,Tokyo Monorail,,,流通センター,Ryutsu Center,,2803,1789,1014,2925,1789,1136
+令和6,2024,東京モノレール,Tokyo Monorail,,,昭和島,Showajima,,1065,802,263,1075,802,273
+令和6,2024,東京モノレール,Tokyo Monorail,,,整備場,Seibijo,,295,198,97,344,198,146
+令和6,2024,東京モノレール,Tokyo Monorail,,,天空橋,Tenkubashi ,,2346,1293,1053,1833,1293,540
+令和6,2024,東京モノレール,Tokyo Monorail,,,羽田空港第3ターミナル,Haneda Airport Terminal3,,2000,204,1796,1908,204,1704
+令和6,2024,東京モノレール,Tokyo Monorail,,,新整備場,Shin Seibijo,,656,284,372,937,284,653
+令和6,2024,東京モノレール,Tokyo Monorail,,,羽田空港第1ターミナル,Haneda Airport Terminal1,,3685,503,3182,4025,503,3522
+令和6,2024,東京モノレール,Tokyo Monorail,,,羽田空港第2ターミナル,Haneda Airport Terminal2,,4330,978,3352,4555,978,3577
+令和6,2024,御岳登山鉄道,Mitake Tozan Railway,,,,,,419,11,408,419,11,408
+令和6,2024,御岳登山鉄道,Mitake Tozan Railway,,,滝本,Takimoto,,212,6,206,207,5,202
+令和6,2024,御岳登山鉄道,Mitake Tozan Railway,,,御岳山,Mitakesan,,207,5,202,212,6,206
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,,,,,,41211,8099,33111,41210,8099,33111
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,,,※,41211,8099,33111,41211,8099,33111
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,新橋,Shimbashi,,10535,2175,8359,10646,2119,8527
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,汐留,Shiodome,,1371,228,1143,1448,242,1206
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,竹芝,Takeshiba,,909,95,814,954,99,854
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,日の出,Hinode,,447,106,341,439,104,335
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,芝浦ふ頭,Shibaura-Futo,,888,351,537,943,359,584
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,お台場海浜公園,Odaiba-Kaihinkoen,,2462,572,1890,2417,573,1843
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,台場,Daiba,,3636,390,3246,3602,408,3194
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,東京国際クルーズターミナル,Tokyo International Cruise Terminal,,582,165,418,688,166,522
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,テレコムセンター,Telecom Center,,1641,755,886,1729,765,964
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,青海,Aomi,,426,66,360,461,69,392
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,東京ビッグサイト,Tokyo Big Sight ,,3439,433,3006,3554,462,3092
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,有明,Ariake,,1654,289,1365,1649,280,1370
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,有明テニスの森,Ariake Tennis-No-Mori,,1613,291,1322,1610,290,1320
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,市場前,Shijo-Mae,,3044,631,2413,2968,651,2317
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,新豊洲,Shin-Toyosu,,1896,153,1742,1892,148,1743
+令和6,2024,ゆりかもめ,Yurikamome Inc. ,東京臨海新交通臨海線,Tokyo Waterfront New Transit Waterfront Line,豊洲,Toyosu,,6668,1400,5269,6211,1365,4846
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,,,,,,82282,37262,45020,82282,37262,45020
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,,,※,82282,37262,45020,82282,37262,45020
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,新木場,Shin-Kiba ,,11126,5196,5930,10903,5196,5707
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,東雲,Shinonome ,,2696,1679,1017,2670,1679,991
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,国際展示場,Kokusai-Tenjijo  ,,12806,5002,7804,12912,5002,7910
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,東京テレポート,Tokyo Teleport ,,8461,3150,5311,8199,3150,5049
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,天王洲アイル,Tennozu Isle,,5719,2875,2844,5813,2875,2938
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,品川シーサイド,Shinagawa Seaside　,,6852,3888,2964,6791,3888,2903
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,大井町,Oimachi ,,13339,6295,7044,13584,6295,7289
+令和6,2024,東京臨海高速鉄道,Tokyo Waterfront Area Rapid Transit， Inc.,りんかい線,Rinkai Line,大崎,Osaki ,,21283,9176,12107,21410,9176,12233
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,,,,50618,28315,22303,50618,28315,22303
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,多摩センター,Tama Center  ,,6288,3980,2308,6325,3980,2345
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,松が谷,Matsugaya    ,,452,214,238,478,214,265
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,大塚・帝京大学,Otsuka・Teikyo-Daigaku,,1717,915,802,1571,915,656
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,中央大学・明星大学,Chuo-Daigaku・Meisei-Daigaku ,,5069,3980,1089,5119,3980,1139
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,多摩動物公園,Tama-Dobutsukoen  ,,457,111,347,436,111,326
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,程久保,Hodokubo  ,,325,153,172,300,153,146
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,高幡不動,Takahatafudo  ,,4300,2407,1893,4318,2407,1911
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,万願寺,Manganji  ,,1502,774,728,1464,774,690
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,甲州街道,Koshukaido,,1682,997,685,1635,997,638
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,柴崎体育館,Shibasaki-Taiikukan  ,,827,367,460,766,367,399
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,立川南,Tachikawa-Minami  ,,5768,3247,2520,5868,3247,2620
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,立川北,Tachikawa-Kita  ,,7986,3851,4135,8079,3851,4228
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,高松,Takamatsu ,,1326,488,838,1367,488,879
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,立飛,Tachihi  ,,2550,599,1951,2671,599,2072
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,泉体育館,Izumi-Taiikukan  ,,1189,712,477,1182,712,470
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,砂川七番,Sunagawa-Nanaban ,,915,537,378,880,537,343
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,玉川上水,Tamagawajosui  ,,4522,2569,1953,4498,2569,1929
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,桜街道,Sakurakaido,,1297,783,514,1240,783,457
+令和6,2024,多摩都市モノレール,Tokyo Tama Intercity Monorail Co.， Ltd,,,上北台,Kamikitadai ,,2446,1630,816,2420,1630,790
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,,,,,,65993,39810,26183,66177,39810,26367
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,,,※,65993,39810,26183,66177,39810,26367
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,秋葉原,Akihabara,,22653,14005,8648,22138,14005,8133
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,新御徒町,Shin-Okachimachi,,8476,5481,2995,9028,5481,3548
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,浅草,Asakusa,,4528,1587,2941,4338,1587,2751
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,南千住,Minami-Senju,,2413,1251,1162,2257,1251,1006
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,北千住,Kita-Senju,,19257,11677,7580,19905,11677,8228
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,青井,Aoi,,2432,1608,824,2374,1608,766
+令和6,2024,首都圏新都市鉄道,Metropolitan Intercity Railway Company  ,つくばエクスプレス,Tsukuba Express,六町,Rokucho,,6234,4201,2033,6137,4201,1935
+,,,,,,,,,,,,,,
+東京都統計年鑑（令和6年）TOKYO STATISTICAL YEARBOOK ( 2024 ) 4　運輸・観光 4　TRANSPORT AND TOURISM ,,,,,,,,,,,,,,
+4-12  私鉄の駅別乗降車人員 4-12　NUMBER OF PASSENGERS ON PRIVATE RAILWAY TRAINS BY STATION,,,,,,,,,,,,,,
+各駅の乗降車人員は最新年度1年間の合計である。同一会社内の乗り継ぎは除く。 ◎印は同一会社内の乗換え駅を示す。 ※印は区部にある駅 (線) を示す。,,,,,,,,,,,,,,
+The number of boarding and deboarding passengers for each station is a one-year total for the most recent fiscal year. Figures exclude transit for same company lines. Stations marked with ◎ indicate transit stations for same company lines. ※ refers to stations (lines) located in the ku area.,,,,,,,,,,,,,,
+資料：私鉄各社 Source: Private railway companies,,,,,,,,,,,,,,
+（単位　千人) (In thousands),,,,,,,,,,,,,,

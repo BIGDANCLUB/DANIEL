@@ -24,6 +24,7 @@ struct Surface {
         subdivide();
         levelShoulders();
         armpit();
+        elbowFold();
         updateNormals();
     }
     void subdivide(){
@@ -125,6 +126,23 @@ struct Surface {
             }
             size_t k=0;
             for(auto [i,f]:active)points[i]=move(relaxed[k++]);
+        }
+    }
+    void elbowFold(){
+        // Linear skinning shortens the inside of the joint. Let the inner
+        // skin fold over a longer distance than the olecranon, so adjacent
+        // loops stay in order at full flexion. Keep CC0 weights outside.
+        for(auto &v:points){
+            int s=v.p.x<0?-1:1;
+            const auto &a=side(s);
+            V q=mirror(v.p-pivot(a.elbow),s);
+            if(abs(q.x)>58||abs(q.y)>45)continue;
+            double interior=max(q.z*.85,q.z*.30-q.y*.95);
+            double bent=smooth(-6.,12.,interior);
+            double t=mix(19.,48.,bent);
+            double flex=smooth(-t,t,q.x+.063*q.z);
+            double w=(.39+.61*smooth(-6.,5.,interior))*smooth(57.,43.,abs(q.x));
+            v.w=blended(v.w,{{a.arm,1-flex},{a.elbow,flex}},w);
         }
     }
     void updateNormals(){

@@ -112,7 +112,7 @@ Offsets poseNormals(GLB &glb,int id,int mat,Mesh&m){
                     }else if(seat){
                         socket[i]=.63*bell(t,34.,14.7)*bell(v.z,7.4,13.)*bell(v.y,237.,12.);
                         socket[i]+=.36*bell(t,11.,9.2)*smooth(-10.,1.,v.z);
-                        pad[i]=.64*bell(t,34.,12.5)*bell(v.z,7.4,12.)*bell(v.y,237.,12.);
+                        pad[i]=.068*bell(t,34.,12.5)*bell(v.z,7.4,12.)*bell(v.y,237.,12.);
                         pad[i]+=.27*bell(t,51.,6.8)*smooth(228.,232.,v.y);
                         double thumb=smooth(.03,.69,c.fingerWeight)*(c.digit==4?1.:0.);
                         smoothFactor[i]=(.49*thumb*bell(t,25,13)+.31*bell(t,12.,13.))*mask[i];

@@ -122,7 +122,10 @@ struct Handset {
         if(digit==4){
             V axis=unit({38,21,21});
             double along=dot(v,axis);
-            double t=sat(influence*1.068)*smooth(5,31,along);
+            double ridge=v.z+.34*(v.y-11)-.38*(v.x-36.);
+            double web=smooth(9.8,22.,ridge);
+            double t=mix(sat(influence*1.068),web,.92*bell(v.x,34,19))*smooth(5,31,along);
+            t*=smooth(.0,.32,influence);
             desired=roll(desired,oppose(v),t);
         }else if(digit>=0){
             double t=smooth(40.,58.,v.x)*smooth(.01,.81,influence);

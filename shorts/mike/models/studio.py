@@ -23,6 +23,9 @@ def reset():
     s.render.image_settings.quality=96
     s.view_settings.view_transform='AgX'
     s.view_settings.look='AgX - Medium High Contrast'
+    s.view_settings.exposure=-.24
+    s.cycles_curves.shape='THICK'
+    s.cycles_curves.subdivisions=1
     s.world=bpy.data.worlds.new('Fill')
     s.world.use_nodes=True
     s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.40,.41,.45,1)

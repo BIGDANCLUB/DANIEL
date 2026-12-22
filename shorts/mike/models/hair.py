@@ -1,261 +1,327 @@
-"""Swept locks with parallel-transport frames, longitudinal UVs and fine tips."""
+"""Native Cycles hair. Groom in eye-relative centimetres, rig the guides."""
 from studio import *
 from mathutils.bvhtree import BVHTree
-import cv2
+from scipy.ndimage import gaussian_filter, map_coordinates
+from PIL import Image
 
-def surface(w):
-    v=w.v-w.O
-    bvh=BVHTree.FromPolygons(v.tolist(),F.tolist())
-    a=np.arange(96)*pi/48
-    # Latitude of the hairline; notch at the temple and around the ear.
-    low=np.interp(abs((a+pi)%(2*pi)-pi),[0,.31,.62,.87,1,1.16,1.3,1.45,1.8,2,2.45,pi],
-                  [31,35,34,22,14,-18,-2,0,2,-19,-43,-48])
-    if w.fem:low-=np.where(np.cos(a)<.45,12,0)
-    b=np.linspace(np.radians(low),np.full_like(a,pi/2-.002),24)
-    rays=np.stack([np.sin(a)*np.cos(b),-np.cos(a)*np.cos(b),np.sin(b)],2)
-    center=np.array([0,7.9,1.1])
-    v=[]
-    for d in rays.reshape(-1,3):
-        p,_,_,_=bvh.ray_cast(Vector(center),Vector(d))
-        v.append(np.array(p) if p is not None else center+d*8)
-    p=np.array(v).reshape(rays.shape)
-    for _ in range(3):p=.5*p+.25*(np.roll(p,1,1)+np.roll(p,-1,1))
-    p+=rays*(.36+.42*np.sin(b).clip(0))[:,:,None]
-    p[0]-=rays[0]*.45
-    return p
+class Scalp:
+    def __init__(self,w):
+        self.C=np.array([0.,7.9,1.45])
+        self.w=w
+        self.bvh=BVHTree.FromPolygons((w.v[:N]-w.O).tolist(),F.tolist())
+        self.na=192
+        self.nz=96
+        a,z=np.meshgrid(np.arange(self.na)*2*pi/self.na,np.linspace(-1.19,pi/2,self.nz))
+        ray=np.stack([np.cos(z)*np.sin(a),-np.cos(z)*np.cos(a),np.sin(z)],2)
+        self.D=np.array([self.bvh.ray_cast(Vector(self.C),Vector(d))[3] or 9 for d in ray.reshape(-1,3)]).reshape(a.shape)
+        self.D=gaussian_filter(self.D,(.68,.68),mode=('nearest','wrap'))
+        # Boundary azimuths picked from the three fitted portraits. The second
+        # dip runs in front of the helix, the last follows the nape.
+        t=np.array([0,.31,.6,.82,1.01,1.12,1.21,1.28,1.4,1.62,1.86,2.02,2.23,2.53,pi])
+        z=np.array([29,32,32,23,13,1,-25,-14,-6,-3,-4,-18,-35,-48,-51])
+        if w.fem:z=np.array([29,32,30,22,11,4,-6,-8,-7,-7,-12,-21,-35,-49,-52])
+        self.bounds=(t,np.radians(z))
+    def edge(self,a):
+        return np.interp(abs((a+pi)%(2*pi)-pi),*self.bounds)
+    def on(self,a,b,d=0):
+        a,b=np.broadcast_arrays(a,b)
+        q=np.stack([np.cos(b)*np.sin(a),-np.cos(b)*np.cos(a),np.sin(b)],-1)
+        return self.C+q*(self.radius(q)+d)[...,None]
+    def radius(self,q):
+        a=np.arctan2(q[...,0],-q[...,1])%(2*pi)
+        b=np.arcsin(np.clip(q[...,2],-1,1))
+        return map_coordinates(self.D,[(b+1.19)/(pi/2+1.19)*(self.nz-1),a/(2*pi)*self.na],order=1,mode='grid-wrap')
+    def cap(self,color):
+        a=np.arange(160)*pi/80
+        t=np.linspace(0,1,40)[:,None]
+        edge=self.edge(a)+.028+.016*np.sin(a*23)+.017*np.cos(a*43)
+        p=self.on(a,edge+(pi/2-edge)*t,.053-.135*gauss(t/.024))
+        o=grid('Pigmented scalp',p+self.w.O,mat('Hair roots',color,.76),sub=1)
+        return o
+    def clear(self,q):
+        v=q-self.C
+        r=np.linalg.norm(v,axis=-1)
+        d=norm(v)
+        lift=np.maximum(0,self.radius(d)+.092-r)
+        lift*=smooth((q[...,2]+9.5)/3.2)
+        q+=d*lift[...,None]
+        # Front waves over dress and rear waves over the shoulder blades.
+        if self.w.name=='emily':
+            x,y,z=q.transpose(2,0,1)
+            front=(y<8)&(z<-10)
+            front_depth=np.interp(-z,[9,11,15,18,21,24,27,30,33,36,44],[4,4,5,1,-2,-4,-7.8,-11,-12.4,-12.6,-10])
+            y-=np.maximum(y-front_depth,0)*front*smooth((-z-10)/4)
+            back_clear=22.4+.28*np.sin(x*.78+z*.26)
+            y+=np.maximum(0,back_clear-y)*(~front)*smooth((-z-12)/9)
+            y-=.84*smooth((y-12)/6)*smooth((z+12)/5)
+            z-=.38*smooth((z-6)/5)
+            z-=smooth((z-2)/5)*smooth((y-9)/7)*(1.7+1.2*smooth((y-14)/2))
+            y+=smooth((z-3)/5)*gauss((y+2.8)/2)*.76
+            y-=smooth((y-12)/5)*smooth((z-3)/4)*.66
+            x-=.74*gauss((z-2)/3)*smooth((6-y)/6)*smooth((-x-3)/3)*-1
+        else:
+            x,y,z=q.transpose(2,0,1)
+            x*=1-.052*gauss((z-1.9)/2)*smooth((y-5)/3)*smooth((abs(x)-7.2)/1.35)
+        return q
 
-def hairmat(w):
-    rng=np.random.default_rng(31)
-    x=rng.normal(size=1536)
-    fiber=np.zeros((256,len(x)))
-    for width,power in [(2,.16),(8,.22),(80,.17),(220,.14)]:
-        a=rng.normal(size=(3,1536//width))
-        fiber+=cv2.resize(a,(1536,256),interpolation=cv2.INTER_CUBIC)*power
-    fiber+=x*.15
-    tone=np.array([184,132,81]) if w.name=='emily' else np.array([78,49,34])
-    if w.name=='npc_woman':tone=np.array([109,76,58])
-    if w.name in ('npc_man','npc_a'):tone=np.array([46,36,34])
-    a=np.linspace(0,1,256)[:,None]
-    fiber*=.76
-    fiber+=.91-.26*(a**5)
-    path=TMP/(w.name+'-strand.png')
-    cv2.imwrite(str(path),np.clip(fiber[:,:,None]*tone[::-1],4,250).astype('uint8'))
-    m=mat('Silk',(.97,.96,.96),.55,texture=path)
-    param(m,'Specular IOR Level',.145)
-    param(m,'Anisotropic',.45)
+def palette(w):
+    # Sample roots, body, ends and foils in the reference. No texture on hair.
+    p=np.asarray(Image.open(ROOT/'turn'/(('emily' if w.fem else 'mike')+'_face_front.png')))
+    patches=[(654,161,50),(407,223,50),(355,723,65),(627,81,84)] if w.fem else [(710,154,39),(540,105,58),(400,245,74),(672,76,69)]
+    colors=[np.percentile(p[y-24:y+24,x-24:x+24,:3].reshape(-1,3),pct,axis=0) for x,y,pct in patches]
+    return (np.array(colors)/255)**2.2
+
+def shader(w,colors):
+    m=mat('Strand colour',colors[1],.55)
     nt=m.node_tree
-    bump=nt.nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value=.26
-    bump.inputs['Distance'].default_value=.00043
-    nt.links.new(nt.nodes.get('Image Texture').outputs[0],bump.inputs['Height'])
-    nt.links.new(bump.outputs[0],nt.nodes.get('Principled BSDF').inputs['Normal'])
+    h=nt.nodes.new('ShaderNodeBsdfHair')
+    h.component='Reflection'
+    h.inputs['RoughnessU'].default_value=.32
+    h.inputs['RoughnessV'].default_value=.76
+    a=nt.nodes.new('ShaderNodeAttribute');a.attribute_name='strand_color'
+    nt.links.new(a.outputs[0],h.inputs['Color'])
+    add=nt.nodes.new('ShaderNodeAddShader')
+    low=nt.nodes.new('ShaderNodeEmission')
+    low.inputs[1].default_value=.115 if w.fem else .15
+    nt.links.new(a.outputs[0],low.inputs[0])
+    nt.links.new(low.outputs[0],add.inputs[0])
+    nt.links.new(h.outputs[0],add.inputs[1])
+    sheen=nt.nodes.new('ShaderNodeBsdfHair')
+    sheen.inputs['RoughnessU'].default_value=.22
+    sheen.inputs['RoughnessV'].default_value=.44
+    sheen.inputs['Color'].default_value=(.104,.091,.073,1) if w.fem else (.071,.061,.055,1)
+    top=nt.nodes.new('ShaderNodeAddShader')
+    nt.links.new(sheen.outputs[0],top.inputs[0])
+    nt.links.new(add.outputs[0],top.inputs[1])
+    nt.links.new(top.outputs[0],nt.nodes.get('Material Output').inputs[0])
     return m
 
-class Groom:
-    def __init__(self,w):
-        self.w=w
-        self.rng=np.random.default_rng(32)
-        self.body=Bundle()
-        self.tips=Bundle()
-    def lock(self,points,width,depth=1,count=3,axis=(1,0,0),steps=26):
-        rng=self.rng
-        if not self.w.main:steps=13;count=0
-        p=spline(points,steps)
-        if self.w.name=='emily':
-            x,y,z=p.T.copy()
-            p[:,1]+=smooth((6-y)/6)*smooth((abs(x)-2)/3)*gauss((z+.65)/4.9)*6
-            p[:,2]+=smooth((4-y)/4)*smooth((6-abs(x))/3)*gauss((z-6)/2)*.54
-            p[:,0]*=1-.045*gauss((z-6)/5)
-            p[:,2]-=smooth((z-6)/5)*.57
-            p[:,1]-=.27*gauss((z-6.5)/1.5)*smooth((4-abs(x))/1.75)
-            p[:,0]-=.5*smooth((5-y)/4)*gauss((z-8)/2)
-            p[:,1]+=.95*gauss((z-9)/2)*smooth((2-y)/3)
-        if self.w.name=='mike':
-            x,y,z=p.T.copy()
-            p[:,1]-=1.58*smooth((y-10)/4)*smooth((-z-3)/4)
-            p[:,0]*=1-.065*smooth((y-10)/4)*smooth((-z-3)/4)
-
-        t=np.linspace(0,1,len(p))
-        tangent=norm(np.gradient(p,axis=0))
-        u=[norm(np.cross(tangent[0],np.cross(axis,tangent[0])))]
-        for d in tangent[1:]:u.append(norm(u[-1]-np.dot(d,u[-1])*d))
-        u=np.array(u)
-        b=np.cross(tangent,u)
-        k=rng.uniform(-.33,.33)+np.sin(7*t+rng.uniform(0,6))*.27
-        u,b=(np.cos(k)[:,None]*u+np.sin(k)[:,None]*b,np.cos(k)[:,None]*b-np.sin(k)[:,None]*u)
-        taper=.015+.985*(smooth(t/.18)*smooth((1-t)/.34))**.42
-        r=width*taper
-        n=10 if self.w.main else 7
-        a=np.linspace(0,2*pi,n)[None,:,None]
-        hull=p[:,None,:]+r[:,None,None]*(np.cos(a)*u[:,None,:]+np.sin(a)*b[:,None,:]*depth)
-        uv=np.stack(np.broadcast_arrays(rng.random()+np.linspace(0,width*.46,n),.98-.96*t[:,None]),2)
-        self.body.add(hull+self.w.O,uv,False)
-        for j in range(count):
-            a=rng.uniform(0,2*pi)+.24*np.sin(5*t+rng.random()*4)
-            dist=r+rng.uniform(.024,.27)+(.08 if self.w.fem else .025)*np.sin(12*t+j)
-            strand=p+dist[:,None]*(np.cos(a)[:,None]*u+np.sin(a)[:,None]*b*depth)
-            strand+=t[:,None]**5*rng.normal(size=3)*width*.4
-            edge=rng.uniform(.009,.024)*taper[:,None]*u
-            self.tips.add(np.stack((strand-edge,strand+edge),1)+self.w.O,wrap=False)
-    def finish(self):
-        pigment(self.w,self.body.create('Locks',hairmat(self.w)))
-        if self.tips.size:self.tips.create('Silk threads',mat('Tips','edc989' if self.w.fem else '946447',.41))
-def short(g):
-    rng=g.rng
-    for s in [-1,1]:
-        for j in range(24):
-            t=j/23
-            p=np.array([[6.7-1.8*t,4.7-4*t,-2.7+8*t],[7.3-.7*t,4-1.7*t,1+6*t],
-                 [7.83-.1*t,6.5,1.5+6.2*t],[8.1-.2*t,9,1.75+5.6*t],
-                 [7.62,12.5,.3+6*t],[6.2,15.2,-2.2+6*t],[4.1,17,-5.8+6*t],[1,17.9,-7+6*t]])
-            p[:,0]*=s
-            p+=rng.normal(size=p.shape)*.145
-            g.lock(p,.43+.37*t,.76,4,(0,0,1),22)
-        for j in range(15):
-            t=j/14
-            x=6.4*t
-            p=[[s*x,12,6],[s*(x+1),15-t*1.5,6],[s*(x+.2),17.6-3*t*t,3.9],
-               [s*x,18.4-2.4*t*t,0],[s*(x-.3),17.7-2.8*t*t,-3.8],[s*(x-.5),15-3*t*t,-7.4+t*1.2]]
-            g.lock(p,.82,.88,2,steps=18)
-        for j in range(12):
-            t=j/11
-            p=np.array([[6,2.2,3+3*t],[7.1,3.4,4+3*t],[7.3,6,6+2*t],[6.4,10,8.3],[5.8,12,6.6],[6,15,4]])+rng.normal(size=(6,3))*.26
-            p[:,0]*=s
-            g.lock(p,.94,.93,2,(0,0,1),17)
-        for j in range(12):
-            t=j/11
-            p=np.array([[7.1,6,-.6+t],[7.8,9,1.4+t],[7.37,12.5,.2+t*2],[6.4,14,-2.7+t*3],[5.7-t*2,15.3,-5],[4.8-t,15.6,-6.9]])+rng.normal(size=(6,3))*.26
-            p[:,0]*=s
-            g.lock(p,.78,.82,1,(0,0,1),16)
-    for j in range(46):
-        t=2*j/45-1
-        x=t*6
-        k=t*t
-        h=.6*sin(t*5)+.16*cos(t*11)
-        p=np.array([[x,-.25+2.7*k,5.9-.5*k],[x+.72,-1.7+3*k,7.7-k+h*.36],
-            [x+.33,-.65+3*k,10.05-2.6*k+h*.65],[x-.91,2.8+2*k,11.18-2.4*k+h*.65],
-            [x*1.07-.53,6.6,11.22-2.85*k],[x*1.18+.22,9.8,11.09-3.2*k],
-            [x*1.14,13.4-k,9.8-3*k],[x,16.1-1.5*k,7.2-2.5*k],
-            [x*.93,17.8-k*2.3,3.4-2*k],[x*.88,17.7-k*2,-1.5-k]])
-        p+=rng.normal(size=p.shape)*.16
-        g.lock(p,rng.uniform(.51,.99),.92,5,steps=32)
-
-def long(g):
-    rng=g.rng
-    # Fan from the part over the crown. Vary phase and length across the back.
+def family(p,count):
+    return CubicSpline(np.linspace(0,1,len(p)),np.array(p),axis=0)(np.linspace(0,1,count))
+def guides(sc):
+    """Control lines sculpted in three views. Return groups, density and spread."""
+    rng=np.random.default_rng(25)
+    if sc.w.name!='emily':
+        lines=[]
+        for t in np.linspace(-1,1,28):
+            x=t*5.96;k=t*t
+            a=t*.86
+            r=sc.on(np.array([a]),sc.edge(a))[0]
+            h=.55*sin(t*5)+.15*cos(t*10)
+            lines.append([r,r+[.35,-.59,.95],[x+.86,-1.85+3.3*k,8.22-k+h*.4],
+                [x+.44,-1.11+3.6*k,10.46-2.2*k+h],[x-.85,2.7+2*k,11.58-2.56*k+h],
+                [x*1.08-.54,6.4,11.32-2.95*k],[x*1.18+.17,9.9,11.26-3.2*k],
+                [x*1.15,13.1-k,9.56-3*k],[x*1.08,15.9-1.3*k,6.7-2.6*k],
+                [x*.97,17.45-k*2.4,3.58-2*k]])
+        yield lines,6450,.58,27
+        for s in [-1,1]:
+            lines=[]
+            for t in np.linspace(0,1,17):
+                a=s*(1.26-.73*t)
+                b=-.10+.91*t
+                u=np.linspace(0,1,10)
+                arc=a+s*(1.38+.28*t)*u
+                lat=b+.115*np.sin(u*pi)-.24*u**3+.045*np.sin(12*u+t*3)
+                line=sc.on(arc,lat,.08+(.3+1.06*t)*np.sin(pi*u)**.7)
+                lines.append(line)
+            yield lines,2260,.33,19
+            lines=[]
+            for a in s*np.linspace(1.04,1.38,7):
+                b=sc.edge(a)
+                u=np.linspace(0,1,7)
+                line=sc.on(a+.08*s*(1-u),b+.405*(1-u)-.13*u,.055+.18*np.sin(u*pi))
+                lines.append(line)
+            yield lines,600,.139,10
+        lines=[]
+        for a in np.linspace(1.95,2*pi-1.95,24):
+            u=np.linspace(0,1,11)
+            lat=1.33*(1-u)+sc.edge(a)*u
+            line=sc.on(a+.13*np.sin(6*u+2*a)*(1-u),lat,.075+.91*np.sin(u*pi)**.81)
+            lines.append(line)
+        yield lines,4600,.47,21
+    else:
+        for s in [-1,1]:
+            lines=[]
+            for t in np.linspace(0,1,29):
+                f=sin(t*pi*.5);c=cos(t*pi*.5)
+                x=10.25*c; y=6.6+10.4*f
+                a=1.92-.89*t
+                root=[a,-1.32+14*t,6.4+4.37*sin(pi*t*.88)]
+                p=[root,[a+2*s,-1+14*t,9.35+2.47*sin(t*pi*.9)],
+                    [a+s*(4.86*c+.86),.52+14*f,9.01+2.33*f],[s*(8.33*c+.85),2.87+13*f,6.72+3.6*f],
+                    [s*(9.72*c+.53),4.62+12.3*f,3.45+3.43*f],[s*(x+1.12),y+1.4,-.48+1.59*f],[s*x,y+1.9,-5.14]]
+                for i in range(1,8):
+                    k=i*1.59+2.5*t+s*.3
+                    p.append([s*(x+1.74*sin(k)+.22*i-1.12*f),y+2.8+1.25*cos(k)+i*.55,-5.14-i*(3.65+.38*sin(5*t+s))])
+                p=np.array(p)+rng.normal(size=(len(p),3))*.19
+                p[-1,2]+=rng.normal()*1.25
+                lines.append(p)
+            yield lines,7540,1.11,40
+        lines=[]
+        # Quiff, part to the right, then a broad S across her far shoulder.
+        for t in np.linspace(0,1,24):
+            x=1.93-6.15*t**1.34
+            a=-.63*t**1.46+.19
+            root=sc.on(np.array([a]),sc.edge(a))[0]
+            p=[root,[x+.13,-2.4+.91*t,7.82-t*.52],[x-.62,-2.87+2*t,10.82-2.56*t],
+               [-2.3-2.66*t,-2.15+2.7*t,10.8-3.16*t],[-4.63-1.84*t,-1.23+2.81*t,7.58-1.43*t],
+               [-5.73-1.83*t,1+2.81*t,3.25-t],[-8.16-1.5*t,4.5+1.9*t,.35-.72*t],
+               [-10.46-1.27*t,6+1.68*t,-2.33],[-10.45-t,5.45+1.9*t,-5.35],
+               [-8.45-1.13*t,3.27+2.4*t,-9.3],[-9.04-1.21*t,1.38+1.35*t,-12.5],
+               [-11.47-1.02*t,-1.05+1.25*t,-15.1],[-11.51-1.21*t,-2.35+1.01*t,-18.05],
+               [-9.2-1.16*t,-4.88+t,-21.21],[-10.21-1.8*t,-7.1,-24.16],[-12.86-1.6*t,-10.8,-27.28],
+               [-10.7-t,-13.55,-31.07],[-8.86-1.62*t,-14.1,-35.3+2.3*sin(9*t)]]
+            lines.append(p)
+        yield lines,5700,1.03,50
+        lines=[]
+        for t in np.linspace(0,1,14):
+            a=.21+t*.62
+            root=sc.on(np.array([a]),sc.edge(a))[0]
+            lines.append([root,[3.61+1.93*t,-1.21+1.75*t,8.92-2.21*t],[5.62+t,.36+2.5*t,8.63-2.03*t],
+                [7.71+t,2.5+2*t,5.1],[9.72+t,4.1+2*t,1.24],[10.74+t,6.7+1.5*t,-2.52],
+                [8.88+1.25*t,8.79+1.12*t,-7.34],[8.33+1.44*t,12+1.36*t,-11.52],
+                [10.38+t,17+1.31*t,-15.32],[12.1+t,22,-20.5],[11.2,22.7,-24.3],[8+t,21.63,-28.23+1.81*cos(6*t)]])
+        yield lines,3000,.83,36
+        # Additional strands curving out of the part, just above the hairline.
+        for s in (1,-1):
+            lines=[]
+            for a in [s*.06,s*.51]:
+                u=np.linspace(0,1,6)
+                lines.append(sc.on(a+u*.22,sc.edge(a)+u*.33,.28*np.sin(u*pi)))
+            yield lines,220,.16,9
     for s in (1,-1):
-        for j in range(29):
-            t=j/28
-            f=sin(t*pi*.5);c=cos(t*pi*.5)
-            x=9*c
-            y=7+10*f
-            phase=t*3+s
-            p=[[2,1+t*9,7.7+2*f],[2+s*2,1+t*10,10.8+1.1*f],
-               [2+s*5*c,2+11*f,10.55+1.1*f],[s*(8*c+1),4+11*f,7.8+1.85*f],
-               [s*10*c,6+11*f,3.6+1.6*f],[s*(x+1.2),y+1,-.4],[s*x,y+1,-5.3]]
-            for i in range(1,8):
-                k=i*1.73+phase
-                p.append([s*(x+1.7*sin(k)+.34*i-1.2*f),y+1.2*cos(k)+i*.55*f,-5.3-i*(3.65+.42*sin(phase*2))])
-            p=np.array(p)+rng.normal(size=(len(p),3))*.35
-            p[-1,2]+=rng.normal()*1.75
-            g.lock(p,rng.uniform(1.42,2.32),.76,4,(0,1,0),45)
-        for j in range(15):
-            t=j/14
-            p=np.array([[2+s*2.2*t,-.68+t*2,6.25],[2+s*2.8,-.92+t*2,7.6],[2+s*4.7,0+t*3,8.4],[s*7.1,2+t*4,6],
-                        [s*8.5,4+t*5,2.8],[s*9,4+t*5,-1],[s*9,5+t*5,-5],[s*8,6+t*5,-10],
-                        [s*9.5,9+t*5,-15],[s*11,10+t*6,-20]])+rng.normal(size=(10,3))*.31
-            g.lock(p,1.12,.91,2,(0,1,0),29)
-    for t in np.linspace(0,1,15):
-        x=2.4-6*t
-        p=np.array([[x,-.47+t*.25,5.35],[x+.55,-1.85,7.68],[x+.47,-2.1,8.8],[x-1,-1.6,10.1],[x-2,.45,10],[x-3.5,2,8.5],[x-4,4,5.7]])
-        p+=rng.normal(size=p.shape)*.09
-        g.lock(p,.52,.83,2,(1,0,0),30)
-    # Forelock on her right sweeps across the temple onto the bodice.
-    for s in [-1,1]:
-        for j in range(16 if s==-1 else 10):
-            a=j/(15 if s==-1 else 9)
-            if s<0:
-                p=[[2,-1.13+a*5,6.13+a*2],[.8,-2.9+a*5,9.65+a*1.4],[-2,-3+a*5,9.7+a*2],
-                   [-4.75-a,-2.3+a*5,7.3+a*1.9],[-5.85-a*2,-2.3+a*5,3.2+a*2],
-                   [-7.75-a*2,-2.1+a*5,.1+a*1.8],[-10-a*1.3,-.3+a*4,-2.4+a],
-                   [-10.1-a*1.4,1+a*4,-5],[-8.45-a*2,.9+a*4,-9],[-9-a*1.4,.45+a*3,-12.7],
-                   [-11.4-a,-.45+a*2,-15.7],[-11.8-a,-1+a*1.4,-18.1],[-9.6-a,-3+a,-22],
-                   [-10.2-a,-5.9,-24],[-12.8-a,-9,-27.2],[-11-a,-11.6,-31],[-9-a,-12.4,-34]]
-            else:
-                p=[[2+a,-1.05+a*5,6.25],[4,-1+a*5,8.9],[6.6,1+a*4,7.2],[8.2,1.4+a*4,3.5],
-                   [10.2,2+a*4,0],[10.65,3+a*4,-3],[9,4+a*4,-7],[8.7,6+a*4,-11],
-                   [10.2,7+a*4,-15],[12.4,8+a*5,-19],[12,12+a*4,-23],[10,13+a*5,-26]]
-            p=np.array(p)+rng.normal(size=(len(p),3))*.27
-            p[:,0]+=rng.uniform(-.58,.58)
-            p[-3:,2]+=rng.uniform(-1.6,1.8)
-            g.lock(p,rng.uniform(.97,1.53),.8,6,(0,1,0),57)
-def make(w):
-    cap=surface(w)
-    pigment(w,grid('Roots',cap+w.O,mat('Roots','805335' if w.fem else '33231e',.58)))
-    g=Groom(w)
-    if w.name=='emily':long(g)
-    else:short(g)
-    if w.name=='emily':
-        # Fine radial roots blend the broad forelock into the forehead.
-        for x in np.linspace(-3.9,2.6,54):
-            y=-1.43+.025*x*x
-            z=6.38-.06*x+.12*sin(2*x)
-            p=np.array([[x,y+.37,z-.14],[x+.21,y-.38,z+.56],[x+.31,y-.67,z+1.55],
-                 [x-.17,y-.49,z+2.42],[x-1,y+.27,z+3.08],[x-2,y+1,z+3.4]])
-            p+=g.rng.normal(size=p.shape)*.055
-            g.lock(p,.196,.75,1,(1,0,0),13)
-    if w.name=='mike':
-        for x in np.linspace(-5,5,16):
-            y=17.2-.088*x*x
-            g.lock([[x,y,2],[x,y+.31,-1],[x,y-.2,-3.2],[x,y-1.32,-5.7],[x*.87,y-2.5,-7.3]],.96,.85,1,steps=13)
-    g.finish()
+        lines=[]
+        for a in s*np.linspace(.001,1.28,9):
+            u=np.linspace(0,1,6)
+            line=sc.on(a+u*.27*s,sc.edge(a)+u*.26-.013,.03+.16*np.sin(u*pi))
+            lines.append(line)
+        yield lines,1390,.117,8
 
-def pigment(w,o):
-    """Feather painted highlights into the fibre texture in two object-space projections."""
-    from bake import proj
-    masks={
-      'mike':[[(418,428),(418,317),(456,213),(518,191),(638,193),(765,185),(800,218),(843,333),(852,423),(852,700),(405,700)],
-              [(600,980),(615,503),(604,383),(515,339),(462,367),(451,490),(506,548),(613,558),(620,493),(665,392),(701,260),(781,184),(908,170),(996,189),(1100,828)]],
-      'emily':[[(415,513),(403,488),(506,380),(541,217),(580,179),(670,162),(765,178),(810,263),(842,391),(883,470),(852,562),(810,657),(800,760),(880,816),(998,970),(890,1230),(369,1250),(539,800),(483,702)],
-               [(373,495),(569,463),(716,402),(771,306),(802,167),(927,163),(1055,664),(1048,1091),(524,1143),(503,892),(619,634),(445,565)]]}
-    if not w.main:return
-    m=o.data.materials[0];nt=m.node_tree
-    p=nt.nodes.get('Principled BSDF')
-    pos=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',pos)
-    pos=pos.reshape(-1,3)*100-w.O
-    idx=np.empty(len(o.data.loops),np.int32);o.data.loops.foreach_get('vertex_index',idx)
-    for j,angle in enumerate(('front','side')):
-        path=TMP/(w.name+angle+'hair.png')
-        if not path.exists():
-            img=cv2.imread(str(ROOT/'turn'/f'{w.name}_face_{angle}.png'))
-            mask=(np.ptp(img,axis=2)>(21 if w.fem else 9)).astype('uint8')
-            if not w.fem:mask|=(img[:,:,2]<145).astype('uint8')
-            cv2.fillPoly(mask,[np.array(masks[w.name][j],np.int32)],0)
-            mask[1060 if w.fem else 630:]=0
-            if not w.fem and j:mask[378:560,480:605]=0
-            fade=cv2.GaussianBlur(cv2.erode(mask,np.ones((6,6),'uint8')).astype('f'),(0,0),9)
-            cv2.imwrite(str(path),np.dstack([img,(fade*230).astype(np.uint8)]))
-        uv=pos.copy()
-        if j:uv[:,0]=-abs(uv[:,0])
-        xy=proj(uv,w.cams[2*j])/1254
-        xy[:,1]=1-xy[:,1]
-        layer=o.data.uv_layers.new(name=angle)
-        layer.data.foreach_set('uv',xy[idx].astype('f').ravel())
-        src=nt.nodes.new('ShaderNodeUVMap');src.uv_map=angle
-        t=nt.nodes.new('ShaderNodeTexImage')
-        t.image=bpy.data.images.load(str(path),check_existing=True);t.extension='CLIP'
-        nt.links.new(src.outputs[0],t.inputs[0])
-        mask=smooth((pos[:,1]-1)/6) if j else smooth((12-pos[:,1])/6)
-        mask*=.84 if not w.fem else .78
-        attr=o.data.attributes.new('Feather'+angle,'FLOAT','POINT')
-        attr.data.foreach_set('value',mask.astype('f'))
-        a=nt.nodes.new('ShaderNodeAttribute');a.attribute_name=attr.name
-        mult=nt.nodes.new('ShaderNodeMath');mult.operation='MULTIPLY'
-        nt.links.new(a.outputs['Fac'],mult.inputs[0])
-        nt.links.new(t.outputs[1],mult.inputs[1])
-        mix=nt.nodes.new('ShaderNodeMixRGB')
-        nt.links.new(mult.outputs[0],mix.inputs[0])
-        if p.inputs[0].is_linked:nt.links.new(p.inputs[0].links[0].from_socket,mix.inputs[1])
-        else:mix.inputs[1].default_value=p.inputs[0].default_value
-        nt.links.new(t.outputs[0],mix.inputs[2])
-        nt.links.new(mix.outputs[0],p.inputs[0])
+def grow(sc,colors):
+    rng=np.random.default_rng(712)
+    pos=[];rad=[];col=[];counts=[];guides_data=[];indexes=[];offset=0
+    for raw,num,spread,steps in guides(sc):
+        if not sc.w.main:num=max(30,num//5);steps=max(6,steps//2)
+        lines=np.stack([spline(p,steps) for p in raw])
+        controls=lines.shape[0]
+        t=np.linspace(0,1,steps)[None,:,None]
+        phase=rng.random((num,1,1))*6.28
+        cluster=rng.integers(0,controls*4,size=num)
+        center=(cluster+.5)*(controls-1)/(controls*4)
+        u=np.clip(center+rng.normal(0,.228,num),0,controls-1.00001)
+        base=np.floor(u).astype(int)
+        p=lines[base]+(lines[base+1]-lines[base])*(u-base)[:,None,None]
+        p+=spread*rng.normal(size=(controls*4,1,3))[cluster]*.329*np.sin(pi*t)
+        amp=rng.normal(size=(num,1,3)).clip(-2,2)
+        fly=rng.random((num,1,1))<.022
+        volume=(.267+.11*np.sin(10*t+phase)*np.sin(pi*t))*(1+fly*.95)
+        p+=spread*amp*volume*(.39+.61*smooth(t/.15))
+        p+=np.sin(17*t+phase)*rng.normal(size=(num,1,3))*.025*spread
+        p+=norm(p[:,-1:]-p[:,-2:-1])*rng.normal(size=(num,1,1))*spread*1.3*t**4
+        if sc.w.name=='emily' and steps==50:
+            p[:,:,0]+=(.78*np.sin(np.linspace(0,3.5*pi,steps))[None,:])*smooth(t[:,:,0]/.16)
+            p[:,:,2]+=.44*gauss((t[:,:,0]-.21)/.07)
+        if steps==19:
+            p[:,:,2]-=.48*gauss((p[:,:,2]-1)/1.55)
+        p=sc.clear(p)
+        root=norm(p[:,0]-sc.C)
+        p[:,0]=sc.C+root*(sc.radius(root)-.038)[:,None]
+        if steps==8:
+            sign=np.sign(lines[-1,0,0])
+            ang=rng.uniform(-.055,1.28,(num,1))*sign
+            b=sc.edge(ang)+rng.normal(-.026,.029,ang.shape)
+            dt=t[:,:,0]
+            phase0=rng.normal(.04,.045,ang.shape)+(sign*.14 if sc.w.name!='emily' else -.075)
+            p=sc.on(ang+phase0*dt,b+dt*rng.uniform(.14,.39,ang.shape),-.04+.38*np.sin(dt*2))
+        if sc.w.name=='emily' and steps==40:
+            # A few fibres are rooted along the hidden crown for fullness.
+            p[:,0]=sc.on(np.arctan2(root[:,0],-root[:,1]),np.arcsin(root[:,2]),-.025)
+        thick=.0115 if sc.w.name=='emily' else .0095
+        if steps<11:thick*=.66
+        r=.88*thick*(.05+.95*(1-smooth((t-.57)/.45))**.61)*rng.uniform(.71,1.3,(num,1,1))
+        tint=rng.normal(1,.22,(controls*4,1,1))[cluster]*rng.uniform(.7,1.32,(num,1,1))
+        streak=rng.uniform(0,1,(controls*4,1,1))[cluster]**4
+        c=colors[0]+(colors[1]-colors[0])*smooth(t/.26)+(colors[2]-colors[1])*smooth((t-.47)/.51)
+        c=(c+(colors[3]-c)*streak*smooth(t/.17)*.74)*tint
+        c*=np.array([1.37,1.44,1.49]) if sc.w.fem else np.array([1.53,1.61,1.72])
+        pos.append(p);rad.append(r);col.append(c)
+        counts.extend([steps]*num)
+        guides_data.append(lines.reshape(-1,3))
+        indexes.append(offset+np.rint(u).astype(int)[:,None]*steps+np.arange(steps))
+        offset+=lines.size//3
+    rest=np.concatenate(guides_data)
+    return pos,rad,col,counts,rest,indexes
+
+def attrib(data,name,typ,domain,key,values):
+    a=data.attributes.new(name,typ,domain)
+    a.data.foreach_set(key,np.asarray(values,'i' if typ=='INT' else 'f').ravel())
+
+def rig_guides(w,ob,points):
+    # Native Curves have no shape keys. Sample the skinned guide mesh in
+    # the local frame of the Head bone and add only the relative motion.
+    me=bpy.data.meshes.new('Flow controls')
+    me.from_pydata((points*.01).tolist(),[],[])
+    driver=link(me,'Flow controls')
+    driver.hide_render=True;driver.display_type='WIRE'
+    driver.shape_key_add(name='Basis')
+    x,y,z=(points-w.O).T
+    u=smooth((-z-7)/27)
+    for label,d in [('SwayLeft',[5,0,.7]),('SwayRight',[-5,0,.7]),('FallForward',[0,-5.6,.8])]:
+        key=driver.shape_key_add(name=label)
+        key.value=0
+        key.data.foreach_set('co',((points+u[:,None]*d)*.01).astype('f').ravel())
+    influence=smooth((-z-3)/17)
+    for k,wt in [('Head',1-.81*influence),('Neck',.26*influence),('Spine2',.55*influence)]:
+        vg=driver.vertex_groups.new(name=k)
+        for a in np.unique(np.round(wt,2)):
+            if a>0:vg.add(np.nonzero(np.round(wt,2)==a)[0].tolist(),float(a),'REPLACE')
+    attrib(me,'rest','FLOAT_VECTOR','POINT','vector',points*.01)
+    gn=bpy.data.node_groups.new('Lock motion','GeometryNodeTree')
+    for direction in ('INPUT','OUTPUT'):gn.interface.new_socket(name='Geometry',in_out=direction,socket_type='NodeSocketGeometry')
+    node=gn.nodes.new;wire=gn.links.new
+    obj=node('GeometryNodeObjectInfo');obj.transform_space='RELATIVE'
+    obj.inputs['Object'].default_value=driver
+    def named(k,typ):
+        n=node('GeometryNodeInputNamedAttribute');n.data_type=typ;n.inputs[0].default_value=k
+        return n.outputs[0]
+    diff=node('ShaderNodeVectorMath');diff.operation='SUBTRACT'
+    wire(node('GeometryNodeInputPosition').outputs[0],diff.inputs[0])
+    wire(named('rest','FLOAT_VECTOR'),diff.inputs[1])
+    sample=node('GeometryNodeSampleIndex');sample.data_type='FLOAT_VECTOR'
+    wire(obj.outputs['Geometry'],sample.inputs['Geometry'])
+    wire(diff.outputs[0],sample.inputs['Value'])
+    wire(named('guide','INT'),sample.inputs['Index'])
+    setpos=node('GeometryNodeSetPosition')
+    wire(node('NodeGroupInput').outputs[0],setpos.inputs[0])
+    wire(sample.outputs[0],setpos.inputs['Offset'])
+    wire(setpos.outputs[0],node('NodeGroupOutput').inputs[0])
+    ob.modifiers.new('Follow guides','NODES').node_group=gn
+    return gn
+
+def make(w,light=False):
+    sc=Scalp(w)
+    colors=palette(w)
+    sc.cap(colors[0])
+    pos,rad,col,counts,rest,indices=grow(sc,colors)
+    material=shader(w,colors)
+    for stride in ([1,4] if light and w.main else [1]):
+        label='Hair' if stride==1 else 'Hair.preview'
+        h=bpy.data.hair_curves.new(label)
+        size=[len(t[0]) for t in pos for _ in t[::stride]]
+        h.add_curves(size)
+        h.set_types(type='CATMULL_ROM')
+        p=np.vstack([t[::stride].reshape(-1,3) for t in pos])
+        h.position_data.foreach_set('vector',((p+w.O)*.01).astype('f').ravel())
+        attrib(h,'radius','FLOAT','POINT','value',np.concatenate([t[::stride].ravel() for t in rad])*.01*stride**.52)
+        c=np.vstack([t[::stride].reshape(-1,3) for t in col])
+        attrib(h,'strand_color','FLOAT_COLOR','POINT','color',np.c_[c,np.ones(len(c))])
+        ob=link(h,label)
+        h.materials.append(material)
+        ob['strand_count']=len(size)
+        ob['guide_count']=sum(len(t[0]) for t in guides(sc))
+        print(label,len(size),'curves',len(p),'points',ob['guide_count'],'guides',flush=True)
+        if w.name=='emily':
+            attrib(h,'guide','INT','POINT','value',np.concatenate([t[::stride].ravel() for t in indices]))
+            if stride==1:gn=rig_guides(w,ob,rest+w.O)
+            else:ob.modifiers.new('Follow guides','NODES').node_group=gn
+        if stride==4:ob.hide_render=True;ob.hide_viewport=True

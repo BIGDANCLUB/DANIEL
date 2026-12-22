@@ -22,7 +22,7 @@ def skin(w,keep=None):
     shade='middleage' if w.name in ('npc_man','npc_woman') else 'young'
     sex='female' if w.fem else 'male'
     path=next((MH/f'skins/{shade}_caucasian_{sex}').glob('*.png'))
-    m=mat('Complexion',(.71,.55,.48) if not w.fem else (.87,.7,.59),.51,texture=path,bump=.18)
+    m=mat('Complexion',(.64,.585,.56) if not w.fem else (.78,.73,.65),.51,texture=path,bump=.41)
     param(m,'Subsurface Weight',.055)
     param(m,'Subsurface Scale',.003)
     if keep is None:keep=v[F,2].mean(1)>w.eye[2]-17
@@ -47,7 +47,19 @@ def skin(w,keep=None):
     nt.links.new(t.outputs[0],mix.inputs[2])
     nt.links.new(mix.outputs[0],p.inputs[0])
     x,y,z=(v[used]-w.O).T
-    shine=.54-.16*gauss(x/2.1)*gauss((z+6.6)/1.1)*smooth(-y)-.095*gauss(x/1.25)*gauss((z+3)/2)-.07*gauss((z-4)/2)
+    tone=nt.nodes.new('ShaderNodeMixRGB')
+    tone.blend_type='MULTIPLY'
+    tone.inputs[0].default_value=1
+    tone.inputs[2].default_value=(1.53,.91,.71,1) if w.fem else (1.33,.906,.69,1)
+    nt.links.new(mix.outputs[0],tone.inputs[1])
+    nt.links.new(tone.outputs[0],p.inputs[0])
+    # Tint the lip seam with reflected colour. Keep the throat dark.
+    lip=gauss((z+(6.18 if w.fem else 6.58))/.48)*smooth((3.26-abs(x))/.57)*smooth((.2-y)/1.6)
+    o.data.attributes.new('Vermilion','FLOAT','POINT').data.foreach_set('value',lip.astype('f'))
+    at=nt.nodes.new('ShaderNodeAttribute');at.attribute_name='Vermilion'
+    p.inputs['Emission Color'].default_value=(.065,.016,.012,1)
+    nt.links.new(at.outputs['Fac'],p.inputs['Emission Strength'])
+    shine=.54-.16*gauss(x/2.1)*gauss((z+6.6)/1.1)*smooth(-y)-.20*gauss(x/1.25)*gauss((z+3)/2)-.07*gauss((z-4)/2)
     o.data.attributes.new('Gloss','FLOAT','POINT').data.foreach_set('value',shine.astype('f'))
     at=nt.nodes.new('ShaderNodeAttribute');at.attribute_name='Gloss'
     nt.links.new(at.outputs['Fac'],p.inputs['Roughness'])

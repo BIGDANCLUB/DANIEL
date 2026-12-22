@@ -26,6 +26,7 @@ struct Surface {
         armpit();
         slope();
         softenCrown();
+        deltoid();
         elbowFold();
         updateNormals();
     }
@@ -185,6 +186,18 @@ struct Surface {
             }
             int u=0;
             for(auto [i,k]:cap)points[i]=move(next[u++]);
+        }
+    }
+    // The inner deltoid is highest immediately outside the clavicle.
+    // Keep its apex over the arm pivot even with a fixed shoulder bone.
+    void deltoid(){
+        for(auto &v:points){
+            V p=v.p;
+            double x=abs(p.x),c=smooth(225.,208.,p.y)*smooth(39.,55.,x);
+            if(c<.001||x>152)continue;
+            double top=bell(p.z,-10.,22.);
+            double dome=bell(x,69.,16.9);
+            v.p.y-=c*top*(3.82*dome+.39*bell(x,91.,18.4));
         }
     }
     void elbowFold(){

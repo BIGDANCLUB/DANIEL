@@ -148,7 +148,7 @@ struct Retarget {
         shoulderBlend=max(shoulderBlend,smooth(1.53,2.,p.x));
         double scale=49.7+1.9*bell(u,.435,.16)-1.75*bell(u,.88,.22);
         V top=humerus.fit(p,a,b.x-a.x,scale);
-        V bottom=radius.fit(p,b,c.x-b.x,50.8+2.6*bell(v,.245,.16)+5.1*smooth(.63,.94,v));
+        V bottom=radius.fit(p,b,c.x-b.x,50.4+4.36*bell(v,.258,.178)-2.26*smooth(.4,.86,v)+4.14*smooth(.77,.94,v));
         bottom.y+=1.25*bell(v,.19,.23);
         bottom.z+=2.67*bell(v,.36,.26);
         // Interpolate the two segment frames over the olecranon instead of
@@ -157,8 +157,8 @@ struct Retarget {
         if(v>.6)armPoint=mix(armPoint,palm(p,index),smooth(.78,1.07,v));
         // Keep some breadth over the styloids even in a turned wrist.
         double carpus=bell(armPoint.x,c.x-4.,20.4);
-        armPoint.y+=(armPoint.y-c.y)*.169*carpus;
-        armPoint.z+=(armPoint.z-c.z)*.175*carpus;
+        armPoint.y+=(armPoint.y-c.y)*.134*carpus;
+        armPoint.z+=(armPoint.z-c.z)*.147*carpus;
         V q=mix(original,armPoint,shoulderBlend);
         if(u<.48){
             double plane=194.6+.277*(q.x-24.)+.0138*sq(q.z+10.4);

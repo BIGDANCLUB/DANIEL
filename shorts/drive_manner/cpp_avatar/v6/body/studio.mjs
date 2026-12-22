@@ -308,20 +308,21 @@ export function extents(key,opts){
   })
   return report
 }
-// Orthographic support test in the lap plane. Sample the topmost triangle
-// at each hand vertex, instead of using a single flat knee height.
-export function restingGaps(key,options) {
+// Project each hand vertex onto the actual skirt triangles, vertically
+// over the lap and laterally on either side of the standing figure.
+export function restingGaps(key,options,side=0) {
+  const support=p=>side?V(p.y,p.x*side,p.z):p
   const root=pose(key,options),bins=new Map(),stats={}
   root.traverse(m=>{
     if(!m.isSkinnedMesh||!m.visible||(parseInt(m.name)||parseInt(m.parent.name))!==16)return
     const ids=m.geometry.index.array,coords=[]
     for(let i=0;i<m.geometry.attributes.position.count;i++){
       const p=m.getVertexPosition(i,V()).applyMatrix4(m.matrixWorld).divideScalar(S)
-      coords.push(p)
+      coords.push(support(p))
     }
     for(let i=0;i<ids.length;i+=3){
       const p=coords[ids[i]],q=coords[ids[i+1]],r=coords[ids[i+2]]
-      if(Math.max(p.y,q.y,r.y)<560)continue
+      if(Math.max(p.y,q.y,r.y)<(side?24:560))continue
       const ax=q.x-p.x,az=q.z-p.z,bx=r.x-p.x,bz=r.z-p.z,d=ax*bz-az*bx
       if(Math.abs(d)<.000001)continue
       for(let x=Math.floor(Math.min(p.x,q.x,r.x)/10);x<=Math.floor(Math.max(p.x,q.x,r.x)/10);x++)
@@ -336,8 +337,10 @@ export function restingGaps(key,options) {
     if(!m.isSkinnedMesh||!m.visible||(parseInt(m.name)||parseInt(m.parent.name))!==8||/Contour/.test(m.material.name))return
     const a=m.geometry.attributes
     for(let i=0;i<a.position.count;i++){
-      if(Math.abs(a.position.getX(i))<.502)continue
-      const p=m.getVertexPosition(i,V()).applyMatrix4(m.matrixWorld).divideScalar(S)
+      const bindX=a.position.getX(i)
+      if(side?side*bindX<.411:Math.abs(bindX)<.502)continue
+      const pos=m.getVertexPosition(i,V()).applyMatrix4(m.matrixWorld).divideScalar(S)
+      const p=support(pos)
       const key=Math.floor(p.x/10)*1000+Math.floor(p.z/10)
       let gap=Infinity
       for(const f of bins.get(key)||[]){
@@ -350,7 +353,7 @@ export function restingGaps(key,options) {
       for(let n=1;n<4;n++)if(a.skinWeight.getComponent(i,n)>a.skinWeight.getComponent(i,j))j=n
       const bone=m.skeleton.bones[a.skinIndex.getComponent(i,j)].name.replace(/Proximal|Intermediate|Distal|Metacarpal/,'')
       const mm=+(gap*S*1000).toFixed(2)
-      if(!stats[bone]||stats[bone][0]>mm)stats[bone]=[mm,...[p.x,1014.7375-p.y,p.z].map(t=>+t.toFixed(1))]
+      if(!stats[bone]||stats[bone][0]>mm)stats[bone]=[mm,...[pos.x,1014.7375-pos.y,pos.z].map(t=>+t.toFixed(1))]
     }
   })
   return stats

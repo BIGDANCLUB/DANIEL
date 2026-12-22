@@ -55,14 +55,34 @@ struct Drape {
         double shade=1.-printed*(.314*pinch*(.17+deep)+.115*bell(u,-.121,.105)*deep-.097*ridge*deep);
         return {r,shade};
     }
+    // Work in material space. Each panel has a short return at the fold
+    // and a much longer convex face. Unequal spacing over the hip is
+    // interpolated down to each scallop so the ridges do not wobble.
+    static constexpr int panels=13;
+    static double groove(double a){
+        double turns=panels*a/tau;
+        return turns-round(turns);
+    }
     V hang(double a,double v)const{
-        double h=773.8+3.3*cos(2*a-.8)+2.22*cos(5*a+.45)+.98*sin(8*a+1.8)
-                    -1.62*cos(tau*phase(a,1))+.52*sin(11*a-.44);
-        double y=mix(371.,h,v);
-        auto f=fold(a,v);
-        a+=v*(.0098*sin(6*a+2.32*v)+.012*sin(3*a+1.37*v));
-        V p=silhouette.point(a,y);
-        p+=V{sin(a),0,cos(a)}*f.r;
+        const double d=groove(a),k=tau*d;
+        const double fullness=smooth(.0,.198,v);
+        const double spread=fullness*(.186+.814*pow(v,.80));
+        const double depth=.96+.075*sin(5*a+.15)+.065*cos(3*a+.68);
+        const double cut=bell(d,0,.103+.044*v);
+        const double returnEdge=bell(d,-.047,.197);
+        const double crest=bell(d,.235,.155);
+        double radius=spread*depth*(3.25-14.68*cut-6.25*returnEdge+1.35*crest-.96*cos(k));
+        double ang=a+.011*sin(2*a+1.3)+.009*sin(5*a+.31)+.014*sin(3*a+v*1.4)
+                      +.012*v*cos(6*a+1.65)+.021*v*sin(2*a-.37);
+        // The free edges of the valley open at the hem.
+        ang-=(.033-.017*v)*sin(k)*fullness;
+        double hem=779.4+1.83*cos(2*ang)+1.2*cos(4*ang)+.79*cos(3*ang-.27)+1.41*sin(6*ang+.87)
+                  -3.78*cut-1.49*cos(k);
+        double y=mix(371.,hem,v);
+        V p=silhouette.point(ang,y);
+        p+=V{sin(ang),0,cos(ang)}*radius;
+        // Give the resting fingers room along the side panel.
+        p.x-=sgn(p.x)*1.68*bell(y,536.,73.)*bell(p.z,16.,38.)*smooth(72.,88.,abs(p.x));
         return p;
     }
     V lap(double angle,double v,bool cafe)const{
@@ -162,9 +182,8 @@ struct Drape {
             out=unit(mix(out,geometric,.75));
         }
         p=p-out*inward-Y*(.28*inward);
-        double light=.931+.066*sq(sin(a-.33))+.026*sin(3*a+.27)
-            -.168*bell(t,.0,.071)-.058*bell(t,1.,.005);
-        return Pt(p,white*(light*fold(a,t).shade),u,t);
+        double light=.984-.128*bell(t,.0,.046)-.074*bell(t,1.,.005);
+        return Pt(p,white*light,u,t);
     }
 };
 template<typename F>
@@ -186,19 +205,24 @@ void makeSkirt(){
     Bitmap fabric(2048,384);
     for(int j=0;j<fabric.h;j++)for(int i=0;i<fabric.w;i++){
         double u=(i+.5)/fabric.w,t=(j+.5)/fabric.h,a=tau*u;
-        double q=Drape::phase(a,t),d=q-round(q);
-        double side=smooth(.018,.71,t);
-        double crease=bell(d,-.035,.105)*side*(1.-.76*sq(sin(a))*bell(t,.449,.234));
-        double narrow=bell(d,0,.013)*(.54+.46*cos(3*a))*smooth(.77,.06,t);
-        double twill=.008*sin(tau*(151*u+51*t))+.006*cos(tau*(269*u-77*t));
-        double shine=.038*bell(d,.302,.084)*side;
-        V base=mix(rgb(0x373553),rgb(0x51507b),.41+.17*cos(a*4.1-.49)+.11*sin(a*3));
-        V color=mix(base,rgb(0x1c2035),.419*crease+.414*narrow);
-        color*=.995+twill+shine-.154*bell(t,.991,.0028);
+        double d=Drape::groove(a);
+        double relax=smooth(.006,.148,t);
+        double hollow=bell(d,-.007,.042+.131*pow(t,.78));
+        double core=bell(d,.0,.011+.004*t);
+        double lip=bell(d,-.076-.048*t,.011+.02*t);
+        double crest=bell(d,.227,.156);
+        double shade=relax*(.62+.38*smooth(.1,.51,t));
+        double seatEase=1.-.56*pow(sin(a),4)*bell(t,.465,.231);
+        shade*=seatEase;
+        V base=mix(rgb(0x373757),rgb(0x404169),.49+.077*sin(3*a+.27)+.051*cos(7*a-.12));
+        V color=mix(base,rgb(0x171828),.915*shade*hollow);
+        color=mix(color,rgb(0x0e1020),.395*core*smooth(.005,.076,t)+.26*lip*shade);
+        double twill=.007*sin(tau*(151*u+51*t))+.005*cos(tau*(269*u-77*t));
+        color*=.996+.022*relax*crest+twill-.122*bell(t,0.,.054)-.334*bell(t,.998,.0032);
         fabric.set(i,j,color);
     }
     wool=paint("Minase | midnight twill",fabric);
-    constexpr int n=208,rows=48;
+    constexpr int n=24*Drape::panels,rows=52;
     drapedPanel(wool,n,rows,[&](double u,double v,int sit){return shape.point(u,v,sit);},1);
     drapedPanel(ends,n,12,[&](double u,double v,int sit){
         auto p=shape.point(u,.75+.25*v,sit,1.11+1.6*sq(1.-v));p.c=rgb(0x15182a)*(.76+.23*v);return p;

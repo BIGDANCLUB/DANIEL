@@ -56,16 +56,16 @@ V skinColor(V p,V n){
             light+=.33*bell(y,207,9)*bell(x,77,15);
         }
         double elbow=bell(x,196,16), wrist=bell(x,333,11);
-        rose+=.327*elbow+.19*wrist;
+        rose+=(.19+.11*smooth(0.,-18.,z))*elbow+.174*wrist;
         double t=(z+10.-(y-226))*.707;
         double tangent=(z+10.+(y-226))*.707;
         double bend=x-196.25+.179*tangent;
-        double fold=smooth(6.,14.,t)*bell(tangent,.5,9.);
-        light+=fold*(.146*bell(bend,-3.2,1.96)-.436*bell(bend,.3,1.32)
+        double fold=smooth(8.,16.,t)*bell(tangent,-.6,6.96)*smooth(-5.,7.,z);
+        light+=fold*(.106*bell(bend,-3.2,1.96)-.29*bell(bend,.3,1.32)
             +.14*bell(bend,2.8,1.14)-.169*bell(bend,5.3,1.2));
         light+=smooth(-9.,-16.,t)*(.214*bell(bend,-2.33,5.)-.13*bell(bend,4.88,4.81));
         rose+=.094*bell(bend,-1.,5.9)*fold;
-        light-=.15*elbow*smooth(-18,4,z)+.1*wrist;
+        light-=.096*elbow*smooth(-18,4,z)+.105*wrist;
         light+=.093*bell(x,216,21)*smooth(230,212,y);
         double palm=smooth(328,362,x);
         rose+=palm*(.114+.11*bell(x,383,6)+.25*smooth(403,429,x));
@@ -187,13 +187,13 @@ struct Builder{
             V hue=line.c;
             if(mat==skin){
                 if(a.p.y<400){
-                    r*=1.-.23*smooth(336,398,abs(a.p.x));
+                    r*=1.-.388*smooth(316,394,abs(a.p.x));
                     r*=1.-.92*bell(opening(a.p),0,3);
                     double interior=smooth(50.,61.,abs(a.p.x))*smooth(117.,105.,abs(a.p.x))*
                         smooth(210.,224.,a.p.y)*smooth(-32.,-14.,a.p.z);
                     // In a raised pose the inner fold becomes the outside
                     // silhouette. Keep a narrow, warm edge in both poses.
-                    r*=1.-.562*interior;
+                    r*=1.-.661*interior;
                     hue=mix(hue,rgb(0xcb897b),interior);
                 }
             }
@@ -231,6 +231,7 @@ Pt garment(const Corner &c){
     double fold=(sin(12*a+.19*y+.3*sin(4*a))*.78+.38*cos(17*a-.15*y))*gathered;
     double amt=smooth(204,269,y);
     double distance=1.92+1.13*bell(y,223,27)+.3*cos(a);
+    distance-=.51*smooth(230.,206.,y)*smooth(32.,48.,x);
     V n=unit({sin(a),0,cos(a)});
     double contact=smooth(0,14,c.d);
     V q=mix(p+c.normal*distance,drape,amt*smooth(-19,11,c.d));
@@ -281,7 +282,7 @@ Pt skinPoint(const Corner&v){
     V p=v.point.p;
     if(v.d> -21.&&p.y<307.&&abs(p.x)<110){
         double amt=smooth(202.,266.,p.y);
-        V covered=garment(v).p-v.normal*(1.26-.42*amt);
+        V covered=garment(v).p-v.normal*(1.26-.42*amt-.84*smooth(225.,205.,p.y));
         p=mix(p,covered,smooth(-20.,0.,v.d));
     }
     Pt t(p,skinColor(v.point.p,v.normal));t.n=v.normal*3;
@@ -436,11 +437,11 @@ void tailor(const Surface&mesh,bool withHead){
         }
     }
     part("08 / Neck shoulders arms and hands");
-    arms.publish(skin,{.46,0x804941});
+    arms.publish(skin,{.705,0x864c45});
     joinNeck(withHead);
     highNeck();
     part("12 / Rib knit");knit.publish(rib,{.39,0x501829});
     part("13 / Armhole piping");tape.publish(cloth);returnEdge.publish(ends);
-    part("17 / Legs");legs.publish(skin,{.44,0x8b5047});
+    part("17 / Legs");legs.publish(skin,{.716,0x8b5047});
 }
 } // namespace atelier::body

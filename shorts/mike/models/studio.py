@@ -69,17 +69,6 @@ def view(cam,z,span,angle=0,y=-.04,x=0,pitch=0):
     cam.data.ortho_scale=span
     aim(cam,p)
 def render(path,w=480,h=480,samples=4):
-    # Only resume gallery frames in the isolated staging directory. A regular
-    # rebuild always renders anew, including shots whose camera has changed.
-    if OUT.parent==TMP and path.exists() and path.name.startswith(('motion_','mike','emily')) and path.suffix=='.jpg':
-        from PIL import Image
-        newest=max(p.stat().st_mtime for p in [*OUT.glob('*.blend'),*Path(__file__).parent.glob('*.py')] if p.name!='studio.py')
-        if path.stat().st_mtime>=newest:
-            try:
-                with Image.open(path) as old:
-                    old.load()
-                    if old.size==(w,h):return 0
-            except OSError:pass
     s=bpy.context.scene
     s.render.resolution_x=w;s.render.resolution_y=h
     s.cycles.samples=samples

@@ -1,16 +1,19 @@
 from stage import *
 
-FRAMES = W / "raw"
+FRAMES = W / "raw2"
 FRAMES.mkdir(exist_ok=True)
 FPS = 8
-LOOK = dict(hook=0.37, roll=0.633, hero=0.61, handle=0.969, verge=0.32, hug=0.84)
+STILLS=W/"stills2"
+STILLS.mkdir(exist_ok=True)
+LOOK=dict.fromkeys(SHOTS,.52)
+LOOK.update(hook=.38,button=.87,turn=.86,plunge=.47,curve=.71,wheel=.63,inside=.75,roll=.78,engine=.83,hero=.63,fasten=.72,brace=.93,release=.24,door=.82,handle=.969,escape=.55,support=.8,verge=.32,call=.64,porch=.88,react=.79,catch=.78,hug=.9)
 
 
 def build(n):
-    if n in ("hug", "porch"):
+    if n in ("hug","react","chase","catch", "porch"):
         from home import home
 
-        return home()
+        return home(n)
     from shots import setup
 
     return setup(n)
@@ -27,11 +30,12 @@ def draw(n, mode, values=None):
         )
     ):
         return
+    if full and "--resume" in sys.argv and (STILLS/f"look2_{n}.jpg").exists():return
     start = time.perf_counter()
     s = reset(full)
     animate = build(n)
     if not full and n not in (
-        "curve",
+        "wheel","aid","react","chase","catch","curve",
         "roll",
         "verge",
         "engine",
@@ -44,19 +48,18 @@ def draw(n, mode, values=None):
         "turn",
     ):
         draft_lighting()
-    if full and n not in ("porch", "hug", "roll", "curve", "engine", "verge"):
-        s.cycles.max_bounces = 1
-        s.cycles.samples = 2
-    if full and n == "verge":
-        s.cycles.samples = 2
-        s.cycles.max_bounces = 2
+    if n in ("section","turn","plunge"):
+        diagram_shader()
+        s.cycles.samples=8 if full else 3
+        s.cycles.use_denoising=False
+    if full and n in ("hug","react","hero"):s.cycles.samples=8
     if mode == "draft":
         frames = [
             (k / FPS, FRAMES / f"{k:04}.jpg") for k in range(math.ceil(a * FPS), math.ceil(b * FPS))
         ]
     else:
         frames = [
-            (mix(a, b, u), W / (f"look_{n}.jpg" if full else f"probe_{n}_{int(100 * u)}.jpg"))
+            (mix(a, b, u), (STILLS/f"look2_{n}.jpg" if full else W/f"probe_{n}_{int(100 * u)}.jpg"))
             for u in (values or [LOOK.get(n, 0.52)])
         ]
     frozen = None
@@ -83,8 +86,8 @@ def draw(n, mode, values=None):
             flush=True,
         )
         if full:
-            with (W / "cost.tsv").open("a") as f:
-                print(n, dt, time.perf_counter() - tick, time.perf_counter() - start, file=f)
+            with (W / "cost2.tsv").open("a") as f:
+                print(n,THREADS,s.cycles.samples,s.cycles.max_bounces,dt, time.perf_counter() - tick, time.perf_counter() - start, file=f)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ def verify():
     from overlay import CAPS
     import voice as v
 
-    assert len(SHOTS) == 30 and len(ROWS) == 13
+    assert len(SHOTS) == 35 and len(ROWS) == 13
     assert all(a <= b for a, b in zip([s for s, _, _, _ in CAPS], [e for _, e, _, _ in CAPS]))
     assert len(words(" ".join(LINES))) == sum(map(len, ROWS))
     for source in ["shots.py", "sound.py", "overlay.py"]:

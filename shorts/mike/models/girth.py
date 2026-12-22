@@ -75,4 +75,4 @@ def measure():
         print(z,' '.join('%.1f:%.1f'%(a,b) for a,b in q),np.round(sections(t,z,1),1).tolist())
     return compare(t)
 if __name__=='__main__':
-    (OUT/'girth.md').write_text(measure()+'\n')
+    (OUT/'girth.md').write_text('# Mike の設定画との水平断面比較\n\n衣装込みの全高を188 cmに正規化。腕と太ももは左右平均。詳しい条件は [報告書](REPORT.md) を参照。\n\n|角度|部位|高さ cm|設定画 cm|今回 cm|差|\n|---|---|---:|---:|---:|---:|\n'+measure()+'\n')

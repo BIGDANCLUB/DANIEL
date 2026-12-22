@@ -189,7 +189,7 @@ def master(paths):
             if b[1] - a[2] > 24:
                 x = np.r_[x[: (a[2] + 10) * 240], x[(b[1] - 10) * 240 :]]
         xs.append(x)
-    tempo = sum(map(len, xs)) / R / (76 - sum(GAPS))
+    tempo = sum(map(len, xs)) / R / (78 - sum(GAPS) - SLIDE_PAUSE)
     out = np.zeros(80 * R)
     start = 0
     marks = []
@@ -198,11 +198,16 @@ def master(paths):
         m = align(z, words(l))
         a = [(w, s / 100, e / 100) for w, s, e in m]
         a[-1] = (a[-1][0], a[-1][1], len(z) / R)
+        if len(marks)==3:
+            j=index(4,"flames")
+            k=round((a[j-1][2]+a[j][1])*R/2)
+            z=np.r_[z[:k],np.zeros(round(R*SLIDE_PAUSE)),z[k:]]
+            a[j:]=[(w,s+SLIDE_PAUSE,e+SLIDE_PAUSE) for w,s,e in a[j:]]
         marks.append(a)
         out[start : start + len(z)] = z
         start += len(z) + round(gap * R)
     api._write(str(W / "voice.wav"), pcm(out[:start]), R)
-    save_timing(marks, "recorded", len(words(" ".join(LINES))) / (start / R - sum(GAPS)))
+    save_timing(marks, "recorded", len(words(" ".join(LINES))) / (start / R - sum(GAPS) - SLIDE_PAUSE))
 
 
 def batch():

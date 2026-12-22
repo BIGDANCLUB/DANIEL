@@ -7,11 +7,22 @@ def diagram(n):
     rider = obj(None, (0.7, 0, 0.57), root)
     yellow = led("ffc332", 0.75)
     ball((0, 0, 0.611), (0.222, 0.224, 0.277), yellow, rider)
-    box((0, 0, 0.233), (0.391, 0.219, 0.48), yellow, 0.095, rider)
-    for i in [-1, 1]:
-        rod((0.151 * i, -0.038, 0.41), (0.24 * i, -0.13, 0.035), 0.052, yellow, rider)
-        rod((0.115 * i, 0, 0), (0.125 * i, -0.406, -0.044), 0.094, yellow, rider)
-        rod((0.125 * i, -0.4, -0.04), (0.14 * i, -0.369, -0.47), 0.077, yellow, rider)
+    ball((0,0,.324),(.412,.22,.344),yellow,rider)
+    ball((0,0,.158),(.292,.192,.381),yellow,rider)
+    ball((0,0,.005),(.365,.216,.205),yellow,rider)
+    cyl((0,0,.472),.071,.149,yellow,rider)
+    ball((0,-.108,.602),(.044,.046,.06),yellow,rider)
+    for i in (-1,1):
+        ball((.108*i,0,.618),(.043,.051,.078),yellow,rider)
+        for path,widths in [
+            ([(.164,-.02,.405),(.241,-.086,.161),(.144,-.348,.096),(.105,-.394,.088)],[.069,.052,.043]),
+            ([(.083,0,.021),(.121,-.369,-.014),(.14,-.334,-.426),(.14,-.461,-.453)],[.089,.066,.053])]:
+            pts=[(i*x,y,z) for x,y,z in path]
+            for j,d in enumerate(widths):
+                rod(pts[j],pts[j+1],d,yellow,rider)
+                ball(pts[j],(2*d,)*3,yellow,rider)
+                ball(pts[j+1],(2*d,)*3,yellow,rider)
+    rod((.172,-.121,.428),(-.151,-.157,.039),.026,seal,rider)
     lamp((1, -2, 3), 220, "fff4e8", 3, (0, 0, 1))
     lamp((-3, -1, 1), 140, "9adeff", 2, (0, 0, 1))
 
@@ -31,7 +42,7 @@ def diagram(n):
 def setup(n):
     if n in ["section", "plunge", "turn"]:
         return diagram(n)
-    if n in ["curve", "roll", "engine", "verge"]:
+    if n in ["curve", "roll", "wheel", "engine", "aid","verge"]:
         return outside(n)
     if n == "circus":
         return circus()
@@ -42,9 +53,7 @@ def setup(n):
 
 def road(n=""):
     bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (
-        0.009,
-        0.023,
-        0.057,
+        .027,.061,.123,
         1,
     )
     asphalt = mat("374250", 0.215, 0.34, grain=3)
@@ -62,12 +71,12 @@ def road(n=""):
         for j in [-1, 1]:
             strip(6.58 * j, 0.147, 3.09, shell, 0.011)
             strip(0.23 * j, 0.056, 3.09, gold, 0.009)
-            if not ((-6 if n == "verge" else -3) <= k <= 2 and j == -1):
+            if not ((-6 if n in ("aid","verge") else -3) <= k <= 2 and j == -1):
                 rod((x + 7 * j, y, 0.022), (x + 7 * j, y, 0.887), 0.067, steel)
                 for z in [0.51, 0.762]:
                     rod((x + 7 * j, y, z), (-0.008 * (y + 3) ** 2 + 7 * j, y + 3, z), 0.068, steel)
                 box((x + 7 * j, y, 0.863), (0.148, 0.138, 0.071), led("ffa137", 3))
-            if k % 4 == 0 and k != 0 and not (n == "verge" and k == -4 and j == -1):
+            if k % 4 == 0 and k != 0 and not (n in ("aid","verge") and k == -4 and j == -1):
                 rod((x + 8 * j, y, 0), (x + 8 * j, y, 7.3), 0.097, steel)
                 rod((x + 8 * j, y, 7.3), (x + 5.8 * j, y, 7.49), 0.061, steel)
                 box((x + 5.8 * j, y, 7.48), (0.854, 0.36, 0.142), led("ffca81", 8), 0.032)
@@ -114,13 +123,16 @@ def blaze(p, w, h, angle=0, par=None, seed=0):
 
 def outside(n):
     road(n)
+    from crash import light_street,skid,assist
+    light_street()
     bus = coach()
+    axles=coach_detail(bus)
     lamp((-3, -12, 4.5), 820, "c7eaff", 4, (0, 0, 1))
     lamp((4, 4, 4), 1450, "ff802d", 3, (0, 0, 1))
     fire = []
     if n == "engine":
-        fire = [blaze((-1, 5.78, 0.4), 3.37, 4.7, 2.9), blaze((-2.3, 5.86, 0.75), 2.2, 3, 2.4, seed=1)]
-    if n == "verge":
+        fire = [blaze((-1, 5.78, 0.4), 3.37, 4.7, 2.9), blaze((-2.3, 5.86, 0.75), 2.2, 3, 3.5, seed=1)]
+    if n in ("aid","verge"):
         fire = [
             blaze((-1.42, y, 1.62), 4.25, h, -0.69, seed=y)
             for y, h in [(-2.6, 3.7), (0.08, 5.6), (2.7, 6.2), (5.2, 5.8)]
@@ -130,86 +142,10 @@ def outside(n):
         )
         people = [cast(k, True) for k in ("mike", "npc_woman", "npc_a")]
         lamp((-9, -10, 3.51), 1061, "c4e0ff", 3, (-6, -4, 1))
-    shards = []
-    if n == "roll":
-        for i in range(260):
-            matl = random.choice([led("ff871b", 7), led("ffc535", 4), chrome(), led("cfecff", 1.7)])
-            q = box((0, 0, 0), (0.021, random.uniform(0.03, 0.34), 0.009), matl)
-            shards.append(
-                (
-                    q,
-                    random.random(),
-                    random.uniform(-6.2, -4.6),
-                    V((random.uniform(-5, 2), random.uniform(-3, 7), random.uniform(0.42, 5.75))),
-                )
-            )
-
-    def step(t, u, n):
-        ang = pi / 2
-        theta = 0
-        x, y = 0, 0
-        if n == "curve":
-            y = 34 - 14 * u
-            x = -0.008 * y * y - 2.54
-            theta = math.atan(0.016 * y)
-            ang = 0.031 * sin(5 * u)
-            cam((x + 4.78, y - 13.4 + u, 1.39 + 0.58 * u), (x, y - 2, 1.42), 32, -4 + 4 * u)
-        if n == "roll":
-            start = when(4, "wet")
-            impact = when(4, "slams")
-            d = clamp((t - start) / (impact - start))
-            aft = clamp((t - impact) / (SHOTS[n][1] - impact))
-            ang = (
-                0.09 * u + 1.5 * d**1.7
-                if d < 1
-                else pi / 2 - 0.105 * abs(sin(aft * 12)) * math.exp(-aft * 4)
-            )
-            y = 17 * (1 - u) ** 1.45
-            x = -0.008 * y * y - 2.3 * (1 - u)
-            theta = 0.44 * sin(pi * (u + 0.14)) * (1 - u)
-            shake = math.exp(-aft * 9) * 0.077 if d == 1 else 0.009
-            cam(
-                (x - 0.76 - 4.5 * u, y - 14.1, 1.01 + 1.21 * u),
-                (x - 1.98 * u, y - 3.18, 1.68),
-                32,
-                -6 + 12 * u,
-                shake,
-            )
-            for q, phase, dy, vel in shards:
-                ft = (t - impact + 0.185) - phase * 0.6
-                q.hide_render = ft < 0
-                ft = max(0, ft)
-                q.location = V((x - 3.32, y + dy, 0.064)) + vel * ft
-                q.location.z = max(0.036, q.location.z - 4.9 * ft * ft)
-                q.rotation_euler = (sin(ft * 6), phase * 4, ft * 8)
-        if n == "engine":
-            cam(
-                (-6.07 + 2.81 * u, 13.71 - 1.4 * u, 1.59 + 1.47 * u), (-1.76, 5.32, 1.72), 32, 6 - 7 * u
-            )
-        if n == "verge":
-            for j, r in enumerate(people):
-                gait(
-                    r,
-                    t - SHOTS[n][0],
-                    (-5.83 + 0.78 * j, [-3.85, -0.42, -4.79][j], 0.015),
-                    -43 + 9 * j,
-                    1.76 - 0.07 * j,
-                    0.74,
-                    True,
-                    0.31 * j,
-                )
-            cam(
-                (-10.3 - 2.1 * u, -14.8 - 2 * u, 1.36 + 0.62 * u),
-                (-3.72 - 2.08 * u, -2.76 - 2.21 * u, 1.99),
-                26 + 4 * u,
-                -3 + 4 * u,
-            )
-        for f in fire:
-            f(t, 0.35 + 0.65 * ease(u * 1.7) if n == "engine" else 1)
-        bus.location = (x, y, abs(sin(ang)) * 1.33)
-        bus.rotation_euler = (0, -ang, theta)
-
-    return step
+        bus.location.z=1.36
+        bus.rotation_euler.y=-pi/2
+        return assist(n,people,fire)
+    return skid(n,bus,axles,fire)
 
 
 def light_inside(on=True):

@@ -27,6 +27,7 @@ if [[ ${1:-} == --checks ]]; then
   python tone.py
   python sheets.py cast looks poses
   python scene.py bench
+  python scene.py draft sequence
   python scene.py final
   for actor in mike emily; do
     python turn.py "$actor" 0 240

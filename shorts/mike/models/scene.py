@@ -25,6 +25,18 @@ def hug(final=False):
     expression(e,CloseEyes=1,Smile=.04)
     foyer()
     view(cam,.953,2.13,4,pitch=2)
+    if "draft" in sys.argv:
+        s.cycles_curves.subdivisions=0
+        s.cycles.max_bounces=0
+        s.render.use_simplify=True
+        s.render.simplify_subdivision_render=0
+        render(TMP/"draft.jpg",720,1280,1)
+        if "sequence" in sys.argv:
+            s.render.use_persistent_data=True
+            for i in (1,2):
+                view(cam,.953,2.13,4+i*.5,pitch=2)
+                render(TMP/f"sequence{i}.jpg",720,1280,1)
+        return
     if "bench" in sys.argv:
         render(TMP/"benchmark.jpg",720,1280,3)
         return

@@ -91,3 +91,5 @@ bash shorts/mike/models/rebuild.sh
 
 - `physique.py` は体、袖、法線マップと肘の補正、`oral.py` は口腔と閉眼時のまつげを扱う。`girth.py` は衣装込みの水平断面を比較し、`arms.py` は上段に設定画、中段に同じ向きのモデル、下段に屈曲と拡大を並べる。
 - 既存データと照合する場合は、変更前にこのディレクトリで `python contract.py record` を実行し、作り直した後で `python contract.py` を実行する。既存の関数の引数、骨、部品とキーの名前を照合する。
+- `python scene.py bench` は軽量髪と3サンプルで2人の抱擁を計測する。`python scene.py draft` は同じ構図で1サンプル、カーブとメッシュの追加分割なし、直接照明のみの下書き用。どちらも 720×1280。顔と手を確認するときは `python scene.py final` を使う。
+- `python scene.py draft sequence` は下書き1枚の後でカメラを0.5度ずつ回した2枚を追加し、Cycles のシーンデータを再利用する連続撮影を計測する。

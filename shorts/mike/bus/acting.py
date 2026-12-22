@@ -8,9 +8,20 @@ sides = [("Left", 1), ("Right", -1)]
 
 
 def cast(name, rescue=False):
-    with bpy.data.libraries.load(str(W.parent / "models" / f"{name}.blend"), link=False) as (a, b):
-        b.collections = [name]
-    c = b.collections[0]
+    path = W.parent / "models" / f"{name}.blend"
+    for attempt in range(6):
+        try:
+            before=path.stat()
+            time.sleep(.08)
+            if path.stat().st_mtime_ns!=before.st_mtime_ns: raise OSError('model updating')
+            with bpy.data.libraries.load(str(path), link=False) as (a,b):
+                b.collections=[name]
+            c=b.collections[0]
+            if c is None or not any(o.type=="ARMATURE" for o in c.all_objects): raise OSError("model incomplete")
+            break
+        except (RuntimeError,OSError,IndexError):
+            if attempt==5: raise
+            time.sleep(3)
     bpy.context.scene.collection.children.link(c)
     r = next(o for o in c.all_objects if o.type == "ARMATURE")
     rig.lite(r, True)

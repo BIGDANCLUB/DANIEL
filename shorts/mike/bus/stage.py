@@ -1,8 +1,10 @@
 from script import *
 import os
 
+THREADS=4 if (W.parent/"models/done.flag").is_file() else 2
+os.environ['OMP_NUM_THREADS']=str(THREADS)
 if hasattr(os, "sched_setaffinity"):
-    os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[:2])
+    os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[:THREADS])
 import bpy, bmesh, math, random, time, cv2, numpy as np
 from mathutils import Vector as V, Matrix, Quaternion as Q, Euler
 from math import pi, sin, cos, sqrt, radians as rad
@@ -199,7 +201,7 @@ def reset(full=False):
     s = bpy.context.scene
     s.render.engine = "CYCLES"
     s.render.threads_mode = "FIXED"
-    s.render.threads = 2
+    s.render.threads = THREADS
     s.cycles.device = "CPU"
     s.render.use_persistent_data = True
     s.cycles.max_bounces = 3 if full else 0
@@ -210,7 +212,7 @@ def reset(full=False):
     s.cycles.denoising_prefilter = "NONE"
     s.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     s.cycles.use_adaptive_sampling = False
-    s.cycles.samples = 3 if full else 1
+    s.cycles.samples = 6 if full else 1
     s.cycles_curves.shape = "THICK"
     s.cycles_curves.subdivisions = 1
     s.render.resolution_percentage = 100
@@ -291,3 +293,11 @@ def draft_lighting():
         wire(m, blend, em)
         wire(m, em, out)
         m.cycles.emission_sampling = "NONE"
+
+
+def diagram_shader():
+    # Direct normal-based shading, including glowing trim. Supersample the edges.
+    for m in bpy.data.materials:
+        if m.node_tree and (bs:=m.node_tree.nodes.get('Principled BSDF')):
+            bs.inputs["Emission Strength"].default_value=0
+    draft_lighting()

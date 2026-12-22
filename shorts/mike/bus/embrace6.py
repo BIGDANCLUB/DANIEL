@@ -3,11 +3,12 @@
 from acting import *
 
 
-def plant(m, lean):
+def plant(m, lean, pull):
     # Set a symmetric stance with a four-degree flexion reserve. No leg stretch.
     m.rotation_euler = (0, 0, rad(90))
-    m.location = (-0.201, 0.051, 0)
-    rotate(m, "Hips", xyz(14 * lean))
+    offset = 0.019 * lean
+    m.location = (-0.201 - offset, 0.051, 0)
+    rotate(m, "Hips", xyz(19.6 * lean + 1.15 * pull))
     hip = position(m, "LeftUpLeg")
     femur, shin = (m.data.bones["Left" + k].length for k in ("UpLeg", "Leg"))
     rest = m.data.bones["LeftFoot"].head_local
@@ -17,11 +18,11 @@ def plant(m, lean):
         + shin * shin
         + 2 * femur * shin * cos(rad(4.5))
         - (spread - hip.x) ** 2
-        - (0.041 - hip.y) ** 2
+        - (0.041 - offset - hip.y) ** 2
     )
     m.location.z = dz + rest.z - 0.002 - hip.z
     for side, i in sides:
-        target = transform(m) @ V((spread * i, 0.041, rest.z - 0.002 - m.location.z))
+        target = transform(m) @ V((spread * i, 0.041 - offset, rest.z - 0.002 - m.location.z))
         ankle(m, side, target)
         absolute(m, side + "Foot", xyz(0, 0, 9 * i))
 
@@ -39,10 +40,19 @@ def hair(e):
     drop = guides.shape_key_add(name="Drape", from_mix=False)
     for v, p in zip(drop.data, k["TuckBack"].data):
         x, y, z = p.co
-        w = smooth(1.565 - z, 0.01, 0.22)
-        v.co.x += w * (-0.088 - 0.47 * x)
-        v.co.y += w * (0.057 - 0.59 * max(0, y - 0.134))
-        v.co.z += w * 0.058
+        w = smooth(1.565 - z, 0.01, 0.182)
+        v.co.x += w * (-0.194 - 0.52 * x)
+        v.co.y += w * (0.014 - 0.87 * max(0, y - 0.115))
+        v.co.z += w * 0.078
+        tuck = smooth(1.57 - z, 0, 0.093) * smooth(x, -0.02, 0.054)
+        v.co.x -= 0.064 * tuck
+        v.co.y += 0.041 * tuck
+        v.co.z += 0.028 * tuck
+        # Bring the lower layer forward through the part behind the temple.
+        fill = smooth(x, 0.01, 0.059) * smooth(y, -0.084, -0.011) * smooth(0.08 - y, 0, 0.036)
+        fill *= smooth(z, 1.493, 1.56) * smooth(1.709 - z, 0, 0.042)
+        v.co.y -= 0.058 * fill
+        v.co.x += 0.016 * fill
     return k
 
 
@@ -60,7 +70,7 @@ def wrap(m, e, close, lean, pull):
         m,
         "Left",
         (
-            0.365 - 0.052 * back + 0.014 * open_arm,
+            0.365 + 0.019 * lean - 0.052 * back + 0.014 * open_arm,
             -0.103 + 0.4 * open_arm - 0.019 * pull,
             1.387 - 0.355 * open_arm**3 + 0.021 * pull,
         ),
@@ -72,7 +82,7 @@ def wrap(m, e, close, lean, pull):
         m,
         "Right",
         (
-            0.257 - 0.009 * back + 0.053 * open_arm,
+            0.257 + 0.009 * lean - 0.009 * back + 0.053 * open_arm,
             -0.195 - 0.246 * open_arm + 0.02 * pull,
             1.166 - 0.212 * open_arm**3 + 0.023 * pull,
         ),
@@ -85,9 +95,9 @@ def wrap(m, e, close, lean, pull):
         e,
         "Left",
         (
-            -0.197 - 0.103 * back + 0.21 * open_arm,
+            -0.197 + 0.025 * lean - 0.103 * back + 0.21 * open_arm,
             -0.144 - 0.206 * open_arm,
-            1.501 + 0.046 * back - 0.012 * pull,
+            1.501 - 0.022 * lean + 0.046 * back - 0.012 * pull,
         ),
         (0.015, -0.421, 1.615 - 0.147 * open_arm),
         (-0.26 - 0.74 * open_arm, 0.97 - 0.75 * open_arm, -0.1 - 0.09 * pull),
@@ -97,9 +107,9 @@ def wrap(m, e, close, lean, pull):
         e,
         "Right",
         (
-            -0.16 - 0.119 * back + 0.183 * open_arm,
+            -0.16 + 0.025 * lean - 0.119 * back + 0.183 * open_arm,
             0.258 + 0.127 * open_arm,
-            1.492 + 0.04 * back - 0.005 * pull,
+            1.492 - 0.022 * lean + 0.04 * back - 0.005 * pull,
         ),
         (0.065, 0.407, 1.77),
         (-0.395 - 0.58 * open_arm, -1 + 0.67 * open_arm, -0.2),
@@ -127,13 +137,13 @@ def wrap(m, e, close, lean, pull):
 def posture(m, e, lean, close, pull, t=0, relief=1):
     for r in (m, e):
         rig.pose(r, "rest")
-    plant(m, lean)
+    plant(m, lean, pull)
     toe_stand(e)
     rotate(m, "Spine", xyz(7.3 * lean))
     rotate(m, "Spine2", xyz(-3.8 * lean, lean + 1.8 * pull, -7 - 3 * lean - 2 * pull))
-    rotate(e, "Spine", xyz(-10.7 * lean))
+    rotate(e, "Spine", xyz(-14.4 * lean))
     rotate(e, "Spine2", xyz(lean, -2 * lean - 2 * pull, -6 * lean - 3 * pull))
-    rotate(m, "Neck", xyz(-5 * lean, 3 * lean, -25 * lean))
+    rotate(m, "Neck", xyz(-8 * lean, 3 * lean, -25 * lean))
     absolute(m, "Head", xyz(12 - 3 * lean + pull, 12 * lean, -12 - 50 * lean - 4 * pull))
     rotate(e, "Neck", xyz(-2 * lean, -7 * lean, 15 * lean))
     absolute(e, "Head", xyz(-9 + 8 * lean, -14 * lean + 1.9 * pull, 50 * lean - 3 * pull))
@@ -174,7 +184,7 @@ def embrace(m, e, run_in):
         q = clamp((t - cut) / (end - cut))
         sec = t - start
         # Firm legs through the impact. Absorb the impulse above the pelvis.
-        fold = smooth(h, 0.14, 0.89)
+        fold = smooth(h, 0.15, 0.54)
         close = smooth(h, 0.025, 0.57)
         rush = smooth(sec, 0, 0.275)
         exhale = smooth(q, 0.68, 0.965)
@@ -234,10 +244,10 @@ def embrace(m, e, run_in):
             push = smooth(t, cut, end - 1.565) ** 1.55
             az = rad(8 + 7 * push)
             distance = 3.04 - 0.84 * push
-            x = 0.029 + 0.12 * push
+            x = 0.029 + 0.142 * push
             cam(
                 (x + sin(az) * distance, -cos(az) * distance, 1.42 + 0.153 * push),
-                (x, -0.02, 1.165 + 0.356 * push - 0.047 * sin(pi * push)),
+                (x, -0.02, 1.165 + 0.337 * push - 0.047 * sin(pi * push)),
                 64 + 18 * push,
                 0,
                 0,

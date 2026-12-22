@@ -3,7 +3,7 @@
 from functools import lru_cache
 from math import cos, sin
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from committee_fx import sunset
 from compose import label, number, star
@@ -124,7 +124,11 @@ def picture(im, s, t, u, track, show_score=True):
     else:
         if f not in ("ticks", "floor", "pickup"):
             light = sunset(im.size)
-            im.paste(light, mask=light)
+            # ぼかした逆光の暗い裾が、中央の肌や制服にかからないようにする。
+            im.paste(
+                light,
+                mask=ImageChops.multiply(light.getchannel("A"), vignette(im.size)),
+            )
         if f in (
             "treasure",
             "wide6",
@@ -147,18 +151,11 @@ def picture(im, s, t, u, track, show_score=True):
                     (255, 251, 198, round(36 + 24 * cos(17 * j + 2 * t))),
                 )
             shine(im, 0.24 * w, 0.11 * h, 0.87 * w, (255, 222, 138, 119))
-        if show_score and GIRL in track["marks"] and f != "lift":
+        if show_score and track.get("score"):
+            x, top = track["marks"][GIRL]["top"]
             large = f in ("together", "reason", "numbers")
-            # Keep a single anchor throughout each push-in, even on the blink.
-            if f in ("together", "numbers", "tidy"):
-                x, y = 0.617, 0.118
-                size = w * (0.15 if large else 0.134)
-            elif len(track["marks"]) > 1:
-                x, y = 0.886, 0.117
-                size = w * 0.14
-            else:
-                x, y = 0.122, 0.126
-                size = w * (0.116 if f in ("heart6", "lonely") else 0.133)
+            size = w * (0.136 if large else 0.125)
+            y = top - 0.33 * size / h
             if large:
                 shine(im, x * w, y * h, size * 1.69, (255, 191, 66, 177))
             number(im, "100", x * w, y * h, size, t)

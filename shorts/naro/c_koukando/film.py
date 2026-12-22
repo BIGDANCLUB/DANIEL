@@ -267,11 +267,9 @@ def shoot(s, args):
         else:
             track = animate(s, a, cam, t, u)
         tmp = dest / f".render-{uuid4().hex}.png"
-        if renderer and hasattr(renderer, "render_frame"):
-            frame = renderer.render_frame(s, a, t, u, size, track)
+        if callable(bg):
+            frame = bg(t, u, track)
         else:
-            scene.render.filepath = str(tmp)
-            bpy.ops.render.render(write_still=True)
             # Move the distant layer by a smaller amount than the subject.
             k = 1 - u if s.fx == "infinity" else u
             w = 890 - 60 * k
@@ -282,9 +280,12 @@ def shoot(s, args):
             frame = bg.resize(
                 size, Image.Resampling.BICUBIC, box=(left, top, left + w, top + w * 9 / 16)
             )
+        if scene is not None:
+            scene.render.filepath = str(tmp)
+            bpy.ops.render.render(write_still=True)
             with Image.open(tmp) as im:
                 frame.paste(im, mask=im.getchannel("A"))
-        frame.save(tmp, compress_level=6 if s.part == "p06" and args.scale == 1 else 1)
+        frame.save(tmp, compress_level=1)
         tmpinfo = tmp.with_suffix(".json")
         tmpinfo.write_text(json.dumps(track))
         tmpinfo.replace(info)

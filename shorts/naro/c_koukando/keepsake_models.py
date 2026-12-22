@@ -1,21 +1,14 @@
-"""第6章の人形と小道具。関節別に評価済みの Blender メッシュを保存する。"""
+"""第6章の人形と小道具。関節ごとに Blender のオブジェクトを動かす。"""
 
-import ctypes as ct
-import subprocess
-import tempfile
-from functools import lru_cache
 from math import cos, pi, radians, sin, tau
-from pathlib import Path
 
 import bpy
 import numpy as np
 from chars import SPECS, _tailor, box, build_character, link, plate, puff, rings
-from make_sheet import setup
 from mathutils import Matrix, Vector
-from PIL import Image
 
 from madoka import M
-from parts import BOY, GIRL, OUT
+from parts import BOY, GIRL
 from parts.p06 import LAD, LASS
 from school import Y
 
@@ -30,129 +23,6 @@ def rot(angle, axis="Z"):
 
 def scale(x, y=None, z=None):
     return Matrix.Diagonal((x, y if y is not None else x, z if z is not None else x, 1))
-
-
-@lru_cache
-def engine():
-    src = Path(__file__).with_name("keepsake_raster.cpp")
-    with tempfile.TemporaryDirectory(dir=OUT) as tmp:
-        so = Path(tmp) / "render.so"
-        subprocess.run(
-            ["g++", "-std=c++17", "-O3", "-fPIC", "-shared", str(src), "-o", str(so)],
-            check=True,
-        )
-        lib = ct.CDLL(str(so))
-    ptr = ct.c_void_p
-    lib.finish.argtypes = [ct.c_int, ct.c_int, ct.c_float, ptr, ptr]
-    lib.draw.argtypes = lib.finish.argtypes + [
-        ptr,
-        ct.c_int,
-        ptr,
-        ct.c_int,
-        ptr,
-        ptr,
-        ptr,
-        ptr,
-    ]
-    lib.draw.restype = lib.finish.restype = None
-    return lib
-
-
-class Canvas:
-    def __init__(self, size, width, x, z, light):
-        self.size = size
-        w, h = size
-        # Supersample edges, including small hair strands and the chain.
-        w, h = (w * 2, h * 2) if w < 960 else (round(w * 1.35), round(h * 1.35))
-        self.image = np.zeros((h, w, 4), np.uint8)
-        self.depth = np.full((h, w), 100, np.float32)
-        self.camera = pos(-x, 0, -z)
-        self.light = np.array(light, np.float32)
-        self.base = (w, h, w / width, self.image.ctypes.data, self.depth.ctypes.data)
-        self.lib = engine()
-
-    def paint(self, model, matrix, texture=None):
-        m = self.camera @ matrix
-        array = np.array([*list(m)[:3]], np.float32).ravel()
-        transform = np.concatenate(
-            (array, np.array(m.to_3x3().inverted().transposed(), np.float32).ravel())
-        )
-        for vertices, faces, color, face in model:
-            self.lib.draw(
-                *self.base,
-                vertices.ctypes.data,
-                len(vertices),
-                faces.ctypes.data,
-                len(faces),
-                transform.ctypes.data,
-                texture.ctypes.data if face else None,
-                color.ctypes.data,
-                self.light.ctypes.data,
-            )
-
-    def composite(self, bg):
-        self.lib.finish(*self.base)
-        im = Image.fromarray(self.image).resize(self.size, Image.Resampling.LANCZOS)
-        bg.paste(im, mask=im.getchannel("A"))
-        return bg
-
-
-def collect(root, ignore=(), kid=None):
-    graph = bpy.context.evaluated_depsgraph_get()
-    inv = root.matrix_world.inverted()
-    parts = []
-    for ob in root.children_recursive:
-        if ob.type != "MESH" or any(parent in ignore for parent in ancestors(ob, root)):
-            continue
-        mesh = ob.evaluated_get(graph).data
-        transform = inv @ ob.matrix_world
-        vertices = np.empty((len(mesh.vertices), 8), np.float32)
-        for prop, offset in (("co", 0), ("normal", 3)):
-            data = np.empty((len(vertices), 3), np.float32)
-            mesh.vertices.foreach_get(prop, data.ravel())
-            vertices[:, offset : offset + 3] = data
-        face = ob.name.startswith("porcelain")
-        vertices[:, 6:] = (
-            (vertices[:, [0, 2]] * [1, -1] / 1.4 + 0.5) * 1600 if face else 0
-        )
-        vertices[:, :3] = vertices[:, :3] @ np.array(
-            transform.to_3x3(), np.float32
-        ).T + np.array(transform.translation)
-        normals = vertices[:, 3:6] @ np.array(transform.to_3x3().inverted(), np.float32)
-        vertices[:, 3:6] = normals / np.maximum(
-            0.0001, np.linalg.norm(normals, axis=1, keepdims=True)
-        )
-        if kid:
-            z = vertices[:, 2]
-            if face:
-                vertices[:, 0] *= 1 + 0.082 * np.clip(-z / 0.53, 0, 1) ** 2
-            elif kid == LASS:
-                z[:] = np.maximum(z, -0.39) + np.minimum(0, z + 0.39) * 0.31
-            else:
-                z[:] = np.maximum(z, 0.04) + np.minimum(0, z - 0.04) * 0.73
-        mesh.calc_loop_triangles()
-        faces = np.empty((len(mesh.loop_triangles), 3), np.int32)
-        mesh.loop_triangles.foreach_get("vertices", faces.ravel())
-        rgb = (
-            ob.active_material.node_tree.nodes["Principled BSDF"]
-            .inputs["Base Color"]
-            .default_value
-        )
-        color = np.array(
-            [
-                255 * (1.055 * v ** (1 / 2.4) - 0.055) if v > 0.00313 else 3294.6 * v
-                for v in rgb[:3]
-            ],
-            np.float32,
-        )
-        parts.append((vertices, faces, color, face))
-    return parts
-
-
-def ancestors(ob, root):
-    while ob != root:
-        yield ob
-        ob = ob.parent
 
 
 def clothes(root, girl):
@@ -260,25 +130,67 @@ def clothes(root, girl):
             )
 
 
-@lru_cache
-def doll(who):
-    setup("CYCLES", True)
+def child_head(head, face, girl):
+    """UVと材質を維持し、頭の座標系で頬を丸くし、毛先を短くする。"""
+    bpy.context.view_layer.update()
+    inv = head.matrix_world.inverted()
+    for ob in head.children_recursive:
+        if ob.type != "MESH":
+            continue
+        # 短い髪は肩にかからない。制服の胴体を参照する長髪用の拘束を外す。
+        hook = ob.modifiers.get("shoulders")
+        if hook:
+            ob.modifiers.remove(hook)
+        local = inv @ ob.matrix_world
+        mesh = ob.data
+        mesh.transform(local)
+        xyz = np.empty((len(mesh.vertices), 3), np.float32)
+        mesh.vertices.foreach_get("co", xyz.ravel())
+        z = xyz[:, 2]
+        if ob == face:
+            xyz[:, 0] *= 1 + 0.082 * np.clip(-z / 0.53, 0, 1) ** 2
+        else:
+            limit, ratio = (-0.39, 0.31) if girl else (0.04, 0.73)
+            z[:] = np.maximum(z, limit) + np.minimum(0, z - limit) * ratio
+        mesh.vertices.foreach_set("co", xyz.ravel())
+        mesh.transform(local.inverted())
+        mesh.update()
+
+
+def doll(who, night):
     kid = who in (LAD, LASS)
     girl = who in (GIRL, LASS)
     spec = SPECS[M if girl else Y].copy()
     if kid:
         spec["pin"] = False
     root = build_character(spec, style="C")
-    head = root["face_mesh"].parent
+    face = root["face_mesh"]
+    head = face.parent
+    head.parent = None
+    # 腕は手の到達点から作る。子供の胴体と脚は浴衣・甚平に差し替える。
+    for part in [root] if kid or night else [root["arm.L"], root["arm.R"]]:
+        for ob in part.children_recursive:
+            ob.hide_render = True
     if kid:
+        child_head(head, face, girl)
         root = link("七歳", None, (0, 0, 0))
         clothes(root, girl)
-    bpy.context.view_layer.update()
-    legs = [root["leg." + side] for side in ("R", "L")]
-    body = collect(
-        root, legs if kid else legs + [root["head"], root["arm.L"], root["arm.R"]]
-    )
-    return collect(head, kid=who if kid else None), body, [collect(leg) for leg in legs]
+    return head, face, root
+
+
+class Props:
+    """同じカットの中では各小道具、左右の手や袖を再利用する。"""
+
+    def __init__(self):
+        self.objects = {}
+        self.counts = {}
+
+    def place(self, name, transform):
+        i = self.counts.get(name, 0)
+        self.counts[name] = i + 1
+        if (name, i) not in self.objects:
+            self.objects[name, i] = prop(name)
+        self.objects[name, i].matrix_world = transform
 
 
 def ring(p, x, z, r, c):
@@ -342,9 +254,7 @@ def pendant(root, old):
     puff(root, "反射", "fffbe9", (0.08, -0.036, 0.14), (0.019, 0.012, 0.014))
 
 
-@lru_cache
 def prop(name):
-    setup("CYCLES", True)
     root = link(name, None, (0, 0, 0))
     if name in ("worn", "shiny"):
         pendant(root, name == "worn")
@@ -389,7 +299,12 @@ def prop(name):
         puff(root, "手", "ffdbc1", (0, 0, 0), (0.233, 0.217, 0.245), 0.65)
         puff(root, "親指", "ffe2c4", (-0.082, -0.05, 0.036), (0.116, 0.122, 0.148))
     elif name in (BOY, GIRL, LAD, LASS):
-        c = {BOY: "29354c", GIRL: "bdbec4", LAD: "273665", LASS: "ffd2d9"}[name]
+        c = {
+            BOY: SPECS[Y]["coat"],
+            GIRL: SPECS[M]["coat"],
+            LAD: "273665",
+            LASS: "ffd2d9",
+        }[name]
         puff(root, "袖", c, (0, 0, 0), (0.315, 0.326, 1), 0.61)
     elif name == "book":
         box(root, "ページ", "ffecc5", (0, 0, 0), (0.81, 0.54, 0.09))
@@ -421,5 +336,4 @@ def prop(name):
         ).rotation_euler.x = 0.188
     else:
         raise KeyError(name)
-    bpy.context.view_layer.update()
-    return collect(root)
+    return root

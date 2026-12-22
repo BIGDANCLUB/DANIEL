@@ -1,11 +1,15 @@
 """第6章。画面の右、奥、上が +X、+Y、+Z。手の目標点は舞台座標で共有。"""
 
+from functools import partial
 from math import cos, pi, sin
 
+from chars import linear
+from make_sheet import camera, lamp, setup
 from mathutils import Matrix, Vector
 
-from keepsake_faces import texture
-from keepsake_models import Canvas, doll, engine, pos, prop, rot, scale
+from committee import lighting
+from keepsake_faces import express
+from keepsake_models import Props, doll, pos, rot, scale
 from keepsake_sets import SKY, background, fair, interior
 from parts import BOY as Y
 from parts import FPS, NIGHT, ease
@@ -123,27 +127,89 @@ SHOTS = {
 
 
 def stage(s, dest, size):
-    engine()
     if s.place == FAIR:
         fair()
     elif s.place != ROOM:
         interior(s.place)
-    for who, *_ in SHOTS[s.fx][3]:
-        doll(who)
-        prop(who)
-    return None, None, {}, None
+    back = partial(backdrop, s, size)
+    if s.fx in ("launch", "drowned", "ticks", "lanterns", "crowd6", "mother"):
+        return None, None, None, back
+    scene = setup("CYCLES", True)
+    scene.render.resolution_x, scene.render.resolution_y = size
+    scene.render.use_persistent_data = True
+    scene.cycles.samples = 2
+    scene.cycles.denoising_prefilter = "FAST"
+    scene.cycles.denoising_quality = "FAST" if size[0] < 960 else "BALANCED"
+    scene.view_settings.exposure = -0.53
+    world = scene.world.node_tree.nodes["Background"]
+    tint = {NIGHT: "6371c5", FAIR: "eed5ff"}.get(s.place, "ffd1be")
+    world.inputs[0].default_value = (*linear(tint), 1)
+    cam = camera((0, -16, 2), (0, 0, 2), 4)
+    flash = None
+    if s.place == NIGHT:
+        lamp((0.63, -1.13, 1.8), 6, 0.42, "89cfff", (-0.39, 0, 2))
+        lamp((-3, 1, 5), 250, 3, "688aff")
+        lamp((4, 2, 4), 95, 3, "c793ff")
+    else:
+        lighting(s, 0)
+        if s.place == FAIR:
+            rim, fill, bounce, flash = [
+                ob for ob in scene.objects if ob.type == "LIGHT"
+            ]
+            rim.data.color = linear("ff9861")
+            fill.data.color = linear("ffedea")
+            bounce.data.color = linear("ffcbd1")
+            flash.data.color = linear("aebfff")
+    actors = {who: doll(who, s.place == NIGHT) for who, *_ in SHOTS[s.fx][3]}
+    return scene, cam, (actors, Props(), flash), back
 
 
-def perform(s, a, cam, t, u, animate):
-    w, z, x, _ = SHOTS[s.fx]
+def perform(s, stage, cam, t, u, animate):
+    w, z, x, cast = SHOTS[s.fx]
     f = s.fx
+    # 手元のインサートは元の画角を保つ。顔のアップは寄り終わりにも頭頂を残す。
+    if len(cast) == 1 and f not in ("slip", "lift", "search", "trial", "asleep"):
+        kid = s.place == FAIR
+        w = max(w, 3.12 if kid else 3.42)
+        if f == "dots6":
+            w, z = 3.81, 2.81
+        if f in ("palm", "heart6", "treasure"):
+            w = 4.32
+        if f == "study":
+            w = 5.20
+        if f == "guide":
+            w, z = 3.85, 1.64
+        if f in ("reflection", "firstsmile", "pretty6"):
+            w, z, x = 3.72, 1.77, -0.39
+        crown = 2.59 if kid else 2.87 if f == "doze" else 3.52
+        z = max(z, crown - w * 0.222)
+    # 数字を出すカットはパンやズームの全区間で頭上に余白を取る。
+    score = f in (
+        "tidy",
+        "grateful",
+        "fallen",
+        "nod",
+        "always",
+        "entrance6",
+        "wish",
+        "clumsy",
+        "forme",
+        "easier",
+        "red",
+        "blue6",
+        "together",
+        "reason",
+        "numbers",
+    )
+    if score:
+        z = max(z, 3.52 - 0.168 * w)
     k = ease(u)
     w *= 1 + (0.105 if f in ("river", "numbers", "together", "asleep") else -0.091) * k
     if f == "sunstar":
         w *= 1 - 0.31 * k
     if f == "dots6":
         w *= 1 - 0.137 * ease(t / 0.3)
-    if f in ("launch", "drowned", "ticks", "lanterns", "crowd6", "mother"):
+    if cam is None:
         w = SHOTS[f][0]
     if f == "run6":
         x = 0.6 * (k - 0.5)
@@ -151,23 +217,56 @@ def perform(s, a, cam, t, u, animate):
         z -= 0.58 * ease((u - 0.56) / 0.36)
     if f == "crouch":
         z -= 0.09 * k
-    return {"width": w, "x": x, "z": z, "marks": {}}
+    if f == "catch":
+        z += 0.13
+    track = {"width": w, "x": x, "z": z, "marks": {}}
+    if score:
+        track["score"] = True
+    if cam is None:
+        return track
+    cam.data.ortho_scale = w
+    cam.location = (x, -16, z)
+    # 透明な左右の余白はサンプリングの対象から外す。
+    render = cam.users_scene[0].render
+    if len(cast) == 1 and f not in (
+        "slip",
+        "lift",
+        "study",
+        "doze",
+        "balance",
+        "run6",
+        "trial",
+        "asleep",
+    ):
+        render.use_border = True
+        render.border_min_x = max(0, 0.5 + (-1.2 - x) / w)
+        render.border_max_x = min(1, 0.5 + (1.2 - x) / w)
+    actors, props, flash = stage
+    props.counts.clear()
+    if flash and f in SKY:
+        q = sum(max(0, 1 - abs(t - b) / 1.23) ** 2 for b in (0.57, 1.51, 2.63, 4.5))
+        flash.data.color = Vector(linear("aebfff")).lerp(
+            Vector(linear("ffdfa6")), min(q, 1)
+        )
+        flash.data.energy = 389 + 560 * q
+    pose(s, actors, props, t, u, track)
+    return track
 
 
-def segment(canvas, model, start, end, thickness, extra):
+def segment(props, model, start, end, thickness, extra):
     d = end - start
     transform = (
         Matrix.Translation(start.lerp(end, 0.5))
         @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
     )
-    canvas.paint(model, transform @ scale(thickness, thickness, d.length + extra))
+    props.place(model, transform @ scale(thickness, thickness, d.length + extra))
 
 
-def hand(canvas, p, k=1):
-    canvas.paint(prop("hand"), Matrix.Translation(p) @ scale(k))
+def hand(props, p, k=1):
+    props.place("hand", Matrix.Translation(p) @ scale(k))
 
 
-def arms(c, who, base, targets):
+def arms(props, who, base, targets):
     kid = who in (B, G)
     k = 0.8 if kid else 1
     for j, target in targets.items():
@@ -180,33 +279,15 @@ def arms(c, who, base, targets):
             + bend.normalized()
             * max(0, (0.45 * k) ** 2 - 0.25 * delta.length**2) ** 0.5
         )
-        cloth = prop(who)
-        segment(c, cloth, a, b, k, 0.246 * k)
-        segment(c, cloth, b, b.lerp(target, 0.72), k * 1.022, 0.181 * k)
-        hand(c, target, k)
+        segment(props, who, a, b, k, 0.246 * k)
+        segment(props, who, b, b.lerp(target, 0.72), k * 1.022, 0.181 * k)
+        hand(props, target, k)
 
 
-def render_frame(s, a, t, u, size, track):
+def pose(s, actors, props, t, u, track):
     f = s.fx
     w, x, z = track["width"], track["x"], track["z"]
-    back = background(s, size, t, u)
     night = s.place == NIGHT
-    light = (1, 0.965, 0.934, 1.19, 0.7, 0.39)
-    if s.place == FAIR:
-        q = 0
-        if f in SKY:
-            q = sum(max(0, 1 - abs(t - b) / 1.23) ** 2 for b in (0.57, 1.51, 2.63, 4.5))
-        light = (
-            0.946 + 0.19 * q,
-            0.879 + 0.16 * q,
-            0.926 + 0.09 * q,
-            1.04 + 1.23 * q,
-            0.68,
-            0.87,
-        )
-    elif night:
-        light = (0.45, 0.5, 0.74, 0.34, 0.94, 1.6)
-    c = Canvas(size, w, x, z, light)
 
     def project(v):
         px, _, pz = v
@@ -214,8 +295,8 @@ def render_frame(s, a, t, u, size, track):
 
     def key(p, angle=-9):
         track["key"] = project(p)
-        c.paint(
-            prop("shiny" if s.place == FAIR else "worn"),
+        props.place(
+            "shiny" if s.place == FAIR else "worn",
             Matrix.Translation(p) @ rot(angle, "Y") @ rot(9 * sin(2 * t)),
         )
 
@@ -247,16 +328,16 @@ def render_frame(s, a, t, u, size, track):
                         -0.086 - 0.033 * i,
                     )
                 )
-                sleeve = prop((B if j < 0 else G) if child else (Y if j < 0 else M))
+                sleeve = (B if j < 0 else G) if child else (Y if j < 0 else M)
                 segment(
-                    c,
+                    props,
                     sleeve,
                     palm + Vector((j, 0.05, -0.41)),
                     palm + Vector((j * 0.159, 0, -0.053)),
                     k,
                     0.139,
                 )
-                hand(c, palm, k * 1.19)
+                hand(props, palm, k * 1.19)
         key(p, 9 * sin(t))
     if f in ("floor", "pickup"):
         rise = ease((u - 0.43) / 0.53) if f == "pickup" else 0
@@ -265,21 +346,21 @@ def render_frame(s, a, t, u, size, track):
         if f == "pickup":
             palm = p + Vector((-0.091, 0.091, 0.56 * (1 - ease(u / 0.41))))
             segment(
-                c,
-                prop(Y),
+                props,
+                Y,
                 palm + Vector((-0.75, 0, 0.83)),
                 palm + Vector((-0.11, 0, 0.101)),
                 1,
                 0.12,
             )
-            hand(c, palm)
+            hand(props, palm)
         key(p, 61 - 54 * rise + 175 * bounce)
     if f in ("tidy", "slip"):
-        c.paint(prop("table"), pos(0, -1.02))
+        props.place("table", pos(0, -1.02))
     if f in ("study", "doze"):
-        c.paint(prop("desk"), pos(0, -0.78, 1.38))
+        props.place("desk", pos(0, -0.78, 1.38))
     if night:
-        c.paint(prop("bed"), pos(0, 0, 1.32))
+        props.place("bed", pos(0, 0, 1.32))
         track["screen"] = project((0.627, 0, 1.604))
 
     for who, mood, yaw, px in SHOTS[f][3]:
@@ -394,7 +475,7 @@ def render_frame(s, a, t, u, size, track):
             tilt = 15
             px = -0.39
         base = pos(px, 0, bob) @ rot(lean, "Y") @ rot(yaw)
-        head, body, legs = doll(who)
+        head, face, body = actors[who]
         headsize = scale(0.893, 0.926, 0.916) if kid else scale(0.86, 0.969, 1)
         h = (
             base
@@ -442,22 +523,18 @@ def render_frame(s, a, t, u, size, track):
             "top": project(h @ Vector((0, 0, 0.73))),
             "open": talking,
         }
-        c.paint(head, h, texture(who, mood, talking, blink))
+        head.matrix_world = h
+        express(face, who, mood, talking, blink)
         if night:
             continue
-        c.paint(body, base)
-        for j, leg in zip((-1, 1), legs):
+        body.matrix_world = base
+        for j, side in [(-1, "R"), (1, "L")]:
             a = 17 * j * sin(step) if walk else 0
             if f == "trip" and girl and j < 0:
                 a = -27 * ease(u)
             if f in ("lostgirl", "crouch"):
                 a = -48 * crouch
-            c.paint(
-                leg,
-                base
-                @ pos(j * (0.153 if kid else 0.163), 0, 0.68 if kid else 1.245)
-                @ rot(a, "X"),
-            )
+            body["leg." + side].rotation_euler.x = a * pi / 180
         targets = {
             j: base
             @ Vector(
@@ -476,8 +553,8 @@ def render_frame(s, a, t, u, size, track):
             )
             targets[k] = p
             slip = sin(pi * ease((u - 0.23) / 0.59)) if f == "slip" else 0
-            c.paint(
-                prop("brush"),
+            props.place(
+                "brush",
                 Matrix.Translation(p + Vector((0, -0.107, -0.18 * slip)))
                 @ rot(25 * cos(t * 3) + 71 * slip, "Y"),
             )
@@ -485,7 +562,7 @@ def render_frame(s, a, t, u, size, track):
             up = ease((u - 0.09) / 0.52)
             bag = Vector((0.661, -0.34, 0.411 + 0.433 * up))
             targets[1] = bag + Vector((0, -0.176, 0.73))
-            c.paint(prop("bag"), Matrix.Translation(bag) @ rot(-13 * up, "Y"))
+            props.place("bag", Matrix.Translation(bag) @ rot(-13 * up, "Y"))
             fall = ease((u - 0.59) / 0.408)
             key(
                 bag + Vector((-0.394 - 0.219 * fall, -0.406, 0.248 - 1.022 * fall)),
@@ -542,8 +619,8 @@ def render_frame(s, a, t, u, size, track):
             targets[-1] = Vector((-0.37, -0.669, 1.553))
         if f == "balance":
             fall = ease((u - 0.635) / 0.31)
-            c.paint(
-                prop("book"),
+            props.place(
+                "book",
                 pos(
                     px + 1.38 * (1 - (1 - fall) ** 2),
                     -0.073 - 0.54 * fall,
@@ -595,7 +672,14 @@ def render_frame(s, a, t, u, size, track):
             for j in (-1, 1):
                 targets[j] = p + Vector((j * 0.113, 0.074, -0.051))
             key(p + Vector((0, -0.072, 0)))
-        arms(c, who, base, targets)
+        arms(props, who, base, targets)
+
+
+def backdrop(s, size, t, u, track):
+    f = s.fx
+    w, x, z = track["width"], track["x"], track["z"]
+    back = background(s, size, t, u)
+    r = ease(u)
     if f in (
         "walk6",
         "lostgirl",
@@ -616,7 +700,10 @@ def render_frame(s, a, t, u, size, track):
             if f == "run6":
                 px = -0.74 + 1.48 * r
             small = f in ("floor", "pickup")
-            sx, sy = project((px, 0, -0.084 if small else 0))
+            sx, sy = (
+                0.5 + (px - x) / w,
+                0.5 + (z + (0.084 if small else 0)) / w * 16 / 9,
+            )
             sx *= size[0]
             sy *= size[1]
             for i in range(9):
@@ -624,4 +711,4 @@ def render_frame(s, a, t, u, size, track):
                 pen.ellipse(
                     (sx - a, sy - 0.17 * a, sx + a, sy + 0.17 * a), (36, 22, 53, 12)
                 )
-    return c.composite(back)
+    return back

@@ -1,8 +1,8 @@
 """星の映り込み、涙と口形を人形の顔の UV に描く。"""
 
-from functools import lru_cache
 from math import cos, pi, sin
 
+import bpy
 import numpy as np
 from chars import _arc
 from PIL import ImageDraw
@@ -13,8 +13,19 @@ from parts import GIRL
 from parts.p06 import LAD, LASS
 
 
-@lru_cache(maxsize=56)
-def texture(who, mood, opened, blink):
+def express(face, who, mood, opened, blink):
+    name = f"keepsake.{who}.{mood}.{opened}.{blink}"
+    node = face.active_material.node_tree.nodes["portrait"]
+    tex = bpy.data.images.get(name)
+    if tex is None:
+        im = artwork6(who, mood, opened, blink).convert("RGBA")
+        tex = bpy.data.images.new(name, *im.size)
+        tex.pixels.foreach_set((np.asarray(im, dtype=np.float32)[::-1] / 255).ravel())
+    if node.image != tex:
+        node.image = tex
+
+
+def artwork6(who, mood, opened, blink):
     girl = who in (GIRL, LASS)
     if girl:
         style = {
@@ -136,4 +147,4 @@ def texture(who, mood, opened, blink):
             d.line(
                 [xy(*p) for p in _arc((-w, 0.419), (0, bend), (w, 0.416))], MOUTH, 11
             )
-    return np.asarray(im.convert("RGB"))
+    return im

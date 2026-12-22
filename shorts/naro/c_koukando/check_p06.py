@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from check_p05 import check_stills
@@ -60,18 +61,13 @@ def faces(shots):
                 track,
                 show_score=False,
             )
-        x, y = track["marks"][who]["face"]
-        w = round((2.38 if fx == "treasure" else 1.92) * im.width / track["width"])
+        mark = track["marks"][who]
+        x = (mark["face"][0] + mark["top"][0]) / 2
+        w = round((2.54 if fx == "treasure" else 2.18) * im.width / track["width"])
         w = min(w, int(im.height / 0.78))
         h = round(0.78 * w)
         left = max(0, min(im.width - w, round(x * im.width - 0.5 * w)))
-        top = max(
-            0,
-            min(
-                im.height - h,
-                round(y * im.height - h * (0.53 if fx == "treasure" else 0.61)),
-            ),
-        )
+        top = max(0, min(im.height - h, round(mark["top"][1] * im.height - 0.08 * h)))
         crop = im.crop((left, top, left + w, top + h))
         col, row = 24 + 520 * (i % 4), 102 + 466 * (i // 4)
         sheet.paste(crop.resize((504, 393), Image.Resampling.LANCZOS), (col, row))
@@ -88,6 +84,105 @@ def faces(shots):
             pen, col + 501, row + 424, s.name.split("_")[1], 22, "#b1aaca", anchor="rm"
         )
     sheet.save(OUT / "p06_face_check.png")
+
+
+# 仮尺のフルHD用。カット、コマ、口の中心、前髪、画面右の袖を480×270座標で指定。
+PAIRS = [
+    (
+        ("p04_s25", 15, (249, 182), (258, 84), (329, 240)),
+        ("p06_s04", 21, (243, 189), (248, 93), (327, 247)),
+    ),
+    (
+        ("p05_s11", 17, (245, 171), (254, 77), (314, 231)),
+        ("p06_s02", 64, (271, 196), (277, 102), (337, 247)),
+    ),
+    (
+        ("p04_s95", 18, (234, 181), (219, 82), (273, 242)),
+        ("p06_s03", 11, (228, 189), (216, 90), (269, 248)),
+    ),
+    (
+        ("p05_s03", 14, (241, 171), (223, 80), (279, 230)),
+        ("p06_s06", 20, (228, 178), (215, 88), (262, 234)),
+    ),
+]
+
+
+def colors(im, mouth, hair, sleeve):
+    def sample(x, y, w, h):
+        rect = (x - w, y - h, x + w, y + h)
+        return np.asarray(im.crop(tuple(v * 4 for v in rect))).mean(axis=(0, 1))
+
+    x, y = mouth
+    skin = (sample(x - 18, y, 6, 5) + sample(x + 18, y, 6, 5)) / 2
+    return np.array([skin, sample(*hair, 32, 23), sample(*sleeve, 7, 12)])
+
+
+def compare():
+    """字幕で袖が隠れないよう、光と数字を合成した直後に採色する。"""
+    import committee_fx
+    import festival_fx
+
+    effects = {"p04": committee_fx.picture, "p05": festival_fx.picture, "p06": picture}
+    shots = {s.name: s for part in effects for s in load_shots(part)}
+    sheet = Image.new("RGB", (1632, 2790), "#1c1b2b")
+    pen = ImageDraw.Draw(sheet)
+    label(pen, 32, 50, "委員会室　人物の色と画角", 40, "#fff1d5", anchor="lm")
+    label(
+        pen,
+        1600,
+        52,
+        "フルHDから同じ縮尺で切り出し　／　字幕なし　／　sRGB",
+        23,
+        "#c6c4dd",
+        anchor="rm",
+    )
+    for j, title in enumerate(["第4章・第5章", "第6章　星のキーホルダー"]):
+        label(pen, 32 + 800 * j, 116, title, 29, "#ffd591", anchor="lm")
+    results = []
+    for i, pair in enumerate(PAIRS):
+        who = "まどか" if i < 2 else "主人公"
+        for j, (name, n, mouth, hair, sleeve) in enumerate(pair):
+            s = shots[name]
+            path = frame_path(s, n, False)
+            track = json.loads(path.with_suffix(".json").read_text())
+            if track["timing"] != s.timing:
+                raise ValueError(f"{name} の尺と比較位置を確認してください")
+            with Image.open(path) as src:
+                im = effects[s.part](
+                    src.copy(), s, (n - 1) / FPS, (n - 1) / (s.frames - 1), track
+                )
+            rgb = colors(im, mouth, hair, sleeve)
+            results.append(rgb)
+            x, y = 32 + j * 800, 154 + i * 658
+            mid = 4 * hair[0]
+            crop = im.crop((mid - 768, 0, mid + 768, 1080))
+            sheet.paste(crop.resize((768, 540), Image.Resampling.LANCZOS), (x, y))
+            label(
+                pen, x, y + 571, who, 26, "#ffd8db" if i < 2 else "#bcdcff", anchor="lm"
+            )
+            label(
+                pen, x + 768, y + 571, f"{name}   #{n:04}", 22, "#c6c4dd", anchor="rm"
+            )
+            for k, (title, col) in enumerate(zip(("肌", "髪", "服"), rgb)):
+                a = x + 261 * k
+                color = tuple(map(round, col))
+                pen.rounded_rectangle((a, y + 602, a + 30, y + 632), 5, color)
+                label(
+                    pen,
+                    a + 42,
+                    y + 617,
+                    title + "  " + "  ".join(map(str, color)),
+                    21,
+                    "#f5f1eb",
+                    anchor="lm",
+                )
+    sheet.save(OUT / "p06_look_compare.png")
+    for who, group in zip(("まどか", "主人公"), np.split(np.array(results), 2)):
+        left, right = group[::2], group[1::2]
+        print(who, "肌・髪・服")
+        print("p04/05", left.mean(axis=0).round(1))
+        print("p06", right.mean(axis=0).round(1))
+        print("平均絶対差", np.abs(right - left).mean(axis=(0, 2)).round(1))
 
 
 def grid(samples, prefix, cols, rows):
@@ -165,11 +260,16 @@ def flow(shots):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument(
+        "--compare", action="store_true", help="仮尺の委員会室4組で色を比較"
+    )
     args = parser.parse_args()
     QA.mkdir(exist_ok=True)
     shots = load_shots("p06")
     check_stills(shots)
     faces(shots)
     grid(stills(shots), "stills", 4, 7)
+    if args.compare:
+        compare()
     if args.preview:
         grid(flow(shots), "flow", 6, 6)

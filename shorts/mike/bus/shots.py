@@ -233,7 +233,7 @@ def harness(base, shoulder=False):
     def webbing(pts, w):
         for a, b in zip(pts, pts[1:]):
             d = V(b) - V(a)
-            o = box((V(a) + V(b)) * 0.5, (w, 0.014, d.length + 0.016), matl, 0.004, belt)
+            o = box((V(a) + V(b)) * 0.5, (w, 0.014, d.length + 0.016), matl, 0.004, belt, profile=0.5)
             o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
 
     webbing(
@@ -260,11 +260,11 @@ def harness(base, shoulder=False):
         0.066,
     )
     buckle = obj(None, (0.449, -0.389, 0.666), base)
-    box((0, 0, 0), (0.128, 0.065, 0.165), rubber, 0.021, buckle)
-    box((0, -0.034, 0), (0.099, 0.015, 0.123), chrome(), 0.007, buckle)
-    red = box((0, -0.048, 0), (0.082, 0.023, 0.103), led("ff2012", 0.52), 0.011, buckle)
+    box((0, 0, 0), (0.128, 0.065, 0.165), rubber, 0.021, buckle, profile=0.5)
+    box((0, -0.034, 0), (0.099, 0.015, 0.123), chrome(), 0.007, buckle, profile=0.5)
+    red = box((0, -0.048, 0), (0.082, 0.023, 0.103), led("ff2012", 0.52), 0.011, buckle, profile=0.5)
     label("PRESS", (0, -0.062, 0.006), 0.019, "ffe7c7", buckle)
-    box((0, 0, 0.084), (0.09, 0.033, 0.007), rubber, 0.003, buckle)
+    box((0, 0, 0.084), (0.09, 0.033, 0.007), rubber, 0.003, buckle, profile=0.5)
     return belt, buckle, red
 
 
@@ -287,13 +287,13 @@ def belted(n):
             if segment.location.x < 0.61:
                 segment.hide_render = True
         for anchor in ((0.714, -0.422, 1.012), (0.684, -0.362, 0.634)):
-            band = box((0, 0, 0), (0.064, 0.014, 1), mat("1a2028", 0.68, grain=175), 0.004, base)
+            band = box((0, 0, 0), (0.064, 0.014, 1), mat("1a2028", 0.68, grain=175), 0.004, base, profile=0.5)
             runs.append((band, V(anchor)))
         tongue = obj(None, par=base)
-        box((0, 0, 0.064), (0.091, 0.032, 0.073), rubber, 0.008, tongue)
+        box((0, 0, 0.064), (0.091, 0.032, 0.073), rubber, 0.008, tongue, profile=0.5)
         for i in (-1, 1):
-            box((0.025 * i, 0, 0), (0.014, 0.013, 0.068), chrome(), 0.004, tongue)
-        box((0, 0, -0.031), (0.058, 0.014, 0.018), chrome(), 0.005, tongue)
+            box((0.025 * i, 0, 0), (0.014, 0.013, 0.068), chrome(), 0.004, tongue, profile=0.5)
+        box((0, 0, -0.031), (0.058, 0.014, 0.018), chrome(), 0.005, tongue, profile=0.5)
     rail_x = 0.839 if n == "hero" else 0.965
     if not up:
         rod((rail_x, -0.553, 0.605), (rail_x, -0.553, 1.313), 0.023, chrome(), base)

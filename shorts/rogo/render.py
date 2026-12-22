@@ -631,6 +631,8 @@ def cut_hash(ep, c, pos):
     h.update(VERSION.encode())
     h.update(json.dumps({k: c.get(k) for k in ("img", "slide", "items", "vs", "ve", "new_img", "run")}, ensure_ascii=False, sort_keys=True).encode())
     h.update(json.dumps(pos.get(c.get("img"), {})).encode())
+    if c.get("data"):                             # スライドの中身（文字の大きさなど）が変わったら作り直す
+        h.update(json.dumps(c["data"], ensure_ascii=False, sort_keys=True).encode())
     if CFG_FACE_BOX.get("v", 1.0) != 1.0:
         h.update(str(CFG_FACE_BOX["v"]).encode())
         nx = narr_xs(c, pos, CFG_FACE_BOX["v"])

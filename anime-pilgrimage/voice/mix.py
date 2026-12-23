@@ -43,7 +43,7 @@ def main():
             x = np.clip(t - s, 0, None); on = (t >= s) & (t < s + .46); f = 740 if j % 2 else 690
             w = np.exp(-x * 6.5) * (np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 9)) * np.minimum(x / .003, 1) * np.minimum((s + .46 - t) / .01, 1)
             out += (.022 * k * np.sin(np.pi * np.clip((s - a + .46) / (b - a + .46), 0, 1)) ** .5 * w * on)[:, None]
-    lev = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); duck = 1 - .5 * np.clip(lev / .04, 0, 1)
+    lev = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); duck = .7 * (1 - .65 * np.clip(lev / .04, 0, 1))
     edge = np.minimum(1, np.minimum(t / .15, (END - t) / .5)); out *= (duck * edge)[:, None]
     os.makedirs(HERE + '/out', exist_ok=True)
     peak = np.abs(v[:, None] + out).max(); print('peak', round(float(peak), 2), 'background / voice rms dB', round(20 * np.log10(np.sqrt(np.mean(out ** 2)) / .1), 1))

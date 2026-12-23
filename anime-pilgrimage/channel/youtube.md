@@ -1,12 +1,12 @@
-# Anime Pilgrim: YouTube text (English)
+# Anime Flyover: YouTube text (English)
 
 ## Channel
-- **Name:** Anime Pilgrim
-- **Handle ideas (availability not checked):** @AnimePilgrim / @AnimePilgrimJP / @AnimePilgrimJapan
+- **Name:** Anime Flyover
+- **Handle ideas (availability not checked):** @AnimeFlyover / @AnimeFlyoverJP / @AnimeFlyover3D
 
 **Channel description**
 
-Welcome to Anime Pilgrim: a 3D flight to the real places behind your favorite anime and manga.
+Welcome to Anime Flyover: a 3D flight to the real places behind your favorite anime and manga.
 
 In Japan, fans call these trips "seichi junrei": anime pilgrimage. In under a minute, each video flies over a 3D map of Japan and lands where the scenes come from: the crossing, the school, the city, the mountain.
 
@@ -17,9 +17,9 @@ In Japan, fans call these trips "seichi junrei": anime pilgrimage. In under a mi
 First stops: Slam Dunk (Shonan), then Evangelion (Hakone).
 Which anime should we map next? Tell us in the comments!
 
-Anime Pilgrim is an unofficial fan project. It is not affiliated with or endorsed by any creator, publisher or studio. All characters and artwork belong to their respective owners.
+Anime Flyover is an unofficial fan project. It is not affiliated with or endorsed by any creator, publisher or studio. All characters and artwork belong to their respective owners.
 
-**Channel keywords:** anime pilgrimage, seichi junrei, anime locations, anime in real life, manga locations, Japan travel, 3D map, Slam Dunk, Evangelion
+**Channel keywords:** anime flyover, anime pilgrimage, seichi junrei, anime locations, anime in real life, manga locations, Japan travel, 3D map, Slam Dunk, Evangelion
 
 ## Video 1: Slam Dunk
 
@@ -41,10 +41,10 @@ The real-life inspiration for Slam Dunk is in Shonan, on the coast of Kanagawa, 
 
 💬 Which anime should we map next?
 
-3D map made with data from the Geospatial Information Authority of Japan (GSI) and Kanagawa Prefecture, edited by Anime Pilgrim. Building details, trees and vehicles are partly estimated. AI voice.
+3D map made with data from the Geospatial Information Authority of Japan (GSI) and Kanagawa Prefecture, edited by Anime Flyover. Building details, trees and vehicles are partly estimated. AI voice.
 Unofficial fan video. Slam Dunk © Takehiko Inoue. Anime © Takehiko Inoue, Toei Animation.
 
-#slamdunk #anime #japan #animepilgrimage #kamakura
+#slamdunk #anime #japan #animepilgrimage #animeflyover
 
 **Tags:** slam dunk, slam dunk real life, slam dunk crossing, slam dunk opening location, kamakura kokomae, kamakura high school, enoden, shonan, enoshima, anime locations, anime pilgrimage, seichi junrei, japan travel, takehiko inoue, anime in real life
 

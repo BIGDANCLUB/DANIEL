@@ -103,6 +103,10 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
     { id: 'cover', a: -1, b: 3.35, x: 58, y: 612, w: 400, h: 600, credit: '© Takehiko Inoue', tilt: -3 },
     { id: 'anime', a: 16.3, b: 18.95, x: 90, y: 318, w: 900, h: 604, label: 'Anime', credit: '© Takehiko Inoue, Toei Animation' },
     { id: 'photo', a: 18.75, b: 21.35, x: 90, y: 318, w: 900, h: 604, label: 'Real life' },
+    { id: 'station', a: 23.7, b: 26.9, x: 135, y: 1030, w: 640, h: 480, label: 'The station' },
+    { id: 'arena', a: 33.9, b: 37.35, x: 90, y: 520, w: 900, h: 598, label: 'Manga', credit: '© Takehiko Inoue' },
+    { id: 'beach', a: 41.0, b: 44.2, x: 90, y: 520, w: 900, h: 536, label: 'Manga', credit: '© Takehiko Inoue' },
+    { id: 'highfive', a: 51.75, b: 55.2, x: 90, y: 500, w: 900, h: 647, credit: '© Takehiko Inoue' },
   ];
   // ---- subtitles: on screen while the line is spoken, plus a moment to finish reading
   const text = {
@@ -134,8 +138,8 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
     { id: 'o4', a: 13.4, b: 14.6, p: beachPin, html: lab('4', 'The Final Chapter'), stem: 60, shift: 150, small: true },
     { id: 's1', a: 23.1, b: 27.0, p: X, html: lab('', 'The crossing', '鎌倉高校前1号踏切'), stem: 150 },
     { id: 's2', a: 30.2, b: 33.1, p: school, up: 16, html: lab('', 'Kamakura High School', '県立鎌倉高校'), stem: 130 },
-    { id: 's3', a: 37.3, b: 40.3, p: gym, up: 22, html: lab('', 'Akibadai Gymnasium', '秋葉台文化体育館'), stem: 130 },
-    { id: 's4', a: 43.4, b: 46.5, p: P(-1640, -446), html: lab('', 'Kugenuma Beach', '鵠沼海岸'), stem: 150 },
+    { id: 's3', a: 37.5, b: 40.3, p: gym, up: 22, html: lab('', 'Akibadai Gymnasium', '秋葉台文化体育館'), stem: 130 },
+    { id: 's4', a: 44.2, b: 46.5, p: P(-1640, -446), html: lab('', 'Kugenuma Beach', '鵠沼海岸'), stem: 150 },
     { id: 's5', a: 48.2, b: 51.0, p: park, html: lab('', 'Photo spot', '撮影コーナー'), stem: 150 },
   ];
 

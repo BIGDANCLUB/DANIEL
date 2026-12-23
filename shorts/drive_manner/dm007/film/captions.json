@@ -1,0 +1,226 @@
+[
+  {
+    "n": "1",
+    "start": 0.2,
+    "end": 2.278,
+    "art": "talk1",
+    "caption": "並んでられるかよ！",
+    "highlight": "並んで"
+  },
+  {
+    "n": "2",
+    "start": 2.39,
+    "end": 4.558,
+    "art": "talk2",
+    "caption": "出口、すごい列…",
+    "highlight": "すごい列"
+  },
+  {
+    "n": "3",
+    "start": 4.67,
+    "end": 7.048,
+    "art": "talk3",
+    "caption": "焼肉の予約が／あんだよ！",
+    "highlight": "焼肉"
+  },
+  {
+    "n": "4",
+    "start": 7.16,
+    "end": 8.148,
+    "art": "talk4",
+    "caption": "お先〜！",
+    "highlight": "お先"
+  },
+  {
+    "n": "5",
+    "start": 8.26,
+    "end": 10.158,
+    "art": "talk5",
+    "caption": "えっ、並ばないの？",
+    "highlight": "並ばない"
+  },
+  {
+    "n": "6",
+    "start": 10.27,
+    "end": 11.818,
+    "art": "talk6",
+    "caption": "この辺で入れてもらお",
+    "highlight": "入れて"
+  },
+  {
+    "n": "7",
+    "start": 11.93,
+    "end": 13.188,
+    "art": "talk7",
+    "caption": "おーい、入れて〜",
+    "highlight": "入れて"
+  },
+  {
+    "n": "8",
+    "start": 13.3,
+    "end": 13.908,
+    "art": "talk8",
+    "caption": "はぁ？",
+    "highlight": "はぁ"
+  },
+  {
+    "n": "9",
+    "start": 14.03,
+    "end": 14.688,
+    "art": "talk9",
+    "caption": "はぁ？",
+    "highlight": "はぁ"
+  },
+  {
+    "n": "10",
+    "start": 14.81,
+    "end": 15.558,
+    "art": "talk10",
+    "caption": "はぁ？",
+    "highlight": "はぁ"
+  },
+  {
+    "n": "11",
+    "start": 15.68,
+    "end": 18.068,
+    "art": "talk11",
+    "caption": "チッ、1台くらい／いいだろ！",
+    "highlight": "1台"
+  },
+  {
+    "n": "12",
+    "start": 18.18,
+    "end": 19.388,
+    "art": "talk12",
+    "caption": "はぁ？",
+    "highlight": "はぁ"
+  },
+  {
+    "n": "12b",
+    "start": 19.51,
+    "end": 20.978,
+    "art": "talk12b",
+    "caption": "なんで入れねぇんだよ！",
+    "highlight": "入れねぇ"
+  },
+  {
+    "n": "13",
+    "start": 21.58,
+    "end": 23.98,
+    "art": "note13",
+    "caption": "本線で停車",
+    "highlight": ""
+  },
+  {
+    "n": "14",
+    "start": 24.73,
+    "end": 26.178,
+    "art": "talk14",
+    "caption": "うわっ、まぶしっ！",
+    "highlight": "まぶし"
+  },
+  {
+    "n": "15",
+    "start": 26.29,
+    "end": 28.528,
+    "art": "talk15",
+    "caption": "待てって！／今入るから！",
+    "highlight": "今入る"
+  },
+  {
+    "n": "16",
+    "start": 28.64,
+    "end": 30.768,
+    "art": "talk16",
+    "caption": "本線で止まったら、／危ない…！",
+    "highlight": "危ない"
+  },
+  {
+    "n": "17",
+    "start": 30.88,
+    "end": 32.798,
+    "art": "talk17",
+    "caption": "わかった！／行く、行くって！",
+    "highlight": "行く"
+  },
+  {
+    "n": "18",
+    "start": 32.91,
+    "end": 34.418,
+    "art": "talk18",
+    "caption": "あっ…出口！？",
+    "highlight": "出口"
+  },
+  {
+    "n": "19",
+    "start": 35.02,
+    "end": 37.42,
+    "art": "note19",
+    "caption": "出口を通過",
+    "highlight": ""
+  },
+  {
+    "n": "20",
+    "start": 38.01,
+    "end": 39.708,
+    "art": "talk20",
+    "caption": "うそだろ、戻れねぇ！",
+    "highlight": "戻れねぇ"
+  },
+  {
+    "n": "21",
+    "start": 39.82,
+    "end": 41.328,
+    "art": "talk21",
+    "caption": "えっ、12キロ！？",
+    "highlight": "12キロ"
+  },
+  {
+    "n": "21",
+    "start": 39.82,
+    "end": 41.36,
+    "art": "note21",
+    "caption": "次の出口まで12km",
+    "highlight": ""
+  },
+  {
+    "n": "22",
+    "start": 41.44,
+    "end": 43.058,
+    "art": "talk22",
+    "caption": "やっと出られた〜",
+    "highlight": "出られた"
+  },
+  {
+    "n": "23",
+    "start": 43.17,
+    "end": 44.698,
+    "art": "talk23",
+    "caption": "店、見えてんのに…",
+    "highlight": "店"
+  },
+  {
+    "n": "24",
+    "start": 44.81,
+    "end": 47.27,
+    "art": "talk24",
+    "caption": "予約、もう時間だ…",
+    "highlight": "もう時間"
+  },
+  {
+    "n": "25",
+    "start": 47.4,
+    "end": 49.856,
+    "art": "talk25",
+    "caption": "並んどきゃよかった…",
+    "highlight": "並んどきゃ"
+  },
+  {
+    "n": "25",
+    "start": 47.4,
+    "end": 49.856,
+    "art": "result",
+    "caption": "並ばず出口を通過 → 次の出口まで12km",
+    "highlight": ""
+  }
+]

@@ -1,0 +1,366 @@
+[
+  {
+    "n": "1",
+    "group": "1",
+    "who": "kanamori",
+    "file": "lines/01_kanamori.wav",
+    "text": "並んでられるかよ！",
+    "start": 0.2,
+    "end": 2.25,
+    "rawSeconds": 2.13,
+    "trim10ms": [
+      6,
+      211
+    ]
+  },
+  {
+    "n": "2",
+    "group": "2",
+    "who": "minase",
+    "file": "lines/02_minase.wav",
+    "text": "出口、すごい列…",
+    "start": 2.39,
+    "end": 4.53,
+    "rawSeconds": 2.250958,
+    "trim10ms": [
+      6,
+      220
+    ]
+  },
+  {
+    "n": "3",
+    "group": "3",
+    "who": "kanamori",
+    "file": "lines/03_kanamori.wav",
+    "text": "焼肉の予約があんだよ！",
+    "start": 4.67,
+    "end": 7.02,
+    "rawSeconds": 2.38,
+    "trim10ms": [
+      1,
+      236
+    ]
+  },
+  {
+    "n": "4",
+    "group": "4",
+    "who": "kanamori",
+    "file": "lines/04_kanamori.wav",
+    "text": "お先〜！",
+    "start": 7.16,
+    "end": 8.12,
+    "rawSeconds": 1.03,
+    "trim10ms": [
+      2,
+      98
+    ]
+  },
+  {
+    "n": "5",
+    "group": "5",
+    "who": "minase",
+    "file": "lines/05_minase.wav",
+    "text": "えっ、並ばないの？",
+    "start": 8.26,
+    "end": 10.13,
+    "rawSeconds": 1.960958,
+    "trim10ms": [
+      6,
+      193
+    ]
+  },
+  {
+    "n": "6",
+    "group": "6",
+    "who": "kanamori",
+    "file": "lines/06_kanamori.wav",
+    "text": "この辺で入れてもらお",
+    "start": 10.27,
+    "end": 11.79,
+    "rawSeconds": 1.53,
+    "trim10ms": [
+      0,
+      152
+    ]
+  },
+  {
+    "n": "7",
+    "group": "7",
+    "who": "kanamori",
+    "file": "lines/07_kanamori.wav",
+    "text": "おーい、入れて〜",
+    "start": 11.93,
+    "end": 13.16,
+    "rawSeconds": 1.23,
+    "trim10ms": [
+      0,
+      123
+    ]
+  },
+  {
+    "n": "8",
+    "group": "8",
+    "who": "mob1",
+    "file": "lines/08_mob1.wav",
+    "text": "はぁ？",
+    "start": 13.3,
+    "end": 13.88,
+    "rawSeconds": 0.66,
+    "trim10ms": [
+      4,
+      62
+    ]
+  },
+  {
+    "n": "9",
+    "group": "9",
+    "who": "mob2",
+    "file": "lines/09_mob2.wav",
+    "text": "はぁ？",
+    "start": 14.03,
+    "end": 14.66,
+    "rawSeconds": 0.64,
+    "trim10ms": [
+      0,
+      63
+    ]
+  },
+  {
+    "n": "10",
+    "group": "10",
+    "who": "mob3",
+    "file": "lines/10_mob3.wav",
+    "text": "はぁ？",
+    "start": 14.81,
+    "end": 15.53,
+    "rawSeconds": 0.73,
+    "trim10ms": [
+      0,
+      72
+    ]
+  },
+  {
+    "n": "11",
+    "group": "11",
+    "who": "kanamori",
+    "file": "lines/11_kanamori.wav",
+    "text": "チッ、1台くらいいいだろ！",
+    "start": 15.68,
+    "end": 18.04,
+    "rawSeconds": 2.36,
+    "trim10ms": [
+      0,
+      236
+    ]
+  },
+  {
+    "n": "12a",
+    "group": "12",
+    "who": "mob1",
+    "file": "lines/12a_mob1.wav",
+    "text": "はぁ？",
+    "start": 18.18,
+    "end": 19.11,
+    "rawSeconds": 0.99,
+    "trim10ms": [
+      2,
+      95
+    ]
+  },
+  {
+    "n": "12c",
+    "group": "12",
+    "who": "mob2",
+    "file": "lines/12c_mob2.wav",
+    "text": "はぁ？",
+    "start": 18.46,
+    "end": 19.21,
+    "rawSeconds": 0.83,
+    "trim10ms": [
+      5,
+      80
+    ]
+  },
+  {
+    "n": "12d",
+    "group": "12",
+    "who": "mob3",
+    "file": "lines/12d_mob3.wav",
+    "text": "はぁ？",
+    "start": 18.76,
+    "end": 19.36,
+    "rawSeconds": 0.71,
+    "trim10ms": [
+      6,
+      66
+    ]
+  },
+  {
+    "n": "12b",
+    "group": "12b",
+    "who": "kanamori",
+    "file": "lines/12b_kanamori.wav",
+    "text": "なんで入れねぇんだよ！",
+    "start": 19.51,
+    "end": 20.95,
+    "rawSeconds": 1.51,
+    "trim10ms": [
+      6,
+      150
+    ]
+  },
+  {
+    "n": "14",
+    "group": "14",
+    "who": "kanamori",
+    "file": "lines/14_kanamori.wav",
+    "text": "うわっ、まぶしっ！",
+    "start": 24.73,
+    "end": 26.15,
+    "rawSeconds": 1.51,
+    "trim10ms": [
+      6,
+      148
+    ]
+  },
+  {
+    "n": "15",
+    "group": "15",
+    "who": "kanamori",
+    "file": "lines/15_kanamori.wav",
+    "text": "待てって！今入るから！",
+    "start": 26.29,
+    "end": 28.5,
+    "rawSeconds": 2.25,
+    "trim10ms": [
+      4,
+      225
+    ]
+  },
+  {
+    "n": "16",
+    "group": "16",
+    "who": "minase",
+    "file": "lines/16_minase.wav",
+    "text": "本線で止まったら、危ない…！",
+    "start": 28.64,
+    "end": 30.74,
+    "rawSeconds": 2.17,
+    "trim10ms": [
+      3,
+      213
+    ]
+  },
+  {
+    "n": "17",
+    "group": "17",
+    "who": "kanamori",
+    "file": "lines/17_kanamori.wav",
+    "text": "わかった！行く、行くって！",
+    "start": 30.88,
+    "end": 32.77,
+    "rawSeconds": 1.99,
+    "trim10ms": [
+      5,
+      194
+    ]
+  },
+  {
+    "n": "18",
+    "group": "18",
+    "who": "kanamori",
+    "file": "lines/18_kanamori.wav",
+    "text": "あっ…出口！？",
+    "start": 32.91,
+    "end": 34.39,
+    "rawSeconds": 1.54,
+    "trim10ms": [
+      5,
+      153
+    ]
+  },
+  {
+    "n": "20",
+    "group": "20",
+    "who": "kanamori",
+    "file": "lines/20_kanamori.wav",
+    "text": "うそだろ、戻れねぇ！",
+    "start": 38.01,
+    "end": 39.68,
+    "rawSeconds": 1.73,
+    "trim10ms": [
+      6,
+      173
+    ]
+  },
+  {
+    "n": "21",
+    "group": "21",
+    "who": "kanamori",
+    "file": "lines/21_kanamori.wav",
+    "text": "えっ、12キロ！？",
+    "start": 39.82,
+    "end": 41.3,
+    "rawSeconds": 1.54,
+    "trim10ms": [
+      5,
+      153
+    ]
+  },
+  {
+    "n": "22",
+    "group": "22",
+    "who": "minase",
+    "file": "lines/22_minase.wav",
+    "text": "やっと出られた〜",
+    "start": 41.44,
+    "end": 43.03,
+    "rawSeconds": 1.69,
+    "trim10ms": [
+      6,
+      165
+    ]
+  },
+  {
+    "n": "23",
+    "group": "23",
+    "who": "kanamori",
+    "file": "lines/23_kanamori.wav",
+    "text": "店、見えてんのに…",
+    "start": 43.17,
+    "end": 44.67,
+    "rawSeconds": 1.52,
+    "trim10ms": [
+      0,
+      150
+    ]
+  },
+  {
+    "n": "24",
+    "group": "24",
+    "who": "kanamori",
+    "file": "lines/24_kanamori.wav",
+    "text": "予約、もう時間だ…",
+    "start": 44.81,
+    "end": 47.26,
+    "rawSeconds": 2.4785,
+    "trim10ms": [
+      2,
+      247
+    ]
+  },
+  {
+    "n": "25",
+    "group": "25",
+    "who": "kanamori",
+    "file": "lines/25_kanamori.wav",
+    "text": "並んどきゃよかった…",
+    "start": 47.4,
+    "end": 49.74,
+    "rawSeconds": 2.4,
+    "trim10ms": [
+      6,
+      240
+    ]
+  }
+]

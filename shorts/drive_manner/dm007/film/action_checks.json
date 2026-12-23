@@ -1,0 +1,135 @@
+{
+  "15": {
+    "frames": 762,
+    "stoppedOverheadFrames": 19,
+    "passingRightFrames": 19,
+    "brakingBeforeFlashFrames": 13,
+    "minaseHazardFrames": 6,
+    "closedReactionFrames": {
+      "8": 2,
+      "9": 3,
+      "10": 3
+    },
+    "headlightsInFrontOrMirror": {
+      "A": [
+        376,
+        377,
+        378,
+        379,
+        380,
+        381
+      ],
+      "B": [
+        406,
+        407,
+        408,
+        409
+      ],
+      "C": [
+        459,
+        460,
+        461
+      ],
+      "D": [
+        464,
+        465,
+        466
+      ],
+      "E": [
+        468,
+        469,
+        470
+      ],
+      "F": [
+        472,
+        473,
+        474
+      ],
+      "G": [
+        476,
+        477,
+        478
+      ]
+    }
+  },
+  "30": {
+    "frames": 1524,
+    "stoppedOverheadFrames": 38,
+    "passingRightFrames": 37,
+    "brakingBeforeFlashFrames": 27,
+    "minaseHazardFrames": 11,
+    "closedReactionFrames": {
+      "8": 4,
+      "9": 5,
+      "10": 5
+    },
+    "headlightsInFrontOrMirror": {
+      "A": [
+        752,
+        753,
+        754,
+        755,
+        756,
+        757,
+        758,
+        759,
+        760,
+        761,
+        762
+      ],
+      "B": [
+        812,
+        813,
+        814,
+        815,
+        816,
+        817,
+        818,
+        819
+      ],
+      "C": [
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923
+      ],
+      "D": [
+        928,
+        929,
+        930,
+        931,
+        932,
+        933
+      ],
+      "E": [
+        936,
+        937,
+        938,
+        939,
+        940,
+        941
+      ],
+      "F": [
+        944,
+        945,
+        946,
+        947,
+        948,
+        949
+      ],
+      "G": [
+        952,
+        953,
+        954,
+        955,
+        956,
+        957
+      ]
+    }
+  },
+  "hornSec": 26.5013,
+  "hornDurationSec": 0.138
+}

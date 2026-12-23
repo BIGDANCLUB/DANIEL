@@ -1,0 +1,161 @@
+{
+  "units": "m, s",
+  "frames": 6721,
+  "samplingHz": 60,
+  "vehicles": 79,
+  "queue": 28,
+  "flow": 43,
+  "collisions": 0,
+  "minimumClearances": {
+    "throughBoundary": 0.1925,
+    "vanToExitBoundary": 0.57894,
+    "vanToDashPaint": 0.45144,
+    "vanToHatching": 0.48894,
+    "exitBoundary": 0.29869,
+    "queueToShoulderLine": 0.41244,
+    "stoppedQueueGap": 2.56254,
+    "followingGap": 9.97609,
+    "noseToSplit": 13.455,
+    "rampToHatching": 0.33274
+  },
+  "stopped": {
+    "A": 30.76667,
+    "B": 31.76667,
+    "C": 32.76667,
+    "D": 33.66667,
+    "E": 34.43333,
+    "F": 35.15,
+    "G": 35.93333
+  },
+  "gaps": {
+    "A": 9.97609,
+    "B": 15.79,
+    "C": 18.13,
+    "D": 12.447,
+    "E": 11.023,
+    "F": 16.382,
+    "G": 13.447
+  },
+  "pulses": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1,
+    "E": 1,
+    "F": 1,
+    "G": 1
+  },
+  "firstAlongside": {
+    "kei": 5.85,
+    "mob3": 12.63333,
+    "mob2": 16.8,
+    "mob1": 21.53333
+  },
+  "vanStopped": [
+    25.84632,
+    36.55
+  ],
+  "passingWhileStopped": [
+    "pass11",
+    "pass12",
+    "pass13",
+    "pass14"
+  ],
+  "rampClearanceTimes": {
+    "leader": 45.63333,
+    "mob1": 48.05,
+    "mob2": 50.35,
+    "mob3": 52.65,
+    "queue4": 55.23333,
+    "queue5": 57.73333,
+    "queue6": 59.93333,
+    "queue7": 62.4,
+    "queue8": 64.73333,
+    "queue9": 67.21667,
+    "queue10": 69.6,
+    "queue11": 72.11667,
+    "queue12": 74.31667,
+    "queue13": 76.8,
+    "kei": 79.01667,
+    "queue15": 81.58333,
+    "queue16": 83.98333,
+    "queue17": 86.3,
+    "queue18": 88.76667,
+    "queue19": 91.16667,
+    "queue20": 93.68333,
+    "queue21": 95.88333,
+    "queue22": 98.36667,
+    "queue23": 100.75,
+    "queue24": 103.06667,
+    "queue25": 105.53333,
+    "queue26": 107.85,
+    "queue27": 110.35
+  },
+  "seating": {
+    "van": {
+      "source": "../cpp_avatar/kanamori/out/kanamori_v2.vrm",
+      "gripToRimCentre": [
+        0.0149,
+        0.0149
+      ],
+      "top": 1.63541,
+      "clearanceToNominalRoof": 0.30159,
+      "leftX": -0.10083,
+      "rightX": -0.77517,
+      "belt": true
+    },
+    "kei": {
+      "source": "../cpp_avatar/out/minase_v6.vrm",
+      "gripToRimCentre": [
+        0.01591,
+        0.01591
+      ],
+      "top": 1.40664,
+      "clearanceToNominalRoof": 0.31036,
+      "leftX": -0.09391,
+      "rightX": -0.59102,
+      "belt": true
+    },
+    "mob1": {
+      "source": "../cpp_avatar/mobs/out/mob1_v1.vrm",
+      "gripToRimCentre": [
+        0.01602,
+        0.01602
+      ],
+      "top": 1.38803,
+      "clearanceToNominalRoof": 0.08297,
+      "leftX": -0.11773,
+      "rightX": -0.76585,
+      "belt": true
+    },
+    "mob2": {
+      "source": "../cpp_avatar/mobs/out/mob2_v1.vrm",
+      "gripToRimCentre": [
+        0.01602,
+        0.01602
+      ],
+      "top": 1.43168,
+      "clearanceToNominalRoof": 0.09732,
+      "leftX": -0.09068,
+      "rightX": -0.70849,
+      "belt": true
+    },
+    "mob3": {
+      "source": "../cpp_avatar/mobs/out/mob3_v1.vrm",
+      "gripToRimCentre": [
+        0.01602,
+        0.01602
+      ],
+      "top": 1.61194,
+      "clearanceToNominalRoof": 0.22506,
+      "leftX": -0.06458,
+      "rightX": -0.60783,
+      "belt": true
+    }
+  },
+  "vanDimensionsWithMirrors": [
+    2.34212,
+    1.96236,
+    5.04391
+  ]
+}

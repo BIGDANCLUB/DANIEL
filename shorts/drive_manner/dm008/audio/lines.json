@@ -1,0 +1,282 @@
+[
+ {
+  "n": "01",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "えっ、通れない…",
+  "tone": "困って、独り言",
+  "file": "lines/01_minase.wav",
+  "sec": 1.44
+ },
+ {
+  "n": "03",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "運転手さん、いませんか？",
+  "tone": "まわりに呼びかける、落ち着いた声",
+  "file": "lines/03_police.wav",
+  "sec": 1.5
+ },
+ {
+  "n": "05",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ちょっと！何してんの！？",
+  "tone": "走ってきて、けんか腰で大声",
+  "file": "lines/05_kirara.wav",
+  "sec": 1.98
+ },
+ {
+  "n": "06a",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "運転手さんですか？",
+  "tone": "ていねいに確認",
+  "file": "lines/06a_police.wav",
+  "sec": 1.18
+ },
+ {
+  "n": "06b",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ここ、駐車禁止ですよ",
+  "tone": "落ち着いて、きっぱり",
+  "file": "lines/06b_police.wav",
+  "sec": 1.67
+ },
+ {
+  "n": "07",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "子供の迎えなんだけど！？",
+  "tone": "逆ギレ、語尾を上げて",
+  "file": "lines/07_kirara.wav",
+  "sec": 2.01
+ },
+ {
+  "n": "08",
+  "who": "child",
+  "voice": "mix",
+  "model": "mix",
+  "text": "うわぁーん！",
+  "tone": "泣き声",
+  "file": "lines/08_child.wav",
+  "sec": 1.45
+ },
+ {
+  "n": "09",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ほら！泣いちゃったじゃん！",
+  "tone": "相手のせいにして責める",
+  "file": "lines/09_kirara.wav",
+  "sec": 1.66
+ },
+ {
+  "n": "10",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "後ろの車が、通れないんです",
+  "tone": "ていねいに説明",
+  "file": "lines/10_police.wav",
+  "sec": 1.98
+ },
+ {
+  "n": "11",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "すみません、通りたくて…",
+  "tone": "遠慮がちに、小さな声",
+  "file": "lines/11_minase.wav",
+  "sec": 2.04
+ },
+ {
+  "n": "12",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ちょっとくらい待てないの！？",
+  "tone": "いらいらして怒鳴る",
+  "file": "lines/12_kirara.wav",
+  "sec": 1.78
+ },
+ {
+  "n": "13",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "先に、お車の移動を",
+  "tone": "落ち着いて促す",
+  "file": "lines/13_police.wav",
+  "sec": 1.67
+ },
+ {
+  "n": "14a",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "まだ30分よ！",
+  "tone": "勢いよく言い返す",
+  "file": "lines/14a_kirara.wav",
+  "sec": 1.7
+ },
+ {
+  "n": "14b",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "ママ友と話してただけ！",
+  "tone": "少し目をそらして、ふてくされて",
+  "file": "lines/14b_kirara.wav",
+  "sec": 2.0
+ },
+ {
+  "n": "15",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "おしゃべりだったんだ…",
+  "tone": "あきれて、小さくつぶやく",
+  "file": "lines/15_minase.wav",
+  "sec": 1.72
+ },
+ {
+  "n": "16",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "送迎用、空いてますよ",
+  "tone": "親切に教える",
+  "file": "lines/16_police.wav",
+  "sec": 1.42
+ },
+ {
+  "n": "17",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "遠いの！歩けっての！？",
+  "tone": "大げさに怒る",
+  "file": "lines/17_kirara.wav",
+  "sec": 2.1
+ },
+ {
+  "n": "18",
+  "who": "child",
+  "voice": "mix",
+  "model": "mix",
+  "text": "うわぁぁーん！",
+  "tone": "泣き声",
+  "file": "lines/18_child.wav",
+  "sec": 1.5
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "子供の迎えも許されないわけ！？",
+  "tone": "悲劇のヒロインのように、大声でわめく",
+  "file": "lines/19_kirara.wav",
+  "sec": 2.3
+ },
+ {
+  "n": "20",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "お車を、移してください",
+  "tone": "困りながら、ていねいに",
+  "file": "lines/20_police.wav",
+  "sec": 1.34
+ },
+ {
+  "n": "21",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "だから少子化が進むんでしょ！",
+  "tone": "まくしたてる、早口",
+  "file": "lines/21_kirara.wav",
+  "sec": 2.12
+ },
+ {
+  "n": "22",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "しょ、少子化…？",
+  "tone": "意外すぎて、ぽかんと",
+  "file": "lines/22_police.wav",
+  "sec": 1.76
+ },
+ {
+  "n": "23",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あんた、子育ての敵よ！",
+  "tone": "びしっと決めつける",
+  "file": "lines/23_kirara.wav",
+  "sec": 2.11
+ },
+ {
+  "n": "24",
+  "who": "child",
+  "voice": "mix",
+  "model": "mix",
+  "text": "うわぁぁーん！！",
+  "tone": "泣き声",
+  "file": "lines/24_child.wav",
+  "sec": 1.6
+ },
+ {
+  "n": "25",
+  "who": "police",
+  "voice": "Schedar",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あの、お子さんが…",
+  "tone": "心配して、声を落として",
+  "file": "lines/25_police.wav",
+  "sec": 1.58
+ },
+ {
+  "n": "26",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "あんたが泣かせたんでしょ！",
+  "tone": "いちばん大きな声で怒鳴る",
+  "file": "lines/26_kirara.wav",
+  "sec": 1.62
+ },
+ {
+  "n": "27",
+  "who": "minase",
+  "voice": "Leda",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "声、いちばん大きいの…",
+  "tone": "ため息まじり、あきれて",
+  "file": "lines/27_minase.wav",
+  "sec": 2.16
+ },
+ {
+  "n": "28",
+  "who": "kirara",
+  "voice": "Zephyr",
+  "model": "gemini-2.5-pro-preview-tts",
+  "text": "聞いてんの！？",
+  "tone": "かん高く怒鳴る",
+  "file": "lines/28_kirara.wav",
+  "sec": 1.12
+ }
+]

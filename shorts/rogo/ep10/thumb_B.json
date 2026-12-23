@@ -1,0 +1,25 @@
+{
+  "image": "F02_masaharu_tired.png",
+  "center": [
+    0.45,
+    0.55
+  ],
+  "zoom": 1.1,
+  "top": "[サンライズ出雲]のからくり",
+  "bottom": "宿代0円のはずが、温泉に2泊…",
+  "labels": [],
+  "bubbles": [
+    {
+      "text": "一睡も/できん…",
+      "xy": [
+        0.87,
+        0.42
+      ],
+      "size": 44
+    }
+  ],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-010_thumb_B.png"
+}

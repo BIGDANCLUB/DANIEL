@@ -6,7 +6,7 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); cry = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kirara": .120, "police": .108, "minase": .110}; UP = {"05": 1.05, "19": 1.08, "23": 1.08, "26": 1.12, "28": 1.08, "15": 1.02, "27": 1.02}
+LV = {"kirara": .120, "police": .108, "minase": .110}; UP = {"05": 1.05, "19": 1.08, "23": 1.08, "26": 1.12, "28": 1.08, "15": 1.02, "27": 1.18}
 PAN = {"kirara": -.10, "police": .10, "minase": 0}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())

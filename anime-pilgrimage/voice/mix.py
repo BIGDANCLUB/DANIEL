@@ -5,12 +5,12 @@ import json, os
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 
-HERE = os.path.dirname(os.path.abspath(__file__)); R = 48000; END = 45.0
-START = dict(hook1=.25, hook2=1.75, intro=3.3, s1a=7.6, s1b=11.0, s2a=17.1, s2b=19.5, s3a=23.2, s3b=25.9, s4a=30.4, s4b=32.0, m1=36.4, m2=38.1, end=41.3)
-FLY = [(.1, 1.5, .8), (3.0, 4.5, 1), (7.2, 9.0, 1), (12.3, 13.6, .5), (16.9, 18.6, .7), (23.0, 26.6, 1), (30.1, 33.0, 1), (36.0, 37.7, .9), (41.0, 43.5, .7)]   # camera flights
-BELL = [(0.9, 3.3, .8), (8.6, 12.8, 1)]; SEA = [(0, .3), (1.5, 1), (3, 1), (4.5, .15), (7, .15), (9, .9), (16.5, .8), (18.5, .35), (23, .1), (30.5, .1), (33, 1), (36, .8), (38, .6), (41, .5), (45, .3)]
-TRAIN = [(1.2, 3.4, .8), (9.0, 13.2, 1)]
-
+HERE = os.path.dirname(os.path.abspath(__file__)); R = 48000; END = 55.4
+START = dict(i1=.35, i2=3.8, i3=6.5, intro=11.7, s1a=15.5, s1b=19.2, s2a=27.5, s2b=29.9, s3a=33.6, s3b=36.3, s4a=40.8, s4b=42.4, m1=46.8, m2=48.5, end=51.7)
+FLY = [(5.3, 7.2, .9), (8.7, 10.0, .7), (11.2, 12.9, 1), (14.4, 16.4, 1), (22.4, 24.6, .8), (27.2, 29.0, .7), (33.4, 37.0, 1), (40.5, 43.4, 1), (46.4, 48.1, .9), (51.2, 54.5, .7)]   # camera flights
+POP = [.05, 3.05, 16.3, 18.8]                         # inset and pictures appearing
+BELL = [(15.7, 24.2, 1)]; SEA = [(0, .3), (6, .3), (7.5, .8), (10, 1), (11.3, 1), (12.7, .15), (14.5, .15), (16.4, .7), (22.5, .8), (27, .8), (29, .35), (33.4, .1), (41, .1), (43.4, 1), (46.4, .8), (48.4, .6), (51.4, .5), (55.4, .3)]
+TRAIN = [(18.4, 26.0, 1.2)]
 
 def up(a):                                            # 24 kHz -> 48 kHz
     n = len(a); S = np.fft.rfft(a); T = np.zeros(n + 1, complex); T[:len(S)] = S; return np.fft.irfft(T, 2 * n) * 2
@@ -43,6 +43,8 @@ def main():
             x = np.clip(t - s, 0, None); on = (t >= s) & (t < s + .46); f = 740 if j % 2 else 690
             w = np.exp(-x * 6.5) * (np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 9)) * np.minimum(x / .003, 1) * np.minimum((s + .46 - t) / .01, 1)
             out += (.022 * k * np.sin(np.pi * np.clip((s - a + .46) / (b - a + .46), 0, 1)) ** .5 * w * on)[:, None]
+    for s in POP:                                     # a soft airy swish
+        x = np.clip((t - s) / .35, 0, 1); out += (.05 * np.sin(np.pi * x) ** 2 * unit(band(900, 5000, 1)))[:, None]
     lev = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); duck = .7 * (1 - .65 * np.clip(lev / .04, 0, 1))
     edge = np.minimum(1, np.minimum(t / .15, (END - t) / .5)); out *= (duck * edge)[:, None]
     os.makedirs(HERE + '/out', exist_ok=True)

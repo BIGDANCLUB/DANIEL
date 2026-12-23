@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { JAPAN } from './japan.js';
 import { buildTimeline } from './timeline.js';
 import { buildGym } from './models/gym.js';
 import { buildCrossing } from './models/crossing.js';
@@ -15,6 +16,7 @@ const Q = new URLSearchParams(location.search);
 const SCALE = Number(Q.get('scale') || 1);   // <1 = quick preview
 const SUB = Number(Q.get('sub') || 4);       // sub-frames averaged per frame (anti-aliasing, soft shadows, motion blur)
 const SHUTTER = Number(Q.get('shutter') || 0);   // seconds the virtual shutter is open (0 = still picture)
+const LAYER = Q.get('layer') || '';                // 'ui': only titles, pins and pictures on transparent ground; '3d': only the map
 const EXPOSURE = Number(Q.get('exp') || 1.5);
 
 const canvas = document.getElementById('c');
@@ -427,6 +429,40 @@ function setPins(pins, cam) {
   for (const id in pinEls) if (!used.has(id)) pinEls[id].style.display = 'none';
 }
 
+// ---------------------------------------------------------------- opening inset and picture cards
+const vecLerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function setWipe(w) {
+  const el = $('wipe'), wl = $('wl'), on = !!w && w.r > 12; el.style.display = wl.style.display = on ? 'block' : 'none'; if (!on) return;
+  if (!el.firstChild) el.innerHTML = `<svg><path id="wL" d="${JAPAN.land}" fill="#f4efe2" stroke="#111" stroke-width="1.6"/><path id="wD" d="${JAPAN.detail}" fill="#f4efe2" stroke="#8d8a80" stroke-width="2"/><path id="wK" d="${JAPAN.kanagawa}" fill="#ff3b30" stroke="#111" stroke-width="3"/><circle id="wR" fill="none" stroke="#ff3b30"/><circle id="wP" fill="#ffd400" stroke="#111"/></svg>`;
+  Object.assign(el.style, { left: w.x - w.r + 'px', top: w.y - w.r + 'px', width: 2 * w.r + 'px', height: 2 * w.r + 'px' });
+  const [a, b, c, d] = JAPAN.kbounds, kx = (a + c) / 2, ky = (b + d) / 2, A = [470, 285, Math.log(690)], B = [kx, ky + 1.2, Math.log(36)], k = w.zoom, sz = Math.exp(A[2] + (B[2] - A[2]) * k);
+  const m = k <= 0 ? 0 : (1 - sz / 690) / (1 - 36 / 690), cx = A[0] + (B[0] - A[0]) * m, cy = A[1] + (B[1] - A[1]) * m;     // keeps the zoom aimed at Kanagawa
+  el.firstChild.setAttribute('viewBox', `${cx - sz / 2} ${cy - sz / 2} ${sz} ${sz}`);
+  const u = sz / (2 * w.r), set = (id, o) => { for (const n in o) $(id).setAttribute(n, o[n]); }, beat = (w.t * 1.25) % 1;   // u: map units per screen pixel
+  set('wD', { opacity: Math.max(0, Math.min(1, (k - .45) * 3)) }); set('wK', { 'stroke-width': 1.5 + 2.5 * k });
+  set('wR', k < .5 ? { cx: kx, cy: ky, r: (16 + 60 * beat) * u, 'stroke-width': 7 * u, opacity: (1 - beat) * (1 - 2 * k) } : { cx: JAPAN.shonan[0], cy: JAPAN.shonan[1], r: (18 + 60 * beat) * u, 'stroke-width': 8 * u, opacity: (1 - beat) * (2 * k - 1) });
+  set('wP', { cx: JAPAN.shonan[0], cy: JAPAN.shonan[1], r: 17 * u, 'stroke-width': 6 * u, opacity: Math.max(0, 2 * k - 1) });
+  const html = k < .45 ? 'JAPAN<span class="ja">日本</span>' : 'KANAGAWA<span class="ja">神奈川県</span>'; if (wl.dataset.h !== html) { wl.dataset.h = html; wl.innerHTML = html; }
+  const full = 275 + 120 * Math.min(1, Math.max(0, (w.x - 765) / -225)), op = Math.min(1, w.r / full) ** 3; Object.assign(wl.style, { left: w.x + 'px', top: w.y + w.r - 34 + 'px', opacity: op });
+}
+const cardEls = {};
+function setCards(cards) {
+  for (const id in cardEls) cardEls[id].style.display = 'none';
+  for (const c of cards) {
+    const el = cardEls[c.id]; if (!el || el.dataset.bad) continue;
+    const e = c.id === 'cover' ? 1 : c.in; el.style.display = 'block'; el.style.opacity = Math.min(e, c.id === 'cover' ? 1 : c.out);
+    el.style.transform = c.id === 'cover' ? `translateX(${-560 * (1 - c.out)}px) rotate(${c.tilt}deg)` : `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`;
+    el.firstChild.style.transform = `scale(${1.0 + 0.05 * c.k})`;
+  }
+}
+async function loadCards(list) {                    // the pictures live in 3d/private and are simply left out when they are missing
+  for (const c of list) {
+    const el = cardEls[c.id] = document.createElement('div'); el.className = 'card'; el.innerHTML = `<img src="/private/${c.id}.jpg">${c.label ? `<div class="lb">${c.label}</div>` : ''}${c.credit ? `<div class="cr">${c.credit}</div>` : ''}`;
+    Object.assign(el.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px', display: 'none' }); $('cards').appendChild(el);
+    await el.firstChild.decode().catch(() => { el.dataset.bad = 1; });
+  }
+}
+
 const fitCache = {};
 function setTitle(html, hasNum) {
   const el = $('title');
@@ -451,7 +487,7 @@ function applyCamera(c) {
   tmpT.set(c.x, c.y, c.z);
   camera.position.copy(tmpT).addScaledVector(dir, -c.dist);
   const gh = groundHeight(camera.position.x, camera.position.z);
-  const clear = c.dist < 200 ? 5 : 12;
+  const clear = c.clear ?? (c.dist < 200 ? 5 : 12);
   if (camera.position.y < gh + clear) camera.position.y = gh + clear;
   camera.fov = c.fov; camera.near = Math.min(Math.max(c.dist * 0.02, 1.5), 300); camera.far = 420000;
   // curvature: the world sinks away from the origin, so sink the camera + target the same way
@@ -474,6 +510,11 @@ function drawShadows(focus, dist, cp) {
 window.renderAt = t => {
   const f0 = TL.frame(t); if (window.CAM) { Object.assign(f0.cam, window.CAM); f0.cam.y = groundHeight(f0.cam.x, f0.cam.z) + (window.CAM.up || 0); }
   applyCamera(f0.cam); renderer.info.reset();
+  if (LAYER !== 'ui') draw3D(t, f0);
+  if (LAYER !== '3d') drawUI(f0);
+  return { tris: renderer.info.render.triangles, calls: renderer.info.render.calls };
+};
+function draw3D(t, f0) {
   const cp = camera.position, dist = f0.cam.dist, focus = new THREE.Vector3(f0.cam.x, f0.cam.y, f0.cam.z);
   if (dist < 700) focus.addScaledVector(new THREE.Vector3(cp.x, f0.cam.y, cp.z).sub(focus), 0.18);
   for (const m of city) { const d = m.userData.c.distanceTo(cp); m.visible = dist < 9000 && (m.userData.lod === 2 ? !/none/.test(m.userData.slot) : d < 1500 || !/frame|glass|metal$|dark|wood/.test(m.userData.slot)); m.castShadow = d < Math.max(3000, dist * 4) && m.userData.slot !== 'glass'; }
@@ -497,18 +538,19 @@ window.renderAt = t => {
     film.add(scene, camera, 1 / SUB, i, dist > 5000 ? 0.45 : 1);
   }
   film.end(EXPOSURE);
-  camera.clearViewOffset(); applyCamera(f0.cam); const f = f0;
-  // UI
+  camera.clearViewOffset(); applyCamera(f0.cam);
+}
+function drawUI(f) {
+  setWipe(f.wipe); setCards(f.cards || []);
   $('num').style.display = f.ui.num ? 'flex' : 'none'; $('num').textContent = f.ui.num || '';
   setTitle(f.ui.title || '', !!f.ui.num);
-  $('place').innerHTML = f.ui.place || '';
+  $('place').innerHTML = f.ui.place || ''; $('place').style.opacity = f.ui.late ?? 1;
   $('tag').style.display = f.ui.tag ? 'inline-block' : 'none'; $('tag').textContent = f.ui.tag || '';
   $('top').style.opacity = f.ui.alpha ?? 1;
   $('sub').innerHTML = f.sub || '';
   $('credit').textContent = f.credit || '';
   setPins(f.pins, camera);
-  return { tris: renderer.info.render.triangles, calls: renderer.info.render.calls };
-};
+}
 
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, city, groves, detail } });
 window.projectPoint = (x, z, up = 0) => {
@@ -540,6 +582,9 @@ async function init() {
   const metas = [...Object.values(sc.patches), ...sv];
   enoden = polyline(sc.rail.enoden[0]); buildMaterials();
   for (const m of metas) await buildPatch(m, metas);
+  if (LAYER === '3d') $('ui').style.display = 'none';
+  if (LAYER === 'ui') { $('c').style.display = 'none'; document.documentElement.style.background = document.body.style.background = 'transparent'; }
+  else {
   await buildCity(); buildSea(); buildRail(sc.rail.enoden); buildTrain(); buildModels(sc.sites); buildTrack(); buildRing();
   buildTrees([{ trees: sx.trees }, { trees: sg.trees }, { trees: sr.trees, est: true }]); if (buildCars) buildTraffic(sc);
   const sh = sc.patches.strip.shore;
@@ -548,10 +593,11 @@ async function init() {
     t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
     waterMat.uniforms.uShore.value = t; waterMat.uniforms.uShoreRect.value.set(...sh.rect); waterMat.uniforms.uShoreMax.value = sh.max;
   }
+  }
   TL = buildTimeline(sc, { groundHeight, enoden });
-  window.DURATION = TL.duration; window.STILLS = TL.stills;
+  window.DURATION = TL.duration; window.STILLS = TL.stills; await loadCards(TL.cards);
   await document.fonts.ready;
-  for (const f of ['400 60px Anton', '900 40px Inter', '800 24px Inter', '900 30px "Noto Sans JP"']) await document.fonts.load(f, 'Aあ鎌倉高校前駅江の島秋葉台文化体育館鵠沼海岸県立踏切');
+  for (const f of ['400 60px Anton', '900 40px Inter', '800 24px Inter', '900 30px "Noto Sans JP"']) await document.fonts.load(f, 'Aあ鎌倉高校前駅江の島秋葉台文化体育館鵠沼海岸県立踏切日本神奈川県湘南富士山腰越ラッコ公園撮影コーナー号の・');
   window.renderAt(0);
   window.ready = true;
 }

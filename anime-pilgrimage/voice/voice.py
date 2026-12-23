@@ -11,6 +11,9 @@ from misaki import en
 # Japanese names: sounds written out, close to the Japanese reading
 SAY = {
     'Kamakura-Koko-Mae': '[Kamakura](/kˌɑmɑkˈuɹɑ/) [Koko](/kˈOkO/) [Mae](/mˈɑA/)',
+    'Shonan': '[Shonan](/ʃˈOnˌɑn/)',
+    'Fuji': '[Fuji](/fˈuʤi/)',
+    'Kanagawa': '[Kanagawa](/kˌɑnɑɡˈɑwɑ/)',
     'Kamakura': '[Kamakura](/kˌɑmɑkˈuɹɑ/)',
     'Enoden': '[Enoden](/ˈAnOdˌɛn/)',
     'Ryonan': '[Ryonan](/ɹjˈOnɑn/)',
@@ -18,8 +21,9 @@ SAY = {
     'Kugenuma': '[Kugenuma](/kˌuɡAnˈumɑ/)',
 }
 LINES = [
-    ('hook1', 'You know this crossing.'),
-    ('hook2', "It's real."),
+    ('i1', 'The real-life inspiration for Slam Dunk is right here:'),
+    ('i2', 'Shonan, in Kanagawa, Japan.'),
+    ('i3', 'Shonan is famous for surfing, beaches, and this view of Mount Fuji.'),
     ('intro', 'Four Slam Dunk spots, one coastline near Tokyo.'),
     ('s1a', 'Spot one: the crossing from the anime opening.'),
     ('s1b', 'Kamakura-Koko-Mae, on the Enoden line.'),

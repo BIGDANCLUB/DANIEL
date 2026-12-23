@@ -38,6 +38,16 @@
   #credit { position: absolute; left: 60px; top: 92px; font: 800 24px/1 Inter, sans-serif; letter-spacing: .5px;
             -webkit-text-stroke: 5px rgba(0,0,0,.75); paint-order: stroke fill; opacity: .95; }
 
+  .card { position: absolute; box-sizing: border-box; border: 10px solid #fff; outline: 5px solid #111; background: #111; box-shadow: 0 16px 34px rgba(0,0,0,.5); overflow: hidden; }
+  .card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card .lb { position: absolute; left: 0; top: 0; font: 400 50px/1 Anton, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #111; background: #ffd400; padding: 12px 22px 12px 18px; border-right: 5px solid #111; border-bottom: 5px solid #111; }
+  .card .cr { position: absolute; right: 0; bottom: 0; font: 800 19px/1 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.72); padding: 7px 10px; }
+  #wipe { position: absolute; border-radius: 50%; overflow: hidden; box-sizing: border-box; border: 11px solid #fff; outline: 5px solid #111; background: #0d4f7d; box-shadow: 0 16px 40px rgba(0,0,0,.5); display: none; }
+  #wipe svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #wipe path { vector-effect: non-scaling-stroke; }
+  #wl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; font: 400 58px/1.05 Anton, sans-serif; letter-spacing: 2px; color: #111; background: #ffd400; border: 6px solid #111; border-radius: 12px; padding: 8px 20px; display: none; }
+  #wl .ja { font: 900 30px/1.1 'Noto Sans JP', sans-serif; margin-left: 14px; letter-spacing: 0; vertical-align: 8px; }
+
   .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
   .pin .lab { font: 900 40px/1.1 Inter, sans-serif; color: #111; background: #fff; border: 6px solid #111; border-radius: 12px;
               padding: 10px 18px; white-space: nowrap; box-shadow: 0 7px 0 rgba(0,0,0,.5); }
@@ -59,6 +69,8 @@
     <div id="credit"></div>
     <div id="top"><div id="row"><div id="num"></div><div id="title"></div></div><div id="place"></div><div id="tag"></div></div>
     <div id="pins"></div>
+    <div id="wipe"></div><div id="wl"></div>
+    <div id="cards"></div>
     <div id="sub"></div>
   </div>
 </div>

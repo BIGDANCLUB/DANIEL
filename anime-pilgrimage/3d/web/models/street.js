@@ -865,9 +865,9 @@ function furniture({wood,metal,dark},at) {
     [-54.5,-12.73,.26],[-66.41,3.46,.32],[-22.92,3.32,.34],[6.9,5.73,.297],
     [35.8,9.82,.34],[52,-23,.285],[78,-36.71,.3],[-3.6,-77.4,.29]]){
     const ring=(i,d,h)=>at(x+r*d*Math.cos(i*Math.PI/12),z+r*d*Math.sin(i*Math.PI/12),h);
-    const center=at(x,z,.041);
+    const center=at(x,z,.014);
     for(let i=0;i<24;i++){
-      const a=ring(i,1,.041),b=ring(i+1,1,.041),c=ring(i,.843,.041),d=ring(i+1,.843,.041);
+      const a=ring(i,1,.014),b=ring(i+1,1,.014),c=ring(i,.843,.014),d=ring(i+1,.843,.014);
       metal.quad(a,b,ring(i+1,1,-.03),ring(i,1,-.03),steel);
       metal.quad(b,a,c,d,rim);
       dark.tri(center,d,c,iron);
@@ -877,7 +877,7 @@ function furniture({wood,metal,dark},at) {
       const u=x+i*r*.26,v=z+j*r*.26;
       const p=(dx,dz,h)=>at(u+r*dx,v+r*dz,h);
       const l=[[-.097,0],[0,.127],[.097,0],[0,-.127]];
-      for(let k=0;k<4;k++)metal.tri(p(...l[k],.041),p(...l[(k+1)%4],.041),p(0,0,.054),steel);
+      for(let k=0;k<4;k++)metal.tri(p(...l[k],.014),p(...l[(k+1)%4],.014),p(0,0,.021),steel);
     }
   }
   const level=at(-18.4,-22.48).y;

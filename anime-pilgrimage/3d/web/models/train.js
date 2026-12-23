@@ -278,8 +278,8 @@ export function buildCar({ cab }) {
   }
   function paint(l, r, b, t, d) {
     let y = b;
-    for (const [limit, color] of [[0.98,shadowGreen],[1.475,green],
-        [1.515,stripe],[2.105,cream],[Infinity,green]]) {
+    for (const [limit, color] of [[0.98,shadowGreen],[1.93,green],
+        [1.97,stripe],[3.24,cream],[Infinity,green]]) {
       const top = Math.min(t,limit);
       if (top > y) panel(l,r,y,top,d,color);
       y = Math.max(y,top);
@@ -294,8 +294,8 @@ export function buildCar({ cab }) {
     const corners = rect(x,y,d,w,h);
     for (let i = 0; i < 4; i++) {
       const j = i*(n+1), corner = corners[(i+2)%4];
-      for (let k = j; k < j+n; k++) tri(corner,rim[k+1],rim[k],green);
-      quad(corner,corners[(i+3)%4],rim[(j+n+1)%rim.length],rim[j+n],green);
+      for (let k = j; k < j+n; k++) tri(corner,rim[k+1],rim[k],wind ? green : cream);
+      quad(corner,corners[(i+3)%4],rim[(j+n+1)%rim.length],rim[j+n],wind ? green : cream);
     }
     const bead = loop(margin+0.024,d+0.012);
     const seal=loop(margin+.04,d-.002);
@@ -358,8 +358,8 @@ export function buildCar({ cab }) {
   const body = y => section(y,W,L,R);
   let last = body(bottom);
   // The long flat portions of these rings are supplied by the detailed walls.
-  for (const [y,c] of [[0.98,shadowGreen],[1.475,green],[1.515,stripe],
-                        [2.105,cream],[eave,green]]) {
+  for (const [y,c] of [[0.98,shadowGreen],[1.93,green],[1.97,stripe],
+                        [3.24,cream],[eave,green]]) {
     const next = body(y);
     for (let i = 0; i < last.length; i++) {
       if (i%5===4) continue;
@@ -474,7 +474,7 @@ export function buildCar({ cab }) {
       for (const k of sides) {
         const mid=u+k*.343;
         // Raised rim and recessed kick panel on each sliding leaf.
-        for (const [y,h,c] of [[1.795,.409,cream],[1.242,.203,green]]) {
+        for (const [y,h,c] of [[1.795,.25,green],[1.242,.203,green]]) {
           const frame=(inset,z)=>round(mid,y,.503-2*inset,h-2*inset,.064-inset,3,
                                          (x,v)=>pt(x,v,z));
           const lip=frame(.015,1.192);
@@ -494,8 +494,8 @@ export function buildCar({ cab }) {
     for (const u of [-1.92,-.64,.64,1.92]) {
       // Seamed sheet joints, with a formed lip between adjacent panels.
       box(u,1.218,1.194,.014,.51,.061,green);
-      box(u,1.799,1.194,.014,.563,.061,cream);
-      box(u,2.677,1.194,.014,1.135,.061,edgeGreen);
+      box(u,1.70,1.194,.014,.44,.061,green);
+      box(u,2.60,1.194,.014,1.22,.061,cream);
     }
     box(0,3.392,1.189,11.305,.045,.071,shadowGreen);
     box(0,.929,1.184,11.298,.038,.077,edgeGreen);

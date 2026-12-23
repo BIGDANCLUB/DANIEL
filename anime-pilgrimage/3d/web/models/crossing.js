@@ -223,7 +223,7 @@ function trackSurfaces() {
     const a=224-44*stain-28*rut+26*(g-.5);
     const steel=102+39*grit+12*g;
     const worn=c=>c*(1-chip)+steel*chip;
-    return [worn(a),worn(a*.79+6*grit),worn(a*.36+12*grit),.67+.24*g,.0018*g-.002*chip+.002*grit];
+    return [worn(a*.96),worn(a*.62+6*grit),worn(a*.27+12*grit),.67+.24*g,.0018*g-.002*chip+.002*grit];
   });
   return {
     Ballast:[1,0,gravel], Timber:[1,0,ties], Concrete:[1,0,concrete],
@@ -505,6 +505,8 @@ export function buildCrossing(groundAt = () => 0, closed = false) {
       const p = (w,h,d=0) => move(base,along,w).addScaledVector(up,h).addScaledVector(front,d);
       const box = (w,h,d,len,height,depth,col) =>
         beam(p(w-len/2,h,d),p(w+len/2,h,d),height,depth,col,front);
+      // As on the real crossing: one signal per approach, on the driver's left, with its two lamps one above the other.
+      if (side === -face) {
       box(0,.098,0,.49,.424,.5,cement);
       rod(p(0,.27),p(0,3.95),.092,stripes(13),8);
       rod(p(0,.32),p(0,.6),.137,ink);
@@ -521,9 +523,10 @@ export function buildCrossing(groundAt = () => 0, closed = false) {
         const depth=.135+j*k*.041;
         rod(p(w,h,depth),p(w,h,depth+.066),.017,zinc,6);
       }
-      box(0,2.67,.085,1.02,.095,.116,iron);
+      box(0,2.60,.085,.1,1.0,.116,iron);
+      box(0,1.86,.13,.66,.27,.1,ink);
       for (const lamp of sides) {
-        const q = d => p(lamp*.292,2.67,d);
+        const LY = 2.60+lamp*.285, q = d => p(0,LY,d);
         const lens=tint('Lens',closed ? 0xc8322c : 0x5c1f1e);
         rod(q(-.035),q(.18),.154,ink,16,.201);
         rod(q(.155),q(.227),.243,ink,24);
@@ -534,14 +537,14 @@ export function buildCrossing(groundAt = () => 0, closed = false) {
         rod(q(.318),q(.336),.086,lens,24,.047);
         for (let j=0;j<4;j++) {
           const t=(j+.5)*Math.PI/2;
-          const x=lamp*.292+.217*Math.cos(t),y=2.67+.217*Math.sin(t);
+          const x=.217*Math.cos(t),y=LY+.217*Math.sin(t);
           rod(p(x,y,.19),p(x,y,.262),.015,zinc,6);
         }
         // Pressed sheet visor with an open lower sector and rolled front rim.
         let prev;
         for (let j=0;j<=16;j++) {
           const t=Math.PI*(j/16*1.17-.085);
-          const rim=(r,d)=>p(lamp*.292+r*Math.cos(t),2.67+r*Math.sin(t),d);
+          const rim=(r,d)=>p(r*Math.cos(t),LY+r*Math.sin(t),d);
           const lip=.356+.145*Math.sin(t);
           const next=[rim(.196,.214),rim(.196,lip),rim(.183,lip+.008),rim(.183,.214)];
           if (face>0) next.reverse();
@@ -550,8 +553,7 @@ export function buildCrossing(groundAt = () => 0, closed = false) {
           prev=next;
         }
         cap(prev,ink,false);
-        wire([p(lamp*.292,2.67,-.027),p(lamp*.286,2.458,-.083),
-          p(lamp*.182,2.401,-.115),p(0,2.482,-.064)],.015);
+        wire([p(0,LY,-.027),p(.06,LY-.1,-.083),p(.05,LY-.19,-.115),p(0,LY-.24,-.064)],.015);
       }
       // Bell, terminal enclosure and flexible conduit down the mast.
       rod(p(0,3.04,-.043),p(0,3.04,-.19),.077,iron,10);
@@ -563,6 +565,7 @@ export function buildCrossing(groundAt = () => 0, closed = false) {
         rod(p(0,h-.027),p(0,h+.027),.103,iron,12);
       for (const dx of sides) for (const dz of sides)
         rod(p(dx*.173,.277,dz*.174),p(dx*.173,.352,dz*.174),.03,iron,6);
+      }
       // Gate gearbox, counterweight and pivot. The two half barriers
       // on each approach would meet near the middle when lowered.
       const hinge = dp(u-side*.48,face*2.98-.1,0);

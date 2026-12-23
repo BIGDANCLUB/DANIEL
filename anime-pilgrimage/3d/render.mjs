@@ -43,7 +43,7 @@ if (process.argv[2] === 'model') {
   await browser.close(); server.close(); process.exit(0);
 }
 const SCALE = process.env.SCALE || '1';
-await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
 const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }
@@ -95,15 +95,18 @@ if (mode === 'stills') {
 } else if (mode === 'frames') {
   const [a, b, fps, dir] = [Number(rest[0]), Number(rest[1]), Number(rest[2]), rest[3]];
   fs.mkdirSync(dir, { recursive: true });
-  const n = Math.round((b - a) * fps), jpg = SCALE !== '1', started = Date.now();
+  const n = Math.round((b - a) * fps), jpg = process.env.LAYER !== 'ui' && (SCALE !== '1' || process.env.JPG), started = Date.now();
   const [s0, s1] = (process.env.SKIP || '0-0').split('-').map(Number);          // seconds to leave out (e.g. while a model is being reworked)
-  for (let i = 0; i < n; i++) {
+  const [part, parts] = (process.env.PART || '0/1').split('/').map(Number), every = Number(process.env.FIRST || 1);   // FIRST=4: every 4th frame first, for an early look
+  const order = [...Array(n).keys()].filter(i => i % every === 0).concat([...Array(n).keys()].filter(i => i % every)).filter((_, k) => k % parts === part);
+  for (const i of order) {
     if (a + i / fps >= s0 && a + i / fps < s1) continue;
     const t = a + i / fps, file = path.join(dir, `f_${String(i).padStart(6, '0')}.${jpg ? 'jpg' : 'png'}`);
-    if (fs.existsSync(file) || (process.env.PART && i % Number(process.env.PART.split('/')[1]) !== Number(process.env.PART.split('/')[0]))) continue;
+    if (fs.existsSync(file)) continue;
     await page.evaluate(tt => window.renderAt(tt), t);
-    await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: 88 } : { path: file });
-    if (i % 60 < 3) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(0)} s`);
+    if (process.env.LAYER === 'ui') { await stage.screenshot({ path: file.replace(/jpg$/, 'png'), omitBackground: true }); continue; }
+    await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: Number(process.env.JPG || 88) } : { path: file });
+    if (process.env.TIMES || i % 60 < 3) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(1)} s`);
   }
 }
 await browser.close();

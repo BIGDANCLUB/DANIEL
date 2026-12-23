@@ -106,7 +106,7 @@ export async function createActors(root,queue){
     const jab=(w0,w1)=>{take='Point';a=w0+(w1-w0)*u;right='take'}
     if(id==='6a'){head[0]+=.20*pulse(u,.25,.85,.2);face.blink=pulse(u,.3,.7,.12)}
     if(id==='7'){torso[0]+=.05;head[2]-=.07;if(name==='wave'){take='Rant';a=.5+u*1.1;right='take'}}
-    if(id==='9'){if(name==='point'||name==='pointWide')jab(name==='point'?.1:.75,name==='point'?.85:1.3);head[1]+=.0}
+    if(id==='9'){if(name==='finger')jab(.45,1.15)}
     if(id==='12'){const o=pulse(s.cueU,.0,.62,.2);head[1]-=.85*o;neck[1]-=.42*o;face.lookRight=.75*o;torso[1]-=.18*o}
     if(id==='14a'){torso[0]-=.04;head[0]-=.06;if(name==='wave'){a=.8+u;right='take'}}
     if(id==='14b'){const o=E(s.cueU,.02,.3);head[1]-=.58*o;neck[1]-=.26*o;head[2]+=.09*o;face.lookRight=.8*o;face.lookUp=.3*o;face.angry=.93-.45*o;face.sad=.25*o}
@@ -143,7 +143,7 @@ export async function createActors(root,queue){
     if(id==='5'){take='Stand';a=.6;yaw=PI-.55*(1-E(s.cueU,.25,.6));e.surprised=.35;hy=-.35*E(s.cueU,.05,.3)*(1-E(s.cueU,.5,.9))}
     if(['7','8','9','12'].includes(id)){take='Stand';a=.5;e.troubled=.6;hx=-.03}
     if(['14a','14b','19','21','28'].includes(id)){writing=true;take='Stand';hx=.16;e.lookDown=.4;if(id==='21')hx=.02}
-    if(id==='13'){writing=u<.5&&name==='writing';take='Stand';hx=name==='writing'?.22*(1-E(s.cueU,.15,.45)):.03}
+    if(id==='13'){writing=name==='writing';take='Stand';hx=name==='writing'?.22*(1-E(s.cueU,.15,.45)):.03}
     if(id==='17'||id==='18'||id==='24'){take='Stand';a=.7;e.troubled=.7}
     if(id==='22'){take='Stand';e.surprised=.7;e.troubled=.55;e.firm=0;e.blink=Math.max(pulse(u,.35,.5,.06),pulse(u,.58,.73,.06));hz=.10*E(s.cueU,.1,.5);hx=-.04;writing=true;lift=.03}
     if(id==='23'||id==='26'){take='Stand';e.troubled=.95;e.surprised=.3;hx=-.09;hy=.05*sin(t*8)}

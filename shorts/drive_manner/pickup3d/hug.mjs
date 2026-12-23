@@ -28,6 +28,10 @@ export async function kiraraWithChild(){
     child.pose(o.seconds??0,o)
     reach(root,group,'left',P(...HOLD.wrist).toArray(),HOLD.pole,HOLD.hand,HOLD.thumb,.42)
     if((o.right??'back')==='back') reach(root,group,'right',P(...(o.backAt??[.075,-.150,.345])).toArray(),[-1,-.7,.1],[.96,.10,-.05],[.05,1,.02],.30)
+    if(o.right==='open'){ // 手のひらを上に、前へ広げて訴える。顔の前は通らない
+      const w=.5-.5*Math.cos((o.beat??0)*Math.PI*2),up=o.high??0
+      reach(root,group,'right',P(-.215-.055*w,-.185+.13*w+.10*up,.275+.045*w).toArray(),[-1,-.75,-.25],[-.42+.12*w,.42+.30*up,.85],[-1,.30,.12],.16+.12*w)
+    }
     group.updateMatrixWorld(true)
   }
   return {group,root,player,child,bone,pose}

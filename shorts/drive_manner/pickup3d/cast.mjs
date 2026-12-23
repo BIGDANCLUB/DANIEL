@@ -101,26 +101,26 @@ export async function createActors(root,queue){
     if(id==='5'){const p=E(s.cueU,0,.80);x=5.55-1.95*p;z=-1.02+.17*p;yaw=-1.42*(1-E(s.cueU,.52,.86));walk=1-E(s.cueU,.66,.84);dist=1.95*p}
     g.position.set(x,.004,z);g.rotation.y=yaw
     const loud=s.voice.who==='kirara'?s.voice.amp:0,shake=loud*sin(t*17)
-    let take='Rant',a=.3,right='back',torso=[.03*loud,0,0],head=[.02+.05*loud*sin(t*12),.03*sin(t*4),.03*sin(t*5.3)],neck=[.02,0,0]
+    let take='Rant',a=.3,beat=0,high=0,right='back',torso=[.03*loud,0,0],head=[.02+.05*loud*sin(t*12),.03*sin(t*4),.03*sin(t*5.3)],neck=[.02,0,0]
     const face={angry:.93,blink:blinks(t,2.9,.3),lookLeft:0,lookRight:0,lookUp:0,lookDown:0,happy:0,rant:0}
     const jab=(w0,w1)=>{take='Point';a=w0+(w1-w0)*u;right='take'}
     if(id==='6a'){head[0]+=.20*pulse(u,.25,.85,.2);face.blink=pulse(u,.3,.7,.12)}
-    if(id==='7'){torso[0]+=.05;head[2]-=.07;if(name==='wave'){take='Rant';a=.5+u*1.1;right='take'}}
+    if(id==='7'){torso[0]+=.05;head[2]-=.07;}
     if(id==='9'){if(name==='finger')jab(.45,1.15)}
     if(id==='12'){const o=pulse(s.cueU,.0,.62,.2);head[1]-=.85*o;neck[1]-=.42*o;face.lookRight=.75*o;torso[1]-=.18*o}
-    if(id==='14a'){torso[0]-=.04;head[0]-=.06;if(name==='wave'){a=.8+u;right='take'}}
+    if(id==='14a'){torso[0]-=.04;head[0]-=.06;if(name==='wave'){right='open';beat=t*1.5}}
     if(id==='14b'){const o=E(s.cueU,.02,.3);head[1]-=.58*o;neck[1]-=.26*o;head[2]+=.09*o;face.lookRight=.8*o;face.lookUp=.3*o;face.angry=.93-.45*o;face.sad=.25*o}
-    if(id==='17'){head[2]+=.10*sin(t*7);head[0]-=.05;if(name!=='mother'){a=.4+u*1.4;right='take'}}
+    if(id==='17'){head[2]+=.10*sin(t*7);head[0]-=.05;right='open';beat=t*1.6}
     if(id==='18'||id==='24'||id==='8'){head[1]+=.42;head[0]+=.10;face.lookLeft=.5;face.angry=.7}
-    if(id==='19'){const o=E(s.cueU,.02,.28);head[0]-=.30*o;neck[0]-=.17*o;torso[0]-=.05*o;face.lookUp=.6*o;face.sad=.5;face.angry=.6;if(name==='sky'){a=.7+u;right='take'}}
-    if(id==='21'){torso[0]+=.05+.03*sin(t*9);head[2]+=.07*sin(t*8);if(name==='wave'||name==='pair'){a=.5+u*1.5;right='take'}}
+    if(id==='19'){const o=E(s.cueU,.02,.28);head[0]-=.30*o;neck[0]-=.17*o;torso[0]-=.05*o;face.lookUp=.6*o;face.sad=.5;face.angry=.6;right='open';beat=t*1.1;high=-.55}
+    if(id==='21'){torso[0]+=.05+.03*sin(t*9);head[2]+=.07*sin(t*8);right='open';beat=t*1.9}
     if(id==='23'){const f={point:[.15,.8],finger:[.80,1.15],angry:[1,1.3],pointWide:[.4,1.1]}[name];if(f)jab(...f);torso[0]+=.05}
     if(id==='26'){torso[0]+=.07;head[0]+=.05;head[2]+=.05*sin(t*11)}
-    if(id==='28'){torso[0]+=.05;head[2]+=.06*sin(t*10);if(name==='pair'){a=.6+u;right='take'}}
+    if(id==='28'){torso[0]+=.05;head[2]+=.06*sin(t*10);if(name!=='angry'){right='open';beat=t*1.8}}
     if(['10','13','16','20','22','25'].includes(id)){head[2]+=.05;head[0]-=.04;torso[1]+=.05*sin(t*2)}
     head[1]+=.02*shake
     const sob=cry,kick=id==='24'?1:.10*cry
-    k.pose({take,t:a,face,torso,head,neck,right,seconds:t,sob,kick,grip:id==='18'?1:.3*cry,startle:id==='8'?pulse(u,0,.45,.1):0})
+    k.pose({take,t:a,face,torso,head,neck,right,beat,high,seconds:t,sob,kick,grip:id==='18'?1:.3*cry,startle:id==='8'?pulse(u,0,.45,.1):0})
     if(walk>0){ // 早足。腕と子はそのまま、足だけ
       const ph=dist/.98
       for(const [side,o] of [['left',0],['right',.5]]){

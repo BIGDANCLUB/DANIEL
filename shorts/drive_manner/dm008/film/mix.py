@@ -18,21 +18,22 @@ for l in lines:
 def raw(f): return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
 peaks = [l for l in lines if l["who"] == "child"]; a0 = peaks[0]["start"]; bed = raw("../audio/cry/bed.wav"); bed = bed / level(bed)
 n = N - round(a0 * R); print("bed", round(len(bed) / R, 1), "need", round(n / R, 1)); assert len(bed) >= n - R, "bed too short"
+env = np.sqrt(np.convolve(bed * bed, np.hanning(9601) / 4800, "same")) + .03; bed = bed / env ** .75; bed /= level(bed)  # 息つぎの間も途切れないように、小さい所を持ち上げる
 bed = np.pad(bed, (0, max(0, n - len(bed))))[:n]; tb = t[-n:]
-pw = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, pw / .03), np.hanning(41) / 20, "same"), 0, 1)
+pw = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, pw / .03), np.hanning(91) / 45, "same"), 0, 1)
 duck = np.interp(tb * 100, np.arange(len(act)), act); inside = np.zeros(n); mute = np.ones(n)
 for s in shots:
     if s["name"].startswith("driver"): inside += np.clip((tb - s["start"]) / .05, 0, 1) - np.clip((tb - s["end"]) / .05, 0, 1)
-for l in peaks: mute -= np.clip((tb - l["start"] + .04) / .08, 0, 1) - np.clip((tb - l["end"] + .10) / .2, 0, 1)
+for l in peaks: mute -= np.clip((tb - l["start"] + .04) / .08, 0, 1) - np.clip((tb - l["end"] + .42) / .4, 0, 1)
 low = np.convolve(bed, np.hanning(17) / 8, "same")
-b = (bed * (1 - .8 * inside) + low * .8 * inside) * (.034 - .016 * duck) * np.clip(mute, 0, 1) * (1 - .35 * inside)
+b = (bed * (1 - .8 * inside) + low * .8 * inside) * (.060 - .022 * duck) * np.clip(mute, 0, 1) * (1 - .5 * inside)
 cry[-n:] += b[:, None] * [1.05, .95]
 for l in peaks:
-    x = raw("../audio/" + l["file"]); lo, hi = l["trim10ms"]; x = x[lo * 240:hi * 240].copy(); k = 240; x[:k] *= np.linspace(0, 1, k); x[-2 * k:] *= np.linspace(1, 0, 2 * k)
-    a = round(l["start"] * R); cry[a:a + len(x)] += (x / level(x) * .088)[:, None]
+    x = raw("../audio/" + l["file"]); lo, hi = l["trim10ms"]; x = x[lo * 240:hi * 240].copy(); k = 240; x[:k] *= np.linspace(0, 1, k); r = round(.42 * R); x[-r:] *= np.linspace(1, .12, r)
+    a = round(l["start"] * R); cry[a:a + len(x)] += (x / level(x) * .078)[:, None]
 # 環境音
 def air(rate): c = int(rate * D) + 3; return np.interp(t * rate, np.arange(c), rng.normal(size=c))
-amb = np.stack([.0052 * air(260) + .0036 * air(1100) + .0016 * air(4200) for _ in range(2)], 1)
+amb = np.stack([.0135 * air(260) + .0085 * air(1100) + .0034 * air(4200) for _ in range(2)], 1)
 ph = tau * np.cumsum(27 + .5 * np.sin(1.3 * t)) / R; idle = np.sin(2 * ph) + .5 * np.sin(4 * ph) + .25 * np.sin(6 * ph + 1)
 ins = np.zeros(N)
 for s in shots:
@@ -64,6 +65,7 @@ for n_, nm in (("7", "angry"), ("12", "angry"), ("19", "angry"), ("21", "angry")
 pop(at("17", "site") + .05); pop(at("22", "copNear"), .03); paper(at("13", "writing", .2)); paper(at("14b", "pair", .3), .014)
 u = T_(1.3); add(at("28", "pair"), noise(1.3, 30) * np.sin(np.pi * u / 1.3) ** 1.5, .018); hit(at("28", "pair"), .075)
 u = T_(.34); add(at("28", "end", .35), (np.sin(tau * 392 * u) + .7 * np.sin(tau * 494 * u) + .3 * np.sin(tau * 988 * u)) * np.minimum(1, u * 90) * np.minimum(1, (.34 - u) * 30), .016)
+e_ = 10 * np.log10((cry[-n:, 0][:n // 6000 * 6000].reshape(-1, 6000) ** 2).mean(1) + 1e-9); print("cry per 0.25s: p5", np.percentile(e_, 5).round(1), "median", np.median(e_).round(1), "p95", np.percentile(e_, 95).round(1))
 x = amb + fx + speech + cry; x = .89 * np.tanh(x / .89)
 with wave.open(str(P / "stereo.wav"), "wb") as w: w.setparams((2, 2, R, 0, "NONE", "")); w.writeframes((x * 32767).astype("<i2").tobytes())
 db = lambda y: round(float(10 * np.log10((y * y).mean() + 1e-12)), 1); print("speech", db(speech), "cry", db(cry[-n:]), "amb", db(amb), "fx", db(fx))

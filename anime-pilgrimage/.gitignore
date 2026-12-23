@@ -4,3 +4,5 @@
 __pycache__/
 3d/preview/
 3d/stills/*.png
+voice/samples/
+voice/lines/

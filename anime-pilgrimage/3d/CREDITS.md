@@ -8,6 +8,7 @@
 | 3次元点群データ・オルソ画像（令和3年度） | 神奈川県（G空間情報センターで公開、CC BY、加工して使用） | 踏切・鎌倉高校・体育館の周辺の地形、建物の高さと屋根、木、地面の絵 |
 | 座標の確認 | 日本語版ウィキペディア | 駅・学校の位置の突き合わせ |
 | three.js 0.170 | MIT License | 3Dの描画 |
+| Kokoro-82M v1.0（kokoro-onnx 経由） | Apache License 2.0（道具はMIT） | 英語の読み上げ |
 | Anton / Inter / Noto Sans JP | SIL Open Font License（@fontsource 経由） | 画面の文字 |
 
 - 画面には小さく「DATA: GSI JAPAN, KANAGAWA PREF.」と入れている。公開する場合の正式な出典の書き方（衛星画像の提供元の表記を含む）は、国土地理院と神奈川県の案内で確かめてから決める。

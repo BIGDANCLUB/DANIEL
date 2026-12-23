@@ -1,7 +1,7 @@
 """同じセリフの録音を全部 Gemini に聞かせ、感情・抑揚・言葉の正しさで点をつける。 pick.py 番号の頭...（なしで全部） → takes/scores.json"""
 import base64, glob, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, "/tmp/claude-0/s/472038201879/scratchpad"); from pros import stats
+from pros import stats
 KEY = os.environ["GEMINI_API_KEY"]; MODEL = os.environ.get("VERIFY_MODEL", "gemini-3.8-flash")
 T = {l["n"].lstrip("0"): l["text"] for l in json.load(open("lines.json"))}
 def ask(n):

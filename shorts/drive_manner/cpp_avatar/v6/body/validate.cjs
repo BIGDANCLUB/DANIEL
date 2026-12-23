@@ -31,7 +31,8 @@ async function validate(file,where='out') {
     assert.equal(g.extras.minasePerformance.fps,original.fps)
     assert.equal(report.humanBones,52)
     assert.equal(report.takes.length,11)
-    assert.deepEqual(report.expressions,set(other))
+    // 角度用の形「slant」だけは v6 で足した物
+    assert.deepEqual(report.expressions.filter(k=>k!=='slant'),set(other))
     assert.deepEqual(Object.keys(ext.expressions.preset).sort(),Object.keys(other.expressions.preset).sort())
     assert.deepEqual(report.takes,Object.keys(h.extras.minasePerformance.takes))
     for(const k of report.takes)assert.equal(g.extras.minasePerformance.takes[k].frames,h.extras.minasePerformance.takes[k].frames)

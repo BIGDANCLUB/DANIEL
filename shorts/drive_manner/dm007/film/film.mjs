@@ -4,6 +4,7 @@ import { daylight } from '/highway3d/studio.mjs'
 import { rightMirror } from '/exit3d/mirror.mjs'
 import { cast } from './action.mjs'
 import { shot } from './camera.mjs'
+import { slant } from '/cpp_avatar/v6/angle/angle.mjs'
 
 const json = (path) => fetch(new URL(path, import.meta.url)).then((r) => r.json())
 async function art(name) {
@@ -95,6 +96,9 @@ export async function build(w, fps) {
             ((mirror && id !== local) || (!feed && frustum.intersectsSphere(sphere) && cam.position.y < 8))))
       if (feed && id === local) p.group.visible = false
     }
+    // 水無瀬の顔：正面と真横は①、斜めはかわいい顔（見る角度で決まる）
+    q.people.kei.group.updateMatrixWorld(true)
+    window.slantLog = slant(q.people.kei.actor, q.people.kei.bone('head'), cam)
     const focus = target.clone()
     if (mirror || feed) focus.z = s[local].z
     light.focus(focus.toArray(), radius ?? (inner ? 4.3 : 21))

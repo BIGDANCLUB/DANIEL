@@ -29,8 +29,8 @@
   "text": "ちょっと！何してんの！？",
   "tone": "走ってきて、けんか腰で大声",
   "file": "lines/05_kirara.wav",
-  "sec": 2.062,
-  "take": "05_kirara_ao"
+  "sec": 1.533,
+  "take": "05_kirara_Ly0"
  },
  {
   "n": "06a",
@@ -62,8 +62,8 @@
   "text": "子供の迎えなんだけど！？",
   "tone": "逆ギレ、語尾を上げて",
   "file": "lines/07_kirara.wav",
-  "sec": 1.9,
-  "take": "07_kirara_ao"
+  "sec": 1.854,
+  "take": "07_kirara_Ly0"
  },
  {
   "n": "08",
@@ -83,8 +83,8 @@
   "text": "ほら！泣いちゃったじゃん！",
   "tone": "相手のせいにして責める",
   "file": "lines/09_kirara.wav",
-  "sec": 1.43,
-  "take": "09_kirara_ao"
+  "sec": 1.608,
+  "take": "09_kirara_Ly0"
  },
  {
   "n": "10",
@@ -116,8 +116,8 @@
   "text": "ちょっとくらい待てないの！？",
   "tone": "いらいらして怒鳴る",
   "file": "lines/12_kirara.wav",
-  "sec": 1.77,
-  "take": "12_kirara_ao"
+  "sec": 1.896,
+  "take": "12_kirara_Ly0"
  },
  {
   "n": "13",
@@ -138,8 +138,8 @@
   "text": "まだ30分よ！",
   "tone": "勢いよく言い返す",
   "file": "lines/14a_kirara.wav",
-  "sec": 1.456,
-  "take": "14a_kirara_ao"
+  "sec": 1.412,
+  "take": "14a_kirara_Lx1"
  },
  {
   "n": "14b",
@@ -149,8 +149,8 @@
   "text": "ママ友と話してただけ！",
   "tone": "少し目をそらして、ふてくされて",
   "file": "lines/14b_kirara.wav",
-  "sec": 2.063,
-  "take": "14b_kirara_ao"
+  "sec": 2.096,
+  "take": "14b_kirara_Ly0"
  },
  {
   "n": "15",
@@ -182,8 +182,8 @@
   "text": "遠いの！歩けっての！？",
   "tone": "大げさに怒る",
   "file": "lines/17_kirara.wav",
-  "sec": 1.94,
-  "take": "17_kirara_ao"
+  "sec": 1.927,
+  "take": "17_kirara_Ly0"
  },
  {
   "n": "18",
@@ -203,8 +203,8 @@
   "text": "子供の迎えも許されないわけ！？",
   "tone": "悲劇のヒロインのように、大声でわめく",
   "file": "lines/19_kirara.wav",
-  "sec": 2.366,
-  "take": "19_kirara_ao"
+  "sec": 2.495,
+  "take": "19_kirara_Ly0"
  },
  {
   "n": "20",
@@ -225,8 +225,8 @@
   "text": "だから少子化が進むんでしょ！",
   "tone": "まくしたてる、早口",
   "file": "lines/21_kirara.wav",
-  "sec": 2.112,
-  "take": "21_kirara_ao"
+  "sec": 2.22,
+  "take": "21_kirara_Ly0"
  },
  {
   "n": "22",
@@ -247,8 +247,8 @@
   "text": "あんた、子育ての敵よ！",
   "tone": "びしっと決めつける",
   "file": "lines/23_kirara.wav",
-  "sec": 1.99,
-  "take": "23_kirara_ao"
+  "sec": 2.288,
+  "take": "23_kirara_Ly0"
  },
  {
   "n": "24",
@@ -279,8 +279,8 @@
   "text": "あんたが泣かせたんでしょ！",
   "tone": "いちばん大きな声で怒鳴る",
   "file": "lines/26_kirara.wav",
-  "sec": 1.959,
-  "take": "26_kirara_co"
+  "sec": 1.843,
+  "take": "26_kirara_Ly2"
  },
  {
   "n": "27",
@@ -301,7 +301,7 @@
   "text": "聞いてんの！？",
   "tone": "かん高く怒鳴る",
   "file": "lines/28_kirara.wav",
-  "sec": 1.06,
-  "take": "28_kirara_ao"
+  "sec": 0.943,
+  "take": "28_kirara_Ly0"
  }
 ]

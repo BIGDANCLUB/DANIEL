@@ -14,6 +14,6 @@ def job(a):
         except SystemExit as e: return "STOP " + str(e)[:120]
         except Exception as e: err = str(e)[:80]
     return "FAIL " + out
-J = [(l, r) for l in cfg["lines"] for r in range(R) if not only or l["out"].split("/")[1].split("_")[0] in only]
+J = [(l, r) for l in cfg["lines"] for r in range(int(os.environ.get("FROM", 0)), R) if not only or l["out"].split("/")[1].split("_")[0] in only]
 with ThreadPoolExecutor(4) as ex: res = [x for x in ex.map(job, J) if x]
 print(len(J), "本中", sum(x.startswith("takes") for x in res), "本できた", [x for x in res if not x.startswith("takes")][:4])

@@ -1,10 +1,45 @@
+import * as T from 'three'
 // Vertical 9:16 lenses. All points in metres. +X is on the driver's left.
 const lens=(eye,at,fov,extra={})=>({eye,at,fov,...extra})
 function top(x,z,height){
   return lens([x,54,z],[x,0,z],2*Math.atan(height/108)*180/Math.PI,{top:true,radius:height*.69})
 }
-export function cameraFor(set,s,name=s.cut.name,u=s.u){
+const kei=(eye,at,fov)=>lens([.5+eye[0],eye[1],-5.7+eye[2]],[.5+at[0],at[1],-5.7+at[2]],fov,{glass:true,fill:.13,inner:true,radius:4.5})
+const near=(o,dx,dy,dz,fov,ax=0,ay=0,az=0,extra={})=>{const p=o.getWorldPosition(new T.Vector3());return lens([p.x+dx,p.y+dy,p.z+dz],[p.x+ax,p.y+ay,p.z+az],fov,extra)}
+export function cameraFor(set,s,name=s.name,u=s.u){
+  const c=set.cast,j=c?.kirara.child.joints,hd=c?.kirara.bone('head'),ph=c?.police.root.getObjectByName('head')
   switch(name){
+    // 人物（画面の左がキララ、右が警察官。道の側から撮る）
+    case 'pair': return lens([-1.1+.12*u,2.72,.05],[3.6,1.02,0],37-2*u,{radius:5})
+    case 'pairLow': return lens([1.24,1.42,0],[3.6,1.13,0],75-3*u,{radius:5})
+    case 'mother': return lens([2.52,1.45,.36],[3.66,1.24,-.82],37-3*u,{radius:3})
+    case 'wave': return lens([2.12,1.43,.22],[3.62,1.14,-.80],44-2*u,{radius:3})
+    case 'angry': return near(hd,-.52,.05,.78,34-4*u,.02,.015,0,{radius:2.5})
+    case 'side': return near(hd,-.86,.03,.42,31-3*u,.05,.01,0,{radius:2.5})
+    case 'sky': return lens([2.62,1.42,.28],[3.64,1.34,-.84],40-3*u,{radius:3})
+    case 'point': return lens([2.28,1.42,.62],[3.56,1.14,-.56],46-3*u,{radius:3})
+    case 'pointWide': return lens([1.55,1.50,.40],[3.55,1.15,-.05],57-3*u,{radius:5})
+    case 'finger': return lens([3.24,1.36,.30],[3.60,1.24,-.85],50-5*u,{radius:3})
+    case 'back': return near(j.Torso,.50,.42,1.12,43-3*u,-.04,.29,0,{radius:2.5})
+    case 'grip': return near(j.HandRJoint,.56,.15,.10,30-4*u,-.02,-.02,.05,{radius:2.5})
+    case 'heels': return near(j.KneeR,.62,.02,.42,30-2*u,-.03,-.09,.03,{radius:2.5})
+    case 'overP': return lens([2.86,1.66,1.90],[3.62,1.25,-.75],41-2*u,{radius:4})
+    case 'overK': return lens([2.92,1.55,-1.95],[3.60,1.34,.80],40-2*u,{radius:4})
+    case 'entry': return lens([1.35,1.52,-.62],[4.6,1.12,-.90],56-4*u,{radius:7})
+    case 'walk': return near(hd,-1.55,.02,.62,44-2*u,.1,-.22,0,{radius:4})
+    case 'cop': return near(ph,-.66,.0,-.98,33-3*u,.0,.0,0,{radius:2.5})
+    case 'childSide': return near(j.Torso,1.02,.36,.36,37-3*u,-.02,.22,0,{radius:2.5})
+    case 'copNear': return near(ph,-.50,.02,-.86,27-3*u,.0,.0,0,{radius:2.5})
+    case 'copWide': return lens([2.02,1.50,-.92],[3.42,1.27,.80],46-2*u,{radius:4})
+    case 'copLot': return lens([2.55,1.56,-.95],[4.25,1.34,1.6],56-2*u,{radius:7})
+    case 'check': return lens([-.12,1.40,.52],[1.95,1.38,.38],42-3*u,{glass:true,fill:.2,radius:4})
+    case 'checkOut': return lens([3.55,1.70,-1.35],[1.55,1.22,.42],46-2*u,{radius:5})
+    case 'call': return lens([.98,1.58,2.10],[2.05,1.44,.42],37-2*u,{radius:4})
+    case 'photo': return near(c.police.player.tablet,.26,.27,.47,46-3*u,-.05,-.01,-.02,{radius:4})
+    case 'mark': return near(c.mark,.42,.14,.32,36-4*u,0,-.015,0,{radius:2.5})
+    case 'driver': return kei([-.236,1.269,.678],[-.335,1.159,.094],54-3*u)
+    case 'driverNear': return kei([-.20,1.266,.655],[-.335,1.195,.10],47-3*u)
+    case 'driverSide': return kei([-.05,1.262,.640],[-.340,1.175,.11],50-3*u)
     case 'overhead': return top(.8,-7,26)
     case 'site': return top(6.5,2,24)
     case 'end': return top(2.5,-9.6,40.8+1.8*u)

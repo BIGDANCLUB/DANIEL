@@ -123,12 +123,14 @@ def gate():
             disc(0,0,.018,.073,cream)
     for i in [-2.18,1.95]:
         box("Paint",i,1.223,.087,.594,.482,.055,.023,c=cream)
+        # A plain hand-made tulip: stem, two leaves, three petals.
+        box("Paint",i,1.110,.128,.026,.190,.022,.008,c="5f9a56")
         for s in [-1,1]:
-            ell("Paint",i+.097*s,1.365,.141,.054,.121,.031,c=coral)
-        ell("Paint",i,1.197,.138,.177,.128,.028,c=coral)
-        for s in [-1,1]:
-            ell("Paint",i+.061*s,1.212,.167,.013,.022,.01,c=plum)
-        ell("Paint",i,1.177,.167,.025,.016,.015,c=cream)
+            with pose((i+.060*s,1.105,.132),rz(-.75*s)):
+                ell("Paint",0,0,0,.028,.072,.014,c="7bb765")
+        for s in [-1,0,1]:
+            with pose((i+.052*s,1.290,.140+.006*(s==0)),rz(-.26*s)):
+                ell("Paint",0,0,0,.056,.098,.026,c="f3a03c" if s==0 else coral)
 
 
 def building():

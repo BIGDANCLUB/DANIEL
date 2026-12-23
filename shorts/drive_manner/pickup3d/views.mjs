@@ -14,9 +14,9 @@ export async function studio({width=432,height=768,quality=1536,canvas,actors=tr
   scene.add(set.root)
   const bounce=new T.PointLight(0xfff4e6,0,2.4)
   scene.add(bounce)
-  function render(seconds,options={}){
-    const s=set.pose(seconds,options)
-    const view=options.view??cameraFor(set,s,options.camera,options.u)
+  function render(s){
+    set.pose(s)
+    const view=cameraFor(set,s)
     camera.position.fromArray(view.eye)
     camera.up.set(0,view.top?0:1,view.top?1:0)
     camera.lookAt(...view.at)
@@ -33,10 +33,10 @@ export async function studio({width=432,height=768,quality=1536,canvas,actors=tr
     if(view.glass) for(const obj of [set.kei,set.wagon]) for(const m of obj.glass){
       glass.push([m,m.opacity]);m.opacity=.058
     }
-    if(set.cast) set.cast.minase.group.visible=!view.top&&!view.feed
+    if(set.cast){const c=set.cast;c.minase.group.visible=!view.top&&s.name!=='pov';if(view.inner)c.kirara.group.visible=c.police.root.visible=false}
     renderer.render(scene,camera)
     for(const [m,opacity] of glass) m.opacity=opacity
-    if(set.cast) set.cast.minase.group.visible=true
+    if(set.cast) set.cast.police.root.visible=true
     return s
   }
   return {scene,set,camera,renderer,render,light}

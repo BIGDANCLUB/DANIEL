@@ -4,7 +4,7 @@ import { finish, contact } from '../highway3d/studio.mjs'
 import { controls } from '../cars3d/rig.js'
 import { wagonRig } from '../wagon3d/rig.mjs'
 import { lamps } from '../merge3d/lights.mjs'
-import { sample, duration, cuts, cues, at, ease } from './timeline.mjs'
+import { ease } from '../aori3d/motion.mjs'
 
 const url=p=>new URL(p,import.meta.url).href
 const load=async p=>finish((await new GLTFLoader().loadAsync(url(p))).scene)
@@ -60,18 +60,17 @@ export async function createSet({actors=true,traffic=true}={}){
   root.add(...queue.map(c=>c.root))
   const cast=actors?await (await import('./cast.mjs')).createActors(root,queue,traffic):null
   const layout=road.getObjectByName('World').userData
-  function pose(seconds,options={}){
-    const s=sample(seconds)
-    s.lamps=wagon.rig.lights({seconds:s.seconds,hazards:true})
-    const finish=at('28',1.92)
-    const offset=-6.6*(1-ease(s.seconds,at('28'),finish))
-    last.root.visible=s.seconds>=at('28')
+  // s: one sample of the film clock (dm008/film/clock.mjs). s.join 0..1 = the last car pulling up.
+  function pose(s){
+    s.lamps=wagon.rig.lights({seconds:s.t,hazards:true})
+    const offset=-6.6*(1-ease(s.join,0,1))
+    last.root.visible=s.join>0
     last.root.position.z=last.z+offset
     last.rig.travel(6.6+offset)
-    cast?.pose(s,options)
+    root.updateMatrixWorld(true)
+    cast?.pose(s)
     root.updateMatrixWorld(true)
     return s
   }
-  pose(0)
-  return {root,road,wagon,kei,queue,last,layout,cast,pose,cuts,cues,duration}
+  return {root,road,wagon,kei,queue,last,layout,cast,pose}
 }

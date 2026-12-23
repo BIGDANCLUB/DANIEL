@@ -1,0 +1,258 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 1.65,
+  "art": "talk1",
+  "caption": "えっ、通れない…",
+  "highlight": "通れない"
+ },
+ {
+  "n": "2",
+  "start": 1.8,
+  "end": 3.43,
+  "art": "note2",
+  "caption": "ここに停めて 30分",
+  "highlight": ""
+ },
+ {
+  "n": "3",
+  "start": 3.47,
+  "end": 4.9,
+  "art": "talk3",
+  "caption": "運転手さん、／いませんか？",
+  "highlight": "いませんか"
+ },
+ {
+  "n": "4",
+  "start": 5.05,
+  "end": 6.38,
+  "art": "note4",
+  "caption": "放置駐車を確認中",
+  "highlight": ""
+ },
+ {
+  "n": "5",
+  "start": 6.42,
+  "end": 8.39,
+  "art": "talk5",
+  "caption": "ちょっと！／何してんの！？",
+  "highlight": "何してんの"
+ },
+ {
+  "n": "6a",
+  "start": 8.46,
+  "end": 9.56,
+  "art": "talk6a",
+  "caption": "運転手さんですか？",
+  "highlight": "運転手さん"
+ },
+ {
+  "n": "6b",
+  "start": 9.63,
+  "end": 11.27,
+  "art": "talk6b",
+  "caption": "ここ、駐車禁止ですよ",
+  "highlight": "駐車禁止"
+ },
+ {
+  "n": "7",
+  "start": 11.34,
+  "end": 13.35,
+  "art": "talk7",
+  "caption": "子供の迎え／なんだけど！？",
+  "highlight": "迎え"
+ },
+ {
+  "n": "8",
+  "start": 13.42,
+  "end": 14.89,
+  "art": "talk8",
+  "caption": "うわぁーん！",
+  "highlight": ""
+ },
+ {
+  "n": "9",
+  "start": 14.96,
+  "end": 16.61,
+  "art": "talk9",
+  "caption": "ほら！／泣いちゃったじゃん！",
+  "highlight": "泣いちゃった"
+ },
+ {
+  "n": "10",
+  "start": 16.68,
+  "end": 18.59,
+  "art": "talk10",
+  "caption": "後ろの車が、／通れないんです",
+  "highlight": "通れない"
+ },
+ {
+  "n": "11",
+  "start": 18.66,
+  "end": 20.72,
+  "art": "talk11",
+  "caption": "すみません、／通りたくて…",
+  "highlight": "通りたくて"
+ },
+ {
+  "n": "12",
+  "start": 20.79,
+  "end": 22.51,
+  "art": "talk12",
+  "caption": "ちょっとくらい／待てないの！？",
+  "highlight": "待てない"
+ },
+ {
+  "n": "13",
+  "start": 22.58,
+  "end": 24.19,
+  "art": "talk13",
+  "caption": "先に、／お車の移動を",
+  "highlight": "お車の移動"
+ },
+ {
+  "n": "14a",
+  "start": 24.26,
+  "end": 25.91,
+  "art": "talk14a",
+  "caption": "まだ30分よ！",
+  "highlight": "30分"
+ },
+ {
+  "n": "14b",
+  "start": 25.98,
+  "end": 27.93,
+  "art": "talk14b",
+  "caption": "ママ友と／話してただけ！",
+  "highlight": "ママ友"
+ },
+ {
+  "n": "15",
+  "start": 28.0,
+  "end": 29.71,
+  "art": "talk15",
+  "caption": "おしゃべりだったんだ…",
+  "highlight": "おしゃべり"
+ },
+ {
+  "n": "16",
+  "start": 29.78,
+  "end": 31.12,
+  "art": "talk16",
+  "caption": "送迎用、／空いてますよ",
+  "highlight": "空いてます"
+ },
+ {
+  "n": "17",
+  "start": 31.19,
+  "end": 33.28,
+  "art": "talk17",
+  "caption": "遠いの！／歩けっての！？",
+  "highlight": "歩けっての"
+ },
+ {
+  "n": "17",
+  "start": 31.24,
+  "end": 33.25,
+  "art": "note17",
+  "caption": "門のすぐ横",
+  "highlight": ""
+ },
+ {
+  "n": "18",
+  "start": 33.35,
+  "end": 34.87,
+  "art": "talk18",
+  "caption": "うわぁぁーん！",
+  "highlight": ""
+ },
+ {
+  "n": "19",
+  "start": 34.94,
+  "end": 37.23,
+  "art": "talk19",
+  "caption": "子供の迎えも／許されないわけ！？",
+  "highlight": "許されない"
+ },
+ {
+  "n": "20",
+  "start": 37.3,
+  "end": 38.58,
+  "art": "talk20",
+  "caption": "お車を、／移してください",
+  "highlight": "移して"
+ },
+ {
+  "n": "21",
+  "start": 38.65,
+  "end": 40.74,
+  "art": "talk21",
+  "caption": "だから／少子化が進むんでしょ！",
+  "highlight": "少子化"
+ },
+ {
+  "n": "22",
+  "start": 40.81,
+  "end": 42.5,
+  "art": "talk22",
+  "caption": "しょ、少子化…？",
+  "highlight": "少子化"
+ },
+ {
+  "n": "23",
+  "start": 42.57,
+  "end": 44.68,
+  "art": "talk23",
+  "caption": "あんた、／子育ての敵よ！",
+  "highlight": "子育ての敵"
+ },
+ {
+  "n": "24",
+  "start": 44.75,
+  "end": 46.37,
+  "art": "talk24",
+  "caption": "うわぁぁーん！！",
+  "highlight": ""
+ },
+ {
+  "n": "25",
+  "start": 46.44,
+  "end": 48.02,
+  "art": "talk25",
+  "caption": "あの、お子さんが…",
+  "highlight": "お子さん"
+ },
+ {
+  "n": "26",
+  "start": 48.09,
+  "end": 49.65,
+  "art": "talk26",
+  "caption": "あんたが／泣かせたんでしょ！",
+  "highlight": "泣かせた"
+ },
+ {
+  "n": "27",
+  "start": 49.72,
+  "end": 51.91,
+  "art": "talk27",
+  "caption": "声、／いちばん大きいの…",
+  "highlight": "いちばん"
+ },
+ {
+  "n": "28",
+  "start": 51.98,
+  "end": 53.01,
+  "art": "talk28",
+  "caption": "聞いてんの！？",
+  "highlight": "聞いてんの"
+ },
+ {
+  "n": "28",
+  "start": 52.52,
+  "end": 53.83,
+  "art": "result",
+  "caption": "話は、終わらない…",
+  "highlight": ""
+ }
+]

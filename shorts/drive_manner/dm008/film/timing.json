@@ -1,0 +1,338 @@
+[
+ {
+  "n": "1",
+  "who": "minase",
+  "file": "lines/01_minase.wav",
+  "text": "えっ、通れない…",
+  "start": 0.2,
+  "end": 1.62,
+  "trim10ms": [
+   2,
+   144
+  ]
+ },
+ {
+  "n": "3",
+  "who": "police",
+  "file": "lines/03_police.wav",
+  "text": "運転手さん、いませんか？",
+  "start": 3.47,
+  "end": 4.87,
+  "trim10ms": [
+   6,
+   146
+  ]
+ },
+ {
+  "n": "5",
+  "who": "kirara",
+  "file": "lines/05_kirara.wav",
+  "text": "ちょっと！何してんの！？",
+  "start": 6.42,
+  "end": 8.36,
+  "trim10ms": [
+   2,
+   196
+  ]
+ },
+ {
+  "n": "6a",
+  "who": "police",
+  "file": "lines/06a_police.wav",
+  "text": "運転手さんですか？",
+  "start": 8.46,
+  "end": 9.53,
+  "trim10ms": [
+   6,
+   113
+  ]
+ },
+ {
+  "n": "6b",
+  "who": "police",
+  "file": "lines/06b_police.wav",
+  "text": "ここ、駐車禁止ですよ",
+  "start": 9.63,
+  "end": 11.24,
+  "trim10ms": [
+   2,
+   163
+  ]
+ },
+ {
+  "n": "7",
+  "who": "kirara",
+  "file": "lines/07_kirara.wav",
+  "text": "子供の迎えなんだけど！？",
+  "start": 11.34,
+  "end": 13.32,
+  "trim10ms": [
+   0,
+   198
+  ]
+ },
+ {
+  "n": "8",
+  "who": "child",
+  "file": "lines/08_child.wav",
+  "text": "うわぁーん！",
+  "start": 13.42,
+  "end": 14.86,
+  "trim10ms": [
+   1,
+   145
+  ]
+ },
+ {
+  "n": "9",
+  "who": "kirara",
+  "file": "lines/09_kirara.wav",
+  "text": "ほら！泣いちゃったじゃん！",
+  "start": 14.96,
+  "end": 16.58,
+  "trim10ms": [
+   1,
+   163
+  ]
+ },
+ {
+  "n": "10",
+  "who": "police",
+  "file": "lines/10_police.wav",
+  "text": "後ろの車が、通れないんです",
+  "start": 16.68,
+  "end": 18.56,
+  "trim10ms": [
+   6,
+   194
+  ]
+ },
+ {
+  "n": "11",
+  "who": "minase",
+  "file": "lines/11_minase.wav",
+  "text": "すみません、通りたくて…",
+  "start": 18.66,
+  "end": 20.69,
+  "trim10ms": [
+   1,
+   204
+  ]
+ },
+ {
+  "n": "12",
+  "who": "kirara",
+  "file": "lines/12_kirara.wav",
+  "text": "ちょっとくらい待てないの！？",
+  "start": 20.79,
+  "end": 22.48,
+  "trim10ms": [
+   5,
+   174
+  ]
+ },
+ {
+  "n": "13",
+  "who": "police",
+  "file": "lines/13_police.wav",
+  "text": "先に、お車の移動を",
+  "start": 22.58,
+  "end": 24.16,
+  "trim10ms": [
+   5,
+   163
+  ]
+ },
+ {
+  "n": "14a",
+  "who": "kirara",
+  "file": "lines/14a_kirara.wav",
+  "text": "まだ30分よ！",
+  "start": 24.26,
+  "end": 25.88,
+  "trim10ms": [
+   5,
+   167
+  ]
+ },
+ {
+  "n": "14b",
+  "who": "kirara",
+  "file": "lines/14b_kirara.wav",
+  "text": "ママ友と話してただけ！",
+  "start": 25.98,
+  "end": 27.9,
+  "trim10ms": [
+   6,
+   198
+  ]
+ },
+ {
+  "n": "15",
+  "who": "minase",
+  "file": "lines/15_minase.wav",
+  "text": "おしゃべりだったんだ…",
+  "start": 28.0,
+  "end": 29.68,
+  "trim10ms": [
+   4,
+   172
+  ]
+ },
+ {
+  "n": "16",
+  "who": "police",
+  "file": "lines/16_police.wav",
+  "text": "送迎用、空いてますよ",
+  "start": 29.78,
+  "end": 31.09,
+  "trim10ms": [
+   6,
+   137
+  ]
+ },
+ {
+  "n": "17",
+  "who": "kirara",
+  "file": "lines/17_kirara.wav",
+  "text": "遠いの！歩けっての！？",
+  "start": 31.19,
+  "end": 33.25,
+  "trim10ms": [
+   2,
+   208
+  ]
+ },
+ {
+  "n": "18",
+  "who": "child",
+  "file": "lines/18_child.wav",
+  "text": "うわぁぁーん！",
+  "start": 33.35,
+  "end": 34.84,
+  "trim10ms": [
+   1,
+   150
+  ]
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "file": "lines/19_kirara.wav",
+  "text": "子供の迎えも許されないわけ！？",
+  "start": 34.94,
+  "end": 37.2,
+  "trim10ms": [
+   2,
+   228
+  ]
+ },
+ {
+  "n": "20",
+  "who": "police",
+  "file": "lines/20_police.wav",
+  "text": "お車を、移してください",
+  "start": 37.3,
+  "end": 38.55,
+  "trim10ms": [
+   5,
+   130
+  ]
+ },
+ {
+  "n": "21",
+  "who": "kirara",
+  "file": "lines/21_kirara.wav",
+  "text": "だから少子化が進むんでしょ！",
+  "start": 38.65,
+  "end": 40.71,
+  "trim10ms": [
+   6,
+   212
+  ]
+ },
+ {
+  "n": "22",
+  "who": "police",
+  "file": "lines/22_police.wav",
+  "text": "しょ、少子化…？",
+  "start": 40.81,
+  "end": 42.47,
+  "trim10ms": [
+   5,
+   171
+  ]
+ },
+ {
+  "n": "23",
+  "who": "kirara",
+  "file": "lines/23_kirara.wav",
+  "text": "あんた、子育ての敵よ！",
+  "start": 42.57,
+  "end": 44.65,
+  "trim10ms": [
+   0,
+   208
+  ]
+ },
+ {
+  "n": "24",
+  "who": "child",
+  "file": "lines/24_child.wav",
+  "text": "うわぁぁーん！！",
+  "start": 44.75,
+  "end": 46.34,
+  "trim10ms": [
+   1,
+   160
+  ]
+ },
+ {
+  "n": "25",
+  "who": "police",
+  "file": "lines/25_police.wav",
+  "text": "あの、お子さんが…",
+  "start": 46.44,
+  "end": 47.99,
+  "trim10ms": [
+   2,
+   157
+  ]
+ },
+ {
+  "n": "26",
+  "who": "kirara",
+  "file": "lines/26_kirara.wav",
+  "text": "あんたが泣かせたんでしょ！",
+  "start": 48.09,
+  "end": 49.62,
+  "trim10ms": [
+   5,
+   158
+  ]
+ },
+ {
+  "n": "27",
+  "who": "minase",
+  "file": "lines/27_minase.wav",
+  "text": "声、いちばん大きいの…",
+  "start": 49.72,
+  "end": 51.88,
+  "trim10ms": [
+   0,
+   216
+  ]
+ },
+ {
+  "n": "28",
+  "who": "kirara",
+  "file": "lines/28_kirara.wav",
+  "text": "聞いてんの！？",
+  "start": 51.98,
+  "end": 52.98,
+  "trim10ms": [
+   6,
+   106
+  ]
+ }
+]

@@ -20,6 +20,7 @@
 7. 本番: 地図と文字を別々に描き、あとで重ねる。文字・絵・声だけの直しなら、地図は描き直さなくてよい
    - 地図: `LAYER=3d JPG=94 SUB=3 SHUTTER=0.006 FIRST=4 PART=0/3 node render.mjs frames 0 55.4 60 <地図>`（PART=0/3, 1/3, 2/3 を同時に。途中で止まっても同じ命令で続きから）
    - 文字: `LAYER=ui node render.mjs frames 0 55.4 60 <文字>`
+   - 音: `voice.py` → `mix.py` → `sh ../voice/master.sh`（最後を忘れると古い音のままになり、動画が途中で切れる）
    - 合成: `sh compose.sh <地図> <文字> ../voice/out/full_n.wav <出力.mp4>`
 - 冒頭の日本地図は `japan_map.py` が npm の `jpn-atlas` から `web/japan.js` を作る
 - 遮断機は電車がいる間だけ下りる（`main.js` の `gates`）

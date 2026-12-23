@@ -82,7 +82,7 @@ def gate():
     for s in [-1,1]:
         x=s*1.39
         box("Cement",x,.226,0,.423,.452,.454,.027)
-        box("Plaster",x,1.29,0,.338,2.58,.368,.026,c="ffd47a")
+        box("Plaster",x,1.148,0,.338,2.296,.368,.026,c="ffd47a")
         box("Paint",x,2.27,0,.388,.093,.44,.022,c=coral)
         for y in [.48,.59]:
             box("Paint",x,y,0,.35,.051,.38,.009,c=teal)

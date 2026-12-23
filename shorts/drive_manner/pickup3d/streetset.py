@@ -109,7 +109,8 @@ def bay_lines():
                 # Reserved-bay roundel facing arriving cars.
                 cyl("Paint",0,.003,.535,.49,.004,48,c="337576")
                 torus("White",0,.006,.535,.453,.014,48,5)
-                parking_p(0,.536,.008,.63)
+                with pose((0,0,.536),ry(pi)):
+                    parking_p(0,0,.014,.63)
         for s in [-1,1]:
             z=10+2.24*s
             cyl("Zinc",5.24,H+.37,z,.053,.74,18)
@@ -192,6 +193,50 @@ def houses():
                 for y in np.arange(1.5,h-1,3):
                     for a in [-3,0,3]:
                         box("Tint",x-s*4.33,y,z+a,.07,1.38,1.9)
+                        box("Rail",x-s*4.398,y,z+a,.16,1.415,.043)
+                        for dy in [-.704,.704]:
+                            box("Rail",x-s*4.385,y+dy,z+a,.24,.045,2.11)
+                        if i%2==0:
+                            box("Plaster",x-s*4.796,y-.28,z+a,.11,.711,2.35,c="cfb89b")
+                            box("Metal",x-s*4.52,y-.704,z+a,.76,.145,2.45,c="efe6d5")
+            # Carry the street past the detailed plots. Break up the horizon in long lenses.
+            for k in range(9):
+                for direction in [-1,1]:
+                    z=(76+9.31*k)*direction
+                    x=s*rng.uniform(8.9,10)
+                    h=rng.uniform(4.88,9.6)
+                    box("Plaster",x,h*.5,z,8.87,h,8.88,c=rng.choice(["ccb89c","e2dcd3","b8bfc1"]))
+                    box("Cement",x,h,z,9.66,.29,9.2)
+                    for yy in np.arange(1.64,h-.5,3):
+                        for dz in [-2.2,1.5]:
+                            box("Tint",x-4.45*s,yy,z+dz,.088,1.55,2.46)
+                    if k%2==0:
+                        tree(s*4.8,H,z,5.4,547+k,.7,True)
+            for i in range(5):
+                h=rng.uniform(9,22)
+                box("Sidewalk",i*8-16,h*.5,135*s,10,h,10,c=.92)
+    with node("SouthCourt"):
+        box("Cement",10.25,.036,-15.68,10.5,.14,5.68)
+        box("Block",5.16,.61,-15.68,.19,1.02,5.68)
+        box("Cement",5.16,1.152,-15.68,.229,.064,5.69)
+        hedge(5.87,H,-15.68,.56,5.17,1.51,845)
+        tree(8.23,H,-15.16,6.02,811,.91)
+        for dx in [11,12,13]:
+            with pose((dx,H,-16)):
+                box("Metal",0,.795,0,.95,1.59,1.25,c="ced1cf")
+                box("Grate",0,.48,.63,.84,.721,.041)
+                box("Zinc",0,1.6,0,1,.053,1.34)
+    with node("WestVerge"):
+        # Garden opposite the gate. Keep the view down the channel clear.
+        for z in [-3.89,3.91]:
+            box("Block",-3.802,.281,z,1.21,.36,2.91,.02)
+            box("Trim",-3.802,.46,z,1.087,.02,2.78)
+            hedge(-3.8,.453,z,.7,2.4,.664,727+int(z))
+        for z in [-2.02,0,2.02]:
+            cyl("Metal",-2.107,.461,z,.059,.698,14,c="666557")
+            cyl("White",-2.107,.765,z,.061,.053,14)
+            cyl("Caution",-2.107,.698,z,.061,.038,14)
+            ell("Grate",-2.107,.811,z,.059,.024,.059,14,4)
     glazing()
     with node("Lines"):
         # Stay above the west pavement. No overhead cables crossing the action.

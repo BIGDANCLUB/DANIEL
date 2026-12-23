@@ -38,15 +38,15 @@ def mom(a):
         elif ob.type == "MESH" and ob.name.startswith(("neck", "hand")):
             ob.data.materials[0] = material(skin)
     h = a["head"]
-    hair = SPECS[Y]["hair"]
+    hair = "493036"  # 第1〜2章の母と同じこげ茶（sets.mother）
     for ob in h.children:
         if ob.name.startswith("head"):
             ob.hide_render = True
-        if ob.name.startswith(("hair", "bun", "gathered")):
+        if ob.name.startswith(("hair", "bun")):
             ob.data.materials[0] = material(hair)
     p = link("母", h, (0, -0.139, 0.651))
     p.scale = (0.86, 1, 1.07)
-    spec = dict(SPECS[Y], skin=skin, haircut="long")
+    spec = dict(SPECS[Y], skin=skin, hair=hair, haircut="long")
     a["spec"] = json.dumps(spec)
     a["style"] = "C"
     _sculpt(a, p, spec)

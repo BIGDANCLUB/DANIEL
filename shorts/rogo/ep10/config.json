@@ -1,0 +1,67 @@
+{
+  "title": "帰りの寝台券が、ない",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voices": {
+    "N": {
+      "id": 11,
+      "speed": 1.0,
+      "pitch": 0.0,
+      "name": "玄野武宏（ノーマル）",
+      "gemini": "Rasalgethi",
+      "style": "# AUDIO PROFILE\n55歳前後の日本人男性ナレーター。温かく穏やかで、少し渋みのある声。\n## THE SCENE\n老夫婦の日常の物語を、YouTube の朗読漫画として語っている。\n### DIRECTOR'S NOTES\n素朴で乾いた語り口。肩の力を抜いて淡々と。重々しくしない。語尾を落としすぎず、すっきり収める。読点での間は短く、よどみなく。"
+    },
+    "正治": {
+      "gemini": "Umbriel",
+      "name": "正治（夫・68・元高校の地理の先生）",
+      "style": "# AUDIO PROFILE\n68歳の日本人男性。元・高校の地理の先生。鉄道と時刻表が大好きで、好きな話になると少年のように声がはずむ。ふだんはおだやか。\n### DIRECTOR'S NOTES\n落ちついた低めの声。うれしいときは弾むように、気まずいときは小さく、ぼそっと。"
+    },
+    "美代子": {
+      "gemini": "Aoede",
+      "name": "美代子（妻・65・元和菓子屋の店員）",
+      "style": "# AUDIO PROFILE\n65歳の日本人女性。駅前の和菓子屋で30年。しっかり者で、帳面づけが得意。夫にはあきれつつも、やさしい。\n### DIRECTOR'S NOTES\n自然に、温かく。少しからかうような明るさ。"
+    },
+    "駅員": {
+      "gemini": "Puck",
+      "name": "駅の窓口の駅員（30代男性）",
+      "style": "# AUDIO PROFILE\n30代の日本人男性の駅員。ていねいで、申しわけなさそうに話す。"
+    },
+    "運転手": {
+      "gemini": "Charon",
+      "name": "タクシーの運転手（60代男性）",
+      "style": "# AUDIO PROFILE\n60代の日本人男性。地元のタクシー運転手。人なつこく、のんびり話す。"
+    },
+    "おかみ": {
+      "gemini": "Leda",
+      "name": "旅館のおかみ（50代女性）",
+      "style": "# AUDIO PROFILE\n50代の日本人女性。温泉旅館のおかみ。おだやかで、やさしく、ていねい。"
+    }
+  },
+  "gap": 0.35,
+  "gap_cut": 0.9,
+  "xfade": 0.5,
+  "bgm_plan": [
+    {
+      "file": "hi_heartwarming1.mp3",
+      "from": null
+    },
+    {
+      "file": "hi_piano_free.mp3",
+      "from": "謎の答え"
+    }
+  ],
+  "bgm_rel_db": -16.5,
+  "bgm_xfade": 3.0,
+  "engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "tts_batch": 24,
+  "tts_common": "日本語の朗読。若干速めのテンポ（1秒に約4.5文字）で、間延びしないこと。",
+  "pan": true,
+  "clips": true,
+  "pan_scale": 1.16,
+  "zoom_amount": 0.14,
+  "face_box": 1.5
+}

@@ -6,7 +6,7 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); cry = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kirara": .120, "police": .108, "minase": .110}; UP = {"05": 1.05, "19": 1.08, "23": 1.08, "26": 1.12, "28": 1.08, "15": 1.02, "27": 1.18}
+LV = {"kirara": .120, "police": .108, "minase": .110}; UP = {"01": 1.06, "05": 1.10, "07": 1.06, "09": 1.05, "12": 1.10, "14a": 1.12, "14b": .90, "15": .95, "17": 1.05, "19": 1.14, "21": 1.12, "22": 1.05, "23": 1.14, "25": .95, "26": 1.22, "27": 1.10, "28": 1.14}
 PAN = {"kirara": -.10, "police": .10, "minase": 0}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
@@ -30,7 +30,7 @@ b = (bed * (1 - .8 * inside) + low * .8 * inside) * (.060 - .022 * duck) * np.cl
 cry[-n:] += b[:, None] * [1.05, .95]
 for l in peaks:
     x = raw("../audio/" + l["file"]); lo, hi = l["trim10ms"]; x = x[lo * 240:hi * 240].copy(); k = 240; x[:k] *= np.linspace(0, 1, k); r = round(.42 * R); x[-r:] *= np.linspace(1, .12, r)
-    a = round(l["start"] * R); cry[a:a + len(x)] += (x / level(x) * .078)[:, None]
+    a = round(l["start"] * R); x = .7 * x + .3 * np.convolve(x, np.hanning(9)[1:-1] / 4, "same"); cry[a:a + len(x)] += (x / level(x) * .072)[:, None]  # 高い音を少しやわらげる
 # 環境音
 def air(rate): c = int(rate * D) + 3; return np.interp(t * rate, np.arange(c), rng.normal(size=c))
 amb = np.stack([.0135 * air(260) + .0085 * air(1100) + .0034 * air(4200) for _ in range(2)], 1)

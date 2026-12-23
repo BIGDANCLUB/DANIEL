@@ -4,10 +4,11 @@
   "who": "minase",
   "voice": "Leda",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "えっ、通れない…",
+  "text": "えっ！？通れない…",
   "tone": "困って、独り言",
   "file": "lines/01_minase.wav",
-  "sec": 1.44
+  "sec": 1.25,
+  "take": "01_minase_bf0o"
  },
  {
   "n": "03",
@@ -17,7 +18,8 @@
   "text": "運転手さん、いませんか？",
   "tone": "まわりに呼びかける、落ち着いた声",
   "file": "lines/03_police.wav",
-  "sec": 1.5
+  "sec": 1.761,
+  "take": "03_police_ao"
  },
  {
   "n": "05",
@@ -27,17 +29,19 @@
   "text": "ちょっと！何してんの！？",
   "tone": "走ってきて、けんか腰で大声",
   "file": "lines/05_kirara.wav",
-  "sec": 1.98
+  "sec": 2.062,
+  "take": "05_kirara_ao"
  },
  {
   "n": "06a",
   "who": "police",
   "voice": "Schedar",
   "model": "gemini-2.5-pro-preview-tts",
-  "text": "運転手さんですか？",
+  "text": "あっ、運転手さんですか？",
   "tone": "ていねいに確認",
   "file": "lines/06a_police.wav",
-  "sec": 1.18
+  "sec": 1.41,
+  "take": "06a_police_b"
  },
  {
   "n": "06b",
@@ -47,7 +51,8 @@
   "text": "ここ、駐車禁止ですよ",
   "tone": "落ち着いて、きっぱり",
   "file": "lines/06b_police.wav",
-  "sec": 1.67
+  "sec": 1.45,
+  "take": "06b_police_bf0"
  },
  {
   "n": "07",
@@ -57,7 +62,8 @@
   "text": "子供の迎えなんだけど！？",
   "tone": "逆ギレ、語尾を上げて",
   "file": "lines/07_kirara.wav",
-  "sec": 2.01
+  "sec": 1.9,
+  "take": "07_kirara_ao"
  },
  {
   "n": "08",
@@ -67,7 +73,7 @@
   "text": "うわぁーん！",
   "tone": "泣き声",
   "file": "lines/08_child.wav",
-  "sec": 1.45
+  "sec": 1.534
  },
  {
   "n": "09",
@@ -77,7 +83,8 @@
   "text": "ほら！泣いちゃったじゃん！",
   "tone": "相手のせいにして責める",
   "file": "lines/09_kirara.wav",
-  "sec": 1.66
+  "sec": 1.43,
+  "take": "09_kirara_ao"
  },
  {
   "n": "10",
@@ -87,7 +94,8 @@
   "text": "後ろの車が、通れないんです",
   "tone": "ていねいに説明",
   "file": "lines/10_police.wav",
-  "sec": 1.98
+  "sec": 1.87,
+  "take": "10_police_b"
  },
  {
   "n": "11",
@@ -97,7 +105,8 @@
   "text": "すみません、通りたくて…",
   "tone": "遠慮がちに、小さな声",
   "file": "lines/11_minase.wav",
-  "sec": 2.04
+  "sec": 1.953,
+  "take": "11_minase_s2"
  },
  {
   "n": "12",
@@ -107,7 +116,8 @@
   "text": "ちょっとくらい待てないの！？",
   "tone": "いらいらして怒鳴る",
   "file": "lines/12_kirara.wav",
-  "sec": 1.78
+  "sec": 1.77,
+  "take": "12_kirara_ao"
  },
  {
   "n": "13",
@@ -117,7 +127,8 @@
   "text": "先に、お車の移動を",
   "tone": "落ち着いて促す",
   "file": "lines/13_police.wav",
-  "sec": 1.67
+  "sec": 1.59,
+  "take": "13_police_now"
  },
  {
   "n": "14a",
@@ -127,7 +138,8 @@
   "text": "まだ30分よ！",
   "tone": "勢いよく言い返す",
   "file": "lines/14a_kirara.wav",
-  "sec": 1.7
+  "sec": 1.456,
+  "take": "14a_kirara_ao"
  },
  {
   "n": "14b",
@@ -137,7 +149,8 @@
   "text": "ママ友と話してただけ！",
   "tone": "少し目をそらして、ふてくされて",
   "file": "lines/14b_kirara.wav",
-  "sec": 2.0
+  "sec": 2.063,
+  "take": "14b_kirara_ao"
  },
  {
   "n": "15",
@@ -147,7 +160,8 @@
   "text": "おしゃべりだったんだ…",
   "tone": "あきれて、小さくつぶやく",
   "file": "lines/15_minase.wav",
-  "sec": 1.72
+  "sec": 1.51,
+  "take": "15_minase_s1"
  },
  {
   "n": "16",
@@ -157,7 +171,8 @@
   "text": "送迎用、空いてますよ",
   "tone": "親切に教える",
   "file": "lines/16_police.wav",
-  "sec": 1.42
+  "sec": 1.3,
+  "take": "16_police_now"
  },
  {
   "n": "17",
@@ -167,7 +182,8 @@
   "text": "遠いの！歩けっての！？",
   "tone": "大げさに怒る",
   "file": "lines/17_kirara.wav",
-  "sec": 2.1
+  "sec": 1.94,
+  "take": "17_kirara_ao"
  },
  {
   "n": "18",
@@ -177,7 +193,7 @@
   "text": "うわぁぁーん！",
   "tone": "泣き声",
   "file": "lines/18_child.wav",
-  "sec": 1.5
+  "sec": 1.534
  },
  {
   "n": "19",
@@ -187,7 +203,8 @@
   "text": "子供の迎えも許されないわけ！？",
   "tone": "悲劇のヒロインのように、大声でわめく",
   "file": "lines/19_kirara.wav",
-  "sec": 2.3
+  "sec": 2.366,
+  "take": "19_kirara_ao"
  },
  {
   "n": "20",
@@ -197,7 +214,8 @@
   "text": "お車を、移してください",
   "tone": "困りながら、ていねいに",
   "file": "lines/20_police.wav",
-  "sec": 1.34
+  "sec": 1.63,
+  "take": "20_police_ao"
  },
  {
   "n": "21",
@@ -207,7 +225,8 @@
   "text": "だから少子化が進むんでしょ！",
   "tone": "まくしたてる、早口",
   "file": "lines/21_kirara.wav",
-  "sec": 2.12
+  "sec": 2.112,
+  "take": "21_kirara_ao"
  },
  {
   "n": "22",
@@ -217,7 +236,8 @@
   "text": "しょ、少子化…？",
   "tone": "意外すぎて、ぽかんと",
   "file": "lines/22_police.wav",
-  "sec": 1.76
+  "sec": 1.656,
+  "take": "22_police_ao"
  },
  {
   "n": "23",
@@ -227,7 +247,8 @@
   "text": "あんた、子育ての敵よ！",
   "tone": "びしっと決めつける",
   "file": "lines/23_kirara.wav",
-  "sec": 2.11
+  "sec": 1.99,
+  "take": "23_kirara_ao"
  },
  {
   "n": "24",
@@ -237,7 +258,7 @@
   "text": "うわぁぁーん！！",
   "tone": "泣き声",
   "file": "lines/24_child.wav",
-  "sec": 1.6
+  "sec": 1.488
  },
  {
   "n": "25",
@@ -247,7 +268,8 @@
   "text": "あの、お子さんが…",
   "tone": "心配して、声を落として",
   "file": "lines/25_police.wav",
-  "sec": 1.58
+  "sec": 1.49,
+  "take": "25_police_now"
  },
  {
   "n": "26",
@@ -257,7 +279,8 @@
   "text": "あんたが泣かせたんでしょ！",
   "tone": "いちばん大きな声で怒鳴る",
   "file": "lines/26_kirara.wav",
-  "sec": 1.62
+  "sec": 1.959,
+  "take": "26_kirara_co"
  },
  {
   "n": "27",
@@ -267,7 +290,8 @@
   "text": "声、いちばん大きいの…",
   "tone": "ため息まじり、あきれて",
   "file": "lines/27_minase.wav",
-  "sec": 2.16
+  "sec": 2.11,
+  "take": "27_minase_s1"
  },
  {
   "n": "28",
@@ -277,6 +301,7 @@
   "text": "聞いてんの！？",
   "tone": "かん高く怒鳴る",
   "file": "lines/28_kirara.wav",
-  "sec": 1.12
+  "sec": 1.06,
+  "take": "28_kirara_ao"
  }
 ]

@@ -101,7 +101,7 @@ export async function createActors(root,queue){
     if(id==='5'){const p=E(s.cueU,0,.80);x=5.55-1.95*p;z=-1.02+.17*p;yaw=-1.42*(1-E(s.cueU,.52,.86));walk=1-E(s.cueU,.66,.84);dist=1.95*p}
     g.position.set(x,.004,z);g.rotation.y=yaw
     const loud=s.voice.who==='kirara'?s.voice.amp:0,shake=loud*sin(t*17)
-    let take='Rant',a=.3,beat=0,high=0,right='back',torso=[.03*loud,0,0],head=[.02+.05*loud*sin(t*12),.03*sin(t*4),.03*sin(t*5.3)],neck=[.02,0,0]
+    let take='Rant',a=.3,beat=0,high=0,right='back',torso=[.055*loud,.02*loud*sin(t*9),0],head=[.02+.085*loud*sin(t*12),.03*sin(t*4),.03*sin(t*5.3)],neck=[.02,0,0]
     const face={angry:.93,blink:blinks(t,2.9,.3),lookLeft:0,lookRight:0,lookUp:0,lookDown:0,happy:0,rant:0}
     const jab=(w0,w1)=>{take='Point';a=w0+(w1-w0)*u;right='take'}
     if(id==='6a'){head[0]+=.20*pulse(u,.25,.85,.2);face.blink=pulse(u,.3,.7,.12)}
@@ -118,7 +118,7 @@ export async function createActors(root,queue){
     if(id==='26'){torso[0]+=.07;head[0]+=.05;head[2]+=.05*sin(t*11)}
     if(id==='28'){torso[0]+=.05;head[2]+=.06*sin(t*10);if(name!=='angry'){right='open';beat=t*1.8}}
     if(['10','13','16','20','22','25'].includes(id)){head[2]+=.05;head[0]-=.04;torso[1]+=.05*sin(t*2)}
-    head[1]+=.02*shake
+    head[1]+=.045*shake
     const sob=cry,kick=id==='24'?1:.10*cry
     k.pose({take,t:a,face,torso,head,neck,right,beat,high,seconds:t,sob,kick,grip:id==='18'?1:.3*cry,startle:id==='8'?pulse(u,0,.45,.1):0})
     if(walk>0){ // 早足。腕と子はそのまま、足だけ

@@ -170,7 +170,7 @@
   {
     "n": "21",
     "start": 39.82,
-    "end": 41.328,
+    "end": 41.708,
     "art": "talk21",
     "caption": "えっ、12キロ！？",
     "highlight": "12キロ"
@@ -178,47 +178,47 @@
   {
     "n": "21",
     "start": 39.82,
-    "end": 41.36,
+    "end": 41.74,
     "art": "note21",
     "caption": "次の出口まで12km",
     "highlight": ""
   },
   {
     "n": "22",
-    "start": 41.44,
-    "end": 43.058,
+    "start": 41.82,
+    "end": 43.438,
     "art": "talk22",
     "caption": "やっと出られた〜",
     "highlight": "出られた"
   },
   {
     "n": "23",
-    "start": 43.17,
-    "end": 44.698,
+    "start": 43.55,
+    "end": 45.078,
     "art": "talk23",
     "caption": "店、見えてんのに…",
     "highlight": "店"
   },
   {
     "n": "24",
-    "start": 44.81,
-    "end": 47.27,
+    "start": 45.19,
+    "end": 47.65,
     "art": "talk24",
     "caption": "予約、もう時間だ…",
     "highlight": "もう時間"
   },
   {
     "n": "25",
-    "start": 47.4,
-    "end": 49.856,
+    "start": 47.78,
+    "end": 50.236,
     "art": "talk25",
     "caption": "並んどきゃよかった…",
     "highlight": "並んどきゃ"
   },
   {
     "n": "25",
-    "start": 47.4,
-    "end": 49.856,
+    "start": 47.78,
+    "end": 50.236,
     "art": "result",
     "caption": "並ばず出口を通過 → 次の出口まで12km",
     "highlight": ""

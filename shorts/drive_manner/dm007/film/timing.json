@@ -300,11 +300,11 @@
     "file": "lines/21_kanamori.wav",
     "text": "えっ、12キロ！？",
     "start": 39.82,
-    "end": 41.3,
-    "rawSeconds": 1.54,
+    "end": 41.68,
+    "rawSeconds": 1.968667,
     "trim10ms": [
       5,
-      153
+      191
     ]
   },
   {
@@ -313,8 +313,8 @@
     "who": "minase",
     "file": "lines/22_minase.wav",
     "text": "やっと出られた〜",
-    "start": 41.44,
-    "end": 43.03,
+    "start": 41.82,
+    "end": 43.41,
     "rawSeconds": 1.69,
     "trim10ms": [
       6,
@@ -327,8 +327,8 @@
     "who": "kanamori",
     "file": "lines/23_kanamori.wav",
     "text": "店、見えてんのに…",
-    "start": 43.17,
-    "end": 44.67,
+    "start": 43.55,
+    "end": 45.05,
     "rawSeconds": 1.52,
     "trim10ms": [
       0,
@@ -341,8 +341,8 @@
     "who": "kanamori",
     "file": "lines/24_kanamori.wav",
     "text": "予約、もう時間だ…",
-    "start": 44.81,
-    "end": 47.26,
+    "start": 45.19,
+    "end": 47.64,
     "rawSeconds": 2.4785,
     "trim10ms": [
       2,
@@ -355,8 +355,8 @@
     "who": "kanamori",
     "file": "lines/25_kanamori.wav",
     "text": "並んどきゃよかった…",
-    "start": 47.4,
-    "end": 49.74,
+    "start": 47.78,
+    "end": 50.12,
     "rawSeconds": 2.4,
     "trim10ms": [
       6,

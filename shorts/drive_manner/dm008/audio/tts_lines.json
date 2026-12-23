@@ -1,0 +1,172 @@
+{
+ "model": "gemini-2.5-pro-preview-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼下がりの住宅地、保育園の前。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。",
+ "voices": {
+  "minase": {
+   "gemini": "Leda",
+   "style": "# AUDIO PROFILE\n19歳の日本人女子大生。アニメのヒロインを演じる声優のような、高めで澄んだ、かわいい声。まっすぐで正義感がある。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  },
+  "kirara": {
+   "gemini": "Zephyr",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  }
+ },
+ "lines": [
+  {
+   "who": "minase",
+   "say": "えっ、通れない…",
+   "tone": "困って、独り言",
+   "out": "lines/01_minase.wav"
+  },
+  {
+   "who": "police",
+   "say": "運転手さん、いませんか？",
+   "tone": "まわりに呼びかける、落ち着いた声",
+   "out": "lines/03_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "ちょっと！何してんの！？",
+   "tone": "走ってきて、けんか腰で大声",
+   "out": "lines/05_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "運転手さんですか？",
+   "tone": "ていねいに確認",
+   "out": "lines/06a_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "ここ、駐車禁止ですよ",
+   "tone": "落ち着いて、きっぱり",
+   "out": "lines/06b_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "子供の迎えなんだけど！？",
+   "tone": "逆ギレ、語尾を上げて",
+   "out": "lines/07_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "ほら！泣いちゃったじゃん！",
+   "tone": "相手のせいにして責める",
+   "out": "lines/09_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "後ろの車が、通れないんです",
+   "tone": "ていねいに説明",
+   "out": "lines/10_police.wav"
+  },
+  {
+   "who": "minase",
+   "say": "すみません、通りたくて…",
+   "tone": "遠慮がちに、小さな声",
+   "out": "lines/11_minase.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "ちょっとくらい待てないの！？",
+   "tone": "いらいらして怒鳴る",
+   "out": "lines/12_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "先に、お車の移動を",
+   "tone": "落ち着いて促す",
+   "out": "lines/13_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "まだ30分よ！",
+   "tone": "勢いよく言い返す",
+   "out": "lines/14a_kirara.wav",
+   "text": "まだ30分よ！"
+  },
+  {
+   "who": "kirara",
+   "say": "ママ友と話してただけ！",
+   "tone": "少し目をそらして、ふてくされて",
+   "out": "lines/14b_kirara.wav"
+  },
+  {
+   "who": "minase",
+   "say": "おしゃべりだったんだ…",
+   "tone": "あきれて、小さくつぶやく",
+   "out": "lines/15_minase.wav"
+  },
+  {
+   "who": "police",
+   "say": "送迎用、空いてますよ",
+   "tone": "親切に教える",
+   "out": "lines/16_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "遠いの！歩けっての！？",
+   "tone": "大げさに怒る",
+   "out": "lines/17_kirara.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "子供の迎えも許されないわけ！？",
+   "tone": "悲劇のヒロインのように、大声でわめく",
+   "out": "lines/19_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "お車を、移してください",
+   "tone": "困りながら、ていねいに",
+   "out": "lines/20_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "だから少子化が進むんでしょ！",
+   "tone": "まくしたてる、早口",
+   "out": "lines/21_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "しょ、少子化…？",
+   "tone": "意外すぎて、ぽかんと",
+   "out": "lines/22_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "あんた、子育ての敵よ！",
+   "tone": "びしっと決めつける",
+   "out": "lines/23_kirara.wav"
+  },
+  {
+   "who": "police",
+   "say": "あの、お子さんが…",
+   "tone": "心配して、声を落として",
+   "out": "lines/25_police.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "あんたが泣かせたんでしょ！",
+   "tone": "いちばん大きな声で怒鳴る",
+   "out": "lines/26_kirara.wav"
+  },
+  {
+   "who": "minase",
+   "say": "声、いちばん大きいの…",
+   "tone": "ため息まじり、あきれて",
+   "out": "lines/27_minase.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "聞いてんの！？",
+   "tone": "かん高く怒鳴る",
+   "out": "lines/28_kirara.wav"
+  }
+ ]
+}

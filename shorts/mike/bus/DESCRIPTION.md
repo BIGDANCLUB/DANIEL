@@ -19,10 +19,13 @@ What to remember:
 • Wear your belt. In a rollover, it cuts the risk of dying by an estimated 77% (NHTSA).
 • Brace yourself before you unbuckle.
 • Stay low, under the smoke.
-• Look for the roof hatch or a window marked EMERGENCY EXIT.
+• Look for the roof hatch first. If it's jammed, find a window marked EMERGENCY EXIT.
+• Don't count on smashing the glass. Pull the release bar and open it.
+• An exit window overhead is heavy. Push it up together, and keep someone holding it.
+• Slide down feet first. Don't jump.
 • Leave your bag. Get about 100 feet away, upwind and clear of traffic, and call 911. Never go back in.
 
-This is a simplified animation. Every crash is different. Follow the driver's and rescuers' instructions.
+This is a simplified animation. Every crash and every bus is different. Read the exit labels when you board, and follow the driver's and rescuers' instructions.
 
 What should Mike walk away from next?
 

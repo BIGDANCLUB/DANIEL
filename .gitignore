@@ -5,3 +5,6 @@ darwin/episodes/*/images/*
 darwin/assets/**/*.wav
 darwin/assets/**/*.mp3
 __pycache__/
+
+# 借りた車両写真（公開リポジトリには入れない）
+research/odakyu/mapver/graphics/photos/

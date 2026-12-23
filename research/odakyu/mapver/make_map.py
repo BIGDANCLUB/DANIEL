@@ -85,7 +85,10 @@ def speak(ids, t0, gap=.28):
     return out, t - gap
 sc, t = [], 0.0
 ln, e = speak([k for k in TEXT if k.startswith("O-")], .6); end = F(e + .7)
-sc.append(dict(id="open", kind="opening", start=0.0, end=end, lines=ln)); t = end
+# 冒頭で空から映す主要駅（駅名, 映し始める秒）。読み上げの切れ目に合わせる
+TOUR = [dict(station=n, start=t, photo=p) for n, t, p in (("新宿", 0.0, "gse"), ("代々木上原", 4.0, "5000"), ("下北沢", 7.2, "3000a"), ("登戸", 10.3, "3000b"),
+        ("町田", 13.1, "gse"), ("藤沢", 15.7, "3000a"), ("本厚木", 18.6, "5000"), ("小田原", 21.6, "gse"))]
+sc.append(dict(id="open", kind="opening", tour=TOUR, start=0.0, end=end, lines=ln)); t = end
 for i, s in enumerate(st):
     ln, e = speak([k for k in TEXT if k.startswith(KEY[s["slug"]] + "-")], t + 1.15); end = F(e + .75)
     ev, rev = s["events"], []

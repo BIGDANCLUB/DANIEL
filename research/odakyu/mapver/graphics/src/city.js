@@ -5,7 +5,7 @@ import {ground} from './city-ground.js';
 import {skyMap,contactShadows,fixedShadows} from './city-light.js';
 import {railway} from './city-rail.js';
 import {details} from './city-details.js';
-import {mix,visits} from './direction.js';
+import {mix,visits,tour} from './direction.js';
 import {pose,views} from './flight.js';
 import {planLabels} from './landmarks.js';
 
@@ -109,7 +109,7 @@ export async function createCities(renderer) {
   const fringe=await local('fringe','.json',json);
   // ?lo=秒&hi=秒：その区間に映る街だけを読み込む（並行して書き出すときのメモリを抑える）
   const q=new URLSearchParams(location.search),lo=+(q.get('lo')??-1e9),hi=+(q.get('hi')??1e9);
-  const files=await Promise.all(visits.filter(s=>s.end>lo-1.5&&s.start<hi+3).map(async s=>{
+  const files=await Promise.all(visits.filter(s=>s.end>lo-1.5&&s.start<hi+3||tour.some(q=>q.station===s.station&&q.end>lo-.5&&q.start<hi+.5)).map(async s=>{
     const slug=window.STATIONS.find(d=>d.name===s.station).slug;
     const [meta,surface]=await Promise.all([local(slug,'.json',json),local(slug,'_ground.json',json)]);
     if(fringe[slug]){
@@ -148,7 +148,7 @@ export async function createCities(renderer) {
   function frame(d){
     const data=cities.get(d.target);
     setView(data,d);
-    for(const fn of data.updates)fn(d.t-data.s.start);
+    for(const fn of data.updates)fn(d.opening&&d.stop.station===d.target?d.stop.dt+7:d.t-data.s.start);
     renderer.render(data.scene,data.camera);
   }
   return {

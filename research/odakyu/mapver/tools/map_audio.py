@@ -60,7 +60,7 @@ def main():
     for sc in tl["scenes"]:
         t = sc["start"]
         if sc["kind"] == "opening":
-            cues += [(t, "open"), (t + .9, "travel"), (t + 4.6, "top")]
+            cues += [(t, "open")] + [(t + q["start"], "travel") for q in sc["tour"][1:]]   # 主要駅の切り替わり
         elif sc["kind"] == "station":
             d = M[sc["station"]]
             cues += [(t, "travel"), (t + 0.50, "roll"), (t + 1.80, "big" if d["value"] >= 200000 else "fix"),

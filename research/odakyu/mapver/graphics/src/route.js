@@ -138,7 +138,7 @@ const beads=trunk.map((n,i)=>({name:Array.isArray(n)?n[0]:n,small:Array.isArray(
 beads.push({name:'永山・多摩センター',x:X(4.3),y:B,at:6.9,side:true},
   ...['中央林間','湘南台','藤沢'].map((name,i)=>({name,x:X(8.6+1.2*i),y:B,at:9.2+i,below:true})));
 const strokes=[[[X(0),Y],[X(11),Y]],[[X(6),Y],[X(5.3),B],[X(4.3),B]],[[X(8),Y],[X(8.3),B],[X(11.4),B]]];
-export function wholeLine(g,t){
+export function wholeLine(g,t,now,beat=0){
   if(t<=0)return;
   const run=13*clamp(t/3.6);
   g.save();g.lineJoin='round';g.lineCap='round';
@@ -156,6 +156,7 @@ export function wholeLine(g,t){
     g.save();g.globalAlpha*=k;
     const end=s.name==='新宿'||s.name==='小田原',r=s.small?12:end?25:19.5;
     circle(g,s.x,s.y,(r+6)*(.6+.4*k),ink);circle(g,s.x,s.y,r*(.6+.4*k),s.small?'#b9c6d4':end?'#ffec22':'#fff');
+    if(s.name===now){const p=2.5*Math.sin(5*beat);circle(g,s.x,s.y,42+p,ink);circle(g,s.x,s.y,37+p,yellow);circle(g,s.x,s.y,29,ink);circle(g,s.x,s.y,24,'#f22245');}
     const style={align:'center',border:.12,fill:s.small?'#c5d2df':end?'#ffec22':'#fff'};
     if(s.side)letter(g,s.name,s.x-40,s.y,44,{...style,align:'right'});
     else if(s.below)letter(g,s.name,s.x,s.y+62,44,style);

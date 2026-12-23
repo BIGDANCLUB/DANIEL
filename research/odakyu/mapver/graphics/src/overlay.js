@@ -165,16 +165,48 @@ function speech(g,t,center){
   q.rows.forEach((text,i)=>letter(g,text,center?960:72,n===1?1004:975+60*i,center?50:46,
     {...white,border:.115,align:center?'center':'left',width:center?1500:1130}));
 }
-function intro(g,t,icon){
-  const k=ramp(t,.15,.55);
+// 車両の写真（graphics/photos。公開リポジトリには入れていない）
+const photos={},models={gse:'ロマンスカー GSE','5000':'5000形','3000a':'3000形','3000b':'3000形'};
+export async function loadPhotos(){
+  await Promise.all(['full_3000',...Object.keys(models)].map(async n=>{
+    const im=new Image();im.src=new URL('../photos/'+n+'.jpg',import.meta.url).href;await im.decode();photos[n]=im;
+  }));
+}
+// 白いふちの写真カード。右から入り、少しずつ寄る。
+function snapshot(g,name,x,y,w,t,len){
+  const k=ramp(t,0,.32);if(k<=0)return;
+  const h=w/1.5,z=1+.07*t/len;
+  g.save();g.globalAlpha*=k;g.translate((1-k)*90,0);
+  g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=26;g.shadowOffsetY=8;
+  rect(g,x-9,y-9,w+18,h+18,20,'#fff');g.shadowColor='transparent';
+  g.save();g.beginPath();g.roundRect(x,y,w,h,13);g.clip();
+  g.imageSmoothingQuality='high';g.drawImage(photos[name],x-w*(z-1)/2,y-h*(z-1)/2,w*z,h*z);g.restore();
+  letter(g,models[name],x+22,y+h-36,40,{...white,border:.12});g.restore();
+}
+const COVER=2.2;   // 最初の数秒は写真を全面に
+// 冒頭：上に調べたこと、左下に路線図、右に映している駅の名前。あいだは街を見せる。
+function intro(g,d,icon){
+  const t=d.clock,k=ramp(t,.15,.55),{station:name,dt,photo,start,end}=d.stop,first=!d.stop.index;
+  if(t<COVER){
+    const z=1.02+.03*t;g.save();g.globalAlpha*=1-ramp(t,COVER-.35,COVER);g.imageSmoothingQuality='high';
+    g.drawImage(photos.full_3000,960-960*z,540-540*z,1920*z,1080*z);g.restore();
+  }
   g.save();g.globalAlpha*=k;
-  pane(g,60,28,1800,902);
-  letter(g,'小田急線　乗り降りが大きく変わった14か所',960,102,82,{...red,align:'center'});
-  letter(g,'乗降人員の23年間の増減と、その理由',960,204,70,{...white,fill:'#ffec22',align:'center'});
-  letter(g,'2001年度と2024年度の1日平均乗降人員を、全70駅で比較',960,284,46,{...white,align:'center'});
+  pane(g,60,24,1800,246);
+  letter(g,'小田急線　乗り降りが大きく変わった14か所',960,88,80,{...red,align:'center'});
+  letter(g,'乗降人員の23年間の増減と、その理由',960,170,58,{...white,fill:'#ffec22',align:'center'});
+  letter(g,'2001年度と2024年度の1日平均乗降人員を、全70駅で比較',960,232,42,{...white,align:'center'});
+  g.save();g.globalAlpha*=ramp(t,COVER-.3,COVER+.1);pane(g,60,592,1090,350);g.translate(48,398);g.scale(.62,.62);g.translate(-24,-38);wholeLine(g,t-COVER,name,t);g.restore();
+  logo(g,icon);
   g.restore();
-  wholeLine(g,t-.9);
-  g.save();g.globalAlpha*=k;logo(g,icon);g.restore();
+  const late=first?COVER-.25:.12;
+  if(photo)snapshot(g,photo,1190,306,655,dt-late,end-start);
+  const p=clamp((dt-late)/.6);
+  if(p<=0)return;
+  g.save();g.translate(1720,856);g.globalAlpha*=ramp(p,0,.3);
+  const z=1-.4*(1-ramp(p,0,.4));g.scale(z,z);
+  g.font=face(112);
+  letter(g,name+'駅',0,0,Math.min(112,112*540/g.measureText(name+'駅').width),{...red,align:'right',border:.085,rim:.04,drop:.04});g.restore();
 }
 function station(g,d,cities,icon){
   const {record:r,dt}=d;
@@ -198,7 +230,7 @@ export function overlay(g,d,cities,icon){
   if(d.opening){
     const len=opening.end-opening.start;
     g.save();g.globalAlpha=1-ramp(d.clock,len-.75,len-.2);
-    intro(g,d.clock,icon);
+    intro(g,d,icon);
     g.restore();
     return speech(g,d.t,true);
   }

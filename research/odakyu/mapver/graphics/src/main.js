@@ -3,7 +3,7 @@ import {direct,visits,visualEvents} from './direction.js';
 import {createOptics} from './optics.js';
 import {createMap} from './map.js';
 import {createCities} from './city.js';
-import {overlay} from './overlay.js';
+import {overlay,loadPhotos} from './overlay.js';
 import {loadInset} from './route.js';
 import {family} from './type.js';
 
@@ -29,6 +29,7 @@ export async function start(){
   const icon=new Image();
   icon.src=new URL('../channel_icon_ekimachi3d.png',import.meta.url).href;
   await icon.decode();
+  await loadPhotos();
   const optics=createOptics(renderer,sheet);
   const map=await createMap(renderer);
   await loadInset();

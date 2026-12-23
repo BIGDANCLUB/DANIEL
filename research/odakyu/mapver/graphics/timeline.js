@@ -7,6 +7,48 @@ window.TIMELINE = {
   {
    "id": "open",
    "kind": "opening",
+   "tour": [
+    {
+     "station": "新宿",
+     "start": 0.0,
+     "photo": "gse"
+    },
+    {
+     "station": "代々木上原",
+     "start": 4.0,
+     "photo": "5000"
+    },
+    {
+     "station": "下北沢",
+     "start": 7.2,
+     "photo": "3000a"
+    },
+    {
+     "station": "登戸",
+     "start": 10.3,
+     "photo": "3000b"
+    },
+    {
+     "station": "町田",
+     "start": 13.1,
+     "photo": "gse"
+    },
+    {
+     "station": "藤沢",
+     "start": 15.7,
+     "photo": "3000a"
+    },
+    {
+     "station": "本厚木",
+     "start": 18.6,
+     "photo": "5000"
+    },
+    {
+     "station": "小田原",
+     "start": 21.6,
+     "photo": "gse"
+    }
+   ],
    "start": 0.0,
    "end": 25.8,
    "lines": [

@@ -32,7 +32,13 @@ function travel(station,u){
     tilt:mix(mix(p,q,tokyo?k**3:k),36,o),
     distance:mix(mix(r,s,k),.86*s,o)};
 }
+// 冒頭の主要駅：線路の先を見る方位のまわりを、ゆっくり回り込みながら近づく。
+function glide({station,u,index}){
+  const [,,,b,,s]=views[station],side=index%2?-1:1;
+  return {yaw:(b+side*(u-.5)*22)*rad,pitch:mix(37,31,u)*rad,altitude:0,range:mix(1.0,.84,u)*s,cy:470,fov:46,progress:u};
+}
 export function pose(d){
+  if(d.opening&&d.target)return glide(d.stop);
   const {index,dt,summary,leaving,shot}=d;
   const u=leaving?1:clamp((dt-1)/(shot.end-shot.start-1));
   const m=travel(shot.station,u),k=m.k;

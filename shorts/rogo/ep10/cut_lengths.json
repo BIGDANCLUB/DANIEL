@@ -9,206 +9,246 @@
  },
  "A03_miyoko_calc": {
   "first_start": 20.86,
-  "longest_sec": 7.94
+  "longest_sec": 7.59
  },
  "A04_masaharu_shrink": {
-  "first_start": 29.35,
-  "longest_sec": 9.66
+  "first_start": 29.0,
+  "longest_sec": 37.82
  },
  "B01_masaharu_teacher": {
-  "first_start": 39.56,
+  "first_start": 67.37,
   "longest_sec": 16.46
  },
  "B01b_classroom": {
-  "first_start": 56.57,
+  "first_start": 84.38,
   "longest_sec": 11.37
  },
  "B02_timetable_dream": {
-  "first_start": 68.49,
+  "first_start": 96.3,
   "longest_sec": 21.84
  },
+ "B02b_retire_day": {
+  "first_start": 118.69,
+  "longest_sec": 24.6
+ },
  "B03_miyoko_intro": {
-  "first_start": 90.88,
+  "first_start": 143.84,
   "longest_sec": 23.48
  },
  "B04_retire_plan": {
-  "first_start": 114.91,
+  "first_start": 167.87,
   "longest_sec": 26.06
  },
  "B05_notebook_plan": {
-  "first_start": 141.52,
-  "longest_sec": 30.72
+  "first_start": 194.48,
+  "longest_sec": 31.17
  },
  "C01_ticket_window": {
-  "first_start": 172.79,
+  "first_start": 226.2,
   "longest_sec": 9.52
  },
  "C02_clerk": {
-  "first_start": 182.86,
+  "first_start": 236.27,
   "longest_sec": 6.4
  },
  "C03_ten_oclock": {
-  "first_start": 189.81,
+  "first_start": 243.22,
   "longest_sec": 17.82
  },
  "C04_return_next_day": {
-  "first_start": 208.18,
+  "first_start": 261.59,
   "longest_sec": 11.37
  },
  "C05_masaharu_secret": {
-  "first_start": 220.1,
+  "first_start": 273.51,
   "longest_sec": 11.0
  },
  "C06_packing": {
-  "first_start": 231.65,
-  "longest_sec": 25.78
+  "first_start": 285.06,
+  "longest_sec": 27.33
  },
  "D01_tokyo_station": {
-  "first_start": 257.98,
+  "first_start": 312.94,
   "longest_sec": 7.31
  },
  "D02_sunrise_train": {
-  "first_start": 265.84,
+  "first_start": 320.8,
   "longest_sec": 4.87
  },
  "D03_ekiben": {
-  "first_start": 271.26,
+  "first_start": 326.22,
   "longest_sec": 15.51
  },
+ "D02b_platform_people": {
+  "first_start": 342.28,
+  "longest_sec": 14.2
+ },
  "D05_departure": {
-  "first_start": 287.32,
-  "longest_sec": 13.14
+  "first_start": 357.03,
+  "longest_sec": 13.41
  },
  "D04_shower_card": {
-  "first_start": 301.01,
+  "first_start": 370.99,
   "longest_sec": 19.8
  },
+ "D04b_shower": {
+  "first_start": 391.34,
+  "longest_sec": 15.7
+ },
  "D06_lounge": {
-  "first_start": 321.36,
+  "first_start": 407.59,
   "longest_sec": 21.37
  },
  "E01_upstairs": {
-  "first_start": 343.28,
+  "first_start": 429.51,
   "longest_sec": 9.21
  },
  "E02_single_room": {
-  "first_start": 353.04,
+  "first_start": 439.27,
   "longest_sec": 11.06
  },
  "E03_miyoko_room": {
-  "first_start": 364.65,
+  "first_start": 450.88,
   "longest_sec": 6.61
  },
  "E04_cannot_sleep": {
-  "first_start": 371.81,
+  "first_start": 458.04,
   "longest_sec": 23.95
  },
+ "E04b_okayama_split": {
+  "first_start": 482.54,
+  "longest_sec": 16.08
+ },
  "E05_sunrise_window": {
-  "first_start": 396.31,
+  "first_start": 499.17,
   "longest_sec": 14.29
  },
+ "E06_daisen": {
+  "first_start": 514.01,
+  "longest_sec": 19.21
+ },
+ "E07_shinjiko_window": {
+  "first_start": 533.77,
+  "longest_sec": 7.87
+ },
  "F01_izumo_arrival": {
-  "first_start": 411.15,
+  "first_start": 542.19,
   "longest_sec": 2.79
  },
  "F02_masaharu_tired": {
-  "first_start": 414.49,
+  "first_start": 545.53,
   "longest_sec": 5.42
  },
  "F03_ticket_window_izumo": {
-  "first_start": 420.46,
+  "first_start": 551.5,
   "longest_sec": 6.64
  },
  "F04_miyoko_finds_out": {
-  "first_start": 427.65,
+  "first_start": 558.69,
   "longest_sec": 4.65
  },
  "F05_taxi": {
-  "first_start": 432.85,
+  "first_start": 563.89,
   "longest_sec": 13.29
  },
  "F06_taisha_day1": {
-  "first_start": 446.69,
-  "longest_sec": 23.11
+  "first_start": 577.73,
+  "longest_sec": 23.39
  },
  "G01_tamatsukuri": {
-  "first_start": 470.35,
+  "first_start": 601.67,
   "longest_sec": 4.54
  },
  "G02_okami": {
-  "first_start": 475.44,
+  "first_start": 606.76,
   "longest_sec": 5.33
  },
  "G03_masaharu_sleeps": {
-  "first_start": 481.32,
+  "first_start": 612.64,
   "longest_sec": 26.53
  },
  "G04_next_morning": {
-  "first_start": 508.4,
+  "first_start": 639.72,
   "longest_sec": 20.83
  },
+ "G04b_breakfast": {
+  "first_start": 661.1,
+  "longest_sec": 17.51
+ },
  "G05_phone_booking": {
-  "first_start": 529.78,
+  "first_start": 679.16,
   "longest_sec": 22.91
  },
  "H01_izumo_taisha": {
-  "first_start": 553.24,
+  "first_start": 702.62,
   "longest_sec": 9.34
  },
  "H01b_inasa": {
-  "first_start": 563.13,
-  "longest_sec": 15.97
+  "first_start": 712.51,
+  "longest_sec": 38.65
  },
  "H02_soba": {
-  "first_start": 579.65,
+  "first_start": 751.71,
   "longest_sec": 9.15
  },
+ "H02b_zenzai": {
+  "first_start": 761.41,
+  "longest_sec": 23.6
+ },
  "H03_shinjiko_sunset": {
-  "first_start": 589.35,
+  "first_start": 785.56,
   "longest_sec": 19.85
  },
  "J01_airport": {
-  "first_start": 609.75,
+  "first_start": 805.96,
   "longest_sec": 9.85
  },
  "J02_plane_window": {
-  "first_start": 620.15,
-  "longest_sec": 18.84
+  "first_start": 816.36,
+  "longest_sec": 42.44
  },
  "K01_living_room_night": {
-  "first_start": 639.54,
+  "first_start": 859.35,
   "longest_sec": 4.83
  },
  "K02_miyoko_points": {
-  "first_start": 644.92,
+  "first_start": 864.73,
   "longest_sec": 24.58
  },
+ "K02b_two_columns": {
+  "first_start": 889.86,
+  "longest_sec": 23.87
+ },
  "K03_missing_receipt": {
-  "first_start": 670.05,
+  "first_start": 914.28,
   "longest_sec": 19.03
  },
  "K04_answer": {
-  "first_start": 689.63,
+  "first_start": 933.86,
   "longest_sec": 25.52
  },
  "K05_masaharu_sorry": {
-  "first_start": 715.7,
+  "first_start": 959.93,
   "longest_sec": 13.59
  },
  "L01_photo": {
-  "first_start": 838.4,
+  "first_start": 1082.63,
   "longest_sec": 8.54
  },
  "L02_photo_closeup": {
-  "first_start": 847.49,
+  "first_start": 1091.72,
   "longest_sec": 11.75
  },
+ "L02b_photobook": {
+  "first_start": 1104.02,
+  "longest_sec": 17.33
+ },
  "L03_next_plan": {
-  "first_start": 859.79,
+  "first_start": 1121.9,
   "longest_sec": 12.39
  },
  "L04_together": {
-  "first_start": 872.73,
+  "first_start": 1134.84,
   "longest_sec": 8.73
  }
 }

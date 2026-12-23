@@ -39,8 +39,6 @@ Overture Maps Foundation／© OpenStreetMap contributors
 
 ▼音声・BGM
 VOICEVOX:青山龍星
-BGM：「西に浸る」まんぼう二等兵／「星降る夜のホットココア」（作者名：確認中）
-効果音：（配布元：確認中）
-車両写真：（提供元の表記：確認中）
+BGM：「西に浸る」まんぼう二等兵／「星降る夜のホットココア」
 
 #小田急線 #小田急 #鉄道 #乗降客数 #3D

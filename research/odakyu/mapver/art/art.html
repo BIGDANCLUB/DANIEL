@@ -113,7 +113,26 @@ function make(o){
   arrow2(636,o.tip[1]>450?590:566,o.tip[0],o.tip[1],92,RED);
   T(W-22,702,o.foot,o.footSize||68,{fill:o.footCol,outerW:16,anchor:'end',ls:-2});
 }
+// 車両写真を背景にした型。写真は graphics/photos（非公開）。at は写真の左上、w は幅、r は縦横比
+function photo(o){
+  const h=o.w*o.r, side=o.right?960:320;
+  const f=el('filter',{id:'soft',x:0,y:0,width:1,height:1},defs);el('feGaussianBlur',{stdDeviation:14},f);
+  img('../graphics/photos/'+o.pic,-200,-120,1700,1700*o.r,{filter:'url(#soft)'});   // 余白はぼかした同じ写真で埋める
+  const m=el('mask',{id:'edge'},defs);
+  el('rect',{x:o.at[0],y:o.at[1],width:o.w,height:h,fill:grad('eg',[[0,'#fff',o.at[0]>0?0:1],[.22,'#fff',1],[1,'#fff',1]],0,0,1,0)},m);
+  el('g',{mask:'url(#edge)'},svg).append(img('../graphics/photos/'+o.pic,o.at[0],o.at[1],o.w,h));
+  el('rect',{x:0,y:0,width:W,height:H,fill:grad('gp',[[0,'#00102a',.9],[.24,'#00102a',.62],[.42,'#00102a',.28],[.56,'#00102a',0],[.84,'#00102a',.10],[1,'#000a1c',.72]])},svg);
+  el('rect',{x:0,y:0,width:W,height:H,fill:grad('gl',[[0,'#00102a',.5],[.5,'#00102a',0]],o.right?1:0,0,o.right?0:1,0)},svg);
+  band();
+  Tmix(640,o.y||280,o.head,{fill:'#fff',outerW:24});
+  T(side,406,o.num,o.numSize||100,{fill:o.numCol||RED,inner:'#fff',innerW:16,outerW:16,rot:-5,ls:-2});
+  T(side,600,'どこ？',190,{fill:YEL,outerW:32,ls:-8});
+  T(W-22,702,o.foot,64,{fill:o.footCol||'#7fc4ff',outerW:16,anchor:'end',ls:-2});
+}
 const draw={
+  thumb_d(){ photo({pic:'3494_wide.jpg',r:.625,w:1240,at:[-90,130],right:true,head:[['コロナ前',118,-5,YEL],['を超えた駅は',104,-5]],num:'14か所で1つ⁉',numSize:78,foot:'新宿も町田も届かず…'}); },
+  thumb_e(){ photo({pic:'gse.jpg',r:2/3,w:1340,at:[-60,-40],head:[['いちばん',118,-4],['増えた',128,-4,YEL],['駅は',118,-4]],num:'+9万人⁉',foot:'新宿はまさかの4万人減…'}); },
+  thumb_f(){ photo({pic:'5000.jpg',r:2/3,w:940,at:[345,140],head:[['約2倍',134,-4,YEL],['に増えた駅は',108,-5]],num:'約6千→1.3万人⁉',numSize:72,foot:'新宿はまさかの4万人減…'}); },
   // 2024 年度が 2019 年度を超えたのは、14 か所の中では開成だけ（全 70 駅では東北沢・黒川・開成・世田谷代田の 4 駅）
   thumb_a(){ make({plate:'kaisei.png',w:1740,at:[-450,-40],head:[['コロナ前',118,-5,YEL],['を超えた駅は',104,-5]],num:'14か所で1つ⁉',numSize:84,numX:560,numCol:RED,tip:[452,470],foot:'新宿も町田も届かず…',footCol:'#7fc4ff'}); },
   // 代々木上原 +94,608 人（全駅で最大）、新宿 −40,907 人（最大の減少）

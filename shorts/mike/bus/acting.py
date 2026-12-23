@@ -2,10 +2,46 @@ from stage import *
 
 sys.path.insert(0, str(HERE.parent / "models"))
 import pose as rig
-from pose import point, absolute, rotate, xyz_rotation as xyz, curl, part
+from pose import point, absolute, rotate, xyz_rotation as xyz, hand_pose, part
 
 sides = [("Left", 1), ("Right", -1)]
 
+
+
+FINGERS = [f"Hand{f}{j}" for f in ("Index", "Middle", "Ring", "Pinky", "Thumb") for j in (1, 2, 3)]
+SHAPES = [(0, "push"), (19, "relax"), (33, "relax"), (52, "grip"), (66, "grip"), (84, "fist")]
+
+
+def curl(r, side, bend):
+    """Finger closure by role. Each finger folds by its own amount, unlike a uniform bend."""
+    bend = max(0, bend)
+    a, b = SHAPES[-1], SHAPES[-1]
+    for lo, hi in zip(SHAPES, SHAPES[1:]):
+        if bend <= hi[0]:
+            a, b = lo, hi
+            break
+    hand_pose(r, side, a[1])
+    if a[1] == b[1]:
+        return
+    u = ease((bend - a[0]) / (b[0] - a[0]))
+    first = {k: r.pose.bones[side + k].rotation_quaternion.copy() for k in FINGERS}
+    hand_pose(r, side, b[1])
+    for k, q in first.items():
+        bone = r.pose.bones[side + k]
+        bone.rotation_quaternion = q.slerp(bone.rotation_quaternion, u)
+
+
+def settle_hem(o, keep=0.42):
+    """A knitted hem hangs from the pelvis. Only part of a thigh lift reaches it."""
+    hips = o.vertex_groups["Hips"]
+    legs = {g.index: g for g in o.vertex_groups if "UpLeg" in g.name}
+    for v in o.data.vertices:
+        moved = 0
+        for index, w in [(g.group, g.weight) for g in v.groups if g.group in legs]:
+            legs[index].add([v.index], w * keep, "REPLACE")
+            moved += w * (1 - keep)
+        if moved:
+            hips.add([v.index], moved, "ADD")
 
 
 def cast(name, rescue=False):
@@ -43,6 +79,8 @@ def cast(name, rescue=False):
                     setattr(patch, prop, True)
         r["Rescue"] = rescue
         r.update_tag()
+    if name in ("npc_a", "npc_b"):
+        settle_hem(part(r, "Jacket"))
     for o in r.children:
         k = o.get("part", "").split(".")[0]
         if k in ["Briefcase", "Brass", "Flap", "Handle"]:
@@ -127,8 +165,6 @@ def reach(r, side, goal, hint, fingers, normal):
     pose = frame(basis @ V(fingers), basis @ V(normal))
     absolute(r, side + "Hand", (pose @ rest.transposed()).to_quaternion())
     curl(r, side, 13)
-    for key, k in zip(("Index", "Middle", "Ring", "Pinky"), (10, 0, -7, -15)):
-        rotate(r, side + "Hand" + key + "1", xyz(k, sign * 10))
 
 
 def update():

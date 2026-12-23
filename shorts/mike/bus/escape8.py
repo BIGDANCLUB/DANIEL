@@ -259,6 +259,8 @@ def push_pair(n):
                 + 0.282 * v
                 + 0.139 * sin(pi * v)
                 + 0.016 * jitter
+                # Hang a little lower while the bar comes down: a pull, not a folded arm.
+                - 0.15 * rise * (1 - smooth(t, when(15, "hands") - 0.1, when(15, "frame")))
             )
             y = 1.082 + 0.207 * v + 0.451 * (1 - rise)
             if b and r == a:
@@ -342,8 +344,11 @@ def push_pair(n):
                             1.271 + 0.045 * sin(4 * t + i) + 0.045 * nod * lead,
                         )
                     )
+                    # Arms stay low and wide for balance until both feet are up.
+                    high *= 0.3
+                    low.x += i * 0.09 * rise
+                    low.z += 0.2 * rise
                     target = loc(low, target, high)
-                    target.y -= 0.128 * sin(pi * high)
                     direction = loc((0.11 * i, -0.46, -0.98), direction, high)
                     normal = loc((-i, -0.09, 0.1), normal, high)
                 if r == m and i == 1:
@@ -351,10 +356,12 @@ def push_pair(n):
                     grip = pane.location + bar.location + turn @ V((-0.174, -0.143, -0.068))
                     grab = smooth(t, when(15, "seats") - 0.26, when(15, "release") - 0.06)
                     letgo = smooth(t, when(15, "hands") - 0.12, when(15, "flat") + 0.15)
-                    f = grab * (1 - letgo)
+                    f = grab * (1 - letgo) * (n != "signal")
                     target = loc(target, grip + V((0, -0.011, -0.004)), f)
                     target.z -= 0.121 * sin(pi * letgo)
-                    direction = loc(direction, (0, -0.85, 0.51), f)
+                    # Overhand on the bar: fingers go up and over, the knuckles face Mike.
+                    direction = loc(direction, (0.05, -0.4, 0.92), f)
+                    normal = loc(normal, (0, -0.92, -0.4), f)
                     hand(r, s, target, (x + 0.49, 0.76, 1.82), direction, normal, 4 + 44 * f)
                 else:
                     hand(r, s, target, (x + i * 0.47, 0.796, 1.85 + 0.53 * v), direction, normal)
@@ -727,22 +734,30 @@ def descent():
             goal = hip + side * (0.26 * i) - f * 0.033
             goal.z = 2.575
             goal.y = min(2.448, goal.y)
-            goal = loc(goal, hip + side * (0.256 * i) + f * 0.24 + V((0, 0, 0.127)), release)
+            # Arms sweep down outside the body, then press back against the panel.
+            goal = loc(goal, hip + side * (0.37 * i) + f * 0.06 + V((0, 0, 0.04)), release)
+            goal += side * (0.27 * i * sin(pi * release)) + f * (0.07 * sin(pi * release))
             hand(
-                b, s, goal, hip + side * 0.379 * i + f * 0.149 + V((0, 0, 0.188)), f, (0, 0, -1), 14
+                b,
+                s,
+                goal,
+                hip + side * 0.62 * i + f * 0.12 + V((0, 0, 0.26 + 0.3 * (1 - release))),
+                loc(f, V((0, 0, -1)) + side * 0.35 * i, smooth(release, 0.1, 0.7)),
+                loc((0, 0, -1), -f, smooth(release, 0.1, 0.7)),
+                14,
             )
         root(woman, 1.941 - 0.076 * down, 2.995, 0.881 - 0.076 * settle, -51, 10)
         absolute(woman, "Head", xyz(-41 + 38 * down, 0, -4))
         face(woman, t, down=-9)
         for s, i in sides:
             ankle(woman, s, (1.855 + 0.123 * i, 2.986 - 0.14 * i, 0.077))
-            goal = (1.464 + 0.166 * i, 2.716 + 0.023 * (1 - down), 1.664 - 0.372 * down + 0.093 * i)
+            goal = (1.464 + 0.166 * i, 2.716 + 0.023 * (1 - down), 1.664 - 0.58 * down + 0.06 * i)
             hand(
                 woman,
                 s,
                 goal,
-                (1.74 + 0.178 * i, 2.91, 1.329),
-                (-0.354, -0.61, 0.751),
+                (1.79 + 0.2 * i, 2.93, 1.329 - 0.4 * down),
+                (-0.354 - 0.3 * down, -0.61 - 0.2 * down, 0.751 - 0.6 * down),
                 (-0.7, -1, -0.2),
                 18,
             )
@@ -775,23 +790,23 @@ def lend():
 
     def step(t, u, n):
         pull = smooth(u, 0.278, 0.88)
-        root(woman, -2.922 - 0.172 * pull, 0.424, 0.846 + 0.025 * pull, 61, 12 - 16 * pull)
+        root(woman, -3.05 - 0.172 * pull, 0.424, 0.846 + 0.025 * pull, 61, 12 - 16 * pull)
         absolute(woman, "Head", xyz(11 + 6 * pull, -3, -13))
         face(woman, t, down=8)
         for s, i in sides:
-            ankle(woman, s, (-2.983 + 0.185 * i, 0.462 + 0.089 * i, 0.078))
+            ankle(woman, s, (-3.111 + 0.185 * i, 0.462 + 0.089 * i, 0.078))
         hand(
             woman,
             "Left",
-            (-2.832 - 0.083 * pull, 0.449, 1.738),
-            (-2.803, 0.756, 1.32),
+            (-2.96 - 0.083 * pull, 0.449, 1.738),
+            (-2.931, 0.756, 1.32),
             (1, 0, 0.03),
             (0, 0, 1),
             4,
         )
         root(
             a,
-            -1.903 - 0.821 * pull,
+            -1.903 - 0.36 * pull,
             -0.159 - 0.049 * pull,
             1.046 - 0.132 * pull,
             -90,
@@ -802,19 +817,17 @@ def lend():
         face(a, t, look=-12)
         for s, i in sides:
             # Trail the heels behind the pelvis while crossing the sill.
-            # Plant the near foot first, keeping the other knee on the edge.
-            lead = i > 0
-            plant = smooth(u, 0.50 if lead else 0.692, 0.919 if lead else 1.19)
-            down = smooth(plant, 0.67, 1)
+            # He is still being drawn out at the cut: the toes push along behind him.
+            slide = 0.31 * smooth(u, 0.33 if i > 0 else 0.55, 0.72 if i > 0 else 0.97)
             ankle(
                 a,
                 s,
                 (
-                    -1.514 - 1.143 * smooth(plant, 0.05, 0.82),
+                    -1.514 - slide,
                     -0.172 - 0.163 * i,
-                    mix(0.971, a.data.bones[s + "Foot"].head_local.z, down),
+                    0.971,
                 ),
-                47 * (1 - down),
+                47,
                 pole=(0.29 * i, -1, -0.12),
             )
         hand(
@@ -827,12 +840,12 @@ def lend():
             15,
         )
         join = smooth(u, 0.015, 0.32)
-        grip = V((-2.584 - 0.701 * pull, 0.079 - 0.024 * pull, 1.013 + 0.044 * pull))
+        grip = V((-2.728 - 0.35 * pull, 0.079 - 0.024 * pull, 1.0 + 0.03 * pull))
         hand(
             woman,
             "Right",
             grip + V((-0.118 * (1 - join), 0.017, 0.018)),
-            (-3.076, 0.099, 1.022),
+            (-3.204, 0.099, 1.022),
             (1, -0.34, 0.21),
             (0, -0.54, -1),
             35,
@@ -841,7 +854,7 @@ def lend():
             a,
             "Right",
             grip + V((0.161 * (1 - join), -0.015, -0.017)),
-            (-2.287 - 0.48 * pull, 0.015, 0.772),
+            (-2.36 - 0.33 * pull, 0.12, 0.74),
             (-1, 0.31, 0.08),
             (0, 0.52, 1),
             32,

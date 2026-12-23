@@ -1,6 +1,7 @@
 """World-space contacts for the last two shots. Distances in metres."""
 
 from acting import *
+from natural import relax
 
 
 def plant(m, lean, pull):
@@ -227,6 +228,7 @@ def embrace(m, e, run_in):
         flow["SwayRight"].value = max(0, sway)
         flow["SwayLeft"].value = max(0, -sway)
         flow["FallForward"].value = 0.33 * sin(pi * smooth(h, 0.085, 0.38)) + 0.062 * pull
+        relax()
         contact.solve(smooth(h, 0.18, 0.53))
         if n == "catch":
             az = rad(-11 + 19 * ease(u))

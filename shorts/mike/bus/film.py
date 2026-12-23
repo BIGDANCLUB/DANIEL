@@ -35,6 +35,12 @@ LOOK.update(
 
 
 def build(n):
+    from natural import Natural
+
+    return Natural(compose(n))
+
+
+def compose(n):
     if n in INSERT:
         from escape8 import build_insert
         from knit9 import fit_passengers

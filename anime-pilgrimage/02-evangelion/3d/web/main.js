@@ -309,8 +309,10 @@ function applyCamera(c) {
   return drop;
 }
 const tiny = new THREE.WebGLRenderTarget(1, 1), blind = new THREE.PerspectiveCamera(1, 1, 0.1, 0.2); blind.position.set(0, 90000, 0); blind.lookAt(0, 1e6, 1); blind.updateMatrixWorld();
-function drawShadows(focus, dist, moving) {
-  const dirty = fitSun(suns, focus, dist); suns[0].shadow.needsUpdate = true; suns[1].shadow.needsUpdate = dirty[1] || moving; suns[2].shadow.needsUpdate = dirty[2] || moving;
+// near: something that casts a shadow is moving inside the finest map (train, gondolas); moving: the city is rising
+function drawShadows(focus, dist, moving, near) {
+  const dirty = fitSun(suns, focus, dist); suns[0].shadow.needsUpdate = dirty[0] || moving || near; suns[1].shadow.needsUpdate = dirty[1] || moving; suns[2].shadow.needsUpdate = dirty[2] || moving;
+  if (!suns.some(l => l.shadow.needsUpdate)) return;
   window.groveLod(1); renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(tiny); renderer.render(scene, blind); renderer.shadowMap.needsUpdate = false; window.groveLod(0);
 }
 window.renderAt = t => {
@@ -325,9 +327,9 @@ function draw3D(t, f0) {
   if (near) focus.set(...near); else if (dist < 700) focus.addScaledVector(new THREE.Vector3(cp.x, f0.cam.y, cp.z).sub(focus), 0.18);
   const range = Math.max(6500, dist * 1.4), hidden = (x, z, r) => FX.tokyo3.covers(x, z, r);
   for (const m of city) { const u = m.userData, d = u.c.distanceTo(cp); m.visible = d < range && !hidden(u.c.x, u.c.z, 185) && (d < 1500 || !/frame|glass|metal$|dark|wood/.test(u.slot)); m.castShadow = d < 3500 && u.slot !== 'glass' && !FX.tokyo3.passed(u.c.x, u.c.z); }
-  const groveLod = coarse => { for (const g of groves) { const d = Math.max(g.c.distanceTo(cp) - 40, 0), l = d > 1500 || hidden(g.c.x, g.c.z, 60) ? -1 : d < 70 ? 0 : d < 300 ? 1 : 2; g.lods.forEach((a, i) => a.forEach(m => { m.visible = i === (l < 0 ? l : Math.min(l + coarse, 2)); })); } }; window.groveLod = groveLod; groveLod(0);
+  const groveLod = coarse => { for (const g of groves) { const d = Math.max(g.c.distanceTo(cp) - 40, 0), l = d > 1500 || hidden(g.c.x, g.c.z, 60) ? -1 : d < 70 ? 0 : d < 300 ? 1 : 2; g.lods.forEach((a, i) => a.forEach(m => { m.renderOrder = d * 1e-4 - 1; m.visible = i === (l < 0 ? l : Math.min(l + coarse, 2)); })); } }; window.groveLod = groveLod; groveLod(0);
   for (const k in FX) FX[k].update?.(t, f0, camera);
-  drawShadows(focus, f0.cam.shadow || dist, f0.city > 0 && f0.city < 8);
+  drawShadows(focus, f0.cam.shadow || dist, f0.city > 0 && f0.city < 8, f0.live);
   const water = [lakeMat, seaMat]; for (const m of water) m.uniforms.uPix.value = 2 * Math.tan(rad(f0.cam.fov / 2)) / (H * SCALE);
   film.begin();
   const HALT = [[.5, .333], [.25, .667], [.75, .111], [.125, .444], [.625, .778], [.375, .222], [.875, .556], [.0625, .889]], still = window.CAM || !(SHUTTER > 0);

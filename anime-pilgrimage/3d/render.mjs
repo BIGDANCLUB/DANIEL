@@ -25,6 +25,7 @@ const port = server.address().port;
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+page.setDefaultTimeout(600000);                                                // a full-quality frame of a dense forest can take over 30 s
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 400)); });
 let ready = false;
 page.on('pageerror', e => { console.log('[pageerror]', String(e).slice(0, 600)); if (!ready) process.exit(1); });
@@ -60,7 +61,8 @@ async function shot(t, file) {
   await stage.screenshot({ path: file, timeout: 300000 });
   console.log(path.basename(file), `t=${t}`, `${info.tris} tris`, `${Date.now() - s} ms`);
 }
-if (mode === 'stills') {
+if (mode === 'prof') await (await import(path.resolve(rest[0]))).default(page);          // node render.mjs prof script.mjs -> run a timing script in the page
+else if (mode === 'stills') {
   const list = await page.evaluate(() => window.STILLS);
   fs.mkdirSync(path.join(FILM, 'stills'), { recursive: true });
   for (const [name, t] of list) if (!rest[0] || name.includes(rest[0])) await shot(t, path.join(FILM, 'stills', name + '.png'));
@@ -107,7 +109,11 @@ if (mode === 'stills') {
   const [s0, s1] = (process.env.SKIP || '0-0').split('-').map(Number);          // seconds to leave out (e.g. while a model is being reworked)
   const [part, parts] = (process.env.PART || '0/1').split('/').map(Number), every = Number(process.env.FIRST || 1);   // FIRST=4: every 4th frame first, for an early look
   const order = [...Array(n).keys()].filter(i => i % every === 0).concat([...Array(n).keys()].filter(i => i % every)).filter((_, k) => k % parts === part);
-  for (const i of order) {
+  // CHUNK=60: workers share the film in runs of 60 frames (whoever is free takes the next run), so shadow maps can be reused from frame to frame
+  const chunk = Number(process.env.CHUNK || 0), runs = chunk ? [...Array(Math.ceil(n / chunk)).keys()] : [0];
+  for (const run of runs) {
+  if (chunk) { try { fs.writeFileSync(path.join(dir, `run_${run}.${process.env.JOB || 'job'}`), '', { flag: 'wx' }); } catch { continue; } }
+  for (const i of chunk ? [...Array(chunk).keys()].map(k => run * chunk + k).filter(k => k < n) : order) {
     if (a + i / fps >= s0 && a + i / fps < s1) continue;
     const t = a + i / fps, file = path.join(dir, `f_${String(i).padStart(6, '0')}.${jpg ? 'jpg' : 'png'}`);
     if (fs.existsSync(file)) continue;
@@ -115,6 +121,7 @@ if (mode === 'stills') {
     if (process.env.LAYER === 'ui') { await stage.screenshot({ path: file.replace(/jpg$/, 'png'), omitBackground: true }); continue; }
     await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: Number(process.env.JPG || 88) } : { path: file });
     if (process.env.TIMES || i % 60 < 3) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(1)} s`);
+  }
   }
 }
 await browser.close();

@@ -87,6 +87,7 @@ Codex CLI（`codex exec`）に、輪郭と空中写真、測量の高さを渡�
 - `survey_build.py` は湖の地形を書き戻すので、そのあと必ず `hakone_build.py` を動かす
 - 描画は同時に2つまで。4つ並べるとメモリ不足で落ちる
 - 横長の絵は `SIZE=2560x1440 LAYER=3d node render.mjs pic <出力名> '[{"t":10.4,"cam":{...}}]'`
+- 本番の書き出しは `JOB=r1 CHUNK=60 LAYER=3d JPG=94 SUB=3 SHUTTER=0.006 node render.mjs frames 0 58.7 60 <地図>` を3つ同時に（メモリの都合で3つまで）。`CHUNK` は60コマずつ連続で受け持つ指定で、影を使い回せるぶん速い。落ちたら `run_*` を消し、`JOB` を変えて同じ命令で続きから。森の近景は1コマ30秒を超えることがある。
 - 声: 台本は `02-evangelion/voice/script.py`（af_bella、速さ1.08）。`script.py` → `mix.py` → `../voice/master.sh <voice/out>` の順に作り直す。`mix.py` が行を間を空けずに並べ、字幕の時刻も含めて `web/voice.js` に書く。映像は `timeline.js` の `CUES` で、57秒の計画の時刻を声の言葉に結び付けているので、台本を変えても映像が付いてくる。
 - ビル・ゴンドラ・電車は、Codexが利用上限に達したため（2026-12-26 22:39ごろ解除の表示）、同じ指示書で別の担当が作った
 - データ: 国土地理院、神奈川県（令和元年度 県西部の点群とオルソ画像、CC BY）、国土交通省 PLATEAU（箱根町 2020年度）。PLATEAUの正式な出典の書き方は未確認

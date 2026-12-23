@@ -104,7 +104,7 @@ export function buildTimeline(sc, { groundHeight }) {
     const cs = cards.filter(c => t > c.a && t < c.b).map(c => ({ ...c, in: io((t - c.a) / 0.32), out: io((c.b - t) / 0.28), k: (t - c.a) / (c.b - c.a) }));
     const city = t > CITY[0] && t < CITY[1] ? t - CITY[0] : 0, beam = t > SHOT && t < 35.0 ? { head: Math.min(1, (t - SHOT) / 1.5), alpha: fade(t, SHOT, 35.0, 0.25) } : null, ring = t > 50 && t < 53.7 ? { x: peak.x, y: peak.y, z: peak.z, r: 380 + 14 * Math.sin(t * 5), alpha: fade(t, 50, 53.7, 0.3) } : null;
     const train = t > 42.2 && t < 49.4 ? -62 - 250 * Math.pow(Math.max(0, 1 - (t - 42.2) / 5.8), 2) : null;      // metres from the station, slowing down
-    return { cam, ui, sub: sub ? sub[2] : '', pins: ps, cards: cs, wipe: wipe(t), city, beam, ring, trainAt: train, credit: CREDIT };
+    return { cam, ui, sub: sub ? sub[2] : '', pins: ps, cards: cs, wipe: wipe(t), city, beam, ring, trainAt: train, live: t > 34.4 && t < 49.6, credit: CREDIT };
   }
   return { duration: DURATION, frame, cards, stills: [['00_top', 1.6], ['01_lake_ashi', 10.4], ['02_overview', 14.6], ['03_sengokuhara', 17.6], ['04_tokyo3_rising', 21.4], ['05_tokyo3_fuji', 26.0], ['06_yashima', 30.2], ['07_light', 34.0], ['08_owakudani', 39.4], ['09_station', 46.6], ['10_manners', 51.6]].map(([n, t]) => [n, +toFilm(t).toFixed(2)]) };
 }

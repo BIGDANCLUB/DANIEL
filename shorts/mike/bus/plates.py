@@ -49,7 +49,7 @@ def matte(s, root):
 def configure(n):
     s = reset(True)
     animate = build(n)
-    if n in ("section", "turn", "plunge"):
+    if n in ("section", "turn", "plunge", "load"):
         diagram_shader()
         s.cycles.samples = 8
         s.cycles.use_denoising = False

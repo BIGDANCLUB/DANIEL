@@ -7,7 +7,7 @@ ROOT = HERE.parents[2]
 W = ROOT / "_work/mike/bus"
 W.mkdir(exist_ok=True, parents=True)
 LINES = (HERE / "transcript.txt").read_text().splitlines()
-assert len(LINES) == 13
+assert len(LINES) == 18
 
 
 def words(t):
@@ -17,7 +17,8 @@ def words(t):
         .replace("’", "'")
         .replace("911", "nine one one")
         .replace("77%", "seventy seven percent")
-        .replace("seatbelt", "seat belt"),
+        .replace("seatbelt", "seat belt")
+        .replace("aaa's", "triple a's"),
     )
 
 
@@ -25,7 +26,26 @@ import wave, json
 
 TIMING = HERE / "timing.json"
 EXIT_PAUSE = 0.84
-GAPS = [0.15, 0.19, 0.31, 0.12, 0.55, 0.24, 0.22, 0.21, 0.19, 0.89 - EXIT_PAUSE, 0.18, 3.55, 1.875]
+GAPS = [
+    0.15,
+    0.19,
+    0.31,
+    0.12,
+    0.55,
+    0.24,
+    0.22,
+    0.21,
+    0.19,
+    0.89 - EXIT_PAUSE,
+    0.2,
+    0.16,
+    0.16,
+    0.16,
+    0.19,
+    0.23,
+    3.55,
+    1.875,
+]
 SLIDE_PAUSE = 1.125
 BEATS = {4: ("flames", SLIDE_PAUSE), 10: ("push", EXIT_PAUSE)}
 BEAT_TOTAL = sum(delay for key, delay in BEATS.values())
@@ -38,10 +58,12 @@ def save_timing(marks, mode, rate):
         assert [w for w, *_ in a] == words(LINES[n - 1])
         rows.append(dict(p=n, words=[[w, round(t + s, 4), round(t + e, 4)] for w, s, e in a]))
         t += a[-1][-1] + delay
-    assert len(rows) == 13 and 70 <= t <= 80
+    assert len(rows) == 18 and 100 <= t <= 105
     tmp = TIMING.with_suffix(".new")
     tmp.write_text(
-        json.dumps(dict(mode=mode, reference_wps=rate, duration=round(t, 4), paragraphs=rows), indent=1)
+        json.dumps(
+            dict(mode=mode, reference_wps=rate, duration=round(t, 4), paragraphs=rows), indent=1
+        )
         + "\n"
     )
     tmp.replace(TIMING)
@@ -54,7 +76,7 @@ def provisional():
     for i, line in enumerate(LINES):
         ws = words(line)
         weights = [0.53 + 0.116 * len(w) for w in ws]
-        d = (len(ws) / speed + (0.65 if i == 12 else 0)) / sum(weights)
+        d = (len(ws) / speed + (0.65 if i == 17 else 0)) / sum(weights)
         t = 0
         a = []
         for w, k in zip(ws, weights):
@@ -63,6 +85,10 @@ def provisional():
             a.append((w, t, t + d * k))
             t += d * k
         marks.append(a)
+    # A scratch estimate must never displace the word timings used by the
+    # approved, already captioned source clips.
+    if TIMING.exists() and json.loads(TIMING.read_text())["mode"] == "recorded":
+        raise SystemExit("Recorded timing is in use.")
     save_timing(marks, "provisional", speed)
 
 
@@ -93,18 +119,30 @@ CUTS = [
     ("turn", 10, "most"),
     ("handle", 10, "wall"),
     ("escape", 10, "push"),
-    ("window", 11, "if"),
-    ("support", 11, "and have"),
-    ("case", 12, "leave"),
-    ("aid", 12, "get"),
-    ("verge", 12, "upwind"),
-    ("call", 12, "and call"),
-    ("porch", 13, "another day"),
-    ("react", 13, "another day"),
-    ("chase", 13, "another day"),
-    ("catch", 13, "another disaster"),
-    ("hug", 13, "always"),
+    ("lend", 11, "first"),
+    ("detour", 12, "hatch"),
+    ("rebound", 13, "don't count"),
+    ("panes", 13, "two panes"),
+    ("laminate", 13, "car"),
+    ("load", 14, "on"),
+    ("signal", 14, "pounds"),
+    ("grips", 15, "pull"),
+    ("thrust", 15, "and drive"),
+    ("boost", 16, "because"),
+    ("descent", 16, "sit"),
+    ("case", 17, "leave"),
+    ("aid", 17, "get"),
+    ("verge", 17, "upwind"),
+    ("call", 17, "and call"),
+    ("porch", 18, "another day"),
+    ("react", 18, "another day"),
+    ("chase", 18, "another day"),
+    ("catch", 18, "another disaster"),
+    ("hug", 18, "always"),
 ]
+
+
+INSERT = tuple(n for n, p, key in CUTS if 11 <= p <= 16)
 
 
 def index(p, key):
@@ -128,7 +166,7 @@ def load():
     # The passenger clears the hatch on the stressed word, before the window cue.
     starts[CUTS.index(("escape", 10, "push"))] -= EXIT_PAUSE
     for i, lead in enumerate((0.895, 0.548, 0.126)):
-        starts[-6 + i] -= lead * GAPS[11]
+        starts[-6 + i] -= lead * GAPS[16]
     starts[-5] = starts[-4] - 1.5  # reaction leads the run by one breath
     SHOTS = {nm: (a, b) for (nm, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0

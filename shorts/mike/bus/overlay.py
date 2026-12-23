@@ -10,8 +10,7 @@ R = "#FF4A3D"
 G = "#4AF397"
 K = "#0b0c11"
 F = "#ffffff"
-PHRASES = (
-    """If your bus|flips over|and catches fire,|and you want|to live,|don't hit|that seat belt|button.
+PHRASES = """If your bus|flips over|and catches fire,|and you want|to live,|don't hit|that seat belt|button.
 The bus|is on its side.|You're not|sitting anymore.|You're hanging|from a wall.|Let go,|and you fall|across|the whole bus.
 The only people|who stick|that landing|were raised by|circus cats.
 Friday night.|A man is riding|the bus home|when it skids|on a wet curve,|tips,|and slams down|on its side.|Flames climb|out of the engine|in back.
@@ -21,10 +20,14 @@ First, his belt|was on|before the crash.|In a rollover,|that cuts|your risk|of d
 Now he braces.|Feet on|the seat below,|one arm|locked around|the frame.|Then he clicks|it open,|and climbs|down slow.
 Stay low.|Smoke rises.|The cleaner air|is down|by your knees.
 Skip the|front door.|Look for|the roof hatch.|Most days,|it's stuck|up on the ceiling.|Tonight the ceiling|is a wall,|and that hatch|is a door.|Turn the handle|and push.
-If it's jammed,|find a window|marked|emergency exit,|and have someone|hold it up,|because it can|swing shut.
+First one out|helps the next|one through.
+Hatch jammed?|Get away|from the smoke,|and find|an exit window.
+Don't count|on smashing it.|A fist|just bounces off.|Many bus windows|are two panes|of tempered glass.|Some are laminated,|and in|Triple A's|car window tests,|not one|of six tools|got through that.|So don't break it.|Open it.
+On its side,|that window's|overhead,|and heavy.|In one crash|investigation,|it took|eighty-five pounds|of push.|So team up.
+Two people|step up|on the seats.|Pull the|release bar,|hands flat|on the frame,|and drive up|with your legs.|Together.
+Someone holds it,|because it can|swing shut.|Boost people up|one at a time.|Sit on the edge,|slide down|feet first.|Don't jump.
 Leave the bag.|Get a hundred|feet away,|upwind|and clear|of traffic,|and call|nine one one.|Never go|back in.
 Another day,|another disaster.|And Mike always|comes home.""".splitlines()
-)
 
 
 def groups():
@@ -96,7 +99,9 @@ def captions(frame, t, n, u):
     def mark(x, y, bad, r):
         c = R if bad else G
         paths = (
-            [[(-1, -1), (1, 1)], [(1, -1), (-1, 1)]] if bad else [[(-1, 0), (-0.31, 0.73), (1, -0.86)]]
+            [[(-1, -1), (1, 1)], [(1, -1), (-1, 1)]]
+            if bad
+            else [[(-1, 0), (-0.31, 0.73), (1, -0.86)]]
         )
         for path in paths:
             for sw, cc in [(0.74, K), (0.49, c)]:
@@ -110,8 +115,27 @@ def captions(frame, t, n, u):
     if n in ("hook", "button"):
         txt("BUS FLIPPED AND BURNING?", 157, 91, stroke=11)
         txt("DON’T HIT THAT BUTTON", 259, 94, R, 11)
-    if n in TAGS:
-        s = TAGS[n]
+    if n in INSERT:
+        from panels8 import notes
+
+        notes(d, txt, n, t, u)
+    if n in TAGS or n in INSERT and n != "load":
+        s = TAGS.get(n)
+        bad = n in ("fall", "door", "fumes")
+        if n in INSERT:
+            s = {
+                11: "FIRST ONE OUT HELPS THE NEXT",
+                12: "JAMMED? FIND AN EXIT WINDOW",
+                13: "TRIES TO SMASH THE GLASS",
+                14: "TEAM UP",
+                15: "PUSH TOGETHER, WITH YOUR LEGS",
+                16: "HOLD IT OPEN",
+            }[next(p for p in range(16, 10, -1) if t >= ROWS[p - 1][0][1])]
+            bad = s.startswith("TRIES")
+            if bad and t >= when(13, "open"):
+                s, bad = "OPEN IT, DON'T BREAK IT", False
+            if n == "descent":
+                s = "SLIDE DOWN, DON'T JUMP"
         f = fitted(s, 59, 868)
         w = f.getlength(s) / 2 + 74
         d.rounded_rectangle(
@@ -121,7 +145,7 @@ def captions(frame, t, n, u):
             outline=(255, 255, 255, 151),
             width=3,
         )
-        mark(601 - w, 155, n in ("fall", "door", "fumes"), 30)
+        mark(601 - w, 155, bad, 30)
         txt(s, 151, 59, F, 0, 868, 586)
     if n in ("section", "plunge"):
         txt("LEFT WINDOWS", 348, 47, Y, 6)
@@ -154,7 +178,7 @@ def captions(frame, t, n, u):
     if n == "verge":
         txt("100 ft", 213, 161, Y, 12)
         txt("(about 30 m)", 346, 64, F, 7)
-    if n == "call" and t >= when(12, "never"):
+    if n == "call" and t >= when(17, "never"):
         txt("NEVER GO BACK IN", 252, 86, R)
     y = {
         "section": 0.848,
@@ -182,8 +206,7 @@ def captions(frame, t, n, u):
         "aid": 0.878,
         "low": 0.919,
         "find": 0.846,
-        "window": 0.823,
-        "support": 0.854,
+        **dict.fromkeys(INSERT, 0.887),
         "glasses": 0.838,
         "case": 0.847,
         "fumes": 0.873,
@@ -211,7 +234,9 @@ def captions(frame, t, n, u):
             Image.fromarray(frame).convert("RGBA"),
             Image.fromarray(
                 cv2.resize(
-                    np.asarray(canvas), (frame.shape[1], frame.shape[0]), interpolation=cv2.INTER_AREA
+                    np.asarray(canvas),
+                    (frame.shape[1], frame.shape[0]),
+                    interpolation=cv2.INTER_AREA,
                 )
             ),
         ).convert("RGB")
@@ -225,7 +250,9 @@ def fx(raw, t, n, u, draft):
         if n in ("aid", "verge"):
             blurred = cv2.GaussianBlur(raw, (0, 0), 0.964)
             filtered = cv2.bilateralFilter(blurred, 11, 53, 4)
-            raw = cv2.addWeighted(filtered, 1.23, cv2.GaussianBlur(filtered, (0, 0), 2.94), -0.23, 0)
+            raw = cv2.addWeighted(
+                filtered, 1.23, cv2.GaussianBlur(filtered, (0, 0), 2.94), -0.23, 0
+            )
         a = cv2.medianBlur(raw, 3)
         if n in (
             "react",
@@ -243,7 +270,7 @@ def fx(raw, t, n, u, draft):
             "roll",
             "glasses",
             "hero",
-            "support",
+            *INSERT,
             "stat",
             "release",
             "brace",
@@ -267,13 +294,30 @@ def fx(raw, t, n, u, draft):
     a *= (1 - 0.127 * xx**2 - 0.104 * yy**2)[:, :, None]
     if n in ("curve", "wheel"):
         a = optics(a, t, n)
-    if n in ("curve", "engine", "wreck", "roll", "wheel", "verge", "aid", "call", "escape") or (
-        n == "handle" and t > when(10, "handle")
+    if (
+        (n in ("thrust", "boost") and t > when(15, "legs"))
+        or n
+        in (
+            "curve",
+            "engine",
+            "wreck",
+            "roll",
+            "wheel",
+            "verge",
+            "aid",
+            "call",
+            "escape",
+            "lend",
+            "descent",
+        )
+        or (n == "handle" and t > when(10, "handle"))
     ):
         rng = np.random.default_rng(round(t * 240))
         drops = np.zeros((h, w), np.uint8)
         for x, y, k in rng.random((530, 3)):
             X, Y1 = int(x * w), int(y * h)
+            if n in ("thrust", "boost") and (y > 0.42 or x < 0.13 or x > 0.87):
+                continue
             if n == "handle" and (x > 0.5 or y < 0.29 or y > 0.78):
                 continue
             if n == "call" and y > 0.28:
@@ -353,7 +397,11 @@ def fx(raw, t, n, u, draft):
                     dx = math.sin(angle) * sc * 5
                     dy = math.cos(angle) * sc * 5
                     corners = np.array(
-                        [(px + dx, py + dy), (px - dx, py - dy), (px - dy * twist, py + dx * twist)],
+                        [
+                            (px + dx, py + dy),
+                            (px - dx, py - dy),
+                            (px - dy * twist, py + dx * twist),
+                        ],
                         np.int32,
                     )
                     cv2.fillConvexPoly(glass, corners, (93, 165, 205))
@@ -397,9 +445,14 @@ def fx(raw, t, n, u, draft):
         "fall",
         "inside",
         "stat",
-        "support",
+        *INSERT,
     ):
         a *= np.array([1.11, 1.038, 0.99], "f") if draft else np.array([1.01, 0.994, 0.99], "f")
+    if draft and n in ("signal", "thrust", "boost", "grips", "rebound", "descent", "lend"):
+        a += np.minimum(255 - a, np.sqrt(np.maximum(a, 0)) * 2.1).clip(min=0)
+    if n == "detour" and t >= when(12, "find"):
+        v = np.clip((yy - 0.42) / 0.31, 0, 1)
+        a *= 1 - 0.78 * (v * v * (3 - 2 * v))[:, :, None]
     if n == "inside":
         a *= 1 if int(u * 12) not in (3, 6, 7, 10) else 0.59
     if n == "hero" and draft:
@@ -467,7 +520,9 @@ def optics(a, t, n):
             inv = np.linalg.inv(mat)
             mask = np.zeros((h, w), "f")
             q = np.linspace(0, 2 * math.pi, 96)
-            xy = cv2.perspectiveTransform(np.float32(np.stack((np.cos(q), np.sin(q)), 1))[None], mat)
+            xy = cv2.perspectiveTransform(
+                np.float32(np.stack((np.cos(q), np.sin(q)), 1))[None], mat
+            )
             cv2.fillConvexPoly(mask, np.int32(xy[0]), 1)
             mask = cv2.GaussianBlur(mask, (0, 0), max(1, w * 0.006))[:, :, None]
             blurred = np.zeros_like(a)

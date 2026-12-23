@@ -158,7 +158,8 @@ def plausible(pcm, rate, text):
 def _norm(s):
     s = s.replace("パーセント", "%").replace("ヶ", "か").replace("ケ月", "か月")
     s = re.sub(r"(?<=\d)(km|kg|キロ)", "キロ", s)
-    return re.sub(r"[、。！？!?「」『』<>{}\[\]\s・,.　]", "", s)
+    # 叫び声などの伸ばし方（ぉ・っ・ー）は、書き起こしで省かれることが多いので比べない
+    return re.sub(r"[、。！？!?「」『』<>{}\[\]\s・,.　…ぁぃぅぇぉっー〜～]", "", s)
 
 
 def decode_audio(data, mime=""):

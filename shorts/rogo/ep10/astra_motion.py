@@ -21,6 +21,8 @@ import numpy as np
 cv.setNumThreads(1)
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT.parents[2] / "_work/ep10_motion"
+ADD_WORK = ROOT.parents[2] / "_work/ep10_add"
+ADDED = {"B02b", "D02b", "D04b", "E04b", "E06", "E07", "G04b", "H02b", "K02b", "L02b"}
 CUTS = json.loads((ROOT / "cut_lengths.json").read_text())
 IDS = {i.split("_")[0]: i for i in CUTS}
 Y, X = np.indices((360, 640), dtype="f")
@@ -74,7 +76,9 @@ def encode(key, crf=17):
     src = cv.imread(str(ROOT / "images" / f"{name}.png"))
     assert src.shape == (1080, 1920, 3)
     shot = Shot(key, src)
-    with TemporaryDirectory(dir=WORK) as d:
+    work = ADD_WORK if key in ADDED else WORK
+    work.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=work) as d:
         tmp = Path(d) / "movie.mp4"
         with av.open(str(tmp), "w", options={"movflags": "+faststart", "movie_timescale": "15360"}) as out:
             v = out.add_stream("libx264", rate=30)
@@ -125,12 +129,11 @@ def encode(key, crf=17):
 
 def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
-    WORK.mkdir(exist_ok=True, parents=True)
     (ROOT / "clips").mkdir(exist_ok=True)
     for k in sys.argv[1:] or IDS:
         if k in ("E04", "H01b"):
             quality = 22
-        elif k in ("D05", "D06", "E02", "E03", "H03"):
+        elif k in ("D04b", "D05", "D06", "E02", "E03", "E06", "E07", "H03"):
             quality = 20
         elif k.startswith("A") or k in ("B01", "B01b", "C01", "C02", "C03", "C04", "C05"):
             quality = 17
@@ -430,6 +433,18 @@ class Shot:
                 )
             self.motes(290, 246, 80, 88, 27)
             self.sun(542, 115, 175, 97, 0.17)
+        elif k == "B02b":
+            self.sun(156, 43, 118, 70, 0.33)
+            self.motes(210, 82, 72, 95, 64)
+            self.glasses(172, 128, 184, 133, 5, 5, 8.2, 2.9)
+            # The narration traces the chalk line west, then introduces the gift.
+            if 7.6 < t < 12.4:
+                x = 331 - 81 * ease((t - 8.2) / 3.5)
+                y = np.interp(x, [250, 275, 303, 331], [130, 133, 129, 132])
+                a = ease((t - 7.6) / 0.6) * ease((12.4 - t) / 0.7)
+                self.paint((oval(x, y, 17, 12) * 0.51 + oval(x, y, 5, 4)) * a, gold)
+            self.sun(208, 206, 75, 59, 0.26)
+            self.paint(oval(378, 288, 64, 37) * beat(t, 22, 2.1) * 0.47, gold)
         elif k == "B03":
             self.blink(
                 [2.4, 6.6, 10.3, 14.4, 18.7, 22.1],
@@ -557,12 +572,37 @@ class Shot:
             self.paint(oval(419, 169, 17, 13) * beat(t, 2.42, 0.31) * 0.85)
             self.lamp(191, 26, 99, 73, 0.41)
             self.lamp(334, 248, 86, 61, 0.29)
+        elif k == "D02b":
+            self.lamp(179, 34, 81, 55, 0.4)
+            self.glasses(433, 104, 443, 101, 4, 3, 7.4, 0.6)
+            self.shine(oval(135, 182, 18, 11, 0.7), 135, 182, 45, 7.9, -1.2, 0.54, 4)
+            self.shine(poly(206, 119, 256, 109, 398, 126, 398, 174, 207, 169),
+                       303, 148, 243, 8.1, 2.9, 0.34, 23)
+            self.shine(oval(314, 276, 94, 28), 314, 276, 218, 8.1, 2.3, 0.32, 29)
+            for x in (211, 281):
+                self.lamp(x, 172, 21, 14, 0.62, hot)
+        elif k == "D04b":
+            glass = poly(0, 0, 38, 0, 45, 38, 45, 259, 38, 274, 0, 302)
+            glass = glass + poly(122, 34, 149, 62, 149, 86, 117, 139, 149, 196,
+                                 149, 229, 115, 247, 109, 181)
+            self.lights(glass, 1, 42, 72, 238, 383 * t)
+            self.mist(396, 117, 42, 91, 0.39)
+            self.steam(408, 193, 40, 164, -28, 0.26, 0.77)
+            self.lamp(325, 9, 85, 53, 0.38)
+            self.shine(oval(426, 195, 7, 47), 426, 195, 47, 6.7, 0.5, 0.49, 6)
         elif k == "D03":
             self.lamp(49, 134, 95, 117, 0.48)
             self.lamp(192, 34, 78, 81, 0.42)
             self.shine(poly(349, 148, 632, 187, 632, 210, 349, 216), 478, 179, 361, 7.8, 1.9, 0.4, 32)
             self.shine(oval(444, 275, 158, 65, 0.55), 461, 262, 349, 7.8, 1.18, 0.32, 35)
             self.shine(poly(2, 176, 101, 174, 113, 217, 3, 218), 58, 190, 154, 6.7, 0.5, 0.43, 19)
+        elif k == "E04b":
+            self.uncouple()
+            self.lamp(105, 44, 61, 50, 0.38)
+            self.glasses(515, 207, 525, 211, 4, 3, 8.7, -2.7)
+            self.paint(oval(177, 109, 125, 42) * ease(t / 13) * 0.22, (162, 190, 255))
+            self.shine(poly(321, 133, 426, 102, 425, 228, 318, 222),
+                       375, 170, 168, 11, -3, 0.29, 21)
         elif k == "E05":
             strength = ease((t - 0.6) / 7)
             self.paint(oval(122, 117, 144, 104) * strength * 0.48, (164, 221, 255))
@@ -570,8 +610,59 @@ class Shot:
             self.lamp(70, 302, 89, 95, 0.31)
             self.mist(105, 167, 110, 49, 0.32)
             self.shine(oval(268, 110, 12, 19, 0.7), 268, 110, 39, 8.6, 1.5, 0.37, 6)
+        elif k == "E06":
+            river = poly(144, 187, 195, 199, 204, 204, 174, 222, 182, 229, 115, 251,
+                         96, 244, 107, 236, 159, 218, 174, 205)
+            self.waves(river, 0.84)
+            self.mist(129, 113, 120, 42, 0.17)
+            self.sun(101, 197, 109, 56, 0.19)
+            self.lamp(69, 306, 62, 61, 0.24)
+            self.paint(oval(153, 52, 100, 26) * beat(t, 11.3, 3.2) * 0.36)
+            self.shine(oval(311, 171, 9, 13), 311, 171, 39, 9.8, -0.25, 0.49, 5)
+            for center in (14.15, 14.82, 15.28, 16.35):
+                self.paint(oval(341, 169, 34, 36) * beat(t, center, 0.31) * 0.18, hot)
+        elif k == "E07":
+            lake = poly(13, 190, 625, 190, 625, 294, 612, 322, 583, 331, 405, 331,
+                        405, 288, 321, 285, 272, 277, 219, 254, 166, 261, 168, 233, 13, 237)
+            self.waves(lake * (0.19 + 0.64 * oval(326, 244, 140, 112, 0.41)))
+            self.mist(314, 176, 164, 18, 0.27)
+            self.lamp(319, 192, 118, 45, 0.31, hot)
+            self.sun(116, 300, 132, 68, 0.27)
         else:
             self.night()
+
+    def uncouple(self):
+        # Recede toward the rail vanishing point as one rigid layer. The nearer
+        # train covers its original position until it reaches the painted gap.
+        s = 1 + 0.132 * (1 - ease((self.t - 6.2) / 6.3))
+        if s > 1:
+            if not hasattr(self, "train"):
+                train = self.src[300:870, :900].copy()
+                # Continue the windows behind the foreground column.
+                extension = cv.getRotationMatrix2D((-85, 300), 0, 0.855)
+                train[:, :91] = cv.warpAffine(train, extension, (91, 570))
+                contour = [
+                    (58, 242), (90, 229), (165, 198), (230, 172), (339, 126),
+                    (415, 97), (442, 91), (492, 85), (518, 84), (551, 86),
+                    (603, 95), (636, 107), (656, 119), (679, 138), (707, 167),
+                    (721, 185), (734, 203), (735, 290), (747, 314), (748, 346),
+                    (744, 386), (733, 428), (717, 484), (715, 505), (696, 517),
+                    (652, 526), (573, 522), (514, 523), (443, 515), (376, 491),
+                    (58, 362),
+                ]
+                alpha = cv.fillPoly(np.zeros(train.shape[:2], np.uint8),
+                                    [np.int32(contour)], 255, lineType=cv.LINE_AA)
+                self.train = np.dstack((train, alpha))
+            matrix = cv.getRotationMatrix2D((-85, 300), 0, s)
+            layer = cv.warpAffine(self.train, matrix, (900, 570))
+            dst = self.pic[300:870, 89:900]
+            a = layer[:, 89:, 3].astype("f") / 255
+            cv.blendLinear(dst, layer[:, 89:, :3], 1 - a, a, dst)
+        for x in (181, 240):
+            u = (x + 28) * s - 28
+            self.paint(oval(u, 200 + 21 * s, 23, 12) * (0.32 + 0.29 * beat(self.t, 7.4, 1.8)),
+                       (66, 75, 255))
+            self.paint(oval(u + 5, 304, 15, 28) * 0.27, (70, 99, 255))
 
     def mist(self, x, y, w, h, p):
         b = box(x, y, w, h)
@@ -851,6 +942,16 @@ class Shot:
             r = np.hypot((X[area] - 316) * 0.19, Y[area] - 326)
             a = ease(1 - abs(r - 2 - (t * 13) % 32) / 1.5) * ease((36 - r) / 18) * ease((Y[area] - 311) / 12)
             self.paint(a * 0.67, hot, area)
+        elif k == "G04b":
+            self.steam(174, 187, 18, 58, 13, 0.61)
+            self.steam(440, 289, 24, 72, 7, 0.57, 0.86)
+            self.steam(436, 289, 14, 51, -9, 0.35, 1.14)
+            garden = poly(97, 0, 402, 0, 402, 149, 356, 159, 357, 132, 358, 107,
+                          331, 72, 287, 62, 264, 95, 260, 158, 194, 183, 166, 117, 138, 75, 94, 69)
+            self.breeze(92, -12, 316, 206, garden, 17, 0.85, 0.61)
+            self.waves(poly(354, 172, 397, 174, 393, 197, 354, 207, 347, 191), 0.71)
+            self.sun(589, 151, 74, 105, 0.28)
+            self.glasses(133, 110, 152, 105, 7, 5, 9.3, 1.1)
         elif k in ("G04", "G05"):
             self.lamp(48, 230, 70, 84, 0.45)
             self.sun(572, 200, 106, 109, 0.3)
@@ -943,6 +1044,16 @@ class Shot:
             self.sun(520, 230, 143, 186, 0.41)
             self.lamp(73, 37, 91, 89, 0.32)
             self.shine(poly(252, 277, 356, 274, 353, 318, 253, 324), 307, 300, 150, 7.1, 1.25, 0.37, 14)
+        elif k == "H02b":
+            pane = poly(175, 0, 435, 0, 435, 134, 411, 128, 400, 60, 388, 32,
+                        365, 16, 321, 17, 278, 69, 300, 144, 268, 157, 265, 98, 246, 56, 184, 31)
+            self.breeze(159, -9, 289, 174, pane, 14, 0.86, 0.73)
+            self.sun(566, 282, 142, 110, 0.36)
+            self.steam(229, 216, 19, 69, 22, 0.65)
+            self.steam(238, 216, 12, 51, 3, 0.37, 1.21)
+            self.steam(310, 295, 19, 54, -11, 0.49)
+            self.glasses(321, 104, 352, 94, 10, 7, 8.4, -1.2)
+            self.shine(oval(223, 256, 25, 12), 223, 256, 64, 9.6, 2.1, 0.35, 7)
         elif k == "H03":
             self.skiff()
             self.lamp(434, 145, 110, 84, 0.23)
@@ -1164,6 +1275,21 @@ class Shot:
                 if amount:
                     self.paint(oval(x, 272, 32, 41, 0.54) * amount * 0.83, (224, 251, 255))
             self.shine(oval(330, 210, 37, 12, 0.39), 330, 210, 90, 22, -10, 0.64, 8)
+        elif k == "K02b":
+            self.home(328, 56)
+            self.cups((155, 282, 24, 13), (505, 300, 26, -11))
+            self.glasses(175, 132, 198, 124, 8, 6, 8.7, 0.1)
+            self.glasses(395, 190, 424, 182, 10, 4, 7.3, -0.7)
+            self.shine(poly(349, 220, 356, 219, 369, 256, 360, 255),
+                       358, 239, 54, 9.4, 2.7, 0.59, 7)
+            # Pick out the plan, then the actual expenses in narration order.
+            if not hasattr(self, "paper"):
+                gray = cv.cvtColor(self.src, cv.COLOR_BGR2GRAY)
+                ink = cv.resize(gray, (640, 360), interpolation=cv.INTER_AREA)
+                self.paper = ease((cv.erode(ink, np.ones((3, 3), np.uint8)).astype("f") - 181) / 42)
+            for x, mid in ((291, 4.2), (365, 7.2), (291, 9.8), (365, 11.8)):
+                if abs(t - mid) < 1.33:
+                    self.paint(self.paper * oval(x, 305, 34, 33, 0.6) * beat(t, mid, 1.33) * 0.59, hot)
         elif k == "K03":
             self.home()
             self.cups((38, 319, 34, 8), (583, 319, 34, -18))
@@ -1205,6 +1331,16 @@ class Shot:
             self.shine(poly(299, 98, 403, 96, 382, 323, 270, 318), 332, 203, 227, 10.1, 1.24, 0.29, 31)
             self.paint(oval(343, 192, 64, 58) * (0.28 + 0.48 * beat(t, 6.7, 4.4)), (173, 241, 255))
             self.shine(poly(168, 139, 196, 120, 191, 142, 165, 172), 180, 146, 39, 7.9, 0.29, 0.62, 8)
+        elif k == "L02b":
+            self.home(325, 56)
+            self.glasses(189, 110, 213, 116, 9, 6, 8.1, -2.2)
+            self.motes(260, 90, 51, 74, 23)
+            cover = poly(130, 173, 233, 149, 240, 176, 231, 187, 234, 207, 250, 210,
+                         259, 270, 198, 282, 219, 262, 210, 242, 163, 262, 150, 275)
+            self.shine(cover, 195, 218, 189, 11.2, -3.4, 0.41, 20)
+            for x in (155, 182):
+                self.paint(oval(x, 237, 13, 9) * (0.24 + 0.59 * beat(t, 9.6, 2.1)), gold)
+            self.lamp(499, 309, 101, 61, 0.25)
         elif k == "L03":
             self.home(317, 56)
             self.cups((118, 302, 32, -17), (494, 302, 33, 11))

@@ -51,3 +51,34 @@ Unofficial fan video. Slam Dunk © Takehiko Inoue. Anime © Takehiko Inoue, Toei
 **Pinned comment**
 
 Which spot would you visit first: 1, 2, 3 or 4? 🏀 And which anime should we map next?
+
+## Video 2: Evangelion
+
+**Title (pick one)**
+1. The Real Tokyo-3 Is in Hakone 🇯🇵 #evangelion #shorts
+2. Evangelion in Real Life: 4 Spots in Japan #shorts
+3. Where Is Evangelion Set? Fly Over the Real Tokyo-3 #shorts
+
+**Description**
+
+The real-life setting of Tokyo-3 from Neon Genesis Evangelion is Hakone, in Kanagawa, Japan, about 80 minutes from Shinjuku by express train. Fly over four spots in 3D:
+
+1️⃣ Tokyo-3: Sengokuhara (仙石原)
+2️⃣ Operation Yashima: Mount Futago, the sniper position (下二子山)
+3️⃣ Shinji runs away: Owakudani, reported as the setting (大涌谷)
+4️⃣ The station: Hakone-Yumoto Station, rebuilt since the series (箱根湯本駅)
+
+🙏 If you visit: Mount Futago is closed to hikers, so enjoy it from a distance. Owakudani is an active volcanic area. Check the latest access and ropeway information before you go.
+
+💬 Which anime should we map next?
+
+The city and the beam of light are fictional and were made for this video. 3D map made with data from the Geospatial Information Authority of Japan (GSI), Kanagawa Prefecture and Project PLATEAU (MLIT), edited by Anime Flyover. Building details, trees and vehicles are partly estimated. AI voice.
+Unofficial fan video. Evangelion © khara, Project Eva.
+
+#evangelion #anime #japan #hakone #animeflyover
+
+**Tags:** evangelion, neon genesis evangelion, evangelion real life, tokyo-3, tokyo 3 real life, operation yashima, hakone, hakone yumoto, owakudani, lake ashi, sengokuhara, mount fuji, anime locations, anime pilgrimage, seichi junrei, japan travel
+
+**Pinned comment**
+
+Which spot would you visit first: 1, 2, 3 or 4? And which anime should we map next?

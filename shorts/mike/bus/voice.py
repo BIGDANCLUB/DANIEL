@@ -20,13 +20,16 @@ def request(path, body):
     req = urllib.request.Request(
         api.API + "/" + path,
         json.dumps(body).encode(),
-        headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"},
+        headers={
+            "x-goog-api-key": os.environ["GEMINI_API_KEY"],
+            "Content-Type": "application/json",
+        },
     )
     if "-tts" in path:
         with (D / "calls").open("a+") as log:
             fcntl.flock(log, fcntl.LOCK_EX)
             log.seek(0)
-            if max(2, len(log.readlines())) >= 8 or len(list(D.glob("take-*.count"))) >= 6:
+            if len(log.readlines()) >= 6 or len(list(D.glob("take-*.count"))) >= 4:
                 raise SystemExit("TTS budget used")
             (D / f"take-{len(list(D.glob('take-*.count'))) + 1}.count").touch(exist_ok=False)
             print(
@@ -81,7 +84,11 @@ def check(p, expected):
     transcript = p.with_suffix(".txt")
     if not transcript.exists():
         parts = [
-            dict(inlineData=dict(mimeType="audio/wav", data=base64.b64encode(p.read_bytes()).decode())),
+            dict(
+                inlineData=dict(
+                    mimeType="audio/wav", data=base64.b64encode(p.read_bytes()).decode()
+                )
+            ),
             dict(
                 text="Transcribe English verbatim, preserving every word and contraction. Spell numbers out in words. Return only the transcript."
             ),
@@ -144,6 +151,8 @@ def align(x, expected):
     from pocketsphinx import Decoder
 
     d = Decoder(loglevel="ERROR")
+    if not d.lookup_word("window's"):
+        d.add_word("window's", "W IH N D OW Z")
     if not d.lookup_word("upwind"):
         d.add_word("upwind", "AH P W IH N D")
     d.set_align_text(" ".join(expected))
@@ -179,103 +188,8 @@ def split(p, lines):
     return [raw[a:b] for a, b in zip(cuts, cuts[1:])]
 
 
-def master(paths):
-    xs = []
-    aligned = []
-    for p, l in zip(paths, LINES):
-        x = samples(read(p))
-        m = [list(a) for a in align(x, words(l))]
-        # Shorten only unvoiced gaps.
-        for i in range(len(m) - 1, 0, -1):
-            a, b = m[i - 1][2], m[i][1]
-            if b - a > 24:
-                x = np.r_[x[: (a + 10) * 240], x[(b - 10) * 240 :]]
-                for k in m[i:]:
-                    k[1] -= b - a - 20
-                    k[2] -= b - a - 20
-        xs.append(x)
-        aligned.append(m)
-    tempo = sum(map(len, xs)) / R / (78 - sum(GAPS) - BEAT_TOTAL)
-    out = np.zeros(80 * R)
-    start = 0
-    marks = []
-    for m, x, gap in zip(aligned, xs, GAPS):
-        z = filter_audio(x, "atempo=%.6f,atempo=%.6f,highpass=f=70" % (tempo**0.5, tempo**0.5))
-        # The tempo filter is linear, so carry the first alignment over instead of repeating it.
-        r = len(z) / len(x) / 100
-        a = [(w, s * r, e * r) for w, s, e in m]
-        a[-1] = (a[-1][0], a[-1][1], len(z) / R)
-        if len(marks) + 1 in BEATS:
-            key, pause = BEATS[len(marks) + 1]
-            j = index(len(marks) + 1, key)
-            k = round((a[j - 1][2] + a[j][1]) * R / 2)
-            z = np.r_[z[:k], np.zeros(round(R * pause)), z[k:]]
-            a[j:] = [(w, s + pause, e + pause) for w, s, e in a[j:]]
-        marks.append(a)
-        out[start : start + len(z)] = z
-        start += len(z) + round(gap * R)
-    api._write(str(W / "voice.wav"), pcm(out[:start]), R)
-    save_timing(marks, "recorded", len(words(" ".join(LINES))) / (start / R - sum(GAPS) - BEAT_TOTAL))
-
-
-def batch():
-    import hashlib
-
-    folder = D / hashlib.sha256("\n".join(LINES).encode()).hexdigest()[:12]
-    folder.mkdir(exist_ok=True)
-    paths = [folder / f"{j + 1:02}.wav" for j in range(13)]
-    todo = [j for j, p in enumerate(paths) if not p.exists()]
-    for attempt in range(6):
-        if not todo:
-            break
-        name = folder.name + "_" + "_".join(map(str, todo)) + "_" + str(attempt)
-        group = [LINES[j] for j in todo]
-        p = record(name, "Charon", group)
-        whole = check(p, " ".join(group))
-        try:
-            parts = split(p, group)
-        except (ValueError, RuntimeError):
-            # Align against what was actually heard when a paragraph was omitted.
-            heard = words(p.with_suffix(".txt").read_text())
-            script = words(" ".join(group))
-            m = align(samples(read(p)), heard)
-            mapping = {}
-            for i, k, length in difflib.SequenceMatcher(
-                None, script, heard, autojunk=False
-            ).get_matching_blocks():
-                mapping.update({i + x: k + x for x in range(length)})
-            raw = read(p)
-            parts = []
-            i = 0
-            for line in group:
-                count = len(words(line))
-                if all(i + x in mapping for x in range(count)):
-                    a = m[mapping[i]][1]
-                    b = m[mapping[i + count - 1]][2]
-                    parts.append(raw[max(0, a - 3) * 480 : (b + 3) * 480])
-                else:
-                    parts.append(None)
-                i += count
-        assert len(parts) == len(todo)
-        if whole[0]:
-            print("Checking divergent take paragraph by paragraph", flush=True)
-        for j, raw in zip(todo, parts):
-            if not raw or len(raw) / (2 * R) < len(words(LINES[j])) * 0.135:
-                continue
-            temp = D / f"{name}-p{j + 1}.wav"
-            api._write(str(temp), vb.skill.trim(raw, R, keep=0.07), R)
-            if check(temp, LINES[j])[0] == 0:
-                try:
-                    align(samples(read(temp)), words(LINES[j]))
-                except (ValueError, RuntimeError):
-                    continue
-                paths[j].write_bytes(temp.read_bytes())
-        todo = [j for j in todo if not paths[j].exists()]
-    if todo:
-        raise SystemExit(f"Needs review {todo}")
-    master(paths)
-    (W / "STATUS.txt").write_text("録音・照合済み\n")
-
-
 if __name__ == "__main__" and sys.argv[1:] == ["record"]:
-    batch()
+    # The original performance is locked. Never re-record the retained lines.
+    from insert8 import build
+
+    build()

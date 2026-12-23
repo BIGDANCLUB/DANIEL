@@ -28,7 +28,8 @@ def env(t, attack=0.009, release=0.077):
 
 def noise(t, low, high):
     a = signal.sosfilt(
-        signal.butter(2, (low, high), btype="bandpass", fs=R, output="sos"), rng.normal(size=t.shape)
+        signal.butter(2, (low, high), btype="bandpass", fs=R, output="sos"),
+        rng.normal(size=t.shape),
     )
     return a / (np.std(a) + 1e-8)
 
@@ -163,20 +164,56 @@ def events():
     for a, b in [
         ("hook", "button"),
         ("hero", "hero"),
-        ("brace", "support"),
+        ("brace", "descent"),
         ("case", "verge"),
     ]:
         flames(SHOTS[a][0], SHOTS[b][1])
     flames(when(4, "flames"), SHOTS["glasses"][1])
     for name in ["fall", "door", "fumes", "brace", "low", "find", "case"]:
         cue(SHOTS[name][0], name in ("brace", "low", "find"))
-    for n, k in [(5, "buckle"), (8, "clicks"), (10, "handle"), (12, "nine")]:
+    for n, k in [(5, "buckle"), (8, "clicks"), (10, "handle"), (17, "nine")]:
         metal(when(n, k))
     metal(mix_shot("fasten", 0.83))
     creak(when(2, "hanging"), 0.86)
     creak(when(8, "frame"), 0.46)
     creak(when(10, "turn"), 0.69)
-    creak(when(11, "swing"), 0.36)
+    for n in ("lend", "detour", "rebound", "grips", "descent"):
+        cue(SHOTS[n][0], n != "rebound")
+    for at, vol in [
+        (when(12, "jammed"), 0.38),
+        (when(13, "bounces"), 0.6),
+        (when(13, "windows") - 0.146, 0.52),
+        (when(15, "step"), 0.34),
+        (when(15, "seats"), 0.32),
+        (when(15, "together"), 0.49),
+        (when(16, "jump"), 0.24),
+    ]:
+        hit(at, vol)
+    for at in (when(13, "tests"), when(15, "bar"), when(15, "flat")):
+        metal(at)
+    creak(when(15, "drive"), 0.95)
+    for at, span in [
+        (when(11, "first"), 1.84),
+        (when(15, "together"), SHOTS["case"][0] - when(15, "together")),
+    ]:
+        t = axis(span)
+        put(at, noise(t, 1120, 10300) * env(t, 0.12, 0.22), 0.023, 0.22)
+    # Short resonant knocks without the sound of breaking glass. The bag has
+    # a softer attack. A scraping tail tracks the passenger down the bodywork.
+    for at, level in ((when(13, "bounces"), 0.061), (when(13, "windows") - 0.146, 0.028)):
+        t = axis(0.48)
+        put(
+            at,
+            (osc(t, 356) + 0.56 * osc(t, 677) + 0.24 * osc(t, 1377))
+            * env(t, 0.001)
+            * np.exp(-12 * t),
+            level,
+            0.18,
+        )
+    cue(when(13, "open"), True)
+    t = axis(0.87)
+    put(when(16, "feet") - 0.09, noise(t, 430, 1840) * env(t, 0.19, 0.22), 0.034, -0.14)
+    creak(when(16, "swing"), 0.36)
     for n, k in [(2, "fall"), (3, "stick"), (10, "tonight")]:
         t = axis(0.48)
         put(when(n, k) - 0.14, noise(t, 133, 1030) * env(t, 0.26, 0.22), 0.095)
@@ -184,11 +221,13 @@ def events():
     for j in range(3):
         t = axis(0.38)
         put(
-            mix_shot("circus", 0.78 + 0.048 * j), osc(t, 740 + j * 181) * env(t) * np.exp(-7 * t), 0.083
+            mix_shot("circus", 0.78 + 0.048 * j),
+            osc(t, 740 + j * 181) * env(t) * np.exp(-7 * t),
+            0.083,
         )
     for a, b in [
         (when(4, "friday"), when(5, "he punches")),
-        (when(12, "get"), SHOTS["porch"][0]),
+        (when(17, "get"), SHOTS["porch"][0]),
     ]:
         t = axis(b - a)
         for side in [-0.9, 0.9]:
@@ -250,9 +289,9 @@ def events():
             0.116,
         )
     hit(SHOTS["escape"][0], 0.41)
-    t = axis(SHOTS["porch"][0] - when(12, "upwind"))
+    t = axis(SHOTS["porch"][0] - when(17, "upwind"))
     put(
-        when(12, "upwind"),
+        when(17, "upwind"),
         np.sin(2 * np.pi * np.cumsum(617 + 157 * osc(t, 0.51)) / R) * env(t, 0.69, 1.25),
         0.015,
         0.49,

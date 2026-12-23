@@ -19,11 +19,13 @@ JST = timezone(timedelta(hours=9))
 
 def validate():
     assert all([w for w, *_ in row] == words(line) for row, line in zip(ROWS, LINES, strict=True))
-    assert 70 <= END <= 80 and len(ROWS) == 13
+    assert 100 <= END <= 105 and len(ROWS) == 18
+    assert [p["p"] for p in DATA["paragraphs"]] == list(range(1, 19))
     assert sorted(ORDER) == sorted(SHOTS)
     assert [k for frames in TIMELINE.values() for k in frames] == list(range(math.ceil(END * FPS)))
     assert all(frames and all(n == shot(k / FPS) for k in frames) for n, frames in TIMELINE.items())
     if DATA["mode"] == "recorded":
+        assert abs(DATA["insert_frames"] - (END - 77.9975) * FPS) < 0.002
         with wave.open(str(W / "voice.wav")) as voice:
             assert (voice.getnchannels(), voice.getframerate(), voice.getsampwidth()) == (
                 1,
@@ -253,7 +255,7 @@ def main():
         from sound import master
 
         master(root)
-        queue.assemble(root / "mix3.wav", W / "BUS-001.mp4")
+        queue.assemble(root / "mix3.wav", W / "BUS-001-extended.mp4")
         (root / "mix3.f32").unlink(missing_ok=True)
     except BaseException as exc:
         queue.report(f"結合中断 {type(exc).__name__} {exc}")

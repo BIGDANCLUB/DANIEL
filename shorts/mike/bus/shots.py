@@ -732,7 +732,7 @@ def aisle(n):
         def call(t, u, n):
             background(t)
             z = smooth(u, 0.04, 0.59)
-            tap = smooth(t, when(12, "nine"), when(12, "one one"))
+            tap = smooth(t, when(17, "nine"), when(17, "one one"))
             r.location.z = -0.038 + 0.008 * sin(4 * t)
             absolute(r, "Head", xyz(24 - 6 * z, 2, -19))
             rotate(r, "Spine", xyz(4, 0, -9))
@@ -774,14 +774,13 @@ def aisle(n):
             )
 
         return call
-    window = n in ("window", "support")
-    base, (h, sp) = cabin(empty=True, vent=window)
+    base, (h, sp) = cabin(empty=True)
     fire = light_inside(behind=n == "low")
-    if n not in ("escape", "glasses", "case", "handle") and not window:
+    if n not in ("escape", "glasses", "case", "handle"):
         haze = smoke(n == "fumes")
     else:
         haze = None
-    if n in ("door", "fumes", "low", "handle", "escape", "support"):
+    if n in ("door", "fumes", "low", "handle", "escape"):
         r = cast(
             "npc_man" if n in ("door", "fumes") else "npc_woman" if n == "escape" else "mike", True
         )
@@ -809,22 +808,6 @@ def aisle(n):
         box((-3.8, 0, -0.08), (3, 6, 0.145), mat("34475a", 0.2, 0.4, grain=6))
         lamp((-4.38, -0.697, 2.273), 41, "92d6ff", 1.24, (-2.49, 0, 1.17))
         lamp((-2.758, 1.132, 1.914), 16, "ffad5c", 0.74, (-2.65, 0, 1.22))
-    if window:
-        w = obj(None, (-1.77, -0.93, 2.45))
-        box((0.517, 0, 0.01), (1.053, 1.473, 0.041), mat("355067", 0.163, 0.34), 0.016, w)
-        for j in [-1, 1]:
-            box((0.517, j * 0.711, 0), (1.13, 0.052, 0.082), chrome(), 0.018, w)
-        box((0.918, 0, -0.028), (0.139, 1.33, 0.021), led("ba241a", 0.74), 0.01, w)
-        sign = label("EMERGENCY EXIT", (0.918, 0, -0.044), 0.126, led("ffffff", 1.52), w)
-        sign.rotation_euler = (-pi, 0, pi / 2)
-        rod((0.717, -0.25, -0.079), (0.717, 0.25, -0.079), 0.028, gold, w)
-        rod((-0.675, -1.307, 1.84), (-0.675, -0.51, 1.84), 0.024, chrome())
-        for side_y in (-1.307, -0.51):
-            rod((-0.675, side_y, 1.84), (-0.47, side_y, 1.84), 0.021, chrome())
-            rod((-0.47, side_y, 1.838), (-0.47, side_y, 2.42), 0.021, chrome())
-            for x in (-0.675, -0.47):
-                ball((x, side_y, 1.84), (0.064,) * 3, seal)
-        lamp((-0.9, -1.1, 3.21), 179, "abdbff", 1, (-1, -1, 1.5))
     if n == "case":
         b = bag()
     if n == "glasses":
@@ -997,44 +980,6 @@ def aisle(n):
                     (-2.46 - 1.24 * u, 0, 1.151),
                     28,
                     -3 + 6 * u,
-                )
-        if window:
-            v = smooth(t, when(11, "and have"), when(11, "hold"))
-            w.rotation_euler.y = -0.216 * v + 0.021 * sin(16 * t) * v
-            if n == "window":
-                cam((-0.22, -0.93, 0.685 + 0.389 * u), (-0.961, -0.93, 2.45), 24, 0)
-            else:
-                r.location = (-0.982, -0.863, 0.283 + 0.05 * v)
-                boxpos = V((-1, -0.853, 0.14))
-                if not hasattr(step, "podium"):
-                    step.podium = box(boxpos, (0.93, 0.877, 0.28), seal, 0.036)
-                absolute(r, "Head", xyz(-32 + 8 * cos(t * 4), -5, -12))
-                rotate(r, "Spine", xyz(3, 5 * sin(4 * t), 5))
-                face(r, t, down=-14, Focus=0.71)
-                update()
-                for s, i in sides:
-                    ankle(r, s, (-1 + i * 0.156, -0.85 + i * 0.067, 0.373))
-                rot = w.matrix_world.to_quaternion()
-                contact(
-                    r,
-                    "Right",
-                    w.matrix_world @ V((0.53, -0.086, -0.053)),
-                    (-1.52, -1.13, 1.93),
-                    rot @ V((0.91, -0.35, 0)),
-                    rot @ V((0, 0, 1)),
-                    4,
-                )
-                contact(
-                    r,
-                    "Left",
-                    (-0.672, -0.984, 1.842),
-                    (-0.56, -0.892, 1.293),
-                    (0.78, 0.07, 0.58),
-                    (0.77, 0, -1),
-                    52,
-                )
-                cam(
-                    (-0.385, -2.67 + 0.12 * u, 1.396 + 0.19 * u), (-0.995, -0.937, 1.98), 27, -8 + 6 * u
                 )
         if n == "case":
             b.rotation_euler.z = 0.343

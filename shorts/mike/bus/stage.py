@@ -99,7 +99,7 @@ def mesh(p, v, f, m, par=None):
     return obj(d, p, par)
 
 
-def shape(kind, p, d, m, bevel=0, par=None, profile=0.0):
+def shape(kind, p, d, m, bevel=0, par=None, profile=0.5):
     m = mat(m)
     key = (kind, tuple(d), m, bevel, profile)
     if key not in cache:
@@ -129,7 +129,7 @@ def shape(kind, p, d, m, bevel=0, par=None, profile=0.0):
     return obj(cache[key], p, par)
 
 
-def box(p, d, m, b=0, par=None, profile=0.0):
+def box(p, d, m, b=0, par=None, profile=0.5):
     # Profile 0 cuts a stepped notch along every edge. Use 0.5 for a round edge.
     return shape("box", p, d, m, b, par, profile)
 

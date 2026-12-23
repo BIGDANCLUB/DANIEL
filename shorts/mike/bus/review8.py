@@ -1,7 +1,7 @@
 """Render only the added passage. 360p drafts, full Cycles stills, no delivery export.
 
 From this directory, run "python review8.py review" for just the two drafts,
-contact sheet and five verification stills. Separate shots can be resumed with
+contact sheet and six verification stills. Separate shots can be resumed with
 "python review8.py draft-SHOT". Delete the affected numbered draft JPEGs and
 stills before rerendering a changed pose.
 """
@@ -16,17 +16,18 @@ from encode import graded, read
 from reuse import OLD, audit
 from production import TIMELINE
 
-D = W / "review8"
+D = W / "review9"
 RAW = D / "preview"
 RAW.mkdir(exist_ok=True, parents=True)
 START = TIMELINE[INSERT[0]].start
 STOP = TIMELINE[INSERT[-1]].stop
 LOOK = {
     "fist": ("rebound", when(13, "bounces")),
-    "lever": ("grips", when(15, "bar") + 0.08),
+    "signal": ("signal", when(14, "team") + 0.126),
+    "window": ("detour", when(12, "exit") + 0.116),
+    "lend": ("lend", when(11, "first") + 1.54),
     "push": ("thrust", when(15, "together") - 0.091),
     "boost": ("boost", when(16, "one") + 0.13),
-    "slide": ("descent", when(16, "feet") + 0.456),
 }
 
 
@@ -41,7 +42,7 @@ def still(label):
     a, b = SHOTS[n]
     frame = graded(n, k, read(folder, k), folder)
     Image.fromarray(captions(frame, t, n, (t - a) / (b - a))).save(
-        W / f"look8_{label}.jpg", quality=97, subsampling=0
+        W / f"look9_{label}.jpg", quality=97, subsampling=0
     )
 
 
@@ -76,6 +77,8 @@ def draft(n):
 def assembled():
     """Keep all 24 source frames/s on both sides. Do not reburn the old captions."""
     audit()
+    # Copy the approved AAC streams intact. The isolated cut uses a
+    # different audio start to preserve the onset of the first word.
     cmd = [
         "ffmpeg",
         "-hide_banner",
@@ -95,24 +98,19 @@ def assembled():
         "-i",
         "-",
         "-i",
-        str(D / "mix3.wav"),
+        str(W / "animatic8.mp4"),
+        "-i",
+        str(W / "new8.mp4"),
     ]
 
     def branch(start, stop, path):
-        # The isolated clip starts exactly at the initial /f/ of "First".
-        # Rounding that up to a picture boundary trims the onset and adds
-        # the first samples of "Leave" at the opposite end.
-        first_sample = round(48000 * SHOTS["lend"][0]) if start == START else 0
-        last_sample = first_sample + (stop - start) * 2000
         return [
             "-map",
             "0:v",
             "-map",
-            "1:a",
+            "1:a" if start == 0 else "2:a",
             "-vf",
             f"trim=start_frame={start}:end_frame={stop},setpts=PTS-STARTPTS",
-            "-af",
-            f"atrim=start_sample={first_sample}:end_sample={last_sample},asetpts=PTS-STARTPTS",
             "-c:v",
             "libx264",
             "-threads",
@@ -124,9 +122,7 @@ def assembled():
             "-crf",
             "15",
             "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
+            "copy",
             "-movflags",
             "+faststart",
             str(path),
@@ -157,14 +153,34 @@ def assembled():
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("mux failed")
-    (D / "all.mp4").replace(W / "animatic8.mp4")
-    (D / "new.mp4").replace(W / "new8.mp4")
+    (D / "all.mp4").replace(W / "animatic9.mp4")
+    (D / "new.mp4").replace(W / "new9.mp4")
     verify_review()
 
 
 def verify_review():
-    for name, start, stop in [("animatic8", 0, math.ceil(END * 24)), ("new8", START, STOP)]:
+    for name, start, stop in [("animatic9", 0, math.ceil(END * 24)), ("new9", START, STOP)]:
         clip = W / f"{name}.mp4"
+
+        def audio_hash(path):
+            return subprocess.check_output(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-i",
+                    str(path),
+                    "-map",
+                    "0:a",
+                    "-c:a",
+                    "copy",
+                    "-f",
+                    "hash",
+                    "-",
+                ]
+            )
+
+        assert audio_hash(clip) == audio_hash(W / (name[:-1] + "8.mp4"))
         video, audio = json.loads(
             subprocess.check_output(
                 ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(clip)]
@@ -189,7 +205,7 @@ def verify_review():
             idx = (k - start) // 12
             x, y = idx % 8 * 316, idx // 8 * 586
             img = Image.fromarray(pic[:, :, ::-1])
-            if name == "new8":
+            if name == "new9":
                 sheet.paste(img.resize((306, 544), Image.Resampling.LANCZOS), (x + 5, y + 3))
                 draw.text(
                     (x + 10, y + 550),
@@ -201,22 +217,18 @@ def verify_review():
                 img.resize((136, 242)).save(D / f"watch{idx:03d}.jpg", quality=93)
         assert not v.read()[0]
         v.release()
-        if name == "new8":
-            sheet.save(W / "new8_sheet.jpg", quality=94, subsampling=0)
+        if name == "new9":
+            sheet.save(W / "new9_sheet.jpg", quality=94, subsampling=0)
         print(name, stop - start, video["duration"], audio["duration"])
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["review"]:
-        args = [*("draft-" + n for n in INSERT), *LOOK, "mix", "assemble"]
+        args = [*("draft-" + n for n in INSERT), *LOOK, "assemble"]
     for name in args:
         if name.startswith("draft-"):
             draft(name[6:])
-        elif name == "mix":
-            import sound
-
-            sound.master(D)
         elif name == "assemble":
             assembled()
         elif name == "verify":

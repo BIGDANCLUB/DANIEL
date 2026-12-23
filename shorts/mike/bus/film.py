@@ -37,8 +37,9 @@ LOOK.update(
 def build(n):
     if n in INSERT:
         from escape8 import build_insert
+        from knit9 import fit_passengers
 
-        return build_insert(n)
+        return fit_passengers(build_insert(n), n)
 
     if n in ("hug", "react", "chase", "catch", "porch"):
         from home import home

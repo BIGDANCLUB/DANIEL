@@ -448,6 +448,11 @@ def fx(raw, t, n, u, draft):
         *INSERT,
     ):
         a *= np.array([1.11, 1.038, 0.99], "f") if draft else np.array([1.01, 0.994, 0.99], "f")
+    if draft and n in ("signal", "thrust", "boost", "grips", "rebound", "descent", "lend"):
+        a += np.minimum(255 - a, np.sqrt(np.maximum(a, 0)) * 2.1).clip(min=0)
+    if n == "detour" and t >= when(12, "find"):
+        v = np.clip((yy - 0.42) / 0.31, 0, 1)
+        a *= 1 - 0.78 * (v * v * (3 - 2 * v))[:, :, None]
     if n == "inside":
         a *= 1 if int(u * 12) not in (3, 6, 7, 10) else 0.59
     if n == "hero" and draft:

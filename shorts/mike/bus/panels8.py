@@ -34,19 +34,22 @@ def arrow(d, p, q, col, w=19):
 def notes(d, txt, n, t, u):
     gold = "#ffda3d"
     coral = "#ff493b"
+    if n in ("load", "signal") and when(14, "eighty") <= t < when(14, "so"):
+        # Carry the number onto the two-shot; only nine frames of the
+        # diagram remain after the spoken cue.
+        txt("85 lb", 999 if n == "load" else 1270, 145 if n == "load" else 106, gold, 11)
+        txt("(about 39 kg) · one NTSB investigation", 1483, 47, "white", 6, 863)
     if n == "load":
         v = ease(u, 0.15, 0.75)
         a = 1.23 * v
-        x = 322 + 349 * cos(a)
-        y = 701 - 346 * sin(a)
+        x = 352 + 305 * cos(a)
+        y = 595 - 305 * sin(a)
         arrow(d, (x + 72, y - 174), (x + 72, y - 8), coral, 26)
         arrow(d, (x + 13, y + 274), (x + 13, y + 63), gold, 27)
-        txt("85 lb", 1101, 157, gold, 12)
-        txt("(about 39 kg) · one NTSB investigation", 1538, 49, "white", 6, 1000)
         return
     if n not in ("panes", "laminate") or t >= when(13, "so"):
         return
-    bonded = ease(t, when(13, "some") - 0.13, when(13, "laminated") + 0.21)
+    bonded = ease(t, when(13, "some") - 0.255, when(13, "some") - 0.012)
     air = bonded < 0.52
     # Axonometric cutaway: the clear interlayer is continuous even at impact.
     for j in range(0, 1920, 4):

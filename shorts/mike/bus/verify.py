@@ -29,6 +29,7 @@ def verify():
     assert all(shot(a) == name for name, (a, b) in SHOTS.items())
     assert SHOTS["chase"][0] < when(18, "another day") < SHOTS["catch"][0]
     verify_splice(v)
+    verify_diagrams()
     original = v.read(v.D / "Charon.wav")
     assert len(v.align(v.samples(original), words(LINES[5]))) == 15
     with tempfile.TemporaryDirectory(dir=W) as d:
@@ -85,6 +86,33 @@ def verify_splice(v):
         assert all(x[2] <= y[1] for x, y in zip(a, a[1:]))
 
 
+def verify_diagrams():
+    from panels8 import notes
+    from PIL import Image, ImageDraw
+
+    def drawn(k):
+        t = k / 24
+        n = shot(t)
+        a, b = SHOTS[n]
+        lines = []
+        notes(
+            ImageDraw.Draw(Image.new("RGB", (1080, 1920))),
+            lambda text, *args: lines.append(text),
+            n,
+            t,
+            (t - a) / (b - a),
+        )
+        return lines
+
+    glass = math.ceil(when(13, "some") * 24)
+    assert "LAMINATED GLASS" in drawn(glass)
+    assert "TEMPERED GLASS" in drawn(glass - 9)
+    force = math.ceil(when(14, "eighty") * 24)
+    assert not drawn(force - 1)
+    assert "85 lb" in drawn(force) and any("NTSB" in txt for txt in drawn(force))
+    assert not drawn(math.ceil(when(14, "so") * 24))
+
+
 def check_delivery():
     from review8 import verify_review, LOOK
     from reuse import audit
@@ -93,10 +121,10 @@ def check_delivery():
     verify_review()
     audit()
     for label in LOOK:
-        with Image.open(W / f"look8_{label}.jpg") as im:
+        with Image.open(W / f"look9_{label}.jpg") as im:
             assert im.size == (1080, 1920)
             im.verify()
-    with Image.open(W / "new8_sheet.jpg") as im:
+    with Image.open(W / "new9_sheet.jpg") as im:
         assert im.size == (2528, 4688)
         im.verify()
 

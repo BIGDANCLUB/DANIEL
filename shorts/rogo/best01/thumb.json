@@ -1,17 +1,17 @@
 {
-  "image": "OPEN02_dawn.png",
+  "image": "OPEN01_night.png",
   "center": [
-    0.6,
-    0.45
+    0.45,
+    0.5
   ],
   "zoom": 1.05,
-  "top": "[体にやさしい]国内の旅先ベスト10",
-  "bottom": "坂と階段が少ない旅先は、ここ",
+  "top": "[60代から]の夫婦旅ベスト10",
+  "bottom": "乗りかえ少なく、温泉でゆっくり…",
   "bubbles": [
     {
-      "text": "第1位は/どこ？",
+      "text": "ひざに/やさしい！",
       "xy": [
-        0.14,
+        0.86,
         0.42
       ],
       "size": 46
@@ -21,5 +21,5 @@
   "shock": [],
   "band": 0.2,
   "bottom_size": 140,
-  "out": "ROGO-B01_thumb_A.png"
+  "out": "ROGO-B01_thumb_B.png"
 }

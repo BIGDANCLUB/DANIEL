@@ -8,3 +8,5 @@ __pycache__/
 
 # 借りた車両写真（公開リポジトリには入れない）
 research/odakyu/mapver/graphics/photos/
+research/odakyu/mapver/art/plates/
+research/odakyu/mapver/art/out/

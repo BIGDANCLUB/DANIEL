@@ -11,7 +11,7 @@
 </head>
 <body>
 <script>
-// サムネイル・アイコン・バナー。東海道線 MAP 版のサムネイル。?id=thumb_a などで 1 枚ずつ描く。数字は CSV（2001→2024 年度）と一致させる。
+// サムネイル・アイコン・バナー。小田急線 MAP 版のサムネイル。?id=thumb_a などで 1 枚ずつ描く。数字は CSV（2001→2024 年度）と一致させる。
 const NS='http://www.w3.org/2000/svg';
 const q=new URLSearchParams(location.search), id=q.get('id')||'thumb_a';
 const GREEN='#8fd61f', RED='#ff3b1f', ORANGE='#ff8a00', BLUE='#1f7bff', YEL='#ffe600';
@@ -95,13 +95,13 @@ function arrow2(x1,y1,x2,y2,w,col){ // (x1,y1) から (x2,y2) を指す太い矢
   el('polygon',{points:d,fill:col},g);
 }
 
-function band(){ // 上の帯：山手線の確定サムネイルと同じ形で、東海道線のオレンジ
+function band(){ // 上の帯：山手線の確定サムネイルと同じ形で、小田急線の青
   const x=22,y=12,w=W-44,h=140,r=26,cy=y+h/2;
   el('rect',{x:x+2,y:y+12,width:w,height:h,rx:r,fill:'#000',opacity:.55},svg);
   el('rect',{x:x-7,y:y-7,width:w+14,height:h+14,rx:r+7,fill:'#0a0a0a'},svg);
   el('rect',{x,y,width:w,height:h,rx:r,fill:'#fff'},svg);
-  el('rect',{x:x+7,y:y+7,width:w-14,height:h-14,rx:r-6,fill:grad('bg2o',[[0,'#ff7f0a'],[1,'#c23c00']])},svg);
-  Tmix(640,cy+33,[['21世紀の',78,-2],['東海道線',92,-3],['　',18],['20駅',108,-4,YEL],['乗車数',78,-2]],{fill:'#fff',outerW:16,sh:[5,8,.6]});
+  el('rect',{x:x+7,y:y+7,width:w-14,height:h-14,rx:r-6,fill:grad('bg2o',[[0,'#2f9bff'],[1,'#0050b8']])},svg);
+  Tmix(640,cy+33,[['21世紀の',68,-2],['小田急線',88,-3],['　',12],['14か所',90,-4,YEL],['乗降客数',66,-3]],{fill:'#fff',outerW:16,sh:[5,8,.6]});
 }
 function make(o){
   img('plates/'+o.plate,o.at[0],o.at[1],o.w||1800,(o.w||1800)*9/16);
@@ -114,14 +114,22 @@ function make(o){
   T(W-22,702,o.foot,o.footSize||68,{fill:o.footCol,outerW:16,anchor:'end',ls:-2});
 }
 const draw={
-  // 辻堂 +25.3%（20 駅で最大）、真鶴 −40.5%（20 駅で最小）
-  thumb_a(){ make({plate:'tsujido.png',at:[-470,-130],head:[['いちばん',118,-4],['増えた',128,-4,YEL],['駅は',118,-4]],num:'+25%⁉',numCol:RED,tip:[440,424],foot:'真鶴はまさかの4割減…',footCol:'#7fc4ff'}); },
-  thumb_b(){ make({plate:'manazuru.png',at:[-470,-130],head:[['4割',126,-4,'#6fc0ff'],['も',112,-4],['減った',126,-4,'#6fc0ff'],['駅は',118,-4]],num:'−40%⁉',numCol:BLUE,tip:[430,430],foot:'増加1位は意外なあの駅',footCol:'#ffb44a'}); },
-  // 2024 年度が 2019 年度を超えたのは熱海だけ
-  thumb_c(){ make({plate:'atami.png',w:1640,at:[-300,-6],head:[['コロナ前',118,-5,YEL],['を超えた駅は',104,-5]],num:'1駅だけ⁉',numSize:96,numCol:RED,tip:[452,478],foot:'東京も横浜も届かず…',footCol:'#7fc4ff'}); }
+  // 2024 年度が 2019 年度を超えたのは、14 か所の中では開成だけ（全 70 駅では東北沢・黒川・開成・世田谷代田の 4 駅）
+  thumb_a(){ make({plate:'kaisei.png',w:1740,at:[-450,-40],head:[['コロナ前',118,-5,YEL],['を超えた駅は',104,-5]],num:'14か所で1つ⁉',numSize:84,numX:560,numCol:RED,tip:[452,470],foot:'新宿も町田も届かず…',footCol:'#7fc4ff'}); },
+  // 代々木上原 +94,608 人（全駅で最大）、新宿 −40,907 人（最大の減少）
+  thumb_b(){ make({plate:'uehara.png',w:1760,at:[-470,-150],head:[['いちばん',118,-4],['増えた',128,-4,YEL],['駅は',118,-4]],num:'+9万人⁉',numCol:RED,tip:[430,490],foot:'新宿はまさかの4万人減…',footCol:'#7fc4ff'}); },
+  // 開成 約6,400→12,818 人（2001 年度は乗車×2 の推定）
+  thumb_c(){
+    img('../graphics/photos/gse.jpg',-60,-60,1340,893);
+    el('rect',{x:0,y:0,width:W,height:H,fill:grad('gc',[[0,'#00102a',.86],[.40,'#00102a',.42],[.62,'#00102a',.05],[.84,'#00102a',.16],[1,'#000a1c',.7]])},svg);
+    band();
+    Tmix(640,280,[['約2倍',134,-4,YEL],['に増えた駅は',108,-5]],{fill:'#fff',outerW:24});
+    T(330,560,'どこ？',190,{fill:YEL,outerW:32,ls:-8});
+    T(W-22,702,'新宿はまさかの4万人減…',68,{fill:'#7fc4ff',outerW:16,anchor:'end',ls:-2});
+  }
 };
 (async()=>{
-  await document.fonts.load('900 64px "Noto Sans JP"','21世紀の東海道線20駅乗車数一番増えた駅はココ！コロナ前を超割減真鶴辻堂熱海+−%⁉');
+  await document.fonts.load('900 64px "Noto Sans JP"','21世紀の小田急線14か所乗降客数いちばん増えた駅はココどこ約2倍万人減新宿町田届かず');
   await document.fonts.ready;
   (draw[id]||draw[kind])();
   await Promise.all([...svg.querySelectorAll('image')].map(i=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=i.getAttribute('href');})));

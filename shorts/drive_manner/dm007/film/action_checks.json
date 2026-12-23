@@ -1,6 +1,6 @@
 {
   "15": {
-    "frames": 762,
+    "frames": 767,
     "stoppedOverheadFrames": 19,
     "passingRightFrames": 19,
     "brakingBeforeFlashFrames": 13,
@@ -53,7 +53,7 @@
     }
   },
   "30": {
-    "frames": 1524,
+    "frames": 1534,
     "stoppedOverheadFrames": 38,
     "passingRightFrames": 37,
     "brakingBeforeFlashFrames": 27,

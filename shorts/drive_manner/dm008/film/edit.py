@@ -10,7 +10,7 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
-1|えっとおれない|通れない||overhead:58 pov:42 driver:50
+1|えっとおれない|通れない||driver:42 pov:30 overhead:28
 2|||1.75|sign:34 flash:33 empty:33
 3|うんてんしゅさんいませんか|いませんか|6|check:55 call:45
 4|||1.45|photo:55 mark:45

@@ -53,12 +53,13 @@ async function seatedMinase(car){
   const h=bone('head').rotation.clone(),n=bone('neck').rotation.clone(),lips=mouthMeshes(actor)
   function pose(s){
     const {id,t}=s,u=s.cueU,v=s.voice,mine=v.who==='minase',amp=mine?v.amp:0
-    const left=id==='1'?.10:.52, bow=id==='11'?pulse(u,.02,.50,.20):0, sigh=id==='27'?pulse(u,.0,.40,.16):0
+    const left=id==='1'?.06:.52, bow=id==='11'?pulse(u,.02,.50,.20):0, sigh=id==='27'?pulse(u,.0,.40,.16):0
     bone('head').rotation.copy(h);bone('neck').rotation.copy(n)
     bone('head').rotation.y+=.62*left+.02*sin(t*3);bone('neck').rotation.y+=.30*left
     bone('head').rotation.x+=.018*sin(t*5)+.20*bow+.10*sigh-(id==='15'?.035:0);bone('neck').rotation.x+=.10*bow+.04*sigh
     bone('head').rotation.z+=.018*sin(t*2.6)+(id==='1'?-.05:id==='15'?.055:id==='27'?-.06:0)
     const e={...values,blink:Math.max(blinks(t,3.3,.7),bow*.9,sigh*.75),worried:.45,lookLeft:.42*left}
+    if(id==='1'){const o=pulse(t,.12,.95,.14);Object.assign(e,{surprised:.62*o,worried:.45-.15*o,blink:pulse(t,.98,1.18,.08)});bone('head').rotation.x-=.075*o;bone('neck').rotation.x-=.03*o}
     if(id==='15')Object.assign(e,{surprised:.35,worried:.3,blink:blinks(t,3.3,.2)})
     if(id==='27')e.worried=.55
     em.resetValues()
@@ -88,8 +89,8 @@ export async function createActors(root,queue){
     const on=v.who===who,a=on?v.amp:0
     for(const o of list)for(const [key,n] of Object.entries(o.morphTargetDictionary)){
       let x=0
-      if(VOW.includes(key)&&on)x=v.w[key]*(style==='rant'?.43:.85)
-      else if(style==='rant'){if(key==='rant')x=.57*a;else if(key==='angry')x=1-a}
+      if(VOW.includes(key)&&on)x=v.w[key]*(style==='rant'?.54:.95)
+      else if(style==='rant'){if(key==='rant')x=.78*a;else if(key==='angry')x=1-a}
       else if(key==='press')x=Math.max(0,1-a)
       o.morphTargetInfluences[n]=x
     }

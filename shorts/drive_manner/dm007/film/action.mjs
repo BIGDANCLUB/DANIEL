@@ -101,11 +101,12 @@ export function cast(q, lines, tracks) {
       M.worried = 0.41
       M.blink = pulse(dt, 1.26, 0.103)
     } else if (n === '5') {
-      M.notice = 0.87
+      // 怒って見えないよう、まゆを寄せずに目を丸くする
+      M.surprised = 0.34
+      M.worried = 0.3
       M.blink = pulse(dt, 1.32, 0.09)
     } else if (n === '16') {
       M.worried = 0.93
-      M.notice = 0.15
     } else if (n === '22') {
       M.smile = 0.84
       M.smilingEyes = 0.32 * fade(u, 0.29, 0.85)
@@ -147,7 +148,7 @@ export function cast(q, lines, tracks) {
           m[d.closedSmile] = 0.9 * (1 - a)
         } else if (['2', '5', '16'].includes(n)) {
           m[d.press] = 1 - a
-          m[d.notice] = (n === '16' ? 0.53 : n === '5' ? 0.36 : 0.28) * a
+          m[d.notice] = (n === '16' ? 0.3 : n === '5' ? 0.1 : 0.2) * a
         }
       }
     })

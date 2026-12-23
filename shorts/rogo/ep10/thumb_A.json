@@ -1,0 +1,25 @@
+{
+  "image": "THUMB_main.png",
+  "center": [
+    0.5,
+    0.55
+  ],
+  "zoom": 1.1,
+  "top": "[寝台特急]で出雲へ行った夫婦",
+  "bottom": "2人で10万円のはずが、21万円…",
+  "labels": [],
+  "bubbles": [
+    {
+      "text": "帰りの/きっぷが…",
+      "xy": [
+        0.13,
+        0.42
+      ],
+      "size": 44
+    }
+  ],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-010_thumb_A.png"
+}

@@ -1,0 +1,25 @@
+{
+  "image": "E01_upstairs.png",
+  "center": [
+    0.6,
+    0.5
+  ],
+  "zoom": 1.1,
+  "top": "68歳、[寝台特急]で旅に出た男",
+  "bottom": "2階の個室は、急な階段…",
+  "labels": [],
+  "bubbles": [
+    {
+      "text": "ひざに/くる…",
+      "xy": [
+        0.14,
+        0.42
+      ],
+      "size": 44
+    }
+  ],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-010_thumb_C.png"
+}

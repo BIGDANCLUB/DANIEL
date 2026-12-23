@@ -1,5 +1,8 @@
-// Timeline for "Slam Dunk in Real Life" (draft). Times in seconds; they will be re-timed to the voice track later.
+// Timeline for "Slam Dunk in Real Life". Camera, titles and pins are written in draft seconds (0-56); WARP maps the
+// finished video (45 s, paced to the narration in voice.js) onto them. Subtitles follow the narration directly.
 // Local coordinates: x = east, z = south (metres from the scene origin), heading 0 = looking north, 90 = east.
+
+import { VOICE, DURATION } from './voice.js';
 
 const CREDIT = 'UNOFFICIAL FAN MAP  ·  DATA: GSI JAPAN, KANAGAWA PREF.';
 
@@ -22,6 +25,12 @@ function pchip(ts, vs) {
   };
 }
 const fade = (t, a, b, w = 0.35) => Math.max(0, Math.min(1, (t - a) / w, (b - t) / w));
+
+// [video second, draft second]
+const WARP = [[0, 0], [1.5, 1.6], [2.8, 3.0], [3.3, 3.55], [4.5, 4.8], [7.0, 7.5], [8.4, 9.0], [9.3, 10.0], [10.4, 11.3], [11.3, 12.3], [12.0, 13.05], [12.5, 13.5], [13.7, 14.6], [15.9, 17.4], [16.8, 19.0],
+  [18.5, 21.0], [20.7, 24.4], [22.8, 28.0], [24.8, 30.3], [26.6, 32.4], [28.2, 35.2], [30.0, 38.0], [31.4, 39.6], [32.8, 41.2], [36.0, 46.8], [37.6, 48.6], [40.7, 52.0], [42.2, 53.6], [DURATION, 56]];
+const draft = pchip(WARP.map(k => k[0]), WARP.map(k => k[1]));
+const video = d => { let a = 0, b = DURATION; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (draft(m) < d) a = m; else b = m; } return +((a + b) / 2).toFixed(2); };
 
 export function buildTimeline(sc, { groundHeight, enoden }) {
   const site = Object.fromEntries(sc.sites.map(s => [s.key, s]));
@@ -85,23 +94,24 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
     { a: 47.0, b: 52.0, title: 'Be a good fan', place: 'Koshigoe Rakko Park<span class="ja">腰越ラッコ公園</span>' },
     { a: 52.0, b: 56.0, title: 'Which anime<br><em>next?</em>' },
   ];
-  // ---- subtitles (draft wording; "said to be" where the link is not official)
-  const subs = [
-    [0.0, 1.7, 'You know <b>this crossing.</b>'],
-    [1.7, 3.0, "It's <b>real.</b>"],
-    [3.0, 8.0, '<b>Four</b> Slam Dunk spots,<br>one coastline near Tokyo.'],
-    [8.0, 12.5, 'Spot one: the crossing<br>from the <b>anime opening.</b>'],
-    [12.5, 19.0, '<b>Kamakura-Koko-Mae,</b><br>on the Enoden line.'],
-    [19.0, 23.5, 'Up the hill is<br><b>Kamakura High School.</b>'],
-    [23.5, 28.0, "Fans say it's the model<br>for <b>Ryonan High.</b>"],
-    [28.0, 32.5, 'Inland,<br><b>Akibadai Gymnasium:</b>'],
-    [32.5, 38.0, 'said to be the model<br>for a <b>game venue.</b>'],
-    [38.0, 42.0, 'And <b>Kugenuma Beach,</b>'],
-    [42.0, 47.0, "said to be the setting of<br>the manga's <b>final chapter.</b>"],
-    [47.0, 49.5, 'Please <b>stay off the road.</b>'],
-    [49.5, 52.0, 'Use the <b>photo spot</b><br>in the park next door.'],
-    [52.0, 56.0, 'Which anime should we<br><b>map next?</b>'],
-  ];
+  // ---- subtitles: on screen while the line is spoken, plus a moment to finish reading
+  const text = {
+    hook1: 'You know <b>this crossing.</b>',
+    hook2: "It's <b>real.</b>",
+    intro: '<b>Four</b> Slam Dunk spots,<br>one coastline near Tokyo.',
+    s1a: 'Spot one: the crossing<br>from the <b>anime opening.</b>',
+    s1b: '<b>Kamakura-Koko-Mae,</b><br>on the Enoden line.',
+    s2a: 'Up the hill is<br><b>Kamakura High School.</b>',
+    s2b: "Fans say it's the model<br>for <b>Ryonan High.</b>",
+    s3a: 'Inland,<br><b>Akibadai Gymnasium:</b>',
+    s3b: 'said to be the model<br>for a <b>game venue.</b>',
+    s4a: 'And <b>Kugenuma Beach,</b>',
+    s4b: "said to be the setting of<br>the manga's <b>final chapter.</b>",
+    m1: 'Please <b>stay off the road.</b>',
+    m2: 'Use the <b>photo spot</b><br>in the park next door.',
+    end: 'Which anime should we<br><b>map next?</b>',
+  };
+  const spoken = Object.entries(VOICE), subs = spoken.map(([k, [a, b]], i) => [Math.max(0, a - 0.1), Math.min(b + 1.1, i + 1 < spoken.length ? spoken[i + 1][1][0] - 0.1 : DURATION), text[k]]);
   // ---- pins
   const lab = (n, en, ja) => `${n ? `<i>${n}</i>` : ''}${en}${ja ? `<span class="ja">${ja}</span>` : ''}`;
   const pins = [
@@ -116,24 +126,25 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
     { id: 's5', a: 48.8, b: 51.9, p: park, html: lab('', 'Photo spot', '撮影コーナー'), stem: 150 },
   ];
 
-  function frame(t) {
+  function frame(T) {
+    const t = draft(T);
     const cam = { x: f.x(t), y: f.y(t), z: f.z(t), heading: f.heading(t), pitch: f.pitch(t), dist: Math.exp(f.ld(t)), fov: f.fov(t) };
     const s = scenes.find(q => t >= q.a && t < q.b);
     const ui = s ? { num: s.num, title: s.title, place: s.place, tag: s.tag, big: s.big, alpha: fade(t, s.a, s.b, 0.25) } : {};
-    const sub = subs.find(q => t >= q[0] && t < q[1]);
+    const sub = subs.find(q => T >= q[0] && T < q[1]);
     const ps = pins.filter(q => t >= q.a && t < q.b).map(q => ({ id: q.id, html: q.html, x: q.p.x, y: q.p.y + (q.up || 0), z: q.p.z, stem: q.stem, small: q.small, down: q.down, shift: q.shift, alpha: fade(t, q.a, q.b, 0.3) }));
     // trains: one through the crossing in the hook, one the other way in scene 1
     let train = null;
-    if (t < 4.2) train = sX + (t - 2.5) * 11;
-    else if (t > 8.5 && t < 19) train = sX - (t - 12.2) * 10;
-    else if (t > 52.5) train = sX + (t - 55.2) * 11;
+    if (t < 4.2) train = sX + (T - 2.35) * 11;
+    else if (t > 8.5 && t < 19) train = sX - (T - 11.2) * 10;
+    else if (t > 52.5) train = sX + (T - 44.2) * 11;
     const rail = Math.max(fade(t, 3.6, 8.6, 0.5), fade(t, 14.0, 22, 0.7) * 0.9, fade(t, 28.5, 32.5, 0.5), fade(t, 38.5, 48.2, 0.6) * 0.9);
-    const ring = t >= 48.6 && t < 52 ? { x: park.x, y: park.y, z: park.z, r: 17 + 1.2 * Math.sin(t * 5), alpha: fade(t, 48.6, 52, 0.3) } : null;
+    const ring = t >= 48.6 && t < 52 ? { x: park.x, y: park.y, z: park.z, r: 17 + 1.2 * Math.sin(T * 5), alpha: fade(t, 48.6, 52, 0.3) } : null;
     return { cam, ui, sub: sub ? sub[2] : '', pins: ps, train, rail, ring, credit: CREDIT };
   }
   return {
-    duration: 56, frame,
+    duration: DURATION, frame,
     stills: [['00_top', 0.25], ['01_hook', 2.5], ['02_overview', 6.6], ['03_opening_sea', 11.6], ['04_opening_enoshima', 18.5],
-             ['05_ryonan', 26.0], ['06_arena', 35.0], ['07_final_chapter', 44.0], ['08_manners', 50.3], ['09_outro', 54.4]],
+             ['05_ryonan', 26.0], ['06_arena', 35.0], ['07_final_chapter', 44.0], ['08_manners', 50.3], ['09_outro', 54.4]].map(([n, d]) => [n, video(d)]),
   };
 }

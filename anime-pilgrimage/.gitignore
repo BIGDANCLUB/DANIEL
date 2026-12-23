@@ -8,3 +8,9 @@ voice/samples/
 voice/lines/
 voice/out/
 3d/private/
+channel/out/
+02-evangelion/3d/build/
+02-evangelion/3d/cache/
+02-evangelion/3d/preview/
+02-evangelion/3d/private/
+02-evangelion/3d/stills/*.png

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evangelion in Real Life – 3D map</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/anton/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/inter/800.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/inter/900.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/noto-sans-jp/900.css">
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #ui { position: absolute; inset: 0; pointer-events: none; color: #fff; }
+  #shade { position: absolute; left: 0; right: 0; bottom: 0; height: 430px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.5)); }
+
+  /* top block: number + scene title, then the place name */
+  #top { position: absolute; left: 60px; right: 150px; top: 150px; }
+  #row { display: flex; align-items: center; gap: 22px; }
+  #num { font: 400 96px/1 Anton, sans-serif; color: #111; background: #ffd400; min-width: 108px; height: 126px;
+         display: flex; align-items: center; justify-content: center; border: 7px solid #111; border-radius: 14px;
+         box-shadow: 0 8px 0 rgba(0,0,0,.55); }
+  #title { white-space: nowrap; font: 400 112px/1.04 Anton, sans-serif; letter-spacing: 1.5px; text-transform: uppercase;
+           -webkit-text-stroke: 16px #111; paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,.6); }
+  #title.big { font-size: 150px; }
+  #title em { font-style: normal; color: #ffd400; }
+  #place { margin-top: 22px; font: 900 44px/1.2 Inter, sans-serif; -webkit-text-stroke: 9px #111; paint-order: stroke fill; }
+  #place .ja { font-family: 'Noto Sans JP', sans-serif; font-size: 38px; display: block; margin-top: 4px; color: #ffe98a; }
+  #tag { display: inline-block; margin-top: 16px; font: 900 30px/1 Inter, sans-serif; letter-spacing: 3px;
+         color: #111; background: #fff; border: 5px solid #111; border-radius: 8px; padding: 9px 16px 8px; }
+
+  /* subtitles: keep clear of the bottom ~21% and the right edge (app buttons) */
+  #sub { position: absolute; left: 60px; right: 170px; bottom: 430px; text-align: center;
+         font: 900 58px/1.22 Inter, sans-serif; -webkit-text-stroke: 12px #111; paint-order: stroke fill;
+         text-shadow: 0 6px 0 rgba(0,0,0,.55); }
+  #sub b { color: #ffd400; font-weight: 900; }
+
+  #credit { position: absolute; left: 60px; top: 92px; font: 800 24px/1 Inter, sans-serif; letter-spacing: .5px;
+            -webkit-text-stroke: 5px rgba(0,0,0,.75); paint-order: stroke fill; opacity: .95; }
+
+  .card { position: absolute; box-sizing: border-box; border: 10px solid #fff; outline: 5px solid #111; background: #111; box-shadow: 0 16px 34px rgba(0,0,0,.5); overflow: hidden; }
+  .card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card .lb { position: absolute; left: 0; top: 0; font: 400 50px/1 Anton, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #111; background: #ffd400; padding: 12px 22px 12px 18px; border-right: 5px solid #111; border-bottom: 5px solid #111; }
+  .card .cr { position: absolute; right: 0; bottom: 0; font: 800 19px/1 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.72); padding: 7px 10px; }
+  #wipe { position: absolute; border-radius: 50%; overflow: hidden; box-sizing: border-box; border: 11px solid #fff; outline: 5px solid #111; background: #0d4f7d; box-shadow: 0 16px 40px rgba(0,0,0,.5); display: none; }
+  #wipe svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #wipe path { vector-effect: non-scaling-stroke; }
+  #wl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; font: 400 58px/1.05 Anton, sans-serif; letter-spacing: 2px; color: #111; background: #ffd400; border: 6px solid #111; border-radius: 12px; padding: 8px 20px; display: none; }
+  #wl .ja { font: 900 30px/1.1 'Noto Sans JP', sans-serif; margin-left: 14px; letter-spacing: 0; vertical-align: 8px; }
+
+  .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+  .pin .lab { font: 900 40px/1.1 Inter, sans-serif; color: #111; background: #fff; border: 6px solid #111; border-radius: 12px;
+              padding: 10px 18px; white-space: nowrap; box-shadow: 0 7px 0 rgba(0,0,0,.5); }
+  .pin .lab i { font-style: normal; font-family: Anton, sans-serif; font-weight: 400; background: #ffd400;
+                display: inline-block; margin: -6px 12px -6px -12px; padding: 6px 14px; border-right: 5px solid #111; border-radius: 6px 0 0 6px; }
+  .pin .lab .ja { font-family: 'Noto Sans JP', sans-serif; font-size: 30px; display: block; color: #444; margin-top: 2px; }
+  .pin .stem { width: 8px; background: #111; border-left: 2px solid #fff; border-right: 2px solid #fff; }
+  .pin .dot { width: 26px; height: 26px; border-radius: 50%; background: #ffd400; border: 6px solid #111; margin-top: -4px; }
+  .pin.down { flex-direction: column-reverse; transform: translate(-50%, 0); }
+  .pin.down .dot { margin-top: 0; margin-bottom: -4px; }
+  .pin.small .lab { font-size: 30px; padding: 6px 12px; border-width: 5px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="ui">
+    <div id="shade"></div>
+    <div id="credit"></div>
+    <div id="top"><div id="row"><div id="num"></div><div id="title"></div></div><div id="place"></div><div id="tag"></div></div>
+    <div id="pins"></div>
+    <div id="wipe"></div><div id="wl"></div>
+    <div id="cards"></div>
+    <div id="sub"></div>
+  </div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script>window.FILM_SUN = [172, 32];</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

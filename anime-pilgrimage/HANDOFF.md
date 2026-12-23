@@ -1,7 +1,8 @@
 # 引き継ぎ: アニメの聖地を3D地図で巡る英語ショート
 
 - 段階: 声は女性（af_bella、速さ0.93）、効果音あり、60fpsに決まった（2026-12-23）。冒頭を日本地図と湘南の紹介に作り直し、添付7枚を入れた55.4秒の本番（1080×1920・60fps）を書き出した（`3d/preview/`、gitには入れていない）。**スラムダンク編は完成**（2026-12-23、ご依頼主が了承。最終版は `slamdunk_shonan_60fps_v2.mp4`）。画像の著作権は問題なしとご依頼主から連絡あり。公園の位置と出典の正式な書き方は未確認のまま
-- **第2作は「新世紀エヴァンゲリオン」（箱根）**に決定（2026-12-23）。構成案は `02-evangelion/plan.md`、場所の表は `02-evangelion/scenes.csv`。確認待ち
+- **第2作は「新世紀エヴァンゲリオン」（箱根）**（2026-12-23に決定）。構成案と測量データの取得（約890MB）は許可済み。3Dの試作まで完了し、音声へ進む前の確認待ち。構成案は `02-evangelion/plan.md`、3Dは `02-evangelion/3d/`
+- **チャンネル名は Anime Pilgrim**（2026-12-23、ご依頼主が決定）。NHKワールドに2026年開始の似た名前の番組「Anime Pilgrims」がある（番組情報サイトの検索結果で確認）ことを報告し、返事待ち。アイコン・バナー・サムネの元は `channel/art.html`、書き出しは `channel/art.mjs`、英語の概要欄は `channel/youtube.md`。書き出した画像は表紙を含むのでgitに入れない
 - 順番: 構成案 → 台本 → 3Dの試作（静止画）→ 音声 → 書き出し。節目ごとに確認を取る
 - きっかけ: 2026-12-22のご依頼。外国人向けに、人気アニメの聖地を場面名ごとに3D地図で紹介する。例はスラムダンクの湘南
 - ファイル: `plan.md`（構成案）、`script.md`（台本の案）、`data/scenes.csv`（場面と場所と出典）、`data/series.csv`（次の候補）、`3d/`（3Dの仕組み）、`3d/stills/`（試作の静止画）
@@ -78,3 +79,13 @@ Codex CLI（`codex exec`）に、輪郭と空中写真、測量の高さを渡�
 - 市議のブログ（2026年7月）: https://go2senkyo.com/seijika/180455/posts/1441163
 - 鎌倉市のマナー条例の資料: https://www.city.kamakura.kanagawa.jp/kankou/documents/mannerrules.pdf
 - ショートの長さ: https://support.google.com/youtube/answer/15424877?hl=en
+
+## 第2作の3D（`02-evangelion/3d/`）
+- 道具は第1作と共通で `3d/` にあり、`FILM=<作品の3dフォルダ>` を付けて動かす（付けなければ第1作）
+- 作る順: `build_scene.py` → `hakone_build.py`（湖だけ）→ `survey.py`・`survey_build.py`（yumoto / owaku / togen / sengo / futago）→ `hakone_build.py <PLATEAUのbldgフォルダ>` → `node bake.mjs`
+- `survey_build.py` は湖の地形を書き戻すので、そのあと必ず `hakone_build.py` を動かす
+- 描画は同時に2つまで。4つ並べるとメモリ不足で落ちる
+- 横長の絵は `SIZE=2560x1440 LAYER=3d node render.mjs pic <出力名> '[{"t":10.4,"cam":{...}}]'`
+- 字幕の時刻 `web/voice.js` は仮の値。音声ができたら差し替える
+- ビル・ゴンドラ・電車は、Codexが利用上限に達したため（2026-12-26 22:39ごろ解除の表示）、同じ指示書で別の担当が作った
+- データ: 国土地理院、神奈川県（令和元年度 県西部の点群とオルソ画像、CC BY）、国土交通省 PLATEAU（箱根町 2020年度）。PLATEAUの正式な出典の書き方は未確認

@@ -12,9 +12,11 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream', '.f32': 'application/octet-stream' };
+const FILM = process.env.FILM ? path.resolve(process.env.FILM) : ROOT;          // the film's own folder; shared code comes from here
 const server = http.createServer((req, res) => {
-  const p = path.normalize(path.join(ROOT, decodeURIComponent(req.url.split('?')[0])));
-  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
+  const q = decodeURIComponent(req.url.split('?')[0]); let p = path.normalize(path.join(FILM, q));
+  if (!fs.existsSync(p) && /^\/(web|node_modules)\//.test(q)) p = path.normalize(path.join(ROOT, q));
+  if (!(p.startsWith(FILM + path.sep) || p.startsWith(ROOT + path.sep)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
@@ -43,7 +45,7 @@ if (process.argv[2] === 'model') {
   await browser.close(); server.close(); process.exit(0);
 }
 const SCALE = process.env.SCALE || '1';
-await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&size=${process.env.SIZE || '1080x1920'}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
 const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }
@@ -60,11 +62,11 @@ async function shot(t, file) {
 }
 if (mode === 'stills') {
   const list = await page.evaluate(() => window.STILLS);
-  fs.mkdirSync(path.join(ROOT, 'stills'), { recursive: true });
-  for (const [name, t] of list) if (!rest[0] || name.includes(rest[0])) await shot(t, path.join(ROOT, 'stills', name + '.png'));
+  fs.mkdirSync(path.join(FILM, 'stills'), { recursive: true });
+  for (const [name, t] of list) if (!rest[0] || name.includes(rest[0])) await shot(t, path.join(FILM, 'stills', name + '.png'));
 } else if (mode === 'at') {
   // extra camera override for framing tests: node render.mjs at 2.5 '{"x":..}' is done with 'cam'
-  for (const t of rest.map(Number)) await shot(t, path.join(ROOT, 'stills', `t_${t.toFixed(2)}.png`));
+  for (const t of rest.map(Number)) await shot(t, path.join(FILM, 'stills', `t_${t.toFixed(2)}.png`));
 } else if (mode === 'cam') {
   // node render.mjs cam out.png '[{"t":2.3,"cam":{...}}, ...]'  -> small framing tests side by side
   const shots = [];
@@ -74,6 +76,12 @@ if (mode === 'stills') {
   await page.setContent(`<body style="margin:0;display:flex;width:${540 * shots.length}px">${shots.map(u => `<img src="${u}" style="width:540px;height:960px">`).join('')}`);
   await page.setViewportSize({ width: 540 * shots.length, height: 960 });
   await page.screenshot({ path: rest[0] });
+} else if (mode === 'pic') {
+  // SIZE=2560x1440 LAYER=3d node render.mjs pic out '[{"t":2.3,"cam":{...}}, ...]'  -> out_0.png ...: full-size pictures of any shape (channel art)
+  for (const [i, v] of JSON.parse(rest[1]).entries()) {
+    const u = await page.evaluate(o => { window.CAM = o.cam || null; window.renderAt(o.t); const u = document.getElementById('c').toDataURL('image/png'); window.CAM = null; return u; }, v);
+    fs.writeFileSync(`${rest[0]}_${i}.png`, Buffer.from(u.split(',')[1], 'base64'));
+  }
 } else if (mode === 'eval') {
   // node render.mjs eval file.js   -> run a snippet in the page (for timing and debugging)
   console.log(JSON.stringify(await page.evaluate(fs.readFileSync(rest[0], 'utf8')), null, 1));

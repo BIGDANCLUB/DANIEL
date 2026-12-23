@@ -10,7 +10,7 @@ from pyproj import Transformer
 from scipy import ndimage
 import geo, build_scene as bs
 Image.MAX_IMAGE_PIXELS = None
-AREAS = {'cross': ['09MD5214', '09MD5223', '09MD5232', '09MD5241'], 'gym': ['09MD2113', '09MD2131', '09MD2132']}
+AREAS = getattr(bs.config, 'SURVEY', None) or {'cross': ['09MD5214', '09MD5223', '09MD5232', '09MD5241'], 'gym': ['09MD2113', '09MD2131', '09MD2132']}
 CELL, PX = 0.5, 0.25
 fwd = Transformer.from_crs('EPSG:6677', 'EPSG:6668', always_xy=True)
 inv = Transformer.from_crs('EPSG:6668', 'EPSG:6677', always_xy=True)
@@ -78,19 +78,20 @@ def run(root, area):
     dtm = ground(low, x0, z0)
     veg = ndimage.uniform_filter((nmulti / np.maximum(nall, 1)).reshape(sh).astype(np.float32), 3)
     far = (ndimage.distance_transform_edt(hole) * 0 + ndimage.distance_transform_edt(hole)) > 12   # large gaps: open sea or outside
-    np.savez_compressed(f'cache/lidar/{area}.npz', dsm=dsm.astype(np.float32), dtm=dtm, veg=veg, void=far, rect=[x0, z0, x0 + W * CELL, z0 + H * CELL])
+    np.savez_compressed(f'{geo.FILM}/cache/lidar/{area}.npz', dsm=dsm.astype(np.float32), dtm=dtm, veg=veg, void=far, rect=[x0, z0, x0 + W * CELL, z0 + H * CELL])
     # orthophoto resampled into local axes
     out = np.zeros((int((z1 - z0) / PX), int((x1 - x0) / PX), 3), np.uint8)
     M = np.linalg.inv(np.vstack([A, [0, 0, 1]]))
     xx = x0 + (np.arange(out.shape[1]) + .5) * PX
     for t in AREAS[area]:
-        jp = np.asarray(Image.open(f'{root}/ortjpeg/{t}/{t}.jpg').convert('RGB')); w = [float(v) for v in open(f'{root}/ortjpeg/{t}/{t}.jgw')]
+        o = t if os.path.exists(f'{root}/ortjpeg/{t}') else t[:6]          # some years ship one photo per larger tile
+        jp = np.asarray(Image.open(f'{root}/ortjpeg/{o}/{o}.jpg').convert('RGB')); w = [float(v) for v in open(f'{root}/ortjpeg/{o}/{o}.jgw').read().split()]
         for r in range(0, out.shape[0], 512):
             zz = z0 + (np.arange(r, min(r + 512, out.shape[0])) + .5) * PX
             XX, ZZ = np.meshgrid(xx, zz); E = M[0, 0] * XX + M[0, 1] * ZZ + M[0, 2]; N = M[1, 0] * XX + M[1, 1] * ZZ + M[1, 2]
             u = np.round((E - w[4]) / w[0]).astype(int); v = np.round((N - w[5]) / w[3]).astype(int)
             k = (u >= 0) & (u < jp.shape[1]) & (v >= 0) & (v < jp.shape[0]); out[r:r + 512][k] = jp[v[k], u[k]]
-    Image.fromarray(out).save(f'cache/lidar/{area}_ortho.jpg', quality=95, subsampling=0)
+    Image.fromarray(out).save(f'{geo.FILM}/cache/lidar/{area}_ortho.jpg', quality=95, subsampling=0)
     print(area, 'cells', sh, 'filled', f'{hole.mean():.1%}', 'ortho', out.shape, flush=True)
 
 

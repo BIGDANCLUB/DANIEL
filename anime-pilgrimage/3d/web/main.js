@@ -10,7 +10,7 @@ import { buildTreeKit } from './models/vegetation.js';
 import { buildSurfaces, buildDetail } from './models/surfaces.js';
 import { CURV, SKY_GLSL, SUN_POWER, SUN_COLOR, sunDir, makeSky, makeSun, fitSun, patch, jitter, detailTex, Film } from './look.js';
 
-const W = 1080, H = 1920, BUILD = '/build/';
+const [W, H] = (new URLSearchParams(location.search).get('size') || '1080x1920').split('x').map(Number), BUILD = '/build/';
 const CROSSING = { x: 1098.2, z: 378.6 };   // rail x road, from GSI vector data
 const Q = new URLSearchParams(location.search);
 const SCALE = Number(Q.get('scale') || 1);   // <1 = quick preview

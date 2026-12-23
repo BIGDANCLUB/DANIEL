@@ -1,12 +1,15 @@
 """Shared geometry + cached tile access (GSI tiles)."""
-import math, os, io, time, threading, urllib.request, urllib.error
+import math, os, sys, io, time, threading, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, 'cache')
-LAT0, LON0 = 35.3100, 139.4900          # scene origin
+CACHE = os.path.join(HERE, 'cache')      # map tiles are shared between films
+FILM = os.path.abspath(os.environ.get('FILM', HERE))   # folder with the film's config.py, build/ and cache/lidar/
+sys.path.insert(0, FILM)
+import config
+LAT0, LON0 = getattr(config, 'ORIGIN', (35.3100, 139.4900))          # scene origin
 C = 40075016.686
 K = C * math.cos(math.radians(LAT0))    # metres per unit of normalised mercator, at the origin
 

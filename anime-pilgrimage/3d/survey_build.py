@@ -14,9 +14,10 @@ from skimage.draw import polygon as fillpoly
 import geo, config, build_scene as bs
 Image.MAX_IMAGE_PIXELS = None
 OUT = bs.OUT
-SUN_AZ, SUN_EL = 222.0, 21.0                    # fitted to the shadows in the orthophoto (sun from the south-west)
-RECT = {'cross': (232, -742, 2208, 742), 'gym': (-4800, -9760, -3832, -8272)}      # inside the survey tiles, local metres
+SUN_AZ, SUN_EL = getattr(config, 'PHOTO_SUN', (222.0, 21.0))                    # fitted to the shadows in the orthophoto (sun from the south-west)
+RECT = getattr(config, 'SURVEY_RECT', None) or {'cross': (232, -742, 2208, 742), 'gym': (-4800, -9760, -3832, -8272)}      # inside the survey tiles, local metres
 CELL = 0.5
+TREE_MAX, LEAF_MIN, FLOOR = getattr(config, 'TREE_MAX', 28), getattr(config, 'LEAF_MIN', -4), getattr(config, 'WATER_LEVEL', {})
 rad = np.radians
 
 
@@ -77,16 +78,21 @@ def fit_roof(P, H, g):
 
 
 def run(area):
-    d = np.load(f'cache/lidar/{area}.npz'); X0, Z0 = d['rect'][:2]; x0, z0, x1, z1 = RECT[area]
+    d = np.load(f'{geo.FILM}/cache/lidar/{area}.npz'); X0, Z0 = d['rect'][:2]; x0, z0, x1, z1 = RECT[area]
     sl = (slice(int((z0 - Z0) / CELL), int((z1 - Z0) / CELL)), slice(int((x0 - X0) / CELL), int((x1 - X0) / CELL)))
     dsm, dtm, veg = d['dsm'][sl], d['dtm'][sl], d['veg'][sl]; nh = dsm - dtm
     P4 = lambda a: slice(a.start * 2, a.stop * 2)
-    ph = np.asarray(Image.open(f'cache/lidar/{area}_ortho.jpg'))[P4(sl[0]), P4(sl[1])].astype(np.float32)
+    ph = np.asarray(Image.open(f'{geo.FILM}/cache/lidar/{area}_ortho.jpg'))[P4(sl[0]), P4(sl[1])].astype(np.float32)
     H, W = dsm.shape; ix = lambda x: np.clip(((x - x0) / CELL).astype(int), 0, W - 1); iz = lambda z: np.clip(((z - z0) / CELL).astype(int), 0, H - 1)
-    sea = dtm < 0.6
+    sea = dtm < FLOOR.get(area, 0) + 0.6
     # ---- take the photographed shadows out, so that the renderer can cast its own from the same sun
     sh = cast_shadow(ndimage.median_filter(dsm, 3), SUN_AZ, SUN_EL) & ~sea
-    lin = (ph / 255.) ** 2.2; lum = lin.mean(2); lo = lum.reshape(H, 2, W, 2).mean((1, 3))
+    if area in getattr(config, 'NATIONAL_PHOTO', []):                    # where the survey photo is spoilt (steam), use the national one
+        import rest_build_util as ru; ph = ru.photo_rect(x0, z0, x1, z1, W * 2, H * 2).astype(np.float32)
+    lin = (ph / 255.) ** 2.2
+    if hasattr(config, 'DEHAZE'):                                        # blue air light between the aeroplane and the ground
+        q = np.percentile(lin[::7, ::7].reshape(-1, 3), 0.4, 0) * config.DEHAZE; lin = np.maximum(lin - q, 0.0015) / (1 - q)
+    lum = lin.mean(2); lo = lum.reshape(H, 2, W, 2).mean((1, 3))
     m = ndimage.binary_erosion(sh, iterations=2); flat = (nh < 0.4) & ~sea
     ring = ndimage.binary_dilation(sh, iterations=8) & ~ndimage.binary_dilation(sh, iterations=2)
     gain = [float(np.clip(np.median(lin[..., c].reshape(H, 2, W, 2).mean((1, 3))[ring & flat]) / np.median(lin[..., c].reshape(H, 2, W, 2).mean((1, 3))[m & flat]), 1, 4)) for c in range(3)]
@@ -94,6 +100,16 @@ def run(area):
     w = ndimage.gaussian_filter(sh.astype(np.float32), 0.8); W2 = np.asarray(Image.fromarray(w).resize((W * 2, H * 2), Image.BILINEAR))
     mean = ndimage.gaussian_filter(lum, 60); dark = np.clip(1.25 - ndimage.gaussian_filter(lum, 1.2) / (mean * 0.75), 0, 1); W2 = W2 * np.clip(dark * 1.8, 0, 1)
     for c in range(3): lin[..., c] *= 1 + (gain[c] - 1) * 0.9 * W2
+    if hasattr(config, 'DEHAZE'):                                        # what still is blue and dark is sky light in a shadow: give it the colour cast of the sunlit ground
+        l3 = ndimage.gaussian_filter(lin, (1.5, 1.5, 0)); lm = l3.mean(2); lit = lm > np.percentile(lm[::5, ::5], 60); tone = lin[lit].mean(0) / lin[lit].mean()
+        k = np.clip((l3[..., 2] / np.maximum(l3[..., 0], 1e-4) - 1.02) * 5.0, 0, 1) * np.clip(2.7 - lm / np.percentile(lm[::5, ::5], 60), 0, 1); k = k[..., None] * 0.92
+        g = lin.mean(2, keepdims=True); lin = lin * (1 - k) + (g * 1.15 + 0.012) * tone * k
+    if hasattr(config, 'MATCH'):                                         # large-scale tone follows the national photo around the tile, fully at the border
+        import rest_build_util as ru; q = 16; Wq, Hq = W * 2 // q, H * 2 // q; N = (ru.scene_rect(x0, z0, x1, z1, Wq, Hq).astype(np.float32) / 255) ** 2.2
+        Lq = np.asarray([np.asarray(Image.fromarray(lin[..., c].astype(np.float32)).resize((Wq, Hq), Image.BOX)) for c in range(3)]).transpose(1, 2, 0); s_ = (config.MATCH / (CELL / 2 * q),) * 2 + (0,)
+        r = np.clip((ndimage.gaussian_filter(N, s_) + .004) / (ndimage.gaussian_filter(np.clip(Lq, 0, 1), s_) + .004), .3, 3.2)
+        yy, xx_ = np.mgrid[0:Hq, 0:Wq]; e = np.minimum(np.minimum(yy, Hq - 1 - yy), np.minimum(xx_, Wq - 1 - xx_)) * (CELL / 2 * q); r = r ** (1 - .5 * np.clip(e / 160, 0, 1))[..., None]
+        for c in range(3): lin[..., c] *= np.asarray(Image.fromarray(r[..., c].astype(np.float32)).resize((W * 2, H * 2), Image.BILINEAR))
     alb = np.clip(lin, 0, 1) ** (1 / 2.2) * 255
     print(f'[{area}] shadow {sh.mean():.0%} of cells, lift {[round(g, 2) for g in gain]}', flush=True)
     # ---- buildings
@@ -112,6 +128,8 @@ def run(area):
         hh = dsm[core[0], core[1]]; gnd = float(np.percentile(dtm[iz(r[:, 1]), ix(r[:, 0])], 10)); up = hh - dtm[core[0], core[1]]
         if np.median(up) < 1.8: miss += 1; continue                       # demolished before the survey, or a mapping error
         k = up > 1.2; f = fit_roof(np.column_stack([x0 + (core[1][k] + .5) * CELL, z0 + (core[0][k] + .5) * CELL]), hh[k], g)
+        if f['ridge'] - gnd > 9 and float(np.median(veg[core[0], core[1]])) > 0.10:    # roof hidden under tree crowns: take the lowest returns
+            e = gnd + float(np.clip(np.percentile(up, 8), 3.5, 7.5)); f.update(type='hip' if g.area < 300 else 'flat', eave=round(e, 2), ridge=round(e + 1.6, 2), err=9.)
         col = np.median(alb.reshape(H, 2, W, 2, 3)[core[0], :, core[1]].reshape(-1, 3), 0)
         B.append(dict(ring=[[round(float(a), 2), round(float(b), 2)] for a, b in r], ground=round(gnd, 2), ft=int(ft), area=round(g.area, 1), roof=[int(v) for v in col], **f))
     from collections import Counter
@@ -134,7 +152,7 @@ def run(area):
     # ---- trees: one per canopy top
     rgb = alb.reshape(H, 2, W, 2, 3).mean((1, 3)); bm = ndimage.binary_dilation(mask, iterations=2)
     exg = rgb[..., 1] - 0.5 * (rgb[..., 0] + rgb[..., 2]); rough = ndimage.generic_gradient_magnitude(ndimage.gaussian_filter(nh, .8), ndimage.sobel) / 4
-    can = (nh > 1.3) & (nh < 28) & ~bm & ~sea & ((veg > 0.10) | (rough > .5)) & (exg > -4)
+    can = (nh > 1.3) & (nh < TREE_MAX) & ~bm & ~sea & ((veg > 0.10) | (rough > .5)) & (exg > LEAF_MIN)
     can = ndimage.binary_opening(can, iterations=1)
     lab, n = ndimage.label(can, structure=np.ones((3, 3))); idx = np.arange(1, n + 1)          # drop parked cars, poles and signs
     size, top = ndimage.sum(can, lab, idx) * CELL ** 2, ndimage.maximum(nh, lab, idx); bad = (size < 11) & (top < 3.2) | (size < 5)
@@ -161,7 +179,7 @@ def run(area):
             im.crop((a, b, c, e)).save(f'{OUT}/{fn}', quality=93, subsampling=0); chunks.append(dict(tex=fn, rect=[x0 + a * .25, z0 + b * .25, x0 + c * .25, z0 + e * .25]))
     json.dump(dict(area=area, rect=[x0, z0, x1, z1], gw=g1.shape[1], gh=g1.shape[0], heights=f'sv_{area}.f32', chunks=chunks, sun=[SUN_AZ, SUN_EL], buildings=B, trees=T), open(f'{OUT}/survey_{area}.json', 'w'))
     # inspection sheet
-    X, Z = (1098, 360) if area == 'cross' else geo.to_local(35.38919, 139.44427); a, b = int((Z - 100 - z0) * 4), int((X - 100 - x0) * 4)
+    X, Z = config.CHECK[area] if hasattr(config, 'CHECK') else (1098, 360) if area == 'cross' else geo.to_local(35.38919, 139.44427); a, b = int((Z - 100 - z0) * 4), int((X - 100 - x0) * 4)
     v = Image.fromarray(np.hstack([ph[a:a + 800, b:b + 800], alb[a:a + 800, b:b + 800]]).astype(np.uint8)); from PIL import ImageDraw; dr = ImageDraw.Draw(v)
     for q in B:
         p = [((x - x0) * 4 - b + 800, (zz - z0) * 4 - a) for x, zz in q['ring']]
@@ -169,7 +187,7 @@ def run(area):
     for t in T:
         u, w_ = (t[0] - x0) * 4 - b + 800, (t[1] - z0) * 4 - a
         if u > 800: dr.ellipse((u - t[4] * 4, w_ - t[4] * 4, u + t[4] * 4, w_ + t[4] * 4), outline=(90, 255, 90))
-    v.save(f'cache/lidar/{area}_check.jpg', quality=90)
+    v.save(f'{geo.FILM}/cache/lidar/{area}_check.jpg', quality=90)
 
 
 if __name__ == "__main__":

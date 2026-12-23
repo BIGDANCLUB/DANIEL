@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 export const CURV = 1 / (2 * 7.4e6);          // earth curvature drop (with standard refraction)
 const rad = d => d * Math.PI / 180;
-export const SUN_AZ = 222, SUN_EL = 24;       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
+export const [SUN_AZ, SUN_EL] = globalThis.FILM_SUN || [222, 24];       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
 export const sunDir = new THREE.Vector3(Math.sin(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)), Math.sin(rad(SUN_EL)), -Math.cos(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)));
 export const SUN_COLOR = new THREE.Color(1.0, 0.85, 0.66);
 export const SUN_POWER = 6.0;
@@ -119,17 +119,17 @@ export function patch(mat, opt = {}) {
     const src = THREE.ShaderChunk.lights_fragment_begin, a = src.indexOf('#if ( NUM_DIR_LIGHTS > 0 )'), b = src.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )');
     if (a < 0 || b < 0) throw new Error('three.js light chunk changed'); lightsBegin = src.slice(0, a) + SUN_LIGHT_GLSL + '\n' + src.slice(b);
   }
-  const key = JSON.stringify([rects.length, !!opt.sea, opt.grade || 0, !!opt.leaf, !!opt.detail, opt.uvScale || 0, !!opt.vary]);
+  const key = JSON.stringify([rects.length, !!opt.sea, opt.grade || 0, !!opt.leaf, !!opt.detail, opt.uvScale || 0, !!opt.vary, ...(opt.hook ? [opt.hook.key] : [])]);
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uCurv: { value: CURV }, uRects: { value: rects.length ? rects : [new THREE.Vector4()] }, uCasc: shadowInfo, uJit: jitter, uDetail: detailTex });
+    Object.assign(sh.uniforms, { uCurv: { value: CURV }, uRects: { value: rects.length ? rects : [new THREE.Vector4()] }, uCasc: shadowInfo, uJit: jitter, uDetail: detailTex }, opt.hook?.uniforms);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vWp;\nuniform float uCurv;')
+      .replace('#include <common>', `#include <common>\nvarying vec3 vWp;\nuniform float uCurv;${opt.hook?.vert || ''}`)
       .replace('#include <project_vertex>', `
         vec4 wpC = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           wpC = instanceMatrix * wpC;
         #endif
-        wpC = modelMatrix * wpC; vWp = wpC.xyz; wpC.y -= dot(wpC.xz, wpC.xz) * uCurv;
+        wpC = modelMatrix * wpC; vWp = wpC.xyz; ${opt.hook?.move || ''} wpC.y -= dot(wpC.xz, wpC.xz) * uCurv;
         vec4 mvPosition = viewMatrix * wpC; gl_Position = projectionMatrix * mvPosition;`);
     let pre = '';
     if (rects.length) pre += `for (int i = 0; i < ${rects.length}; i++) { vec4 r = uRects[i]; if (vWp.x > r.x && vWp.x < r.z && vWp.z > r.y && vWp.z < r.w) discard; }\n`;
@@ -142,10 +142,11 @@ export function patch(mat, opt = {}) {
         diffuseColor.rgb *= max(k, 0.25); }\n`;
     if (opt.vary) post += `diffuseColor.rgb *= 0.90 + 0.20 * vn(vWp.xz * 0.35 + vWp.y * 0.6);\n`;
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `${opt.leaf ? '#define LEAFY\n' : ''}#include <common>\nvarying vec3 vWp; uniform vec4 uRects[${Math.max(1, rects.length)}]; uniform sampler2D uDetail;\n#include <packing>\n${SHADOW_GLSL}\n${NOISE_GLSL}`)
+      .replace('#include <common>', `${opt.leaf ? '#define LEAFY\n' : ''}#include <common>\nvarying vec3 vWp; uniform vec4 uRects[${Math.max(1, rects.length)}]; uniform sampler2D uDetail;\n#include <packing>\n${SHADOW_GLSL}\n${NOISE_GLSL}\n${opt.hook?.frag || ''}`)
       .replace('#include <packing>\n#include <dithering', '#include <dithering')
       .replace('#include <map_fragment>', pre + '#include <map_fragment>\n' + post)
       .replace('#include <lights_fragment_begin>', 'float sunVis = 1.0;\n' + lightsBegin);
+    if (opt.hook?.colour) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + opt.hook.colour);
     // the packing chunk must appear only once
     const first = sh.fragmentShader.indexOf('#include <packing>'); let rest = sh.fragmentShader.slice(first + 18).replace(/#include <packing>/g, ''); sh.fragmentShader = sh.fragmentShader.slice(0, first + 18) + rest;
   };

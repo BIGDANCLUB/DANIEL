@@ -13,7 +13,7 @@ from shapely.ops import unary_union, linemerge
 from shapely import affinity
 import geo, config
 
-OUT = os.path.join(geo.HERE, 'build')
+OUT = os.path.join(geo.FILM, 'build')
 os.makedirs(OUT, exist_ok=True)
 SEA_H = -2.0
 MAXTEX = 4096
@@ -117,6 +117,8 @@ def build_patch(p):
     lx1, lz1 = geo.px_to_local(x1, y1, z)
     print(f'[{name}] photo z{z} {x1 - x0}x{y1 - y0}px  local {lx1 - lx0:.0f}x{lz1 - lz0:.0f}m', flush=True)
     M = photo_mosaic(b, z)
+    if hasattr(config, 'flatten'):
+        M = config.flatten(p, M, (lx1 - lx0) / (x1 - x0))
     if z >= 18:
         from PIL import ImageFilter
         M = np.asarray(Image.fromarray(M).filter(ImageFilter.UnsharpMask(radius=2.2, percent=90, threshold=2)))

@@ -15,7 +15,7 @@
 | 0:06 | Hakone | 芦ノ湖 | 湖の上を飛び、富士山を見せる | Hakone is famous for hot springs, a volcano, and Lake Ashi. | 箱根は温泉と火山、芦ノ湖で有名 |
 | 0:12 | Four Spots | 箱根全体 | 引いてピン4本 | Four Evangelion spots, one volcano. | 1つの火山の中に4か所 |
 | 0:16 | 1 Tokyo-3 | 仙石原・芦ノ湖の北岸 | 金時山の上から見下ろす。ビル街がせり上がり、また沈む | Spot one: Tokyo-3. In the anime, a fortress city rises here, in Sengokuhara. | 作中ではここ仙石原に要塞都市がある |
-| 0:27 | 2 Operation Yashima | 下二子山 | 山頂から街の方角へ光の線が走る。直線距離（約6km）を表示 | Mount Futago: the sniper position in Operation Yashima. | ヤシマ作戦の狙撃地点 |
+| 0:27 | 2 Operation Yashima | 下二子山 | 山頂から街へ光が弧を描いて飛ぶ。直線距離（約7.6km）を表示 | Mount Futago: the sniper position in Operation Yashima. | ヤシマ作戦の狙撃地点 |
 | 0:35 | 3 Shinji Runs Away | 大涌谷 | 白い噴気の谷を低く飛ぶ | Owakudani, the steaming valley from episode four. | 第4話の、煙の立つ谷 |
 | 0:42 | 4 The Station | 箱根湯本駅 | 線路に沿って谷を下り、駅へ | And Hakone-Yumoto Station. The old building appears in the series. | 旧駅舎が作中に登場 |
 | 0:49 | Be a good fan | 下二子山・大涌谷 | 立ち入れない山を光らせる | Mount Futago is closed to hikers. Enjoy it from a distance. | 二子山は入山禁止。遠くから眺めて |
@@ -32,6 +32,7 @@
 - 二子山は自然保護のため一般の入山は禁止（ウィキペディア）。大涌谷は火山の状況で規制が出るので、公開前に気象庁と箱根町の案内を確かめる。
 
 - 下二子山の山頂から芦ノ湖の北岸（桃源台）までは直線で約5.9km。国土地理院の標高データから出した値で、作中の設定の距離ではない。
+- 3Dで確かめると、下二子山から仙石原は、間の神山・駒ヶ岳に200〜500m遮られて見えない。そのため光は直線ではなく、山を越える弧にした。街の中心（仙石原、架空の街の位置はこちらで決めた）までは約7.6km。
 
 ## 3Dの材料（すべて今の通信許可で取得できる）
 
@@ -50,3 +51,9 @@
 ## 権利
 - 作品の絵を使う場合は、第1作と同じく、いただいた画像だけを使い、gitに入れない。
 - 音楽、ロゴ、作品の書体は使わない。「Unofficial」と明記する。
+
+## 3Dの試作で分かったこと（2026-12-23）
+- 大涌谷: 日本政府観光局の英語記事（https://www.japan.travel/en/blog/visit-three-of-japans-famous-anime-locations/ ）が、家出したシンジがたどり着く場所として紹介している。検索結果の抜粋で確認し、本文は通信許可の外で開けていない。画面には「REPORTED SETTING」と付ける
+- 実測: 地形、湖の形、建物の輪郭と高さ、森の範囲と木の高さ、駅の輪郭と屋根の高さ、ロープウェイの経路と大涌谷側の支柱2本
+- 推定: 建物の窓と色、木の種類、駅の外観の細部、電車、ゴンドラ、西側の支柱、噴気の形、紅葉の色
+- 架空: 第3新東京市のビルと道路（すべて自作。作中のデザインは写していない）、光の線

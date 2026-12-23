@@ -4,19 +4,23 @@ import fs from 'node:fs';
 import * as THREE from 'three';
 import { createBuilder } from './web/models/building.js';
 import { buildSurfaces } from './web/models/surfaces.js';
-const OUT = new URL('./build/', import.meta.url), C = 250;
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const OUT = process.env.FILM ? pathToFileURL(path.resolve(process.env.FILM, 'build') + '/') : new URL('./build/', import.meta.url), C = 250;
+const CFG = process.env.FILM ? JSON.parse(fs.readFileSync(path.resolve(process.env.FILM, 'bake.json'))) : {};       // { areas, focus } of the film
 const lin = v => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
 // mean linear albedo of each roof texture, so that texture x tint = the colour measured in the aerial photo
 const S = buildSurfaces({ size: 128 }), mean = {};
 for (const k of ['kawara', 'slate', 'metalRoof', 'flatRoof', 'plaster', 'siding', 'wallTile', 'concrete']) { const d = S[k].map.image.data; let a = 0; for (let i = 0; i < d.length; i += 4) a += (lin(d[i]) + lin(d[i + 1]) + lin(d[i + 2])) / 3; mean[k] = a / (d.length / 4); }
-const FOCUS = [[1098, 340, 170, 560], [1224, 150, 0, 420], [-4160, -8780, 120, 480], [-1700, -480, 0, 520]];   // x, z, near radius, middle radius
+const FOCUS = CFG.focus || [[1098, 340, 170, 560], [1224, 150, 0, 420], [-4160, -8780, 120, 480], [-1700, -480, 0, 520]];   // x, z, near radius, middle radius
 const groups = new Map(); let n = [0, 0, 0], t0 = Date.now();
-for (const f of ['cross', 'gym', 'rest']) {
+for (const f of CFG.areas || ['cross', 'gym', 'rest']) {
   const { buildings } = JSON.parse(fs.readFileSync(new URL(`survey_${f}.json`, OUT)));
   for (const b of buildings) {
     const cx = b.ring.reduce((s, p) => s + p[0], 0) / b.ring.length, cz = b.ring.reduce((s, p) => s + p[1], 0) / b.ring.length;
     let lod = 2; for (const [x, z, a, m] of FOCUS) { const d = Math.hypot(cx - x, cz - z); lod = Math.min(lod, d < a ? 0 : d < m ? 1 : 2); }
     const seed = Math.abs(Math.round(cx * 13.7 + cz * 91.3)) >>> 0, h = b.eave - b.ground;
+    if ((CFG.skip || []).some(([x, z, r]) => Math.hypot(cx - x, cz - z) < r)) continue;
     const big = b.type === 'flat' && b.area > 260 && h > 5.5, school = Math.hypot(cx - 1224, cz - 150) < 130 && b.area > 400 || Math.hypot(cx - 1010, cz - 300) < 95 && b.area > 700;
     const kind = school ? 'school' : big || (b.ft === 3102 && b.area > 200) || b.ft === 3103 ? 'apartment' : b.area < 26 ? 'shed' : 'house';
     // long axis of the footprint vs. the fitted ridge direction

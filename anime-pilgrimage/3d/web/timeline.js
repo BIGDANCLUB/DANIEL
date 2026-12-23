@@ -115,10 +115,10 @@ export function buildTimeline(sc, { groundHeight, enoden }) {
   // ---- pins
   const lab = (n, en, ja) => `${n ? `<i>${n}</i>` : ''}${en}${ja ? `<span class="ja">${ja}</span>` : ''}`;
   const pins = [
-    { id: 'o1', a: 4.6, b: 7.9, p: X, html: lab('1', 'The Opening'), stem: 170, shift: -40, small: true },
-    { id: 'o2', a: 5.0, b: 7.9, p: school, html: lab('2', 'Ryonan High'), stem: 46, shift: -110, down: true, small: true },
-    { id: 'o3', a: 5.4, b: 7.9, p: gym, html: lab('3', 'The Game Arena'), stem: 70, shift: -60, small: true },
-    { id: 'o4', a: 5.8, b: 7.9, p: beachPin, html: lab('4', 'The Final Chapter'), stem: 60, shift: 150, small: true },
+    { id: 'o1', a: 4.6, b: 7.35, p: X, html: lab('1', 'The Opening'), stem: 170, shift: -40, small: true },
+    { id: 'o2', a: 5.0, b: 7.35, p: school, html: lab('2', 'Ryonan High'), stem: 46, shift: -110, down: true, small: true },
+    { id: 'o3', a: 5.4, b: 7.35, p: gym, html: lab('3', 'The Game Arena'), stem: 70, shift: -60, small: true },
+    { id: 'o4', a: 5.8, b: 7.35, p: beachPin, html: lab('4', 'The Final Chapter'), stem: 60, shift: 150, small: true },
     { id: 's1', a: 9.4, b: 18.9, p: X, html: lab('', 'The crossing', '鎌倉高校前1号踏切'), stem: 150 },
     { id: 's2', a: 23.0, b: 27.9, p: school, up: 16, html: lab('', 'Kamakura High School', '県立鎌倉高校'), stem: 130 },
     { id: 's3', a: 33.0, b: 37.9, p: gym, up: 22, html: lab('', 'Akibadai Gymnasium', '秋葉台文化体育館'), stem: 130 },

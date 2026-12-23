@@ -14,7 +14,7 @@ m = Image.new("L", ic.size); ImageDraw.Draw(m).ellipse([0, 0, 110*S - 1, 110*S -
 ly = Image.new("RGBA", im.size); ly.paste(ic, (7*S, 7*S), m); im = Image.alpha_composite(im, ly).resize((124, 124), Image.LANCZOS); im.save(O / "logo.png")
 op, end = tl["scenes"][0]["end"], tl["scenes"][-1]["start"]
 # 冒頭の板と一緒に出入りし、駅の場面は出たまま、まとめで消える
-f = (f"[1:v]format=rgba,split[a][b];[a]fade=in:st=.15:d=.4:alpha=1,fade=out:st={op-.75:.3f}:d=.55:alpha=1[a1];[b]fade=out:st={end:.3f}:d=.6:alpha=1[b1];"
+f = (f"[1:v]format=rgba,split[a][b];[a]fade=in:st=0.15:d=0.4:alpha=1,fade=out:st={op-.75:.3f}:d=0.55:alpha=1[a1];[b]fade=out:st={end:.3f}:d=0.6:alpha=1[b1];"
      f"[0:v][a1]overlay=1749:907:enable='lt(t,{op:.3f})':shortest=1[v1];[v1][b1]overlay=1749:907:enable='between(t,{op:.3f},{end+.6:.3f})':shortest=1[v]")
 r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(O / "chunks/list.txt"), "-loop", "1", "-framerate", "30", "-i", str(O / "logo.png"),
     "-i", str(O / "mix.wav"), "-filter_complex", f, "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30",

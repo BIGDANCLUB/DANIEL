@@ -70,7 +70,6 @@ interior = [
     "window",
     "notice",
     "plead",
-    "sedanMirror",
     "mob1",
     "mob2",
     "mob3",

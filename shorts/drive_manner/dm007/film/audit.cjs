@@ -42,7 +42,7 @@ async function audit() {
           s.van.z >= travel - 250 - 1e-4 ||
             ['8', '9', '10', '12', '22'].includes(c.n) ||
             s.van.v === 0 ||
-            c.name === 'sedanMirror',
+            c.name === 'beside',
         )
       travel = s.van.travel
       if (c.name === 'stop') {

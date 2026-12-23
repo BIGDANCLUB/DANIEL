@@ -8,7 +8,7 @@ BODY := ../body
 FACE ?= ../face_b/out/minase_v6_face_b.vrm
 export FACE
 # 髪を下げた後の背の高さ
-export HEIGHT := 1.665
+export HEIGHT := 1.657
 HEAD := $(FACE)
 MODEL := out/minase_v6.vrm
 BINARY := out/minase_v6.glb
@@ -19,7 +19,7 @@ all: model
 model: $(MODEL) $(BINARY)
 .tmp out:
 	mkdir -p $@
-$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs lengths.cjs satin.cjs jaw.cjs ../crown/lower_crown.py ../gather/gather.py ../cute/cute.py ../cute/iris.py ../angle/blend.py | .tmp out
+$(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cjs lengths.cjs satin.cjs jaw.cjs ../crown/lower_crown.py ../gather/gather.py ../cute/cute.py ../cute/iris.py | .tmp out
 	$(MAKE) -C $(BODY) .tmp/build
 	node assemble.cjs
 	node seam.cjs
@@ -29,10 +29,8 @@ $(MODEL): $(HEAD) $(BODY_SRC) $(DATA) $(BODY)/pack.cjs assemble.cjs clearance.cj
 	# 目を寄せる①・髪をさらに8mm下げる・かわいい顔（2026-12-23 ユーザー）
 	python3 ../gather/gather.py .tmp/crown.vrm .tmp/gather.vrm 3 0
 	python3 ../crown/lower_crown.py .tmp/gather.vrm .tmp/low.vrm 8 1.549 0.03
-	python3 ../cute/cute.py .tmp/low.vrm .tmp/cute.vrm
-	# 正面と真横は①、斜めだけかわいい顔（morph slant。動画では angle.mjs で動かす）
-	python3 ../angle/blend.py .tmp/gather.vrm .tmp/cute.vrm $@
-	rm -f .tmp/crown.vrm .tmp/gather.vrm .tmp/low.vrm .tmp/cute.vrm
+	python3 ../cute/cute.py .tmp/low.vrm $@
+	rm -f .tmp/crown.vrm .tmp/gather.vrm .tmp/low.vrm
 $(BINARY): $(MODEL) animation.cjs
 	node animation.cjs
 scan: $(MODEL)

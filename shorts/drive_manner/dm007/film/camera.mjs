@@ -33,6 +33,9 @@ export function shot(q, s, n, u) {
       return portrait('kei', [-0.168, 1.264, 0.669], [-0.342, 1.173, 0.11], 51 - 4 * u, 0.135)
     case 'relief':
       return portrait('kei', [-0.27, 1.268, 0.636], [-0.334, 1.17, 0.103], 55 - 3 * u, 0.122)
+    case 'beside':
+      // 列の横でじりじり進む黒いミニバン（左ウインカー）を、列とのあいだの前から見る
+      return { eye: [3.62, 1.95, s.van.z + 9.6 - u], at: [2.75, 0.95, s.van.z], fov: 45 - 3 * u, radius: 24 }
     case 'mintExit':
       return { eye: [6.46, 12.7, -1.8 + u * 4], at: [6.15, 0.55, s.kei.z + 1.5], fov: 46 - 3 * u, radius: 33 }
     case 'lonely':

@@ -28,6 +28,8 @@ def make(n):
         import correction
         correction.overhead(w.rig)
         physique.corrective(w)
+    from articulation import upgrade
+    upgrade(w.rig)
     rig.export(w)
 if __name__=='__main__':
     for n in sys.argv[1:] or HEIGHT:make(n)

@@ -103,39 +103,177 @@ def pose(rig,action='stand'):
         if action=='stand' and rig.get('actor')!='npc_man':point(rig,side+'Hand',(s*.16,-.13,-1))
         if action=='hang':point(rig,side+'Hand',(0,-.5,1),s*67)
         curl(rig,side,angle)
+        if action in ('pushup','crawl','hang','hug','stand') and not (rig.get('actor')=='npc_man' and s<0):
+            hand_pose(rig,side,{'pushup':'push','crawl':'push','hang':'grip','hug':'hug','stand':'relax'}[action])
+    limit_joints(rig)
     bpy.context.view_layer.update()
 
-def reach(root,side,target,hint,fingers,normal):
-    """Solve a two-link arm from wrist position and elbow pole in scene space."""
-    bpy.context.view_layer.update()
-    inv=root.matrix_world.inverted()
-    r=inv.to_quaternion()
-    a=root.pose.bones[side+'Arm']
-    e=root.pose.bones[side+'ForeArm']
-    target=inv@Vector(target)
-    d=target-a.head
-    x=d.normalized()
-    z=inv@Vector(hint)-a.head
-    z=(z-x.dot(z)*x).normalized()
-    l1,l2=a.bone.length,e.bone.length
-    dist=min(l1+l2-.0001,d.length)
-    c=(l1*l1+dist*dist-l2*l2)/(2*dist)
-    upper=x*c+z*max(0,l1*l1-c*c)**.5
-    lower=x*dist-upper
-    point(root,a.name,upper)
-    point(root,e.name,lower)
+# Local swing and axial roll in degrees, relative to the fitted A-pose.
+# These are working limits for this cast. Low-level rotate/absolute stay lossless.
+LIMITS={'Shoulder':(40,32),'Arm':(164,96),'ForeArm':(145,85),
+        'Hand':(78,24),'UpLeg':(136,52),'Leg':(148,16),'Foot':(56,27),'Neck':(48,55)}
+
+def _axes(q):
+    swing,twist=q.normalized().to_swing_twist('Y')
+    if swing.w<0:swing.negate()
+    return swing,twist
+
+def limit_joints(rig,apply=True,warn=True,names=None):
+    """Return (bone, channel, degrees, maximum) violations before clamping."""
+    import warnings
+    from math import degrees
+    errors=[]
+    for name in names if names is not None else ['Neck']+[s+k for s in ('Left','Right') for k in LIMITS if k!='Neck']:
+        kind=name.removeprefix('Left').removeprefix('Right')
+        b=rig.pose.bones[name]
+        swing,t=_axes(b.matrix_basis.to_quaternion())
+        limit,roll=LIMITS[kind]
+        if kind=='Hand':
+            # Ulnar/radial deviation has a narrower range than wrist flexion.
+            axis=b.bone.matrix_local.to_quaternion()@swing.axis
+            limit=1/((axis.y/78)**2+((1-axis.y**2)/32**2))**.5
+        a=degrees(swing.angle)
+        violations=[]
+        for channel,value,m in [('swing',a,limit),('twist',degrees(t),roll)]:
+            if abs(value)>m+.002:
+                violations.append((name,channel,value,m))
+                if warn:warnings.warn(f'{name} {channel} {value:.1f}° exceeds ±{m:.1f}°',RuntimeWarning,stacklevel=2)
+        if apply and violations:
+            b.rotation_mode='QUATERNION'
+            b.rotation_quaternion=Quaternion(swing.axis,radians(min(a,limit)))@Quaternion((0,1,0),max(-radians(roll),min(t,radians(roll))))
+        errors.extend(violations)
+    return errors
+
+# Each triple gives MCP, PIP and DIP flexion. Last row is the opposing thumb.
+HANDS={
+    'relax':((9,14,6),(13,21,10),(17,27,14),(22,32,17),(7,10,9)),
+    'grip':((48,61,31),(54,68,39),(58,73,44),(64,76,48),(32,24,27)),
+    'push':((0,0,0),(0,2,0),(1,2,0),(2,3,1),(0,1,1)),
+    'fist':((68,95,52),(76,98,58),(80,99,57),(84,98,53),(42,29,32)),
+    'point':((0,3,1),(58,87,48),(68,92,54),(77,95,52),(25,22,18)),
+    'hug':((12,9,5),(14,14,7),(18,18,10),(24,22,13),(12,14,8))}
+def hand_pose(rig,side,style='relax',amount=1):
+    """Blend continuously from an open palm to a stored hand shape."""
     s=1 if side=='Left' else -1
-    def basis(t,n):
-        t=t.normalized()
-        u=t.cross(n).normalized()
-        return Matrix((t,u,t.cross(u))).transposed()
-    t=root.data.bones[side+'HandMiddle1'].head_local-root.data.bones[side+'Hand'].head_local
-    start=basis(t,Vector((-s,0,-.51)))
-    end=basis(r@Vector(fingers),r@Vector(normal))
-    absolute(root,side+'Hand',(end@start.transposed()).to_quaternion())
-    curl(root,side,14)
-    for k,angle in zip(['Index','Middle','Ring','Pinky'],[11,-1,-7,-17]):
-        rotate(root,side+'Hand'+k+'1',xyz_rotation(angle,s*13))
+    f=max(0,min(1,amount))
+    spread={'fist':0,'grip':.18,'point':.25,'relax':.42,'push':1,'hug':.86}[style]
+    for name,angles,fan in zip(('Index','Middle','Ring','Pinky','Thumb'),HANDS[style],(7,1,-4,-11,0)):
+        parent=Quaternion()
+        total=0
+        for j,deg in enumerate(angles):
+            bone=side+'Hand'+name+str(j+1)
+            rest=rig.data.bones[bone]
+            v=(rest.tail_local-rest.head_local).normalized()
+            if name=='Thumb':
+                # Opposition sweeps across the palm, then around the index finger.
+                aim={'fist':((-.63,-.03,-.78),(-.22,.71,-.67),(.14,.97,-.18)),
+                     'point':((-.72,-.24,-.61),(-.42,.48,-.77),(-.08,.93,-.37)),
+                     'grip':((-.89,-.26,-.39),(-.74,.59,-.33),(-.19,.96,-.22))}
+                if style in aim:
+                    x,y,z=aim[style][j]
+                    direction=Vector((s*x,y,z)).normalized()
+                else:
+                    direction=xyz_rotation(deg*.74,s*deg*.23)@v
+            else:
+                total+=deg
+                # Align phalanges on a single flexion plane before closing.
+                a=radians(total-13)
+                direction=Vector((-s*sin(a),.045-fan*.016*spread,-cos(a))).normalized()
+            local=(parent@v).rotation_difference(direction)
+            q=parent.inverted()@local@parent
+            parent=local@parent
+            opened=xyz_rotation(fan if j==0 else 0)
+            rotate(rig,bone,opened.slerp(q,f))
+
+def _normal(v,axis):
+    v=Vector(v)-axis*axis.dot(Vector(v))
+    return v.normalized() if v.length>1e-6 else axis.orthogonal().normalized()
+
+def _target(rig,side,goal,hint,arm,move):
+    import warnings
+    upper,lower=('Arm','ForeArm') if arm else ('UpLeg','Leg')
+    a,b=[rig.pose.bones[side+k] for k in (upper,lower)]
+    s=1 if side=='Left' else -1
+    l,m=a.bone.length,b.bone.length
+    def vector():
+        bpy.context.view_layer.update()
+        return rig.matrix_world.inverted()@Vector(goal)-a.head
+    d=vector()
+    longest=l+m-.0001
+    shortest=(l*l+m*m+2*l*m*cos(radians(LIMITS[lower][0]-7)))**.5
+    if d.length>longest or d.length<shortest:
+        warnings.warn(f'{side}{upper} target at {d.length:.3f} m outside {shortest:.3f}–{longest:.3f} m',RuntimeWarning,stacklevel=3)
+        if move:
+            if arm and d.length>longest:
+                shoulder=rig.pose.bones[side+'Shoulder']
+                toward=(a.head+d-shoulder.head).normalized()
+                point(rig,shoulder.name,shoulder.vector.normalized().lerp(toward,.32))
+                limit_joints(rig,names=[shoulder.name])
+                d=vector()
+            reach=max(shortest,min(longest,d.length))
+            delta=d.normalized() if d.length>1e-6 else Vector((0,0,-1))
+            rig.matrix_world.translation+=rig.matrix_world.to_3x3()@(delta*(d.length-reach))
+            d=vector()
+    axis=d.normalized() if d.length>1e-6 else Vector((0,0,-1))
+    pole=rig.matrix_world.inverted()@Vector(hint)-a.head if hint is not None else Vector((s*.47,.38,-1) if arm else (s*.1,-1,.15))
+    bend=_normal(pole,axis)
+    distance=max(shortest,min(longest,d.length))
+    f=(l*l+distance**2-m*m)/(2*distance)
+    first=axis*f+bend*max(0,l*l-f*f)**.5
+    second=axis*distance-first
+    point(rig,a.name,first)
+    # Aim the flexor side at the plane of the next segment.
+    from math import atan2
+    n=first.normalized()
+    front=_normal(rotation(rig,a.name)@Vector((0,-1 if arm else 1,0)),n)
+    want=_normal(second,n)
+    twist=atan2(n.dot(front.cross(want)),front.dot(want))
+    point(rig,a.name,first,twist*180/3.141592653589793)
+    limit_joints(rig,names=[a.name])
+    # Parallel transport the upper frame to avoid antipodal roll on the lower bone.
+    base=rotation(rig,a.name)
+    v=base@(b.bone.tail_local-b.bone.head_local)
+    absolute(rig,b.name,v.rotation_difference(second)@base)
+    limit_joints(rig,names=[b.name])
+    return b
+
+def target_hand(rig,side,target,hint=None,fingers=None,normal=None,move=True):
+    """World-space wrist goal and optional elbow pole, finger direction and palm normal."""
+    b=_target(rig,side,target,hint,True,move)
+    s=1 if side=='Left' else -1
+    hand=side+'Hand'
+    if fingers is not None:
+        def frame(a,n):
+            a=a.normalized()
+            u=_normal(n,a)
+            return Matrix((a,u,a.cross(u))).transposed()
+        basis=rig.matrix_world.to_quaternion().inverted()
+        rest=rig.data.bones[hand+'Middle1'].head_local-rig.data.bones[hand].head_local
+        begin=frame(rest,Vector((-s,0,-.51)))
+        end=frame(basis@Vector(fingers),basis@Vector(normal if normal is not None else (0,0,-1)))
+        desired=(end@begin.transposed()).to_quaternion()
+        absolute(rig,hand,desired)
+        _,roll=_axes(rig.pose.bones[hand].rotation_quaternion)
+        b.rotation_quaternion=b.rotation_quaternion@Quaternion((0,1,0),roll)
+        limit_joints(rig,names=[b.name])
+        absolute(rig,hand,desired)
+    else:rotate(rig,hand,xyz_rotation())
+    limit_joints(rig,names=[hand])
+    bpy.context.view_layer.update()
+    return (rig.matrix_world@rig.pose.bones[hand].head-Vector(target)).length
+
+def target_foot(rig,side,target,hint=None,orientation=None,move=True):
+    """World-space ankle target and optional world-space sole rotation."""
+    _target(rig,side,target,hint,False,move)
+    name=side+'Foot'
+    absolute(rig,name,rig.matrix_world.to_quaternion().inverted()@(orientation or Quaternion()))
+    limit_joints(rig,names=[name])
+    bpy.context.view_layer.update()
+    return (rig.matrix_world@rig.pose.bones[name].head-Vector(target)).length
+
+def reach(root,side,target,hint,fingers,normal):
+    target_hand(root,side,target,hint,fingers,normal)
+    hand_pose(root,side,'hug')
     bpy.context.view_layer.update()
 
 def embrace(m,e):
@@ -171,3 +309,14 @@ def embrace(m,e):
     flow=part(e,'Flow controls').data.shape_keys.key_blocks
     flow['SwayRight'].value=.42
     bpy.context.view_layer.update()
+
+def aim_arm(rig,side,direction,twist=0):
+    """Place a raised or cross-body upper arm, including shoulder excursion."""
+    s=1 if side=='Left' else -1
+    v=Vector(direction).normalized()
+    local=rotation(rig,'Spine2').inverted()@v
+    across=max(0,-s*local.x)
+    forward=max(0,-local.y)
+    rotate(rig,side+'Shoulder',xyz_rotation(0,-s*max(0,local.z)*23,-s*min(39,forward*15+across*39)))
+    point(rig,side+'Arm',v,twist)
+    limit_joints(rig,names=[side+'Shoulder',side+'Arm'])

@@ -1,6 +1,7 @@
 """Another voice on the same timing: each line is spoken at the speed that fills the slot in 3d/web/voice.js, so the picture stays valid.
   python3 fit.py <model folder> <voice> <out folder>   -> voice.wav, full.wav (then voice/master.sh <out folder>), subs.json
-Needs out/voice.wav and out/full.wav from mix.py (the background is their difference). Does not change voice.js."""
+Needs out/voice.wav and out/full.wav from mix.py (the background is their difference). Without a fourth argument voice.js stays as it is;
+  python3 fit.py ... use   -> also writes the shown subtitles (CAPTIONS) to voice.js. SUBS and VOICE keep pacing the camera."""
 import json, os, re, sys
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(1, HERE + '/../../voice')
@@ -24,4 +25,6 @@ for key, text, cap in script.LINES:
     parts = cap.split('|'); c = [s + x for x in mix.cuts(a, parts)]; o = [q[0] + .05 for q in OLD if s - .1 < q[0] + .05 < e - .1]; subs += [[x, p] for x, p in zip(c, parts)]
     print(f'{key:6} slot {want:5.2f}  voice {d:5.2f}  speed {sp:.2f}  subtitle shift', ' '.join('%+.2f' % (x - y) for x, y in zip(c[1:], o[1:])))
 END = len(v) / R; json.dump([[round(a - .05 if i else 0, 2), round(subs[i + 1][0] - .05, 2) if i + 1 < len(subs) else round(END, 1), h] for i, (a, h) in enumerate(subs)], open(out + '/subs.json', 'w'))
+if sys.argv[4:] == ['use']:
+    p = HERE + '/../3d/web/voice.js'; js = re.sub(r'export const CAPTIONS = .*;', lambda m: 'export const CAPTIONS = ' + open(out + '/subs.json').read() + ';', js); open(p + '.new', 'w').write(js); os.replace(p + '.new', p)
 sf.write(out + '/voice.wav', np.stack([v, v], 1), R, subtype='FLOAT'); sf.write(out + '/full.wav', v[:, None] + full - old, R, subtype='FLOAT')

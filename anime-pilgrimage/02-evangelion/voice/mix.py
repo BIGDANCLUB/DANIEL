@@ -28,7 +28,7 @@ def main():
     END = round(s + TAIL, 1); assert END <= 59, END; n = int(END * R); t = np.arange(n) / R; v = np.zeros(n)
     for s, a in wav: v[int(s * R):int(s * R) + len(a)] += a
     V = {k: [round(a, 2), round(b, 2)] for k, a, b in rows}; S = [[round(a - .05 if i else 0, 2), round(subs[i + 1][0] - .05, 2) if i + 1 < len(subs) else END, h] for i, (a, h) in enumerate(subs)]
-    open(HERE + '/../3d/web/voice.js', 'w').write('// written by voice/mix.py: start and end of each narration line and of each subtitle, in seconds\nexport const DURATION = %g;\nexport const VOICE = %s;\nexport const SUBS = %s;\n' % (END, json.dumps(V), json.dumps(S)))
+    open(HERE + '/../3d/web/voice.js', 'w').write('// written by voice/mix.py: start and end of each narration line and of each subtitle, in seconds\nexport const DURATION = %g;\nexport const VOICE = %s;\nexport const SUBS = %s;\nexport const CAPTIONS = SUBS;\n' % (END, json.dumps(V), json.dumps(S)))
     for r in S: print('%5.2f %5.2f  %s' % tuple(r))
     print('END', END, ' longest silence', round(max(q[1] - p[2] for p, q in zip(rows, rows[1:])), 2))
     part = lambda key, k: next(i for i, r in enumerate(S) if r[0] >= V[key][0] - .06) + k

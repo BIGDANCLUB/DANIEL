@@ -1,6 +1,6 @@
 // Timeline for "Evangelion in Real Life" (Hakone). Seconds of the finished video, paced to the narration (voice.js).
 // Local coordinates: x = east, z = south (metres from the scene origin), heading 0 = looking north, 90 = east.
-import { VOICE, SUBS, DURATION } from './voice.js';
+import { VOICE, SUBS, CAPTIONS, DURATION } from './voice.js';
 
 const CREDIT = 'UNOFFICIAL FAN MAP  ·  DATA: GSI JAPAN, KANAGAWA PREF., PLATEAU (MLIT)';
 
@@ -96,7 +96,7 @@ export function buildTimeline(sc, { groundHeight }) {
     { id: 's1', a: 45.2, b: 48.8, p: A(6690, 109, 748), html: lab('', 'Hakone-Yumoto Station', '箱根湯本駅'), stem: 110 }, { id: 'm1', a: 50.2, b: 53.6, p: peak, html: lab('', 'No entry', '入山禁止'), stem: 110 },
   ];
   function frame(film) {
-    const t = toPlan(film), sub = SUBS.find(q => film >= q[0] && film < q[1]);
+    const t = toPlan(film), sub = CAPTIONS.find(q => film >= q[0] && film < q[1]);
     const cam = { x: f.x(t), y: f.y(t), z: f.z(t), heading: f.heading(t), pitch: f.pitch(t), dist: Math.exp(f.ld(t)), fov: f.fov(t) }; cam.clear = cam.dist > 300 ? 25 : 14;
     if (t > 16.2 && t < 27.4) cam.shadow = 900; const s = scenes.find(q => t >= q.a && t < q.b), alpha = !s ? 1 : fade(t, s.cont < 0 ? -1 : s.a, s.cont === 1 ? 999 : s.b, 0.25);
     const ui = s ? { num: s.num, title: s.title, place: s.place, tag: s.tag, alpha } : {};

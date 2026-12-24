@@ -117,7 +117,7 @@ def order(lines):
     return im
 
 
-F1, F2 = form("ウォン", False), form("ビットコイン", True)
+F1, F2 = (f.resize((1080, 624), Image.LANCZOS) for f in (form("ウォン", False), form("ビットコイン", True)))
 P1, P2 = phone("？？？", "箱をあけてね", False), phone("2,000枚", "ビットコイン", True)
 CH, BR, MT = chart(), bars(), meter()
 INK, RD, BL = (20, 30, 60), (210, 20, 20), (30, 70, 180)
@@ -141,34 +141,32 @@ def cuts():
     def music(f, ss=0.0, g=0.0): bgm.append((len(b), f, ss, g))
     MAIN, RUSH, WONDER, END = "野良猫は宇宙を目指した.mp3", "著作権フリー BGM ジャズ 「Purple」（ピアノ、アップテンポ）.mp3", "なんでしょう？.mp3", "未来を創る君たちへ.mp3"
 
-    # ---- つかみ ----
+    # ---- つかみ（12/24 Fable 3周分析：1秒目から見せ場・黒い画面は1回だけ・背景を次々変える・最後に「問い」を置く） ----
     music(RUSH)
     b += [
-        K(ROOM, [at()], 0, "お、くじが当たった！\nいくらかな〜", [(0, "short_start_chirin", -6)], {"zoom"}, 1.8),
-        K(ROOM, [at("surprise_big_pupils_cat", 400)], 0, "", [(0, "game_zelda_item_get", -8)], {"flash"}, 1.5, pic=P2),
-        K(ROOM, [at("surprise_big_pupils_cat", C)], 0, "ビットコイン\n2000枚！？", PARIN, {"up", "rays", "shake"}, 1.7, "red"),
-        card("約210億円", [(0.0, "explosion_doon", -6)], 1.3, "yellow", {"shake"}),
-        K(OFFICE, [bi("confused_i_dont_know_cat")], 0, "200円あげるつもりが\n210億円あげちゃった！", [(0, "game_mgs_alert", -5)], {"rays", "shake"}, 2.2, "red"),
-        K(OFFICE, [bi("realize_wet_cat_stare", L), ("？？", "stare_interviewer_cat", Rr)], 1, "何人に？", [(0, "kon", -4)], (), 1.1),
-        K(OFFICE, [bi("realize_wet_cat_stare")], 0, "……249人", [(0, "chiin_01", -5)], {"up"}, 1.6),
-        card("話は2026年2月6日\n韓国ではじまる…", [(0.0, "don_hit", -8)], 2.0),
+        K(ROOM, [at("surprise_big_pupils_cat", 400)], 0, "くじの賞金\n200円のはずが…", [(0, "short_start_chirin", -6)], {"zoom", "still"}, 2.0, pic=P2),
+        K(ROOM, [at("surprise_big_pupils_cat", C)], 0, "210億円\n入ってる！？", PARIN, {"up", "rays", "shake"}, 1.6, "red"),
+        K(OFFICE, [bi("confused_i_dont_know_cat")], 0, "単位まちがえたーー！！", [(0, "game_mgs_alert", -5)], {"rays", "shake"}, 1.5, "red"),
+        K(OFFICE, [bi("realize_wet_cat_stare", L), ("お客さん", "stare_interviewer_cat", Rr)], 1, "何人に配ったの？", [(0, "kon", -4)], (), 1.2),
+        K(OFFICE, [bi("realize_wet_cat_stare")], 0, "……249人", [(0, "chiin_01", -5)], {"up"}, 1.3),
+        K(CITY, [], None, "合計 約6兆円", [(0.0, "explosion_doon", -6)], {"big", "rays", "shake"}, 1.4, "yellow"),
+        K(OFFICE, [bi("realize_wet_cat_stare", L), ("お客さん", "rage_talking_cat", Rr)], 1, "そんなに\n持ってたの！？", [(0, "hatena_mono_tilt", -6)], {"whip"}, 1.4),
+        K(OFFICE, [bi("smug_squint_bicolor_cat", L), ("お客さん", "rage_talking_cat", Rr)], 0, "持ってません", [(0, "spo", -5)], (), 1.3, "red"),
+        K(TRADE, [("当選者A", "drive_monkey_golf_cart", L), ("当選者B", "money_counting_cream_cat", Rr)], 0, "消される前に売れーー！", [(0, "run_away_pyuun", -8)], {"whip", "shake"}, 1.4, "yellow"),
+        card("この6兆円、\nどうなったのか？", [(0.0, "don_hit", -8)], 1.6, "yellow", {"big"}),
     ]
-    # ---- 1. イベント ----
+    HOOK = len(b)
+    # ---- 1. イベント（説明は4コマだけ。まちがいまで急ぐ） ----
     music(MAIN)
     b += [
-        K(OFFICE, [bi()], 0, "どうも！\n韓国の大手取引所です！", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, place="韓国・ビッサム"),
-        K(OFFICE, [bi()], 0, "ビットコインとかを\n売り買いする所だよ", [(0, "coin_chariin", -8)], note=IMG),
-        K(OFFICE, [bi("dance_edm_cat")], 0, "今日はくじ引き\nイベントの日！", [(0, "pafu", -6)], {"zoom"}),
-        K(OFFICE, [bi(x=Rr), ("お客さん", "stare_interviewer_cat", L)], 1, "何がもらえるの？", [(0, "question_hatena_maou", -8)]),
-        K(OFFICE, [bi(x=Rr), ("お客さん", "stare_interviewer_cat", L)], 0, "2000ウォンから\n5万ウォン！", [(0, "price_display", -6)], (), 1.8, "yellow"),
-        K(OFFICE, [bi(x=Rr), ("お客さん", "talk_orange_white_sitting_cat", L)], 1, "日本円だと？", [(0, "cursor_move_01", -8)], (), 1.2),
-        K(OFFICE, [bi(x=Rr), ("お客さん", "talk_orange_white_sitting_cat", L)], 0, "200円くらいから\n5000円くらい！", [(0, "click_tap_select_button", -6)]),
-        K(OFFICE, [bi(x=Rr), ("お客さん", "glare_disgusted_cat", L)], 1, "……地味だな", [(0, "deflate_hyororo", -8)], {"zoom"}, 1.5),
-        K(OFFICE, [bi("dance_wop_cat")], 0, "当たったのは249人！\n合計 約6万6000円！", [(0, "drumroll", -12, 1.4)], (), 2.6),
+        K(OFFICE, [bi()], 0, "韓国2位の\n暗号資産取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.2, place="2026年2月6日・韓国", note=IMG),
+        K(PHONE, [bi("dance_edm_cat", C)], 0, "くじ引きイベント！\n賞金は約200円から！", [(0, "pafu", -6)], {"whip"}, 2.0, "yellow"),
+        K(ROOM, [("お客さん", "glare_disgusted_cat", C)], 0, "……地味だな", [(0, "deflate_hyororo", -8)], {"whip", "zoom"}, 1.3),
+        K(OFFICE, [bi("dance_wop_cat")], 0, "当選は249人！\n合計 約6万6000円！", [(0, "price_display", -6)], {"whip"}, 2.2),
         K(OFFICE, [bi(x=Rr), ta()], 0, "じゃあ、賞金を\n送りますね", [(0, "button_22", -8)], {"whip"}, place="午後7時ごろ"),
-        K(OFFICE, [ta(x=300)], None, "", [(0, "switch_press", -5)], (), 1.6, pic=F1),
+        K(OFFICE, [ta(x=260)], None, "", [(0, "switch_press", -5)], (), 1.6, pic=F1),
         K(OFFICE, [ta("work_typing_cat", C)], 0, "カタカタカタ……", renda("cursor_move_02", 5, 0.1, 0, -8, cut=0.1), {"zoom"}, 1.2),
-        K(OFFICE, [ta(x=300)], None, "", [(0, "buzzer_wrong", -6)], {"shake"}, 2.0, pic=F2),
+        K(OFFICE, [ta(x=260)], None, "", [(0, "buzzer_wrong", -6)], {"shake", "zoom"}, 2.0, pic=F2),
         K(OFFICE, [ta("work_typing_cat", C)], 0, "はい、送信っと！", [(0, "game_ff_cursor", -5)], {"zoom"}, 1.4),
         card("※ウォンのつもりです", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.5),
     ]
@@ -180,8 +178,8 @@ def cuts():
         K(SERVER, [("常識", "stare_big_eyes_tabby_kitten", L), sy()], 0, "ちょっと待って！\nおかしくない！？", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.9, "red"),
         K(SERVER, [("常識", "stare_big_eyes_tabby_kitten", L), sy()], 1, "上司の確認は\n不要です", [(0, "pinpoon_correct", -8)], (), 1.8),
         K(SERVER, [("常識", "huh_huh_cat", L), sy()], 0, "はぁ？", [HUH], (), 1.1),
-        K(SERVER, [("常識", "rage_talking_cat", L), sy()], 0, "そもそも62万枚も\n持ってるの！？", [(0, "hatena_mono_tilt", -6)], (), 2.0),
-        K(SERVER, [("常識", "rage_talking_cat", L), sy()], 1, "持ってません", [(0, "spo", -5)], (), 1.2),
+        K(SERVER, [("常識", "rage_talking_cat", L), sy()], 0, "そもそも62万枚も\n持ってるの！？", [(0, "question_mark_pop_confused_huh", -6)], (), 2.0),
+        K(SERVER, [("常識", "rage_talking_cat", L), sy()], 1, "持ってません", [(0, "bleep_short_02", -8)], (), 1.2),
         K(SERVER, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 3.0, pic=BR),
         K(SERVER, [("常識", "yell_orange_fat_cat", L), sy()], 0, "ないものを\n配るなーーー！！", [(0, "game_aceattorney_desk_slam", -3)], {"rays", "shake"}, 1.9, "red"),
         K(SERVER, [("常識", "stare_big_eyes_tabby_kitten", L), sy()], 1, "帳簿の数字を\n増やすだけなので", [(0, "button_13", -8)], (), 2.0),
@@ -219,7 +217,7 @@ def cuts():
     music(RUSH, 40.0)
     b += [
         card("そのころ……", [(0.0, "gong_kaan", -10)], 1.1),
-        K(TRADE, [("当選者A", "drive_monkey_golf_cart", L), ("当選者B", "money_counting_cream_cat", Rr)], 0, "消される前に売れーー！", [(0, "run_away_pyuun", -8)], {"flash", "shake"}, 1.7, "yellow", place="ビッサムの取引画面"),
+        K(TRADE, [("当選者A", "drive_monkey_golf_cart", L), ("当選者B", "money_counting_cream_cat", Rr)], 0, "今のうちに売れーー！", [(0, "dash_super_fast", -10)], {"flash", "shake"}, 1.7, "yellow", place="ビッサムの取引画面"),
         K(TRADE, [("当選者A", "money_counting_orange_cat", L), ("当選者B", "work_dog_staring_computer", Rr)], 1, "売る！ 売る！ 売る！", renda("coin_chariin", 5, 0.16, 0, -9, cut=0.3), {"zoom"}, 1.5, "yellow"),
         card("売った人 86人\n売られた枚数 1788枚", [(0.0, "taiko_dodon_01", -6)], 2.2),
         K(TRADE, [], None, "", [(0, "fall_hyuu", -6)], (), 3.0, pic=CH),
@@ -314,7 +312,7 @@ def cuts():
         K(NIGHT, [to("yell_orange_fat_cat", C)], 0, "返してこーーーい！！", [(0, "game_smash_finish", -8, 1.5)], {"up", "rays", "shake"}, 1.9, "red"),
         K(SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
     ]
-    for x in b:   # 参考は1カット2〜4秒：字幕を読む時間を少しのばす（図と声の場面はそのまま）
+    for x in b[HOOK + 4:]:   # 参考は1カット2〜4秒（つかみと最初の説明はテンポ優先でのばさない）：字幕を読む時間を少しのばす（図と声の場面はそのまま）
         if x["text"] and not any(e[1].startswith("cat:") for e in x["se"]):
             n = len(x["text"].replace("\n", ""))
             x["dur"] = max(x["dur"] * 1.12, 0.9 + 0.1 * n if n > 4 else 0)
@@ -330,4 +328,8 @@ if __name__ == "__main__":
         N.sheet(b[k0:k0 + 48], os.path.join(N.D.HERE, "out", "news_01_sheet.jpg"), 6)
         print(len(b), round(sum(x["dur"] for x in b), 1))
     else:
-        N.run(b, os.path.join(N.D.HERE, "out", "news_01_bitcoin.mp4"), bgm)
+        if "--head" in sys.argv:   # 冒頭だけの試し書き出し
+            k = int(sys.argv[sys.argv.index("--head") + 1])
+            N.run(b[:k], os.path.join(N.D.HERE, "out", "news_01_head.mp4"), [m for m in bgm if m[0] < k])
+        else:
+            N.run(b, os.path.join(N.D.HERE, "out", "news_01_bitcoin.mp4"), bgm)

@@ -44,7 +44,18 @@ def _np(key, make):
 
 def caption(text, size, col, max_w=W - 90):
     f, s = CAPS[col]
-    return _np(("cap", text, size, col), lambda: T.text_img(text, size, fill=f, stroke=max(8, size // 9), stroke_col=s, max_w=max_w))
+    st = max(8, size // 9)
+
+    def make():
+        t = T.text_img(text, size, fill=f, stroke=st, stroke_col=s, max_w=max_w - 24)
+        if col != "red":
+            return t
+        # 赤い字（白ふち）は明るい背景や集中線の上で読みにくいので、外に黒いふちを足す（12/24 Fable 分析3周目）
+        k = t.height / T.text_img(text, size, fill=f, stroke=st, stroke_col=s).height
+        o = T.text_img(text, max(10, int(size * k)), fill=(0, 0, 0), stroke=int((st + 9) * k), stroke_col=(0, 0, 0))
+        o.alpha_composite(t, ((o.width - t.width) // 2, (o.height - t.height) // 2))
+        return o
+    return _np(("cap", text, size, col), make)
 
 
 def tag(role):
@@ -70,7 +81,7 @@ def frame(b, t, rng):
     if b["bg"] is None:
         out = np.zeros((H, W, 3), np.float32)
         k = min(1.0, t / 0.18)
-        c = caption(b["text"], 120, b["col"])
+        c = caption(b["text"], 150 if "big" in fx else 120, b["col"])
         D.put_np(out, c, W / 2, H / 2, 0.9 + 0.1 * k)
         if "shake" in fx and t < 0.4:
             out = np.roll(out, (int(rng.integers(-16, 17)), int(rng.integers(-22, 23))), (0, 1))
@@ -83,7 +94,7 @@ def frame(b, t, rng):
         out = out * (1 - a) + c * a
     cats, spk = b["cats"], b["spk"]
     if b["pic"]:
-        D.put_np(out, _np(("pic", id(b["pic"])), lambda: b["pic"]), 1240 if cats else W / 2, 610, 1.0 if t > 0.12 else 0.7 + 0.3 * t / 0.12)
+        D.put_np(out, _np(("pic", id(b["pic"])), lambda: b["pic"]), 1240 if cats else W / 2, 610, 1.0 if t > 0.12 or "still" in fx else 0.7 + 0.3 * t / 0.12)
     if "up" in fx and spk is not None:
         role, name = cats[spk][:2]
         img, a = D.cat_frame(name, t, 900, flip=len(cats[spk]) > 3 and cats[spk][3])
@@ -100,10 +111,13 @@ def frame(b, t, rng):
             D.put_np(out, tg, clampx(c[2], tg[1].shape[1]), H - 48)
         x = cats[spk][2] if spk is not None else W / 2
     if b["text"]:
-        k2 = 1.0 if t > 0.1 else 0.7 + 0.3 * t / 0.1
+        k2 = 1.0 if t > 0.1 or "still" in fx else 0.7 + 0.3 * t / 0.1   # still＝動画の1コマ目は最初から完成した大きさ
         c = caption(b["text"], 170 if "big" in fx else 126, b["col"])
         hh, ww = c[1].shape[:2]
-        D.put_np(out, c, W / 2 if "big" in fx else clampx(x, ww), (96 if b["place"] or b["note"] else 60) + hh / 2, k2)
+        if "big" in fx:
+            D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
+        else:
+            D.put_np(out, c, clampx(x, ww), (96 if b["place"] or b["note"] else 60) + hh / 2, k2)
     if b["place"]:
         p = label(b["place"])
         D.put_np(out, p, 30 + p[1].shape[1] / 2, 40)

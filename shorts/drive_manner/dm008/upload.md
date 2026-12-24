@@ -1,4 +1,4 @@
-# DM-008 投稿用（1080×1920・55.1秒：shorts/release/drive_manner/DM-008_draft2.mp4）
+# DM-008 投稿用（1080×1920・52.3秒：shorts/release/drive_manner/DM-008_draft3.mp4）
 
 ## タイトル
 おすすめ：「子供の迎えなんだけど！？」道をふさいで逆ギレした女 #ドライブマナー #shorts

@@ -1,15 +1,15 @@
 {
  "file": "/home/user/out/drive_manner/dm008_draft1.mp4",
- "seconds": 54.0,
+ "seconds": 55.06667,
  "cuts": 67,
- "meanCut": 0.806,
- "longestCut": 1.17,
+ "meanCut": 0.822,
+ "longestCut": 1.23,
  "firstVoice": 0.2,
  "maxCaptionGap": 0.2,
- "longestCaption": 2.29,
- "tail": 1.02,
+ "longestCaption": 2.46,
+ "tail": 1.04,
  "lufs": -14.0,
- "peak": -2.7,
+ "peak": -1.8,
  "silences": 0,
- "MB": 89.1
+ "MB": 91.5
 }

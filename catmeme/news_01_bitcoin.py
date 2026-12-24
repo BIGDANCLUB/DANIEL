@@ -118,197 +118,215 @@ def order(lines):
 
 
 F1, F2 = (f.resize((1080, 624), Image.LANCZOS) for f in (form("ウォン", False), form("ビットコイン", True)))
-P1, P2 = phone("？？？", "箱をあけてね", False), phone("2,000枚", "ビットコイン", True)
-CH, BR, MT = chart(), bars(), meter()
-INK, RD, BL = (20, 30, 60), (210, 20, 20), (30, 70, 180)
-OW = order([("その時いた客に 約2000円", INK), ("安く売った客に 110%", INK), ("手数料 7日間タダ", INK)])
-
-# 猫（表情で差しかえる）
-def bi(n="smug_squint_bicolor_cat", x=C): return (BI, n, x)
-def ta(n="work_typing_cat", x=L): return (TA, n, x)
-def sy(x=Rr): return (SY, "stand_real_sheep", x)
-def at(n="stare_interviewer_cat", x=L): return (AT, n, x)
-def to(n="think_chin_paw_orange_cat", x=Rr): return (TO, n, x)
-def ky(n="sad_looking_away_tabby", x=L): return (KY, n, x)
-def ki(n="stare_aloha_gray_cat", x=Rr): return (KI, n, x)
-
-
+P2 = phone("2,000枚", "ビットコイン", True)
+CH, BR = chart(), bars().resize((1300, 595), Image.LANCZOS)
 IMG = "※会話は想像です"
+KROOM = bg("", "bg101_phone_chat")   # お客さんの部屋（夜・スマホ）
+
+# 12/24 参考との比較で作り直し：役は7つだけ。2匹を左右に固定して会話で進める。役ごとに猫を固定（表情の差しかえは下の分だけ）
+SMUG, PANIC, STUN, CRY, GLAD = "smug_squint_bicolor_cat", "confused_i_dont_know_cat", "realize_wet_cat_stare", "sad_banana_cat_cry", "dance_wop_cat"   # ビッサム
+DESK, PEEK = "work_typing_cat", "peek_what_happen_cat"                                                          # 担当
+NORM, SUR, RICH, WAIL = "stare_interviewer_cat", "surprise_big_pupils_cat", "money_counting_cream_cat", "despair_dramatic_kitten"   # 当選者
+THINK, GLARE, YELL, HUHC = "think_chin_paw_orange_cat", "glare_disgusted_cat", "yell_orange_fat_cat", "huh_huh_cat"                 # 友だち
+TABBY, WIDE = "sad_looking_away_tabby", "stare_tabby_wide_eyes_cat"                                             # お客さん
+GRAY, MARMOT, SCREAM = "stare_aloha_gray_cat", "stare_standing_marmot", "scream_standing_marmot"                # 監督当局・裁判所
 
 
-WIDE = "stare_tabby_wide_eyes_cat"   # お客さんのおどろき顔（ふだんの sad_looking_away_tabby と同じ柄）
+N.SCALE.update({PEEK: 1.28, GLAD: 1.15, MARMOT: 1.2, THINK: 1.08, TABBY: 1.1})   # 2匹の大きさをそろえる
 
 
-def fact(bg, text, se, dur, col="white"):
-    """数字を伝える場面。黒い画面ではなく、その場の背景を暗くして大きな字で出す（12/24 全体3周分析）。"""
-    return K(bg, [], None, text, se, {"big", "dark"}, dur, col)
+def duo(bg_, lr, spk, text, se=(), fx=(), dur=None, col="white", **kw):
+    """2匹を左右に固定した会話。lr＝((役, 素材), (役, 素材))、spk＝0（左）か 1（右）"""
+    return K(bg_, [(lr[0][0], lr[0][1], L), (lr[1][0], lr[1][1], Rr)], spk, text, se, fx, dur, col, **kw)
+
+
+def solo(bg_, who, text, se=(), fx=(), dur=None, col="white", **kw):
+    """見せ場だけ：話す猫のアップ"""
+    return K(bg_, [(who[0], who[1], C)], 0, text, se, set(fx) | {"up"}, dur, col, **kw)
+
+
+def fact(bg_, text, se, dur, col="white"):
+    """数字を伝える場面。黒い画面ではなく、その場の背景を暗くして大きな字で出す"""
+    return K(bg_, [], None, text, se, {"big", "dark"}, dur, col)
 
 
 def cuts():
     b, bgm = [], []
     def music(f, ss=0.0, g=0.0): bgm.append((len(b), f, ss, g))
     MAIN, RUSH, WONDER, END = "野良猫は宇宙を目指した.mp3", "著作権フリー BGM ジャズ 「Purple」（ピアノ、アップテンポ）.mp3", "なんでしょう？.mp3", "未来を創る君たちへ.mp3"
+    def of(t=PEEK, v=SMUG): return ((TA, t), (BI, v))          # 事務所：担当（左）とビッサム（右）
+    def hm(a=NORM, f=THINK): return ((AT, a), (TO, f))         # 当選者の家：当選者（左）と友だち（右）
+    def tr(a=RICH, k=TABBY): return ((AT, a), (KY, k))         # 取引の画面：当選者（左）とお客さん（右）
+    def hl(v=CRY, g=GRAY): return ((BI, v), (KI, g))           # 監督当局：ビッサム（左）と監督当局（右）
+    def pr(k=TABBY, v=CRY): return ((KY, k), (BI, v))          # 謝罪：お客さん（左）とビッサム（右）
+    def ct(a=NORM, m=MARMOT): return ((AT, a), (SA, m))        # 裁判所：当選者（左）と裁判所（右）
 
-    # ---- つかみ（12/24 Fable 3周分析：1秒目から見せ場・黒い画面は1回だけ・背景を次々変える・最後に「問い」を置く） ----
+    # ---- つかみ（0秒目から見せ場・役は3つ・黒い画面は1回） ----
     music(RUSH)
     b += [
-        K(ROOM, [at("surprise_big_pupils_cat", 400)], 0, "くじの賞金\n200円のはずが…", [(0, "short_start_chirin", -6)], {"zoom", "still"}, 2.0, pic=P2),
-        K(ROOM, [at("surprise_big_pupils_cat", C)], 0, "210億円\n入ってる！？", PARIN, {"up", "rays", "shake"}, 1.6, "red"),
-        K(OFFICE, [bi("confused_i_dont_know_cat")], 0, "単位まちがえたーー！！", [(0, "game_mgs_alert", -5)], {"rays", "shake"}, 1.5, "red"),
-        K(OFFICE, [bi("realize_wet_cat_stare", L), ky(x=Rr)], 1, "何人に配ったの？", [(0, "kon", -4)], (), 1.2),
-        K(OFFICE, [bi("realize_wet_cat_stare")], 0, "……249人", [(0, "chiin_01", -5)], {"up"}, 1.3),
-        K(CITY, [], None, "合計 約6兆円", [(0.0, "explosion_doon", -6)], {"big", "rays", "shake"}, 1.4, "yellow"),
-        K(OFFICE, [bi("realize_wet_cat_stare", L), ky(WIDE, Rr)], 1, "そんなに\n持ってたの！？", [(0, "hatena_mono_tilt", -6)], {"whip"}, 1.5),
-        K(OFFICE, [bi("smug_squint_bicolor_cat", L), ky(WIDE, Rr)], 0, "持ってません", [(0, "spo", -5)], (), 1.3, "red"),
-        K(TRADE, [("当選者A", "drive_monkey_golf_cart", L), ("当選者B", "money_counting_orange_cat", Rr)], 0, "消される前に売れーー！", [(0, "run_away_pyuun", -8)], {"whip", "shake"}, 1.5, "yellow"),
+        K(HOME, [(AT, SUR, 400)], 0, "くじの賞金\n200円のはずが…", [(0, "short_start_chirin", -6)], {"zoom", "still"}, 2.0, pic=P2),
+        solo(HOME, (AT, SUR), "210億円\n入ってる！？", PARIN, {"rays", "shake"}, 1.6, "red"),
+        duo(OFFICE, of(PEEK, PANIC), 1, "お前、何を\n配ったーー！？", [(0, "game_mgs_alert", -5)], {"whip", "shake"}, 1.6, "red"),
+        duo(OFFICE, of(PEEK, PANIC), 0, "単位を\nまちがえました", [(0, "chiin_01", -5)], (), 1.4),
+        duo(OFFICE, of(PEEK, STUN), 1, "何人に！？", [(0, "kon", -4)], (), 1.0),
+        duo(OFFICE, of(PEEK, STUN), 0, "……249人", [(0, "freeze_kochiin", -6)], (), 1.3),
+        fact(OFFICE, "合計 約6兆円", [(0.0, "explosion_doon", -6)], 1.5, "yellow"),
+        duo(OFFICE, of(PEEK, PANIC), 1, "うち、そんなに\n持ってないぞ！？", [(0, "hatena_mono_tilt", -6)], {"shake"}, 1.9),
+        duo(OFFICE, of(PEEK, PANIC), 0, "はい、持ってません", [(0, "spo", -5)], (), 1.4, "red"),
         card("この6兆円、\nどうなったのか？", [(0.0, "don_hit", -8)], 1.8, "yellow", {"big"}),
     ]
     HOOK = len(b)
-    # ---- 1. イベント（説明は4コマだけ。まちがいまで急ぐ） ----
+    # ---- 1. 事件が起きるまで（説明は会話で。事件まで30秒台） ----
     music(MAIN)
     b += [
-        K(OFFICE, [bi()], 0, "韓国2位の\n暗号資産取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.2, place="2026年2月6日・韓国", note=IMG),
-        K(PHONE, [bi("dance_wop_cat", C)], 0, "くじ引きイベント！\n賞金は約200円〜", [(0, "pafu", -6)], {"whip"}, 2.3, "yellow"),
-        K(ROOM, [ky(x=C)], 0, "……地味だな", [(0, "deflate_hyororo", -8)], {"whip", "zoom"}, 1.3),
-        K(OFFICE, [bi("dance_wop_cat")], 0, "当選は249人！\n合計 約6万6000円！", [(0, "price_display", -6)], {"whip"}, 2.5),
-        K(OFFICE, [bi(x=Rr), ta()], 0, "じゃあ、賞金を\n送りますね", [(0, "button_22", -8)], {"whip"}, place="午後7時ごろ"),
-        K(OFFICE, [ta(x=260)], None, "", [(0, "switch_press", -5)], (), 1.6, pic=F1),
-        K(OFFICE, [ta("work_typing_cat", C)], 0, "カタカタカタ……", renda("cursor_move_02", 5, 0.1, 0, -8, cut=0.1), {"zoom"}, 1.2),
-        K(OFFICE, [ta(x=260)], None, "", [(0, "buzzer_wrong", -6)], {"shake", "zoom"}, 2.0, pic=F2),
-        K(OFFICE, [ta("work_typing_cat", C)], 0, "はい、送信っと！", [(0, "game_ff_cursor", -5)], {"zoom"}, 1.4),
-        card("※ウォンのつもりです", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.5),
+        duo(OFFICE, of(DESK), 1, "韓国2位の\n暗号資産取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.2, place="2026年2月6日・韓国 ビッサム", note=IMG),
+        duo(OFFICE, of(PEEK, GLAD), 1, "今日はくじ引き！\n賞金は約200円から！", [(0, "pafu", -6)], (), 2.5, "yellow"),
+        duo(OFFICE, of(PEEK, SMUG), 0, "……地味ですね", [(0, "deflate_hyororo", -8)], (), 1.3),
+        duo(OFFICE, of(PEEK, GLAD), 1, "当選は249人、\n合計62万ウォン！", [(0, "coin_chariin", -8)], (), 2.4),
+        duo(OFFICE, of(PEEK, SMUG), 1, "じゃ、あとは任せた！", [(0, "whoosh_shu", -8)], (), 1.5),
+        duo(OFFICE, of(PEEK, SMUG), 0, "1人で送って\nいいんですか？", [(0, "question_hatena_maou", -8)], (), 1.7),
+        duo(OFFICE, of(PEEK, SMUG), 1, "いつもそうだろ？", [(0, "button_22", -8)], (), 1.5),
+        K(OFFICE, [(TA, DESK, 260)], None, "", [(0, "switch_press", -5)], (), 2.0, pic=F1, place="午後7時ごろ"),
+        K(OFFICE, [(TA, DESK, C)], 0, "カタカタカタ……", renda("cursor_move_02", 5, 0.1, 0, -8, cut=0.1), {"zoom"}, 1.3),
+        K(OFFICE, [(TA, DESK, 260)], None, "", [(0, "buzzer_wrong", -6)], {"shake", "zoom"}, 2.8, pic=F2),
+        K(OFFICE, [(TA, DESK, C)], 0, "はい、送信っと！", [(0, "game_ff_cursor", -5)], {"zoom"}, 1.5),
+        card("※ウォンのつもりです", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.6),
     ]
-    # ---- 2. だれも止めない（12/24 全体3周分析：つかみと同じネタは短く・黒い画面は時間が飛ぶ所だけ・役ごとに猫を固定） ----
-    music(WONDER)
-    JO = "stare_big_eyes_tabby_kitten"
-    b += [
-        K(SERVER, [sy(C)], 0, "ビットコイン62万枚\nですね？", [(0, "boot_game_like", -10)], {"flash"}, 1.9, place="ビッサムのシステム"),
-        K(SERVER, [("常識", JO, L), sy()], 0, "ちょっと待って！\nおかしくない！？", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.9, "red"),
-        K(SERVER, [("常識", JO, L), sy()], 1, "上司の確認は\n不要です", [(0, "pinpoon_correct", -8)], (), 1.8),
-        K(SERVER, [("常識", JO, L), sy()], 0, "そもそも62万枚も\n持ってるの！？", [(0, "question_mark_pop_confused_huh", -6)], (), 1.9),
-        K(SERVER, [("常識", JO, L), sy()], 1, "持ってません", [(0, "bleep_short_02", -8)], (), 1.2),
-        K(CITY, [], None, "", [(0, "doon_heavy", -6)], {"dark", "flash"}, 2.8, pic=BR),
-        K(SERVER, [("常識", JO, C)], 0, "ないものを\n配るなーーー！！", [(0, "game_aceattorney_desk_slam", -3)], {"up", "rays", "shake"}, 1.8, "red"),
-        K(SERVER, [("常識", JO, L), sy()], 1, "帳簿の数字を\n増やすだけなので", [(0, "button_13", -8)], (), 2.0),
-        fact(NIGHT, "画面の中だけのお金\n「幽霊コイン」", [(0.0, "bell_tower_goon", -10, 2.0)], 2.3, "yellow"),
-        K(SERVER, [sy(C)], 0, "支給、完了です", [(0, "pinpon_notice", -6)], {"up"}, 1.4),
-    ]
-    # ---- 3. 当選者 ----
-    music(MAIN, 30.0)
-    SUR, RICH = "surprise_big_pupils_cat", "money_counting_cream_cat"
-    b += [
-        K(HOME, [at()], 0, "くじの箱、\nあけてみよ", [(0, "peta", -5)], {"flash"}, 1.6, place="当選者の家"),
-        K(HOME, [at(SUR, 400)], None, "", [(0, "fanfare_pararappara", -6)], {"flash"}, 1.6, pic=P2),
-        K(HOME, [at(x=C)], 0, "…………", [(0, "freeze_kochiin", -6)], {"up"}, 1.2),
-        K(HOME, [at(x=C)], 0, "疲れてるのかな", [(0, "tereterere", -10)], (), 1.4),
-        K(HOME, [at(x=L), to()], 1, "どうした？", [(0, "whoosh_shu", -8)], {"whip"}, 1.1),
-        K(HOME, [at(SUR, L), to()], 0, "210億円\n入ってる", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 1.6, "yellow"),
-        K(HOME, [at(SUR, L), to("huh_huh_cat")], 1, "はぁ？", [HUH], (), 1.1),
-        K(HOME, [to("yell_orange_fat_cat", C)], 0, "はああああ！？", [(0, "scream_woman_shock_horror", -10, 1.6)], {"up", "rays", "shake"}, 1.6, "red"),
-        K(HOME, [at(RICH, L), to("glare_disgusted_cat")], 0, "会社やめます", [(0, "game_coin_get_money_gain_happy", -6)], {"zoom"}, 1.5, "yellow"),
-        K(HOME, [at(RICH, L), to("glare_disgusted_cat")], 0, "家かう！ 車かう！\n島もかう！", [(0, "power_up", -8)], (), 1.9, "yellow"),
-        K(HOME, [at(RICH, L), to("glare_disgusted_cat")], 1, "落ち着け。\nどう見ても間違いだろ", [(0, "frying_pan_kaan", -8)], (), 2.1),
-        K(HOME, [at(x=L), to()], 0, "そもそも62万枚って\nどのくらい？", [(0, "cursor_move_01", -8)], {"whip"}, 2.0),
-        K(CITY, [to(x=C)], 0, "世界中にある\nビットコインの約3%", [(0, "chan_light_high", -10)], {"flash", "zoom"}, 2.3, "yellow"),
-        K(HOME, [at(SUR, L), to()], 0, "くじの景品で！？", [(0, "anime_shinchan_taraan", -8)], {"shake"}, 1.5),
-    ]
-    # ---- 4. 売る人たち ----
+    # ---- 2. 当選者（当選者と友だちの2匹） ----
     music(RUSH, 40.0)
-    AB = [("当選者A", "drive_monkey_golf_cart", L), ("当選者B", "money_counting_orange_cat", Rr)]
     b += [
-        K(TRADE, AB, 0, "今のうちに売れーー！", [(0, "dash_super_fast", -10)], {"flash", "shake"}, 1.6, "yellow", place="そのころ・ビッサムの取引画面"),
-        K(TRADE, AB, 1, "売る！ 売る！ 売る！", renda("coin_chariin", 5, 0.16, 0, -9, cut=0.3), {"zoom"}, 1.5, "yellow"),
-        fact(CITY, "売った人 86人\n売られた枚数 1788枚", [(0.0, "taiko_dodon_01", -6)], 2.4),
-        K(TRADE, [], None, "", [(0, "fall_hyuu", -6)], (), 2.8, pic=CH),
-        K(TRADE, [ky(x=C)], 0, "え、なんで急に\n下がってるの……？", [(0, "gugi", -8)], {"whip"}, 2.0),
-        K(TRADE, [ky(WIDE, C)], 0, "暴落だーーー！\n売らなきゃーーー！", [(0, "siren_police", -14, 1.8)], {"up", "rays", "shake"}, 1.8, "red"),
-        K(TRADE, [ky(x=C)], 0, "安く売っちゃった……", [(0, "cat_crying_sad", -8, 1.8)], (), 1.8),
-        K(TRADE, [("借りて買ってた客", "sad_black_dog", C)], 0, "え、勝手に全部\n売られたんだけど", [(0, "armor_damage_hit", -8)], {"shake"}, 2.0),
-        fact(TRADE, "強制的に売られたのも\n約30件", [(0.0, "taiko_kaka", -8)], 2.0),
-        K(CITY, [("ほかの取引所", "slack_nail_filing_cat", C)], 0, "うちは\n下がってないけど？", [(0, "pa", -8)], {"flash"}, 1.9, place="同じ時間・ほかの取引所"),
-        K(TRADE, [ky(WIDE, C)], 0, "ビッサムだけかい！！", [(0, "tv_dokkiri_tettere", -8)], {"shake"}, 1.7, "red"),
+        duo(HOME, hm(), 0, "くじの箱、\nあけてみよ", [(0, "peta", -5)], {"flash"}, 1.7, place="当選者の家"),
+        K(HOME, [(AT, SUR, 400)], None, "", [(0, "fanfare_pararappara", -6)], {"flash"}, 2.0, pic=P2),
+        duo(HOME, hm(SUR), 0, "…………", [(0, "tereterere", -10)], (), 1.3),
+        duo(HOME, hm(SUR), 1, "どうした？", [(0, "boing_01", -8)], (), 1.1),
+        duo(HOME, hm(SUR), 0, "200円のくじが\n当たったんだけど", [(0, "chirin", -8)], (), 2.0),
+        duo(HOME, hm(SUR), 0, "210億円\n入ってる", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 1.7, "yellow"),
+        duo(HOME, hm(SUR, HUHC), 1, "はぁ？", [HUH], (), 1.1),
+        solo(HOME, (TO, YELL), "はああああ！？", [(0, "scream_woman_shock_horror", -10, 1.6)], {"rays", "shake"}, 1.6, "red"),
+        duo(HOME, hm(RICH, GLARE), 0, "会社やめます", [(0, "game_coin_get_money_gain_happy", -6)], (), 1.5, "yellow"),
+        duo(HOME, hm(RICH, GLARE), 0, "家かう！ 車かう！\n島もかう！", [(0, "power_up", -8)], (), 2.0, "yellow"),
+        duo(HOME, hm(RICH, GLARE), 1, "落ち着け。\nどう見ても間違いだろ", [(0, "frying_pan_kaan", -8)], (), 2.2),
+        duo(HOME, hm(NORM, THINK), 0, "そもそも2000枚って\nどのくらい？", [(0, "question_mark_pop_confused_huh", -8)], (), 2.1),
+        duo(HOME, hm(NORM, THINK), 1, "1枚で\n約1000万円だぞ", [(0, "pinpoon_note", -8)], (), 1.9),
+        duo(HOME, hm(SUR, THINK), 1, "しかも249人に\n合計62万枚", [(0, "taiko_don", -6)], (), 2.1),
+        duo(HOME, hm(SUR, THINK), 1, "世界中のビットコインの\n約3%だ", [(0, "chan_light_high", -10)], {"zoom"}, 2.3, "yellow"),
+        duo(HOME, hm(SUR, THINK), 0, "くじの景品で！？", [(0, "anime_shinchan_taraan", -8)], {"shake"}, 1.5),
+        duo(HOME, hm(RICH, THINK), 0, "……消される前に\n売っとくか", [(0, "sparkle_kirakira_01", -10)], (), 2.0, "yellow"),
+        duo(HOME, hm(RICH, YELL), 1, "やめとけーー！！", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.5, "red"),
     ]
-    # ---- 5. 気づく ----
+    # ---- 3. 売る・暴落（当選者とお客さんの2匹） ----
+    b += [
+        duo(KROOM, tr(), 0, "売る！ 売る！ 売る！", renda("pi", 5, 0.16, 0, -9, cut=0.3), {"flash", "shake"}, 1.6, "yellow", place="そのころ・ビッサムの取引画面"),
+        fact(KROOM, "当選者のうち86人が\n1788枚を売った", [(0.0, "taiko_dodon_01", -6)], 2.6),
+        duo(KROOM, tr(RICH, TABBY), 1, "え、なんで急に\n下がってるの……？", [(0, "gugi", -8)], (), 2.1),
+        K(KROOM, [], None, "", [(0, "fall_hyuu", -6)], {"dark"}, 4.0, pic=CH),
+        duo(KROOM, tr(RICH, WIDE), 1, "17%も落ちた！\n暴落だーーー！", [(0, "siren_police", -14, 1.8)], {"shake"}, 2.0, "red"),
+        duo(KROOM, tr(RICH, WIDE), 1, "ぼくも\n売らなきゃ！", [(0, "run_away_pyuun", -10)], (), 1.5),
+        duo(KROOM, tr(RICH, TABBY), 1, "安く売っちゃった……", [(0, "cat_crying_sad", -8, 1.8)], (), 1.9),
+        fact(KROOM, "あわてて売った人の損は\n合計 約1億円", [(0.0, "cymbal_light_maou", -8)], 2.6),
+        fact(KROOM, "お金を借りて買っていた人は\n約30件が強制的に売られた", [(0.0, "taiko_kaka", -8)], 2.9),
+        duo(KROOM, tr(NORM, TABBY), 0, "ほかの取引所は\n下がってないよ？", [(0, "pa", -8)], (), 2.0),
+        duo(KROOM, tr(NORM, WIDE), 1, "ここだけかい！！", [(0, "tv_dokkiri_tettere", -8)], {"shake"}, 1.5, "red"),
+        duo(KROOM, tr(RICH, WIDE), 1, "というか原因\nお前だろ！！", [(0, "anime_shinchan_genkotsu", -6)], {"shake"}, 1.8, "red"),
+    ]
+    # ---- 4. 気づく（担当とビッサム。幽霊コインもここで会話にする） ----
     music(WONDER, 60.0)
     b += [
         card("会社が気づいたのは\n約20分後", [(0.0, "cuckoo_pappo", -10, 1.4)], 1.7),
-        K(OFFICE, [ta("peek_what_happen_cat"), bi(x=Rr)], 0, "あの……\nさっきのくじですが", [(0, "idea_newtype_01", -8)], {"flash"}, 1.8, place="午後7時20分ごろ"),
-        K(OFFICE, [ta("peek_what_happen_cat"), bi(x=Rr)], 1, "62万ウォンでしょ？\n6万円くらいね", [(0, "button_42", -8)], (), 1.9),
-        K(OFFICE, [ta("peek_what_happen_cat", C)], 0, "……枚", [(0, "game_undertale_encounter", -6)], {"up", "dark"}, 1.4),
-        K(OFFICE, [bi("realize_wet_cat_stare", C)], 0, "…………枚？", CONAN, {"up", "zoom"}, 1.6),
-        K(OFFICE, [bi("confused_i_dont_know_cat", C)], 0, "6兆円じゃねえか！！", [(0, "anime_broly_dedeen", -7, 1.9, 2.0)], {"up", "rays", "shake"}, 2.0, "red"),
-        K(SERVER, [bi("rage_talking_cat", L), sy()], 0, "止めろ！\n全部止めろ！！", [(0, "game_smash_challenger", -8, 1.4)], {"whip", "shake"}, 1.6, "red"),
-        K(SERVER, [bi("rage_talking_cat", L), sy()], 1, "うけたまわりました", [(0, "button_26", -8)], (), 1.3),
-        K(SERVER, [bi("rage_talking_cat", L), sy()], 0, "そこは\n素直なんだな！！", [(0, "anime_shinchan_genkotsu", -6)], (), 1.8),
-        fact(SERVER, "午後7時35分〜40分\n取引と出金を停止", [(0.0, "gong_match_end", -10, 1.6)], 2.2),
-        K(TRADE, [ky(x=C)], 0, "あ、値段が\n元にもどった", [(0, "pikoon_retro", -8)], {"whip"}, 1.7, place="暴落から約5分"),
-        K(TRADE, [ky(WIDE, C)], 0, "さっき売った\nぼくの立場は！？", [(0, "glass_break_01", -10)], {"shake"}, 1.9, "red"),
-        K(HOME, [at(RICH, C)], 0, "あれ？\n画面が動かない", [(0, "pc_warning", -10)], {"whip"}, 1.7),
-        K(HOME, [at(SUR, C)], 0, "ぼくの210億円が\n消えたーーー！", [(0, "game_rockman_death_tiun_fail_game_over", -8)], {"up", "rays", "shake"}, 2.0, "yellow"),
-        K(HOME, [at(SUR, L), to("glare_disgusted_cat")], 1, "最初から\nお前のじゃない", [(0, "game_dq_miss", -6)], (), 1.8),
+        duo(OFFICE, of(PEEK, SMUG), 0, "あの……\nさっきのくじですが", [(0, "idea_newtype_01", -8)], {"flash"}, 1.9, place="午後7時20分ごろ"),
+        duo(OFFICE, of(PEEK, SMUG), 1, "62万ウォンでしょ？\n6万円くらいね", [(0, "button_42", -8)], (), 2.0),
+        solo(OFFICE, (TA, PEEK), "……枚", [(0, "game_undertale_encounter", -6)], {"dark"}, 1.4),
+        solo(OFFICE, (BI, STUN), "…………枚？", CONAN, {"zoom"}, 1.6),
+        solo(OFFICE, (BI, PANIC), "6兆円じゃねえか！！", [(0, "anime_broly_dedeen", -7, 1.9, 2.0)], {"rays", "shake"}, 2.0, "red"),
+        duo(OFFICE, of(PEEK, PANIC), 1, "うちにあるのは\n約4万2000枚だぞ！？", [(0, "game_aceattorney_ping", -6)], (), 2.2),
+        K(OFFICE, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 4.0, pic=BR),
+        duo(OFFICE, of(PEEK, PANIC), 0, "14倍、\n配れちゃいました", [(0, "bleep_short_02", -8)], (), 1.8),
+        duo(OFFICE, of(PEEK, PANIC), 1, "ないものを\nどうやって配った！？", [(0, "game_aceattorney_desk_slam", -4)], {"shake"}, 2.1, "red"),
+        duo(OFFICE, of(PEEK, STUN), 0, "帳簿の数字を\n増やしただけなので", [(0, "button_13", -8)], (), 2.1),
+        duo(OFFICE, of(PEEK, STUN), 1, "じゃあ本物の\nコインは？", [(0, "button_03", -8)], (), 1.6),
+        duo(OFFICE, of(PEEK, STUN), 0, "1枚も動いてません", [(0, "bleep_short_01", -10)], (), 1.6),
+        duo(OFFICE, of(PEEK, PANIC), 1, "それを客は\n売り買いできたのか！？", [(0, "spring_byoin", -8)], (), 2.2),
+        duo(OFFICE, of(PEEK, PANIC), 0, "はい、ふつうに……", [(0, "eat_taberu_01", -8)], (), 1.5),
+        fact(OFFICE, "画面の中だけのお金\n「幽霊コイン」", [(0.0, "bell_tower_goon", -10, 2.0)], 2.4, "yellow"),
+        duo(OFFICE, of(PEEK, PANIC), 1, "止めろ！\n全部止めろ！！", [(0, "game_smash_challenger", -8, 1.4)], {"shake"}, 1.6, "red"),
+        fact(OFFICE, "午後7時35分〜40分\n取引と出金を停止", [(0.0, "gong_match_end", -10, 1.6)], 2.3),
+        duo(KROOM, tr(RICH, TABBY), 1, "あ、値段が\n元にもどった", [(0, "pikoon_retro", -8)], {"whip"}, 1.8, place="暴落から約5分"),
+        duo(KROOM, tr(RICH, WIDE), 1, "さっき売った\nぼくの立場は！？", [(0, "glass_break_01", -10)], {"shake"}, 1.9, "red"),
+        duo(HOME, hm(RICH, GLARE), 0, "あれ？\n画面が動かない", [(0, "pc_warning", -10)], {"whip"}, 1.8),
+        solo(HOME, (AT, SUR), "ぼくの210億円が\n消えたーーー！", [(0, "game_rockman_death_tiun_fail_game_over", -8)], {"rays", "shake"}, 2.0, "yellow"),
+        duo(HOME, hm(SUR, GLARE), 1, "最初から\nお前のじゃない", [(0, "game_dq_miss", -6)], (), 1.8),
+        duo(HOME, hm(RICH, GLARE), 0, "でも大丈夫。\n売った分はおろした", [(0, "run_away_pyupyu", -10)], (), 2.1, "yellow"),
+        duo(HOME, hm(RICH, HUHC), 1, "はぁ？", [HUH], (), 1.1),
     ]
-    # ---- 6. 取り返す ----
-    music(MAIN, 60.0)
-    CRY = "sad_banana_cat_cry"
+    # ---- 5. 取り返す（担当とビッサム。数字は会話で） ----
     b += [
-        K(OFFICE, [bi(CRY, C)], 0, "返してくださーい！！", [(0, "bell_ring", -10, 1.4)], {"flash", "zoom"}, 1.6),
-        K(OFFICE, [], None, "", [(0, "game_dq_level_up", -8)], (), 2.6, pic=MT),
-        K(SNS, [("ネット民A", "laugh_laughing_dog", L), ("ネット民B", "eat_chips_cat", Rr)], 0, "史上最高額の\n当たりくじｗｗｗ", [cat("laugh_laughing_dog", 0.0, -8, 0.0, 1.9)], {"whip"}, 2.0, place="ネットの反応（想像）"),
-        K(SNS, [("ネット民A", "laugh_laughing_dog", L), ("ネット民B", "eat_chips_cat", Rr)], 1, "なんでぼくは\n参加してないの？", [(0, "eat_paku", -6)], (), 2.0),
-        K(BANK, [("当選者A", "drive_monkey_golf_cart", C)], 0, "売ったお金、\nおろしてきた♪", [(0, "run_away_pyupyu", -10)], {"flash"}, 1.8, place="銀行"),
-        fact(BANK, "約3億円分が\n銀行口座へ", [(0.0, "taiko_don", -5)], 2.0),
-        K(OFFICE, [bi(CRY, L), ("金庫", "calm_black_face_sheep", Rr)], 1, "足りない分は？", [(0, "kote", -6)], {"whip"}, 1.4),
-        K(OFFICE, [bi(CRY, L), ("金庫", "calm_black_face_sheep", Rr)], 0, "うちのお金で\nうめます……", [(0, "game_aceattorney_evidence_added", -8)], (), 1.9),
-        K(OFFICE, [bi("dance_wop_cat", L), ki()], 0, "ほぼ全部戻った！\nセーフ！", [(0, "cheer_applause", -14, 1.6)], (), 1.9, "yellow"),
-        K(OFFICE, [bi("dance_wop_cat", L), ki()], 1, "アウトだよ", [(0, "game_minecraft_anvil", -8)], (), 1.4, "red"),
-        fact(HALL, "そもそも、なぜ\n「ない物」を配れた？", [(0.0, "shakiin_01", -6)], 2.2, "yellow"),   # 3分ごろ：話が終わったように見える所に次の問いを置く
+        duo(OFFICE, of(PEEK, CRY), 1, "返してくださーい！！", [(0, "bell_ring", -10, 1.4)], {"flash"}, 1.6, place="その夜"),
+        duo(OFFICE, of(PEEK, CRY), 0, "61万8212枚、\n取り返しました！", [(0, "game_dq_level_up", -8)], (), 2.2),
+        duo(OFFICE, of(PEEK, GLAD), 0, "99.7%です！", [(0, "pinpoon_correct", -8)], (), 1.4, "yellow"),
+        duo(OFFICE, of(PEEK, GLAD), 1, "ほぼ全部！\nセーフ！", [(0, "cheer_applause", -14, 1.6)], (), 1.6, "yellow"),
+        duo(OFFICE, of(PEEK, GLAD), 0, "でも1788枚は\nもう売られてます", [(0, "kote", -6)], (), 2.0),
+        duo(OFFICE, of(PEEK, STUN), 0, "売られた分も93%は\n取り返しましたが……", [(0, "tom_high_maou", -8)], (), 2.2),
+        duo(OFFICE, of(PEEK, STUN), 0, "125枚、約14億円分が\nまだ戻ってません", [(0, "crack", -8)], (), 2.4),
+        duo(OFFICE, of(PEEK, STUN), 0, "約3億円分は\n銀行におろされました", [(0, "snare_maou", -8)], (), 2.2),
+        duo(OFFICE, of(PEEK, STUN), 1, "足りない分は！？", [(0, "jan", -8)], (), 1.4),
+        duo(OFFICE, of(PEEK, CRY), 0, "会社のお金で\nうめるしか……", [(0, "game_aceattorney_evidence_added", -8)], (), 1.9),
+        duo(OFFICE, of(PEEK, CRY), 1, "うちのお金がぁぁ", [(0, "tear_drop", -6)], (), 1.6),
+        fact(HALL, "そもそも、なぜ\n「ない物」を配れた？", [(0.0, "shakiin_01", -6)], 2.2, "yellow"),   # 話が一段落する所に次の問い
     ]
-    # ---- 7. 怒られる ----
-    music(RUSH, 90.0)
+    # ---- 6. 怒られる（ビッサムと監督当局）→ 謝罪（お客さんとビッサム） ----
+    music(MAIN, 20.0)   # 60秒目からだと、この章の途中で曲の終わり（無音）に当たる
     b += [
-        K(HALL, [ki(x=Rr), bi(CRY, L)], 0, "ちょっと\nそこ座りなさい", [(0, "rumble_gogogo", -10, 1.6)], {"flash"}, 1.8, place="韓国の監督当局"),
-        K(HALL, [ki(x=Rr), bi(CRY, L)], 0, "賞金を送るとき\nだれが確認するの？", [(0, "quiz_den", -8)], (), 2.0),
-        K(HALL, [ki(x=Rr), bi(CRY, L)], 1, "担当1人で\n送れちゃって……", [(0, "tv_professional_poon", -10, 1.2, 0.6)], (), 1.9),
-        K(HALL, [ki(x=Rr), bi(CRY, L)], 0, "帳簿と本物の数は\nいつ照らし合わせるの？", [(0, "page_turn_01", -6)], (), 2.3),
-        K(HALL, [ki(x=Rr), bi(CRY, L)], 1, "1日1回です", [(0, "bleep_short_01", -10)], (), 1.4),
-        K(HALL, [ki("huh_huh_cat", Rr), bi(CRY, L)], 0, "はぁ？", [HUH], (), 1.1),
-        K(HALL, [ki(x=Rr), bi(CRY, L)], 0, "まさか、前にも\nやってないよね？", [(0, "question_hatena_maou", -8)], (), 2.0),
-        K(HALL, [bi("realize_wet_cat_stare", C)], 0, "……小さいのを\n2回ほど", [(0, "vibraslap", -8)], {"up", "dark"}, 1.9),
-        K(HALL, [ki(x=C)], 0, "3回目かい！！！", [(0, "game_smash_homerun_bat", -6)], {"up", "rays", "shake"}, 1.7, "red"),
-        fact(PRESS, "2月11日\n会社は国会で謝罪", [(0.0, "hyoshigi_01", -8)], 2.0),
-        K(PRESS, [bi(CRY, C)], 0, "本当に\nすみませんでした！", renda("card_flip", 4, 0.12, 0, -8), {"zoom"}, 1.9),
-        K(PRESS, [bi(CRY, 260)], None, "", [(0, "card_place", -5)], (), 3.0, pic=OW),
-        K(PRESS, [ky(x=L), bi(CRY, Rr)], 0, "2000円かぁ……", [(0, "boing_01", -8)], (), 1.5),
-        K(PRESS, [ky(WIDE, L), bi(CRY, Rr)], 0, "くじより\n高いじゃん", [(0, "pikon", -8)], (), 1.7, "yellow"),
+        duo(HALL, hl(), 1, "ちょっと\nそこ座りなさい", [(0, "rumble_gogogo", -10, 1.6)], {"flash"}, 1.8, place="韓国の監督当局"),
+        duo(HALL, hl(), 1, "賞金を送るとき\nだれが確認するの？", [(0, "quiz_den", -8)], (), 2.1),
+        duo(HALL, hl(), 0, "担当1人で\n送れちゃって……", [(0, "tv_professional_poon", -10, 1.2, 0.6)], (), 1.9),
+        duo(HALL, hl(), 1, "上司の確認は？", [(0, "kaan", -8)], (), 1.3),
+        duo(HALL, hl(), 0, "いりませんでした", [(0, "puni", -6)], (), 1.5),
+        duo(HALL, hl(), 1, "帳簿と本物の数は\nいつ照らし合わせるの？", [(0, "page_turn_01", -6)], (), 2.4),
+        duo(HALL, hl(), 0, "1日1回です", [(0, "button_26", -8)], (), 1.4),
+        duo(HALL, hl(CRY, HUHC), 1, "はぁ？", [HUH], (), 1.1),
+        duo(HALL, hl(), 1, "まさか、前にも\nやってないよね？", [(0, "suupo", -8)], (), 2.0),
+        solo(HALL, (BI, STUN), "……小さいのを\n2回ほど", [(0, "vibraslap", -8)], {"dark"}, 1.9),
+        solo(HALL, (KI, GRAY), "3回目かい！！！", [(0, "game_smash_homerun_bat", -6)], {"rays", "shake"}, 1.7, "red"),
+        duo(HALL, hl(), 1, "これからは銀行なみに\n厳しく見るからね", [(0, "boon_small", -6)], (), 2.3),
+        duo(HALL, hl(), 0, "はい……", [(0, "boing_fail", -8)], (), 1.1),
+        fact(PRESS, "2月11日\n会社は国会で謝罪", [(0.0, "hyoshigi_01", -8)], 2.1),
+        duo(PRESS, pr(), 1, "本当に\nすみませんでした！", renda("card_flip", 4, 0.12, 0, -8), {"flash"}, 1.9),
+        duo(PRESS, pr(), 0, "安く売っちゃった\nぼくの損は？", [(0, "boing_02", -8)], (), 2.0),
+        duo(PRESS, pr(), 1, "110%で\nお返しします！", [(0, "papa", -8)], (), 1.8),
+        duo(PRESS, pr(WIDE), 0, "え、増えるの？", [(0, "pikon", -8)], (), 1.3),
+        duo(PRESS, pr(WIDE), 1, "その時いたお客さん\n全員に 約2000円も", [(0, "card_place", -5)], (), 2.3),
+        duo(PRESS, pr(TABBY), 0, "……くじの賞金より\n高いじゃん", [(0, "boing_03", -8)], (), 2.0, "yellow"),
+        duo(PRESS, pr(TABBY), 1, "手数料も7日間\nタダにします……", [(0, "silly", -8)], (), 2.0),
     ]
-    # ---- 8. 裁判 ----
-    music(WONDER, 120.0)
+    # ---- 7. 裁判（当選者と裁判所） ----
     b += [
         card("でも、最後まで\n返さない人もいた", [(0.0, "sword_draw", -8)], 2.0),
-        K(COURTOUT, [bi(x=C)], 0, "4人を\n裁判にかけます", [(0, "gong_kaan", -10)], {"flash", "zoom"}, 1.8, place="ソウルの裁判所"),
-        K(COURT, [("返さない人", "cocky_dj_cat", L), (SA, "stare_standing_marmot", Rr)], 0, "くれたんだから\nもう俺のだろ？", [(0, "boing_03", -8)], (), 2.0, note=IMG),
-        K(COURT, [("返さない人", "cocky_dj_cat", L), (SA, "stare_standing_marmot", Rr)], 1, "200円のくじで\n2000枚だよ？", [(0, "game_aceattorney_ping", -8)], (), 2.0),
-        K(COURT, [("返さない人", "cocky_dj_cat", L), (SA, "stare_standing_marmot", Rr)], 0, "日ごろの\n行いがいいから", [(0, "sparkle_kirakira_01", -10)], (), 1.8),
-        K(COURT, [(SA, "scream_standing_marmot", C)], 0, "返しなさい！", [cat("scream_standing_marmot", 0.0, -6, 0.0, 1.2), (0, "game_aceattorney_desk_slam_02", -6)], {"up", "rays", "shake"}, 1.6, "red"),
-        fact(COURT, "2026年8月の判決\n約2000万円の返還命令", [(0.0, "doon_movie", -8, 1.8)], 2.4),
-        K(COURT, [("返さない人", "despair_dramatic_kitten", C)], 0, "うわあああああ！", [cat("despair_dramatic_kitten", 0.0, -5, 0.0, 1.8)], {"shake"}, 1.8, "red"),
-        K(COURTOUT, [bi("dance_wop_cat", C)], 0, "ここまで3連勝！", [(0, "explosion_baan", -12)], (), 1.6, "yellow"),
-        fact(COURTOUT, "最後の1件の判決は\n2027年1月19日の予定", [(0.0, "chime_announce", -12, 1.8)], 2.4),
+        duo(COURTOUT, of(PEEK, SMUG), 1, "4人を\n裁判にかけます", [(0, "gong_kaan", -10)], {"flash"}, 1.8, place="ソウルの裁判所"),
+        duo(COURT, ct(RICH), 0, "くれたんだから\nもうぼくのだろ？", [(0, "eat_paku", -6)], {"whip"}, 2.0),
+        duo(COURT, ct(RICH), 1, "200円のくじで\n2000枚だよ？", [(0, "button_39", -8)], (), 2.0),
+        duo(COURT, ct(RICH), 0, "日ごろの\n行いがいいから", [(0, "shine_kira_01", -10)], (), 1.8),
+        solo(COURT, (SA, SCREAM), "返しなさい！", [cat(SCREAM, 0.0, -6, 0.0, 1.2), (0, "game_aceattorney_desk_slam_02", -6)], {"rays", "shake"}, 1.6, "red"),
+        fact(COURT, "2026年8月の判決\n約2000万円の返還命令", [(0.0, "doon_movie", -8, 1.8)], 2.5),
+        solo(COURT, (AT, WAIL), "うわあああああ！", [cat(WAIL, 0.0, -5, 0.0, 1.8)], {"shake"}, 1.8, "red"),
+        duo(COURTOUT, of(PEEK, GLAD), 1, "ここまで3連勝！", [(0, "explosion_baan", -12)], (), 1.6, "yellow"),
+        duo(COURTOUT, of(PEEK, SMUG), 0, "まだ戻らない7枚は\n差し押さえを申し立てました", [(0, "jump_low", -8)], (), 2.6),
+        duo(COURTOUT, of(PEEK, GLAD), 0, "最後の1件は\n2027年1月19日に判決です", [(0, "chime_announce", -12, 1.8)], (), 2.6),
     ]
-    # ---- 9. しめ ----
-    music(END)
+    # ---- 8. しめ（事実のオチ：会社自身のビットコインは175枚） ----
+    music(END, 0.78)   # 曲の出だしの無音を飛ばす
     b += [
-        K(NIGHT, [at(), to()], 0, "結局、なんで\nこうなったの？", [(0, "thinking_time", -12, 1.4)], {"flash"}, 1.9),
-        K(NIGHT, [at(), to()], 1, "単位をまちがえて、\nだれも確認しなかった", [(0, "pinpoon_note", -8)], (), 2.4),
-        K(NIGHT, [at(), to()], 1, "急にお金が増えてたら\nまず連絡しような", [(0, "shine_kira_01", -10)], (), 2.3, "yellow"),
-        K(NIGHT, [at(RICH), to()], 0, "だいじょうぶ。\nもう売った", [(0, "chirin", -8)], {"zoom"}, 1.9, "yellow"),
-        K(NIGHT, [to("yell_orange_fat_cat", C)], 0, "返してこーーーい！！", [(0, "game_smash_finish", -8, 1.5)], {"up", "rays", "shake"}, 1.9, "red"),
+        duo(OFFICE, of(PEEK, SMUG), 1, "これからは必ず\n2人で確認だ", [(0, "thinking_time", -12, 1.4)], {"flash"}, 2.0, place="その後"),
+        duo(OFFICE, of(PEEK, SMUG), 0, "はい！", [(0, "button_17", -8)], (), 1.0),
+        duo(OFFICE, of(PEEK, SMUG), 0, "ところで、会社自身の\nビットコインは何枚ですか？", [(0, "button_09", -8)], (), 2.6),
+        duo(OFFICE, of(PEEK, SMUG), 1, "175枚だ", [(0, "beben", -8)], (), 1.4, "yellow"),
+        solo(OFFICE, (TA, PEEK), "62万枚\n配ったのに！？", [(0, "game_smash_finish", -8, 1.5)], {"rays", "shake"}, 1.8, "red"),
+        duo(OFFICE, of(PEEK, PANIC), 1, "お前が言うなーー！！", [(0, "tsukkomi_bishi", -4)], {"shake"}, 1.7, "red"),
         K(SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
     ]
-    for x in b[HOOK + 4:]:   # 参考は1カット2〜4秒（つかみと最初の説明はテンポ優先でのばさない）：字幕を読む時間を少しのばす（図と声の場面はそのまま）
+    for x in b[HOOK + 6:]:   # 参考は1カット2.3〜3.3秒：会話は少しゆっくり読ませる（つかみ・図・声の場面はそのまま）
         if x["text"] and not any(e[1].startswith("cat:") for e in x["se"]):
             n = len(x["text"].replace("\n", ""))
-            x["dur"] = max(x["dur"] * 1.12, 0.9 + 0.1 * n if n > 4 else 0)
+            x["dur"] = max(x["dur"] * 1.15, 1.0 + 0.105 * n if n > 4 else 0)
     return b, bgm
 
 

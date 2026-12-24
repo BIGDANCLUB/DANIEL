@@ -20,9 +20,10 @@ import render as R
 import story_style as T
 
 W, H, FPS = D.W, D.H, D.FPS
-CAT_H = 660
+CAT_H = 700   # 12/24 参考との比較：猫を大きく・左右に固定
 CAPS = {"white": ((255, 255, 255), (0, 0, 0)), "yellow": ((255, 225, 0), (0, 0, 0)), "red": ((230, 20, 20), (255, 255, 255))}
 _C = {}
+SCALE = {}   # 素材ごとの大きさの調整（体が細い・小さく写る素材を大きく）。台本で決める
 
 
 def K(bg, cats, spk, text, se=(), fx=None, dur=None, col="white", place=None, pic=None, note=None):
@@ -44,7 +45,7 @@ def _np(key, make):
 
 def caption(text, size, col, max_w=W - 90):
     f, s = CAPS[col]
-    st = max(8, size // 9)
+    st = max(8, size // 7)   # 参考との比較：ふちを太く
 
     def make():
         t = T.text_img(text, size, fill=f, stroke=st, stroke_col=s, max_w=max_w - 24)
@@ -60,10 +61,10 @@ def caption(text, size, col, max_w=W - 90):
 
 def tag(role):
     def make():
-        t = T.text_img(role, 54, fill=(0, 0, 0), stroke=0)
-        b = Image.new("RGBA", (t.width + 40, t.height + 18), (255, 255, 255, 255))
+        t = T.text_img(role, 70, fill=(0, 0, 0), stroke=0)   # 参考との比較：役名札を大きく（54 → 70）
+        b = Image.new("RGBA", (t.width + 48, t.height + 22), (255, 255, 255, 255))
         ImageDraw.Draw(b).rectangle((0, 0, b.width - 1, b.height - 1), outline=(0, 0, 0, 255), width=4)
-        b.alpha_composite(t, (20, 9))
+        b.alpha_composite(t, (24, 11))
         return b
     return _np(("tag", role), make)
 
@@ -99,16 +100,16 @@ def frame(b, t, rng):
         role, name = cats[spk][:2]
         img, a = D.cat_frame(name, t, 900, flip=len(cats[spk]) > 3 and cats[spk][3])
         I.over(out, img, a, int(W / 2 - a.shape[1] / 2), H - a.shape[0] + 40)
-        D.put_np(out, tag(role), W / 2, H - 50)
+        D.put_np(out, tag(role), W / 2, H - 58)
         x = W / 2
     else:
         for k, c in enumerate(cats):
             hop = 26 * abs(math.sin(min(t, 0.36) / 0.36 * math.pi)) if k == spk else 0   # 話す猫が1回はねる
-            img, a = D.cat_frame(c[1], t, CAT_H, len(c) > 3 and c[3])
+            img, a = D.cat_frame(c[1], t, CAT_H * SCALE.get(c[1], 1.0), len(c) > 3 and c[3])
             I.over(out, img, a, int(c[2] - a.shape[1] / 2), int(H - a.shape[0] + 14 - hop))
         for c in cats:
             tg = tag(c[0])
-            D.put_np(out, tg, clampx(c[2], tg[1].shape[1]), H - 48)
+            D.put_np(out, tg, clampx(c[2], tg[1].shape[1]), H - 58)
         x = cats[spk][2] if spk is not None else W / 2
     if b["text"]:
         k2 = 1.0 if t > 0.1 or "still" in fx else 0.7 + 0.3 * t / 0.1   # still＝動画の1コマ目は最初から完成した大きさ

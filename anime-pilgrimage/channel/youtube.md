@@ -73,6 +73,7 @@ The real-life setting of Tokyo-3 from Neon Genesis Evangelion is Hakone, in Kana
 💬 Which anime should we map next?
 
 The city and the beam of light are fictional and were made for this video. 3D map made with data from the Geospatial Information Authority of Japan (GSI), Kanagawa Prefecture and Project PLATEAU (MLIT), edited by Anime Flyover. Building details, trees and vehicles are partly estimated. AI voice.
+Sound effects: MaouDamashii (魔王魂), Niconi Commons nc45708, nc46297, nc80815, and others.
 Unofficial fan video. Evangelion © khara, Project Eva.
 
 #evangelion #anime #japan #hakone #animeflyover

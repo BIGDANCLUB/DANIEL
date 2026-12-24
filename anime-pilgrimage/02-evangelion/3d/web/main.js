@@ -1,6 +1,7 @@
 // 3D map of Hakone for "Evangelion in Real Life". Light, materials, plants and buildings are shared with film 1 (../../3d/web).
 import * as THREE from 'three';
 import { JAPAN } from './japan.js';
+import { powerMap } from './power.js';
 import { buildTimeline } from './timeline.js';
 import { buildTreeKit } from './models/vegetation.js';
 import { buildSurfaces, buildDetail } from './models/surfaces.js';
@@ -271,13 +272,14 @@ function setCards(cards) {
     const el = cardEls[c.id]; if (!el || el.dataset.bad) continue;
     const e = c.id === 'cover' ? 1 : c.in; el.style.display = 'block'; el.style.opacity = Math.min(e, c.id === 'cover' ? 1 : c.out);
     el.style.transform = c.id === 'cover' ? `translateX(${-560 * (1 - c.out)}px) rotate(${c.tilt}deg)` : `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`;
-    el.firstChild.style.transform = `scale(${1.0 + 0.05 * c.k})`;
+    if (el.draw) el.draw(c.k); else el.firstChild.style.transform = `scale(${1.0 + 0.05 * c.k})`;
   }
 }
 async function loadCards(list) {                    // the pictures live in 3d/private and are simply left out when they are missing
   for (const c of list) {
-    const el = cardEls[c.id] = document.createElement('div'); el.className = 'card'; el.innerHTML = `<img src="/private/${c.id}.jpg">${c.label ? `<div class="lb">${c.label}</div>` : ''}${c.credit ? `<div class="cr">${c.credit}</div>` : ''}`;
+    const el = cardEls[c.id] = document.createElement('div'); el.className = 'card'; el.innerHTML = `${c.draw ? '' : `<img src="/private/${c.id}.jpg">`}${c.label ? `<div class="lb">${c.label}</div>` : ''}${c.credit ? `<div class="cr">${c.credit}</div>` : ''}`;
     Object.assign(el.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px', display: 'none' }); $('cards').appendChild(el);
+    if (c.draw) { el.style.display = 'block'; el.draw = powerMap(el, JAPAN.land, HAKONE); el.style.display = 'none'; continue; }
     await el.firstChild.decode().catch(() => { el.dataset.bad = 1; });
   }
 }

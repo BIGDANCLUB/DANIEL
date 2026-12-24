@@ -84,16 +84,22 @@ export function buildTimeline(sc, { groundHeight }) {
   ];
   const io = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
   const wipe = T => { if (T > 6.3) return null; const g = io((T - 3.0) / 1.3), open = io(T / 0.45) * (1 - io((T - 5.8) / 0.42)); return { x: mix(700, 540, g), y: mix(905, 880, g), r: mix(300, 395, g) * open, zoom: io((T - 3.1) / 1.5), t: T }; };
-  const cards = [];                             // pictures supplied by the user go here (3d/private, not in git)
+  // photos supplied by the user (3d/private, not in git) and our own graphic (power.js); a and b are seconds of the finished film
+  const cards = [
+    { id: 'lake', a: 9.72, b: 12.15, h: 600, label: 'Lake Ashi' },
+    { id: 'power', a: 29.5, b: 31.52, y: 520, h: 822, label: "All of Japan's power", draw: true },
+    { id: 'owakudani', a: 37.5, b: 39.75, h: 625, label: 'Owakudani' },
+    { id: 'station', a: 49.6, b: 51.42, h: 600, label: 'Today' },
+  ].map(c => ({ x: 90, y: 660, w: 900, ...c }));
   const lab = (n, en, j) => `${n ? `<i>${n}</i>` : ''}${en}${j ? ja(j) : ''}`;
   const pins = [
-    { id: 'l1', a: 7.4, b: 11.4, p: A(-2150, 724, 3500), html: lab('', 'Lake Ashi', '芦ノ湖'), stem: 90, shift: 120 }, { id: 'l2', a: 7.9, b: 11.4, p: A(-27512, 3770, -13435), html: lab('', 'Mt. Fuji', '富士山'), stem: 80 },
+    { id: 'l1', a: 7.4, b: toPlan(9.72), p: A(-2150, 724, 3500), html: lab('', 'Lake Ashi', '芦ノ湖'), stem: 90, shift: 120 }, { id: 'l2', a: 7.9, b: 11.4, p: A(-27512, 3770, -13435), html: lab('', 'Mt. Fuji', '富士山'), stem: 80 },
     { id: 'o1', a: 12.7, b: 15.5, p: P(-2200, -2950), html: lab('1', 'Tokyo-3'), stem: 110, small: true }, { id: 'o2', a: 13.0, b: 15.5, p: peak, html: lab('2', 'Operation Yashima'), stem: 70, down: true, small: true, shift: -30 },
     { id: 'o3', a: 13.3, b: 15.5, p: P(-735, -395), html: lab('3', 'Shinji runs away'), stem: 60, small: true, shift: 170 }, { id: 'o4', a: 13.6, b: 15.5, p: P(6690, 748), html: lab('4', 'The Station'), stem: 80, small: true, shift: -70 },
     { id: 't2', a: 24.4, b: 26.9, p: A(-27512, 3770, -13435), html: lab('', 'Mt. Fuji', '富士山'), stem: 24, shift: 70 },
-    { id: 'y1', a: 28.4, b: 30.6, p: { ...peak, y: peak.y + 10 }, html: lab('', 'Sniper position', '下二子山'), stem: 130 }, { id: 'y2', a: 32.9, b: 34.9, p: A(-2200, 960, -2950), html: lab('', 'Tokyo-3'), stem: 70, small: true }, { id: 'y3', a: 32.9, b: 34.9, p: peak, html: lab('', '7.6 km away'), stem: 70, small: true, shift: -60 },
+    { id: 'y1', a: 28.4, b: toPlan(29.6), p: { ...peak, y: peak.y + 10 }, html: lab('', 'Sniper position', '下二子山'), stem: 130 }, { id: 'y2', a: 32.9, b: 34.9, p: A(-2200, 960, -2950), html: lab('', 'Tokyo-3'), stem: 70, small: true }, { id: 'y3', a: 32.9, b: 34.9, p: peak, html: lab('', '7.6 km away'), stem: 70, small: true, shift: -60 },
     { id: 'w1', a: 39.4, b: 41.8, p: A(-27512, 3770, -13435), html: lab('', 'Mt. Fuji', '富士山'), stem: 24, shift: 60 },
-    { id: 's1', a: 45.2, b: 48.8, p: A(6690, 109, 748), html: lab('', 'Hakone-Yumoto Station', '箱根湯本駅'), stem: 110 }, { id: 'm1', a: 50.2, b: 53.6, p: peak, html: lab('', 'No entry', '入山禁止'), stem: 110 },
+    { id: 's1', a: 45.2, b: toPlan(49.7), p: A(6690, 109, 748), html: lab('', 'Hakone-Yumoto Station', '箱根湯本駅'), stem: 110 }, { id: 'm1', a: 50.2, b: 53.6, p: peak, html: lab('', 'No entry', '入山禁止'), stem: 110 },
   ];
   function frame(film) {
     const t = toPlan(film), sub = CAPTIONS.find(q => film >= q[0] && film < q[1]);
@@ -101,7 +107,7 @@ export function buildTimeline(sc, { groundHeight }) {
     if (t > 16.2 && t < 27.4) cam.shadow = 900; const s = scenes.find(q => t >= q.a && t < q.b), alpha = !s ? 1 : fade(t, s.cont < 0 ? -1 : s.a, s.cont === 1 ? 999 : s.b, 0.25);
     const ui = s ? { num: s.num, title: s.title, place: s.place, tag: s.tag, alpha } : {};
     const ps = pins.filter(q => t >= q.a && t < q.b).map(q => ({ id: q.id, html: q.html, x: q.p.x, y: q.p.y, z: q.p.z, stem: q.stem, small: q.small, down: q.down, shift: q.shift, alpha: fade(t, q.a, q.b, 0.3) }));
-    const cs = cards.filter(c => t > c.a && t < c.b).map(c => ({ ...c, in: io((t - c.a) / 0.32), out: io((c.b - t) / 0.28), k: (t - c.a) / (c.b - c.a) }));
+    const cs = cards.filter(c => film > c.a && film < c.b).map(c => ({ ...c, in: io((film - c.a) / 0.2), out: io((c.b - film) / 0.2), k: (film - c.a) / (c.b - c.a) }));
     const city = t > CITY[0] && t < CITY[1] ? t - CITY[0] : 0, beam = t > SHOT && t < 35.0 ? { head: Math.min(1, (t - SHOT) / 1.5), alpha: fade(t, SHOT, 35.0, 0.25) } : null, ring = t > 50 && t < 53.7 ? { x: peak.x, y: peak.y, z: peak.z, r: 380 + 14 * Math.sin(t * 5), alpha: fade(t, 50, 53.7, 0.3) } : null;
     const train = t > 42.2 && t < 49.4 ? -62 - 250 * Math.pow(Math.max(0, 1 - (t - 42.2) / 5.8), 2) : null;      // metres from the station, slowing down
     return { cam, ui, sub: sub ? sub[2] : '', pins: ps, cards: cs, wipe: wipe(t), city, beam, ring, trainAt: train, live: t > 34.4 && t < 49.6, credit: CREDIT };

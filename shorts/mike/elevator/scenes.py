@@ -97,6 +97,7 @@ def through_doors(n):
 
 def jump(n):
     c = interior(red=140, warm=66)
+    lamp((0.35, -1.9, 1.25), 26, "ffe6c8", 0.7, (0, 0, 1.0))
     r, lids = victim()
     fly = papers(8, 6)
     chips = [box((0, 0, 0), (a, b, 0.018), "c9cdca", 0.004) for a, b in ((0.3, 0.22), (0.2, 0.12), (0.12, 0.16), (0.09, 0.07), (0.16, 0.1))]
@@ -118,12 +119,12 @@ def jump(n):
 
     def flying(k):
         def f():
-            body(r, (0.02, -0.12, 0.42 * k + 0.02), 8, 0.03 + 0.2 * (1 - k), 3, width=0.2, stagger=0.16, toe=(34, 48), lift=(0.03, 0.16))
+            body(r, (0.02, -0.12, 0.3 * k + 0.02), 8, 0.03 + 0.2 * (1 - k), 3, width=0.2, stagger=0.16, toe=(34, 48), lift=(0.03, 0.16))
             look(r, 4, 0, 6)
             for s, i in sides:
                 rotate(r, s + "Shoulder", xyz(0, -i * 17, 0))
-                point(r, s + "Arm", (i * 0.95, -0.35, 0.34))
-                point(r, s + "ForeArm", (i * 0.42, -0.4, 1))
+                point(r, s + "Arm", (i * 0.95, -0.35, 0.0))
+                point(r, s + "ForeArm", (i * 0.62, -0.5, 0.62))
                 curl(r, s, 9)
         return f
 
@@ -151,8 +152,8 @@ def jump(n):
             k = joint(r, "RightLeg")
             q = Q((0, 0, 1), rad(24))
             for s, i in sides:
-                contact(r, s, k + q @ V((i * 0.062, -0.01, 0.035)), k + q @ V((i * 0.5, 0.3, 0.1)),
-                        q @ V((-i * 0.35, -0.6, -0.7)), q @ V((-i, 0.15, -0.3)), 30)
+                contact(r, s, k + q @ V((i * 0.078, 0.02, 0.0)), k + q @ V((i * 0.42, 0.34, 0.0)),
+                        q @ V((-i * 0.12, -0.72, -0.62)), q @ V((-i, 0.0, -0.08)), 26)
         return f
 
     def go(t, u, n):
@@ -185,13 +186,13 @@ def jump(n):
         jolt = 0.075 * math.exp(-7 * max(0, t - crash)) * after
         if n == "leap":
             v = smooth(t, crash - 0.02, crash + 0.4)
-            cam((0.2 + 0.3 * v, -2.95 + 0.66 * v, 0.95 + 0.56 * v), (0, -0.05 - 0.2 * v, 1.23 - 1.05 * v), 34 + 5 * v, -4 + 13 * v, 0.014 * (1 - v) + jolt)
+            cam((0.2 + 0.3 * v, -2.95 + 0.66 * v, 0.95 + 0.56 * v), (0, -0.05 - 0.2 * v, 1.42 - 1.24 * v), 34 + 5 * v, -4 + 13 * v, 0.014 * (1 - v) + jolt)
         elif n == "wait":
             v = smooth(t, spring, spring + 0.3)
-            cam((0.34, -2.9 + 0.35 * u, 0.62), (0, -0.05, 1.08 + 0.18 * v), 35, 3 - 3 * u, 0.01)
+            cam((0.34, -2.9 + 0.35 * u, 0.62), (0, -0.05, 1.2 + 0.36 * v), 35, 3 - 3 * u, 0.01)
         else:
             v = smooth(t, crash, crash + 0.4)
-            cam((0.55 - 0.2 * u, -2.75 + 0.42 * v + 0.12 * u, 1.2 - 0.14 * v), (0.03, 0.03, 1.1 - 0.52 * v), 36 + 7 * v, 5 - 8 * v, 0.004 + jolt)
+            cam((0.55 - 0.2 * u, -2.75 + 0.42 * v + 0.12 * u, 1.2 - 0.14 * v), (0.03, 0.03, 1.55 - 0.97 * v), 36 + 7 * v, 5 - 8 * v, 0.004 + jolt)
 
     return go
 

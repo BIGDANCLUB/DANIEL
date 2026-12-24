@@ -6,7 +6,7 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); cry = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kirara": .120, "police": .108, "minase": .110}; UP = {"01": 1.06, "05": 1.10, "07": 1.06, "09": 1.05, "12": 1.10, "14a": 1.12, "14b": .90, "15": .95, "17": 1.05, "19": 1.14, "21": 1.12, "22": 1.05, "23": 1.14, "25": .95, "26": 1.22, "27": 1.10, "28": 1.14}
+LV = {"kirara": .120, "police": .108, "minase": .110}; UP = {"01": 1.06, "05": 1.10, "07": 1.06, "09": 1.05, "12": 1.10, "14a": 1.12, "14b": .90, "11": 1.28, "15": 1.22, "17": 1.05, "19": 1.14, "21": 1.12, "22": 1.40, "23": 1.14, "25": 1.12, "26": 1.22, "27": 1.42, "28": 1.14}
 PAN = {"kirara": -.10, "police": .10, "minase": 0}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
@@ -27,6 +27,10 @@ for s in shots:
 for l in peaks: mute -= np.clip((tb - l["start"] + .04) / .08, 0, 1) - np.clip((tb - l["end"] + .42) / .4, 0, 1)
 low = np.convolve(bed, np.hanning(17) / 8, "same")
 b = (bed * (1 - .8 * inside) + low * .8 * inside) * (.058 - .018 * duck) * np.clip(mute, 0, 1) * (1 - .5 * inside)
+quiet = np.zeros(n)          # つぶやきの間は、泣き声をもう一段下げる
+for l in lines:
+    if l["n"].lstrip("0") in ("11", "15", "22", "25", "27"): quiet += np.clip((tb - l["start"] + .10) / .12, 0, 1) - np.clip((tb - l["end"] - .02) / .15, 0, 1)
+b = b * (1 - .55 * np.clip(quiet, 0, 1))
 cry[-n:] += b[:, None] * [1.05, .95]
 for l in peaks:
     x = raw("../audio/" + l["file"]); lo, hi = l["trim10ms"]; x = x[lo * 240:hi * 240].copy(); k = 240; x[:k] *= np.linspace(0, 1, k); r = round(.42 * R); x[-r:] *= np.linspace(1, .12, r)
@@ -66,6 +70,7 @@ pop(at("17", "site") + .05); pop(at("22", "copNear"), .03); paper(at("13", "writ
 u = T_(1.3); add(at("28", "pair"), noise(1.3, 30) * np.sin(np.pi * u / 1.3) ** 1.5, .018); hit(at("28", "pair"), .075)
 u = T_(.34); add(at("28", "end", .35), (np.sin(tau * 392 * u) + .7 * np.sin(tau * 494 * u) + .3 * np.sin(tau * 988 * u)) * np.minimum(1, u * 90) * np.minimum(1, (.34 - u) * 30), .016)
 e_ = 10 * np.log10((cry[-n:, 0][:n // 6000 * 6000].reshape(-1, 6000) ** 2).mean(1) + 1e-9); print("cry per 0.25s: p5", np.percentile(e_, 5).round(1), "median", np.median(e_).round(1), "p95", np.percentile(e_, 95).round(1))
+knee = .30; mag = np.abs(speech); speech = np.sign(speech) * np.where(mag > knee, knee + (1 - np.exp(-(mag - knee) / .22)) * .22, mag)   # 怒鳴り声の山をまるめる
 x = amb + fx + speech + cry; x = .89 * np.tanh(x / .89)
 with wave.open(str(P / "stereo.wav"), "wb") as w: w.setparams((2, 2, R, 0, "NONE", "")); w.writeframes((x * 32767).astype("<i2").tobytes())
 db = lambda y: round(float(10 * np.log10((y * y).mean() + 1e-12)), 1); print("speech", db(speech), "cry", db(cry[-n:]), "amb", db(amb), "fx", db(fx))

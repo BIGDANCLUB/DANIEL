@@ -1,0 +1,60 @@
+## 05 ちょっと！何してんの！？
+   5_c same7 accent7 emo7 clean7 ちょっと何してんの | キャラ感と勢いが出ている
+   5_b same6 accent6 emo6 clean7 ちょっと何してんの | 抑揚が平坦で迫力不足
+   5_a same6 accent6 emo5 clean7 ちょっと何してんの | トーンが高く怒りが弱い
+   今  same5 accent5 emo5 clean6 ちょっと何してんの | 声質がやや別人っぽい
+## 07 子供の迎えなんだけど！？
+   7_b same7 accent7 emo7 clean7 子供の迎えなんだけど | 苛立ちとキャラ感が良好
+   7_a same6 accent6 emo6 clean7 子供の迎えなんだけど | 怒りの迫力がやや弱い
+   7_c same6 accent6 emo5 clean7 子供の迎えなんだけど | 平坦だが声質は近い
+   今  same5 accent4 emo6 clean6 子供の迎えなんだけど | 迎えの音調に不自然さあり
+## 09 ほら！泣いちゃったじゃん！
+   9_b same7 accent7 emo7 clean7 ほら泣いちゃったじゃん | 見下し感と声の一致度が高い。
+   9_c same6 accent6 emo5 clean7 ほら泣いちゃったじゃん | 自然だが感情の起伏が控えめ。
+   9_a same5 accent6 emo6 clean7 ほら泣いちゃったじゃん | 声質が見本より幼い印象。
+   今  same4 accent3 emo4 clean6 ほら泣いちゃったじゃん | 単語間の間が不自然。
+## 12 ちょっとくらい待てないの！？
+   2_c same7 accent6 emo6 clean7 ちょっとくらい待てないの | 見本の声質と雰囲気に近い
+   2_b same6 accent6 emo7 clean7 ちょっとくらい待てないの | 苛立ちと勢いが表現できている
+   今  same5 accent4 emo5 clean6 ちょっとくらい待てないの | トーンが低く抑揚が不自然
+   2_a same4 accent5 emo4 clean7 ちょっとくらい待てないの | 感情が弱く起伏に乏しい
+## 14a まだ30分よ！
+   a_b same7 accent7 emo6 clean7 まだ30分よー | 声質と苛立ちが自然に合致
+   a_a same6 accent6 emo6 clean7 まだ30分よー | 苛立ちのニュアンスが良い
+   a_c same6 accent5 emo7 clean6 まだ30分よー | 感情は強いが抑揚が独特
+   今  same4 accent6 emo4 clean6 まだ30分よー | 怒りの迫力がやや控えめ
+## 14b ママ友と話してただけ！
+   b_b same7 accent6 emo7 clean7 ママ友と話してただけ | 感情がよく乗り見本に近い
+   b_a same6 accent7 emo6 clean7 ママ友と話してただけ | 自然なトーンでギャル感あり
+   b_c same5 accent6 emo5 clean7 ママ友と話してただけ | やや平坦で感情が控えめ
+   今  same4 accent5 emo4 clean7 ママ友と話してただけ | 声質が低く見本と印象差あり
+## 17 遠いの！歩けっての！？
+   7_a same7 accent6 emo7 clean7 遠いの！歩けっての！ | 見本に近くギャルらしい苛立ちが出ている。
+   7_c same6 accent6 emo5 clean7 遠いの！歩けっての！ | 声質は近いが感情の起伏がやや弱い。
+   7_b same5 accent5 emo6 clean7 遠いの！歩けっての！ | テンポが速く怒りは伝わるが声質が軽め。
+   今  same4 accent4 emo4 clean7 遠いの！歩けっての！ | 抑揚が平坦でキャラ感が薄い。
+## 19 子供の迎えも許されないわけ！？
+   9_a same7 accent7 emo7 clean7 子供の迎えも許されないわけ！？ | ギャルらしい苛立ちが出ている
+   9_c same6 accent6 emo6 clean7 子供の迎えも許されないわけ！？ | やや誇張気味だが声質は近い
+   今  same4 accent5 emo5 clean6 子供の迎えも許されないわけ！？ | ドスが利きすぎて別人に聞こえる
+   9_b same4 accent5 emo4 clean7 子供の迎えも許されないわけ！？ | 感情が平坦で苛立ちが弱い
+## 21 だから少子化が進むんでしょ！
+   1_a same7 accent7 emo7 clean7 だから少子化が進むんでしょ！ | 声質や見下す口調が見本通り
+   1_b same6 accent6 emo6 clean6 だから少子化が進むんでしょ！ | やや幼くヒステリック寄り
+   今  same4 accent6 emo5 clean7 だから少子化が進むんでしょ！ | 声が低くトーンが異なる
+   1_c same5 accent5 emo4 clean6 だから少子化が進むんでしょ！ | 怒り感がやや薄く平坦
+## 23 あんた、子育ての敵よ！
+   3_c same7 accent6 emo6 clean7 あんた子育ての敵よ | 声質が見本に近く自然
+   3_b same6 accent6 emo6 clean6 あんた子育ての敵よ | テンポ良く怒りが伝わる
+   3_a same5 accent6 emo5 clean7 あんた子育ての敵よ | やや声が細いが無難な表現
+   今  same4 accent5 emo7 clean6 あんた子育ての敵よ | 怒りは強いが迫力過剰
+## 26 あんたが泣かせたんでしょ！
+   6_b same7 accent7 emo7 clean7 あんたが泣かせたんでしょ！ | 見本の声質に近く感情も乗っている
+   6_c same5 accent6 emo5 clean7 あんたが泣かせたんでしょ！ | トーンが高めで迫力は控えめ
+   6_a same5 accent6 emo4 clean7 あんたが泣かせたんでしょ！ | 感情の起伏がやや平坦に聞こえる
+   今  same4 accent5 emo6 clean6 あんたが泣かせたんでしょ！ | ドスが利きすぎてキャラ声から離れる
+## 28 聞いてんの！？
+   8_a same6 accent7 emo7 clean7 聞いてんのー？ | 見本の声質と苛立ちを再現。
+   8_c same7 accent6 emo6 clean6 聞いてんのー？ | 声質近いが語尾の伸びが長い。
+   今  same4 accent6 emo6 clean7 聞いてんの | 怒りは伝わるが声が低め。
+   8_b same5 accent5 emo4 clean6 聞いてんの？ | 感情の起伏がやや弱い。

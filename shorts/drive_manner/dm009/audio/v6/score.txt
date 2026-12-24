@@ -1,0 +1,40 @@
+## 03 は？そっちが寄せなよ
+   3_b same7 accent6 emo7 clean7 はぁ？そっちが寄せなよ | 見下し感が強くキャラに適合
+   今  same6 accent6 emo6 clean7 は？そっちが寄せなよ | 苛立ちのニュアンスが良い
+   3_c same5 accent6 emo5 clean7 は？そっちが寄せなよ | 淡々としていて怒りがやや弱い
+   3_a same4 accent5 emo4 clean6 は？そっちが寄せなよ | 迫力に欠け声質も少し異なる
+## 07 慣れてないから、無理
+   7_b same7 accent7 emo7 clean7 慣れてないから無理 | 苛立ちと見下し感がキャラに合致。
+   7_c same6 accent6 emo5 clean7 慣れてないから無理 | 声質は近いが感情の起伏がやや弱い。
+   今  same5 accent6 emo6 clean7 慣れてないから無理 | だるそうな不機嫌さが表現されている。
+   7_a same4 accent5 emo4 clean6 慣れてないから、無理 | 間の取り方が不自然で迫力不足。
+## 08 あんたが下がってくんない？
+   8_b same7 accent7 emo7 clean7 あんたが下がってくんない？ | 煽るような抑揚と声質が見本に一致
+   8_c same6 accent6 emo5 clean7 あんたが下がってくんない？ | 自然だが感情の起伏がやや控えめ
+   8_a same5 accent5 emo4 clean7 あんたが下がってくんない？ | 声質は近いが平坦で迫力不足
+   今  same4 accent4 emo3 clean6 あんたが下がってくんない？ | トーンが低くキャラ感と感情が薄い
+## 12 慣れてないから無理。下がって？
+   2_b same7 accent7 emo7 clean7 慣れてないから無理。下がって？ | 見下し感とキャラ声が良好
+   2_a same6 accent6 emo6 clean7 慣れてないから無理。下がって？ | 見本に近くギャル感がある
+   今  same3 accent5 emo4 clean7 慣れてないから無理。下がって | 声が低くキャラの印象と違う
+   2_c same4 accent4 emo4 clean6 慣れてないから無理。下がって | 抑揚が平坦で感情が薄い
+## 15 後ろ、見えないから無理
+   5_b same7 accent6 emo6 clean7 後ろ見えないから無理 | 声質近いがやや間延び感あり
+   5_a same6 accent6 emo7 clean4 後ろ見えないから無理は？ | 末尾に余計な音声あり
+   今  same4 accent5 emo7 clean7 後ろ見えねえから無理 | 荒っぽいが声質がやや異なる
+   5_c same5 accent6 emo4 clean7 後ろ見えないから無理 | 感情表現が平坦で薄い
+## 18 は？なんで私が怒られんの？
+   今  same7 accent7 emo7 clean7 は？なんであたしが怒られんの？ | 声質と苛立ちが見本に近く自然。
+   8_b same6 accent7 emo6 clean7 は？なんであたしが怒られんの？ | 声質が少し高めだが勢いは良い。
+   8_c same6 accent5 emo5 clean7 は？なんであたしが怒られんの？ | 冒頭の間が不自然で感情が控えめ。
+   8_a same5 accent6 emo5 clean4 なんであたしが怒られんの？ | 冒頭の「は？」が欠落している。
+## 19 あんたが下がんな！男なんだから！
+   9_a same7 accent7 emo7 clean7 あんたが下がんな！男なんだから！ | 声質と感情の乗り方が最も見本に近い
+   9_b same6 accent6 emo5 clean7 あんたが下がんな！男なんだから！ | トーンは良いがやや迫力不足
+   今  same4 accent6 emo6 clean6 あんたが下がんな！男なんだから！ | 感情は強いが声質の乖離が大きい
+   9_c same5 accent5 emo4 clean7 あんたが下がんな！男なんだから！ | 抑揚が弱く怒りの感情が控えめ
+## 24 無理。
+   4_c same7 accent7 emo6 clean7 無理 | 気だるげでキャラ声に近い
+   4_b same6 accent7 emo7 clean7 無理 | 拒絶と見下しの感情が良い
+   4_a same5 accent6 emo5 clean6 無理 | 淡泊だが突き放す雰囲気あり
+   今  same5 accent6 emo4 clean6 無理 | トーンが高く少し平坦

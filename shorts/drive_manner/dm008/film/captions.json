@@ -34,223 +34,223 @@
  {
   "n": "5",
   "start": 6.61,
-  "end": 8.18,
+  "end": 8.23,
   "art": "talk5",
   "caption": "ちょっと！／何してんの！？",
   "highlight": "何してんの"
  },
  {
   "n": "6a",
-  "start": 8.25,
-  "end": 9.69,
+  "start": 8.3,
+  "end": 9.74,
   "art": "talk6a",
   "caption": "あっ、運転手さんですか？",
   "highlight": "運転手さん"
  },
  {
   "n": "6b",
-  "start": 9.76,
-  "end": 11.24,
+  "start": 9.81,
+  "end": 11.29,
   "art": "talk6b",
   "caption": "ここ、駐車禁止ですよ",
   "highlight": "駐車禁止"
  },
  {
   "n": "7",
-  "start": 11.31,
-  "end": 13.19,
+  "start": 11.36,
+  "end": 13.15,
   "art": "talk7",
   "caption": "子供の迎え／なんだけど！？",
   "highlight": "迎え"
  },
  {
   "n": "8",
-  "start": 13.26,
-  "end": 14.83,
+  "start": 13.22,
+  "end": 14.79,
   "art": "talk8",
   "caption": "うわぁーん！",
   "highlight": ""
  },
  {
   "n": "9",
-  "start": 14.9,
-  "end": 16.54,
+  "start": 14.86,
+  "end": 16.4,
   "art": "talk9",
   "caption": "ほら！／泣いちゃったじゃん！",
   "highlight": "泣いちゃった"
  },
  {
   "n": "10",
-  "start": 16.61,
-  "end": 18.51,
+  "start": 16.47,
+  "end": 18.37,
   "art": "talk10",
   "caption": "後ろの車が、／通れないんです",
   "highlight": "通れない"
  },
  {
   "n": "11",
-  "start": 18.58,
-  "end": 20.57,
+  "start": 18.44,
+  "end": 20.43,
   "art": "talk11",
   "caption": "すみません、／通りたくて…",
   "highlight": "通りたくて"
  },
  {
   "n": "12",
-  "start": 20.64,
-  "end": 22.57,
+  "start": 20.5,
+  "end": 22.18,
   "art": "talk12",
   "caption": "ちょっとくらい／待てないの！？",
   "highlight": "待てない"
  },
  {
   "n": "13",
-  "start": 22.64,
-  "end": 24.26,
+  "start": 22.25,
+  "end": 23.87,
   "art": "talk13",
   "caption": "先に、／お車の移動を",
   "highlight": "お車の移動"
  },
  {
   "n": "14a",
-  "start": 24.33,
-  "end": 25.78,
+  "start": 23.94,
+  "end": 25.34,
   "art": "talk14a",
   "caption": "まだ30分よ！",
   "highlight": "30分"
  },
  {
   "n": "14b",
-  "start": 25.85,
-  "end": 27.98,
+  "start": 25.41,
+  "end": 27.18,
   "art": "talk14b",
   "caption": "ママ友と／話してただけ！",
   "highlight": "ママ友"
  },
  {
   "n": "15",
-  "start": 28.05,
-  "end": 29.59,
+  "start": 27.25,
+  "end": 28.79,
   "art": "talk15",
   "caption": "おしゃべりだったんだ…",
   "highlight": "おしゃべり"
  },
  {
   "n": "16",
-  "start": 29.66,
-  "end": 30.99,
+  "start": 28.86,
+  "end": 30.19,
   "art": "talk16",
   "caption": "送迎用、／空いてますよ",
   "highlight": "空いてます"
  },
  {
   "n": "17",
-  "start": 31.06,
-  "end": 33.02,
+  "start": 30.26,
+  "end": 32.27,
   "art": "talk17",
   "caption": "遠いの！／歩けっての！？",
   "highlight": "歩けっての"
  },
  {
   "n": "17",
-  "start": 31.11,
-  "end": 32.99,
+  "start": 30.31,
+  "end": 32.24,
   "art": "note17",
   "caption": "門のすぐ横",
   "highlight": ""
  },
  {
   "n": "18",
-  "start": 33.09,
-  "end": 34.66,
+  "start": 32.34,
+  "end": 33.91,
   "art": "talk18",
   "caption": "うわぁぁーん！",
   "highlight": ""
  },
  {
   "n": "19",
-  "start": 34.73,
-  "end": 37.19,
+  "start": 33.98,
+  "end": 36.18,
   "art": "talk19",
   "caption": "子供の迎えも／許されないわけ！？",
   "highlight": "許されない"
  },
  {
   "n": "20",
-  "start": 37.33,
-  "end": 38.99,
+  "start": 36.25,
+  "end": 37.91,
   "art": "talk20",
   "caption": "お車を、／移してください",
   "highlight": "移して"
  },
  {
   "n": "21",
-  "start": 39.06,
-  "end": 41.31,
+  "start": 37.98,
+  "end": 39.93,
   "art": "talk21",
   "caption": "だから／少子化が進むんでしょ！",
   "highlight": "少子化"
  },
  {
   "n": "22",
-  "start": 41.38,
-  "end": 43.06,
+  "start": 40.0,
+  "end": 41.68,
   "art": "talk22",
   "caption": "しょ、少子化…？",
   "highlight": "少子化"
  },
  {
   "n": "23",
-  "start": 43.13,
-  "end": 45.45,
+  "start": 41.75,
+  "end": 43.47,
   "art": "talk23",
   "caption": "あんた、／子育ての敵よ！",
   "highlight": "子育ての敵"
  },
  {
   "n": "24",
-  "start": 45.52,
-  "end": 47.04,
+  "start": 43.54,
+  "end": 45.06,
   "art": "talk24",
   "caption": "うわぁぁーん！！",
   "highlight": ""
  },
  {
   "n": "25",
-  "start": 47.11,
-  "end": 48.85,
+  "start": 45.13,
+  "end": 46.87,
   "art": "talk25",
   "caption": "あの、お子さんが…",
   "highlight": "お子さん"
  },
  {
   "n": "26",
-  "start": 48.92,
-  "end": 50.8,
+  "start": 46.94,
+  "end": 48.31,
   "art": "talk26",
   "caption": "あんたが／泣かせたんでしょ！",
   "highlight": "泣かせた"
  },
  {
   "n": "27",
-  "start": 50.87,
-  "end": 53.01,
+  "start": 48.38,
+  "end": 50.52,
   "art": "talk27",
   "caption": "声、／いちばん大きいの…",
   "highlight": "いちばん"
  },
  {
   "n": "28",
-  "start": 53.08,
-  "end": 54.06,
+  "start": 50.59,
+  "end": 51.27,
   "art": "talk28",
   "caption": "聞いてんの！？",
   "highlight": "聞いてんの"
  },
  {
   "n": "28",
-  "start": 53.5975,
-  "end": 54.88,
+  "start": 50.9725,
+  "end": 52.09,
   "art": "result",
   "caption": "話は、終わらない…",
   "highlight": ""

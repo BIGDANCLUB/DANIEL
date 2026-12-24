@@ -1,0 +1,258 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 2.42,
+  "art": "talk1",
+  "caption": "すいません、／寄ってもらえます？",
+  "highlight": "寄って",
+  "row": 0
+ },
+ {
+  "n": "2",
+  "start": 2.48,
+  "end": 3.68,
+  "art": "talk2",
+  "caption": "すれ違えねぇから！",
+  "highlight": "すれ違えねぇ",
+  "row": 0
+ },
+ {
+  "n": "3",
+  "start": 3.74,
+  "end": 5.32,
+  "art": "talk3",
+  "caption": "は？そっちが寄せなよ",
+  "highlight": "そっちが",
+  "row": 0
+ },
+ {
+  "n": "4",
+  "start": 5.38,
+  "end": 7.2,
+  "art": "talk4",
+  "caption": "こっちはもう寄れねぇ！",
+  "highlight": "寄れねぇ",
+  "row": 0
+ },
+ {
+  "n": "5",
+  "start": 7.26,
+  "end": 9.24,
+  "art": "talk5",
+  "caption": "空いてんだから寄せろって！",
+  "highlight": "空いて",
+  "row": 0
+ },
+ {
+  "n": "6",
+  "start": 9.3,
+  "end": 11.76,
+  "art": "talk6",
+  "caption": "そっち入れって／！通れねぇよ！",
+  "highlight": "通れねぇ",
+  "row": 0,
+  "up": true
+ },
+ {
+  "n": "7",
+  "start": 11.79,
+  "end": 13.42,
+  "art": "talk7",
+  "caption": "慣れてないから、無理",
+  "highlight": "無理",
+  "row": 1
+ },
+ {
+  "n": "8",
+  "start": 13.48,
+  "end": 15.15,
+  "art": "talk8",
+  "caption": "あんたが下がってくんない？",
+  "highlight": "下がって",
+  "row": 0
+ },
+ {
+  "n": "9",
+  "start": 15.21,
+  "end": 17.67,
+  "art": "talk9",
+  "caption": "下がれねぇよ！／後ろ交差点だぞ！",
+  "highlight": "交差点",
+  "row": 0
+ },
+ {
+  "n": "10",
+  "start": 17.75,
+  "end": 19.99,
+  "art": "talk10",
+  "caption": "バックしてよけりゃ／、通れんだろ！",
+  "highlight": "通れんだろ",
+  "row": 0
+ },
+ {
+  "n": "11",
+  "start": 20.05,
+  "end": 21.84,
+  "art": "talk11",
+  "caption": "だから、下がれって！",
+  "highlight": "下がれ",
+  "row": 0,
+  "up": true
+ },
+ {
+  "n": "12",
+  "start": 21.61,
+  "end": 23.74,
+  "art": "talk12",
+  "caption": "慣れてないから無理。／下がって？",
+  "highlight": "無理",
+  "row": 1
+ },
+ {
+  "n": "13",
+  "start": 23.8,
+  "end": 26.26,
+  "art": "talk13",
+  "caption": "バカ！／交差点にどうバックすんだよ！",
+  "highlight": "交差点",
+  "row": 0
+ },
+ {
+  "n": "14",
+  "start": 26.34,
+  "end": 28.18,
+  "art": "talk14",
+  "caption": "そっち、なんにもねぇだろ！",
+  "highlight": "なんにもねぇ",
+  "row": 0
+ },
+ {
+  "n": "15",
+  "start": 28.24,
+  "end": 30.08,
+  "art": "talk15",
+  "caption": "後ろ、見えないから無理",
+  "highlight": "見えない",
+  "row": 0,
+  "up": true
+ },
+ {
+  "n": "16",
+  "start": 29.85,
+  "end": 31.65,
+  "art": "talk16",
+  "caption": "スモーク貼ってっからだろ！",
+  "highlight": "スモーク",
+  "row": 1
+ },
+ {
+  "n": "17",
+  "start": 31.71,
+  "end": 34.17,
+  "art": "talk17",
+  "caption": "見えねぇ車で、公／道出てくんな！",
+  "highlight": "公道",
+  "row": 0
+ },
+ {
+  "n": "18",
+  "start": 34.62,
+  "end": 36.65,
+  "art": "talk18",
+  "caption": "は？／なんで私が怒られんの？",
+  "highlight": "なんで",
+  "row": 0
+ },
+ {
+  "n": "19",
+  "start": 36.71,
+  "end": 38.95,
+  "art": "talk19",
+  "caption": "あんたが下がんな／！男なんだから！",
+  "highlight": "男なんだから",
+  "row": 0,
+  "up": true
+ },
+ {
+  "n": "20",
+  "start": 38.74,
+  "end": 40.38,
+  "art": "talk20",
+  "caption": "だから、後ろはねぇ！",
+  "highlight": "後ろはねぇ",
+  "row": 1
+ },
+ {
+  "n": "21",
+  "start": 40.44,
+  "end": 42.9,
+  "art": "talk21",
+  "caption": "こっちに後ろはねぇんだよ！",
+  "highlight": "後ろはねぇ",
+  "row": 0
+ },
+ {
+  "n": "22",
+  "start": 42.99,
+  "end": 44.93,
+  "art": "talk22",
+  "caption": "そこ入れば、み／んなハッピー！",
+  "highlight": "ハッピー",
+  "row": 0
+ },
+ {
+  "n": "23",
+  "start": 44.99,
+  "end": 46.93,
+  "art": "talk23",
+  "caption": "はい、もう解決！…な？",
+  "highlight": "解決",
+  "row": 0
+ },
+ {
+  "n": "24",
+  "start": 47.45,
+  "end": 47.84,
+  "art": "talk24",
+  "caption": "無理。",
+  "highlight": "無理",
+  "row": 0
+ },
+ {
+  "n": "25",
+  "start": 47.93,
+  "end": 49.67,
+  "art": "talk25",
+  "caption": "なんでだよぉぉ！",
+  "highlight": "なんでだよ",
+  "row": 0
+ },
+ {
+  "n": "5",
+  "start": 7.31,
+  "end": 8.6064,
+  "art": "note5",
+  "caption": "ここ、空いてます",
+  "highlight": "",
+  "row": 0
+ },
+ {
+  "n": "9",
+  "start": 16.0528,
+  "end": 17.0388,
+  "art": "note9",
+  "caption": "金森の後ろは、交差点",
+  "highlight": "",
+  "row": 0
+ },
+ {
+  "n": "25",
+  "start": 48.8712,
+  "end": 50.52,
+  "art": "result",
+  "caption": "1ミリも、動かない…",
+  "highlight": "",
+  "row": 0
+ }
+]

@@ -1,0 +1,202 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "text": "すいません、寄ってもらえます？",
+  "file": "lines/01_kanamori.wav",
+  "sec": 2.191,
+  "take": "01_kanamori_Ky0"
+ },
+ {
+  "n": "02",
+  "who": "kanamori",
+  "text": "すれ違えねぇから！",
+  "file": "lines/02_kanamori.wav",
+  "sec": 1.17,
+  "take": "02_kanamori_Ky0"
+ },
+ {
+  "n": "03",
+  "who": "kirara",
+  "text": "は？そっちが寄せなよ",
+  "file": "lines/03_kirara.wav",
+  "sec": 1.55,
+  "take": "03_kirara_Ry1"
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "text": "こっちはもう寄れねぇ！",
+  "file": "lines/04_kanamori.wav",
+  "sec": 1.786,
+  "take": "04_kanamori_Ky0"
+ },
+ {
+  "n": "05",
+  "who": "kanamori",
+  "text": "空いてんだから寄せろって！",
+  "file": "lines/05_kanamori.wav",
+  "sec": 1.95,
+  "take": "05_kanamori_Ky0"
+ },
+ {
+  "n": "06",
+  "who": "kanamori",
+  "text": "そっち入れって！通れねぇよ！",
+  "file": "lines/06_kanamori.wav",
+  "sec": 2.67,
+  "take": "06_kanamori_Ky0"
+ },
+ {
+  "n": "07",
+  "who": "kirara",
+  "text": "慣れてないから、無理",
+  "file": "lines/07_kirara.wav",
+  "sec": 1.6,
+  "take": "07_kirara_Ry0"
+ },
+ {
+  "n": "08",
+  "who": "kirara",
+  "text": "あんたが下がってくんない？",
+  "file": "lines/08_kirara.wav",
+  "sec": 1.64,
+  "take": "08_kirara_Ry0"
+ },
+ {
+  "n": "09",
+  "who": "kanamori",
+  "text": "下がれねぇよ！後ろ交差点だぞ！",
+  "file": "lines/09_kanamori.wav",
+  "sec": 2.453,
+  "take": "09_kanamori_Ky0"
+ },
+ {
+  "n": "10",
+  "who": "kanamori",
+  "text": "バックしてよけりゃ、通れんだろ！",
+  "file": "lines/10_kanamori.wav",
+  "sec": 2.206,
+  "take": "10_kanamori_Ky0"
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "text": "だから、下がれって！",
+  "file": "lines/11_kanamori.wav",
+  "sec": 1.761,
+  "take": "11_kanamori_Ky0"
+ },
+ {
+  "n": "12",
+  "who": "kirara",
+  "text": "慣れてないから無理。下がって？",
+  "file": "lines/12_kirara.wav",
+  "sec": 2.1,
+  "take": "12_kirara_Ry0"
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "text": "バカ！交差点にどうバックすんだよ！",
+  "file": "lines/13_kanamori.wav",
+  "sec": 2.45,
+  "take": "13_kanamori_Ky0"
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "text": "そっち、なんにもねぇだろ！",
+  "file": "lines/14_kanamori.wav",
+  "sec": 1.81,
+  "take": "14_kanamori_Ky0"
+ },
+ {
+  "n": "15",
+  "who": "kirara",
+  "text": "後ろ、見えないから無理",
+  "file": "lines/15_kirara.wav",
+  "sec": 1.813,
+  "take": "15_kirara_Ry0"
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "text": "スモーク貼ってっからだろ！",
+  "file": "lines/16_kanamori.wav",
+  "sec": 1.766,
+  "take": "16_kanamori_Ky0"
+ },
+ {
+  "n": "17",
+  "who": "kanamori",
+  "text": "見えねぇ車で、公道出てくんな！",
+  "file": "lines/17_kanamori.wav",
+  "sec": 2.554,
+  "take": "17_kanamori_Ky0"
+ },
+ {
+  "n": "18",
+  "who": "kirara",
+  "text": "は？なんで私が怒られんの？",
+  "file": "lines/18_kirara.wav",
+  "sec": 2.0,
+  "take": "18_kirara_Ry0"
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "text": "あんたが下がんな！男なんだから！",
+  "file": "lines/19_kirara.wav",
+  "sec": 2.211,
+  "take": "19_kirara_Ry1"
+ },
+ {
+  "n": "20",
+  "who": "kanamori",
+  "text": "だから、後ろはねぇ！",
+  "file": "lines/20_kanamori.wav",
+  "sec": 1.61,
+  "take": "20_kanamori_Ky0"
+ },
+ {
+  "n": "21",
+  "who": "kanamori",
+  "text": "こっちに後ろはねぇんだよ！",
+  "file": "lines/21_kanamori.wav",
+  "sec": 2.464,
+  "take": "21_kanamori_Ky0"
+ },
+ {
+  "n": "22",
+  "who": "kanamori",
+  "text": "そこ入れば、みんなハッピー！",
+  "file": "lines/22_kanamori.wav",
+  "sec": 1.905,
+  "take": "14_kanamori_Ky0"
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "text": "はい、もう解決！…な？",
+  "file": "lines/23_kanamori.wav",
+  "sec": 1.91,
+  "take": "16_kanamori_Ky0"
+ },
+ {
+  "n": "24",
+  "who": "kirara",
+  "text": "無理。",
+  "file": "lines/24_kirara.wav",
+  "sec": 0.36,
+  "take": "24_kirara_Ry1"
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "text": "なんでだよぉぉ！",
+  "file": "lines/25_kanamori.wav",
+  "sec": 1.706,
+  "take": "20_kanamori_Ky0"
+ }
+]

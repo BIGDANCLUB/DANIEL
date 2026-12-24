@@ -13,3 +13,8 @@ export async function views({ list, actors = false, w = 420, h = 568, cols = 5, 
   list.forEach(([eye, at, fov, top, extra], i) => { set.pose({ t: i * .7, id: '1', name: '', u: .5, cueU: .5, voice: { who: null, amp: 0, w: {} }, ...s, ...extra }); c.position.fromArray(eye); c.up.set(0, top ? 0 : 1, top ? 1 : 0); c.fov = fov; c.lookAt(...at); c.updateProjectionMatrix(); l.focus(at, 9); r.render(sc, c); x.drawImage(r.domElement, (i % cols) * w, Math.floor(i / cols) * h) })
   return { [file]: cv.toDataURL('image/jpeg', .9) }
 }
+export async function shots({ list, w = 330, h = 446, cols = 8, file = 'shots' }) {
+  const { studio } = await import('./views.mjs'), st = await studio({ width: w, height: h, quality: 1024 }), cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(list.length / cols); const x = cv.getContext('2d'); x.font = '15px sans-serif'; x.fillStyle = '#0f0'
+  list.forEach(([id, name, who, c = .5], i) => { const m = { amp: .8, w: { aa: .8 } }; st.render({ t: 3 + i * 1.37, id, name, u: .5, cueU: c, mouth: who ? { [who]: m } : {}, queue: name === 'end' ? 1 : 0, wagonWindow: 1 }); x.drawImage(st.renderer.domElement, (i % cols) * w, Math.floor(i / cols) * h); x.fillText(id + ' ' + name, (i % cols) * w + 5, Math.floor(i / cols) * h + 17) })
+  return { [file]: cv.toDataURL('image/jpeg', .9) }
+}

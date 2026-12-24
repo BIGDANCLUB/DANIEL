@@ -1,4 +1,4 @@
-# ニュース解説 #1「ビットコイン誤配布」（横動画・4分29秒）：リンク・タイトル・説明文
+# ニュース解説 #1「ビットコイン誤配布」（横動画・3分51秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_01_bitcoin.mp4
 - サムネ：thumbs/news_01_thumb_1〜3.png（make_thumb_news01.py）
 

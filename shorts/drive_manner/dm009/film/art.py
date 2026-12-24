@@ -17,7 +17,7 @@ def bake():
     bold = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
     rounded = str(ROOT.parent / "fonts/MPLUSRounded1c-ExtraBold.ttf")
 
-    def line(pic, text, highlight, center, size, title=False):
+    def line(pic, text, highlight, center, size, title=False, tint=GOLD):
         font = ImageFont.truetype(bold if title else rounded, size * 3)
         # Draw at twice master resolution, then compress only when necessary.
         border = 0 if title else 21
@@ -38,7 +38,7 @@ def bake():
             )
         off = text.find(highlight) if highlight else -1
         for i, c in enumerate(text):
-            col = GOLD if off >= 0 and off <= i < off + len(highlight) else WHITE
+            col = tint if off >= 0 and off <= i < off + len(highlight) else WHITE
             d.text(
                 (xy[0] + font.getlength(text[:i]), xy[1]),
                 c,
@@ -68,6 +68,7 @@ def bake():
                 s["highlight"],
                 70 + (34 if "／" not in s["caption"] else j * 68),
                 60,
+                tint="#ff9fcf" if s.get("who") == "kirara" else GOLD,
             )
         p.save(ART / (s["art"] + ".png"))
     p = Image.new("RGBA", (1000, 230), "#cb1421")

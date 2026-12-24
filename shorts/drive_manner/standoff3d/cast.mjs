@@ -74,6 +74,7 @@ export async function createActors(base, wagon, rig) {
     if (name === 'rSide') hy += .52; if (name === 'rWin') hy -= .55
     rb('head').rotation.set(hx, hy, hz); R.updateMatrixWorld(true)
     if (id === '7') reach(R, car, 'right', at(HR, [-.03, .345 + .008 * sin(t * 5), .27]), [-1, -1, -.2], [.42, .85, .18], [-.4, .3, -.9], .55)
+    if (id === '19') { const o = E(c, .02, .18); reach(R, car, 'right', at(HR, [-.10 - .05 * (1 - o), .40 + .09 * o + .008 * sin(t * 17) * a, .30 + .13 * o]), [-1, -1, -.2], [.10, .04, 1], [.15, 1, .1], .95, true) }
     const w = { rant: (hot ? .78 : .34) * a, angry: (hot ? 1 : .75) * (1 - a) }; for (const k of VOW) w[k] = (v.w[k] ?? 0) * (hot ? .54 : .62); set(mr, w)
   }
   return { K, R, pose(s) { kanamori(s); kirara(s) }, hide(k, r) { K.group.visible = !k; R.visible = belt.visible = !r } }

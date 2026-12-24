@@ -34,7 +34,7 @@ export async function build(w, fps) {
     ctx.drawImage(st.renderer.domElement, 0, 458, 1080, 1462); ctx.drawImage(header, 0, 0)
     const active = []
     for (const [j, c] of cards.entries()) if (t >= c.start && t < c.end) {
-      const im = subs[j], x = Math.round((1080 - im.width) / 2); let y = c.up ? 1310 : 1448
+      const im = subs[j], x = Math.round((1080 - im.width) / 2); let y = c.up ? 1262 : 1448
       if (c.art === 'result') y = 520
       else if (c.art.startsWith('note')) y = 560
       ctx.drawImage(im, x, y); active.push(c.art)

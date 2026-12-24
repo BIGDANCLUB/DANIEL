@@ -15,23 +15,23 @@ CUES = """
 3|はそっちがよせなよ|そっちが||over:40 rFront:60|0
 4|こっちはもうよれねえ|寄れねぇ||wall:50 tire:50|0
 5|あいてんだからよせろって|空いて||spaceTop:32 space:32 kIn:36|0
-6|そっちいれってとおれねえよ|通れねぇ|7|kRage:38 kSpace:28 rClose:34|0
+6|そっちいれってとおれねえよ|通れねぇ|8|kRage:38 kSpace:28 rClose:34|0
 7|なれてないからむり|無理||rFront:55 rSide:45|.18
 8|あんたがさがってくんない|下がって||rClose:55 rWin:45|0
 9|さがれねえようしろこうさてんだぞ|交差点|7|kIn:32 avenue:40 kRage:28|0
-10|ばっくしてよけりゃとおれんだろ|通れんだろ|9|kFront:34 space:36 kClose:30|0
+10|ばっくしてよけりゃとおれんだろ|通れんだろ|10|kFront:34 space:36 kClose:30|0
 11|だからさがれって|下がれ||kRage:50 kFront:50|0
 12|なれてないからむりさがって|無理|10|rSide:36 rClose:34 kFront:30|.20
 13|ばかこうさてんにどうばっくすんだよ|交差点|3|kClose:34 avenueLow:38 kIn:28|0
 14|そっちなんにもねえだろ|なんにもねぇ||kIn:50 kSpace:50|0
 15|うしろみえないからむり|見えない||rFront:52 rWin:48|0
 16|すもおくはってっからだろ|スモーク||rBack:55 rBackNear:45|.20
-17|みえねえくるまでこうどうでてくんな|公道|8|kRage:32 rFront:26 kClose:42|0
+17|みえねえくるまでこうどうでてくんな|公道|7|kRage:32 rFront:26 kClose:42|0
 18|はなんでわたしがおこられんの|なんで|2|rSide:46 rClose:54|-.35
-19|あんたがさがんなおとこなんだから|男なんだから|8|rPoint:36 rClose:34 kFront:30|0
+19|あんたがさがんなおとこなんだから|男なんだから|9|rPoint:36 rClose:34 kFront:30|0
 20|だからうしろはねえ|後ろはねぇ||kFront:100|.18
 21|こっちにうしろはねえんだよ|後ろはねぇ||kFront:30 avenue:32 kClose:38|0
-22|そこはいればみんなはっぴい|ハッピー|7|kFront:36 space:28 kIn:36|0
+22|そこはいればみんなはっぴい|ハッピー|6|kFront:36 space:28 kIn:36|0
 23|はいもうかいけつな|解決||kIn:40 kFront:34 rFront:26|0
 24|むり|無理||rClose:100|-.55
 25|なんでだよおお|なんでだよ||kClose:52 end:48|-.12
@@ -64,7 +64,7 @@ def put(n, body, a, b):
         f = lambda v: round(a + (b - a) * v / tot, 5)
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
-    assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row))
+    assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
 GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     r = rec[n]; over = float(over)          # 正の数＝前の声にかぶせる秒、負の数＝間

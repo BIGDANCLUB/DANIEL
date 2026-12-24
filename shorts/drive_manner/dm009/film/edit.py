@@ -1,4 +1,4 @@
-"""DM-008 の編集。声の長さから時間割を作る（shots・captions・timing・mouth）。"""
+"""DM-009 の編集。声の長さから時間割を作る（shots・captions・timing・mouth）。"""
 import json, subprocess
 from pathlib import Path
 import numpy as np
@@ -18,19 +18,19 @@ CUES = """
 6|そっちいれってとおれねえよ|通れねぇ|8|kRage:38 kSpace:28 rClose:34|0
 7|なれてないからむり|無理||rFront:55 rSide:45|.18
 8|あんたがさがってくんない|下がって||rClose:55 rWin:45|0
-9|さがれねえようしろこうさてんだぞ|交差点|7|kIn:32 avenue:40 kRage:28|0
+9|さがれねえようしろこうさてんだぞ|交差点|7|kIn:28 avenue:40 crossTop:32|0
 10|ばっくしてよけりゃとおれんだろ|通れんだろ|10|kFront:34 space:36 kClose:30|0
 11|だからさがれって|下がれ||kRage:50 kFront:50|0
 12|なれてないからむりさがって|無理|10|rSide:36 rClose:34 kFront:30|.20
 13|ばかこうさてんにどうばっくすんだよ|交差点|3|kClose:34 avenueLow:38 kIn:28|0
-14|そっちなんにもねえだろ|なんにもねぇ||kIn:50 kSpace:50|0
+14|そっちなんにもねえだろ|なんにもねぇ||kIn:48 gapLow:52|0
 15|うしろみえないからむり|見えない||rFront:52 rWin:48|0
 16|すもおくはってっからだろ|スモーク||rBack:55 rBackNear:45|.20
 17|みえねえくるまでこうどうでてくんな|公道|7|kRage:32 rFront:26 kClose:42|0
 18|はなんでわたしがおこられんの|なんで|2|rSide:46 rClose:54|-.35
 19|あんたがさがんなおとこなんだから|男なんだから|9|rPoint:36 rClose:34 kFront:30|0
 20|だからうしろはねえ|後ろはねぇ||kFront:100|.18
-21|こっちにうしろはねえんだよ|後ろはねぇ||kFront:30 avenue:32 kClose:38|0
+21|こっちにうしろはねえんだよ|後ろはねぇ||kFront:30 crossTop:34 kClose:36|0
 22|そこはいればみんなはっぴい|ハッピー|6|kFront:36 space:28 kIn:36|0
 23|はいもうかいけつな|解決||kIn:40 kFront:34 rFront:26|0
 24|むり|無理||rClose:42 rWin:58|-.55
@@ -88,8 +88,8 @@ for v in voices:
     put(c["n"], c["body"], c["t0"], c["t1"])
 put("26", "end:1", prev["t1"], T)
 vt = {v["n"]: v for v in voices}
-cap("5", vt["5"]["start"] + .05, vt["5"]["start"] + (vt["6"]["start"] - vt["5"]["start"]) * .66, "note5", "ここ、空いてます")
-c9 = [s for s in shots if s["n"] == "9" and s["name"] == "avenue"][0]; cap("9", c9["start"] + .03, c9["end"], "note9", "金森の後ろは、交差点")
+cap("5", vt["5"]["start"] + .05, vt["5"]["start"] + (vt["6"]["start"] - vt["5"]["start"]) * .66, "note5", "寄れば、2台通れる")
+c9 = [s for s in shots if s["n"] == "9" and s["name"] == "avenue"][0]; cap("9", c9["start"] + .03, vt["10"]["start"], "note9", "真後ろは、十字路")
 c25 = [s for s in shots if s["n"] == "25" and s["name"] == "end"][0]; cap("25", c25["start"], T - .08, "result", "1ミリも、動かない…")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

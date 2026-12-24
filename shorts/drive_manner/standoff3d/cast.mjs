@@ -56,7 +56,7 @@ export async function createActors(base, wagon, rig) {
     const bl = mood === 'scream' && id !== '26' ? .75 * pulse(c, .3, .8, .1) : blinks(t, 3.3, .4), em = K.vrm.expressionManager; em.resetValues()
     for (const [k, x] of Object.entries({ ...e, blink: bl, lookLeft: id === '9' || id === '13' ? .6 * pulse(c, .05, .6) : 0, lookRight: id === '2' ? .5 : 0 })) em.setValue(k, x); em.update()
     const w = {}, k0 = { smile: .66, crazy: .8, frozen: .6 }[mood] ?? .56; for (const k of VOW) w[k] = (v.w[k] ?? 0) * k0
-    if (mood === 'angry') { w.surprised = .20 * a; w.angry = .34 * a; w.sad = 1 - a } else if (mood === 'scream') { w.surprised = .62 * a; w.aa = (w.aa ?? 0) + .2 * a; w.sad = 1 - a } else if (mood === 'stunned') w.sad = 1; else { w.happy = .30 * a; w.relaxed = 1 - a }
+    if (mood === 'angry') { w.surprised = .20 * a; w.angry = .34 * a + .5 * (1 - a); w.sad = .5 * (1 - a) } else if (mood === 'scream') { w.surprised = .62 * a; w.aa = (w.aa ?? 0) + .2 * a; w.sad = 1 - a } else if (mood === 'stunned') { w.sad = .68; w.relaxed = .32 } else { w.happy = .30 * a; w.relaxed = 1 - a }
     set(mk, w)
   }
   function kirara(s) {

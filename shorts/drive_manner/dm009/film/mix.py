@@ -11,23 +11,26 @@ PAN = {"kanamori": .10, "kirara": -.10}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
 for l in lines:
-    x = V[l["n"]]; g = LV[l["who"]] * UP.get(l["n"], 1) / level(x); a = round(l["start"] * R); p = PAN[l["who"]]
+    x = V[l["n"]].copy(); nx = [k for k in lines if k["start"] > l["start"] and k["start"] < l["end"] - .02]
+    if nx:   # かぶせ：後から話す人が聞こえるように、前の声をその瞬間から下げる
+        q = np.arange(len(x)) / R + l["start"]; x *= 1 - .62 * np.clip((q - nx[0]["start"] + .05) / .06, 0, 1)
+    g = LV[l["who"]] * UP.get(l["n"], 1) / level(x); a = round(l["start"] * R); p = PAN[l["who"]]
     speech[a:a + len(x)] += x[:, None] * g * [1 - p, 1 + p]
 # 環境音
 def air(rate): c = int(rate * D) + 3; return np.interp(t * rate, np.arange(c), rng.normal(size=c))
-amb = np.stack([.0135 * air(260) + .0085 * air(1100) + .0034 * air(4200) for _ in range(2)], 1)
+amb = np.stack([.021 * air(260) + .012 * air(1100) + .0046 * air(4200) for _ in range(2)], 1)
 ph = tau * np.cumsum(27 + .5 * np.sin(1.3 * t)) / R; idle = np.sin(2 * ph) + .5 * np.sin(4 * ph) + .25 * np.sin(6 * ph + 1)
 ins = np.zeros(N)
 for s in shots:
     if s["name"][0] in "kr" and s["name"] not in ("rBack", "rBackNear"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
-amb = amb * (1 - .5 * ins)[:, None] + (idle * (.0022 + .0042 * ins))[:, None]
+amb = amb * (1 - .5 * ins)[:, None] + (idle * (.0050 + .0085 * ins))[:, None]
 def add(at, y, lv, pan=0):
     a = round(at * R); y = y[:max(0, N - a)]; k = min(48, len(y)); y = y.copy(); y[-k:] *= np.linspace(1, 0, k); fx[a:a + len(y)] += lv * y[:, None] * [1 - pan, 1 + pan]
 T_ = lambda d: np.arange(round(d * R)) / R
 def noise(d, w=1): x = rng.normal(size=round(d * R)); return np.convolve(x, np.ones(w) / np.sqrt(w), "same")
 def pas(at, d, lv, pan=0):   # 大通りを車が通りすぎる
     u = T_(d); f = tau * (92 * u - 16 * u * u / d); add(at, (noise(d, 24) * .75 + noise(d, 4) * .16 + .45 * np.sin(f) + .2 * np.sin(2 * f)) * np.sin(np.pi * u / d) ** 2, lv, pan)
-for k, at in enumerate(np.arange(.4, D - 1.4, 1.9)): pas(at + rng.uniform(0, .5), rng.uniform(1.2, 1.7), .0065, .5 * (-1) ** k)
+for k, at in enumerate(np.arange(.4, D - 1.4, 1.9)): pas(at + rng.uniform(0, .5), rng.uniform(1.2, 1.7), .0125, .5 * (-1) ** k)
 S = {}
 for s in shots: S.setdefault((s["n"], s["name"]), s)
 at = lambda n, name, f=0.: S[n, name]["start"] + f * (S[n, name]["end"] - S[n, name]["start"])
@@ -45,6 +48,7 @@ for k in range(3): hit(at("11", "kRage", .12) + k * .30, .085)
 pas(at("9", "avenue") - .05, 1.3, .034, .3); pas(at("13", "avenueLow") - .10, 1.4, .040, -.3); pas(at("21", "avenue") - .05, 1.3, .036, .3); horn(at("13", "avenueLow", .35), .22, .8, .016, -.4)
 w24 = [l for l in lines if l["n"] == "24"][0]["end"]; u = T_(.55); add(w24 - .10, (np.sin(tau * 118 * u) * .5 + np.sin(tau * 236 * u) * .25 + noise(.55, 12) * .3) * np.minimum(1, u * 30), .030, -.1); hit(w24 + .42, .06)
 for k, (dt, d, p_, pn) in enumerate([(.0, .30, 1, -.4), (.34, .55, 1.12, .4), (.62, .30, .84, -.2)]): horn(at("25", "end") + dt, d, p_, .024, pn)
+knee = .30; mag = np.abs(speech); speech = np.sign(speech) * np.where(mag > knee, knee + (1 - np.exp(-(mag - knee) / .22)) * .22, mag)   # 怒鳴り声の山をまるめる
 x = amb + fx + speech; x = .89 * np.tanh(x / .89)
 with wave.open(str(P / "stereo.wav"), "wb") as w: w.setparams((2, 2, R, 0, "NONE", "")); w.writeframes((x * 32767).astype("<i2").tobytes())
 db = lambda y: round(float(10 * np.log10((y * y).mean() + 1e-12)), 1); print("speech", db(speech), "amb", db(amb), "fx", db(fx))

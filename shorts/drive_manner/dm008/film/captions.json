@@ -218,39 +218,39 @@
  {
   "n": "25",
   "start": 47.11,
-  "end": 48.63,
+  "end": 48.85,
   "art": "talk25",
   "caption": "あの、お子さんが…",
   "highlight": "お子さん"
  },
  {
   "n": "26",
-  "start": 48.7,
-  "end": 50.58,
+  "start": 48.92,
+  "end": 50.8,
   "art": "talk26",
   "caption": "あんたが／泣かせたんでしょ！",
   "highlight": "泣かせた"
  },
  {
   "n": "27",
-  "start": 50.65,
-  "end": 52.79,
+  "start": 50.87,
+  "end": 53.01,
   "art": "talk27",
   "caption": "声、／いちばん大きいの…",
   "highlight": "いちばん"
  },
  {
   "n": "28",
-  "start": 52.86,
-  "end": 53.84,
+  "start": 53.08,
+  "end": 54.06,
   "art": "talk28",
   "caption": "聞いてんの！？",
   "highlight": "聞いてんの"
  },
  {
   "n": "28",
-  "start": 53.3775,
-  "end": 54.66,
+  "start": 53.5975,
+  "end": 54.88,
   "art": "result",
   "caption": "話は、終わらない…",
   "highlight": ""

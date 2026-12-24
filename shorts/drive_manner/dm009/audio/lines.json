@@ -44,7 +44,7 @@
   "who": "kanamori",
   "text": "そっち入れって！通れねぇよ！",
   "file": "lines/06_kanamori.wav",
-  "sec": 2.67,
+  "sec": 2.758,
   "take": "06_kanamori_Ky0"
  },
  {
@@ -60,8 +60,8 @@
   "who": "kirara",
   "text": "あんたが下がってくんない？",
   "file": "lines/08_kirara.wav",
-  "sec": 1.64,
-  "take": "08_kirara_Ry0"
+  "sec": 1.652,
+  "take": "08_kirara_Ry2"
  },
  {
   "n": "09",
@@ -148,7 +148,7 @@
   "who": "kirara",
   "text": "あんたが下がんな！男なんだから！",
   "file": "lines/19_kirara.wav",
-  "sec": 2.211,
+  "sec": 2.302,
   "take": "19_kirara_Ry1"
  },
  {
@@ -172,16 +172,16 @@
   "who": "kanamori",
   "text": "そこ入れば、みんなハッピー！",
   "file": "lines/22_kanamori.wav",
-  "sec": 1.905,
-  "take": "14_kanamori_Ky0"
+  "sec": 2.131,
+  "take": "22_kanamori_Kz0"
  },
  {
   "n": "23",
   "who": "kanamori",
   "text": "はい、もう解決！…な？",
   "file": "lines/23_kanamori.wav",
-  "sec": 1.91,
-  "take": "16_kanamori_Ky0"
+  "sec": 1.8,
+  "take": "23_kanamori_Kz0"
  },
  {
   "n": "24",
@@ -196,7 +196,7 @@
   "who": "kanamori",
   "text": "なんでだよぉぉ！",
   "file": "lines/25_kanamori.wav",
-  "sec": 1.706,
-  "take": "20_kanamori_Ky0"
+  "sec": 1.755,
+  "take": "25_kanamori_Kz0"
  }
 ]

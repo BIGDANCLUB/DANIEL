@@ -117,9 +117,13 @@ else if (mode === 'stills') {
     if (a + i / fps >= s0 && a + i / fps < s1) continue;
     const t = a + i / fps, file = path.join(dir, `f_${String(i).padStart(6, '0')}.${jpg ? 'jpg' : 'png'}`);
     if (fs.existsSync(file)) continue;
+    const lost = () => page.evaluate(() => { const c = document.getElementById('c'); if (window.LOST === undefined) { window.LOST = false; c.addEventListener('webglcontextlost', () => { window.LOST = true; }); } return window.LOST; });
+    const quit = () => { fs.rmSync(file, { force: true }); console.log(`graphics context lost at frame ${i}: stopping, the lighting would be wrong from here on`); process.exit(3); };
+    if (await lost()) quit();
     await page.evaluate(tt => window.renderAt(tt), t);
     if (process.env.LAYER === 'ui') { await stage.screenshot({ path: file.replace(/jpg$/, 'png'), omitBackground: true }); continue; }
     await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: Number(process.env.JPG || 88) } : { path: file });
+    if (await lost()) quit();          // a context lost while this frame was drawn or saved
     if (process.env.TIMES || i % 60 < 3) console.log(`frame ${i}/${n}  ${((Date.now() - started) / 1000).toFixed(1)} s`);
   }
   }

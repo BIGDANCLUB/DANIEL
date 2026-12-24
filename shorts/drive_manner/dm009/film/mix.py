@@ -28,7 +28,7 @@ def add(at, y, lv, pan=0):
     a = round(at * R); y = y[:max(0, N - a)]; k = min(48, len(y)); y = y.copy(); y[-k:] *= np.linspace(1, 0, k); fx[a:a + len(y)] += lv * y[:, None] * [1 - pan, 1 + pan]
 T_ = lambda d: np.arange(round(d * R)) / R
 def noise(d, w=1): x = rng.normal(size=round(d * R)); return np.convolve(x, np.ones(w) / np.sqrt(w), "same")
-def pas(at, d, lv, pan=0):   # 大通りを車が通りすぎる
+def pas(at, d, lv, pan=0):   # 十字路を車が通りすぎる
     u = T_(d); f = tau * (92 * u - 16 * u * u / d); add(at, (noise(d, 24) * .75 + noise(d, 4) * .16 + .45 * np.sin(f) + .2 * np.sin(2 * f)) * np.sin(np.pi * u / d) ** 2, lv, pan)
 for k, at in enumerate(np.arange(.4, D - 1.4, 1.9)): pas(at + rng.uniform(0, .5), rng.uniform(1.2, 1.7), .0125, .5 * (-1) ** k)
 S = {}
@@ -43,9 +43,9 @@ def pop(x, lv=.035): u = T_(.10); add(x, np.sin(tau * (620 * u + 2600 * u * u)) 
 def horn(x, d, p=1., lv=.05, pan=0): u = T_(d); add(x, (np.sin(tau * 392 * p * u) + .75 * np.sin(tau * 494 * p * u) + .35 * np.sin(tau * 784 * p * u) + .25 * np.sin(tau * 988 * p * u)) * np.minimum(1, u * 90) * np.minimum(1, (d - u) * 30), lv, pan)
 u = T_(.55); add(0, (noise(.55, 9) * .4 + np.sin(tau * (820 * u - 420 * u * u))  * .16) * np.exp(-u * 5) * np.minimum(1, u * 60), .05)   # 急に止まるブレーキ
 pop(at("5", "spaceTop") + .05); pop(at("5", "space"), .03); pop(at("10", "space"), .03); pop(at("22", "space"), .035)
-for n_, nm in (("4", "wall"), ("6", "kRage"), ("9", "kRage"), ("13", "kClose"), ("16", "rBack"), ("17", "kClose"), ("19", "rPoint"), ("20", "kFront"), ("25", "kClose")): hit(at(n_, nm), .055)
+for n_, nm in (("4", "wall"), ("6", "kRage"), ("9", "kIn"), ("13", "kClose"), ("16", "rBack"), ("17", "kClose"), ("19", "rPoint"), ("20", "kFront"), ("25", "kClose")): hit(at(n_, nm), .055)
 for k in range(3): hit(at("11", "kRage", .12) + k * .30, .085)
-pas(at("9", "avenue") - .05, 1.3, .034, .3); pas(at("13", "avenueLow") - .10, 1.4, .040, -.3); pas(at("21", "avenue") - .05, 1.3, .036, .3); horn(at("13", "avenueLow", .35), .22, .8, .016, -.4)
+pas(at("9", "avenue") - .05, 1.3, .034, .3); pas(at("13", "avenueLow") - .10, 1.4, .040, -.3); pas(at("21", "crossTop") - .05, 1.3, .036, .3); horn(at("13", "avenueLow", .35), .22, .8, .016, -.4)
 w24 = [l for l in lines if l["n"] == "24"][0]["end"]; u = T_(.55); add(w24 + .02, (np.sin(tau * 118 * u) * .5 + np.sin(tau * 236 * u) * .25 + noise(.55, 12) * .3) * np.minimum(1, u * 30), .030, -.1); hit(w24 + .52, .06)
 for k, (dt, d, p_, pn) in enumerate([(.0, .30, 1, -.4), (.34, .55, 1.12, .4), (.62, .30, .84, -.2)]): horn(at("25", "end") + dt, d, p_, .024, pn)
 knee = .30; mag = np.abs(speech); speech = np.sign(speech) * np.where(mag > knee, knee + (1 - np.exp(-(mag - knee) / .22)) * .22, mag)   # 怒鳴り声の山をまるめる

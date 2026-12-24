@@ -2,7 +2,7 @@
 
 python3 catmeme/make_thumb_news01.py → thumbs/news_01_thumb_1〜3.png
 参考（ニャースインフォ）との比較で分かったこと：役名札はうちの約1.5倍／3行の掛け合い（前ふり→返し→オチ）を3色で／猫を大きく。
-国旗は入れない（韓国の国旗を正しく描ける素材がないため。左上の札で「韓国」と出す）。右下は再生時間で隠れるので文字を置かない。
+国旗は白い吹き出しに入れて2匹の間に置く（12/24 ユーザー指定：参考と同じ使い方。旗は絵文字フォントの旗をそのまま使う）。右下は再生時間で隠れるので文字を置かない。
 """
 import os
 
@@ -29,6 +29,12 @@ def pic(im, p, w, x, y):
     im.alpha_composite(p.resize((w, int(p.height * w / p.width)), Image.LANCZOS), (x, y))
 
 
+def flag(im, code="kr", x=W // 2, y=232, h=215):
+    b = S.N.bubble(S.N.flag(code, 300), "r")
+    b = b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
+    im.alpha_composite(b, (int(x - b.width / 2), y))
+
+
 def save(im, k):
     im.convert("RGB").save(os.path.join(M.D.HERE, "thumbs", f"news_01_thumb_{k}.png"))
 
@@ -43,6 +49,7 @@ def main():
     say(im, "62万ビットコイン送りました！", 66, YELLOW, BROWN, (16, 140), anchor="l")
     say(im, "6兆円じゃねえか！！", 118, RED, WHITE, (W // 2, 462), max_w=W - 20)
     role(im, "担当", 130); role(im, "取引所", 1110)
+    flag(im)
     save(im, 1)
     # 案2：当選者の画面
     im, _ = base(S.HOME, [(S.SUR, 700, 420, False)])
@@ -59,6 +66,7 @@ def main():
     say(im, "うち、そんなに持ってないぞ！？", 66, YELLOW, BROWN, (W - 16, 140), anchor="r")
     say(im, "はい、持ってません", 118, RED, WHITE, (W // 2, 462), max_w=W - 20)
     role(im, "担当", 130); role(im, "取引所", 1110)
+    flag(im)
     save(im, 3)
 
 

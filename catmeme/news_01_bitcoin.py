@@ -37,6 +37,7 @@ COURTOUT, POLICE, NIGHT, HALL = bg("16_tenchim", "bg84_courthouse"), bg("16_tenc
 
 L, C, Rr = 460, 960, 1460
 BI, TA, SY, AT, TO, KY, KI, SA = "ビッサム", "担当", "システム", "当選者", "友だち", "お客さん", "監督当局", "裁判所"
+WO, BC, GH = "ウォン", "ビットコイン", "幽霊コイン"   # 物を役にした猫（真ん中に小さく出す）
 
 HUH = cat("huh_huh_cat", 0.0, -3, 0.0, 1.0)
 PARIN = renda("game_persona5_cutin_dramatic_entrance", 5, 0.11, 0.0, -5, cut=0.16)
@@ -132,6 +133,9 @@ TABBY, WIDE = "sad_looking_away_tabby", "stare_tabby_wide_eyes_cat"             
 GRAY, MARMOT, SCREAM = "stare_aloha_gray_cat", "stare_standing_marmot", "scream_standing_marmot"                # 監督当局・裁判所
 
 
+WON, BTC, SYS, GHOST = "stare_big_eyes_tabby_kitten", "money_counting_orange_cat", "work_dog_staring_computer", "dance_white_dog"   # 物の役（12/24 ユーザー指定：登場キャラを増やす）
+KRF, JPF = (N.bubble(N.flag(c, 340), t) for c, t in (("kr", "r"), ("jp", "r")))   # 国旗の吹き出し
+
 N.SCALE.update({PEEK: 1.28, GLAD: 1.15, MARMOT: 1.2, THINK: 1.08, TABBY: 1.1})   # 2匹の大きさをそろえる
 
 
@@ -143,6 +147,32 @@ def duo(bg_, lr, spk, text, se=(), fx=(), dur=None, col="white", **kw):
 def solo(bg_, who, text, se=(), fx=(), dur=None, col="white", **kw):
     """見せ場だけ：話す猫のアップ"""
     return K(bg_, [(who[0], who[1], C)], 0, text, se, set(fx) | {"up"}, dur, col, **kw)
+
+
+def pop(who, text, se=(), color="purple", dur=None):
+    """一番の見せ場：色の地＋水玉＋集中線、ドアップ、筆文字（参考の「80兆円って何買うの!?」の形）"""
+    return K(OFFICE, [(who[0], who[1], C)], 0, text, se, {"pop"}, dur, pop=color)
+
+
+def trio(bg_, l, m, r, spk, text, se=(), fx=(), dur=None, col="white", **kw):
+    """3匹：真ん中は物を役にした猫（小さめ・少し奥）。参考の「日本人／ドローン／日本」の形"""
+    return K(bg_, [(l[0], l[1], 340), (m[0], m[1], C, False, 0.7), (r[0], r[1], 1580)], spk, text, se, fx, dur, col, **kw)
+
+
+PH = os.path.join(B, "news", "01_bitcoin")   # 実写の写真の置き場（ユーザー提供。ない写真のコマは出さない）
+
+
+def photo(name, lr, spk, text, se=(), dur=3.0, **kw):
+    """実写の写真を真ん中に大きく、猫は両はしに（参考の2枚目の形）。写真がなければ None（そのコマは入れない）"""
+    f = next((q for q in glob.glob(os.path.join(PH, name + ".*"))), None)
+    if not f:
+        return None
+    im = Image.open(f).convert("RGB")
+    k = min(1150 / im.width, 650 / im.height)
+    im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    fr = Image.new("RGBA", (im.width + 20, im.height + 20), (255, 255, 255, 255))
+    fr.paste(im, (10, 10))
+    return K(HOME, [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)], spk, text, se, (), dur, pic=fr, photo=True, **kw)
 
 
 def fact(bg_, text, se, dur, col="white"):
@@ -165,7 +195,7 @@ def cuts():
     music(RUSH)
     b += [
         K(HOME, [(AT, SUR, 400)], 0, "くじの賞金\n200円のはずが…", [(0, "short_start_chirin", -6)], {"zoom", "still"}, 2.0, pic=P2),
-        solo(HOME, (AT, SUR), "210億円\n入ってる！？", PARIN, {"rays", "shake"}, 1.6, "red"),
+        pop((AT, SUR), "210億円\n入ってる！？", PARIN, "purple", 1.6),
         duo(OFFICE, of(PEEK, PANIC), 1, "お前、何を\n配ったーー！？", [(0, "game_mgs_alert", -5)], {"whip", "shake"}, 1.6, "red"),
         duo(OFFICE, of(PEEK, PANIC), 0, "単位を\nまちがえました", [(0, "chiin_01", -5)], (), 1.4),
         duo(OFFICE, of(PEEK, STUN), 1, "何人に！？", [(0, "kon", -4)], (), 1.0),
@@ -179,17 +209,19 @@ def cuts():
     # ---- 1. 事件が起きるまで（説明は会話で。事件まで30秒台） ----
     music(MAIN)
     b += [
-        duo(OFFICE, of(DESK), 1, "韓国2位の\n暗号資産取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.2, place="2026年2月6日・韓国 ビッサム", note=IMG),
+        duo(OFFICE, of(DESK), 1, "韓国2位の\n[[暗号資産]]取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.4, place="2026年2月6日・韓国 ビッサム", note=IMG, pic=KRF, bubble=True),
         duo(OFFICE, of(PEEK, GLAD), 1, "今日はくじ引き！\n賞金は約200円から！", [(0, "pafu", -6)], (), 2.5, "yellow"),
         duo(OFFICE, of(PEEK, SMUG), 0, "……地味ですね", [(0, "deflate_hyororo", -8)], (), 1.3),
-        duo(OFFICE, of(PEEK, GLAD), 1, "当選は249人、\n合計62万ウォン！", [(0, "coin_chariin", -8)], (), 2.4),
+        duo(OFFICE, of(PEEK, GLAD), 1, "当選は249人、\n合計[[62万ウォン]]！", [(0, "coin_chariin", -8)], (), 2.4),
         duo(OFFICE, of(PEEK, SMUG), 1, "じゃ、あとは任せた！", [(0, "whoosh_shu", -8)], (), 1.5),
         duo(OFFICE, of(PEEK, SMUG), 0, "1人で送って\nいいんですか？", [(0, "question_hatena_maou", -8)], (), 1.7),
         duo(OFFICE, of(PEEK, SMUG), 1, "いつもそうだろ？", [(0, "button_22", -8)], (), 1.5),
         K(OFFICE, [(TA, DESK, 260)], None, "", [(0, "switch_press", -5)], (), 2.0, pic=F1, place="午後7時ごろ"),
         K(OFFICE, [(TA, DESK, C)], 0, "カタカタカタ……", renda("cursor_move_02", 5, 0.1, 0, -8, cut=0.1), {"zoom"}, 1.3),
         K(OFFICE, [(TA, DESK, 260)], None, "", [(0, "buzzer_wrong", -6)], {"shake", "zoom"}, 2.8, pic=F2),
-        K(OFFICE, [(TA, DESK, C)], 0, "はい、送信っと！", [(0, "game_ff_cursor", -5)], {"zoom"}, 1.5),
+        trio(OFFICE, (TA, DESK), (WO, WON), (BC, BTC), 1, "えっ、\nぼくじゃないの？", [(0, "question_hatena_maou", -8)], {"flash"}, 1.7),
+        trio(OFFICE, (TA, DESK), (WO, WON), (BC, BTC), 2, "呼ばれたので来ました。\n1枚 約[[1000万円]]です", [(0, "coin_chariin", -6)], (), 2.6),
+        trio(OFFICE, (TA, DESK), (WO, WON), (BC, BTC), 0, "はい、送信っと！", [(0, "game_ff_cursor", -5)], (), 1.5),
         card("※ウォンのつもりです", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.6),
     ]
     # ---- 2. 当選者（当選者と友だちの2匹） ----
@@ -202,14 +234,14 @@ def cuts():
         duo(HOME, hm(SUR), 0, "200円のくじが\n当たったんだけど", [(0, "chirin", -8)], (), 2.0),
         duo(HOME, hm(SUR), 0, "210億円\n入ってる", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 1.7, "yellow"),
         duo(HOME, hm(SUR, HUHC), 1, "はぁ？", [HUH], (), 1.1),
-        solo(HOME, (TO, YELL), "はああああ！？", [(0, "scream_woman_shock_horror", -10, 1.6)], {"rays", "shake"}, 1.6, "red"),
+        pop((TO, YELL), "はああああ！？", [(0, "scream_woman_shock_horror", -10, 1.6)], "orange", 1.6),
         duo(HOME, hm(RICH, GLARE), 0, "会社やめます", [(0, "game_coin_get_money_gain_happy", -6)], (), 1.5, "yellow"),
         duo(HOME, hm(RICH, GLARE), 0, "家かう！ 車かう！\n島もかう！", [(0, "power_up", -8)], (), 2.0, "yellow"),
         duo(HOME, hm(RICH, GLARE), 1, "落ち着け。\nどう見ても間違いだろ", [(0, "frying_pan_kaan", -8)], (), 2.2),
         duo(HOME, hm(NORM, THINK), 0, "そもそも2000枚って\nどのくらい？", [(0, "question_mark_pop_confused_huh", -8)], (), 2.1),
-        duo(HOME, hm(NORM, THINK), 1, "1枚で\n約1000万円だぞ", [(0, "pinpoon_note", -8)], (), 1.9),
+        duo(HOME, hm(NORM, THINK), 1, "日本円だと1枚\n約[[1000万円]]だぞ", [(0, "pinpoon_note", -8)], (), 2.3, pic=JPF, bubble=True),
         duo(HOME, hm(SUR, THINK), 1, "しかも249人に\n合計62万枚", [(0, "taiko_don", -6)], (), 2.1),
-        duo(HOME, hm(SUR, THINK), 1, "世界中のビットコインの\n約3%だ", [(0, "chan_light_high", -10)], {"zoom"}, 2.3, "yellow"),
+        duo(HOME, hm(SUR, THINK), 1, "世界中のビットコインの\n[[約3%]]だ", [(0, "chan_light_high", -10)], {"zoom"}, 2.3),
         duo(HOME, hm(SUR, THINK), 0, "くじの景品で！？", [(0, "anime_shinchan_taraan", -8)], {"shake"}, 1.5),
         duo(HOME, hm(RICH, THINK), 0, "……消される前に\n売っとくか", [(0, "sparkle_kirakira_01", -10)], (), 2.0, "yellow"),
         duo(HOME, hm(RICH, YELL), 1, "やめとけーー！！", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.5, "red"),
@@ -237,23 +269,26 @@ def cuts():
         duo(OFFICE, of(PEEK, SMUG), 1, "62万ウォンでしょ？\n6万円くらいね", [(0, "button_42", -8)], (), 2.0),
         solo(OFFICE, (TA, PEEK), "……枚", [(0, "game_undertale_encounter", -6)], {"dark"}, 1.4),
         solo(OFFICE, (BI, STUN), "…………枚？", CONAN, {"zoom"}, 1.6),
-        solo(OFFICE, (BI, PANIC), "6兆円じゃねえか！！", [(0, "anime_broly_dedeen", -7, 1.9, 2.0)], {"rays", "shake"}, 2.0, "red"),
-        duo(OFFICE, of(PEEK, PANIC), 1, "うちにあるのは\n約4万2000枚だぞ！？", [(0, "game_aceattorney_ping", -6)], (), 2.2),
+        pop((BI, PANIC), "6兆円じゃねえか！！", [(0, "anime_broly_dedeen", -7, 1.9, 2.0)], "purple", 2.0),
+        duo(OFFICE, of(PEEK, PANIC), 1, "うちにあるのは\n約[[4万2000枚]]だぞ！？", [(0, "game_aceattorney_ping", -6)], (), 2.2),
         K(OFFICE, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 4.0, pic=BR),
         duo(OFFICE, of(PEEK, PANIC), 0, "14倍、\n配れちゃいました", [(0, "bleep_short_02", -8)], (), 1.8),
         duo(OFFICE, of(PEEK, PANIC), 1, "ないものを\nどうやって配った！？", [(0, "game_aceattorney_desk_slam", -4)], {"shake"}, 2.1, "red"),
         duo(OFFICE, of(PEEK, STUN), 0, "帳簿の数字を\n増やしただけなので", [(0, "button_13", -8)], (), 2.1),
-        duo(OFFICE, of(PEEK, STUN), 1, "じゃあ本物の\nコインは？", [(0, "button_03", -8)], (), 1.6),
-        duo(OFFICE, of(PEEK, STUN), 0, "1枚も動いてません", [(0, "bleep_short_01", -10)], (), 1.6),
-        duo(OFFICE, of(PEEK, PANIC), 1, "それを客は\n売り買いできたのか！？", [(0, "spring_byoin", -8)], (), 2.2),
-        duo(OFFICE, of(PEEK, PANIC), 0, "はい、ふつうに……", [(0, "eat_taberu_01", -8)], (), 1.5),
+        trio(OFFICE, (TA, PEEK), (SY, SYS), (BI, PANIC), 2, "システム！\nなぜ止めなかった！？", [(0, "button_03", -8)], {"flash"}, 2.0),
+        trio(OFFICE, (TA, PEEK), (SY, SYS), (BI, PANIC), 1, "持ってる数とは\n[[照らし合わせてません]]", [(0, "bleep_short_01", -10)], (), 2.3),
+        duo(OFFICE, of(PEEK, STUN), 1, "じゃあ本物の\nコインは？", [(0, "spring_byoin", -8)], (), 1.6),
+        duo(OFFICE, of(PEEK, STUN), 0, "[[1枚も]]動いてません", [(0, "eat_taberu_01", -8)], (), 1.6),
         fact(OFFICE, "画面の中だけのお金\n「幽霊コイン」", [(0.0, "bell_tower_goon", -10, 2.0)], 2.4, "yellow"),
+        trio(OFFICE, (TA, PEEK), (GH, GHOST), (BI, PANIC), 1, "どうも、\n幽霊コインです", [(0, "fall_hyuu", -10, 1.2)], (), 1.8),
+        trio(OFFICE, (TA, PEEK), (GH, GHOST), (BI, PANIC), 1, "存在しませんが\n[[売り買いできます]]", [(0, "pikon", -8)], (), 2.3),
+        trio(OFFICE, (TA, PEEK), (GH, GHOST), (BI, PANIC), 2, "できるなーー！！", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.5, "red"),
         duo(OFFICE, of(PEEK, PANIC), 1, "止めろ！\n全部止めろ！！", [(0, "game_smash_challenger", -8, 1.4)], {"shake"}, 1.6, "red"),
         fact(OFFICE, "午後7時35分〜40分\n取引と出金を停止", [(0.0, "gong_match_end", -10, 1.6)], 2.3),
         duo(KROOM, tr(RICH, TABBY), 1, "あ、値段が\n元にもどった", [(0, "pikoon_retro", -8)], {"whip"}, 1.8, place="暴落から約5分"),
         duo(KROOM, tr(RICH, WIDE), 1, "さっき売った\nぼくの立場は！？", [(0, "glass_break_01", -10)], {"shake"}, 1.9, "red"),
         duo(HOME, hm(RICH, GLARE), 0, "あれ？\n画面が動かない", [(0, "pc_warning", -10)], {"whip"}, 1.8),
-        solo(HOME, (AT, SUR), "ぼくの210億円が\n消えたーーー！", [(0, "game_rockman_death_tiun_fail_game_over", -8)], {"rays", "shake"}, 2.0, "yellow"),
+        pop((AT, SUR), "ぼくの210億円が\n消えたーーー！", [(0, "game_rockman_death_tiun_fail_game_over", -8)], "blue", 2.0),
         duo(HOME, hm(SUR, GLARE), 1, "最初から\nお前のじゃない", [(0, "game_dq_miss", -6)], (), 1.8),
         duo(HOME, hm(RICH, GLARE), 0, "でも大丈夫。\n売った分はおろした", [(0, "run_away_pyupyu", -10)], (), 2.1, "yellow"),
         duo(HOME, hm(RICH, HUHC), 1, "はぁ？", [HUH], (), 1.1),
@@ -261,13 +296,13 @@ def cuts():
     # ---- 5. 取り返す（担当とビッサム。数字は会話で） ----
     b += [
         duo(OFFICE, of(PEEK, CRY), 1, "返してくださーい！！", [(0, "bell_ring", -10, 1.4)], {"flash"}, 1.6, place="その夜"),
-        duo(OFFICE, of(PEEK, CRY), 0, "61万8212枚、\n取り返しました！", [(0, "game_dq_level_up", -8)], (), 2.2),
+        duo(OFFICE, of(PEEK, CRY), 0, "[[61万8212枚]]、\n取り返しました！", [(0, "game_dq_level_up", -8)], (), 2.2),
         duo(OFFICE, of(PEEK, GLAD), 0, "99.7%です！", [(0, "pinpoon_correct", -8)], (), 1.4, "yellow"),
         duo(OFFICE, of(PEEK, GLAD), 1, "ほぼ全部！\nセーフ！", [(0, "cheer_applause", -14, 1.6)], (), 1.6, "yellow"),
         duo(OFFICE, of(PEEK, GLAD), 0, "でも1788枚は\nもう売られてます", [(0, "kote", -6)], (), 2.0),
         duo(OFFICE, of(PEEK, STUN), 0, "売られた分も93%は\n取り返しましたが……", [(0, "tom_high_maou", -8)], (), 2.2),
-        duo(OFFICE, of(PEEK, STUN), 0, "125枚、約14億円分が\nまだ戻ってません", [(0, "crack", -8)], (), 2.4),
-        duo(OFFICE, of(PEEK, STUN), 0, "約3億円分は\n銀行におろされました", [(0, "snare_maou", -8)], (), 2.2),
+        duo(OFFICE, of(PEEK, STUN), 0, "125枚、[[約14億円分]]が\nまだ戻ってません", [(0, "crack", -8)], (), 2.4),
+        duo(OFFICE, of(PEEK, STUN), 0, "[[約3億円分]]は\n銀行におろされました", [(0, "snare_maou", -8)], (), 2.2),
         duo(OFFICE, of(PEEK, STUN), 1, "足りない分は！？", [(0, "jan", -8)], (), 1.4),
         duo(OFFICE, of(PEEK, CRY), 0, "会社のお金で\nうめるしか……", [(0, "game_aceattorney_evidence_added", -8)], (), 1.9),
         duo(OFFICE, of(PEEK, CRY), 1, "うちのお金がぁぁ", [(0, "tear_drop", -6)], (), 1.6),
@@ -278,23 +313,23 @@ def cuts():
     b += [
         duo(HALL, hl(), 1, "ちょっと\nそこ座りなさい", [(0, "rumble_gogogo", -10, 1.6)], {"flash"}, 1.8, place="韓国の監督当局"),
         duo(HALL, hl(), 1, "賞金を送るとき\nだれが確認するの？", [(0, "quiz_den", -8)], (), 2.1),
-        duo(HALL, hl(), 0, "担当1人で\n送れちゃって……", [(0, "tv_professional_poon", -10, 1.2, 0.6)], (), 1.9),
+        duo(HALL, hl(), 0, "担当[[1人]]で\n送れちゃって……", [(0, "tv_professional_poon", -10, 1.2, 0.6)], (), 1.9),
         duo(HALL, hl(), 1, "上司の確認は？", [(0, "kaan", -8)], (), 1.3),
         duo(HALL, hl(), 0, "いりませんでした", [(0, "puni", -6)], (), 1.5),
         duo(HALL, hl(), 1, "帳簿と本物の数は\nいつ照らし合わせるの？", [(0, "page_turn_01", -6)], (), 2.4),
-        duo(HALL, hl(), 0, "1日1回です", [(0, "button_26", -8)], (), 1.4),
+        duo(HALL, hl(), 0, "[[1日1回]]です", [(0, "button_26", -8)], (), 1.4),
         duo(HALL, hl(CRY, HUHC), 1, "はぁ？", [HUH], (), 1.1),
         duo(HALL, hl(), 1, "まさか、前にも\nやってないよね？", [(0, "suupo", -8)], (), 2.0),
         solo(HALL, (BI, STUN), "……小さいのを\n2回ほど", [(0, "vibraslap", -8)], {"dark"}, 1.9),
-        solo(HALL, (KI, GRAY), "3回目かい！！！", [(0, "game_smash_homerun_bat", -6)], {"rays", "shake"}, 1.7, "red"),
+        pop((KI, GRAY), "3回目かい！！！", [(0, "game_smash_homerun_bat", -6)], "red", 1.7),
         duo(HALL, hl(), 1, "これからは銀行なみに\n厳しく見るからね", [(0, "boon_small", -6)], (), 2.3),
         duo(HALL, hl(), 0, "はい……", [(0, "boing_fail", -8)], (), 1.1),
         fact(PRESS, "2月11日\n会社は国会で謝罪", [(0.0, "hyoshigi_01", -8)], 2.1),
         duo(PRESS, pr(), 1, "本当に\nすみませんでした！", renda("card_flip", 4, 0.12, 0, -8), {"flash"}, 1.9),
         duo(PRESS, pr(), 0, "安く売っちゃった\nぼくの損は？", [(0, "boing_02", -8)], (), 2.0),
-        duo(PRESS, pr(), 1, "110%で\nお返しします！", [(0, "papa", -8)], (), 1.8),
+        duo(PRESS, pr(), 1, "[[110%]]で\nお返しします！", [(0, "papa", -8)], (), 1.8),
         duo(PRESS, pr(WIDE), 0, "え、増えるの？", [(0, "pikon", -8)], (), 1.3),
-        duo(PRESS, pr(WIDE), 1, "その時いたお客さん\n全員に 約2000円も", [(0, "card_place", -5)], (), 2.3),
+        duo(PRESS, pr(WIDE), 1, "その時いたお客さん\n全員に [[約2000円]]も", [(0, "card_place", -5)], (), 2.3),
         duo(PRESS, pr(TABBY), 0, "……くじの賞金より\n高いじゃん", [(0, "boing_03", -8)], (), 2.0, "yellow"),
         duo(PRESS, pr(TABBY), 1, "手数料も7日間\nタダにします……", [(0, "silly", -8)], (), 2.0),
     ]
@@ -305,7 +340,7 @@ def cuts():
         duo(COURT, ct(RICH), 0, "くれたんだから\nもうぼくのだろ？", [(0, "eat_paku", -6)], {"whip"}, 2.0),
         duo(COURT, ct(RICH), 1, "200円のくじで\n2000枚だよ？", [(0, "button_39", -8)], (), 2.0),
         duo(COURT, ct(RICH), 0, "日ごろの\n行いがいいから", [(0, "shine_kira_01", -10)], (), 1.8),
-        solo(COURT, (SA, SCREAM), "返しなさい！", [cat(SCREAM, 0.0, -6, 0.0, 1.2), (0, "game_aceattorney_desk_slam_02", -6)], {"rays", "shake"}, 1.6, "red"),
+        pop((SA, SCREAM), "返しなさい！", [cat(SCREAM, 0.0, -6, 0.0, 1.2), (0, "game_aceattorney_desk_slam_02", -6)], "red", 1.6),
         fact(COURT, "2026年8月の判決\n約2000万円の返還命令", [(0.0, "doon_movie", -8, 1.8)], 2.5),
         solo(COURT, (AT, WAIL), "うわあああああ！", [cat(WAIL, 0.0, -5, 0.0, 1.8)], {"shake"}, 1.8, "red"),
         duo(COURTOUT, of(PEEK, GLAD), 1, "ここまで3連勝！", [(0, "explosion_baan", -12)], (), 1.6, "yellow"),
@@ -315,18 +350,29 @@ def cuts():
     # ---- 8. しめ（事実のオチ：会社自身のビットコインは175枚） ----
     music(END, 0.78)   # 曲の出だしの無音を飛ばす
     b += [
-        duo(OFFICE, of(PEEK, SMUG), 1, "これからは必ず\n2人で確認だ", [(0, "thinking_time", -12, 1.4)], {"flash"}, 2.0, place="その後"),
+        card("まとめ", [(0.0, "hyoshigi_01", -8)], 1.2, "yellow", {"big"}),
+        # 総括（12/24 ユーザー指定）：前の場面を小さく見せて、下にまとめの一文。中の猫はしゃべり続ける
+        K(None, [], None, "ビッサムが[[62万ビットコイン]]を誤って配った", [(0, "button_42", -8)], (), 3.6,
+          recap=trio(OFFICE, (TA, DESK), (WO, WON), (BC, BTC), 0, "[[ウォン]]のつもりで\n[[ビットコイン]]を送信")),
+        K(None, [], None, "[[99.7%]]はその日に回収。残りは会社が穴うめ", [(0, "button_13", -8)], (), 3.6,
+          recap=duo(OFFICE, of(PEEK, CRY), 0, "125枚、[[約14億円分]]は\n戻りませんでした")),
+        K(None, [], None, "原因は、[[担当1人]]で送れるしくみだった", [(0, "button_26", -8)], (), 3.4,
+          recap=duo(HALL, hl(), 1, "これからは[[銀行なみ]]に\n厳しく見るからね")),
+        K(None, [], None, "返さない人との裁判は[[2027年1月]]まで続く", [(0, "button_09", -8)], (), 3.4,
+          recap=duo(COURT, ct(RICH), 1, "最後の判決は\n[[1月19日]]です")),
+        duo(OFFICE, of(PEEK, SMUG), 1, "これからは必ず\n[[2人]]で確認だ", [(0, "thinking_time", -12, 1.4)], {"flash"}, 2.0, place="その後"),
         duo(OFFICE, of(PEEK, SMUG), 0, "はい！", [(0, "button_17", -8)], (), 1.0),
-        duo(OFFICE, of(PEEK, SMUG), 0, "ところで、会社自身の\nビットコインは何枚ですか？", [(0, "button_09", -8)], (), 2.6),
+        duo(OFFICE, of(PEEK, SMUG), 0, "ところで、会社自身の\nビットコインは何枚ですか？", [(0, "kote", -8)], (), 2.6),
         duo(OFFICE, of(PEEK, SMUG), 1, "175枚だ", [(0, "beben", -8)], (), 1.4, "yellow"),
-        solo(OFFICE, (TA, PEEK), "62万枚\n配ったのに！？", [(0, "game_smash_finish", -8, 1.5)], {"rays", "shake"}, 1.8, "red"),
+        pop((TA, PEEK), "62万枚\n配ったのに！？", [(0, "game_smash_finish", -8, 1.5)], "purple", 1.8),
         duo(OFFICE, of(PEEK, PANIC), 1, "お前が言うなーー！！", [(0, "tsukkomi_bishi", -4)], {"shake"}, 1.7, "red"),
         K(SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
     ]
     for x in b[HOOK + 6:]:   # 参考は1カット2.3〜3.3秒：会話は少しゆっくり読ませる（つかみ・図・声の場面はそのまま）
         if x["text"] and not any(e[1].startswith("cat:") for e in x["se"]):
-            n = len(x["text"].replace("\n", ""))
+            n = len(x["text"].replace("\n", "").replace("[[", "").replace("]]", ""))
             x["dur"] = max(x["dur"] * 1.15, 1.0 + 0.105 * n if n > 4 else 0)
+    b = [x for x in b if x is not None]   # 写真がないコマは入れない
     return b, bgm
 
 

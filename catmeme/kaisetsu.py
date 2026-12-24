@@ -1,4 +1,6 @@
 """ニュース解説の猫ミーム（横動画 1920x1080）。12/24 ユーザー指定：ニャースインフォの6本と似た構図（分析は research/nyasinfo_20261224.md）。
+12/24 ユーザー指定（参考の画面5枚）：ドアップ＋集中線＋筆文字の強調（pop）／実写の写真（photo）／物を役にして3匹（大きさつきの猫）／
+国旗の吹き出し（flag・bubble）／総括＝前の場面を小さく見せて下にまとめの一文（recap）
 
 dopa.py（ドパドパ寸劇）の部品を使い、画面の作りだけ参考に合わせる：
 - 猫は左右に大きく・足もとに白い役名札（黒い太字）／字幕は上、話す猫の側に寄せる／左上に場所・日時
@@ -12,7 +14,7 @@ from multiprocessing import Process
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 import dopa as D
 import income_short as I
@@ -26,11 +28,12 @@ _C = {}
 SCALE = {}   # 素材ごとの大きさの調整（体が細い・小さく写る素材を大きく）。台本で決める
 
 
-def K(bg, cats, spk, text, se=(), fx=None, dur=None, col="white", place=None, pic=None, note=None):
-    """1コマ。cats＝[(役名, 素材, x[, 左右反転])]。bg=None は黒い画面。"""
-    n = len(text.replace("\n", ""))
+def K(bg, cats, spk, text, se=(), fx=None, dur=None, col="white", place=None, pic=None, note=None, **kw):
+    """1コマ。cats＝[(役名, 素材, x[, 左右反転[, 大きさ]])]。bg=None は黒い画面。
+    kw：pop＝強調の色／bubble＝True で pic を吹き出しとして真ん中に／photo＝True で pic を実写の写真として大きく／recap＝総括で小さく見せる前のコマ"""
+    n = len(text.replace("\n", "").replace("[[", "").replace("]]", ""))
     return dict(bg=bg, cats=list(cats), spk=spk, text=text, se=list(se), fx=set(fx or ()), dur=dur or max(1.4, min(3.4, 0.75 + 0.095 * n)),
-                col=col, place=place, pic=pic, note=note)
+                col=col, place=place, pic=pic, note=note, **kw)
 
 
 def card(text, se=(), dur=None, col="white", fx=None):
@@ -43,28 +46,84 @@ def _np(key, make):
     return _C[key]
 
 
-def caption(text, size, col, max_w=W - 90):
+# ---------------- 文字 ----------------
+BRUSH = os.path.join(D.HERE, "fonts", "ReggaeOne-Regular.ttf")   # 強調の筆文字（参考の「80兆円って何買うの!?」の形）
+HI = (255, 225, 0)
+_F, _CMAP = {}, []
+
+
+def _font(size, brush=False):
+    if (size, brush) not in _F:
+        _F[(size, brush)] = ImageFont.truetype(BRUSH, size) if brush else T.font(size)
+    return _F[(size, brush)]
+
+
+def _has(text):
+    """筆文字のフォントに全部の字があるか（ない字があれば、ふつうの太字で出す）。ない字は「字がない時の印」と同じ形になるので、それで見分ける"""
+    f = _font(60, True)
+    if not _CMAP:
+        _CMAP.append(bytes(f.getmask("\uffff")))
+    return all(bytes(f.getmask(c)) != _CMAP[0] for c in set(text) if c not in "\n[] 　")
+
+
+def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
+    """字幕。[[…]] の中は黄色（参考の「政府は[[60兆円規模]]で」の形）。max_w をこえたら小さくする。"""
+    brush = brush and _has(text)
+    rows = []
+    for ln in text.split("\n"):
+        seg, on = [], False
+        for k, part in enumerate(ln.replace("]]", "[[").split("[[")):
+            if part:
+                seg.append((part, k % 2 == 1))
+        rows.append(seg)
+    while True:
+        f = _font(size, brush)
+        ws = [sum(f.getlength(t) for t, _ in seg) for seg in rows]
+        if max(ws) + 2 * st <= max_w or size <= 30:
+            break
+        size, st = int(size * 0.94), max(6, int(st * 0.94))
+    lh = int(size * (1.12 if brush else 1.22))
+    im = Image.new("RGBA", (int(max(ws)) + 2 * st + 8, lh * len(rows) + 2 * st + int(size * 0.2)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for pas in (0, 1):   # 先にふち、あとから中の色（となりの字のふちが重ならない）
+        for r, seg in enumerate(rows):
+            x = (im.width - ws[r]) / 2
+            for t, h in seg:
+                if pas == 0:
+                    d.text((x, st + r * lh), t, font=f, fill=st_col, stroke_width=st, stroke_fill=st_col)
+                else:
+                    d.text((x, st + r * lh), t, font=f, fill=hi if h and fill != hi else fill)
+                x += f.getlength(t)
+    return im.crop(im.getbbox())
+
+
+def caption(text, size, col, max_w=W - 90, brush=False):
     f, s = CAPS[col]
-    st = max(8, size // 7)   # 参考との比較：ふちを太く
+    st = max(8, size // 7)
 
     def make():
-        t = T.text_img(text, size, fill=f, stroke=st, stroke_col=s, max_w=max_w - 24)
+        t = text2(text, size, f, st, s, brush, max_w - 24)
         if col != "red":
             return t
-        # 赤い字（白ふち）は明るい背景や集中線の上で読みにくいので、外に黒いふちを足す（12/24 Fable 分析3周目）
-        k = t.height / T.text_img(text, size, fill=f, stroke=st, stroke_col=s).height
-        o = T.text_img(text, max(10, int(size * k)), fill=(0, 0, 0), stroke=int((st + 9) * k), stroke_col=(0, 0, 0))
-        o.alpha_composite(t, ((o.width - t.width) // 2, (o.height - t.height) // 2))
+        # 赤い字（白ふち）は明るい背景や集中線の上で読みにくいので、外に黒いふちを足す
+        o = Image.new("RGBA", (t.width + 36, t.height + 36), (0, 0, 0, 0))
+        a = np.asarray(t)[..., 3]
+        m = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
+        pad = np.zeros((o.height, o.width), np.uint8)
+        pad[18:18 + t.height, 18:18 + t.width] = m
+        pad = cv2.dilate(pad, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+        o.putalpha(Image.fromarray(pad))
+        o.alpha_composite(t, (18, 18))
         return o
-    return _np(("cap", text, size, col), make)
+    return _np(("cap", text, size, col, brush), make)
 
 
 def tag(role):
     def make():
-        t = T.text_img(role, 70, fill=(0, 0, 0), stroke=0)   # 参考との比較：役名札を大きく（54 → 70）
-        b = Image.new("RGBA", (t.width + 48, t.height + 22), (255, 255, 255, 255))
-        ImageDraw.Draw(b).rectangle((0, 0, b.width - 1, b.height - 1), outline=(0, 0, 0, 255), width=4)
-        b.alpha_composite(t, (24, 11))
+        t = T.text_img(role, 88, fill=(0, 0, 0), stroke=0)   # 参考の役名札は大きい（54 → 70 → 88）
+        b = Image.new("RGBA", (t.width + 56, t.height + 26), (255, 255, 255, 255))
+        ImageDraw.Draw(b).rectangle((0, 0, b.width - 1, b.height - 1), outline=(0, 0, 0, 255), width=5)
+        b.alpha_composite(t, (28, 13))
         return b
     return _np(("tag", role), make)
 
@@ -74,11 +133,79 @@ def label(text):
 
 
 def clampx(x, w):
-    return min(max(x, w / 2 + 30), W - w / 2 - 30)
+    return min(max(x, w / 2 + 24), W - w / 2 - 24)
+
+
+# ---------------- 絵の部品 ----------------
+FLAG = {"kr": "\U0001F1F0\U0001F1F7", "jp": "\U0001F1EF\U0001F1F5", "us": "\U0001F1FA\U0001F1F8"}
+
+
+def flag(code, w=420):
+    """国旗（絵文字フォント Noto Color Emoji の旗をそのまま使う。自分では描かない）"""
+    f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+    im = Image.new("RGBA", (170, 140), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((12, 8), FLAG[code], font=f, embedded_color=True)
+    im = im.crop(im.getbbox())
+    return im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+
+
+def bubble(inner, tail="r"):
+    """白い吹き出し（黒い太いふち）。参考の「国旗を吹き出しで見せる」形。tail＝しっぽの向き（話す猫の側）"""
+    w, h = inner.width + 110, inner.height + 90
+    im = Image.new("RGBA", (w + 20, h + 90), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    tx = w * (0.74 if tail == "r" else 0.26)
+    for grow, col in ((10, (0, 0, 0, 255)), (0, (255, 255, 255, 255))):
+        d.rounded_rectangle((10 - grow, 10 - grow, 10 + w + grow, 10 + h + grow), 46 + grow, fill=col)
+        d.polygon([(tx - 46 - grow, h), (tx + 46 + grow, h), (tx + (40 if tail == "r" else -40), h + 70 + grow * 1.6)], fill=col)
+    im.alpha_composite(inner, (10 + 55, 10 + 45))
+    return im
+
+
+POP = {"purple": (150, 30, 200), "red": (215, 35, 45), "blue": (35, 90, 215), "orange": (240, 140, 0), "green": (30, 150, 80)}
+
+
+def pop_bg(color, k):
+    """強調の背景：色の地＋水玉＋黒い集中線（参考の1枚目の形）。k で線を少し変えてチラチラさせる"""
+    key = ("pop", color, k)
+    if key not in _C:
+        c = np.array(POP[color][::-1], np.float32) / 255
+        im = np.empty((H, W, 3), np.float32)
+        im[:] = c
+        dots = np.zeros((H, W), np.float32)
+        for j, y in enumerate(range(20, H + 40, 46)):
+            for x in range(-20 + (23 if j % 2 else 0), W + 40, 46):
+                cv2.circle(dots, (x, y), 12, 1.0, -1, cv2.LINE_AA)
+        im = im * (1 - dots[..., None] * 0.5) + dots[..., None] * 0.5
+        rng = np.random.default_rng(40 + k)
+        ov = np.zeros((H, W), np.float32)
+        cx, cy, far = W / 2, H / 2, math.hypot(W, H)
+        for i in range(150):
+            a = 2 * math.pi * (i + rng.uniform(-0.4, 0.4)) / 150
+            r0 = rng.uniform(0.62, 0.95)
+            half = rng.uniform(0.006, 0.016)
+            p0 = (cx + math.cos(a) * W / 2 * r0, cy + math.sin(a) * H / 2 * r0 * 1.15)
+            pts = np.array([p0, (cx + math.cos(a - half) * far, cy + math.sin(a - half) * far), (cx + math.cos(a + half) * far, cy + math.sin(a + half) * far)], np.int32)
+            cv2.fillConvexPoly(ov, pts, 1.0, cv2.LINE_AA)
+        _C[key] = im * (1 - ov[..., None] * 0.92)
+    return _C[key]
+
+
+def _pic(b):
+    return _np(("pic", id(b["pic"])), lambda: b["pic"])
 
 
 def frame(b, t, rng):
     fx = b["fx"]
+    if b.get("recap") is not None:   # 総括：前の場面を小さく見せて、下にまとめの一文（参考の形）
+        out = np.zeros((H, W, 3), np.float32)
+        src = b["recap"]
+        small = cv2.resize(frame(src, 0.5 + (t % max(0.6, src["dur"] - 0.6)), rng), None, fx=0.72, fy=0.72, interpolation=cv2.INTER_AREA)
+        x0 = (W - small.shape[1]) // 2
+        out[18:18 + small.shape[0], x0:x0 + small.shape[1]] = small
+        c = caption(b["text"], 84, "white", W - 60)
+        D.put_np(out, c, W / 2, (18 + small.shape[0] + H) / 2 + 4, 1.0 if t > 0.1 else 0.8 + 0.2 * t / 0.1)
+        return out
     if b["bg"] is None:
         out = np.zeros((H, W, 3), np.float32)
         k = min(1.0, t / 0.18)
@@ -87,36 +214,63 @@ def frame(b, t, rng):
         if "shake" in fx and t < 0.4:
             out = np.roll(out, (int(rng.integers(-16, 17)), int(rng.integers(-22, 23))), (0, 1))
         return out
+    cats, spk = b["cats"], b["spk"]
+    if "pop" in fx:   # 強調：色の地＋水玉＋集中線、話す猫のドアップ、筆文字
+        out = pop_bg(b.get("pop") or "purple", int(t / 0.09) % 3).copy()
+        role, name = cats[spk][:2]
+        two = "\n" in b["text"]
+        img, a = D.cat_frame(name, t, (820 if two else 940) * SCALE.get(name, 1.0) ** 0.5)
+        I.over(out, img, a, int(W / 2 - a.shape[1] / 2), H - a.shape[0] + 40)
+        D.put_np(out, tag(role), W / 2, H - 66)
+        c = caption(b["text"], 160 if two else 210, "white", W - 70, brush=True)
+        D.put_np(out, c, W / 2, 50 + c[1].shape[0] / 2, 1.0 if t > 0.12 else 0.6 + 0.4 * t / 0.12)
+        z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
+        out = D.zoom_img(out, z)
+        if t < 0.45:
+            out = np.roll(out, (int(rng.integers(-18, 19)), int(rng.integers(-24, 25))), (0, 1))
+        return out
     out = D.bg_img(b["bg"]).copy()
     if "dark" in fx:
         out *= 0.4
     if "rays" in fx:
         c, a = D.rays(t)
         out = out * (1 - a) + c * a
-    cats, spk = b["cats"], b["spk"]
-    if b["pic"]:
-        D.put_np(out, _np(("pic", id(b["pic"])), lambda: b["pic"]), 1240 if cats else W / 2, 610, 1.0 if t > 0.12 or "still" in fx else 0.7 + 0.3 * t / 0.12)
+    photo = b.get("photo")
+    pk = 1.0 if t > 0.12 or "still" in fx else 0.7 + 0.3 * t / 0.12
+    if photo:   # 実写の写真：真ん中に大きく、猫は両はしに小さめ（参考の2枚目の形）
+        D.put_np(out, _pic(b), W / 2, 440, pk)
+    elif b["pic"] is not None and not b.get("bubble"):
+        D.put_np(out, _pic(b), 1240 if cats else W / 2, 610, pk)
     if "up" in fx and spk is not None:
         role, name = cats[spk][:2]
         img, a = D.cat_frame(name, t, 900, flip=len(cats[spk]) > 3 and cats[spk][3])
         I.over(out, img, a, int(W / 2 - a.shape[1] / 2), H - a.shape[0] + 40)
-        D.put_np(out, tag(role), W / 2, H - 58)
+        D.put_np(out, tag(role), W / 2, H - 66)
         x = W / 2
     else:
-        for k, c in enumerate(cats):
+        order = sorted(range(len(cats)), key=lambda k: (len(cats[k]) > 4 and cats[k][4] or 1.0))   # 小さい（奥の）猫から描く
+        for k in order:
+            c = cats[k]
+            sc = (c[4] if len(c) > 4 else 1.0) * (0.8 if photo else 1.0)
             hop = 26 * abs(math.sin(min(t, 0.36) / 0.36 * math.pi)) if k == spk else 0   # 話す猫が1回はねる
-            img, a = D.cat_frame(c[1], t, CAT_H * SCALE.get(c[1], 1.0), len(c) > 3 and c[3])
-            I.over(out, img, a, int(c[2] - a.shape[1] / 2), int(H - a.shape[0] + 14 - hop))
+            img, a = D.cat_frame(c[1], t, CAT_H * SCALE.get(c[1], 1.0) * sc, len(c) > 3 and c[3])
+            back = 150 if sc < 0.9 and not photo else 0   # 真ん中の奥の猫は少し上に
+            I.over(out, img, a, int(c[2] - a.shape[1] / 2), int(H - a.shape[0] + 14 - hop - back))
         for c in cats:
+            sc = c[4] if len(c) > 4 else 1.0
             tg = tag(c[0])
-            D.put_np(out, tg, clampx(c[2], tg[1].shape[1]), H - 58)
+            D.put_np(out, tg, clampx(c[2], tg[1].shape[1]), H - 66 - (170 if sc < 0.9 and not photo else 0))
         x = cats[spk][2] if spk is not None else W / 2
+    if b.get("bubble"):
+        D.put_np(out, _pic(b), W / 2, 640, pk)
     if b["text"]:
         k2 = 1.0 if t > 0.1 or "still" in fx else 0.7 + 0.3 * t / 0.1   # still＝動画の1コマ目は最初から完成した大きさ
         c = caption(b["text"], 170 if "big" in fx else 126, b["col"])
         hh, ww = c[1].shape[:2]
         if "big" in fx:
             D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
+        elif photo:
+            D.put_np(out, c, W / 2, 700, k2)
         else:
             D.put_np(out, c, clampx(x, ww), (96 if b["place"] or b["note"] else 60) + hh / 2, k2)
     if b["place"]:

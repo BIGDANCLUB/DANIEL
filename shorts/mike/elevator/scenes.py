@@ -36,7 +36,7 @@ def at_panel(n):
              lift=(0.03 * max(0, sin(t * 9)), 0.05 * max(0, -sin(t * 9))), toe=(14, 20))
         glance = smooth(sin(t * (5.2 if n == "panic" else 3.1)), -0.3, 0.5)
         look(r, -7 + 5 * glance, 0, 52 * glance - 6)
-        lids.value = 0.1 + 0.25 * sin(t * 9) ** 2
+        lids.value = -0.7 + 0.2 * sin(t * 9) ** 2
         update()
         for s, i in sides:
             wave = 0.5 + 0.5 * sin(t * fast + (pi if i > 0 else 0))
@@ -61,6 +61,7 @@ def at_panel(n):
 def through_doors(n):
     c = interior(hide=("back",) if False else (), warm=88, cool=9, red=130)
     r, lids = victim()
+    lamp((0.1, -2.2, 1.5), 15, "ffe6c8", 0.6, (0, -0.8, 1.45))
     streak = lamp((0.3, -2.0, 3), 60, "ffd19a", 0.5)
     lamp((-0.5, -2.5, 1.9), 15, "a5d4ff", 1.0, (0, -1, 1.4))
     box((0, -1.24, 2.32), (3.2, 0.14, 0.4), "3a4a54")
@@ -75,12 +76,15 @@ def through_doors(n):
         bob = 0.05 + 0.025 * sin(t * 6) if falling else 0
         body(r, (0, -0.66, bob), 0, 0.05, 11, 6 * sin(t * 8), width=0.2, stagger=0.12)
         look(r, 2 + 4 * sin(t * 9), 5 * sin(t * 6), 9 * sin(t * 7))
-        lids.value = 0.45 + 0.3 * sin(t * 11)
+        lids.value = -0.75 + 0.15 * sin(t * 11)
         update()
         for s, i in sides:
             z = 1.36 - 0.1 * i
-            contact(r, s, (i * (gap + 0.012), -1.12, z), (i * 0.5, -0.62, 1.08),
-                    (i * 0.12, -1, 0.25), (i, 0.1, 0), 24)
+            # Fingers lie along the outer face of the leaf; nothing passes through the metal.
+            contact(r, s, (i * (gap - 0.012), -1.152, z), (i * 0.5, -0.62, 1.08),
+                    (i * 0.34, -1, 0.2), (i, 0.34, 0), 30)
+            for j in range(1, 4):
+                point(r, s + "HandThumb" + str(j), (-i * 0.05, -0.95, 0.5))
         if falling:
             tumble_lights(c, t)
             streak.location.z = 3.4 - (t * 13 % 4.4) + 0.2
@@ -166,7 +170,7 @@ def jump(n):
             if n == "slam" and f == 1:
                 r.location.z += 0.05 * sin(pi * smooth(t, crash + 0.25, crash + 0.45))
         shut = smooth(t, crash + 0.05, crash + 0.3)
-        lids.value = 0.15 + (1.5 if n == "leap" else 0.75) * shut
+        lids.value = -0.65 + (2.3 if n == "leap" else 1.3) * shut
         down = clamp((t - crash) / 0.5)
         fly(t if down == 0 else crash, u, (0, 0.35, 1.3 - 1.27 * ease(down) if down else 1.3), (0.8, 0.45, 0.8 * (1 - ease(down)) + 0.004))
         if down:
@@ -213,7 +217,7 @@ def ride(n):
         nod = 1.2 * sin(t * 1.7)
         rotate(r, "Spine2", xyz(1.2 * sin(t * 2.2) - 5 * start))
         look(r, (3 + nod) * (1 - start) - 24 * start, 0, -20 + 26 * start)
-        lids.value = 0.32 * (1 - start)
+        lids.value = 0.25 * (1 - start) - 0.6 * start
         c.digits.data.body = str(12 - int(1.2 * u)) if n == "office" else "10"
         if n == "office":
             c.flicker(1)

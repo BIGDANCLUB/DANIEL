@@ -67,6 +67,7 @@ def squint(r):
 
     k = strain(r)
     k.slider_max = 2
+    k.slider_min = -1  # below 0 the lids open wide
     return k
 
 

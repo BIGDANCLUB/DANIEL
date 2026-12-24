@@ -26,11 +26,11 @@ for s in shots:
     if s["name"].startswith("driver"): inside += np.clip((tb - s["start"]) / .05, 0, 1) - np.clip((tb - s["end"]) / .05, 0, 1)
 for l in peaks: mute -= np.clip((tb - l["start"] + .04) / .08, 0, 1) - np.clip((tb - l["end"] + .42) / .4, 0, 1)
 low = np.convolve(bed, np.hanning(17) / 8, "same")
-b = (bed * (1 - .8 * inside) + low * .8 * inside) * (.060 - .022 * duck) * np.clip(mute, 0, 1) * (1 - .5 * inside)
+b = (bed * (1 - .8 * inside) + low * .8 * inside) * (.058 - .018 * duck) * np.clip(mute, 0, 1) * (1 - .5 * inside)
 cry[-n:] += b[:, None] * [1.05, .95]
 for l in peaks:
     x = raw("../audio/" + l["file"]); lo, hi = l["trim10ms"]; x = x[lo * 240:hi * 240].copy(); k = 240; x[:k] *= np.linspace(0, 1, k); r = round(.42 * R); x[-r:] *= np.linspace(1, .12, r)
-    a = round(l["start"] * R); x = .7 * x + .3 * np.convolve(x, np.hanning(9)[1:-1] / 4, "same"); cry[a:a + len(x)] += (x / level(x) * .072)[:, None]  # 高い音を少しやわらげる
+    a = round(l["start"] * R); x = .6 * x + .4 * np.convolve(x, np.hanning(9)[1:-1] / 4, "same"); cry[a:a + len(x)] += (x / level(x) * .063)[:, None]  # 高い音を少しやわらげる
 # 環境音
 def air(rate): c = int(rate * D) + 3; return np.interp(t * rate, np.arange(c), rng.normal(size=c))
 amb = np.stack([.0135 * air(260) + .0085 * air(1100) + .0034 * air(4200) for _ in range(2)], 1)

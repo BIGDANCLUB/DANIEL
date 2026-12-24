@@ -310,7 +310,7 @@ def cutaway(n):
     c.light(66, 14, 44)
     c.fill.location = (-3.2, -0.8, 1.6)
     c.fill.rotation_euler = (V((0, 0, 1.1)) - c.fill.location).to_track_quat("-Z", "Y").to_euler()
-    ks = range(-6, 2) if n == "drop" else range(-1, 2)
+    ks = range(-6, 2) if n == "drop" else range(-3, 3) if n == "speed" else range(-1, 2)
     for k in ks:
         q = lamp((-0.3, -2.6, k * FLOOR + 2.5), 88, "ffcb8c", 1.0, (0.4, -1.8, k * FLOOR + 0.4), building)
     lamp((-5, -2, 5), 330, "8bbbe0", 3, (0, 0, 0))

@@ -95,7 +95,7 @@ def companion():
     dye(r, ["Outerwear"], "d08a2c")
     dye(r, ["Lapel"], "a86a1d")
     dye(r, ["Hair roots"], "2b160d")
-    dye_hair(r, "7a4122")
+    dye_hair(r, "4b2c1c")
     return r, squint(r)
 
 

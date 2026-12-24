@@ -881,8 +881,12 @@ def aisle(n):
                 q = q.lerp(guard, cough)
                 if i < 0:
                     q += V((-0.228, -0.072, -0.315)) * sin(pi * cough)
+                else:
+                    # Swing this hand down beside the face, so the elbow never points at the lens.
+                    q += V((0.31, -0.13, -0.06)) * sin(pi * cough)
                 q = q.lerp(V((-1.123 + i * 0.317, -2.499, 0.168)), smooth(d, 0.1, 0.97))
                 elbow = joint(r, s + "Arm") + V((0.32 * i, -0.224, -0.286))
+                elbow += V((0.3 * i, 0.2, -0.12)) * smooth(cough, 0.0, 0.22) * (1 - d)
                 toward = V((-0.19 * i, -0.66, -1)).lerp(V((0.16 * i, -1, 0.195)), action)
                 toward = toward.lerp(V((-0.76 * i, 0.09, 0.571)), cough * (1 - d))
                 normal = V((0, 1, -0.25)).lerp(V((0, 0, 1)), action)

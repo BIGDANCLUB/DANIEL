@@ -20,8 +20,8 @@
   "who": "kirara",
   "text": "は？そっちが寄せなよ",
   "file": "lines/03_kirara.wav",
-  "sec": 1.55,
-  "take": "03_kirara_Ry1"
+  "sec": 1.92,
+  "take": "../v6/03_b"
  },
  {
   "n": "04",
@@ -52,16 +52,16 @@
   "who": "kirara",
   "text": "慣れてないから、無理",
   "file": "lines/07_kirara.wav",
-  "sec": 1.6,
-  "take": "07_kirara_Ry0"
+  "sec": 1.15,
+  "take": "../v6/07_b"
  },
  {
   "n": "08",
   "who": "kirara",
   "text": "あんたが下がってくんない？",
   "file": "lines/08_kirara.wav",
-  "sec": 1.652,
-  "take": "08_kirara_Ry2"
+  "sec": 1.38,
+  "take": "../v6/08_b"
  },
  {
   "n": "09",
@@ -92,8 +92,8 @@
   "who": "kirara",
   "text": "慣れてないから無理。下がって？",
   "file": "lines/12_kirara.wav",
-  "sec": 2.1,
-  "take": "12_kirara_Ry0"
+  "sec": 1.98,
+  "take": "../v6/12_b"
  },
  {
   "n": "13",
@@ -116,8 +116,8 @@
   "who": "kirara",
   "text": "後ろ、見えないから無理",
   "file": "lines/15_kirara.wav",
-  "sec": 1.813,
-  "take": "15_kirara_Ry0"
+  "sec": 2.16,
+  "take": "../v6/15_b"
  },
  {
   "n": "16",
@@ -140,16 +140,16 @@
   "who": "kirara",
   "text": "は？なんで私が怒られんの？",
   "file": "lines/18_kirara.wav",
-  "sec": 2.0,
-  "take": "18_kirara_Ry0"
+  "sec": 1.76,
+  "take": "../v6/18_b"
  },
  {
   "n": "19",
   "who": "kirara",
   "text": "あんたが下がんな！男なんだから！",
   "file": "lines/19_kirara.wav",
-  "sec": 2.302,
-  "take": "19_kirara_Ry1"
+  "sec": 2.08,
+  "take": "../v6/19_a"
  },
  {
   "n": "20",
@@ -188,8 +188,8 @@
   "who": "kirara",
   "text": "無理。",
   "file": "lines/24_kirara.wav",
-  "sec": 0.36,
-  "take": "24_kirara_Ry1"
+  "sec": 0.42,
+  "take": "../v6/24_c"
  },
  {
   "n": "25",

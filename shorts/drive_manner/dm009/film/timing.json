@@ -29,10 +29,10 @@
   "file": "lines/03_kirara.wav",
   "text": "は？そっちが寄せなよ",
   "start": 3.74,
-  "end": 5.29,
+  "end": 5.66,
   "trim10ms": [
    0,
-   155
+   192
   ]
  },
  {
@@ -40,8 +40,8 @@
   "who": "kanamori",
   "file": "lines/04_kanamori.wav",
   "text": "こっちはもう寄れねぇ！",
-  "start": 5.38,
-  "end": 7.17,
+  "start": 5.75,
+  "end": 7.54,
   "trim10ms": [
    0,
    179
@@ -52,8 +52,8 @@
   "who": "kanamori",
   "file": "lines/05_kanamori.wav",
   "text": "空いてんだから寄せろって！",
-  "start": 7.26,
-  "end": 9.21,
+  "start": 7.63,
+  "end": 9.58,
   "trim10ms": [
    0,
    195
@@ -64,8 +64,8 @@
   "who": "kanamori",
   "file": "lines/06_kanamori.wav",
   "text": "そっち入れって！通れねぇよ！",
-  "start": 9.3,
-  "end": 12.06,
+  "start": 9.67,
+  "end": 12.43,
   "trim10ms": [
    0,
    276
@@ -76,11 +76,11 @@
   "who": "kirara",
   "file": "lines/07_kirara.wav",
   "text": "慣れてないから、無理",
-  "start": 11.88,
-  "end": 13.48,
+  "start": 12.25,
+  "end": 13.4,
   "trim10ms": [
    0,
-   160
+   115
   ]
  },
  {
@@ -88,11 +88,11 @@
   "who": "kirara",
   "file": "lines/08_kirara.wav",
   "text": "あんたが下がってくんない？",
-  "start": 13.57,
-  "end": 15.23,
+  "start": 13.49,
+  "end": 14.87,
   "trim10ms": [
    0,
-   166
+   138
   ]
  },
  {
@@ -100,8 +100,8 @@
   "who": "kanamori",
   "file": "lines/09_kanamori.wav",
   "text": "下がれねぇよ！後ろ交差点だぞ！",
-  "start": 15.32,
-  "end": 17.77,
+  "start": 14.96,
+  "end": 17.41,
   "trim10ms": [
    0,
    245
@@ -112,8 +112,8 @@
   "who": "kanamori",
   "file": "lines/10_kanamori.wav",
   "text": "バックしてよけりゃ、通れんだろ！",
-  "start": 17.86,
-  "end": 20.07,
+  "start": 17.5,
+  "end": 19.71,
   "trim10ms": [
    0,
    221
@@ -124,8 +124,8 @@
   "who": "kanamori",
   "file": "lines/11_kanamori.wav",
   "text": "だから、下がれって！",
-  "start": 20.16,
-  "end": 21.92,
+  "start": 19.8,
+  "end": 21.56,
   "trim10ms": [
    0,
    176
@@ -136,11 +136,11 @@
   "who": "kirara",
   "file": "lines/12_kirara.wav",
   "text": "慣れてないから無理。下がって？",
-  "start": 21.72,
-  "end": 23.82,
+  "start": 21.36,
+  "end": 23.34,
   "trim10ms": [
    0,
-   210
+   198
   ]
  },
  {
@@ -148,8 +148,8 @@
   "who": "kanamori",
   "file": "lines/13_kanamori.wav",
   "text": "バカ！交差点にどうバックすんだよ！",
-  "start": 23.91,
-  "end": 26.36,
+  "start": 23.43,
+  "end": 25.88,
   "trim10ms": [
    0,
    245
@@ -160,8 +160,8 @@
   "who": "kanamori",
   "file": "lines/14_kanamori.wav",
   "text": "そっち、なんにもねぇだろ！",
-  "start": 26.45,
-  "end": 28.26,
+  "start": 25.97,
+  "end": 27.78,
   "trim10ms": [
    0,
    181
@@ -172,11 +172,11 @@
   "who": "kirara",
   "file": "lines/15_kirara.wav",
   "text": "後ろ、見えないから無理",
-  "start": 28.35,
-  "end": 30.16,
+  "start": 27.87,
+  "end": 30.03,
   "trim10ms": [
    0,
-   181
+   216
   ]
  },
  {
@@ -184,8 +184,8 @@
   "who": "kanamori",
   "file": "lines/16_kanamori.wav",
   "text": "スモーク貼ってっからだろ！",
-  "start": 29.96,
-  "end": 31.73,
+  "start": 29.83,
+  "end": 31.6,
   "trim10ms": [
    0,
    177
@@ -196,8 +196,8 @@
   "who": "kanamori",
   "file": "lines/17_kanamori.wav",
   "text": "見えねぇ車で、公道出てくんな！",
-  "start": 31.82,
-  "end": 34.38,
+  "start": 31.69,
+  "end": 34.25,
   "trim10ms": [
    0,
    256
@@ -208,11 +208,11 @@
   "who": "kirara",
   "file": "lines/18_kirara.wav",
   "text": "は？なんで私が怒られんの？",
-  "start": 34.73,
-  "end": 36.73,
+  "start": 34.6,
+  "end": 36.36,
   "trim10ms": [
    0,
-   200
+   176
   ]
  },
  {
@@ -220,11 +220,11 @@
   "who": "kirara",
   "file": "lines/19_kirara.wav",
   "text": "あんたが下がんな！男なんだから！",
-  "start": 36.82,
-  "end": 39.13,
+  "start": 36.45,
+  "end": 38.53,
   "trim10ms": [
    0,
-   231
+   208
   ]
  },
  {
@@ -232,8 +232,8 @@
   "who": "kanamori",
   "file": "lines/20_kanamori.wav",
   "text": "だから、後ろはねぇ！",
-  "start": 38.95,
-  "end": 40.56,
+  "start": 38.35,
+  "end": 39.96,
   "trim10ms": [
    0,
    161
@@ -244,8 +244,8 @@
   "who": "kanamori",
   "file": "lines/21_kanamori.wav",
   "text": "こっちに後ろはねぇんだよ！",
-  "start": 40.65,
-  "end": 43.11,
+  "start": 40.05,
+  "end": 42.51,
   "trim10ms": [
    0,
    246
@@ -256,8 +256,8 @@
   "who": "kanamori",
   "file": "lines/22_kanamori.wav",
   "text": "そこ入れば、みんなハッピー！",
-  "start": 43.2,
-  "end": 45.34,
+  "start": 42.6,
+  "end": 44.74,
   "trim10ms": [
    0,
    214
@@ -268,8 +268,8 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "はい、もう解決！…な？",
-  "start": 45.43,
-  "end": 47.23,
+  "start": 44.83,
+  "end": 46.63,
   "trim10ms": [
    0,
    180
@@ -280,11 +280,11 @@
   "who": "kirara",
   "file": "lines/24_kirara.wav",
   "text": "無理。",
-  "start": 47.78,
-  "end": 48.14,
+  "start": 47.18,
+  "end": 47.6,
   "trim10ms": [
    0,
-   36
+   42
   ]
  },
  {
@@ -292,8 +292,8 @@
   "who": "kanamori",
   "file": "lines/25_kanamori.wav",
   "text": "なんでだよぉぉ！",
-  "start": 48.76,
-  "end": 50.52,
+  "start": 48.22,
+  "end": 49.98,
   "trim10ms": [
    0,
    176

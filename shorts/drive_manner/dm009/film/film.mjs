@@ -25,7 +25,7 @@ export async function build(w, fps) {
     const c = shots.find((e) => t >= e.start && t < e.end) ?? shots.at(-1)
     const w24 = lines.find((l) => l.n === '24')
     return { t, id: c.n, name: c.name, u: (t - c.start) / (c.end - c.start), cueU: clamp((t - c.cue[0]) / (c.cue[1] - c.cue[0])), mouth: voices(t),
-      wagonWindow: 1 - clamp((t - w24.end + .12) / .55), queue: c.name === 'end' }
+      wagonWindow: 1 - clamp((t - w24.end - .02) / .50), queue: c.name === 'end' }
   }
   return (i) => {
     const t = i / fps, s = sample(t)

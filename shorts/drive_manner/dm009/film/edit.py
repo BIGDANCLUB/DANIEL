@@ -33,8 +33,8 @@ CUES = """
 21|こっちにうしろはねえんだよ|後ろはねぇ||kFront:30 avenue:32 kClose:38|0
 22|そこはいればみんなはっぴい|ハッピー|6|kFront:36 space:28 kIn:36|0
 23|はいもうかいけつな|解決||kIn:40 kFront:34 rFront:26|0
-24|むり|無理||rClose:100|-.55
-25|なんでだよおお|なんでだよ||kClose:52 end:48|-.12
+24|むり|無理||rClose:42 rWin:58|-.55
+25|なんでだよおお|なんでだよ||kClose:52 end:48|-.62
 """.strip().splitlines()
 kana = dict(
     zip(

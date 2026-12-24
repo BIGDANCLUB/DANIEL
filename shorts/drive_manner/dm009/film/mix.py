@@ -46,7 +46,7 @@ pop(at("5", "spaceTop") + .05); pop(at("5", "space"), .03); pop(at("10", "space"
 for n_, nm in (("4", "wall"), ("6", "kRage"), ("9", "kRage"), ("13", "kClose"), ("16", "rBack"), ("17", "kClose"), ("19", "rPoint"), ("20", "kFront"), ("25", "kClose")): hit(at(n_, nm), .055)
 for k in range(3): hit(at("11", "kRage", .12) + k * .30, .085)
 pas(at("9", "avenue") - .05, 1.3, .034, .3); pas(at("13", "avenueLow") - .10, 1.4, .040, -.3); pas(at("21", "avenue") - .05, 1.3, .036, .3); horn(at("13", "avenueLow", .35), .22, .8, .016, -.4)
-w24 = [l for l in lines if l["n"] == "24"][0]["end"]; u = T_(.55); add(w24 - .10, (np.sin(tau * 118 * u) * .5 + np.sin(tau * 236 * u) * .25 + noise(.55, 12) * .3) * np.minimum(1, u * 30), .030, -.1); hit(w24 + .42, .06)
+w24 = [l for l in lines if l["n"] == "24"][0]["end"]; u = T_(.55); add(w24 + .02, (np.sin(tau * 118 * u) * .5 + np.sin(tau * 236 * u) * .25 + noise(.55, 12) * .3) * np.minimum(1, u * 30), .030, -.1); hit(w24 + .52, .06)
 for k, (dt, d, p_, pn) in enumerate([(.0, .30, 1, -.4), (.34, .55, 1.12, .4), (.62, .30, .84, -.2)]): horn(at("25", "end") + dt, d, p_, .024, pn)
 knee = .30; mag = np.abs(speech); speech = np.sign(speech) * np.where(mag > knee, knee + (1 - np.exp(-(mag - knee) / .22)) * .22, mag)   # 怒鳴り声の山をまるめる
 x = amb + fx + speech; x = .89 * np.tanh(x / .89)

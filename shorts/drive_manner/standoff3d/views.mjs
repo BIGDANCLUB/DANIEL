@@ -13,6 +13,7 @@ export async function studio({ width, height, quality = 1280, canvas }) {
     camera.position.fromArray(v.eye); camera.up.set(0, v.top ? 0 : 1, v.top ? 1 : 0); camera.lookAt(...v.at); camera.fov = v.fov; camera.near = v.top ? .5 : .02; camera.updateProjectionMatrix()
     light.focus(v.at, v.radius); fill.intensity = v.fill ?? 0; fill.position.copy(camera.position); fill.position.y += .15
     for (const [k, l] of Object.entries(glass)) for (const [m, o] of l) m.opacity = v.local === k ? .05 : o
+    if (s.id === '24' && s.name === 'rWin') set.wagonRig.pane.traverse((o) => { if (o.material) o.material.opacity = .62 })   // 閉まる窓が見えるように
     probe.update(); renderer.render(scene, camera)
   }
   return { renderer, scene, camera, set, render }

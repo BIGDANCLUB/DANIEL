@@ -1,6 +1,6 @@
 # ニュース解説 #1「ビットコイン誤配布」（横動画・4分48秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_01_bitcoin.mp4
-- サムネ：thumbs/news_01_thumb_1〜3.png（make_thumb_news01.py）
+- サムネ：thumbs/news_01_thumb_final.png（12/24 ユーザー決定：案1「6兆円じゃねえか！！」）
 
 ## タイトル案
 1. 【200円のはずが210億円】韓国の取引所がビットコイン62万枚を配ってしまった結果 #猫ミーム #猫マニ

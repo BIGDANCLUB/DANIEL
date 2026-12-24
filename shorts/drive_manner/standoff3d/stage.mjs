@@ -42,7 +42,7 @@ export async function createSet({ actors = true } = {}) {
   // 大通りの4車線の車の流れを、横切る道の2車線に使う
   const cross = (c) => { if (Math.abs(c.z) > 3) c.z = 900; else c.z = Math.sign(c.z) * 1.55 }
   function pose(s) {
-    const q = { ...S, seconds: 62 + s.t, adjustTraffic: cross }; q.van = { ...S.van, x: VAN.x, z: VAN.z, yaw: 0, brake: true, signal: 'off', phase: s.t }
+    const q = { ...S, seconds: 62 + s.t + (s.name === 'avenue' ? .8 : 0), adjustTraffic: cross }; q.van = { ...S.van, x: VAN.x, z: VAN.z, yaw: 0, brake: true, signal: 'off', phase: s.t }
     base.pose(q); base.sedan.visible = false; pane.visible = false; guide.visible = !!s.guide
     rig.window(s.wagonWindow ?? 1); rig.lights({ seconds: s.t, brake: true })
     for (const c of line) c.root.visible = !!s.queue

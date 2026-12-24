@@ -15,7 +15,7 @@ export function cameraFor(name, u) {
     case 'kSpace': return van([-.13, 1.53, -.28], [-.55, 1.02, 6.2], 50 - 3 * u, { hideK: true, radius: 9 })
     case 'tire': return lens([2.62, .52, 11.2], [2.05, .33, 9.0], 46 - 3 * u, { radius: 4 })
     case 'wall': return lens([2.45, 2.35, 11.6], [2.42, .35, 7.4], 50 - 3 * u, { radius: 5 })
-    case 'avenue': return lens([1.05, 3.5, 10.4], [.55, .35, -1.2], 50 - 2 * u, { radius: 14 })
+    case 'avenue': return lens([.55, 3.7, 9.6], [.35, .3, -1.6], 50 - 2 * u, { radius: 14 })
     case 'avenueLow': return lens([1.55, 1.5, 4.7], [.2, .95, -5], 66 - 3 * u, { radius: 12 })
     case 'space': return lens([-1.95, 3.9, 4.6], [-.75, .1, 10.9], 58 - 3 * u, { guide: true })
     case 'spaceTop': return top(-.25, 10.4, 12.5 - .8 * u, { guide: true })

@@ -65,10 +65,10 @@
   "file": "lines/06_kanamori.wav",
   "text": "そっち入れって！通れねぇよ！",
   "start": 9.67,
-  "end": 12.43,
+  "end": 12.29,
   "trim10ms": [
    0,
-   276
+   262
   ]
  },
  {
@@ -76,8 +76,8 @@
   "who": "kirara",
   "file": "lines/07_kirara.wav",
   "text": "慣れてないから、無理",
-  "start": 12.25,
-  "end": 13.4,
+  "start": 12.11,
+  "end": 13.26,
   "trim10ms": [
    0,
    115
@@ -88,8 +88,8 @@
   "who": "kirara",
   "file": "lines/08_kirara.wav",
   "text": "あんたが下がってくんない？",
-  "start": 13.49,
-  "end": 14.87,
+  "start": 13.35,
+  "end": 14.73,
   "trim10ms": [
    0,
    138
@@ -100,8 +100,8 @@
   "who": "kanamori",
   "file": "lines/09_kanamori.wav",
   "text": "下がれねぇよ！後ろ交差点だぞ！",
-  "start": 14.96,
-  "end": 17.41,
+  "start": 14.82,
+  "end": 17.27,
   "trim10ms": [
    0,
    245
@@ -112,8 +112,8 @@
   "who": "kanamori",
   "file": "lines/10_kanamori.wav",
   "text": "バックしてよけりゃ、通れんだろ！",
-  "start": 17.5,
-  "end": 19.71,
+  "start": 17.36,
+  "end": 19.57,
   "trim10ms": [
    0,
    221
@@ -124,8 +124,8 @@
   "who": "kanamori",
   "file": "lines/11_kanamori.wav",
   "text": "だから、下がれって！",
-  "start": 19.8,
-  "end": 21.56,
+  "start": 19.66,
+  "end": 21.42,
   "trim10ms": [
    0,
    176
@@ -136,8 +136,8 @@
   "who": "kirara",
   "file": "lines/12_kirara.wav",
   "text": "慣れてないから無理。下がって？",
-  "start": 21.36,
-  "end": 23.34,
+  "start": 21.22,
+  "end": 23.2,
   "trim10ms": [
    0,
    198
@@ -148,8 +148,8 @@
   "who": "kanamori",
   "file": "lines/13_kanamori.wav",
   "text": "バカ！交差点にどうバックすんだよ！",
-  "start": 23.43,
-  "end": 25.88,
+  "start": 23.29,
+  "end": 25.74,
   "trim10ms": [
    0,
    245
@@ -160,8 +160,8 @@
   "who": "kanamori",
   "file": "lines/14_kanamori.wav",
   "text": "そっち、なんにもねぇだろ！",
-  "start": 25.97,
-  "end": 27.78,
+  "start": 25.83,
+  "end": 27.64,
   "trim10ms": [
    0,
    181
@@ -172,8 +172,8 @@
   "who": "kirara",
   "file": "lines/15_kirara.wav",
   "text": "後ろ、見えないから無理",
-  "start": 27.87,
-  "end": 30.03,
+  "start": 27.73,
+  "end": 29.89,
   "trim10ms": [
    0,
    216
@@ -184,8 +184,8 @@
   "who": "kanamori",
   "file": "lines/16_kanamori.wav",
   "text": "スモーク貼ってっからだろ！",
-  "start": 29.83,
-  "end": 31.6,
+  "start": 29.69,
+  "end": 31.46,
   "trim10ms": [
    0,
    177
@@ -196,8 +196,8 @@
   "who": "kanamori",
   "file": "lines/17_kanamori.wav",
   "text": "見えねぇ車で、公道出てくんな！",
-  "start": 31.69,
-  "end": 34.25,
+  "start": 31.55,
+  "end": 34.11,
   "trim10ms": [
    0,
    256
@@ -208,8 +208,8 @@
   "who": "kirara",
   "file": "lines/18_kirara.wav",
   "text": "は？なんで私が怒られんの？",
-  "start": 34.6,
-  "end": 36.36,
+  "start": 34.46,
+  "end": 36.22,
   "trim10ms": [
    0,
    176
@@ -220,8 +220,8 @@
   "who": "kirara",
   "file": "lines/19_kirara.wav",
   "text": "あんたが下がんな！男なんだから！",
-  "start": 36.45,
-  "end": 38.53,
+  "start": 36.31,
+  "end": 38.39,
   "trim10ms": [
    0,
    208
@@ -232,8 +232,8 @@
   "who": "kanamori",
   "file": "lines/20_kanamori.wav",
   "text": "だから、後ろはねぇ！",
-  "start": 38.35,
-  "end": 39.96,
+  "start": 38.21,
+  "end": 39.82,
   "trim10ms": [
    0,
    161
@@ -244,8 +244,8 @@
   "who": "kanamori",
   "file": "lines/21_kanamori.wav",
   "text": "こっちに後ろはねぇんだよ！",
-  "start": 40.05,
-  "end": 42.51,
+  "start": 39.91,
+  "end": 42.37,
   "trim10ms": [
    0,
    246
@@ -256,8 +256,8 @@
   "who": "kanamori",
   "file": "lines/22_kanamori.wav",
   "text": "そこ入れば、みんなハッピー！",
-  "start": 42.6,
-  "end": 44.74,
+  "start": 42.46,
+  "end": 44.6,
   "trim10ms": [
    0,
    214
@@ -268,8 +268,8 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "はい、もう解決！…な？",
-  "start": 44.83,
-  "end": 46.63,
+  "start": 44.69,
+  "end": 46.49,
   "trim10ms": [
    0,
    180
@@ -280,8 +280,8 @@
   "who": "kirara",
   "file": "lines/24_kirara.wav",
   "text": "無理。",
-  "start": 47.18,
-  "end": 47.6,
+  "start": 47.04,
+  "end": 47.46,
   "trim10ms": [
    0,
    42
@@ -292,8 +292,8 @@
   "who": "kanamori",
   "file": "lines/25_kanamori.wav",
   "text": "なんでだよぉぉ！",
-  "start": 48.22,
-  "end": 49.98,
+  "start": 48.08,
+  "end": 49.84,
   "trim10ms": [
    0,
    176

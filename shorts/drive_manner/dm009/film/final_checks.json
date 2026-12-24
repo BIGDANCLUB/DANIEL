@@ -1,0 +1,15 @@
+{
+ "file": "/home/user/out/drive_manner/dm009_draft1.mp4",
+ "seconds": 50.8,
+ "cuts": 61,
+ "meanCut": 0.833,
+ "longestCut": 1.7,
+ "firstVoice": 0.2,
+ "maxCaptionGap": 0.59,
+ "longestCaption": 2.46,
+ "tail": 0.96,
+ "lufs": -14.0,
+ "peak": -3.1,
+ "silences": 0,
+ "MB": 88.6
+}

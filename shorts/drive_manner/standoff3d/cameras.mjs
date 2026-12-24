@@ -5,7 +5,7 @@ const lens = (eye, at, fov, x = {}) => ({ eye, at, fov, radius: 9, ...x }), van 
 export function cameraFor(name, u) {
   switch (name) {
     case 'nose': return top(-.1, 9.7, 15.5 - u)
-    case 'noseSide': return lens([-2.45, 1.75, 6.9 + .3 * u], [.95, .75, 10.6], 60)
+    case 'noseSide': return lens([-2.40, 1.75, 6.5 + .3 * u], [.62, .75, 10.6], 60)
     case 'over': return lens([-1.5, 5.0 - .3 * u, 3.0], [.1, .5, 12.0], 54)
     case 'kFront': return van([-.40, 1.492, .976], [-.438, 1.335, .24], 56 - 3 * u)
     case 'kIn': return van([.265, 1.476, .804], [-.438, 1.350, .24], 49 - 3 * u)

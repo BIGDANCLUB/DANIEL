@@ -1,4 +1,4 @@
-// DM-009 の舞台：2台がピッタリ寄ればすれ違える道（舗装5.1m）。金森は自分の左端までピッタリ、キララは真ん中から寄らない。金森の真後ろは十字路。
+// DM-009 の舞台：2台がピッタリ寄ればすれ違える道（舗装5.1m）。金森は自分の左端までピッタリ、キララはほぼ真ん中で、寄りきらない。金森の真後ろは十字路。
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createSet as lane } from '../oneway3d/stage.mjs'
@@ -6,7 +6,7 @@ import { finish, contact } from '../highway3d/studio.mjs'
 import { wagonRig } from '../wagon3d/rig.mjs'
 import { controls } from '../cars3d/rig.js'
 import { lamps } from '../merge3d/lights.mjs'
-export const VAN = { x: 1.30, z: 7.55 }, WAGON = { x: .12, z: 12.55 }, SIDE = -1.42       // SIDE＝キララが寄るべき位置
+export const VAN = { x: 1.30, z: 7.55 }, WAGON = { x: -.18, z: 12.55 }, SIDE = -1.42       // SIDE＝キララが寄るべき位置
 const load = async (p) => finish((await new GLTFLoader().loadAsync(new URL(p, import.meta.url).href)).scene)
 function paint(root) {
   const plane = (w, d, x, z, yaw, draw, px = 200, o = {}) => {
@@ -22,8 +22,8 @@ function paint(root) {
   // 図の印：キララが寄る場所と矢印（説明の画だけに出す）
   const guide = new T.Group(); guide.name = 'Guide'; root.add(guide)
   const flat = (w, d, x, z, draw) => { const m = plane(w, d, x, z, 0, draw, 160); m.material = new T.MeshBasicMaterial({ map: m.material.map, transparent: true, depthTest: false, toneMapped: false }); m.renderOrder = 50; m.receiveShadow = false; m.position.y = .05; guide.add(m) }
-  flat(1.86, 4.1, SIDE, WAGON.z, (g, w, h) => { g.fillStyle = 'rgba(255,214,0,.38)'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffe100'; g.lineWidth = 20; g.setLineDash([54, 30]); g.strokeRect(14, 14, w - 28, h - 28) })
-  flat(1.5, .95, -.45, WAGON.z - 3.05, (g, w, h) => { g.fillStyle = '#ffe100'; g.strokeStyle = '#1b1b1b'; g.lineWidth = 9; g.beginPath(); g.moveTo(8, h / 2); g.lineTo(w * .40, 10); g.lineTo(w * .40, h * .30); g.lineTo(w - 10, h * .30); g.lineTo(w - 10, h * .70); g.lineTo(w * .40, h * .70); g.lineTo(w * .40, h - 10); g.closePath(); g.fill(); g.stroke() })
+  const gap = WAGON.x - .80 + 2.36; flat(gap, 4.1, -2.36 + gap / 2, WAGON.z, (g, w, h) => { g.fillStyle = 'rgba(255,214,0,.38)'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffe100'; g.lineWidth = 20; g.setLineDash([54, 30]); g.strokeRect(14, 14, w - 28, h - 28) })
+  flat(1.3, .85, WAGON.x - .62, WAGON.z - 3.05, (g, w, h) => { g.fillStyle = '#ffe100'; g.strokeStyle = '#1b1b1b'; g.lineWidth = 9; g.beginPath(); g.moveTo(8, h / 2); g.lineTo(w * .40, 10); g.lineTo(w * .40, h * .30); g.lineTo(w - 10, h * .30); g.lineTo(w - 10, h * .70); g.lineTo(w * .40, h * .70); g.lineTo(w * .40, h - 10); g.closePath(); g.fill(); g.stroke() })
   return guide
 }
 function car(model, x, z, yaw, kind, color) {

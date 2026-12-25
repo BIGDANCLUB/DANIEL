@@ -15,8 +15,8 @@ def extra(n, t, u, p):
             p.txt("Alberts et al., 2004 (simulated venom)", 316, 42, F, 7, 900)
     if n == "nope":
         for x, k in ((202, "belt"), (540, "ice"), (878, "whiskey")):
-            if t >= when(10, k) - 0.02:
-                p.mark(x, 1040, 1, 92)
+            if t >= when(10, k) + 0.2:
+                p.mark(x, 1190, 1, 84)
     if n == "crowd":
         if t >= when(11, "seven") - 0.05:
             p.txt("7,000 to 8,000 bitten", 170, 92, F, 12, 960)

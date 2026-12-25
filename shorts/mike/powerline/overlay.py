@@ -19,7 +19,7 @@ def extra(n, t, u, p):
             p.txt("DOWN", 1010, 92, Y, 13, 400, 880)
     if n == "tires" and u > 0.05:
         if t < when(7, "metal") - 0.05:
-            p.txt("TIRES?", 300, 116, F, 14, 900)
+            p.txt("TIRES?", 300, 116, F, 14, 700, 470)
             p.mark(860, 300, 1, 100)
         else:
             p.txt("METAL SHELL", 300, 116, G, 14, 900)

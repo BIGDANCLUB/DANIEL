@@ -780,7 +780,7 @@ def refuse(n):
     rock((0, 0.05, 0.28), (2.3, 1.1, 0.66), "a65f3f", 33, 0.05)
     lamp((-1.0, -1.6, 2.0), 36, "ffe0b4", 0.8, (0, 0, 0.7))
     z = 0.63
-    roots = [obj(None, (x, -0.05, z)) for x in (-0.44, 0.0, 0.44)]
+    roots = [obj(None, (x, -0.05, z)) for x in (-0.38, 0.0, 0.38)]
     leather = mat("4a2a18", 0.45, grain=30)
     b = pipe([((0.12 + 0.006 * k / 8) * cos(k * pi / 4), (0.12 + 0.006 * k / 8) * sin(k * pi / 4), 0.028) for k in range(17)], 0.012, "4a2a18", roots[0])
     v, fs = [], []
@@ -806,8 +806,10 @@ def refuse(n):
     def go(t, u, n):
         for o, k in zip(roots, ("belt", "ice", "whiskey")):
             f = clamp((t - when(10, k) + 0.12) / 0.2)
-            o.scale = (0.0001 + f * (1 + 0.25 * sin(pi * f)),) * 3
-        cam((0, -2.75 + 0.12 * u, 1.2), (0, 0, 0.8), 38, 0, 0.0008)
+            o.scale = (0.0001 + f * (1.2 + 0.25 * sin(pi * f)),) * 3
+        roots[0].rotation_euler = (rad(62), 0, rad(8))
+        roots[0].location.z = z + 0.13
+        cam((0, -2.35 + 0.06 * u, 1.12), (0, 0, 0.78), 38, 0, 0.0008)
 
     return go
 

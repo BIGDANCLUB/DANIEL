@@ -93,11 +93,11 @@ export async function createActors(base, car, ev, inside) {
       if (id === '3') { e.happy = 0; e.surprised = .55; hy -= .55 * E(c, .1, .35); hx -= .03 } if (id === '4') { e.happy = 0; e.relaxed = 0; e.troubled = .5; e.surprised = .3; hx -= .10; hy += .12 } if (id === '5') { e.happy = .7; hy -= .45 }
     } else {
       if (M.parent !== base.root) base.root.add(M); eb('hips') && 0; for (const s0 of [1, -1]) eb((s0 > 0 ? 'left' : 'right') + 'UpperArm').rotation.z -= s0 * 1.27; let x = -1.72, z = 3.1, yaw = -PI / 2
-      if (id === '14') { const p = E(c, .30, 1); x = -1.72 + .5 * p; z = 3.1 + 2.6 * p; yaw = -PI / 2 + 2.0 * E(c, .22, .42); swing(eb, t * 8.5, E(c, .3, .45)); hy -= .9 * E(c, .3, .45) }
+      if (id === '14' && name !== 'eClose') { const p = E(c, .30, 1); x = -1.72 + .5 * p; z = 3.1 + 2.6 * p; yaw = -PI / 2 + 2.0 * E(c, .22, .42); swing(eb, t * 8.5, E(c, .3, .45)); hy -= .9 * E(c, .3, .45) }
       if (id === '18') { x = SHOP.x - 4.9; z = .15; yaw = .08 } if (id === '19') { x = SHOP.x + 5.3; z = -.55; yaw = name === 'eGift' ? -.45 : .1 } if (id === '5') { x = 1.75; z = .62; yaw = -PI / 2 - .5 }
       M.position.set(x, .004, z); M.rotation.set(0, yaw, 0); M.updateMatrixWorld(true); const hand = (sd, d, pole, dir, th, bend = .3, pt) => reach(M, M, sd, d, pole, dir, th, bend, pt)
       if (id === '10') { e.happy = .8; hand('right', [-.22, 1.24, .30], [-1, -1, -.2], [.1, .9, .4], [.5, 0, -1], .1); hx += .10 * pulse(c, .5, .95) } if (id === '12') { e.happy = .5; hand('right', [-.24, 1.08, .36], [-1, -1, -.2], [-.05, -.72, .7], [-.1, .7, .7], .8, true); hx += .16 * pulse(c, .05, .5) }
-      if (id === '14') { e.happy = 1; hand('right', [-.34, 1.50, .16], [-1, -.8, -.1], [-.18 + .35 * sin(t * 12), 1, .1], [1, .1, -.1], .06) }
+      if (id === '14') e.happy = .9; if (id === '14' && name !== 'eClose') { hand('right', [-.34, 1.50, .16], [-1, -.8, -.1], [-.18 + .35 * sin(t * 12), 1, .1], [1, .1, -.1], .06) }
       if (id === '18') { const l = pulse(c, .02, .34, .14); e.happy = 1; e.smilingEyes = .6; hx += .08 * l; hand('right', [-.10, 1.30 + .03 * l, .27], [-1, -1, -.2], [.62, .3, .5], [-.1, 1, 0], .9); ice.position.set(-.025, 1.36 + .03 * l, .325); ice.rotation.set(-.15 * l, 0, .08) }
       if (id === '19') { e.happy = .9; hy += .35 * sin(c * 7); for (const [sd, m] of [['left', 1], ['right', -1]]) hand(sd, [.15 * m, 1.12, .30], [m, -1, -.2], [-.2 * m, .1, 1], [0, 1, 0], .45); box.position.set(0, 1.155, .40); box.rotation.set(-.35, .1 * sin(t * 3), 0) }
       if (id === '9') { e.happy = 0; e.surprised = .35 } if (id === '11' || id === '13') e.happy = .7

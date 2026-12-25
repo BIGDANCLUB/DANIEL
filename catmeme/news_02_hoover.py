@@ -21,7 +21,7 @@ import news_01_bitcoin as M
 from dopa import cat, renda
 from kaisetsu import K, card
 from news_01_bitcoin import C, CONAN, HUH, IMG, PARIN, _panel, _put, bg, duo, fact, pop, solo, trio
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 MEET, OFFICE, SHOP, HOME = bg("", "bg78_agency_office"), bg("", "bg25_office_desk"), bg("", "bg20_counter"), bg("", "bg02_room")
 DESK_, NEGO, AIR, COURT = bg("", "bg66_hotel_price"), bg("", "bg30_negotiation_room"), bg("", "bg45_airport_arrival"), bg("", "bg105_courtroom")
@@ -80,10 +80,12 @@ def count():
 AD, TKE, TKU, BR, CN = ad(), tickets("アメリカ行き"), tickets("アメリカ行き"), bars(), count()
 
 
-def sheet(name, se, dur=6.0):
-    """ひと目で分かる資料を画面いっぱいに出す（make_news_sheets.py で作った絵。なければ入れない）"""
+def sheet(name, bg_, lr, se, dur=4.8):
+    """猫の形の手書きメモ（make_news_sheets.py で作った絵）を、画面のまん中に小さめに出す。猫は両はしに。なければ入れない（12/25 ユーザー指定：小道具）"""
     f = os.path.join(N.D.HERE, "parts", "news", name + ".png")
-    return K(f, [], None, "", se, (), dur) if os.path.exists(f) else None
+    if not os.path.exists(f):
+        return None
+    return K(bg_, [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)], None, "", se, (), dur, pic=Image.open(f).convert("RGBA"), photo=True)
 
 
 def pace(b, k0):
@@ -121,8 +123,8 @@ def cuts():
     music(MAIN)
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "イギリスの\n[[家電メーカー]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.4, place="1992年夏・イギリス フーバー", note=IMG, pic=GBF, bubble=True),
-        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\n1枚にまとめました", [(0, "page_turn_02", -6)], (), 2.2),
-        sheet("02_hoover/hoover_profile", [(0, "shine_kiraan_maou", -12, 1.5)], 6.5),
+        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\nメモにしました", [(0, "page_turn_02", -6)], (), 2.2),
+        sheet("02_hoover/memo_hoover", MEET, of(PEEK, SMUG), [(0, "peta", -6)]),
         duo(MEET, of(PEEK, SMUG), 1, "イギリスでは掃除機と\n言えばうちだ", [(0, "hero_pose", -12, 1.2)], (), 2.2, "yellow"),
         duo(MEET, of(PEEK, SMUG), 1, "掃除機も洗濯機も\nもっと売りたい！", [(0, "pafu", -6)], (), 2.2),
         duo(MEET, of(PEEK, SMUG), 0, "いい案が\nあります", [(0, "idea_newtype_01", -8)], (), 1.5),
@@ -143,7 +145,7 @@ def cuts():
         trio(MEET, (TA, PEEK), (DE, CALC), (FV, SMUG), 1, "1人申し込むと\n約[[500ポンド]]の赤字です", [(0, "price_display", -8)], {"flash"}, 2.4),
         trio(MEET, (TA, PEEK), (DE, CALC), (FV, SMUG), 2, "申し込むのは\n何人の予定だ？", [(0, "button_39", -8)], (), 1.8),
         trio(MEET, (TA, PEEK), (DE, CALC), (FV, SMUG), 0, "ほんの少しの\nはずです", [(0, "eat_taberu_01", -8)], (), 1.6),
-        sheet("02_hoover/hoover_math", [(0, "pinpoon_note", -10)], 6.0),
+        sheet("02_hoover/memo_math", MEET, of(PEEK, SMUG), [(0, "card_place", -5)]),
         duo(MEET, of(PEEK, SMUG), 1, "なら大丈夫だ。\n人間は面倒くさがりだ", [(0, "whoosh_shu", -8)], (), 1.9),
         card("※人間、タダには\n本気を出します", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.6),
     ]
@@ -246,7 +248,7 @@ def cuts():
     music(END, 0.78)
     b += [
         card("まとめ", [(0.0, "hyoshigi_02", -8)], 1.2, "yellow", {"big"}),
-        sheet("02_hoover/hoover_timeline", [(0, "page_turn_02", -6)], 6.5),
+        sheet("02_hoover/memo_after", NEGO, us(), [(0, "card_flip", -6)]),
         K(None, [], None, "100ポンドの買い物に[[600ポンド]]の航空券をつけた", [(0, "button_09", -8)], (), 3.6,
           recap=trio(MEET, (TA, PEEK), (TK, TIC), (FV, SMUG), 1, "おまけの方が\n[[6倍]]高いです")),
         K(None, [], None, "申し込みは、見込みの[[約6倍]]の30万件以上", [(0, "pi", -9)], (), 3.5,

@@ -25,7 +25,7 @@ from dopa import cat, renda
 from kaisetsu import K, card
 from news_01_bitcoin import C, CONAN, HUH, IMG, PARIN, _panel, _put, bg, duo, fact, pop, solo, trio
 from news_02_hoover import pace
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 MEET, OFFICE, HOME, POST = bg("", "bg78_agency_office"), bg("", "bg01_us_ai_office"), bg("", "bg02_room"), bg("", "bg17_post_office")
 LOUNGE, ARMY, COURTOUT, COURT, STUDIO = bg("", "bg35_tower_lobby"), bg("", "bg05_meeting"), bg("", "bg104_supreme_court"), bg("", "bg105_courtroom"), bg("", "bg89_ad_studio")
@@ -75,10 +75,12 @@ TV2 = tv([("Tシャツ", "75点"), ("革ジャン", "1450点"), ("ハリアー�
 CK, BR = check(), bars()
 
 
-def sheet(name, se, dur=6.0):
-    """ひと目で分かる資料を画面いっぱいに出す（make_news_sheets.py で作った絵。なければ入れない）"""
+def sheet(name, bg_, lr, se, dur=4.8):
+    """猫の形の手書きメモ（make_news_sheets.py で作った絵）を、画面のまん中に小さめに出す。猫は両はしに。なければ入れない（12/25 ユーザー指定：小道具）"""
     f = os.path.join(N.D.HERE, "parts", "news", name + ".png")
-    return K(f, [], None, "", se, (), dur) if os.path.exists(f) else None
+    if not os.path.exists(f):
+        return None
+    return K(bg_, [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)], None, "", se, (), dur, pic=Image.open(f).convert("RGBA"), photo=True)
 
 
 def cuts():
@@ -108,8 +110,8 @@ def cuts():
     music(MAIN)
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "世界的な\n[[コーラの会社]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.3, place="1996年・アメリカ ペプシ", note=IMG, pic=USF, bubble=True),
-        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\n1枚にまとめました", [(0, "page_turn_02", -6)], (), 2.2),
-        sheet("03_pepsi/pepsi_profile", [(0, "shine_kiraan_maou", -12, 1.5)], 6.5),
+        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\nメモにしました", [(0, "page_turn_02", -6)], (), 2.2),
+        sheet("03_pepsi/memo_pepsi", MEET, of(PEEK, SMUG), [(0, "peta", -6)]),
         duo(MEET, of(PEEK, SMUG), 1, "ライバルのコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], (), 2.0),
         duo(MEET, of(PEEK, SMUG), 1, "飲んでポイントを集めると\n景品がもらえるぞ！", [(0, "pafu", -6)], (), 2.5, "yellow"),
         duo(MEET, of(PEEK, SMUG), 0, "Tシャツが[[75点]]、\n革ジャンが[[1450点]]です", [(0, "coin_chariin", -8)], (), 2.5),
@@ -141,7 +143,7 @@ def cuts():
         duo(HOME, hm(RICH, THINK), 0, "[[約70万ドル]]で\n戦闘機が買える", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 2.0),
         duo(HOME, hm(RICH, THINK), 1, "戦闘機の値段は？", [(0, "kaan", -8)], (), 1.4),
         duo(HOME, hm(RICH, THINK), 0, "調べておいた。\nこれがハリアーだ", [(0, "page_turn_01", -6)], (), 2.0),
-        sheet("03_pepsi/harrier", [(0, "anime_yugioh_kankon", -12, 1.5)], 6.5),
+        sheet("03_pepsi/memo_harrier", HOME, hm(RICH, THINK), [(0, "card_place", -5)]),
         duo(HOME, hm(RICH, THINK), 0, "約[[2300万ドル]]以上", [(0, "taiko_don", -6)], (), 1.6),
         K(HOME, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 4.0, pic=BR),
         duo(HOME, hm(RICH, THINK), 1, "日本円だと 約7600万円で\n約[[25億円]]の戦闘機だ", [(0, "pinpoon_note", -8)], (), 2.9, pic=JPF, bubble=True),
@@ -228,7 +230,7 @@ def cuts():
     music(END, 0.78)
     b += [
         card("まとめ", [(0.0, "hyoshigi_01", -8)], 1.2, "yellow", {"big"}),
-        sheet("03_pepsi/pepsi_timeline", [(0, "page_turn_02", -6)], 6.5),
+        sheet("03_pepsi/memo_after", MEET, of(PEEK, SMUG), [(0, "card_flip", -6)]),
         K(None, [], None, "CMに「戦闘機 [[700万ポイント]]」と出した", [(0, "button_39", -8)], (), 3.4,
           recap=trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 0, "集める人は\n[[絶対いません]]")),
         K(None, [], None, "ポイントは買えたので、[[約70万ドル]]で注文が来た", [(0, "click_tap_select_button", -8)], (), 3.6,

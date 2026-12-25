@@ -242,7 +242,7 @@ class Vest(Fit):
         for _ in range(3):
             ring = [(ring[k - 1] + ring[k] * 2 + ring[(k + 1) % n_]) / 4 + (ring[k] - V((0, B["Spine2"].y, z))) * 0.01 for k in range(n_)]
         v = [p + V((0, 0, h)) for p in ring for h in (-0.017, 0.017)]
-        smooth_(mesh((0, 0, 0), v, [(2 * k, 2 * k + 1, (2 * k + 3) % (2 * n_), (2 * k + 2) % (2 * n_)) for k in range(n_)], mat("22282e", 0.6), self.chest))
+        self.strap = smooth_(mesh((0, 0, 0), v, [(2 * k, 2 * k + 1, (2 * k + 3) % (2 * n_), (2 * k + 2) % (2 * n_)) for k in range(n_)], mat("22282e", 0.6), self.chest))
         box(ring[0] + V((0, -0.01, 0)), (0.062, 0.02, 0.045), mat("15191d", 0.35), 0.006, self.chest)
         self.tabs = {}
         for s_, i in sides:

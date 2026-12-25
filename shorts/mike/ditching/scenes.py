@@ -59,13 +59,14 @@ def claw(r, t, i, s, k=1.0, z=2.09):
     contact(r, s, p, joint(r, s + "Arm") + V((i * 0.5, -0.1, -0.12)), V((i * 0.25, -1, 0.12)), V((0, 0, 1)), 14)
 
 
-def pull(r, v, s, k, i=None):
+def pull(r, v, s, k, drop=0.11, out=0.0):
     """Hand on the red tab; k draws it down and away."""
     i = {"Left": 1, "Right": -1}[s]
     o = v.tabs[s]
     if "z0" not in o:
         o["z0"] = o.location.z
-    o.location.z = o["z0"] - 0.11 * k
+    o.location.z = o["z0"] - drop * k
+    o.location.y -= out * k  # fill() has just reset it
     p = v.tab(s) + to(r, (0, -0.01, 0))
     contact(r, s, p, at(r, (i * 0.62, 0.02, 1.02)), to(r, (-i * 0.75, 0.12, -0.45)), to(r, (0, 1, 0.05)), 62)
 
@@ -159,6 +160,11 @@ def snooze(n):
     y0, y1 = cabin(range(0, 6), power=0.95 if n == "sleep" else 0.7, bins_open=((1, 0),) if n == "bag" else ())
     r, lids, v = traveller(n != "sleep")
     x = 0.48
+    if n == "tab":  # sitting folds the hem away: bring the tabs up where they show
+        for o in v.tabs.values():
+            o.location += V((0, -0.05, 0.13))
+    if n == "bag":
+        v.strap.hide_render = True
     if n == "sleep":
         w, wl, wv = attendant()
         q = Fit(r)
@@ -208,7 +214,7 @@ def snooze(n):
             face(r, t, Fear=0.8, OpenMouth=0.12 + 0.4 * k)
             shrug(r, Left=0.7 * k, Right=0.7 * k)
             v.fill(k + 0.06 * sin(pi * clamp((u - 0.5) * 3)) * k)
-            pull(r, v, "Right", smooth(t, when(5, "tab") - 0.15, when(5, "tab") + 0.2))
+            pull(r, v, "Right", smooth(t, when(5, "tab") - 0.15, when(5, "tab") + 0.2), 0.03, 0.1)
             contact(r, "Left", at(r, (0.3 + 0.1 * k, -0.22, 0.98 + 0.16 * k)), at(r, (0.62, 0.05, 0.95)), to(r, (0.1, -0.8, 0.55)), to(r, (0, -0.3, -1)), 14)
             cam((0.3 - 0.08 * u, -1.42 + 0.14 * u, 1.3), (x, 0, 1.12), 32, 1.5 * sin(t * 9), 0.004)
         else:
@@ -893,7 +899,7 @@ def threshold(n):
 
 def under_seat(n):
     """Hand on the yellow pouch under the seat."""
-    cabin(range(0, 5), power=0.9, skip={(0, 0.95), (0, 1.42)})
+    cabin(range(0, 5), power=0.9)
     lamp((0.2, -1.3, 1.0), 26, "ffe6c0", 0.5, (0.45, 0, 0.4))
     m, v = hero(False)
     pouch = obj(None, (0.44, -0.1, 0.27))
@@ -904,16 +910,16 @@ def under_seat(n):
 
     def go(t, u, n):
         k = smooth(u, 0.1, 0.6)
-        pouch.location = V((0.36, -0.36, 0.6)).lerp(V((0.2, -0.46, 0.98)), k)
+        pouch.location = V((0.48, -0.6, 0.56)).lerp(V((0.48, -0.44, 0.97)), k)
         pouch.rotation_euler = (rad(-20 * (1 - k)), 0, rad(8 * k))
-        body(m, (-0.02, 0.18, 0), 24 - 10 * k, 0.4 - 0.16 * k, 36 - 22 * k, 0, 0.17, 0.12, back=0.16 - 0.08 * k)
-        look(m, 18 - 14 * k, 0, 10 - 8 * k)
+        sit(m, (0.48, 0.02, 0), 0, 0.47, 44 - 40 * k, 0.21, 0.42)
+        look(m, 16 - 12 * k, 0, -4)
         face(m, t, Focus=0.5, Smile=0.2 * k)
         update()
         c = pouch.location
-        contact(m, "Right", c + V((-0.145, -0.05, 0.0)), joint(m, "RightArm") + V((-0.3, -0.35, -0.3)), V((0.55, -0.25, -0.5)), V((1, 0.1, 0.0)), 40)
+        contact(m, "Right", c + V((-0.145, -0.02, 0.0)), joint(m, "RightArm") + V((-0.3, -0.1, -0.35)), V((0.55, -0.25, -0.5)), V((1, 0.1, 0.0)), 40)
         contact(m, "Left", c + V((0.145, -0.02, 0.0)), joint(m, "LeftArm") + V((0.3, -0.1, -0.35)), V((-0.55, -0.4, -0.3)), V((-1, 0.1, 0.0)), 40)
-        cam((0.55 - 0.2 * u, -1.95, 1.12), (0.12, -0.1, 0.95 + 0.12 * k), 30, 0, 0.0015)
+        cam((0.18 + 0.12 * u, -1.95 + 0.1 * u, 1.24), (0.46, -0.1, 0.96 + 0.1 * k), 32, 0, 0.0015)
 
     return go
 

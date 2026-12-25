@@ -1,0 +1,292 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 1.61,
+  "art": "talk1",
+  "caption": "お、ここ空いてんじゃん！",
+  "highlight": "空いて",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 1.67,
+  "end": 4.13,
+  "art": "talk2",
+  "caption": "充電専用？／空いてんだから、いいだろ！",
+  "highlight": "充電専用？",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "3",
+  "start": 4.84,
+  "end": 7.04,
+  "art": "talk3",
+  "caption": "えっ、EVじゃない…",
+  "highlight": "EVじゃない",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "4",
+  "start": 7.1,
+  "end": 9.44,
+  "art": "talk4",
+  "caption": "こっちは、／あと3パーセントなのに",
+  "highlight": "3パーセント",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "5",
+  "start": 9.5,
+  "end": 10.81,
+  "art": "talk5",
+  "caption": "あ、ここなら届くな",
+  "highlight": "届く",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "7",
+  "start": 11.87,
+  "end": 13.2,
+  "art": "talk7",
+  "caption": "は！？なんだこれ！",
+  "highlight": "なんだこれ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 13.26,
+  "end": 15.56,
+  "art": "talk8",
+  "caption": "前も後ろも、／出られねぇじゃん！",
+  "highlight": "出られねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "9",
+  "start": 15.62,
+  "end": 17.29,
+  "art": "talk9",
+  "caption": "おい、どけよ！",
+  "highlight": "どけよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "10",
+  "start": 17.35,
+  "end": 19.66,
+  "art": "talk10",
+  "caption": "充電中なんで、／30分待ってください",
+  "highlight": "30分",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "11",
+  "start": 19.72,
+  "end": 22.18,
+  "art": "talk11",
+  "caption": "30分！？／カップ麺、10個作れんぞ！",
+  "highlight": "10個",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 22.24,
+  "end": 24.1,
+  "art": "talk12",
+  "caption": "ここ、／充電する場所なんで",
+  "highlight": "充電する場所",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "13",
+  "start": 24.16,
+  "end": 25.62,
+  "art": "talk13",
+  "caption": "…空いてたんだよ！",
+  "highlight": "空いてた",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 25.68,
+  "end": 27.06,
+  "art": "talk14",
+  "caption": "じゃ、メシ食ってきまーす",
+  "highlight": "メシ",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "15",
+  "start": 27.12,
+  "end": 28.68,
+  "art": "talk15",
+  "caption": "まだかよ…まだかよ…",
+  "highlight": "まだかよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 28.74,
+  "end": 30.94,
+  "art": "talk16",
+  "caption": "よっしゃ、終わった！",
+  "highlight": "終わった",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "17",
+  "start": 31.0,
+  "end": 32.11,
+  "art": "talk17",
+  "caption": "…あれ？戻ってこねぇ！",
+  "highlight": "戻ってこねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "18",
+  "start": 32.17,
+  "end": 34.63,
+  "art": "talk18",
+  "caption": "やっぱ、／ご当地ソフトだよなぁ",
+  "highlight": "ご当地ソフト",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "19",
+  "start": 34.73,
+  "end": 36.26,
+  "art": "talk19",
+  "caption": "お土産も、見ていこっと",
+  "highlight": "お土産",
+  "row": 0,
+  "who": "evman"
+ },
+ {
+  "n": "20",
+  "start": 36.32,
+  "end": 38.27,
+  "art": "talk20",
+  "caption": "充電、もう終わってんぞ！",
+  "highlight": "終わってんぞ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "21",
+  "start": 38.33,
+  "end": 39.94,
+  "art": "talk21",
+  "caption": "ゴルフ、始まっちまうよ！",
+  "highlight": "ゴルフ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "22",
+  "start": 40.0,
+  "end": 41.63,
+  "art": "talk22",
+  "caption": "終わったら、すぐどけろよ！",
+  "highlight": "すぐどけろ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 41.69,
+  "end": 43.74,
+  "art": "talk23",
+  "caption": "ここは、／充電する場所だぞ！",
+  "highlight": "充電する場所",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 43.8,
+  "end": 45.88,
+  "art": "talk24",
+  "caption": "ルールは守れよ、／ルールは！",
+  "highlight": "ルール",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "25",
+  "start": 45.94,
+  "end": 47.55,
+  "art": "talk25",
+  "caption": "みんなの場所だろ！",
+  "highlight": "みんな",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "26",
+  "start": 47.61,
+  "end": 49.1,
+  "art": "talk26",
+  "caption": "迷惑だろぉぉぉ！",
+  "highlight": "迷惑",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 28.79,
+  "end": 30.91,
+  "art": "note16",
+  "caption": "30分後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "17",
+  "start": 31.05,
+  "end": 32.08,
+  "art": "note17",
+  "caption": "40分経過",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "20",
+  "start": 36.37,
+  "end": 38.24,
+  "art": "note20",
+  "caption": "1時間経過",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "26",
+  "start": 48.5216,
+  "end": 49.98667,
+  "art": "result",
+  "caption": "あなたもです。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

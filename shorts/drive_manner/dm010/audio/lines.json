@@ -170,33 +170,33 @@
  {
   "n": "23",
   "who": "kanamori",
-  "text": "みんなの場所だろ！迷惑なんだよ！",
+  "text": "ここは、充電する場所だぞ！",
   "file": "lines/23_kanamori.wav",
-  "sec": 2.641,
+  "sec": 2.022,
   "take": "23_kanamori_y0"
  },
  {
   "n": "24",
-  "who": "minase",
-  "text": "あの…私も、充電待ちなんですけど",
-  "file": "lines/24_minase.wav",
-  "sec": 2.863,
-  "take": "24_minase_p0"
+  "who": "kanamori",
+  "text": "ルールは守れよ、ルールは！",
+  "file": "lines/24_kanamori.wav",
+  "sec": 2.051,
+  "take": "24_kanamori_y0"
  },
  {
   "n": "25",
-  "who": "minase",
-  "text": "2台とも、迷惑です",
-  "file": "lines/25_minase.wav",
-  "sec": 1.757,
-  "take": "25_minase_p3"
+  "who": "kanamori",
+  "text": "みんなの場所だろ！",
+  "file": "lines/25_kanamori.wav",
+  "sec": 1.575,
+  "take": "25_kanamori_y1"
  },
  {
   "n": "26",
   "who": "kanamori",
-  "text": "お、俺もかよぉぉ！",
+  "text": "迷惑だろぉぉぉ！",
   "file": "lines/26_kanamori.wav",
-  "sec": 2.04,
-  "take": "26_kanamori_y1"
+  "sec": 1.458,
+  "take": "26_kanamori_y2"
  }
 ]

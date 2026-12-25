@@ -1,0 +1,16 @@
+{
+  "bytes": 12659880,
+  "triangles": 74706,
+  "vertices": 75586,
+  "primitives": 29,
+  "materials": 19,
+  "textures": 14,
+  "byNode": {
+    "Ground": 44388,
+    "Rear": 15170,
+    "Stops": 5616,
+    "Building": 8540,
+    "Hills": 336,
+    "Lamps": 656
+  }
+}

@@ -87,14 +87,26 @@
   },
   {
    "who": "kanamori",
-   "say": "みんなの場所だろ！迷惑なんだよ！",
-   "tone": "自分のことは棚に上げて、えらそうに正論を叫ぶ",
+   "say": "ここは、充電する場所だぞ！",
+   "tone": "えらそうにどなる",
    "out": "takes/23_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "お、おれもかよーっ！",
-   "tone": "うろたえて、情けない叫び声で",
+   "say": "ルールは守れよ、ルールは！",
+   "tone": "えらそうに説教",
+   "out": "takes/24_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "みんなの場所だろ！",
+   "tone": "どなる",
+   "out": "takes/25_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "めいわくだろーーっ！",
+   "tone": "空に向かって絶叫",
    "out": "takes/26_kanamori.wav"
   }
  ]

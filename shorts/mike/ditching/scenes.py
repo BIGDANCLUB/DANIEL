@@ -96,15 +96,15 @@ def rising(n):
             bub(t, z)
             k = smooth(u, 0.36, 0.62)
             lids.value = -0.8
-            body(r, (0, 0.8 - 0.1 * u, 0.06 * k), 2 + 5 * sin(t * 11), 0.05, 4, 6 * sin(t * 9))
-            look(r, 16 - 22 * k, 5 * sin(t * 14), 6 * sin(t * 9))
+            body(r, (0, 0.8 - 0.1 * u, 0.06 * k), 2 + 11 * sin(t * 13), 0.05 + 0.05 * abs(sin(t * 8)), 4 + 5 * sin(t * 10), 13 * sin(t * 13 + 0.6))
+            look(r, 16 - 24 * k, 9 * sin(t * 16), 26 * sin(t * 14))
             face(r, t, Fear=1, OpenMouth=0.3 + 0.35 * k, Focus=0.2)
             shrug(r, Left=0.3 + 0.5 * k, Right=0.3 + 0.5 * k)
             v.fill(k)
             pull(r, v, "Right", smooth(u, 0.16, 0.36))
             q = smooth(u, 0.1, 0.4)
-            contact(r, "Left", at(r, (0.36 + 0.12 * k, -0.4, 1.16 + 0.14 * k)), at(r, (0.7, 0.05, 1.0)), to(r, (0.3, -0.5, 0.8)), to(r, (0, -1, 0)), 12)
-            cam((0.12 - 0.16 * u, -1.85 + 0.22 * u, 1.42), (0, 0.8, 1.36), 27, -3 + 6 * u, 0.006)
+            contact(r, "Left", at(r, (0.46 + 0.1 * sin(t * 15), -0.3 - 0.1 * sin(t * 15 + 1.2), 1.24 + 0.27 * sin(t * 15 + 2.2))), at(r, (0.7, 0.05, 1.0)), to(r, (0.4, -0.5, 0.75)), to(r, (0, -1, 0)), 12)
+            cam((0.12 - 0.16 * u, -1.75 + 0.3 * u, 1.44), (0, 0.8, 1.38), 31, -4 + 8 * u, 0.014)
             return
         v.fill(1)
         bub(t)
@@ -113,7 +113,7 @@ def rising(n):
             rise = smooth(u, 0, 0.42) if n == "ceiling" else smooth(u, -0.3, 0.3)
             z = mix(1.2, top, rise)
             afloat(r, (0.03 * sin(t * 5), 1.05, z), 34 * rise + 4 * sin(t * 5), 4 * sin(t * 6), 5 * sin(t * 4), t, 1.0)
-            look(r, -6 + 7 * sin(t * 8), 8 * sin(t * 7), 14 * sin(t * 6))
+            look(r, -6 + 9 * sin(t * 11), 11 * sin(t * 12), 24 * sin(t * 10))
             lids.value = -0.8
             face(r, t, Fear=1, OpenMouth=0.12, Pain=0.3)
             update()

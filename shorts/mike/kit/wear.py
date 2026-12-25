@@ -154,3 +154,22 @@ def swell(r, side, k):
     r.pose.bones[side + "Hand"].scale = (1 + 0.36 * k, 1 + 0.06 * k, 1 + 0.5 * k)
     for f in ("Index", "Middle", "Ring", "Pinky", "Thumb"):
         r.pose.bones[side + "Hand" + f + "1"].scale = (1 + 0.16 * k, 1, 1 + 0.16 * k)
+
+
+def tuck_boots(r, z0=0.115, keep=0.72):
+    """Narrow boot shafts hidden inside trousers so they never poke through the cloth."""
+    for o in r.children:
+        if o.type != "MESH" or (o.get("part") or "").split(".")[0] != "Lace up":
+            continue
+        o.data = o.data.copy()
+        M = o.matrix_world
+        inv = M.inverted()
+        w = [r.matrix_world.inverted() @ (M @ v.co) for v in o.data.vertices]
+        hi = [p for p in w if p.z > z0]
+        if not hi:
+            continue
+        cx, cy = (sum(p[i] for p in hi) / len(hi) for i in (0, 1))
+        for v, p in zip(o.data.vertices, w):
+            k = min(1, max(0, (p.z - z0) / 0.03))
+            q = 1 - (1 - keep) * k
+            v.co = inv @ (r.matrix_world @ V((cx + (p.x - cx) * q, cy + (p.y - cy) * q, p.z)))

@@ -25,7 +25,7 @@ def shoot(i, k):
         encode(n, KEYS[n], P / n, cut)
         print("CUT", n, flush=True)
         # Finished cuts are lossless enough to keep; raw frames go only when space runs short.
-        if shutil.disk_usage(P).free < 1.6e9:
+        if shutil.disk_usage(P).free < 1.6e9 and n not in ("porch", "react", "chase", "catch", "hug"):
             shutil.rmtree(P / n)
 
 

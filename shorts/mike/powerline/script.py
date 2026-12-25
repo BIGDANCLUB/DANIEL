@@ -12,6 +12,8 @@ sys.path.insert(0, str(HERE))
 for i, d in enumerate((HERE.parent / "kit", HERE.parent / "elevator", BUS), 1):  # episode, then shared helpers
     if str(d) not in sys.path:
         sys.path.insert(i, str(d))
+import closing
+
 ROOT = HERE.parents[2]
 W = ROOT / "_work/mike/powerline"
 W.mkdir(exist_ok=True, parents=True)
@@ -24,52 +26,45 @@ def words(t):
 
 
 # Seconds of silence after each paragraph. The long one carries the wordless reunion.
-GAPS = [0.22, 0.26, 0.38, 0.14, 0.8, 0.32, 0.2, 0.26, 0.2, 0.26, 0.2, 3.75, 1.9]
+GAPS = [0.22, 0.26, 0.38, 0.14, 0.8, 0.32, 0.22, 0.24, 0.24, 0.22, 3.75, 1.9]
 
 # shot, paragraph, first word(s)
 CUTS = [
-    ("panic", 1, "if"),
-    ("claw", 1, "out"),
-    ("leap", 1, "want"),
-    ("speed", 2, "with"),
-    ("roo", 3, "the"),
-    ("office", 4, "late"),
-    ("snap", 4, "then"),
-    ("flicker", 4, "the lights"),
-    ("drop", 4, "and the car"),
-    ("mash", 5, "he hammers"),
-    ("wait", 5, "so he"),
-    ("bite", 5, "the brakes"),
-    ("slam", 5, "he slams"),
-    ("hang", 5, "now the"),
-    ("pry", 5, "he pries"),
-    ("climb", 5, "and starts"),
-    ("slip", 5, "he slips"),
-    ("pit", 5, "and under"),
-    ("glasses", 5, "he never"),
+    ("out", 1, "if"),
+    ("jolt", 1, "falls"),
+    ("down", 1, "want"),
+    ("rings", 2, "the ground"),
+    ("legs", 2, "one step"),
+    ("flamingo", 3, "the"),
+    ("pole", 4, "stormy"),
+    ("drop", 4, "and a power"),
+    ("listen", 5, "he waits"),
+    ("open", 5, "he opens"),
+    ("foot", 5, "and puts"),
+    ("wire", 5, "now he"),
+    ("neighbor", 5, "a neighbor"),
+    ("close", 5, "one step"),
+    ("glasses", 5, "they never"),
     ("hero", 6, "but"),
-    ("calm", 7, "first"),
-    ("cables", 7, "most"),
-    ("down", 8, "still"),
-    ("flat", 8, "flat"),
-    ("cover", 8, "arms"),
-    ("odds", 8, "it's no"),
-    ("governor", 9, "up top"),
-    ("jaws", 9, "and steel"),
-    ("between", 10, "it stops"),
-    ("toll", 10, "in one"),
-    ("alone", 11, "so"),
-    ("alarm", 11, "he hits"),
-    ("phone", 11, "picks"),
-    ("back", 11, "and waits"),
-    ("dial", 11, "no answer"),
-    ("stay", 12, "then"),
-    ("rescue", 12, "until"),
-    ("porch", 13, "another day"),
-    ("react", 13, "another day"),
-    ("chase", 13, "another day"),
-    ("catch", 13, "another disaster"),
-    ("hug", 13, "always"),
+    ("stays", 7, "he stays"),
+    ("tires", 7, "it's not"),
+    ("shell", 7, "the current"),
+    ("call", 8, "he calls"),
+    ("yell", 8, "he yells"),
+    ("silent", 8, "and he treats"),
+    ("smoke", 9, "then"),
+    ("both", 9, "if he"),
+    ("cross", 9, "so he"),
+    ("jump", 9, "and jumps"),
+    ("land", 10, "he lands"),
+    ("shuffle", 10, "he shuffles"),
+    ("ruler", 10, "for at"),
+    ("crew", 11, "he stays"),
+    ("porch", 12, "another day"),
+    ("react", 12, "another day"),
+    ("chase", 12, "another day"),
+    ("catch", 12, "another disaster"),
+    ("hug", 12, "always"),
 ]
 
 
@@ -89,9 +84,8 @@ def load():
     END = DATA["duration"]
     starts = [when(p, k) for _, p, k in CUTS] + [END]
     starts[0] = 0
-    starts[-6] -= 3.2
-    starts[-4] -= 0.45
-    starts[-5] = starts[-4] - 1.5
+    starts[1], starts[2] = 1.15, 2.2  # quick cold open: two mistakes, then he is down
+    starts[-6:-1] = closing.starts(END)
     SHOTS = {n: (a, b) for (n, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0.2
 

@@ -768,7 +768,7 @@ def lines(f):
     f.mark, f.normal, f.axis = p, d, ax
     q, _, _ = f.spot("Left", ("ForeArm", "Hand"), 0.6, 0)
     M = Matrix((-ax, d.cross(-ax), d)).transposed()  # runs along the arm, read from the front
-    f.time = label("4:10", (0, 0, 0), 0.036, ink, f.root)
+    f.time = label("4:10", (0, 0, 0), 0.027, ink, f.root)
     f.time.location = q + d * 0.004
     f.time.rotation_euler = M.to_euler()
     f.time.data.extrude = 0.0006

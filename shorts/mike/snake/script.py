@@ -12,6 +12,8 @@ sys.path.insert(0, str(HERE))
 for i, d in enumerate((HERE.parent / "kit", HERE.parent / "elevator", BUS), 1):  # episode, then shared helpers
     if str(d) not in sys.path:
         sys.path.insert(i, str(d))
+import closing
+
 ROOT = HERE.parents[2]
 W = ROOT / "_work/mike/snake"
 W.mkdir(exist_ok=True, parents=True)
@@ -83,9 +85,7 @@ def load():
     starts = [when(p, k) for _, p, k in CUTS] + [END]
     starts[0] = 0
     starts[1], starts[2] = 1.15, 2.1  # quick cold open: two mistakes, then he is down
-    starts[-6] -= 3.2
-    starts[-4] -= 0.45
-    starts[-5] = starts[-4] - 1.5
+    starts[-6:-1] = closing.starts(END)
     SHOTS = {n: (a, b) for (n, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0.2
 

@@ -322,6 +322,9 @@ class Gear:
                 d = V((cos(a_), sin(a_), 0))
                 loop.append(self.ray(V((h.x + i * 0.012, h.y, h.z - 0.1 + 0.07 * i * cos(a_))), d, 0.3))
             self.ribbon(loop, 0.05, web, self.mount(s + "UpLeg"))
+        # Saddle webbing closes the gap the leg loops leave between the thighs.
+        h = B["LeftUpLeg"]
+        box((0, h.y, h.z - 0.115), (0.07, 0.13, 0.05), web, 0.012, self.pelvis)
         self.ribbon([self.front(x, z - 0.16) for x in np.linspace(-0.115, 0.115, 9)], 0.028, web, self.chest)
         p, n = self.front(0, z - 0.16)
         box(p + n * 0.012, (0.05, 0.014, 0.036), chrome(), 0.004, self.chest)

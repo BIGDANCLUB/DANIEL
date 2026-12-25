@@ -17,7 +17,10 @@ def shoot(i, k):
 
     plates.build = build
     P.mkdir(exist_ok=True)
-    for n in list(SHOTS)[i::k]:
+    names = [n for n in SHOTS if n not in closing.NAMES]
+    for n in names[i::k] + list(closing.NAMES)[i::k]:  # shared ending last
+        if n in closing.NAMES:
+            closing.adopt(KEYS, P)
         cut = P / f"{n}.mp4"
         if cut.exists():
             continue

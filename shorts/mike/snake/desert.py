@@ -117,6 +117,7 @@ def hiker(hat=True):
     dye(r, ["Complexion"], "dba27c", 7)
     dye(r, ["Hair roots", "Brows"], "6a4526")
     dye_hair(r, "7d5530")
+    tuck_boots(r)
     f = Fit(r)
     f.hat = None
     if hat:

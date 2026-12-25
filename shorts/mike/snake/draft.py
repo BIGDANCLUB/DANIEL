@@ -11,6 +11,7 @@ if __name__ == "__main__" and sys.argv[1] == "shoot":
 
     plates.build = build
     D.mkdir(exist_ok=True)
+    closing.preview(SHOTS, KEYS, D)
     i, k = map(int, sys.argv[2].split("/"))
     names = sys.argv[3:] or sorted(SHOTS, key=lambda n: -len(KEYS[n]))[i::k]
     for n in names:

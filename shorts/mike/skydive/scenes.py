@@ -2,6 +2,7 @@
 
 from script import *
 from sky import *
+from wear import tuck_boots
 from natural import Natural
 from scale import height, height_z
 
@@ -13,6 +14,7 @@ def jumper():
     r = cast("npc_a")
     dye(r, ["Outerwear", "Slacks"], "e0a81c")
     dye(r, ["Complexion"], TAN, 7)
+    tuck_boots(r)
     g = Gear(r)
     goggles(r, helmet="2f6fb5")
     d = altimeter(r)

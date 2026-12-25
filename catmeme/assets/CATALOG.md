@@ -116,3 +116,12 @@
 | film_phone_orange_white_cats.mp4 | 白い猫をスマホで撮る茶トラ（撮影・SNS・推し活） | TikTok保存・11/4 ユーザー追加 |  |
 | smug_squint_bicolor_cat.mp4 | 目を細めて横を見る白黒の猫（ジト目・あきれ・ドヤ・何か言いたげ） | TikTok保存・11/4 ユーザー追加 |  |
 | stare_aloha_gray_cat.mp4 | アロハシャツのグレーの猫（きょとん・休日・リゾート気分）。画質低め | TikTok保存・11/4 ユーザー追加 |  |
+| dance_orange_white_fullbody_cat.mp4 | 全身で大きく踊る茶白の猫（手足をふり上げる・大喜び・お祭り・勝った） | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| party_santa_led_glasses_cats.mp4 | サンタ帽と光るメガネの白い猫（途中から帽子の猫が2匹ふえ、最後は帽子だけ残る）。クリスマス・パーティー・浮かれる | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| fish_straw_hat_white_cat.mp4 | 麦わら帽子で釣りをする白い猫（待つ・かかった・引っぱる・大物をねらう） | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| slap_bow_kitten_drunk_orange_kitten.mp4 | リボンの白黒の子猫が、酒びんを抱えた茶トラの子猫をたたく（酔っぱらい・飲みすぎ・しかる・起こす） | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| clean_mopping_orange_cat.mp4 | モップで床をふく茶色の猫（掃除・後始末・雑用・しりぬぐい） | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| cook_wok_ladle_tabby_cat.mp4 | 大きな中華なべを持って手をふり回すキジトラ（料理・戦う・守る・おたまが飛ぶ） | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| dance_white_gray_spin_cat.mp4 | くるくる回って踊る白とグレーの猫（最初の1秒はアップ）。ごきげん・浮かれる | TikTok保存・12/25 ユーザー追加 | ⚠ |
+| loaf_brown_cat.mp4 | 香箱座りの茶色の猫（ぼーっと・じっと見る・動かない・聞き流す） | TikTok保存・12/25 ユーザー追加 | ⚠ |
+  12/25 の8本：最後のTikTokの画面は切り落とし、ロゴは消した。音は聞いて確認していないので、全部 ⚠（音を消して使う）にした。釣りざお・モップ・なべは tools/clean_tiktok_greenscreen.py の thin で残した

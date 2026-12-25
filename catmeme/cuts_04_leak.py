@@ -364,6 +364,10 @@ POOLS["papa"] += ["dance_happy_banana_cat", "walk_white_duck"]
 POOLS["react"] += ["smug_squint_bicolor_cat", "walk_approaching_orange_cat"]
 POOLS["calm"] += ["money_counting_cream_cat", "stare_aloha_gray_cat"]
 POOLS["papa"] += ["film_phone_orange_white_cats"]
+# 12/25 ユーザー追加の素材（TikTok保存→変換・最後のTikTok画面は切り落とし）
+POOLS["react"] += ["slap_bow_kitten_drunk_orange_kitten", "cook_wok_ladle_tabby_cat"]
+POOLS["calm"] += ["fish_straw_hat_white_cat", "clean_mopping_orange_cat", "loaf_brown_cat"]
+POOLS["papa"] += ["dance_orange_white_fullbody_cat", "dance_white_gray_spin_cat", "party_santa_led_glasses_cats"]
 FALLBACK = {"react": ["papa", "calm"], "calm": ["papa", "react"], "papa": ["calm", "react"], "hack": ["papa", "calm"]}
 
 

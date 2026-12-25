@@ -9,13 +9,13 @@
  "lines": [
   {
    "who": "kanamori",
-   "say": "お、ここあいてんじゃん！",
-   "tone": "ごきげん。ラッキーという感じで",
+   "say": "おっ！ここ、空いてんじゃん！",
+   "tone": "うれしそうに",
    "out": "takes/01_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "充電専用？あいてんだから、いいだろ！",
+   "say": "充電専用？空いてんだから、いいだろ！",
    "tone": "ばかにして",
    "out": "takes/02_kanamori.wav"
   },
@@ -33,14 +33,14 @@
   },
   {
    "who": "kanamori",
-   "say": "さんじゅっぷん！？カップ麺、じゅっこ作れんぞ！",
-   "tone": "声が裏返るほど驚いて、あきれて怒る",
+   "say": "30分！？カップ麺、10個作れんぞ！",
+   "tone": "驚いて、あきれて怒る",
    "out": "takes/11_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "あいてたんだよ！",
-   "tone": "ばつが悪そうに、低めのだみ声で言い返す",
+   "say": "空いてたんだよ！",
+   "tone": "むきになって言い返す",
    "out": "takes/13_kanamori.wav"
   },
   {
@@ -52,7 +52,7 @@
   {
    "who": "kanamori",
    "say": "よっしゃ、終わった！",
-   "tone": "喜んで、だみ声で",
+   "tone": "うれしそうに",
    "out": "takes/16_kanamori.wav"
   },
   {
@@ -88,7 +88,7 @@
   {
    "who": "kanamori",
    "say": "ルールは守れよ、ルールは！",
-   "tone": "えらそうに説教",
+   "tone": "えらそうに",
    "out": "takes/24_kanamori.wav"
   },
   {
@@ -126,6 +126,30 @@
    "say": "おーい！でてこーい！",
    "tone": "遠くの店に向かって大声で",
    "out": "takes/20b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "30分！？",
+   "tone": "驚いて",
+   "out": "takes/11a_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "カップ麺、10個作れるぞ！",
+   "tone": "あきれて怒る",
+   "out": "takes/11b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "充電専用？",
+   "tone": "ばかにして",
+   "out": "takes/02a_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "空いてんだから、いいだろ！",
+   "tone": "開き直って",
+   "out": "takes/02b_kanamori.wav"
   }
  ]
 }

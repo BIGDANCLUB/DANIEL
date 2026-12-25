@@ -51,7 +51,7 @@ def se(name, x, lv=.10, sec=None, pan=0, skip=0.):      # lv＝いちばん大�
 V0 = {l["n"]: l for l in lines}; st = lambda n: V0[n]["start"]; en = lambda n: V0[n]["end"]
 [step(at("2", "leave") + .10 + k * .47, .020) for k in range(2)]; [step(at("14", "eWalk") + .12 + k * .47, .020) for k in range(2)]
 # 数は1話で15回くらいまで（ユーザー「SEの頻度減らして」）。話の節目だけに入れる
-se("short_start_chirin", 0, .070, 1.0); se("pikon", at("2", "sign"), .085)
+se("pikon", at("2", "sign"), .085)
 se("spo", at("5", "port", .30) - .02, .080); se("power_up", at("6", "screen"), .080, 1.0)
 se("explosion_chudoon", at("7", "sStop"), .100, 1.35); se("chiin_01", at("10", "evEmpty"), .080, 1.2); se("quiz_den", at("11", "screen"), .095, .7); se("boing_fail", at("13", "sMid"), .070, .8)
 se("thinking_time", st("15"), .050, en("15") - st("15")); se("pinpoon_correct", at("16", "screen"), .070, .8); se("cuckoo_pappo", at("17", "shopView"), .070)

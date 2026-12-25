@@ -10,7 +10,7 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
-1|おここあいてんじゃん|空いて||arrive:58 kWin:42|0
+1|おっここあいてんじゃん|空いて||arrive:58 kWin:42|0
 2|じゅうでんせんようあいてんだからいいだろ|充電専用？|5|sign:27 kFront:29 bay:13 leave:31|0
 3|えっいいぶいじゃない|EVじゃない||evArrive:48 eWin:52|0
 4|こっちはあとさんぱあせんとなのに|3パーセント|5|meter:38 eFront:34 bay:28|0
@@ -21,7 +21,7 @@ CUES = """
 8|まえもうしろもでられねえじゃん|出られねぇ|6|block:48 sRage:52|0
 9|おいだれのくるまだよ|誰の車||sLook:58 over:42|0
 10|だれもいねえ|誰も||peek:64 evEmpty:36|0
-11|さんじゅっぷんかっぷめんじゅっこつくれんぞ|10個|5|screen:28 sClose:36 sMid:36|0
+11|さんじゅっぷんかっぷめんじゅっこつくれるぞ|10個|5|screen:28 sClose:36 sMid:36|0
 13|あいてたんだよ|空いてた||paint:34 sMid:36 sClose:30|0
 15|まだかよまだかよ|まだかよ||kIn:46 screen:54|0
 16|よっしゃおわった|終わった||screen:42 kFront:58|0

@@ -3,12 +3,12 @@
   "n": "1",
   "who": "kanamori",
   "file": "lines/01_kanamori.wav",
-  "text": "お、ここ空いてんじゃん！",
+  "text": "おっ！ここ空いてんじゃん！",
   "start": 0.2,
-  "end": 1.59,
+  "end": 1.87,
   "trim10ms": [
    0,
-   139
+   167
   ]
  },
  {
@@ -16,11 +16,11 @@
   "who": "kanamori",
   "file": "lines/02_kanamori.wav",
   "text": "充電専用？空いてんだから、いいだろ！",
-  "start": 1.68,
-  "end": 4.79,
+  "start": 1.96,
+  "end": 4.91,
   "trim10ms": [
    0,
-   311
+   295
   ]
  },
  {
@@ -28,11 +28,11 @@
   "who": "evman",
   "file": "lines/03_evman.wav",
   "text": "えっ、EVじゃない…",
-  "start": 4.88,
-  "end": 7.07,
+  "start": 5.0,
+  "end": 7.23,
   "trim10ms": [
    0,
-   219
+   223
   ]
  },
  {
@@ -40,11 +40,11 @@
   "who": "evman",
   "file": "lines/04_evman.wav",
   "text": "こっちは、あと3パーセントなのに",
-  "start": 7.16,
-  "end": 9.48,
+  "start": 7.32,
+  "end": 9.69,
   "trim10ms": [
    0,
-   232
+   237
   ]
  },
  {
@@ -52,11 +52,11 @@
   "who": "evman",
   "file": "lines/05_evman.wav",
   "text": "あ、ここなら届くな",
-  "start": 9.57,
-  "end": 10.87,
+  "start": 9.78,
+  "end": 11.1,
   "trim10ms": [
    0,
-   130
+   132
   ]
  },
  {
@@ -64,11 +64,11 @@
   "who": "evman",
   "file": "lines/14_evman.wav",
   "text": "じゃ、メシ食ってきまーす",
-  "start": 11.96,
-  "end": 13.33,
+  "start": 12.19,
+  "end": 13.58,
   "trim10ms": [
    0,
-   137
+   139
   ]
  },
  {
@@ -76,11 +76,11 @@
   "who": "kanamori",
   "file": "lines/07_kanamori.wav",
   "text": "は！？なんだこれ！",
-  "start": 13.42,
-  "end": 14.73,
+  "start": 13.67,
+  "end": 15.01,
   "trim10ms": [
    0,
-   131
+   134
   ]
  },
  {
@@ -88,11 +88,11 @@
   "who": "kanamori",
   "file": "lines/08_kanamori.wav",
   "text": "前も後ろも、出られねぇじゃん！",
-  "start": 14.82,
-  "end": 17.11,
+  "start": 15.1,
+  "end": 17.42,
   "trim10ms": [
    0,
-   229
+   232
   ]
  },
  {
@@ -100,11 +100,11 @@
   "who": "kanamori",
   "file": "lines/09_kanamori.wav",
   "text": "おい、誰の車だよ！？",
-  "start": 17.2,
-  "end": 18.69,
+  "start": 17.51,
+  "end": 19.03,
   "trim10ms": [
    0,
-   149
+   152
   ]
  },
  {
@@ -112,23 +112,23 @@
   "who": "kanamori",
   "file": "lines/10_kanamori.wav",
   "text": "…誰もいねぇ！",
-  "start": 18.78,
-  "end": 19.8,
+  "start": 19.12,
+  "end": 20.17,
   "trim10ms": [
    0,
-   102
+   105
   ]
  },
  {
   "n": "11",
   "who": "kanamori",
   "file": "lines/11_kanamori.wav",
-  "text": "30分！？カップ麺、10個作れんぞ！",
-  "start": 19.89,
-  "end": 22.33,
+  "text": "30分！？カップ麺、10個作れるぞ！",
+  "start": 20.26,
+  "end": 23.29,
   "trim10ms": [
    0,
-   244
+   303
   ]
  },
  {
@@ -136,11 +136,11 @@
   "who": "kanamori",
   "file": "lines/13_kanamori.wav",
   "text": "…空いてたんだよ！",
-  "start": 22.42,
-  "end": 23.87,
+  "start": 23.38,
+  "end": 24.62,
   "trim10ms": [
    0,
-   145
+   124
   ]
  },
  {
@@ -148,11 +148,11 @@
   "who": "kanamori",
   "file": "lines/15_kanamori.wav",
   "text": "まだかよ…まだかよ…",
-  "start": 23.96,
-  "end": 25.52,
+  "start": 24.71,
+  "end": 26.29,
   "trim10ms": [
    0,
-   156
+   158
   ]
  },
  {
@@ -160,11 +160,11 @@
   "who": "kanamori",
   "file": "lines/16_kanamori.wav",
   "text": "よっしゃ、終わった！",
-  "start": 25.61,
-  "end": 27.81,
+  "start": 26.38,
+  "end": 27.94,
   "trim10ms": [
    0,
-   220
+   156
   ]
  },
  {
@@ -172,11 +172,11 @@
   "who": "kanamori",
   "file": "lines/17_kanamori.wav",
   "text": "…あれ？戻ってこねぇ！",
-  "start": 27.9,
-  "end": 28.99,
+  "start": 28.03,
+  "end": 29.14,
   "trim10ms": [
    0,
-   109
+   111
   ]
  },
  {
@@ -184,11 +184,11 @@
   "who": "kanamori",
   "file": "lines/17b_kanamori.wav",
   "text": "どこ行ったんだよ！",
-  "start": 29.08,
-  "end": 30.18,
+  "start": 29.23,
+  "end": 30.36,
   "trim10ms": [
    0,
-   110
+   113
   ]
  },
  {
@@ -196,11 +196,11 @@
   "who": "evman",
   "file": "lines/18_evman.wav",
   "text": "やっぱ、ご当地ソフトだよなぁ",
-  "start": 30.27,
-  "end": 32.76,
+  "start": 30.45,
+  "end": 33.0,
   "trim10ms": [
    0,
-   249
+   255
   ]
  },
  {
@@ -208,11 +208,11 @@
   "who": "evman",
   "file": "lines/19_evman.wav",
   "text": "お土産も、見ていこっと",
-  "start": 32.85,
-  "end": 34.36,
+  "start": 33.09,
+  "end": 34.63,
   "trim10ms": [
    0,
-   151
+   154
   ]
  },
  {
@@ -220,11 +220,11 @@
   "who": "kanamori",
   "file": "lines/20_kanamori.wav",
   "text": "充電、もう終わってんぞ！",
-  "start": 34.45,
-  "end": 36.39,
+  "start": 34.72,
+  "end": 36.68,
   "trim10ms": [
    0,
-   194
+   196
   ]
  },
  {
@@ -232,11 +232,11 @@
   "who": "kanamori",
   "file": "lines/20b_kanamori.wav",
   "text": "おーい！出てこーい！",
-  "start": 36.48,
-  "end": 38.26,
+  "start": 36.77,
+  "end": 38.58,
   "trim10ms": [
    0,
-   178
+   181
   ]
  },
  {
@@ -244,11 +244,11 @@
   "who": "kanamori",
   "file": "lines/21_kanamori.wav",
   "text": "ゴルフ、始まっちまうよ！",
-  "start": 38.35,
-  "end": 39.94,
+  "start": 38.67,
+  "end": 40.29,
   "trim10ms": [
    0,
-   159
+   162
   ]
  },
  {
@@ -256,11 +256,11 @@
   "who": "kanamori",
   "file": "lines/22_kanamori.wav",
   "text": "終わったら、すぐどけろよ！",
-  "start": 40.03,
-  "end": 41.65,
+  "start": 40.38,
+  "end": 42.03,
   "trim10ms": [
    0,
-   162
+   165
   ]
  },
  {
@@ -268,11 +268,11 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "ここは、充電する場所だぞ！",
-  "start": 41.74,
-  "end": 43.78,
+  "start": 42.12,
+  "end": 44.19,
   "trim10ms": [
    0,
-   204
+   207
   ]
  },
  {
@@ -280,11 +280,11 @@
   "who": "kanamori",
   "file": "lines/24_kanamori.wav",
   "text": "ルールは守れよ、ルールは！",
-  "start": 43.87,
-  "end": 45.93,
+  "start": 44.28,
+  "end": 46.3,
   "trim10ms": [
    0,
-   206
+   202
   ]
  },
  {
@@ -292,11 +292,11 @@
   "who": "kanamori",
   "file": "lines/25_kanamori.wav",
   "text": "みんなの場所だろ！",
-  "start": 46.02,
-  "end": 47.59,
+  "start": 46.39,
+  "end": 48.0,
   "trim10ms": [
    0,
-   157
+   161
   ]
  },
  {
@@ -304,11 +304,11 @@
   "who": "kanamori",
   "file": "lines/26_kanamori.wav",
   "text": "迷惑だろぉぉぉ！",
-  "start": 47.68,
-  "end": 49.17,
+  "start": 48.09,
+  "end": 49.61,
   "trim10ms": [
    0,
-   149
+   152
   ]
  }
 ]

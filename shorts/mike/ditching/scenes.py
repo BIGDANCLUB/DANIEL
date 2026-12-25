@@ -981,9 +981,9 @@ def rafting(n):
                 contact(r, s, kn, at(r, (i * 0.6, 0, 0.9)), to(r, (-i * 0.12, -1, -0.02)), (0, 0, -1), 12)
         v.fill(1)
         if n == "raft":
-            # Swings the last leg in over the tube and settles by the others.
+            # Already over the tube: lowers himself in beside the others, boots inside the raft.
             k = smooth(u, 0.0, 0.5)
-            sit(m, (-0.42, mix(-0.62, -0.05, k), 0.12 + 0.22 * sin(pi * k) * (1 - k)), 14, 0.32 + 0.3 * (1 - k), 10 + 10 * (1 - k), fwd=0.44)
+            sit(m, (mix(-0.36, -0.42, k), mix(-0.24, -0.05, k), 0.12 + 0.1 * sin(pi * k) * (1 - k)), 14, 0.32 + 0.3 * (1 - k), 10 + 10 * (1 - k), fwd=0.44)
             look(m, 4, 0, 24 * k)
             face(m, t, Focus=0.4 * (1 - k), Smile=0.4 * k)
             update()

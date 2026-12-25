@@ -1,0 +1,41 @@
+{
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の保育園の駐車場。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。 指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  }
+ },
+ "lines": [
+  {
+   "who": "police",
+   "say": "また、あなたですか",
+   "tone": "げんなりして",
+   "out": "takes/12_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "えっ…まあ、それは…",
+   "tone": "言葉につまって、しどろもどろ",
+   "out": "takes/14_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "い、言いましたけど…",
+   "tone": "うろたえて、弱々しく",
+   "out": "takes/16_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "皆さん、停められなくて…",
+   "tone": "困りはてて、お願いするように",
+   "out": "takes/18_police.wav"
+  },
+  {
+   "who": "police",
+   "say": "せ、先生、どうします？",
+   "tone": "小声で、助けを求める",
+   "out": "takes/20_police.wav"
+  }
+ ]
+}

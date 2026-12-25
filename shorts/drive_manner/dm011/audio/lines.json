@@ -1,0 +1,134 @@
+[
+ {
+  "n": "01",
+  "who": "kirara",
+  "text": "は？停車も禁止！？",
+  "file": "lines/01_kirara.wav"
+ },
+ {
+  "n": "02",
+  "who": "teacher",
+  "text": "ご近所から、苦情が来まして…",
+  "file": "lines/02_teacher.wav"
+ },
+ {
+  "n": "03",
+  "who": "kirara",
+  "text": "じゃ、駐車場ならいいんでしょ？",
+  "file": "lines/03_kirara.wav"
+ },
+ {
+  "n": "04",
+  "who": "kirara",
+  "text": "でさぁ、聞いてよ〜！",
+  "file": "lines/04_kirara.wav"
+ },
+ {
+  "n": "05",
+  "who": "friend",
+  "text": "え〜！マジで〜！？",
+  "file": "lines/05_friend.wav"
+ },
+ {
+  "n": "06",
+  "who": "mama",
+  "text": "あれ？いっぱい…？",
+  "file": "lines/06_mama.wav"
+ },
+ {
+  "n": "07",
+  "who": "mama",
+  "text": "お迎え、間に合わない！",
+  "file": "lines/07_mama.wav"
+ },
+ {
+  "n": "09",
+  "who": "teacher",
+  "text": "あの、お迎えが済んだ方は…",
+  "file": "lines/09_teacher.wav"
+ },
+ {
+  "n": "10",
+  "who": "kirara",
+  "text": "今、いいとこなんだけど！",
+  "file": "lines/10_kirara.wav"
+ },
+ {
+  "n": "11",
+  "who": "teacher",
+  "text": "おまわりさん、助けてください…",
+  "file": "lines/11_teacher.wav"
+ },
+ {
+  "n": "12",
+  "who": "police",
+  "text": "また、あなたですか",
+  "file": "lines/12_police.wav"
+ },
+ {
+  "n": "13",
+  "who": "kirara",
+  "text": "は？駐車場に停めてるじゃん！",
+  "file": "lines/13_kirara.wav"
+ },
+ {
+  "n": "14",
+  "who": "police",
+  "text": "えっ…まあ、それは…",
+  "file": "lines/14_police.wav"
+ },
+ {
+  "n": "15",
+  "who": "kirara",
+  "text": "停めろって言ったの、あんたでしょ！",
+  "file": "lines/15_kirara.wav"
+ },
+ {
+  "n": "16",
+  "who": "police",
+  "text": "い、言いましたけど…",
+  "file": "lines/16_police.wav"
+ },
+ {
+  "n": "17",
+  "who": "kirara",
+  "text": "停めて、何が悪いの！？",
+  "file": "lines/17_kirara.wav"
+ },
+ {
+  "n": "18",
+  "who": "police",
+  "text": "皆さん、停められなくて…",
+  "file": "lines/18_police.wav"
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "text": "じゃあ、駐車場増やしなよ！",
+  "file": "lines/19_kirara.wav"
+ },
+ {
+  "n": "20",
+  "who": "police",
+  "text": "せ、先生、どうします？",
+  "file": "lines/20_police.wav"
+ },
+ {
+  "n": "21",
+  "who": "teacher",
+  "text": "えっ、私ですか！？",
+  "file": "lines/21_teacher.wav"
+ },
+ {
+  "n": "22",
+  "who": "kirara",
+  "text": "で、さっきの続きなんだけど〜",
+  "file": "lines/22_kirara.wav"
+ },
+ {
+  "n": "23",
+  "who": "mama",
+  "text": "もう、帰ってよぉぉ！",
+  "file": "lines/23_mama.wav"
+ }
+]

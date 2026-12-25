@@ -1,0 +1,161 @@
+{
+ "model": "gemini-2.5-pro-preview-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の保育園の駐車場。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。 指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "kirara": {
+   "gemini": "Zephyr",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  },
+  "teacher": {
+   "gemini": "Algieba",
+   "style": "# AUDIO PROFILE\n20代後半の日本人男性の保育士。やさしくて気が弱い。やわらかい声で、ていねいに、おどおど話す。アニメの脇役のように、困っている気持ちをはっきり声に出す。"
+  },
+  "mama": {
+   "gemini": "Kore",
+   "style": "# AUDIO PROFILE\n30代の日本人女性。仕事帰りのまじめなお母さん。いつもは落ち着いた声だが、今日はあせっている。アニメのように感情をはっきり。"
+  },
+  "friend": {
+   "gemini": "Aoede",
+   "style": "# AUDIO PROFILE\n20代後半の日本人女性。キララのママ友。ノリが軽く、声が大きく、大げさに笑う。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kirara",
+   "say": "は？停車も禁止！？",
+   "tone": "いらいらして、どなる",
+   "out": "takes/01_kirara_c.wav"
+  },
+  {
+   "who": "teacher",
+   "say": "ご近所から、苦情が来まして…",
+   "tone": "申し訳なさそうに、おどおど",
+   "out": "takes/02_teacher_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "じゃ、駐車場ならいいんでしょ？",
+   "tone": "いいことを思いついて、ふてぶてしく",
+   "out": "takes/03_kirara_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "でさぁ、聞いてよ〜！",
+   "tone": "ごきげんで、うわさ話を始める",
+   "out": "takes/04_kirara_c.wav"
+  },
+  {
+   "who": "friend",
+   "say": "え〜！マジで〜！？",
+   "tone": "大げさに驚いて笑う",
+   "out": "takes/05_friend_c.wav"
+  },
+  {
+   "who": "mama",
+   "say": "あれ？いっぱい…？",
+   "tone": "きょとんとして、困る",
+   "out": "takes/06_mama_c.wav"
+  },
+  {
+   "who": "mama",
+   "say": "お迎え、間に合わない！",
+   "tone": "あせって",
+   "out": "takes/07_mama_c.wav"
+  },
+  {
+   "who": "teacher",
+   "say": "あの、お迎えが済んだ方は…",
+   "tone": "おそるおそる、小さめに",
+   "out": "takes/09_teacher_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "今、いいとこなんだけど！",
+   "tone": "話をじゃまされて、ぴしゃりと",
+   "out": "takes/10_kirara_c.wav"
+  },
+  {
+   "who": "teacher",
+   "say": "おまわりさん、助けてください…",
+   "tone": "泣きそうに、すがるように",
+   "out": "takes/11_teacher_c.wav"
+  },
+  {
+   "who": "police",
+   "say": "また、あなたですか",
+   "tone": "げんなりして",
+   "out": "takes/12_police_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "は？駐車場に停めてるじゃん！",
+   "tone": "勝ちほこって、言い返す",
+   "out": "takes/13_kirara_c.wav"
+  },
+  {
+   "who": "police",
+   "say": "えっ…まあ、それは…",
+   "tone": "言葉につまって、しどろもどろ",
+   "out": "takes/14_police_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "停めろって言ったの、あんたでしょ！",
+   "tone": "指さして、まくしたてる",
+   "out": "takes/15_kirara_c.wav"
+  },
+  {
+   "who": "police",
+   "say": "い、言いましたけど…",
+   "tone": "うろたえて、弱々しく",
+   "out": "takes/16_police_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "停めて、何が悪いの！？",
+   "tone": "たたみかけて、どなる",
+   "out": "takes/17_kirara_c.wav"
+  },
+  {
+   "who": "police",
+   "say": "皆さん、停められなくて…",
+   "tone": "困りはてて、お願いするように",
+   "out": "takes/18_police_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "じゃあ、駐車場増やしなよ！",
+   "tone": "当然のように、逆ギレ",
+   "out": "takes/19_kirara_c.wav"
+  },
+  {
+   "who": "police",
+   "say": "せ、先生、どうします？",
+   "tone": "小声で、助けを求める",
+   "out": "takes/20_police_c.wav"
+  },
+  {
+   "who": "teacher",
+   "say": "えっ、私ですか！？",
+   "tone": "ぎょっとして、声が裏返る",
+   "out": "takes/21_teacher_c.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "で、さっきの続きなんだけど〜",
+   "tone": "何もなかったように、ごきげんで",
+   "out": "takes/22_kirara_c.wav"
+  },
+  {
+   "who": "mama",
+   "say": "もう、帰ってよぉぉ！",
+   "tone": "がまんの限界で、叫ぶ",
+   "out": "takes/23_mama_c.wav"
+  }
+ ]
+}

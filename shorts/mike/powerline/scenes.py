@@ -64,7 +64,7 @@ def first_step(n):
             car.open(k)
             s = smooth(u, 0.4, 0.78)
             step_out(r, s)
-            look(r, 14, 0, 10 * sin(t * 9))
+            look(r, 8, 8 * sin(t * 15), 34 * sin(t * 12))
             lids.value = -0.5
             on = u > 0.8
         elif n == "open":
@@ -99,6 +99,9 @@ def first_step(n):
                 contact(r, "Left", at(r, (0.42 + w, -0.26, 1.42 + w)), at(r, (0.75, 0.1, 1.2)), to(r, (0.4, -0.5, 0.75)), to(r, (0, -1, 0.1)), 4)
             else:
                 hang_arm(r, "Left", 1, 0.12, 0.42, 0.3, 24)
+                if n == "out":  # flapping while he scrambles
+                    w = sin(t * 17)
+                    contact(r, "Left", at(r, (0.5 + 0.06 * w, -0.24, 1.18 + 0.2 * sin(t * 17 + 1))), at(r, (0.75, 0.1, 1.05)), to(r, (0.45, -0.5, 0.7)), to(r, (0, -1, 0)), 10)
         live = on and (n != "wire" or u > 0.02)
         face(r, t, Fear=1)
         if live:

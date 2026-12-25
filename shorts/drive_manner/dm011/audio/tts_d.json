@@ -96,6 +96,30 @@
    "say": "そーだ、そーだ！",
    "tone": "キララに味方して、はやし立てる",
    "out": "takes/19b_friend_d.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "うちの旦那がさぁ！",
+   "tone": "うわさ話が楽しくて、ごきげんで、大きな声",
+   "out": "takes/04b_kirara_d.wav"
+  },
+  {
+   "who": "teacher",
+   "say": "駐車場が、空かないんです！",
+   "tone": "電話で、せっぱつまって助けを求める",
+   "out": "takes/11b_teacher_d.wav"
+  },
+  {
+   "who": "police",
+   "say": "ここ、園の敷地なので…",
+   "tone": "たじたじで、頭をかきながら、弱く",
+   "out": "takes/18b_police_d.wav"
+  },
+  {
+   "who": "friend",
+   "say": "なになに〜！？",
+   "tone": "わくわくして、身を乗り出す",
+   "out": "takes/22b_friend_d.wav"
   }
  ]
 }

@@ -27,7 +27,7 @@ export async function createSet({ actors = true } = {}) {
   const parked = PARK.map(([k, x, z, yaw, c]) => place(M[k], k, x, z, yaw, c)), line = LINE.map(([k, x, z, c]) => place(M[k], k, x, z, 0, c)); root.add(...parked.map((c) => c.root), ...line.map((c) => c.root))
   const cast = actors ? await (await import('./cast.mjs')).createActors(root, { parked, line }) : null
   function pose(s) {
-    for (const [i, c] of line.entries()) { c.root.visible = i < (s.queue ?? 6); c.root.position.z = c.z - (i === 0 ? 5 * (1 - E(s.come ?? 1, 0, 1)) : 0); c.light?.set({ brake: true, signal: 'off', phase: s.t }) }
+    for (const [i, c] of line.entries()) { c.root.visible = i < (s.queue ?? 6); c.root.position.z = c.z - 5 * (1 - (s.come ?? 1)); c.light?.set({ brake: true, signal: 'off', phase: s.t }) }
     for (const c of parked) c.light?.set({ brake: false, signal: 'off', phase: 0 }); parked[0].rig.lights({ seconds: 0 })
     root.updateMatrixWorld(true); cast?.pose(s); root.updateMatrixWorld(true); return s
   }

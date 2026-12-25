@@ -3,162 +3,248 @@
   "n": "01",
   "who": "kirara",
   "text": "は？停車も禁止！？",
-  "file": "lines/01_kirara.wav"
+  "file": "lines/01_kirara.wav",
+  "sec": 1.367,
+  "take": "01_kirara_d"
  },
  {
   "n": "02",
   "who": "teacher",
   "text": "ご近所から、苦情が来まして…",
-  "file": "lines/02_teacher.wav"
+  "file": "lines/02_teacher.wav",
+  "sec": 2.452,
+  "take": "02_teacher_a"
  },
  {
   "n": "03",
   "who": "kirara",
   "text": "じゃ、駐車場ならいいんでしょ？",
-  "file": "lines/03_kirara.wav"
+  "file": "lines/03_kirara.wav",
+  "sec": 1.766,
+  "take": "03_kirara_b"
  },
  {
   "n": "04",
   "who": "kirara",
   "text": "でさぁ、聞いてよ〜！",
-  "file": "lines/04_kirara.wav"
+  "file": "lines/04_kirara.wav",
+  "sec": 1.524,
+  "take": "04_kirara_a"
+ },
+ {
+  "n": "04b",
+  "who": "kirara",
+  "text": "うちの旦那がさぁ！",
+  "file": "lines/04b_kirara.wav",
+  "sec": 0.57,
+  "take": "04b_kirara_tmp"
  },
  {
   "n": "05",
   "who": "friend",
   "text": "え〜！マジで〜！？",
-  "file": "lines/05_friend.wav"
+  "file": "lines/05_friend.wav",
+  "sec": 1.811,
+  "take": "05_friend_c"
  },
  {
   "n": "05b",
   "who": "friend",
   "text": "それ、ヤバ〜い！",
-  "file": "lines/05b_friend.wav"
+  "file": "lines/05b_friend.wav",
+  "sec": 1.532,
+  "take": "05b_friend_tmp"
  },
  {
   "n": "06",
   "who": "mama",
   "text": "あれ？いっぱい…？",
-  "file": "lines/06_mama.wav"
+  "file": "lines/06_mama.wav",
+  "sec": 0.993,
+  "take": "06_mama_a"
  },
  {
   "n": "07",
   "who": "mama",
   "text": "お迎え、間に合わない！",
-  "file": "lines/07_mama.wav"
+  "file": "lines/07_mama.wav",
+  "sec": 1.884,
+  "take": "07_mama_a"
  },
  {
   "n": "07b",
   "who": "mama",
   "text": "停める所、ないじゃない！",
-  "file": "lines/07b_mama.wav"
+  "file": "lines/07b_mama.wav",
+  "sec": 1.763,
+  "take": "07b_mama_tmp"
  },
  {
   "n": "09",
   "who": "teacher",
   "text": "あの、お迎えが済んだ方は…",
-  "file": "lines/09_teacher.wav"
+  "file": "lines/09_teacher.wav",
+  "sec": 2.093,
+  "take": "09_teacher_a"
  },
  {
   "n": "10",
   "who": "kirara",
   "text": "今、いいとこなんだけど！",
-  "file": "lines/10_kirara.wav"
+  "file": "lines/10_kirara.wav",
+  "sec": 1.529,
+  "take": "10_kirara_a"
  },
  {
   "n": "10b",
   "who": "teacher",
   "text": "もう、40分です…",
-  "file": "lines/10b_teacher.wav"
+  "file": "lines/10b_teacher.wav",
+  "sec": 0.831,
+  "take": "10b_teacher_tmp"
  },
  {
   "n": "11",
   "who": "teacher",
   "text": "おまわりさん、助けてください…",
-  "file": "lines/11_teacher.wav"
+  "file": "lines/11_teacher.wav",
+  "sec": 1.927,
+  "take": "11_teacher_b"
+ },
+ {
+  "n": "11b",
+  "who": "teacher",
+  "text": "駐車場が、空かないんです！",
+  "file": "lines/11b_teacher.wav",
+  "sec": 1.769,
+  "take": "11b_teacher_tmp"
  },
  {
   "n": "12",
   "who": "police",
   "text": "また、あなたですか",
-  "file": "lines/12_police.wav"
+  "file": "lines/12_police.wav",
+  "sec": 1.116,
+  "take": "12_police_a"
  },
  {
   "n": "13",
   "who": "kirara",
   "text": "は？駐車場に停めてるじゃん！",
-  "file": "lines/13_kirara.wav"
+  "file": "lines/13_kirara.wav",
+  "sec": 1.781,
+  "take": "13_kirara_d"
  },
  {
   "n": "14",
   "who": "police",
   "text": "えっ…まあ、それは…",
-  "file": "lines/14_police.wav"
+  "file": "lines/14_police.wav",
+  "sec": 1.243,
+  "take": "14_police_b"
  },
  {
   "n": "15",
   "who": "kirara",
   "text": "停めろって言ったの、あんたでしょ！",
-  "file": "lines/15_kirara.wav"
+  "file": "lines/15_kirara.wav",
+  "sec": 1.564,
+  "take": "15_kirara_b"
  },
  {
   "n": "16",
   "who": "police",
   "text": "い、言いましたけど…",
-  "file": "lines/16_police.wav"
+  "file": "lines/16_police.wav",
+  "sec": 1.207,
+  "take": "16_police_b"
  },
  {
   "n": "17",
   "who": "kirara",
   "text": "停めて、何が悪いの！？",
-  "file": "lines/17_kirara.wav"
+  "file": "lines/17_kirara.wav",
+  "sec": 1.276,
+  "take": "17_kirara_b"
  },
  {
   "n": "17b",
   "who": "kirara",
   "text": "ちゃんと、ルール守ってますけど〜？",
-  "file": "lines/17b_kirara.wav"
+  "file": "lines/17b_kirara.wav",
+  "sec": 2.202,
+  "take": "17b_kirara_d"
  },
  {
   "n": "18",
   "who": "police",
   "text": "皆さん、停められなくて…",
-  "file": "lines/18_police.wav"
+  "file": "lines/18_police.wav",
+  "sec": 1.279,
+  "take": "18_police_b"
+ },
+ {
+  "n": "18b",
+  "who": "police",
+  "text": "ここ、園の敷地なので…",
+  "file": "lines/18b_police.wav",
+  "sec": 1.044,
+  "take": "18b_police_tmp"
  },
  {
   "n": "19",
   "who": "kirara",
   "text": "じゃあ、駐車場増やしなよ！",
-  "file": "lines/19_kirara.wav"
+  "file": "lines/19_kirara.wav",
+  "sec": 1.776,
+  "take": "19_kirara_d"
  },
  {
   "n": "19b",
   "who": "friend",
   "text": "そーだ、そーだ！",
-  "file": "lines/19b_friend.wav"
+  "file": "lines/19b_friend.wav",
+  "sec": 1.532,
+  "take": "19b_friend_tmp"
  },
  {
   "n": "20",
   "who": "police",
   "text": "せ、先生、どうします？",
-  "file": "lines/20_police.wav"
+  "file": "lines/20_police.wav",
+  "sec": 1.312,
+  "take": "20_police_a"
  },
  {
   "n": "21",
   "who": "teacher",
   "text": "えっ、私ですか！？",
-  "file": "lines/21_teacher.wav"
+  "file": "lines/21_teacher.wav",
+  "sec": 0.985,
+  "take": "21_teacher_a"
  },
  {
   "n": "22",
   "who": "kirara",
   "text": "で、さっきの続きなんだけど〜",
-  "file": "lines/22_kirara.wav"
+  "file": "lines/22_kirara.wav",
+  "sec": 2.108,
+  "take": "22_kirara_d"
+ },
+ {
+  "n": "22b",
+  "who": "friend",
+  "text": "なになに〜！？",
+  "file": "lines/22b_friend.wav",
+  "sec": 1.532,
+  "take": "22b_friend_tmp"
  },
  {
   "n": "23",
   "who": "mama",
   "text": "もう、帰ってよぉぉ！",
-  "file": "lines/23_mama.wav"
+  "file": "lines/23_mama.wav",
+  "sec": 1.423,
+  "take": "23_mama_c"
  }
 ]

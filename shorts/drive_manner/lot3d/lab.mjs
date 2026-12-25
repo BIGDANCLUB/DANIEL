@@ -21,3 +21,8 @@ export async function gait0({ w = 250, h = 338, n = 12 }) {
   }
   return { ...out, gait: cv.toDataURL('image/jpeg', .9) }
 }
+export async function shots({ list, w = 300, h = 406, cols = 10, file = 'shots' }) {
+  const { studio } = await import('./views.mjs'), st = await studio({ width: w, height: h, quality: 1024 }), cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(list.length / cols); const x = cv.getContext('2d'); x.font = '15px sans-serif'; x.fillStyle = '#0f0'; const who = { 1: 'kirara', 2: 'teacher', 3: 'kirara', 4: 'kirara', 5: 'friend', '5b': 'friend', 6: 'mama', 7: 'mama', '7b': 'mama', 9: 'teacher', 10: 'kirara', '10b': 'teacher', 11: 'teacher', 12: 'police', 13: 'kirara', 14: 'police', 15: 'kirara', 16: 'police', 17: 'kirara', '17b': 'kirara', 18: 'police', 19: 'kirara', '19b': 'friend', 20: 'police', 21: 'teacher', 22: 'kirara', 23: 'mama' }
+  list.forEach(([id, name, c = .5], i) => { st.render({ t: 3 + i * 1.37, id, name, u: name === 'end' ? c : .5, cueU: c, mouth: { [who[id]]: { amp: .8, w: { aa: .7 } } }, come: 1, queue: parseInt(id) < 6 ? 0 : 6 }); x.drawImage(st.renderer.domElement, (i % cols) * w, Math.floor(i / cols) * h); x.fillText(id + ' ' + name, (i % cols) * w + 5, Math.floor(i / cols) * h + 17) })
+  return { [file]: cv.toDataURL('image/jpeg', .9) }
+}

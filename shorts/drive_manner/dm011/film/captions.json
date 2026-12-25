@@ -1,0 +1,352 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 1.6,
+  "art": "talk1",
+  "caption": "は？停車も禁止！？",
+  "highlight": "停車も禁止",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "2",
+  "start": 1.66,
+  "end": 4.12,
+  "art": "talk2",
+  "caption": "ご近所から、／苦情が来まして…",
+  "highlight": "苦情",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "3",
+  "start": 4.2,
+  "end": 6.0,
+  "art": "talk3",
+  "caption": "じゃ、駐車場ならいいんでしょ？",
+  "highlight": "駐車場なら",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "4",
+  "start": 6.06,
+  "end": 7.61,
+  "art": "talk4",
+  "caption": "でさぁ、聞いてよ〜！",
+  "highlight": "聞いてよ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "4b",
+  "start": 7.67,
+  "end": 8.27,
+  "art": "talk4b",
+  "caption": "うちの旦那がさぁ！",
+  "highlight": "旦那",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "5",
+  "start": 8.33,
+  "end": 10.17,
+  "art": "talk5",
+  "caption": "え〜！マジで〜！？",
+  "highlight": "マジで",
+  "row": 0,
+  "who": "friend"
+ },
+ {
+  "n": "5b",
+  "start": 10.23,
+  "end": 11.79,
+  "art": "talk5b",
+  "caption": "それ、ヤバ〜い！",
+  "highlight": "ヤバ〜い",
+  "row": 0,
+  "who": "friend"
+ },
+ {
+  "n": "6",
+  "start": 11.85,
+  "end": 12.88,
+  "art": "talk6",
+  "caption": "あれ？いっぱい…？",
+  "highlight": "いっぱい",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "7",
+  "start": 12.94,
+  "end": 14.85,
+  "art": "talk7",
+  "caption": "お迎え、間に合わない！",
+  "highlight": "間に合わない",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "7b",
+  "start": 14.91,
+  "end": 16.71,
+  "art": "talk7b",
+  "caption": "停める所、ないじゃない！",
+  "highlight": "ない",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "9",
+  "start": 17.77,
+  "end": 19.9,
+  "art": "talk9",
+  "caption": "あの、／お迎えが済んだ方は…",
+  "highlight": "済んだ方",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "10",
+  "start": 19.96,
+  "end": 21.52,
+  "art": "talk10",
+  "caption": "今、いいとこなんだけど！",
+  "highlight": "いいとこ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "10b",
+  "start": 21.58,
+  "end": 22.44,
+  "art": "talk10b",
+  "caption": "もう、40分です…",
+  "highlight": "40分",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "11",
+  "start": 22.5,
+  "end": 24.46,
+  "art": "talk11",
+  "caption": "おまわりさん、／助けてください…",
+  "highlight": "助けて",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "11b",
+  "start": 24.52,
+  "end": 26.32,
+  "art": "talk11b",
+  "caption": "駐車場が、／空かないんです！",
+  "highlight": "空かない",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "12",
+  "start": 26.38,
+  "end": 27.53,
+  "art": "talk12",
+  "caption": "また、あなたですか",
+  "highlight": "また",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "13",
+  "start": 27.59,
+  "end": 29.4,
+  "art": "talk13",
+  "caption": "は？／駐車場に停めてるじゃん！",
+  "highlight": "駐車場",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "14",
+  "start": 29.46,
+  "end": 30.73,
+  "art": "talk14",
+  "caption": "えっ…まあ、それは…",
+  "highlight": "それは",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "15",
+  "start": 30.79,
+  "end": 32.39,
+  "art": "talk15",
+  "caption": "停めろって言ったの、／あんたでしょ！",
+  "highlight": "あんた",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "16",
+  "start": 32.45,
+  "end": 33.69,
+  "art": "talk16",
+  "caption": "い、言いましたけど…",
+  "highlight": "言いました",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "17",
+  "start": 33.75,
+  "end": 35.06,
+  "art": "talk17",
+  "caption": "停めて、何が悪いの！？",
+  "highlight": "何が悪い",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "17b",
+  "start": 35.12,
+  "end": 37.35,
+  "art": "talk17b",
+  "caption": "ちゃんと、／ルール守ってますけど〜？",
+  "highlight": "ルール",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "18",
+  "start": 37.41,
+  "end": 38.72,
+  "art": "talk18",
+  "caption": "皆さん、停められなくて…",
+  "highlight": "停められなくて",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "18b",
+  "start": 38.78,
+  "end": 39.85,
+  "art": "talk18b",
+  "caption": "ここ、園の敷地なので…",
+  "highlight": "園の敷地",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "19",
+  "start": 39.91,
+  "end": 41.72,
+  "art": "talk19",
+  "caption": "じゃあ、駐車場増やしなよ！",
+  "highlight": "増やしなよ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "19b",
+  "start": 41.78,
+  "end": 43.34,
+  "art": "talk19b",
+  "caption": "そーだ、そーだ！",
+  "highlight": "そーだ",
+  "row": 0,
+  "who": "friend"
+ },
+ {
+  "n": "20",
+  "start": 43.4,
+  "end": 44.74,
+  "art": "talk20",
+  "caption": "せ、先生、どうします？",
+  "highlight": "先生",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "21",
+  "start": 44.8,
+  "end": 45.82,
+  "art": "talk21",
+  "caption": "えっ、私ですか！？",
+  "highlight": "私",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "22",
+  "start": 45.88,
+  "end": 48.02,
+  "art": "talk22",
+  "caption": "で、／さっきの続きなんだけど〜",
+  "highlight": "続き",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "22b",
+  "start": 48.08,
+  "end": 49.64,
+  "art": "talk22b",
+  "caption": "なになに〜！？",
+  "highlight": "なになに",
+  "row": 0,
+  "who": "friend"
+ },
+ {
+  "n": "23",
+  "start": 49.7,
+  "end": 51.16,
+  "art": "talk23",
+  "caption": "もう、帰ってよぉぉ！",
+  "highlight": "帰って",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "2",
+  "start": 1.71,
+  "end": 4.11,
+  "art": "note2",
+  "caption": "苦情が殺到",
+  "highlight": "",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "5b",
+  "start": 10.28,
+  "end": 11.76,
+  "art": "note5b",
+  "caption": "40分経過",
+  "highlight": "",
+  "row": 0,
+  "who": "friend"
+ },
+ {
+  "n": "8",
+  "start": 16.75,
+  "end": 17.77,
+  "art": "note8",
+  "caption": "結局、大渋滞",
+  "highlight": "",
+  "row": 0,
+  "who": ""
+ },
+ {
+  "n": "23",
+  "start": 50.7926,
+  "end": 52.05333,
+  "art": "result",
+  "caption": "話は、まだ終わらない…",
+  "highlight": "",
+  "row": 0,
+  "who": "mama"
+ }
+]

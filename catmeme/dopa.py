@@ -271,7 +271,7 @@ def build_audio(beats, starts, total, bgm, bgm_gain, wav):
             x = cache[name][int(ss * R.SR):]
             if cut:
                 x = x[:int(cut * R.SR)].copy()
-                fo = min(int(0.02 * R.SR), len(x))
+                fo = min(int((0.3 if cut >= 0.8 else 0.02) * R.SR), len(x))   # 長めに切る音は、ゆっくり消す（12/25：ぶつ切りに聞こえないように）
                 x[-fo:] *= np.linspace(1, 0, fo)[:, None]
             i0 = int((s + t) * R.SR)
             x = x[:max(0, len(full) - i0)] * (10 ** (gain / 20))

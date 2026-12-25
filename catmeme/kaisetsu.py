@@ -367,6 +367,31 @@ def run(beats, out, bgms, jobs=4):
     print("->", out)
 
 
+def remix(beats, out, bgms):
+    """音だけ作り直して、書き出しずみの動画にのせ直す（絵は作り直さない）。SEの大きさ・長さだけを直した時に使う。コマの長さを変えた時は使えない"""
+    for b in beats:
+        for e in b["se"]:
+            if e[1].startswith("cat:") and len(e) > 3 and e[3]:
+                b["dur"] = max(b["dur"], e[0] + e[3] + 0.05)
+        b["dur"] = round(b["dur"] * FPS) / FPS
+    durs = [b["dur"] for b in beats]
+    starts = [float(x) for x in np.cumsum([0] + durs[:-1])]
+    total = float(sum(durs))
+    have = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
+    assert abs(have - total) < 0.2, f"動画の長さ（{have:.1f}秒）が台本（{total:.1f}秒）とちがう。全部書き出し直すこと"
+    wav = out + ".wav"
+    tmp = wav + ".bgm"
+    bgm_track(starts, total, bgms).tofile(tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(R.SR), "-ac", "2", "-i", tmp, "-c:a", "pcm_f32le", tmp + ".wav"], check=True)
+    D.build_audio(beats, starts, total, tmp + ".wav", 0, wav)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-t", f"{total}", "-movflags", "+faststart", out + ".new.mp4"], check=True)
+    os.replace(out + ".new.mp4", out)
+    for p in (wav, tmp, tmp + ".wav"):
+        os.remove(p)
+    print("-> 音だけ直した", out)
+
+
 def sheet(beats, out, cols=8):
     """全コマの見本（1枚の絵）。書き出す前の確認用。"""
     from multiprocessing import Pool

@@ -121,7 +121,7 @@ def cuts():
         K(MEET, [(TA, PEEK, 260)], None, "", [(0, "fanfare_pararappara", -8)], (), 2.8, pic=AD),
         duo(MEET, of(PEEK, SMUG), 1, "気前がよすぎて\n逆にあやしいぞ", [(0, "question_hatena_maou", -8)], (), 1.6),
         duo(MEET, of(PEEK, SMUG), 0, "大丈夫です。手続きを\n地獄みたいにします", [(0, "button_22", -8)], (), 2.3),
-        duo(MEET, of(PEEK, SMUG), 0, "ほとんどの人は\n途中で心が折れます", [(0, "deflate_hyororo", -8)], (), 2.2),
+        duo(MEET, of(PEEK, SMUG), 0, "ほとんどの人は\n途中で心が折れます", [(0, "deflate_hyororo", -16, 1.0)], (), 2.2),
         duo(MEET, of(PEEK, GLAD), 1, "……お前、\n天才か", [(0, "shine_kira_01", -10)], (), 1.5, "yellow"),
         fact(SHOP, "行き先はヨーロッパ。\n掃除機は飛ぶように売れた", [(0.0, "cheer_applause", -14, 1.8)], 2.6),
         duo(MEET, of(PEEK, GLAD), 1, "大成功だ！\nもっといこう！", [(0, "power_up", -8)], {"flash"}, 1.8, "yellow", place="1992年11月"),
@@ -263,4 +263,4 @@ if __name__ == "__main__":
         N.sheet(b[k0:k0 + 48], os.path.join(N.D.HERE, "out", "news_02_sheet.jpg"), 6)
         print(len(b), round(sum(x["dur"] for x in b), 1))
     else:
-        N.run(b, os.path.join(N.D.HERE, "out", "news_02_hoover.mp4"), bgm)
+        (N.remix if "--audio" in sys.argv else N.run)(b, os.path.join(N.D.HERE, "out", "news_02_hoover.mp4"), bgm)   # --audio＝音だけ直す

@@ -212,7 +212,7 @@ def cuts():
         duo(MEET, of(PEEK, PANIC), 1, "買うな！！", [(0, "tsukkomi_bishi", -4)], {"shake"}, 1.2, "red"),
         fact(HOME, "2022年 この話は Netflix の\nドキュメンタリーになった", [(0.0, "chime_announce", -12, 1.8)], 3.0),
         duo(HOME, hm(NORM, THINK), 1, "26年たっても\n話題になってるぞ", [(0, "anime_shinchan_taraan", -8)], (), 2.0),
-        duo(HOME, hm(HAPPY, THINK), 0, "戦闘機は\n来なかったけどね", [(0, "deflate_hyororo", -8)], (), 1.9),
+        duo(HOME, hm(HAPPY, THINK), 0, "戦闘機は\n来なかったけどね", [(0, "deflate_hyororo", -16, 1.0)], (), 1.9),
     ]
     # ---- 6. 総括 → オチ ----
     music(END, 0.78)
@@ -242,4 +242,4 @@ if __name__ == "__main__":
         N.sheet(b[k0:k0 + 48], os.path.join(N.D.HERE, "out", "news_03_sheet.jpg"), 6)
         print(len(b), round(sum(x["dur"] for x in b), 1))
     else:
-        N.run(b, os.path.join(N.D.HERE, "out", "news_03_pepsi.mp4"), bgm)
+        (N.remix if "--audio" in sys.argv else N.run)(b, os.path.join(N.D.HERE, "out", "news_03_pepsi.mp4"), bgm)   # --audio＝音だけ直す

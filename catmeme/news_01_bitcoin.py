@@ -212,7 +212,7 @@ def cuts():
         duo(OFFICE, of(DESK), 1, "韓国2位の\n[[暗号資産]]取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.4, place="2026年2月6日・韓国 ビッサム", note=IMG, pic=KRF, bubble=True),
         photo("bithumb", of(PEEK, SMUG), 1, "これが\n[[ビッサム]]だ", [(0, "pinpon_notice", -8)], 2.4, OFFICE),
         duo(OFFICE, of(PEEK, GLAD), 1, "今日はくじ引き！\n賞金は なんと約200円！", [(0, "pafu", -6)], (), 2.7, "yellow"),
-        duo(OFFICE, of(PEEK, SMUG), 0, "……ジュース\n1本分ですね", [(0, "deflate_hyororo", -8)], (), 1.6),
+        duo(OFFICE, of(PEEK, SMUG), 0, "……ジュース\n1本分ですね", [(0, "deflate_hyororo", -16, 1.0)], (), 1.6),
         duo(OFFICE, of(PEEK, GLAD), 1, "当選は249人、\n合計[[62万ウォン]]！", [(0, "coin_chariin", -8)], (), 2.4),
         duo(OFFICE, of(PEEK, SMUG), 1, "じゃ、あとは任せた。\nおれは帰る", [(0, "whoosh_shu", -8)], (), 2.1),
         duo(OFFICE, of(PEEK, SMUG), 0, "1人で送って\nいいんですか？", [(0, "question_hatena_maou", -8)], (), 1.7),
@@ -391,4 +391,4 @@ if __name__ == "__main__":
             k = int(sys.argv[sys.argv.index("--head") + 1])
             N.run(b[:k], os.path.join(N.D.HERE, "out", "news_01_head.mp4"), [m for m in bgm if m[0] < k])
         else:
-            N.run(b, os.path.join(N.D.HERE, "out", "news_01_bitcoin.mp4"), bgm)
+            (N.remix if "--audio" in sys.argv else N.run)(b, os.path.join(N.D.HERE, "out", "news_01_bitcoin.mp4"), bgm)   # --audio＝音だけ直す

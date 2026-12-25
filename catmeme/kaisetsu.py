@@ -137,7 +137,7 @@ def clampx(x, w):
 
 
 # ---------------- 絵の部品 ----------------
-FLAG = {"kr": "\U0001F1F0\U0001F1F7", "jp": "\U0001F1EF\U0001F1F5", "us": "\U0001F1FA\U0001F1F8"}
+FLAG = {"kr": "\U0001F1F0\U0001F1F7", "jp": "\U0001F1EF\U0001F1F5", "us": "\U0001F1FA\U0001F1F8", "gb": "\U0001F1EC\U0001F1E7", "it": "\U0001F1EE\U0001F1F9", "plane": "\u2708\ufe0f"}
 
 
 def flag(code, w=420):

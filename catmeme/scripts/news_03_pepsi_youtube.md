@@ -1,4 +1,4 @@
-# ニュース解説 #3「ペプシの戦闘機」（横動画・4分31秒）：リンク・タイトル・説明文
+# ニュース解説 #3「ペプシの戦闘機」（横動画・4分36秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_03_pepsi.mp4
 - サムネ：thumbs/news_03_thumb_1.png（担当と会社）／thumbs/news_03_thumb_2.png（視聴者と友だち）
 - 12/25 ユーザー決定：先に出ている動画があるが、ペプシも出す

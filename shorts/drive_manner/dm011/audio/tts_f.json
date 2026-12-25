@@ -1,0 +1,101 @@
+{
+ "model": "gemini-2.5-pro-preview-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の保育園の駐車場。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。 指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "kirara": {
+   "gemini": "Zephyr",
+   "style": "# AUDIO PROFILE\n29歳の日本人女性。派手でガラの悪いギャル系ママ。早口で、語尾をのばし、気が強く、すぐ逆ギレする。相手を見下した、きつい言い方。アニメの悪役のように感情を大げさに。"
+  },
+  "police": {
+   "gemini": "Schedar",
+   "style": "# AUDIO PROFILE\n40代後半の日本人男性の警察官。低めの落ち着いた声で、ていねいだが、きっぱり。"
+  },
+  "teacher": {
+   "gemini": "Algieba",
+   "style": "# AUDIO PROFILE\n20代後半の日本人男性の保育士。やさしくて気が弱い。やわらかい声で、ていねいに、おどおど話す。アニメの脇役のように、困っている気持ちをはっきり声に出す。"
+  },
+  "mama": {
+   "gemini": "Kore",
+   "style": "# AUDIO PROFILE\n30代の日本人女性。仕事帰りのまじめなお母さん。いつもは落ち着いた声だが、今日はあせっている。アニメのように感情をはっきり。"
+  },
+  "friend": {
+   "gemini": "Aoede",
+   "style": "# AUDIO PROFILE\n20代後半の日本人女性。キララのママ友。ノリが軽く、声が大きく、大げさに笑う。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kirara",
+   "say": "は？停車も禁止！？",
+   "tone": "いらいらして、どなる",
+   "out": "takes/01_kirara_f.wav"
+  },
+  {
+   "who": "mama",
+   "say": "あれ？いっぱい…？",
+   "tone": "きょとんとして、困る",
+   "out": "takes/06_mama_f.wav"
+  },
+  {
+   "who": "mama",
+   "say": "お迎え、間に合わない！",
+   "tone": "あせって",
+   "out": "takes/07_mama_f.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "は？駐車場に停めてるじゃん！",
+   "tone": "勝ちほこって、言い返す",
+   "out": "takes/13_kirara_f.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "じゃあ、駐車場増やしなよ！",
+   "tone": "当然のように、逆ギレ",
+   "out": "takes/19_kirara_f.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "で、さっきの続きなんだけど〜",
+   "tone": "何もなかったように、ごきげんで",
+   "out": "takes/22_kirara_f.wav"
+  },
+  {
+   "who": "mama",
+   "say": "もう、帰ってよぉぉ！",
+   "tone": "がまんの限界で、叫ぶ",
+   "out": "takes/23_mama_f.wav"
+  },
+  {
+   "who": "friend",
+   "say": "それ、ヤバ〜い！",
+   "tone": "大ウケして笑う",
+   "out": "takes/05b_friend_f.wav"
+  },
+  {
+   "who": "mama",
+   "say": "停める所、ないじゃない！",
+   "tone": "いらいらして困る",
+   "out": "takes/07b_mama_f.wav"
+  },
+  {
+   "who": "teacher",
+   "say": "もう、40分です…",
+   "tone": "泣きそうに、小さめに",
+   "out": "takes/10b_teacher_f.wav"
+  },
+  {
+   "who": "kirara",
+   "say": "ちゃんと、ルール守ってますけど〜？",
+   "tone": "勝ちほこって、イヤミっぽく",
+   "out": "takes/17b_kirara_f.wav"
+  },
+  {
+   "who": "friend",
+   "say": "そーだ、そーだ！",
+   "tone": "キララに味方して、はやし立てる",
+   "out": "takes/19b_friend_f.wav"
+  }
+ ]
+}

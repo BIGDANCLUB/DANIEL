@@ -30,6 +30,12 @@
   "file": "lines/05_friend.wav"
  },
  {
+  "n": "05b",
+  "who": "friend",
+  "text": "それ、ヤバ〜い！",
+  "file": "lines/05b_friend.wav"
+ },
+ {
   "n": "06",
   "who": "mama",
   "text": "あれ？いっぱい…？",
@@ -42,6 +48,12 @@
   "file": "lines/07_mama.wav"
  },
  {
+  "n": "07b",
+  "who": "mama",
+  "text": "停める所、ないじゃない！",
+  "file": "lines/07b_mama.wav"
+ },
+ {
   "n": "09",
   "who": "teacher",
   "text": "あの、お迎えが済んだ方は…",
@@ -52,6 +64,12 @@
   "who": "kirara",
   "text": "今、いいとこなんだけど！",
   "file": "lines/10_kirara.wav"
+ },
+ {
+  "n": "10b",
+  "who": "teacher",
+  "text": "もう、40分です…",
+  "file": "lines/10b_teacher.wav"
  },
  {
   "n": "11",
@@ -96,6 +114,12 @@
   "file": "lines/17_kirara.wav"
  },
  {
+  "n": "17b",
+  "who": "kirara",
+  "text": "ちゃんと、ルール守ってますけど〜？",
+  "file": "lines/17b_kirara.wav"
+ },
+ {
   "n": "18",
   "who": "police",
   "text": "皆さん、停められなくて…",
@@ -106,6 +130,12 @@
   "who": "kirara",
   "text": "じゃあ、駐車場増やしなよ！",
   "file": "lines/19_kirara.wav"
+ },
+ {
+  "n": "19b",
+  "who": "friend",
+  "text": "そーだ、そーだ！",
+  "file": "lines/19b_friend.wav"
  },
  {
   "n": "20",

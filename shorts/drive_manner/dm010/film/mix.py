@@ -50,24 +50,13 @@ def se(name, x, lv=.10, sec=None, pan=0, skip=0.):      # lv＝いちばん大�
     k = min(len(y) // 2, int(.10 * R)); y[-k:] *= np.linspace(1, 0, k); e = np.sqrt(np.convolve(y * y, np.ones(1200) / 1200, "same")); add(max(0, x), y / e.max(), lv, pan); used[f.name] = used.get(f.name, 0) + 1
 V0 = {l["n"]: l for l in lines}; st = lambda n: V0[n]["start"]; en = lambda n: V0[n]["end"]
 [step(at("2", "leave") + .10 + k * .47, .020) for k in range(2)]; [step(at("14", "eWalk") + .12 + k * .47, .020) for k in range(2)]
-se("short_start_chirin", 0, .070, 1.0); se("car_brake", at("1", "arrive") + .25, .035, .7)
-se("pikon", at("2", "sign"), .090); se("shine_kiraan_maou", at("2", "kFront"), .070); se("sit_cute_chokon", at("2", "leave") + .05, .080)
-se("question_hatena_maou", at("3", "eWin") - .05, .090); se("pc_warning", at("4", "meter"), .070, .6); se("deflate_hyororo", at("4", "bay"), .040, .7)
-se("whoosh_shu", at("5", "evBlock") + .10, .080); se("spo", at("5", "port", .30) - .02, .085); se("power_up", at("6", "screen"), .080, 1.0)
-se("sparkle_kirakira_01", at("14", "eClose"), .045, .9)
-se("explosion_chudoon", at("7", "sStop"), .100, 1.35); se("doon_heavy", at("8", "block"), .085, 1.1); se("shock_piano", at("8", "sRage"), .034, 1.0)
-se("jan", at("9", "sLook"), .070, .9); se("hatena_mono_tilt", at("10", "peek"), .070, .8); se("chiin_01", at("10", "evEmpty"), .080, 1.0)
-se("quiz_den", at("11", "screen"), .100, .7); se("mokugyo_pokupoku", at("11", "sMid"), .060, 1.0)
-se("pikon", at("13", "paint"), .090); se("boing_fail", at("13", "sMid"), .075, .8)
-se("thinking_time", st("15"), .055, en("15") - st("15"))
-se("pinpoon_correct", at("16", "screen"), .070, .8)
-se("cuckoo_pappo", at("17", "shopView"), .070); se("question_mark_pop_confused_huh", at("17", "kFront"), .070); se("rumble_gogogo", at("17b", "kRage"), .050, 1.2)
-se("sparkle_kirakira_01", at("18", "eSoft"), .060, 1.6); se("spring_byoin", at("18", "eSoftClose"), .050); se("xylophone_transition", at("19", "eGift"), .080); se("sit_cute_chokon", at("19", "eGiftClose"), .080)
-se("cuckoo_clock", at("20", "kLean"), .075); se("chiin_01", at("20", "evEmpty"), .070, .9); se("taiko_don", at("20b", "kLean"), .075, .8); se("chiin_01", at("20b", "shopView") + .25, .055, .9)
-se("tear_drop", at("21", "kFront"), .080); se("shock_piano", at("21", "kClose"), .050, .9); se("taiko_dodon_01", at("22", "kRage"), .060, .6)
-se("shakiin_01", at("23", "sPoint"), .090, 1.0); se("hyoshigi_01", at("24", "sNod"), .090); se("shine_kiraan_maou", at("24", "sSmug"), .070)
-se("taiko_don", at("25", "sFist"), .085, .8); se("explosion_bokaan", at("26", "sSky"), .055, 1.0)
-c26 = [c for c in json.loads(Path("captions.json").read_text()) if c["art"] == "result"][0]["start"]; se("tsukkomi_bishi", c26, .110); se("chin_bell_failure_sad_ending", en("26") + .02, .080, .92)
+# 数は1話で15回くらいまで（ユーザー「SEの頻度減らして」）。話の節目だけに入れる
+se("short_start_chirin", 0, .070, 1.0); se("pikon", at("2", "sign"), .085)
+se("spo", at("5", "port", .30) - .02, .080); se("power_up", at("6", "screen"), .080, 1.0)
+se("explosion_chudoon", at("7", "sStop"), .100, 1.35); se("chiin_01", at("10", "evEmpty"), .080, 1.2); se("quiz_den", at("11", "screen"), .095, .7); se("boing_fail", at("13", "sMid"), .070, .8)
+se("thinking_time", st("15"), .050, en("15") - st("15")); se("pinpoon_correct", at("16", "screen"), .070, .8); se("cuckoo_pappo", at("17", "shopView"), .070)
+se("sparkle_kirakira_01", at("18", "eSoft"), .055, 1.6); se("cuckoo_clock", at("20", "kLean"), .070)
+se("shakiin_01", at("23", "sPoint"), .085, 1.0); se("explosion_bokaan", at("26", "sSky"), .055, 1.0); se("chin_bell_failure_sad_ending", en("26") + .02, .080, .92)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる

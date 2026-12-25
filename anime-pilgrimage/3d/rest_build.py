@@ -12,7 +12,7 @@ import geo, config, build_scene as bs, survey_build as sv
 B, T = [], []
 rng = np.random.default_rng(5)
 for p in [q for q in config.PATCHES if q['name'] in config.BUILDING_AREAS]:
-    b = geo.px_bounds(p['bbox'], 18); M = bs.photo_mosaic(b, 18); dem = bs.Dem(p['bbox'], p['dem']); mpp = geo.K / (256 * 2 ** 18)
+    b = geo.px_bounds(p['bbox'], 18); M = getattr(config, 'tone', lambda m: m)(bs.photo_mosaic(b, 18)); dem = bs.Dem(p['bbox'], p['dem']); mpp = geo.K / (256 * 2 ** 18)
     x0, z0 = geo.px_to_local(b[0], b[1], 18); x1, z1 = geo.px_to_local(b[2], b[3], 18)
     inside = [box(*r) for r in sv.RECT.values()]; H, W = M.shape[:2]; mask = np.zeros((H, W), bool)
     for ft, g in sv.footprints((x0, z0, x1, z1)):

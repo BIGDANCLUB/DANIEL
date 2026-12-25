@@ -1,0 +1,401 @@
+// 3D maps of three regions (Tokyo, Hida, Koumi) joined into one flight, for "Your Name in Real Life".
+// Each region has its own local metres and its own group; only the region the camera is in is drawn. Shared code: ../../3d/web.
+import * as THREE from 'three';
+import { JAPAN } from './japan.js';
+import { buildTimeline } from './timeline.js';
+import { buildTreeKit } from './models/vegetation.js';
+import { buildSurfaces, buildDetail } from './models/surfaces.js';
+import { CURV, curvC, SKY_GLSL, SUN_POWER, SUN_COLOR, makeSky, makeSun, fitSun, patch, jitter, detailTex, Film } from './look.js';
+import { PLACES, buildRoute } from './places.js';
+
+const W = 1080, H = 1920, REGIONS = ['yotsuya', 'hida', 'koumi'];
+const Q = new URLSearchParams(location.search);
+const SCALE = Number(Q.get('scale') || 1), SUB = Number(Q.get('sub') || 4), SHUTTER = Number(Q.get('shutter') || 0), LAYER = Q.get('layer') || '', EXPOSURE = Number(Q.get('exp') || 1.5);
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(Math.round(W * SCALE), Math.round(H * SCALE), false);
+canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.shadowMap.autoUpdate = false;
+renderer.info.autoReset = false;
+const film = new Film(renderer, canvas.width, canvas.height);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W / H, 5, 400000);
+const rad = d => d * Math.PI / 180;
+const suns = makeSun(SCALE < 0.75 ? 2048 : 4096); for (const l of suns) scene.add(l, l.target);
+const std = o => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, ...o });
+{ const s = new THREE.Scene(); s.add(makeSky({ clouds: true, ground: true, sat: 0.14 })); const g = new THREE.PMREMGenerator(renderer);
+  scene.environment = g.fromScene(s, 0, 1, 1000).texture; scene.environmentIntensity = 1.2; }
+
+// trees shrink away between 1250 and 1500 m, where the photo of the forest takes over
+const treeHook = { key: 'tree', uniforms: {}, vert: '', move: `
+#ifdef USE_INSTANCING
+  { vec3 o = (modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz; wpC.xyz = mix(o, wpC.xyz, 1.0 - smoothstep(1250.0, 1500.0, distance(cameraPosition, o))); }
+#endif
+` };
+// ---------------------------------------------------------------- regions
+const R = {}; let A = null;                 // A: the region that is being built or drawn
+function setRegion(n) { if (A && A === R[n]) return; A = R[n]; for (const k in R) R[k].group.visible = R[k] === A; for (const l of suns) l.userData.key = null; }
+// ---------------------------------------------------------------- terrain
+function sampleGrid(p, x, z) {
+  const m = p.meta, [x0, z0, x1, z1] = m.rect;
+  let fx = (x - x0) / (x1 - x0) * (m.gw - 1), fz = (z - z0) / (z1 - z0) * (m.gh - 1);
+  fx = Math.min(Math.max(fx, 0), m.gw - 1.001); fz = Math.min(Math.max(fz, 0), m.gh - 1.001);
+  const ix = Math.floor(fx), iz = Math.floor(fz), ax = fx - ix, az = fz - iz, h = p.heights, w = m.gw;
+  return h[iz * w + ix] * (1 - ax) * (1 - az) + h[iz * w + ix + 1] * ax * (1 - az) + h[(iz + 1) * w + ix] * (1 - ax) * az + h[(iz + 1) * w + ix + 1] * ax * az;
+}
+const order = ['sv_suga', 'sv_shina', 'near', 'mid', 'ring', 'far'];
+function groundHeight(x, z) {
+  for (const n of order) { const p = A.patches[n]; if (!p) continue; const r = p.meta.rect; if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return sampleGrid(p, x, z); }
+  return 0;
+}
+
+const texLoader = new THREE.TextureLoader();
+function loadTex(url) {
+  return new Promise((res, rej) => texLoader.load(url, t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; res(t);
+  }, undefined, rej));
+}
+
+async function buildPatch(meta, all) {
+  const heights = new Float32Array(await (await fetch(A.build + meta.heights)).arrayBuffer()), p = A.patches[meta.name] = { meta, heights }; PLACES[A.name].carve?.(meta, heights);
+  if (LAYER === 'ui') return;
+  const step0 = (meta.rect[2] - meta.rect[0]) / (meta.gw - 1);
+  const rects = all.filter(o => o.prio > meta.prio && o.rect[0] < meta.rect[2] && o.rect[2] > meta.rect[0] && o.rect[1] < meta.rect[3] && o.rect[3] > meta.rect[1]).map(o => {
+    const ins = o.survey ? 0.5 : step0 * 2.5; return new THREE.Vector4(o.rect[0] + ins, o.rect[1] + ins, o.rect[2] - ins, o.rect[3] - ins); });
+  const cells = [], S = meta.prio >= 5 ? 125 : meta.prio >= 2 ? 620 : 4000;
+  for (const ch of meta.chunks) { const [a, b, c, d] = ch.rect, n = Math.max(1, Math.round((c - a) / S)), m = Math.max(1, Math.round((d - b) / S));
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) cells.push({ ch, rect: [a + (c - a) * i / n, b + (d - b) * j / m, a + (c - a) * (i + 1) / n, b + (d - b) * (j + 1) / m] }); }
+  for (const { ch, rect } of cells) {
+    const [x0, z0, x1, z1] = rect, [u0, v0, u1, v1] = ch.rect, step = step0 * (meta.prio >= 5 ? 2 : 1);
+    const nx = Math.max(1, Math.round((x1 - x0) / step)), nz = Math.max(1, Math.round((z1 - z0) / step));
+    const pos = new Float32Array((nx + 1) * (nz + 1) * 3), uv = new Float32Array((nx + 1) * (nz + 1) * 2), nor = new Float32Array((nx + 1) * (nz + 1) * 3); let k = 0, u = 0, w = 0; const e = step;
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+      const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz, y = sampleGrid(p, x, z);
+      pos[k++] = x; pos[k++] = y; pos[k++] = z; uv[u++] = (x - u0) / (u1 - u0); uv[u++] = 1 - (z - v0) / (v1 - v0);
+      const a = sampleGrid(p, x - e, z) - sampleGrid(p, x + e, z), c = sampleGrid(p, x, z - e) - sampleGrid(p, x, z + e), l = Math.hypot(a, 2 * e, c); nor[w++] = a / l; nor[w++] = 2 * e / l; nor[w++] = c / l;
+    }
+    const idx = new Uint32Array(nx * nz * 6); let q = 0;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
+    ch.mat ??= (async () => patch(std({ map: await loadTex((meta.name === 'far' ? '/yotsuya/build/' : A.build) + ch.tex), envMapIntensity: 0.9, ...(meta.survey ? { color: new THREE.Color(0.95, 1.0, 1.09) } : {}) }), { rects, sea: meta.prio <= 1, grade: GRADE[A.name + '_' + meta.name] || GRADE[meta.name] || (meta.survey ? GRADE.sv : GRADE[A.name] || GRADE.gsi), detail: meta.prio >= 3 }))();
+    const mesh = new THREE.Mesh(g, await ch.mat); mesh.receiveShadow = true; mesh.castShadow = meta.prio >= 1; mesh.userData.prio = meta.prio; A.group.add(mesh);
+  }
+}
+// photo -> albedo: contrast and colour matched by eye between the sources
+const G0 = { sat: 1.06, con: 1.12, gain: 1.05 }, GRADE = { gsi: G0, far: { sat: 0.72, con: 0.92, gain: 1.45 }, sv: { sat: 1.0, con: 1.12, gain: 1.22 }, yotsuya: { sat: 1.1, con: 1.1, gain: 0.86 }, hida: { sat: 1.0, con: 1.12, gain: 1.05 }, koumi: { sat: 0.86, con: 1.14, gain: 0.72 } };
+
+// ---------------------------------------------------------------- materials, buildings
+const slots = {};
+function buildMaterials() {
+  const S = buildSurfaces({ size: 1024 }); detailTex.value = buildDetail(512); detailTex.value.anisotropy = 1;
+  const keep = { asphalt: 1, roadPaint: 1, concrete: 1, plaster: 1, siding: 1, wallTile: 1, kawara: 1, slate: 1, metalRoof: 1, flatRoof: 1, wood: 1 };
+  for (const [n, q] of Object.entries(S)) {
+    if (!keep[n]) continue;
+    for (const k of ['map', 'normalMap', 'roughnessMap']) if (q[k]) { q[k] = q[k].clone(); q[k].anisotropy = k === 'map' ? 2 : 1; q[k].repeat.setScalar(1 / q.tile); q[k].needsUpdate = true; }
+    slots[n] = { map: q.map, normalMap: q.normalMap, roughnessMap: q.roughnessMap, roughness: q.roughness ?? 1, metalness: q.metalness ?? 0, ...(n === 'asphalt' ? { tone: [0.90, 0.95, 1.02] } : {}) };
+  }
+  Object.assign(slots, { glass: { roughness: 0.06, metalness: 0, envMapIntensity: 1.6 }, frame: { roughness: 0.42, metalness: 0.35 }, metal: { roughness: 0.45, metalness: 0.45 }, dark: { roughness: 0.9 } });
+}
+const slotMat = {};
+const material = (slot, gain = 1) => slotMat[slot + gain] ??= patch(std({ ...Object.fromEntries(Object.entries(slots[slot]).filter(([k]) => k !== 'tone')), vertexColors: true, color: new THREE.Color(...(slots[slot].tone || [1, 1, 1])).multiplyScalar(gain), side: THREE.FrontSide }), { vary: /plaster|siding|concrete|kawara|slate|metalRoof/.test(slot) });
+async function buildCity() {
+  const [meta, buf] = await Promise.all([fetch(A.build + 'city.json').then(r => r.json()), fetch(A.build + 'city.bin').then(r => r.arrayBuffer())]);
+  for (const m of meta) {
+    let o = m.off; const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, o, m.nv * 3), 3)); o += m.nv * 12;
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, o, m.nv * 2), 2)); o += m.nv * 8;
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, o, m.nv * 4), 4, true)); o += m.nv * 4;
+    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(buf, o, m.nv * 4), 4, true)); o += m.nv * 4;
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, o, m.ni), 1)); g.computeBoundingSphere();
+    const mesh = new THREE.Mesh(g, material(m.slot, 4)); mesh.castShadow = mesh.receiveShadow = true; mesh.userData = { c: new THREE.Vector3(...m.c), lod: m.lod, slot: m.slot }; A.city.push(mesh); A.group.add(mesh);
+  }
+}
+
+// ---------------------------------------------------------------- forest: measured crowns, or crowns read from the photo -> instanced trees
+const CELLT = 62.5; let kit = null;
+// Japanese cedar: a tall narrow cone of drooping sprays
+function cedarKit(mat, wood) {
+  const mk = (layers, k) => {
+    const pos = [], nor = [], uv = [], col = [], idx = [];
+    for (let l = 0; l < layers; l++) { const f = l / (layers - 1), y = 0.10 + 0.82 * f, r = 0.17 * Math.pow(1 - f, 0.72) + 0.022, h = 0.80 / layers * 2.0;
+      for (let i = 0; i < k; i++) { const a = (i + (l % 2) * .5 + Math.sin(l * 7.3 + i) * .13) / k * 6.2832, c = Math.cos(a), s = Math.sin(a), w = r * 5.4 / k * (0.9 + 0.2 * Math.sin(l * 3.1 + i * 5.7)), rr = r * (0.88 + 0.24 * Math.sin(l * 12.9 + i * 4.1) ** 2), n = pos.length / 3, sh = 0.62 + 0.45 * f;
+        for (const [e, t] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { const q = t ? 0.10 * rr : rr, wy = t ? y + h * .72 : y - h * .34; pos.push(c * q - s * e * w * (t ? .55 : 1), wy, s * q + c * e * w * (t ? .55 : 1)); nor.push(c * .8, .6, s * .8); uv.push(e * .5 + .5, t); const v = sh * (t ? .72 : 1.05); col.push(v, v, v); }
+        idx.push(n, n + 1, n + 2, n, n + 2, n + 3); } }
+    const g = new THREE.BufferGeometry(); for (const [n, a, s] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2], ['color', col, 3]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, s)); g.setIndex(idx); g.computeBoundingSphere(); return g; };
+  return { name: 'cedar', width: 0.36, lods: [[15, 9], [10, 7], [7, 5]].map(([a, b]) => ({ parts: [{ geometry: mk(a, b), material: mat }] })) };
+}
+function buildTrees(lists) {
+  const groves = A.groves, rnd = (x, z, k) => { const v = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453; return v - Math.floor(v); };
+  if (!kit) { kit = Object.fromEntries(buildTreeKit().species.map(s => [s.name, s])); kit.cedar = cedarKit(kit.pine.lods[0].parts.at(-1).material); }
+  for (const s of Object.values(kit)) for (const l of s.lods) for (const p of l.parts) if (!p.material.userData.done) { p.material.userData.done = 1; p.material.envMapIntensity = 0.9; patch(p.material, { leaf: p.material.alphaTest > 0, hook: treeHook }); }
+  const cells = new Map(), lin = v => Math.pow(v / 255, 2.2); const TREEPOS = A.treepos = new Map(), no = PLACES[A.name].noTree;
+  for (const { trees, est } of lists) for (const [x, z, y, h, r, R, G, B] of trees) { if (no?.(x, z, h)) continue;
+    const a = rnd(x, z, 1), warm = R - G, lum = (R + G + B) / 3, patchy = rnd(Math.floor(x / 90), Math.floor(z / 90), 3), dark = lum < 62 && warm < 4 && patchy < .8;
+    const sp = h < 1.9 ? (a < 0.35 ? 'grassTuft' : 'shrub') : h < 3.4 ? 'shrub' : h > 8.5 && dark ? 'cedar' : warm > 9 && h > 3.5 ? (a < .55 ? 'cherry' : 'ginkgo') : a < 0.5 ? 'camphor' : 'chinquapin';
+    const key = Math.floor(x / CELLT) + '_' + Math.floor(z / CELLT); let c = cells.get(key); if (!c) cells.set(key, c = { c: new THREE.Vector3((Math.floor(x / CELLT) + .5) * CELLT, y, (Math.floor(z / CELLT) + .5) * CELLT), by: {}, est, near: [] });
+    const l = (lin(R) + lin(G) + lin(B)) / 3 + 1e-3, k = Math.min(Math.max(l / 0.085, 0.5), 1.55) * (0.68 + 0.26 * rnd(x, z, 5)), mix = (v, q) => (1 + (v / l - q) * 0.75) * k;
+    // autumn: broadleaf crowns take the measured tone, some of them turn
+    const turn = est ? rnd(x, z, 8) : 0.5, hot = turn > .86 ? [1.55, .72, .5] : turn > .70 ? [1.35, 1.0, .5] : [1, 1, 1];
+    const col = sp === 'cedar' ? [k * .62, k * .80, k * .66] : sp === 'cherry' || sp === 'ginkgo' ? [k * .95, k * .85, k * .8] : [mix(lin(R), .82) * 1.05 * hot[0], mix(lin(G), 1.2) * 0.70 * hot[1], mix(lin(B), .75) * 0.85 * hot[2]].map(v => Math.max(v, .05));
+    (c.by[sp] ??= []).push([x, y, z, h, sp === 'cedar' ? Math.min(Math.max(2 * r / (.42 * h), .8), 1.5) : Math.min(Math.max(2 * r / (kit[sp].width * h), 0.7), 1.7), rnd(x, z, 2) * 6.283, col]); c.near.push([x, y, z, h, 2 * r / h]);
+  }
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(), K = new THREE.Color();
+  for (const [key, c] of cells) {
+    const lods = [0, 1, 2].map(() => []); TREEPOS.set(key, c.near);
+    for (const [sp, list] of Object.entries(c.by)) { const n = list.length, mats = new Float32Array(n * 16), cols = new Float32Array(n * 3), white = new Float32Array(n * 3).fill(1);
+      list.forEach(([x, y, z, h, w, a, col], j) => { M.compose(P.set(x, y - 0.12, z), q.setFromAxisAngle(up, a), S.set(h * w, h * 1.04, h * w)).toArray(mats, j * 16); K.setRGB(...col).toArray(cols, j * 3); });
+      const im = new THREE.InstancedBufferAttribute(mats, 16), ic = new THREE.InstancedBufferAttribute(cols, 3), iw = new THREE.InstancedBufferAttribute(white, 3); let sphere = null;
+      kit[sp].lods.forEach((l, i) => l.parts.forEach(p => { const m = new THREE.InstancedMesh(p.geometry, p.material, n); m.instanceMatrix = im; m.instanceColor = p.material.alphaTest > 0 ? ic : iw; m.castShadow = m.receiveShadow = true; m.visible = false; if (!sphere) { m.computeBoundingSphere(); sphere = m.boundingSphere; } m.boundingSphere = sphere; lods[Math.min(i, 2)].push(m); A.group.add(m); })); }
+    groves.push({ c: c.c, lods, est: c.est });
+  }
+}
+
+// ---------------------------------------------------------------- water: lakes (levels read from the elevation data) and the distant sea
+const water = []; let sky;
+function waterMaterial(lake, ) {
+  return new THREE.ShaderMaterial({ transparent: true, depthWrite: true, side: THREE.DoubleSide,
+    uniforms: { uTime: { value: 0 }, uCurv: { value: CURV }, uCurvC: curvC, uCam: { value: new THREE.Vector3() }, uShore: { value: null }, uShoreRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uShoreMax: { value: 400 }, uPix: { value: 0.0005 }, uSunC: { value: new THREE.Vector3(SUN_COLOR.r, SUN_COLOR.g, SUN_COLOR.b).multiplyScalar(SUN_POWER) } },
+    vertexShader: 'uniform float uCurv; uniform vec2 uCurvC; varying vec3 vWp; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWp = wp.xyz; wp.y -= dot(wp.xz - uCurvC, wp.xz - uCurvC) * uCurv; gl_Position = projectionMatrix * viewMatrix * wp; }',
+    fragmentShader: `uniform float uTime, uShoreMax, uPix; uniform vec3 uCam, uSunC; varying vec3 vWp; uniform sampler2D uShore; uniform vec4 uShoreRect; ${SKY_GLSL}
+      float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+      vec3 noised(vec2 x){ vec2 i = floor(x), f = fract(x), u = f*f*f*(f*(f*6.0-15.0)+10.0), du = 30.0*f*f*(f*(f-2.0)+1.0);
+        float a = hash(i), b = hash(i + vec2(1,0)), c = hash(i + vec2(0,1)), d = hash(i + vec2(1,1));
+        return vec3(a + (b-a)*u.x + (c-a)*u.y + (a-b-c+d)*u.x*u.y, du * (vec2(b-a, c-a) + (a-b-c+d)*u.yx)); }
+      void main(){
+        vec3 toCam = uCam - vWp; float dist = length(toCam); vec3 V = toCam / dist; vec2 p = vWp.xz, g = vec2(0.0);
+        // wave slopes down to the pixel footprint; what is too small to resolve becomes roughness (keeps the sun glitter right at any distance)
+        float across = dist * uPix, along = across / max(V.y, 0.02), foot = sqrt(across * min(along, across * 12.0)), rough = 0.0;
+        float len = 46.0, slope = 0.050; mat2 rot = mat2(0.86, -0.51, 0.51, 0.86); vec2 q = p, wind = normalize(vec2(0.45, -1.0));
+        for (int i = 0; i < 9; i++) {
+          float vis = clamp(len / (foot * 3.0) - 0.35, 0.0, 1.0), sp = 1.25 * sqrt(len); vec2 k = vec2(1.0, 2.0);
+          vec3 n = noised((q + wind * uTime * sp * (i % 2 == 0 ? 1.0 : 0.7)) / len * k);
+          g += n.yz * k * slope * 0.55 * vis; rough += slope * slope * (1.0 - vis * vis) * 1.6; q = rot * q; wind = rot * wind; len *= 0.56; slope *= 1.03;
+        }
+        float gust = noised(p / 420.0 + uTime * 0.01).x * 0.6 + noised(p / 130.0).x * 0.4; g *= 0.65 + 0.7 * gust; rough = rough * (0.6 + 0.8 * gust) + 0.0009;
+        vec3 N = normalize(vec3(-g.x, 1.0, -g.y)); float nv = max(dot(N, V), 0.03), fres = 0.02 + 0.98 * pow(1.0 - nv, 5.0) / (1.0 + 14.0 * rough);
+        vec3 R = reflect(-V, N); R.y = abs(R.y) + sqrt(rough) * 0.55; vec3 skyc = skyBase(normalize(R)) * 0.88;
+        vec3 Hh = normalize(V + SUN); float nh = max(dot(N, Hh), 0.0), nh2 = nh * nh, m2 = rough * 2.0, D = exp((nh2 - 1.0) / (m2 * nh2)) / (3.14159 * m2 * nh2 * nh2);
+        float F = 0.02 + 0.98 * pow(1.0 - max(dot(Hh, V), 0.0), 5.0); vec3 spec = uSunC * min(D * F / (4.0 * max(nv, 0.12)), 14.0); spec = spec / (1.0 + 0.22 * dot(spec, vec3(0.333)));
+        vec2 suv = (p - uShoreRect.xy) / (uShoreRect.zw - uShoreRect.xy); float sd = uShoreMax;
+        if (suv.x > 0.0 && suv.x < 1.0 && suv.y > 0.0 && suv.y < 1.0) sd = texture2D(uShore, vec2(suv.x, 1.0 - suv.y)).r * uShoreMax;
+        vec3 deep = ${lake ? 'vec3(0.006, 0.030, 0.030), shal = vec3(0.022, 0.085, 0.070)' : 'vec3(0.006, 0.040, 0.066), shal = vec3(0.030, 0.150, 0.150)'}; vec3 body = mix(shal, deep, smoothstep(20.0, 330.0, sd)) * (1.0 + 1.6 * max(g.y, 0.0));
+        vec3 col = mix(body * 1.5, skyc, fres) + spec;
+        // over the photographed surf keep the photo and add only the reflections
+        float a = smoothstep(70.0, 235.0, sd); col = mix(skyc * fres + spec * 0.35, col, a); float alpha = mix(clamp(fres * 0.9, 0.0, 1.0), 1.0, a);
+        gl_FragColor = vec4(mix(col / max(alpha, 0.05), col, a), alpha);
+      }` });
+}
+function buildSea() {
+  const rings = 90, segs = 96, pos = [], idx = [];
+  for (let r = 0; r <= rings; r++) { const rr = 420000 * Math.pow(r / rings, 3.0); for (let s = 0; s < segs; s++) { const a = s / segs * Math.PI * 2; pos.push(Math.cos(a) * rr, 0, Math.sin(a) * rr); } }
+  for (let r = 0; r < rings; r++) for (let s = 0; s < segs; s++) { const a = r * segs + s, b = r * segs + (s + 1) % segs, c = a + segs, d = b + segs; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); const m = waterMaterial(false); water.push(m);
+  const sea = new THREE.Mesh(g, m); sea.frustumCulled = false; sea.renderOrder = 4; A.group.add(sea); A.sea = sea;
+}
+async function buildLake() {
+  const lk = await fetch(A.build + 'lake.json').then(r => r.json()), t = await new Promise(r => texLoader.load(A.build + 'lake_shore.png', r)); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  const g = new THREE.BufferGeometry(), m = waterMaterial(true); g.setAttribute('position', new THREE.Float32BufferAttribute(lk.pos.flat(), 3)); g.setIndex(lk.idx); water.push(m);
+  m.uniforms.uShore.value = t; m.uniforms.uShoreRect.value.set(...lk.rect); m.uniforms.uShoreMax.value = lk.max * 4; const lake = new THREE.Mesh(g, m); lake.renderOrder = 5; A.group.add(lake);      // a small lake: it is deep blue-green 60 m from the shore
+}
+
+function polyline(pts) {
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]));
+  return {
+    pts, cum, length: cum[cum.length - 1],
+    at(s) {
+      s = Math.min(Math.max(s, 0), this.length - 0.01);
+      let lo = 0, hi = cum.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= s) lo = m; else hi = m; }
+      const a = pts[lo], b = pts[hi], f = (s - cum[lo]) / Math.max(1e-6, cum[hi] - cum[lo]);
+      return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, z: a[2] + (b[2] - a[2]) * f, dx: b[0] - a[0], dz: b[2] - a[2] };
+    },
+    nearest(x, z) {
+      let best = 1e18, bs = 0;
+      for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - x) ** 2 + (pts[i][2] - z) ** 2; if (d < best) { best = d; bs = cum[i]; } }
+      return bs;
+    },
+    project(x, z) {                    // exact foot of the perpendicular (arc length)
+      let best = 1e18, bs = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dz = b[2] - a[2], L2 = dx * dx + dz * dz || 1;
+        const f = Math.min(Math.max(((x - a[0]) * dx + (z - a[2]) * dz) / L2, 0), 1);
+        const d = (a[0] + dx * f - x) ** 2 + (a[2] + dz * f - z) ** 2;
+        if (d < best) { best = d; bs = cum[i - 1] + Math.sqrt(L2) * f; }
+      }
+      return bs;
+    } };
+}
+// ---------------------------------------------------------------- UI
+const $ = id => document.getElementById(id);
+const pinEls = {};
+function setPins(pins, cam) {
+  const used = new Set();
+  const v = new THREE.Vector3();
+  for (const p of pins) {
+    used.add(p.id);
+    let el = pinEls[p.id];
+    if (!el) {
+      el = pinEls[p.id] = document.createElement('div'); el.className = 'pin' + (p.small ? ' small' : '') + (p.down ? ' down' : '');
+      el.innerHTML = `<div class="lab">${p.html}</div><div class="stem"></div><div class="dot"></div>`;
+      if (p.shift) el.querySelector('.lab').style.transform = `translateX(${p.shift}px)`;
+      $('pins').appendChild(el);
+    }
+    v.set(p.x, p.y - drop(p.x, p.z), p.z).project(cam);
+    const sx = (v.x * 0.5 + 0.5) * W, sy = (-v.y * 0.5 + 0.5) * H;
+    const show = v.z < 1 && p.alpha > 0.01;
+    el.style.display = show ? 'flex' : 'none';
+    el.style.left = sx + 'px'; el.style.top = (sy + (p.down ? -13 : 13)) + 'px';
+    el.style.opacity = p.alpha;
+    el.querySelector('.stem').style.height = Math.round((p.stem || 120) * Math.min(1, p.alpha * 1.4)) + 'px';
+  }
+  for (const id in pinEls) if (!used.has(id)) pinEls[id].style.display = 'none';
+}
+
+const vecLerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function setWipe(w) {
+  const el = $('wipe'), wl = $('wl'), on = !!w && w.r > 12; el.style.display = wl.style.display = on ? 'block' : 'none'; if (!on) return;
+  if (!el.firstChild) el.innerHTML = `<svg><path id="wL" d="${JAPAN.land}" fill="#f4efe2" stroke="#111" stroke-width="1.6"/><path id="wD" d="${JAPAN.detail}" fill="#f4efe2" stroke="#8d8a80" stroke-width="2"/><path id="wK" d="${JAPAN.pref}" fill="#ff3b30" stroke="#111" stroke-width="3"/><circle id="wR" fill="none" stroke="#ff3b30"/><circle id="wP" fill="#ffd400" stroke="#111"/></svg>`;
+  Object.assign(el.style, { left: w.x - w.r + 'px', top: w.y - w.r + 'px', width: 2 * w.r + 'px', height: 2 * w.r + 'px' });
+  const [a, b, c, d] = JAPAN.kbounds, kx = (a + c) / 2, ky = (b + d) / 2, A = [470, 285, Math.log(690)], B = [kx, ky, Math.log(30)], k = w.zoom, sz = Math.exp(A[2] + (B[2] - A[2]) * k);
+  const m = k <= 0 ? 0 : (1 - sz / 690) / (1 - 30 / 690), cx = A[0] + (B[0] - A[0]) * m, cy = A[1] + (B[1] - A[1]) * m;     // keeps the zoom aimed at Tokyo
+  el.firstChild.setAttribute('viewBox', `${cx - sz / 2} ${cy - sz / 2} ${sz} ${sz}`);
+  const u = sz / (2 * w.r), set = (id, o) => { for (const n in o) $(id).setAttribute(n, o[n]); }, beat = (w.t * 1.25) % 1;   // u: map units per screen pixel
+  set('wD', { opacity: Math.max(0, Math.min(1, (k - .45) * 3)) }); set('wK', { 'stroke-width': 1.5 + 2.5 * k });
+  set('wR', k < .5 ? { cx: kx, cy: ky, r: (16 + 60 * beat) * u, 'stroke-width': 7 * u, opacity: (1 - beat) * (1 - 2 * k) } : { cx: JAPAN.spot[0], cy: JAPAN.spot[1], r: (18 + 60 * beat) * u, 'stroke-width': 8 * u, opacity: (1 - beat) * (2 * k - 1) });
+  set('wP', { cx: JAPAN.spot[0], cy: JAPAN.spot[1], r: 17 * u, 'stroke-width': 6 * u, opacity: Math.max(0, 2 * k - 1) });
+  const html = k < .45 ? 'JAPAN<span class="ja">日本</span>' : 'TOKYO<span class="ja">東京都</span>'; if (wl.dataset.h !== html) { wl.dataset.h = html; wl.innerHTML = html; }
+  const full = 275 + 120 * Math.min(1, Math.max(0, (w.x - 765) / -225)), op = Math.min(1, w.r / full) ** 3; Object.assign(wl.style, { left: w.x + 'px', top: w.y + w.r - 34 + 'px', opacity: op });
+}
+const cardEls = {};
+function setCards(cards) {
+  for (const id in cardEls) cardEls[id].style.display = 'none';
+  for (const c of cards) {
+    const el = cardEls[c.id]; if (!el || el.dataset.bad) continue;
+    const e = c.id === 'cover' ? 1 : c.in; el.style.display = 'block'; el.style.opacity = Math.min(e, c.id === 'cover' ? 1 : c.out);
+    el.style.transform = c.id === 'cover' ? `translateX(${-560 * (1 - c.out)}px) rotate(${c.tilt}deg)` : `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`;
+    el.firstChild.style.transform = `scale(${1.0 + 0.05 * c.k})`;
+  }
+}
+async function loadCards(list) {                    // the pictures live in 3d/private and are simply left out when they are missing
+  for (const c of list) {
+    const el = cardEls[c.id] = document.createElement('div'); el.className = 'card'; el.innerHTML = `${c.draw ? '' : `<img src="/private/${c.id}.jpg">`}${c.label ? `<div class="lb">${c.label}</div>` : ''}${c.credit ? `<div class="cr">${c.credit}</div>` : ''}`;
+    Object.assign(el.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px', display: 'none' }); $('cards').appendChild(el);
+    await el.firstChild.decode().catch(() => { el.dataset.bad = 1; });
+  }
+}
+
+const fitCache = {};
+function setTitle(html, hasNum) {
+  const el = $('title');
+  if (el.dataset.html !== html) {
+    el.dataset.html = html; el.innerHTML = html;
+    if (!(html in fitCache)) {
+      let size = 118; const maxW = hasNum ? 800 : 930;
+      el.style.fontSize = size + 'px';
+      while (el.scrollWidth > maxW && size > 60) { size -= 2; el.style.fontSize = size + 'px'; }
+      fitCache[html] = size;
+    }
+    el.style.fontSize = fitCache[html] + 'px';
+  }
+}
+
+// ---------------------------------------------------------------- camera + frame
+let TL;
+const drop = (x, z) => ((x - curvC.value.x) ** 2 + (z - curvC.value.y) ** 2) * CURV;
+const tmpT = new THREE.Vector3();
+function applyCamera(c) {
+  setRegion(c.region); curvC.value.set(c.x, c.z);
+  const h = rad(c.heading), p = rad(c.pitch), dir = new THREE.Vector3(Math.sin(h) * Math.cos(p), -Math.sin(p), -Math.cos(h) * Math.cos(p)); tmpT.set(c.x, c.y, c.z);
+  camera.position.copy(tmpT).addScaledVector(dir, -c.dist);
+  const gh = groundHeight(camera.position.x, camera.position.z), clear = c.clear ?? 12; if (camera.position.y < gh + clear) camera.position.y = gh + clear;
+  camera.fov = c.fov; camera.near = Math.min(Math.max(c.dist * 0.02, 1.5), 300); camera.far = 420000;
+  camera.up.set(0, 1, 0); camera.lookAt(c.x, c.y, c.z); camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+}
+const tiny = new THREE.WebGLRenderTarget(1, 1), blind = new THREE.PerspectiveCamera(1, 1, 0.1, 0.2); blind.position.set(0, 90000, 0); blind.lookAt(0, 1e6, 1); blind.updateMatrixWorld();
+// near: something that casts a shadow is moving inside the finest map (train, gondolas); moving: the city is rising
+function drawShadows(focus, dist, moving, near) {
+  const dirty = fitSun(suns, focus, dist); suns[0].shadow.needsUpdate = dirty[0] || moving || near; suns[1].shadow.needsUpdate = dirty[1] || moving; suns[2].shadow.needsUpdate = dirty[2] || moving;
+  if (!suns.some(l => l.shadow.needsUpdate)) return;
+  window.groveLod(1); renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(tiny); renderer.render(scene, blind); renderer.shadowMap.needsUpdate = false; window.groveLod(0);
+}
+window.renderAt = t => {
+  const f0 = TL.frame(t); if (window.CAM?.region) setRegion(window.CAM.region); else setRegion(f0.cam.region); if (window.CAM) { Object.assign(f0.cam, window.CAM); f0.cam.y = window.CAM.y ?? groundHeight(f0.cam.x, f0.cam.z) + (window.CAM.up || 0); }
+  applyCamera(f0.cam); renderer.info.reset();
+  if (LAYER !== 'ui') draw3D(t, f0);
+  if (LAYER !== '3d') drawUI(f0);
+  return { tris: renderer.info.render.triangles, calls: renderer.info.render.calls };
+};
+function draw3D(t, f0) {
+  const cp = camera.position, dist = f0.cam.dist, focus = new THREE.Vector3(f0.cam.x, f0.cam.y, f0.cam.z), near = f0.cam.focus;      // focus: put the finest shadows elsewhere than at the target
+  if (near) focus.set(...near); else if (dist < 700) focus.addScaledVector(new THREE.Vector3(cp.x, f0.cam.y, cp.z).sub(focus), 0.18);
+  const range = Math.max(6500, dist * 1.4), { city, groves, FX } = A;
+  for (const m of city) { const u = m.userData, d = u.c.distanceTo(cp); m.visible = d < range && dist < 14000 && (d < 1500 || !/frame|glass|metal$|dark|wood/.test(u.slot)); m.castShadow = d < 3500 && u.slot !== 'glass'; }
+  const groveLod = coarse => { for (const g of groves) { const d = Math.max(g.c.distanceTo(cp) - 40, 0), l = d > 1500 ? -1 : d < 70 ? 0 : d < 300 ? 1 : 2; g.lods.forEach((a, i) => a.forEach(m => { m.renderOrder = d * 1e-4 - 1; m.visible = i === (l < 0 ? l : Math.min(l + coarse, 2)); })); } }; window.groveLod = groveLod; groveLod(0);
+  for (const k in FX) FX[k].update?.(t, f0, camera);
+  drawShadows(focus, f0.cam.shadow || dist, false, f0.live);
+  for (const m of water) m.uniforms.uPix.value = 2 * Math.tan(rad(f0.cam.fov / 2)) / (H * SCALE);
+  film.begin();
+  const HALT = [[.5, .333], [.25, .667], [.75, .111], [.125, .444], [.625, .778], [.375, .222], [.875, .556], [.0625, .889]], still = window.CAM || !(SHUTTER > 0);
+  for (let i = 0; i < SUB; i++) {
+    const tt = still ? t : t + ((i + .5) / SUB - .5) * SHUTTER;
+    if (!still) { const f = TL.frame(tt); applyCamera(f.cam); for (const k in FX) FX[k].update?.(tt, f, camera); }
+    const j = HALT[i % 8]; camera.setViewOffset(W * SCALE, H * SCALE, j[0] - .5, j[1] - .5, W * SCALE, H * SCALE); camera.updateProjectionMatrix();
+    jitter.value = i; sky.material.uniforms.uTime.value = tt; for (const m of water) { m.uniforms.uTime.value = tt; m.uniforms.uCam.value.copy(camera.position); }
+    film.add(scene, camera, 1 / SUB, i, f0.cam.haze ?? 1.15 - 0.55 * Math.min(1, Math.max(0, (dist - 3500) / 3000)));
+  }
+  film.end(EXPOSURE * (f0.cam.exp || 1)); camera.clearViewOffset(); applyCamera(f0.cam);
+}
+function drawUI(f) {
+  setWipe(f.wipe); setCards(f.cards || []);
+  $('num').style.display = f.ui.num ? 'flex' : 'none'; $('num').textContent = f.ui.num || '';
+  setTitle(f.ui.title || '', !!f.ui.num);
+  $('place').innerHTML = f.ui.place || ''; $('place').style.opacity = f.ui.late ?? 1;
+  $('tag').style.display = f.ui.tag ? 'inline-block' : 'none'; $('tag').textContent = f.ui.tag || '';
+  $('top').style.opacity = f.ui.alpha ?? 1; $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || '';
+  setPins(f.pins, camera);
+}
+Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });
+window.projectPoint = (x, z, up = 0) => { const v = new THREE.Vector3(x, groundHeight(x, z) + up - drop(x, z), z).project(camera); return [Math.round((v.x * 0.5 + 0.5) * W), Math.round((-v.y * 0.5 + 0.5) * H), +v.z.toFixed(4)]; };
+// Near-miss check for every sampled time: buildings along a few view rays, tree crowns and the ground around the camera (metres)
+window.clearance = (t0, t1, dt) => {
+  const rc = new THREE.Raycaster(), out = [];
+  for (let t = t0; t < t1; t += dt) {
+    const c = TL.frame(t).cam; applyCamera(c); const p = camera.position, gnd = p.y + drop(p.x, p.z) - groundHeight(p.x, p.z); if (gnd > 900) continue;
+    let best = 1e9; const near = A.city.filter(m => m.userData.c.distanceTo(p) < 260); for (const m of near) { m.visible = true; m.material.side = THREE.DoubleSide; }
+    for (const [x, y] of [[0, 0], [-.8, 0], [.8, 0], [0, -.5], [-.8, -.8], [.8, -.8]]) { rc.setFromCamera(new THREE.Vector2(x, y), camera); rc.near = 0; rc.far = 40; const h = rc.intersectObjects(near, false)[0]; if (h) best = Math.min(best, h.distance); }
+    for (const m of near) m.material.side = THREE.FrontSide;
+    let tree = 1e9; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const [x, y, z, h, w] of A.treepos.get((Math.floor(p.x / CELLT) + i) + '_' + (Math.floor(p.z / CELLT) + j)) || []) tree = Math.min(tree, Math.hypot(Math.max(Math.hypot(p.x - x, p.z - z) - h * w * .5, 0), Math.max(p.y - y - h, 0)));
+    if (best < 25 || tree < 9 || gnd < 6) out.push([+t.toFixed(2), `building ${best > 1e8 ? '-' : best.toFixed(1)} / tree ${tree > 1e8 ? '-' : tree.toFixed(1)} / ground ${gnd.toFixed(1)}`]);
+  }
+  return out;
+};
+window.camTest = c => { applyCamera({ fov: 42, ...c, y: c.y ?? groundHeight(c.x, c.z) }); };
+
+async function buildRegion(name) {
+  const g = new THREE.Group(); scene.add(g); A = R[name] = { name, build: `/${name}/build/`, group: g, patches: {}, city: [], groves: [], FX: {} };
+  const j = u => fetch(A.build + u).then(r => r.json()), P = PLACES[name], [sc, rest, ...sv] = await Promise.all(['scene.json', 'survey_rest.json', ...P.surveys.map(a => `survey_${a}.json`)].map(j)); A.sc = sc; A.sv = sv; A.rest = rest;
+  const metas = [...Object.values(sc.patches), ...sv.map(s => ({ name: 'sv_' + s.area, prio: 5, survey: true, rect: s.rect, gw: s.gw, gh: s.gh, heights: s.heights, chunks: s.chunks }))];
+  for (const m of metas) await buildPatch(m, metas);
+  if (LAYER === 'ui') return;
+  await buildCity(); buildSea(); if (P.lake) await buildLake(); buildTrees([...sv.map(s => ({ trees: s.trees })), { trees: rest.trees, est: true }]);
+  const tracks = P.tracks && await j('tracks.json');
+  A.FX = P.build({ tracks, scene: g, groundHeight, polyline, patch, std, material: n => material(n), slots, sc, sv, rest });
+}
+async function init() {
+  if (LAYER !== 'ui') { buildMaterials(); sky = makeSky(); sky.geometry.scale(1000, 1000, 1000); scene.add(sky); }
+  for (const n of REGIONS) await buildRegion(n);
+  const ctx = { regions: R, heightIn: (n, x, z) => { const o = A; A = R[n]; const h = groundHeight(x, z); A = o; return h; } };
+  if (LAYER === '3d') $('ui').style.display = 'none';
+  if (LAYER === 'ui') { $('c').style.display = 'none'; document.documentElement.style.background = document.body.style.background = 'transparent'; }
+  TL = buildTimeline(ctx); window.DURATION = TL.duration; window.STILLS = TL.stills; await loadCards(TL.cards);
+  if (LAYER !== 'ui') for (const n of REGIONS) R[n].FX.route = buildRoute({ scene: R[n].group, legs: TL.legs(n) });
+  await document.fonts.ready;
+  for (const f of ['400 60px Anton', '900 40px Inter', '800 24px Inter', '900 30px "Noto Sans JP"']) await document.fonts.load(f, 'Aあ東京都四谷須賀神社階段信濃町駅前歩道橋飛騨古川市図書館岐阜県長野小海町松原湖富士山八ヶ岳日本糸守架空の');
+  A = null; window.renderAt(0); window.ready = true;
+}
+init().catch(e => { window.initError = String(e && e.stack || e); console.error(e); });

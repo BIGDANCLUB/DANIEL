@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 
 export const CURV = 1 / (2 * 7.4e6);          // earth curvature drop (with standard refraction)
+export const curvC = { value: new THREE.Vector2(0, 0) };      // where the drop is zero
 const rad = d => d * Math.PI / 180;
 export const [SUN_AZ, SUN_EL] = globalThis.FILM_SUN || [222, 24];       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
 export const sunDir = new THREE.Vector3(Math.sin(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)), Math.sin(rad(SUN_EL)), -Math.cos(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)));
@@ -121,15 +122,15 @@ export function patch(mat, opt = {}) {
   }
   const key = JSON.stringify([rects.length, !!opt.sea, opt.grade || 0, !!opt.leaf, !!opt.detail, opt.uvScale || 0, !!opt.vary, ...(opt.hook ? [opt.hook.key] : [])]);
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uCurv: { value: CURV }, uRects: { value: rects.length ? rects : [new THREE.Vector4()] }, uCasc: shadowInfo, uJit: jitter, uDetail: detailTex }, opt.hook?.uniforms);
+    Object.assign(sh.uniforms, { uCurv: { value: CURV }, uCurvC: curvC, uRects: { value: rects.length ? rects : [new THREE.Vector4()] }, uCasc: shadowInfo, uJit: jitter, uDetail: detailTex }, opt.hook?.uniforms);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vWp;\nuniform float uCurv;${opt.hook?.vert || ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vWp;\nuniform float uCurv; uniform vec2 uCurvC;${opt.hook?.vert || ''}`)
       .replace('#include <project_vertex>', `
         vec4 wpC = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           wpC = instanceMatrix * wpC;
         #endif
-        wpC = modelMatrix * wpC; vWp = wpC.xyz; ${opt.hook?.move || ''} wpC.y -= dot(wpC.xz, wpC.xz) * uCurv;
+        wpC = modelMatrix * wpC; vWp = wpC.xyz; ${opt.hook?.move || ''} wpC.y -= dot(wpC.xz - uCurvC, wpC.xz - uCurvC) * uCurv;
         vec4 mvPosition = viewMatrix * wpC; gl_Position = projectionMatrix * mvPosition;`);
     let pre = '';
     if (rects.length) pre += `for (int i = 0; i < ${rects.length}; i++) { vec4 r = uRects[i]; if (vWp.x > r.x && vWp.x < r.z && vWp.z > r.y && vWp.z < r.w) discard; }\n`;

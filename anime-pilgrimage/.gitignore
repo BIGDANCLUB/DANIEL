@@ -17,3 +17,8 @@ channel/out/
 02-evangelion/voice/lines/
 02-evangelion/voice/out/
 02-evangelion/voice/se/
+03-yourname/3d/*/build/
+03-yourname/3d/*/cache/
+03-yourname/3d/preview/
+03-yourname/3d/private/
+03-yourname/3d/stills/*.png

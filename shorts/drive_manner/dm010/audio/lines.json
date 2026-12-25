@@ -3,150 +3,200 @@
   "n": "01",
   "who": "kanamori",
   "text": "お、ここ空いてんじゃん！",
-  "file": "lines/01_kanamori.wav"
+  "file": "lines/01_kanamori.wav",
+  "sec": 1.373,
+  "take": "01_kanamori_y0"
  },
  {
   "n": "02",
   "who": "kanamori",
-  "text": "EV用？空いてんだから、いいだろ！",
-  "file": "lines/02_kanamori.wav"
+  "text": "充電専用？空いてんだから、いいだろ！",
+  "file": "lines/02_kanamori.wav",
+  "sec": 3.077,
+  "take": "02_kanamori_y0"
  },
  {
   "n": "03",
   "who": "evman",
   "text": "えっ、EVじゃない…",
-  "file": "lines/03_evman.wav"
+  "file": "lines/03_evman.wav",
+  "sec": 2.17,
+  "take": "03_evman_y0"
  },
  {
   "n": "04",
   "who": "evman",
   "text": "こっちは、あと3パーセントなのに",
-  "file": "lines/04_evman.wav"
+  "file": "lines/04_evman.wav",
+  "sec": 2.304,
+  "take": "04_evman_y0"
  },
  {
   "n": "05",
   "who": "evman",
   "text": "あ、ここなら届くな",
-  "file": "lines/05_evman.wav"
+  "file": "lines/05_evman.wav",
+  "sec": 1.278,
+  "take": "05_evman_y0"
  },
  {
   "n": "07",
   "who": "kanamori",
   "text": "は！？なんだこれ！",
-  "file": "lines/07_kanamori.wav"
+  "file": "lines/07_kanamori.wav",
+  "sec": 1.298,
+  "take": "07_kanamori_y0"
  },
  {
   "n": "08",
   "who": "kanamori",
   "text": "前も後ろも、出られねぇじゃん！",
-  "file": "lines/08_kanamori.wav"
+  "file": "lines/08_kanamori.wav",
+  "sec": 2.264,
+  "take": "08_kanamori_y0"
  },
  {
   "n": "09",
   "who": "kanamori",
   "text": "おい、どけよ！",
-  "file": "lines/09_kanamori.wav"
+  "file": "lines/09_kanamori.wav",
+  "sec": 1.637,
+  "take": "09_kanamori_y0"
  },
  {
   "n": "10",
   "who": "evman",
   "text": "充電中なんで、30分待ってください",
-  "file": "lines/10_evman.wav"
+  "file": "lines/10_evman.wav",
+  "sec": 2.277,
+  "take": "10_evman_y2"
  },
  {
   "n": "11",
   "who": "kanamori",
   "text": "30分！？カップ麺、10個作れんぞ！",
-  "file": "lines/11_kanamori.wav"
+  "file": "lines/11_kanamori.wav",
+  "sec": 2.432,
+  "take": "11_kanamori_y0"
  },
  {
   "n": "12",
   "who": "evman",
   "text": "ここ、充電する場所なんで",
-  "file": "lines/12_evman.wav"
+  "file": "lines/12_evman.wav",
+  "sec": 1.826,
+  "take": "12_evman_y0"
  },
  {
   "n": "13",
   "who": "kanamori",
   "text": "…空いてたんだよ！",
-  "file": "lines/13_kanamori.wav"
+  "file": "lines/13_kanamori.wav",
+  "sec": 1.43,
+  "take": "13_kanamori_y3"
  },
  {
   "n": "14",
   "who": "evman",
   "text": "じゃ、メシ食ってきまーす",
-  "file": "lines/14_evman.wav"
+  "file": "lines/14_evman.wav",
+  "sec": 1.349,
+  "take": "14_evman_y0"
  },
  {
   "n": "15",
   "who": "kanamori",
   "text": "まだかよ…まだかよ…",
-  "file": "lines/15_kanamori.wav"
+  "file": "lines/15_kanamori.wav",
+  "sec": 2.101,
+  "take": "15_kanamori_y0"
  },
  {
   "n": "16",
   "who": "kanamori",
   "text": "よっしゃ、終わった！",
-  "file": "lines/16_kanamori.wav"
+  "file": "lines/16_kanamori.wav",
+  "sec": 1.557,
+  "take": "16_kanamori_y0"
  },
  {
   "n": "17",
   "who": "kanamori",
   "text": "…あれ？戻ってこねぇ！",
-  "file": "lines/17_kanamori.wav"
+  "file": "lines/17_kanamori.wav",
+  "sec": 1.081,
+  "take": "17_kanamori_y0"
  },
  {
   "n": "18",
   "who": "evman",
   "text": "やっぱ、ご当地ソフトだよなぁ",
-  "file": "lines/18_evman.wav"
+  "file": "lines/18_evman.wav",
+  "sec": 2.475,
+  "take": "18_evman_y0"
  },
  {
   "n": "19",
   "who": "evman",
   "text": "お土産も、見ていこっと",
-  "file": "lines/19_evman.wav"
+  "file": "lines/19_evman.wav",
+  "sec": 1.496,
+  "take": "19_evman_y0"
  },
  {
   "n": "20",
   "who": "kanamori",
   "text": "充電、もう終わってんぞ！",
-  "file": "lines/20_kanamori.wav"
+  "file": "lines/20_kanamori.wav",
+  "sec": 1.915,
+  "take": "20_kanamori_y0"
  },
  {
   "n": "21",
   "who": "kanamori",
   "text": "ゴルフ、始まっちまうよ！",
-  "file": "lines/21_kanamori.wav"
+  "file": "lines/21_kanamori.wav",
+  "sec": 1.577,
+  "take": "21_kanamori_y0"
  },
  {
   "n": "22",
   "who": "kanamori",
   "text": "終わったら、すぐどけろよ！",
-  "file": "lines/22_kanamori.wav"
+  "file": "lines/22_kanamori.wav",
+  "sec": 1.604,
+  "take": "22_kanamori_y2"
  },
  {
   "n": "23",
   "who": "kanamori",
   "text": "みんなの場所だろ！迷惑なんだよ！",
-  "file": "lines/23_kanamori.wav"
+  "file": "lines/23_kanamori.wav",
+  "sec": 2.641,
+  "take": "23_kanamori_y0"
  },
  {
   "n": "24",
   "who": "minase",
   "text": "あの…私も、充電待ちなんですけど",
-  "file": "lines/24_minase.wav"
+  "file": "lines/24_minase.wav",
+  "sec": 2.863,
+  "take": "24_minase_p0"
  },
  {
   "n": "25",
   "who": "minase",
   "text": "2台とも、迷惑です",
-  "file": "lines/25_minase.wav"
+  "file": "lines/25_minase.wav",
+  "sec": 1.483,
+  "take": "25_minase_p1"
  },
  {
   "n": "26",
   "who": "kanamori",
   "text": "お、俺もかよぉぉ！",
-  "file": "lines/26_kanamori.wav"
+  "file": "lines/26_kanamori.wav",
+  "sec": 2.04,
+  "take": "26_kanamori_y1"
  }
 ]

@@ -1,6 +1,7 @@
 # ニュース解説 #3「ペプシの戦闘機」（横動画・4分31秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_03_pepsi.mp4
 - サムネ：thumbs/news_03_thumb_1.png（担当と会社）／thumbs/news_03_thumb_2.png（視聴者と友だち）
+- 12/25 ユーザー決定：先に出ている動画があるが、ペプシも出す
 - かぶり：猫ミームで先に出ている動画が3本ある（19分56秒・17.9万回の長い動画が1本、ショートが2本。research/news_overlap_20261225.md）
 
 ## タイトル案

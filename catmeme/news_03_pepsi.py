@@ -75,6 +75,12 @@ TV2 = tv([("Tシャツ", "75点"), ("革ジャン", "1450点"), ("ハリアー�
 CK, BR = check(), bars()
 
 
+def sheet(name, se, dur=6.0):
+    """ひと目で分かる資料を画面いっぱいに出す（make_news_sheets.py で作った絵。なければ入れない）"""
+    f = os.path.join(N.D.HERE, "parts", "news", name + ".png")
+    return K(f, [], None, "", se, (), dur) if os.path.exists(f) else None
+
+
 def cuts():
     b, bgm = [], []
     def music(f, ss=0.0, g=0.0): bgm.append((len(b), f, ss, g))
@@ -102,6 +108,8 @@ def cuts():
     music(MAIN)
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "世界的な\n[[コーラの会社]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.3, place="1996年・アメリカ ペプシ", note=IMG, pic=USF, bubble=True),
+        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\n1枚にまとめました", [(0, "page_turn_02", -6)], (), 2.2),
+        sheet("03_pepsi/pepsi_profile", [(0, "shine_kiraan_maou", -12, 1.5)], 6.5),
         duo(MEET, of(PEEK, SMUG), 1, "ライバルのコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], (), 2.0),
         duo(MEET, of(PEEK, SMUG), 1, "飲んでポイントを集めると\n景品がもらえるぞ！", [(0, "pafu", -6)], (), 2.5, "yellow"),
         duo(MEET, of(PEEK, SMUG), 0, "Tシャツが[[75点]]、\n革ジャンが[[1450点]]です", [(0, "coin_chariin", -8)], (), 2.5),
@@ -132,6 +140,8 @@ def cuts():
         duo(HOME, hm(NORM, THINK), 1, "……ってことは？", [(0, "tereterere", -10)], (), 1.4),
         duo(HOME, hm(RICH, THINK), 0, "[[約70万ドル]]で\n戦闘機が買える", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 2.0),
         duo(HOME, hm(RICH, THINK), 1, "戦闘機の値段は？", [(0, "kaan", -8)], (), 1.4),
+        duo(HOME, hm(RICH, THINK), 0, "調べておいた。\nこれがハリアーだ", [(0, "page_turn_01", -6)], (), 2.0),
+        sheet("03_pepsi/harrier", [(0, "anime_yugioh_kankon", -12, 1.5)], 6.5),
         duo(HOME, hm(RICH, THINK), 0, "約[[2300万ドル]]以上", [(0, "taiko_don", -6)], (), 1.6),
         K(HOME, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 4.0, pic=BR),
         duo(HOME, hm(RICH, THINK), 1, "日本円だと 約7600万円で\n約[[25億円]]の戦闘機だ", [(0, "pinpoon_note", -8)], (), 2.9, pic=JPF, bubble=True),
@@ -218,6 +228,7 @@ def cuts():
     music(END, 0.78)
     b += [
         card("まとめ", [(0.0, "hyoshigi_01", -8)], 1.2, "yellow", {"big"}),
+        sheet("03_pepsi/pepsi_timeline", [(0, "page_turn_02", -6)], 6.5),
         K(None, [], None, "CMに「戦闘機 [[700万ポイント]]」と出した", [(0, "button_39", -8)], (), 3.4,
           recap=trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 0, "集める人は\n[[絶対いません]]")),
         K(None, [], None, "ポイントは買えたので、[[約70万ドル]]で注文が来た", [(0, "click_tap_select_button", -8)], (), 3.6,
@@ -231,6 +242,7 @@ def cuts():
         pop((TO, YELL), "やめろーー！！", [(0, "game_smash_finish", -8, 1.5)], "purple", 1.7),
         K(M.SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
     ]
+    b = [x for x in b if x is not None]   # 資料がないコマは入れない
     pace(b, HOOK)
     return b, bgm
 

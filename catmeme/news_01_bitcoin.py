@@ -175,6 +175,27 @@ def photo(name, lr, spk, text, se=(), dur=3.0, bg_=None, **kw):
     return K(bg_ or HOME, [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)], spk, text, se, {"dark"}, dur, pic=fr, photo=True, **kw)
 
 
+PROFILE = os.path.join(N.D.HERE, "parts", "news", "01_bitcoin", "bithumb_profile.png")   # 12/25 ユーザー指定：ビッサムの会社紹介を1枚の資料で（中身と出どころは research/bithumb_profile_20261225.md）
+
+
+def PROFILE_BEATS(of):
+    """会社紹介の資料を画面いっぱいに出す（資料がなければ何も入れない）。前後に担当とビッサムのひと言"""
+    if not os.path.exists(PROFILE):
+        return []
+    return [
+        duo(OFFICE, of(PEEK, SMUG), 0, "どんな会社か、\n1枚にまとめました", [(0, "page_turn_02", -6)], (), 2.2),
+        K(PROFILE, [], None, "", [(0, "shine_kiraan_maou", -12, 1.5)], (), 6.5),
+        duo(OFFICE, of(PEEK, SMUG), 1, "な？ ちゃんとした\n会社だろ？", [(0, "hero_pose", -12, 1.2)], (), 2.0, "yellow"),
+        duo(OFFICE, of(PEEK, SMUG), 0, "はい。今日の\n午後7時までは", [(0, "sit_cute_chokon", -8)], (), 2.0),
+    ]
+
+
+def sheet(name, se, dur=6.0):
+    """ひと目で分かる資料を画面いっぱいに出す（make_news_sheets.py で作った絵。なければ入れない）"""
+    f = os.path.join(N.D.HERE, "parts", "news", name + ".png")
+    return K(f, [], None, "", se, (), dur) if os.path.exists(f) else None
+
+
 def fact(bg_, text, se, dur, col="white"):
     """数字を伝える場面。黒い画面ではなく、その場の背景を暗くして大きな字で出す"""
     return K(bg_, [], None, text, se, {"big", "dark"}, dur, col)
@@ -211,6 +232,7 @@ def cuts():
     b += [
         duo(OFFICE, of(DESK), 1, "韓国2位の\n[[暗号資産]]取引所です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.4, place="2026年2月6日・韓国 ビッサム", note=IMG, pic=KRF, bubble=True),
         photo("bithumb", of(PEEK, SMUG), 1, "これが\n[[ビッサム]]だ", [(0, "pinpon_notice", -8)], 2.4, OFFICE),
+        *PROFILE_BEATS(of),
         duo(OFFICE, of(PEEK, GLAD), 1, "今日はくじ引き！\n賞金は なんと約200円！", [(0, "pafu", -6)], (), 2.7, "yellow"),
         duo(OFFICE, of(PEEK, SMUG), 0, "……ジュース\n1本分ですね", [(0, "deflate_hyororo", -16, 1.0)], (), 1.6),
         duo(OFFICE, of(PEEK, GLAD), 1, "当選は249人、\n合計[[62万ウォン]]！", [(0, "coin_chariin", -8)], (), 2.4),
@@ -241,6 +263,9 @@ def cuts():
         duo(HOME, hm(RICH, GLARE), 1, "落ち着け。200円のくじで\n人生は変わらん", [(0, "frying_pan_kaan", -8)], (), 2.2),
         duo(HOME, hm(NORM, THINK), 0, "そもそも2000枚って\nどのくらい？", [(0, "question_mark_pop_confused_huh", -8)], (), 2.1),
         duo(HOME, hm(NORM, THINK), 1, "日本円だと1枚\n約[[1000万円]]だぞ", [(0, "pinpoon_note", -8)], (), 2.3, pic=JPF, bubble=True),
+        duo(HOME, hm(SUR, THINK), 0, "ビットコインって\nそんなに高いの！？", [(0, "question_hatena_maou", -10)], (), 1.9),
+        duo(HOME, hm(SUR, THINK), 1, "10年で約200倍だ。\nこれを見ろ", [(0, "page_turn_02", -6)], (), 2.0),
+        sheet("01_bitcoin/btc_price", [(0, "shine_kira_01", -12)], 6.0),
         duo(HOME, hm(SUR, THINK), 1, "しかも249人に\n合計62万枚", [(0, "taiko_don", -6)], (), 2.1),
         duo(HOME, hm(SUR, THINK), 1, "世界中のビットコインの\n[[約3%]]だ", [(0, "chan_light_high", -10)], {"zoom"}, 2.3),
         duo(HOME, hm(SUR, THINK), 0, "くじの景品の\n規模じゃない！", [(0, "anime_shinchan_taraan", -8)], {"shake"}, 1.5),
@@ -286,6 +311,9 @@ def cuts():
         trio(OFFICE, (TA, PEEK), (GH, GHOST), (BI, PANIC), 2, "できるなーー！！", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.5, "red"),
         duo(OFFICE, of(PEEK, PANIC), 1, "止めろ！\n全部止めろ！！", [(0, "game_smash_challenger", -8, 1.4)], {"shake"}, 1.6, "red"),
         fact(OFFICE, "午後7時35分〜40分\n取引と出金を停止", [(0.0, "gong_match_end", -10, 1.6)], 2.3),
+        duo(OFFICE, of(PEEK, PANIC), 0, "ここまでを\n1枚にまとめました", [(0, "page_turn_01", -6)], (), 2.0),
+        sheet("01_bitcoin/night_timeline", [(0, "pinpoon_note", -10)], 6.5),
+        duo(OFFICE, of(PEEK, PANIC), 1, "まとめてる\n場合か！！", [(0, "tsukkomi_bishi", -6)], {"shake"}, 1.5, "red"),
         duo(KROOM, tr(RICH, TABBY), 1, "あ、値段が\n元にもどった", [(0, "pikoon_retro", -8)], {"whip"}, 1.8, place="暴落から約5分"),
         duo(KROOM, tr(RICH, WIDE), 1, "5分前に売った\nぼくの立場は！？", [(0, "glass_break_01", -10)], {"shake"}, 1.9, "red"),
         duo(HOME, hm(RICH, GLARE), 0, "あれ？\n画面が動かない", [(0, "pc_warning", -10)], {"whip"}, 1.8),

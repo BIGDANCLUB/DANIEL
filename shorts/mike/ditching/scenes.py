@@ -244,7 +244,13 @@ def flooding(n):
     """The aisle turns into a river."""
     cabin(range(0, 7), power=0.5, outside="3c88a8", bins_open=((-1, 1), (1, 3)))
     level = surface("2f86a6", 0.62, 1.0, 7)
-    foam = sprites(110, "e8f6fa", 4, 0.8, 0.8)
+    foam = sprites(230, "dff1f6", 4, 0.72, 0.6)
+    drops = []
+    white = mat("e6f7fb", 0.15, light=0.25)
+    rng = random.Random(8)
+    for _ in range(150):
+        o = smooth_(ball((0, 0, 0), (1, 1, 1), white))
+        drops.append((o, rng.uniform(-1, 1), rng.random(), rng.uniform(0.4, 1.3), rng.uniform(0.004, 0.013)))
     bags = [box((0, 0, 0), d, mat(c, 0.6), 0.04) for d, c in (((0.4, 0.22, 0.3), "8a3b2a"), ((0.34, 0.2, 0.42), "2f5f4a"), ((0.24, 0.12, 0.34), "c9ccd0"), ((0.3, 0.02, 0.2), "f1efe6"))]
     lamp((0.2, -1.2, 1.9), 40, "bfe6ff", 0.8, (0, 1.5, 0.4))
     exit_sign((0, 5.75, 1.85), None, 0, 1.5)
@@ -254,9 +260,16 @@ def flooding(n):
         level(z, t * 1.6, 0.08)
         front = mix(4.6, -0.8, smooth(u, 0, 0.75))
         for o, d, a in foam:
-            o.location = (d.x * 0.6, front + abs(d.y) * 0.9 + 0.1 * sin(t * 12 + a * 9), z + 0.02 + 0.16 * abs(sin(t * 9 + a * 12)) + 0.04 * d.z)
-            s = 0.07 + 0.17 * a
-            o.scale = (s, s, s)
+            # A low, broken crest: tight at the leading edge, thin streaks left behind it.
+            back = abs(d.y) * (0.16 if a < 0.7 else 1.1)
+            crest = 0.13 * math.exp(-back * 5) * abs(sin(t * 8 + a * 12))
+            o.location = (d.x * 0.5, front + back + 0.05 * sin(t * 12 + a * 9), z + 0.01 + crest)
+            s = 0.025 + 0.055 * ((a * 7) % 1)
+            o.scale = (s, s * 0.7, s)
+        for o, x, a, v, r in drops:
+            q = (t * 1.9 + a) % 1
+            o.location = (x * 0.6 * (1 + 0.3 * q), front + 0.15 - 0.55 * q * v, z + 0.04 + (1.7 * q - 1.9 * q * q) * 0.42 * v)
+            o.scale = (r, r * 1.5, r)
         for k, o in enumerate(bags):
             y = 4.4 - 4.6 * smooth(u, 0.05 * k, 0.8 + 0.06 * k) + 0.5 * k
             o.location = ((-0.14, 0.16, -0.05, 0.2)[k], y, z + 0.06 + 0.03 * sin(t * 6 + k))

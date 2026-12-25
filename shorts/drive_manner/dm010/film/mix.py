@@ -47,7 +47,7 @@ def beep(x, n=5): [add(x + k * .24, np.sin(tau * 1046 * T_(.11)) * np.minimum(1,
 beep(.05, 4); pop(at("2", "sign"), .03); hit(at("2", "bay"), .05); [step(at("2", "leave") + .08 + k * .17, .030) for k in range(3)]
 u = T_(1.0); add(at("3", "evArrive"), np.sin(tau * (430 * u - 60 * u * u)) * np.sin(np.pi * u) ** 2, .010, .2)        # EVの静かな走る音
 tone(at("4", "meter"), [740, 740], .030, .14); hit(at("5", "evBlock") + .1, .045); tick(at("5", "port", .30), .7, .06); tick(at("5", "port", .30) + .07, .5, .07); tone(at("6", "screen") + .05, [784, 988, 1319], .045, .13)
-hit(at("7", "sStop") + .02, .07); pop(at("8", "block"), .03); hit(at("8", "sRage"), .05); hit(at("10", "sClose"), .06); [tick(at("11", "sMid") + .15 + k * .13, 1.2, .02) for k in range(6)]; pop(at("12", "paint"), .035)
+hit(at("7", "sStop") + .02, .07); pop(at("8", "block"), .03); hit(at("8", "sRage"), .05); hit(at("9", "sLook"), .05); hit(at("10", "peek"), .045); tone(at("11", "screen") + .02, [988, 988], .025, .10); [tick(at("11", "sMid") + .15 + k * .13, 1.2, .02) for k in range(6)]; pop(at("13", "paint"), .035); hit(at("17b", "kRage"), .06)
 [step(at("14", "eWalk") + .25 + k * .24, .028) for k in range(3)]; q = at("15", "screen"); w = at("15", "screen", 1) - q; [tick(q + w * k / 12, 1.5, .020) for k in range(12)]
 tone(at("16", "screen") + .03, [1047, 1319, 1568, 2093], .045, .11); hit(at("17", "kFront"), .05); pop(at("18", "eSoft"), .03); pop(at("19", "eGift"), .03); hit(at("20", "kLean"), .055)
 [tick(at("21", "kFront") + .1 + k * .25, 1, .03) for k in range(5)]; hit(at("22", "kRage"), .06); hit(at("23", "sPoint"), .055); pop(at("23", "irony"), .04); pop(at("24", "crowd"), .03); hit(at("25", "sFist"), .06); hit(at("26", "sSky"), .07)

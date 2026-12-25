@@ -36,23 +36,24 @@ export async function createActors(base, car, ev, inside) {
   const swing = (b, ph, amp) => { for (const [side, o] of [['left', 0], ['right', PI]]) { const s = sin(ph + o); b(side + 'UpperLeg').rotation.x = -.42 * s * amp; b(side + 'LowerLeg').rotation.x = (.15 + .5 * Math.max(0, cos(ph + o))) * amp; b(side + 'Foot').rotation.x = -.12 * amp } }
   function seated(s) {
     const { id, name, u, cueU: c, t } = s, n = parseInt(id), v = s.mouth.kanamori ?? REST, a = v.amp; for (const [o, q] of restK) o.quaternion.copy(q)
-    let mood = n <= 2 ? (n === 1 ? 'smile' : 'smug') : n === 16 ? 'crazy' : n === 17 ? 'stunned' : n === 21 ? 'scream' : 'angry', hx = .03 + .09 * a * sin(t * 13), hy = .03 * sin(t * 4), hz = .03 * sin(t * 5), lean = 0
+    let mood = id === '17b' ? 'scream' : n <= 2 ? (n === 1 ? 'smile' : 'smug') : n === 16 ? 'crazy' : n === 17 ? 'stunned' : n === 21 ? 'scream' : 'angry', hx = .03 + .09 * a * sin(t * 13), hy = .03 * sin(t * 4), hz = .03 * sin(t * 5), lean = 0
     if (id === '1') { hy += name === 'kWin' ? -.5 : .3; hz -= .08 } if (id === '2') { hz += .10; hx -= .07 }
     if (id === '15') { lean = .06 + .03 * sin(t * 24); hx += .05 * abs(sin(t * 12)); hy += .25 * sin(t * 2.2) } if (id === '16') { hx -= .10; hz += .10 * sin(t * 9); lean = -.05 }
-    if (id === '17') { hy += .5 * sin(c * PI * 2.2); hx -= .05 } if (['20', '22'].includes(id)) { lean = .14; hx -= .05 } if (id === '21') { hx += .16 * (1 - E(c, .4, .6)); hz += .05 * sin(t * 21) }
+    if (id === '17') { hy += .5 * sin(c * PI * 2.2); hx -= .05 } if (['20', '20b', '22'].includes(id)) { lean = .14; hx -= .05 } if (id === '21') { hx += .16 * (1 - E(c, .4, .6)); hz += .05 * sin(t * 21) }
     if (name === 'kIn') hy += .42; if (name === 'kRage') hy += .26; if (name === 'kWin' || name === 'kLean') hy -= .55
     kb('spine').rotation.x += lean * .7; kb('chest').rotation.x += lean * .4; kb('head').rotation.x += hx; kb('head').rotation.y += .66 * hy; kb('head').rotation.z += hz; kb('neck').rotation.y += .34 * hy; K.actor.updateMatrixWorld(true)
     const F = K.group.parent, hand = (side, d, pole, dir, th, bend, pt) => reach(K.actor, F, side, [HK[0] + d[0], HK[1] + d[1], HK[2] + d[2]], pole, dir, th, bend, pt), both = (f) => { for (const [sd, m] of [['left', 1], ['right', -1]]) f(sd, m) }
     if (id === '2') hand('right', [-.16, .48 + .03 * sin(t * 6), .32], [-1, -1, -.2], [-.35, .6, .75], [-.9, .3, -.2], .15)
     if (id === '16') { const b = .06 * abs(sin(t * 10)); both((sd, m) => hand(sd, [.29 * m, .40 + b, .27], [m, -1, -.2], [-.10 * m, 1, .15], [-m, .1, -.2], 1.2)) }
-    if (id === '20') hand('left', [.19, .53 + .02 * sin(t * 12) * a, .24], [1, -.9, 0], [-.15, .85, .35], [-.2, -.2, 1], .3)
+    if (id === '17b') { const b = .05 * abs(sin(t * 12)); both((sd, m) => hand(sd, [.33 * m, .30 + b, .22], [m, -1, -.2], [.3 * m, .8, .4], [m, .2, -.4], .4)) }
+    if (id === '20' || id === '20b') hand('left', [.19, .53 + .02 * sin(t * 12) * a, .24], [1, -.9, 0], [-.15, .85, .35], [-.2, -.2, 1], .3)
     if (id === '21') { hand('left', [.05, .42, .30], [1, -1, -.2], [-1, .12, .06], [0, .1, 1], .8); hand('right', [-.10, .44 + .02 * abs(sin(t * 16)), .37], [-1, -1, -.2], [.62, .1, .5], [-.1, 1, .1], .8, true) }
     if (id === '22') { const b = .10 * abs(sin(c * PI * 4)); hand('right', [-.24, .46 + b, .34], [-1, -1, -.1], [.1, .5, .8], [.3, 1, -.3], 1.25) }
     kFace(K.vrm.expressionManager, mk, mood, v, t, { lookLeft: id === '17' ? .5 * abs(sin(c * 7)) : 0 })
   }
   function standing(s) {
     const { id, name, u, cueU: c, t } = s, n = parseInt(id), v = s.mouth.kanamori ?? REST, a = v.amp
-    S.visible = (n >= 7 && n <= 14) || n >= 23 || name === 'leave'; if (!S.visible) return
+    S.visible = (n >= 7 && n <= 13) || n >= 23 || name === 'leave'; if (!S.visible) return
     for (const [k, r] of Object.entries(stand)) sb(k).quaternion.fromArray(r.rotation); swing(sb, 0, 0); S.updateMatrixWorld(true)
     let x = -.92, z = .34, yaw = PI / 2, mood = 'angry', hx = .03 + .08 * a * sin(t * 13), hy = .03 * sin(t * 4), hz = .03 * sin(t * 5), lean = 0
     const hand = (side, d, pole, dir, th, bend = .3, pt) => reach(S, S, side, d, pole, dir, th, bend, pt), both = (f) => { for (const [sd, m] of [['left', 1], ['right', -1]]) f(sd, m) }
@@ -61,15 +62,16 @@ export async function createActors(base, car, ev, inside) {
     if (id === '7') { x = -2.75; z = 2.2; yaw = .95; if (name === 'over') yaw = 1.75; mood = 'stunned'; hx -= .06; if (name === 'sStop') { const p = E(c, 0, .22); x -= .45 * (1 - p); swing(sb, t * 9, 1 - p) } lean = -.05 }
     if (id === '8') { x = -2.75; z = 2.2; yaw = .55; mood = 'scream'; hy += .5 * sin(c * 12) }
     if (id === '9' || id === '11' || id === '12' || id === '10' || id === '13' || id === '14') { x = -2.75; z = 3.1; yaw = PI / 2 }
-    if (id === '9') { lean = .12; hx -= .02 } if (id === '10') { mood = c > .55 ? 'stunned' : 'angry' } if (id === '11') { mood = c < .45 ? 'stunned' : 'scream'; if (c < .4) hx -= .10 } if (id === '12') mood = 'awkward'
+    if (id === '9') { x = -2.75; z = 2.4; yaw = name === 'sLook' ? .35 : PI / 2; hy += .85 * sin(c * PI * 2.4); mood = 'angry' } if (id === '10') { x = .02; z = 3.14; yaw = PI; lean = .62; hx -= .42; hy += .5 * sin(c * 9); mood = c > .5 ? 'stunned' : 'angry' } if (id === '11') { mood = c < .45 ? 'stunned' : 'scream'; if (c < .4) hx -= .10 } if (id === '12') mood = 'awkward'
     if (id === '13') { mood = c < .3 ? 'awkward' : 'angry'; hy += .55 * (1 - E(c, .25, .4)); hz -= .06 } if (id === '14') mood = 'stunned'
     if (n >= 23) { x = -2.95; z = 3.0; yaw = .06 }
     if (id === '23') { yaw = .45; mood = 'angry'; hy += .15 } if (id === '24') { mood = 'smug'; hx += .16 * abs(sin(t * 5.2)) } if (id === '25') { mood = 'angry'; lean = .06 } if (id === '26') { mood = 'scream'; lean = -.13; hx -= .30; hz += .04 * sin(t * 25) }
     sb('spine').rotation.x += lean * .7; sb('chest').rotation.x += lean * .5; sb('head').rotation.x += hx; sb('head').rotation.y += hy * .7; sb('neck').rotation.y += hy * .3; sb('head').rotation.z += hz
-    S.position.set(x, .004, z); S.rotation.y = yaw; S.updateMatrixWorld(true)
+    S.position.set(x, id === '10' ? -.16 : .004, z); S.rotation.y = yaw; S.updateMatrixWorld(true)
     if (id === '7' || name === 'leave') { const k = id === '7' ? .02 * sin(t * 30) * (1 - c) : 0, q = [-.17, 1.16 + k, .30]; if (id === '7') { hand('right', q, [-1, -1, -.3], [.55, .15, .8], [-.1, 1, 0], .8); coffee.visible = true; coffee.position.set(-.105, 1.205 + k, .385); coffee.rotation.set(.1 + .5 * k * 8, 0, .1) } else hand('right', [-.36, 1.50 + .03 * sin(t * 11), .06], [-1, -.6, 0], [-.05, 1, .05], [1, 0, .1], .1) }
     if (id === '8') both((sd, m) => hand(sd, [.36 * m, 1.18 + .05 * sin(t * 11 + m), .26], [m, -1, -.3], [.75 * m, .35, .55], [m * .2, 1, -.3], .12))
-    if (id === '9') hand('right', [-.17, 1.32 + .02 * sin(t * 15) * a, .44], [-1, -1, -.2], [.10, .08, 1], [-.1, 1, .1], .8, true)
+    if (id === '9') both((sd, m) => hand(sd, [.36 * m, 1.16 + .04 * sin(t * 9), .24], [m, -1, -.3], [.7 * m, .3, .6], [m * .2, 1, -.3], .15))
+    if (id === '10') both((sd, m) => hand(sd, [.17 * m, 1.34, .42], [m, -.6, -.2], [-.35 * m, .9, .2], [0, .2, -1], .25))
     if (id === '11') { if (c < .42) both((sd, m) => hand(sd, [.25 * m, 1.40, .24], [m, -1, -.2], [.25 * m, .9, .3], [m * .3, 0, -1], .15)); else { const j = abs(sin(c * 24)); hand('left', [.13, 1.26, .31], [1, -1, -.2], [-.12, .96, .22], [.4, .1, -1], .12); hand('right', [-.10, 1.30 + .02 * j, .37], [-1, -1, -.2], [.80, .25, .3], [-.1, 1, .1], .8, true) } }
     if (id === '13') hand('right', [-.12, 1.58 + .01 * sin(t * 14), .02], [-1, .1, .2], [.5, .8, -.3], [.4, .1, 1], .5)
     if (id === '10' || id === '12' || id === '14') both((sd, m) => hand(sd, [.28 * m, .98, .16], [m, -.4, -.5], [.1 * m, -.7, .7], [0, .6, .7], .5))
@@ -81,7 +83,7 @@ export async function createActors(base, car, ev, inside) {
   }
   function evman(s) {
     const { id, name, u, cueU: c, t } = s, n = parseInt(id), v = s.mouth.evman ?? REST, a = v.amp, inCar = id === '3' || id === '4' || id === '5' && name === 'eWin'
-    M.visible = inCar || (n >= 9 && n <= 14) || id === '18' || id === '19' || (id === '5' && name === 'plugIn'); ice.visible = id === '18'; box.visible = id === '19'; if (!M.visible) return
+    M.visible = inCar || id === '14' || id === '18' || id === '19' || (id === '5' && name === 'plugIn'); ice.visible = id === '18'; box.visible = id === '19'; if (!M.visible) return
     for (const [o, q, p] of restE) { o.quaternion.copy(q); o.position.copy(p) }
     let hx = .02 + .035 * a * sin(t * 9), hy = .04 * sin(t * 2), hz = .035 * sin(t * 2.6)
     const e = { relaxed: .4, happy: .35, blink: blinks(t, 3.4, .8) }

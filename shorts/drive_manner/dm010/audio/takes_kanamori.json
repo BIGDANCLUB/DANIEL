@@ -33,12 +33,6 @@
   },
   {
    "who": "kanamori",
-   "say": "おい、どけよ！",
-   "tone": "詰めよって、どなる",
-   "out": "takes/09_kanamori.wav"
-  },
-  {
-   "who": "kanamori",
    "say": "さんじゅっぷん！？カップ麺、じゅっこ作れんぞ！",
    "tone": "声が裏返るほど驚いて、あきれて怒る",
    "out": "takes/11_kanamori.wav"
@@ -108,6 +102,30 @@
    "say": "めいわくだろーーっ！",
    "tone": "空に向かって絶叫",
    "out": "takes/26_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "おい、だれの車だよ！？",
+   "tone": "まわりに向かってどなる",
+   "out": "takes/09_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "だれもいねぇ！",
+   "tone": "車の中をのぞいて、驚いて怒る",
+   "out": "takes/10_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "どこ行ったんだよ！",
+   "tone": "あせって、いらいらして叫ぶ",
+   "out": "takes/17b_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "おーい！でてこーい！",
+   "tone": "遠くの店に向かって大声で",
+   "out": "takes/20b_kanamori.wav"
   }
  ]
 }

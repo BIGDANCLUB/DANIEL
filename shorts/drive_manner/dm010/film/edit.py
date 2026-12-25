@@ -16,20 +16,21 @@ CUES = """
 4|こっちはあとさんぱあせんとなのに|3パーセント|5|meter:38 eFront:34 bay:28|0
 5|あここならとどくな|届く||evBlock:52 port:48|0
 6||||screen:1|0
+14|じゃめしくってきまあす|メシ||eClose:44 eWalk:56|0
 7|はなんだこれ|なんだこれ||sStop:55 over:45|0
 8|まえもうしろもでられねえじゃん|出られねぇ|6|block:48 sRage:52|0
-9|おいどけよ|どけよ||duo:58 sMid:42|0
-10|じゅうでんちゅうなんでさんじゅっぷんまってください|30分|7|eMid:36 eClose:30 sClose:34|0
-11|さんじゅっぷんかっぷめんじゅっこつくれんぞ|10個|5|sClose:34 sMid:40 sClose:26|0
-12|ここじゅうでんするばしょなんで|充電する場所|3|eMid:36 paint:34 sClose:30|0
-13|あいてたんだよ|空いてた||sMid:52 sClose:48|0
-14|じゃめしくってきまあす|メシ||eClose:42 eWalk:58|0
+9|おいだれのくるまだよ|誰の車||sLook:58 over:42|0
+10|だれもいねえ|誰も||peek:64 evEmpty:36|0
+11|さんじゅっぷんかっぷめんじゅっこつくれんぞ|10個|5|screen:28 sClose:36 sMid:36|0
+13|あいてたんだよ|空いてた||paint:34 sMid:36 sClose:30|0
 15|まだかよまだかよ|まだかよ||kIn:46 screen:54|0
 16|よっしゃおわった|終わった||screen:42 kFront:58|0
 17|あれもどってこねえ|戻ってこねぇ||shopView:46 kFront:54|0
+17b|どこいったんだよ|どこ||kRage:54 evEmpty:46|0
 18|やっぱごとうちそふとだよなあ|ご当地ソフト|4|eSoft:46 eSoftClose:54|0
 19|おみやげもみていこっと|お土産||eGift:46 eGiftClose:54|0
 20|じゅうでんもうおわってんぞ|終わってんぞ||kLean:60 evEmpty:40|0
+20b|おおいでてこおい|出てこーい||kLean:50 shopView:50|0
 21|ごるふはじまっちまうよ|ゴルフ||kFront:58 kClose:42|0
 22|おわったらすぐどけろよ|すぐどけろ||kRage:54 kIn:46|0
 23|ここはじゅうでんするばしょだぞ|充電する場所|4|sPoint:36 irony:34 sPoint:30|0
@@ -93,7 +94,7 @@ for v in voices:
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 cap("16", vt["16"]["start"] + .05, vt["16"]["end"], "note16", "30分後")
-cap("17", vt["17"]["start"] + .05, vt["17"]["end"], "note17", "40分経過")
+cap("17", vt["17"]["start"] + .05, min(vt["17b"]["end"], vt["17"]["start"] + 2.45), "note17", "40分経過")
 cap("20", vt["20"]["start"] + .05, vt["20"]["end"], "note20", "1時間経過")
 c = [s for s in shots if s["n"] == "26" and s["name"] == "end"][0]; cap("26", c["start"] + .35, T - .08, "result", "あなたもです。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)

@@ -90,7 +90,7 @@ T = np.ceil((end + .95) * 15) / 15; prev["t1"] = round(end + .10, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
     put(c["n"], c["body"], c["t0"], c["t1"])
-put("26", "end:1", prev["t1"], T)
+shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 cap("16", vt["16"]["start"] + .05, vt["16"]["end"], "note16", "30分後")
 cap("17", vt["17"]["start"] + .05, vt["17"]["end"], "note17", "40分経過")

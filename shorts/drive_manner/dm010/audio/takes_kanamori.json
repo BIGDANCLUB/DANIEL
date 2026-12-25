@@ -51,14 +51,14 @@
   },
   {
    "who": "kanamori",
-   "say": "まだかよ…まだかよ…",
-   "tone": "貧乏ゆすりしながら、小声でいらいら。だんだん強く",
+   "say": "まだかよ。まだかよ！",
+   "tone": "いらいらして",
    "out": "takes/15_kanamori.wav"
   },
   {
    "who": "kanamori",
    "say": "よっしゃ、終わった！",
-   "tone": "ガッツポーズ。大喜び",
+   "tone": "喜んで、だみ声で",
    "out": "takes/16_kanamori.wav"
   },
   {

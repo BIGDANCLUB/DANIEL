@@ -108,16 +108,16 @@
   "who": "kanamori",
   "text": "まだかよ…まだかよ…",
   "file": "lines/15_kanamori.wav",
-  "sec": 2.101,
-  "take": "15_kanamori_y0"
+  "sec": 1.53,
+  "take": "15_kanamori_y3"
  },
  {
   "n": "16",
   "who": "kanamori",
   "text": "よっしゃ、終わった！",
   "file": "lines/16_kanamori.wav",
-  "sec": 1.557,
-  "take": "16_kanamori_y0"
+  "sec": 2.171,
+  "take": "16_kanamori_y3"
  },
  {
   "n": "17",
@@ -188,8 +188,8 @@
   "who": "minase",
   "text": "2台とも、迷惑です",
   "file": "lines/25_minase.wav",
-  "sec": 1.483,
-  "take": "25_minase_p1"
+  "sec": 1.757,
+  "take": "25_minase_p3"
  },
  {
   "n": "26",

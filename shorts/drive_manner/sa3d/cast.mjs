@@ -4,6 +4,7 @@ import { reach } from '../dm006/film/props.mjs'
 import { ease as E } from '../aori3d/motion.mjs'
 import { load, recolor, EVMAN, roundGlasses } from './look.mjs'
 import { SHOP } from './stage.mjs'
+import { walker } from './walk.mjs'
 const { sin, cos, PI, abs } = Math, VOW = ['aa', 'ih', 'ou', 'ee', 'oh'], REST = { amp: 0, w: {} }
 const pulse = (t, a, b, d = .15) => E(t, a, a + d) * (1 - E(t, b - d, b)), blinks = (t, p, o = 0) => 1 - E(abs(((t + o) % p) - p * .5), .02, .11)
 const mouths = (r) => { const l = []; r.traverse((o) => { if (o.morphTargetDictionary?.aa != null) l.push(o) }); return l }
@@ -33,7 +34,8 @@ export async function createActors(base, car, ev, inside) {
   const spec = ev.getObjectByName('World').userData, restE = []; M.traverse((o) => { if (o.isBone) restE.push([o, o.quaternion.clone(), o.position.clone()]) })
   // ---- 通行人
   const walkers = [m2, m3].map((g, i) => { const r = g.scene; g.userData.vrm.update(0); prep(r); base.root.add(r); for (const s of [1, -1]) r.getObjectByName((s > 0 ? 'left' : 'right') + 'UpperArm').rotation.z -= s * 1.28; return { r, em: g.userData.vrm.expressionManager, head: r.getObjectByName('head'), h0: r.getObjectByName('head').rotation.clone(), i } })
-  const swing = (b, ph, amp) => { for (const [side, o] of [['left', 0], ['right', PI]]) { const s = sin(ph + o); b(side + 'UpperLeg').rotation.x = -.42 * s * amp; b(side + 'LowerLeg').rotation.x = (.15 + .5 * Math.max(0, cos(ph + o))) * amp; b(side + 'Foot').rotation.x = -.12 * amp } }
+  const hipS = sb('hips').position.clone(); S.rotation.set(0, 0, 0); S.position.set(0, 0, 0); for (const [k, r] of Object.entries(stand)) sb(k).quaternion.fromArray(r.rotation); const walkS = walker(S, sb, { stride: 1.40 })
+  M.position.set(0, 0, 0); M.rotation.set(0, 0, 0); const walkM = walker(M, eb, { stride: 1.34 })
   function seated(s) {
     const { id, name, u, cueU: c, t } = s, n = parseInt(id), v = s.mouth.kanamori ?? REST, a = v.amp; for (const [o, q] of restK) o.quaternion.copy(q)
     let mood = id === '17b' ? 'scream' : n <= 2 ? (n === 1 ? 'smile' : 'smug') : n === 16 ? 'crazy' : n === 17 ? 'stunned' : n === 21 ? 'scream' : 'angry', hx = .03 + .09 * a * sin(t * 13), hy = .03 * sin(t * 4), hz = .03 * sin(t * 5), lean = 0
@@ -54,12 +56,12 @@ export async function createActors(base, car, ev, inside) {
   function standing(s) {
     const { id, name, u, cueU: c, t } = s, n = parseInt(id), v = s.mouth.kanamori ?? REST, a = v.amp
     S.visible = (n >= 7 && n <= 13) || n >= 23 || name === 'leave'; if (!S.visible) return
-    for (const [k, r] of Object.entries(stand)) sb(k).quaternion.fromArray(r.rotation); swing(sb, 0, 0); S.updateMatrixWorld(true)
+    for (const [k, r] of Object.entries(stand)) sb(k).quaternion.fromArray(r.rotation); for (const sd of ['left', 'right']) for (const j of ['UpperLeg', 'LowerLeg', 'Foot']) sb(sd + j).quaternion.fromArray(stand[sd + j]?.rotation ?? [0, 0, 0, 1]); sb('hips').position.copy(hipS); S.updateMatrixWorld(true); let walked = null
     let x = -.92, z = .34, yaw = PI / 2, mood = 'angry', hx = .03 + .08 * a * sin(t * 13), hy = .03 * sin(t * 4), hz = .03 * sin(t * 5), lean = 0
     const hand = (side, d, pole, dir, th, bend = .3, pt) => reach(S, S, side, d, pole, dir, th, bend, pt), both = (f) => { for (const [sd, m] of [['left', 1], ['right', -1]]) f(sd, m) }
     coffee.visible = false
-    if (name === 'leave') { x = -1.6 - .1 * u; z = 3.6 + 2.4 * u; yaw = -.15; swing(sb, t * 9, 1) }
-    if (id === '7') { x = -2.75; z = 2.2; yaw = .95; if (name === 'over') yaw = 1.75; mood = 'stunned'; hx -= .06; if (name === 'sStop') { const p = E(c, 0, .22); x -= .45 * (1 - p); swing(sb, t * 9, 1 - p) } lean = -.05 }
+    if (name === 'leave') { walked = .25 + 1.45 * s.sec; yaw = -.32; x = -1.55 + sin(yaw) * walked; z = 3.7 + cos(yaw) * walked }
+    if (id === '7') { x = -2.75; z = 2.2; yaw = .95; if (name === 'over') yaw = 1.75; mood = 'stunned'; hx -= .06; lean = name === 'sStop' ? .10 - .16 * E(c, .02, .14) : -.05 }
     if (id === '8') { x = -2.75; z = 2.2; yaw = .55; mood = 'scream'; hy += .5 * sin(c * 12) }
     if (id === '9' || id === '11' || id === '12' || id === '10' || id === '13' || id === '14') { x = -2.75; z = 3.1; yaw = PI / 2 }
     if (id === '9') { x = -2.75; z = 2.4; yaw = name === 'sLook' ? .35 : PI / 2; hy += .85 * sin(c * PI * 2.4); mood = 'angry' } if (id === '10') { x = .02; z = 3.14; yaw = PI; lean = .62; hx -= .42; hy += .5 * sin(c * 9); mood = c > .5 ? 'stunned' : 'angry' } if (id === '11') { mood = c < .45 ? 'stunned' : 'scream'; if (c < .4) hx -= .10 } if (id === '12') mood = 'awkward'
@@ -67,6 +69,7 @@ export async function createActors(base, car, ev, inside) {
     if (n >= 23) { x = -2.95; z = 3.0; yaw = .06 }
     if (id === '23') { yaw = .45; mood = 'angry'; hy += .15 } if (id === '24') { mood = 'smug'; hx += .16 * abs(sin(t * 5.2)) } if (id === '25') { mood = 'angry'; lean = .06 } if (id === '26') { mood = 'scream'; lean = -.13; hx -= .30; hz += .04 * sin(t * 25) }
     sb('spine').rotation.x += lean * .7; sb('chest').rotation.x += lean * .5; sb('head').rotation.x += hx; sb('head').rotation.y += hy * .7; sb('neck').rotation.y += hy * .3; sb('head').rotation.z += hz
+    if (walked !== null) walkS.step(walked)
     S.position.set(x, id === '10' ? -.16 : .004, z); S.rotation.y = yaw; S.updateMatrixWorld(true)
     if (id === '7' || name === 'leave') { const k = id === '7' ? .02 * sin(t * 30) * (1 - c) : 0, q = [-.17, 1.16 + k, .30]; if (id === '7') { hand('right', q, [-1, -1, -.3], [.55, .15, .8], [-.1, 1, 0], .8); coffee.visible = true; coffee.position.set(-.105, 1.205 + k, .385); coffee.rotation.set(.1 + .5 * k * 8, 0, .1) } else hand('right', [-.36, 1.50 + .03 * sin(t * 11), .06], [-1, -.6, 0], [-.05, 1, .05], [1, 0, .1], .1) }
     if (id === '8') both((sd, m) => hand(sd, [.36 * m, 1.18 + .05 * sin(t * 11 + m), .26], [m, -1, -.3], [.75 * m, .35, .55], [m * .2, 1, -.3], .12))
@@ -93,7 +96,7 @@ export async function createActors(base, car, ev, inside) {
       if (id === '3') { e.happy = 0; e.surprised = .55; hy -= .55 * E(c, .1, .35); hx -= .03 } if (id === '4') { e.happy = 0; e.relaxed = 0; e.troubled = .5; e.surprised = .3; hx -= .10; hy += .12 } if (id === '5') { e.happy = .7; hy -= .45 }
     } else {
       if (M.parent !== base.root) base.root.add(M); eb('hips') && 0; for (const s0 of [1, -1]) eb((s0 > 0 ? 'left' : 'right') + 'UpperArm').rotation.z -= s0 * 1.27; let x = -1.72, z = 3.1, yaw = -PI / 2
-      if (id === '14' && name !== 'eClose') { const p = E(c, .30, 1); x = -1.72 + .5 * p; z = 3.1 + 2.6 * p; yaw = -PI / 2 + 2.0 * E(c, .22, .42); swing(eb, t * 8.5, E(c, .3, .45)); hy -= .9 * E(c, .3, .45) }
+      if (id === '14' && name !== 'eClose') { const w = .30 + 1.40 * s.sec; yaw = .30; x = -1.95 + sin(yaw) * w; z = 4.0 + cos(yaw) * w; walkM.step(w); hy -= .5 }
       if (id === '18') { x = SHOP.x - 4.9; z = .15; yaw = .08 } if (id === '19') { x = SHOP.x + 5.3; z = -.55; yaw = name === 'eGift' ? -.45 : .1 } if (id === '5') { x = 1.75; z = .62; yaw = -PI / 2 - .5 }
       M.position.set(x, .004, z); M.rotation.set(0, yaw, 0); M.updateMatrixWorld(true); const hand = (sd, d, pole, dir, th, bend = .3, pt) => reach(M, M, sd, d, pole, dir, th, bend, pt)
       if (id === '10') { e.happy = .8; hand('right', [-.22, 1.24, .30], [-1, -1, -.2], [.1, .9, .4], [.5, 0, -1], .1); hx += .10 * pulse(c, .5, .95) } if (id === '12') { e.happy = .5; hand('right', [-.24, 1.08, .36], [-1, -1, -.2], [-.05, -.72, .7], [-.1, .7, .7], .8, true); hx += .16 * pulse(c, .05, .5) }
@@ -107,7 +110,7 @@ export async function createActors(base, car, ev, inside) {
     eem.resetValues(); for (const k of VOW) e[k] = (v.w[k] ?? 0) * .85; if (a > .05) { e.happy = Math.min(e.happy ?? 0, .35) } for (const [k, q] of Object.entries(e)) if (eem.getExpression(k)) eem.setValue(k, q); eem.update()
   }
   function crowd(s) {
-    const on = ['24', '25', '26'].includes(s.id); for (const w of walkers) { w.r.visible = on; if (!on) continue; const look = s.id === '24' ? E(s.cueU, .12, .3) : 1, x = (w.i ? -1.86 : -1.02) + .7 * (1 - look), z = w.i ? 5.75 : 6.05; w.r.position.set(x, .004, z); w.r.rotation.y = PI + .45 + .9 * (1 - look); w.head.rotation.copy(w.h0); w.head.rotation.x += .05; w.head.rotation.z += .12 * (w.i ? 1 : -1) * look; w.em.resetValues(); w.em.setValue('surprised', .55 * look); w.em.setValue('troubled', .6); w.em.setValue('blink', blinks(s.t, 2.1, w.i * .8)); w.em.update() }
+    const on = ['24', '25', '26'].includes(s.id); for (const w of walkers) { w.r.visible = on; if (!on) continue; const look = s.id === '24' ? E(s.cueU, .12, .3) : 1, x = w.i ? -1.86 : -1.02, z = w.i ? 5.75 : 6.05; w.r.position.set(x, .004, z); w.r.rotation.y = PI + .55; w.head.rotation.copy(w.h0); w.head.rotation.y += .55 * (1 - look) - .12; w.head.rotation.x += .05; w.head.rotation.z += .12 * (w.i ? 1 : -1) * look; w.em.resetValues(); w.em.setValue('surprised', .55 * look); w.em.setValue('troubled', .6); w.em.setValue('blink', blinks(s.t, 2.1, w.i * .8)); w.em.update() }
   }
   return { K, S, M, crowd(on) { for (const w of walkers) w.r.visible = on }, pose(s) { seated(s); standing(s); evman(s); crowd(s) }, hide(k) { const n = k.id ? parseInt(k.id) : 0; K.group.visible = !k.top && !k.noK && !S.visible && !(n >= 3 && n <= 14) ; if (k.solo === 'K') M.visible = false; if (k.solo === 'E' || k.solo === 'C') S.visible = false } }
 }

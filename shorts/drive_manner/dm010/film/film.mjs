@@ -24,7 +24,7 @@ export async function build(w, fps) {
   function sample(t) {
     const c = shots.find((e) => t >= e.start && t < e.end) ?? shots.at(-1)
     const n = parseInt(c.n), u = (t - c.start) / (c.end - c.start), nm = c.name
-    return { t, id: c.n, name: nm, u, cueU: clamp((t - c.cue[0]) / (c.cue[1] - c.cue[0])), mouth: voices(t), queue: n === 26 && nm === 'end',
+    return { t, id: c.n, name: nm, u, sec: t - c.start, cueU: clamp((t - c.cue[0]) / (c.cue[1] - c.cue[0])), mouth: voices(t), queue: n === 26 && nm === 'end',
       arrive: nm === 'arrive' ? clamp(.12 + .92 * u) : 1, ev: n < 3 ? 0 : nm === 'evArrive' ? .15 + .45 * u : n < 5 ? (nm[0] === 'e' ? 1 : .6) : nm === 'evBlock' ? .6 + .4 * clamp(u * 1.15) : 1,
       plugged: n > 5 || (nm === 'port' && u > .30), left: n < 15 ? 30 : n === 15 ? (nm === 'screen' ? Math.max(1, Math.round(26 - 26 * u)) : 27) : 0, done: n > 15 }
   }

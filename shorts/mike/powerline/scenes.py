@@ -53,6 +53,8 @@ def first_step(n):
     lamp((0.3, 0.2, 1.75), 14, "ffd9a0", 0.3)
     zap = lamp((2.6, 0.9, 1.4), 0, "bfe0ff", 0.4, (1.0, 0, 0.9))
     r, lids = driver()
+    if n == "foot":  # close on a bent ankle: the shaft must stay inside the cuff
+        tuck_boots(r, 0.1, 0.5)
     arcs = Arc(9, 0.008, seg=11)
     ground = Arc(6, 0.007, seg=8)
     spit = Sparks(40, seed=5)
@@ -727,7 +729,8 @@ def bystanders(n):
         lip = mouth(m)
         q = head_q(m)
         contact(m, "Left", lip + q @ V((0.075, -0.05, 0.0)), at(m, (0.6, -0.1, 1.05)), q @ V((-0.12, -0.5, 0.75)), q @ V((-0.9, -0.25, 0.1)), 14)
-        contact(m, "Right", lip + q @ V((-0.075, -0.05, 0.0)), at(m, (-0.35, -0.45, 1.05)), q @ V((0.12, -0.5, 0.75)), q @ V((0.9, -0.25, 0.1)), 14)
+        # near hand stays on the wheel, so the shouting face is seen
+        contact(m, "Right", V((0.4 - 0.168, -0.545, 1.075)), at(m, (-0.64, 0.05, 0.95)), V((0.1, -0.75, 0.5)), V((0.3, -0.1, -1)), 60)
         for r, p, yaw, k in ((w, (1.55, 11.0, 0), 4, 0), (a, (2.6, 11.3, 0), -4, 1)):
             body(r, p, yaw, 0.02, -4)
             look(r, 0, 0, 0)

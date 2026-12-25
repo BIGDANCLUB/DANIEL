@@ -266,3 +266,20 @@ class Vest(Fit):
     def hide(self, x=True):
         for o in self.chest.children_recursive:
             o.hide_render = x
+
+
+def doll(par, h="e9e2d2"):
+    """Jointless wooden figure, 1.6 tall, facing +X. Limbs trail loosely."""
+    m = mat(h, 0.45)
+    ball((0, 0, 1.44), (0.24, 0.22, 0.26), m, par)
+    ball((0, 0, 1.06), (0.24, 0.32, 0.5), m, par)
+    ball((0, 0, 0.8), (0.22, 0.28, 0.22), m, par)
+    limbs = []
+    for i in (-1, 1):
+        for z, L, r in ((1.22, 0.56, 0.05), (0.76, 0.74, 0.066)):
+            o = obj(None, (0, i * (0.17 if z > 1 else 0.08), z), par)
+            rod((0, 0, 0), (0, 0, -L), r, m, o)
+            ball((0, 0, 0), (r * 2.05,) * 3, m, o)
+            ball((0.02, 0, -L), (r * 2.6, r * 2.1, r * 2.1), m, o)
+            limbs.append((o, z > 1, i))
+    return limbs

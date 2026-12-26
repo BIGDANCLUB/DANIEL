@@ -1,0 +1,302 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 2.66,
+  "art": "talk1",
+  "caption": "さっ／、安全運転で、帰りましょ！",
+  "highlight": "安全運転",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "2",
+  "start": 2.79,
+  "end": 5.16,
+  "art": "talk2",
+  "caption": "あら〜、いい天気！",
+  "highlight": "いい天気",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "3",
+  "start": 5.22,
+  "end": 7.28,
+  "art": "talk3",
+  "caption": "なんか、／カチカチ言ってるわね？",
+  "highlight": "カチカチ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "4",
+  "start": 7.34,
+  "end": 8.68,
+  "art": "talk4",
+  "caption": "ん？止まるのか？",
+  "highlight": "止まる",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "5",
+  "start": 8.74,
+  "end": 10.24,
+  "art": "talk5",
+  "caption": "止まんねぇのかよ！",
+  "highlight": "止まんねぇ",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "6",
+  "start": 10.3,
+  "end": 11.81,
+  "art": "talk6",
+  "caption": "どっちなんだよ〜！",
+  "highlight": "どっち",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "7",
+  "start": 11.87,
+  "end": 13.72,
+  "art": "talk7",
+  "caption": "赤は、／ちゃ〜んと、止まる！",
+  "highlight": "ちゃ〜んと",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "8",
+  "start": 13.78,
+  "end": 15.07,
+  "art": "talk8",
+  "caption": "えっ、故障？",
+  "highlight": "故障",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "9",
+  "start": 15.13,
+  "end": 16.99,
+  "art": "talk9",
+  "caption": "右、／入れてくださ〜い！",
+  "highlight": "入れてくださ〜い",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "11",
+  "start": 18.05,
+  "end": 19.95,
+  "art": "talk11",
+  "caption": "今日は、すいてるわ〜",
+  "highlight": "すいてるわ〜",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "12",
+  "start": 20.01,
+  "end": 21.95,
+  "art": "talk12",
+  "caption": "まっ！飛ばしちゃって！",
+  "highlight": "飛ばし",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "13",
+  "start": 22.01,
+  "end": 23.73,
+  "art": "talk13",
+  "caption": "危ないわねぇ〜！",
+  "highlight": "危ないわねぇ〜",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "14",
+  "start": 23.79,
+  "end": 25.73,
+  "art": "talk14",
+  "caption": "私を、／見習ってほしいわ〜",
+  "highlight": "見習って",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "15",
+  "start": 25.79,
+  "end": 27.7,
+  "art": "talk15",
+  "caption": "入るなら、言えよ〜！",
+  "highlight": "言えよ〜",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "16",
+  "start": 27.76,
+  "end": 29.51,
+  "art": "talk16",
+  "caption": "ちゃんと、出したわよぉ？",
+  "highlight": "出したわよぉ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "17",
+  "start": 29.57,
+  "end": 30.36,
+  "art": "talk17",
+  "caption": "えっ…どっち？",
+  "highlight": "どっち",
+  "row": 0,
+  "who": "walker"
+ },
+ {
+  "n": "18",
+  "start": 30.42,
+  "end": 31.72,
+  "art": "talk18",
+  "caption": "しょ、少々お／待ちください…！",
+  "highlight": "お待ちください",
+  "row": 0,
+  "who": "busman"
+ },
+ {
+  "n": "19",
+  "start": 31.78,
+  "end": 33.56,
+  "art": "talk19",
+  "caption": "あら、お先に〜！",
+  "highlight": "お先に〜",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "20",
+  "start": 33.62,
+  "end": 35.09,
+  "art": "talk20",
+  "caption": "みんな、ついてくるわね？",
+  "highlight": "ついてくる",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "21",
+  "start": 35.15,
+  "end": 37.19,
+  "art": "talk21",
+  "caption": "人気者かしら〜！",
+  "highlight": "人気者",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "22",
+  "start": 37.25,
+  "end": 38.26,
+  "art": "talk22",
+  "caption": "ついてますよ〜！",
+  "highlight": "ついてますよ〜",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "23",
+  "start": 38.32,
+  "end": 40.04,
+  "art": "talk23",
+  "caption": "ハザードー！！",
+  "highlight": "ハザードー",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "24",
+  "start": 40.1,
+  "end": 41.93,
+  "art": "talk24",
+  "caption": "えっ？／私、若いって？",
+  "highlight": "若い",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "25",
+  "start": 41.99,
+  "end": 44.14,
+  "art": "talk25",
+  "caption": "や〜だ、もう〜！",
+  "highlight": "や〜だ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "26",
+  "start": 44.2,
+  "end": 46.66,
+  "art": "talk26",
+  "caption": "今日も、安全運転！",
+  "highlight": "安全運転",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "27",
+  "start": 47.94,
+  "end": 50.4,
+  "art": "talk27",
+  "caption": "みんな、／運転が荒いわぁ〜",
+  "highlight": "荒いわぁ〜",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "10",
+  "start": 17.03,
+  "end": 18.05,
+  "art": "note10",
+  "caption": "右だけ、大渋滞",
+  "highlight": "",
+  "row": 0,
+  "who": ""
+ },
+ {
+  "n": "6",
+  "start": 10.35,
+  "end": 11.78,
+  "art": "note6",
+  "caption": "5分後",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "15",
+  "start": 25.84,
+  "end": 27.67,
+  "art": "note15",
+  "caption": "合図が、伝わらない",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "27",
+  "start": 49.771,
+  "end": 51.38667,
+  "art": "result",
+  "caption": "本人は、気づいていない。",
+  "highlight": "",
+  "row": 0,
+  "who": "tokuda"
+ }
+]

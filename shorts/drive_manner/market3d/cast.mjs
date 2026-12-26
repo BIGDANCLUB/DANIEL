@@ -1,3 +1,4 @@
+import { belt } from '../cpp_avatar/mobs/driver.mjs'
 // DM-012 の演技。得田さん、店員、店長、車の中のお客さん。
 import * as T from 'three'
 import { person } from '../lot3d/cast.mjs'
@@ -12,6 +13,7 @@ const prep = (r) => r.traverse((o) => { if (!o.isMesh) return; o.frustumCulled =
 export async function createActors(root, { car, guest }) {
   const [tg, clerk, boss, hg] = await Promise.all([load('../cpp_avatar/tokuda/out/tokuda_v1.vrm'), person(M + 'mob2_v1.vrm', CLERK), person(M + 'mob1_v1.vrm'), load('../cpp_avatar/husband/out/husband_v1.vrm')]); root.add(clerk.r, boss.r); prep(tg.scene); prep(hg.scene)
   const P = tokudaPlayer(tg), S = tg.scene, world = car.getObjectByName('World'), tb = (n) => P.vrm.humanoid.getRawBoneNode(n)
+  const strap = belt(world.userData, 2, { width: .042, strap: [[-.32, .538, -.166], [-.204, .504, -.056], [-.151, .516, .07], [-.123, .482, .16], [-.081, .405, .217], [-.038, .345, .256], [.062, .257, .27], [.139, .208, .281], [.18, .158, .205], [.22, .064, .08], [.247, .028, .022]], lap: [[-.21, .015, .018], [-.191, .139, .141], [-.149, .228, .211], [-.07, .258, .254], [.05, .258, .257], [.138, .229, .227], [.19, .103, .135], [.247, .028, .022]] }); world.add(strap)   // 車を動かす場面だけシートベルト
   // 車の中のお客さん（座り方は husband_v1 の poseデータ）
   const H = hg.scene, hb = (n) => H.getObjectByName(n), hem = hg.userData.vrm.expressionManager, gw = guest.getObjectByName('World') ?? guest, spec = gw.userData; { hg.userData.vrm.update(0); gw.add(H); const seat = hg.parser.json.extras.husbandPose; for (const [k, r] of Object.entries(seat.radians)) hb(k).rotation.set(...r, seat.rotationOrder); H.position.fromArray(spec.driver_hip).sub(hb('hips').position); H.updateWorldMatrix(true, true); const w = spec.steering_center; for (const [sd, m] of [['left', 1], ['right', -1]]) reach(H, gw, sd, [w[0] + .155 * m, w[1] + .06, w[2] - .09], [m, -1, -.2], [-.25 * m, .35, .9], [-m * .5, 1, 0], 1.1) } const h0 = hb('head').rotation.clone()
   // きらきら（髪がつやつや・目が光る）
@@ -21,6 +23,7 @@ export async function createActors(root, { car, guest }) {
     const { id, name, sec = 0, cueU: c, t } = s, n = parseInt(id), v = s.mouth.tokuda ?? REST, a = v.amp, m = {}; for (const k of VOW) m[k] = (v.w[k] ?? 0) * .8
     const inCar = [16, 18, 20, 22, 23, 24, 25, 26, 27, 29].includes(n) || n === 17 || n === 19 || n === 21, out = [3, 5, 9].includes(n), till = [1, 2, 4, 6].includes(n), talk = n >= 10 && n <= 15; S.visible = inCar || out || till || talk; for (const q of stars) q.visible = false; if (!S.visible) return
     for (const k of Object.keys(P.props)) P.attach(k)
+    strap.visible = inCar && n >= 23
     if (inCar) { if (S.parent !== world) world.add(S); S.position.set(0, 0, 0); S.rotation.set(0, 0, 0) } else if (S.parent !== root) root.add(S)
     let hx = 0, hy = 0, hz = 0; const e = { ...m }
     const place = (x, z, yaw) => { S.position.set(x, .004, z); S.rotation.set(0, yaw, 0) }

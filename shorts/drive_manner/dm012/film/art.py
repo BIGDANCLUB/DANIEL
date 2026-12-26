@@ -47,7 +47,7 @@ def bake():
                 stroke_width=thick,
                 stroke_fill=col,
             )
-        w = min(int(mask.width / 2), 1017 if title else 1060)
+        w = min(int(mask.width / 2), 1017 if title else 1000)
         h = int(mask.height / 2)
         mask = mask.resize((w, h), Image.Resampling.LANCZOS)
         pic.alpha_composite(mask, ((1080 - w) // 2, round(center * 1.5 - h / 2)))

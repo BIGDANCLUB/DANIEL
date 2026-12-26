@@ -111,7 +111,7 @@ def monies(n, x0, x1, y0, vy=-150, vx=0, front=1):
 
 
 def emo(who, text, kind, se=(), dur=2.2):
-    """感情の山場：感情の背景エフェクト（fx_bg.py・12/26 ユーザー採用）の前に、話す猫のドアップと筆文字。kind＝ureshii／bikkuri／oko／gakkari／hirameki／oomouke／tokimeki／zetsubou"""
+    """感情の山場：感情の背景エフェクト（fx_bg.py・12/26 ユーザー採用）の前に、話す猫のドアップと筆文字。12/26 ユーザー決定：ここで使うのは ureshii（虹色＋肉球）だけ。怒りは duo(…, emo="oko") で、2匹並びのまま背景を炎にする"""
     return K(OFFICE, [(who[0], who[1], C)], 0, text, se, (), dur, emo=kind)
 
 
@@ -224,7 +224,7 @@ def cuts():
         duo(OFFICE, of(PEEK, PANIC), 1, "ほんの少しの\nはずだろ！？", [(0, "game_aceattorney_desk_slam", -4)], {"shake"}, 1.7, "red"),
         duo(OFFICE, of(PEEK, STUN), 0, "みなさん、だれも\n心が折れませんでした", [(0, "tom_high_maou", -8)], (), 2.3),
         duo(OFFICE, of(PEEK, STUN), 0, "アメリカに\n行きたすぎて", [(0, "anime_shinchan_taraan", -8)], (), 1.6),
-        emo((FV, PANIC), "今すぐ\nやめろ！！", "oko", [(0, "game_smash_challenger", -8, 1.4)], 1.6),
+        duo(OFFICE, of(PEEK, PANIC), 1, "今すぐ\nやめろ！！", [(0, "game_smash_challenger", -8, 1.4)], {"shake"}, 1.6, "red", emo="oko"),
         duo(OFFICE, of(PEEK, PANIC), 0, "もう約束\nしちゃってます", [(0, "bleep_short_02", -8)], (), 1.7),
         duo(OFFICE, of(PEEK, STUN), 1, "……あきらめて\nもらうしかない", [(0, "vibraslap", -8)], (), 1.9),
         fact(OFFICE, "会社は手続きを\nわざと難しくした、と批判された", [(0.0, "bell_tower_goon", -10, 2.0)], 2.9),
@@ -258,7 +258,7 @@ def cuts():
         duo(NEGO, us(), 1, "航空券は\nいくらかかった？", [(0, "kaan", -8)], (), 1.7),
         duo(NEGO, us(), 0, "5000万\nポンドです", [(0, "puni", -6), (0.05, "doon_heavy", -8)], {"lines", "big"}, 2.0, "red", font="dela", sprites=monies(6, 300, 1620, 700, front=0)),
         duo(NEGO, us(CRY, HUHC), 1, "はぁ？", [HUH], (), 1.1),
-        emo((MA, GRAY), "掃除機より\n高いじゃねえか！！", "oko", [(0, "explosion_bokaan", -10)], 2.1),
+        duo(NEGO, us(), 1, "掃除機より\n高いじゃねえか！！", [(0, "explosion_bokaan", -10)], {"shake"}, 2.1, "red", emo="oko"),
         fact(NEGO, "イギリス法人の社長と\n幹部2人が解任された", [(0.0, "gong_match_end", -10, 1.6)], 2.7),
         duo(NEGO, us(), 1, "約束は守る。\n[[2000万ポンド]]を出す", [(0, "boon_small", -6)], (), 2.3),
         duo(NEGO, us(), 0, "はい……", [(0, "boing_fail", -8)], (), 1.1),

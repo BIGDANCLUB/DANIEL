@@ -24,7 +24,7 @@ import story_style as T
 W, H, FPS = D.W, D.H, D.FPS
 CAT_H = 700   # 12/24 参考との比較：猫を大きく・左右に固定
 CAPS = {"white": ((255, 255, 255), (0, 0, 0)), "yellow": ((255, 225, 0), (0, 0, 0)), "red": ((230, 20, 20), (255, 255, 255)),
-        "anger": ((255, 228, 0), (225, 20, 20))}   # 怒り：黄色い字に赤ふち＋外に黒ふち（ニャースインフォの怒りの字幕の形）
+        "fire": ((235, 28, 22), (255, 255, 255))}   # 怒り：赤い筆文字に細めの白ふち＋外に太い黒ふち（ニャースインフォの怒りの字幕の形）
 _C = {}
 SCALE = {}   # 素材ごとの大きさの調整（体が細い・小さく写る素材を大きく）。台本で決める
 
@@ -53,12 +53,13 @@ HI = (255, 225, 0)
 _F, _CMAP = {}, []
 
 
+FIREF = os.path.join(D.HERE, "fonts", "ReggaeOne-Regular.ttf")   # 怒りの場面の筆文字（12/26 ユーザー指定：参考の炎の画面の字をまねる）。暗い炎の上で使う。brush="fire"
 DELA = os.path.join(D.HERE, "fonts", "DelaGothicOne-Regular.ttf")   # 衝撃の太い字（参考の「数億円です」の形）。brush="dela"
 
 
 def _font(size, brush=False):
     if (size, brush) not in _F:
-        _F[(size, brush)] = ImageFont.truetype(DELA if brush == "dela" else BRUSH, size) if brush else T.font(size)
+        _F[(size, brush)] = ImageFont.truetype({"dela": DELA, "fire": FIREF}.get(brush, BRUSH), size) if brush else T.font(size)
     return _F[(size, brush)]
 
 
@@ -91,7 +92,7 @@ def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
             break
         size, st = int(size * 0.94), max(6, int(st * 0.94))
     lh = int(size * (1.12 if brush else 1.22))
-    bw = int(size * BRUSH_BOLD) if brush is True else 0   # 筆文字だけ、中の色のまま太らせる
+    bw = int(size * BRUSH_BOLD) if brush is True else (max(1, int(size * 0.012)) if brush == "fire" else 0)   # 筆文字だけ、中の色のまま太らせる
     st = st + bw
     im = Image.new("RGBA", (int(max(ws)) + 2 * st + 8, lh * len(rows) + 2 * st + int(size * 0.2)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -110,21 +111,27 @@ def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
 
 def caption(text, size, col, max_w=W - 90, brush=False):
     f, s = CAPS[col]
-    st = max(8, size // 7)
+    st = max(8, size // 7) if col != "fire" else max(6, size // 13)
 
     def make():
         t = text2(text, size, f, st, s, brush, max_w - 24)
-        if col not in ("red", "anger"):
+        if col not in ("red", "fire"):
             return t
-        # 赤い字（白ふち）は明るい背景や集中線の上で読みにくいので、外に黒いふちを足す
-        o = Image.new("RGBA", (t.width + 36, t.height + 36), (0, 0, 0, 0))
+        # 赤い字（白ふち）は明るい背景や集中線の上で読みにくいので、外に黒いふちを足す。怒り（fire）は参考の形に合わせて、黒ふちを太く・字を少し右にたおす
+        r = max(9, int(size * 0.085)) if col == "fire" else 9
+        if col == "fire":
+            sh = 0.13
+            m2 = np.float32([[1, -sh, sh * t.height], [0, 1, 0]])
+            t = Image.fromarray(cv2.warpAffine(np.asarray(t), m2, (t.width + int(sh * t.height) + 2, t.height), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0)))
+        pd = r + 9
+        o = Image.new("RGBA", (t.width + 2 * pd, t.height + 2 * pd), (0, 0, 0, 0))
         a = np.asarray(t)[..., 3]
-        m = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
         pad = np.zeros((o.height, o.width), np.uint8)
-        pad[18:18 + t.height, 18:18 + t.width] = m
+        pad[pd:pd + t.height, pd:pd + t.width] = a
+        pad = cv2.dilate(pad, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
         pad = cv2.dilate(pad, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
         o.putalpha(Image.fromarray(pad))
-        o.alpha_composite(t, (18, 18))
+        o.alpha_composite(t, (pd, pd))
         return o
     return _np(("cap", text, size, col, brush), make)
 
@@ -324,7 +331,7 @@ def frame(b, t, rng):
         return out
     cats, spk = b["cats"], b["spk"]
     emo = b.get("emo")   # 感情の背景エフェクト（fx_bg.py）。12/26 ユーザー決定：うれしい ureshii（虹色＋肉球）と、怒り oko（ニャースインフォをまねた赤オレンジのギザギザ＋画面全体のゆれ）の2つだけ
-    if "pop" in fx or emo:   # 強調：色の地＋水玉＋集中線（または感情の背景）、話す猫のドアップ、筆文字
+    if "pop" in fx or (emo and emo != "oko"):   # 強調：色の地＋水玉＋集中線（または感情の背景）、話す猫のドアップ、筆文字
         if emo:
             import fx_bg
             out = np.ascontiguousarray(fx_bg.EFFECTS[emo][0](t), np.float32)
@@ -335,17 +342,8 @@ def frame(b, t, rng):
         img, a = D.cat_frame(name, t, (820 if two else 940) * SCALE.get(name, 1.0) ** 0.5)
         I.over(out, img, a, int(W / 2 - a.shape[1] / 2), H - a.shape[0] + 40)
         D.put_np(out, tag(role), W / 2, H - 66)
-        if emo == "oko":   # 怒り：太いゴシックの黄色い字に赤ふち＋黒ふち
-            c = caption(b["text"], 170 if two else 220, "anger", W - 70)
-        else:
-            c = caption(b["text"], 160 if two else 210, "white", W - 70, brush=True)
+        c = caption(b["text"], 160 if two else 210, "white", W - 70, brush=True)
         D.put_np(out, c, W / 2, 50 + c[1].shape[0] / 2, 1.0 if t > 0.12 else 0.6 + 0.4 * t / 0.12)
-        if emo == "oko":   # 怒り：場面のあいだずっと、背景・猫・字幕ごと画面全体がはげしく小刻みにゆれる（出だしがいちばん強い）
-            z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
-            amp = 14 + 14 * max(0.0, 1 - t / 0.5)
-            dx, dy = float(rng.integers(-amp * 1.4, amp * 1.4 + 1)), float(rng.integers(-amp, amp + 1))
-            m = np.float32([[z, 0, dx + (1 - z) * W / 2], [0, z, dy + (1 - z) * H / 2]])
-            return cv2.warpAffine(out, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)   # はしは、となりの色でうめる（反対側の絵が回りこまない）
         if emo:   # うれしい：背景そのものが動くので、画面はゆらさない
             return out
         z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
@@ -353,7 +351,11 @@ def frame(b, t, rng):
         if t < 0.45:
             out = np.roll(out, (int(rng.integers(-18, 19)), int(rng.integers(-24, 25))), (0, 1))
         return out
-    out = bg_frame(b["bg"], t)
+    if emo == "oko":   # 怒り：背景だけを「黒い地に下から燃え上がる炎」に変える。猫と名札は、いつもの2匹並びのまま（参考の画面の形）
+        import fx_bg
+        out = np.ascontiguousarray(fx_bg.fx_oko(t), np.float32)
+    else:
+        out = bg_frame(b["bg"], t)
     if "dark" in fx:
         out *= 0.4
     sprites = b.get("sprites") or ()
@@ -400,11 +402,11 @@ def frame(b, t, rng):
         out = out * (1 - la) + lc * la
     if b["text"]:
         k2 = 1.0 if t > 0.1 or "still" in fx else 0.7 + 0.3 * t / 0.1   # still＝動画の1コマ目は最初から完成した大きさ
-        bf = b.get("font")   # font="brush"＝筆文字／"dela"＝太い字（衝撃の場面。赤い字に白ふちで、上のまん中に大きく）
+        bf = "fire" if emo == "oko" else b.get("font")   # font="brush"＝筆文字／"dela"＝太い字（衝撃の場面。赤い字に白ふちで、上のまん中に大きく）
         c = caption(b["text"], 170 if "big" in fx else 126, b["col"])
         if bf:
             two = "\n" in b["text"]
-            c = caption(b["text"], (230 if "big" in fx else 150) if two else (290 if "big" in fx else 190), b["col"], W - 60, brush=True if bf == "brush" else bf)
+            c = caption(b["text"], (230 if "big" in fx else 150) if two else (290 if "big" in fx else 190), "fire" if bf == "fire" else b["col"], W - 60, brush=True if bf == "brush" else bf)
         hh, ww = c[1].shape[:2]
         if bf:
             D.put_np(out, c, W / 2, (H * 0.40 if "big" in fx and not cats else 40 + hh / 2), k2 * (1.0 if t > 0.2 else 1.25 - 0.25 * t / 0.2))   # 大きめから縮んで決まる

@@ -1,4 +1,4 @@
-"""感情が大きく動く場面の背景エフェクト（横 1920x1080 / 30fps）。12/26 ユーザー決定：残すのは「うれしい（肉球）」と、ニャースインフォをまねて作り直した「怒り」の2つだけ。ほかの6つはやめた。
+"""感情が大きく動く場面の背景エフェクト（横 1920x1080 / 30fps）。12/26 ユーザー決定：残すのは「うれしい（肉球）」と、ニャースインフォをまねて作り直した「怒り（黒い地に炎）」の2つだけ。ほかの6つはやめた。
 
 どの関数も  fx_xxx(t) -> float32 BGR (1080, 1920, 3)  値は 0..1。t は場面が始まってからの秒数。
 絵はすべてこのファイルの中で描く（外部画像なし）。乱数は固定なので同じ t なら同じ絵になる。
@@ -390,36 +390,73 @@ def fx_ureshii(t):
 # ---------------------------------------------------------------- 3. おこ
 
 
+def _noise_tex(seed, n=512, sig=8.0):
+    """上下左右がつながる、なめらかな乱数の模様（0..1）。"""
+    rs = np.random.RandomState(seed)
+    a = rs.rand(n, n).astype(np.float32)
+    a = cv2.GaussianBlur(np.tile(a, (3, 3)), (0, 0), sig)[n:2 * n, n:2 * n]
+    a = (a - a.min()) / (a.max() - a.min())
+    return np.ascontiguousarray(a)
+
+
+_FIRE = {}
+
+
+def _fire_parts():
+    if not _FIRE:
+        w, h = W // 2, H // 2
+        _FIRE["tex"] = [_noise_tex(11, sig=14), _noise_tex(12, sig=6), _noise_tex(13, sig=2.5), _noise_tex(14, sig=22)]
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        _FIRE["xy"] = (xx, yy)
+        # 色のはしご：黒 → 暗い赤 → オレンジ → 黄色 → 白（BGR）
+        st = np.array([0.0, 0.16, 0.34, 0.52, 0.70, 0.86, 1.0], np.float32)
+        cols = np.array([(0, 0, 0), (0, 8, 70), (0, 60, 205), (10, 140, 255), (70, 215, 255), (200, 248, 255), (255, 255, 255)], np.float32) / 255
+        x = np.linspace(0, 1, 1024, dtype=np.float32)
+        _FIRE["lut"] = np.stack([np.interp(x, st, cols[:, c]) for c in range(3)], 1).astype(np.float32)
+    return _FIRE
+
+
+def _samp(tex, x, y):
+    n = tex.shape[0]
+    return cv2.remap(tex, np.mod(x, n).astype(np.float32), np.mod(y, n).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+
+
 def fx_oko(t):
-    """怒り（12/26 ユーザー指定：ニャースインフォの怒りの場面をまねる）。
-    赤とオレンジのギザギザ（アメコミの爆発の形）が放射状に何重にも重なり、0.08秒ごとに形がちらつく。出だしに白い煙がボンッと出て消える。
-    怒りマーク・炎・爪あとは出さない。画面全体のゆれと字幕（黄色い字に赤ふち＋黒ふち）は kaisetsu.py の側でつける。"""
-    k = int(t / 0.08)
-    e = 0.55 + 0.45 * _pop(t, 0.16, 2.4)                      # 出だしは真ん中から広がる
-    out = np.empty((H, W, 3), np.float32)
-    out[:] = _c("ff8a1c")
-    cx, cy = 960, 620
-    rings = ((1560, 1330, "d3141f", 19), (1290, 1080, "ff8a1c", 18), (1050, 860, "e01a20", 17), (830, 660, "ffa31f", 16),
-             (630, 480, "d3141f", 15), (450, 320, "ffb62b", 13), (290, 190, "ffe35a", 11))
-    pl = []
-    for i, (r1, r0, col, n) in enumerate(rings):
-        rot = 0.05 * math.sin(k * 1.9 + i * 1.3) + 0.11 * i
-        pl.append((_spikes(cx, cy, r0 * e, r1 * e, n, rot, 300 + i * 7 + k % 3, 0.05, sy=0.72), col))
-    out = _polys(out, pl)
-    if t < 0.5:                                             # 白い煙（爆発の煙）が一瞬だけ
-        u = t / 0.5
-        m = np.zeros((H // 4, W // 4), np.float32)
-        rr = 60 + 300 * (1 - (1 - u) ** 2)
-        for j in range(9):
-            a = TAU * j / 8
-            d = 0 if j == 8 else rr * 0.62
-            cv2.circle(m, (int((cx + math.cos(a) * d) / 4), int((cy - 40 + math.sin(a) * d * 0.8) / 4)), int(rr * (0.62 if j == 8 else 0.42) / 4), 1.0, -1, cv2.LINE_AA)
-        m = _up(cv2.GaussianBlur(m, (0, 0), 3)) * (1 - u) ** 1.2
-        out = _mix(out, _c("ffffff"), m)
-    return _finish(out)
+    """怒り（12/26 ユーザー指定：ニャースインフォの怒りの画面をまねる）。
+    黒い地に、下から本物っぽい炎が燃え上がる。下は白く、まん中は黄色〜オレンジ、上は暗い赤の炎の先と火の粉、いちばん上は黒。
+    猫・名札・字幕（赤い筆文字に白ふち＋黒ふち）は kaisetsu.py の側で、いつもの2匹並びのまま上に重ねる。"""
+    f = _fire_parts()
+    xx, yy = f["xy"]
+    h, w = xx.shape
+    t1, t2, t3, t4 = f["tex"]
+    yn = (h - 1 - yy) / h                                    # 0＝いちばん下、1＝いちばん上
+    wx = (_samp(t4, xx * 0.9, yy * 0.9 + t * 150) - 0.5) * 70 * (0.3 + yn)   # 炎が左右にゆらぐ
+    a = _samp(t1, (xx + wx) * 0.75, yy * 0.30 + t * 250)     # 大きな炎のかたまり（たてに長い）
+    b = _samp(t2, (xx + wx) * 1.5, yy * 0.55 + t * 420)      # 炎の舌
+    c = _samp(t3, (xx + wx * 0.6) * 2.6, yy * 1.0 + t * 620)  # 細かいすじ
+    n = 0.50 * a + 0.32 * b + 0.18 * c
+    col = _samp(t1, xx * 0.55 + 40 * t, np.full_like(xx, 77.0) + t * 60)     # 場所ごとの炎の高さ
+    top = 0.50 + 0.34 * col                                  # 炎の先の高さ
+    grow = 0.35 + 0.65 * _ease(t, 0.25)                      # 出だしは下からボッと立ち上がる
+    heat = (1.0 - yn / (top * grow)) * 1.15 + (n - 0.5) * 1.55
+    heat = heat + 0.75 * np.clip(1 - yn / 0.16, 0, 1)         # いちばん下は白く
+    hole = np.clip((0.6 * b + 0.4 * c - 0.60) * 5, 0, 1) * np.clip(yn * 2.2, 0, 1)   # 炎のすき間（暗いすじ）
+    heat = np.clip(heat - hole * 0.45, 0, 1) ** 1.25
+    img = f["lut"][np.clip(heat * 1023, 0, 1023).astype(np.int32)]
+    out = cv2.resize(img, (W, H), interpolation=cv2.INTER_CUBIC)
+    np.clip(out, 0, 1, out=out)
+    for i in range(46):                                      # 火の粉
+        sp = 0.28 + 0.5 * _rnd(i, 71)
+        u = (t * sp + _rnd(i, 72)) % 1
+        x = W * _rnd(i, 73) + 60 * math.sin(t * 2.3 + i)
+        y = H * (0.70 - 0.72 * u)
+        r = 2 + 4 * _rnd(i, 74)
+        al = (1 - u) ** 1.5
+        cv2.circle(out, (int(x), int(y)), int(r), (0.10 * al, 0.55 * al, 1.0 * al), -1, cv2.LINE_AA)
+    return out
 
 
 EFFECTS = {
     "ureshii": (fx_ureshii, "虹色が回りながら光り、肉球が花火と噴水みたいに飛び出してはじける", "うれしい・やった"),
-    "oko": (fx_oko, "ニャースインフォの怒りをまねた形：赤とオレンジのギザギザの爆発が放射状に重なってちらつき、出だしに白い煙。画面全体がはげしくゆれる", "おこ・怒り"),
+    "oko": (fx_oko, "ニャースインフォの怒りの画面をまねた形：黒い地に、下から炎が燃え上がる（下は白、まん中は黄色〜オレンジ、上は火の粉）", "おこ・怒り"),
 }

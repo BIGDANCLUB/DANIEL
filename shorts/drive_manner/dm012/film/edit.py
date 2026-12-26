@@ -22,11 +22,10 @@ CUES = """
 10|おかいもののあいだだけでおねがいします|お買い物の間|10|sign:34 bMid:36 duo:30|0
 11|ええわたしおきゃくさんよ|お客さん||tMid:55 tClose:45|0
 12|ほらちゃんとかってるじゃない|買ってる||tMid:38 bClose:24 duo:38|0
-13|さんかいできゅうじゅうはちえんです|98円||bClose:60 tMid:40|0
-14|ほかのかたがとめられなくて|停められなくて|6|bMid:38 line:32 tMid:30|0
+13|えっさんかいできゅうじゅうはちえん|98円||bClose:40 tMid:30 line:30|0
 15|あっそじゃかいちゃお|書いちゃお||tClose:1|0
 16|てんいんににらまれました|にらまれました||carT:48 app:52|0
-17|ににらんでません|にらんでません||cClose:1|0
+17|にらんでません|にらんでません||cClose:1|0
 18|やさいがぜんぶしなびてます|しなびてます|6|carTside:34 app:36 carT:30|0
 19|けさのとれたてです|とれたて||bVeg:48 veg:52|0
 20|ちゅうしゃじょうもせまいです|せまい||carT:34 app:36 carWide:30|0
@@ -34,7 +33,7 @@ CUES = """
 22|はいほしひとつあははは|星1つ|8|carT:34 app:34 carTside:32|0
 23|ふうかいたかいた|書いた||carWide:45 carT:55|0
 24|むりょうけんさんまいもあるのよお|3枚|4|gate:36 carT:36 carTside:28|0
-25|じかんがすぎています|過ぎて||machine:1|0
+25||||machine:1|0
 26|よよんせんはっぴゃくえん|4800円||machine:36 carT:36 carTside:28|0
 27|がむなんこかえるのよお|何個|3|carTside:52 carT:48|0
 28|ありがとうございました|ありがとう|6|bow:1|0
@@ -69,11 +68,11 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+GAP = .07; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
-    if n == "none":                              # 札だけの画（充電を始める音）
+    if n == "25":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)
-        t = round(end + .05, 4); end = round(t + .95, 4); voices.append(dict(n="8", who="", start=t, end=end, cue=dict(n="8", body=body, t0=t, t1=end))); prev = voices[-1]["cue"]; continue
+        t = round(end + .05, 4); end = round(t + .80, 4); voices.append(dict(n="25", who="", start=t, end=end, cue=dict(n="25", body=body, t0=t, t1=end))); prev = voices[-1]["cue"]; continue
     r = rec[n]; over = float(over)          # 正の数＝前の声にかぶせる秒、負の数＝間
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(src / r["file"]), "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
     p = np.pad(x, (0, -len(x) % 240)); pw = np.sqrt((p.reshape(-1, 240) ** 2).mean(1)); live = np.flatnonzero(pw > min(.004, .035 * pw.max())); a, b = int(live[0]), int(live[-1]) + 1
@@ -99,6 +98,7 @@ for n, t in (("2", "1時間 無料"), ("4", "2回目"), ("6", "3回目"), ("8", 
     a = vt[n]["start"] + .05; b = min(vt[n]["end"], a + 2.4)
     if n in ("8", "21"): q = [q for q in shots if q["n"] == n and q["name"] == "theCar"][0]; a = q["start"]; b = b if n == "8" else q["end"]
     cap(n, a, b, "note" + n, t)
+q = [s for s in shots if s["n"] == "25"][0]; cap("25", q["start"] + .02, q["end"], "note25", "無料時間、終了")
 c = [s for s in shots if s["n"] == "29" and s["name"] == "end"][0]; cap("29", c["start"] + .40, T - .08, "result", "節約、大失敗。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

@@ -10,7 +10,7 @@ export function cameraFor(set, name, u) {
     case 'kFront': return inV([-.42, 1.44, 1.10], [-.44, 1.30, .10], 47 - 3 * u)
     case 'kIn': return inV([.32, 1.50, .92], [-.46, 1.28, .12], 47 - 3 * u)
     case 'dash': return inV([.10, 1.46, .28], [-.18, 1.02, 1.0], 58)
-    case 'seat': return inV([-.30, 1.55, .85], [.44, .80, .10], 52)
+    case 'seat': return inV([-.30, 1.55, .85], [.44, .80, .10], 52, { fill: .7 })
     case 'pick': return lens([SPOT[0] - 1.15, .34, SPOT[1] + 1.05 - .1 * u], [SPOT[0] - .02, .26, SPOT[1]], 40, { noVan: true })
     case 'far': return lens([.35, 1.5, 62], [.75, 1.35, 74], 24 - 4 * u, { noVan: true })
     case 'mirror': return inV([-.44, 1.40, .55], [0, 1.52, 1.05], 36)

@@ -57,7 +57,7 @@ for n in ("16", "18", "20"): keys(st(n), en(n))
 # 数は1話で15回くらいまで。話の節目だけ
 se("pinpoon_correct", st("2") + .02, .055, .8); se("sparkle_kirakira_01", at("4", "tTill"), .050, 1.2); se("cuckoo_pappo", at("8", "theCar"), .055)
 se("quiz_den", at("10", "sign"), .070, .7); se("whoosh_shu", st("12"), .070, .5); se("boing_fail", st("13") + .1, .060, .8); se("shakiin_01", st("15") + .42 * (en("15") - st("15")), .080, .9)
-se("tsukkomi_bishi", at("21", "theCar"), .080, .6); se("spo", at("24", "carT", .5), .060); se("pc_warning", st("25"), .040, .7); se("explosion_chudoon", at("26", "machine"), .085, 1.2)
+se("tsukkomi_bishi", at("21", "theCar"), .080, .6); se("spo", at("24", "carT", .5), .060); se("pc_warning", at("25", "machine"), .040, .7); se("explosion_chudoon", at("26", "machine"), .085, 1.2)
 se("explosion_bokaan", at("27", "carTside", .1), .045, .9); se("chin_bell_failure_sad_ending", en("29") + .02, .080, .92)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)

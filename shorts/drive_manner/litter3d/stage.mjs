@@ -37,9 +37,9 @@ export async function createSet({ actors = true } = {}) {
   for (let i = 0; i < 74; i++) { const [x, y, z, w, d] = spots[i % 5], o = i % 4 === 0 ? can() : i % 7 === 3 ? bento() : paper(i, [0xf4f1ea, 0xf0d9a8, 0xd9e6ee][i % 3]); o.position.set(x + (R() * 2 - 1) * w, y + R() * .10 + .05 * Math.floor(i / 25), z + (R() * 2 - 1) * d); o.rotation.set(R() * 6, R() * 6, R() * 6); o.scale.setScalar(1.25); heap.add(o); pieces.push(o) }
   const bags = [[.95, 9.0], [1.45, 8.75], [1.22, 9.42]].map(([x, z], i) => { const b = bag(1.05 + .1 * (i % 2)); b.position.set(x, .01, z); b.rotation.y = i * 2; root.add(b); return b }), pile = []; for (let i = 0; i < 20; i++) { const b = bag(1), r = i < 11 ? 0 : i < 17 ? 1 : 2; b.position.set(2.05 - .10 * r + .28 * (i % 2), .01 + r * .42, EVE - 1.5 - (r === 0 ? i : r === 1 ? i - 11 + .5 : i - 17 + 1.6) * .47); b.rotation.y = i * 1.3; root.add(b); pile.push(b) }
   const cast = actors ? await (await import('./cast.mjs')).createActors(base, { tongs, can, bento, paper }) : null, S = structuredClone(base.sample(12, 'constant')), M = new T.Vector3()
-  const cross = (c) => { if (abs(c.z) > 3) c.z = 900; else c.z = Math.sign(c.z) * 1.55 }
+  let clear = false; const cross = (c) => { if (clear || abs(c.z) > 3) c.z = 900; else c.z = Math.sign(c.z) * 1.55 }
   function pose(s) {
-    const n = parseInt(s.id), moving = n <= 9, z = moving ? 58 - 5.2 * ((s.t * 1) % 9) : VAN.z, eve = n >= 29
+    const n = parseInt(s.id), moving = n <= 9, z = moving ? 58 - 5.2 * ((s.t * 1) % 9) : VAN.z, eve = n >= 29; clear = n === 10
     const q = { ...S, seconds: 62 + s.t, adjustTraffic: cross }; q.van = { ...S.van, x: eve ? 40 : VAN.x, z: eve ? 900 : z, yaw: PI, brake: !moving, signal: 'off', phase: s.t }; base.pose(q); base.sedan.visible = false; pane.visible = false; van.visible = !eve; root.updateMatrixWorld(true)
     const from = (l) => van.localToWorld(M.set(...l)).clone(); for (const g of fly) g.visible = false; const u = s.toss ?? -1
     if (u >= 0) { const list = n === 1 ? [0] : n === 5 ? [1] : [2, 3, 4]; list.forEach((i, j) => { const w = u * 1.25 - j * .16; if (w < 0 || w > 1.2) return; const g = fly[i]; g.visible = true; g.position.copy(from([-.98 - 1.25 * w, 1.28 + .55 * w - 1.75 * w * w, .30 - (1.1 + .5 * j) * w])); g.rotation.set(w * 9 + j, w * 5, w * 7); g.scale.setScalar(1.5) }) }

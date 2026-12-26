@@ -83,3 +83,36 @@ Unofficial fan video. Evangelion © khara, Project Eva.
 **Pinned comment**
 
 Which spot would you visit first: 1, 2, 3 or 4? And which anime should we map next?
+
+## Video 3: Your Name.
+
+**Title (pick one)**
+1. The Your Name Stairs Are REAL 🇯🇵 #yourname #shorts
+2. Your Name in Real Life: Tokyo to Hida in 3D #shorts
+3. Where Is Your Name Set? 4 Real Places in Japan #shorts
+
+**Description**
+```
+The stairs from the ending of Your Name (Kimi no Na wa) are real, and they're in Yotsuya, Tokyo. Fly over the real places in 3D, from Tokyo to the mountains of Hida:
+
+1️⃣ The stairs: Suga Shrine, Yotsuya, Tokyo (四谷・須賀神社)
+2️⃣ The footbridge: Shinanomachi Station, Tokyo (信濃町駅前歩道橋)
+3️⃣ The station and the library: Hida-Furukawa Station and Hida City Library, Gifu (飛騨古川駅・飛騨市図書館)
+4️⃣ The first image of the lake, as reported: Lake Matsubara, Koumi, Nagano (小海町・松原湖)
+
+Itomori, the town in the film, is fictional.
+
+🙏 If you visit: the stairs are in a quiet neighborhood, and residents have complained about noise. Keep your voice down and don't block the way. At the library, ask at the counter before you take photos, and don't photograph other visitors.
+
+💬 Which anime should we map next?
+
+3D map made with data from the Geospatial Information Authority of Japan (GSI) and the Tokyo Digital Twin Project (point cloud, CC BY), edited by Anime Flyover. Building heights in Hida and Koumi, building details, trees and vehicles are partly estimated. AI voice.
+Sound effects: MaouDamashii (魔王魂), Niconi Commons nc45708, nc80815, and others.
+Unofficial fan video. Your Name. © 2016 "Your Name." Film Partners.
+
+#yourname #kiminonawa #anime #japan #animeflyover
+```
+
+**Tags**: your name, kimi no na wa, your name real life, your name stairs, suga shrine, yotsuya, shinanomachi, hida furukawa, hida, itomori, lake matsubara, makoto shinkai, anime locations, anime pilgrimage, seichi junrei, japan travel
+
+**Pinned comment**: Which spot would you visit first: 1, 2, 3 or 4? And which anime should we map next?

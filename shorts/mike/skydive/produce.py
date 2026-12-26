@@ -11,7 +11,7 @@ KEYS.pop("end")
 
 
 def shoot(i, k):
-    from scenes import build
+    from scenes2 import build
     import plates
     from encode import encode
 

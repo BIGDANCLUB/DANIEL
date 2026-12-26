@@ -7,7 +7,7 @@ def height(t, n):
     a, _ = SHOTS[n]
     if n == "fall":
         return 4000 * (1 - min(1, max(0, (t - a) / (when(2, "twenty") + 0.45 - a))))
-    u = min(1, max(0, (t - a) / (when(7, "twenty") - a)))
+    u = min(1, max(0, (t - a) / (when(10, "twenty") - a)))
     return 4000 - 1500 * u * u * (3 - 2 * u)
 
 

@@ -23,9 +23,6 @@ def words(t):
     return re.findall("[a-z]+(?:'[a-z]+)?", t.lower().replace("’", "'").replace("911", "nine one one"))
 
 
-# Seconds of silence after each paragraph. The long one carries the wordless reunion.
-GAPS = [0.24, 0.3, 0.38, 0.14, 0.8, 0.34, 0.24, 0.24, 0.24, 0.26, 3.75, 1.9]
-
 # shot, paragraph, first word(s)
 CUTS = [
     ("yank", 1, "if"),
@@ -41,27 +38,39 @@ CUTS = [
     ("dial", 5, "and he never"),
     ("spare", 5, "then he"),
     ("wrap", 5, "the two"),
-    ("glasses", 5, "he never made"),
-    ("hero", 6, "but"),
-    ("check", 7, "first"),
-    ("limit", 7, "new"),
-    ("judge", 8, "is it"),
-    ("throw", 8, "so he"),
-    ("loose", 8, "one"),
-    ("clear", 8, "now"),
-    ("second", 9, "then"),
-    ("open", 9, "that's"),
-    ("rigger", 9, "by law"),
-    ("once", 10, "in one"),
-    ("backup", 10, "and if"),
-    ("glide", 11, "he steers"),
-    ("land", 11, "feet"),
-    ("porch", 12, "another day"),
-    ("react", 12, "another day"),
-    ("chase", 12, "another day"),
-    ("catch", 12, "another disaster"),
-    ("hug", 12, "always"),
+    ("plunge", 6, "the ground"),
+    ("slam", 6, "and he"),
+    ("glasses", 7, "he never made"),
+    ("hero", 8, "but"),
+    ("calm", 9, "he doesn't"),
+    ("two", 9, "he's wearing"),
+    ("check", 10, "first"),
+    ("limit", 10, "new"),
+    ("judge", 11, "is it"),
+    ("clean", 12, "his spare"),
+    ("whatif", 12, "but if"),
+    ("order", 12, "so"),
+    ("handles", 13, "one"),
+    ("throw", 15, "so he"),
+    ("rings", 16, "the straps"),
+    ("loose", 16, "and the whole"),
+    ("clear", 17, "now"),
+    ("ready", 18, "yes"),
+    ("second", 19, "then"),
+    ("open", 19, "that's"),
+    ("rigger", 19, "by law"),
+    ("once", 20, "in one"),
+    ("backup", 20, "and if"),
+    ("glide", 21, "he steers"),
+    ("land", 21, "feet"),
+    ("porch", 22, "another day"),
+    ("react", 22, "another day"),
+    ("chase", 22, "another day"),
+    ("catch", 22, "another disaster"),
+    ("hug", 22, "always"),
 ]
+# Redrawn for version 2. Everything else keeps its finished cut.
+FRESH = ("flop", "plunge", "slam", "calm", "two", "clean", "whatif", "order", "handles", "rings", "loose", "ready")
 
 
 def index(p, key):

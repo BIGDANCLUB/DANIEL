@@ -6,7 +6,7 @@ FPS = 8
 D = W / "draft"
 KEYS = {n: range(math.ceil(a * FPS), math.ceil(b * FPS)) for n, (a, b) in SHOTS.items()}
 if __name__ == "__main__" and sys.argv[1] == "shoot":
-    from scenes import *
+    from scenes2 import *
     import plates
 
     plates.build = build

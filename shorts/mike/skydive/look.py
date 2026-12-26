@@ -1,6 +1,6 @@
 """Fast stills: python look.py OUT_FOLDER shot,0.2,0.8 shot2,0.5  (fractions of the shot)."""
 from script import *
-from scenes import *
+from scenes2 import *
 import plates
 
 plates.build = build

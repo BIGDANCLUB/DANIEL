@@ -558,7 +558,7 @@ def cutaway(n):
     m, g, d = hero()
     c = Canopy(BLUE, WHITE)
     puff = clouds(8, 23)
-    pull = when(8, "throws") + 0.1
+    pull = when(15, "throws") + 0.1
 
     def go(t, u, n):
         s = t - SHOTS[n][0]
@@ -567,7 +567,7 @@ def cutaway(n):
         attached = n in ("hero", "throw")
         c.root.hide_render = False
         if n == "hero":
-            v = smooth(t, when(6, "mike") - 0.35, when(6, "mike") + 0.25)
+            v = smooth(t, when(8, "mike") - 0.35, when(8, "mike") + 0.25)
             yaw = 20 - 10 * v
             hang(m, (0, 0, 0.02 * sin(t * 7)), yaw, t, 0.08, 4 * sin(t * 2.4))
             look(m, -28 + 28 * v, 4 * (1 - v), -14 + 8 * v)
@@ -579,7 +579,7 @@ def cutaway(n):
             cam((0.6 - 0.25 * u, -3.4 + 1.1 * v, -0.35 + 0.35 * v), (0.0, 0, 0.75 - 0.3 * v), 25 + 5 * v, -6 + 6 * u, 0.008)
         elif n == "throw":
             k = smooth(t, pull - 0.1, pull + 0.22)
-            reach_ = smooth(t, when(8, "does") - 0.2, when(8, "feels"))
+            reach_ = smooth(t, when(15, "does") - 0.2, when(15, "feels"))
             hang(m, (0, 0, 0), 6, t, 0.06, 3 * sin(t * 2.4), 6 * reach_)
             rotate(m, "Spine2", xyz(-6 * reach_))
             look(m, 30 * reach_ * (1 - 0.6 * k), 0, -14 * reach_ * (1 - k))
@@ -749,10 +749,10 @@ def bench(n):
     loop = pipe([(-0.05, -0.02, 0.12), (-0.05, -0.025, 0.26), (-0.05, -0.02, 0.4), (-0.02, -0.02, 0.44), (0.01, -0.02, 0.4)], 0.006, mat("fdf7e4", 0.6), unit)
 
     def go(t, u, n):
-        speed = when(10, "fire")
-        screen.data.body = "ON" if t < when(10, "small") else "ARMED"
-        screen.data.size = 0.095 if t < when(10, "small") else 0.062
-        blinking = sin(t * 12) > -0.3 or t < when(10, "small")
+        speed = when(20, "fire")
+        screen.data.body = "ON" if t < when(20, "small") else "ARMED"
+        screen.data.size = 0.095 if t < when(20, "small") else 0.062
+        blinking = sin(t * 12) > -0.3 or t < when(20, "small")
         screen.hide_render = not blinking
         unit.rotation_euler.z = 0.32 - 0.3 * u
         cam((0.12 - 0.15 * u, -1.35 + 0.12 * u, 1.24), (0.02, 0, 1.08), 40, 0, 0.0008, 5)
@@ -768,7 +768,7 @@ def touchdown(n):
         o.hide_render = True
     c = Canopy(WHITE, RED, 4.9, 2.1, 3.3)
     a0 = SHOTS[n][0]
-    hit = when(11, "knees")
+    hit = when(21, "knees")
 
     def drop(t):
         def f():
@@ -855,8 +855,4 @@ for f, names in (
 ):
     for k in names.split():
         SCENE[k] = f
-assert set(SCENE) == set(SHOTS), set(SCENE) ^ set(SHOTS)
-
-
-def build(n):
-    return Natural(SCENE[n](n))
+# scenes2.py adds the version 2 shots and the public build().

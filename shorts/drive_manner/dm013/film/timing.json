@@ -233,10 +233,10 @@
   "file": "lines/21_kanamori.wav",
   "text": "も、もう入んねぇ！",
   "start": 31.37,
-  "end": 33.27,
+  "end": 33.01,
   "trim10ms": [
    0,
-   190
+   164
   ]
  },
  {
@@ -244,8 +244,8 @@
   "who": "kowamote",
   "file": "lines/22_kowamote.wav",
   "text": "まだ、3袋あります",
-  "start": 33.36,
-  "end": 35.09,
+  "start": 33.1,
+  "end": 34.83,
   "trim10ms": [
    0,
    173
@@ -256,8 +256,8 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "す、すいませんでした！",
-  "start": 35.18,
-  "end": 36.9,
+  "start": 34.92,
+  "end": 36.64,
   "trim10ms": [
    0,
    172
@@ -268,11 +268,11 @@
   "who": "kowamote",
   "file": "lines/24_kowamote.wav",
   "text": "お礼は、結構です",
-  "start": 36.99,
-  "end": 38.14,
+  "start": 36.73,
+  "end": 38.12,
   "trim10ms": [
    0,
-   115
+   139
   ]
  },
  {
@@ -280,8 +280,8 @@
   "who": "kowamote",
   "file": "lines/25_kowamote.wav",
   "text": "今日、町内清掃の日なんです",
-  "start": 38.23,
-  "end": 39.99,
+  "start": 38.21,
+  "end": 39.97,
   "trim10ms": [
    0,
    176
@@ -292,8 +292,8 @@
   "who": "kowamote",
   "file": "lines/26_kowamote.wav",
   "text": "…ご一緒に、どうです？",
-  "start": 40.08,
-  "end": 41.05,
+  "start": 40.06,
+  "end": 41.03,
   "trim10ms": [
    0,
    97
@@ -304,8 +304,8 @@
   "who": "kanamori",
   "file": "lines/27_kanamori.wav",
   "text": "は、はい、喜んで！",
-  "start": 41.14,
-  "end": 42.1,
+  "start": 41.12,
+  "end": 42.08,
   "trim10ms": [
    0,
    96
@@ -316,8 +316,8 @@
   "who": "kanamori",
   "file": "lines/28_kanamori.wav",
   "text": "これ、着るんすか！？",
-  "start": 42.19,
-  "end": 43.71,
+  "start": 42.17,
+  "end": 43.69,
   "trim10ms": [
    0,
    152
@@ -328,8 +328,8 @@
   "who": "kanamori",
   "file": "lines/29_kanamori.wav",
   "text": "腰が、痛ぇ…",
-  "start": 43.8,
-  "end": 45.5,
+  "start": 43.78,
+  "end": 45.48,
   "trim10ms": [
    0,
    170
@@ -340,8 +340,8 @@
   "who": "kowamote",
   "file": "lines/30_kowamote.wav",
   "text": "あと、2丁目もお願いします",
-  "start": 45.59,
-  "end": 47.18,
+  "start": 45.57,
+  "end": 47.16,
   "trim10ms": [
    0,
    159
@@ -352,8 +352,8 @@
   "who": "kanamori",
   "file": "lines/31_kanamori.wav",
   "text": "おい！捨てんじゃねぇ！",
-  "start": 47.27,
-  "end": 48.67,
+  "start": 47.25,
+  "end": 48.65,
   "trim10ms": [
    0,
    140
@@ -364,11 +364,11 @@
   "who": "kanamori",
   "file": "lines/32_kanamori.wav",
   "text": "道は、ゴミ箱じゃねぇ！",
-  "start": 48.76,
-  "end": 51.09,
+  "start": 48.74,
+  "end": 51.41,
   "trim10ms": [
    0,
-   233
+   267
   ]
  },
  {
@@ -376,8 +376,8 @@
   "who": "kanamori",
   "file": "lines/33_kanamori.wav",
   "text": "…あ",
-  "start": 51.18,
-  "end": 51.7,
+  "start": 51.5,
+  "end": 52.02,
   "trim10ms": [
    0,
    10
@@ -388,8 +388,8 @@
   "who": "kanamori",
   "file": "lines/34_kanamori.wav",
   "text": "二度と、捨てませぇぇん！",
-  "start": 51.79,
-  "end": 53.56,
+  "start": 52.11,
+  "end": 53.88,
   "trim10ms": [
    0,
    177

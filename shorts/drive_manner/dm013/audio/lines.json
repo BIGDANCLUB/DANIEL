@@ -156,8 +156,8 @@
   "who": "kanamori",
   "text": "も、もう入んねぇ！",
   "file": "lines/21_kanamori.wav",
-  "sec": 1.898,
-  "take": "21_kanamori_c"
+  "sec": 1.636,
+  "take": "21_kanamori_a"
  },
  {
   "n": "22",
@@ -180,8 +180,8 @@
   "who": "kowamote",
   "text": "お礼は、結構です",
   "file": "lines/24_kowamote.wav",
-  "sec": 1.149,
-  "take": "24_kowamote_b"
+  "sec": 1.392,
+  "take": "24_kowamote_rw1"
  },
  {
   "n": "25",
@@ -244,8 +244,8 @@
   "who": "kanamori",
   "text": "道は、ゴミ箱じゃねぇ！",
   "file": "lines/32_kanamori.wav",
-  "sec": 2.331,
-  "take": "32_kanamori_ry0"
+  "sec": 2.667,
+  "take": "32_kanamori_rw1"
  },
  {
   "n": "33",

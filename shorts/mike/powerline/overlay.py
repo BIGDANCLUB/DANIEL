@@ -8,15 +8,15 @@ from cap import process, captions
 def extra(n, t, u, p):
     if n == "rings":
         a, b = when(2, "thirty"), when(2, "feet")
-        if t >= a - 0.05:
+        if t >= a:
             k = min(1, max(0, (t - a) / (b - a)))
-            p.txt(f"{round(35 * k)} FEET", 330, 132, R, 15, 900)
+            p.txt(f"{max(1, round(35 * k))} FEET", 330, 132, R, 15, 900)
             p.txt("can be live", 442, 66, F, 10, 900)
     if n == "legs":
         if t >= when(2, "up") - 0.05:
             p.txt("UP", 1010, 100, Y, 13, 300, 170)
         if t >= when(2, "down") - 0.05:
-            p.txt("DOWN", 1010, 100, Y, 13, 400, 880)
+            p.txt("DOWN", 1010, 92, Y, 13, 400, 856)
     if n == "tires" and u > 0.05:
         if t < when(7, "metal") - 0.05:
             p.txt("TIRES?", 300, 116, F, 14, 700, 470)

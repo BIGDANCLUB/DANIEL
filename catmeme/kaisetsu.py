@@ -407,7 +407,7 @@ def frame(b, t, rng):
         out = out * (1 - la) + lc * la
     if b["text"]:
         k2 = 1.0 if t > 0.1 or "still" in fx else 0.7 + 0.3 * t / 0.1   # still＝動画の1コマ目は最初から完成した大きさ
-        bf = "fire" if emo == "oko" else b.get("font")   # font="brush"＝筆文字／"dela"＝太い字（衝撃の場面。赤い字に白ふちで、上のまん中に大きく）
+        bf = "fire" if emo == "oko" or (b.get("font") == "brush" and b["col"] == "red") else b.get("font")   # 12/26 ユーザー決定：赤い叫びのセリフは、怒りの場面と同じ筆文字（Reggae One・細めの白ふち＋太い黒ふち・少し右にたおす）にそろえる。 font="brush"＝筆文字／"dela"＝太い字（衝撃の場面。赤い字に白ふちで、上のまん中に大きく）
         c = caption(b["text"], 170 if "big" in fx else 126, b["col"])
         if bf:
             two = "\n" in b["text"]

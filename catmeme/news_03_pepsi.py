@@ -32,6 +32,7 @@ LOUNGE, ARMY, COURTOUT, COURT, STUDIO = bg("", "bg35_tower_lobby"), bg("", "bg05
 PE, TA, SH, TO, SS, KB, SA = "ペプシ", "担当", "視聴者", "友だち", "出資者", "国防総省", "裁判所"
 JT, TS = "戦闘機", "Tシャツ"
 SMUG, PANIC, STUN, CRY, GLAD, PEEK = M.SMUG, M.PANIC, M.STUN, M.CRY, M.GLAD, M.PEEK
+RIZZ, DESK, AWK = "slack_nail_filing_cat", M.DESK, "sad_looking_away_tabby"   # 12/27 ユーザー指定：担当は場面で猫を変える（ふつう PEEK／たくらむ・ドヤ RIZZ（爪をみがく黒猫。rizz_cat_rizz はぼやけるので使わない）／数字を出す DESK／気まずい・怒られる AWK）
 NORM, SUR, RICH, WAIL, HAPPY = M.NORM, M.SUR, M.RICH, M.WAIL, M.RICH
 THINK, GLARE, YELL, HUHC, GRAY, MARMOT, SCREAM = M.THINK, M.GLARE, M.YELL, M.HUHC, M.GRAY, M.MARMOT, M.SCREAM
 INV, JET, TEE = "money_counting_orange_cat", "drive_driving_cat", "excited_hodomoe_city_cat"
@@ -103,11 +104,11 @@ def cuts():
           sprites=planes(3, 600, 400, left=False)),
         K(MEET, [(PE, PANIC, C)], 0, "本当に注文が\n来ました！", [(0, "game_mgs_alert", -5), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
           sprites=monies(9, -500, 900, 300, vy=40, vx=420)),
-        duo(MEET, of(PEEK, PANIC), 0, "約25億円\nです", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
+        duo(MEET, of(AWK, PANIC), 0, "約25億円\nです", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
         duo(MEET, of(PEEK, STUN), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         fact(MEET, "約7600万円で\n約25億円の戦闘機を注文", [(0.0, "explosion_doon", -6)], 2.9, "yellow"),
         duo(MEET, of(PEEK, PANIC), 1, "うちは\nコーラ屋だぞ！？", [(0, "hatena_mono_tilt", -6)], {"shake"}, 1.7, "red"),
-        duo(MEET, of(PEEK, PANIC), 0, "はい、在庫は\nコーラだけです", [(0, "spo", -5)], (), 1.9),
+        duo(MEET, of(DESK, PANIC), 0, "はい、在庫は\nコーラだけです", [(0, "spo", -5)], (), 1.9),
         card("この注文、\nどうなったのか？", [(0.0, "don_hit", -8)], 1.8, "yellow", {"big"}),
     ]
     HOOK = len(b)
@@ -116,23 +117,23 @@ def cuts():
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "世界的な\n[[コーラの会社]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.3, place="1996年・アメリカ ペプシ", note=IMG, pic=USF, bubble=True),
         duo(MEET, of(PEEK, SMUG), 1, "うちの会社を\n3つで言ってみろ", [(0, "quiz_question_02", -10, 1.2)], (), 2.2),   # 12/26 ユーザー指定：「メモにしました」はメタ発言なので、場面の中のセリフに
-        *sheet("03_pepsi/memo_pepsi", MEET, of(PEEK, SMUG), [(0, "peta", -6)],
+        *sheet("03_pepsi/memo_pepsi", MEET, of(DESK, SMUG), [(0, "peta", -6)],
                [(0, "1893年生まれ、\nライバルはコカ・コーラ"), (0, "売上は\n約[[920億ドル]]です", (0, "pinpoon_correct", -10))]),
         duo(MEET, of(PEEK, SMUG), 1, "ライバルのコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], (), 2.0),
         duo(MEET, of(PEEK, SMUG), 1, "飲んでポイントを集めると\n景品がもらえるぞ！", [(0, "pafu", -6)], (), 2.5, "yellow"),
-        duo(MEET, of(PEEK, SMUG), 0, "Tシャツが[[75点]]、\n革ジャンが[[1450点]]です", [(0, "coin_chariin", -8)], (), 2.5),
+        duo(MEET, of(DESK, SMUG), 0, "Tシャツが[[75点]]、\n革ジャンが[[1450点]]です", [(0, "coin_chariin", -8)], (), 2.5),
         trio(MEET, (TA, PEEK), (TS, TEE), (PE, SMUG), 1, "どうも、Tシャツ。\nお手ごろの[[75点]]です", [(0, "pikon", -8)], {"flash"}, 1.6),
         duo(MEET, of(PEEK, SMUG), 1, "CMの最後に\n派手なのがほしい", [(0, "button_22", -8)], (), 2.0),
-        duo(MEET, of(PEEK, SMUG), 0, "高校生が戦闘機で\n学校に来る、はどうです？", [(0, "idea_newtype_01", -8)], (), 2.6),
+        duo(MEET, of(RIZZ, SMUG), 0, "高校生が戦闘機で\n学校に来る、はどうです？", [(0, "idea_newtype_01", -8)], (), 2.6),
         duo(MEET, of(PEEK, GLAD), 1, "最高だ！\n何点にする？", [(0, "power_up", -8)], (), 1.7, "yellow"),
-        duo(MEET, of(PEEK, GLAD), 0, "[[700万点]]で", [(0, "price_display", -8)], (), 1.3),
+        duo(MEET, of(RIZZ, GLAD), 0, "[[700万点]]で", [(0, "price_display", -8)], (), 1.3),
         trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 1, "どうも、景品の\n戦闘機です", [(0, "anime_yugioh_summon_powerful_appearance", -10, 1.6)], {"flash"}, 1.7),
         trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 2, "700万点も\n集めるやつ、いるか？", [(0, "question_hatena_maou", -8)], (), 2.1),
-        trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 0, "絶対いません", [(0, "button_42", -8)], (), 1.3),
-        duo(MEET, of(PEEK, SMUG), 0, "「冗談です」の字幕は\n入れますか？", [(0, "button_03", -8)], (), 2.1),
-        duo(MEET, of(PEEK, SMUG), 1, "いらん。だれも\n本気にしない", [(0, "eat_taberu_01", -8)], (), 1.9),
+        trio(MEET, (TA, RIZZ), (JT, JET), (PE, SMUG), 0, "絶対いません", [(0, "button_42", -8)], (), 1.3),
+        duo(MEET, of(RIZZ, SMUG), 0, "「冗談です」の字幕は\n入れますか？", [(0, "button_03", -8)], (), 2.1),
+        duo(MEET, of(RIZZ, SMUG), 1, "いらん。だれも\n本気にしない", [(0, "eat_taberu_01", -8)], (), 1.9),
         duo(MEET, of(PEEK, SMUG), 1, "よし、\n放送だ！", [(0, "whoosh_shu", -8)], (), 1.4),
-        K(STUDIO, [(TA, PEEK, 260)], None, "", [(0, "fanfare_pararappara", -8)], (), 3.2, pic=TV1, place="テレビのCM"),
+        K(STUDIO, [(TA, RIZZ, 260)], None, "", [(0, "fanfare_pararappara", -8)], (), 3.2, pic=TV1, place="テレビのCM"),
         card("※カタログに戦闘機はありません", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.9),
     ]
     # ---- 2. 視聴者（視聴者と友だち、出資者） ----
@@ -173,20 +174,20 @@ def cuts():
     # ---- 3. ペプシが気づく ----
     music(WONDER, 60.0)
     b += [
-        duo(OFFICE, of(PEEK, SMUG), 0, "あの……\n景品の注文ですが", [(0, "idea_newtype_01", -8)], {"flash"}, 1.8, place="ペプシの事務所"),
-        duo(OFFICE, of(PEEK, SMUG), 1, "Tシャツか？\n革ジャンか？", [(0, "button_13", -8)], (), 1.7),
-        solo(OFFICE, (TA, PEEK), "……戦闘機です", [(0, "game_undertale_encounter", -6)], {"dark"}, 1.5),
+        duo(OFFICE, of(AWK, SMUG), 0, "あの……\n景品の注文ですが", [(0, "idea_newtype_01", -8)], {"flash"}, 1.8, place="ペプシの事務所"),
+        duo(OFFICE, of(AWK, SMUG), 1, "Tシャツか？\n革ジャンか？", [(0, "button_13", -8)], (), 1.7),
+        solo(OFFICE, (TA, AWK), "……戦闘機です", [(0, "game_undertale_encounter", -6)], {"dark"}, 1.5),
         solo(OFFICE, (PE, STUN), "…………戦闘機？", CONAN, {"zoom"}, 1.6),
-        duo(OFFICE, of(PEEK, STUN), 1, "いたずら\nだろ？", [(0, "button_17", -8)], (), 1.3),
-        duo(OFFICE, of(PEEK, STUN), 0, "小切手が\n[[70万8ドル50セント]]", [(0, "game_aceattorney_evidence_added", -8)], (), 2.3),
-        duo(OFFICE, of(PEEK, STUN), 1, "……送料まで払ってる。\nまじめか", [(0, "vibraslap", -8)], (), 1.6),
+        duo(OFFICE, of(AWK, STUN), 1, "いたずら\nだろ？", [(0, "button_17", -8)], (), 1.3),
+        duo(OFFICE, of(DESK, STUN), 0, "小切手が\n[[70万8ドル50セント]]", [(0, "game_aceattorney_evidence_added", -8)], (), 2.3),
+        duo(OFFICE, of(DESK, STUN), 1, "……送料まで払ってる。\nまじめか", [(0, "vibraslap", -8)], (), 1.6),
         pop((PE, PANIC), "本気じゃねえか！！", [(0, "anime_broly_dedeen", -7, 1.9, 2.0)], "purple", 2.0),
         trio(OFFICE, (TA, PEEK), (JT, JET), (PE, PANIC), 2, "戦闘機！\nうちに在庫は！？", [(0, "game_aceattorney_ping", -6)], {"flash"}, 1.9),
         trio(OFFICE, (TA, PEEK), (JT, JET), (PE, PANIC), 1, "ぼく、軍のものです。\n景品じゃないです", [(0, "bleep_short_01", -10)], (), 1.6),
         trio(OFFICE, (TA, PEEK), (JT, JET), (PE, PANIC), 2, "だよな！！", [(0, "tsukkomi_bashi", -5)], {"shake"}, 1.2, "red"),
-        duo(OFFICE, of(PEEK, PANIC), 1, "CMに「冗談です」は\n入れてなかったのか！？", [(0, "game_aceattorney_desk_slam", -4)], {"shake"}, 2.3, "red"),
-        duo(OFFICE, of(PEEK, PANIC), 0, "だれも本気に\nしないと……", [(0, "tom_high_maou", -8)], (), 1.6),
-        duo(OFFICE, of(PEEK, PANIC), 1, "「あれは冗談です」と\n返事を書け", [(0, "button_26", -8)], (), 2.2),
+        duo(OFFICE, of(AWK, PANIC), 1, "CMに「冗談です」は\n入れてなかったのか！？", [(0, "game_aceattorney_desk_slam", -4)], {"shake"}, 2.3, "red"),
+        duo(OFFICE, of(AWK, PANIC), 0, "だれも本気に\nしないと……", [(0, "tom_high_maou", -8)], (), 1.6),
+        duo(OFFICE, of(AWK, PANIC), 1, "「あれは冗談です」と\n返事を書け", [(0, "button_26", -8)], (), 2.2),
         duo(OFFICE, of(PEEK, SMUG), 0, "おわびに\n何か入れますか？", [(0, "button_09", -8)], (), 1.7),
         duo(OFFICE, of(PEEK, SMUG), 1, "コーラの無料券でも\n入れておけ", [(0, "papa", -8)], (), 1.9),
         fact(OFFICE, "ペプシの返事\n「戦闘機は笑いのための演出です」", [(0.0, "bell_tower_goon", -10, 2.0)], 3.0),
@@ -200,9 +201,9 @@ def cuts():
     music(MAIN, 20.0)
     b += [
         card("争いは\n裁判所へ", [(0.0, "sword_draw", -8)], 1.7),
-        duo(ARMY, ((TA, PEEK), (KB, GRAY)), 0, "あの戦闘機、\n民間に売れますか？", [(0, "rumble_gogogo", -10, 1.6)], {"flash"}, 2.1, place="国防総省", note=IMG),
-        duo(ARMY, ((TA, PEEK), (KB, GRAY)), 1, "武器を全部外さないと\n[[売れません]]", [(0, "shield_block", -8)], (), 2.3),
-        duo(ARMY, ((TA, PEEK), (KB, GRAY)), 0, "ですよね……", [(0, "puni", -6)], (), 1.2),
+        duo(ARMY, ((TA, AWK), (KB, GRAY)), 0, "あの戦闘機、\n民間に売れますか？", [(0, "rumble_gogogo", -10, 1.6)], {"flash"}, 2.1, place="国防総省", note=IMG),
+        duo(ARMY, ((TA, AWK), (KB, GRAY)), 1, "武器を全部外さないと\n[[売れません]]", [(0, "shield_block", -8)], (), 2.3),
+        duo(ARMY, ((TA, AWK), (KB, GRAY)), 0, "ですよね……", [(0, "puni", -6)], (), 1.2),
         duo(COURT, ct(RICH), 0, "CMで700万点って\n言ったよね？", [(0, "gong_kaan", -10)], {"whip"}, 2.0, place="ニューヨークの連邦地裁"),
         duo(COURT, ct(RICH), 0, "払ったんだから\n戦闘機をください", [(0, "eat_paku", -6)], (), 2.1),
         duo(COURT, ct(RICH), 1, "理由は3つ\nあります", [(0, "quiz_den", -8)], (), 1.5),
@@ -222,13 +223,13 @@ def cuts():
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "勝ったが、\nもうこりごりだ", [(0, "boon_small", -6)], {"flash"}, 1.9, place="そのころ・ペプシ"),
         duo(MEET, of(PEEK, SMUG), 1, "CMを直せ", [(0, "jump_low", -8)], (), 1.1),
-        duo(MEET, of(PEEK, SMUG), 0, "何点に\nしますか？", [(0, "cursor_move_01", -8)], (), 1.4),
+        duo(MEET, of(DESK, SMUG), 0, "何点に\nしますか？", [(0, "cursor_move_01", -8)], (), 1.4),
         duo(MEET, of(PEEK, SMUG), 1, "[[7億点]]だ", [(0, "explosion_bokaan", -10)], (), 1.3, "yellow"),
         K(STUDIO, [(TA, PEEK, 260)], None, "", [(0, "game_zelda_puzzle_solved_mystery_cleared", -10)], (), 3.2, pic=TV2, place="直したCM"),
         duo(MEET, of(PEEK, SMUG), 1, "「冗談です」とも\n入れておけ", [(0, "page_turn_02", -6)], (), 1.9),
-        duo(MEET, of(PEEK, SMUG), 0, "7億点は\n[[7000万ドル]]です", [(0, "bleep_short_02", -8)], (), 1.8),
-        duo(MEET, of(PEEK, STUN), 0, "これなら戦闘機が\n2機買えます", [(0, "silly", -8)], (), 2.0),
-        duo(MEET, of(PEEK, PANIC), 1, "買うな！！", [(0, "tsukkomi_bishi", -4)], {"shake"}, 1.4, "red", emo="oko"),
+        duo(MEET, of(DESK, SMUG), 0, "7億点は\n[[7000万ドル]]です", [(0, "bleep_short_02", -8)], (), 1.8),
+        duo(MEET, of(RIZZ, STUN), 0, "これなら戦闘機が\n2機買えます", [(0, "silly", -8)], (), 2.0),
+        duo(MEET, of(AWK, PANIC), 1, "買うな！！", [(0, "tsukkomi_bishi", -4)], {"shake"}, 1.4, "red", emo="oko"),
         fact(HOME, "2022年 この話は Netflix の\nドキュメンタリーになった", [(0.0, "chime_announce", -12, 1.8)], 3.0),
         duo(HOME, hm(NORM, THINK), 1, "26年たっても\n話題になってるぞ", [(0, "anime_shinchan_taraan", -8)], (), 2.0),
         duo(HOME, hm(HAPPY, THINK), 0, "戦闘機は\n来なかったけどね", [(0, "deflate_hyororo", -16, 1.0)], (), 1.9),

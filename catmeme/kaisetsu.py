@@ -47,7 +47,7 @@ def _np(key, make):
 
 
 # ---------------- 文字 ----------------
-BRUSH = os.path.join(D.HERE, "fonts", "ReggaeOne-Regular.ttf")   # 強調の筆文字（参考の「80兆円って何買うの!?」の形）
+BRUSH = os.path.join(D.HERE, "fonts", "KaiseiTokumin-ExtraBold.ttf")   # 強調の字。12/26 ユーザー指定「フォントが見にくい」→ 線が細くてすき間の多い Reggae One をやめ、太くて線がはっきりした解星特ミンに変更
 HI = (255, 225, 0)
 _F, _CMAP = {}, []
 
@@ -70,6 +70,7 @@ def _has(text, brush=True):
 
 
 _CMAP2 = {}
+BRUSH_BOLD = 0.02   # 筆文字を太らせる量（字の大きさに対する割合）。細い線が背景にまぎれて読みにくいときに上げる
 
 
 def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
@@ -89,6 +90,8 @@ def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
             break
         size, st = int(size * 0.94), max(6, int(st * 0.94))
     lh = int(size * (1.12 if brush else 1.22))
+    bw = int(size * BRUSH_BOLD) if brush is True else 0   # 筆文字だけ、中の色のまま太らせる
+    st = st + bw
     im = Image.new("RGBA", (int(max(ws)) + 2 * st + 8, lh * len(rows) + 2 * st + int(size * 0.2)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for pas in (0, 1):   # 先にふち、あとから中の色（となりの字のふちが重ならない）
@@ -98,7 +101,8 @@ def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
                 if pas == 0:
                     d.text((x, st + r * lh), t, font=f, fill=st_col, stroke_width=st, stroke_fill=st_col)
                 else:
-                    d.text((x, st + r * lh), t, font=f, fill=hi if h and fill != hi else fill)
+                    cc = hi if h and fill != hi else fill
+                    d.text((x, st + r * lh), t, font=f, fill=cc, stroke_width=bw, stroke_fill=cc)
                 x += f.getlength(t)
     return im.crop(im.getbbox())
 
@@ -318,8 +322,13 @@ def frame(b, t, rng):
             out = np.roll(out, (int(rng.integers(-16, 17)), int(rng.integers(-22, 23))), (0, 1))
         return out
     cats, spk = b["cats"], b["spk"]
-    if "pop" in fx:   # 強調：色の地＋水玉＋集中線、話す猫のドアップ、筆文字
-        out = pop_bg(b.get("pop") or "purple", int(t / 0.09) % 3).copy()
+    emo = b.get("emo")   # 感情の背景エフェクト（fx_bg.py・12/26 ユーザー採用）：うれしい ureshii／びっくり bikkuri／おこ oko／がっかり gakkari／ひらめき hirameki／大もうけ oomouke／ときめき tokimeki／絶望 zetsubou
+    if "pop" in fx or emo:   # 強調：色の地＋水玉＋集中線（または感情の背景）、話す猫のドアップ、筆文字
+        if emo:
+            import fx_bg
+            out = np.ascontiguousarray(fx_bg.EFFECTS[emo][0](t), np.float32)
+        else:
+            out = pop_bg(b.get("pop") or "purple", int(t / 0.09) % 3).copy()
         role, name = cats[spk][:2]
         two = "\n" in b["text"]
         img, a = D.cat_frame(name, t, (820 if two else 940) * SCALE.get(name, 1.0) ** 0.5)
@@ -327,6 +336,8 @@ def frame(b, t, rng):
         D.put_np(out, tag(role), W / 2, H - 66)
         c = caption(b["text"], 160 if two else 210, "white", W - 70, brush=True)
         D.put_np(out, c, W / 2, 50 + c[1].shape[0] / 2, 1.0 if t > 0.12 else 0.6 + 0.4 * t / 0.12)
+        if emo and emo not in ("bikkuri", "oko"):   # 感情の背景は、それ自体が動くので画面はゆらさない（びっくり・おこ だけゆらす）
+            return out
         z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
         out = D.zoom_img(out, z)
         if t < 0.45:

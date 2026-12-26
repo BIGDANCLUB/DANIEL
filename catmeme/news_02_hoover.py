@@ -110,6 +110,11 @@ def monies(n, x0, x1, y0, vy=-150, vx=0, front=1):
                  front=k < front) for k in range(n)]
 
 
+def emo(who, text, kind, se=(), dur=2.2):
+    """感情の山場：感情の背景エフェクト（fx_bg.py・12/26 ユーザー採用）の前に、話す猫のドアップと筆文字。kind＝ureshii／bikkuri／oko／gakkari／hirameki／oomouke／tokimeki／zetsubou"""
+    return K(OFFICE, [(who[0], who[1], C)], 0, text, se, (), dur, emo=kind)
+
+
 def shout(b):
     """赤い字でゆれる叫びのセリフは、筆文字（赤に白ふち）で上のまん中に大きく出す（参考の「敵ドローン安いです！」の形）"""
     for x in b:
@@ -158,7 +163,7 @@ def cuts():
                [(0, "アメリカ生まれ、\n親会社はメイタグ"), (0, "イギリスでは\n掃除機の[[代名詞]]です", (0, "pinpoon_correct", -10))]),
         duo(MEET, of(PEEK, SMUG), 1, "そう。掃除機と\n言えばうちだ", [(0, "hero_pose", -12, 1.2)], (), 2.0, "yellow"),
         duo(MEET, of(PEEK, SMUG), 1, "掃除機も洗濯機も\nもっと売りたい！", [(0, "pafu", -6)], (), 2.2),
-        duo(MEET, of(PEEK, SMUG), 0, "いい案が\nあります", [(0, "idea_newtype_01", -8)], (), 1.5),
+        emo((TA, PEEK), "いい案が\nあります！", "hirameki", [(0, "idea_newtype_01", -8)], 1.9),
         duo(MEET, of(PEEK, SMUG), 0, "[[100ポンド]]以上買ったら\n往復航空券を2枚あげます", [(0, "coin_chariin", -8)], (), 2.6),
         K(MEET, [(TA, PEEK, 260)], None, "", [(0, "fanfare_pararappara", -8)], (), 2.8, pic=AD),
         duo(MEET, of(PEEK, SMUG), 1, "気前がよすぎて\n逆にあやしいぞ", [(0, "question_hatena_maou", -8)], (), 1.6),
@@ -166,8 +171,8 @@ def cuts():
         duo(MEET, of(PEEK, SMUG), 0, "ほとんどの人は\n途中で心が折れます", [(0, "deflate_hyororo", -16, 1.0)], (), 2.2),
         duo(MEET, of(PEEK, GLAD), 1, "……お前、\n天才か", [(0, "shine_kira_01", -10)], (), 1.5, "yellow"),
         fact(SHOP, "行き先はヨーロッパ。\n掃除機は飛ぶように売れた", [(0.0, "cheer_applause", -14, 1.8)], 2.6),
-        duo(MEET, of(PEEK, GLAD), 1, "大成功だ！\nもっといこう！", [(0, "power_up", -8)], {"flash"}, 1.8, "yellow", place="1992年11月"),
-        duo(MEET, of(PEEK, GLAD), 1, "次は\n[[アメリカ行き]]だ！", [(0, "game_smash_ready_go", -8, 1.2)], (), 1.7),
+        emo((FV, GLAD), "大成功だ！\nもっといこう！", "oomouke", [(0, "power_up", -8), (0.1, "game_coin_get_money_gain_happy", -8)], 2.2),
+        duo(MEET, of(PEEK, GLAD), 1, "次は\n[[アメリカ行き]]だ！", [(0, "game_smash_ready_go", -8, 1.2)], {"flash"}, 1.7, place="1992年11月"),
         duo(MEET, of(PEEK, SMUG), 0, "あの、アメリカ行き2枚は\n[[600ポンド以上]]しますが", [(0, "button_42", -8)], (), 2.7),
         duo(MEET, of(PEEK, SMUG), 1, "掃除機は\nいくらだ？", [(0, "button_03", -8)], (), 1.5),
         trio(MEET, (TA, PEEK), (SO, VAC), (FV, SMUG), 1, "どうも、主役の掃除機。\n約[[100ポンド]]です", [(0, "pikon", -8)], {"flash"}, 1.9),
@@ -208,7 +213,7 @@ def cuts():
         duo(OFFICE, of(PEEK, SMUG), 0, "あの……\n申し込みが", [(0, "idea_newtype_01", -8)], {"flash"}, 1.6, place="フーバーの事務所"),
         duo(OFFICE, of(PEEK, SMUG), 1, "5万件くらい\n来たか？", [(0, "button_13", -8)], (), 1.6),
         solo(OFFICE, (TA, PEEK), "……30万件を\nこえました", [(0, "game_undertale_encounter", -6)], {"dark"}, 1.8),
-        solo(OFFICE, (FV, STUN), "…………30万？", CONAN, {"zoom"}, 1.6),
+        emo((FV, STUN), "…………30万？", "zetsubou", CONAN, 2.0),
         trio(OFFICE, (TA, PEEK), (DE, CALC), (FV, PANIC), 2, "電卓！\nいくらかかる！？", [(0, "game_aceattorney_ping", -6)], {"flash"}, 1.7),
         trio(OFFICE, (TA, PEEK), (DE, CALC), (FV, PANIC), 1, "航空券だけで\n約[[5000万ポンド]]です", [(0, "game_minecraft_anvil", -8)], (), 2.3),
         trio(OFFICE, (TA, PEEK), (DE, CALC), (FV, PANIC), 2, "売上は！？", [(0, "jan", -8)], (), 1.1),
@@ -253,14 +258,14 @@ def cuts():
         duo(NEGO, us(), 1, "航空券は\nいくらかかった？", [(0, "kaan", -8)], (), 1.7),
         duo(NEGO, us(), 0, "5000万\nポンドです", [(0, "puni", -6), (0.05, "doon_heavy", -8)], {"lines", "big"}, 2.0, "red", font="dela", sprites=monies(6, 300, 1620, 700, front=0)),
         duo(NEGO, us(CRY, HUHC), 1, "はぁ？", [HUH], (), 1.1),
-        pop((MA, GRAY), "掃除機より\n高いじゃねえか！！", [(0, "explosion_bokaan", -10)], "red", 1.9),
+        emo((MA, GRAY), "掃除機より\n高いじゃねえか！！", "oko", [(0, "explosion_bokaan", -10)], 2.1),
         fact(NEGO, "イギリス法人の社長と\n幹部2人が解任された", [(0.0, "gong_match_end", -10, 1.6)], 2.7),
         duo(NEGO, us(), 1, "約束は守る。\n[[2000万ポンド]]を出す", [(0, "boon_small", -6)], (), 2.3),
         duo(NEGO, us(), 0, "はい……", [(0, "boing_fail", -8)], (), 1.1),
         duo(NEGO, us(), 1, "アメリカから\n人を送る", [(0, "cymbal_light_maou", -8)], (), 1.5),
         duo(NEGO, us(), 1, "約束した分は\n飛ばせ", [(0, "game_monhun_quest_start", -10, 1.6)], (), 1.9),
         fact(AIR, "飛べたのは 約22万人\n（会社は正式な数を出していない）", [(0.0, "chime_announce", -12, 1.8)], 3.0),
-        duo(AIR, hm(HAPPY, THINK), 0, "アメリカ、\n行ってきた！", [(0, "game_dq_level_up", -8)], (), 1.9, "yellow", sprites=planes(2, 700, 250, left=False, w=300, dy=120)),
+        emo((KY, HAPPY), "アメリカ、\n行ってきた！", "ureshii", [(0, "game_dq_level_up", -8)], 2.2),
         duo(AIR, hm(HAPPY, GLARE), 1, "……行けたんかい", [(0, "tsukkomi_bashi", -6)], (), 1.5),
     ]
     # ---- 6. その後 ----
@@ -273,7 +278,7 @@ def cuts():
         duo(NEGO, us(), 1, "イタリアの会社に\n売ることにした", [(0, "papa", -8)], (), 2.0, pic=ITF, bubble=True),
         duo(NEGO, us(), 0, "いくらで……？", [(0, "button_26", -8)], (), 1.3),
         duo(NEGO, us(), 1, "約[[1億7000万ドル]]。\n約1億3000万ドルの損だ", [(0, "crack", -8)], (), 2.8),
-        duo(NEGO, us(), 0, "掃除機のおまけの\nせいで……", [(0, "tear_drop", -6)], (), 1.9),
+        emo((FV, CRY), "掃除機のおまけの\nせいで……", "gakkari", [(0, "tear_drop", -6)], 2.3),
         duo(NEGO, us(), 1, "おまけの方が\n本体だったな", [(0, "beben", -8)], (), 1.9, "yellow"),
     ]
     # ---- 7. 総括 → オチ ----

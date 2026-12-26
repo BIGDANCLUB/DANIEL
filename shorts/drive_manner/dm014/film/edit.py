@@ -17,7 +17,7 @@ CUES = """
 5|とまんねえのかよ|止まんねぇ||manSide:45 manView:55|0
 6|どっちなんだよお|どっち||rearClose:46 manF:54|0
 7|あかわちゃあんととまる|ちゃ〜んと|3|signal:36 tFront:38 rearClose:26|0
-8|えっこしょう|故障||ladyF:55 behind:45|0
+8|えっこしょうしてるの|故障||ladyF:55 behind:45|0
 9|みぎいれてくださあい|入れてくださ〜い|2|ladyWin:36 merge:64|0
 10||||plan:1|0
 11|きょうわすいてるわあ|すいてるわ〜||empty:40 tClose:36 plan:24|0

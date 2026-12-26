@@ -194,10 +194,10 @@
  {
   "n": "22",
   "who": "onna",
-  "text": "ついてますよ〜！",
+  "text": "ハザード、ついてますよ〜！",
   "file": "lines/22_onna.wav",
-  "sec": 0.97,
-  "take": "22_onna_np6"
+  "sec": 1.63,
+  "take": "22_onna_nq3"
  },
  {
   "n": "23",

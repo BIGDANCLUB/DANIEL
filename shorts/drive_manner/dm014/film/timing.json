@@ -291,12 +291,12 @@
   "n": "22",
   "who": "onna",
   "file": "lines/22_onna.wav",
-  "text": "ついてますよ〜！",
+  "text": "ハザード、ついてますよ〜！",
   "start": 38.53,
-  "end": 39.5,
+  "end": 40.16,
   "trim10ms": [
    0,
-   97
+   163
   ]
  },
  {
@@ -304,8 +304,8 @@
   "who": "otoko",
   "file": "lines/23_otoko.wav",
   "text": "ハザードー！！",
-  "start": 39.61,
-  "end": 40.4,
+  "start": 40.27,
+  "end": 41.06,
   "trim10ms": [
    0,
    79
@@ -316,8 +316,8 @@
   "who": "tokuda",
   "file": "lines/24_tokuda.wav",
   "text": "えっ？私、若いって？",
-  "start": 40.51,
-  "end": 42.21,
+  "start": 41.17,
+  "end": 42.87,
   "trim10ms": [
    0,
    170
@@ -328,8 +328,8 @@
   "who": "tokuda",
   "file": "lines/25_tokuda.wav",
   "text": "や〜だ、もう〜！",
-  "start": 42.32,
-  "end": 44.04,
+  "start": 42.98,
+  "end": 44.7,
   "trim10ms": [
    0,
    172
@@ -340,8 +340,8 @@
   "who": "otoko",
   "file": "lines/25b_otoko.wav",
   "text": "前！前、見ろ〜！",
-  "start": 44.15,
-  "end": 45.34,
+  "start": 44.81,
+  "end": 46.0,
   "trim10ms": [
    0,
    119
@@ -352,8 +352,8 @@
   "who": "tokuda",
   "file": "lines/26_tokuda.wav",
   "text": "今日も、安全運転だったわ！",
-  "start": 45.45,
-  "end": 47.64,
+  "start": 46.11,
+  "end": 48.3,
   "trim10ms": [
    0,
    219
@@ -364,8 +364,8 @@
   "who": "tokuda",
   "file": "lines/27_tokuda.wav",
   "text": "みんな、運転が荒いわぁ〜",
-  "start": 47.75,
-  "end": 49.91,
+  "start": 48.41,
+  "end": 50.57,
   "trim10ms": [
    0,
    216

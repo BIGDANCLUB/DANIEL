@@ -12,9 +12,9 @@ def extra(n, t, u, p):
         a, b = when(9, "one hundred"), when(9, "died")
         if t >= when(9, "nineteen") - 0.05:
             p.txt("Comoros, 1996", 170, 76, F, 11, 900)
-        if t >= a - 0.05:
+        if t >= a:
             k = min(1, max(0, (t - a) / (b - a)))
-            p.txt(f"{round(125 * k)} of 175 died", 274, 104, R, 13, 960)
+            p.txt(f"{max(1, round(125 * k))} of 175 died", 274, 104, R, 13, 960)
     if n == "vests":
         p.txt("vests inflated inside", 176, 76, Y, 11, 960)
         p.txt("(according to reports)", 256, 44, F, 7, 900)

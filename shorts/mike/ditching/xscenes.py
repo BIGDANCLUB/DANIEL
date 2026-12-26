@@ -2,6 +2,7 @@
 
 from scenes import *
 from xray import *
+from mathutils.bvhtree import BVHTree
 
 
 def arrow3(h, k=1.6, par=None, w=0.05, L=0.3):
@@ -198,7 +199,8 @@ def swim(n):
     rf = obj(None, (2.1, 6.8, 0.0))
     raft(rf)
     lamp((-0.8, -1.8, 1.5), 34, "ffe8cc", 0.8, (0, 0, 0.35))
-    ring = [disc(0.94, 1.0, "bfe6f2", 0.35, 0.0) for _ in range(3)]
+    ring = [disc(0.965, 1.0, "bfe6f2", 0.35, 0.0) for _ in range(3)]
+    flat = [[tuple(p.co) for p in o.data.vertices] for o in ring]
 
     def go(t, u, n):
         sea(t, (0.12 * t, 0))
@@ -212,10 +214,15 @@ def swim(n):
         for s, i in sides:
             w = sin(t * 4 + i)
             contact(m, s, V((i * (0.52 + 0.05 * w), -0.3 - 0.08 * cos(t * 4 + i), bob + 0.06)), V((i * 0.75, 0.15, bob - 0.1)), V((i * 0.5, -0.85, 0.05)), V((0, 0, -1)), 8)
+        top = BVHTree.FromPolygons([p.co for p in sea.obj.data.vertices], [tuple(f.vertices) for f in sea.obj.data.polygons])
         for k, o in enumerate(ring):
+            # Drape each ripple over the waves, or the swell cuts it in half.
             q = (t * 0.7 + k / 3) % 1
-            o.location = (0, 0, z + 0.012)
-            o.scale = (0.35 + 0.55 * q,) * 2 + (1,)
+            w = 0.35 + 0.55 * q
+            for p, (x, y, _) in zip(o.data.vertices, flat[k]):
+                hit = top.ray_cast(V((x * w, y * w, 5)), V((0, 0, -1)))[0]
+                p.co = (x * w, y * w, hit.z + 0.012)
+            o.data.update()
             o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.4 * (1 - q)
         rf.location.z = sea.height(2.1 + 0.12 * t, 6.8, t) + 0.02
         cam((0.4 - 0.25 * u, -2.7 + 0.25 * u, 0.62), (0.05, 0, 0.34), 35, 3 * sin(t * 1.8), 0.004)

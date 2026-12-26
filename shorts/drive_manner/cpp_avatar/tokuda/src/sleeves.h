@@ -94,5 +94,23 @@ void hands() {
             if (mat == skin)
                 v.c = mix(tanSkin, rgb(0xd97d56), .71 * smooth(218, 123, v.c.y));
         }
+    // Flatten the fingertip pads along the handset, and oppose each
+    // thumb under the near edge. Bind weights stay on the same phalanges.
+    Morph grip{"typeGrip",{}};
+    for(auto &[mat,m]:parts.back().primitives)for(size_t i=0;i<m.pts.size();i++){
+        const auto &v=m.pts[i];
+        int d=v.digit;
+        if(d<0)continue;
+        double x=abs(v.bind.x)-handX,s=sgn(v.bind.x);
+        if(d==4){
+          double t=smooth(6,82,x);
+          grip.offsets[mat][i]=V{s*32.5,5.,-12.}*t;
+        }else{
+          double reach=array<double,4>{18.,27.,23.,9.}[d];
+          double t=smooth(63,140,x);
+          grip.offsets[mat][i]=V{-s*reach,-1.5,0}*t;
+        }
+    }
+    expressions[12].push_back(move(grip));
 }
 }

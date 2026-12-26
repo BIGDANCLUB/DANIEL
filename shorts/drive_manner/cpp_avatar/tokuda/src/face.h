@@ -1,73 +1,50 @@
 #pragma once
 #include "common.h"
 
-namespace atelier::kirara {
-// Profile includes the nose tip. Its extra width is local to the midline.
-// A flatter strip over each orbit lets the iris move under both lids.
-const Profile skull{{156, .5, 8, 7},      {174, 49, 66, -55},  {208, 79, 108, -85},   {245, 88, 122, -93},
-                    {277, 87, 124, -94},  {305, 84, 121, -90}, {326, 80, 116, -82},   {341, 77, 115, -73},
-                    {350, 74, 116, -67},  {359, 71, 119, -56}, {368, 68.8, 123, -42}, {375, 66.2, 122, -29},
-                    {386, 62.6, 118, -7}, {395, 57, 116, 10},  {404, 46, 111, 34},    {414, 30, 104, 63},
-                    {422, 16, 102, 81},   {427, 7, 99, 87},    {429, 1.2, 96, 94}};
+namespace atelier::tokuda {
+// Elevations in the body drawing. The mouth and both lids follow the same
+// local surface used to build the cheeks.
+const Profile skull{{129,1,21,19},{143,55,84,-62},{176,83,118,-85},{200,90,133,-92},
+{222,90,137,-93},{246,88,135,-92},{263,86,132,-83},{293,83,139,-69},
+{310,81,136,-55},{325,79,133,-36},{336,77,137,-17},{348,72,136,0},{360,64,129,16},
+{371,51,128,33},{381,36,127,53},{389,22,123,70},{392,12,115,80},{393,1,103,99}};
 int complexion;
-double orbital(double a, double y) {
-    return 102.8 - .50 * (a - 38) + .025 * (y - 340) - .0013 * sq(y - 340) + 2.8 * smooth(22, 12, a) -
-           12.5 * smooth(59., 72., a);
+double seam(double y){return mix(skull.b(y),skull.f(y),.477);}
+V facePoint(double x,double y){
+ double a=abs(x),r=a/skull.w(y),p=mix(2.28,1.87,smooth(327,385,y));
+ double z=mix(seam(y),skull.f(y),pow(max(0.,1-pow(r,p)),1/p));
+ double socket=smooth(212,236,y)*smooth(297,278,y)*smooth(6,18,a)*smooth(76,64,a);
+ z=mix(z,119.-.51*(a-39)-.0018*sq(y-260)+2.7*smooth(23,11,a)-11*smooth(55,69,a),socket);
+ z+=bell(x,0,9)*(10.3*bell(y,294,9)+6*bell(y,287,16))-1.7*bell(x,0,10)*bell(y,311,5);
+ z+=3.2*bell(a,49,20)*bell(y,300,18);
+ z=mix(z,137.-.134*(y-337)-.011*sq(y-337)-.009*sq(x),smooth(308,320,y)*smooth(379,357,y)*smooth(53,34,a));
+ return {x,y,z};
 }
-double lipPlane(double x, double y) {
-    return 115.6 - .295 * (y - 396) - .0074 * sq(y - 394) - .022 * sq(x) / (1 + .00081 * sq(x));
-}
-double seam(double y) {
-    return mix(skull.b(y), skull.f(y), .496);
-}
-V facePoint(double x, double y) {
-    double a = abs(x), r = a / skull.w(y);
-    double p = mix(2.37, 1.83, smooth(355, 413, y));
-    double z = mix(seam(y), skull.f(y), pow(max(0., 1 - pow(r, p)), 1. / p));
-    double socket =
-        smooth(291, 315, y) * smooth(375, 358, y) * smooth(7, 17, a) * smooth(76, 64, a) * smooth(1., .92, r);
-    z = mix(z, orbital(a, y), socket);
-    z += bell(x, 0, 7.9) * (9.5 * bell(y, 369.5, 8.5) + 4.5 * bell(y, 363., 12.1)) -
-         .90 * bell(x, 0, 13) * bell(y, 383, 4.1);
-    z = mix(z, lipPlane(x, y),
-            smooth(372, 382, y) * smooth(426, 413, y) * smooth(42, 24, a) * smooth(1., .77, r));
-    return {x, y, z};
-}
-Pt faceUV(V p) {
-    return Pt(p, white, .5 + p.x / 192., (p.y - 240) / 192.);
-}
-V blush(double x, double y) {
-    double a = abs(x);
-    V c = mix(rgb(0xffc999), rgb(0xffc08b), .5 * bell(y, 331, 56));
-    c = mix(c, rgb(0xee886b), .39 * bell(a, 49, 18) * bell(y, 358.7, 7.4));
-    c = mix(c, rgb(0xc16442), .4 * bell(a, 41, 22) * bell(y, 328. - .268 * (a - 36), 6.5));
-    c = mix(c, rgb(0xffe4be), .94 * bell(a, 51, 2.25) * bell(y, 355.5, .57));
-    double border = 250 + .0095 * sq(x) + 8 * sin(.062 * x);
-    c = mix(c, rgb(0xcc7449), .35 * smooth(border + 7, border + 3, y) * smooth(322, 278, y));
-    c = mix(c, warm, .47 * smooth(.895, 1, a / skull.w(y)));
-    // Single angular cel on the nose and tiny reflected highlight.
-    double k = y - 368.;
-    double side = -1.6 - .088 * k;
-    double width = 6.2 * smooth(-13, 2, k) * smooth(11, 1, k);
-    c = mix(c, rgb(0xcc794e),
-            smooth(-.38, .1, side - x) * smooth(-.37, .2, x + width - side) * smooth(12, 9, abs(k)));
-    c = mix(c, rgb(0x522020), smooth(1.25, .65, oval(x + .27 * (k - 9), y, -1.3, 377.5, .56, 2.65)));
-    c = mix(c, rgb(0xfff5d9), smooth(1.19, .81, oval(x, y, 1., 369.9, .68, 2.24)));
-    c = mix(c, rgb(0xab634e), .7 * bell(x, 4.35, 1.2) * bell(y, 376.9, .38));
-    return mix(c, rgb(0xb16442), .47 * bell(x, 0, 5.6) * bell(y, 405.5, 1.46));
+Pt faceUV(V p){return Pt(p,white,.5+p.x/192.,(p.y-160)/240.);}
+V blush(double x,double y){
+ double a=abs(x);
+ V c=mix(tanSkin,rgb(0xf49b83),.20*bell(a,54,23)*bell(y,289,11));
+ c=mix(c,warm,.39*smooth(.89,1,a/skull.w(y)));
+ c=mix(c,warm,.56*smooth(198+.006*x*x,184+.006*x*x,y));
+ double k=y-294,side=-1.8+.014*sq(k+1),width=6.4*smooth(-11,3,k)*smooth(12,3,k);
+ c=mix(c,rgb(0xd99574),smooth(-.32,.2,side-x)*smooth(-.5,.4,x+width-side)*smooth(.0,1.2,width));
+ c=mix(c,rgb(0x7c4639),smooth(1.2,.6,oval(x-.46*(k-7),y,-.2,301,.65,3.61)));
+ c=mix(c,rgb(0x915849),.77*bell(y,300+.34*sq(a-7),.51)*bell(x,7,1.79));
+ c=mix(c,rgb(0xdc9a78),.66*bell(x,0,7)*bell(y,352,1.8));
+ return c;
 }
 void face() {
     Bitmap map(1024, 1024);
     for (int j = 0; j < map.h; j++)
         for (int i = 0; i < map.w; i++)
-            map.set(i, j, blush(192. * (i + .5) / map.w - 96, 240 + 192. * (j + .5) / map.h));
-    complexion = paint("Kirara | complexion", map);
+            map.set(i, j, blush(192. * (i + .5) / map.w - 96, 160 + 240. * (j + .5) / map.h));
+    complexion = paint("Tokuda | complexion", map);
     part("01 / Face");
     auto height = [](double t) {
-        static const Curve ys{{0, 156}, {.11, 236}, {.23, 299}, {.5, 349}, {.668, 380}, {.899, 415}, {1, 429}};
+        static const Curve ys{{0, 129}, {.11, 194}, {.23, 227}, {.5, 274}, {.668, 314}, {.899, 372}, {1, 393}};
         return ys(t);
     };
-    Line contour(1.07, 0x48221a);
+    Line contour(1.16, 0x48221a);
     grid(
         complexion, 112, 86,
         [&](double u, double v) {
@@ -81,43 +58,27 @@ void face() {
         [&](double u, double v) {
             double y = height(v), a = pi * (u + .5);
             V p = {skull.w(y) * sin(a), y, mix(seam(y), skull.b(y), -cos(a))};
-            return Pt(p, mix(rgb(0xffc697), rgb(0xc36c43), smooth(50, 1, p.z) * smooth(320, 391, y)));
+            return Pt(p, mix(tanSkin, warm, smooth(50, 1, p.z) * smooth(320, 391, y)));
         },
         1, contour);
     for (auto &v : parts.back().primitives[ink].pts) {
-        double fade = bell(v.bind.x, 0, 12) * bell(v.bind.y, 368, 12);
+        double fade = bell(v.bind.x, 0, 12) * bell(v.bind.y, 295, 12);
         v.p = mix(v.p, v.bind, .67 * fade);
         v.c = mix(v.c, rgb(0xb56039), .8 * fade);
     }
-    int jaw = paint("Kirara | jaw outline");
+    int jaw = paint("Tokuda | jaw outline");
     grid(jaw, 38, 16, [](double u, double v) {
-        double a = (u - .5) * pi, y = 429 - 56 * sq(1 - v);
+        double a = (u - .5) * pi, y = 393 - 56 * sq(1 - v);
         V p = facePoint(skull.w(y) * sin(a), y);
         return Pt(p - Z * (.41 + 5.8 * pow(cos(a), 1.67)), rgb(0x552a20));
     });
     for (auto &v : parts.back().primitives[jaw].pts)
         v.p -= v.n * .62;
-    // The lower face actually deforms for shouting and puffed cheeks.
-    for (auto [key, drop] : vector<pair<string, double>>{{"rant", 9.8},
-                                                         {"happy", 3.1},
-                                                         {"surprised", 5.3},
-                                                         {"aa", 4.9},
-                                                         {"oh", 3.6},
-                                                         {"ee", 2.},
-                                                         {"sad", 0}}) {
-        Morph change{key, {}};
-        for (auto &[mat, m] : parts.back().primitives) {
-            for (size_t i = 0; i < m.pts.size(); i++) {
-                V p = m.pts[i].bind;
-                double w = drop * smooth(402, 428, p.y);
-                V d = {0, w, -.16 * w};
-                if (key == "sad") {
-                    double puff = bell(p.y, 388., 17) * smooth(22, 54, abs(p.x)) * smooth(-9, 42, p.z);
-                    d = V{sgn(p.x) * 10.1, 1.1, 5.8} * puff;
-                }
-                if (len(d) > .00001)
-                    change.offsets[mat][i] = d;
-            }
+    for(auto [key,drop]:vector<pair<string,double>>{{"laugh",11},{"pale",9},{"aa",5},{"oh",4},{"surprised",6}}){
+        Morph change{key,{}};
+        for(auto &[mat,m]:parts.back().primitives)for(size_t i=0;i<m.pts.size();i++){
+         V p=m.pts[i].bind;
+         if(p.y>357) change.offsets[mat][i]=V{0,1,-.11}*(drop*smooth(357,391,p.y));
         }
         expressions[1].push_back(move(change));
     }
@@ -129,16 +90,16 @@ void skinNormals() {
         if (it == part.primitives.end())
             continue;
         for (auto &pt : it->second.pts) {
-            double x = pt.p.x / 86., v = (pt.p.y - 312) / 126.;
-            pt.n = unit({.75 * x, .33 * v, sqrt(max(.065, 1 - x * x - v * v)) + .41});
-            pt.c = mix(white, rgb(0xeedfde), smooth(-.711, -.742, dot(pt.n, day)) * smooth(322, 357, pt.p.y));
+            double x = pt.p.x / 86., v = (pt.p.y - 258) / 126.;
+            pt.n = unit({.62 * x, .17 * v, sqrt(max(.065, 1 - x * x - v * v)) + .56});
+            pt.c = mix(white, rgb(0xfff7f5), smooth(-.711, -.742, dot(pt.n, day)) * smooth(273, 315, pt.p.y));
         }
     }
 }
 void ears() {
-    part("03 / Ears and hoops");
+    part("03 / Ears");
     for (int s : {-1, 1}) {
-        V center = {80. * s, 343, 20}, h{.56 * s, 0, -.829}, n{.829 * s, 0, .56};
+        V center = {86. * s, 290, 32}, h{.69 * s, 0, -.724}, n{.829 * s, 0, .56};
         auto ear = [&](double x, double y, double z) { return center + h * x + Y * y + n * z; };
         auto point = [&](double a, double r) {
             double y = -31 * cos(a) * r;
@@ -150,8 +111,8 @@ void ears() {
             [&](double u, double v) {
                 double r = .002 + .998 * v;
                 V p = point(u * tau, r);
-                V c = mix(rgb(0xb5603a), tanSkin, smooth(.48, .739, r));
-                return Pt(p, mix(c, tanSkin, smooth(356, 369, p.y)));
+                V c = mix(rgb(0xd29776), tanSkin, smooth(.48, .739, r));
+                return Pt(p, mix(c, tanSkin, smooth(303, 315, p.y)));
             },
             -s, {.82, 0x623323}, true);
         grid(
@@ -166,14 +127,9 @@ void ears() {
             stroke(shape, color, radius, 22, .96, n, skin);
         };
         line({{-11, -6, 2.9}, {-3, -18, 3.6}, {9, -15, 3}, {13, -4, 4}, {8, 6, 4}, {2, 13, 3}, {-7, 14, 3}},
-             rgb(0x693524), .87);
+             rgb(0x945a40), .87);
         line({{-10, -6, 3}, {-1, -3, 2}, {2, 5, 2}, {-3, 9, 2}}, rgb(0xffb47e), 2.4);
         line({{-13, -7, 3}, {-5, -5, 2}, {0, 3, 2}}, rgb(0x9d4b2e), .72);
-        V lobe{65. * s, 372, 29};
-        ell(metal, lobe, {5.1, 5.3, 5.7}, rgb(0xffc22b), 14, 8, {.64, 0x692f18});
-        V axis{.378 * s, 0, -.926};
-        chain([&](double t) { return lobe + axis * (26.8 * sin(tau * t)) + Y * (30. * (1. - cos(tau * t))); },
-              4.05, unit(cross(axis, Y)), 54, 1.05);
     }
 }
-} // namespace atelier::kirara
+}

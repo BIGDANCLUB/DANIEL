@@ -9,16 +9,19 @@ const read = (file) => JSON.parse(fs.readFileSync(file))
 const doc = read('.tmp/geometry.json')
 const chunks = [fs.readFileSync('.tmp/geometry.bin')]
 doc.scene = 0
-doc.skins[0].name = doc.scenes[0].name = 'Kirara'
-doc.asset = { version: '2.0', generator: 'Himeno Kirara / C++17 v1' }
+doc.skins[0].name = doc.scenes[0].name = 'Tokuda'
+doc.asset = { version: '2.0', generator: 'Tokuda / C++17 v1' }
 doc.extensionsUsed = ['KHR_materials_unlit']
 doc.textures = doc.images.map((_, source) => ({ source, sampler: 0 }))
 doc.samplers = [{ wrapS: 33071, wrapT: 33071, magFilter: 9729, minFilter: 9987 }]
 doc.materials = doc.materials.map(({ name, texture, doubleSided }) => ({
   name,
   doubleSided,
+  ...(name==='Clear film'?{alphaMode:'BLEND'}:{}),
+  ...(name.endsWith('wash')?{alphaMode:'BLEND'}:{}),
   pbrMetallicRoughness: {
     metallicFactor: 0,
+    ...(name==='Clear film'?{baseColorFactor:[1,1,1,.25]}:{}),
     roughnessFactor: 1,
     ...(texture < 0 ? {} : { baseColorTexture: { index: texture } }),
   },
@@ -28,7 +31,8 @@ for (const m of doc.meshes) {
   if (!m.extras.targetNames.length) delete m.extras
   else m.weights = m.extras.targetNames.map(() => 0)
 }
-const seat = read('../../wagon3d/out/seats.json').cars.galmom_wagon
+const car=fs.readFileSync('../../exit3d/out/mob2_compact.glb')
+const seat=JSON.parse(car.subarray(20,20+car.readUInt32LE(12))).nodes.find(n=>n.name==='World').extras
 const motion = performance(doc, seat)
 const index = Object.fromEntries(doc.nodes.map(({ name }, i) => [name, i]))
 function view(data) {
@@ -66,7 +70,7 @@ for (const [node, info] of doc.nodes.entries()) {
   if (!names) continue
   groups.push([node, names])
   names.forEach((name, index) => {
-    const dictionary = ['rant', 'phone'].includes(name) ? custom : preset
+    const dictionary = ['smug','scheme','scheme_glint','typing','laugh','pale','pale_marks','lap','typeGrip'].includes(name) ? custom : preset
     for (const key of name.startsWith('blink') ? [name, 'blink'] : [name]) {
       dictionary[key] ??= { morphTargetBinds: [], ...(name === 'phone' && { isBinary: true }) }
       dictionary[key].morphTargetBinds.push({ node, index, weight: 1 })
@@ -74,17 +78,17 @@ for (const [node, info] of doc.nodes.entries()) {
   })
 }
 if (vrm) {
-  doc.extras = { galmomPerformance: motion }
+  doc.extras = { tokudaPerformance: motion }
   doc.extensionsUsed.push('VRMC_vrm', 'VRMC_materials_mtoon')
   const thumbnailImage =
     doc.images.push({
-      name: 'Kirara',
+      name: 'Tokuda',
       mimeType: 'image/png',
-      bufferView: view(fs.readFileSync('.tmp/thumb.png')),
+      bufferView: view(fs.existsSync('.tmp/thumb.png')?fs.readFileSync('.tmp/thumb.png'):fs.readFileSync('../../art/tokuda3d/spin/face/000.png')),
     }) - 1
   const humanBones = Object.fromEntries(doc.skins[0].joints.map((node) => [doc.nodes[node].name, { node }]))
   const meta = {
-    name: '姫野キララ',
+    name: '得田さん',
     version: '1.0',
     authors: ['ざまぁドライブ'],
     commercialUsage: 'personalProfit',
@@ -154,7 +158,12 @@ if (vrm) {
     const em = {}
     const extras = {}
     for (const [key, row] of tracks) {
-      if (key[0] === '$') em[key.slice(1)] = row
+      if(key[0]===':'){
+        const node=index[key.slice(1)]
+        add(node,'translation',row,3,row.length===3)
+        add(node,'scale',[1,1,1],3,true)
+      }else if(key[0]==='~')add(index[key.slice(1)],'rotation',row,4,row.length===4)
+      else if (key[0] === '$') em[key.slice(1)] = row
       else if (key === '@door' || key === '@window' || key === '@wheel') {
         extras[{ '@door': 'doorRadians', '@window': 'windowFraction', '@wheel': 'wheelRadians' }[key]] = row
         extras.fps = motion.fps
@@ -192,4 +201,4 @@ const file = Buffer.concat([
   ...chunks,
 ])
 assert.equal(file.length, size + len + 28)
-fs.writeFileSync('out/galmom_v1.' + ext, file)
+fs.writeFileSync('out/tokuda_v1.' + ext, file)

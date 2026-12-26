@@ -87,7 +87,7 @@ struct Model : GLB {
             int id = stoi(part.name);
             for (auto &[mat, m] : part.primitives) {
                 for (auto &v : m.pts)
-                    v.p = rebase(v.p);
+                    v.p = rebase(v.p+(id>=30?Y*floorY:V{}));
             }
             for (auto &k : expressions[id])
                 for (auto &[mat, values] : k.offsets)
@@ -140,7 +140,8 @@ struct Model : GLB {
                   << acc(view(pos, 34962), 5126, n, "VEC3",
                          ",\"min\":" + numbers(lo) + ",\"max\":" + numbers(hi))
                   << R"(,"NORMAL":)" << acc(view(norm, 34962), 5126, n, "VEC3") << R"(,"COLOR_0":)"
-                  << acc(view(color, 34962), 5123, n, "VEC4", normalized) << R"(,"JOINTS_0":)"
+                  << acc(view(color, 34962), 5123, n, "VEC4", normalized);
+                if(id<30) o << R"(,"JOINTS_0":)"
                   << acc(view(joints, 34962), 5121, n, "VEC4") << R"(,"WEIGHTS_0":)"
                   << acc(view(weights, 34962), 5123, n, "VEC4", normalized);
                 if (!uv.empty())
@@ -150,10 +151,11 @@ struct Model : GLB {
             }
             for (auto &t : expressions[id])
                 keys.add("\"" + t.name + "\"");
+            if(id>=30) part.name=part.name.substr(5);
             string title = "\"name\":\"" + part.name + "\"";
             int mesh = meshes.add("{" + title + ",\"primitives\":" + primitives.str() +
                                   ",\"extras\":{\"targetNames\":" + keys.str() + "}}");
-            roots.add(to_string(nodes.add("{" + title + ",\"skin\":0,\"mesh\":" + to_string(mesh) + "}")));
+            roots.add(to_string(nodes.add("{" + title + (id>=30?",\"scale\":[0,0,0],\"mesh\":":",\"skin\":0,\"mesh\":") + to_string(mesh) + "}")));
         }
         for (auto &[name, data] : imgs)
             images.add("{\"name\":\"" + name +

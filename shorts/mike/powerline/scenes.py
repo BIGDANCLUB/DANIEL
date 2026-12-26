@@ -463,14 +463,6 @@ def umbrella(n):
 # ---------------------------------------------------------------- diagrams
 
 
-def disc(r0, r1, h, light, z=0.004, n=72):
-    v = [(r * cos(2 * pi * k / n), r * sin(2 * pi * k / n), 0) for k in range(n) for r in (r0, r1)]
-    f = [(2 * k, 2 * k + 1, (2 * k + 3) % (2 * n), (2 * k + 2) % (2 * n)) for k in range(n)]
-    m = mat(h, 0.6, light=light).copy()
-    m.cycles.emission_sampling = "NONE"
-    return mesh((0, 0, z), v, f, m)
-
-
 RINGS = ("ff3b22", "ff6a22", "ff9b26", "ffc832", "e6dc58", "a8c86a", "5f9a86", "36607a")
 
 

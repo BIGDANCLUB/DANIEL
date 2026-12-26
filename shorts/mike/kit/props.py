@@ -283,3 +283,11 @@ def doll(par, h="e9e2d2"):
             ball((0.02, 0, -L), (r * 2.6, r * 2.1, r * 2.1), m, o)
             limbs.append((o, z > 1, i))
     return limbs
+
+
+def disc(r0, r1, h, light, z=0.004, n=72):
+    v = [(r * cos(2 * pi * k / n), r * sin(2 * pi * k / n), 0) for k in range(n) for r in (r0, r1)]
+    f = [(2 * k, 2 * k + 1, (2 * k + 3) % (2 * n), (2 * k + 2) % (2 * n)) for k in range(n)]
+    m = mat(h, 0.6, light=light).copy()
+    m.cycles.emission_sampling = "NONE"
+    return mesh((0, 0, z), v, f, m)

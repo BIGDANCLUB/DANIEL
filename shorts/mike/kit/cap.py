@@ -13,6 +13,7 @@ class C:
     phrases, red, yel, caps, tags, height = [], "", "", [], {}, {}
     title, opening = ("", ""), ()
     numbers = {}
+    stamps = ()  # (time, y as a share of the height): big cross over the picture for half a second
     extra = staticmethod(lambda n, t, u, pen: None)
     grade = staticmethod(lambda a, n, t, u: a)
 
@@ -92,6 +93,10 @@ def captions(frame, t, n, u):
         mark(601 - w, 155, bad, 30)
         txt(s, 151, 59, F, 0, 868, 586)
     C.extra(n, t, u, Pen(d, txt, mark))
+    for at, y in C.stamps:
+        q = (t - at) / 0.5
+        if 0 <= q < 1:
+            mark(540, int(1920 * y), 1, int(225 * (1 + 0.45 * max(0, 1 - q * 5) - 0.06 * q)))
     y = C.height.get(n, 0.862)
     for start, end, s, c in reversed(C.caps):
         if start <= t or start == C.caps[0][0]:

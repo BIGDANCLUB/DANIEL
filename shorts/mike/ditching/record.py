@@ -1,6 +1,22 @@
 """One batched reading in the series voice, then a whole-take transcription check."""
 from script import *
-import voice
+import voice, pocketsphinx
+
+
+class Decoder(pocketsphinx.Decoder):
+    """The stock dictionary lacks a few words from this script."""
+
+    def __init__(self, **k):
+        super().__init__(**{**dict(beam=1e-80, pbeam=1e-80, wbeam=1e-60), **k})
+
+    def set_align_text(self, text):
+        for w, ph in dict(rigger="R IH G ER", comoros="K AH M AO R OW Z").items():
+            if not self.lookup_word(w):
+                self.add_word(w, ph)
+        super().set_align_text(text)
+
+
+pocketsphinx.Decoder = Decoder
 
 if __name__ == "__main__":
     p = voice.record("Charon", "Charon", LINES)

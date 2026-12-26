@@ -81,6 +81,15 @@ def tag_cues():
             cue(SHOTS[n][0], not v[0])
 
 
+def stamp_cues():
+    """Low double buzz and a thud with each big cross."""
+    for at, _ in __import__("overlay").C.stamps:
+        hit(at, 0.55)
+        for k in (0, 0.13):
+            t = axis(0.1)
+            put(at + k, (signal.sawtooth(2 * np.pi * 148 * t) + 0.6 * signal.sawtooth(2 * np.pi * 157 * t)) * env(t, 0.003, 0.03), 0.045)
+
+
 def homecoming():
     steps(SHOTS["porch"][0] + 0.05, 3, 0.55)
     steps(SHOTS["chase"][0] + 0.03, 4, 0.31)
@@ -99,6 +108,7 @@ def homecoming():
 def master(events):
     def both():
         tag_cues()
+        stamp_cues()
         events()
         homecoming()
 

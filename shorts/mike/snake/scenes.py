@@ -128,7 +128,6 @@ def sprawl(n):
     """Two staggering steps, then the ground."""
     trail(turn=0.9, seed=5)
     r, f = hiker()
-    belt_on(f)
     lids = squint(r)
     a0 = SHOTS[n][0]
     hat = straw_hat((0, 0, 0))
@@ -236,7 +235,7 @@ def tube_test(n):
         fill.scale.z = h
         fill.location.z = 0.065 + h / 2
         top.location.z = 0.067 + h
-        rodp.location.z = 0.13 * (0.5 + 0.5 * sin(t * 7)) * (t < when(2, "it got")) - 0.06
+        rodp.location.z = 0.13 * (0.5 + 0.5 * sin(t * 7)) * (t < when(2, "got")) - 0.06
         d0 = when(2, "less")
         f = max(0, t - d0)
         z = 1.38 - 4.9 * f * f
@@ -250,12 +249,13 @@ def tube_test(n):
 
 def mosquito(n):
     """Dr. Mosquito, with diploma."""
-    box((0, 1.5, 2.4), (6, 0.1, 6), mat("7fc0b4", 0.8, light=0.08))
-    box((0, 1.44, 0.45), (6, 0.04, 0.9), mat("dfeee9", 0.6))
-    box((0, 0, -0.05), (6, 5, 0.1), mat("cdd8d6", 0.35))
-    lamp((-1.7, -2.2, 2.9), 200, "fff0da", 1.2, (0, 0, 1.1))
-    lamp((1.9, -1.4, 2.1), 110, "a9dcff", 1.0, (0, 0, 1.1))
-    lamp((0.3, 1.1, 2.9), 70, "ffe0b0", 0.9, (0, 0.2, 1.1))
+    box((0, 1.5, 2.4), (6, 0.1, 6), mat("3a1f6e", 0.8, light=0.18))
+    box((0, 1.44, 0.45), (6, 0.04, 0.9), mat("251447", 0.6))
+    box((0, 0, -0.05), (6, 5, 0.1), mat("1a0f33", 0.3))
+    lamp((-0.7, -1.9, 3.1), 150, "fff0da", 0.5, (0.05, 0, 1.1))
+    lamp((1.9, -1.2, 1.7), 90, "ff5fc8", 0.8, (0, 0, 1.1))
+    lamp((-1.9, 0.6, 1.9), 90, "5f8cff", 0.8, (0, 0.2, 1.1))
+    spot = lamp((0.52, 0.5, 2.7), 0, "ffe9b0", 0.3, (0.52, 1.42, 1.93))
     fr = obj(None, (0.52, 1.42, 1.93))
     box((0, 0, 0), (0.86, 0.05, 0.6), mat("7a4a22", 0.35), 0.015, fr)
     box((0, -0.028, 0), (0.75, 0.01, 0.49), mat("fdf6e0", 0.5, light=0.15), 0, fr)
@@ -317,6 +317,7 @@ def mosquito(n):
         wings.append((w, i))
 
     def go(t, u, n):
+        spot.data.energy = 60 * smooth(t, when(3, "medical") - 0.08, when(3, "medical") + 0.06)
         dip = 0.5 + 0.5 * sin(t * 4.2)
         m.location = (0.02 + 0.015 * sin(t * 3), 0.23, 1.42 - 0.05 * dip)
         m.rotation_euler = (0.1 + 0.05 * dip, 0.05 * sin(t * 3), 0.5 + 0.12 * sin(t * 1.4))
@@ -478,12 +479,13 @@ def bolt(n):
     """The worst idea of all: running."""
     trail(turn=0.1, seed=9)
     r, f = hiker()
-    belt_on(f)
+    if n == "bolt":
+        belt_on(f)
     lids = squint(r)
 
     def go(t, u, n):
         s = t - SHOTS[n][0]
-        gait(r, s, (0.35, 1.0, 0), -8, 3.4, 0.6, True, 0.0, 6)
+        gait(r, s, (0.35, 1.0, 0) if n == "bolt" else (-0.3, 1.0, 0), -8 if n == "bolt" else 12, 3.4, 0.6 if n == "bolt" else 0.44, True, 0.0, 6)
         look(r, -8, 0, 10 * sin(t * 6))
         lids.value = -0.7
         swell(r, "Right", 0.7)
@@ -537,8 +539,17 @@ def stand_off(n):
     m, f = hero_kit()
     k = Rattler(1.3)
     lamp((-0.9, -1.9, 1.9), 16, "ffd9a6", 0.7, (0, 0.4, 1.4))
+    if n == "away":
+        from props import disc
+
+        zone = [disc(a, b, h, k_, 0.035) for a, b, h, k_ in ((0.6, 0.64, "e0402a", 0.8), (0.95, 1.05, "ff2a14", 1.5))]
+        for o in zone:
+            o.location.x, o.location.y = 0.15, -0.72
 
     def go(t, u, n):
+        if n == "away":
+            for o in zone:
+                o.scale = (smooth(u, 0.12, 0.35) + 1e-4,) * 2 + (1,)
         if n == "hero":
             v = smooth(t, when(6, "mike") - 0.35, when(6, "mike") + 0.25)
             strike = smooth(t, when(6, "strikes") - 0.1, when(6, "strikes")) * (1 - smooth(t, when(6, "strikes") + 0.12, when(6, "strikes") + 0.5))
@@ -608,8 +619,8 @@ def tie_off(n):
         e.matrix_world = w
 
     def go(t, u, n):
-        k = smooth(t, when(8, "comes") + 0.05, when(8, "tie") + 0.35)
-        far = smooth(t, when(8, "tie") + 0.35, when(8, "tie") + 0.8)
+        k = smooth(t, when(8, "emily's") + 0.05, when(8, "tie") + 0.3)
+        far = 0
         body(m, (0, 0, 0), 6, 0.02, 4, width=0.19)
         look(m, 22, 0, 6)
         face(m, t, look=3, down=9, Focus=0.55, OpenMouth=0.02)
@@ -645,9 +656,11 @@ def seated(n):
     for o in f.ties:
         o.hide_render = True
     fill = lamp((-1.2, -2.2, 2.0), 30 if n in ("call", "clean", "mark") else 34, "ffdcae", 0.9, (0, 0, 1.0))
-    if n in ("mark", "wait", "help"):
-        bandage(f)
+    if n in ("mark", "still", "help"):
+        wrap = bandage(f)
         lines(f)
+        if n == "still":
+            wrap.hide_render = f.line.hide_render = f.time.hide_render = True
     if n == "call":
         from shots import phone
 
@@ -684,9 +697,9 @@ def seated(n):
         bars = [box((i * 0.42, -0.6, 2.28), (0.5, 0.2, 0.14), led("ff3a24" if i < 0 else "3f7bff", 6), 0.03, van) for i in (-1, 1)]
 
     def go(t, u, n):
-        sit(m, (0, 0.1, 0), 8, 0.47, 8 if n != "wait" else 4)
-        still = n in ("wait", "help")
-        look(m, {"clean": 26, "mark": 28, "call": 4, "wait": -2, "help": 6}[n], 0, {"clean": 8, "mark": 8, "call": 14, "wait": -10, "help": -22}[n])
+        sit(m, (0, 0.1, 0), 8, 0.47, 8 if n != "still" else 4)
+        still = n in ("still", "help")
+        look(m, {"clean": 26, "mark": 28, "call": 4, "still": -2, "help": 6}[n], 0, {"clean": 8, "mark": 8, "call": 14, "still": -10, "help": -22}[n])
         face(m, t, down={"clean": 8, "mark": 8}.get(n, 0), Focus=0.35, Relief=0.4 * still, Smile=0.2 * (n == "help"), OpenMouth=0.05 + 0.12 * (n == "call") * sin(t * 14) ** 2)
         update()
         kn = knee(m, "Left")
@@ -721,17 +734,20 @@ def seated(n):
         elif n == "mark":
             update()
             a = f.root.matrix_world @ f.mark
-            t0, t1, t2 = when(9, "marks"), when(9, "edge"), when(9, "with") - 0.12
+            t0, t1, t2 = when(10, "mark"), when(10, "edge"), when(10, "time") + 0.1
+            q_ = clamp((t - when(10, "cover") - 0.02) / 0.22)
+            wrap.hide_render = q_ <= 0
+            t3 = when(10, "write") - 0.15
             k = smooth(t, t0 - 0.1, t1)
             gone = smooth(t, t2, t2 + 0.3)
             f.line.hide_render = t < t0 + 0.12
-            f.time.hide_render = t < t1 + 0.3
+            f.time.hide_render = t < t3 + 0.4
             R = f.root.matrix_world.to_quaternion()
             nrm, along = (R @ f.normal).normalized(), (R @ f.axis).normalized()
             side_ = nrm.cross(along).normalized()
-            write = smooth(t, t1 + 0.1, t1 + 0.25)
+            write = smooth(t, t3, t3 + 0.25)
             tip = a + nrm * 0.004 + side_ * mix(-0.03, 0.03, k) * (1 - write) - along * (0.045 * write) + V((0.006 * sin(t * 25), 0, 0.006 * cos(t * 21))) * write
-            tip += V((-0.3, -0.12, 0.12)) * gone
+            tip += V((-0.3, -0.12, 0.12)) * max(gone, 1 - smooth(t, t0 - 0.5, t0 - 0.08))
             v = (nrm * 0.45 + V((-0.6, -0.35, 0.4))).normalized()
             pen.location = tip
             pen.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
@@ -740,8 +756,8 @@ def seated(n):
         else:
             kr = knee(m, "Right").lerp(joint(m, "RightUpLeg"), 0.2) + V((0, 0, 0.115))
             contact(m, "Right", kr, at(m, (-0.62, 0.0, 0.85)), to(m, (0.12, -1, -0.02)), (0, 0, -1), 12)
-            if n == "wait":
-                cam((0.7 - 0.2 * u, -4.5 + 0.2 * u, 1.05), (0.05, 0, 0.82), 44, 0, 0.0008)
+            if n == "still":
+                cam((0.62 - 0.1 * u, -2.6 + 0.15 * u, 1.1), (0.12, 0, 0.8), 40, 0, 0.0008)
             else:
                 b = 0.5 + 0.5 * sin(t * 13)
                 red.data.energy, blue.data.energy = 90 * b, 90 * (1 - b)
@@ -805,7 +821,7 @@ def refuse(n):
 
     def go(t, u, n):
         for o, k in zip(roots, ("belt", "ice", "whiskey")):
-            f = clamp((t - when(10, k) + 0.12) / 0.2)
+            f = clamp((t - when(11, k) + 0.12) / 0.2)
             o.scale = (0.0001 + f * (1.2 + 0.25 * sin(pi * f)),) * 3
         roots[0].rotation_euler = (rad(62), 0, rad(8))
         roots[0].location.z = z + 0.13
@@ -954,15 +970,20 @@ def going_home(n):
 
 SCENE = {}
 for f_, names in (
-    (panic, "suck mouth"), (lunge, "again grab rebite"), (sprawl, "sprawl"), (tube_test, "pump"), (mosquito, "mozzie"),
-    (on_trail, "trail"), (blind_reach, "reach fangs"), (remedies, "belt whiskey"), (swelling, "swell trap"), (bolt, "bolt"),
-    (left_hat, "glasses"), (stand_off, "hero away"), (dead_snake, "dead"), (tie_off, "tie"), (seated, "call clean mark wait help"),
-    (refuse, "nope"), (vial, "vial"), (crowd, "crowd"), (ward, "early"), (going_home, "porch react chase catch hug"),
+    (panic, "suck mouth"), (sprawl, "sprawl"), (tube_test, "pump"), (mosquito, "mozzie"),
+    (on_trail, "trail"), (blind_reach, "reach fangs"), (remedies, "belt"), (swelling, "trap"), (bolt, "bolt dash"),
+    (left_hat, "glasses"), (stand_off, "hero away"), (dead_snake, "dead"), (tie_off, "tie"), (seated, "call clean mark still help"),
+    (refuse, "nope"), (vial, "vial"), (ward, "early"), (going_home, "porch react chase catch hug"),
 ):
     for k_ in names.split():
         SCENE[k_] = f_
-assert set(SCENE) == set(SHOTS), set(SCENE) ^ set(SHOTS)
 
 
 def build(n):
+    """New explanatory shots live in xscenes, which builds on this file."""
+    import xscenes
+
+    if n in xscenes.NEW:
+        go = xscenes.NEW[n](n)
+        return go if n in xscenes.SCANS else Natural(go)
     return Natural(SCENE[n](n))

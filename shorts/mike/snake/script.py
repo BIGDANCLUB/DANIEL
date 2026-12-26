@@ -9,7 +9,7 @@ BUS = HERE.parent / "bus"
 if str(HERE) in sys.path:
     sys.path.remove(str(HERE))
 sys.path.insert(0, str(HERE))
-for i, d in enumerate((HERE.parent / "kit", HERE.parent / "elevator", BUS), 1):  # episode, then shared helpers
+for i, d in enumerate((HERE.parent / "kit", HERE.parent / "elevator", BUS, HERE.parent / "powerline"), 1):  # episode, then shared helpers
     if str(d) not in sys.path:
         sys.path.insert(i, str(d))
 import closing
@@ -26,45 +26,49 @@ def words(t):
 
 
 # Seconds of silence after each paragraph. The long one carries the wordless reunion.
-GAPS = [0.24, 0.3, 0.38, 0.2, 0.8, 0.34, 0.24, 0.26, 0.26, 0.28, 0.28, 3.75, 1.9]
+GAPS = [0.16, 0.26, 0.34, 0.16, 0.7, 0.3, 0.18, 0.2, 0.2, 0.18, 0.24, 0.24, 3.75, 1.9]
 
 # shot, paragraph, first word(s)
 CUTS = [
     ("suck", 1, "if"),
-    ("again", 1, "bites"),
+    ("dash", 1, "bites"),
     ("sprawl", 1, "want"),
-    ("pump", 2, "scientists"),
+    ("needle", 2, "fangs"),
+    ("inside", 2, "the venom"),
+    ("pump", 2, "even"),
     ("mozzie", 3, "the"),
     ("trail", 4, "desert"),
     ("reach", 4, "a man"),
     ("fangs", 4, "two"),
     ("mouth", 5, "he sucks"),
     ("belt", 5, "he ties"),
-    ("whiskey", 5, "he takes"),
-    ("grab", 5, "then he"),
-    ("rebite", 5, "it bites"),
-    ("swell", 5, "now his"),
-    ("bolt", 5, "and he starts"),
-    ("glasses", 5, "he never made"),
+    ("choke", 5, "now the"),
+    ("bolt", 5, "so he"),
+    ("spread", 5, "but the"),
+    ("glasses", 5, "he never"),
     ("hero", 6, "but"),
-    ("away", 7, "first"),
+    ("away", 7, "back"),
     ("dead", 7, "even"),
-    ("tie", 8, "off"),
+    ("tight", 8, "take"),
+    ("tie", 8, "emily's"),
     ("trap", 8, "when"),
-    ("call", 9, "he calls"),
-    ("clean", 9, "he washes"),
-    ("mark", 9, "covers"),
-    ("nope", 10, "no belt"),
-    ("vial", 10, "because"),
-    ("crowd", 11, "every"),
-    ("early", 11, "almost"),
-    ("wait", 12, "so"),
-    ("help", 12, "he lets"),
-    ("porch", 13, "another day"),
-    ("react", 13, "another day"),
-    ("chase", 13, "another day"),
-    ("catch", 13, "another disaster"),
-    ("hug", 13, "always"),
+    ("call", 9, "call"),
+    ("still", 9, "keep"),
+    ("slow", 9, "the less"),
+    ("clean", 10, "wash"),
+    ("mark", 10, "cover"),
+    ("nope", 11, "no belt"),
+    ("vial", 11, "only"),
+    ("grabs", 11, "it grabs"),
+    ("fine", 12, "feel"),
+    ("wheel", 12, "and don't"),
+    ("help", 13, "get"),
+    ("early", 13, "and almost"),
+    ("porch", 14, "another day"),
+    ("react", 14, "another day"),
+    ("chase", 14, "another day"),
+    ("catch", 14, "another disaster"),
+    ("hug", 14, "always"),
 ]
 
 

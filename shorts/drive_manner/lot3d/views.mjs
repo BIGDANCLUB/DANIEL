@@ -10,7 +10,7 @@ export async function studio({ width, height, quality = 1280, canvas }) {
     const gain = { Body: 1.05, Roof: 1, Privacy: .94, Glass: .8, Windshield: .7, Mirror: 1.1, Paint: .8, Window: .8, Tint: .9 }; for (const c of [...set.parked, ...set.line]) c.root.traverse((o) => { const m = o.material; if (m && Object.hasOwn(gain, m.name)) { m.envMap = map.texture; m.envMapIntensity = gain[m.name]; m.needsUpdate = true } }) }
   const glass = []; { const seen = new Set(); set.line[0].root.traverse((o) => { const m = o.material; if (m && ['Window', 'Tint'].includes(m.name) && !seen.has(m)) { seen.add(m); glass.push([m, m.opacity]) } }) }
   function render(s) {
-    set.pose(s); const v = cameraFor(set, s.name, s.u); set.cast.hide(v)
+    set.pose(s); const v = cameraFor(set, s.name, s.u, s.id); set.cast.hide(v)
     camera.position.fromArray(v.eye); camera.up.set(0, v.top ? 0 : 1, v.top ? -1 : 0); camera.lookAt(...v.at); camera.fov = v.fov; camera.near = v.top ? .5 : .02; camera.updateProjectionMatrix(); light.focus(v.at, v.radius); fill.intensity = v.fill ?? 0; fill.position.copy(camera.position); fill.position.y += .15
     for (const [m, o] of glass) { m.transparent = true; m.opacity = v.glass ? .05 : Math.min(o, .28) } renderer.render(scene, camera)
   }

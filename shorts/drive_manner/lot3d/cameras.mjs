@@ -2,7 +2,7 @@
 import * as T from 'three'
 import { LINE } from './stage.mjs'
 const lens = (eye, at, fov, x = {}) => ({ eye, at, fov, radius: 9, ...x }), top = (x, z, h, o = {}) => lens([x, 60, z], [x, 0, z], 2 * Math.atan(h / 120) * 180 / Math.PI, { top: true, radius: h * .7, ...o }), car = (e, a, f, x = {}) => lens([LINE[0][1] + e[0], e[1], LINE[0][2] + e[2]], [LINE[0][1] + a[0], a[1], LINE[0][2] + a[2]], f, { glass: true, fill: .16, radius: 5, ...x })
-export function cameraFor(set, name, u) {
+export function cameraFor(set, name, u, id = '') {
   const c = set.cast, H = { K: () => [c.k.bone('head'), c.k.group.rotation.y], A: () => [c.a.b('head'), c.a.r.rotation.y], B: () => [c.b.b('head'), c.b.r.rotation.y], T: () => [c.t.b('head'), c.t.r.rotation.y], P: () => [c.cop.root.getObjectByName('head'), c.cop.root.rotation.y] }
   const front = (who, dist, side, dy, fov, ay = 0, x = {}) => { const [o, yaw] = H[who](), p = o.getWorldPosition(new T.Vector3()), s = Math.sin(yaw), k = Math.cos(yaw); return lens([p.x + s * dist + k * side, p.y + dy, p.z + k * dist - s * side], [p.x, p.y + .05 + ay, p.z], fov, { radius: 3, ...x }) }
   switch (name) {
@@ -26,7 +26,7 @@ export function cameraFor(set, name, u) {
     case 'tBack': return lens([5.6, 1.85, 12.0], [8.6, 1.10, 8.2], 41 - 2 * u, { no: ['P'] })
     case 'pMid': return front('P', 1.6, -.35, .0, 39 - 3 * u, -.17, { no: ['K', 'A', 'B', 'T'] })
     case 'pClose': return front('P', 1.05, .22, .0, 33 - 4 * u, -.01, { no: ['K', 'A', 'B', 'T'] })
-    case 'pt': return lens([8.55, 1.62, 8.35], [6.85, 1.32, 10.7], 47 - 3 * u, { no: ['K', 'A', 'B'] })
+    case 'pt': return lens([8.55, 1.62, 8.35], [id === '20' ? 6.72 : 6.85, 1.32, id === '20' ? 10.42 : 10.7], 47 - 3 * u, { no: ['K', 'A', 'B'] })
     case 'face3': return lens([5.55, 1.75, 12.35], [8.2, 1.12, 8.7], 47 - 2 * u)
     case 'mFront': return car([-.25, 1.34, .88], [-.377, 1.225, .1], 50 - 4 * u)
     case 'mWin': return car([-1.42, 1.50, .72], [-.38, 1.19, .10], 42 - 3 * u)

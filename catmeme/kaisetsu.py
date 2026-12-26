@@ -238,7 +238,7 @@ def frame(b, t, rng):
     photo = b.get("photo")
     pk = 1.0 if t > 0.12 or "still" in fx else 0.7 + 0.3 * t / 0.12
     if photo:   # 実写の写真：真ん中に大きく、猫は両はしに小さめ（参考の2枚目の形）
-        D.put_np(out, _pic(b), W / 2, 440, pk)
+        D.put_np(out, _pic(b), W / 2, 410 if b.get("memo") else 440, pk)   # メモは少し上に（下に字幕を出すため）
     elif b["pic"] is not None and not b.get("bubble"):
         D.put_np(out, _pic(b), 1240 if cats else W / 2, 610, pk)
     if "up" in fx and spk is not None:
@@ -269,6 +269,9 @@ def frame(b, t, rng):
         hh, ww = c[1].shape[:2]
         if "big" in fx:
             D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
+        elif photo and b.get("memo"):   # メモを出している間のセリフ：メモの下・2匹の間に小さめに（12/26 ユーザー指定：メモの間もしゃべる）
+            c = caption(b["text"], 100, b["col"], 1060)
+            D.put_np(out, c, W / 2, 946, k2)
         elif photo:
             D.put_np(out, c, W / 2, 700, k2)
         else:

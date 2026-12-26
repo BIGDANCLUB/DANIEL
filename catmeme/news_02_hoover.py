@@ -80,12 +80,15 @@ def count():
 AD, TKE, TKU, BR, CN = ad(), tickets("アメリカ行き"), tickets("アメリカ行き"), bars(), count()
 
 
-def sheet(name, bg_, lr, se, dur=4.8):
-    """猫の形の手書きメモ（make_news_sheets.py で作った絵）を、画面のまん中に小さめに出す。猫は両はしに。なければ入れない（12/25 ユーザー指定：小道具）"""
+def sheet(name, bg_, lr, se, says, dur=2.6):
+    """猫の形の手書きメモ（make_news_sheets.py で作った絵）を、画面のまん中に小さめに出す。猫は両はしに。なければ入れない（12/25 ユーザー指定：小道具）。
+    says＝[(話す猫 0か1, セリフ[, 音]), …]：メモを出している間もしゃべる（12/26 ユーザー指定）。セリフ1つが1コマ。返すのはコマのリスト（台本では *sheet(…) と書く）"""
     f = os.path.join(N.D.HERE, "parts", "news", name + ".png")
     if not os.path.exists(f):
-        return None
-    return K(bg_, [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)], None, "", se, (), dur, pic=Image.open(f).convert("RGBA"), photo=True)
+        return []
+    im = Image.open(f).convert("RGBA")
+    cats = [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)]
+    return [K(bg_, cats, sp, tx, se if k == 0 else list(rest[:1]), () if k == 0 else {"still"}, dur, pic=im, photo=True, memo=True) for k, (sp, tx, *rest) in enumerate(says)]
 
 
 def pace(b, k0):
@@ -123,9 +126,10 @@ def cuts():
     music(MAIN)
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "イギリスの\n[[家電メーカー]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.4, place="1992年夏・イギリス フーバー", note=IMG, pic=GBF, bubble=True),
-        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\nメモにしました", [(0, "page_turn_02", -6)], (), 2.2),
-        sheet("02_hoover/memo_hoover", MEET, of(PEEK, SMUG), [(0, "peta", -6)]),
-        duo(MEET, of(PEEK, SMUG), 1, "イギリスでは掃除機と\n言えばうちだ", [(0, "hero_pose", -12, 1.2)], (), 2.2, "yellow"),
+        duo(MEET, of(PEEK, SMUG), 1, "うちがどんな会社か、\n言ってみろ", [(0, "quiz_question_01", -10, 1.2)], (), 2.2),   # 12/26 ユーザー指定：「メモにしました」はメタ発言なので、場面の中のセリフに
+        *sheet("02_hoover/memo_hoover", MEET, of(PEEK, SMUG), [(0, "peta", -6)],
+               [(0, "アメリカ生まれ、\n親会社はメイタグ"), (0, "イギリスでは\n掃除機の[[代名詞]]です", (0, "pinpoon_correct", -10))]),
+        duo(MEET, of(PEEK, SMUG), 1, "そう。掃除機と\n言えばうちだ", [(0, "hero_pose", -12, 1.2)], (), 2.0, "yellow"),
         duo(MEET, of(PEEK, SMUG), 1, "掃除機も洗濯機も\nもっと売りたい！", [(0, "pafu", -6)], (), 2.2),
         duo(MEET, of(PEEK, SMUG), 0, "いい案が\nあります", [(0, "idea_newtype_01", -8)], (), 1.5),
         duo(MEET, of(PEEK, SMUG), 0, "[[100ポンド]]以上買ったら\n往復航空券を2枚あげます", [(0, "coin_chariin", -8)], (), 2.6),
@@ -145,7 +149,8 @@ def cuts():
         trio(MEET, (TA, PEEK), (DE, CALC), (FV, SMUG), 1, "1人申し込むと\n約[[500ポンド]]の赤字です", [(0, "price_display", -8)], {"flash"}, 2.4),
         trio(MEET, (TA, PEEK), (DE, CALC), (FV, SMUG), 2, "申し込むのは\n何人の予定だ？", [(0, "button_39", -8)], (), 1.8),
         trio(MEET, (TA, PEEK), (DE, CALC), (FV, SMUG), 0, "ほんの少しの\nはずです", [(0, "eat_taberu_01", -8)], (), 1.6),
-        sheet("02_hoover/memo_math", MEET, of(PEEK, SMUG), [(0, "card_place", -5)]),
+        *sheet("02_hoover/memo_math", MEET, of(PEEK, SMUG), [(0, "card_place", -5)],
+               [(0, "1人につき\n[[500ポンド]]の赤字ですが"), (1, "申し込まれなければ\nタダだ", (0, "shine_kira_01", -12))]),
         duo(MEET, of(PEEK, SMUG), 1, "なら大丈夫だ。\n人間は面倒くさがりだ", [(0, "whoosh_shu", -8)], (), 1.9),
         card("※人間、タダには\n本気を出します", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.6),
     ]
@@ -248,7 +253,8 @@ def cuts():
     music(END, 0.78)
     b += [
         card("まとめ", [(0.0, "hyoshigi_02", -8)], 1.2, "yellow", {"big"}),
-        sheet("02_hoover/memo_after", NEGO, us(), [(0, "card_flip", -6)]),
+        *sheet("02_hoover/memo_after", NEGO, us(), [(0, "card_flip", -6)],
+               [(1, "1993年に団体、\n1995年に[[売却]]"), (0, "裁判は1998年まで\n続きました……", (0, "tear_drop", -8))]),
         K(None, [], None, "100ポンドの買い物に[[600ポンド]]の航空券をつけた", [(0, "button_09", -8)], (), 3.6,
           recap=trio(MEET, (TA, PEEK), (TK, TIC), (FV, SMUG), 1, "おまけの方が\n[[6倍]]高いです")),
         K(None, [], None, "申し込みは、見込みの[[約6倍]]の30万件以上", [(0, "pi", -9)], (), 3.5,

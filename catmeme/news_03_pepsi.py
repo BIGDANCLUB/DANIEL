@@ -75,12 +75,15 @@ TV2 = tv([("Tシャツ", "75点"), ("革ジャン", "1450点"), ("ハリアー�
 CK, BR = check(), bars()
 
 
-def sheet(name, bg_, lr, se, dur=4.8):
-    """猫の形の手書きメモ（make_news_sheets.py で作った絵）を、画面のまん中に小さめに出す。猫は両はしに。なければ入れない（12/25 ユーザー指定：小道具）"""
+def sheet(name, bg_, lr, se, says, dur=2.6):
+    """猫の形の手書きメモ（make_news_sheets.py で作った絵）を、画面のまん中に小さめに出す。猫は両はしに。なければ入れない（12/25 ユーザー指定：小道具）。
+    says＝[(話す猫 0か1, セリフ[, 音]), …]：メモを出している間もしゃべる（12/26 ユーザー指定）。セリフ1つが1コマ。返すのはコマのリスト（台本では *sheet(…) と書く）"""
     f = os.path.join(N.D.HERE, "parts", "news", name + ".png")
     if not os.path.exists(f):
-        return None
-    return K(bg_, [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)], None, "", se, (), dur, pic=Image.open(f).convert("RGBA"), photo=True)
+        return []
+    im = Image.open(f).convert("RGBA")
+    cats = [(lr[0][0], lr[0][1], 200), (lr[1][0], lr[1][1], 1720)]
+    return [K(bg_, cats, sp, tx, se if k == 0 else list(rest[:1]), () if k == 0 else {"still"}, dur, pic=im, photo=True, memo=True) for k, (sp, tx, *rest) in enumerate(says)]
 
 
 def cuts():
@@ -110,8 +113,9 @@ def cuts():
     music(MAIN)
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "世界的な\n[[コーラの会社]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.3, place="1996年・アメリカ ペプシ", note=IMG, pic=USF, bubble=True),
-        duo(MEET, of(PEEK, SMUG), 0, "どんな会社か、\nメモにしました", [(0, "page_turn_02", -6)], (), 2.2),
-        sheet("03_pepsi/memo_pepsi", MEET, of(PEEK, SMUG), [(0, "peta", -6)]),
+        duo(MEET, of(PEEK, SMUG), 1, "うちの会社を\n3つで言ってみろ", [(0, "quiz_question_02", -10, 1.2)], (), 2.2),   # 12/26 ユーザー指定：「メモにしました」はメタ発言なので、場面の中のセリフに
+        *sheet("03_pepsi/memo_pepsi", MEET, of(PEEK, SMUG), [(0, "peta", -6)],
+               [(0, "1893年生まれ、\nライバルはコカ・コーラ"), (0, "売上は\n約[[920億ドル]]です", (0, "pinpoon_correct", -10))]),
         duo(MEET, of(PEEK, SMUG), 1, "ライバルのコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], (), 2.0),
         duo(MEET, of(PEEK, SMUG), 1, "飲んでポイントを集めると\n景品がもらえるぞ！", [(0, "pafu", -6)], (), 2.5, "yellow"),
         duo(MEET, of(PEEK, SMUG), 0, "Tシャツが[[75点]]、\n革ジャンが[[1450点]]です", [(0, "coin_chariin", -8)], (), 2.5),
@@ -143,8 +147,9 @@ def cuts():
         duo(HOME, hm(RICH, THINK), 0, "[[約70万ドル]]で\n戦闘機が買える", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 2.0),
         duo(HOME, hm(RICH, THINK), 1, "戦闘機の値段は？", [(0, "kaan", -8)], (), 1.4),
         duo(HOME, hm(RICH, THINK), 0, "調べておいた。\nこれがハリアーだ", [(0, "page_turn_01", -6)], (), 2.0),
-        sheet("03_pepsi/memo_harrier", HOME, hm(RICH, THINK), [(0, "card_place", -5)]),
-        duo(HOME, hm(RICH, THINK), 0, "約[[2300万ドル]]以上", [(0, "taiko_don", -6)], (), 1.6),
+        *sheet("03_pepsi/memo_harrier", HOME, hm(RICH, THINK), [(0, "card_place", -5)],
+               [(0, "1機 約[[2300万ドル]]\n以上だ"), (1, "「民間には売れない」\nとも書いてあるぞ", (0, "boing_01", -8))]),
+        duo(HOME, hm(RICH, THINK), 0, "そこは\n見なかった", [(0, "taiko_don", -6)], (), 1.6),
         K(HOME, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 4.0, pic=BR),
         duo(HOME, hm(RICH, THINK), 1, "日本円だと 約7600万円で\n約[[25億円]]の戦闘機だ", [(0, "pinpoon_note", -8)], (), 2.9, pic=JPF, bubble=True),
         pop((TO, YELL), "97%引きじゃねえか！！", [(0, "scream_woman_shock_horror", -10, 1.6)], "orange", 1.9),
@@ -230,7 +235,8 @@ def cuts():
     music(END, 0.78)
     b += [
         card("まとめ", [(0.0, "hyoshigi_01", -8)], 1.2, "yellow", {"big"}),
-        sheet("03_pepsi/memo_after", MEET, of(PEEK, SMUG), [(0, "card_flip", -6)]),
+        *sheet("03_pepsi/memo_after", MEET, of(PEEK, SMUG), [(0, "card_flip", -6)],
+               [(0, "1999年に\n勝ちました"), (1, "CMは[[7億ポイント]]に\n直したからな", (0, "beben", -8))]),
         K(None, [], None, "CMに「戦闘機 [[700万ポイント]]」と出した", [(0, "button_39", -8)], (), 3.4,
           recap=trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 0, "集める人は\n[[絶対いません]]")),
         K(None, [], None, "ポイントは買えたので、[[約70万ドル]]で注文が来た", [(0, "click_tap_select_button", -8)], (), 3.6,

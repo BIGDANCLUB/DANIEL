@@ -310,6 +310,11 @@ def _pic(b):
     return _np(("pic", id(b["pic"])), lambda: b["pic"])
 
 
+def _shift(out, dy, dx):
+    """画面をゆらす。はしは、となりの色でうめる（np.roll だと反対側の絵が回りこんで、炎の場面で下に黒い帯が出た・12/26）。"""
+    return cv2.warpAffine(out, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+
+
 def frame(b, t, rng):
     fx = b["fx"]
     if b.get("recap") is not None:   # 総括：前の場面を小さく見せて、下にまとめの一文（参考の形）
@@ -327,7 +332,7 @@ def frame(b, t, rng):
         c = caption(b["text"], 150 if "big" in fx else 120, b["col"])
         D.put_np(out, c, W / 2, H / 2, 0.9 + 0.1 * k)
         if "shake" in fx and t < 0.4:
-            out = np.roll(out, (int(rng.integers(-16, 17)), int(rng.integers(-22, 23))), (0, 1))
+            out = _shift(out, int(rng.integers(-16, 17)), int(rng.integers(-22, 23)))
         return out
     cats, spk = b["cats"], b["spk"]
     emo = b.get("emo")   # 感情の背景エフェクト（fx_bg.py）。12/26 ユーザー決定：うれしい ureshii（虹色＋肉球）と、怒り oko（ニャースインフォをまねた赤オレンジのギザギザ＋画面全体のゆれ）の2つだけ
@@ -349,7 +354,7 @@ def frame(b, t, rng):
         z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
         out = D.zoom_img(out, z)
         if t < 0.45:
-            out = np.roll(out, (int(rng.integers(-18, 19)), int(rng.integers(-24, 25))), (0, 1))
+            out = _shift(out, int(rng.integers(-18, 19)), int(rng.integers(-24, 25)))
         return out
     if emo == "oko":   # 怒り：背景だけを「黒い地に下から燃え上がる炎」に変える。猫と名札は、いつもの2匹並びのまま（参考の画面の形）
         import fx_bg
@@ -432,7 +437,7 @@ def frame(b, t, rng):
         z += 0.08 * max(0.0, 1 - t / 0.16) ** 2
     out = D.zoom_img(out, z)
     if "shake" in fx and t < 0.45:
-        out = np.roll(out, (int(rng.integers(-16, 17)), int(rng.integers(-22, 23))), (0, 1))
+        out = _shift(out, int(rng.integers(-16, 17)), int(rng.integers(-22, 23)))
     if "whip" in fx and t < 0.14:
         out = cv2.blur(np.roll(out, int(W * (1 - t / 0.14) ** 2), 1), (61, 1))
     if "flash" in fx and t < 0.14:

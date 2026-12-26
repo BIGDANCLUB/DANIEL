@@ -1,0 +1,73 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の住宅街の道。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。 指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "kowamote": {
+   "gemini": "Charon",
+   "style": "# AUDIO PROFILE\n50代の日本人男性。こわもてで無口。とても低く落ち着いた声で、ていねいな言葉づかいだが、静かな迫力がある。怒鳴らない。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kowamote",
+   "say": "…落としましたよ",
+   "tone": "とても低く静かに、ていねいに",
+   "out": "takes/12_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "いえ、あなたのです",
+   "tone": "低く静かに、落ち着いて",
+   "out": "takes/15_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "お名前、書いてあります",
+   "tone": "低く静かに、ゆっくり",
+   "out": "takes/16_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "こちらも、落としましたよ",
+   "tone": "低く静かに、ていねいに",
+   "out": "takes/18_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "こちらも。こちらも",
+   "tone": "低く静かに、同じ調子で2回",
+   "out": "takes/19_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "まだ、3袋あります",
+   "tone": "低く静かに、さらりと",
+   "out": "takes/22_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "お礼は、結構です",
+   "tone": "低く静かに、紳士的に",
+   "out": "takes/24_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "今日、町内清掃の日なんです",
+   "tone": "低く静かに、淡々と",
+   "out": "takes/25_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "…ご一緒に、どうです？",
+   "tone": "低く静かに、誘うように",
+   "out": "takes/26_kowamote_c.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "あと、2丁目もお願いします",
+   "tone": "低く静かに、当たり前のように",
+   "out": "takes/30_kowamote_c.wav"
+  }
+ ]
+}

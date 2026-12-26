@@ -26,40 +26,45 @@ def words(t):
 
 
 # Seconds of silence after each paragraph. The long one carries the wordless reunion.
-GAPS = [0.22, 0.26, 0.38, 0.14, 0.8, 0.32, 0.22, 0.24, 0.24, 0.22, 3.75, 1.9]
+GAPS = [0.16, 0.26, 0.36, 0.16, 0.7, 0.3, 0.2, 0.22, 0.2, 0.22, 3.75, 1.9]
 
 # shot, paragraph, first word(s)
 CUTS = [
     ("out", 1, "if"),
-    ("jolt", 1, "falls"),
+    ("jolt", 1, "on your"),
     ("down", 1, "want"),
     ("rings", 2, "the ground"),
-    ("legs", 2, "one step"),
+    ("legs", 2, "take one"),
     ("flamingo", 3, "the"),
     ("pole", 4, "stormy"),
     ("drop", 4, "and a power"),
-    ("listen", 5, "he waits"),
+    ("quiet", 5, "he waits"),
+    ("listen", 5, "no sound"),
     ("open", 5, "he opens"),
     ("foot", 5, "and puts"),
     ("wire", 5, "now he"),
+    ("circuit", 5, "in through"),
     ("neighbor", 5, "a neighbor"),
     ("close", 5, "one step"),
     ("glasses", 5, "they never"),
     ("hero", 6, "but"),
-    ("stays", 7, "he stays"),
+    ("stays", 7, "stay"),
     ("tires", 7, "it's not"),
     ("shell", 7, "the current"),
-    ("call", 8, "he calls"),
-    ("yell", 8, "he yells"),
-    ("silent", 8, "and he treats"),
-    ("smoke", 9, "then"),
-    ("both", 9, "if he"),
-    ("cross", 9, "so he"),
-    ("jump", 9, "and jumps"),
-    ("land", 10, "he lands"),
-    ("shuffle", 10, "he shuffles"),
-    ("ruler", 10, "for at"),
-    ("crew", 11, "he stays"),
+    ("call", 8, "call"),
+    ("yell", 8, "tell"),
+    ("silent", 8, "and treat"),
+    ("back", 8, "the power"),
+    ("smoke", 9, "smell"),
+    ("both", 9, "never"),
+    ("cross", 9, "cross"),
+    ("jump", 9, "jump"),
+    ("land", 10, "land"),
+    ("run", 10, "don't"),
+    ("shuffle", 10, "shuffle"),
+    ("ruler", 10, "never"),
+    ("touch", 11, "someone's"),
+    ("crew", 11, "stay"),
     ("porch", 12, "another day"),
     ("react", 12, "another day"),
     ("chase", 12, "another day"),
@@ -84,7 +89,7 @@ def load():
     END = DATA["duration"]
     starts = [when(p, k) for _, p, k in CUTS] + [END]
     starts[0] = 0
-    starts[1], starts[2] = 1.15, 2.2  # quick cold open: two mistakes, then he is down
+    starts[1], starts[2] = 1.15, 2.1  # quick cold open: two mistakes, then he is down
     starts[-6:-1] = closing.starts(END)
     SHOTS = {n: (a, b) for (n, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0.2

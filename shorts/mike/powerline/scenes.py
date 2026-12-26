@@ -336,7 +336,7 @@ def hood(n):
                 wheel("Right", -1)
                 p = V((0.4 + 0.168, -0.545, 1.075)).lerp(car.door.matrix_world @ V((-0.09, 0.72, 0.9)), g)
                 contact(r, "Left", p, at(r, (0.62, 0.0, 1.0)), V((-0.1, -0.75, 0.5)).lerp(V((0.75, -0.5, -0.1)), g), V((-0.3, -0.1, -1)).lerp(V((0.6, 0, -0.6)), g), 56 - 16 * g)
-                car.open(0.3 * smooth(t, when(9, "gets") - 0.15, when(9, "out") + 0.1))
+                car.open(0.3 * smooth(t, when(9, "get") - 0.15, when(9, "out") + 0.1))
                 ember.data.energy = 26 + 12 * sin(t * 23) + 6 * sin(t * 37)
                 grow = smooth(u, -0.1, 0.35)
                 cam((-0.35 + 0.3 * u, -4.05 + 0.3 * u, 1.72), (0.14, -0.7, 1.3), 34, 0, 0.002)
@@ -530,7 +530,7 @@ def ground_rings(n):
 
 def flamingo(n):
     """One leg, one rain boot, no worries."""
-    studio("1b2836", "24333f")
+    studio("5a1f6e", "3a1550")
     rows = [disc(0.3 + 0.3 * k, 0.3 + 0.3 * (k + 1) - 0.025, h, 0.4) for k, h in enumerate(RINGS)]
     for o in rows:
         o.location.x = -1.0
@@ -667,7 +667,7 @@ def both(n):
     def go(t, u, n):
         a = when(9, "ground") - 0.05
         on = t > a
-        k = smooth(t, when(9, "touches") - 0.1, when(9, "car") + 0.1)
+        k = smooth(t, when(9, "touch") - 0.1, when(9, "car") + 0.1)
         g = smooth(t, when(9, "ground") - 0.35, a)
         m.location = (0.14, -0.25, 0.05 + 0.16 * (1 - g))
         m.rotation_euler = (0, 0, rad(180))
@@ -711,6 +711,7 @@ def bystanders(n):
     line = [box((0.6 + D * sin(q), D * cos(q), 0.018), (0.36, 0.09, 0.006), mat("fff2b0", 0.5, light=1.2)) for q in np.linspace(-0.15, 1.0, 15)]
     for o, q in zip(line, np.linspace(-0.15, 1.0, 15)):
         o.rotation_euler.z = -q
+    label("35 FT", (2.0, D + 0.9, 2.55), 0.95, mat("53e08a", 0.4, light=3))
 
     def go(t, u, n):
         in_seat(m, 0.4, 2)
@@ -741,7 +742,7 @@ def quiet_wire(n):
     """The loose end on wet road. Silent, and still live."""
     night()
     street()
-    car = Car("2f6fb5")
+    car = Car("2f6fb5" if n != "quiet" else "b5332a")
     line, tip = wire_on_hood()
     lamp((-3.4, -4.4, 2.2), 150, "a9c8ff", 0.9, (-1.6, -2.4, 0.1))
     lamp((-0.4, -4.6, 1.6), 60, "ffd9a0", 0.7, (-1.6, -2.4, 0.1))
@@ -751,22 +752,35 @@ def quiet_wire(n):
     rng = random.Random(4)
     spots = [(tip.x + rng.uniform(-0.5, 0.6), tip.y + rng.uniform(-0.6, 0.35), rng.random()) for _ in rings]
     arcs = Arc(3, 0.004, seg=7)
+    burst, spit = Arc(6, 0.006, seg=10), Sparks(90, seed=9, s=0.013)
+    blast = lamp(tuple(tip + V((0.1, -0.5, 0.7))), 0, "bfe0ff", 0.4)
+    sky_ = lamp((-3.4, -7, 6), 0, "d8e8ff", 1.5, (-1.6, -2.4, 0.1))
 
     def go(t, u, n):
+        on = n == "back" and t > when(8, "back on") - 0.05
+        burst.go(t, [(tip, tip + V((0.5 * cos(i * 1.1), 0.4 * sin(i * 1.1) - 0.05, 0.05 + 0.34 * abs(sin(i * 1.9))))) for i in range(6)], 0.13, on)
+        spit.go(t, tip, on, 1.3, 1.2)
+        blast.data.energy = (170 + 140 * sin(t * 71)) if on else 0
+        sky_.data.energy = 2600 * flash(t, when(8, "back on") - 0.05, 0.3) if n == "back" else 0
         for o, (x, y, a) in zip(rings, spots):
             q = (t * 1.8 + a) % 1.0
             o.location = (x, y, 0.014)
             o.scale = (0.01 + 0.07 * q,) * 2 + (1,)
             o.hide_render = q > 0.85
-        k = smooth(t, when(8, "live") - 0.1, when(8, "live") + 0.1)
+        k = smooth(t, when(8, "live") - 0.1, when(8, "live") + 0.1) if n == "silent" else 0
         for i, o in enumerate(pulse):
             q = ((t - SHOTS[n][0]) * 0.75 + i / 3) % 1.0
             o.location = (tip.x, tip.y, 0.015)
             o.scale = ((0.05 + 0.75 * q) * k + 1e-4,) * 2 + (1,)
             o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3 * (1 - q)
-        b = t - when(8, "silent")
-        arcs.go(t, [(tip, tip + V((-0.12, 0.05 * i, 0.0))) for i in (-1, 0, 1)], 0.1, abs((t * 1.1) % 1 - 0.5) < 0.05)
-        cam((-2.05 + 0.12 * u, -3.85 + 0.15 * u, 0.62), (-1.62, -2.3, 0.1), 40, 0, 0.001)
+        b = 0
+        arcs.go(t, [(tip, tip + V((-0.12, 0.05 * i, 0.0))) for i in (-1, 0, 1)], 0.1, n == "silent" and abs((t * 1.1) % 1 - 0.5) < 0.05)
+        if n == "quiet":  # slow push along the dead-looking end
+            cam((-1.35 - 0.1 * u, -3.75 + 0.35 * u, 0.42), (-1.6, -2.3, 0.12), 38, 0, 0.001)
+        elif n == "back":
+            cam((-2.2 + 0.1 * u, -4.2 - 0.35 * on, 0.75), (-1.55, -2.3, 0.3), 36, 4 * sin(t * 23) * on, 0.002 + 0.016 * on)
+        else:
+            cam((-2.05 + 0.12 * u, -3.85 + 0.15 * u, 0.62), (-1.62, -2.3, 0.1), 40, 0, 0.001)
         rain.go(t)
 
     return go
@@ -983,15 +997,20 @@ def going_home(n):
 
 SCENE = {}
 for f_, names in (
-    (first_step, "out jolt open foot wire"), (down, "down"), (ground_rings, "rings legs"), (flamingo, "flamingo"), (pole_top, "pole"),
+    (first_step, "out jolt open foot wire"), (down, "down"), (ground_rings, "rings"), (flamingo, "flamingo"), (pole_top, "pole"),
     (hood, "drop listen hero stays call smoke"), (rescuer, "neighbor close"), (umbrella, "glasses"), (shell, "tires shell"), (bystanders, "yell"),
-    (quiet_wire, "silent"), (both, "both"), (leap, "cross jump land"), (shuffle, "shuffle ruler"), (line_crew, "crew"),
+    (quiet_wire, "silent quiet back"), (both, "both"), (leap, "cross jump land"), (shuffle, "shuffle ruler"), (line_crew, "crew"),
     (going_home, "porch react chase catch hug"),
 ):
     for k_ in names.split():
         SCENE[k_] = f_
-assert set(SCENE) == set(SHOTS), set(SCENE) ^ set(SHOTS)
 
 
 def build(n):
+    """New explanatory shots live in xscenes, which builds on this file."""
+    import xscenes
+
+    if n in xscenes.NEW:
+        go = xscenes.NEW[n](n)
+        return go if n in xscenes.SCANS else Natural(go)
     return Natural(SCENE[n](n))

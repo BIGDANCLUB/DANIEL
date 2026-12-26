@@ -26,7 +26,7 @@ def words(t):
 
 
 # Seconds of silence after each paragraph. The long one carries the wordless reunion.
-GAPS = [0.22, 0.26, 0.38, 0.14, 0.8, 0.32, 0.2, 0.26, 0.2, 0.26, 0.2, 3.75, 1.9]
+GAPS = [0.16, 0.26, 0.36, 0.14, 0.7, 0.3, 0.2, 0.24, 0.2, 0.22, 3.75, 1.9]
 
 # shot, paragraph, first word(s)
 CUTS = [
@@ -34,6 +34,7 @@ CUTS = [
     ("pinned", 1, "in the"),
     ("limp", 1, "want"),
     ("cross", 2, "not"),
+    ("under", 2, "and the way"),
     ("puffer", 3, "the"),
     ("sleep", 4, "row"),
     ("engines", 4, "then"),
@@ -42,31 +43,33 @@ CUTS = [
     ("bag", 5, "he stands"),
     ("impact", 5, "the plane"),
     ("flood", 5, "water"),
-    ("ceiling", 5, "it lifts"),
+    ("ceiling", 5, "and lifts"),
     ("door", 5, "he can see"),
-    ("cant", 5, "he can't"),
+    ("cant", 5, "he kicks"),
+    ("air", 5, "and he runs"),
     ("glasses", 5, "he never"),
     ("hero", 6, "but"),
     ("count", 7, "before"),
-    ("dark", 7, "in the dark"),
-    ("vest", 8, "vest on"),
-    ("belt", 8, "belt low"),
+    ("ahead", 7, "in front"),
+    ("dark", 7, "when it"),
+    ("vest", 8, "put"),
+    ("belt", 8, "now"),
+    ("hips", 8, "low"),
     ("brace", 8, "head down"),
     ("comoros", 9, "in nineteen"),
     ("vests", 9, "reports"),
-    ("unbelt", 10, "the plane"),
-    ("seats", 10, "he counts"),
-    ("sill", 10, "he steps"),
-    ("hudson", 11, "on the"),
-    ("ten", 11, "only"),
-    ("grab", 11, "so grab"),
-    ("raft", 12, "he climbs"),
-    ("boats", 12, "and waits"),
-    ("porch", 13, "another day"),
-    ("react", 13, "another day"),
-    ("chase", 13, "another day"),
-    ("catch", 13, "another disaster"),
-    ("hug", 13, "always"),
+    ("unbelt", 10, "when"),
+    ("seats", 10, "count"),
+    ("sill", 10, "step out"),
+    ("swim", 11, "you're out"),
+    ("cold", 11, "cold"),
+    ("raft", 11, "so get"),
+    ("boats", 11, "and stay"),
+    ("porch", 12, "another day"),
+    ("react", 12, "another day"),
+    ("chase", 12, "another day"),
+    ("catch", 12, "another disaster"),
+    ("hug", 12, "always"),
 ]
 
 
@@ -86,7 +89,7 @@ def load():
     END = DATA["duration"]
     starts = [when(p, k) for _, p, k in CUTS] + [END]
     starts[0] = 0
-    starts[1], starts[2] = 1.15, 2.2  # quick cold open: two mistakes, then he is down
+    starts[1], starts[2] = 1.15, 2.1  # quick cold open: two mistakes, then he is down
     starts[-6:-1] = closing.starts(END)
     SHOTS = {n: (a, b) for (n, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0.2

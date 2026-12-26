@@ -454,7 +454,7 @@ def cutaway(n):
     mesh((0, 0, 0), [(0.25, -0.025, -0.16), (0.5, -0.025, 0), (0.25, -0.025, 0.16), (0.25, 0.025, -0.16), (0.5, 0.025, 0), (0.25, 0.025, 0.16)], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], hot, arrow)
 
     def go(t, u, n):
-        a, b = when(2, "when"), when(2, "ceiling")
+        a, b = when(2, "the water") - 0.1, when(2, "ceiling")
         h = mix(0.06, 2.16, smooth(t, a, b - 0.1))
         water.scale.z = h
         water.location.z = h / 2 + 0.02
@@ -469,7 +469,7 @@ def cutaway(n):
         for o, arm, i in limbs:
             w_ = sin(t * 7 + i * 1.4 + arm)
             o.rotation_euler.y = rad((-(150 + 14 * w_) * k - 12) if arm else (24 * k + 18 * w_ * k))
-        q = smooth(t, when(2, "way") - 0.1, when(2, "way") + 0.2)
+        q = 0
         arrow.scale = (q + 0.001,) * 3
         arrow.location.x = 0.62 + 0.07 * sin(t * 9)
         cam((0.05, -7.4 + 0.2 * u, 1.3), (0.05, 0, 1.0), 46, 0, 0.0008)
@@ -479,8 +479,9 @@ def cutaway(n):
 
 def puffer(n):
     """A puffer fish, blown up, finding the exit with a boarding pass."""
-    cabin(range(1, 5), dark=True, outside="2390b4")
-    blue_room(2.2)
+    cabin(range(1, 5), dark=True, outside="ff3f9a")
+    lamp((0, -0.6, 2.0), 95, "d05cff", 1.6, (0, 1.2, 0.6))
+    lamp((-1.3, -1.6, 1.4), 60, "ff4fa8", 1.0, (0, 0.8, 1.2))
     lamp((0.3, -1.6, 1.5), 34, "ffe6bf", 0.9, (0, 0.2, 1.1))
     exit_sign((0.0, 2.6, 1.93), None, 0, 1.2)
     bub = bubbles(46, seed=12, box_=((-1.1, 1.1), (0.1, 2.4), (0.1, 2.0)))
@@ -734,13 +735,15 @@ def counting(n):
         lamp((0.5, 1.2, 1.9), 20, "7fa8ff", 0.5, (0, 0, 1.3))
     else:
         lamp((0.5, -2.4, 1.8), 34, "fff0d8", 0.8, (0, -0.5, 1.2))
+    top_ = math.floor((1.35 if n == "count" else 0.4) / ROW)
+    tally = [(label(str(j + 1), (i * 0.5, (top_ - j) * ROW + 0.27, 1.4), 0.34, mat("ffd93b" if not dark else "5dff9a", 0.4, light=3)), (top_ - j) * ROW + 0.27) for j in range(6) for i in ((1,) if j % 2 else (-1,))]
 
     def go(t, u, n):
-        v = 0.62 if n == "count" else 0.42
+        v = 1.0 if n == "count" else 0.7
         T = t - SHOTS[n][0]
         y0 = 1.5 if n == "count" else 0.5
         y = y0 - v * T
-        gait(m, T, (0, y0, 0), 0, v, 1.15 if n == "count" else 1.5)
+        gait(m, T, (0, y0, 0), 0, v, 1.0 if n == "count" else 1.2)
         back = smooth(t, when(7, "behind") - 0.15, when(7, "behind") + 0.15) if n == "count" else 0
         look(m, 6 - 4 * back, 0, (18 * sin(T * 3.6)) * (1 - back) + 62 * back)
         if back:
@@ -748,6 +751,9 @@ def counting(n):
         face(m, t, Focus=0.6, OpenMouth=0.02)
         update()
         rests(m, y)
+        for o, q in tally:
+            k = smooth(q - y, -0.05, 0.12)
+            o.scale = (k * (1 + 0.5 * sin(pi * k)) + 1e-4,) * 3
         cam((0.06, y - 1.95, 1.5), (0.0, y, 1.24), 27, 0, 0.002)
 
     return go
@@ -880,7 +886,7 @@ def threshold(n):
         sea(t, (0.3 * t, 0))
         for o in ():
             pass
-        a, b = when(10, "only"), when(10, "tab")
+        a, b = when(10, "now"), when(10, "tab")
         s_ = clamp((t - SHOTS[n][0]) / (a - SHOTS[n][0]))
         T = min(t - SHOTS[n][0], 1.0)
         y0 = 0.55
@@ -994,7 +1000,7 @@ def rafting(n):
                 pass
             cam((0.35 - 0.2 * u, -3.7 + 0.2 * u, 1.5), (0.0, 0, 0.72), 33, 0, 0.004)
         else:
-            k = smooth(t, when(12, "boats") - 0.5, when(12, "boats") + 0.1)
+            k = smooth(t, when(11, "stay") - 0.1, when(11, "stay") + 0.4)
             boat.location = (3.6 - 1.1 * u, 10.5 - 1.0 * u, 0.05 * sin(t * 2))
             sit(m, (-0.4, -0.1, 0.12), 14, 0.32, 6, fwd=0.44)
             look(m, -2, 0, 10 + 34 * k)
@@ -1020,13 +1026,17 @@ SCENE = {}
 for f_, names in (
     (rising, "pop pinned limp ceiling cant"), (cutaway, "cross"), (puffer, "puffer"), (snooze, "sleep tab bag"), (flight, "engines sea impact"),
     (flooding, "flood"), (way_out, "door"), (left_mask, "glasses"), (cabin_hero, "hero"), (counting, "count dark"), (ready, "vest belt brace unbelt"),
-    (flight961, "comoros vests"), (wading, "seats"), (threshold, "sill"), (hudson, "hudson"), (only_ten, "ten"), (under_seat, "grab"),
-    (rafting, "raft boats"), (going_home, "porch react chase catch hug"),
+    (flight961, "comoros vests"), (wading, "seats"), (threshold, "sill"), (rafting, "raft boats"), (going_home, "porch react chase catch hug"),
 ):
     for k_ in names.split():
         SCENE[k_] = f_
-assert set(SCENE) == set(SHOTS), set(SCENE) ^ set(SHOTS)
 
 
 def build(n):
+    """New explanatory shots live in xscenes, which builds on this file."""
+    import xscenes
+
+    if n in xscenes.NEW:
+        go = xscenes.NEW[n](n)
+        return go if n in xscenes.SCANS else Natural(go)
     return Natural(SCENE[n](n))

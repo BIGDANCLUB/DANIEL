@@ -97,7 +97,7 @@ def captions(frame, t, n, u):
     C.extra(n, t, u, Pen(d, txt, mark))
     for at, y in C.stamps:
         q = (t - at) / 0.5
-        if 0 <= q < 1:
+        if 0 <= q < 1 and SHOTS[n][0] <= at + 1e-6:  # never spill over a cut
             mark(540, int(1920 * y), 1, int(225 * (1 + 0.45 * max(0, 1 - q * 5) - 0.06 * q)))
     y = C.height.get(n, 0.862)
     for start, end, s, c in reversed(C.caps):

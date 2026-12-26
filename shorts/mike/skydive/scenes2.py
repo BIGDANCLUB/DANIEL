@@ -388,7 +388,7 @@ def whatif(n):
         top = g.risers()
         q = Q((0, 0, 1), rad(yaw))
         fly_ = k * (1 - gone)
-        s2.o.hide_render = fly_ < 0.02
+        s2.o.hide_render = fly_ < (0.35 if gone > 0 else 0.02)
         # Same mess as the ordinary jumper made: up between the lines, round the cloth.
         s2.shape(top + q @ V((0.05, 0.16, -0.12)), top + q @ V((0.12, 0.05, 4.0)), t, 0.8, 1.9, 1 + 2.4 * t, 0.2, 0.14, max(0.02, fly_))
         cam((0.7 - 0.5 * u, -5.4 + 0.5 * u, -0.75), (0.0, 0, 1.5), 25, -5 + 8 * u, 0.006)
@@ -419,20 +419,27 @@ def two_handles(n):
         ring["Left"].hide_render = True
         breath = 1.2 * sin(t * 2.6)
 
-        def pose(on):
-            def f():
-                hang(m, (0, 0, 0), 5, t, 0.03, 2 * sin(t * 2.0))
-                rotate(m, "Spine2", xyz(breath - 3 * k))
-                look(m, 6 + 22 * k * (1 - smooth(t, when(14, "calm") - 0.1, when(14, "calm") + 0.3)), 0, -10 * k)
-                update()
-                if on:
-                    grip(m, g, "Right", (0, 0, 0))
-                    grip(m, g, "Left", (0, 0, 0))
-                else:
-                    on_risers(m, g, 0, 0, 0.25)
-            return f
-
-        mixpose(m, pose(False), pose(True), k)
+        hang(m, (0, 0, 0), 5, t, 0.03, 2 * sin(t * 2.0))
+        rotate(m, "Spine2", xyz(breath - 3 * k))
+        look(m, 6 + 22 * k * (1 - smooth(t, when(14, "calm") - 0.1, when(14, "calm") + 0.3)), 0, -10 * k)
+        update()
+        if k <= 0:
+            on_risers(m, g, 0, 0, 0.25)
+        elif k >= 1:
+            grip(m, g, "Right", (0, 0, 0))
+            grip(m, g, "Left", (0, 0, 0))
+        else:
+            # Hands come down in front of the chest, elbows staying low.
+            q = g.chest.matrix_world.to_quaternion()
+            for s, i in sides:
+                h = g.silver if s == "Left" else g.red
+                up = g.world("shoulder" + s) + q @ V((i * 0.035, -0.01, 0.25))
+                low_ = g.chest.matrix_world @ h.location + q @ V((0, -0.006, 0))
+                p = up.lerp(low_, k) + q @ V((i * 0.07, -0.17, 0)) * sin(pi * k)
+                hint = (g.world("shoulder" + s) + q @ V((i * 0.6, -0.12, -0.2))).lerp(g.chest.matrix_world @ V((i * 0.62, -0.12, g.top - 0.42)), k)
+                fingers = V((-i * 0.55, 0.62, 0.28)).lerp(V((-i * 0.75, 0.12, -0.55)), k)
+                palm = V((-i * 0.65, -0.72, 0)).lerp(V((-i * 0.2, 1, 0)), k) + V((-i * 0.8, 0, 0)) * sin(pi * k)
+                contact(m, s, p, hint, q @ fingers, q @ palm, 70 - 36 * sin(pi * k))
         v = smooth(t, when(14, "calm") - 0.15, when(14, "calm") + 0.5)
         face(m, t, look=-4 * k * (1 - v), down=9 * k * (1 - v), Focus=0.5, Smile=0.22 * v)
         update()
@@ -468,7 +475,7 @@ def shoulders(n):
         d.set(2850)
         hit = when(16, "let") + 0.05
         f = max(0, t - hit)
-        hang(m, (0, 0, -0.5 * f * f), 6, t, 0.04, 2 * sin(t * 2.0))
+        hang(m, (0, 0, -0.1 * f * f), 6, t, 0.04, 2 * sin(t * 2.0))
         look(m, -10 - 14 * smooth(f, 0, 0.3), 0, -16)
         face(m, t, look=-3, down=-5, Focus=0.8, OpenMouth=0.03)
         update()

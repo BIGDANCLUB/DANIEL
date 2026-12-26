@@ -7,3 +7,8 @@
 | 3 | 乗ったら、前と後ろの出口までの座席の列を数える | FAA「Fly Safe」 |
 | 4 | ハドソン川（2009年）：155人全員が助かった。自分で胴衣を取った人は約10人 | NTSB AAR-10/03 |
 | 5 | 荷物は置いていく | FAA「Every Second Counts: Save a Life, Not a Bag」（faa.gov/evacuations）と SAFO 25003（2025年9月）。検索結果の要約で確認 |
+| 6 | ベルトは腰の低い所、骨盤の骨にかける。腹にかけるとけがをしやすい。足は床に平らに | FAA のシートベルト資料、Flight Safety Australia |
+| 7 | 冷たい水では、約10分で手足に力が入らなくなる（水温でちがう） | NWS、USCG Auxiliary |
+| 8 | いかだに乗り、仲間と固まっている | USCG Auxiliary |
+
+- 作り直し版（2026-12-26）では、4番のハドソン川の話は使わない。

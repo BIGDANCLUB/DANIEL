@@ -15,10 +15,10 @@ Another day, another disaster. Watch how Mike gets out, and who's waiting at the
 What to remember:
 • Don't inflate your life vest inside the plane. Wait until you're out the door.
 • Before takeoff, count the rows to the nearest exits, in front of you and behind you.
-• Vest on and strapped tight, but flat. Belt low and tight. Brace: head down, feet flat.
-• When the plane stops: belt off, leave the bags, count the seats to the door.
-• Take your vest with you. On the Hudson River in 2009, only about 10 of the 155 people grabbed one.
-• Get in the raft, and stay with the group.
+• Vest on and strapped tight, but flat.
+• Belt low, across your hip bones. Brace: head down, feet flat.
+• When the plane stops: belt off, leave the bags, count the seats to the door. Step out, then pull the tab.
+• Cold water can take your strength in about ten minutes. Get in the raft, and stay with the group.
 
 This is a simplified animation. Water landings are extremely rare, and every plane is different. Read the safety card and follow the crew's instructions. The account of vests inflated inside the 1996 flight comes from reports; how many deaths it caused is disputed.
 

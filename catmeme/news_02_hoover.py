@@ -168,7 +168,7 @@ def cuts():
         # 12/26 冒頭を作り直し（参考の冒頭＝1カットの中で物が飛ぶ・お金が飛ぶ・赤い筆文字・集中線）
         K(AIRP or AIR, [(KY, HAPPY, 330)], 0, "掃除機を買うと\n航空券2枚！", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8), (1.2, "run_away_pyuun", -12)], {"zoom", "still"}, 2.7, "red", font="brush",
           sprites=planes(3, 1250, 400, real=True, dy=175)),
-        K(MEET, [(FV, PANIC, C)], 0, "航空券が\n高すぎます！", [(0, "game_mgs_alert", -5), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
+        K(MEET, [(FV, PANIC, C)], 0, "航空券が\n高すぎます！", [(0, "pc_warning", 2), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
           sprites=monies(9, 150, 1770, 620)),
         duo(MEET, of(PEEK, PANIC), 0, "売るほど\n赤字です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
         duo(MEET, of(PEEK, STUN), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
@@ -180,7 +180,7 @@ def cuts():
     # ---- 1. キャンペーンを決める ----
     music(MAIN)
     b += [
-        duo(MEET, of(PEEK, SMUG), 1, "イギリスの\n[[家電メーカー]]です", [(0, "store_famima_entry_chime_arrive_welcome", -10)], {"flash"}, 2.4, place="1992年夏・イギリス フーバー", note=IMG, pic=GBF, bubble=True),
+        duo(MEET, of(PEEK, SMUG), 1, "イギリスの\n[[家電メーカー]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.4, place="1992年夏・イギリス フーバー", note=IMG, pic=GBF, bubble=True),
         duo(MEET, of(PEEK, SMUG), 1, "うちがどんな会社か、\n言ってみろ", [(0, "quiz_question_01", -10, 1.2)], (), 2.2),   # 12/26 ユーザー指定：「メモにしました」はメタ発言なので、場面の中のセリフに
         *sheet("02_hoover/memo_hoover", MEET, of(DESK, SMUG), [(0, "peta", -6)],
                [(0, "アメリカ生まれ、\n親会社はメイタグ"), (0, "イギリスでは\n掃除機の[[代名詞]]です", (0, "pinpoon_correct", -10))]),
@@ -197,12 +197,12 @@ def cuts():
         ph("shop", of(RIZZ, GLAD), None, "行き先はヨーロッパ。\n掃除機は[[飛ぶように]]売れた", [(0.0, "cheer_applause", -14, 1.8)], 2.8, SHOP, note="※写真はイメージです")
         or fact(SHOP, "行き先はヨーロッパ。\n掃除機は飛ぶように売れた", [(0.0, "cheer_applause", -14, 1.8)], 2.6),
         emo((FV, GLAD), "大成功だ！\nもっといこう！", "ureshii", [(0, "power_up", -8)], 2.0),
-        ph("usa", of(PEEK, GLAD), 1, "次は\n[[アメリカ行き]]だ！", [(0, "game_smash_ready_go", -8, 1.2)], 2.2, place="1992年11月")
-        or duo(MEET, of(PEEK, GLAD), 1, "次は\n[[アメリカ行き]]だ！", [(0, "game_smash_ready_go", -8, 1.2)], {"flash"}, 1.7, place="1992年11月"),
+        ph("usa", of(PEEK, GLAD), 1, "次は\n[[アメリカ行き]]だ！", [(0, "gong_match_start", -8, 1.3)], 2.2, place="1992年11月")
+        or duo(MEET, of(PEEK, GLAD), 1, "次は\n[[アメリカ行き]]だ！", [(0, "gong_match_start", -8, 1.3)], {"flash"}, 1.7, place="1992年11月"),
         duo(MEET, of(AWK, SMUG), 0, "あの、アメリカ行き2枚は\n[[600ポンド以上]]しますが", [(0, "button_42", -8)], (), 2.7),
         duo(MEET, of(AWK, SMUG), 1, "掃除機は\nいくらだ？", [(0, "button_03", -8)], (), 1.5),
         trio(MEET, (TA, PEEK), (SO, VAC), (FV, SMUG), 1, "どうも、主役の掃除機。\n約[[100ポンド]]です", [(0, "pikon", -8)], {"flash"}, 1.9),
-        trio(MEET, (TA, PEEK), (TK, TIC), (FV, SMUG), 1, "おまけのぼくら、2枚で\n[[600ポンド以上]]です", [(0, "game_coin_get_money_gain_happy", -6)], (), 2.2),
+        trio(MEET, (TA, PEEK), (TK, TIC), (FV, SMUG), 1, "おまけのぼくら、2枚で\n[[600ポンド以上]]です", [(0, "shine_kiraan_maou", -10)], (), 2.2),
         duo(MEET, of(DESK, SMUG), 0, "日本円だと 約2万円に\n約[[13万円]]のおまけです", [(0, "pinpoon_note", -8)], (), 2.7, pic=JPF, bubble=True),
         trio(MEET, (TA, AWK), (DE, CALC), (FV, SMUG), 1, "1人申し込むと\n約[[500ポンド]]の赤字です", [(0, "price_display", -8)], {"flash"}, 2.4),
         trio(MEET, (TA, AWK), (DE, CALC), (FV, SMUG), 2, "申し込むのは\n何人の予定だ？", [(0, "button_39", -8)], (), 1.8),
@@ -220,7 +220,7 @@ def cuts():
         duo(HOME, hm(), 0, "掃除機？\nべつにいらない", [(0, "chirin", -8)], (), 1.5),
         duo(HOME, hm(NORM, HUHC), 1, "はぁ？", [HUH], (), 1.1),
         duo(HOME, hm(HAPPY, THINK), 0, "約2万円でアメリカに\n2人で行ける", [(0, "sparkle_kirakira_01", -10)], (), 2.3, "yellow"),
-        K(HOME, [(KY, HAPPY, 400)], None, "", [(0, "game_zelda_item_get", -8, 2.0)], {"flash"}, 2.2, pic=TKU),
+        K(HOME, [(KY, HAPPY, 400)], None, "", [(0, "pikoon_retro", -6)], {"flash"}, 2.2, pic=TKU),
         duo(HOME, hm(HAPPY, THINK), 1, "……ちょっと待て", [(0, "tereterere", -10)], (), 1.4),
         pop((TO, YELL), "おまけが\n掃除機じゃねえか！！", [(0, "scream_woman_shock_horror", -10, 1.6)], "orange", 1.9),
         duo(HOME, hm(NORM, GLARE), 0, "手続きが\n面倒らしいけど", [(0, "page_turn_01", -6)], (), 1.7),
@@ -238,29 +238,29 @@ def cuts():
     b += [
         duo(OFFICE, of(AWK, SMUG), 0, "あの……\n申し込みが", [(0, "idea_newtype_01", -8)], {"flash"}, 1.6, place="フーバーの事務所"),
         duo(OFFICE, of(AWK, SMUG), 1, "5万件くらい\n来たか？", [(0, "button_13", -8)], (), 1.6),
-        solo(OFFICE, (TA, AWK), "……30万件を\nこえました", [(0, "game_undertale_encounter", -6)], {"dark"}, 1.8),
-        solo(OFFICE, (FV, STUN), "…………30万？", CONAN, {"zoom"}, 1.6),
-        trio(OFFICE, (TA, DESK), (DE, CALC), (FV, PANIC), 2, "電卓！\nいくらかかる！？", [(0, "game_aceattorney_ping", -6)], {"flash"}, 1.7),
-        trio(OFFICE, (TA, DESK), (DE, CALC), (FV, PANIC), 1, "航空券だけで\n約[[5000万ポンド]]です", [(0, "game_minecraft_anvil", -8)], (), 2.3),
+        solo(OFFICE, (TA, AWK), "……30万件を\nこえました", [(0, "shock_piano", -6, 1.6)], {"dark"}, 1.8),
+        solo(OFFICE, (FV, STUN), "…………30万？", [(0, "free_doubt_remix_a", -8)], {"zoom"}, 1.6),   # 12/27 ユーザー指定：版権の音の連打（コナン）をやめ、魔王魂の「ハテナ？」の連打に
+        trio(OFFICE, (TA, DESK), (DE, CALC), (FV, PANIC), 2, "電卓！\nいくらかかる！？", [(0, "sword_shakiin", -10)], {"flash"}, 1.7),
+        trio(OFFICE, (TA, DESK), (DE, CALC), (FV, PANIC), 1, "航空券だけで\n約[[5000万ポンド]]です", [(0, "armor_damage_hit", -10)], (), 2.3),
         trio(OFFICE, (TA, DESK), (DE, CALC), (FV, PANIC), 2, "売上は！？", [(0, "jan", -8)], (), 1.1),
         trio(OFFICE, (TA, DESK), (DE, CALC), (FV, PANIC), 1, "約[[3000万ポンド]]です", [(0, "bleep_short_01", -10)], (), 1.7),
         K(OFFICE, [], None, "", [(0, "doon_heavy", -6)], {"dark"}, 4.0, pic=BR),
         duo(OFFICE, of(DESK, PANIC), 0, "日本円だと 売上 約66億円、\n航空券 約[[110億円]]です", [(0, "pinpoon_correct", -8)], (), 2.9, pic=JPF, bubble=True),
-        pop((FV, PANIC), "売るほど赤字じゃねえか！！", [(0, "anime_broly_dedeen", -7, 1.9, 2.0)], "purple", 2.0),
-        duo(OFFICE, of(AWK, PANIC), 1, "ほんの少しの\nはずだろ！？", [(0, "game_aceattorney_desk_slam", -4)], {"shake"}, 1.7, "red"),
+        pop((FV, PANIC), "売るほど赤字じゃねえか！！", [(0, "explosion_chudoon", -4, 1.9)], "purple", 2.0),
+        duo(OFFICE, of(AWK, PANIC), 1, "ほんの少しの\nはずだろ！？", [(0, "hit_dogo_maou", -8)], {"shake"}, 1.7, "red"),
         duo(OFFICE, of(AWK, STUN), 0, "みなさん、だれも\n心が折れませんでした", [(0, "tom_high_maou", -8)], (), 2.3),
-        duo(OFFICE, of(PEEK, STUN), 0, "アメリカに\n行きたすぎて", [(0, "anime_shinchan_taraan", -8)], (), 1.6),
-        duo(OFFICE, of(PEEK, PANIC), 1, "今すぐ\nやめろ！！", [(0, "game_smash_challenger", -8, 1.4)], {"shake"}, 1.6, "red", emo="oko"),
+        duo(OFFICE, of(PEEK, STUN), 0, "アメリカに\n行きたすぎて", [(0, "spring_byoin", -8)], (), 1.6),
+        duo(OFFICE, of(PEEK, PANIC), 1, "今すぐ\nやめろ！！", [(0, "gong_dora_jaan", -5, 1.5)], {"shake"}, 1.6, "red", emo="oko"),
         duo(OFFICE, of(AWK, PANIC), 0, "もう約束\nしちゃってます", [(0, "bleep_short_02", -8)], (), 1.7),
         duo(OFFICE, of(PEEK, STUN), 1, "……あきらめて\nもらうしかない", [(0, "vibraslap", -8)], (), 1.9),
         fact(OFFICE, "会社は手続きを\nわざと難しくした、と批判された", [(0.0, "bell_tower_goon", -10, 2.0)], 2.9),
     ]
     # ---- 4. 窓口（お客さんと窓口） ----
     b += [
-        duo(DESK_, md(), 0, "航空券を\nお願いします", [(0, "store_famima_entry_chime_arrive_welcome", -12)], {"whip"}, 1.6, place="航空券の窓口", note=IMG),
+        duo(DESK_, md(), 0, "航空券を\nお願いします", [(0, "bell_ring", -4)], {"whip"}, 1.6, place="航空券の窓口", note=IMG),
         duo(DESK_, md(), 1, "ご希望の日は\n満席です", [(0, "buzzer_wrong", -8)], (), 1.6),
         duo(DESK_, md(), 0, "じゃあ\n別の日で", [(0, "button_17", -8)], (), 1.3),
-        duo(DESK_, md(), 1, "その日も満席です。\nふしぎですね", [(0, "game_dq_miss", -6)], (), 1.5),
+        duo(DESK_, md(), 1, "その日も満席です。\nふしぎですね", [(0, "cuckoo_pappo", -10)], (), 1.5),
         duo(DESK_, md(), 0, "……いつなら\n空いてるの", [(0, "question_mark_pop_confused_huh", -8)], (), 1.7),
         duo(DESK_, md(), 1, "だれも行きたくない日\nなら空いてます", [(0, "silly", -8)], (), 2.3),
         duo(DESK_, md(), 1, "空港は、家から\n遠い所だけです", [(0, "boing_02", -8)], (), 2.0),
@@ -268,7 +268,7 @@ def cuts():
         duo(DESK_, md(SUR), 0, "無料じゃ\nないの！？", [(0, "glass_break_01", -10)], {"shake"}, 1.5),
         duo(DESK_, md(SUR), 1, "航空券は\n無料です", [(0, "pa", -8)], (), 1.4),
         duo(DESK_, md(SUR), 1, "そのほかは\n全部 別料金です", [(0, "snare_maou", -8)], (), 1.8),
-        pop((KY, RAGE), "行かせる気\nないだろ！！", [(0, "game_smash_homerun_bat", -6)], "red", 1.8),
+        pop((KY, RAGE), "行かせる気\nないだろ！！", [(0, "punch", -8, 1.0)], "red", 1.8),
         fact(DESK_, "「日にちも空港も選べない」\n苦情があいついだ", [(0.0, "siren_police", -14, 1.8)], 2.7),
     ]
     # ---- 5. 怒り（お客さんの団体）→ 親会社 ----
@@ -280,7 +280,7 @@ def cuts():
         duo(HOME, hm(RAGE, GLARE), 0, "裁判も\nやる", [(0, "sword_draw", -8)], (), 1.3, "red"),
         duo(NEGO, us(), 1, "ちょっと\nそこ座りなさい", [(0, "rumble_gogogo", -10, 1.6)], {"flash"}, 1.9, place="アメリカの親会社 メイタグ", pic=USF, bubble=True),
         duo(NEGO, us(), 1, "イギリスで\n何をやった？", [(0, "quiz_den", -8)], (), 1.6),
-        duo(NEGO, us(), 0, "掃除機を……\nたくさん売りました", [(0, "tv_professional_poon", -10, 1.2, 0.6)], (), 1.7),
+        duo(NEGO, us(), 0, "掃除機を……\nたくさん売りました", [(0, "chiin_01", 0, 1.6)], (), 1.7),
         duo(NEGO, us(), 1, "航空券は\nいくらかかった？", [(0, "kaan", -8)], (), 1.7),
         duo(NEGO, us(), 0, "5000万\nポンドです", [(0, "puni", -6), (0.05, "doon_heavy", -8)], {"lines", "big"}, 2.0, "red", font="dela", sprites=monies(6, 300, 1620, 700, front=0)),
         duo(NEGO, us(CRY, HUHC), 1, "はぁ？", [HUH], (), 1.1),
@@ -289,9 +289,9 @@ def cuts():
         duo(NEGO, us(), 1, "約束は守る。\n[[2000万ポンド]]を出す", [(0, "boon_small", -6)], (), 2.3),
         duo(NEGO, us(), 0, "はい……", [(0, "boing_fail", -8)], (), 1.1),
         duo(NEGO, us(), 1, "アメリカから\n人を送る", [(0, "cymbal_light_maou", -8)], (), 1.5),
-        duo(NEGO, us(), 1, "約束した分は\n飛ばせ", [(0, "game_monhun_quest_start", -10, 1.6)], (), 1.9),
+        duo(NEGO, us(), 1, "約束した分は\n飛ばせ", [(0, "taiko_dodon_02", -6)], (), 1.9),
         fact(AIR, "飛べたのは 約22万人\n（会社は正式な数を出していない）", [(0.0, "chime_announce", -12, 1.8)], 3.0),
-        emo((KY, HAPPY), "アメリカ、\n行ってきた！", "ureshii", [(0, "game_dq_level_up", -8)], 2.2),
+        emo((KY, HAPPY), "アメリカ、\n行ってきた！", "ureshii", [(0, "bravo_applause", -12, 2.0)], 2.2),
         duo(AIR, hm(HAPPY, GLARE), 1, "……行けたんかい", [(0, "tsukkomi_bashi", -6)], (), 1.5),
     ]
     # ---- 6. その後 ----
@@ -323,11 +323,11 @@ def cuts():
           recap=duo(NEGO, us(), 1, "約[[1億3000万ドル]]の\n損だ")),
         duo(HOME, hm(HAPPY, THINK), 1, "で、掃除機は\n使ってるの？", [(0, "thinking_time", -12, 1.4)], {"flash"}, 1.9, place="その後・お客さんの家"),
         duo(HOME, hm(HAPPY, THINK), 0, "まだ箱の中", [(0, "sit_cute_chokon", -6)], (), 1.4, "yellow"),
-        pop((TO, YELL), "掃除しろーー！！", [(0, "game_smash_finish", -8, 1.5)], "purple", 1.8),
+        pop((TO, YELL), "掃除しろーー！！", [(0, "explosion_02", -5, 1.6)], "purple", 1.8),
         duo(MEET, of(RIZZ, SMUG), 0, "次のおまけですが", [(0, "xylophone_transition", -10)], {"whip"}, 1.5, place="そのころ・会議室", note=IMG),
         duo(MEET, of(RIZZ, SMUG), 0, "月旅行は\nどうでしょう", [(0, "aura_02", -10, 1.4)], (), 1.6, "yellow"),
         duo(MEET, of(AWK, PANIC), 1, "お前は\n出入り禁止だ！！", [(0, "explosion_baan", -12)], {"shake"}, 1.7, "red"),
-        K(M.SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
+        K(M.SUB, [], None, "", [(0.0, "gong_dora", -12, 2.2)], (), 4.0),
     ]
     b = [x for x in b if x is not None]   # 資料がないコマは入れない
     shout(b)

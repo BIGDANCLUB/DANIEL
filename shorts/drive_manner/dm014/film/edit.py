@@ -40,7 +40,7 @@ CUES = """
 24|えっわたしわかいって|若い|3|tWin:44 tFront:56|0
 25|やあだもうう|や〜だ||tFront:56 tWin:44|0
 25b|まえまえみろお|見ろ〜||weave:62 manF:38|0
-26|きょうもあんぜんうんてん|安全運転||rear:40 tClose:60|0
+26|きょうもあんぜんうんてんだったわ|安全運転|4|rear:40 tClose:60|0
 27|みんなうんてんがあらいわあ|荒いわぁ〜|4|mirror:26 tFront:28 end:46|0
 """.strip().splitlines()
 kana = dict(
@@ -72,7 +72,7 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+GAP = .11; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "10":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)

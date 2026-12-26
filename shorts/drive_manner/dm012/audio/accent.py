@@ -5,6 +5,8 @@ import numpy as np, pyworld as pw
 from polish import load,tight,R
 B='http://127.0.0.1:50021/'
 SAY=json.load(open('accent_text.json'))          # 番号 → 見本に読ませる文
+import os
+KANA=json.load(open('accent_kana.json')) if os.path.exists('accent_kana.json') else {}
 def post(p,d=None): return urllib.request.urlopen(urllib.request.Request(B+p,data=json.dumps(d).encode() if d else b'',headers={'Content-Type':'application/json'},method='POST'),timeout=40).read()
 H=240; WIN=np.hanning(1024)
 mel=np.linspace(0,2595*np.log10(1+8000/700),42); hz=700*(10**(mel/2595)-1); fb=np.fft.rfftfreq(1024,1/R); FB=np.array([np.clip(np.minimum((fb-a)/(b-a),(c-fb)/(c-b)),0,None) for a,b,c in zip(hz,hz[1:],hz[2:])])
@@ -20,7 +22,9 @@ def dtw(A,Bm):
     while i and j: P.append((i-1,j-1)); k=np.argmin([C[i-1,j-1],C[i-1,j],C[i,j-1]]); i,j=(i-1,j-1) if k==0 else (i-1,j) if k==1 else (i,j-1)
     return P[::-1]
 def ref(n):
-    q=json.loads(post('audio_query?speaker=13&text='+urllib.parse.quote(SAY[n]))); q['prePhonemeLength']=q['postPhonemeLength']=.05; q['outputSamplingRate']=R; q['outputStereo']=False; w=wave.open(io.BytesIO(post('synthesis?speaker=13',q))); x=np.frombuffer(w.readframes(10**9),'<i2')/32768.; t=.05; M=[]
+    q=json.loads(post('audio_query?speaker=13&text='+urllib.parse.quote(SAY.get(n,'あ'))))
+    if n in KANA: q['accent_phrases']=json.loads(post('accent_phrases?speaker=13&is_kana=true&text='+urllib.parse.quote(KANA[n])))   # 人が決めた正しいアクセント（辞書はまちがうことがある）
+    q['prePhonemeLength']=q['postPhonemeLength']=.05; q['outputSamplingRate']=R; q['outputStereo']=False; w=wave.open(io.BytesIO(post('synthesis?speaker=13',q))); x=np.frombuffer(w.readframes(10**9),'<i2')/32768.; t=.05; M=[]
     for p in q['accent_phrases']:
         for k,m in enumerate(p['moras']):
             d=(m['consonant_length'] or 0); a=t+d; t+=d+m['vowel_length']; hi=(k>0 or p['accent']==1) and k<p['accent']; M.append((m['text'],a,t,hi,m['pitch'],k==0))

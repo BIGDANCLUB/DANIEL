@@ -4,88 +4,88 @@
   "who": "kanamori",
   "text": "ほいっ、ポイっとな！",
   "file": "lines/01_kanamori.wav",
-  "sec": 0.975,
-  "take": "01_kanamori_b"
+  "sec": 0.6,
+  "take": "01_kanamori_np8"
  },
  {
   "n": "02",
   "who": "kanamori",
   "text": "車ん中は、きれいが一番！",
   "file": "lines/02_kanamori.wav",
-  "sec": 2.235,
-  "take": "02_kanamori_c"
+  "sec": 2.567,
+  "take": "02_kanamori_npfx"
  },
  {
   "n": "03",
   "who": "kanamori",
   "text": "ほら見ろ、ホコリゼロだぜ！",
   "file": "lines/03_kanamori.wav",
-  "sec": 2.33,
-  "take": "03_kanamori_a"
+  "sec": 2.877,
+  "take": "03_kanamori_np4"
  },
  {
   "n": "05",
   "who": "kanamori",
   "text": "これも、いらねぇ！ポイ！",
   "file": "lines/05_kanamori.wav",
-  "sec": 1.246,
-  "take": "05_kanamori_a"
+  "sec": 1.636,
+  "take": "05_kanamori_nq5"
  },
  {
   "n": "06",
   "who": "kanamori",
   "text": "誰かが片づけんだろ！",
   "file": "lines/06_kanamori.wav",
-  "sec": 2.169,
-  "take": "06_kanamori_a"
+  "sec": 1.87,
+  "take": "06_kanamori_np7"
  },
  {
   "n": "07",
   "who": "kanamori",
   "text": "まとめて、ポイポイポーイ！",
   "file": "lines/07_kanamori.wav",
-  "sec": 2.191,
-  "take": "07_kanamori_a"
+  "sec": 2.28,
+  "take": "07_kanamori_np1"
  },
  {
   "n": "08",
   "who": "kanamori",
   "text": "あ〜、スッキリした！",
   "file": "lines/08_kanamori.wav",
-  "sec": 1.908,
-  "take": "08_kanamori_a"
+  "sec": 1.977,
+  "take": "08_kanamori_np2"
  },
  {
   "n": "09",
   "who": "kanamori",
   "text": "…ん？誰か来る？",
   "file": "lines/09_kanamori.wav",
-  "sec": 1.12,
-  "take": "09_kanamori_a"
+  "sec": 0.985,
+  "take": "09_kanamori_np2"
  },
  {
   "n": "10",
   "who": "kanamori",
-  "text": "チッ、赤かよ",
+  "text": "あ〜、赤信号かよ",
   "file": "lines/10_kanamori.wav",
-  "sec": 1.119,
-  "take": "10_kanamori_a"
+  "sec": 1.788,
+  "take": "10_kanamori_nq3"
  },
  {
   "n": "11",
   "who": "kanamori",
   "text": "あ？なんだよ",
   "file": "lines/11_kanamori.wav",
-  "sec": 1.236,
-  "take": "11_kanamori_a"
+  "sec": 1.194,
+  "take": "11_kanamori_np2"
  },
  {
   "n": "12",
   "who": "kowamote",
   "text": "…落としましたよ",
   "file": "lines/12_kowamote.wav",
-  "sec": 0.823,
-  "take": "12_kowamote_b"
+  "sec": 0.783,
+  "take": "12_kowamote_np7"
  },
  {
   "n": "13",
@@ -100,7 +100,7 @@
   "who": "kanamori",
   "text": "い、いや、俺のじゃ…",
   "file": "lines/14_kanamori.wav",
-  "sec": 1.175,
+  "sec": 1.231,
   "take": "14_kanamori_b"
  },
  {
@@ -108,79 +108,79 @@
   "who": "kowamote",
   "text": "いえ、あなたのです",
   "file": "lines/15_kowamote.wav",
-  "sec": 0.978,
-  "take": "15_kowamote_c"
+  "sec": 1.154,
+  "take": "15_kowamote_np0"
  },
  {
   "n": "16",
   "who": "kowamote",
   "text": "お名前、書いてあります",
   "file": "lines/16_kowamote.wav",
-  "sec": 1.092,
-  "take": "16_kowamote_c"
+  "sec": 1.406,
+  "take": "16_kowamote_np6"
  },
  {
   "n": "17",
   "who": "kanamori",
   "text": "残クレの紙ぃぃ！",
   "file": "lines/17_kanamori.wav",
-  "sec": 2.026,
-  "take": "17_kanamori_b"
+  "sec": 1.556,
+  "take": "17_kanamori_nq5"
  },
  {
   "n": "18",
   "who": "kowamote",
   "text": "こちらも、落としましたよ",
   "file": "lines/18_kowamote.wav",
-  "sec": 1.338,
-  "take": "18_kowamote_b"
+  "sec": 1.444,
+  "take": "18_kowamote_np6"
  },
  {
   "n": "19",
   "who": "kowamote",
   "text": "こちらも。こちらも",
   "file": "lines/19_kowamote.wav",
-  "sec": 1.107,
-  "take": "19_kowamote_b"
+  "sec": 1.051,
+  "take": "19_kowamote_np0"
  },
  {
   "n": "20",
   "who": "kanamori",
   "text": "も、もう、いいですって！",
   "file": "lines/20_kanamori.wav",
-  "sec": 1.825,
-  "take": "20_kanamori_c"
+  "sec": 2.458,
+  "take": "20_kanamori_np5"
  },
  {
   "n": "21",
   "who": "kanamori",
   "text": "も、もう入んねぇ！",
   "file": "lines/21_kanamori.wav",
-  "sec": 1.57,
-  "take": "21_kanamori_a"
+  "sec": 1.693,
+  "take": "21_kanamori_np7"
  },
  {
   "n": "22",
   "who": "kowamote",
   "text": "まだ、3袋あります",
   "file": "lines/22_kowamote.wav",
-  "sec": 1.663,
-  "take": "22_kowamote_rz2"
+  "sec": 1.826,
+  "take": "22_kowamote_np0"
  },
  {
   "n": "23",
   "who": "kanamori",
   "text": "す、すいませんでした！",
   "file": "lines/23_kanamori.wav",
-  "sec": 1.658,
-  "take": "23_kanamori_b"
+  "sec": 2.006,
+  "take": "23_kanamori_np4"
  },
  {
   "n": "24",
   "who": "kowamote",
   "text": "お礼は、結構です",
   "file": "lines/24_kowamote.wav",
-  "sec": 1.344,
+  "sec": 1.421,
   "take": "24_kowamote_rw1"
  },
  {
@@ -188,64 +188,64 @@
   "who": "kowamote",
   "text": "今日、町内清掃の日なんです",
   "file": "lines/25_kowamote.wav",
-  "sec": 1.685,
-  "take": "25_kowamote_b"
+  "sec": 2.176,
+  "take": "25_kowamote_np0"
  },
  {
   "n": "26",
   "who": "kowamote",
   "text": "…ご一緒に、どうです？",
   "file": "lines/26_kowamote.wav",
-  "sec": 0.939,
-  "take": "26_kowamote_c"
+  "sec": 1.386,
+  "take": "26_kowamote_np7"
  },
  {
   "n": "27",
   "who": "kanamori",
   "text": "は、はい、喜んで！",
   "file": "lines/27_kanamori.wav",
-  "sec": 0.92,
-  "take": "27_kanamori_a"
+  "sec": 1.229,
+  "take": "27_kanamori_np8"
  },
  {
   "n": "28",
   "who": "kanamori",
   "text": "これ、着るんすか！？",
   "file": "lines/28_kanamori.wav",
-  "sec": 1.468,
-  "take": "28_kanamori_c"
+  "sec": 1.455,
+  "take": "28_kanamori_np6"
  },
  {
   "n": "29",
   "who": "kanamori",
   "text": "腰が、痛ぇ…",
   "file": "lines/29_kanamori.wav",
-  "sec": 1.629,
-  "take": "29_kanamori_ry2"
+  "sec": 1.969,
+  "take": "29_kanamori_np2"
  },
  {
   "n": "30",
   "who": "kowamote",
   "text": "あと、2丁目もお願いします",
   "file": "lines/30_kowamote.wav",
-  "sec": 1.548,
-  "take": "30_kowamote_b"
+  "sec": 1.935,
+  "take": "30_kowamote_np2"
  },
  {
   "n": "31",
   "who": "kanamori",
   "text": "おい！捨てんじゃねぇ！",
   "file": "lines/31_kanamori.wav",
-  "sec": 1.337,
-  "take": "31_kanamori_ry0"
+  "sec": 1.522,
+  "take": "31_kanamori_np6"
  },
  {
   "n": "32",
   "who": "kanamori",
   "text": "道は、ゴミ箱じゃねぇ！",
   "file": "lines/32_kanamori.wav",
-  "sec": 2.57,
-  "take": "32_kanamori_rw1"
+  "sec": 2.137,
+  "take": "32_kanamori_nq3"
  },
  {
   "n": "33",
@@ -260,7 +260,7 @@
   "who": "kanamori",
   "text": "二度と、捨てませぇぇん！",
   "file": "lines/34_kanamori.wav",
-  "sec": 1.706,
-  "take": "34_kanamori_b"
+  "sec": 1.45,
+  "take": "34_kanamori_np2"
  }
 ]

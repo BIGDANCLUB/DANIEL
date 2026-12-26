@@ -1,69 +1,69 @@
 {
  "1": [
-  "01_kanamori_b",
+  "01_kanamori_np8",
   1,
   0,
-  0.96
+  0.6
  ],
  "2": [
-  "02_kanamori_c",
+  "02_kanamori_npfx",
   1,
   0,
-  2.22
+  2.57
  ],
  "3": [
-  "03_kanamori_a",
+  "03_kanamori_np4",
   1,
   0,
-  2.32
+  2.87
  ],
  "5": [
-  "05_kanamori_a",
+  "05_kanamori_nq5",
   1,
   0,
-  1.24
+  1.63
  ],
  "6": [
-  "06_kanamori_a",
+  "06_kanamori_np7",
   1,
   0,
-  2.16
+  1.87
  ],
  "7": [
-  "07_kanamori_a",
+  "07_kanamori_np1",
   1,
   0,
-  2.19
+  2.27
  ],
  "8": [
-  "08_kanamori_a",
+  "08_kanamori_np2",
   1,
   0,
-  1.9
+  1.96
  ],
  "9": [
-  "09_kanamori_a",
+  "09_kanamori_np2",
   1,
   0,
-  1.12
+  0.98
  ],
  "10": [
-  "10_kanamori_a",
+  "10_kanamori_nq3",
   1,
   0,
-  1.12
+  1.77
  ],
  "11": [
-  "11_kanamori_a",
+  "11_kanamori_np2",
   1,
   0,
-  1.22
+  1.19
  ],
  "12": [
-  "12_kowamote_b",
+  "12_kowamote_np7",
   1,
   0,
-  0.82
+  0.78
  ],
  "13": [
   "13_kanamori_c",
@@ -75,115 +75,115 @@
   "14_kanamori_b",
   1,
   0,
-  1.17
+  1.23
  ],
  "15": [
-  "15_kowamote_c",
+  "15_kowamote_np0",
   1,
   0,
-  0.96
+  1.14
  ],
  "16": [
-  "16_kowamote_c",
+  "16_kowamote_np6",
   1,
   0,
-  1.08
+  1.39
  ],
  "17": [
-  "17_kanamori_b",
+  "17_kanamori_nq5",
   1,
   0,
-  2.03
+  1.54
  ],
  "18": [
-  "18_kowamote_b",
+  "18_kowamote_np6",
   1,
   0,
-  1.32
+  1.43
  ],
  "19": [
-  "19_kowamote_b",
+  "19_kowamote_np0",
   1,
   0,
-  1.1
+  1.05
  ],
  "20": [
-  "20_kanamori_c",
+  "20_kanamori_np5",
   1,
   0,
-  1.82
+  2.44
  ],
  "21": [
-  "21_kanamori_a",
+  "21_kanamori_np7",
   1,
   0,
-  1.57
+  1.7
  ],
  "22": [
-  "22_kowamote_rz2",
+  "22_kowamote_np0",
   1,
   0,
-  1.65
+  1.81
  ],
  "23": [
-  "23_kanamori_b",
+  "23_kanamori_np4",
   1,
   0,
-  1.65
+  1.99
  ],
  "24": [
   "24_kowamote_rw1",
   1,
   0,
-  1.33
+  1.41
  ],
  "25": [
-  "25_kowamote_b",
+  "25_kowamote_np0",
   1,
   0,
-  1.68
+  2.16
  ],
  "26": [
-  "26_kowamote_c",
+  "26_kowamote_np7",
   1,
   0,
-  0.94
+  1.38
  ],
  "27": [
-  "27_kanamori_a",
+  "27_kanamori_np8",
   1,
   0,
-  0.91
+  1.23
  ],
  "28": [
-  "28_kanamori_c",
+  "28_kanamori_np6",
   1,
   0,
-  1.45
+  1.44
  ],
  "29": [
-  "29_kanamori_ry2",
+  "29_kanamori_np2",
   1,
   0,
-  1.63
+  1.96
  ],
  "30": [
-  "30_kowamote_b",
+  "30_kowamote_np2",
   1,
   0,
-  1.53
+  1.92
  ],
  "31": [
-  "31_kanamori_ry0",
+  "31_kanamori_np6",
   1,
   0,
-  1.33
+  1.51
  ],
  "32": [
-  "32_kanamori_rw1",
+  "32_kanamori_nq3",
   1,
   0,
-  2.56
+  2.13
  ],
  "33": [
   "33_kanamori_a",
@@ -192,9 +192,9 @@
   0.6
  ],
  "34": [
-  "34_kanamori_b",
+  "34_kanamori_np2",
   1,
   0,
-  1.71
+  1.44
  ]
 }

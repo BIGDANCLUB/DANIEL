@@ -4,168 +4,168 @@
   "who": "tokuda",
   "text": "ガム1個ね。駐車券ちょうだい",
   "file": "lines/01_tokuda.wav",
-  "sec": 1.735,
-  "take": "01_tokuda_sp0"
+  "sec": 1.807,
+  "take": "01_tokuda_np6"
  },
  {
   "n": "02",
   "who": "clerk",
   "text": "は、はい…どうぞ",
   "file": "lines/02_clerk.wav",
-  "sec": 1.222,
-  "take": "02_clerk_tp1"
+  "sec": 1.78,
+  "take": "02_clerk_np2"
  },
  {
   "n": "03",
   "who": "tokuda",
   "text": "さ、美容院行ってこよ〜",
   "file": "lines/03_tokuda.wav",
-  "sec": 1.657,
-  "take": "03_tokuda_sp0"
+  "sec": 1.531,
+  "take": "03_tokuda_np4fx"
  },
  {
   "n": "04",
   "who": "tokuda",
   "text": "もやし1袋。はい、駐車券！",
   "file": "lines/04_tokuda.wav",
-  "sec": 2.308,
-  "take": "04_tokuda_sp0"
+  "sec": 2.909,
+  "take": "04_tokuda_np11"
  },
  {
   "n": "05",
   "who": "tokuda",
   "text": "次は、お友だちとランチ〜",
   "file": "lines/05_tokuda.wav",
-  "sec": 2.355,
-  "take": "05_tokuda_b"
+  "sec": 2.139,
+  "take": "05_tokuda_np11"
  },
  {
   "n": "06",
   "who": "tokuda",
   "text": "あめ1個。もう、わかるわよね？",
   "file": "lines/06_tokuda.wav",
-  "sec": 2.315,
-  "take": "06_tokuda_sp1"
+  "sec": 1.846,
+  "take": "06_tokuda_np0"
  },
  {
   "n": "07",
   "who": "guest",
   "text": "全然、空かないな…",
   "file": "lines/07_guest.wav",
-  "sec": 1.881,
-  "take": "07_guest_sp1"
+  "sec": 2.154,
+  "take": "07_guest_np3"
  },
  {
   "n": "08",
   "who": "clerk",
   "text": "あの車、朝からずっと…！",
   "file": "lines/08_clerk.wav",
-  "sec": 2.354,
-  "take": "08_clerk_sp0"
+  "sec": 2.489,
+  "take": "08_clerk_np3"
  },
  {
   "n": "09",
   "who": "manager",
   "text": "お客様、お待ちください！",
   "file": "lines/09_manager.wav",
-  "sec": 1.423,
-  "take": "09_manager_tp2"
+  "sec": 1.464,
+  "take": "09_manager_np5"
  },
  {
   "n": "10",
   "who": "manager",
   "text": "お買い物の間だけで、お願いします",
   "file": "lines/10_manager.wav",
-  "sec": 2.765,
-  "take": "10_manager_sp0"
+  "sec": 2.139,
+  "take": "10_manager_np11"
  },
  {
   "n": "11",
   "who": "tokuda",
   "text": "え〜？私、お客さんよ？",
   "file": "lines/11_tokuda.wav",
-  "sec": 2.258,
-  "take": "11_tokuda_sp0"
+  "sec": 2.124,
+  "take": "11_tokuda_np2"
  },
  {
   "n": "12",
   "who": "tokuda",
   "text": "ほら、ちゃんと買ってるじゃない！",
   "file": "lines/12_tokuda.wav",
-  "sec": 2.312,
-  "take": "12_tokuda_sp1"
+  "sec": 2.084,
+  "take": "12_tokuda_np2"
  },
  {
   "n": "13",
   "who": "manager",
   "text": "えっ、3回で、98円！？",
   "file": "lines/13_manager.wav",
-  "sec": 2.619,
-  "take": "13_manager_tp2"
+  "sec": 2.115,
+  "take": "13_manager_np5"
  },
  {
   "n": "15",
   "who": "tokuda",
   "text": "あっそ。じゃ、書いちゃお",
   "file": "lines/15_tokuda.wav",
-  "sec": 2.288,
-  "take": "15_tokuda_sp2"
+  "sec": 1.355,
+  "take": "15_tokuda_np2"
  },
  {
   "n": "16",
   "who": "tokuda",
   "text": "店員に、にらまれました！",
   "file": "lines/16_tokuda.wav",
-  "sec": 2.407,
-  "take": "16_tokuda_tp3"
+  "sec": 2.12,
+  "take": "16_tokuda_np7"
  },
  {
   "n": "17",
   "who": "clerk",
   "text": "にらんでません！",
   "file": "lines/17_clerk.wav",
-  "sec": 0.835,
-  "take": "17_clerk_tp2"
+  "sec": 0.984,
+  "take": "17_clerk_np5"
  },
  {
   "n": "18",
   "who": "tokuda",
   "text": "野菜が全部、しなびてます！",
   "file": "lines/18_tokuda.wav",
-  "sec": 2.924,
-  "take": "18_tokuda_sp2"
+  "sec": 1.785,
+  "take": "18_tokuda_np3fx"
  },
  {
   "n": "19",
   "who": "manager",
   "text": "今朝の、とれたてです！",
   "file": "lines/19_manager.wav",
-  "sec": 1.801,
-  "take": "19_manager_sp1"
+  "sec": 1.384,
+  "take": "19_manager_np4fx"
  },
  {
   "n": "20",
   "who": "tokuda",
   "text": "駐車場も、せまいです！",
   "file": "lines/20_tokuda.wav",
-  "sec": 1.784,
-  "take": "20_tokuda_tp3"
+  "sec": 1.526,
+  "take": "20_tokuda_np0fx"
  },
  {
   "n": "21",
   "who": "clerk",
   "text": "それ、お客様の車です…！",
   "file": "lines/21_clerk.wav",
-  "sec": 1.694,
-  "take": "21_clerk_tp2"
+  "sec": 1.949,
+  "take": "21_clerk_np5"
  },
  {
   "n": "22",
   "who": "tokuda",
   "text": "はい、星1つ〜！あははは！",
   "file": "lines/22_tokuda.wav",
-  "sec": 2.385,
-  "take": "22_tokuda_sp0"
+  "sec": 2.523,
+  "take": "22_tokuda_np4"
  },
  {
   "n": "23",
@@ -173,46 +173,46 @@
   "text": "ふぅ、書いた書いた！",
   "file": "lines/23_tokuda.wav",
   "sec": 1.79,
-  "take": "23_tokuda_sp1"
+  "take": "23_tokuda_np2"
  },
  {
   "n": "24",
   "who": "tokuda",
   "text": "無料券、3枚もあるのよ〜",
   "file": "lines/24_tokuda.wav",
-  "sec": 2.483,
-  "take": "24_tokuda_sp1"
+  "sec": 2.21,
+  "take": "24_tokuda_np7"
  },
  {
   "n": "26",
   "who": "tokuda",
   "text": "よ、4800円！？",
   "file": "lines/26_tokuda.wav",
-  "sec": 1.874,
-  "take": "26_tokuda_sp0"
+  "sec": 2.03,
+  "take": "26_tokuda_np1"
  },
  {
   "n": "27",
   "who": "tokuda",
   "text": "ガム、何個買えるのよぉぉ！",
   "file": "lines/27_tokuda.wav",
-  "sec": 2.233,
-  "take": "27_tokuda_sp1"
+  "sec": 1.882,
+  "take": "27_tokuda_np4"
  },
  {
   "n": "28",
   "who": "manager",
   "text": "ありがとう、ございました〜",
   "file": "lines/28_manager.wav",
-  "sec": 1.092,
-  "take": "28_manager_sp1"
+  "sec": 1.13,
+  "take": "28_manager_np3"
  },
  {
   "n": "29",
   "who": "tokuda",
   "text": "星、ゼロよぉぉ！",
   "file": "lines/29_tokuda.wav",
-  "sec": 2.045,
-  "take": "29_tokuda_sp0"
+  "sec": 1.544,
+  "take": "29_tokuda_np2fx"
  }
 ]

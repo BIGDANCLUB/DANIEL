@@ -1,15 +1,15 @@
 {
  "file": "/home/user/out/drive_manner/dm012_preview.mp4",
- "seconds": 58.8,
+ "seconds": 54.73333,
  "cuts": 65,
- "meanCut": 0.905,
- "longestCut": 2.36,
+ "meanCut": 0.842,
+ "longestCut": 1.84,
  "firstVoice": 0.2,
- "maxCaptionGap": 0.54,
+ "maxCaptionGap": 0.52,
  "longestCaption": 2.46,
- "tail": 1.0,
+ "tail": 1.01,
  "lufs": -14.0,
- "peak": -3.0,
+ "peak": -2.8,
  "silences": 0,
- "MB": 20.5
+ "MB": 19.4
 }

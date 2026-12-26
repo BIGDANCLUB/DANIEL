@@ -1,0 +1,71 @@
+{
+ "model": "",
+ "batch": 12,
+ "common": "日本語のドラマの会話。標準語の正しいアクセントで、自然に。前後に間をあけず、すぐ話し始めてすぐ終わる。指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。東京生まれ。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。\n# 話し方\n標準語（東京）の自然な会話。どの単語も、アクセント辞典どおりの正しい高低で話す。単語の高低は、感情が強くても絶対に変えない。感情は、声の大きさ・速さ・間・息づかいで、はっきり出す。棒読みにはしない。実力派の俳優が演じるように。"
+  },
+  "kowamote": {
+   "gemini": "Charon",
+   "style": "# AUDIO PROFILE\n50代の日本人男性。東京生まれ。こわもてで無口。とても低く落ち着いた声で、ていねいな言葉づかいだが、静かな迫力がある。怒鳴らない。\n# 話し方\n標準語（東京）の自然な会話。どの単語も、アクセント辞典どおりの正しい高低で話す。単語の高低は、感情が強くても絶対に変えない。感情は、声の大きさ・速さ・間・息づかいで、はっきり出す。棒読みにはしない。実力派の俳優が演じるように。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kowamote",
+   "say": "落としましたよ。",
+   "tone": "静かに、低く",
+   "out": "takes/12_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "いえ、あなたのです。",
+   "tone": "静かに、きっぱり",
+   "out": "takes/15_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "お名前、書いてあります。",
+   "tone": "静かに、ていねいに",
+   "out": "takes/16_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "こちらも、落としましたよ。",
+   "tone": "静かに、たんたんと",
+   "out": "takes/18_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "こちらも。こちらも。",
+   "tone": "静かに、たんたんと",
+   "out": "takes/19_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "まだ、3袋あります。",
+   "tone": "静かに、たんたんと",
+   "out": "takes/22_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "今日、町内清掃の日なんです。",
+   "tone": "静かに、ていねいに説明する",
+   "out": "takes/25_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "ご一緒に、どうです？",
+   "tone": "静かに、すごみのある誘い方",
+   "out": "takes/26_kowamote_n.wav"
+  },
+  {
+   "who": "kowamote",
+   "say": "あと、2丁目もお願いします。",
+   "tone": "静かに、ていねいに頼む",
+   "out": "takes/30_kowamote_n.wav"
+  }
+ ]
+}

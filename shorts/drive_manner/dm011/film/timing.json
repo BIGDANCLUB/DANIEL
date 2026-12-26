@@ -5,10 +5,10 @@
   "file": "lines/01_kirara.wav",
   "text": "は？停車も禁止！？",
   "start": 0.2,
-  "end": 1.57,
+  "end": 2.33,
   "trim10ms": [
    0,
-   137
+   213
   ]
  },
  {
@@ -16,8 +16,8 @@
   "who": "teacher",
   "file": "lines/02_teacher.wav",
   "text": "ご近所から、苦情が来まして…",
-  "start": 1.66,
-  "end": 4.11,
+  "start": 2.42,
+  "end": 4.87,
   "trim10ms": [
    0,
    245
@@ -28,8 +28,8 @@
   "who": "kirara",
   "file": "lines/03_kirara.wav",
   "text": "じゃ、駐車場ならいいんでしょ？",
-  "start": 4.2,
-  "end": 5.97,
+  "start": 4.96,
+  "end": 6.73,
   "trim10ms": [
    0,
    177
@@ -40,8 +40,8 @@
   "who": "kirara",
   "file": "lines/04_kirara.wav",
   "text": "でさぁ、聞いてよ〜！",
-  "start": 6.06,
-  "end": 7.58,
+  "start": 6.82,
+  "end": 8.34,
   "trim10ms": [
    0,
    152
@@ -52,11 +52,11 @@
   "who": "kirara",
   "file": "lines/04b_kirara.wav",
   "text": "うちの旦那がさぁ！",
-  "start": 7.67,
-  "end": 8.24,
+  "start": 8.43,
+  "end": 10.14,
   "trim10ms": [
    0,
-   57
+   171
   ]
  },
  {
@@ -64,8 +64,8 @@
   "who": "friend",
   "file": "lines/05_friend.wav",
   "text": "え〜！マジで〜！？",
-  "start": 8.33,
-  "end": 10.14,
+  "start": 10.23,
+  "end": 12.04,
   "trim10ms": [
    0,
    181
@@ -76,11 +76,11 @@
   "who": "friend",
   "file": "lines/05b_friend.wav",
   "text": "それ、ヤバ〜い！",
-  "start": 10.23,
-  "end": 11.76,
+  "start": 12.13,
+  "end": 13.67,
   "trim10ms": [
    0,
-   153
+   154
   ]
  },
  {
@@ -88,11 +88,11 @@
   "who": "mama",
   "file": "lines/06_mama.wav",
   "text": "あれ？いっぱい…？",
-  "start": 11.85,
-  "end": 12.85,
+  "start": 13.76,
+  "end": 14.97,
   "trim10ms": [
    0,
-   100
+   121
   ]
  },
  {
@@ -100,11 +100,11 @@
   "who": "mama",
   "file": "lines/07_mama.wav",
   "text": "お迎え、間に合わない！",
-  "start": 12.94,
-  "end": 14.82,
+  "start": 15.06,
+  "end": 16.56,
   "trim10ms": [
    0,
-   188
+   150
   ]
  },
  {
@@ -112,11 +112,11 @@
   "who": "mama",
   "file": "lines/07b_mama.wav",
   "text": "停める所、ないじゃない！",
-  "start": 14.91,
-  "end": 16.68,
+  "start": 16.65,
+  "end": 18.26,
   "trim10ms": [
    0,
-   177
+   161
   ]
  },
  {
@@ -124,8 +124,8 @@
   "who": "teacher",
   "file": "lines/09_teacher.wav",
   "text": "あの、お迎えが済んだ方は…",
-  "start": 17.77,
-  "end": 19.87,
+  "start": 19.35,
+  "end": 21.45,
   "trim10ms": [
    0,
    210
@@ -136,8 +136,8 @@
   "who": "kirara",
   "file": "lines/10_kirara.wav",
   "text": "今、いいとこなんだけど！",
-  "start": 19.96,
-  "end": 21.49,
+  "start": 21.54,
+  "end": 23.07,
   "trim10ms": [
    0,
    153
@@ -148,11 +148,11 @@
   "who": "teacher",
   "file": "lines/10b_teacher.wav",
   "text": "もう、40分です…",
-  "start": 21.58,
-  "end": 22.41,
+  "start": 23.16,
+  "end": 24.99,
   "trim10ms": [
    0,
-   83
+   183
   ]
  },
  {
@@ -160,8 +160,8 @@
   "who": "teacher",
   "file": "lines/11_teacher.wav",
   "text": "おまわりさん、助けてください…",
-  "start": 22.5,
-  "end": 24.43,
+  "start": 25.08,
+  "end": 27.01,
   "trim10ms": [
    0,
    193
@@ -172,11 +172,11 @@
   "who": "teacher",
   "file": "lines/11b_teacher.wav",
   "text": "駐車場が、空かないんです！",
-  "start": 24.52,
-  "end": 26.29,
+  "start": 27.1,
+  "end": 29.14,
   "trim10ms": [
    0,
-   177
+   204
   ]
  },
  {
@@ -184,8 +184,8 @@
   "who": "police",
   "file": "lines/12_police.wav",
   "text": "また、あなたですか",
-  "start": 26.38,
-  "end": 27.5,
+  "start": 29.23,
+  "end": 30.35,
   "trim10ms": [
    0,
    112
@@ -196,11 +196,11 @@
   "who": "kirara",
   "file": "lines/13_kirara.wav",
   "text": "は？駐車場に停めてるじゃん！",
-  "start": 27.59,
-  "end": 29.37,
+  "start": 30.44,
+  "end": 32.28,
   "trim10ms": [
    0,
-   178
+   184
   ]
  },
  {
@@ -208,8 +208,8 @@
   "who": "police",
   "file": "lines/14_police.wav",
   "text": "えっ…まあ、それは…",
-  "start": 29.46,
-  "end": 30.7,
+  "start": 32.37,
+  "end": 33.61,
   "trim10ms": [
    0,
    124
@@ -220,8 +220,8 @@
   "who": "kirara",
   "file": "lines/15_kirara.wav",
   "text": "停めろって言ったの、あんたでしょ！",
-  "start": 30.79,
-  "end": 32.36,
+  "start": 33.7,
+  "end": 35.27,
   "trim10ms": [
    0,
    157
@@ -232,8 +232,8 @@
   "who": "police",
   "file": "lines/16_police.wav",
   "text": "い、言いましたけど…",
-  "start": 32.45,
-  "end": 33.66,
+  "start": 35.36,
+  "end": 36.57,
   "trim10ms": [
    0,
    121
@@ -244,8 +244,8 @@
   "who": "kirara",
   "file": "lines/17_kirara.wav",
   "text": "停めて、何が悪いの！？",
-  "start": 33.75,
-  "end": 35.03,
+  "start": 36.66,
+  "end": 37.94,
   "trim10ms": [
    0,
    128
@@ -256,11 +256,11 @@
   "who": "kirara",
   "file": "lines/17b_kirara.wav",
   "text": "ちゃんと、ルール守ってますけど〜？",
-  "start": 35.12,
-  "end": 37.32,
+  "start": 38.03,
+  "end": 40.22,
   "trim10ms": [
    0,
-   220
+   219
   ]
  },
  {
@@ -268,8 +268,8 @@
   "who": "police",
   "file": "lines/18_police.wav",
   "text": "皆さん、停められなくて…",
-  "start": 37.41,
-  "end": 38.69,
+  "start": 40.31,
+  "end": 41.59,
   "trim10ms": [
    0,
    128
@@ -279,12 +279,12 @@
   "n": "18b",
   "who": "police",
   "file": "lines/18b_police.wav",
-  "text": "ここ、園の敷地なので…",
-  "start": 38.78,
-  "end": 39.82,
+  "text": "ここは、園の敷地なので…",
+  "start": 41.68,
+  "end": 43.62,
   "trim10ms": [
    0,
-   104
+   194
   ]
  },
  {
@@ -292,8 +292,8 @@
   "who": "kirara",
   "file": "lines/19_kirara.wav",
   "text": "じゃあ、駐車場増やしなよ！",
-  "start": 39.91,
-  "end": 41.69,
+  "start": 43.71,
+  "end": 45.49,
   "trim10ms": [
    0,
    178
@@ -304,11 +304,11 @@
   "who": "friend",
   "file": "lines/19b_friend.wav",
   "text": "そーだ、そーだ！",
-  "start": 41.78,
-  "end": 43.31,
+  "start": 45.58,
+  "end": 46.91,
   "trim10ms": [
    0,
-   153
+   133
   ]
  },
  {
@@ -316,8 +316,8 @@
   "who": "police",
   "file": "lines/20_police.wav",
   "text": "せ、先生、どうします？",
-  "start": 43.4,
-  "end": 44.71,
+  "start": 47.0,
+  "end": 48.31,
   "trim10ms": [
    0,
    131
@@ -328,8 +328,8 @@
   "who": "teacher",
   "file": "lines/21_teacher.wav",
   "text": "えっ、私ですか！？",
-  "start": 44.8,
-  "end": 45.79,
+  "start": 48.4,
+  "end": 49.39,
   "trim10ms": [
    0,
    99
@@ -340,11 +340,11 @@
   "who": "kirara",
   "file": "lines/22_kirara.wav",
   "text": "で、さっきの続きなんだけど〜",
-  "start": 45.88,
-  "end": 47.99,
+  "start": 49.48,
+  "end": 51.08,
   "trim10ms": [
    0,
-   211
+   160
   ]
  },
  {
@@ -352,11 +352,11 @@
   "who": "friend",
   "file": "lines/22b_friend.wav",
   "text": "なになに〜！？",
-  "start": 48.08,
-  "end": 49.61,
+  "start": 51.17,
+  "end": 52.08,
   "trim10ms": [
    0,
-   153
+   91
   ]
  },
  {
@@ -364,8 +364,8 @@
   "who": "mama",
   "file": "lines/23_mama.wav",
   "text": "もう、帰ってよぉぉ！",
-  "start": 49.7,
-  "end": 51.13,
+  "start": 52.17,
+  "end": 53.6,
   "trim10ms": [
    0,
    143

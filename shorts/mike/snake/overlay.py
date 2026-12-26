@@ -8,9 +8,9 @@ from cap import process, captions
 def extra(n, t, u, p):
     if n == "pump":
         if t >= SHOTS[n][0] + 0.1:
-            p.txt("VENOM IN", 398, 62, F, 9, 420, 330)
+            p.txt("VENOM IN", 1512, 58, F, 9, 330, 356)
         if t >= when(2, "less") - 0.05:
-            p.txt("PUMPED OUT", 398, 62, F, 9, 420, 770)
+            p.txt("PUMPED OUT", 1512, 58, F, 9, 330, 724)
             p.txt("less than 0.1%", 232, 118, R, 14)
             p.txt("Alberts et al., 2004 (simulated venom)", 316, 42, F, 7, 900)
     if n == "nope":
@@ -75,6 +75,7 @@ Another day,|another disaster.|And Mike always|comes home.""",
         "fine": (0, "GO, EVEN IF YOU FEEL FINE"),
         "wheel": (1, "DRIVING YOURSELF"),
     },
+    shift={"choke": -165},
     height={"hero": 0.885, "tie": 0.885, "mark": 0.88, "catch": 0.72, "hug": 0.899, "porch": 0.86},
     extra=extra,
     grade=grade,

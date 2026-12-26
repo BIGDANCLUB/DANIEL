@@ -13,6 +13,7 @@ class C:
     phrases, red, yel, caps, tags, height = [], "", "", [], {}, {}
     title, opening = ("", ""), ()
     numbers = {}
+    shift = {}  # sideways nudge of a tag, for a shot whose head sits under it
     stamps = ()  # (time, y as a share of the height): big cross over the picture for half a second
     extra = staticmethod(lambda n, t, u, pen: None)
     grade = staticmethod(lambda a, n, t, u: a)
@@ -89,9 +90,10 @@ def captions(frame, t, n, u):
         bad, s = C.tags[n]
         f = fitted(s, 59, 868)
         w = f.getlength(s) / 2 + 74
-        d.rounded_rectangle((540 - w, 93, 540 + w, 216), 35, fill=(7, 10, 15, 231), outline=(255, 255, 255, 151), width=3)
-        mark(601 - w, 155, bad, 30)
-        txt(s, 151, 59, F, 0, 868, 586)
+        x = 540 + C.shift.get(n, 0)
+        d.rounded_rectangle((x - w, 93, x + w, 216), 35, fill=(7, 10, 15, 231), outline=(255, 255, 255, 151), width=3)
+        mark(x + 61 - w, 155, bad, 30)
+        txt(s, 151, 59, F, 0, 868, x + 46)
     C.extra(n, t, u, Pen(d, txt, mark))
     for at, y in C.stamps:
         q = (t - at) / 0.5

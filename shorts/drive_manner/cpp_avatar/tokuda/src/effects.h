@@ -3,7 +3,8 @@
 namespace atelier::tokuda {
 // Transparent watercolour over the brow, with a clear aperture around each eye.
 // Both VRM and GLB can drive this with a position morph alone.
-int washTexture(string name, bool blue = false) {
+int washTexture(const string &name) {
+    bool blue = name == "Chill wash";
     bool glint = name == "Gold wash";
     png_image im{};
     im.version = PNG_IMAGE_VERSION;
@@ -39,7 +40,7 @@ void effects() {
     for (bool blue : {false, true}) {
         part(blue ? "26 / Shock tint" : "27 / Conspiracy shadow");
         string key = blue ? "pale" : "scheme";
-        poseGrid(washTexture(blue ? "Chill wash" : "Brow wash", blue), 72, 44,
+        poseGrid(washTexture(blue ? "Chill wash" : "Brow wash"), 72, 44,
                  [&](double u, double v, const string &k) {
                      double y = 160 + 160 * v, x = (2 * u - 1) * skull.w(y) * .966;
                      return Pt(facePoint(x, y) + Z * (k == key ? 3.16 : -4), white, .5 + x / 176, v);
@@ -58,7 +59,8 @@ void effects() {
         for (int ray : {0, 1})
             poseGrid(detail, 6, 36,
                      [&](double u, double v, const string &k) {
-                         double t = 2 * v - 1, rad = (.22 + 1.14 * (1 - abs(t)) + 7 * pow(1 - abs(t), 7)) * (2 * u - 1);
+                         double t = 2 * v - 1,
+                                rad = (.22 + 1.14 * (1 - abs(t)) + 7 * pow(1 - abs(t), 7)) * (2 * u - 1);
                          double x = 38.5 * s + (ray ? t * 30 : rad), y = 267 + (ray ? rad : t * 34);
                          return Pt(facePoint(x, y) + Z * (k.empty() ? -5 : 5),
                                    mix(rgb(0xffce41), white, smooth(1., .42, abs(2 * u - 1))));

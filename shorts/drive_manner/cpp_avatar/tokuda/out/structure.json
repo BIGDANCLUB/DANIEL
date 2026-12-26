@@ -2,7 +2,7 @@
   "VRMC_vrm": "1.0",
   "meta": {
     "name": "得田さん",
-    "version": "1.0",
+    "version": "1.1",
     "authors": [
       "ざまぁドライブ"
     ],
@@ -10,7 +10,7 @@
     "licenseUrl": "https://vrm.dev/licenses/1.0/",
     "avatarPermission": "onlyAuthor",
     "allowRedistribution": false,
-    "thumbnailImage": 8
+    "thumbnailImage": 10
   },
   "matchesHumanoidOf": [
     "../galmom/out/galmom_v1.vrm",
@@ -133,7 +133,7 @@
     "giEqualizationFactor": 0.95,
     "outlineWidthMode": "none"
   },
-  "vertices": 287809,
+  "vertices": 327826,
   "meshes": 29,
-  "triangles": 522302
+  "triangles": 603450
 }

@@ -4,27 +4,33 @@
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
-    "numInfos": 2,
+    "numInfos": 3,
     "numHints": 0,
     "messages": [
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1536x1024.",
+        "message": "Image has non-power-of-two dimensions: 2016x2016.",
         "severity": 2,
         "pointer": "/images/5"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 768x1024.",
+        "message": "Image has non-power-of-two dimensions: 1536x1024.",
         "severity": 2,
         "pointer": "/images/7"
+      },
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 768x1024.",
+        "severity": 2,
+        "pointer": "/images/9"
       }
     ],
     "truncated": false
   },
   "info": {
     "version": "2.0",
-    "generator": "Tokuda / C++17 v1",
+    "generator": "Tokuda / C++17 v1.1",
     "extensionsUsed": [
       "KHR_materials_unlit"
     ],
@@ -33,7 +39,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 19785408
+        "byteLength": 24131100
       },
       {
         "pointer": "/images/0",
@@ -94,7 +100,7 @@
         "image": {
           "width": 512,
           "height": 512,
-          "format": "rgb",
+          "format": "rgba",
           "primaries": "srgb",
           "transfer": "srgb",
           "bits": 8
@@ -102,6 +108,32 @@
       },
       {
         "pointer": "/images/5",
+        "mimeType": "image/png",
+        "storage": "buffer-view",
+        "image": {
+          "width": 2016,
+          "height": 2016,
+          "format": "rgb",
+          "primaries": "srgb",
+          "transfer": "srgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/6",
+        "mimeType": "image/png",
+        "storage": "buffer-view",
+        "image": {
+          "width": 512,
+          "height": 512,
+          "format": "rgb",
+          "primaries": "srgb",
+          "transfer": "srgb",
+          "bits": 8
+        }
+      },
+      {
+        "pointer": "/images/7",
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
@@ -114,7 +146,7 @@
         }
       },
       {
-        "pointer": "/images/6",
+        "pointer": "/images/8",
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
@@ -127,7 +159,7 @@
         }
       },
       {
-        "pointer": "/images/7",
+        "pointer": "/images/9",
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
@@ -141,14 +173,14 @@
       }
     ],
     "animationCount": 9,
-    "materialCount": 17,
+    "materialCount": 18,
     "hasMorphTargets": true,
     "hasSkins": true,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 68,
-    "totalVertexCount": 287809,
-    "totalTriangleCount": 522302,
+    "drawCallCount": 69,
+    "totalVertexCount": 327826,
+    "totalTriangleCount": 603450,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 6

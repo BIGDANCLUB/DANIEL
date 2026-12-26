@@ -12,6 +12,7 @@ scene.add(sun, sun.target, sky)
 const px = 1.55 / 1740
 const urls = {
   vrm: './out/tokuda_v1.vrm',
+  v1: './.tmp/v1/tokuda_v1.vrm',
   glb: './out/tokuda_v1.glb',
   car: '../../exit3d/out/mob2_compact.glb',
   minase: '../out/minase_v6.vrm',
@@ -19,7 +20,7 @@ const urls = {
   kirara: '../galmom/out/galmom_v1.vrm',
   mob: '../mobs/out/mob2_v1.vrm',
 }
-let player
+let player, previous
 const loaded = new Map()
 async function load(key) {
   if (!loaded.has(key)) {
@@ -32,6 +33,7 @@ async function load(key) {
     scene.add(model.scene)
     model.userData.vrm?.update(0)
     if (key === 'vrm') player = tokudaPlayer(model)
+    if (key === 'v1') previous = tokudaPlayer(model)
     loaded.set(key, model)
   }
   return loaded.get(key)
@@ -173,7 +175,8 @@ export async function draw({
   const model = await load(asset)
   if (eye) await load('car')
   for (const m of loaded.values()) m.scene.visible = m === model
-  if (asset === 'vrm') {
+  if (asset === 'v1') previous.seek(motion, time, face)
+  else if (asset === 'vrm') {
     player.seek(motion, time, face)
     model.scene.traverse((o) => {
       if (o.isSkinnedMesh) o.visible = true
@@ -546,6 +549,27 @@ function entries(name) {
       ),
     ]
   }
+  if (name === 'before_after') {
+    const poses = [
+      ['正面', {}],
+      ['45°', { yaw: 45 }],
+      ['90°', { yaw: 90 }],
+      ['180°', { yaw: 180 }],
+      ['typing', { face: { typing: 1 } }],
+      ['smug', { face: { smug: 1 } }],
+    ]
+    return [
+      4,
+      576,
+      576,
+      poses.flatMap(([title, opt]) =>
+        ['v1', 'vrm'].map((asset) => [
+          title + (asset === 'v1' ? '　修正前 v1' : '　修正後 v1.1'),
+          { asset, span: 364, y: 250, z: 12, ...opt },
+        ]),
+      ),
+    ]
+  }
   if (name === 'compare_cast')
     return [
       5,
@@ -554,7 +578,7 @@ function entries(name) {
       [
         ['水無瀬 v6', 'minase'],
         ['キララ v1', 'kirara'],
-        ['得田さん v1', 'vrm'],
+        ['得田さん v1.1', 'vrm'],
         ['金森 v2', 'kanamori'],
         ['モブ 2', 'mob'],
       ].map(([title, asset]) => [title, { asset, span: 2240, y: 785, pitch: 1 }]),

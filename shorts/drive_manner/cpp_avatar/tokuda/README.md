@@ -1,4 +1,4 @@
-# 第12話　得田さん v1
+# 第12話　得田さん v1.1
 
 [回転動画](out/turn.mp4)　[VRM 1.0](out/tokuda_v1.vrm)　[動き入り GLB](out/tokuda_v1.glb)　[再生コード](player.mjs)　[利用条件](LICENSES.md)
 
@@ -8,8 +8,11 @@
 
 ## 見比べる
 
+v1.1 では、ほおの赤みを目の下にうすく残し、鼻先と生え際の影を弱めました。髪は丸い房を重ね、房ごとに線と弓形のつやを入れました。後頭部は初版より約1.9 cm後ろへ広がっています。斜めから見た目、横顔の鼻とあご、typing と smug の歯、scheme_glint の光も調整しました。モデルのファイル名は初版と同じです。
+
 | 内容 | ファイル |
 | --- | --- |
+| 初版と v1.1 を同じ条件で比較 | [before_after.jpg](out/before_after.jpg)　正面・45度・90度・180度・typing・smug |
 | 全身、上半身、顔を各6秒で1周 | [turn.mp4](out/turn.mp4)　1080×1920、30 fps、18秒、音声なし |
 | 原画、モデル、50%重ね合わせ | [全身24方向](out/overlay_body.jpg)　[顔8方向](out/overlay_face.jpg) |
 | 標準表情・追加表情・効果・母音との組み合わせ | [expressions.jpg](out/expressions.jpg)　正面と38度、計84枚 |
@@ -18,7 +21,7 @@
 | モブ2の車での運転と停車中の入力 | [driving.jpg](out/driving.jpg) |
 | 水無瀬 v6、キララ、得田さん、金森 v2、モブ2 | [compare_cast.jpg](out/compare_cast.jpg) |
 
-正面は0度、90度で鼻が画面右を向きます。全身は床の位置をそろえ、顔は共通の倍率で切り出しました。3回の試写で前髪と額の間、耳、あご、首、襟、後頭部、服の幅を調整しました。斜めから見た奥の目の幅、横顔の鼻先、後頭部の房の重なりには絵との差が残ります。
+正面は0度、90度で鼻が画面右を向きます。全身は床の位置をそろえ、顔は共通の倍率で切り出しました。原画と比べると、斜めから見る奥の目は少し細く、後ろの房の並びにも違いがあります。
 
 ## three-vrm で動かす
 
@@ -106,6 +109,8 @@ player.attach('Ticket')              // 次の seek から動作の設定に戻�
 ## 再出力と検査
 
 ここで `make deps`、`make all` の順に実行します。`make model` は人物、`make check` は検査、`make views` は確認画像、`make movie` は回転動画です。試写は `node render.cjs proof`、重ね合わせは `node render.cjs overlay`、動画の画角は `node render.cjs turnproof` で .tmp に小さく出せます。
+
+修正前との比較を再出力する場合は、初版（`b4a2145`）の VRM を `.tmp/v1/tokuda_v1.vrm` に用意して `node render.cjs views before_after` を実行します。試写は `node render.cjs proof before_after` です。
 
 g++、libpng、Node.js 22、Playwright と Chromium、Python 3 と jsonschema・referencing、FFmpeg、Noto Sans CJK JP を使用します。依存パッケージは [dependencies.cjs](dependencies.cjs) の版を使い、既存の v4 / v3 キャッシュがそろっていれば再利用します。検査に使う VRM スキーマは既存のキャッシュを優先します。
 

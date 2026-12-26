@@ -28,7 +28,7 @@
     "typing": 7,
     "scheme": 8,
     "smug": 7,
-    "scheme_glint": 1,
+    "scheme_glint": 2,
     "pale_marks": 1,
     "lap": 5,
     "typeGrip": 4
@@ -71,11 +71,11 @@
   "weightError": 0.0000014570116687595558,
   "propError": 1.363489722413761e-7,
   "contact": {
-    "heightMm": 1550,
+    "heightMm": 1550.4,
     "maxHandVerticesInsidePhone": 0,
     "fingerOverlapMm": 0,
     "floorGapMm": 0.5,
-    "hairTopMm": 1419.7,
+    "hairTopMm": 1420.1,
     "wristsMm": [
       [
         -197.2,

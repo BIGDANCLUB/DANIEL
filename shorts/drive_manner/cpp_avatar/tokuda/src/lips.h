@@ -8,7 +8,7 @@ struct Lip {
 };
 const map<string, Lip> lips{
     {"", {30, 339, 6.8, .06, .72, 0, .01, .01}},     {"smug", {34, 337, 8, 14.5, .75, 7, 8.1, 6.1}},
-    {"scheme", {29, 339, 9, .11, .8, 3, .02, .02}},  {"typing", {29, 338, 1, 12.5, .22, 0, 5.8, 5.8}},
+    {"scheme", {29, 339, 9, .11, .8, 3, .02, .02}},  {"typing", {29, 338, 1, 12.5, .22, 0, 5.9, 5.9}},
     {"pale", {29, 343, -7, 32, .29, 0, 1, .1}},      {"laugh", {34, 342, 9, 55, .57, 0, 7, .1}},
     {"angry", {22, 334, -4, .09, .7, 0, .01, .01}},  {"happy", {32, 338, 8, 16, .72, 0, 5, .1}},
     {"sad", {21, 336, -5, .09, .66, 0, .01, .01}},   {"relaxed", {23, 338, 2, .07, .73, 0, .01, .01}},
@@ -33,17 +33,17 @@ void mouth() {
                 bool clench = k == "typing", grin = k == "smug";
                 // The teeth meet at the incisors, with a little step near each canine.
                 if (clench || grin) {
-                    double edge = smooth(.81, 1, abs(t));
+                    double edge = smooth(.87, .96, abs(t));
                     double step = .95 * bell(abs(t), .73, .061) - .72 * bell(abs(t), .84, .055);
                     if (clench) {
                         double flare = q * sq(t);
                         top -= 12 * flare;
                         bot += 4 * flare;
-                        a -= 2.3 * flare;
-                        b -= 2.3 * flare;
+                        a -= 3.2 * flare;
+                        b -= 3.2 * flare;
                     }
-                    a += q * (step - 5.5 * edge);
-                    b += q * (step + 4.9 * edge);
+                    a += q * (step - (clench ? 11.4 : 7.4) * edge);
+                    b += q * (step + (clench ? 10.1 : 5.5) * edge);
                 }
                 double h = pow(r, 1.69) * (clench ? .08 : grin ? .52 : 1.), depth = 1.53;
                 V c = rgb(0x854b41);
@@ -54,7 +54,7 @@ void mouth() {
                     break;
                 case 1:
                     y = top + (v - .5) * (.22 + (clench || grin ? 1.66 : 1.15) * pow(r, .32));
-                    depth += .36;
+                    depth += .36 + (clench || grin ? .34 * sq(t) : 0);
                     c = rgb(0x57302a);
                     break;
                 case 2:

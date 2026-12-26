@@ -10,9 +10,9 @@ const Profile skull{{129, 1, 21, 19},    {143, 55, 84, -62},  {176, 83, 118, -85
                     {360, 64, 126, 16},  {371, 52, 125, 33},  {381, 38, 123, 53},  {389, 23, 117, 70},
                     {392, 12, 110, 80},  {393, 0, 99, 99}};
 // A broad tip and a smooth transition from the lower lip into the chin.
-const Curve profile{{260, 132}, {272, 134}, {281, 140}, {288, 148}, {294, 151},
-                    {300, 149}, {306, 144}, {315, 138}, {322, 138.4}, {328, 139},
-                    {337, 136}, {344, 135.2}, {357, 126}, {368, 125}, {375, 124}};
+const Curve profile{{260, 132}, {272, 134},   {281, 140},   {288, 148},   {294, 151},
+                    {300, 149}, {306, 144},   {315, 138},   {322, 138.4}, {328, 139},
+                    {337, 136}, {344, 134.7}, {358, 126.6}, {368, 125},   {375, 124}};
 int complexion;
 double seam(double y) { return mix(skull.b(y), skull.f(y), .477); }
 V facePoint(double x, double y) {
@@ -20,8 +20,8 @@ V facePoint(double x, double y) {
     double z = mix(seam(y), skull.f(y), pow(max(0., 1 - pow(r, p)), 1 / p));
     double socket = smooth(212, 236, y) * smooth(297, 278, y) * smooth(0, 27, a) * smooth(76, 64, a);
     // Keep the eye plane shallow so the far iris stays visible in three-quarter views.
-    z = mix(z, 119.5 - .33 * (a - 39) - .0018 * sq(y - 260) + 4 * smooth(28, 6, a) -
-                   15.5 * smooth(49, 74, a), socket);
+    z = mix(z, 119.5 - .33 * (a - 39) - .0018 * sq(y - 260) + 4 * smooth(28, 6, a) - 15.5 * smooth(49, 74, a),
+            socket);
     z += bell(x, 0, 12.4) * (profile(y) - skull.f(y)) * smooth(260, 276, y) * smooth(318, 308, y);
     z += 2.5 * bell(a, 49, 20) * bell(y, 300, 18) * smooth(80, 65, a);
     double mouth = smooth(308, 318, y) * smooth(377, 349, y) * smooth(47, 18, a);
@@ -35,8 +35,8 @@ V blush(double x, double y) {
     c = mix(c, warm, .13 * smooth(186 + .006 * x * x, 172 + .006 * x * x, y));
     double k = y - 294, side = -1.8 + .014 * sq(k + 1);
     double width = 4.4 * smooth(-11, 3, k) * smooth(12, 3, k);
-    c = mix(c, rgb(0xb17a60), .31 * smooth(-.7, .5, side - x) * smooth(-1., .8, x + width - side) *
-                                     smooth(.0, 1.6, width));
+    c = mix(c, rgb(0xb17a60),
+            .31 * smooth(-.7, .5, side - x) * smooth(-1., .8, x + width - side) * smooth(.0, 1.6, width));
     c = mix(c, rgb(0x704438), .78 * bell(x, side, .67) * bell(k, 3, 10));
     c = mix(c, rgb(0x915849), .71 * bell(y, 300 + .34 * sq(a - 7), .55) * bell(x, 7, 1.91));
     c = mix(c, rgb(0xdc9a78), .66 * bell(x, 0, 7) * bell(y, 352, 1.8));
@@ -68,12 +68,13 @@ void face() {
         [&](double u, double v) {
             double y = height(v), a = pi * (u + .5);
             V p = {skull.w(y) * sin(a), y, mix(seam(y), skull.b(y), -cos(a))};
-            return Pt(p, mix(tanSkin, warm, smooth(116, 38, p.z) * smooth(303, 339, y) * smooth(0, 6, seam(y) - p.z)));
+            return Pt(p, mix(tanSkin, warm,
+                             smooth(116, 38, p.z) * smooth(303, 339, y) * smooth(0, 6, seam(y) - p.z)));
         },
         1, contour);
     for (auto &v : parts.back().primitives[ink].pts) {
-        if (v.bind.y == 393)
-            v.p = v.bind + Y * contour.r;
+        // Merge the two outline shells smoothly at the tip of the chin.
+        v.p = mix(v.p, v.bind + Y * contour.r, smooth(388, 393, v.bind.y));
         double fade = bell(v.bind.x, 0, 12) * bell(v.bind.y, 295, 12);
         v.p = mix(v.p, v.bind, .67 * fade);
         v.c = mix(v.c, rgb(0x794535), .65 * fade);
@@ -106,7 +107,7 @@ void skinNormals() {
         for (auto &pt : it->second.pts) {
             double x = pt.p.x / 86., v = (pt.p.y - 258) / 126.;
             // Limit the lateral tilt to avoid a patch of MToon shadow in the middle of the jaw.
-            pt.n = unit({.36 * x, .12 * v, 1.});
+            pt.n = unit({.29 * x, .08 * v - .17, 1.});
         }
     }
 }

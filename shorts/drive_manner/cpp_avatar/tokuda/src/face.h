@@ -6,35 +6,39 @@ namespace atelier::tokuda {
 // local surface used to build the cheeks.
 const Profile skull{{129, 1, 21, 19},    {143, 55, 84, -62},  {176, 83, 118, -85}, {200, 90, 133, -92},
                     {222, 90, 137, -93}, {246, 88, 135, -92}, {263, 86, 132, -83}, {293, 83, 139, -69},
-                    {310, 81, 136, -55}, {325, 79, 133, -36}, {336, 77, 137, -17}, {348, 72, 136, 0},
-                    {360, 64, 129, 16},  {371, 51, 128, 33},  {381, 36, 127, 53},  {389, 22, 123, 70},
-                    {392, 12, 115, 80},  {393, 1, 103, 99}};
+                    {310, 81, 136, -55}, {325, 79, 133, -36}, {336, 77, 131, -17}, {348, 72, 128.5, 0},
+                    {360, 64, 126, 16},  {371, 52, 125, 33},  {381, 38, 123, 53},  {389, 23, 117, 70},
+                    {392, 12, 110, 80},  {393, 0, 99, 99}};
+// A broad tip and a smooth transition from the lower lip into the chin.
+const Curve profile{{260, 132}, {272, 134}, {281, 140}, {288, 148}, {294, 151},
+                    {300, 149}, {306, 144}, {315, 138}, {322, 138.4}, {328, 139},
+                    {337, 136}, {344, 135.2}, {357, 126}, {368, 125}, {375, 124}};
 int complexion;
 double seam(double y) { return mix(skull.b(y), skull.f(y), .477); }
 V facePoint(double x, double y) {
-    double a = abs(x), r = a / skull.w(y), p = mix(2.28, 1.87, smooth(327, 385, y));
+    double a = abs(x), r = a / max(1e-6, skull.w(y)), p = mix(2.28, 1.87, smooth(327, 385, y));
     double z = mix(seam(y), skull.f(y), pow(max(0., 1 - pow(r, p)), 1 / p));
-    double socket = smooth(212, 236, y) * smooth(297, 278, y) * smooth(6, 18, a) * smooth(76, 64, a);
-    z = mix(z, 119. - .51 * (a - 39) - .0018 * sq(y - 260) + 2.7 * smooth(23, 11, a) - 11 * smooth(55, 69, a),
-            socket);
-    z += bell(x, 0, 9) * (10.3 * bell(y, 294, 9) + 6 * bell(y, 287, 16)) -
-         1.7 * bell(x, 0, 10) * bell(y, 311, 5);
-    z += 3.2 * bell(a, 49, 20) * bell(y, 300, 18);
-    z = mix(z, 138. - .14 * (y - 337) - .009 * sq(y - 337) - .009 * sq(x),
-            smooth(308, 320, y) * smooth(379, 357, y) * smooth(53, 34, a));
+    double socket = smooth(212, 236, y) * smooth(297, 278, y) * smooth(0, 27, a) * smooth(76, 64, a);
+    // Keep the eye plane shallow so the far iris stays visible in three-quarter views.
+    z = mix(z, 119.5 - .33 * (a - 39) - .0018 * sq(y - 260) + 4 * smooth(28, 6, a) -
+                   15.5 * smooth(49, 74, a), socket);
+    z += bell(x, 0, 12.4) * (profile(y) - skull.f(y)) * smooth(260, 276, y) * smooth(318, 308, y);
+    z += 2.5 * bell(a, 49, 20) * bell(y, 300, 18) * smooth(80, 65, a);
+    double mouth = smooth(308, 318, y) * smooth(377, 349, y) * smooth(47, 18, a);
+    z = mix(z, profile(y) - .012 * sq(x), mouth);
     return {x, y, z};
 }
 Pt faceUV(V p) { return Pt(p, white, .5 + p.x / 192., (p.y - 160) / 240.); }
 V blush(double x, double y) {
     double a = abs(x);
-    V c = mix(tanSkin, rgb(0xf49b83), .20 * bell(a, 54, 23) * bell(y, 289, 11));
-    c = mix(c, warm, .39 * smooth(.89, 1, a / skull.w(y)));
-    c = mix(c, warm, .56 * smooth(198 + .006 * x * x, 184 + .006 * x * x, y));
-    double k = y - 294, side = -1.8 + .014 * sq(k + 1), width = 6.4 * smooth(-11, 3, k) * smooth(12, 3, k);
-    c = mix(c, rgb(0xd99574),
-            smooth(-.32, .2, side - x) * smooth(-.5, .4, x + width - side) * smooth(.0, 1.2, width));
-    c = mix(c, rgb(0x7c4639), smooth(1.2, .6, oval(x - .46 * (k - 7), y, -.2, 301, .65, 3.61)));
-    c = mix(c, rgb(0x915849), .77 * bell(y, 300 + .34 * sq(a - 7), .51) * bell(x, 7, 1.91));
+    V c = mix(tanSkin, rgb(0xf49b83), .095 * bell(a, 51, 18) * bell(y, 284, 7.5));
+    c = mix(c, warm, .13 * smooth(186 + .006 * x * x, 172 + .006 * x * x, y));
+    double k = y - 294, side = -1.8 + .014 * sq(k + 1);
+    double width = 4.4 * smooth(-11, 3, k) * smooth(12, 3, k);
+    c = mix(c, rgb(0xb17a60), .31 * smooth(-.7, .5, side - x) * smooth(-1., .8, x + width - side) *
+                                     smooth(.0, 1.6, width));
+    c = mix(c, rgb(0x704438), .78 * bell(x, side, .67) * bell(k, 3, 10));
+    c = mix(c, rgb(0x915849), .71 * bell(y, 300 + .34 * sq(a - 7), .55) * bell(x, 7, 1.91));
     c = mix(c, rgb(0xdc9a78), .66 * bell(x, 0, 7) * bell(y, 352, 1.8));
     return c;
 }
@@ -52,7 +56,7 @@ void face() {
     };
     Line contour(1.16, 0x48221a);
     grid(
-        complexion, 112, 86,
+        complexion, 144, 124,
         [&](double u, double v) {
             double y = height(v), a = (u - .5) * pi;
             a -= .209 * sin(2 * a);
@@ -60,17 +64,19 @@ void face() {
         },
         1, contour);
     grid(
-        skin, 36, 86,
+        skin, 36, 124,
         [&](double u, double v) {
             double y = height(v), a = pi * (u + .5);
             V p = {skull.w(y) * sin(a), y, mix(seam(y), skull.b(y), -cos(a))};
-            return Pt(p, mix(tanSkin, warm, smooth(104, 31, p.z) * smooth(294, 334, y)));
+            return Pt(p, mix(tanSkin, warm, smooth(116, 38, p.z) * smooth(303, 339, y) * smooth(0, 6, seam(y) - p.z)));
         },
         1, contour);
     for (auto &v : parts.back().primitives[ink].pts) {
+        if (v.bind.y == 393)
+            v.p = v.bind + Y * contour.r;
         double fade = bell(v.bind.x, 0, 12) * bell(v.bind.y, 295, 12);
         v.p = mix(v.p, v.bind, .67 * fade);
-        v.c = mix(v.c, rgb(0xb56039), .8 * fade);
+        v.c = mix(v.c, rgb(0x794535), .65 * fade);
     }
     int jaw = paint("Tokuda | jaw outline");
     grid(jaw, 38, 16, [](double u, double v) {
@@ -93,15 +99,14 @@ void face() {
     }
 }
 void skinNormals() {
-    V day = unit({.71, -1.107, -.71});
     for (auto &part : parts) {
         auto it = part.primitives.find(complexion);
         if (it == part.primitives.end())
             continue;
         for (auto &pt : it->second.pts) {
             double x = pt.p.x / 86., v = (pt.p.y - 258) / 126.;
-            pt.n = unit({.62 * x, .17 * v, sqrt(max(.065, 1 - x * x - v * v)) + .56});
-            pt.c = mix(white, rgb(0xfff7f5), smooth(-.711, -.742, dot(pt.n, day)) * smooth(273, 315, pt.p.y));
+            // Limit the lateral tilt to avoid a patch of MToon shadow in the middle of the jaw.
+            pt.n = unit({.36 * x, .12 * v, 1.});
         }
     }
 }

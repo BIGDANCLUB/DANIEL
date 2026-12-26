@@ -10,7 +10,7 @@ const doc = read('.tmp/geometry.json')
 const chunks = [fs.readFileSync('.tmp/geometry.bin')]
 doc.scene = 0
 doc.skins[0].name = doc.scenes[0].name = 'Tokuda'
-doc.asset = { version: '2.0', generator: 'Tokuda / C++17 v1' }
+doc.asset = { version: '2.0', generator: 'Tokuda / C++17 v1.1' }
 doc.extensionsUsed = ['KHR_materials_unlit']
 doc.textures = doc.images.map((_, source) => ({ source, sampler: 0 }))
 doc.samplers = [{ wrapS: 33071, wrapT: 33071, magFilter: 9729, minFilter: 9987 }]
@@ -107,7 +107,7 @@ if (vrm) {
   const humanBones = Object.fromEntries(doc.skins[0].joints.map((node) => [doc.nodes[node].name, { node }]))
   const meta = {
     name: '得田さん',
-    version: '1.0',
+    version: '1.1',
     authors: ['ざまぁドライブ'],
     commercialUsage: 'personalProfit',
     licenseUrl: 'https://vrm.dev/licenses/1.0/',

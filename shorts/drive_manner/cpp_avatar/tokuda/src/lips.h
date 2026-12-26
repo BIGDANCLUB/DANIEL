@@ -7,8 +7,8 @@ struct Lip {
     double width, y, rise, gap, round, tilt, teeth, lower;
 };
 const map<string, Lip> lips{
-    {"", {30, 339, 6.8, .06, .72, 0, .01, .01}},     {"smug", {34, 337, 8, 12, .81, 7, 7.2, 4.2}},
-    {"scheme", {29, 339, 9, .11, .8, 3, .02, .02}},  {"typing", {28, 339, -2, 13, .34, 0, 6, 6}},
+    {"", {30, 339, 6.8, .06, .72, 0, .01, .01}},     {"smug", {34, 337, 8, 14.5, .75, 7, 8.1, 6.1}},
+    {"scheme", {29, 339, 9, .11, .8, 3, .02, .02}},  {"typing", {29, 338, 1, 12.5, .22, 0, 5.8, 5.8}},
     {"pale", {29, 343, -7, 32, .29, 0, 1, .1}},      {"laugh", {34, 342, 9, 55, .57, 0, 7, .1}},
     {"angry", {22, 334, -4, .09, .7, 0, .01, .01}},  {"happy", {32, 338, 8, 16, .72, 0, 5, .1}},
     {"sad", {21, 336, -5, .09, .66, 0, .01, .01}},   {"relaxed", {23, 338, 2, .07, .73, 0, .01, .01}},
@@ -30,7 +30,22 @@ void mouth() {
                 double x = f.width * t, y = f.y - f.rise * t * t - f.tilt * t;
                 double top = y - .46 * f.gap * q, bot = top + f.gap * q, a = top + f.teeth * q,
                        b = bot - f.lower * q;
-                double h = pow(r, 1.69), depth = 1.53;
+                bool clench = k == "typing", grin = k == "smug";
+                // The teeth meet at the incisors, with a little step near each canine.
+                if (clench || grin) {
+                    double edge = smooth(.81, 1, abs(t));
+                    double step = .95 * bell(abs(t), .73, .061) - .72 * bell(abs(t), .84, .055);
+                    if (clench) {
+                        double flare = q * sq(t);
+                        top -= 12 * flare;
+                        bot += 4 * flare;
+                        a -= 2.3 * flare;
+                        b -= 2.3 * flare;
+                    }
+                    a += q * (step - 5.5 * edge);
+                    b += q * (step + 4.9 * edge);
+                }
+                double h = pow(r, 1.69) * (clench ? .08 : grin ? .52 : 1.), depth = 1.53;
                 V c = rgb(0x854b41);
                 switch (band) {
                 case 0:
@@ -38,13 +53,13 @@ void mouth() {
                     c = rgb(0xe58f7f);
                     break;
                 case 1:
-                    y = top + (v - .5) * (.22 + 1.15 * pow(r, .32));
+                    y = top + (v - .5) * (.22 + (clench || grin ? 1.66 : 1.15) * pow(r, .32));
                     depth += .36;
-                    c = rgb(0x673933);
+                    c = rgb(0x57302a);
                     break;
                 case 2:
                     y = mix(top, a, v);
-                    c = mix(rgb(0xe6dddb), white, v);
+                    c = mix(rgb(0xf8f5f1), white, v);
                     break;
                 case 3:
                     y = mix(a, b, v);
@@ -52,19 +67,20 @@ void mouth() {
                     break;
                 case 4:
                     y = mix(b, bot, v);
-                    c = mix(white, rgb(0xe3d3ce), v);
+                    c = mix(white, rgb(0xf6f2eb), v);
                     break;
                 case 5:
                     y = bot + v * h * 6.3;
                     c = mix(rgb(0xe98b7c), rgb(0xf6afa0), v);
                     break;
                 case 6:
-                    y = bot + (v - .5) * (.13 + .63 * pow(r, .28));
+                    y = bot + (v - .5) * (.13 + (clench || grin ? 1.45 : .63) * pow(r, .28));
+                    c = rgb(0x623831);
                     depth += .35;
                     break;
                 case 7:
                     y = mix(mix(a, b, .40 + .59 * sq(t)), b, v);
-                    depth += .21;
+                    depth += clench || grin ? -.8 : .21;
                     c = mix(rgb(0xc47470), rgb(0xe99789), v);
                     break;
                 }

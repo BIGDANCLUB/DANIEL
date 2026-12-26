@@ -83,7 +83,7 @@ struct Eye {
         grid(
             detail, 46, 16,
             [&](double t, double v) {
-                double wide = 1;
+                double wide = smooth(0, .14, min(t, 1 - t));
                 double y = mix(lid(true, t, "") - 17.6 * wide, lid(false, t, "") + 13. * wide, v);
                 V c = mix(rgb(0xfffdf9), rgb(0xffdbcd), pow(abs(2 * t - 1), 6) * .82);
                 return Pt(place(x(t), y, .41), c);
@@ -109,7 +109,7 @@ struct Eye {
                                 : k == "scheme"  ? .69
                                 : k == "angry"   ? .91
                                                  : 1.;
-                     double a = 38.7 + 9.17 * h * f + dx * s, y = 263.4 + 10.75 * g * f + dy;
+                     double a = 38.7 + 9.68 * h * f + dx * s, y = 263.4 + 10.75 * g * f + dy;
                      return Pt(place(a, y, 1.035 + .075 * (1 - r * r)), white, .5 + .5 * s * h, .5 + .5 * g);
                  },
                  -s,
@@ -124,7 +124,9 @@ struct Eye {
                     // Overlap the hidden lower lid so a blink can close a surprised eye.
                     double cover = (!top && (k == blink || k == "laugh")) ? 15.5 * pow(sin(pi * t), .56) : 0;
                     double y = mix(top ? 224. : 298., lid(top, t, k) - cover, v);
-                    return faceUV(place(x(t), y, (top ? 1.72 : 1.48) - .55 * smooth(.38, 0, v)));
+                    // At grazing angles the cover also needs to extend past the side of the white.
+                    double margin = (2 * t - 1) * 3.1 * (1 - v);
+                    return faceUV(place(x(t) + margin, y, (top ? 1.72 : 1.48) - .55 * smooth(.38, 0, v)));
                 },
                 top ? s : -s, keys);
         }

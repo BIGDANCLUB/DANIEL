@@ -3,7 +3,8 @@
 namespace atelier::tokuda {
 // Transparent watercolour over the brow, with a clear aperture around each eye.
 // Both VRM and GLB can drive this with a position morph alone.
-int wash(bool blue) {
+int washTexture(string name, bool blue = false) {
+    bool glint = name == "Gold wash";
     png_image im{};
     im.version = PNG_IMAGE_VERSION;
     im.width = 512;
@@ -17,6 +18,11 @@ int wash(bool blue) {
             double opacity = smooth(blue ? 315 : 295, 211, y) * .72 * smooth(86, 72, a);
             if (blue)
                 opacity *= smooth(.76, 1.39, oval(a, y, 41, 263, 18, 15));
+            if (glint) {
+                double r = hypot(i - 255.5, j - 255.5) / 256.;
+                c = rgb(0xffbb20);
+                opacity = .84 * bell(r, 0, .47) * smooth(1, .86, r);
+            }
             for (double v : {c.x, c.y, c.z, opacity * 255})
                 data.push_back(round(v));
         }
@@ -25,7 +31,6 @@ int wash(bool blue) {
     vector<uint8_t> png(size);
     if (!png_image_write_to_memory(&im, png.data(), &size, 0, data.data(), 0, nullptr))
         throw runtime_error(im.message);
-    string name = blue ? "Chill wash" : "Brow wash";
     imgs.emplace_back(name, move(png));
     materials.push_back({name, int(imgs.size()) - 1, false});
     return materials.size() - 1;
@@ -34,7 +39,7 @@ void effects() {
     for (bool blue : {false, true}) {
         part(blue ? "26 / Shock tint" : "27 / Conspiracy shadow");
         string key = blue ? "pale" : "scheme";
-        poseGrid(wash(blue), 72, 44,
+        poseGrid(washTexture(blue ? "Chill wash" : "Brow wash", blue), 72, 44,
                  [&](double u, double v, const string &k) {
                      double y = 160 + 160 * v, x = (2 * u - 1) * skull.w(y) * .966;
                      return Pt(facePoint(x, y) + Z * (k == key ? 3.16 : -4), white, .5 + x / 176, v);
@@ -42,14 +47,21 @@ void effects() {
                  1, {key});
     }
     part("28 / Glints");
+    int halo = washTexture("Gold wash");
     for (int s : {-1, 1}) {
+        poseGrid(halo, 20, 16,
+                 [&](double u, double v, const string &k) {
+                     double x = 38.5 * s + (u - .5) * 48, y = 267 + (v - .5) * 44;
+                     return Pt(facePoint(x, y) + Z * (k.empty() ? -6 : 4.2), white, u, v);
+                 },
+                 1, {"scheme_glint"});
         for (int ray : {0, 1})
             poseGrid(detail, 6, 36,
                      [&](double u, double v, const string &k) {
-                         double t = 2 * v - 1, rad = (.25 + 4 * pow(1 - abs(t), 6)) * (2 * u - 1);
-                         double x = 38.5 * s + (ray ? t * 23 : rad), y = 267 + (ray ? rad : t * 26);
+                         double t = 2 * v - 1, rad = (.22 + 1.14 * (1 - abs(t)) + 7 * pow(1 - abs(t), 7)) * (2 * u - 1);
+                         double x = 38.5 * s + (ray ? t * 30 : rad), y = 267 + (ray ? rad : t * 34);
                          return Pt(facePoint(x, y) + Z * (k.empty() ? -5 : 5),
-                                   mix(rgb(0xffca39), white, 1 - abs(2 * u - 1)));
+                                   mix(rgb(0xffce41), white, smooth(1., .42, abs(2 * u - 1))));
                      },
                      ray ? -1 : 1, {"scheme_glint"});
     }

@@ -1,4 +1,4 @@
-# ニュース解説 #3「ペプシの戦闘機」（横動画・5分1秒）：リンク・タイトル・説明文
+# ニュース解説 #3「ペプシの戦闘機」（横動画・5分0秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_03_pepsi.mp4
 - サムネ：thumbs/news_03_thumb_final.png（12/25 ユーザー決定：案2。「97%引きじゃねえか！！」）
 - 12/25 ユーザー決定：先に出ている動画があるが、ペプシも出す

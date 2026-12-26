@@ -1,4 +1,4 @@
-# ニュース解説 #2「フーバーの無料航空券」（横動画・5分12秒）：リンク・タイトル・説明文
+# ニュース解説 #2「フーバーの無料航空券」（横動画・5分11秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_02_hoover.mp4
 - サムネ：thumbs/news_02_thumb_final.png（12/25 ユーザー決定：案2。「おまけが掃除機じゃねえか！！」）
 - かぶり：日本語の猫ミームは33秒のショート1本だけ（research/news_overlap_20261225.md）

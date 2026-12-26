@@ -9,7 +9,7 @@
     "messages": [
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 2016x2016.",
+        "message": "Image has non-power-of-two dimensions: 2016x1584.",
         "severity": 2,
         "pointer": "/images/5"
       },
@@ -39,7 +39,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 24131100
+        "byteLength": 23839552
       },
       {
         "pointer": "/images/0",
@@ -112,7 +112,7 @@
         "storage": "buffer-view",
         "image": {
           "width": 2016,
-          "height": 2016,
+          "height": 1584,
           "format": "rgb",
           "primaries": "srgb",
           "transfer": "srgb",
@@ -179,8 +179,8 @@
     "hasTextures": true,
     "hasDefaultScene": true,
     "drawCallCount": 69,
-    "totalVertexCount": 327826,
-    "totalTriangleCount": 603450,
+    "totalVertexCount": 325228,
+    "totalTriangleCount": 605498,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 6

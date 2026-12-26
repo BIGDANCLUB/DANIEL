@@ -93,15 +93,180 @@ void wave(vector<V> path, vector<double> radii, double depth, double tone = 1, d
         1, curlInk, true);
 }
 
+// Azimuth from the back, polar angle from the crown, in degrees.
+V direction(double a, double t) {
+    a *= pi / 180;
+    t *= pi / 180;
+    return {-sin(a) * sin(t), -cos(t), -cos(a) * sin(t)};
+}
+
+// One continuous surface under the swept fringe. Blend the swells before
+// making the outline, so the outline cannot divide the hair into scales.
+V crown(V n) {
+    struct Swell {
+        V axis;
+        double rise, width;
+        Swell(double a, double t, double h, double w) : axis(direction(a, t)), rise(h), width(w) {}
+    };
+    static const Swell swells[] = {
+        {-58, 14, 21, 46},  {115, 18, 22, 48},  {18, 32, 23, 48},    {-46, 43, 18, 42},
+        {-86, 50, 18, 43},  {-127, 50, 22, 51}, {55, 44, 21, 51},    {93, 53, 17, 45},
+        {132, 48, 22, 52},  {-2, 67, 20, 42},   {24, 72, 10, 48},    {-61, 74, 15, 37},
+        {58, 79, 12, 40},   {-99, 78, 17, 42},  {103, 78, 16, 45},   {-121, 74, 33, 54},
+        {122, 73, 34, 56},  {1, 98, 24, 44},    {40, 100, 16, 42},   {-32, 90, 15, 39},
+        {-74, 99, 24, 42},  {79, 98, 24, 44},   {-98, 111, 15, 36},  {107, 107, 19, 40},
+        {-4, 126, 24, 44},  {26, 123, 16, 38},  {-41, 119, 20, 43},  {57, 124, 21, 39},
+        {-77, 125, 22, 43}, {107, 128, 18, 40}, {-112, 128, 18, 42}, {8, 149, 19, 39},
+        {-52, 149, 21, 35}, {61, 151, 17, 36},  {-130, 152, 18, 39}, {132, 151, 18, 38},
+        {-4, 176, 16, 33}};
+    // Soften the valleys across the middle. Keep the rounded crests
+    // at the top, the nape and the transition into the temple waves.
+    double middle = smooth(.87, .57, abs(n.y)) * smooth(.54, .22, n.z);
+    double h = 0;
+    double k = 7 + 12 * middle;
+    for (const auto &b : swells) {
+        V d = (n - b.axis) * ((129 - 12 * middle) / b.width);
+        double f = b.rise * (1 - dot(d, d));
+        h = max(h, f) + .25 * k * sq(max(0., 1 - abs(h - f) / k));
+    }
+    // Carry three distinct arcs into the profile at the back of the head.
+    double back = smooth(-.72, -.95, n.z);
+    h -= back * (3 * bell(n.y, -.14, .12) + 3.6 * bell(n.y, .38, .12));
+    double y = 239 + (128 + h) * n.y;
+    double taper = smooth(255, 365, y);
+    double z = -31 - .16 * (y - 239);
+    return {(130 + h - 11 * taper) * n.x, y,
+            z + (105 + h) * n.z + smooth(0, .85, n.z) * (29 - 61 * smooth(203, 324, y))};
+}
+
+// The crown occupies the top of the atlas, above two rows of fringe tiles.
+constexpr int tile = 288, pad = 6, cols = 7;
+constexpr int capWidth = cols * tile, capHeight = capWidth / 2, border = 8,
+              atlasHeight = capHeight + 2 * tile;
+void crownMesh() {
+    grid(
+        hair, 256, 128,
+        [&](double u, double v) {
+            V p = crown(direction(u * 360 - 180, .001 + v * 179.998));
+            return Pt(p, white, (border + u * (capWidth - 2 * border)) / capWidth,
+                      (border + v * (capHeight - 2 * border)) / atlasHeight);
+        },
+        1, curlInk, true);
+    for (auto &v : parts.back().primitives[hair].pts) {
+        double light = -v.n.y - .21 * v.n.x;
+        v.c *=
+            1 - .082 * smooth(.26, -.28, light) - .10 * smooth(.97, .78, light) * smooth(145, 111, v.p.y);
+    }
+}
+
+void crownPaint(Bitmap &map) {
+    for (int j = 0; j < capHeight; ++j) {
+        double t = 180. * sat((j + .5 - border) / (capHeight - 2 * border));
+        for (int i = 0; i < map.w; ++i) {
+            double a = 360. * sat((i + .5 - border) / (capWidth - 2 * border)) - 180;
+            V p = crown(direction(a, t));
+            V c = mix(rgb(0x3e2b25), rgb(0x5c4039), smooth(343, 211, p.y));
+            c = mix(c, rgb(0x79584c), smooth(134, 104, p.y) * smooth(44, 20, t));
+            map.set(i, j, c);
+        }
+    }
+    // A tapered brush on the unwrapped surface. The third coordinate is
+    // half the stroke width. The short arcs never encircle a whole swell.
+    auto brush = [&](vector<V> path, unsigned color) {
+        int steps = 120 * (path.size() - 1);
+        for (int k = 0; k <= steps; ++k) {
+            V p = spline(path, double(k) / steps);
+            double x = border + (180 + p.x) * (capWidth - 2 * border) / 360.;
+            double y = border + p.y * (capHeight - 2 * border) / 180.;
+            double r = max(0., p.z) * (capWidth - 2 * border) / 360.;
+            for (int j = max(0, int(ceil(y - r))); j <= y + r && j < capHeight; ++j)
+                for (int i = max(0, int(ceil(x - r))); i <= x + r && i < map.w; ++i)
+                    if (sq(i - x) + sq(j - y) <= sq(r))
+                        map.set(i, j, rgb(color));
+        }
+    };
+    auto curve = [&](vector<V> path) {
+        brush(path, 0x3b2824);
+        for (auto &p : path) {
+            p.y += p.z * .65;
+            p.z = min(.35, p.z * .14);
+        }
+        brush(path, 0x2c1b18);
+    };
+    // The main swirl falls diagonally from the part.
+    curve({{-36, 42, 0}, {-19, 32, 1.3}, {0, 32, 1.6}, {14, 37, 0}});
+    curve({{-12, 48, 0}, {-17, 59, 1.7}, {-13, 70, 2.9}, {-4, 76, 2.6}, {6, 79, 0}});
+    curve({{23, 43, 0}, {18, 56, 2}, {8, 62, 4.7}, {0, 66, 4.3}, {-4, 74, 0}});
+    curve({{-34, 62, 0}, {-35, 74, 1.7}, {-29, 85, 3.9}, {-16, 91, 0}});
+    curve({{-23, 71, 0}, {-21, 83, 1.6}, {-10, 94, 4.7}, {1, 97, 4.8}, {13, 91, 3.1}, {19, 82, 0}});
+    curve({{33, 50, 0}, {39, 63, 1.4}, {35, 76, 3.5}, {26, 82, 3.9}, {17, 86, 0}});
+    brush({{-45, 85, 0}, {-39, 98, 2.2}, {-32, 104, 2.6}, {-24, 108, 0}}, 0x66453c);
+    curve({{-47, 100, 0}, {-39, 110, 2.4}, {-29, 113, 3.3}, {-17, 113, 0}});
+    curve({{-24, 99, 0}, {-18, 114, 1.7}, {-4, 124, 4.2}, {14, 124, 3.5}, {29, 115, 0}});
+    curve({{48, 102, 0}, {44, 111, 1.3}, {36, 117, 2.2}, {25, 119, 0}});
+    curve({{-43, 123, 0}, {-31, 131, 1.3}, {-13, 132, 0}});
+    curve({{-29, 143, 0}, {-15, 151, 1.3}, {8, 153, 1.2}, {25, 147, 0}});
+    // The strokes follow the turn above the ear and break up at the nape.
+    for (double d : {-1., 1.}) {
+        curve({{66 * d, 34, 0}, {54 * d, 45, 1.4}, {52 * d, 57, 0}});
+        curve({{94 * d, 55, 0}, {84 * d, 68, 1.3}, {84 * d, 80, 2.8}, {91 * d, 88, 3.1}, {101 * d, 91, 0}});
+        curve({{77 * d, 74, 0}, {76 * d, 85, 1.8}, {82 * d, 91, 2.5}, {91 * d, 92, 0}});
+        curve({{112 * d, 53, 0},
+               {101 * d, 66, 1.5},
+               {99 * d, 78, 3.8},
+               {107 * d, 86, 5.1},
+               {119 * d, 87, 3},
+               {132 * d, 80, 0}});
+        curve({{120 * d, 53, 0},
+               {114 * d, 63, 1.2},
+               {117 * d, 71, 2.8},
+               {125 * d, 74, 3.8},
+               {138 * d, 72, 0}});
+        curve({{105 * d, 91, 0},
+               {96 * d, 102, 1.7},
+               {97 * d, 112, 3.3},
+               {105 * d, 118, 1.9},
+               {111 * d, 118, 0}});
+        curve(
+            {{60 * d, 73, 0}, {62 * d, 85, 1.1}, {57 * d, 96, 3.1}, {48 * d, 102, 3.8}, {39 * d, 105, 0}});
+        curve({{73 * d, 88, 0},
+               {67 * d, 102, 1.3},
+               {67 * d, 113, 2.9},
+               {75 * d, 119, 3.4},
+               {84 * d, 119, 0}});
+        curve({{85 * d, 103, 0},
+               {83 * d, 116, 1.6},
+               {89 * d, 126, 3.4},
+               {103 * d, 129, 3.2},
+               {113 * d, 123, 0}});
+        curve({{32 * d, 116, 0}, {36 * d, 128, 1}, {51 * d, 135, 1.5}, {67 * d, 133, 0}});
+        curve({{80 * d, 132, 0}, {96 * d, 142, 1.6}, {118 * d, 143, 1.5}, {131 * d, 137, 0}});
+        brush({{117 * d, 45, 0}, {105 * d, 53, 3.7}, {95 * d, 58, 4.1}, {86 * d, 67, 0}}, 0x835d50);
+        brush({{102 * d, 54, 0}, {98 * d, 51, 2.1}, {103 * d, 46, 0}}, 0x835d50);
+        brush({{84 * d, 53, 0}, {76 * d, 62, 3.8}, {65 * d, 73, 0}}, 0x7e574a);
+        brush({{104 * d, 68, 0}, {107 * d, 76, 2.2}, {115 * d, 79, 2.3}, {122 * d, 79, 0}}, 0x7b574a);
+        brush({{54 * d, 78, 0}, {51 * d, 87, 3.1}, {45 * d, 93, 2.8}, {37 * d, 96, 0}}, 0x704c41);
+        brush({{81 * d, 96, 0}, {76 * d, 104, 1.8}, {76 * d, 111, 0}}, 0x644338);
+    }
+    brush({{-31, 64, 0}, {-18, 52, 3.4}, {-2, 47, 4.4}, {11, 44, 3.1}, {17, 38, 0}}, 0x805b4f);
+    brush({{-22, 56, 0}, {-19, 47, 3.1}, {-11, 40, 0}}, 0x805b4f);
+    brush({{-19, 70, 0}, {-14, 80, 2.5}, {-6, 85, 2.6}, {4, 85, 0}}, 0x795548);
+    brush({{1, 115, 0}, {13, 112, 2.7}, {23, 105, 3.2}, {32, 94, 0}}, 0x644339);
+    brush({{8, 78, 0}, {22, 70, 3.4}, {27, 57, 0}}, 0x7d584c);
+}
+
 // Bake the chestnut shading and specular arcs into one atlas. No floating
 // highlight geometry, and the curves stay on the same locks from every angle.
 void chestnut() {
-    constexpr int tile = 288, pad = 6, cols = 7;
-    Bitmap map(tile * cols, tile * ((locks.size() + cols - 1) / cols));
-    int index = 0;
+    Bitmap map(capWidth, atlasHeight);
+    crownPaint(map);
+    int slot = 0;
     for (const auto &lock : locks) {
+        // Keep the original brush variations on the forelock.
+        static constexpr array<int, 11> seeds{24, 30, 32, 38, 40, 41, 42, 43, 44, 45, 46};
+        int index = seeds.at(slot);
         auto &pts = parts[lock.part].primitives[hair].pts;
-        int x0 = index % cols * tile, y0 = index / cols * tile;
+        int x0 = slot % cols * tile, y0 = capHeight + slot / cols * tile;
         int row = lock.nu + 1;
         vector<double> distances(row * (lock.nv + 1), 99.);
         for (size_t i = 0; i < distances.size(); i++) {
@@ -122,7 +287,8 @@ void chestnut() {
                 double gap = mix(mix(p[0], p[1], f), mix(p[row], p[row + 1], f), g);
                 double x = lock.wave ? v * 2 - 1 : -cos(v * pi), a = (u - .5) * tau;
                 double spread = .67 + .39 * rnd(index + 13);
-                double arch = a + (.4 * rnd(index + 3) - .2) * x + (lock.bend > 0 ? -spread : spread) * sq(x);
+                double arch =
+                    a + (.4 * rnd(index + 3) - .2) * x + (lock.bend > 0 ? -spread : spread) * sq(x);
                 double light = cos(a + .47) * sqrt(1 - x * x);
                 V c = mix(rgb(0x362521), rgb(0x5a3e36), smooth(.07, .21, light));
                 c = mix(c, rgb(0x65473e), .7 * smooth(.65, 1, light));
@@ -138,17 +304,20 @@ void chestnut() {
                     double side = a + 1.82 * sq(x + .12);
                     shine = max(shine, smooth(1., .68, sq((x + .12) / .365) + sq((side + 1.14) / .103)));
                     shine =
-                        max(shine,
-                            smooth(1., .68, sq((x + .46) / .31) + sq((a - 1.04 + 2.6 * sq(x + .51)) / .11)));
+                        max(shine, smooth(1., .68,
+                                          sq((x + .46) / .31) + sq((a - 1.04 + 2.6 * sq(x + .51)) / .11)));
                 }
                 c = mix(c, rgb(0x896355), shine * smooth(2, 12, gap));
                 c = mix(c, rgb(0x291917), .88 * arc(.65, .0, .83, .049));
                 c = mix(c, rgb(0x3d2a24), smooth(.78, 1, abs(x)));
                 c = mix(c, rgb(0x30201c), .27 * smooth(7, 1, gap));
                 c = mix(c, rgb(0x271a18), smooth(1.13, .31, gap));
+                // Fade the two side returns into the temples.
+                if (slot == 4 || slot == 5)
+                    c = mix(c, rgb(0x543932), .83 * smooth(.19, .58, v) * smooth(.37, 1.05, a));
                 map.set(i + x0, j + y0, c);
             }
-        ++index;
+        ++slot;
     }
     // The foundation uses the dark corner of the atlas between locks.
     imgs.emplace_back("Chestnut curls", map.png());
@@ -162,43 +331,19 @@ void perm() {
         [](double u, double v) {
             double a = u * tau, b = cos(a), end = 2.81 - 1.76 * smooth(-.23, .75, b);
             double t = mix(.001, end, v);
-            V p = {100 * sin(t) * sin(a), 237 - 124 * cos(t), -8 + 142 * sin(t) * b};
-            return Pt(p, white, 0, 0);
+            V p = {100 * sin(t) * sin(a), 237 - 124 * cos(t), -8 + (b < 0 ? 103 : 142) * sin(t) * b};
+            p.x *= 1 - .35 * smooth(254, 297, p.y);
+            return Pt(p, white, 0, double(capHeight + pad) / atlasHeight);
         },
         1, outline, true);
 
     part("05 / Nape and crown");
-    // Small curls at the neckline, stepped up behind each ear.
-    roll({-5, 349, -74}, 180, 12, {48, 32, 36}, -17, .70);
-    for (int s : {-1, 1}) {
-        roll({s * 51., 337., -68}, 143 * s, s * 28, {46, 32, 36}, -18, .71);
-        roll({s * 77., 322., -41}, 117 * s, s * 37, {44, 35, 30}, -17, .75);
-        roll({s * 90., 288., -78}, 124 * s, -s * 14, {52, 44, 41}, -22, .84);
-        roll({s * 46., 288., -91}, 156 * s, s * 26, {61, 48, 44}, -17, .81);
-    }
-    roll({2, 309, -106}, 180, -10, {61, 40, 42}, -27, .82);
-    roll({-3, 271, -121}, 180, 1, {65, 45, 44}, -33, .88);
-    for (int s : {-1, 1}) {
-        roll({s * 105., 251. + 7 * s, -49}, 113 * s, s * 39, {53, 41, 39}, -21, .94);
-        roll({s * 78., 249. - 13 * s, -96}, 140 * s, s * 42, {70, 42, 43}, -30, .96);
-        roll({s * 89., 182. + 8 * s, -61}, 125 * s, s * 47, {62, 40, 41}, 20, .98);
-        roll({s * 57., 183. + 10 * s, -91}, 148 * s, s * 24, {61, 47, 41}, -21, .97);
-        roll({s * 42., 154. - 7 * s, -50}, 151 * s, s * 36, {64, 47, 48}, 18);
-    }
-    roll({-12, 219, -120}, 188, -20, {72, 46, 48}, -36, 1.0);
-    roll({10, 166, -110}, 171, 37, {65, 47, 52}, -17, 1.);
-    roll({-7, 140, 4}, 178, -3, {68, 40, 75}, 15, 1.02);
+    crownMesh();
 
     part("06 / Temple waves");
     for (int s : {-1, 1}) {
-        double offset = s > 0 ? 6 : 0;
         wave({{s * 70., 202, 63}, {s * 84., 236, 61}, {s * 83., 259, 56}, {s * 82., 286, 55}},
              {5, 15, 12, .1}, .78, .58);
-        roll({s * 93., 294. - 2 * s, -26}, s * 97, -s * 24, {48, 38, 34}, -13, .85);
-        roll({s * 111., 250. + offset, -23}, s * 88, s * 30, {47, 40, 39}, -17, .93);
-        roll({s * 106., 209. + offset, 38}, s * 65, s * 14, {54, 36, 36}, -22, .99);
-        roll({s * 79., 165. + offset, -2}, s * 60, -s * 43, {64, 41, 34}, 13);
-        roll({s * 61., 161. + offset, 41}, s * 51, s * 43, {60, 42, 39}, 14);
         wave({{s * 74., 206, 72},
               {s * 97., 226, 76},
               {s * 118., 243, 58},
@@ -206,7 +351,6 @@ void perm() {
               {s * 119., 286, 7},
               {s * 101., 292, 8}},
              {11, 22, 23, 20, 15, .1}, .95, .94, -.26 * s, 40 * s);
-        roll({s * 95., 178. + offset, 30}, s * 69, -s * 25, {53, 37, 36}, -18, 1.);
     }
 
     part("07 / Swept fringe");

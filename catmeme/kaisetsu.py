@@ -360,7 +360,7 @@ def frame(b, t, rng):
         import fx_bg
         out = np.ascontiguousarray(fx_bg.fx_oko(t), np.float32)
     else:
-        out = bg_frame(b["bg"], t)
+        out = bg_frame(b["bg"], t + b.get("bgt", 0.0))   # bgt＝映像の背景を途中の時刻から始める（前のコマのつづきを流す）
     if "dark" in fx:
         out *= 0.4
     sprites = b.get("sprites") or ()

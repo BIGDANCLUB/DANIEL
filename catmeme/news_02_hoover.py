@@ -102,9 +102,9 @@ RPLANE = ImageOps.mirror(RPLANE_L) if RPLANE_L else None
 AIRP = os.path.join(PH, "airport.jpg") if os.path.exists(os.path.join(PH, "airport.jpg")) else None
 
 
-def ph(name, lr, spk, text, se=(), dur=3.0, bg_=None, **kw):
-    """実写の写真を真ん中に大きく、猫は両はしに（参考の形）。写真がなければ None（or でふつうのコマにする）"""
-    f = os.path.join(PH, name + ".jpg")
+def ph(name, lr, spk, text, se=(), dur=3.0, bg_=None, d=None, **kw):
+    """実写の写真を真ん中に大きく、猫は両はしに（参考の形）。写真がなければ None（or でふつうのコマにする）。d＝写真の置き場（ほかの回から使うとき）"""
+    f = os.path.join(d or PH, name + ".jpg")
     if not os.path.exists(f):
         return None
     im = Image.open(f).convert("RGB")

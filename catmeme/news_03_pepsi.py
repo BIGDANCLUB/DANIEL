@@ -24,7 +24,7 @@ import news_01_bitcoin as M
 from dopa import cat, renda
 from kaisetsu import K, card
 from news_01_bitcoin import C, CONAN, HUH, IMG, PARIN, _panel, _put, bg, duo, fact, pop, solo, trio
-from news_02_hoover import emo, monies, pace, planes, shout
+from news_02_hoover import KITTEN, emo, monies, pace, ph, planes, shout
 from PIL import Image, ImageDraw
 
 MEET, OFFICE, HOME, POST = bg("", "bg78_agency_office"), bg("", "bg01_us_ai_office"), bg("", "bg02_room"), bg("", "bg17_post_office")
@@ -32,6 +32,21 @@ LOUNGE, ARMY, COURTOUT, COURT, STUDIO = bg("", "bg35_tower_lobby"), bg("", "bg05
 PE, TA, SH, TO, SS, KB, SA = "ペプシ", "担当", "視聴者", "友だち", "出資者", "国防総省", "裁判所"
 JT, TS = "戦闘機", "Tシャツ"
 SMUG, PANIC, STUN, CRY, GLAD, PEEK = M.SMUG, M.PANIC, M.STUN, M.CRY, M.GLAD, M.PEEK
+HARV = os.path.join(N.D.HERE, "backgrounds", "news", "03_pepsi", "harrier.mp4")   # 実写の映像（ハリアーが真上に浮かぶ・12/27 ユーザー提供）
+HARV = HARV if os.path.exists(HARV) else None
+HARN = "映像：USA Military Channel"
+PH3 = os.path.join(N.D.HERE, "backgrounds", "news", "03_pepsi")   # 実写の写真（12/27 ユーザー提供）。README.md に中身と注意
+_hc = os.path.join(PH3, "harrier_cut.png")
+HAR = Image.open(_hc).convert("RGBA") if os.path.exists(_hc) else None   # ハリアーの写真を切り抜いたもの（正面）。風防の所に猫の顔を貼る
+PHN, IMGN = "写真：USA Military Channel", "※写真はイメージです"
+
+
+def harriers(n, x0, y0, w=560, dx=430, dy=70, vy=26, front=False):
+    """猫の顔を貼った実写のハリアーを n 機、宙に浮かべる（ハリアーは真上に浮かべる戦闘機なので、横に飛ばさずふわふわ浮かせる）。写真がなければ絵文字の飛行機"""
+    if HAR is None:
+        return planes(n, x0, y0, left=False)
+    return [dict(img=HAR, x=x0 + k * dx, y=y0 + (k % 2) * dy, w=w - (k % 2) * 90, mo="bob", amp=26, ph=k * 0.37, vy=vy, front=front,
+                 head=(KITTEN, 0.12, -0.15, 0.17, 0.72)) for k in range(n)]
 RIZZ, DESK, AWK = "slack_nail_filing_cat", M.DESK, "sad_looking_away_tabby"   # 12/27 ユーザー指定：担当は場面で猫を変える（ふつう PEEK／たくらむ・ドヤ RIZZ（爪をみがく黒猫。rizz_cat_rizz はぼやけるので使わない）／数字を出す DESK／気まずい・怒られる AWK）
 NORM, SUR, RICH, WAIL, HAPPY = M.NORM, M.SUR, M.RICH, M.WAIL, M.RICH
 THINK, GLARE, YELL, HUHC, GRAY, MARMOT, SCREAM = M.THINK, M.GLARE, M.YELL, M.HUHC, M.GRAY, M.MARMOT, M.SCREAM
@@ -101,7 +116,7 @@ def cuts():
     b += [
         # 12/26 冒頭を作り直し（参考の冒頭＝1カットの中で物が飛ぶ・お金が飛ぶ・赤い筆文字・集中線）
         K(HOME, [(SH, SUR, 330)], 0, "コーラを飲むと\n戦闘機！？", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8), (1.2, "run_away_pyuun", -12)], {"zoom", "still"}, 2.7, "red", font="brush",
-          sprites=planes(3, 600, 400, left=False)),
+          sprites=harriers(3, 760, 470)),
         K(MEET, [(PE, PANIC, C)], 0, "本当に注文が\n来ました！", [(0, "game_mgs_alert", -5), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
           sprites=monies(9, -500, 900, 300, vy=40, vx=420)),
         duo(MEET, of(AWK, PANIC), 0, "約25億円\nです", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
@@ -119,12 +134,15 @@ def cuts():
         duo(MEET, of(PEEK, SMUG), 1, "うちの会社を\n3つで言ってみろ", [(0, "quiz_question_02", -10, 1.2)], (), 2.2),   # 12/26 ユーザー指定：「メモにしました」はメタ発言なので、場面の中のセリフに
         *sheet("03_pepsi/memo_pepsi", MEET, of(DESK, SMUG), [(0, "peta", -6)],
                [(0, "1893年生まれ、\nライバルはコカ・コーラ"), (0, "売上は\n約[[920億ドル]]です", (0, "pinpoon_correct", -10))]),
-        duo(MEET, of(PEEK, SMUG), 1, "ライバルのコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], (), 2.0),
+        ph("cola", of(PEEK, SMUG), 1, "[[ライバル]]のコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], 2.4, MEET, d=PH3)
+        or duo(MEET, of(PEEK, SMUG), 1, "ライバルのコーラに\n負けられない！", [(0, "game_smash_ready_go", -8, 1.2)], (), 2.0),
         duo(MEET, of(PEEK, SMUG), 1, "飲んでポイントを集めると\n景品がもらえるぞ！", [(0, "pafu", -6)], (), 2.5, "yellow"),
         duo(MEET, of(DESK, SMUG), 0, "Tシャツが[[75点]]、\n革ジャンが[[1450点]]です", [(0, "coin_chariin", -8)], (), 2.5),
         trio(MEET, (TA, PEEK), (TS, TEE), (PE, SMUG), 1, "どうも、Tシャツ。\nお手ごろの[[75点]]です", [(0, "pikon", -8)], {"flash"}, 1.6),
         duo(MEET, of(PEEK, SMUG), 1, "CMの最後に\n派手なのがほしい", [(0, "button_22", -8)], (), 2.0),
-        duo(MEET, of(RIZZ, SMUG), 0, "高校生が戦闘機で\n学校に来る、はどうです？", [(0, "idea_newtype_01", -8)], (), 2.6),
+        ph("school", of(RIZZ, SMUG), 0, "高校生が戦闘機で\n学校に来る、はどうです？", [(0, "idea_newtype_01", -8)], 3.0, MEET, d=PH3, note=IMGN,
+           sprites=harriers(1, 960, 300, w=520, vy=22, front=True))
+        or duo(MEET, of(RIZZ, SMUG), 0, "高校生が戦闘機で\n学校に来る、はどうです？", [(0, "idea_newtype_01", -8)], (), 2.6),
         duo(MEET, of(PEEK, GLAD), 1, "最高だ！\n何点にする？", [(0, "power_up", -8)], (), 1.7, "yellow"),
         duo(MEET, of(RIZZ, GLAD), 0, "[[700万点]]で", [(0, "price_display", -8)], (), 1.3),
         trio(MEET, (TA, PEEK), (JT, JET), (PE, SMUG), 1, "どうも、景品の\n戦闘機です", [(0, "anime_yugioh_summon_powerful_appearance", -10, 1.6)], {"flash"}, 1.7),
@@ -149,7 +167,10 @@ def cuts():
         duo(HOME, hm(NORM, THINK), 1, "……ってことは？", [(0, "tereterere", -10)], (), 1.4),
         duo(HOME, hm(RICH, THINK), 0, "[[約70万ドル]]で\n戦闘機が買える", [(0, "shock_piano", -8, 1.5)], {"zoom"}, 2.0),
         duo(HOME, hm(RICH, THINK), 1, "戦闘機の値段は？", [(0, "kaan", -8)], (), 1.4),
-        duo(HOME, hm(RICH, THINK), 0, "調べておいた。\nこれがハリアーだ", [(0, "page_turn_01", -6)], (), 2.0),
+        ph("harrier", hm(RICH, THINK), 0, "調べておいた。\nこれが[[ハリアー]]だ", [(0, "page_turn_01", -6)], 2.6, HOME, d=PH3, note=PHN)
+        or duo(HOME, hm(RICH, THINK), 0, "調べておいた。\nこれがハリアーだ", [(0, "page_turn_01", -6)], (), 2.0),
+        *([K(HARV, [(SH, RICH, 250), (TO, THINK, 1670)], 0, "飛んでる所も\n[[見つけた]]", [(0, "rumble_gogogo", -12, 2.6)], {"flash"}, 2.8, note=HARN),
+           K(HARV, [(SH, RICH, 250), (TO, SUR, 1670)], 1, "……[[真上に]]\n浮いてるぞ！？", [(0, "question_hatena_maou", -8)], (), 2.6, note=HARN, bgt=2.8)] if HARV else []),   # 12/27 ユーザー提供の実写の映像
         *sheet("03_pepsi/memo_harrier", HOME, hm(RICH, THINK), [(0, "card_place", -5)],
                [(0, "1機 約[[2300万ドル]]\n以上だ"), (1, "「民間には売れない」\nとも書いてあるぞ", (0, "boing_01", -8))]),
         duo(HOME, hm(RICH, THINK), 0, "そこは\n見なかった", [(0, "taiko_don", -6)], (), 1.6),
@@ -213,7 +234,8 @@ def cuts():
         duo(COURT, ct(SUR), 0, "でも「冗談です」って\n書いてなかった！", [(0, "meme_inmu_desk_slam", -8)], {"shake"}, 2.2, "red"),
         duo(COURT, ct(SUR), 1, "高校生が戦闘機で\n登校する時点で", [(0, "suupo", -8)], (), 2.1),
         duo(COURT, ct(SUR, SCREAM), 1, "冗談に\n決まってるでしょ！", [cat(SCREAM, 0.0, -6, 0.0, 1.2), (0, "game_aceattorney_desk_slam_02", -6)], {"shake"}, 2.0, "red", emo="oko"),
-        fact(COURT, "1999年8月 ペプシの勝ち\n2000年4月 控訴審も同じ", [(0.0, "doon_movie", -8, 1.8)], 2.9),
+        ph("court", ct(SUR), None, "1999年8月 [[ペプシの勝ち]]\n2000年4月 控訴審も同じ", [(0.0, "doon_movie", -8, 1.8)], 3.1, COURT, d=PH3, note=IMGN)
+        or fact(COURT, "1999年8月 ペプシの勝ち\n2000年4月 控訴審も同じ", [(0.0, "doon_movie", -8, 1.8)], 2.9),
         solo(COURT, (SH, WAIL), "ぼくの戦闘機がぁぁ", [cat(WAIL, 0.0, -5, 0.0, 1.8)], {"shake"}, 1.8, "red"),
         duo(COURT, ct(NORM), 0, "じゃあ、ぼくの\n70万ドルは？", [(0, "question_mark_pop_confused_huh", -8)], (), 1.9),
         duo(COURT, ct(NORM), 1, "小切手は\n[[使われていません]]", [(0, "pinpon_notice", -8)], (), 2.0),

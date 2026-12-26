@@ -11,7 +11,7 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
 1|ほいっぽいっとな|ポイっと||throw:56 kWin:44|0
-2|くるまんなかわきれいがいちばん|きれいが一番|6|kFront:55 dash:45|0
+2|くるまんなかわきれいがいちばん|きれいが一番|5|kFront:55 seat:45|0
 3|ほらみろほこりぜろだぜ|ホコリゼロ|5|kIn:60 dash:40|0
 4||||pick:1|0
 5|これもいらねえぽい|いらねぇ||throw:58 kWin:42|0
@@ -25,7 +25,7 @@ CUES = """
 13|ひっ|ひっ||kWin:1|0
 14|いいやおれのじゃ|俺のじゃ||kFront:52 kIn:48|0
 15|いえあなたのです|あなたのです||bHand:52 bClose:48|0
-16|おなまえかいてあります|お名前|5|bWin:1|0
+16|おなまえかいてあります|お名前|4|bWin:1|0
 17|ざんくれのかみいい|残クレ||letter:52 kFront:48|0
 18|こちらもおとしましたよ|落としましたよ|5|bWin:55 bHand:45|0
 19|こちらもこちらも|こちらも|5|bHand:50 seat:50|0
@@ -35,7 +35,7 @@ CUES = """
 23|すすいませんでした|すいませんでした||kWin:55 kFront:45|0
 24|おれいわけっこうです|お礼|4|bSash:1|0
 25|きょうちょうないせいそうのひなんです|町内清掃|3|bSash:52 side2:48|0
-26|ごいっしょにどうです|ご一緒に|7|bWin:52 bMid:48|0
+26|ごいっしょにどうです|ご一緒に|6|bWin:52 bMid:48|0
 27|ははいよろこんで|喜んで||kWin:50 kFront:50|0
 28|これきるんすか|着るんすか||side2:45 kIn:55|0
 29|こしがいてえ|腰||eFull:55 eMid:45|0
@@ -43,7 +43,7 @@ CUES = """
 31|おいすてんじゃねえ|捨てんじゃねぇ||eCar:62 eMid:38|0
 32|みちはごみばこじゃねえ|ゴミ箱|3|eMid:58 eClose:42|0
 33|あ|あ||eClose:1|0
-34|にどとすてませえん|捨てません|4|eMid:36 end:64|0
+34|にどとすてませえん|捨てませ|4|eMid:36 end:64|0
 """.strip().splitlines()
 kana = dict(
     zip(
@@ -84,7 +84,7 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     p = np.pad(x, (0, -len(x) % 240)); pw = np.sqrt((p.reshape(-1, 240) ** 2).mean(1)); live = np.flatnonzero(pw > min(.004, .035 * pw.max())); a, b = int(live[0]), int(live[-1]) + 1
     y = p[a * 240:b * 240].copy(); y[:36] *= np.linspace(0, 1, 36); y[-36:] *= np.linspace(1, 0, 36)
     t = .2 if not i else round(end + (GAP if over <= 0 else 0) - over, 4) if over >= 0 else round(end - over, 4)
-    end = round(t + len(y) / R, 4); v = pw[a:b]; voices.append(dict(n=n, who=r["who"], file=r["file"], text=r["text"], start=t, end=end, trim10ms=[a, b])); arr[n] = y
+    end = round(t + len(y) / R + (.42 if n in ('13', '33') else 0), 4); v = pw[a:b]; voices.append(dict(n=n, who=r["who"], file=r["file"], text=r["text"], start=t, end=end, trim10ms=[a, b])); arr[n] = y
     ph = phone(yomi); ref = np.percentile(v, 86); rms = np.sqrt(np.convolve(v * v, np.ones(5) / 5, "same"))
     amp = np.clip((rms / ref) ** .62, 0, 1) * np.clip((v / ref - .037) * 10, 0, 1); pos = np.cumsum(v > ref * .06); pos = pos / max(1, pos[-1])
     mouth[n] = [[ph[min(len(ph) - 1, int(q * len(ph)))], round(float(g), 3)] for g, q in zip(amp, pos)]

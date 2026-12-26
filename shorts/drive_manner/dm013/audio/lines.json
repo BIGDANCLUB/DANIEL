@@ -92,8 +92,8 @@
   "who": "kanamori",
   "text": "ひっ！？",
   "file": "lines/13_kanamori.wav",
-  "sec": 0.22,
-  "take": "13_kanamori_b"
+  "sec": 0.16,
+  "take": "13_kanamori_c"
  },
  {
   "n": "14",
@@ -252,8 +252,8 @@
   "who": "kanamori",
   "text": "…あ",
   "file": "lines/33_kanamori.wav",
-  "sec": 0.11,
-  "take": "33_kanamori_c"
+  "sec": 0.1,
+  "take": "33_kanamori_a"
  },
  {
   "n": "34",

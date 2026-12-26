@@ -1,0 +1,362 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 1.23,
+  "art": "talk1",
+  "caption": "ほいっ、ポイっとな！",
+  "highlight": "ポイっと",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 1.29,
+  "end": 3.63,
+  "art": "talk2",
+  "caption": "車ん中は、／きれいが一番！",
+  "highlight": "きれいが一番",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "3",
+  "start": 3.69,
+  "end": 6.13,
+  "art": "talk3",
+  "caption": "ほら見ろ、／ホコリゼロだぜ！",
+  "highlight": "ホコリゼロ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "5",
+  "start": 7.19,
+  "end": 8.51,
+  "art": "talk5",
+  "caption": "これも、いらねぇ！ポイ！",
+  "highlight": "いらねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "6",
+  "start": 8.57,
+  "end": 10.85,
+  "art": "talk6",
+  "caption": "誰かが片づけんだろ！",
+  "highlight": "誰か",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "7",
+  "start": 10.91,
+  "end": 13.21,
+  "art": "talk7",
+  "caption": "まとめて、／ポイポイポーイ！",
+  "highlight": "ポイポイポーイ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 13.27,
+  "end": 15.28,
+  "art": "talk8",
+  "caption": "あ〜、スッキリした！",
+  "highlight": "スッキリ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "9",
+  "start": 15.34,
+  "end": 16.54,
+  "art": "talk9",
+  "caption": "…ん？誰か来る？",
+  "highlight": "誰か来る",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "10",
+  "start": 16.6,
+  "end": 17.8,
+  "art": "talk10",
+  "caption": "チッ、赤かよ",
+  "highlight": "赤かよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11",
+  "start": 17.86,
+  "end": 19.16,
+  "art": "talk11",
+  "caption": "あ？なんだよ",
+  "highlight": "なんだよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 19.22,
+  "end": 20.11,
+  "art": "talk12",
+  "caption": "…落としましたよ",
+  "highlight": "落としました",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "13",
+  "start": 20.17,
+  "end": 20.78,
+  "art": "talk13",
+  "caption": "ひっ！？",
+  "highlight": "ひっ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 20.84,
+  "end": 22.08,
+  "art": "talk14",
+  "caption": "い、いや、俺のじゃ…",
+  "highlight": "俺のじゃ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "15",
+  "start": 22.14,
+  "end": 23.18,
+  "art": "talk15",
+  "caption": "いえ、あなたのです",
+  "highlight": "あなたのです",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "16",
+  "start": 23.24,
+  "end": 24.41,
+  "art": "talk16",
+  "caption": "お名前、／書いてあります",
+  "highlight": "お名前",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "17",
+  "start": 24.47,
+  "end": 26.61,
+  "art": "talk17",
+  "caption": "残クレの紙ぃぃ！",
+  "highlight": "残クレ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "18",
+  "start": 26.67,
+  "end": 28.09,
+  "art": "talk18",
+  "caption": "こちらも、／落としましたよ",
+  "highlight": "落としましたよ",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "19",
+  "start": 28.15,
+  "end": 29.33,
+  "art": "talk19",
+  "caption": "こちらも。／こちらも",
+  "highlight": "こちらも",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "20",
+  "start": 29.39,
+  "end": 31.31,
+  "art": "talk20",
+  "caption": "も、もう、いいですって！",
+  "highlight": "いいですって",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "21",
+  "start": 31.37,
+  "end": 33.3,
+  "art": "talk21",
+  "caption": "も、もう入んねぇ！",
+  "highlight": "入んねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "22",
+  "start": 33.36,
+  "end": 35.12,
+  "art": "talk22",
+  "caption": "まだ、3袋あります",
+  "highlight": "3袋",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "23",
+  "start": 35.18,
+  "end": 36.93,
+  "art": "talk23",
+  "caption": "す、すいませんでした！",
+  "highlight": "すいませんでした",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 36.99,
+  "end": 38.17,
+  "art": "talk24",
+  "caption": "お礼は、／結構です",
+  "highlight": "お礼",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "25",
+  "start": 38.23,
+  "end": 40.02,
+  "art": "talk25",
+  "caption": "今日、／町内清掃の日なんです",
+  "highlight": "町内清掃",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "26",
+  "start": 40.08,
+  "end": 41.08,
+  "art": "talk26",
+  "caption": "…ご一緒に、／どうです？",
+  "highlight": "ご一緒に",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "27",
+  "start": 41.14,
+  "end": 42.13,
+  "art": "talk27",
+  "caption": "は、はい、喜んで！",
+  "highlight": "喜んで",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "28",
+  "start": 42.19,
+  "end": 43.74,
+  "art": "talk28",
+  "caption": "これ、着るんすか！？",
+  "highlight": "着るんすか",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "29",
+  "start": 43.8,
+  "end": 45.53,
+  "art": "talk29",
+  "caption": "腰が、痛ぇ…",
+  "highlight": "腰",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "30",
+  "start": 45.59,
+  "end": 47.21,
+  "art": "talk30",
+  "caption": "あと、／2丁目もお願いします",
+  "highlight": "2丁目",
+  "row": 0,
+  "who": "kowamote"
+ },
+ {
+  "n": "31",
+  "start": 47.27,
+  "end": 48.7,
+  "art": "talk31",
+  "caption": "おい！捨てんじゃねぇ！",
+  "highlight": "捨てんじゃねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "32",
+  "start": 48.76,
+  "end": 51.12,
+  "art": "talk32",
+  "caption": "道は、／ゴミ箱じゃねぇ！",
+  "highlight": "ゴミ箱",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "33",
+  "start": 51.18,
+  "end": 51.73,
+  "art": "talk33",
+  "caption": "…あ",
+  "highlight": "あ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "34",
+  "start": 51.79,
+  "end": 53.59,
+  "art": "talk34",
+  "caption": "二度と、／捨てませぇぇん！",
+  "highlight": "捨てませ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 6.17,
+  "end": 7.19,
+  "art": "note4",
+  "caption": "カラン…",
+  "highlight": "",
+  "row": 0,
+  "who": ""
+ },
+ {
+  "n": "29",
+  "start": 43.85,
+  "end": 45.5,
+  "art": "note29",
+  "caption": "5時間後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "34",
+  "start": 52.8632,
+  "end": 54.45333,
+  "art": "result",
+  "caption": "拾う側に、なりました。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

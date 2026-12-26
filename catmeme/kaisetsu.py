@@ -52,23 +52,29 @@ HI = (255, 225, 0)
 _F, _CMAP = {}, []
 
 
+DELA = os.path.join(D.HERE, "fonts", "DelaGothicOne-Regular.ttf")   # 衝撃の太い字（参考の「数億円です」の形）。brush="dela"
+
+
 def _font(size, brush=False):
     if (size, brush) not in _F:
-        _F[(size, brush)] = ImageFont.truetype(BRUSH, size) if brush else T.font(size)
+        _F[(size, brush)] = ImageFont.truetype(DELA if brush == "dela" else BRUSH, size) if brush else T.font(size)
     return _F[(size, brush)]
 
 
-def _has(text):
-    """筆文字のフォントに全部の字があるか（ない字があれば、ふつうの太字で出す）。ない字は「字がない時の印」と同じ形になるので、それで見分ける"""
-    f = _font(60, True)
-    if not _CMAP:
-        _CMAP.append(bytes(f.getmask("\uffff")))
-    return all(bytes(f.getmask(c)) != _CMAP[0] for c in set(text) if c not in "\n[] 　")
+def _has(text, brush=True):
+    """筆文字などのフォントに全部の字があるか（ない字があれば、ふつうの太字で出す）。ない字は「字がない時の印」と同じ形になるので、それで見分ける"""
+    f = _font(60, brush)
+    if brush not in _CMAP2:
+        _CMAP2[brush] = bytes(f.getmask("\uffff"))
+    return all(bytes(f.getmask(c)) != _CMAP2[brush] for c in set(text) if c not in "\n[] 　")
+
+
+_CMAP2 = {}
 
 
 def text2(text, size, fill, st, st_col, brush=False, max_w=W - 90, hi=HI):
     """字幕。[[…]] の中は黄色（参考の「政府は[[60兆円規模]]で」の形）。max_w をこえたら小さくする。"""
-    brush = brush and _has(text)
+    brush = brush if brush and _has(text, brush) else False
     rows = []
     for ln in text.split("\n"):
         seg, on = [], False
@@ -191,6 +197,103 @@ def pop_bg(color, k):
     return _C[key]
 
 
+def emoji(ch, w=300):
+    """絵文字の絵を小物（無料素材）として使う。Noto Color Emoji（SIL OFL）。例：💸＝羽のはえたお金、✈️、🥤"""
+    f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+    im = Image.new("RGBA", (190, 150), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((12, 8), ch, font=f, embedded_color=True)
+    im = im.crop(im.getbbox())
+    return im.resize((w, max(1, int(im.height * w / im.width))), Image.LANCZOS)
+
+
+def lines_ov(k):
+    """場面の上にかぶせる集中線（参考の「数億円です」の形）。黒と白の線が外から真ん中へ。k で線を変えてチラチラさせる"""
+    key = ("lines", k)
+    if key not in _C:
+        rng = np.random.default_rng(90 + k)
+        col = np.zeros((H, W, 3), np.float32)
+        al = np.zeros((H, W), np.float32)
+        cx, cy, far = W / 2, H / 2, math.hypot(W, H)
+        for i in range(190):
+            a = 2 * math.pi * (i + rng.uniform(-0.45, 0.45)) / 190
+            r0 = rng.uniform(0.6, 1.0)
+            half = rng.uniform(0.004, 0.012)
+            p0 = (cx + math.cos(a) * W / 2 * r0, cy + math.sin(a) * H / 2 * r0 * 1.2)
+            pts = np.array([p0, (cx + math.cos(a - half) * far, cy + math.sin(a - half) * far), (cx + math.cos(a + half) * far, cy + math.sin(a + half) * far)], np.int32)
+            v = 1.0 if rng.random() < 0.45 else 0.0
+            cv2.fillConvexPoly(col, pts, (v, v, v), cv2.LINE_AA)
+            cv2.fillConvexPoly(al, pts, 0.8, cv2.LINE_AA)
+        _C[key] = (col, al[..., None])
+    return _C[key]
+
+
+_VID = {}
+
+
+def bg_frame(path, t):
+    """背景。動画ファイル（.mp4 .mov .webm）なら実写の映像として、その時刻のコマを画面いっぱいに出す（くり返し）。絵ならいつもどおり"""
+    if not str(path).lower().endswith((".mp4", ".mov", ".webm")):
+        return D.bg_img(path).copy()
+    v = _VID.get(path)
+    if v is None:
+        cap = cv2.VideoCapture(path)
+        v = _VID[path] = {"cap": cap, "n": max(1, int(cap.get(7))), "fps": cap.get(5) or 30, "at": -1, "last": None}
+    i = int(t * v["fps"]) % v["n"]
+    if i != v["at"]:
+        if i != v["at"] + 1:
+            v["cap"].set(1, i)
+        ok, f = v["cap"].read()
+        if ok:
+            k = max(W / f.shape[1], H / f.shape[0])
+            f = cv2.resize(f, (int(f.shape[1] * k) + 1, int(f.shape[0] * k) + 1), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR)
+            x0, y0 = (f.shape[1] - W) // 2, (f.shape[0] - H) // 2
+            v["last"] = f[y0:y0 + H, x0:x0 + W].astype(np.float32) / 255
+        v["at"] = i
+    return v["last"].copy() if v["last"] is not None else np.zeros((H, W, 3), np.float32)
+
+
+def _sp_np(im, w, ang=0):
+    def make():
+        x = im.resize((int(w), max(1, int(im.height * w / im.width))), Image.LANCZOS)
+        return x.rotate(ang, resample=Image.BICUBIC, expand=True) if ang else x
+    return _np(("sp", id(im), int(w), int(ang)), make)
+
+
+def draw_sprite(out, s, t):
+    """小物を1つ描く。s＝dict(img=絵, x, y, w, mo=動き, vx, vy, amp, ph, wob, t0, head=(猫の素材, 横の位置, 縦の位置, 幅, 上から何割))
+    mo：bob＝ふわふわ／fly＝まっすぐ飛ぶ（vx, vy）＋ふわふわ／pop＝ポンと出てからふわふわ／still＝動かない。t0＝出るまでの秒
+    head＝絵の上に猫の頭を貼る（参考の「ドローンに猫の顔」の形）。位置と幅は絵の幅に対する割合"""
+    tt = t - s.get("t0", 0.0)
+    if tt < 0:
+        return
+    mo = s.get("mo", "bob")
+    w = s["w"]
+    x = s["x"] + s.get("vx", 0) * tt
+    y = s["y"] + s.get("vy", 0) * tt
+    if mo != "still":
+        y += s.get("amp", 14) * math.sin(2 * math.pi * (0.9 * tt + s.get("ph", 0)))
+    k = 1.0
+    if mo == "pop" and tt < 0.28:
+        u = tt / 0.28
+        k = 1 + 0.28 * math.sin(u * math.pi) * (1 - u) if u > 0.5 else 0.3 + 1.4 * u   # 小さい所から少し行きすぎて戻る
+    ang = 0
+    if s.get("wob"):
+        ang = round(s["wob"] * math.sin(2 * math.pi * (1.3 * tt + s.get("ph", 0))) / 4) * 4
+    ang += s.get("ang", 0)
+    if s.get("img") is not None:
+        D.put_np(out, _sp_np(s["img"], w, ang), x, y, k)
+    if s.get("head"):
+        name, hx, hy, hw, top = s["head"]
+        img, a = D.cat_frame(name, t, 400)
+        cut = max(8, int(a.shape[0] * top))
+        img, a = img[:cut], a[:cut]
+        ww = max(8, int(w * hw * k))
+        hh = max(8, int(img.shape[0] * ww / img.shape[1]))
+        img = cv2.resize(img, (ww, hh), interpolation=cv2.INTER_AREA)
+        a = cv2.resize(a, (ww, hh), interpolation=cv2.INTER_AREA)
+        I.over(out, img, a, int(x + w * hx * k - ww / 2), int(y + w * hy * k - hh / 2))
+
+
 def _pic(b):
     return _np(("pic", id(b["pic"])), lambda: b["pic"])
 
@@ -229,9 +332,13 @@ def frame(b, t, rng):
         if t < 0.45:
             out = np.roll(out, (int(rng.integers(-18, 19)), int(rng.integers(-24, 25))), (0, 1))
         return out
-    out = D.bg_img(b["bg"]).copy()
+    out = bg_frame(b["bg"], t)
     if "dark" in fx:
         out *= 0.4
+    sprites = b.get("sprites") or ()
+    for sp in sprites:
+        if not sp.get("front"):
+            draw_sprite(out, sp, t)
     if "rays" in fx:
         c, a = D.rays(t)
         out = out * (1 - a) + c * a
@@ -255,7 +362,8 @@ def frame(b, t, rng):
             hop = 26 * abs(math.sin(min(t, 0.36) / 0.36 * math.pi)) if k == spk else 0   # 話す猫が1回はねる
             img, a = D.cat_frame(c[1], t, CAT_H * SCALE.get(c[1], 1.0) * sc, len(c) > 3 and c[3])
             back = 150 if sc < 0.9 and not photo else 0   # 真ん中の奥の猫は少し上に
-            I.over(out, img, a, int(c[2] - a.shape[1] / 2), int(H - a.shape[0] + 14 - hop - back))
+            sl = (-1 if c[2] < W / 2 else 1) * 900 * max(0.0, 1 - t / 0.24) ** 2 if "slide" in fx else 0   # slide＝猫が外からすべりこむ（冒頭の動き）
+            I.over(out, img, a, int(c[2] - a.shape[1] / 2 + sl), int(H - a.shape[0] + 14 - hop - back))
         for c in cats:
             sc = c[4] if len(c) > 4 else 1.0
             tg = tag(c[0])
@@ -263,11 +371,23 @@ def frame(b, t, rng):
         x = cats[spk][2] if spk is not None else W / 2
     if b.get("bubble"):
         D.put_np(out, _pic(b), W / 2, 640, pk)
+    for sp in sprites:
+        if sp.get("front"):
+            draw_sprite(out, sp, t)
+    if "lines" in fx:   # 場面の上に集中線（参考の「数億円です」の形）
+        lc, la = lines_ov(int(t / 0.08) % 3)
+        out = out * (1 - la) + lc * la
     if b["text"]:
         k2 = 1.0 if t > 0.1 or "still" in fx else 0.7 + 0.3 * t / 0.1   # still＝動画の1コマ目は最初から完成した大きさ
+        bf = b.get("font")   # font="brush"＝筆文字／"dela"＝太い字（衝撃の場面。赤い字に白ふちで、上のまん中に大きく）
         c = caption(b["text"], 170 if "big" in fx else 126, b["col"])
+        if bf:
+            two = "\n" in b["text"]
+            c = caption(b["text"], (230 if "big" in fx else 150) if two else (290 if "big" in fx else 190), b["col"], W - 60, brush=True if bf == "brush" else bf)
         hh, ww = c[1].shape[:2]
-        if "big" in fx:
+        if bf:
+            D.put_np(out, c, W / 2, (H * 0.40 if "big" in fx and not cats else 40 + hh / 2), k2 * (1.0 if t > 0.2 else 1.25 - 0.25 * t / 0.2))   # 大きめから縮んで決まる
+        elif "big" in fx:
             D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
         elif photo and b.get("memo"):   # メモを出している間のセリフ：メモの下・2匹の間に小さめに（12/26 ユーザー指定：メモの間もしゃべる）
             c = caption(b["text"], 100, b["col"], 1060)
@@ -285,7 +405,7 @@ def frame(b, t, rng):
     z = 1.0
     if "zoom" in fx:
         z += 0.05 * t / b["dur"]
-    if fx & {"rays", "shake", "punch"}:
+    if fx & {"rays", "shake", "punch", "lines"}:
         z += 0.08 * max(0.0, 1 - t / 0.16) ** 2
     out = D.zoom_img(out, z)
     if "shake" in fx and t < 0.45:

@@ -24,7 +24,7 @@ import news_01_bitcoin as M
 from dopa import cat, renda
 from kaisetsu import K, card
 from news_01_bitcoin import C, CONAN, HUH, IMG, PARIN, _panel, _put, bg, duo, fact, pop, solo, trio
-from news_02_hoover import pace
+from news_02_hoover import monies, pace, planes, shout
 from PIL import Image, ImageDraw
 
 MEET, OFFICE, HOME, POST = bg("", "bg78_agency_office"), bg("", "bg01_us_ai_office"), bg("", "bg02_room"), bg("", "bg17_post_office")
@@ -98,11 +98,13 @@ def cuts():
     # ---- つかみ（0秒目から見せ場） ----
     music(RUSH)
     b += [
-        K(HOME, [(SH, SUR, 400)], 0, "コーラのCMを\n見ていたら…", [(0, "short_start_chirin", -6)], {"zoom", "still"}, 2.0, pic=TV1),
-        pop((SH, SUR), "戦闘機が\nもらえる！？", PARIN, "purple", 1.7),
-        duo(MEET, of(PEEK, SMUG), 0, "戦闘機の注文が\n来ました", [(0, "game_mgs_alert", -5)], {"whip"}, 1.6),
-        duo(MEET, of(PEEK, SMUG), 1, "冗談だろ？", [(0, "kon", -4)], (), 1.1),
-        duo(MEET, of(PEEK, STUN), 0, "小切手が\n入ってます", [(0, "chiin_01", -5)], (), 1.4),
+        # 12/26 冒頭を作り直し（参考の冒頭＝1カットの中で物が飛ぶ・お金が飛ぶ・赤い筆文字・集中線）
+        K(HOME, [(SH, SUR, 330)], 0, "コーラを飲むと\n戦闘機！？", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8), (1.2, "run_away_pyuun", -12)], {"zoom", "still"}, 2.7, "red", font="brush",
+          sprites=planes(3, 600, 400, left=False)),
+        K(MEET, [(PE, PANIC, C)], 0, "本当に注文が\n来ました！", [(0, "game_mgs_alert", -5), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
+          sprites=monies(9, -500, 900, 300, vy=40, vx=420)),
+        duo(MEET, of(PEEK, PANIC), 0, "約25億円\nです", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
+        duo(MEET, of(PEEK, STUN), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         fact(MEET, "約7600万円で\n約25億円の戦闘機を注文", [(0.0, "explosion_doon", -6)], 2.9, "yellow"),
         duo(MEET, of(PEEK, PANIC), 1, "うちは\nコーラ屋だぞ！？", [(0, "hatena_mono_tilt", -6)], {"shake"}, 1.7, "red"),
         duo(MEET, of(PEEK, PANIC), 0, "はい、在庫は\nコーラだけです", [(0, "spo", -5)], (), 1.9),
@@ -166,7 +168,7 @@ def cuts():
         K(POST, [(SH, HAPPY, 300)], None, "", [(0, "switch_press", -5)], {"flash"}, 3.0, pic=CK, place="郵便局"),
         duo(POST, hm(HAPPY, GLARE), 0, "ラベル15点分と\n小切手を送った", [(0, "card_place", -5)], (), 2.0),
         duo(POST, hm(HAPPY, GLARE), 1, "戦闘機の送料が\n10ドルなわけあるか", [(0, "boing_02", -8)], (), 2.0),
-        duo(POST, hm(HAPPY, GLARE), 0, "戦闘機、\n宅配で来るかな", [(0, "shine_kira_01", -10)], (), 1.6, "yellow"),
+        duo(POST, hm(HAPPY, GLARE), 0, "戦闘機、\n宅配で来るかな", [(0, "shine_kira_01", -10)], (), 1.9, "yellow", sprites=planes(2, 500, 260, left=False, w=300, dy=110, speed=300)),
     ]
     # ---- 3. ペプシが気づく ----
     music(WONDER, 60.0)
@@ -251,6 +253,7 @@ def cuts():
         K(M.SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
     ]
     b = [x for x in b if x is not None]   # 資料がないコマは入れない
+    shout(b)
     pace(b, HOOK)
     return b, bgm
 

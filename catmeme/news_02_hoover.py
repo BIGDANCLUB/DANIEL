@@ -21,7 +21,7 @@ import news_01_bitcoin as M
 from dopa import cat, renda
 from kaisetsu import K, card
 from news_01_bitcoin import C, CONAN, HUH, IMG, PARIN, _panel, _put, bg, duo, fact, pop, solo, trio
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 MEET, OFFICE, SHOP, HOME = bg("", "bg78_agency_office"), bg("", "bg25_office_desk"), bg("", "bg20_counter"), bg("", "bg02_room")
 DESK_, NEGO, AIR, COURT = bg("", "bg66_hotel_price"), bg("", "bg30_negotiation_room"), bg("", "bg45_airport_arrival"), bg("", "bg105_courtroom")
@@ -91,6 +91,32 @@ def sheet(name, bg_, lr, se, says, dur=2.6):
     return [K(bg_, cats, sp, tx, se if k == 0 else list(rest[:1]), () if k == 0 else {"still"}, dur, pic=im, photo=True, memo=True) for k, (sp, tx, *rest) in enumerate(says)]
 
 
+# ---- 12/26 参考（防衛費の回）の分析から：物を飛ばす・物に猫の顔を貼って並べる・お金のイラスト素材（絵文字）を飛ばす ----
+PLANE = N.emoji("\u2708\ufe0f", 300)
+PLANE_L = ImageOps.mirror(PLANE)
+MONEY = N.emoji("\U0001F4B8", 260)
+KITTEN = "stare_big_eyes_tabby_kitten"
+
+
+def planes(n, x0, y0, left=True, head=KITTEN, w=380, dy=165, speed=230):
+    """猫の顔を貼った飛行機を n 機、横に飛ばす（left＝右から左へ）"""
+    return [dict(img=PLANE_L if left else PLANE, x=x0 + (k % 2) * 300 + k * 60, y=y0 + k * dy, w=w, mo="fly", vx=-speed if left else speed, ph=k * 0.31, amp=18,
+                 head=(head, -0.2 if left else 0.2, -0.16, 0.36, 0.72)) for k in range(n)]
+
+
+def monies(n, x0, x1, y0, vy=-150, vx=0, front=1):
+    """羽のはえたお金を n 枚、飛ばす（vy＜0 で上へ）。front＝手前（猫より前）に出す枚数"""
+    return [dict(img=MONEY, x=x0 + (x1 - x0) * k / max(1, n - 1), y=y0 + (k % 3) * 150, w=230 + (k % 3) * 40, mo="fly", vx=vx, vy=vy, ph=k * 0.23, wob=10, amp=10, t0=0.06 * k,
+                 front=k < front) for k in range(n)]
+
+
+def shout(b):
+    """赤い字でゆれる叫びのセリフは、筆文字（赤に白ふち）で上のまん中に大きく出す（参考の「敵ドローン安いです！」の形）"""
+    for x in b:
+        if x["col"] == "red" and "shake" in x["fx"] and "pop" not in x["fx"] and x["cats"] and not x.get("font") and x.get("recap") is None and not x.get("memo") and not x.get("photo"):
+            x["font"] = "brush"
+
+
 def pace(b, k0):
     """会話は少しゆっくり読ませる（つかみ・図・声の場面はそのまま）。news_01 と同じ決まり"""
     for x in b[k0:]:
@@ -111,13 +137,14 @@ def cuts():
     # ---- つかみ（0秒目から見せ場） ----
     music(RUSH)
     b += [
-        K(SHOP, [(KY, SUR, 400)], 0, "掃除機を\n買ったら…", [(0, "short_start_chirin", -6)], {"zoom", "still"}, 2.0, pic=TKU),
-        pop((KY, SUR), "アメリカ行きの\n航空券が2枚！？", PARIN, "purple", 1.9),
-        duo(MEET, of(PEEK, PANIC), 1, "何台\n売れた！？", [(0, "game_mgs_alert", -5)], {"whip", "shake"}, 1.4, "red"),
-        duo(MEET, of(PEEK, PANIC), 0, "売れすぎて\n赤字です", [(0, "chiin_01", -5)], (), 1.5),
-        duo(MEET, of(PEEK, STUN), 1, "……は？", [(0, "kon", -4)], (), 1.0),
+        # 12/26 冒頭を作り直し（参考の冒頭＝1カットの中で物が飛ぶ・お金が飛ぶ・赤い筆文字・集中線）
+        K(AIR, [(KY, HAPPY, 330)], 0, "掃除機を買うと\n航空券2枚！", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8), (1.2, "run_away_pyuun", -12)], {"zoom", "still"}, 2.7, "red", font="brush",
+          sprites=planes(3, 1250, 420)),
+        K(MEET, [(FV, PANIC, C)], 0, "航空券が\n高すぎます！", [(0, "game_mgs_alert", -5), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
+          sprites=monies(9, 150, 1770, 620)),
+        duo(MEET, of(PEEK, PANIC), 0, "売るほど\n赤字です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
+        duo(MEET, of(PEEK, STUN), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         fact(MEET, "売上 約3000万ポンド\n航空券 約5000万ポンド", [(0.0, "explosion_doon", -6)], 3.0, "yellow"),
-        duo(MEET, of(PEEK, PANIC), 1, "売るほど\n損するのか！？", [(0, "hatena_mono_tilt", -6)], {"shake"}, 1.8),
         duo(MEET, of(PEEK, PANIC), 0, "はい、1台売るたびに\n元気に赤字です", [(0, "spo", -5)], (), 2.3, "red"),
         card("このキャンペーン、\nどうなったのか？", [(0.0, "don_hit", -8)], 2.3, "yellow", {"big"}),
     ]
@@ -172,7 +199,7 @@ def cuts():
         duo(HOME, hm(HAPPY, GLARE), 1, "まさか……", [(0, "gugi", -8)], (), 1.1),
         duo(HOME, hm(HAPPY, GLARE), 0, "掃除機、\nもう1台買ってくる", [(0, "run_away_pyuun", -10)], (), 1.9, "yellow"),
         duo(HOME, hm(HAPPY, YELL), 1, "うちは掃除機の\n展示場か！！", [(0, "tsukkomi_bishi", -5)], {"shake"}, 2.0, "red"),
-        fact(SHOP, "旅行がしたい人が\n掃除機を買いに来た", [(0.0, "taiko_dodon_01", -6)], 2.5),
+        K(AIR, [(KY, HAPPY, 330)], 0, "旅行がしたい人が\n掃除機を買いに来た", [(0.0, "taiko_dodon_01", -6), (0.3, "run_away_pyupyu", -12)], {"flash"}, 2.9, sprites=planes(4, 1150, 330, dy=150, w=330)),
         K(SHOP, [], None, "", [(0, "drumroll", -10, 2.6)], {"dark"}, 4.0, pic=CN),
     ]
     # ---- 3. 会社が気づく（担当とフーバー、電卓） ----
@@ -224,7 +251,7 @@ def cuts():
         duo(NEGO, us(), 1, "イギリスで\n何をやった？", [(0, "quiz_den", -8)], (), 1.6),
         duo(NEGO, us(), 0, "掃除機を……\nたくさん売りました", [(0, "tv_professional_poon", -10, 1.2, 0.6)], (), 1.7),
         duo(NEGO, us(), 1, "航空券は\nいくらかかった？", [(0, "kaan", -8)], (), 1.7),
-        duo(NEGO, us(), 0, "……約5000万ポンド\nほど", [(0, "puni", -6)], (), 1.8),
+        duo(NEGO, us(), 0, "5000万\nポンドです", [(0, "puni", -6), (0.05, "doon_heavy", -8)], {"lines", "big"}, 2.0, "red", font="dela", sprites=monies(6, 300, 1620, 700, front=0)),
         duo(NEGO, us(CRY, HUHC), 1, "はぁ？", [HUH], (), 1.1),
         pop((MA, GRAY), "掃除機より\n高いじゃねえか！！", [(0, "explosion_bokaan", -10)], "red", 1.9),
         fact(NEGO, "イギリス法人の社長と\n幹部2人が解任された", [(0.0, "gong_match_end", -10, 1.6)], 2.7),
@@ -233,7 +260,7 @@ def cuts():
         duo(NEGO, us(), 1, "アメリカから\n人を送る", [(0, "cymbal_light_maou", -8)], (), 1.5),
         duo(NEGO, us(), 1, "約束した分は\n飛ばせ", [(0, "game_monhun_quest_start", -10, 1.6)], (), 1.9),
         fact(AIR, "飛べたのは 約22万人\n（会社は正式な数を出していない）", [(0.0, "chime_announce", -12, 1.8)], 3.0),
-        duo(AIR, hm(HAPPY, THINK), 0, "アメリカ、\n行ってきた！", [(0, "game_dq_level_up", -8)], (), 1.7, "yellow"),
+        duo(AIR, hm(HAPPY, THINK), 0, "アメリカ、\n行ってきた！", [(0, "game_dq_level_up", -8)], (), 1.9, "yellow", sprites=planes(2, 700, 250, left=False, w=300, dy=120)),
         duo(AIR, hm(HAPPY, GLARE), 1, "……行けたんかい", [(0, "tsukkomi_bashi", -6)], (), 1.5),
     ]
     # ---- 6. その後 ----
@@ -272,6 +299,7 @@ def cuts():
         K(M.SUB, [], None, "", [(0, "tv_atsumori", -14, 1.0)], (), 4.0),
     ]
     b = [x for x in b if x is not None]   # 資料がないコマは入れない
+    shout(b)
     pace(b, HOOK)
     return b, bgm
 

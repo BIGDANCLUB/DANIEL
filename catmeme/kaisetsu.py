@@ -23,7 +23,8 @@ import story_style as T
 
 W, H, FPS = D.W, D.H, D.FPS
 CAT_H = 700   # 12/24 参考との比較：猫を大きく・左右に固定
-CAPS = {"white": ((255, 255, 255), (0, 0, 0)), "yellow": ((255, 225, 0), (0, 0, 0)), "red": ((230, 20, 20), (255, 255, 255))}
+CAPS = {"white": ((255, 255, 255), (0, 0, 0)), "yellow": ((255, 225, 0), (0, 0, 0)), "red": ((230, 20, 20), (255, 255, 255)),
+        "anger": ((255, 228, 0), (225, 20, 20))}   # 怒り：黄色い字に赤ふち＋外に黒ふち（ニャースインフォの怒りの字幕の形）
 _C = {}
 SCALE = {}   # 素材ごとの大きさの調整（体が細い・小さく写る素材を大きく）。台本で決める
 
@@ -113,7 +114,7 @@ def caption(text, size, col, max_w=W - 90, brush=False):
 
     def make():
         t = text2(text, size, f, st, s, brush, max_w - 24)
-        if col != "red":
+        if col not in ("red", "anger"):
             return t
         # 赤い字（白ふち）は明るい背景や集中線の上で読みにくいので、外に黒いふちを足す
         o = Image.new("RGBA", (t.width + 36, t.height + 36), (0, 0, 0, 0))
@@ -322,7 +323,7 @@ def frame(b, t, rng):
             out = np.roll(out, (int(rng.integers(-16, 17)), int(rng.integers(-22, 23))), (0, 1))
         return out
     cats, spk = b["cats"], b["spk"]
-    emo = b.get("emo")   # 感情の背景エフェクト（fx_bg.py・12/26 ユーザー採用）：うれしい ureshii／びっくり bikkuri／おこ oko／がっかり gakkari／ひらめき hirameki／大もうけ oomouke／ときめき tokimeki／絶望 zetsubou
+    emo = b.get("emo")   # 感情の背景エフェクト（fx_bg.py）。12/26 ユーザー決定：うれしい ureshii（虹色＋肉球）と、怒り oko（ニャースインフォをまねた赤オレンジのギザギザ＋画面全体のゆれ）の2つだけ
     if "pop" in fx or emo:   # 強調：色の地＋水玉＋集中線（または感情の背景）、話す猫のドアップ、筆文字
         if emo:
             import fx_bg
@@ -334,9 +335,18 @@ def frame(b, t, rng):
         img, a = D.cat_frame(name, t, (820 if two else 940) * SCALE.get(name, 1.0) ** 0.5)
         I.over(out, img, a, int(W / 2 - a.shape[1] / 2), H - a.shape[0] + 40)
         D.put_np(out, tag(role), W / 2, H - 66)
-        c = caption(b["text"], 160 if two else 210, "white", W - 70, brush=True)
+        if emo == "oko":   # 怒り：太いゴシックの黄色い字に赤ふち＋黒ふち
+            c = caption(b["text"], 170 if two else 220, "anger", W - 70)
+        else:
+            c = caption(b["text"], 160 if two else 210, "white", W - 70, brush=True)
         D.put_np(out, c, W / 2, 50 + c[1].shape[0] / 2, 1.0 if t > 0.12 else 0.6 + 0.4 * t / 0.12)
-        if emo and emo not in ("bikkuri", "oko"):   # 感情の背景は、それ自体が動くので画面はゆらさない（びっくり・おこ だけゆらす）
+        if emo == "oko":   # 怒り：場面のあいだずっと、背景・猫・字幕ごと画面全体がはげしく小刻みにゆれる（出だしがいちばん強い）
+            z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
+            amp = 14 + 14 * max(0.0, 1 - t / 0.5)
+            dx, dy = float(rng.integers(-amp * 1.4, amp * 1.4 + 1)), float(rng.integers(-amp, amp + 1))
+            m = np.float32([[z, 0, dx + (1 - z) * W / 2], [0, z, dy + (1 - z) * H / 2]])
+            return cv2.warpAffine(out, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)   # はしは、となりの色でうめる（反対側の絵が回りこまない）
+        if emo:   # うれしい：背景そのものが動くので、画面はゆらさない
             return out
         z = 1.0 + 0.10 * max(0.0, 1 - t / 0.18) ** 2
         out = D.zoom_img(out, z)

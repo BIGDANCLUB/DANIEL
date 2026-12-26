@@ -13,9 +13,10 @@ You pull the handle, and your parachute comes out in a knot. You have about twen
 Another day, another disaster. Watch how Mike gets down, and who's waiting at the front door.
 
 What to remember:
+• Don't panic. A skydiver wears two parachutes: a main, and a reserve.
 • Check your altitude. In freefall you drop about 1,000 feet every five seconds.
 • Decide high. New jumpers are taught to decide by 2,500 feet.
-• Is it open? Can you steer it? If not, cut it loose, then pull the reserve. A reserve fired into a tangled main can wrap around it.
+• Is it open? Can you steer it? If not, cut the bad one loose first, then pull the reserve. A reserve fired into a tangled main can wrap around it.
 • Too low to cut away (below about 1,000 feet)? Jumpers are taught to go straight to the reserve.
 • The automatic device is a backup, not the plan.
 • Land with your feet and knees together, and roll.

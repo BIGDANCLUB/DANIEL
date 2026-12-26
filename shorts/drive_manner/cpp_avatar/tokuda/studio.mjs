@@ -418,6 +418,32 @@ export async function check() {
   }
   result.stanceDriftMm = +(1000 * (Math.max(...planted) - Math.min(...planted))).toFixed(4)
   if (result.stanceDriftMm > 1) throw Error('Stride exceeds reach ' + result.stanceDriftMm)
+  // Test the README path as well as the baked Walk. The root owns the
+  // forward displacement in this version, so compare in scene coordinates.
+  const { walker } = await import('../../sa3d/walk.mjs')
+  const bone = (key) => player.vrm.humanoid.getNormalizedBoneNode(key)
+  player.seek('Stand', 0)
+  const walk = walker(a.scene, bone, { stride: 0.8 })
+  const feet = ['leftFoot', 'rightFoot'].map((k) => player.vrm.humanoid.getRawBoneNode(k))
+  let delta = 0
+  for (let i = 0; i <= 60; i++) {
+    a.scene.position.z = 0
+    player.seek('Walk', i / 30)
+    const expected = feet.map((f) => f.getWorldPosition(new T.Vector3()))
+    player.seek('Stand', 0)
+    const distance = (i * 0.8) / 30
+    a.scene.position.z = distance
+    walk.step(distance)
+    player.vrm.update(0)
+    a.scene.updateMatrixWorld(true)
+    player.updateProps()
+    feet.forEach((f, k) => {
+      delta = Math.max(delta, f.getWorldPosition(new T.Vector3()).distanceTo(expected[k]))
+    })
+  }
+  a.scene.position.z = 0
+  result.liveWalkerDeviationMm = delta * 1000
+  if (delta > 0.0001) throw Error('Baked walk and live walk disagree ' + delta)
   for (const key of Object.keys(player.props)) {
     for (const joint of ['leftHand', 'rightHand', 'leftLowerArm']) {
       player.attach(key, joint)

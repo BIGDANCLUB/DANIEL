@@ -96,6 +96,7 @@
     }
   },
   "stanceDriftMm": 0.0121,
+  "liveWalkerDeviationMm": 0.00014382741048238004,
   "garment": {
     "samples": {
       "Stand": 91,

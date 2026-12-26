@@ -22,7 +22,7 @@ export function cameraFor(set, name, u) {
     case 'full': return lens([P.x - 7.5, 2.7, 3.6], [P.x + 6, .8, 3.4], 50 - 2 * u)
     case 'junction': return lens([-7.2, 2.3, .6], [-.65, 1.05, 5.2], 60 - 3 * u)
     case 'mouth': return lens([4.6, 1.7, 1.2 + .3 * u], [-.2, .95, 10.2], 44 - 3 * u)
-    case 'cross': return lens([-6.6, 2.0, -2.2], [1.6, .65, 3.4], 47 - 2 * u)
+    case 'cross': return lens([-6.9, 2.0, -2.2], [.75, .65, 3.7], 51 - 2 * u)
     case 'crossTop': return lens([-1.5, 9.5, -3.0], [1.6, 0, 4.0], 46 - 3 * u)
     case 'stream': return lens([-9.6, 3.2, .6], [.6, .7, 8.4], 48 - 2 * u)
     case 'streamHigh': return lens([-10.5, 9.5, -1.5], [4.6, 0, 9.0], 50 - 3 * u, { radius: 16 })

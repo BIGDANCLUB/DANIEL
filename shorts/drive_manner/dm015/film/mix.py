@@ -59,7 +59,7 @@ pas(at("18", "streamHigh"), 1.2, .026, .2); pas(at("19", "stream"), 1.1, .028, -
 horn(at("7", "full") + .05, .14, 1., .018, -.2); horn(at("16", "manF") + .40, .13, .95, .014, .2); horn(at("24", "behind") + .06, .15, 1.04, .018, .2); horn(at("24", "behind") + .30, .14, .92, .015, -.3)
 def coo(x, lv=.045):      # ハトの声：くっくー
     for d, n_, f0 in ((0, .10, 430), (.14, .10, 440), (.29, .30, 400)): u = T_(n_); add(x + d, (np.sin(tau * (f0 * u + 6 * np.sin(tau * 22 * u) / 6)) + .25 * np.sin(tau * 2 * f0 * u)) * np.sin(np.pi * u / n_) ** .7, lv, .1)
-coo(at("20", "birdPov") - .02, .040); coo(at("21", "bird") + .02, .050)
+coo(at("20", "bird") - .02, .040); coo(at("21", "birdWide") + .02, .050)
 # 数は1話で15回くらいまで。話の節目だけ
 se("sparkle_kirakira_01", at("1", "tFront"), .040, .9); se("car_brake", at("5", "chain2"), .055, .8); se("shakiin_01", at("7b", "tClose", .1), .060, .8); se("pikon", at("8", "junction"), .065, .7)
 se("explosion_chudoon", at("12", "cross", .55), .045, .8); se("boing_fail", at("13", "cross"), .045, .6); se("thinking_time", at("19", "stream"), .035, 1.0); se("quiz_den", at("16", "signal"), .080, .7)

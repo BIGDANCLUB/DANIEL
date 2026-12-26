@@ -12,7 +12,7 @@
  {
   "n": "2",
   "start": 2.57,
-  "end": 4.94,
+  "end": 4.85,
   "art": "talk2",
   "caption": "あら〜、いい天気！",
   "highlight": "いい天気",
@@ -21,8 +21,8 @@
  },
  {
   "n": "3",
-  "start": 5.0,
-  "end": 7.06,
+  "start": 4.91,
+  "end": 6.9,
   "art": "talk3",
   "caption": "なんか、／カチカチ言ってるわね？",
   "highlight": "カチカチ",
@@ -31,8 +31,8 @@
  },
  {
   "n": "4",
-  "start": 7.12,
-  "end": 8.46,
+  "start": 6.96,
+  "end": 8.27,
   "art": "talk4",
   "caption": "ん？止まるのか？",
   "highlight": "止まる",
@@ -41,8 +41,8 @@
  },
  {
   "n": "5",
-  "start": 8.52,
-  "end": 10.02,
+  "start": 8.33,
+  "end": 9.79,
   "art": "talk5",
   "caption": "止まんねぇのかよ！",
   "highlight": "止まんねぇ",
@@ -50,9 +50,19 @@
   "who": "otoko"
  },
  {
+  "n": "5b",
+  "start": 9.85,
+  "end": 11.22,
+  "art": "talk5b",
+  "caption": "うわっ、／危なっ！",
+  "highlight": "危なっ",
+  "row": 0,
+  "who": "onna"
+ },
+ {
   "n": "6",
-  "start": 10.08,
-  "end": 11.59,
+  "start": 11.28,
+  "end": 12.74,
   "art": "talk6",
   "caption": "どっちなんだよ〜！",
   "highlight": "どっち",
@@ -61,8 +71,8 @@
  },
  {
   "n": "7",
-  "start": 11.65,
-  "end": 14.11,
+  "start": 12.8,
+  "end": 15.26,
   "art": "talk7",
   "caption": "赤は、／ちゃ〜んと、止まる！",
   "highlight": "ちゃ〜んと",
@@ -71,8 +81,8 @@
  },
  {
   "n": "8",
-  "start": 14.36,
-  "end": 15.53,
+  "start": 15.51,
+  "end": 16.65,
   "art": "talk8",
   "caption": "えっ、故障してるの？",
   "highlight": "故障",
@@ -81,8 +91,8 @@
  },
  {
   "n": "9",
-  "start": 15.59,
-  "end": 17.45,
+  "start": 16.71,
+  "end": 18.51,
   "art": "talk9",
   "caption": "右、／入れてくださ〜い！",
   "highlight": "入れてくださ〜い",
@@ -91,8 +101,8 @@
  },
  {
   "n": "11",
-  "start": 18.51,
-  "end": 20.41,
+  "start": 19.57,
+  "end": 21.4,
   "art": "talk11",
   "caption": "今日は、すいてるわ〜",
   "highlight": "すいてるわ〜",
@@ -101,8 +111,8 @@
  },
  {
   "n": "12",
-  "start": 20.47,
-  "end": 22.41,
+  "start": 21.46,
+  "end": 23.33,
   "art": "talk12",
   "caption": "まっ！飛ばしちゃって！",
   "highlight": "飛ばし",
@@ -111,8 +121,8 @@
  },
  {
   "n": "13",
-  "start": 22.47,
-  "end": 24.19,
+  "start": 23.39,
+  "end": 25.06,
   "art": "talk13",
   "caption": "危ないわねぇ〜！",
   "highlight": "危ないわねぇ〜",
@@ -121,8 +131,8 @@
  },
  {
   "n": "14",
-  "start": 24.25,
-  "end": 26.19,
+  "start": 25.12,
+  "end": 26.99,
   "art": "talk14",
   "caption": "私を、／見習ってほしいわ〜",
   "highlight": "見習って",
@@ -130,9 +140,19 @@
   "who": "tokuda"
  },
  {
+  "n": "15a",
+  "start": 27.05,
+  "end": 27.68,
+  "art": "talk15a",
+  "caption": "うおっ！！",
+  "highlight": "うおっ",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
   "n": "15",
-  "start": 26.25,
-  "end": 28.16,
+  "start": 27.74,
+  "end": 29.59,
   "art": "talk15",
   "caption": "入るなら、言えよ〜！",
   "highlight": "言えよ〜",
@@ -141,8 +161,8 @@
  },
  {
   "n": "16",
-  "start": 28.22,
-  "end": 29.97,
+  "start": 29.65,
+  "end": 31.34,
   "art": "talk16",
   "caption": "ちゃんと、出したわよぉ？",
   "highlight": "出したわよぉ",
@@ -151,8 +171,8 @@
  },
  {
   "n": "17",
-  "start": 30.03,
-  "end": 30.82,
+  "start": 31.4,
+  "end": 32.15,
   "art": "talk17",
   "caption": "えっ…どっち？",
   "highlight": "どっち",
@@ -160,9 +180,19 @@
   "who": "walker"
  },
  {
+  "n": "17b",
+  "start": 32.21,
+  "end": 33.2,
+  "art": "talk17b",
+  "caption": "うわぁっ！",
+  "highlight": "うわぁっ",
+  "row": 0,
+  "who": "walker"
+ },
+ {
   "n": "18",
-  "start": 30.88,
-  "end": 32.88,
+  "start": 33.26,
+  "end": 35.19,
   "art": "talk18",
   "caption": "しょ、少々／お待ちください…！",
   "highlight": "お待ちください",
@@ -171,8 +201,8 @@
  },
  {
   "n": "19",
-  "start": 32.94,
-  "end": 34.72,
+  "start": 35.25,
+  "end": 36.97,
   "art": "talk19",
   "caption": "あら、お先に〜！",
   "highlight": "お先に〜",
@@ -180,9 +210,19 @@
   "who": "tokuda"
  },
  {
+  "n": "19b",
+  "start": 37.03,
+  "end": 38.21,
+  "art": "talk19b",
+  "caption": "ちょっ、／ぶつかる〜！",
+  "highlight": "ぶつかる〜",
+  "row": 0,
+  "who": "onna"
+ },
+ {
   "n": "20",
-  "start": 34.78,
-  "end": 36.25,
+  "start": 38.27,
+  "end": 39.69,
   "art": "talk20",
   "caption": "みんな、ついてくるわね？",
   "highlight": "ついてくる",
@@ -191,8 +231,8 @@
  },
  {
   "n": "21",
-  "start": 36.31,
-  "end": 38.35,
+  "start": 39.75,
+  "end": 41.71,
   "art": "talk21",
   "caption": "人気者かしら〜！",
   "highlight": "人気者",
@@ -201,8 +241,8 @@
  },
  {
   "n": "22",
-  "start": 38.41,
-  "end": 39.42,
+  "start": 41.77,
+  "end": 42.75,
   "art": "talk22",
   "caption": "ついてますよ〜！",
   "highlight": "ついてますよ〜",
@@ -211,8 +251,8 @@
  },
  {
   "n": "23",
-  "start": 39.48,
-  "end": 41.2,
+  "start": 42.81,
+  "end": 44.47,
   "art": "talk23",
   "caption": "ハザードー！！",
   "highlight": "ハザードー",
@@ -221,8 +261,8 @@
  },
  {
   "n": "24",
-  "start": 41.26,
-  "end": 43.54,
+  "start": 44.53,
+  "end": 46.72,
   "art": "talk24",
   "caption": "えっ？／私、若いって？",
   "highlight": "若い",
@@ -231,8 +271,8 @@
  },
  {
   "n": "25",
-  "start": 43.6,
-  "end": 45.75,
+  "start": 46.78,
+  "end": 48.85,
   "art": "talk25",
   "caption": "や〜だ、もう〜！",
   "highlight": "や〜だ",
@@ -240,9 +280,19 @@
   "who": "tokuda"
  },
  {
+  "n": "25b",
+  "start": 48.91,
+  "end": 50.51,
+  "art": "talk25b",
+  "caption": "前！前、見ろ〜！",
+  "highlight": "見ろ〜",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
   "n": "26",
-  "start": 45.81,
-  "end": 48.27,
+  "start": 50.57,
+  "end": 53.03,
   "art": "talk26",
   "caption": "今日も、安全運転！",
   "highlight": "安全運転",
@@ -251,8 +301,8 @@
  },
  {
   "n": "27",
-  "start": 48.89,
-  "end": 51.35,
+  "start": 53.65,
+  "end": 56.11,
   "art": "talk27",
   "caption": "みんな、／運転が荒いわぁ〜",
   "highlight": "荒いわぁ〜",
@@ -261,8 +311,8 @@
  },
  {
   "n": "10",
-  "start": 17.49,
-  "end": 18.51,
+  "start": 18.55,
+  "end": 19.57,
   "art": "note10",
   "caption": "右だけ、大渋滞",
   "highlight": "",
@@ -271,8 +321,8 @@
  },
  {
   "n": "6",
-  "start": 10.13,
-  "end": 11.56,
+  "start": 11.33,
+  "end": 12.71,
   "art": "note6",
   "caption": "5分後",
   "highlight": "",
@@ -280,9 +330,19 @@
   "who": "otoko"
  },
  {
+  "n": "5b",
+  "start": 9.9,
+  "end": 11.19,
+  "art": "note5b",
+  "caption": "あわや、追突",
+  "highlight": "",
+  "row": 0,
+  "who": "onna"
+ },
+ {
   "n": "15",
-  "start": 26.3,
-  "end": 28.13,
+  "start": 27.79,
+  "end": 29.56,
   "art": "note15",
   "caption": "合図が、伝わらない",
   "highlight": "",
@@ -290,9 +350,29 @@
   "who": "otoko"
  },
  {
+  "n": "17b",
+  "start": 32.26,
+  "end": 33.17,
+  "art": "note17b",
+  "caption": "歩行者が、いるのに",
+  "highlight": "",
+  "row": 0,
+  "who": "walker"
+ },
+ {
+  "n": "25b",
+  "start": 48.96,
+  "end": 50.48,
+  "art": "note25b",
+  "caption": "手ばなし運転",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
   "n": "27",
-  "start": 50.721,
-  "end": 52.32,
+  "start": 55.4324,
+  "end": 56.98667,
   "art": "result",
   "caption": "本人は、気づいていない。",
   "highlight": "",

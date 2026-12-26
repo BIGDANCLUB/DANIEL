@@ -12,7 +12,7 @@
   "who": "tokuda",
   "text": "あら〜、いい天気！",
   "file": "lines/02_tokuda.wav",
-  "sec": 2.34,
+  "sec": 2.247,
   "take": "02_tokuda_sp1"
  },
  {
@@ -20,7 +20,7 @@
   "who": "tokuda",
   "text": "なんか、カチカチ言ってるわね？",
   "file": "lines/03_tokuda.wav",
-  "sec": 2.03,
+  "sec": 1.957,
   "take": "03_tokuda_sp0"
  },
  {
@@ -28,7 +28,7 @@
   "who": "otoko",
   "text": "ん？止まるのか？",
   "file": "lines/04_otoko.wav",
-  "sec": 1.31,
+  "sec": 1.272,
   "take": "04_otoko_sp1"
  },
  {
@@ -36,15 +36,23 @@
   "who": "otoko",
   "text": "止まんねぇのかよ！",
   "file": "lines/05_otoko.wav",
-  "sec": 1.47,
+  "sec": 1.424,
   "take": "05_otoko_sp0"
+ },
+ {
+  "n": "05b",
+  "who": "onna",
+  "text": "うわっ、危なっ！",
+  "file": "lines/05b_onna.wav",
+  "sec": 1.185,
+  "take": "05b_onna_sp2"
  },
  {
   "n": "06",
   "who": "otoko",
   "text": "どっちなんだよ〜！",
   "file": "lines/06_otoko.wav",
-  "sec": 1.48,
+  "sec": 1.432,
   "take": "06_otoko_sp1"
  },
  {
@@ -60,7 +68,7 @@
   "who": "onna",
   "text": "えっ、故障してるの？",
   "file": "lines/08_onna.wav",
-  "sec": 1.14,
+  "sec": 1.103,
   "take": "08_onna_sp4"
  },
  {
@@ -68,7 +76,7 @@
   "who": "onna",
   "text": "右、入れてくださ〜い！",
   "file": "lines/09_onna.wav",
-  "sec": 1.83,
+  "sec": 1.766,
   "take": "09_onna_sp0"
  },
  {
@@ -76,7 +84,7 @@
   "who": "tokuda",
   "text": "今日は、すいてるわ〜",
   "file": "lines/11_tokuda.wav",
-  "sec": 1.87,
+  "sec": 1.804,
   "take": "11_tokuda_sp4"
  },
  {
@@ -84,7 +92,7 @@
   "who": "tokuda",
   "text": "まっ！飛ばしちゃって！",
   "file": "lines/12_tokuda.wav",
-  "sec": 1.91,
+  "sec": 1.84,
   "take": "12_tokuda_sp2"
  },
  {
@@ -92,7 +100,7 @@
   "who": "tokuda",
   "text": "危ないわねぇ〜！",
   "file": "lines/13_tokuda.wav",
-  "sec": 1.69,
+  "sec": 1.638,
   "take": "13_tokuda_sp1"
  },
  {
@@ -100,15 +108,23 @@
   "who": "tokuda",
   "text": "私を、見習ってほしいわ〜",
   "file": "lines/14_tokuda.wav",
-  "sec": 1.91,
+  "sec": 1.844,
   "take": "14_tokuda_sp1"
+ },
+ {
+  "n": "15a",
+  "who": "otoko",
+  "text": "うおっ！！",
+  "file": "lines/15a_otoko.wav",
+  "sec": 0.38,
+  "take": "15a_otoko_sp0"
  },
  {
   "n": "15",
   "who": "otoko",
   "text": "入るなら、言えよ〜！",
   "file": "lines/15_otoko.wav",
-  "sec": 1.88,
+  "sec": 1.816,
   "take": "15_otoko_sp1"
  },
  {
@@ -116,7 +132,7 @@
   "who": "tokuda",
   "text": "ちゃんと、出したわよぉ？",
   "file": "lines/16_tokuda.wav",
-  "sec": 1.72,
+  "sec": 1.655,
   "take": "16_tokuda_sp1"
  },
  {
@@ -124,15 +140,23 @@
   "who": "walker",
   "text": "えっ…どっち？",
   "file": "lines/17_walker.wav",
-  "sec": 0.76,
+  "sec": 0.725,
   "take": "17_walker_sp1"
+ },
+ {
+  "n": "17b",
+  "who": "walker",
+  "text": "うわぁっ！",
+  "file": "lines/17b_walker.wav",
+  "sec": 0.707,
+  "take": "17b_walker_sp0"
  },
  {
   "n": "18",
   "who": "busman",
   "text": "しょ、少々お待ちください…！",
   "file": "lines/18_busman.wav",
-  "sec": 1.97,
+  "sec": 1.898,
   "take": "18_busman_sp3"
  },
  {
@@ -140,15 +164,23 @@
   "who": "tokuda",
   "text": "あら、お先に〜！",
   "file": "lines/19_tokuda.wav",
-  "sec": 1.75,
+  "sec": 1.687,
   "take": "19_tokuda_sp1"
+ },
+ {
+  "n": "19b",
+  "who": "onna",
+  "text": "ちょっ、ぶつかる〜！",
+  "file": "lines/19b_onna.wav",
+  "sec": 1.147,
+  "take": "19b_onna_sp3"
  },
  {
   "n": "20",
   "who": "tokuda",
   "text": "みんな、ついてくるわね？",
   "file": "lines/20_tokuda.wav",
-  "sec": 1.44,
+  "sec": 1.388,
   "take": "20_tokuda_sp2"
  },
  {
@@ -156,7 +188,7 @@
   "who": "tokuda",
   "text": "人気者かしら〜！",
   "file": "lines/21_tokuda.wav",
-  "sec": 2.01,
+  "sec": 1.931,
   "take": "21_tokuda_sp1"
  },
  {
@@ -164,7 +196,7 @@
   "who": "onna",
   "text": "ついてますよ〜！",
   "file": "lines/22_onna.wav",
-  "sec": 0.98,
+  "sec": 0.948,
   "take": "22_onna_sp1"
  },
  {
@@ -172,7 +204,7 @@
   "who": "otoko",
   "text": "ハザードー！！",
   "file": "lines/23_otoko.wav",
-  "sec": 1.69,
+  "sec": 1.632,
   "take": "23_otoko_sp0"
  },
  {
@@ -180,7 +212,7 @@
   "who": "tokuda",
   "text": "えっ？私、若いって？",
   "file": "lines/24_tokuda.wav",
-  "sec": 2.25,
+  "sec": 2.158,
   "take": "24_tokuda_sp4"
  },
  {
@@ -188,8 +220,16 @@
   "who": "tokuda",
   "text": "や〜だ、もう〜！",
   "file": "lines/25_tokuda.wav",
-  "sec": 2.12,
+  "sec": 2.042,
   "take": "25_tokuda_sp0"
+ },
+ {
+  "n": "25b",
+  "who": "otoko",
+  "text": "前！前、見ろ〜！",
+  "file": "lines/25b_otoko.wav",
+  "sec": 1.57,
+  "take": "25b_otoko_sp1"
  },
  {
   "n": "26",
@@ -204,7 +244,7 @@
   "who": "tokuda",
   "text": "みんな、運転が荒いわぁ〜",
   "file": "lines/27_tokuda.wav",
-  "sec": 2.55,
+  "sec": 2.456,
   "take": "27_tokuda_sp4"
  }
 ]

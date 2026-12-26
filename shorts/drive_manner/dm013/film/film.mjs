@@ -24,7 +24,7 @@ export async function build(w, fps) {
   function sample(t) {
     const c = shots.find((e) => t >= e.start && t < e.end) ?? shots.at(-1)
     const n = parseInt(c.n), u = (t - c.start) / (c.end - c.start), nm = c.name
-    return { t, id: c.n, name: nm, u, sec: t - c.start, cueU: clamp((t - c.cue[0]) / (c.cue[1] - c.cue[0])), mouth: voices(t), toss: nm === 'throw' ? u : -1, drop: nm === 'pick' && n === 4 ? clamp(u * 1.6) : 1, lift: nm !== 'pick' ? 0 : n === 6 ? .35 + .65 * u : clamp((u - .66) / .34), pass: n === 31 ? clamp((t - c.cue[0]) / 1.35) : 0 }
+    return { t, id: c.n, name: nm, u, sec: t - c.start, cueU: clamp((t - c.cue[0]) / (c.cue[1] - c.cue[0])), mouth: voices(t), ct: t - c.cue[0], toss: nm === 'throw' ? u : -1, drop: nm === 'pick' && n === 4 ? clamp(u * 1.6) : 1, lift: nm !== 'pick' ? 0 : n === 6 ? .35 + .65 * u : clamp((u - .66) / .34), pass: n === 31 ? clamp((t - c.cue[0]) / 1.35) : 0 }
   }
   return (i) => {
     const t = i / fps, s = sample(t)

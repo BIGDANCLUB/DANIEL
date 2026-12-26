@@ -60,10 +60,13 @@ for s_ in shots:
             for d, p in ((0, 1.), (.52 * PH, .8)):
                 if k * PH + d < s_["end"] - s_["start"] - .04: tick(s_["start"] + k * PH + d, p, lv * (2. if s_["name"] == "meter" else 1))
 for n, d in (("12", 0), ("13", 0)): pas(at(n, "pass", 0), 1.1, .034, -.3); pas(st(n) + 1.0, 1.0, .020, -.3)
+def screech(x, d, lv=.030, pan=0): u = T_(d); f = 1180 - 260 * u / d + 26 * np.sin(tau * 37 * u); add(x, (np.sin(tau * np.cumsum(f) / R) * (.6 + .4 * rng.random(len(u))) + .5 * np.sin(tau * np.cumsum(f * 1.51) / R) + .5 * noise(d, 3)) * np.minimum(1, u * 60) * np.minimum(1, (d - u) * 9), lv, pan)
+screech(at("15a", "cut") + .04, .55, .032, -.1); screech(at("19b", "squeeze") + .05, .5, .026, .2); pas(at("17b", "jump"), .95, .075, -.1);
+horn(at("19b", "squeeze") + .12, .30, 1.04, .022, .2); horn(at("25b", "weave") + .10, .26, .97, .020, .2)
 horn(at("5", "manView") + .02, .16, 1., .022, -.2); horn(at("20", "line") + .10, .14, 1.06, .016, .2); horn(at("20", "line") + .34, .14, .94, .016, -.2)
 # 数は1話で15回くらいまで。話の節目だけ
-se("sparkle_kirakira_01", at("2", "pov"), .040, .9); se("pikon", at("3", "meter"), .070, .7); se("car_brake", at("5", "manSide"), .040, .6); se("cuckoo_pappo", st("6"), .055)
-se("question_mark_pop_confused_huh", at("8", "ladyF"), .045, .7); se("taiko_dodon_01", at("10", "plan"), .080, .95); se("shakiin_01", at("14", "tClose", .1), .065, .8); se("quiz_den", at("15", "change"), .080, .7)
+se("sparkle_kirakira_01", at("2", "pov"), .040, .9); se("pikon", at("3", "meter"), .070, .7); se("car_brake", at("5b", "chain"), .055, .8); se("cuckoo_pappo", st("6"), .055)
+se("question_mark_pop_confused_huh", at("8", "ladyF"), .045, .7); se("taiko_dodon_01", at("10", "plan"), .080, .95); se("shakiin_01", at("14", "tClose", .1), .065, .8); se("quiz_den", at("15", "cutTop"), .080, .7)
 se("hatena_mono_tilt", at("17", "walker"), .045, .7); se("sparkle_kirakira_01", at("21", "tClose"), .045, .9); se("explosion_bokaan", at("23", "manF"), .040, .9); se("boing_fail", en("24") - .12, .045, .6)
 se("chin_bell_failure_sad_ending", en("27") + .02, .080, .92)
 print("効果音", sum(used.values()), "回", len(used), "種類")

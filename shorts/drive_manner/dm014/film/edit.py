@@ -15,6 +15,7 @@ CUES = """
 3|なんかかちかちいってるわね|カチカチ|4|meter:40 tSide:34 meter:26|0
 4|んとまるのか|止まる||manView:50 manF:50|0
 5|とまんねえのかよ|止まんねぇ||manSide:45 manView:55|0
+5b|うわあぶなっ|危なっ|4|chain:62 ladyF:38|0
 6|どっちなんだよお|どっち||rearClose:46 manF:54|0
 7|あかわちゃあんととまる|ちゃ〜んと|3|signal:36 tFront:38 rearClose:26|0
 8|えっこしょうしてるの|故障||ladyF:55 behind:45|0
@@ -24,17 +25,21 @@ CUES = """
 12|まっとばしちゃって|飛ばし||pass:42 tWin:58|0
 13|あぶないわねえ|危ないわねぇ〜||pass:42 tFront:58|0
 14|わたしをみならってほしいわあ|見習って|3|tClose:58 rear:42|0
-15|はいるならいえよお|言えよ〜||change:58 manF:42|0
+15a|うおっ|うおっ||cut:1|0
+15|はいるならいえよお|言えよ〜||manF:44 cutTop:56|0
 16|ちゃんとだしたわよお|出したわよぉ||tFront:58 change:42|0
 17|えっどっち|どっち||zebra:52 walker:48|0
+17b|うわあっ|うわぁっ||jump:1|0
 18|しょしょうしょうおまちください|お待ちください|5|busF:42 busman:58|0
 19|あらおさきにい|お先に〜||busPass:48 tFront:52|0
+19b|ちょっぶつかるう|ぶつかる〜|4|squeeze:58 ladyWin:42|0
 20|みんなついてくるわね|ついてくる||tSide:34 line:40 mirror:26|0
 21|にんきものかしらあ|人気者||tClose:56 line:44|0
 22|ついてますよお|ついてますよ〜||ladyWin:1|0
 23|はざあどお|ハザードー||manF:55 rearClose:45|0
 24|えっわたしわかいって|若い|3|tWin:44 tFront:56|0
 25|やあだもうう|や〜だ||tFront:56 tWin:44|0
+25b|まえまえみろお|見ろ〜||weave:62 manF:38|0
 26|きょうもあんぜんうんてん|安全運転||rear:40 tClose:60|0
 27|みんなうんてんがあらいわあ|荒いわぁ〜|4|mirror:26 tFront:28 end:46|0
 """.strip().splitlines()
@@ -77,7 +82,7 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     p = np.pad(x, (0, -len(x) % 240)); pw = np.sqrt((p.reshape(-1, 240) ** 2).mean(1)); live = np.flatnonzero(pw > min(.004, .035 * pw.max())); a, b = int(live[0]), int(live[-1]) + 1
     y = p[a * 240:b * 240].copy(); y[:36] *= np.linspace(0, 1, 36); y[-36:] *= np.linspace(1, 0, 36)
     t = .2 if not i else round(end + (GAP if over <= 0 else 0) - over, 4) if over >= 0 else round(end - over, 4)
-    end = round(t + len(y) / R + 0, 4); v = pw[a:b]; voices.append(dict(n=n, who=r["who"], file=r["file"], text=r["text"], start=t, end=end, trim10ms=[a, b])); arr[n] = y
+    end = round(t + len(y) / R + {'5b': .15, '15a': .22, '17b': .25}.get(n, 0), 4); v = pw[a:b]; voices.append(dict(n=n, who=r["who"], file=r["file"], text=r["text"], start=t, end=end, trim10ms=[a, b])); arr[n] = y
     ph = phone(yomi); ref = np.percentile(v, 86); rms = np.sqrt(np.convolve(v * v, np.ones(5) / 5, "same"))
     amp = np.clip((rms / ref) ** .62, 0, 1) * np.clip((v / ref - .037) * 10, 0, 1); pos = np.cumsum(v > ref * .06); pos = pos / max(1, pos[-1])
     mouth[n] = [[ph[min(len(ph) - 1, int(q * len(ph)))], round(float(g), 3)] for g, q in zip(amp, pos)]
@@ -94,7 +99,7 @@ for v in voices:
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 q = [s for s in shots if s["n"] == "10"][0]; cap("10", q["start"] + .02, q["end"], "note10", "右だけ、大渋滞")
-for n, x in (("6", "5分後"), ("15", "合図が、伝わらない")): cap(n, vt[n]["start"] + .05, vt[n]["end"], "note" + n, x)
+for n, x in (("6", "5分後"), ("5b", "あわや、追突"), ("15", "合図が、伝わらない"), ("17b", "歩行者が、いるのに"), ("25b", "手ばなし運転")): cap(n, vt[n]["start"] + .05, vt[n]["end"], "note" + n, x)
 c = [s for s in shots if s["n"] == "27" and s["name"] == "end"][0]; cap("27", c["start"] + .40, T - .08, "result", "本人は、気づいていない。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

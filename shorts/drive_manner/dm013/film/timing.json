@@ -5,10 +5,10 @@
   "file": "lines/01_kanamori.wav",
   "text": "ほいっ、ポイっとな！",
   "start": 0.2,
-  "end": 1.2,
+  "end": 1.18,
   "trim10ms": [
    0,
-   100
+   98
   ]
  },
  {
@@ -16,11 +16,11 @@
   "who": "kanamori",
   "file": "lines/02_kanamori.wav",
   "text": "車ん中は、きれいが一番！",
-  "start": 1.29,
-  "end": 3.6,
+  "start": 1.23,
+  "end": 3.47,
   "trim10ms": [
    0,
-   231
+   224
   ]
  },
  {
@@ -28,11 +28,11 @@
   "who": "kanamori",
   "file": "lines/03_kanamori.wav",
   "text": "ほら見ろ、ホコリゼロだぜ！",
-  "start": 3.69,
-  "end": 6.1,
+  "start": 3.52,
+  "end": 5.85,
   "trim10ms": [
    0,
-   241
+   233
   ]
  },
  {
@@ -40,11 +40,11 @@
   "who": "kanamori",
   "file": "lines/05_kanamori.wav",
   "text": "これも、いらねぇ！ポイ！",
-  "start": 7.19,
-  "end": 8.48,
+  "start": 6.75,
+  "end": 8.0,
   "trim10ms": [
    0,
-   129
+   125
   ]
  },
  {
@@ -52,11 +52,11 @@
   "who": "kanamori",
   "file": "lines/06_kanamori.wav",
   "text": "誰かが片づけんだろ！",
-  "start": 8.57,
-  "end": 10.82,
+  "start": 8.05,
+  "end": 10.22,
   "trim10ms": [
    0,
-   225
+   217
   ]
  },
  {
@@ -64,11 +64,11 @@
   "who": "kanamori",
   "file": "lines/07_kanamori.wav",
   "text": "まとめて、ポイポイポーイ！",
-  "start": 10.91,
-  "end": 13.18,
+  "start": 10.27,
+  "end": 12.46,
   "trim10ms": [
    0,
-   227
+   219
   ]
  },
  {
@@ -76,11 +76,11 @@
   "who": "kanamori",
   "file": "lines/08_kanamori.wav",
   "text": "あ〜、スッキリした！",
-  "start": 13.27,
-  "end": 15.25,
+  "start": 12.51,
+  "end": 14.42,
   "trim10ms": [
    0,
-   198
+   191
   ]
  },
  {
@@ -88,11 +88,11 @@
   "who": "kanamori",
   "file": "lines/09_kanamori.wav",
   "text": "…ん？誰か来る？",
-  "start": 15.34,
-  "end": 16.51,
+  "start": 14.47,
+  "end": 15.59,
   "trim10ms": [
    0,
-   117
+   112
   ]
  },
  {
@@ -100,11 +100,11 @@
   "who": "kanamori",
   "file": "lines/10_kanamori.wav",
   "text": "チッ、赤かよ",
-  "start": 16.6,
-  "end": 17.77,
+  "start": 15.64,
+  "end": 16.76,
   "trim10ms": [
    0,
-   117
+   112
   ]
  },
  {
@@ -112,11 +112,11 @@
   "who": "kanamori",
   "file": "lines/11_kanamori.wav",
   "text": "あ？なんだよ",
-  "start": 17.86,
-  "end": 19.13,
+  "start": 16.81,
+  "end": 18.05,
   "trim10ms": [
    0,
-   127
+   124
   ]
  },
  {
@@ -124,11 +124,11 @@
   "who": "kowamote",
   "file": "lines/12_kowamote.wav",
   "text": "…落としましたよ",
-  "start": 19.22,
-  "end": 20.08,
+  "start": 18.1,
+  "end": 18.92,
   "trim10ms": [
    0,
-   86
+   82
   ]
  },
  {
@@ -136,8 +136,8 @@
   "who": "kanamori",
   "file": "lines/13_kanamori.wav",
   "text": "ひっ！？",
-  "start": 20.17,
-  "end": 20.75,
+  "start": 18.97,
+  "end": 19.38,
   "trim10ms": [
    0,
    16
@@ -148,11 +148,11 @@
   "who": "kanamori",
   "file": "lines/14_kanamori.wav",
   "text": "い、いや、俺のじゃ…",
-  "start": 20.84,
-  "end": 22.05,
+  "start": 19.43,
+  "end": 20.61,
   "trim10ms": [
    0,
-   121
+   118
   ]
  },
  {
@@ -160,11 +160,11 @@
   "who": "kowamote",
   "file": "lines/15_kowamote.wav",
   "text": "いえ、あなたのです",
-  "start": 22.14,
-  "end": 23.15,
+  "start": 20.66,
+  "end": 21.63,
   "trim10ms": [
    0,
-   101
+   97
   ]
  },
  {
@@ -172,11 +172,11 @@
   "who": "kowamote",
   "file": "lines/16_kowamote.wav",
   "text": "お名前、書いてあります",
-  "start": 23.24,
-  "end": 24.38,
+  "start": 21.68,
+  "end": 22.78,
   "trim10ms": [
    0,
-   114
+   110
   ]
  },
  {
@@ -184,11 +184,11 @@
   "who": "kanamori",
   "file": "lines/17_kanamori.wav",
   "text": "残クレの紙ぃぃ！",
-  "start": 24.47,
-  "end": 26.58,
+  "start": 22.83,
+  "end": 24.86,
   "trim10ms": [
    0,
-   211
+   203
   ]
  },
  {
@@ -196,11 +196,11 @@
   "who": "kowamote",
   "file": "lines/18_kowamote.wav",
   "text": "こちらも、落としましたよ",
-  "start": 26.67,
-  "end": 28.06,
+  "start": 24.91,
+  "end": 26.25,
   "trim10ms": [
    0,
-   139
+   134
   ]
  },
  {
@@ -208,11 +208,11 @@
   "who": "kowamote",
   "file": "lines/19_kowamote.wav",
   "text": "こちらも。こちらも",
-  "start": 28.15,
-  "end": 29.3,
+  "start": 26.3,
+  "end": 27.41,
   "trim10ms": [
    0,
-   115
+   111
   ]
  },
  {
@@ -220,11 +220,11 @@
   "who": "kanamori",
   "file": "lines/20_kanamori.wav",
   "text": "も、もう、いいですって！",
-  "start": 29.39,
-  "end": 31.28,
+  "start": 27.46,
+  "end": 29.29,
   "trim10ms": [
    0,
-   189
+   183
   ]
  },
  {
@@ -232,11 +232,11 @@
   "who": "kanamori",
   "file": "lines/21_kanamori.wav",
   "text": "も、もう入んねぇ！",
-  "start": 31.37,
-  "end": 33.01,
+  "start": 29.34,
+  "end": 30.91,
   "trim10ms": [
    0,
-   164
+   157
   ]
  },
  {
@@ -244,11 +244,11 @@
   "who": "kowamote",
   "file": "lines/22_kowamote.wav",
   "text": "まだ、3袋あります",
-  "start": 33.1,
-  "end": 34.83,
+  "start": 30.96,
+  "end": 32.62,
   "trim10ms": [
    0,
-   173
+   166
   ]
  },
  {
@@ -256,11 +256,11 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "す、すいませんでした！",
-  "start": 34.92,
-  "end": 36.64,
+  "start": 32.67,
+  "end": 34.33,
   "trim10ms": [
    0,
-   172
+   166
   ]
  },
  {
@@ -268,11 +268,11 @@
   "who": "kowamote",
   "file": "lines/24_kowamote.wav",
   "text": "お礼は、結構です",
-  "start": 36.73,
-  "end": 38.12,
+  "start": 34.38,
+  "end": 35.72,
   "trim10ms": [
    0,
-   139
+   134
   ]
  },
  {
@@ -280,11 +280,11 @@
   "who": "kowamote",
   "file": "lines/25_kowamote.wav",
   "text": "今日、町内清掃の日なんです",
-  "start": 38.21,
-  "end": 39.97,
+  "start": 35.77,
+  "end": 37.46,
   "trim10ms": [
    0,
-   176
+   169
   ]
  },
  {
@@ -292,11 +292,11 @@
   "who": "kowamote",
   "file": "lines/26_kowamote.wav",
   "text": "…ご一緒に、どうです？",
-  "start": 40.06,
-  "end": 41.03,
+  "start": 37.51,
+  "end": 38.45,
   "trim10ms": [
    0,
-   97
+   94
   ]
  },
  {
@@ -304,11 +304,11 @@
   "who": "kanamori",
   "file": "lines/27_kanamori.wav",
   "text": "は、はい、喜んで！",
-  "start": 41.12,
-  "end": 42.08,
+  "start": 38.5,
+  "end": 39.42,
   "trim10ms": [
    0,
-   96
+   92
   ]
  },
  {
@@ -316,11 +316,11 @@
   "who": "kanamori",
   "file": "lines/28_kanamori.wav",
   "text": "これ、着るんすか！？",
-  "start": 42.17,
-  "end": 43.69,
+  "start": 39.47,
+  "end": 40.94,
   "trim10ms": [
    0,
-   152
+   147
   ]
  },
  {
@@ -328,11 +328,11 @@
   "who": "kanamori",
   "file": "lines/29_kanamori.wav",
   "text": "腰が、痛ぇ…",
-  "start": 43.78,
-  "end": 45.48,
+  "start": 40.99,
+  "end": 42.62,
   "trim10ms": [
    0,
-   170
+   163
   ]
  },
  {
@@ -340,11 +340,11 @@
   "who": "kowamote",
   "file": "lines/30_kowamote.wav",
   "text": "あと、2丁目もお願いします",
-  "start": 45.57,
-  "end": 47.16,
+  "start": 42.67,
+  "end": 44.22,
   "trim10ms": [
    0,
-   159
+   155
   ]
  },
  {
@@ -352,11 +352,11 @@
   "who": "kanamori",
   "file": "lines/31_kanamori.wav",
   "text": "おい！捨てんじゃねぇ！",
-  "start": 47.25,
-  "end": 48.65,
+  "start": 44.27,
+  "end": 45.61,
   "trim10ms": [
    0,
-   140
+   134
   ]
  },
  {
@@ -364,11 +364,11 @@
   "who": "kanamori",
   "file": "lines/32_kanamori.wav",
   "text": "道は、ゴミ箱じゃねぇ！",
-  "start": 48.74,
-  "end": 51.41,
+  "start": 45.66,
+  "end": 48.23,
   "trim10ms": [
    0,
-   267
+   257
   ]
  },
  {
@@ -376,8 +376,8 @@
   "who": "kanamori",
   "file": "lines/33_kanamori.wav",
   "text": "…あ",
-  "start": 51.5,
-  "end": 52.02,
+  "start": 48.28,
+  "end": 48.63,
   "trim10ms": [
    0,
    10
@@ -388,11 +388,11 @@
   "who": "kanamori",
   "file": "lines/34_kanamori.wav",
   "text": "二度と、捨てませぇぇん！",
-  "start": 52.11,
-  "end": 53.88,
+  "start": 48.68,
+  "end": 50.39,
   "trim10ms": [
    0,
-   177
+   171
   ]
  }
 ]

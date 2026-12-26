@@ -70,6 +70,7 @@ async function run() {
       const poses=JSON.parse(process.argv[3]||'{"front":{},"side":{"yaw":90},"angle":{"yaw":45},"back":{"yaw":180},"body":{"w":360,"h":640,"span":1920,"y":960},"sit":{"span":1680,"y":973,"yaw":60,"motion":"Drive","w":520,"h":640}}')
       for(const [name,config] of Object.entries(poses))await shot('.tmp/'+name+'.png',config)
     }
+    if(mode==='proof'||mode==='views')for(const name of (process.argv.slice(3).length?process.argv.slice(3):['props','actions','driving','compare_cast','expressions'])){binary((mode==='views'?'out/':'.tmp/')+name+'.jpg',await invoke('sheet',name,mode==='proof'));console.log(name)}
     if(mode==='overlay'||mode==='views')for(const kind of ['face','body'])binary((mode==='views'?'out/':'.tmp/')+'overlay_'+kind+'.jpg',await invoke('overlay',kind,mode==='overlay'))
     if(mode==='probe')console.log(await invoke('contacts'))
     if(mode==='cloth')console.log(JSON.stringify(await invoke('clothCheck',true)))

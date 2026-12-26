@@ -1,0 +1,176 @@
+[
+ {
+  "n": "01",
+  "who": "tokuda",
+  "text": "ガム1個ね。駐車券ちょうだい",
+  "file": "lines/01_tokuda.wav"
+ },
+ {
+  "n": "02",
+  "who": "clerk",
+  "text": "は、はい…どうぞ",
+  "file": "lines/02_clerk.wav"
+ },
+ {
+  "n": "03",
+  "who": "tokuda",
+  "text": "さ、美容院行ってこよ〜",
+  "file": "lines/03_tokuda.wav"
+ },
+ {
+  "n": "04",
+  "who": "tokuda",
+  "text": "もやし1袋。はい、駐車券！",
+  "file": "lines/04_tokuda.wav"
+ },
+ {
+  "n": "05",
+  "who": "tokuda",
+  "text": "次は、お友だちとランチ〜",
+  "file": "lines/05_tokuda.wav"
+ },
+ {
+  "n": "06",
+  "who": "tokuda",
+  "text": "あめ1個。もう、わかるわよね？",
+  "file": "lines/06_tokuda.wav"
+ },
+ {
+  "n": "07",
+  "who": "guest",
+  "text": "全然、空かないな…",
+  "file": "lines/07_guest.wav"
+ },
+ {
+  "n": "08",
+  "who": "clerk",
+  "text": "あの車、朝からずっと…！",
+  "file": "lines/08_clerk.wav"
+ },
+ {
+  "n": "09",
+  "who": "manager",
+  "text": "お客様、お待ちください！",
+  "file": "lines/09_manager.wav"
+ },
+ {
+  "n": "10",
+  "who": "manager",
+  "text": "お買い物の間だけで、お願いします",
+  "file": "lines/10_manager.wav"
+ },
+ {
+  "n": "11",
+  "who": "tokuda",
+  "text": "え〜？私、お客さんよ？",
+  "file": "lines/11_tokuda.wav"
+ },
+ {
+  "n": "12",
+  "who": "tokuda",
+  "text": "ほら、ちゃんと買ってるじゃない！",
+  "file": "lines/12_tokuda.wav"
+ },
+ {
+  "n": "13",
+  "who": "manager",
+  "text": "3回で、98円です…",
+  "file": "lines/13_manager.wav"
+ },
+ {
+  "n": "14",
+  "who": "manager",
+  "text": "ほかの方が、停められなくて…",
+  "file": "lines/14_manager.wav"
+ },
+ {
+  "n": "15",
+  "who": "tokuda",
+  "text": "あっそ。じゃ、書いちゃお",
+  "file": "lines/15_tokuda.wav"
+ },
+ {
+  "n": "16",
+  "who": "tokuda",
+  "text": "店員に、にらまれました！",
+  "file": "lines/16_tokuda.wav"
+ },
+ {
+  "n": "17",
+  "who": "clerk",
+  "text": "に、にらんでません！",
+  "file": "lines/17_clerk.wav"
+ },
+ {
+  "n": "18",
+  "who": "tokuda",
+  "text": "野菜が全部、しなびてます！",
+  "file": "lines/18_tokuda.wav"
+ },
+ {
+  "n": "19",
+  "who": "manager",
+  "text": "今朝の、とれたてです！",
+  "file": "lines/19_manager.wav"
+ },
+ {
+  "n": "20",
+  "who": "tokuda",
+  "text": "駐車場も、せまいです！",
+  "file": "lines/20_tokuda.wav"
+ },
+ {
+  "n": "21",
+  "who": "clerk",
+  "text": "それ、お客様の車です…！",
+  "file": "lines/21_clerk.wav"
+ },
+ {
+  "n": "22",
+  "who": "tokuda",
+  "text": "はい、星1つ〜！あははは！",
+  "file": "lines/22_tokuda.wav"
+ },
+ {
+  "n": "23",
+  "who": "tokuda",
+  "text": "ふぅ、書いた書いた！",
+  "file": "lines/23_tokuda.wav"
+ },
+ {
+  "n": "24",
+  "who": "tokuda",
+  "text": "無料券、3枚もあるのよ〜",
+  "file": "lines/24_tokuda.wav"
+ },
+ {
+  "n": "25",
+  "who": "machine",
+  "text": "時間が、過ぎています",
+  "file": "lines/25_machine.wav"
+ },
+ {
+  "n": "26",
+  "who": "tokuda",
+  "text": "よ、4800円！？",
+  "file": "lines/26_tokuda.wav"
+ },
+ {
+  "n": "27",
+  "who": "tokuda",
+  "text": "ガム、何個買えるのよぉぉ！",
+  "file": "lines/27_tokuda.wav"
+ },
+ {
+  "n": "28",
+  "who": "manager",
+  "text": "ありがとう、ございました〜",
+  "file": "lines/28_manager.wav"
+ },
+ {
+  "n": "29",
+  "who": "tokuda",
+  "text": "星、ゼロよぉぉ！",
+  "file": "lines/29_tokuda.wav"
+ }
+]

@@ -78,7 +78,7 @@ export function performance(doc,spec){
    if(sitting){
      face.lap=1
      const pose=seated(T,bone,2,{...spec,floor_y:spec.floor_y-.007})
-     for(const s of sides)for(const d of digits)at(s,d+'Proximal').rotation.z+=s*.36
+     for(const s of sides)for(const d of digits)at(s,d+'Proximal').rotation.z+=s*.412
      joints.hips.position.fromArray(spec.driver_hip).add(new T.Vector3(...pose.offset))
      joints.head.rotation.y=.118*sin(phase)
      face.lookLeft=Math.max(0,.25*sin(phase))
@@ -112,7 +112,7 @@ export function performance(doc,spec){
        const q=tilt.clone().multiply(basis(V(-1,.13*s,.431*s),V(.4*s,0,1)))
        arm(s,wrist,q,.148,.92)
        for(const d of digits)at(s,d+'Proximal').rotation.z=-s*.337
-       at(s,'ThumbMetacarpal').rotation.set(.31+.055*s*hit,.11*s,-s*(.658+.046*s*buzz),'ZXY')
+       at(s,'ThumbMetacarpal').rotation.set(.31+.055*s*hit,.11*s,-s*(.667+.046*s*buzz),'ZXY')
        at(s,'ThumbProximal').rotation.z=s*(.27-.12*hit*s)
        at(s,'ThumbDistal').rotation.z=.27*s
      }

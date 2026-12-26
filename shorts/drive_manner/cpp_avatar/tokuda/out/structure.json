@@ -1,0 +1,139 @@
+{
+  "VRMC_vrm": "1.0",
+  "meta": {
+    "name": "得田さん",
+    "version": "1.0",
+    "authors": [
+      "ざまぁドライブ"
+    ],
+    "commercialUsage": "personalProfit",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "avatarPermission": "onlyAuthor",
+    "allowRedistribution": false,
+    "thumbnailImage": 7
+  },
+  "matchesHumanoidOf": [
+    "../galmom/out/galmom_v1.vrm",
+    "../out/minase_v6.vrm",
+    "../kanamori/out/kanamori_v2.vrm"
+  ],
+  "jointCounts": {
+    "tokuda_v1": {
+      "humanoid": 52,
+      "skin": 52
+    },
+    "galmom_v1": {
+      "humanoid": 52,
+      "skin": 52
+    },
+    "minase_v6": {
+      "humanoid": 52,
+      "skin": 73
+    },
+    "kanamori_v2": {
+      "humanoid": 52,
+      "skin": 55
+    }
+  },
+  "parents": {
+    "hips": null,
+    "spine": "hips",
+    "chest": "spine",
+    "upperChest": "chest",
+    "neck": "upperChest",
+    "head": "neck",
+    "leftShoulder": "upperChest",
+    "leftUpperArm": "leftShoulder",
+    "leftLowerArm": "leftUpperArm",
+    "leftHand": "leftLowerArm",
+    "leftIndexProximal": "leftHand",
+    "leftIndexIntermediate": "leftIndexProximal",
+    "leftIndexDistal": "leftIndexIntermediate",
+    "leftMiddleProximal": "leftHand",
+    "leftMiddleIntermediate": "leftMiddleProximal",
+    "leftMiddleDistal": "leftMiddleIntermediate",
+    "leftRingProximal": "leftHand",
+    "leftRingIntermediate": "leftRingProximal",
+    "leftRingDistal": "leftRingIntermediate",
+    "leftLittleProximal": "leftHand",
+    "leftLittleIntermediate": "leftLittleProximal",
+    "leftLittleDistal": "leftLittleIntermediate",
+    "leftThumbMetacarpal": "leftHand",
+    "leftThumbProximal": "leftThumbMetacarpal",
+    "leftThumbDistal": "leftThumbProximal",
+    "leftUpperLeg": "hips",
+    "leftLowerLeg": "leftUpperLeg",
+    "leftFoot": "leftLowerLeg",
+    "leftToes": "leftFoot",
+    "rightShoulder": "upperChest",
+    "rightUpperArm": "rightShoulder",
+    "rightLowerArm": "rightUpperArm",
+    "rightHand": "rightLowerArm",
+    "rightIndexProximal": "rightHand",
+    "rightIndexIntermediate": "rightIndexProximal",
+    "rightIndexDistal": "rightIndexIntermediate",
+    "rightMiddleProximal": "rightHand",
+    "rightMiddleIntermediate": "rightMiddleProximal",
+    "rightMiddleDistal": "rightMiddleIntermediate",
+    "rightRingProximal": "rightHand",
+    "rightRingIntermediate": "rightRingProximal",
+    "rightRingDistal": "rightRingIntermediate",
+    "rightLittleProximal": "rightHand",
+    "rightLittleIntermediate": "rightLittleProximal",
+    "rightLittleDistal": "rightLittleIntermediate",
+    "rightThumbMetacarpal": "rightHand",
+    "rightThumbProximal": "rightThumbMetacarpal",
+    "rightThumbDistal": "rightThumbProximal",
+    "rightUpperLeg": "hips",
+    "rightLowerLeg": "rightUpperLeg",
+    "rightFoot": "rightLowerLeg",
+    "rightToes": "rightFoot"
+  },
+  "sameGeometryAndRig": true,
+  "expressions": [
+    "aa",
+    "oh",
+    "surprised",
+    "lookLeft",
+    "lookRight",
+    "lookUp",
+    "lookDown",
+    "angry",
+    "relaxed",
+    "happy",
+    "blinkRight",
+    "blink",
+    "sad",
+    "blinkLeft",
+    "ee",
+    "ih",
+    "ou",
+    "laugh",
+    "pale",
+    "typing",
+    "scheme",
+    "smug",
+    "scheme_glint",
+    "pale_marks",
+    "lap",
+    "typeGrip"
+  ],
+  "MToon": {
+    "specVersion": "1.0",
+    "shadeColorFactor": [
+      0.841,
+      0.744,
+      0.782
+    ],
+    "shadeMultiplyTexture": {
+      "index": 0
+    },
+    "shadingShiftFactor": 0.733,
+    "shadingToonyFactor": 0.994,
+    "giEqualizationFactor": 0.95,
+    "outlineWidthMode": "none"
+  },
+  "vertices": 283874,
+  "meshes": 29,
+  "triangles": 513990
+}

@@ -254,3 +254,52 @@ export async function contacts(){
  for(const n of ['12','11','14','17'])r[n]=mm(Math.min(...points(n).map(gap)))
  return r
 }
+
+const items=[
+ ['Bag','エコバッグ',250,623,-27,7],
+ ['Phone','スマホ',0,228,22,6],
+ ['Receipts','レシート',-80,302,-15,4],
+ ['Ticket','駐車券',0,124,20,28],
+ ['Gum','ガム',0,106,26,24],
+ ['Sprouts','もやし',0,328,20,5],
+ ['Candy','あめ',0,82,-16,16],
+]
+function entries(name){
+ if(name==='props')return [4,460,490,[
+   ...items.map(([prop,title,y,span,yaw,pitch])=>[title,{prop,y:1830+y,span,yaw,pitch}]),
+   ['ひじ掛け',{motion:'Fan',time:1.2,y:850,span:1575,yaw:-13}]]]
+ if(name==='actions')return [4,480,692,[
+  ['立ち姿　Stand',{}],['歩き　Walk',{yaw:53,time:.49}],['レジに置く　Pay',{time:.79,table:true,yaw:-30,pitch:11,span:1600,y:760}],['手を出す　Pay',{time:1.89,table:true,yaw:32,pitch:8,span:1600,y:760}],
+  ['レシート　Fan',{time:1.02,span:1610,y:774}],['スマホ　Type',{time:.87,span:1350,y:640,pitch:10}],['座って入力　TypeSeated',{time:.62,yaw:38,y:927,pitch:8,z:180,span:1600}],['大笑い　Laugh',{time:1.47,y:729,span:1580}],
+  ['がく然　Shock',{time:1.1,pitch:4,span:1480,y:704}],['運転　Drive',{time:1.2,yaw:58,span:1610,y:934,z:185}],['両腕を上げる',{raise:1,span:2200,y:807}],['肩とそで',{raise:1,span:1610,y:477,yaw:140}]
+ ].map(([title,c])=>[title,{motion:title.split('　')[1]||'Stand',span:1950,y:962,...c}])]
+ if(name==='expressions'){
+  const opts=['neutral','aa','ih','ou','ee','oh','blink','blinkLeft','blinkRight','lookUp','lookDown','lookLeft','lookRight','angry','happy','sad','surprised','relaxed','smug','scheme','scheme_glint','scheme + scheme_glint','typing','laugh','pale','pale_marks','pale + pale_marks']
+  for(const mood of ['smug','typing','pale'])for(const vowel of ['aa','ih','ou','ee','oh'])opts.push(mood+' + '+vowel)
+  return [8,351,362,opts.flatMap(title=>[0,38].map(yaw=>[title+(yaw?'   38°':''),{yaw,y:257,span:388,face:title==='neutral'?{}:Object.fromEntries(title.split(' + ').map(k=>[k,1]))}]))]
+ }
+ if(name==='compare_cast')return [5,524,1312,[['水無瀬 v6','minase'],['キララ v1','kirara'],['得田さん v1','vrm'],['金森 v2','kanamori'],['モブ 2','mob']].map(([title,asset])=>[title,{asset,span:2240,y:785,pitch:1}])]
+ if(name==='driving'){
+   return [2,976,622,[
+    ['正面',[-.49,1.31,2.45],[-.34,1.054,.166],30],
+    ['運転席側',[-1.59,1.17,.54],[-.38,1.052,.196],40],
+    ['助手席から',[.34,1.24,.529],[-.385,1.068,.204],55],
+    ['両手とハンドル',[-.425,1.152,.812],[-.381,1.103,.159],62],
+    ['ひざと足元',[.151,.745,.306],[-.377,.622,.514],61],
+    ['停車中の入力',[.34,1.24,.529],[-.385,1.068,.204],55]
+   ].map(([title,eye,look,fov],i)=>[title,{motion:i===5?'TypeSeated':'Drive',time:.83,eye,look,fov,bg:0xeceee9}])]
+ }
+ throw Error('Unknown sheet '+name)
+}
+export async function sheet(name,small=false){
+ const [cols,width,height,shots]=entries(name),scale=small?.51:1
+ const w=Math.round(width*scale),h=Math.round(height*scale),head=Math.round(scale*55),gutter=6
+ const g=canvas((w+gutter)*cols+gutter,(h+head+gutter)*Math.ceil(shots.length/cols)+gutter)
+ for(const [j,[title,opt]] of shots.entries()){
+   const x=gutter+j%cols*(w+gutter),y=gutter+Math.floor(j/cols)*(h+gutter+head)
+   label(g,title,x+w/2,y+head*.67,Math.round(23*scale))
+   const img=await photo(await draw({w,h,...opt,png:true}))
+   g.drawImage(img,x,y+head,w,h)
+ }
+ return g.canvas.toDataURL('image/jpeg',.96)
+}

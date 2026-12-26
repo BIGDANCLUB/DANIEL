@@ -1,0 +1,203 @@
+{
+ "model": "gemini-2.5-pro-preview-tts",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。スーパーの駐車場。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。 指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "tokuda": {
+   "gemini": "Gacrux",
+   "style": "# AUDIO PROFILE\n50歳くらいの日本人女性。近所のスーパーにいる、ごく普通のおばさん。明るくて人なつっこいが、ちゃっかりしていて図々しい。早口で、語尾がのびる。悪気がないような言い方で、あつかましいことを言う。アニメの脇役のように感情をはっきり。"
+  },
+  "clerk": {
+   "gemini": "Despina",
+   "style": "# AUDIO PROFILE\n20代前半の日本人女性。スーパーの新人の店員。まじめで気が弱い。明るめの声だが、おどおどしている。アニメの脇役のように感情をはっきり。"
+  },
+  "manager": {
+   "gemini": "Sadaltager",
+   "style": "# AUDIO PROFILE\n50代の日本人男性。スーパーの店長。腰が低く、まじめ。少し高めのやわらかい声で、困った気持ちをはっきり声に出す。"
+  },
+  "guest": {
+   "gemini": "Puck",
+   "style": "# AUDIO PROFILE\n30代の日本人男性。買い物に来たお客さん。ふつうの話し方。"
+  },
+  "machine": {
+   "gemini": "Erinome",
+   "style": "# AUDIO PROFILE\n駐車場の精算機の案内音声。女性の声。感情なし、はっきり、平ら。"
+  }
+ },
+ "lines": [
+  {
+   "who": "tokuda",
+   "say": "ガム1個ね。駐車券ちょうだい",
+   "tone": "あいそよく、当たり前のように",
+   "out": "takes/01_tokuda_a.wav"
+  },
+  {
+   "who": "clerk",
+   "say": "は、はい…どうぞ",
+   "tone": "とまどいながら、小さめに",
+   "out": "takes/02_clerk_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "さ、美容院行ってこよ〜",
+   "tone": "うきうきして、ひとりごと",
+   "out": "takes/03_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "もやし1袋。はい、駐車券！",
+   "tone": "さっさと、当たり前のように",
+   "out": "takes/04_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "次は、お友だちとランチ〜",
+   "tone": "うきうきして、語尾をのばす",
+   "out": "takes/05_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "あめ1個。もう、わかるわよね？",
+   "tone": "ニヤニヤして、念を押す",
+   "out": "takes/06_tokuda_a.wav"
+  },
+  {
+   "who": "guest",
+   "say": "全然、空かないな…",
+   "tone": "困って、うんざり",
+   "out": "takes/07_guest_a.wav"
+  },
+  {
+   "who": "clerk",
+   "say": "あの車、朝からずっと…！",
+   "tone": "窓の外を見て、ハッとする",
+   "out": "takes/08_clerk_a.wav"
+  },
+  {
+   "who": "manager",
+   "say": "お客様、お待ちください！",
+   "tone": "走ってきて、息を切らして呼び止める",
+   "out": "takes/09_manager_a.wav"
+  },
+  {
+   "who": "manager",
+   "say": "お買い物の間だけで、お願いします",
+   "tone": "ていねいに、お願いする",
+   "out": "takes/10_manager_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "え〜？私、お客さんよ？",
+   "tone": "けろっとして、とぼける",
+   "out": "takes/11_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "ほら、ちゃんと買ってるじゃない！",
+   "tone": "得意げに見せびらかす",
+   "out": "takes/12_tokuda_a.wav"
+  },
+  {
+   "who": "manager",
+   "say": "3回で、98円です…",
+   "tone": "レシートを見て、力がぬける",
+   "out": "takes/13_manager_a.wav"
+  },
+  {
+   "who": "manager",
+   "say": "ほかの方が、停められなくて…",
+   "tone": "申し訳なさそうに、弱く",
+   "out": "takes/14_manager_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "あっそ。じゃ、書いちゃお",
+   "tone": "急に冷たく、低い声で",
+   "out": "takes/15_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "店員に、にらまれました！",
+   "tone": "スマホに打ちこみながら、大げさに、いじわるく",
+   "out": "takes/16_tokuda_a.wav"
+  },
+  {
+   "who": "clerk",
+   "say": "に、にらんでません！",
+   "tone": "びっくりして、必死に",
+   "out": "takes/17_clerk_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "野菜が全部、しなびてます！",
+   "tone": "打ちこみながら、いじわるく、力をこめて",
+   "out": "takes/18_tokuda_a.wav"
+  },
+  {
+   "who": "manager",
+   "say": "今朝の、とれたてです！",
+   "tone": "むきになって、言い返す",
+   "out": "takes/19_manager_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "駐車場も、せまいです！",
+   "tone": "打ちこみながら、早口で",
+   "out": "takes/20_tokuda_a.wav"
+  },
+  {
+   "who": "clerk",
+   "say": "それ、お客様の車です…！",
+   "tone": "あきれて、つっこむ",
+   "out": "takes/21_clerk_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "はい、星1つ〜！あははは！",
+   "tone": "勝ちほこって、高笑い",
+   "out": "takes/22_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "ふぅ、書いた書いた！",
+   "tone": "満足そうに、のびをする",
+   "out": "takes/23_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "無料券、3枚もあるのよ〜",
+   "tone": "余裕たっぷりに、得意げに",
+   "out": "takes/24_tokuda_a.wav"
+  },
+  {
+   "who": "machine",
+   "say": "時間が、過ぎています",
+   "tone": "機械の案内の声で、平らに",
+   "out": "takes/25_machine_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "よ、4800円！？",
+   "tone": "目をむいて、すっとんきょうに",
+   "out": "takes/26_tokuda_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "ガム、何個買えるのよぉぉ！",
+   "tone": "がく然として、泣き叫ぶ",
+   "out": "takes/27_tokuda_a.wav"
+  },
+  {
+   "who": "manager",
+   "say": "ありがとう、ございました〜",
+   "tone": "にこにこと、ていねいに",
+   "out": "takes/28_manager_a.wav"
+  },
+  {
+   "who": "tokuda",
+   "say": "星、ゼロよぉぉ！",
+   "tone": "くやしくて、遠くへ走りながら叫ぶ",
+   "out": "takes/29_tokuda_a.wav"
+  }
+ ]
+}

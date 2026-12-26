@@ -91,7 +91,7 @@ export function buildTimeline({ regions, heightIn }) {
   const pins = [
     { id: 's1', a: 10.8, b: 14.8, p: Y(y, 77, 28, 35), html: lab('', 'Suga Shrine stairs', '須賀神社の階段'), stem: 90 },
     { id: 'b1', a: 19.9, b: 23.6, p: Y(y, -248, 41.5, 653), html: lab('', 'Footbridge', '歩道橋'), stem: 110 },
-    { id: 'f1', a: 25.5, b: 29.2, p: foot, html: lab('', 'Tokyo', '東京'), stem: 60, small: true }, { id: 'f2', a: 25.9, b: 29.0, p: stn, html: lab('', 'Hida', '飛騨'), stem: 60, small: true }, { id: 'f3', a: 25.9, b: 28.0, p: fuji, html: lab('', 'Mt. Fuji', '富士山'), stem: 40, small: true },
+    { id: 'f1', a: 25.5, b: 29.2, p: foot, html: lab('', 'Tokyo', '東京'), stem: 60, small: true }, { id: 'f2', a: 28.05, b: 29.2, p: stn, html: lab('', 'Hida', '飛騨'), stem: 60, small: true }, { id: 'f3', a: 25.9, b: 28.0, p: fuji, html: lab('', 'Mt. Fuji', '富士山'), stem: 40, small: true },
     { id: 'h1', a: 32.6, b: 36.9, p: Y(h, 231, 501, 143), html: lab('', 'Hida-Furukawa Station', '飛騨古川駅'), stem: 110 }, { id: 'h2', a: 38.0, b: 42.0, p: Y(h, -145, 501, -6), html: lab('', 'Hida City Library', '飛騨市図書館'), stem: 100 },
     { id: 'g1', a: 43.2, b: 45.0, p: stn, html: lab('', 'Hida', '飛騨'), stem: 50, small: true }, { id: 'g2', a: 46.4, b: 47.4, p: lake, html: lab('', 'Koumi', '小海町'), stem: 50, small: true },
     { id: 'k1', a: 48.2, b: 53.0, p: Y(q, 40, 1123, -90), html: lab('', 'Lake Matsubara', '松原湖'), stem: 110 },

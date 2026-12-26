@@ -27,6 +27,10 @@ p.s{font-size:50px;line-height:1.95}
 mark{background:linear-gradient(transparent 55%%,#FFE14D 55%% 92%%,transparent 92%%);color:#c8281e;padding:0 3px}
 .w{display:inline-block;min-width:WIDpx;font-size:.8em;color:#7a5a46}
 .paw{position:absolute;opacity:.68}
+.big .txt{left:66px;top:150px;width:868px}
+.big h1{font-size:78px;margin-bottom:10px}
+.big p,.big p.s{font-size:70px;line-height:1.6}
+.big .paw{opacity:.38}
 .bars{display:flex;align-items:flex-end;justify-content:space-around;height:300px;margin:0 6px 4px}
 .c{display:flex;flex-direction:column;align-items:center;width:150px}
 .c .v{font-size:36px;line-height:1.2}
@@ -38,13 +42,14 @@ PAW = ('<svg class="paw" style="STYLE" width="150" height="150" viewBox="0 0 100
        '<ellipse cx="81" cy="43" rx="10" ry="13" transform="rotate(20 81 42)"/></g></svg>')
 
 
-def memo(title, lines, paper="#FFF3B0", tape="#F49AB0", uline="#9ED8F0", rot=-2.0, seed=3, paw="right:54px;bottom:40px;transform:rotate(-16deg)", pawcol="#E0526A", wid=230, small=False, body=None):
+def memo(title, lines, paper="#FFF3B0", tape="#F49AB0", uline="#9ED8F0", rot=-2.0, seed=3, paw="right:54px;bottom:40px;transform:rotate(-16deg)", pawcol="#E0526A", wid=230, small=False, body=None, big=False):
+    """big＝字を大きく（12/26 ユーザー指定：フーバーとペプシ。1行は12字くらいまで。ビッサムの3枚は完成ずみなので元の大きさのまま）"""
     css = CSS.replace("TAPE", tape).replace("ULINE", uline).replace("WID", str(wid))
     ps = body or "".join(f'<p class="{"s" if small else ""}">{ln.replace("[[", "<mark>").replace("]]", "</mark>")}</p>' for ln in lines)
     return (f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><title>{title}</title><style>{css}</style></head><body>\n'
             f'<svg width="0" height="0" style="position:absolute"><filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="{seed}"/>'
             f'<feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>\n'
-            f'<div class="wrap" style="transform:rotate({rot}deg)">\n'
+            f'<div class="wrap{" big" if big else ""}" style="transform:rotate({rot}deg)">\n'
             f'<svg class="shape" width="1000" height="720" viewBox="0 0 1000 720" style="filter:url(#w)"><g fill="{paper}" stroke="{INK}" stroke-width="7" stroke-linejoin="round">'
             f'<polygon points="66,210 150,8 336,130"/><polygon points="934,210 850,8 664,130"/></g>'
             f'<polygon points="125,163 167,62 260,123" fill="#F8B4C0"/><polygon points="875,163 833,62 740,123" fill="#F8B4C0"/>'
@@ -73,15 +78,15 @@ MEMOS = {
     "01_bitcoin/memo_night": memo("あの夜の流れ", [w("午後7時") + "[[62万枚]]を配っちゃう", w("約20分後") + "やっと気づく", w("7時35分") + "取引をストップ"], paper="#FFE3EA", tape="#F7C948", uline="#F49AB0", rot=-1.4, seed=14,
         pawcol="#C85C7A", wid=240),
     # ---------------- #2 フーバー ----------------
-    "02_hoover/memo_hoover": memo("フーバーって？", ["・アメリカ生まれの 掃除機メーカー", "・イギリスでは [[掃除機の代名詞]]", "・親会社は アメリカのメイタグ"], small=True, tape="#8AB8F0", uline="#F49AB0", rot=1.8, seed=21),
-    "02_hoover/memo_math": memo("なんで赤字？", [w("掃除機") + "約100ポンド", w("航空券2枚") + "約[[600ポンド〜]]", "→ 1人につき 約[[500ポンド]]の赤字"], paper="#E4F6E8", tape="#F49AB0", uline="#FFD27A", rot=-2.2, seed=27, pawcol="#4FA36A", wid=240, small=True),
-    "02_hoover/memo_after": memo("その後どうなった？", [w("1993年") + "お客さんが団体を作る", w("1995年") + "ヨーロッパの事業を[[売却]]", w("1998年") + "裁判がやっと終わる"], paper="#FFFDF4", tape="#F7C948", uline="#9ED8F0", rot=1.2, seed=33,
-        paw="right:60px;top:150px;transform:rotate(14deg)", small=True, wid=215),
+    "02_hoover/memo_hoover": memo("フーバーって？", ["・アメリカ生まれ", "・掃除機の[[代名詞]]", "・親会社はメイタグ"], tape="#8AB8F0", uline="#F49AB0", rot=1.8, seed=21, big=True),
+    "02_hoover/memo_math": memo("なんで赤字？", [w("掃除機") + "約100ポンド", w("航空券") + "約[[600ポンド〜]]", "→ 1人 [[500ポンド]]の赤字"], paper="#E4F6E8", tape="#F49AB0", uline="#FFD27A", rot=-2.2, seed=27, pawcol="#4FA36A", wid=215, big=True),
+    "02_hoover/memo_after": memo("その後どうなった？", [w("1993年") + "お客さんが団体に", w("1995年") + "事業を[[売却]]", w("1998年") + "裁判が終わる"], paper="#FFFDF4", tape="#F7C948", uline="#9ED8F0", rot=1.2, seed=33,
+        wid=215, big=True),
     # ---------------- #3 ペプシ ----------------
-    "03_pepsi/memo_pepsi": memo("ペプシって？", ["・1893年、薬局で生まれた", "・ライバルは [[コカ・コーラ]]", "・売上 約[[920億ドル]]（2024年度）"], paper="#E3F0FF", tape="#F49AB0", uline="#FFD27A", rot=-1.8, seed=41, pawcol="#3B6FB6", small=True),
-    "03_pepsi/memo_harrier": memo("ハリアーって？", ["・[[真上に飛べる]] 戦闘機", "・1機 約[[2300万ドル]]〜", "・民間には 売れない"], tape="#8FD3B6", uline="#F49AB0", rot=2.0, seed=47),
-    "03_pepsi/memo_after": memo("その後どうなった？", [w("1999年") + "裁判は ペプシの勝ち", w("そのあと") + "CMを[[7億ポイント]]に", w("2022年") + "Netflixの番組に"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=-1.2, seed=53,
-        pawcol="#C85C7A", wid=220),
+    "03_pepsi/memo_pepsi": memo("ペプシって？", ["・1893年に生まれた", "・ライバルは[[コカ・コーラ]]", "・売上 約[[920億ドル]]"], paper="#E3F0FF", tape="#F49AB0", uline="#FFD27A", rot=-1.8, seed=41, pawcol="#3B6FB6", big=True),
+    "03_pepsi/memo_harrier": memo("ハリアーって？", ["・[[真上に飛べる]]戦闘機", "・1機 約[[2300万ドル]]〜", "・民間には売れない"], tape="#8FD3B6", uline="#F49AB0", rot=2.0, seed=47, big=True),
+    "03_pepsi/memo_after": memo("その後どうなった？", [w("1999年") + "ペプシの勝ち", w("その後") + "CMは[[7億ポイント]]", w("2022年") + "Netflixの番組に"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=-1.2, seed=53,
+        pawcol="#C85C7A", wid=215, big=True),
 }
 
 JS = '''const { chromium } = require('playwright');
@@ -93,9 +98,14 @@ await b.close()})();'''
 
 
 def main():
+    """python3 make_news_sheets.py [02_ 03_ …]：回の番号を書くと、その回のメモだけ作り直す（何も書かなければ全部）"""
+    import sys
+    only = sys.argv[1:]
     paths = []
     tmp = os.environ.get("TMPDIR", "/tmp")
     for k, html in MEMOS.items():
+        if only and not any(k.startswith(o) for o in only):
+            continue
         d = os.path.join(HERE, "parts", "news", k)
         os.makedirs(os.path.dirname(d), exist_ok=True)
         open(d + ".html", "w").write(html)

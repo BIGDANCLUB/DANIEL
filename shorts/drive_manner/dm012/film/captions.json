@@ -1,0 +1,362 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 1.93,
+  "art": "talk1",
+  "caption": "ガム1個ね。／駐車券ちょうだい",
+  "highlight": "駐車券",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "2",
+  "start": 1.99,
+  "end": 3.64,
+  "art": "talk2",
+  "caption": "は、はい…どうぞ",
+  "highlight": "どうぞ",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "3",
+  "start": 3.7,
+  "end": 5.4,
+  "art": "talk3",
+  "caption": "さ、美容院行ってこよ〜",
+  "highlight": "美容院",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "4",
+  "start": 5.46,
+  "end": 7.92,
+  "art": "talk4",
+  "caption": "もやし1袋。／はい、駐車券！",
+  "highlight": "駐車券",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "5",
+  "start": 8.23,
+  "end": 10.69,
+  "art": "talk5",
+  "caption": "次は、／お友だちとランチ〜",
+  "highlight": "ランチ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "6",
+  "start": 10.98,
+  "end": 12.81,
+  "art": "talk6",
+  "caption": "あめ1個。／もう、わかるわよね？",
+  "highlight": "わかるわよね",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "7",
+  "start": 12.87,
+  "end": 14.07,
+  "art": "talk7",
+  "caption": "全然、空かないな…",
+  "highlight": "空かない",
+  "row": 0,
+  "who": "guest"
+ },
+ {
+  "n": "8",
+  "start": 14.13,
+  "end": 16.22,
+  "art": "talk8",
+  "caption": "あの車、／朝からずっと…！",
+  "highlight": "朝から",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "9",
+  "start": 16.28,
+  "end": 17.2,
+  "art": "talk9",
+  "caption": "お客様、／お待ちください！",
+  "highlight": "お待ちください",
+  "row": 0,
+  "who": "manager"
+ },
+ {
+  "n": "10",
+  "start": 17.26,
+  "end": 19.58,
+  "art": "talk10",
+  "caption": "お買い物の間だけで、／お願いします",
+  "highlight": "お買い物の間",
+  "row": 0,
+  "who": "manager"
+ },
+ {
+  "n": "11",
+  "start": 19.64,
+  "end": 21.56,
+  "art": "talk11",
+  "caption": "え〜？私、お客さんよ？",
+  "highlight": "お客さん",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "12",
+  "start": 21.62,
+  "end": 23.33,
+  "art": "talk12",
+  "caption": "ほら、ちゃんと買ってるじゃない！",
+  "highlight": "買ってる",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "13",
+  "start": 23.39,
+  "end": 25.12,
+  "art": "talk13",
+  "caption": "3回で、98円です…",
+  "highlight": "98円",
+  "row": 0,
+  "who": "manager"
+ },
+ {
+  "n": "14",
+  "start": 25.18,
+  "end": 26.41,
+  "art": "talk14",
+  "caption": "ほかの方が、／停められなくて…",
+  "highlight": "停められなくて",
+  "row": 0,
+  "who": "manager"
+ },
+ {
+  "n": "15",
+  "start": 26.47,
+  "end": 27.52,
+  "art": "talk15",
+  "caption": "あっそ。じゃ、書いちゃお",
+  "highlight": "書いちゃお",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "16",
+  "start": 27.58,
+  "end": 30.0,
+  "art": "talk16",
+  "caption": "店員に、にらまれました！",
+  "highlight": "にらまれました",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "17",
+  "start": 30.06,
+  "end": 31.94,
+  "art": "talk17",
+  "caption": "に、にらんでません！",
+  "highlight": "にらんでません",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "18",
+  "start": 32.0,
+  "end": 34.46,
+  "art": "talk18",
+  "caption": "野菜が全部、／しなびてます！",
+  "highlight": "しなびてます",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "19",
+  "start": 34.57,
+  "end": 35.81,
+  "art": "talk19",
+  "caption": "今朝の、とれたてです！",
+  "highlight": "とれたて",
+  "row": 0,
+  "who": "manager"
+ },
+ {
+  "n": "20",
+  "start": 35.87,
+  "end": 37.39,
+  "art": "talk20",
+  "caption": "駐車場も、せまいです！",
+  "highlight": "せまい",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "21",
+  "start": 37.45,
+  "end": 39.54,
+  "art": "talk21",
+  "caption": "それ、／お客様の車です…！",
+  "highlight": "お客様の車",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "22",
+  "start": 39.6,
+  "end": 42.05,
+  "art": "talk22",
+  "caption": "はい、星1つ〜！／あははは！",
+  "highlight": "星1つ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "23",
+  "start": 42.11,
+  "end": 43.49,
+  "art": "talk23",
+  "caption": "ふぅ、書いた書いた！",
+  "highlight": "書いた",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "24",
+  "start": 43.55,
+  "end": 46.01,
+  "art": "talk24",
+  "caption": "無料券、／3枚もあるのよ〜",
+  "highlight": "3枚",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "25",
+  "start": 46.3,
+  "end": 47.37,
+  "art": "talk25",
+  "caption": "時間が、過ぎています",
+  "highlight": "過ぎて",
+  "row": 0,
+  "who": "machine"
+ },
+ {
+  "n": "26",
+  "start": 47.43,
+  "end": 49.09,
+  "art": "talk26",
+  "caption": "よ、4800円！？",
+  "highlight": "4800円",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "27",
+  "start": 49.15,
+  "end": 50.92,
+  "art": "talk27",
+  "caption": "ガム、／何個買えるのよぉぉ！",
+  "highlight": "何個",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "28",
+  "start": 50.98,
+  "end": 52.8,
+  "art": "talk28",
+  "caption": "ありがとう、／ございました〜",
+  "highlight": "ありがとう",
+  "row": 0,
+  "who": "manager"
+ },
+ {
+  "n": "29",
+  "start": 52.86,
+  "end": 54.24,
+  "art": "talk29",
+  "caption": "星、ゼロよぉぉ！",
+  "highlight": "ゼロ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "2",
+  "start": 2.04,
+  "end": 3.61,
+  "art": "note2",
+  "caption": "1時間 無料",
+  "highlight": "",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "4",
+  "start": 5.51,
+  "end": 7.91,
+  "art": "note4",
+  "caption": "2回目",
+  "highlight": "",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "6",
+  "start": 11.03,
+  "end": 12.78,
+  "art": "note6",
+  "caption": "3回目",
+  "highlight": "",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "8",
+  "start": 15.033,
+  "end": 16.19,
+  "art": "note8",
+  "caption": "5時間 停めっぱなし",
+  "highlight": "",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "21",
+  "start": 38.181,
+  "end": 38.955,
+  "art": "note21",
+  "caption": "せまくしている車",
+  "highlight": "",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "23",
+  "start": 42.16,
+  "end": 43.46,
+  "art": "note23",
+  "caption": "3時間後",
+  "highlight": "",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "29",
+  "start": 53.898,
+  "end": 55.12,
+  "art": "result",
+  "caption": "節約、大失敗。",
+  "highlight": "",
+  "row": 0,
+  "who": "tokuda"
+ }
+]

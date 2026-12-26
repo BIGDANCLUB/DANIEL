@@ -12,7 +12,7 @@ const pulse = (t, a, b, d = .15) => E(t, a, a + d) * (1 - E(t, b - d, b)), blink
 const mouths = (r) => { const l = []; r.traverse((o) => { if (o.morphTargetDictionary?.aa != null) l.push(o) }); return l }
 const prep = (r) => r.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const m of [o.material].flat()) m.toneMapped = false })
 export const AT = { K: [8.9, 7.95, 0], A: [8.02, 8.42, .72], B: [9.80, 8.42, -.72], T: [6.75, 10.35, 2.40], P: [7.35, 10.55, 2.60], gateK: [3.72, -1.35, PI], gateT: [4.42, -.35, -2.62] }
-async function person(file, rules, glasses) {     // 立っている人（腕を下ろし、手は reach で動かす）
+export async function person(file, rules, glasses) {     // 立っている人（腕を下ろし、手は reach で動かす）
   const g = await load(file), r = g.scene, b = (n) => r.getObjectByName(n), em = g.userData.vrm.expressionManager; g.userData.vrm.update(0); prep(r); if (rules) recolor(r, rules); if (glasses) roundGlasses(b('head'), ...glasses)
   const rest = []; r.traverse((o) => { if (o.isBone) rest.push([o, o.quaternion.clone(), o.position.clone()]) })
   return { r, b, em, place(x, z, yaw, y = .004) { for (const [o, q, p] of rest) { o.quaternion.copy(q); o.position.copy(p) } for (const s of [1, -1]) b((s > 0 ? 'left' : 'right') + 'UpperArm').rotation.z -= s * 1.27; r.position.set(x, y, z); r.rotation.y = yaw; r.updateMatrixWorld(true) },

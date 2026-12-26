@@ -269,7 +269,7 @@ function setWipe(w) {
   set('wR', k < .5 ? { cx: kx, cy: ky, r: (16 + 60 * beat) * u, 'stroke-width': 7 * u, opacity: (1 - beat) * (1 - 2 * k) } : { cx: JAPAN.spot[0], cy: JAPAN.spot[1], r: (18 + 60 * beat) * u, 'stroke-width': 8 * u, opacity: (1 - beat) * (2 * k - 1) });
   set('wP', { cx: JAPAN.spot[0], cy: JAPAN.spot[1], r: 17 * u, 'stroke-width': 6 * u, opacity: Math.max(0, 2 * k - 1) });
   const html = k < .45 ? 'JAPAN<span class="ja">日本</span>' : 'TOKYO<span class="ja">東京都</span>'; if (wl.dataset.h !== html) { wl.dataset.h = html; wl.innerHTML = html; }
-  const full = 275 + 120 * Math.min(1, Math.max(0, (w.x - 765) / -225)), op = Math.min(1, w.r / full) ** 3; Object.assign(wl.style, { left: w.x + 'px', top: w.y + w.r - 34 + 'px', opacity: op });
+  const full = 275 + 120 * Math.min(1, Math.max(0, (w.x - 765) / -225)), op = Math.min(1, w.r / (w.full || full)) ** 3; Object.assign(wl.style, { left: w.x + 'px', top: w.y + w.r - 34 + 'px', opacity: op });
 }
 const cardEls = {};
 function setCards(cards) {
@@ -343,7 +343,7 @@ function draw3D(t, f0) {
   const HALT = [[.5, .333], [.25, .667], [.75, .111], [.125, .444], [.625, .778], [.375, .222], [.875, .556], [.0625, .889]], still = window.CAM || !(SHUTTER > 0);
   for (let i = 0; i < SUB; i++) {
     const tt = still ? t : t + ((i + .5) / SUB - .5) * SHUTTER;
-    if (!still) { const f = TL.frame(tt); applyCamera(f.cam); for (const k in FX) FX[k].update?.(tt, f, camera); }
+    if (!still) { const f = TL.frame(tt, t); applyCamera(f.cam); for (const k in FX) FX[k].update?.(tt, f, camera); }
     const j = HALT[i % 8]; camera.setViewOffset(W * SCALE, H * SCALE, j[0] - .5, j[1] - .5, W * SCALE, H * SCALE); camera.updateProjectionMatrix();
     jitter.value = i; sky.material.uniforms.uTime.value = tt; for (const m of water) { m.uniforms.uTime.value = tt; m.uniforms.uCam.value.copy(camera.position); }
     film.add(scene, camera, 1 / SUB, i, f0.cam.haze ?? 1.15 - 0.55 * Math.min(1, Math.max(0, (dist - 3500) / 3000)));
@@ -357,6 +357,8 @@ function drawUI(f) {
   $('place').innerHTML = f.ui.place || ''; $('place').style.opacity = f.ui.late ?? 1;
   $('tag').style.display = f.ui.tag ? 'inline-block' : 'none'; $('tag').textContent = f.ui.tag || '';
   $('top').style.opacity = f.ui.alpha ?? 1; $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || '';
+  const st = $('stamp'); st.style.display = f.stamp ? 'block' : 'none';
+  if (f.stamp) { const q = Math.min(1, f.stamp.k / .13); st.className = f.stamp.cls; st.textContent = f.stamp.text; st.style.opacity = Math.min(1, .3 + q); st.style.transform = `translate(-50%, -50%) rotate(-8deg) scale(${1 + .75 * (1 - q) ** 2})`; }
   setPins(f.pins, camera);
 }
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });

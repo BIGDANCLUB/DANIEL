@@ -28,19 +28,19 @@ def bed(a, b, name, db, ss=0, fade=.6):
 
 V = json.load(open(HERE + '/out/voice_times.json')); at = lambda k, d=0: V[k][0] + d; dash = lambda t: se(t, 'dash_super_fast.mp3', -25)       # quiet: it runs under the first words of a line
 drum = lambda t: se(t, 'taiko_dodon_01.mp3', -18)
-# the dive onto the stairs, the map of Japan
-se(0, 'whoosh_shu.wav', -24); se(1.15, 'fall_hyuu.mp3', -29, .9); se(2.14, 'taiko_dodon_02.mp3', -18); se(at('i2', .95), 'pikon.mp3', -21)
-# 1 the stairs
-drum(at('s1a')); se(at('s1a', 2.3), 'shine_kiraan_maou.mp3', -20); se(8.85, 'kon.mp3', -22); se(at('s1b', 3.35), 'chirin.mp3', -23)
+# the hook: a hit on every stamp, a swish on every cut
+H = V['HIT']; se(H['h1'], 'taiko_dodon_02.mp3', -17, .6); se(at('h2', -.12), 'whoosh_shu.wav', -21); se(H['h2'], 'taiko_dodon_02.mp3', -17, .6); se(at('h3', -.12), 'whoosh_shu.wav', -21); se(H['h3'] + .42, 'buzzer_wrong.mp3', -23)
+# the map of Japan over the dive, 1 the stairs
+dash(at('s1a', -.15)); se(at('s1a', 1.0), 'pikon.mp3', -22); se(at('s1a', 2.0), 'don_hit.mp3', -21); se(at('s1a', 4.1), 'shine_kiraan_maou.mp3', -21); se(at('s1b', .1), 'kon.mp3', -22); se(at('s1b', 2.7), 'chirin.mp3', -23)
 # 2 the footbridge
-dash(at('s2a', -.5)); se(at('s2a', 1.75), 'pi.mp3', -23); drum(at('s2b')); se(20.35, 'kon.mp3', -22)
+dash(at('s2a', -.5)); se(at('s2a', 1.75), 'pi.mp3', -23); drum(at('s2b')); se(at('s2b', 1.05), 'kon.mp3', -22)
 # Tokyo -> Hida
 dash(at('f1', -.25)); se(at('f1', 1.75), 'power_up.mp3', -24); se(at('f1', 3.9), 'shine_kira_01.mp3', -23)
 # 3 the station and the library
-dash(at('s3a', -.7)); drum(at('s3a')); bed(at('s3a', .5), at('s3b', -.1), 'train_gatan_goton_loop.mp3', -26, ss=2, fade=.5); se(32.5, 'kon.mp3', -22); se(at('s3b', -.22), 'whoosh_shu.wav', -23); se(at('s3b', 2.15), 'page_turn_01.mp3', -19); se(at('s3b', 4.7), 'chirin.mp3', -22)
+dash(at('s3a', -.7)); drum(at('s3a')); bed(at('s3a', .5), at('s3b', -.1), 'train_gatan_goton_loop.mp3', -26, ss=2, fade=.5); se(at('s3a', 2.0), 'kon.mp3', -22); se(at('s3b', -.22), 'whoosh_shu.wav', -23); se(at('s3b', 2.15), 'page_turn_01.mp3', -19); se(at('s3b', 4.7), 'chirin.mp3', -22)
 # the fictional town, 4 the lake
-dash(at('s4a', -.25)); se(at('s4a', 2.75), 'pikon.mp3', -23); drum(at('s4b')); bed(at('s4b', .4), at('end', .3), 'ambient_beach_waves.mp3', -29, ss=38, fade=.9); se(47.5, 'kon.mp3', -22); se(at('s4b', 5.9), 'shine_kiraan_maou.mp3', -20)
-# goodbye: runs on into the dive
+dash(at('s4a', -.25)); se(V['s4a'][1] - .85, 'buzzer_wrong.mp3', -23); drum(at('s4b')); bed(at('s4b', .4), at('end', .3), 'ambient_beach_waves.mp3', -29, ss=38, fade=.9); se(at('s4b', 1.6), 'kon.mp3', -22); se(at('s4b', 5.9), 'shine_kiraan_maou.mp3', -20)
+# goodbye: runs on into the dive onto the stairs
 dash(at('end', -.5)); se(at('end', 1.35), 'question_hatena_maou.mp3', -24); se(at('end', 2.0), 'pikon.mp3', -21)
 
 lev = np.convolve(np.abs(v), np.ones(int(.1 * R)) / int(.1 * R), 'same'); talk = np.clip(lev / .05, 0, 1)[:, None]; end = np.minimum(1, (END - np.arange(N) / R) / .08)[:, None]

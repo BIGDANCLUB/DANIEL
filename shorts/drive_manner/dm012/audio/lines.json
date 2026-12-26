@@ -12,24 +12,24 @@
   "who": "clerk",
   "text": "は、はい…どうぞ",
   "file": "lines/02_clerk.wav",
-  "sec": 1.613,
-  "take": "02_clerk_b"
+  "sec": 1.065,
+  "take": "02_clerk_a"
  },
  {
   "n": "03",
   "who": "tokuda",
   "text": "さ、美容院行ってこよ〜",
   "file": "lines/03_tokuda.wav",
-  "sec": 1.662,
-  "take": "03_tokuda_b"
+  "sec": 1.93,
+  "take": "03_tokuda_c"
  },
  {
   "n": "04",
   "who": "tokuda",
   "text": "もやし1袋。はい、駐車券！",
   "file": "lines/04_tokuda.wav",
-  "sec": 2.672,
-  "take": "04_tokuda_b"
+  "sec": 2.135,
+  "take": "04_tokuda_c"
  },
  {
   "n": "05",
@@ -44,88 +44,88 @@
   "who": "tokuda",
   "text": "あめ1個。もう、わかるわよね？",
   "file": "lines/06_tokuda.wav",
-  "sec": 1.8,
-  "take": "06_tokuda_b"
+  "sec": 2.069,
+  "take": "06_tokuda_a"
  },
  {
   "n": "07",
   "who": "guest",
   "text": "全然、空かないな…",
   "file": "lines/07_guest.wav",
-  "sec": 1.168,
-  "take": "07_guest_tmp"
+  "sec": 1.458,
+  "take": "07_guest_c"
  },
  {
   "n": "08",
   "who": "clerk",
   "text": "あの車、朝からずっと…！",
   "file": "lines/08_clerk.wav",
-  "sec": 2.061,
-  "take": "08_clerk_tmp"
+  "sec": 1.837,
+  "take": "08_clerk_b"
  },
  {
   "n": "09",
   "who": "manager",
   "text": "お客様、お待ちください！",
   "file": "lines/09_manager.wav",
-  "sec": 0.887,
-  "take": "09_manager_tmp"
+  "sec": 1.304,
+  "take": "09_manager_b"
  },
  {
   "n": "10",
   "who": "manager",
   "text": "お買い物の間だけで、お願いします",
   "file": "lines/10_manager.wav",
-  "sec": 2.286,
-  "take": "10_manager_tmp"
+  "sec": 1.993,
+  "take": "10_manager_a"
  },
  {
   "n": "11",
   "who": "tokuda",
   "text": "え〜？私、お客さんよ？",
   "file": "lines/11_tokuda.wav",
-  "sec": 1.883,
-  "take": "11_tokuda_b"
+  "sec": 1.562,
+  "take": "11_tokuda_c"
  },
  {
   "n": "12",
   "who": "tokuda",
   "text": "ほら、ちゃんと買ってるじゃない！",
   "file": "lines/12_tokuda.wav",
-  "sec": 1.678,
-  "take": "12_tokuda_b"
+  "sec": 1.839,
+  "take": "12_tokuda_c"
  },
  {
   "n": "13",
   "who": "manager",
   "text": "3回で、98円です…",
   "file": "lines/13_manager.wav",
-  "sec": 1.697,
-  "take": "13_manager_tmp"
+  "sec": 1.837,
+  "take": "13_manager_b"
  },
  {
   "n": "14",
   "who": "manager",
   "text": "ほかの方が、停められなくて…",
   "file": "lines/14_manager.wav",
-  "sec": 1.193,
-  "take": "14_manager_tmp"
+  "sec": 1.936,
+  "take": "14_manager_a"
  },
  {
   "n": "15",
   "who": "tokuda",
   "text": "あっそ。じゃ、書いちゃお",
   "file": "lines/15_tokuda.wav",
-  "sec": 1.025,
-  "take": "15_tokuda_b"
+  "sec": 1.286,
+  "take": "15_tokuda_c"
  },
  {
   "n": "16",
   "who": "tokuda",
   "text": "店員に、にらまれました！",
   "file": "lines/16_tokuda.wav",
-  "sec": 2.387,
-  "take": "16_tokuda_b"
+  "sec": 1.436,
+  "take": "16_tokuda_c"
  },
  {
   "n": "17",
@@ -140,24 +140,24 @@
   "who": "tokuda",
   "text": "野菜が全部、しなびてます！",
   "file": "lines/18_tokuda.wav",
-  "sec": 2.477,
-  "take": "18_tokuda_b"
+  "sec": 1.678,
+  "take": "18_tokuda_a"
  },
  {
   "n": "19",
   "who": "manager",
   "text": "今朝の、とれたてです！",
   "file": "lines/19_manager.wav",
-  "sec": 1.21,
-  "take": "19_manager_tmp"
+  "sec": 1.28,
+  "take": "19_manager_b"
  },
  {
   "n": "20",
   "who": "tokuda",
   "text": "駐車場も、せまいです！",
   "file": "lines/20_tokuda.wav",
-  "sec": 1.483,
-  "take": "20_tokuda_b"
+  "sec": 1.26,
+  "take": "20_tokuda_a"
  },
  {
   "n": "21",
@@ -180,24 +180,24 @@
   "who": "tokuda",
   "text": "ふぅ、書いた書いた！",
   "file": "lines/23_tokuda.wav",
-  "sec": 1.35,
-  "take": "23_tokuda_tmp"
+  "sec": 1.327,
+  "take": "23_tokuda_c"
  },
  {
   "n": "24",
   "who": "tokuda",
   "text": "無料券、3枚もあるのよ〜",
   "file": "lines/24_tokuda.wav",
-  "sec": 2.659,
-  "take": "24_tokuda_tmp"
+  "sec": 2.389,
+  "take": "24_tokuda_c"
  },
  {
   "n": "25",
   "who": "machine",
   "text": "時間が、過ぎています",
   "file": "lines/25_machine.wav",
-  "sec": 1.039,
-  "take": "25_machine_tmp"
+  "sec": 1.578,
+  "take": "25_machine_b"
  },
  {
   "n": "26",
@@ -212,16 +212,16 @@
   "who": "tokuda",
   "text": "ガム、何個買えるのよぉぉ！",
   "file": "lines/27_tokuda.wav",
-  "sec": 1.739,
-  "take": "27_tokuda_b"
+  "sec": 2.525,
+  "take": "27_tokuda_a"
  },
  {
   "n": "28",
   "who": "manager",
   "text": "ありがとう、ございました〜",
   "file": "lines/28_manager.wav",
-  "sec": 1.789,
-  "take": "28_manager_tmp"
+  "sec": 1.015,
+  "take": "28_manager_b"
  },
  {
   "n": "29",

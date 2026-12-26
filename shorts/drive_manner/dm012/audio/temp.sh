@@ -1,2 +1,0 @@
-# 録音がまだない文に、似た長さの声を仮に入れる（本物が録れたら *_tmp.wav を消す）
-cd "$(dirname "$0")/takes"; P=../../../dm011/audio/lines; cp $P/14_police.wav 07_guest_tmp.wav; cp $P/21_teacher.wav 09_manager_tmp.wav; cp $P/02_teacher.wav 10_manager_tmp.wav; cp $P/10b_teacher.wav 13_manager_tmp.wav; cp $P/18_police.wav 14_manager_tmp.wav; cp $P/20_police.wav 19_manager_tmp.wav; cp $P/12_police.wav 25_machine_tmp.wav; cp $P/11_teacher.wav 28_manager_tmp.wav; cp 21_clerk_b.wav 08_clerk_tmp.wav; cp 29_tokuda_b.wav 23_tokuda_tmp.wav; cp 05_tokuda_b.wav 24_tokuda_tmp.wav

@@ -17,10 +17,10 @@
   "file": "lines/02_clerk.wav",
   "text": "は、はい…どうぞ",
   "start": 1.99,
-  "end": 3.61,
+  "end": 3.06,
   "trim10ms": [
    0,
-   162
+   107
   ]
  },
  {
@@ -28,11 +28,11 @@
   "who": "tokuda",
   "file": "lines/03_tokuda.wav",
   "text": "さ、美容院行ってこよ〜",
-  "start": 3.7,
-  "end": 5.37,
+  "start": 3.15,
+  "end": 5.08,
   "trim10ms": [
    0,
-   167
+   193
   ]
  },
  {
@@ -40,11 +40,11 @@
   "who": "tokuda",
   "file": "lines/04_tokuda.wav",
   "text": "もやし1袋。はい、駐車券！",
-  "start": 5.46,
-  "end": 8.14,
+  "start": 5.17,
+  "end": 7.31,
   "trim10ms": [
    0,
-   268
+   214
   ]
  },
  {
@@ -52,8 +52,8 @@
   "who": "tokuda",
   "file": "lines/05_tokuda.wav",
   "text": "次は、お友だちとランチ〜",
-  "start": 8.23,
-  "end": 10.89,
+  "start": 7.4,
+  "end": 10.06,
   "trim10ms": [
    0,
    266
@@ -64,11 +64,11 @@
   "who": "tokuda",
   "file": "lines/06_tokuda.wav",
   "text": "あめ1個。もう、わかるわよね？",
-  "start": 10.98,
-  "end": 12.78,
+  "start": 10.15,
+  "end": 12.22,
   "trim10ms": [
    0,
-   180
+   207
   ]
  },
  {
@@ -76,11 +76,11 @@
   "who": "guest",
   "file": "lines/07_guest.wav",
   "text": "全然、空かないな…",
-  "start": 12.87,
-  "end": 14.04,
+  "start": 12.31,
+  "end": 13.77,
   "trim10ms": [
    0,
-   117
+   146
   ]
  },
  {
@@ -88,11 +88,11 @@
   "who": "clerk",
   "file": "lines/08_clerk.wav",
   "text": "あの車、朝からずっと…！",
-  "start": 14.13,
-  "end": 16.19,
+  "start": 13.86,
+  "end": 15.7,
   "trim10ms": [
    0,
-   206
+   184
   ]
  },
  {
@@ -100,11 +100,11 @@
   "who": "manager",
   "file": "lines/09_manager.wav",
   "text": "お客様、お待ちください！",
-  "start": 16.28,
-  "end": 17.17,
+  "start": 15.79,
+  "end": 17.09,
   "trim10ms": [
    0,
-   89
+   130
   ]
  },
  {
@@ -112,11 +112,11 @@
   "who": "manager",
   "file": "lines/10_manager.wav",
   "text": "お買い物の間だけで、お願いします",
-  "start": 17.26,
-  "end": 19.55,
+  "start": 17.18,
+  "end": 19.17,
   "trim10ms": [
    0,
-   229
+   199
   ]
  },
  {
@@ -124,11 +124,11 @@
   "who": "tokuda",
   "file": "lines/11_tokuda.wav",
   "text": "え〜？私、お客さんよ？",
-  "start": 19.64,
-  "end": 21.53,
+  "start": 19.26,
+  "end": 20.83,
   "trim10ms": [
    0,
-   189
+   157
   ]
  },
  {
@@ -136,11 +136,11 @@
   "who": "tokuda",
   "file": "lines/12_tokuda.wav",
   "text": "ほら、ちゃんと買ってるじゃない！",
-  "start": 21.62,
-  "end": 23.3,
+  "start": 20.92,
+  "end": 22.76,
   "trim10ms": [
    0,
-   168
+   184
   ]
  },
  {
@@ -148,11 +148,11 @@
   "who": "manager",
   "file": "lines/13_manager.wav",
   "text": "3回で、98円です…",
-  "start": 23.39,
-  "end": 25.09,
+  "start": 22.85,
+  "end": 24.69,
   "trim10ms": [
    0,
-   170
+   184
   ]
  },
  {
@@ -160,11 +160,11 @@
   "who": "manager",
   "file": "lines/14_manager.wav",
   "text": "ほかの方が、停められなくて…",
-  "start": 25.18,
-  "end": 26.38,
+  "start": 24.78,
+  "end": 26.72,
   "trim10ms": [
    0,
-   120
+   194
   ]
  },
  {
@@ -172,11 +172,11 @@
   "who": "tokuda",
   "file": "lines/15_tokuda.wav",
   "text": "あっそ。じゃ、書いちゃお",
-  "start": 26.47,
-  "end": 27.49,
+  "start": 26.81,
+  "end": 28.1,
   "trim10ms": [
    0,
-   102
+   129
   ]
  },
  {
@@ -184,11 +184,11 @@
   "who": "tokuda",
   "file": "lines/16_tokuda.wav",
   "text": "店員に、にらまれました！",
-  "start": 27.58,
-  "end": 29.97,
+  "start": 28.19,
+  "end": 29.63,
   "trim10ms": [
    0,
-   239
+   144
   ]
  },
  {
@@ -196,8 +196,8 @@
   "who": "clerk",
   "file": "lines/17_clerk.wav",
   "text": "に、にらんでません！",
-  "start": 30.06,
-  "end": 31.91,
+  "start": 29.72,
+  "end": 31.57,
   "trim10ms": [
    0,
    185
@@ -208,11 +208,11 @@
   "who": "tokuda",
   "file": "lines/18_tokuda.wav",
   "text": "野菜が全部、しなびてます！",
-  "start": 32.0,
-  "end": 34.48,
+  "start": 31.66,
+  "end": 33.34,
   "trim10ms": [
    0,
-   248
+   168
   ]
  },
  {
@@ -220,11 +220,11 @@
   "who": "manager",
   "file": "lines/19_manager.wav",
   "text": "今朝の、とれたてです！",
-  "start": 34.57,
-  "end": 35.78,
+  "start": 33.43,
+  "end": 34.71,
   "trim10ms": [
    0,
-   121
+   128
   ]
  },
  {
@@ -232,11 +232,11 @@
   "who": "tokuda",
   "file": "lines/20_tokuda.wav",
   "text": "駐車場も、せまいです！",
-  "start": 35.87,
-  "end": 37.36,
+  "start": 34.8,
+  "end": 36.06,
   "trim10ms": [
    0,
-   149
+   126
   ]
  },
  {
@@ -244,8 +244,8 @@
   "who": "clerk",
   "file": "lines/21_clerk.wav",
   "text": "それ、お客様の車です…！",
-  "start": 37.45,
-  "end": 39.51,
+  "start": 36.15,
+  "end": 38.21,
   "trim10ms": [
    0,
    206
@@ -256,8 +256,8 @@
   "who": "tokuda",
   "file": "lines/22_tokuda.wav",
   "text": "はい、星1つ〜！あははは！",
-  "start": 39.6,
-  "end": 42.02,
+  "start": 38.3,
+  "end": 40.72,
   "trim10ms": [
    0,
    242
@@ -268,11 +268,11 @@
   "who": "tokuda",
   "file": "lines/23_tokuda.wav",
   "text": "ふぅ、書いた書いた！",
-  "start": 42.11,
-  "end": 43.46,
+  "start": 40.81,
+  "end": 42.14,
   "trim10ms": [
    0,
-   135
+   133
   ]
  },
  {
@@ -280,11 +280,11 @@
   "who": "tokuda",
   "file": "lines/24_tokuda.wav",
   "text": "無料券、3枚もあるのよ〜",
-  "start": 43.55,
-  "end": 46.21,
+  "start": 42.23,
+  "end": 44.62,
   "trim10ms": [
    0,
-   266
+   239
   ]
  },
  {
@@ -292,11 +292,11 @@
   "who": "machine",
   "file": "lines/25_machine.wav",
   "text": "時間が、過ぎています",
-  "start": 46.3,
-  "end": 47.34,
+  "start": 44.71,
+  "end": 46.29,
   "trim10ms": [
    0,
-   104
+   158
   ]
  },
  {
@@ -304,8 +304,8 @@
   "who": "tokuda",
   "file": "lines/26_tokuda.wav",
   "text": "よ、4800円！？",
-  "start": 47.43,
-  "end": 49.06,
+  "start": 46.38,
+  "end": 48.01,
   "trim10ms": [
    0,
    163
@@ -316,11 +316,11 @@
   "who": "tokuda",
   "file": "lines/27_tokuda.wav",
   "text": "ガム、何個買えるのよぉぉ！",
-  "start": 49.15,
-  "end": 50.89,
+  "start": 48.1,
+  "end": 50.63,
   "trim10ms": [
    0,
-   174
+   253
   ]
  },
  {
@@ -328,11 +328,11 @@
   "who": "manager",
   "file": "lines/28_manager.wav",
   "text": "ありがとう、ございました〜",
-  "start": 50.98,
-  "end": 52.77,
+  "start": 50.72,
+  "end": 51.73,
   "trim10ms": [
    0,
-   179
+   101
   ]
  },
  {
@@ -340,8 +340,8 @@
   "who": "tokuda",
   "file": "lines/29_tokuda.wav",
   "text": "星、ゼロよぉぉ！",
-  "start": 52.86,
-  "end": 54.21,
+  "start": 51.82,
+  "end": 53.17,
   "trim10ms": [
    0,
    135

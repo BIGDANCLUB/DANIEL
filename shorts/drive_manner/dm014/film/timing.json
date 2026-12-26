@@ -65,7 +65,7 @@
   "file": "lines/05b_onna.wav",
   "text": "うわっ、危なっ！",
   "start": 8.73,
-  "end": 9.4,
+  "end": 9.85,
   "trim10ms": [
    0,
    52
@@ -76,8 +76,8 @@
   "who": "otoko",
   "file": "lines/06_otoko.wav",
   "text": "どっちなんだよ〜！",
-  "start": 9.51,
-  "end": 10.79,
+  "start": 9.96,
+  "end": 11.24,
   "trim10ms": [
    0,
    128
@@ -88,8 +88,8 @@
   "who": "tokuda",
   "file": "lines/07_tokuda.wav",
   "text": "赤は、ちゃ〜んと、止まる！",
-  "start": 10.9,
-  "end": 12.73,
+  "start": 11.35,
+  "end": 13.18,
   "trim10ms": [
    0,
    183
@@ -100,8 +100,8 @@
   "who": "onna",
   "file": "lines/08_onna.wav",
   "text": "えっ、故障してるの？",
-  "start": 12.84,
-  "end": 14.7,
+  "start": 13.29,
+  "end": 15.15,
   "trim10ms": [
    0,
    186
@@ -112,8 +112,8 @@
   "who": "onna",
   "file": "lines/09_onna.wav",
   "text": "右、入れてくださ〜い！",
-  "start": 14.81,
-  "end": 16.67,
+  "start": 15.26,
+  "end": 17.12,
   "trim10ms": [
    0,
    186
@@ -124,8 +124,8 @@
   "who": "tokuda",
   "file": "lines/11_tokuda.wav",
   "text": "今日は、すいてるわ〜",
-  "start": 17.78,
-  "end": 19.42,
+  "start": 18.23,
+  "end": 19.87,
   "trim10ms": [
    0,
    164
@@ -136,8 +136,8 @@
   "who": "tokuda",
   "file": "lines/12_tokuda.wav",
   "text": "まっ！飛ばしちゃって！",
-  "start": 19.53,
-  "end": 21.77,
+  "start": 19.98,
+  "end": 22.22,
   "trim10ms": [
    0,
    224
@@ -148,8 +148,8 @@
   "who": "tokuda",
   "file": "lines/13_tokuda.wav",
   "text": "危ないわねぇ〜！",
-  "start": 21.88,
-  "end": 23.35,
+  "start": 22.33,
+  "end": 23.8,
   "trim10ms": [
    0,
    147
@@ -160,8 +160,8 @@
   "who": "tokuda",
   "file": "lines/14_tokuda.wav",
   "text": "私を、見習ってほしいわ〜",
-  "start": 23.46,
-  "end": 25.17,
+  "start": 23.91,
+  "end": 25.62,
   "trim10ms": [
    0,
    171
@@ -172,8 +172,8 @@
   "who": "otoko",
   "file": "lines/15a_otoko.wav",
   "text": "うおっ！！",
-  "start": 25.28,
-  "end": 25.88,
+  "start": 25.73,
+  "end": 26.33,
   "trim10ms": [
    0,
    38
@@ -184,8 +184,8 @@
   "who": "otoko",
   "file": "lines/15_otoko.wav",
   "text": "入るなら、言えよ〜！",
-  "start": 25.99,
-  "end": 27.74,
+  "start": 26.44,
+  "end": 28.19,
   "trim10ms": [
    0,
    175
@@ -196,8 +196,8 @@
   "who": "tokuda",
   "file": "lines/16_tokuda.wav",
   "text": "ちゃんと、出したわよぉ？",
-  "start": 27.85,
-  "end": 29.11,
+  "start": 28.3,
+  "end": 29.56,
   "trim10ms": [
    0,
    126
@@ -208,8 +208,8 @@
   "who": "walker",
   "file": "lines/17_walker.wav",
   "text": "えっ…どっち？",
-  "start": 29.22,
-  "end": 29.93,
+  "start": 29.67,
+  "end": 30.38,
   "trim10ms": [
    0,
    71
@@ -220,8 +220,8 @@
   "who": "walker",
   "file": "lines/17b_walker.wav",
   "text": "うわぁっ！",
-  "start": 30.04,
-  "end": 31.02,
+  "start": 30.49,
+  "end": 31.47,
   "trim10ms": [
    0,
    73
@@ -232,8 +232,8 @@
   "who": "busman",
   "file": "lines/18_busman.wav",
   "text": "しょ、少々お待ちください…！",
-  "start": 31.13,
-  "end": 32.3,
+  "start": 31.58,
+  "end": 32.75,
   "trim10ms": [
    0,
    117
@@ -244,8 +244,8 @@
   "who": "tokuda",
   "file": "lines/19_tokuda.wav",
   "text": "あら、お先に〜！",
-  "start": 32.41,
-  "end": 33.34,
+  "start": 32.86,
+  "end": 33.79,
   "trim10ms": [
    0,
    93
@@ -256,8 +256,8 @@
   "who": "onna",
   "file": "lines/19b_onna.wav",
   "text": "ちょっ、ぶつかる〜！",
-  "start": 33.45,
-  "end": 34.65,
+  "start": 33.9,
+  "end": 35.1,
   "trim10ms": [
    0,
    120
@@ -268,8 +268,8 @@
   "who": "tokuda",
   "file": "lines/20_tokuda.wav",
   "text": "みんな、ついてくるわね？",
-  "start": 34.76,
-  "end": 36.16,
+  "start": 35.21,
+  "end": 36.61,
   "trim10ms": [
    0,
    140
@@ -280,8 +280,8 @@
   "who": "tokuda",
   "file": "lines/21_tokuda.wav",
   "text": "人気者かしら〜！",
-  "start": 36.27,
-  "end": 37.97,
+  "start": 36.72,
+  "end": 38.42,
   "trim10ms": [
    0,
    170
@@ -292,8 +292,8 @@
   "who": "onna",
   "file": "lines/22_onna.wav",
   "text": "ついてますよ〜！",
-  "start": 38.08,
-  "end": 39.05,
+  "start": 38.53,
+  "end": 39.5,
   "trim10ms": [
    0,
    97
@@ -304,8 +304,8 @@
   "who": "otoko",
   "file": "lines/23_otoko.wav",
   "text": "ハザードー！！",
-  "start": 39.16,
-  "end": 39.95,
+  "start": 39.61,
+  "end": 40.4,
   "trim10ms": [
    0,
    79
@@ -316,8 +316,8 @@
   "who": "tokuda",
   "file": "lines/24_tokuda.wav",
   "text": "えっ？私、若いって？",
-  "start": 40.06,
-  "end": 41.76,
+  "start": 40.51,
+  "end": 42.21,
   "trim10ms": [
    0,
    170
@@ -328,8 +328,8 @@
   "who": "tokuda",
   "file": "lines/25_tokuda.wav",
   "text": "や〜だ、もう〜！",
-  "start": 41.87,
-  "end": 43.59,
+  "start": 42.32,
+  "end": 44.04,
   "trim10ms": [
    0,
    172
@@ -340,8 +340,8 @@
   "who": "otoko",
   "file": "lines/25b_otoko.wav",
   "text": "前！前、見ろ〜！",
-  "start": 43.7,
-  "end": 44.89,
+  "start": 44.15,
+  "end": 45.34,
   "trim10ms": [
    0,
    119
@@ -352,8 +352,8 @@
   "who": "tokuda",
   "file": "lines/26_tokuda.wav",
   "text": "今日も、安全運転だったわ！",
-  "start": 45.0,
-  "end": 47.19,
+  "start": 45.45,
+  "end": 47.64,
   "trim10ms": [
    0,
    219
@@ -364,8 +364,8 @@
   "who": "tokuda",
   "file": "lines/27_tokuda.wav",
   "text": "みんな、運転が荒いわぁ〜",
-  "start": 47.3,
-  "end": 49.46,
+  "start": 47.75,
+  "end": 49.91,
   "trim10ms": [
    0,
    216

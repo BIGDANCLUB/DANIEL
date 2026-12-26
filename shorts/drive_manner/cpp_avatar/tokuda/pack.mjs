@@ -17,22 +17,28 @@ doc.samplers = [{ wrapS: 33071, wrapT: 33071, magFilter: 9729, minFilter: 9987 }
 doc.materials = doc.materials.map(({ name, texture, doubleSided }) => ({
   name,
   doubleSided,
-  ...(name==='Clear film'?{alphaMode:'BLEND'}:{}),
-  ...(name.endsWith('wash')?{alphaMode:'BLEND'}:{}),
+  ...(name === 'Clear film' ? { alphaMode: 'BLEND' } : {}),
+  ...(name.endsWith('wash') ? { alphaMode: 'BLEND' } : {}),
   pbrMetallicRoughness: {
     metallicFactor: 0,
-    ...(name==='Clear film'?{baseColorFactor:[1,1,1,.25]}:{}),
+    ...(name === 'Clear film' ? { baseColorFactor: [1, 1, 1, 0.25] } : {}),
     roughnessFactor: 1,
     ...(texture < 0 ? {} : { baseColorTexture: { index: texture } }),
   },
   extensions: { KHR_materials_unlit: {} },
 }))
+const used = new Set(doc.meshes.flatMap((m) => m.primitives.map((p) => p.material)))
+const keep = doc.materials.filter((m, i) => used.has(i))
+for (const m of doc.meshes) for (const p of m.primitives) p.material = keep.indexOf(doc.materials[p.material])
+doc.materials = keep
 for (const m of doc.meshes) {
   if (!m.extras.targetNames.length) delete m.extras
   else m.weights = m.extras.targetNames.map(() => 0)
 }
-const car=fs.readFileSync('../../exit3d/out/mob2_compact.glb')
-const seat=JSON.parse(car.subarray(20,20+car.readUInt32LE(12))).nodes.find(n=>n.name==='World').extras
+const car = fs.readFileSync('../../exit3d/out/mob2_compact.glb')
+const seat = JSON.parse(car.subarray(20, 20 + car.readUInt32LE(12))).nodes.find(
+  (n) => n.name === 'World',
+).extras
 const motion = performance(doc, seat)
 const index = Object.fromEntries(doc.nodes.map(({ name }, i) => [name, i]))
 function view(data) {
@@ -70,9 +76,21 @@ for (const [node, info] of doc.nodes.entries()) {
   if (!names) continue
   groups.push([node, names])
   names.forEach((name, index) => {
-    const dictionary = ['smug','scheme','scheme_glint','typing','laugh','pale','pale_marks','lap','typeGrip'].includes(name) ? custom : preset
+    const dictionary = [
+      'smug',
+      'scheme',
+      'scheme_glint',
+      'typing',
+      'laugh',
+      'pale',
+      'pale_marks',
+      'lap',
+      'typeGrip',
+    ].includes(name)
+      ? custom
+      : preset
     for (const key of name.startsWith('blink') ? [name, 'blink'] : [name]) {
-      dictionary[key] ??= { morphTargetBinds: [], ...(name === 'phone' && { isBinary: true }) }
+      dictionary[key] ??= { morphTargetBinds: [] }
       dictionary[key].morphTargetBinds.push({ node, index, weight: 1 })
     }
   })
@@ -84,7 +102,7 @@ if (vrm) {
     doc.images.push({
       name: 'Tokuda',
       mimeType: 'image/png',
-      bufferView: view(fs.existsSync('.tmp/thumb.png')?fs.readFileSync('.tmp/thumb.png'):fs.readFileSync('../../art/tokuda3d/spin/face/000.png')),
+      bufferView: view(fs.readFileSync('.tmp/thumb.png')),
     }) - 1
   const humanBones = Object.fromEntries(doc.skins[0].joints.map((node) => [doc.nodes[node].name, { node }]))
   const meta = {
@@ -156,18 +174,15 @@ if (vrm) {
       channels.push({ sampler, target: { node, path } })
     }
     const em = {}
-    const extras = {}
+
     for (const [key, row] of tracks) {
-      if(key[0]===':'){
-        const node=index[key.slice(1)]
-        add(node,'translation',row,3,row.length===3)
-        add(node,'scale',[1,1,1],3,true)
-      }else if(key[0]==='~')add(index[key.slice(1)],'rotation',row,4,row.length===4)
+      if (key[0] === ':') {
+        const node = index[key.slice(1)]
+        add(node, 'translation', row, 3, row.length === 3)
+        add(node, 'scale', [1, 1, 1], 3, true)
+      } else if (key[0] === '~') add(index[key.slice(1)], 'rotation', row, 4, row.length === 4)
       else if (key[0] === '$') em[key.slice(1)] = row
-      else if (key === '@door' || key === '@window' || key === '@wheel') {
-        extras[{ '@door': 'doorRadians', '@window': 'windowFraction', '@wheel': 'wheelRadians' }[key]] = row
-        extras.fps = motion.fps
-      } else if (key === '@hips') {
+      else if (key === '@hips') {
         // Preserve the duration even if the hip track is constant.
         const positions =
           row.length === 3
@@ -185,7 +200,7 @@ if (vrm) {
       for (let i = 0; i <= frames; i++) for (const key of keys) row.push(em[key]?.[i] ?? em[key]?.[0] ?? 0)
       add(node, 'weights', row, 1, false)
     }
-    return { name, channels, samplers, ...(extras.fps && { extras }) }
+    return { name, channels, samplers }
   })
 }
 const json = Buffer.from(JSON.stringify(doc))

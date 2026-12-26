@@ -1,0 +1,113 @@
+{
+  "worst": [
+    "Laugh",
+    71,
+    "rightLowerArm"
+  ],
+  "rig": 52,
+  "expressions": {
+    "aa": 5,
+    "oh": 5,
+    "surprised": 11,
+    "lookLeft": 1,
+    "lookRight": 1,
+    "lookUp": 1,
+    "lookDown": 1,
+    "angry": 7,
+    "relaxed": 7,
+    "happy": 7,
+    "blinkRight": 2,
+    "blink": 4,
+    "sad": 6,
+    "blinkLeft": 2,
+    "ee": 1,
+    "ih": 1,
+    "ou": 1,
+    "laugh": 10,
+    "pale": 12,
+    "typing": 7,
+    "scheme": 8,
+    "smug": 7,
+    "scheme_glint": 1,
+    "pale_marks": 1,
+    "lap": 5,
+    "typeGrip": 4
+  },
+  "framesPerFormat": {
+    "Stand": 91,
+    "Walk": 61,
+    "Pay": 91,
+    "Fan": 91,
+    "Type": 73,
+    "TypeSeated": 73,
+    "Laugh": 79,
+    "Shock": 73,
+    "Drive": 91
+  },
+  "peakAngleDegrees": {
+    "Stand": 0.148,
+    "Walk": 19.331,
+    "Pay": 28.411,
+    "Fan": 22.357,
+    "Type": 7.857,
+    "TypeSeated": 7.857,
+    "Laugh": 12.083,
+    "Shock": 7.26,
+    "Drive": 0.472
+  },
+  "seconds": {
+    "Stand": 3,
+    "Walk": 2,
+    "Pay": 3,
+    "Fan": 3,
+    "Type": 2.4,
+    "TypeSeated": 2.4,
+    "Laugh": 2.6,
+    "Shock": 2.4,
+    "Drive": 3
+  },
+  "rotationError": 7.108962799237147e-7,
+  "translationError": 8.483725075816904e-8,
+  "weightError": 0.0000014570116687595558,
+  "propError": 1.363489722413761e-7,
+  "contact": {
+    "heightMm": 1550,
+    "maxHandVerticesInsidePhone": 0,
+    "fingerOverlapMm": 0,
+    "floorGapMm": 0.5,
+    "hairTopMm": 1419.7,
+    "wristsMm": [
+      [
+        -197.2,
+        950.7,
+        475.9
+      ],
+      [
+        -556.8,
+        950.7,
+        475.9
+      ]
+    ],
+    "steeringGapMm": {
+      "sleeves": 44.8,
+      "hands": -1.9,
+      "shirt": 213.6,
+      "trousers": 81.9
+    }
+  },
+  "stanceDriftMm": 0.0121,
+  "garment": {
+    "samples": {
+      "Stand": 91,
+      "Walk": 61,
+      "Pay": 91,
+      "Fan": 91,
+      "Type": 73,
+      "TypeSeated": 73,
+      "Laugh": 79,
+      "Shock": 73,
+      "Drive": 91
+    },
+    "failures": {}
+  }
+}

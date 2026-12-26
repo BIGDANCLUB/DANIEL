@@ -5,7 +5,8 @@ namespace atelier::tokuda {
 struct Sleeves {
     // Build in bind pose. Lean the creases into the elbow and gather the
     // excess cloth just above the narrower rib, as in the elevation.
-    Curve widths{{102,26},{138,52},{171,62},{221,63},{301,60},{403,62},{504,66},{573,76},{600,64},{606,39}};
+    Curve widths{{102, 26}, {138, 52}, {171, 62}, {221, 63}, {301, 60},
+                 {403, 62}, {504, 66}, {573, 76}, {600, 64}, {606, 39}};
     double fold(double a, double x) const {
         double b = sin(a), z = cos(a);
         return -9.4 * bell(x, 390 - 37 * b, 12) * smooth(.35, .91, z) +
@@ -20,7 +21,8 @@ struct Sleeves {
         double width = cuff ? 40 + 1.3 * cos((x - 605) * .139) : widths(x) + fold(a, x);
         double ample = cuff ? 0 : bell(x, 474, 87);
         double sag = cuff ? 0 : 8 * bell(x, 405, 164);
-        return {s * x, armY - sin(a) * width + sag, armZ + cos(a) * width * (1.04 + .071 * ample) - 4 * ample};
+        return {s * x, armY - sin(a) * width + sag,
+                armZ + cos(a) * width * (1.04 + .071 * ample) - 4 * ample};
     }
     int color() {
         Bitmap f(1024, 1024);
@@ -69,14 +71,15 @@ struct Sleeves {
                 ends, 108, 8,
                 [&](double u, double v) {
                     double x = 602 + 45 * v;
-                    V c = mix(sage,moss,smooth(.07,-.17,sin(tau*u)));
+                    V c = mix(sage, moss, smooth(.07, -.17, sin(tau * u)));
                     return Pt(at(s, u * tau, x, true), c * (.933 + .054 * sin(tau * u)));
                 },
                 s, outline, true);
             grid(
                 ends, 32, 3,
                 [&](double u, double v) {
-                    return Pt(mix(at(s, u * tau, 647, true), V{s * 641., armY, armZ}, .999 * v), rgb(0x615f41));
+                    return Pt(mix(at(s, u * tau, 647, true), V{s * 641., armY, armZ}, .999 * v),
+                              rgb(0x615f41));
                 },
                 s, {}, true);
             wire([&](double u) { return at(s, u * tau, 647, true); }, liner, 1.22, 42, 0, X);
@@ -96,21 +99,23 @@ void hands() {
         }
     // Flatten the fingertip pads along the handset, and oppose each
     // thumb under the near edge. Bind weights stay on the same phalanges.
-    Morph grip{"typeGrip",{}};
-    for(auto &[mat,m]:parts.back().primitives)for(size_t i=0;i<m.pts.size();i++){
-        const auto &v=m.pts[i];
-        int d=v.digit;
-        if(d<0)continue;
-        double x=abs(v.bind.x)-handX,s=sgn(v.bind.x);
-        if(d==4){
-          double t=smooth(6,82,x);
-          grip.offsets[mat][i]=V{s*32.5,5.,-12.}*t;
-        }else{
-          double reach=array<double,4>{18.,27.,23.,9.}[d];
-          double t=smooth(63,140,x);
-          grip.offsets[mat][i]=V{-s*reach,-1.5,0}*t;
+    Morph grip{"typeGrip", {}};
+    for (auto &[mat, m] : parts.back().primitives)
+        for (size_t i = 0; i < m.pts.size(); i++) {
+            const auto &v = m.pts[i];
+            int d = v.digit;
+            if (d < 0)
+                continue;
+            double x = abs(v.bind.x) - handX, s = sgn(v.bind.x);
+            if (d == 4) {
+                double t = smooth(6, 82, x);
+                grip.offsets[mat][i] = V{s * 32.5, 5., -12.} * t;
+            } else {
+                double reach = array<double, 4>{18., 27., 23., 9.}[d];
+                double t = smooth(63, 140, x);
+                grip.offsets[mat][i] = V{-s * reach, -1.5, 0} * t;
+            }
         }
-    }
     expressions[12].push_back(move(grip));
 }
-}
+} // namespace atelier::tokuda

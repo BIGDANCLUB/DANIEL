@@ -92,21 +92,32 @@ assert (
 assert v["meta"]["name"] == "得田さん"
 assert len(tree(doc)) == len(doc["skins"][0]["joints"]) == 52
 assert doc["nodes"] == glb["nodes"] and doc["meshes"] == glb["meshes"]
-refs = ["../galmom/out/galmom_v1.vrm","../out/minase_v6.vrm","../kanamori/out/kanamori_v2.vrm"]
+refs = [
+    "../galmom/out/galmom_v1.vrm",
+    "../out/minase_v6.vrm",
+    "../kanamori/out/kanamori_v2.vrm",
+]
 for file in refs:
     assert tree(load(file)) == tree(doc)
 assert (
     set(doc["extras"]["tokudaPerformance"]["takes"])
     == {clip["name"] for clip in glb["animations"]}
-    == {"Stand","Pay","Walk","Type","TypeSeated","Fan","Laugh","Shock","Drive"}
+    == {"Stand", "Pay", "Walk", "Type", "TypeSeated", "Fan", "Laugh", "Shock", "Drive"}
 )
 expressions = v["expressions"]["preset"] | v["expressions"]["custom"]
 assert {
     "blink",
     "blinkLeft",
     "blinkRight",
-    "smug", "scheme", "scheme_glint", "typing", "pale", "pale_marks", "laugh",
-    "lap", "typeGrip",
+    "smug",
+    "scheme",
+    "scheme_glint",
+    "typing",
+    "pale",
+    "pale_marks",
+    "laugh",
+    "lap",
+    "typeGrip",
     "happy",
     "surprised",
     "sad",

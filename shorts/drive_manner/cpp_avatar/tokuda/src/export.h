@@ -12,7 +12,7 @@ struct Model : GLB {
         set(rig.chest, {0, 621, 4});
         set(rig.upper, {0, 501, 0});
         set(rig.neck, {0, 413, 4});
-        set(rig.head, {0, 308, 15});
+        set(rig.head, {0, 308, 31});
         for (int s : {-1, 1}) {
             auto &a = s > 0 ? rig.left : rig.right;
             set(a.shoulder, {s * 59., 464, armZ});
@@ -45,11 +45,11 @@ struct Model : GLB {
         if (id == 10 || id == 14 || id == 15) {
             auto b = torso(y);
             b.toward(s.shoulder, .27 * smooth(65, 147, x) * smooth(620, 505, y));
-            if(id==14){
-                double f=smooth(889,1107,y)*.67;
-                double near=smooth(-60,60,x);
-                b.toward(s.thigh,f*near/(1-f*(1-near)));
-                b.toward(p.x>0?rig.right.thigh:rig.left.thigh,f*(1-near));
+            if (id == 14) {
+                double f = smooth(889, 1107, y) * .67;
+                double near = smooth(-60, 60, x);
+                b.toward(s.thigh, f * near / (1 - f * (1 - near)));
+                b.toward(p.x > 0 ? rig.right.thigh : rig.left.thigh, f * (1 - near));
             }
             return b;
         }
@@ -87,7 +87,10 @@ struct Model : GLB {
             int id = stoi(part.name);
             for (auto &[mat, m] : part.primitives) {
                 for (auto &v : m.pts)
-                    v.p = rebase(v.p+(id>=30?Y*floorY:V{}));
+                    v.p = rebase(v.p + (id >= 30 ? Y * floorY
+                                                 : Z * (id < 8 || id >= 20 ? 16.
+                                                        : id == 8          ? 16. * smooth(423, 323, v.p.y)
+                                                                           : 0.)));
             }
             for (auto &k : expressions[id])
                 for (auto &[mat, values] : k.offsets)
@@ -141,9 +144,9 @@ struct Model : GLB {
                          ",\"min\":" + numbers(lo) + ",\"max\":" + numbers(hi))
                   << R"(,"NORMAL":)" << acc(view(norm, 34962), 5126, n, "VEC3") << R"(,"COLOR_0":)"
                   << acc(view(color, 34962), 5123, n, "VEC4", normalized);
-                if(id<30) o << R"(,"JOINTS_0":)"
-                  << acc(view(joints, 34962), 5121, n, "VEC4") << R"(,"WEIGHTS_0":)"
-                  << acc(view(weights, 34962), 5123, n, "VEC4", normalized);
+                if (id < 30)
+                    o << R"(,"JOINTS_0":)" << acc(view(joints, 34962), 5121, n, "VEC4") << R"(,"WEIGHTS_0":)"
+                      << acc(view(weights, 34962), 5123, n, "VEC4", normalized);
                 if (!uv.empty())
                     o << R"(,"TEXCOORD_0":)" << acc(view(uv, 34962), 5126, n, "VEC2");
                 o << R"(},"indices":)" << ii << R"(,"material":)" << mat << targets(id, mat, n) << "}";
@@ -151,11 +154,14 @@ struct Model : GLB {
             }
             for (auto &t : expressions[id])
                 keys.add("\"" + t.name + "\"");
-            if(id>=30) part.name=part.name.substr(5);
+            if (id >= 30)
+                part.name = part.name.substr(5);
             string title = "\"name\":\"" + part.name + "\"";
             int mesh = meshes.add("{" + title + ",\"primitives\":" + primitives.str() +
                                   ",\"extras\":{\"targetNames\":" + keys.str() + "}}");
-            roots.add(to_string(nodes.add("{" + title + (id>=30?",\"scale\":[0,0,0],\"mesh\":":",\"skin\":0,\"mesh\":") + to_string(mesh) + "}")));
+            roots.add(to_string(nodes.add(
+                "{" + title + (id >= 30 ? ",\"scale\":[0,0,0],\"mesh\":" : ",\"skin\":0,\"mesh\":") +
+                to_string(mesh) + "}")));
         }
         for (auto &[name, data] : imgs)
             images.add("{\"name\":\"" + name +

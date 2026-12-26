@@ -40,10 +40,6 @@ async function run() {
       if (rel.includes('..') || !/^([@\w.\/-]+)\.(js|mjs|glb|vrm|png|jpg|hdr|json)$/.test(rel))
         return route.abort()
       let file = rel.startsWith('lib/') ? path.join(lib, rel.slice(4)) : path.join(root, rel)
-      if (rel === 'cars3d/.cache/light/studio_garden_2k.hdr' && !fs.existsSync(file)) {
-        console.log('Using the existing day.hdr environment from town3d')
-        file = path.join(root, 'town3d/out/day.hdr')
-      }
       if (!fs.existsSync(file)) {
         console.log('Missing', rel)
         return route.abort()
@@ -66,16 +62,59 @@ async function run() {
     const invoke = (key, ...args) => page.evaluate(([key, args]) => studio[key](...args), [key, args])
     const shot = async (file, config) =>
       binary(file, await invoke('draw', { ...config, png: file.endsWith('.png') }))
-    if(mode==='sketch'){
-      const poses=JSON.parse(process.argv[3]||'{"front":{},"side":{"yaw":90},"angle":{"yaw":45},"back":{"yaw":180},"body":{"w":360,"h":640,"span":1920,"y":960},"sit":{"span":1680,"y":973,"yaw":60,"motion":"Drive","w":520,"h":640}}')
-      for(const [name,config] of Object.entries(poses))await shot('.tmp/'+name+'.png',config)
+    if (mode === 'sketch') {
+      const poses = JSON.parse(
+        process.argv[3] ||
+          '{"front":{},"side":{"yaw":90},"angle":{"yaw":45},"back":{"yaw":180},"body":{"w":360,"h":640,"span":1920,"y":960},"sit":{"span":1680,"y":973,"yaw":60,"motion":"Drive","w":520,"h":640}}',
+      )
+      for (const [name, config] of Object.entries(poses)) await shot('.tmp/' + name + '.png', config)
     }
-    if(mode==='proof'||mode==='views')for(const name of (process.argv.slice(3).length?process.argv.slice(3):['props','actions','driving','compare_cast','expressions'])){binary((mode==='views'?'out/':'.tmp/')+name+'.jpg',await invoke('sheet',name,mode==='proof'));console.log(name)}
-    if(mode==='overlay'||mode==='views')for(const kind of ['face','body'])binary((mode==='views'?'out/':'.tmp/')+'overlay_'+kind+'.jpg',await invoke('overlay',kind,mode==='overlay'))
-    if(mode==='probe')console.log(await invoke('contacts'))
-    if(mode==='cloth')console.log(JSON.stringify(await invoke('clothCheck',true)))
-    if(mode==='thumb')await shot('.tmp/thumb.png',{asset:'glb',yaw: -15,span:430,w:512,h:512,y:268})
-    if(errors.length)throw Error(errors.join('\n'))
-  }finally{await browser.close()}
+    if (mode === 'proof' || mode === 'views')
+      for (const name of process.argv.slice(3).length
+        ? process.argv.slice(3)
+        : ['props', 'actions', 'driving', 'compare_cast', 'expressions']) {
+        binary(
+          (mode === 'views' ? 'out/' : '.tmp/') + name + '.jpg',
+          await invoke('sheet', name, mode === 'proof'),
+        )
+        console.log(name)
+      }
+    if (mode === 'overlay' || mode === 'views')
+      for (const kind of ['face', 'body'])
+        binary(
+          (mode === 'views' ? 'out/' : '.tmp/') + 'overlay_' + kind + '.jpg',
+          await invoke('overlay', kind, mode === 'overlay'),
+        )
+    if (mode === 'probe') console.log(await invoke('contacts'))
+    if (mode === 'check') {
+      const validator = require(lib + '/gltf-validator')
+      for (const ext of ['glb', 'vrm']) {
+        const report = await validator.validateBytes(fs.readFileSync('out/tokuda_v1.' + ext), {
+          writeTimestamp: false,
+          maxIssues: 500,
+        })
+        save('validator_' + ext, report)
+        const { numErrors, numWarnings } = report.issues
+        console.log(ext, numErrors, 'errors', numWarnings, 'warnings')
+        if (numErrors) throw Error('See validator report')
+      }
+      const result = await invoke('check')
+      console.log(result)
+      result.garment = await invoke('clothCheck', false)
+      save('checks', result)
+      console.log(result.garment.samples, Object.keys(result.garment.failures))
+      if (Object.keys(result.garment.failures).length) throw Error('Clothing intersects')
+    }
+    if (mode === 'cloth') console.log(JSON.stringify(await invoke('clothCheck', true)))
+    if (mode === 'movie' || mode === 'turnproof') await require('./movie.cjs')(invoke, mode === 'turnproof')
+    if (mode === 'thumb')
+      await shot('.tmp/thumb.png', { asset: 'glb', yaw: -15, span: 430, w: 512, h: 512, y: 268 })
+    if (errors.length) throw Error(errors.join('\n'))
+  } finally {
+    await browser.close()
+  }
 }
-run().catch(e=>{console.error(e);process.exitCode=1})
+run().catch((e) => {
+  console.error(e)
+  process.exitCode = 1
+})

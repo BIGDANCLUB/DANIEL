@@ -10,7 +10,7 @@
     "licenseUrl": "https://vrm.dev/licenses/1.0/",
     "avatarPermission": "onlyAuthor",
     "allowRedistribution": false,
-    "thumbnailImage": 7
+    "thumbnailImage": 8
   },
   "matchesHumanoidOf": [
     "../galmom/out/galmom_v1.vrm",
@@ -133,7 +133,7 @@
     "giEqualizationFactor": 0.95,
     "outlineWidthMode": "none"
   },
-  "vertices": 283874,
+  "vertices": 287809,
   "meshes": 29,
-  "triangles": 513990
+  "triangles": 522302
 }

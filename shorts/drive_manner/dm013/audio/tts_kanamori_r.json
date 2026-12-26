@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-tts-preview",
+ "batch": 12,
+ "common": "縦型ショートの寸劇（ドライブマナー）。昼の住宅街の道。ナレーションはなし。アニメのように感情をはっきり、テンポよく。前後に間をあけず、すぐ話し始めてすぐ終わる。 指示の文は声に出さず、セリフだけを読む。",
+ "voices": {
+  "kanamori": {
+   "gemini": "Algenib",
+   "style": "# AUDIO PROFILE\n39歳の日本人男性。ガラが悪く、小金持ちぶった嫌味な男。だみ声ぎみで、がさつ。感情の起伏がとても激しく、いらだち・あせり・絶望を声にそのまま出す。アニメの悪役のように大げさに、息づかいや声の震え・裏返りも入れる。"
+  }
+ },
+ "lines": [
+  {
+   "who": "kanamori",
+   "say": "腰が、痛ぇ…",
+   "tone": "へとへとで、うめく",
+   "out": "takes/29_kanamori_r.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "おい！捨てんじゃねぇ！",
+   "tone": "本気で怒って、どなる",
+   "out": "takes/31_kanamori_r.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "道は、ゴミ箱じゃねぇ！",
+   "tone": "正義の味方のように、力強く叫ぶ",
+   "out": "takes/32_kanamori_r.wav"
+  }
+ ]
+}

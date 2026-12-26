@@ -1,0 +1,122 @@
+"""ニュース解説にはさむ「猫の形の手書きメモ」（小道具）を作る（12/25 ユーザー指定）。
+
+python3 catmeme/make_news_sheets.py → parts/news/<回>/memo_*.png（背景が透明・約1040x760）。絵にするのは入っている Playwright（Chromium）。
+ユーザーの指定：①そんなに詳しくなくていい。画面の1/2〜1/3くらい ②猫っぽい可愛い形 ③AIが作った資料らしさを出さない。
+→ きっちりした箱・見出しの帯・アイコンの並びはやめて、猫の頭の形の付せんに手書きの字（Yusei Magic）で3行だけ書く。
+   少し斜めに貼る・マスキングテープ・蛍光ペンの線・肉球のはんこ。紙の色やかたむきは1枚ずつ変える。ふちは少しゆらして手で切った感じに。
+中身の出どころは research/news_sheets_20261225.md。ロゴ・写真・実在の人の名前は入れない。
+"""
+import os
+import subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+INK = "#4a3528"
+CSS = '''
+@font-face{font-family:"YM";src:url("file://%s/fonts/YuseiMagic-Regular.ttf")}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+body{width:1040px;height:760px;overflow:hidden;font-family:"YM";color:%s}
+.wrap{position:absolute;left:20px;top:14px;width:1000px;height:720px;transform-origin:50%% 55%%;filter:drop-shadow(0 12px 10px rgba(0,0,0,.30))}
+.shape{position:absolute;left:0;top:0}
+.tape{position:absolute;left:390px;top:70px;width:220px;height:56px;opacity:.82;background:repeating-linear-gradient(135deg,TAPE 0 16px,rgba(255,255,255,.55) 16px 24px)}
+.txt{position:absolute;left:86px;top:160px;width:830px;white-space:nowrap}
+h1{font-size:68px;font-weight:400;line-height:1.3;text-align:center;margin-bottom:18px}
+h1 span{background:linear-gradient(transparent 68%%,ULINE 68%% 90%%,transparent 90%%);padding:0 12px}
+p{font-size:58px;line-height:1.78}
+p.s{font-size:50px;line-height:1.95}
+mark{background:linear-gradient(transparent 55%%,#FFE14D 55%% 92%%,transparent 92%%);color:#c8281e;padding:0 3px}
+.w{display:inline-block;min-width:WIDpx;font-size:.8em;color:#7a5a46}
+.paw{position:absolute;opacity:.68}
+.big .txt{left:66px;top:150px;width:868px}
+.big h1{font-size:78px;margin-bottom:10px}
+.big p,.big p.s{font-size:70px;line-height:1.6}
+.big .paw{opacity:.38}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;height:300px;margin:0 6px 4px}
+.c{display:flex;flex-direction:column;align-items:center;width:150px}
+.c .v{font-size:36px;line-height:1.2}
+.c .b{width:84px;border:5px solid %s;border-bottom-width:7px;border-radius:10px 12px 0 0;background:repeating-linear-gradient(115deg,#F7931A 0 9px,#FFB85C 9px 13px);filter:url(#w)}
+.c .y{font-size:36px;line-height:1.3}
+''' % (HERE, INK, INK)
+PAW = ('<svg class="paw" style="STYLE" width="150" height="150" viewBox="0 0 100 100"><g fill="COL"><ellipse cx="50" cy="66" rx="24" ry="20"/>'
+       '<ellipse cx="20" cy="42" rx="10" ry="13" transform="rotate(-20 20 42)"/><ellipse cx="40" cy="26" rx="10" ry="14"/><ellipse cx="62" cy="26" rx="10" ry="14"/>'
+       '<ellipse cx="81" cy="43" rx="10" ry="13" transform="rotate(20 81 42)"/></g></svg>')
+
+
+def memo(title, lines, paper="#FFF3B0", tape="#F49AB0", uline="#9ED8F0", rot=-2.0, seed=3, paw="right:54px;bottom:40px;transform:rotate(-16deg)", pawcol="#E0526A", wid=230, small=False, body=None, big=False):
+    """big＝字を大きく（12/26 ユーザー指定：フーバーとペプシ。1行は12字くらいまで。ビッサムの3枚は完成ずみなので元の大きさのまま）"""
+    css = CSS.replace("TAPE", tape).replace("ULINE", uline).replace("WID", str(wid))
+    ps = body or "".join(f'<p class="{"s" if small else ""}">{ln.replace("[[", "<mark>").replace("]]", "</mark>")}</p>' for ln in lines)
+    return (f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><title>{title}</title><style>{css}</style></head><body>\n'
+            f'<svg width="0" height="0" style="position:absolute"><filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="{seed}"/>'
+            f'<feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>\n'
+            f'<div class="wrap{" big" if big else ""}" style="transform:rotate({rot}deg)">\n'
+            f'<svg class="shape" width="1000" height="720" viewBox="0 0 1000 720" style="filter:url(#w)"><g fill="{paper}" stroke="{INK}" stroke-width="7" stroke-linejoin="round">'
+            f'<polygon points="66,210 150,8 336,130"/><polygon points="934,210 850,8 664,130"/></g>'
+            f'<polygon points="125,163 167,62 260,123" fill="#F8B4C0"/><polygon points="875,163 833,62 740,123" fill="#F8B4C0"/>'
+            f'<rect x="30" y="104" width="940" height="586" rx="52" fill="{paper}" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="60" y="108" width="880" height="64" fill="{paper}"/></svg>\n'
+            f'<div class="tape"></div>\n<div class="txt"><h1><span>{title}</span></h1>{ps}</div>\n'
+            + PAW.replace("STYLE", paw).replace("COL", pawcol) + '\n</div>\n</body></html>\n')
+
+
+def w(t):
+    return f'<span class="w">{t}</span>'
+
+
+def bars(rows, note):
+    mx = max(v for _, v, _ in rows)
+    cols = "".join(f'<div class="c"><div class="v">{lab}</div><div class="b" style="height:{max(10, int(200 * v / mx))}px"></div><div class="y">{y}</div></div>' for y, v, lab in rows)
+    return f'<div class="bars">{cols}</div><p class="s" style="text-align:center;line-height:1.6;font-size:44px">{note.replace("[[", "<mark>").replace("]]", "</mark>")}</p>'
+
+
+MEMOS = {
+    # ---------------- #1 ビッサム ----------------
+    "01_bitcoin/memo_bithumb": memo("ビッサムって？", ["・韓国で[[2位]]の 仮想通貨の取引所", "・登録した人は [[1000万人]]超", "・できたのは 2014年"], small=True),
+    "01_bitcoin/memo_btc": memo("ビットコイン1枚の値段", [], paper="#FFFDF4", tape="#8FD3B6", uline="#FFD27A", rot=1.6, seed=8, paw="left:60px;top:150px;transform:rotate(18deg)", pawcol="#F2A24B",
+        body=bars([("2015年", 431, "約430ドル"), ("2017年", 14156, "約1.4万"), ("2021年", 46214, "約4.6万"), ("2023年", 42258, "約4.2万"), ("2025年", 87500, "約8.8万ドル")],
+                  "10年で[[約200倍]]！ 事件の日は約1000万円")),
+    "01_bitcoin/memo_night": memo("あの夜の流れ", [w("午後7時") + "[[62万枚]]を配っちゃう", w("約20分後") + "やっと気づく", w("7時35分") + "取引をストップ"], paper="#FFE3EA", tape="#F7C948", uline="#F49AB0", rot=-1.4, seed=14,
+        pawcol="#C85C7A", wid=240),
+    # ---------------- #2 フーバー ----------------
+    "02_hoover/memo_hoover": memo("フーバーって？", ["・アメリカ生まれ", "・掃除機の[[代名詞]]", "・親会社はメイタグ"], tape="#8AB8F0", uline="#F49AB0", rot=1.8, seed=21, big=True),
+    "02_hoover/memo_math": memo("なんで赤字？", [w("掃除機") + "約100ポンド", w("航空券") + "約[[600ポンド〜]]", "→ 1人 [[500ポンド]]の赤字"], paper="#E4F6E8", tape="#F49AB0", uline="#FFD27A", rot=-2.2, seed=27, pawcol="#4FA36A", wid=215, big=True),
+    "02_hoover/memo_after": memo("その後どうなった？", [w("1993年") + "お客さんが団体に", w("1995年") + "事業を[[売却]]", w("1998年") + "裁判が終わる"], paper="#FFFDF4", tape="#F7C948", uline="#9ED8F0", rot=1.2, seed=33,
+        wid=215, big=True),
+    # ---------------- #3 ペプシ ----------------
+    "03_pepsi/memo_pepsi": memo("ペプシって？", ["・1893年に生まれた", "・ライバルは[[コカ・コーラ]]", "・売上 約[[920億ドル]]"], paper="#E3F0FF", tape="#F49AB0", uline="#FFD27A", rot=-1.8, seed=41, pawcol="#3B6FB6", big=True),
+    "03_pepsi/memo_harrier": memo("ハリアーって？", ["・[[真上に飛べる]]戦闘機", "・1機 約[[2300万ドル]]〜", "・民間には売れない"], tape="#8FD3B6", uline="#F49AB0", rot=2.0, seed=47, big=True),
+    "03_pepsi/memo_after": memo("その後どうなった？", [w("1999年") + "ペプシの勝ち", w("その後") + "CMは[[7億ポイント]]", w("2022年") + "Netflixの番組に"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=-1.2, seed=53,
+        pawcol="#C85C7A", wid=215, big=True),
+}
+
+JS = '''const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1040,height:760},deviceScaleFactor:1});
+for(const d of process.argv.slice(2)){await p.goto('file://'+d+'.html');await p.evaluate(()=>document.fonts.ready);
+const r=await p.evaluate(()=>{const q=document.querySelector('.txt').getBoundingClientRect();return [...document.querySelectorAll('.txt p,.txt h1 span,.bars')].filter(e=>{const g=document.createRange();g.selectNodeContents(e);const x=g.getBoundingClientRect();return x.right>q.right+8||x.bottom>700}).map(e=>e.textContent.slice(0,14))});
+console.log(d.split('/').slice(-1)[0],JSON.stringify(r));await p.screenshot({path:d+'.png',omitBackground:true});}
+await b.close()})();'''
+
+
+def main():
+    """python3 make_news_sheets.py [02_ 03_ …]：回の番号を書くと、その回のメモだけ作り直す（何も書かなければ全部）"""
+    import sys
+    only = sys.argv[1:]
+    paths = []
+    tmp = os.environ.get("TMPDIR", "/tmp")
+    for k, html in MEMOS.items():
+        if only and not any(k.startswith(o) for o in only):
+            continue
+        d = os.path.join(HERE, "parts", "news", k)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        open(d + ".html", "w").write(html)
+        paths.append(d)
+    js = os.path.join(tmp, "news_memos_render.js")
+    open(js, "w").write(JS)
+    subprocess.run(["node", js] + paths, check=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()))
+    os.remove(js)
+    for d in paths:
+        os.remove(d + ".html")   # 絵だけ残す（HTMLはこのファイルからいつでも作れる）
+
+
+if __name__ == "__main__":
+    main()

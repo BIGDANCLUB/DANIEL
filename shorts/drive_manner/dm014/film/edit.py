@@ -10,7 +10,7 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
-1|さあんぜんうんてんでかえりましょ|安全運転|2|rear:38 tFront:36 rearClose:26|0
+1|さあんぜんうんてんでかえりましょ|安全運転|3|rear:38 tFront:36 rearClose:26|0
 2|あらあいいてんき|いい天気||pov:34 tClose:40 tWin:26|0
 3|なんかかちかちいってるわね|カチカチ|4|meter:40 tSide:34 meter:26|0
 4|んとまるのか|止まる||manView:50 manF:50|0
@@ -27,7 +27,7 @@ CUES = """
 15|はいるならいえよお|言えよ〜||change:58 manF:42|0
 16|ちゃんとだしたわよお|出したわよぉ||tFront:58 change:42|0
 17|えっどっち|どっち||zebra:52 walker:48|0
-18|しょしょうしょうおまちください|お待ちください|6|busF:42 busman:58|0
+18|しょしょうしょうおまちください|お待ちください|5|busF:42 busman:58|0
 19|あらおさきにい|お先に〜||busPass:48 tFront:52|0
 20|みんなついてくるわね|ついてくる||tSide:34 line:40 mirror:26|0
 21|にんきものかしらあ|人気者||tClose:56 line:44|0

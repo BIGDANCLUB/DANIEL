@@ -6,7 +6,7 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"tokuda": .114, "otoko": .112, "onna": .112, "walker": .108, "busman": .110}; UP = {"5": 1.05, "23": 1.06, "17": .95}
+LV = {"tokuda": .114, "otoko": .112, "onna": .112, "walker": .108, "busman": .110}; UP = {"5": 1.05, "23": .92, "17": .95}
 PAN = {"tokuda": .05, "otoko": -.08, "onna": .08, "walker": -.05, "busman": .05}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
@@ -56,15 +56,15 @@ PH = 1 / 1.42      # ハザードの点滅と同じ周期で、カチ・カチ�
 for s_ in shots:
     if s_["name"] in ("tFront", "tClose", "tSide", "meter", "pov"):
         lv = .034 if s_["n"] in ("1", "2", "3", "26") else .017
-        for k in range(int(s_["start"] / PH), int(s_["end"] / PH) + 1):
+        for k in range(int((s_["end"] - s_["start"]) / PH) + 1):
             for d, p in ((0, 1.), (.52 * PH, .8)):
-                if s_["start"] <= k * PH + d < s_["end"] - .04: tick(k * PH + d, p, lv * (2. if s_["name"] == "meter" else 1))
+                if k * PH + d < s_["end"] - s_["start"] - .04: tick(s_["start"] + k * PH + d, p, lv * (2. if s_["name"] == "meter" else 1))
 for n, d in (("12", 0), ("13", 0)): pas(at(n, "pass", 0), 1.1, .034, -.3); pas(st(n) + 1.0, 1.0, .020, -.3)
 horn(at("5", "manView") + .02, .16, 1., .022, -.2); horn(at("20", "line") + .10, .14, 1.06, .016, .2); horn(at("20", "line") + .34, .14, .94, .016, -.2)
 # 数は1話で15回くらいまで。話の節目だけ
 se("sparkle_kirakira_01", at("2", "pov"), .040, .9); se("pikon", at("3", "meter"), .070, .7); se("car_brake", at("5", "manSide"), .040, .6); se("cuckoo_pappo", st("6"), .055)
 se("question_mark_pop_confused_huh", at("8", "ladyF"), .045, .7); se("taiko_dodon_01", at("10", "plan"), .080, .95); se("shakiin_01", at("14", "tClose", .1), .065, .8); se("quiz_den", at("15", "change"), .080, .7)
-se("hatena_mono_tilt", at("17", "walker"), .045, .7); se("sparkle_kirakira_01", at("21", "tClose"), .045, .9); se("explosion_bokaan", at("23", "manF"), .040, .9); se("boing_fail", at("24", "tFront"), .050, .7)
+se("hatena_mono_tilt", at("17", "walker"), .045, .7); se("sparkle_kirakira_01", at("21", "tClose"), .045, .9); se("explosion_bokaan", at("23", "manF"), .040, .9); se("boing_fail", en("24") - .12, .045, .6)
 se("chin_bell_failure_sad_ending", en("27") + .02, .080, .92)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)

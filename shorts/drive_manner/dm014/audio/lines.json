@@ -4,7 +4,7 @@
   "who": "tokuda",
   "text": "さっ、安全運転で、帰りましょ！",
   "file": "lines/01_tokuda.wav",
-  "sec": 2.5,
+  "sec": 2.281,
   "take": "01_tokuda_sp2"
  },
  {
@@ -52,16 +52,16 @@
   "who": "tokuda",
   "text": "赤は、ちゃ〜んと、止まる！",
   "file": "lines/07_tokuda.wav",
-  "sec": 1.82,
-  "take": "07_tokuda_sp1"
+  "sec": 2.621,
+  "take": "07_tokuda_sp5"
  },
  {
   "n": "08",
   "who": "onna",
   "text": "えっ、故障？",
   "file": "lines/08_onna.wav",
-  "sec": 1.26,
-  "take": "08_onna_sp2"
+  "sec": 0.8,
+  "take": "08_onna_sp3"
  },
  {
   "n": "09",
@@ -132,8 +132,8 @@
   "who": "busman",
   "text": "しょ、少々お待ちください…！",
   "file": "lines/18_busman.wav",
-  "sec": 1.27,
-  "take": "18_busman_sp1"
+  "sec": 1.97,
+  "take": "18_busman_sp3"
  },
  {
   "n": "19",
@@ -180,8 +180,8 @@
   "who": "tokuda",
   "text": "えっ？私、若いって？",
   "file": "lines/24_tokuda.wav",
-  "sec": 1.8,
-  "take": "24_tokuda_sp0"
+  "sec": 2.25,
+  "take": "24_tokuda_sp4"
  },
  {
   "n": "25",
@@ -196,7 +196,7 @@
   "who": "tokuda",
   "text": "今日も、安全運転！",
   "file": "lines/26_tokuda.wav",
-  "sec": 3.65,
+  "sec": 2.992,
   "take": "26_tokuda_sp3"
  },
  {

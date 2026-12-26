@@ -37,7 +37,7 @@ export async function createSet({ actors = true } = {}) {
   function pose(s) {
     const n = parseInt(s.id), t = s.ct ?? 0, still = n >= 7 && n <= 11 || n === 17, v = 6.2; let x = still ? STOP : 62 - v * t, z = LEFT, yaw = 0; for (const o of [...line, ...pass, man, lady, bus]) o.visible = false
     if (n === 12 || n === 13) x = -12 - 3.6 * t; if (n === 15 || n === 16) { const u = n === 15 ? E(t, .05, 1.5) : 1; z = LEFT + (RIGHT - LEFT) * u; yaw = -.17 * sin(PI * min(1, u)) } if (n === 17) x = -21.5 - 3.4 * E(t, 0, .9); if (n === 18 || n === 19) { x = n === 18 ? 24 - 2.2 * t : 10 - 6 * t; z = 4.0 } if (n >= 24) x = 70 - v * t
-    if (n >= 20 && n !== 24) z = LEFT; at(car, x, z, yaw); blink(s.t, true); dash.group.visible = !!s.meter; dash.set((s.t * 1.42) % 1 < .52, still ? 0 : 30); heads.set(n <= 11 && n >= 7 ? 'red' : 'green', n <= 11 && n >= 7 ? 'red' : 'green')
+    if (n >= 20 && n !== 24) z = LEFT; at(car, x, z, yaw); blink(s.sec ?? s.t, true); dash.group.visible = !!s.meter; dash.set(((s.sec ?? s.t) * 1.42) % 1 < .52, still ? 0 : 30); heads.set(n <= 11 && n >= 7 ? 'red' : 'green', n <= 11 && n >= 7 ? 'red' : 'green')
     if ([4, 5, 6].includes(n)) at(man, x + 8.2 - (n === 5 ? 1.2 * E(t, 0, .4) : 0), z); if ([15, 16].includes(n)) at(man, x + 8.6 - 1.6 * E(t, .1, 1), RIGHT); if (n === 23) at(man, x + 8, LEFT); if (n === 22) at(lady, x + 7.6, LEFT)
     if (n === 8 || n === 9) { at(lady, x + 6.6, n === 9 ? LEFT - 1.7 * E(t, .3, 1.6) : LEFT, n === 9 ? -.26 * sin(PI * E(t, .3, 1.6)) : 0) }
     if (n >= 8 && n <= 11) line.forEach((c, i) => { if (i < 14) at(c, x + 1 + i * 5.7 - (n === 9 && i > 0 ? -5.6 : 0), RIGHT) }); if (n === 7) { at(lady, x + 6.6 + 6 * (1 - E(t, 0, 1.2)), LEFT); at(line[0], x + .4, RIGHT) }

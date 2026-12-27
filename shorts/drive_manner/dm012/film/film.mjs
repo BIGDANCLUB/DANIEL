@@ -9,7 +9,7 @@ export async function build(w, fps) {
   const [st, shots, cards, lines, tracks] = await Promise.all([
     studio({ width: w, height: H, quality: w === 1080 ? 2048 : w === 540 ? 1280 : 1024 }), json('shots.json'), json('captions.json'), json('timing.json'), json('.work/mouth.json')])
   const [header, ...subs] = await Promise.all(['title', ...cards.map((c) => c.art)].map(art))
-  pull(st.camera, w, H)
+  const view = pull(st.camera, w, H)
   st.renderer.toneMappingExposure = 1.06
   const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h
   const ctx = canvas.getContext('2d', { alpha: false }); ctx.scale(w / 1080, w / 1080); ctx.imageSmoothingQuality = 'high'
@@ -30,6 +30,7 @@ export async function build(w, fps) {
   }
   return (i) => {
     const t = i / fps, s = sample(t)
+    view(s.name === 'app' && parseInt(s.id) !== 22)
     st.render(s)
     if (st.renderer.getContext().isContextLost()) throw Error('WebGL context lost')
     ctx.drawImage(st.renderer.domElement, 0, 458, 1080, 1462);

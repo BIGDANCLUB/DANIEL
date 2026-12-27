@@ -166,15 +166,18 @@ def cuts():
     music(RUSH)
     b += [
         # 12/26 冒頭を作り直し（参考の冒頭＝1カットの中で物が飛ぶ・お金が飛ぶ・赤い筆文字・集中線）
-        K(AIRP or AIR, [(KY, HAPPY, 330)], 0, "掃除機を買うと\n航空券2枚！", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8), (1.2, "run_away_pyuun", -12)], {"zoom", "still"}, 2.7, "red", font="brush",
+        # 12/27 ユーザー指定「冒頭がよくわからない。話の流れが繋がるような字幕に」→ ①何が起きた（掃除機に航空券がついてきた）②どこがおかしい（2万円に13万円のおまけ）③会社が困る（おまけの方が高い）④売るほど赤字、の順にする
+        K(AIRP or AIR, [(KY, HAPPY, 330)], 0, "掃除機を買ったら\n航空券が2枚ついてきた！", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8), (1.2, "run_away_pyuun", -12)], {"zoom", "still"}, 2.9, "red", font="brush",
           sprites=planes(3, 1250, 400, real=True, dy=175)),
-        K(MEET, [(FV, PANIC, C)], 0, "航空券が\n高すぎます！", [(0, "pc_warning", 2), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
+        K(AIRP or AIR, [(KY, HAPPY, 330)], 0, "[[約2万円]]の掃除機に\n[[約13万円]]のおまけ！", [(0, "chan_light_high", -8), (0.5, "run_away_pyupyupyun", -14)], (), 2.7,
+          sprites=planes(2, 1500, 480, real=True, dy=170, w=330)),
+        K(MEET, [(FV, PANIC, C)], 0, "おまけの方が\n高いじゃないか！", [(0, "pc_warning", 2), (0.3, "coin_chariin", -8)], {"slide", "shake"}, 2.5, "red", font="brush",
           sprites=monies(9, 150, 1770, 620)),
-        duo(MEET, of(PEEK, PANIC), 0, "売るほど\n赤字です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela"),
+        duo(MEET, of(PEEK, PANIC), 0, "だから\n売るほど赤字です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.2, "red", font="dela"),
         duo(MEET, of(PEEK, STUN), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         fact(MEET, "売上 約3000万ポンド\n航空券 約5000万ポンド", [(0.0, "explosion_doon", -6)], 3.0, "yellow"),
         duo(MEET, of(DESK, PANIC), 0, "はい、1台売るたびに\n元気に赤字です", [(0, "spo", -5)], (), 2.3, "red"),
-        card("このキャンペーン、\nどうなったのか？", [(0.0, "don_hit", -8)], 2.3, "yellow", {"big"}),
+        card("なぜ、こんなキャンペーンを\n始めてしまったのか？", [(0.0, "don_hit", -8)], 2.9, "yellow", {"big"}),
     ]
     HOOK = len(b)
     # ---- 1. キャンペーンを決める ----

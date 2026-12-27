@@ -38,7 +38,7 @@ from news_01_bitcoin import C, HUH, IMG, _panel, _put, bg, duo, fact, pop, solo
 from news_02_hoover import KITTEN, emo, pace, ph, shout
 from PIL import ImageDraw
 
-SUSHI, MEET, OFFICE, HOME = bg("", "bg46_sushi_counter"), bg("", "bg78_agency_office"), bg("", "bg25_office_desk"), bg("", "bg02_room")
+MEET, OFFICE, HOME = bg("", "bg78_agency_office"), bg("", "bg25_office_desk"), bg("", "bg02_room")
 SOUKO, TRADE, FLEA, POLICE, SNS, PRESS = bg("", "bg86_product_shelf"), bg("", "bg01_us_ai_office"), bg("", "bg90_phone_post"), bg("", "bg77_police_station"), bg("", "bg09_sns"), bg("", "bg07_press")
 KR, TA, KY, TO, MS = "くら寿司", "担当", "お客さん", "友だち", "お店"
 # 12/27 ユーザー指定「同じ素材が続きすぎ。もっと切り替えて」→ 役ごとに猫を何匹も用意して、ほぼ1コマごとに変える（だれなのかは名札で分かる）。「どうも、◯◯です」の物の役（景品・株価）はなくした
@@ -54,6 +54,8 @@ CALL, COOK, MOP, MEOWK, WAVE, MARM = "call_customer_service_cat", "cook_wok_ladl
 N.SCALE.update({CALL: 1.05})
 JPF = N.bubble(N.flag("jp", 340), "r")
 PH4 = os.path.join(N.D.HERE, "backgrounds", "news", "04_kura")   # 実写の写真（12/28 ユーザー提供：看板 sign・寿司皿 sushi・店内 store）。README.md に中身と注意
+# 12/28 ユーザー指定：店の場面は、AIで作った寿司屋の絵（bg46_sushi_counter）を使わず、くら寿司の写真を背景にする。KSTORE＝店内（提灯）／KPLATE＝寿司皿／KSIGN＝看板／KFRONT＝店の入口（「使ってよい」と言われた写真）
+KSTORE, KPLATE, KSIGN, KFRONT = (os.path.join(PH4, n + ".png") for n in ("bg_store", "bg_sushi", "bg_sign", "bg_front"))
 GIFT, NOPE = N.emoji("\U0001F381", 260), N.emoji("\U0001F6AB", 300)
 PARIN = renda("glass_break_01", 4, 0.13, 0.0, -3, cut=0.15) + [(0.5, "doon_heavy", -6)]   # 12/27 ユーザー指定「連打に力がない。もっと特徴的な音を」→ ガラスが割れる音の連打（パリパリパリパリーン）＋ドーン。版権の音ではない
 
@@ -126,14 +128,14 @@ def cuts():
     # ---- つかみ（0秒目から見せ場。①何が起きた ②なぜ ③だれが ④いくらの損、の順） ----
     music(RUSH)
     b += [
-        K(SUSHI, [(KY, EXC, 330)], 0, "ちいかわの景品を\nもらいに来た！", [(0, "short_start_chirin", -6), (0.2, "shine_kira_01", -10)], {"zoom", "still"}, 2.6, "red", font="brush",
-          sprites=gifts(5, 880, 1760, 470)),
+        K(KFRONT, [(KY, EXC, 330)], 0, "ちいかわの景品を\nもらいに来た！", [(0, "short_start_chirin", -6), (0.2, "shine_kira_01", -10)], {"zoom", "still"}, 2.6, "red", font="brush",
+          sprites=gifts(4, 820, 1640, 760)),
     ]
     music(KAMI, 0.2, -3)
     b += [
-        K(SUSHI, [(MS, CALL, C)], 0, "コラボは今日で\n中止になりました", [(0, "pc_warning", 2), (0.35, "buzzer_wrong", -10)], {"slide", "shake"}, 2.6, "red", font="brush",
-          sprites=[dict(img=NOPE, x=x_, y=560, w=300, mo="pop", t0=0.15 + 0.12 * k, amp=8, front=False) for k, x_ in enumerate((330, 1590))]),
-        duo(SUSHI, md(SUR, MARM), 0, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
+        K(KSIGN, [(MS, CALL, 400)], 0, "コラボは今日で\n中止になりました", [(0, "pc_warning", 2), (0.35, "buzzer_wrong", -10)], {"slide", "shake"}, 2.6, "red", font="brush",
+          sprites=[dict(img=NOPE, x=1590, y=620, w=320, mo="pop", t0=0.15, amp=8, front=False)]),
+        duo(KSTORE, md(SUR, MARM), 0, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         duo(MEET, of(AWK, PANIC), 0, "景品が、配る前から\nフリマで売られてました", [(0, "shock_piano", -6, 1.6)], (), 2.9),
         duo(MEET, of(WIDE, RAGE), 1, "だれが\n売ったんだ！？", [(0, "hit_dogo_maou", -8)], {"shake"}, 1.7, "red"),
         duo(MEET, of(AWK, STUN), 0, "……うちの\n従業員です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.2, "red", font="dela"),
@@ -159,18 +161,17 @@ def cuts():
         duo(MEET, of(DESK, SMUG), 0, "鍵つきの倉庫で\n厳重に管理します", [(0, "shield_block", -8)], (), 2.1),
         duo(MEET, of(PEEK, GLAD), 1, "よし、\n完ぺきだ", [(0, "sparkle_kirakira_01", -10)], (), 1.5, "yellow"),
         card("※外からの泥棒には、\n完ぺきでした", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 1.9),
-        fact(SUSHI, "8月21日 コラボ開始。\n全国のくら寿司で", [(0.0, "cheer_applause", -14, 1.8)], 2.6),
+        fact(KSIGN, "8月21日 コラボ開始。\n全国のくら寿司で", [(0.0, "cheer_applause", -14, 1.8)], 2.6),
     ]
     # ---- 2. お客さん（お客さんと友だち） ----
     music(RUSH, 40.0)
     b += [
-        ph("store", hm(EXC, THINK), 0, "ちいかわ、\n始まった！", [(0, "card_place", -5)], 2.2, SUSHI, d=PH4, place="くら寿司の店", note=IMG)   # 12/28 ユーザー提供の写真（店内。人が写っていない上の所だけ）
-        or duo(SUSHI, hm(EXC, THINK), 0, "ちいかわ、\n始まった！", [(0, "card_place", -5)], {"flash"}, 1.6, place="くら寿司の店", note=IMG),
-        duo(SUSHI, hm(EAT, LYING), 1, "何皿\n食べる気だ？", [(0, "boing_01", -8)], (), 1.6),
-        duo(SUSHI, hm(EAT2, LYING), 0, "景品が\n出るまで", [(0, "eat_paku", -6)], (), 1.4, "yellow"),
-        duo(SUSHI, hm(EAT, HUHC), 1, "はぁ？", [HUH], (), 1.1),
-        duo(SUSHI, hm(NORM, THINK), 0, "5皿でくじ1回。\n20皿なら4回だ", [(0, "price_display", -8)], (), 2.1),
-        duo(SUSHI, hm(EAT2, GLARE), 1, "目的が寿司じゃ\nなくなってるぞ", [(0, "frying_pan_kaan", -8)], (), 2.0),
+        duo(KSTORE, hm(EXC, THINK), 0, "ちいかわ、\n始まった！", [(0, "card_place", -5)], {"flash"}, 1.6, place="くら寿司の店", note=IMG),
+        duo(KPLATE, hm(EAT, LYING), 1, "何皿\n食べる気だ？", [(0, "boing_01", -8)], (), 1.6),
+        duo(KPLATE, hm(EAT2, LYING), 0, "景品が\n出るまで", [(0, "eat_paku", -6)], (), 1.4, "yellow"),
+        duo(KPLATE, hm(EAT, HUHC), 1, "はぁ？", [HUH], (), 1.1),
+        duo(KPLATE, hm(NORM, THINK), 0, "5皿でくじ1回。\n20皿なら4回だ", [(0, "price_display", -8)], (), 2.1),
+        duo(KSTORE, hm(EAT2, GLARE), 1, "目的が寿司じゃ\nなくなってるぞ", [(0, "frying_pan_kaan", -8)], (), 2.0),
         emo((KY, HAM), "景品、\n当たった！", "ureshii", [(0, "bravo_applause", -12, 2.0)], 2.2),
         duo(FLEA, hm(NORM, ALOHA), 0, "フリマだと\nいくらするんだろう", [(0, "cursor_move_01", -8)], {"flash"}, 2.0, place="その夜・お客さんの家"),
         duo(FLEA, hm(SUR, ALOHA), 0, "景品が、もう\nたくさん出てる", [(0, "page_turn_01", -6)], (), 1.9),
@@ -228,20 +229,20 @@ def cuts():
     # ---- 5. 店（お客さんとお店） ----
     music(RUSH, 40.0)
     b += [
-        duo(SUSHI, md(EXC, CALL), 0, "ちいかわの景品、\nください", [(0, "bell_ring", -4)], {"whip"}, 1.8, place="9月6日・くら寿司の店", note=IMG),
-        duo(SUSHI, md(EXC, MEOWK), 1, "中止に\nなりました", [(0, "boing_fail", -8)], (), 1.5),
-        duo(SUSHI, md(NORM, CALL), 0, "じゃあ、\n湯のみは？", [(0, "boing_02", -8)], (), 1.4),
-        duo(SUSHI, md(NORM, MEOWK), 1, "中止です", [(0, "cuckoo_pappo", -10)], (), 1.1),
-        duo(SUSHI, md(SUR, CALL), 0, "限定メニューは！？", [(0, "jan", -8)], (), 1.3),
-        duo(SUSHI, md(SUR, MARM), 1, "中止です", [(0, "pi", -9)], (), 1.1),
+        duo(KFRONT, md(EXC, CALL), 0, "ちいかわの景品、\nください", [(0, "bell_ring", -4)], {"whip"}, 1.8, place="9月6日・くら寿司の店", note=IMG),
+        duo(KSTORE, md(EXC, MEOWK), 1, "中止に\nなりました", [(0, "boing_fail", -8)], (), 1.5),
+        duo(KSTORE, md(NORM, CALL), 0, "じゃあ、\n湯のみは？", [(0, "boing_02", -8)], (), 1.4),
+        duo(KSTORE, md(NORM, MEOWK), 1, "中止です", [(0, "cuckoo_pappo", -10)], (), 1.1),
+        duo(KSTORE, md(SUR, CALL), 0, "限定メニューは！？", [(0, "jan", -8)], (), 1.3),
+        duo(KSTORE, md(SUR, MARM), 1, "中止です", [(0, "pi", -9)], (), 1.1),
     ]
     music(SAD, 20.0, 2)
     b += [
-        solo(SUSHI, (KY, WAIL), "ぼくのちいかわがぁぁ", [cat(WAIL, 0.0, -5, 0.0, 1.8)], {"shake"}, 1.8, "red"),
-        duo(SUSHI, md(KIT, MOP), 1, "景品は、もう\nお出しできません", [(0, "puni", -6)], (), 2.0),
-        duo(SUSHI, md(NORM, WAVE), 1, "おわびに、2日間\n全品[[10%引き]]です", [(0, "pinpoon_note", -8)], (), 2.3),
-        duo(SUSHI, md(KIT, WAVE), 0, "景品のかわりが\n1割引……", [(0, "deflate_hyororo", -16, 1.0)], (), 1.9),
-        fact(SUSHI, "割引は店員のいるレジだけ。\nセルフレジでは引かれず また批判", [(0.0, "gong_match_end", -10, 1.6)], 3.3),
+        solo(KSTORE, (KY, WAIL), "ぼくのちいかわがぁぁ", [cat(WAIL, 0.0, -5, 0.0, 1.8)], {"shake"}, 1.8, "red"),
+        duo(KPLATE, md(KIT, MOP), 1, "景品は、もう\nお出しできません", [(0, "puni", -6)], (), 2.0),
+        duo(KSTORE, md(NORM, WAVE), 1, "おわびに、2日間\n全品[[10%引き]]です", [(0, "pinpoon_note", -8)], (), 2.3),
+        duo(KPLATE, md(KIT, WAVE), 0, "景品のかわりが\n1割引……", [(0, "deflate_hyororo", -16, 1.0)], (), 1.9),
+        fact(KSTORE, "割引は店員のいるレジだけ。\nセルフレジでは引かれず また批判", [(0.0, "gong_match_end", -10, 1.6)], 3.3),
         duo(HOME, hm(NORM, LAUGH), 1, "おわびで\nまたおこられてる", [(0, "kote", -8)], {"flash"}, 1.9, place="お客さんの家"),
     ]
     # ---- 6. 後始末（担当とくら寿司） ----

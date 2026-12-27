@@ -1,5 +1,6 @@
 // DM-015 の1コマ。時計（shots・timing・mouth）→ 演技 → 3D → 見出しと字幕。
 import { studio } from '/yield3d/views.mjs'
+import { pull, spot } from '/safe.mjs'
 const json = (p) => fetch(new URL(p, import.meta.url)).then((r) => r.json())
 async function art(n) { const im = new Image(); im.src = new URL('.work/art/' + n + '.png', import.meta.url); await im.decode(); return im }
 const vowel = { a: 'aa', i: 'ih', u: 'ou', e: 'ee', o: 'oh' }, clamp = (v) => Math.min(1, Math.max(0, v))
@@ -8,6 +9,7 @@ export async function build(w, fps) {
   const [st, shots, cards, lines, tracks] = await Promise.all([
     studio({ width: w, height: H, quality: w === 1080 ? 2048 : w === 540 ? 1280 : 1024 }), json('shots.json'), json('captions.json'), json('timing.json'), json('.work/mouth.json')])
   const [header, ...subs] = await Promise.all(['title', ...cards.map((c) => c.art)].map(art))
+  pull(st.camera, w, H)
   st.renderer.toneMappingExposure = 1.06
   const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h
   const ctx = canvas.getContext('2d', { alpha: false }); ctx.scale(w / 1080, w / 1080); ctx.imageSmoothingQuality = 'high'
@@ -31,13 +33,11 @@ export async function build(w, fps) {
     st.render(s)
     if (st.renderer.getContext().isContextLost()) throw Error('WebGL context lost')
     ctx.drawImage(st.renderer.domElement, 0, 458, 1080, 1462);
-    ctx.drawImage(header, 0, 0)
+    if (w !== 1080) ctx.drawImage(header, 0, 0)   // 本番の文字は compose.py で重ねる
     const active = []
     for (const [j, c] of cards.entries()) if (t >= c.start && t < c.end) {
-      const im = subs[j], x = Math.round((1080 - im.width) / 2); let y = c.up ? 1262 : 1448
-      if (c.art === 'result') y = 520
-      else if (c.art.startsWith('note')) y = 560
-      ctx.drawImage(im, x, y); active.push(c.art)
+      const im = subs[j], [x, y] = spot(c, im)
+      if (w !== 1080) ctx.drawImage(im, x, y); active.push(c.art)
     }
     return [canvas.toDataURL('image/jpeg', .968).split(',')[1], { i, cut: s.id + ' ' + s.name, active }]
   }

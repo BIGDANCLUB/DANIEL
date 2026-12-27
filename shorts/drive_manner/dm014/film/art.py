@@ -1,6 +1,7 @@
 """DM-014 title and subtitle typography."""
 
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -8,6 +9,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 ART = Path(".work/art")
 SLOTS = json.loads((Path("captions.json")).read_text())
+sys.path.insert(0, str(ROOT))
+from caplines import halves, scale
+
+SAFE = json.loads((ROOT / "safe.json").read_text())
 WHITE = "#ffffff"
 GOLD = "#ffda16"
 
@@ -47,8 +52,9 @@ def bake():
                 stroke_width=thick,
                 stroke_fill=col,
             )
-        w = min(int(mask.width / 2), 1017 if title else 1000)
-        h = int(mask.height / 2)
+        w, h = mask.width / 2, mask.height / 2
+        q = min(1, 940 / w) if title else 1
+        w, h = int(w * q), int(h * (q if not title else max(q, .94)))
         mask = mask.resize((w, h), Image.Resampling.LANCZOS)
         pic.alpha_composite(mask, ((1080 - w) // 2, round(center * 1.5 - h / 2)))
 
@@ -61,13 +67,15 @@ def bake():
         if not s["art"].startswith("talk"):
             continue
         p = Image.new("RGBA", (1080, 360))
-        for j, t in enumerate(s["caption"].split("／")):
+        parts = halves(s["caption"], s["highlight"], rounded)
+        zoom = scale(parts, rounded)
+        for j, t in enumerate(parts):
             line(
                 p,
                 t,
                 s["highlight"],
-                70 + (34 if "／" not in s["caption"] else j * 68),
-                60,
+                70 + (34 if len(parts) == 1 else j * 68),
+                round(60 * zoom),
                 tint="#8fe3ff" if s.get("who") == "evman" else GOLD,
             )
         p.save(ART / (s["art"] + ".png"))
@@ -75,7 +83,8 @@ def bake():
     d = ImageDraw.Draw(p)
     d.rectangle((9, 9, 990, 220), outline=WHITE, width=7)
     center(d, 500, 115, "本人は、気づいていない。", 74, WHITE)
-    p.rotate(-2, resample=Image.Resampling.BICUBIC, expand=True).save(
+    p = p.rotate(-2, resample=Image.Resampling.BICUBIC, expand=True)
+    p.resize((SAFE["wide"], round(p.height * SAFE["wide"] / p.width)), Image.Resampling.LANCZOS).save(
         ART / "result.png"
     )
     for note in SLOTS:
@@ -89,6 +98,8 @@ def bake():
             (0, 0, w - 1, 115), 20, fill="#121620ef", outline=GOLD, width=5
         )
         center(d, w / 2, 57, txt, 72, WHITE)
+        if p.width > SAFE["wide"]:
+            p = p.resize((SAFE["wide"], round(p.height * SAFE["wide"] / p.width)), Image.Resampling.LANCZOS)
         p.save(ART / (note["art"] + ".png"))
 
 

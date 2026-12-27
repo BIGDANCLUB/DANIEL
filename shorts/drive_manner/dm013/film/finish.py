@@ -5,7 +5,8 @@ m = sys.argv[1]; fps = 15 if m == "preview" else 30; d = Path(".work") / m; shot
 out = Path("/home/user/out/drive_manner") / f"dm013_{'preview' if m == 'preview' else 'draft1'}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
 miss = [i for i in range(n) if not (d / f"{i:04}.jpg").exists()]; assert not miss, (len(miss), miss[:5])
 def mux(g): subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", *(["-i", str(d / "v.mp4")]), "-i", ".work/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"volume={g:.2f}dB", "-c:a", "aac", "-b:a", "192k", "-t", str(T), "-movflags", "+faststart", str(out)], check=True)
-subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", str(d / "%04d.jpg"), "-frames:v", str(n), "-vf", "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-maxrate", "14M", "-bufsize", "28M", str(d / "v.mp4")], check=True)
+if m == "final": sys.path.insert(0, "../.."); import compose; compose.video(n, d / "v.mp4")
+else: subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", str(d / "%04d.jpg"), "-frames:v", str(n), "-vf", "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-maxrate", "14M", "-bufsize", "28M", str(d / "v.mp4")], check=True)
 g = 0.
 for _ in range(5):
     mux(g); L = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-vn", "-af", "silencedetect=noise=-45dB:d=0.25,ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; S = L.split("Summary:")[-1]

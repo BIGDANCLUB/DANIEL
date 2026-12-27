@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
   if (!p) return res.end(pageHTML)
   if (
     p.includes('..') ||
-    !/^((cpp_avatar|cars3d|town3d|merge3d|aori3d|wagon3d|highway3d|sa3d|lot3d|market3d|litter3d|yield3d|standoff3d|exit3d|oneway3d|slope3d|pickup3d|dm006\/film|dm015\/film|lib)\/)/.test(p) ||
+    !/^safe\.(mjs|json)$/.test(p) && !/^((cpp_avatar|cars3d|town3d|merge3d|aori3d|wagon3d|highway3d|sa3d|lot3d|market3d|litter3d|yield3d|standoff3d|exit3d|oneway3d|slope3d|pickup3d|dm006\/film|dm015\/film|lib)\/)/.test(p) ||
     !/\.(js|mjs|json|png|glb|hdr|vrm)$/.test(p)
   ) {
     res.writeHead(404)

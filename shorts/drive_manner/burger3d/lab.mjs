@@ -12,3 +12,11 @@ export async function track({ fps = 30, limit = 4.5 }) {
   return { '1コマの最大cm': top, '速すぎる所': bad }
 }
 
+
+// 水無瀬の手の形の試し（本番の動きは使わない）：cands＝[{sides,d,f,t,th}]
+export async function hands({ cands, w = 480, h = 600, cols = 4 }) {
+  const { studio } = await import('./views.mjs'), st = await studio({ width: w, height: h, quality: 1024 }), cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(cands.length / cols); const x = cv.getContext('2d'), Mi = st.set.cast.Mi, old = Mi.pose; x.font = '22px sans-serif'
+  cands.forEach((g, i) => { Mi.pose = (o) => old({ ...o, act: g.sides.length ? (hd, q, open) => { for (const [sd, m] of [['left', 1], ['right', -1]]) if (g.sides.includes(sd)) { hd(sd, [g.d[0] * m, g.d[1], g.d[2]], [m, -1, -.2], [g.f[0] * m, g.f[1], g.f[2]], [g.t[0] * m, g.t[1], g.t[2]], .1); open(sd, g.s ?? 'open') } } : null })
+    st.render({ t: 51, ct: .9, id: '30', name: 'mClose', u: .5, cueU: .6, mouth: { minase: { amp: .8, w: { aa: .5 } } } }); x.drawImage(st.renderer.domElement, (i % cols) * w, Math.floor(i / cols) * h); x.fillStyle = '#0f0'; x.fillText(String(i + 1), (i % cols) * w + 8, Math.floor(i / cols) * h + 24) })
+  return { hands: cv.toDataURL('image/jpeg', .92) }
+}

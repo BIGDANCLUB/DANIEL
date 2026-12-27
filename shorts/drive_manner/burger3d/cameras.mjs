@@ -7,7 +7,7 @@ export function cameraFor(set, name, u) {
   switch (name) {
     case 'road': return rel(C, [2.4, 1.7, 6.2 - .4 * u], [0, .95, 0], 42)
     case 'rear': return rel(C, [-2.0, 1.6, -6.0 + .4 * u], [.1, .95, 0], 42)
-    case 'kFront': return K([-.31, 1.56, .98 - .04 * u], [-.361, 1.315, .16], 52 - 4 * u)
+    case 'kFront': return K([-.315, 1.545, .86 - .03 * u], [-.361, 1.330, .16], 59 - 4 * u)
     case 'kClose': return K([-.25, 1.52, .90 - .05 * u], [-.361, 1.325, .16], 45 - 4 * u)
     case 'kSide': return K([.42, 1.62, .66], [-.40, 1.31, .14], 48 - 3 * u)
     case 'kWin': return K([-1.72, 1.62, .92 - .06 * u], [-.34, 1.30, .14], 40 - 3 * u)

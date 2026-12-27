@@ -13,7 +13,7 @@ export function cameraFor(set, name, u) {
     case 'tSide': return inside(C, 'car', [.34, 1.40, .62], [-.42, 1.18, .08], 50 - 3 * u)
     case 'tWin': return inside(C, 'car', [-1.55, 1.42, .80], [-.36, 1.18, .08], 42 - 3 * u)
     case 'meter': return lens([METER, 1.55, 2.0 - .2 * u], [METER, 1.55, 0], 47, { meter: true })
-    case 'manF': return front(set.man, 'man'); case 'manSide': return inside(set.man, 'man', [.34, 1.42, .66], [-.42, 1.20, .08], 50 - 3 * u); case 'ladyF': return front(set.lady, 'lady'); case 'ladyWin': return inside(set.lady, 'lady', [-1.6, 1.42, .85], [-.36, 1.20, .08], 42 - 3 * u)
+    case 'manF': return front(set.man, 'man'); case 'manSide': return inside(set.man, 'man', [.34, 1.42, .66], [-.42, 1.20, .08], 50 - 3 * u); case 'mF': return inside(set.lady, 'lady', [-.30, 1.36, .84 - .03 * u], [-.377, 1.16, .1], 50 - 4 * u); case 'mClose': return inside(set.lady, 'lady', [-.33, 1.32, .72 - .03 * u], [-.377, 1.19, .1], 46 - 4 * u); case 'mSide': return inside(set.lady, 'lady', [.30, 1.38, .60], [-.40, 1.15, .08], 48 - 3 * u); case 'mWin': return inside(set.lady, 'lady', [-1.55, 1.38, .85], [-.36, 1.14, .08], 40 - 3 * u)
     case 'manView': return rel(set.man, [-.1, 2.0, -1.2], [-.1, .95, 8], 46 - 3 * u, { no: ['man'] })
     case 'chain': return lens([44.6, 1.7, -3.6 + .4 * u], [46.4, .75, 5.25], 45 - 3 * u)
     case 'cut': return lens([P.x + .4, 2.0, -5.0 + .5 * u], [P.x + 2.7, .70, 2.6], 48 - 3 * u)

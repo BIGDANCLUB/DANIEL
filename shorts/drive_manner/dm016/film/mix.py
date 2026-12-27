@@ -6,8 +6,8 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kirara": .114, "clerk": .110, "boss": .110, "otoko": .112, "onna": .112, "toori": .112}; UP = {"18": 1.04, "22": 1.04, "30": 1.03}
-PAN = {"kirara": .05, "clerk": -.06, "boss": .08, "otoko": -.08, "onna": .08, "toori": -.10}
+LV = {"kirara": .114, "clerk": .110, "boss": .110, "otoko": .112, "minase": .112, "toori": .112}; UP = {"18": 1.04, "22": 1.04, "30": 1.03}
+PAN = {"kirara": .05, "clerk": -.06, "boss": .08, "otoko": -.08, "minase": .08, "toori": -.10}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
 for l in lines:
@@ -22,7 +22,7 @@ amb = np.stack([.021 * air(260) + .012 * air(1100) + .0046 * air(4200) for _ in 
 ph = tau * np.cumsum(27 + .5 * np.sin(1.3 * t)) / R; idle = np.sin(2 * ph) + .5 * np.sin(4 * ph) + .25 * np.sin(6 * ph + 1)
 ins = np.zeros(N)
 for s in shots:
-    if s["name"] in ("kFront", "kClose", "kSide", "manF", "manSide", "ladyF"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
+    if s["name"] in ("kFront", "kClose", "kSide", "manF", "manSide", "mF", "mClose"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
 amb = amb * (1 - .5 * ins)[:, None] + (idle * (.0050 + .0085 * ins))[:, None]
 def add(at, y, lv, pan=0):
     a = round(at * R); y = y[:max(0, N - a)]; k = min(48, len(y)); y = y.copy(); y[-k:] *= np.linspace(1, 0, k); fx[a:a + len(y)] += lv * y[:, None] * [1 - pan, 1 + pan]
@@ -57,13 +57,13 @@ def beep(x, p=1., lv=.028): u = T_(.09); add(x, (np.sin(tau * 1568 * p * u) + .3
 def ring(x, lv=.020):      # 電話のよび出し
     for k in range(2): u = T_(.16); add(x + .22 * k, (np.sin(tau * 420 * u) * (1 + .7 * np.sin(tau * 18 * u))) * np.sin(np.pi * u / .16) ** .5, lv, .2)
 def sip(x, lv=.020): u = T_(.30); add(x, noise(.30, 2) * (u / .30) ** 1.4 * np.minimum(1, (.30 - u) * 40) * (.7 + .3 * np.sin(tau * 31 * u)), lv, .05)
-beep(at("5", "mic") - .06, 1.); beep(at("5", "mic") + .05, 1.26); beep(at("8", "cFront") + .50, 1.12, .020); beep(at("8", "cFront") + .62, 1.12, .020)
-screech(at("16", "chain") + .02, .55, .036, -.2); horn(at("17", "manWin") + .02, .13, 1., .016, -.2); horn(at("22", "kWin") + .55, .12, .94, .010, .2); ring(at("20", "kFront") - .10, .014)
+beep(at("5", "mic") - .06, 1.); beep(at("5", "mic") + .05, 1.26); 
+screech(at("16", "chain") + .02, .55, .036, -.2); horn(at("17", "manF") + .02, .13, 1., .016, -.2); horn(at("22", "kWin") + .55, .12, .94, .010, .2); ring(at("20", "kFront") - .10, .014)
 pas(at("23", "leave"), 1.3, .030, .3); pas(at("23", "leave", .5), 1.3, .026, -.3); pas(at("33", "end", .1), 1.6, .026, -.2); sip(at("33", "kFront") + .16)
 # 数は1話で15回くらいまで。話の節目だけ
 se("shakiin_01", at("3", "kFront"), .050, .8); se("pikon", at("7", "kFront"), .055, .7); se("boing_fail", at("9", "kFront"), .042, .6); se("thinking_time", at("13", "kWin"), .032, 1.0)
 se("quiz_den", at("15", "plan"), .080, .9); se("car_brake", at("16", "chain") + .04, .050, .8); se("boing_fail", at("24", "fries"), .040, .6); se("sparkle_kirakira_01", at("25", "kFront"), .045, .9)
-se("taiko_dodon_01", at("27", "coffee"), .070, .9); se("explosion_chudoon", at("30", "manF"), .040, .8); se("chin_bell_failure_sad_ending", en("33") - 1.10 + .22, .080, 1.2)
+se("taiko_dodon_01", at("27", "coffee"), .070, .9); se("explosion_chudoon", at("30", "mClose"), .040, .8); se("chin_bell_failure_sad_ending", en("33") - 1.10 + .22, .080, 1.2)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる

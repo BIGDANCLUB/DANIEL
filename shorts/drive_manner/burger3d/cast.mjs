@@ -7,6 +7,7 @@ import { load } from '../sa3d/look.mjs'
 import { person } from '../lot3d/cast.mjs'
 import { reach, seatbelt } from '../dm006/film/props.mjs'
 import { driverPlayer } from '../cpp_avatar/mobs/driver.mjs'
+import { minaseDriver } from '../cpp_avatar/minase_driver.mjs'
 import { ease as E } from '../aori3d/motion.mjs'
 import { smooth, nudge, mix, glide, grip, carry, between } from '../cpp_avatar/glide.mjs'
 import { KIT, SHOP, WIN, cup } from './stage.mjs'
@@ -18,12 +19,12 @@ function visor(b, color) {      // 店員のサンバイザーとインカム
   const g = new T.Group(), m = new T.MeshStandardMaterial({ color, roughness: .6, side: T.DoubleSide }); const band = new T.Mesh(new T.CylinderGeometry(.108, .112, .045, 48, 1, true), m); band.scale.z = 1.16; g.add(band); const s = new T.Shape(); s.absellipse(0, 0, .112, .105, 0, PI, false); const h = new T.Path(); const brim = new T.Mesh(new T.RingGeometry(.106, .172, 40, 1, PI + .62, PI - 1.24), m); brim.rotation.x = PI / 2 + .26; brim.scale.y = -1.18; brim.position.set(0, .010, 0); void h; brim.castShadow = band.castShadow = true; g.add(brim); b.add(g); return g
 }
 export async function createActors(root, { wagon, rig, man, lady, kit }) {
-  const [gg, m1, m2, clerk, boss] = await Promise.all([new GLTFLoader().register((p) => new VRMLoaderPlugin(p)).loadAsync(new URL('../cpp_avatar/galmom/out/galmom_v1.vrm', import.meta.url).href), load(M + 'mob1_v1.vrm'), load(M + 'mob2_v1.vrm'), person(M + 'mob2_v1.vrm', CLERK), person(M + 'mob1_v1.vrm')]); root.add(clerk.r, boss.r)
+  const [gg, m1, clerk, boss] = await Promise.all([new GLTFLoader().register((p) => new VRMLoaderPlugin(p)).loadAsync(new URL('../cpp_avatar/galmom/out/galmom_v1.vrm', import.meta.url).href), load(M + 'mob1_v1.vrm'), person(M + 'mob2_v1.vrm', CLERK), person(M + 'mob1_v1.vrm')]); root.add(clerk.r, boss.r)
   const pl = galmomPlayer(gg), R = gg.scene, rb = (n) => R.getObjectByName(n), mr = mouths(R), car = rig.car; R.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.frustumCulled = false; for (const m of [o.material].flat()) m.toneMapped = false }); const belt = seatbelt(car.userData); car.add(R, belt)
   const isArm = (n) => /^(left|right)(Shoulder|UpperArm|LowerArm|Hand|Thumb|Index|Middle|Ring|Little)/.test(n), arms = []; R.traverse((o) => { if (o.isBone && isArm(o.name)) arms.push(o) }); const take = (name, t) => { pl.seek(name, t); return new Map(arms.map((o) => [o, o.quaternion.clone()])) }, FOLD = take('FoldArms', 2.5), RANT = take('Rant', .9), wear = (m, f, side) => { for (const [o, q] of m) if (!side || o.name.startsWith(side)) o.quaternion.slerp(q, f) }
   const phone = new T.Mesh(new T.BoxGeometry(.074, .152, .009), new T.MeshStandardMaterial({ color: 0xff8fc0, roughness: .35 })); phone.castShadow = true; car.add(phone); const cupK = cup(1.12), cupC = cup(1.12); car.add(cupK); clerk.r.add(cupC)
   const v1 = visor(clerk.b('head'), 0x12868a), v2 = visor(boss.b('head'), 0x12868a); for (const v of [v1, v2]) v.position.set(0, .150, .012)
-  const seat = (g, c) => { const k = c.getObjectByName('World'), d = driverPlayer(g, k.userData); d.group.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; for (const m of [o.material].flat()) m.toneMapped = false } }); k.add(d.group); return d }, A = seat(m1, man), L = seat(m2, lady)
+  const seat = (g, c) => { const k = c.getObjectByName('World'), d = driverPlayer(g, k.userData); d.group.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; for (const m of [o.material].flat()) m.toneMapped = false } }); k.add(d.group); return d }, A = seat(m1, lady), Mi = await minaseDriver(man)
   const at = (d) => [HR[0] + d[0], HR[1] + d[1], HR[2] + d[2]], V = new T.Vector3()
   const G = glide(R), GC = glide(clerk.r), GB = glide(boss.r), HAND = rb('rightHand'), GRIP = {}, BEFORE = { 2: '1', 3: '2', 7: '6', 19: '18', 20: '19' }, FRONT = [1, 2, 3, 19, 20, 29, 33]
   function solve(s) {
@@ -64,9 +65,9 @@ export async function createActors(root, { wagon, rig, man, lady, kit }) {
     if (n === 24) { b.sad = .8; b.troubled = 1; bx = .08 + .04 * sin(t * 9); bl = .18; boss.both((sd, m) => boss.hand(sd, [.16 * m, 1.55, .10], [m, -.5, 0], [-.35 * m, .85, .1], [m * .1, .1, -1], .35)) } else if (n === 26) { b.happy = .5; b.surprised = .6; b.troubled = 0; bl = .26; boss.both((sd, m) => boss.hand(sd, [.15 * m, 1.12, .36], [m, -1, -.2], [-.2 * m, .85, .5], [m * .2, .2, -1], .9)) } else if (n === 28) { b.surprised = .95; b.blink = 0; bx = by = 0 } else if (n === 31) { b.sad = .75; b.troubled = 1; bx = .10 + .025 * sin(t * 14); boss.both((sd, m) => boss.hand(sd, [.05 * m, 1.04 + .006 * sin(t * 14), .26], [m, -.8, -.3], [-.75 * m, .45, .45], [0, 1, .1], 1.1)) } if (![24, 26, 31].includes(n)) boss.both((sd, m) => boss.hand(sd, [.08 * m, 1.02, .24], [m, -.8, -.3], [-.75 * m, .40, .45], [0, 1, .1], .6)); boss.head(bx, by, bz, bl); boss.face(b, u, .85)
   }
   function drive(d, v, s, e0, look, i) { const e = { blink: blinks(s.t, 2.9, i), ...e0 }; for (const q of VOW) e[q] = (v.w[q] ?? 0) * .92; d.pose(0, 0, e); const h = d.bone('head'); h.rotation.x += look[0]; h.rotation.y += look[1]; h.rotation.z += look[2]; d.group.updateMatrixWorld(true) }
-  return { R, A, L, clerk, boss, pose(s) {
+  return { R, A, Mi, clerk, boss, pose(s) {
     const n = parseInt(s.id), k = s.ct ?? 0, t = s.t, m = s.mouth, j = m.otoko?.amp ?? 0; kirara(s); staff(s)
-    if (man.visible) drive(A, m.otoko ?? REST, s, n === 30 ? { surprised: .95, angry: .3 } : n === 10 ? { troubled: .8, sad: .2 } : { angry: .75, surprised: .35 * j }, [n === 10 ? .14 : n === 30 ? -.12 + .2 * tap(k) : -.05 + .12 * tap(k) + .025 * sin(t * 6), .05 * sin(t * 5) - (s.name === 'manWin' ? .5 : 0), .04 * sin(t * 6)], 0)
-    if (lady.visible) drive(L, m.onna ?? REST, s, n === 23 ? { troubled: .9, sad: .5 } : { troubled: .8, surprised: .4 }, [n === 14 ? .20 : n === 23 ? .16 : 0, n === 14 ? .25 : .05 * sin(t * 4), n === 23 ? .14 : .03 * sin(t * 5)], .8)
+    if (lady.visible) drive(A, m.otoko ?? REST, s, n === 23 ? { troubled: .9, sad: .5 } : { angry: .75, surprised: .35 * j }, [n === 23 ? .16 * smooth(k, 0, .5) : -.05 + .12 * tap(k) + .025 * sin(t * 6), .05 * sin(t * 4), n === 23 ? .12 * smooth(k, .1, .6) : .03 * sin(t * 5)], 0)
+    if (man.visible) { const v = m.minase ?? REST, blink = blinks(t, 2.9, .7); Mi.pose({ t, k, voice: v, ...(n === 14 ? { face: { worried: .8, blink }, look: [.20 * smooth(k, 0, .4) * (1 - smooth(k, .9, 1.3)) + .02 * sin(t * 4), .22 * smooth(k, 0, .4) * (1 - smooth(k, .9, 1.3)), .04 * sin(t * 3)] } : n === 30 ? { face: { surprised: 1, gasp: 1, blink: 0 }, look: [-.10 * smooth(k, 0, .3), 0, .03 * sin(t * 5)], act: (h, q) => { for (const [sd, w] of [['left', 1], ['right', -1]]) h(sd, [.13 * w, .50, .22], [w, -1, -.2], [-.35 * w, .92, .1], [w * .2, .1, -1], .12) } } : { face: { worried: .7, blink }, look: [.03 * sin(t * 2) + .10 * smooth(k, .2, .8), .10 * sin(t * 1.5), .10 * smooth(k, .1, .6)] }) }) }
   }, hide() { R.visible = belt.visible = true } }
 }

@@ -6,8 +6,8 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"tokuda": .114, "otoko": .112, "onna": .112, "walker": .108, "busman": .110}; UP = {"5": 1.05, "23": .92, "17": .95}
-PAN = {"tokuda": .05, "otoko": -.08, "onna": .08, "walker": -.05, "busman": .05}
+LV = {"tokuda": .114, "otoko": .112, "minase": .112, "walker": .108, "busman": .110}; UP = {"5": 1.05, "23": .92, "17": .95}
+PAN = {"tokuda": .05, "otoko": -.08, "minase": .08, "walker": -.05, "busman": .05}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
 for l in lines:
@@ -22,7 +22,7 @@ amb = np.stack([.021 * air(260) + .012 * air(1100) + .0046 * air(4200) for _ in 
 ph = tau * np.cumsum(27 + .5 * np.sin(1.3 * t)) / R; idle = np.sin(2 * ph) + .5 * np.sin(4 * ph) + .25 * np.sin(6 * ph + 1)
 ins = np.zeros(N)
 for s in shots:
-    if s["name"] in ("tFront", "tClose", "tSide", "meter", "pov", "manF", "manSide", "ladyF", "busman"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
+    if s["name"] in ("tFront", "tClose", "tSide", "meter", "pov", "manF", "manSide", "mF", "mClose", "busman"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
 amb = amb * (1 - .5 * ins)[:, None] + (idle * (.0050 + .0085 * ins))[:, None]
 def add(at, y, lv, pan=0):
     a = round(at * R); y = y[:max(0, N - a)]; k = min(48, len(y)); y = y.copy(); y[-k:] *= np.linspace(1, 0, k); fx[a:a + len(y)] += lv * y[:, None] * [1 - pan, 1 + pan]
@@ -66,7 +66,7 @@ horn(at("19b", "squeeze") + .12, .30, 1.04, .022, .2); horn(at("25b", "weave") +
 horn(at("5", "manView") + .02, .16, 1., .022, -.2); horn(at("20", "line") + .10, .14, 1.06, .016, .2); horn(at("20", "line") + .34, .14, .94, .016, -.2)
 # 数は1話で15回くらいまで。話の節目だけ
 se("sparkle_kirakira_01", at("2", "pov"), .040, .9); se("pikon", at("3", "meter"), .070, .7); se("car_brake", at("5b", "chain"), .055, .8); se("cuckoo_pappo", st("6"), .055)
-se("question_mark_pop_confused_huh", at("8", "ladyF"), .045, .7); se("taiko_dodon_01", at("10", "plan"), .080, .95); se("shakiin_01", at("14", "tClose", .1), .065, .8); se("quiz_den", at("15", "cutTop"), .080, .7)
+se("question_mark_pop_confused_huh", at("8", "mF"), .045, .7); se("taiko_dodon_01", at("10", "plan"), .080, .95); se("shakiin_01", at("14", "tClose", .1), .065, .8); se("quiz_den", at("15", "cutTop"), .080, .7)
 se("hatena_mono_tilt", at("17", "walker"), .045, .7); se("sparkle_kirakira_01", at("21", "tClose"), .045, .9); se("explosion_bokaan", at("23", "manF"), .040, .9); se("boing_fail", en("24") - .12, .045, .6)
 se("chin_bell_failure_sad_ending", en("27") + .02, .080, .92)
 print("効果音", sum(used.values()), "回", len(used), "種類")

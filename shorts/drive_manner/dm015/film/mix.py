@@ -6,8 +6,8 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"tokuda": .114, "otoko": .112, "onna": .112, "waki": .110}; UP = {"4": 1.04, "24": 1.03, "19b": 1.02}
-PAN = {"tokuda": .05, "otoko": -.08, "onna": .08, "waki": -.10}
+LV = {"tokuda": .114, "otoko": .112, "minase": .112, "bus": .110, "usetsu": .112, "waki": .110}; UP = {"4": 1.04, "28": 1.03}
+PAN = {"tokuda": .05, "otoko": -.08, "minase": .08, "bus": .10, "usetsu": -.10, "waki": -.10}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
 for l in lines:
@@ -22,7 +22,7 @@ amb = np.stack([.021 * air(260) + .012 * air(1100) + .0046 * air(4200) for _ in 
 ph = tau * np.cumsum(27 + .5 * np.sin(1.3 * t)) / R; idle = np.sin(2 * ph) + .5 * np.sin(4 * ph) + .25 * np.sin(6 * ph + 1)
 ins = np.zeros(N)
 for s in shots:
-    if s["name"] in ("tFront", "tClose", "tSide", "manF", "manSide", "ladyF", "wakiF"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
+    if s["name"] in ("tFront", "tClose", "tSide", "manF", "manSide", "mF", "wakiF", "uF"): ins += np.clip((t - s["start"]) / .05, 0, 1) - np.clip((t - s["end"]) / .05, 0, 1)
 amb = amb * (1 - .5 * ins)[:, None] + (idle * (.0050 + .0085 * ins))[:, None]
 def add(at, y, lv, pan=0):
     a = round(at * R); y = y[:max(0, N - a)]; k = min(48, len(y)); y = y.copy(); y[-k:] *= np.linspace(1, 0, k); fx[a:a + len(y)] += lv * y[:, None] * [1 - pan, 1 + pan]
@@ -54,16 +54,13 @@ def clang(x, lv=.05):      # 空き缶がころがる
 def knock(x, lv=.07): u = T_(.12); add(x, (np.sin(tau * 310 * u) + .5 * noise(.12, 8)) * np.exp(-u * 45), lv, .2)
 def screech(x, d, lv=.030, pan=0): u = T_(d); f = 1180 - 260 * u / d + 26 * np.sin(tau * 37 * u); add(x, (np.sin(tau * np.cumsum(f) / R) * (.6 + .4 * rng.random(len(u))) + .5 * np.sin(tau * np.cumsum(f * 1.51) / R) + .5 * noise(d, 3)) * np.minimum(1, u * 60) * np.minimum(1, (d - u) * 9), lv, pan)
 screech(at("4", "chain") + .02, .50, .034, -.2); screech(at("12", "cross") + .06, .60, .036, .1)
-for f in (.0, .5): pas(at("17", "stream", f * .6), 1.1, .030, -.3)
-pas(at("18", "streamHigh"), 1.2, .026, .2); pas(at("19", "stream"), 1.1, .028, -.2); pas(at("14", "signal", .4), 1.2, .026, .3); pas(at("15", "let"), 1.0, .030, .3)
-horn(at("7", "full") + .05, .14, 1., .018, -.2); horn(at("16", "manF") + .40, .13, .95, .014, .2); horn(at("24", "behind") + .06, .15, 1.04, .018, .2); horn(at("24", "behind") + .30, .14, .92, .015, -.3)
-def coo(x, lv=.045):      # ハトの声：くっくー
-    for d, n_, f0 in ((0, .10, 430), (.14, .10, 440), (.29, .30, 400)): u = T_(n_); add(x + d, (np.sin(tau * (f0 * u + 6 * np.sin(tau * 22 * u) / 6)) + .25 * np.sin(tau * 2 * f0 * u)) * np.sin(np.pi * u / n_) ** .7, lv, .1)
-coo(at("20", "bird") - .02, .040); coo(at("21", "birdWide") + .02, .050)
+pas(at("14", "shop", .3), 1.2, .024, .2); pas(at("15", "shopHigh"), 1.2, .028, -.2); pas(at("15", "shopHigh", .6), 1.2, .026, .2); pas(at("18", "tWin"), 1.1, .020, .3); pas(at("30", "overtake", .2), 1.3, .034, -.3)
+screech(at("25", "turnTop") + .16, .42, .030, -.1); screech(at("27", "face2face") + .30, .34, .022, .1)
+horn(at("7", "full") + .05, .14, 1., .018, -.2); horn(at("16", "manF") + .40, .13, .95, .012, .2); horn(at("28", "behind") + .06, .15, 1.04, .016, .2); horn(at("29", "line") + .20, .14, .92, .012, -.3)
 # 数は1話で15回くらいまで。話の節目だけ
 se("sparkle_kirakira_01", at("1", "tFront"), .040, .9); se("car_brake", at("5", "chain2"), .055, .8); se("shakiin_01", at("7b", "tClose", .1), .060, .8); se("pikon", at("8", "junction"), .065, .7)
-se("explosion_chudoon", at("12", "cross", .55), .045, .8); se("boing_fail", at("13", "cross"), .045, .6); se("thinking_time", at("19", "stream"), .035, 1.0); se("quiz_den", at("16", "signal"), .080, .7)
-se("cuckoo_pappo", st("22"), .055); se("taiko_dodon_01", at("23", "plan"), .080, .95); se("sparkle_kirakira_01", at("26", "tFront"), .045, .9); se("chin_bell_failure_sad_ending", en("27") + .02, .080, .92)
+se("explosion_chudoon", at("12", "cross", .55), .045, .8); se("boing_fail", at("13", "cross"), .045, .6); se("thinking_time", at("15", "shopHigh"), .032, 1.0); se("hatena_mono_tilt", at("19", "busF"), .045, .7)
+se("quiz_den", at("21", "sign"), .065, .7); se("car_brake", at("25", "turnTop") + .20, .045, .7); se("cuckoo_pappo", st("29"), .050); se("chin_bell_failure_sad_ending", en("32") + .02, .080, .92)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる

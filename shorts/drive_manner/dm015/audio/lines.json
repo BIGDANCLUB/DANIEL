@@ -4,255 +4,244 @@
   "who": "tokuda",
   "text": "今日も、人に親切に！",
   "file": "lines/01_tokuda.wav",
-  "sec": 1.48,
-  "take": "01_tokuda_np3"
+  "sec": 0
  },
  {
   "n": "02",
   "who": "tokuda",
   "text": "あら、後ろから来たわ",
   "file": "lines/02_tokuda.wav",
-  "sec": 1.21,
-  "take": "02_tokuda_np7"
+  "sec": 0
  },
  {
   "n": "03",
   "who": "tokuda",
   "text": "お先に、どうぞ！",
   "file": "lines/03_tokuda.wav",
-  "sec": 1.02,
-  "take": "03_tokuda_np1"
+  "sec": 0
  },
  {
   "n": "04",
   "who": "otoko",
   "text": "うおっ！なんで止まるんだよ！",
   "file": "lines/04_otoko.wav",
-  "sec": 1.65,
-  "take": "04_otoko_np1"
+  "sec": 0
  },
  {
   "n": "05",
-  "who": "onna",
-  "text": "危ない！",
-  "file": "lines/05_onna.wav",
-  "sec": 1.2,
-  "take": "05_onna_np5"
+  "who": "minase",
+  "text": "きゃっ、危ない！",
+  "file": "lines/05_minase.wav",
+  "sec": 0
  },
  {
   "n": "05b",
   "who": "otoko",
   "text": "ぶつかるだろ！",
   "file": "lines/05b_otoko.wav",
-  "sec": 0.92,
-  "take": "05b_otoko_nq5"
+  "sec": 0
  },
  {
   "n": "06",
   "who": "tokuda",
   "text": "どうぞ、どうぞ！",
   "file": "lines/06_tokuda.wav",
-  "sec": 1.18,
-  "take": "06_tokuda_np3"
+  "sec": 0
  },
  {
   "n": "07",
   "who": "otoko",
   "text": "いや、先に行けよ！",
   "file": "lines/07_otoko.wav",
-  "sec": 1.75,
-  "take": "07_otoko_np8"
+  "sec": 0
  },
  {
   "n": "07b",
   "who": "tokuda",
   "text": "私って、優しいわあ",
   "file": "lines/07b_tokuda.wav",
-  "sec": 2.0,
-  "take": "07b_tokuda_np5"
+  "sec": 0
  },
  {
   "n": "08",
   "who": "tokuda",
   "text": "あら、待ってる人がいるわ！",
   "file": "lines/08_tokuda.wav",
-  "sec": 1.53,
-  "take": "08_tokuda_nq3"
+  "sec": 0
  },
  {
   "n": "09",
   "who": "tokuda",
   "text": "はい、どうぞ！",
   "file": "lines/09_tokuda.wav",
-  "sec": 0.71,
-  "take": "09_tokuda_np6"
+  "sec": 0
  },
  {
   "n": "10",
   "who": "waki",
   "text": "えっ、そっちが優先ですよ？",
   "file": "lines/10_waki.wav",
-  "sec": 1.82,
-  "take": "10_waki_np3"
+  "sec": 0
  },
  {
   "n": "11",
   "who": "tokuda",
   "text": "いいのよ、ご遠慮なく！",
   "file": "lines/11_tokuda.wav",
-  "sec": 1.48,
-  "take": "11_tokuda_nq3"
+  "sec": 0
  },
  {
   "n": "12",
   "who": "waki",
   "text": "うわっ！",
   "file": "lines/12_waki.wav",
-  "sec": 0.48,
-  "take": "12_waki_np3"
+  "sec": 0
  },
  {
   "n": "13",
   "who": "tokuda",
   "text": "まあ、乱暴な運転ね！",
   "file": "lines/13_tokuda.wav",
-  "sec": 2.12,
-  "take": "13_tokuda_np5"
+  "sec": 0
  },
  {
   "n": "13b",
   "who": "otoko",
   "text": "あんたのせいだよ！",
   "file": "lines/13b_otoko.wav",
-  "sec": 1.33,
-  "take": "13b_otoko_np3"
+  "sec": 0
  },
  {
   "n": "14",
   "who": "tokuda",
-  "text": "青だけど、お先にどうぞ！",
+  "text": "あら、出たいのね。どうぞ！",
   "file": "lines/14_tokuda.wav",
-  "sec": 1.34,
-  "take": "14_tokuda_np6"
+  "sec": 0
  },
  {
   "n": "15",
-  "who": "otoko",
-  "text": "青！青だって！",
-  "file": "lines/15_otoko.wav",
-  "sec": 1.24,
-  "take": "15_otoko_np4"
+  "who": "minase",
+  "text": "えっ、何台入れるの？",
+  "file": "lines/15_minase.wav",
+  "sec": 0
  },
  {
   "n": "16",
   "who": "otoko",
-  "text": "また、赤になった…",
+  "text": "ああっ、赤になった…",
   "file": "lines/16_otoko.wav",
-  "sec": 1.7,
-  "take": "16_otoko_np7"
- },
- {
-  "n": "16b",
-  "who": "tokuda",
-  "text": "あら、赤信号。ひと休みね",
-  "file": "lines/16b_tokuda.wav",
-  "sec": 2.35,
-  "take": "16b_tokuda_nq1"
+  "sec": 0
  },
  {
   "n": "17",
   "who": "tokuda",
-  "text": "あなたも、どうぞ！",
+  "text": "あら、渡りたいのね！",
   "file": "lines/17_tokuda.wav",
-  "sec": 0.84,
-  "take": "17_tokuda_nq6"
+  "sec": 0
  },
  {
   "n": "18",
   "who": "tokuda",
-  "text": "そちらも、どうぞ！",
+  "text": "さあ、どうぞ！",
   "file": "lines/18_tokuda.wav",
-  "sec": 1.08,
-  "take": "18_tokuda_np5"
+  "sec": 0
  },
  {
   "n": "19",
-  "who": "onna",
-  "text": "何台、入れる気？",
-  "file": "lines/19_onna.wav",
-  "sec": 1.36,
-  "take": "19_onna_nqfx"
- },
- {
-  "n": "19b",
-  "who": "otoko",
-  "text": "もう、町が空っぽだよ！",
-  "file": "lines/19b_otoko.wav",
-  "sec": 2.0,
-  "take": "19b_otoko_np4"
+  "who": "bus",
+  "text": "えっ、渡りませんけど…",
+  "file": "lines/19_bus.wav",
+  "sec": 0
  },
  {
   "n": "20",
   "who": "tokuda",
-  "text": "ハトさんも、どうぞ！",
+  "text": "いいのよ、待ってるから！",
   "file": "lines/20_tokuda.wav",
-  "sec": 1.05,
-  "take": "20_tokuda_np8"
+  "sec": 0
  },
  {
   "n": "21",
-  "who": "otoko",
-  "text": "ハト！？",
-  "file": "lines/21_otoko.wav",
-  "sec": 0.92,
-  "take": "21_otoko_np2"
- },
- {
-  "n": "22b",
-  "who": "tokuda",
-  "text": "ゆっくりで、いいのよ",
-  "file": "lines/22b_tokuda.wav",
-  "sec": 1.26,
-  "take": "22b_tokuda_np6"
+  "who": "bus",
+  "text": "バスを、待ってるんです！",
+  "file": "lines/21_bus.wav",
+  "sec": 0
  },
  {
   "n": "22",
-  "who": "onna",
-  "text": "歩いた方が、早い…",
-  "file": "lines/22_onna.wav",
-  "sec": 1.77,
-  "take": "22_onna_np0"
+  "who": "minase",
+  "text": "そこ、バス停ですよ〜！",
+  "file": "lines/22_minase.wav",
+  "sec": 0
+ },
+ {
+  "n": "23",
+  "who": "tokuda",
+  "text": "曲がりたいのね。どうぞ！",
+  "file": "lines/23_tokuda.wav",
+  "sec": 0
  },
  {
   "n": "24",
-  "who": "otoko",
-  "text": "お願いだから、進んでくれ！",
-  "file": "lines/24_otoko.wav",
-  "sec": 1.86,
-  "take": "24_otoko_np7"
+  "who": "usetsu",
+  "text": "いえ、そちらからどうぞ",
+  "file": "lines/24_usetsu.wav",
+  "sec": 0
  },
  {
   "n": "25",
-  "who": "tokuda",
-  "text": "まあ、お礼を言ってるわ！",
-  "file": "lines/25_tokuda.wav",
-  "sec": 1.87,
-  "take": "25_tokuda_np3"
+  "who": "usetsu",
+  "text": "うわっ！",
+  "file": "lines/25_usetsu.wav",
+  "sec": 0
  },
  {
   "n": "26",
   "who": "tokuda",
-  "text": "いいのよ、お礼なんて！",
+  "text": "あら、お先にどうぞ！",
   "file": "lines/26_tokuda.wav",
-  "sec": 1.24,
-  "take": "26_tokuda_np3"
+  "sec": 0
  },
  {
   "n": "27",
+  "who": "usetsu",
+  "text": "どっちなんですか！",
+  "file": "lines/27_usetsu.wav",
+  "sec": 0
+ },
+ {
+  "n": "28",
+  "who": "otoko",
+  "text": "もう、普通に走ってくれ！",
+  "file": "lines/28_otoko.wav",
+  "sec": 0
+ },
+ {
+  "n": "29",
+  "who": "minase",
+  "text": "いつもなら、5分なのに…",
+  "file": "lines/29_minase.wav",
+  "sec": 0
+ },
+ {
+  "n": "30",
+  "who": "otoko",
+  "text": "やっと、抜けた…",
+  "file": "lines/30_otoko.wav",
+  "sec": 0
+ },
+ {
+  "n": "31",
+  "who": "tokuda",
+  "text": "まあ、せっかちねえ",
+  "file": "lines/31_tokuda.wav",
+  "sec": 0
+ },
+ {
+  "n": "32",
   "who": "tokuda",
   "text": "今日も、いい事したわ！",
-  "file": "lines/27_tokuda.wav",
-  "sec": 1.7,
-  "take": "27_tokuda_np0"
+  "file": "lines/32_tokuda.wav",
+  "sec": 0
  }
 ]

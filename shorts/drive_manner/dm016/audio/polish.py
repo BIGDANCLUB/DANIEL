@@ -4,13 +4,13 @@ import json, subprocess, wave, os, sys
 import numpy as np, pyworld as pw
 R = 24000
 def load(f): return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
-def tight(x, keep=.07):   # 0.12秒より長い無音を keep 秒に
+def tight(x, keep=.16):   # 0.12秒より長い無音を keep 秒に
     h = 240; n = len(x) // h; e = 20 * np.log10(np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-6); q = e < e.max() - 34; on = np.flatnonzero(~q); a, b = on[0], on[-1] + 1; o = []; i = a
     while i < b:
         j = i
         while j < b and q[j] == q[i]: j += 1
         s = x[i * h:j * h].copy()
-        if q[i] and j - i > 12: k = int(keep * R); s = np.concatenate([s[:k // 2], s[-(k - k // 2):]])
+        if q[i] and j - i > 18: k = int(keep * R); s = np.concatenate([s[:k // 2], s[-(k - k // 2):]])
         o.append(s); i = j
     return np.concatenate(o)
 def lively(x, w, up, thick=1.):     # 高さの上げ下げを w 倍に広げ、強弱も少し広げる

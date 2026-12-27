@@ -45,7 +45,7 @@ export async function createSet({ actors = true } = {}) {
     if (n === 8 || n === 9) { at(lady, x + 6.6, n === 9 ? LEFT - 1.7 * E(t, .3, 1.6) : LEFT, n === 9 ? -.26 * sin(PI * E(t, .3, 1.6)) : 0) }
     if (n >= 8 && n <= 11) line.forEach((c, i) => { if (i < 14) at(c, x + 1 + i * 5.7 - (n === 9 && i > 0 ? -5.6 : 0), RIGHT) }); if (n === 7) { at(lady, x + 6.6 + 6 * (1 - E(t, 0, 1.2)), LEFT); at(line[0], x + .4, RIGHT) }
     if (n === 12) { at(pass[0], x + 9 - 11 * t, RIGHT); at(pass[1], x + 24 - 11 * t, RIGHT) } if (n === 13) { at(pass[2], x + 8 - 14 * t, RIGHT + (LEFT - RIGHT) * E(t, .82, 1.45), .20 * sin(PI * E(t, .82, 1.45))); at(pass[0], x + 26 - 12 * t, RIGHT) } if (n === 14) at(pass[1], x - 22 - 5 * t, RIGHT)
-    if (n >= 20) line.forEach((c, i) => at(c, x + (n === 22 || n === 23 ? 14 : id === '25b' ? 17.5 : 7.2) + i * 6.1, i % 5 === 3 ? LEFT : LEFT)); if (n === 27) line.forEach((c, i) => at(c, x + 7 + floor(i / 1.6) * 7.4, i % 8 === 2 || i % 8 === 5 ? RIGHT : LEFT)); if (id === '17') { at(man, x + 6.4, LEFT) }
+    if (n >= 20) line.forEach((c, i) => at(c, x + (n === 22 || n === 23 ? 14 : id === '25b' ? 17.5 : id === '26b' ? 12.4 : 7.2) + i * 6.1, i % 5 === 3 ? LEFT : LEFT)); if (n === 27) line.forEach((c, i) => at(c, x + 7 + floor(i / 1.6) * 7.4, i % 8 === 2 || i % 8 === 5 ? RIGHT : LEFT)); if (id === '26b') at(lady, x + 6.3, LEFT); if (id === '17') { at(man, x + 6.4, LEFT) }
     bus.visible = n === 18 || n === 19; bus.position.set(BUS.x, .001, BUS.z); other.forEach((c, i) => { c.visible = !near; c.position.set(((i * 41 + 7 * s.t) % 200) - 100, .001, i % 2 ? -1.75 : -5.25) })
     root.updateMatrixWorld(true); cast?.pose(s); root.updateMatrixWorld(true); return s
   }

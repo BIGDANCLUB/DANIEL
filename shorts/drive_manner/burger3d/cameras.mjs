@@ -20,8 +20,8 @@ export function cameraFor(set, name, u) {
     case 'laneBack': return lens([SHOP - 27, 3.0, 9.0], [SHOP - 4, .9, 11.9], 40 - 3 * u)
     case 'shop': return lens([SHOP - 6.5, 2.6, 5.4], [SHOP + 5, 1.7, 12.4], 52 - 3 * u)
     case 'signRoad': return lens([ROADSIGN - 9.5, 1.8, 3.4], [ROADSIGN + 3.4, 2.1, 7.4], 50 - 3 * u)
-    case 'manF': return front(set.man, 'man'); case 'manSide': return inside(set.man, 'man', [.34, 1.42, .66], [-.42, 1.20, .08], 50 - 3 * u); case 'manWin': return inside(set.man, 'man', [-1.55, 1.42, .85], [-.36, 1.20, .08], 44 - 3 * u)
-    case 'ladyF': return front(set.lady, 'lady'); case 'ladyWin': return inside(set.lady, 'lady', [-1.6, 1.42, .85], [-.36, 1.20, .08], 42 - 3 * u)
+    case 'mF': return inside(set.man, 'man', [-.30, 1.36, .84 - .03 * u], [-.377, 1.16, .1], 50 - 4 * u); case 'mClose': return inside(set.man, 'man', [-.33, 1.32, .72 - .03 * u], [-.377, 1.19, .1], 46 - 4 * u); case 'mSide': return inside(set.man, 'man', [.30, 1.38, .60], [-.40, 1.15, .08], 48 - 3 * u); case 'mWin': return inside(set.man, 'man', [-1.55, 1.38, .85], [-.36, 1.14, .08], 40 - 3 * u)
+    case 'manF': return front(set.lady, 'lady'); case 'manSide': return inside(set.lady, 'lady', [.34, 1.42, .66], [-.42, 1.20, .08], 50 - 3 * u); case 'manWin': return inside(set.lady, 'lady', [-1.6, 1.42, .85], [-.36, 1.20, .08], 42 - 3 * u)
     case 'plan': return { eye: [46, 60, 5], at: [46, 0, 5], fov: 2 * Math.atan((58 - 3 * u) / 120) * 180 / Math.PI, top: true, radius: 40 }
     case 'spill': return lens([-1.5, 3.4, 1.0], [30, .6, 6.0], 44 - 2 * u)
     case 'chain': return lens([94.6, 1.7, -3.6 + .4 * u], [94.2, .75, 5.25], 46 - 3 * u)

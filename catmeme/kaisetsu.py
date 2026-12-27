@@ -42,6 +42,20 @@ def card(text, se=(), dur=None, col="white", fx=None):
     return K(None, [], None, text, se, fx, dur, col)
 
 
+def bigmemo(name, bg, roles, says, se=(), dur=2.7):
+    """大きいメモ（make_news_sheets.memo_big・1400x840）を画面のまん中に出す。猫は両はし（12/27 ユーザー指定：メモは大きく・くわしく）。
+    name＝"04_kura/memo_collab" のように回の名前から。roles＝(左の役, 右の役)。says＝[(話す猫 0か1, セリフ, (左の猫, 右の猫)[, 音]), …]。
+    セリフごとに猫を変える（メモは出したまま）。メモの絵がなければ入れない（返すのはコマのリスト。台本では *bigmemo(…) と書く）"""
+    from PIL import Image
+    f = os.path.join(D.HERE, "parts", "news", name + ".png")
+    if not os.path.exists(f):
+        return []
+    im = Image.open(f).convert("RGBA")
+    # 猫は小さめにして両はしへ（ふつうの大きさだと、メモの字と下の字幕にかぶった・12/27）
+    return [K(bg, [(roles[0], lr[0], 135, False, 0.7), (roles[1], lr[1], 1785, False, 0.7)], sp, tx, list(se) if k == 0 else list(rest[:1]), {"dark"} if k == 0 else {"dark", "still"}, dur, pic=im, photo=True, memo=418)
+            for k, (sp, tx, lr, *rest) in enumerate(says)]
+
+
 def _np(key, make):
     if key not in _C:
         _C[key] = R.to_np(make())
@@ -425,8 +439,9 @@ def frame(b, t, rng):
         elif "big" in fx:
             D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
         elif photo and b.get("memo"):   # メモを出している間のセリフ：メモの下・2匹の間に小さめに（12/26 ユーザー指定：メモの間もしゃべる）
-            c = caption(b["text"], 100, b["col"], 1060)
-            D.put_np(out, c, W / 2, 946, k2)
+            bigm = b["memo"] is not True   # 大きいメモ：字幕は少しせまく。右の名札が長いとき（マクドナルド）は、かからないように左へ寄せる
+            c = caption(b["text"], 100, b["col"], 900 if bigm else 1060)
+            D.put_np(out, c, W / 2 - (max(0, len(b["cats"][-1][0]) - 4) * 85 if bigm and b["cats"] else 0), 946, k2)
         elif photo:
             D.put_np(out, c, W / 2, 700, k2)
         else:

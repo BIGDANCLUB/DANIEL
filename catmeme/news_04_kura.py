@@ -36,7 +36,7 @@ from kaisetsu import K, card
 from dopa import renda
 from news_01_bitcoin import C, HUH, IMG, _panel, _put, bg, duo, fact, pop, solo
 from news_02_hoover import KITTEN, emo, pace, shout
-from PIL import Image, ImageDraw
+from PIL import ImageDraw
 
 SUSHI, MEET, OFFICE, HOME = bg("", "bg46_sushi_counter"), bg("", "bg78_agency_office"), bg("", "bg25_office_desk"), bg("", "bg02_room")
 SOUKO, TRADE, FLEA, POLICE, SNS, PRESS = bg("", "bg86_product_shelf"), bg("", "bg01_us_ai_office"), bg("", "bg90_phone_post"), bg("", "bg77_police_station"), bg("", "bg09_sns"), bg("", "bg07_press")
@@ -64,14 +64,8 @@ def gifts(n, x0, x1, y0, front=0):
 
 
 def big(name, bg_, says, se=(), dur=2.7):
-    """大きいメモ（make_news_sheets.memo_big・1400x840）を画面のまん中に出す。猫は両はし。says＝[(話す猫 0か1, セリフ, (左の猫, 右の猫)[, 音]), …]。
-    セリフごとに猫を変える（メモは出したまま）。メモがなければ入れない。"""
-    f = os.path.join(N.D.HERE, "parts", "news", "04_kura", name + ".png")
-    if not os.path.exists(f):
-        return []
-    im = Image.open(f).convert("RGBA")
-    return [K(bg_, [(TA, lr[0], 150), (KR, lr[1], 1770)], sp, tx, list(se) if k == 0 else list(rest[:1]), {"dark"} if k == 0 else {"dark", "still"}, dur, pic=im, photo=True, memo=418)
-            for k, (sp, tx, lr, *rest) in enumerate(says)]
+    """大きいメモ（kaisetsu.bigmemo）。猫は担当（左）とくら寿司（右）"""
+    return N.bigmemo("04_kura/" + name, bg_, (TA, KR), says, se, dur)
 
 
 # ---------------- 図（全部こちらで描いたイメージ。会社の資料や画面ではない） ----------------

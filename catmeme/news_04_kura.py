@@ -35,7 +35,7 @@ from dopa import cat
 from kaisetsu import K, card
 from dopa import renda
 from news_01_bitcoin import C, HUH, IMG, _panel, _put, bg, duo, fact, pop, solo
-from news_02_hoover import KITTEN, emo, pace, shout
+from news_02_hoover import KITTEN, emo, pace, ph, shout
 from PIL import ImageDraw
 
 SUSHI, MEET, OFFICE, HOME = bg("", "bg46_sushi_counter"), bg("", "bg78_agency_office"), bg("", "bg25_office_desk"), bg("", "bg02_room")
@@ -53,7 +53,7 @@ LYING, PUNCH, IGN, LAUGH, ALOHA = "stare_lying_tabby_cat", "punch_tabby_cat_reac
 CALL, COOK, MOP, MEOWK, WAVE, MARM = "call_customer_service_cat", "cook_wok_ladle_tabby_cat", "clean_mopping_orange_cat", "meow_gray_white_kitten", "wave_waving_cat", "stare_standing_marmot"   # お店
 N.SCALE.update({CALL: 1.05})
 JPF = N.bubble(N.flag("jp", 340), "r")
-PH4 = os.path.join(N.D.HERE, "backgrounds", "news", "04_kura")   # 実写の写真の置き場（まだ無い）
+PH4 = os.path.join(N.D.HERE, "backgrounds", "news", "04_kura")   # 実写の写真（12/28 ユーザー提供：看板 sign・寿司皿 sushi・店内 store）。README.md に中身と注意
 GIFT, NOPE = N.emoji("\U0001F381", 260), N.emoji("\U0001F6AB", 300)
 PARIN = renda("glass_break_01", 4, 0.13, 0.0, -3, cut=0.15) + [(0.5, "doon_heavy", -6)]   # 12/27 ユーザー指定「連打に力がない。もっと特徴的な音を」→ ガラスが割れる音の連打（パリパリパリパリーン）＋ドーン。版権の音ではない
 
@@ -145,8 +145,10 @@ def cuts():
     music(MAIN)
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "日本の\n[[回転ずしチェーン]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.4, place="2026年夏・くら寿司", note=IMG, pic=JPF, bubble=True),
+        ph("sign", of(RIZZ, SHOW), 1, "この看板が\n[[くら寿司]]だ", [(0, "don_hit", -10)], 2.3, MEET, d=PH4),   # 12/28 ユーザー提供の写真（看板）
         duo(MEET, of(PEEK, SHOW), 1, "うちの名物は\nくじの[[景品]]だ", [(0, "quiz_question_01", -10, 1.2)], (), 2.0),
-        duo(MEET, of(TALK, SHOW), 0, "皿を5枚入れると\nくじが1回できます", [(0, "pinpoon_correct", -10)], (), 2.2),
+        ph("sushi", of(TALK, SMUG), 0, "皿を5枚入れると\nくじが1回できます", [(0, "pinpoon_correct", -10)], 2.6, MEET, d=PH4)   # 12/28 ユーザー提供の写真（寿司皿）
+        or duo(MEET, of(TALK, SHOW), 0, "皿を5枚入れると\nくじが1回できます", [(0, "pinpoon_correct", -10)], (), 2.2),
         duo(MEET, of(PEEK, GLAD), 1, "この夏は人気キャラの\n[[ちいかわ]]とコラボだ！", [(0, "power_up", -8)], (), 2.5, "yellow"),
         duo(MEET, of(RIZZ, GLAD), 0, "今年でもう\n[[4回目]]です", [(0, "coin_chariin", -8)], (), 1.9),
         *big("memo_collab", MEET, [(0, "期間は8月21日から\n[[9月30日]]までです", (DESK, SMUG)), (0, "くじの景品は\nフィギュアなど[[全21種]]", (TALK, FLIP), (0, "pikon", -8)),
@@ -162,7 +164,8 @@ def cuts():
     # ---- 2. お客さん（お客さんと友だち） ----
     music(RUSH, 40.0)
     b += [
-        duo(SUSHI, hm(EXC, THINK), 0, "ちいかわ、\n始まった！", [(0, "card_place", -5)], {"flash"}, 1.6, place="くら寿司の店", note=IMG),
+        ph("store", hm(EXC, THINK), 0, "ちいかわ、\n始まった！", [(0, "card_place", -5)], 2.2, SUSHI, d=PH4, place="くら寿司の店", note=IMG)   # 12/28 ユーザー提供の写真（店内。人が写っていない上の所だけ）
+        or duo(SUSHI, hm(EXC, THINK), 0, "ちいかわ、\n始まった！", [(0, "card_place", -5)], {"flash"}, 1.6, place="くら寿司の店", note=IMG),
         duo(SUSHI, hm(EAT, LYING), 1, "何皿\n食べる気だ？", [(0, "boing_01", -8)], (), 1.6),
         duo(SUSHI, hm(EAT2, LYING), 0, "景品が\n出るまで", [(0, "eat_paku", -6)], (), 1.4, "yellow"),
         duo(SUSHI, hm(EAT, HUHC), 1, "はぁ？", [HUH], (), 1.1),

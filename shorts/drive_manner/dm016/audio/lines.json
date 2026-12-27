@@ -1,0 +1,226 @@
+[
+ {
+  "n": "01",
+  "who": "kirara",
+  "text": "ん〜、なんか、コーヒー飲みたい気分？",
+  "file": "lines/01_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "02",
+  "who": "kirara",
+  "text": "でも、何にしよ〜",
+  "file": "lines/02_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "03",
+  "who": "kirara",
+  "text": "あっ、ここでいいや！",
+  "file": "lines/03_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "04",
+  "who": "kirara",
+  "text": "え〜、どれにしよ〜！",
+  "file": "lines/04_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "05",
+  "who": "clerk",
+  "text": "ご注文、どうぞ！",
+  "file": "lines/05_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "06",
+  "who": "kirara",
+  "text": "待って、今、見てるから！",
+  "file": "lines/06_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "07",
+  "who": "kirara",
+  "text": "バーガー…やっぱ、チキン！",
+  "file": "lines/07_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "08",
+  "who": "clerk",
+  "text": "チキンですね！",
+  "file": "lines/08_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "09",
+  "who": "kirara",
+  "text": "あ、待って。ダイエット中だった",
+  "file": "lines/09_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "10",
+  "who": "otoko",
+  "text": "決めてから、並べよ…",
+  "file": "lines/10_otoko.wav",
+  "sec": 0
+ },
+ {
+  "n": "11",
+  "who": "kirara",
+  "text": "ねえ、おすすめは？",
+  "file": "lines/11_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "12",
+  "who": "clerk",
+  "text": "チーズバーガーが、人気です！",
+  "file": "lines/12_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "13",
+  "who": "kirara",
+  "text": "え〜、チーズの気分じゃない",
+  "file": "lines/13_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "14",
+  "who": "onna",
+  "text": "お昼休み、終わっちゃう！",
+  "file": "lines/14_onna.wav",
+  "sec": 0
+ },
+ {
+  "n": "16",
+  "who": "toori",
+  "text": "危ない！",
+  "file": "lines/16_toori.wav",
+  "sec": 0
+ },
+ {
+  "n": "17",
+  "who": "otoko",
+  "text": "早く、決めてくれ！",
+  "file": "lines/17_otoko.wav",
+  "sec": 0
+ },
+ {
+  "n": "18",
+  "who": "kirara",
+  "text": "は？選ぶ権利、あるんですけど！",
+  "file": "lines/18_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "text": "そうだ、友だちに聞いてみよ〜",
+  "file": "lines/19_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "20",
+  "who": "kirara",
+  "text": "もしも〜し、何がおいしい？",
+  "file": "lines/20_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "21",
+  "who": "clerk",
+  "text": "あの、後ろのお客様が…",
+  "file": "lines/21_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "22",
+  "who": "kirara",
+  "text": "急かさないで！客なんだけど！",
+  "file": "lines/22_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "23",
+  "who": "onna",
+  "text": "もう、いいです…",
+  "file": "lines/23_onna.wav",
+  "sec": 0
+ },
+ {
+  "n": "24",
+  "who": "boss",
+  "text": "ポテトが、しなしなに…",
+  "file": "lines/24_boss.wav",
+  "sec": 0
+ },
+ {
+  "n": "25",
+  "who": "kirara",
+  "text": "よし、決めた！",
+  "file": "lines/25_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "26",
+  "who": "clerk",
+  "text": "はいっ、どうぞ！",
+  "file": "lines/26_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "27",
+  "who": "kirara",
+  "text": "コーヒーの、S1つ！",
+  "file": "lines/27_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "28",
+  "who": "clerk",
+  "text": "…以上、ですか？",
+  "file": "lines/28_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "29",
+  "who": "kirara",
+  "text": "以上で〜す！",
+  "file": "lines/29_kirara.wav",
+  "sec": 0
+ },
+ {
+  "n": "30",
+  "who": "otoko",
+  "text": "コーヒーだけ！？",
+  "file": "lines/30_otoko.wav",
+  "sec": 0
+ },
+ {
+  "n": "31",
+  "who": "boss",
+  "text": "ちゃんと、買ってくださったので…",
+  "file": "lines/31_boss.wav",
+  "sec": 0
+ },
+ {
+  "n": "32",
+  "who": "clerk",
+  "text": "ありがとう、ございました…",
+  "file": "lines/32_clerk.wav",
+  "sec": 0
+ },
+ {
+  "n": "33",
+  "who": "kirara",
+  "text": "ん〜…普通の味ね〜",
+  "file": "lines/33_kirara.wav",
+  "sec": 0
+ }
+]

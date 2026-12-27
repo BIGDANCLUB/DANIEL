@@ -4,16 +4,16 @@
   "who": "tokuda",
   "text": "今日も、人に親切に！",
   "file": "lines/01_tokuda.wav",
-  "sec": 1.565,
-  "take": "01_tokuda_np5"
+  "sec": 1.6,
+  "take": "01_tokuda_ga3"
  },
  {
   "n": "02",
   "who": "tokuda",
   "text": "あら、後ろから来たわ",
   "file": "lines/02_tokuda.wav",
-  "sec": 1.92,
-  "take": "02_tokuda_r9"
+  "sec": 1.905,
+  "take": "02_tokuda_fa5"
  },
  {
   "n": "03",
@@ -76,8 +76,8 @@
   "who": "tokuda",
   "text": "あら、待ってる人がいるわ！",
   "file": "lines/08_tokuda.wav",
-  "sec": 1.96,
-  "take": "08_tokuda_nq2"
+  "sec": 1.95,
+  "take": "08_tokuda_fb3"
  },
  {
   "n": "09",
@@ -116,8 +116,8 @@
   "who": "tokuda",
   "text": "まあ、乱暴な運転ね！",
   "file": "lines/13_tokuda.wav",
-  "sec": 2.43,
-  "take": "13_tokuda_r8"
+  "sec": 2.415,
+  "take": "13_tokuda_fa2"
  },
  {
   "n": "13b",
@@ -172,8 +172,8 @@
   "who": "bus",
   "text": "えっ、渡りませんけど…",
   "file": "lines/19_bus.wav",
-  "sec": 1.78,
-  "take": "19_bus_r3"
+  "sec": 1.775,
+  "take": "19_bus_r1"
  },
  {
   "n": "20",
@@ -276,7 +276,7 @@
   "who": "tokuda",
   "text": "今日も、いい事したわ！",
   "file": "lines/32_tokuda.wav",
-  "sec": 1.89,
-  "take": "32_tokuda_r3"
+  "sec": 1.871,
+  "take": "32_tokuda_r6"
  }
 ]

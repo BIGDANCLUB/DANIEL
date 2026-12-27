@@ -72,7 +72,7 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"1": (7, 4), "7": (5, 5)}; GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+SPLIT = {"1": (7, 4), "7": (5, 5)}; GAP = .077; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "15":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)
@@ -94,14 +94,14 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
         c, k = SPLIT[n]; m = t + (a + 0) * 0 + float(np.argmax(pos >= k / len(ph))) * .01; cap(n, t, m, "talk" + n + "a", r["text"][:c], ""); cap(n, m, end + .03, "talk" + n + "b", r["text"][c:], hi)
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-T = np.ceil((end + .95) * 15) / 15; prev["t1"] = round(end + .10, 4)
+T = np.ceil((end + .90) * 15) / 15; prev["t1"] = round(end + .10, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
     put(c["n"], c["body"], c["t0"], c["t1"])
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 q = [s for s in shots if s["n"] == "15"][0]; cap("15", q["start"] + .02, q["end"], "note15", "列が、道路まで")
-for n, x in (("10", "5分経過"), ("16", "あわや、追突"), ("23", "10台が、帰りました"), ("25", "20分経過"), ("29", "1番安い、120円")): cap(n, vt[n]["start"] + .05, vt[n]["end"], "note" + n, x)
+for n, x in (("10", "5分経過"), ("16", "あわや、追突"), ("23", "10台が、帰りました"), ("25", "10分経過"), ("29", "1番安い、120円")): cap(n, vt[n]["start"] + .05, vt[n]["end"], "note" + n, x)
 c = [s for s in shots if s["n"] == "33" and s["name"] == "end"][0]; cap("33", c["start"] + .35, T - .08, "result", "店は、大損害。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

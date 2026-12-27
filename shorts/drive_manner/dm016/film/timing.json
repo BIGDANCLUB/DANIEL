@@ -16,8 +16,8 @@
   "who": "kirara",
   "file": "lines/02_kirara.wav",
   "text": "でも、何にしよ〜",
-  "start": 3.31,
-  "end": 4.88,
+  "start": 3.297,
+  "end": 4.867,
   "trim10ms": [
    0,
    157
@@ -28,8 +28,8 @@
   "who": "kirara",
   "file": "lines/03_kirara.wav",
   "text": "あっ、ここでいいや！",
-  "start": 4.97,
-  "end": 6.14,
+  "start": 4.944,
+  "end": 6.114,
   "trim10ms": [
    0,
    117
@@ -40,8 +40,8 @@
   "who": "kirara",
   "file": "lines/04_kirara.wav",
   "text": "え〜、どれにしよ〜！",
-  "start": 6.23,
-  "end": 8.18,
+  "start": 6.191,
+  "end": 8.141,
   "trim10ms": [
    0,
    195
@@ -52,8 +52,8 @@
   "who": "clerk",
   "file": "lines/05_clerk.wav",
   "text": "ご注文、どうぞ！",
-  "start": 8.27,
-  "end": 9.67,
+  "start": 8.218,
+  "end": 9.618,
   "trim10ms": [
    0,
    140
@@ -64,8 +64,8 @@
   "who": "kirara",
   "file": "lines/06_kirara.wav",
   "text": "待って、今、見てるから！",
-  "start": 9.76,
-  "end": 11.53,
+  "start": 9.695,
+  "end": 11.465,
   "trim10ms": [
    0,
    177
@@ -76,8 +76,8 @@
   "who": "kirara",
   "file": "lines/07_kirara.wav",
   "text": "バーガー…やっぱ、チキン！",
-  "start": 11.62,
-  "end": 13.56,
+  "start": 11.542,
+  "end": 13.482,
   "trim10ms": [
    0,
    194
@@ -88,8 +88,8 @@
   "who": "kirara",
   "file": "lines/09_kirara.wav",
   "text": "あ、待って。ダイエット中だった",
-  "start": 13.65,
-  "end": 15.95,
+  "start": 13.559,
+  "end": 15.859,
   "trim10ms": [
    0,
    230
@@ -100,8 +100,8 @@
   "who": "minase",
   "file": "lines/10_minase.wav",
   "text": "決めてから、並んでほしいな…",
-  "start": 16.04,
-  "end": 18.17,
+  "start": 15.936,
+  "end": 18.066,
   "trim10ms": [
    0,
    213
@@ -112,8 +112,8 @@
   "who": "kirara",
   "file": "lines/11_kirara.wav",
   "text": "ねえ、おすすめは？",
-  "start": 18.26,
-  "end": 19.43,
+  "start": 18.143,
+  "end": 19.313,
   "trim10ms": [
    0,
    117
@@ -124,8 +124,8 @@
   "who": "clerk",
   "file": "lines/12_clerk.wav",
   "text": "チーズバーガーが、人気です！",
-  "start": 19.52,
-  "end": 21.43,
+  "start": 19.39,
+  "end": 21.3,
   "trim10ms": [
    0,
    191
@@ -136,8 +136,8 @@
   "who": "kirara",
   "file": "lines/13_kirara.wav",
   "text": "え〜、チーズの気分じゃない",
-  "start": 21.52,
-  "end": 23.57,
+  "start": 21.377,
+  "end": 23.427,
   "trim10ms": [
    0,
    205
@@ -147,12 +147,12 @@
   "n": "14",
   "who": "minase",
   "file": "lines/14_minase.wav",
-  "text": "お昼休み、終わっちゃうよ…",
-  "start": 23.66,
-  "end": 25.37,
+  "text": "お昼休み、終わっちゃうよぉ…！",
+  "start": 23.504,
+  "end": 25.704,
   "trim10ms": [
    0,
-   171
+   220
   ]
  },
  {
@@ -160,8 +160,8 @@
   "who": "toori",
   "file": "lines/16_toori.wav",
   "text": "危ない！",
-  "start": 26.66,
-  "end": 27.48,
+  "start": 26.981,
+  "end": 27.801,
   "trim10ms": [
    0,
    52
@@ -172,8 +172,8 @@
   "who": "otoko",
   "file": "lines/17_otoko.wav",
   "text": "早く、決めてくれ！",
-  "start": 27.57,
-  "end": 28.93,
+  "start": 27.878,
+  "end": 29.238,
   "trim10ms": [
    0,
    136
@@ -184,8 +184,8 @@
   "who": "kirara",
   "file": "lines/18_kirara.wav",
   "text": "は？選ぶ権利、あるんですけど！",
-  "start": 29.02,
-  "end": 31.29,
+  "start": 29.315,
+  "end": 31.585,
   "trim10ms": [
    0,
    227
@@ -196,8 +196,8 @@
   "who": "kirara",
   "file": "lines/19_kirara.wav",
   "text": "そうだ、友だちに聞いてみよ〜",
-  "start": 31.38,
-  "end": 33.53,
+  "start": 31.662,
+  "end": 33.812,
   "trim10ms": [
    0,
    215
@@ -208,8 +208,8 @@
   "who": "kirara",
   "file": "lines/20_kirara.wav",
   "text": "もしも〜し、何がおいしい？",
-  "start": 33.62,
-  "end": 35.54,
+  "start": 33.889,
+  "end": 35.809,
   "trim10ms": [
    0,
    192
@@ -220,8 +220,8 @@
   "who": "clerk",
   "file": "lines/21_clerk.wav",
   "text": "あの、後ろのお客様が…",
-  "start": 35.63,
-  "end": 38.22,
+  "start": 35.886,
+  "end": 38.476,
   "trim10ms": [
    0,
    259
@@ -232,8 +232,8 @@
   "who": "kirara",
   "file": "lines/22_kirara.wav",
   "text": "急かさないで！客なんだけど！",
-  "start": 38.31,
-  "end": 40.54,
+  "start": 38.553,
+  "end": 40.783,
   "trim10ms": [
    0,
    223
@@ -244,8 +244,8 @@
   "who": "otoko",
   "file": "lines/23_otoko.wav",
   "text": "もう、いいよ…",
-  "start": 40.63,
-  "end": 41.83,
+  "start": 40.86,
+  "end": 42.06,
   "trim10ms": [
    0,
    120
@@ -256,8 +256,8 @@
   "who": "boss",
   "file": "lines/24_boss.wav",
   "text": "ポテトが、しなしなに…",
-  "start": 41.92,
-  "end": 44.17,
+  "start": 42.137,
+  "end": 44.387,
   "trim10ms": [
    0,
    225
@@ -268,8 +268,8 @@
   "who": "kirara",
   "file": "lines/25_kirara.wav",
   "text": "よ〜し、決めた！",
-  "start": 44.26,
-  "end": 45.68,
+  "start": 44.464,
+  "end": 45.884,
   "trim10ms": [
    0,
    142
@@ -280,8 +280,8 @@
   "who": "clerk",
   "file": "lines/26_clerk.wav",
   "text": "はいっ、どうぞ！",
-  "start": 45.77,
-  "end": 46.69,
+  "start": 45.961,
+  "end": 46.881,
   "trim10ms": [
    0,
    92
@@ -292,8 +292,8 @@
   "who": "kirara",
   "file": "lines/27_kirara.wav",
   "text": "コーヒーの、S1つ！",
-  "start": 46.78,
-  "end": 48.35,
+  "start": 46.958,
+  "end": 48.528,
   "trim10ms": [
    0,
    157
@@ -304,8 +304,8 @@
   "who": "clerk",
   "file": "lines/28_clerk.wav",
   "text": "…以上、ですか？",
-  "start": 48.44,
-  "end": 49.29,
+  "start": 48.605,
+  "end": 49.455,
   "trim10ms": [
    0,
    85
@@ -316,8 +316,8 @@
   "who": "kirara",
   "file": "lines/29_kirara.wav",
   "text": "以上で〜す！",
-  "start": 49.38,
-  "end": 50.09,
+  "start": 49.532,
+  "end": 50.242,
   "trim10ms": [
    0,
    71
@@ -328,8 +328,8 @@
   "who": "minase",
   "file": "lines/30_minase.wav",
   "text": "コーヒーだけ！？",
-  "start": 50.18,
-  "end": 51.34,
+  "start": 50.319,
+  "end": 51.479,
   "trim10ms": [
    0,
    116
@@ -340,8 +340,8 @@
   "who": "boss",
   "file": "lines/31_boss.wav",
   "text": "ちゃんと、買ってくださったので…",
-  "start": 51.43,
-  "end": 53.41,
+  "start": 51.556,
+  "end": 53.536,
   "trim10ms": [
    0,
    198
@@ -352,8 +352,8 @@
   "who": "clerk",
   "file": "lines/32_clerk.wav",
   "text": "ありがとう、ございました…",
-  "start": 53.5,
-  "end": 55.05,
+  "start": 53.613,
+  "end": 55.163,
   "trim10ms": [
    0,
    155
@@ -364,8 +364,8 @@
   "who": "kirara",
   "file": "lines/33_kirara.wav",
   "text": "ん〜…普通の味ね〜",
-  "start": 55.14,
-  "end": 57.92,
+  "start": 55.24,
+  "end": 58.02,
   "trim10ms": [
    0,
    168

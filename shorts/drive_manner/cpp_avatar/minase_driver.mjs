@@ -32,7 +32,7 @@ export async function minaseDriver(car, file = './out/minase_v6.vrm') {
     const put = () => { for (const [o, q] of bones) o.quaternion.copy(q); W.updateWorldMatrix(true, true) }; const turn = () => { b('head').rotation.x += look[0]; b('neck').rotation.y += look[1] * .3; b('head').rotation.y += look[1] * .7; b('head').rotation.z += look[2] }
     put(); if (act && k < .5) G.save(); turn(); S.updateMatrixWorld(true); const off = { left: 0, right: 0 }; if (act) { act((sd, ...x) => { off[sd] = 1; hand(sd, ...x) }, k, shape); if (k < .5) G.blend(smooth(k, 0, .5)) }
     em.resetValues(); const e = { ...base, blink: 0, ...face }; for (const q of VOW) e[q] = (voice.w[q] ?? 0) * .95; if (voice.amp > .03) e.press = 0; for (const [q, x] of Object.entries(e)) if (em.getExpression(q)) em.setValue(q, x); em.update(); { const q = act ? smooth(k, 0, .5) : 0; for (const [o, L, Q, D] of grips) { o.morphTargetInfluences[L] = o.morphTargetInfluences[D] = 1 - q * off.left;   /* 左手は「電話を持つ形」（seatDrape）も外す */ o.morphTargetInfluences[Q] = 1 - q * off.right } }
-    if (voice.amp <= .03) for (const o of lips) for (const q of ['notice', 'surprised', 'sad', 'angry', 'happy', 'worried', 'firm']) { const i = o.morphTargetDictionary[q]; if (i !== undefined && !(q === 'surprised' && face.gasp)) o.morphTargetInfluences[i] = 0 }
+    if (voice.amp <= .03 && !face.keep) for (const o of lips) for (const q of ['notice', 'surprised', 'sad', 'angry', 'happy', 'worried', 'firm']) { const i = o.morphTargetDictionary[q]; if (i !== undefined && !(q === 'surprised' && face.gasp)) o.morphTargetInfluences[i] = 0 }
     group.updateMatrixWorld(true)
   }
   return { group, S, bone: b, pose, names: Object.keys(em.expressionMap ?? {}) }

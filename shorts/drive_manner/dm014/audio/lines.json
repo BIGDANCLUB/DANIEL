@@ -4,223 +4,255 @@
   "who": "tokuda",
   "text": "さっ、安全運転で、帰りましょ！",
   "file": "lines/01_tokuda.wav",
-  "sec": 0
+  "sec": 2.32,
+  "take": "01_tokuda_r0"
  },
  {
   "n": "02",
   "who": "tokuda",
   "text": "あら〜、いい天気！",
   "file": "lines/02_tokuda.wav",
-  "sec": 0
+  "sec": 1.79,
+  "take": "02_tokuda_np5"
  },
  {
   "n": "03",
   "who": "tokuda",
   "text": "なんか、カチカチ言ってるわね？",
   "file": "lines/03_tokuda.wav",
-  "sec": 0
+  "sec": 2.14,
+  "take": "03_tokuda_r0"
  },
  {
   "n": "04",
   "who": "otoko",
   "text": "ん？止まるのか？",
   "file": "lines/04_otoko.wav",
-  "sec": 0
+  "sec": 1.17,
+  "take": "04_otoko_np1"
  },
  {
   "n": "05",
   "who": "otoko",
   "text": "止まんねぇのかよ！",
   "file": "lines/05_otoko.wav",
-  "sec": 0
+  "sec": 1.32,
+  "take": "05_otoko_r1"
  },
  {
   "n": "05b",
   "who": "minase",
   "text": "きゃっ、危ない！",
   "file": "lines/05b_minase.wav",
-  "sec": 0
+  "sec": 1.07,
+  "take": "05b_minase_r2"
  },
  {
   "n": "06",
   "who": "otoko",
   "text": "どっちなんだよ〜！",
   "file": "lines/06_otoko.wav",
-  "sec": 0
+  "sec": 1.38,
+  "take": "06_otoko_np2"
  },
  {
   "n": "07",
   "who": "tokuda",
   "text": "赤は、ちゃ〜んと、止まる！",
   "file": "lines/07_tokuda.wav",
-  "sec": 0
+  "sec": 1.96,
+  "take": "07_tokuda_np3"
  },
  {
   "n": "08",
   "who": "minase",
   "text": "えっ、故障してるの？",
   "file": "lines/08_minase.wav",
-  "sec": 0
+  "sec": 1.62,
+  "take": "08_minase_r0"
  },
  {
   "n": "09",
   "who": "minase",
   "text": "右、入れてくださ〜い！",
   "file": "lines/09_minase.wav",
-  "sec": 0
+  "sec": 1.34,
+  "take": "09_minase_r11"
  },
  {
   "n": "11",
   "who": "tokuda",
   "text": "今日は、すいてるわ〜",
   "file": "lines/11_tokuda.wav",
-  "sec": 0
+  "sec": 1.39,
+  "take": "11_tokuda_r1"
  },
  {
   "n": "12",
   "who": "tokuda",
   "text": "まっ！飛ばしちゃって！",
   "file": "lines/12_tokuda.wav",
-  "sec": 0
+  "sec": 1.84,
+  "take": "12_tokuda_np1"
  },
  {
   "n": "13",
   "who": "tokuda",
   "text": "危ないわねぇ〜！",
   "file": "lines/13_tokuda.wav",
-  "sec": 0
+  "sec": 1.14,
+  "take": "13_tokuda_np3"
  },
  {
   "n": "14",
   "who": "tokuda",
   "text": "私を、見習ってほしいわ〜",
   "file": "lines/14_tokuda.wav",
-  "sec": 0
+  "sec": 1.982,
+  "take": "14_tokuda_r6"
  },
  {
   "n": "15",
   "who": "otoko",
   "text": "入るなら、言えよ〜！",
   "file": "lines/15_otoko.wav",
-  "sec": 0
+  "sec": 1.58,
+  "take": "15_otoko_r1"
  },
  {
   "n": "15a",
   "who": "otoko",
   "text": "うおっ！！",
   "file": "lines/15a_otoko.wav",
-  "sec": 0
+  "sec": 0.65,
+  "take": "15a_otoko_r1"
  },
  {
   "n": "16",
   "who": "tokuda",
   "text": "ちゃんと、出したわよぉ？",
   "file": "lines/16_tokuda.wav",
-  "sec": 0
+  "sec": 1.26,
+  "take": "16_tokuda_np5"
  },
  {
   "n": "17",
   "who": "walker",
   "text": "えっ…どっち？",
   "file": "lines/17_walker.wav",
-  "sec": 0
+  "sec": 0.87,
+  "take": "17_walker_r6"
  },
  {
   "n": "17b",
   "who": "walker",
   "text": "うわぁっ！",
   "file": "lines/17b_walker.wav",
-  "sec": 0
+  "sec": 0.73,
+  "take": "17b_walker_sp0"
  },
  {
   "n": "18",
   "who": "busman",
   "text": "しょ、少々お待ちください…！",
   "file": "lines/18_busman.wav",
-  "sec": 0
+  "sec": 2.26,
+  "take": "18_busman_sp2"
  },
  {
   "n": "19",
   "who": "tokuda",
   "text": "あら、お先に〜！",
   "file": "lines/19_tokuda.wav",
-  "sec": 0
+  "sec": 0.89,
+  "take": "19_tokuda_np5"
  },
  {
   "n": "19b",
   "who": "minase",
-  "text": "わっ、ぶつかる〜！",
+  "text": "近い、近い、近い〜！",
   "file": "lines/19b_minase.wav",
-  "sec": 0
+  "sec": 1.3,
+  "take": "19b_minase_r6"
  },
  {
   "n": "20",
   "who": "tokuda",
   "text": "みんな、ついてくるわね？",
   "file": "lines/20_tokuda.wav",
-  "sec": 0
+  "sec": 1.43,
+  "take": "20_tokuda_r4"
  },
  {
   "n": "21",
   "who": "tokuda",
   "text": "人気者かしら〜！",
   "file": "lines/21_tokuda.wav",
-  "sec": 0
+  "sec": 2.01,
+  "take": "21_tokuda_sp1"
  },
  {
   "n": "22",
   "who": "minase",
   "text": "ハザード、ついてますよ〜！",
   "file": "lines/22_minase.wav",
-  "sec": 0
+  "sec": 1.45,
+  "take": "22_minase_r0"
  },
  {
   "n": "23",
   "who": "otoko",
   "text": "ハザードー！！",
   "file": "lines/23_otoko.wav",
-  "sec": 0
+  "sec": 0.79,
+  "take": "23_otoko_np0"
  },
  {
   "n": "24",
   "who": "tokuda",
   "text": "えっ？私、若いって？",
   "file": "lines/24_tokuda.wav",
-  "sec": 0
+  "sec": 1.66,
+  "take": "24_tokuda_np7"
  },
  {
   "n": "25",
   "who": "tokuda",
   "text": "や〜だ、もう〜！",
   "file": "lines/25_tokuda.wav",
-  "sec": 0
+  "sec": 1.72,
+  "take": "25_tokuda_np2"
  },
  {
   "n": "25b",
   "who": "otoko",
   "text": "前！前、見ろ〜！",
   "file": "lines/25b_otoko.wav",
-  "sec": 0
+  "sec": 1.28,
+  "take": "25b_otoko_np8"
  },
  {
   "n": "26",
   "who": "tokuda",
   "text": "今日も、安全運転だったわ！",
   "file": "lines/26_tokuda.wav",
-  "sec": 0
+  "sec": 2.19,
+  "take": "26_tokuda_nq0"
  },
  {
   "n": "26b",
   "who": "minase",
   "text": "全然、安全じゃないです…",
   "file": "lines/26b_minase.wav",
-  "sec": 0
+  "sec": 1.847,
+  "take": "26b_minase_r9"
  },
  {
   "n": "27",
   "who": "tokuda",
   "text": "みんな、運転が荒いわぁ〜",
   "file": "lines/27_tokuda.wav",
-  "sec": 0
+  "sec": 2.49,
+  "take": "27_tokuda_np6"
  }
 ]

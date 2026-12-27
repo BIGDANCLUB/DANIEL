@@ -29,7 +29,7 @@ export function cameraFor(set, name, u) {
     case 'pass': return lens([P.x - 7.5, 1.6, 4.6], [P.x + 4, .85, 3.2], 46)
     case 'change': return lens([P.x + 15, 2.5, 3.1], [P.x - 2, .8, 3.0], 38)
     case 'zebra': return lens([-35.4, 1.7, 9.4], [-28.5, 1.1, 6.6], 50 - 2 * u)
-    case 'walker': return lens([-32.9, 1.62, 6.0], [-31.6, 1.42, 8.0], 40 - 3 * u, { no: ['man'] })
+    case 'walker': return lens([-30.5, 1.58, 5.45], [-31.62, 1.36, 7.5], 42 - 3 * u, { no: ['man'] })
     case 'busF': return lens([BUS.x - 8.4, 1.9, 4.6], [BUS.x - 4.6, 1.75, 6.3], 50 - 2 * u)
     case 'busman': return rel(set.bus, [-.30, 2.16, 6.40 - .1 * u], [-.55, 1.94, 4.66], 36, { radius: 4 })
     case 'busPass': return lens([-9.5, 2.0, 1.3], [5, 1.1, 4.8], 50)

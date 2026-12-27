@@ -54,7 +54,7 @@ def clang(x, lv=.05):      # 空き缶がころがる
 def knock(x, lv=.07): u = T_(.12); add(x, (np.sin(tau * 310 * u) + .5 * noise(.12, 8)) * np.exp(-u * 45), lv, .2)
 def screech(x, d, lv=.030, pan=0): u = T_(d); f = 1180 - 260 * u / d + 26 * np.sin(tau * 37 * u); add(x, (np.sin(tau * np.cumsum(f) / R) * (.6 + .4 * rng.random(len(u))) + .5 * np.sin(tau * np.cumsum(f * 1.51) / R) + .5 * noise(d, 3)) * np.minimum(1, u * 60) * np.minimum(1, (d - u) * 9), lv, pan)
 screech(at("4", "chain") + .02, .50, .034, -.2); screech(at("12", "cross") + .06, .60, .036, .1)
-pas(at("14", "shop", .3), 1.2, .024, .2); pas(at("15", "shopHigh"), 1.2, .028, -.2); pas(at("15", "shopHigh", .6), 1.2, .026, .2); pas(at("18", "tWin"), 1.1, .020, .3); pas(at("30", "overtake", .2), 1.3, .034, -.3)
+pas(at("14", "shop", .3), 1.2, .024, .2); pas(at("15", "shopHigh"), 1.2, .028, -.2); pas(at("15", "shopHigh", .6), 1.2, .026, .2); pas(at("30", "overtake", .2), 1.3, .034, -.3)
 screech(at("25", "turnTop") + .16, .42, .030, -.1); screech(at("27", "face2face") + .30, .34, .022, .1)
 horn(at("7", "full") + .05, .14, 1., .018, -.2); horn(at("16", "manF") + .40, .13, .95, .012, .2); horn(at("28", "behind") + .06, .15, 1.04, .016, .2); horn(at("29", "line") + .20, .14, .92, .012, -.3)
 # 数は1話で15回くらいまで。話の節目だけ

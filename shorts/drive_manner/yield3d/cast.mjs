@@ -11,7 +11,7 @@ import { BX } from './stage.mjs'
 import { ease as E } from '../aori3d/motion.mjs'
 const { sin, cos, PI, abs, min, max } = Math, VOW = ['aa', 'ih', 'ou', 'ee', 'oh'], REST = { amp: 0, w: {} }, blinks = (t, p, o = 0) => 1 - E(abs(((t + o) % p) - p * .5), .02, .11), pulse = (t, a, b, d = .15) => E(t, a, a + d) * (1 - E(t, b - d, b)), M = '../cpp_avatar/mobs/out/'
 const prep = (r) => r.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const m of [o.material].flat()) m.toneMapped = false })
-const pop = (k, a = 0, d = .15) => smooth(k, a, a + d * 2.4), tap = nudge, PREV = { 2: '1', 3: '2', 9: '8', 18: '17', 32: '31' }
+const pop = (k, a = 0, d = .15) => smooth(k, a, a + d * 2.4), tap = nudge, PREV = { 2: '1', 3: '2', 9: '8' }
 export async function createActors(root, { car, man, lady, waki, usetsu }) {
   const [tg, m1, m3, hg, bus, Mi] = await Promise.all([load('../cpp_avatar/tokuda/out/tokuda_v1.vrm'), load(M + 'mob1_v1.vrm'), load(M + 'mob3_v1.vrm'), load('../cpp_avatar/husband/out/husband_v1.vrm'), person(M + 'mob2_v1.vrm'), minaseDriver(lady)]); prep(tg.scene); prep(hg.scene)
   const P = tokudaPlayer(tg), S = tg.scene, W = car.getObjectByName('World'), tb = (n) => P.vrm.humanoid.getRawBoneNode(n); W.add(S); W.add(belt(W.userData, 2, { width: .042, strap: [[-.32, .538, -.166], [-.204, .504, -.056], [-.151, .516, .07], [-.123, .482, .16], [-.081, .405, .217], [-.038, .345, .256], [.062, .257, .27], [.139, .208, .281], [.18, .158, .205], [.22, .064, .08], [.247, .028, .022]], lap: [[-.21, .015, .018], [-.191, .139, .141], [-.149, .228, .211], [-.07, .258, .254], [.05, .258, .257], [.138, .229, .227], [.19, .103, .135], [.247, .028, .022]] }))

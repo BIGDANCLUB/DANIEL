@@ -22,7 +22,7 @@ CUES = """
 11|ねえおすすめは|おすすめ||kFront:60 mic:40|0
 12|ちいずばあがあがにんきです|人気|9|cClose:38 boardClose:30 cFront:32|0
 13|ええちいずのきぶんじゃない|気分じゃない|3|kWin:36 kClose:32 kFront:34|0
-14|おひるやすみおわっちゃう|終わっちゃう|5|mF:42 laneBack:26 mClose:32|0
+14|おひるやすみおわっちゃうよ|終わっちゃう|5|mF:42 laneBack:26 mClose:32|0
 15||||plan:1|0
 16|あぶない|危ない||chain:52 spill:48|0
 17|はやくきめてくれ|決めてくれ||manF:50 manSide:50|0

@@ -25,8 +25,15 @@ def main():
         import make_thumb_news0203 as T23
         im, _ = T23.base(os.path.join(B4, "thumb_store.png"), [(K4.AWK, 760, 360, False), (K4.PANIC, 720, 1560, False)])
         T23.T1.where(im, "日本・2026年")
-        T23.say(im, "景品が配る前から売られてます", 60, T23.WHITE, T23.BLACK, (T23.W - 16, 50), anchor="r")
-        T23.say(im, "うちの従業員でした", 66, T23.YELLOW, T23.BROWN, (16, 140), anchor="l")
+        # 12/28 ユーザー指定「ちいかわコラボの文言入れて」→ 左上に赤い札「ちいかわコラボ中止」（白い字）。上のセリフは札にかからない大きさに
+        from PIL import Image, ImageDraw
+        t = T23.M.S.text_img("ちいかわコラボ中止", 50, fill=T23.WHITE, stroke=0)
+        tag = Image.new("RGBA", (t.width + 36, t.height + 22), (222, 30, 30, 255))
+        ImageDraw.Draw(tag).rectangle((0, 0, tag.width - 1, tag.height - 1), outline=T23.BLACK + (255,), width=5)
+        tag.alpha_composite(t, (18, 11))
+        im.alpha_composite(tag, (14, 50))
+        T23.say(im, "景品が配る前から売られてます", 54, T23.WHITE, T23.BLACK, (T23.W - 14, 56), anchor="r", max_w=T23.W - tag.width - 40)
+        T23.say(im, "うちの従業員でした", 66, T23.YELLOW, T23.BROWN, (16, 150), anchor="l")
         T23.say(im, "犯人は中かよ！！", 118, T23.RED, T23.WHITE, (T23.W // 2, 440), max_w=T23.W - 20)
         T23.say(im, "損害 4億5400万円", 74, T23.YELLOW, T23.BLACK, (T23.W // 2, 606), max_w=700)
         T23.T1.role(im, "担当", 130); T23.T1.role(im, "くら寿司", 1110)

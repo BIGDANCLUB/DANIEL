@@ -98,6 +98,12 @@ MEMOS = {
         pawcol="#C85C7A", wid=300, big=True),
     "05_mac60/memo_after": memo("その後どうなった？", [w("1月31日") + "60秒が終了", w("1〜6月") + "売上[[6.3%]]減", w("夏") + "社長が交代"], paper="#E3F0FF", tape="#F7C948", uline="#F49AB0", rot=1.4, seed=83,
         pawcol="#3B6FB6", wid=235, big=True),
+    # ---------------- #6 たまごっち（12/27） ----------------
+    "06_tamagotchi/memo_tama": memo("たまごっちって？", ["・画面の中の[[ペット]]", "・ごはんと そうじ", "・ほうっておくと…"], paper="#FFF3B0", tape="#8FD3B6", uline="#F49AB0", rot=-1.8, seed=91, big=True),
+    "06_tamagotchi/memo_loss": memo("1999年の成績", [w("在庫の損") + "[[60億円]]", w("会社の赤字") + "[[163億円]]", w("売上") + "2322億円"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=1.8, seed=95,
+        pawcol="#C85C7A", wid=300, big=True),
+    "06_tamagotchi/memo_after": memo("その後どうなった？", [w("2004年") + "もう一度 発売", w("2025年") + "累計[[1億個]]", w("2026年") + "発売から30年"], paper="#E4F6E8", tape="#F7C948", uline="#9ED8F0", rot=-1.2, seed=99,
+        pawcol="#4FA36A", wid=215, big=True),
 }
 
 JS = '''const { chromium } = require('playwright');

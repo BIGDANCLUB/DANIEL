@@ -11,3 +11,4 @@ export async function track({ fps = 30, limit = 4.5 }) {
     const key = c.n; for (const [k, [r, b, f, o]] of [...Object.entries(P), ...(phone.visible ? [['電話', [null, phone, car]]] : [])]) { const q = r ? r.getObjectByName(b) : b, p = f.worldToLocal(q.localToWorld(V.set(...(o ?? [0, 0, 0])))).clone(), a = prev[k]; const same = a && a.i === i - 1 && a.key === key && a.in === s.inside; if (same) { const d = a.p.distanceTo(p) * 100; if (d > (top[k]?.[0] ?? 0)) top[k] = [+d.toFixed(1), key, +s.ct.toFixed(2)]; if (d > limit) bad.push([k, key, +s.ct.toFixed(2), +d.toFixed(1)]) } prev[k] = { i, p, key, in: s.inside } } }
   return { '1コマの最大cm': top, '速すぎる所': bad }
 }
+

@@ -3,6 +3,7 @@
 from script import *
 import math, os, shutil, subprocess
 
+HERE = Path(__file__).resolve().parent
 FPS = 24
 P = W / "production"  # captioned cuts
 CLEAN = W / "clean"  # the same cuts without any lettering: keep these
@@ -37,7 +38,12 @@ def label(i, k):
 
     P.mkdir(exist_ok=True)
     for n in list(SHOTS)[i::k]:
-        letter(n, KEYS[n], CLEAN / f"{n}.mp4", P / f"{n}.mp4")
+        src, dst, tmp = CLEAN / f"{n}.mp4", P / f"{n}.mp4", P / f"{n}.part.mp4"
+        newest = max(p.stat().st_mtime for p in (src, HERE / "overlay.py", HERE.parent / "kit/cap.py"))
+        if dst.exists() and dst.stat().st_mtime > newest:
+            continue
+        letter(n, KEYS[n], src, tmp)
+        tmp.replace(dst)  # a stopped run never leaves half a cut
 
 
 def join():

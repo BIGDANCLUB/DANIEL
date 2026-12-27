@@ -1,0 +1,412 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 0.89,
+  "art": "talk1a",
+  "caption": "ん〜、なんか",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "1",
+  "start": 0.89,
+  "end": 3.13,
+  "art": "talk1b",
+  "caption": "、コーヒー飲みたい気分？",
+  "highlight": "コーヒー",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "2",
+  "start": 3.19,
+  "end": 4.74,
+  "art": "talk2",
+  "caption": "でも、何にしよ〜",
+  "highlight": "何に",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "3",
+  "start": 4.8,
+  "end": 5.68,
+  "art": "talk3",
+  "caption": "あっ、ここでいいや！",
+  "highlight": "ここ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "4",
+  "start": 5.74,
+  "end": 7.55,
+  "art": "talk4",
+  "caption": "え〜、どれにしよ〜！",
+  "highlight": "どれに",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "5",
+  "start": 7.61,
+  "end": 8.99,
+  "art": "talk5",
+  "caption": "ご注文、どうぞ！",
+  "highlight": "ご注文",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "6",
+  "start": 9.05,
+  "end": 10.07,
+  "art": "talk6",
+  "caption": "待って、今、見てるから！",
+  "highlight": "待って",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "7",
+  "start": 10.13,
+  "end": 11.26,
+  "art": "talk7a",
+  "caption": "バーガー…",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "7",
+  "start": 11.26,
+  "end": 12.99,
+  "art": "talk7b",
+  "caption": "やっぱ、チキン！",
+  "highlight": "チキン",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "8",
+  "start": 13.05,
+  "end": 14.0,
+  "art": "talk8",
+  "caption": "チキンですね！",
+  "highlight": "チキン",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "9",
+  "start": 14.06,
+  "end": 15.98,
+  "art": "talk9",
+  "caption": "あ、待って。／ダイエット中だった",
+  "highlight": "ダイエット中",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "10",
+  "start": 16.04,
+  "end": 17.62,
+  "art": "talk10",
+  "caption": "決めてから、／並んでくれ…",
+  "highlight": "決めてから",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "11",
+  "start": 17.68,
+  "end": 18.92,
+  "art": "talk11",
+  "caption": "ねえ、おすすめは？",
+  "highlight": "おすすめ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "12",
+  "start": 18.98,
+  "end": 21.17,
+  "art": "talk12",
+  "caption": "チーズバーガーが、／一番人気です！",
+  "highlight": "一番人気",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "13",
+  "start": 21.23,
+  "end": 23.35,
+  "art": "talk13",
+  "caption": "え〜、／チーズの気分じゃない",
+  "highlight": "気分じゃない",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "14",
+  "start": 23.41,
+  "end": 25.27,
+  "art": "talk14",
+  "caption": "お昼休み、終／わっちゃう！",
+  "highlight": "終わっちゃう",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "16",
+  "start": 26.53,
+  "end": 27.64,
+  "art": "talk16",
+  "caption": "危ない！",
+  "highlight": "危ない",
+  "row": 0,
+  "who": "toori"
+ },
+ {
+  "n": "17",
+  "start": 27.7,
+  "end": 29.05,
+  "art": "talk17",
+  "caption": "早く、決めてくれ！",
+  "highlight": "決めてくれ",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "18",
+  "start": 29.11,
+  "end": 31.03,
+  "art": "talk18",
+  "caption": "は？／選ぶ権利、あるんですけど！",
+  "highlight": "選ぶ権利",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "19",
+  "start": 31.09,
+  "end": 33.13,
+  "art": "talk19",
+  "caption": "そうだ、／友だちに聞いてみよ〜",
+  "highlight": "友だち",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "20",
+  "start": 33.19,
+  "end": 35.27,
+  "art": "talk20",
+  "caption": "もしも〜し、／何がおいしい？",
+  "highlight": "何がおいしい",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "21",
+  "start": 35.33,
+  "end": 37.38,
+  "art": "talk21",
+  "caption": "あの、／後ろのお客様が…",
+  "highlight": "後ろのお客様",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "22",
+  "start": 37.44,
+  "end": 39.44,
+  "art": "talk22",
+  "caption": "急かさないで！／客なんだけど！",
+  "highlight": "客なんだけど",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "23",
+  "start": 39.5,
+  "end": 41.17,
+  "art": "talk23",
+  "caption": "もう、いいです…",
+  "highlight": "いいです",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "24",
+  "start": 41.23,
+  "end": 43.34,
+  "art": "talk24",
+  "caption": "ポテトが、しなしなに…",
+  "highlight": "しなしな",
+  "row": 0,
+  "who": "boss"
+ },
+ {
+  "n": "25",
+  "start": 43.4,
+  "end": 44.37,
+  "art": "talk25",
+  "caption": "よ〜し、決めた！",
+  "highlight": "決めた",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "26",
+  "start": 44.43,
+  "end": 45.25,
+  "art": "talk26",
+  "caption": "はいっ、どうぞ！",
+  "highlight": "どうぞ",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "27",
+  "start": 45.31,
+  "end": 46.5,
+  "art": "talk27",
+  "caption": "コーヒーの、S1つ！",
+  "highlight": "S1つ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "28",
+  "start": 46.56,
+  "end": 47.72,
+  "art": "talk28",
+  "caption": "…以上、ですか？",
+  "highlight": "以上",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "29",
+  "start": 47.78,
+  "end": 48.46,
+  "art": "talk29",
+  "caption": "以上で〜す！",
+  "highlight": "以上",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "30",
+  "start": 48.52,
+  "end": 49.64,
+  "art": "talk30",
+  "caption": "コーヒーだけ！？",
+  "highlight": "コーヒーだけ",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "31",
+  "start": 49.7,
+  "end": 51.32,
+  "art": "talk31",
+  "caption": "ちゃんと、／買ってくださったので…",
+  "highlight": "買って",
+  "row": 0,
+  "who": "boss"
+ },
+ {
+  "n": "32",
+  "start": 51.38,
+  "end": 53.17,
+  "art": "talk32",
+  "caption": "ありがとう、／ございました…",
+  "highlight": "ありがとう",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "33",
+  "start": 53.23,
+  "end": 55.69,
+  "art": "talk33",
+  "caption": "ん〜…普通の味ね〜",
+  "highlight": "普通の味",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "15",
+  "start": 25.31,
+  "end": 26.53,
+  "art": "note15",
+  "caption": "列が、道路まで",
+  "highlight": "",
+  "row": 0,
+  "who": ""
+ },
+ {
+  "n": "10",
+  "start": 16.09,
+  "end": 17.59,
+  "art": "note10",
+  "caption": "5分経過",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "16",
+  "start": 26.58,
+  "end": 27.61,
+  "art": "note16",
+  "caption": "あわや、追突",
+  "highlight": "",
+  "row": 0,
+  "who": "toori"
+ },
+ {
+  "n": "23",
+  "start": 39.55,
+  "end": 41.14,
+  "art": "note23",
+  "caption": "10台が、帰りました",
+  "highlight": "",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "25",
+  "start": 43.45,
+  "end": 44.34,
+  "art": "note25",
+  "caption": "20分経過",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "29",
+  "start": 47.83,
+  "end": 48.43,
+  "art": "note29",
+  "caption": "1番安い、120円",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "33",
+  "start": 55.46182,
+  "end": 57.45333,
+  "art": "result",
+  "caption": "店は、大損害。",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ }
+]

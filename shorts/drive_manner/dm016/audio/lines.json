@@ -100,8 +100,8 @@
   "who": "kirara",
   "text": "え〜、チーズの気分じゃない",
   "file": "lines/13_kirara.wav",
-  "sec": 2.091,
-  "take": "13_kirara_np8"
+  "sec": 1.976,
+  "take": "13_kirara_np4"
  },
  {
   "n": "14",
@@ -116,8 +116,8 @@
   "who": "toori",
   "text": "危ない！",
   "file": "lines/16_toori.wav",
-  "sec": 0.772,
-  "take": "16_toori_np4"
+  "sec": 0.51,
+  "take": "16_toori_np1"
  },
  {
   "n": "17",
@@ -132,8 +132,8 @@
   "who": "kirara",
   "text": "は？選ぶ権利、あるんですけど！",
   "file": "lines/18_kirara.wav",
-  "sec": 1.886,
-  "take": "18_kirara_np1"
+  "sec": 2.039,
+  "take": "18_kirara_np6"
  },
  {
   "n": "19",

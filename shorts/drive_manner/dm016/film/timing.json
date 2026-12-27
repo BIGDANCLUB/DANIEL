@@ -149,10 +149,10 @@
   "file": "lines/13_kirara.wav",
   "text": "え〜、チーズの気分じゃない",
   "start": 21.23,
-  "end": 23.32,
+  "end": 23.21,
   "trim10ms": [
    0,
-   209
+   198
   ]
  },
  {
@@ -160,8 +160,8 @@
   "who": "onna",
   "file": "lines/14_onna.wav",
   "text": "お昼休み、終わっちゃう！",
-  "start": 23.41,
-  "end": 25.24,
+  "start": 23.3,
+  "end": 25.13,
   "trim10ms": [
    0,
    183
@@ -172,11 +172,11 @@
   "who": "toori",
   "file": "lines/16_toori.wav",
   "text": "危ない！",
-  "start": 26.53,
-  "end": 27.61,
+  "start": 26.42,
+  "end": 27.23,
   "trim10ms": [
    0,
-   78
+   51
   ]
  },
  {
@@ -184,8 +184,8 @@
   "who": "otoko",
   "file": "lines/17_otoko.wav",
   "text": "早く、決めてくれ！",
-  "start": 27.7,
-  "end": 29.02,
+  "start": 27.32,
+  "end": 28.64,
   "trim10ms": [
    0,
    132
@@ -196,11 +196,11 @@
   "who": "kirara",
   "file": "lines/18_kirara.wav",
   "text": "は？選ぶ権利、あるんですけど！",
-  "start": 29.11,
-  "end": 31.0,
+  "start": 28.73,
+  "end": 30.77,
   "trim10ms": [
    0,
-   189
+   204
   ]
  },
  {
@@ -208,8 +208,8 @@
   "who": "kirara",
   "file": "lines/19_kirara.wav",
   "text": "そうだ、友だちに聞いてみよ〜",
-  "start": 31.09,
-  "end": 33.1,
+  "start": 30.86,
+  "end": 32.87,
   "trim10ms": [
    0,
    201
@@ -220,8 +220,8 @@
   "who": "kirara",
   "file": "lines/20_kirara.wav",
   "text": "もしも〜し、何がおいしい？",
-  "start": 33.19,
-  "end": 35.24,
+  "start": 32.96,
+  "end": 35.01,
   "trim10ms": [
    0,
    205
@@ -232,8 +232,8 @@
   "who": "clerk",
   "file": "lines/21_clerk.wav",
   "text": "あの、後ろのお客様が…",
-  "start": 35.33,
-  "end": 37.35,
+  "start": 35.1,
+  "end": 37.12,
   "trim10ms": [
    0,
    202
@@ -244,8 +244,8 @@
   "who": "kirara",
   "file": "lines/22_kirara.wav",
   "text": "急かさないで！客なんだけど！",
-  "start": 37.44,
-  "end": 39.41,
+  "start": 37.21,
+  "end": 39.18,
   "trim10ms": [
    0,
    197
@@ -256,8 +256,8 @@
   "who": "onna",
   "file": "lines/23_onna.wav",
   "text": "もう、いいです…",
-  "start": 39.5,
-  "end": 41.14,
+  "start": 39.27,
+  "end": 40.91,
   "trim10ms": [
    0,
    164
@@ -268,8 +268,8 @@
   "who": "boss",
   "file": "lines/24_boss.wav",
   "text": "ポテトが、しなしなに…",
-  "start": 41.23,
-  "end": 43.31,
+  "start": 41.0,
+  "end": 43.08,
   "trim10ms": [
    0,
    208
@@ -280,8 +280,8 @@
   "who": "kirara",
   "file": "lines/25_kirara.wav",
   "text": "よ〜し、決めた！",
-  "start": 43.4,
-  "end": 44.34,
+  "start": 43.17,
+  "end": 44.11,
   "trim10ms": [
    0,
    94
@@ -292,8 +292,8 @@
   "who": "clerk",
   "file": "lines/26_clerk.wav",
   "text": "はいっ、どうぞ！",
-  "start": 44.43,
-  "end": 45.22,
+  "start": 44.2,
+  "end": 44.99,
   "trim10ms": [
    0,
    79
@@ -304,8 +304,8 @@
   "who": "kirara",
   "file": "lines/27_kirara.wav",
   "text": "コーヒーの、S1つ！",
-  "start": 45.31,
-  "end": 46.47,
+  "start": 45.08,
+  "end": 46.24,
   "trim10ms": [
    0,
    116
@@ -316,8 +316,8 @@
   "who": "clerk",
   "file": "lines/28_clerk.wav",
   "text": "…以上、ですか？",
-  "start": 46.56,
-  "end": 47.69,
+  "start": 46.33,
+  "end": 47.46,
   "trim10ms": [
    0,
    113
@@ -328,8 +328,8 @@
   "who": "kirara",
   "file": "lines/29_kirara.wav",
   "text": "以上で〜す！",
-  "start": 47.78,
-  "end": 48.43,
+  "start": 47.55,
+  "end": 48.2,
   "trim10ms": [
    0,
    65
@@ -340,8 +340,8 @@
   "who": "otoko",
   "file": "lines/30_otoko.wav",
   "text": "コーヒーだけ！？",
-  "start": 48.52,
-  "end": 49.61,
+  "start": 48.29,
+  "end": 49.38,
   "trim10ms": [
    0,
    109
@@ -352,8 +352,8 @@
   "who": "boss",
   "file": "lines/31_boss.wav",
   "text": "ちゃんと、買ってくださったので…",
-  "start": 49.7,
-  "end": 51.29,
+  "start": 49.47,
+  "end": 51.06,
   "trim10ms": [
    0,
    159
@@ -364,8 +364,8 @@
   "who": "clerk",
   "file": "lines/32_clerk.wav",
   "text": "ありがとう、ございました…",
-  "start": 51.38,
-  "end": 53.14,
+  "start": 51.15,
+  "end": 52.91,
   "trim10ms": [
    0,
    176
@@ -376,8 +376,8 @@
   "who": "kirara",
   "file": "lines/33_kirara.wav",
   "text": "ん〜…普通の味ね〜",
-  "start": 53.23,
-  "end": 56.58,
+  "start": 53.0,
+  "end": 56.35,
   "trim10ms": [
    0,
    225

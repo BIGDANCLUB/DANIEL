@@ -23,7 +23,7 @@ CUES = """
 11|ねえおすすめは|おすすめ||kFront:60 mic:40|0
 12|ちいずばあがあがいちばんにんきです|一番人気|9|cClose:38 boardClose:32 cFront:32|0
 13|ええちいずのきぶんじゃない|気分じゃない|3|kWin:36 kClose:32 kFront:34|0
-14|おひるやすみおわっちゃう|終わっちゃう|6|ladyF:36 laneBack:30 ladyWin:34|0
+14|おひるやすみおわっちゃう|終わっちゃう|5|ladyF:36 laneBack:30 ladyWin:34|0
 15||||plan:1|0
 16|あぶない|危ない||chain:52 spill:48|0
 17|はやくきめてくれ|決めてくれ||manWin:50 manF:50|0
@@ -73,7 +73,7 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"1": (6, 4), "7": (5, 5)}; GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+SPLIT = {"1": (7, 4), "7": (5, 5)}; GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "15":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)

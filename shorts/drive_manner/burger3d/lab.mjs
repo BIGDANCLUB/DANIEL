@@ -20,3 +20,10 @@ export async function hands({ cands, w = 480, h = 600, cols = 4 }) {
     st.render({ t: 51, ct: .9, id: '30', name: 'mClose', u: .5, cueU: .6, mouth: { minase: { amp: .8, w: { aa: .5 } } } }); x.drawImage(st.renderer.domElement, (i % cols) * w, Math.floor(i / cols) * h); x.fillStyle = '#0f0'; x.fillText(String(i + 1), (i % cols) * w + 8, Math.floor(i / cols) * h + 24) })
   return { hands: cv.toDataURL('image/jpeg', .92) }
 }
+// 新しい手（v7）の確かめ：運転席の構図で、形と左右を並べる
+export async function minase7({ list, w = 400, h = 480, cols = 5 }) {
+  const T = await import('three'), { studio } = await import('./views.mjs'), { minase } = await import('../cpp_avatar/minase.mjs'), st = await studio({ width: w, height: h, quality: 1024 }), { set } = st, old = set.cast.Mi, mi = await minase(set.man); old.group.visible = false; old.pose = (o) => mi.pose({ ...o, act: undefined, ...cur }); let cur = {}
+  const cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(list.length / cols); const x = cv.getContext('2d')
+  list.forEach((g, i) => { cur = g; st.render({ t: 51 + i * .07, ct: g.k ?? .9, id: '30', name: 'mF', u: .5, cueU: .6, mouth: { minase: { amp: .8, w: { aa: .5 } } } }); x.drawImage(st.renderer.domElement, (i % cols) * w, Math.floor(i / cols) * h) })
+  return { minase7: cv.toDataURL('image/jpeg', .92) }
+}

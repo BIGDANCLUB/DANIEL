@@ -21,6 +21,16 @@ def main():
             ("お客さん", "お店"))
         one("news_04_thumb_3", os.path.join(B4, "thumb_store.png"), [(K4.COUNT, 700, 380, False), (K4.GRUMP, 700, 1540, False)], "日本・2026年", (("ちいかわコラボを中止した結果", "l"), ("損失は4億5400万円です", "l"), "高すぎるだろ！！"),
             ("担当", "くら寿司"))
+        # 12/28 ユーザー決定：案1（「犯人は中かよ！！」）をもとに、背景は案3（店内の提灯）、損害額も書く → news_04_thumb_final.png
+        import make_thumb_news0203 as T23
+        im, _ = T23.base(os.path.join(B4, "thumb_store.png"), [(K4.AWK, 760, 360, False), (K4.PANIC, 720, 1560, False)])
+        T23.T1.where(im, "日本・2026年")
+        T23.say(im, "景品が配る前から売られてます", 60, T23.WHITE, T23.BLACK, (T23.W - 16, 50), anchor="r")
+        T23.say(im, "うちの従業員でした", 66, T23.YELLOW, T23.BROWN, (16, 140), anchor="l")
+        T23.say(im, "犯人は中かよ！！", 118, T23.RED, T23.WHITE, (T23.W // 2, 440), max_w=T23.W - 20)
+        T23.say(im, "損害 4億5400万円", 74, T23.YELLOW, T23.BLACK, (T23.W // 2, 606), max_w=700)
+        T23.T1.role(im, "担当", 130); T23.T1.role(im, "くら寿司", 1110)
+        im.convert("RGB").save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thumbs", "news_04_thumb_final.png"))
     if not only or "05" in only:
         import news_05_mac60 as K5
         one("news_05_thumb_1", K5.DINER, [(K5.EXC, 720, 420, False), (K5.COOK, 820, 1480, False)], "日本・2013年", (("60秒で出なければ無料！", "l"), ("ポテト、塩抜きで", "l"), "先に言えーー！！"), ("お客さん", "お店"), "jp")

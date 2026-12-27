@@ -36,7 +36,7 @@ export async function createSet({ actors = true } = {}) {
     if (L) { at(man, x + 5.3, LEFT); at(lady, x + 10.6, LEFT); line.slice(0, 7).forEach((c, i) => at(c, x + 16.2 + i * 6, LEFT)); if (n !== 16) pass.forEach((c, i) => at(c, x + 8 + i * 9 - (n === 15 ? 5 : 0) - 9 * t, RIGHT)); else line.slice(7, 12).forEach((c, i) => at(c, x + .3 + i * 6, RIGHT)) }
     if (B) { at(man, x + 5.3, LEFT); at(lady, x + 10.6, LEFT); line.slice(0, 9).forEach((c, i) => at(c, x + 16.2 + i * 6, LEFT)); line.slice(9, 20).forEach((c, i) => at(c, x + 1.5 + i * 6, RIGHT)); bird.g.visible = true; const w = id === '20' ? 0 : id === '21' ? .5 : id === '22b' ? 1.0 : 1.5; bird.walk(s.t, BIRD, LEFT + .75 - .32 * (w + t), PI) }
     if (n >= 23) { at(man, x + 5.4, LEFT); at(lady, x + 10.8, LEFT); line.forEach((c, i) => at(c, i % 2 ? x + 16.6 + (i >> 1) * 6.0 : x + 3.5 + (i >> 1) * 6.2, i % 2 ? LEFT : RIGHT)) }
-    const red = n === 16; heads.set(red ? 'red' : 'green', red ? 'red' : 'green'); other.forEach((c, i) => { c.visible = !['4', '5', '12'].includes(id); c.position.set(((i * 41 + 7 * s.t) % 200) - 100, .001, i % 2 ? -1.75 : -5.25) })
+    const red = n === 16; heads.set(red ? 'red' : 'green', red ? 'red' : 'green'); other.forEach((c, i) => { c.visible = !['3', '4', '5', '12', '13'].includes(id); c.position.set(((i * 41 + 7 * s.t) % 200) - 100, .001, i % 2 ? -1.75 : -5.25) })
     root.updateMatrixWorld(true); cast?.pose(s); root.updateMatrixWorld(true); return s
   }
   return { root, road, car, man, lady, waki, line, side, pass, bird, cast, pose }

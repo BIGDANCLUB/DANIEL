@@ -1,4 +1,4 @@
-# ニュース解説 #6「たまごっちを作りすぎた会社」（横動画・約4分）：リンク・タイトル・説明文
+# ニュース解説 #6「たまごっちを作りすぎた会社」（横動画・4分0秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_06_tamagotchi.mp4
 - サムネ：thumbs/news_06_thumb_1.png（「60億円の損かよ！！」）／thumbs/news_06_thumb_2.png（「どっちだよ！！」）※まだ決まっていない
 - 12/27 ユーザー指定の話題（日本の候補10）。事実は検索の要約で確かめた（記事の本文は読めていない）

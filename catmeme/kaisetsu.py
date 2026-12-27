@@ -9,6 +9,7 @@ dopa.py（ドパドパ寸劇）の部品を使い、画面の作りだけ参考�
 """
 import math
 import os
+import zlib
 import subprocess
 from multiprocessing import Process
 
@@ -307,7 +308,12 @@ def draw_sprite(out, s, t):
 
 
 def _pic(b):
-    return _np(("pic", id(b["pic"])), lambda: b["pic"])
+    """絵（図・メモ・写真）を1回だけ変換して覚えておく。目印は絵の中身から作る（id だと、見本を作るときに別の絵と番号がかぶって、メモの場所に国旗が出た・12/27）"""
+    im = b["pic"]
+    u = im.info.get("_uid")
+    if u is None:
+        u = im.info["_uid"] = (im.size, im.mode, zlib.crc32(im.tobytes()))
+    return _np(("pic", u), lambda: im)
 
 
 def _shift(out, dy, dx):
@@ -373,7 +379,8 @@ def frame(b, t, rng):
     photo = b.get("photo")
     pk = 1.0 if t > 0.12 or "still" in fx else 0.7 + 0.3 * t / 0.12
     if photo:   # 実写の写真：真ん中に大きく、猫は両はしに小さめ（参考の2枚目の形）
-        D.put_np(out, _pic(b), W / 2, 410 if b.get("memo") else 440, pk)   # メモは少し上に（下に字幕を出すため）
+        my = b.get("memo")   # メモは少し上に（下に字幕を出すため）。数字なら、その高さに置く（大きいメモ用・12/27）
+        D.put_np(out, _pic(b), W / 2, (410 if my is True else my) if my else 440, pk)
     elif b["pic"] is not None and not b.get("bubble"):
         D.put_np(out, _pic(b), 1240 if cats else W / 2, 610, pk)
     if "up" in fx and spk is not None:

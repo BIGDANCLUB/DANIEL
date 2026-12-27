@@ -63,6 +63,27 @@ def w(t):
     return f'<span class="w">{t}</span>'
 
 
+def memo_big(title, lines, paper="#FFF3B0", tape="#F49AB0", uline="#9ED8F0", rot=-1.2, seed=3, pawcol="#E0526A", wid=230, fs=64, lh=1.5, PW=1400, PH=840):
+    """大きいメモ（12/27 ユーザー指定：くら寿司「付箋でもっと大きく詳細に」「2ページに分かれてもいい」）。画面の横7割・4〜5行。字は大きいまま、紙を大きくする。
+    形は小さいメモと同じ（猫の耳・テープ・蛍光ペン・肉球）。台本では sheet(…, big=True) で出す。"""
+    Wd, Hd = PW - 40, PH - 40
+    css = CSS.replace("TAPE", tape).replace("ULINE", uline).replace("WID", str(wid))
+    css += (f"body{{width:{PW}px;height:{PH}px}}.wrap{{width:{Wd}px;height:{Hd}px}}.tape{{left:{Wd // 2 - 110}px}}"
+            f".txt{{left:112px;top:150px;width:{Wd - 224}px}}h1{{font-size:80px;margin-bottom:8px}}p{{font-size:{fs}px;line-height:{lh}}}.paw{{opacity:.36}}")
+    ps = "".join(f'<p>{ln.replace("[[", "<mark>").replace("]]", "</mark>")}</p>' for ln in lines)
+    return (f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><title>{title}</title><style>{css}</style></head><body>\n'
+            f'<svg width="0" height="0" style="position:absolute"><filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="{seed}"/>'
+            f'<feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>\n'
+            f'<div class="wrap" style="transform:rotate({rot}deg)">\n'
+            f'<svg class="shape" width="{Wd}" height="{Hd}" viewBox="0 0 {Wd} {Hd}" style="filter:url(#w)"><g fill="{paper}" stroke="{INK}" stroke-width="7" stroke-linejoin="round">'
+            f'<polygon points="66,210 150,8 336,130"/><polygon points="{Wd - 66},210 {Wd - 150},8 {Wd - 336},130"/></g>'
+            f'<polygon points="125,163 167,62 260,123" fill="#F8B4C0"/><polygon points="{Wd - 125},163 {Wd - 167},62 {Wd - 260},123" fill="#F8B4C0"/>'
+            f'<rect x="30" y="104" width="{Wd - 60}" height="{Hd - 134}" rx="52" fill="{paper}" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="60" y="108" width="{Wd - 120}" height="64" fill="{paper}"/></svg>\n'
+            f'<div class="tape"></div>\n<div class="txt"><h1><span>{title}</span></h1>{ps}</div>\n'
+            + PAW.replace("STYLE", "right:58px;bottom:44px;transform:rotate(-16deg)").replace("COL", pawcol) + '\n</div>\n</body></html>\n')
+
+
 def bars(rows, note):
     mx = max(v for _, v, _ in rows)
     cols = "".join(f'<div class="c"><div class="v">{lab}</div><div class="b" style="height:{max(10, int(200 * v / mx))}px"></div><div class="y">{y}</div></div>' for y, v, lab in rows)
@@ -88,10 +109,19 @@ MEMOS = {
     "03_pepsi/memo_after": memo("その後どうなった？", [w("1999年") + "ペプシの勝ち", w("その後") + "CMは[[7億ポイント]]", w("2022年") + "Netflixの番組に"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=-1.2, seed=53,
         pawcol="#C85C7A", wid=215, big=True),
     # ---------------- #4 くら寿司（12/27） ----------------
-    "04_kura/memo_kura": memo("くら寿司って？", ["・[[回転ずし]]の大手", "・5皿でくじが1回", "・当たると[[景品]]"], tape="#8FD3B6", uline="#F49AB0", rot=-1.6, seed=52, big=True),
-    "04_kura/memo_stop": memo("中止になったもの", ["・くじの[[景品]]", "・湯のみと寿司皿", "・限定メニュー"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=2.0, seed=57, pawcol="#C85C7A", big=True),
-    "04_kura/memo_loss": memo("今年の成績", [w("売上") + "[[過去最高]]", w("利益") + "約18億円（[[半分]]）", w("中止の損") + "[[4.5億円]]"], paper="#E4F6E8", tape="#F7C948", uline="#9ED8F0", rot=-1.2, seed=63,
-        pawcol="#4FA36A", wid=250, big=True),
+    # 12/27 ユーザー指定：大きく・くわしく（memo_big）。中身は news_04_kura.py の頭の「事実」と同じ
+    "04_kura/memo_collab": memo_big("ちいかわコラボの中身", [w("期間") + "8月21日〜[[9月30日]]の予定", w("くじ") + "5皿で1回。景品は[[全21種]]", w("景品") + "フィギュア・缶バッジなど",
+                                                  w("おまけ") + "3000円ごとに 湯のみや寿司皿", w("ほかに") + "限定メニューも"], tape="#8FD3B6", uline="#F49AB0", rot=-1.0, seed=52, wid=190),
+    "04_kura/memo_stop": memo_big("中止になったもの", ["・くじの景品（[[全21種]]）", "・湯のみのプレゼント", "・寿司皿のプレゼント", "・限定メニュー", "・のこり[[25日ぶん]]の予定"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A",
+                                  rot=1.2, seed=57, pawcol="#C85C7A", fs=66, lh=1.42),
+    "04_kura/memo_bad": memo_big("中止の悪影響", ["・景品と食材が[[廃棄]]に", "・[[25日ぶん]]の売るチャンスが消えた", "・お客さんから[[批判]]", "・おわびで2日間 [[10%引き]]", "・損失は [[4億5400万円]]"], paper="#FFD9D2", tape="#F7C948",
+                                 uline="#FF9E8A", rot=-1.4, seed=59, pawcol="#C0392B", fs=66, lh=1.42),
+    "04_kura/memo_year": memo_big("今年の成績", [w("売上") + "2587億9300万円 [[過去最高]]", w("営業利益") + "40億6200万円（25.6%減）", w("純利益") + "18億1900万円（[[49.6%減]]）", w("会社の予想") + "純利益30億円 → とどかず",
+                                             w("お客さんの数") + "4.3%減（前からある店）"], paper="#E4F6E8", tape="#F7C948", uline="#9ED8F0", rot=-1.0, seed=63, pawcol="#4FA36A", wid=330, fs=60),
+    "04_kura/memo_why": memo_big("利益がへった理由", ["・魚の[[仕入れ値]]が上がった", "・[[人件費]]が上がった", "・コラボ中止の損 [[4億5400万円]]", "・コラボで売るチャンスも消えた"], paper="#FFF3B0", tape="#8AB8F0", uline="#F49AB0",
+                                 rot=1.4, seed=65, fs=76),
+    "04_kura/memo_next": memo_big("来年の予想", [w("純利益") + "[[5億円]]（73%減）", w("売上") + "2630億円（1.6%増）", w("理由①") + "マグロなど魚の値上がり", w("理由②") + "人件費の値上がり",
+                                             w("理由③") + "食料品の[[消費税減税]]で外食がへる"], paper="#E3F0FF", tape="#F49AB0", uline="#FFD27A", rot=-1.2, seed=67, pawcol="#3B6FB6", wid=200, fs=60),
     # ---------------- #5 マクドナルドの60秒（12/27） ----------------
     "05_mac60/memo_mac": memo("そのころのマクドナルド", ["・バーガーの[[最大手]]", "・売りは[[早さ]]", "・売上が9年ぶりに減"], paper="#FFF3B0", tape="#F49AB0", uline="#9ED8F0", rot=1.6, seed=71, big=True),
     "05_mac60/memo_result": memo("1月の成績", [w("売上") + "[[17%]]減", w("お客さん") + "8.1%減", w("1人のお金") + "9.7%減"], paper="#FFE3EA", tape="#8FD3B6", uline="#FFD27A", rot=-2.0, seed=77,
@@ -109,7 +139,8 @@ MEMOS = {
 JS = '''const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1040,height:760},deviceScaleFactor:1});
 for(const d of process.argv.slice(2)){await p.goto('file://'+d+'.html');await p.evaluate(()=>document.fonts.ready);
-const r=await p.evaluate(()=>{const q=document.querySelector('.txt').getBoundingClientRect();return [...document.querySelectorAll('.txt p,.txt h1 span,.bars')].filter(e=>{const g=document.createRange();g.selectNodeContents(e);const x=g.getBoundingClientRect();return x.right>q.right+8||x.bottom>700}).map(e=>e.textContent.slice(0,14))});
+const sz=await p.evaluate(()=>[document.body.offsetWidth,document.body.offsetHeight]);await p.setViewportSize({width:sz[0],height:sz[1]});
+const r=await p.evaluate(()=>{const q=document.querySelector('.txt').getBoundingClientRect();return [...document.querySelectorAll('.txt p,.txt h1 span,.bars')].filter(e=>{const g=document.createRange();g.selectNodeContents(e);const x=g.getBoundingClientRect();return x.right>q.right+8||x.bottom>document.body.offsetHeight-60}).map(e=>e.textContent.slice(0,14))});
 console.log(d.split('/').slice(-1)[0],JSON.stringify(r));await p.screenshot({path:d+'.png',omitBackground:true});}
 await b.close()})();'''
 

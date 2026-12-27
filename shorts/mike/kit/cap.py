@@ -8,6 +8,13 @@ import numpy as np, cv2, math, functools
 
 cv2.setNumThreads(1)
 Y, R, G, K, F = "#FFD93B", "#FF4A3D", "#4AF397", "#0b0c11", "#ffffff"
+# Where the Shorts app leaves room, measured on an iPhone screenshot (1080x1920 film pixels):
+# above 215 the back and search buttons, below 1600 the channel name and Subscribe,
+# right of 920 the like and share column from 1020 down, and about 48 px cropped off each side.
+TOP, LOW, RIGHT = 225, 1590, 912
+LINE, WIDE = 0.75, 710  # caption centre as a share of the height, widest caption
+
+
 class C:
     """Per-episode configuration."""
     phrases, red, yel, caps, tags, height = [], "", "", [], {}, {}
@@ -84,26 +91,26 @@ def captions(frame, t, n, u):
                 d.line([(x + int(r * a), y + int(r * b)) for a, b in path], fill=cc, width=int(r * sw), joint="curve")
 
     if n in C.opening:
-        txt(C.title[0], 157, 104, stroke=12)
-        txt(C.title[1], 276, 128, R, 13)
+        txt(C.title[0], 278, 100, stroke=12, width=880)
+        txt(C.title[1], 390, 122, R, 13, 880)
     if n in C.tags:
         bad, s = C.tags[n]
-        f = fitted(s, 59, 868)
+        f = fitted(s, 59, 740)
         w = f.getlength(s) / 2 + 74
         x = 540 + C.shift.get(n, 0)
-        d.rounded_rectangle((x - w, 93, x + w, 216), 35, fill=(7, 10, 15, 231), outline=(255, 255, 255, 151), width=3)
-        mark(x + 61 - w, 155, bad, 30)
-        txt(s, 151, 59, F, 0, 868, x + 46)
+        d.rounded_rectangle((x - w, 230, x + w, 349), 35, fill=(7, 10, 15, 231), outline=(255, 255, 255, 151), width=3)
+        mark(x + 61 - w, 290, bad, 30)
+        txt(s, 286, 59, F, 0, 740, x + 46)
     C.extra(n, t, u, Pen(d, txt, mark))
     for at, y in C.stamps:
         q = (t - at) / 0.5
         if 0 <= q < 1 and SHOTS[n][0] <= at + 1e-6:  # never spill over a cut
             mark(540, int(1920 * y), 1, int(225 * (1 + 0.45 * max(0, 1 - q * 5) - 0.06 * q)))
-    y = C.height.get(n, 0.862)
+    y = C.height.get(n, LINE)
     for start, end, s, c in reversed(C.caps):
         if start <= t or start == C.caps[0][0]:
             if t < end + 0.157:
-                txt(s, int(1920 * y), int(114 + 6 * max(0, 1 - (t - start) * 8)), c, 13, 962)
+                txt(s, int(1920 * y), int(114 + 6 * max(0, 1 - (t - start) * 8)), c, 13, WIDE)
             break
     over = cv2.resize(np.asarray(canvas), (frame.shape[1], frame.shape[0]), interpolation=cv2.INTER_AREA)
     return np.asarray(Image.alpha_composite(Image.fromarray(frame).convert("RGBA"), Image.fromarray(over)).convert("RGB"))

@@ -14,9 +14,9 @@ def extra(n, t, u, p):
             p.txt("can be live", 442, 66, F, 10, 900)
     if n == "legs":
         if t >= when(2, "up") - 0.05:
-            p.txt("UP", 1010, 100, Y, 13, 300, 170)
+            p.txt("UP", 930, 100, Y, 13, 300, 170)
         if t >= when(2, "down") - 0.05:
-            p.txt("DOWN", 1010, 92, Y, 13, 400, 856)
+            p.txt("DOWN", 930, 92, Y, 13, 400, 856)
     if n == "tires" and u > 0.05:
         if t < when(7, "metal") - 0.05:
             p.txt("TIRES?", 300, 116, F, 14, 700, 470)
@@ -28,8 +28,8 @@ def extra(n, t, u, p):
     if n == "back" and t >= when(8, "back on") - 0.05:
         p.txt("LIVE AGAIN", 300, 124, R, 15, 960)
     if n == "ruler":
-        p.txt("at least 35 ft", 300, 100, G, 13, 900)
-        p.txt("(about 11 m)", 392, 56, F, 9, 900)
+        p.txt("at least 35 ft", 430, 100, G, 13, 900)
+        p.txt("(about 11 m)", 520, 56, F, 9, 900)
 
 
 STUDIO = set("rings legs circuit run flamingo tires shell both porch react chase catch hug crew".split())
@@ -78,7 +78,7 @@ Another day,|another disaster.|And Mike always|comes home.""",
         "touch": (1, "TOUCHING SOMEONE WHO'S DOWN"),
         "crew": (0, "WAIT FOR THE POWER COMPANY"),
     },
-    height={"catch": 0.72, "hug": 0.899, "porch": 0.86},
+    height={"catch": 0.72},
     extra=extra,
     grade=grade,
 )

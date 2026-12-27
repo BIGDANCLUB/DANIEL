@@ -11,24 +11,24 @@ def extra(n, t, u, p):
     if n == "comoros":
         a, b = when(9, "one hundred"), when(9, "died")
         if t >= when(9, "nineteen") - 0.05:
-            p.txt("Comoros, 1996", 170, 76, F, 11, 900)
+            p.txt("Comoros, 1996", 268, 76, F, 11, 860)
         if t >= a:
             k = min(1, max(0, (t - a) / (b - a)))
-            p.txt(f"{max(1, round(125 * k))} of 175 died", 274, 104, R, 13, 960)
+            p.txt(f"{max(1, round(125 * k))} of 175 died", 370, 100, R, 13, 860)
     if n == "vests":
-        p.txt("vests inflated inside", 176, 76, Y, 11, 960)
-        p.txt("(according to reports)", 256, 44, F, 7, 900)
+        p.txt("vests inflated inside", 280, 76, Y, 11, 860)
+        p.txt("(according to reports)", 358, 44, F, 7, 900)
     if n == "under":
         if t >= when(2, "way") - 0.05:
             p.txt("WAY OUT", 300, 104, G, 13, 620, 730)
     if n == "air":
-        p.txt("OUT OF AIR", 230, 112, R, 13)
+        p.txt("OUT OF AIR", 290, 112, R, 13)
     if n == "hips" and t >= when(8, "bone") - 0.08:
-        p.txt("HIP BONE", 1400, 104, G, 13)
+        p.txt("HIP BONE", 1290, 92, G, 13)
     if n == "cold":
         a, b = when(11, "cold"), when(11, "minutes") + 0.2
         k = min(1, max(0, (t - a) / (b - a)))
-        p.txt(f"{round(10 * k)} MIN", 220, 150, F if k < 1 else R, 15)
+        p.txt(f"{round(10 * k)} MIN", 276, 112, F if k < 1 else R, 15)
 
 
 def grade(a, n, t, u):
@@ -73,7 +73,7 @@ Another day,|another disaster.|And Mike always|comes home.""",
         "sill": (0, "OUTSIDE FIRST, THEN INFLATE"),
         **dict.fromkeys(("raft", "boats"), (0, "STAY WITH THE GROUP")),
     },
-    height={"hero": 0.885, "sill": 0.89, "catch": 0.72, "hug": 0.899, "porch": 0.86},
+    height={"catch": 0.72},
     extra=extra,
     grade=grade,
 )

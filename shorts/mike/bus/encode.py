@@ -39,7 +39,7 @@ def check(path, keys, inspect=None):
         v.release()
 
 
-def encode(n, keys, folder, path, labels=True, review=None, inspect=None):
+def encode(n, keys, folder, path, labels=True, review=None, inspect=None, crf="14"):
     pending = path.with_suffix(".partial.mp4")
     cmd = [
         "ffmpeg",
@@ -67,7 +67,7 @@ def encode(n, keys, folder, path, labels=True, review=None, inspect=None):
         "-preset",
         "fast",
         "-crf",
-        "14",
+        crf,
         "-video_track_timescale",
         "24000",
         "-movflags",

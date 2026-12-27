@@ -1032,7 +1032,18 @@ for f_, names in (
         SCENE[k_] = f_
 
 
+from reframe import reframed
+
+# Room for the Shorts app's buttons: see cap.py
+FRAME = {"ahead": (0.82, 75), "hips": (0.95, -25), "unbelt": (0.95, -25), "seats": (0.95, -25)}
+
+
 def build(n):
+    go = compose(n)
+    return reframed(go, *FRAME[n]) if n in FRAME else go
+
+
+def compose(n):
     """New explanatory shots live in xscenes, which builds on this file."""
     import xscenes
 

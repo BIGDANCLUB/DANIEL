@@ -1,10 +1,11 @@
-"""Final frames and cuts. produce.py shoot I/K | produce.py join   (safe to restart)"""
+"""Final frames and cuts. produce.py shoot I/K | label I/K | join   (safe to restart)"""
 
 from script import *
 import math, os, shutil, subprocess
 
 FPS = 24
-P = W / "production"
+P = W / "production"  # captioned cuts
+CLEAN = W / "clean"  # the same cuts without any lettering: keep these
 KEYS = {n: range(math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6)) for n, (a, b) in SHOTS.items()}
 KEYS["end"] = None
 KEYS.pop("end")
@@ -17,19 +18,26 @@ def shoot(i, k):
 
     plates.build = build
     P.mkdir(exist_ok=True)
+    CLEAN.mkdir(exist_ok=True)
     names = [n for n in SHOTS if n not in closing.NAMES]
     for n in names[i::k] + list(closing.NAMES)[i::k]:  # shared ending last
         if n in closing.NAMES:
             closing.adopt(KEYS, P)
-        cut = P / f"{n}.mp4"
+        cut = CLEAN / f"{n}.mp4"
         if cut.exists():
             continue
         plates.draw(n, KEYS[n], P / n)
-        encode(n, KEYS[n], P / n, cut)
+        encode(n, KEYS[n], P / n, cut, labels=False, crf="9")
         print("CUT", n, flush=True)
-        # Finished cuts are lossless enough to keep; raw frames go only when space runs short.
-        if shutil.disk_usage(P).free < 1.6e9:
-            shutil.rmtree(P / n)
+        shutil.rmtree(P / n)  # the clean cut is the master now
+
+
+def label(i, k):
+    from label import letter
+
+    P.mkdir(exist_ok=True)
+    for n in list(SHOTS)[i::k]:
+        letter(n, KEYS[n], CLEAN / f"{n}.mp4", P / f"{n}.mp4")
 
 
 def join():
@@ -49,5 +57,7 @@ def join():
 if __name__ == "__main__":
     if sys.argv[1] == "shoot":
         shoot(*map(int, sys.argv[2].split("/")))
+    elif sys.argv[1] == "label":
+        label(*map(int, sys.argv[2].split("/")))
     else:
         join()

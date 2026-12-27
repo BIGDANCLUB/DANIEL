@@ -259,7 +259,7 @@ function setPins(pins, cam) {
 const MCOL = { kanagawa: '#ffd400', hiroshima: '#ff3b30', akita: '#2f8fe0' };
 function setMap(m) {
   const el = $('jmap'), on = !!m && m.k > .002; el.style.display = on ? 'block' : 'none'; if (!on) return;
-  if (!el.firstChild) { const S = JAPAN.spots; el.innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path d="${JAPAN.land}" fill="#f4efe2" stroke="#123" stroke-width="1.5"/>${Object.entries(JAPAN.pref).map(([n, d]) => `<path id="p_${n}" d="${d}" fill="${MCOL[n]}" stroke="#111" stroke-width="2.5"/>`).join('')}<g id="mL"></g><g id="mS"></g></svg><div id="mT"></div>`; }
+  if (!el.firstChild) { const S = JAPAN.spots; el.innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path d="${JAPAN.land}" fill="#f4efe2" stroke="#0b2f49" stroke-width="3" vector-effect="non-scaling-stroke"/>${Object.entries(JAPAN.pref).map(([n, d]) => `<path id="p_${n}" d="${d}" fill="${MCOL[n]}" stroke="#111" stroke-width="4" vector-effect="non-scaling-stroke"/>`).join('')}<g id="mL"></g><g id="mS"></g></svg><div id="mT"></div>`; }
   el.style.clipPath = m.k >= 1 ? 'none' : `circle(${(m.k * 1115).toFixed(1)}px at 50% 50%)`;
   const [cx, cy, h] = m.view, u = h / 1080, v = [cx - h * 8 / 9, cy - h / 2, h * 16 / 9, h]; el.querySelector('svg').setAttribute('viewBox', v.map(q => q.toFixed(3)).join(' '));
   for (const n in JAPAN.pref) $('p_' + n).style.opacity = m.hot?.[n] ?? 0;

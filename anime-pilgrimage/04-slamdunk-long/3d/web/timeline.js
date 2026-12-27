@@ -22,7 +22,7 @@ const S = (k, d = 0) => VOICE[k][0] + d, E = (k, d = 0) => VOICE[k][1] + d;
 export function buildTimeline({ regions, heightIn, only }) {
   const have = n => regions[n], P = (n, x, z, up = 0) => [x, (have(n) ? heightIn(n, x, z) : 0) + up, z], s = 'shonan', h = 'hiroshima', n = 'noshiro';
   // ---- Shonan
-  const X = P(s, 1098.2, 378.6), XE = P(s, 1100.4, 378, 2.4), XU = P(s, 1097, 378.6, 4), stn = P(s, 962, 370, 4), school = P(s, 1200, 162, 6), park = P(s, 1081, 360.6), wall = P(s, 3935, 262, 3), gym = P(s, -4149, -8800, 7), hira = P(s, -13742, -3510, 9), stad = P(s, -13490, -3763, 5);
+  const X = P(s, 1098.2, 378.6), XE = P(s, 1100.4, 378, 2.4), XU = P(s, 1097, 378.6, 4), stn = P(s, 962, 370, 4), school = P(s, 1200, 162, 6), park = P(s, 1081, 360.6), wall = P(s, 3990, 240, 2), gym = P(s, -4149, -8800, 7), hira = P(s, -13742, -3510, 9), stad = P(s, -13490, -3763, 5);
   const isl = [-915, 40, 960], bay = [-1200, 0, -600], beachA = P(s, -1950, -548), beachB = P(s, -1500, -338), surf = P(s, -1500, -205, 9), town = P(s, -40, 120, 4), cape = P(s, 3216, 960, 8), shichi = P(s, 1900, 640, 3), yui = P(s, 4500, 330, 3);
   // ---- Hiroshima, Noshiro
   const arena = P(h, 5075, 2290, 12), city = P(h, 5250, 2100, 10), castle = P(h, 5445, 1937, 8), ishida = P(h, 5139, -3437, 9), yuki = P(h, -14647, -6069, 6), sch = P(n, -88, -136, 7), nos = P(n, 300, 0, 5), museum = P(n, 383, 0, 5), sea = P(n, -2200, -500, 5);
@@ -54,7 +54,7 @@ export function buildTimeline({ regions, heightIn, only }) {
   const ja = s => `<span class="ja">${s}</span>`, lab = (k, en, j) => `${k ? `<i>${k}</i>` : ''}${en}${j ? ja(j) : ''}`;
   const scenes = [
     { a: -9, b: S('o4', .3), title: 'The real map of <em>Slam Dunk</em>' },
-    { a: S('o5', .1), b: E('o5'), title: 'Ten <em>real places</em>' },
+    { a: S('o5', .1), b: E('o5'), title: 'Ten <em>real places</em>', tag: 'MILD SPOILERS: PLACES FROM THE WHOLE STORY, NO ENDINGS' },
     { a: S('i1'), b: E('i4'), title: 'Shonan', place: 'Kanagawa, Japan' + ja('神奈川県・湘南') },
     { a: S('i5'), b: E('i7'), title: 'The story' },
     { a: S('a1'), b: E('a6'), num: 1, title: 'The Opening', place: 'Kamakura-Koko-Mae crossing' + ja('鎌倉高校前の踏切') },

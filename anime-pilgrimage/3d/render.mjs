@@ -24,7 +24,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: Object.fromEntries((process.env.VIEW || '1080x1920').split('x').map((v, i) => [['width', 'height'][i], Number(v)])), deviceScaleFactor: 1 });
 page.setDefaultTimeout(600000);                                                // a full-quality frame of a dense forest can take over 30 s
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 400)); });
 let ready = false;
@@ -46,7 +46,7 @@ if (process.argv[2] === 'model') {
   await browser.close(); server.close(); process.exit(0);
 }
 const SCALE = process.env.SCALE || '1';
-await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&size=${process.env.SIZE || '1080x1920'}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&only=${process.env.ONLY || ''}&size=${process.env.SIZE || '1080x1920'}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
 const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }

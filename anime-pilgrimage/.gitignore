@@ -25,3 +25,12 @@ channel/out/
 03-yourname/voice/lines/
 03-yourname/voice/out/
 03-yourname/voice/se/
+04-slamdunk-long/3d/*/build/
+04-slamdunk-long/3d/*/cache/
+04-slamdunk-long/3d/preview/
+04-slamdunk-long/3d/private/
+04-slamdunk-long/3d/stills/*.png
+04-slamdunk-long/voice/lines/
+04-slamdunk-long/voice/out/
+04-slamdunk-long/voice/se/
+04-slamdunk-long/voice/hook/

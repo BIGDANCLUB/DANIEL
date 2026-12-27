@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Real Map of Slam Dunk – 3D map</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/anton/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/inter/800.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/inter/900.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/noto-sans-jp/900.css">
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #ui { position: absolute; inset: 0; pointer-events: none; color: #fff; }
+  #shade { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.45)); }
+  .ja { font-family: 'Noto Sans JP', sans-serif; }
+
+  #top { position: absolute; left: 64px; top: 52px; }
+  #row { display: flex; align-items: center; gap: 20px; }
+  #num { font: 400 74px/1 Anton, sans-serif; color: #111; background: #ffd400; min-width: 74px; padding: 0 8px; height: 98px; display: flex; align-items: center; justify-content: center; border: 6px solid #111; border-radius: 12px; box-shadow: 0 7px 0 rgba(0,0,0,.55); }
+  #title { white-space: nowrap; font: 400 92px/1.06 Anton, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; -webkit-text-stroke: 13px #111; paint-order: stroke fill; text-shadow: 0 7px 0 rgba(0,0,0,.6); }
+  #title em { font-style: normal; color: #ffd400; }
+  #place { margin-top: 14px; font: 900 34px/1.2 Inter, sans-serif; -webkit-text-stroke: 7px #111; paint-order: stroke fill; }
+  #place .ja { font-size: 30px; margin-left: 18px; color: #ffe98a; }
+  #tag { display: inline-block; margin-top: 12px; font: 900 24px/1 Inter, sans-serif; letter-spacing: 2px; color: #111; background: #fff; border: 4px solid #111; border-radius: 8px; padding: 8px 14px 7px; }
+
+  #sub { position: absolute; left: 160px; right: 160px; bottom: 62px; text-align: center; font: 900 50px/1.2 Inter, sans-serif; -webkit-text-stroke: 10px #111; paint-order: stroke fill; text-shadow: 0 5px 0 rgba(0,0,0,.55); }
+  #sub b { color: #ffd400; font-weight: 900; }
+  #credit { position: absolute; left: 64px; bottom: 20px; font: 800 17px/1 Inter, sans-serif; letter-spacing: .5px; -webkit-text-stroke: 4px rgba(0,0,0,.75); paint-order: stroke fill; opacity: .9; }
+
+  #dots { position: absolute; right: 60px; top: 56px; display: flex; align-items: center; gap: 11px; opacity: 0; }
+  #dots i { width: 15px; height: 15px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid #111; font: 400 30px/1 Anton, sans-serif; }
+  #dots i.done { background: #ffd400; }
+  #dots i.now { width: 46px; height: 46px; background: #ff3b30; color: #fff; display: flex; align-items: center; justify-content: center; }
+
+  #fact { position: absolute; right: 60px; top: 150px; max-width: 520px; display: none; background: #fff; color: #111; border: 6px solid #111; border-left: 20px solid #ffd400; border-radius: 12px; padding: 18px 28px 20px 26px; box-shadow: 0 9px 0 rgba(0,0,0,.5); }
+  #fact b { display: block; font: 400 84px/1.04 Anton, sans-serif; letter-spacing: 1px; white-space: nowrap; }
+  #fact span { display: block; margin-top: 6px; font: 900 28px/1.22 Inter, sans-serif; color: #333; }
+
+  .card { position: absolute; box-sizing: border-box; border: 9px solid #fff; outline: 5px solid #111; background: #111; box-shadow: 0 16px 34px rgba(0,0,0,.5); overflow: hidden; }
+  .card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card .lb { position: absolute; left: 0; top: 0; font: 400 38px/1 Anton, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #111; background: #ffd400; padding: 10px 18px 10px 15px; border-right: 5px solid #111; border-bottom: 5px solid #111; }
+  .card .cr { position: absolute; right: 0; bottom: 0; font: 800 16px/1 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.72); padding: 6px 9px; }
+
+  #stamp { position: absolute; left: 1420px; top: 330px; display: none; white-space: nowrap; font: 400 200px/1 Anton, sans-serif; letter-spacing: 8px; padding: 14px 50px 22px; border: 16px solid #111; border-radius: 26px; box-shadow: 0 14px 0 rgba(0,0,0,.5); }
+  #stamp.yes { background: #ffd400; color: #111; } #stamp.no { background: #ff3b30; color: #fff; }
+
+  #jmap { position: absolute; inset: 0; display: none; background: #0f5a8c; }
+  #jmap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ml { position: absolute; white-space: nowrap; font: 400 58px/1 Anton, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #111; background: #ffd400; border: 6px solid #111; border-radius: 12px; padding: 9px 20px 11px; }
+  .ml .ja { font-weight: 900; font-size: 30px; margin-left: 14px; letter-spacing: 0; vertical-align: 6px; }
+  .mn { position: absolute; right: 90px; top: 150px; font: 400 120px/1 Anton, sans-serif; letter-spacing: 2px; -webkit-text-stroke: 14px #111; paint-order: stroke fill; }
+
+  .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+  .pin .lab { font: 900 32px/1.1 Inter, sans-serif; color: #111; background: #fff; border: 5px solid #111; border-radius: 11px; padding: 8px 15px; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.5); }
+  .pin .lab i { font-style: normal; font-family: Anton, sans-serif; font-weight: 400; background: #ffd400; display: inline-block; margin: -4px 10px -4px -10px; padding: 4px 12px; border-right: 4px solid #111; border-radius: 6px 0 0 6px; }
+  .pin .lab .ja { font-size: 24px; margin-left: 10px; color: #444; }
+  .pin .stem { width: 7px; background: #111; border-left: 2px solid #fff; border-right: 2px solid #fff; }
+  .pin .dot { width: 22px; height: 22px; border-radius: 50%; background: #ffd400; border: 5px solid #111; margin-top: -4px; }
+  .pin.down { flex-direction: column-reverse; transform: translate(-50%, 0); } .pin.down .dot { margin-top: 0; margin-bottom: -4px; }
+  .pin.small .lab { font-size: 25px; padding: 5px 11px; border-width: 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <div id="ui">
+    <div id="shade"></div>
+    <div id="pins"></div>
+    <div id="cards"></div>
+    <div id="jmap"></div>
+    <div id="fact"></div>
+    <div id="dots"></div>
+    <div id="top"><div id="row"><div id="num"></div><div id="title"></div></div><div id="place"></div><div id="tag"></div></div>
+    <div id="credit"></div>
+    <div id="stamp"></div>
+    <div id="sub"></div>
+  </div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+// Timeline for "The Real Map of Slam Dunk" (16:9). Every picture hangs on a spoken line: S(key) is where line "key" starts, E(key) where it ends.
+// The film is a row of takes (hard cuts between them, each one smooth move); the jumps between regions hide behind the full map of Japan.
+// Local coordinates: x = east, z = south (metres from the region's origin), heading 0 = looking north, 90 = east.
+import { CAPTIONS, DURATION, VOICE, HIT } from './voice.js';
+
+const CREDIT = 'UNOFFICIAL FAN MAP  ·  DATA: GSI JAPAN, KANAGAWA PREFECTURE (AIRBORNE SURVEY)';
+function pchip(ts, vs) {                          // monotone cubic: smooth, no overshoot
+  const n = ts.length, d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d.push((vs[i + 1] - vs[i]) / (ts[i + 1] - ts[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];              // no easing at the two ends: the film starts and ends at full speed
+  for (let i = 1; i < n - 1; i++) if (d[i - 1] * d[i] > 0) { const w1 = 2 * (ts[i + 1] - ts[i]) + (ts[i] - ts[i - 1]), w2 = (ts[i + 1] - ts[i]) + 2 * (ts[i] - ts[i - 1]); m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]); }
+  return t => {
+    if (t <= ts[0]) return vs[0]; if (t >= ts[n - 1]) return vs[n - 1];
+    let i = 0; while (t > ts[i + 1]) i++;
+    const h = ts[i + 1] - ts[i], s = (t - ts[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * vs[i] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * vs[i + 1] + (s3 - s2) * h * m[i + 1];
+  };
+}
+const clamp = x => Math.max(0, Math.min(1, x)), fade = (t, a, b, w = .3) => Math.max(0, Math.min(1, (t - a) / w, (b - t) / w)), io = x => { x = clamp(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
+const S = (k, d = 0) => VOICE[k][0] + d, E = (k, d = 0) => VOICE[k][1] + d;
+
+export function buildTimeline({ regions, heightIn, only }) {
+  const have = n => regions[n], P = (n, x, z, up = 0) => [x, (have(n) ? heightIn(n, x, z) : 0) + up, z], s = 'shonan', h = 'hiroshima', n = 'noshiro';
+  // ---- Shonan
+  const X = P(s, 1098.2, 378.6), XE = P(s, 1100.4, 378, 2.4), XU = P(s, 1097, 378.6, 4), stn = P(s, 962, 370, 4), school = P(s, 1200, 162, 6), park = P(s, 1081, 360.6), wall = P(s, 3935, 262, 3), gym = P(s, -4149, -8800, 7), hira = P(s, -13742, -3510, 9), stad = P(s, -13490, -3763, 5);
+  const isl = [-915, 40, 960], bay = [-1200, 0, -600], beachA = P(s, -1950, -548), beachB = P(s, -1500, -338), surf = P(s, -1500, -300, 5), town = P(s, -40, 120, 4), cape = P(s, 3216, 960, 8), shichi = P(s, 1900, 640, 3), yui = P(s, 4500, 330, 3);
+  // ---- Hiroshima, Noshiro
+  const arena = P(h, 5075, 2290, 12), city = P(h, 5250, 2100, 10), castle = P(h, 5445, 1937, 8), ishida = P(h, 5139, -3437, 9), yuki = P(h, -14647, -6069, 6), sch = P(n, -88, -136, 7), nos = P(n, 300, 0, 5), museum = P(n, 383, 0, 5), sea = P(n, -2200, -500, 5);
+  // ---- takes: [film start, region, keys [film second, target, heading, pitch, distance, fov]]
+  const T = [
+    [0, s, [[0, XE, 200, -4, 13.4, 40], [S('o2'), XE, 203, -4, 10.4, 40]]],
+    [S('o2', -.08), s, [[S('o2', -.08), gym, 330, 21, 330, 36], [S('o3'), gym, 306, 16, 235, 36]]],
+    [S('o3', -.08), s, [[S('o3', -.08), beachB, 262, 13, 620, 36], [S('o4', .5), beachB, 274, 9, 430, 36]]],
+    [S('o5', -.7), s, [[S('o5', -.7), bay, 320, 36, 15000, 36], [S('o5', 1.8), P(s, -700, 200), 302, 30, 9200, 36], [E('o5', .2), isl, 292, 17, 3600, 36]]],
+    [E('o5', .2), s, [[E('o5', .2), [-600, 20, 200], 18, 19, 5200, 36], [E('i1', .1), [-500, 20, 0], 346, 24, 6600, 36], [S('i2', 2.2), isl, 322, 19, 1900, 36], [E('i2'), isl, 292, 13, 1250, 36], [S('i3', 1.6), surf, 272, 6, 620, 34], [E('i3', .3), surf, 270, 5, 520, 30], [S('i4', 3), beachB, 236, 14, 760, 38], [E('i4', -2.4), [-900, 10, -100], 128, 17, 1500, 38], [E('i4', .2), town, 106, 14, 420, 38]]],
+    [S('i5', -.12), s, [[S('i5', -.12), [-420, 8, 330], 84, 16, 1500, 38], [E('i5'), [700, 8, 430], 70, 13, 1350, 38], [E('i6'), [2300, 8, 620], 62, 14, 1500, 38], [E('i7', -2.4), [2900, 0, 300], 20, 26, 3600, 38], [E('i7', .2), [1500, 0, 300], 2, 34, 4200, 38]]],
+    [E('i7', .2), s, [[E('i7', .2), [1500, 0, 300], 2, 34, 4200, 38], [S('a1', 1.7), XU, 96, 32, 380, 38], [E('a1', -.1), XU, 184, 29, 100, 40], [S('a2', .7), XE, 198, 11, 25, 42], [S('a2', 1.7), XE, 197, -3.5, 13.6, 42], [E('a2', .1), XE, 203, -3, 11.6, 42], [S('a3', 1.8), XE, 199, 13, 27, 42], [S('a3', 3.6), XU, 199, 27, 84, 40], [E('a3', .1), XU, 214, 31, 150, 38], [S('a4', 3.4), XU, 290, 28, 190, 38], [E('a4'), X, 372, 32, 360, 38], [E('a5', -3), X, 398, 38, 520, 38], [E('a5', .1), X, 412, 33, 330, 38], [S('a6', 2), XU, 424, 21, 110, 38], [E('a6', -1.8), park, 398, 30, 95, 38], [E('a6', .2), park, 384, 34, 150, 38]]],
+    [E('a6', .2), s, [[E('a6', .2), stn, 78, 26, 260, 38], [E('b1'), stn, 62, 15, 135, 38], [E('b2', -3), stn, 112, 13, 105, 38], [E('b2', .1), stn, 98, 12, 112, 38], [E('b3', .1), stn, 56, 24, 260, 38], [S('b4', 2.4), school, 352, 27, 330, 38], [E('b4'), school, 374, 24, 260, 38], [S('b5', 4), school, 420, 27, 290, 38], [E('b5', -1), school, 462, 23, 330, 38], [E('b6', .2), school, 480, 28, 420, 38]]],
+    [E('b6', .2), s, [[E('b6', .2), P(s, 1130, 378, 3), 70, 20, 190, 38], [E('d1', .1), P(s, 1480, 470, 3), 84, 13, 150, 38]]],
+    [E('d1', .1), s, [[E('d1', .1), P(s, 176, 101, 2), 309, 15, 62, 42], [E('d2', .1), P(s, 246, 156, 2), 306, 19, 68, 42]]],
+    [E('d2', .1), s, [[E('d2', .1), shichi, 74, 13, 900, 40], [S('d3', 2.6), P(s, 2700, 850, 5), 82, 14, 1000, 40], [E('d3', -1.2), cape, 48, 17, 900, 40], [S('d4', .8), wall, 22, 16, 560, 38], [E('d4', -3), wall, 38, 11, 300, 38], [E('d4'), P(s, 3990, 190, 4), 52, 11, 330, 38], [E('d5', -1), yui, 66, 12, 1000, 38], [E('d5', .2), yui, 50, 20, 2000, 38]]],
+    [E('d5', .2), s, [[E('d5', .2), [1200, 10, -600], 318, 30, 5200, 38], [S('e1', 2.6), [-2200, 20, -5200], 322, 31, 3600, 38], [S('e2', .5), gym, 334, 25, 520, 38], [E('e2'), gym, 290, 17, 260, 38], [E('e3', .1), gym, 246, 13, 215, 38], [E('e4', .1), gym, 170, 21, 270, 38], [E('e5', .2), gym, 116, 27, 480, 38]]],
+    [E('e5', .2), s, [[E('e5', .2), [-5200, 20, -8200], 238, 27, 3600, 38], [E('g1', -2.6), [-10200, 10, -4900], 254, 27, 4200, 38], [S('g2', .7), hira, 262, 23, 620, 38], [E('g2'), hira, 292, 19, 330, 38], [S('g3', 5), hira, 330, 24, 300, 38], [E('g3', .1), hira, 384, 19, 290, 38], [S('g4', 4), stad, 408, 24, 420, 38], [E('g4', .1), stad, 452, 28, 640, 38], [E('g5', .6), [-14500, 0, -3500], 268, 34, 9000, 38]]],
+    [S('h2', -.5), h, [[S('h2', -.5), city, 28, 38, 8200, 38], [E('h2'), city, 14, 28, 2100, 38], [S('h3', 2.2), arena, 8, 29, 520, 38], [E('h3', -3), arena, 42, 24, 300, 38], [E('h3', .1), arena, 78, 20, 260, 38], [S('h4', 2.6), P(h, 5250, 2110, 8), 62, 24, 640, 38], [E('h4', -3), castle, 28, 27, 620, 38], [E('h4', .2), castle, 8, 33, 1300, 38]]],
+    [E('h4', .2), h, [[E('h4', .2), city, 356, 31, 2600, 38], [E('k1', .1), P(h, 5200, -900, 20), 354, 25, 3000, 38], [S('k2', 1.8), ishida, 344, 24, 420, 38], [E('k2', .1), ishida, 318, 20, 230, 38], [E('k3', .1), ishida, 230, 20, 215, 38], [S('k4', 5), ishida, 160, 25, 240, 38], [E('k4', .1), ishida, 100, 20, 300, 38], [E('k5', .2), ishida, 72, 27, 620, 38]]],
+    [E('k5', .2), h, [[E('k5', .2), P(h, 2000, -3800, 60), 268, 30, 6200, 38], [E('l1', -3.2), P(h, -9500, -5300, 120), 266, 27, 5200, 38], [E('l1', .2), yuki, 276, 25, 900, 38], [E('l2', .1), yuki, 312, 19, 420, 38], [S('l3', 5), yuki, 356, 17, 380, 38], [E('l3', .5), yuki, 398, 25, 900, 38]]],
+    [S('n2', -1), n, [[S('n2', -1), nos, 58, 40, 9000, 38], [E('n2', .1), nos, 40, 26, 2600, 38], [S('n3', 1.2), sch, 22, 24, 480, 38], [E('n3', .1), sch, -34, 20, 250, 38], [S('n4', 4.6), sch, -60, 27, 520, 38], [S('n4', 7), museum, -28, 26, 420, 38], [E('n4', .1), museum, 20, 22, 330, 38], [S('n5', 4), P(n, -100, -100, 6), 262, 21, 620, 38], [E('n5', .5), sea, 282, 21, 4600, 38]]],
+    [S('p2', -.7), s, [[S('p2', -.7), bay, 306, 32, 9800, 38], [S('p2', 1.6), beachA, 150, 18, 1300, 38], [E('p2', .1), beachA, 136, 12, 760, 38], [E('p3', .1), beachB, 158, 10, 640, 38]]],
+    [E('p3', .1), s, [[E('p3', .1), surf, 262, 7, 640, 36], [E('p4', .2), surf, 274, 5, 460, 32]]],
+    [E('p4', .2), s, [[E('p4', .2), [-4300, 0, -1500], 352, 50, 22500, 38], [E('q2', .1), [-4300, 0, -1700], 344, 52, 21000, 38], [S('q3', 1.4), XU, 384, 36, 900, 38], [E('q3', .1), XU, 300, 30, 300, 38], [S('q4', 2.6), XU, 214, 29, 130, 38], [E('q4', -1.4), XU, 199, 24, 56, 40], [E('q4', -.2), XE, 199, 7, 20, 41], [E('q4', .5), XE, 199, -4, 14.4, 40], [DURATION, XE, 200, -4, 13.4, 40]]],
+  ].map(([t0, region, K]) => { const ts = K.map(k => k[0]), c = f => pchip(ts, K.map(f)); return { t0, region, f: { x: c(k => k[1][0]), y: c(k => k[1][1]), z: c(k => k[1][2]), heading: c(k => k[2]), pitch: c(k => k[3]), ld: c(k => Math.log(k[4])), fov: c(k => k[5]) } }; });
+  const takeAt = t => { let i = T.length - 1; while (i && t < T[i].t0) i--; return T[i]; };
+
+  const ja = s => `<span class="ja">${s}</span>`, lab = (k, en, j) => `${k ? `<i>${k}</i>` : ''}${en}${j ? ja(j) : ''}`;
+  const scenes = [
+    { a: -9, b: S('o4', .3), title: 'The real map of <em>Slam Dunk</em>' },
+    { a: S('o5', .1), b: E('o5'), title: 'Ten <em>real places</em>' },
+    { a: S('i1'), b: E('i4'), title: 'Shonan', place: 'Kanagawa, Japan' + ja('神奈川県・湘南') },
+    { a: S('i5'), b: E('i7'), title: 'The story' },
+    { a: S('a1'), b: E('a6'), num: 1, title: 'The Opening', place: 'Kamakura-Koko-Mae crossing' + ja('鎌倉高校前の踏切') },
+    { a: S('b1'), b: E('b3'), num: 2, title: 'The Station', place: 'Kamakura-Koko-Mae Station' + ja('鎌倉高校前駅') },
+    { a: S('b4'), b: E('b6'), num: 2, title: 'Ryonan High', place: 'Kamakura High School' + ja('鎌倉高校'), tag: 'FANS SAY' },
+    { a: S('d1'), b: E('d2'), title: 'The little train', place: 'Enoden line' + ja('江ノ電') },
+    { a: S('d3', 3), b: E('d5'), num: 3, title: 'The Cover', place: 'Sakanoshita sea wall' + ja('坂ノ下の堤防'), tag: 'REPORTED SPOT' },
+    { a: S('e2', -.3), b: E('e5'), num: 4, title: 'The Tournament', place: 'Akibadai Gymnasium' + ja('秋葉台文化体育館'), tag: 'REPORTED MODEL' },
+    { a: S('g2', -.3), b: E('g4'), num: 5, title: 'The Final League', place: 'Hiratsuka General Gymnasium' + ja('平塚総合体育館'), tag: 'REPORTED SETTING' },
+    { a: S('h2'), b: S('h3', -.2), title: 'The Inter-High', place: 'Hiroshima' + ja('広島') },
+    { a: S('h3'), b: E('h4'), num: 6, title: 'Opening Ceremony', place: 'Hiroshima Green Arena' + ja('広島グリーンアリーナ') },
+    { a: S('k2', -.2), b: E('k5'), num: 7, title: 'Shohoku vs Sannoh', place: 'Ishida Memorial Gymnasium' + ja('石田記念体育館') },
+    { a: S('l1', 3.6), b: E('l3'), num: 8, title: 'The Team Inn', place: 'Yuki Onsen, Hiroshima' + ja('湯来温泉'), tag: 'SAID TO BE THE MODEL' },
+    { a: S('n2'), b: E('n5'), num: 9, title: 'The Champions', place: 'Noshiro, Akita' + ja('秋田県能代市'), tag: 'REPORTED MODEL' },
+    { a: S('p2', -.2), b: E('p4'), num: 10, title: 'The Final Chapter', place: 'Kugenuma Beach' + ja('鵠沼海岸'), tag: 'REPORTED SETTING' },
+    { a: S('q1'), b: E('q2'), title: 'One day in <em>Shonan</em>' },
+    { a: S('q3'), b: E('q3'), title: 'Be a good fan' },
+    { a: S('end', -.1), b: DURATION + 9, title: 'Which anime <em>next?</em>' },
+  ];
+  const facts = [
+    [S('i3', 1), E('i3'), '~70 km', 'across the bay to Mount Fuji'],
+    [E('i5', -5.2), E('i5', .1), '6.53 million', 'copies: the magazine’s record issue,<br>with Slam Dunk as its opener'],
+    [S('a5', 1.6), E('a5'), '~1,300 a day', 'average visitors in a winter count'],
+    [S('b2', .1), E('b2', -.3), 'Since 1903', 'first called Nissaka'],
+    [S('d1', 2), E('d1'), '10 km', '15 stations, running since 1902'],
+    [S('e2', 1.2), E('e2'), '1984', 'architect: Fumihiko Maki'],
+    [S('g3', 1), E('g3'), '4 teams', 'only 2 go to the Nationals'],
+    [S('k4', .2), S('k4', 7), '2022', 'the movie: The First Slam Dunk'],
+    [S('n3', 1.8), E('n3', -2.2), '58 titles', 'national basketball championships'],
+  ];
+  const pins = [
+    { a: S('i1', 1.4), b: S('i2', 1), r: s, p: [-450, 10, -120], html: lab('', 'Shonan', '湘南'), stem: 60 },
+    { a: S('i2', .3), b: E('i2'), r: s, p: [-915, 62, 1000], html: lab('', 'Enoshima', '江の島'), stem: 60 },
+    { a: S('i3', .4), b: E('i3'), r: s, p: [-69275, 3776, -5634], html: lab('', 'Mount Fuji', '富士山'), stem: 40 },
+    { a: S('a4', 3), b: E('a5'), r: s, p: [X[0], X[1] + 5, X[2]], html: lab(1, 'The crossing', '踏切'), stem: 70 },
+    { a: E('a6', -2.2), b: E('a6'), r: s, p: park, html: lab('', 'Photo corner', '撮影スポット'), stem: 80 },
+    { a: S('b1', 1.6), b: S('b2', 3), r: s, p: [962, stn[1] + 2, 370], html: lab(2, 'The station', '駅'), stem: 80 },
+    { a: S('b4', 2), b: S('b5', 5), r: s, p: [school[0], school[1] + 8, school[2]], html: lab('', 'Kamakura High School', '鎌倉高校'), stem: 70 },
+    { a: S('d3', .2), b: S('d3', 2.6), r: s, p: shichi, html: lab('', 'Shichirigahama', '七里ヶ浜'), stem: 70, small: true },
+    { a: S('d4', .2), b: E('d4', -1), r: s, p: wall, html: lab(3, 'The sea wall', '堤防'), stem: 80 },
+    { a: S('e1', .3), b: S('e1', 2.8), r: s, p: P(s, -252, -3217, 20), html: lab('', 'Fujisawa', '藤沢'), stem: 60, small: true },
+    { a: S('e2', .1), b: S('e2', 2.6), r: s, p: [gym[0], gym[1] + 20, gym[2]], html: lab(4, 'Akibadai', '秋葉台'), stem: 70 },
+    { a: S('g1', 2), b: S('g1', 4.6), r: s, p: P(s, -11300, -2200), html: lab('', 'Sagami River', '相模川'), stem: 60, small: true },
+    { a: S('g2', .2), b: S('g2', 3.4), r: s, p: [hira[0], hira[1] + 16, hira[2]], html: lab(5, 'Hiratsuka gym', '平塚総合体育館'), stem: 70 },
+    { a: S('g4', 3), b: E('g4'), r: s, p: stad, html: lab('', 'Stadium', '平塚競技場'), stem: 90, small: true },
+    { a: S('h3', 1.4), b: E('h3', -2.6), r: h, p: [5060, 32, 2288], html: lab(6, 'Green Arena', 'グリーンアリーナ'), stem: 70 },
+    { a: S('h4', 1.6), b: E('h4'), r: h, p: P(h, 5426, 1925, 24), html: lab('', 'Hiroshima Castle', '広島城'), stem: 60, small: true },
+    { a: S('k2', .4), b: E('k2'), r: h, p: [5139, 118, -3437], html: lab(7, 'Ishida gym', '石田記念体育館'), stem: 70 },
+    { a: S('l2', -.4), b: S('l2', 3), r: h, p: yuki, html: lab(8, 'Yuki Onsen', '湯来温泉'), stem: 90 },
+    { a: S('n3', .6), b: E('n3', -2), r: n, p: [-88, 25, -136], html: lab(9, 'The school gym', '旧・能代工業'), stem: 70 },
+    { a: S('n4', 6), b: E('n4'), r: n, p: museum, html: lab('', 'Basketball museum', 'バスケミュージアム'), stem: 90 },
+    { a: S('p2', .8), b: E('p2'), r: s, p: P(s, -1800, -515, 2), html: lab(10, 'Kugenuma Beach', '鵠沼海岸'), stem: 90 },
+    ...[[1, X, 'Crossing'], [2, stn, 'Station'], [3, wall, 'Sea wall'], [4, gym, 'Akibadai'], [5, hira, 'Hiratsuka'], [10, beachA, 'Kugenuma']].map(([k, p, t], i) => ({ a: S('q1', .3 + i * .22), b: E('q2'), r: s, p, html: lab(k, t), stem: [70, 40, 70, 60, 60, 70][i], small: true, down: i === 1 })),
+  ].map((p, i) => ({ ...p, id: 'p' + i }));
+  // pictures the user supplied; w and h in film pixels
+  const cards = [
+    { id: 'anime', src: '/private/anime.jpg', label: 'Anime', a: S('a2', 1.4), b: S('a3', 2.2), x: 1140, y: 470, w: 700, h: 470, tilt: 1.5 },
+    { id: 'photo', src: '/private/photo.jpg', label: 'Today', a: S('a4', .2), b: S('a4', 4.2), x: 1140, y: 440, w: 700, h: 470, tilt: -1.5 },
+    { id: 'cover', src: '/private/cover.jpg', label: '', a: S('i5', .3), b: E('i6', .1), x: 110, y: 230, w: 400, h: 596, tilt: -2 },
+    { id: 'station', src: '/private/station.jpg', label: 'Today', a: S('b2', 3.8), b: E('b3'), x: 1190, y: 420, w: 640, h: 480, tilt: 1.5 },
+    { id: 'arena', src: '/private/arena.jpg', label: 'Manga', a: S('e4', .1), b: E('e4', -1.6), x: 1150, y: 450, w: 700, h: 465, tilt: -1.5 },
+    { id: 'beach', src: '/private/beach.jpg', label: 'Manga', a: S('p3', .1), b: E('p3', -.4), x: 1130, y: 480, w: 720, h: 424, tilt: 1.5 },
+    { id: 'highfive', src: '/private/highfive.jpg', label: '', a: S('q4', 2.4), b: E('q4', .1), x: 1150, y: 430, w: 690, h: 496, tilt: -2 },
+  ];
+  // ---- the full map of Japan: view = [centre x, centre y, height]
+  const JV = [430, 330, 640], SV = [455, 318, 90], NV = [466, 185, 110], HV = [292, 343, 110], view = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), Math.exp(mix(Math.log(a[2]), Math.log(b[2]), k))];
+  function map(t) {
+    let a, b;
+    a = S('o4', -.15); b = S('o5', -.2);
+    if (t >= a && t < b + .4) { const g = w => io((t - w) / .5); return { t, k: Math.min(io((t - a) / .4), 1 - io((t - b) / .4)), view: view(SV, JV, io((t - S('o4', 1.4)) / 1.3)), hot: { kanagawa: 1, hiroshima: g(S('o4', 4.6)), akita: g(S('o4', 5.6)) }, spots: { shonan: g(S('o4', .2)), hiroshima: g(S('o4', 4.6)), noshiro: g(S('o4', 5.8)) }, line: [['shonan', 'hiroshima', io((t - S('o4', 3.7)) / 1.1)], ['hiroshima', 'noshiro', io((t - S('o4', 4.9)) / 1.2)]] }; }
+    a = E('g5', -.9); b = S('h2', -.1);
+    if (t >= a && t < b + .4) { const q = io((t - a - .3) / 2.6); return { t, k: Math.min(io((t - a) / .4), 1 - io((t - b) / .4)), view: view(view(SV, HV, q), [375, 335, 260], Math.sin(Math.PI * q) * .9), hot: { kanagawa: 1, hiroshima: q }, spots: { shonan: 1, hiroshima: io((t - a - 2.2) / .5) }, line: [['shonan', 'hiroshima', q]], note: `${Math.round(650 * q / 10) * 10} km` }; }
+    a = E('l3', .2); b = S('n2', -.3);
+    if (t >= a && t < b + .4) { const q = io((t - a - .9) / 4.4); return { t, k: Math.min(io((t - a) / .4), 1 - io((t - b) / .4)), view: view(view(HV, NV, q), [390, 265, 330], Math.min(1, Math.sin(Math.PI * q) * 1.1)), hot: { hiroshima: 1, akita: q }, spots: { hiroshima: 1, noshiro: io((t - a - 4.6) / .5) }, line: [['hiroshima', 'noshiro', q]], note: `${Math.round(930 * q / 10) * 10} km` }; }
+    a = E('n5', -.1); b = S('p2', -.4);
+    if (t >= a && t < b + .4) { const q = io((t - a - .3) / 2.3); return { t, k: Math.min(io((t - a) / .4), 1 - io((t - b) / .4)), view: view(view(NV, SV, q), [440, 255, 230], Math.sin(Math.PI * q) * .8), hot: { akita: 1, kanagawa: q }, spots: { noshiro: 1, shonan: io((t - a - 2) / .5) }, line: [['noshiro', 'shonan', q]] }; }
+    return null;
+  }
+  // where the train is, in metres along the line from the crossing (null: no train)
+  const train = t => { const at = (t0, s0, v) => s0 + v * (t - t0);
+    if (t < S('o2')) return at(0, -33, 11); if (t > S('i4', 6) && t < S('i5')) return at(E('i4'), -880, 11); if (t > S('a1', 1) && t < E('a3', .1)) return at(S('a2', 1.6), -26, t > S('a2') ? 7 : 7);
+    if (t > E('a5') && t < S('b1')) return null; if (t >= S('b1') && t < S('b4')) return -138 - 60 * Math.pow(Math.max(0, 1 - (t - S('b1', -2)) / 5), 2); if (t >= E('b6', .2) && t < E('d1', .1)) return at(E('b6', .2), 20, 55);
+    if (t >= E('d1', .1) && t < E('d2', .1)) return at(E('d1', .1), -1070, 16); if (t > S('q3', 1)) return at(E('q4', .4), -30, 9); return null; };
+  const routes = [[X, stn], [stn, wall], [wall, gym], [gym, hira]];
+  function frame(film, at = film) {                 // at: the middle of the picture; keeps the motion blur from reaching across a cut
+    const tk = takeAt(at), { f, region } = tk, cam = { region, x: f.x(film), y: f.y(film), z: f.z(film), heading: f.heading(film), pitch: f.pitch(film), dist: Math.exp(f.ld(film)), fov: f.fov(film) }; cam.clear = cam.dist > 300 ? 25 : cam.dist > 60 ? 8 : 3;
+    const sub = CAPTIONS.find(c => film >= c[0] && film < c[1]), sc = scenes.find(c => film >= c.a && film < c.b), m = map(film), hide = m ? 1 - m.k : 1, ui = sc ? { num: sc.num, title: sc.title, place: sc.place, tag: sc.tag, alpha: fade(film, sc.a, sc.b, .22) * hide } : {};
+    const ps = m && m.k > .6 ? [] : pins.filter(c => c.r === region && film >= c.a && film < c.b).map(c => ({ id: c.id, html: c.html, x: c.p[0], y: c.p[1], z: c.p[2], stem: c.stem, small: c.small, down: c.down, alpha: fade(film, c.a, c.b) }));
+    const fc = facts.find(c => film >= c[0] && film < c[1]), k = ['o1', 'o2', 'o3'].findLast(q => film >= HIT[q]), stamp = k && film < HIT[k] + .95 && film < S('o4') && at >= HIT[k] - .1 ? { text: 'REAL', cls: 'yes', k: film - HIT[k] } : null, st = scenes.findLast(c => c.num && film >= c.a), dotsA = film < S('a1') || film > E('p4') ? 0 : (st ? 1 : 0) * hide;
+    const cs = cards.filter(c => film >= c.a && film < c.b).map(c => ({ ...c, k: (film - c.a) / (c.b - c.a), in: io((film - c.a) / .3), out: clamp((c.b - film) / .25) }));
+    const leg = (a, b, w = 1.4) => film > a && film < b + 1.4 ? { head: io((film - a) / (b - a)), tail: io((film - b) / w) * .98 } : null;
+    const route = [null, null, leg(E('d5'), S('e1', 3.4), .8), leg(E('e5'), E('g1', -1.4), .8)];
+    const trainAt = region === s ? train(film) : null;
+    return { cam, ui, sub: sub ? sub[2] : '', pins: ps, cards: cs, wipe: null, map: m, fact: fc ? { big: fc[2], small: fc[3], alpha: fade(film, fc[0], fc[1], .28) } : null, dots: st?.num || 0, dotsA, route, trainAt, live: trainAt != null && cam.dist < 900, stamp, credit: CREDIT };
+  }
+  const legs = r => r === s ? routes.map(([a, b], i) => ({ a, b, h: [30, 120, 900, 800][i] })) : [];
+  const stills = [['01_hook', 1.9], ['02_hook2', S('o3', -.3)], ['03_map', S('o5', -.6)], ['04_shonan', S('i1', 3)], ['05_enoshima', E('i2', -1)], ['06_fuji', E('i3', -1)], ['07_story', S('i6', 4)], ['08_crossing', S('a2', 1)], ['09_station', S('b2', 2)], ['10_school', E('b4', -1)], ['11_wall', E('d4', -2)], ['12_akibadai', E('e3', -1)], ['13_hiratsuka', E('g2', -.5)], ['14_arena', E('h3', -2)], ['15_ishida', S('k3', 3)], ['16_yuki', S('l3', 2)], ['17_noshiro', E('n3', -2)], ['18_beach', E('p2', -.5)], ['19_route', S('q2', 4)]].map(([k, t]) => [k, +t.toFixed(2)]);
+  return { duration: DURATION, frame, cards, legs, stills, ja: '' };
+}

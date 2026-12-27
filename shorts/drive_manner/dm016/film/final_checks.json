@@ -3,13 +3,13 @@
  "seconds": 58.93333,
  "cuts": 72,
  "meanCut": 0.819,
- "longestCut": 2.22,
+ "longestCut": 2.12,
  "firstVoice": 0.2,
- "maxCaptionGap": 0.22,
+ "maxCaptionGap": 0.21,
  "longestCaption": 2.46,
- "tail": 1.01,
+ "tail": 0.91,
  "lufs": -14.0,
- "peak": -3.0,
+ "peak": -2.7,
  "silences": 0,
- "MB": 78.6
+ "MB": 78.2
 }

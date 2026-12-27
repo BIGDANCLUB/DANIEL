@@ -87,6 +87,17 @@ MEMOS = {
     "03_pepsi/memo_harrier": memo("ハリアーって？", ["・[[真上に飛べる]]戦闘機", "・1機 約[[2300万ドル]]〜", "・民間には売れない"], tape="#8FD3B6", uline="#F49AB0", rot=2.0, seed=47, big=True),
     "03_pepsi/memo_after": memo("その後どうなった？", [w("1999年") + "ペプシの勝ち", w("その後") + "CMは[[7億ポイント]]", w("2022年") + "Netflixの番組に"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=-1.2, seed=53,
         pawcol="#C85C7A", wid=215, big=True),
+    # ---------------- #4 くら寿司（12/27） ----------------
+    "04_kura/memo_kura": memo("くら寿司って？", ["・[[回転ずし]]の大手", "・5皿でくじが1回", "・当たると[[景品]]"], tape="#8FD3B6", uline="#F49AB0", rot=-1.6, seed=52, big=True),
+    "04_kura/memo_stop": memo("中止になったもの", ["・くじの[[景品]]", "・湯のみと寿司皿", "・限定メニュー"], paper="#FFE3EA", tape="#8AB8F0", uline="#FFD27A", rot=2.0, seed=57, pawcol="#C85C7A", big=True),
+    "04_kura/memo_loss": memo("今年の成績", [w("売上") + "[[過去最高]]", w("利益") + "約18億円（[[半分]]）", w("中止の損") + "[[4.5億円]]"], paper="#E4F6E8", tape="#F7C948", uline="#9ED8F0", rot=-1.2, seed=63,
+        pawcol="#4FA36A", wid=250, big=True),
+    # ---------------- #5 マクドナルドの60秒（12/27） ----------------
+    "05_mac60/memo_mac": memo("そのころのマクドナルド", ["・バーガーの[[最大手]]", "・売りは[[早さ]]", "・売上が9年ぶりに減"], paper="#FFF3B0", tape="#F49AB0", uline="#9ED8F0", rot=1.6, seed=71, big=True),
+    "05_mac60/memo_result": memo("1月の成績", [w("売上") + "[[17%]]減", w("お客さん") + "8.1%減", w("1人のお金") + "9.7%減"], paper="#FFE3EA", tape="#8FD3B6", uline="#FFD27A", rot=-2.0, seed=77,
+        pawcol="#C85C7A", wid=300, big=True),
+    "05_mac60/memo_after": memo("その後どうなった？", [w("1月31日") + "60秒が終了", w("1〜6月") + "売上[[6.3%]]減", w("夏") + "社長が交代"], paper="#E3F0FF", tape="#F7C948", uline="#F49AB0", rot=1.4, seed=83,
+        pawcol="#3B6FB6", wid=235, big=True),
 }
 
 JS = '''const { chromium } = require('playwright');

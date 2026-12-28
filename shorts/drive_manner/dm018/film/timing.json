@@ -5,10 +5,10 @@
   "file": "lines/01_kaisetsu.wav",
   "text": "車がたくさん並べば、それはもう渋滞です。",
   "start": 0.2,
-  "end": 3.7,
+  "end": 3.09,
   "trim10ms": [
    0,
-   350
+   289
   ]
  },
  {
@@ -16,11 +16,11 @@
   "who": "kaisetsu",
   "file": "lines/02_kaisetsu.wav",
   "text": "しかし、並べただけでは、みんな同じ速さで走ります。",
-  "start": 3.78,
-  "end": 7.82,
+  "start": 3.17,
+  "end": 6.49,
   "trim10ms": [
    0,
-   404
+   332
   ]
  },
  {
@@ -28,11 +28,11 @@
   "who": "kaisetsu",
   "file": "lines/03_kaisetsu.wav",
   "text": "そこで、ゆずりすぎ車両を追加します。",
-  "start": 7.9,
-  "end": 10.58,
+  "start": 6.57,
+  "end": 9.15,
   "trim10ms": [
    0,
-   268
+   258
   ]
  },
  {
@@ -40,8 +40,8 @@
   "who": "tokuda",
   "file": "lines/04_tokuda.wav",
   "text": "お先に、どうぞ〜！",
-  "start": 10.66,
-  "end": 11.8,
+  "start": 9.23,
+  "end": 10.37,
   "trim10ms": [
    0,
    114
@@ -52,8 +52,8 @@
   "who": "otoko",
   "file": "lines/05_otoko.wav",
   "text": "何台、入れるんだよ！",
-  "start": 11.88,
-  "end": 13.92,
+  "start": 10.45,
+  "end": 12.49,
   "trim10ms": [
    0,
    204
@@ -64,11 +64,11 @@
   "who": "kaisetsu",
   "file": "lines/06_kaisetsu.wav",
   "text": "これが、ゆずりすぎです。",
-  "start": 14.0,
-  "end": 15.6,
+  "start": 12.57,
+  "end": 14.08,
   "trim10ms": [
    0,
-   160
+   151
   ]
  },
  {
@@ -76,11 +76,11 @@
   "who": "kaisetsu",
   "file": "lines/07_kaisetsu.wav",
   "text": "さらに、青信号も、無視させます。",
-  "start": 15.68,
-  "end": 18.02,
+  "start": 14.16,
+  "end": 16.31,
   "trim10ms": [
    0,
-   234
+   215
   ]
  },
  {
@@ -88,8 +88,8 @@
   "who": "tokuda",
   "file": "lines/08_tokuda.wav",
   "text": "まあ、きれいなお花！",
-  "start": 18.1,
-  "end": 19.66,
+  "start": 16.39,
+  "end": 17.95,
   "trim10ms": [
    0,
    156
@@ -100,8 +100,8 @@
   "who": "onna",
   "file": "lines/09_onna.wav",
   "text": "青！青ですよ！",
-  "start": 19.74,
-  "end": 21.39,
+  "start": 18.03,
+  "end": 19.68,
   "trim10ms": [
    0,
    165
@@ -112,11 +112,11 @@
   "who": "kaisetsu",
   "file": "lines/10_kaisetsu.wav",
   "text": "これが、青信号無視です。",
-  "start": 21.47,
-  "end": 23.38,
+  "start": 19.76,
+  "end": 21.55,
   "trim10ms": [
    0,
-   191
+   179
   ]
  },
  {
@@ -124,11 +124,11 @@
   "who": "kaisetsu",
   "file": "lines/11_kaisetsu.wav",
   "text": "しかし、右の車線は、まだ流れています。",
-  "start": 23.46,
-  "end": 26.34,
+  "start": 21.63,
+  "end": 24.0,
   "trim10ms": [
    0,
-   288
+   237
   ]
  },
  {
@@ -136,11 +136,11 @@
   "who": "kaisetsu",
   "file": "lines/12_kaisetsu.wav",
   "text": "そこで、あおり運転を追加します。",
-  "start": 26.42,
-  "end": 28.99,
+  "start": 24.08,
+  "end": 26.22,
   "trim10ms": [
    0,
-   257
+   214
   ]
  },
  {
@@ -148,8 +148,8 @@
   "who": "kanamori",
   "file": "lines/13_kanamori.wav",
   "text": "おせぇんだよ！",
-  "start": 29.07,
-  "end": 30.37,
+  "start": 26.3,
+  "end": 27.6,
   "trim10ms": [
    0,
    130
@@ -160,11 +160,11 @@
   "who": "kaisetsu",
   "file": "lines/14_kaisetsu.wav",
   "text": "これが、車間無視です。",
-  "start": 30.45,
-  "end": 32.09,
+  "start": 27.68,
+  "end": 29.12,
   "trim10ms": [
    0,
-   164
+   144
   ]
  },
  {
@@ -172,8 +172,8 @@
   "who": "kanamori",
   "file": "lines/15_kanamori.wav",
   "text": "どけどけ〜！",
-  "start": 32.17,
-  "end": 33.54,
+  "start": 29.2,
+  "end": 30.57,
   "trim10ms": [
    0,
    137
@@ -184,8 +184,8 @@
   "who": "onna",
   "file": "lines/16_onna.wav",
   "text": "きゃっ、危ない！",
-  "start": 33.62,
-  "end": 34.67,
+  "start": 30.65,
+  "end": 31.7,
   "trim10ms": [
    0,
    95
@@ -196,11 +196,11 @@
   "who": "kaisetsu",
   "file": "lines/17_kaisetsu.wav",
   "text": "これが、合図無視です。",
-  "start": 34.75,
-  "end": 36.38,
+  "start": 31.78,
+  "end": 33.32,
   "trim10ms": [
    0,
-   163
+   154
   ]
  },
  {
@@ -208,11 +208,11 @@
   "who": "kaisetsu",
   "file": "lines/18_kaisetsu.wav",
   "text": "仕上げに、つまった交差点へ、入らせます。",
-  "start": 36.46,
-  "end": 39.32,
+  "start": 33.4,
+  "end": 35.85,
   "trim10ms": [
    0,
-   286
+   245
   ]
  },
  {
@@ -220,8 +220,8 @@
   "who": "kanamori",
   "file": "lines/19_kanamori.wav",
   "text": "行ける行ける！…あれ？",
-  "start": 39.4,
-  "end": 41.64,
+  "start": 35.93,
+  "end": 38.17,
   "trim10ms": [
    0,
    209
@@ -232,11 +232,11 @@
   "who": "kaisetsu",
   "file": "lines/20_kaisetsu.wav",
   "text": "これが、交差点ふさぎです。",
-  "start": 41.72,
-  "end": 43.77,
+  "start": 38.25,
+  "end": 40.16,
   "trim10ms": [
    0,
-   205
+   191
   ]
  },
  {
@@ -244,11 +244,11 @@
   "who": "kaisetsu",
   "file": "lines/21_kaisetsu.wav",
   "text": "完成です。四方向、すべて止まりました。",
-  "start": 43.85,
-  "end": 47.0,
+  "start": 40.24,
+  "end": 43.09,
   "trim10ms": [
    0,
-   290
+   260
   ]
  },
  {
@@ -256,8 +256,8 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "誰だよ、渋滞作ったの！",
-  "start": 47.08,
-  "end": 49.61,
+  "start": 43.17,
+  "end": 45.7,
   "trim10ms": [
    0,
    253
@@ -268,8 +268,8 @@
   "who": "tokuda",
   "file": "lines/24_tokuda.wav",
   "text": "ほんと、迷惑よねえ〜",
-  "start": 49.69,
-  "end": 51.53,
+  "start": 45.78,
+  "end": 47.62,
   "trim10ms": [
    0,
    184
@@ -280,11 +280,11 @@
   "who": "kaisetsu",
   "file": "lines/25_kaisetsu.wav",
   "text": "2台を取りのぞくと、渋滞は消えました。",
-  "start": 51.61,
-  "end": 54.51,
+  "start": 47.7,
+  "end": 50.3,
   "trim10ms": [
    0,
-   290
+   260
   ]
  },
  {
@@ -292,8 +292,8 @@
   "who": "minase",
   "file": "lines/26_minase.wav",
   "text": "あっ、動いた！",
-  "start": 54.59,
-  "end": 55.5,
+  "start": 50.38,
+  "end": 51.29,
   "trim10ms": [
    0,
    81
@@ -304,11 +304,11 @@
   "who": "kaisetsu",
   "file": "lines/28_kaisetsu.wav",
   "text": "材料は、この2台でした。",
-  "start": 55.58,
-  "end": 57.48,
+  "start": 51.37,
+  "end": 53.0,
   "trim10ms": [
    0,
-   190
+   163
   ]
  },
  {
@@ -316,11 +316,11 @@
   "who": "kaisetsu",
   "file": "lines/27_kaisetsu.wav",
   "text": "しかし、",
-  "start": 57.56,
-  "end": 58.12,
+  "start": 53.08,
+  "end": 53.57,
   "trim10ms": [
    0,
-   56
+   49
   ]
  }
 ]

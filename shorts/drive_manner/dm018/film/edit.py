@@ -91,7 +91,7 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
         for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "ab"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-LOOP = 0.32      # 「しかし、」のあとの間。冒頭の 0.2 秒と合わせて、続けて読んだ時と同じ間にする
+LOOP = 0.28      # 「しかし、」のあとの間。冒頭の 0.2 秒と合わせて、続けて読んだ時と同じ間にする
 T = np.ceil((end + max(.01, LOOP - .2) - .03) * 15) / 15; prev["t1"] = round(T, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0

@@ -30,9 +30,11 @@ GAPS = [0.16, 0.26, 0.36, 0.16, 0.7, 0.3, 0.2, 0.22, 0.2, 0.22, 3.75, 1.9]
 
 # shot, paragraph, first word(s)
 CUTS = [
-    ("out", 1, "if"),
-    ("jolt", 1, "on your"),
-    ("down", 1, "want"),
+    ("strike", 1, "if"),
+    ("leap", 1, "if"),
+    ("jolt", 1, "if"),
+    ("blown", 1, "if"),
+    ("down", 1, "if"),
     ("rings", 2, "the ground"),
     ("legs", 2, "take one"),
     ("flamingo", 3, "the"),
@@ -89,7 +91,7 @@ def load():
     END = DATA["duration"]
     starts = [when(p, k) for _, p, k in CUTS] + [END]
     starts[0] = 0
-    starts[1], starts[2] = 1.15, 2.1  # quick cold open: two mistakes, then he is down
+    starts[1:5] = 0.62, 1.25, 1.95, 2.6  # loud cold open (kickoff.py): wire, door, jolt, blast, still
     starts[-6:-1] = closing.starts(END)
     SHOTS = {n: (a, b) for (n, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0.2

@@ -48,12 +48,35 @@ def scan_hum(n):
 def events():
     s = SHOTS
     rain(0, s["down"][1], 0.03)
-    metal(0.12, 0.6)
-    thunder(0.05, 0.1, 1.6)
-    zap(0.9, s["jolt"][1], 0.075)
-    hit(s["down"][0] + 0.32, 1.0)
-    zap(s["down"][0], s["down"][0] + 0.6, 0.04)
-    low(s["down"][0] + 0.7, 1.1, 0.16)
+    # Cold open: whip, door, boot, blast, road, silence.
+    swish(0, 0.12, 500, 4200, 0.09)
+    hit(0.09, 1.6)
+    metal(0.1, 1.1)
+    thunder(0.09, 0.15, 1.6)
+    zap(0.09, s["leap"][1], 0.075)
+    hit(s["leap"][0] + 0.05, 0.8)
+    metal(s["leap"][0] + 0.06, 0.7)
+    swish(s["leap"][0] + 0.12, 0.45, 250, 1900, 0.07)
+    hit(s["jolt"][0] + 0.02, 1.2)
+    zap(s["jolt"][0], s["jolt"][1], 0.12)
+    for k in (0.10, 0.42):  # each scan
+        sine(s["jolt"][0] + k, 1500, 420, 0.14, 0.06)
+    hit(s["blown"][0] + 0.02, 1.5)
+    low(s["blown"][0], 0.8, 0.18)
+    zap(s["blown"][0], s["blown"][1], 0.06)
+    swish(s["blown"][0] + 0.05, 0.6, 180, 1700, 0.11)
+    a = s["down"][0] + 0.10
+    hit(a, 1.6)
+    slap(a, 1.2)
+    t = axis(0.5)
+    put(a + 0.01, noise(t, 600, 6000) * np.exp(-8 * t), 0.1)
+    hit(a + 0.3, 0.8)
+    scrape(a + 0.05, 0.45, 0.06)
+    zap(s["down"][0], s["down"][0] + 0.9, 0.03)
+    thunder(s["down"][0] + 0.78, 0.08, 1.4)
+    low(s["down"][0] + 0.5, 1.1, 0.17)
+    hit(s["rings"][0] + 0.02, 0.9)
+    swish(s["rings"][0], 0.6, 120, 1500, 0.08)
     for k in range(8):
         sine(s["rings"][0] + 0.1 + 0.1 * k, 260 + 45 * k, 300 + 45 * k, 0.1, 0.028)
     for k in range(9):
@@ -133,4 +156,4 @@ def events():
 
 
 if __name__ == "__main__":
-    master(events)
+    master(events, 5.0, 0.5)

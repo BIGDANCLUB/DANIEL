@@ -465,7 +465,7 @@ def cutaway(n):
         sway = 0.03 * sin(t * 4) * k
         man.location = (-0.12 + sway, -0.05, 0.02 + lift)
         man.rotation_euler = (0, rad(-16 * k + 5 * sin(t * 3.3) * k), 0)
-        ring.scale = (0.35 + 0.65 * smooth(t, SHOTS[n][0] + 0.15, SHOTS[n][0] + 0.55),) * 3
+        ring.scale = (0.35 + 0.65 * smooth(t, SHOTS["notin"][0] + 0.1, SHOTS["notin"][0] + 0.32),) * 3
         for o, arm, i in limbs:
             w_ = sin(t * 7 + i * 1.4 + arm)
             o.rotation_euler.y = rad((-(150 + 14 * w_) * k - 12) if arm else (24 * k + 18 * w_ * k))
@@ -1045,8 +1045,11 @@ def build(n):
 
 def compose(n):
     """New explanatory shots live in xscenes, which builds on this file."""
-    import xscenes
+    import xscenes, kickoff
 
+    if n in kickoff.NEW:
+        go = kickoff.NEW[n](n)
+        return go if n in ("slam", "notin") else Natural(go)
     if n in xscenes.NEW:
         go = xscenes.NEW[n](n)
         return go if n in xscenes.SCANS else Natural(go)

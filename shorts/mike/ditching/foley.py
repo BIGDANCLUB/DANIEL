@@ -54,12 +54,31 @@ def scan_hum(n):
 
 def events():
     s = SHOTS
-    pour(0, s["pop"][1], 0.05)
-    hiss(0.33, 0.45, 0.18)
-    under(s["pinned"][0], s["limp"][1], 0.04)
-    for k in range(4):
-        slap(s["pinned"][0] + 0.12 + 0.22 * k, 0.55)
-    low(s["limp"][0] + 0.55, 1.1, 0.16)
+    # Cold open: dive, crash, wave, gas, tumble, ceiling, silence.
+    rush(0, 0.27, 0.11)
+    screech(0, 0.3, 0.07)
+    hit(0.25, 1.7)
+    low(0.25, 1.1, 0.22)
+    pour(0.25, s["burst"][0] + 0.1, 0.11)
+    pour(s["burst"][0], s["swept"][0] + 0.12, 0.08)
+    steps(s["burst"][0] + 0.03, 4, 0.2)
+    hiss(1.0, 0.45, 0.2)
+    hit(1.01, 0.9)
+    a = s["swept"][0]
+    hit(a + 0.02, 1.1)
+    swish(a, 0.7, 120, 1400, 0.1, -0.3)
+    swish(a + 0.2, 0.5, 200, 2200, 0.07, 0.4)
+    under(a, s["limp"][1], 0.045)
+    swish(s["bang"][0], 0.18, 200, 1500, 0.07)
+    hit(2.32, 1.5)
+    metal(2.33, 0.6)
+    for k in range(3):
+        slap(2.46 + 0.13 * k, 0.6)
+    swish(s["limp"][0], 0.55, 90, 900, 0.07)
+    for k in (0.2, 0.5):  # the lights give out
+        buzz(s["limp"][0] + k, 0.07)
+    low(s["limp"][0] + 0.45, 1.1, 0.18)
+    swish(s["notin"][0] - 0.03, 0.28, 400, 3200, 0.08)
     pour(when(2, "the water"), when(2, "ceiling"), 0.035)
     for n, r in (("under", 150), ("air", 110), ("hips", 80), ("cold", 92)):
         scan_hum(n)
@@ -67,7 +86,7 @@ def events():
     under(*s["under"], 0.02)
     for k in range(4):
         beep(when(2, "way") + 0.16 * k, (660 + 110 * k, 1320 + 220 * k), 0.1, 0.02)
-    sine(s["cross"][0] + 0.15, 180, 420, 0.35, 0.05)
+    sine(s["notin"][0] + 0.1, 180, 420, 0.25, 0.05)
     hit(when(2, "ceiling") - 0.1, 0.6)
     under(*s["puffer"], 0.022)
     for k in range(3):
@@ -144,4 +163,4 @@ def events():
 
 
 if __name__ == "__main__":
-    master(events)
+    master(events, 5.0, 0.36)

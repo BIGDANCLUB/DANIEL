@@ -3,6 +3,7 @@
 from script import *
 from cap import *
 from cap import process, captions
+from punch import punch
 
 
 def extra(n, t, u, p):
@@ -35,8 +36,13 @@ def extra(n, t, u, p):
 STUDIO = set("rings legs circuit run flamingo tires shell both porch react chase catch hug crew".split())
 
 
+HITS = ((0.09, 1.0), (0.66, 0.5), (1.27, 0.9), (1.97, 0.9), (2.70, 1.0), (3.83, 0.8))  # wire, door, boot, blast, road, rings
+CUTS_ = tuple(SHOTS[k][0] for k in ("leap", "jolt", "blown", "down", "rings"))
+
+
 def grade(a, n, t, u):
     """Lift the night so it reads on a phone outdoors."""
+    a = punch(a, t, HITS, CUTS_) if t < 5 else a
     if n in STUDIO:
         return a
     return 255 * np.maximum(a / 255, 0) ** (0.92 if n in ("jolt", "wire", "close", "yell") else 0.8)
@@ -58,7 +64,7 @@ Another day,|another disaster.|And Mike always|comes home.""",
     red=r"don't get out|can be live|one step|up one leg|and down$|^the other|pole snaps|power line$|drops across|hood|^the line is dead\.$|holds on|the frame|one foot down|now he is|the wire|the hand|the foot,|right across|his heart|too close|never$|made it|smoke|same time|never touch|come back on|by itself|don't run|don't touch|you're next",
     yel=r"mike|comes home|thirty-five|flamingo|one leg\.|stay in|the metal|the outside|^call$|nine one|stay back|as live|only now|^get out\.|cross your|feet together|jump clear|^land$|both feet|shuffle|leaving|the ground,$|power company|says the line|^is dead|disaster",
     title=("POWER LINE ON YOUR CAR?", "DON'T GET OUT"),
-    opening=("out", "jolt", "down"),
+    opening=("strike", "leap", "jolt", "blown", "down"),
     numbers={"nine one one.": "911.", "for thirty-five feet": "for 35 feet", "thirty-five feet.": "35 feet."},
     stamps=((when(5, "foot") - 0.05, 0.5), (when(5, "close") + 0.05, 0.5), (when(11, "touch"), 0.5)),
     tags={

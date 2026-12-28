@@ -105,11 +105,26 @@ def homecoming():
         put(a, (osc(t, f) + 0.58 * osc(t, f + 0.44)) * env(t, 0.14, 1.16) * np.exp(-0.48 * t), 0.069, 0.29 * (-1) ** i, music)
 
 
-def master(events):
+def duck(end, gain=0.45):
+    """Pull the effects down under every spoken word of a loud cold open; they surge back in the gaps."""
+    n = int(end * R)
+    g = np.ones(n, "f")
+    for row in ROWS:
+        for _, x, y, *_r in row:
+            if x < end:
+                g[int(max(0, x - 0.02) * R) : int((y + 0.02) * R)] = gain
+    k = np.hanning(int(0.05 * R))
+    pad = np.r_[np.full(len(k), g[0]), g, np.ones(len(k))]
+    sound.fx[:n] *= np.convolve(pad, k / k.sum(), "same")[len(k) : len(k) + n, None].astype("f")
+
+
+def master(events, loud=0, gain=0.45):
     def both():
         tag_cues()
         stamp_cues()
         events()
+        if loud:
+            duck(loud, gain)
         homecoming()
 
     sound.events = both

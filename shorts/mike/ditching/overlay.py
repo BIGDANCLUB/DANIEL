@@ -3,8 +3,11 @@
 from script import *
 from cap import *
 from cap import process, captions
+from punch import punch
 
-WET = set("pinned limp ceiling door cant".split())
+HITS = ((0.25, 1.0), (1.01, 0.9), (1.47, 0.6), (2.32, 1.0), (when(2, "inside"), 0.7))  # crash, vest, wave, ceiling, cross
+CUTS_ = tuple(SHOTS[k][0] for k in ("burst", "swept", "bang", "limp", "notin", "cross"))
+WET = set("swept bang limp ceiling door cant".split())
 
 
 def extra(n, t, u, p):
@@ -32,6 +35,7 @@ def extra(n, t, u, p):
 
 
 def grade(a, n, t, u):
+    a = punch(a, t, HITS, CUTS_) if t < 5 else a
     if n in WET:
         a *= np.array([0.7, 0.98, 1.08], "f")
     if n == "limp":
@@ -57,9 +61,9 @@ Another day,|another disaster.|And Mike always|comes home.""",
     red=r"goes down|don't inflate|not inside|floats you up|the ceiling|engines quit|coming up|pulls the tab\.|blows up|his neck|suitcase|plane hits|pours in|lifts him|off his|can't get|down to it|he runs|out of air|never|made it|twenty-five|people died|had inflated|vests inside|goes dark|safe yet|cold water|your strength|ten minutes",
     yel=r"mike|home\.|puffer|boarding|the way out|underneath you|count|to the exit|in front|behind you|vest on|tight|flat|the belt|^low|your hips|the bone|take the hit|head down|belt off|leave the bag|to the door|step out|now pull|the tab\.|the raft|stay with|the group|disaster",
     title=("PLANE IN THE WATER?", "DON'T INFLATE IT"),
-    opening=("pop", "pinned", "limp"),
+    opening=("slam", "burst", "swept", "bang", "limp"),
     numbers={"Row twenty-two.": "Row 22.", "In nineteen ninety-six,": "In 1996,", "One hundred twenty-five": "125", "in ten minutes.": "in 10 minutes."},
-    stamps=((when(5, "around"), 0.5), (when(5, "suitcase") + 0.05, 0.5)),
+    stamps=((when(2, "inside"), 0.5), (when(5, "around"), 0.5), (when(5, "suitcase") + 0.05, 0.5)),
     tags={
         "sleep": (1, "SLEEPING THROUGH THE DEMO"),
         "tab": (1, "INFLATING IT INSIDE"),

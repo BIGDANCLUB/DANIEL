@@ -477,7 +477,7 @@ def ground_rings(n):
         R = 35 * FT * s
         rows = [disc(0.24 + (R - 0.24) * k / 8, 0.24 + (R - 0.24) * (k + 1) / 8 - 0.02, h, 0.5) for k, h in enumerate(RINGS)]
         pipe([(0.55, -0.9, 1.5), (0.22, -0.32, 0.3), (0.06, -0.26, 0.182), (-0.12, -0.27, 0.178), (-0.19, -0.33, 0.012)], 0.0055, mat("0c0e10", 0.5))
-        arcs = Arc(5, 0.003, seg=8)
+        arcs = Arc(9, 0.004, seg=9)
         bar = [box((0, 0, 0.03), (0.02, 0.02, 0.05), mat("ffffff", 0.5, light=1.2)) for _ in range(2)]
         line = box((0, 0, 0.03), (1, 0.014, 0.014), mat("ffffff", 0.5, light=1.2))
     else:
@@ -495,7 +495,8 @@ def ground_rings(n):
             q = (k / 8 - wave) % 1.0
             p.default_value = (0.45 + 0.7 * math.exp(-((min(q, 1 - q)) * 7) ** 2)) * (1 if n == "legs" else smooth(t, SHOTS[n][0] + 0.06 * k, SHOTS[n][0] + 0.06 * k + 0.25))
         if n == "rings":
-            arcs.go(t, [((-0.19, -0.33, 0.02), (-0.19 + 0.25 * cos(i * 1.3), -0.33 + 0.25 * sin(i * 1.3), 0.02)) for i in range(5)], 0.12)
+            far = 0.25 + 0.9 * math.exp(-(t - SHOTS[n][0]) * 2.2)
+            arcs.go(t, [((-0.19, -0.33, 0.02), (-0.19 + far * cos(i * 1.3), -0.33 + far * sin(i * 1.3), 0.03)) for i in range(9)], 0.12)
             k = smooth(t, when(2, "thirty") - 0.15, when(2, "feet") + 0.1)
             L = R * k + 0.001
             line.scale.x = L
@@ -503,7 +504,15 @@ def ground_rings(n):
             for b, x in zip(bar, (0, L)):
                 b.location = (x, 0, 0.32)
                 b.scale = (1, 1, 2.2)
-            cam((0.12 - 0.12 * u, -4.3 + 0.15 * u, 4.3), (0, 0.02, 0.0), 29, 0, 0.0008)
+            T = t - SHOTS[n][0]
+            for k, o in enumerate(rows):  # the rings burst outward one after another
+                x = max(0, T - 0.045 * k) / 0.3
+                g = max(0.02, (1 - math.exp(-5 * x) * cos(6 * x) * 1.15)) if x else 0.02
+                o.scale = (g, g, 1)
+            c = 1 - (1 - clamp(T / 0.75)) ** 3  # swoop up from beside the car
+            z = rad(mix(-34, 0, c))
+            d, h = mix(1.5, 4.3 - 0.15 * u, c), mix(0.45, 4.3, c)
+            cam((d * sin(z) + 0.12 * (1 - u) * c, -d * cos(z), h), (0, 0.02, 0.0), mix(27, 29, c), mix(-9, 0, c), 0.0008)
         else:
             a, b = when(2, "one step"), when(2, "current")
             k = smooth(t, a + 0.05, a + 0.55)
@@ -1019,8 +1028,10 @@ def build(n):
 
 def compose(n):
     """New explanatory shots live in xscenes, which builds on this file."""
-    import xscenes
+    import xscenes, kickoff
 
+    if n in kickoff.NEW:
+        return Natural(kickoff.NEW[n](n))
     if n in xscenes.NEW:
         go = xscenes.NEW[n](n)
         return go if n in xscenes.SCANS else Natural(go)

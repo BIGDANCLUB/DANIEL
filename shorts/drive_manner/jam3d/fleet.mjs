@@ -24,5 +24,5 @@ export async function createFleet(root, count = 96) {
     for (const o of cars) { if (!o.visible) continue; o.updateMatrix(); const u = o.userData, far = o.position.distanceTo(camera.position) * zoom > near ? 1 : 0; for (const q of sets[u.kind][far]) { const r = q.userData.role; if (r === 'on' && !u.brake || r === 'off' && u.brake) continue; const i = q.count++; q.setMatrixAt(i, o.matrix); if (r === 'paint') q.setColorAt(i, u.color) } const h = o.position.y; if (h < .9) under.setMatrixAt(under.count++, m4.compose(P.set(o.position.x, .012, o.position.z), Q.setFromAxisAngle(up.set(0, 1, 0), o.rotation.y), S.set(2.75 * (1 - h * .5), 1, (u.len + 1.1) * (1 - h * .5)))) }
     for (const L of Object.values(sets)) for (const l of L) for (const q of l) { q.instanceMatrix.needsUpdate = true; if (q.instanceColor) q.instanceColor.needsUpdate = true } under.instanceMatrix.needsUpdate = true
   }
-  return { cars, sync }
+  return { cars, sync, group: root }
 }

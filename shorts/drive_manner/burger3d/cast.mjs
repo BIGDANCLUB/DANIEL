@@ -15,7 +15,7 @@ const { sin, cos, PI, abs, min, max } = Math, VOW = ['aa', 'ih', 'ou', 'ee', 'oh
 const pop = (k, a = 0, d = .15) => smooth(k, a, a + d * 2.4), tap = nudge, blinks = (t, p, o = 0) => 1 - E(abs(((t + o) % p) - p * .5), .02, .11)
 const mouths = (r) => { const l = []; r.traverse((o) => { if (o.morphTargetDictionary?.aa != null) l.push(o) }); return l }, set = (l, w) => { for (const o of l) for (const [k, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = w[k] ?? 0 }
 const HAIR = '^0[67].*\\|mob2 \\| (Hair|Crown highlights|Two sided)', COAT = '^(09|10|11).*\\|mob2 \\| (Tailoring|Two sided)', CLERK = { [HAIR]: [1.5, 1.1, .8], [COAT]: [2.6, 1.05, .16], '^17.*Tailoring': [2.4, 2.2, 2.0] }
-function cap(who, color, trim, { drop = .092, pad = .006, lift = .010, len = .068 } = {}) {      // 店員の帽子。髪の形を測って、かぶる大きさを決める（頭の丸みにそう天井＋前だけのつば）
+export function cap(who, color, trim, { drop = .092, pad = .006, lift = .010, len = .068 } = {}) {      // 店員の帽子。髪の形を測って、かぶる大きさを決める（頭の丸みにそう天井＋前だけのつば）
   const b = who.b('head'), V = new T.Vector3(), P = []; who.r.updateMatrixWorld(true); who.r.traverse((o) => { if (!o.isSkinnedMesh) return; const n = o.geometry.attributes.position.count; for (let i = 0; i < n; i++) { o.getVertexPosition(i, V); b.worldToLocal(o.localToWorld(V)); if (V.y > .10 && V.length() < .34) P.push(V.clone()) } })
   const top = Math.max(...P.map((v) => v.y)), y0 = top - drop, tilt = .16, N = 48, R = Array(N).fill(.06), zc = (Math.max(...P.map((v) => v.z)) + Math.min(...P.map((v) => v.z))) / 2, H = drop + lift
   const base = (z) => y0 + (z - zc) * tilt            // 前を少し上げてかぶる

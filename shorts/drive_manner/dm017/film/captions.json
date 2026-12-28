@@ -1,0 +1,432 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 2.66,
+  "art": "talk1",
+  "caption": "205円！？高ぇ！",
+  "highlight": "205円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 2.95,
+  "end": 4.095,
+  "art": "talk2a",
+  "caption": "下の道なら",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 4.095,
+  "end": 5.57,
+  "art": "talk2b",
+  "caption": "175円だぞ！",
+  "highlight": "175円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "3",
+  "start": 5.62,
+  "end": 7.34,
+  "art": "talk3",
+  "caption": "あの、入れないんですか？",
+  "highlight": "入れないんですか",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "4",
+  "start": 7.39,
+  "end": 8.845,
+  "art": "talk4a",
+  "caption": "10リットルで",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 8.845,
+  "end": 9.96,
+  "art": "talk4b",
+  "caption": "300円も損だろ！",
+  "highlight": "300円も損",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "5",
+  "start": 10.01,
+  "end": 12.33,
+  "art": "talk5",
+  "caption": "でも、ランプついてますよ？",
+  "highlight": "ランプ",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "6",
+  "start": 12.38,
+  "end": 13.49,
+  "art": "talk6a",
+  "caption": "ついてから",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "6",
+  "start": 13.49,
+  "end": 15.02,
+  "art": "talk6b",
+  "caption": "もう50キロ走れたぜ！",
+  "highlight": "50キロ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "7",
+  "start": 15.07,
+  "end": 16.61,
+  "art": "talk7",
+  "caption": "えっ、50キロも…？",
+  "highlight": "50キロも",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "8",
+  "start": 16.66,
+  "end": 18.235,
+  "art": "talk8a",
+  "caption": "出口まで30キロ",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 18.235,
+  "end": 19.33,
+  "art": "talk8b",
+  "caption": "余裕だって！",
+  "highlight": "余裕",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "9",
+  "start": 19.38,
+  "end": 21.7,
+  "art": "talk9",
+  "caption": "300円、もうかったぜ！",
+  "highlight": "もうかった",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "10",
+  "start": 21.75,
+  "end": 24.21,
+  "art": "talk10",
+  "caption": "一応、暖房切っとくか",
+  "highlight": "暖房",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11",
+  "start": 24.27,
+  "end": 26.62,
+  "art": "talk11",
+  "caption": "さ、さみぃ…",
+  "highlight": "さみぃ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "13",
+  "start": 26.67,
+  "end": 29.04,
+  "art": "talk13",
+  "caption": "勝った！俺の勝ちだ！",
+  "highlight": "勝った",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 29.09,
+  "end": 29.84,
+  "art": "talk14",
+  "caption": "…あれ？",
+  "highlight": "あれ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "15",
+  "start": 29.89,
+  "end": 31.59,
+  "art": "talk15",
+  "caption": "おい、動けって！",
+  "highlight": "動けって",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 31.64,
+  "end": 33.89,
+  "art": "talk16",
+  "caption": "なんで、進まないんだ！",
+  "highlight": "進まない",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "17",
+  "start": 33.94,
+  "end": 34.67,
+  "art": "talk17",
+  "caption": "危ない！",
+  "highlight": "危ない",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "18",
+  "start": 34.72,
+  "end": 37.04,
+  "art": "talk18",
+  "caption": "あと、500メートルだぞ！？",
+  "highlight": "500メートル",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "19",
+  "start": 37.09,
+  "end": 39.43,
+  "art": "talk19",
+  "caption": "本線でのガス欠は、違反です",
+  "highlight": "違反",
+  "row": 0,
+  "who": "keisatsu"
+ },
+ {
+  "n": "20",
+  "start": 39.48,
+  "end": 40.68,
+  "art": "talk20",
+  "caption": "えっ、ガス欠で！？",
+  "highlight": "ガス欠",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "21",
+  "start": 40.73,
+  "end": 42.73,
+  "art": "talk21",
+  "caption": "反則金、9000円です",
+  "highlight": "9000円",
+  "row": 0,
+  "who": "keisatsu"
+ },
+ {
+  "n": "22",
+  "start": 42.78,
+  "end": 44.37,
+  "art": "talk22",
+  "caption": "きゅ、9000円！？",
+  "highlight": "9000円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 44.42,
+  "end": 45.83,
+  "art": "talk23a",
+  "caption": "救援と給油で",
+  "highlight": "",
+  "row": 0,
+  "who": "sagyo"
+ },
+ {
+  "n": "23",
+  "start": 45.83,
+  "end": 47.51,
+  "art": "talk23b",
+  "caption": "約3万5千円です",
+  "highlight": "3万5千円",
+  "row": 0,
+  "who": "sagyo"
+ },
+ {
+  "n": "24",
+  "start": 47.56,
+  "end": 49.68,
+  "art": "talk24",
+  "caption": "さ、3万5千円！？",
+  "highlight": "3万5千円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "27",
+  "start": 49.73,
+  "end": 51.08,
+  "art": "talk27",
+  "caption": "さっきの人だ…",
+  "highlight": "さっきの人",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "28",
+  "start": 51.13,
+  "end": 51.95,
+  "art": "talk28a",
+  "caption": "300円",
+  "highlight": "300円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "28",
+  "start": 51.95,
+  "end": 53.78,
+  "art": "talk28b",
+  "caption": "ケチっただけなのに…",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "29",
+  "start": 53.83,
+  "end": 55.255,
+  "art": "talk29a",
+  "caption": "下の道なら",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "29",
+  "start": 55.255,
+  "end": 57.12,
+  "art": "talk29b",
+  "caption": "175円なのに〜！",
+  "highlight": "175円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 3.0,
+  "end": 5.45,
+  "art": "note2",
+  "caption": "差は、30円",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 16.71,
+  "end": 19.16,
+  "art": "note8",
+  "caption": "最後の、スタンド",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11",
+  "start": 24.32,
+  "end": 26.59,
+  "art": "note11",
+  "caption": "残り、10キロ",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "13",
+  "start": 26.72,
+  "end": 29.01,
+  "art": "note13",
+  "caption": "出口まで、500m",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 31.69,
+  "end": 33.86,
+  "art": "note16",
+  "caption": "本線で、ガス欠",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "17",
+  "start": 33.99,
+  "end": 34.64,
+  "art": "note17",
+  "caption": "あわや、追突",
+  "highlight": "",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "19",
+  "start": 37.14,
+  "end": 39.4,
+  "art": "note19",
+  "caption": "通報のあと",
+  "highlight": "",
+  "row": 0,
+  "who": "keisatsu"
+ },
+ {
+  "n": "21",
+  "start": 40.78,
+  "end": 42.7,
+  "art": "note21",
+  "caption": "反則金 9,000円・2点",
+  "highlight": "",
+  "row": 0,
+  "who": "keisatsu"
+ },
+ {
+  "n": "23",
+  "start": 44.47,
+  "end": 46.92,
+  "art": "note23",
+  "caption": "会員でない時の、一例",
+  "highlight": "",
+  "row": 0,
+  "who": "sagyo"
+ },
+ {
+  "n": "29",
+  "start": 55.86419,
+  "end": 57.87333,
+  "art": "result",
+  "caption": "300円ケチって、約4万4千円。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

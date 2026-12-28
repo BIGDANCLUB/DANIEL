@@ -4,13 +4,13 @@ import json, subprocess, wave, os, sys
 import numpy as np, pyworld as pw
 R = 24000
 def load(f): return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
-def tight(x, keep=.16):   # 0.12秒より長い無音を keep 秒に
+def tight(x, keep=.16, least=18):   # 0.12秒より長い無音を keep 秒に
     h = 240; n = len(x) // h; e = 20 * np.log10(np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-6); q = e < e.max() - 34; on = np.flatnonzero(~q); a, b = on[0], on[-1] + 1; o = []; i = a
     while i < b:
         j = i
         while j < b and q[j] == q[i]: j += 1
         s = x[i * h:j * h].copy()
-        if q[i] and j - i > 18: k = int(keep * R); s = np.concatenate([s[:k // 2], s[-(k - k // 2):]])
+        if q[i] and j - i > least: k = int(keep * R); s = np.concatenate([s[:k // 2], s[-(k - k // 2):]])
         o.append(s); i = j
     return np.concatenate(o)
 def lively(x, w, up, thick=1.):     # 高さの上げ下げを w 倍に広げ、強弱も少し広げる
@@ -29,7 +29,7 @@ def pace(x, sec):
     if r < .98: sec = -1
     r = min(r, 1.30 if sec in (2.1, 1.8) else 1.22); p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", "-af", f"atempo={r:.4f}", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout; return np.frombuffer(p, "<f4").astype(float)
 def run(n, src, w, up, sec, out, thick=1., st=0.):
-    x = pace(deep(tight(lively(load(src), w, up, thick)), st), sec); x = x / np.abs(x).max() * .86
+    x = pace(deep(tight(lively(load(src), w, up, thick), *((.09 if '/21_' in src else .035, 6) if 'kaisetsu' in src else ())), st), sec); x = x / np.abs(x).max() * .86
     with wave.open(out, "wb") as o: o.setparams((1, 2, R, 0, "NONE", "")); o.writeframes((x * 32767).astype("<i2").tobytes())
     return len(x) / R
 if __name__ == "__main__":

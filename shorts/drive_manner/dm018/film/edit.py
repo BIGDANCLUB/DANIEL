@@ -31,7 +31,9 @@ CUES = """
 19|いけるいけるあれ|行ける||kIn:20 enter:40 kFront:40|0
 20|これがこうさてんふさぎです|交差点ふさぎ||crossTop:52 boxLow:48|0
 21|かんせいですよんほうこうすべてとまりました|完成||crossTop:26 boxLow:20 grand:54|0
-23|だれだよじゅうたいつくったの|誰だよ||kFront:52 both:48|0
+21b|といれげんかいだ|限界||manF:1|0
+22|しかしつくったにだいもでられません|出られません||both:1|0
+23|だれだよじゅうたいつくったの|誰だよ||kFront:54 boxLow:46|0
 24|ほんとめいわくよねえ|迷惑||tFront:54 longQ:46|0
 25|にだいおとりのぞくとじゅうたいわきえました|渋滞は消えました||lift:44 out:32 headLow:24|0
 26|あっうごいた|動いた||mF:1|0
@@ -67,8 +69,8 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"1": "並べば、", "2": "だけでは、", "11": "車線は、", "18": "交差点へ、", "21": "完成です。", "25": "のぞくと、", "7": "青信号も、", "12": "そこで、", "3": "そこで、"}
-GAP = .08; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+SPLIT = {"1": "並べば", "2": "だけでは", "11": "車線は", "18": "交差点へ", "21": "完成です。", "25": "のぞくと"}
+GAP = .10; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "札なし":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)
@@ -77,7 +79,7 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(src / r["file"]), "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
     p = np.pad(x, (0, -len(x) % 240)); pw = np.sqrt((p.reshape(-1, 240) ** 2).mean(1)); live = np.flatnonzero(pw > min(.004, .035 * pw.max())); a, b = int(live[0]), int(live[-1]) + 1
     y = p[a * 240:b * 240].copy(); y[:36] *= np.linspace(0, 1, 36); y[-36:] *= np.linspace(1, 0, 36)
-    t = .2 if not i else round(end + (GAP if over <= 0 else 0) - over, 4) if over >= 0 else round(end - over, 4)
+    t = .05 if not i else round(end + (GAP if over <= 0 else 0) - over, 4) if over >= 0 else round(end - over, 4)
     end = round(t + len(y) / R + {'16': .10, '19': .15, '21': .25, '26': .10}.get(n, 0), 4); v = pw[a:b]; voices.append(dict(n=n, who=r["who"], file=r["file"], text=r["text"], start=t, end=end, trim10ms=[a, b])); arr[n] = y
     ph = phone(yomi); ref = np.percentile(v, 86); rms = np.sqrt(np.convolve(v * v, np.ones(5) / 5, "same"))
     amp = np.clip((rms / ref) ** .62, 0, 1) * np.clip((v / ref - .037) * 10, 0, 1); pos = np.cumsum(v > ref * .06); pos = pos / max(1, pos[-1])
@@ -86,13 +88,13 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if br: txt = txt[:int(br)] + "／" + txt[int(br):]
     if prev: prev["t1"] = t if over < 0 or over == 0 else t   # 画は次の声の頭で切りかえる
     prev = dict(n=n, body=body, t0=0 if not i else t, t1=None); voices[-1]["cue"] = prev
-    if end - t > 2.2 and SPLIT.get(n):   # 長い解説は、息つぎの所で字幕を2枚に分ける
+    if SPLIT.get(n):   # 長い解説は、息つぎの所で字幕を2枚に分ける
         i = txt.index(SPLIT[n]) + len(SPLIT[n]); f = i / len(txt); q = np.flatnonzero(v < ref * .12); q = q[(q > len(v) * (f - .16)) & (q < len(v) * (f + .16))]; m = round(t + (float(np.median(q)) if len(q) else len(v) * f) / 100, 4)
-        for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "ab"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
+        for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "_" + "12"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-LOOP = 0.28      # 「しかし、」のあとの間。冒頭の 0.2 秒と合わせて、続けて読んだ時と同じ間にする
-T = np.ceil((end + max(.01, LOOP - .2) - .03) * 15) / 15; prev["t1"] = round(T, 4)
+LOOP = 0.07      # 「しかし、」のあとの間。冒頭の 0.2 秒と合わせて、続けて読んだ時と同じ間にする
+T = np.ceil(end * 30) / 30; prev["t1"] = round(T, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
     put(c["n"], c["body"], c["t0"], c["t1"])

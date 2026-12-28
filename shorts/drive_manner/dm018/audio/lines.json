@@ -2,26 +2,26 @@
  {
   "n": "01",
   "who": "kaisetsu",
-  "text": "車がたくさん並べば、それはもう渋滞です。",
+  "text": "車がたくさん並べばそれはもう渋滞です。",
   "file": "lines/01_kaisetsu.wav",
-  "sec": 2.884,
+  "sec": 2.32,
   "take": "01_kaisetsu_loop"
  },
  {
   "n": "02",
   "who": "kaisetsu",
-  "text": "しかし、並べただけでは、みんな同じ速さで走ります。",
+  "text": "しかし並べただけではみんな同じ速さで走ります。",
   "file": "lines/02_kaisetsu.wav",
-  "sec": 3.313,
-  "take": "02_kaisetsu_rp1"
+  "sec": 2.69,
+  "take": "02_kaisetsu_rf4"
  },
  {
   "n": "03",
   "who": "kaisetsu",
-  "text": "そこで、ゆずりすぎ車両を追加します。",
+  "text": "そこでゆずりすぎ車両を追加します。",
   "file": "lines/03_kaisetsu.wav",
-  "sec": 2.582,
-  "take": "03_kaisetsu_rl0"
+  "sec": 1.884,
+  "take": "03_kaisetsu_rf9"
  },
  {
   "n": "04",
@@ -42,18 +42,18 @@
  {
   "n": "06",
   "who": "kaisetsu",
-  "text": "これが、ゆずりすぎです。",
+  "text": "これがゆずりすぎです。",
   "file": "lines/06_kaisetsu.wav",
-  "sec": 1.506,
-  "take": "06_kaisetsu_rp3"
+  "sec": 1.052,
+  "take": "06_kaisetsu_rf6"
  },
  {
   "n": "07",
   "who": "kaisetsu",
-  "text": "さらに、青信号も、無視させます。",
+  "text": "さらに青信号も無視させます。",
   "file": "lines/07_kaisetsu.wav",
-  "sec": 2.153,
-  "take": "07_kaisetsu_rp1"
+  "sec": 1.677,
+  "take": "07_kaisetsu_rf2"
  },
  {
   "n": "08",
@@ -74,26 +74,26 @@
  {
   "n": "10",
   "who": "kaisetsu",
-  "text": "これが、青信号無視です。",
+  "text": "これが青信号無視です。",
   "file": "lines/10_kaisetsu.wav",
-  "sec": 1.784,
-  "take": "10_kaisetsu_rq1"
+  "sec": 1.29,
+  "take": "10_kaisetsu_rf6"
  },
  {
   "n": "11",
   "who": "kaisetsu",
-  "text": "しかし、右の車線は、まだ流れています。",
+  "text": "しかし右の車線はまだ流れています。",
   "file": "lines/11_kaisetsu.wav",
-  "sec": 2.365,
-  "take": "11_kaisetsu_rp3"
+  "sec": 1.995,
+  "take": "11_kaisetsu_rf2"
  },
  {
   "n": "12",
   "who": "kaisetsu",
-  "text": "そこで、あおり運転を追加します。",
+  "text": "そこであおり運転を追加します。",
   "file": "lines/12_kaisetsu.wav",
-  "sec": 2.138,
-  "take": "12_kaisetsu_rl3s"
+  "sec": 1.85,
+  "take": "12_kaisetsu_rf1"
  },
  {
   "n": "13",
@@ -106,10 +106,10 @@
  {
   "n": "14",
   "who": "kaisetsu",
-  "text": "これが、車間無視です。",
+  "text": "これが車間無視です。",
   "file": "lines/14_kaisetsu.wav",
-  "sec": 1.441,
-  "take": "14_kaisetsu_rp3"
+  "sec": 1.06,
+  "take": "14_kaisetsu_rf0"
  },
  {
   "n": "15",
@@ -130,18 +130,18 @@
  {
   "n": "17",
   "who": "kaisetsu",
-  "text": "これが、合図無視です。",
+  "text": "これが合図無視です。",
   "file": "lines/17_kaisetsu.wav",
-  "sec": 1.538,
-  "take": "17_kaisetsu_rq0"
+  "sec": 1.058,
+  "take": "17_kaisetsu_rf9"
  },
  {
   "n": "18",
   "who": "kaisetsu",
-  "text": "仕上げに、つまった交差点へ、入らせます。",
+  "text": "仕上げにつまった交差点へ入らせます。",
   "file": "lines/18_kaisetsu.wav",
-  "sec": 2.445,
-  "take": "18_kaisetsu_rp4"
+  "sec": 1.87,
+  "take": "18_kaisetsu_rf9"
  },
  {
   "n": "19",
@@ -154,18 +154,34 @@
  {
   "n": "20",
   "who": "kaisetsu",
-  "text": "これが、交差点ふさぎです。",
+  "text": "これが交差点ふさぎです。",
   "file": "lines/20_kaisetsu.wav",
-  "sec": 1.91,
-  "take": "20_kaisetsu_rq5"
+  "sec": 1.31,
+  "take": "20_kaisetsu_rf4"
  },
  {
   "n": "21",
   "who": "kaisetsu",
-  "text": "完成です。四方向、すべて止まりました。",
+  "text": "完成です。四方向すべて止まりました。",
   "file": "lines/21_kaisetsu.wav",
-  "sec": 2.603,
-  "take": "21_kaisetsu_rp1"
+  "sec": 2.097,
+  "take": "21_kaisetsu_rf6"
+ },
+ {
+  "n": "21b",
+  "who": "otoko",
+  "text": "トイレ、限界だ…！",
+  "file": "lines/21b_otoko.wav",
+  "sec": 1.67,
+  "take": "21b_otoko_rf9"
+ },
+ {
+  "n": "22",
+  "who": "kaisetsu",
+  "text": "しかし作った2台も出られません。",
+  "file": "lines/22_kaisetsu.wav",
+  "sec": 1.73,
+  "take": "22_kaisetsu_rf7"
  },
  {
   "n": "23",
@@ -186,10 +202,10 @@
  {
   "n": "25",
   "who": "kaisetsu",
-  "text": "2台を取りのぞくと、渋滞は消えました。",
+  "text": "2台を取りのぞくと渋滞は消えました。",
   "file": "lines/25_kaisetsu.wav",
-  "sec": 2.602,
-  "take": "25_kaisetsu_rl0"
+  "sec": 2.05,
+  "take": "25_kaisetsu_rf6"
  },
  {
   "n": "26",
@@ -202,17 +218,17 @@
  {
   "n": "28",
   "who": "kaisetsu",
-  "text": "材料は、この2台でした。",
+  "text": "材料はこの2台でした。",
   "file": "lines/28_kaisetsu.wav",
-  "sec": 1.629,
-  "take": "28_kaisetsu_rl7"
+  "sec": 1.32,
+  "take": "28_kaisetsu_rf0"
  },
  {
   "n": "27",
   "who": "kaisetsu",
-  "text": "しかし、",
+  "text": "しかし",
   "file": "lines/27_kaisetsu.wav",
-  "sec": 0.484,
+  "sec": 0.413,
   "take": "27_kaisetsu_loop"
  }
 ]

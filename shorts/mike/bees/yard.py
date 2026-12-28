@@ -116,7 +116,7 @@ class Bee:
 # ---------------------------------------------------------------- the yard
 
 
-def yard(pool=True, tree_=True, near=(0, 0), k=1.0, door=False, spin=2.0, tall=True):
+def yard(pool=True, tree_=True, near=(0, 0), k=1.0, door=False, spin=2.0, tall=True, house=True):
     day(spin, k)
     lawn = mat(GRASS, 0.95, grain=7)
     x0, x1, y0, y1 = POOL
@@ -137,7 +137,7 @@ def yard(pool=True, tree_=True, near=(0, 0), k=1.0, door=False, spin=2.0, tall=T
             box((x, y, 0.9), (0.04, 0.2, 1.8), plank if int(y * 50) % 2 else plank2, 0.01)
     for j, (x, y, s) in enumerate(((-13, 6, 1.8), (-12.5, 18, 2.0), (-4, 19, 1.9), (13, 2, 1.7), (13, 13, 2.1), (3, 20, 1.8), (-13, -6, 1.7))):
         oak((x, y, 0), s, j)
-    home_ = back_door(door)
+    home_ = back_door(door) if house else None
     if tree_:
         hollow()
     rng = np.random.default_rng(4)

@@ -7,7 +7,7 @@ SCANS = {"breath", "face", "throat"}
 
 def chased(n):
     """hero, go, noswat, shirt, eyes, yards: Mike runs, the camera runs with him."""
-    yard(near=(1.0, -4), pool=False, spin=2.4)
+    yard(near=(1.0, -4), pool=False, spin=2.4, house=n == "hero", tree_=n == "hero")  # he runs to the house: never show it behind him
     fill((0, -0.5, 1.3), 0.9)
     m = cast("mike")
     hood_ = Hood(m)

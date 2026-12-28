@@ -12,6 +12,9 @@ sys.path.insert(0, str(HERE))
 for i, d in enumerate((HERE.parent / "kit", HERE.parent / "elevator", BUS), 1):  # episode, then shared helpers
     if str(d) not in sys.path:
         sys.path.insert(i, str(d))
+for d in ("powerline", "ditching", "snake"):  # sets and people borrowed from earlier episodes, looked up last
+    if str(HERE.parent / d) not in sys.path:
+        sys.path.append(str(HERE.parent / d))
 import closing
 
 ROOT = HERE.parents[2]
@@ -42,6 +45,7 @@ CUTS = [
     ("highway", 4, "sunny"),
     ("mats", 4, "a man"),
     ("passing", 5, "he pulls"),
+    ("stuck", 5, "and the"),
     ("needle", 5, "eighty"),
     ("pump", 5, "he pumps"),
     ("brick", 5, "now it"),
@@ -49,7 +53,7 @@ CUTS = [
     ("heavy", 5, "and loses"),
     ("reach", 5, "he looks"),
     ("curve", 5, "one second"),
-    ("empty", 5, "he never"),
+    ("glasses", 5, "he never"),
     ("hero", 6, "but"),
     ("press", 7, "hit"),
     ("hold", 7, "and keep"),
@@ -68,6 +72,7 @@ CUTS = [
     ("stack", 10, "and never"),
     ("hook", 10, "one mat"),
     ("recall", 10, "loose"),
+    ("millions", 10, "recalls"),
     ("porch", 11, "another day"),
     ("react", 11, "another day"),
     ("chase", 11, "another day"),

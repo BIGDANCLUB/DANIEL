@@ -55,8 +55,7 @@ def knock(x, lv=.07): u = T_(.12); add(x, (np.sin(tau * 310 * u) + .5 * noise(.1
 def screech(x, d, lv=.030, pan=0): u = T_(d); f = 1180 - 260 * u / d + 26 * np.sin(tau * 37 * u); add(x, (np.sin(tau * np.cumsum(f) / R) * (.6 + .4 * rng.random(len(u))) + .5 * np.sin(tau * np.cumsum(f * 1.51) / R) + .5 * noise(d, 3)) * np.minimum(1, u * 60) * np.minimum(1, (d - u) * 9), lv, pan)
 # 模型の車を「ぽん」と置く音（1台ずつ、小さく。声の頭 0.35 秒は鳴らさない）
 def tok(x, lv=.016, p=1., pan=0): u = T_(.09); add(x, (np.sin(tau * (300 * p * u - 700 * u * u)) + .5 * np.sin(tau * 940 * p * u) * np.exp(-u * 60) + .25 * noise(.09, 5)) * np.exp(-u * 55), lv, pan)
-for i in range(3, 26, 2): tok(st("1") + .05 + i * .085 + .30, .012, .9 + .02 * i, .3 * (-1) ** i)
-for i in range(4, 26, 2): tok(st("27") + .02 + i * .07 + .28, .010, .9 + .02 * i, .3 * (-1) ** i)
+for i in range(3, 26, 2): tok(max(.36, st("1") - .12 + i * .072), .012, .9 + .02 * i, .3 * (-1) ** i)
 for n in ("3", "12"): hit(st(n) + .25 + .42, .060)
 screech(at("14", "gapTop") + .10, .34, .016, -.1); screech(at("16", "cut") + .02, .55, .034, .1); screech(at("19", "kFront", .1), .26, .016, 0)
 pas(at("11", "right"), 1.3, .024, .3); pas(at("15", "weave"), 1.1, .040, -.2); pas(at("25", "out"), 1.4, .028, .3)
@@ -64,7 +63,7 @@ horn(at("9", "sigPov") + .02, .13, 1., .014, -.2); horn(at("10", "longQ", .3), .
 # 数は1話で15回くらいまで。話の節目だけ
 se("mokugyo_pokupoku", at("2", "flow") + .3, .028, .8); se("pikon", st("6") + .55, .055, .6); se("sparkle_kirakira_01", at("8", "flower"), .045, .9); se("pikon", st("10") + .55, .055, .6); se("taiko_dodon_01", at("12", "vanNear"), .050, .9)
 se("pikon", st("14") + .55, .055, .6); se("whoosh_shu", at("15", "weave") + .05, .050, .6); se("pikon", st("17") + .55, .055, .6); se("boing_fail", at("19", "kFront", .35), .045, .6); se("quiz_den", st("20") + .55, .060, .7)
-se("explosion_chudoon", at("21", "grand"), .050, .9); se("spo", st("25") + .35, .060, .5); se("spo", st("25") + .55, .050, .5); se("chin_bell_failure_sad_ending", en("27") - .02, .080, .85)
+se("explosion_chudoon", at("21", "grand"), .050, .9); se("spo", st("25") + .35, .060, .5); se("spo", st("25") + .55, .050, .5); se("chin_bell_failure_sad_ending", st("28") + .05, .050, 1.0)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる

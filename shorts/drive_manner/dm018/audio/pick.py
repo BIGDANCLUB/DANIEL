@@ -5,4 +5,5 @@ P = json.load(open('final_takes.json')); W = {m['n']: m['who'] for m in json.loa
 for n, t in P.items():
     if n not in W: continue
     f = f'{n}_{W[n]}_{t}'; _, _, a, c, v, sec = one(f'takes/{f}.wav'); r = min(1.07, max(1, 6.9 / v)) if W[n] == 'kaisetsu' else 1; out[n.lstrip('0')] = [f, 1, 0, round(sec / r, 3) if r > 1.02 else 0]
+for k in ('1', '27'): out[k][3] = 0      # LOOP：1回で読んだ声を分けた物。速さを変えない
 json.dump(out, open('pick.json', 'w'), ensure_ascii=False, indent=0)

@@ -7,7 +7,7 @@ export function cameraFor(set, name, u) {
   const W = (o, l) => o.localToWorld(new T.Vector3(...l)).toArray(), rel = (o, e, a, f, x) => lens(W(o, e), W(o, a), f, x), inside = (o, k, e, a, f) => rel(o, e, a, f, { glass: k, fill: .16, radius: 5 }), V = set.van, vx = V.position.x, vz = V.position.z
   const front = (o, k) => inside(o, k, [-.30, 1.36, .92 - .03 * u], [-.377, 1.20, .1], 50 - 4 * u), z = 1 - .05 * u
   switch (name) {
-    case 'drop': return iso(29, 3.0, 28 - 2 * u); case 'dropLow': return iso(22, 3.4, 17 - u); case 'dropWide': return iso(42, 2, 42 + 3 * u)
+    case 'drop': return iso(29, 3.0, 28 - 2 * u); case 'dropLoop': return iso(29 + 5 * (1 - u) ** 2, 3.0, 28 + 9 * (1 - u) ** 2); case 'dropLow': return iso(22, 3.4, 17 - u); case 'dropWide': return iso(42, 2, 42 + 3 * u)
     case 'flow': return iso(26, 2.0, 32 * z); case 'flowNear': return iso(27 - 4 * u, 2.6, 18)
     case 'place': return iso(44, 4.6, 26 * z); case 'placeNear': return iso(43.4, 4.8, 13 * z)
     case 'alley': return iso(AX + 1.5, 7.2, 21 * z, [-.95, .75, -.36]); case 'alleyTop': return iso(AX + 9, 5.0, 38 * z); case 'alleyLow': return lens([AX - 8.8, 3.5, 3.5], [AX + 2.8, .5, 6.4], 48 - 2 * u)

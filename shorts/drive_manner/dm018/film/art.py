@@ -82,7 +82,7 @@ def bake():
     p = Image.new("RGBA", (1000, 230), "#cb1421")
     d = ImageDraw.Draw(p)
     d.rectangle((9, 9, 990, 220), outline=WHITE, width=7)
-    center(d, 500, 115, "材料は、この2人。", 92, WHITE)
+    center(d, 500, 115, "材料は、この2台。", 92, WHITE)
     p = p.rotate(-2, resample=Image.Resampling.BICUBIC, expand=True)
     p.resize((SAFE["wide"], round(p.height * SAFE["wide"] / p.width)), Image.Resampling.LANCZOS).save(
         ART / "result.png"

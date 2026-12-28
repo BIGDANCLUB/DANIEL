@@ -4,8 +4,8 @@
   "who": "kaisetsu",
   "text": "車がたくさん並べば、それはもう渋滞です。",
   "file": "lines/01_kaisetsu.wav",
-  "sec": 3.382,
-  "take": "01_kaisetsu_rp1"
+  "sec": 3.5,
+  "take": "01_kaisetsu_loop"
  },
  {
   "n": "02",
@@ -18,10 +18,10 @@
  {
   "n": "03",
   "who": "kaisetsu",
-  "text": "そこで、主婦に、ゆずらせます。",
+  "text": "そこで、ゆずりすぎ車両を追加します。",
   "file": "lines/03_kaisetsu.wav",
-  "sec": 2.071,
-  "take": "03_kaisetsu_rp3"
+  "sec": 2.682,
+  "take": "03_kaisetsu_rl0"
  },
  {
   "n": "04",
@@ -90,10 +90,10 @@
  {
   "n": "12",
   "who": "kaisetsu",
-  "text": "そこで、金森を追加します。",
+  "text": "そこで、あおり運転を追加します。",
   "file": "lines/12_kaisetsu.wav",
-  "sec": 2.17,
-  "take": "12_kaisetsu_rt7"
+  "sec": 2.57,
+  "take": "12_kaisetsu_rl3s"
  },
  {
   "n": "13",
@@ -186,10 +186,10 @@
  {
   "n": "25",
   "who": "kaisetsu",
-  "text": "2人を取りのぞくと、渋滞は消えました。",
+  "text": "2台を取りのぞくと、渋滞は消えました。",
   "file": "lines/25_kaisetsu.wav",
-  "sec": 2.887,
-  "take": "25_kaisetsu_rq0"
+  "sec": 2.901,
+  "take": "25_kaisetsu_rl0"
  },
  {
   "n": "26",
@@ -200,11 +200,19 @@
   "take": "26_minase_rp1"
  },
  {
+  "n": "28",
+  "who": "kaisetsu",
+  "text": "材料は、この2台でした。",
+  "file": "lines/28_kaisetsu.wav",
+  "sec": 1.9,
+  "take": "28_kaisetsu_rl7"
+ },
+ {
   "n": "27",
   "who": "kaisetsu",
-  "text": "ちなみに、車がたくさん並べば…",
+  "text": "しかし、",
   "file": "lines/27_kaisetsu.wav",
-  "sec": 2.382,
-  "take": "27_kaisetsu_rp5"
+  "sec": 0.56,
+  "take": "27_kaisetsu_loop"
  }
 ]

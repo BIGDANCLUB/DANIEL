@@ -12,7 +12,7 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 CUES = """
 1|くるまがたくさんならべばそれはもうじゅうたいです|渋滞||drop:30 dropLow:24 dropWide:26 flowNear:20|0
 2|しかしならべただけではみんなおなじはやさではしります|同じ速さ||flow:28 flowNear:24 right:26 rightLow:22|0
-3|そこでしゅふにゆずらせます|ゆずらせます||place:52 placeNear:48|0
+3|そこでゆずりすぎしゃりょうおついかします|ゆずりすぎ車両||place:52 placeNear:48|0
 4|おさきにどうぞ|どうぞ||tFront:54 alleyLow:46|0
 5|なんだいいれるんだよ|何台||alleyTop:52 manF:48|0
 6|これがゆずりすぎです|ゆずりすぎ||alley:50 alleyTop:50|0
@@ -21,7 +21,7 @@ CUES = """
 9|あおあおですよお|青||sigPov:44 ladyF:56|0
 10|これがあおしんごうむしです|青信号無視||headLow:46 longQ:54|0
 11|しかしみぎのしゃせんはまだながれています|右の車線||right:38 rightLow:30 flowNear:32|0
-12|そこでかなもりをついかします|金森||van:52 vanNear:48|0
+12|そこであおりうんてんおついかします|あおり運転||van:52 vanNear:48|0
 13|おせえんだよ|おせぇ||kFront:56 gap:44|0
 14|これがしゃかんむしです|車間無視||gapTop:46 brakes:54|0
 15|どけどけ|どけ||kIn:46 weave:54|0
@@ -33,9 +33,10 @@ CUES = """
 21|かんせいですよんほうこうすべてとまりました|完成||crossTop:26 boxLow:20 grand:54|0
 23|だれだよじゅうたいつくったの|誰だよ||kFront:52 both:48|0
 24|ほんとめいわくよねえ|迷惑||tFront:54 longQ:46|0
-25|ふたりをとりのぞくとじゅうたいはきえました|渋滞は消えました||lift:44 out:32 headLow:24|0
+25|にだいおとりのぞくとじゅうたいわきえました|渋滞は消えました||lift:44 out:32 headLow:24|0
 26|あっうごいた|動いた||mF:1|0
-27|ちなみにくるまがたくさんならべば|たくさん並べば||drop:26 dropLow:22 end:52|0
+28|ざいりょうわこのにだいでした|この2台||both:1|0
+27|しかし|||dropLoop:1|0
 """.strip().splitlines()
 kana = dict(
     zip(
@@ -90,14 +91,15 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
         for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "ab"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-T = np.ceil((end + .80) * 15) / 15; prev["t1"] = round(end + .10, 4)
+LOOP = 0.32      # 「しかし、」のあとの間。冒頭の 0.2 秒と合わせて、続けて読んだ時と同じ間にする
+T = np.ceil((end + max(.01, LOOP - .2) - .03) * 15) / 15; prev["t1"] = round(T, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
     put(c["n"], c["body"], c["t0"], c["t1"])
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 for n, x in (("6", "原因1　ゆずりすぎ"), ("10", "原因2　青信号無視"), ("14", "原因3　車間無視"), ("16", "あわや、追突"), ("17", "原因4　合図無視"), ("20", "原因5　交差点ふさぎ"), ("21", "大渋滞、完成")): cap(n, vt[n]["start"] + .05, min(vt[n]["end"], vt[n]["start"] + 2.5), "note" + n, x)
-c = [s for s in shots if s["n"] == "27" and s["name"] == "end"][0]; cap("27", c["start"] + .30, T - .06, "result", "材料は、この2人。")
+caps = [c for c in caps if c["art"] != "talk28"]; cap("28", vt["28"]["start"] + .05, vt["28"]["end"], "result", "材料は、この2台。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0
 for a, b in C: g = max(g, a - e); e = max(e, b)

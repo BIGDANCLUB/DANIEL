@@ -18,7 +18,7 @@ def one(i):
             im.paste(a, (round((S["cx"] if cap else 540) - a.width / 2), S["result"] if c["art"] == "result" else (S["up"] if c.get("up") else S["cap"]) if cap else S["note"]), a)
     return im.tobytes()
 def video(n, out):
-    p = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-maxrate", "14M", "-bufsize", "28M", str(out)], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709", "-c:v", "libx264", "-preset", "faster", "-crf", "17", "-maxrate", "12.6M", "-bufsize", "25M", str(out)], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(3) as ex:
         for k in range(0, n, 60):
             for b in ex.map(one, range(k, min(n, k + 60)), chunksize=5): p.stdin.write(b)

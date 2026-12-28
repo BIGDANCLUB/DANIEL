@@ -17,7 +17,7 @@ CUES = """
 5|でもらんぷついてますよ|ランプ||mFront:52 lamp:48|0
 6|ついてからもうごじゅっきろはしれたぜ|50キロ||gauge:30 kFront:36 kSide:34|0
 7|えっごじゅっきろも|50キロも||mClose:1|0
-8|でぐちまでさんじゅっきろよゆうだって|余裕||kFront:36 leave:36 both:28|0
+8|でぐちまでさんじゅっきろよゆうだって|余裕||kFront:34 both:28 leave:38|0
 9|さんびゃくえんもうかったぜ|もうかった||hSide:52 kIn:48|0
 10|いちおうだんぼうきっとくか|暖房||kIn:48 heater:52|0
 11|ささみい|さみぃ||kShiver:56 hFront:44|0
@@ -97,6 +97,9 @@ for v in voices:
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 for n, x in (("2", "差は、30円"), ("8", "最後の、スタンド"), ("11", "残り、10キロ"), ("13", "出口まで、500m"), ("16", "本線で、ガス欠"), ("17", "あわや、追突"), ("19", "通報のあと"), ("21", "反則金 9,000円・2点"), ("23", "会員でない時の、一例")): cap(n, vt[n]["start"] + .05, min(vt[n]["end"], vt[n]["start"] + 2.5), "note" + n, x)
+q13 = next(s for s in shots if s["n"] == "13" and s["name"] == "queue")["start"]
+for c in caps:
+    if c["art"] == "note13": c["end"] = q13          # 列の画では、看板そのものを見せる
 c = [s for s in shots if s["n"] == "29" and s["name"] == "end"][0]; cap("29", c["start"] + .30, T - .06, "result", "300円ケチって、約4万4千円。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

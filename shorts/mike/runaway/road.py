@@ -45,9 +45,11 @@ def day(spin=0.0, k=1.0):
     x = lon[0]
     for j, (base, amp, c, seed) in enumerate(((3.4, 1.7, (0.34, 0.5, 0.62), 3), (2.1, 1.3, (0.28, 0.43, 0.36), 7), (0.9, 0.9, (0.25, 0.38, 0.17), 12))):
         h = base + amp * fbm(1, len(x), seed, 5, (1, 8))[0]
-        m = (s < h[None]) & (s > -1)
-        sky = np.where(m[..., None], np.array(c) * (0.92 + 0.1 * n[..., None]), sky)
-    sky = np.where((s < 0)[..., None], np.array((0.36, 0.38, 0.17)), sky)
+        h = np.convolve(np.r_[h[-4:], h, h[:4]], np.hanning(11)[1:-1] / np.hanning(11).sum(), "same")[4:-4]
+        m = (np.clip((h[None] - s) / 0.26 + 0.5, 0, 1) * (s > -1))[..., None]  # soft ridge: no stepped texels
+        sky = sky * (1 - m) + np.array(c) * (0.92 + 0.1 * n[..., None]) * m
+    m = np.clip(0.5 - s / 0.26, 0, 1)[..., None]
+    sky = sky * (1 - m) + np.array((0.36, 0.38, 0.17)) * m
     dome(np.roll(sky, int(spin * 2048 / (2 * pi)), 1))
     suns((((-0.55, -0.62, 0.72), 3.3 * k, "fff0d6", 1.6), ((0.8, -0.5, 0.35), 0.9 * k, "b8d8f5", 30), ((0.25, 0.9, 0.45), 1.5 * k, "ffe9cc", 6)))
 

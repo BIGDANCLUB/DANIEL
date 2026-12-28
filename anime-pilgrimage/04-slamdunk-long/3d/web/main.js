@@ -26,7 +26,7 @@ const camera = new THREE.PerspectiveCamera(42, W / H, 5, 400000);
 const rad = d => d * Math.PI / 180;
 const suns = makeSun(SCALE < 0.75 ? 2048 : 4096); for (const l of suns) scene.add(l, l.target);
 const std = o => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, ...o });
-{ const s = new THREE.Scene(); s.add(makeSky({ clouds: true, ground: true, sat: 0.45 })); const g = new THREE.PMREMGenerator(renderer);
+{ const s = new THREE.Scene(); s.add(makeSky({ clouds: true, ground: true, sat: globalThis.FILM_LOOK === 'dusk' ? 0.22 : 0.45 })); const g = new THREE.PMREMGenerator(renderer);
   scene.environment = g.fromScene(s, 0, 1, 1000).texture; scene.environmentIntensity = 1.05; }
 
 // trees shrink away between 1250 and 1500 m, where the photo of the forest takes over
@@ -85,7 +85,7 @@ async function buildPatch(meta, all) {
   }
 }
 // photo -> albedo: contrast and colour matched by eye between the sources
-const GRADE = { far: { sat: 0.72, con: 0.92, gain: 1.45 }, sv: { sat: 1.42, con: 1.38, gain: 0.62 }, shonan: { sat: 1.12, con: 1.05, gain: 1.0 }, shonan_mid: { sat: 1.38, con: 1.12, gain: 1.16 }, shonan_midh: { sat: 1.38, con: 1.12, gain: 1.16 }, shonan_ring: { sat: 1.38, con: 1.12, gain: 1.16 }, hiroshima: { sat: 1.05, con: 1.08, gain: 1.05 }, noshiro: { sat: 1.15, con: 1.06, gain: 1.0 } };
+const GRADE = { far: { sat: 0.72, con: 0.92, gain: 1.45 }, sv: { sat: 1.42, con: 1.38, gain: 0.62 }, shonan: { sat: 1.12, con: 1.05, gain: 1.0 }, shonan_mid: { sat: 1.38, con: 1.12, gain: 1.16 }, shonan_midh: { sat: 1.38, con: 1.12, gain: 1.16 }, shonan_far: { sat: 0.46, con: 0.92, gain: 1.42 }, shonan_ring: { sat: 1.38, con: 1.12, gain: 1.16 }, hiroshima: { sat: 1.05, con: 1.08, gain: 1.05 }, noshiro: { sat: 1.15, con: 1.06, gain: 1.0 } };
 
 // ---------------------------------------------------------------- materials, buildings
 const slots = {};
@@ -255,6 +255,21 @@ function setPins(pins, cam) {
   for (const id in pinEls) if (!used.has(id)) pinEls[id].style.display = 'none';
 }
 
+// an area on the ground: its outline runs round once (draw 0..1), then the inside lights up (fill 0..1)
+const areaPts = {};
+function setAreas(list, cam) {
+  const el = $('areas'); if (!list.length) { if (el.firstChild) el.innerHTML = ''; return; } let svg = '', labs = '';
+  const v = new THREE.Vector4(), clip = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), scr = q => [(q.x / q.w * .5 + .5) * W, (-q.y / q.w * .5 + .5) * H], N = 5;
+  for (const a of list) {
+    const P = areaPts[a.id] ??= a.ring.map(([x, z]) => [x, Math.max(groundHeight(x, z), 0) + 2, z]), Q = P.map(([x, y, z]) => new THREE.Vector4(x, y - drop(x, z), z, 1).applyMatrix4(clip)), out = [];
+    Q.forEach((q, i) => { const r = Q[(i + 1) % Q.length]; if (q.w > N) out.push(scr(q)); if ((q.w > N) !== (r.w > N)) out.push(scr(q.clone().lerp(r, (N - q.w) / (r.w - q.w)))); });
+    if (out.length < 3) continue; const d = 'M' + out.map(p => p.map(c => c.toFixed(1)).join(',')).join('L') + 'Z', line = (c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" pathLength="1" stroke-dasharray="${a.draw >= 1 ? 'none' : `${a.draw} 2`}"/>`;
+    svg += `<g opacity="${a.alpha}"><path d="${d}" fill="#ffd400" opacity="${((a.op ?? .40) * a.fill).toFixed(3)}"/>${line('#111', 15)}${line('#ffd400', 8)}</g>`;
+    const [x, z] = a.at; v.set(x, Math.max(groundHeight(x, z), 0) - drop(x, z), z, 1).applyMatrix4(clip); if (v.w > N) { const p = scr(v); labs += `<div class="alab${a.big ? ' big' : ''}" style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;opacity:${a.alpha * a.fill};transform:translate(-50%,-50%) scale(${(.8 + .2 * a.fill).toFixed(3)})">${a.html}</div>`; }
+  }
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg>${labs}`;
+}
+
 // the full-screen map of Japan between the regions: m = { k: how far it is open, view: [x, y, height], line: [[spot, spot, 0..1]], hot: prefectures, spots }
 const MCOL = { kanagawa: '#ffd400', hiroshima: '#ff3b30', akita: '#2f8fe0' };
 function setMap(m) {
@@ -326,7 +341,8 @@ function drawShadows(focus, dist, moving, near) {
   window.groveLod(1); renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(tiny); renderer.render(scene, blind); renderer.shadowMap.needsUpdate = false; window.groveLod(0);
 }
 window.renderAt = t => {
-  const f0 = TL.frame(t); if (!R[window.CAM?.region || f0.cam.region]) return;            // a chapter render that starts outside its regions
+  const f0 = TL.frame(t); if (!R[window.CAM?.region || f0.cam.region]) return;
+  if (LAYER === '3d' && !window.CAM && (f0.cam.look || '') !== globalThis.FILM_LOOK) return { skip: true };         // this take has another light            // a chapter render that starts outside its regions
   if (window.CAM?.region) setRegion(window.CAM.region); else setRegion(f0.cam.region); if (window.CAM) { Object.assign(f0.cam, window.CAM); f0.cam.y = window.CAM.y ?? groundHeight(f0.cam.x, f0.cam.z) + (window.CAM.up || 0); }
   applyCamera(f0.cam); renderer.info.reset();
   if (LAYER !== 'ui' && !(f0.map?.k >= 1)) draw3D(t, f0);                       // nothing to draw behind the full map
@@ -361,8 +377,8 @@ function drawUI(f) {
   $('tag').style.display = f.ui.tag ? 'inline-block' : 'none'; $('tag').textContent = f.ui.tag || '';
   $('top').style.opacity = f.ui.alpha ?? 1; $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || '';
   const st = $('stamp'); st.style.display = f.stamp ? 'block' : 'none';
-  if (f.stamp) { const q = Math.min(1, f.stamp.k / .13); st.className = f.stamp.cls; st.textContent = f.stamp.text; st.style.opacity = Math.min(1, .3 + q); st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${1 + .75 * (1 - q) ** 2})`; }
-  setPins(f.pins, camera);
+  if (f.stamp) { st.style.left = f.stamp.x ? f.stamp.x + '%' : ''; st.style.top = f.stamp.y ? f.stamp.y + '%' : ''; const q = Math.min(1, f.stamp.k / .13); st.className = f.stamp.cls; st.textContent = f.stamp.text; st.style.opacity = Math.min(1, .3 + q); st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${1 + .75 * (1 - q) ** 2})`; }
+  setAreas(f.areas || [], camera); setPins(f.pins, camera);
 }
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });
 window.projectPoint = (x, z, up = 0) => { const v = new THREE.Vector3(x, groundHeight(x, z) + up - drop(x, z), z).project(camera); return [Math.round((v.x * 0.5 + 0.5) * W), Math.round((-v.y * 0.5 + 0.5) * H), +v.z.toFixed(4)]; };

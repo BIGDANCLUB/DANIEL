@@ -46,7 +46,7 @@ if (process.argv[2] === 'model') {
   await browser.close(); server.close(); process.exit(0);
 }
 const SCALE = process.env.SCALE || '1';
-await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&only=${process.env.ONLY || ''}&size=${process.env.SIZE || '1080x1920'}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
+await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${SCALE}&sub=${process.env.SUB || 4}&layer=${process.env.LAYER || ''}&only=${process.env.ONLY || ''}&look=${process.env.LOOK || ''}&size=${process.env.SIZE || '1080x1920'}&shutter=${process.argv[2] === 'frames' ? process.env.SHUTTER || 0.008 : 0}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 600000 });
 const err = await page.evaluate(() => window.initError);
 if (err) { console.log('INIT ERROR', err); await browser.close(); server.close(); process.exit(1); }
@@ -120,7 +120,7 @@ else if (mode === 'stills') {
     const lost = () => page.evaluate(() => { const c = document.getElementById('c'); if (window.LOST === undefined) { window.LOST = false; c.addEventListener('webglcontextlost', () => { window.LOST = true; }); } return window.LOST; });
     const quit = () => { fs.rmSync(file, { force: true }); console.log(`graphics context lost at frame ${i}: stopping, the lighting would be wrong from here on`); process.exit(3); };
     if (await lost()) quit();
-    await page.evaluate(tt => window.renderAt(tt), t);
+    if ((await page.evaluate(tt => window.renderAt(tt), t))?.skip) continue;          // belongs to a run with another LOOK
     if (process.env.LAYER === 'ui') { await stage.screenshot({ path: file.replace(/jpg$/, 'png'), omitBackground: true }); continue; }
     await stage.screenshot(jpg ? { path: file, type: 'jpeg', quality: Number(process.env.JPG || 88) } : { path: file });
     if (await lost()) quit();          // a context lost while this frame was drawn or saved

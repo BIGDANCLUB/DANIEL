@@ -51,6 +51,7 @@
   .ml .ja { font-weight: 900; font-size: 30px; margin-left: 14px; letter-spacing: 0; vertical-align: 6px; }
   .mn { position: absolute; right: 90px; top: 150px; font: 400 120px/1 Anton, sans-serif; letter-spacing: 2px; -webkit-text-stroke: 14px #111; paint-order: stroke fill; }
 
+  #areas svg { position: absolute; inset: 0; } .alab { position: absolute; transform: translate(-50%, -50%); font: 400 64px/1 Anton, sans-serif; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; color: #fff; -webkit-text-stroke: 11px #111; paint-order: stroke fill; } .alab.big { font-size: 128px; letter-spacing: 6px; -webkit-text-stroke-width: 16px; } .alab .ja { font-size: .5em; font-weight: 900; margin-left: .35em; color: #ffd400; vertical-align: .16em; -webkit-text-stroke-width: 10px; }
   .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
   .pin .lab { font: 900 32px/1.1 Inter, sans-serif; color: #111; background: #fff; border: 5px solid #111; border-radius: 11px; padding: 8px 15px; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.5); }
   .pin .lab i { font-style: normal; font-family: Anton, sans-serif; font-weight: 400; background: #ffd400; display: inline-block; margin: -4px 10px -4px -10px; padding: 4px 12px; border-right: 4px solid #111; border-radius: 6px 0 0 6px; }
@@ -66,6 +67,7 @@
   <canvas id="c" width="1920" height="1080"></canvas>
   <div id="ui">
     <div id="shade"></div>
+    <div id="areas"></div>
     <div id="pins"></div>
     <div id="cards"></div>
     <div id="jmap"></div>
@@ -78,6 +80,7 @@
   </div>
 </div>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script>globalThis.FILM_LOOK = new URLSearchParams(location.search).get('look') || '';</script>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

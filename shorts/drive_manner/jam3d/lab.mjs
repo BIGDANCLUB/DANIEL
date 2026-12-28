@@ -1,0 +1,5 @@
+export async function shots({ list, w = 300, h = 406, cols = 8, file = 'shots', actors = true }) {
+  const { studio } = await import('./views.mjs'), st = await studio({ width: w, height: h, quality: 1024, actors }), cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(list.length / cols); const x = cv.getContext('2d'); x.font = '15px sans-serif'; const who = { 4: 'tokuda', 5: 'otoko', 8: 'tokuda', 9: 'onna', 13: 'kanamori', 15: 'kanamori', 16: 'onna', 19: 'kanamori', 23: 'kanamori', 24: 'tokuda', 26: 'minase' }
+  list.forEach(([id, name, c = 1.0], i) => { st.render({ t: 2 + parseInt(id) * 2, ct: c, id, name, u: .5, cueU: c, mouth: who[id] ? { [who[id]]: { amp: .8, w: { aa: .7 } } } : {} }); const X = (i % cols) * w, Y = Math.floor(i / cols) * h; x.drawImage(st.renderer.domElement, X, Y); x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); x.scale(w / 1080, w / 1080); st.marks(x, c, 1080, h * 1080 / w); x.restore(); x.fillStyle = '#f0f'; x.fillText(id + ' ' + name + ' ' + c, X + 5, Y + 17) })
+  return { [file]: cv.toDataURL('image/jpeg', .9) }
+}

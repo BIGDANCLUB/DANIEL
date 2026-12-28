@@ -9,9 +9,9 @@ import { VAN, SPOT, EVE } from './stage.mjs'
 const { sin, cos, PI, abs, min, max } = Math, VOW = ['aa', 'ih', 'ou', 'ee', 'oh'], REST = { amp: 0, w: {} }, HK = [-.438, .759, .175]
 const pop = (k, a = 0, d = .15) => { const x = min(1, max(0, (k - a) / d)) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x }, tap = (k) => Math.exp(-k * 9)   // pop＝ピッと出て少し行きすぎて止まる、tap＝セリフの頭の小さなはずみ（どちらも秒）
 const pulse = (t, a, b, d = .15) => E(t, a, a + d) * (1 - E(t, b - d, b)), blinks = (t, p, o = 0) => 1 - E(abs(((t + o) % p) - p * .5), .02, .11)
-const mouths = (r) => { const l = []; r.traverse((o) => { if (o.morphTargetDictionary?.aa != null) l.push(o) }); return l }, set = (l, w) => { for (const o of l) for (const [k, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = w[k] ?? 0 }
+export const mouths = (r) => { const l = []; r.traverse((o) => { if (o.morphTargetDictionary?.aa != null) l.push(o) }); return l }, set = (l, w) => { for (const o of l) for (const [k, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = w[k] ?? 0 }
 const prep = (r) => r.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const m of [o.material].flat()) m.toneMapped = false })
-function kFace(em, list, mood, v, t, x = {}) {
+export function kFace(em, list, mood, v, t, x = {}) {
   const a = v.amp, e = { smile: { happy: .9 }, angry: { angry: .98 }, stunned: { surprised: .9, sad: .15 }, scream: { surprised: .75, sad: .5, angry: .2 }, crazy: { happy: .85, surprised: .45 }, awkward: { surprised: .30, sad: .45, angry: .15 }, smug: { happy: .55, angry: .35 }, tired: { sad: .8 } }[mood]
   em.resetValues(); for (const [k, q] of Object.entries({ ...e, blink: blinks(t, 3.3, .4), ...x })) em.setValue(k, q); em.update()
   const w = {}, g = { smile: .66, crazy: .8, smug: .6 }[mood] ?? .56; for (const k of VOW) w[k] = (v.w[k] ?? 0) * g

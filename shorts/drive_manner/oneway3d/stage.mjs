@@ -11,7 +11,7 @@ import { sample, cues } from './motion.mjs'
 import { trafficAt, types } from './traffic.mjs'
 
 const load = async (path) => (await new GLTFLoader().loadAsync(new URL(path, import.meta.url).href)).scene
-async function hero(path, kind) {
+export async function hero(path, kind) {
   const root = finish(await load(path))
   const rig = controls(root)
   const { wheels } = rig.car.userData

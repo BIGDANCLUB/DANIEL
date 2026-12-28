@@ -1,0 +1,8 @@
+import * as T from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { daylight, finish, contact } from '../highway3d/studio.mjs'
+export async function cars({ list, w = 480, h = 330, cols = 4, eye = [-4.6, 3.4, 6.2], at = [0, .6, 0], fov = 34, file = 'cars' }) {
+  const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(w, h, false); const cam = new T.PerspectiveCamera(fov, w / h, .1, 300); cam.position.set(...eye); cam.lookAt(...at); const cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(list.length / cols); const x = cv.getContext('2d'), scene = new T.Scene(), light = await daylight(scene, r, 2048); light.focus([0, 0, 0], 5); const g = new T.Mesh(new T.PlaneGeometry(60, 60), new T.MeshStandardMaterial({ color: 0x5c5f63, roughness: .92 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g); const out = {}
+  for (const [i, p] of list.entries()) { const m = finish((await new GLTFLoader().loadAsync(p)).scene), q = new T.Group(); q.add(m); contact(q, 0, 0, 2.6, 4.9, .008, .7); scene.add(q); const b = new T.Box3().setFromObject(m); out[p.split('/').at(-1)] = b.getSize(new T.Vector3()).toArray().map((v) => +v.toFixed(2)); const t0 = performance.now(); r.render(scene, cam); r.render(scene, cam); const X = i % cols * w, Y = Math.floor(i / cols) * h; x.drawImage(r.domElement, X, Y); x.fillStyle = '#ff0'; x.font = '15px sans-serif'; x.fillText(p.split('/').slice(-1) + ' ' + Math.round((performance.now() - t0) / 2) + 'ms', X + 5, Y + 17); scene.remove(q) }
+  return { [file]: cv.toDataURL('image/jpeg', .92), size: out }
+}

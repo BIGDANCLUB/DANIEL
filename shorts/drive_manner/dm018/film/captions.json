@@ -1,0 +1,412 @@
+[
+ {
+  "n": "1",
+  "start": 0.2,
+  "end": 1.81,
+  "art": "talk1a",
+  "caption": "車がたくさん並べば",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "1",
+  "start": 1.81,
+  "end": 3.61,
+  "art": "talk1b",
+  "caption": "それはもう渋滞です。",
+  "highlight": "渋滞",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "2",
+  "start": 3.66,
+  "end": 5.52,
+  "art": "talk2a",
+  "caption": "しかし、並べただけでは",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "2",
+  "start": 5.52,
+  "end": 7.73,
+  "art": "talk2b",
+  "caption": "みんな同じ速さで走ります。",
+  "highlight": "同じ速さ",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "3",
+  "start": 7.78,
+  "end": 9.88,
+  "art": "talk3",
+  "caption": "そこで、主婦に、ゆずらせます。",
+  "highlight": "ゆずらせます",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "4",
+  "start": 9.93,
+  "end": 11.1,
+  "art": "talk4",
+  "caption": "お先に、どうぞ〜！",
+  "highlight": "どうぞ",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "5",
+  "start": 11.15,
+  "end": 13.22,
+  "art": "talk5",
+  "caption": "何台、入れるんだよ！",
+  "highlight": "何台",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "6",
+  "start": 13.27,
+  "end": 14.9,
+  "art": "talk6",
+  "caption": "これが、ゆずりすぎです。",
+  "highlight": "ゆずりすぎ",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "7",
+  "start": 14.95,
+  "end": 16.05,
+  "art": "talk7a",
+  "caption": "さらに、青信号も",
+  "highlight": "青信号",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "7",
+  "start": 16.05,
+  "end": 17.32,
+  "art": "talk7b",
+  "caption": "無視させます。",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "8",
+  "start": 17.37,
+  "end": 18.96,
+  "art": "talk8",
+  "caption": "まあ、きれいなお花！",
+  "highlight": "お花",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "9",
+  "start": 19.01,
+  "end": 20.69,
+  "art": "talk9",
+  "caption": "青！青ですよ！",
+  "highlight": "青",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "10",
+  "start": 20.74,
+  "end": 22.68,
+  "art": "talk10",
+  "caption": "これが、青信号無視です。",
+  "highlight": "青信号無視",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "11",
+  "start": 22.73,
+  "end": 24.2458,
+  "art": "talk11a",
+  "caption": "しかし、右の車線は",
+  "highlight": "右の車線",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "11",
+  "start": 24.2458,
+  "end": 25.64,
+  "art": "talk11b",
+  "caption": "まだ流れています。",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "12",
+  "start": 25.69,
+  "end": 27.89,
+  "art": "talk12",
+  "caption": "そこで、金森を追加します。",
+  "highlight": "金森",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "13",
+  "start": 27.94,
+  "end": 29.27,
+  "art": "talk13",
+  "caption": "おせぇんだよ！",
+  "highlight": "おせぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 29.32,
+  "end": 30.99,
+  "art": "talk14",
+  "caption": "これが、車間無視です。",
+  "highlight": "車間無視",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "15",
+  "start": 31.04,
+  "end": 32.44,
+  "art": "talk15",
+  "caption": "どけどけ〜！",
+  "highlight": "どけ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 32.49,
+  "end": 33.57,
+  "art": "talk16",
+  "caption": "きゃっ、危ない！",
+  "highlight": "危ない",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "17",
+  "start": 33.62,
+  "end": 35.28,
+  "art": "talk17",
+  "caption": "これが、合図無視です。",
+  "highlight": "合図無視",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "18",
+  "start": 35.33,
+  "end": 37.05,
+  "art": "talk18a",
+  "caption": "仕上げに、つまった交差点へ",
+  "highlight": "つまった交差点",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "18",
+  "start": 37.05,
+  "end": 38.22,
+  "art": "talk18b",
+  "caption": "入らせます。",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "19",
+  "start": 38.27,
+  "end": 40.54,
+  "art": "talk19",
+  "caption": "行ける行ける！…あれ？",
+  "highlight": "行ける",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "20",
+  "start": 40.59,
+  "end": 42.67,
+  "art": "talk20",
+  "caption": "これが、交差点ふさぎです。",
+  "highlight": "交差点ふさぎ",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "21",
+  "start": 42.72,
+  "end": 43.53,
+  "art": "talk21a",
+  "caption": "完成です。",
+  "highlight": "完成",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "21",
+  "start": 43.53,
+  "end": 45.9,
+  "art": "talk21b",
+  "caption": "四方向、すべて止まりました。",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "23",
+  "start": 45.95,
+  "end": 48.41,
+  "art": "talk23",
+  "caption": "誰だよ、渋滞作ったの！",
+  "highlight": "誰だよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 48.56,
+  "end": 50.43,
+  "art": "talk24",
+  "caption": "ほんと、迷惑よねえ〜",
+  "highlight": "迷惑",
+  "row": 0,
+  "who": "tokuda"
+ },
+ {
+  "n": "25",
+  "start": 50.48,
+  "end": 51.875,
+  "art": "talk25a",
+  "caption": "2人を取りのぞくと",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "25",
+  "start": 51.875,
+  "end": 53.4,
+  "art": "talk25b",
+  "caption": "渋滞は消えました。",
+  "highlight": "渋滞は消えました",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "26",
+  "start": 53.45,
+  "end": 54.39,
+  "art": "talk26",
+  "caption": "あっ、動いた！",
+  "highlight": "動いた",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "27",
+  "start": 54.44,
+  "end": 56.85,
+  "art": "talk27",
+  "caption": "ちなみに、車がたくさん並べば…",
+  "highlight": "たくさん並べば",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "6",
+  "start": 13.32,
+  "end": 14.87,
+  "art": "note6",
+  "caption": "原因1　ゆずりすぎ",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "10",
+  "start": 20.79,
+  "end": 22.65,
+  "art": "note10",
+  "caption": "原因2　青信号無視",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "14",
+  "start": 29.37,
+  "end": 30.96,
+  "art": "note14",
+  "caption": "原因3　車間無視",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "16",
+  "start": 32.54,
+  "end": 33.54,
+  "art": "note16",
+  "caption": "あわや、追突",
+  "highlight": "",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "17",
+  "start": 33.67,
+  "end": 35.25,
+  "art": "note17",
+  "caption": "原因4　合図無視",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "20",
+  "start": 40.64,
+  "end": 42.64,
+  "art": "note20",
+  "caption": "原因5　交差点ふさぎ",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "21",
+  "start": 42.77,
+  "end": 45.22,
+  "art": "note21",
+  "caption": "大渋滞、完成",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ },
+ {
+  "n": "27",
+  "start": 55.9304,
+  "end": 57.60667,
+  "art": "result",
+  "caption": "材料は、この2人。",
+  "highlight": "",
+  "row": 0,
+  "who": "kaisetsu"
+ }
+]

@@ -1,0 +1,314 @@
+[
+ {
+  "n": "1",
+  "who": "kaisetsu",
+  "file": "lines/01_kaisetsu.wav",
+  "text": "車がたくさん並べば、それはもう渋滞です。",
+  "start": 0.2,
+  "end": 3.58,
+  "trim10ms": [
+   0,
+   338
+  ]
+ },
+ {
+  "n": "2",
+  "who": "kaisetsu",
+  "file": "lines/02_kaisetsu.wav",
+  "text": "しかし、並べただけでは、みんな同じ速さで走ります。",
+  "start": 3.66,
+  "end": 7.7,
+  "trim10ms": [
+   0,
+   404
+  ]
+ },
+ {
+  "n": "3",
+  "who": "kaisetsu",
+  "file": "lines/03_kaisetsu.wav",
+  "text": "そこで、主婦に、ゆずらせます。",
+  "start": 7.78,
+  "end": 9.85,
+  "trim10ms": [
+   0,
+   207
+  ]
+ },
+ {
+  "n": "4",
+  "who": "tokuda",
+  "file": "lines/04_tokuda.wav",
+  "text": "お先に、どうぞ〜！",
+  "start": 9.93,
+  "end": 11.07,
+  "trim10ms": [
+   0,
+   114
+  ]
+ },
+ {
+  "n": "5",
+  "who": "otoko",
+  "file": "lines/05_otoko.wav",
+  "text": "何台、入れるんだよ！",
+  "start": 11.15,
+  "end": 13.19,
+  "trim10ms": [
+   0,
+   204
+  ]
+ },
+ {
+  "n": "6",
+  "who": "kaisetsu",
+  "file": "lines/06_kaisetsu.wav",
+  "text": "これが、ゆずりすぎです。",
+  "start": 13.27,
+  "end": 14.87,
+  "trim10ms": [
+   0,
+   160
+  ]
+ },
+ {
+  "n": "7",
+  "who": "kaisetsu",
+  "file": "lines/07_kaisetsu.wav",
+  "text": "さらに、青信号も、無視させます。",
+  "start": 14.95,
+  "end": 17.29,
+  "trim10ms": [
+   0,
+   234
+  ]
+ },
+ {
+  "n": "8",
+  "who": "tokuda",
+  "file": "lines/08_tokuda.wav",
+  "text": "まあ、きれいなお花！",
+  "start": 17.37,
+  "end": 18.93,
+  "trim10ms": [
+   0,
+   156
+  ]
+ },
+ {
+  "n": "9",
+  "who": "onna",
+  "file": "lines/09_onna.wav",
+  "text": "青！青ですよ！",
+  "start": 19.01,
+  "end": 20.66,
+  "trim10ms": [
+   0,
+   165
+  ]
+ },
+ {
+  "n": "10",
+  "who": "kaisetsu",
+  "file": "lines/10_kaisetsu.wav",
+  "text": "これが、青信号無視です。",
+  "start": 20.74,
+  "end": 22.65,
+  "trim10ms": [
+   0,
+   191
+  ]
+ },
+ {
+  "n": "11",
+  "who": "kaisetsu",
+  "file": "lines/11_kaisetsu.wav",
+  "text": "しかし、右の車線は、まだ流れています。",
+  "start": 22.73,
+  "end": 25.61,
+  "trim10ms": [
+   0,
+   288
+  ]
+ },
+ {
+  "n": "12",
+  "who": "kaisetsu",
+  "file": "lines/12_kaisetsu.wav",
+  "text": "そこで、金森を追加します。",
+  "start": 25.69,
+  "end": 27.86,
+  "trim10ms": [
+   0,
+   217
+  ]
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "file": "lines/13_kanamori.wav",
+  "text": "おせぇんだよ！",
+  "start": 27.94,
+  "end": 29.24,
+  "trim10ms": [
+   0,
+   130
+  ]
+ },
+ {
+  "n": "14",
+  "who": "kaisetsu",
+  "file": "lines/14_kaisetsu.wav",
+  "text": "これが、車間無視です。",
+  "start": 29.32,
+  "end": 30.96,
+  "trim10ms": [
+   0,
+   164
+  ]
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "file": "lines/15_kanamori.wav",
+  "text": "どけどけ〜！",
+  "start": 31.04,
+  "end": 32.41,
+  "trim10ms": [
+   0,
+   137
+  ]
+ },
+ {
+  "n": "16",
+  "who": "onna",
+  "file": "lines/16_onna.wav",
+  "text": "きゃっ、危ない！",
+  "start": 32.49,
+  "end": 33.54,
+  "trim10ms": [
+   0,
+   95
+  ]
+ },
+ {
+  "n": "17",
+  "who": "kaisetsu",
+  "file": "lines/17_kaisetsu.wav",
+  "text": "これが、合図無視です。",
+  "start": 33.62,
+  "end": 35.25,
+  "trim10ms": [
+   0,
+   163
+  ]
+ },
+ {
+  "n": "18",
+  "who": "kaisetsu",
+  "file": "lines/18_kaisetsu.wav",
+  "text": "仕上げに、つまった交差点へ、入らせます。",
+  "start": 35.33,
+  "end": 38.19,
+  "trim10ms": [
+   0,
+   286
+  ]
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "file": "lines/19_kanamori.wav",
+  "text": "行ける行ける！…あれ？",
+  "start": 38.27,
+  "end": 40.51,
+  "trim10ms": [
+   0,
+   209
+  ]
+ },
+ {
+  "n": "20",
+  "who": "kaisetsu",
+  "file": "lines/20_kaisetsu.wav",
+  "text": "これが、交差点ふさぎです。",
+  "start": 40.59,
+  "end": 42.64,
+  "trim10ms": [
+   0,
+   205
+  ]
+ },
+ {
+  "n": "21",
+  "who": "kaisetsu",
+  "file": "lines/21_kaisetsu.wav",
+  "text": "完成です。四方向、すべて止まりました。",
+  "start": 42.72,
+  "end": 45.87,
+  "trim10ms": [
+   0,
+   290
+  ]
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "file": "lines/23_kanamori.wav",
+  "text": "誰だよ、渋滞作ったの！",
+  "start": 45.95,
+  "end": 48.48,
+  "trim10ms": [
+   0,
+   253
+  ]
+ },
+ {
+  "n": "24",
+  "who": "tokuda",
+  "file": "lines/24_tokuda.wav",
+  "text": "ほんと、迷惑よねえ〜",
+  "start": 48.56,
+  "end": 50.4,
+  "trim10ms": [
+   0,
+   184
+  ]
+ },
+ {
+  "n": "25",
+  "who": "kaisetsu",
+  "file": "lines/25_kaisetsu.wav",
+  "text": "2人を取りのぞくと、渋滞は消えました。",
+  "start": 50.48,
+  "end": 53.37,
+  "trim10ms": [
+   0,
+   289
+  ]
+ },
+ {
+  "n": "26",
+  "who": "minase",
+  "file": "lines/26_minase.wav",
+  "text": "あっ、動いた！",
+  "start": 53.45,
+  "end": 54.36,
+  "trim10ms": [
+   0,
+   81
+  ]
+ },
+ {
+  "n": "27",
+  "who": "kaisetsu",
+  "file": "lines/27_kaisetsu.wav",
+  "text": "ちなみに、車がたくさん並べば…",
+  "start": 54.44,
+  "end": 56.82,
+  "trim10ms": [
+   0,
+   238
+  ]
+ }
+]

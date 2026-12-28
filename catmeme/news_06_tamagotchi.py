@@ -101,7 +101,9 @@ def cuts():
         duo(MEET, of(AWK, PANIC), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         duo(MEET, of(WIDE, STUN), 0, "損は\n{n}億円です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.3, "red", font="dela", count=("{:.0f}", 0, 60, 1.0),
             sprites=monies(6, 380, 1540, 1050, -300, 0, 0)),
-        K(None, [], None, "なぜ、売れすぎたのに\n大赤字になったのか？", [(0.0, "don_hit", -8)], {"big"}, 2.7, "yellow", sprites=pops(QM, (220, 520, 1400, 1700, 960), (230, 860, 880, 250, 160), 190, 0.12)),
+        # 12/28 ユーザー指定（#5 と同じ）「演出変えて」：黒い画面に「？」をやめた。倉庫を暗くして集中線、箱が上から降ってくる、字は筆文字で大きく
+        K(SOUKO, [], None, "なぜ、売れすぎたのに\n大赤字になったのか？", [(0.0, "don_hit", -8), (0.1, "whoosh_shu", -8)], {"big", "dark", "zoom", "rays", "flash"}, 2.8, "yellow", font="brush",
+          sprites=[dict(img=BOX if k % 3 else EGG, x=140 + 235 * k, y=-260 - (k * 97) % 330, w=210 + (k % 3) * 30, mo="fly", vy=560 + (k % 3) * 90, wob=18, amp=0, ph=k * 0.19, front=False) for k in range(8)]),
     ]
     HOOK = len(b)
     # ---- 1. 発売（担当とバンダイ） ----

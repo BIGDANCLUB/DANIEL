@@ -114,7 +114,11 @@ def cuts():
           sprites=[glass(1520, 640, 480)] + pops(FRIESP or POTATO, (1040, 1240), (720, 860), 260, 0.2) + pops(NOPE, (1520,), (640,), 430, 0.9, True)),
         K(MEET, [], None, "このキャンペーンの月、\n売上は [[{n}%]]減った", [(0.0, "shock_piano", -6, 1.6), (0.2, "fall_hyuu", -12, 1.2)], {"big", "dark"}, 2.9, "yellow", count=("{:.0f}", 0, 17, 1.4),
           sprites=pops(CHART, (330, 1590), (820, 820), 330, 0.15) + monies(6, 420, 1500, 1000, -260) + (pops(LOGO, (960,), (800,), 240, 0.05) if LOGO is not None else [])),
-        K(None, [], None, "なぜ、こんなキャンペーンを\n始めてしまったのか？", [(0.0, "don_hit", -8)], {"big"}, 2.7, "yellow", sprites=pops(QM, (220, 520, 1400, 1700, 960), (230, 860, 880, 250, 160), 190, 0.12)),
+        # 12/28 ユーザー指定「演出変えて」：黒い画面に「？」をやめた。青空の看板を暗くして集中線、無料券が上から降ってくる、両わきに本物の砂時計、字は筆文字で大きく
+        K(KSIGN if os.path.exists(KSIGN) else MEET, [], None, "なぜ、こんなキャンペーンを\n始めてしまったのか？", [(0.0, "don_hit", -8), (0.1, "whoosh_shu", -8)], {"big", "dark", "zoom", "rays", "flash"}, 2.8, "yellow", font="brush",
+          sprites=([dict(img=TICKETP, x=130 + 150 * k, y=-260 - (k * 97) % 330, w=200 + (k % 3) * 30, mo="fly", vy=520 + (k % 3) * 90, wob=22, amp=0, ph=k * 0.19, ang=(k % 5) * 9 - 18, t0=0.11 * (k % 6), front=False) for k in range(12)]
+                   if TICKETP is not None else pops(QM, (220, 520, 1400, 1700, 960), (230, 860, 880, 250, 160), 190, 0.12))
+          + [glass(230, 850, 500, True), glass(1690, 850, 500, True)]),
     ]
     HOOK = len(b)
     # ---- 1. キャンペーンを決める（担当とマクドナルド） ----

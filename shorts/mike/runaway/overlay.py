@@ -13,7 +13,7 @@ def extra(n, t, u, p):
         if t > a - 0.4:
             p.txt("YOUR PUSH", 1170, 62, Y, 10, 380, 268)
         if t > a + 0.1:
-            p.txt("MULTIPLIED", 1090, 62, G, 10, 360, 850)
+            p.txt("MULTIPLIED", 965, 62, G, 10, 360, 850)
     if n == "gone" and t > when(2, "vacuum disappears") - 0.05:
         p.txt("VACUUM: GONE", 300, 108, R, 14, 860)
     if n == "burns" and t > when(2, "brick") - 0.1:

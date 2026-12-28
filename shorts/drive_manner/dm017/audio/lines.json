@@ -1,0 +1,176 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "text": "205円！？高ぇ！",
+  "file": "lines/01_kanamori.wav"
+ },
+ {
+  "n": "02",
+  "who": "kanamori",
+  "text": "下の道なら、175円だぞ！",
+  "file": "lines/02_kanamori.wav"
+ },
+ {
+  "n": "03",
+  "who": "minase",
+  "text": "あの、入れないんですか？",
+  "file": "lines/03_minase.wav"
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "text": "10リットルで、300円も損だろ！",
+  "file": "lines/04_kanamori.wav"
+ },
+ {
+  "n": "05",
+  "who": "minase",
+  "text": "でも、ランプついてますよ？",
+  "file": "lines/05_minase.wav"
+ },
+ {
+  "n": "06",
+  "who": "kanamori",
+  "text": "ついてから、もう50キロ走れたぜ！",
+  "file": "lines/06_kanamori.wav"
+ },
+ {
+  "n": "07",
+  "who": "minase",
+  "text": "えっ、50キロも…？",
+  "file": "lines/07_minase.wav"
+ },
+ {
+  "n": "08",
+  "who": "kanamori",
+  "text": "出口まで30キロ、余裕だって！",
+  "file": "lines/08_kanamori.wav"
+ },
+ {
+  "n": "09",
+  "who": "kanamori",
+  "text": "300円、もうかったぜ！",
+  "file": "lines/09_kanamori.wav"
+ },
+ {
+  "n": "10",
+  "who": "kanamori",
+  "text": "一応、暖房切っとくか",
+  "file": "lines/10_kanamori.wav"
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "text": "さ、さみぃ…",
+  "file": "lines/11_kanamori.wav"
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "text": "お！出口の看板だ！",
+  "file": "lines/12_kanamori.wav"
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "text": "勝った！俺の勝ちだ！",
+  "file": "lines/13_kanamori.wav"
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "text": "…あれ？",
+  "file": "lines/14_kanamori.wav"
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "text": "おい、動けって！",
+  "file": "lines/15_kanamori.wav"
+ },
+ {
+  "n": "16",
+  "who": "otoko",
+  "text": "なんで、進まないんだ！",
+  "file": "lines/16_otoko.wav"
+ },
+ {
+  "n": "17",
+  "who": "onna",
+  "text": "危ない！",
+  "file": "lines/17_onna.wav"
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "text": "あと、500メートルだぞ！？",
+  "file": "lines/18_kanamori.wav"
+ },
+ {
+  "n": "19",
+  "who": "keisatsu",
+  "text": "本線でのガス欠は、違反です",
+  "file": "lines/19_keisatsu.wav"
+ },
+ {
+  "n": "20",
+  "who": "kanamori",
+  "text": "えっ、ガス欠で！？",
+  "file": "lines/20_kanamori.wav"
+ },
+ {
+  "n": "21",
+  "who": "keisatsu",
+  "text": "反則金、9000円です",
+  "file": "lines/21_keisatsu.wav"
+ },
+ {
+  "n": "22",
+  "who": "kanamori",
+  "text": "きゅ、9000円！？",
+  "file": "lines/22_kanamori.wav"
+ },
+ {
+  "n": "23",
+  "who": "sagyo",
+  "text": "救援と給油で、約3万5千円です",
+  "file": "lines/23_sagyo.wav"
+ },
+ {
+  "n": "24",
+  "who": "kanamori",
+  "text": "さ、3万5千円！？",
+  "file": "lines/24_kanamori.wav"
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "text": "10リットルだけだぞ！？",
+  "file": "lines/25_kanamori.wav"
+ },
+ {
+  "n": "26",
+  "who": "sagyo",
+  "text": "基本料だけで、3万円をこえます",
+  "file": "lines/26_sagyo.wav"
+ },
+ {
+  "n": "27",
+  "who": "minase",
+  "text": "さっきの人だ…",
+  "file": "lines/27_minase.wav"
+ },
+ {
+  "n": "28",
+  "who": "kanamori",
+  "text": "300円、ケチっただけなのに…",
+  "file": "lines/28_kanamori.wav"
+ },
+ {
+  "n": "29",
+  "who": "kanamori",
+  "text": "下の道なら、175円なのに〜！",
+  "file": "lines/29_kanamori.wav"
+ }
+]

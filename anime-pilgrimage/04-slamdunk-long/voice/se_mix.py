@@ -26,13 +26,19 @@ def bed(a, b, name, db, ss=0, fade=.6):
     i = int(a * R); beds[i:i + len(x)] += x * 10 ** (db / 20)
 
 
+CAP = json.loads(next(l for l in open(HERE + '/../3d/web/voice.js') if 'CAPTIONS' in l).split(' = ', 1)[1].rstrip().rstrip(';'))
 V = json.load(open(HERE + '/out/voice_times.json')); S = lambda k, d=0: V[k][0] + d; E = lambda k, d=0: V[k][1] + d
 dash = lambda t, db=-26: se(t, 'dash_super_fast.mp3', db); pin = lambda t, n='kon.mp3': se(t, n, -23); card = lambda t: se(t, 'card_flip.mp3', -22); fact = lambda t: se(t, 'pikon.mp3', -23); stop = lambda t: se(t, 'taiko_dodon_01.mp3', -19)
 trainbed = lambda a, b, db=-27: bed(a, b, 'train_gatan_goton_loop.mp3', db, ss=2, fade=.5); waves = lambda a, b, db=-30, ss=38: bed(a, b, 'ambient_beach_waves.mp3', db, ss=ss, fade=1.0)
-# opening: a hit on every stamp, a swish on every cut, the map of Japan
-for k in ('o1', 'o2', 'o3'): se(V['HIT'][k], 'taiko_dodon_02.mp3', -17, .6)
-for k in ('o2', 'o3'): se(S(k, -.12), 'whoosh_shu.wav', -21)
-trainbed(0, S('o2'), -28); se(S('o4', -.15), 'whoosh_shu.wav', -21); pin(S('o4', .4)); dash(S('o4', 3.6)); pin(S('o4', 4.7)); dash(S('o4', 4.9)); pin(S('o4', 6.0), 'chirin.mp3'); se(S('o5', -.2), 'whoosh_shu.wav', -22); stop(S('o5', 2.5))
+# opening: the picture splits, the real place gets its stamp; then the hero, the three regions, the ride along the sea
+_t = lambda w, k: next(c[0] for c in CAP if w in c[2] and c[0] > S(k)); L2, L3 = _t('Hiroshima', 'o5'), _t('far north', 'o5')
+trainbed(0, S('o2'), -26)
+for k, d in (('o1', V['HIT']['o1'] - .1 - S('o1')), ('o2', .85), ('o3', .8)): se(S(k, d), 'whoosh_shu.wav', -20)
+for k in ('o2', 'o3'): card(S(k, -.1))
+for k in ('o1', 'o2', 'o3'): se(V['HIT'][k] + (.5 if k == 'o1' else 0), 'taiko_dodon_02.mp3', -17, .6)
+waves(S('o3'), S('o5'), -28); dash(S('o4', -.12), -23); se(S('o4', .3), 'taiko_dodon_01.mp3', -18); se(S('o4', 2.6), 'cymbal_light_maou.mp3', -26)
+trainbed(S('o5', -.08), L2, -25); dash(L2 - .5); se(L2, 'don_hit.mp3', -22); dash(L3 - .5); se(L3, 'don_hit.mp3', -22)
+se(S('o6', -.1), 'shine_kiraan_maou.mp3', -23); trainbed(S('o6'), S('o6', 2.4), -29); waves(S('o6', .5), E('o6', .4), -28); [card(S('o6', d)) for d in (2.0, 2.65, 3.4)]
 # Shonan
 pin(S('i1', 1.4)); waves(S('i2'), E('i4')); pin(S('i2', .3)); se(S('i3', .45), 'shine_kiraan_maou.mp3', -22); fact(S('i3', 1.0)); trainbed(E('i4', -2.6), E('i4', .1), -29)
 card(S('i5', .3)); fact(E('i5', -5.2)); dash(E('i7', -.1))

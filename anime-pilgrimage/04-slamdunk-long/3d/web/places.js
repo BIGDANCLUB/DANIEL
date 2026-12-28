@@ -58,6 +58,7 @@ function levelTrackBed({ meta: m, heights }, [bx0, bx1, bz0, bz1], r0, r1, ends)
       const q = j * m.gw + i; heights[q] += (t.y - heights[q]) * (1 - e) * Math.max(side, 0);
     }
 }
+const PHOTO_T = 1.95;                                       // film second at which the crossing matches the photo
 const STREET_RUN = [-47, -85, 262, 168];                     // the line shares the road between Enoshima and Koshigoe
 function buildShonan(ctx) {
   const { scene, groundHeight, patch, std, slots, material, marks } = ctx, ad = o => adopt(o, patch), S0 = enoden.nearest(CROSSING.x, CROSSING.z);
@@ -79,13 +80,25 @@ function buildShonan(ctx) {
     ribbon(a, b, 0, 7.4, .06, road); ribbon(a, b, 0, 2.5, .085, pale); for (const o of [-.567, .567]) ribbon(a, b, o, .1, .11, rail); for (const o of [-3.3, 3.3]) ribbon(a, b, o, .14, .09, line); }
   ad(track);
   // the train
-  const train = new THREE.Group(), set = ['rear', 'none', 'none', 'front'].map(cab => { const c = ad(buildCar({ cab })); train.add(c); return c; }); scene.add(train);
+  const train = new THREE.Group(), set = ['rear', 'none', 'none', 'front'].map(cab => { const c = ad(buildCar({ cab, wide: true })); train.add(c); return c; }); scene.add(train);
   const place = s => set.forEach((c, i) => { const k = s + (i - 1.5) * 12.8, a = enoden.at(k - 4.2), b = enoden.at(k + 4.2); c.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + RAIL_TOP, (a.z + b.z) / 2); c.rotation.set(-Math.atan2(b.y - a.y, 8.4), Math.atan2(b.x - a.x, b.z - a.z), 0, 'YXZ'); });
   // cars on the coast road: two lanes, parallel to the track on its seaward side
   const kit = Object.fromEntries(buildCars().map(k => [k.name, k])), paints = [0xf2f2ee, 0xf2f2ee, 0x1b1d20, 0x9da2a6, 0x5b6066, 0x23344f, 0x7b1f1c, 0xd8cdb4, 0x3d4a44], names = ['kei', 'compact', 'minivan', 'suv', 'sedan', 'kei', 'compact', 'keiTruck', 'van', 'minivan'], R = i => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5453; return v - Math.floor(v); }, cars = [], cg = new THREE.Group(); scene.add(cg);
   for (const k in kit) for (const p of kit[k].parts) patch(p.material);
   for (let i = 0; i < 44; i++) { const c = { name: names[Math.floor(R(i) * names.length)], lane: i % 2 ? 1 : -1, s: (i >> 1) * 38 + R(i + 9) * 20 - 420, v: 10.5 + R(i + 3) * .2, g: new THREE.Group() }, col = paints[Math.floor(R(i + 50) * paints.length)];
     for (const p of kit[c.name].parts) { let m = p.material; if (p.paint) { m = m.clone(); m.color.set(col); patch(m); } const o = new THREE.Mesh(p.geometry, m); o.castShadow = o.receiveShadow = true; c.g.add(o); } cg.add(c.g); cars.push(c); }
+  // the photo of the crossing shows a black van and a small red car behind it: two cars are timed to be there
+  for (const [i, name, col, s] of [[22, 'minivan', 0x15171a, 3.2], [23, 'compact', 0xb0201e, -6.5]]) { const c = cars[i], g = new THREE.Group(); for (const p of kit[name].parts) { let m = p.material; if (p.paint) { m = m.clone(); m.color.set(col); patch(m); } const o = new THREE.Mesh(p.geometry, m); o.castShadow = o.receiveShadow = true; g.add(o); } cg.remove(c.g); cg.add(g); c.g = g; c.v = 3.2; c.s = s - c.lane * c.v * PHOTO_T; }
+  // boards around the crossing, as in the photo (warning display on the signal, notices on the fences)
+  { const board = (x, y, z, w, h, face, draw) => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round(512 * h / w); const g = cv.getContext('2d'), tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; document.fonts.load('900 60px "Noto Sans JP"', 'ちゅうい線路内立入禁止').finally(() => { draw(g, cv.width, cv.height); tx.needsUpdate = true; });
+      const led = draw === LED, m = std(led ? { color: 0x050505, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 1.3, roughness: .5 } : { map: tx, roughness: .6 }), o = new THREE.Mesh(new THREE.BoxGeometry(w, h, .03), m); o.position.set(x, y, z); o.rotation.y = face * Math.PI / 180; ad(o); detail.add(o); };
+    const text = (g, s, x, y, px, col, W) => { g.fillStyle = col; g.font = `900 ${px}px "Noto Sans JP"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y, W); };
+    const LED = (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); text(g, 'ちゅうい', w / 2, h / 2, h * .62, '#ff8a1c', w * .92); };
+    const NO = (g, w, h) => { g.fillStyle = '#f3f1ec'; g.fillRect(0, 0, w, h); const r = w * .27, y = h * .34; g.lineWidth = w * .075; g.strokeStyle = '#c8202a'; g.fillStyle = '#23262a'; g.beginPath(); g.arc(w / 2, y - r * .52, r * .2, 0, 7); g.fill(); g.fillRect(w / 2 - r * .2, y - r * .28, r * .4, r * .95); g.beginPath(); g.arc(w / 2, y, r, 0, 7); g.moveTo(w / 2 - r * .7, y - r * .7); g.lineTo(w / 2 + r * .7, y + r * .7); g.stroke(); text(g, '線路内', w / 2, h * .7, w * .2, '#c8202a', w); text(g, '立入禁止', w / 2, h * .87, w * .2, '#c8202a', w * .92); };
+    const NOTE = (g, w, h) => { g.fillStyle = '#f0eee8'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8202a'; g.beginPath(); g.arc(w / 2, h * .28, w * .2, 0, 7); g.fill(); g.fillStyle = '#777'; for (let i = 0; i < 6; i++) g.fillRect(w * .12, h * (.52 + i * .07), w * (i % 3 === 2 ? .5 : .76), h * .025); };
+    const GREEN = (g, w, h) => { g.fillStyle = '#c9e265'; g.fillRect(0, 0, w, h); g.fillStyle = '#2b4a22'; for (let i = 0; i < 5; i++) g.fillRect(w * .08, h * (.16 + i * .16), w * (i ? .8 : .5), h * .06); };
+    board(1104.63, 12.6, 377.0, .82, .3, 172, LED); board(1105.13, 12.0, 377.3, .5, .68, 175, NOTE); board(1105.13, 11.38, 377.3, .5, .46, 175, NOTE);
+    board(1094.9, 11.72, 372.35, .72, .95, 114, NO); board(1094.42, 11.85, 371.32, .9, .52, 114, GREEN); }
   const a0 = enoden.at(S0), a1 = enoden.at(S0 + 20), sg = Math.sign(a1.x - a0.x);
   const placeCars = t => { for (const c of cars) { const L = 836; let s = c.s + c.lane * c.v * t; s = ((s + L / 2) % L + L) % L - L / 2; const p = enoden.at(S0 + sg * s), l = Math.hypot(p.dx, p.dz), ux = sg * p.dx / l, uz = sg * p.dz / l, off = c.lane > 0 ? 11.9 : 6.2, x = p.x - uz * off, z = p.z + ux * off, e = 1.6, dy = groundHeight(x + ux * e, z + uz * e) - groundHeight(x - ux * e, z - uz * e);
     c.g.position.set(x, groundHeight(x, z) + .03, z); c.g.rotation.set(-Math.atan2(dy, 2 * e) * c.lane, Math.atan2(ux * c.lane, uz * c.lane), 0, 'YXZ'); } };

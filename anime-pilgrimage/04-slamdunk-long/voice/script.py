@@ -9,11 +9,12 @@ SAY = {'Kamakura-Koko-Mae': '[Kamakura](/kˌɑmɑkˈuɹɑ/) [Koko](/kˈOkO/) [Ma
     Fumihiko_Maki='fˌumihˈikO mˈɑki', Hiratsuka='hiɹˈɑtsukɑ', Kainan='kˈInɑn', Takezato='tˌɑkAzˈɑtO', Bellmare='bˌɛlmˈɑɹA', Hiroshima='hˌiɹOʃˈimɑ', Ishida='ˈiʃidɑ', Sannoh='sˈɑnnO', Yuki_Onsen='jˈuki ˈOnsɛn', Akita='ˈɑkitɑ', Noshiro='nˈOʃiɹO', Kogyo='kˈOɡjO', Takehiko_Inoue='tˌɑkˈAhikO inˈOuA')}
 LINES = [
     # opening
-    ('o1', "This crossing, from the *Slam Dunk* anime?| *Real.*"),
-    ('o2', "This arena?| *Real.*"),
-    ('o3', "This beach?| *Real.*"),
-    ('o4', "But the map of Slam Dunk doesn't stop at one beach town.| It runs from *Shonan,*| to *Hiroshima,*| to the far north of *Akita.*"),
-    ('o5', "Today, we fly over all of it, in 3D.| *Ten real places.* One basketball story."),
+    ('o1', "This scene from *Slam Dunk?*| You can *stand in it.*"),
+    ('o2', "The arena from the tournament?| *Real.*"),
+    ('o3', "And this quiet beach?| *Real.*"),
+    ('o4', "*Hanamichi Sakuragi:* a red-haired rookie,| and a story fans still *cross the world for.*"),
+    ('o5', "From a *train by the sea,*| to the arenas of *Hiroshima,*| to a basketball town in the *far north.*"),
+    ('o6', "Today, we fly to *ten real places.*| The scenes, the towns,| and how to *visit them yourself.*"),
     # Shonan
     ('i1', "This is *Shonan:* a stretch of coast in Kanagawa,| about an hour by train from central Tokyo."),
     ('i2', "The island is *Enoshima.*| Pilgrims have crossed to its shrine for centuries,| long before anyone came here for anime."),

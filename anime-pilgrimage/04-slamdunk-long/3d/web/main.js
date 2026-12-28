@@ -288,6 +288,25 @@ function setMap(m) {
 function setFact(f) { const el = $('fact'); el.style.display = f ? 'block' : 'none'; if (!f) return; const h = `<b>${f.big}</b><span>${f.small}</span>`; if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } el.style.opacity = f.alpha; el.style.transform = `translateX(${(1 - f.alpha) * 46}px)`; }
 // the ten stops as a row of dots
 function setDots(n, a) { const el = $('dots'); el.style.opacity = a; if (el.dataset.n === String(n)) return; el.dataset.n = n; el.innerHTML = [...Array(10).keys()].map(i => `<i class="${i + 1 < n ? 'done' : i + 1 === n ? 'now' : ''}">${i + 1 === n ? n : ''}</i>`).join(''); }
+// a picture over the whole screen that splits along a slash
+function setArt(a) {
+  const el = $('art'); el.style.display = a ? 'block' : 'none'; if (!a) { $('slash').style.opacity = 0; return; } const h = el.children; el.style.filter = a.open > 0 ? 'drop-shadow(0 0 0 #fff)' : 'none';
+  [...h].forEach((d, i) => { const g = i ? 1 : -1, o = a.open; d.style.transform = `translate(${g * o * 1420}px, ${-g * o * 260}px)`; const im = d.firstChild; if (im.dataset.id !== a.id) { im.dataset.id = a.id; im.style.backgroundImage = `url(/private/${a.id}.jpg)`; im.style.backgroundPosition = a.at; } im.style.transform = `scale(${a.zoom})`; });
+  $('slash').style.opacity = a.open > 0 && a.open < .9 ? 1 - a.open : 0;
+}
+// the hero of the story, cut out of the supplied cover, in front of the real sea
+function setHero(h) {
+  const el = $('hero'); el.style.display = h ? 'block' : 'none'; if (!h) return; const e = 1 - (1 - Math.min(1, h.k / .42)) ** 3, out = Math.max(0, (h.k - h.T + .22) / .22), n = 1 - (1 - Math.max(0, Math.min(1, (h.k - .18) / .4))) ** 3;
+  $('hfig').style.transform = `translate(${(1 - e) * 700 + out * out * 900 - h.k * 9}px, ${(1 - e) * 60}px) scale(${1 + .012 * h.k})`;
+  $('hname').style.transform = `translateX(${(n - 1) * 900 - out * out * 1100 + h.k * 7}px)`;
+}
+// a small map of Japan that keeps up with the jumps
+function setMini(m) {
+  const el = $('mini'); el.style.opacity = m ? m.a : 0; if (!m) return; const P = JAPAN.spots, C = [['shonan', 1], ['hiroshima', m.l1], ['noshiro', m.l2]];
+  if (!el.firstChild) el.innerHTML = `<svg viewBox="205 95 350 350"><path d="${JAPAN.land}" fill="#f4efe2" stroke="#0b2f49" stroke-width="1.5"/><g id="mg"></g></svg>`;
+  const arc = (a, b, k) => { const p = P[a], q = P[b], c = [(p[0] + q[0]) / 2 + (q[1] - p[1]) * .22, (p[1] + q[1]) / 2 - Math.abs(q[0] - p[0]) * .22], at = t => [0, 1].map(i => (1 - t) ** 2 * p[i] + 2 * t * (1 - t) * c[i] + t * t * q[i]).map(z => z.toFixed(1)).join(','), l = [...Array(25).keys()].map(i => at(k * i / 24)).join(' '); return k > .01 ? `<polyline points="${l}" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/><polyline points="${l}" fill="none" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/>` : ''; };
+  $('mg').innerHTML = arc('shonan', 'hiroshima', m.l1) + arc('hiroshima', 'noshiro', m.l2) + C.map(([n, k]) => `<circle cx="${P[n][0]}" cy="${P[n][1]}" r="${(11 * k).toFixed(1)}" fill="#ffd400" stroke="#111" stroke-width="4" opacity="${k}"/>`).join('');
+}
 const cardEls = {};
 function setCards(cards) {
   for (const id in cardEls) cardEls[id].style.display = 'none';
@@ -300,7 +319,7 @@ function setCards(cards) {
 }
 async function loadCards(list) {                    // the pictures live in 3d/private and are simply left out when they are missing
   for (const c of list) {
-    const el = cardEls[c.id] = document.createElement('div'); el.className = 'card'; el.innerHTML = `${c.draw ? '' : `<img src="/private/${c.id}.jpg">`}${c.label ? `<div class="lb">${c.label}</div>` : ''}${c.credit ? `<div class="cr">${c.credit}</div>` : ''}`;
+    const el = cardEls[c.id] = document.createElement('div'); el.className = 'card'; el.innerHTML = `${c.draw ? '' : `<img src="/private/${c.pic || c.id}.jpg">`}${c.label ? `<div class="lb">${c.label}</div>` : ''}${c.credit ? `<div class="cr">${c.credit}</div>` : ''}`;
     Object.assign(el.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px', display: 'none' }); $('cards').appendChild(el);
     await el.firstChild.decode().catch(() => { el.dataset.bad = 1; });
   }
@@ -340,10 +359,11 @@ function drawShadows(focus, dist, moving, near) {
   if (!suns.some(l => l.shadow.needsUpdate)) return;
   window.groveLod(1); renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(tiny); renderer.render(scene, blind); renderer.shadowMap.needsUpdate = false; window.groveLod(0);
 }
+window.pick = (px, py) => { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(px / W * 2 - 1, 1 - py / H * 2), camera); r.far = 400; const h = r.intersectObjects(scene.children, true).filter(q => q.object.visible)[0]; return h ? [...h.point.toArray().map(v => +v.toFixed(2)), +h.distance.toFixed(1), h.object.name] : null; };
 window.renderAt = t => {
-  const f0 = TL.frame(t); if (!R[window.CAM?.region || f0.cam.region]) return;
+  const f0 = TL.frame(t); if (!R[window.CAM?.region || f0.cam.region]) { if (LAYER !== 'ui' || f0.pins.length || f0.areas?.length) return { skip: true }; drawUI(f0); return {}; }
   if (LAYER === '3d' && !window.CAM && (f0.cam.look || '') !== globalThis.FILM_LOOK) return { skip: true };         // this take has another light            // a chapter render that starts outside its regions
-  if (window.CAM?.region) setRegion(window.CAM.region); else setRegion(f0.cam.region); if (window.CAM) { Object.assign(f0.cam, window.CAM); f0.cam.y = window.CAM.y ?? groundHeight(f0.cam.x, f0.cam.z) + (window.CAM.up || 0); }
+  if (window.CAM?.region) setRegion(window.CAM.region); else setRegion(f0.cam.region); if (window.CAM) { Object.assign(f0.cam, window.CAM); f0.cam.y = window.CAM.y ?? groundHeight(f0.cam.x, f0.cam.z) + (window.CAM.up || 0); if ('train' in window.CAM) { f0.trainAt = window.CAM.train; f0.live = true; } }
   applyCamera(f0.cam); renderer.info.reset();
   if (LAYER !== 'ui' && !(f0.map?.k >= 1)) draw3D(t, f0);                       // nothing to draw behind the full map
   if (LAYER !== '3d') drawUI(f0);
@@ -378,6 +398,7 @@ function drawUI(f) {
   $('top').style.opacity = f.ui.alpha ?? 1; $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || '';
   const st = $('stamp'); st.style.display = f.stamp ? 'block' : 'none';
   if (f.stamp) { st.style.left = f.stamp.x ? f.stamp.x + '%' : ''; st.style.top = f.stamp.y ? f.stamp.y + '%' : ''; const q = Math.min(1, f.stamp.k / .13); st.className = f.stamp.cls; st.textContent = f.stamp.text; st.style.opacity = Math.min(1, .3 + q); st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${1 + .75 * (1 - q) ** 2})`; }
+  $('top').className = f.ui.right ? 'right' : ''; $('sub').className = f.hero ? 'left' : ''; setArt(f.art); setHero(f.hero); setMini(f.mini);
   setAreas(f.areas || [], camera); setPins(f.pins, camera);
 }
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });

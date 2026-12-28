@@ -133,6 +133,7 @@ function coachSurfaces(cab) {
     Rubber:[.84,.01], Chassis:[.84,.36,oxide], Upholstery:[.82,0],
     Cabin:[.54,.05,null,{emissive:0x38291a,emissiveIntensity:.45}],
     Windows:[.05,0,null,{transparent:true,opacity:.62,depthWrite:false}],
+    Glazing:[.07,.25],
     Headlamp:[.12,.18,null,{emissive:0xffe5b8,emissiveIntensity:cab==='front' ? 1.65 : 0}],
     Marker:[.16,.1,null,{emissive:0xdc2314,emissiveIntensity:cab==='rear' ? .8 : 0}]
   };
@@ -140,7 +141,8 @@ function coachSurfaces(cab) {
 
 // Dimensions are in metres. Build facing +Z, turning the finished geometry
 // through half a turn for the opposite driving end.
-export function buildCar({ cab }) {
+// wide: the newer front with one broad windscreen carried round the corners and low square lamps (default: the older front with two windows)
+export function buildCar({ cab, wide = false }) {
   if (!['front', 'rear', 'none'].includes(cab)) {
     throw new RangeError("cab must be 'front', 'rear' or 'none'");
   }
@@ -365,8 +367,9 @@ export function buildCar({ cab }) {
       if (i%5===4) continue;
       const normal=p=>vec(p.x-Math.sign(p.x)*(W-R),0,p.z-Math.sign(p.z)*(L-R)).normalize();
       const a=normal(last[i]),b=normal(last[i+1]);
-      tri(last[i],last[i+1],next[i+1],c,a,b,b);
-      tri(last[i],next[i+1],next[i],c,a,b,a);
+      const k=wide && cab!=='none' && c===cream && last[i].z>0 ? tint('Glazing',0x18232a) : c;
+      tri(last[i],last[i+1],next[i+1],k,a,b,b);
+      tri(last[i],next[i+1],next[i],k,a,b,a);
     }
     last = next;
   }
@@ -399,17 +402,27 @@ export function buildCar({ cab }) {
     const width = W-R;
     paint(-width,width,bottom,1.958,L);
     paint(-width,width,3.166,eave,L);
+    if (wide) {
+      windowTile(0,2.562,2*width,1.208,L,0.03,0.09,'wind');
+      box(0,2.562,5.905,.03,1.12,.03,rubber);
+      box(0,1.945,5.95,2*width,.05,.05,stripe);
+    }
     for (const s of sides) {
-      windowTile(s*width/2,2.562,width,1.208,L,0.04,0.136,'wind');
+      if (!wide) windowTile(s*width/2,2.562,width,1.208,L,0.04,0.136,'wind');
       const pivot = pt(s*0.719,1.978,5.97);
       turned((u,v,z) => pt(s*0.719+u,1.978+v,z),
         [[5.91,0.044],[6.024,0.044,rubber]],8,iron);
       bar(pivot,pt(s*0.423,2.396,5.97),0.036,black);
       bar(pt(s*0.275,2.164,6.003),pt(s*0.576,2.646,6.003),0.032,rubber);
-      turned((u,v,z) => pt(s*0.726+u,1.734+v,z),
+      if (wide) {
+        box(s*.69,1.36,5.955,.47,.25,.075,silver);
+        box(s*.60,1.36,5.985,.2,.17,.06,tint('Headlamp',0xfff2c2));
+        box(s*.80,1.36,5.985,.14,.17,.06,tint('Marker',0xc42f22));
+      }
+      if (!wide) turned((u,v,z) => pt(s*0.726+u,1.734+v,z),
         [[5.915,0.164],[5.982,0.164,shadowGreen],[6.016,0.13,silver],
          [6.016,0.107,iron],[6.054,0.092,porcelain]],24,tint('Headlamp',0xfff2c2));
-      turned((u,v,z) => pt(s*0.752+u,1.305+v,z),
+      if (!wide) turned((u,v,z) => pt(s*0.752+u,1.305+v,z),
         [[5.914,0.088],[5.98,0.088,dark],[6.012,0.063,silver]],16,tint('Marker',0xc42f22));
       // Grab irons and short steps below the cab windows.
       tube([pt(s*.867,1.477,5.921),pt(s*.871,1.428,6.037),pt(s*.871,1.204,6.037),

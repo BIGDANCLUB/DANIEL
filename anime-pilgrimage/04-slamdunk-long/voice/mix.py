@@ -14,7 +14,7 @@ for n, (key, text) in enumerate(LINES):
     if key in ('o1', 'o2', 'o3'):                                             # the hook: question, a tiny pause, "Real.", where the stamp lands
         q, w = [up(sf.read(f'{HERE}/hook/{(int(key[1]) - 1) * 2 + k:02d}_{key}{k}.wav')[0]) for k in (0, 1)]; q, w = [x * .1 / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) for x in (q, w)]
         a = np.concatenate([q, np.zeros(int(.13 * R)), w]); c = [0, len(q) / R + .13]; HIT[key] = round(s + c[1], 2)
-    subs += [[s + t, p] for t, p in zip(c, parts)]; wav.append((s, a)); rows.append((key, s, s + len(a) / R)); s = rows[-1][2] + (.16 if key in ('o1', 'o2') else GAP)
+    subs += [[s + t, p] for t, p in zip(c, parts)]; wav.append((s, a)); rows.append((key, s, s + len(a) / R)); s = rows[-1][2] + ({'o1': .62, 'o2': .45, 'o3': .5}.get(key, GAP))
 END = round(s - GAP + TAIL, 1); v = np.zeros(int(END * R))
 for s, a in wav: i = int(s * R); v[i:i + len(a)] += a[:len(v) - i]
 V = {k: [round(a, 2), round(b, 2)] for k, a, b in rows}; C = [[round(a - .05 if i else 0, 2), round(subs[i + 1][0] - .05, 2) if i + 1 < len(subs) else END, h] for i, (a, h) in enumerate(subs)]

@@ -52,6 +52,14 @@
   .mn { position: absolute; right: 90px; top: 150px; font: 400 120px/1 Anton, sans-serif; letter-spacing: 2px; -webkit-text-stroke: 14px #111; paint-order: stroke fill; }
 
   #areas svg { position: absolute; inset: 0; } .alab { position: absolute; transform: translate(-50%, -50%); font: 400 64px/1 Anton, sans-serif; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; color: #fff; -webkit-text-stroke: 11px #111; paint-order: stroke fill; } .alab.big { font-size: 128px; letter-spacing: 6px; -webkit-text-stroke-width: 16px; } .alab .ja { font-size: .5em; font-weight: 900; margin-left: .35em; color: #ffd400; vertical-align: .16em; -webkit-text-stroke-width: 10px; }
+  #top.right { left: auto; right: 64px; text-align: right; } #top.right #row { justify-content: flex-end; } #sub.left { right: 900px; left: 64px; bottom: 92px; text-align: left; font-size: 42px; white-space: nowrap; }
+  #art { position: absolute; inset: 0; display: none; overflow: hidden; } #art .h { position: absolute; inset: 0; } #art .h div { position: absolute; inset: 0; background-size: cover; }
+  #art .h:nth-child(1) { clip-path: polygon(0 0, 1180px 0, 740px 1080px, 0 1080px); } #art .h:nth-child(2) { clip-path: polygon(1180px 0, 1920px 0, 1920px 1080px, 740px 1080px); }
+  #slash { position: absolute; left: 948px; top: -100px; width: 26px; height: 1300px; background: #ffd400; border: solid #111; border-width: 0 7px; transform: rotate(22.2deg); opacity: 0; }
+  #hero { position: absolute; inset: 0; display: none; overflow: hidden; } #hfig { position: absolute; left: 1000px; top: 84px; width: 893px; transform-origin: 50% 100%; filter: drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(0 22px 34px rgba(0,0,0,.5)); }
+  #hname { position: absolute; left: 64px; top: 190px; font: 400 210px/1.02 Anton, sans-serif; letter-spacing: 3px; text-transform: uppercase; -webkit-text-stroke: 20px #111; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.55); } #hname em { font-style: normal; color: #ffd400; }
+  #hname small { display: inline-block; margin-top: 26px; font: 900 40px/1 Inter, sans-serif; letter-spacing: 1px; text-transform: none; -webkit-text-stroke: 0; color: #111; background: #fff; border: 6px solid #111; border-radius: 10px; padding: 12px 20px; text-shadow: none; }
+  #mini { position: absolute; right: 64px; top: 56px; width: 350px; height: 350px; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: #0f5a8c; border: 9px solid #fff; outline: 6px solid #111; box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; } #mini svg { width: 100%; height: 100%; }
   .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
   .pin .lab { font: 900 32px/1.1 Inter, sans-serif; color: #111; background: #fff; border: 5px solid #111; border-radius: 11px; padding: 8px 15px; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.5); }
   .pin .lab i { font-style: normal; font-family: Anton, sans-serif; font-weight: 400; background: #ffd400; display: inline-block; margin: -4px 10px -4px -10px; padding: 4px 12px; border-right: 4px solid #111; border-radius: 6px 0 0 6px; }
@@ -69,6 +77,9 @@
     <div id="shade"></div>
     <div id="areas"></div>
     <div id="pins"></div>
+    <div id="art"><div class="h"><div></div></div><div class="h"><div></div></div></div><div id="slash"></div>
+    <div id="hero"><div id="hname">Hanamichi<br><em>Sakuragi</em><br><small>No. 10 · Shohoku High</small></div><img id="hfig" src="/private/hero.png"></div>
+    <div id="mini"></div>
     <div id="cards"></div>
     <div id="jmap"></div>
     <div id="fact"></div>

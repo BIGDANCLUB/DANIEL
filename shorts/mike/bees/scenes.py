@@ -346,7 +346,7 @@ def under(n):
             update()
             for s, i in sides:  # both hands clamped over the mouth
                 w = joint(r, "Spine2")
-                contact(r, s, mouth(r, (i * 0.035, -0.035 - 0.02 * (i > 0), -0.035)), w + V((i * 0.55, -0.28, -0.1)), V((-i * 1.0, -0.05, 0.28)), V((0, 1, 0.05)), 8)
+                contact(r, s, mouth(r, (i * 0.035, -0.035 - 0.02 * (i > 0), -0.085)), w + V((i * 0.55, -0.28, -0.1)), V((-i * 1.0, -0.05, 0.28)), V((0, 1, 0.05)), 8)
             cam((0.25 - 0.25 * u, -2.45 + 0.65 * u, -0.92), (0, 0.1, -0.56), 32, 4 * sin(t * 1.7), 0.003)
         else:  # air: up he goes
             floating(r, (0, 0.1, mix(-1.05, -0.42, smooth(u, 0.05, 0.95))), t * 1.6)

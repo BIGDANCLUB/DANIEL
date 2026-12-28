@@ -58,10 +58,10 @@ def events():
     metal(0.34, 0.8)
     swish(0.05, 0.5, 200, 2400, 0.09, -0.5)
     for k in range(3):
-        hit(s["pumps"][0] + 0.03 + 0.217 * k, 0.8)
+        hit(s["pumps"][0] + 0.03 + 0.217 * k, 0.6)
         clunk(s["pumps"][0] + 0.03 + 0.217 * k, 1.2)
-    screech(s["spin"][0], 0.8, 0.17)
-    hit(s["spin"][0] + 0.02, 1.1)
+    screech(s["spin"][0] + 0.12, 0.7, 0.10)
+    hit(s["spin"][0] + 0.02, 0.55)
     hit(s["flip"][0] + 0.02, 1.7)
     metal(s["flip"][0] + 0.02, 1.4)
     metal(s["flip"][0] + 0.2, 0.8)

@@ -26,6 +26,8 @@ def extra(n, t, u, p):
         for i, w in enumerate(("once", "twice")):
             if t > when(5, w):
                 p.txt(str(i + 1), 430, 200, Y if i == 0 else R, 18, 200, 430 + 220 * i)
+    if n == "neutral" and t > when(7, "neutral") + 0.1:
+        p.txt("N", 470, 230, G, 20, 400)
     if n == "hold":
         p.txt("DON'T LET UP", 420, 92, G, 13, 800)
     if n == "scream":

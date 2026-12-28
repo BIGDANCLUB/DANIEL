@@ -334,7 +334,7 @@ def rolling(n):
         if n == "hazards":
             cam((-2.6 + 0.4 * u, 7.4 - 0.5 * u, 1.75), (0.3, -1.0, 0.95), 31, 0, 0.004)
         elif n == "shoulder":
-            cam((0.4, 10.4 - 0.6 * u, 4.4), (-1.5, -4.5, 0.4), 28, 0, 0.004)
+            cam((0.2 - 0.3 * u, 10.4 - 0.6 * u, 4.4), (-1.5 - 1.1 * u, -4.5, 0.4), 28, 0, 0.004)
         else:
             c = x - 0.9
             hot_.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 5 * v + 0.2
@@ -603,7 +603,7 @@ def two_faults():
         ped.rotation_euler.x = 0
         r, ped, m = sets[1]
         ped.rotation_euler.x = rad(11 * smooth(t, b + 0.1, b + 0.25) - 1.5 * abs(sin(t * 16)) * (t > b + 0.35))
-        cam((0.1 - 0.15 * u, -2.75 + 0.12 * u, 1.35), (0, 0, 0.95), 34, 0, 0.001)
+        cam((0.1 - 0.15 * u, -3.15 + 0.12 * u, 1.35), (0, 0, 0.95), 34, 0, 0.001)
 
     return go
 

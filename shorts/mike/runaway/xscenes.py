@@ -581,6 +581,14 @@ def two_faults():
             v = [(sx * 0.3, -0.54 + 0.30 * k / n, 0.42 * (k / n) ** 2.2) for k in range(n) for sx in (-1, 1)]
             o = mesh((0, 0, 0), v, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n - 1)], mat("d0432f", 0.7), m)
             o.modifiers.new("t", "SOLIDIFY").thickness = 0.02
+            dark = mat("26282c", 0.8)
+            line = lambda x, a, b: pipe([(x, *v[2 * k][1:]) for k in (a, (2 * a + b) // 3, (a + 2 * b) // 3, b)], 0.008, dark, m)
+            for x in (-0.3, 0.3):
+                line(x, 0, 17).data.bevel_depth = 0.014
+            for x in np.linspace(-0.22, 0.22, 6):
+                line(x, 2, 15).location.y = -0.004
+            for k in (0, 17):
+                rod((-0.3, *v[2 * k][1:]), (0.3, *v[2 * k][1:]), 0.014, dark, m)
         sets.append((r, ped, m))
 
     def go(t, u, n):

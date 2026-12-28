@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE))
 for i, d in enumerate((HERE.parent / "kit", HERE.parent / "elevator", BUS), 1):  # episode, then shared helpers
     if str(d) not in sys.path:
         sys.path.insert(i, str(d))
-for d in ("powerline", "ditching", "snake"):  # sets and people borrowed from earlier episodes, looked up last
+for d in ("runaway", "powerline", "ditching", "snake"):  # sets and people borrowed from earlier episodes, looked up last
     if str(HERE.parent / d) not in sys.path:
         sys.path.append(str(HERE.parent / d))
 import closing

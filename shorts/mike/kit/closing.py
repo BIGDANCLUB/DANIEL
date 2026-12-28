@@ -37,10 +37,14 @@ def adopt(keys, folder):
 
 
 def preview(shots, keys, folder, fps=8):
-    for n, a in zip(NAMES, FIRST):
+    """Small copies of the finished frames for the rough film."""
+    import cv2
+
+    for n, a, c in zip(NAMES, FIRST, COUNT):
         for j in keys[n]:
             d = folder / f"{j:04}.png"
-            k = math.ceil((j / fps - shots[n][0] + a / 24) * fps - 1e-6)
-            s = SKY / "draft" / f"{min(k, 527):04}.png"
-            if not d.exists():
-                os.link(s, d)
+            if d.exists():
+                continue
+            k = min(c - 1, max(0, math.ceil((j / fps - shots[n][0]) * 24 - 1e-6)))
+            im = cv2.imread(str(SKY / "production" / n / f"{a + k}.png"))
+            cv2.imwrite(str(d), cv2.resize(im, (360, 640), interpolation=cv2.INTER_AREA))

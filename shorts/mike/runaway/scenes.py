@@ -225,7 +225,7 @@ def front(n):
             face(r, t, down=7 * (1 - k), Focus=0.6, Smile=0.35 * k, OpenMouth=0.01)
             update()
             hands(r)
-            cam((-0.15 + 0.2 * u, -4.3 + 1.15 * u, 1.84 - 0.1 * u), (0.14 + 0.1 * u, -0.6, 1.3 + 0.04 * u), 34 + 3 * u, 0, 0.004)
+            cam((0.0 + 0.15 * u, -3.0 + 0.7 * u, 1.70 - 0.06 * u), (0.24 + 0.08 * u, -0.5, 1.22 + 0.02 * u), 31 + 2 * u, 0, 0.004)
         elif n == "off":
             road.go(0)
             a = when(8, "engine off")
@@ -270,7 +270,7 @@ def front(n):
             update()
             hands(r, 6 * sin(t * 6), "Left")
             contact(r, "Right", V((0.40 - 0.168, -0.545, 1.075)).lerp(V((0.28, -0.62, 0.62)), k), at(r, (-0.55, 0.0, 0.8)), V((0.1, -0.75, 0.3)).lerp(V((0.05, -0.5, -0.9)), k), V((0.3, -0.1, -1)).lerp(V((0.2, 0.9, -0.3)), k), 40)
-            cam((-0.1, -3.7 + 0.35 * u, 1.85), (0.2, -0.6, 1.28), 34, -4 * u, 0.012)
+            cam((0.0, -2.75 + 0.35 * u, 1.72), (0.26, -0.5, 1.15), 31, -4 * u, 0.012)
 
     return go
 
@@ -578,7 +578,8 @@ for k_ in "porch react chase catch hug".split():
 
 from reframe import reframed
 
-FRAME = {}
+# Room for the Shorts app's buttons: see cap.py
+FRAME = {"hundred": (0.80, 130), "stopped": (0.88, 110), "heavy": (0.80, 120), "gears": (0.80, 120)}
 
 
 def build(n):

@@ -8,6 +8,7 @@ from punch import punch
 
 def extra(n, t, u, p):
     if n == "booster":
+        p.txt("BRAKE BOOSTER", 330, 96, F, 13, 860)
         a = when(2, "multiplies")
         if t > a - 0.4:
             p.txt("YOUR PUSH", 1170, 62, Y, 10, 380, 268)
@@ -16,7 +17,7 @@ def extra(n, t, u, p):
     if n == "gone" and t > when(2, "vacuum disappears") - 0.05:
         p.txt("VACUUM: GONE", 300, 108, R, 14, 860)
     if n == "burns" and t > when(2, "brick") - 0.1:
-        p.txt("LIKE A BRICK", 300, 112, R, 14, 860)
+        p.txt("LIKE A BRICK", 1290, 104, R, 14, 820)
     if n == "needle":
         k = 3 if t > when(5, "a hundred") else 2 if t > when(5, "ninety") else 1 if t > when(5, "eighty") else 0
         if k:
@@ -30,9 +31,9 @@ def extra(n, t, u, p):
     if n == "scream":
         p.txt("TO THE RED LINE", 300, 84, "#FF9A4A", 12, 840)
     if n == "gears" and t > when(7, "connected"):
-        p.txt("DISCONNECTED", 400, 92, G, 13, 820)
-        p.txt("ENGINE", 760, 62, F, 10, 260, 236)
-        p.txt("WHEELS", 1080, 62, F, 10, 260, 236)
+        p.txt("DISCONNECTED", 260, 92, G, 13, 820)
+        p.txt("ENGINE", 700, 62, F, 10, 260, 250)
+        p.txt("WHEELS", 960, 62, F, 10, 260, 250)
     if n == "feeds":
         if t > when(8, "steering") - 0.1:
             p.txt("STEERING", 330, 104, Y, 14, 560)

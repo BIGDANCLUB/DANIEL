@@ -337,6 +337,11 @@ def _shift(out, dy, dx):
 
 def frame(b, t, rng):
     fx = b["fx"]
+    cnt = b.get("count")   # 数字が動く字幕（12/28 ユーザー指定：最初の30秒は動きを多く）。count＝(書き方, はじめ, おわり, 何秒で)。字幕の {n} の所に入る
+    if cnt:
+        u = min(1.0, t / cnt[3])
+        u = round((1 - (1 - u) ** 2) * 20) / 20
+        b = dict(b, text=b["text"].replace("{n}", cnt[0].format(cnt[1] + (cnt[2] - cnt[1]) * u)))
     if b.get("recap") is not None:   # 総括：前の場面を小さく見せて、下にまとめの一文（参考の形）
         out = np.zeros((H, W, 3), np.float32)
         src = b["recap"]
@@ -349,6 +354,8 @@ def frame(b, t, rng):
     if b["bg"] is None:
         out = np.zeros((H, W, 3), np.float32)
         k = min(1.0, t / 0.18)
+        for sp in b.get("sprites") or ():   # 黒い画面にも小物を出せる（？マークなど）
+            draw_sprite(out, sp, t)
         c = caption(b["text"], 150 if "big" in fx else 120, b["col"])
         D.put_np(out, c, W / 2, H / 2, 0.9 + 0.1 * k)
         if "shake" in fx and t < 0.4:

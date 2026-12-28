@@ -21,8 +21,9 @@ import kaisetsu as N
 import news_01_bitcoin as M
 from dopa import cat
 from kaisetsu import K, card
-from news_01_bitcoin import C, HUH, IMG, bg, duo, fact, pop, solo
-from news_02_hoover import emo, pace, shout
+from news_01_bitcoin import C, HUH, IMG, _panel, _put, bg, duo, fact, pop, solo
+from news_02_hoover import emo, monies, pace, shout
+from PIL import Image
 from news_04_kura import (ALOHA, AWK, CALL, COUNT, CRY, DESK, DOGS, EXC, FLIP, GF, GLAD, GLARE, GRUMP, HAM, HUHC, IGN, KIT, LAUGH, LYING, MARM, MEOWK, MOP, NORM, OLD, PANIC, PARIN, PEEK, PHONE,
                           PUNCH, RAGE, RIZZ, SHOW, SMUG, STUN, SULK, SUR, TALK, THINK, WAIL, WIDE, YELL)
 
@@ -34,6 +35,30 @@ N.SCALE.update({CALL: 1.05})
 JPF = N.bubble(N.flag("jp", 340), "r")
 PH6 = os.path.join(N.D.HERE, "backgrounds", "news", "06_tamagotchi")   # 実写の写真の置き場（まだ無い）
 EGG, BOX = N.emoji("\U0001F95A", 230), N.emoji("\U0001F4E6", 260)
+QM, RICE, BROOM, HEART = N.emoji("\u2753", 220), N.emoji("\U0001F35A", 220), N.emoji("\U0001F9F9", 220), N.emoji("\u2764", 200)
+
+
+def pops(img, xs, ys, w, t0=0.0, front=False):
+    """同じ小物を、少しずつずらしてポンポン出す"""
+    return [dict(img=img, x=x, y=y, w=w, mo="pop", t0=t0 + 0.12 * k, amp=10, wob=8, ph=k * 0.27, front=front) for k, (x, y) in enumerate(zip(xs, ys))]
+
+
+def queue(n, x0, y, dx):
+    """行列：猫の顔を横にずらっと並べて、ゆっくり進ませる（お店に並ぶ人たち）"""
+    cats_ = (NORM, KIT, SUR, EXC, THINK, GLARE, LYING, ALOHA)
+    return [dict(img=None, x=x0 + dx * k, y=y + (k % 2) * 26, w=250, mo="fly", vx=70, amp=10, ph=k * 0.31, front=False, head=(cats_[k % len(cats_)], 0, 0, 1.0, 0.62)) for k in range(n)]
+
+
+def pet(x, y, w=320, t0=0.0):
+    """猫の顔がついたたまご（画面の中のペットの代わり。たまごっちのキャラクターの絵は出さない）"""
+    return dict(img=EGG, x=x, y=y, w=w, mo="pop", t0=t0, amp=14, wob=8, front=False, head=(KIT, 0.0, 0.06, 0.6, 0.62))
+
+
+def _stamp(text):
+    """「売り切れ」の赤い札（ななめ）"""
+    im = _panel(520, 190, 26, fill=(225, 30, 30, 255), line=(255, 255, 255, 255))
+    _put(im, text, 110, 260, 92, (255, 255, 255))
+    return im.rotate(-9, expand=True, resample=Image.BICUBIC)
 
 
 def eggs(n, x0, x1, y0, front=0):
@@ -44,6 +69,9 @@ def eggs(n, x0, x1, y0, front=0):
 def boxes(n, x0, x1, y0, vy=120, front=1):
     """段ボール箱を n 個、上から降らせる（返品の山）"""
     return [dict(img=BOX, x=x0 + (x1 - x0) * k / max(1, n - 1), y=y0 - (k % 3) * 170, w=230 + (k % 3) * 40, mo="fly", vy=vy, ph=k * 0.23, wob=8, amp=8, t0=0.06 * k, front=k < front) for k in range(n)]
+
+
+SOLD = _stamp("売り切れ")
 
 
 def cuts():
@@ -57,31 +85,36 @@ def cuts():
     def big(name, bg_, says, se=(), dur=2.7): return N.bigmemo("06_tamagotchi/" + name, bg_, (TA, BD), says, se, dur)
 
     # ---- つかみ（0秒目から見せ場。①買えない ②すごく売れた ③作りすぎて余った ④いくらの損、の順） ----
+    # 12/28 ユーザー指定「最初の30秒が勝負」：最初の35秒は、全部のコマで何かが動く（売り切れの札・行列・数字のカウント・降ってくる箱・猫の顔のたまご・？マーク）
     music(RUSH)
     b += [
-        K(TOY, [(KY, SUR, 330)], 0, "たまごっちが\nどこにも売ってない！", [(0, "short_start_chirin", -6), (0.2, "run_away_pyupyupyun", -12)], {"zoom", "still"}, 2.7, "red", font="brush",
-          sprites=eggs(5, 900, 1760, 500)),
-        fact(TOY, "2年半で 4000万個。\n作っても作っても足りなかった", [(0.0, "shock_piano", -6, 1.6)], 2.9, "yellow"),
+        K(TOY, [(KY, SUR, 330)], 0, "たまごっちが\nどこにも売ってない！", [(0, "short_start_chirin", -6), (0.2, "run_away_pyupyupyun", -12)], {"zoom", "still"}, 2.6, "red", font="brush",
+          sprites=eggs(3, 900, 1300, 620) + pops(SOLD, (1180, 1560), (560, 800), 420, 0.35, True)),
+        K(TOY, [], None, "半日ならんでも\n買えない！", [(0.0, "cheer_applause", -14, 1.6)], {"big", "dark"}, 2.2, sprites=queue(8, -150, 880, 250)),
+        K(PLANT, [], None, "2年半で [[{n}万個]]。\n作っても作っても足りない", [(0.0, "shock_piano", -6, 1.6), (0.1, "power_up", -12)], {"big", "dark"}, 2.9, "yellow", count=("{:.0f}", 0, 4000, 1.6),
+          sprites=[dict(img=EGG, x=140 + 235 * k, y=1150 + (k % 3) * 90, w=170 + (k % 3) * 30, mo="fly", vy=-330, wob=12, amp=10, ph=k * 0.21, t0=0.05 * k, front=False) for k in range(8)]),
     ]
     music(KAMI, 0.2, -3)
     b += [
         K(SOUKO, [(TA, AWK, C)], 0, "作りすぎて\n山ほど余りました", [(0, "pc_warning", 2), (0.3, "armor_damage_hit", -10)], {"slide", "shake"}, 2.5, "red", font="brush",
           sprites=boxes(9, 150, 1770, 300)),
         duo(MEET, of(AWK, PANIC), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
-        duo(MEET, of(WIDE, STUN), 0, "損は\n60億円です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.2, "red", font="dela"),
-        card("なぜ、売れすぎたのに\n大赤字になったのか？", [(0.0, "don_hit", -8)], 2.9, "yellow", {"big"}),
+        duo(MEET, of(WIDE, STUN), 0, "損は\n{n}億円です", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.3, "red", font="dela", count=("{:.0f}", 0, 60, 1.0),
+            sprites=monies(6, 380, 1540, 1050, -300, 0, 0)),
+        K(None, [], None, "なぜ、売れすぎたのに\n大赤字になったのか？", [(0.0, "don_hit", -8)], {"big"}, 2.7, "yellow", sprites=pops(QM, (220, 520, 1400, 1700, 960), (230, 860, 880, 250, 160), 190, 0.12)),
     ]
     HOOK = len(b)
     # ---- 1. 発売（担当とバンダイ） ----
     music(MAIN)
     b += [
-        duo(MEET, of(PEEK, SMUG), 1, "日本の\n[[おもちゃ会社]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.4, place="1996年・バンダイ", note=IMG, pic=JPF, bubble=True),
-        duo(MEET, of(RIZZ, SHOW), 0, "新しいおもちゃを\n作りました", [(0, "idea_newtype_01", -8)], (), 1.9),
-        duo(MEET, of(RIZZ, SMUG), 1, "どんな物か\n言ってみろ", [(0, "quiz_question_01", -10, 1.2)], (), 1.9),
+        duo(MEET, of(PEEK, SMUG), 1, "日本の\n[[おもちゃ会社]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.4, place="1996年・バンダイ", note=IMG, pic=JPF, bubble=True,
+            sprites=[dict(img=EGG, x=-200 - 340 * k, y=260 + (k % 3) * 60, w=170, mo="fly", vx=480, wob=14, amp=14, ph=k * 0.3, front=False) for k in range(6)]),
+        duo(MEET, of(RIZZ, SHOW), 0, "新しいおもちゃを\n作りました", [(0, "idea_newtype_01", -8)], {"whip"}, 2.0, sprites=[pet(960, 640, 330, 0.2)]),
+        duo(MEET, of(RIZZ, SMUG), 1, "どんな物か\n言ってみろ", [(0, "quiz_question_01", -10, 1.2)], (), 1.8, sprites=[pet(960, 640, 330)]),
         *big("memo_tama", MEET, [(0, "画面の中の\nペットを育てます", (TALK, SMUG)), (0, "世話をしないと\n[[いなくなります]]", (DESK, STUN), (0, "boing_fail", -8)),
                                  (0, "夜中でも\nピーピー呼びます", (RIZZ, GRUMP), (0, "pi_beep", -8))], [(0, "peta", -6)]),
-        duo(MEET, of(PEEK, GRUMP), 1, "世話がいるのか。\nめんどうじゃないか？", [(0, "boing_03", -8)], (), 2.3),
-        duo(MEET, of(RIZZ, FLIP), 0, "めんどうだから\nかわいいんです", [(0, "sword_shakiin", -10)], (), 2.0),
+        duo(MEET, of(PEEK, GRUMP), 1, "世話がいるのか。\nめんどうじゃないか？", [(0, "boing_03", -8)], (), 2.3, sprites=[pet(960, 660, 300)] + pops(RICE, (700,), (480,), 190, 0.3) + pops(BROOM, (1220,), (480,), 190, 0.5)),
+        duo(MEET, of(RIZZ, FLIP), 0, "めんどうだから\nかわいいんです", [(0, "sword_shakiin", -10)], (), 2.0, sprites=[pet(960, 660, 320)] + pops(HEART, (760, 1160, 960), (470, 470, 380), 150, 0.2)),
         duo(MEET, of(PEEK, SMUG), 1, "こんな小さいのが\n売れるのか？", [(0, "question_hatena_maou", -8)], (), 2.0, sprites=eggs(1, 960, 960, 640)),
         duo(MEET, of(AWK, SHOW), 0, "……やってみないと\nわかりません", [(0, "button_42", -8)], (), 2.0),
         fact(TOY, "1996年11月23日 発売", [(0.0, "hyoshigi_01", -8)], 2.4),

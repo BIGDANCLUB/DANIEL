@@ -4,7 +4,7 @@
   "who": "kaisetsu",
   "text": "車がたくさん並べばそれはもう渋滞です。",
   "file": "lines/01_kaisetsu.wav",
-  "sec": 2.097,
+  "sec": 2.099,
   "take": "01_kaisetsu_ry"
  },
  {
@@ -276,7 +276,7 @@
   "who": "kaisetsu",
   "text": "しかし",
   "file": "lines/27_kaisetsu.wav",
-  "sec": 0.378,
+  "sec": 0.376,
   "take": "27_kaisetsu_ry"
  }
 ]

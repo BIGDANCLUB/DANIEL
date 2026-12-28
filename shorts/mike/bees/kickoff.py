@@ -10,8 +10,8 @@ def swarm(n):
     r, lids = gardener()
     yell = Scream(r)
     m = mower()
-    sw = Swarm(1300, 0.05, 4)
-    puff = Smoke(30, "e6e4dc", 5, 0.9, 0.55)
+    sw = Swarm(1500, 0.062, 4)
+    puff = Smoke(16, "e6e4dc", 5, 0.9, 0.4)
 
     def go(t, u, n):
         T = T0(n, t)
@@ -34,7 +34,7 @@ def swarm(n):
             return E * (1 - s) + H * s + np.array((0, 0, 0.35), "f") * np.sin(pi * s)
 
         sw.go(t, path, (0.55, 0.55, 0.5), trail=0.6, avoid=(tuple(joint(r, "Head") + V((0, -0.1, 0.06))), 0.2))
-        puff.go(t, [tuple(m.location + V((0, 0, 0.3)))], (0.5, -0.4, 0.4), 0.5, 1.5)
+        puff.go(t, [tuple(m.location + V((0, 0, 0.3)))], (-0.6, 1.6, 0.5), 0.2, 0.9)
         cam((-0.75 + 0.35 * u, y - 3.0, 1.05), (0.12, y, 1.28), 28, mix(-8, 7, u), 0.028)
         puff.aim()
 
@@ -79,7 +79,7 @@ def dive(n):
     r, lids = gardener()
     yell = Scream(r)
     sw = Swarm(1000, 0.05, 4)
-    sp = Spray(190, 4, (0.014, 0.04), (2.6, 6.2), (0.4, 3.0))
+    sp = Spray(190, 4, (0.014, 0.04), (2.6, 6.2), (0.4, 3.0), 0.75)
     lid = r["cap"]
 
     def go(t, u, n):
@@ -152,7 +152,7 @@ def out_(n):
     sw = Swarm(700, 0.034, 4)
     F = V((PX + 1.0, POOL[2] - 0.42, 0.02))
     wet = ball((F.x - 0.75, F.y, 0.022), (2.3, 0.75, 0.004), mat("a79f8d", 0.15))
-    drip = Spray(70, 5, (0.008, 0.022), (0.8, 2.4), (0.3, 1.5))
+    drip = Spray(70, 5, (0.008, 0.022), (0.8, 2.4), (0.3, 1.5), 0.15)
 
     def go(t, u, n):
         T = T0(n, t)
@@ -172,7 +172,7 @@ def out_(n):
         update()
         drip.go(T - a + 0.02, V((F.x - 0.9, F.y, 0.05)), 0.8, 0.03)
         sw.go(t, (F.x - 1.0, F.y + 0.1, 0.95 + 0.35 * smooth(u, 0.2, 1)), (0.85, 0.6, 0.32), floor=0.45)
-        cam((F.x - 1.05 + 0.5 * u, F.y - mix(1.5, 2.35, out(u)), mix(1.1, 1.95, out(u))), (F.x - 0.85, F.y, 0.16), 26, mix(14, 4, out(u)), 0.03 * math.exp(-b * 7) * (k == 1) + 0.003)
+        cam((F.x - 1.35 + 0.35 * u, F.y - mix(1.9, 2.7, out(u)), mix(1.3, 2.15, out(u))), (F.x - 1.02, F.y, 0.16), 26, mix(14, 4, out(u)), 0.03 * math.exp(-b * 7) * (k == 1) + 0.003)
         drip.aim()
 
     return go

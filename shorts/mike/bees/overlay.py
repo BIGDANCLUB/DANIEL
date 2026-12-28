@@ -9,8 +9,8 @@ from punch import punch
 def extra(n, t, u, p):
     if n == "breath":
         k = min(60, max(1, round(60 * u**0.8)))
-        p.txt(f"0:{k:02}" if k < 60 else "1:00", 420, 170, R if u > 0.7 else F, 18, 560)
-        p.txt("HOLDING YOUR BREATH", 530, 58, F, 9, 820)
+        p.txt(f"0:{k:02}" if k < 60 else "1:00", 1210, 150, R if u > 0.7 else F, 18, 560)
+        p.txt("HOLDING YOUR BREATH", 1310, 58, F, 9, 820)
     if n == "wait":
         p.txt("STILL WAITING", 330, 104, R, 13, 860)
     if n == "face" and t > when(2, "your face") - 0.25:
@@ -24,12 +24,8 @@ def extra(n, t, u, p):
     if n == "count":
         for w, s in (("thirty", "30"), ("twenty", "20"), ("ten", "10")):
             if t > when(5, w) - 0.05:
-                p.txt(s + " SECONDS", 330, 124, R if s == "30" else Y, 16, 860)
+                p.txt(s + " SECONDS", 430, 124, R if s == "30" else Y, 16, 860)
                 break
-    if n == "line":
-        p.txt("STRAIGHT LINE", 330, 104, G, 13, 840)
-    if n == "eyes":
-        p.txt("EYES CLEAR", 330, 104, G, 13, 820)
     if n == "quarter" and t > when(8, "quarter mile") - 0.1:
         p.txt("1/4 MILE", 300, 138, R, 16, 800)
         p.txt("about 400 m", 408, 58, F, 9, 600)

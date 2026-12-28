@@ -509,7 +509,8 @@ for k_ in "porch react chase catch hug".split():
 
 from reframe import reframed
 
-FRAME = {}
+# Room for the Shorts app's buttons: see cap.py
+FRAME = {"swat": (0.88, 110), "thousands": (0.9, 60), "hero": (0.88, 110), "go": (0.9, 90), "back": (0.86, 120), "yards": (0.9, 70), "shut": (0.92, 70), "line": (0.92, 70), "swarm": (0.92, 60)}
 
 
 def build(n):

@@ -391,7 +391,8 @@ def deep(k=1.0, top=0.0, bottom=-2.0, w=2.4):
 class Spray:
     """Ballistic drops thrown from a point at a moment."""
 
-    def __init__(self, n=120, seed=4, s=(0.012, 0.035), up=(2.0, 5.2), side=(0.3, 2.2)):
+    def __init__(self, n=120, seed=4, s=(0.012, 0.035), up=(2.0, 5.2), side=(0.3, 2.2), foam=1.0):
+        self.k = foam
         rng = random.Random(seed)
         m = mat("d9f3fb", 0.1, light=0.4)
         self.d = [(ball((0, 0, 0), (1, 1, 1), m), rng.uniform(0, 2 * pi), rng.uniform(*side), rng.uniform(*up), rng.uniform(*s)) for _ in range(n)]
@@ -407,7 +408,7 @@ class Spray:
         for o, d, a in self.f:
             q = clamp(T / (0.45 + 0.35 * a))
             o.location = (p[0] + 0.55 * d.x * out(q) * k, p[1] + 0.55 * d.y * out(q) * k, p[2] + 0.15 + 1.5 * a * sin(pi * min(1, q * 0.8)) * k)
-            o.scale = (0.42 * sin(pi * q) * k * on + 1e-4,) * 3
+            o.scale = (0.30 * self.k * sin(pi * q) * k * on + 1e-4,) * 3
 
     def aim(self):
         aim(self.f)

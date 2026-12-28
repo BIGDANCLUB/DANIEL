@@ -216,7 +216,7 @@ def hive(n):
     yard(near=(1, -1), pool=False)
     fill(tuple(HIVE), 0.7)
     sw = Swarm(700, 0.055, 9)
-    wave = [disc(0.93, 1.0, "ffd21f", 2.4, 0) for _ in range(4)]
+    wave = [disc(0.955, 1.0, "ffd21f", 2.0, 0) for _ in range(4)]
     glow_ = lamp(tuple(HIVE + V((0, -0.35, 0))), 0, "ffb020", 0.25)
 
     def go(t, u, n):
@@ -232,10 +232,10 @@ def hive(n):
         sw.go(t, path, (0.16 + 0.5 * k, 0.10 + 0.6 * k, 0.24 + 0.4 * k), trail=0.7)
         for i, o in enumerate(wave):
             q = (T * 1.5 - i * 0.25) % 1
-            o.location = V((mix(0.5, HIVE.x - 0.05, q), mix(-1.2, HIVE.y - 0.1, q), mix(1.15, HIVE.z, q)))
-            o.rotation_euler = (pi / 2, 0, rad(-22))
-            s = mix(0.5, 0.26, q)
-            o.scale = (s, s, 1)
+            o.location = HIVE + V((-0.03, -0.42 - 0.02 * i, 0))
+            o.rotation_euler = (pi / 2, 0, 0)
+            s = mix(0.62, 0.22, q)
+            o.scale = (s * 0.8, s, 1)
             o.hide_render = t > a + 0.1
         glow_.data.energy = 30 * k * (0.7 + 0.3 * sin(t * 30))
         cam((0.55 - 0.1 * u, -2.0 - 0.35 * k, 1.5), (HIVE.x - 0.22, HIVE.y, HIVE.z - 0.02), 31, 3 * sin(t * 9) * k, 0.002 + 0.012 * k)
@@ -510,7 +510,7 @@ for k_ in "porch react chase catch hug".split():
 from reframe import reframed
 
 # Room for the Shorts app's buttons: see cap.py
-FRAME = {"swat": (0.88, 110), "thousands": (0.9, 60), "hero": (0.88, 110), "go": (0.9, 90), "back": (0.86, 120), "yards": (0.9, 70), "shut": (0.92, 70), "line": (0.92, 70), "swarm": (0.92, 60)}
+FRAME = {"swat": (0.84, 135), "thousands": (0.9, 60), "hero": (0.78, 215), "go": (0.86, 115), "noswat": (0.86, 20), "back": (0.78, 240), "yards": (0.9, 70), "shut": (0.92, 70), "line": (0.92, 70), "swarm": (0.92, 60)}
 
 
 def build(n):

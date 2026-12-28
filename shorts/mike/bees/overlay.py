@@ -40,7 +40,7 @@ def extra(n, t, u, p):
         if t > when(10, "gone") - 0.05:
             p.txt("bee: gone", 430, 62, F, 9, 600)
     if n == "scrape" and t > when(10, "fast") - 0.1:
-        p.txt("FAST", 330, 138, G, 16, 600)
+        p.txt("FAST", 450, 138, G, 16, 600)
     if n == "throat" and t > when(11, "trouble") + 0.1:
         p.txt("AIRWAY SWELLING", 330, 96, R, 13, 880)
         if t > when(11, "that's nine") - 0.05:

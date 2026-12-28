@@ -172,7 +172,8 @@ def door(n):
             s0 = np.array((4.6, 3.0 - 1.3, 1.6), "f")
             path = lambda q: np.stack([np.full_like(q, 4.6), np.minimum(s0[1] + v * (q - a), y0 - 0.55), np.full_like(q, 1.5)], 1)
             sw.go(t, path, (0.6, 0.55, 0.5), trail=0.35)
-            cam((2.7 + 0.4 * u, 3.6 + 1.0 * u, 1.55), (4.5, 9.6, 1.15), 28, 0, 0.004 + 0.02 * (0 < t - a - 1.7 < 0.12))
+            z = smooth(u, 0, 0.75)
+            cam((2.9 + 0.2 * u, mix(-0.6, 4.4, z), 1.6), (4.5, mix(6.0, 9.6, z), 1.15), 28, 0, 0.004 + 0.02 * (0 < t - a - 1.7 < 0.12))
         update()
 
     return go
@@ -203,7 +204,7 @@ def indoors(n):
     lamp((1.9, -1.8, 1.6), 45, "e2efff", 1.2, (0, 0.8, 1.2))
     m = cast("mike")
     hood_ = Hood(m)
-    sw = Swarm(760, 0.045, 4)
+    sw = Swarm(1100, 0.07, 4)
     few = [Bee(None, 0.075, False) for _ in range(5)]
     glass_ = clear("dff2f8", 0.10, 0.05, 0.1)
     if n == "shut":
@@ -221,7 +222,7 @@ def indoors(n):
 
     def go(t, u, n):
         T = T0(n, t)
-        hood_.go(1 if n == "shut" else 1 - smooth(u, 0.05, 0.35))
+        hood_.go(1 if n == "shut" else 0 if n == "better" else 1 - smooth(u, 0.05, 0.35))
         if n == "shut":
             k = smooth(T, 0.22, 0.44)
             leaf.rotation_euler.z = rad(mix(-78, 0, k))
@@ -310,11 +311,11 @@ def section(n):
             st.root.scale = (1.55 * (1 - 0.3 * smooth(T, 0.4, 0.55)), 1.55, 1.55)
         if card:
             a = when(10, "scrape") + 0.32
-            q = smooth(t, a, a + 0.24)
+            q = smooth(t, a, a + 0.46)
             card.location.x = mix(-1.5, 1.7, q)
             card.location.z = 0.955
             card.rotation_euler = (0, rad(-24), 0)
-            f = max(0, t - a - 0.11)
+            f = max(0, t - a - 0.215)
             st.root.location = (3.4 * f, -0.06 - 0.6 * f, 0.95 + 3.4 * f - 5 * f * f)
             st.root.rotation_euler = (0, f * 14, 0)
         cam((0.16 - 0.16 * u, -3.7 + 0.3 * u, 1.05), (0.02, 0, 0.98), 38, 0, 0.0015)

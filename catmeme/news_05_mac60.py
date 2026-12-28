@@ -24,7 +24,8 @@ import news_01_bitcoin as M
 from kaisetsu import K, card
 from dopa import renda
 from news_01_bitcoin import C, HUH, IMG, bg, duo, fact, pop, solo
-from news_02_hoover import emo, monies, pace, shout
+from news_02_hoover import emo, monies, pace, ph, shout
+from PIL import Image
 from news_04_kura import (ALOHA, AWK, CALL, COOK, COUNT, CRY, DESK, DOGS, EAT, EAT2, EXC, FLIP, GF, GLAD, GLARE, GRUMP, HAM, HUHC, IGN, KIT, LAUGH, LYING, MARM, MEOWK, MOP, NORM, OLD, PANIC,
                           PEEK, PUNCH, RAGE, RIZZ, SHOW, SMUG, STUN, SULK, SUR, TALK, THINK, WAVE, WIDE, YELL)
 
@@ -34,8 +35,27 @@ MC, TA, KY, TO, MS = "マクドナルド", "担当", "お客さん", "友だち"
 TIRED = "sleepy_sleepy_cat"   # お店：へとへと。ほかの猫は news_04_kura と同じ持ち役（役ごとに何匹も用意して、ほぼ1コマごとに変える・12/27 ユーザー指定）
 N.SCALE.update({CALL: 1.05})
 JPF = N.bubble(N.flag("jp", 340), "r")
-PH5 = os.path.join(N.D.HERE, "backgrounds", "news", "05_mac60")   # 実写の写真の置き場（まだ無い）
+PH5 = os.path.join(N.D.HERE, "backgrounds", "news", "05_mac60")   # 実写の写真（12/28 ユーザー提供の5枚。人が写っている所は切ってある）。README.md に中身と注意
+
+
+def _card(name, w, edge=10):
+    """写真に白いふちをつけた小物（なければ None）"""
+    f = os.path.join(PH5, name)
+    if not os.path.exists(f):
+        return None
+    im = Image.open(f).convert("RGBA")
+    im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    if not edge:
+        return im
+    fr = Image.new("RGBA", (im.width + 2 * edge, im.height + 2 * edge), (255, 255, 255, 255))
+    fr.paste(im, (edge, edge))
+    return fr
+
+
+LOGO, KSIGN = _card("logo.png", 300, 0), os.path.join(PH5, "bg_sign.png")   # ロゴ／青空の看板（会社紹介の背景）
+WEBP, TICKETP, GLASSP, FRIESP = _card("web.jpg", 1150), _card("ticket.jpg", 300, 0), _card("glass_cut.png", 300, 0), _card("fries_cut.png", 420, 0)   # 告知の絵・無料券・砂時計（「Enjoy! 60 seconds」の本物・切り抜き）・ポテト（切り抜き）
 GLASS, BURGER, POTATO = N.emoji("\u23f3", 300), N.emoji("\U0001F354", 240), N.emoji("\U0001F35F", 240)
+BURGER, POTATO = _card("burger_cut.png", 320, 0) or BURGER, FRIESP or POTATO   # 12/28 飛ぶバーガーとポテトは、本物の写真の切り抜き（なければ絵文字）
 NOPE, TICKET, CHART, QM, BULB = N.emoji("\U0001F6AB", 300), N.emoji("\U0001F39F", 260), N.emoji("\U0001F4C9", 300), N.emoji("\u2753", 220), N.emoji("\U0001F4A1", 260)
 KAAN = renda("gong_kaan", 4, 0.15, 0.0, -9, cut=0.16) + [(0.6, "doon_heavy", -6)]   # 12/27 ユーザー指定：連打は特徴のある音で → ゴングの連打（カンカンカンカーン）＋ドーン。版権の音ではない
 
@@ -51,7 +71,14 @@ def pops(img, xs, ys, w, t0=0.0, front=False):
     return [dict(img=img, x=x, y=y, w=w, mo="pop", t0=t0 + 0.12 * k, amp=10, wob=8, ph=k * 0.27, front=front) for k, (x, y) in enumerate(zip(xs, ys))]
 
 
+def rglass(x, y, w=250, front=True):
+    """本物の砂時計（切り抜き）。なければ絵文字の砂時計"""
+    return glass(x, y, w, front)
+
+
 def glass(x, y, w=300, front=False):
+    if GLASSP is not None:   # 12/28 ユーザー提供の写真：キャンペーンの砂時計の実物
+        return dict(img=GLASSP, x=x, y=y, w=int(w * 0.62), mo="bob", amp=10, wob=6, front=front)
     return dict(img=GLASS, x=x, y=y, w=w, mo="bob", amp=10, wob=10, front=front)
 
 
@@ -70,34 +97,39 @@ def cuts():
     # 12/28 ユーザー指定「最初の30秒が勝負」：最初の35秒は、全部のコマで何かが動く（砂時計・飛ぶバーガー・数字のカウント・券・？マーク）。止まった絵に字だけ、のコマは作らない
     music(RUSH)
     b += [
+        # 0秒目：本物の告知の絵を画面いっぱいに近い大きさで（どの会社の何の話かを、絵で見せる）。無料券の実物がポンポン出る
+        K(DINER, [(KY, EXC, 180), (MS, WAVE, 1740)], 0, "60秒で出なかったら\nバーガーが[[無料]]！", [(0, "short_start_chirin", -6), (0.2, "shine_kira_01", -10)], {"dark"}, 2.8, pic=WEBP, photo=True, memo=True,
+          sprites=[dict(img=TICKETP, x=x_, y=y_, w=250, mo="pop", t0=0.5 + 0.16 * k, amp=10, wob=10, ph=k * 0.3, ang=a_, front=True) for k, (x_, y_, a_) in enumerate(((190, 310, -12), (1740, 290, 10), (470, 790, -6)))])
+        if WEBP is not None else
         K(DINER, [(KY, EXC, 330)], 0, "60秒で出なかったら\nバーガーが無料！", [(0, "short_start_chirin", -6), (0.2, "shine_kira_01", -10)], {"zoom", "still"}, 2.6, "red", font="brush",
           sprites=[glass(1180, 560, 420)] + pops(TICKET, (1500, 1680, 1560), (430, 600, 800), 230, 0.25)),
     ]
     music(KAMI, 0.2, -3)
     b += [
         K(BACK, [(MS, COOK, 420)], 0, "あと[[{n}秒]]！\n急げーー！！", [(0, "pc_warning", 2), (0.3, "run_away_pyupyupyun", -12)], {"slide", "shake"}, 2.3, "red", font="brush", count=("{:.0f}", 10, 3, 1.9),
-          sprites=burgers(9, 150, 1770, 620) + [glass(1560, 420, 300, True)]),
-        duo(DINER, md(EAT, CALL), 0, "ポテト、\n塩抜きで", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela", sprites=pops(POTATO, (960,), (760,), 300, 0.1) + pops(NOPE, (960,), (760,), 360, 0.45, True)),
+          sprites=burgers(9, 150, 1770, 620) + [glass(1560, 520, 480, True)]),
+        duo(DINER, md(EAT, CALL), 0, "ポテト、\n塩抜きで", [(0, "explosion_doon", -6)], {"lines", "big"}, 2.0, "red", font="dela", sprites=pops(FRIESP or POTATO, (960,), (740,), 360, 0.1) + pops(NOPE, (960,), (760,), 380, 0.45, True)),
         duo(DINER, md(EAT, COOK), 1, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
         K(BACK, [(MS, MOP, 330)], None, "塩抜きは[[作り直し]]。\n60秒には間に合わない", [(0.0, "doon_heavy", -8)], {"big", "dark"}, 2.7,
-          sprites=[glass(1500, 620, 380)] + pops(POTATO, (1080, 1260), (760, 880), 220, 0.2) + pops(NOPE, (1500,), (620,), 430, 0.9, True)),
+          sprites=[glass(1520, 640, 480)] + pops(FRIESP or POTATO, (1040, 1240), (720, 860), 260, 0.2) + pops(NOPE, (1520,), (640,), 430, 0.9, True)),
         K(MEET, [], None, "このキャンペーンの月、\n売上は [[{n}%]]減った", [(0.0, "shock_piano", -6, 1.6), (0.2, "fall_hyuu", -12, 1.2)], {"big", "dark"}, 2.9, "yellow", count=("{:.0f}", 0, 17, 1.4),
-          sprites=pops(CHART, (330, 1590), (820, 820), 330, 0.15) + monies(6, 420, 1500, 1000, -260)),
+          sprites=pops(CHART, (330, 1590), (820, 820), 330, 0.15) + monies(6, 420, 1500, 1000, -260) + (pops(LOGO, (960,), (800,), 240, 0.05) if LOGO is not None else [])),
         K(None, [], None, "なぜ、こんなキャンペーンを\n始めてしまったのか？", [(0.0, "don_hit", -8)], {"big"}, 2.7, "yellow", sprites=pops(QM, (220, 520, 1400, 1700, 960), (230, 860, 880, 250, 160), 190, 0.12)),
     ]
     HOOK = len(b)
     # ---- 1. キャンペーンを決める（担当とマクドナルド） ----
     music(MAIN)
     b += [
-        duo(MEET, of(PEEK, SMUG), 1, "日本の\n[[ハンバーガーチェーン]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.5, place="2012年12月・マクドナルド", note=IMG, pic=JPF, bubble=True,
-            sprites=[dict(img=BURGER if k % 2 else POTATO, x=-200 - 330 * k, y=250 + (k % 3) * 60, w=200, mo="fly", vx=520, wob=10, amp=14, ph=k * 0.3, front=False) for k in range(6)]),
+        duo(KSIGN if os.path.exists(KSIGN) else MEET, of(PEEK, SMUG), 1, "日本でいちばん大きい\n[[ハンバーガーチェーン]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash", "zoom"}, 2.7, place="2012年12月・マクドナルド", note=IMG,
+            sprites=[dict(img=BURGER if k % 2 else POTATO, x=-200 - 330 * k, y=800 + (k % 3) * 50, w=190, mo="fly", vx=520, wob=10, amp=14, ph=k * 0.3, front=False) for k in range(6)]),   # 12/28 写真：青空の看板
         duo(MEET, of(TALK, SHOW), 1, "うちの今の様子を\n言ってみろ", [(0, "quiz_question_01", -10, 1.2)], {"whip"}, 2.1),
         *big("memo_mac", MEET, [(0, "バーガーでは\n日本で[[いちばん]]です", (DESK, SHOW)), (0, "でも売上が\n[[9年ぶり]]にへりました", (AWK, STUN), (0, "boing_fail", -8)),
                                 (1, "お客さんを\n呼びもどしたい……", (SULK, CRY), (0, "tear_drop", -6))], [(0, "peta", -6)]),
         duo(MEET, of(RIZZ, OLD), 0, "いい案が\nあります", [(0, "idea_newtype_01", -8)], {"flash"}, 1.5, sprites=pops(BULB, (760,), (430,), 280, 0.05)),
         duo(MEET, of(RIZZ, SMUG), 0, "うちの強みは\n[[早さ]]です", [(0, "run_away_pyuun", -12)], (), 1.8,
             sprites=[dict(img=BURGER, x=-200 - 420 * k, y=560 + (k % 2) * 120, w=230, mo="fly", vx=1500, amp=6, ph=k * 0.3, front=False) for k in range(4)]),
-        duo(MEET, of(TALK, SMUG), 0, "60秒で出せなかったら\nバーガーの[[無料券]]をあげます", [(0, "coin_chariin", -8)], (), 2.8, sprites=[glass(960, 600, 300)] + pops(TICKET, (760, 1160), (840, 840), 200, 0.5)),
+        ph("ticket", of(TALK, SMUG), 0, "60秒で出せなかったら\nこの[[無料券]]をあげます", [(0, "coin_chariin", -8)], 3.0, MEET, d=PH5)   # 12/28 写真：バーガーの無料券の実物
+        or duo(MEET, of(TALK, SMUG), 0, "60秒で出せなかったら\nバーガーの[[無料券]]をあげます", [(0, "coin_chariin", -8)], (), 2.8, sprites=[glass(960, 600, 300)] + pops(TICKET, (760, 1160), (840, 840), 200, 0.5)),
         duo(MEET, of(PEEK, STUN), 1, "出せなかったら\n損するじゃないか", [(0, "question_hatena_maou", -8)], (), 2.0),
         duo(MEET, of(RIZZ, GRUMP), 0, "出せば\nいいんです", [(0, "button_22", -8)], (), 1.4),
         duo(MEET, of(PEEK, GLAD), 1, "……それも\nそうだな", [(0, "sparkle_kirakira_01", -10)], (), 1.6, "yellow"),
@@ -170,7 +202,8 @@ def cuts():
         duo(BACK, bk(MOP, COOK), 0, "会計の前から\n作り始めよう", [(0, "xylophone_transition", -10)], {"whip"}, 2.0),
         duo(BACK, bk(TIRED, COOK), 0, "注文が変わると\n[[2回]]作ることになるけど", [(0, "tom_high_maou", -8)], (), 2.5),
         duo(BACK, bk(TIRED, MARM), 1, "…………", [(0, "vibraslap", -8)], (), 1.2),
-        fact(BACK, "形の悪いバーガーが出て\n批判された、という記事もある", [(0.0, "gong_match_end", -10, 1.6)], 3.3),
+        ph("burgers", bk(TIRED, COOK), 0, "形の悪いバーガーが出て\n批判された、という記事もある", [(0.0, "gong_match_end", -10, 1.6)], 3.5, BACK, d=PH5, note="※写真はイメージです（当時の物ではありません）")   # 12/28 写真
+        or fact(BACK, "形の悪いバーガーが出て\n批判された、という記事もある", [(0.0, "gong_match_end", -10, 1.6)], 3.3),
         fact(DINER, "一方で、目立った混乱の\nなかった店もあった", [(0.0, "pafu", -6)], 2.8),
     ]
     music(LOFI, 30.0)

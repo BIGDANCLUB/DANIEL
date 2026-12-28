@@ -446,9 +446,9 @@ def frame(b, t, rng):
         elif "big" in fx:
             D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
         elif photo and b.get("memo"):   # メモを出している間のセリフ：メモの下・2匹の間に小さめに（12/26 ユーザー指定：メモの間もしゃべる）
-            bigm = b["memo"] is not True   # 大きいメモ：字幕は少しせまく。右の名札が長いとき（マクドナルド）は、かからないように左へ寄せる
-            c = caption(b["text"], 100, b["col"], 900 if bigm else 1060)
-            D.put_np(out, c, W / 2 - (max(0, len(b["cats"][-1][0]) - 4) * 85 if bigm and b["cats"] else 0), 946, k2)
+            long = max(0, len(b["cats"][-1][0]) - 4) if b["cats"] else 0   # 右の名札が長いとき（マクドナルド）は、字幕がかからないように少しせまくして左へ寄せる（大きいメモも写真も）
+            c = caption(b["text"], 100, b["col"], 900 if (b["memo"] is not True or long) else 1060)
+            D.put_np(out, c, W / 2 - long * 85, 946, k2)
         elif photo:
             D.put_np(out, c, W / 2, 700, k2)
         else:

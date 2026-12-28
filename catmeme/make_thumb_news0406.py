@@ -42,6 +42,25 @@ def main():
         import news_05_mac60 as K5
         one("news_05_thumb_1", K5.DINER, [(K5.EXC, 720, 420, False), (K5.COOK, 820, 1480, False)], "日本・2013年", (("60秒で出なければ無料！", "l"), ("ポテト、塩抜きで", "l"), "先に言えーー！！"), ("お客さん", "お店"), "jp")
         one("news_05_thumb_2", K5.MEET, [(K5.AWK, 800, 400, False), (K5.PANIC, 760, 1480, False)], "日本・2013年", (("60秒で出せば客がふえます", "r"), ("売上は17%へりました", "l"), "へってるじゃねえか！！"), ("担当", "バーガー会社"), "jp")
+        # 12/28 ユーザー指定「最初の30秒とサムネに力を入れる・どの会社かを絵で見せる」→ 案1（先に言えーー！！）をもとに、背景は青空の看板、まん中に当時の告知の絵、下にポテト → news_05_thumb_final.png
+        import make_thumb_news0203 as T23
+        from PIL import Image
+        B5 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backgrounds", "news", "05_mac60")
+        if os.path.exists(os.path.join(B5, "bg_sign.png")):
+            im, _ = T23.base(os.path.join(B5, "bg_sign.png"), [(K5.EXC, 700, 330, False), (K5.COOK, 800, 1570, False)])
+            T23.T1.where(im, "日本・2013年")
+            web = Image.open(os.path.join(B5, "web_red.jpg")).convert("RGBA")
+            web = web.resize((370, int(web.height * 370 / web.width)), Image.LANCZOS)
+            fr = Image.new("RGBA", (web.width + 12, web.height + 12), (255, 255, 255, 255)); fr.paste(web, (6, 6))
+            im.alpha_composite(fr, (T23.W // 2 - fr.width // 2, 192))
+            T23.say(im, "60秒で出なければ無料！", 62, T23.WHITE, T23.BLACK, (16, 44), anchor="l")
+            T23.say(im, "ポテト、塩抜きで", 66, T23.YELLOW, T23.BROWN, (16, 124), anchor="l")
+            T23.say(im, "先に言えーー！！", 118, T23.RED, T23.WHITE, (T23.W // 2, 452), max_w=T23.W - 20)
+            fries = Image.open(os.path.join(B5, "fries_cut.png")).convert("RGBA")
+            fries = fries.resize((150, int(fries.height * 150 / fries.width)), Image.LANCZOS)
+            im.alpha_composite(fries, (T23.W // 2 - 75, 720 - fries.height - 4))
+            T23.T1.role(im, "お客さん", 130); T23.T1.role(im, "お店", 1110)
+            im.convert("RGB").save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thumbs", "news_05_thumb_final.png"))
     if not only or "06" in only:
         import news_06_tamagotchi as K6
         one("news_06_thumb_1", K6.MEET, [(K6.AWK, 800, 400, False), (K6.PANIC, 760, 1480, False)], "日本・1990年代", (("たまごっちが売れすぎです", "r"), ("作りまくったら余りました", "l"), "60億円の損かよ！！"), ("担当", "おもちゃ会社"), "jp")

@@ -442,9 +442,9 @@ def frame(b, t, rng):
             c = caption(b["text"], (230 if "big" in fx else 150) if two else (290 if "big" in fx else 190), "fire" if bf == "fire" else b["col"], W - 60, brush=True if bf == "brush" else bf)
         hh, ww = c[1].shape[:2]
         if bf:
-            D.put_np(out, c, W / 2, (H * 0.40 if "big" in fx and not cats else 40 + hh / 2), k2 * (1.0 if t > 0.2 else 1.25 - 0.25 * t / 0.2))   # 大きめから縮んで決まる
+            D.put_np(out, c, W / 2, b.get("capy") or (H * 0.40 if "big" in fx and not cats else 40 + hh / 2), k2 * (1.0 if t > 0.2 else 1.25 - 0.25 * t / 0.2))   # 大きめから縮んで決まる。capy＝字の高さを決める（看板を見せたいとき）
         elif "big" in fx:
-            D.put_np(out, c, W / 2, H * 0.44 if not cats else 70 + hh / 2, k2)
+            D.put_np(out, c, W / 2, b.get("capy") or (H * 0.44 if not cats else 70 + hh / 2), k2)
         elif photo and b.get("memo"):   # メモを出している間のセリフ：メモの下・2匹の間に小さめに（12/26 ユーザー指定：メモの間もしゃべる）
             long = max(0, len(b["cats"][-1][0]) - 4) if b["cats"] else 0   # 右の名札が長いとき（マクドナルド）は、字幕がかからないように少しせまくして左へ寄せる（大きいメモも写真も）
             c = caption(b["text"], 100, b["col"], 900 if (b["memo"] is not True or long) else 1060)

@@ -59,6 +59,7 @@ for i in range(3, 26, 2): tok(max(.36, st("1") - .12 + i * .072), .012, .9 + .02
 for n in ("3", "12"): hit(st(n) + .25 + .42, .060)
 screech(at("14", "gapTop") + .10, .34, .016, -.1); screech(at("16", "cut") + .02, .55, .034, .1); screech(at("19", "kFront", .1), .26, .016, 0)
 pas(at("11", "right"), 1.3, .024, .3); pas(at("15", "weave"), 1.1, .040, -.2); pas(at("25", "out"), 1.4, .028, .3)
+pas(at("5a", "alley"), 1.1, .022, .2); horn(at("20b", "ladySide") + .55, .15, 1.02, .016, .2)
 horn(at("9", "sigPov") + .02, .13, 1., .014, -.2); horn(at("10", "longQ", .3), .14, .94, .014, .2); horn(at("20", "boxLow"), .15, 1.05, .018, -.3); horn(at("21", "crossTop") + .30, .16, .95, .018, .3); horn(at("21", "grand", .2), .15, 1.1, .016, -.2); horn(at("24", "longQ", .3), .13, 1., .012, .2)
 # 数は1話で15回くらいまで。話の節目だけ
 se("mokugyo_pokupoku", at("2", "flow") + .3, .028, .8); se("pikon", st("6") + .55, .055, .6); se("sparkle_kirakira_01", at("8", "flower"), .045, .9); se("pikon", st("10") + .55, .055, .6); se("taiko_dodon_01", at("12", "vanNear"), .050, .9)

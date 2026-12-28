@@ -29,6 +29,10 @@ def pace(x, sec):
     if r < .98: sec = -1
     r = min(r, 1.30 if sec in (2.1, 1.8) else 1.22); p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", "-af", f"atempo={r:.4f}", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout; return np.frombuffer(p, "<f4").astype(float)
 def run(n, src, w, up, sec, out, thick=1., st=0.):
+    if src.endswith('_ry.wav'):      # 青山龍星（VOICEVOX）は、速さも間も合成の時に決めてあるので、そのまま使う
+        x = load(src); x = x / np.abs(x).max() * .86
+        with wave.open(out, 'wb') as o: o.setparams((1, 2, R, 0, 'NONE', '')); o.writeframes((x * 32767).astype('<i2').tobytes())
+        return len(x) / R
     x = pace(deep(tight(lively(load(src), w, up, thick), *((.09 if '/21_' in src else .035, 6) if 'kaisetsu' in src else ())), st), sec); x = x / np.abs(x).max() * .86
     with wave.open(out, "wb") as o: o.setparams((1, 2, R, 0, "NONE", "")); o.writeframes((x * 32767).astype("<i2").tobytes())
     return len(x) / R

@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 def go(f):
     a = one(f); x = load(f); raw = len(tight(x, 1.0, 999)) / R; return a + (round(raw, 2), round(raw - len(tight(x, .035, 6)) / R, 2))
 if __name__ == '__main__':
-    F = [f for n in N for f in sorted(glob.glob(f'takes/{n}_{T[n]["who"]}_rf?.wav'))]
+    F = [f for n in N for f in sorted(glob.glob(f'takes/{n}_{T[n]["who"]}_r[fwx]?.wav'))]
     with ProcessPoolExecutor(2) as ex: S = list(ex.map(go, F))
     fit = lambda s: s[2] + s[3] + .30 * min(9, s[4]) - 1.0 * s[7]; top = [a for n in N for a in sorted([s for s in S if s[0] == n], key=lambda s: -fit(s))[:4]]
     with ThreadPoolExecutor(12) as ex: H = list(ex.map(lambda a: hear(a[:6]), top))

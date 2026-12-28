@@ -1,1 +1,276 @@
-[{"n": "01", "who": "kaisetsu", "text": "車がたくさん並べばそれはもう渋滞です。", "file": "lines/01_kaisetsu.wav", "sec": 2.884, "take": "01_kaisetsu_loop"}, {"n": "02", "who": "kaisetsu", "text": "しかし並べただけではみんな同じ速さで走ります。", "file": "lines/02_kaisetsu.wav", "sec": 3.313, "take": "02_kaisetsu_rp1"}, {"n": "03", "who": "kaisetsu", "text": "そこでゆずりすぎ車両を追加します。", "file": "lines/03_kaisetsu.wav", "sec": 2.582, "take": "03_kaisetsu_rl0"}, {"n": "04", "who": "tokuda", "text": "お先に、どうぞ〜！", "file": "lines/04_tokuda.wav", "sec": 1.14, "take": "04_tokuda_rp3"}, {"n": "05", "who": "otoko", "text": "何台、入れるんだよ！", "file": "lines/05_otoko.wav", "sec": 2.04, "take": "05_otoko_rt3"}, {"n": "06", "who": "kaisetsu", "text": "これがゆずりすぎです。", "file": "lines/06_kaisetsu.wav", "sec": 1.506, "take": "06_kaisetsu_rp3"}, {"n": "07", "who": "kaisetsu", "text": "さらに青信号も無視させます。", "file": "lines/07_kaisetsu.wav", "sec": 2.153, "take": "07_kaisetsu_rp1"}, {"n": "08", "who": "tokuda", "text": "まあ、きれいなお花！", "file": "lines/08_tokuda.wav", "sec": 1.56, "take": "08_tokuda_rp1"}, {"n": "09", "who": "onna", "text": "青！青ですよ！", "file": "lines/09_onna.wav", "sec": 1.65, "take": "09_onna_rf3"}, {"n": "10", "who": "kaisetsu", "text": "これが青信号無視です。", "file": "lines/10_kaisetsu.wav", "sec": 1.784, "take": "10_kaisetsu_rq1"}, {"n": "11", "who": "kaisetsu", "text": "しかし右の車線はまだ流れています。", "file": "lines/11_kaisetsu.wav", "sec": 2.365, "take": "11_kaisetsu_rp3"}, {"n": "12", "who": "kaisetsu", "text": "そこであおり運転を追加します。", "file": "lines/12_kaisetsu.wav", "sec": 2.138, "take": "12_kaisetsu_rl3s"}, {"n": "13", "who": "kanamori", "text": "おせぇんだよ！", "file": "lines/13_kanamori.wav", "sec": 1.3, "take": "13_kanamori_rp2"}, {"n": "14", "who": "kaisetsu", "text": "これが車間無視です。", "file": "lines/14_kaisetsu.wav", "sec": 1.441, "take": "14_kaisetsu_rp3"}, {"n": "15", "who": "kanamori", "text": "どけどけ〜！", "file": "lines/15_kanamori.wav", "sec": 1.37, "take": "15_kanamori_rp2"}, {"n": "16", "who": "onna", "text": "きゃっ、危ない！", "file": "lines/16_onna.wav", "sec": 0.95, "take": "16_onna_rq0"}, {"n": "17", "who": "kaisetsu", "text": "これが合図無視です。", "file": "lines/17_kaisetsu.wav", "sec": 1.538, "take": "17_kaisetsu_rq0"}, {"n": "18", "who": "kaisetsu", "text": "仕上げにつまった交差点へ入らせます。", "file": "lines/18_kaisetsu.wav", "sec": 2.445, "take": "18_kaisetsu_rp4"}, {"n": "19", "who": "kanamori", "text": "行ける行ける！…あれ？", "file": "lines/19_kanamori.wav", "sec": 2.09, "take": "19_kanamori_rp5"}, {"n": "20", "who": "kaisetsu", "text": "これが交差点ふさぎです。", "file": "lines/20_kaisetsu.wav", "sec": 1.91, "take": "20_kaisetsu_rq5"}, {"n": "21", "who": "kaisetsu", "text": "完成です。四方向すべて止まりました。", "file": "lines/21_kaisetsu.wav", "sec": 2.603, "take": "21_kaisetsu_rp1"}, {"n": "21b", "who": "otoko", "text": "トイレ、限界だ…！", "file": "lines/21b_otoko.wav"}, {"n": "22", "who": "kaisetsu", "text": "しかし作った2台も出られません。", "file": "lines/22_kaisetsu.wav"}, {"n": "23", "who": "kanamori", "text": "誰だよ、渋滞作ったの！", "file": "lines/23_kanamori.wav", "sec": 2.53, "take": "23_kanamori_rp1"}, {"n": "24", "who": "tokuda", "text": "ほんと、迷惑よねえ〜", "file": "lines/24_tokuda.wav", "sec": 1.84, "take": "24_tokuda_rp4"}, {"n": "25", "who": "kaisetsu", "text": "2台を取りのぞくと渋滞は消えました。", "file": "lines/25_kaisetsu.wav", "sec": 2.602, "take": "25_kaisetsu_rl0"}, {"n": "26", "who": "minase", "text": "あっ、動いた！", "file": "lines/26_minase.wav", "sec": 0.81, "take": "26_minase_rp1"}, {"n": "28", "who": "kaisetsu", "text": "材料はこの2台でした。", "file": "lines/28_kaisetsu.wav", "sec": 1.629, "take": "28_kaisetsu_rl7"}, {"n": "27", "who": "kaisetsu", "text": "しかし", "file": "lines/27_kaisetsu.wav", "sec": 0.484, "take": "27_kaisetsu_loop"}, {"n": "99", "who": "kaisetsu", "text": "しかし車がたくさん並べばそれはもう渋滞です。", "file": "x"}]
+[
+ {
+  "n": "01",
+  "who": "kaisetsu",
+  "text": "車がたくさん並べばそれはもう渋滞です。",
+  "file": "lines/01_kaisetsu.wav",
+  "sec": 2.32,
+  "take": "01_kaisetsu_loop"
+ },
+ {
+  "n": "02",
+  "who": "kaisetsu",
+  "text": "しかし並べただけではみんな同じ速さで走ります。",
+  "file": "lines/02_kaisetsu.wav",
+  "sec": 2.69,
+  "take": "02_kaisetsu_rf4"
+ },
+ {
+  "n": "03",
+  "who": "kaisetsu",
+  "text": "そこでゆずりすぎ車両を追加します。",
+  "file": "lines/03_kaisetsu.wav",
+  "sec": 1.884,
+  "take": "03_kaisetsu_rf9"
+ },
+ {
+  "n": "04",
+  "who": "tokuda",
+  "text": "お先に、どうぞ〜！",
+  "file": "lines/04_tokuda.wav",
+  "sec": 1.14,
+  "take": "04_tokuda_rp3"
+ },
+ {
+  "n": "5a",
+  "who": "tokuda",
+  "text": "あなたも、どうぞ！",
+  "file": "lines/5a_tokuda.wav"
+ },
+ {
+  "n": "05",
+  "who": "otoko",
+  "text": "何台、入れるんだよ！",
+  "file": "lines/05_otoko.wav",
+  "sec": 2.04,
+  "take": "05_otoko_rt3"
+ },
+ {
+  "n": "06",
+  "who": "kaisetsu",
+  "text": "これがゆずりすぎです。",
+  "file": "lines/06_kaisetsu.wav",
+  "sec": 1.052,
+  "take": "06_kaisetsu_rf6"
+ },
+ {
+  "n": "07",
+  "who": "kaisetsu",
+  "text": "さらに青信号も無視させます。",
+  "file": "lines/07_kaisetsu.wav",
+  "sec": 1.677,
+  "take": "07_kaisetsu_rf2"
+ },
+ {
+  "n": "08",
+  "who": "tokuda",
+  "text": "まあ、きれいなお花！",
+  "file": "lines/08_tokuda.wav",
+  "sec": 1.56,
+  "take": "08_tokuda_rp1"
+ },
+ {
+  "n": "09",
+  "who": "onna",
+  "text": "青！青ですよ！",
+  "file": "lines/09_onna.wav",
+  "sec": 1.65,
+  "take": "09_onna_rf3"
+ },
+ {
+  "n": "10a",
+  "who": "tokuda",
+  "text": "あら、もう赤だわ",
+  "file": "lines/10a_tokuda.wav"
+ },
+ {
+  "n": "10",
+  "who": "kaisetsu",
+  "text": "これが青信号無視です。",
+  "file": "lines/10_kaisetsu.wav",
+  "sec": 1.29,
+  "take": "10_kaisetsu_rf6"
+ },
+ {
+  "n": "11",
+  "who": "kaisetsu",
+  "text": "しかし右の車線はまだ流れています。",
+  "file": "lines/11_kaisetsu.wav",
+  "sec": 1.995,
+  "take": "11_kaisetsu_rf2"
+ },
+ {
+  "n": "12",
+  "who": "kaisetsu",
+  "text": "そこであおり運転を追加します。",
+  "file": "lines/12_kaisetsu.wav",
+  "sec": 1.85,
+  "take": "12_kaisetsu_rf1"
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "text": "おせぇんだよ！",
+  "file": "lines/13_kanamori.wav",
+  "sec": 1.3,
+  "take": "13_kanamori_rp2"
+ },
+ {
+  "n": "13b",
+  "who": "otoko",
+  "text": "近い近い！近いって！",
+  "file": "lines/13b_otoko.wav"
+ },
+ {
+  "n": "14",
+  "who": "kaisetsu",
+  "text": "これが車間無視です。",
+  "file": "lines/14_kaisetsu.wav",
+  "sec": 1.06,
+  "take": "14_kaisetsu_rf0"
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "text": "どけどけ〜！",
+  "file": "lines/15_kanamori.wav",
+  "sec": 1.37,
+  "take": "15_kanamori_rp2"
+ },
+ {
+  "n": "16",
+  "who": "onna",
+  "text": "きゃっ、危ない！",
+  "file": "lines/16_onna.wav",
+  "sec": 0.95,
+  "take": "16_onna_rq0"
+ },
+ {
+  "n": "16b",
+  "who": "kanamori",
+  "text": "合図？出すわけねぇだろ！",
+  "file": "lines/16b_kanamori.wav"
+ },
+ {
+  "n": "17",
+  "who": "kaisetsu",
+  "text": "これが合図無視です。",
+  "file": "lines/17_kaisetsu.wav",
+  "sec": 1.058,
+  "take": "17_kaisetsu_rf9"
+ },
+ {
+  "n": "18",
+  "who": "kaisetsu",
+  "text": "仕上げにつまった交差点へ入らせます。",
+  "file": "lines/18_kaisetsu.wav",
+  "sec": 1.87,
+  "take": "18_kaisetsu_rf9"
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "text": "行ける行ける！…あれ？",
+  "file": "lines/19_kanamori.wav",
+  "sec": 2.09,
+  "take": "19_kanamori_rp5"
+ },
+ {
+  "n": "20",
+  "who": "kaisetsu",
+  "text": "これが交差点ふさぎです。",
+  "file": "lines/20_kaisetsu.wav",
+  "sec": 1.31,
+  "take": "20_kaisetsu_rf4"
+ },
+ {
+  "n": "20b",
+  "who": "onna",
+  "text": "動けないんだけど！",
+  "file": "lines/20b_onna.wav"
+ },
+ {
+  "n": "21",
+  "who": "kaisetsu",
+  "text": "完成です。四方向すべて止まりました。",
+  "file": "lines/21_kaisetsu.wav",
+  "sec": 2.097,
+  "take": "21_kaisetsu_rf6"
+ },
+ {
+  "n": "21c",
+  "who": "kaisetsu",
+  "text": "渋滞の長さは3キロです。",
+  "file": "lines/21c_kaisetsu.wav"
+ },
+ {
+  "n": "21b",
+  "who": "otoko",
+  "text": "トイレ、限界だ…！",
+  "file": "lines/21b_otoko.wav",
+  "sec": 1.67,
+  "take": "21b_otoko_rf9"
+ },
+ {
+  "n": "22",
+  "who": "kaisetsu",
+  "text": "しかし作った2台も出られません。",
+  "file": "lines/22_kaisetsu.wav",
+  "sec": 1.73,
+  "take": "22_kaisetsu_rf7"
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "text": "誰だよ、渋滞作ったの！",
+  "file": "lines/23_kanamori.wav",
+  "sec": 2.53,
+  "take": "23_kanamori_rp1"
+ },
+ {
+  "n": "24",
+  "who": "tokuda",
+  "text": "ほんと、迷惑よねえ〜",
+  "file": "lines/24_tokuda.wav",
+  "sec": 1.84,
+  "take": "24_tokuda_rp4"
+ },
+ {
+  "n": "25",
+  "who": "kaisetsu",
+  "text": "2台を取りのぞくと渋滞は消えました。",
+  "file": "lines/25_kaisetsu.wav",
+  "sec": 2.05,
+  "take": "25_kaisetsu_rf6"
+ },
+ {
+  "n": "26",
+  "who": "minase",
+  "text": "あっ、動いた！",
+  "file": "lines/26_minase.wav",
+  "sec": 0.81,
+  "take": "26_minase_rp1"
+ },
+ {
+  "n": "28",
+  "who": "kaisetsu",
+  "text": "材料はこの2台でした。",
+  "file": "lines/28_kaisetsu.wav",
+  "sec": 1.32,
+  "take": "28_kaisetsu_rf0"
+ },
+ {
+  "n": "27",
+  "who": "kaisetsu",
+  "text": "しかし",
+  "file": "lines/27_kaisetsu.wav",
+  "sec": 0.413,
+  "take": "27_kaisetsu_loop"
+ },
+ {
+  "n": "99",
+  "who": "kaisetsu",
+  "text": "x",
+  "file": "x"
+ }
+]

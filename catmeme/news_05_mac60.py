@@ -87,8 +87,9 @@ def cuts():
     b, bgm = [], []
     def music(f, ss=0.0, g=0.0): bgm.append((len(b), f, ss, g))
     MAIN, RUSH, WONDER, END = "野良猫は宇宙を目指した.mp3", "著作権フリー BGM ジャズ 「Purple」（ピアノ、アップテンポ）.mp3", "なんでしょう？.mp3", "未来を創る君たちへ.mp3"
-    # 12/28 ユーザー提供の4曲：暴れん坊（いさましい・急ぐ場面）／コミカルに追いかけっこ（店のドタバタ）／リコーダー脱力小人の行進（まぬけな作戦）／やる気のないダースベイダーのテーマ（へとへとの店の裏）
-    ABARE, CHASE, RECO, VADER = "暴れん坊.mp3", "コミカルに追いかけっこ.mp3", "リコーダー脱力小人の行進.mp3", "～やる気のないダースベイダーのテーマ～ (320  kbps).mp3"
+    # 12/28 ユーザー提供の曲：暴れん坊（いさましい・急ぐ場面）／コミカルに追いかけっこ（店のドタバタ）／リコーダー脱力小人の行進（まぬけな作戦）
+    # 「やる気のないダースベイダーのテーマ」は、申し立てに引っかかったので使わない（12/29 ユーザー指定）
+    ABARE, CHASE, RECO = "暴れん坊.mp3", "コミカルに追いかけっこ.mp3", "リコーダー脱力小人の行進.mp3"
     KAMI, SAD, LOFI = "神の怒り.mp3", "手紙のさよなら.mp3", "2_23_AM.mp3"   # ショッキングな場面・悲しい場面・落ち着いた場面（12/27 ユーザー指定：BGMをこまめに切り替える）
     def of(t=PEEK, v=SMUG): return ((TA, t), (MC, v))            # 会社：担当（左）とマクドナルド（右）
     def hm(a=NORM, f=THINK): return ((KY, a), (TO, f))           # お客さん（左）と友だち（右）
@@ -194,7 +195,7 @@ def cuts():
         duo(DINER, md(SUR, MEOWK), 0, "7人目は\n何を頼んだの？", [(0, "cursor_move_02", -8)], (), 1.7),
         duo(DINER, md(SUR, MARM), 1, "持ち帰りを\n[[山ほど]]です", [(0, "armor_damage_hit", -10)], (), 1.7),
     ]
-    music(VADER, 1.0, -1)
+    music(LOFI, 0.6)   # 12/29 ユーザー指定：ダースベイダーの曲は申し立てに引っかかったので使わない
     b += [
         duo(BACK, bk(COOK, TIRED), 1, "昼の3時間が\n毎日 戦いだ……", [(0, "rumble_gogogo", -12, 1.6)], {"whip"}, 2.1, place="店の裏", note=IMG),
         duo(BACK, bk(MOP, TIRED), 0, "レジの人数を\nふやそう", [(0, "jump_low", -8)], (), 1.7),
@@ -215,9 +216,6 @@ def cuts():
         duo(DINER, md(NORM, MARM), 1, "持っていかないで\nください", [(0, "buzzer_wrong", -10)], (), 1.8),
         duo(DINER, md(KIT, MEOWK), 0, "砂が落ちるの、\n早くない？", [(0, "kon", -4)], (), 1.8, sprites=[glass(960, 640, 280)]),
         duo(DINER, md(SUR, CALL), 1, "うたがわないで\nください", [(0, "eat_taberu_01", -8)], (), 1.7),
-    ]
-    music(VADER, 15.0, -1)
-    b += [
         duo(BACK, bk(MOP, COOK), 0, "会計の前から\n作り始めよう", [(0, "xylophone_transition", -10)], {"whip"}, 2.0),
         duo(BACK, bk(TIRED, COOK), 0, "注文が変わると\n[[2回]]作ることになるけど", [(0, "tom_high_maou", -8)], (), 2.5),
         duo(BACK, bk(TIRED, MARM), 1, "…………", [(0, "vibraslap", -8)], (), 1.2),

@@ -55,6 +55,13 @@ def dart(d,k,i):
     valley=[1,.929,.653,.351,.18,.080,.010,.013,.067,.164,.318,.668,.929][i]
     return a,valley
 
+def press_angle(d,a):
+    # Ease each pressed dart out below the hip. As the hem releases, adjacent
+    # sections carry different phase and amplitude through a shallow S curve.
+    phase=1.02*sin(3*a+.17)+.64*cos(5*a-.47)
+    wave=sin((d-409)*.0208+phase)
+    return a+sstep(276,579,d)*(.036*wave+.012*sin(a*3+d*.0105))
+
 def shape(d,a,depth,offset=0,up=0):
     (r,f,b),(rx,yf,zf,yb,zb)=cross_section(d)
     t=d/672
@@ -64,9 +71,15 @@ def shape(d,a,depth,offset=0,up=0):
     undulation=t**1.48*(5.1*sin(a*4+.38)+3.5*sin(7*a+t))+1.1*sin(5*a+1.25*t)
     hang=4*t*(1-t)
     undulation+=hang*(2.4*sin(3*a+6*t)+1.44*sin(6*a-3.1*t))
-    x=s*(r-dent+undulation)
-    z=(f+b)/2+c*((f-b)/2-dent+undulation)
-    hem=14+12*s*s+8*depth+5.9*sin(6*a+1.4)+4.1*cos(3*a-.8)+6*c
+    phi=press_angle(d,a)
+    release=sstep(294,680,d)
+    # The fabric opens more at the centre front than on the bias at the side.
+    span=24.6+16*s*s+4.3*(1-c)+4.8*sin(4*a)*sin(2*a+.6)+3.5*sin(7*a)
+    fold=lerp(dent,span*depth+offset,release)
+    billow=undulation+release*(3.6*sin(3*a+.018*d)+2.1*cos(a*6-.023*d))
+    x=sin(phi)*(r-fold+billow)
+    z=(f+b)/2+cos(phi)*((f-b)/2-fold+billow)
+    hem=14+18*s*s+(7+4*sin(3*a+.8))*depth+4.8*sin(6*a+1.4)+2.8*cos(3*a-.8)+5*c
     y=1062-d+hem*t**2.45+up-hang*(1-depth)*(.92+4.5*sin(2*a+2.6*t))
     p=np.array([x,y,z])
     # Flatten over both knees and release the pressed folds down each side.
@@ -98,7 +111,7 @@ def add(part,d,a,depth,offset=0,up=0,ao=None):
 def skirt():
     obj=Part('Skirt / pressed pleats','Skirt','Skirt',.40)
     rows=[];vs=[]
-    stations=[0,10,22,58,100,139,174,222,302,372,415,452,490,541,594,640,665,670,672]
+    stations=[0,10,22,58,100,139,174,222,302,372,415,452,490,532,570,607,640,665,670,672]
     for d in stations:
         row=[]
         for k in range(N):
@@ -121,7 +134,8 @@ def skirt():
         d=stations[stn]
         for j,src in enumerate(outer_rows[stn]):
             a,depth=dart(d,j//COLS,j%COLS)
-            inside=np.array([sin(a),0,cos(a)])
+            phi=press_angle(d,a)
+            inside=np.array([sin(phi),0,cos(phi)])
             pad=inset*inside
             p=obj.p[src]-pad
             v=obj.v(p,obj.w[src],.66-.23*depth)

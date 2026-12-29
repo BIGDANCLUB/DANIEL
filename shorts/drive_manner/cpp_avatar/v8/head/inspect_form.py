@@ -108,14 +108,14 @@ def verify():
         try:winding(skin,morph(skin,values))
         except AssertionError as e:raise AssertionError((values,e)) from e
     worst=inside(skin)
-    offsets=[(z-face.surf(x,y))*1000*S for m in PARTS if m.name.startswith(('Fringe blade.','Fly.'))
+    offsets=[(z-face.surf(x,y))*1000*S for m in PARTS if m.name.startswith(('Fringe blade.','Fringe rim.','Fly.'))
              for x,y,z in m.p if 109<=y<=220]
     print(len(trials),'poses. Oral clearance',round(worst,4),'px. Forehead range',min(offsets),max(offsets),'mm')
     assert 3<=min(offsets) and max(offsets)<=12
     assert worst>=0
     record=dict(poses=len(trials),loops_per_aperture=13,oral_minimum_px=round(worst,3),
                 fringe_depth_mm=[round(min(offsets),3),round(max(offsets),3)],
-                open_height_px={k:round(float(np.ptp(p[skin.topology['mouth',1][11],1])),3)
+                centre_gap_px={k:round(float(np.ptp(p[np.asarray(skin.topology['mouth',1][11])[[19,57]],1])),3)
                                 for k,p in skin.shapes.items() if k in face.MOUTH})
     (OUT/'deformation.json').write_text(json.dumps(record,indent=2)+'\n')
 if __name__=='__main__':verify()

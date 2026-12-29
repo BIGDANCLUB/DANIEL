@@ -107,6 +107,19 @@ def readback(doc):
     from export import groups,channel
     buf=(ROOT/'body.glb').read_bytes()
     bin_start=struct.unpack_from('<I',buf,12)[0]+28
+    # Match the packed PNGs byte-for-byte, including their atlas resolution.
+    import io
+    from PIL import Image
+    packed=[image.packed_file.data for image in bpy.data.images if image.packed_file]
+    assert all('uri' not in r for r in doc['buffers']+doc['images'])
+    for image in doc['images']:
+        v=doc['bufferViews'][image['bufferView']]
+        start=bin_start+v.get('byteOffset',0)
+        raw=buf[start:start+v['byteLength']]
+        assert raw==(ROOT/'textures'/(image['name']+'.png')).read_bytes() and raw in packed
+        with Image.open(io.BytesIO(raw)) as tex:
+            assert tex.size==(2048,2048) and tex.format=='PNG'
+            tex.verify()
     def data(i):
         a=doc['accessors'][i]
         v=doc['bufferViews'][a['bufferView']]
@@ -162,7 +175,7 @@ def readback(doc):
         assert iv==len(obj.data.vertices) and count==len(idx)
     assert max_error<.001 and max_weight<1e-6,(max_error,max_weight)
     return dict(maxPositionOrShapeDeltaMm=round(float(max_error),7),maxWeightDelta=float(max_weight),
-                uvCornersMatch=True,colorsMatch=True)
+                uvCornersMatch=True,colorsMatch=True,identicalPackedPng2048=len(packed))
 
 def glb_check():
     doc=readjson(ROOT/'body.glb')

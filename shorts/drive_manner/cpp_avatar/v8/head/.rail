@@ -1,0 +1,18 @@
+            long=i>=3
+            cuts=38 if long else 20
+            def crown(t,u,w):
+                station=t*cuts
+                f=min(station,18.)/20 if long else t
+                taper=1. if long else .006+.994*(1-smooth((f-.79)/.21))
+                q=i+u*.547*taper
+                h=(w*(4.21+.71*(i%2))+.49*(i%2))*(.22+.78*smooth(f*11))
+                h*=(1-.21*smooth((q-3.3)/1.8))
+                x,y,z=fan(s,f,q,h*taper)
+                if long:
+                    y=mix(y,927-23*(5-i)+4*s,sat((station-18.)/(cuts-18)))
+                    qx,_,qz=side_panel(y,s,i,u,w)
+                    a=smooth((y-(108 if i==3 else 85))/(98 if i==3 else 133))
+                    return mix(x,qx,a),y,mix(z,qz,a)
+                tuck=smooth((t-.748)/.252)
+                return x-s*(11+4.8*i)*tuck,y,z+tuck*(4+2*i)
+            m=lock('Temple.%d.%d'%(s,i),crown,cuts,8,reverse=s<0,bone="fall",ao=.96)

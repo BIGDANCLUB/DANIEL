@@ -15,7 +15,10 @@ def collar():
                 h=y-14*sstep(1367,1404,y)-(5.7 if y<1380 else 4)*cos(a)
                 row.append(part.v([x*sin(a),h,-9+z*cos(a)+1.9*sstep(1364,1400,h)],tr(h),.60 if j>5 and mat=='Trim' else .97))
             rows.append(row)
-        part.grid(rows)
+        path=np.array(part.p).reshape(len(section),48,3)
+        lengths=np.linalg.norm(np.diff(path,axis=0),axis=2).mean(axis=1)
+        part.grid(rows,vs=np.r_[0,np.cumsum(lengths)]/lengths.sum())
+
 def tuck(y,z):
     return 13*exp(-((y-1214)/43)**2-((z+9)/49)**2)
 
@@ -87,7 +90,7 @@ def knit():
                 if not side:z+=2.1*sin(a*2)**2*sstep(1150,1195,y)*sstep(1280,1220,y)
                 h=y-sstep(1310,1364,y)*5.7*cos(a)*(1-u**8)+sstep(1120,1085,y)*1.6*sin(3*a)
                 if y>=1214:h+=hfit
-                occ=1-.145*max(0,rib)-.20*sstep(1100,1080,y)-.10*sstep(1353,1364,y)
+                occ=1-.115*(.5+.5*rib)**1.22-.20*sstep(1100,1080,y)-.10*sstep(1353,1364,y)
                 x-=np.sign(x)*tuck(h,z)*sstep(39,90,abs(x))
                 idx=part.v([x,h,z],facing_weights(x,h,z),occ)
                 row.append(idx)
@@ -108,6 +111,22 @@ def knit():
                     l,h=P[a],P[c]
                     q=(P[b][1]-l[1])/(h[1]-l[1])
                     part.p[b]=lerp(P[b],lerp(l,h,q),(.24+.13*exp(-((P[b,1]-1174)/59)**2))*sstep(2,7,min(i,n-i)))
+    # Relax the two courses beside each groove together at the change of
+    # curvature under the arm. Lock the sleeve opening and the collar seam.
+    P=np.array(part.p)
+    amount=(.16+.19*np.exp(-((np.abs(P[:,0])-88)/36)**2))*np.exp(-((P[:,1]-1188)/58)**4)
+    # Keep several courses on the facing's common weight gradient. Smoothing
+    # just the second ring can make the rear panel fold as the arm comes down.
+    ease=[sstep(3,9,min(i,n-i)) for i in range(n+1)]
+    for g in grids:amount[np.array(g)]*=ease
+    P=part.course_average(P,amount,4)
+    part.p=list(P)
+    # Match the course spacing to the curve running past the armhole.
+    for f,uv in zip(part.f,part.uv):
+        for i,v in enumerate(f):
+            u,t=uv[i]
+            h=part.p[v][1]
+            uv[i]=(u,lerp(t,(h-1063)/303,sstep(1088,1140,h)*sstep(1350,1310,h)))
     for s,pts in enumerate(edge):
         a=len(pts)//2
         path=[scye(-pi/2+i*pi/18)*np.array([s*2-1,1,1]) for i in range(36)]

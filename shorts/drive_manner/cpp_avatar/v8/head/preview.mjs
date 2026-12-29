@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {load,stage,finish} from '../look/studio.mjs'
 
-export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', look=true, preview=false}) {
+export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', wireOnly='', look=true, preview=false}) {
  const r = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
  r.setSize(size*ss,size*ss)
  r.shadowMap.enabled = shadow && !wire
@@ -23,13 +23,16 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
   scene.add(sources.at(-1))
  }
  if(hide)S.traverse(o=>{if(o.isMesh&&new RegExp(hide).test(o.name))o.visible=false})
+ const deformedLines=[]
  if(wire) {
   const edges=await (await fetch('/cpp_avatar/v8/head/out/'+(preview?'.preview.json':'.edges.json'))).json(), parts=[]
   S.traverse(o=>{if(o.isMesh)parts.push(o)})
   for(const o of parts){
    o.material=new T.MeshStandardMaterial({color:0xeaf0ff,roughness:.96,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1.1,polygonOffsetUnits:1.1})
+   if(!o.visible || (wireOnly && !new RegExp(wireOnly).test(o.name)))continue
    const g=new T.BufferGeometry()
-   g.setAttribute('position',o.geometry.attributes.position)
+   g.setAttribute('position',o.geometry.attributes.position.clone())
+   deformedLines.push([o,g])
    g.setIndex(edges[o.name].flat())
    o.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x182643})))
   }
@@ -52,6 +55,17 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
     if(i!==undefined)o.morphTargetInfluences[i]=val
    }
   })
+  // Draw the stored Blender edges at the deformed control positions too.
+  const v=new T.Vector3()
+  for (const [obj,g] of deformedLines) {
+    const attr=g.attributes.position
+    for (let i=0;i<attr.count;i++) {
+      obj.getVertexPosition(i,v)
+      attr.setXYZ(i,v.x,v.y,v.z)
+    }
+    attr.needsUpdate=true
+    g.computeBoundingSphere()
+  }
   const h=(opts.range??range)*.00068/2
   const camera=new T.OrthographicCamera(-h,h,h,-h,.1,8)
   const a=angle*Math.PI/180,b=tilt*Math.PI/180,c=new T.Vector3(x,1.657-((opts.at??at)-9)*.00068,z)

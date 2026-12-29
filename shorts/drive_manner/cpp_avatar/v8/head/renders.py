@@ -74,5 +74,19 @@ def images(part):
         shots(views=POSE,size=788,body=True,dest='.pose_')
         cards('motion.jpg',list(zip(POSE,['Head turn','Nod','Hair swing','Tilt and smile'])),'.pose_',2,656,656,
               'Motion checks','Skinned GLB     /     Hair chain, neck and pendants')
+    if part=='details':
+        eyes={str(v):dict(angle=15,face={'blink':v/100},x=.038,z=.073) for v in (0,35,70,100)}
+        shots(views=eyes,at=236,range=112,size=690,shadow=False,dest='.lid_')
+        shots(views=eyes,at=236,range=112,size=690,wire=True,wireOnly='^Face$',
+              hide='Fringe|Lengths|HairInner|Lash|LidLine|Brow|Iris|EyeShine',dest='.lid_')
+        cards('eyelids.jpg',[(k+s,k+'%   '+title) for s,title in [('', 'blink'),('_wire','skin')] for k in eyes],'.lid_',4,452,303,
+              'Eyelid movement','Vertex positions from the skinned GLB     /     Original edges of the eyelid     /     Same camera')
+        macro={'iris':dict(x=.038,z=.073,angle=9,at=235,range=111),
+               'drop':dict(x=.067,z=-.013,angle=28,at=310,range=98),
+               'vowel':dict(x=0,z=.09,angle=-46,tilt=8,at=326,range=83,face={'aa':.8}),
+               'smile':dict(x=0,z=.09,angle=12,at=330,range=98,face={'openSmile':1})}
+        shots(views=macro,size=871,ss=1.25,shadow=False,dest='.mac_')
+        cards('details.jpg',list(zip(macro,['Iris and lashes','Sapphire setting','aa    /    80%','openSmile'])),'.mac_',2,660,540,
+              'Details','Eyes, earring and mouth     /     GLB close-ups')
 if __name__=='__main__':
-    for k in sys.argv[1:] or ['color','wire','more','expressions','poses']:images(k)
+    for k in sys.argv[1:] or ['color','wire','more','expressions','poses','details']:images(k)

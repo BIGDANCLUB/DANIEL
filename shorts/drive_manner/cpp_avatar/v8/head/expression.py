@@ -7,7 +7,7 @@ LOOK='lookUp lookDown lookLeft lookRight'.split()
 KEYS=VOWELS+BLINK+EMOTION+LOOK
 
 # half width, commissure, upper centre, lower centre, bow exponent, teeth depth, tongue fraction
-REST=(17,325,324.42,325.58,.52,0.,0.)
+REST=(17,324.55,324.29,325.86,.65,0.,0.)
 MOUTH={
  'aa':(15,323.7,315.2,336.4,.53,3.75,.43),
  'ih':(21.5,322.8,321,328.7,.63,3.15,.16),
@@ -34,7 +34,7 @@ def lip(u,top,state=''):
     t=2*u-1
     f=max(0,1-t*t)
     bow=0
-    if state not in MOUTH:bow=-.65*ga((abs(t)-.34)/.35)*f
+    if state not in MOUTH:bow=-.28*ga((abs(t)-.34)/.35)*f
     if state=='worried':bow=(.7*ga(t/.36)-1.85*ga((abs(t)-.64)/.23))*sqrt(f)
     if state=='grin':bow=-1.2*t
     # Extend the centre line to a tangent at the corners. A rounded aperture may close
@@ -98,5 +98,5 @@ def eyebrow(u,state,s):
     if state=='grin':dy-=1.2*(1-u)*s
     x=20+77*u
     y=209-10.1*sin(pi*u)**.74-2*u+dy
-    w=4.15*(sin(pi*u)**.58)*(1.36-u)+.09
+    w=4.12*(sin(pi*u)**.79)*(.72+.43*u)+.026
     return x,y,w

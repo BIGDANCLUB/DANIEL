@@ -1,0 +1,22 @@
+def filaments():
+    # A short blade leaves the edge of each principal fringe. The arc length
+    # is measured on the swept surface, rather than on the front projection.
+    for index,sgn in enumerate((-1,-1,1,1,-1,1,-1,1,1,-1,1)):
+        m=next(h for h in PARTS if h.name=='Fringe blade.%02d'%index)
+        n=sum(len(f)==3 for f in m.f)//2
+        strip=np.array(m.p[:n]+m.p[n+1:-1]).reshape(-1,n,3)
+        edge=strip[:,0 if sgn<0 else n//2]
+        path=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(edge,axis=0),axis=1))]
+        length=31.7+5.9*sin(index*3.96)
+        # Roots sit just inside the lock and the tips stop short of the eye.
+        end=path[-1]-(1.2+3.5*math.cos(1.63*index)**2)
+        line=Curve([(s,*v) for s,v in zip(path,edge)])
+        offset=1.53+.68*abs(cos(4.13*index))
+        def thread(t,u,w):
+            a,b,z=line(end-length*(1-t))
+            radius=.036+(.51+.086*cos(3.67*index))*(1-t)**.77
+            x=a+sgn*(offset*wave(.78*t)-.97*(1-t)**3)+radius*u
+            gap=z-surf(a,b)
+            depth=min(16.1,max(5.28,gap+.48+.77*wave(t)))
+            return x,b,surf(x,b)+depth+.75*w*radius
+        lock('Fringe rim.%02d'%index,thread,8,4,line=.16,ao=.85)

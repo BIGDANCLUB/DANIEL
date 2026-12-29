@@ -69,26 +69,35 @@ def knit_tile(w,h,wales,courses,major,col,along=False):
     if along:u,v=v,u
     # Draw the two inclined legs of each yarn loop. The narrow end of one row
     # passes in front of the shoulders of the previous stitch.
-    x=u*wales
+    # A short repeat of yarn tension. Individual rows have a slightly
+    # different slant while the two legs still meet at each loop's point.
+    count_x,count_y=(18,19) if wales==216 else (8,courses)
+    uu,vv=(np.remainder(axis*count,period) for axis,count,period in [(u,wales,count_x),(v,courses,count_y)])
+    x=u*wales+.018*wave(vv*3/count_y+uu*5/count_x)+.013*wave(uu*2/count_x-vv*7/count_y)
     f=fdist(x)
-    y=v*courses+.050*wave(u*major) if major else v*courses
+    y=v*courses+.043*wave(vv*8/count_y-uu*3/count_x)+.024*wave(uu*4/count_x+vv*9/count_y)
+    if major:y+=.050*wave(u*major)
     gap=fdist(y-2.18*f+.036*wave(x))
     thread=np.exp(-(gap/.295)**2)
     edge=np.exp(-(fdist(x+.50)/.104)**2)
     core=np.exp(-(f/.072)**2)
     ply=wave(2*(y-2.18*f)+.072*wave(x*3))
-    yarn=thread*(.955-.58*edge-.46*core)+.042*ply
-    rib=np.exp(-(fdist(u*major)/.118)**2) if major else 0.
-    ridge=(.5-.5*wave(u*major))**.65 if major else 0.
-    lum=.905+.243*yarn+.05*ridge-.278*rib-.128*edge-.066*core
-    height=.45*yarn+.37*ridge-.45*rib-.18*edge-.062*core
+    strands=wave(3*x+1.6*wave(x)-y*2)
+    yarn=thread*(.955-.58*edge-.46*core+.064*strands)+.042*ply
+    # A wide soft trough threads between the high ribs. The much smaller
+    # knitted stitches carry the high-frequency changes of surface normal.
+    rib=(.5+.5*wave(u*major))**2.47 if major else 0.
+    ridge=(.5-.5*wave(u*major)) if major else 0.
+    trim=major==0
+    lum=.874+(.489 if trim else .361)*yarn+.055*ridge-.148*rib-.162*edge-.085*core
+    height=(.92 if trim else .48)*yarn+.41*ridge-.34*rib-.18*edge-.075*core
     return maps(col,lum,height,.94,.868-.072*thread+.017*ply)
 
 def fabric(tex,save):
     a=Atlas('Yarn',['Knit','Trim'])
     a.put('Bodice / rib knit',16,16,2016,1416,knit_tile(2016,1416,216,152,24,'b12638'))
     for t,y,w,h,loops,courses,major,col in [
-            ('Collar / stand',1452,1120,236,104,17,26,'b52639'),
+            ('Collar / stand',1452,1120,236,112,17,56,'b92a3c'),
             ('Collar / folded binding',1710,1120,144,96,12,0,'222b4b'),
             ('Collar / welt',1872,1120,154,112,11,0,'222c4b')]:
         a.put(t,16,y,w,h,knit_tile(w,h,loops,courses,major,col))
@@ -131,6 +140,11 @@ def skin(tex,save):
         else:
             t=.58*np.exp(-((v-.716)/.081)**2)*(.65+.35*wave(u))+.20*np.exp(-((v-.104)/.055)**2)
         color=np.array([255,230,214],np.float32)+t[...,None]*np.array([0,-13,-9],np.float32)
+        if tile=='arm':
+            # Two mirrored clavicle hollows, tapering before the deltoid.
+            line=.932-.45*v-7.2*v*v
+            hollow=np.exp(-((u-line)/.015)**2-((v-.035)/.033)**4)
+            color-=hollow[...,None]*np.array([3,15,11],np.float32)
         a.put(tile,x0,16,w,2016,[byte(color+.5)],pad=14)
     # Nails are shallow independent plates, with a thin pale free edge.
     n=Atlas('Pearl',['Nail'],False)

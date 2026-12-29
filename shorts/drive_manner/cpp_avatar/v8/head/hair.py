@@ -98,16 +98,35 @@ def fallpoint(y,a,d,outer=False):
     z=z0-(z0-b+d)*cos(a)
     return x,y,z
 
-CurveEdge=Curve([(119,15),(201,31),(235,29),(262,24),(292,27),(332,39),(378,48),(448,52),(586,42),(756,25)])
+def side_panel(y,s,i,u,w):
+    # A continuous path from the parting to the waist. At each side, the three
+    # rear crown locks widen into the three outer layers of the back hair.
+    layer=5-i
+    axis,radius=((.188,.224),(.614,.213),(1.036,.224))[layer]
+    r,_,_,rear,xc=capcurve(y)
+    z0=fallcurve(y)[0]
+    h=nape(y)[0]
+    end=sat((y-601.)/(927-23*layer+4*s-601))
+    taper=.004+.996*(1.-end**2.2)
+    q=axis-radius*u*taper+.018*sin(5*y/922)
+    z=mix(.705*rear+.295*z0,z0,q)
+    z-=w*5.6*taper*(1.-q*.87)
+    base=(r-2)*(1.-h*.88)*.73
+    x=mix(base,r-1.9,1.-(1.-q)**2)
+    x+=w*5.4*taper+1.44*(layer%2)
+    x-=end**2*(22-2*layer)
+    return s*x+xc,y,z+end**2*(23.-7*layer)
+
 def lengths():
     # Unequal panels meet along the entire back of the head. The middle panel
     # is the longest. Off-centre points curl inwards at the waist.
     div=[-1.56,-1.295,-1.067,-.86,-.58,-.39,-.158,.18,.405,.707,.88,1.117,1.311,1.56]
     low=[881,907,919,928,941,939,948,937,943,927,915,906,877]
     tips=[-124,-99,-82,-67,-41,-24,-1,16,37,58,75,96,124]
-    ribbons=[(-1.38,.064),(-.95,.045),(-.628,.096),(-.27,.056),(.162,.067),(.57,.046),(.89,.113),(1.265,.073)]
+    ribbons=[(-1.14,.064),(-.91,.045),(-.628,.096),(-.27,.056),(.162,.067),(.57,.046),(.84,.102),(1.09,.063)]
     for layer,count in [(0,13),(1,8),(2,9)]:
         for j in range(count):
+            if layer==0 and j in (0,12):continue
             drift=sin(1.4+4.9*j+2.9*layer)
             angle=(j-(count-1)/2)*2.79/(count-1)
             if layer==0:
@@ -127,42 +146,14 @@ def lengths():
                 a=a0+width*u*spread
                 a+=ga(a0/1.42)*(.029*drift*sin(t*4.8)+.032*sin(3*a0)*sin(pi*t))
                 d=([.4,8.9*smooth(t*4.3)-1.79,-19][layer]+[6.44,3.97,9.][layer]*w*spread)*(.25+.75*smooth((y-9)/82))
-                x,y,z=fallpoint(y,a,d,outer=layer==0 and j in (0,12))
-                if layer==0 and j in (0,12):
-                    side=1 if j==12 else -1
-                    sweep=side*u
-                    widen=smooth((y-164)/92)*(1-smooth((y-630)/231))
-                    edge=CurveEdge(y)[0]
-                    x-=side*edge*widen*(.51-.49*sweep)
-                    z+=widen*(8.*sweep+10)
+                x,y,z=fallpoint(y,a,d)
                 # Shift the centre of the point but retain a finite section at t=1.
                 tx=fallpoint(L,a0+.029*drift*sin(4.8)*ga(a0/1.42),[.4,7.11,-19][layer])[0]
                 return x+(tip-tx)*end,y,z+end*(17+16*sin(j*8.4))
             lock('Fall.%d.%02d'%(layer,j),at,[31,21,13][layer],6,bone='fall',reverse=True,ao=[.96,.96,.75][layer])
-    # The temple locks and the inner nape turn at different rates. Two curved
-    # panels span that change of direction on each side, under the longer locks.
-    for s in (-1,1):
-        for layer in range(2):
-            def return_lock(t,u,w):
-                y=mix(78+25*layer,900-layer*17+3*s,t**1.34)
-                r,_,_,rear,xc=capcurve(y)
-                z0=fallcurve(y)[0]
-                h=nape(y)[0]
-                opening=smooth((y-85)/115)
-                end=sat((t-.75)/.25)
-                taper=.004+.996*(1-end**2.3)
-                q=(.24+.52*layer+.318*u*taper)
-                z=mix(.69*rear+.31*z0,z0+4,q)
-                z-=w*5.7*taper
-                base=(r-2)*(1.-h)*.729
-                x=mix(base,r-3,1.-(1.-q)**2)
-                x+=w*6.4*taper-19*(1-opening)-5*layer
-                x-=end**2*(29+8*layer)
-                return s*x+xc,y,z+end**2*24
-            lock('Side fall.%d.%d'%(s,layer),return_lock,24,6,reverse=s>0,bone='fall',ao=.87+.06*layer)
     # A few narrow layers extend across the wider locks without flattening them.
-    for j in range(11):
-        a0=(j-5)*.281+.012
+    for j in range(8):
+        a0=(j-3.5)*.395+.016
         y0=487+124*cos(j*1.72)
         y1=933-28*abs(a0)**1.8+7*sin(4*j+.89)
         def point(t,u,w):
@@ -173,6 +164,20 @@ def lengths():
             return x*(1-.24*t**5)+7*t**4*sin(3*j),y,z+30*t**4
         lock('Point.%d'%j,point,10,6,reverse=True,bone='fall',ao=.87+.11*(j%2))
 
+def temple_skin(y,z):
+    r,sz,_,b=profile(y)
+    if z>sz:
+        lo=0
+        hi=r
+        for _ in range(13):
+            mid=(lo+hi)*.5
+            if surf(mid,y)>z:lo=mid
+            else:hi=mid
+        x=hi
+    else:
+        x=r*sqrt(max(.03,1.-((z-sz)/(sz-b))**2))
+    return x*(1-.056*ga((y-253)/32)*ga((z+8)/45))
+
 def comb():
     # Seven naturally curved locks running over the temple into the hair behind the ear.
     for s in (-1,1):
@@ -182,31 +187,32 @@ def comb():
                 edge=CurveTuck(t)
                 z,hi,lo=edge
                 y=mix(hi,lo,layer)
-                r,sz,f,b=profile(y)
-                q=(z-sz)/max(2., f-sz if z>=sz else sz-b)
-                x=r*max(.05,1-abs(q)**2.45)**.42
-                x+=2.1+4*wave(t)+w*2.1+14*smooth((t-.67)/.33)-10*smooth((t-.86)/.14)
-                x-=12*ga((z+28)/21)*smooth((y-210)/23)
+                x=temple_skin(y,z)
+                clearance=3.36+.44*wave(t)+1.2*w+9*smooth((t-.705)/.19)
+                x+=clearance-6*smooth((t-.90)/.1)
+                x-=4.5*ga((z+27)/21)*smooth((y-210)/23)
                 return s*x,y,z
-            lock('Comb.%d.%d'%(s,i),tuck,14,6,reverse=s>0,ao=.78+.02*i,line=.51)
-        def edge(t,u,w):
-            y=207+55*t
-            x=108-9*t+3*wave(t)
-            z=21-22*t+u*(9.4*(1-t**1.5)+.04)+10*t*t*t
-            return (s*(x+w*2.8*(1-.98*t)),y,z)
-        lock('Temple taper.%d'%s,edge,9,6,reverse=s>0,ao=.80)
+            lock('Comb.%d.%d'%(s,i),tuck,14,6,reverse=s>0,ao=.51+.038*i,line=.24)
+        for strand in range(3):
+            def edge(t,u,w):
+                y=219+(33-3.8*strand)*t
+                h=(1-t**1.74)*1.33+.044
+                z=16+4.3*strand-8*t-2.2*wave(t)+h*u+1.4*strand*wave(t)
+                x=temple_skin(y,z)+1.8+wave(t)
+                return (s*(x+w*h*.53),y,z)
+            lock('Temple taper.%d.%d'%(s,strand),edge,7,4,reverse=s>0,ao=.76,line=.15)
         def nape(t,u,w):
             y=161+309*t
             h=smooth((y-161)/80)*(1-smooth((y-384)/86))
             inner=74+30*ga((y-285)/49)
-            outer=117+6*h
+            outer=109+2*h
             x=mix((outer+inner)*.5,mix(inner,outer,.5+.5*u),.04+.96*h)
             z=-57-20*u-58*t-10*t*t
             return s*(x+(7*w)*(.16+.84*h)),y,z
         lock('Behind ear.%d'%s,nape,13,8,reverse=s<0,mat='HairInner',ao=.52,bone='fall')
 
-CurveTuck=Curve([(0,101,82,151),(.17,84,104,180),(.35,57,126,211),(.54,26,146,235),
-                 (.62,10,154,239),(.72,-12,164,234),(.84,-39,179,225),(.94,-60,194,235),(1,-82,211,249)])
+CurveTuck=Curve([(0,101,82,151),(.17,84,104,180),(.35,57,126,211),(.54,26,146,233),
+                 (.62,10,154,237),(.72,-12,164,234),(.84,-39,179,229),(.94,-60,194,240),(1,-82,211,257)])
 def bang_surface(x,y):
     rad,zc,f,b,xc=capcurve(y)
     cap=zc+(f-zc)*sqrt(max(.002,1-((x-xc)/rad)**2))
@@ -298,29 +304,30 @@ def bangs():
         x,y,z=rail(q)(t)
         root=mix(10,3,smooth((q+.5)/5.8))
         x=s*x+mix(root,-6.,1-(1-t)**4)
+        if s>0:x+=7.84*ga((t-.684)/.246)*(1.-smooth((q-1.)/2.6))
         n=norm(np.array((x+5,.9*(y-155),z+7)))
         return tuple(np.array([x,y,z])+h*n)
     for s in (-1,1):
         for i in range(6):
+            long=i>=3
+            cuts=38 if long else 20
             def crown(t,u,w):
-                taper=.006+.994*(1-smooth((t-.79)/.21))
+                station=t*cuts
+                f=min(station,18.)/20 if long else t
+                taper=1. if long else .006+.994*(1-smooth((f-.79)/.21))
                 q=i+u*.547*taper
-                h=(w*(4.21+.71*(i%2))+.49*(i%2))*(.22+.78*smooth(t*11))
+                h=(w*(4.21+.71*(i%2))+.49*(i%2))*(.22+.78*smooth(f*11))
                 h*=(1-.21*smooth((q-3.3)/1.8))
-                x,y,z=fan(s,t,q,h*taper)
+                x,y,z=fan(s,f,q,h*taper)
+                if long:
+                    y=mix(y,927-23*(5-i)+4*s,sat((station-18.)/(cuts-18)))
+                    qx,_,qz=side_panel(y,s,i,u,w)
+                    a=smooth((y-(108 if i==3 else 85))/(98 if i==3 else 133))
+                    return mix(x,qx,a),y,mix(z,qz,a)
                 tuck=smooth((t-.748)/.252)
                 return x-s*(11+4.8*i)*tuck,y,z+tuck*(4+2*i)
-            m=lock('Temple.%d.%d'%(s,i),crown,20,8,reverse=s<0,bone="fall",ao=.96)
+            m=lock('Temple.%d.%d'%(s,i),crown,cuts,8,reverse=s<0,bone="fall",ao=.96)
             m.colors=[(a*(.49+.51*smooth(v*6)),l,rnd) for (a,l,rnd),(_,v) in zip(m.colors,m.uv)]
-        # Short secondary layers fan over the back, with both ends hidden in the fall.
-        for i in range(3):
-            def ridge(t,u,w):
-                y=21+34*i+(273+21*i)*t**1.5
-                spread=.007+.993*wave(t)**.68
-                a=1.22-.151*i+.073*u*spread+.035*wave(t)
-                d=-5+12*smooth(t*3.3)-11*smooth((t-.6)/.4)+2.7*w*spread
-                return fallpoint(y,s*a,d)
-            lock('Crown run.%d.%d'%(s,i),ridge,16,6,reverse=s>0,bone="fall")
         def side(name,rows,K,N,thick):
             c=Curve(rows)
             def at(t,u,w):
@@ -383,18 +390,42 @@ def bangs():
         side('Thread',[(105,92+off,92,1,1),(165,111+off,74,3.1,3.3),(212,116+off,46,2.6,3),
             (252,111+off,34,1.56,1.9),(283,99+off,34,1.32,1.48),(303,85+off,44,.81,.86),
             (313,73+off,58,.045,.04)],20,6,1.19)
-        side('Tress',[(118,97+off,81,.6,.7),(145,113+off,65,2.2,2.26),(175,131+off,39,1.73,1.87),
-            (222,147+off,-8-s*5,1.36,1.3),(266,153+off,-39-s*3,1.13,1.29),(296,152+off,-48-s*3,1.0,1.08),
-            (323-s*4,147+off,-48,.92,1.09),(342-s*6,135+off,-40-s*4,.65,.7),(355-s*9,111+off-6*s,-20-s*4,.16,.17)],26,6,.77)
+        side('Tress',[(116,92+off,56,.42,.42),(154,122+off,2,1.95,2.1),
+            (188,138+off,-43,1.6,1.85),(216,147+off,-67,1.42,1.53),
+            (264,151+off,-73-s*2,1.18,1.27),(311,151+off,-76-s*3,.96,1.09),
+            (355-s*6,148+off,-82,.65,.85),(388-s*14,142+off,-93,.15,.21)],23,6,.77)
+def filaments():
+    # A short blade leaves the edge of each principal fringe. The arc length
+    # is measured on the swept surface, rather than on the front projection.
+    for index,sgn in enumerate((-1,-1,1,1,-1,1,-1,1,1,-1,1)):
+        m=next(h for h in PARTS if h.name=='Fringe blade.%02d'%index)
+        n=sum(len(f)==3 for f in m.f)//2
+        strip=np.array(m.p[:n]+m.p[n+1:-1]).reshape(-1,n,3)
+        edge=strip[:,0 if sgn<0 else n//2]
+        path=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(edge,axis=0),axis=1))]
+        length=31.7+5.9*sin(index*3.96)
+        # Roots sit just inside the lock and the tips stop short of the eye.
+        end=path[-1]-(1.2+3.5*math.cos(1.63*index)**2)
+        line=Curve([(s,*v) for s,v in zip(path,edge)])
+        offset=1.53+.68*abs(cos(4.13*index))
+        def thread(t,u,w):
+            a,b,z=line(end-length*(1-t))
+            radius=.036+(.51+.086*cos(3.67*index))*(1-t)**.77
+            x=a+sgn*(offset*wave(.78*t)-.97*(1-t)**3)+radius*u
+            gap=z-surf(a,b)
+            depth=min(16.1,max(5.28,gap+.48+.77*wave(t)))
+            return x,b,surf(x,b)+depth+.75*w*radius
+        lock('Fringe rim.%02d'%index,thread,8,4,line=.16,ao=.85)
+
 def loose():
     for s in (-1,1):
         # A narrow lift along the top and a curl over the temple break the silhouette.
         for j in range(2):
             def freer(t,u,w):
                 y=mix(257+j*240,883-j*21-7*s,t)
-                th=.025+wave(t)**.73
+                th=.025+wave(t)**.86
                 a=1.447+.09*j+.046*u*th-.06*sin(6*t)+t**4*.07
-                x,y,z=fallpoint(y,s*a,-4+(14-2*j)*wave(t)+w*2.6*th,True)
+                x,y,z=fallpoint(y,s*a,-9+(13-3*j)*wave(t)+w*2.4*th,True)
                 return x*(1-t**6*.04),y,z+12*t**3
             lock('Edge.%d.%d'%(s,j),freer,16,6,reverse=s>0,bone='fall',ao=.89)
 
@@ -415,15 +446,16 @@ def make_hair():
     comb()
     bangs()
     loose()
+    filaments()
     locks=[m for m in PARTS if m.mat.startswith('Hair')]
     # Bring the shallow part into one round crown. Keep the height of the
     # forehead and the root-to-tip clearance unchanged below the first arc.
     for m in locks:
         def seam(x,y,z):
-            apex=9.+.00362*(x-3.)**2
-            delta=apex-y
-            k=smooth((51.-y)/26)
-            return x,y+k*.5*(delta+math.hypot(delta,1.18)),z
+            raise_part=7.61*(1-ga((x-4)/41))*ga((x-3)/126)*ga((y-12)/59)
+            cut=1.28*ga((x-5.)/5.)*ga((y-11.)/28.)
+            if m.name=='Crown lining' or m.name.startswith('Fall.0.'):cut+=2.85*ga((y-9)/14)
+            return x,y+raise_part+cut,z
         m.p=[seam(*v) for v in m.p]
     crown=min(y for m in locks for x,y,z in m.p)
     correction=9-crown

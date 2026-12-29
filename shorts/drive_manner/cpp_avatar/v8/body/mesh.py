@@ -112,8 +112,31 @@ class Part:
         n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)
         return n
 
+    def course_average(self,data,amount,passes):
+        # Use only the edges of the source quads. Triangulation diagonals
+        # otherwise cause a bias along the grain of the cloth.
+        cells=np.asarray(self.f)
+        i,j=cells.ravel(),np.roll(cells,-1,axis=1).ravel()
+        a,b=np.unique(np.c_[np.r_[i,j],np.r_[j,i]],axis=0).T
+        degree=np.bincount(a,minlength=len(data))[:,None]
+        q=data.copy()
+        for _ in range(passes):
+            avg=np.zeros_like(q)
+            np.add.at(avg,a,q[b])
+            q+=amount[:,None]*(avg/degree-q)
+        return q
+
     def bind_normals(self,p):
         n=self.normal(p)
+        if self.tile=='Bodice / rib knit':
+            y=np.asarray(self.p)[:,1]
+            reach=np.clip((y-1100)/48,0,1)*np.clip((1312-y)/68,0,1)
+            soft=self.course_average(n,.45*reach,10)
+            # Keep the lower half of the ribbed panel in a gentle gradient.
+            # The stitches remain in tangent space over that broader normal.
+            shade=np.exp(-((y-1173)/52)**4)
+            soft[:,1]*=1-.26*shade
+            return soft/np.maximum(np.linalg.norm(soft,axis=1,keepdims=True),1e-12)
         if self.tile!='arm':return n
         # Carry the broader upper arm highlight up through the compressed folds
         # of the armpit. Ease into the real arm section before the deltoid ends.
@@ -122,7 +145,7 @@ class Part:
         s=np.sin(a);c=np.cos(a)
         r=np.arange(18)[:,None]
         sym=1 if self.name.startswith('L') else -1
-        local=np.stack([sym*.092*s,-.142*s,c],axis=-1)
+        local=np.stack([sym*.117*s,-.153*s,c+.138*np.maximum(0,s)**3],axis=-1)
         local/=np.linalg.norm(local,axis=1,keepdims=True)
         influence=.97*np.clip((s-.04)/.71,0,1)**.69*np.clip((18-r)/7,0,1)
         rows+=influence[:,:,None]*(local[None]-rows)

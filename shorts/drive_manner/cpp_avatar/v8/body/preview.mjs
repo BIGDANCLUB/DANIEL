@@ -48,13 +48,24 @@ export async function run(args){
   const d=V(Math.sin(angle*rad)*Math.cos(pitch*rad),Math.sin(pitch*rad),Math.cos(angle*rad)*Math.cos(pitch*rad))
   cam.position.copy(d.multiplyScalar(2.8).add(V(...at)));cam.lookAt(...at)
   const rot=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),angle*rad)
-  key.position.copy(rot(-1.3,pitch<-35?-1.6:3.0,2.6));back.position.copy(rot(1.8,2.2,-2.4))
+  const stationary=args.includes('knit')
+  key.position.copy(stationary?V(-1.3,3,2.6):rot(-1.3,pitch<-35?-1.6:3.0,2.6));back.position.copy(stationary?V(1.8,2.2,-2.4):rot(1.8,2.2,-2.4))
   r.setSize(w*ss,h*ss);r.render(scene,cam)
   return r.domElement
  }
  function detail(k,w,h,angle,pitch,at,size){
   const a=sheet(w,h);paint(a,shoot(w,h,angle,pitch,at,size,quick?1:1.5),false)
   return save(k,a)
+ }
+ if(args.includes('knit')){
+  const w=580,h=780,g=sheet(3*w,h)
+  for(const [j,a] of [0,33,-37].entries()){
+   const p=sheet(w,h)
+   paint(p,shoot(w,h,a,4,[0,1.2,0],.482,quick?1:1.5),false)
+   g.drawImage(p.canvas,w*j,0)
+  }
+  await save('knit',g)
+  r.dispose();return
  }
  if(args.includes('takes')){
   const w=470,h=1000,g=sheet(4*w,h)

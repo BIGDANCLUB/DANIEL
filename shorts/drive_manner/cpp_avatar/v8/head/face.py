@@ -273,9 +273,9 @@ def eyes(state=''):
         # Fine ends of the brow and the upward flicks separate at grazing angles.
         for j in range(3):
             def arc(u):
-                t=.026*j+(.53+.12*j)*u
+                t=.022*j+(.68+.095*j)*u
                 x,y,w=eyebrow(t,e,s)
-                return x-1.3*(1-u),y+(.61-j*.55)*w*.65-.65*(1-u),0,.02+.44*sin(pi*u)**.64,1.55
+                return x-.71*(1-u),y+(.61-j*.55)*w*.65-.29*(1-u),0,.02+.38*sin(pi*u)**.82,1.55
             stroke('Brow stroke.%s.%d'%(side,j),'Brow',s,arc,8,4,.1,line=.12)
         # Duration-independent control points measured from the upper lid.
         for j,(root,length,rise,width,bend) in enumerate([
@@ -294,17 +294,17 @@ def eyes(state=''):
                 ww=.033+width*(1-u**(1.72 if j==0 and not shut else 1.))**1.12*(.84 if shut else 1)
                 return x+length*u,y+rise2*u+bend2*sin(pi*u),-ww*rise2/max(8.,length)*.52,ww,z+.31
             stroke('Silk lash.%s.%02d'%(side,j),'Lash',s,flick,11 if j<2 else 7,4,.4,line=.11)
-        for j,r in enumerate([.243,.327,.404,.475,.549,.603,.665,.696,.735,.781,.824,.841,.877,.915,.943]):
+        for j,r in enumerate([.232,.29,.39,.47,.535,.596,.66,.69,.74,.78,.819,.878,.926]):
             x0,y0=eyelid(r,False,e)
             length=(1.27+1.48*r+.86*sin(j*2.72))*(.57 if shut else 1.)
             dx=length*(r*1.55-.66)
             dy=length*sqrt(max(.01,1-(r*.8)**2))
-            if j>12:dx*=1.6
+            if j>10:dx*=1.6
             def tip(u):
                 w=(.033+(.41+r*.17+.14*sin(6.94*j))*(1-u)**1.26)
                 # Tangent rotates as the lower lashes curl down and outward.
                 return (x0+dx*u+.18*sin(pi*u),y0+dy*u-.31*sin(pi*u),-w,w*dx/max(dy,1),1.86)
-            stroke('Lower lash.%s.%02d'%(side,j),'Lash' if j>8 else 'LidLine',s,tip,4,4,.18,line=.15)
+            stroke('Lower lash.%s.%02d'%(side,j),'Lash' if j>7 else 'LidLine',s,tip,4,4,.18,line=.15)
         def tear(t):
             x,y=eyelid(.046+.37*t,False,e)
             return x,y+1.5,0,.04+.37*sin(pi*t),1.87

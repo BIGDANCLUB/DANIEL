@@ -367,7 +367,9 @@ def mouth(skin,state=''):
             a,b=unitcircle(j,len(loop))
             h=smooth(depth/4)
             xx=x*(1+swell)
-            yy=y+(y-mid)*swell+6*b*h*(swell+1)
+            # Ring traversal starts at the left commissure. Its first half is
+            # the upper lip, where positive b must lead upwards into the vault.
+            yy=y+(y-mid)*swell-6*b*h*(swell+1)
             zz=z if i==0 else min(mix(z-depth,125.-depth,h),surf(xx,yy)-2.35)
             row.append(m.v((xx,yy,zz),(.5-.5*a*(1-i/7),.5+.5*b*(1-i/7)),.91-.23*h))
         if i:m.span(prev,row)

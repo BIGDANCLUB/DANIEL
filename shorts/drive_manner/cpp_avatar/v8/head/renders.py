@@ -18,7 +18,7 @@ assert set(EXPRS[1:])==set(KEYS)
 
 def shots(**args):
     # Let an already-running render finish on this shared four-core machine.
-    while subprocess.run(['pgrep','-x','chrome|chromium|blender|headless_shell|chrome-headless'],stdout=subprocess.DEVNULL).returncode==0:
+    while subprocess.run(['pgrep','-r','R,S,D,T,t,W','-x','chrome|chromium|blender|headless_shell|chrome-headless'],stdout=subprocess.DEVNULL).returncode==0:
         time.sleep(1)
     subprocess.run(['timeout','55s','node','probe.cjs',json.dumps(args)],cwd=HERE,check=True)
 def cards(file,labels,prefix,cols,width,height,title,subtitle):

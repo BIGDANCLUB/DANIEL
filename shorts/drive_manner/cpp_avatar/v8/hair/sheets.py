@@ -219,17 +219,37 @@ def temple(txt,sign):
 def temple_panels(side,sgn,guide):
     strokes=L.TEMPLES[side]
     t=lin(0,1)
-    rails=[Fair(temple(a,sgn),.76)(t) for a,_ in strokes]
-    # The uppermost row and the first long panel share their complete sweep.
-    E=guide(lin(0,1,401))
-    end=np.interp(181,E[:,1],lin(0,1,401))
-    rails.append(guide(t*end))
+    # The projection on the side drawing is monotone until the ear. Match
+    # rows by depth here, not by relative arc length of the four boundaries.
+    u=lin(parse(L.ARCH[side][0])[0][0],788)
+    tt=lin(0,.62,801)
+    q=guide(tt)
+    x=screen(q,'S')[:,0]
+    upper=guide(np.interp(u,x,tt))
+    rails=[]
+    for i,trace in enumerate(L.ARCH[side]):
+        raw=temple(trace,sgn)
+        f=Fair(raw,.52)
+        p=f(np.interp(u,screen(f(t),'S')[:,0],t))
+        p[:,2]=upper[:,2]
+        if not rails:
+            low=p.copy()
+            low[:,1]=np.maximum(low[:,1],upper[:,1]+4)
+            low[:,0]=mix(low[:,0],upper[:,0]-.8*sgn,smooth((u-779)/10))
+            p=low
+        else:
+            q=(low[:,1]-p[:,1])/(low[:,1]-upper[:,1])
+            q=mix(i/3,sat(q),.48*(1-smooth((u-764)/21)))
+            p=mix(low,upper,q[:,None])
+            p[:,0]-=sgn*.84*np.sin(np.pi*q)
+        rails.append(p)
+    rails.append(upper)
     for i,(txt,s) in enumerate(strokes):
         a,b=rails[i:i+2]
         sa=ink(s,screen(a,'S')[:,1])
         sb=ink(strokes[i+1][1],screen(b,'S')[:,1]) if i<2 else ink(L.FALL[side][0][2],screen(b,'B')[:,1])
         panel('Temple.'+side+str(i),a,b,side_of_head(a),side_of_head(b),
-              (sa,1.9,0),(sb,2.28,1),4 if i<2 else 6,level=-.24,ao=.68+.057*i,line=.22,
+              (sa,1.9,0),(sb,2.28,1),4 if i<2 else 6,level=-.24,ao=.72+.048*i,line=.22,coverage=1-.83*smooth((u-770)/16),rounding=.5,
               ref=([('S',txt)] if sgn>0 else [],None))
     for i,(txt,w) in enumerate(L.BABY[side]):
         p=Fair(temple(txt,sgn),.22)(t)

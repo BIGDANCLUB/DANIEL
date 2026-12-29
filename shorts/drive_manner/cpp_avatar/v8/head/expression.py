@@ -20,7 +20,7 @@ MOUTH={
  'surprised':(10.2,325.2,316.8,334.7,.53,.5,.51),
  'relaxed':(17.8,323.5,325,326,.67,0.,0.),
  'scream':(23.6,322,310.6,340.7,.53,5.25,.39),
- 'worried':(22,329.5,319.6,330.1,.49,1.3,.61),
+ 'worried':(22.25,326.65,319.22,330.22,.49,0.,.81),
  'openSmile':(26.5,318.6,317.5,340.3,.74,4.1,.54),
  'closedSmile':(22.3,321.2,325.6,327,.73,0.,0.),
  'grin':(25,319.8,322.3,330.2,.79,5.1,.12),
@@ -35,7 +35,14 @@ def lip(u,top,state=''):
     f=max(0,1-t*t)
     bow=0
     if state not in MOUTH:bow=-.28*ga((abs(t)-.34)/.35)*f
-    if state=='worried':bow=(.7*ga(t/.36)-1.85*ga((abs(t)-.64)/.23))*sqrt(f)
+    if state=='worried':
+        if top:
+            y=a-.82*ga((abs(t)-.61)/.31)+.48*ga(t/.48)
+            y=mix(corner,y,min(1.,1.68*f**.56))
+        else:
+            y=b+.58*ga((abs(t)-.6)/.26)
+            y=mix(corner,y,min(1.,1.80*f**.48))
+        return w*t,y
     if state=='grin':bow=-1.2*t
     # Extend the centre line to a tangent at the corners. A rounded aperture may close
     # to a very fine line without a fold in the terminal quads.
@@ -80,11 +87,14 @@ def eyelid(u,top,state='',s=1):
         v={'surprised':1.,'notice':.56,'scream':1.24}[state]
         a-=v*(7.4*h-.8)
         b+=v*(2.1*h+.8)
-    elif state in ('sad','worried'):
-        v=1 if state=='worried' else .69
-        slope=v*6.6*(u-.45)
-        a+=slope+3.65*h*v
-        b+=slope-.48*h
+    elif state=='worried':
+        slope=5.7*(u-.46)
+        a+=slope-4.6*h
+        b+=slope+.81*h
+    elif state=='sad':
+        slope=6.5*(u-.45)
+        a+=slope+5.7*h
+        b+=slope-.61*h
     elif state=='angry':
         t=h*smooth((1.-u)/.16)*smooth(u/.15)
         a+=8.4*(1-u)+3.68*t
@@ -93,8 +103,8 @@ def eyelid(u,top,state='',s=1):
 
 # Inner, centre, outer offsets from the reference brow arc.
 BROW={
- 'blink':(4,4,2),'surprised':(-12,-10,-7),'angry':(21,4,-6),'worried':(-24,3,15),
- 'sad':(-19,1,10),'notice':(-6,-6,-2),'scream':(-16,-9,-3),
+ 'blink':(4,4,2),'surprised':(-12,-10,-7),'angry':(22,6,-5),'worried':(-26,-3,6),
+ 'sad':(-20,5,13),'notice':(-6,-6,-2),'scream':(-16,-9,-3),
  'relaxed':(5,6,4),'smilingEyes':(1,1,3),'happy':(-1,-4,0),'openSmile':(-1,-3,1),
  'closedSmile':(2,-3,1),'grin':(1,-4,1),'delight':(-3,-6,0),'smile':(0,-1.2,0)}
 def eyebrow(u,state,s):

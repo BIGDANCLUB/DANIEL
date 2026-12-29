@@ -402,6 +402,7 @@ function drawUI(f) {
   setAreas(f.areas || [], camera); setPins(f.pins, camera);
 }
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });
+window.ground = (x, z) => Math.max(groundHeight(x, z), 0) - drop(x, z);
 window.projectPoint = (x, z, up = 0) => { const v = new THREE.Vector3(x, groundHeight(x, z) + up - drop(x, z), z).project(camera); return [Math.round((v.x * 0.5 + 0.5) * W), Math.round((-v.y * 0.5 + 0.5) * H), +v.z.toFixed(4)]; };
 // Near-miss check for every sampled time: buildings along a few view rays, tree crowns and the ground around the camera (metres)
 window.clearance = (t0, t1, dt) => {

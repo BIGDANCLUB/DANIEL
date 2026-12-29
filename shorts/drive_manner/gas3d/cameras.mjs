@@ -19,7 +19,12 @@ export function cameraFor(set, name, u, n) {
     case 'kStand': return lens([RX - .32, 1.55, RZ - 1.85], [RX - .15, 1.42, RZ - .1], 40 - 3 * u, { radius: 6, no: ['cop'] }); case 'kClose': return lens([RX - .18, 1.62, RZ - 1.35], [RX - .15, 1.55, RZ - .1], 42 - 4 * u, { radius: 5, no: ['cop'] }); case 'kShock': return lens([RX - .55, 1.52, RZ - 1.55], [RX - .15, 1.52, RZ - .1], 44 - 4 * u, { radius: 5, no: ['cop'] })
     case 'wFace': return lens([RX + .14, 1.55, RZ - .06], [RX + .72, 1.50, RZ + 1.05], 46 - 3 * u, { radius: 5, no: ['S'] }); case 'truck': return lens([4.3, 2.4, RZ + 19.5], [8.6, 1.2, RZ + 9.0], 46 - 3 * u, { radius: 14 })
     case 'pass': return lens([4.4, 1.7, RZ + 25], [3.6, .9, RZ + 2], 36 - 2 * u, { radius: 22 })
-    case 'kDown': return lens([RX - 1.15, .95, RZ - 2.15], [RX - .15, .62, RZ - .25], 50 - 3 * u, { radius: 6, no: ['cop', 'wk'] }); case 'kTears': return lens([RX - .50, .72, RZ - 1.62], [RX - .15, .74, RZ - .35], 46 - 3 * u, { radius: 5, no: ['cop', 'wk'] })
+    case 'kDown': { const q = Math.min(1, u * 1.9); return lens([RX - 1.15, 1.35 - .40 * q, RZ - 2.25], [RX - .15, 1.28 - .60 * q, RZ - .25], 52 - 3 * u, { radius: 6, no: ['cop', 'wk'] }) } case 'kTears': return lens([RX - .50, .72, RZ - 1.62], [RX - .15, .74, RZ - .35], 46 - 3 * u, { radius: 5, no: ['cop', 'wk'] })
+    // オチ（10話＝EVの回と同じ：短い叫びをたたみかけ、最後に空へ叫んで一気に引く）
+    case 'kPop': return lens([RX + .10, 1.60, RZ - .98 + .10 * u], [RX - .15, 1.56, RZ - .1], 40 - 3 * u, { radius: 5, no: ['cop', 'wk'] }); case 'kGrab': return lens([RX - .62, 1.34, RZ - 1.42], [RX - .15, 1.50, RZ - .1], 44 - 5 * u, { radius: 5, no: ['cop'] })
+    case 'trio': return lens([RX - 3.7 + .25 * u, 1.7, RZ - .75], [RX + .15, 1.12, RZ - .42], 55 - 2 * u, { radius: 9 })
+    case 'kSky': return lens([RX - .42, .52, RZ - 1.72], [RX - .15, 1.10, RZ - .25], 52 - 4 * u, { radius: 6, no: ['cop', 'wk'] })
+    case 'zoom': { const q = 1 - (1 - u) ** 2.6; return lens([RX - 1.1 - 4.6 * q, 1.7 + 5.4 * q, RZ - 2.3 - 5.6 * q], [RX - .15 - .5 * q, .95 - .2 * q, RZ - .2 + 1.6 * q], 50 + 2 * q, { radius: 9 + 9 * q }) }
     case 'end': return lens([-10.5 - 2 * u, 2.2 + .8 * u, -13 - 2.5 * u], [-7.6, 3.7, -5], 54, { radius: 22 })
     default: throw Error('Unknown camera ' + name)
   }

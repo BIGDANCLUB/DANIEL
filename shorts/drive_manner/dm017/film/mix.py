@@ -67,7 +67,7 @@ horn(at("16", "behind", .25), .14, .95, .020, .2); horn(at("18", "kFront", .3), 
 # 数は1話で15回くらいまで。話の節目だけ
 se("shock_piano", st("1") + .75, .040, .9); se("pikon", at("5", "lamp"), .060, .7); se("boing_fail", at("7", "mClose", .45), .035, .6); se("shine_kiraan_maou", at("9", "kIn", .2), .045, .8); se("deflate_hyororo", at("11", "hFront"), .035, .9)
 se("shakiin_01", at("13", "kFront"), .055, .8); se("question_hatena_maou", at("14", "kFront", .15), .045, .6); se("car_brake", at("17", "chain") + .05, .045, .7); se("quiz_den", at("19", "pFace") + .1, .055, .7); se("doon_heavy", at("22", "kClose") + .05, .055, .9)
-se("explosion_chudoon", at("24", "kShock") + .05, .050, .9); se("tear_drop", at("28", "kTears", .3), .045, .7); se("chiin_01", at("29", "price175") + .1, .045, .9); se("chin_bell_failure_sad_ending", en("29") - .02, .080, .85)
+se("explosion_chudoon", at("24", "kShock") + .05, .050, .9); se("doon_heavy", at("24b", "kGrab") + .03, .055, .8); se("explosion_bokaan", at("29", "kSky", .2), .050, 1.0); se("chiin_01", at("29", "price175") + .1, .045, .9); se("chin_bell_failure_sad_ending", en("29") - .02, .080, .85)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる

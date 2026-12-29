@@ -168,6 +168,14 @@
   "take": "22_kanamori_r1"
  },
  {
+  "n": "27",
+  "who": "minase",
+  "text": "さっきの人だ…",
+  "file": "lines/27_minase.wav",
+  "sec": 1.32,
+  "take": "27_minase_r6"
+ },
+ {
   "n": "23",
   "who": "sagyo",
   "text": "救援と給油で、約3万5千円です",
@@ -178,33 +186,33 @@
  {
   "n": "24",
   "who": "kanamori",
-  "text": "さ、3万5千円！？",
+  "text": "3万5千円！？",
   "file": "lines/24_kanamori.wav",
-  "sec": 1.99,
-  "take": "24_kanamori_r1"
+  "sec": 1.39,
+  "take": "24_kanamori_e5"
  },
  {
-  "n": "27",
-  "who": "minase",
-  "text": "さっきの人だ…",
-  "file": "lines/27_minase.wav",
-  "sec": 1.32,
-  "take": "27_minase_r6"
+  "n": "24b",
+  "who": "kanamori",
+  "text": "合わせて、4万4千円！？",
+  "file": "lines/24b_kanamori.wav",
+  "sec": 1.722,
+  "take": "24b_kanamori_e3"
  },
  {
   "n": "28",
   "who": "kanamori",
-  "text": "300円、ケチっただけなのに…",
+  "text": "300円ケチっただけなのに！",
   "file": "lines/28_kanamori.wav",
-  "sec": 2.619,
-  "take": "28_kanamori_rz6"
+  "sec": 1.897,
+  "take": "28_kanamori_e3"
  },
  {
   "n": "29",
   "who": "kanamori",
-  "text": "下の道なら、175円なのに〜！",
+  "text": "下の道なら175円なのにぃ〜！",
   "file": "lines/29_kanamori.wav",
-  "sec": 3.26,
-  "take": "29_kanamori_r4"
+  "sec": 2.702,
+  "take": "29_kanamori_e0"
  }
 ]

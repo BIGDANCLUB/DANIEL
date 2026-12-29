@@ -73,8 +73,8 @@ void RE_Direct_Anime(const in IncidentLight l, const in vec3 gp, const in vec3 N
 #endif
 }
 `
-// 毛先のさらさらしたゆれ：根もとは動かず、束ごとに少しずつずれる
-const SWAY = 'uniform float uTime, uSway; vec3 sway(vec3 p, vec2 u, float r) { float a = u.y * u.y * mix(.0022, .0130, smoothstep(1.46, 1.12, p.y)) * uSway, t = uTime; return a * vec3(sin(t * 1.45 + r * 6.3 - u.y * 2.4) + .35 * sin(t * 3.1 + r * 17.), .0, .8 * sin(t * 1.15 + r * 9.1 - u.y * 2.)); }'
+// 毛先のさらさらしたゆれ：根もとは動かず、場所だけで決まる（となりの束とずれて、すき間が開かないように）
+const SWAY = 'uniform float uTime, uSway; vec3 sway(vec3 p, vec2 u, float r) { float a = u.y * u.y * mix(.0022, .0130, smoothstep(1.46, 1.12, p.y)) * uSway, t = uTime, w = atan(p.x, -p.z - .02); return a * vec3(sin(t * 1.45 + w * 1.6 - u.y * 2.4) + .35 * sin(t * 3.1 + w * 3.), .0, .8 * sin(t * 1.15 + w * 1.9 - u.y * 2.)); }'
 export function material(name, src, env, light) {
   const s = STYLE[name]; if (s.kind === 5) { const m = new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }); m.name = name; return m }
   const m = new T.MeshStandardMaterial({ name, map: src.map ?? null, normalMap: src.normalMap ?? null, normalScale: src.normalScale?.clone?.() ?? new T.Vector2(1, 1), roughnessMap: src.roughnessMap ?? null, color: src.color?.clone?.() ?? C('#fff'), roughness: src.roughnessMap ? 1 : s.rough ?? .6, metalness: s.kind === 6 ? 1 : 0, side: /Inner|Skirt|Hair/.test(name) ? T.DoubleSide : T.FrontSide, transparent: !!src.transparent, alphaTest: src.alphaTest ?? 0 })

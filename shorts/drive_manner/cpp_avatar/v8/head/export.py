@@ -90,11 +90,15 @@ def softened(name,P,tri):
     if name=='Face':
         x,y,z=((P-[0,Y0,0])/(S,-S,S)).T
         # The key light should read the continuous cheek plane through the jaw transition.
-        radius=np.column_stack([x*.85,(217-y)*.42,z+23])
+        radius=np.column_stack([x*.81,(217-y)*.41,z+24])
         radius/=np.maximum(np.linalg.norm(radius,axis=1,keepdims=True),1.e-10)
-        t=np.clip((z-10)/78,0.,1.)*np.clip((y-241)/50,0.,1.)
-        t*=.34+.46*np.clip((y-290)/58,0.,1.)
-        t*=np.clip((n[:,2]+.02)*5.,0,1)
+        # Keep the shadow continuous as the surface curls under the jaw.
+        def ease(t):
+            u=np.clip(t,0,1)
+            return u*u*(3-2*u)
+        t=ease((z-2)/94)*ease((y-241)/55)
+        t*=.34+.54*ease((y-283)/57)
+        t*=1.-.86*ease((-.13-n[:,2])/.86)
         n=n+(radius-n)*t[:,None]
     if name in ('Lengths','Fringe'):
         # Subdue glints on the silhouette of individual locks.

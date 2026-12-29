@@ -1,7 +1,7 @@
 {
   "ambulance": {
-    "triangles": 366200,
-    "bytes": 9625516,
+    "triangles": 374532,
+    "bytes": 9796428,
     "min": [
       -1.201123,
       0,
@@ -21,19 +21,19 @@
       "BeaconSide_R": 3704,
       "Brake_L": 8632,
       "Brake_R": 8632,
-      "Cabin": 15552,
-      "Coachwork": 53830,
-      "Cockpit": 6172,
+      "Cabin": 18140,
+      "Coachwork": 56810,
+      "Cockpit": 7488,
       "SignalSide_L": 944,
-      "Door_L": 10120,
+      "Door_L": 9868,
       "SignalSide_R": 944,
-      "Door_R": 10120,
-      "Fascia": 31222,
+      "Door_R": 9868,
+      "Fascia": 32506,
       "Greenhouse": 6232,
       "Headlight_L": 8160,
       "Headlight_R": 8160,
       "Brake_C": 832,
-      "Liftgate": 11504,
+      "Liftgate": 12256,
       "BeaconRoof_L": 16598,
       "BeaconRoof_R": 16598,
       "Speaker": 9436,
@@ -43,8 +43,8 @@
       "SignalFront_R": 1394,
       "SignalRear_L": 240,
       "SignalRear_R": 240,
-      "Slide_L": 6736,
-      "Slide_R": 6736,
+      "Slide_L": 6694,
+      "Slide_R": 6694,
       "SteeringWheel": 1844,
       "Wheel_L_1490Rear": 18284,
       "Wheel_L_1680Front": 18284,
@@ -52,6 +52,8 @@
       "Wheel_R_1680Front": 18284
     },
     "ao_samples": 256,
+    "degenerateTriangles": 0,
+    "opposedNormals": 0,
     "validation": {
       "numErrors": 0,
       "numWarnings": 0
@@ -59,7 +61,7 @@
   },
   "ambulance_far": {
     "triangles": 14854,
-    "bytes": 701360,
+    "bytes": 701532,
     "min": [
       -1.200309,
       0,
@@ -109,6 +111,8 @@
       "Wheel_R_1680Front": 788
     },
     "ao_samples": 64,
+    "degenerateTriangles": 0,
+    "opposedNormals": 0,
     "validation": {
       "numErrors": 0,
       "numWarnings": 0

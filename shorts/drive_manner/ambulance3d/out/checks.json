@@ -1,8 +1,8 @@
 {
   "three": "180",
   "ambulance": {
-    "triangles": 366200,
-    "bytes": 9625516,
+    "triangles": 374532,
+    "bytes": 9796260,
     "wheelPivots": [
       [
         0.8029999732971191,

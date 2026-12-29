@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DM-019　高規格救急車</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0 auto; padding: 0 clamp(16px, 4vw, 72px); max-width: 1420px; color: #172337; background: #fafafa; font: 16px/1.6 system-ui, sans-serif }
+    header, footer, nav, .title { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; flex-wrap: wrap }
+    header { margin: 0 0 1.5rem; padding-top: 1rem; border-top: 6px solid #bb172f }
+    nav, header, footer { font-size: .89rem; font-weight: 600 }
+    .issue, small { font: 700 .86rem/1.4 ui-monospace, monospace; letter-spacing: .06em; color: #a0122a }
+    h1 { font-size: clamp(2rem, 3.3vw, 3.4rem); line-height: 1.25; margin: 0; letter-spacing: .02em }
+    h2 { margin: 2.3rem 0 1rem; padding-top: .65rem; border-top: 1px solid #bbc1ca; font-size: 1.3rem }
+    h2 small { margin-right: 1rem; vertical-align: .13em }
+    a { color: inherit; text-underline-offset: .26em; text-decoration-color: #acb3c0 }
+    a:hover, a:focus-visible { color: #a0122a; text-decoration-color: currentColor }
+    p { margin: .5rem 0 1.1rem; color: #525e6d; font-size: .9rem }
+    .row { display: grid; gap: 1.2rem clamp(8px, 1.4vw, 22px); grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: .92rem; font-weight: 550 }
+    .wide { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .motion { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px }
+    .row a { text-decoration: none; display: block }
+    img, video { display: block; width: 100%; height: auto; background: #e0e6ee; margin-bottom: .42rem }
+    video { aspect-ratio: 9/16 }
+    .row a:is(:hover,:focus-visible) img { outline: 3px solid #bc1532; outline-offset: -3px }
+    footer { border-top: 1px solid #bbc1ca; margin-top: 2.8rem; padding: 1.5rem 0 2.4rem }
+    @media (max-width: 760px) {
+      .row { grid-template-columns: 1fr 1fr; font-size: .82rem }
+      .wide { grid-template-columns: 1fr }
+      .motion div { grid-column: 1 / -1; max-width: 42vh; margin: auto }
+      nav { gap: .25rem 1.1rem }
+      header { margin-bottom: 1.1rem }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <strong><span class="issue">DM-019</span>　ドライブマナー</strong>
+    <nav aria-label="確認項目">
+      <a href="#body">車体</a><a href="#parts">灯火と装備</a><a href="#motion">縦画と動画</a>
+    </nav>
+  </header>
+  <main>
+    <div class="title">
+      <h1>高規格救急車</h1>
+      <nav aria-label="モデルと座席のデータ">
+        <a href="ambulance.glb" download>通常版 GLB ↓</a>
+        <a href="ambulance_far.glb" download>遠景版 GLB ↓</a>
+        <a href="seats.json">座席位置</a>
+      </nav>
+    </div>
+    <p>長さ 5.60 m　幅 1.90 m　高さ 2.50 m　／　画像を選ぶと原寸で開きます。</p>
+    <div class="row wide">
+        <a href="views/angle.jpg"><img width="1200" height="1200" src="views/angle.jpg" alt="通常版　斜め前">通常版　斜め前</a>
+        <a href="views/lineup.jpg"><img width="1200" height="1200" src="views/lineup.jpg" alt="同じ縮尺で比較　ミニバン・救急車・パトカー">同じ縮尺で比較　ミニバン・救急車・パトカー</a>
+    </div>
+    <section id="body">
+      <h2><small>01</small>車体</h2>
+      <div class="row">
+        <a href="views/front.jpg"><img width="1200" height="1200" src="views/front.jpg" alt="正面">正面</a>
+        <a href="views/side.jpg"><img width="1200" height="1200" src="views/side.jpg" alt="右側面・運転席側">右側面・運転席側</a>
+        <a href="views/left.jpg"><img width="1200" height="1200" src="views/left.jpg" alt="左側面・助手席側">左側面・助手席側</a>
+        <a href="views/rear.jpg"><img width="1200" height="1200" src="views/rear.jpg" alt="後面">後面</a>
+        <a href="views/back.jpg"><img width="1200" height="1200" src="views/back.jpg" alt="斜め後ろ">斜め後ろ</a>
+        <a href="views/top.jpg"><img width="1200" height="1200" src="views/top.jpg" alt="真上">真上</a>
+        <a href="views/street.jpg"><img width="1200" height="1200" src="views/street.jpg" alt="交差点での見え方">交差点での見え方</a>
+        <a href="views/far.jpg"><img width="1200" height="1200" src="views/far.jpg" alt="遠景版　斜め前">遠景版　斜め前</a>
+      </div>
+    </section>
+    <section id="parts">
+      <h2><small>02</small>灯火と装備</h2>
+      <div class="row">
+        <a href="views/grille.jpg"><img width="1200" height="1200" src="views/grille.jpg" alt="フロントグリル">フロントグリル</a>
+        <a href="views/beacon.jpg"><img width="1200" height="1200" src="views/beacon.jpg" alt="前方の警光灯">前方の警光灯</a>
+        <a href="views/speaker.jpg"><img width="1200" height="1200" src="views/speaker.jpg" alt="スピーカー">スピーカー</a>
+        <a href="views/roof.jpg"><img width="1200" height="1200" src="views/roof.jpg" alt="屋根とアンテナ">屋根とアンテナ</a>
+        <a href="views/hatch.jpg"><img width="1200" height="1200" src="views/hatch.jpg" alt="バックドア">バックドア</a>
+        <a href="views/closeSide.jpg"><img width="1200" height="1200" src="views/closeSide.jpg" alt="後部の灯具と反射材">後部の灯具と反射材</a>
+        <a href="views/lights.jpg"><img width="1200" height="1200" src="views/lights.jpg" alt="前照灯と右の赤色灯">前照灯と右の赤色灯</a>
+        <a href="views/brake.jpg"><img width="1200" height="1200" src="views/brake.jpg" alt="制動灯と左の合図灯">制動灯と左の合図灯</a>
+        <a href="views/arch.jpg"><img width="1200" height="1200" src="views/arch.jpg" alt="前輪とフェンダー">前輪とフェンダー</a>
+        <a href="views/driver.jpg"><img width="1200" height="1200" src="views/driver.jpg" alt="窓越しの運転席">窓越しの運転席</a>
+        <a href="views/doors.jpg"><img width="1200" height="1200" src="views/doors.jpg" alt="ドアの開き方">ドアの開き方</a>
+        <a href="views/bay.jpg"><img width="1200" height="1200" src="views/bay.jpg" alt="後室とステップ">後室とステップ</a>
+      </div>
+    </section>
+    <section id="motion">
+      <h2><small>03</small>縦画と動画</h2>
+      <p>1080 × 1920　／　動画には赤色灯の点滅があります。再生すると接近から停車までを確認できます。</p>
+      <div class="row motion">
+        <a href="views/portrait.jpg"><img width="1080" height="1920" src="views/portrait.jpg" alt="前から見た救急車">接近</a>
+        <a href="views/passing.jpg"><img width="1080" height="1920" src="views/passing.jpg" alt="後ろから見た救急車">通過後</a>
+        <div>
+          <video controls playsinline muted width="1080" height="1920" preload="metadata" src="motion.mp4" aria-label="走行・合図・停車。赤色灯の点滅あり"></video>
+          <a href="motion.mp4">4.5秒　24 fps　無音　↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="記録"><a href="../README.md">使い方</a><a href="stats.json">部品別の三角形数</a><a href="checks.json">動作検査</a></nav>
+    <a href="#top">先頭へ ↑</a>
+  </footer>
+</body>
+</html>

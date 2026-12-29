@@ -3,156 +3,208 @@
   "n": "01",
   "who": "minase",
   "text": "えっ、救急車！？",
-  "file": "lines/01_minase.wav"
+  "file": "lines/01_minase.wav",
+  "sec": 1.26,
+  "take": "01_minase_rd6"
  },
  {
   "n": "02",
   "who": "minase",
   "text": "左も右も、いっぱいだ…。",
-  "file": "lines/02_minase.wav"
+  "file": "lines/02_minase.wav",
+  "sec": 2.635,
+  "take": "02_minase_rc3"
  },
  {
   "n": "03",
   "who": "minase",
   "text": "私が、前をつめなければ…。",
-  "file": "lines/03_minase.wav"
+  "file": "lines/03_minase.wav",
+  "sec": 1.81,
+  "take": "03_minase_ra0"
  },
  {
   "n": "04",
   "who": "otoko",
-  "text": "お、左に入れる！",
-  "file": "lines/04_otoko.wav"
+  "text": "お、左が空いてる！",
+  "file": "lines/04_otoko.wav",
+  "sec": 1.54,
+  "take": "04_otoko_rd8"
  },
  {
   "n": "05",
   "who": "minase",
   "text": "やった、右が空いた！",
-  "file": "lines/05_minase.wav"
+  "file": "lines/05_minase.wav",
+  "sec": 1.937,
+  "take": "05_minase_ra2"
  },
  {
   "n": "06",
   "who": "tai",
   "text": "ご協力、ありがとうございます！",
-  "file": "lines/06_tai.wav"
+  "file": "lines/06_tai.wav",
+  "sec": 2.08,
+  "take": "06_tai_ra2"
  },
  {
   "n": "07",
   "who": "minase",
   "text": "うわ、今度は全然動かない…。",
-  "file": "lines/07_minase.wav"
+  "file": "lines/07_minase.wav",
+  "sec": 2.562,
+  "take": "07_minase_ra1"
  },
  {
   "n": "08",
   "who": "minase",
   "text": "ちょっとだけ、左に寄っとこ。",
-  "file": "lines/08_minase.wav"
+  "file": "lines/08_minase.wav",
+  "sec": 1.76,
+  "take": "08_minase_ra5"
  },
  {
   "n": "09",
   "who": "onna",
   "text": "じゃあ私は、右に！",
-  "file": "lines/09_onna.wav"
+  "file": "lines/09_onna.wav",
+  "sec": 1.64,
+  "take": "09_onna_ra6"
  },
  {
   "n": "10",
   "who": "minase",
   "text": "わっ、真ん中が開いた！",
-  "file": "lines/10_minase.wav"
+  "file": "lines/10_minase.wav",
+  "sec": 1.85,
+  "take": "10_minase_ra6"
  },
  {
   "n": "11",
   "who": "minase",
   "text": "うそ、交差点で来た！？",
-  "file": "lines/11_minase.wav"
+  "file": "lines/11_minase.wav",
+  "sec": 1.96,
+  "take": "11_minase_ra0"
  },
  {
   "n": "12",
   "who": "minase",
   "text": "ここで止まったら、じゃまだよね…。",
-  "file": "lines/12_minase.wav"
+  "file": "lines/12_minase.wav",
+  "sec": 2.39,
+  "take": "12_minase_ra3"
  },
  {
   "n": "13",
   "who": "minase",
   "text": "渡ってから、左に寄って…よし！",
-  "file": "lines/13_minase.wav"
+  "file": "lines/13_minase.wav",
+  "sec": 2.888,
+  "take": "13_minase_ra6"
  },
  {
   "n": "14",
   "who": "minase",
   "text": "左に寄ると、ふさいじゃうな…。",
-  "file": "lines/14_minase.wav"
+  "file": "lines/14_minase.wav",
+  "sec": 2.12,
+  "take": "14_minase_ra3"
  },
  {
   "n": "15",
   "who": "minase",
   "text": "じゃあ、トラックのうしろ！",
-  "file": "lines/15_minase.wav"
+  "file": "lines/15_minase.wav",
+  "sec": 1.95,
+  "take": "15_minase_ra4"
  },
  {
   "n": "16",
   "who": "kanamori",
   "text": "お、右だけガラガラじゃん！",
-  "file": "lines/16_kanamori.wav"
+  "file": "lines/16_kanamori.wav",
+  "sec": 1.88,
+  "take": "16_kanamori_rb7"
  },
  {
   "n": "17",
   "who": "kanamori",
   "text": "ちょっとくらい、通ってもいいだろ！",
-  "file": "lines/17_kanamori.wav"
+  "file": "lines/17_kanamori.wav",
+  "sec": 2.359,
+  "take": "17_kanamori_ra5"
  },
  {
   "n": "18",
   "who": "minase",
   "text": "えっ、そこ、救急車の道…！",
-  "file": "lines/18_minase.wav"
+  "file": "lines/18_minase.wav",
+  "sec": 2.291,
+  "take": "18_minase_rb1"
  },
  {
   "n": "19",
   "who": "kanamori",
   "text": "…あれ？進めねぇ！",
-  "file": "lines/19_kanamori.wav"
+  "file": "lines/19_kanamori.wav",
+  "sec": 1.595,
+  "take": "19_kanamori_rb5"
  },
  {
   "n": "20",
   "who": "tai",
   "text": "前の黒い車！救急車が通れません！！",
-  "file": "lines/20_tai.wav"
+  "file": "lines/20_tai.wav",
+  "sec": 2.79,
+  "take": "20_tai_ra3"
  },
  {
   "n": "21",
   "who": "tai",
   "text": "左に、寄ってください！！",
-  "file": "lines/21_tai.wav"
+  "file": "lines/21_tai.wav",
+  "sec": 1.73,
+  "take": "21_tai_ra2"
  },
  {
   "n": "22",
   "who": "kanamori",
   "text": "わ、わかったって！",
-  "file": "lines/22_kanamori.wav"
+  "file": "lines/22_kanamori.wav",
+  "sec": 1.634,
+  "take": "22_kanamori_ra5"
  },
  {
   "n": "23",
   "who": "keisatsu",
   "text": "救急車に、ゆずりませんでしたね。",
-  "file": "lines/23_keisatsu.wav"
+  "file": "lines/23_keisatsu.wav",
+  "sec": 2.12,
+  "take": "23_keisatsu_ra0"
  },
  {
   "n": "24",
   "who": "kanamori",
   "text": "6千円！？",
-  "file": "lines/24_kanamori.wav"
+  "file": "lines/24_kanamori.wav",
+  "sec": 1.14,
+  "take": "24_kanamori_rd6"
  },
  {
   "n": "25",
   "who": "kanamori",
   "text": "ちょっと通っただけだろ！",
-  "file": "lines/25_kanamori.wav"
+  "file": "lines/25_kanamori.wav",
+  "sec": 1.88,
+  "take": "25_kanamori_ra6"
  },
  {
   "n": "26",
   "who": "kanamori",
   "text": "ちょっとが、高ぇよぉ〜！",
-  "file": "lines/26_kanamori.wav"
+  "file": "lines/26_kanamori.wav",
+  "sec": 2.207,
+  "take": "26_kanamori_ra1"
  }
 ]

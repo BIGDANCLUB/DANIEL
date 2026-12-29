@@ -11,7 +11,7 @@ def ears():
         cross=[(.12,-7),(.36,-7.8),(.56,-7),(.74,-5.5),(.9,-3.8),(.98,-2),
                (1,0),(.976,3.1),(.939,5.7),(.877,7.2),(.82,6.5),(.764,4),
                (.72,1.5),(.68,.2),(.61,.15),(.54,.22),(.47,.1),(.40,-.2),(.33,-.6),(.26,-.8),(.19,-1.),(.12,-1.),(.057,-.9)]
-        n=36
+        n=32
         def relief(x,y):
             # Smooth distance to the fork of the antihelix and to the tragus.
             def dist(points):
@@ -37,9 +37,9 @@ def ears():
                 v=.87+y*.0021
                 row.append(m.v(pt(x,y,z),(u,v),ao=.65+.35*smooth(z/5)))
             if i:m.span(prev,row)
-            else:m.cap(row,pt(-1,0,-7),(.688,.87))
+            else:m.cap(row,pt(-1.5,0,-7),(.6859,.87))
             prev=row
-        m.cap(prev,pt(-1,0,-1.1),(.61,.87),True)
+        m.cap(prev,pt(-1.5,0,-1.1),(.6079,.87),True)
         def mount(x,y,z):
             return np.array([s*(98.2+x*.83+.56*z),296.5+y,-17.9-x*.56+.83*z])
         bone='leftPendant' if s>0 else 'rightPendant'
@@ -85,14 +85,14 @@ def ears():
         m=Mesh('Bezel.'+side,'Metal',bone,line=.62,flip=s<0)
         outline=[(0,-18),(.79,-17.5),(9.35,-.75),(9.5,0),(9.35,.75),(.79,17.5),
                  (0,18),(-.79,17.5),(-9.35,.75),(-9.5,0),(-9.35,-.75),(-.79,-17.5)]
-        for i,(w,z) in enumerate([(1,0),(.988,.82),(.942,1.21),(.876,1.09),(.832,.52),(.832,-.41),(.891,-.91),(.98,-.69)]):
+        for i,(w,z) in enumerate([(1,0),(.988,.82),(.954,1.21),(.911,1.09),(.876,.52),(.876,-.41),(.934,-.91),(.98,-.69)]):
             row=[m.v(mount(w*x,w*y+30,z),(j/12,i/8)) for j,(x,y) in enumerate(outline)]
             if i:m.span(prev,row)
             else:first=row
             prev=row
         m.span(prev,first)
         m=Mesh('Sapphire.'+side,'Gem',bone,line=.25,flip=s<0)
-        for i,(r,z) in enumerate([(.18,-3.3),(.81,-1.3),(.884,0),(.85,.87),(.47,3.1)]):
+        for i,(r,z) in enumerate([(.18,-3.3),(.85,-1.3),(.92,0),(.893,.87),(.49,3.1)]):
             row=[]
             for j in range(8):
                 a,b=unitcircle(j,8)

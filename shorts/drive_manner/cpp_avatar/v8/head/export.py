@@ -160,8 +160,12 @@ def glb(images,preview=False):
         remap,uv,draw,ln=atlas.indexed(group)
         lines[name]=ln.tolist()
         N=softened(name,P,tri)
+        drawN=N[remap]
+        if name=='Gem':
+            cut=np.concatenate([np.full(len(m.p),m.name.startswith('Sapphire')) for m in group])[remap]
+            drawN[cut]=normals(P[remap],draw)[cut]
         col,J,W=col[remap],J[remap],W[remap]
-        attrs=dict(POSITION=acc(P[remap],bounds=True),TEXCOORD_0=acc(uv),NORMAL=acc(N[remap]),
+        attrs=dict(POSITION=acc(P[remap],bounds=True),TEXCOORD_0=acc(uv),NORMAL=acc(drawN),
                    COLOR_0=acc(np.rint(255*np.column_stack([col,np.ones(len(col))])),5121,norm=True),
                    JOINTS_0=acc(J,5123),WEIGHTS_0=acc(W))
         prim=dict(attributes=attrs,indices=acc(draw.reshape(-1),5123),material=mats[group[0].mat])

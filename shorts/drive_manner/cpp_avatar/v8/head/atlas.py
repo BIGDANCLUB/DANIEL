@@ -85,6 +85,15 @@ def rolled(m):
             if both:wrap(uv,0)
             else:uv[:,0]=uv[:,0]*.9375+.03125
         yield uv
+
+def facets(m):
+    # Each cut has an independent chart. The table and pavilion meet along an
+    # unbroken girdle, so hard shading does not split the editable mesh.
+    for i,face in enumerate(m.f):
+        j,k=i%8,i//8
+        patch=np.array([[0.,0.],[0.,1.],[1.,1.],[1.,0.]] if len(face)==4 else [[0.,0.],[1.,0.],[.5,1.]])
+        yield ((patch*.88+.06+[j,k])/[8,6])
+
 def layout():
     stacks=defaultdict(list)
     for m in PARTS:
@@ -100,7 +109,7 @@ def layout():
         for i,m in enumerate(objects):
             m.poles=set(range(len(m.p)))-{k for f in m.f if len(f)==4 for k in f}
             m.charts=[]
-            for uv in rolled(m):
+            for uv in (facets(m) if m.name.startswith('Sapphire') else rolled(m)):
                 uv=(.017+.966*uv+[i%cols,i//cols])/(cols,rows)
                 if mat=='EyeWhite':uv[:,1]=.904+.085*uv[:,1]
                 m.charts.append(uv)

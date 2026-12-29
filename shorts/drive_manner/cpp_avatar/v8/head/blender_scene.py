@@ -53,6 +53,7 @@ def material(name,images):
     if name in images:
         sampler=graph.nodes.new('ShaderNodeTexImage')
         sampler.location=(-380,340)
+        graph.nodes.active=sampler
         sampler.image=bpy.data.images.load(str(images[name]),check_existing=True)
         sampler.image.pack()
         sampler.image.filepath='//textures/'+images[name].name
@@ -83,10 +84,11 @@ def create_part(source,parent,rig,mat):
     uv.data.foreach_set('uv',np.concatenate(source.charts).astype('f').reshape(-1))
     attr=data.color_attributes.new(name='COLOR_0',type='FLOAT_COLOR',domain='POINT')
     attr.data.foreach_set('color',np.column_stack([source.colors,np.ones(len(P))]).astype('f').reshape(-1))
-    data.polygons.foreach_set('use_smooth',np.ones(len(data.polygons),dtype=bool))
-    tri,_=export.flatten([source])
-    normal=export.softened(export.batch(source),P,tri)
-    data.normals_split_custom_set_from_vertices(zup(normal).tolist())
+    if not source.name.startswith('Sapphire'):
+        data.polygons.foreach_set('use_smooth',np.ones(len(data.polygons),dtype=bool))
+        tri,_=export.flatten([source])
+        normal=export.softened(export.batch(source),P,tri)
+        data.normals_split_custom_set_from_vertices(zup(normal).tolist())
     groups=defaultdict(list)
     for i,ws in enumerate(export.weights(source)):
         for j,w in ws:
@@ -156,8 +158,7 @@ def save(images):
         for area in screen.areas:
             if area.type=='VIEW_3D':
                 space=area.spaces.active
-                space.shading.type='SOLID'
-                space.shading.color_type='TEXTURE'
+                space.shading.type='MATERIAL'
                 space.overlay.show_overlays=False
                 space.clip_start=.001
                 reg=space.region_3d
@@ -170,8 +171,30 @@ def save(images):
     # Count from the saved file, and verify that all animation controls survived serialization.
     bpy.ops.wm.open_mainfile(filepath=str(tmp),load_ui=False)
     saved=bpy.context.scene
-    assert len(saved.objects['Minase'].data.bones)==len(export.BONES)
-    assert set(expression.KEYS)<=set(saved.objects['Minase'].keys())
+    arm=saved.objects['Minase']
+    assert len(arm.data.bones)==len(export.BONES)
+    assert set(expression.KEYS+['seatDrape'])<=set(arm.keys())
+    for i,b in enumerate(export.BONES):
+        bone=arm.data.bones[b['name']]
+        assert np.allclose(bone.head_local,zup(export.POS[i]),atol=2.e-7),b
+    for name in images:
+        assert bpy.data.images[images[name].name].packed_file,name
+    # Check every driver in a single dependency-graph update on the reopened file.
+    for i,key in enumerate(expression.KEYS+['seatDrape']):
+        arm[key]=(i+1.)/31.
+    arm.update_tag()
+    bpy.context.view_layer.update()
+    controlled=0
+    for ob in saved.objects:
+        if ob.type!='MESH' or not ob.data.shape_keys:continue
+        for key in list(ob.data.shape_keys.key_blocks)[1:]:
+            assert abs(key.value-arm[key.name])<1.e-6,(ob.name,key.name,key.value,arm[key.name])
+            controlled+=1
+    assert controlled==sum(len(m.shapes) for m in PARTS)
+    print('Validated drivers',controlled,'on reopened scene')
+    for key in expression.KEYS+['seatDrape']:arm[key]=0.
+    arm.update_tag()
+    bpy.context.view_layer.update()
     info=summarize(saved)
     expected=json.loads((OUT/'counts.json').read_text())
     assert info==expected,(info,expected)

@@ -82,21 +82,21 @@ def make_glb(out,tex=None):
         singles=[]
         for p in ps:
             P=np.array(p.p)*.001
-            N=p.normal(P);C=channel(p)
+            N=p.bind_normals(P);C=channel(p)
             delta={}
             for k in keys:
                 morph=P.copy()
                 for v,d in p.morph.get(k,{}).items():morph[v]+=d*.001
-                delta[k]=p.normal(morph)-N
-                if p.tile=='arm' and k in ('wheelGrip','spoonHold'):
+                delta[k]=p.bind_normals(morph)-N
+                if (p.tile=='arm' and k in ('wheelGrip','spoonHold')) or (k=='seatDrape' and (p.group=='Skirt' or p.tile=='leg')):
                     from rig import posed,skinmat
-                    mode='drive' if k=='wheelGrip' else 'spoon'
+                    mode={'wheelGrip':'drive','spoonHold':'spoon','seatDrape':'chair'}[k]
                     # Normals at a corrected joint need the inverse of the actual
                     # blended rotation, not the normals of the inverse-warped mesh.
                     ns=p.normal(posed(p,mode))
                     recovered=np.linalg.solve(skinmat(p,mode)[:,:,:3],ns[:,:,None])[:,:,0]
                     recovered/=np.linalg.norm(recovered,axis=1)[:,None]
-                    delta[k]=recovered-N-(delta['seatDrape'] if k=='wheelGrip' else 0)
+                    delta[k]=recovered-N-(delta['seatDrape'] if k in ('wheelGrip','spoonHold') else 0)
             seen={}
             for f,uvs in zip(p.f,p.uv):
                 ii=[]

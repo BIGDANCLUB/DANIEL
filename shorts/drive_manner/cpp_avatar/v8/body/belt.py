@@ -54,6 +54,8 @@ def keeper(k,a):
     rows=[]
     prof=[(-17,-4.3),(-17.85,-1),(-17.7,1.7),(-16,3.4),(-13.3,3.9),(0,4.15),
           (13.3,3.9),(16,3.4),(17.7,1.7),(17.85,-1),(17,-4.3)]
+    if k!=1:
+        prof=[(h,d-1.82*sstep(-1,3.7,d)) for h,d in prof]
     # Rounded rectangle transverse to the strip. The back is against the belt.
     for j,(h,d) in enumerate(prof):
         row=[]

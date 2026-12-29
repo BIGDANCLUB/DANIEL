@@ -11,9 +11,9 @@ export const STYLE = {
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
   Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .20, rough: .5, spec: .85, line: '#0c0a12', w: .9 },
   HairInner: { kind: 1, lit: [-.2, .6], bleed: [0, 0, 0], shade: [.7, .68, 1], rim: .05, rough: .7, spec: .25, line: '#0c0a12', w: .5 },
-  Knit: { kind: 2, lit: [-.12, .42], bleed: [.07, 0, .01], shade: [.80, .70, 1.0], rim: .20, rough: .82, spec: .5, line: '#3d0b16', w: .9 },
+  Knit: { kind: 2, lit: [-.12, .62], bleed: [.07, 0, .01], shade: [.80, .68, 1.0], rim: .12, rough: .82, spec: .5, line: '#3d0b16', w: .9 },
   Trim: { kind: 2, lit: [-.12, .42], bleed: [0, 0, .02], shade: [.80, .80, 1.1], rim: .20, rough: .75, spec: .6, line: '#0b0f22', w: .8 },
-  Skirt: { kind: 2, lit: [-.12, .45], bleed: [0, 0, .02], shade: [.78, .80, 1.12], rim: .22, rough: .7, spec: .6, line: '#0b0f22', w: 1 },
+  Skirt: { kind: 2, lit: [-.05, .85], bleed: [0, 0, .02], shade: [.70, .72, 1.08], rim: .12, rough: .7, spec: .6, line: '#0b0f22', w: 1 },
   SkirtInner: { kind: 2, lit: [0, .7], bleed: [0, 0, 0], shade: [.7, .7, 1], rim: 0, rough: .9, spec: .2 },
   Belt: { kind: 2, lit: [-.1, .4], bleed: [0, 0, .01], shade: [.8, .8, 1.1], rim: .15, rough: .42, spec: 1, line: '#0b0f22', w: .8 },
   Leather: { kind: 2, lit: [-.1, .4], bleed: [.02, .01, 0], shade: [.8, .76, 1], rim: .18, rough: .4, spec: 1, line: '#1c0f0a', w: 1 }, Sole: { kind: 2, lit: [-.1, .4], bleed: [0, 0, 0], shade: [.8, .78, 1], rim: .1, rough: .7, spec: .5, line: '#140a07', w: .8 },
@@ -53,7 +53,7 @@ void RE_Direct_Anime(const in IncidentLight l, const in vec3 gp, const in vec3 N
   float s = strand(vUvH.x * 1.3 + vRnd * 7.), sh = (s - .5) * .34; vec3 t = normalize(vT); vec3 t1 = normalize(t + N * (sh * .8 - .02)), t2 = normalize(t + N * (sh + .22));
   float a1 = dot(t1, H), a2 = dot(t2, H), f = smoothstep(-.35, .5, d);
   float q1 = pow(sqrt(max(0., 1. - a1 * a1)), 90.), q2 = pow(sqrt(max(0., 1. - a2 * a2)), 26.);
-  r.directSpecular += l.color * RECIPROCAL_PI * uSpec * f * (q1 * vec3(.66, .64, .86) * (.10 + 1.25 * s * s) + q2 * vec3(.055, .046, .078) * (.5 + s));
+  r.directSpecular += l.color * RECIPROCAL_PI * uSpec * f * (q1 * vec3(.90, .85, 1.18) * (.12 + 1.2 * s * s) + q2 * vec3(.085, .070, .115) * (.5 + s));
 #else
   float nl = saturate(d); r.directSpecular += uSpec * nl * l.color * BRDF_GGX(l.direction, V, N, m);
 #endif

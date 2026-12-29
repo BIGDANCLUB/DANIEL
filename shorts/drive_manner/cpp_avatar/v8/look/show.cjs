@@ -1,0 +1,10 @@
+// node show.cjs 出力フォルダ 番号 人数 [コマ,コマ…] [vrm] [倍率]
+const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const [,,dir,me,of,only,file,ss]=process.argv;fs.mkdirSync(dir,{recursive:true})
+const root=path.resolve(__dirname,'../../..'),deps=path.join(root,'cpp_avatar/staff/.cache/node_modules')
+;(async()=>{const b=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-gpu-watchdog','--disable-dev-shm-usage'],env:{...process.env,CHROMIUM_WEBGL_RENDERER:'lavapipe',LP_NUM_THREADS:'2'}})
+try{const p=await b.newPage();p.on('pageerror',e=>console.error('ERR',e.message.slice(0,400)));p.on('console',e=>{if(!/GPU stall|deprecated/.test(e.text()))console.log(e.text().slice(0,900))})
+await p.route('**/*',r=>{const u=new URL(r.request().url()),q=u.pathname;if(u.hostname!=='dm.local')return r.abort();if(q==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/":"/three/","@pixiv/three-vrm":"/vrm.js"}}</script>'})
+const f=q==='/vrm.js'?path.join(deps,'@pixiv/three-vrm/lib/three-vrm.module.js'):path.join(q.startsWith('/three/')?deps:root,q);if(!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({path:f,contentType:f.endsWith('js')?'text/javascript':'application/octet-stream'})})
+await p.goto('http://dm.local/');const s=await p.evaluate(async o=>{const m=await import('/cpp_avatar/v8/look/show.mjs');return m.frames({from:0,step:1,to:0,...o})},{...(file?{file}:{}),ss:+(ss||1.5)})
+const L=only&&only!=='-'?only.split(',').map(Number).filter((_,i)=>i%of==me):Array.from({length:s.total},(_,i)=>i).filter(i=>i%of==me);console.log(JSON.stringify(s.num),s.total)
+let n=0;for(const i of L){const f=path.join(dir,String(i).padStart(4,'0')+'.jpg');if(fs.existsSync(f))continue;const d=await p.evaluate(i=>globalThis.showOne(i),i);fs.writeFileSync(f+'.t',Buffer.from(d,'base64'));fs.renameSync(f+'.t',f);if(++n%20==0)console.log(me,n,L.length)}}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)})

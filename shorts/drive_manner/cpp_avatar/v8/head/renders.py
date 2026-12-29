@@ -65,7 +65,8 @@ def images(part):
         shots(views={'face':0,'loops':33},size=1296,at=250,range=292,wire=True,hide='Fringe|Lengths|HairInner|Lash|LidLine|Brow|EyeWhite|Iris|EyeShine')
     if part=='more':
         shots(views={'tip':dict(angle=180,range=1030,at=493),'profile':dict(angle=90,range=1030,at=493),
-                     'top':dict(angle=41,tilt=48),'illustration':dict(angle=22,roll=33,tilt=5,face={'openSmile':1,'lookLeft':.47})},
+                     'top':dict(angle=41,tilt=48),'illustration':dict(angle=22,roll=33,tilt=5,face={'openSmile':1,'lookLeft':.47}),
+                     'driver':dict(angle=-46,tilt=8,face={'aa':.8})},
               size=925,body=True)
         shots(views={'tip':dict(angle=180,range=1030,at=493),'profile':dict(angle=90,range=1030,at=493)},size=1240,wire=True)
     if part=='expressions':expressions()

@@ -1,0 +1,38 @@
+        # One broad cheek lock is lofted between the outer fringe contour and
+        # the lower crown rail. This closes the crescent beside the parting.
+        blade=next(m for m in PARTS if m.name==('Fringe blade.00' if s<0 else 'Fringe blade.10'))
+        guide=np.array(blade.p[:8]+blade.p[9:-1]).reshape(-1,8,3)[:,0 if s<0 else 4]
+        stations=[]
+        for i in range(12):
+            a=guide[i].copy()
+            a+=(s*.29,.25,-1.28)
+            b=np.array(fan(s,.05*i,-.485,-.69))
+            b[0]+=s*.93
+            stations.append((i,*a,*b))
+        for j,y,ix,iz,bx,by,bz in [
+            (12,174,99,98,116,155,65),(13,188,99,94,117,175,60),
+            (14,202,99,89,117,194,57),(15,217,99,81,116,214,52),
+            (16,232,99,73,114,232,47),(17,245,98,67,112,245,44),
+            (18,257,98,62,109,257,44),(19,268,96,60,105,268,46),
+            (20,278,92,60,100,278,49),(21,287,88,63,94,287,55),
+            (22,295,82,69,86,295,63),(23,300,77,75,79,300,72),
+            (24,304,73,79,73.1,304,78.89)]:
+            stations.append((j,s*(ix+off),y,iz,s*(bx+off),by,bz))
+        boundary=Curve(stations)
+        def cheek(t,u,w):
+            a,b=np.asarray(boundary(t*24)).reshape(2,3)
+            x,y,z=mix(a,b,(1+u)/2)
+            delta=4.2*w*min(1,np.linalg.norm(b-a)/12)
+            xx=s*x+.67*delta
+            z+=.82*delta
+            y-=.87*delta*(1-smooth(t*2.55))
+            if y>=145:
+                l=0
+                r=profile(y)[0]
+                for _ in range(12):
+                    v=(l+r)*.5
+                    if surf(v,y)>z:l=v
+                    else:r=v
+                xx+=smooth((y-145)/27)*.5*(r+1.98-xx+math.hypot(r+1.98-xx,1))
+            return (s*xx,y,z)
+        lock('Cheek%d'%s,cheek,24,10,reverse=s<0)

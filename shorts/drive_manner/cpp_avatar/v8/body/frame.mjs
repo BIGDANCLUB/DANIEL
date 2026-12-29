@@ -7,7 +7,8 @@ registerHooks({resolve(name,context,next){
 }})
 const T=await import('three')
 const {dress}=await import('./pose.mjs')
-const {bones,spec,take,sweep}=JSON.parse(fs.readFileSync(0,'utf8'))
+const {adjustStandingTake}=await import('./legacy.mjs')
+const {bones,spec,take,sweep,clips}=JSON.parse(fs.readFileSync(0,'utf8'))
 const root=new T.Group()
 const bones3=bones.map(n=>{const o=new T.Bone();o.name=n.name;o.position.fromArray(n.translation);return o})
 bones.forEach((n,i)=>{for(const j of n.children??[])bones3[i].add(bones3[j])})
@@ -26,5 +27,12 @@ if(sweep)for(const [start,end,count] of sweep){
   root.updateMatrixWorld(true)
   poses[[start,end,j,count].join('/')]=bones3.map((o,i)=>o.matrixWorld.clone().multiply(inv[i]).toArray())
  }
+}
+for(const [key,tracks] of Object.entries(clips??{})){
+ dress(root,spec,take,'T')
+ for(const [name,q] of tracks)root.getObjectByName(name).quaternion.fromArray(q)
+ adjustStandingTake(root,key.split('_')[0])
+ root.updateMatrixWorld(true)
+ poses[key]=bones3.map((o,i)=>o.matrixWorld.clone().multiply(inv[i]).toArray())
 }
 process.stdout.write(JSON.stringify(poses))

@@ -2,7 +2,7 @@
 from mesh import *
 from PIL import Image
 
-BASE={'FaceSkin':'ffdccb','Hair':'24202e','HairInner':'1c1824','EyeWhite':'fffaf7','Iris':'423e58','EyeShine':'ffffff','Lash':'1c1320','LidLine':'743d3d','Brow':'3e3039','MouthIn':'57252e','Tongue':'e97480','Teeth':'fff7f1','Metal':'ffce7d','Gem':'1358b6'}
+BASE={'FaceSkin':'ffe6d6','Hair':'24202e','HairInner':'1c1824','EyeWhite':'fffaf7','Iris':'2b2a3c','EyeShine':'ffffff','Lash':'1c1320','LidLine':'743d3d','Brow':'3e3039','MouthIn':'57252e','Tongue':'e97480','Teeth':'fff7f1','Metal':'ffce7d','Gem':'1358b6'}
 
 def paint(name,size):
     a=np.empty((size,size,3),dtype='uint8')
@@ -20,11 +20,11 @@ def paint(name,size):
         if name=='FaceSkin':
             x,y=(u-.33)*384,v*512
             r=np.abs(x)
-            tint('fed1c2',.46*g(x/120,(y-295)/121))
-            tint('ff958d',.133*g((r-67)/29,(y-272)/11))
-            tint('eb8987',.17*g((r-60)/30,(y-256)/5.5))
+            tint('ffddce',.36*g(x/120,(y-295)/121))
+            tint('ff958d',.078*g((r-67)/29,(y-272)/11))
+            tint('eb8987',.084*g((r-60)/30,(y-256)/5.5))
             tint('d37978',.34*g((r-59)/33,(y-224)/10))
-            tint('f58d82',.4*g((x-4)/10,(y-286)/13))
+            tint('f58d82',.19*g((x-4)/8,(y-288)/12))
             tint('fff7eb',.74*g((x+4)/3.6,(y-282)/8))
             tint('fc9485',.42*g(x/18,(y-326)/5.4))
             tint('da6467',.59*g(x/14,(y-325)/2.3))
@@ -33,36 +33,49 @@ def paint(name,size):
             tint('e59486',.62*g((u-.61)/.021,(v-.862)/.052))
             tint('bf625c',.52*g((u-.606)/.013,(v-.869)/.018))
             tint('eeb4a6',.65*((v>=.737)&(v<=.759)))
-            tint('9f5146',.89*((v>.759)&(v<=.774)))
+            tint('e79c8f',.67*((v>.759)&(v<=.774)))
         if name=='Iris':
             x,y=2*u-1,2*v-1
             r=np.sqrt(x*x+y*y)
             a0=np.arctan2(y,x)
             fib=(np.sin(63*a0+5*r)+np.sin(111*a0-7*r)+np.sin(56*a0+15*r)*.53+np.sin(143*a0+5*r)*.54)
-            tint('aaa5c4',(.49+.89*y+.089*fib)*np.exp(-((r-.647)/.6)**2))
-            tint('2c2435',.82*np.clip(.41-1.2*y,0,1))
-            tint('1b1322',np.clip((r-.79)*6,0,1))
-            tint('423349',np.exp(-((r-.84)/.036)**2)*.4)
-            tint('2c2335',np.clip((.36-np.hypot(x,y*.76))*10,0,1))
-            tint('18111f',np.clip((.262-np.hypot(x,y*.89))*61,0,1))
-            tint('f3dac6',.65*g((x-.04)/.38,(y-.67)/.142))
-            tint('eee0ce',.61*g((x+.34)/.086,(y+.28)/.105))
-            tint('fff8e1',.54*g((x-.29)/.051,(y-.12)/.07))
-            tint('716288',.56*g((x+.02)/.13,(y-.156)/.095))
+            fib+=.63*np.sin(22*a0+3*r)+.73*np.sin(37*a0-2*r)
+            light=np.clip(.31+1.18*y,0,1)*np.exp(-((r-.626)/.52)**2)
+            tint('88849e',light*(.8+.121*fib))
+            tint('212032',.82*np.clip(.29-1.25*y,0,1))
+            tint('171520',np.clip((r-.79)*5.5,0,1))
+            tint('524858',np.exp(-((r-.856)/.039)**2)*.31)
+            tint('232131',np.clip((.35-np.hypot(x,y*.76))*9,0,1))
+            tint('14131c',np.clip((.247-np.hypot(x,y*.83))*61,0,1))
+            tint('f5cda7',.43*g((x-.035)/.38,(y-.655)/.122))
+            tint('73648a',.48*g((x+.02)/.107,(y-.128)/.095))
         if name=='EyeWhite':
             y=((y-.025)/.864*53-5)/45
             tint('a6a0b1',np.clip(.99-(y-.235)*3.25,0,.9)+.31*((x-.5)*2)**2)
         if name=='Hair':
             t=u+.005*np.sin(v*5+u*7)
             n=np.sin(t*147)*.45+np.sin(t*286)*.35+np.sin(t*732)*.32+np.sin(t*188)*.6+np.sin(t*468)*.4
-            img[:]+=np.round(n*3)[...,None]
+            img[:]+=np.round(n*3+2.5*(v-.5))[...,None]
+        if name=='Gem':
+            # Eight slopes around the stone. V follows the setting, across the
+            # crown to the table. Each colour occupies its own padded UV island.
+            palette=['204891','193984','123674','19579c','407fc7','468cc0','216fbc','1d4e99',
+                     '33549f','194d8a','102657','11437f','2867af','64aff2','1f69b9','1b408b',
+                     '164792','2360ba','174597','1654a9','66abdf','418bd0','1c5fc5','1a4685',
+                     '1b4c9d','406cb8','1451a1','113779','2d91cb','74c3fa','2a73cf','418ccb',
+                     '144994','386abb','244fb1','0b2e78','358cd8','81c9f4','217bd0','378dde',
+                     '0f4686','113576','134a9f','143581','397cba','5ba4df','4388cd','104e9f']
+            table=np.asarray([list(bytes.fromhex(k)) for k in palette],dtype='f')
+            j=np.clip(((x*2-1-.017)/.966*8).astype(int),0,7)
+            k=np.clip((((y*2)%1-.017)/.966*6).astype(int),0,5)
+            img[:]=np.where((x>.5)[...,None],table[k*8+j],img)
         a[i:i+len(v)]=np.clip(img+.5,0,255).astype('uint8')
     return Image.fromarray(a)
 def textures(draft=False):
     dest=HERE/'textures'
     dest.mkdir(exist_ok=True)
     images={}
-    for name in ['FaceSkin','Iris','EyeWhite','Hair']:
+    for name in ['FaceSkin','Iris','EyeWhite','Hair','Gem']:
         p=dest/(name+('_draft' if draft else '')+'.png')
         if not p.exists() or p.stat().st_mtime<Path(__file__).stat().st_mtime:
             paint(name,768 if draft else 2048).save(p)

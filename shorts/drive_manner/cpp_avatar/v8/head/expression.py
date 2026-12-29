@@ -9,7 +9,7 @@ KEYS=VOWELS+BLINK+EMOTION+LOOK
 # half width, commissure, upper centre, lower centre, bow exponent, teeth depth, tongue fraction
 REST=(17,325,324.42,325.58,.52,0.,0.)
 MOUTH={
- 'aa':(15,323.7,315.2,336.4,.53,2.65,.43),
+ 'aa':(15,323.7,315.2,336.4,.53,3.75,.43),
  'ih':(21.5,322.8,321,328.7,.63,3.15,.16),
  'ou':(9.6,325,319.7,331.3,.48,.3,.34),
  'ee':(22.6,322,319,333.1,.62,3.,.42),
@@ -19,9 +19,9 @@ MOUTH={
  'sad':(15,327,323.5,324.6,.60,0.,0.),
  'surprised':(10.2,325.2,316.8,334.7,.53,.5,.51),
  'relaxed':(17.8,323.5,325,326,.67,0.,0.),
- 'scream':(20,322,313.9,339.7,.49,3.35,.38),
+ 'scream':(23.6,322,310.6,340.7,.53,5.25,.39),
  'worried':(22,329.5,319.6,330.1,.49,1.3,.61),
- 'openSmile':(25,319.6,319.5,339.3,.74,3.32,.62),
+ 'openSmile':(26.5,318.6,317.5,340.3,.74,4.1,.54),
  'closedSmile':(22.3,321.2,325.6,327,.73,0.,0.),
  'grin':(25,319.8,322.3,330.2,.79,5.1,.12),
  'smile':(21.6,321.8,325.,326.4,.78,0.,0.),
@@ -81,14 +81,14 @@ def eyelid(u,top,state='',s=1):
         a+=slope+3.65*h*v
         b+=slope-.48*h
     elif state=='angry':
-        a+=8*(1-u)+1.25*h
-        b+=8*(1-u)-4.5*h
+        a+=8.4*(1-u)+3.68*h
+        b+=8.4*(1-u)-5.15*h
     return x,a if top else b
 
 # Inner, centre, outer offsets from the reference brow arc.
 BROW={
- 'blink':(4,4,2),'surprised':(-12,-10,-7),'angry':(12,3,-5),'worried':(-14,6,12),
- 'sad':(-10,4,10),'notice':(-6,-6,-2),'scream':(-16,-9,-3),
+ 'blink':(4,4,2),'surprised':(-12,-10,-7),'angry':(21,4,-6),'worried':(-24,3,15),
+ 'sad':(-19,1,10),'notice':(-6,-6,-2),'scream':(-16,-9,-3),
  'relaxed':(5,6,4),'smilingEyes':(1,1,3),'happy':(-1,-4,0),'openSmile':(-1,-3,1),
  'closedSmile':(2,-3,1),'grin':(1,-4,1),'delight':(-3,-6,0),'smile':(0,-1.2,0)}
 def eyebrow(u,state,s):

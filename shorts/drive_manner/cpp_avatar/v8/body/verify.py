@@ -1,9 +1,23 @@
 """Independent read-back checks and posed mesh diagnostics. Units in mm except for UV."""
 import sys
-from inspect_mesh import Tree, BVHTree
+from pathlib import Path
 from build import model
 from rig import *
 from blender_file import counts,bpy
+
+from mathutils.bvhtree import BVHTree
+class Tree:
+    def __init__(self,p,mode):
+        self.p=p
+        self.q=posed(p,mode)
+        self.f=p.faces()
+        self.b=BVHTree.FromPolygons(self.q,self.f,all_triangles=True)
+    def contact(self,other=None):
+        if other is None:other=self
+        hits=self.b.overlap(other.b)
+        if other is self:
+            hits=[(i,j) for i,j in hits if i<j and not set(self.f[i])&set(self.f[j])]
+        return np.asarray(hits,dtype=int).reshape(-1,2)
 
 def uv_check(p):
     # Separating-axis test on pairs of UV triangles whose bounding boxes overlap.
@@ -88,6 +102,68 @@ def check_pose(mode):
         report['nearestHandVertexToRimMm']={o.p.name[0]:round(float(torus(o.q).min()),4) for o in arms}
     return report
 
+def readback(doc):
+    """Read every exported corner (including UV seam splits) and compare it to the cage."""
+    from export import groups,channel
+    buf=(ROOT/'body.glb').read_bytes()
+    bin_start=struct.unpack_from('<I',buf,12)[0]+28
+    def data(i):
+        a=doc['accessors'][i]
+        v=doc['bufferViews'][a['bufferView']]
+        k={'VEC3':3,'VEC4':4,'SCALAR':1,'VEC2':2,'MAT4':16}[a['type']]
+        dtype={5126:'<f4',5121:'u1',5123:'<u2'}[a['componentType']]
+        return np.frombuffer(buf,dtype,count=a['count']*k,offset=bin_start+v.get('byteOffset',0)+a.get('byteOffset',0)).reshape((-1,k))
+    ib=data(doc['skins'][0]['inverseBindMatrices'])
+    assert np.allclose(ib[:,12:15],-J/1000,atol=2e-7)
+    assert len(doc['meshes'])==len(groups())
+    max_error=0.;max_weight=0.
+    for ((section,mat),ps),mesh in zip(groups().items(),doc['meshes']):
+        prim=mesh['primitives'][0]
+        assert doc['materials'][prim['material']]['name']==mat
+        obj=bpy.data.objects[section+' - '+mat]
+        assert np.allclose(obj.matrix_world,np.eye(4))
+        attrs={k:data(i) for k,i in prim['attributes'].items()}
+        idx=data(prim['indices']).ravel()
+        N=attrs['NORMAL']
+        assert np.max(abs(np.linalg.norm(N,axis=1)-1))<1e-5
+        if 'TANGENT' in attrs:assert np.max(abs((attrs['TANGENT'][:,:3]*N).sum(1)))<2e-5
+        assert np.all((attrs['TEXCOORD_0']>=0)&(attrs['TEXCOORD_0']<=1))
+        count=0;iv=0
+        uv=np.empty(len(obj.data.loops)*2,dtype='f')
+        obj.data.uv_layers[0].data.foreach_get('uv',uv)
+        uv=uv.reshape(-1,2);uv[:,1]=1-uv[:,1]
+        ordered=np.array([j for poly in obj.data.polygons for k in range(1,poly.loop_total-1)
+                            for j in (poly.loop_start,poly.loop_start+k,poly.loop_start+k+1)])
+        assert np.allclose(uv[ordered],attrs['TEXCOORD_0'][idx],atol=1e-6)
+        c=np.array([v.co[:] for v in obj.data.vertices])
+        blend=c[:,[0,2,1]]*[1000,1000,-1000]
+        shape_keys=mesh.get('extras',{}).get('targetNames',[])
+        for p in ps:
+            n=len(p.p)
+            original=p.faces().ravel();j=idx[count:count+len(original)]
+            count+=len(original)
+            max_error=max(max_error,np.max(abs(attrs['POSITION'][j]*1000-blend[iv:iv+n][original])))
+            assert np.array_equal(attrs['COLOR_0'][j],np.rint(channel(p)[original]*255))
+            for k,name in enumerate(shape_keys):
+                d=data(prim['targets'][k]['POSITION'])[j]
+                keys=obj.data.shape_keys.key_blocks[name].data
+                dest=np.asarray([keys[i].co[:] for i in range(iv,iv+n)])[:,[0,2,1]]*[1000,1000,-1000]
+                max_error=max(max_error,np.max(abs((attrs['POSITION'][j]+d)*1000-dest[original])))
+            w=np.array([[*row.values(),*([0.]*(4-len(row)))] for row in p.w])[original]
+            boneset=np.array([[*row,*([0]*(4-len(row)))] for row in p.w])[original]
+            assert np.array_equal(boneset,attrs['JOINTS_0'][j])
+            max_weight=max(max_weight,np.max(abs(w-attrs['WEIGHTS_0'][j])))
+            for v,weights in enumerate(p.w):
+                groups_on_vertex=obj.data.vertices[iv+v].groups
+                bw={obj.vertex_groups[g.group].name:g.weight for g in groups_on_vertex}
+                assert len(bw)==len(weights)
+                max_weight=max(max_weight,max(abs(bw[names[b]]-t) for b,t in weights.items()))
+            iv+=n
+        assert iv==len(obj.data.vertices) and count==len(idx)
+    assert max_error<.001 and max_weight<1e-6,(max_error,max_weight)
+    return dict(maxPositionOrShapeDeltaMm=round(float(max_error),7),maxWeightDelta=float(max_weight),
+                uvCornersMatch=True,colorsMatch=True)
+
 def glb_check():
     doc=readjson(ROOT/'body.glb')
     assert doc['nodes'][:84]==bones and doc['skins'][0]['joints']==list(range(84))
@@ -98,7 +174,7 @@ def glb_check():
     assert report==json.loads((OUT/'counts.json').read_text())
     assert ntri==report['total']['triangulated'] and keys==report['shapeKeys']
     assert len(doc['images'])==report['packedImages']==12
-    return {'bindNodesIdenticalToV7':True,'glbTriangles':ntri,'blendReopened':True,
+    return {'comparison':readback(doc),'bindNodesIdenticalToV7':True,'glbTriangles':ntri,'blendReopened':True,
         'bytes':(ROOT/'body.glb').stat().st_size,'allTexturesPacked':True}
 
 if __name__=='__main__':
@@ -111,5 +187,15 @@ if __name__=='__main__':
     for mode in ['T','rest','raise','bend','chair','drive','spoon']:
         report['poses'][mode]=check_pose(mode)
         print(mode,report['poses'][mode])
+    sweep=(('rest','raise',20),('T','bend',20),('rest','chair',20),('chair','drive',20),('T','drive',20))
+    matrices().update(matrices(sweep))
+    report['transitions']={}
+    for f,t,n in sweep:
+        issues={}
+        for j in range(1,n):
+            intersections=check_pose(f'{f}/{t}/{j}/{n}')['intersections']
+            if intersections:issues[j]=intersections
+        report['transitions'][f+' to '+t]={'samples':n-1,'intersections':issues}
+        print(f,'to',t,'samples',n-1,'failed',len(issues))
     (OUT/'checks.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
-    if report['uvOverlaps'] or report['duplicateHalfEdges'] or any(d['intersections'] for d in report['poses'].values()):sys.exit(1)
+    if report['uvOverlaps'] or report['duplicateHalfEdges'] or any(d['intersections'] for d in [*report['poses'].values(),*report['transitions'].values()]):sys.exit(1)

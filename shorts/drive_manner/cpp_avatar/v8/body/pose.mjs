@@ -6,6 +6,20 @@ import {reachHand} from '../../v7hands/performance.mjs'
 import {applyShape} from '../../v7hands/shapes.mjs'
 
 export function dress(root,spec,take,mode){
+ if(mode.includes('/')){
+  const [from,to,j,count]=mode.split('/'),t=Number(j)/Number(count)
+  dress(root,spec,take,from)
+  const bones=[],shapes=[]
+  root.traverse(o=>{
+   if(o.isBone)bones.push([o,o.quaternion.clone()])
+   if(o.morphTargetInfluences&&!o.userData.line)shapes.push([o,o.morphTargetInfluences.slice()])
+  })
+  dress(root,spec,take,to)
+  for(const [o,q] of bones)o.quaternion.copy(q.slerp(o.quaternion,t))
+  for(const [o,v] of shapes)for(const [k,w] of v.entries())o.morphTargetInfluences[k]=w*(1-t)+o.morphTargetInfluences[k]*t
+  root.updateMatrixWorld(true)
+  return
+ }
  const b=n=>root.getObjectByName(n), frame=new T.Group(),V=(...v)=>new T.Vector3(...v)
  root.traverse(o=>{if(o.isBone)o.quaternion.identity();o.morphTargetInfluences?.fill(0)})
  const hips=b('hips').position.clone()
@@ -48,7 +62,7 @@ export function dress(root,spec,take,mode){
  }
  root.traverse(o=>{
   for(const [k,i] of Object.entries(o.morphTargetDictionary??{})){
-   o.morphTargetInfluences[i]=Number(k==='seatDrape'&&(chair||drive)||k==='wheelGrip'&&drive||k==='spoonHold'&&mode==='spoon')
+   o.morphTargetInfluences[i]=Number(k==='seatDrape'&&(chair||drive||mode==='spoon')||k==='wheelGrip'&&drive||k==='spoonHold'&&mode==='spoon')
   }
  })
  root.updateMatrixWorld(true)

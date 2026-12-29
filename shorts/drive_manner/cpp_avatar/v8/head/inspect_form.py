@@ -1,48 +1,121 @@
+"""Shape and topology checks in rest, at authored weights and through transitions."""
 from mesh import *
-import face,export
+import face,hair,detail,export,atlas
 from collections import Counter
+from expression import KEYS,VOWELS,LOOK
+import json
 
-def winding(skin,verbose=False):
+def morph(m,values):
+    value=m.p.copy()
+    for key,w in values.items():
+        if key in m.shapes:value+=w*(m.shapes[key]-m.p)
+    return value
+
+def winding(skin,p):
     for name,loop in skin.topology.items():
-        v=np.array(loop)[:12]
-        s=name[1]
-        for state,p in [('rest',skin.p),*skin.shapes.items()]:
-            q=p[v]
-            a=q[:-1]
-            b=q[1:]
-            c=np.roll(b,-1,axis=1)
-            d=np.roll(a,-1,axis=1)
-            sides=np.stack([np.cross(b-a,c-a)[:,:,2],np.cross(c-a,d-a)[:,:,2]],-1)*s
-            bad=np.argwhere(sides>=0)
-            if len(bad) and (s>0 or verbose):
-                print('fold',name,state,len(bad),'most',round(np.max(sides),3),bad[:2].tolist())
+        # The last two rings deliberately turn back inside the face.
+        q=p[np.asarray(loop[:12]),:2]
+        a=q[:-1]
+        b=q[1:]
+        c=np.roll(b,-1,axis=1)
+        d=np.roll(a,-1,axis=1)
+        det=lambda u,v:u[...,0]*v[...,1]-u[...,1]*v[...,0]
+        areas=np.stack([det(b-a,c-a),det(c-a,d-a)],axis=-1)*name[1]
+        assert np.all(areas<0),(name,np.max(areas),np.argwhere(areas>=0)[:4])
+        n=len(loop[-1])//2
+        assert (q[-1,1:n,1]<q[-1,:n:-1,1]).all(),name
+
 def geometry():
     for m in PARTS:
         tri,_=export.flatten([m])
-        nm,pp=m.name,m.p
         cnt=Counter(tuple(sorted(e)) for q in m.f for e in zip(q,q[1:]+q[:1]))
         openedges=sum(n==1 for n in cnt.values())
-        assert max(cnt.values())<=2,nm
-        a,b,c=(world(pp)-world(pp).mean(0))[tri].transpose(1,0,2)
-        if not openedges and np.sum(np.cross(a,b)*c)<=0:print('reverse',nm)
-        amin=np.linalg.norm(np.cross(b-a,c-a),axis=1).min()
-        if amin<1.e-15:print('degenerate',nm,amin)
-        if openedges:print('boundary',nm,openedges)
+        assert max(cnt.values())<=2,m.name
+        if openedges:
+            assert m.name in ('Face','Mouth','Neck','Crown lining','Forehead lining') or m.name.startswith(('Iris.','White.','Dew.','Spark.')),m.name
+        for k,p in [('rest',m.p),*m.shapes.items()]:
+            a,b,c=(p-p.mean(0))[tri].transpose(1,0,2)
+            if not openedges:assert np.sum(np.cross(a,b)*c)<0,(m.name,k)
+            area=np.linalg.norm(np.cross(b-a,c-a),axis=1)
+            assert np.min(area)>1.e-10,(m.name,k,area.min())
+        if m.mat.startswith('Hair'):continue
+        # Discontinuous seams may reverse orientation, each island must be regular.
+        uvtri=np.array([t for v in m.charts for t in ([v[:3],v[[0,2,3]]] if len(v)==4 else [v])])
+        a,b,c=uvtri.transpose(1,0,2)
+        det=(b[:,0]-a[:,0])*(c[:,1]-a[:,1])-(b[:,1]-a[:,1])*(c[:,0]-a[:,0])
+        assert np.all(abs(det)>1.e-13),m.name
+        if m.name.startswith('Ear.'):
+            rear=a[:,0]>.644
+            assert np.all(det[rear]*det[rear][0]>0) and np.all(det[~rear]*det[~rear][0]>0)
+        elif m.name!='Face' and not m.name.startswith('Sapphire'):
+            assert np.all(det*det[0]>0),m.name
+
+def behind_surface(probes,faces):
+    """Barycentrically sample actual morphed skin, allowing gaps at open lips."""
+    lo=faces.min(1)
+    hi=faces.max(1)
+    margin=1.e6
+    for k in range(0,len(probes),128):
+        sample=probes[k:k+128]
+        x,y,z=sample[:,None,:].transpose(2,0,1)
+        i,j=np.nonzero((x>=lo[:,0])&(y>=lo[:,1])&(x<=hi[:,0])&(y<=hi[:,1]))
+        if not len(i):continue
+        a,b,c=faces[j].transpose(1,0,2)
+        d=sample[i]-a
+        b-=a
+        c-=a
+        det=lambda b,c:b[:,0]*c[:,1]-b[:,1]*c[:,0]
+        denom=det(b,c)
+        u=det(d,c)/denom
+        v=det(b,d)/denom
+        inside=(u>=0)&(v>=0)&(u+v<=1)
+        if inside.any():
+            margin=min(margin,float(np.min((b[:,2]*u+c[:,2]*v-d[:,2])[inside])))
+    return margin
+
 def inside(skin):
-    for st in ['','openSmile','grin','worried','delight','scream','aa','ih','happy']:
-        print(st,end=' ')
-        for m in PARTS:
-            if m.mat not in ('MouthIn','Tongue','Teeth'):continue
-            p=m.shapes.get(st,m.p)
-            margin=min(face.surf(x,y)-z for x,y,z in p)
-            if margin<1.:print(m.name,round(margin,2),end=' ')
-        print()
-if __name__=='__main__':
+    tri,_=export.flatten([skin])
+    # The first eleven rings extend to the lip. The final two turn towards the lining.
+    ids=np.ravel(skin.topology['mouth',1][:12])
+    test=tri[np.isin(tri,ids).all(1)]
+    worst=1.e6
+    for k in ['neutral',*face.MOUTH]:
+        pose={} if k=='neutral' else {k:1.}
+        q=morph(skin,pose)[test]
+        for mat in ('Teeth','Tongue'):
+            points=np.concatenate([morph(m,pose) for m in PARTS if m.mat==mat])
+            gap=behind_surface(points,q)
+            worst=min(worst,gap)
+            if gap<0:print('Protrusion',k,mat,gap)
+        lip=morph(skin,pose)[skin.topology['mouth',1][-1]]
+        pouch=morph(next(m for m in PARTS if m.name=='Mouth'),pose)
+        assert np.allclose(lip,pouch[:len(lip)])
+    return worst
+
+def verify():
+    reset()
     skin=face.sculpt()
-    import hair,detail
     detail.ears()
     hair.make_hair()
     finish()
+    hair.seated()
+    atlas.layout()
     geometry()
-    winding(skin)
-    inside(skin)
+    trials=[{}]+[{k:f} for k in KEYS for f in (.25,.5,.75,1.)]
+    trials.extend([{k:.85,'blink':v} for k in VOWELS+LOOK for v in (.4,.85,1.)])
+    trials.extend([{k:1.-v,k2:v} for k,k2 in zip(KEYS,KEYS[1:]) for v in (.25,.5,.75)])
+    for values in trials:
+        try:winding(skin,morph(skin,values))
+        except AssertionError as e:raise AssertionError((values,e)) from e
+    worst=inside(skin)
+    offsets=[(z-face.surf(x,y))*1000*S for m in PARTS if m.name.startswith(('Fringe blade.','Fly.'))
+             for x,y,z in m.p if 109<=y<=220]
+    print(len(trials),'poses. Oral clearance',round(worst,4),'px. Forehead range',min(offsets),max(offsets),'mm')
+    assert 3<=min(offsets) and max(offsets)<=12
+    assert worst>=0
+    record=dict(poses=len(trials),loops_per_aperture=13,oral_minimum_px=round(worst,3),
+                fringe_depth_mm=[round(min(offsets),3),round(max(offsets),3)],
+                open_height_px={k:round(float(np.ptp(p[skin.topology['mouth',1][11],1])),3)
+                                for k,p in skin.shapes.items() if k in face.MOUTH})
+    (OUT/'deformation.json').write_text(json.dumps(record,indent=2)+'\n')
+if __name__=='__main__':verify()

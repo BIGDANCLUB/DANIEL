@@ -69,6 +69,10 @@ def finish_boot(prefix,upper,rows,cuff,welt,wgt):
         x=unit(np.cross([0,0,1],y))
         z=unit(np.cross(x,y))
         box(tag('Tooth %02d'%i),'Metal',p,x*.47,y*.89,z*1.145,wgt(p),'Tooth %02d'%i)
+    stop=rail(1.07,0,1.28)
+    d=unit(rail(1.4,0,1.28)-rail(1.05,0,1.28))
+    a=unit(np.cross([0,0,1],d))
+    box(tag('Bottom stop'),'Metal',stop,a*.56,d*1.48,np.cross(a,d)*2.35,wgt(stop),'Bottom stop')
     center=rail(17.72,0,2.1)
     box(tag('Slider'),'Metal',center,[1.6,0,0],[0,4.55,0],[0,0,2.8],wgt(center),'Slider')
     loop=[center+[-1.2,3,0],center+[-4,3,0],center+[-4.5,2,0],center+[-4.5,-2,0],center+[-4,-3,0],center+[-1.2,-3,0]]

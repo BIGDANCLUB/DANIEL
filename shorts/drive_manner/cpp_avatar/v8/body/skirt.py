@@ -81,7 +81,10 @@ def shape(d,a,depth,offset=0,up=0):
         (yf+yb)*.5+(rise-deep*drop*rise/h)*k-(14+33*t)*abs(s)**3*stretch,
         (zf+zb)*.5+(run-deep*drop*run/h)*k])
     ps[1]+= (6*sin(5*a)*t**2-6*exp(-(s/.25)**2)*max(0,c))*stretch+up
-    ps[2]+=t**3*6*sin(3*a)
+    # Let the two knees lift the forward folds as they reach the turn.
+    knee=exp(-((d-434)/87)**2)*exp(-((abs(s)-.49)/.38)**2)*max(0,c)
+    ps[1]+=knee*10.8
+    ps[2]+=t**3*6*sin(3*a)+knee*14.5
     ps=lerp(p,ps,sstep(0,16,d))
     return p,ps
 
@@ -95,7 +98,7 @@ def add(part,d,a,depth,offset=0,up=0,ao=None):
 def skirt():
     obj=Part('Skirt / pressed pleats','Skirt','Skirt',.40)
     rows=[];vs=[]
-    stations=[0,10,22,56,100,162,233,317,377,415,452,490,541,594,640,665,670,672]
+    stations=[0,10,22,58,100,139,174,222,302,372,415,452,490,541,594,640,665,670,672]
     for d in stations:
         row=[]
         for k in range(N):
@@ -155,3 +158,37 @@ def skirt():
                 row.append(add(tack,d,a+off,.074,-.92+(.14 if d!=22.9 else 0)+1.4*sstep(2.35,2.7,abs(x)),0,.79))
             rows.append(row)
         tack.grid(rows,ring=False,flip=True)
+
+def carry_lap():
+    """Lift the front cloth with the advancing knees even at half seatDrape."""
+    from rig import correct,posed
+    for p in parts:
+        if p.tile not in ('Skirt / pressed pleats','Skirt / inner facing'):continue
+        target=posed(p,'chair')
+        for i,(x,y,z) in enumerate(p.p):
+            front=(z-16)/hypot(x,z-16)
+            pull=.223*sstep(.10,.80,front)*sstep(148,363,1062-y)
+            if pull<1e-6:continue
+            side=sstep(-41,41,x)
+            # Three cloth weights in each sector triangle. At the midline,
+            # keep only the centre chain to leave both thighs in the blend.
+            anchors=p.w[i]
+            if 0 in anchors:
+                cloth=anchors
+            else:
+                ylevel=sum(v for b,v in anchors.items() if b%2==0)
+                sector=1 if x>0 else 7
+                amount=sum(v for b,v in anchors.items() if b in (57+2*sector,58+2*sector))
+                if 57 in anchors or 58 in anchors:
+                    amount*=sstep(41,89,abs(x))
+                    i0,i1=57,57+2*sector
+                else:
+                    amount=1-amount
+                    i0,i1=57+2*sector,57+2*(2 if x>0 else 6)
+                j=max(0,ylevel+amount-1)
+                cloth={i0:1-amount-ylevel+j,i0+1:ylevel-j,i1:amount-j,i1+1:j}
+            w={k:t*(1-pull) for k,t in cloth.items()}
+            w[25]=pull*side;w[49]=pull*(1-side)
+            p.w[i]=wt(w)
+        # Keep the same seam and fold at full flexion. Only the arc in between changes.
+        correct(p,'chair','seatDrape',np.arange(len(p.p)),target)

@@ -2,6 +2,7 @@ import * as T from 'three'
 import {stage,load} from '../look/studio.mjs'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {showQuads} from './quad.mjs'
+import {adjustStandingTake} from './legacy.mjs'
 import {dress} from "./pose.mjs"
 const V=(...v)=>new T.Vector3(...v),rad=Math.PI/180
 function sheet(w,h){
@@ -54,6 +55,47 @@ export async function run(args){
  function detail(k,w,h,angle,pitch,at,size){
   const a=sheet(w,h);paint(a,shoot(w,h,angle,pitch,at,size,quick?1:1.5),false)
   return save(k,a)
+ }
+ if(args.includes('takes')){
+  const w=470,h=1000,g=sheet(4*w,h)
+  for(const [j,name] of ['Waiting','Walk','Turn','RaiseHand'].entries()){
+   pose('T')
+   for(const [key,q] of take.study[name])b(key).quaternion.fromArray(q)
+   adjustStandingTake(S,name)
+   S.updateMatrixWorld(true)
+   const p=sheet(w,h)
+   paint(p,shoot(w,h,[12,44,-4,15][j],5,[0,.762,0],1.626,quick?1:1.5),true)
+   g.drawImage(p.canvas,w*j,0)
+  }
+  await save('takes',g);pose('rest')
+  if(!args.includes('also')){r.dispose();return}
+ }
+ if(args.includes('motion')){
+  const w=528,h=850,g=sheet(5*w,h)
+  const ang=72*rad,el=5*rad
+  const X=V(Math.cos(ang),0,-Math.sin(ang))
+  const Y=V(-Math.sin(ang)*Math.sin(el),Math.cos(el),-Math.cos(ang)*Math.sin(el))
+  for(let k=0;k<5;k++){
+   pose('rest/chair/'+k+'/4')
+   // The rig keeps its hip bone fixed. Track the sole instead, so the
+   // viewer can directly compare the floor line from frame to frame.
+   const point=V()
+   let left=Infinity,right=-Infinity,base=Infinity
+   S.traverse(o=>{
+    if(!o.isMesh||o.userData.line)return
+    for(let i=0;i<o.geometry.attributes.position.count;i++){
+     o.getVertexPosition(i,point).applyMatrix4(o.matrixWorld)
+     const x=X.dot(point)
+     left=Math.min(left,x);right=Math.max(right,x);base=Math.min(base,Y.dot(point))
+    }
+   })
+   const center=X.clone().multiplyScalar((left+right)*.5).addScaledVector(Y,base+.704)
+   const p=sheet(w,h)
+   paint(p,shoot(w,h,72,5,center.toArray(),1.50,quick?1:1.5),true)
+   g.drawImage(p.canvas,w*k,0)
+  }
+  await save('motion',g);pose('rest')
+  if(!args.includes('also')){r.dispose();return}
  }
  if(args.includes('fit')){
   const c=sheet(1800,1350)
@@ -117,16 +159,6 @@ export async function run(args){
   figure(hands,0,585,745,585,'drive',28,17,[.091,1.358,.481],.143)
   figure(hands,745,585,745,585,'drive',113,53,[.087,1.357,.474],.157)
   await save('hands',hands)
-  if(args.includes('test')){
-   const test=sheet(1950,1440)
-   figure(test,0,0,650,720,'drive',90,0,[0,1.03,.261],.855)
-   figure(test,650,0,650,720,'drive',45,13,[0,1.247,.16],.562)
-   figure(test,1300,0,650,720,'bend',51,40,[.318,1.32,.052],.26)
-   figure(test,0,720,650,720,'drive',154,5,[0,.925,.246],.863)
-   figure(test,650,720,650,720,'chair',11,9,[0,.911,.36],.632)
-   figure(test,1300,720,650,720,'raise',67,8,[.144,1.325,-.04],.356)
-   await save('test',test)
-  }
   scene.remove(wheel,seat);pose('rest')
   if(!args.includes('also')){r.dispose();return}
  }

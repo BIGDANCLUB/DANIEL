@@ -11,10 +11,18 @@ def settings():
     tracks=[[n,a if len(a)==4 else a[144:148]] for n,a in tracks if n.endswith(('Leg','Foot'))]
     meal=V7['extras']['minasePerformance']['takes']['Itadakimasu']['tracks']
     spoon=[[n,a if len(a)==4 else a[120:124]] for n,a in meal if n in names and n!='hips']
-    return dict(spec=spec,take=dict(tracks=tracks,spoon=spoon))
+    study={k:track_sample(k,f) for k,f in [('Waiting',0),('Walk',4),('Turn',22),('RaiseHand',33)]}
+    return dict(spec=spec,take=dict(tracks=tracks,spoon=spoon,study=study))
+
+def track_sample(take,frame):
+    tracks=V7['extras']['minasePerformance']['takes'][take]['tracks']
+    return [[n,a if len(a)==4 else a[4*frame:4*frame+4]] for n,a in tracks if n in names]
 @lru_cache
-def matrices(sweep=()):
-    payload=json.dumps(dict(bones=bones,sweep=sweep,**settings()))
+def matrices(sweep=(),samples=()):
+    clips={}
+    for take,frame in samples:
+        clips[f'{take}_{frame}']=track_sample(take,frame)
+    payload=json.dumps(dict(bones=bones,sweep=sweep,clips=clips,**settings()))
     frames=json.loads(subprocess.check_output(['node','frame.mjs'],input=payload,text=True,cwd=ROOT))
     ret={}
     for mode,v in frames.items():
@@ -30,7 +38,7 @@ def skinmat(p,mode):
 def morphs(mode):
     if mode=='drive':return ('seatDrape','wheelGrip')
     if mode=='chair':return ('seatDrape',)
-    if mode=='spoon':return ('spoonHold',)
+    if mode=='spoon':return ('seatDrape','spoonHold')
     return ()
 def channels(mode):
     if '/' not in mode:return {k:1. for k in morphs(mode)}

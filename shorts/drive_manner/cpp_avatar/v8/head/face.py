@@ -148,8 +148,9 @@ def make_face(state=''):
                     dz=[0,0,0,0,0,-.1,.2,.65,1.2,1.38,.95,-.42,-2.8][l]
                     ao=[1,1,1,1,.99,.98,.98,.99,1,1,.99,.89,.80][l]
                 else:
-                    dz=[0,0,0,0,0,.1,.2,.45,.55,.36,.1,-.75,-2.0][l]
-                    ao=1. if l<=10 else .71
+                    depth=smooth((b0-a0-1)/10.)
+                    dz=[0,0,0,0,0,.1,.2,.45,.55,.36,.1,-.75+.42*depth,-2.+1.06*depth][l]
+                    ao=1. if l<=10 else .84
                 row.append(skinvert(x*side,y,z+dz,ao,.22))
             if side==1:m.span(prev,row)
             else:m.span(row,prev)
@@ -231,7 +232,7 @@ def eyes(state=''):
                 if i<k:m.span(prev,row)
                 prev=row
             m.cap(prev,(s*cx,cy,surf(cx,cy)+dep),flip=True)
-        disk('Iris','Iris',0,0,14.65,18.65,-1.82,36,8,1.07)
+        disk('Iris','Iris',0,0,15.82,18.65,-1.82,36,8,1.07)
         disk('Dew','EyeShine',-6.2,-5.5,2.55,2.43,-.44,16,2,0)
         disk('Spark','EyeShine',8.9,4.85,1.47,.68,-.39,12,2,0)
 
@@ -240,18 +241,22 @@ def eyes(state=''):
             w=.081+6.7*(sin(pi*u*.805)**.78)
             w*=1-(.936*smooth((u-.845)/.155) if shut else .48*smooth((u-.86)/.14))
             if shut:w*=.86
-            return x,y-(0.16 if shut else .42)*w,-1.6*(1-u),w,2.24
+            return x,y-(.16 if shut else .207)*w,-.27*min(w,4.)*(1-u),w,2.24
         stroke('Upper.'+side,'Lash',s,upper,34,8,.88,line=.32)
         def lower(u):
             x,y=eyelid(u,False,e)
             return x,y+.05,.035,.11+(1.04 if not shut else .48)*sat(1.41*u)**.75,1.7
         stroke('Lower.'+side,'LidLine',s,lower,27,4,.23,line=.2)
         def corner(v):
-            u=.752+.248*v
+            u=.75+.25*v
             x,y=eyelid(u,False,e)
-            strength=v**1.48
-            if shut:return x,y,.48*v+.005,.04+strength*.27,2.
-            return x+.64*strength,y-.47*strength,.11+6.95*strength,.09+4.18*strength,2.18
+            if shut:return x,y,.48*v+.005,.04+v**1.5*.27,2.
+            a,b,dx,dy=rake(v)
+            offset=mix(y-eyelid(u,False)[1],eyelid(.758,True,e)[1]-eyelid(.758,True)[1],smooth((v-.45)/.55))
+            return a,b+offset,dx,dy,2.18
+        rake=Curve([(0,71.75,252.55,.07,.05),(.32,77.8,248.65,1.,.65),
+                    (.6,83.1,243.2,3.1,2.29),(.82,86.5,236.77,5.26,2.45),
+                    (.94,89.,234.42,6.92,1.43),(1.,90.6,233.,7.45,.32)])
         stroke('Lower edge.'+side,'Lash',s,corner,12,4,.27,line=.16)
         def fold(u):
             x=27+58*u
@@ -271,10 +276,10 @@ def eyes(state=''):
                 t=.026*j+(.53+.12*j)*u
                 x,y,w=eyebrow(t,e,s)
                 return x-1.3*(1-u),y+(.61-j*.55)*w*.65-.65*(1-u),0,.02+.44*sin(pi*u)**.64,1.55
-            stroke('Brow stroke.%s.%d'%(side,j),'Brow',s,arc,10,4,.1,line=.12)
+            stroke('Brow stroke.%s.%d'%(side,j),'Brow',s,arc,8,4,.1,line=.12)
         # Duration-independent control points measured from the upper lid.
         for j,(root,length,rise,width,bend) in enumerate([
-              (.758,27.8,1.39,6.57,2.65),(.862,16.,-3.54,4.02,2.6),
+              (.758,27.8,.42,6.57,2.65),(.862,16.,-4.51,4.02,2.6),
               (.81,12.,-8.1,2.45,2.43),(.678,8.1,-8.3,1.68,1.65),
               (.542,7.,-6.9,1.16,1.39),(.285,4.4,-4.6,.79,.99),(.909,10.,-.8,1.09,1.67)]):
             def flick(u):
@@ -286,7 +291,7 @@ def eyes(state=''):
                 else:
                     rise2=rise
                     bend2=bend
-                ww=.033+width*(1-u)**1.12*(.84 if shut else 1)
+                ww=.033+width*(1-u**(1.72 if j==0 and not shut else 1.))**1.12*(.84 if shut else 1)
                 return x+length*u,y+rise2*u+bend2*sin(pi*u),-ww*rise2/max(8.,length)*.52,ww,z+.31
             stroke('Silk lash.%s.%02d'%(side,j),'Lash',s,flick,11 if j<2 else 7,4,.4,line=.11)
         for j,r in enumerate([.243,.327,.404,.475,.549,.603,.665,.696,.735,.781,.824,.841,.877,.915,.943]):
@@ -299,7 +304,7 @@ def eyes(state=''):
                 w=(.033+(.41+r*.17+.14*sin(6.94*j))*(1-u)**1.26)
                 # Tangent rotates as the lower lashes curl down and outward.
                 return (x0+dx*u+.18*sin(pi*u),y0+dy*u-.31*sin(pi*u),-w,w*dx/max(dy,1),1.86)
-            stroke('Lower lash.%s.%02d'%(side,j),'Lash' if j>8 else 'LidLine',s,tip,5,4,.18,line=.15)
+            stroke('Lower lash.%s.%02d'%(side,j),'Lash' if j>8 else 'LidLine',s,tip,4,4,.18,line=.15)
         def tear(t):
             x,y=eyelid(.046+.37*t,False,e)
             return x,y+1.5,0,.04+.37*sin(pi*t),1.87
@@ -320,7 +325,7 @@ def mouth(skin,state=''):
             h=smooth(depth/4)
             xx=x*(1+swell)
             yy=y+(y-mid)*swell+6*b*h*(swell+1)
-            zz=min(mix(z-depth,125.-depth,h),surf(xx,yy)-2.35)
+            zz=z if i==0 else min(mix(z-depth,125.-depth,h),surf(xx,yy)-2.35)
             row.append(m.v((xx,yy,zz),(.5-.5*a*(1-i/7),.5+.5*b*(1-i/7)),.91-.23*h))
         if i:m.span(prev,row)
         prev=row
@@ -335,16 +340,16 @@ def mouth(skin,state=''):
             x=u*r
             upper=lip(.5+.5*u,True,state)[1]
             bite=upper+teeth*(1-.36*u*u)-.24
-            if teeth<.65:bite-=2.28
+            if teeth<.65:bite-=1.64
             y=bite-3.35+3.35*a-.165*abs(2*t-1)**4
-            z=min(130.1-3.8*u*u+1.42*b-.15*abs(2*t-1)**4,surf(x,y)-3.55+.74*b)
+            z=min(132.4-3.8*u*u+1.42*b-.15*abs(2*t-1)**4,surf(x,y)-3.18+.74*b)
             return x,y,z
-        for i in range(6):
-            u=mix(-.018,1.018,i/5)
+        for i in range(5):
+            u=mix(-.018,1.018,i/4)
             row=[]
             for k in range(8):
                 a,b=unitcircle(k,8)
-                row.append(m.v(pt(u,-math.copysign(abs(a)**.43,a),math.copysign(abs(b)**.65,b)),((j+i/5)/8,k/8)))
+                row.append(m.v(pt(u,-math.copysign(abs(a)**.43,a),math.copysign(abs(b)**.65,b)),((j+i/4)/8,k/8)))
             if i:m.span(row,prev)
             else:m.cap(row,pt(u,0,0),flip=True)
             prev=row
@@ -352,21 +357,34 @@ def mouth(skin,state=''):
     m=Mesh('Tongue','Tongue',line=.14)
     # Cup the tongue at the midline, hold it behind the lower lip with the jaw.
     ytip=yb-tongue*(yb-yt)+(2.9 if tongue==0 else 0.)
-    ry=3.8+tongue*(yb-yt)*.61
+    ry=4.4+tongue*(yb-yt)*.89
     center=ytip+ry
     for i in range(1,15):
         angle=pi*i/15
         row=[]
         for j in range(24):
             a,b=unitcircle(j,24)
-            x=sin(angle)*b*r*.87
-            y=center-ry*cos(angle)+(.5*ga(x/3.) if a>0 else 0)
-            z=min(123.5+sin(angle)*a*5.6,surf(x,y)-4.3+sin(angle)*a)
+            x=sin(angle)*b*r*.94
+            y=center-ry*cos(angle)+.32*ga(x/3.)*max(a,0.)*sin(angle)
+            z=min(124.5,surf(x,y)-8.4)+sin(angle)*a*5.15
             row.append(m.v((x,y,z),(j/24,i/15),.65+.34*smooth((i-1)/6)))
         if i>1:m.span(prev,row)
-        else:m.cap(row,(0,ytip,116),(.5,0))
+        else:m.cap(row,(0,ytip,min(124.5,surf(0,ytip)-8.4)),(.5,0))
         prev=row
-    m.cap(row,(0,center+ry,116),(.5,1),True)
+    m.cap(row,(0,center+ry,min(124.5,surf(0,center+ry)-8.4)),(.5,1),True)
+
+def articulate(m,state):
+    # The lower lip follows the jaw. The upper teeth and the nose stay fixed.
+    angle={'scream':.12,'openSmile':.062,'aa':.023,'oh':.018,'delight':.031,
+           'surprised':.016,'ee':.009,'happy':.008}.get(state,0.)
+    if angle and m.name in ('Face','Mouth','Tongue'):
+        x,y,z=m.p.T
+        w=np.clip((y-315.)/25.,0.,1.)
+        side=np.clip((z+25)/100,0.,1.)
+        th=angle*w*w*(3-2*w)*side*side*(3.-2*side)
+        dy,dz=y-271,z+22
+        m.p[:,1]=271+np.cos(th)*dy+np.sin(th)*dz
+        m.p[:,2]=-22+np.cos(th)*dz-np.sin(th)*dy
 
 def frame(state=''):
     start=len(PARTS)
@@ -375,6 +393,7 @@ def frame(state=''):
     mouth(skin,state)
     for m in PARTS[start:]:
         m.to_numpy()
+        articulate(m,state)
     return PARTS[start:]
 
 def sculpt(keys=KEYS):

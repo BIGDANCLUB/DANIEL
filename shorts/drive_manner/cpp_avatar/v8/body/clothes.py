@@ -17,7 +17,7 @@ def collar():
             rows.append(row)
         part.grid(rows)
 def tuck(y,z):
-    return 25*exp(-((y-1214)/40)**2-((z+9)/36)**2)
+    return 13*exp(-((y-1214)/43)**2-((z+9)/49)**2)
 
 def scye(a,recess=True):
     y=1289-75*sin(a)

@@ -43,6 +43,10 @@ def arm(side):
             z+=1.2*exp(-((x-79)/27)**2-((y-1336)/6)**2)*max(0,ca)
             inner=sstep(-.05,.775,sa)
             m=lerp(sstep(.25,1,t),t+.112*sin(pi*t),inner)*(.829-.047*sa)
+            # Spread the rear deltoid over adjacent rings as the arm swings
+            # backwards. Avoid folding the web over itself in the v7 Walk take.
+            rear=lerp(sstep(.25,1,t),t,sstep(-.45,.55,sa))*(.829-.047*sa)
+            m=lerp(m,rear,.70*sstep(.20,.78,-ca)*sstep(-.58,-.13,sa))
             m+=(1-m)*shoulder_share(*opening)*(1-t)**2
             k=sstep(0,.72,t)
             w={u-1:(1-m)*k,u:m}

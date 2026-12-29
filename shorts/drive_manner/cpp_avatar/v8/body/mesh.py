@@ -109,6 +109,25 @@ class Part:
             t=p[tri[:,(i+2)%3]]-src
             theta=np.arctan2(np.linalg.norm(np.cross(r,t),axis=1),(r*t).sum(1))
             np.add.at(n,tri[:,i],theta[:,None]*fn)
+        n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)
+        return n
+
+    def bind_normals(self,p):
+        n=self.normal(p)
+        if self.tile!='arm':return n
+        # Carry the broader upper arm highlight up through the compressed folds
+        # of the armpit. Ease into the real arm section before the deltoid ends.
+        rows=n[:40*18].reshape(18,40,3)
+        a=np.arange(40)*tau/40
+        s=np.sin(a);c=np.cos(a)
+        r=np.arange(18)[:,None]
+        sym=1 if self.name.startswith('L') else -1
+        local=np.stack([sym*.092*s,-.142*s,c],axis=-1)
+        local/=np.linalg.norm(local,axis=1,keepdims=True)
+        influence=.97*np.clip((s-.04)/.71,0,1)**.69*np.clip((18-r)/7,0,1)
+        rows+=influence[:,:,None]*(local[None]-rows)
+        for _ in range(3):
+            rows+=.27*influence[:,:,None]*(np.roll(rows,-1,1)+np.roll(rows,1,1)-2*rows)
         return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)
 def pipe(name,mat,path,radius,w,n=8,closed=False,ref=(0,0,1),group=None,line=.4,tile=None):
     part=Part(name,mat,group,line,tile)

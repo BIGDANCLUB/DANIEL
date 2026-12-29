@@ -5,6 +5,8 @@ from export import channel, groups, linear, rgb, rough
 sys.path.insert(0,str(ROOT/'.work/b51'))
 import bpy
 from mathutils import Quaternion
+if bpy.app.version[:2]!=(5,1):
+    raise RuntimeError("Use bpy 5.1.x. See README.md for the local .work/b51 installation.")
 
 def xyz(p):
     x,y,z=np.array(p,dtype=float)*.001
@@ -111,6 +113,9 @@ def make_mesh(group,mat,ps,m,rig,col):
     mod.use_deform_preserve_volume=False
     obj.parent=rig
     geo.update()
+    if any(p.tile=='arm' for p in ps):
+        normals=[(float(x),-float(z),float(y)) for p in ps for x,y,z in p.bind_normals(np.asarray(p.p))]
+        geo.normals_split_custom_set_from_vertices(normals)
     return obj
 
 def measure(geo):

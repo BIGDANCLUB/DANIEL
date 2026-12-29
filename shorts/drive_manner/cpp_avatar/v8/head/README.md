@@ -1,25 +1,65 @@
 # 水無瀬 v8 頭部
 
-[正面](out/front.jpg) ・ [斜め](out/34.jpg) ・ [横](out/side.jpg) ・ [後ろ](out/back.jpg) ・ [元絵と重ねる](out/overlay.jpg) ・ [表情](out/expressions.jpg) ・ [骨の動作](out/motion.jpg)
+[元絵・A・B の比較](out/compare_ab.jpg) ・ [元絵の 4 表情と斜めの笑顔](out/reference_poses.jpg) ・ [左右 45° までの視線](out/gaze_ab.jpg) ・ [4 表情を正面と斜めで比較](out/morphs_ab.jpg)
 
-## データの使い方
+| 案 | アニメーション用 | Blender 編集用 | 形の違い | 表情と集計 |
+|---|---|---|---|---|
+| A | [head.glb](head.glb) | [head.blend](head.blend) | あご先の丸みの幅は約 15 mm。頭頂からあご先まで 247.52 mm | [表情](out/expressions.jpg) ・ [材質別の面・部品数](out/counts.json) |
+| B | [head_b.glb](head_b.glb) | [head_b.blend](head_b.blend) | あご先を 2.5 mm 短くし、丸みを約 18 mm に。口角を少し上げ、瞳の位置で目を A より約 6% 大きく開きます | [表情](out/expressions_b.jpg) ・ [材質別の面・部品数](out/counts_b.json) |
 
-- `head.blend` は Blender 5.1 の編集用ファイルです。顔の開口部と頬は連続した四角面です。まぶた、口を囲む流れは [顔の網目](out/face_wire.jpg) と [斜め](out/loops_wire.jpg) で確認できます。テクスチャをファイルに同梱しています。
-- `Minase` アーマチュアのカスタムプロパティを 0 から 1 へ動かすと、関係する全パーツのシェイプキーが連動します。両目を閉じるときは `blink`、片目ずつ閉じるときは `blinkLeft` と `blinkRight` を使います。両目と左右の同時加算、同じ部位の複数表情の過大な加算は避けてください。視線は v7 と同じ名前のモーフで虹彩と光を移動します。
-- `head.glb` は Y 上、+Z 前、メートル単位です。v7 の初期位置・階層を保った全84骨を含みます。首は y=1.352 m まで。後ろ髪は head と HairNape、HairMid、HairEnds、HairTip、耳飾りは head と leftPendant、rightPendant で変形します。表情27種のほかに座位用の後ろ髪補正 `seatDrape` が入っています。
-- GLB は同じ材質と動きの部品をまとめた描画用データです。[材質別内訳](out/counts.json) は保存後の .blend を開き直して連結成分と元の面数を集計しています。網目画像の `*_wire.jpg` では四角面を三角に分ける対角線を除いています。
-- `COLOR_0` の R は陰影、G は輪郭線の幅倍率、B は束ごとのばらつきです。毛束の UV は根元を V=0、先端を V=1 にしています。色確認は `../look/studio.mjs` を通します。髪の帯のつやと陰影・輪郭線には共通シェーダーが必要です。汎用 GLB ビューアでは頂点色の扱いも異なります。襟や肩は確認用に体側 GLB を重ねています。頭部のファイルには含みません。
+両案とも頭部、首、耳飾り、従来の髪と共通骨格を含みます。確認画像の襟と肩は `../body/body.glb` を重ねています。統合時に別担当の髪を使う場合は、材質が `Hair` または `HairInner` のメッシュだけを差し替えます。対象は `Fringe`、`Lengths`、`HairInner` です。
+
+## 確認画像
+
+| 方向 | 色つき | 編集用の辺 |
+|---|---|---|
+| 正面 | [front](out/front.jpg) | [front_wire](out/front_wire.jpg) |
+| 斜め 34° | [34](out/34.jpg) | [34_wire](out/34_wire.jpg) |
+| 横 | [side](out/side.jpg) | [side_wire](out/side_wire.jpg) |
+| 後ろ | [back](out/back.jpg) | [back_wire](out/back_wire.jpg) |
+
+- [元絵と 50% で重ねた正面・横顔](out/overlay.jpg)、[下あごの輪郭](out/contour.jpg)、[運転席の角度で発音](out/driver.jpg)、[笑顔](out/illustration.jpg)
+- [まぶたの動きと網目](out/eyelids.jpg)、[顔の網目](out/face_wire.jpg)、[斜めからの網目](out/loops_wire.jpg)、[瞳・石・口の拡大](out/details.jpg)、[骨の動作](out/motion.jpg)
+- 方向別の写真、重ね合わせ、拡大と網目は A です。比較表の正面は `orig_faces.png` 左上、横は `orig_turnaround.png`、斜めは `orig_illust.png` の傾きを戻した笑顔です。イラストの角度と表情は 32° の通常顔と異なります。
+- [元絵の表情との比較](out/reference_poses.jpg) は、上から通常顔、伏し目、驚き、困り顔、斜めの笑顔です。最下段はイラストの傾きを残し、モデルのカメラを横 21°、上 5°、傾き 33.5° にしました。笑顔は `openSmile` 0.43、`happy` 0.57、視線は `lookLeft` 0.8 です。
+
+## 使い方
+
+- Blender 5.1 の `Minase` アーマチュアでカスタムプロパティを 0 から 1 へ動かすと、関係するパーツのシェイプキーが連動します。両目は `blink`、片目は `blinkLeft` と `blinkRight` です。表情を切り替えるときは、同じ部位のウェイトの和が 1 を超えないように混ぜてください。視線は v7 と同じ名前のモーフで虹彩と光を移動します。
+- GLB は Y 上、+Z 前、メートル単位。v7 の初期位置・階層を保つ全 84 骨です。首の下端は y=1.352 m。後ろ髪には head と HairNape、HairMid、HairEnds、HairTip、耳飾りには head と leftPendant、rightPendant を使います。表情 27 種に加え、座位での髪の補正 `seatDrape` が入っています。
+- 7 枚の 2048 px テクスチャは両形式に同梱しています。毛束の UV は根元が V=0、先端が V=1 です。`COLOR_0` の R は陰影、G は輪郭線の幅倍率、B は部品ごとのばらつきです。髪の帯のつやと輪郭には共通の `../look/look.mjs` を使います。汎用ビューアでは頂点色の扱いが異なり、見た目が変わります。
+- 色つきの 4 方向と A/B の比較には Three.js の PCFShadowMap を使いました。[同じ光での影の比較](out/shadows.jpg) では VSM を使ったときに頬に影の段が見えます。網目の画像は三角化で増えた対角線を除き、元の辺を表示します。
+
+## 検査の範囲
+
+保存した .blend を開き直し、つながっているメッシュごとに部品を数えます。各案 230 部品、29,940 四角、3,064 三角。GLB は同じ材質と動きの部品をまとめ、62,944 三角で描きます。従来の髪を除く頭部は 115 部品、15,902 四角、1,568 三角です。
+
+[正面の測点 A](out/alignment.json) と [B](out/alignment_b.json) は、元絵での高さ 364 px を基準に、目頭・目尻・虹彩の中心・眉・鼻・口・あご先の計 11 点と、頬下からあご先を通る半周 181 方向を GLB の正投影で比べています。横顔と斜めは画像で確認します。
+
+[形状検査 A](out/deformation.json) と [B](out/deformation_b.json) では、各案 2,593 通りで目と口を囲む 13 周のうち外側 11 周の投影の向きを確認します。内側の 2 周は厚みのため奥に折り返します。全 351 組の表情間で 7 段階を試しています。歯・舌と唇の距離は個別の口形で測ります。前髪との距離は元絵座標 y=109〜220 の額と毛束の奥行き差です。
 
 ## 再生成
 
-このディレクトリで実行します。Python に NumPy、Pillow、bpy 5.1.x、リポジトリに `../../out/minase_v7.vrm` が必要です。生成時はローカルの `.bpy51`、体側で共有している `../body/.work/b51`、環境の bpy の順に探します。確認画像の生成には Playwright と Chromium、共通 look、元絵、体側の GLB、Inter フォントを使用します。
+このフォルダで実行します。作成環境は Python 3.13、NumPy、Pillow、bpy 5.1.2。骨格は `../../out/minase_v7.vrm` から読みます。bpy はローカルの `.bpy51`、体側で共有中の `../body/.work/b51`、Python 環境の順で探します。必要な場合は `nice -n 10 python3 -m pip install --no-deps --target .bpy51 bpy==5.1.2` でローカルに用意できます。
 
 ```sh
-nice -n 10 python3 build.py
-nice -n 10 python3 check_glb.py
-nice -n 10 python3 inspect_form.py
-nice -n 10 python3 renders.py color wire
-nice -n 10 python3 renders.py more expressions poses
+for option in '' '--b'
+do
+  nice -n 10 python3 build.py $option
+  nice -n 10 python3 check_glb.py $option
+  nice -n 10 python3 alignment.py $option
+  nice -n 10 python3 inspect_form.py $option
+done
 ```
 
-形は `face.py`、`expression.py`、`detail.py`、`hair.py` で定義します。`atlas.py` と `paint.py` が UV と 2048 px の PNG を作り、同じ形状から `export.py` と `blender_scene.py` が GLB と編集用ファイルを作成します。網目確認用の辺は `out/.edges.json` に出力します。
+A だけを生成する場合は `nice -n 10 python3 build.py`、B だけの場合は `nice -n 10 python3 build.py --b` を使います。`face.py`、`expression.py`、`detail.py`、`hair.py` は形状、`atlas.py` と `paint.py` は UV と色、`export.py` と `blender_scene.py` は出力を担当します。網目用の辺は `out/.edges.json` と `out/.edges_b.json` に保存されます。
+
+確認画像の再生成には Node.js、Playwright の Chromium、リポジトリ内の Three.js、共通 look、体側 GLB、元絵、Inter と Noto Sans CJK JP、DejaVu Sans が必要です。各描画は順番に実行されます。
+
+```sh
+nice -n 10 python3 renders.py color wire
+nice -n 10 python3 renders.py more poses details
+nice -n 10 python3 renders.py expressions expressions_b
+nice -n 10 python3 renders.py shadows
+nice -n 10 python3 variants.py compare gaze poses match
+```

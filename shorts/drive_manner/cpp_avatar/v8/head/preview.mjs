@@ -8,7 +8,7 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
  r.shadowMap.type=shadow==='vsm'?T.VSMShadowMap:T.PCFShadowMap
  const scene=new T.Scene()
  const {key}=stage(scene,['#fcfafd','#e3e6f4'])
- if(shadow!=='vsm') {
+ if(shadow!=='vsm' && shadow!=='pcf') {
  key.shadow.mapSize.set(1536,1536)
  key.target.position.set(0,1.5,0)
  Object.assign(key.shadow.camera,{left:-.28,right:.28,top:.28,bottom:-.33})

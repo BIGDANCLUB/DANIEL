@@ -39,7 +39,7 @@ def reference(key):
 def draw_people():
     for v in ['a','b']:
         shots(variant=v,views=VIEWS,size=1000,at=CENTRE,range=RANGE,body=True,
-              shadow='vsm',dest='.ab_'+v+'_')
+              shadow='pcf',dest='.ab_'+v+'_')
 
 def compare():
     pad=27
@@ -63,6 +63,48 @@ def compare():
             grid.paste(pic,(x,132+i*(SIZE+gap)))
     d.text((pad,h-51),'下段左は傾きを戻した元絵の笑顔です。右の 2 枚は角度を 32° に固定した通常の表情です。',font=font(21),fill='#474c69')
     grid.save(OUT/'compare_ab.jpg',quality=96,subsampling=0)
+    for v in ['a','b']:
+        for k in VIEWS:
+            (OUT/('.ab_'+v+'_'+k+'.jpg')).unlink()
+
+def match():
+    """Additional check with all four front expressions, then the tilted smile."""
+    names=['neutral','relaxed','surprised','worried','openSmile']
+    views={k:dict(face={k:1}) for k in names[:4]}
+    views['openSmile']=dict(angle=21,tilt=5,roll=33.5,z=.074,face={'openSmile':.43,'happy':.57,'lookLeft':.80})
+    for v in ['a','b']:
+        shots(views=views,variant=v,size=724,at=CENTRE,range=RANGE,shadow='pcf',
+              body=True,dest='.match_'+v+'_')
+    dim,pad,gap,head=454,20,8,112
+    grid=Image.new('RGB',(2*pad+dim*3+2*gap,head+(dim+gap)*len(names)+49),'#eef0f6')
+    d=ImageDraw.Draw(grid)
+    d.text((pad,9),'水無瀬   /   表情と目線',fill='#212640',font=font(31,'Bold'))
+    d.text((grid.width-pad,21),'正面 4 表情と、首を傾けた笑顔',font=font(20),fill='#4c5372',anchor='ra')
+    for j,(label,shade) in enumerate(zip(['元絵','A','B'],['#515871','#3d547d','#64507a'])):
+        x=pad+j*(dim+gap)
+        d.rounded_rectangle((x,58,x+dim-1,head-gap),radius=6,fill=shade)
+        d.text((x+14,80),label,fill='white',font=font(24,'Bold'),anchor='lm')
+    sheets=[Image.open(REF/('orig_'+k+'.png')).convert('RGB') for k in ['faces','illust']]
+    for i,name in enumerate(names):
+        if i==4:
+            # Centre on the eyes at their original tilt. Only apply crop and uniform scale.
+            cx,cy,f=278.8,190.1,.771
+        else:
+            cx,cy,f=317.5+627*(i%2),CENTRE+.5+627*(i//2),1.
+        src=sheets[int(i==4)].transform((dim,dim),Image.Transform.AFFINE,
+                (f*RANGE/dim,0,cx-f*RANGE/2,0,f*RANGE/dim,cy-f*RANGE/2),Image.Resampling.BICUBIC)
+        y=head+i*(gap+dim)
+        grid.paste(src,(pad,y))
+        for j,v in enumerate(['a','b']):
+            x=pad+(j+1)*(dim+gap)
+            path=OUT/('.match_'+v+'_'+name+'.jpg')
+            with Image.open(path) as photo:
+                grid.paste(photo.resize((dim,dim),Image.Resampling.LANCZOS),(x,y))
+            path.unlink()
+            d.rounded_rectangle((x+7,y+7,x+152,y+36),radius=4,fill='#434967')
+            d.text((x+15,y+21),name if i!=4 else '笑顔',font=font(17),fill='white',anchor='lm')
+    d.text((pad,grid.height-44),'最下段の A・B は斜め 21°、傾き 33.5°。openSmile 43% と happy 57% に、視線の lookLeft 80% を加えました。',font=font(20),fill='#474c69')
+    grid.save(OUT/'reference_poses.jpg',quality=96,subsampling=0)
 
 def gaze():
     for v in ['a','b']:
@@ -81,8 +123,10 @@ def poses():
     cards('morphs_ab.jpg',seq,'.morph_',4,420,370,'Eyelid shapes     /     A and B','Front and three-quarter     /     Full expressions')
 
 if __name__=='__main__':
-    for step in sys.argv[1:] or ('compare','gaze','poses'):
-        if step=='compare':draw_people()
-        if step in ('compare','layout'):compare()
+    for step in sys.argv[1:] or ('compare','gaze','poses','match'):
+        if step=='compare':
+            draw_people()
+            compare()
+        if step=='match':match()
         if step=='gaze':gaze()
         if step=='poses':poses()

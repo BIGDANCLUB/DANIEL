@@ -58,7 +58,7 @@ def expressions(variant='a'):
           'Facial expressions     /     '+variant.upper(),'Neutral and 27 targets     /     100% weight     /     Same camera and light')
 def images(part):
     if part=='color':
-        shots(views=VIEWS,size=1152,ss=1.5,body=(HERE/'../body/body.glb').exists(),shadow='vsm')
+        shots(views=VIEWS,size=1152,ss=1.5,body=(HERE/'../body/body.glb').exists(),shadow='pcf')
         comparison()
     if part=='wire':
         shots(views=VIEWS,size=1380,wire=True)
@@ -71,6 +71,14 @@ def images(part):
         shots(views={'tip':dict(angle=180,range=1030,at=493),'profile':dict(angle=90,range=1030,at=493)},size=1240,wire=True)
     if part=='expressions':expressions()
     if part=='expressions_b':expressions('b')
+    if part=='shadows':
+        views={'angle':dict(angle=32,z=.024),'side':dict(angle=90,z=.0276)}
+        sequence=[]
+        for technique in ('vsm','pcf'):
+            shots(views=views,size=784,body=True,range=322,at=256,shadow=technique,dest='.shade_'+technique+'_')
+        for key,title in [('angle','32°'),('side','90°')]:
+            sequence.extend([(t+'_'+key,t.upper()+'     /     '+title) for t in ('vsm','pcf')])
+        cards('shadows.jpg',sequence,'.shade_',2,580,528,'Shadow comparison','Same mesh, light and camera     /     three.js shadow map type')
     if part=='poses':
         shots(views=POSE,size=788,body=True,dest='.pose_')
         cards('motion.jpg',list(zip(POSE,['Head turn','Nod','Hair swing','Tilt and smile'])),'.pose_',2,656,656,

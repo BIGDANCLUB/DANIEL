@@ -26,10 +26,11 @@ def paint(name,size):
             tint('d37978',.34*g((r-59)/33,(y-224)/10))
             tint('f58d82',.19*g((x-4)/8,(y-288)/12))
             tint('fff7eb',.74*g((x+4)/3.6,(y-282)/8))
-            tint('fc9485',.42*g(x/18,(y-326)/5.4))
-            tint('da6467',.59*g(x/14,(y-325)/2.3))
-            tint('bc716c',.22*g(x/7,(y-336)/2.45))
-            tint('fffaf1',.84*g((x+4)/2.9,(y-329)/.86))
+            tint('fc9485',.40*g(x/16.6,(y-326)/5.4))
+            tint('db6d6a',.62*g(x/13.7,(y-325)/2.2))
+            tint('ca7972',.23*g(x/7.55,(y-335.5)/2.45))
+            tint('fffaf1',.92*g((x+4.45)/3.31,(y-329.1)/.88))
+            tint('fff5e2',.57*g((x-3.05)/1.95,(y-328.72)/.73))
             tint('e59486',.62*g((u-.61)/.021,(v-.862)/.052))
             tint('bf625c',.52*g((u-.606)/.013,(v-.869)/.018))
             tint('eeb4a6',.65*((v>=.737)&(v<=.759)))
@@ -69,6 +70,21 @@ def paint(name,size):
         if name=='EyeWhite':
             y=((y-.025)/.864*53-5)/45
             tint('a19eba',np.clip(.97-(y-.236-.294*((x-.5)*2)**2)*3.88,0,.98)+.14*((x-.5)*2)**2)
+        if name=='MouthIn':
+            r=np.hypot(2*u-1,2*v-1)
+            tint('793140',.78)
+            tint('4f1e31',.68*g((u-.5)/.35,(v-.75)/.24))
+            tint('ac5560',.54*g((u-.5)/.56,(v-.23)/.25))
+            tint('c46c6b',.87*np.clip((r-.77)/.22,0.,1.))
+        if name=='Tongue':
+            t=((u-.017)/.966-.03125)/.9375
+            q=2*pi*(v-.017)/.966
+            x=np.sin(q)
+            tint('b94c61',.88)
+            tint('fb9e96',.86*np.exp(-((t-.422)/.278)**2)*(.79+.21*np.cos(q)))
+            tint('f9a9a2',.34*g((t-.34)/.16,x/.68))
+            tint('a64159',.19*g((t-.123)/.16,x/.075))
+            tint('fecbbc',.35*g((t-.272)/.049,(x+.24)/.21))
         if name=='Hair':
             t=u+.005*np.sin(v*5+u*7)
             n=np.sin(t*147)*.45+np.sin(t*286)*.35+np.sin(t*732)*.32+np.sin(t*188)*.6+np.sin(t*468)*.4
@@ -92,7 +108,7 @@ def textures(draft=False):
     dest=HERE/'textures'
     dest.mkdir(exist_ok=True)
     images={}
-    for name in ['FaceSkin','Iris','EyeWhite','Hair','Gem']:
+    for name in ['FaceSkin','Iris','EyeWhite','MouthIn','Tongue','Hair','Gem']:
         p=dest/(name+('_draft' if draft else '')+'.png')
         if not p.exists() or p.stat().st_mtime<Path(__file__).stat().st_mtime:
             paint(name,768 if draft else 2048).save(p)

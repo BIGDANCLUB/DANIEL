@@ -2,6 +2,7 @@
 from mesh import *
 import face,hair,detail,export,atlas
 from collections import Counter
+from itertools import combinations
 from expression import KEYS,VOWELS,LOOK
 import json
 
@@ -90,6 +91,12 @@ def inside(skin):
         lip=morph(skin,pose)[skin.topology['mouth',1][-1]]
         pouch=morph(next(m for m in PARTS if m.name=='Mouth'),pose)
         assert np.allclose(lip,pouch[:len(lip)])
+        sections=pouch[:-1].reshape(7,len(lip),3)
+        # The lining recedes at each station and stays open inside even when
+        # the lip aperture is very narrow. This also holds for linear blends.
+        assert np.diff(sections[:,:,2],axis=0).max()<0,k
+        n=len(lip)//2
+        assert (sections[:,1:n,1]<sections[:,:n:-1,1]).all(),k
     return worst
 
 def section(m,x):
@@ -124,7 +131,7 @@ def verify():
     geometry()
     trials=[{}]+[{k:f} for k in KEYS for f in (.25,.5,.75,1.)]
     trials.extend([{k:.85,'blink':v} for k in VOWELS+LOOK for v in (.4,.85,1.)])
-    trials.extend([{k:1.-v,k2:v} for k,k2 in zip(KEYS,KEYS[1:]) for v in (.25,.5,.75)])
+    trials.extend([{k:1.-v,k2:v} for k,k2 in combinations(KEYS,2) for v in (.08,.20,.35,.50,.65,.8,.92)])
     for values in trials:
         try:winding(skin,morph(skin,values))
         except AssertionError as e:raise AssertionError((values,e)) from e

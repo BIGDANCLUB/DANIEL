@@ -7,7 +7,7 @@ LOOK='lookUp lookDown lookLeft lookRight'.split()
 KEYS=VOWELS+BLINK+EMOTION+LOOK
 
 # half width, commissure, upper centre, lower centre, bow exponent, teeth depth, tongue fraction
-REST=(17,323.48 if SOFT else 324.55,324.29,325.86,.65,0.,0.)
+REST=(17,323.45 if SOFT else 324.5,324.38,325.82,.71,0.,0.)
 MOUTH={
  'aa':(15,323.7,315.2,336.4,.53,3.75,.43),
  'ih':(21.5,322.8,321,328.7,.63,3.15,.16),
@@ -17,10 +17,10 @@ MOUTH={
  'happy':(23.4,320.3,322.1,334.3,.75,2.45,.58),
  'angry':(17,327,323.4,324.8,.76,0.,0.),
  'sad':(15,327,323.5,324.6,.60,0.,0.),
- 'surprised':(10.2,325.2,316.8,334.7,.53,.5,.51),
- 'relaxed':(17.8,323.5,325,326,.67,0.,0.),
+ 'surprised':(10.3,326.45,318.1,333.8,.51,.42,.81),
+ 'relaxed':(16.2,328.95,328.03,329.14,.67,0.,0.),
  'scream':(23.6,322,310.6,340.7,.53,5.25,.39),
- 'worried':(22.25,326.65,319.22,330.22,.49,0.,.81),
+ 'worried':(22.25,328.35,320.38,332.43,.49,0.,.97),
  'openSmile':(26.5,318.6,317.5,340.3,.74,4.1,.54),
  'closedSmile':(22.3,321.2,325.6,327,.73,0.,0.),
  'grin':(25,319.8,322.3,330.2,.79,5.1,.12),
@@ -34,7 +34,7 @@ def lip(u,top,state=''):
     t=2*u-1
     f=max(0,1-t*t)
     bow=0
-    if state not in MOUTH:bow=-.28*ga((abs(t)-.34)/.35)*f
+    if state not in MOUTH or state=='relaxed':bow=(.28*ga(t/.19)-.36*ga((abs(t)-.37)/.29))*f
     if state=='worried':
         if top:
             y=a-.82*ga((abs(t)-.61)/.31)+.48*ga(t/.48)
@@ -55,6 +55,9 @@ rim=Curve([(0,244.8,244.8),(.055,240.94,248.65),(.18,234.55,252.17),
            (.32,230.86,254.52),(.445,229.52,255.31),(.54,229.74,255.23),
            (.68,230.61,253.68),(.80,232.74,250.23),(.928,235.54,243.24),
            (1,235.85+.0005/S,235.85+.0005/S)])
+lowered=Curve([(0,251.15,251.15),(.095,248.05,255.1),(.245,246.99,258.32),
+              (.44,246.84,260.27),(.57,246.31,260.14),(.756,245.13,256.99),
+              (.91,243.63,250.28),(1,242.64,242.64)])
 def state_of(state,s):
     if state in ('blinkLeft','blinkRight'):
         return 'blink' if (s==1)==(state=='blinkLeft') else ''
@@ -77,8 +80,8 @@ def eyelid(u,top,state='',s=1):
         a-=1.17*h
         b+=.34*h
     if state=='relaxed':
-        a+=2.9+10.6*wave
-        b+=2.9-1.25*wave
+        a,b=lowered(u)
+        a-=.72*SOFT*h
     elif state in ('happy','grin','openSmile','smile'):
         v={'happy':1.,'grin':.72,'openSmile':.9,'smile':.41}[state]
         a+=v*(1.75*h-1.)
@@ -93,7 +96,7 @@ def eyelid(u,top,state='',s=1):
         b+=slope+.81*h
     elif state=='sad':
         slope=6.5*(u-.45)
-        a+=slope+5.7*h
+        a+=slope+5.7*h*smooth((1.-u)/.13)
         b+=slope-.61*h
     elif state=='angry':
         t=h*smooth((1.-u)/.16)*smooth(u/.15)
@@ -105,7 +108,7 @@ def eyelid(u,top,state='',s=1):
 BROW={
  'blink':(4,4,2),'surprised':(-12,-10,-7),'angry':(22,6,-5),'worried':(-26,-3,6),
  'sad':(-20,5,13),'notice':(-6,-6,-2),'scream':(-16,-9,-3),
- 'relaxed':(5,6,4),'smilingEyes':(1,1,3),'happy':(-1,-4,0),'openSmile':(-1,-3,1),
+ 'relaxed':(7,12,6),'smilingEyes':(1,1,3),'happy':(-1,-4,0),'openSmile':(-1,-3,1),
  'closedSmile':(2,-3,1),'grin':(1,-4,1),'delight':(-3,-6,0),'smile':(0,-1.2,0)}
 def eyebrow(u,state,s):
     state=state_of(state,s)
@@ -114,5 +117,5 @@ def eyebrow(u,state,s):
     if state=='grin':dy-=1.2*(1-u)*s
     x=20+77*u
     y=209-10.1*sin(pi*u)**.74-2*u+dy
-    w=4.12*(sin(pi*u)**.79)*(.72+.43*u)+.026
+    w=3.97*(sin(pi*u)**.91)*(.67+.54*u)+.024
     return x,y,w

@@ -49,6 +49,14 @@ def soften(n):
     return unit(n)
 def save(name,p,n,nu,reverse,shade,line,inner=False):
     # UV coordinates on both sides are 0..1 across, 0..1 along mean arc length.
+    if p[...,1].min()<34:
+        # Shared, tapered parting across the cap and the roots of the bangs.
+        u=screen(p,'S')[...,0]
+        h=Pchip(vec(L.PART_INK)[:,0],vec(L.PART_INK)[:,1:])(u)
+        loc=(np.interp(u,*vec(L.PART).T[::-1])-L.CAM['F'][0])*L.CAM['F'][2]
+        dx=p[...,0]-loc
+        p[...,1]+=h[...,0]*np.exp(-(dx/4.4)**2)
+        shade=shade*(1-h[...,1]*np.exp(-(dx/2.1)**2))
     ids=simplify(p,TOL)
     p,n,shade=p[ids],n[ids],shade[ids]
     v=arc((p[:,0]+p[:,nu])*.5)
@@ -195,10 +203,41 @@ def fringe():
         B+=smooth((t-.65)/.35)[:,None]*endAdjust
         y=screen(A,'F')[:,1]
         z=screen(B,'F')[:,1]
-        panel('Cheek.'+side,A,B,normal(A),normal(B),edge(key,y,side=='Right'),
-              (ink(s,z),2.42,0),8,level=.76*smooth(t*6),roll=.035,thick=2.5,
-              coverage=1-smooth((t-.69)/.14),ref=([('F',base+' '+end)],[('F',txt)]))
-
+        # Drawn boundary arcs on one continuous patch until each release.
+        # The inner and outer tips turn before the longer central point.
+        NA,NB=normal(A),normal(B)
+        span=B-A
+        def cross(k):
+            n=unit(mix(NA,NB,k))
+            u=(span*NA).sum(1)[:,None]*NA
+            v=(span*NB).sum(1)[:,None]*NB
+            return mix(A,B,k)+k*(1-k)*(k*v-(1-k)*u),n
+        for i,(l,h,start,aim,air) in enumerate(L.TIPS[side]):
+            a,an=cross(l)
+            b,bn=cross(h)
+            goal=free(aim)[0]
+            c=(a+b)*.5
+            t0=np.argmin(abs(t-start))
+            f=sat((t-start)/(1-start))[:,None]
+            # Extend the measured tangent smoothly into a finer curl.
+            velocity=(c[t0+2]-c[t0-2])/(t[t0+2]-t[t0-2])*(1-start)
+            vel=velocity*(goal[1]-c[t0,1])/velocity[1]
+            bend=c[t0]+vel*f+(goal-c[t0]-vel)*f**2.37
+            centre=mix(c,bend,smooth(f*3.7))
+            centre[:,0]+=sgn*air*np.sin(f[:,0]*np.pi)
+            centre[:,2]+=air*1.55*np.sin(f[:,0]*np.pi)
+            across=mix((b-a)*.5,(b[t0]-a[t0])*.5,smooth(f))
+            across=across*(1-.995*f**1.59)
+            left=centre-across
+            right=centre+across
+            val=ink('49:.04 130:.08 175:.25 212:.7 272:.93',y)
+            e1=edge(key,y,side=='Right') if i==0 else (val,2.11,i!=1)
+            e2=(ink(s,z),2.42,0) if i==2 else (val,2.42,i!=1)
+            ref=([('F',base+' '+end)] if i==0 else None,[('F',txt)] if i==2 else None)
+            name=['Inset.','Cheek.','Border.'][i]+side
+            panel(name,left,right,an,bn,e1,e2,[3,6,3][i],
+                  level=(.48+.39*(i==1))*smooth(t*6),roll=.036,thick=2.2,
+                  coverage=1-smooth((t-.6)/.16),ref=ref)
 def side_of_head(p):
     # The temple follows the skull more closely than the outer curtain.
     x,y,z=p.T
@@ -221,36 +260,83 @@ def temple_panels(side,sgn,guide):
     t=lin(0,1)
     # The projection on the side drawing is monotone until the ear. Match
     # rows by depth here, not by relative arc length of the four boundaries.
-    u=lin(parse(L.ARCH[side][0])[0][0],788)
-    tt=lin(0,.62,801)
+    edge_txt,division=L.HAIRLINE[side]
+    tt=lin(0,.61,701)
     q=guide(tt)
     x=screen(q,'S')[:,0]
-    upper=guide(np.interp(u,x,tt))
+    te=np.interp(788,x,tt)
+    edge0=L.ROOT_SLANT[side][-1]
+    upper=guide((edge0+(1-edge0)*t)*te)
+    cheek=PARTS['Border.'+side]
     rails=[]
-    for i,trace in enumerate(L.ARCH[side]):
-        raw=temple(trace,sgn)
-        f=Fair(raw,.52)
-        p=f(np.interp(u,screen(f(t),'S')[:,0],t))
-        p[:,2]=upper[:,2]
-        if not rails:
-            low=p.copy()
-            low[:,1]=np.maximum(low[:,1],upper[:,1]+4)
-            low[:,0]=mix(low[:,0],upper[:,0]-.8*sgn,smooth((u-779)/10))
-            p=low
-        else:
-            q=(low[:,1]-p[:,1])/(low[:,1]-upper[:,1])
-            q=mix(i/3,sat(q),.48*(1-smooth((u-764)/21)))
-            p=mix(low,upper,q[:,None])
-            p[:,0]-=sgn*.84*np.sin(np.pi*q)
-        rails.append(p)
-    rails.append(upper)
-    for i,(txt,s) in enumerate(strokes):
+    for i,k in enumerate(division[:-1]):
+        reach=L.BEGIN[side][i]
+        a0=cheek.get(np.array([reach]),np.ones(1))[0][0]
+        start=L.ROOT_SLANT[side][i]
+        cap=guide((start+(1.-start)*t)*te)
+        # Fan the lines out of the deep edge of the fringe. They meet the
+        # same long panel before the ear rather than ending on the surface.
+        root=screen(a0,'S')[0]
+        u=lin(root,788)
+        src=[]
+        for txt in [edge_txt,*L.ARCH[side][1:]]:
+            f=Fair(temple(txt,sgn),.57)
+            src.append(f(np.interp(u,screen(f(t),'S')[:,0],t)))
+        v=k*3
+        j=int(v)
+        src.append(cap)
+        low=mix(src[j],src[j+1],v-j)
+        xyz=mix(src[0],cap,k)
+        weight=smooth((u-746)/31.)
+        p=low.copy()
+        p[:,1]=mix(low[:,1],xyz[:,1],.13+.45*k)
+        p[:,0]=mix(low[:,0],cap[:,0],smooth((u-732)/22)*(.04+.83*k))
+        p[:,2]=mix((762-u)*1.613,cap[:,2],k*.58)
+        p+=(a0-p[0]-vec([sgn*1.4,0,-1.25]))*(1-smooth(t/.55))[:,None]
+        # Keep the separation regular as the band turns behind the ear.
+        p=mix(p,xyz,smooth((u-772)/15)[:,None])
+        p[:,0]-=sgn*.65*(1-k)*smooth((u-780)/7)
+        p[:,2]+=2.8*smooth((u-774)/13)*(1-.63*k)
+        p[:,0]+=sgn*(4.1-3.3*k)*np.exp(-((u-748.)/14.)**2)*smooth(t*14)
+        rails.append(Fair(p[::10],.94)(t))
+    # Follow the hidden section of the temple from the crown. The first
+    # fan of rows sits below the outside edge of the fringe, the last meets
+    # the exposed section at its measured cheek tangent.
+    t0,rg,inside=L.BURY[side]
+    r=lin(0,1,51)
+    crest=guide((rg+(edge0-rg)*r)*te)
+    rails.append(np.vstack([crest[:-1],upper]))
+    r=np.r_[lin(0,1,51)[:-1],1.+t]
+    border=cheek.get(mix(t0,L.BEGIN[side][0],sat(r)),np.ones_like(r))[0]
+    border-=side_of_head(border)*inside
+    bottom=np.vstack([border[:50],rails[0]])
+    # Interpolate on a plane perpendicular to the flow at the roots.
+    # A depth difference in the covered section keeps all rows in order.
+    crown_edge=rails[-1]
+    z0=crown_edge[:,2]+4.7+10.2*smooth(r)
+    bottom[:,2]=mix(z0,bottom[:,2],smooth((r-.41)/.79))
+    bottom[:,1]=mix(crown_edge[:,1]+6.+29.*r,bottom[:,1],smooth((r-.39)/.54))
+    for i,k in enumerate(division[:-1]):
+        orig=np.vstack([np.repeat(rails[i][:1],50,axis=0),rails[i]])
+        fan=mix(bottom,crown_edge,k)
+        # The section from temple to fringe wraps over the skull. Correct
+        # for the distance between the chord and the rounded support.
+        sag=length(bottom-crown_edge)**2/206.*k*(1-k)*smooth((r-.52)/.41)
+        fan[:,0]-=sgn*(1-k)*10.8*smooth((r-.12)/.28)*(1.-smooth((r-.49)/.29))
+        sag-=2.75*(1-k)*np.exp(-((r-.86)/.21)**2)
+        fan+=side_of_head(fan)*sag[:,None]
+        xyz=mix(fan,orig,smooth((r-1.01)/.3)[:,None])
+        rails[i]=Fair(xyz[::5],.38)(lin(0,1,len(r)))
+    rails[-1]=Fair(crown_edge[::5],.18)(lin(0,1,len(r)))
+    u=screen(rails[0],'S')[:,0]
+    for i,s in enumerate(L.TUCK_INK):
         a,b=rails[i:i+2]
         sa=ink(s,screen(a,'S')[:,1])
-        sb=ink(strokes[i+1][1],screen(b,'S')[:,1]) if i<2 else ink(L.FALL[side][0][2],screen(b,'B')[:,1])
+        sb=ink(L.TUCK_INK[i+1] if i<6 else L.FALL[side][0][2],screen(b,'S')[:,1])
+        ref=[('S',strokes[j][0]) for j,k in enumerate([0,3,5]) if i==k and sgn>0]
         panel('Temple.'+side+str(i),a,b,side_of_head(a),side_of_head(b),
-              (sa,1.9,0),(sb,2.28,1),4 if i<2 else 6,level=-.24,ao=.72+.048*i,line=.22,coverage=1-.83*smooth((u-770)/16),rounding=.5,
-              ref=([('S',txt)] if sgn>0 else [],None))
+              (sa,1.87,0),(sb,1.9,1),3,level=-.34,ao=.71+.021*i,line=.17,
+              coverage=.83-.58*smooth((u-769)/16),rounding=.55,ref=(ref,None))
     for i,(txt,w) in enumerate(L.BABY[side]):
         p=Fair(temple(txt,sgn),.22)(t)
         strand('Wisplet.'+side+str(i),p,side_of_head(p),w*(1-t**1.53),N=2,line=.09)
@@ -265,9 +351,17 @@ def crown(data,sgn,i):
         f=smooth((27-p[j,1])/22)
         p[j]=mix(p[j],q,f)
     p[0]=top(*L.PART[i])
-    p[0,0]+=sgn*.08
-    p[0,1]+=1.45
+    p[0,0]-=sgn*.27 if i<6 else 0.
     b=read(rear,'B',sgn,True)
+    if i<=3:
+        # Correct the round section with the measured back/side section.
+        # The hair flattens behind the ears and again at the shoulder blades.
+        q=vec(parse(rear))
+        wall=vec(L.WALL)
+        w=Pchip(wall[:,0],wall[:,1:])(b[:,1])
+        target=np.stack([(1252.5-q[:,0])*1.638,(762.-q[:,2])*1.613],1)
+        b[:,[0,2]]=mix(b[:,[0,2]],target,w)
+
     return Fair(np.vstack([p,b]))
 def ending(tip):
     u,v,w=tip
@@ -295,11 +389,11 @@ def drape(side,sgn,middle):
         # and each separate point has a different target in both drawings.
         t=lin(0,1,65)[1:]
         def terminal(p,goal,idx):
-            vel=(p[-1]-p[-6])/(p[-1,1]-p[-6,1])
+            vel=(p[-1]-p[-6])/(p[-1,1]-p[-6,1])*vec([.18,1,.23])
             h=(goal[1]-p[-1,1])*t
             m=p[-1]+vel*h[:,None]
             shift=goal-(p[-1]+vel*(goal[1]-p[-1,1]))
-            m+=t[:,None]**2.73*shift
+            m+=t[:,None]**(2.14*L.OPEN[side][i]/.2)*shift
             return np.vstack([p,m])
         off=unit(b[-1]-a[-1])*.072
         A=terminal(a,tail-off,0)
@@ -319,25 +413,58 @@ def drape(side,sgn,middle):
             ref.append(f)
         level=.32*np.sin((i+1)*4.39)*smooth(A[:,1]/40)
         coverage=1.-smooth((A[:,1]-last-22)/52)
-        obj=panel(name,A,B,NA,NB,*e,ncols-2,level=level,roll=.023,
-                  thick=3.2,ao=.96,coverage=coverage,ref=ref)
+        cut=None
+        if (side,i) in L.GROOVE:
+            pixels,strength=L.GROOVE[side,i]
+            bx=screen(A,'B')
+            by=screen(B,'B')
+            u,v=vec(parse(pixels)).T
+            # A second drawing ray determines the split along this section.
+            k=np.interp(bx[:,1],v,u)-bx[:,0]
+            ratio=sat(k/np.where(np.abs(by[:,0]-bx[:,0])>.01,by[:,0]-bx[:,0],.01))
+            ratio=np.clip(ratio,.23,.78)
+            ratio=mix(.46,ratio,smooth((bx[:,1]-v[0]+21)/40)*(1-smooth((bx[:,1]-324)/39)))
+            kernel=np.hanning(23)
+            cut=np.convolve(np.pad(ratio,11,mode='edge'),kernel/kernel.sum(),'valid')
+            k=cut[:,None]
+            span=B-A
+            C=mix(A,B,k)+k*(1-k)*(k*(span*NB).sum(1)[:,None]*NB-(1-k)*(span*NA).sum(1)[:,None]*NA)
+            cn=unit(mix(NA,NB,k))
+            valley=ink(strength,bx[:,1])
+            e0=(valley,3.02,0)
+            e1=(valley,3.02,1)
+            n=5 if i==3 else 4
+            obj=panel(name,A,C,NA,cn,e[0],e0,n,level=level,roll=.026,
+                      thick=2.7,ao=.99,coverage=coverage,ref=(ref[0],[('B',pixels)]))
+            extra=panel('Split.'+side+str(i),C,B,cn,NB,e1,e[1],n,level=level-.057*smooth((A[:,1]-last-46)/48),
+                        roll=.024,thick=2.55,ao=.91,coverage=coverage,ref=(None,ref[1]))
+        else:
+            obj=panel(name,A,B,NA,NB,*e,ncols-3,level=level,roll=.023,
+                      thick=3.2,ao=.96,coverage=coverage,ref=ref)
         for j,(u,v,w,dv) in enumerate(forks):
             goal=ending((u,v,w))
             # Draw the roots on the parent before the release, then continue
             # its tangent. These branches have their own length and width.
             f=(j+.72)/(len(forks)+.38)
             y0=depth(v-dv,'B')
-            V=obj.uv[:,0,1]
-            root=np.interp(y0,obj.p[:,0,1],V)
+            parent=obj
+            if cut is not None:
+                frac=cut[len(Y)-1]
+                if f>=frac:
+                    parent=extra
+                    f=(f-frac)/(1-frac)
+                else:f/=frac
+            V=parent.uv[:,0,1]
+            root=np.interp(y0,parent.p[:,0,1],V)
             t=lin(0,1)
-            c,cn=obj.get(np.minimum(.998,root+(1-root)*t),np.full_like(t,f))
+            c,cn=parent.get(np.minimum(.998,root+(1-root)*t),np.full_like(t,f))
             u0=c[0]
-            vel=(c[10]-c[0])/(c[10,1]-c[0,1])
+            vel=(c[10]-c[0])/(c[10,1]-c[0,1])*vec([.62,1,.54])
             delta=goal-u0
             p=u0+vel*t[:,None]*delta[1]+(delta-vel*delta[1])*t[:,None]**2.39
             p+=cn*(1.1*np.sin(t*np.pi)-1.14*(1-t)**6)[:,None]
             width=length(a[-1]-b[-1])*(.23+.06*((j+i)%2))
-            width=np.clip(width,2.9,9.3)
+            width=np.clip(width,3.6,10.2)
             strand('End.'+side+str(i)+'.'+str(j),p,cn,
                    width*(.035+smooth(t*3.1))*(1-t**2.25),N=4,ao=.85+.08*(j%2),line=.27)
 
@@ -346,6 +473,8 @@ def loose():
     for name,txt,width in L.FREE:
         p=Fair(free(txt),.71)(t)
         ns=side_of_head(p)
+        if name.startswith('Sway'):
+            ns=unit(mix(ns,[0,0,1],.73))
         w=width*(.025+smooth(t*3))*(1-t**2.06)
         obj=strand(name,p,ns,w,N=3 if width>1 else 2,line=.18)
         STROKES.append(('F',txt,obj.edge(0),name))
@@ -355,7 +484,7 @@ def loose():
             ns=unit(np.tile(vec([sgn*.27,0,1]),(len(t),1)))
             val=ink(s,screen(A,'F')[:,1])
             panel('Shoulder.'+side+str(i),A,B,ns,ns,(val,1.81,i),(val,2.1,1-i),6,
-                  level=(1.-i*2)*.57,roll=.052,thick=1.76,coverage=.27*(1-smooth((t-.67)*4)))
+                  level=(1.-i*2)*.57,roll=.052,thick=1.76,coverage=.9*(1-smooth((t-.65)*4)))
     for j,(parent,start,end,a,b,c,width,lift) in enumerate(L.FLOAT):
         obj=PARTS[parent]
         pos=mix(start,end,t)
@@ -387,7 +516,7 @@ def under():
     save('Nape',p,ns,20,False,np.full(p.shape[:2],.69),.24,True)
     # Subsurface at the crown and the two temple transitions. Radially
     # shrink the *continuous* shell, so openings never expose the scalp.
-    a=lin(-np.pi,np.pi,37)[None,:]
+    a=lin(-np.pi,np.pi,27)[None,:]
     end=59+77*smooth((np.abs(a)-.52)/.89)+72*smooth((np.abs(a)-1.92)/.76)
     y=4+end*(1.-np.cos(t[:,None]*np.pi/2))
     cx,cz,r,f,b=shell(y)
@@ -395,11 +524,11 @@ def under():
     z=cz+np.where(np.cos(a)>0,f,b)*np.cos(a)
     p=np.stack([x,y,z],-1)
     ns=normal(p)
-    p-=ns*(3.35+12*smooth((y-35)/72)*smooth((abs(a)-.62)/.55)*(1-smooth((abs(a)-1.65)/.54)))[:,:,None]
+    p-=ns*(5.15+20*smooth((y-15)/52)*smooth((abs(a)-.48)/.48)*(1-smooth((abs(a)-1.67)/.52)))[:,:,None]
     # A closed 360-degree band with the texture seam on the back.
     p=p[:,:-1]
     ns=ns[:,:-1]
-    save('Foundation',p,ns,18,False,np.full(p.shape[:2],.6),.12,True)
+    save('Foundation',p,ns,13,False,np.full(p.shape[:2],.6),.12,True)
 
 def make():
     PARTS.clear()
@@ -411,6 +540,8 @@ def make():
     drape('Right',1,middle)
     loose()
     under()
+    origin=min(m.p[...,1].min() for m in PARTS.values())
+    for m in PARTS.values():m.p[...,1]-=origin
     return PARTS
 if __name__=='__main__':
     import collections

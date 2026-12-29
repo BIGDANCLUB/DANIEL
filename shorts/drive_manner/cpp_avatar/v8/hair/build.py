@@ -72,13 +72,13 @@ def images():
     u=v.T
     # Subtle albedo variation. The broad highlight and fine fibres come from look.mjs.
     grain=(np.sin(u*131)*.43+np.sin(u*337)*.25+np.sin(u*545)*.22)*.03
-    img=vec_tex=(1.+grain+.05*(v-.5))[...,None]*np.array([37.,33.,44.],dtype='f')
+    img=(1.+grain+.05*(v-.5))[...,None]*np.array([37.,33.,44.],dtype='f')
     mem=io.BytesIO()
     Image.fromarray(np.rint(img).astype(np.uint8)).save(mem,format='PNG',compress_level=4)
     return mem.getvalue()
 def batch(m):
     if m.mat=='HairInner':return m.mat
-    if m.name.startswith(('Drape','End','Shoulder','Fall','Fine','Sway')) or 'Drape' in m.name or 'Shoulder' in m.name:return 'Lengths'
+    if m.name.startswith(('Drape','Split','End','Shoulder','Fall','Fine','Sway')) or 'Drape' in m.name or 'Shoulder' in m.name:return 'Lengths'
     return 'Fringe'
 def counts():
     def stats(items):
@@ -138,11 +138,11 @@ def glb(tex):
         idx=put('meshes',mesh)
         d['scenes'][0]['nodes'].append(put('nodes',dict(name=name,mesh=idx,skin=0)))
     return d,buf
-def preview(src='hair.glb'):
+def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
     # Copy just the used head materials and accessors. The new hair and the
     # head share one v7 skin so head poses apply the same transform to both.
     d,chunk=read_glb(HERE/src)
-    h,b=read_glb(HERE/'../head/head.glb')
+    h,b=read_glb(HERE/'../head'/head)
     assert [h['nodes'][j]['name'] for j in h['skins'][0]['joints']]==[n['name'] for n in BONES]
     buf=bytearray(chunk)
     from functools import lru_cache
@@ -179,7 +179,7 @@ def preview(src='hair.glb'):
         d['scenes'][0]['nodes'].append(len(d['nodes']))
         d['nodes'].append(dict(name=node['name'],mesh=len(d['meshes']),skin=0))
         d['meshes'].append(m)
-    write_glb(HERE/'preview.glb',d,buf)
+    write_glb(HERE/dst,d,buf)
 def run():
     if '--preview' in sys.argv:
         preview()
@@ -194,6 +194,10 @@ def run():
         preview('out/.test.glb')
         (OUT/'.test.glb').unlink()
     else:
+        for path in (HERE/'.bpy51',HERE/'../body/.work/b51'):
+            if (path/'bpy/5.1').is_dir():
+                sys.path.insert(0,str(path))
+                break
         from scene import scene
         scene(sys.modules[__name__],tex,stats)
         write_glb(HERE/'hair.glb',doc,data)

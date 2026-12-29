@@ -254,8 +254,8 @@ def eyes(state=''):
             if i:m.span(row,prev,False)
             prev=row
         gazeX={'lookLeft':6.84,'lookRight':-6.84}.get(e,0.)
-        gazeY={'lookUp':-5.82,'lookDown':4.3,'angry':2.45,'worried':1.65,'surprised':.74,'relaxed':2.1}.get(e,0.)
-        scale={'surprised':.947,'scream':.85,'notice':.978}.get(e,1.)
+        gazeY={'lookUp':-5.82,'lookDown':4.3,'angry':2.45,'sad':2.44,'worried':.58,'surprised':1.38,'relaxed':11.65}.get(e,0.)
+        scale={'surprised':.947,'scream':.85,'notice':.978,'worried':.923,'relaxed':.919}.get(e,1.)
         def disk(name,mat,dx,dy,rx,ry,dep,n,k,indent,shear=0.):
             m=Mesh(name+'.'+side,mat,flip=s<0,line=.12)
             # Sight rays from the two optical centres meet 1.5 m forward.
@@ -275,7 +275,7 @@ def eyes(state=''):
                 prev=row
             m.cap(prev,(s*cx,cy,surf(cx,cy)+inset(cx)*dep),flip=True)
         disk('Iris','Iris',0,0,16.77,20.91 if SOFT else 20.2,-3.41,36,8,1.25)
-        disk('Dew','EyeShine',-7.13,-6.16,4.66,3.46,-1.59,20,2,0,-.66)
+        disk('Dew','EyeShine',-7.13,-3.3 if e=='relaxed' else -6.16,4.66,3.46,-1.59,20,2,0,-.66)
         disk('Spark','EyeShine',11.71,5.49,2.59,.89,-1.43,12,2,0,.34)
 
         def upper(u):
@@ -296,6 +296,8 @@ def eyes(state=''):
             if shut:return x,y,.48*v+.005,.04+v**1.5*.27,2.
             a,b,dx,dy=rake(v)
             offset=mix(y-eyelid(u,False)[1],eyelid(.758,True,e)[1]-eyelid(.758,True)[1],smooth((v-.45)/.55))
+            if e=='relaxed':
+                offset=mix(y-eyelid(u,False)[1],6.12,smooth((v-.35)/.52))
             return a,b+offset,dx,dy,2.18
         rake=Curve([(0,71.75,252.05,.07,.05),(.32,77.8,248.57,.98,.57),
                     (.6,82.7,243.42,2.81,2.23),(.82,86.5,237.23,4.66,2.4),
@@ -306,6 +308,7 @@ def eyes(state=''):
             a=eyelid(u,True,e)[1]
             b=eyelid(u,True)[1]
             y=235-14.9*sin(pi*.82*u)**.74-3*u+(a-b)*.68
+            if e=='relaxed':y=242.15-5.71*sin(pi*.9*u)**.64-3.47*u
             if shut:y=a-7.55-.65*sin(pi*u)
             return x,y,.0,.09+(.83 if not shut else .75)*sin(pi*u)**.6,1.19
         stroke('Fold.'+side,'LidLine',s,fold,25,4,.22,line=.18)
@@ -334,6 +337,9 @@ def eyes(state=''):
                 else:
                     rise2=rise
                     bend2=bend
+                    if e=='relaxed':
+                        rise2=-3.98 if j==0 else rise*.65
+                        bend2=.64
                 ww=.033+width*(1-u**(1.72 if j==0 and not shut else 1.))**1.12*(.84 if shut else 1)
                 return x+length*u,y+rise2*u+bend2*sin(pi*u),-ww*rise2/max(8.,length)*.52,ww,z+.31
             stroke('Silk lash.%s.%02d'%(side,j),'Lash',s,flick,11 if j<2 else 7,4,.4,line=.11)
@@ -360,7 +366,7 @@ def mouth(skin,state=''):
     mid=.5*(yt+yb)
     m=Mesh('Mouth','MouthIn',line=.1)
     loop=skin.topology['mouth',1][-1]
-    for i,(swell,depth) in enumerate([(0.,0),(.11,1.4),(.24,4.9),(.24,9.2),(.1,13.),(-.31,17.5),(-.72,19.8)]):
+    for i,(swell,depth) in enumerate([(0.,0),(.11,1.4),(.24,4.9),(.24,9.2),(.1,13.),(-.31,17.5),(-.72,21.8)]):
         row=[]
         for j,index in enumerate(loop):
             x,y,z=skin.p[index]
@@ -370,11 +376,16 @@ def mouth(skin,state=''):
             # Ring traversal starts at the left commissure. Its first half is
             # the upper lip, where positive b must lead upwards into the vault.
             yy=y+(y-mid)*swell-6*b*h*(swell+1)
-            zz=z if i==0 else min(mix(z-depth,125.-depth,h),surf(xx,yy)-2.35)
+            if i==0:zz=z
+            else:
+                # Different depth stops on each section avoid pinching the
+                # floor of the mouth where it lies close to the lower jaw.
+                zz=min(z-depth*1.41,surf(xx,yy)-2.25-.69*depth,
+                       m.p[prev[j]][2]-2.08,136.-1.8*depth)
             row.append(m.v((xx,yy,zz),(.5-.5*a*(1-i/7),.5+.5*b*(1-i/7)),.91-.23*h))
         if i:m.span(prev,row)
         prev=row
-    m.cap(prev,(0,mid,109.),flip=True)
+    m.cap(prev,(0,mid,min(m.p[k][2] for k in prev)-6.3),flip=True)
     # Eight overlapping crowns make a continuous bright upper arc.
     for j in range(8):
         m=Mesh('Incisor.%02d'%j,'Teeth',line=.11)
@@ -384,9 +395,9 @@ def mouth(skin,state=''):
             u=(j-4+t)*.25*.86
             x=u*r
             upper=lip(.5+.5*u,True,state)[1]
-            bite=upper+teeth*(1-.36*u*u)-.24
+            bite=upper+teeth*(1-.48*u*u)-.24
             if teeth<.65:bite-=1.64
-            y=bite-3.35+3.35*a-.165*abs(2*t-1)**4
+            y=bite-3.35+3.35*a-.16*abs(2*t-1)**4-.26*(j in (0,7))
             z=min(132.4-3.8*u*u+1.42*b-.15*abs(2*t-1)**4,surf(x,y)-3.18+.74*b)
             return x,y,z
         for i in range(5):
@@ -409,7 +420,7 @@ def mouth(skin,state=''):
         row=[]
         for j in range(24):
             a,b=unitcircle(j,24)
-            x=sin(angle)*b*r*.94
+            x=sin(angle)*b*r*(1.11 if state=='worried' else .962)
             y=center-ry*cos(angle)+.32*ga(x/3.)*max(a,0.)*sin(angle)
             z=min(124.5,surf(x,y)-8.4)+sin(angle)*a*5.15
             row.append(m.v((x,y,z),(j/24,i/15),.65+.34*smooth((i-1)/6)))

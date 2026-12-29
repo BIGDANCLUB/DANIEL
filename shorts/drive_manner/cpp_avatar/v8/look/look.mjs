@@ -55,7 +55,7 @@ uniform vec3 uBleed, uShade; uniform vec2 uLit; uniform float uRim, uSpec, uGlow
 #ifdef HAIR
 varying vec3 vT;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
-varying vec2 vL;
+varying vec2 vL; varying float vPy;
 // 細い筋：太さ 4mm・1.3mm・0.45mm・0.2mm の重なり。遠くでちらつかないよう、細かい物から消す
 float vn(float x) { float f = fract(x); f = f * f * (3. - 2. * f); return mix(h1(floor(x)), h1(floor(x) + 1.), f); }
 vec2 fine(vec2 uv, float bend) { float x = (uv.x + bend) * vL.x, a = 0., w = 0., g = 0.; float s[4]; s[0] = 250.; s[1] = 760.; s[2] = 2200.; s[3] = 5000.; float k[4]; k[0] = .34; k[1] = .30; k[2] = .24; k[3] = .18; for (int i = 0; i < 4; i++) { float c = x * s[i] + vL.y * 91. * float(i + 1), q = k[i] * (1. - smoothstep(.35, .9, fwidth(c))), n = vn(c); a += q * n; w += k[i]; g += q * pow(n, 7.); } return vec2(a / w, g / w); }
@@ -85,9 +85,9 @@ export function material(name, src, env, light) {
   if (hair) m.defines = { ...m.defines, HAIR: 1 }
   m.onBeforeCompile = (o) => {
     Object.assign(o.uniforms, U, light)
-    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL;\n' + SWAY + '\n#endif')
+    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL; varying float vPy;\n' + SWAY + '\n#endif')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HAIR\ntransformed += sway(position, uv, aL.y);\n#endif')
-      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv;\n#ifdef HAIR\nvL = aL; vec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
+      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv;\n#ifdef HAIR\nvL = aL; vPy = position.y; vec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
     o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; varying float vRnd; varying vec2 vUvH;')
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS + (s.kind < 3 ? '#undef RE_Direct\n#define RE_Direct RE_Direct_Anime' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uScene; reflectedLight.directSpecular *= uScene; irradiance = irradiance * uScene + uAmb;\nif (uKeyC.g > 0.) { IncidentLight kl; kl.color = uKeyC; kl.direction = normalize((viewMatrix * vec4(uKeyD, 0.)).xyz); kl.visible = true; RE_Direct(kl, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }')
@@ -101,7 +101,7 @@ export function material(name, src, env, light) {
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};
     reflectedLight.indirectDiffuse *= uShade * aoc; reflectedLight.directDiffuse *= ${s.kind === 0 ? 'mix(vec3(.42, .22, .24), vec3(1.), ao)' : 'mix(aoc, vec3(1.), .45)'}; reflectedLight.directSpecular *= ao;
 #ifdef HAIR
-    reflectedLight.directSpecular *= mix(.35, 1., edge); fr *= edge;
+    vec3 gn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float face = abs(dot(gn, V)); fr = pow(1. - face, 3.2) * edge; reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
 #endif
     reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao; }
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}

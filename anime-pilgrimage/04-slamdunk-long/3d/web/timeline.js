@@ -30,16 +30,18 @@ export function buildTimeline({ regions, heightIn, only }) {
   // the crossing framed like the photo in 3d/private/photo.jpg: signal on the left, train from the right, the evening sun just over its roof
   const PH0 = P(s, 1101.23, 373.61, 2.1), PH1 = P(s, 1101.03, 374.05, 2.1), DUSK = { look: 'dusk', clear: .5, exp: 1.35 };
   const L2 = CAPTIONS.find(c => /Hiroshima/.test(c[2]) && c[0] > S('o5'))[0], L3 = CAPTIONS.find(c => /far north/.test(c[2]))[0];
+  const PHH = P(s, -13733, -3486, 7);               // the square of the Hiratsuka gymnasium, framed like 3d/private/hiratsuka_photo.jpg
+  const FANS = CAPTIONS.find(c => /story fans/.test(c[2]))[0] - .05, OPEN5 = S('o5', -.3);          // the photo of today's visitors, which splits open onto the same place in 3D
   // ---- takes: [film start, region, keys [film second, target, heading, pitch, distance, fov], options (look: another light, drawn in a run of its own)]
   const T = [
     [0, s, [[0, PH0, 217, -3, 8, 42], [S('o2'), PH1, 217.5, -3, 8, 41]], { ...DUSK, exp: 1.5 }],
     [S('o2', -.08), s, [[S('o2', -.08), gym, 294, 6.5, 142, 40], [S('o3'), gym, 283, 5.5, 118, 40]], DUSK],
-    [S('o3', -.08), s, [[S('o3', -.08), P(s, -1650, -466, 1.6), 151, 3, 30, 38], [S('o4'), P(s, -1645, -458, 1.6), 153, 3, 30, 36]], DUSK],
+    [S('o3', -.08), s, [[S('o3', -.08), P(s, -1510, -334, 4), 146, 8, 145, 38], [S('o4'), P(s, -1490, -326, 4), 149, 7, 118, 37]], DUSK],
     [S('o4', -.08), s, [[S('o4', -.08), P(s, -915, 960, 10), 236, 4.2, 2050, 36], [S('o5'), P(s, -915, 960, 10), 239, 3.6, 1500, 36]], { ...DUSK, clear: 4 }],
-    [S('o5', -.08), s, [[S('o5', -.08), P(s, 2292, 646, 3), 264, 9, 50, 46], [L2, P(s, 2306, 649, 3), 259, 9, 46, 46]], { ...DUSK, clear: 1.5 }],
+    [OPEN5, s, [[OPEN5, P(s, 1076, 383, 2.4), 271, 4, 25, 44], [L2, P(s, 1070, 383, 2.8), 267, 5, 27, 44]], { ...DUSK, clear: .8 }],
     [L2, h, [[L2, arena, 252, 13, 430, 38], [L3, arena, 238, 11, 330, 38]], DUSK],
     [L3, n, [[L3, P(n, 0, -100, 7), 246, 11, 760, 38], [S('o6', -.1), sch, 252, 13, 430, 38]], DUSK],
-    [S('o6', -.1), s, [[S('o6', -.1), P(s, 2372, 655, 3), 260, 11, 80, 44], [S('o6', 2.2), P(s, 2310, 662, 5), 256, 13, 230, 42], [E('o6', .2), P(s, 1500, 700, 10), 256, 13, 1150, 40]], { ...DUSK, clear: 3 }],
+    [S('o6', -.1), s, [[S('o6', -.1), P(s, 1040, 380, 3), 262, 9, 46, 44], [S('o6', 2.2), P(s, 960, 392, 5), 260, 12, 190, 42], [E('o6', .2), P(s, 420, 560, 10), 256, 13, 1150, 40]], { ...DUSK, clear: 3 }],
     [E('o6', .2), s, [[E('o6', .2), [-5600, 0, -3600], 372, 33, 31000, 36], [E('i1', -.7), [-5600, 0, -3600], 356, 37, 27500, 36], [S('i2', .45), [-860, 0, 1000], 342, 29, 7200, 36], [S('i2', 2.2), [-840, 0, 1080], 322, 22, 2000, 36], [E('i2'), [-770, 0, 1060], 292, 16, 1450, 36], [S('i3', 1.6), surf, 276, 7, 640, 34], [E('i3', .3), surf, 275, 6, 540, 30], [S('i4', 3), beachB, 236, 14, 760, 38], [E('i4', -2.4), [-900, 10, -100], 128, 17, 1500, 38], [E('i4', .2), town, 106, 14, 420, 38]]],
     [S('i5', -.12), s, [[S('i5', -.12), [-420, 8, 330], 84, 16, 1500, 38], [E('i5'), [700, 8, 430], 70, 13, 1350, 38], [E('i6'), [2300, 8, 620], 62, 14, 1500, 38], [E('i7', -2.4), [2100, 0, 300], 96, 24, 3300, 38], [E('i7', .2), [1300, 0, 330], 134, 33, 3000, 38]]],
     [E('i7', .2), s, [[E('i7', .2), [1300, 0, 330], 134, 33, 3000, 38], [S('a1', 1.7), XU, 162, 33, 420, 38], [E('a1', -.1), XU, 184, 29, 100, 40], [S('a2', .7), XE, 198, 11, 25, 42], [S('a2', 1.7), XE, 197, -3.5, 13.6, 42], [E('a2', .1), XE, 203, -3, 11.6, 42], [S('a3', 1.8), XE, 199, 13, 27, 42], [S('a3', 3.6), XU, 199, 27, 84, 40], [E('a3', .1), XU, 214, 31, 150, 38], [S('a4', 3.4), XU, 290, 28, 190, 38], [E('a4'), X, 372, 32, 360, 38], [E('a5', -3), X, 398, 38, 520, 38], [E('a5', .1), X, 412, 33, 330, 38], [S('a6', 2), XU, 424, 21, 110, 38], [E('a6', -1.8), park, 398, 30, 95, 38], [E('a6', .2), park, 384, 34, 150, 38]]],
@@ -48,7 +50,7 @@ export function buildTimeline({ regions, heightIn, only }) {
     [E('d1', .1), s, [[E('d1', .1), P(s, 176, 101, 2), 309, 15, 62, 42], [E('d2', .1), P(s, 246, 156, 2), 306, 19, 68, 42]]],
     [E('d2', .1), s, [[E('d2', .1), shichi, 74, 13, 900, 40], [S('d3', 2.6), P(s, 2700, 850, 5), 82, 14, 1000, 40], [E('d3', -1.2), cape, 48, 17, 900, 40], [S('d4', .8), wall, 22, 16, 560, 38], [E('d4', -3), wall, 38, 11, 300, 38], [E('d4'), P(s, 3990, 190, 4), 52, 11, 330, 38], [E('d5', -1), yui, 66, 12, 1000, 38], [E('d5', .2), yui, 50, 20, 2000, 38]]],
     [E('d5', .2), s, [[E('d5', .2), [1200, 10, -600], 318, 30, 5200, 38], [S('e1', 2.6), [-2200, 20, -5200], 322, 31, 3600, 38], [S('e2', .5), gym, 334, 25, 520, 38], [E('e2'), gym, 290, 17, 260, 38], [E('e3', .1), gym, 246, 13, 215, 38], [E('e4', .1), gym, 170, 21, 270, 38], [E('e5', .2), gym, 116, 27, 480, 38]]],
-    [E('e5', .2), s, [[E('e5', .2), [-5200, 20, -8200], 238, 27, 3600, 38], [E('g1', -2.6), [-10200, 10, -4900], 254, 27, 4200, 38], [S('g2', .7), hira, 262, 23, 620, 38], [E('g2'), hira, 292, 19, 330, 38], [S('g3', 5), hira, 330, 24, 300, 38], [E('g3', .1), hira, 384, 19, 290, 38], [S('g4', 4), stad, 408, 24, 420, 38], [E('g4', .1), stad, 452, 28, 640, 38], [E('g5', .6), [-14500, 0, -3500], 474, 34, 9000, 38]]],
+    [E('e5', .2), s, [[E('e5', .2), [-5200, 20, -8200], 238, 27, 3600, 38], [E('g1', -2.6), [-10200, 10, -4900], 254, 27, 4200, 38], [S('g2', .7), hira, 262, 23, 620, 38], [E('g2'), hira, 292, 19, 330, 38], [S('g3', 3), PHH, 392, 7, 120, 44], [S('g3', 5), PHH, 402, 3, 74, 46], [E('g3', .1), PHH, 405, 3, 66, 46], [S('g4', 4), stad, 414, 24, 420, 38], [E('g4', .1), stad, 452, 28, 640, 38], [E('g5', .6), [-14500, 0, -3500], 474, 34, 9000, 38]]],
     [S('h2', -.5), h, [[S('h2', -.5), city, 28, 38, 8200, 38], [E('h2'), city, 14, 28, 2100, 38], [S('h3', 2.2), arena, 8, 29, 520, 38], [E('h3', -3), arena, 42, 24, 300, 38], [E('h3', .1), arena, 78, 20, 260, 38], [S('h4', 2.6), P(h, 5250, 2110, 8), 62, 24, 640, 38], [E('h4', -3), castle, 28, 27, 620, 38], [E('h4', .2), castle, 8, 33, 1300, 38]]],
     [E('h4', .2), h, [[E('h4', .2), city, 356, 31, 2600, 38], [E('k1', .1), P(h, 5200, -900, 20), 354, 25, 3000, 38], [S('k2', 1.8), ishida, 344, 24, 420, 38], [E('k2', .1), ishida, 318, 20, 230, 38], [E('k3', .1), ishida, 230, 20, 215, 38], [S('k4', 5), ishida, 160, 25, 240, 38], [E('k4', .1), ishida, 100, 20, 300, 38], [E('k5', .2), ishida, 72, 27, 620, 38]]],
     [E('k5', .2), h, [[E('k5', .2), P(h, 2000, -3800, 60), 268, 30, 6200, 38], [E('l1', -3.2), P(h, -9500, -5300, 120), 266, 27, 5200, 38], [E('l1', .2), yuki, 276, 25, 900, 38], [E('l2', .1), yuki, 312, 19, 420, 38], [S('l3', 5), yuki, 356, 17, 380, 38], [E('l3', .5), yuki, 398, 25, 900, 38]]],
@@ -131,6 +133,7 @@ export function buildTimeline({ regions, heightIn, only }) {
     { id: 'anime', a: -1, open: HIT.o1 - .1, at: '50% 0%' },
     { id: 'arena', a: S('o2', -.08), open: S('o2', .85), at: '50% 30%' },
     { id: 'beach', a: S('o3', -.08), open: S('o3', .8), at: '50% 60%' },
+    { id: 'crossing_photo', a: FANS, open: OPEN5, at: '50% 62%' },
   ];
   // pictures the user supplied; w and h in film pixels
   const cards = [
@@ -142,6 +145,7 @@ export function buildTimeline({ regions, heightIn, only }) {
     { id: 'cover', src: '/private/cover.jpg', label: '', a: S('i5', .3), b: E('i6', .1), x: 110, y: 230, w: 400, h: 596, tilt: -2 },
     { id: 'station', src: '/private/station.jpg', label: 'Today', a: S('b2', 3.8), b: E('b3'), x: 1190, y: 420, w: 640, h: 480, tilt: 1.5 },
     { id: 'arena', src: '/private/arena.jpg', label: 'Manga', a: S('e4', .1), b: E('e4', -1.6), x: 1150, y: 450, w: 700, h: 465, tilt: -1.5 },
+    { id: 'hiratsuka_photo', src: '/private/hiratsuka_photo.jpg', label: 'Today', a: S('g3', 5.6), b: E('g3', .1), x: 1240, y: 90, w: 600, h: 450, tilt: 1.5 },
     { id: 'beach', src: '/private/beach.jpg', label: 'Manga', a: S('p3', .1), b: E('p3', -.4), x: 1130, y: 480, w: 720, h: 424, tilt: 1.5 },
     { id: 'highfive', src: '/private/highfive.jpg', label: '', a: S('q4', 2.4), b: E('q4', .1), x: 1150, y: 430, w: 690, h: 496, tilt: -2 },
   ];
@@ -159,7 +163,7 @@ export function buildTimeline({ regions, heightIn, only }) {
   }
   // where the train is, in metres along the line from the crossing (null: no train)
   const train = t => { const at = (t0, s0, v) => s0 + v * (t - t0);
-    if (t < S('o2')) return at(hit('o1'), -29.3, 4.5); if (t < S('o6', -.1)) return at(S('o5'), 1284, 17); if (t < E('o6', .2)) return at(S('o6'), 1352, 19); if (t > E('q4', .3)) return at(DURATION, -39, 4.5); if (t > S('i4', 6) && t < S('i5')) return at(E('i4'), -880, 11); if (t > S('a1', 1) && t < E('a3', .1)) return at(S('a2', 1.6), -26, t > S('a2') ? 7 : 7);
+    if (t < S('o2')) return at(hit('o1'), -29.3, 4.5); if (t < S('o6', -.1)) return at(S('o5'), -66, 15); if (t < E('o6', .2)) return at(S('o6'), -104, 11); if (t > E('q4', .3)) return at(DURATION, -39, 4.5); if (t > S('i4', 6) && t < S('i5')) return at(E('i4'), -880, 11); if (t > S('a1', 1) && t < E('a3', .1)) return at(S('a2', 1.6), -26, t > S('a2') ? 7 : 7);
     if (t > E('a5') && t < S('b1')) return null; if (t >= S('b1') && t < S('b4')) return -138 - 60 * Math.pow(Math.max(0, 1 - (t - S('b1', -2)) / 5), 2); if (t >= E('b6', .2) && t < E('d1', .1)) return at(E('b6', .2), 20, 55);
     if (t >= E('d1', .1) && t < E('d2', .1)) return at(E('d1', .1), -1070, 16); if (t > S('q3', 1)) return at(E('q4', .4), -30, 9); return null; };
   const routes = [[X, stn], [stn, wall], [wall, gym], [gym, hira]];
@@ -173,7 +177,7 @@ export function buildTimeline({ regions, heightIn, only }) {
     const route = [null, null, leg(E('d5'), S('e1', 3.4), .8), leg(E('e5'), E('g1', -1.4), .8)];
     const trainAt = region === s ? train(film) : null;
     const ar = arts.find(c => film >= c.a && film < c.open + .5), art = ar ? { id: ar.id, at: ar.at, open: io((film - ar.open) / .5) ** 1.3, zoom: 1.09 - .07 * clamp((film - ar.a) / (ar.open - ar.a)) } : null;
-    const hero = film >= S('o4', -.08) && film < S('o5', -.08) ? { k: film - S('o4', -.08), T: S('o5') - S('o4') } : null;
+    const hero = film >= S('o4', -.08) && film < FANS ? { k: film - S('o4', -.08), T: FANS + .3 - S('o4') } : null;
     const mini = film >= S('o5', -.05) && film < S('o6', -.1) ? { a: fade(film, S('o5', -.05), S('o6', -.1), .2), l1: io((film - L2 + .75) / .8), l2: io((film - L3 + .8) / .85) } : null;
     return { cam, ui, art, hero, mini, sub: sub ? sub[2] : '', pins: ps, areas: m && m.k > .6 ? [] : areas.filter(c => c.r === region && film >= c.a && film < c.b).map(c => ({ ...c, draw: io((film - c.a) / .95), fill: io((film - c.a - .55) / .5), alpha: fade(film, c.a - 1, c.b, .35) })), cards: cs, wipe: null, map: m, fact: fc ? { big: fc[2], small: fc[3], alpha: fade(film, fc[0], fc[1], .28) } : null, dots: st?.num || 0, dotsA, route, trainAt, live: trainAt != null && cam.dist < 900, stamp, credit: CREDIT };
   }

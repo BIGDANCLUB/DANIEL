@@ -36,7 +36,7 @@ trainbed(0, S('o2'), -26)
 for k, d in (('o1', V['HIT']['o1'] - .1 - S('o1')), ('o2', .85), ('o3', .8)): se(S(k, d), 'whoosh_shu.wav', -20)
 for k in ('o2', 'o3'): card(S(k, -.1))
 for k in ('o1', 'o2', 'o3'): se(V['HIT'][k] + (.5 if k == 'o1' else 0), 'taiko_dodon_02.mp3', -17, .6)
-waves(S('o3'), S('o5'), -28); dash(S('o4', -.12), -23); se(S('o4', .3), 'taiko_dodon_01.mp3', -18); se(S('o4', 2.6), 'cymbal_light_maou.mp3', -26)
+waves(S('o3'), S('o5'), -28); dash(S('o4', -.12), -23); se(S('o4', .3), 'taiko_dodon_01.mp3', -18); card(_t('story fans', 'o4') - .05); se(S('o5', -.3), 'whoosh_shu.wav', -20)
 trainbed(S('o5', -.08), L2, -25); dash(L2 - .5); se(L2, 'don_hit.mp3', -22); dash(L3 - .5); se(L3, 'don_hit.mp3', -22)
 se(S('o6', -.1), 'shine_kiraan_maou.mp3', -23); trainbed(S('o6'), S('o6', 2.4), -29); waves(S('o6', .5), E('o6', .4), -28); [card(S('o6', d)) for d in (2.0, 2.65, 3.4)]
 # Shonan

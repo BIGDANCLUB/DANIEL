@@ -120,21 +120,47 @@ function sheet(n, m, f) { const P = [], I = []; for (let j = 0; j <= m; j++) for
 const box4 = (O, U, V, u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]) => [O[0] + U[0] * a + V[0] * b, O[1] + U[1] * a + V[1] * b]);
 function mesher({ scene, patch }) { return (g, mat) => { const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; if (!mat.userData.done) { mat.userData.done = 1; patch(mat); } scene.add(m); return m; }; }
 
-// Hiratsuka General Gymnasium: a white box with a round dome, a long hall with a long dome, a barrel-roofed hall (heights from the airborne survey)
+// Hiratsuka General Gymnasium: a white box with a round dome, a long hall with a long dome, a barrel-roofed hall with a round window in its gable
+// (heights from the airborne survey; tiles, glass and gable after the photo in 3d/private/hiratsuka_photo.jpg, taken from the square to the south-west)
+// walls with a texture laid out in metres: size = metres covered by one repeat of the map
+function clad(ring, y0, y1, size, open = false) { const P = [], T = []; let u = 0; ring.forEach((p, i) => { if (open && i === ring.length - 1) return; const q = ring[(i + 1) % ring.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); for (const [a, h] of [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]]) { const c = a ? q : p; P.push(c[0], h ? y1 : y0, c[1]); T.push((u + a * L) / size, (h ? y1 - y0 : 0) / size); } u += L; }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); g.computeVertexNormals(); return g; }
+// a drawn grid: n x m panes, line width and colours; shade varies a little from pane to pane
+function grid(n, m, line, pane, w, vary) { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'), X = 1024 / n, Y = 1024 / m; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; g.fillStyle = line; g.fillRect(0, 0, 1024, 1024); for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const k = 1 + (rnd() - .5) * vary; g.fillStyle = `rgb(${pane.map(v => Math.round(Math.min(255, v * k))).join(',')})`; g.fillRect(i * X + w / 2, j * Y + w / 2, X - w, Y - w); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
 function buildHiratsuka(ctx) {
-  const { std, marks, slots } = ctx, add = mesher(ctx), G = marks.hira1, y = G.ground, D = THREE.DoubleSide, white = std({ color: 0xc9cacb, roughness: .8, side: D }), wall = std({ map: slots.concrete.map, color: 0xb9b2a6, roughness: .9, side: D }), dome = std({ color: 0xd3d6da, roughness: .42, metalness: .25, side: D }), steel = std({ color: 0xaab4bd, roughness: .3, metalness: .55, side: D }), glass = std({ color: 0x33434c, roughness: .08, metalness: .1, side: D }), k = new Kit(std), band = k.mat({ color: 0x33434c, roughness: .08 }), rim = k.mat({ color: 0xe4e2dc, roughness: .8 });
-  const U = [.9834, -.1814], V = [.1814, .9834], A = [-13765.4, -3550.1], B = [-13814.8, -3535.9], a = -Math.atan2(U[1], U[0]);
-  const block = (ring, h, roof = white) => { add(walls(ring, y - 1, y + h), wall); add(flat(ring, y + h), roof); };
-  block(G.ring, 8.6);
-  const main = box4(A, U, V, 0, 62.5, 0, 56.6), west = box4(B, U, V, 0, 42.7, 0, 71.6); block(main, 16); block(west, 11);
-  // parapets and bands of windows
-  const edge = (O, u0, u1, v0, v1, h) => { for (const [p, q, s, d] of [[(u0 + u1) / 2, v0, u1 - u0, 0], [(u0 + u1) / 2, v1, u1 - u0, 0], [u0, (v0 + v1) / 2, v1 - v0, 1], [u1, (v0 + v1) / 2, v1 - v0, 1]]) { const x = O[0] + U[0] * p + V[0] * q, z = O[1] + U[1] * p + V[1] * q, t = a + (d ? -Math.PI / 2 : 0); k.box(rim, x, y + h + .35, z, s + .5, .9, .5, t); k.box(band, x, y + h - 2.6, z, s - 6, 1.5, .24, t); k.box(band, x, y + 2.4, z, s - 9, 2.6, .24, t); } };
-  edge(A, 0, 62.5, 0, 56.6, 16); edge(B, 0, 42.7, 0, 71.6, 11); ctx.scene.add(k.done(ctx.patch));
-  const at = (O, u, v) => [O[0] + U[0] * u + V[0] * v, O[1] + U[1] * u + V[1] * v];
+  const { std, marks } = ctx, add = mesher(ctx), G = marks.hira1, y = G.ground, D = THREE.DoubleSide, k = new Kit(std);
+  const white = std({ color: 0xc9cacb, roughness: .8, side: D }), dome = std({ color: 0xd3d6da, roughness: .42, metalness: .25, side: D }), steel = std({ color: 0xaab4bd, roughness: .3, metalness: .55, side: D }), infill = std({ color: 0xa9b3b6, roughness: .6, side: D }), pale = std({ color: 0xe2e0da, roughness: .6, side: D }), dark = std({ color: 0x33434c, roughness: .08, metalness: .1, side: D }), beige = std({ color: 0xbdb39c, roughness: .8, side: D });
+  const tile = std({ map: grid(12, 20, '#8b9a93', [176, 189, 181], 5, .1), roughness: .55, side: D }), glass = std({ map: grid(2, 3, '#cdd6d2', [92, 128, 118], 26, .16), roughness: .16, metalness: .1, side: D }), bay = std({ map: grid(2, 3, '#dde3df', [134, 164, 152], 26, .12), roughness: .2, side: D }), frost = std({ map: grid(3, 3, '#dfe4e6', [152, 166, 174], 22, .06), roughness: .35, side: D });
+  const band = k.mat({ color: 0x33434c, roughness: .08 }), rim = k.mat({ color: 0xe4e2dc, roughness: .8 }), lat = k.mat({ color: 0xeceae4, roughness: .5 });
+  const U = [.9834, -.1814], V = [.1814, .9834], A = [-13765.4, -3550.1], B = [-13814.8, -3535.9], C = [-13711.5, -3484.4], a = -Math.atan2(U[1], U[0]), at = (O, u, v) => [O[0] + U[0] * u + V[0] * v, O[1] + U[1] * u + V[1] * v];
+  const block = (ring, h, mat, size, y0 = -1) => { add(clad(ring, y + y0, y + h, size), mat); add(flat(ring, y + h), white); };
+  // the low part: tiles, with the curved bay (6 m high) cut out of its outline and the glass front of the entrance court laid over it
+  const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < .4, i0 = G.ring.findIndex(p => near(p, [-13766.3, -3472.1])), i1 = G.ring.findIndex(p => near(p, [-13796.3, -3466.5])), arc = G.ring.slice(i0, i1 + 1);
+  block(G.ring.filter((p, i) => i <= i0 || i >= i1), 9, tile, 4);
+  add(clad(arc, y + .9, y + 6.2, 3.9, true), bay); add(clad(arc, y - 1, y + .9, 4, true), tile); add(flat(arc, y + 6.2), white);
+  const court = [[-13706.4, -3485.3], [-13709.6, -3502.4], [-13739.4, -3497.0], [-13738.1, -3490.6], [-13750.6, -3488.3], [-13749.5, -3482.5], [-13761.4, -3480.3]], cx = -13728, cz = -3480, fwd = court.map(p => { const x = cx - p[0], z = cz - p[1], L = Math.hypot(x, z); return [p[0] + x / L * .35, p[1] + z / L * .35]; }); add(clad(fwd, y + .3, y + 8.3, 3.6, true), glass);
+  block([[-13709.6, -3502.4], [-13706.4, -3485.3], [-13696.4, -3487.0], [-13699.6, -3504.6]], 12, tile, 4, 8);
+  const main = box4(A, U, V, 0, 62.5, 0, 47.5), west = box4(B, U, V, 0, 42.7, 0, 71.6); block(main, 16, frost, 6, 9); add(clad(main, y - 1, y + 9, 4), tile); block(west, 11.3, tile, 4);
+  // parapets
+  const edge = (O, u0, u1, v0, v1, h) => { for (const [p, q, s, d] of [[(u0 + u1) / 2, v0, u1 - u0, 0], [(u0 + u1) / 2, v1, u1 - u0, 0], [u0, (v0 + v1) / 2, v1 - v0, 1], [u1, (v0 + v1) / 2, v1 - v0, 1]]) { const [x, z] = at(O, p, q); k.box(rim, x, y + h + .25, z, s + .5, .6, .5, a + (d ? -Math.PI / 2 : 0)); } };
+  edge(A, 0, 62.5, 0, 47.5, 16); edge(B, 0, 42.7, 0, 71.6, 11.3);
   add(sheet(48, 14, (i, j) => { const t = i * 6.28319, r = 17 * Math.sin(j * 1.5708), [x, z] = at(A, 30.4 + Math.cos(t) * r, 23.7 + Math.sin(t) * r); return [x, y + 16 + 6 * Math.cos(j * 1.5708), z]; }), dome);
-  add(sheet(64, 14, (i, j) => { const t = i * 6.28319, r = 14.5 * Math.sin(j * 1.5708), s = Math.sin(t), [x, z] = at(B, 20.5 + Math.cos(t) * r, 34 + s * r + Math.sign(s) * Math.min(Math.abs(s) * 6, 1) * 11.5 * Math.sin(j * 1.5708)); return [x, y + 11 + 5 * Math.cos(j * 1.5708), z]; }), dome);
-  { const O = [-13711.5, -3484.4], L = 41.5, W = 21.4, y0 = y + 16.5, h = 9.5; add(walls(box4(O, U, V, 0, L, 0, W), y - 1, y0), wall); add(sheet(2, 24, (i, j) => { const t = Math.PI * (1 - j), [x, z] = at(O, i * L, W / 2 - Math.cos(t) * -W / 2); return [x, y0 + h * Math.sin(t), z]; }), steel);
-    for (const u of [.05, L - .05]) { const P = [], I = []; for (let j = 0; j <= 20; j++) { const t = Math.PI * j / 20, [x, z] = at(O, u, W / 2 - Math.cos(t) * W / 2); P.push(x, y0 + h * Math.sin(t), z); if (j > 1) I.push(0, j - 1, j); } add(geo(P, I), glass); } }
+  add(sheet(64, 14, (i, j) => { const t = i * 6.28319, r = 14.5 * Math.sin(j * 1.5708), s = Math.sin(t), [x, z] = at(B, 20.5 + Math.cos(t) * r, 34 + s * r + Math.sign(s) * Math.min(Math.abs(s) * 6, 1) * 11.5 * Math.sin(j * 1.5708)); return [x, y + 11.3 + 4.7 * Math.cos(j * 1.5708), z]; }), dome);
+  // the barrel-roofed hall: tiled walls, an arched rim on both gables, a round window with a lattice globe over a slim bay on the side of the square
+  const L = 41.5, W = 21.4, R = W / 2, y0 = y + 16.5, h = 9.5, m = 11, up = 3.4; block(box4(C, U, V, 0, L, 0, W), 16.5, tile, 4);
+  add(sheet(2, 24, (i, j) => { const t = Math.PI * (1 - j), [x, z] = at(C, i * L, R + Math.cos(t) * R); return [x, y0 + h * Math.sin(t), z]; }), steel);
+  for (const [u, o] of [[.05, -1], [L - .05, 1]]) {
+    add(sheet(40, 1, (i, j) => { const t = Math.PI * i, [x, z] = at(C, u, R + Math.cos(t) * R * j); return [x, y0 + h * Math.sin(t) * j, z]; }), infill);
+    add(sheet(40, 1, (i, j) => { const t = Math.PI * i, q = j ? 1.02 : .85, [x, z] = at(C, u + o * .4, R + Math.cos(t) * R * q); return [x, y0 + h * Math.sin(t) * q, z]; }), pale);
+    add(sheet(40, 1, (i, j) => { const t = Math.PI * i, [x, z] = at(C, u + o * .4 * j, R + Math.cos(t) * R * .85); return [x, y0 + h * Math.sin(t) * .85, z]; }), pale);
+  }
+  const O = at(C, -.5, m), Y = y0 + up, disc = (r0, r1, u, mat) => add(sheet(48, 1, (i, j) => { const t = i * 6.28319, r = j ? r1 : r0, [x, z] = at(C, u, m + Math.cos(t) * r); return [x, Y + Math.sin(t) * r, z]; }), mat);
+  disc(2.9, 3.8, -.6, pale); disc(0, 2.95, -.45, dark); add(sheet(48, 1, (i, j) => { const t = i * 6.28319, [x, z] = at(C, -.6 * j, m + Math.cos(t) * 3.8); return [x, Y + Math.sin(t) * 3.8, z]; }), pale);
+  { const g = new THREE.IcosahedronGeometry(2.85, 3), P = g.attributes.position, seen = new Set(), v = i => [P.getX(i), P.getY(i), P.getZ(i)];
+    for (let i = 0; i < P.count; i += 3) for (const [p, q] of [[i, i + 1], [i + 1, i + 2], [i + 2, i]]) { const b = v(p), c = v(q), key = [b, c].map(e => e.map(n => n.toFixed(2)).join()).sort().join('|'); if (seen.has(key) || b[0] * U[0] + b[2] * U[1] > .3) continue; seen.add(key); k.bar(lat, [O[0] + b[0], Y + b[1], O[1] + b[2]], [O[0] + c[0], Y + c[1], O[1] + c[2]], .11); } }
+  const shaft = [...Array(13).keys()].map(i => { const t = Math.PI * i / 12; return at(C, -1.9 * Math.sin(t), m - 2.2 * Math.cos(t)); }); add(clad(shaft, y - 1, y0 - .6, 4, true), beige); add(flat(shaft, y0 - .6), pale);
+  for (const e of [-1, 1]) { const [x, z] = at(C, -.12, m + e * 3); k.box(band, x, y + 4, z, .3, 8, 1.1, a); }
+  for (const [q, l] of [[12.6, 30], [6.4, 24]]) { const [x, z] = at(C, L / 2, W); k.box(band, x, y + q, z, l, 2.2, .24, a); for (let i = 0; i <= l; i += 2) { const [e, f] = at(C, L / 2 - l / 2 + i, W + .1); k.box(rim, e, y + q, f, .16, 2.4, .2, a); } }
+  ctx.scene.add(k.done(ctx.patch));
 }
 
 // Hiroshima Green Arena: an oval roof of two half shells around an eye-shaped ridge, and the small arena beside it (heights estimated)

@@ -17,7 +17,9 @@ def world(N):
     return W
 WV = world(nodes); names = {}
 for f in PARTS:
-    g, b = rd(f); o = {k: len(G[k]) for k in ('accessors', 'bufferViews', 'materials', 'textures', 'images', 'samplers', 'meshes', 'skins')}; WP = world(g['nodes'])
+    g, b = rd(f)
+    if f.endswith('body.glb') and '--raw' not in sys.argv: import shape; b = shape.apply(g, b)
+    o = {k: len(G[k]) for k in ('accessors', 'bufferViews', 'materials', 'textures', 'images', 'samplers', 'meshes', 'skins')}; WP = world(g['nodes'])
     for v in g['bufferViews']:
         a = v.get('byteOffset', 0); d = b[a:a + v['byteLength']]; B += b'\0' * (-len(B) % 4); w = {**v, 'buffer': 0, 'byteOffset': len(B)}; B += d; G['bufferViews'].append(w)
     for a in g['accessors']:

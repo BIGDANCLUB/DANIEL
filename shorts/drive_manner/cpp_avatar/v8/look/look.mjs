@@ -4,12 +4,12 @@ import * as T from 'three'
 const C = (h) => new T.Color(h)
 // lit＝明るい側の境目 [始まり, 終わり]、bleed＝境目ににじむ色、shade＝影の色みの倍率、rim＝ふちの光、spec＝つやの強さ
 export const STYLE = {
-  Skin: { kind: 0, lit: [-.16, .40], bleed: [.26, .05, .04], shade: [.88, .82, 1.10], rim: .08, rough: .62, spec: .16, line: '#a8584f', w: 1 },
-  FaceSkin: { kind: 0, lit: [-.30, .30], bleed: [.20, .05, .04], shade: [.88, .83, 1.10], rim: .06, rough: .7, spec: .06, line: '#a8584f', w: .8, round: .5 },
+  Skin: { kind: 0, lit: [-.16, .40], bleed: [.26, .05, .04], shade: [.88, .82, 1.10], rim: .04, rough: .66, spec: .08, line: '#a8584f', w: 1 },
+  FaceSkin: { kind: 0, lit: [-.30, .30], bleed: [.20, .05, .04], shade: [.88, .83, 1.10], rim: .03, rough: .75, spec: .03, line: '#a8584f', w: .8, round: .5 },
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
-  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .20, rough: .5, spec: .80, line: '#0c0a12', w: .45 },
+  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .10, rough: .5, spec: .40, line: '#0c0a12', w: .45 },
   HairInner: { kind: 1, lit: [-.2, .6], bleed: [0, 0, 0], shade: [.7, .68, 1], rim: .05, rough: .7, spec: .25, line: '#0c0a12', w: .5 },
   Knit: { kind: 2, lit: [-.12, .62], bleed: [.07, 0, .01], shade: [.80, .68, 1.0], rim: .12, rough: .82, spec: .5, line: '#3d0b16', w: .9 },
   Trim: { kind: 2, lit: [-.12, .42], bleed: [0, 0, .02], shade: [.80, .80, 1.1], rim: .20, rough: .75, spec: .6, line: '#0b0f22', w: .8 },

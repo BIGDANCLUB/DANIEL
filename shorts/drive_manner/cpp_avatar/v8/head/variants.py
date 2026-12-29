@@ -71,7 +71,7 @@ def match():
     """Additional check with all four front expressions, then the tilted smile."""
     names=['neutral','relaxed','surprised','worried','openSmile']
     views={k:dict(face={k:1}) for k in names[:4]}
-    views['openSmile']=dict(angle=21,tilt=5,roll=33.5,z=.074,face={'openSmile':.43,'happy':.57,'lookLeft':.80})
+    views['openSmile']=dict(angle=21,tilt=5,roll=33.5,z=.074,face={'openSmile':1.,'lookLeft':.80})
     for v in ['a','b']:
         shots(views=views,variant=v,size=724,at=CENTRE,range=RANGE,shadow='pcf',
               body=True,dest='.match_'+v+'_')
@@ -103,7 +103,7 @@ def match():
             path.unlink()
             d.rounded_rectangle((x+7,y+7,x+152,y+36),radius=4,fill='#434967')
             d.text((x+15,y+21),name if i!=4 else '笑顔',font=font(17),fill='white',anchor='lm')
-    d.text((pad,grid.height-44),'最下段の A・B は斜め 21°、傾き 33.5°。openSmile 43% と happy 57% に、視線の lookLeft 80% を加えました。',font=font(20),fill='#474c69')
+    d.text((pad,grid.height-44),'最下段の A・B は斜め 21°、傾き 33.5°。openSmile 100% に、視線の lookLeft 80% を加えました。',font=font(20),fill='#474c69')
     grid.save(OUT/'reference_poses.jpg',quality=96,subsampling=0)
 
 def gaze():

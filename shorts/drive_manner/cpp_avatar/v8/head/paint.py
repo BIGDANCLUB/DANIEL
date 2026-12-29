@@ -22,7 +22,7 @@ def paint(name,size):
             r=np.abs(x)
             tint('ffddce',.36*g(x/120,(y-295)/121))
             # The cheek skin carries this diffuse flush when it lifts.
-            tint('ff8884',.165*g((r-62)/30,(y-273+.10*(r-62))/14))
+            tint('ff8980',.182*g((r-61)/30,(y-275+.11*(r-61))/17))
             tint('eb8987',.084*g((r-60)/30,(y-256)/5.5))
             tint('d37978',.34*g((r-59)/33,(y-224)/10))
             tint('f58d82',.19*g((x-4)/8,(y-288)/12))

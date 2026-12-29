@@ -84,6 +84,21 @@ def blend_loops(m):
         m.p[i]=(x,y,h+surf(x,y)-surf(a,b))
         m.uv[i]=(.33+x/384,y/512)
 
+def rest_lips(m):
+    """Lift the lips after registration, leaving the UVs and jaw at their guide positions."""
+    loops=m.topology['mouth',1]
+    count=len(loops[0])
+    for j in range(count):
+        u=.5-.5*cos(2*pi*j/count)
+        top=j<=count//2
+        lift=lip(u,top)[1]-lip(u,top,None)[1]
+        for k in range(4,len(loops)):
+            i=loops[k][j]
+            x,y,z=m.p[i]
+            w=smooth((k-3)/8)*smooth((11.-abs(y-324.))/6)
+            yy=y+w*lift
+            m.p[i]=(x,yy,z+(surf(x,yy)-surf(x,y)))
+
 def make_face(state=''):
     m=Mesh('Face','FaceSkin',line=.84)
     # Rear seam and the skin front are unwrapped separately for painting.
@@ -145,19 +160,33 @@ def make_face(state=''):
                     xc,yc=54-39*cos(t),240-30*sin(t)
                     at=state_of(state,side)
                     corner=eyelid(0 if u<.5 else 1,True,at)[1]
-                    lift=4.28 if closed(at) and at!='blink' else (-3.34 if u<.5 else -2.38) if at=='blink' else 0
+                    lift=0.
+                    if at=='blink':lift=-3.34 if u<.5 else -2.38
+                    if at in SMILE_ARCH:
+                        # Align the tangents of the last support ring with the
+                        # canthi, allowing for the taper towards the temple.
+                        lift=(pi*SMILE_ARCH[at]+(-.45 if u<.5 else .45))*(11 if u<.5 else 6.5)/61
                     yc+=(corner-240+lift)*cos(t)**4
                 else:
-                    x1,y1=lip(u,top,state)
+                    # Fit every non-speaking rest shape to the original chart.
+                    pose=state if state in MOUTH else None
+                    x1,y1=lip(u,top,pose)
                     xc,yc=-32*cos(t),325-18.9*sin(t)
-                    radius,corner,a0,b0,*_=mouth_pose(state)
+                    radius,corner,a0,b0,*_=mouth_pose(pose)
                     shift=(corner-.5*(a0+b0))*2*(32-radius)/radius
-                    yc+=(corner-325+max(-6,min(6,shift)))*cos(t)**4
+                    if state in ('smile','closedSmile'):
+                        shift*=1.5
+                    else:
+                        shift=max(-6,min(6,shift))
+                    yc+=(corner-325+shift)*cos(t)**4
                 x=mix(x0,x1,q)+2*q*(1-q)*(xc-.5*(x1+x0))
                 y=mix(y0,y1,q)+2*q*(1-q)*(yc-.5*(y1+y0))
                 if l>10:
                     x=mix(x1,xc,(l-10)*.023)
                     y=mix(y1,yc,(l-10)*.021)
+                if not eye and state in ('smile','closedSmile') and not top:
+                    # Roll a little more of the lower lip into the light.
+                    y+=[0,0,0,0,.1,.3,.52,.78,.86,.65,.34,0,0][l]*sin(t)**2
                 z=surf(x,y)
                 if eye:
                     dz=[0,0,0,0,0,-.1,.2,.65,1.2,1.38,.95,-.42,-2.8][l]
@@ -167,8 +196,10 @@ def make_face(state=''):
                 else:
                     depth=smooth((b0-a0-1)/10.)
                     dz=[0,0,0,0,0,.1,.2,.45,.55,.36,.1,-.75+.42*depth,-2.+1.06*depth][l]
-                    if state in ('smile','closedSmile') and not top:
-                        dz+=.68*ga((l-8.5)/1.85)*sin(t)**2
+                    if state in ('smile','closedSmile'):
+                        # Draw the corners slightly back into the cheeks.
+                        dz-=1.7*ga((abs(x)-radius)/5.7)*ga((y-corner)/5.5)
+                        if not top:dz+=.92*ga((l-8.5)/1.85)*sin(t)**2
                     ao=1. if l<=10 else .84
                 row.append(skinvert(x*side,y,z+dz,ao,.22))
             if side==1:m.span(prev,row)
@@ -176,6 +207,7 @@ def make_face(state=''):
             m.topology[feature,side].append(row)
             prev=row
     blend_loops(m)
+    if state not in MOUTH:rest_lips(m)
     # Flatten the patch under the ear, letting the concha project beyond its insertion.
     for i,(x,y,z) in enumerate(m.p):
         if abs(x)>75:
@@ -245,6 +277,7 @@ def eyes(state=''):
     for s,side in [(-1,'R'),(1,'L')]:
         e=state_of(state,s)
         shut=closed(e)
+        warm=e in CHEEKS
         m=Mesh('White.'+side,'EyeWhite',flip=s<0,line=.15)
         # A gently curved backplate. The rim is behind both inner rings of the lid.
         for i in range(25):
@@ -286,6 +319,7 @@ def eyes(state=''):
             w+=.74*sin(pi*sat(u/.82))**2
             w*=1-(.936*smooth((u-.845)/.155) if shut else .48*smooth((u-.86)/.14))
             if shut:w*=.86
+            if warm:w*=1.-.055*sin(pi*u)
             return x,y-(.16 if shut else .221)*w,-.27*min(w,4.)*(1-u),w,2.24
         stroke('Upper.'+side,'Lash',s,upper,34,8,.88,line=.32)
         def lower(u):
@@ -298,6 +332,11 @@ def eyes(state=''):
             if shut:return x,y,.48*v+.005,.04+v**1.5*.27,2.
             a,b,dx,dy=rake(v)
             offset=mix(y-eyelid(u,False)[1],eyelid(.758,True,e)[1]-eyelid(.758,True)[1],smooth((v-.45)/.55))
+            if warm:
+                fade=smooth((v-.55)/.45)
+                a-=1.82*fade
+                b+=2.06*fade
+                dx*=1.-.30*fade
             if e=='relaxed':
                 offset=mix(y-eyelid(u,False)[1],6.12,smooth((v-.35)/.52))
             return a,b+offset,dx,dy,2.18
@@ -332,18 +371,28 @@ def eyes(state=''):
               (.542,5.64,-6.99,1.12,1.39),(.285,4.4,-4.37,.79,.99),(.909,9.4,-.81,1.08,1.45)]):
             def flick(u):
                 x,y,_,w,z=upper(root)
+                reach=length
                 if shut:
                     rise2=-4.3 if j<=1 else -.65
                     bend2=1.6 if j<=1 else .5
                     y+=.31
+                    if warm and j<=1:
+                        rise2=-.55 if j==0 else -.14
+                        bend2=2.21 if j==0 else 1.1
+                        reach*=.90
                 else:
                     rise2=rise
                     bend2=bend
+                    if warm:
+                        # Follow the round of the lid before the short lash tip.
+                        rise2+=2.21 if j in (0,1,6) else .51
+                        bend2*=.83
+                        reach*=.87
                     if e=='relaxed':
                         rise2=-3.98 if j==0 else rise*.65
                         bend2=.64
                 ww=.033+width*(1-u**(1.72 if j==0 and not shut else 1.))**1.12*(.84 if shut else 1)
-                return x+length*u,y+rise2*u+bend2*sin(pi*u),-ww*rise2/max(8.,length)*.52,ww,z+.31
+                return x+reach*u,y+rise2*u+bend2*sin(pi*u),-ww*rise2/max(8.,reach)*.52,ww,z+.31
             stroke('Silk lash.%s.%02d'%(side,j),'Lash',s,flick,11 if j<2 else 7,4,.4,line=.11)
         for j,r in enumerate([.232,.29,.39,.47,.535,.596,.66,.69,.74,.78,.819,.878,.926]):
             x0,y0=eyelid(r,False,e)
@@ -424,6 +473,9 @@ def mouth(skin,state=''):
             a,b=unitcircle(j,24)
             x=sin(angle)*b*r*(1.11 if state=='worried' else .962)
             y=center-ry*cos(angle)+.32*ga(x/3.)*max(a,0.)*sin(angle)
+            if state=='openSmile':
+                x*=1.09
+                y-=.215*ry*(1.+cos(angle))*sin(angle)**2
             z=min(124.5,surf(x,y)-8.4)+sin(angle)*a*5.15
             row.append(m.v((x,y,z),(j/24,i/15),.65+.34*smooth((i-1)/6)))
         if i>1:m.span(prev,row)
@@ -433,7 +485,7 @@ def mouth(skin,state=''):
 
 def articulate(m,state):
     # The lower lip follows the jaw. The upper teeth and the nose stay fixed.
-    angle={'scream':.12,'openSmile':.062,'aa':.023,'oh':.018,'delight':.031,
+    angle={'scream':.12,'openSmile':.043,'aa':.023,'oh':.018,'delight':.031,
            'surprised':.016,'ee':.009,'happy':.008}.get(state,0.)
     if angle and m.name in ('Face','Mouth','Tongue'):
         x,y,z=m.p.T
@@ -469,18 +521,29 @@ def frame(state=''):
         articulate(m,state)
     return PARTS[start:]
 
+def lid_contact(rest,pose):
+    """Move both sides of the hidden lid seam in depth together.
+
+    The open socket slopes in opposite directions above and below the pupil.
+    Sampling those slopes independently would pull the two rims apart in Z
+    under an additive blink, burying the crease under the upper lid.
+    """
+    for side in (-1,1):
+        loops=np.asarray(rest.topology['eye',side])
+        half=loops.shape[1]//2
+        for k,row in enumerate(loops[5:],5):
+            upper,lower=row[1:half],row[:half:-1]
+            dz=pose.p[lower,2]-rest.p[lower,2]
+            pose.p[upper,2]=mix(pose.p[upper,2],rest.p[upper,2]+dz,smooth((k-4)/4))
+
 def sculpt(keys=KEYS):
     global _flow
     _flow=None
-    # Register the chart once at its original landmarks. A change to the
-    # resting lip must not diffuse into the jaw or into unrelated targets.
-    start=len(PARTS)
-    guide=make_face(None)
-    del PARTS[start:]
     base=frame()
-    base[0].uv=np.asarray(guide.uv)
     for state in keys:
         branch=frame(state)
+        if state in CHEEKS and not closed(state):
+            lid_contact(base[0],branch[0])
         del PARTS[-len(branch):]
         assert len(base)==len(branch)
         for m,target in zip(base,branch):

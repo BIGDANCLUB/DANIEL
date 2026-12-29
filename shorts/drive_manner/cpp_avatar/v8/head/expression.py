@@ -27,10 +27,10 @@ MOUTH={
  'relaxed':(16.2,328.95,328.03,329.14,.67,0.,0.),
  'scream':(23.6,322,310.6,340.7,.53,5.25,.39),
  'worried':(22.25,328.35,320.38,332.43,.49,0.,.97),
- 'openSmile':(24.3,318.3,318.3,334.25,.70,2.75,.73),
- 'closedSmile':(20.5,318.9,324.95,326.36,.78,0.,0.),
+ 'openSmile':(24.35,321.25,319.05,333.25,.79,2.34,.83),
+ 'closedSmile':(20.5,318.9,324.38,325.68,.44,0.,0.),
  'grin':(25,319.8,322.3,330.2,.79,5.1,.12),
- 'smile':(SMILE_WIDTH,SMILE_CORNER,324.67,326.08,.79,0.,0.),
+ 'smile':(SMILE_WIDTH,SMILE_CORNER,323.79,325.03,.44,0.,0.),
  'delight':(24.,317.9,321.2,337.6,.72,2.75,.65),
  'notice':(11.2,325.,322.3,328.8,.54,.0,.35),
  'press':(13.,325.5,324.91,325.73,.47,0.,0.),
@@ -43,12 +43,18 @@ def lip(u,top,state=''):
     t=2*u-1
     f=max(0,1-t*t)
     bow=0
-    if state not in MOUTH or state=='relaxed':bow=(.28*ga(t/.19)-.36*ga((abs(t)-.37)/.29))*f
+    if state is None or state=='relaxed':
+        bow=(.28*ga(t/.19)-.36*ga((abs(t)-.37)/.29))*f
+    elif state not in MOUTH:
+        bow=(.14*ga(t/.27)-.11*ga((t*t-.19)/.22))*f
+    if state=='openSmile':
+        return w*t,mix(corner,a if top else b,f**(.68 if top else p))
     if state in ('smile','closedSmile'):
         # The midline is soft through the centre. Let the lift gather at the ends.
-        bow=(.26*ga(t/.18)-.16*ga((abs(t)-.32)/.22))*f
-        curve=t*t*(.68+.32*t*t)
-        return w*t,mix(a if top else b,corner,curve)+bow
+        bow=.27*ga(t/.20)*f
+        curve=t*t*(.50+.50*t*t)
+        width=.5*(b-a)*f**p*(.82+1.86*t**6)
+        return w*t,mix(.5*(a+b),corner,curve)+bow+(-width if top else width)
     if state=='worried':
         if top:
             y=a-.82*ga((abs(t)-.61)/.31)+.48*ga(t/.48)
@@ -77,6 +83,7 @@ def state_of(state,s):
         return 'blink' if (s==1)==(state=='blinkLeft') else ''
     return state
 def closed(state):return state in ('blink','closedSmile','smilingEyes','delight')
+SMILE_ARCH={'closedSmile':6.3,'smilingEyes':5.7,'delight':7.05}
 def eyelid(u,top,state='',s=1,*,rim_only=False):
     state=state_of(state,s)
     u=sat(u)
@@ -88,8 +95,7 @@ def eyelid(u,top,state='',s=1,*,rim_only=False):
         if state=='blink':
             y=247.1-3.48*u+7.15*wave
         else:
-            arch={'closedSmile':6.3,'smilingEyes':5.7,'delight':7.05}[state]
-            y=246.1+.45*u-arch*wave
+            y=246.1+.45*u-SMILE_ARCH[state]*wave
         return x,y+(-.046 if top else .046)*h
     if SOFT:
         a-=1.17*h
@@ -98,11 +104,11 @@ def eyelid(u,top,state='',s=1,*,rim_only=False):
         a,b=lowered(u)
         a-=.72*SOFT*h
     elif state in CHEEKS:
-        # The visible upper lash and crease stay in place. Match the hidden
-        # contact edge under the lash to the lower lid's displacement so a
-        # full additive blink still closes without crossing the two rims.
-        lift=CHEEKS[state]*(.00128/S)*wave**1.85
-        if rim_only:a-=lift
+        # Ease the upper lash up slightly towards the inner eye. Match the
+        # hidden contact edge under it to the rising lower lid so a full
+        # additive blink still closes without crossing the two rims.
+        lift=CHEEKS[state]*(.00140/S)*wave**2.5
+        a-=lift if rim_only else .76*wave*ga((u-.32)/.26)
         b-=lift
     elif state=='grin':
         a+=.72*(1.75*h-1.)
@@ -130,7 +136,7 @@ BROW={
  'blink':(4,4,2),'surprised':(-12,-10,-7),'angry':(22,6,-5),'worried':(-26,-3,6),
  'sad':(-20,5,13),'notice':(-6,-6,-2),'scream':(-16,-9,-3),
  'relaxed':(7,12,6),'smilingEyes':(-2.6,-.4,2.1),'happy':(-5,-2.9,1.2),'openSmile':(-5.5,-3.3,1.),
- 'closedSmile':(-3.6,-1.6,1.9),'grin':(1,-4,1),'delight':(-5.3,-3.8,.95),'smile':(-4.9,-2.1,1.2)}
+ 'closedSmile':(-4.4,-1.6,2.5),'grin':(1,-4,1),'delight':(-5.3,-3.8,.95),'smile':(-7.4,-3.15,2.45)}
 def eyebrow(u,state,s):
     state=state_of(state,s)
     a,b,c=BROW.get(state,(-1.95,-.28,.77))
@@ -139,4 +145,7 @@ def eyebrow(u,state,s):
     x=20+77*u
     y=209-10.1*sin(pi*u)**.74-2*u+dy
     w=3.97*(sin(pi*u)**.91)*(.67+.54*u)+.024
+    if state in CHEEKS:
+        x-=1.2*(1.-u)
+        w*=.9+.1*u
     return x,y,w

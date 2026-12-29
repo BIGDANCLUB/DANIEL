@@ -2,8 +2,8 @@
 from mesh import *
 import face,hair,detail,export,atlas
 from collections import Counter
-from itertools import combinations
-from expression import KEYS,VOWELS,LOOK
+from itertools import combinations,product
+from expression import KEYS,VOWELS,LOOK,BLINK
 import json
 
 def morph(m,values):
@@ -74,35 +74,39 @@ def behind_surface(probes,faces):
             margin=min(margin,float(np.min((b[:,2]*u+c[:,2]*v-d[:,2])[inside])))
     return margin
 
+def spoken_smiles():
+    for key,s,v in product(VOWELS,(.25,.5,.75,1.),(.25,.5,.75,1.)):
+        yield {'smile':s,key:v}
+
 def inside(skin):
     tri,_=export.flatten([skin])
     # The first eleven rings extend to the lip. The final two turn towards the lining.
     ids=np.ravel(skin.topology['mouth',1][:12])
     test=tri[np.isin(tri,ids).all(1)]
     worst=1.e6
-    for k in ['neutral',*face.MOUTH]:
-        pose={} if k=='neutral' else {k:1.}
+    poses=[{},*({k:1.} for k in face.MOUTH),*spoken_smiles()]
+    for pose in poses:
         q=morph(skin,pose)[test]
         for mat in ('Teeth','Tongue'):
             points=np.concatenate([morph(m,pose) for m in PARTS if m.mat==mat])
             gap=behind_surface(points,q)
             worst=min(worst,gap)
-            if gap<0:print('Protrusion',k,mat,gap)
+            assert gap>0,(pose,mat,gap)
         lip=morph(skin,pose)[skin.topology['mouth',1][-1]]
         pouch=morph(next(m for m in PARTS if m.name=='Mouth'),pose)
         assert np.allclose(lip,pouch[:len(lip)])
         sections=pouch[:-1].reshape(7,len(lip),3)
         # The lining recedes at each station and stays open inside even when
         # the lip aperture is very narrow. This also holds for linear blends.
-        assert np.diff(sections[:,:,2],axis=0).max()<0,k
+        assert np.diff(sections[:,:,2],axis=0).max()<0,pose
         n=len(lip)//2
-        assert (sections[:,1:n,1]<sections[:,:n:-1,1]).all(),k
+        assert (sections[:,1:n,1]<sections[:,:n:-1,1]).all(),pose
     return worst
 
-def section(m,x):
+def section(m,x,key=None):
     """Minimum and maximum y of the stroke at a given frontal x coordinate."""
     edges=np.array([e for f in m.f for e in zip(f,f[1:]+f[:1])])
-    a,b=m.p[edges].transpose(1,0,2)
+    a,b=m.shapes.get(key,m.p)[edges].transpose(1,0,2)
     active=((a[:,0]-x)*(b[:,0]-x)<=0.)&(a[:,0]!=b[:,0])
     a,b=a[active],b[active]
     y=a[:,1]+(x-a[:,0])*(b[:,1]-a[:,1])/(b[:,0]-a[:,0])
@@ -120,6 +124,56 @@ def eye_clearance():
     return dict(opening_at_pupil_px=round(height,3),iris_width_px=round(float(width),3),
                 primary_highlight_fraction=round(float(shine/width),3))
 
+def smile_metrics(skin):
+    """Measure final control points in millimetres, including the jaw transform."""
+    mm=1000*S
+    parts={m.name:m for m in PARTS}
+    lip=skin.topology['mouth',1][11]
+    corners=lip[::len(lip)//2]
+    rest=skin.p[corners]
+    smile=skin.shapes['smile'][corners]
+    width=np.ptp(smile[:,0])/np.ptp(rest[:,0])
+    rise=(rest[:,1]-smile[:,1])*mm
+    rest_rise=(face.GUIDE[1]-rest[:,1])*mm
+    assert abs(width-1.12)<.002 and np.allclose(rise,2.2,atol=.01)
+    assert np.allclose(rest_rise,.6,atol=.01)
+    lower=parts['Lower.L']
+    upper=parts['Upper.L']
+    def lift(m,i):
+        return (section(m,face.PUPIL_X)[i]-section(m,face.PUPIL_X,'smile')[i])*mm
+    assert 1<=lift(lower,0)<=1.5 and lift(upper,1)>=0
+    for name in ('Iris','Dew','Spark'):
+        for side in ('L','R'):
+            assert 'smile' not in parts[name+'.'+side].shapes
+
+    # Test the front ridge of each four-sided eyelid crease. At full blink
+    # the line can disappear behind the skin even when the seam closes.
+    tri,_=export.flatten([skin])
+    clearance=1.e6
+    for side,label in [(-1,'R'),(1,'L')]:
+        rings=skin.topology['eye',side]
+        region=tri[np.isin(tri,np.ravel(rings[:12])).all(1)]
+        lid=rings[11]
+        n=len(lid)//2
+        for s,b in product((.25,.5,.75,1.),(0.,.5,.8,.9,.95,1.)):
+            pose={'smile':s,'blink':b}
+            p=morph(skin,pose)
+            if b==1.:
+                a=p[lid[1:n]]
+                c=p[lid[:n:-1]]
+                assert np.linalg.norm(c-a,axis=1).max()*mm<.08
+            patch=p[region]
+            ridge=morph(parts['Fold.'+label],pose)[1:-2:4]
+            for point in ridge:
+                clearance=min(clearance,-behind_surface(point[None],patch)*mm)
+    assert clearance>0,clearance
+    return dict(rest_corner_lift_mm=round(float(rest_rise.mean()),3),
+                width_change_percent=round(float(100*(width-1)),2),
+                corner_lift_mm=round(float(rise.mean()),3),
+                lower_lid_lift_mm=round(lift(lower,0),3),
+                upper_lash_lift_mm=round(lift(upper,1),3),
+                fold_clearance_mm=round(clearance,3))
+
 def verify():
     reset()
     skin=face.sculpt()
@@ -132,6 +186,11 @@ def verify():
     trials=[{}]+[{k:f} for k in KEYS for f in (.25,.5,.75,1.)]
     trials.extend([{k:.85,'blink':v} for k in VOWELS+LOOK for v in (.4,.85,1.)])
     trials.extend([{k:1.-v,k2:v} for k,k2 in combinations(KEYS,2) for v in (.08,.20,.35,.50,.65,.8,.92)])
+    # Independent weights, including smile = vowel = blink = 1.
+    smiles=[{'smile':s} for s in (.25,.5,.75,1.)]
+    closures=[{k:v} for k,v in product(BLINK,(.35,.70,.9,1.))]
+    trials.extend(spoken_smiles())
+    trials.extend(pose|blink for pose,blink in product([*smiles,*spoken_smiles()],closures))
     for values in trials:
         try:winding(skin,morph(skin,values))
         except AssertionError as e:raise AssertionError((values,e)) from e
@@ -142,6 +201,7 @@ def verify():
     assert 3<=min(offsets) and max(offsets)<=12
     assert worst>=0
     record=dict(poses=len(trials),loops_per_aperture=13,oral_minimum_px=round(worst,3),eye=eye_clearance(),
+                smile=smile_metrics(skin),spoken_smiles=len(list(spoken_smiles())),
                 fringe_depth_mm=[round(min(offsets),3),round(max(offsets),3)],
                 centre_gap_px={k:round(float(np.ptp(p[np.asarray(skin.topology['mouth',1][11])[[19,57]],1])),3)
                                 for k,p in skin.shapes.items() if k in face.MOUTH})

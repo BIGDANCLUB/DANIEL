@@ -102,7 +102,7 @@ def cuts():
     b += [
         # 12/28 ユーザー指定「冒頭の画面、マックの話題だと分かるような背景か演出に」：
         # ①0秒目は、青空のマクドナルドの看板を画面いっぱい（黄色いMと McDonald's の板）＋題名 ②つぎに、ロゴの赤の背景に当時の告知の絵・ロゴ・無料券
-        K(KSIGN2, [], None, "マクドナルドの[[60秒サービス]]", [(0, "short_start_chirin", -6)], {"big", "zoom", "flash"}, 1.5, capy=935,
+        K(KSIGN2, [], None, "[[2013年1月]] マクドナルドの60秒サービス", [(0, "short_start_chirin", -6)], {"big", "zoom", "flash"}, 1.7, capy=940, place="2013年1月・日本",   # 12/28 ユーザー指定：いつの話かが分かるように
           sprites=[dict(img=BURGER if k % 2 else POTATO, x=-220 - 380 * k, y=250 + (k % 2) * 330, w=230, mo="fly", vx=1150, wob=10, amp=10, ph=k * 0.3, front=False) for k in range(5)]),
         K(KRED, [(KY, EXC, 180), (MS, WAVE, 1740)], 0, "60秒で出なかったら\nバーガーが[[無料]]！", [(0, "shine_kira_01", -8), (0.15, "pikon", -10)], {"flash"}, 2.7, pic=WEBP, photo=True, memo=True,
           sprites=[dict(img=TICKETP, x=x_, y=y_, w=250, mo="pop", t0=0.45 + 0.16 * k, amp=10, wob=10, ph=k * 0.3, ang=a_, front=True) for k, (x_, y_, a_) in enumerate(((190, 330, -12), (1740, 310, 10), (470, 800, -6)))]

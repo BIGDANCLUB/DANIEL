@@ -1,5 +1,7 @@
 """Folded roof lenses, dual horns, front fascia, mirrors and rear combination lamps."""
-from body import *
+from math import (cos, pi, sin, sqrt)
+from body import (SIDES, face, flank, fw, leading, rear, trailing, width)
+from geometry import (axes, bezel, car, disc, front, grid, loft, mirrored, mix, offset, panel, part, pipe, rr, seq, slab, spun, steps, strips, top, tube)
 
 def node(role,k,p,banks=(),parent='World'):
     # Positions of scattering sprites are stored relative to the light pivot.

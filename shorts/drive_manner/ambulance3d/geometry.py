@@ -1,5 +1,5 @@
 """Small parametric modelling tools. Design space is Three XYZ, Blender is X,-Z,Y."""
-from math import cos, sin, pi, atan2, sqrt, hypot, copysign, radians, ceil
+from math import cos, sin, pi, radians
 from collections import defaultdict
 from mathutils import Vector
 import bpy

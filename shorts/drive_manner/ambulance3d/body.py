@@ -1,5 +1,6 @@
 """Continuous high-roof shell, cut-out windows, moving skins and running boards."""
-from geometry import *
+from math import (cos, pi, sin, sqrt)
+from geometry import (bezel, box, car, disc, grid, interp, label, loft, mirrored, mix, offset, part, pipe, rr, seq, side, slab, steps, strips, top, tube)
 
 AXLES=(-1.49,1.68)
 RADIUS=.345

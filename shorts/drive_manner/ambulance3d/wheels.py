@@ -1,5 +1,7 @@
 """Commercial van tyres, vented six-lug rims and the four X-axis pivots."""
-from body import *
+from math import (cos, pi, sin)
+from body import (AXLES, RADIUS, SIDES, TRACK)
+from geometry import (car, disc, loft, offset, part, pipe, rr, side, slab, spun, tube)
 
 def wheel(s,k,axle):
     p=(s*TRACK,RADIUS,axle)

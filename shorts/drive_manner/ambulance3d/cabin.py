@@ -1,5 +1,7 @@
 """Right-hand-drive cab, occupant coordinates, door cards and a closed ambulance bay."""
-from body import *
+from math import (cos, pi, sin)
+from body import (AXLES, PIVOT, RADIUS, SIDES, TRACK, flank, rear)
+from geometry import (axes, box, car, disc, front, part, pipe, rr, seq, side, slab, top, tube)
 
 SX=.454
 SEAT_Y=.981

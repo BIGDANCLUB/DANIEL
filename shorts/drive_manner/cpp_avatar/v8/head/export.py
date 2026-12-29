@@ -2,6 +2,7 @@
 from mesh import *
 import json,struct,collections
 from paint import BASE
+import atlas
 
 def skeleton():
     with (HERE/'../../out/minase_v7.vrm').open('rb') as f:
@@ -26,7 +27,20 @@ def weights(m):
     ws=[]
     for x,y,z in world(m.p):
         if m.bone=='fall':
-            a=[('head',1.51),('HairNape',1.412),('HairMid',1.26),('HairEnds',1.123),('HairTip',1.016)]
+            # Keep the roots attached to the rotating head. Neighbouring transitions overlap
+            # so there is no crease at an individual pivot in the long hair.
+            split=[1.,smooth((1.477-y)/.191),smooth((1.379-y)/.175),
+                   smooth((1.258-y)/.166),smooth((1.130-y)/.144),0.]
+            names=('head','HairNape','HairMid','HairEnds','HairTip')
+            ws.append([(BI[b],split[i]-split[i+1]) for i,b in enumerate(names) if split[i]>split[i+1]])
+            continue
+        elif m.bone.endswith('Pendant'):
+            # v7's pivot is higher than the attachment on the new earlobe.
+            pivot=POS[BI[m.bone],1]
+            attach=Y0-301.4*S
+            share=sat((attach-y)/max(.0001,pivot-y))
+            ws.append([(BI['head'],1-share),(BI[m.bone],share)])
+            continue
         elif m.bone=='neck':
             a=[('head',1.451),('neck',1.385),('upperChest',1.326)]
         else:
@@ -71,14 +85,37 @@ def flatten(group):
         start+=len(m.p)
     return np.array(tri),np.array(sorted(lines))
 
+def softened(name,P,tri):
+    n=normals(P,tri)
+    if name=='Face':
+        x,y,z=((P-[0,Y0,0])/(S,-S,S)).T
+        # The key light should read the continuous cheek plane through the jaw transition.
+        radius=np.column_stack([x*.85,(217-y)*.42,z+23])
+        radius/=np.maximum(np.linalg.norm(radius,axis=1,keepdims=True),1.e-10)
+        t=np.clip((z-10)/78,0.,1.)*np.clip((y-241)/50,0.,1.)
+        t*=.22+.48*np.clip((y-290)/58,0.,1.)
+        t*=np.clip((n[:,2]+.02)*5.,0,1)
+        n=n+(radius-n)*t[:,None]
+    if name in ('Lengths','Fringe'):
+        # Subdue glints on the silhouette of individual locks.
+        npass=1
+        for _ in range(npass):
+            sm=np.zeros_like(n)
+            a,b,c=tri.T
+            for i,j in [(a,b),(b,c),(c,a)]:
+                np.add.at(sm,i,n[j])
+                np.add.at(sm,j,n[i])
+            n+=.013*sm
+    return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1.e-12)
 def batch(m):
     if m.mat=='FaceSkin':
         return 'Face' if m.name=='Face' else 'Neck' if m.name=='Neck' else 'Ears'
     if m.mat=='Hair':
         return 'Lengths' if m.bone=='fall' else 'Fringe'
     return m.mat
-def glb(images):
+def glb(images,preview=False):
     finish()
+    atlas.layout()
     data=bytearray()
     d={'asset':{'version':'2.0','generator':'Minase v8 / head'},'scene':0,
        'scenes':[{'nodes':[0]}],'nodes':list(BONES),'skins':[],'meshes':[],'materials':[],
@@ -119,13 +156,15 @@ def glb(images):
         W=np.zeros((len(ws),4))
         for i,row in enumerate(ws):
             for k,(j,w) in enumerate(row):J[i,k],W[i,k]=j,w
-        tri,ln=flatten(group)
+        tri,_=flatten(group)
+        remap,uv,draw,ln=atlas.indexed(group)
         lines[name]=ln.tolist()
-        N=normals(P,tri)
-        attrs=dict(POSITION=acc(P,bounds=True),TEXCOORD_0=acc(uv),NORMAL=acc(N),
-                   COLOR_0=acc(np.rint(255*np.column_stack([col,np.ones(len(P))])),5121,norm=True),
+        N=softened(name,P,tri)
+        col,J,W=col[remap],J[remap],W[remap]
+        attrs=dict(POSITION=acc(P[remap],bounds=True),TEXCOORD_0=acc(uv),NORMAL=acc(N[remap]),
+                   COLOR_0=acc(np.rint(255*np.column_stack([col,np.ones(len(col))])),5121,norm=True),
                    JOINTS_0=acc(J,5123),WEIGHTS_0=acc(W))
-        prim=dict(attributes=attrs,indices=acc(tri.reshape(-1),5123),material=mats[group[0].mat])
+        prim=dict(attributes=attrs,indices=acc(draw.reshape(-1),5123),material=mats[group[0].mat])
         mesh=dict(name=name,primitives=[prim])
         names=list(dict.fromkeys(k for m in group for k in m.shapes))
         if names:
@@ -133,15 +172,18 @@ def glb(images):
             prim['targets']=[]
             for k in names:
                 delta=world(np.concatenate([m.shapes.get(k,m.p) for m in group]))-P
-                prim['targets'].append({'POSITION':acc(delta,bounds=True)})
+                t={'POSITION':acc(delta[remap],bounds=True)}
+                if name in ('Face','Tongue','Teeth'):
+                    t['NORMAL']=acc((softened(name,P+delta,tri)-N)[remap])
+                prim['targets'].append(t)
         i=append('meshes',mesh)
         d['scenes'][0]['nodes'].append(append('nodes',dict(mesh=i,skin=0,name=name)))
     d['buffers']=[dict(byteLength=len(data))]
     js=json.dumps(d,separators=(',',':'),allow_nan=False).encode()
     js+=b' '*(-len(js)%4)
-    dest=HERE/'head.glb'
+    dest=OUT/'.preview.glb' if preview else HERE/'head.glb'
     tmp=HERE/'.head.glb'
     tmp.write_bytes(struct.pack('<4s4I4s',b'glTF',2,28+len(js)+len(data),len(js),0x4e4f534a,js[:4])+js[4:]+struct.pack('<I4s',len(data),b'BIN\x00')+data)
     tmp.replace(dest)
-    (OUT/'.edges.json').write_text(json.dumps(lines,separators=(',',':')))
+    (OUT/('.preview.json' if preview else '.edges.json')).write_text(json.dumps(lines,separators=(',',':')))
     print('GLB %.2f MB'%(dest.stat().st_size/1e6))

@@ -10,6 +10,9 @@ export function dress(root,spec,take,mode){
  root.traverse(o=>{if(o.isBone)o.quaternion.identity();o.morphTargetInfluences?.fill(0)})
  const hips=b('hips').position.clone()
  const chair=mode==='chair',drive=mode==='drive'
+ if(mode==='spoon'){
+  for(const [n,values] of take.spoon)if(values.length===4)b(n)?.quaternion.fromArray(values)
+ }
  if(drive){
   for(const [n,values] of take.tracks){
    if(/(Leg|Foot)$/.test(n))b(n).quaternion.fromArray(values,values.length===4?0:144)
@@ -24,7 +27,7 @@ export function dress(root,spec,take,mode){
    b(side+'UpperLeg').rotation.x=-Math.PI/2;b(side+'LowerLeg').rotation.x=Math.PI/2
    b(side+'UpperArm').rotation.z=-s*1.27
    b(side+'LowerArm').rotation.y=-s*1.08
-   applyShape(b,side,'soft')
+   applyShape(b,side,'open','soft',1,.33)
   }else if(mode==='raise'){
    b(side+'Shoulder').rotation.z=s*(s>0?.32:.045)
    b(side+'UpperArm').rotation.z=s*(s>0?.91:-1.16)
@@ -39,11 +42,13 @@ export function dress(root,spec,take,mode){
    b(side+'LowerArm').rotation.set(0,-s*.08,s*8.25*rad)
    b(side+'Hand').rotation.set(s*.08,0,-s*5*rad)
    applyShape(b,side,'cover','soft',.1)
+   const q=['Metacarpal','Proximal','Distal'].map(j=>b(side+'Thumb'+j))
+   q[0].rotation.set(.18,s*.031,-s*.052);q[1].rotation.set(0,s*.08,s*.033);q[2].rotation.set(0,s*.01,0)
   }else if(['open','soft','fist','wave','cover','point','peace'].includes(mode))applyShape(b,side,mode)
  }
  root.traverse(o=>{
   for(const [k,i] of Object.entries(o.morphTargetDictionary??{})){
-   o.morphTargetInfluences[i]=Number(k==='seatDrape'&&(chair||drive)||k==='wheelGrip'&&drive)
+   o.morphTargetInfluences[i]=Number(k==='seatDrape'&&(chair||drive)||k==='wheelGrip'&&drive||k==='spoonHold'&&mode==='spoon')
   }
  })
  root.updateMatrixWorld(true)

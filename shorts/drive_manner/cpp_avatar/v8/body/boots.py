@@ -1,4 +1,5 @@
 from mesh import *
+from bootwork import finish_boot
 
 def power(c,k):
     return (1 if c>=0 else -1)*abs(c)**k
@@ -12,8 +13,16 @@ def boot(side):
         z=(front+back)*.5+(front-back)*.5*power(c,stiffness)
         heel=sstep(54,-16,z)
         h=y+rise*heel
+        if rx<32 and y>70:
+            h+=2.8*sin(2*a+.06*y)*exp(-((y-109)/19)**2)
+            fold=exp(-((y-111)/18)**2)*sin(.33*(y-110)+2.8*sin(a)+.4*cos(3*a))
+            rx+=fold*1.12
+            z+=fold*1.65*max(0,c)
         x=97+power(s,stiffness)*rx*(1-.23*heel*sstep(120,34,y))+sstep(26,130,z)*4
         return np.array([x,h,z])
+    def wgt(p):
+        if p[1]<50:return blendw(foot,foot+1,sstep(64,120,p[2])*.82)
+        return blendw(foot-1,foot,sstep(168,91,p[1]))
     def section(name,mat,prof,n=32,fade=False):
         part=Part(label+' / '+name,mat,'Boots',.64,tile=name)
         rows=[]
@@ -22,8 +31,7 @@ def boot(side):
             for i in range(n):
                 a=tau*i/n
                 p=pt(a,*args)
-                w=blendw(foot-1,foot,1-.86*sstep(116,188,p[1])*sstep(-36,42,j*4))
-                if p[1]<50:w=blendw(foot,foot+1,sstep(64,120,p[2])*.82)
+                w=wgt(p)
                 row.append(part.v(p,w,(.63 if fade and j>4 else .95)-.15*exp(-((p[1]-100)/9)**2)))
             rows.append(row)
         part.grid(rows)
@@ -47,8 +55,10 @@ def boot(side):
     tip,tips=section('Heel lift','Sole',[(0,22.7,-10,-51,0,.49),(1,23.5,-9,-51,0,.49),
         (4.5,23.5,-9,-51.6,0,.49),(5,23,-9.4,-51,0,.49)],20)
     for obj,row in [(sole,soleRows[0]),(tip,tips[0])]:
-        a=obj.v(np.mean([obj.p[i] for i in row],0),foot,.6)
-        for j,k in enumerate(row):
-            obj.face([a,row[(j+1)%len(row)],k])
+        obj.uv=[[(u,.68+.32*v) for u,v in uv] for uv in obj.uv]
+        for j in range(len(row)//2):
+            f=list(dict.fromkeys([row[j],row[-j],row[-j-1],row[j+1]]))
+            obj.face(f,[((obj.p[k][0]-50)/100,(obj.p[k][2]+60)/310) for k in f])
+    finish_boot(label,upper,rows,cuff,welt,wgt)
     if side:
         for part in parts[start:]:part.reflect()

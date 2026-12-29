@@ -82,12 +82,19 @@ class Part:
         for r in range(m):
             a,b=(vs[r],vs[r+1]) if vs is not None else (r/m,(r+1)/m)
             self.bridge(rows[r],rows[(r+1)%len(rows)],a,b,flip,ring)
+    def compact(self):
+        remap={v:i for i,v in enumerate(sorted(set(v for f in self.f for v in f)))}
+        for k in ('p','ao','tint','w'):
+            v=getattr(self,k)
+            setattr(self,k,[v[i] for i in remap])
+        self.f=[[remap[i] for i in f] for f in self.f]
+        for k,d in self.morph.items():self.morph[k]={remap[i]:v for i,v in d.items() if i in remap}
     def reflect(self):
         for p in self.p:p[0]*=-1
         for m in self.morph.values():
             for d in m.values():d[0]*=-1
-        self.f=[f[::-1] for f in self.f]
-        self.uv=[f[::-1] for f in self.uv]
+        self.f=[f[:1]+f[:0:-1] for f in self.f]
+        self.uv=[f[:1]+f[:0:-1] for f in self.uv]
     def faces(self):
         return np.array([(f[0],f[j],f[j+1]) for f in self.f for j in range(1,len(f)-1)],dtype=np.int32)
     def normal(self,p):
@@ -96,7 +103,12 @@ class Part:
         a,b,c=p[tri].transpose(1,0,2)
         fn=np.cross(b-a,c-a)
         fn/=np.maximum(np.linalg.norm(fn,axis=1,keepdims=True),1e-12)
-        for i in range(3):np.add.at(n,tri[:,i],fn)
+        for i in range(3):
+            src=p[tri[:,i]]
+            r=p[tri[:,(i+1)%3]]-src
+            t=p[tri[:,(i+2)%3]]-src
+            theta=np.arctan2(np.linalg.norm(np.cross(r,t),axis=1),(r*t).sum(1))
+            np.add.at(n,tri[:,i],theta[:,None]*fn)
         return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)
 def pipe(name,mat,path,radius,w,n=8,closed=False,ref=(0,0,1),group=None,line=.4,tile=None):
     part=Part(name,mat,group,line,tile)

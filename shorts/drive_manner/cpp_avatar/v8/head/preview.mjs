@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {load,stage,finish} from '../look/studio.mjs'
 
-export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', look=true}) {
+export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', look=true, preview=false}) {
  const r = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
  r.setSize(size*ss,size*ss)
  r.shadowMap.enabled = shadow && !wire
@@ -14,13 +14,17 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
  key.shadow.camera.updateProjectionMatrix()
  key.shadow.normalBias=.0012
  key.shadow.bias=-.00007
- const {S,info} = await load(r,'/cpp_avatar/v8/head/head.glb',look&&!wire)
+ const {S,info} = await load(r,'/cpp_avatar/v8/head/'+(preview?'out/.preview.glb':'head.glb'),look&&!wire)
  if(info.miss?.length)console.log('missing',JSON.stringify(info.miss))
  scene.add(S)
- if(body)scene.add((await load(r,'/cpp_avatar/v8/body/body.glb',look)).S)
+ const sources=[S]
+ if(body){
+  sources.push((await load(r,'/cpp_avatar/v8/body/body.glb',look)).S)
+  scene.add(sources.at(-1))
+ }
  if(hide)S.traverse(o=>{if(o.isMesh&&new RegExp(hide).test(o.name))o.visible=false})
  if(wire) {
-  const edges=await (await fetch('/cpp_avatar/v8/head/out/.edges.json')).json(), parts=[]
+  const edges=await (await fetch('/cpp_avatar/v8/head/out/'+(preview?'.preview.json':'.edges.json'))).json(), parts=[]
   S.traverse(o=>{if(o.isMesh)parts.push(o)})
   for(const o of parts){
    o.material=new T.MeshStandardMaterial({color:0xeaf0ff,roughness:.96,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1.1,polygonOffsetUnits:1.1})
@@ -33,7 +37,13 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
  const pics={}
  for (let [name,opts] of Object.entries(views)){
   if(typeof opts==='number')opts={angle:opts}
-  const {angle=0,tilt=0,face={},x=0,z=0}=opts
+  const {angle=0,tilt=0,face={},x=0,z=0,pose={}}=opts
+  for (const model of sources){
+    model.traverse(o=>{
+      if(o.isBone) o.rotation.set(...(pose[o.name]??[0,0,0]))
+    })
+    model.updateMatrixWorld(true)
+  }
   S.traverse(o=>{
    if(!o.morphTargetDictionary)return
    o.morphTargetInfluences.fill(0)
@@ -47,6 +57,7 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
   const a=angle*Math.PI/180,b=tilt*Math.PI/180,c=new T.Vector3(x,1.657-((opts.at??at)-9)*.00068,z)
   camera.position.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(4).add(c)
   camera.lookAt(c)
+  if(opts.roll)camera.rotateZ(-T.MathUtils.degToRad(opts.roll))
   r.render(scene,camera)
   const canvas=finish(r.domElement,size,size,wire?0:glow)
   const blob=await canvas.convertToBlob({type:'image/jpeg',quality:.975})

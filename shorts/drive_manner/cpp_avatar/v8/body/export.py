@@ -12,6 +12,29 @@ def groups():
     g=defaultdict(list)
     for part in parts:g[(part.group,part.mat)].append(part)
     return g
+def tangent_vectors(pos,norm,uv,indices):
+    # Different UV islands have independent derivatives, including the reflected hand.
+    tri=np.array(indices).reshape(-1,3)
+    A,B,C=np.asarray(pos)[tri].transpose(1,0,2)
+    a,b,c=np.asarray(uv)[tri].transpose(1,0,2)
+    u,v=b-a,c-a
+    normal=np.asarray(norm)
+    d=u[:,0]*v[:,1]-v[:,0]*u[:,1]
+    fac=np.sign(d)[:,None]
+    t=np.zeros_like(normal)
+    r=t.copy()
+    du=((B-A)*v[:,1:2]-(C-A)*u[:,1:2])*fac
+    dv=((C-A)*u[:,:1]-(B-A)*v[:,:1])*fac
+    for i in range(3):
+        np.add.at(t,tri[:,i],du)
+        np.add.at(r,tri[:,i],dv)
+    t-=(t*normal).sum(1)[:,None]*normal
+    length=np.linalg.norm(t,axis=1)
+    for i in np.flatnonzero(length<1e-10):
+        t[i]=np.cross(normal[i],np.eye(3)[np.argmin(abs(normal[i]))])
+    t/=np.linalg.norm(t,axis=1)[:,None]
+    return np.c_[t,np.where((np.cross(normal,t)*r).sum(1)<0,-1,1)]
+
 def make_glb(out,tex=None):
     binary=bytearray()
     nodes=[dict(b) for b in bones]
@@ -55,9 +78,25 @@ def make_glb(out,tex=None):
         pos=[];norm=[];uv=[];col=[];weights=[];joints=[];indices=[]
         keys=sorted(set(k for p in ps for k in p.morph))
         targets={k:[] for k in keys}
+        normal_targets={k:[] for k in keys}
+        singles=[]
         for p in ps:
             P=np.array(p.p)*.001
             N=p.normal(P);C=channel(p)
+            delta={}
+            for k in keys:
+                morph=P.copy()
+                for v,d in p.morph.get(k,{}).items():morph[v]+=d*.001
+                delta[k]=p.normal(morph)-N
+                if p.tile=='arm' and k in ('wheelGrip','spoonHold'):
+                    from rig import posed,skinmat
+                    mode='drive' if k=='wheelGrip' else 'spoon'
+                    # Normals at a corrected joint need the inverse of the actual
+                    # blended rotation, not the normals of the inverse-warped mesh.
+                    ns=p.normal(posed(p,mode))
+                    recovered=np.linalg.solve(skinmat(p,mode)[:,:,:3],ns[:,:,None])[:,:,0]
+                    recovered/=np.linalg.norm(recovered,axis=1)[:,None]
+                    delta[k]=recovered-N-(delta['seatDrape'] if k=='wheelGrip' else 0)
             seen={}
             for f,uvs in zip(p.f,p.uv):
                 ii=[]
@@ -67,17 +106,23 @@ def make_glb(out,tex=None):
                         seen[k]=len(pos)
                         pos.append(P[v]);norm.append(N[v]);uv.append([u,1.-t]);col.append(C[v])
                         jw=p.w[v];joints.append(list(jw)+[0]*(4-len(jw)));weights.append(list(jw.values())+[0.]*(4-len(jw)))
-                        for m in keys:targets[m].append(p.morph.get(m,{}).get(v,(0,0,0)))
+                        for m in keys:
+                            targets[m].append(p.morph.get(m,{}).get(v,(0,0,0)))
+                            normal_targets[m].append(delta[m][v])
                     ii.append(seen[k])
+                if len(ii)==3:singles.append(len(indices)//3)
                 for j in range(1,len(ii)-1):indices.extend([ii[0],ii[j],ii[j+1]])
         attrs=dict(POSITION=data(pos,bounds=True),NORMAL=data(norm),TEXCOORD_0=data(uv),
             COLOR_0=data(np.rint(np.array(col)*255),'u1',norm=True),JOINTS_0=data(joints,'u1'),WEIGHTS_0=data(weights))
+        if 'normalTexture' in doc['materials'][mats[mat]]:
+            attrs['TANGENT']=data(tangent_vectors(pos,norm,uv,indices))
         prim={'attributes':attrs,'indices':data(np.array(indices).reshape(-1,1),'<u2',target=34963),'material':mats[mat]}
         name='Body / '+group+' / '+mat
-        mesh={'name':name,'primitives':[prim]}
+        mesh={'name':name,'primitives':[prim],'extras':{'singleTriangles':singles}}
         if keys:
-            prim['targets']=[{'POSITION':data(np.array(targets[k])*.001,bounds=True)} for k in keys]
-            mesh.update(weights=[0.]*len(keys),extras={'targetNames':keys})
+            prim['targets']=[{'POSITION':data(np.array(targets[k])*.001,bounds=True),'NORMAL':data(normal_targets[k])} for k in keys]
+            mesh['weights']=[0.]*len(keys)
+            mesh['extras']['targetNames']=keys
         doc['scenes'][0]['nodes'].append(len(nodes))
         nodes.append({'mesh':len(doc['meshes']),'skin':0,'name':name})
         doc['meshes'].append(mesh)

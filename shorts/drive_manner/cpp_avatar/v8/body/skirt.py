@@ -1,0 +1,157 @@
+"""Cut, close, press and drape a single flared skirt and its lining."""
+from mesh import *
+from functools import lru_cache
+N=14
+COLS=13
+# Height measured from the seam allowance just inside the waistband.
+SK=[(0,78,102,-41),(12,84,105,-46),(38,99,112,-63),(86,120,121,-84),(143,137,132,-101),
+    (230,157,148,-121),(400,197,178,-156),(580,239,209,-199),(672,261,224,-222)]
+# Waist to hem: top and underside (y,z) for the driver's seated pose.
+LAP=[(0,78,1062,102,1062,-41),(16,88,1049,111,1046,-51),
+     (45,105,1039,139,1017,-72),(91,124,1039,185,969,-92),
+     (130,138,1044,222,930,-94),(178,149,1046,270,889,-72),
+     (245,157,1047,333,876,-1),(335,165,1054,420,871,108),
+     (380,169,1057,463,871,155),(410,173,1052,491,871,190),
+     (447,178,1032,522,870,237),(490,186,993,545,869,282),
+     (544,198,943,569,858,316),(600,204,886,594,832,342),
+     (672,207,814,618,766,346)]
+
+@lru_cache(512)
+def cross_section(d):
+    return profile(SK,d),profile(LAP,d)
+
+def weight(d,a):
+    # Angular neighbours and the two levels of their pendulums (four weights at most).
+    w={};u=(a*8/tau)%8;i=int(u)
+    level=sstep(201,500,d)
+    for sector,t in [(i,1-u+i),((i+1)%8,u-i)]:
+        j=57+sector*2
+        if d<200:
+            s=sstep(10,149,d)
+            w[j]=s*t;w[0]=w.get(0,0)+(1-s)*t
+        else:
+            w[j]=(1-level)*t;w[j+1]=level*t
+    return w
+
+def location(k,t):
+    # The thread is pinched at the waist. Each valley fans out at a different rate.
+    b=tau*k/N
+    q=(.165+.049*sin(b*3+.91)+.021*cos(b*5))*(.615+.385*t)
+    # The pressed darts are closer at the waist and gather into uneven fans.
+    wind=.101*sin(b*3+3.5*t)+.102*cos(b*5-2.4*t)+.049*sin(2*b-2*t)
+    c=k+wind+lerp(-.124,.070,t)+.131*sin(6*b+.33)*(.86-.21*t)
+    return c,q
+
+def dart(d,k,i):
+    t=d/672
+    l,ql=location(k,t);r,qr=location(k+1,t)
+    shoulder=.19+.075*sin(k*tau*5/N+1.01)
+    lo,hi=l+ql,r-qr
+    # Round off both lips with three tangent changes before the broad crest.
+    off=[l,l+.29*ql,l+.64*ql,lo,lerp(lo,hi,.092),lerp(lo,hi,shoulder),
+         lerp(lo,hi,.394),lerp(lo,hi,.607),lerp(lo,hi,.809),lerp(lo,hi,.921),
+         hi,r-.64*qr,r-.29*qr][i]
+    a=tau*off/N
+    valley=[1,.929,.653,.351,.18,.080,.010,.013,.067,.164,.318,.668,.929][i]
+    return a,valley
+
+def shape(d,a,depth,offset=0,up=0):
+    (r,f,b),(rx,yf,zf,yb,zb)=cross_section(d)
+    t=d/672
+    width=1+(.102*sin(a*5+1.2)+.084*cos(a*3-.7))*(.57+.52*t)
+    dent=(1.56+5.7*(1-exp(-max(d-6,0)/45))+.033*d+14.1*t*t)*width*depth + offset
+    c,s=cos(a),sin(a)
+    undulation=t**1.48*(5.1*sin(a*4+.38)+3.5*sin(7*a+t))+1.1*sin(5*a+1.25*t)
+    hang=4*t*(1-t)
+    undulation+=hang*(2.4*sin(3*a+6*t)+1.44*sin(6*a-3.1*t))
+    x=s*(r-dent+undulation)
+    z=(f+b)/2+c*((f-b)/2-dent+undulation)
+    hem=14+12*s*s+8*depth+5.9*sin(6*a+1.4)+4.1*cos(3*a-.8)+6*c
+    y=1062-d+hem*t**2.45+up-hang*(1-depth)*(.92+4.5*sin(2*a+2.6*t))
+    p=np.array([x,y,z])
+    # Flatten over both knees and release the pressed folds down each side.
+    stretch=sstep(40,221,d)
+    k=lerp(c,np.sign(c)*abs(c)**.59,stretch)
+    rise=(yf-yb)*.5;run=(zf-zb)*.5
+    h=max(1,hypot(rise,run))
+    relief=lerp(1.,.14+.47*abs(s)**1.45,stretch)
+    deep=dent*relief
+    drop=1-.976*abs(s)**3*stretch
+    ps=np.array([s*(rx-deep+undulation*.72),
+        (yf+yb)*.5+(rise-deep*drop*rise/h)*k-(14+33*t)*abs(s)**3*stretch,
+        (zf+zb)*.5+(run-deep*drop*run/h)*k])
+    ps[1]+= (6*sin(5*a)*t**2-6*exp(-(s/.25)**2)*max(0,c))*stretch+up
+    ps[2]+=t**3*6*sin(3*a)
+    ps=lerp(p,ps,sstep(0,16,d))
+    return p,ps
+
+def add(part,d,a,depth,offset=0,up=0,ao=None):
+    p,ps=shape(d,a,depth,offset,up)
+    if ao is None:ao=1-(depth**.77)*(.28+.51*sstep(9,256,d))-.25*sstep(27,7,d)
+    idx=part.v(p,weight(d,a),ao)
+    part.morph['seatDrape'][idx]=ps-p
+    return idx
+
+def skirt():
+    obj=Part('Skirt / pressed pleats','Skirt','Skirt',.40)
+    rows=[];vs=[]
+    stations=[0,10,22,56,100,162,233,317,377,415,452,490,541,594,640,665,670,672]
+    for d in stations:
+        row=[]
+        for k in range(N):
+            for i in range(COLS):
+                a,depth=dart(d,k,i)
+                row.append(add(obj,d,a,depth))
+        rows.append(row);vs.append(1.-d/682)
+    # The hem turns in and runs back up 6 mm. Keep a rounded edge at its fold.
+    wrapped=np.array(obj.p)+np.array(list(obj.morph['seatDrape'].values()))
+    around=wrapped[rows[-1]]
+    down=around-wrapped[rows[-4]]
+    across=np.roll(around,-1,axis=0)-around
+    inside_n=np.cross(across,down)
+    inside_n/=np.linalg.norm(inside_n,axis=1,keepdims=True)
+    inside_n+=np.roll(inside_n,1,axis=0)
+    inside_n/=np.linalg.norm(inside_n,axis=1,keepdims=True)
+    outer_rows=rows.copy()
+    for q,(inset,stn) in enumerate([(1.03,-1),(1.77,-2),(1.73,-3)]):
+        row=[]
+        d=stations[stn]
+        for j,src in enumerate(outer_rows[stn]):
+            a,depth=dart(d,j//COLS,j%COLS)
+            inside=np.array([sin(a),0,cos(a)])
+            pad=inset*inside
+            p=obj.p[src]-pad
+            v=obj.v(p,obj.w[src],.66-.23*depth)
+            row.append(v)
+            obj.morph["seatDrape"][v]=obj.morph["seatDrape"][src]+pad+inside_n[j]*inset*.46
+        rows.append(row);vs.append((8,6,0)[q]/682)
+    obj.grid(rows,flip=True,vs=vs)
+    # A half lining follows the skirt across the lap and finishes above the hem.
+    lining=Part('Skirt / inner facing','SkirtInner','Skirt',.30)
+    rows=[]
+    for d in [473,516,550,585,615,641,650]:
+        row=[]
+        for i in range(N*6):
+            a=tau*i/(N*6)
+            valley=1.25+.10*cos(a*14)
+            p,ps=shape(d,a,valley,6)
+            # Keep the lining inside even where the seated folds are flattened.
+            ps-=np.array([sin(a)*3,cos(a)*2,cos(a)*6])
+            v=lining.v(p,weight(d,a),.64)
+            lining.morph['seatDrape'][v]=ps-p
+            row.append(v)
+        rows.append(row)
+    lining.grid(rows)
+    for k in range(N):
+        # A small bar tack anchoring both lips of each gather.
+        tack=Part('Pleat tack %02d'%k,'Skirt','Skirt',.21)
+        rows=[]
+        for d in [22,22.9,23.8]:
+            c,q=location(k,d/672)
+            a=tau*c/N
+            row=[]
+            for x in [-2.7,-2.35,-1,1,2.35,2.7]:
+                off=x/(tau*90)*tau
+                row.append(add(tack,d,a+off,.074,-.92+(.14 if d!=22.9 else 0)+1.4*sstep(2.35,2.7,abs(x)),0,.79))
+            rows.append(row)
+        tack.grid(rows,ring=False,flip=True)

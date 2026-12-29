@@ -29,24 +29,34 @@ def arm(side):
             a=tau*i/40
             sa,ca=sin(a),cos(a)
             opening=scye(a)
+            opening[0]+=(1.20+1.38*max(0,sa)**6)*(1-t)
             xt=145
             top,bottom,near,far=profile(prof,xt)
             yfinal=(top+bottom)/2-(top-bottom)*.5*sa
             zfinal=(near+far)/2+(near-far)*.5*ca
-            x=lerp(opening[0],xt,t)
-            y=lerp(opening[1],yfinal,t)-sin(pi*t)*max(0,-sa)**3*7
+            x=lerp(opening[0],xt,t)-sin(pi*t)*3.75*max(0,-sa)
+            top-=4.5;bottom+=3;near-=3;far+=3
+            yfinal=(top+bottom)/2-(top-bottom)*.5*sa
+            zfinal=(near+far)/2+(near-far)*.5*ca
+            y=lerp(opening[1],yfinal,t)-sin(pi*t)*max(0,-sa)**3*9
             z=lerp(opening[2],zfinal,t)+sin(pi*t)*ca*(1.5+1.6*sa)
             z+=1.2*exp(-((x-79)/27)**2-((y-1336)/6)**2)*max(0,ca)
-            m=sstep(.29,.975,t)*(.81-.1*sa)
+            inner=sstep(-.05,.775,sa)
+            m=lerp(sstep(.25,1,t),t+.112*sin(pi*t),inner)*(.829-.047*sa)
             k=sstep(0,.72,t)
             w={u-1:(1-m)*k,u:m}
             for b,v in tr(y).items():w[b]=v*(1-k)*(1-m)
-            ao=1-.2*sstep(.23,0,t)-.15*max(0,sa)
+            ao=1-.15*sstep(.23,0,t)-.065*max(0,sa)
             row.append(part.v([x,y,z],w,ao,.3*t))
         rows.append(row)
     for x in samples:
         top,bottom,near,far=profile(prof,x)
         row=[]
+        th=sstep(318,235,x)
+        top-=th*(2.1+2.4*sstep(199,145,x))
+        bottom+=th*(2+.99*sstep(181,145,x))
+        near-=th*(2.55+.45*sstep(195,145,x))
+        far+=th*(2.55+.45*sstep(195,145,x))
         for i in range(40):
             a=tau*i/40
             y=(top+bottom)/2-(top-bottom)/2*sin(a)
@@ -54,10 +64,10 @@ def arm(side):
             z+=1.1*exp(-((x-82)/25)**2-((y-1338)/6)**2)*max(0,cos(a))
             y-=1.8*exp(-((x-327.7)/12)**2)*max(0,sin(a))**3
             if x<240:
-                m=lerp(.81-.1*sin(a),1,sstep(145,181,x))
+                m=lerp(.829-.047*sin(a),1,sstep(145,181,x))
                 t=sstep(30,111,x)
                 w={3:(1-t)*(1-m),u-1:t*(1-m),u:m}
-            elif x<473:w=blendw(u,l,sstep(294,360,x))
+            elif x<473:w=blendw(u,l,sstep(280,376,x))
             else:w=blendw(l,h,sstep(530,580,x))
             ao=1-.22*sstep(137,95,x)*(.6+.4*sin(a))-.07*max(sin(a),0)
             tint=.56*exp(-((x-327)/28)**2)+.3*exp(-((x-143)/48)**2)
@@ -83,7 +93,7 @@ def leg(side):
             a=tau*i/28
             x=cx+rx*sin(a)
             z=cz+rz*cos(a)+2.6*max(0,cos(a))**7*exp(-((hgt-497)/21)**2)
-            w=blendw(l,u,sstep(451,544,hgt))
+            w=blendw(l,u,sstep(422,572,hgt))
             ao=1-.2*sstep(208,180,hgt)-.16*sstep(310,390,hgt)
             row.append(part.v([x,hgt,z],w,ao,.66*exp(-((hgt-495)/44)**2)*(.65+.35*cos(a))))
         rows.append(row)

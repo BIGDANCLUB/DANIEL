@@ -4,8 +4,8 @@ import * as T from 'three'
 const C = (h) => new T.Color(h)
 // lit＝明るい側の境目 [始まり, 終わり]、bleed＝境目ににじむ色、shade＝影の色みの倍率、rim＝ふちの光、spec＝つやの強さ
 export const STYLE = {
-  Skin: { kind: 0, lit: [-.16, .40], bleed: [.26, .05, .04], shade: [.92, .82, 1.0], rim: .08, rough: .62, spec: .16, line: '#a8584f', w: 1 },
-  FaceSkin: { kind: 0, lit: [-.30, .30], bleed: [.20, .05, .04], shade: [.93, .84, 1.0], rim: .06, rough: .7, spec: .06, line: '#a8584f', w: .8, round: .5 },
+  Skin: { kind: 0, lit: [-.16, .40], bleed: [.26, .05, .04], shade: [.88, .82, 1.10], rim: .08, rough: .62, spec: .16, line: '#a8584f', w: 1 },
+  FaceSkin: { kind: 0, lit: [-.30, .30], bleed: [.20, .05, .04], shade: [.88, .83, 1.10], rim: .06, rough: .7, spec: .06, line: '#a8584f', w: .8, round: .5 },
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
@@ -48,10 +48,10 @@ void RE_Direct_Anime(const in IncidentLight l, const in vec3 gp, const in vec3 N
   float d = dot(N, l.direction), k = smoothstep(uLit.x, uLit.y, d), b = exp(-pow((d - uLit.x * .5 - uLit.y * .5) / .2, 2.)); vec3 H = normalize(l.direction + V);
   r.directDiffuse += l.color * RECIPROCAL_PI * m.diffuseColor * (vec3(k) + uBleed * b);
 #ifdef HAIR
-  float s = strand(vUvH.x * 1.3 + vRnd * 7.), sh = (s - .5) * .34; vec3 t = normalize(vT); vec3 t1 = normalize(t + N * (sh - .02)), t2 = normalize(t + N * (sh + .22));
+  float s = strand(vUvH.x * 1.3 + vRnd * 7.), sh = (s - .5) * .34; vec3 t = normalize(vT); vec3 t1 = normalize(t + N * (sh * .8 - .02)), t2 = normalize(t + N * (sh + .22));
   float a1 = dot(t1, H), a2 = dot(t2, H), f = smoothstep(-.35, .5, d);
   float q1 = pow(sqrt(max(0., 1. - a1 * a1)), 90.), q2 = pow(sqrt(max(0., 1. - a2 * a2)), 26.);
-  r.directSpecular += l.color * RECIPROCAL_PI * uSpec * f * (q1 * vec3(.44, .43, .56) * (.25 + 1.1 * s) + q2 * vec3(.055, .046, .078) * (.5 + s));
+  r.directSpecular += l.color * RECIPROCAL_PI * uSpec * f * (q1 * vec3(.66, .64, .86) * (.10 + 1.25 * s * s) + q2 * vec3(.055, .046, .078) * (.5 + s));
 #else
   float nl = saturate(d); r.directSpecular += uSpec * nl * l.color * BRDF_GGX(l.direction, V, N, m);
 #endif
@@ -75,10 +75,13 @@ export function material(name, src, env) {
   { float ao = mix(1., vC.r, .85); vec3 V = normalize(vViewPosition); float fr = pow(1. - saturate(abs(dot(normal, V))), 3.2);
 #ifdef HAIR
     float st = strand(vUvH.x * 1.3 + vRnd * 7.); vec3 hue = mix(vec3(.74, .72, .80), vec3(1.34, 1.24, 1.24), smoothstep(.0, 1., vUvH.y)) * (.80 + .42 * st) * (.90 + .2 * vRnd);
-    float edge = smoothstep(0., .07, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.62, 1., edge);
+    float edge = smoothstep(0., .10, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.45, 1., edge);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
     reflectedLight.indirectDiffuse *= uShade * ao; reflectedLight.directDiffuse *= mix(vec3(ao), vec3(1.), .45); reflectedLight.directSpecular *= ao;
+#ifdef HAIR
+    reflectedLight.directSpecular *= edge * edge; fr *= edge * edge;
+#endif
     reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao; }
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}
   ${s.kind === 7 ? 'reflectedLight.directDiffuse += diffuseColor.rgb * .35;' : ''}`)

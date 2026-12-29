@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright')
 const root=path.resolve(__dirname,'../../..'),deps=path.join(root,'cpp_avatar/staff/.cache/node_modules')
 ;(async()=>{
+ const trial=process.argv.includes('trial')
  const opts={args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage'],env:{...process.env,CHROMIUM_WEBGL_RENDERER:'lavapipe',LP_NUM_THREADS:'2'}}
  const browser=await chromium.launch(opts)
  try{
@@ -11,13 +12,15 @@ const root=path.resolve(__dirname,'../../..'),deps=path.join(root,'cpp_avatar/st
   await page.route('**/*',r=>{
    const u=new URL(r.request().url()),q=u.pathname
    if(u.hostname!=='local.body')return r.abort()
+   if(trial&&q.endsWith('/body/body.glb'))return r.fulfill({path:path.join(__dirname,'.work/body.glb'),contentType:'model/gltf-binary'})
+   if(q==='/frame.json')return r.fulfill({path:path.join(__dirname,'.work/frame.json'),contentType:'application/json'})
    if(q==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/":"/three/","@pixiv/three-vrm":"/vrm.js"}}</script>'})
    const f=q==='/vrm.js'?path.join(deps,'@pixiv/three-vrm/lib/three-vrm.module.js'):path.join(q.startsWith('/three/')?deps:root,q)
    if(!fs.existsSync(f))return r.fulfill({status:404,body:''})
    return r.fulfill({path:f,contentType:f.endsWith('js')?'text/javascript':f.endsWith('png')?'image/png':'application/octet-stream'})
   })
   await page.goto('http://local.body')
-  await page.exposeFunction('saveJpeg',(k,u)=>fs.writeFileSync(path.join(__dirname,'out',k+'.jpg'),Buffer.from(u.split(',')[1],'base64')))
+  await page.exposeFunction('saveJpeg',(k,u)=>fs.writeFileSync(path.join(__dirname,trial?'.work/trial':'out',k+'.jpg'),Buffer.from(u.split(',')[1],'base64')))
   await page.evaluate(async a=>(await import('/cpp_avatar/v8/body/preview.mjs')).run(a),process.argv.slice(2))
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

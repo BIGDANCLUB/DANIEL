@@ -56,6 +56,35 @@ def remesh(side,part,wrist):
             pos+=1
         nail(side,dig,Q[start:pos-8])
     assert pos==len(Q)
+    # Fair only the thumb saddle where a dense edge of the reference ends.
+    # Endpoint columns, nails, and the finger joint stations remain untouched.
+    index=sorted(remap.values())
+    lo=min(index)
+    E=np.array([(a-lo,b-lo) for f in part.f if min(f)>=lo for a,b in zip(f,f[1:]+f[:1])])
+    P=np.array(part.p[lo:])
+    W=np.zeros((len(P),17))
+    for j,w in enumerate(part.w[lo:]):
+        for k,val in w.items():W[j,k-8-offset]=val
+    x,y,z=(P-J[9]).T
+    rate=.61*np.exp(-((x-42)/10)**4-((z-24)/8)**4-((y+7)/10)**4)
+    V=np.c_[P,W]
+    count=np.bincount(E[:,0],minlength=len(P))
+    for _ in range(7):
+        avg=np.zeros_like(V)
+        np.add.at(avg,E[:,0],V[E[:,1]])
+        V+=rate[:,None]*(avg/count.clip(1)[:,None]-V)
+    for j in np.where(rate>1e-6)[0]:
+        part.p[lo+j]=V[j,:3].copy()
+        part.w[lo+j]=wt({8+offset+i:v for i,v in enumerate(V[j,3:])})
+
+    # Soften the thumb web a little more as it tucks under a spoon handle.
+    for _ in range(7):
+        avg=np.zeros_like(V)
+        np.add.at(avg,E[:,0],V[E[:,1]])
+        V+=rate[:,None]*(avg/count.clip(1)[:,None]-V)
+    for j in np.where(rate>1e-6)[0]:
+        d=V[j,:3]-part.p[lo+j]
+        if d@d>1e-8:part.morph['spoonHold'][lo+j]=d
 
 def nail(side,dig,section):
     sideName=['L','R'][side]
@@ -63,19 +92,24 @@ def nail(side,dig,section):
     nail=Part(sideName+' / '+name+' nail','Nail','Nails',.28,tile='nail'+str(dig))
     rings=[]
     for r in section.reshape(-1,8,4,4):
-        rings.append(dense[[v for q in r for v in (q[3,0],q[2,1])]])
+        rings.append(np.array([v for q in r for v in (q[3,0],q[2,1])]))
     rows=[]
-    for step,(t,width) in enumerate([(-5,.34),(-4.72,.86),(-4.20,1.),(-3.2,.94),(-2.65,.76),(-2.45,.24)]):
+    for step,(t,width) in enumerate([(-4.94,.32),(-4.73,.68),(-4,1),(-3,.97),(-2.45,.81),(-2.24,.38)]):
         k=int(np.floor(t))
-        ring=lerp(rings[k],rings[k+1],t-k)
+        ring=lerp(dense[rings[k]],dense[rings[k+1]],t-k)
         row=[]
         for j in range(5):
-            f=12+(j-2)*.93*width
+            f=12+(j-2)*width
             i=int(f)
-            p=lerp(ring[i],ring[i+1],f-i)
-            axis=(p-ring.mean(0))
-            lift=(.07+.25*(1-((j-2)/2)**2)*sin(pi*step/5))
-            row.append(nail.v(J[9]+p+unit(axis)*lift,12+3*dig+24*side,.95))
+            u,v=f-i,t-k
+            # Interpolate on the same diagonal as the skin, including nail-bed weights.
+            inds=[rings[k][i],rings[k][i+1],rings[k+1][i+1],rings[k+1][i]]
+            bary=np.array([1-max(u,v),max(0,u-v),min(u,v),max(0,v-u)])
+            p=bary@dense[inds]
+            w={8+24*side+b:a for b,a in enumerate(bary@weights[inds])}
+            axis=p-ring.mean(0)
+            lift=.235+.055*(dig==4)+.17*(1-((j-2)/2)**2)*sin(pi*step/5)
+            row.append(nail.v(J[9]+p+unit(axis)*lift,w,.95))
         rows.append(row)
     nail.grid(rows,ring=False)
     if side:nail.reflect()

@@ -463,10 +463,9 @@ def drape(side,sgn,middle):
             delta=goal-u0
             p=u0+vel*t[:,None]*delta[1]+(delta-vel*delta[1])*t[:,None]**2.39
             p+=cn*(1.1*np.sin(t*np.pi)-1.14*(1-t)**6)[:,None]
-            width=length(a[-1]-b[-1])*(.23+.06*((j+i)%2))
-            width=np.clip(width,3.6,10.2)
+            width=L.FORK_WIDTH[side][i][j]
             strand('End.'+side+str(i)+'.'+str(j),p,cn,
-                   width*(.035+smooth(t*3.1))*(1-t**2.25),N=4,ao=.85+.08*(j%2),line=.27)
+                   width*(.035+smooth(t*3.7))*(1-t**(1.48+.071*width)),N=4,ao=.85+.08*(j%2),line=.27)
 
 def loose():
     t=lin(0,1)
@@ -485,6 +484,12 @@ def loose():
             val=ink(s,screen(A,'F')[:,1])
             panel('Shoulder.'+side+str(i),A,B,ns,ns,(val,1.81,i),(val,2.1,1-i),6,
                   level=(1.-i*2)*.57,roll=.052,thick=1.76,coverage=.9*(1-smooth((t-.65)*4)))
+    for part,r,u,controls,width,power in L.SHOULDER_ENDS:
+        obj=PARTS['Shoulder.'+part]
+        root,ns=obj.get(lin(r,r+.079,3),np.full(3,u))
+        p=Fair(np.vstack([root+ns*vec([-1.37,-.42,.51])[:,None],free(controls)]),.79)(t)
+        w=width*smooth(t*3.75)*(1-t**power)
+        strand('Shoulder.End.'+part,p,np.tile(ns[-1],(len(t),1)),w,N=4,line=.23)
     for j,(parent,start,end,a,b,c,width,lift) in enumerate(L.FLOAT):
         obj=PARTS[parent]
         pos=mix(start,end,t)

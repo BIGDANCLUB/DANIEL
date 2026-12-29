@@ -11,7 +11,7 @@ import { wheelGoal } from './v7hands/grip.mjs'
 const GOAL = { cover: [.081, -.079, .148, [.665, .75, -.16], [-.72, .65, -.26]], soft: [.151, -.065, .177, [.12, .86, .39], [.05, .55, -1]], open: [.145, -.004, .107, [-.05, 1, -.13], [1, 0, -.15]], fist: [.136, .006, .128, [-.26, 1, -.12], [1, 0, .015]], point: [.139, -.009, .117, [.10, 1, -.09], [1, 0, .01]], peace: [.133, -.011, .120, [-.16, 1, -.21], [1, 0, .09]], wave: [.136, -.004, .104, [-.21, 1, -.12], [1, 0, .13]] }
 export async function minase(car) {
   const d = await minaseDriver(car, globalThis.MINASE_V8 ?? './out/minase_v8.vrm'), W = car.getObjectByName('World'), spec = W.userData; W.updateWorldMatrix(true, true)
-  const LK = applyLook(d.S).light, day = car.userData.minaseLight ?? {}; LK.uScene.value = day.scene ?? .22; LK.uKeyC.value.set(...(day.key ?? [1.80, 1.69, 1.55])); LK.uAmb.value.set(...(day.amb ?? [1.14, 1.08, 1.16])); const kd = new T.Vector3()
+  const LK = applyLook(d.S).light, day = car.userData.minaseLight ?? {}; LK.uScene.value = day.scene ?? .22; LK.uKeyC.value.set(...(day.key ?? [2.0, 1.84, 1.66])); LK.uAmb.value.set(...(day.amb ?? [1.22, 1.13, 1.18])); const kd = new T.Vector3()
   d.S.traverse((o) => { if (o.isMesh) o.frustumCulled = false })
   const head = W.worldToLocal(d.bone('head').getWorldPosition(new T.Vector3())).sub(new T.Vector3(...spec.driver_hip))
   const goal = (sd, name, t) => { const m = sd === 'left' ? 1 : -1, [x, y, z, f, th] = GOAL[name], w = name === 'wave' ? Math.sin(t * 13) : 0, flip = (v) => [-m * v[0], v[1], v[2]]; return [[m * (x - .006 * w), head.y + y + .003 * w, head.z + z], name === 'cover' ? [.7 * m, -1, 1] : [.34 * m, -1, 1], flip(name === 'wave' ? [w * .25 - .09, 1, -.13] : f), flip(name === 'wave' ? [1, 0, .18 * w] : th)] }

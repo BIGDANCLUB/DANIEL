@@ -94,7 +94,7 @@ export function material(name, src, env, light) {
       .replace('#include <aomap_fragment>', `
   { float ao = mix(1., vC.r, .85); vec3 V = normalize(vViewPosition); float fr = pow(1. - saturate(abs(dot(normal, V))), 3.2);
 #ifdef HAIR
-    vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.70, .68, .77), vec3(1.18, 1.08, 1.13), smoothstep(.0, 1., vUvH.y)) * (.62 + .72 * fn.x + .55 * fn.y) * (.95 + .10 * vL.y);
+    vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.70, .68, .77), vec3(1.55, 1.38, 1.46), smoothstep(.0, 1., vUvH.y)) * (.62 + .72 * fn.x + .55 * fn.y) * (.95 + .10 * vL.y);
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif

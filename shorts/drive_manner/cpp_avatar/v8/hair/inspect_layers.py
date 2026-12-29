@@ -5,7 +5,7 @@ for p in make().values():
     name=p.name
     c=None
     if name.startswith('Border'):c='#127e87'
-    if name.startswith('Split'):c='#997405'
+    if name.startswith('Split'):c=('#c6b406' if 'Left' in name else '#d58005') if '5' in name else '#997405'
     if 'Cheek' in name:c='#1d9b98'
     if name.startswith('Drape'):c=['#e97530','#f3b337','#ecca2b','#ceae18','#ac8011','#8e6a22'][int(name[-1])]
     if name.startswith('Temple'):c=['#de3763','#ee6588','#bb2c87','#a21f68','#9a1f67','#880f56','#730647'][min(int(name[-1]),6)]

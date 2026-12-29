@@ -33,12 +33,13 @@ trainbed = lambda a, b, db=-27: bed(a, b, 'train_gatan_goton_loop.mp3', db, ss=2
 # opening: the picture splits, the real place gets its stamp; then the hero, the three regions, the ride along the sea
 _t = lambda w, k: next(c[0] for c in CAP if w in c[2] and c[0] > S(k)); L2, L3 = _t('Hiroshima', 'o5'), _t('far north', 'o5')
 trainbed(0, S('o2'), -26)
-for k, d in (('o1', V['HIT']['o1'] - .1 - S('o1')), ('o2', .85), ('o3', .8)): se(S(k, d), 'whoosh_shu.wav', -20)
+for t in (CAP[1][0] - .05, S('o2', .75), S('o3', .7)): se(t, 'whoosh_shu.wav', -20)
+card(V['HIT']['o1'] - .05)
 for k in ('o2', 'o3'): card(S(k, -.1))
-for k in ('o1', 'o2', 'o3'): se(V['HIT'][k] + (.5 if k == 'o1' else 0), 'taiko_dodon_02.mp3', -17, .6)
-waves(S('o3'), S('o5'), -28); dash(S('o4', -.12), -23); se(S('o4', .3), 'taiko_dodon_01.mp3', -18); card(_t('story fans', 'o4') - .05); se(S('o5', -.3), 'whoosh_shu.wav', -20)
+for k in ('o1', 'o2', 'o3'): se(V['HIT'][k] + (.55 if k == 'o1' else 0), 'taiko_dodon_02.mp3', -17, .6)
+waves(S('o3'), S('o5'), -28); dash(S('o4', -.12), -23); se(S('o4', .3), 'taiko_dodon_01.mp3', -18); card(_t('story fans', 'o4') - .05); se(_t('story fans', 'o4') + .8, 'whoosh_shu.wav', -20)
 trainbed(S('o5', -.08), L2, -25); dash(L2 - .5); se(L2, 'don_hit.mp3', -22); dash(L3 - .5); se(L3, 'don_hit.mp3', -22)
-se(S('o6', -.1), 'shine_kiraan_maou.mp3', -23); trainbed(S('o6'), S('o6', 2.4), -29); waves(S('o6', .5), E('o6', .4), -28); [card(S('o6', d)) for d in (2.0, 2.65, 3.4)]
+se(S('o6', -.1), 'shine_kiraan_maou.mp3', -23); se(S('o6', 2.1), 'whoosh_shu.wav', -22); waves(S('o6', 2.0), E('o6', .4), -28); [card(S('o6', d)) for d in (2.2, 2.65, 3.4)]
 # Shonan
 pin(S('i1', 1.4)); waves(S('i2'), E('i4')); pin(S('i2', .3)); se(S('i3', .45), 'shine_kiraan_maou.mp3', -22); fact(S('i3', 1.0)); trainbed(E('i4', -2.6), E('i4', .1), -29)
 card(S('i5', .3)); fact(E('i5', -5.2)); dash(E('i7', -.1))

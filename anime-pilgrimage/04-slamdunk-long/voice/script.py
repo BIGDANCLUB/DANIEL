@@ -9,7 +9,7 @@ SAY = {'Kamakura-Koko-Mae': '[Kamakura](/kˌɑmɑkˈuɹɑ/) [Koko](/kˈOkO/) [Ma
     Fumihiko_Maki='fˌumihˈikO mˈɑki', Hiratsuka='hiɹˈɑtsukɑ', Kainan='kˈInɑn', Takezato='tˌɑkAzˈɑtO', Bellmare='bˌɛlmˈɑɹA', Hiroshima='hˌiɹOʃˈimɑ', Ishida='ˈiʃidɑ', Sannoh='sˈɑnnO', Yuki_Onsen='jˈuki ˈOnsɛn', Akita='ˈɑkitɑ', Noshiro='nˈOʃiɹO', Kogyo='kˈOɡjO', Takehiko_Inoue='tˌɑkˈAhikO inˈOuA')}
 LINES = [
     # opening
-    ('o1', "This scene from *Slam Dunk?*| You can *stand in it.*"),
+    ('o1', "This scene from *Slam Dunk?*| Here it is *in 3D.*| And this is the *real place.*"),
     ('o2', "The arena from the tournament?| *Real.*"),
     ('o3', "And this quiet beach?| *Real.*"),
     ('o4', "*Hanamichi Sakuragi:* a red-haired rookie,| and a story fans still *cross the world for.*"),

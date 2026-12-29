@@ -288,11 +288,12 @@ function setMap(m) {
 function setFact(f) { const el = $('fact'); el.style.display = f ? 'block' : 'none'; if (!f) return; const h = `<b>${f.big}</b><span>${f.small}</span>`; if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } el.style.opacity = f.alpha; el.style.transform = `translateX(${(1 - f.alpha) * 46}px)`; }
 // the ten stops as a row of dots
 function setDots(n, a) { const el = $('dots'); el.style.opacity = a; if (el.dataset.n === String(n)) return; el.dataset.n = n; el.innerHTML = [...Array(10).keys()].map(i => `<i class="${i + 1 < n ? 'done' : i + 1 === n ? 'now' : ''}">${i + 1 === n ? n : ''}</i>`).join(''); }
-// a picture over the whole screen that splits along a slash
-function setArt(a) {
-  const el = $('art'); el.style.display = a ? 'block' : 'none'; if (!a) { $('slash').style.opacity = 0; return; } const h = el.children; el.style.filter = a.open > 0 ? 'drop-shadow(0 0 0 #fff)' : 'none';
-  [...h].forEach((d, i) => { const g = i ? 1 : -1, o = a.open; d.style.transform = `translate(${g * o * 1420}px, ${-g * o * 260}px)`; const im = d.firstChild; if (im.dataset.id !== a.id) { im.dataset.id = a.id; im.style.backgroundImage = `url(/private/${a.id}.jpg)`; im.style.backgroundPosition = a.at; } im.style.transform = `scale(${a.zoom})`; });
-  $('slash').style.opacity = a.open > 0 && a.open < .9 ? 1 - a.open : 0;
+// a picture that fills the screen, then shrinks into the right window while the map shows the same place in the left one; a second picture may slide over the first
+function setCompare(c) {
+  const el = $('cmp'); el.style.display = c ? 'block' : 'none'; if (!c) return; const k = c.k, m = (a, b) => a + (b - a) * k, w = $('wr'), P = w.querySelectorAll('.p');
+  Object.assign(w.style, { left: m(0, 975) + 'px', top: m(0, 235) + 'px', width: m(1920, 915) + 'px', height: m(1080, 670) + 'px' }); w.querySelector('i').style.opacity = k; el.firstChild.style.opacity = Math.min(1, k * 1.5);
+  c.pics.forEach((p, i) => { const s = P[i].style; if (P[i].dataset.id !== p.id) { P[i].dataset.id = p.id; s.backgroundImage = `url(/private/${p.id}.jpg)`; s.backgroundPosition = p.at || '50% 50%'; } s.transform = i ? `translateX(${(1 - p.k) * 102}%)` : `scale(${c.zoom})`; }); P[1].style.display = c.pics.length > 1 && c.pics[1].k > 0 ? 'block' : 'none';
+  $('tl').style.opacity = $('tr').style.opacity = Math.max(0, k * 2 - 1); $('tr').textContent = (c.pics[1]?.k > .5 ? c.pics[1] : c.pics[0]).label;
 }
 // the hero of the story, cut out of the supplied cover, in front of the real sea
 function setHero(h) {
@@ -383,7 +384,7 @@ function draw3D(t, f0) {
   for (let i = 0; i < SUB; i++) {
     const tt = still ? t : t + ((i + .5) / SUB - .5) * SHUTTER;
     if (!still) { const f = TL.frame(tt, t); applyCamera(f.cam); for (const k in FX) FX[k].update?.(tt, f, camera); }
-    const j = HALT[i % 8]; camera.setViewOffset(W * SCALE, H * SCALE, j[0] - .5, j[1] - .5, W * SCALE, H * SCALE); camera.updateProjectionMatrix();
+    const j = HALT[i % 8]; camera.setViewOffset(W * SCALE, H * SCALE, j[0] - .5 + (f0.cam.shift || 0) * W * SCALE, j[1] - .5 + (f0.cam.shiftY || 0) * H * SCALE, W * SCALE, H * SCALE); camera.updateProjectionMatrix();
     jitter.value = i; sky.material.uniforms.uTime.value = tt; for (const m of water) { m.uniforms.uTime.value = tt; m.uniforms.uCam.value.copy(camera.position); }
     film.add(scene, camera, 1 / SUB, i, f0.cam.haze ?? 1.15 - 0.55 * Math.min(1, Math.max(0, (dist - 3500) / 3000)));
   }
@@ -398,7 +399,7 @@ function drawUI(f) {
   $('top').style.opacity = f.ui.alpha ?? 1; $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || '';
   const st = $('stamp'); st.style.display = f.stamp ? 'block' : 'none';
   if (f.stamp) { st.style.left = f.stamp.x ? f.stamp.x + '%' : ''; st.style.top = f.stamp.y ? f.stamp.y + '%' : ''; const q = Math.min(1, f.stamp.k / .13); st.className = f.stamp.cls; st.textContent = f.stamp.text; st.style.opacity = Math.min(1, .3 + q); st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${1 + .75 * (1 - q) ** 2})`; }
-  $('top').className = f.ui.right ? 'right' : ''; $('sub').className = f.hero ? 'left' : ''; setArt(f.art); setHero(f.hero); setMini(f.mini);
+  $('top').className = f.ui.right ? 'right' : ''; $('sub').className = f.hero ? 'left' : ''; setCompare(f.cmp); setHero(f.hero); setMini(f.mini);
   setAreas(f.areas || [], camera); setPins(f.pins, camera);
 }
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });

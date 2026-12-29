@@ -14,6 +14,8 @@ def model():
     for side in (0,1):
         arm(side);leg(side);boot(side)
     knit();skirt();carry_lap();belt()
+    from cloth_uv import unwrap
+    unwrap(parts)
     from rig import pose_keys
     pose_keys()
     for p in parts:

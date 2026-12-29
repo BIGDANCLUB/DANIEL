@@ -1,4 +1,4 @@
-# ニュース解説 #5「マクドナルドの60秒サービス」（横動画・4分28秒）：リンク・タイトル・説明文
+# ニュース解説 #5「マクドナルドの60秒サービス」（横動画・4分30秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_05_mac60.mp4
 - **サムネ：thumbs/news_05_thumb_final.png**（12/28 案1「先に言えーー！！」をもとに、背景を青空の看板、まん中に当時の告知の絵、下にポテトの写真にした。もとの2案は thumbs/news_05_thumb_1〜2.png）
 - 12/28 ユーザー提供の写真10枚（告知の絵・無料券・砂時計・ポテト・バーガー・看板・ロゴなど）を、最初の35秒とサムネに入れた。中身と注意は backgrounds/news/05_mac60/README.md

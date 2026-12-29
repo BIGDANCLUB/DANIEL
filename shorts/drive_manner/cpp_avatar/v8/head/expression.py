@@ -9,7 +9,7 @@ KEYS=VOWELS+BLINK+EMOTION+LOOK
 # half width, commissure, upper centre, lower centre, bow exponent, teeth depth, tongue fraction
 # Keep the original registration as the fixed guide for fairing and UVs.
 GUIDE=(17,323.45 if SOFT else 324.5,324.38,325.82,.71,0.,0.)
-REST=(GUIDE[0],GUIDE[1]-.0006/S,*GUIDE[2:])
+REST=(GUIDE[0],GUIDE[1]-.0006/S,324.51,325.74,.6,0.,0.)
 SMILE_WIDTH=REST[0]*1.12
 SMILE_CORNER=REST[1]-.0022/S
 CHEEKS={'smile':1.,'closedSmile':1.07,'happy':1.1,'openSmile':1.15,
@@ -46,7 +46,10 @@ def lip(u,top,state=''):
     if state is None or state=='relaxed':
         bow=(.28*ga(t/.19)-.36*ga((abs(t)-.37)/.29))*f
     elif state not in MOUTH:
-        bow=(.14*ga(t/.27)-.11*ga((t*t-.19)/.22))*f
+        bow=(.21*ga(t/.225)-.12*ga((t*t-.19)/.22))*f
+        centre=mix(.5*(a+b),corner,t*t*(.69+.31*t**4))+bow
+        width=.5*(b-a)*f**.49*(.93+.62*t**6)
+        return w*t,centre+(-width if top else width)
     if state=='openSmile':
         return w*t,mix(corner,a if top else b,f**(.68 if top else p))
     if state in ('smile','closedSmile'):
@@ -71,10 +74,14 @@ def lip(u,top,state=''):
     return w*t,ypos+bow
 
 # All lashes use the same lid interpolant as the edge of the skin.
-rim=Curve([(0,244.8,244.8),(.055,240.94,248.65),(.18,234.55,252.17),
-           (.32,230.86,254.52),(.445,229.52,255.31),(.54,229.74,255.23),
-           (.68,230.61,253.68),(.80,232.74,250.23),(.928,235.54,243.24),
-           (1,235.85+.0005/S,235.85+.0005/S)])
+def rim(u):
+    # Opposed arcs about the same canthal line. Use a single smooth curve
+    # over the pupil so there is no straight segment across the crown.
+    base=mix(244.8,240.15,u)+.8*smooth((u-.58)/.42)
+    arc=u*(1-u)
+    a=base-arc*(65.-32.9*u+7.1*u*u-7.4*u**5)
+    b=base+arc*(49.+33*(1-u)**9+54*u**5+4.86*u*u)
+    return a,b
 lowered=Curve([(0,251.15,251.15),(.095,248.05,255.1),(.245,246.99,258.32),
               (.44,246.84,260.27),(.57,246.31,260.14),(.756,245.13,256.99),
               (.91,243.63,250.28),(1,242.64,242.64)])
@@ -143,8 +150,8 @@ def eyebrow(u,state,s):
     dy=a*(1-u)+c*u+(b-(a+c)/2)*sin(pi*u)
     if state=='grin':dy-=1.2*(1-u)*s
     x=20+77*u
-    y=209-10.1*sin(pi*u)**.74-2*u+dy
-    w=3.97*(sin(pi*u)**.91)*(.67+.54*u)+.024
+    y=208.46-8.89*sin(pi*u)**.86-1.6*u+dy
+    w=3.35*(sin(pi*u)**.89)*(.71+.49*u)+.024
     if state in CHEEKS:
         x-=1.2*(1.-u)
         w*=.9+.1*u

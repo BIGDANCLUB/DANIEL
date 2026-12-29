@@ -14,7 +14,8 @@ def collar():
             row=[]
             for k in range(count):
                 a=tau*k/count
-                flute=.12*(1-cos(56*a))*.5 if mat=='Knit' else 0.
+                # cos(56a) == cos(8a) on the 48 original samples.
+                flute=.048*(cos(8*a)-cos(56*a)) if mat=='Knit' else 0.
                 h=y-14*sstep(1367,1404,y)-(5.7 if y<1380 else 4)*cos(a)
                 occ=.60 if j>5 and mat=='Trim' else .97
                 row.append(part.v([(x+flute)*sin(a),h,-9+(z+flute)*cos(a)+1.9*sstep(1364,1400,h)],tr(h),occ))
@@ -23,9 +24,7 @@ def collar():
         lengths=np.linalg.norm(np.diff(path,axis=0),axis=2).mean(axis=1)
         part.grid(rows,vs=np.r_[0,np.cumsum(lengths)]/lengths.sum())
         part.fabric_grid=np.asarray(rows)
-        if mat=='Knit':
-            # Ease the normals over each rounded ridge.
-            part.relief=.24
+        part.retain_bounds(part.fabric_grid[:,::count//48])
 
 def tuck(y,z):
     return 13*exp(-((y-1214)/43)**2-((z+9)/49)**2)
@@ -125,10 +124,12 @@ def knit():
     P=part.course_average(P,amount,4)
     part.p=list(P)
     refine_bodice(part,grids)
+    part.retain_bounds(grids)
     for s in range(2):
         path=[scye(-pi/2+i*pi/36)*np.array([s*2-1,1,1]) for i in range(72)]
-        trim=pipe('Armscye '+str(s),'Trim',path,(4.25,3.45),lambda j:facing_weights(*path[j]),10,closed=True,ref=(1,0,0),group='Bodice',tile='Armscye')
+        trim=pipe('Armscye '+str(s),'Trim',path,(4.25,3.45),lambda j:facing_weights(*path[j]),10,closed=True,ref=(1,0,0),group='Bodice',tile='Armscye',span=2)
         trim.fabric_grid=np.arange(len(trim.p)).reshape(-1,10)
+        trim.retain_bounds(trim.fabric_grid[::2])
     collar()
 
 def refine_bodice(part,grids):

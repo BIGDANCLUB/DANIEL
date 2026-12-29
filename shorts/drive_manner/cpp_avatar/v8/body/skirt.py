@@ -142,10 +142,12 @@ def skirt():
     wrapped=np.array(obj.p)+np.array(list(obj.morph['seatDrape'].values()))
     around=wrapped[rows[-1]]
     down=around-wrapped[rows[-7]]
-    across=np.roll(around,-1,axis=0)-around
+    # Retain the original contact normals at the old hem vertices. A centred
+    # stencil spanning two new edges gives the same result on the finer grid.
+    across=np.roll(around,-2,axis=0)-around
     inside_n=np.cross(across,down)
     inside_n/=np.linalg.norm(inside_n,axis=1,keepdims=True)
-    inside_n+=np.roll(inside_n,1,axis=0)
+    inside_n+=np.roll(inside_n,2,axis=0)
     inside_n/=np.linalg.norm(inside_n,axis=1,keepdims=True)
     outer_rows=rows.copy()
     for q,(inset,stn) in enumerate([(1.03,-1),(1.77,-3),(1.73,-5)]):
@@ -228,3 +230,7 @@ def carry_lap():
             p.w[i]=wt(w)
         # Keep the same seam and fold at full flexion. Only the arc in between changes.
         correct(p,'chair','seatDrape',np.arange(len(p.p)),target)
+        if p.tile=='Skirt / pressed pleats':
+            # Every original row remains, including all three hem returns.
+            g=p.fabric_grid
+            p.retain_bounds(np.vstack((g[:-3:2,::2],g[-3:,::2])))

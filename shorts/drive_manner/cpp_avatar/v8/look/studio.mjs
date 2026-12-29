@@ -9,7 +9,7 @@ export async function load(renderer, file, look = true, opt = {}) {
 }
 export function stage(scene, bg = ['#f4f6fb', '#b9c6e6']) {
   const c = document.createElement('canvas'); c.width = 4; c.height = 512; const x = c.getContext('2d'), q = x.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, bg[0]); q.addColorStop(1, bg[1]); x.fillStyle = q; x.fillRect(0, 0, 4, 512); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; scene.background = t
-  const key = new T.DirectionalLight('#fff4ea', 2.15); key.position.set(-1.3, 3.0, 2.6); key.target.position.set(0, 1.1, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -.9, right: .9, top: 1, bottom: -1.2, near: 2.2, far: 6 }); key.shadow.bias = -.0006; key.shadow.normalBias = .003; key.shadow.blurSamples = 14; key.shadow.intensity = .72; key.shadow.radius = 3.5
+  const key = new T.DirectionalLight('#fff4ea', 2.15); key.position.set(-1.3, 3.0, 2.6); key.target.position.set(0, 1.1, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -.9, right: .9, top: 1, bottom: -1.2, near: 2.2, far: 6 }); key.shadow.bias = -.0006; key.shadow.normalBias = .003; key.shadow.blurSamples = 25; key.shadow.intensity = .72; key.shadow.radius = 9
   const back = new T.DirectionalLight('#cfdcff', .8); back.position.set(1.8, 2.2, -2.4); const fill = new T.HemisphereLight('#e6e8ff', '#cfc4cc', 1.6); scene.add(key, key.target, back, fill)
   const floor = new T.Mesh(new T.CircleGeometry(3, 64), new T.ShadowMaterial({ color: '#3a4b86', opacity: .22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor); return { key, back, fill }
 }

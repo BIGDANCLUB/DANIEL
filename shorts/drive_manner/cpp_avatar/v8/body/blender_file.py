@@ -113,7 +113,7 @@ def make_mesh(group,mat,ps,m,rig,col):
     mod.use_deform_preserve_volume=False
     obj.parent=rig
     geo.update()
-    if any(p.tile in ('arm','Bodice / rib knit') for p in ps):
+    if any(p.tile in ('arm','Bodice / rib knit','Collar / stand') for p in ps):
         normals=[(float(x),-float(z),float(y)) for p in ps for x,y,z in p.bind_normals(np.asarray(p.p))]
         geo.normals_split_custom_set_from_vertices(normals)
     return obj

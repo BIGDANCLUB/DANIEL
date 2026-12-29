@@ -61,7 +61,11 @@ def count():
         t=sum(len(q)==3 for q in m.f)
         total[m.mat].update(parts=1,quads=len(m.f)-t,triangles=t,triangulated=len(m.f)*2-t)
     val=sum(total.values(),collections.Counter())
-    info=dict(total=val,materials=total)
+    skin={m.name:sum(len(f)==4 for f in m.f) for m in PARTS if m.mat=='FaceSkin'}
+    count=skin['Face']+skin['Neck']
+    assert 2.2<=count/8030<=2.6
+    info=dict(total=val,materials=total,skin_quads=skin,face_and_neck=count,
+              face_and_neck_relative_to_S1=round(count/8030,4))
     report('counts').write_text(json.dumps(info,indent=2)+'\n')
     print(info['total'])
     return info
@@ -100,16 +104,16 @@ def softened(name,P,tri):
         t*=.34+.54*ease((y-283)/57)
         t*=1.-.86*ease((-.13-n[:,2])/.86)
         n=n+(radius-n)*t[:,None]
-    if name in ('Lengths','Fringe'):
+    if name in ('Lengths','Fringe','Ears'):
+        # Keep the hand-shaped helix round where its two folds meet.
         # Subdue glints on the silhouette of individual locks.
-        npass=1
-        for _ in range(npass):
+        for _ in range(2 if name=='Ears' else 1):
             sm=np.zeros_like(n)
             a,b,c=tri.T
             for i,j in [(a,b),(b,c),(c,a)]:
                 np.add.at(sm,i,n[j])
                 np.add.at(sm,j,n[i])
-            n+=.013*sm
+            n+=(.071 if name=='Ears' else .013)*sm
     return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1.e-12)
 def batch(m):
     if m.mat=='FaceSkin':
@@ -132,9 +136,24 @@ def glb(images,preview=False):
         data.extend(b)
         data.extend(b'\0'*(-len(data)%4))
         return i
-    def acc(a,ct=5126,bounds=False,norm=False):
+    def acc(a,ct=5126,bounds=False,norm=False,morph=False):
         a=np.array(a,dtype={5121:'u1',5123:'<u2',5126:'<f4'}[ct]).reshape(len(a),-1)
-        info=dict(bufferView=view(a.tobytes()),componentType=ct,count=len(a),type={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'}[a.shape[1]])
+        info=dict(componentType=ct,count=len(a),type={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'}[a.shape[1]])
+        # Save full float deltas for all moving vertices and normals.
+        # An absent base bufferView implies zero for each unlisted vertex.
+        if morph:
+            assert len(a)<65536 and a.shape[1]==3 and ct==5126
+            idx=np.flatnonzero(np.any(a!=0,axis=1)).astype('<u2')
+        if morph and len(idx) and len(idx)*14+256<a.nbytes:
+            info['sparse']=dict(count=len(idx),
+                    indices=dict(bufferView=view(idx.tobytes()),componentType=5123),
+                    values=dict(bufferView=view(a[idx].tobytes())))
+        else:
+            info['bufferView']=view(a.tobytes())
+            if info['type']!='MAT4':
+                # Ordinary vertex and index streams have explicit targets.
+                # Matrices and sparse payloads are not GPU vertex buffers.
+                d['bufferViews'][info['bufferView']]['target']=34963 if info['type']=='SCALAR' else 34962
         if bounds:info.update(min=a.min(0).tolist(),max=a.max(0).tolist())
         if norm:info['normalized']=True
         return append('accessors',info)
@@ -159,7 +178,8 @@ def glb(images,preview=False):
         J=np.zeros((len(ws),4),int)
         W=np.zeros((len(ws),4))
         for i,row in enumerate(ws):
-            for k,(j,w) in enumerate(row):J[i,k],W[i,k]=j,w
+            for k,(j,w) in enumerate(row):
+                if w>0:J[i,k],W[i,k]=j,w
         tri,_=flatten(group)
         remap,uv,draw,ln=atlas.indexed(group)
         lines[name]=ln.tolist()
@@ -180,9 +200,9 @@ def glb(images,preview=False):
             prim['targets']=[]
             for k in names:
                 delta=world(np.concatenate([m.shapes.get(k,m.p) for m in group]))-P
-                t={'POSITION':acc(delta[remap],bounds=True)}
+                t={'POSITION':acc(delta[remap],bounds=True,morph=name=='Face')}
                 if name in ('Face','Tongue','Teeth'):
-                    t['NORMAL']=acc((softened(name,P+delta,tri)-N)[remap])
+                    t['NORMAL']=acc((softened(name,P+delta,tri)-N)[remap],morph=name=='Face')
                 prim['targets'].append(t)
         i=append('meshes',mesh)
         d['scenes'][0]['nodes'].append(append('nodes',dict(mesh=i,skin=0,name=name)))
@@ -190,6 +210,7 @@ def glb(images,preview=False):
     js=json.dumps(d,separators=(',',':'),allow_nan=False).encode()
     js+=b' '*(-len(js)%4)
     dest=OUT/'.preview.glb' if preview else MODEL.with_suffix('.glb')
+    assert 28+len(js)+len(data)<=16_000_000
     tmp=HERE/('.'+MODEL.name+'.glb')
     tmp.write_bytes(struct.pack('<4s4I4s',b'glTF',2,28+len(js)+len(data),len(js),0x4e4f534a,js[:4])+js[4:]+struct.pack('<I4s',len(data),b'BIN\x00')+data)
     tmp.replace(dest)

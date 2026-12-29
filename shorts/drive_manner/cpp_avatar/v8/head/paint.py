@@ -2,7 +2,7 @@
 from mesh import *
 from PIL import Image
 
-BASE={'FaceSkin':'ffe6d6','Hair':'24202e','HairInner':'1c1824','EyeWhite':'fffaf7','Iris':'2b2a3c','EyeShine':'ffffff','Lash':'1c1320','LidLine':'743d3d','Brow':'3e3039','MouthIn':'57252e','Tongue':'e97480','Teeth':'fff7f1','Metal':'ffce7d','Gem':'1358b6'}
+BASE={'FaceSkin':'ffe6d6','Hair':'24202e','HairInner':'1c1824','EyeWhite':'fffaf7','Iris':'2b2a3c','EyeShine':'ffffff','Lash':'281b1d','LidLine':'995653','Brow':'594049','MouthIn':'57252e','Tongue':'e97480','Teeth':'fff7f1','Metal':'ffce7d','Gem':'1358b6'}
 
 def paint(name,size):
     a=np.empty((size,size,3),dtype='uint8')
@@ -25,15 +25,18 @@ def paint(name,size):
             tint('ff8980',.182*g((r-61)/30,(y-275+.11*(r-61))/17))
             tint('eb8987',.084*g((r-60)/30,(y-256)/5.5))
             tint('d37978',.34*g((r-59)/33,(y-224)/10))
-            tint('f58d82',.19*g((x-4)/8,(y-288)/12))
-            tint('fff7eb',.74*g((x+4)/3.6,(y-282)/8))
-            tint('fc9485',.40*g(x/16.6,(y-326)/5.4))
-            tint('db6d6a',.62*g(x/13.7,(y-325)/2.2))
-            tint('ca7972',.23*g(x/7.55,(y-335.5)/2.45))
-            tint('fffaf1',.92*g((x+4.45)/3.31,(y-329.1)/.88))
-            tint('fff5e2',.57*g((x-3.05)/1.95,(y-328.72)/.73))
-            tint('e59486',.62*g((u-.61)/.021,(v-.862)/.052))
-            tint('bf625c',.52*g((u-.606)/.013,(v-.869)/.018))
+            tint('f59789',.147*g((x-4)/8,(y-288)/11))
+            tint('fff7eb',.6*g((x+4)/3.9,(y-282)/8))
+            tint('fc998c',.38*g(x/16.6,(y-326)/5.4))
+            tint('f88a86',.47*g(x/12.45,(y-328.4)/2.8))
+            tint('e07a72',.54*g(x/13.7,(y-325)/2.2))
+            tint('ca7972',.138*g(x/7.55,(y-335.5)/2.45))
+            tint('fffaf1',.85*g((x+4.15)/2.96,(y-328.9)/.61))
+            tint('fff5e2',.62*g((x-2.15)/2.35,(y-328.68)/.59))
+            tint('ffede1',.65*g((x-6.48)/.69,(y-328.36)/.43))
+            tint('e59486',.53*g((u-.61)/.021,(v-.862)/.052))
+            tint('bd605e',.51*g((u-.607)/.011,(v-.875)/.021))
+            tint('ffe3da',.27*g((u-.62)/.005,(v-.861)/.023))
             tint('eeb4a6',.65*((v>=.737)&(v<=.759)))
             tint('e79c8f',.67*((v>.759)&(v<=.774)))
         if name=='Iris':
@@ -75,6 +78,7 @@ def paint(name,size):
             r=np.hypot(2*u-1,2*v-1)
             tint('793140',.78)
             tint('4f1e31',.68*g((u-.5)/.35,(v-.75)/.24))
+            tint('f99086',.76*g((u-.5)/.154,(v-.5)/.133))
             tint('ac5560',.54*g((u-.5)/.56,(v-.23)/.25))
             tint('c46c6b',.87*np.clip((r-.77)/.22,0.,1.))
         if name=='Tongue':

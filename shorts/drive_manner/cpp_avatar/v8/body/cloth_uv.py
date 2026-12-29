@@ -110,9 +110,9 @@ def panels(obj,count,fold=False):
 
 # Scales are pixels per mm. Integer repeats keep the fine yarn legible in
 # indexed PNGs. The 45-degree diagonal period is measured normal to the yarn.
-KNIT=np.array([17/2.2,8/1.7])
+KNIT=np.array([17/2.2,9/1.7])
 WOOL=np.array([4.,11/3])/(.9*np.sqrt(2.))
-KNIT_SIZE=(4000,3460)
+KNIT_SIZE=(3980,3872)
 WOOL_SIZE=(3410,4068)
 LINING_SIZE=(590,3810)
 
@@ -127,12 +127,15 @@ def strips(obj,count,scale,size,fold=False):
     # Disjoint charts. Splits are hidden in the folds and do not split the mesh.
     groups=np.split(uv,2)
     y=5
-    for group in groups:
+    for j,group in enumerate(groups):
         x=9
         for q in group:
             q+=np.array([x,y])
             x=int(np.ceil(q[:,:,0].max()))+22
         assert x<size[0],(obj.name,x)
+        if not fold:
+            # Leave the top right for three collar charts.
+            assert j==0 or (x<2740 and y>=1880), (x,y)
         y=int(np.ceil(group[:,:,:,1].max()))+16
     assert y-10<size[1],(obj.name,y)
     obj.charts=uv
@@ -169,4 +172,4 @@ def unwrap(parts):
             u=np.r_[0,np.cumsum(across)]/across.sum()
             v=np.r_[0,np.cumsum(along)]/along.sum()
             x,y=np.meshgrid(u,v)
-            p.uv=corners(np.stack([x,y],axis=-1)[None]).tolist()
+            p.uv=corners(np.stack([y,x],axis=-1)[None]).tolist()

@@ -16,6 +16,9 @@ def report(stem,ext='json'):
     return OUT/(stem+SUFFIX+'.'+ext)
 S=.00068
 Y0=1.657+S*9
+# Index of the visible edge in each aperture. Ring zero is the outer boundary.
+RIM=16
+RETURN=4
 def world(p):
     return np.asarray(p)*(S,-S,S)+(0,Y0,0)
 def sat(t):

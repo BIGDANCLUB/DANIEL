@@ -82,6 +82,26 @@ class Part:
         for r in range(m):
             a,b=(vs[r],vs[r+1]) if vs is not None else (r/m,(r+1)/m)
             self.bridge(rows[r],rows[(r+1)%len(rows)],a,b,flip,ring)
+    def retain_bounds(self,controls):
+        """Constrain interpolation overshoot to the original garment extents.
+        Preserve existing vertices and deltas, both at rest and at each key."""
+        anchors=np.asarray(controls).ravel()
+        def limit(x):
+            ref=x[anchors]
+            return np.clip(x,ref.min(0),ref.max(0))
+        pos=np.asarray(self.p)
+        base=limit(pos)
+        for deltas in self.morph.values():
+            target=pos.copy()
+            for i,d in deltas.items():target[i]+=d
+            bounded=limit(target)
+            # glTF stores base + offset as two float32 values in metres.
+            # Allow for that addition's rounding at newly clipped extremes.
+            bounded+=np.sign(target-bounded)*(-.0001)
+            moved=(base!=pos)|(bounded!=target)
+            for i in np.flatnonzero(moved.any(axis=1)):
+                deltas[int(i)]=bounded[i]-base[i]
+        self.p=list(base)
     def compact(self):
         remap={v:i for i,v in enumerate(sorted(set(v for f in self.f for v in f)))}
         for k in ('p','ao','tint','w'):
@@ -129,14 +149,22 @@ class Part:
     def bind_normals(self,p):
         n=self.normal(p)
         if self.tile=='Bodice / rib knit':
-            y=np.asarray(self.p)[:,1]
-            reach=np.clip((y-1100)/48,0,1)*np.clip((1312-y)/68,0,1)
-            soft=self.course_average(n,.45*reach,10)
-            # Keep the lower half of the ribbed panel in a gentle gradient.
-            # The stitches remain in tangent space over that broader normal.
-            shade=np.exp(-((y-1173)/52)**4)
-            soft[:,1]*=1-.26*shade
-            return soft/np.maximum(np.linalg.norm(soft,axis=1,keepdims=True),1e-12)
+            # Filter the substrate, including the shoulder transition, before
+            # adding back the small periodic turn of each raised rib.
+            x,y,z=np.asarray(self.p).T
+            lower=np.exp(-((y-1177)/57)**4)
+            reach=np.clip((y-1092)/30,0,1)*np.clip((1330-y)/60,0,1)
+            soft=self.course_average(n,.13+.48*reach,40)
+            soft[:,1]*=1-.28*lower
+            for grid in self.fabric_grid:
+                tangent=np.gradient(p[grid],axis=1)
+                tangent/=np.linalg.norm(tangent,axis=2,keepdims=True)
+                tilt=-.049*np.sin(np.arange(grid.shape[1])*tau/8)
+                soft[grid]+=tangent*tilt[None,:,None]*(1-.53*lower[grid][...,None])
+            return soft/np.linalg.norm(soft,axis=1,keepdims=True)
+        if self.tile=='Collar / stand':
+            soft=self.course_average(n,np.full(len(n),.51),3)
+            return soft/np.linalg.norm(soft,axis=1,keepdims=True)
         if self.tile!='arm':return n
         # Carry the broader upper arm highlight up through the compressed folds
         # of the armpit. Ease into the real arm section before the deltoid ends.
@@ -152,11 +180,13 @@ class Part:
         for _ in range(3):
             rows+=.27*influence[:,:,None]*(np.roll(rows,-1,1)+np.roll(rows,1,1)-2*rows)
         return n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)
-def pipe(name,mat,path,radius,w,n=8,closed=False,ref=(0,0,1),group=None,line=.4,tile=None):
+def pipe(name,mat,path,radius,w,n=8,closed=False,ref=(0,0,1),group=None,line=.4,tile=None,span=1):
     part=Part(name,mat,group,line,tile)
     rows=[];path=np.array(path)
     for j,p in enumerate(path):
-        d=unit(path[(j+1)%len(path) if closed else min(j+1,len(path)-1)]-path[j-1 if j or closed else 0])
+        head=path[(j+span)%len(path) if closed else min(j+span,len(path)-1)]
+        tail=path[j-span if closed else max(j-span,0)]
+        d=unit(head-tail)
         u=unit(np.cross(d,ref if not callable(ref) else ref(j)))
         v=np.cross(d,u)
         row=[]

@@ -14,8 +14,8 @@ def morph(m,values):
 
 def winding(skin,p):
     for name,loop in skin.topology.items():
-        # The last two rings deliberately turn back inside the face.
-        q=p[np.asarray(loop[:12]),:2]
+        # Stop at the rolled edge. The inner faces turn back into the socket.
+        q=p[np.asarray(loop[:RIM+1]),:2]
         a=q[:-1]
         b=q[1:]
         c=np.roll(b,-1,axis=1)
@@ -80,8 +80,7 @@ def spoken_smiles():
 
 def inside(skin):
     tri,_=export.flatten([skin])
-    # The first eleven rings extend to the lip. The final two turn towards the lining.
-    ids=np.ravel(skin.topology['mouth',1][:12])
+    ids=np.ravel(skin.topology['mouth',1][:RIM+1])
     test=tri[np.isin(tri,ids).all(1)]
     worst=1.e6
     poses=[{},*({k:1.} for k in face.MOUTH),*spoken_smiles()]
@@ -128,7 +127,7 @@ def smile_metrics(skin):
     """Measure final control points in millimetres, including the jaw transform."""
     mm=1000*S
     parts={m.name:m for m in PARTS}
-    lip=skin.topology['mouth',1][11]
+    lip=skin.topology['mouth',1][RIM]
     corners=lip[::len(lip)//2]
     rest=skin.p[corners]
     smile=skin.shapes['smile'][corners]
@@ -152,8 +151,8 @@ def smile_metrics(skin):
     clearance=1.e6
     for side,label in [(-1,'R'),(1,'L')]:
         rings=skin.topology['eye',side]
-        region=tri[np.isin(tri,np.ravel(rings[:12])).all(1)]
-        lid=rings[11]
+        region=tri[np.isin(tri,np.ravel(rings[:RIM+1])).all(1)]
+        lid=rings[RIM]
         n=len(lid)//2
         for s,b in product((.25,.5,.75,1.),(0.,.5,.8,.9,.95,1.)):
             pose={'smile':s,'blink':b}
@@ -195,15 +194,19 @@ def verify():
         try:winding(skin,morph(skin,values))
         except AssertionError as e:raise AssertionError((values,e)) from e
     worst=inside(skin)
-    offsets=[(z-face.surf(x,y))*1000*S for m in PARTS if m.name.startswith(('Fringe blade.','Fringe rim.','Fly.'))
+    offsets=[(z-face.skin_depth(x,y))*1000*S for m in PARTS if m.name.startswith(('Fringe blade.','Fringe rim.','Fly.'))
              for x,y,z in m.p if 109<=y<=220]
     print(len(trials),'poses. Oral clearance',round(worst,4),'px. Forehead range',min(offsets),max(offsets),'mm')
     assert 3<=min(offsets) and max(offsets)<=12
     assert worst>=0
-    record=dict(poses=len(trials),loops_per_aperture=13,oral_minimum_px=round(worst,3),eye=eye_clearance(),
+    lip=skin.topology['mouth',1][RIM]
+    centres=[lip[len(lip)//4],lip[len(lip)*3//4]]
+    record=dict(poses=len(trials),loops_per_aperture=RIM+RETURN,visible_loops=RIM,
+                eye_vertices_per_ring=len(skin.topology['eye',1][RIM]),mouth_vertices_per_ring=len(lip),
+                oral_minimum_px=round(worst,3),eye=eye_clearance(),
                 smile=smile_metrics(skin),spoken_smiles=len(list(spoken_smiles())),
                 fringe_depth_mm=[round(min(offsets),3),round(max(offsets),3)],
-                centre_gap_px={k:round(float(np.ptp(p[np.asarray(skin.topology['mouth',1][11])[[19,57]],1])),3)
+                centre_gap_px={k:round(float(np.ptp(p[centres,1])),3)
                                 for k,p in skin.shapes.items() if k in face.MOUTH})
     report('deformation').write_text(json.dumps(record,indent=2)+'\n')
 if __name__=='__main__':verify()

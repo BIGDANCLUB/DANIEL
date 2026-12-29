@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {load,stage,finish} from '../look/studio.mjs'
 
-export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', wireOnly='', look=true, preview=false, variant='a'}) {
+export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', wireOnly='', look=true, preview=false, variant='a', assembled=''}) {
  const r = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
  r.setSize(size*ss,size*ss)
  r.shadowMap.enabled = shadow && !wire
@@ -17,7 +17,8 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
  key.shadow.bias=-.00007
  }
  const suffix=variant==='b'?'_b':''
- const {S,info} = await load(r,'/cpp_avatar/v8/head/'+(preview?'out/.preview.glb':'head'+suffix+'.glb'),look&&!wire)
+ const modelFile=assembled || (preview?'out/.preview.glb':'head'+suffix+'.glb')
+ const {S,info,vrm} = await load(r,'/cpp_avatar/v8/head/'+modelFile,look&&!wire)
  if(info.miss?.length)console.log('missing',JSON.stringify(info.miss))
  scene.add(S)
  const sources=[S]
@@ -58,6 +59,12 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
     if(i!==undefined)o.morphTargetInfluences[i]=val
    }
   })
+  if(vrm?.expressionManager){
+   const manager=vrm.expressionManager
+   manager.resetValues()
+   for(const [key,val] of Object.entries(face))manager.setValue(key,val)
+   manager.update()
+  }
   // Draw the stored Blender edges at the deformed control positions too.
   const v=new T.Vector3()
   for (const [obj,g] of deformedLines) {

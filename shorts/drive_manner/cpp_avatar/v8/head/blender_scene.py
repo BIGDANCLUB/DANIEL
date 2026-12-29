@@ -116,6 +116,7 @@ def create_part(source,parent,rig,mat):
 
 def summarize(scene):
     totals=defaultdict(Counter)
+    skin={}
     for ob in scene.objects:
         if ob.type!='MESH':continue
         m=ob.data
@@ -133,8 +134,11 @@ def summarize(scene):
         count=Counter(p.loop_total for p in m.polygons)
         assert set(count)<={3,4},(ob.name,count)
         assert len(m.uv_layers) and m.color_attributes.get('COLOR_0')
+        if m.materials[0].name=='FaceSkin':skin[ob.name]=count[4]
         totals[m.materials[0].name].update(parts=parts,quads=count[4],triangles=count[3],triangulated=2*count[4]+count[3])
-    return dict(total=sum(totals.values(),Counter()),materials=totals)
+    count=skin['Face']+skin['Neck']
+    return dict(total=sum(totals.values(),Counter()),materials=totals,skin_quads=skin,
+                face_and_neck=count,face_and_neck_relative_to_S1=round(count/8030,4))
 
 def save(images):
     assert bpy.app.version[:2]==(5,1),bpy.app.version

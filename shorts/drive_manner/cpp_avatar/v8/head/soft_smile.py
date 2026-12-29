@@ -1,4 +1,4 @@
-"""S1 contact sheet. Use the shared perspective studio, one angle at a time."""
+"""F1 retest of the S1 smiles. Use the shared perspective studio, one angle at a time."""
 from PIL import Image, ImageDraw, ImageOps
 
 from mesh import HERE, OUT
@@ -42,7 +42,7 @@ def sheet():
     def label(x,y,text,size,color=ink,anchor='lm',weight='Medium'):
         draw.text((x,y),text,anchor=anchor,font=font(size,weight),fill=color)
     label(pad,52,'水無瀬　やわらかい笑顔',46,weight='Bold')
-    label(right,52,'案 B　 /　 S1',34,rose,'rm','Bold')
+    label(right,52,'案 B　 /　 F1',34,rose,'rm','Bold')
     def header(x1,x2,title,fill):
         draw.rectangle((x1,100,x2-1,top-gap-1),fill=fill)
         label((x1+x2)//2,130,title,30,'white','mm','Bold')
@@ -75,7 +75,7 @@ def sheet():
             out.paste(pic,(left+j*(w+gap),y))
     label(pad,bottom+35,'表情は各 100%　　＋ は両方を 100% ずつ重ねた状態',24,muted)
     label(right,bottom+35,'head_b.glb　＋　body.glb　　 /　　 look　　2.2 m　　画角 8°',24,muted,'rm')
-    out.save(OUT/'soft_smile.jpg',quality=96,subsampling=0)
+    out.save(OUT/'soft_smile_f1.jpg',quality=96,subsampling=0)
 
 if __name__=='__main__':
     sheet()

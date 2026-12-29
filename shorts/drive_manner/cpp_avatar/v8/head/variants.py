@@ -13,28 +13,28 @@ POSES=['blink','smilingEyes','worried','surprised']
 def font(sz,style='Medium'):
     return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-'+style+'.ttc',sz,index=0)
 
-def reference(key):
+def reference(key,*,centre=CENTRE,span=RANGE,size=SIZE,side_z=.0276,angle_z=.024):
     # For the oblique illustration use one similarity transform about the eyes.
     # Its head tilt, expression and original camera differ from the neutral mesh.
     if key=='front':
         file='orig_faces.png'
-        a,b,x,y=1.,0.,317.5,CENTRE+.5
+        a,b,x,y=1.,0.,317.5,centre+.5
     elif key=='side':
         file='orig_turnaround.png'
         a,b=155/364,0.
-        x,y=762.5-a*(.0276/S),9.5+a*(CENTRE-9)
+        x,y=762.5-a*(side_z/S),9.5+a*(centre-9)
     else:
         file='orig_illust.png'
         theta=math.radians(33.5)
         a,b=.771*cos(theta),.771*sin(theta)
-        dx,dy=sin(math.radians(32))*(110.4-.024/S),CENTRE-242.2
+        dx,dy=sin(math.radians(32))*(110.4-angle_z/S),centre-242.2
         x,y=275.7+a*dx+b*dy,185.6+a*dy-b*dx
     im=Image.open(REF/file).convert('RGB')
-    x-=(a+b)*RANGE/2
-    y-=(a-b)*RANGE/2
-    a*=RANGE/SIZE
-    b*=RANGE/SIZE
-    return im.transform((SIZE,SIZE),Image.Transform.AFFINE,(a,b,x,-b,a,y),Image.Resampling.BICUBIC,fillcolor='white')
+    x-=(a+b)*span/2
+    y-=(a-b)*span/2
+    a*=span/size
+    b*=span/size
+    return im.transform((size,size),Image.Transform.AFFINE,(a,b,x,-b,a,y),Image.Resampling.BICUBIC,fillcolor='white')
 
 def draw_people():
     for v in ['a','b']:

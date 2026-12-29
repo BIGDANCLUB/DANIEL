@@ -112,13 +112,16 @@ def readback(doc):
     from PIL import Image
     packed=[image.packed_file.data for image in bpy.data.images if image.packed_file]
     assert all('uri' not in r for r in doc['buffers']+doc['images'])
+    resolutions=Counter()
     for image in doc['images']:
         v=doc['bufferViews'][image['bufferView']]
         start=bin_start+v.get('byteOffset',0)
         raw=buf[start:start+v['byteLength']]
         assert raw==(ROOT/'textures'/(image['name']+'.png')).read_bytes() and raw in packed
         with Image.open(io.BytesIO(raw)) as tex:
-            assert tex.size==(2048,2048) and tex.format=='PNG'
+            n=4096 if image['name'].startswith(('Yarn_','Twill_')) else 2048
+            assert tex.size==(n,n) and tex.format=='PNG'
+            resolutions[n]+=1
             tex.verify()
     def data(i):
         a=doc['accessors'][i]
@@ -126,6 +129,7 @@ def readback(doc):
         k={'VEC3':3,'VEC4':4,'SCALAR':1,'VEC2':2,'MAT4':16}[a['type']]
         dtype={5126:'<f4',5121:'u1',5123:'<u2'}[a['componentType']]
         return np.frombuffer(buf,dtype,count=a['count']*k,offset=bin_start+v.get('byteOffset',0)+a.get('byteOffset',0)).reshape((-1,k))
+    assert resolutions=={4096:6,2048:6}
     ib=data(doc['skins'][0]['inverseBindMatrices'])
     assert np.allclose(ib[:,12:15],-J/1000,atol=2e-7)
     assert len(doc['meshes'])==len(groups())
@@ -175,7 +179,8 @@ def readback(doc):
         assert iv==len(obj.data.vertices) and count==len(idx)
     assert max_error<.001 and max_weight<1e-6,(max_error,max_weight)
     return dict(maxPositionOrShapeDeltaMm=round(float(max_error),7),maxWeightDelta=float(max_weight),
-                uvCornersMatch=True,colorsMatch=True,identicalPackedPng2048=len(packed))
+                uvCornersMatch=True,colorsMatch=True,identicalPackedPng2048=resolutions[2048],
+                identicalPackedPng4096=resolutions[4096])
 
 def glb_check():
     doc=readjson(ROOT/'body.glb')
@@ -185,6 +190,8 @@ def glb_check():
     bpy.ops.wm.open_mainfile(filepath=str(ROOT/'body.blend'),load_ui=False)
     report=counts()
     assert report==json.loads((OUT/'counts.json').read_text())
+    assert report['total']['parts']==221 and report['total']['quads']<=45000
+    assert (ROOT/'body.glb').stat().st_size<=25000000
     assert ntri==report['total']['triangulated'] and keys==report['shapeKeys']
     assert len(doc['images'])==report['packedImages']==12
     return {'comparison':readback(doc),'bindNodesIdenticalToV7':True,'glbTriangles':ntri,'blendReopened':True,

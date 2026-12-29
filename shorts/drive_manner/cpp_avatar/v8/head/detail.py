@@ -4,14 +4,30 @@ from mesh import *
 def ears():
     for s,side in [(1,'L'),(-1,'R')]:
         def pt(x,y,z=0):
-            base=ga((y-14)/16)*smooth((-x-3)/14)
-            return np.array([s*(106+.605*x+.81*z-7*y/34-16*base),264+y,-35-.888*x+.59*z+10*y/34+10*base])
+            base=ga((y-12)/19)*smooth((-x-4)/15)
+            # Bury the medial root of the rim in the temple. Retain the
+            # original frame for the ear and the stud on the lobe.
+            root=ga((y+12)/10.5)*smooth((-x-6)/12)
+            z*=1.-.62*root
+            return np.array([s*(106+.605*x+.81*z-7*y/34-14.2*base-3.9*root),
+                             264+y,-35-.888*x+.59*z+10*y/34+10*base])
         m=Mesh('Ear.'+side,'FaceSkin',flip=s<0,line=.62)
         # Front and rear share one rolled edge. The lobe softens into the jaw.
-        cross=[(.12,-7),(.36,-7.8),(.56,-7),(.74,-5.5),(.9,-3.8),(.98,-2),
-               (1,0),(.976,3.1),(.939,5.7),(.877,7.2),(.82,6.5),(.764,4),
-               (.72,1.5),(.68,.2),(.61,.15),(.54,.22),(.47,.1),(.40,-.2),(.33,-.6),(.26,-.8),(.19,-1.),(.12,-1.),(.057,-.9)]
-        n=32
+        cross=[(.12,-7),(.36,-7.8),(.56,-7),(.74,-5.5),(.88,-4.1),(.959,-2.83),
+               (.99,-1.55),(1,0),(.994,1.62),(.979,3.31),(.952,4.98),(.922,6.28),
+               (.89,7.06),(.858,7.25),(.825,6.82),(.796,5.77),(.769,4.13),
+               (.744,2.21),(.71,.91),(.67,.35),(.619,.09),(.558,.04),
+               (.496,.01),(.434,-.16),(.372,-.43),(.31,-.73),(.248,-.94),
+               (.186,-1.07),(.124,-1.12),(.078,-1.1),(.039,-1.1)]
+        n=56
+        ridge=7
+        # Let the two crura blend into each other at their junction.
+        def path(points):
+            spline=Curve([(j,*p) for j,p in enumerate(points)])
+            return [spline(t/4) for t in range(4*(len(points)-1)+1)]
+        helix=path([(-7,16),(.8,11),(6,5),(7,-1),(5,-7),(8,-16)])
+        fork=path([(-10,-16),(-5.5,-11),(1,-8),(5,-7)])
+        tragus=path([(-13,-4),(-9,1),(-10,6),(-14,9)])
         def relief(x,y):
             # Smooth distance to the fork of the antihelix and to the tragus.
             def dist(points):
@@ -20,10 +36,10 @@ def ears():
                     t=sat(((c-a)*(x-a)+(d-b)*(y-b))/((c-a)**2+(d-b)**2))
                     result=min(result,(x-mix(a,c,t))**2+(y-mix(b,d,t))**2)
                 return result
-            h=dist([(-8,17),(1,11),(6,6),(7,1),(5,-7),(9,-17)])
-            k=dist([(-10,-16),(-6,-11),(1,-8),(5,-7)])
-            spur=dist([(-13,-4),(-9,1),(-10,6),(-14,9)])
-            return 5.8*exp(-min(h/17,k/12+.33,spur/14+.08))
+            a=exp(-dist(helix)/18)
+            b=.72*exp(-dist(fork)/12)
+            c=.86*exp(-dist(tragus)/15)
+            return 5.8*(1.-(1.-a)*(1.-b)*(1.-c))-1.74*ga((x+2)/6)*ga((y-3.6)/6)
 
         for i,(r,d) in enumerate(cross):
             row=[]
@@ -31,15 +47,21 @@ def ears():
                 a,b=unitcircle(j,n)
                 x=23*r*a*(1-.18*b)-1.5
                 y=34.8*r*b
-                lobe=smooth((y-11)/18)
-                z=d+((lobe*(5-d)+relief(x,y)*smooth((.8-r)/.14)) if i>6 else 0)
-                u=.61+.078*(i<=6)+x*.0014
+                lobe=smooth((y-12)/16)
+                z=d
+                if i>ridge:
+                    fullness=(5.18-.009*(x+1.5)**2)*(1-exp(-24*(1-r)))**.65
+                    rim=mix(d,fullness,lobe)
+                    z=rim+relief(x,y)*smooth((.797-r)/.17)*(1-lobe)*smooth((21-y)/10)
+                u=.61+.078*(i<=ridge)+x*.0014
                 v=.87+y*.0021
-                row.append(m.v(pt(x,y,z),(u,v),ao=.65+.35*smooth(z/5)))
+                row.append(m.v(pt(x,y,z),(u,v),ao=.60+.4*smooth((z+2.7)/8)))
             if i:m.span(prev,row)
             else:m.cap(row,pt(-1.5,0,-7),(.6859,.87))
             prev=row
-        m.cap(prev,pt(-1.5,0,-1.1),(.6079,.87),True)
+        z=-1.1+relief(-1.5,0)
+        centre=m.v(pt(-1.5,0,z),(.6079,.87),ao=.60+.4*smooth((z+2.7)/8))
+        for j in range(n):m.face(prev[j-1],centre,prev[j])
         def mount(x,y,z):
             return np.array([s*(98.2+x*.83+.56*z),296.5+y,-17.9-x*.56+.83*z])
         bone='leftPendant' if s>0 else 'rightPendant'

@@ -6,9 +6,9 @@ def face_charts(m):
     strips={}
     for i,loop in enumerate(m.topology.values()):
         n=len(loop[0])
-        for j in range(3):
-            for k,vid in enumerate(loop[j+11]):
-                strips[vid]=[.032+.928*k/n,.738+i*.012+j*.004]
+        for j,row in enumerate(loop[RIM:]):
+            for k,vid in enumerate(row):
+                strips[vid]=[.032+.928*k/n,.738+i*.012+j*.008/RETURN]
     for f in m.f:
         if len(f)==3:
             ps=m.p[list(f)]

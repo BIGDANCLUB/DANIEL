@@ -15,7 +15,8 @@ def strap():
     for h,d in prof:
         rows.append([part.v(at(i*STEP,h,d),BONE,.82 if d<-3 else .99) for i in range(M)])
     L=len(rows)
-    vs=[0,.047,.075,.12,.33,.4,.47,.68,.725,.758,.8,1.]
+    # The reverse face is nearly 29 mm high. Reserve a full 80 pixels for it.
+    vs=np.r_[np.array([0,.047,.075,.12,.33,.4,.47,.68,.725,.758,.8])*(15/17),1.]
     for k,r in enumerate(rows):
         q=rows[(k+1)%L]
         for j in range(M):
@@ -34,7 +35,7 @@ def strap():
             x=1.64*cos(t)/(85*STEP)
             inner.append(part.v(at((j+x)*STEP,h,-.22),BONE,.61))
             u0.append(((j+dx)/M,vs[5+dy]))
-            u1.append(((j+x)/M,.4+.07*h/3))
+            u1.append(((j+x)/M,(.4+.07*h/3)*(15/17)))
         for i in range(8):
             q=(i+1)%8
             uv=[u0[i],u0[q],u1[q],u1[i]]
@@ -63,7 +64,13 @@ def keeper(k,a):
         for t,u in [(-.062,-1.85),(-.067,-.8),(-.058,.05),(-.045,.27),(.045,.27),(.058,.05),(.067,-.8),(.062,-1.85)]:
             row.append(p.v(at(a+t,h-dz*u,d+dy*u),BONE,.65 if u<-.7 else .966))
         rows.append(row)
-    p.grid(rows)
+    points=np.asarray(p.p)[rows]
+    width=np.linalg.norm(np.roll(points,-1,axis=1)-points,axis=2).mean(0)
+    length=np.linalg.norm(np.diff(points,axis=0),axis=2).mean(1)
+    u=np.r_[0.,np.cumsum(width)]/width.sum()
+    v=np.r_[0.,np.cumsum(length)]/length.sum()
+    for j,(first,second) in enumerate(zip(rows,rows[1:])):
+        p.bridge(first,second,v[j],v[j+1],ui=u)
     # Short individual stitches along the facing side of the front keepers.
     if k<2:
         for edge in (-1,1):
@@ -84,7 +91,14 @@ def buckle():
         for k in range(6):
             q=a+k*pi/10
             path.append([(1 if j in (0,3) else -1)*12.1+2.8*cos(q),1065.45+(1 if j<2 else -1)*10.7+2.8*sin(q),112])
-    pipe('Buckle / gilt frame','Metal',path,(2.35,1.95),BONE,10,True,group='Belt',tile='frame')
+    frame=pipe('Buckle / gilt frame','Metal',path,(2.35,1.95),BONE,10,True,group='Belt',tile='frame')
+    # Allocate the long rails their share of the atlas, preserving the brush
+    # direction and positions of the individual highlights at the corners.
+    P=np.asarray(frame.p).reshape(len(path),10,3)
+    steps=np.linalg.norm(np.roll(P,-1,axis=0)-P,axis=2).max(1)
+    arclength=np.r_[0.,np.cumsum(steps)]/steps.sum()
+    frame.travel=arclength
+    frame.uv=[[(arclength[round(v*len(path))],u) for u,v in face] for face in frame.uv]
     p=[[-15.9,1065.45,112.8],[-15,1065.45,114],[-13,1065.45,114.55],
        [-9,1065.45,114.6],[-2.6,1065.45,113.6],[-.8,1065.45,112.21],[0,1065.45,109.4],[0,1065.45,106.2]]
     pipe('Buckle / pin','Metal',p,lambda j:(1.33 if j in (1,2,3) else 1.03),BONE,8,ref=(0,1,0),group='Belt',tile='pin')
@@ -102,8 +116,9 @@ def tongue():
             ring.append(p.v(at(theta,h*width,d),BONE,.88 if d<.55 else .98))
         rings.append(ring)
     # Allocate the UV width in proportion to the cross-section arc length.
-    vs=np.array([.118,.164,.22,.31,.41,.51,.61,.73,.82,.893,.943,.99,1.027,1.04])
-    vs=(vs-vs[0])/(vs[-1]-vs[0])
+    P=np.asarray(p.p)[rings]
+    ds=np.linalg.norm(np.diff(P,axis=0),axis=2).max(1)
+    vs=np.r_[0,np.cumsum(ds)]/ds.sum()
     for j,(a,b) in enumerate(zip(rings,rings[1:])):
         p.bridge(a,b,vs[j],vs[j+1],flip=True,ring=False,ui=[0,.032,.058,.111,.889,.942,.968,1])
 

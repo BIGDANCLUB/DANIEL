@@ -184,7 +184,7 @@ export async function run(args){
   await detail('boots',920,610,31,11,[0,.10,.045],.254)
  }
  if(args.includes('together')){
-  const head=(await load(r,'/cpp_avatar/v8/head/head.glb')).S
+  const head=(await load(r,args.includes('head_b')?'/cpp_avatar/v8/head/head_b.glb':'/cpp_avatar/v8/head/head.glb')).S
   scene.add(head)
   const g=sheet(1650,1290)
   for(const [k,angle] of [0,39,90].entries()){

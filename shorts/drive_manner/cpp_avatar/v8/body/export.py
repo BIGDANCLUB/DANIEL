@@ -115,7 +115,11 @@ def make_glb(out,tex=None):
         attrs=dict(POSITION=data(pos,bounds=True),NORMAL=data(norm),TEXCOORD_0=data(uv),
             COLOR_0=data(np.rint(np.array(col)*255),'u1',norm=True),JOINTS_0=data(joints,'u1'),WEIGHTS_0=data(weights))
         if 'normalTexture' in doc['materials'][mats[mat]]:
-            attrs['TANGENT']=data(tangent_vectors(pos,norm,uv,indices))
+            # Yarn, twill and belt height maps use +Y toward Blender V+.
+            # The GLB image origin changes, the physical bitangent does not.
+            basis=np.array(uv)
+            if mat in ('Knit','Trim','Skirt','SkirtInner','Belt'):basis[:,1]=1-basis[:,1]
+            attrs['TANGENT']=data(tangent_vectors(pos,norm,basis,indices))
         prim={'attributes':attrs,'indices':data(np.array(indices).reshape(-1,1),'<u2',target=34963),'material':mats[mat]}
         name='Body / '+group+' / '+mat
         mesh={'name':name,'primitives':[prim],'extras':{'singleTriangles':singles}}

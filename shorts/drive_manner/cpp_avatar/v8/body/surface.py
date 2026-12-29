@@ -10,16 +10,17 @@ SIZE=2048
 TAU=np.float32(tau)
 
 class Atlas:
-    def __init__(self,name,materials,normals=True):
+    def __init__(self,name,materials,normals=True,size=SIZE):
+        self.size=size
         self.name=name;self.materials=materials
         self.channels=['color','normal','orm'] if normals else ['color']
         self.rect={}
         self.data={}
         for k,c in zip(self.channels,[(45,44,53),(128,128,255),(255,164,0)]):
-            self.data[k]=np.empty((SIZE,SIZE,3),np.uint8);self.data[k][:]=c
+            self.data[k]=np.empty((self.size,self.size,3),np.uint8);self.data[k][:]=c
     def put(self,tile,x,y,w,h,maps,pad=6):
         # Pixel-space origin at lower left. Leave a gutter for the first mip levels.
-        assert x>=pad and y>=pad and x+w+pad<=SIZE and y+h+pad<=SIZE
+        assert x>=pad and y>=pad and x+w+pad<=self.size and y+h+pad<=self.size
         for k,(a,b,c,d) in self.rect.items():
             assert x+w<=a or a+c<=x or y+h<=b or b+d<=y,(tile,k)
         self.rect[tile]=(x,y,w,h)
@@ -30,7 +31,7 @@ class Atlas:
         for p in parts:
             if p.mat not in self.materials:continue
             x,y,w,h=self.rect[p.tile]
-            p.uv=[[(float((x+u*w)/SIZE),float((y+v*h)/SIZE)) for u,v in uv] for uv in p.uv]
+            p.uv=[[(float((x+u*w)/self.size),float((y+v*h)/self.size)) for u,v in uv] for uv in p.uv]
         paths={}
         for k,pix in self.data.items():
             path=D/(self.name+'_'+k+'.png')
@@ -38,8 +39,10 @@ class Atlas:
                 tmp=path.with_suffix('.writing')
                 pic=Image.fromarray(np.ascontiguousarray(pix[::-1]))
                 # Indexed PNGs keep even the full resolution grain within the mobile budget.
-                pic=pic.quantize(colors=128 if k=='normal' else 192,dither=Image.Dither.NONE)
-                pic.save(tmp,format='PNG',compress_level=7)
+                palettes={'Yarn':{'color':80},'Twill':{'color':64,'normal':96}}
+                levels=palettes.get(self.name,{}).get(k,128 if k=='normal' else 192)
+                pic=pic.quantize(colors=levels,dither=Image.Dither.NONE)
+                pic.save(tmp,format='PNG',compress_level=8 if self.name in ('Yarn','Twill','Hide') else 7)
                 tmp.replace(path)
             paths[k]=path
         for mat in self.materials:tex[mat]=paths
@@ -64,68 +67,16 @@ def maps(col,lum,height,scale,r):
     roughness[:,:,0]=255;roughness[:,:,1]=byte(r*255);roughness[:,:,2]=0
     return albedo(col,lum),n,roughness
 
-def knit_tile(w,h,wales,courses,major,col,along=False):
-    u,v=coords(w,h)
-    if along:u,v=v,u
-    # Draw the two inclined legs of each yarn loop. The narrow end of one row
-    # passes in front of the shoulders of the previous stitch.
-    # A short repeat of yarn tension. Individual rows have a slightly
-    # different slant while the two legs still meet at each loop's point.
-    count_x,count_y=(18,19) if wales==216 else (8,courses)
-    uu,vv=(np.remainder(axis*count,period) for axis,count,period in [(u,wales,count_x),(v,courses,count_y)])
-    x=u*wales+.018*wave(vv*3/count_y+uu*5/count_x)+.013*wave(uu*2/count_x-vv*7/count_y)
-    f=fdist(x)
-    y=v*courses+.043*wave(vv*8/count_y-uu*3/count_x)+.024*wave(uu*4/count_x+vv*9/count_y)
-    if major:y+=.050*wave(u*major)
-    gap=fdist(y-2.18*f+.036*wave(x))
-    thread=np.exp(-(gap/.295)**2)
-    edge=np.exp(-(fdist(x+.50)/.104)**2)
-    core=np.exp(-(f/.072)**2)
-    ply=wave(2*(y-2.18*f)+.072*wave(x*3))
-    strands=wave(3*x+1.6*wave(x)-y*2)
-    yarn=thread*(.955-.58*edge-.46*core+.064*strands)+.042*ply
-    # A wide soft trough threads between the high ribs. The much smaller
-    # knitted stitches carry the high-frequency changes of surface normal.
-    rib=(.5+.5*wave(u*major))**2.47 if major else 0.
-    ridge=(.5-.5*wave(u*major)) if major else 0.
-    trim=major==0
-    lum=.874+(.489 if trim else .361)*yarn+.055*ridge-.148*rib-.162*edge-.085*core
-    height=(.92 if trim else .48)*yarn+.41*ridge-.34*rib-.18*edge-.075*core
-    return maps(col,lum,height,.94,.868-.072*thread+.017*ply)
-
 def fabric(tex,save):
-    a=Atlas('Yarn',['Knit','Trim'])
-    a.put('Bodice / rib knit',16,16,2016,1416,knit_tile(2016,1416,216,152,24,'b12638'))
-    for t,y,w,h,loops,courses,major,col in [
-            ('Collar / stand',1452,1120,236,112,17,56,'b92a3c'),
-            ('Collar / folded binding',1710,1120,144,96,12,0,'222b4b'),
-            ('Collar / welt',1872,1120,154,112,11,0,'222c4b')]:
-        a.put(t,16,y,w,h,knit_tile(w,h,loops,courses,major,col))
-    a.put('Armscye',1160,1452,870,570,knit_tile(870,570,164,12,0,'222e4f',True))
+    from textile import yarn_maps
+    a=Atlas('Yarn',['Knit','Trim'],size=4096)
+    yarn_maps(a)
     a.finish(tex,save)
 
-def twill(w,h):
-    u,v=coords(w,h)
-    a=u*476;b=v*322
-    cross=.51*wave(a+.7*b)+.25*wave(b-1.17*a)+.24*wave(b*1.5+a*.5)
-    warp=fdist(u*14)
-    y=np.clip(((1-v)*682)/672,0,1)
-    fold=np.exp(-(warp/(.160+.075*y**1.45))**2)
-    gather=np.exp(-(warp/.036)**2)*np.exp(-((y-.045)/.105)**2)
-    dip=np.exp(-((v-.024)/.0019)**2)
-    seam=dip*(wave(420*u)>-.5)
-    lum=1+.036*cross-(.25+.15*y)*fold-.13*gather-.25*np.exp(-y/.028)-.12*dip+.24*seam
-    height=.13*cross+.28*seam-.19*dip-.75*fold
-    return maps('343953',lum,height,.72,.755+.036*cross-.04*seam)
-
 def skirt_maps(tex,save):
-    a=Atlas('Twill',['Skirt','SkirtInner'])
-    a.put('Skirt / pressed pleats',16,16,2016,1610,twill(2016,1610))
-    u,v=coords(1428,384)
-    grain=wave(u*360+v*154)+.4*wave(u*270-v*115)
-    a.put('Skirt / inner facing',16,1648,1428,384,maps('22273f',1+.024*grain,.08*grain,.35,.87))
-    for k in range(14):
-        a.put('Pleat tack %02d'%k,1472+k%7*78,1680+k//7*130,60,100,[(69,74,108),(128,128,255),(255,170,0)])
+    from textile import wool_maps
+    a=Atlas('Twill',['Skirt','SkirtInner'],size=4096)
+    wool_maps(a)
     a.finish(tex,save)
 
 def skin(tex,save):
@@ -178,6 +129,48 @@ def pebble(w,h,nx=5,ny=5):
     grain+=.16*rng.normal(size=grain.shape)
     return np.tile(grain.astype('f'),(1+h//len(grain),1+w//grain.shape[1]))[:h,:w]
 
+def burnished(w,h,kind):
+    """Fine pebbled leather, locally compressed and polished on the rolled edge."""
+    from textile import pack,gauss,ramp
+    u,v=coords(w,h)
+    if kind=='strap':
+        # Horizontal 508 mm strip. The back, under the garment, has its own UV.
+        dist=(.4-np.abs(v*(17/15)-.4))*40
+        along=u*144
+        sx,sy=3.64,6.0
+        seam=4.80
+        grain=pebble(w,h,4,7)
+    elif kind=='end':
+        dist=(.5-np.abs(u-.5))*29.6
+        # Carry the two topstitches around the short rounded tip.
+        dist=np.minimum(dist,(1-v)*84+.8)
+        sx,sy=4.18,4.16
+        along=v*21
+        seam=4.00
+        grain=pebble(w,h,4,4)
+    else:
+        dist=(.29-np.abs(u-.29))*24
+        along=v*13
+        sx,sy=5.15,7.9
+        seam=3.52
+        grain=pebble(w,h,5,8)
+    # Flatten the grain at the edge and between the sewing awl marks.
+    d=dist-seam
+    roll=gauss((d+1.44)/.91)
+    shine=gauss((d+1.23)/.42)
+    ditch=gauss(d/.45)
+    thread=gauss((d+.063*np.sin(TAU*along))/.237)*ramp((wave(along)+.92)/.54)
+    if kind=='loop':
+        # Threads on the front two belt loops are individual mesh components.
+        thread=0.
+    grain*=1-.73*roll-.55*ditch
+    grain+=.22*pebble(w,h,2,3)
+    L=1+.18*grain+.097*roll+.084*shine-.38*ditch+.60*thread-.12*gauss(dist/1.4)
+    Z=.055*grain+.081*roll-.101*ditch+.155*thread
+    dy,dx=np.gradient(Z)
+    rough=.489-.029*grain-.168*roll-.046*shine+.059*ditch+.14*thread
+    return pack('28314e',L,-dx*sx,-dy*sy,rough)
+
 def leather_maps(tex,save):
     a=Atlas('Hide',['Leather','Sole','Belt'])
     def leather(tile,x,y,w,h,col,nx,ny,grain_scale=.23):
@@ -197,18 +190,6 @@ def leather_maps(tex,save):
             r=.53
             if tile=='Welt':
                 thread=.33*np.exp(-((v-.76)/.065)**2)*np.clip(1.2*wave(u*126)+.68,0,1)
-        elif tile=='strap':
-            grain=.48*grain+.34*wave(201*u+29*v)+.27*wave(201*u-29*v)
-            seam=np.minimum(abs(v-.121),abs(v-.679))
-            dark=.44*np.exp(-(seam/.019)**2)+.18*np.exp(-((v-.76)/.08)**2)
-            thread=.74*np.exp(-(seam/.0102)**2)*np.clip(1.6*wave(u*144)+1.,0,1)
-            wear=.09*np.exp(-((seam-.043)/.018)**2)
-            r=.426
-        elif tile.startswith('Keeper'):
-            grain=.5*grain+.27*wave(12*u-26*v)+.25*wave(12*u+26*v)
-            seam=np.minimum(abs(u-.379),abs(u-.495))
-            dark=.19*np.exp(-(seam/.025)**2)
-            wear=.12*np.exp(-((seam-.126)/.045)**2)
         elif tile=='Turned boot top':
             dark=.36*np.exp(-((v-.235)/.043)**2)+.44*(v>.59)
             thread=.69*np.exp(-((v-.235)/.02)**2)*np.clip(1.6*wave(u*72)+.78,0,1)
@@ -230,15 +211,15 @@ def leather_maps(tex,save):
     leather('Heel lift',1744,710,280,500,'2e201f',3,4)
     leather('Welt',16,1232,1280,104,'452b25',4,4)
     leather('Zip tape',1328,16,704,448,'3a221d',5,4)
-    leather('strap',16,1356,1856,272,'272e49',4,5,.15)
+    a.put('strap',16,1356,1856,272,burnished(1856,272,'strap'))
     for j in range(6):
-        leather('Keeper '+str(j),16+145*j,1648,124,350,'28304c',4,5)
+        a.put('Keeper '+str(j),16+145*j,1648,124,350,burnished(124,350,'loop'))
     for k in range(2):
         for s in (-1,1):
             for j in range(9):
                 index=k*18+((s+1)//2)*9+j
-                a.put('thread %d %d %d'%(k,s,j),908+index*31,1648,18,72,
-                    [(67,76,105),(128,128,255),(255,186,0)])
+                a.put('thread %d %d %d'%(k,s,j),908+index*27,1648,18,72,
+                    [(67,76,105),(128,128,255),(255,186,0)],pad=4)
     for i,t in enumerate(['Toe piping','Side seam','Counter seam','Topstitch','Zip cord -1','Zip cord 1']):
         u,v=coords(123,278)
         c='ad7d60' if t in ('Topstitch','Welt stitching') else '54362e' if t=='Toe piping' else '39231f'
@@ -246,16 +227,17 @@ def leather_maps(tex,save):
     u,v=coords(236,276)
     thread=np.exp(-((u-.5)/.189)**6)*np.clip(wave(v*26)*2+.83,0,1)
     a.put('Welt stitching',1787,1746,236,276,maps('633f33',.81+.39*thread,.33*thread,.86,.5))
-    u,v=coords(124,248)
-    st=np.minimum(abs(u-.122),abs(u-.878))
-    line=np.clip(wave(v*21)*1.74+.76,0,1)*np.exp(-(st/.010)**2)
-    a.put('Short tongue',1891,1366,124,248,maps('272e49',1+.055*pebble(124,248)+.55*line-.29*np.exp(-(st/.02)**2),.18*line-.21*np.exp(-(st/.018)**2),.47,.47))
+    a.put('Short tongue',1891,1366,124,352,burnished(124,352,'end'))
     a.finish(tex,save)
     m=Atlas('Hardware',['Metal'],False)
     keys=sorted(set(p.tile for p in parts if p.mat=='Metal'))
     for i,t in enumerate(keys):
         col='f1bd73' if t in ('frame','pin','hinge') else '64524a' if 'eyelet' in t else '8e6340' if t.startswith('Tooth') else 'ba8758'
-        u,v=coords(232,232)
-        factor=1+(.035*wave(24*v)+.045*wave(4*u))*(t=='frame')
-        m.put(t,16+(i%8)*252,16+(i//8)*252,232,232,[albedo(col,factor)])
+        if t=='frame':
+            travel=next(p.travel for p in parts if p.tile==t)
+            s,u=coords(772,232)
+            v=np.interp(s,travel,np.linspace(0,1,len(travel)))
+            m.put(t,1100,1780,772,232,[albedo(col,1+.035*wave(24*v)+.045*wave(4*u))])
+        else:
+            m.put(t,16+(i%8)*252,16+(i//8)*252,232,232,[albedo(col,1.)])
     m.finish(tex,save)

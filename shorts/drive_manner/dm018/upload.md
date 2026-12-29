@@ -1,4 +1,4 @@
-# DM-018 投稿用（解説＝青山龍星・ノーマル・58.5秒：shorts/release/drive_manner/DM-018_draft4.mp4。draft1〜3 は古い版。2026-12-29）
+# DM-018 投稿用（完成。解説＝青山龍星・ノーマル・58.5秒：shorts/release/drive_manner/DM-018.mp4）
 
 ## タイトル
 ```

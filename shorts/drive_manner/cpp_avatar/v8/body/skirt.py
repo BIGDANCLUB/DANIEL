@@ -2,7 +2,7 @@
 from mesh import *
 from functools import lru_cache
 N=14
-COLS=13
+COLS=26
 # Height measured from the seam allowance just inside the waistband.
 SK=[(0,78,102,-41),(12,84,105,-46),(38,99,112,-63),(86,120,121,-84),(143,137,132,-101),
     (230,157,148,-121),(400,197,178,-156),(580,239,209,-199),(672,261,224,-222)]
@@ -42,7 +42,8 @@ def location(k,t):
     c=k+wind+lerp(-.124,.070,t)+.131*sin(6*b+.33)*(.86-.21*t)
     return c,q
 
-def dart(d,k,i):
+@lru_cache(1024)
+def lip(d,k):
     t=d/672
     l,ql=location(k,t);r,qr=location(k+1,t)
     shoulder=.19+.075*sin(k*tau*5/N+1.01)
@@ -50,10 +51,27 @@ def dart(d,k,i):
     # Round off both lips with three tangent changes before the broad crest.
     off=[l,l+.29*ql,l+.64*ql,lo,lerp(lo,hi,.092),lerp(lo,hi,shoulder),
          lerp(lo,hi,.394),lerp(lo,hi,.607),lerp(lo,hi,.809),lerp(lo,hi,.921),
-         hi,r-.64*qr,r-.29*qr][i]
-    a=tau*off/N
-    valley=[1,.929,.653,.351,.18,.080,.010,.013,.067,.164,.318,.668,.929][i]
-    return a,valley
+         hi,r-.64*qr,r-.29*qr,r]
+    valley=[1,.929,.653,.351,.18,.080,.010,.013,.067,.164,.318,.668,.929,1]
+    # Evaluate the same fold between the original stops, keeping the angular
+    # coordinate monotonic even on the narrow side of a compressed pleat.
+    samples=[]
+    for i in range(13):
+        a,b=off[i],off[i+1]
+        slopes=[]
+        for j in (i,i+1):
+            if j==0 or j==13:
+                slopes.append(0.)
+            else:
+                l=(valley[j]-valley[j-1])/(off[j]-off[j-1])
+                r=(valley[j+1]-valley[j])/(off[j+1]-off[j])
+                slopes.append(2*l*r/(l+r) if l*r>0 else 0.)
+        mid=(valley[i]+valley[i+1])*.5+(b-a)*(slopes[0]-slopes[1])/8
+        samples.extend([(tau*a/N,valley[i]),(tau*(a+b)/(2*N),mid)])
+    return samples
+
+def dart(d,k,i):
+    return lip(d,k)[i]
 
 def press_angle(d,a):
     # Ease each pressed dart out below the hip. As the hem releases, adjacent
@@ -112,6 +130,7 @@ def skirt():
     obj=Part('Skirt / pressed pleats','Skirt','Skirt',.40)
     rows=[];vs=[]
     stations=[0,10,22,58,100,139,174,222,302,372,415,452,490,532,570,607,640,665,670,672]
+    stations=sorted(stations+[(a+b)*.5 for a,b in zip(stations,stations[1:])])
     for d in stations:
         row=[]
         for k in range(N):
@@ -122,14 +141,14 @@ def skirt():
     # The hem turns in and runs back up 6 mm. Keep a rounded edge at its fold.
     wrapped=np.array(obj.p)+np.array(list(obj.morph['seatDrape'].values()))
     around=wrapped[rows[-1]]
-    down=around-wrapped[rows[-4]]
+    down=around-wrapped[rows[-7]]
     across=np.roll(around,-1,axis=0)-around
     inside_n=np.cross(across,down)
     inside_n/=np.linalg.norm(inside_n,axis=1,keepdims=True)
     inside_n+=np.roll(inside_n,1,axis=0)
     inside_n/=np.linalg.norm(inside_n,axis=1,keepdims=True)
     outer_rows=rows.copy()
-    for q,(inset,stn) in enumerate([(1.03,-1),(1.77,-2),(1.73,-3)]):
+    for q,(inset,stn) in enumerate([(1.03,-1),(1.77,-3),(1.73,-5)]):
         row=[]
         d=stations[stn]
         for j,src in enumerate(outer_rows[stn]):
@@ -143,6 +162,8 @@ def skirt():
             obj.morph["seatDrape"][v]=obj.morph["seatDrape"][src]+pad+inside_n[j]*inset*.46
         rows.append(row);vs.append((8,6,0)[q]/682)
     obj.grid(rows,flip=True,vs=vs)
+    obj.fabric_grid=np.asarray(rows)
+    obj.drop=np.array(stations+[673,675,680])
     # A half lining follows the skirt across the lap and finishes above the hem.
     lining=Part('Skirt / inner facing','SkirtInner','Skirt',.30)
     rows=[]
@@ -159,6 +180,7 @@ def skirt():
             row.append(v)
         rows.append(row)
     lining.grid(rows)
+    lining.fabric_grid=np.asarray(rows)
     for k in range(N):
         # A small bar tack anchoring both lips of each gather.
         tack=Part('Pleat tack %02d'%k,'Skirt','Skirt',.21)

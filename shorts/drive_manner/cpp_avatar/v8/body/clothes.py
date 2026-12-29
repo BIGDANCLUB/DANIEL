@@ -7,17 +7,25 @@ def collar():
       ('Collar / folded binding','Trim',[(1405,37.5,39.9),(1406,39,41),(1408,39.4,41.6),(1415.4,39.6,42),(1417,39,41.5),(1417.6,37.5,40),(1417,35.8,38.4),(1415.4,35,37.5),(1406,35,37.5),(1401,36,38.2)]),
       ('Collar / welt','Trim',[(1361,44,49),(1360,46.8,51),(1361.3,48.2,52),(1364,47.5,51.4),(1368,46,49.5),(1370,44.6,48.1),(1370,43.5,46.5)])]:
         part=Part(name,mat,'Neckband',.54)
+        # Keep all 48 original meridians, with six sections per standing rib.
+        count=336 if mat=='Knit' else 96
         rows=[]
         for j,(y,x,z) in enumerate(section):
             row=[]
-            for k in range(48):
-                a=tau*k/48
+            for k in range(count):
+                a=tau*k/count
+                flute=.12*(1-cos(56*a))*.5 if mat=='Knit' else 0.
                 h=y-14*sstep(1367,1404,y)-(5.7 if y<1380 else 4)*cos(a)
-                row.append(part.v([x*sin(a),h,-9+z*cos(a)+1.9*sstep(1364,1400,h)],tr(h),.60 if j>5 and mat=='Trim' else .97))
+                occ=.60 if j>5 and mat=='Trim' else .97
+                row.append(part.v([(x+flute)*sin(a),h,-9+(z+flute)*cos(a)+1.9*sstep(1364,1400,h)],tr(h),occ))
             rows.append(row)
-        path=np.array(part.p).reshape(len(section),48,3)
+        path=np.array(part.p).reshape(len(section),count,3)
         lengths=np.linalg.norm(np.diff(path,axis=0),axis=2).mean(axis=1)
         part.grid(rows,vs=np.r_[0,np.cumsum(lengths)]/lengths.sum())
+        part.fabric_grid=np.asarray(rows)
+        if mat=='Knit':
+            # Ease the normals over each rounded ridge.
+            part.relief=.24
 
 def tuck(y,z):
     return 13*exp(-((y-1214)/43)**2-((z+9)/49)**2)
@@ -53,10 +61,8 @@ def knit():
     yy=yy[:18]+[scye(pi/2-i*pi/18)[1] for i in range(1,19)]
     part=Part('Bodice / rib knit','Knit','Bodice',.73)
     n=48
-    edge=[[],[]]
     lower=[];grids=[[],[]]
     for side in (0,1):
-        prev=None
         for j,y in enumerate(yy):
             rx,front,back,angle=profile(shape,y)
             row=[]
@@ -90,16 +96,13 @@ def knit():
                 if not side:z+=2.1*sin(a*2)**2*sstep(1150,1195,y)*sstep(1280,1220,y)
                 h=y-sstep(1310,1364,y)*5.7*cos(a)*(1-u**8)+sstep(1120,1085,y)*1.6*sin(3*a)
                 if y>=1214:h+=hfit
-                occ=1-.115*(.5+.5*rib)**1.22-.20*sstep(1100,1080,y)-.10*sstep(1353,1364,y)
+                occ=1-.20*sstep(1100,1080,y)-.10*sstep(1353,1364,y)
                 x-=np.sign(x)*tuck(h,z)*sstep(39,90,abs(x))
                 idx=part.v([x,h,z],facing_weights(x,h,z),occ)
                 row.append(idx)
             if side==0:lower.append(row)
             grids[side].append(row)
-            if prev:part.bridge(prev,row,(yy[j-1]-1063)/303,(y-1063)/303,ring=False,ui=[(i/n+side)*.5 for i in range(n+1)])
-            if y>=1214:
-                for s in (0,1):edge[s].append(part.p[row[n if s!=side else 0]])
-            prev=row
+            if j:part.bridge(grids[side][-2],row,0,1,ring=False)
     # Even out curvature across the panel rows without moving the armhole.
     for _ in range(7):
         P=np.array(part.p)
@@ -121,15 +124,48 @@ def knit():
     for g in grids:amount[np.array(g)]*=ease
     P=part.course_average(P,amount,4)
     part.p=list(P)
-    # Match the course spacing to the curve running past the armhole.
-    for f,uv in zip(part.f,part.uv):
-        for i,v in enumerate(f):
-            u,t=uv[i]
-            h=part.p[v][1]
-            uv[i]=(u,lerp(t,(h-1063)/303,sstep(1088,1140,h)*sstep(1350,1310,h)))
-    for s,pts in enumerate(edge):
-        a=len(pts)//2
-        path=[scye(-pi/2+i*pi/18)*np.array([s*2-1,1,1]) for i in range(36)]
-        pipe('Armscye '+str(s),'Trim',path,(4.25,3.45),lambda j:facing_weights(*path[j]),10,closed=True,ref=(1,0,0),group='Bodice',tile='Armscye')
+    refine_bodice(part,grids)
+    for s in range(2):
+        path=[scye(-pi/2+i*pi/36)*np.array([s*2-1,1,1]) for i in range(72)]
+        trim=pipe('Armscye '+str(s),'Trim',path,(4.25,3.45),lambda j:facing_weights(*path[j]),10,closed=True,ref=(1,0,0),group='Bodice',tile='Armscye')
+        trim.fabric_grid=np.arange(len(trim.p)).reshape(-1,10)
     collar()
 
+def refine_bodice(part,grids):
+    """Interpolate the R3 cage. The old control vertices stay at their exact positions."""
+    part.f.clear()
+    part.uv.clear()
+    reuse={}
+    def between(a,b,pos):
+        key=min(a,b),max(a,b)
+        if key not in reuse:
+            wa,wb=part.w[a],part.w[b]
+            w={k:wa.get(k,0)+wb.get(k,0) for k in wa.keys()|wb.keys()}
+            reuse[key]=part.v(pos,w,.5*(part.ao[a]+part.ao[b]))
+        return reuse[key]
+    def insert(rows,where):
+        P=np.array(part.p)[rows]
+        out=[]
+        for j,(a,b) in enumerate(zip(rows,rows[1:])):
+            out.append(a)
+            if j not in where:continue
+            # Cubic interpolation with a short tangent at the bound edge.
+            before=P[j-1] if j else 2*P[0]-P[1]
+            after=P[j+2] if j+2<len(P) else 2*P[-1]-P[-2]
+            mid=(9*(P[j]+P[j+1])-before-after)/16
+            out.append([between(u,v,m) for u,v,m in zip(a,b,mid)])
+        return np.array([*out,rows[-1]])
+    refined=[]
+    for side,g in enumerate(grids):
+        rows=insert(np.asarray(g).T,range(48)).T
+        rows=insert(rows,{9,10,11,12,13,14,15,16,18,20})
+        refined.append(rows)
+        part.grid(rows,ring=False)
+    part.fabric_grid=np.array(refined)
+    done=set()
+    for g in refined:
+        for row in g:
+            for i,v in enumerate(row):
+                if v in done:continue
+                done.add(v)
+                part.ao[v]-=.038*(.5+.5*cos(tau*i/8))**1.6

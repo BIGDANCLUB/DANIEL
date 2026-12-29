@@ -9,8 +9,8 @@ profile=Curve([
  (211,114,0,137,-147),(228,110,2,132,-141),(242,108,4,130,-134),
  (260,104,6,131,-122),(273,99,8,133,-112),(285,92,10,134,-100),
  (300,83,14,135,-86),(310,77.5,16,136,-76),(320,71,20,134,-64),
- (330,62.7,27,131,-49),(340,52,36,125,-32),(350,39,52,118,-12),
- (360,24,77,116,27),(368,11,98,114,76),(371,6,104,112,94),(373,0,107,107,107)])
+ (330,62.7,27,131,-49),(340,52,36,125,-32),(350,39,57,118,1),
+ (360,24,82,116,51),(368,11,99,114,82),(371,6.4,104,112,95),(373,0,107,107,107)])
 nose=Curve([(190,0,22),(224,1.2,17),(242,3,14),(254,6,12),(266,12,11),(274,19,11),
  (278,23,11.3),(282,22,11.6),(287,18,12.2),(295,10,13),(301,3.5,14),(308,0,16)])
 def surf(x,y):
@@ -50,7 +50,7 @@ def make_face():
     def inside(i,y):
         return any(a<i<b and c<y<d for a,b,c,d,_,_ in holes)
     def skinvert(x,y,z,ao=1.,line=.84):
-        return m.v((x,y,z),(.33+x/384,1-y/512),ao,line)
+        return m.v((x,y,z),(.33+x/384,y/512),ao,line)
     ids={}
     for j,y in enumerate(rows):
         r,side,f,b=profile(y)
@@ -63,7 +63,7 @@ def make_face():
                 a=.5*pi*(abs(i)-h)/k
                 x=r*cos(a)*(-1 if i<0 else 1)
                 z=side+(b-side)*sin(a)
-                ids[i,j]=m.v((x,y,z),(.675+.30*((i-h)%n)/(2*k),1-y/512),.89)
+                ids[i,j]=m.v((x,y,z),(.675+.30*((i-h)%n)/(2*k),y/512),.89)
             if j==0 or i==h+k-1:continue
         if j:
             for i in range(-h-k,h+k):
@@ -71,12 +71,12 @@ def make_face():
                 ii=i+1 if i<h+k-1 else -h-k
                 m.face(ids[i,j-1],ids[i,j],ids[ii,j],ids[ii,j-1])
     m.cap([ids[i,0] for i in range(-h-k,h+k)],(0,22,-17))
-    m.cap([ids[i,len(rows)-1] for i in range(-h-k,h+k)],(0,373,107),(.33,1-373/512),True)
+    m.cap([ids[i,len(rows)-1] for i in range(-h-k,h+k)],(0,373,107),(.33,373/512),True)
     for a,b,ya,yb,feature,side in holes:
         c,d=rows.index(ya),rows.index(yb)
         mid=(c+d)//2
         boundary=([(a,j) for j in range(mid,c,-1)]+[(i,c) for i in range(a,b)]
-                  +[(b,j) for j in range(c,d)]+[(i,d) for i in range(b,a)]+[(a,j) for j in range(d,mid,-1)])
+                  +[(b,j) for j in range(c,d)]+[(i,d) for i in range(b,a,-1)]+[(a,j) for j in range(d,mid,-1)])
         if side<0:boundary=[(a+b-i,j) for i,j in boundary]
         outer=[ids[ij] for ij in boundary]
         num=len(outer)
@@ -112,6 +112,10 @@ def make_face():
             if side==1:m.span(prev,row)
             else:m.span(row,prev)
             prev=row
+    # Flatten the patch under the ear, letting the concha project beyond its insertion.
+    for i,(x,y,z) in enumerate(m.p):
+        if abs(x)>75:
+            m.p[i]=(x*(1-.056*ga((y-253)/32)*ga((z+8)/45)),y,z)
     neck=Mesh('Neck','FaceSkin','neck',line=.64)
     crv=Curve([(290,51,57,-15),(327,48,53,-12),(354,44,48,-11),
                (377,42.6,46.5,-12),(407,42.7,46,-14),(434,43.5,47,-14),(457,46,49,-14)])
@@ -121,7 +125,7 @@ def make_face():
         for j in range(52):
             a=2*pi*j/52-pi
             x,z=r*sin(a),zc+d*cos(a)
-            row.append(neck.v((x,y,z),(.02+.47*j/52,.221-.2*i/18),.8+.19*smooth((y-348)/53)))
+            row.append(neck.v((x,y,z),(.02+.47*j/52,.779+.2*i/18),.8+.19*smooth((y-348)/53)))
         if i:neck.span(prev,row)
         prev=row
 
@@ -149,7 +153,7 @@ def eyes():
             row=[]
             for j in range(16):
                 y=218+45*j/15
-                row.append(m.v((x*s,y,surf(x,y)-2.25),((x-19)/74,1-(y-218)/45)))
+                row.append(m.v((x*s,y,surf(x,y)-2.25),((x-19)/74,(y-218)/45)))
             if i:m.span(row,prev,False)
             prev=row
         def disk(name,mat,cx,cy,rx,ry,dep,n,k,indent):
@@ -162,7 +166,7 @@ def eyes():
                     x=cx+rx*a*v
                     y=cy+ry*b*v
                     z=surf(x,y)+dep+indent*v*v
-                    row.append(m.v((s*x,y,z),(.5+.5*v*a,.5-.5*v*b)))
+                    row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
                 if i<k:m.span(prev,row)
                 prev=row
             m.cap(prev,(s*cx,cy,surf(cx,cy)+dep),flip=True)

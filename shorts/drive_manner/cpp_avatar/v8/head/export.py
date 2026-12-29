@@ -1,0 +1,147 @@
+"""Write the v7 rest hierarchy verbatim. No inverse-axis rotations on the rig."""
+from mesh import *
+import json,struct,collections
+from paint import BASE
+
+def skeleton():
+    with (HERE/'../../out/minase_v7.vrm').open('rb') as f:
+        f.seek(12)
+        n=struct.unpack('<I',f.read(4))[0]
+        f.read(4)
+        src=json.loads(f.read(n))
+    bones=[n for n in src['nodes'] if 'mesh' not in n]
+    X=np.zeros((len(bones),3))
+    parents=[None]*len(bones)
+    def rec(i,p):
+        X[i]=p+np.asarray(bones[i]['translation'])
+        for j in bones[i].get('children',[]):
+            parents[j]=i
+            rec(j,X[i])
+    rec(0,np.zeros(3))
+    return bones,X,parents
+BONES,POS,PARENTS=skeleton()
+BI={b['name']:i for i,b in enumerate(BONES)}
+
+def weights(m):
+    ws=[]
+    for x,y,z in world(m.p):
+        if m.bone=='fall':
+            a=[('head',1.51),('HairNape',1.412),('HairMid',1.26),('HairEnds',1.123),('HairTip',1.016)]
+        elif m.bone=='neck':
+            a=[('head',1.451),('neck',1.385),('upperChest',1.326)]
+        else:
+            ws.append([(BI[m.bone],1.)])
+            continue
+        for (b,h),(c,l) in zip(a,a[1:]):
+            if y>l:
+                t=smooth((h-y)/(h-l))
+                ws.append([(BI[b],1-t),(BI[c],t)])
+                break
+        else:ws.append([(BI[a[-1][0]],1.)])
+    return ws
+def linear(name):
+    return [((v/255+.055)/1.055)**2.4 if v>10 else v/(255*12.92) for v in bytes.fromhex(BASE[name])]
+def count():
+    total=collections.defaultdict(collections.Counter)
+    for m in PARTS:
+        t=sum(len(q)==3 for q in m.f)
+        total[m.mat].update(parts=1,quads=len(m.f)-t,triangles=t,triangulated=len(m.f)*2-t)
+    val=sum(total.values(),collections.Counter())
+    info=dict(total=val,materials=total)
+    (OUT/'counts.json').write_text(json.dumps(info,indent=2)+'\n')
+    print(info['total'])
+    return info
+def normals(p,tri):
+    a,b,c=p[tri].transpose(1,0,2)
+    n=np.cross(b-a,c-a)
+    n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-18)
+    normals=np.zeros_like(p)
+    for k in range(3):np.add.at(normals,tri[:,k],n)
+    return normals/np.maximum(np.linalg.norm(normals,axis=1,keepdims=True),1.e-15)
+def flatten(group):
+    tri=[]
+    lines=set()
+    start=0
+    for m in group:
+        for q in m.f:
+            tri.append(tuple(start+i for i in q[:3]))
+            if len(q)==4:tri.append((q[0]+start,q[2]+start,q[3]+start))
+            for i,j in zip(q,q[1:]+q[:1]):
+                lines.add((min(i,j)+start,max(i,j)+start))
+        start+=len(m.p)
+    return np.array(tri),np.array(sorted(lines))
+
+def batch(m):
+    if m.mat=='FaceSkin':
+        return 'Face' if m.name=='Face' else 'Neck' if m.name=='Neck' else 'Ears'
+    if m.mat=='Hair':
+        return 'Lengths' if m.bone=='fall' else 'Fringe'
+    return m.mat
+def glb(images):
+    finish()
+    data=bytearray()
+    d={'asset':{'version':'2.0','generator':'Minase v8 / head'},'scene':0,
+       'scenes':[{'nodes':[0]}],'nodes':list(BONES),'skins':[],'meshes':[],'materials':[],
+       'images':[],'textures':[],'buffers':[],'bufferViews':[],'accessors':[]}
+    def append(k,v):
+        d[k].append(v)
+        return len(d[k])-1
+    def view(b):
+        i=append('bufferViews',dict(buffer=0,byteOffset=len(data),byteLength=len(b)))
+        data.extend(b)
+        data.extend(b'\0'*(-len(data)%4))
+        return i
+    def acc(a,ct=5126,bounds=False,norm=False):
+        a=np.array(a,dtype={5121:'u1',5123:'<u2',5126:'<f4'}[ct]).reshape(len(a),-1)
+        info=dict(bufferView=view(a.tobytes()),componentType=ct,count=len(a),type={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'}[a.shape[1]])
+        if bounds:info.update(min=a.min(0).tolist(),max=a.max(0).tolist())
+        if norm:info['normalized']=True
+        return append('accessors',info)
+    ibm=np.broadcast_to(np.eye(4),(len(BONES),4,4)).copy()
+    ibm[:,3,:3]=-POS
+    append('skins',dict(name='Minase',joints=list(range(len(BONES))),skeleton=0,inverseBindMatrices=acc(ibm)))
+    mats={}
+    for mat in dict.fromkeys(m.mat for m in PARTS):
+        pbr={'metallicFactor':.84 if mat=='Metal' else 0,'roughnessFactor':.20 if mat in ('Gem','Metal') else .65}
+        if mat in images:
+            img=append('images',dict(name=mat,mimeType='image/png',bufferView=view(images[mat].read_bytes())))
+            pbr['baseColorTexture']={'index':append('textures',dict(source=img))}
+        else:pbr['baseColorFactor']=[*linear(mat),1.]
+        mats[mat]=append('materials',dict(name=mat,pbrMetallicRoughness=pbr,doubleSided=mat.startswith('Hair')))
+    lines={}
+    for name in dict.fromkeys(map(batch,PARTS)):
+        group=[m for m in PARTS if batch(m)==name]
+        P=world(np.concatenate([m.p for m in group]))
+        uv=np.concatenate([m.uv for m in group])
+        col=np.concatenate([m.colors for m in group])
+        ws=[q for m in group for q in weights(m)]
+        J=np.zeros((len(ws),4),int)
+        W=np.zeros((len(ws),4))
+        for i,row in enumerate(ws):
+            for k,(j,w) in enumerate(row):J[i,k],W[i,k]=j,w
+        tri,ln=flatten(group)
+        lines[name]=ln.tolist()
+        N=normals(P,tri)
+        attrs=dict(POSITION=acc(P,bounds=True),TEXCOORD_0=acc(uv),NORMAL=acc(N),
+                   COLOR_0=acc(np.rint(255*np.column_stack([col,np.ones(len(P))])),5121,norm=True),
+                   JOINTS_0=acc(J,5123),WEIGHTS_0=acc(W))
+        prim=dict(attributes=attrs,indices=acc(tri.reshape(-1),5123),material=mats[group[0].mat])
+        mesh=dict(name=name,primitives=[prim])
+        names=list(dict.fromkeys(k for m in group for k in m.shapes))
+        if names:
+            mesh.update(extras=dict(targetNames=names),weights=[0.]*len(names))
+            prim['targets']=[]
+            for k in names:
+                delta=world(np.concatenate([m.shapes.get(k,m.p) for m in group]))-P
+                prim['targets'].append({'POSITION':acc(delta,bounds=True)})
+        i=append('meshes',mesh)
+        d['scenes'][0]['nodes'].append(append('nodes',dict(mesh=i,skin=0,name=name)))
+    d['buffers']=[dict(byteLength=len(data))]
+    js=json.dumps(d,separators=(',',':'),allow_nan=False).encode()
+    js+=b' '*(-len(js)%4)
+    dest=HERE/'head.glb'
+    tmp=HERE/'.head.glb'
+    tmp.write_bytes(struct.pack('<4s4I4s',b'glTF',2,28+len(js)+len(data),len(js),0x4e4f534a,js[:4])+js[4:]+struct.pack('<I4s',len(data),b'BIN\x00')+data)
+    tmp.replace(dest)
+    (OUT/'.edges.json').write_text(json.dumps(lines,separators=(',',':')))
+    print('GLB %.2f MB'%(dest.stat().st_size/1e6))

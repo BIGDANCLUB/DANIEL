@@ -7,8 +7,8 @@ import hand as ref
 def sample():
     xyz,weights,tri=ref.hand()
     # Recover the Catmull-Clark patches by unwinding the two ordered splits.
-    q=tri[::8,0].reshape(-1,4)
-    print(len(q))
+    q=tri[:len(tri)//2,0].reshape(-1,4)
+    assert len(q)==2360
     return xyz,weights,q
 dense,weights,Q=sample()
 
@@ -24,11 +24,11 @@ def remesh(side,part,wrist):
             remap[k]=part.v(J[9]+p,w,ao,blush)
         return remap[k]
     pos=0
-    def patch():
+    def patch(middle=True):
         nonlocal pos
         a,b,c,d=Q[pos:pos+4]
         pos+=4
-        return [idx(a[0]),idx(a[1]),idx(b[0])],[idx(d[0]),idx(c[1]),idx(c[0])],[idx(a[3]),idx(a[2]),idx(b[1])]
+        return [idx(a[0]),idx(a[1]),idx(b[0])],[idx(d[0]),idx(c[1]),idx(c[0])],([idx(a[3]),idx(a[2]),idx(b[1])] if middle else None)
     # The palm is expanded to 40 columns. Keep the shared edges at every web.
     base=[]
     for j in range(6):
@@ -45,7 +45,7 @@ def remesh(side,part,wrist):
         u0=dig*.2+.006;v0=.62
         for r in range(nr):
             for j in range(8):
-                a,b,m=patch()
+                a,b,m=patch(False)
                 us=[u0+.188*(j*2+k)/16 for k in range(3)]
                 part.bridge(a,b,v0+.305*r/nr,v0+.305*(r+1)/nr,ring=False,ui=us)
         # Eight quads at each fingertip fan around a single pole.

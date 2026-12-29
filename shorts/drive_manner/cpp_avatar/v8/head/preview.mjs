@@ -1,0 +1,57 @@
+import * as T from 'three'
+import {load,stage,finish} from '../look/studio.mjs'
+
+export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', look=true}) {
+ const r = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+ r.setSize(size*ss,size*ss)
+ r.shadowMap.enabled = shadow && !wire
+ r.shadowMap.type=T.PCFShadowMap
+ const scene=new T.Scene()
+ const {key}=stage(scene,['#fcfafd','#e3e6f4'])
+ key.shadow.mapSize.set(1536,1536)
+ key.target.position.set(0,1.5,0)
+ Object.assign(key.shadow.camera,{left:-.28,right:.28,top:.28,bottom:-.33})
+ key.shadow.camera.updateProjectionMatrix()
+ key.shadow.normalBias=.0012
+ key.shadow.bias=-.00007
+ const {S,info} = await load(r,'/cpp_avatar/v8/head/head.glb',look&&!wire)
+ if(info.miss?.length)console.log('missing',JSON.stringify(info.miss))
+ scene.add(S)
+ if(body)scene.add((await load(r,'/cpp_avatar/v8/body/body.glb',look)).S)
+ if(hide)S.traverse(o=>{if(o.isMesh&&new RegExp(hide).test(o.name))o.visible=false})
+ if(wire) {
+  const edges=await (await fetch('/cpp_avatar/v8/head/out/.edges.json')).json(), parts=[]
+  S.traverse(o=>{if(o.isMesh)parts.push(o)})
+  for(const o of parts){
+   o.material=new T.MeshStandardMaterial({color:0xeaf0ff,roughness:.96,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1.1,polygonOffsetUnits:1.1})
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',o.geometry.attributes.position)
+   g.setIndex(edges[o.name].flat())
+   o.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x182643})))
+  }
+ }
+ const pics={}
+ for (let [name,opts] of Object.entries(views)){
+  if(typeof opts==='number')opts={angle:opts}
+  const {angle=0,tilt=0,face={},x=0,z=0}=opts
+  S.traverse(o=>{
+   if(!o.morphTargetDictionary)return
+   o.morphTargetInfluences.fill(0)
+   for(const [key,val] of Object.entries(face)){
+    const i=o.morphTargetDictionary[key]
+    if(i!==undefined)o.morphTargetInfluences[i]=val
+   }
+  })
+  const h=(opts.range??range)*.00068/2
+  const camera=new T.OrthographicCamera(-h,h,h,-h,.1,8)
+  const a=angle*Math.PI/180,b=tilt*Math.PI/180,c=new T.Vector3(x,1.657-((opts.at??at)-9)*.00068,z)
+  camera.position.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(4).add(c)
+  camera.lookAt(c)
+  r.render(scene,camera)
+  const canvas=finish(r.domElement,size,size,wire?0:glow)
+  const blob=await canvas.convertToBlob({type:'image/jpeg',quality:.975})
+  pics[dest+name+(wire?'_wire':'')+'.jpg']=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)})
+ }
+ console.log('elapsed',Math.round(performance.now()/100)/10,'s')
+ return pics
+}

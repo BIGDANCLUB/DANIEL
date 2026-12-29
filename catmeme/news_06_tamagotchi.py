@@ -22,7 +22,7 @@ import news_01_bitcoin as M
 from dopa import cat
 from kaisetsu import K, card
 from news_01_bitcoin import C, HUH, IMG, _panel, _put, bg, duo, fact, pop, solo
-from news_02_hoover import emo, monies, pace, shout
+from news_02_hoover import emo, monies, pace, ph, shout
 from PIL import Image
 from news_04_kura import (ALOHA, AWK, CALL, COUNT, CRY, DESK, DOGS, EXC, FLIP, GF, GLAD, GLARE, GRUMP, HAM, HUHC, IGN, KIT, LAUGH, LYING, MARM, MEOWK, MOP, NORM, OLD, PANIC, PARIN, PEEK, PHONE,
                           PUNCH, RAGE, RIZZ, SHOW, SMUG, STUN, SULK, SUR, TALK, THINK, WAIL, WIDE, YELL)
@@ -33,9 +33,28 @@ BD, TA, KY, TO, MS = "バンダイ", "担当", "お客さん", "友だち", "お
 TIRED = "sleepy_sleepy_cat"   # お店：へとへと。ほかの猫は news_04_kura と同じ持ち役（役ごとに何匹も用意して、ほぼ1コマごとに変える・12/27 ユーザー指定）
 N.SCALE.update({CALL: 1.05})
 JPF = N.bubble(N.flag("jp", 340), "r")
-PH6 = os.path.join(N.D.HERE, "backgrounds", "news", "06_tamagotchi")   # 実写の写真の置き場（まだ無い）
+PH6 = os.path.join(N.D.HERE, "backgrounds", "news", "06_tamagotchi")   # 写真（12/29 ユーザー提供の4枚）。README.md に中身と注意
 EGG, BOX = N.emoji("\U0001F95A", 230), N.emoji("\U0001F4E6", 260)
 QM, RICE, BROOM, HEART = N.emoji("\u2753", 220), N.emoji("\U0001F35A", 220), N.emoji("\U0001F9F9", 220), N.emoji("\u2764", 200)
+
+
+def _card(name, w, edge=10):
+    """写真に白いふちをつけた小物（なければ None）"""
+    f = os.path.join(PH6, name)
+    if not os.path.exists(f):
+        return None
+    im = Image.open(f).convert("RGBA")
+    im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    if not edge:
+        return im
+    fr = Image.new("RGBA", (im.width + 2 * edge, im.height + 2 * edge), (255, 255, 255, 255))
+    fr.paste(im, (edge, edge))
+    return fr
+
+
+TAMA, PACK1, KEYV = _card("tama_cut.png", 320, 0), _card("pack1.jpg", 470), _card("key.jpg", 1000)   # 本物のたまごっち（丸いシール）・1996年の箱・キャラクターの絵
+KBLUE = os.path.join(PH6, "bg_blue.png")
+EGG = TAMA or EGG   # 飛ぶ・わき出る・降ってくる小物は、本物のたまごっちの写真（なければ絵文字のたまご）
 
 
 def pops(img, xs, ys, w, t0=0.0, front=False):
@@ -50,7 +69,9 @@ def queue(n, x0, y, dx):
 
 
 def pet(x, y, w=320, t0=0.0):
-    """猫の顔がついたたまご（画面の中のペットの代わり。たまごっちのキャラクターの絵は出さない）"""
+    """たまごっちの本体（本物の写真）。画面の所に猫の顔を貼る（画面の中のペット＝猫）。写真がなければ、たまごの絵文字に猫の顔"""
+    if TAMA is not None:
+        return dict(img=TAMA, x=x, y=y, w=w, mo="pop", t0=t0, amp=14, wob=8, front=False, head=(KIT, -0.04, 0.03, 0.3, 0.62))
     return dict(img=EGG, x=x, y=y, w=w, mo="pop", t0=t0, amp=14, wob=8, front=False, head=(KIT, 0.0, 0.06, 0.6, 0.62))
 
 
@@ -78,6 +99,7 @@ def cuts():
     b, bgm = [], []
     def music(f, ss=0.0, g=0.0): bgm.append((len(b), f, ss, g))
     MAIN, RUSH, WONDER, END = "野良猫は宇宙を目指した.mp3", "著作権フリー BGM ジャズ 「Purple」（ピアノ、アップテンポ）.mp3", "なんでしょう？.mp3", "未来を創る君たちへ.mp3"
+    ABARE, CHASE, RECO = "暴れん坊.mp3", "コミカルに追いかけっこ.mp3", "リコーダー脱力小人の行進.mp3"   # 12/28 ユーザー提供の曲（ダースベイダーの曲は使わない）
     KAMI, SAD, LOFI = "神の怒り.mp3", "手紙のさよなら.mp3", "2_23_AM.mp3"   # ショッキングな場面・悲しい場面・落ち着いた場面（12/27 ユーザー指定：BGMをこまめに切り替える）
     def of(t=PEEK, v=SMUG): return ((TA, t), (BD, v))            # 会社：担当（左）とバンダイ（右）
     def hm(a=NORM, f=THINK): return ((KY, a), (TO, f))           # お客さん（左）と友だち（右）
@@ -86,9 +108,14 @@ def cuts():
 
     # ---- つかみ（0秒目から見せ場。①買えない ②すごく売れた ③作りすぎて余った ④いくらの損、の順） ----
     # 12/28 ユーザー指定「最初の30秒が勝負」：最初の35秒は、全部のコマで何かが動く（売り切れの札・行列・数字のカウント・降ってくる箱・猫の顔のたまご・？マーク）
-    music(RUSH)
+    music(ABARE, 0.0, -1)
     b += [
-        K(TOY, [(KY, SUR, 330)], 0, "たまごっちが\nどこにも売ってない！", [(0, "short_start_chirin", -6), (0.2, "run_away_pyupyupyun", -12)], {"zoom", "still"}, 2.6, "red", font="brush",
+        # 12/29 ユーザー指定（#5 と同じ）：0秒目は「どの作品の話か・いつの話か」を絵で見せる。1996年の箱とキャラクターの絵、題名
+        K(KBLUE if os.path.exists(KBLUE) else TOY, [], None, "[[1996年]] 大ブームになった たまごっち", [(0, "short_start_chirin", -6), (0.15, "shine_kira_01", -10)], {"big", "zoom", "flash"}, 1.8, capy=965, place="1996年・日本",
+          note="©BANDAI",
+          sprites=([dict(img=PACK1, x=420, y=455, w=PACK1.width, mo="pop", t0=0.0, amp=8, wob=4, front=False), dict(img=KEYV, x=1290, y=400, w=KEYV.width, mo="pop", t0=0.2, amp=8, front=False)]
+                   if PACK1 is not None and KEYV is not None else eggs(5, 400, 1500, 450))),
+        K(TOY, [(KY, SUR, 330)], 0, "たまごっちが\nどこにも売ってない！", [(0, "kon", -6), (0.2, "run_away_pyupyupyun", -12)], {"zoom", "still"}, 2.6, "red", font="brush",
           sprites=eggs(3, 900, 1300, 620) + pops(SOLD, (1180, 1560), (560, 800), 420, 0.35, True)),
         K(TOY, [], None, "半日ならんでも\n買えない！", [(0.0, "cheer_applause", -14, 1.6)], {"big", "dark"}, 2.2, sprites=queue(8, -150, 880, 250)),
         K(PLANT, [], None, "2年半で [[{n}万個]]。\n作っても作っても足りない", [(0.0, "shock_piano", -6, 1.6), (0.1, "power_up", -12)], {"big", "dark"}, 2.9, "yellow", count=("{:.0f}", 0, 4000, 1.6),
@@ -111,7 +138,8 @@ def cuts():
     b += [
         duo(MEET, of(PEEK, SMUG), 1, "日本の\n[[おもちゃ会社]]です", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.4, place="1996年・バンダイ", note=IMG, pic=JPF, bubble=True,
             sprites=[dict(img=EGG, x=-200 - 340 * k, y=260 + (k % 3) * 60, w=170, mo="fly", vx=480, wob=14, amp=14, ph=k * 0.3, front=False) for k in range(6)]),
-        duo(MEET, of(RIZZ, SHOW), 0, "新しいおもちゃを\n作りました", [(0, "idea_newtype_01", -8)], {"whip"}, 2.0, sprites=[pet(960, 640, 330, 0.2)]),
+        ph("pack1", of(RIZZ, SHOW), 0, "新しいおもちゃを\n作りました", [(0, "idea_newtype_01", -8)], 2.4, MEET, d=PH6, note="©BANDAI")   # 12/29 写真：1996年のたまごっち（箱入り）
+        or duo(MEET, of(RIZZ, SHOW), 0, "新しいおもちゃを\n作りました", [(0, "idea_newtype_01", -8)], {"whip"}, 2.0, sprites=[pet(960, 640, 330, 0.2)]),
         duo(MEET, of(RIZZ, SMUG), 1, "どんな物か\n言ってみろ", [(0, "quiz_question_01", -10, 1.2)], (), 1.8, sprites=[pet(960, 640, 330)]),
         *big("memo_tama", MEET, [(0, "画面の中の\nペットを育てます", (TALK, SMUG)), (0, "世話をしないと\n[[いなくなります]]", (DESK, STUN), (0, "boing_fail", -8)),
                                  (0, "夜中でも\nピーピー呼びます", (RIZZ, GRUMP), (0, "pi_beep", -8))], [(0, "peta", -6)]),
@@ -122,7 +150,7 @@ def cuts():
         fact(TOY, "1996年11月23日 発売", [(0.0, "hyoshigi_01", -8)], 2.4),
     ]
     # ---- 2. 大ブーム（お客さんと友だち、お店） ----
-    music(RUSH, 40.0)
+    music(CHASE, 0.0, -1)
     b += [
         duo(TOY, md(EXC, CALL), 0, "たまごっち\nください", [(0, "bell_ring", -4)], {"flash"}, 1.6, place="1997年・おもちゃ屋", note=IMG),
         duo(TOY, md(EXC, MEOWK), 1, "売り切れです", [(0, "buzzer_wrong", -10)], (), 1.3),
@@ -131,6 +159,9 @@ def cuts():
         solo(TOY, (KY, WAIL), "半日ならんだのにぃぃ", [cat(WAIL, 0.0, -5, 0.0, 1.8)], {"shake"}, 1.9, "red"),
         fact(TOY, "半日ならんでも\n買えない行列ができた", [(0.0, "cheer_applause", -14, 1.8)], 2.8),
         fact(TOY, "買えないという問い合わせは\n1日に1万件をこえた", [(0.0, "bell_tower_goon", -10, 2.0)], 3.0),
+    ]
+    music(RECO, 0.0, -3)
+    b += [
         duo(HOME, hm(KIT, ALOHA), 1, "うちの学校、\nみんな探してるぞ", [(0, "run_away_pyuun", -12)], {"flash"}, 2.0, place="お客さんの家"),
         duo(HOME, hm(SUR, THINK), 0, "持ってる子は\nヒーローだ", [(0, "shine_kira_01", -10)], (), 1.7),
         duo(HOME, hm(NORM, LYING), 0, "いい手を\n思いついた", [(0, "newtype_like", -8)], (), 1.7),
@@ -151,6 +182,7 @@ def cuts():
         duo(OFFICE, of(SULK, GLAD), 0, "工場が\n足りません", [(0, "button_03", -8)], (), 1.5),
         duo(OFFICE, of(PEEK, SHOW), 1, "ふやせ！\n作れば作るだけ売れる！", [(0, "hero_pose", -12, 1.2)], (), 2.2),
         duo(PLANT, of(TALK, GLAD), 0, "毎日 どんどん\n作ってます", [(0, "pafu", -6)], {"flash"}, 1.9, place="工場", note=IMG, sprites=eggs(5, 560, 1360, 600)),
+        ph("pack2", of(DESK, SHOW), 0, "新しい種類も\n次々に出しました", [(0, "pikoon_retro", -10)], 2.5, PLANT, d=PH6, note="©BANDAI"),   # 12/29 写真：初代と、次の年に出た種類
     ]
     music(MAIN, 30.0)
     b += [
@@ -215,7 +247,8 @@ def cuts():
     b += [
         duo(MEET, of(RIZZ, SMUG), 0, "そろそろ\nもう一度やりましょう", [(0, "thinking_time", -12, 1.4)], {"flash"}, 2.2, place="2004年・バンダイ", note=IMG),
         duo(MEET, of(RIZZ, GRUMP), 1, "……また\n余らないだろうな", [(0, "vibraslap", -8)], (), 1.9),
-        duo(MEET, of(TALK, SMUG), 0, "今度は たまごっち同士が\n[[通信]]できます", [(0, "pikon_boot", -8)], (), 2.5),
+        ph("plus", of(TALK, SMUG), 0, "今度は たまごっち同士が\n[[通信]]できます", [(0, "pikon_boot", -8)], 2.8, MEET, d=PH6, note="©BANDAI")   # 12/29 写真：2004年のたまごっち
+        or duo(MEET, of(TALK, SMUG), 0, "今度は たまごっち同士が\n[[通信]]できます", [(0, "pikon_boot", -8)], (), 2.5),
         duo(MEET, of(PEEK, SHOW), 1, "友だちと\nあそべるのか！", [(0, "shine_kiraan_maou", -10)], {"flash"}, 1.9, "yellow", sprites=eggs(2, 860, 1060, 620)),
         *big("memo_after", MEET, [(0, "2004年に\nもう一度 出しました", (DESK, GLAD)), (0, "2025年に 累計\n[[1億個]]をこえました", (COUNT, SHOW), (0, "jingle_bell_maou", -10, 1.2)),
                                   (1, "30年 つづいたか……", (PEEK, OLD), (0, "sparkle_kirakira_01", -10))], [(0, "suupo", -6)]),

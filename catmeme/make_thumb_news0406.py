@@ -66,6 +66,26 @@ def main():
         one("news_06_thumb_1", K6.MEET, [(K6.AWK, 800, 400, False), (K6.PANIC, 760, 1480, False)], "日本・1990年代", (("たまごっちが売れすぎです", "r"), ("作りまくったら余りました", "l"), "60億円の損かよ！！"), ("担当", "おもちゃ会社"), "jp")
         one("news_06_thumb_2", K6.TOY, [(K6.EXC, 720, 420, False), (K6.YELL, 760, 1480, False)], "日本・1990年代", (("どこにも売ってない！", "l"), ("1年後、山ほど余ってる", "l"), "どっちだよ！！"), ("お客さん", "友だち"), "jp")
 
+        # 12/29 ユーザー指定「最初の30秒とサムネに力を入れる・どの作品かを絵で見せる」→ 案1（60億円の損かよ！！）をもとに、水色のしまの背景、まん中にたまごっちの絵、下に本物のたまごっち → news_06_thumb_final.png
+        import make_thumb_news0203 as T23
+        from PIL import Image
+        B6 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backgrounds", "news", "06_tamagotchi")
+        if os.path.exists(os.path.join(B6, "key.jpg")):
+            im, _ = T23.base(os.path.join(B6, "bg_blue.png"), [(K6.AWK, 760, 350, False), (K6.PANIC, 720, 1570, False)])
+            T23.T1.where(im, "日本・1990年代")
+            key = Image.open(os.path.join(B6, "key.jpg")).convert("RGBA")
+            key = key.resize((430, int(key.height * 430 / key.width)), Image.LANCZOS)
+            fr = Image.new("RGBA", (key.width + 12, key.height + 12), (255, 255, 255, 255)); fr.paste(key, (6, 6))
+            im.alpha_composite(fr, (T23.W // 2 - fr.width // 2, 214))
+            T23.say(im, "たまごっちが売れすぎです", 60, T23.WHITE, T23.BLACK, (T23.W - 16, 46), anchor="r")
+            T23.say(im, "作りまくったら余りました", 66, T23.YELLOW, T23.BROWN, (16, 126), anchor="l")
+            T23.say(im, "60億円の損かよ！！", 118, T23.RED, T23.WHITE, (T23.W // 2, 452), max_w=T23.W - 20)
+            tama = Image.open(os.path.join(B6, "tama_cut.png")).convert("RGBA")
+            tama = tama.resize((150, int(tama.height * 150 / tama.width)), Image.LANCZOS)
+            im.alpha_composite(tama, (T23.W // 2 - 75, 720 - tama.height - 4))
+            T23.T1.role(im, "担当", 130); T23.T1.role(im, "バンダイ", 1110)
+            im.convert("RGB").save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thumbs", "news_06_thumb_final.png"))
+
 
 if __name__ == "__main__":
     main()

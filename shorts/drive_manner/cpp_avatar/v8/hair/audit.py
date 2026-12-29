@@ -49,6 +49,7 @@ def validate():
         assert np.allclose(length(a['NORMAL']),1.)
         ij,w=a['JOINTS_0'],a['WEIGHTS_0']
         assert np.allclose(w.sum(1),1.) and np.min(w)>=0 and np.max(ij)<len(BONES)
+        assert not ij[w==0].any()
         active.update(ij[w>0].tolist())
         tri=get(prim['indices']).reshape(-1,3)
         i,j,k=P[tri].transpose(1,0,2)

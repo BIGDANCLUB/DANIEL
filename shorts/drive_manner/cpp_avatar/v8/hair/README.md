@@ -2,17 +2,19 @@
 
 `hair.glb` が組み込み用。骨は v7 と同じ84本で、髪の材質は Hair と HairInner。編集用の `hair.blend` では1つの連結した毛束を1オブジェクトにした。Minase のカスタムプロパティ `seatDrape` を0から1へ動かすと座った時の補正を確認できる。
 
-`preview.glb` は案Bの `../head/head_b.glb` の顔・首・耳・耳飾りとこの髪を、同じ骨に割り当てた確認用。体は含まない。写真の確認には `../body/body.glb` を別に読み込んでいる。光沢、細い筋やゆれは本編と同じ `../look` の処理を使う。
+`preview.glb` は案Bの `../head/head_b.glb` の顔・首・耳・耳飾りとこの髪を、同じ骨に割り当てた確認用。体は含まない。着用状態の確認には `../body/body.glb` を別に読み込んでいる。光沢、細い筋やゆれは本編と同じ `../look` の処理を使う。プレビューにコピーした首の頂点で、重みが0の骨番号は0にそろえる。頭部の元ファイルには書き込まない。
 
 ## 作り直し
 
-このフォルダで実行する。Python 3.13、NumPy、Pillow、OpenCV と bpy 5.1 を使う。bpy は `.bpy51`、共有の `../body/.work/b51`、標準の Python 環境の順に探す。画像の確認は Node.js と Playwright の Chromium を使う。
+このフォルダで実行する。Python 3.13、NumPy、Pillow、OpenCV と bpy 5.1 を使う。bpy は `.bpy51`、共有の `../body/.work/b51`、標準の Python 環境の順に探す。画像の確認は Node.js と Playwright の Chromium を使う。GLB の検査には既存の `../../v3/.cache/node_modules/gltf-validator` と頭部・体の集計ファイルを使う。
 
 ```sh
 nice -n 10 python3 -B build.py
 nice -n 10 python3 -B measure.py
 nice -n 10 python3 -B audit.py
-nice -n 10 python3 -B render.py compare variants angles wire top poses
+nice -n 10 python3 -B motion_test.py --turn
+nice -n 10 node validate.cjs
+nice -n 10 python3 -B render.py compare variants angles wire top poses crown motion hair1
 ```
 
 - 造形を試す時は `build.py --quick` で確認用の GLB だけが更新される。顔だけが変わった時は `build.py --preview` で既存の髪と組み直せる。
@@ -22,10 +24,24 @@ nice -n 10 python3 -B render.py compare variants angles wire top poses
 
 ## 点と面
 
-形を変える値は `lines.py` に集めた。F は原画の顔の左上、T は三面図の正面、S は横、B は後ろ。位置は切り出す前の原寸画素。奥行きが必要な線の3列目は S の横座標。SHELL の寸法だけは頭頂から下向きの mm で、表面の位置に髪の厚み4.5 mmを含む。肩の前へ落ちる束は三面図に描かれていない部分を補っている。
+形を変える値は `lines.py` に集めた。F は原画の顔の左上、T は三面図の正面、S は横、B は後ろ。位置は切り出す前の原寸画素。奥行きが必要な線の3列目は S の横座標。SHELL と LINING は頭頂を基準として高さを下向きに mm で指定する。SHELL の外面までの寸法に髪の厚み4.5 mmを含む。肩の前へ落ちる束は三面図に描かれていない部分を補っている。
 
-- FRONT、FRINGE、CHEEK、TIPS で前髪の境界、谷の濃さ、分岐後の向きを決める。HAIRLINE、ARCH、TUCK_INK で耳の前の生え際を調整する。
-- FALL、GROOVE は頭頂から背中に続く線。ENDS で後ろの主束と細い毛の終点を、OPEN、FORK_WIDTH で細くなり方と幅を決める。SHOULDERS と SHOULDER_ENDS は前肩。FLOAT は親の面上での位置、幅、浮き。
+点列の `Left` は正面を見たときの画面左。後ろから見ると左右は逆になる。F は1pxが0.68mm、T は1.636mm、S は1.613mm、B は1.638mm。上から離れるほど y が増え、S の x が大きいほど奥へ入る。原画上の検査用の外形 OUTLINE、左右の原点と縮尺 CAM は固定して使う。
+
+| 変えたい所 | lines.py の項目 | 調整方法 |
+| --- | --- | --- |
+| 丸みと後頭部の出方 | SHELL、WALL | SHELL は高さ、左右の中心、半径、側頭の奥行き、正面と後ろの位置の順。最後の値を小さくすると後頭部が張る。WALL の2列目と3列目は耳の後ろで B と S を採用する割合 |
+| 分け目 | PART、PART_INK、START | PART は正面と横の x の組。PART_INK は横の位置、くぼみの深さ mm、陰の濃さの順。START の2線が額の根元を裏からふさぐ |
+| 流し前髪と額の抜け | FRONT、FRINGE | FRONT の点を動かすと隣り合う束が一緒に動く。濃さは画素の高さと0〜1の組。たとえば `l1` の `183:.94` の .94 を下げると目の上の谷が浅くなる。分岐した先は FRINGE の両側の点を直す |
+| 頬にかかる3本 | CHEEK、FRAME_DEPTH、TIPS | 外側の線と奥行きは前の2表。TIPS の3列目が分かれ始める長さの比、4列目が先端の F の x,y と S の x |
+| こめかみ | HAIRLINE、ARCH、BEGIN、BURY、TUCK_INK、BABY | HAIRLINE と ARCH は横顔の画素列。BEGIN は頬の外縁に沿う始点の比、BURY は前髪の下の根元。TUCK_INK で溝、BABY で短い後れ毛を調整する |
+| 背中と裾 | FALL、GROOVE、ENDS、OPEN、FORK_WIDTH | FALL の頭頂側は F、背中側は B。GROOVE は主束内の浅い谷。ENDS は B の x,y と S の x。細い枝は4列目が終点からさかのぼる高さ。OPEN が大きいほど主束が遅く細くなる。枝の幅は FORK_WIDTH の mm |
+| 肩の前 | SHOULDERS、SHOULDER_ENDS | 主束の両縁と枝を別々に指定。左右で最も長い終点の F の y は546と502。差44pxで右が約30mm短い。前後位置を変えたら motion_test.py で服との距離も確認する |
+| 細い毛 | FREE、FLOAT | FREE は独立した点列。FLOAT は親の束、開始と終了のV、横幅方向の3点、幅と浮きの mm。中央を高くし、両端で面に戻す |
+| 内側 | LINING、LINING_COLS | うなじから背中までの裏打ち。外側から角がのぞくときは4列目を確認。LINING_COLS は横の分割数 |
+
+## 計算と保存
+
 - `curves.py` は正射影した点の位置を合わせる。2方向があれば面に正対する側を重くして、約30 mmの範囲でなじませる。点を結ぶ弦長に対する3階微分の二乗積分を最小化する5次曲線を使った。3次元で点から動ける上限は1.098 mm。重ねた縁、谷の深さ、線の外側の輪郭までをこの誤差以内に収めるという意味ではない。
 - `sheets.py` は隣り合う線を横の段でつなぎ、幅をまたいで最も離れる列でも位置が0.35 mm以内に収まるときに中間の段を除く。表と裏は薄い縁を共有する。段ごとの弧長をV、幅をUに割り当てる。
 - `build.py` で全頂点に同じ空間関数を適用して重みと座位の変位を決める。GLB は描画用に四角を2分割し、`scene.py` は四角のまま Blender に保存して開き直す。
@@ -36,15 +52,20 @@ nice -n 10 python3 -B render.py compare variants angles wire top poses
 | --- | --- |
 | compare.jpg | 原画と案Bの正面・横・後ろを同じ縮尺に並べたもの。レンダーは画角4.6度 |
 | overlay.jpg、overlay_F/T/S/B.jpg | 青は原画から読んだ線、赤は実メッシュを正射影した輪郭と谷 |
+| hair1.jpg | 指定の6方向を1枚にまとめた確認用 |
 | angles_front.jpg | 正面、20、−20、45、−45、70度 |
 | angles_side.jpg | −70、90、−90、120、−120、150度 |
 | angles_back.jpg | 90、120、150、180、−150、−90度で裾まで |
 | top_1.jpg、top_2.jpg | 30度見下ろし、12方向 |
+| crown.jpg | 分け目、後頭部と耳の上の拡大 |
 | face_A.jpg、face_B.jpg | それぞれの顔に同じ髪を組み付けた状態 |
 | turn60.jpg、seatDrape.jpg | 首を左右60度回した状態と、座位の髪の補正 |
+| motion.jpg | 0.60秒、4.50秒、13.05秒の前肩と裾。毛先の揺れと4本の骨を併用 |
 | wire.jpg | 髪だけの四角の網目 |
 | counts.json、audit.json | 保存後の四角形と部品の実数、GLBの検査、各姿勢の離れ具合 |
+| motion_check.json | 前肩の束ごとの最短距離 mm とその時刻。0.0 は毛先のみ、1.0 は毛先と骨の両方、turn は後者に首の回転を追加 |
+| validator.json | glTF Validator の結果と、案Bの旧髪を除いて新しい髪と体を加えた Blender の集計 |
 
 輪郭は遊び毛・前肩も合わせた外形まで、谷は対応する毛束の縁までの最近距離を原画側から測る。1本の線を約0.4〜0.5 mmごとに標本化し、向きごとに平均する。全体の輪郭は F/T/S/B の4枚、谷は F/S/B の3枚を等しい重みで平均した。隠れる根元も谷の評価に入る。全身正面は肩や胴に隠れる部分を輪郭の採点から外した。
 
-重なりの検査は、GLB の骨に合わせて変形した髪の頂点と対角線の中点を、首・肩・身頃・えり・耳飾りの実メッシュと照合する。姿勢の間やシェーダーの揺れまで含む連続衝突判定は行っていない。
+重なりの検査は、GLB の骨に合わせて変形した髪の頂点と対角線の中点を、首・肩・身頃・えり・耳飾りの実メッシュと照合する。首の回転は0、左右30、45、60度の7通りで、腕を上げた状態と下ろした状態を調べる。motion_test.py は腕を下ろした正面で毛先の揺れだけを加えた場合と、4本の骨も揺らした場合を検査する。`--turn` を付けると4本の骨の揺れと首の回転も組み合わせる。各条件で0.15秒刻みの94時点を調べる。look.mjs の sway が変わったらテスト側の animate も合わせる。いずれも離散的な検査で、時点間や任意の動きでの無衝突を保証するものではない。

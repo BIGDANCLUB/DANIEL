@@ -60,7 +60,8 @@ def weights(P):
     ix=np.argsort(-ws,axis=1)[:,:4]
     W=np.take_along_axis(ws,ix,axis=1)
     assert np.allclose(W.sum(1),1.) and W.min()>=-1e-9
-    return keys[ix],W
+    # Zero out joint indices wherever the vertex has no influence.
+    return np.where(W>0,keys[ix],0),W
 
 def seated(P):
     # Preserve the displacement in head/hair.py, applied by position only.
@@ -93,14 +94,16 @@ def glb(tex):
     def put(group,val):
         d[group].append(val)
         return len(d[group])-1
-    def view(b):
+    def view(b,target=None):
         idx=put('bufferViews',dict(buffer=0,byteOffset=len(buf),byteLength=len(b)))
+        if target:d['bufferViews'][idx]['target']=target
         buf.extend(b)
         buf.extend(b'\0'*(-len(buf)%4))
         return idx
     def acc(a,ct=5126,bounds=False,norm=False):
         a=np.asarray(a,dtype={5121:'u1',5123:'<u2',5126:'<f4'}[ct]).reshape(len(a),-1)
-        info=dict(bufferView=view(a.tobytes()),componentType=ct,count=len(a),type={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'}[a.shape[1]])
+        target=None if a.shape[1]==16 else 34963 if a.shape[1]==1 else 34962
+        info=dict(bufferView=view(a.tobytes(),target),componentType=ct,count=len(a),type={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'}[a.shape[1]])
         if bounds:info.update(min=a.min(0).tolist(),max=a.max(0).tolist())
         if norm:info['normalized']=True
         return put('accessors',info)
@@ -167,6 +170,18 @@ def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
             fix(v)
         d.setdefault(group,[]).append(v)
         return len(d[group])-1
+    def clear_unused(attrs):
+        # The copied neck has arbitrary indices in its zero-weight slots.
+        # Clean up only the in-memory preview, leaving all weights intact.
+        def values(key):
+            acc=d['accessors'][attrs[key]]
+            view=d['bufferViews'][acc['bufferView']]
+            dtype=np.dtype({5121:'u1',5123:'<u2',5126:'<f4'}[acc['componentType']])
+            return np.ndarray((acc['count'],4),dtype,buffer=buf,
+                              offset=view.get('byteOffset',0)+acc.get('byteOffset',0),
+                              strides=(view.get('byteStride',4*dtype.itemsize),dtype.itemsize))
+        if 'JOINTS_0' in attrs:
+            values('JOINTS_0')[values('WEIGHTS_0')==0]=0
     for node in h['nodes']:
         if 'mesh' not in node:continue
         m=copy.deepcopy(h['meshes'][node['mesh']])
@@ -175,7 +190,11 @@ def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
             p['material']=copyid('materials',p['material'])
             p['indices']=copyid('accessors',p['indices'])
             for attrs in [p['attributes']]+p.get('targets',[]):
-                for k,id in attrs.items():attrs[k]=copyid('accessors',id)
+                for k,id in attrs.items():
+                    attrs[k]=copyid('accessors',id)
+                    d['bufferViews'][d['accessors'][attrs[k]]['bufferView']]['target']=34962
+            d['bufferViews'][d['accessors'][p['indices']]['bufferView']]['target']=34963
+            clear_unused(p['attributes'])
         d['scenes'][0]['nodes'].append(len(d['nodes']))
         d['nodes'].append(dict(name=node['name'],mesh=len(d['meshes']),skin=0))
         d['meshes'].append(m)

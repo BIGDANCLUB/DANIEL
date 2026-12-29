@@ -59,7 +59,6 @@ H=D.T@(1/(1+np.add.outer(np.arange(3),np.arange(3))))@D
 def minimise(K,p,r):
     # Solve the Lagrange dual by projected Newton. Each active multiplier
     # enforces one round 3-D trust region (not three independent box bounds).
-    K=K+np.eye(len(K))*0.0
     b=K@p
     eps=1e-9
     base=K+np.eye(len(p))*eps
@@ -190,7 +189,11 @@ def normal(p):
     nx=a/np.maximum(r,3)
     nz=c/np.maximum(h,3)
     ny=-(nx*(u-l)+nz*(v-m))/.66
-    return unit(np.stack((nx,ny,nz),-1))
+    field=unit(np.stack((nx,ny,nz),-1))
+    # The radius of a horizontal section vanishes at the pole. Its limiting
+    # normal comes from a paraboloid fit to the 0..14 mm sections.
+    pole=unit(np.stack((x+1.,np.full_like(y,-100.),(z+5.)*.68),-1))
+    return unit(mix(pole,field,smooth((y-2.)/8.)[...,None]))
 
 def simplify(rows,tol=.35):
     """Keep entire cross sections. Bound the largest displacement of any

@@ -1,5 +1,5 @@
 """Sequential Playwright checks using the sibling studio and the files in hair/.
-nice -n 10 python3 -B render.py compare variants angles wire top poses
+nice -n 10 python3 -B render.py compare variants angles wire top poses crown motion hair1
 """
 import json,sys,subprocess,math
 from pathlib import Path
@@ -20,6 +20,10 @@ def take(name,views,w,h,n,ss=1.65,file=None,wire=False):
                      cwd=HERE,check=True,capture_output=True,text=True)
     print(name,p.stdout[:130],p.stderr[:180],flush=True)
     return OUT/(name+'.jpg')
+def hair1():
+    views=[shot(a,b,1.50,1.10) for a,b in [(0,0),(40,4),(-45,8),(90,0)]]
+    views.extend([shot(150,10,1.40,1.60),shot(180,0,1.30,2.20)])
+    take('hair1',views,640,860,3,2)
 def angles():
     take('angles_front',[shot(a) for a in (0,20,-20,45,-45,70)],608,736,3,1.67)
     take('angles_side',[shot(a) for a in (-70,90,-90,120,-120,150)],608,736,3,1.67)
@@ -50,6 +54,14 @@ def poses():
            for yaw,head,seat in ((143,60,0),(-143,-60,0),(180,0,0),(180,0,1),
                                 (-97,0,1),(90,0,1))]
     take('seatDrape',views,487,784,3)
+def crown():
+    views=[shot(a,b,y,d) for a,b,y,d in [(178,32,1.56,.665),(175,77,1.57,.775),
+           (88,83,1.575,.77),(-150,45,1.575,.696),(44,48,1.58,.752),(-39,6,1.574,.73)]]
+    take('crown',views,552,592,3,1.74,file=HEAD)
+def motion():
+    params=dict(name='motion',times=[.6,4.5,13.05])
+    subprocess.run(['node','probe.cjs',URL+'hair/motion.mjs','motion',json.dumps(params)],
+                   cwd=HERE,check=True)
 def compare():
     # A weak perspective (4.6 degrees) with the same physical field per pair.
     def camera(a,h,cy):
@@ -85,7 +97,7 @@ def compare():
     sheet.paste(long,(0,front.height))
     sheet.save(OUT/'compare.jpg',quality=96,subsampling=0)
 if __name__=='__main__':
-    funcs=(compare,variants,angles,wire,top,poses)
+    funcs=(compare,variants,angles,wire,top,poses,crown,motion,hair1)
     table={op.__name__:op for op in funcs}
     for page in (sys.argv[1:] or table):table[page]()
 

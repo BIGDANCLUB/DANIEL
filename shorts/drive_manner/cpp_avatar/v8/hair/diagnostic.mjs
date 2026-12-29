@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {load,finish} from '../look/studio.mjs'
-export async function diagnose({ids, angles=[180,180,70,-90], name='debug'}) {
+export async function diagnose({ids, angles=[-90,-60,0,0], name='debug'}) {
   const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),w=512,h=508
   r.setSize(w,h)
   const scene=new T.Scene()
@@ -23,7 +23,7 @@ export async function diagnose({ids, angles=[180,180,70,-90], name='debug'}) {
   const cam=new T.PerspectiveCamera(22,w/h,.04,20)
   const O=new OffscreenCanvas(w*2,h*2),X=O.getContext('2d')
   for(let i=0;i<4;i++){
-    const a=angles[i]*Math.PI/180,d=i<2?.55:.65,y=i<2?1.557:1.504,b=i===0?.56:0
+    const a=angles[i]*Math.PI/180,d=.566,y=i<2?1.578:1.606,b=i===2?.61:i===3?1.15:0
     cam.position.set(d*Math.sin(a)*Math.cos(b),y+d*Math.sin(b),d*Math.cos(a)*Math.cos(b))
     cam.lookAt(0,y,0)
     r.render(scene,cam)

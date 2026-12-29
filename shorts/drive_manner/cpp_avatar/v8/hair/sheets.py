@@ -2,7 +2,7 @@
 import numpy as np
 from dataclasses import dataclass
 import lines as L
-from curves import (np, smooth, sat, arc, unit, length, mix, vec, ink, depth, parse, read,
+from curves import (smooth, sat, arc, unit, length, mix, vec, ink, depth, parse, read,
                     ray, free, top, screen, shell, normal, simplify, Pchip, Fair)
 
 @dataclass
@@ -138,6 +138,13 @@ def panel(name,A,B,na,nb,edge1,edge2,N,*,support=None,level=0.,ao=1.,line=.44,in
     n=unit(mix(ns,dn,(.24+.18*valley)[:,:,None]))
     n=soften(n)
     nor=np.concatenate([n,-bs],1)
+    if name.startswith(('Drape.','Split.')):
+        # A single continuous normal field across every upper sheet, on
+        # both sides of a seam. Attenuate towards the ear and lower nape.
+        X,Y,Z=np.moveaxis(main,-1,0)
+        cap=unit(np.stack([X+2.5,.85*(Y-108.),.69*(Z+7.)],-1))
+        alpha=smooth((183-Y)/91)*(.82+.18*smooth((71-Z)/46))
+        nor[:,:N+1]=unit(mix(nor[:,:N+1],cap,alpha[...,None]))
     obj=save(name,p,nor,N,reverse,shade,line,inner)
     if ref:
         for k,e in enumerate(ref):
@@ -145,7 +152,7 @@ def panel(name,A,B,na,nb,edge1,edge2,N,*,support=None,level=0.,ao=1.,line=.44,in
                 for view,txt in e:STROKES.append((view,txt,obj.edge(k),name))
     return obj
 
-def strand(name,path,ns,width,*,N=3,ao=.88,line=.17,normal_mix=1.):
+def strand(name,path,ns,width,*,N=3,ao=.88,line=.17):
     """Small free strokes and lifted filaments, with a tapered flat section."""
     tangent=unit(np.gradient(path,axis=0))
     ns=ns-tangent*(tangent*ns).sum(-1,keepdims=True)
@@ -287,7 +294,6 @@ def temple_panels(side,sgn,guide):
         src.append(cap)
         low=mix(src[j],src[j+1],v-j)
         xyz=mix(src[0],cap,k)
-        weight=smooth((u-746)/31.)
         p=low.copy()
         p[:,1]=mix(low[:,1],xyz[:,1],.13+.45*k)
         p[:,0]=mix(low[:,0],cap[:,0],smooth((u-732)/22)*(.04+.83*k))
@@ -323,19 +329,23 @@ def temple_panels(side,sgn,guide):
         # for the distance between the chord and the rounded support.
         sag=length(bottom-crown_edge)**2/206.*k*(1-k)*smooth((r-.52)/.41)
         fan[:,0]-=sgn*(1-k)*10.8*smooth((r-.12)/.28)*(1.-smooth((r-.49)/.29))
-        sag-=2.75*(1-k)*np.exp(-((r-.86)/.21)**2)
+        sag-=3.48*(1-k)*np.exp(-((r-.86)/.29)**2)
         fan+=side_of_head(fan)*sag[:,None]
         xyz=mix(fan,orig,smooth((r-1.01)/.3)[:,None])
         rails[i]=Fair(xyz[::5],.38)(lin(0,1,len(r)))
     rails[-1]=Fair(crown_edge[::5],.18)(lin(0,1,len(r)))
     u=screen(rails[0],'S')[:,0]
+    # Keep the buried end behind the ear even at full tip movement.
+    for k,p in zip(division,rails):
+        p[:,2]-=1.53*k*smooth((u-761.)/20.)
+
     for i,s in enumerate(L.TUCK_INK):
         a,b=rails[i:i+2]
         sa=ink(s,screen(a,'S')[:,1])
         sb=ink(L.TUCK_INK[i+1] if i<6 else L.FALL[side][0][2],screen(b,'S')[:,1])
         ref=[('S',strokes[j][0]) for j,k in enumerate([0,3,5]) if i==k and sgn>0]
         panel('Temple.'+side+str(i),a,b,side_of_head(a),side_of_head(b),
-              (sa,1.87,0),(sb,1.9,1),3,level=-.34,ao=.71+.021*i,line=.17,
+              (sa,1.87,0),(sb,1.9,1),3,level=-.34-.41*(i/6)**3,ao=.71+.021*i,line=.17,
               coverage=.83-.58*smooth((u-769)/16),rounding=.55,ref=(ref,None))
     for i,(txt,w) in enumerate(L.BABY[side]):
         p=Fair(temple(txt,sgn),.22)(t)
@@ -351,7 +361,7 @@ def crown(data,sgn,i):
         f=smooth((27-p[j,1])/22)
         p[j]=mix(p[j],q,f)
     p[0]=top(*L.PART[i])
-    p[0,0]-=sgn*.27 if i<6 else 0.
+    p[0,0]+=sgn*(.51 if i==5 else -.27 if i<5 else 0.)
     b=read(rear,'B',sgn,True)
     if i<=3:
         # Correct the round section with the measured back/side section.
@@ -388,7 +398,7 @@ def drape(side,sgn,middle):
         # Terminal Hermite arc with a forward turn. Every main ribbon
         # and each separate point has a different target in both drawings.
         t=lin(0,1,65)[1:]
-        def terminal(p,goal,idx):
+        def terminal(p,goal):
             vel=(p[-1]-p[-6])/(p[-1,1]-p[-6,1])*vec([.18,1,.23])
             h=(goal[1]-p[-1,1])*t
             m=p[-1]+vel*h[:,None]
@@ -396,8 +406,8 @@ def drape(side,sgn,middle):
             m+=t[:,None]**(2.14*L.OPEN[side][i]/.2)*shift
             return np.vstack([p,m])
         off=unit(b[-1]-a[-1])*.072
-        A=terminal(a,tail-off,0)
-        B=terminal(b,tail+off,1)
+        A=terminal(a,tail-off)
+        B=terminal(b,tail+off)
         NA=np.vstack([na,mix(na[-1],unit(na[-1]+nb[-1]),t[:,None])])
         NB=np.vstack([nb,mix(nb[-1],unit(na[-1]+nb[-1]),t[:,None])])
         e=[]
@@ -412,7 +422,7 @@ def drape(side,sgn,middle):
             if i+k<2:f.append(('F',front))
             ref.append(f)
         level=.32*np.sin((i+1)*4.39)*smooth(A[:,1]/40)
-        coverage=1.-smooth((A[:,1]-last-22)/52)
+        coverage=(1.-smooth((A[:,1]-last-22)/52))*smooth((arc(A)+1.7)/13.)
         cut=None
         if (side,i) in L.GROOVE:
             pixels,strength=L.GROOVE[side,i]
@@ -436,7 +446,7 @@ def drape(side,sgn,middle):
             n=5 if i==3 else 4
             obj=panel(name,A,C,NA,cn,e[0],e0,n,level=level,roll=.026,
                       thick=2.7,ao=.99,coverage=coverage,ref=(ref[0],[('B',pixels)]))
-            extra=panel('Split.'+side+str(i),C,B,cn,NB,e1,e[1],n,level=level-.057*smooth((A[:,1]-last-46)/48),
+            extra=panel('Split.'+side+str(i),C,B,cn,NB,e1,e[1],n,level=level-.057*smooth((A[:,1]-last-46)/48)-(.062+.026*sgn)*(1.-smooth(arc(A)/18.)),
                         roll=.024,thick=2.55,ao=.91,coverage=coverage,ref=(None,ref[1]))
         else:
             obj=panel(name,A,B,NA,NB,*e,ncols-3,level=level,roll=.023,
@@ -508,7 +518,7 @@ def under():
     arr=vec(L.LINING)
     y=mix(arr[0,0],arr[-1,0],t)
     width,edge,back=Pchip(arr[:,0],arr[:,1:])(y).T
-    a=lin(-1,1,21)[None,:]
+    a=lin(-1,1,L.LINING_COLS+1)[None,:]
     w=width[:,None]
     x=w*np.sin(a*1.46)
     z=mix(edge[:,None],back[:,None],np.cos(a*1.46))
@@ -518,18 +528,18 @@ def under():
     b=p[:,1:-1][:,::-1]-n[:,1:-1][:,::-1]*2.1
     p=np.concatenate([p,b],1)
     ns=np.concatenate([n,-n[:,1:-1][:,::-1]],1)
-    save('Nape',p,ns,20,False,np.full(p.shape[:2],.69),.24,True)
+    save('Nape',p,ns,L.LINING_COLS,False,np.full(p.shape[:2],.69),.24,True)
     # Subsurface at the crown and the two temple transitions. Radially
     # shrink the *continuous* shell, so openings never expose the scalp.
     a=lin(-np.pi,np.pi,27)[None,:]
     end=59+77*smooth((np.abs(a)-.52)/.89)+72*smooth((np.abs(a)-1.92)/.76)
-    y=4+end*(1.-np.cos(t[:,None]*np.pi/2))
+    y=.08+end*(1.-np.cos(t[:,None]*np.pi/2))
     cx,cz,r,f,b=shell(y)
     x=cx+r*np.sin(a)
     z=cz+np.where(np.cos(a)>0,f,b)*np.cos(a)
     p=np.stack([x,y,z],-1)
     ns=normal(p)
-    p-=ns*(5.15+20*smooth((y-15)/52)*smooth((abs(a)-.48)/.48)*(1-smooth((abs(a)-1.67)/.52)))[:,:,None]
+    p-=ns*(3.75+1.4*smooth(y/28)+20*smooth((y-15)/52)*smooth((abs(a)-.48)/.48)*(1-smooth((abs(a)-1.67)/.52)))[:,:,None]
     # A closed 360-degree band with the texture seam on the back.
     p=p[:,:-1]
     ns=ns[:,:-1]
@@ -545,6 +555,10 @@ def make():
     drape('Right',1,middle)
     loose()
     under()
+    t=lin(0,1)
+    A,B=[Fair(free(edge),.14)(t) for edge in L.START]
+    panel('Parting',A,B,normal(A),normal(B),(.29,1.9,1),(.27,1.9,1),
+          5,level=-1.94,roll=.03,thick=1.3,line=.03,coverage=0,ao=.39,inner=True)
     origin=min(m.p[...,1].min() for m in PARTS.values())
     for m in PARTS.values():m.p[...,1]-=origin
     return PARTS

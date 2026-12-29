@@ -15,6 +15,6 @@ export async function minase(car) {
   d.S.traverse((o) => { if (o.isMesh) o.frustumCulled = false })
   const head = W.worldToLocal(d.bone('head').getWorldPosition(new T.Vector3())).sub(new T.Vector3(...spec.driver_hip))
   const goal = (sd, name, t) => { const m = sd === 'left' ? 1 : -1, [x, y, z, f, th] = GOAL[name], w = name === 'wave' ? Math.sin(t * 13) : 0, flip = (v) => [-m * v[0], v[1], v[2]]; return [[m * (x - .006 * w), head.y + y + .003 * w, head.z + z], name === 'cover' ? [.7 * m, -1, 1] : [.34 * m, -1, 1], flip(name === 'wave' ? [w * .25 - .09, 1, -.13] : f), flip(name === 'wave' ? [1, 0, .18 * w] : th)] }
-  const pose = ({ t, right, left, ...o }) => { kd.set(-.55, .85, .9).transformDirection(W.matrixWorld); LK.uKeyD.value.copy(kd); return d.pose({ t, ...o, act: (reach) => { for (const [sd, name] of [['right', right], ['left', left]]) { reachHand(d.bone, reach, sd, name ? goal(sd, name, t) : wheelGoal(sd, spec)); applyShape(d.bone, sd, name ?? 'wheel') } } }) }
+  const pose = ({ t, right, left, ...o }) => { kd.set(-.55, .85, .9).transformDirection(W.matrixWorld); LK.uKeyD.value.copy(kd); LK.uTime.value = t; return d.pose({ t, ...o, act: (reach) => { for (const [sd, name] of [['right', right], ['left', left]]) { reachHand(d.bone, reach, sd, name ? goal(sd, name, t) : wheelGoal(sd, spec)); applyShape(d.bone, sd, name ?? 'wheel') } } }) }
   return { ...d, pose }
 }

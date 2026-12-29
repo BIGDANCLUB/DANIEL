@@ -2,7 +2,7 @@
   "three": "180",
   "ambulance": {
     "triangles": 374532,
-    "bytes": 9796260,
+    "bytes": 9796428,
     "wheelPivots": [
       [
         0.8029999732971191,
@@ -33,11 +33,12 @@
     "spill": 4,
     "lightsIndependent": true,
     "doorsReset": true,
-    "seatPivotsMatch": true
+    "seatPivotsMatch": true,
+    "driverDataMatch": true
   },
   "ambulance_far": {
     "triangles": 14854,
-    "bytes": 701360,
+    "bytes": 701532,
     "wheelPivots": [
       [
         0.8029999732971191,
@@ -68,7 +69,8 @@
     "spill": 4,
     "lightsIndependent": true,
     "doorsReset": true,
-    "seatPivotsMatch": true
+    "seatPivotsMatch": true,
+    "driverDataMatch": true
   },
   "chromium": "158.0.8127.88"
 }

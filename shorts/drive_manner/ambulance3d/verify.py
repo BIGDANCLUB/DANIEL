@@ -77,10 +77,10 @@ def main():
         "video",
         1080,
         1920,
-        108,
+        78,
         "24/1",
     )
-    print(len(STILLS), "images and 108 video frames checked")
+    print(len(STILLS), "images and 78 video frames checked")
 
 
 if __name__ == "__main__":

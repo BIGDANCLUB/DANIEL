@@ -82,6 +82,7 @@ async function run() {
       const { spawn } = require('node:child_process')
       const { once } = require('node:events')
       const fps = 24
+      const frames = 78
       const file = path.join(tmp, 'motion.mp4')
       const enc = samples
         ? null
@@ -117,8 +118,8 @@ async function run() {
           )
       const finished = enc && once(enc, 'exit')
       try {
-        for (let frame = 0; frame < 4.5 * fps; frame++) {
-          if (samples && ![0, 33, 53, 54, 78, 107].includes(frame)) continue
+        for (let frame = 0; frame < frames; frame++) {
+          if (samples && ![0, 33, 53, 54, 71, 77].includes(frame)) continue
           const image = await page.evaluate(
             (t) => v.draw(t < 2.25 ? 'portrait' : 'passing', t).data,
             frame / fps,
@@ -126,7 +127,7 @@ async function run() {
           const data = Buffer.from(image, 'base64')
           if (samples) fs.writeFileSync(path.join(tmp, 'frame' + frame + '.jpg'), data)
           else if (!enc.stdin.write(data)) await once(enc.stdin, 'drain')
-          if (!(frame % 12) || samples) console.log('Frame', frame + 1, '/ 108')
+          if (!(frame % 12) || samples) console.log('Frame', frame + 1, '/', frames)
         }
       } finally {
         enc?.stdin.end()

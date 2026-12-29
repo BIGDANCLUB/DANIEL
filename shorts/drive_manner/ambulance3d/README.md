@@ -1,6 +1,6 @@
 # DM-019　高規格救急車
 
-[確認画像24枚と動画の一覧](out/index.html)　／　[3台を同じ縮尺で比較](out/views/lineup.jpg)　／　[走行と停車の動画](out/motion.mp4)（赤色灯の点滅あり、4.5秒、無音）
+[確認画像24枚と動画の一覧](out/index.html)　／　[3台を同じ縮尺で比較](out/views/lineup.jpg)　／　[走行と制動の動画](out/motion.mp4)（赤色灯の点滅あり、3.25秒、無音）
 
 <a href="out/views/portrait.jpg"><img src="out/views/portrait.jpg" alt="市街地に進入する救急車" width="36%"></a>
 <a href="out/views/passing.jpg"><img src="out/views/passing.jpg" alt="後方から見た救急車" width="36%"></a>
@@ -65,7 +65,11 @@ frame(0, 0)
 
 ハンドル中心は (−0.454, 1.335, 1.824)、床面は Y = 0.547。`car.getObjectByName('World').userData` にも両席の腰位置、`floor_y`、`steering_center`、`steering_axis`、`steering_radius`、`steering_node` を収録しているので、[driverPlayer](../cpp_avatar/mobs/driver.mjs) の第2引数にそのまま渡せます。ハンドル軸は (0, −0.428, 0.904) で、Y 成分は負です。
 
+既存の VRM ローダーで運転手を読み込んだ例です。
+
 ```js
+import { driverPlayer } from './cpp_avatar/mobs/driver.mjs'
+
 const world = car.getObjectByName('World')
 const driver = driverPlayer(loadedDriver, world.userData)
 world.add(driver.group)
@@ -87,7 +91,7 @@ driver.pose(0)
 
 ## 確認画像と再生成
 
-[一覧](out/index.html) はローカルで直接開けます。正方形の画像は各1200 × 1200、縦画と動画は1080 × 1920です。動画は24 fps、全108コマ。接近、通過後の左合図、制動の順です。
+[一覧](out/index.html) はローカルで直接開けます。正方形の画像は各1200 × 1200、縦画と動画は1080 × 1920です。動画は24 fps、全78コマ。接近、通過後の左合図、制動の順です。
 
 - [前](out/views/front.jpg)・[右](out/views/side.jpg)・[左](out/views/left.jpg)・[後ろ](out/views/rear.jpg)・[斜め前](out/views/angle.jpg)・[斜め後ろ](out/views/back.jpg)・[真上](out/views/top.jpg)
 - [グリル](out/views/grille.jpg)・[警光灯](out/views/beacon.jpg)・[スピーカー](out/views/speaker.jpg)・[バックドア](out/views/hatch.jpg)・[側面後部](out/views/closeSide.jpg)・[前輪](out/views/arch.jpg)・[屋根](out/views/roof.jpg)
@@ -110,7 +114,7 @@ nice -n 10 python -B verify.py
 - `nice -n 10 node render.cjs --quick angle rear` で選んだ画角を60%に縮めて `.tmp/views/` に保存します。`--normals` を付けると透明部を除いて裏面を赤く示し、`.tmp/normals/` に保存します。画角名は [views.mjs](views.mjs) にあります。
 - [Chromium の検査結果](out/checks.json) には、65通りの走行距離での車軸と接地、座席位置、ドア開閉、左右の点滅、周囲光、複数台の灯火の独立性を記録しています。通常版と遠景版ともに glTF Validator のエラーと警告は0件です。
 
-[運転手3体](../cpp_avatar/mobs/out/)を使う任意の着座検査は `nice -n 10 node fit.mjs` です。両モデルのデータから腕と脚の姿勢を計算し、左右の手首が目標に届くこと、握る位置がハンドルの円周上にあること、足首が床上にあることを確認します。
+[運転手3体](../cpp_avatar/mobs/README.md)を使う任意の着座検査は `nice -n 10 node fit.mjs` です。両モデルのデータから腕と脚の姿勢を計算し、左右の手首が目標に届くこと、握る位置がハンドルの円周上にあること、足首が床上にあることを確認します。
 
 ## 素材
 

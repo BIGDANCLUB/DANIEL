@@ -1,5 +1,5 @@
 """Control geometry in the coordinates of the top left drawing. Positive z faces the camera."""
-import math, os
+import math, os, sys
 import numpy as np
 from math import sin, cos, pi, sqrt, atan2, exp
 from bisect import bisect_right
@@ -9,6 +9,11 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'out'
 REF=HERE.parent/'ref'
+SOFT='--b' in sys.argv
+SUFFIX='_b' if SOFT else ''
+MODEL=HERE/('head'+SUFFIX)
+def report(stem,ext='json'):
+    return OUT/(stem+SUFFIX+'.'+ext)
 S=.00068
 Y0=1.657+S*9
 def world(p):

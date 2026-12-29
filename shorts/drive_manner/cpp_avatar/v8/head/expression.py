@@ -7,7 +7,7 @@ LOOK='lookUp lookDown lookLeft lookRight'.split()
 KEYS=VOWELS+BLINK+EMOTION+LOOK
 
 # half width, commissure, upper centre, lower centre, bow exponent, teeth depth, tongue fraction
-REST=(17,324.55,324.29,325.86,.65,0.,0.)
+REST=(17,323.48 if SOFT else 324.55,324.29,325.86,.65,0.,0.)
 MOUTH={
  'aa':(15,323.7,315.2,336.4,.53,3.75,.43),
  'ih':(21.5,322.8,321,328.7,.63,3.15,.16),

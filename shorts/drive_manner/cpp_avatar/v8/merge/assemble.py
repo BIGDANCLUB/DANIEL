@@ -2,7 +2,8 @@
 python3 assemble.py [出力先]   … 骨は v7 のノードをそのまま使う。表情は、同じ名前のモーフを持つ全メッシュに結ぶ。"""
 import json, struct, sys, copy
 import numpy as np
-OUT = sys.argv[1] if len(sys.argv) > 1 else '../../out/minase_v8.vrm'; PARTS = ['../head/head.glb', '../body/body.glb']
+import os
+OUT = sys.argv[1] if len(sys.argv) > 1 else '../../out/minase_v8.vrm'; HEAD = sys.argv[2] if len(sys.argv) > 2 else '../head/head.glb'; HAIR = '../hair/hair.glb'; PARTS = [HEAD, '../body/body.glb'] + ([HAIR] if os.path.exists(HAIR) else [])     # hair.glb があれば、頭の側の髪は使わない
 def rd(f):
     b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n]), b[28 + n:]
 V, _ = rd('../../out/minase_v7.vrm'); mesh0 = min(i for i, n in enumerate(V['nodes']) if 'mesh' in n); nodes = [copy.deepcopy(n) for n in V['nodes'][:mesh0]]; assert not any('mesh' in n for n in nodes)
@@ -41,6 +42,7 @@ for f in PARTS:
     for n in g['nodes']:
         if 'mesh' not in n: continue
         m = copy.deepcopy(g['meshes'][n['mesh']])
+        if len(PARTS) == 3 and f == HEAD and all(g['materials'][p['material']]['name'].startswith('Hair') for p in m['primitives']): continue
         for p in m['primitives']:
             p['attributes'] = {k: v + o['accessors'] for k, v in p['attributes'].items()}; p['material'] += o['materials']
             if 'indices' in p: p['indices'] += o['accessors']

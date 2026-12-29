@@ -13,7 +13,7 @@ def face_charts(m):
         if len(f)==3:
             ps=m.p[list(f)]
             top=ps[0,1]<100
-            uv=(ps[:,[0,2]]-(0,-16 if top else 102.5))*(.002 if top else .009)
+            uv=(ps[:,[0,2]]-(0,-16 if top else 104.1))*(.002 if top else .012)
             uv+=[.815 if top else .92,.87]
             yield uv
         elif all(idx in strips for idx in f):

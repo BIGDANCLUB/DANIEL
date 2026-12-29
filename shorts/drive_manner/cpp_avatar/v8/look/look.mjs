@@ -22,7 +22,7 @@ export const STYLE = {
 const OLD = [[/Face$|Ears/, 'FaceSkin'], [/underlayer/, 'HairInner'], [/Hair|Fringe/, 'Hair'], [/Neck|Legs/, 'Skin'], [/knit|High/, 'Knit'], [/piping/, 'Trim'], [/skirt/i, 'Skirt'], [/Buckle/, 'Metal'], [/belt/i, 'Belt'], [/boot/, 'Leather'], [/Sclera/, 'EyeWhite'], [/Iris/, 'Iris'], [/eyelid/, 'Lash'], [/Brow/, 'Brow'], [/Lips/, 'FaceSkin'], [/drops/, 'Gem']]
 export const styleName = (mesh, mat) => { const n = (mat.name || '').replace(/[._ ].*$/, ''); if (STYLE[n]) return n; const s = mesh.name + ' ' + (mesh.parent?.name ?? ''); return OLD.find(([r]) => r.test(s.replace(/_/g, ' ')))?.[1] }
 // 顔用の光：車の中など、場面の光が届かない所で使う。scene＝場面の光を残す割合、dir＝世界での光の向き、key＝光の色、amb＝影の側の色
-export const LIGHT = () => ({ uScene: { value: 1 }, uKeyD: { value: new T.Vector3(-.4, .75, .8) }, uKeyC: { value: new T.Color(0, 0, 0) }, uAmb: { value: new T.Color(0, 0, 0) } })
+export const LIGHT = () => ({ uScene: { value: 1 }, uKeyD: { value: new T.Vector3(-.4, .75, .8) }, uKeyC: { value: new T.Color(0, 0, 0) }, uAmb: { value: new T.Color(0, 0, 0) }, uTime: { value: 0 }, uSway: { value: 1 } })
 // 毛束の向き（UV の V の向き）を頂点ごとに持たせる
 function strands(g) {
   if (g.attributes.aT || !g.attributes.uv) return; const P = g.attributes.position, U = g.attributes.uv, I = g.index, N = g.attributes.normal, A = new Float32Array(P.count * 3), p = [0, 1, 2].map(() => new T.Vector3()), e1 = new T.Vector3(), e2 = new T.Vector3()
@@ -33,32 +33,48 @@ function strands(g) {
   }
   const t = e1, n = e2; for (let i = 0; i < P.count; i++) { t.fromArray(A, i * 3); n.fromBufferAttribute(N, i); t.addScaledVector(n, -t.dot(n)); if (t.lengthSq() < 1e-16) t.set(0, -1, 0); t.normalize().toArray(A, i * 3) }
   g.setAttribute('aT', new T.BufferAttribute(A, 3))
+  // 束ごとの幅（m）と、束ごとの乱数。細い筋を、どの束でも同じ太さで入れるため
+  const m = new Map(), id = new Int32Array(P.count); for (let i = 0; i < P.count; i++) { const k = [P.getX(i), P.getY(i), P.getZ(i)].map((v) => Math.round(v * 2e5)).join(); if (!m.has(k)) m.set(k, m.size); id[i] = m.get(k) }
+  const f = Int32Array.from({ length: m.size }, (_, i) => i), root = (x) => { while (f[x] !== x) x = f[x] = f[f[x]]; return x }, n3 = I ? I.count : P.count, at = (i) => I ? I.getX(i) : i; for (let i = 0; i < n3; i += 3) { const a = root(id[at(i)]), b = root(id[at(i + 1)]); f[b] = a; f[root(id[at(i + 2)])] = a }
+  const W = new Map(), a = new T.Vector3(), b = new T.Vector3(); for (let i = 0; i < n3; i++) { const p0 = at(i), p1 = at(i % 3 === 2 ? i - 2 : i + 1), du = Math.abs(U.getX(p0) - U.getX(p1)), dv = Math.abs(U.getY(p0) - U.getY(p1)); if (du < .02 || dv > .02) continue; const w = a.fromBufferAttribute(P, p0).distanceTo(b.fromBufferAttribute(P, p1)) / du, r = root(id[p0]); (W.get(r) ?? W.set(r, []).get(r)).push(w) }
+  const L = new Float32Array(P.count * 2), V = new Map(); for (const [r, w] of W) { w.sort((x, y) => x - y); V.set(r, Math.min(.12, w[Math.floor(w.length * .85)])) } for (let i = 0; i < P.count; i++) { const r = root(id[i]); L[i * 2] = V.get(r) ?? .02; L[i * 2 + 1] = (Math.sin(r * 12.9898) * 43758.5453 % 1 + 1) % 1 } g.setAttribute('aL', new T.BufferAttribute(L, 2))
 }
 // 顔の光は、細かい凹凸をひろわないよう、丸い球の向きに寄せる
 function round(g, k) {
   if (g.userData.round) return; g.userData.round = 1; g.computeBoundingBox(); const b = g.boundingBox, c = b.getCenter(new T.Vector3()); c.z = b.min.z * .6 + b.max.z * .4; const P = g.attributes.position, N = g.attributes.normal, p = new T.Vector3(), n = new T.Vector3()
   for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).sub(c); const f = T.MathUtils.smoothstep(p.z, 0, .05) * T.MathUtils.smoothstep(p.y, -.115, -.05) * k; p.y *= .55; p.normalize(); n.fromBufferAttribute(N, i).multiplyScalar(1 - f).addScaledVector(p, f).normalize(); N.setXYZ(i, n.x, n.y, n.z) } N.needsUpdate = true
 }
+// 髪の光は、束ごとの丸みではなく、頭全体の丸み（下は背中側の円柱）で受ける。大きくなめらかな面に見える
+export const SMOOTH = { hair: .72 }
+function sleek(g, k) {
+  if (g.userData.sleek) return; g.userData.sleek = 1; const P = g.attributes.position, N = g.attributes.normal, p = new T.Vector3(), n = new T.Vector3()
+  for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i); const y = p.y; p.sub(p.set(p.x, y, p.z).clone().set(0, Math.min(y, 1.545), -.012)); if (y < 1.545) p.y = 0; p.z *= 1.05; p.normalize(); const f = k * (n.dot(p) > -.15 ? 1 : 0); n.multiplyScalar(1 - f).addScaledVector(p, f).normalize(); N.setXYZ(i, n.x, n.y, n.z) } N.needsUpdate = true
+}
 const PARS = /* glsl */`
 uniform vec3 uBleed, uShade; uniform vec2 uLit; uniform float uRim, uSpec, uGlow, uScene; uniform vec3 uKeyD, uKeyC, uAmb;
 #ifdef HAIR
 varying vec3 vT;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
-float strand(float u) { float a = 0., w = .5; for (int i = 0; i < 3; i++) { float x = u * (24. * pow(2.3, float(i))), f = fract(x); f = f * f * (3. - 2. * f); a += w * mix(h1(floor(x)), h1(floor(x) + 1.), f); w *= .55; } return a / .95; }
+varying vec2 vL;
+// 細い筋：太さ 4mm・1.3mm・0.45mm・0.2mm の重なり。遠くでちらつかないよう、細かい物から消す
+float vn(float x) { float f = fract(x); f = f * f * (3. - 2. * f); return mix(h1(floor(x)), h1(floor(x) + 1.), f); }
+vec2 fine(vec2 uv, float bend) { float x = (uv.x + bend) * vL.x, a = 0., w = 0., g = 0.; float s[4]; s[0] = 250.; s[1] = 760.; s[2] = 2200.; s[3] = 5000.; float k[4]; k[0] = .34; k[1] = .30; k[2] = .24; k[3] = .18; for (int i = 0; i < 4; i++) { float c = x * s[i] + vL.y * 91. * float(i + 1), q = k[i] * (1. - smoothstep(.35, .9, fwidth(c))), n = vn(c); a += q * n; w += k[i]; g += q * pow(n, 7.); } return vec2(a / w, g / w); }
 #endif
 void RE_Direct_Anime(const in IncidentLight l, const in vec3 gp, const in vec3 N, const in vec3 V, const in vec3 cn, const in PhysicalMaterial m, inout ReflectedLight r) {
   float d = dot(N, l.direction), k = smoothstep(uLit.x, uLit.y, d), b = exp(-pow((d - uLit.x * .5 - uLit.y * .5) / .2, 2.)); vec3 H = normalize(l.direction + V);
   r.directDiffuse += l.color * RECIPROCAL_PI * m.diffuseColor * (vec3(k) + uBleed * b);
 #ifdef HAIR
-  float s = strand(vUvH.x * 1.3 + vRnd * 7.), sh = (s - .5) * .34; vec3 t = normalize(vT); vec3 t1 = normalize(t + N * (sh * .8 - .02)), t2 = normalize(t + N * (sh + .22));
+  vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); float s = fn.x, sh = (s - .45) * .42; vec3 t = normalize(vT); vec3 t1 = normalize(t + N * (sh * .8 - .02)), t2 = normalize(t + N * (sh + .22));
   float a1 = dot(t1, H), a2 = dot(t2, H), f = smoothstep(-.35, .5, d);
-  float q1 = pow(sqrt(max(0., 1. - a1 * a1)), 90.), q2 = pow(sqrt(max(0., 1. - a2 * a2)), 26.);
-  r.directSpecular += l.color * RECIPROCAL_PI * uSpec * f * (q1 * vec3(.90, .85, 1.18) * (.12 + 1.2 * s * s) + q2 * vec3(.085, .070, .115) * (.5 + s));
+  float q1 = pow(sqrt(max(0., 1. - a1 * a1)), 150.), q2 = pow(sqrt(max(0., 1. - a2 * a2)), 14.);
+  r.directSpecular += l.color * RECIPROCAL_PI * uSpec * f * (q1 * vec3(.92, .88, 1.16) * (.10 + 1.0 * s + 1.7 * fn.y) + q2 * vec3(.062, .052, .088) * (.15 + 1.5 * s + 1.6 * fn.y));
 #else
   float nl = saturate(d); r.directSpecular += uSpec * nl * l.color * BRDF_GGX(l.direction, V, N, m);
 #endif
 }
 `
+// 毛先のさらさらしたゆれ：根もとは動かず、束ごとに少しずつずれる
+const SWAY = 'uniform float uTime, uSway; vec3 sway(vec3 p, vec2 u, float r) { float a = u.y * u.y * mix(.0022, .0130, smoothstep(1.46, 1.12, p.y)) * uSway, t = uTime; return a * vec3(sin(t * 1.45 + r * 6.3 - u.y * 2.4) + .35 * sin(t * 3.1 + r * 17.), .0, .8 * sin(t * 1.15 + r * 9.1 - u.y * 2.)); }'
 export function material(name, src, env, light) {
   const s = STYLE[name]; if (s.kind === 5) { const m = new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }); m.name = name; return m }
   const m = new T.MeshStandardMaterial({ name, map: src.map ?? null, normalMap: src.normalMap ?? null, normalScale: src.normalScale?.clone?.() ?? new T.Vector2(1, 1), roughnessMap: src.roughnessMap ?? null, color: src.color?.clone?.() ?? C('#fff'), roughness: src.roughnessMap ? 1 : s.rough ?? .6, metalness: s.kind === 6 ? 1 : 0, side: /Inner|Skirt|Hair/.test(name) ? T.DoubleSide : T.FrontSide, transparent: !!src.transparent, alphaTest: src.alphaTest ?? 0 })
@@ -69,21 +85,22 @@ export function material(name, src, env, light) {
   if (hair) m.defines = { ...m.defines, HAIR: 1 }
   m.onBeforeCompile = (o) => {
     Object.assign(o.uniforms, U, light)
-    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT;\n#endif')
-      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv;\n#ifdef HAIR\nvec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
+    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL;\n' + SWAY + '\n#endif')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HAIR\ntransformed += sway(position, uv, aL.y);\n#endif')
+      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv;\n#ifdef HAIR\nvL = aL; vec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
     o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; varying float vRnd; varying vec2 vUvH;')
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS + (s.kind < 3 ? '#undef RE_Direct\n#define RE_Direct RE_Direct_Anime' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uScene; reflectedLight.directSpecular *= uScene; irradiance = irradiance * uScene + uAmb;\nif (uKeyC.g > 0.) { IncidentLight kl; kl.color = uKeyC; kl.direction = normalize((viewMatrix * vec4(uKeyD, 0.)).xyz); kl.visible = true; RE_Direct(kl, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }')
       .replace('#include <aomap_fragment>', `
   { float ao = mix(1., vC.r, .85); vec3 V = normalize(vViewPosition); float fr = pow(1. - saturate(abs(dot(normal, V))), 3.2);
 #ifdef HAIR
-    float st = strand(vUvH.x * 1.3 + vRnd * 7.); vec3 hue = mix(vec3(.74, .72, .80), vec3(1.34, 1.24, 1.24), smoothstep(.0, 1., vUvH.y)) * (.80 + .42 * st) * (.90 + .2 * vRnd);
-    float edge = smoothstep(0., .10, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.45, 1., edge);
+    vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.70, .68, .77), vec3(1.18, 1.08, 1.13), smoothstep(.0, 1., vUvH.y)) * (.62 + .72 * fn.x + .55 * fn.y) * (.95 + .10 * vL.y);
+    float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
     reflectedLight.indirectDiffuse *= uShade * ao; reflectedLight.directDiffuse *= mix(vec3(ao), vec3(1.), .45); reflectedLight.directSpecular *= ao;
 #ifdef HAIR
-    reflectedLight.directSpecular *= edge * edge; fr *= edge * edge;
+    reflectedLight.directSpecular *= mix(.35, 1., edge); fr *= edge;
 #endif
     reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao; }
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}
@@ -92,11 +109,12 @@ export function material(name, src, env, light) {
   m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : ''); return m
 }
 export const OUT = { px: 1.35, max: .0011 }
-function hull(mesh, name) {
+function hull(mesh, name, light) {
   const s = STYLE[name]; if (!s.line) return; const m = new T.MeshBasicMaterial({ color: s.line, side: T.BackSide, toneMapped: true }); m.name = 'Line ' + name
-  m.onBeforeCompile = (o) => { o.uniforms.uW = { value: s.w * OUT.max }; o.uniforms.uPx = { value: s.w * OUT.px / 1000 }
-    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; uniform float uW, uPx;').replace('#include <project_vertex>', 'vec4 mvPosition = vec4(transformed, 1.);\n#ifdef USE_SKINNING\nvec3 on = objectNormal;\n#else\nvec3 on = normal;\n#endif\nmvPosition = modelViewMatrix * mvPosition; vec3 vn = normalize(normalMatrix * on); float ww = min(uW, uPx * -mvPosition.z / projectionMatrix[1][1]) * aC.g; mvPosition.xyz += vn * ww; gl_Position = projectionMatrix * mvPosition;') }
-  m.customProgramCacheKey = () => 'v8line'
+  const hair = s.kind === 1; if (hair) m.defines = { HAIR: 1 }
+  m.onBeforeCompile = (o) => { Object.assign(o.uniforms, light); o.uniforms.uW = { value: s.w * OUT.max }; o.uniforms.uPx = { value: s.w * OUT.px / 1000 }
+    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; uniform float uW, uPx;\n#ifdef HAIR\nattribute vec2 aL;\n' + SWAY + '\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HAIR\ntransformed += sway(position, uv, aL.y);\n#endif').replace('#include <project_vertex>', 'vec4 mvPosition = vec4(transformed, 1.);\n#ifdef USE_SKINNING\nvec3 on = objectNormal;\n#else\nvec3 on = normal;\n#endif\nmvPosition = modelViewMatrix * mvPosition; vec3 vn = normalize(normalMatrix * on); float ww = min(uW, uPx * -mvPosition.z / projectionMatrix[1][1]) * aC.g; mvPosition.xyz += vn * ww; gl_Position = projectionMatrix * mvPosition;') }
+  m.customProgramCacheKey = () => 'v8line' + (hair ? 'h' : '')
   const o = mesh.isSkinnedMesh ? new T.SkinnedMesh(mesh.geometry, m) : new T.Mesh(mesh.geometry, m); if (mesh.isSkinnedMesh) o.bind(mesh.skeleton, mesh.bindMatrix); o.morphTargetInfluences = mesh.morphTargetInfluences; o.morphTargetDictionary = mesh.morphTargetDictionary; o.name = 'line'; o.userData.line = 1; o.frustumCulled = false; mesh.add(o)
 }
 // 金具と宝石にうつる部屋（どの描画の仕組みでも使えるように、絵から作る）
@@ -111,8 +129,8 @@ export function applyLook(root, { outline = true } = {}) {
   for (const o of L) {
     const mats = [o.material].flat(); if (mats[0].name?.startsWith('MToon') || mats.some((m) => m.isOutline)) { o.material = mats[0]; o.geometry.clearGroups() } const src = [o.material].flat()[0], name = styleName(o, src); if (!name) { miss.add(o.name + '/' + src.name); continue }
     const g = o.geometry, n = g.attributes.position.count; if (!g.attributes.aC) { const c = g.attributes.color, a = new Float32Array(n * 4).fill(1); for (let i = 0; i < n; i++) { if (c) { a[i * 4] = c.getX(i); a[i * 4 + 1] = c.getY(i); a[i * 4 + 2] = c.getZ(i) } else a[i * 4 + 2] = .5 } g.setAttribute('aC', new T.BufferAttribute(a, 4)) } if (!g.attributes.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(n * 2), 2))
-    if (STYLE[name].kind === 1) strands(g); if (STYLE[name].round) round(g, STYLE[name].round)
-    const key = src.uuid + name; if (!seen.has(key)) seen.set(key, material(name, src, env, light)); o.material = seen.get(key); o.castShadow = !/Eye|Iris|Lash|Brow|Lid/.test(name); o.receiveShadow = !/EyeShine/.test(name); if (outline) hull(o, name)
+    if (STYLE[name].kind === 1) { sleek(g, SMOOTH.hair); strands(g) } if (STYLE[name].round) round(g, STYLE[name].round)
+    const key = src.uuid + name; if (!seen.has(key)) seen.set(key, material(name, src, env, light)); o.material = seen.get(key); o.castShadow = !/Eye|Iris|Lash|Brow|Lid/.test(name); o.receiveShadow = !/EyeShine/.test(name); if (outline) hull(o, name, light)
   }
   return { env, light, miss: [...miss], materials: [...seen.values()] }
 }

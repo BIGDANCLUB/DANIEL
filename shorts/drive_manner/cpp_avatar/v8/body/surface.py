@@ -67,29 +67,32 @@ def maps(col,lum,height,scale,r):
 def knit_tile(w,h,wales,courses,major,col,along=False):
     u,v=coords(w,h)
     if along:u,v=v,u
-    # Stockinette. Two legs of the loop meet under the next stitch.
-    x=u*wales;y=v*courses
+    # Draw the two inclined legs of each yarn loop. The narrow end of one row
+    # passes in front of the shoulders of the previous stitch.
+    x=u*wales
     f=fdist(x)
-    g=y-f*1.47+.034*wave(x)
-    leg=np.exp(-((f-.24-.063*np.sin(TAU*g))/.173)**2)
-    crown=.40+.6*wave(g)
-    ply=wave(2.0*g+3*f)
-    yarn=.50*leg+.45*crown+.075*ply
-    rib=np.exp(-(fdist(u*major)/.085)**2) if major else 0.
-    ridge=(.5-.5*wave(u*major)) if major else 0
-    lum=.865+.227*yarn+.04*ridge-.198*rib-.058*wave(x)
-    height=.56*yarn+.31*ridge-.49*rib-.17*wave(x)
-    return maps(col,lum,height,1.48,.864-.099*leg+.015*ply)
+    y=v*courses+.050*wave(u*major) if major else v*courses
+    gap=fdist(y-2.18*f+.036*wave(x))
+    thread=np.exp(-(gap/.295)**2)
+    edge=np.exp(-(fdist(x+.50)/.104)**2)
+    core=np.exp(-(f/.072)**2)
+    ply=wave(2*(y-2.18*f)+.072*wave(x*3))
+    yarn=thread*(.955-.58*edge-.46*core)+.042*ply
+    rib=np.exp(-(fdist(u*major)/.118)**2) if major else 0.
+    ridge=(.5-.5*wave(u*major))**.65 if major else 0.
+    lum=.905+.243*yarn+.05*ridge-.278*rib-.128*edge-.066*core
+    height=.45*yarn+.37*ridge-.45*rib-.18*edge-.062*core
+    return maps(col,lum,height,.94,.868-.072*thread+.017*ply)
 
 def fabric(tex,save):
     a=Atlas('Yarn',['Knit','Trim'])
-    a.put('Bodice / rib knit',16,16,2016,1416,knit_tile(2016,1416,192,118,24,'b3263a'))
+    a.put('Bodice / rib knit',16,16,2016,1416,knit_tile(2016,1416,216,152,24,'b12638'))
     for t,y,w,h,loops,courses,major,col in [
-            ('Collar / stand',1452,1120,236,112,15,28,'b52639'),
-            ('Collar / folded binding',1710,1120,144,128,11,0,'212a48'),
-            ('Collar / welt',1872,1120,154,144,9,0,'222c4b')]:
+            ('Collar / stand',1452,1120,236,104,17,26,'b52639'),
+            ('Collar / folded binding',1710,1120,144,96,12,0,'222b4b'),
+            ('Collar / welt',1872,1120,154,112,11,0,'222c4b')]:
         a.put(t,16,y,w,h,knit_tile(w,h,loops,courses,major,col))
-    a.put('Armscye',1160,1452,870,570,knit_tile(870,570,190,15,0,'222e4f',True))
+    a.put('Armscye',1160,1452,870,570,knit_tile(870,570,164,12,0,'222e4f',True))
     a.finish(tex,save)
 
 def twill(w,h):
@@ -122,12 +125,12 @@ def skin(tex,save):
     for tile,x0,w in [('arm',16,1420),('leg',1456,576)]:
         u,v=coords(w,2016)
         if tile=='arm':
-            t=.18*np.exp(-((v-.128)/.052)**2)+.49*np.exp(-((v-.284)/.027)**2)+.11*np.exp(-((v-.45)/.019)**2)
+            t=.085*np.exp(-((v-.128)/.052)**2)+.49*np.exp(-((v-.284)/.027)**2)+.11*np.exp(-((v-.45)/.019)**2)
             t=t+.16*np.exp(-((v-.59)/.026)**2)+.64*np.exp(-((v-.92)/.123)**2)+.16*np.exp(-((v-.949)/.055)**2)
             t=t+.115*(1-wave(u))*np.clip((.47-v)/.084,0,1)
         else:
             t=.58*np.exp(-((v-.716)/.081)**2)*(.65+.35*wave(u))+.20*np.exp(-((v-.104)/.055)**2)
-        color=np.array([255,225,210],np.float32)+t[...,None]*np.array([0,-23,-17],np.float32)
+        color=np.array([255,230,214],np.float32)+t[...,None]*np.array([0,-13,-9],np.float32)
         a.put(tile,x0,16,w,2016,[byte(color+.5)],pad=14)
     # Nails are shallow independent plates, with a thin pale free edge.
     n=Atlas('Pearl',['Nail'],False)
@@ -172,10 +175,6 @@ def leather_maps(tex,save):
             dark=.15*np.exp(-v*28)+.115*np.exp(-(1-v)*47)
             shine=.025*wave(2*u)*wave(1.5*v)
             wear=.075*np.exp(-((v-.146)/.114)**2)*np.exp(-(fdist(u)/.152)**2)
-        elif tile=='Toe panel':
-            dark=.18*np.exp(-(1-v)*25)
-            wear=.093*np.exp(-((v-.5)/.265)**2)
-            thread=.18*np.exp(-((v-.91)/.017)**2)*np.clip(1.7*wave(35*u)+.87,0,1)
         elif tile in ('Block heel','Welt'):
             ylayer=v*(18 if tile=='Block heel' else 4)
             grain=.23*grain+.5*wave(ylayer+.1*wave(u*2))+.2*wave(2.4*ylayer)
@@ -212,12 +211,11 @@ def leather_maps(tex,save):
         a.put(tile,x,y,w,h,maps(col,lum,height,.84,np.clip(r+.035*grain-.14*wear+.26*thread,.24,.96)))
     leather('Vamp and shaft',16,16,1280,1024,'50352f',4,5)
     leather('Turned boot top',16,1056,1280,160,'513530',5,5)
-    leather('Toe panel',1328,16,704,448,'523631',6,6)
     leather('Block heel',1328,480,704,208,'48302a',4,4)
     leather('Sole',1328,710,400,500,'2e201f',3,4)
     leather('Heel lift',1744,710,280,500,'2e201f',3,4)
     leather('Welt',16,1232,1280,104,'452b25',4,4)
-    leather('Zip tape',1328,1232,704,104,'3a221d',5,4)
+    leather('Zip tape',1328,16,704,448,'3a221d',5,4)
     leather('strap',16,1356,1856,272,'272e49',4,5,.15)
     for j in range(6):
         leather('Keeper '+str(j),16+145*j,1648,124,350,'28304c',4,5)
@@ -229,15 +227,15 @@ def leather_maps(tex,save):
                     [(67,76,105),(128,128,255),(255,186,0)])
     for i,t in enumerate(['Toe piping','Side seam','Counter seam','Topstitch','Zip cord -1','Zip cord 1']):
         u,v=coords(123,278)
-        c='735348' if t=='Topstitch' else '39231f'
+        c='ad7d60' if t in ('Topstitch','Welt stitching') else '54362e' if t=='Toe piping' else '39231f'
         a.put(t,908+144*i,1744,123,278,[albedo(c,1+.12*wave(v*43)),(128,128,255),(255,163,0)])
     u,v=coords(236,276)
     thread=np.exp(-((u-.5)/.189)**6)*np.clip(wave(v*26)*2+.83,0,1)
     a.put('Welt stitching',1787,1746,236,276,maps('633f33',.81+.39*thread,.33*thread,.86,.5))
     u,v=coords(124,248)
-    st=np.minimum(abs(u-.382),abs(u-.49))
-    line=np.clip(wave(v*22)*1.74+.8,0,1)*np.exp(-(st/.016)**2)
-    a.put('Short tongue',1891,1366,124,248,maps('262c46',1+.012*wave(34*u)+.51*line,.44*line,.62,.48))
+    st=np.minimum(abs(u-.122),abs(u-.878))
+    line=np.clip(wave(v*21)*1.74+.76,0,1)*np.exp(-(st/.010)**2)
+    a.put('Short tongue',1891,1366,124,248,maps('272e49',1+.055*pebble(124,248)+.55*line-.29*np.exp(-(st/.02)**2),.18*line-.21*np.exp(-(st/.018)**2),.47,.47))
     a.finish(tex,save)
     m=Atlas('Hardware',['Metal'],False)
     keys=sorted(set(p.tile for p in parts if p.mat=='Metal'))

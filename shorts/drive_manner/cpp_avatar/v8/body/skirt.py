@@ -59,7 +59,7 @@ def shape(d,a,depth,offset=0,up=0):
     (r,f,b),(rx,yf,zf,yb,zb)=cross_section(d)
     t=d/672
     width=1+(.102*sin(a*5+1.2)+.084*cos(a*3-.7))*(.57+.52*t)
-    dent=(1.56+5.7*(1-exp(-max(d-6,0)/45))+.033*d+14.1*t*t)*width*depth + offset
+    dent=(1.80+5.7*(1-exp(-max(d-6,0)/45))+.033*d+14.1*t*t)*width*depth + offset
     c,s=cos(a),sin(a)
     undulation=t**1.48*(5.1*sin(a*4+.38)+3.5*sin(7*a+t))+1.1*sin(5*a+1.25*t)
     hang=4*t*(1-t)

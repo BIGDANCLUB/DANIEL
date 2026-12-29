@@ -1,6 +1,6 @@
 """A deterministic glTF writer. Preserve the exact v7 bind matrices and joint order."""
 from mesh import *
-colors=dict(Skin='ffe2d3',Nail='ffcec4',Knit='b32638',Trim='202946',Skirt='333851',
+colors=dict(Skin='ffe6d6',Nail='ffcec4',Knit='b32638',Trim='202946',Skirt='333851',
             SkirtInner='252942',Belt='252a41',Leather='51362f',Sole='2c1d1d',Metal='ebbd71')
 rough=dict(Skin=.64,Nail=.34,Knit=.85,Trim=.78,Skirt=.78,SkirtInner=.93,Belt=.47,Leather=.45,Sole=.72,Metal=.29)
 def rgb(mat):return np.array(list(bytes.fromhex(colors[mat])))/255

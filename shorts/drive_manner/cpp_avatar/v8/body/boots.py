@@ -14,10 +14,13 @@ def boot(side):
         heel=sstep(54,-16,z)
         h=y+rise*heel
         if rx<32 and y>70:
-            h+=2.8*sin(2*a+.06*y)*exp(-((y-109)/19)**2)
-            fold=exp(-((y-111)/18)**2)*sin(.33*(y-110)+2.8*sin(a)+.4*cos(3*a))
-            rx+=fold*1.12
-            z+=fold*1.65*max(0,c)
+            # Broad pressure folds fold round the ankle, tapering before the zip.
+            u=h+3.75*sin(a-.15)+2.9*cos(2*a+.2)
+            fold=(1.48*exp(-((u-102)/9)**2)-1.3*exp(-((u-112)/7.5)**2)
+                 +1.19*exp(-((u-121)/8)**2)-.40*exp(-((u-132)/9)**2))
+            h+=1.20*sin(2*a+.039*y)*exp(-((y-114)/23)**2)
+            rx+=fold*(.62+.30*c)
+            z+=fold*(.22+1.3*max(0,c))
         x=97+power(s,stiffness)*rx*(1-.23*heel*sstep(120,34,y))+sstep(26,130,z)*4
         return np.array([x,h,z])
     def wgt(p):

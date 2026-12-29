@@ -5,7 +5,7 @@ import { VRMLoaderPlugin } from '@pixiv/three-vrm'
 import { applyLook } from './look.mjs'
 import { wire as wireOn, parts } from './wire.mjs'
 export async function load(renderer, file, look = true, opt = {}) {
-  const g = await new GLTFLoader().register((p) => new VRMLoaderPlugin(p, { autoUpdateHumanBones: false })).loadAsync(file), S = g.scene, vrm = g.userData.vrm; let info = {}; if (look) info = applyLook(S, renderer, opt); S.traverse((o) => { o.frustumCulled = false }); return { S, vrm, g, info }
+  const g = await new GLTFLoader().register((p) => new VRMLoaderPlugin(p, { autoUpdateHumanBones: false })).loadAsync(file), S = g.scene, vrm = g.userData.vrm; let info = {}; if (look) info = applyLook(S, opt); S.traverse((o) => { o.frustumCulled = false }); return { S, vrm, g, info }
 }
 export function stage(scene, bg = ['#f4f6fb', '#b9c6e6']) {
   const c = document.createElement('canvas'); c.width = 4; c.height = 512; const x = c.getContext('2d'), q = x.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, bg[0]); q.addColorStop(1, bg[1]); x.fillStyle = q; x.fillRect(0, 0, 4, 512); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; scene.background = t
@@ -20,8 +20,8 @@ export async function shots({ file = '/cpp_avatar/out/minase_v7.vrm', list, w = 
   const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(w * ss, h * ss); r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap; r.toneMapping = T.NoToneMapping
   const scene = new T.Scene(); stage(scene, wire ? ['#6f86c4', '#33498c'] : undefined); const m = await load(r, [file].flat()[0], look, opt); scene.add(m.S); for (const f of [file].flat().slice(1)) { const q = await load(r, f, look, opt); m.S.add(q.S); (m.info.miss ??= []).push(...q.info.miss ?? []); (m.more ??= []).push(q.S) } const n = parts(m.S); if (wire) wireOn(m.S); const cam = new T.PerspectiveCamera(22, w / h, .05, 20), rows = Math.ceil(list.length / cols), O = new OffscreenCanvas(w * cols, h * rows), X = O.getContext('2d')
   const bone = (k) => m.vrm?.humanoid.getRawBoneNode(k) ?? m.S.getObjectByName(k), morphs = (k, v) => { if (m.vrm?.expressionManager.getExpression(k)) m.vrm.expressionManager.setValue(k, v); else m.S.traverse((o) => { const i = o.morphTargetDictionary?.[k]; if (i !== undefined) o.morphTargetInfluences[i] = v }) }
-  const T0 = performance.now(); const base = { leftUpperArm: [0, 0, -1.15], rightUpperArm: [0, 0, 1.15], leftLowerArm: [0, -.12, 0], rightLowerArm: [0, .12, 0] }
-  for (const [i, s] of list.entries()) {
+  const T0 = performance.now(), rest = []; m.S.traverse((o) => { if (o.isBone) rest.push([o, o.quaternion.clone()]) }); const base = { leftUpperArm: [0, 0, -1.15], rightUpperArm: [0, 0, 1.15], leftLowerArm: [0, -.12, 0], rightLowerArm: [0, .12, 0] }
+  for (const [i, s] of list.entries()) { for (const [o, q] of rest) o.quaternion.copy(q)
     for (const [k, v] of Object.entries({ ...base, ...s.pose })) if (m.vrm) bone(k)?.rotation.set(...v); else m.S.traverse((o) => { if (o.name === k && !o.isMesh) o.rotation.set(...v) }); m.vrm?.expressionManager.resetValues(); if (!m.vrm) m.S.traverse((o) => o.morphTargetInfluences?.fill(0)); for (const [k, v] of Object.entries(s.face ?? {})) morphs(k, v); m.vrm?.expressionManager.update(); m.S.updateMatrixWorld(true)
     const [a, b] = s.cam ?? [0, 0], A = a * Math.PI / 180, B = b * Math.PI / 180, d = s.dist ?? 1.1, y = s.at ?? 1.53; cam.fov = s.fov ?? 22; cam.updateProjectionMatrix(); cam.position.set((s.x ?? 0) + d * Math.sin(A) * Math.cos(B), y + d * Math.sin(B), d * Math.cos(A) * Math.cos(B)); cam.lookAt(s.x ?? 0, y, s.z ?? 0)
     r.render(scene, cam); X.drawImage(finish(r.domElement, w, h, s.glow), (i % cols) * w, Math.floor(i / cols) * h)

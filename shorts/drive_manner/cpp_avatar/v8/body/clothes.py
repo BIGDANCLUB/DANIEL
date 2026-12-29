@@ -27,13 +27,23 @@ def scye(a,recess=True):
     if recess:x-=tuck(y,z)
     return np.array([x,y,z])
 
+def shoulder_share(x,y,z):
+    # The underside and rear of an armhole are carried up and forward by the arm.
+    return .155*exp(-((y-1221)/57)**2-((z+19)/54)**2)*sstep(51,86,abs(x))
+
+def facing_weights(x,y,z):
+    a=shoulder_share(x,y,z)
+    w={b:v*(1-a) for b,v in tr(y).items()}
+    w[7 if x>0 else 31]=a
+    return w
+
 def knit():
     # y, half width, front and back planes, remaining angular extent of each panel
     shape=[
       (1061,78,98,-36,90),(1081,79,101,-37,90),(1085,84,108,-40,90),
       (1091,89,113,-43,90),(1099,90,114,-44,90),(1117,85.8,110,-42.5,90),
-      (1146,91,115,-46,90),(1160,97,124,-49,90),(1176,107,137,-53,90),
-      (1201,113.5,146,-58,90),(1214,113,146,-61,90),(1231,112,143,-64,81),
+      (1146,91,115,-46,90),(1160,97,123.7,-49,90),(1176,106,135,-53,90),
+      (1201,113,145.2,-58,90),(1214,113,146,-61,90),(1231,112,142,-64,81),
       (1252,106,129,-68,71),(1273,97,106,-70,63),(1308,78,72,-68,61),
       (1333,60,55,-64,64),(1350,49,44,-61,72),(1366,44,39,-55,90)]
     yy=[1063,1077,1081,1084,1087,1092,1099,1107,1118,1129,1141,1152,1161,1170,1181,1193,1204,1214,1220,1228,1239,1251,1263,1275,1287,1299,1311,1323,1334,1344,1353,1361,1366]
@@ -53,7 +63,7 @@ def knit():
                 u=2*i/n-1
                 a=side*pi+u*radians(angle)
                 rib=cos(i*pi/2)
-                plump=.34+.18*sstep(1120,1095,y)
+                plump=.41+.16*sstep(1120,1095,y)-.22*exp(-((y-1167)/33)**2)
                 drift=sstep(1165,1087,y)*(.90*sin(a*7+.12*(y-1087))+1.03*cos(10*a+.049*y)+.72*sin(3*a-.16*y))
                 d=-rib*plump*(1-sstep(.82,.99,abs(u))*sstep(1160,1214,y))+drift
                 if y<1214:
@@ -77,9 +87,9 @@ def knit():
                 if not side:z+=2.1*sin(a*2)**2*sstep(1150,1195,y)*sstep(1280,1220,y)
                 h=y-sstep(1310,1364,y)*5.7*cos(a)*(1-u**8)+sstep(1120,1085,y)*1.6*sin(3*a)
                 if y>=1214:h+=hfit
-                occ=1-.11*max(0,rib)-.20*sstep(1100,1080,y)-.10*sstep(1353,1364,y)
+                occ=1-.145*max(0,rib)-.20*sstep(1100,1080,y)-.10*sstep(1353,1364,y)
                 x-=np.sign(x)*tuck(h,z)*sstep(39,90,abs(x))
-                idx=part.v([x,h,z],tr(h),occ)
+                idx=part.v([x,h,z],facing_weights(x,h,z),occ)
                 row.append(idx)
             if side==0:lower.append(row)
             grids[side].append(row)
@@ -88,7 +98,7 @@ def knit():
                 for s in (0,1):edge[s].append(part.p[row[n if s!=side else 0]])
             prev=row
     # Even out curvature across the panel rows without moving the armhole.
-    for _ in range(4):
+    for _ in range(7):
         P=np.array(part.p)
         for j in range(7,len(yy)-1):
             for side in (0,1):
@@ -97,10 +107,10 @@ def knit():
                     a,b,c=[r[h][i] for h in (j-1,j,j+1)]
                     l,h=P[a],P[c]
                     q=(P[b][1]-l[1])/(h[1]-l[1])
-                    part.p[b]=lerp(P[b],lerp(l,h,q),.32*sstep(2,7,min(i,n-i)))
+                    part.p[b]=lerp(P[b],lerp(l,h,q),(.24+.13*exp(-((P[b,1]-1174)/59)**2))*sstep(2,7,min(i,n-i)))
     for s,pts in enumerate(edge):
         a=len(pts)//2
         path=[scye(-pi/2+i*pi/18)*np.array([s*2-1,1,1]) for i in range(36)]
-        pipe('Armscye '+str(s),'Trim',path,(4.25,3.45),lambda j:tr(path[j][1]),10,closed=True,ref=(1,0,0),group='Bodice',tile='Armscye')
+        pipe('Armscye '+str(s),'Trim',path,(4.25,3.45),lambda j:facing_weights(*path[j]),10,closed=True,ref=(1,0,0),group='Bodice',tile='Armscye')
     collar()
 

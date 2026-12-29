@@ -55,6 +55,18 @@ export async function run(args){
   const a=sheet(w,h);paint(a,shoot(w,h,angle,pitch,at,size,quick?1:1.5),false)
   return save(k,a)
  }
+ if(args.includes('fit')){
+  const c=sheet(1800,1350)
+  for(const [i,m] of ['drive','rest','raise'].entries())for(const [j,a] of [42,94,145].entries()){
+   pose(m)
+   const z=sheet(600,450)
+   paint(z,shoot(600,450,a,1,[.103,1.291,.001],.238,quick?1:1.5),false)
+   c.drawImage(z.canvas,600*j,450*i)
+  }
+  await save('fit',c)
+  pose('rest')
+  if(!args.includes('also')){r.dispose();return}
+ }
  if(args.includes('wire')){
   showQuads(S)
   for(const [name,a] of [['front',0],['34',37],['side',90],['back',180]]){

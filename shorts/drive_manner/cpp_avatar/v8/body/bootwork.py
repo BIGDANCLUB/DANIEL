@@ -26,22 +26,13 @@ def finish_boot(prefix,upper,rows,cuff,welt,wgt):
         return mix(P)+d*unit(mix(N))
     def seam(title,path,width,axis,mat='Leather',n=4,closed=False):
         return pipe(tag(title),mat,path,width,lambda j:wgt(path[j]),n,closed,axis,group='Boots',tile=title)
-    # A rounded toe overlay with a seam from the welt to the vamp.
-    cap=Part(tag('Toe panel'),'Leather','Boots',.43,'Toe panel')
-    caprows=[];path=[]
-    for j in range(7):
-        row=[]
-        # Intersect with the short curved plane through the toe, not a radial arc.
-        for i in range(-9,10):
-            h=[6.10,6.03,5.84,5.51,5.02,4.38,3.8,3.06,2.12,.90][abs(i)]
-            a=[0,1,2,3,4,5,5.39,5.69,5.84,5.91][abs(i)]*np.sign(i)
-            t=.57+(h-.57)*(j/6)
-            p=surface(t,a,.68)
-            row.append(cap.v(p,wgt(p),.98-.115*sstep(4,6,j)))
-            if j==6:path.append(surface(t,a,.72))
-        caprows.append(row)
-    cap.grid(caprows,ring=False)
-    seam('Toe piping',path,.52,(0,0,1),n=5)
+    # Single shallow thread set into the continuous leather vamp.
+    path=[]
+    for i in range(-9,10):
+        h=[6.10,6.03,5.84,5.51,5.02,4.38,3.8,3.06,2.12,.90][abs(i)]
+        a=[0,1,2,3,4,5,5.39,5.69,5.84,5.91][abs(i)]*np.sign(i)
+        path.append(surface(h,a,.068))
+    seam('Toe piping',path,.26,(0,0,1),n=4)
     rim=np.asarray(welt.p).reshape(-1,32,3)
     thread=.61*rim[2]+.39*rim[3]
     seam('Welt stitching',thread,.39,(0,1,0),n=4,closed=True)

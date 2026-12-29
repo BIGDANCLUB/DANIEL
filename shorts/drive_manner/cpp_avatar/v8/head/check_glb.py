@@ -5,8 +5,8 @@ from export import BONES,POS
 from expression import KEYS
 from collections import defaultdict
 
-def read():
-    a=(HERE/'head.glb').read_bytes()
+def read(preview=False):
+    a=(OUT/'.preview.glb' if preview else HERE/'head.glb').read_bytes()
     assert struct.unpack('<4sII',a[:12])==(b'glTF',2,len(a))
     n=struct.unpack_from('<I',a,12)[0]
     doc=json.loads(a[20:n+20])

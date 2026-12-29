@@ -93,7 +93,7 @@ def softened(name,P,tri):
         radius=np.column_stack([x*.85,(217-y)*.42,z+23])
         radius/=np.maximum(np.linalg.norm(radius,axis=1,keepdims=True),1.e-10)
         t=np.clip((z-10)/78,0.,1.)*np.clip((y-241)/50,0.,1.)
-        t*=.22+.48*np.clip((y-290)/58,0.,1.)
+        t*=.34+.46*np.clip((y-290)/58,0.,1.)
         t*=np.clip((n[:,2]+.02)*5.,0,1)
         n=n+(radius-n)*t[:,None]
     if name in ('Lengths','Fringe'):

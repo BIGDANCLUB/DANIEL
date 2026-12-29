@@ -27,8 +27,11 @@ if __name__=='__main__':
     from rig import settings
     (ROOT/".work").mkdir(exist_ok=True)
     (ROOT/".work/frame.json").write_text(json.dumps(settings()))
-    from surface import paint
-    tex=paint("--fast" not in sys.argv)
+    import surface
+    if '--trial' in sys.argv and '--fast' not in sys.argv:
+        surface.D=ROOT/'.work/trial'
+        surface.D.mkdir(exist_ok=True)
+    tex=surface.paint("--fast" not in sys.argv)
     dest=ROOT/".work" if "--trial" in sys.argv else ROOT
     make_glb(dest/"body.glb",tex)
     if '--fast' not in sys.argv and '--trial' not in sys.argv:

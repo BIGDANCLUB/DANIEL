@@ -86,7 +86,7 @@ def wheel_cap(part,side):
     # centre line turns 90 degrees while the radial frame also twists 45°.
     sign=1 if side==0 else -1
     sym=np.array([sign,1,1])
-    base=np.array(part.p[:40])*sym
+    base=posed(part,'drive')[:40]*sym
     end=posed(part,'drive')[21*40:22*40]*sym
     a=np.arange(40)*tau/40
     c,s=np.cos(a),np.sin(a)

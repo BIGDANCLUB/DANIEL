@@ -96,10 +96,14 @@ def tongue():
     for theta,width in [(.118,13.2),(.164,13.25),(.22,13.25),(.31,13.25),(.41,13.25),(.51,13.25),
                         (.61,13.25),(.73,13.25),(.82,13.25),(.893,13.15),(.943,12.7),(.99,10.8),(1.027,7),(1.04,1.65)]:
         ring=[]
-        for h,d in [(-.965,-.37),(-1,.55),(-.98,1.53),(-.87,1.83),(.87,1.83),(.98,1.53),(1,.55),(.965,-.37)]:
+        for h,d in [(-.965,.045),(-1,.94),(-.98,1.74),(-.87,2.02),(.87,2.02),(.98,1.74),(1,.94),(.965,.045)]:
             ring.append(p.v(at(theta,h*width,d),BONE,.88 if d<.55 else .98))
         rings.append(ring)
-    p.grid(rings,flip=True)
+    # Allocate the UV width in proportion to the cross-section arc length.
+    vs=np.array([.118,.164,.22,.31,.41,.51,.61,.73,.82,.893,.943,.99,1.027,1.04])
+    vs=(vs-vs[0])/(vs[-1]-vs[0])
+    for j,(a,b) in enumerate(zip(rings,rings[1:])):
+        p.bridge(a,b,vs[j],vs[j+1],flip=True,ring=False,ui=[0,.032,.058,.111,.889,.942,.968,1])
 
 def belt():
     strap();buckle();tongue()

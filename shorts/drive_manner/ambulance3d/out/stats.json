@@ -1,0 +1,117 @@
+{
+  "ambulance": {
+    "triangles": 366200,
+    "bytes": 9625516,
+    "min": [
+      -1.201123,
+      0,
+      -2.8485
+    ],
+    "max": [
+      1.201123,
+      2.60354,
+      2.863
+    ],
+    "parts": {
+      "BeaconGrille_L": 3704,
+      "BeaconGrille_R": 3704,
+      "BeaconRear_L": 14004,
+      "BeaconRear_R": 14004,
+      "BeaconSide_L": 3704,
+      "BeaconSide_R": 3704,
+      "Brake_L": 8632,
+      "Brake_R": 8632,
+      "Cabin": 15552,
+      "Coachwork": 53830,
+      "Cockpit": 6172,
+      "SignalSide_L": 944,
+      "Door_L": 10120,
+      "SignalSide_R": 944,
+      "Door_R": 10120,
+      "Fascia": 31222,
+      "Greenhouse": 6232,
+      "Headlight_L": 8160,
+      "Headlight_R": 8160,
+      "Brake_C": 832,
+      "Liftgate": 11504,
+      "BeaconRoof_L": 16598,
+      "BeaconRoof_R": 16598,
+      "Speaker": 9436,
+      "Seat_L": 3984,
+      "Seat_R": 3984,
+      "SignalFront_L": 1394,
+      "SignalFront_R": 1394,
+      "SignalRear_L": 240,
+      "SignalRear_R": 240,
+      "Slide_L": 6736,
+      "Slide_R": 6736,
+      "SteeringWheel": 1844,
+      "Wheel_L_1490Rear": 18284,
+      "Wheel_L_1680Front": 18284,
+      "Wheel_R_1490Rear": 18284,
+      "Wheel_R_1680Front": 18284
+    },
+    "ao_samples": 256,
+    "validation": {
+      "numErrors": 0,
+      "numWarnings": 0
+    }
+  },
+  "ambulance_far": {
+    "triangles": 14854,
+    "bytes": 701360,
+    "min": [
+      -1.200309,
+      0,
+      -2.8485
+    ],
+    "max": [
+      1.200309,
+      2.5655,
+      2.857
+    ],
+    "parts": {
+      "BeaconGrille_L": 112,
+      "BeaconGrille_R": 112,
+      "BeaconRear_L": 508,
+      "BeaconRear_R": 508,
+      "BeaconSide_L": 112,
+      "BeaconSide_R": 112,
+      "Brake_L": 168,
+      "Brake_R": 168,
+      "Cabin": 112,
+      "Coachwork": 2940,
+      "SignalSide_L": 24,
+      "Door_L": 754,
+      "SignalSide_R": 24,
+      "Door_R": 754,
+      "Fascia": 1108,
+      "Greenhouse": 196,
+      "Headlight_L": 552,
+      "Headlight_R": 552,
+      "Brake_C": 24,
+      "Liftgate": 378,
+      "BeaconRoof_L": 492,
+      "BeaconRoof_R": 492,
+      "Speaker": 184,
+      "Seat_L": 84,
+      "Seat_R": 84,
+      "SignalFront_L": 88,
+      "SignalFront_R": 88,
+      "SignalRear_L": 70,
+      "SignalRear_R": 70,
+      "Slide_L": 346,
+      "Slide_R": 346,
+      "SteeringWheel": 140,
+      "Wheel_L_1490Rear": 788,
+      "Wheel_L_1680Front": 788,
+      "Wheel_R_1490Rear": 788,
+      "Wheel_R_1680Front": 788
+    },
+    "ao_samples": 64,
+    "validation": {
+      "numErrors": 0,
+      "numWarnings": 0
+    }
+  }
+}

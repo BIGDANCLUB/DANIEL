@@ -18,7 +18,8 @@ def seats_data(wheels):
         steering_center=list(STEER),steering_axis=[0,-sin(ANGLE),cos(ANGLE)],
         steering_node='SteeringWheel',steering_radius=WHEEL,
         driver_door=dict(node='Door_R',axis=[0,1,0],pivot=[-.922,.31,PIVOT],open_degrees=58),
-        wheels=dict(radius=RADIUS,spin_nodes=wheels,axles=list(AXLES),track=2*TRACK))
+        wheels=dict(radius=RADIUS,spin_nodes=wheels,axles=list(AXLES),track=2*TRACK,
+                    centers={('F' if a>0 else 'R')+k:[s*TRACK,RADIUS,a] for s,k in SIDES for a in AXLES}))
 
 def seat(s,k):
     x=s*SX
@@ -103,7 +104,7 @@ def cockpit():
     tube('Gasket',[(0,1.966,2.003),(0,1.884,1.928)],.018,9)
     box('Seal',(0,1.859,1.904),(.279,.089,.046),.022)
     box('Mirror',(0,1.859,1.879),(.252,.072,.012),.005)
-    box('Liner',(0,2.077,1.449),(1.673,.089,.978),.037)
+    box('Liner',(0,2.077,1.384),(1.62,.089,.858),.037)
     for s,k in SIDES:
         box('Liner',(s*.465,1.999,1.844),(.476,.055,.179),.02)
         for z in (1.345,2.027):
@@ -127,7 +128,7 @@ def bay():
     slab('Tint',front,0,1.635,1.006,.681,.417,.019,.045,.009)
     for s,k in SIDES:
         box('Medic',(s*.781,.715,-1.769),(.188,.37,1.695),.051)
-        box('Medic',(s*.805,1.267,-2.53),(.163,1.535,.119),.027)
+        box('Medic',(s*.762,1.262,-2.5),(.099,1.528,.082),.027)
         part('Slide_'+k)
         slab('Medic',flank(s),.117,.875,-.056,1.612,.62,.036,.021,.012,nv=5)
         part('Coachwork')
@@ -140,11 +141,70 @@ def bay():
     for x in (-.45,.45):
         box('Prism',(x,2.103,-.801),(.086,.037,2.53),.017)
 
+def fittings():
+    """A few elements visible through the open rear and side doors."""
+    part('Cabin')
+    # Cabinets sit on the right wheel box. The sliding doorway remains unobstructed.
+    shelf=axes((-.531,1.039,-1.692),u=(0,0,-1),d=(1,0,0))
+    slab('Medic',shelf,0,-.128,-.155,1.455,.678,.316,.044,.022)
+    slab('Satin',shelf,0,.19,-.158,1.474,.031,.344,.013,.007)
+    slab('Medic',shelf,0,.209,-.158,1.474,.026,.344,.012,.006)
+    for z in (-.456,0,.456):
+        slab('Seal',shelf,z,0,.009,.441,.312,.021,.021,.006)
+        for dy in (-.075,.075):
+            slab('Medic',shelf,z,dy,.021,.428,.142,.029,.016,.009)
+            slab('Graphite',shelf,z,dy+.018,.038,.177,.048,.027,.014,.006)
+            slab('Alloy',shelf,z,dy+.021,.053,.157,.018,.023,.008,.005)
+        slab('Medic',shelf,z,-.302,.008,.429,.246,.031,.024,.006)
+        slab('Alloy',shelf,z,-.226,.029,.167,.021,.027,.008,.005)
+    # Inboard-facing folding bench with a tubular grab rail on the opposite side.
+    bench=axes((.714,.932,-1.697),u=(0,0,1),d=(-1,0,0))
+    slab('Satin',bench,0,-.099,.073,1.366,.073,.41,.026,.014)
+    for z in (-.326,.326):
+        slab('Fabric',bench,z,-.021,.09,.634,.108,.401,.045,.034)
+        slab('Leather',bench,z,.232,-.031,.634,.385,.129,.05,.036)
+        slab('Fabric',bench,z,.223,.028,.571,.316,.046,.041,.016)
+        slab('Gasket',bench,z-.263,.041,.108,.054,.069,.052,.012,.008)
+        slab('Stripe',bench,z-.263,.079,.108,.042,.013,.038,.005)
+    pipe('Alloy',bench,[(-.713,-.11),(-.713,.25),(-.682,.274),(-.614,.277)],.014,8,.211)
+    for s,k in SIDES:
+        x=s*.411
+        tube('Alloy',[(x,2.144,-2.197),(x,2.033,-2.161),(x,2.01,-2.124),
+                      (x,2.01,.661),(x,2.033,.693),(x,2.144,.727)],.016,10)
+        for z in (-2.197,-.748,.727):
+            box('Seal',(x,2.099,z),(.052,.084,.048),.008)
+        box('Liner',(s*.792,2.101,-.784),(.076,.177,3.374),.023)
+    slab('Seal',top,0,-2.558,.552,1.445,.153,.034,.023,.011)
+    slab('Alloy',top,0,-2.557,.578,1.41,.129,.023,.017,.008)
+    for z in (-2.591,-2.558,-2.525):
+        slab('Graphite',top,0,z,.592,1.35,.012,.009,.005)
+    # Grab and trim for the top-hinged hatch.
+    part('Liftgate')
+    slab('Seal',rear,.361,.69,-.092,.278,.115,.041,.027,.009)
+    pipe('Graphite',rear,[(.251,.676),(.478,.676)],.018,10,-.12)
+
+def distant_cab():
+    part('Cabin')
+    box('Dashboard',(0,1.049,2.188),(1.597,.421,.508),.046)
+    box('Liner',(0,1.33,.949),(1.645,1.432,.074),.013)
+    box('Tint',(0,1.56,.996),(.706,.428,.028),.024)
+    box('Liner',(0,2.079,1.374),(1.594,.089,.876),.037)
+    for s,k in SIDES:
+        part('Seat_'+k,(s*SX,SEAT_Y,SEAT_Z))
+        box('Leather',(s*SX,1.196,1.161),(.48,.62,.148),.046)
+        box('Fabric',(s*SX,1.669,1.121),(.289,.236,.156),.041)
+        box('Fabric',(s*SX,.811,1.432),(.512,.156,.511),.04)
+    part('SteeringWheel',STEER)
+    f=axes(STEER,v=(0,cos(ANGLE),sin(ANGLE)),d=(0,-sin(ANGLE),cos(ANGLE)))
+    tube('Leather',[f(WHEEL*cos(t),WHEEL*sin(t),0) for t in seq(0,2*pi,16)],.022,5,True)
+    slab('Gasket',f,0,0,0,.352,.051,.055,.019)
+
 def cabin():
     if car.far:
+        distant_cab()
         return
     cockpit()
     for s,k in SIDES:
         seat(s,k)
     bay()
-
+    fittings()

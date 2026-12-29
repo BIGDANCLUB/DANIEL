@@ -22,8 +22,8 @@ BASE=[(.258,.895),(.275,.919),(.31,.931),(.36,.937),(.392,.938),(.414,.944),(.45
 NOSE=[(.258,2.648),(.277,2.73),(.328,2.763),(.447,2.772),(.528,2.77),(.557,2.758),
       (.592,2.741),(.609,2.729),(.68,2.716),(.98,2.664),(.996,2.66),(1.126,2.624),
       (1.19,2.598),(1.24,2.565),(1.27,2.538),(1.58,2.33),(1.92,2.077),(2.045,1.975),
-      (2.068,1.973),(2.09,1.964),(2.123,1.944),(2.28,1.835),(2.36,1.765),
-      (2.412,1.704),(2.449,1.646),(2.467,1.58),(2.476,1.50),(2.482,1.41)]
+      (2.068,1.973),(2.09,1.964),(2.123,1.976),(2.28,1.928),(2.36,1.85),
+      (2.412,1.79),(2.449,1.688),(2.467,1.58),(2.476,1.50),(2.482,1.41)]
 BACK=[(.258,-2.63),(.31,-2.714),(.374,-2.728),(.458,-2.728),(.483,-2.71),(.51,-2.684),
       (.67,-2.69),(.996,-2.686),(1.126,-2.683),(1.206,-2.68),(1.86,-2.625),
       (2.045,-2.599),(2.068,-2.607),(2.09,-2.615),(2.123,-2.616),(2.28,-2.611),
@@ -71,7 +71,7 @@ def fillet(s,head):
 def sections(lo,hi):
     levels=sorted({lo,hi,*[y for y,x in BASE+NOSE+BACK if lo<y<hi]})
     if car.far:
-        keep=[.31,.447,.51,.592,.81,*BELT,SILL,COWL,1.93,HEADER,2.09,2.28,2.412,2.467]
+        keep=[.31,.447,.51,.592,.81,*BELT,1.19,1.24,SILL,COWL,1.93,HEADER,2.09,2.28,2.412,2.467]
         levels=[y for y in levels if y in keep or y in (lo,hi)]
     return levels
 
@@ -86,13 +86,12 @@ def livery(f,us,ys,d=0):
 def returns():
     part('Coachwork')
     levels=sections(LOW,2.482)
+    for a,b in ((LOW,.51),(HEADER,2.482)):
+        grid('Paint',lambda t,y,d:rear(t*rw(y),y,d),seq(-1,1,steps(24,8)),sections(a,b))
     for s,k in SIDES:
         for head in (False,True):
             livery(fillet(s,head),seq(0,pi/2,steps(8,3)),levels)
         # Rear shoulders, adjacent to the hinged hatch.
-        for a,b in ((LOW,.51),(HEADER,2.482)):
-            grid('Paint',lambda t,y,d:rear(t*rw(y),y,d),
-                 seq(-1,1,steps(24,8)),sections(a,b)) if s==1 else None
         livery(lambda t,y,d:rear(s*mix(TAIL,rw(y),t),y,d),seq(0,1,steps(3)),sections(.51,HEADER))
     head=lambda t,y,d:face(t*fw(y),y,d)
     livery(head,seq(-1,1,steps(36,12)),sections(LOW,COWL))
@@ -121,6 +120,9 @@ def returns():
     for z,l in ((2.45,.55),(-2.376,.595)):
         box('Gasket',(0,.267,z),(1.76,.06,l),.027)
     if car.far:
+        slab('Paint',top,0,-1.62,2.524,.854,.728,.083,.125)
+        for x in (-.48,-.24,.24,.48):
+            slab('Paint',top,x,-.48,2.488,.057,3.22,.037,.027)
         return
     # Rolled rain gutters and roof stiffeners catch the light from above.
     for s,k in SIDES:
@@ -163,6 +165,8 @@ def opening(f,x,y,w,h,r,glass,trim=.044,nu=12,nv=6):
     loft('Gasket',f,seals)
     if not car.far:
         loft('Obsidian',f,[(inner,.004),(loop(border+.012,r-.038),.0025)])
+        loft('Gasket',f,[(loop(border+.012,r-.038),.0025),(loop(border+.013,r-.039),-.016),
+                         (loop(border+.01,r-.036),-.029),(loop(trim+.019,r-.019),-.049)])
     # Structured fill instead of a nonplanar ngon. The top band of the privacy pane
     # is darker, like the sliding ventilation pane above a sandblasted screen.
     b=border+(.009 if not car.far else -.002)
@@ -181,19 +185,26 @@ def opening(f,x,y,w,h,r,glass,trim=.044,nu=12,nv=6):
              *[y1-radius*(1-cos(t)) for t in seq(0,pi/2,n)]]))
     values=sorted(set(round(v,8) for v in values))
     if glass=='Frost':
+        if not car.far:
+            grid('FrostBack',pane,seq(0,1,nu),values,-.04,flip=True)
+            for yp in (split-.016,split-.031,y0+.035):
+                pipe('Etching',f,[(mix(x0+.016,x1-.016,j/nu),yp) for j in range(nu+1)],.00155,4,.005)
         grid('Frost',pane,seq(0,1,nu),[v for v in values if v<split]+[split],.002)
         grid('Tint',pane,seq(0,1,nu),[split]+[v for v in values if v>split],.002)
         if not car.far:
             pipe('Seal',f,[(mix(x0,x1,i/nu),split) for i in range(nu+1)],.005,6,.006)
     else:
-        grid('Tint' if car.far else glass,pane,seq(0,1,nu),values,.002)
+        grid(glass,pane,seq(0,1,nu),values,.002)
 
 def windshield():
     part('Greenhouse')
     # Only the glazing is transparent, the cowl and the A pillars are separate metal.
     f=lambda x,y,d:face(x*fw(y)/.81,y,d)
     opening(f,0,(HEADER+COWL)/2,1.62,HEADER-COWL,.087,'Windshield',.014,26,10)
+    label(face,0,1.19,.009 if car.far else .004,.295,.112)
     if car.far:
+        for x in (-.64,.075):
+            pipe('Gasket',f,[(x,1.309),(x+.253,1.366),(x+.64,1.384)],.009,5,.023)
         return
     for x in (-.64,.075):
         a=x+.098
@@ -211,8 +222,7 @@ def windshield():
     pipe('Gasket',face,[(x,1.256) for x in seq(-.828,.828,20)],.004,6,.001)
     # Shallow press lines either side of the bonnet.
     for s,k in SIDES:
-        pipe('Seal',face,[(s*(.622+.13*(y-.97)),y) for y in sections(.977,1.257)],.003,6)
-    label(face,0,1.197,.003,.295,.122)
+        pipe('Seal',face,[(s*(.622+.13*(y-.97)),y) for y in sections(.99,1.256)],.003,6)
 
 def archline(z0,z1):
     """Bottom edge of the stamped panel. Wheel openings are real cutouts."""
@@ -240,9 +250,15 @@ def bottom_skin(f,z0,z1):
     for us in groups:
         if len(us)<2:
             continue
-        rows=steps(8,2)
-        v=[f(z,mix(y,.81,t),0) for t in seq(0,1,rows) for z,y in us]
-        car.add('Paint',v,strips(len(us),rows+1),mirrored(f,0,.7,0))
+        # Adjacent plates sample the same cross sections, including the spring
+        # line of the wheel arch. This keeps the seam closed at either LOD.
+        base=LOW if us[0][1]==LOW else RADIUS
+        levels=sorted({base,.81,RADIUS,*[y for y,w in BASE if base<y<.81],*([.447,.51,.592] if car.far else [])})
+        if car.far:
+            levels=[y for y in levels if y in (base,.31,RADIUS,.447,.51,.592,.81)]
+        for depth,mat in ([(0,'Paint')] if car.far else [(0,'Paint'),(-.035,'Liner')]):
+            v=[f(z,mix(y,.81,(h-base)/(.81-base)),depth) for h in levels for z,y in us]
+            car.add(mat,v,strips(len(us),len(levels)),mirrored(f,0,.7,0)^(depth<0))
         if not car.far and us[0][1]==LOW:
             grid('Paint',lambda z,d,y:f(z,LOW-y,d),[a for a,b in us],[-.052,0])
     for axle in AXLES:
@@ -251,20 +267,32 @@ def bottom_skin(f,z0,z1):
         arc=seq(0,pi,steps(34,12))
         def radial(t,q,d):
             return f(axle-(ARCH+q)*cos(t),RADIUS+(ARCH+q)*sin(t),d)
-        grid('Paint',lambda t,d,q:radial(t,-q,d),arc,[-.046,.003])
-        grid('Well',lambda t,d,q:radial(t,q,d),arc,[-.278,-.043])
+        grid('Paint',lambda t,d,q:radial(t,-q,d),arc,[-.036,.003])
+        skin=car.active
+        part('Coachwork')
+        grid('Well',lambda t,d,q:radial(t,-q,d),arc,[-.278,-.037])
+        grid('Seal',lambda t,q,d:radial(t,q,d),arc,[.002,.024],-.037)
+        if not car.far:
+            grid('Well',lambda t,d,q:radial(t,.024+q,d),arc,[-.271,-.037])
         grid('Well',lambda t,y,d:f(axle-(ARCH+y)*cos(t),RADIUS+(ARCH+y)*sin(t),d),
              arc,[-.399,0],-.264)
         for a in (-1,1):
-            grid('Well',lambda d,y,b:f(axle+a*(ARCH-b),y,d),[-.27,0],[LOW,RADIUS])
+            grid('Well',lambda d,y,b:f(axle+a*(ARCH-b),y,d),[-.27,-.037],[LOW,RADIUS])
+        part(skin)
+        if car.far:
+            grid('Paint',lambda t,q,d:radial(t,q,d),arc,[0,.029],.008)
         if not car.far:
+            for a in (-1,1):
+                grid('Paint',lambda d,y,b:f(axle+a*(ARCH-b),y,d),[-.037,.001],[LOW,RADIUS])
             # Rolled lip and inner liner, surrounding the tire.
             vals=[(0,.003),(.007,.011),(.019,.012),(.033,.004),(.041,.0009)]
             for (q0,h0),(q1,h1) in zip(vals,vals[1:]):
                 grid('Paint',lambda t,a,d:radial(t,mix(q0,q1,a),mix(h0,h1,a)+d),arc,[0,1])
             pipe('Well',f,[(axle-ARCH*cos(t),RADIUS+ARCH*sin(t)) for t in arc],.006,6,-.021)
+            part('Coachwork')
             slab('Well',f,axle-.404,.262,-.094,.025,.208,.194,.01,.008)
-    grid('Paint',f,seq(z0,z1,steps(12,2)),sections(.81,.996))
+            part(skin)
+    grid('Paint',f,sorted(set(z for z,y in line)),sections(.81,.996))
     grid('Stripe',f,seq(z0,z1,steps(10,2)),list(BELT))
     grid('Paint',f,seq(z0,z1,steps(10,2)),sections(BELT[1],SILL))
 
@@ -285,6 +313,9 @@ def car_side(s,k):
         opening(panel_frame,(z0+z1)/2,(SILL+HEADER)/2,z1-z0,HEADER-SILL,
                 .083 if index!=2 else .073,'Window' if index==2 else 'Frost',
                 .041 if index==2 else .053,16,9)
+        if car.far and index>0:
+            for b in ([z0,z1] if index==2 else [z0]):
+                pipe('Seal',panel_frame,[(b,y) for y in sections(LOW,HEADER)],.006,4,.006)
         if not car.far:
             for b in (z0,z1):
                 # Door jambs and trim. A rolled edge extends inward at each joint.
@@ -295,10 +326,12 @@ def car_side(s,k):
                 jamb=lambda x,y,d:panel_frame(b+d,y,x)
                 grid('Paint',jamb,[-.068,0],ys,flip=b==z0)
                 if b==z0 or index==2:
-                    pipe('Gasket',panel_frame,[(b,y) for y in ys],.0055,6,0)
+                    pipe('Gasket',panel_frame,[(b,y) for y in ys],.0051,7,.0022)
             pipe('Gasket',panel_frame,[(z0,2.038),(z1,2.038)],.005,6,0)
             if index:
                 pipe('Seal',panel_frame,[(z0+.039,1.245),(z1-.04,1.245)],.009,6,.006)
+        if index==0 and car.far:
+            slab('Seal',f,-1.534,1.169,.004,1.595,.024,.013)
         if index==1:
             # u points toward the reader's right, on both sides.
             label(offset(f,.025,sx=-s),0,.751,.003,.686,.274)
@@ -329,6 +362,19 @@ def car_side(s,k):
         fz=PIVOT if head else -2.414
         t=lambda u,y,d:f(mix(cab_edge(y) if head else fz,leading(y) if head else trailing(y),u),y,d)
         livery(t,seq(0,1,steps(3)),sections(LOW,HEADER if head else SILL))
+        if head or not car.far:
+            grid('Liner',t,[0,1],sections(LOW,HEADER if head else SILL),-.031,flip=True)
+            grid('Liner',fillet(s,head),seq(0,pi/2,steps(8,3)),sections(LOW,2.4),-.026,flip=True)
+    if not car.far:
+        grid('Liner',lambda t,y,d:rear(s*mix(TAIL-.01,rw(y)+.024,t),y,d),seq(0,1,4),
+             sections(.48,HEADER),-.037,flip=True)
+        for t,h in ((B1,.55),(-1.34,.551)):
+            slab('Seal',f,t,h,-.055,.057,.032,.057,.009)
+        # A flat entry step between the wheel arch and the door post.
+        box('Seal',(s*.796,.406,1.115),(.221,.14,.296),.026)
+        slab('Satin',top,s*.803,1.114,.483,.19,.269,.017,.022,.007)
+        for i in range(5):
+            slab('Graphite',top,s*(.739+.032*i),1.112,.497,.01,.252,.008,.004)
     # Lowered step under the sliding door and a rubber sill.
     slab('Seal',f,.079,.25,-.006,1.89,.083,.111,.018,.012)
     slab('Alloy',f,.079,.258,.054,1.85,.036,.018,.012,.007)
@@ -336,7 +382,7 @@ def car_side(s,k):
         for i in range(7):
             slab('Graphite',top,s*(.846+i*.018),.085,.292,.01,1.777,.008,.003)
         for z in (B0,B1):
-            box('Paint',(s*.853,1.33,z),(.071,1.408,.067),.017)
+            slab('Paint',f,z,1.333,-.091,.067,1.408,.067,.016,.012,nv=8)
             slab('Gasket',f,z,1.141,-.041,.068,1.766,.027,.019,.009,nv=5)
         for z in (-.794,.931):
             slab('Prism',f,z,.411,.007,.085,.023,.012,.008,.003)
@@ -350,11 +396,14 @@ def tailgate():
     # so it reads naturally looking toward the front of the vehicle.
     livery(rear,seq(-TAIL,TAIL,steps(26,6)),sections(.51,SILL))
     opening(rear,0,(HEADER+SILL)/2,2*TAIL,HEADER-SILL,.106,'Frost',.066,22,10)
-    label(offset(rear,sx=-1),0,1.54,.006,.486,.185)
+    label(offset(rear,sx=-1),0,1.54,.008,.486,.185)
     if car.far:
+        for s,k in SIDES:
+            pipe('Gasket',rear,[(s*TAIL,.51),(s*TAIL,1.18),(s*TAIL,2.015)],.007,4,.005)
+        pipe('Gasket',rear,[(.093,1.284),(.142,1.338),(.589,1.398)],.014,4,.036)
         return
     for s,k in SIDES:
-        pipe('Gasket',rear,[(s*TAIL,y) for y in sections(.51,HEADER)],.006,7,.003)
+        pipe('Gasket',rear,[(s*TAIL,y) for y in sections(.51,HEADER)],.0053,7,.004)
         grid('Paint',lambda a,y,d:rear(s*(TAIL+d),y,a),[-.08,0],sections(.51,HEADER))
     for y in (.51,2.035):
         pipe('Gasket',rear,[(x,y) for x in seq(-TAIL,TAIL,20)],.006,7,.004)

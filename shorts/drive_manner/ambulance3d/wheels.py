@@ -9,14 +9,12 @@ def wheel(s,k,axle):
     f=offset(side(s),axle,RADIUS,TRACK)
     if car.far:
         spun('Tyre',f,0,0,[(.312,-.104),(.345,-.079),(.345,.079),(.312,.105),
-                            (.215,.105)],20,True)
-        disc('Alloy',f,0,0,.107,.211,.015,16)
-        disc('Graphite',f,0,0,.116,.154,.006)
-        disc('Satin',f,0,0,.124,.092,.013)
-        for i in range(6):
-            a=i*pi/3
-            spoke=lambda u,v,d:(f(u*cos(a)-v*sin(a),u*sin(a)+v*cos(a),d))
-            slab('Alloy',spoke,.124,0,.124,.103,.051,.012)
+                            (.215,.105)],32,True)
+        spun('Alloy',f,0,0,[(.213,.105),(.206,.109),(.194,.099),(.147,.12),(.07,.116)],20,True)
+        disc('Satin',f,0,0,.123,.075,.03,10)
+        for i in range(12):
+            a=(i+.5)*pi/6
+            disc('Intake',f,.157*cos(a),.157*sin(a),.115,.023,.009,6)
         return name
     def hoop(m,profile,count=64,cap=False):
         spun(m,f,0,0,profile,count,cap)
@@ -27,7 +25,7 @@ def wheel(s,k,axle):
         profile.extend([(.345,t-.004),(.338,t-.0025),(.338,t+.0025),(.345,t+.004)])
     profile.extend([(.345,.067),(.342,.081),(.336,.09),(.329,.097),
                     (.314,.103),(.294,.107),(.268,.108),(.241,.104),(.224,.099),(.21,.098)])
-    hoop('Tyre',profile,72)
+    hoop('Tyre',profile,96)
     hoop('Sidewall',[(.31,.105),(.308,.107),(.304,.1075),(.302,.106)],72)
     hoop('Sidewall',[(.253,.106),(.252,.108),(.239,.106),(.236,.104)],72)
     hoop('Tread',[(.232,.103),(.229,.105),(.224,.102)],72)
@@ -35,7 +33,7 @@ def wheel(s,k,axle):
         a=2*pi*i/60
         for sign in (-1,1):
             curve=[]
-            for j,(r,d) in enumerate(((.3451,.054),(.344,.078),(.3365,.091),(.325,.101),(.319,.103))):
+            for j,(r,d) in enumerate(((.34284,.054),(.3419,.078),(.3348,.091),(.324,.0985),(.319,.1017))):
                 ang=a+sign*(.008*j+.013)
                 curve.append(f(r*cos(ang),r*sin(ang),sign*d))
             tube('Tread',curve,.0021,4)
@@ -72,4 +70,3 @@ def wheel(s,k,axle):
 
 def running_gear():
     return [wheel(s,k,z) for z in reversed(AXLES) for s,k in SIDES]
-

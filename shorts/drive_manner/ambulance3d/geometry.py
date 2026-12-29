@@ -63,12 +63,14 @@ class Model:
                     raise ValueError('Invalid topology in '+name)
                 mesh.set_sharp_from_angle(angle=radians(58))
                 if texcoords:
-                    uvmap = mesh.uv_layers.new(name='Lettering')
+                    uvmap = mesh.uv_layers.new(name='Lettering', do_init=False)
                     lookup = {start+i:t for start,uv in texcoords for i,t in enumerate(uv)}
-                    for loop in mesh.loops:
-                        if loop.vertex_index in lookup:
-                            u,v = lookup[loop.vertex_index]
-                            uvmap.data[loop.index].uv = (u,1-v)
+                    uvdata = []
+                    for face in polygons:
+                        for vertex in face:
+                            u,v = lookup.get(vertex,(0,0))
+                            uvdata.extend((u,1-v))
+                    uvmap.data.foreach_set('uv',uvdata)
             obj = bpy.data.objects.new(name, mesh)
             scene.collection.objects.link(obj)
             if parent:
@@ -107,7 +109,9 @@ colour('Mirror','b8c9d4',1,.053)
 colour('Window','527a89',.21,.106,.23)
 colour('Windshield','466373',.18,.11,.265)
 colour('Tint','1e3546',.38,.122,1,.52)
-colour('Frost','98b0b6',.31,.315,1,.46)
+colour('Frost','bfd4db',.34,.211,1,.65)
+colour('FrostBack','9baeb5',.12,.35)
+colour('Etching','d8e4e9',.27,.33)
 colour('Plate','f2f1e5',.16,.42)
 colour('Tyre','211f21',.01,.70)
 colour('Sidewall','292a2e',.01,.61)
@@ -301,5 +305,4 @@ def disc(mat,f,x,y,d,r,h,n=32,b=0):
     spun(mat,f,x,y,profile,n,True)
 
 def label(f,x,y,d,w,h):
-    grid('Marking',f,seq(x-w/2,x+w/2,steps(12,3)),seq(y-h/2,y+h/2,steps(5)),d,lettering=True)
-
+    grid('Marking',f,seq(x-w/2,x+w/2,steps(16,6)),seq(y-h/2,y+h/2,steps(6,4)),d,lettering=True)

@@ -18,7 +18,7 @@ export function cameraFor(set, name, u, t = 0, n = 0) {
     // その3
     case 'enter': return iso(m.position.x - 1, 3.0, 28 * z); case 'cross': return iso(-1, 2.6, 30 * z); case 'crossBig': return iso(-5, 2.8, 36 * z); case 'exit': return iso(-13, 4.2, 27 * z); case 'crossLow': return lens([-24 + u, 1.9, 1.6], [-4, .9, 4.4], 46 - 2 * u, { radius: 18 })
     // その4
-    case 'lane': return iso(.2, 39, 24 * z, [-.30, .92, -.55]); case 'laneTop': return iso(.1, 39.5, 23 * z, [-.10, 1.2, -.42]); case 'laneLow': return lens([-1.3, 2.0, 21 + u], [.4, .9, 42], 46 - 2 * u, { radius: 16 }); case 'laneBack': return lens([-.4, 2.3, 56 - u], [.3, .9, 34], 48, { radius: 16 })
+    case 'lane': return iso(.2, 39, 24 * z, [-.30, .92, -.55]); case 'laneTop': return iso(.1, 40.6, 25 * z, [-.05, 1.2, -.40]); case 'laneLow': return lens([-1.3, 2.0, 21 + u], [.4, .9, 42], 46 - 2 * u, { radius: 16 }); case 'laneBack': return lens([-.4, 2.3, 56 - u], [.3, .9, 34], 48, { radius: 16 })
     // オチ
     case 'empty': return lens([XM + 5.4, 2.3, 3.0], [XM - 24, .4, 1.9], 50 - 4 * u, { marks: true, radius: 22 }); case 'kFront': return rel(V, [-.42, 1.44, 1.10], [-.44, 1.30, .10], 47 - 3 * u, { radius: 5, fill: .12 }); case 'kIn': return rel(V, [.32, 1.50, .92], [-.46, 1.28, .12], 47 - 3 * u, { radius: 5, fill: .12 }); case 'kEars': return shake(rel(V, [-.36, 1.45, 1.02 - .1 * u], [-.44, 1.30, .10], 48 - 4 * u, { radius: 5, fill: .12 }), .5)
     case 'dart': return iso(vx - 2, 3.0, 24 * z); case 'dartLow': return lens([vx - 10.5, 1.7, 3.9], [vx + 1, .9, 3.0], 46 - 2 * u, { radius: 14 }); case 'passBy': return iso(XM - 3, 3.2, 24 * z); case 'stopLow': return lens([VSTOP - 5.2, 2.0, 7.0], [VSTOP + 2.6, 1.05, 1.9], 58 - 3 * u, { radius: 13 }); case 'block': return iso(VSTOP + 3, 2.8, 24 * z)
@@ -28,7 +28,7 @@ export function cameraFor(set, name, u, t = 0, n = 0) {
     // 道のわき
     case 'pFace': return lens([RX - .34, 1.72, RZ - .40], [RX + .02, 1.67, RZ - 1.62], 46 - 3 * u, { radius: 5, no: ['S'] }); case 'side': return lens([RX - 3.9 + .3 * u, 1.85, RZ - .9], [RX + .4, 1.22, RZ - .85], 52 - 2 * u, { radius: 10 }); case 'roadside': return lens([RX - 5.4, 2.5, RZ + .5], [RX + 2.2, 1.0, RZ - 2.4], 50 - 3 * u, { radius: 16 })
     case 'kClose': return lens([RX - .10, 1.74, RZ - 1.25], [RX, 1.67, RZ - .1], 42 - 4 * u, { radius: 5, no: ['cop'] }); case 'ticket': return lens([RX - .42, 1.66, RZ - .02], [RX - .02, 1.48, RZ - 1.4], 46 - 4 * u, { radius: 5, no: ['S'] }); case 'kStand': return lens([RX - .30, 1.68, RZ - 1.72], [RX, 1.52, RZ - .1], 42 - 3 * u, { radius: 6, no: ['cop'] }); case 'glare': return inside(set.man, 'man', [.36, 1.38, .60], [-.40, 1.20, .1], 48 - 4 * u)
-    case 'kSky': return lens([RX - .30, .66, RZ - 1.68], [RX, 1.22, RZ - .22], 52 - 4 * u, { radius: 6, no: ['cop'] }); case 'zoom': { const q = 1 - (1 - u) ** 2.6; return lens([RX - .9 - 2.6 * q, 1.7 + 4.6 * q, RZ - 2.0 - 4.4 * q], [RX - .1 * q, 1.1 + .25 * q, RZ - .2 - .5 * q], 50 + 4 * q, { radius: 9 + 12 * q }) }
+    case 'kSky': return lens([RX - .30, .66, RZ - 1.68], [RX, 1.22, RZ - .22], 52 - 4 * u, { radius: 6, no: ['cop'] }); case 'zoom': { const q = 1 - (1 - u) ** 2.6; return lens([RX - .9 - 2.1 * q, 1.7 + 3.5 * q, RZ - 2.0 - 3.5 * q], [RX - .1 * q, 1.1 + .25 * q, RZ - .2 - .5 * q], 50 + 4 * q, { radius: 9 + 12 * q }) }
     default: throw Error('Unknown camera ' + name)
   }
 }

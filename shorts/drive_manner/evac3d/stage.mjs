@@ -61,7 +61,7 @@ export async function createSet({ actors = true } = {}) {
     // ---- その3：交差点に入った所でサイレン。止まらず渡りきって、左に寄って止まる
     if (n >= 11 && n <= 13) {
       const x = n === 11 ? 16 - 7.2 * t : n === 12 ? 3.2 - 1.35 * t : -.1 - 21.4 * E(t, .1, 2.15), z = LEFT + .98 * E(x, -11, -19.5), yaw = n === 13 ? .16 * sin(PI * E(x, -10, -20.5)) : 0; at(mina, x, z, 'W', yaw); brake(mina, n === 12 || n === 13 && t > 1.55); if (n === 13 && t > .75 && t < 2.6) signal(mina, 1, g)
-      file('S', 0, 12.4, 6); file('N', 0, -12.4, 6); const pull = (p) => { const u = E((n === 11 ? t : 5), .3, 1.5); return [.8 * u, .8 * u, .12 * 4 * u * (1 - u)] }; file('L', 0, 14.6, 7, { gap: 2.4, mv: pull }); ahead('L', 14, -46 - 6 * g % 3, 4, { gap: 9, b: false }); for (let i = 0; i < 4; i++) put('E2', i, -70 + i * 38 + 6 * (g % 20)); at(amb, n === 11 ? 74 - 9 * t : n === 12 ? 54 - 9 * t : 32 - 17.5 * t, RIGHT)
+      file('S', 0, 12.4, 6); file('N', 0, -12.4, 6); const pull = (p) => { const u = E((n === 11 ? t : 5), .3, 1.5); return [.8 * u, .8 * u, .12 * 4 * u * (1 - u)] }; file('L', 0, 14.6 + (n === 11 ? 7 * (1 - E(t, 0, 1.2)) : 0), 7, { gap: 2.4, mv: pull }); ahead('L', 14, -46 - 6 * g % 3, 4, { gap: 9, b: false }); for (let i = 0; i < 4; i++) put('E2', i, -70 + i * 38 + 6 * (g % 20)); at(amb, n === 11 ? 74 - 9 * t : n === 12 ? 54 - 9 * t : 32 - 17.5 * t, RIGHT)
       if (n === 12) ring([0, .3, 1.2], 6.6, .15, .3); if (n === 13 && t < 2.2) arrow([4, 1.2, LEFT], [-16, 1.2, LEFT + .9], .1)
     }
     // ---- その4：一方通行。右の先に工事のトラック。そのうしろに、右へ寄る

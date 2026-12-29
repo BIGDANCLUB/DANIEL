@@ -23,8 +23,8 @@ CUES = """
 11|うそこおさてんできた|交差点||mClose:46 enter:54|0
 12|ここでとまったらじゃまだよね|じゃま||cross:40 mLeft:32 crossLow:28|0
 13|わたってからひだりによってよし|渡ってから||crossBig:30 exit:42 mF:28|0
-14|ひだりによるとふさいじゃうな|ふさいじゃう||mF:36 laneTop:36 lane:28|0
-15|じゃあとらっくのうしろ|うしろ||lane:40 laneLow:36 mClose:24|0
+14|ひだりによるとふさいじゃうな|ふさいじゃう||mF:38 laneBack:26 laneTop:36|0
+15|じゃあとらっくのうしろ|うしろ||laneTop:42 laneLow:34 mClose:24|0
 16|おみぎだけがらがらじゃん|ガラガラ||empty:48 kFront:52|0
 17|ちょっとくらいとおってもいいだろ|ちょっとくらい||kIn:36 dart:32 dartLow:32|0
 18|えっそこきゅうきゅうしゃのみち|救急車の道||passBy:36 mLeft:32 dartLow:32|0

@@ -63,7 +63,16 @@ frame(0, 0)
 | 運転席 | `Seat_R` | (−0.454, 0.981, 1.338) | (−0.454, 0.890, 1.398) |
 | 助手席 | `Seat_L` | (+0.454, 0.981, 1.338) | (+0.454, 0.890, 1.398) |
 
-ハンドル中心は (−0.454, 1.335, 1.824)、床面は Y = 0.547。`car.getObjectByName('World').userData` にも両席の腰位置、`floor_y`、`steering_center`、`steering_axis`、`steering_radius`、`steering_node` を収録しているので、`driverPlayer` の第2引数にそのまま渡せます。後室には通常版でベンチ、収納、手すりを設け、開いたドア越しに見える範囲を作っています。
+ハンドル中心は (−0.454, 1.335, 1.824)、床面は Y = 0.547。`car.getObjectByName('World').userData` にも両席の腰位置、`floor_y`、`steering_center`、`steering_axis`、`steering_radius`、`steering_node` を収録しているので、[driverPlayer](../cpp_avatar/mobs/driver.mjs) の第2引数にそのまま渡せます。ハンドル軸は (0, −0.428, 0.904) で、Y 成分は負です。
+
+```js
+const world = car.getObjectByName('World')
+const driver = driverPlayer(loadedDriver, world.userData)
+world.add(driver.group)
+driver.pose(0)
+```
+
+後室には通常版でベンチ、収納、手すりを設け、開いたドア越しに見える範囲を作っています。
 
 | 部品 | ノードと基準 |
 | --- | --- |
@@ -100,6 +109,8 @@ nice -n 10 python -B verify.py
 - [render.cjs](render.cjs) は Node.js と Playwright の Chromium を使い、プロジェクト内の `../cpp_avatar/staff/.cache/node_modules` から three.js と glTF Validator を参照します。動画はフレームを FFmpeg に直接送り、最後に ffprobe で検査します。
 - `nice -n 10 node render.cjs --quick angle rear` で選んだ画角を60%に縮めて `.tmp/views/` に保存します。`--normals` を付けると透明部を除いて裏面を赤く示し、`.tmp/normals/` に保存します。画角名は [views.mjs](views.mjs) にあります。
 - [Chromium の検査結果](out/checks.json) には、65通りの走行距離での車軸と接地、座席位置、ドア開閉、左右の点滅、周囲光、複数台の灯火の独立性を記録しています。通常版と遠景版ともに glTF Validator のエラーと警告は0件です。
+
+[運転手3体](../cpp_avatar/mobs/out/)を使う任意の着座検査は `nice -n 10 node fit.mjs` です。両モデルのデータから腕と脚の姿勢を計算し、左右の手首が目標に届くこと、握る位置がハンドルの円周上にあること、足首が床上にあることを確認します。
 
 ## 素材
 

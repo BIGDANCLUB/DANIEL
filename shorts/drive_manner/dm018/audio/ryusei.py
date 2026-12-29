@@ -1,8 +1,8 @@
-"""解説の声：VOICEVOX 青山龍星（13＝ノーマル、**81＝熱血を採用**：音の長さはノーマルのまま、高さと声の出し方だけ熱血。ユーザー「読みは青山龍星にして」・2026-12-28）。早口・読点なし・言い切り。
+"""解説の声：VOICEVOX 青山龍星（13＝ノーマル、**13＝ノーマルを採用**（ユーザー「18話　青山龍星のナレーションをもどして」・2026-12-29）。いま使っている声の正本は takes/flat（このスクリプトで作り直すと少し変わる）。熱血（81・1.25・.06）は takes/B_nekketsu。ユーザー「読みは青山龍星にして」・2026-12-28）。早口・読点なし・言い切り。
 ryusei.py [速さ] → takes/番号_kaisetsu_ry.wav。アクセントは accent_kana.json。1番と27番は「しかし車がたくさん…」を1回で読んだ声を、音の境目で分ける。"""
 import io, json, sys, urllib.parse, urllib.request, wave
 import numpy as np
-SP = float(sys.argv[1]) if len(sys.argv) > 1 else 1.23; IN = float(sys.argv[2]) if len(sys.argv) > 2 else 1.25; EM = float(sys.argv[3]) if len(sys.argv) > 3 else .06; ST = int(sys.argv[4]) if len(sys.argv) > 4 else 81; DB = float(sys.argv[5]) if len(sys.argv) > 5 else 2.5; B = 'http://127.0.0.1:50021/'; R = 24000; K = json.load(open('accent_kana.json'))
+SP = float(sys.argv[1]) if len(sys.argv) > 1 else 1.23; IN = float(sys.argv[2]) if len(sys.argv) > 2 else 1.18; EM = float(sys.argv[3]) if len(sys.argv) > 3 else 0.; ST = int(sys.argv[4]) if len(sys.argv) > 4 else 13; DB = float(sys.argv[5]) if len(sys.argv) > 5 else 2.5; B = 'http://127.0.0.1:50021/'; R = 24000; K = json.load(open('accent_kana.json'))
 # 抑揚（ユーザー「抑揚を上げて」・2026-12-28）：IN＝高低の差の倍率、EM＝強める言葉（accent の何番目の句か）を高くする量
 HOT = {'99': [2, 5], '02': [3], '03': [1], '06': [1], '07': [1], '10': [1], '11': [1], '12': [1], '14': [1], '17': [1], '18': [1], '20': [1], '21': [0, 2], '21c': [2], '22': [3], '25': [0, 3], '28': [2]}
 post = lambda p, d=None: urllib.request.urlopen(urllib.request.Request(B + p, data=json.dumps(d).encode() if d else b'', headers={'Content-Type': 'application/json'}, method='POST'), timeout=60).read()

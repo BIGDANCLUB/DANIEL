@@ -16,7 +16,7 @@ export async function createActors(root, { man, lady, mina, van, amb, P }) {
   const [m1, m2, m3, Mi, K, kg, poses, cop] = await Promise.all([load(M + 'mob1_v1.vrm'), load(M + 'mob2_v1.vrm'), load(M + 'mob1_v1.vrm'), minase(mina), kanamori(van.rig.car), load('../cpp_avatar/kanamori/out/kanamori_v2.vrm'), fetch(new URL('../cpp_avatar/kanamori/out/poses.json', import.meta.url)).then((r) => r.json()), officer(null, './out/police_v2.vrm')]); prep(cop.root)
   const seat = (g, c, spec) => { const k = c.getObjectByName('World'), d = driverPlayer(g, spec ?? k.userData); prep(d.group); k.add(d.group); return d }, A = seat(m1, man), L = seat(m2, lady)
   // ---- 救急隊員
-  const wn = amb.getObjectByName('SteeringWheel'); amb.updateWorldMatrix(true, true); const sc = amb.getObjectByName('World').worldToLocal(wn.getWorldPosition(new T.Vector3())).toArray(), Q = seat(m3, amb, { ...amb.getObjectByName('World').userData, steering_center: sc, steering_radius: .19, steering_axis: [0, .42, .907] }); helmet(Q); recolor(Q.group, { '^(10|11).*\\|': [.34, .46, .60], '^09': [.30, .42, .56], '^04': null })
+  const Q = seat(m3, amb); helmet(Q); recolor(Q.group, { '^(10|11).*\\|': [.34, .46, .60], '^09': [.30, .42, .56], '^04': null })
   // ---- 運転席の金森
   const kb = (n) => K.actor.getObjectByName(n), rest = [], mk = mouths(K.actor), GK = glide(K.actor), Fm = K.group.parent; prep(K.actor); K.actor.traverse((o) => { if (o.isBone) rest.push([o, o.quaternion.clone()]) })
   function kact(s, n, k) {

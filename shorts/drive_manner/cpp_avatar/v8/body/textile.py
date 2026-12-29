@@ -187,15 +187,7 @@ def stand(a):
         offx,offy=w*(k%4),h*(k//4)
         rect=np.s_[offy:offy+h,offx:offx+w]
         L[rect]+=.51*seam*(.996-L[rect])
-        # Quantise the slow shadows separately from the thread. Adjacent
-        # stitches can then share their fine relief and compress together.
-        dark=shadow+end-shadow*end
-        L[rect]=(np.round(L[rect]*50)-np.round(dark*50))/50
-        dy,dx=np.gradient(u)
-        assert dx.min()>0
-        tilt=-.091*np.sin(TAU*u)
-        X[rect]+=.045*np.round(tilt/.045)
-        Y[rect]+=.032*np.round(tilt*(dy/dx)*(scale[1]/scale[0])/.032)
+        L[rect]*=(1-shadow)*(1-end)
         q+=[offx,offy]
     obj.uv=(corners(charts)/[4*w,2*h]).tolist()
     a.put(obj.tile,2810,1926,4*w,2*h,pack('b62839',L,X,Y,R),pad=4)

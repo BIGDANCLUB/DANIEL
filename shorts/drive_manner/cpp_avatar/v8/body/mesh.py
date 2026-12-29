@@ -164,6 +164,13 @@ class Part:
             return soft/np.linalg.norm(soft,axis=1,keepdims=True)
         if self.tile=='Collar / stand':
             soft=self.course_average(n,np.full(len(n),.51),3)
+            # Keep the rounded rib on the actual six-section frame. The
+            # smaller loops and twisted plies are independent of that frame.
+            grid=self.fabric_grid
+            tangent=p[np.roll(grid,-1,axis=1)]-p[np.roll(grid,1,axis=1)]
+            tangent/=np.linalg.norm(tangent,axis=2,keepdims=True)
+            tilt=-.093*np.sin(np.arange(grid.shape[1])*tau/6)
+            soft[grid]+=tangent*tilt[None,:,None]
             return soft/np.linalg.norm(soft,axis=1,keepdims=True)
         if self.tile!='arm':return n
         # Carry the broader upper arm highlight up through the compressed folds

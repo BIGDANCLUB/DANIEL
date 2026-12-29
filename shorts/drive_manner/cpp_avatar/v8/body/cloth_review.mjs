@@ -50,6 +50,14 @@ async function sheet(key,after,cached){
   if(img.width!==1860||img.height!==(key==='cloth'?1240:620)) throw new Error(name)
   return img
 }
+export async function neckband(){
+  const file=['/cpp_avatar/v8/head/head_b.glb',dir+'body.glb']
+  const list=[views.cloth[0],{cam:[10,0],at:1.375,dist:2.1,fov:2.51},
+    {cam:[-35,0],at:1.38,dist:2.1,fov:2.91}]
+  const result=await shots({file,name:'neckband',cols:3,w:620,h:620,list})
+  await window.saveJpeg('neckband',result.neckband)
+}
+
 export async function compare(args){
   const images={}
   for(const key of Object.keys(views)){

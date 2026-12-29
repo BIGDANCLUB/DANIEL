@@ -22,8 +22,8 @@ const root=path.resolve(__dirname,'../../..'),deps=path.join(root,'cpp_avatar/st
   })
   await page.goto('http://local.body')
   await page.exposeFunction('saveJpeg',(k,u)=>fs.writeFileSync(path.join(__dirname,trial?'.work/trial':'out',k+'.jpg'),Buffer.from(u.split(',')[1],'base64')))
-  if(process.argv[2]==='compare'){
-   await page.evaluate(async a=>(await import('/cpp_avatar/v8/body/cloth_review.mjs')).compare(a),process.argv.slice(3))
+  if(['compare','neckband'].includes(process.argv[2])){
+   await page.evaluate(async ([view,...args])=>(await import('/cpp_avatar/v8/body/cloth_review.mjs'))[view](args),process.argv.slice(2))
   }else await page.evaluate(async a=>(await import('/cpp_avatar/v8/body/preview.mjs')).run(a),process.argv.slice(2))
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

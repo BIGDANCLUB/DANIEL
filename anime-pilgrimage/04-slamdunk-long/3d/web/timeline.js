@@ -31,13 +31,14 @@ export function buildTimeline({ regions, heightIn, only }) {
   const PH0 = P(s, 1101.23, 373.61, 2.1), PH1 = P(s, 1101.03, 374.05, 2.1), DUSK = { look: 'dusk', clear: .5, exp: 1.35 };
   const L2 = CAPTIONS.find(c => /Hiroshima/.test(c[2]) && c[0] > S('o5'))[0], L3 = CAPTIONS.find(c => /far north/.test(c[2]))[0];
   const PHH = P(s, -13733, -3486, 7);               // the square of the Hiratsuka gymnasium, framed like 3d/private/hiratsuka_photo.jpg
+  const GYM = P(s, -4138, -8815, 9), SUNR = P(s, -1950, -548, 2), DAWN = { look: 'dawn', clear: 1.2, exp: 1.4, win: 1 };      // framed like akibadai_photo.jpg and kugenuma_sunrise.jpg
   const PHW = P(s, -13733, -3486, 11);
   const FANS = CAPTIONS.find(c => /story fans/.test(c[2]))[0] - .05, O6B = S('o6', 2.15), PHF = P(s, 1100, 374, 2);          // FANS: the photo of today's visitors; O6B: from the pair of Hiratsuka to the flight along the coast
   // ---- takes: [film start, region, keys [film second, target, heading, pitch, distance, fov], options (look: another light, drawn in a run of its own)]
   const T = [
     [0, s, [[0, PH0, 212, -3, 8.4, 45], [S('o2'), PH1, 212.5, -3, 8.4, 44]], { ...DUSK, exp: 1.5, win: 1 }],
-    [S('o2', -.08), s, [[S('o2', -.08), gym, 294, 7.5, 150, 40], [S('o3'), gym, 283, 6.5, 126, 40]], { ...DUSK, win: 1 }],
-    [S('o3', -.08), s, [[S('o3', -.08), P(s, -1510, -334, 4), 146, 8, 145, 38], [S('o4'), P(s, -1490, -326, 4), 149, 7, 118, 37]], { ...DUSK, win: 1 }],
+    [S('o2', -.08), s, [[S('o2', -.08), GYM, 314, -3, 77, 38], [S('o3'), GYM, 313.5, -3, 73, 37]], { win: 1, clear: 2, exp: 1.12 }],
+    [S('o3', -.08), s, [[S('o3', -.08), SUNR, 137, 2, 62, 38], [S('o4'), SUNR, 137.5, 2, 56, 37]], DAWN],
     [S('o4', -.08), s, [[S('o4', -.08), P(s, -915, 960, 10), 236, 4.2, 2050, 36], [S('o5'), P(s, -915, 960, 10), 239, 3.6, 1500, 36]], { ...DUSK, clear: 4 }],
     [FANS, s, [[FANS, PHF, 191, 0, 17, 42], [S('o5', -.08), PHF, 192, 0, 15, 41]], { win: 1, clear: .5 }],
     [S('o5', -.08), s, [[S('o5', -.08), P(s, 1076, 383, 2.4), 271, 4, 25, 44], [L2, P(s, 1070, 383, 2.8), 267, 5, 27, 44]], { ...DUSK, clear: .8 }],
@@ -59,7 +60,7 @@ export function buildTimeline({ regions, heightIn, only }) {
     [E('k5', .2), h, [[E('k5', .2), P(h, 2000, -3800, 60), 268, 30, 6200, 38], [E('l1', -3.2), P(h, -9500, -5300, 120), 266, 27, 5200, 38], [E('l1', .2), yuki, 276, 25, 900, 38], [E('l2', .1), yuki, 312, 19, 420, 38], [S('l3', 5), yuki, 356, 17, 380, 38], [E('l3', .5), yuki, 398, 25, 900, 38]]],
     [S('n2', -1), n, [[S('n2', -1), nos, 58, 40, 9000, 38], [E('n2', .1), nos, 40, 26, 2600, 38], [S('n3', 1.2), sch, 22, 24, 480, 38], [E('n3', .1), sch, -34, 20, 250, 38], [S('n4', 4.6), sch, -60, 27, 520, 38], [S('n4', 7), museum, -28, 26, 420, 38], [E('n4', .1), museum, 20, 22, 330, 38], [S('n5', 4), P(n, -100, -100, 6), -64, 22, 620, 38], [E('n5', .5), sea, -80, 21, 4600, 38]]],
     [S('p2', -.7), s, [[S('p2', -.7), bay, 196, 34, 9800, 38], [S('p2', 1.6), beachA, 150, 18, 1300, 38], [E('p2', .1), beachA, 136, 12, 760, 38], [E('p3', .1), beachB, 158, 10, 640, 38]]],
-    [E('p3', .1), s, [[E('p3', .1), surf, 268, 8, 660, 36], [E('p4', .2), surf, 276, 6, 480, 31]]],
+    [E('p3', .1), s, [[E('p3', .1), surf, 268, 8, 660, 36], [E('p4', .2), surf, 276, 6, 480, 31]], { ...DUSK, clear: 8 }],
     [E('p4', .2), s, [[E('p4', .2), [-4300, 0, -1500], 352, 50, 22500, 38], [E('q2', .1), [-4300, 0, -1700], 344, 52, 21000, 38], [S('q3', 1.4), XU, 384, 36, 900, 38], [E('q3', .1), XU, 300, 30, 300, 38], [S('q4', 2.6), XU, 214, 29, 130, 38], [E('q4', -1.4), XU, 199, 24, 56, 40], [E('q4', -.2), XE, 199, 7, 20, 41], [E('q4', .5), XE, 199, -4, 14.4, 40]]],
     [E('q4', .3), s, [[E('q4', .3), PH0, 216.5, -3, 8, 42], [DURATION, PH0, 217, -3, 8, 42]], DUSK],                     // ends on the first picture
   ].map(([t0, region, K, o = {}]) => { const ts = K.map(k => k[0]), c = f => pchip(ts, K.map(f)); return { t0, region, o, f: { x: c(k => k[1][0]), y: c(k => k[1][1]), z: c(k => k[1][2]), heading: c(k => k[2]), pitch: c(k => k[3]), ld: c(k => Math.log(k[4])), fov: c(k => k[5]) } }; });
@@ -135,8 +136,8 @@ export function buildTimeline({ regions, heightIn, only }) {
   const hit = k => HIT[k] + (k === 'o1' ? .55 : 0), IN3D = CAPTIONS[1][0] + .05;
   const pairs = [
     { a: -1, b: S('o2', -.08), open: IN3D - .1, pics: [['anime', 'Anime', 0, '50% 0%'], ['photo', 'Real photo', HIT.o1 - .1]] },
-    { a: S('o2', -.08), b: S('o3', -.08), open: S('o2', .75), pics: [['arena', 'Manga', 0, '50% 30%']] },
-    { a: S('o3', -.08), b: S('o4', -.08), open: S('o3', .7), pics: [['beach', 'Manga', 0, '50% 60%']] },
+    { a: S('o2', -.08), b: S('o3', -.08), open: S('o2', .75), pics: [['arena', 'Manga', 0, '50% 30%'], ['akibadai_photo', 'Real photo', HIT.o2 - .1]] },
+    { a: S('o3', -.08), b: S('o4', -.08), open: S('o3', .7), pics: [['beach', 'Manga', 0, '50% 60%'], ['kugenuma_sunrise', 'Real photo', HIT.o3 - .1, '45% 50%']] },
     { a: FANS, b: S('o5', -.08), open: FANS + .85, pics: [['crossing_photo', 'Real photo', 0, '50% 62%']] },
     { a: S('o6', -.1), b: O6B, open: S('o6', -1), pics: [['hiratsuka_photo', 'Real photo', 0, '50% 70%']] },
   ];
@@ -149,7 +150,11 @@ export function buildTimeline({ regions, heightIn, only }) {
     { id: 'photo', src: '/private/photo.jpg', label: 'Today', a: S('a4', .2), b: S('a4', 4.2), x: 1140, y: 440, w: 700, h: 470, tilt: -1.5 },
     { id: 'cover', src: '/private/cover.jpg', label: '', a: S('i5', .3), b: E('i6', .1), x: 110, y: 230, w: 400, h: 596, tilt: -2 },
     { id: 'station', src: '/private/station.jpg', label: 'Today', a: S('b2', 3.8), b: E('b3'), x: 1190, y: 420, w: 640, h: 480, tilt: 1.5 },
-    { id: 'arena', src: '/private/arena.jpg', label: 'Manga', a: S('e4', .1), b: E('e4', -1.6), x: 1150, y: 450, w: 700, h: 465, tilt: -1.5 },
+    { id: 'enoshima_photo', label: 'Today', a: S('i2', 3.4), b: E('i2', .1), x: 1220, y: 520, w: 620, h: 291, tilt: 1.5 },
+    { id: 'akibadai_photo', label: 'Today', a: S('e3', .2), b: E('e3', .1), x: 1210, y: 430, w: 620, h: 460, tilt: 1.5 },
+    { id: 'arena', src: '/private/arena.jpg', label: 'Manga', a: S('e4', .1), b: S('e4', 4.7), x: 1150, y: 450, w: 700, h: 465, tilt: -1.5 },
+    { id: 'akibadai_inside', label: 'Inside today', a: S('e4', 4.8), b: E('e4', .1), x: 1060, y: 510, w: 790, h: 358, tilt: 1.5 },
+    { id: 'kugenuma_sunrise', label: 'Today', a: S('p2', 1.3), b: E('p2', .1), x: 1150, y: 450, w: 700, h: 467, tilt: -1.5 },
     { id: 'hiratsuka_photo', src: '/private/hiratsuka_photo.jpg', label: 'Today', a: S('g3', 5.6), b: E('g3', .1), x: 1250, y: 400, w: 590, h: 443, tilt: 1.5 },
     { id: 'beach', src: '/private/beach.jpg', label: 'Manga', a: S('p3', .1), b: E('p3', -.4), x: 1130, y: 480, w: 720, h: 424, tilt: 1.5 },
     { id: 'highfive', src: '/private/highfive.jpg', label: '', a: S('q4', 2.4), b: E('q4', .1), x: 1150, y: 430, w: 690, h: 496, tilt: -2 },

@@ -42,14 +42,14 @@ trainbed(S('o5', -.08), L2, -25); dash(L2 - .5); se(L2, 'don_hit.mp3', -22); das
 se(S('o6', -.1), 'shine_kiraan_maou.mp3', -23); se(S('o6', 2.1), 'whoosh_shu.wav', -22); waves(S('o6', 2.0), E('o6', .4), -28); [card(S('o6', d)) for d in (2.2, 2.65, 3.4)]
 # Shonan
 pin(S('i1', 1.4)); waves(S('i2'), E('i4')); pin(S('i2', .3)); se(S('i3', .45), 'shine_kiraan_maou.mp3', -22); fact(S('i3', 1.0)); trainbed(E('i4', -2.6), E('i4', .1), -29)
-card(S('i5', .3)); fact(E('i5', -5.2)); dash(E('i7', -.1))
+card(S('i2', 3.4)); card(S('i5', .3)); fact(E('i5', -5.2)); dash(E('i7', -.1))
 # 1 the crossing, 2 the station and the school
 stop(S('a1')); se(S('a2', .5), 'whoosh_shu.wav', -24); trainbed(S('a2', 1.0), S('a3', 1.5), -25); card(S('a2', 1.4)); se(S('a3', 3.3), 'jan.mp3', -23); card(S('a4', .2)); pin(S('a4', 3)); fact(S('a5', 1.6)); se(S('a6', 1.0), 'buzzer_wrong.mp3', -26); pin(E('a6', -2.2), 'pinpon_notice.mp3')
 stop(S('b1')); trainbed(S('b1', .3), S('b2', 1.5), -27); pin(S('b1', 1.6)); waves(S('b2'), E('b3')); fact(S('b2', .1)); card(S('b2', 3.8)); se(S('b4', -.1), 'whoosh_shu.wav', -23); pin(S('b4', 2)); se(S('b5', 4.6), 'don_hit.mp3', -22)
 # 3 the little train and the sea wall
 dash(E('b6', .1)); trainbed(S('d1'), E('d2'), -27); fact(S('d1', 2)); se(E('d1', .1), 'whoosh_shu.wav', -23); waves(S('d3'), E('d5')); dash(S('d3', -.1)); pin(S('d3', .2)); stop(S('d3', 3)); pin(S('d4', .2))
 # 4 Akibadai, 5 Hiratsuka
-dash(E('d5', .1)); stop(S('e2', -.3)); pin(S('e2', .1)); fact(S('e2', 1.2)); se(S('e3', 3.6), 'pa.mp3', -22); card(S('e4', .1)); se(E('e4', -1.6), 'buzzer_wrong.mp3', -26)
+dash(E('d5', .1)); stop(S('e2', -.3)); pin(S('e2', .1)); fact(S('e2', 1.2)); se(S('e3', 3.6), 'pa.mp3', -22); card(S('e3', .2)); card(S('e4', .1)); card(S('e4', 4.8)); se(E('e4', -1.6), 'buzzer_wrong.mp3', -26)
 dash(E('e5', .1)); pin(S('g1', 2)); stop(S('g2', -.3)); pin(S('g2', .2)); fact(S('g3', 1)); se(S('g3', 5.2), 'jan.mp3', -24); pin(S('g4', 3)); trainbed(S('g5', 1.5), S('h1'), -26)
 # 6 to 8 Hiroshima
 se(E('g5', -.9), 'whoosh_shu.wav', -21); dash(E('g5', -.5)); se(S('h1', 2.0), 'taiko_dodon_02.mp3', -18, .6); se(S('h2', -.1), 'whoosh_shu.wav', -22); stop(S('h3')); pin(S('h3', 1.4)); se(E('h3', -1.0), 'cymbal_light_maou.mp3', -25); pin(S('h4', 1.6))
@@ -58,7 +58,7 @@ dash(E('k5', .1)); stop(S('l1', 3.6)); pin(S('l2', -.4)); se(S('l2', 2.6), 'spar
 # 9 Noshiro
 se(E('l3', .2), 'whoosh_shu.wav', -21); dash(S('n1', 1.2)); se(S('n2', -1), 'taiko_dodon_02.mp3', -18, .6); pin(S('n3', .6)); fact(S('n3', 1.8)); se(S('n3', 5.6), 'jan.mp3', -23); pin(S('n4', 6), 'pinpon_notice.mp3')
 # 10 Kugenuma, the route, goodbye
-se(E('n5', -.1), 'whoosh_shu.wav', -21); dash(S('p1', .2)); stop(S('p2', -.2)); pin(S('p2', .8)); waves(S('p2'), E('p4', .2), -28); card(S('p3', .1)); se(S('p4', 4.2), 'shine_kiraan_maou.mp3', -23)
+se(E('n5', -.1), 'whoosh_shu.wav', -21); dash(S('p1', .2)); stop(S('p2', -.2)); pin(S('p2', .8)); card(S('p2', 1.3)); waves(S('p2'), E('p4', .2), -28); card(S('p3', .1)); se(S('p4', 4.2), 'shine_kiraan_maou.mp3', -23)
 dash(E('p4', .1)); [pin(S('q1', .3 + i * .22)) for i in range(6)]; dash(E('q2', .1)); trainbed(S('q4', 2), END, -28); card(S('q4', 2.4)); se(S('end', -.1), 'question_hatena_maou.mp3', -24); se(S('end', 1.6), 'pikon.mp3', -22)
 
 lev = np.convolve(np.abs(v), np.ones(int(.1 * R)) / int(.1 * R), 'same'); talk = np.clip(lev / .05, 0, 1)[:, None]; end = np.minimum(1, (END - np.arange(N) / R) / .08)[:, None]

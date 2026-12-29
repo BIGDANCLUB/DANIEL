@@ -4,8 +4,8 @@ import * as THREE from 'three';
 export const CURV = 1 / (2 * 7.4e6);          // earth curvature drop (with standard refraction)
 export const curvC = { value: new THREE.Vector2(0, 0) };      // where the drop is zero
 const rad = d => d * Math.PI / 180;
-const DUSK = globalThis.FILM_LOOK === 'dusk';      // low golden sun over the sea, for single takes (drawn in a run of their own: LOOK=dusk)
-export const [SUN_AZ, SUN_EL] = DUSK ? [236, 8.8] : globalThis.FILM_SUN || [222, 24];       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
+const DAWN = globalThis.FILM_LOOK === 'dawn', DUSK = DAWN || globalThis.FILM_LOOK === 'dusk';      // low golden sun over the sea, for single takes (drawn in a run of their own: LOOK=dusk)
+export const [SUN_AZ, SUN_EL] = DAWN ? [119, 3.6] : DUSK ? [236, 8.8] : globalThis.FILM_SUN || [222, 24];       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
 export const sunDir = new THREE.Vector3(Math.sin(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)), Math.sin(rad(SUN_EL)), -Math.cos(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)));
 export const SUN_COLOR = DUSK ? new THREE.Color(1.0, 0.66, 0.34) : new THREE.Color(1.0, 0.85, 0.66);
 export const SUN_POWER = DUSK ? 5.6 : 6.0;

@@ -26,7 +26,7 @@ const camera = new THREE.PerspectiveCamera(42, W / H, 5, 400000);
 const rad = d => d * Math.PI / 180;
 const suns = makeSun(SCALE < 0.75 ? 2048 : 4096); for (const l of suns) scene.add(l, l.target);
 const std = o => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, ...o });
-{ const s = new THREE.Scene(); s.add(makeSky({ clouds: true, ground: true, sat: globalThis.FILM_LOOK === 'dusk' ? 0.22 : 0.45 })); const g = new THREE.PMREMGenerator(renderer);
+{ const s = new THREE.Scene(); s.add(makeSky({ clouds: true, ground: true, sat: /dusk|dawn/.test(globalThis.FILM_LOOK) ? 0.22 : 0.45 })); const g = new THREE.PMREMGenerator(renderer);
   scene.environment = g.fromScene(s, 0, 1, 1000).texture; scene.environmentIntensity = 1.05; }
 
 // trees shrink away between 1250 and 1500 m, where the photo of the forest takes over

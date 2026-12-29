@@ -16,7 +16,15 @@ const root = path.resolve(__dirname, '../../..'), deps = path.join(root, 'cpp_av
    return r.fulfill({path:f,contentType:/\.m?js$/.test(f)?'text/javascript':'application/octet-stream'})
   })
   await p.goto('http://dm.local/')
-  const out=await p.evaluate(async a=>(await import('/cpp_avatar/v8/head/preview.mjs')).run(a),JSON.parse(process.argv[2]||'{}'))
+  // Use look/studio's perspective camera directly, keeping its JPEGs in head/out.
+  const out=await p.evaluate(async a=>{
+   if(!a.studio)return (await import('/cpp_avatar/v8/head/preview.mjs')).run(a)
+   const {shots}=await import('/cpp_avatar/v8/look/studio.mjs')
+   const result=await shots(a.studio)
+   if(result.見つからない?.length)throw Error('Missing materials: '+result.見つからない.join(', '))
+   console.log(a.studio.name, result.秒+'s')
+   return {[a.studio.name+'.jpg']:result[a.studio.name]}
+  }, JSON.parse(process.argv[2]||'{}'))
   for(const [k,v] of Object.entries(out))fs.writeFileSync(path.join(__dirname,'out',path.basename(k)), Buffer.from(v.split(',')[1],'base64'))
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

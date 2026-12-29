@@ -1,4 +1,4 @@
-# DM-017 投稿用（本番できた。ユーザーの確認待ち。1080×1920・57.9秒：shorts/release/drive_manner/DM-017_draft1.mp4）
+# DM-017 投稿用（オチを直した版。ユーザーの確認待ち。1080×1920・57.7秒：shorts/release/drive_manner/DM-017_draft2.mp4。draft1 は古い版）
 
 ## タイトル
 ```

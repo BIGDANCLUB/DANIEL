@@ -141,7 +141,7 @@ def make_face(state=''):
                 x0,y0,_=m.p[idx]
                 x0*=side
                 if eye:
-                    x1,y1=eyelid(u,top,state,side)
+                    x1,y1=eyelid(u,top,state,side,rim_only=True)
                     xc,yc=54-39*cos(t),240-30*sin(t)
                     at=state_of(state,side)
                     corner=eyelid(0 if u<.5 else 1,True,at)[1]
@@ -150,7 +150,7 @@ def make_face(state=''):
                 else:
                     x1,y1=lip(u,top,state)
                     xc,yc=-32*cos(t),325-18.9*sin(t)
-                    radius,corner,a0,b0,*_=MOUTH.get(state,REST)
+                    radius,corner,a0,b0,*_=mouth_pose(state)
                     shift=(corner-.5*(a0+b0))*2*(32-radius)/radius
                     yc+=(corner-325+max(-6,min(6,shift)))*cos(t)**4
                 x=mix(x0,x1,q)+2*q*(1-q)*(xc-.5*(x1+x0))
@@ -167,6 +167,8 @@ def make_face(state=''):
                 else:
                     depth=smooth((b0-a0-1)/10.)
                     dz=[0,0,0,0,0,.1,.2,.45,.55,.36,.1,-.75+.42*depth,-2.+1.06*depth][l]
+                    if state in ('smile','closedSmile') and not top:
+                        dz+=.68*ga((l-8.5)/1.85)*sin(t)**2
                     ao=1. if l<=10 else .84
                 row.append(skinvert(x*side,y,z+dz,ao,.22))
             if side==1:m.span(prev,row)
@@ -362,7 +364,7 @@ def eyes(state=''):
 
 def mouth(skin,state=''):
     """The lining originates at the inside lip, then widens into the oral cavity."""
-    r,corner,yt,yb,bow,teeth,tongue=MOUTH.get(state,REST)
+    r,corner,yt,yb,bow,teeth,tongue=mouth_pose(state)
     mid=.5*(yt+yb)
     m=Mesh('Mouth','MouthIn',line=.1)
     loop=skin.topology['mouth',1][-1]
@@ -449,6 +451,19 @@ def frame(state=''):
     mouth(skin,state)
     for m in PARTS[start:]:
         m.to_numpy()
+        if m is skin and state in CHEEKS:
+            # Carry the soft part of each cheek up and forward with the smile.
+            # Keep the bridge, canthi, temples and jaw clear of this movement.
+            x,y,z=m.p.T
+            r=np.abs(x)
+            def ramp(t):
+                t=np.clip(t,0.,1.)
+                return t*t*(3.-2.*t)
+            weight=CHEEKS[state]*np.exp(-((r-56)/30)**2-((y-278)/20)**2)
+            weight*=ramp((y-256)/12)*ramp((314-y)/14)*ramp((r-14)/18)*ramp((90-r)/18)*ramp((z-55)/32)
+            x+=.48*np.sign(x)*weight
+            y-=2.25*weight
+            z+=1.15*weight
         orbital_plane(m)
         if m.name in ('Face','Mouth','Tongue','Neck'):chin_variant(m)
         articulate(m,state)
@@ -457,7 +472,13 @@ def frame(state=''):
 def sculpt(keys=KEYS):
     global _flow
     _flow=None
+    # Register the chart once at its original landmarks. A change to the
+    # resting lip must not diffuse into the jaw or into unrelated targets.
+    start=len(PARTS)
+    guide=make_face(None)
+    del PARTS[start:]
     base=frame()
+    base[0].uv=np.asarray(guide.uv)
     for state in keys:
         branch=frame(state)
         del PARTS[-len(branch):]

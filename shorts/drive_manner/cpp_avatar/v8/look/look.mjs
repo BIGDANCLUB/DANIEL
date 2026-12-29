@@ -9,7 +9,7 @@ export const STYLE = {
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
-  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .20, rough: .5, spec: .85, line: '#0c0a12', w: .9 },
+  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .20, rough: .5, spec: .80, line: '#0c0a12', w: .45 },
   HairInner: { kind: 1, lit: [-.2, .6], bleed: [0, 0, 0], shade: [.7, .68, 1], rim: .05, rough: .7, spec: .25, line: '#0c0a12', w: .5 },
   Knit: { kind: 2, lit: [-.12, .62], bleed: [.07, 0, .01], shade: [.80, .68, 1.0], rim: .12, rough: .82, spec: .5, line: '#3d0b16', w: .9 },
   Trim: { kind: 2, lit: [-.12, .42], bleed: [0, 0, .02], shade: [.80, .80, 1.1], rim: .20, rough: .75, spec: .6, line: '#0b0f22', w: .8 },
@@ -98,7 +98,8 @@ export function material(name, src, env, light) {
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
-    reflectedLight.indirectDiffuse *= uShade * ao; reflectedLight.directDiffuse *= mix(vec3(ao), vec3(1.), .45); reflectedLight.directSpecular *= ao;
+    vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};
+    reflectedLight.indirectDiffuse *= uShade * aoc; reflectedLight.directDiffuse *= ${s.kind === 0 ? 'mix(vec3(.42, .22, .24), vec3(1.), ao)' : 'mix(aoc, vec3(1.), .45)'}; reflectedLight.directSpecular *= ao;
 #ifdef HAIR
     reflectedLight.directSpecular *= mix(.35, 1., edge); fr *= edge;
 #endif
@@ -108,6 +109,7 @@ export function material(name, src, env, light) {
   }
   m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : ''); return m
 }
+function chin(g) { if (g.userData.chin) return; g.userData.chin = 1; const P = g.attributes.position, c = g.attributes.aC, N = g.attributes.normal; for (let i = 0; i < P.count; i++) { const f = T.MathUtils.smoothstep(P.getY(i), 1.372, 1.412) * T.MathUtils.smoothstep(P.getZ(i), -.035, .01); c.setX(i, c.getX(i) * (1 - .92 * f)) } c.needsUpdate = true }
 export const OUT = { px: 1.35, max: .0011 }
 function hull(mesh, name, light) {
   const s = STYLE[name]; if (!s.line) return; const m = new T.MeshBasicMaterial({ color: s.line, side: T.BackSide, toneMapped: true }); m.name = 'Line ' + name
@@ -130,7 +132,8 @@ export function applyLook(root, { outline = true } = {}) {
     const mats = [o.material].flat(); if (mats[0].name?.startsWith('MToon') || mats.some((m) => m.isOutline)) { o.material = mats[0]; o.geometry.clearGroups() } const src = [o.material].flat()[0], name = styleName(o, src); if (!name) { miss.add(o.name + '/' + src.name); continue }
     const g = o.geometry, n = g.attributes.position.count; if (!g.attributes.aC) { const c = g.attributes.color, a = new Float32Array(n * 4).fill(1); for (let i = 0; i < n; i++) { if (c) { a[i * 4] = c.getX(i); a[i * 4 + 1] = c.getY(i); a[i * 4 + 2] = c.getZ(i) } else a[i * 4 + 2] = .5 } g.setAttribute('aC', new T.BufferAttribute(a, 4)) } if (!g.attributes.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(n * 2), 2))
     if (STYLE[name].kind === 1) { sleek(g, SMOOTH.hair); strands(g) } if (STYLE[name].round) round(g, STYLE[name].round)
-    const key = src.uuid + name; if (!seen.has(key)) seen.set(key, material(name, src, env, light)); o.material = seen.get(key); o.castShadow = !/Eye|Iris|Lash|Brow|Lid/.test(name); o.receiveShadow = !/EyeShine/.test(name); if (outline) hull(o, name, light)
+    const key = src.uuid + name; if (!seen.has(key)) seen.set(key, material(name, src, env, light)); o.material = seen.get(key); o.castShadow = !/Eye|Iris|Lash|Brow|Lid|FaceSkin|Mouth|Teeth|Tongue/.test(name); if (name === 'FaceSkin' && /neck/i.test(o.name)) chin(g); // 顔は自分の影を受けない（ほおの影のふちがギザギザになる）。あごの下の影は首に描く
+    o.receiveShadow = !/EyeShine/.test(name); if (outline) hull(o, name, light)
   }
   return { env, light, miss: [...miss], materials: [...seen.values()] }
 }

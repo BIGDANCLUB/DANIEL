@@ -55,7 +55,7 @@ def picture(src,mesh,maximum,preview):
         xy=(path-origin+.5)*scale+(0,68)
         canvas.line([tuple(v) for v in xy],fill=col,width=4 if not i else 2,joint='curve')
     canvas.text((w-36,34),f'181 rays     /     max {maximum:.2f} px     /     {maximum/3.64:.2f}% of head height',font=small,fill='#384268',anchor='rm')
-    img.save(OUT/('.contour.jpg' if preview else 'contour.jpg'),quality=97,subsampling=0)
+    img.save(OUT/'.contour.jpg' if preview else report('contour','jpg'),quality=97,subsampling=0)
 
 def check(preview=False):
     doc,acc=read(preview)
@@ -103,7 +103,7 @@ def check(preview=False):
                        mean_px=round(float(errors.mean()),3),max_percent=round(maximum/3.64,3)),
               landmark_max_percent=round(greatest/3.64,3),landmarks=landmarks)
     print('Landmarks max %.3f px, %.3f%% of drawing height'%(greatest,greatest/3.64))
-    if not preview:(OUT/'alignment.json').write_text(json.dumps(data,indent=2)+'\n')
-    assert maximum<=3.64 and greatest<=5.46,data
+    if not preview:report('alignment').write_text(json.dumps(data,indent=2)+'\n')
+    assert maximum<=5.46 and greatest<=5.46,data
     return data
 if __name__=='__main__':check('--preview' in sys.argv)

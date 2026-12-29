@@ -141,7 +141,7 @@ def save(images):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
     scene=bpy.context.scene
-    scene.name='Minase • v8'
+    scene.name='Minase • v8 '+('B' if SOFT else 'A')
     scene.unit_settings.system='METRIC'
     scene.render.threads_mode='FIXED'
     scene.render.threads=1
@@ -196,9 +196,9 @@ def save(images):
     arm.update_tag()
     bpy.context.view_layer.update()
     info=summarize(saved)
-    expected=json.loads((OUT/'counts.json').read_text())
+    expected=json.loads(report('counts').read_text())
     assert info==expected,(info,expected)
-    info.update(blender=bpy.app.version_string,source='head.blend')
-    (OUT/'counts.json').write_text(json.dumps(info,indent=2)+'\n')
-    tmp.replace(HERE/'head.blend')
+    info.update(blender=bpy.app.version_string,source=MODEL.name+'.blend')
+    report('counts').write_text(json.dumps(info,indent=2)+'\n')
+    tmp.replace(MODEL.with_suffix('.blend'))
     print('Blender',bpy.app.version_string,info['total'])

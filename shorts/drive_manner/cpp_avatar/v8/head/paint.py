@@ -40,18 +40,35 @@ def paint(name,size):
             a0=np.arctan2(y,x)
             fib=(np.sin(63*a0+5*r)+np.sin(111*a0-7*r)+np.sin(56*a0+15*r)*.53+np.sin(143*a0+5*r)*.54)
             fib+=.63*np.sin(22*a0+3*r)+.73*np.sin(37*a0-2*r)
-            light=np.clip(.31+1.18*y,0,1)*np.exp(-((r-.626)/.52)**2)
-            tint('88849e',light*(.8+.121*fib))
-            tint('212032',.82*np.clip(.29-1.25*y,0,1))
-            tint('171520',np.clip((r-.79)*5.5,0,1))
-            tint('524858',np.exp(-((r-.856)/.039)**2)*.31)
-            tint('232131',np.clip((.35-np.hypot(x,y*.76))*9,0,1))
-            tint('14131c',np.clip((.247-np.hypot(x,y*.83))*61,0,1))
-            tint('f5cda7',.43*g((x-.035)/.38,(y-.655)/.122))
-            tint('73648a',.48*g((x+.02)/.107,(y-.128)/.095))
+            # The lower crescent must sit above the actual lash, around v=.75.
+            # A curved upper shadow and a dark limbal ring frame the radial fibres.
+            def ease(t):
+                t=np.clip(t,0,1)
+                return t*t*(3-2*t)
+            tint('26253a',1.)
+            tint('55537a',ease((y+.29-.07*x*x)*2.92))
+            tint('8987a9',ease((y-.064)*1.88))
+            crescent=(1.-ease((r-.652)*4.77))*ease((y-.253+.293*x*x)*6.31)
+            tint('9997c7',.86*crescent)
+            fib=fib*.55+.42*np.sin(29*a0+5*r)+.33*np.sin(82*a0+3*r)
+            img[:]+=(fib*(3.5+8.45*ease(y*3.97))*(1-ease((r-.62)*3.6)))[:,:,None]
+            tint('ae94a9',.44*np.exp(-((r-.77)/.084)**2)*ease((y+.14)*4.2))
+            tint('1b192a',ease((r-.705)*5.1))
+            tint('403547',np.exp(-((r-.943)/.019)**2)*.61)
+            tint('12111c',ease((r-.957)*27))
+            q=np.hypot(x,y*.788)
+            tint('665679',np.exp(-((q-.285)/.116)**2)*.64)
+            tint('201932',1.-ease((q-.244)/.076))
+            tint('100f1a',1.-ease((q-.216)/.016))
+            tint('564967',.87*g((x-.006)/.127,(y-.117)/.094))
+            tint('f6c7bf',.62*g(x/.39,(y-.572+.1*x*x)/.083))
+            tint('ffeae5',.39*g((x+.03)/.16,(y-.573)/.043))
+            tint('eeded1',.24*g((x-.51)/.2,(y+.395)/.109))
+            tint('faebfe',.85*(1-ease((np.hypot(x+.054,y+.175)-.029)/.032)))
+            tint('fdf3ff',.58*(1-ease((np.hypot(x-.426,y+.277)-.036)/.026)))
         if name=='EyeWhite':
             y=((y-.025)/.864*53-5)/45
-            tint('a6a0b1',np.clip(.99-(y-.235)*3.25,0,.9)+.31*((x-.5)*2)**2)
+            tint('a19eba',np.clip(.97-(y-.236-.294*((x-.5)*2)**2)*3.88,0,.98)+.14*((x-.5)*2)**2)
         if name=='Hair':
             t=u+.005*np.sin(v*5+u*7)
             n=np.sin(t*147)*.45+np.sin(t*286)*.35+np.sin(t*732)*.32+np.sin(t*188)*.6+np.sin(t*468)*.4

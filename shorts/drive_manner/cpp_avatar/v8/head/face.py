@@ -9,8 +9,8 @@ profile=Curve([
  (146,115,-3,141,-149),(175,117,-2,144,-152),(197,116,-1,141,-150),
  (211,114,0,137,-147),(228,110,2,132,-141),(242,108,4,130,-134),
  (260,104,6,131,-122),(273,98.5,8,133,-112),(285,91.2,10,134,-100),
- (296,85.45,13,135,-90),(306,81.7,15,135.6,-80),(314,77.77,17.8,136,-71),
- (320,74.4,20.8,134.1,-63),(326,70.15,24.3,132.1,-55),
+ (296,85.45,13,135,-90),(306,81.35,15,135.6,-80),(314,77.35,17.8,136,-71),
+ (320,73.45,20.8,134.1,-63),(326,69.45,24.3,132.1,-55),
  (332,65,29.8,129.98,-44),(337,59.99,35.8,125.96,-34.6),
  (342,54.28,42.8,122.03,-23.2),(346,49.23,50.2,120.01,-11.94),
  (350,43.8,58.8,119.1,.6),(356,35.26,71.1,119.26,20.2),
@@ -145,7 +145,7 @@ def make_face(state=''):
                     xc,yc=54-39*cos(t),240-30*sin(t)
                     at=state_of(state,side)
                     corner=eyelid(0 if u<.5 else 1,True,at)[1]
-                    lift=4.28 if closed(at) and at!='blink' else (-2.94 if u<.5 else -2.25) if at=='blink' else 0
+                    lift=4.28 if closed(at) and at!='blink' else (-3.34 if u<.5 else -2.38) if at=='blink' else 0
                     yc+=(corner-240+lift)*cos(t)**4
                 else:
                     x1,y1=lip(u,top,state)
@@ -161,6 +161,8 @@ def make_face(state=''):
                 z=surf(x,y)
                 if eye:
                     dz=[0,0,0,0,0,-.1,.2,.65,1.2,1.38,.95,-.42,-2.8][l]
+                    # The rolled rim gets thinner as it enters either canthus.
+                    dz*=1.-.64*smooth((abs(x-51)-4.)/19)
                     ao=[1,1,1,1,.99,.98,.98,.99,1,1,.99,.89,.80][l]
                 else:
                     depth=smooth((b0-a0-1)/10.)
@@ -200,12 +202,16 @@ def stroke(name,mat,s,fn,n=24,k=6,depth=.35,**kw):
     for i in range(n+1):
         u=i/n
         x,y,dx,dy,z=fn(u)
+        seat=1.
+        if mat=='Lash' or name.startswith(('Lower.','Lower lash.','Tear film.')):
+            seat=1.-.66*smooth((abs(x-51)-4.)/19.)
+            z*=seat
         row=[]
         for j in range(k):
             a,b=unitcircle(j,k)
             xx=x-.5*a*dx
             yy=y-.5*a*dy
-            h=surf(xx,yy)+z+depth*b*min(1.,math.hypot(dx,dy)*.85)
+            h=surf(xx,yy)+z+depth*sqrt(seat)*b*min(1.,math.hypot(dx,dy)*.85)
             row.append(m.v((xx*s,yy,h),(u,j/k)))
         if i:m.span(row,prev)
         else:m.cap(row,(x*s,y,surf(x,y)+z),(0,.5),True)
@@ -213,7 +219,27 @@ def stroke(name,mat,s,fn,n=24,k=6,depth=.35,**kw):
     m.cap(row,(x*s,y,surf(x,y)+z),(1,.5))
     return m
 
+GAZE_RANGE=1.5/S
+EYE_DEPTH=31.5
+PIVOT_X=53.1
+PUPIL_X=PIVOT_X*GAZE_RANGE/(GAZE_RANGE+EYE_DEPTH)
+PUPIL_Y=242.18
+
+def orbital_plane(m):
+    # Flatten the eye surface locally. The lid, linework and iris share a depth
+    # field to keep the opening continuous in profile and while blinking.
+    x,y,z=m.p.T
+    if y.min()>270 or y.max()<214:return
+    def ramp(t):
+        t=np.clip(t,0.,1.)
+        return t*t*(3.-2.*t)
+    r=np.abs(x)
+    k=ramp((r-18)/18)*ramp((90-r)/21)*ramp((y-220)/11)*ramp((271-y)/15)*ramp((z-59)/27)
+    z+=k*(.155*(r-PUPIL_X)-.88*(1-np.exp(-((y-PUPIL_Y)/13.)**2)))
+
 def eyes(state=''):
+    def inset(x):
+        return 1.-.68*smooth((abs(x-51.)-3.)/20)
     for s,side in [(-1,'R'),(1,'L')]:
         e=state_of(state,s)
         shut=closed(e)
@@ -224,16 +250,17 @@ def eyes(state=''):
             row=[]
             for j in range(16):
                 y=213+53*j/15
-                row.append(m.v((x*s,y,surf(x,y)-2.65-(.55 if shut else 0)),((x-19)/74,(y-218)/45)))
+                row.append(m.v((x*s,y,surf(x,y)-4.42*inset(x)-(.55 if shut else 0)),((x-19)/74,(y-218)/45)))
             if i:m.span(row,prev,False)
             prev=row
         gazeX={'lookLeft':6.84,'lookRight':-6.84}.get(e,0.)
         gazeY={'lookUp':-5.82,'lookDown':4.3,'angry':2.45,'worried':1.65,'surprised':.74,'relaxed':2.1}.get(e,0.)
         scale={'surprised':.947,'scream':.85,'notice':.978}.get(e,1.)
-        def disk(name,mat,dx,dy,rx,ry,dep,n,k,indent):
+        def disk(name,mat,dx,dy,rx,ry,dep,n,k,indent,shear=0.):
             m=Mesh(name+'.'+side,mat,flip=s<0,line=.12)
-            cx=53.1+s*(dx*scale+gazeX)
-            cy=242.2+dy*scale+gazeY
+            # Sight rays from the two optical centres meet 1.5 m forward.
+            cx=PUPIL_X+s*(dx*scale+gazeX)
+            cy=PUPIL_Y+dy*scale+gazeY
             if shut:dep-=1.23
             for i in range(k,0,-1):
                 v=i/k
@@ -241,22 +268,23 @@ def eyes(state=''):
                 for j in range(n):
                     a,b=unitcircle(j,n)
                     x=cx+rx*a*v*scale
-                    y=cy+ry*b*v*scale
-                    z=surf(x,y)+dep+indent*v*v
+                    y=cy+(ry*b+shear*a*s)*v*scale
+                    z=surf(x,y)+inset(x)*(dep+indent*v*v)
                     row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
                 if i<k:m.span(prev,row)
                 prev=row
-            m.cap(prev,(s*cx,cy,surf(cx,cy)+dep),flip=True)
-        disk('Iris','Iris',0,0,15.82,18.65,-1.82,36,8,1.07)
-        disk('Dew','EyeShine',-6.2,-5.5,2.55,2.43,-.44,16,2,0)
-        disk('Spark','EyeShine',8.9,4.85,1.47,.68,-.39,12,2,0)
+            m.cap(prev,(s*cx,cy,surf(cx,cy)+inset(cx)*dep),flip=True)
+        disk('Iris','Iris',0,0,16.77,20.91 if SOFT else 20.2,-3.41,36,8,1.25)
+        disk('Dew','EyeShine',-7.13,-6.16,4.66,3.46,-1.59,20,2,0,-.66)
+        disk('Spark','EyeShine',11.71,5.49,2.59,.89,-1.43,12,2,0,.34)
 
         def upper(u):
             x,y=eyelid(u,True,e)
-            w=.081+6.7*(sin(pi*u*.805)**.78)
+            w=.075+6.74*(sin(pi*u*.672)**.83)*(.72+.28*smooth((u-.4)/.377))
+            w+=.74*sin(pi*sat(u/.82))**2
             w*=1-(.936*smooth((u-.845)/.155) if shut else .48*smooth((u-.86)/.14))
             if shut:w*=.86
-            return x,y-(.16 if shut else .207)*w,-.27*min(w,4.)*(1-u),w,2.24
+            return x,y-(.16 if shut else .221)*w,-.27*min(w,4.)*(1-u),w,2.24
         stroke('Upper.'+side,'Lash',s,upper,34,8,.88,line=.32)
         def lower(u):
             x,y=eyelid(u,False,e)
@@ -269,9 +297,9 @@ def eyes(state=''):
             a,b,dx,dy=rake(v)
             offset=mix(y-eyelid(u,False)[1],eyelid(.758,True,e)[1]-eyelid(.758,True)[1],smooth((v-.45)/.55))
             return a,b+offset,dx,dy,2.18
-        rake=Curve([(0,71.75,252.55,.07,.05),(.32,77.8,248.65,1.,.65),
-                    (.6,83.1,243.2,3.1,2.29),(.82,86.5,236.77,5.26,2.45),
-                    (.94,89.,234.42,6.92,1.43),(1.,90.6,233.,7.45,.32)])
+        rake=Curve([(0,71.75,252.05,.07,.05),(.32,77.8,248.57,.98,.57),
+                    (.6,82.7,243.42,2.81,2.23),(.82,86.5,237.23,4.66,2.4),
+                    (.94,88.45,235.48,5.8,1.42),(1.,89.6,234.16,6.35,.35)])
         stroke('Lower edge.'+side,'Lash',s,corner,12,4,.27,line=.16)
         def fold(u):
             x=27+58*u
@@ -294,9 +322,9 @@ def eyes(state=''):
             stroke('Brow stroke.%s.%d'%(side,j),'Brow',s,arc,8,4,.1,line=.12)
         # Duration-independent control points measured from the upper lid.
         for j,(root,length,rise,width,bend) in enumerate([
-              (.758,27.8,.42,6.57,2.65),(.862,16.,-4.51,4.02,2.6),
-              (.81,12.,-8.1,2.45,2.43),(.678,8.1,-8.3,1.68,1.65),
-              (.542,7.,-6.9,1.16,1.39),(.285,4.4,-4.6,.79,.99),(.909,10.,-.8,1.09,1.67)]):
+              (.758,23.48,1.26,6.39,2.32),(.862,14.1,-3.09,3.67,2.08),
+              (.81,10.16,-6.74,2.25,2.13),(.678,7.0,-7.8,1.65,1.56),
+              (.542,5.64,-6.99,1.12,1.39),(.285,4.4,-4.37,.79,.99),(.909,9.4,-.81,1.08,1.45)]):
             def flick(u):
                 x,y,_,w,z=upper(root)
                 if shut:
@@ -408,6 +436,7 @@ def frame(state=''):
     mouth(skin,state)
     for m in PARTS[start:]:
         m.to_numpy()
+        orbital_plane(m)
         if m.name in ('Face','Mouth','Tongue','Neck'):chin_variant(m)
         articulate(m,state)
     return PARTS[start:]

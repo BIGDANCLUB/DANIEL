@@ -92,6 +92,27 @@ def inside(skin):
         assert np.allclose(lip,pouch[:len(lip)])
     return worst
 
+def section(m,x):
+    """Minimum and maximum y of the stroke at a given frontal x coordinate."""
+    edges=np.array([e for f in m.f for e in zip(f,f[1:]+f[:1])])
+    a,b=m.p[edges].transpose(1,0,2)
+    active=((a[:,0]-x)*(b[:,0]-x)<=0.)&(a[:,0]!=b[:,0])
+    a,b=a[active],b[active]
+    y=a[:,1]+(x-a[:,0])*(b[:,1]-a[:,1])/(b[:,0]-a[:,0])
+    return float(y.min()),float(y.max())
+
+def eye_clearance():
+    parts={m.name:m for m in PARTS}
+    hi=section(parts['Upper.L'],face.PUPIL_X)
+    lo=section(parts['Lower.L'],face.PUPIL_X)
+    height=lo[0]-hi[1]
+    width=np.ptp(parts['Iris.L'].p[:,0])
+    shine=np.ptp(parts['Dew.L'].p[:,0])
+    assert .273<shine/width<.282
+    assert (25.<height<26.) if SOFT else (23.5<height<24.5)
+    return dict(opening_at_pupil_px=round(height,3),iris_width_px=round(float(width),3),
+                primary_highlight_fraction=round(float(shine/width),3))
+
 def verify():
     reset()
     skin=face.sculpt()
@@ -113,9 +134,9 @@ def verify():
     print(len(trials),'poses. Oral clearance',round(worst,4),'px. Forehead range',min(offsets),max(offsets),'mm')
     assert 3<=min(offsets) and max(offsets)<=12
     assert worst>=0
-    record=dict(poses=len(trials),loops_per_aperture=13,oral_minimum_px=round(worst,3),
+    record=dict(poses=len(trials),loops_per_aperture=13,oral_minimum_px=round(worst,3),eye=eye_clearance(),
                 fringe_depth_mm=[round(min(offsets),3),round(max(offsets),3)],
                 centre_gap_px={k:round(float(np.ptp(p[np.asarray(skin.topology['mouth',1][11])[[19,57]],1])),3)
                                 for k,p in skin.shapes.items() if k in face.MOUTH})
-    (OUT/'deformation.json').write_text(json.dumps(record,indent=2)+'\n')
+    report('deformation').write_text(json.dumps(record,indent=2)+'\n')
 if __name__=='__main__':verify()

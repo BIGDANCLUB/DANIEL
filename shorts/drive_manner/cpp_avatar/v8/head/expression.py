@@ -44,8 +44,10 @@ def lip(u,top,state=''):
     return w*t,ypos+bow
 
 # All lashes use the same lid interpolant as the edge of the skin.
-rim=Curve([(0,244.8,244.8),(.055,242,249),(.18,237.1,252.6),(.34,233.4,254.1),
-           (.54,231.45,254.45),(.68,231.35,253.7),(.80,232.15,251),(.928,234.3,243.1),(1,235.85,235.85)])
+rim=Curve([(0,244.8,244.8),(.055,240.94,248.65),(.18,234.55,252.17),
+           (.32,230.86,254.52),(.445,229.52,255.31),(.54,229.74,255.23),
+           (.68,230.61,253.68),(.80,232.74,250.23),(.928,235.54,243.24),
+           (1,235.85+.0005/S,235.85+.0005/S)])
 def state_of(state,s):
     if state in ('blinkLeft','blinkRight'):
         return 'blink' if (s==1)==(state=='blinkLeft') else ''
@@ -60,10 +62,13 @@ def eyelid(u,top,state='',s=1):
     wave=sin(pi*u)
     if closed(state):
         if state=='blink':
-            y=247.1-3.9*u+6.75*wave
+            y=247.1-3.48*u+7.15*wave
         else:
             y=245.5+1.0*u-9.5*wave
         return x,y+(-.046 if top else .046)*h
+    if SOFT:
+        a-=1.17*h
+        b+=.34*h
     if state=='relaxed':
         a+=2.9+10.6*wave
         b+=2.9-1.25*wave
@@ -81,8 +86,9 @@ def eyelid(u,top,state='',s=1):
         a+=slope+3.65*h*v
         b+=slope-.48*h
     elif state=='angry':
-        a+=8.4*(1-u)+3.68*h
-        b+=8.4*(1-u)-5.15*h
+        t=h*smooth((1.-u)/.16)*smooth(u/.15)
+        a+=8.4*(1-u)+3.68*t
+        b+=8.4*(1-u)-5.15*t
     return x,a if top else b
 
 # Inner, centre, outer offsets from the reference brow arc.

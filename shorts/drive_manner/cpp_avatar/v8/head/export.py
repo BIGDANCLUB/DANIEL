@@ -62,7 +62,7 @@ def count():
         total[m.mat].update(parts=1,quads=len(m.f)-t,triangles=t,triangulated=len(m.f)*2-t)
     val=sum(total.values(),collections.Counter())
     info=dict(total=val,materials=total)
-    (OUT/'counts.json').write_text(json.dumps(info,indent=2)+'\n')
+    report('counts').write_text(json.dumps(info,indent=2)+'\n')
     print(info['total'])
     return info
 def normals(p,tri):
@@ -189,9 +189,9 @@ def glb(images,preview=False):
     d['buffers']=[dict(byteLength=len(data))]
     js=json.dumps(d,separators=(',',':'),allow_nan=False).encode()
     js+=b' '*(-len(js)%4)
-    dest=OUT/'.preview.glb' if preview else HERE/'head.glb'
-    tmp=HERE/'.head.glb'
+    dest=OUT/'.preview.glb' if preview else MODEL.with_suffix('.glb')
+    tmp=HERE/('.'+MODEL.name+'.glb')
     tmp.write_bytes(struct.pack('<4s4I4s',b'glTF',2,28+len(js)+len(data),len(js),0x4e4f534a,js[:4])+js[4:]+struct.pack('<I4s',len(data),b'BIN\x00')+data)
     tmp.replace(dest)
-    (OUT/('.preview.json' if preview else '.edges.json')).write_text(json.dumps(lines,separators=(',',':')))
+    (OUT/'.preview.json' if preview else report('.edges')).write_text(json.dumps(lines,separators=(',',':')))
     print('GLB %.2f MB'%(dest.stat().st_size/1e6))

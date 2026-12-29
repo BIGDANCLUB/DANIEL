@@ -18,7 +18,7 @@ assert set(EXPRS[1:])==set(KEYS)
 
 def shots(**args):
     # Let an already-running render finish on this shared four-core machine.
-    while subprocess.run(['pgrep','-x','chrome|chromium|blender'],stdout=subprocess.DEVNULL).returncode==0:
+    while subprocess.run(['pgrep','-x','chrome|chromium|blender|headless_shell|chrome-headless'],stdout=subprocess.DEVNULL).returncode==0:
         time.sleep(1)
     subprocess.run(['timeout','55s','node','probe.cjs',json.dumps(args)],cwd=HERE,check=True)
 def cards(file,labels,prefix,cols,width,height,title,subtitle):
@@ -50,15 +50,15 @@ def cards(file,labels,prefix,cols,width,height,title,subtitle):
         draw.text((x+width-12,y+height+11),f'{i+1:02d}',font=small,anchor='ra',fill='#79809c')
         source.unlink()
     img.save(OUT/file,quality=96,subsampling=0)
-def expressions():
+def expressions(variant='a'):
     for idx in range(0,len(EXPRS),14):
         views={name:dict(face={name:1}) for name in EXPRS[idx:idx+14]}
-        shots(views=views,size=568,at=246,range=340,dest='.exp_',shadow=False)
-    cards('expressions.jpg',[(k,k) for k in EXPRS],'.exp_',4,388,334,
-          'Facial expressions','Neutral and 27 targets     /     100% weight     /     Same camera and light')
+        shots(views=views,size=568,at=246,range=340,dest='.exp_',shadow=False,variant=variant)
+    cards('expressions_b.jpg' if variant=='b' else 'expressions.jpg',[(k,k) for k in EXPRS],'.exp_',4,388,334,
+          'Facial expressions     /     '+variant.upper(),'Neutral and 27 targets     /     100% weight     /     Same camera and light')
 def images(part):
     if part=='color':
-        shots(views=VIEWS,size=1152,ss=1.5,body=(HERE/'../body/body.glb').exists())
+        shots(views=VIEWS,size=1152,ss=1.5,body=(HERE/'../body/body.glb').exists(),shadow='vsm')
         comparison()
     if part=='wire':
         shots(views=VIEWS,size=1380,wire=True)
@@ -70,6 +70,7 @@ def images(part):
               size=925,body=True)
         shots(views={'tip':dict(angle=180,range=1030,at=493),'profile':dict(angle=90,range=1030,at=493)},size=1240,wire=True)
     if part=='expressions':expressions()
+    if part=='expressions_b':expressions('b')
     if part=='poses':
         shots(views=POSE,size=788,body=True,dest='.pose_')
         cards('motion.jpg',list(zip(POSE,['Head turn','Nod','Hair swing','Tilt and smile'])),'.pose_',2,656,656,

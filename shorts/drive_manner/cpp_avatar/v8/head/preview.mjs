@@ -1,20 +1,23 @@
 import * as T from 'three'
 import {load,stage,finish} from '../look/studio.mjs'
 
-export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', wireOnly='', look=true, preview=false}) {
+export async function run({views = {front:0,34:34,side:90,back:180}, size=760, ss=1, body=false, glow=.065, shadow=true, wire=false, at=209, range=432, dest='', hide='', wireOnly='', look=true, preview=false, variant='a'}) {
  const r = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
  r.setSize(size*ss,size*ss)
  r.shadowMap.enabled = shadow && !wire
- r.shadowMap.type=T.PCFShadowMap
+ r.shadowMap.type=shadow==='vsm'?T.VSMShadowMap:T.PCFShadowMap
  const scene=new T.Scene()
  const {key}=stage(scene,['#fcfafd','#e3e6f4'])
+ if(shadow!=='vsm') {
  key.shadow.mapSize.set(1536,1536)
  key.target.position.set(0,1.5,0)
  Object.assign(key.shadow.camera,{left:-.28,right:.28,top:.28,bottom:-.33})
  key.shadow.camera.updateProjectionMatrix()
  key.shadow.normalBias=.0012
  key.shadow.bias=-.00007
- const {S,info} = await load(r,'/cpp_avatar/v8/head/'+(preview?'out/.preview.glb':'head.glb'),look&&!wire)
+ }
+ const suffix=variant==='b'?'_b':''
+ const {S,info} = await load(r,'/cpp_avatar/v8/head/'+(preview?'out/.preview.glb':'head'+suffix+'.glb'),look&&!wire)
  if(info.miss?.length)console.log('missing',JSON.stringify(info.miss))
  scene.add(S)
  const sources=[S]
@@ -25,7 +28,7 @@ export async function run({views = {front:0,34:34,side:90,back:180}, size=760, s
  if(hide)S.traverse(o=>{if(o.isMesh&&new RegExp(hide).test(o.name))o.visible=false})
  const deformedLines=[]
  if(wire) {
-  const edges=await (await fetch('/cpp_avatar/v8/head/out/'+(preview?'.preview.json':'.edges.json'))).json(), parts=[]
+  const edges=await (await fetch('/cpp_avatar/v8/head/out/'+(preview?'.preview.json':'.edges'+suffix+'.json'))).json(), parts=[]
   S.traverse(o=>{if(o.isMesh)parts.push(o)})
   for(const o of parts){
    o.material=new T.MeshStandardMaterial({color:0xeaf0ff,roughness:.96,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1.1,polygonOffsetUnits:1.1})

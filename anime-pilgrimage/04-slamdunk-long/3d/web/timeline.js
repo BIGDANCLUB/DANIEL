@@ -145,7 +145,7 @@ export function buildTimeline({ regions, heightIn, only }) {
     { id: 'cover', src: '/private/cover.jpg', label: '', a: S('i5', .3), b: E('i6', .1), x: 110, y: 230, w: 400, h: 596, tilt: -2 },
     { id: 'station', src: '/private/station.jpg', label: 'Today', a: S('b2', 3.8), b: E('b3'), x: 1190, y: 420, w: 640, h: 480, tilt: 1.5 },
     { id: 'arena', src: '/private/arena.jpg', label: 'Manga', a: S('e4', .1), b: E('e4', -1.6), x: 1150, y: 450, w: 700, h: 465, tilt: -1.5 },
-    { id: 'hiratsuka_photo', src: '/private/hiratsuka_photo.jpg', label: 'Today', a: S('g3', 5.6), b: E('g3', .1), x: 1240, y: 90, w: 600, h: 450, tilt: 1.5 },
+    { id: 'hiratsuka_photo', src: '/private/hiratsuka_photo.jpg', label: 'Today', a: S('g3', 5.6), b: E('g3', .1), x: 1250, y: 400, w: 590, h: 443, tilt: 1.5 },
     { id: 'beach', src: '/private/beach.jpg', label: 'Manga', a: S('p3', .1), b: E('p3', -.4), x: 1130, y: 480, w: 720, h: 424, tilt: 1.5 },
     { id: 'highfive', src: '/private/highfive.jpg', label: '', a: S('q4', 2.4), b: E('q4', .1), x: 1150, y: 430, w: 690, h: 496, tilt: -2 },
   ];

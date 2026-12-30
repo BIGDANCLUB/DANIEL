@@ -33,3 +33,7 @@
 
 ## ★ 今の決定版（ユーザー「一旦良い。作り直して」・2026-12-30）
 - 髪（前髪のメリハリ・なめらかな横髪）、体にそうシートベルトの版。out/minase_v8.vrm＝控え minase_v8_approved.vrm（sha256 先頭 bc1604ae9c5f2a09）。19話の声（感情を大きく）も「一旦良い」。
+
+## 前髪のベジェ曲線版（試し版・2026-12-31。まだ決まっていない）
+ユーザーの参考動画「AI に3Dキャラの髪を直してもらった記録」の方法。`merge/bezier.py`：毛束1本＝4つの点の曲線、断面は三日月、毛先は1点。19本。直したい束の数字だけ変える。
+作り方：`cd merge && python3 assemble.py ../../out/minase_v8z.vrm ../head/head_b.glb --bezier`。決定版（minase_v8.vrm）は、そのまま。見くらべ：review/bezier_bangs.jpg

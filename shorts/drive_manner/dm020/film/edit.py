@@ -15,28 +15,28 @@ CUES = """
 3|あのそろそろおかえりお|お帰り||tBack:44 tMid:56|0
 4|いまいいとこなんだけど|いいとこ||kMid:42 kClose:58|0
 5|もうげんかいです|限界||tMid:32 tClose:40 roomIn:28|0
-6|ちゅうしゃじょうのきららさまあ|キララさま||roomMid:34 horn:20 hornLot:26 kMid:20|-0.85
+6|ちゅうしゃじょうのきららさま|キララさま||roomMid:34 horn:20 hornLot:26 kMid:20|-0.85
 7|はああたし|あたし||kClose:1|0
-8|せなかにねふだがついてますう|値札||roomClose:38 tagBack:24 tag:38|0
-9|きゅきゅうひゃくはちじゅうえん|980円||aFace:56 pals:44|0
-10|ちちがうのこれわ|違う||kMid:55 kClose:45|0
+8|せなかにねふだがついてます|値札||roomClose:38 tagBack:24 tag:38|0
+9|えきゅうひゃくはちじゅうえん|980円||aFace:56 pals:44|0
+10|ちがうのこれわ|違う||kMid:55 kClose:45|0
 11|だいえっとちゅうのどおなつごこめです|5個目||roomMic:27 kEat:28 pals:18 boxTop:27|0
 12|かぞえてたの|数えてた||kClose:1|0
-13|ごきんじょにもきこえておりますう|ご近所||roomClose:22 horn:16 town:26 houses:36|0
-14|もうやめてえ|やめて||kClose:55 kMid:45|0
+13|ごきんじょにもきこえております|ご近所||roomClose:22 horn:16 town:26 houses:36|0
+14|もうやめて|やめて||kClose:55 kMid:45|0
 15|えんちょうのしじですおかえりください|お帰り||tPoint:54 tClose:46|0
 16|やだまだしゃべるの|しゃべる||kClose:42 kMid:58|0
 17|いすわるとふたいきょざいになりえますよ|不退去罪||face3:28 pClose:44 kMid:28|0
-18|はっふふたいきょざい|不退去罪||kPale:64 fall:36|0
-19|かえるかえるからあ|帰る||kWin19:44 leave:56|0
-20|やったああいたあ|空いた||mFront:48 enter:52|0
+18|えふたいきょざい|不退去罪||kPale:64 fall:36|0
+19|かえるかえるから|帰る||kWin19:44 leave:56|0
+20|やったあいた|空いた||mFront:48 enter:52|0
 21|もしもしねえきいてよお|聞いてよ||drive:44 kDrive:56|0
 22|またあなたですか|また||stop:45 pWin:55|0
 23|いまいいとこなんだけど|いいとこ||kCall:1|0
 24|ここわえんじゃなくてどうろです|道路||pWin:30 pWinC:46 kCall:24|0
 25|いいちまんはっせんえん|1万8千円||ticket:40 kShock:60|0
 26|ただいまはんそくきんいちまんはっせんえんです|1万8千円||roomMid:36 horn:18 roomClose:27 kShock:19|0
-27|もうほうそうしないでえ|放送しない||sky:38 end:62|0
+27|もうほうそうしないで|放送しない||sky:38 end:62|0
 """.strip().splitlines()
 kana = dict(
     zip(
@@ -67,8 +67,8 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"13": "ご近所にも、", "11": "ドーナツ、", "17": "居座ると、", "26": "反則金、"}
-GAP = .08; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+SPLIT = {"22": "また、", "13": "ご近所にも、", "11": "ドーナツ、", "17": "居座ると、", "26": "反則金、"}
+GAP = .10; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "札なし":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)

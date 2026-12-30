@@ -3,36 +3,36 @@
   "n": "1",
   "who": "kirara",
   "file": "lines/01_kirara.wav",
-  "text": "見てこれ、ブランドの服なの〜！",
+  "text": "見てこれ、ブランドの服なの！",
   "start": 0.05,
-  "end": 1.93,
+  "end": 2.23,
   "trim10ms": [
    0,
-   188
+   218
   ]
  },
  {
   "n": "2",
   "who": "mama",
   "file": "lines/02_mama.wav",
-  "text": "また、停められない…！",
-  "start": 2.01,
-  "end": 3.9,
+  "text": "また、停められない…。",
+  "start": 2.33,
+  "end": 4.34,
   "trim10ms": [
    0,
-   189
+   201
   ]
  },
  {
   "n": "3",
   "who": "teacher",
   "file": "lines/03_teacher.wav",
-  "text": "あの、そろそろ、お帰りを…",
-  "start": 3.98,
-  "end": 6.31,
+  "text": "あの、そろそろお帰りを…。",
+  "start": 4.44,
+  "end": 6.88,
   "trim10ms": [
    0,
-   233
+   244
   ]
  },
  {
@@ -40,35 +40,35 @@
   "who": "kirara",
   "file": "lines/04_kirara.wav",
   "text": "今、いいとこなんだけど！",
-  "start": 6.39,
-  "end": 7.96,
+  "start": 6.98,
+  "end": 8.62,
   "trim10ms": [
    0,
-   157
+   164
   ]
  },
  {
   "n": "5",
   "who": "teacher",
   "file": "lines/05_teacher.wav",
-  "text": "…もう、限界ですっ！",
-  "start": 8.04,
-  "end": 9.91,
+  "text": "もう、限界です！",
+  "start": 8.72,
+  "end": 10.42,
   "trim10ms": [
    0,
-   187
+   170
   ]
  },
  {
   "n": "6",
   "who": "hoso",
   "file": "lines/06_hoso.wav",
-  "text": "駐車場の、キララさま〜。",
-  "start": 10.76,
-  "end": 12.7,
+  "text": "駐車場の、キララさま。",
+  "start": 11.27,
+  "end": 13.1,
   "trim10ms": [
    0,
-   194
+   183
   ]
  },
  {
@@ -76,59 +76,59 @@
   "who": "kirara",
   "file": "lines/07_kirara.wav",
   "text": "は？あたし！？",
-  "start": 12.78,
-  "end": 14.04,
+  "start": 13.2,
+  "end": 14.24,
   "trim10ms": [
    0,
-   126
+   104
   ]
  },
  {
   "n": "8",
   "who": "hoso",
   "file": "lines/08_hoso.wav",
-  "text": "背中に、値札が、ついてます〜。",
-  "start": 14.12,
-  "end": 16.45,
+  "text": "背中に、値札がついてます。",
+  "start": 14.34,
+  "end": 16.2,
   "trim10ms": [
    0,
-   233
+   186
   ]
  },
  {
   "n": "9",
   "who": "friend",
   "file": "lines/09_friend.wav",
-  "text": "きゅ、980円！？",
-  "start": 16.53,
-  "end": 18.81,
+  "text": "え、980円！？",
+  "start": 16.3,
+  "end": 18.0,
   "trim10ms": [
    0,
-   228
+   170
   ]
  },
  {
   "n": "10",
   "who": "kirara",
   "file": "lines/10_kirara.wav",
-  "text": "ち、違うの、これは！",
-  "start": 18.89,
-  "end": 20.61,
+  "text": "違うの、これは！",
+  "start": 18.1,
+  "end": 19.31,
   "trim10ms": [
    0,
-   172
+   121
   ]
  },
  {
   "n": "11",
   "who": "hoso",
   "file": "lines/11_hoso.wav",
-  "text": "ダイエット中の、ドーナツ、5個目です〜。",
-  "start": 20.69,
-  "end": 24.61,
+  "text": "ダイエット中のドーナツ、5個目です。",
+  "start": 19.41,
+  "end": 22.19,
   "trim10ms": [
    0,
-   392
+   278
   ]
  },
  {
@@ -136,35 +136,35 @@
   "who": "kirara",
   "file": "lines/12_kirara.wav",
   "text": "数えてたの！？",
-  "start": 24.69,
-  "end": 25.83,
+  "start": 22.29,
+  "end": 23.33,
   "trim10ms": [
    0,
-   114
+   104
   ]
  },
  {
   "n": "13",
   "who": "hoso",
   "file": "lines/13_hoso.wav",
-  "text": "ご近所にも、聞こえております〜。",
-  "start": 25.91,
-  "end": 28.63,
+  "text": "ご近所にも、聞こえております。",
+  "start": 23.43,
+  "end": 25.22,
   "trim10ms": [
    0,
-   272
+   179
   ]
  },
  {
   "n": "14",
   "who": "kirara",
   "file": "lines/14_kirara.wav",
-  "text": "もう、やめてぇ〜！",
-  "start": 28.71,
-  "end": 30.44,
+  "text": "もう、やめて！",
+  "start": 25.32,
+  "end": 27.14,
   "trim10ms": [
    0,
-   173
+   182
   ]
  },
  {
@@ -172,11 +172,11 @@
   "who": "teacher",
   "file": "lines/15_teacher.wav",
   "text": "園長の指示です！お帰りください！",
-  "start": 30.52,
-  "end": 32.4,
+  "start": 27.24,
+  "end": 29.16,
   "trim10ms": [
    0,
-   188
+   192
   ]
  },
  {
@@ -184,11 +184,11 @@
   "who": "kirara",
   "file": "lines/16_kirara.wav",
   "text": "やだ！まだ、しゃべるの！",
-  "start": 32.48,
-  "end": 34.27,
+  "start": 29.26,
+  "end": 31.14,
   "trim10ms": [
    0,
-   179
+   188
   ]
  },
  {
@@ -196,32 +196,32 @@
   "who": "police",
   "file": "lines/17_police.wav",
   "text": "居座ると、不退去罪になり得ますよ。",
-  "start": 34.35,
-  "end": 36.99,
+  "start": 31.24,
+  "end": 34.02,
   "trim10ms": [
    0,
-   264
+   278
   ]
  },
  {
   "n": "18",
   "who": "kirara",
   "file": "lines/18_kirara.wav",
-  "text": "はっ！？ふ、不退去罪！？",
-  "start": 37.07,
-  "end": 38.61,
+  "text": "え、不退去罪！？",
+  "start": 34.12,
+  "end": 35.13,
   "trim10ms": [
    0,
-   154
+   101
   ]
  },
  {
   "n": "19",
   "who": "kirara",
   "file": "lines/19_kirara.wav",
-  "text": "帰る！帰るからぁ！",
-  "start": 38.69,
-  "end": 40.04,
+  "text": "帰る！帰るから！",
+  "start": 35.23,
+  "end": 36.58,
   "trim10ms": [
    0,
    135
@@ -231,24 +231,24 @@
   "n": "20",
   "who": "mama",
   "file": "lines/20_mama.wav",
-  "text": "やったぁ、空いたぁ！",
-  "start": 40.12,
-  "end": 41.59,
+  "text": "やった、空いた！",
+  "start": 36.68,
+  "end": 37.78,
   "trim10ms": [
    0,
-   147
+   110
   ]
  },
  {
   "n": "21",
   "who": "kirara",
   "file": "lines/21_kirara.wav",
-  "text": "もしもし！？ねぇ、聞いてよ〜！",
-  "start": 41.67,
-  "end": 43.67,
+  "text": "もしもし！？ねえ、聞いてよ！",
+  "start": 37.88,
+  "end": 40.0,
   "trim10ms": [
    0,
-   200
+   212
   ]
  },
  {
@@ -256,11 +256,11 @@
   "who": "police",
   "file": "lines/22_police.wav",
   "text": "また、あなたですか。",
-  "start": 43.75,
-  "end": 46.22,
+  "start": 40.1,
+  "end": 43.06,
   "trim10ms": [
    0,
-   247
+   296
   ]
  },
  {
@@ -268,11 +268,11 @@
   "who": "kirara",
   "file": "lines/23_kirara.wav",
   "text": "今、いいとこなんだけど！",
-  "start": 46.3,
-  "end": 47.83,
+  "start": 43.16,
+  "end": 44.54,
   "trim10ms": [
    0,
-   153
+   138
   ]
  },
  {
@@ -280,11 +280,11 @@
   "who": "police",
   "file": "lines/24_police.wav",
   "text": "ここは、園じゃなくて、道路です。",
-  "start": 47.91,
-  "end": 50.19,
+  "start": 44.64,
+  "end": 47.09,
   "trim10ms": [
    0,
-   228
+   245
   ]
  },
  {
@@ -292,35 +292,35 @@
   "who": "kirara",
   "file": "lines/25_kirara.wav",
   "text": "い、1万8千円！？",
-  "start": 50.27,
-  "end": 52.08,
+  "start": 47.19,
+  "end": 49.12,
   "trim10ms": [
    0,
-   181
+   193
   ]
  },
  {
   "n": "26",
   "who": "hoso",
   "file": "lines/26_hoso.wav",
-  "text": "ただいま、反則金、1万8千円です〜。",
-  "start": 52.16,
-  "end": 55.15,
+  "text": "ただいま、反則金、1万8千円です。",
+  "start": 49.22,
+  "end": 52.31,
   "trim10ms": [
    0,
-   299
+   309
   ]
  },
  {
   "n": "27",
   "who": "kirara",
   "file": "lines/27_kirara.wav",
-  "text": "もう、放送しないでぇ〜！",
-  "start": 55.23,
-  "end": 57.58,
+  "text": "もう、放送しないで！",
+  "start": 52.41,
+  "end": 53.77,
   "trim10ms": [
    0,
-   235
+   136
   ]
  }
 ]

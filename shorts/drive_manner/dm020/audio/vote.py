@@ -11,7 +11,7 @@ def g(f):
     try: d=json.loads(o[o.index('{'):o.rindex('}')+1]); return f,[float(d[k]) for k in('acc','nat','emo')]
     except Exception: return f,None
 F=sys.argv[1:]; O={f:[] for f in F}
-with TP(30) as e:
+with TP(24) as e:
     for f,d in e.map(g,F*3):
         if d: O[f].append(d)
 for f in F: a=O[f]; print(f.split('/')[-1][:-4],[round(sum(x[i] for x in a)/len(a),1) for i in range(3)] if a else '×',round(len(tight(load(f)))/R,2))

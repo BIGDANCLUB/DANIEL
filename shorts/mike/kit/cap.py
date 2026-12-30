@@ -21,6 +21,7 @@ class C:
     title, opening = ("", ""), ()
     numbers = {}
     shift = {}  # sideways nudge of a tag, for a shot whose head sits under it
+    two = False  # two-line captions: one even size, held longer, readable on any picture (RUN-007 v2 on)
     stamps = ()  # (time, y as a share of the height): big cross over the picture for half a second
     extra = staticmethod(lambda n, t, u, pen: None)
     grade = staticmethod(lambda a, n, t, u: a)
@@ -32,6 +33,7 @@ def setup(**k):
     if isinstance(C.phrases, str):
         C.phrases = C.phrases.strip().splitlines()
     C.caps = groups()
+    C.blocks = blocks() if C.two else []
 
 
 def groups():
@@ -48,6 +50,74 @@ def groups():
             j += len(a)
         assert j == len(row)
     return out
+
+
+BIG, SMALL, GAP2 = 122, 92, 1.06  # caption size, the size it should not go under, line pitch
+SOFT_R = "#FF6257"  # a lighter red: the caption red sinks into red cars and brick
+
+
+def wrapped(parts):
+    """Best one- or two-line setting of [(text, colour)...]: (size, [[(word, colour)...], ...])."""
+    ws = [(w, c) for s, c in parts for w in s.split()]
+    wide = lambda a: font(BIG).getlength(" ".join(w for w, _ in a).replace("'", "’"))
+    size = lambda rows: min(BIG, BIG * (WIDE - 26) / max(map(wide, rows)))
+    if len(ws) == 1 or size([ws]) >= 100:
+        return size([ws]), [ws]
+    ends = np.cumsum([len(s.split()) for s, _ in parts])[:-1]  # breaking between phrases reads best
+    best = max(range(1, len(ws)), key=lambda k: size([ws[:k], ws[k:]]) + (24 if k in ends else 0) - (18 if min(sum(len(w) for w, _ in a) for a in (ws[:k], ws[k:])) < 4 else 0))
+    return size([ws[:best], ws[best:]]), [ws[:best], ws[best:]]
+
+
+def blocks():
+    """Join neighbouring phrases of a sentence so that each caption stays up long enough to read."""
+    out, i, caps = [], 0, C.caps
+    last = lambda k: caps[k][2].rstrip()[-1] in ".?!" or k + 1 == len(caps) or caps[k + 1][0] - caps[k][1] > 0.5
+    while i < len(caps):
+        j = i
+        while not last(j):
+            j += 1
+        run = caps[i : j + 1]
+        n, cost, step = len(run), [0.0] * (len(run) + 1), {}
+        for a in range(n - 1, -1, -1):
+            tries = []
+            for b in range(a + 1, min(n, a + 3) + 1):
+                px, _ = wrapped([(s, c) for *_, s, c in run[a:b]])
+                d = (run[b][0] if b < n else run[-1][1] + 0.1) - run[a][0]
+                tries.append((max(0, SMALL + 10 - px) * 0.25 + max(0, 0.95 - d) * 6 + max(0, d - 1.7) * 3 + 4 * sum(s[-1] == "," for *_, s, _ in run[a : b - 1]) + cost[b], b))
+            cost[a], step[a] = min(tries)
+        a = 0
+        while a < n:
+            b = step[a]
+            px, rows = wrapped([(s, c) for *_, s, c in run[a:b]])
+            out.append((run[a][0], run[b - 1][1], px, rows))
+            a = b
+        i = j + 1
+    return out
+
+
+def lettered(canvas, d, px, rows, y):
+    """Rows of coloured words over a soft shadow."""
+    f = font(int(px))
+    pitch, gap = px * GAP2, f.getlength(" ")
+    y0 = y - pitch * (len(rows) - 1) / 2
+    put = []
+    for k, row in enumerate(rows):
+        ws = [w.replace("'", "’") for w, _ in row]
+        x = 540 - (sum(map(f.getlength, ws)) + gap * (len(ws) - 1)) / 2
+        for w, (_, c) in zip(ws, row):
+            put.append((x, y0 + k * pitch, w, SOFT_R if c == R else c))
+            x += f.getlength(w) + gap
+    dark = Image.new("L", (270, 480))
+    q, g = ImageDraw.Draw(dark), font(int(px / 4))
+    for x, yy, w, _ in put:
+        q.text((x / 4, yy / 4 + 1), w, font=g, fill=255, anchor="lm", stroke_width=9, stroke_fill=255)
+    a = cv2.resize(cv2.GaussianBlur(np.asarray(dark), (0, 0), 5), (1080, 1920), interpolation=cv2.INTER_LINEAR)
+    shade = np.zeros((1920, 1080, 4), "u1")
+    shade[:, :, 3] = np.uint8(a * 0.62)
+    canvas.alpha_composite(Image.fromarray(shade))
+    for fill in (False, True):  # every outline first, so no letter is nibbled by its neighbour
+        for x, yy, w, c in put:
+            d.text((x, yy), w, font=f, fill=c if fill else K, anchor="lm", stroke_width=0 if fill else 14, stroke_fill=K)
 
 
 @functools.lru_cache(128)
@@ -92,7 +162,13 @@ def captions(frame, t, n, u):
 
     if n in C.opening:
         txt(C.title[0], 278, 100, stroke=12, width=880)
-        txt(C.title[1], 390, 122, R, 13, 880)
+        if C.two:  # white on a red plate: holds against sky, brick and water alike
+            f = fitted(C.title[1], 122, 820)
+            w = f.getlength(C.title[1]) / 2 + 30
+            d.rounded_rectangle((540 - w, 341, 540 + w, 449), 24, fill="#E02B20", outline=K, width=6)
+            txt(C.title[1], 393, 122, F, 0, 820)
+        else:
+            txt(C.title[1], 390, 122, R, 13, 880)
     if n in C.tags:
         bad, s = C.tags[n]
         f = fitted(s, 59, 740)
@@ -107,7 +183,13 @@ def captions(frame, t, n, u):
         if 0 <= q < 1 and SHOTS[n][0] <= at + 1e-6:  # never spill over a cut
             mark(540, int(1920 * y), 1, int(225 * (1 + 0.45 * max(0, 1 - q * 5) - 0.06 * q)))
     y = C.height.get(n, LINE)
-    for start, end, s, c in reversed(C.caps):
+    for i in range(len(C.blocks) - 1, -1, -1):
+        start, end, px, rows = C.blocks[i]
+        if start <= t or i == 0:
+            if t < end + 0.3:
+                lettered(canvas, d, px * (1 + 0.05 * max(0, 1 - (t - start) * 9)), rows, int(1920 * y))
+            break
+    for start, end, s, c in reversed([] if C.two else C.caps):
         if start <= t or start == C.caps[0][0]:
             if t < end + 0.157:
                 txt(s, int(1920 * y), int(114 + 6 * max(0, 1 - (t - start) * 8)), c, 13, WIDE)

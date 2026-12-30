@@ -1,4 +1,4 @@
-"""The loud four seconds that open RUN-007. Five shots, a hit in every one."""
+"""The four seconds that open RUN-007: stuck, pumping, over the rail, still. One clear picture each."""
 
 from scenes import *
 
@@ -18,7 +18,7 @@ def driver_scared(car=None, x=0.0, lean=-4):
 
 
 def floor(n):
-    """Straight at the lens, scraping past a truck."""
+    """Straight at the lens with the driver plain to see. One thing to look at."""
     day(2.6)
     road = Highway()
     car = Car("d8572e", see=0.03)
@@ -33,12 +33,12 @@ def floor(n):
     def go(t, u, n):
         T = T0(n, t)
         road.go(-40 * t)
-        y = mix(-4.3, -7.9, u**1.1)
-        x = 0.35 * sin(T * 9.5)
+        y = mix(-6.0, -8.6, u**1.2)
+        x = 0.14 * sin(T * 8)
         car.root.location = (x, y, 0)
-        car.root.rotation_euler = (rad(-1.5), rad(2.4 * sin(T * 11)), rad(9 * cos(T * 9.5)))
+        car.root.rotation_euler = (rad(-1.5), rad(1.5 * sin(T * 9)), rad(4 * cos(T * 8)))
         in_seat(r, 0.4, -6)
-        look(r, -6, 5 * sin(t * 31), 6 * sin(t * 27))
+        look(r, -6, 3 * sin(t * 23), 4 * sin(t * 19))
         lids.value = -0.95
         yell.go(1)
         face(r, t)
@@ -51,57 +51,14 @@ def floor(n):
         for s, i in sides:
             g = w.matrix_world @ V((i * 0.172, 0.02, 0.012))
             contact(r, s, g, at(r, (i * 0.62, 0.02, 0.92)), to(r, (-i * 0.1, -0.75, 0.5)), to(r, (-i * 0.3, -0.1, -1)), 60)
-        cars.v[2].location = (-LANE * 0.66, mix(1.2, 9, u), 0)  # truck he scrapes along
-        cars.v[0].location = (LANE * 0.95, mix(-7, 10, u), 0)
+        cars.v[2].location = (-LANE * 1.02, mix(9, 24, u), 0)
+        cars.v[0].location = (LANE * 1.02, mix(-4, 9, u), 0)
         cars.v[1].location = (LANE * 1.9, mix(4, 14, u), 0)
         cars.v[0].rotation_euler.z = rad(-7)
         p = V((x - 0.95, y - 0.6 + 0.6 * sin(t * 40), 0.95))
-        spit.go(t, p, True, 1.5, 2.6)
-        glow_.location = p + V((-0.1, -0.4, 0.3))
-        glow_.data.energy = 90 + 50 * sin(t * 44)
+        spit.go(t, p, False, 1.5, 2.6)
         smoke.go(t, [(x - 0.9, y + 1.6, 0.15), (x + 0.9, y + 1.6, 0.15)], (0, 3.5, 0), 0.75, 1.9)
-        cam((-0.75 + 0.9 * u, -11.9, 1.75 + 0.15 * u), (0.12 + 0.6 * x, y, 1.15), 29, mix(-9, 8, u), 0.03)
-        smoke.aim()
-
-    return go
-
-
-def spin(n):
-    """All four tyres let go."""
-    day(0.6)
-    road = Highway()
-    car = Car("d8572e", see=0.10)
-    cars = Traffic(("e6e2d8",))
-    lamp((0.3, -0.2, 1.75), 26, "fff0dc", 0.4, par=car.root)
-    r, lids, yell = driver_scared()
-    smoke = Smoke(110, "f2efe8", 5, 0.98, 0.75)
-    spit = Sparks(60, "ffd27a", seed=8, s=0.022)
-
-    def go(t, u, n):
-        T = T0(n, t)
-        road.go(24 * t)
-        z = mix(-14, 236, u**0.92)
-        c = V((mix(0.6, -0.9, u), mix(1.2, -0.6, u), 0.05 * abs(sin(T * 14))))
-        car.root.location = c
-        car.root.rotation_euler = (rad(3 * sin(T * 13)), rad(-7 * sin(pi * u)), rad(z))
-        q = car.root.rotation_euler.to_quaternion()
-        in_seat(r, 0.4, -4)
-        rotate(r, "Spine2", xyz(0, 14 * sin(T * 8), 10))
-        look(r, -8, 12 * sin(t * 19), 0)
-        lids.value = -0.95
-        yell.go(1)
-        face(r, t)
-        r.location = c + q @ r.location
-        r.rotation_euler = (q @ r.rotation_euler.to_quaternion()).to_euler()
-        update()
-        for s, i in sides:
-            contact(r, s, car.wheel.matrix_world @ V((i * 0.172, 0.02, 0.012)), at(r, (i * 0.62, 0.02, 0.92)), to(r, (-i * 0.1, -0.75, 0.5)), to(r, (-i * 0.3, -0.1, -1)), 60)
-        W4 = [c + q @ V((i * 0.88, y, 0.12)) for i in (-1, 1) for y in (-1.5, 1.42)]
-        smoke.go(t, W4, (0.3, 2.6, 0), 0.8, 1.7, 1.0, 0.7)
-        spit.go(t, W4[1], True, 1.2, 2.4)
-        cars.v[0].location = (LANE * 1.6, mix(-2, 11, u), 0)
-        cars.v[1].location = (LANE * 1.0, mix(-24, -12, u), 0)
-        cam((mix(-4.6, -3.4, u), mix(-6.0, -5.0, u), mix(0.75, 1.5, u)), (0.1, 0, 0.95), 26, mix(12, -8, u), 0.035)
+        cam((0.1 + 0.25 * u, -12.1, 1.85), (0.18 + 0.5 * x, y, 1.27), 32, mix(-2, 2, u), 0.010)
         smoke.aim()
 
     return go
@@ -153,7 +110,7 @@ def flip(n):
             f = clamp((T + 0.05) / (0.4 + 0.4 * a))
             o.location = (X - 0.4 + 1.3 * d.x * f - 1.2 * f, 1.7 * d.y * f, 0.2 + 1.5 * f * a)
             o.scale = ((0.15 + 0.75 * f) * (1 - 0.75 * f) + 1e-4,) * 3
-        cam((X - mix(7.6, 7.0, u), mix(-5.4, -4.2, u), mix(0.55, 0.8, u)), (mix(X + 0.2, X - 2.6, u), -0.2, mix(1.05, 1.6, u)), 27, mix(12, -14, u), 0.05 * math.exp(-T * 4) + 0.012)
+        cam((X - mix(7.6, 7.0, u), mix(-5.4, -4.2, u), mix(0.55, 0.8, u)), (mix(X + 0.2, X - 2.6, u), -0.2, mix(1.5, 2.1, u)), 21, mix(4, -4, u), 0.03 * math.exp(-T * 5) + 0.004)
         aim(dust)
 
     return go
@@ -226,4 +183,4 @@ def out_(n):
     return go
 
 
-NEW = {"floor": floor, "spin": spin, "flip": flip, "out": out_}
+NEW = {"floor": floor, "flip": flip, "out": out_}

@@ -6,11 +6,12 @@ import numpy as np
 from math import sin, cos
 
 
-def punch(a, t, hits, cuts=()):
+def punch(a, t, hits, cuts=(), calm=1.0):
     """Zoom, streak and jolt the finished picture. hits: (time, strength); cuts: soft pushes on a cut."""
     h, w = a.shape[:2]
     k = max([s * math.exp(-(t - at) * 9) for at, s in hits if 0 <= t - at < 0.6] + [0])
-    c = max([0.55 * math.exp(-(t - at) * 14) for at in cuts if 0 <= t - at < 0.3] + [0])
+    k *= calm
+    c = calm * max([0.55 * math.exp(-(t - at) * 14) for at in cuts if 0 <= t - at < 0.3] + [0])
     z = 1 + 0.10 * k + 0.07 * c
     if z < 1.004:
         return a

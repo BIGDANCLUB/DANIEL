@@ -53,15 +53,12 @@ def events():
     # Cold open.
     motor(0, s["flip"][0] + 0.1, 96, 236, 0.10, 0.4)
     road(0, s["out"][0], 0.05)
-    hit(0.04, 1.2)
-    metal(0.05, 1.0)
-    metal(0.34, 0.8)
-    swish(0.05, 0.5, 200, 2400, 0.09, -0.5)
-    for k in range(3):
-        hit(s["pumps"][0] + 0.03 + 0.217 * k, 0.6)
-        clunk(s["pumps"][0] + 0.03 + 0.217 * k, 1.2)
-    screech(s["spin"][0] + 0.12, 0.7, 0.10)
-    hit(s["spin"][0] + 0.02, 0.55)
+    hit(0.04, 0.9)
+    screech(0.08, 0.6, 0.06)
+    swish(0.3, 0.6, 200, 2400, 0.09, -0.5)
+    for k in range(2):
+        hit(s["pumps"][0] + 0.15 + 0.30 * k, 0.6)
+        clunk(s["pumps"][0] + 0.15 + 0.30 * k, 1.2)
     hit(s["flip"][0] + 0.02, 1.7)
     metal(s["flip"][0] + 0.02, 1.4)
     metal(s["flip"][0] + 0.2, 0.8)
@@ -74,22 +71,31 @@ def events():
     creak(a + 0.35, 0.5)
     bed(a + 0.2, s["out"][1] + 0.1, 1800, 8000, 0.022, 0.6, 0.2, 0.15)  # steam
     low(a + 0.25, 1.1, 0.16)
+    # Power draining out of the pedal.
+    a = s["weaker"][0]
+    motor(a, s["weaker"][1], 118, 126, 0.03)
+    for k in range(3):
+        x = a + 0.22 + 0.62 * k
+        hit(x, 0.7 - 0.12 * k)
+        clunk(x, 1.2)
+        sine(x + 0.04, 620 - 150 * k, 300 - 70 * k, 0.32, 0.05)
+    beep(a + 0.22 + 0.62 * 2 + 0.3, (330, 247), 0.35, 0.035)
     # The booster.
     for n in ("booster", "gone", "burns"):
         hum(n)
     motor(s["booster"][0], s["booster"][1], 52, 52, 0.018)
-    x = when(2, "multiplies")
+    x = when(2, "assist")
     slap(x - 0.05, 0.6)
     sine(x, 260, 880, 0.35, 0.045)
     motor(when(2, "floor"), s["gone"][1], 60, 190, 0.04)
     sine(when(2, "floor") + 0.4, 900, 180, 1.2, 0.04, 0, 0.02)
     bed(when(2, "floor") + 0.3, s["gone"][1], 1200, 6000, 0.026, 2, 0.2, 0.1)
-    k, end = s["burns"][0] + 0.21, when(2, "until") + 0.05
+    k, end = s["burns"][0] + 0.15, when(2, "until") + 0.05
     i = 0
     while k < end:
         slap(k, 0.7)
         sine(k + 0.03, 520 - 90 * i, 300 - 60 * i, 0.2, 0.035)
-        k, i = k + 0.42, min(3, i + 1)
+        k, i = k + 0.30, min(3, i + 1)
     hit(when(2, "brick") - 0.1, 0.9)
     clunk(when(2, "brick") - 0.1, 1.2)
     # Tortoise.

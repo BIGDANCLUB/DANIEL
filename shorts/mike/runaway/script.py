@@ -35,12 +35,12 @@ GAPS = [0.16, 0.26, 0.36, 0.16, 0.75, 0.3, 0.22, 0.24, 0.24, 3.75, 1.9]
 CUTS = [
     ("floor", 1, "if"),
     ("pumps", 1, "if"),
-    ("spin", 1, "if"),
     ("flip", 1, "if"),
     ("out", 1, "if"),
-    ("booster", 2, "on most"),
+    ("weaker", 2, "on most"),
+    ("booster", 2, "the power"),
     ("gone", 2, "floor it"),
-    ("burns", 2, "every pump"),
+    ("burns", 2, "pump it"),
     ("tortoise", 3, "the"),
     ("highway", 4, "sunny"),
     ("mats", 4, "a man"),
@@ -97,7 +97,7 @@ def load():
     END = DATA["duration"]
     starts = [when(p, k) for _, p, k in CUTS] + [END]
     starts[0] = 0
-    starts[1:5] = 0.65, 1.3, 2.0, 2.7  # loud cold open (kickoff.py)
+    starts[1:4] = 1.0, 1.79, 2.67  # loud cold open (kickoff.py)
     starts[-6:-1] = closing.starts(END)
     SHOTS = {n: (a, b) for (n, _, _), a, b in zip(CUTS, starts, starts[1:])}
     assert min(b - a for a, b in SHOTS.values()) > 0.2

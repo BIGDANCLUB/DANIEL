@@ -9,8 +9,8 @@ from punch import punch
 def extra(n, t, u, p):
     if n == "breath":
         k = min(60, max(1, round(60 * u**0.8)))
-        p.txt(f"0:{k:02}" if k < 60 else "1:00", 1210, 150, R if u > 0.7 else F, 18, 560)
-        p.txt("HOLDING YOUR BREATH", 1310, 58, F, 9, 820)
+        p.txt(f"0:{k:02}" if k < 60 else "1:00", 330, 170, R if u > 0.7 else F, 18, 560)
+        p.txt("HOLDING YOUR BREATH", 445, 66, F, 9, 820)
     if n == "wait":
         p.txt("STILL WAITING", 330, 104, R, 13, 860)
     if n == "face" and t > when(2, "your face") - 0.25:
@@ -47,12 +47,12 @@ def extra(n, t, u, p):
             p.txt("CALL 911", 445, 112, Y, 14, 700)
 
 
-HITS = ((0.04, 0.9), (0.30, 0.5), (0.67, 0.8), (0.95, 0.5), (1.32, 0.6), (1.65, 1.0), (2.02, 1.0), (2.35, 0.5), (2.86, 1.0), (3.72, 0.5))
-CUTS_ = tuple(SHOTS[k][0] for k in ("flail", "dive", "gulp", "out", "breath"))
+HITS = ((SHOTS["dive"][0] + 0.59, 1.2), (SHOTS["gulp"][0] + 0.02, 0.6), (SHOTS["out"][0] + 0.14, 1.0))
+CUTS_ = tuple(SHOTS[k][0] for k in ("dive", "gulp", "out"))
 
 
 def grade(a, n, t, u):
-    return punch(a, t, HITS, CUTS_) if t < 5 else a
+    return punch(a, t, HITS, CUTS_, 0.45) if t < 5 else a
 
 
 setup(
@@ -61,17 +61,18 @@ You can hold|your breath|for a minute.|They can|wait longer.|Come up|for air,|an
 The only one|safe in that pool|is a rubber duck|in a beekeeper's|hat.
 Saturday morning.|A man starts|his mower,|right beside|a hive|he never saw.
 One bee|stings him,|and leaves|a scent behind,|like ripe bananas.|It tells|the whole hive,|sting here.|He swats.|He waves|his arms.|Now there are|thousands.|So he dives|in the pool.|Ten seconds.|Twenty.|Thirty.|They're|still there.|And he has|to breathe.|He never|made it home.
-But even when|the whole hive|comes,|Mike always|comes home.
-Run.|Right now,|in a straight line.|Don't swat.|Pull your shirt|up over your head|and face,|but keep|your eyes clear.
+But even|when the whole|hive comes,|Mike always|comes home.
+Run.|Right now,|in a straight line.|Don't swat.|Pull your shirt|up over|your head|and face,|but keep|your eyes clear.
 Don't stop|after a few yards.|They can chase you|for a|quarter mile.|Get inside.|A house,|or a car.|Shut the door.
 A few will|follow you in.|That's fine.|A few is better|than a thousand.
 Now the stingers.|They keep|pumping venom|after the bee|is gone.|Don't go looking|for tweezers.|Scrape them out,|fast.
 Someone|still out there?|Don't run|back in.|Yell for them|to run,|and call|nine one one.|Trouble breathing?|That's|nine one one|too.
 Another day,|another disaster.|And Mike always|comes home.""",
-    red=r"of bees$|attacks|don't jump|in the water|wait longer|and they go|for your face|a hive$|never saw|stings him|a scent|bananas|the whole hive|sting here|he swats|he waves|his arms|thousands|he dives|in the pool|thirty|^they're$|still there|to breathe|he never|made it|^comes,|don't swat|don't stop|a few yards|chase you|quarter mile|than a thousand|the stingers|pumping venom|don't go|tweezers|don't run|back in|trouble",
-    yel=r"mike|comes home|rubber duck|beekeeper|^hat|^run\.$|right now|straight line|pull your|over your head|and face|eyes clear|get inside|a house|or a car|shut the|that's fine|scrape|^fast|^yell|^to run|nine one|disaster",
+    red=r"of bees$|attacks|don't jump|in the water|wait longer|and they go|for your face|a hive$|never saw|stings him|a scent|bananas|the whole hive|sting here|he swats|he waves|his arms|thousands|he dives|in the pool|thirty|^they're$|still there|to breathe|he never|made it|when the whole|hive comes|don't swat|don't stop|a few yards|chase you|quarter mile|than a thousand|the stingers|pumping venom|don't go|tweezers|don't run|back in|trouble",
+    yel=r"mike|comes home|rubber duck|beekeeper|^hat|^run\.$|right now|straight line|pull your|^up over|your head|and face|eyes clear|get inside|a house|or a car|shut the|that's fine|scrape|^fast|^yell|^to run|nine one|disaster",
     title=("BEES ATTACKING?", "DON'T JUMP IN WATER"),
-    opening=("swarm", "flail", "dive", "gulp", "out"),
+    opening=("swarm", "dive", "gulp", "out"),
+    two=True,
     numbers={"Ten seconds.": "10 seconds.", "Twenty.": "20.", "Thirty.": "30.", "nine one one.": "911.", "nine one one": "911"},
     stamps=((when(5, "waves") + 0.15, 0.42), (when(5, "dives") + 0.45, 0.42), (when(10, "tweezers") - 0.15, 0.42)),
     tags={

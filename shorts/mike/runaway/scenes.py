@@ -278,11 +278,14 @@ def front(n):
 # ---------------------------------------------------------------- the feet
 
 
+WEAK = 0.62  # seconds between the pumps of the "weaker" shot
+
+
 def feet(n):
     """All the footwell shots."""
     mike = n in ("press", "hook")
     single = n == "hook"
-    loose = n in ("mats", "pumps", "stuck", "pump", "brick", "dont", "stack")
+    loose = n in ("mats", "weaker", "pumps", "stuck", "pump", "brick", "dont", "stack")
     day(0.0, 0.0)
     bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.35
     w = Well(old=not single, new=loose or n == "press", clip=single, seat=n not in ("mats", "stack", "hook"))
@@ -294,6 +297,9 @@ def feet(n):
         lids = None
     else:
         r, lids = commuter()
+    if n in ("pumps", "weaker"):  # seen from the driver's side of the lens: both pedals plain
+        lamp((-0.35, -0.2, 0.62), 9, "fff2dc", 0.3, (0, -0.75, 0.15))
+        w.pad["brake"][1].scale = (1.35, 1, 1.25)
     drop = n in ("mats", "stack")
     arcs = None
 
@@ -328,9 +334,14 @@ def feet(n):
             stuck = 0.95
             w.press("gas", stuck)
             if n == "pumps":
-                p = 0.5 + 0.5 * cos(T * 2 * pi / 0.217)
+                p = 0.5 + 0.5 * cos(T * 2 * pi / 0.30)
                 foot_on(r, "Right", w, "brake", 0.72 * (1 - p), 0.075 * p)
-                cam((-0.72 + 0.1 * u, -0.28 - 0.06 * u, 0.40 + 0.03 * sin(t * 30)), (0.0, -0.72, 0.2), 25 + 6 * u, 9 * sin(t * 15), 0.012)
+                cam((-0.46 + 0.02 * u, -0.26 - 0.02 * u, 0.57), (-0.05, -0.78, 0.26), 28 + 3 * u, 0, 0.003)
+            elif n == "weaker":  # three pumps, each with less in it
+                k = min(2, int(T / WEAK))
+                q = sin(pi * clamp((T / WEAK - k) / 0.72)) ** 2 if T < 3 * WEAK else 0
+                foot_on(r, "Right", w, "brake", (0.85, 0.5, 0.2)[k] * q, 0.07 * (1 - q))
+                cam((-0.46 + 0.03 * u, -0.26 - 0.04 * u, 0.57), (-0.05, -0.78, 0.27), 28 + 6 * u, 0, 0.002 + 0.004 * q)
             elif n == "stuck":
                 k = smooth(T, 0.0, 0.3)
                 g = smooth(T, 0.45, 0.72)  # he lifts his foot; the pedal stays
@@ -381,7 +392,7 @@ def booster(n):
         for o in (small, big, lost):
             show(o, False)
         if n == "booster":
-            a = when(2, "multiplies")
+            a = when(2, "assist")
             k = smooth(t, a - 0.12, a + 0.3)
             b.go(t, k, 1.0)
             show(small, t > a - 0.45)
@@ -400,7 +411,7 @@ def booster(n):
             c = when(2, "until")
             s = SHOTS[n][0]
             if t < c + 0.1:
-                f = (t - s) / 0.42
+                f = (t - s) / 0.30
                 q = 0.5 - 0.5 * cos(2 * pi * f)
                 left = max(0.0, 0.32 - 0.1 * math.floor(f + 0.5))
                 b.go(t, q * mix(0.8, 0.25, clamp(f / 4)), left)
@@ -560,7 +571,7 @@ def dial(n):
 SCENE = {}
 for f_, names in (
     (highway, "highway"), (passing, "passing"), (curve, "curve"), (aftermath, "glasses"), (front, "hero off kill reach"),
-    (feet, "mats pumps stuck pump brick press dont stack hook"), (booster, "booster gone burns"), (tortoise, "tortoise"), (dial, "needle"),
+    (feet, "mats weaker pumps stuck pump brick press dont stack hook"), (booster, "booster gone burns"), (tortoise, "tortoise"), (dial, "needle"),
 ):
     for k_ in names.split():
         SCENE[k_] = f_

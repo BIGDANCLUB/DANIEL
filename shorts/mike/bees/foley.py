@@ -78,15 +78,13 @@ def events():
     # Cold open.
     wings(0, s["dive"][1], 0.10, 14, 240)
     motor(0, s["swarm"][1], 92, 74, 0.05)
-    hit(0.03, 1.2)
-    metal(0.10, 0.8)
+    hit(0.03, 0.9)
     runs(0, s["swarm"][1], 0.21, 0.9)
-    hit(s["flail"][0] + 0.02, 1.1)
-    for k in range(5):
-        swish(s["flail"][0] + 0.02 + 0.13 * k, 0.16, 300, 2600, 0.07, 0.6 * (-1) ** k)
+    for k in range(3):
+        swish(0.35 + 0.2 * k, 0.16, 300, 2600, 0.06, 0.6 * (-1) ** k)
     swish(s["dive"][0], 0.35, 200, 2000, 0.09)
-    splash(s["dive"][0] + 0.33, 1.5)
-    hit(s["dive"][0] + 0.33, 1.5)
+    splash(s["dive"][0] + 0.59, 1.5)
+    hit(s["dive"][0] + 0.59, 1.5)
     splash(s["gulp"][0] + 0.02, 1.2)
     hit(s["gulp"][0] + 0.02, 1.0)
     wings(s["gulp"][0], s["gulp"][1], 0.14, 16, 250)

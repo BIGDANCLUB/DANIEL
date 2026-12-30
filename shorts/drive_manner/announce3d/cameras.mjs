@@ -41,7 +41,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'stop': return lens([wz.x - 3.9, 1.72, wz.z + 2.0], [wz.x - .7, 1.18, wz.z + .30], 40 - 2 * u)
     case 'kCall': return inCar([-.24, 1.45, .98], [-.37, 1.26, .10], 50 - 4 * u)
     case 'kShock': return inCar([-.40, 1.44, .96], [-.365, 1.26, .10], 50 - 6 * u)
-    case 'ticket': { const p = W(c.tick); return lens([p.x + .52, p.y + .12, p.z + .10], [p.x, p.y, p.z], 32, { radius: 2, glass: true }) }
+    case 'ticket': { const p = W(c.tick); return lens([p.x + .52, p.y + .12, p.z + .10], [p.x, p.y, p.z], 34 - 4 * u, { radius: 2, glass: true }) }
     case 'roomIn': return R([.55, 1.62, 2.35], [-.05, 1.12, .0], 47 - 5 * u)
     case 'roomMid': return R([.42, 1.52, 1.95 - .1 * u], [.0, 1.26, .0], 43 - 3 * u)
     case 'roomClose': return R([-.34, 1.44, 1.22], [.04, 1.37, -.05], 40 - 5 * u)

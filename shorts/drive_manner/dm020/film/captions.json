@@ -1,0 +1,382 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 2.4,
+  "art": "talk1",
+  "caption": "見てこれ、ブランドの服なの〜！",
+  "highlight": "ブランドの服",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "2",
+  "start": 2.47,
+  "end": 4.27,
+  "art": "talk2",
+  "caption": "また、停められない…！",
+  "highlight": "停められない",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "3",
+  "start": 4.34,
+  "end": 6.38,
+  "art": "talk3",
+  "caption": "あの、そろそろ、お帰りを…",
+  "highlight": "お帰り",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "4",
+  "start": 6.45,
+  "end": 7.91,
+  "art": "talk4",
+  "caption": "今、いいとこなんだけど！",
+  "highlight": "いいとこ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "5",
+  "start": 7.98,
+  "end": 10.03,
+  "art": "talk5",
+  "caption": "…もう、限界ですっ！",
+  "highlight": "限界",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "6",
+  "start": 10.85,
+  "end": 13.31,
+  "art": "talk6",
+  "caption": "駐車場の、キララさま〜。",
+  "highlight": "キララさま",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "7",
+  "start": 13.42,
+  "end": 14.88,
+  "art": "talk7",
+  "caption": "は？あたし！？",
+  "highlight": "あたし",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "8",
+  "start": 14.95,
+  "end": 17.19,
+  "art": "talk8",
+  "caption": "背中に、値札が、ついてます〜。",
+  "highlight": "値札",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "9",
+  "start": 17.26,
+  "end": 19.43,
+  "art": "talk9",
+  "caption": "きゅ、980円！？",
+  "highlight": "980円",
+  "row": 0,
+  "who": "friend"
+ },
+ {
+  "n": "10",
+  "start": 19.5,
+  "end": 21.04,
+  "art": "talk10",
+  "caption": "ち、違うの、これは！",
+  "highlight": "違う",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "11",
+  "start": 21.11,
+  "end": 22.71,
+  "art": "talk11_1",
+  "caption": "ダイエット中の、ドーナツ",
+  "highlight": "",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "11",
+  "start": 22.71,
+  "end": 23.9,
+  "art": "talk11_2",
+  "caption": "5個目ですよぉ〜。",
+  "highlight": "5個目",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "12",
+  "start": 23.97,
+  "end": 25.11,
+  "art": "talk12",
+  "caption": "数えてたの！？",
+  "highlight": "数えてた",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "13",
+  "start": 25.18,
+  "end": 27.64,
+  "art": "talk13",
+  "caption": "ご近所にも、聞こえております〜。",
+  "highlight": "ご近所",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "14",
+  "start": 27.84,
+  "end": 29.74,
+  "art": "talk14",
+  "caption": "もう、やめてぇ〜！",
+  "highlight": "やめて",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "15",
+  "start": 29.81,
+  "end": 31.8,
+  "art": "talk15",
+  "caption": "園長の指示です！お帰りください！",
+  "highlight": "お帰り",
+  "row": 0,
+  "who": "teacher"
+ },
+ {
+  "n": "16",
+  "start": 31.87,
+  "end": 33.52,
+  "art": "talk16",
+  "caption": "やだ！まだ、しゃべるの！",
+  "highlight": "しゃべる",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "17",
+  "start": 33.59,
+  "end": 34.53,
+  "art": "talk17_1",
+  "caption": "居座ると",
+  "highlight": "",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "17",
+  "start": 34.53,
+  "end": 36.24,
+  "art": "talk17_2",
+  "caption": "不退去罪になり得ますよ。",
+  "highlight": "不退去罪",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "18",
+  "start": 36.31,
+  "end": 38.2,
+  "art": "talk18",
+  "caption": "はっ！？ふ、不退去罪！？",
+  "highlight": "不退去罪",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "19",
+  "start": 38.27,
+  "end": 39.86,
+  "art": "talk19",
+  "caption": "帰る！帰るからぁ！",
+  "highlight": "帰る",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "20",
+  "start": 39.93,
+  "end": 41.68,
+  "art": "talk20",
+  "caption": "やったぁ、空いたぁ！",
+  "highlight": "空いた",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "21",
+  "start": 41.75,
+  "end": 43.7,
+  "art": "talk21",
+  "caption": "もしもし！？ねぇ、聞いてよ〜！",
+  "highlight": "聞いてよ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "22",
+  "start": 43.77,
+  "end": 45.81,
+  "art": "talk22",
+  "caption": "また、あなたですか。",
+  "highlight": "また",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "23",
+  "start": 45.88,
+  "end": 47.22,
+  "art": "talk23",
+  "caption": "今、いいとこなんだけど！",
+  "highlight": "いいとこ",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "24",
+  "start": 47.29,
+  "end": 49.75,
+  "art": "talk24",
+  "caption": "ここは、園じゃなくて、道路です。",
+  "highlight": "道路",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "25",
+  "start": 49.86,
+  "end": 51.65,
+  "art": "talk25",
+  "caption": "い、1万8千円！？",
+  "highlight": "1万8千円",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "26",
+  "start": 51.72,
+  "end": 52.94,
+  "art": "talk26_1",
+  "caption": "ただいま、反則金",
+  "highlight": "",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "26",
+  "start": 52.94,
+  "end": 54.41,
+  "art": "talk26_2",
+  "caption": "1万8千円です〜。",
+  "highlight": "1万8千円",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "27",
+  "start": 54.48,
+  "end": 56.92,
+  "art": "talk27",
+  "caption": "もう、放送しないでぇ〜！",
+  "highlight": "放送しない",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "6",
+  "start": 10.06,
+  "end": 10.83,
+  "art": "talk_chime",
+  "caption": "♪ピンポンパンポーン♪",
+  "highlight": "",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "2",
+  "start": 2.51,
+  "end": 4.26,
+  "art": "note2",
+  "caption": "長話 1時間",
+  "highlight": "",
+  "row": 0,
+  "who": "mama"
+ },
+ {
+  "n": "6",
+  "start": 10.89,
+  "end": 13.29,
+  "art": "note6",
+  "caption": "園内放送",
+  "highlight": "",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "11",
+  "start": 23.1978,
+  "end": 23.97,
+  "art": "note11",
+  "caption": "5個目",
+  "highlight": "",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "17",
+  "start": 33.63,
+  "end": 36.09,
+  "art": "note17",
+  "caption": "不退去罪／3年以下の拘禁刑 または 10万円以下の罰金",
+  "highlight": "",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "24",
+  "start": 47.33,
+  "end": 49.73,
+  "art": "note24",
+  "caption": "携帯電話使用等（保持）",
+  "highlight": "",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "25",
+  "start": 49.9,
+  "end": 51.65,
+  "art": "note25",
+  "caption": "反則金18,000円・3点",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "27",
+  "start": 56.39,
+  "end": 57.96667,
+  "art": "result",
+  "caption": "その長話、高くつきます。",
+  "highlight": "",
+  "row": 0,
+  "who": "kirara"
+ }
+]

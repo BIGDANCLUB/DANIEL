@@ -1,0 +1,2 @@
+cd /home/user/DANIEL/shorts/drive_manner/dm020/audio; P=gemini-2.5-pro-preview-tts; F=gemini-3.1-flash-tts-preview
+for x in "v1 ee $P 9" "v2 ee $P 9" "v3 ee $P 6" "v3 ef $F 6"; do set -- $x; python3 one.py emo_$1.json $2 $3 $4 > takes/$1$2.log 2>&1 & done; wait; tail -qn1 takes/v*.log; python3 hear_emo.py 01 02 04 05 06 08 11 12 13 14 16 17 18 19 21 23 26 > /tmp/claude-0/s/472038201879/scratchpad/h20b.txt 2>&1; tail -1 /tmp/claude-0/s/472038201879/scratchpad/h20b.txt

@@ -195,6 +195,11 @@ def glb(images,preview=False):
         prim=dict(attributes=attrs,indices=acc(draw.reshape(-1),5123),material=mats[group[0].mat])
         mesh=dict(name=name,primitives=[prim])
         names=list(dict.fromkeys(k for m in group for k in m.shapes))
+        if SOFT and name=='EyeWhite' and names:
+            # F1 derives this order from the backing plate and then the tear
+            # film. The plate now also recedes in relaxed. Keep its old index.
+            names.remove('relaxed')
+            names.insert(names.index('surprised')+1,'relaxed')
         if names:
             mesh.update(extras=dict(targetNames=names),weights=[0.]*len(names))
             prim['targets']=[]

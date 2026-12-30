@@ -16,12 +16,10 @@ def inverted(m):
     return cos[:,:k],(u*v).sum(1).reshape(-1,p.shape[1])[:,:k]
 import json
 from build import batch,PARENTS
-def read(path,shaped=False):
+MERGED=HERE/'../../out/minase_v8n.vrm'
+
+def read(path):
     doc,b=read_glb(path)
-    if shaped:
-        sys.path.insert(0,str(HERE/'../merge'))
-        import shape
-        b=shape.apply(doc,b)
     assert [doc['nodes'][j]['name'] for j in doc['skins'][0]['joints']]==[z['name'] for z in BONES]
     def get(index):
         a=doc['accessors'][index]
@@ -119,14 +117,13 @@ def transform(P,J,W,yaw,arms=False):
 
 def body_data():
     parts=[]
-    for file in ['../body/body.glb','../head/head_b.glb']:
-        doc,get=read(HERE/file,file.endswith('body.glb'))
-        for mesh in doc['meshes']:
-            n=mesh['name']
-            if not ('Neck' in n or 'Bodice' in n or n in ['Metal','Gem']):continue
-            p=mesh['primitives'][0]
-            a={k:get(v) for k,v in p['attributes'].items()}
-            parts.append((n,a['POSITION'].astype(float),a['JOINTS_0'],a['WEIGHTS_0'],get(p['indices']).reshape(-1,3)))
+    doc,get=read(MERGED)
+    for mesh in doc['meshes']:
+        n=mesh['name']
+        if not ('Neck' in n or 'Bodice' in n or n in ['Metal','Gem']):continue
+        p=mesh['primitives'][0]
+        a={k:get(v) for k,v in p['attributes'].items()}
+        parts.append((n,a['POSITION'].astype(float),a['JOINTS_0'],a['WEIGHTS_0'],get(p['indices']).reshape(-1,3)))
     return parts
 
 def samples(yaw):

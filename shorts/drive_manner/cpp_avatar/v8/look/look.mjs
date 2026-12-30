@@ -9,7 +9,7 @@ export const STYLE = {
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
-  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .07, rough: .60, spec: .085, line: '#0c0a12', w: .45 },
+  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .07, rough: .60, spec: .05, line: '#0c0a12', w: .45 },
   HairInner: { kind: 1, lit: [-.2, .6], bleed: [0, 0, 0], shade: [.7, .68, 1], rim: .05, rough: .7, spec: .25, line: '#0c0a12', w: .5 },
   Knit: { kind: 2, lit: [-.12, .62], bleed: [.07, 0, .01], shade: [.80, .68, 1.0], rim: .12, rough: .82, spec: .5, line: '#3d0b16', w: .9 },
   Trim: { kind: 2, lit: [-.12, .42], bleed: [0, 0, .02], shade: [.80, .80, 1.1], rim: .20, rough: .75, spec: .6, line: '#0b0f22', w: .8 },
@@ -88,14 +88,16 @@ export function material(name, src, env, light) {
     o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL; varying float vPy;\n' + SWAY + '\n#endif')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HAIR\ntransformed += sway(position, uv, aL.y);\n#endif')
       .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv; vP0 = position;\n#ifdef HAIR\nvL = aL; vPy = position.y; vec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
-    o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0; uniform vec3 uTint; uniform float uRing, uBlush;')
+    o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0; uniform vec3 uTint; uniform float uRing, uBlush; float tri(float x) { return abs(fract(x) * 2. - 1.); }')
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS + (s.kind < 3 ? '#undef RE_Direct\n#define RE_Direct RE_Direct_Anime' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uScene; reflectedLight.directSpecular *= uScene; irradiance = irradiance * uScene + uAmb;\nif (uKeyC.g > 0.) { IncidentLight kl; kl.color = uKeyC; kl.direction = normalize((viewMatrix * vec4(uKeyD, 0.)).xyz); kl.visible = true; RE_Direct(kl, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }')
       .replace('#include <aomap_fragment>', `
   { float ao = mix(1., vC.r, .85); vec3 V = normalize(vViewPosition); float fr = pow(1. - saturate(abs(dot(normal, V))), 3.2);
 #ifdef HAIR
-    float ring = 0.; vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.62, .62, .74), vec3(1.10, 1.00, 1.14), smoothstep(.0, 1., vUvH.y)) * (.70 + .50 * fn.x + .34 * fn.y) * (.72 + .50 * vL.y);
+    float ring = 0.; vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.62, .62, .74), vec3(1.10, 1.00, 1.14), smoothstep(.0, 1., vUvH.y)) * (.76 + .40 * fn.x + .24 * fn.y) * (.72 + .50 * vL.y);
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
+    float tip = smoothstep(.52, 1., vUvH.y) * smoothstep(.035, .070, vP0.z) * smoothstep(1.470, 1.490, vP0.y);      // 前髪の毛先は、赤みのある茶色に透ける
+    hue = mix(hue, hue * vec3(3.4, 2.15, 1.95) + vec3(.55, .16, .10), tip * .80);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
 #ifdef FACE
@@ -122,11 +124,13 @@ export function material(name, src, env, light) {
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};
     reflectedLight.indirectDiffuse *= uShade * aoc; reflectedLight.directDiffuse *= ${s.kind === 0 ? 'mix(vec3(.42, .22, .24), vec3(1.), ao)' : 'mix(aoc, vec3(1.), .45)'}; reflectedLight.directSpecular *= ao;
 #ifdef HAIR
-    vec3 gn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float face = abs(dot(gn, V)); fr = pow(1. - face, 3.2) * edge; { float ry = vP0.y - 1.588 - .012 * (vL.y - .5); ring = smoothstep(0., .007, -.0035 + .034 * fn.x * fn.x * (.25 + vL.y) - abs(ry)) * edge * smoothstep(.25, .75, dot(normal, V)) * smoothstep(-.06, .0, vP0.z); } reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
+    vec3 gn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float face = abs(dot(gn, V)); fr = pow(1. - face, 3.2) * edge; {   // 光の帯（動画の、ギザギザした紫の輪）：頭のまわりの角度で上下のふちをきざむ
+      float an = atan(vP0.x, vP0.z + .012), ry = vP0.y - (1.6035 - .26 * max(0., .075 - vP0.z)), lo = .0045 + .0075 * tri(an * 11. + .6 * sin(an * 5.)) + .0040 * tri(an * 27. + 1.3), hi = .0050 + .0030 * tri(an * 17. + .4);
+      ring = smoothstep(-lo - .0012, -lo + .0012, ry) * (1. - smoothstep(hi - .0015, hi + .0025, ry)) * (.45 + .55 * smoothstep(.15, .55, fn.x)) * edge * smoothstep(.30, .70, dot(normal, V)) * smoothstep(-.050, .0, vP0.z); } reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
 #endif
     reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao;
 #ifdef HAIR
-    reflectedLight.directSpecular += ring * uRing * vec3(.062, .050, .084);
+    reflectedLight.directSpecular += ring * uRing * vec3(.046, .036, .072);
 #endif
   }
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}

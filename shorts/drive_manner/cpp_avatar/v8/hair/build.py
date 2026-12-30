@@ -79,7 +79,7 @@ def images():
     return mem.getvalue()
 def batch(m):
     if m.mat=='HairInner':return m.mat
-    if m.name.startswith(('Drape','Split','End','Shoulder','Fall','Fine','Sway','Layer.')) or 'Drape' in m.name or 'Shoulder' in m.name:return 'Lengths'
+    if m.name.startswith(('Drape','Split','End','Shoulder','Behind.','Layer.')) or 'Drape' in m.name or 'Shoulder' in m.name:return 'Lengths'
     return 'Fringe'
 def counts():
     def stats(items):
@@ -146,6 +146,9 @@ def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
     # head share one v7 skin so head poses apply the same transform to both.
     d,chunk=read_glb(HERE/src)
     h,b=read_glb(HERE/'../head'/head)
+    sys.path.insert(0,str(HERE/'../merge'))
+    import gather,neck
+    b=neck.apply(h,gather.apply(h,b))
     assert [h['nodes'][j]['name'] for j in h['skins'][0]['joints']]==[n['name'] for n in BONES]
     buf=bytearray(chunk)
     from functools import lru_cache

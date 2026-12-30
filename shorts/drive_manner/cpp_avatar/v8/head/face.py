@@ -376,21 +376,18 @@ def eyes(state=''):
                 for j in range(n):
                     a,b=unitcircle(j,n)
                     x=cx+rx*a*v*scale
-                    y=cy+(ry*b+shear*a*s)*v*scale
-                    if SOFT and mat=='Iris':
-                        # Keep the two optical centres and horizontal diameters fixed.
-                        # Round the lower edge into the actual opening in B.
-                        y=cy+((18.03 if b<0 else 13.96)*b)*v*scale
+                    radius=ry if b<0 or mat!='Iris' or not SOFT else 13.96
+                    y=cy+(radius*b+shear*a*s)*v*scale
                     z=skin_depth(x,y)+inset(x)*(dep+indent*v*v)
                     row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
                 if i<k:m.span(prev,row)
                 prev=row
             m.cap(prev,(s*cx,cy,skin_depth(cx,cy)+inset(cx)*dep),flip=True)
-        disk('Iris','Iris',0,0,16.77,20.91 if SOFT else 20.2,-3.41,64,10,1.25)
+        disk('Iris','Iris',0,0,16.77,18.03 if SOFT else 20.2,-3.41,64,10,1.25)
         if SOFT:
             # dx and shear live in screen coordinates, including on the left mesh.
-            disk('Dew','EyeShine',-5.19,-6.14,1.33,1.25,-2.39,40,2,0,-.19)
-            disk('Spark','EyeShine',6.54,-4.75,.98,.81,-2.38,24,2,0,.11)
+            disk('Dew','EyeShine',-3.94,-6.33,1.39,1.24,-2.39,40,2,0,-.19)
+            disk('Spark','EyeShine',8.08,-4.67,.92,.78,-2.38,24,2,0,.11)
             eye_detail.draw(stroke,s,side,e)
             continue
         disk('Dew','EyeShine',-7.13,-3.3 if e=='relaxed' else -6.16,4.66,3.46,-1.59,40,2,0,-.66)
@@ -609,6 +606,8 @@ def frame(state=''):
             y-=2.25*weight
             z+=1.15*weight
         orbital_plane(m)
+        if SOFT:
+            eye_detail.seat(m,state)
         if m.name in ('Face','Mouth','Tongue','Neck'):chin_variant(m)
         articulate(m,state)
     return PARTS[start:]

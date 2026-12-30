@@ -1,6 +1,6 @@
 """Line work of B. Same rolled sections, seam indices and UV islands as F1."""
 from math import cos, hypot, pi, sin
-from mesh import RIM, ga, mix, sat, smooth, Curve
+from mesh import RIM, mix, sat, smooth, Curve
 from expression import CHEEKS, closed, eyebrow, eyelid, state_of
 
 
@@ -16,6 +16,16 @@ def offset(u, top, pose):
     if closed(pose):
         return 1.44*smooth((u-.61)/.39)
     return (UPPER if top else LOWER)(u)[0]
+
+
+def seat(m, state):
+    # Depth is additive in a GLB. A lowered eye and an upward gaze move in
+    # opposite directions on a curved socket. Leave clearance for their sum
+    # after orbital_plane, where z is in the same units for all three layers.
+    if m.mat in ('Iris','EyeShine'):
+        m.p[:,2] -= {'relaxed':2.46, 'lookUp':.68, 'lookLeft':.55, 'lookRight':.55}.get(state,0.)
+    if m.name.startswith('White.'):
+        m.p[:,2] -= 5.69 if state=='relaxed' else 2.10
 
 
 def conform(skin, state, depth):
@@ -38,14 +48,14 @@ def conform(skin, state, depth):
 # From the temple to the inner corner. Paired tips differ in height and fan angle.
 UP = [
     (.819, (18.28, .51, 4.00, 1.36)),
-    (.866, (12.84, 3.73, 2.80, 2.04)),
-    (.922, (10.66, 1.53, 1.73, 1.17)),
-    (.788, (10.37, 4.44, 2.76, 2.12)),
-    (.703, (6.11, 2.63, 1.73, 1.11), (8.94, 5.18, 1.94, 1.55)),
+    (.857, (13.12, 4.67, 2.72, 2.19)),
+    (.927, (10.57, 1.70, 1.57, 1.15)),
+    (.775, (10.43, 4.21, 2.76, 1.56)),
+    (.710, (5.23, 3.33, 1.68, .73), (8.61, 5.43, 1.97, 1.78)),
     (.637, (5.19, 6.26, 2.26, 1.15)),
     (.594, (4.70, 2.12, 1.66, .60)),
-    (.518, (2.25, 5.19, 1.93, .75), (3.51, 2.22, 1.09, .76)),
-    (.459, (2.14, 2.43, 1.36, .32)),
+    (.511, (2.35, 5.20, 1.93, .75), (3.87, 2.03, 1.05, .44)),
+    (.442, (.92, 2.07, 1.41, .32)),
     (.345, (-.97, 4.31, 1.73, .63), (1.07, 1.76, 1.16, .32)),
     (.234, (-2.33, 3.42, 1.77, .63)),
     (.151, (-2.85, 1.99, 1.14, .30)),
@@ -54,12 +64,12 @@ UP = [
 # Four middle and seven lateral strokes. Gaps between clusters leave the inner
 # two thirds of the lower lid unlined.
 DOWN = [
-    (.346, (-1.73, 1.43, .71, .08)),
+    (.331, (-1.82, 1.26, .65, .08)),
     (.380, (-1.05, 2.31, .93, .12)),
     (.477, (-.47, 2.64, 1.09, .09), (.44, 1.36, .63, .06)),
-    (.576, (.97, 2.84, 1.23, .18), (1.54, 1.86, .84, .15)),
+    (.572, (.68, 2.73, 1.24, .15), (1.67, 1.76, .87, .12)),
     (.666, (1.77, 2.70, 1.19, .16)),
-    (.706, (2.16, 2.02, .91, .16)),
+    (.709, (1.97, 1.57, .93, .18)),
     (.805, (2.37, 1.94, 1.15, .17), (2.35, 1.20, .72, .11)),
     (.858, (2.62, .90, .73, .12)),
 ]
@@ -84,7 +94,7 @@ def draw(stroke, s, side, pose):
             w *= 1.-.35*smooth((u-.853)/.147)
         if warm:
             w *= 1.-.05*sin(pi*u)
-        overhang = (1.31 if not shut else 1.54)*sin(pi*u)**.82+.38*u**3*(1.-smooth((u-.83)/.17))
+        overhang = (1.287 if not shut else 1.54)*sin(pi*u)**.82+.38*u**3*(1.-smooth((u-.83)/.17))
         return y+overhang-w, w
 
     def upper(u):
@@ -140,12 +150,13 @@ def draw(stroke, s, side, pose):
             # For a pair, reserve the central quad for the join between the roots.
             flip = paired and f<.5
             t = max(0.,(abs(2*f-1)*n-1)/(n-1)) if paired else f
-            u = root+(.013 if not flip else -.013)*paired
+            gap = .013 if up else .012
+            u = root+(gap if not flip else -gap)*paired
             reach, rise, width, curl = tips[-1 if not flip else 0]
             if up:
                 if shut:
-                    reach *= .83
-                    rise *= .24
+                    reach *= .88
+                    rise *= .30
                     curl *= .24
                     width *= .78
                 elif relaxed:
@@ -161,7 +172,7 @@ def draw(stroke, s, side, pose):
                             h, thick = band(q)
                             return h+.585*thick
                         tangent = (path(u+.002)-path(u-.002))/.244
-                        end = lid(1.,True)-(.57 if shut else 1.19)
+                        end = lid(1.,True)-(.79 if shut else 1.19)
                         y = mix(path(u), end, smooth(a))
                         y += a*(1.-a)*reach*((1.-a)*tangent+(.27 if shut else .43)*a)
                         return 26.+61*u+reach*a, y
@@ -172,24 +183,26 @@ def draw(stroke, s, side, pose):
                     y = h+start*(1.-a)-rise*a+curl*sin(pi*a)
                     y -= .60*(h-top)*a
                     return 26.+61*b, y
-                z = 2.14+(.98 if wing else 2.55)*t**1.48
+                z = 2.09+(.92 if wing else 2.44)*t**1.68
             else:
                 if shut:
                     reach *= .62
                     rise *= .39
                     width *= .66
                 def center(a):
-                    x = 26.+61*u+reach*a-curl*sin(pi*a)
-                    y = lid(u,False)+(.38 if not shut else -.62)+rise*a-.061*sin(pi*a)
+                    x = 26.+61*u+reach*a-1.61*curl*sin(pi*a)
+                    y = lid(u,False)+(.18 if not shut else -.62)+1.14*rise*a-.105*sin(pi*a)
                     return x,y
-                z = 1.85+.77*t
+                # The connecting edge of each pair sits within the rolled rim.
+                z = 1.06+1.06*smooth(t/.34)+.62*t
             # Normal to the projected hair. A full-width root remains visible
             # even for a near-vertical flick. Both caps retain a finite radius.
             x,y = center(t)
             ax,ay = center(max(0.,t-.004))
             bx,by = center(min(1.,t+.004))
             dx,dy = bx-ax,by-ay
-            scale = (.024+width*(1.-t**(1.63 if wing else 1.))**1.23)/max(1.e-7,hypot(dx,dy))
+            shape = 1.63 if wing else 1. if up else 1.23
+            scale = (.024+width*(1.-t**shape)**1.23)/max(1.e-7,hypot(dx,dy))
             if flip:
                 scale *= -1.
             return x,y,-dy*scale,dx*scale,z

@@ -16,6 +16,9 @@ VIEWS={
     'top':(0,89.9999,1.55,.304,0,0),
     'm3_14':(-44,3,1.487,.295,-13,.019),
     'm6_20':(-3,3,1.487,.425,-5,.002),
+    'minus32':(-32,0,1.458,.46,0,0),
+    'plus32':(32,0,1.458,.46,0,0),
+    'temple':(-32,1,1.419,.276,0,-.018),
     'other':(-90,0,1.463,.455,0,0),
     'rear':(-145,7,1.325,.746,0,0),
     'ends':(173,-3,1.126,.355,0,0),
@@ -30,12 +33,12 @@ REQUIRED=list(VIEWS)[:8]
 def body():
     # Import the merge-time shape in read-only mode. Keep the temp copy in hair/.
     sys.path.insert(0,str(HERE/'../merge'))
-    import shape
+    import shape,neck
     d,b=read_glb(HERE/'../body/body.glb')
-    write_glb(WORK/'body.glb',d,shape.apply(d,b))
+    write_glb(WORK/'body.glb',d,neck.apply(d,shape.apply(d,b)))
 def fingerprint():
     return {s:hashlib.sha256((HERE/s).read_bytes()).hexdigest()[:16] for s in
-            ('../look/look.mjs','../merge/shape.py','../head/head_b.glb','preview.glb')}
+            ('../look/look.mjs','../merge/shape.py','../merge/neck.py','../merge/gather.py','../body/body.glb','../head/head_b.glb','preview.glb')}
 def comparison(key):
     im=Image.open(OUT/(key+'.jpg'))
     ref=Image.open(FRAMES/(key+'.jpg'))
@@ -55,13 +58,28 @@ def sheet(files,name='views',size=580,cols=4):
         with Image.open(OUT/(f+'.jpg')) as im:
             pic.paste(im.resize((size,size),Image.Resampling.LANCZOS),(k%cols*size,k//cols*size))
     pic.save(OUT/(name+'.jpg'),quality=95,subsampling=0)
+SIDES=['front','minus32','plus32','profile','back','other','temple','m3_14']
+def side_by_side():
+    ref=Image.open(HERE/'../review/sideburn_target.jpg')
+    p=Image.new('RGB',(2848,1920),'#eef1f7')
+    p.paste(ref.crop((0,0,962,640)).resize((1924,1280),Image.Resampling.LANCZOS))
+    with Image.open(OUT/'temple.jpg') as src:
+        p.paste(src.crop((136,0,1002,1200)).resize((924,1280),Image.Resampling.LANCZOS),(1924,0))
+    for j,key in enumerate(SIDES[:6]):
+        with Image.open(OUT/(key+'.jpg')) as src:
+            x=int(2848*j/6)
+            w=int(2848*(j+1)/6)-x
+            q=round(w*1200/640)
+            p.paste(src.crop((600-q//2,0,600-q//2+q,1200)).resize((w,640),Image.Resampling.LANCZOS),(x,1280))
+    p.save(OUT/'sideburn.jpg',quality=96,subsampling=0)
+
 def main(keys):
     WORK.mkdir(exist_ok=True)
     os.environ['TMPDIR']=str(WORK)
     args=keys or REQUIRED
     files=[]
     for k in args:
-        files+=REQUIRED if k=='all' else list(VIEWS)[-4:] if k=='seat' else [k]
+        files+=REQUIRED if k=='all' else list(VIEWS)[-4:] if k=='seat' else SIDES if k=='side' else [k]
     d,_=read_glb(HERE/'../../out/minase_v7.vrm')
     drive={k:v[:4] if len(v)==4 else v[144:148] for k,v in d['extras']['minasePerformance']['takes']['Drive']['tracks'] if k[0] not in '@$'}
     state=fingerprint()
@@ -72,6 +90,7 @@ def main(keys):
         subprocess.run(['node','probe.cjs',URL+'hair/review_views.mjs','review',json.dumps(params)],cwd=HERE,check=True)
         for k in files:
             if k in ['m3_14','m6_20']:comparison(k)
+        if set(SIDES)<=set(files):side_by_side()
         if set(REQUIRED)<=set(files):
             sheet(REQUIRED)
             if state!=fingerprint():print('Inputs changed during render. Check the latest files before release.')

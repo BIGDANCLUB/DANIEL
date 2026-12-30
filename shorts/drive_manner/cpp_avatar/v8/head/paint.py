@@ -77,6 +77,12 @@ def paint(name,size):
         if name=='EyeWhite':
             y=((y-.025)/.864*53-5)/45
             tint('a19eba',np.clip(.97-(y-.236-.294*((x-.5)*2)**2)*3.88,0,.98)+.14*((x-.5)*2)**2)
+            if SOFT:
+                # Diffuse end of the same red-brown pigment as the lash.
+                # The mirrored white charts share a temporal edge at u=.92.
+                tint('ea9690',.16*g((x-.822)/.19,(y-.47)/.32))
+                tint('aa4d39',.45*g((x-.935)/.104,(y-.503)/.173))
+                tint('8e3826',.38*g((x-.938)/.053,(y-.515)/.091))
         if name=='MouthIn':
             r=np.hypot(2*u-1,2*v-1)
             tint('793140',.78)
@@ -118,7 +124,7 @@ def textures(draft=False):
     images={}
     for name in ['FaceSkin','Iris','EyeWhite','MouthIn','Tongue','Hair','Gem']:
         if SOFT and name=='Iris':continue
-        stem='Iris_a' if name=='Iris' else name
+        stem='Iris_a' if name=='Iris' else 'EyeWhite_b' if SOFT and name=='EyeWhite' else name
         p=dest/(stem+('_draft' if draft else '')+'.png')
         if not p.exists() or p.stat().st_mtime<Path(__file__).stat().st_mtime:
             im=paint(name,768 if draft else 2048)

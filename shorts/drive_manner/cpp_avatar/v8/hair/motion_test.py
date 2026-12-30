@@ -30,7 +30,7 @@ def test(amp=1.,yaw=0):
     from mathutils.bvhtree import BVHTree
     skin=[]
     for name,p,ix,w,f in body_data():
-        if 'arms' not in name and 'Bodice' not in name:continue
+        if 'arms' not in name and 'Bodice' not in name and 'Neckband' not in name:continue
         skin.append((name,BVHTree.FromPolygons((transform(p,ix,w,yaw,True)*1000).tolist(),
                                                 f.tolist(),all_triangles=True)))
     P,J,W,U,F,N=[],[],[],[],[],[]
@@ -56,7 +56,7 @@ def test(amp=1.,yaw=0):
         mask=(q[:,1]<1419)
         for point,n in zip(q[mask],names[mask]):
             for body,tree in skin:
-                location,normal,idx,d=tree.find_nearest(point,20)
+                location,normal,idx,d=tree.find_nearest(point,50)
                 if location is None:continue
                 if (np.dot(point-location,normal)<0 and tree.ray_cast(point,(0.,0.,1.))[0] is not None
                         and tree.ray_cast(point,(0.,0.,-1.))[0] is not None):d=-d
@@ -64,16 +64,19 @@ def test(amp=1.,yaw=0):
                     limits[n]=[round(d,2),round(float(t),2),body,point.round(1).tolist()]
     return limits
 
-def drive_rotations(yaw):
+from functools import lru_cache
+@lru_cache(None)
+def tracks():
+    doc,_=read_glb(HERE/'../../out/minase_v7.vrm')
+    return dict(doc['extras']['minasePerformance']['takes']['Drive']['tracks'])
+
+def drive_rotations(yaw,wheel=False):
     """Frame 36 and the neck/head ratio in minase_driver.mjs, in hip-local space."""
     from mathutils import Quaternion
-    from functools import lru_cache
-    @lru_cache(None)
-    def tracks():
-        doc,_=read_glb(HERE/'../../out/minase_v7.vrm')
-        return doc['extras']['minasePerformance']['takes']['Drive']['tracks']
     pose={}
-    for k,v in tracks():
+    keys=tracks().copy()
+    if wheel:keys.update(json.loads((OUT/'cockpit.json').read_text())['wheel'])
+    for k,v in keys.items():
         if k not in BI:continue
         x,y,z,w=v if len(v)==4 else v[144:148]
         q=Quaternion((w,x,y,z))
@@ -105,18 +108,17 @@ def skin_points(p,J,W,D):
     return np.einsum('ijk,ik->ij',M[:,:,:3],p)+M[:,:,3]
 
 def collision_meshes():
-    # Include the entire upper costume and the hem near the waist. Shape the
-    # same source body as the assembler. The raw head contains old hair too.
+    # Use the assembled v8n vertices including the new neckline and jaw.
     data=[]
-    for file in ['../body/body.glb','../head/head_b.glb']:
-        body=file.endswith('body.glb')
-        doc,get=read(HERE/file,body)
-        for mesh in doc['meshes']:
-            name=mesh['name']
-            if body:
-                if 'Boots' in name or 'Nails' in name:continue
-            elif name not in ('Neck','Metal','Gem','Face','Ears'):continue
-            prim=mesh['primitives'][0]
+    doc,get=read(MERGED)
+    for skin in doc['skins']:
+        assert [doc['nodes'][i]['name'] for i in skin['joints']]==[b['name'] for b in BONES]
+    for mesh in doc['meshes']:
+        name=mesh['name']
+        if name.startswith('Body /'):
+            if 'Boots' in name or 'Nails' in name:continue
+        elif name not in ('Neck','Metal','Gem','Face','Ears'):continue
+        for prim in mesh['primitives']:
             a={k:get(v) for k,v in prim['attributes'].items()}
             pos=a['POSITION'].astype(float)
             seat=0.
@@ -134,7 +136,7 @@ def hair_triangles():
         f=m.faces()[:,[0,1,2,0,2,3]].reshape(-1,3)
         # The hairline and hidden roots sit inside the scalp by design.
         # Check the entire region below the ear plus the new free facial ends.
-        facial=m.name.startswith(('Shoulder.','Trace.','Inset.','Cheek.','Curl.','Border.','Silk.')) or m.name in L.BANGS or m.name.startswith('Bangs.')
+        facial=m.name.startswith(('Shoulder.','Trace.','Behind.','Silk.')) or m.name in L.BANGS or m.name.startswith('Bangs.')
         pick=p[f,1].min(1) < (1.545 if facial else 1.471)
         if not pick.any():continue
         ids,idx=np.unique(f[pick],return_inverse=True)
@@ -146,9 +148,9 @@ def hair_triangles():
     p=np.vstack(P)
     return p,np.vstack(U),*weights(p),np.vstack(F),np.array(who)
 
-def posed_test(meshes,hair,yaw,sitting,times,amp=1.):
+def posed_test(meshes,hair,yaw,sitting,times,amp=1.,wheel=False):
     from mathutils.bvhtree import BVHTree
-    pose=drive_rotations(yaw) if sitting else {
+    pose=drive_rotations(yaw,wheel) if sitting else {
          'head':rotation(np.deg2rad(yaw),1),
          'leftUpperArm':rotation(-1.15,2),'rightUpperArm':rotation(1.15,2)}
     D=skin_matrices(pose)
@@ -194,10 +196,12 @@ def poses(short=False):
     meshes=collision_meshes()
     times=[None,.0,1.2,2.4,4.5,7.2,10.35,13.05] if short else [None,*np.arange(0.,14.,.15)]
     output={}
-    for sitting in [True,False]:
+    poses=[('seated',True),('studio',False)]
+    if (OUT/'cockpit.json').exists():poses.append(('wheel',True))
+    for label,sitting in poses:
         for yaw in (0,-40,40):
-            key=('seated' if sitting else 'studio')+str(yaw)
-            q=posed_test(meshes,hair,yaw,sitting,times)
+            key=label+str(yaw)
+            q=posed_test(meshes,hair,yaw,sitting,times,wheel=label=='wheel')
             output[key]=q
             print(key,len(times),'samples',len(q['intersections']),'contacts',list(q['intersections'])[:8],flush=True)
     return output
@@ -227,5 +231,6 @@ if __name__=='__main__':
         for yaw in [-60,-45,-40,-30,30,40,45,60]:
             limits=test(1.,yaw)
             data['turn'][str(yaw)]=limits
-            print('head',yaw,'min',min(limits.values()),flush=True)
+            print('head',yaw,'min',min(limits.values(),default='> 50 mm'),flush=True)
     (OUT/'motion_check.json').write_text(json.dumps(data,indent=2)+'\n')
+    if '--turn' in sys.argv:sys.exit(any(q['intersections'] for q in contact.values()))

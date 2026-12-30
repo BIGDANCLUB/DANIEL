@@ -237,7 +237,7 @@ def lifted_path(parent,t,start,end,a,b,lift,sweep,phase,short):
     swing=s**1.46*np.cos(np.pi*(.8*v+.34*phase))
     if not short:
         rise=.8*s**1.08*(1+.33*np.sin((3*v+phase)*np.pi))
-        swing=s*np.sin(np.pi*(2.26*v+phase))
+        swing=s**1.8*np.sin(np.pi*(1.3*v+phase))
     p+=n*(rise*lift-.72*(1-s)**5)[:,None]+across*(sweep*swing)[:,None]
     path=Fair(p,.31 if short else .64)
     q=path(t)

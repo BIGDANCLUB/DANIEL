@@ -11,30 +11,30 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
 1|えっきゅうきゅうしゃ|救急車||behind:46 mF:54|0
-2|ひだりもみぎもいっぱいだ|いっぱい||jam:34 mLeft:34 jamWide:32|0
+2|ひだりもみぎもいっぱいだあ|いっぱい||jam:34 mLeft:34 jamWide:32|0
 3|わたしがまえおつめなければ|前をつめなければ||mClose:46 gap:54|0
 4|おひだりがあいてる|空いてる||manF:52 merge:48|0
-5|やったみぎがあいた|空いた||clear:58 mF:42|0
+5|やったあみぎがあいた|空いた||clear:58 mF:42|0
 6|ごきょうりょくありがとうございます|ありがとう||ambPass:60 ambTop:40|0
-7|うわこんどわぜんぜんうごかない|動かない||stuck:34 mF:36 mLeft:30|0
+7|うわあこんどわぜんぜんうごかない|動かない||stuck:34 mF:36 mLeft:30|0
 8|ちょっとだけひだりによっとこ|左||mClose:40 splitL:60|0
 9|じゃあわたしわみぎに|右||ladyF:46 splitR:54|0
-10|わっまんなかがあいた|真ん中||moses:44 split:28 mF:28|0
-11|うそこおさてんできた|交差点||mClose:46 enter:54|0
+10|わあっまんなかがあいた|真ん中||moses:44 split:28 mF:28|0
+11|うそっこおさてんできた|交差点||mClose:46 enter:54|0
 12|ここでとまったらじゃまだよね|じゃま||cross:40 mLeft:32 crossLow:28|0
-13|わたってからひだりによってよし|渡ってから||crossBig:30 exit:42 mF:28|0
-14|ひだりによるとふさいじゃうな|ふさいじゃう||mF:38 laneBack:26 laneTop:36|0
+13|わたってからひだりによってよしっ|渡ってから||crossBig:30 exit:42 mF:28|0
+14|ひだりによるとふさいじゃうなあ|ふさいじゃう||mF:38 laneBack:26 laneTop:36|0
 15|じゃあとらっくのうしろ|うしろ||laneTop:42 laneLow:34 mClose:24|0
-16|おみぎだけがらがらじゃん|ガラガラ||empty:48 kFront:52|0
+16|おおっみぎだけがらっがらじゃん|ガラッガラ||empty:48 kFront:52|0
 17|ちょっとくらいとおってもいいだろ|ちょっとくらい||kIn:36 dart:32 dartLow:32|0
 18|えっそこきゅうきゅうしゃのみち|救急車の道||passBy:36 mLeft:32 dartLow:32|0
-19|あれすすめねえ|進めねぇ||stopLow:48 kFront:52|0
+19|あれっすすすめねえ|進めねぇ||stopLow:48 kFront:52|0
 20|まえのくろいくるまきゅうきゅうしゃがとおれません|通れません||nose:30 speaker:24 kEars:24 blockWave:22|0
 21|ひだりによってください|左||speaker:46 kEars:54|0
-22|わわかったって|わかったって||kFront:36 giveWay:36 giveLow:28|0
+22|わわわかったってえ|わかったって||kFront:36 giveWay:36 giveLow:28|0
 23|きゅうきゅうしゃにゆずりませんでしたね|ゆずりません||pFace:44 roadside:28 ticket:28|0
-24|ろくせんえん|6千円||kClose:1|0
-25|ちょっととおっただけだろ|ちょっと||kStand:52 glare:48|0
+24|ろろくせんえん|6千円||kClose:1|0
+25|ちょっととおっただけだろお|ちょっと||kStand:52 glare:48|0
 26|ちょっとがたけえよお|高ぇ||kSky:38 zoom:62|0
 """.strip().splitlines()
 kana = dict(

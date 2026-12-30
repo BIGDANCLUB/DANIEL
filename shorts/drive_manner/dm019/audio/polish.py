@@ -4,7 +4,7 @@ import json, subprocess, wave, os, sys
 import numpy as np, pyworld as pw
 R = 24000
 def load(f): return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
-def tight(x, keep=.16):   # 0.12秒より長い無音を keep 秒に
+def tight(x, keep=.10):   # 0.12秒より長い無音を keep 秒に
     h = 240; n = len(x) // h; e = 20 * np.log10(np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-6); q = e < e.max() - 34; on = np.flatnonzero(~q); a, b = on[0], on[-1] + 1; o = []; i = a
     while i < b:
         j = i
@@ -27,7 +27,7 @@ def pace(x, sec):
     r = len(x) / R / sec
     if .98 <= r <= 1.02: return x
     if r < .98: sec = -1
-    r = min(r, 1.30 if sec in (2.1, 1.8) else 1.22); p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", "-af", f"atempo={r:.4f}", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout; return np.frombuffer(p, "<f4").astype(float)
+    r = min(r, 1.30 if sec in (0,) else 1.24); p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", "-af", f"atempo={r:.4f}", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout; return np.frombuffer(p, "<f4").astype(float)
 def run(n, src, w, up, sec, out, thick=1., st=0.):
     x = pace(deep(tight(lively(load(src), w, up, thick)), st), sec); x = x / np.abs(x).max() * .86
     with wave.open(out, "wb") as o: o.setparams((1, 2, R, 0, "NONE", "")); o.writeframes((x * 32767).astype("<i2").tobytes())

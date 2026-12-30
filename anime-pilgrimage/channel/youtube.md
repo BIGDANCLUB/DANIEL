@@ -116,3 +116,49 @@ Unofficial fan video. Your Name. © 2016 "Your Name." Film Partners.
 **Tags**: your name, kimi no na wa, your name real life, your name stairs, suga shrine, yotsuya, shinanomachi, hida furukawa, hida, itomori, lake matsubara, makoto shinkai, anime locations, anime pilgrimage, seichi junrei, japan travel
 
 **Pinned comment**: Which spot would you visit first: 1, 2, 3 or 4? And which anime should we map next?
+
+## Video 4: Slam Dunk, the long film (7:05, 16:9)
+
+**Title (pick one)**
+1. Slam Dunk in Real Life: 10 Real Places in Japan, in 3D 🏀🇯🇵
+2. Where Is Slam Dunk Set? Fly Over 10 Real Places in Japan
+3. The Real Map of Slam Dunk: Shonan, Hiroshima, Akita
+
+**Description**
+
+```text
+Where is Slam Dunk set? You can really go there. We fly over ten real places in 3D, from the famous railway crossing in Kamakura to the arenas of Hiroshima and a basketball town in Akita, with the history of each place and tips for visiting.
+
+Mild spoilers: places from the whole story, but no endings.
+
+0:00 The real map of Slam Dunk
+0:25 Welcome to Shonan
+0:52 The story in one minute
+1:20 1. The crossing: Kamakura-Koko-Mae (鎌倉高校前1号踏切)
+2:00 2. The station and Ryonan High: Kamakura High School (鎌倉高校)
+2:35 3. The Enoden and the sea wall at Sakanoshita (江ノ電・坂ノ下)
+3:07 4. Tournament arena: Akibadai Gymnasium (秋葉台文化体育館)
+3:38 5. The final league: Hiratsuka General Gymnasium (平塚総合体育館)
+4:12 6. Inter-High opening ceremony: Hiroshima Green Arena (広島グリーンアリーナ)
+4:39 7. Shohoku vs Sannoh: Ishida Memorial Gymnasium (石田記念体育館)
+5:14 8. The team inn: Yuki Onsen (湯来温泉)
+5:37 9. The home of the champions: Noshiro, Akita (能代市)
+6:16 10. The final chapter: Kugenuma Beach (鵠沼海岸)
+6:35 A one-day route in Shonan, and good manners
+
+Some places are named by local tourism sites or newspapers. Others are "said to be" the model, and we say so in the video.
+
+🙏 If you visit: stay off the road and the tracks at the crossing, and use the photo corner in the park nearby. The schools and the university campus are not tourist spots, so enjoy them from outside, or ask first. The inn at Yuki Onsen has reportedly closed.
+
+💬 Which anime should we map next?
+
+3D map made with data from the Geospatial Information Authority of Japan (GSI) and Kanagawa Prefecture (airborne survey), edited by Anime Flyover. Map of Japan: Global Map Japan (GSI), via jpn-atlas. Building heights and exteriors in Hiroshima and Akita, building details, trees and vehicles are partly estimated. AI voice.
+Sound effects: MaouDamashii (魔王魂), Niconi Commons nc45708, nc80815, and others.
+Unofficial fan video. Slam Dunk © Takehiko Inoue, I.T.Planning, Inc.
+
+#slamdunk #anime #japan #kamakura #animeflyover
+```
+
+**Tags**: slam dunk, slam dunk real life, slam dunk locations, the first slam dunk, kamakura koko mae, kamakura crossing, enoden, enoshima, shonan, akibadai gymnasium, hiratsuka, hiroshima, noshiro, kugenuma beach, anime locations, anime pilgrimage, seichi junrei, japan travel
+
+**Pinned comment**: Which stop would you visit first, 1 to 10? And which anime should we map next?

@@ -157,5 +157,72 @@ def j3():
     img.convert("RGB").save(os.path.join(T.HERE, "thumbs", "news_06_thumb_j3.png"))
 
 
+def burst(text, w=330, h=150, n=18, rot=-7):
+    """ギザギザの札（黄色に赤い字）。大ブームの勢いを出す"""
+    S = 3
+    im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    cx, cy = w * S / 2, h * S / 2
+    pts = []
+    for k in range(n * 2):
+        r = 1.0 if k % 2 == 0 else 0.80
+        a_ = np.pi * k / n
+        pts.append((cx + np.cos(a_) * (w * S / 2 - 10) * r, cy + np.sin(a_) * (h * S / 2 - 10) * r))
+    d = ImageDraw.Draw(im)
+    d.polygon(pts, fill=(255, 226, 0, 255))
+    d.line(pts + [pts[0]], fill=(225, 25, 30, 255), width=5 * S, joint="curve")
+    im = im.resize((w, h), Image.LANCZOS)
+    t = F.text_img(text, int(h * 0.40), (225, 25, 30), edge=(255, 255, 255), st=5, shadow=False)
+    if t.width > w - 70:
+        t = t.resize((w - 70, int(t.height * (w - 70) / t.width)), Image.LANCZOS)
+    im.alpha_composite(t, ((w - t.width) // 2, (h - t.height) // 2))
+    return im.rotate(rot, expand=True, resample=Image.BICUBIC)
+
+
+def role(img, text, cx, y, size=46):
+    """名札（動画と同じ白い札に黒い字）"""
+    t = F.J.font(size)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    tw = int(d0.textlength(text, font=t))
+    box = Image.new("RGBA", (tw + 40, size + 26), (255, 255, 255, 255))
+    d = ImageDraw.Draw(box)
+    d.rectangle((0, 0, box.width - 1, box.height - 1), outline=(0, 0, 0, 255), width=4)
+    d.text((20, 8), text, font=t, fill=(0, 0, 0, 255))
+    img.alpha_composite(box, (int(cx - box.width / 2), int(y)))
+
+
+def jfinal():
+    """12/30 ユーザー指定：案1（60億円の損）をもとに、①猫に「バンダイ」の名札 ②もっと大ブームだった感じを出す
+    ②のために足したもの：左の箱のうしろに黄色い光、ギザギザの札「大ブーム！」、箱にむらがる猫たち、飛ぶたまごっち、きらきら、札を「2年半で4000万個 売れたのに」に"""
+    img = Image.open(os.path.join(B6, "bg_blue.png")).convert("RGBA").resize((W, H), Image.LANCZOS)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((-220, -40, 640, 700), fill=(255, 214, 0, 235))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70)))
+    TK.put(img, pic("key.jpg", w=560, edge=6), (W - 572) // 2 + 30, 8)
+    boxes(img, 850, 420, 9, 150)
+    # むらがる猫たち（箱とまん中の猫の間）
+    for name, hh, x, y, fl in ((K6.KIT, 150, 462, 268, False), (K6.HAM, 190, 300, 356, False), (K6.EXC, 200, 420, 376, False)):
+        c = cat(name, hh, flip=fl)
+        img.alpha_composite(c, (x, y))
+    c = cat(K6.PANIC, 450)
+    img.alpha_composite(c, ((W - c.width) // 2 + 60, 190))
+    TK.put(img, pic("pack1.jpg", h=430, rot=7), 14, 142)
+    img.alpha_composite(seal(["完売"], 176), (244, 132))
+    img.alpha_composite(burst("大ブーム！", 350, 150), (4, 0))
+    # 飛ぶたまごっち・きらきら・ハート
+    tama = Image.open(os.path.join(B6, "tama_cut.png")).convert("RGBA")
+    for wv, x, y, r in ((120, 965, 10, 14), (96, 1090, 70, -12)):
+        q = tama.resize((wv, int(tama.height * wv / tama.width)), Image.LANCZOS).rotate(r, expand=True, resample=Image.BICUBIC)
+        TK.put(img, q, x, y)
+    sp, ht = N.emoji("\u2728", 90), N.emoji("\u2764", 64)
+    for x, y in ((330, 120), (212, 300), (10, 520), (1180, 20)):
+        img.alpha_composite(sp, (x, y))
+    for x, y in ((392, 322), (548, 236)):
+        img.alpha_composite(ht, (x, y))
+    img.alpha_composite(seal(["返品"], 170, fill=(40, 40, 60), ink=(255, 255, 255), rot=10), (1090, 170))
+    role(img, "バンダイ", W / 2 + 62, 398)
+    title(img, "たまごっちで60億円の損", RED, "2年半で4000万個 売れたのに", NAVY)
+    img.convert("RGB").save(os.path.join(T.HERE, "thumbs", "news_06_thumb_final.png"))
+
+
 if __name__ == "__main__":
-    j1(); j2(); j3()
+    j1(); j2(); j3(); jfinal()

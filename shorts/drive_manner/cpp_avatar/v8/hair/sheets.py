@@ -57,7 +57,7 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
         dx=p[...,0]-loc
         p[...,1]+=h[...,0]*np.exp(-(dx/4.4)**2)
         shade=shade*(1-h[...,1]*np.exp(-(dx/2.1)**2))
-    ids=simplify(p,TOL)
+    ids=simplify(p,.135 if name.startswith(('Trace.', 'Shoulder.', 'Fly.')) else TOL)
     p,n,shade=p[ids],n[ids],shade[ids]
     v=arc((p[:,0]+p[:,nu])*.5)
     v=v/v[-1]
@@ -67,7 +67,12 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
     c=np.zeros_like(p)
     c[...,0]=np.clip(shade,.14,1)
     c[...,1]=line
-    c[...,2]=round(((len(PARTS)+1)*.61803398875%1)*255)/255
+    # Preserve the golden-step seed. From lock 148 onwards two seeds
+    # can round to the same UNORM8 byte, so use the nearest free code.
+    code=round(((len(PARTS)+1)*.61803398875%1)*255)
+    used={round(obj.col[0,0,2]*255) for obj in PARTS.values()}
+    while code in used:code=(code+1)%256
+    c[...,2]=code/255
     assert name not in PARTS
     obj=Strip(name,'HairInner' if inner else 'Hair',p,n,uv,c,reverse,nu)
     PARTS[name]=obj
@@ -171,21 +176,50 @@ def atheight(p,y):
     q=p(t)
     return p(np.interp(y,q[:,1],t))
 
-def fringe():
+def bangs():
+    # The uncut upper contour is shared with both temples. Below each
+    # release follow the tangent of that particular lock in screen space.
     for name,left,right,lend,rend,level,N in L.FRINGE:
         t1=L.FRONT[left][0]+' '+lend
         t2=L.FRONT[right][0]+' '+rend
         a,b=Fair(read(t1),.78),Fair(read(t2),.78)
-        Y=lin(min(a.raw[0,1],b.raw[0,1]),a.raw[-1,1])
-        A,B=atheight(a,Y),atheight(b,Y)
-        y=screen(A,'F')[:,1]
-        f=smooth((y-47)/65)
-        cov=1-smooth((y-parse(L.FRONT[left][0])[-1][1]+7)/25)
-        cov2=1-smooth((y-parse(L.FRONT[right][0])[-1][1]+7)/25)
-        # Let the drawn windows open gradually and keep the unparted edge covered.
-        panel(name,A,B,normal(A),normal(B),edge(left,y,1),edge(right,y,0),N,
-              level=level*f,roll=.041,thick=1.95,coverage=np.maximum(cov,cov2),
-              ref=([('F',t1)],[('F',t2)]))
+        y0=max(a.raw[0,1],b.raw[0,1])
+        parts=L.BANGS[name]
+        lo=0.
+        for j,(hi,start,tx,ty,rise,bow,power) in enumerate(parts):
+            y=lin(y0,ty,161)
+            A,B=atheight(a,y),atheight(b,y)
+            xa,xb=A[:,0],B[:,0]
+            delta=np.maximum(.11,xb-xa)
+            mid=xa+delta*(lo+hi)*.5
+            k=np.interp(start,y,mid)
+            slope=(k-np.interp(start-4,y,mid))*.25
+            t=sat((y-start)/(ty-start))
+            x=k+(y-start)*slope
+            x+=(tx-k-(ty-start)*slope)*t**2.13+bow*16*(t*(1-t))**2
+            x=mix(mid,x,smooth(t*5))
+            w0=np.interp(start,y,delta)*(hi-lo)
+            w=mix(delta*(hi-lo),w0,smooth(t*4))
+            w=np.maximum(.052,w*(1-t**power))
+            def surface(xx):
+                return ray(xx/.68+317,y,'F')
+            P,Q=surface(x-w*.5),surface(x+w*.5)
+            f=screen(P,'F')[:,1]
+            cut=ink('48:.25 80:.09 120:.3 166:.58 205:.82 246:.93',f)
+            edge_a=edge(left,f,1) if not j else (cut,1.43,j%2)
+            edge_b=edge(right,f,0) if hi==1 else (cut,1.43,1-j%2)
+            # Soft overlap at the roots, exposed slivers of forehead at
+            # staggered heights. Approach the brow again as each tip turns.
+            lift=(level*.45+rise)*smooth((y-y0)/43)*(1-.64*t)
+            lift+=.96*np.sin(np.pi*(y-y0)/(ty-y0))-.9*t-3.8*smooth((y-112)/45)
+            obj_name=name if j==len(parts)//2 else 'Bangs.'+name+str(j)
+            panel(obj_name,P,Q,normal(P),normal(Q),edge_a,edge_b,4,
+                  level=lift,roll=.051,thick=1.5,coverage=.63*(1-smooth((t+.04)/.48)),
+                  ref=([('F',t1)] if lo==0 else None,[('F',t2)] if hi==1 else None))
+            lo=hi
+
+def fringe():
+    bangs()
     for side,sgn in [('Left',-1),('Right',1)]:
         key,end,txt,s=L.CHEEK[side]
         base=L.FRONT[key][0]
@@ -488,18 +522,26 @@ def loose():
         obj=strand(name,p,ns,w,N=3 if width>1 else 2,line=.18)
         STROKES.append(('F',txt,obj.edge(0),name))
     for side,sgn in [('Left',-1),('Right',1)]:
-        for i,(a,b,s) in enumerate(L.SHOULDERS[side]):
-            A,B=Fair(free(a),.92)(t),Fair(free(b),.92)(t)
-            ns=unit(np.tile(vec([sgn*.27,0,1]),(len(t),1)))
-            val=ink(s,screen(A,'F')[:,1])
-            panel('Shoulder.'+side+str(i),A,B,ns,ns,(val,1.81,i),(val,2.1,1-i),6,
-                  level=(1.-i*2)*.57,roll=.052,thick=1.76,coverage=.9*(1-smooth((t-.65)*4)))
-    for part,r,u,controls,width,power in L.SHOULDER_ENDS:
+        for i,(txt,width) in enumerate(L.SHOULDERS[side]):
+            path=Fair(vec(parse(txt))*(sgn,1,1),.46)(t)
+            y=path[:,1]
+            h,w=vec([a.split(':') for a in width.split()]).T
+            width=Pchip(h,w[:,None])(y)[:,0]
+            tilt=mix(.96,.21,smooth((y-116)/154))+.08*np.sin(7*t+i)
+            ns=np.stack([sgn*np.sin(tilt),t*0,np.cos(tilt)],1)
+            strand('Shoulder.'+side+str(i),path,ns,width,N=[6,4,3][i],ao=[.97,.81,.92][i],line=[.31,.19,.13][i])
+    for part,r,u,controls,width in L.SHOULDER_ENDS:
         obj=PARTS['Shoulder.'+part]
-        root,ns=obj.get(lin(r,r+.079,3),np.full(3,u))
-        p=Fair(np.vstack([root+ns*vec([-1.37,-.42,.51])[:,None],free(controls)]),.79)(t)
-        w=width*smooth(t*3.75)*(1-t**power)
-        strand('Shoulder.End.'+part,p,np.tile(ns[-1],(len(t),1)),w,N=4,line=.23)
+        root,ns=obj.get(lin(r,r+.066,3),np.full(3,u))
+        extra=vec(parse(controls))*(-1 if part.startswith('Left') else 1,1,1)
+        p=Fair(np.vstack([root+ns*vec([-.67,-.04,.48])[:,None],extra]),.42)(t)
+        w=width*smooth(t*3.5)*(1-t**1.71)
+        strand('Shoulder.End.'+part+str(int(u*10)),p,np.tile(ns[-1],(len(t),1)),w,N=3,line=.18)
+    for j,(side,txt,width) in enumerate(L.TRACES):
+        sign=-1 if side=='Left' else 1
+        p=Fair(vec(parse(txt))*(sign,1,1),.29)(t)
+        n=unit(p*vec([1,0,1]))
+        strand('Trace.'+side+str(j),p,n,width*np.sin(np.pi*t)**.83,N=2,ao=.93,line=.07)
     for j,(parent,start,end,a,b,c,width,lift) in enumerate(L.FLOAT):
         obj=PARTS[parent]
         pos=mix(start,end,t)

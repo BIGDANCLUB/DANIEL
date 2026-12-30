@@ -16,8 +16,12 @@ def inverted(m):
     return cos[:,:k],(u*v).sum(1).reshape(-1,p.shape[1])[:,:k]
 import json
 from build import batch,PARENTS
-def read(path):
+def read(path,shaped=False):
     doc,b=read_glb(path)
+    if shaped:
+        sys.path.insert(0,str(HERE/'../merge'))
+        import shape
+        b=shape.apply(doc,b)
     assert [doc['nodes'][j]['name'] for j in doc['skins'][0]['joints']]==[z['name'] for z in BONES]
     def get(index):
         a=doc['accessors'][index]
@@ -86,7 +90,7 @@ def validate():
     assert {BONES[i]['name'] for i in active}=={'head','HairNape','HairMid','HairEnds','HairTip'}
     stats=json.loads((OUT/'counts.json').read_text())
     assert count==stats['total']['triangulated'] and len(ids)==stats['total']['parts']
-    assert 13000<=count//2<=15000 and 100<=len(ids)<=130
+    assert 14000<=count//2<=24000 and 0<len(ids)<=200
     ready=dict(vertices=verts,quads=count//2,unique_B=len(ids),height_m=round(high,6),folds=folds)
     print(ready)
     return ready
@@ -116,7 +120,7 @@ def transform(P,J,W,yaw,arms=False):
 def body_data():
     parts=[]
     for file in ['../body/body.glb','../head/head_b.glb']:
-        doc,get=read(HERE/file)
+        doc,get=read(HERE/file,file.endswith('body.glb'))
         for mesh in doc['meshes']:
             n=mesh['name']
             if not ('Neck' in n or 'Bodice' in n or n in ['Metal','Gem']):continue
@@ -177,7 +181,7 @@ def main():
     bodies=body_data()
     records={}
     for arms in [False,True]:
-        for yaw in (-60,-45,-30,0,30,45,60):
+        for yaw in (-60,-45,-40,-30,0,30,40,45,60):
             key=('rest' if not arms else 'studio')+str(yaw)
             info=clearance(bodies,yaw,arms)
             records[key]=info

@@ -14,8 +14,8 @@ VIEWS={
     'profile':(90,0,1.463,.455,0,0),
     'back':(180,0,1.325,.746,0,0),
     'top':(0,89.9999,1.55,.304,0,0),
-    'm3_14':(-39,5,1.522,.307,-10,.003),
-    'm6_20':(-3,2,1.468,.425,-5,.002),
+    'm3_14':(-44,3,1.487,.295,-13,.019),
+    'm6_20':(-3,3,1.487,.425,-5,.002),
     'other':(-90,0,1.463,.455,0,0),
     'rear':(-145,7,1.325,.746,0,0),
     'ends':(173,-3,1.126,.355,0,0),
@@ -40,7 +40,7 @@ def comparison(key):
     im=Image.open(OUT/(key+'.jpg'))
     ref=Image.open(FRAMES/(key+'.jpg'))
     # Square crops preserve the pixel aspect ratio. No mirroring or warping.
-    boxes={'m3_14':(0,0,600,600),'m6_20':(14,-10,664,640)}
+    boxes={'m3_14':(0,0,600,600),'m6_20':(14,26,664,676)}
     panel=Image.new('RGB',(2400,1244),'#e9eff6')
     dr=ImageDraw.Draw(panel)
     font=ImageFont.truetype('DejaVuSans.ttf',22)

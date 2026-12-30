@@ -9,7 +9,7 @@ export const STYLE = {
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
-  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .10, rough: .5, spec: .40, line: '#0c0a12', w: .45 },
+  Hair: { kind: 1, lit: [-.25, .55], bleed: [.02, .01, .05], shade: [.90, .84, 1.0], rim: .07, rough: .60, spec: .085, line: '#0c0a12', w: .45 },
   HairInner: { kind: 1, lit: [-.2, .6], bleed: [0, 0, 0], shade: [.7, .68, 1], rim: .05, rough: .7, spec: .25, line: '#0c0a12', w: .5 },
   Knit: { kind: 2, lit: [-.12, .62], bleed: [.07, 0, .01], shade: [.80, .68, 1.0], rim: .12, rough: .82, spec: .5, line: '#3d0b16', w: .9 },
   Trim: { kind: 2, lit: [-.12, .42], bleed: [0, 0, .02], shade: [.80, .80, 1.1], rim: .20, rough: .75, spec: .6, line: '#0b0f22', w: .8 },
@@ -94,12 +94,20 @@ export function material(name, src, env, light) {
       .replace('#include <aomap_fragment>', `
   { float ao = mix(1., vC.r, .85); vec3 V = normalize(vViewPosition); float fr = pow(1. - saturate(abs(dot(normal, V))), 3.2);
 #ifdef HAIR
-    float ring = 0.; vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.62, .62, .74), vec3(1.10, 1.00, 1.14), smoothstep(.0, 1., vUvH.y)) * (.62 + .72 * fn.x + .55 * fn.y) * (.72 + .56 * vL.y);
+    float ring = 0.; vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.62, .62, .74), vec3(1.10, 1.00, 1.14), smoothstep(.0, 1., vUvH.y)) * (.70 + .50 * fn.x + .34 * fn.y) * (.72 + .50 * vL.y);
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
 #ifdef FACE
-    { vec2 q = vec2((abs(vP0.x) - .046) / .0185, (vP0.y - 1.4690) / .0115); float bl = exp(-dot(q, q)) * smoothstep(.02, .05, vP0.z); vec2 k = vec2(vP0.x / .0075, (vP0.y - 1.4645) / .006); bl = max(bl, .55 * exp(-dot(k, k)) * smoothstep(.088, .100, vP0.z)); bl = max(bl, .55 * smoothstep(.074, .084, abs(vP0.x))); vec3 rose = mix(vec3(1.), vec3(1.0, .56, .50), min(.95, .54 * uBlush * bl)); reflectedLight.directDiffuse *= rose; reflectedLight.indirectDiffuse *= rose; }
+    { vec2 q = vec2((abs(vP0.x) - .045) / .0185, (vP0.y - 1.4690) / .0115); float bl = exp(-dot(q, q)) * smoothstep(.02, .05, vP0.z); vec2 k = vec2(vP0.x / .0075, (vP0.y - 1.4645) / .006); bl = max(bl, .55 * exp(-dot(k, k)) * smoothstep(.088, .100, vP0.z)); bl = max(bl, .55 * smoothstep(.074, .084, abs(vP0.x))); vec3 rose = mix(vec3(1.), vec3(1.0, .56, .50), min(.95, .54 * uBlush * bl)); reflectedLight.directDiffuse *= rose; reflectedLight.indirectDiffuse *= rose;
+      // くちびる（基準の形での場所で塗るので、口が動いてもついてくる）：上は少し濃く、下はふっくら、小さなつや、下の影、口角
+      if (vP0.z > .06 && abs(vP0.x) < .022 && vP0.y < 1.456 && vP0.y > 1.422) { float x = vP0.x, u = abs(x) / .0126, d = vP0.y - (1.4422 + .0013 * u * u), inx = 1. - smoothstep(.82, 1.02, u);
+        float hu = .0033 * (1. - pow(min(u, 1.), 1.7)) * (1. - .24 * exp(-x * x / .0000050)) + .0003, hl = .0042 * pow(max(0., 1. - u * u * 1.12), .8) + .0002, up = smoothstep(hu, hu * .55, d) * smoothstep(-.0004, .0002, d) * inx, lo = smoothstep(hl, hl * .50, -d) * smoothstep(.0004, -.0002, d) * inx;
+        vec3 lip = mix(vec3(1.), vec3(.95, .53, .49), up * .70) * mix(vec3(1.), mix(vec3(.98, .40, .36), vec3(1.0, .60, .54), smoothstep(0., .0036, -d)), lo * .90);
+        vec2 s1 = vec2((x + .0012) / .00100, (d + .0022) / .00052), s2 = vec2((x - .0018) / .00085, (d + .00215) / .00046), sh = vec2(x / .0066, (d + .0074) / .0015), co = vec2((abs(x) - .0121) / .0012, (d - .20 * (abs(x) - .0121)) / .00045);
+        lip *= mix(vec3(1.), vec3(.90, .74, .71), .75 * exp(-dot(sh, sh))) * mix(vec3(1.), vec3(.34, .18, .18), .62 * exp(-dot(co, co))); reflectedLight.directDiffuse *= lip; reflectedLight.indirectDiffuse *= lip; reflectedLight.directSpecular += vec3(1., .90, .87) * uBlush * .42 * (exp(-dot(s1, s1)) + .8 * exp(-dot(s2, s2))); }
+      { float ny = (vP0.y - 1.4735) / .0062, nx = (vP0.x - .0022 - .0008 * ny) / (.00155 * max(.05, 1. - ny * ny)); if (abs(ny) < 1. && vP0.z > .085) reflectedLight.directSpecular += vec3(1., .95, .90) * uBlush * .20 * (1. - smoothstep(.65, 1.15, abs(nx))); }
+      { vec2 e = vec2((abs(vP0.x) - .0595) / .0085, (vP0.y - 1.4915) / .0060); vec3 k3 = mix(vec3(1.), vec3(1., .72, .68), .42 * exp(-dot(e, e)) * smoothstep(.02, .05, vP0.z)); reflectedLight.directDiffuse *= k3; reflectedLight.indirectDiffuse *= k3; } }
 #endif
     reflectedLight.directDiffuse *= uTint; reflectedLight.indirectDiffuse *= uTint;
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};

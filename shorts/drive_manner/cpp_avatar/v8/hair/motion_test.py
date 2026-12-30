@@ -134,7 +134,7 @@ def hair_triangles():
         f=m.faces()[:,[0,1,2,0,2,3]].reshape(-1,3)
         # The hairline and hidden roots sit inside the scalp by design.
         # Check the entire region below the ear plus the new free facial ends.
-        facial=m.name.startswith(('Shoulder.','Trace.')) or m.name in L.BANGS or m.name.startswith('Bangs.')
+        facial=m.name.startswith(('Shoulder.','Trace.','Inset.','Cheek.','Curl.','Border.','Silk.')) or m.name in L.BANGS or m.name.startswith('Bangs.')
         pick=p[f,1].min(1) < (1.545 if facial else 1.471)
         if not pick.any():continue
         ids,idx=np.unique(f[pick],return_inverse=True)
@@ -199,7 +199,7 @@ def poses(short=False):
             key=('seated' if sitting else 'studio')+str(yaw)
             q=posed_test(meshes,hair,yaw,sitting,times)
             output[key]=q
-            print(key,len(times),'samples',len(q['intersections']),'contacts',list(q['intersections'].items())[:6],flush=True)
+            print(key,len(times),'samples',len(q['intersections']),'contacts',list(q['intersections'])[:8],flush=True)
     return output
 
 if __name__=='__main__':

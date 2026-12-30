@@ -57,6 +57,18 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
         dx=p[...,0]-loc
         p[...,1]+=h[...,0]*np.exp(-(dx/4.4)**2)
         shade=shade*(1-h[...,1]*np.exp(-(dx/2.1)**2))
+    # Cushion the free ends over the cheekbone and jaw where the yaw
+    # blend first pulls away from the head. Apply before row reduction.
+    x,y,z=np.moveaxis(p,-1,0)
+    if name.startswith(('Inset.','Cheek.','Border.','Curl.')):
+        f=smooth((y-133.)/53.)
+        x+=np.sign(x)*f*(5.8+4.3*smooth((y-187)/20))
+        z+=f*(6.9+4.5*smooth((y-187)/20))
+    # Clearance for the moving shoulder blades including seatDrape.
+    # Use one continuous field on the rear shell and the lining.
+    if name.startswith(('Nape','Drape.','Split.','Fine.','Sway.','Fall.')):
+        z-=smooth((-z-22)/31)*smooth((y-215)/101)*(1-smooth((y-399)/122))*(
+            6.8+6.3*smooth((np.abs(x)-62)/35))*(1-smooth((-z-78)/52))
     ids=simplify(p,.135 if name.startswith(('Trace.', 'Shoulder.', 'Fly.')) else TOL)
     p,n,shade=p[ids],n[ids],shade[ids]
     v=arc((p[:,0]+p[:,nu])*.5)
@@ -214,7 +226,7 @@ def bangs():
             lift+=.96*np.sin(np.pi*(y-y0)/(ty-y0))-.9*t-3.8*smooth((y-112)/45)
             obj_name=name if j==len(parts)//2 else 'Bangs.'+name+str(j)
             panel(obj_name,P,Q,normal(P),normal(Q),edge_a,edge_b,4,
-                  level=lift,roll=.051,thick=1.5,coverage=.63*(1-smooth((t+.04)/.48)),
+                  level=lift,roll=.051,thick=1.5,coverage=(.35 if name=='Lace.R' else .63)*(1-smooth((t+.04)/.48)),
                   ref=([('F',t1)] if lo==0 else None,[('F',t2)] if hi==1 else None))
             lo=hi
 

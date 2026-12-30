@@ -3,7 +3,7 @@ import numpy as np
 from dataclasses import dataclass
 import lines as L
 from curves import (smooth, sat, arc, unit, length, mix, vec, ink, depth, parse, read,
-                    ray, free, top, screen, shell, normal, simplify, Pchip, Fair)
+                    ray, free, top, screen, shell, normal, simplify, Pchip, Fair, lifted_path)
 
 @dataclass
 class Strip:
@@ -47,6 +47,46 @@ def soften(n):
     n=n.copy()
     n[1:-1]=.23*(n[2:]+n[:-2])+.54*n[1:-1]
     return unit(n)
+def flow(name,p,n,nu,shade):
+    # Lift individual roots without cutting into the existing envelope.
+    group,part=name.split('.')
+    side,i=part[:-1],int(part[-1])
+    sgn=1 if side=='Right' else -1
+    high,level,opening,bend,tip=L.RELIEF[side][i]
+    split=group=='Split'
+    centre=(p[:,0]+p[:,nu])*.5
+    axis=unit(p[:,nu]-p[:,0])
+    y=centre[:,1]
+    d=arc(centre)
+    crest=high*smooth((d-1)/22)*(1-smooth((d-38)/110))
+    f=smooth((y-113)/154)
+    relief=level*(1+.42*np.sin((y-opening)*.023+i))
+    if split:relief=2.4-relief*.65
+    depth=crest+f*relief
+    # Preserve the shell in shadow below the long outer layers. Open the
+    # edges progressively, with a different release height on each lock.
+    spread=smooth((y-opening)/(564-opening))
+    end=smooth((y-487)/157)
+    scale=1-spread*(.32 if i in (0,2,4) else .23)
+    p[:]=centre[:,None]+(p-centre[:,None])*scale[:,None,None]
+    surf=unit(n[:,0]+n[:,nu])
+    swing=f*(.51*bend*np.sin((y-opening)*.018)+tip*spread*(1-end))
+    p+=(axis*swing[:,None]+surf*depth[:,None])[:,None]
+    if split:
+        x,dy,z=L.SECOND_TIP[side][i]
+        release=smooth((y-482)/max(1,y[-1]-482))
+        p+=release[:,None,None]*vec([-sgn*x,dy,z])
+    # The fine overlap edge is shaded across the width, not painted as a line.
+    u=np.linspace(0,1,nu+1)
+    valley=np.maximum((1-u)**5,u**5)
+    shade[:,:nu+1]*=1-(.23+.19*f[:,None])*valley
+    # Let the actual surface normals modulate the wide specular band.
+    front=p[:,:nu+1]
+    dn=unit(np.cross(np.gradient(front,axis=1),np.gradient(front,axis=0)))
+    orig=n[:,:nu+1]
+    if np.median((dn*orig).sum(-1))<0:dn=-dn
+    n[:,:nu+1]=unit(mix(orig,soften(dn),.34))
+
 def save(name,p,n,nu,reverse,shade,line,inner=False):
     # UV coordinates on both sides are 0..1 across, 0..1 along mean arc length.
     if p[...,1].min()<34:
@@ -57,10 +97,12 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
         dx=p[...,0]-loc
         p[...,1]+=h[...,0]*np.exp(-(dx/4.4)**2)
         shade=shade*(1-h[...,1]*np.exp(-(dx/2.1)**2))
+    if name.startswith(('Drape.','Split.')):flow(name,p,n,nu,shade)
     # Cushion the free ends over the cheekbone and jaw where the yaw
     # blend first pulls away from the head. Apply before row reduction.
     x,y,z=np.moveaxis(p,-1,0)
     if name.startswith(('Inset.','Cheek.','Border.','Curl.')):
+        if name=='Border.Left':x-=2.45*np.exp(-((y-111)/32.)**2)
         f=smooth((y-133.)/53.)
         x+=np.sign(x)*f*(5.8+4.3*smooth((y-187)/20))
         z+=f*(6.9+4.5*smooth((y-187)/20))
@@ -518,7 +560,10 @@ def drape(side,sgn,middle):
             vel=(c[10]-c[0])/(c[10,1]-c[0,1])*vec([.62,1,.54])
             delta=goal-u0
             p=u0+vel*t[:,None]*delta[1]+(delta-vel*delta[1])*t[:,None]**2.39
-            p+=cn*(1.1*np.sin(t*np.pi)-1.14*(1-t)**6)[:,None]
+            curl=np.sin(t*np.pi)*t**1.4
+            # Catch the light on an arc, then turn away from the main point.
+            p[:,0]+=sgn*((-1)**(i+j))*(3.3+1.2*(i%4))*curl
+            p+=cn*(2.8*np.sin(t*np.pi)-1.14*(1-t)**6)[:,None]
             width=L.FORK_WIDTH[side][i][j]
             strand('End.'+side+str(i)+'.'+str(j),p,cn,
                    width*(.035+smooth(t*3.7))*(1-t**(1.48+.071*width)),N=4,ao=.85+.08*(j%2),line=.27)
@@ -566,6 +611,30 @@ def loose():
         w=width*(.12+smooth(t*3))*(1-t**1.77)
         strand('Silk.%02d.%s'%(j,parent),p,ns,w,N=3 if width>.94 else 2,ao=.92,line=.095)
 
+def layers():
+    t=lin(0,1)
+    for side in ('Left','Right'):
+        for j,(i,start,end,a,b,width,lift,sweep) in enumerate(L.OVERLAY[side]):
+            obj=PARTS['Drape.'+side+str(i)]
+            phase=((j+1)*.37+(.43 if side=='Right' else 0))%1
+            p,n=lifted_path(obj,t,start,end,a,b,lift,sweep,phase,False)
+            w=width*smooth(t*3.6)*(1-t**(1.68+.84*phase))
+            strand('Layer.'+side+str(j),p,n,w,N=4 if width>=5 else 3,
+                   ao=.84+.13*phase,line=.18 if width<5 else .26)
+        for j,(key,start,span,a,b,width,lift,sweep) in enumerate(L.FLY[side]):
+            base={'C':'Cheek.','D':'Drape.','S':'Shoulder.'}[key[0]]
+            parent=base+side+key[1:]
+            obj=PARTS[parent]
+            run=arc((obj.edge(0)+obj.edge(1))*.5)[-1]
+            end=min(.994,start+span/run)
+            phase=((j+2)*.39+(.44 if side=='Right' else 0))%1
+            p,n=lifted_path(obj,t,start,end,a,b,lift,sweep,phase,True)
+            # The pole stays rounded even where a loose hair arches over it.
+            p[:,1]+=.63*np.logaddexp(0.,(.12-p[:,1])/.63)
+            envelope=np.sin(np.pi*t)**(.87+.44*phase)*(1+.33*(1-2*t))
+            w=width*envelope/envelope.max()
+            strand('Fly.%02d.%s'%(j,parent),p,n,w,N=2,ao=.89+.09*phase,line=.055)
+
 def under():
     # One continuous visible inner surface over the nape and shoulder blades.
     t=lin(0,1,162)
@@ -608,6 +677,7 @@ def make():
     drape('Left',-1,middle)
     drape('Right',1,middle)
     loose()
+    layers()
     under()
     t=lin(0,1)
     A,B=[Fair(free(edge),.14)(t) for edge in L.START]

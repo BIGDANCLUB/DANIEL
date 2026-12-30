@@ -4,6 +4,9 @@ from PIL import Image
 
 BASE={'FaceSkin':'ffe6d6','Hair':'24202e','HairInner':'1c1824','EyeWhite':'fffaf7','Iris':'2b2a3c','EyeShine':'ffffff','Lash':'281b1d','LidLine':'995653','Brow':'594049','MouthIn':'57252e','Tongue':'e97480','Teeth':'fff7f1','Metal':'ffce7d','Gem':'1358b6'}
 
+if SOFT:
+    BASE['Brow']='403035'
+
 def paint(name,size):
     a=np.empty((size,size,3),dtype='uint8')
     for i in range(0,size,128):
@@ -114,8 +117,17 @@ def textures(draft=False):
     dest.mkdir(exist_ok=True)
     images={}
     for name in ['FaceSkin','Iris','EyeWhite','MouthIn','Tongue','Hair','Gem']:
-        p=dest/(name+('_draft' if draft else '')+'.png')
+        if SOFT and name=='Iris':continue
+        stem='Iris_a' if name=='Iris' else name
+        p=dest/(stem+('_draft' if draft else '')+'.png')
         if not p.exists() or p.stat().st_mtime<Path(__file__).stat().st_mtime:
-            paint(name,768 if draft else 2048).save(p)
+            im=paint(name,768 if draft else 2048)
+            if not p.exists() or im.tobytes()!=Image.open(p).tobytes():im.save(p)
         images[name]=p
+    if SOFT:
+        from eye_paint import texture
+        for name in ('Iris','Lash'):
+            p=dest/(name+('_draft' if draft else '')+'.png')
+            texture(name,768 if draft else 2048).save(p)
+            images[name]=p
     return images

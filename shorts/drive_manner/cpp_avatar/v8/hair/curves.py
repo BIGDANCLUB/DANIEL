@@ -223,3 +223,28 @@ def top(u,w):
         if ((x-cx)/r)**2+((z-cz)/(f if z>cz else b))**2>1:lo=y
         else:hi=y
     return np.array([x,hi,z])
+
+def lifted_path(parent,t,start,end,a,b,lift,sweep,phase,short):
+    """Arc-length path leaving the actual parent strip, with a soft return."""
+    # A few control points in the moving surface frame, with endpoints
+    # embedded. Smooth out the kinks of the already simplified quad rows.
+    v=np.linspace(0,1,9 if short else 21)
+    p,n=parent.get(mix(start,end,v),mix(a,b,smooth(v)))
+    tangent=unit(np.gradient(p,axis=0))
+    across=unit(np.cross(tangent,n))
+    s=np.sin(np.pi*v)
+    rise=s**1.54*(1+.23*np.sin((2*v+phase)*np.pi))
+    swing=s**1.46*np.cos(np.pi*(.8*v+.34*phase))
+    if not short:
+        rise=.8*s**1.08*(1+.33*np.sin((3*v+phase)*np.pi))
+        swing=s*np.sin(np.pi*(2.26*v+phase))
+    p+=n*(rise*lift-.72*(1-s)**5)[:,None]+across*(sweep*swing)[:,None]
+    path=Fair(p,.31 if short else .64)
+    q=path(t)
+    # Roll fine sections slightly around the tangent so the cross section
+    # remains legible at grazing views. No camera-facing cards.
+    angle=(.87+phase*.36 if short else .24)*np.sign(sweep)
+    twist=angle*(.83+.17*np.sin((v+.3)*np.pi))
+    axis=n*np.cos(twist[:,None])+across*np.sin(twist[:,None])
+    normals=unit(Pchip(path.s,axis)(t))
+    return q,normals

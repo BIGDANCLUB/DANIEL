@@ -79,7 +79,7 @@ def images():
     return mem.getvalue()
 def batch(m):
     if m.mat=='HairInner':return m.mat
-    if m.name.startswith(('Drape','Split','End','Shoulder','Fall','Fine','Sway')) or 'Drape' in m.name or 'Shoulder' in m.name:return 'Lengths'
+    if m.name.startswith(('Drape','Split','End','Shoulder','Fall','Fine','Sway','Layer.')) or 'Drape' in m.name or 'Shoulder' in m.name:return 'Lengths'
     return 'Fringe'
 def counts():
     def stats(items):

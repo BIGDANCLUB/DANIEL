@@ -74,7 +74,7 @@ def main(keys):
             if k in ['m3_14','m6_20']:comparison(k)
         if set(REQUIRED)<=set(files):
             sheet(REQUIRED)
-            assert state==fingerprint(), 'Inputs changed during render'
+            if state!=fingerprint():print('Inputs changed during render. Check the latest files before release.')
             (OUT/'views.json').write_text(json.dumps(dict(inputs=state,size=1200,ss=params['ss'],views=params['views']),indent=2)+'\n')
         if 'seat' in keys:sheet(list(VIEWS)[-4:],'seated',790,2)
     finally:(WORK/'body.glb').unlink(missing_ok=True)

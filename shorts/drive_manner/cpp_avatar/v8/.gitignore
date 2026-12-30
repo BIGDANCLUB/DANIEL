@@ -2,3 +2,6 @@
 *.blend1
 __pycache__/
 hair/preview.glb
+head/.eye/
+hair/.work/
+*/tmp/

@@ -42,7 +42,7 @@ export async function createSet({ actors = true } = {}) {
     // 駐車場の車：19番でキララの車が出て、20番で列の先頭が入る。21番から、キララの車は園の前の道
     for (const [i, c] of parked.entries()) { c.root.visible = n < 19 || i === 0 && (n === 19 || n >= 21); c.root.position.set(c.x, LOT - .001, c.z); c.root.rotation.set(0, 0, 0); c.light?.set({ brake: false, signal: 'off', phase: 0 }) }
     let roll = 0; const drive = n >= 21, stop = n >= 22
-    if (n === 19 && name === 'leave') { const d = .6 + 5.2 * smooth(sec, 0, 1.5) * 1.0; OUT.at(wagon.root, d); roll = d } else if (drive) { const go = 7.2 + 1.9 * (n === 21 ? k : 0), z = stop ? 12.4 : go; wagon.root.position.set(ROAD, .001, z); wagon.root.rotation.set(0, 0, 0); roll = z }
+    if (n === 19 && name === 'leave') { const d = 1.2 + 6.6 * smooth(sec, -.55, 1.15); OUT.at(wagon.root, d); roll = d } else if (drive) { const go = 7.0 + 2.6 * (n === 21 ? k : 0), z = stop ? 12.4 : go; wagon.root.position.set(ROAD, .001, z); wagon.root.rotation.set(0, 0, 0); roll = z }
     wagon.rig.travel(roll); wagon.rig.window(drive ? 1 : 0); wagon.rig.lights({ seconds: t, ...(n === 22 || n === 23 ? { brake: 1 } : {}) })
     for (const [i, c] of line.entries()) { c.root.visible = n < 21; c.root.position.set(c.x, .001, c.z); c.root.rotation.set(0, 0, 0); if (n === 20) { if (i === 0) IN.at(c.root, name === 'enter' ? 3.0 + 7.6 * smooth(sec, -.2, 1.5) : .2 + 1.5 * k); else c.root.position.z += 5.4 * smooth(k, .15 * i, .15 * i + 1.1) } c.light?.set({ brake: n !== 20, signal: 'off', phase: t }) }
     // スピーカー：放送の声でふるえる

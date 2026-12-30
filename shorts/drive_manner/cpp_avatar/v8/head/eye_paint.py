@@ -28,7 +28,7 @@ def iris(u, v, rgb):
         d = np.full_like(x, 4.)
         for (a, b), (c, f) in zip(points, points[1:]+points[:1]):
             d = np.minimum(d, ((c-a)*(y-b)-(f-b)*(x-a))/np.hypot(c-a, f-b))
-        tint(rgb, color, strength*ease(.5+d/blur))
+        tint(rgb, color, strength*.79*ease(.5+d/(blur+.045)))
 
     rgb[:] = (23, 22, 45)
     tint(rgb, '393259', ease((y+.72)*2.3))
@@ -53,32 +53,34 @@ def iris(u, v, rgb):
     facet([(.21,.035),(.88,.38),(.67,.61)], '6d607f', .38)
     facet([(.28,.07),(.91,.12),(.85,.37)], 'c6bac9', .42)
     facet([(.22,-.045),(.92,-.13),(.91,.09)], '39314f', .52)
+    tint(rgb, '343052', .43*pool(.62,-.025,.37,.14))
+    tint(rgb, 'ab8e9c', .24*pool(.52,.49,.48,.36))
     tint(rgb, 'ead5d9', .31*pool(.62,.45,.14,.18))
     # A light peach reflection with a cut upper edge inside the visible aperture.
-    tint(rgb, 'ffd9cd', .62*pool(.0,.67,.43,.35))
-    facet([(-.46,.68),(-.29,.45),(.03,.355),(.30,.46),(.45,.70),
-           (.27,.94),(-.25,.94)], 'f1ccc3', .79, .075)
-    tint(rgb, 'fff0db', .39*pool(.09,.704,.33,.24))
+    tint(rgb, 'ffd9cd', .62*pool(.0,.685,.44,.36))
+    facet([(-.46,.68),(-.29,.47),(.03,.36),(.30,.45),(.45,.70),
+           (.27,.94),(-.25,.94)], 'f1ccc3', .70, .089)
+    tint(rgb, 'ffe0cb', .27*pool(.09,.704,.33,.24))
 
-    tint(rgb, '47374e', (.13+.55*ease((r-.68)*3.1))*ease((r-.45)*2.6))
+    tint(rgb, '47374e', (.083+.57*ease((r-.75)*3.4))*ease((r-.45)*2.6))
     tint(rgb, 'edc3bb', .66*ease((y-.58)*2.7)*pool(.0,.87,.44,.2))
     # The dark outline narrows and fades out in the light at six o'clock.
     low = ease((y-.18)*1.34)
-    tint(rgb, '21172a', ease((r-.838-.090*low)*12.5))
+    tint(rgb, '231426', ease((r-.842-.054*low)*14.0))
     tint(rgb, '100e1e', ease((r-.916-.04*low)*22.))
-    tint(rgb, 'ecc7c0', ease((y-.764)*4.5)*ease((.50-X)*4.8))
+    tint(rgb, 'ecc7c0', ease((y-.810)*5.4)*ease((.388-X)*4.51))
 
     # Slim, hard pupil with a warmer reflected core and a single white pin light.
-    q = np.hypot(x/.183, (y+.012)/.33)
-    tint(rgb, '3b2949', .62*np.exp(-((q-1.)/.29)**2))
-    tint(rgb, '140f20', 1.-ease((q-.87)/.16))
-    tint(rgb, '352031', .74*pool(.0,.104,.129,.192))
-    tint(rgb, '7d5669', .41*pool(.0,.157,.064,.073))
-    tint(rgb, 'd2b8ed', .34*pool(0,-.182,.093,.11))
-    tint(rgb, 'ffffff', 1.-ease((np.hypot(x,y+.183)-.037)/.032))
+    q = np.hypot(x/.184, (y+.040)/.32)
+    tint(rgb, '3b2949', .62*np.exp(-((q-1.)/.205)**2))
+    tint(rgb, '100c1c', 1.-ease((q-.90)/.12))
+    tint(rgb, '352031', .74*pool(.0,.081,.133,.171))
+    tint(rgb, '7d5669', .41*pool(.0,.123,.064,.073))
+    tint(rgb, 'd2b8ed', .34*pool(0,-.213,.093,.11))
+    tint(rgb, 'ffffff', 1.-ease((np.hypot(x,y+.216)-.032)/.026))
     # Short horizontal strokes touch the limbal ring on either side.
-    d = np.hypot(np.maximum(0., abs(X-.873)-.073),
-                 (y-.258+.215*(X-.864))*.88)
+    d = np.hypot(np.maximum(0., abs(X-.881)-.084),
+                 (y-.275+.118*(X-.864))*.83)
     tint(rgb, 'fff2f5', .47*np.exp(-(d/.121)**2))
     tint(rgb, 'ffffff', 1.-ease((d-.042)/.035))
 
@@ -90,10 +92,12 @@ def lash(u, v, rgb, name):
     rgb[:] = (25, 15, 25)
     if name.startswith('Upper.'):
         tint(rgb, '0c0a14', .82*np.exp(-((x-.48)/.36)**2))
-        tint(rgb, '59404a', .55*np.exp(-((x-.47)/.21)**2-((edge-.42)/.30)**2))
+        tint(rgb, '57424a', .53*np.exp(-((x-.47)/.21)**2-((edge-.42)/.30)**2))
+        sheen = np.exp(-((x-.442)/.042)**2)+.6*np.exp(-((x-.556)/.063)**2)
+        tint(rgb, 'ab9384', .31*sheen*np.exp(-((edge-.38)/.21)**2))
         tint(rgb, '9c5146', .80*ease((.32-x)*3.6))
-        tint(rgb, '68302d', .77*ease((x-.71)*3.9)*(.32+.68*edge))
-        tint(rgb, 'a34c36', .68*ease((x-.866)*7.6)*edge)
+        tint(rgb, '532023', .83*ease((x-.69)*4.1)*(.41+.59*edge))
+        tint(rgb, '984436', .83*ease((x-.835)*6.8)*edge)
     elif name.startswith('Lower edge.'):
         rgb[:] = (153, 71, 53)
         tint(rgb, '4c2024', .81*ease((x-.68)*3.4)*(1.-.63*edge))
@@ -103,7 +107,7 @@ def lash(u, v, rgb, name):
         if name.endswith(('.10','.11')):
             tint(rgb, '813c32', .62)
         if name.endswith('.00'):
-            tint(rgb, '7e392a', .78*ease((x-.28)*1.98)*edge)
+            tint(rgb, '6e2923', .65*(.33+.67*edge))
 
 
 def texture(name, size):

@@ -380,7 +380,7 @@ def eyes(state=''):
                     if SOFT and mat=='Iris':
                         # Keep the two optical centres and horizontal diameters fixed.
                         # Round the lower edge into the actual opening in B.
-                        y=cy+((17.70 if b<0 else 14.63)*b)*v*scale
+                        y=cy+((18.03 if b<0 else 13.96)*b)*v*scale
                     z=skin_depth(x,y)+inset(x)*(dep+indent*v*v)
                     row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
                 if i<k:m.span(prev,row)
@@ -389,8 +389,8 @@ def eyes(state=''):
         disk('Iris','Iris',0,0,16.77,20.91 if SOFT else 20.2,-3.41,64,10,1.25)
         if SOFT:
             # dx and shear live in screen coordinates, including on the left mesh.
-            disk('Dew','EyeShine',-5.08,-6.02,1.48,1.24,-2.39,40,2,0,-.19)
-            disk('Spark','EyeShine',6.18,-4.89,.91,.82,-2.38,24,2,0,.11)
+            disk('Dew','EyeShine',-5.19,-6.14,1.33,1.25,-2.39,40,2,0,-.19)
+            disk('Spark','EyeShine',6.54,-4.75,.98,.81,-2.38,24,2,0,.11)
             eye_detail.draw(stroke,s,side,e)
             continue
         disk('Dew','EyeShine',-7.13,-3.3 if e=='relaxed' else -6.16,4.66,3.46,-1.59,40,2,0,-.66)

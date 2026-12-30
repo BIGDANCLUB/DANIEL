@@ -274,7 +274,7 @@ def bangs():
             lift+=.96*np.sin(np.pi*(y-y0)/(ty-y0))-.9*t-3.8*smooth((y-112)/45)
             obj_name=name if j==len(parts)//2 else 'Bangs.'+name+str(j)
             panel(obj_name,P,Q,normal(P),normal(Q),edge_a,edge_b,4,
-                  level=lift,roll=.051,thick=1.5,coverage=(.35 if name=='Lace.R' else .63)*(1-smooth((t+.04)/.48)),
+                  level=lift,roll=.051,thick=1.5,coverage=(.59 if name=='Lace.R' else .63)*(1-smooth((t+.04)/.48)),
                   ref=([('F',t1)] if lo==0 else None,[('F',t2)] if hi==1 else None))
             lo=hi
 
@@ -335,13 +335,13 @@ def fringe():
             # The overlap scales down with the brush point, never to a fork.
             p,pn=rail(max(0,lo-.019))
             q,qn=rail(min(1,hi+.019))
-            valley=mix(.16,.51,blend)
+            valley=mix(.16,.83,blend)
             e1=edge(key,fy,side=='Right') if i==0 else (valley,.69,i%2)
             e2=(ink(s,fy),1.1,0) if i==3 else (valley,.69,1-i%2)
             ref=([('F',base+' '+end)] if i==0 else None,[('F',txt)] if i==3 else None)
             obj=panel('Shoulder.'+side+str(i),p,q,pn,qn,e1,e2,3,
                       level=(.48+.19*(i%2))*smooth(height/37)*(1-blend),
-                      roll=.033,thick=.73,ao=[.94,1.,.97,.89][i],line=.19,
+                      roll=.039,thick=.73,ao=[.84,1.,.93,.8][i],line=.21,
                       coverage=.83*(1-blend),ref=ref)
             tracks.append(obj)
         v=arc(.5*(tracks[0].edge(0)+tracks[-1].edge(1)))
@@ -455,7 +455,7 @@ def temple_panels(side,sgn,guide):
     # A depth difference in the covered section keeps all rows in order.
     crown_edge=rails[-1]
     z0=crown_edge[:,2]+4.7+10.2*smooth(r)
-    bottom[:,2]+=6.6*np.exp(-((r-.85)/.16)**2)
+    bottom[:,2]+=8.7*np.exp(-((r-.85)/.16)**2)
     bottom[:,2]=mix(z0,bottom[:,2],smooth((r-.41)/.79))
     bottom[:,1]=mix(crown_edge[:,1]+6.+29.*r,bottom[:,1],smooth((r-.39)/.54))
     for i,k in enumerate(division[:-1]):

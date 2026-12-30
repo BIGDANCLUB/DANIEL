@@ -196,10 +196,12 @@ def glb(images,preview=False):
         mesh=dict(name=name,primitives=[prim])
         names=list(dict.fromkeys(k for m in group for k in m.shapes))
         if SOFT and name=='EyeWhite' and names:
-            # F1 derives this order from the backing plate and then the tear
-            # film. The plate now also recedes in relaxed. Keep its old index.
-            names.remove('relaxed')
-            names.insert(names.index('surprised')+1,'relaxed')
+            # The backplate now also follows the cast shadow. Keep the
+            # indices assigned by the original plate and tear-film islands.
+            order=('blink blinkRight closedSmile delight smilingEyes happy angry sad '
+                   'surprised relaxed scream worried openSmile grin smile notice blinkLeft').split()
+            assert set(names)==set(order)
+            names=order
         if names:
             mesh.update(extras=dict(targetNames=names),weights=[0.]*len(names))
             prim['targets']=[]

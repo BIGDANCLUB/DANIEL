@@ -3,7 +3,8 @@ const fs = require('fs'), path = require('path'), {chromium} = require('playwrig
 const root = path.resolve(__dirname, '../../..'), deps = path.join(root, 'cpp_avatar/staff/.cache/node_modules')
 ;(async () => {
  const request=JSON.parse(process.argv[2]||'{}')
- const output=request.eyeScratch?'.eye':'out'
+ const scratch=request.eyeScratch
+ const output=/^review-[a-zA-Z0-9_-]+$/.test(scratch)?path.join('.eye',scratch):'out'
  const b = await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-gpu-watchdog','--disable-dev-shm-usage'],env:{...process.env,CHROMIUM_WEBGL_RENDERER:'lavapipe',LP_NUM_THREADS:'1'}})
  try {
   const p = await b.newPage()

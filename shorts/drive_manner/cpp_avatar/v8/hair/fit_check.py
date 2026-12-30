@@ -43,7 +43,7 @@ def cameras(parts,keys):
             rays[key+'.'+side]=[(p,cam-p) for p in half if skin.ray_cast(p,cam-p)[0] is None]
     return rays
 
-def visibility(parts,full=True):
+def visibility(parts,full=True,step=.15):
     from mathutils.bvhtree import BVHTree
     keys=['bang_front','bang_minus32','bang_plus32','minus40','plus40','bang_high','m3_14','m6_20']
     rays=cameras(parts,keys)
@@ -59,7 +59,7 @@ def visibility(parts,full=True):
         start+=len(p)
     p,u,idx=np.vstack(v),np.vstack(uv),np.vstack(f).tolist()
     j,w=weights(p)
-    times=[None,*np.arange(0,14,.15)] if full else [None,0,1.2,2.4,4.5,7.2,10.35,13.05]
+    times=[None,*np.arange(0,14,step)] if full else [None,0,1.2,2.4,4.5,7.2,10.35,13.05]
     for t in times:
         q=p*1000 if t is None else animate(p,u,j,w,t,0,0)
         b=BVHTree.FromPolygons(q.tolist(),idx,all_triangles=True)
@@ -67,7 +67,7 @@ def visibility(parts,full=True):
             hits=sum(b.ray_cast(x,d)[0] is not None for x,d in lines)
             if hits>out[key]['max_hidden']:
                 out[key].update(max_hidden=hits,time_s=t)
-    return dict(frames=len(times),inner_iris=out)
+    return dict(frames=len(times),step_s=step if full else None,inner_iris=out)
 
 def clearance(parts):
     face=surface([parts['Face']])
@@ -125,7 +125,7 @@ def main():
     make()
     parts=actor()
     short='--sample' in sys.argv
-    data=visibility(parts,not short)
+    data=visibility(parts,not short,.025 if '--dense' in sys.argv else .15)
     data['rest_mm']=clearance(parts)
     data['sway']=side_motion()
     print(data)

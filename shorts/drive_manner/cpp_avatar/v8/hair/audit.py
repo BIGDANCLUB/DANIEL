@@ -174,6 +174,55 @@ def clearance(bodies,yaw,arms):
 def at_height(curve,h):
     return np.stack([np.interp(h,curve[:,1],x) for x in curve.T],-1)
 
+def brush_metrics(side,group):
+    """Measure the finished rings, including the recessed centre overlap."""
+    import lines as L
+    specs=L.CENTRE_TIPS if side=='Middle' else L.TIP_GROUPS[side]
+    sizes=[len(g[0]) for g in specs]
+    assert sum(sizes)==len(group) and min(sizes)>=2 and max(sizes)<=4
+    locks=[group[a:b] for a,b in zip(np.cumsum([0]+sizes),np.cumsum(sizes))]
+    tips=np.array([np.vstack([m.p[-1] for m in g]).mean(0) for g in locks])
+    breadth=[length(np.ptp(np.vstack([m.p[-1] for m in g]),axis=0)) for g in locks]
+    tails=([g[-1][0]-g[1][0] for _,g in specs] if side=='Middle' else [g[2] for g in specs])
+    assert max(breadth)<.30 and min(tails)>=18 and max(tails)<=26
+    # Measure the taper's actual 3-D length as well as its vertical span.
+    arcs=[]
+    for locks_in_tip,tip,dy in zip(locks,tips,tails):
+        h=np.linspace(tip[1]-dy,tip[1],130)
+        centre=np.mean([at_height(m.edge(j),h) for m in locks_in_tip for j in (0,1)],axis=0)
+        arcs.append(length(np.diff(centre,axis=0)).sum())
+    assert min(arcs)>=18 and max(arcs)<=26
+    delta=np.diff(tips[:,1])
+    assert np.all(np.diff(tips[:,0])>0) and np.all((abs(delta)>=4)&(abs(delta)<=10))
+    if side=='Middle':
+        k=len(locks)//2
+        assert np.all(delta[:k]>0) and np.all(delta[k:]<0)
+        drop=tips[k,1]-tips[[0,-1],1]
+        assert np.all((drop>=8)&(drop<=14))
+    else:
+        assert np.all(delta*(1 if side=='Right' else -1)>0)
+        drop=np.array([np.ptp(tips[:,1])])
+        assert 18<=drop[0]<=28
+    # Follow the slit up from the shorter end in the frontal projection.
+    # Widths under a tenth of a millimetre count as closed.
+    cuts=[]
+    for i,(left,right) in enumerate(zip(locks,locks[1:])):
+        end=min(tips[i:i+2,1])
+        h=np.arange(end-.05,112.,-.05)
+        a=np.maximum.reduce([at_height(m.edge(1),h)[:,0] for m in left])
+        b=np.minimum.reduce([at_height(m.edge(0),h)[:,0] for m in right])
+        if side=='Middle' and i==1:
+            lap=PARTS['Bangs.Lap'].edge(1)
+            a=np.maximum(a,np.where(h<=lap[-1,1],at_height(lap,h)[:,0],a))
+        stop=np.flatnonzero(b-a<=.1)
+        assert len(stop)
+        cuts.append(float(round(end-h[stop[0]],2)))
+    assert 6<=min(cuts) and max(cuts)<=16, (side,cuts)
+    return dict(sizes=sizes,points_xy_mm=tips[:,:2].round(2).tolist(),
+                height_difference_mm=drop.round(2).tolist(),taper_y_mm=np.round(tails,2).tolist(),
+                taper_arc_mm=np.round(arcs,2).tolist(),cuts_mm=cuts,
+                tip_diameter_mm=np.round(breadth,3).tolist())
+
 def fringe():
     # Use the new brow midpoint on the assembled head. Measure the visible
     # strips, excluding the narrow overlap behind the moving central seam.
@@ -192,7 +241,7 @@ def fringe():
                           mean_pitch_mm=round(float(pitch.mean()),2),
                           tips_mm=np.round(ends,2).tolist(),stagger_mm=round(float(np.ptp(ends)),2))
         assert 8<=len(group)<=14
-        assert 4<=np.ptp(ends)<=10.1
+        result[side]['brush']=brush_metrics(side,group)
     assert 35<=result['Middle']['width_mm']<=45
     result['openings_mm']=[round(result[b]['span_x_mm'][0]-result[a]['span_x_mm'][1],2)
                            for a,b in [('Left','Middle'),('Middle','Right')]]

@@ -42,6 +42,11 @@ def paint(name,size):
             tint('ffe3da',.27*g((u-.62)/.005,(v-.861)/.023))
             tint('eeb4a6',.65*((v>=.737)&(v<=.759)))
             tint('e79c8f',.67*((v>.759)&(v<=.774)))
+            if SOFT:
+                # Only the nasal side of the two lid rims. Balance the falloff
+                # across both shaders. The rest of the face stays byte exact.
+                from eye_paint import feather
+                feather(img,r,y,u,v)
         if name=='Iris':
             x,y=2*u-1,2*v-1
             r=np.sqrt(x*x+y*y)
@@ -84,13 +89,13 @@ def paint(name,size):
                 t=(19.+74.*x-MEDIAL)/WIDTH
                 top=np.array([trace(float(q))[0] for q in t[0]],dtype='f')
                 depth=y*45.+218.-top
-                tint('a9a8c3',.57*(1-ease((depth-3.)/7.3)))
-                tint('78758a',.68*(1-ease((depth-1.1)/6.4)))
-                tint('eca99e',.25*g((t-.92)/.17,(y-.46)/.29))
-                tint('a24936',.48*g((t-1.01)/.106,(y-.461)/.185))
+                tint('9d9ab8',.59*(1-ease((depth-4.2)/5.3)))
+                tint('777689',.63*(1-ease((depth-3.85)/2.48)))
+                tint('eca08b',.28*g((t-.94)/.21,(y-.46)/.29))
+                tint('a24936',.56*g((t-1.01)/.106,(y-.461)/.185))
                 tint('8a3828',.49*g((t-1.02)/.063,(y-.48)/.119))
-                tint('ffe0ca',1.-ease((t-.018)/.206))
-                tint('ffbab0',.63*(1.-ease((t-.027)/.143)))
+                tint('ffe4d4',1.-ease((t-.072)/.198))
+                tint('ffdbcd',.28*(1.-ease((t-.082)/.121)))
             else:
                 tint('a19eba',np.clip(.97-(y-.236-.294*((x-.5)*2)**2)*3.88,0,.98)+.14*((x-.5)*2)**2)
         if name=='MouthIn':
@@ -134,9 +139,10 @@ def textures(draft=False):
     images={}
     for name in ['FaceSkin','Iris','EyeWhite','MouthIn','Tongue','Hair','Gem']:
         if SOFT and name=='Iris':continue
-        stem='Iris_a' if name=='Iris' else 'EyeWhite_b' if SOFT and name=='EyeWhite' else name
+        lid_chart=SOFT and name in ('EyeWhite','FaceSkin')
+        stem='Iris_a' if name=='Iris' else name+'_b' if lid_chart else name
         p=dest/(stem+('_draft' if draft else '')+'.png')
-        if not p.exists() or p.stat().st_mtime<Path(__file__).stat().st_mtime:
+        if lid_chart or not p.exists() or p.stat().st_mtime<Path(__file__).stat().st_mtime:
             im=paint(name,768 if draft else 2048)
             if not p.exists() or im.tobytes()!=Image.open(p).tobytes():im.save(p)
         images[name]=p

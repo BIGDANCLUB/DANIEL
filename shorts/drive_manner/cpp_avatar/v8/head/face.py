@@ -356,14 +356,27 @@ def eyes(state=''):
         for i in range(37):
             x=19+74*i/36
             row=[]
+            if SOFT:line,shift=eye_detail.shade_offset(x,e)
             for j in range(23):
-                y=213+53*j/22
-                row.append(m.v((x*s,y,skin_depth(x,y)-4.42*inset(x)-(.55 if shut else 0)),((x-19)/74,(y-218)/45)))
+                base=213+53*j/22
+                # Carry the upper shadow with the blink and keep coverage at
+                # the lower rim. The chart remains fixed in drawing space.
+                y=base+shift*sat((266.-base)/(266.-line)) if SOFT else base
+                # A linear blend of the two ends of a blink cuts across
+                # the bowed socket. Reserve depth for the intermediate frames.
+                z=skin_depth(x,y)-4.42*inset(x)-(.55 if shut else 0)
+                if SOFT:z-=.224*abs(shift)
+                row.append(m.v((x*s,y,z),((x-19)/74,(base-218)/45)))
             if i:m.span(row,prev,False)
             prev=row
         gazeX={'lookLeft':6.84,'lookRight':-6.84}.get(e,0.)
         gazeY={'lookUp':-5.82,'lookDown':4.3,'angry':2.45,'sad':2.44,'worried':.58,'surprised':1.38,'relaxed':11.65}.get(e,0.)
         scale={'surprised':.947,'scream':.85,'notice':.978,'worried':.923,'relaxed':.919}.get(e,1.)
+        if SOFT:
+            # In the two lower portraits the iris still meets the lower lid
+            # as the upper lid opens. Reserve white below for a full scream.
+            gazeY+={'worried':.79,'surprised':1.17,'notice':1.29,'scream':1.57}.get(e,0.)
+            if e=='surprised':scale=.974
         def disk(name,mat,dx,dy,rx,ry,dep,n,k,indent,shear=0.):
             m=Mesh(name+'.'+side,mat,flip=s<0,line=.12)
             # Sight rays from the two optical centres meet 1.5 m forward.
@@ -376,7 +389,9 @@ def eyes(state=''):
                 for j in range(n):
                     a,b=unitcircle(j,n)
                     x=cx+rx*a*v*scale
-                    radius=ry if b<0 or mat!='Iris' or not SOFT else eye_detail.IRIS_BOTTOM
+                    radius=ry
+                    if SOFT and mat=='Iris':
+                        radius=(20.15+(ry-20.15)*(b*v)**4 if b<0 else eye_detail.IRIS_BOTTOM)
                     y=cy+(radius*b+shear*a*s)*v*scale
                     z=skin_depth(x,y)+inset(x)*(dep+indent*v*v)
                     row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
@@ -388,8 +403,8 @@ def eyes(state=''):
         disk('Iris','Iris',0,0,rx,above,-3.41,64,10,1.25)
         if SOFT:
             # dx and shear live in screen coordinates, including on the left mesh.
-            disk('Dew','EyeShine',-4.03,-7.12,1.32,1.25,-2.39,40,2,0,-.19)
-            disk('Spark','EyeShine',7.42,-5.81,.91,.82,-2.38,24,2,0,.11)
+            disk('Dew','EyeShine',-3.93,-7.03,1.48,1.34,-2.39,40,2,0,-.19)
+            disk('Spark','EyeShine',7.03,-5.74,.96,.85,-2.38,24,2,0,.11)
             eye_detail.draw(stroke,s,side,e)
             continue
         disk('Dew','EyeShine',-7.13,-3.3 if e=='relaxed' else -6.16,4.66,3.46,-1.59,40,2,0,-.66)

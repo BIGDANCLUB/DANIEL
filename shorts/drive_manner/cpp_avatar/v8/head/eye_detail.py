@@ -1,5 +1,5 @@
 """B's lids. Landmarks are in the original stills, before compositing or crop."""
-from math import cos, hypot, pi, sin, sqrt
+from math import cos, hypot, pi, sin, exp
 from functools import lru_cache
 from mesh import RIM, mix, sat, smooth, Curve
 from expression import CHEEKS, closed, eyebrow, eyelid, state_of
@@ -28,11 +28,11 @@ FILM = [
 WIDTH = 61*.92
 MEDIAL = 56.5-WIDTH/2
 OUTER = MEDIAL+WIDTH
-TOP = 228.61
+TOP = 228.87
 HEIGHT = 25.435*1.08
 IRIS_WIDTH = 31.25
 IRIS_HEIGHT = 1.25*IRIS_WIDTH
-IRIS_BOTTOM = 14.49
+IRIS_BOTTOM = 15.30
 INNER_TIP = 3.60
 WING = 7.40
 
@@ -42,7 +42,7 @@ def register(rows, crown):
     # The frames have different tilt and proportions. Fix the two canthi and
     # the broad crown independently, then scale the height at the pupil.
     left,right=rows[0][0],rows[-1][0]
-    shift=Curve([(0,left),(.435,crown),(1,right)])
+    shift=Curve([(0,left),(.424,crown),(1,right)])
     top,bottom=curve(crown)
     def sample(u):
         return tuple((v-top)/(bottom-top) for v in curve(shift(u)[0]))
@@ -60,10 +60,15 @@ def trace(u):
     c,d=film(u)
     # Keep the sketch's quiet, flat lower edge and the softer video corner.
     def combine(v,w,weight):
-        return (mix(v,w,weight)+(.439-mix(still(0.)[0],film(0.)[0],weight))*(1.-u)**4
-                +(.382-mix(still(1.)[0],film(1.)[0],weight))*u**4)
+        return (mix(v,w,weight)+(.425-mix(still(0.)[0],film(0.)[0],weight))*(1.-u)**4
+                +(.422-mix(still(1.)[0],film(1.)[0],weight))*u**4)
     upper=combine(a,c,.42)
+    # Ease the underside over the pupil, with a long fall toward the temple.
+    upper-=.0042*(1.-smooth(abs(u-.434)/.33))*smooth(abs(u-.434)/.18)
     lower=combine(b,d,.32)
+    # The lower nasal contour is almost unpainted in both stills. Continue
+    # the shallow return seen in eye.png instead of cutting a square notch.
+    lower-=.173*(1.-exp(-22*u))*(1.-smooth(u/.378))
     return TOP+HEIGHT*upper,TOP+HEIGHT*lower
 
 
@@ -78,7 +83,17 @@ def offset(u,top,pose):
     if closed(pose) or pose=='relaxed':
         return 0.
     y=trace(u)[0 if top else 1]
+    if pose=='surprised' and top:
+        y+=.97*max(0.,sin(pi*u))**.74
     return y-(overlap(u) if top else 0.)-eyelid(u,top,'')[1]
+
+
+def shade_offset(x,pose):
+    """Distance from the registered cast shadow to the moving upper lid."""
+    u=sat((x-MEDIAL)/WIDTH)
+    neutral=trace(u)[0]
+    target=eyelid(u,True,pose)[1]+offset(u,True,pose)+overlap(u)
+    return neutral,target-neutral
 
 
 def seat(m,state):
@@ -109,6 +124,11 @@ def conform(skin,state,depth):
                     slope=.0113 if pose=='blink' else .088
                     yy-=slope*(RIM-k)*smooth((k-11)/4)*(1.-smooth(u/.11))
                 skin.p[i]=xx,yy,z+depth(xx,yy)-depth(x,y)
+                # look expands the back faces by COLOR_0.g. Suppress this
+                # second outline, especially across the unlined inner corner.
+                if k>=12:
+                    ao,line,var=skin.colors[i]
+                    skin.colors[i]=ao,line*(1.-smooth((k-12)/3)),var
 
 
 # Lower edge of the band is the trace. Thickness is independent of the
@@ -117,14 +137,14 @@ INK=Curve([(-INNER_TIP/WIDTH,.026),(.0,1.72),(.081,2.81),(.22,4.29),
            (.38,5.35),(.59,5.91),(.75,5.72),(.92,5.26),(1.,4.43),(1+WING/WIDTH,.025)])
 
 # temple to pupil. Root, horizontal reach, rise, base width and curl.
-UP=[(.912,10.38,2.34,3.18,1.11),
-    (.822,8.80,3.04,2.75,1.58),
-    (.764,6.91,2.18,1.92,1.05),
-    (.675,5.60,4.07,2.31,1.36),
-    (.506,2.42,2.66,1.36,.49)]
-DOWN=[(.552,.72,2.20,.98),(.610,1.25,1.31,.84),
-      (.688,1.24,2.05,.92),(.741,1.53,1.09,.76),
-      (.812,1.92,.78,.67)]
+UP=[(.912,9.64,1.41,3.55,.96),
+    (.855,8.17,3.74,3.41,1.78),
+    (.798,5.67,1.78,1.88,.84),
+    (.674,4.38,4.32,2.62,1.01),
+    (.543,1.71,2.48,1.43,.65)]
+DOWN=[(.507,.62,2.23,1.12),(.566,1.13,1.37,.91),
+      (.635,1.22,2.09,1.06),(.683,1.41,1.04,.83),
+      (.779,1.91,1.04,.83)]
 
 
 def draw(stroke,s,side,pose):
@@ -151,18 +171,29 @@ def draw(stroke,s,side,pose):
         else:
             h=overlap(v)
         return lid(v,True)+h
+    pivot=.843 if shut else .889
+    reach=1.+WING/WIDTH-pivot
+    def middle(u):
+        return edge(u)-.5*ink(u)
     def band(u):
         w=ink(u)
         y=edge(u)
         if u<0.:
             # Only the tip of the upper brush crosses the medial seam.
             t=-u*WIDTH/INNER_TIP
-            y+=t*(.87 if relaxed else -1.62 if blink else 2.84 if shut else 3.04)
-        if u>1.:
-            # Continue the stroke laterally, ending nearly level. The width
-            # falls away above and below, rather than lifting into a hook.
-            t=(u-1)*WIDTH/WING
-            y+=(-ink(1.)*.46+.62)*smooth(t)+1.78*t*(1-t)
+            if shut:
+                return middle(0.)+t*(-1.19 if blink else 1.23)-.5*w,w
+            y+=t*(1.18 if relaxed else 3.22)
+        if u>pivot:
+            # Join the terminal stroke on a common tangent. The downward
+            # sweep of the blink and the smile arch have opposite tangents.
+            t=sat((u-pivot)/reach)
+            start=middle(pivot)
+            tangent=(middle(pivot+.002)-middle(pivot-.002))*reach/.004
+            last=lid(1.,True)+(-.95 if blink else .45 if shut else .14)
+            end=-.99 if blink else 1.32 if shut else 1.14
+            mid=mix(start,last,smooth(t))+t*(1.-t)*mix(tangent,-end,t)
+            y=mid+.5*w
         return y-w,w
     length=WIDTH+INNER_TIP+WING
     def upper(v):
@@ -172,11 +203,15 @@ def draw(stroke,s,side,pose):
     stroke('Upper.'+side,'Lash',s,upper,64,8,.71,line=.26)
 
     def crease(u):
-        y,_=band(u)
-        return y-(2.43+1.61*sin(pi*sat((u-.087)/.948))**.81)*(.77 if relaxed else 1.)
+        # A slightly wider radius than the ink below it. Filter out the tiny
+        # slope changes of the individual tracing marks in the pencil line.
+        y=sum(band(u+d*.031)[0]*weight for d,weight in
+              ((-3,1),(-2,6),(-1,15),(0,20),(1,15),(2,6),(3,1)))/64
+        space=3.22+2.26*sin(pi*sat((u-.113)/.901))**.81
+        return y-space*(.67 if relaxed else .77 if shut else 1.)
     def fold(t):
-        u=.151+.816*t
-        return xv(u),crease(u),0.,.026+.73*sin(pi*t)**.77,1.46
+        u=.162+.823*t
+        return xv(u),crease(u),0.,.022+.715*sin(pi*t)**.86,1.46
     # Back the same line at its widest point with the second rolled section.
     def support(t):
         u=.462+.447*t
@@ -185,8 +220,8 @@ def draw(stroke,s,side,pose):
     def corner(v):
         u=(2+v)/3
         taper=v**5
-        w=(.022+.37*sin(v*pi*.68)+2.68*taper)*(.23 if shut else 1.)
-        return xv(u)+.09*w,lid(u,False)-.54*taper,w*.92,w*.75,2.21
+        w=(.022+.34*sin(v*pi*.68)+3.74*taper)*(.23 if shut else 1.)
+        return xv(u)+.026*w,lid(u,False)-(.26 if shut else 1.86)*taper,w*.96,w*.64,2.21
     stroke('Lower edge.'+side,'Lash',s,corner,24,6,.25,line=.14)
     stroke('Fold.'+side,'LidLine',s,fold,41,4,.19,line=.14)
 
@@ -209,7 +244,7 @@ def draw(stroke,s,side,pose):
         top,w=band(root)
         if relaxed:rise*=.79
         if blink:
-            rise*=-.75
+            rise*=-.62 if root<.74 else -.75
             reach*=.88
             curl*=-.69
         if shut and j%len(UP)==4:
@@ -226,7 +261,7 @@ def draw(stroke,s,side,pose):
             dy=end-start+curl*pi*cos(pi*f)
             k=(.024+width*(1.-f)**1.3)/hypot(dx,dy)
             if under:k*=.76*(1.-.92*t)
-            return x,y,-dy*k,dx*k,2.15+2.36*f**1.6-(.53 if under else 0.)
+            return x,y,-dy*k,dx*k,1.63+2.48*f**2.36-(.63 if under else 0.)-(1.18 if shut and j%5==4 else 0.)
         return strand
 
     def lining(start):
@@ -247,9 +282,9 @@ def draw(stroke,s,side,pose):
             reach=f*(.22 if shut else 1.)
             x=xv(root)+dx*reach-.27*sin(pi*reach)
             y=lid(root,False)+dy*reach-(.37 if shut else .08)
-            k=(.024+w*(1.-t)**1.28)/hypot(dx,dy)
+            k=(.024+1.29*w*(1.-t)**1.12)/hypot(dx,dy)
             if j>=5:k*=.65
-            return x,y,-dy*k,dx*k,1.13+1.05*smooth(f/.29)+.63*f-(.38 if j>=5 else 0.)
+            return x,y,-dy*k,dx*k,1.44+.34*smooth(f/.48)+.25*f-(.32 if j>=5 else 0.)
         stroke('Lower lash.%s.%02d'%(side,j),'LidLine',s,lower,7,4,.15,line=.12)
 
     def tear(t):

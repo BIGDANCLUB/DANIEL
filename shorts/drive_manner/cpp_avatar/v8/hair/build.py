@@ -10,10 +10,29 @@ from PIL import Image
 from sheets import make,PARTS,Fair,smooth
 
 HERE=Path(__file__).resolve().parent
-MERGED=HERE/'../../out/minase_v8n.vrm'
+MERGED=HERE/'.work/actor.vrm'
+ACTOR_INPUTS=('../head/head_b.glb','../body/body.glb','../../out/minase_v7.vrm',
+              '../merge/assemble.py','../merge/soft.py','../merge/neck.py','../merge/shape.py','hair.glb')
+
+def ensure_actor():
+    # Assemble locally so concurrent exports in ../../out cannot mix versions.
+    import subprocess
+    if MERGED.exists() and all((HERE/f).stat().st_mtime_ns<=MERGED.stat().st_mtime_ns
+                               for f in ACTOR_INPUTS if (HERE/f).exists()):
+        return
+    MERGED.parent.mkdir(exist_ok=True)
+    temp=MERGED.with_name(f'actor-{os.getpid()}.vrm')
+    try:
+        subprocess.run([sys.executable,'-B','assemble.py',str(temp),'../head/head_b.glb'],
+                       cwd=HERE/'../merge',check=True)
+        temp.replace(MERGED)
+    finally:
+        temp.unlink(missing_ok=True)
+
 OUT=HERE/'out'
 OUT.mkdir(exist_ok=True)
 def read_glb(f):
+    if f==MERGED:ensure_actor()
     with open(f,'rb') as src:
         src.seek(12)
         n=struct.unpack('<I',src.read(4))[0]

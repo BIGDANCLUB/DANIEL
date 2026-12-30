@@ -1,4 +1,4 @@
-"""Read back B. Use --base path/to/F1.glb to check the edit boundary."""
+"""Read back B. Check the archived GLB and optionally the assembled performance."""
 from pathlib import Path
 from itertools import product, combinations
 from argparse import ArgumentParser
@@ -202,7 +202,7 @@ def poses(data, extended=False):
 def check_views(morph,tris,gazes):
     # Orthographic front, three-quarter and grazing sight lines. Verify that
     # any glint still visible in the aperture is backed by the iris itself.
-    angles=[0,35,-35,65,-65,85,-85,90,-90]
+    angles=[0,32,-32,35,-35,65,-65,85,-85,90,-90]
     cases=[{},*({k:1.} for k in BLINK+EMOTION if k!='press')]
     cases.extend({'blink':b,'smile':s} for s,b in product((0.,.5,1.),(.4,.8,.98,1.)))
     count=visible=0
@@ -237,6 +237,7 @@ def check_views(morph,tris,gazes):
 def main():
     parser = ArgumentParser()
     parser.add_argument('--base',type=Path)
+    parser.add_argument('--assembled',type=Path,help='Also check the merged VRM in its final coordinates')
     parser.add_argument('--preview',action='store_true')
     parser.add_argument('--b',action='store_true')
     parser.add_argument('--extended',action='store_true')
@@ -245,10 +246,19 @@ def main():
     data = read(source=path)
     report = {'sha256':sha256(path.read_bytes()).hexdigest(),'validator':validator(path)}
     if args.base:
-        report['F1']=unchanged(args.base,data)
+        report[args.base.stem]=unchanged(args.base,data)
     report['geometry']=poses(data,args.extended)
+    if args.assembled:
+        merged=read(source=args.assembled)
+        vrm=merged[0]['extensions']['VRMC_vrm']
+        groups=vrm['expressions']
+        assignments={k:e['morphTargetBinds'] for g in groups.values() for k,e in g.items()}
+        assert all(assignments.get(k) for k in KEYS)
+        report['assembled']={'sha256':sha256(args.assembled.read_bytes()).hexdigest(),
+                             'bound_expressions':len(KEYS),'geometry':poses(merged,args.extended)}
     print(json.dumps(report,indent=2))
-    for check,measurement in report['geometry']['checks'].items():
-        assert measurement['mm']>0.,(check,measurement)
+    for version in [report]+([report['assembled']] if args.assembled else []):
+        for check,measurement in version['geometry']['checks'].items():
+            assert measurement['mm']>0.,(check,measurement)
 
 if __name__=='__main__':main()

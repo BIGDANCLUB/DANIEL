@@ -129,9 +129,61 @@ def eye_clearance():
     width=np.ptp(parts['Iris.L'].p[:,0])
     shine=np.ptp(parts['Dew.L'].p[:,0])
     assert (.06<shine/width<.10) if SOFT else (.273<shine/width<.282)
-    assert (25.<height<26.) if SOFT else (23.5<height<24.5)
-    return dict(opening_at_pupil_px=round(height,3),iris_width_px=round(float(width),3),
-                primary_highlight_fraction=round(float(shine/width),3))
+    stats=dict(opening_at_pupil_px=round(height,3),iris_width_px=round(float(width),3),
+               primary_highlight_fraction=round(float(shine/width),3))
+    if not SOFT:
+        assert 23.5<height<24.5
+        return stats
+
+    skin=parts['Face']
+    rim=skin.p[skin.topology['eye',1][RIM]]
+    inside,outside=rim[[0,len(rim)//2],0]
+    upper=parts['Upper.L']
+    start,end=upper.p[:,0].min(),upper.p[:,0].max()
+    # Section through the axis of the iris and a dense sample of the band.
+    # Width is the projected black stroke, excluding the pointed tufts.
+    ink=np.array([section(upper,x) for x in np.linspace(inside,outside,181)])
+    thick=np.max(ink[:,1]-ink[:,0])
+    apex=np.argmin(ink[:,1])/(len(ink)-1)
+    iris=parts['Iris.L'].p
+    tall=np.ptp(iris[:,1])
+    brow=parts['Brow.L']
+    b=max(section(brow,x)[1]-section(brow,x)[0] for x in np.linspace(29,91,121))
+    mm=1000*S
+    # Measure each of the five lower strokes along its curved centre line,
+    # excluding the two pole vertices inserted between the rolled sections.
+    lengths=[]
+    for j in range(len(face.eye_detail.DOWN)):
+        m=parts['Lower lash.L.%02d'%j]
+        section_centres=np.delete(m.p,sorted(m.poles),axis=0).reshape(-1,4,3).mean(1)
+        lengths.append(round(float(np.linalg.norm(np.diff(section_centres,axis=0),axis=1).sum()*mm),4))
+    stats['lower_lash_mm']=lengths
+    assert len(lengths)==5 and min(lengths)>=1. and max(lengths)<=2.,lengths
+    # Face width at eye level is distinct from the hair-to-hair visible span.
+    face_width=2*face.profile(face.PUPIL_Y)[0]
+    marked=[m.p for m in PARTS if m.mat in ('Lash','LidLine')
+            and m.name!='Nose' and m.p[:,0].min()>0]
+    stats.update({k:round(float(v),4) for k,v in dict(
+        opening_width_px=outside-inside,midpoint_x_px=.5*(outside+inside),
+        width_relative_to_F8=(outside-inside)/61,height_relative_to_F8=height/25.436,
+        band_max_px=thick,band_to_opening=thick/height,apex_from_nose=apex,
+        nasal_tip_mm=(inside-start)*mm,outer_tip_mm=(end-outside)*mm,
+        iris_height_px=tall,iris_aspect=tall/width,
+        iris_width_relative_to_F8=width/33.54,iris_height_relative_to_F8=tall/31.99,
+        iris_under_ink_fraction=(hi[1]-hi[0])/tall,
+        iris_behind_upper_lid_fraction=(hi[1]-iris[:,1].min())/tall,
+        iris_below_lower_lid_mm=(iris[:,1].max()-lower_edge(parts))*mm,
+        brow_mm=b*mm,face_width_px=face_width,
+        ink_to_face_width=(end-start)/face_width,
+        ink_height_to_face_width=np.ptp(np.concatenate(marked)[:,1])/face_width,
+        aperture_to_face_width=(outside-inside)/face_width,
+        aperture_height_to_face_width=height/face_width).items()})
+    assert abs(height-25.436*1.08)<.23 and abs(outside-inside-61*.92)<.12,stats
+    assert .18<=thick/height<=.22 and .36<=apex<.5,stats
+    assert 2.<=(inside-start)*mm<=3. and 4.<=(end-outside)*mm<=6.,stats
+    assert 1.25-1e-5<=tall/width<=1.35 and .12<=(hi[1]-hi[0])/tall<=.18,stats
+    assert 1.8<=b*mm<=2.2 and abs(.5*(inside+outside)-56.5)<.03,stats
+    return stats
 
 def smile_metrics(skin):
     """Measure final control points in millimetres, including the jaw transform."""

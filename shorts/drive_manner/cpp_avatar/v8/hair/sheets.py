@@ -155,7 +155,7 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
     return obj
 
 def panel(name,A,B,na,nb,edge1,edge2,N,*,support=None,level=0.,ao=1.,line=.44,inner=False,
-          roll=.026,thick=2.,coverage=1.,ref=None,rounding=1.):
+          roll=.026,thick=2.,coverage=1.,ref=None,rounding=1.,section_only=False):
     """Each row is a cubic patch from A to B, tangent to the guide shell.
     The covering lip is thin, the opposite edge rolls underneath in the valley.
     Curvature depth and overlap fade independently towards a free end."""
@@ -228,6 +228,7 @@ def panel(name,A,B,na,nb,edge1,edge2,N,*,support=None,level=0.,ao=1.,line=.44,in
         cap=unit(np.stack([X+2.5,.85*(Y-108.),.69*(Z+7.)],-1))
         alpha=smooth((183-Y)/91)*(.82+.18*smooth((71-Z)/46))
         nor[:,:N+1]=unit(mix(nor[:,:N+1],cap,alpha[...,None]))
+    if section_only:return p,nor
     obj=save(name,p,nor,N,reverse,shade,line,inner)
     if ref:
         for k,e in enumerate(ref):
@@ -261,9 +262,99 @@ def profile_curve(data):
 BROW=profile_curve(L.BROW_DEPTH)
 FRONT=profile_curve(L.FRINGE)
 
+def tip_rows(points,count):
+    """Retain the existing quad budget, concentrating rows along each bend."""
+    s=arc(points.mean(axis=1))
+    # Keep two samples within the fine end, including its last gentle turn.
+    remain=points[-1,0,1]-points[:,0,1]
+    rows=[0,abs(remain-11).argmin(),abs(remain-5.6).argmin(),abs(remain-2.3).argmin(),len(s)-1]
+    assert len(rows)<=count<=len(s) and np.all(np.diff(rows)>0)
+    for _ in range(count-len(rows)):
+        best=-1.
+        for a,b in zip(rows,rows[1:]):
+            if b<=a+1:continue
+            u=((s[a+1:b]-s[a])/(s[b]-s[a]))[:,None,None]
+            error=length(mix(points[a],points[b],u)-points[a+1:b]).max(1)
+            if error.max()>best:
+                best=error.max()
+                j=a+1+error.argmax()
+        rows.append(j)
+        rows.sort()
+    return np.asarray(rows)
+
+def replace_tip(m,y,A,B,levels,j=0):
+    # Reuse the H6 rings, normals and UVs above the taper, and all colour
+    # attributes. Preserve V up to the join and measure the last part by arc.
+    edge=mix(.13,.59,smooth((y-60)/61))
+    lap=m.name=='Bangs.Lap'
+    p,n=panel(m.name,A,B,normal(A),normal(B),
+              (edge,0 if lap else .51,j%2),(edge,0 if lap else .51,1-j%2),2,
+              level=levels,roll=.004 if lap else .036,thick=.22 if lap else .48,
+              coverage=0,section_only=True)
+    k=np.searchsorted(m.edge(0)[:,1],111)-1
+    i=np.searchsorted(y,m.edge(0)[k,1])
+    p[i:]+=(m.p[k]-p[i])*(1-smooth((y[i:]-y[i])/10))[:,None,None]
+    ids=i+tip_rows(p[i:],len(m.p)-k)
+    m.p[k+1:]=p[ids[1:]]
+    m.n[k+1:]=n[ids[1:]]
+    d=arc((m.edge(0)[k:]+m.edge(1)[k:])*.5)
+    m.uv[k:,:,1]=mix(m.uv[k,:,1],1.,(d/d[-1])[:,None])
+
+def brush_tips(side,k):
+    """Slide neighbouring strips toward a common tip on the brow surface."""
+    count=len(L.BANGS[side])
+    start=0
+    groups=L.CENTRE_TIPS if side=='Middle' else L.TIP_GROUPS[side]
+    for widths,*spec in groups:
+        size=len(widths)
+        if side=='Middle':
+            # For the softest edges a single width multiplier would pull
+            # both edges inward at once. Draw the two contours separately.
+            points,=spec
+            end=points[-1][0]
+            y=lin(96,end,217)
+            left,right=profile_curve(points)(y).T
+            gather=sat((right-left)/(points[1][2]-points[1][1]))
+            lip=.76*gather
+        else:
+            end,tail,focus,flick,power=spec
+            y=lin(96,end,217)
+            a,b=FRONT(y)[:,k:k+2].T
+            sign=-1 if side=='Left' else 1
+            def rail(idx):
+                f=idx/count
+                sweep=sign*2.45*smooth((y-70)/45)
+                return a+(b-a)*(f+sweep*f*(1-f)/count)
+            left,right=rail(start),rail(start+size)
+            t=sat(1-(end-y)/tail)
+            gather=.966*(1-t**power)**4.52+.034*(1-t*t)
+            aim=mix(left,right,focus)
+            drift=-.67 if side=='Left' else .72
+            turn=drift*sat((y-112)/(end-112))**1.86+flick*sat(1-(end-y)/15.)**2.31
+            left,right=[mix(aim,x,gather)+turn for x in (left,right)]
+            lip=1.08*gather
+        u=np.r_[0,np.cumsum(widths)]/sum(widths)
+        for i in range(size):
+            j=start+i
+            m=PARTS['Bangs.%s%02d'%(side,j)]
+            ridge=L.BANGS[side][j][2]
+            lo,hi=mix(left,right,u[i]),mix(left,right,u[i+1])
+            # Finite, ordered cross sections even at a subpixel tip.
+            centre=(lo+hi)*.5+.027*(i-.5*(size-1))*(1-gather)
+            w=.044+hi-lo+lip
+            if side=='Middle':
+                sign=-1 if j<5 else 1
+                centre=sign*np.maximum(sign*centre,.065+w*.5)
+            A,B=forehead(centre-w*.5,y),forehead(centre+w*.5,y)
+            levels=(ridge+.51*np.sin((y-31)*np.pi/(end-31)))*gather**.56
+            replace_tip(m,y,A,B,levels,j)
+        start+=size
+    assert start==count
+
 def bangs():
-    # All the edges in each fan follow the same two splines, even where
-    # the ends taper. A narrow overlap buries the seam above the fringe.
+    # Preserve the H6 sampling along the entire guide. Simplifying a shorter
+    # curve would also move its roots and change its number of rings.
+    # brush_tips replaces just the free end after simplification.
     for side,k in [('Left',0),('Middle',2),('Right',4)]:
         tips=L.BANGS[side]
         for j,(end,tail,ridge) in enumerate(tips):
@@ -319,6 +410,8 @@ def bangs():
             panel('Bangs.%s%02d'%(side,j),A,B,normal(A),normal(B),
                   (edge,.51,j%2),(edge,.51,1-j%2),2,
                   level=lift,roll=.036,thick=.48,line=.16,coverage=0)
+        # Keep all the upper rings of the H6 drawing.
+        brush_tips(side,k)
     # The two bordering edges share a recessed strip of the brow profile.
     y=lin(66,148.8)
     w=4.28*smooth((y-66)/19)*smooth((148.8-y)/13.4)+.025
@@ -326,6 +419,9 @@ def bangs():
     a,b=forehead(x-w,y),forehead(x+w,y)
     panel('Bangs.Lap',a,b,normal(a),normal(b),(0,0,0),(0,0,0),2,
           level=-.22,thick=.22,roll=.004,coverage=0,line=.08)
+    y=lin(96,L.LAP_TIP[-1][0],193)
+    a,b=profile_curve(L.LAP_TIP)(y).T
+    replace_tip(PARTS['Bangs.Lap'],y,forehead(a-.025,y),forehead(b+.025,y),-.22)
     for side,(outer,centre) in [('Left',(1,2)),('Right',(4,3))]:
         for j,(f,end,w) in enumerate(L.TRACES[side]):
             y=lin(74,end)

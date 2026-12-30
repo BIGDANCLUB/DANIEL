@@ -300,13 +300,14 @@ def cuts():
         duo(FIELD, nf(RAGE, AWK), 0, "上がったり下がったり\nどうしろと言うんだ！！", [(0, "explosion_chudoon", -4, 1.9)], {"shake"}, 2.4, "red", emo="oko"),
     ]
     # ---- 6b. 作る人はへっている ----
+    music(LOFI, 0.6)   # 悲しい曲は静かな所で音がとぎれたので、ここで曲を変える
     b += [
         *big("memo_nouka", FIELD, (NK, GY), [(0, "コメ農家は 20年で\n[[半分以下]]になった", (OLD, TALK)), (0, "農業をする人の\n7割が[[65歳以上]]だ", (GRUMP, COUNT), (0, "chiin_01", -8)),
                                             (1, "やめる人が\nふえそうですね……", (CRY, AWK), (0, "cat_crying_sad", -8, 1.4))], [(0, "page_turn_02", -6)]),
         duo(FIELD, nf(OLD, DESK), 0, "となりの田んぼも\n今年でやめるそうだ", [(0, "bell_tower_goon", -12, 1.8)], (), 2.5),
     ]
     # ---- 6c. なぜ、こんなに大きくゆれるのか（しくみ） ----
-    music(LOFI, 40.0)
+    music(WONDER, 30.0)
     b += [
         duo(HOME, hm(THINK, LYING), 0, "なんでコメは 急に\n足りなくなったり 余ったりするんだ", [(0, "thinking_time", -10, 2.0)], {"flash"}, 3.0, place="お客さんの家", note=IMG),
         duo(HOME, hm(THINK, GLARE), 1, "コメは 年に1回しか\n作れないからだ", [(0, "pikon_boot", -8)], (), 2.3),

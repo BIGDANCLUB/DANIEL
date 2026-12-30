@@ -101,14 +101,14 @@ export function material(name, src, env, light) {
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
 #ifdef FACE
-    { vec2 q = vec2((abs(vP0.x) - .045) / .0185, (vP0.y - 1.4690) / .0115); float bl = exp(-dot(q, q)) * smoothstep(.02, .05, vP0.z); vec2 k = vec2(vP0.x / .0075, (vP0.y - 1.4645) / .006); bl = max(bl, .55 * exp(-dot(k, k)) * smoothstep(.088, .100, vP0.z)); bl = max(bl, .55 * smoothstep(.074, .084, abs(vP0.x))); vec3 rose = mix(vec3(1.), vec3(1.0, .56, .50), min(.95, .54 * uBlush * bl)); reflectedLight.directDiffuse *= rose; reflectedLight.indirectDiffuse *= rose;
+    { vec2 q = vec2((abs(vP0.x) - .045) / .0185, (vP0.y - 1.4712) / .0115); float bl = exp(-dot(q, q)) * smoothstep(.02, .05, vP0.z); vec2 k = vec2(vP0.x / .0075, (vP0.y - 1.4707) / .006); bl = max(bl, .55 * exp(-dot(k, k)) * smoothstep(.088, .100, vP0.z)); bl = max(bl, .55 * smoothstep(.074, .084, abs(vP0.x))); vec3 rose = mix(vec3(1.), vec3(1.0, .56, .50), min(.95, .54 * uBlush * bl)); reflectedLight.directDiffuse *= rose; reflectedLight.indirectDiffuse *= rose;
       // くちびる（基準の形での場所で塗るので、口が動いてもついてくる）：上は少し濃く、下はふっくら、小さなつや、下の影、口角
-      if (vP0.z > .06 && abs(vP0.x) < .022 && vP0.y < 1.456 && vP0.y > 1.422) { float x = vP0.x, u = abs(x) / .0126, d = vP0.y - (1.4422 + .0013 * u * u), inx = 1. - smoothstep(.82, 1.02, u);
+      if (vP0.z > .06 && abs(vP0.x) < .022 && vP0.y < 1.461 && vP0.y > 1.426) { float x = vP0.x, u = abs(x) / .0126, d = vP0.y - (1.4465 + .0013 * u * u), inx = 1. - smoothstep(.82, 1.02, u);
         float hu = .0033 * (1. - pow(min(u, 1.), 1.7)) * (1. - .24 * exp(-x * x / .0000050)) + .0003, hl = .0042 * pow(max(0., 1. - u * u * 1.12), .8) + .0002, up = smoothstep(hu, hu * .55, d) * smoothstep(-.0004, .0002, d) * inx, lo = smoothstep(hl, hl * .50, -d) * smoothstep(.0004, -.0002, d) * inx;
         vec3 lip = mix(vec3(1.), vec3(.95, .53, .49), up * .70) * mix(vec3(1.), mix(vec3(.98, .40, .36), vec3(1.0, .60, .54), smoothstep(0., .0036, -d)), lo * .90);
         vec2 s1 = vec2((x + .0012) / .00100, (d + .0022) / .00052), s2 = vec2((x - .0018) / .00085, (d + .00215) / .00046), sh = vec2(x / .0066, (d + .0074) / .0015), co = vec2((abs(x) - .0121) / .0012, (d - .20 * (abs(x) - .0121)) / .00045);
         lip *= mix(vec3(1.), vec3(.90, .74, .71), .75 * exp(-dot(sh, sh))) * mix(vec3(1.), vec3(.34, .18, .18), .62 * exp(-dot(co, co))); reflectedLight.directDiffuse *= lip; reflectedLight.indirectDiffuse *= lip; reflectedLight.directSpecular += vec3(1., .90, .87) * uBlush * .42 * (exp(-dot(s1, s1)) + .8 * exp(-dot(s2, s2))); }
-      { float ny = (vP0.y - 1.4735) / .0062, nx = (vP0.x - .0022 - .0008 * ny) / (.00155 * max(.05, 1. - ny * ny)); if (abs(ny) < 1. && vP0.z > .085) reflectedLight.directSpecular += vec3(1., .95, .90) * uBlush * .20 * (1. - smoothstep(.65, 1.15, abs(nx))); }
+      { float ny = (vP0.y - 1.4782) / .0056, nx = (vP0.x - .0022 - .0008 * ny) / (.00155 * max(.05, 1. - ny * ny)); if (abs(ny) < 1. && vP0.z > .085) reflectedLight.directSpecular += vec3(1., .95, .90) * uBlush * .20 * (1. - smoothstep(.65, 1.15, abs(nx))); }
       { vec2 e = vec2((abs(vP0.x) - .0595) / .0085, (vP0.y - 1.4915) / .0060); vec3 k3 = mix(vec3(1.), vec3(1., .72, .68), .42 * exp(-dot(e, e)) * smoothstep(.02, .05, vP0.z)); reflectedLight.directDiffuse *= k3; reflectedLight.indirectDiffuse *= k3; } }
 #endif
 #ifdef BODY

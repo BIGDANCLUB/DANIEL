@@ -5,7 +5,6 @@ from functools import lru_cache
 sys.dont_write_bytecode=True
 from audit import *
 from curves import smooth
-import lines as L
 
 def animate(P,uv,J,W,t,amp,yaw):
     x,y,z=P.T
@@ -158,7 +157,7 @@ def collision_meshes():
         name=mesh['name']
         if name.startswith('Body /'):
             if 'Boots' in name or 'Nails' in name:continue
-        elif name not in ('Neck','Metal','Gem','Face','Ears'):continue
+        elif name not in ('Neck','Metal','Gem','Face','Ears','Lash','Brow','LidLine','EyeWhite','Iris'):continue
         for prim in mesh['primitives']:
             a={k:get(v) for k,v in prim['attributes'].items()}
             pos=a['POSITION'].astype(float)
@@ -177,7 +176,7 @@ def hair_triangles():
         f=m.faces()[:,[0,1,2,0,2,3]].reshape(-1,3)
         # The hairline and hidden roots sit inside the scalp by design.
         # Check the entire region below the ear plus the new free facial ends.
-        facial=m.name.startswith(('Shoulder.','Trace.','Behind.','Silk.')) or m.name in L.BANGS or m.name.startswith('Bangs.')
+        facial=m.name.startswith(('Shoulder.','Trace.','Behind.','Bangs.'))
         pick=p[f,1].min(1) < (1.545 if facial else 1.471)
         if not pick.any():continue
         ids,idx=np.unique(f[pick],return_inverse=True)
@@ -211,6 +210,7 @@ def posed_test(meshes,hair,yaw,sitting,times,amp=1.,wheel=False):
     a=v*v*(.0022+.0108*smooth((1.46-y)/.34))
     theta=np.arctan2(x,-z-.02)
     out={}
+    belt={}
     triangles=f.tolist()
     for t in times:
         moved=p+drape
@@ -228,15 +228,18 @@ def posed_test(meshes,hair,yaw,sitting,times,amp=1.,wheel=False):
         for name,other in bodies:
             for i,_ in tree.overlap(other):
                 label=names[i]+' / '+name
-                q=out.setdefault(label,dict(first=None if t is None else round(float(t),2),pairs=0,where=xyz[f[i]].mean(0).round(1).tolist()))
+                # Track webbing contacts separately. The strands are allowed
+                # to rest on or overlap the belt, never the actor or clothing.
+                hits=belt if name.startswith('car belt ') else out
+                q=hits.setdefault(label,dict(first=None if t is None else round(float(t),2),pairs=0,where=xyz[f[i]].mean(0).round(1).tolist()))
                 q['pairs']+=1
-    return dict(frames=len(times),triangles=len(f),intersections=out)
+    return dict(frames=len(times),triangles=len(f),intersections=out,belt=belt)
 
 def poses(short=False):
     hair=hair_triangles()
     meshes=collision_meshes()+wide_neck()
     belt=webbing()
-    times=[None,.0,1.2,2.4,4.5,7.2,10.35,13.05] if short else [None,*np.arange(0.,14.,.15)]
+    times=[None,.0,1.2,1.65,2.4,4.5,7.2,10.35,13.05] if short else [None,*np.arange(0.,14.,.15)]
     output={}
     cases=[('seated',True),('studio',False)]
     if (OUT/'cockpit.json').exists():cases.append(('wheel',True))
@@ -245,7 +248,7 @@ def poses(short=False):
             key=label+str(yaw)
             q=posed_test(meshes+(belt if sitting else []),hair,yaw,sitting,times,wheel=label=='wheel')
             output[key]=q
-            print(key,len(times),'samples',len(q['intersections']),'contacts',list(q['intersections'])[:8],flush=True)
+            print(key,len(times),'samples',len(q['intersections']),'contacts',list(q['intersections'])[:8],'belt',len(q['belt']),flush=True)
     return output
 
 if __name__=='__main__':

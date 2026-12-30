@@ -1,7 +1,7 @@
 // Keep a single WebGL context. Only one render is in flight at a time.
 import * as T from 'three'
 import { load, stage, finish } from '../look/studio.mjs'
-export async function review({hair, body, views, drive, ss=1.5}) {
+export async function review({hair, body, views, drive, ss=1.5, times={}}) {
   const r=new T.WebGLRenderer({antialias:true, preserveDrawingBuffer:true})
   const w=1200
   r.setSize(w*ss,w*ss)
@@ -25,7 +25,7 @@ export async function review({hair, body, views, drive, ss=1.5}) {
       uKeyC.value.set(...(seated?[2.08,1.84,1.62]:[0,0,0]))
       uAmb.value.set(...(seated?[1.22,1.13,1.18]:[0,0,0]))
       uKeyD.value.set(...(seated?[-.55,.85,.9]:[-.4,.75,.8])).normalize()
-      uTime.value=seated?4.5:0
+      uTime.value=seated?4.5:(times[key]??0)
       root.traverse(o=>{
         if(o.isBone){
           o.quaternion.identity()

@@ -24,6 +24,15 @@ VIEWS={
     'ends':(173,-3,1.126,.355,0,0),
     'forehead':(0,4,1.548,.251,0,0),
     'crown_high':(140,39,1.571,.273,0,0),
+    'bang_front':(0,0,1.531,.213,0,0),
+    'bang_minus32':(-32,0,1.531,.216,0,.028),
+    'bang_plus32':(32,0,1.531,.216,0,-.028),
+    'bang_side':(90,0,1.531,.238,0,0),
+    'bang_high':(0,17,1.512,.219,0,0),
+    'bang_other':(-90,0,1.531,.238,0,0),
+    'sway_a':(0,0,1.531,.213,0,0),
+    'sway_b':(0,0,1.531,.213,0,0),
+    'sway_c':(0,0,1.531,.213,0,0),
     'drive':(39,10,1.449,.495,0,0),
     'seated_l':(0,0,1.444,.485,0,0),
     'seated_r':(0,0,1.444,.485,0,0),
@@ -77,13 +86,28 @@ def side_by_side():
             p.paste(src.crop((600-q//2,0,600-q//2+q,1200)).resize((w,640),Image.Resampling.LANCZOS),(x,1280))
     p.save(OUT/'sideburn.jpg',quality=96,subsampling=0)
 
+BANGS=['bang_minus32','bang_front','bang_plus32','bang_side','bang_high','bang_other']
+def bangs_comparison():
+    # Keep the six reference tiles in their original order. Alternate
+    # reference and model rows so both sets can be inspected at once.
+    ref=Image.open(HERE/'../review/bangs_target.jpg')
+    pic=Image.new('RGB',(2880,3436),'#eef1f7')
+    for i in range(2):
+        pic.paste(ref.crop((0,i*505,1920,(i+1)*505)).resize((2880,758),Image.Resampling.LANCZOS),(0,1718*i))
+    for i,key in enumerate(BANGS):
+        with Image.open(OUT/(key+'.jpg')) as src:
+            pic.paste(src.resize((960,960),Image.Resampling.LANCZOS),(960*(i%3),758+1718*(i//3)))
+    pic.save(OUT/'bangs.jpg',quality=96,subsampling=0)
+
 def main(keys):
     WORK.mkdir(exist_ok=True)
     os.environ['TMPDIR']=str(WORK)
     args=keys or REQUIRED
     files=[]
-    for k in args:
-        files+=REQUIRED if k=='all' else list(VIEWS)[-4:] if k=='seat' else SIDES if k=='side' else [k]
+    times={'sway_a':.54,'sway_b':1.65,'sway_c':2.74}
+    groups={'all':REQUIRED,'seat':list(VIEWS)[-4:],'side':SIDES,'bangs':BANGS,
+            'sway':['bang_front',*times]}
+    for k in args:files+=groups.get(k,[k])
     files=list(dict.fromkeys(files))
     d,_=read_glb(HERE/'../../out/minase_v7.vrm')
     drive={k:v[:4] if len(v)==4 else v[144:148] for k,v in d['extras']['minasePerformance']['takes']['Drive']['tracks'] if k[0] not in '@$'}
@@ -91,17 +115,19 @@ def main(keys):
     try:
         body()
         params=dict(hair=HEAD,body=URL+'hair/.work/body.glb',views={k:VIEWS[k] for k in files},drive=drive,
-                    ss=float(os.environ.get('SS',1.5)))
+                    ss=float(os.environ.get('SS',1.5)),times=times)
         subprocess.run(['node','probe.cjs',URL+'hair/review_views.mjs','review',json.dumps(params)],cwd=HERE,check=True)
         for k in files:
             if k in ['m3_14','m6_20']:comparison(k)
+        if set(BANGS)<=set(files):bangs_comparison()
         if set(SIDES)<=set(files):
             side_by_side()
             sheet(SIDES[:6],'hair1',680,3)
         if set(REQUIRED)<=set(files):
             sheet(REQUIRED)
             if state!=fingerprint():print('Inputs changed during render. Check the latest files before release.')
-            (OUT/'views.json').write_text(json.dumps(dict(inputs=state,size=1200,ss=params['ss'],views=params['views']),indent=2)+'\n')
+            (OUT/'views.json').write_text(json.dumps(dict(inputs=state,size=1200,ss=params['ss'],views=params['views'],times=times),indent=2)+'\n')
+        if 'sway' in keys:sheet(groups['sway'],'sway',850,2)
         if 'seat' in keys:sheet(list(VIEWS)[-4:],'seated',790,2)
     finally:(WORK/'body.glb').unlink(missing_ok=True)
 if __name__=='__main__':main(sys.argv[1:])

@@ -171,38 +171,76 @@ def clearance(bodies,yaw,arms):
                  locks={n:round(near[n],3) for n in near if n.startswith('Shoulder')})
     return info
 
+def at_height(curve,h):
+    return np.stack([np.interp(h,curve[:,1],x) for x in curve.T],-1)
+
+def fringe():
+    # Use the new brow midpoint on the assembled head. Measure the visible
+    # strips, excluding the narrow overlap behind the moving central seam.
+    doc,get=read(MERGED)
+    prim=next(m for m in doc['meshes'] if m['name']=='Brow')['primitives'][0]
+    y=get(prim['attributes']['POSITION'])[:,1]*1000
+    h=1657.-float((y.max()+y.min())*.5)
+    result={'brow_mm':round(h,2)}
+    for side in ('Left','Middle','Right'):
+        group=[m for m in PARTS.values() if m.name.startswith('Bangs.'+side)]
+        a,b=[np.stack([at_height(m.edge(j),h) for m in group]) for j in (0,1)]
+        ends=np.array([m.p[-1,:,1].mean() for m in group])
+        pitch=length(np.diff((a+b)*.5,axis=0))
+        result[side]=dict(strips=len(group),span_x_mm=np.round([a[0,0],b[-1,0]],2).tolist(),
+                          width_mm=round(float(b[-1,0]-a[0,0]),2),
+                          mean_pitch_mm=round(float(pitch.mean()),2),
+                          tips_mm=np.round(ends,2).tolist(),stagger_mm=round(float(np.ptp(ends)),2))
+        assert 8<=len(group)<=14
+        assert 4<=np.ptp(ends)<=10.1
+    assert 35<=result['Middle']['width_mm']<=45
+    result['openings_mm']=[round(result[b]['span_x_mm'][0]-result[a]['span_x_mm'][1],2)
+                           for a,b in [('Left','Middle'),('Middle','Right')]]
+    assert min(result['openings_mm'])>0
+    return result
+
 def sideburns():
-    # Measurements in generated millimetres, after origin correction. Measure
-    # edge-to-edge along the actual 3-D cross section, independent of view.
+    # Measure at equal heights on the shared section and along each
+    # independent tip. The four V coordinates coincide up to the fork.
     result={}
     for side in ['Left','Right']:
         group=[PARTS['Shoulder.'+side+str(i)] for i in range(4)]
         fine=PARTS['Shoulder.Fine.'+side]
-        inside=group[0].edge(0)
-        outside=group[-1].edge(1)
-        y=.5*(inside[:,1]+outside[:,1])
-        v=group[0].uv[:,0,1]
-        assert all(np.array_equal(obj.uv[:,0,1],v) for obj in group)
-        W=length(outside-inside)
-        u=unit(outside-inside)
-        overlap=np.array([((a.edge(1)-b.edge(0))*u).sum(1) for a,b in zip(group,group[1:])])
-        assert overlap[:,y>=156].min()>0
-        assert (np.diff(W[y>=156])<0).all()
-        z=np.arange(165.,y[-1]-18)
-        def sample(p):
-            return np.stack([np.interp(z,p[:,1],v) for v in p.T],1)
-        fine_centre=sample((fine.edge(0)+fine.edge(1))*.5)
-        gap=length(fine_centre-sample(outside))
-        q=result[side]=dict(width_mm={str(h):round(float(np.interp(h,y,W)),2)
-                                      for h in [160,180,195,225,240,270,310]},
+        tips=np.array([m.p[-1,:,1].mean() for m in group])
+        start=max(tips)-48
+        h=np.arange(157.,start,.5)
+        a,b=[np.stack([at_height(m.edge(i),h) for m in group]) for i in (0,1)]
+        axis=unit(b[-1]-a[0])
+        W=length(b[-1]-a[0])
+        overlap=((b[:-1]-a[1:])*axis).sum(2)
+        assert overlap.min()>0
+        common=group[0].edge(0)[:,1]<=start+.001
+        v=group[0].uv[common,0,1]
+        assert all(np.array_equal(m.uv[common,0,1],v) for m in group)
+        centre=(a[0]+b[-1])*.5
+        tip_order=np.argsort(tips)
+        end=group[tip_order[-1]].p[-1].mean(0)
+        straight=np.interp(h,[h[0],end[1]],[centre[0,0],end[0]])
+        bend=np.abs(centre[:,0]-straight).max()
+        z=np.arange(165.,fine.edge(0)[-1,1],.5)
+        gap=length(at_height((fine.edge(0)+fine.edge(1))*.5,z)-at_height(group[-1].edge(1),z))
+        q=result[side]=dict(width_mm={str(y):round(float(np.interp(y,h,W)),2)
+                                      for y in [160,180,195,225,240,270]},
+                            lateral_bend_mm=round(float(bend),2),
+                            centre_xz_mm={str(y):at_height(centre,y)[[0,2]].round(2).tolist()
+                                          for y in [165,185,205,225,240,260,280]},
                             companion_mm=round(float(length(fine.edge(0)-fine.edge(1)).max()),2),
-                            companion_offset_mm=[round(float(gap.min()),2),round(float(gap.max()),2)],
-                            tip_mm=round(float(y[-1]),2),tip_width_mm=round(float(W[-1]),2))
-        assert all(14<=q['width_mm'][h]<=18 for h in ('160','180','195'))
-        assert all(12<=q['width_mm'][h]<=15 for h in ('225','240'))
+                            companion_offset_mm=np.round([gap.min(),gap.max()],2).tolist(),
+                            split_mm=round(float(start),2),tips_mm=tips.round(2).tolist(),
+                            tip_widths_mm=[round(float(length(m.edge(0)[-1]-m.edge(1)[-1])),3) for m in group])
+        assert all(14<=q['width_mm'][y]<=17 for y in ('160','180','195'))
+        assert all(12<=q['width_mm'][y]<=15 for y in ('225','240'))
         assert .8<=q['companion_mm']<=1.5
-        assert all(2<=gap<=6 for gap in q['companion_offset_mm'])
-    result['difference_mm']=round(abs(result['Left']['tip_mm']-result['Right']['tip_mm']),2)
+        assert gap.min()>=2 and gap.max()<=5
+        delta=np.diff(np.sort(tips))
+        assert np.all((delta>=9.999)&(delta<=20.001))
+        assert max(q['tip_widths_mm'])<=.1
+    result['difference_mm']=round(abs(max(result['Left']['tips_mm'])-max(result['Right']['tips_mm'])),2)
     assert 20<=result['difference_mm']<=30
     return result
 
@@ -222,6 +260,7 @@ def crossed_faces():
 def main():
     make()
     stats=validate()
+    stats['bangs']=fringe()
     stats['sideburns']=sideburns()
     print(stats['sideburns'])
     for path in (HERE/'.bpy51',HERE/'../body/.work/b51'):

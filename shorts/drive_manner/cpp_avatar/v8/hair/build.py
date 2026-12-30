@@ -53,6 +53,11 @@ def weights(P):
     x,y,z=P.T
     side=smooth((abs(x)-.049)/.029)*smooth((z+.098)/.063)
     a=smooth((1.477-y)/(.191-.065*side))
+    # Beside the collar the lock should drape from the nape by the time
+    # it reaches the garment. Extend the same position-only field toward
+    # the chest so yaw cannot drag the inner lip through the piping.
+    collar=smooth((abs(x)-.029)/.019)*smooth((z-.005)/.020)
+    a=np.maximum(a,collar*smooth((1.468-y)/.104))
     # Behind the ears the larger locks settle onto the nape earlier.
     # Keep the small section beside the ear attached to the head.
     rear=smooth((-z-.014)/.033)*smooth((np.hypot(x,z+.006)-.077)/.023)

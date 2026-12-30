@@ -1,58 +1,44 @@
-"""サムネの「焼肉きんぐ型」（12/30 ユーザー指定「サムネは今後焼肉キングの動画のサムネと同じ構造にする」）。
+"""サムネの「焼肉きんぐ型」（12/30 ユーザー指定「サムネは今後焼肉キングの動画のサムネと同じ構造にする」→ 見本の画像で「この形式で」）。
 
-もとは 自堕落 #1「休日に1人焼肉きんぐ」（make_thumb_jidaraku.py の yakiniku_b）。構造は4つだけ：
-  1. 背景：その話がひと目で分かる写真を、画面いっぱいに1枚
-  2. 猫：1匹だけ、真ん中に大きく
-  3. 小さい字：猫の胸のあたりに、白い明朝＋黒ふちで短く（だれ・いつ）
-  4. 題名：下に白い角丸の帯、赤い明朝のデカ字を1行（10字前後）
-ほかの物（札・シール・吹き出し・複数の猫・国旗）は足さない。
+もとは 自堕落 #1 のA案「休日に1人焼肉きんぐ／きんぐカルビ3皿の末路」（make_thumb_long_ref.py の type_a）。構造：
+  1. 上：写真を2枚ならべる（左＝場所・どこの話か、右＝物・何の話か）。それぞれに猫を1匹
+  2. 左の写真の下に、白い札（赤い字）で短い小見出し
+  3. 下：黄色い帯に、黒い太字を2行。大事な言葉だけ赤（1行目＝何の話か、2行目＝どうなったか）
+ほかの物（吹き出し・シール・国旗・3匹目の猫）は足さない。
+※ 最初に作った「写真1枚＋白い帯に赤い明朝1行」の形は取りちがえ。こちらが正しい。
 
-python3 catmeme/make_thumb_king.py        → thumbs/news_07_thumb_k.png, news_08_thumb_k.png（背景は仮：写真が届いたら差し替える）
+python3 catmeme/make_thumb_king.py        → thumbs/news_07_thumb_k.png, news_08_thumb_k.png（写真は仮：届いたら差し替える）
 """
 import os
 import sys
 
-from PIL import Image, ImageDraw
-
 import make_thumb_long_ref as T
-from make_thumb_jidaraku import serif_text
 
-RED = (210, 40, 30)
-
-
-def _bg(src, cx=0.5, zoom=1.0, cy=0.5):
-    """背景：名前（backgrounds の中の絵）か、写真のファイルのパス"""
-    if not os.path.exists(src):
-        return T.fill_photo(src, T.W, T.H, cx, zoom, cy)
-    im = Image.open(src).convert("RGB")
-    k = max(T.W / im.width, T.H / im.height) * zoom
-    im = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.LANCZOS)
-    x0, y0 = int((im.width - T.W) * cx), int((im.height - T.H) * cy)
-    return im.crop((x0, y0, x0 + T.W, y0 + T.H)).convert("RGBA")
+R, BK = T.RED, T.BLACK
+_bg0 = T.bg_path
+T.bg_path = lambda n: n if os.path.exists(n) else _bg0(n)   # 背景は、名前（backgrounds の中の絵）でも写真のファイルのパスでもよい
+BIG, WIDE, SURC, PANIC, CRY = "stare_big_eyes_tabby_kitten", "stare_tabby_wide_eyes_cat", "surprise_big_pupils_cat", "confused_i_dont_know_cat", "sad_banana_cat_cry"
 
 
-def king(out, bg, cat, label, title, t=0.6, cat_h=540, cat_x=640, cx=0.5, zoom=1.0, cy=0.5, flip=False, size=140, col=RED):
-    """焼肉きんぐ型のサムネを1枚作る。title は1行（長いと自動で小さくなる）"""
-    img = _bg(bg, cx, zoom, cy)
-    T.put_cat(img, cat, t, cat_x, 560, cat_h, flip)
-    if label:
-        small = serif_text(label, 54, T.WHITE, 7, T.BLACK, 600)
-        img.alpha_composite(small, (int(cat_x - small.width / 2), 455))
-    big = serif_text(title, size, col, 0, T.WHITE, T.W - 90)
-    box = Image.new("RGBA", (T.W - 30, big.height + 40), (0, 0, 0, 0))
-    ImageDraw.Draw(box).rounded_rectangle((0, 0, box.width - 1, box.height - 1), 36, fill=(255, 255, 255, 245))
-    box.alpha_composite(big, ((box.width - big.width) // 2, 20))
-    img.alpha_composite(box, (15, T.H - box.height - 12))
-    T.save(img, out)
-    return img
+def king(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, split=620, size=118, lh=330, rh=300, lx=300, rx=1100, rflip=True):
+    """焼肉きんぐ型のサムネを1枚作る。line1・line2 は [(文字, 色)] の並び（長いと自動で小さくなる）"""
+    T.type_a(out, left_bg, right_bg, (left_cat, 0.6, lx, 410, lh, False), [(right_cat, 0.6, rx, 410, rh, rflip)], tag, line1, line2, split=split, size=size)
+
+
+def photo(d, name, fallback):
+    """届いた写真があればそれを、なければ仮の絵を使う"""
+    for ext in (".jpg", ".png"):
+        f = os.path.join(T.HERE, "backgrounds", "news", d, name + ext)
+        if os.path.exists(f):
+            return f
+    return fallback
 
 
 if __name__ == "__main__":
     only = sys.argv[1:]
-    P = os.path.join(T.HERE, "backgrounds", "news")
-    if not only or "07" in only:   # コメ：写真（コメ売り場か田んぼ）が届いたら bg を差し替える
-        f = os.path.join(P, "07_kome", "thumb_bg.jpg")
-        king("news_07_thumb_k.png", f if os.path.exists(f) else "bg16_food_aisle", "stare_big_eyes_tabby_kitten", "過去最高から1年", "コメが1年で4割安")
-    if not only or "08" in only:   # 消費税：写真（レジかレシート、外食の店）が届いたら bg を差し替える
-        f = os.path.join(P, "08_shohizei", "thumb_bg.jpg")
-        king("news_08_thumb_k.png", f if os.path.exists(f) else "bg47_ramen_shop", "surprise_big_pupils_cat", "外食は10%のまま", "食料品の消費税が1%に")
+    if not only or "07" in only:   # コメ：左＝コメ売り場、右＝田んぼか倉庫の米袋（写真が届いたら thumb_left / thumb_right の名前で置く）
+        king("news_07_thumb_k.png", photo("07_kome", "thumb_left", "bg16_food_aisle"), photo("07_kome", "thumb_right", "bg63_hokkaido_field"), BIG, CRY,
+             "過去最高から1年", [("コメが1年で", BK), ("4割安", R)], [("243万トン", R), ("余った理由", BK)])
+    if not only or "08" in only:   # 消費税：左＝スーパーのレジ、右＝外食の店（牛丼など）
+        king("news_08_thumb_k.png", photo("08_shohizei", "thumb_left", "bg16_food_aisle"), photo("08_shohizei", "thumb_right", "bg47_ramen_shop"), BIG, SURC,
+             "2027年4月から", [("食料品の消費税が", BK), ("1%", R)], [("でも外食は", BK), ("10%", R), ("のまま", BK)], rh=330)

@@ -5,7 +5,7 @@ from PIL import Image
 BASE={'FaceSkin':'ffe6d6','Hair':'24202e','HairInner':'1c1824','EyeWhite':'fffaf7','Iris':'2b2a3c','EyeShine':'ffffff','Lash':'281b1d','LidLine':'995653','Brow':'594049','MouthIn':'57252e','Tongue':'e97480','Teeth':'fff7f1','Metal':'ffce7d','Gem':'1358b6'}
 
 if SOFT:
-    BASE['Brow']='403035'
+    BASE['Brow']='302329'
 
 def paint(name,size):
     a=np.empty((size,size,3),dtype='uint8')
@@ -76,13 +76,23 @@ def paint(name,size):
             tint('fdf3ff',.58*(1-ease((np.hypot(x-.426,y+.277)-.036)/.026)))
         if name=='EyeWhite':
             y=((y-.025)/.864*53-5)/45
-            tint('a19eba',np.clip(.97-(y-.236-.294*((x-.5)*2)**2)*3.88,0,.98)+.14*((x-.5)*2)**2)
             if SOFT:
-                # Diffuse end of the same red-brown pigment as the lash.
-                # The mirrored white charts share a temporal edge at u=.92.
-                tint('ea9690',.16*g((x-.822)/.19,(y-.47)/.32))
-                tint('aa4d39',.45*g((x-.935)/.104,(y-.503)/.173))
-                tint('8e3826',.38*g((x-.938)/.053,(y-.515)/.091))
+                # The backplate has the same chart as F1. Locate the shadow
+                # under the traced line and feather the nose end into skin.
+                from eye_detail import trace, MEDIAL, WIDTH
+                from eye_paint import ease
+                t=(19.+74.*x-MEDIAL)/WIDTH
+                top=np.array([trace(float(q))[0] for q in t[0]],dtype='f')
+                depth=y*45.+218.-top
+                tint('a9a8c3',.57*(1-ease((depth-3.)/7.3)))
+                tint('78758a',.68*(1-ease((depth-1.1)/6.4)))
+                tint('eca99e',.25*g((t-.92)/.17,(y-.46)/.29))
+                tint('a24936',.48*g((t-1.01)/.106,(y-.461)/.185))
+                tint('8a3828',.49*g((t-1.02)/.063,(y-.48)/.119))
+                tint('ffe0ca',1.-ease((t-.018)/.206))
+                tint('ffbab0',.63*(1.-ease((t-.027)/.143)))
+            else:
+                tint('a19eba',np.clip(.97-(y-.236-.294*((x-.5)*2)**2)*3.88,0,.98)+.14*((x-.5)*2)**2)
         if name=='MouthIn':
             r=np.hypot(2*u-1,2*v-1)
             tint('793140',.78)

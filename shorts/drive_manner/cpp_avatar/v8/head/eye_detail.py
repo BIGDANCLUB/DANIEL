@@ -1,228 +1,260 @@
-"""Line work of B. Same rolled sections, seam indices and UV islands as F1."""
-from math import cos, hypot, pi, sin
+"""B's lids. Landmarks are in the original stills, before compositing or crop."""
+from math import cos, hypot, pi, sin, sqrt
+from functools import lru_cache
 from mesh import RIM, mix, sat, smooth, Curve
 from expression import CHEEKS, closed, eyebrow, eyelid, state_of
 
 
-# Offsets from the registered drawing. Keep the opening at the pupil and the
-# width of the eye. Carry the canthus down 0.23 mm on both rims.
-CANTHUS_DROP = .34
-UPPER = Curve([(0,0),(.20,.89),(.32,.68),(.432,0),(.545,-1.03),
-               (.635,-1.36),(.755,-.81),(.883,.22),(1.,CANTHUS_DROP)])
-LOWER = Curve([(0,0),(.25,-.18),(.432,0),(.55,-.04),(.76,-.49),
-               (.88,.15),(1.,CANTHUS_DROP)])
+# Trace from nose to temple. Columns are source x, underside of the upper
+# ink, and lower rim. At the nasal fade the second line follows the edge
+# of the sclera. Don't trace the bright reflection in the iris as skin.
+# Right side of the image, upper left portrait of orig_faces.png.
+DRAWING = [
+    (348,240.8,240.8),(350,239.3,247.6),(353,237.0,251.2),
+    (357,234.7,253.4),(361,233.05,254.2),(365,231.94,254.65),
+    (370,231.02,254.92),(375,230.65,255.0),(378,230.58,255.02),
+    (382,230.66,254.97),(386,231.07,254.5),(390,231.73,253.47),
+    (394,232.65,251.0),(397,233.67,247.1),(399,234.42,242.8),
+    (401,235.58,235.58)]
+# Same side in m6_24.jpg. The other eye in the same frame supplies the
+# short part behind the outer lock of hair.
+FILM = [
+    (396,360.9,360.9),(399,358.6,375.6),(403,355.68,384.0),
+    (407,353.42,387.6),(412,351.21,390.53),(417,350.08,391.96),
+    (422,349.55,392.45),(427,349.38,392.7),(432,349.81,392.42),
+    (437,351.0,391.63),(442,352.95,389.87),(447,355.23,386.97),
+    (452,358.58,382.95),(456,362.86,375.8),(458,366.9,366.9)]
+
+WIDTH = 61*.92
+MEDIAL = 56.5-WIDTH/2
+OUTER = MEDIAL+WIDTH
+TOP = 228.61
+HEIGHT = 25.435*1.08
+IRIS_WIDTH = 31.25
+IRIS_HEIGHT = 1.25*IRIS_WIDTH
+IRIS_BOTTOM = 14.49
+INNER_TIP = 3.60
+WING = 7.40
 
 
-def offset(u, top, pose):
-    if closed(pose):
-        return CANTHUS_DROP*smooth((u-.61)/.39)
-    return (UPPER if top else LOWER)(u)[0]
+def register(rows, crown):
+    curve=Curve(rows)
+    # The frames have different tilt and proportions. Fix the two canthi and
+    # the broad crown independently, then scale the height at the pupil.
+    left,right=rows[0][0],rows[-1][0]
+    shift=Curve([(0,left),(.435,crown),(1,right)])
+    top,bottom=curve(crown)
+    def sample(u):
+        return tuple((v-top)/(bottom-top) for v in curve(shift(u)[0]))
+    return sample
 
 
-def seat(m, state):
-    # Depth is additive in a GLB. A lowered eye and an upward gaze move in
-    # opposite directions on a curved socket. Leave clearance for their sum
-    # after orbital_plane, where z is in the same units for all three layers.
+still=register(DRAWING,378.)
+film=register(FILM,427.)
+
+
+@lru_cache(maxsize=2048)
+def trace(u):
+    u=sat(u)
+    a,b=still(u)
+    c,d=film(u)
+    # Keep the sketch's quiet, flat lower edge and the softer video corner.
+    def combine(v,w,weight):
+        return (mix(v,w,weight)+(.439-mix(still(0.)[0],film(0.)[0],weight))*(1.-u)**4
+                +(.382-mix(still(1.)[0],film(1.)[0],weight))*u**4)
+    upper=combine(a,c,.42)
+    lower=combine(b,d,.32)
+    return TOP+HEIGHT*upper,TOP+HEIGHT*lower
+
+
+def overlap(u):
+    return 1.24*max(0.,sin(pi*u))**.75
+
+
+@lru_cache(maxsize=16384)
+def offset(u,top,pose):
+    # The chart and the deformation controls stay on F1. Move the registered
+    # rim and its support rings only after the UVs have been recorded.
+    if closed(pose) or pose=='relaxed':
+        return 0.
+    y=trace(u)[0 if top else 1]
+    return y-(overlap(u) if top else 0.)-eyelid(u,top,'')[1]
+
+
+def seat(m,state):
     if m.mat=='Iris':
-        m.p[:,2] -= {'relaxed':2.46, 'lookUp':.68, 'lookLeft':.55, 'lookRight':.55}.get(state,0.)
+        m.p[:,2]-={'relaxed':2.46,'lookUp':.68,'lookLeft':.55,'lookRight':.55}.get(state,0.)
     if m.name.startswith('White.'):
-        m.p[:,2] -= 5.69 if state=='relaxed' else 2.10
+        m.p[:,2]-=5.69 if state=='relaxed' else 2.10
 
 
-def conform(skin, state, depth):
-    """Work after fairing and UV registration. Do not refit the face chart."""
-    for side in (-1, 1):
-        pose = state_of(state, side)
-        rings = skin.topology['eye',side]
+def conform(skin,state,depth):
+    """Move the opening without moving its centre, outer orbit or face UVs."""
+    for side in (-1,1):
+        pose=state_of(state,side)
+        rings=skin.topology['eye',side]
         for j in range(len(rings[0])):
-            t = j/len(rings[0])
-            dy = offset(.5-.5*cos(2*pi*t), t<=.5, pose)
-            for k in range(6, len(rings)):
-                i = rings[k][j]
-                x,y,z = skin.p[i]
-                yy = y+dy*smooth((k-5)/(RIM-7))
-                skin.p[i] = x,yy,z+(depth(x,yy)-depth(x,y))
+            t=j/len(rings[0])
+            u=.5-.5*cos(2*pi*t)
+            dx=side*(WIDTH-61)*(u-.5)
+            dy=offset(u,t<=.5,pose)
+            for k in range(7,len(rings)):
+                i=rings[k][j]
+                x,y,z=skin.p[i]
+                w=smooth((k-6)/(RIM-8))
+                xx,yy=x+dx*w,y+dy*w
+                # A shorter lid has a steeper closed tangent. Follow it on
+                # both sides of the medial support rings, up to the seam.
+                if k<RIM and u<.11 and pose in ('blink','sad'):
+                    slope=.0113 if pose=='blink' else .088
+                    yy-=slope*(RIM-k)*smooth((k-11)/4)*(1.-smooth(u/.11))
+                skin.p[i]=xx,yy,z+depth(xx,yy)-depth(x,y)
 
 
-# Each stroke is either one brush from its root or two strokes joined underneath
-# the band. Parameters per tip are reach, lift above the band, root width, curl.
-# From the temple to the inner corner. Paired tips differ in height and fan angle.
-UP = [
-    (.819, (18.28, .51, 4.00, 1.36)),
-    (.857, (13.12, 4.36, 2.72, 2.07)),
-    (.927, (10.57, 1.70, 1.57, 1.15)),
-    (.775, (10.43, 4.21, 2.76, 1.56)),
-    (.710, (5.23, 3.33, 1.68, .73), (8.61, 5.43, 1.97, 1.78)),
-    (.637, (5.19, 6.26, 2.26, 1.15)),
-    (.594, (4.70, 2.12, 1.66, .60)),
-    (.511, (2.35, 5.20, 1.93, .75), (3.87, 2.03, 1.05, .44)),
-    (.442, (.92, 2.07, 1.41, .32)),
-    (.345, (-.97, 4.31, 1.73, .63), (1.07, 1.76, 1.16, .32)),
-    (.234, (-2.33, 3.42, 1.77, .63)),
-    (.151, (-2.85, 1.99, 1.14, .30)),
-]
+# Lower edge of the band is the trace. Thickness is independent of the
+# socket opening. The coordinate extends past the two skin seams.
+INK=Curve([(-INNER_TIP/WIDTH,.026),(.0,1.72),(.081,2.81),(.22,4.29),
+           (.38,5.35),(.59,5.91),(.75,5.72),(.92,5.26),(1.,4.43),(1+WING/WIDTH,.025)])
 
-# Four middle and seven lateral strokes. Gaps between clusters leave the inner
-# two thirds of the lower lid unlined.
-DOWN = [
-    (.331, (-1.82, 1.26, .65, .08)),
-    (.380, (-1.05, 2.31, .93, .12)),
-    (.477, (-.47, 2.64, 1.09, .09), (.44, 1.36, .63, .06)),
-    (.572, (.68, 2.73, 1.24, .15), (1.67, 1.76, .87, .12)),
-    (.666, (1.77, 2.70, 1.19, .16)),
-    (.709, (1.97, 1.57, .93, .18)),
-    (.805, (2.37, 1.94, 1.15, .17), (2.35, 1.20, .72, .11)),
-    (.858, (2.62, .90, .73, .12)),
-]
+# temple to pupil. Root, horizontal reach, rise, base width and curl.
+UP=[(.912,10.38,2.34,3.18,1.11),
+    (.822,8.80,3.04,2.75,1.58),
+    (.764,6.91,2.18,1.92,1.05),
+    (.675,5.60,4.07,2.31,1.36),
+    (.506,2.42,2.66,1.36,.49)]
+DOWN=[(.552,.72,2.20,.98),(.610,1.25,1.31,.84),
+      (.688,1.24,2.05,.92),(.741,1.53,1.09,.76),
+      (.812,1.92,.78,.67)]
 
 
-def draw(stroke, s, side, pose):
-    shut = closed(pose)
-    warm = pose in CHEEKS
-    relaxed = pose=='relaxed'
-
-    def lid(u, top):
-        return eyelid(u, top, pose)[1]+offset(u, top, pose)
-
-    def band(u):
-        u = sat(u)
-        y = lid(u, True)
-        w = .061+5.98*sin(pi*u*.668)**.90*(.88+.12*smooth((u-.3)/.21))
-        w += .42*sin(pi*sat(u/.76))**2
+def draw(stroke,s,side,pose):
+    shut=closed(pose)
+    blink=pose=='blink'
+    relaxed=pose=='relaxed'
+    warm=pose in CHEEKS
+    def lid(u,top):
+        return eyelid(u,top,pose)[1]+offset(u,top,pose)
+    def xv(u):
+        return MEDIAL+WIDTH*u
+    def ink(u):
+        w=INK(u)[0]
+        if shut:w*=.85
+        if relaxed:w*=.87
+        if warm:w*=1.-.035*sin(pi*sat(u))
+        return w
+    @lru_cache(maxsize=512)
+    def edge(u):
+        v=sat(u)
+        w=ink(v)
         if shut:
-            w *= .86*(1.-.89*smooth((u-.658)/.342))
+            h=w*.47
         else:
-            w *= 1.-.35*smooth((u-.853)/.147)
-        if warm:
-            w *= 1.-.05*sin(pi*u)
-        overhang = (1.287 if not shut else 1.54)*sin(pi*u)**.82+.38*u**3*(1.-smooth((u-.83)/.17))
-        return y+overhang-w, w
+            h=overlap(v)
+        return lid(v,True)+h
+    def band(u):
+        w=ink(u)
+        y=edge(u)
+        if u<0.:
+            # Only the tip of the upper brush crosses the medial seam.
+            t=-u*WIDTH/INNER_TIP
+            y+=t*(.87 if relaxed else -1.62 if blink else 2.84 if shut else 3.04)
+        if u>1.:
+            # Continue the stroke laterally, ending nearly level. The width
+            # falls away above and below, rather than lifting into a hook.
+            t=(u-1)*WIDTH/WING
+            y+=(-ink(1.)*.46+.62)*smooth(t)+1.78*t*(1-t)
+        return y-w,w
+    length=WIDTH+INNER_TIP+WING
+    def upper(v):
+        u=(length*v-INNER_TIP)/WIDTH
+        top,w=band(u)
+        return xv(u),top+.5*w,0.,w,2.43
+    stroke('Upper.'+side,'Lash',s,upper,64,8,.71,line=.26)
 
-    def upper(u):
-        top, w = band(u)
-        # Slip the last sections under the long outer flick. A full-height cap
-        # here would make a vertical step in both the pigment and the silhouette.
-        end = 0. if shut else smooth((u-.875)/.125)
-        return 26.+61*u, top+.5*w+.78*end, 0., w*(1.-.73*end), 2.24-.81*end
-    stroke('Upper.'+side,'Lash',s,upper,64,8,.74,line=.28)
-
-    def fold_at(u):
-        a = lid(u, True)
-        crest = 3.78+3.69*sin(pi*u)**.74+1.75*u
-        if relaxed:
-            crest *= .81
-        if shut:
-            crest = 5.65+1.57*sin(pi*u)
-        return a-crest
-
-    def second(t):
-        u = .674+.273*t
-        return 26.+61*u, fold_at(u)-.69-1.63*sin(t*pi*.78), 0., .019+.47*sin(pi*t)**.82, 1.35
-
-    # Reuse the long lower outline island for the short temple crease.
-    stroke('Fold short.'+side,'LidLine',s,second,46,4,.18,line=.16)
-
-    def corner(v):
-        u = 2./3+v/3
-        taper = v**5
-        width = .017+.31*sin(v*pi*.71)+2.27*taper
-        if shut:
-            width *= .29
-        return 26.+61*u+.077*width, lid(u,False)-.88*taper, width*.96, width*.75, 2.24
-    stroke('Lower edge.'+side,'Lash',s,corner,24,6,.25,line=.14)
-
+    def crease(u):
+        y,_=band(u)
+        return y-(2.43+1.61*sin(pi*sat((u-.087)/.948))**.81)*(.77 if relaxed else 1.)
     def fold(t):
-        u = .052+.904*t
-        return 26.+61*u,fold_at(u),0.,.024+.79*sin(pi*t)**.67,1.47
-    stroke('Fold.'+side,'LidLine',s,fold,41,4,.22,line=.15)
+        u=.151+.816*t
+        return xv(u),crease(u),0.,.026+.73*sin(pi*t)**.77,1.46
+    # Back the same line at its widest point with the second rolled section.
+    def support(t):
+        u=.462+.447*t
+        return xv(u),crease(u),0.,.02+.39*sin(pi*t)**.76,1.22
+    stroke('Fold short.'+side,'LidLine',s,support,46,4,.14,line=.14)
+    def corner(v):
+        u=(2+v)/3
+        taper=v**5
+        w=(.022+.37*sin(v*pi*.68)+2.68*taper)*(.23 if shut else 1.)
+        return xv(u)+.09*w,lid(u,False)-.54*taper,w*.92,w*.75,2.21
+    stroke('Lower edge.'+side,'Lash',s,corner,24,6,.25,line=.14)
+    stroke('Fold.'+side,'LidLine',s,fold,41,4,.19,line=.14)
 
     def brow(u):
-        x,y,w = eyebrow(u,pose,s)
-        return x,y,0.,w,1.39
+        x,y,w=eyebrow(u,pose,s)
+        return x,y,0.,w,1.41
     stroke('Brow.'+side,'Brow',s,brow,46,6,.27,line=.19)
     for j in range(3):
         def arc(u):
-            t = .018*j+(.68+.095*j)*u
-            x,y,w = eyebrow(t,pose,s)
-            return x-.52*(1-u),y+(.49-j*.49)*w-.23*(1-u),0.,.021+.29*sin(pi*u)**.88,1.55
+            t=.018*j+(.68+.095*j)*u
+            x,y,w=eyebrow(t,pose,s)
+            return x-.42*(1-u),y+(.34-j*.34)*w-.13*(1-u),0.,.021+.30*sin(pi*u)**.88,1.56
         stroke('Brow stroke.%s.%d'%(side,j),'Brow',s,arc,15,4,.10,line=.12)
 
-    def tuft(config, n, up, wing=False):
-        root, *tips = config
-        paired = len(tips)==2
-        def at(f):
-            # For a pair, reserve the central quad for the join between the roots.
-            flip = paired and f<.5
-            t = max(0.,(abs(2*f-1)*n-1)/(n-1)) if paired else f
-            gap = .013 if up else .012
-            u = root+(gap if not flip else -gap)*paired
-            reach, rise, width, curl = tips[-1 if not flip else 0]
-            if up:
-                if shut:
-                    reach *= .88
-                    rise *= .30
-                    curl *= .24
-                    width *= .78
-                elif relaxed:
-                    reach *= .92
-                    rise *= .72
-                    curl *= .88
-                top, w = band(u)
-                def center(a):
-                    # A cubic extension follows the band tangent smoothly over
-                    # the canthus. Its tip turns back up beyond the skin seam.
-                    if wing:
-                        def path(q):
-                            h, thick = band(q)
-                            return h+.585*thick
-                        tangent = (path(u+.002)-path(u-.002))/.244
-                        end = lid(1.,True)-(.77 if shut else .53)
-                        y = mix(path(u), end, smooth(a))
-                        y += a*(1.-a)*reach*((1.-a)*tangent+(.27 if shut else .43)*a)
-                        return 26.+61*u+reach*a, y
-                    sweep = mix(-.79,.49,smooth((u-.32)/.50))*curl
-                    b = u+(reach*a+sweep*sin(pi*a))/61.
-                    h, _ = band(b)
-                    start = min(w*.49, width*.54)
-                    y = h+start*(1.-a)-rise*a+curl*sin(pi*a)
-                    y -= .60*(h-top)*a
-                    return 26.+61*b, y
-                z = 2.09+(.92 if wing else 2.44)*t**1.68
-            else:
-                if shut:
-                    reach *= .62
-                    rise *= .39
-                    width *= .66
-                def center(a):
-                    x = 26.+61*u+reach*a-1.61*curl*sin(pi*a)
-                    y = lid(u,False)+(.18 if not shut else -.62)+1.14*rise*a-.105*sin(pi*a)
-                    return x,y
-                # The connecting edge of each pair sits within the rolled rim.
-                z = 1.06+1.06*smooth(t/.34)+.62*t
-            # Normal to the projected hair. A full-width root remains visible
-            # even for a near-vertical flick. Both caps retain a finite radius.
-            x,y = center(t)
-            ax,ay = center(max(0.,t-.004))
-            bx,by = center(min(1.,t+.004))
-            dx,dy = bx-ax,by-ay
-            shape = 1.63 if wing else 1. if up else 1.23
-            scale = (.024+width*(1.-t**shape)**1.23)/max(1.e-7,hypot(dx,dy))
-            if flip:
-                scale *= -1.
-            return x,y,-dy*scale,dx*scale,z
-        return at
+    def tuft(j):
+        # The second section of each tuft nestles under its root. This keeps
+        # the old UV islands and produces one thick base and one fine point.
+        root,reach,rise,width,curl=UP[j%len(UP)]
+        under=j>=len(UP)
+        top,w=band(root)
+        if relaxed:rise*=.79
+        if blink:
+            rise*=-.75
+            reach*=.88
+            curl*=-.69
+        if shut and j%len(UP)==4:
+            rise,reach,curl=-.43,1.8,0.
+        start=top+(.54*w if blink else min(.50*w,.57*width))
+        end=(top+w if blink else top)-rise
+        if shut and j%len(UP)==4:end=top+w*.52
+        def path(t):
+            return xv(root)+reach*t, mix(start,end,t)+curl*sin(pi*t)
+        def strand(t):
+            f=t*.68 if under else t
+            x,y=path(f)
+            dx=reach
+            dy=end-start+curl*pi*cos(pi*f)
+            k=(.024+width*(1.-f)**1.3)/hypot(dx,dy)
+            if under:k*=.76*(1.-.92*t)
+            return x,y,-dy*k,dx*k,2.15+2.36*f**1.6-(.53 if under else 0.)
+        return strand
 
-    # Preserve the order within Lash and LidLine, including the shorter sections
-    # previously used by the lower rim, so all UVs and quad indices stay fixed.
-    for j,config in enumerate(UP):
-        n,k = (23,6) if j<2 else (13,6) if j<7 else (7,4)
-        stroke('Silk lash.%s.%02d'%(side,j),'Lash',s,tuft(config,n,True,j==0),n,k,.29 if j<7 else .15,line=.10)
-    for j,config in enumerate(DOWN):
-        stroke('Lower lash.%s.%02d'%(side,j),'LidLine',s,tuft(config,7,False),7,4,.15,line=.12)
+    def lining(start):
+        def inner(t):
+            u=start+.236*t
+            top,w=band(u)
+            return xv(u),top+.48*w,0.,.024+.58*w*sin(t*pi)**.64,1.75
+        return inner
+
+    for j in range(12):
+        n,k=(23,6) if j<2 else (13,6) if j<7 else (7,4)
+        fn=tuft(j) if j<10 else lining(.265 if j==10 else .753)
+        stroke('Silk lash.%s.%02d'%(side,j),'Lash',s,fn,n,k,.28 if j<5 else .13,line=.1)
+    for j in range(8):
+        root,dx,dy,w=DOWN[j%5]
+        def lower(t):
+            f=t if j<5 else t*.63
+            reach=f*(.22 if shut else 1.)
+            x=xv(root)+dx*reach-.27*sin(pi*reach)
+            y=lid(root,False)+dy*reach-(.37 if shut else .08)
+            k=(.024+w*(1.-t)**1.28)/hypot(dx,dy)
+            if j>=5:k*=.65
+            return x,y,-dy*k,dx*k,1.13+1.05*smooth(f/.29)+.63*f-(.38 if j>=5 else 0.)
+        stroke('Lower lash.%s.%02d'%(side,j),'LidLine',s,lower,7,4,.15,line=.12)
 
     def tear(t):
-        u = .046+.37*t
-        return 26.+61*u,lid(u,False)-.16,0.,.026+.145*sin(pi*t),-.32
+        u=.092+.28*t
+        return xv(u),lid(u,False)-.16,0.,.026+.105*sin(pi*t),-.38
     stroke('Tear film.'+side,'EyeWhite',s,tear,13,4,.09,line=.12)
 
 

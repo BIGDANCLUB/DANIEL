@@ -233,6 +233,7 @@ def sideburns():
                             companion_offset_mm=np.round([gap.min(),gap.max()],2).tolist(),
                             split_mm=round(float(start),2),tips_mm=tips.round(2).tolist(),
                             tip_widths_mm=[round(float(length(m.edge(0)[-1]-m.edge(1)[-1])),3) for m in group])
+        assert 6<=bend<=12
         assert all(14<=q['width_mm'][y]<=17 for y in ('160','180','195'))
         assert all(12<=q['width_mm'][y]<=15 for y in ('225','240'))
         assert .8<=q['companion_mm']<=1.5

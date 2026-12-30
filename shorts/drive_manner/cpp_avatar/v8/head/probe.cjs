@@ -1,7 +1,9 @@
-// Playwright local routing. Only output in head/out.
+// Playwright local routing. Review frames stay under head/.eye when the caller is assembling a sheet.
 const fs = require('fs'), path = require('path'), {chromium} = require('playwright')
 const root = path.resolve(__dirname, '../../..'), deps = path.join(root, 'cpp_avatar/staff/.cache/node_modules')
 ;(async () => {
+ const request=JSON.parse(process.argv[2]||'{}')
+ const output=request.eyeScratch?'.eye':'out'
  const b = await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-gpu-watchdog','--disable-dev-shm-usage'],env:{...process.env,CHROMIUM_WEBGL_RENDERER:'lavapipe',LP_NUM_THREADS:'1'}})
  try {
   const p = await b.newPage()
@@ -24,7 +26,7 @@ const root = path.resolve(__dirname, '../../..'), deps = path.join(root, 'cpp_av
    if(result.見つからない?.length)throw Error('Missing materials: '+result.見つからない.join(', '))
    console.log(a.studio.name, result.秒+'s')
    return {[a.studio.name+'.jpg']:result[a.studio.name]}
-  }, JSON.parse(process.argv[2]||'{}'))
-  for(const [k,v] of Object.entries(out))fs.writeFileSync(path.join(__dirname,'out',path.basename(k)), Buffer.from(v.split(',')[1],'base64'))
+  }, request)
+  for(const [k,v] of Object.entries(out))fs.writeFileSync(path.join(__dirname,output,path.basename(k)), Buffer.from(v.split(',')[1],'base64'))
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

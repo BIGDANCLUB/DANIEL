@@ -74,14 +74,15 @@ def sheet(files,name='views',size=580,cols=4):
 SIDES=['front','minus32','plus32','profile','back','other','temple','m3_14']
 def side_by_side():
     ref=Image.open(HERE/'../review/sideburn_target.jpg')
-    p=Image.new('RGB',(2848,1920),'#eef1f7')
-    p.paste(ref.crop((0,0,962,640)).resize((1924,1280),Image.Resampling.LANCZOS))
+    width=3808
+    p=Image.new('RGB',(width,1920),'#eef1f7')
+    p.paste(ref.crop((0,0,1442,640)).resize((2884,1280),Image.Resampling.LANCZOS))
     with Image.open(OUT/'temple.jpg') as src:
-        p.paste(src.crop((136,0,1002,1200)).resize((924,1280),Image.Resampling.LANCZOS),(1924,0))
+        p.paste(src.crop((136,0,1002,1200)).resize((924,1280),Image.Resampling.LANCZOS),(2884,0))
     for j,key in enumerate(SIDES[:6]):
         with Image.open(OUT/(key+'.jpg')) as src:
-            x=int(2848*j/6)
-            w=int(2848*(j+1)/6)-x
+            x=int(width*j/6)
+            w=int(width*(j+1)/6)-x
             q=round(w*1200/640)
             p.paste(src.crop((600-q//2,0,600-q//2+q,1200)).resize((w,640),Image.Resampling.LANCZOS),(x,1280))
     p.save(OUT/'sideburn.jpg',quality=96,subsampling=0)

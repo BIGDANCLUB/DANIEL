@@ -376,18 +376,20 @@ def eyes(state=''):
                 for j in range(n):
                     a,b=unitcircle(j,n)
                     x=cx+rx*a*v*scale
-                    radius=ry if b<0 or mat!='Iris' or not SOFT else 13.96
+                    radius=ry if b<0 or mat!='Iris' or not SOFT else eye_detail.IRIS_BOTTOM
                     y=cy+(radius*b+shear*a*s)*v*scale
                     z=skin_depth(x,y)+inset(x)*(dep+indent*v*v)
                     row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
                 if i<k:m.span(prev,row)
                 prev=row
             m.cap(prev,(s*cx,cy,skin_depth(cx,cy)+inset(cx)*dep),flip=True)
-        disk('Iris','Iris',0,0,16.77,18.03 if SOFT else 20.2,-3.41,64,10,1.25)
+        rx=.5*eye_detail.IRIS_WIDTH if SOFT else 16.77
+        above=eye_detail.IRIS_HEIGHT-eye_detail.IRIS_BOTTOM if SOFT else 20.2
+        disk('Iris','Iris',0,0,rx,above,-3.41,64,10,1.25)
         if SOFT:
             # dx and shear live in screen coordinates, including on the left mesh.
-            disk('Dew','EyeShine',-3.94,-6.33,1.39,1.24,-2.39,40,2,0,-.19)
-            disk('Spark','EyeShine',8.08,-4.67,.92,.78,-2.38,24,2,0,.11)
+            disk('Dew','EyeShine',-4.03,-7.12,1.32,1.25,-2.39,40,2,0,-.19)
+            disk('Spark','EyeShine',7.42,-5.81,.91,.82,-2.38,24,2,0,.11)
             eye_detail.draw(stroke,s,side,e)
             continue
         disk('Dew','EyeShine',-7.13,-3.3 if e=='relaxed' else -6.16,4.66,3.46,-1.59,40,2,0,-.66)

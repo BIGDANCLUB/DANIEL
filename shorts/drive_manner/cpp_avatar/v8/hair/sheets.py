@@ -123,8 +123,9 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
         z-=smooth((-z-22)/31)*smooth((y-215)/101)*(1-smooth((y-399)/122))*(
             6.8+6.3*smooth((np.abs(x)-62)/35))*(1-smooth((-z-78)/52))
     tol=TOL
-    if name.startswith(('Trace.','Shoulder.','Fly.')):tol=.105
-    elif name.startswith('Bangs.'):tol=.24
+    if name.startswith(('Shoulder.','Fly.')):tol=.105
+    elif name.startswith('Trace.'):tol=.047
+    elif name.startswith('Bangs.'):tol=.25
     elif name.startswith('Behind.'):tol=.16
     elif name.startswith('Temple.'):tol=.25
     elif name.startswith('Layer.'):tol=.21
@@ -132,7 +133,7 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
     ids=np.arange(len(p)) if shared else simplify(p,tol)
     if name.startswith('Bangs.'):
         # Retain the final bend when the whole taper fits within tolerance.
-        ids=np.union1d(ids,[len(p)-3])
+        ids=np.union1d(ids,[len(p)-3,len(p)-6] if name.startswith('Bangs.Middle') else [len(p)-3])
     p,n,shade=p[ids],n[ids],shade[ids]
     v=arc((p[:,0]+p[:,nu])*.5)
     v=v/v[-1]
@@ -295,11 +296,17 @@ def bangs():
                 transition=smooth((y-65)/34)
                 pitch=-a/5 if j<5 else b/7
                 s=(j-4.5)*pitch
-                turn=(-6.,-4.42,-3.83,-3.22,-3.19,-1.14,-2.24,-2.69,-3.14,-3.69,-3.95,-3.31)
-                s+=turn[j]*sat((y-116)/35)**2.43+.19*pinch*bias*pitch
+                turn,curl,shape=L.BRUSH[j]
+                s+=turn*sat((y-116)/35)**2.43+.19*pinch*bias*pitch
                 x=mix(x,s,transition)
                 step=mix(step,pitch,transition)
-                if j in (0,11):taper=(1-(1-t)**1.96)**2.15
+                # A soft, slightly offset arc through the last few mm
+                # avoids the evenly spaced teeth of a straight taper.
+                last=sat((y-130)/(end-130))
+                x+=curl*(last**4.1-last*.41)
+                if j==5:x+=.75*smooth((y-120)/15)
+                if j in (1,2,8,9):x+=.30*(1 if j in (1,8) else -1)*last**1.5
+                taper=(1-(1-t)**shape)**2.48
             w=np.maximum(.043,step*factor*taper)
             if side=='Middle' and j in (4,5):
                 sign=-1 if j==4 else 1
@@ -312,10 +319,10 @@ def bangs():
             panel('Bangs.%s%02d'%(side,j),A,B,normal(A),normal(B),
                   (edge,.51,j%2),(edge,.51,1-j%2),2,
                   level=lift,roll=.036,thick=.48,line=.16,coverage=0)
-    # The two folds over this shallow underlap share the brow profile.
-    y=lin(66,148.6)
-    w=4.53*smooth((y-66)/19)*smooth((148.6-y)/12.6)+.025
-    x=-.39-1.03*sat((y-120)/28)**2.1
+    # The two bordering edges share a recessed strip of the brow profile.
+    y=lin(66,148.8)
+    w=4.28*smooth((y-66)/19)*smooth((148.8-y)/13.4)+.025
+    x=-.22-1.29*sat((y-124)/25)**3.45
     a,b=forehead(x-w,y),forehead(x+w,y)
     panel('Bangs.Lap',a,b,normal(a),normal(b),(0,0,0),(0,0,0),2,
           level=-.22,thick=.22,roll=.004,coverage=0,line=.08)
@@ -351,7 +358,7 @@ def fringe():
         inside=lower(base+' '+end,1)
         outside=lower(txt,0)
         a,b=Fair(inside,.87),Fair(outside,.87)
-        # Keep a single, slightly convex section from the temple to the
+        # Keep a shared section from the temple to the
         # collar. Interpolate each strip by height, including the four tips.
         data=vec(L.SHOULDERS[side])
         section=profile_curve(data)

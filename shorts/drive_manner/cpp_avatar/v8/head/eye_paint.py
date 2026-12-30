@@ -18,7 +18,10 @@ def tint(rgb, color, amount):
 def iris(u, v, rgb):
     # Mirrored UVs. Keep the rim lights bilateral, the directional pair is geometry.
     x, y = 2.*u-1., 2.*v-1.
-    r = np.hypot(x, y)
+    # Keep the pigment at the opening while the top continues under the lid.
+    y0 = y
+    y = y*(1.+.29*(1.-y*y)*ease(-y*6.5))
+    r = np.hypot(x, y0)
     X = abs(x)
     def pool(cx, cy, w, h):
         return np.exp(-(((X-cx)/w)**2+((y-cy)/h)**2))
@@ -106,25 +109,19 @@ def lash(u, v, rgb, name):
         tint(rgb, 'ab9384', .28*sheen*np.exp(-((edge-.38)/.21)**2))
         fleck = np.exp(-((x-.472)/.014)**2)+.57*np.exp(-((x-.394)/.012)**2)
         tint(rgb, 'ebd0b1', .26*fleck*np.exp(-((edge-.36)/.24)**2))
-        tint(rgb, '9c5146', .80*ease((.32-x)*3.6))
-        tint(rgb, '532023', .83*ease((x-.69)*4.1)*(.41+.59*edge))
-        tint(rgb, '9b4533', .89*ease((x-.820)*6.5)*edge)
+        tint(rgb, '964939', .78*ease((.27-x)*4.1))
+        tint(rgb, '58211e', .92*ease((x-.69)*4.35)*(.56+.44*edge))
+        tint(rgb, '994330', .91*ease((x-.794)*6.1)*(.29+.71*edge))
     elif name.startswith('Lower edge.'):
         rgb[:] = (153, 71, 53)
         tint(rgb, '4c2024', .81*ease((x-.68)*3.4)*(1.-.63*edge))
         tint(rgb, 'dc8067', .73*ease((edge-.40)*1.82))
     else:
-        tint(rgb, '572727', .63*ease((x-.24)*1.30))
-        if name.endswith(('.10','.11')):
-            tint(rgb, '813c32', .62)
-        if name.endswith('.00'):
-            # This strand continues the upper lid across the outer corner.
-            # Its lower edge takes the colour of the adjacent rolled section.
-            tint(rgb, '602420', (.39+.50*edge)*ease((x+.23)*2.05))
-            tint(rgb, '984134', .63*edge*ease((x-.09)*2.9))
-            tint(rgb, '2b151e', .89*ease((x-.54)*2.87))
-        elif name.endswith(('.01','.02')):
-            tint(rgb, '6e2923', .41*(.33+.67*edge))
+        if name.endswith(('.00','.01','.05','.06')):
+            tint(rgb, '602220', (.52+.23*edge)*ease((x+.26)*1.58))
+            tint(rgb, '793320', .44*edge*ease((x-.26)*1.81))
+        else:
+            tint(rgb, '52222a', .48*ease((x-.22)*1.30))
 
 
 def texture(name, size):

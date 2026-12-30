@@ -1,7 +1,7 @@
 """Profile clearances and inner-iris visibility with the assembled v8n face."""
 import sys, json
 import numpy as np
-from audit import read, PARTS, make, world, weights, HERE, MERGED, OUT, transform, length
+from audit import read, PARTS, make, world, weights, HERE, MERGED, OUT, at_height, transform, length, unit
 from motion_test import animate
 from review_views import VIEWS
 
@@ -87,7 +87,34 @@ def clearance(parts):
         if m.name.startswith('Shoulder.'):
             measure('cheek',face,p[(h>=155)&(h<=215)])
             measure('chest',bodice,p[h>=310])
+            measure('ends',bodice,world(m.p[-1])*1000)
     return {k:np.round([min(q),max(q)],2).tolist() for k,q in ranges.items()}
+
+def side_motion():
+    # Compare ordered centres at the same height through a full sway cycle.
+    data={}
+    for side in ('Left','Right'):
+        pieces=[PARTS['Shoulder.'+side+str(i)] for i in range(4)]+[PARTS['Shoulder.Fine.'+side]]
+        v=[world(m.p[:,[0,m.nu]].reshape(-1,3)) for m in pieces]
+        uv=np.vstack([m.uv[:,[0,m.nu]].reshape(-1,2) for m in pieces])
+        p=np.vstack(v)
+        j,w=weights(p)
+        idx=np.cumsum(list(map(len,v)))[:-1]
+        order,gap=[],[]
+        for t in np.arange(0,14,.15):
+            q=animate(p,uv,j,w,t,1.,0)
+            q[:,1]=1657-q[:,1]
+            groups=[a.reshape(-1,2,3) for a in np.split(q,idx)]
+            for i,(a,b) in enumerate(zip(groups,groups[1:])):
+                h=np.arange(163,min(a[-1,0,1],b[-1,0,1]),1.)
+                ai,ao,bi,bo=[at_height(x,h) for x in (a[:,0],a[:,1],b[:,0],b[:,1])]
+                if i==3:gap.extend(length((bi+bo)*.5-ao))
+                else:
+                    d=unit(ao-ai+bo-bi)
+                    order.append(((bi+bo-ai-ao)*.5*d).sum(1).min())
+        data[side]=dict(min_pitch_mm=round(float(min(order)),2),
+                        companion_mm=np.round([min(gap),max(gap)],2).tolist())
+    return data
 
 def main():
     for path in (HERE/'.bpy51',HERE/'../body/.work/b51'):
@@ -100,7 +127,14 @@ def main():
     short='--sample' in sys.argv
     data=visibility(parts,not short)
     data['rest_mm']=clearance(parts)
+    data['sway']=side_motion()
     print(data)
     if not short:(OUT/'fit.json').write_text(json.dumps(data,indent=2)+'\n')
+    assert all(q['samples'] and not q['max_hidden'] for q in data['inner_iris'].values())
+    for side in data['sway'].values():
+        assert side['min_pitch_mm']>0
+        assert all(2<=gap<=5 for gap in side['companion_mm'])
+    for name,lo,hi in [('forehead',6,14),('chest',3,12),('ends',3,12)]:
+        assert all(lo<=d<=hi for d in data['rest_mm'][name])
 
 if __name__=='__main__':main()

@@ -111,13 +111,12 @@ export function material(name, src, env, light) {
 #endif
 #ifdef BODY
     // 鎖骨と、その上下のくぼみ（ユーザー「参考元みたいに首周りの鎖骨などの表現を少し強めて」・2026-12-30）
-    if (vP0.y > 1.27 && abs(vP0.x) < .17) { float ax = abs(vP0.x), t = (ax - .045) / .070, d = vP0.y - (1.3275 + .0135 * t + .0022 * sin(t * 6.283)), fr0 = smoothstep(-.020, -.002, vP0.z), rg = smoothstep(.038, .052, ax) * (1. - smoothstep(.092, .116, ax));
-      float ln = exp(-pow(d / (.00055 + .0005 * (1. - t)), 2.)) * .85, un = d < 0. ? exp(d / .0070) * .78 : 0., up = exp(-pow((d - .0095) / .0055, 2.)) * .78 * (1. - smoothstep(.25, .85, t)), ho = exp(-pow((d - .0026) / .0016, 2.)) * smoothstep(.1, .5, t);
-      vec3 k = mix(vec3(1.), vec3(.66, .36, .31), ln * rg * fr0) * mix(vec3(1.), vec3(.90, .68, .62), max(un, up) * rg * fr0); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; reflectedLight.directSpecular += vec3(1., .88, .80) * .07 * uBlush * ho * rg * fr0;
-      vec2 sh = vec2((ax - .128) / .012, (vP0.y - 1.349) / .006); reflectedLight.directSpecular += vec3(1., .90, .82) * .06 * uBlush * exp(-dot(sh, sh)); }
+    if (vP0.y > 1.27 && abs(vP0.x) < .17) { float ax = abs(vP0.x), t = (ax - .048) / .062, d = vP0.y - (1.3215 + .0185 * t + .0016 * sin(t * 6.283)), fr0 = smoothstep(-.024, .002, vP0.z), out0 = 1. - smoothstep(.45, 1.05, t);
+      float ln = exp(-pow(d / (.00075 + .0009 * max(0., t)), 2.)) * .58 * (1. - smoothstep(.20, .95, t)), un = exp(-pow((d + .0048) / .0052, 2.)) * .34 * out0, up = exp(-pow((d - .0125) / .0072, 2.)) * .60 * (1. - smoothstep(.20, .90, t)), ho = exp(-pow((d - .0026) / .0027, 2.)) * out0;
+      vec3 k = mix(vec3(1.), vec3(.76, .48, .42), ln * fr0) * mix(vec3(1.), vec3(.91, .72, .66), min(1., un + up) * fr0); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; reflectedLight.directSpecular += vec3(1., .88, .80) * .040 * uBlush * ho * fr0; }
 #endif
 #ifdef FACE
-    if (vP0.y < 1.434 && vP0.z < .060) { float d = abs(vP0.x) - (.0085 + max(0., vP0.y - 1.375) * .36), m = smoothstep(.006, .020, vP0.z) * (1. - smoothstep(1.418, 1.434, vP0.y)); vec3 k = mix(vec3(1.), vec3(.74, .47, .42), exp(-pow(d / .00085, 2.)) * .60 * m) * mix(vec3(1.), vec3(.90, .72, .68), exp(-pow((d - .004) / .0045, 2.)) * .55 * m); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
+    if (vP0.y < 1.434 && vP0.z < .060) { float d = abs(vP0.x) - (.0085 + max(0., vP0.y - 1.375) * .36), m = smoothstep(.006, .020, vP0.z) * (1. - smoothstep(1.418, 1.434, vP0.y)); vec3 k = mix(vec3(1.), vec3(.74, .47, .42), exp(-pow(d / .00095, 2.)) * .38 * m) * mix(vec3(1.), vec3(.90, .72, .68), exp(-pow((d - .004) / .0045, 2.)) * .55 * m); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
 #endif
     reflectedLight.directDiffuse *= uTint; reflectedLight.indirectDiffuse *= uTint;
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};

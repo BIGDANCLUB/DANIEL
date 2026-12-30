@@ -1,4 +1,4 @@
-# DM-019 投稿用（1080の本番。感情を大きくした声・新しい髪・体にそうベルト。ユーザーの「完成」待ち。58.2秒：shorts/release/drive_manner/DM-019_draft1.mp4）
+# DM-019 投稿用（アクセントを直した声・56.6秒：shorts/release/drive_manner/DM-019_draft1.mp4。ユーザーの「完成」待ち）
 
 ## タイトル
 「ちょっとくらい、いいだろ」救急車の道をふさいだ男 #ドライブマナー #shorts

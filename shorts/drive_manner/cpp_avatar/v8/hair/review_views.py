@@ -2,7 +2,7 @@
 import os, sys, json, subprocess, hashlib
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-from build import HERE, OUT, read_glb, write_glb
+from build import HERE, OUT, MERGED, read_glb, write_glb
 from render import URL, HEAD
 WORK=HERE/'.work'
 FRAMES=HERE/'../../../art/minase_ref/frames'
@@ -31,14 +31,18 @@ VIEWS={
 }
 REQUIRED=list(VIEWS)[:8]
 def body():
-    # Import the merge-time shape in read-only mode. Keep the temp copy in hair/.
-    sys.path.insert(0,str(HERE/'../merge'))
-    import shape,neck
-    d,b=read_glb(HERE/'../body/body.glb')
-    write_glb(WORK/'body.glb',d,neck.apply(d,shape.apply(d,b)))
+    # Use only body nodes from the v8n scene. The other instance already
+    # supplies its head and neck, along with the newly generated hair.
+    d,b=read_glb(MERGED)
+    scene=d['scenes'][d['scene']]
+    scene['nodes']=[i for i in scene['nodes'] if 'mesh' not in d['nodes'][i]
+                    or d['nodes'][i]['name'].startswith('Body /')]
+    d.pop('extensions',None)
+    d.pop('extensionsUsed',None)
+    write_glb(WORK/'body.glb',d,b)
 def fingerprint():
     return {s:hashlib.sha256((HERE/s).read_bytes()).hexdigest()[:16] for s in
-            ('../look/look.mjs','../merge/shape.py','../merge/neck.py','../merge/gather.py','../body/body.glb','../head/head_b.glb','preview.glb')}
+            ('../look/look.mjs','../look/studio.mjs','../../out/minase_v8n.vrm','preview.glb')}
 def comparison(key):
     im=Image.open(OUT/(key+'.jpg'))
     ref=Image.open(FRAMES/(key+'.jpg'))

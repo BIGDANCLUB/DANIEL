@@ -118,7 +118,7 @@ export function material(name, src, env, light) {
       vec3 k = mix(vec3(1.), vec3(.76, .48, .42), ln * fr0) * mix(vec3(1.), vec3(.91, .72, .66), min(1., un + up) * fr0); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; reflectedLight.directSpecular += vec3(1., .88, .80) * .040 * uBlush * ho * fr0; }
 #endif
 #ifdef FACE
-    if (vP0.y < 1.434 && vP0.z < .060) { float d = abs(vP0.x) - (.0085 + max(0., vP0.y - 1.375) * .36), m = smoothstep(.006, .020, vP0.z) * (1. - smoothstep(1.418, 1.434, vP0.y)); vec3 k = mix(vec3(1.), vec3(.74, .47, .42), exp(-pow(d / .00095, 2.)) * .38 * m) * mix(vec3(1.), vec3(.90, .72, .68), exp(-pow((d - .004) / .0045, 2.)) * .55 * m); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
+    if (vP0.y < 1.434 && vP0.z < .060) { float d = abs(vP0.x) - (.0085 + max(0., vP0.y - 1.375) * .36), m = smoothstep(.006, .020, vP0.z) * (1. - smoothstep(1.418, 1.434, vP0.y)); vec3 k = mix(vec3(1.), vec3(.74, .47, .42), exp(-pow(d / .0011, 2.)) * .10 * m) * mix(vec3(1.), vec3(.90, .72, .68), exp(-pow((d - .004) / .0055, 2.)) * .28 * m); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
 #endif
     reflectedLight.directDiffuse *= uTint; reflectedLight.indirectDiffuse *= uTint;
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};

@@ -115,7 +115,7 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
     if name.startswith(('Nape','Drape.','Split.')):
         z-=smooth((-z-22)/31)*smooth((y-215)/101)*(1-smooth((y-399)/122))*(
             6.8+6.3*smooth((np.abs(x)-62)/35))*(1-smooth((-z-78)/52))
-    tol=.105 if name.startswith(('Trace.','Shoulder.','Fly.')) else .21 if name.startswith(('Layer.','Silk.')) else TOL
+    tol=.105 if name.startswith(('Trace.','Shoulder.','Fly.')) else .21 if name.startswith(('Layer.','Silk.','Temple.')) else TOL
     shared=name.startswith(('Shoulder.Left','Shoulder.Right'))
     ids=np.arange(len(p)) if shared else simplify(p,tol)
     p,n,shade=p[ids],n[ids],shade[ids]
@@ -274,7 +274,7 @@ def bangs():
             lift+=.96*np.sin(np.pi*(y-y0)/(ty-y0))-.9*t-3.8*smooth((y-112)/45)
             obj_name=name if j==len(parts)//2 else 'Bangs.'+name+str(j)
             panel(obj_name,P,Q,normal(P),normal(Q),edge_a,edge_b,4,
-                  level=lift,roll=.051,thick=1.5,coverage=(.59 if name=='Lace.R' else .63)*(1-smooth((t+.04)/.48)),
+                  level=lift,roll=.051,thick=1.5,coverage=(.42 if name=='Lace.R' else .63)*(1-smooth((t+.04)/.48)),
                   ref=([('F',t1)] if lo==0 else None,[('F',t2)] if hi==1 else None))
             lo=hi
 
@@ -377,6 +377,22 @@ def behind_ear(side,sgn):
         panel('Behind.'+side+str(i),a,b,na,nb,(.35,.87,1),(.49,1.2,0),
               4,ao=.86+i*.04,line=.2,roll=.034,thick=1.65,coverage=.6)
 
+    # An inset layer behind the earring overlaps the outer lock in profile.
+    data=vec(L.UNDER_EAR)
+    y=lin(data[0,0],data[-1,0])
+    x,a,b=Pchip(data[:,0],data[:,1:])(y).T
+    def inner(k):
+        z=mix(a,b,k)
+        slope=smooth((-z-16)/20)
+        p=np.stack([sgn*(x+13*k*slope),y,z],1)
+        n=unit(np.stack([y*0+sgn,y*0,.57*slope],1))
+        return p,n
+    for i,(lo,hi) in enumerate([(0,.47),(.43,1.)]):
+        a0,n0=inner(lo)
+        a1,n1=inner(hi)
+        panel('Behind.Inset.'+side+str(i),a0,a1,n0,n1,(.53,.6,0),(.44,.6,1),
+              5,ao=.72,line=.16,roll=.014,thick=.95,coverage=.36)
+
 def side_of_head(p):
     # The temple follows the skull more closely than the outer curtain.
     x,y,z=p.T
@@ -455,7 +471,7 @@ def temple_panels(side,sgn,guide):
     # A depth difference in the covered section keeps all rows in order.
     crown_edge=rails[-1]
     z0=crown_edge[:,2]+4.7+10.2*smooth(r)
-    bottom[:,2]+=8.7*np.exp(-((r-.85)/.16)**2)
+    bottom[:,2]+=10.5*np.exp(-((r-.83)/.175)**2)
     bottom[:,2]=mix(z0,bottom[:,2],smooth((r-.41)/.79))
     bottom[:,1]=mix(crown_edge[:,1]+6.+29.*r,bottom[:,1],smooth((r-.39)/.54))
     for i,k in enumerate(division[:-1]):
@@ -613,8 +629,18 @@ def drape(side,sgn,middle):
             p+=sideways*smooth(t/.82)[:,None]
             p+=cn*(2.1*smooth(t/.53)-.81*(1-t)**6)[:,None]
             width=L.FORK_WIDTH[side][i][j]
-            strand('End.'+side+str(i)+'.'+str(j),p,cn,
-                   width*(.035+smooth(t*3.7))*(1-t**(1.48+.071*width)),N=4,ao=.85+.08*(j%2),line=.27)
+            w=width*(.035+smooth(t*3.7))*(1-t**(1.48+.071*width))
+            # Start well inside the parent, at the nape. The exposed end
+            # then has almost the same V (and sway) as the hair underneath.
+            y_begin=np.interp(187,parent.p[:,0,1],V)
+            uv=lin(y_begin,root,23)[:-1]
+            g,n=parent.get(uv,np.full_like(uv,f))
+            g-=n*(.81+2.1*smooth((root-uv)/.12))[:,None]
+            p=np.vstack([g,p])
+            cn=np.vstack([n,cn])
+            w=np.r_[np.full(len(g),w[0]),w]
+            strand('End.'+side+str(i)+'.'+str(j),p,cn,w,
+                   N=3,ao=.85+.08*(j%2),line=.27)
 
 def loose():
     t=lin(0,1)

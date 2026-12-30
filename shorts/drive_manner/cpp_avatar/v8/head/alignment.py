@@ -85,9 +85,13 @@ def check(preview=False):
         label=('viewer_left','viewer_right')[j]
         mark(label+'.inner',[317+26*s,245],edge(j,0))
         mark(label+'.outer',[317+86*s,236],edge(j,.5))
+        # Both discs retain the optical centre at UV (.5,.5). In B the
+        # painted bottom is rounder, so the box centre is no longer the pupil.
         ir=coords('Iris')
-        ir=ir[(ir[:,0]-317)*s>0]
-        mark(label+'.iris',[317+53*s,242],.5*(ir.max(0)+ir.min(0)))
+        uv_iris=acc(primitives['Iris']['attributes']['TEXCOORD_0'])
+        centre=ir[((ir[:,0]-317)*s>0)&(np.linalg.norm(uv_iris-.5,axis=1)<1.e-6)]
+        assert len(centre)==1
+        mark(label+'.iris',[317+53*s,242],centre[0])
         brow=coords('Brow')
         brow=brow[(brow[:,0]-317)*s>0]
         middle=brow[(brow[:,0]-317)*s>56]

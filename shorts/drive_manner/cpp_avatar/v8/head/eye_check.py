@@ -1,7 +1,8 @@
 """Read back B. Use --base path/to/F1.glb to check the edit boundary."""
 from pathlib import Path
-from itertools import product
+from itertools import product, combinations
 from argparse import ArgumentParser
+from hashlib import sha256
 import subprocess
 import json
 import numpy as np
@@ -95,7 +96,7 @@ def projected_gap(points, triangles):
     return out
 
 
-def poses(data):
+def poses(data, extended=False):
     doc,access = data
     mesh = {}
     tris = {}
@@ -110,6 +111,10 @@ def poses(data):
         indices=access(p['indices']).reshape(-1,3)
         if name=='Face':
             x,y,z=xyz.T
+            # Orthographic side views also need the bridge and temple between
+            # the far eye and the camera. Only the frontal depth test below
+            # should ignore the back of the head through an open aperture.
+            full_face=indices[((y>172)&(y<293))[indices].all(1)]
             mask=(y>182)&(y<291)&(abs(x)<100)&(abs(x)>7)&(z>60)
             indices=indices[mask[indices].all(1)]
         if name=='EyeWhite':
@@ -139,6 +144,16 @@ def poses(data):
                        for w,k in product((.25,.5,.75),('blink','smile','surprised','angry')))
     gazes=[{},*({k:1.} for k in LOOK)]
     gazes.extend({v:1.,h:1.} for v,h in product(LOOK[:2],LOOK[2:]))
+    if extended:
+        # Crossfade the different eyelids. The five vowels and press have the
+        # neutral eye shape. Single-key poses above also cover both winks.
+        states=['','blink',*(s for s in EMOTION if s!='press')]
+        for a,b in combinations(states,2):
+            for t in (.25,.5,.75):
+                pair={a:t,b:1.-t}
+                pair.pop('',None)
+                if pair not in expressions:expressions.append(pair)
+
     combos=0
     for expression in expressions:
         lashes=morph('Lash',expression)
@@ -178,8 +193,45 @@ def poses(data):
                         lid=np.minimum(lid,projected_gap(points[closed],lashes[tris['Lash']]))
                     extreme('closed_to_'+label+'_min_mm',-lid.max()*S*1000,pose)
             combos+=1
-    return dict(poses=combos,expression_settings=len(expressions),gaze_settings=len(gazes),
+    report=dict(poses=combos,expression_settings=len(expressions),gaze_settings=len(gazes),
                 checks={k:{'mm':round(v,5),'pose':p} for k,(v,p) in results.items()})
+    if extended:report['views']=check_views(morph,tris|{'Face':full_face},gazes)
+    return report
+
+
+def check_views(morph,tris,gazes):
+    # Orthographic front, three-quarter and grazing sight lines. Verify that
+    # any glint still visible in the aperture is backed by the iris itself.
+    angles=[0,35,-35,65,-65,85,-85,90,-90]
+    cases=[{},*({k:1.} for k in BLINK+EMOTION if k!='press')]
+    cases.extend({'blink':b,'smile':s} for s,b in product((0.,.5,1.),(.4,.8,.98,1.)))
+    count=visible=0
+    for a in angles:
+        co,si=np.cos(np.deg2rad(a)),np.sin(np.deg2rad(a))
+        rotate=np.array([[co,0,si],[0,1,0],[-si,0,co]])
+        def facing(name,pose):
+            tri=(morph(name,pose)@rotate)[tris[name]]
+            ab,ac=(tri[:,1:]-tri[:,:1]).transpose(1,0,2)
+            return tri[np.cross(ab,ac)[:,2]<0]
+        for q in cases:
+            lid=facing('Face',q)
+            hair=facing('Lash',q)
+            white=facing('EyeWhite',q)
+            for gaze in gazes:
+                pose=q|gaze
+                count+=1
+                shine=facing('EyeShine',pose)
+                if not len(shine):continue
+                points=np.unique(shine.reshape(-1,3),axis=0)
+                for surface in (lid,hair,white):
+                    points=points[projected_gap(points,surface)>0.]
+                    if not len(points):break
+                if not len(points):continue
+                assert not any(q.get(k)==1 for k in ('blink','delight','smilingEyes','closedSmile')),(a,q)
+                gap=projected_gap(points,facing('Iris',pose))
+                assert np.isfinite(gap).all(),('floating shine',a,pose)
+                visible+=1
+    return dict(angles=angles,tests=count,glints_visible_in=visible,unbacked_glints=0)
 
 
 def main():
@@ -187,13 +239,14 @@ def main():
     parser.add_argument('--base',type=Path)
     parser.add_argument('--preview',action='store_true')
     parser.add_argument('--b',action='store_true')
+    parser.add_argument('--extended',action='store_true')
     args=parser.parse_args()
     path = OUT/'.preview.glb' if args.preview else HERE/'head_b.glb'
     data = read(source=path)
-    report = {'validator':validator(path)}
+    report = {'sha256':sha256(path.read_bytes()).hexdigest(),'validator':validator(path)}
     if args.base:
         report['F1']=unchanged(args.base,data)
-    report['geometry']=poses(data)
+    report['geometry']=poses(data,args.extended)
     print(json.dumps(report,indent=2))
     for check,measurement in report['geometry']['checks'].items():
         assert measurement['mm']>0.,(check,measurement)

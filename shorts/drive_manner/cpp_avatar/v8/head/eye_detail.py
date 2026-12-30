@@ -5,16 +5,17 @@ from expression import CHEEKS, closed, eyebrow, eyelid, state_of
 
 
 # Offsets from the registered drawing. Keep the opening at the pupil and the
-# width of the eye. Carry the outer canthus down 0.98 mm on both rims.
+# width of the eye. Carry the canthus down 0.23 mm on both rims.
+CANTHUS_DROP = .34
 UPPER = Curve([(0,0),(.20,.89),(.32,.68),(.432,0),(.545,-1.03),
-               (.635,-1.36),(.755,-.88),(.86,.29),(1.,1.44)])
-LOWER = Curve([(0,0),(.25,-.18),(.432,0),(.55,-.04),(.76,-.56),
-               (.88,.18),(1.,1.44)])
+               (.635,-1.36),(.755,-.81),(.883,.22),(1.,CANTHUS_DROP)])
+LOWER = Curve([(0,0),(.25,-.18),(.432,0),(.55,-.04),(.76,-.49),
+               (.88,.15),(1.,CANTHUS_DROP)])
 
 
 def offset(u, top, pose):
     if closed(pose):
-        return 1.44*smooth((u-.61)/.39)
+        return CANTHUS_DROP*smooth((u-.61)/.39)
     return (UPPER if top else LOWER)(u)[0]
 
 
@@ -48,7 +49,7 @@ def conform(skin, state, depth):
 # From the temple to the inner corner. Paired tips differ in height and fan angle.
 UP = [
     (.819, (18.28, .51, 4.00, 1.36)),
-    (.857, (13.12, 4.67, 2.72, 2.19)),
+    (.857, (13.12, 4.36, 2.72, 2.07)),
     (.927, (10.57, 1.70, 1.57, 1.15)),
     (.775, (10.43, 4.21, 2.76, 1.56)),
     (.710, (5.23, 3.33, 1.68, .73), (8.61, 5.43, 1.97, 1.78)),
@@ -99,7 +100,10 @@ def draw(stroke, s, side, pose):
 
     def upper(u):
         top, w = band(u)
-        return 26.+61*u, top+.5*w, 0., w, 2.24
+        # Slip the last sections under the long outer flick. A full-height cap
+        # here would make a vertical step in both the pigment and the silhouette.
+        end = 0. if shut else smooth((u-.875)/.125)
+        return 26.+61*u, top+.5*w+.78*end, 0., w*(1.-.73*end), 2.24-.81*end
     stroke('Upper.'+side,'Lash',s,upper,64,8,.74,line=.28)
 
     def fold_at(u):
@@ -172,7 +176,7 @@ def draw(stroke, s, side, pose):
                             h, thick = band(q)
                             return h+.585*thick
                         tangent = (path(u+.002)-path(u-.002))/.244
-                        end = lid(1.,True)-(.79 if shut else 1.19)
+                        end = lid(1.,True)-(.77 if shut else .53)
                         y = mix(path(u), end, smooth(a))
                         y += a*(1.-a)*reach*((1.-a)*tangent+(.27 if shut else .43)*a)
                         return 26.+61*u+reach*a, y

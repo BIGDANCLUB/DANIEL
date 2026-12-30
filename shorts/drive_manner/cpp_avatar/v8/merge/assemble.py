@@ -18,7 +18,7 @@ def world(N):
 WV = world(nodes); names = {}
 for f in PARTS:
     g, b = rd(f)
-    if f == HEAD and '--raw' not in sys.argv: import gather, neck; b = neck.apply(g, gather.apply(g, b))
+    if f == HEAD and '--raw' not in sys.argv: import soft, neck; b = neck.apply(g, soft.apply(g, b))
     if f.endswith('body.glb') and '--raw' not in sys.argv: import shape, neck; b = neck.apply(g, shape.apply(g, b))
     o = {k: len(G[k]) for k in ('accessors', 'bufferViews', 'materials', 'textures', 'images', 'samplers', 'meshes', 'skins')}; WP = world(g['nodes'])
     for v in g['bufferViews']:

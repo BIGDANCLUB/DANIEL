@@ -117,8 +117,14 @@ def lash(u, v, rgb, name):
         tint(rgb, '572727', .63*ease((x-.24)*1.30))
         if name.endswith(('.10','.11')):
             tint(rgb, '813c32', .62)
-        if name.endswith(('.00','.01','.02')):
-            tint(rgb, '6e2923', (.64 if name.endswith('.00') else .41)*(.33+.67*edge))
+        if name.endswith('.00'):
+            # This strand continues the upper lid across the outer corner.
+            # Its lower edge takes the colour of the adjacent rolled section.
+            tint(rgb, '602420', (.39+.50*edge)*ease((x+.23)*2.05))
+            tint(rgb, '984134', .63*edge*ease((x-.09)*2.9))
+            tint(rgb, '2b151e', .89*ease((x-.54)*2.87))
+        elif name.endswith(('.01','.02')):
+            tint(rgb, '6e2923', .41*(.33+.67*edge))
 
 
 def texture(name, size):

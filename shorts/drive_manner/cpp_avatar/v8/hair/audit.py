@@ -15,8 +15,7 @@ def inverted(m):
     cos=(n*unit(u+v)).sum(1).reshape(-1,p.shape[1])
     return cos[:,:k],(u*v).sum(1).reshape(-1,p.shape[1])[:,:k]
 import json
-from build import batch,PARENTS
-MERGED=HERE/'../../out/minase_v8n.vrm'
+from build import batch,PARENTS,MERGED
 
 def read(path):
     doc,b=read_glb(path)
@@ -166,9 +165,41 @@ def clearance(bodies,yaw,arms):
                  locks={n:round(near[n],3) for n in near if n.startswith('Shoulder')})
     return info
 
+def sideburns():
+    # Measurements in generated millimetres, after origin correction. Measure
+    # edge-to-edge along the actual 3-D cross section, independent of view.
+    result={}
+    for side in ['Left','Right']:
+        group=[PARTS['Shoulder.'+side+str(i)] for i in range(4)]
+        fine=PARTS['Shoulder.Fine.'+side]
+        inside=group[0].edge(0)
+        outside=group[-1].edge(1)
+        y=.5*(inside[:,1]+outside[:,1])
+        v=group[0].uv[:,0,1]
+        assert all(np.array_equal(obj.uv[:,0,1],v) for obj in group)
+        W=length(outside-inside)
+        u=unit(outside-inside)
+        overlap=np.array([((a.edge(1)-b.edge(0))*u).sum(1) for a,b in zip(group,group[1:])])
+        assert overlap[:,y>=156].min()>0
+        assert (np.diff(W[y>=156])<0).all()
+        z=np.arange(165.,y[-1]-18)
+        def sample(p):
+            return np.stack([np.interp(z,p[:,1],v) for v in p.T],1)
+        fine_centre=sample((fine.edge(0)+fine.edge(1))*.5)
+        gap=length(fine_centre-sample(outside))
+        q=result[side]=dict(width_mm={str(h):round(float(np.interp(h,y,W)),2)
+                                      for h in [160,180,195,225,240,270,310]},
+                            companion_mm=round(float(length(fine.edge(0)-fine.edge(1)).max()),2),
+                            companion_offset_mm=[round(float(gap.min()),2),round(float(gap.max()),2)],
+                            tip_mm=round(float(y[-1]),2),tip_width_mm=round(float(W[-1]),2))
+    result['difference_mm']=round(abs(result['Left']['tip_mm']-result['Right']['tip_mm']),2)
+    return result
+
 def main():
     make()
     stats=validate()
+    stats['sideburns']=sideburns()
+    print(stats['sideburns'])
     for path in (HERE/'.bpy51',HERE/'../body/.work/b51'):
         if (path/'bpy/5.1').is_dir():
             sys.path.insert(0,str(path))

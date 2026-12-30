@@ -10,6 +10,7 @@ from PIL import Image
 from sheets import make,PARTS,Fair,smooth
 
 HERE=Path(__file__).resolve().parent
+MERGED=HERE/'../../out/minase_v8n.vrm'
 OUT=HERE/'out'
 OUT.mkdir(exist_ok=True)
 def read_glb(f):
@@ -141,14 +142,13 @@ def glb(tex):
         idx=put('meshes',mesh)
         d['scenes'][0]['nodes'].append(put('nodes',dict(name=name,mesh=idx,skin=0)))
     return d,buf
-def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
+def preview(src='hair.glb',head=None,dst='preview.glb'):
     # Copy just the used head materials and accessors. The new hair and the
     # head share one v7 skin so head poses apply the same transform to both.
     d,chunk=read_glb(HERE/src)
-    h,b=read_glb(HERE/'../head'/head)
-    sys.path.insert(0,str(HERE/'../merge'))
-    import gather,neck
-    b=neck.apply(h,gather.apply(h,b))
+    # The approved face and collar can change independently while drawing.
+    # Read the deformed meshes directly, excluding the previously merged hair.
+    h,b=read_glb(MERGED if head is None else HERE/'../head'/head)
     assert [h['nodes'][j]['name'] for j in h['skins'][0]['joints']]==[n['name'] for n in BONES]
     buf=bytearray(chunk)
     from functools import lru_cache
@@ -192,7 +192,7 @@ def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
         if 'JOINTS_0' in attrs:
             values('JOINTS_0')[values('WEIGHTS_0')==0]=0
     for node in h['nodes']:
-        if 'mesh' not in node:continue
+        if 'mesh' not in node or node['name'].startswith('Body /'):continue
         m=copy.deepcopy(h['meshes'][node['mesh']])
         if all(h['materials'][p['material']]['name'].startswith('Hair') for p in m['primitives']):continue
         for p in m['primitives']:

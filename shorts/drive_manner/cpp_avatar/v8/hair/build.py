@@ -157,7 +157,13 @@ def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
             v['byteOffset']=len(buf)
             buf.extend(b[a:a+v['byteLength']])
             buf.extend(b'\0'*(-len(buf)%4))
-        elif group in ('images','accessors'):v['bufferView']=copyid('bufferViews',v['bufferView'])
+        elif group in ('images','accessors'):
+            if 'bufferView' in v:v['bufferView']=copyid('bufferViews',v['bufferView'])
+            # Face B stores expression displacements as sparse glTF accessors.
+            if 'sparse' in v:
+                for key in ('indices','values'):
+                    entry=v['sparse'][key]
+                    entry['bufferView']=copyid('bufferViews',entry['bufferView'])
         elif group=='textures':
             v['source']=copyid('images',v['source'])
             if 'sampler' in v:v['sampler']=copyid('samplers',v['sampler'])
@@ -192,7 +198,8 @@ def preview(src='hair.glb',head='head_b.glb',dst='preview.glb'):
             for attrs in [p['attributes']]+p.get('targets',[]):
                 for k,id in attrs.items():
                     attrs[k]=copyid('accessors',id)
-                    d['bufferViews'][d['accessors'][attrs[k]]['bufferView']]['target']=34962
+                    view=d['accessors'][attrs[k]].get('bufferView')
+                    if view is not None:d['bufferViews'][view]['target']=34962
             d['bufferViews'][d['accessors'][p['indices']]['bufferView']]['target']=34963
             clear_unused(p['attributes'])
         d['scenes'][0]['nodes'].append(len(d['nodes']))

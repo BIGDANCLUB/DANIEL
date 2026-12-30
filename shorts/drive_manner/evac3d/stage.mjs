@@ -71,7 +71,8 @@ export async function createSet({ actors = true } = {}) {
     }
     // ---- 警察官と、道のわきの金森
     if (n >= 23) { const m = X1 - X0; at(van, RX - 5.6, 6.35); v.lights.set?.({ brake: false, signal: 'both', hazards: true, phase: g, reverse: false }); at(patrol, RX + 5.2, 6.4); at(man, RX + 1.6, RIGHT); at(lady, RX + 7.6, RIGHT); brake(man, true); brake(lady, true); file('R', 0, RX + 7.6 + HL + 1.8, 9); ahead('R', 12, RX - 3.5, 9, { gap: 3 }); ahead('L', 0, RX - 14, 5, { gap: 3 }); file('L', 9, RX + 16, 8, { gap: 2.4 }); east() }
-    amb.siren(g); if (amb.visible && !(n >= 19 && n <= 21)) amb.brake(false); lamp(main, main === 'green' ? 'red' : 'green'); root.updateMatrixWorld(true); cast?.pose(s); root.updateMatrixWorld(true); return s
+    if (n === 20 || n === 21) { const q = sin(g * 2 * PI / 1.3); amb.flash(.50 + .22 * q, .50 - .22 * q) } else amb.siren(g)     // 大きく映る場面は、赤い光をゆっくりやわらかく（強い点滅は目に負担）
+    if (amb.visible && !(n >= 19 && n <= 21)) amb.brake(false); lamp(main, main === 'green' ? 'red' : 'green'); root.updateMatrixWorld(true); cast?.pose(s); root.updateMatrixWorld(true); return s
   }
   return { root, sync: fleet.sync, man, lady, mina, van, amb, patrol, rig: v, cast, pose, state }
 }

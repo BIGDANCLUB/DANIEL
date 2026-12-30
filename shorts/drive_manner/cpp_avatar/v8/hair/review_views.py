@@ -1,0 +1,81 @@
+"""1200 px renders in series. Uses the production look, current merged body shape and head B."""
+import os, sys, json, subprocess, hashlib
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+from build import HERE, OUT, read_glb, write_glb
+from render import URL, HEAD
+WORK=HERE/'.work'
+FRAMES=HERE/'../../../art/minase_ref/frames'
+# yaw, elevation, target height, vertical field in m, roll in degrees, X
+VIEWS={
+    'front':(0,0,1.458,.46,0,0),
+    'minus40':(-40,1,1.458,.46,0,0),
+    'plus40':(40,1,1.458,.46,0,0),
+    'profile':(90,0,1.463,.455,0,0),
+    'back':(180,0,1.325,.746,0,0),
+    'top':(0,89.9999,1.55,.304,0,0),
+    'm3_14':(-39,5,1.522,.307,-10,.003),
+    'm6_20':(-3,2,1.468,.425,-5,.002),
+    'other':(-90,0,1.463,.455,0,0),
+    'rear':(-145,7,1.325,.746,0,0),
+    'ends':(173,-3,1.126,.355,0,0),
+    'forehead':(0,4,1.548,.251,0,0),
+    'crown_high':(140,39,1.571,.273,0,0),
+    'drive':(39,10,1.449,.495,0,0),
+    'seated_l':(0,0,1.444,.485,0,0),
+    'seated_r':(0,0,1.444,.485,0,0),
+    'seated_back':(149,0,1.325,.75,0,0),
+}
+REQUIRED=list(VIEWS)[:8]
+def body():
+    # Import the merge-time shape in read-only mode. Keep the temp copy in hair/.
+    sys.path.insert(0,str(HERE/'../merge'))
+    import shape
+    d,b=read_glb(HERE/'../body/body.glb')
+    write_glb(WORK/'body.glb',d,shape.apply(d,b))
+def fingerprint():
+    return {s:hashlib.sha256((HERE/s).read_bytes()).hexdigest()[:16] for s in
+            ('../look/look.mjs','../merge/shape.py','../head/head_b.glb','preview.glb')}
+def comparison(key):
+    im=Image.open(OUT/(key+'.jpg'))
+    ref=Image.open(FRAMES/(key+'.jpg'))
+    # Square crops preserve the pixel aspect ratio. No mirroring or warping.
+    boxes={'m3_14':(0,0,600,600),'m6_20':(14,-10,664,640)}
+    panel=Image.new('RGB',(2400,1244),'#e9eff6')
+    dr=ImageDraw.Draw(panel)
+    font=ImageFont.truetype('DejaVuSans.ttf',22)
+    dr.text((20,8),f'Minase   /   {key}',fill='#253651',font=font)
+    dr.text((1220,8),'v8   /   Hair + Head B',fill='#253651',font=font)
+    panel.paste(ref.crop(boxes[key]).resize((1200,1200),Image.Resampling.LANCZOS),(0,44))
+    panel.paste(im,(1200,44))
+    panel.save(OUT/('video_'+key+'.jpg'),quality=96,subsampling=0)
+def sheet(files,name='views',size=580,cols=4):
+    pic=Image.new('RGB',(cols*size,((len(files)+cols-1)//cols)*size),'#e9eff6')
+    for k,f in enumerate(files):
+        with Image.open(OUT/(f+'.jpg')) as im:
+            pic.paste(im.resize((size,size),Image.Resampling.LANCZOS),(k%cols*size,k//cols*size))
+    pic.save(OUT/(name+'.jpg'),quality=95,subsampling=0)
+def main(keys):
+    WORK.mkdir(exist_ok=True)
+    os.environ['TMPDIR']=str(WORK)
+    args=keys or REQUIRED
+    files=[]
+    for k in args:
+        files+=REQUIRED if k=='all' else list(VIEWS)[-4:] if k=='seat' else [k]
+    d,_=read_glb(HERE/'../../out/minase_v7.vrm')
+    drive={k:v[:4] if len(v)==4 else v[144:148] for k,v in d['extras']['minasePerformance']['takes']['Drive']['tracks'] if k[0] not in '@$'}
+    state=fingerprint()
+    try:
+        body()
+        params=dict(hair=HEAD,body=URL+'hair/.work/body.glb',views={k:VIEWS[k] for k in files},drive=drive,
+                    ss=float(os.environ.get('SS',1.5)))
+        subprocess.run(['node','probe.cjs',URL+'hair/review_views.mjs','review',json.dumps(params)],cwd=HERE,check=True)
+        for k in files:
+            if k in ['m3_14','m6_20']:comparison(k)
+        if set(REQUIRED)<=set(files):
+            sheet(REQUIRED)
+            assert state==fingerprint(), 'Inputs changed during render'
+            (OUT/'views.json').write_text(json.dumps(dict(inputs=state,size=1200,ss=params['ss'],views=params['views']),indent=2)+'\n')
+        if 'seat' in keys:sheet(list(VIEWS)[-4:],'seated',790,2)
+    finally:(WORK/'body.glb').unlink(missing_ok=True)
+if __name__=='__main__':main(sys.argv[1:])

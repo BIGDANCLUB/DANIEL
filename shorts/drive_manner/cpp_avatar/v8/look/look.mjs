@@ -4,8 +4,8 @@ import * as T from 'three'
 const C = (h) => new T.Color(h)
 // lit＝明るい側の境目 [始まり, 終わり]、bleed＝境目ににじむ色、shade＝影の色みの倍率、rim＝ふちの光、spec＝つやの強さ
 export const STYLE = {
-  Skin: { kind: 0, lit: [-.16, .40], bleed: [.26, .05, .04], shade: [.88, .82, 1.10], rim: .04, rough: .66, spec: .08, line: '#a8584f', w: 1 },
-  FaceSkin: { kind: 0, lit: [-.30, .30], bleed: [.20, .05, .04], shade: [.88, .83, 1.10], rim: .03, rough: .75, spec: .03, line: '#a8584f', w: .8, round: .5 },
+  Skin: { kind: 0, tint: [1.0, .82, .735], lit: [-.16, .40], bleed: [.28, .07, .03], shade: [1.0, .84, .84], rim: .04, rough: .66, spec: .08, line: '#a8584f', w: 1 },
+  FaceSkin: { kind: 0, tint: [1.0, .82, .735], face: 1, lit: [-.30, .30], bleed: [.22, .07, .03], shade: [1.0, .85, .84], rim: .03, rough: .75, spec: .03, line: '#a8584f', w: .8, round: .5 },
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
   EyeWhite: { kind: 3, glow: .42 }, Iris: { kind: 4, glow: .75 }, EyeShine: { kind: 5 }, Lash: { kind: 3, glow: .5 }, Brow: { kind: 3, glow: .5 }, LidLine: { kind: 3, glow: .5 },
@@ -22,7 +22,7 @@ export const STYLE = {
 const OLD = [[/Face$|Ears/, 'FaceSkin'], [/underlayer/, 'HairInner'], [/Hair|Fringe/, 'Hair'], [/Neck|Legs/, 'Skin'], [/knit|High/, 'Knit'], [/piping/, 'Trim'], [/skirt/i, 'Skirt'], [/Buckle/, 'Metal'], [/belt/i, 'Belt'], [/boot/, 'Leather'], [/Sclera/, 'EyeWhite'], [/Iris/, 'Iris'], [/eyelid/, 'Lash'], [/Brow/, 'Brow'], [/Lips/, 'FaceSkin'], [/drops/, 'Gem']]
 export const styleName = (mesh, mat) => { const n = (mat.name || '').replace(/[._ ].*$/, ''); if (STYLE[n]) return n; const s = mesh.name + ' ' + (mesh.parent?.name ?? ''); return OLD.find(([r]) => r.test(s.replace(/_/g, ' ')))?.[1] }
 // 顔用の光：車の中など、場面の光が届かない所で使う。scene＝場面の光を残す割合、dir＝世界での光の向き、key＝光の色、amb＝影の側の色
-export const LIGHT = () => ({ uScene: { value: 1 }, uKeyD: { value: new T.Vector3(-.4, .75, .8) }, uKeyC: { value: new T.Color(0, 0, 0) }, uAmb: { value: new T.Color(0, 0, 0) }, uTime: { value: 0 }, uSway: { value: 1 } })
+export const LIGHT = () => ({ uScene: { value: 1 }, uKeyD: { value: new T.Vector3(-.4, .75, .8) }, uKeyC: { value: new T.Color(0, 0, 0) }, uAmb: { value: new T.Color(0, 0, 0) }, uTime: { value: 0 }, uSway: { value: 1 }, uRing: { value: 1 }, uBlush: { value: 1 } })
 // 毛束の向き（UV の V の向き）を頂点ごとに持たせる
 function strands(g) {
   if (g.attributes.aT || !g.attributes.uv) return; const P = g.attributes.position, U = g.attributes.uv, I = g.index, N = g.attributes.normal, A = new Float32Array(P.count * 3), p = [0, 1, 2].map(() => new T.Vector3()), e1 = new T.Vector3(), e2 = new T.Vector3()
@@ -81,33 +81,41 @@ export function material(name, src, env, light) {
   if (src.transparent) m.depthWrite = src.depthWrite ?? false; m.vertexColors = false
   if (s.kind === 6 || s.kind === 7) { m.envMap = env; m.envMapIntensity = s.kind === 6 ? 1.6 : 1.5 } else { m.envMap = env; m.envMapIntensity = 0 }
   if (s.kind === 7) m.metalness = .35
-  const hair = s.kind === 1, U = m.userData.u = { uBleed: { value: new T.Vector3(...(s.bleed ?? [0, 0, 0])) }, uShade: { value: new T.Vector3(...(s.shade ?? [1, 1, 1])) }, uLit: { value: new T.Vector2(...(s.lit ?? [-.1, .4])) }, uRim: { value: s.rim ?? 0 }, uSpec: { value: s.spec ?? 1 }, uGlow: { value: s.glow ?? 0 } }
-  if (hair) m.defines = { ...m.defines, HAIR: 1 }
+  const hair = s.kind === 1, U = m.userData.u = { uBleed: { value: new T.Vector3(...(s.bleed ?? [0, 0, 0])) }, uShade: { value: new T.Vector3(...(s.shade ?? [1, 1, 1])) }, uLit: { value: new T.Vector2(...(s.lit ?? [-.1, .4])) }, uRim: { value: s.rim ?? 0 }, uSpec: { value: s.spec ?? 1 }, uGlow: { value: s.glow ?? 0 }, uTint: { value: new T.Vector3(...(s.tint ?? [1, 1, 1])) } }
+  if (hair) m.defines = { ...m.defines, HAIR: 1 }; if (s.face) m.defines = { ...m.defines, FACE: 1 }
   m.onBeforeCompile = (o) => {
     Object.assign(o.uniforms, U, light)
-    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL; varying float vPy;\n' + SWAY + '\n#endif')
+    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL; varying float vPy;\n' + SWAY + '\n#endif')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HAIR\ntransformed += sway(position, uv, aL.y);\n#endif')
-      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv;\n#ifdef HAIR\nvL = aL; vPy = position.y; vec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
-    o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; varying float vRnd; varying vec2 vUvH;')
+      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nvC = aC; vRnd = aC.b; vUvH = uv; vP0 = position;\n#ifdef HAIR\nvL = aL; vPy = position.y; vec3 tt = aT;\n#ifdef USE_SKINNING\ntt = (skinMatrix * vec4(tt, 0.)).xyz;\n#endif\nvT = normalize(normalMatrix * tt);\n#endif')
+    o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0; uniform vec3 uTint; uniform float uRing, uBlush;')
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS + (s.kind < 3 ? '#undef RE_Direct\n#define RE_Direct RE_Direct_Anime' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uScene; reflectedLight.directSpecular *= uScene; irradiance = irradiance * uScene + uAmb;\nif (uKeyC.g > 0.) { IncidentLight kl; kl.color = uKeyC; kl.direction = normalize((viewMatrix * vec4(uKeyD, 0.)).xyz); kl.visible = true; RE_Direct(kl, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }')
       .replace('#include <aomap_fragment>', `
   { float ao = mix(1., vC.r, .85); vec3 V = normalize(vViewPosition); float fr = pow(1. - saturate(abs(dot(normal, V))), 3.2);
 #ifdef HAIR
-    vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.70, .68, .77), vec3(1.55, 1.38, 1.46), smoothstep(.0, 1., vUvH.y)) * (.62 + .72 * fn.x + .55 * fn.y) * (.95 + .10 * vL.y);
+    float ring = 0.; vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.62, .62, .74), vec3(1.10, 1.00, 1.14), smoothstep(.0, 1., vUvH.y)) * (.62 + .72 * fn.x + .55 * fn.y) * (.72 + .56 * vL.y);
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
+#ifdef FACE
+    { vec2 q = vec2((abs(vP0.x) - .046) / .0185, (vP0.y - 1.4690) / .0115); float bl = exp(-dot(q, q)) * smoothstep(.02, .05, vP0.z); vec2 k = vec2(vP0.x / .0075, (vP0.y - 1.4645) / .006); bl = max(bl, .55 * exp(-dot(k, k)) * smoothstep(.088, .100, vP0.z)); bl = max(bl, .55 * smoothstep(.074, .084, abs(vP0.x))); vec3 rose = mix(vec3(1.), vec3(1.0, .56, .50), min(.95, .54 * uBlush * bl)); reflectedLight.directDiffuse *= rose; reflectedLight.indirectDiffuse *= rose; }
+#endif
+    reflectedLight.directDiffuse *= uTint; reflectedLight.indirectDiffuse *= uTint;
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};
     reflectedLight.indirectDiffuse *= uShade * aoc; reflectedLight.directDiffuse *= ${s.kind === 0 ? 'mix(vec3(.42, .22, .24), vec3(1.), ao)' : 'mix(aoc, vec3(1.), .45)'}; reflectedLight.directSpecular *= ao;
 #ifdef HAIR
-    vec3 gn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float face = abs(dot(gn, V)); fr = pow(1. - face, 3.2) * edge; reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
+    vec3 gn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float face = abs(dot(gn, V)); fr = pow(1. - face, 3.2) * edge; { float ry = vP0.y - 1.588 - .012 * (vL.y - .5); ring = smoothstep(0., .007, -.0035 + .034 * fn.x * fn.x * (.25 + vL.y) - abs(ry)) * edge * smoothstep(.25, .75, dot(normal, V)) * smoothstep(-.06, .0, vP0.z); } reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
 #endif
-    reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao; }
+    reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao;
+#ifdef HAIR
+    reflectedLight.directSpecular += ring * uRing * vec3(.062, .050, .084);
+#endif
+  }
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}
   ${s.kind === 7 ? 'reflectedLight.directDiffuse += diffuseColor.rgb * .35;' : ''}`)
   }
-  m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : ''); return m
+  m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : '') + (s.face ? 'f' : ''); return m
 }
 function chin(g) { if (g.userData.chin) return; g.userData.chin = 1; const P = g.attributes.position, c = g.attributes.aC, N = g.attributes.normal; for (let i = 0; i < P.count; i++) { const f = T.MathUtils.smoothstep(P.getY(i), 1.372, 1.412) * T.MathUtils.smoothstep(P.getZ(i), -.035, .01); c.setX(i, c.getX(i) * (1 - .92 * f)) } c.needsUpdate = true }
 export const OUT = { px: 1.35, max: .0011 }

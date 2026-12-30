@@ -74,15 +74,17 @@ void RE_Direct_Anime(const in IncidentLight l, const in vec3 gp, const in vec3 N
 }
 `
 // 毛先のさらさらしたゆれ：根もとは動かず、場所だけで決まる（となりの束とずれて、すき間が開かないように）
+// 前髪の質感（ユーザーの見本「前髪の質感だけ添付がいい」・2026-12-31）：毛先へ向かって、まゆと肌がすけて見える。色は赤みのない黒、光の帯は細い筋のにじみ
+const SHEER = `float sheer(vec3 p, vec2 u, float r) { return smoothstep(.56 + .16 * r, .97, u.y) * smoothstep(.034, .062, p.z) * smoothstep(1.553, 1.532, p.y) * smoothstep(.0745, .0600, abs(p.x)); }`
 const SWAY = 'uniform float uTime, uSway; vec3 sway(vec3 p, vec2 u, float r) { float a = u.y * u.y * mix(.0022, .0130, smoothstep(1.46, 1.12, p.y)) * uSway, t = uTime, w = atan(p.x, -p.z - .02); return a * vec3(sin(t * 1.45 + w * 1.6 - u.y * 2.4) + .35 * sin(t * 3.1 + w * 3.), .0, .8 * sin(t * 1.15 + w * 1.9 - u.y * 2.)); }'
-export function material(name, src, env, light) {
+export function material(name, src, env, light, silk = 0) {      // silk 1＝帯と色だけ、2＝前髪（毛先がすける）
   const s = STYLE[name]; if (s.kind === 5) { const m = new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }); m.name = name; return m }
   const m = new T.MeshStandardMaterial({ name, map: src.map ?? null, normalMap: src.normalMap ?? null, normalScale: src.normalScale?.clone?.() ?? new T.Vector2(1, 1), roughnessMap: src.roughnessMap ?? null, color: src.color?.clone?.() ?? C('#fff'), roughness: src.roughnessMap ? 1 : s.rough ?? .6, metalness: s.kind === 6 ? 1 : 0, side: /Inner|Skirt|Hair/.test(name) ? T.DoubleSide : T.FrontSide, transparent: !!src.transparent, alphaTest: src.alphaTest ?? 0 })
   if (src.transparent) m.depthWrite = src.depthWrite ?? false; m.vertexColors = false
   if (s.kind === 6 || s.kind === 7) { m.envMap = env; m.envMapIntensity = s.kind === 6 ? 1.6 : 1.5 } else { m.envMap = env; m.envMapIntensity = 0 }
   if (s.kind === 7) m.metalness = .35
   const hair = s.kind === 1, U = m.userData.u = { uBleed: { value: new T.Vector3(...(s.bleed ?? [0, 0, 0])) }, uShade: { value: new T.Vector3(...(s.shade ?? [1, 1, 1])) }, uLit: { value: new T.Vector2(...(s.lit ?? [-.1, .4])) }, uRim: { value: s.rim ?? 0 }, uSpec: { value: s.spec ?? 1 }, uGlow: { value: s.glow ?? 0 }, uTint: { value: new T.Vector3(...(s.tint ?? [1, 1, 1])) } }
-  if (hair) m.defines = { ...m.defines, HAIR: 1 }; if (s.face) m.defines = { ...m.defines, FACE: 1 }; if (s.body) m.defines = { ...m.defines, BODY: 1 }
+  if (hair) m.defines = { ...m.defines, HAIR: 1, ...(silk ? { SILK: 1 } : {}), ...(silk === 2 ? { SHEERTIP: 1 } : {}) }; if (silk === 2) { m.transparent = true; m.depthWrite = true } if (s.face) m.defines = { ...m.defines, FACE: 1 }; if (s.body) m.defines = { ...m.defines, BODY: 1 }
   m.onBeforeCompile = (o) => {
     Object.assign(o.uniforms, U, light)
     o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL; varying float vPy;\n' + SWAY + '\n#endif')
@@ -97,7 +99,11 @@ export function material(name, src, env, light) {
     float ring = 0.; vec2 fn = fine(vUvH, .02 * sin(vUvH.y * 5. + vL.y * 6.)); vec3 hue = mix(vec3(.62, .62, .74), vec3(1.10, 1.00, 1.14), smoothstep(.0, 1., vUvH.y)) * (.76 + .40 * fn.x + .24 * fn.y) * (.72 + .50 * vL.y);
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     float tip = smoothstep(.52, 1., vUvH.y) * smoothstep(.035, .070, vP0.z) * smoothstep(1.470, 1.490, vP0.y);      // 前髪の毛先は、赤みのある茶色に透ける
+#ifdef SILK
+    hue = mix(hue, vec3(dot(hue, vec3(.333))) * vec3(.93, .92, 1.10), .75); hue *= mix(1., 1.35, tip) * (.80 + .40 * smoothstep(.25, .75, fn.x));
+#else
     hue = mix(hue, hue * vec3(3.4, 2.15, 1.95) + vec3(.55, .16, .10), tip * .80);
+#endif
     reflectedLight.directDiffuse *= hue; reflectedLight.indirectDiffuse *= hue;
 #endif
 #ifdef FACE
@@ -126,26 +132,41 @@ export function material(name, src, env, light) {
 #ifdef HAIR
     vec3 gn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float face = abs(dot(gn, V)); fr = pow(1. - face, 3.2) * edge; {   // 光の帯（動画の、ギザギザした紫の輪）：頭のまわりの角度で上下のふちをきざむ
       float an = atan(vP0.x, vP0.z + .012), ry = vP0.y - (1.6035 - .26 * max(0., .075 - vP0.z)), lo = .0045 + .0075 * tri(an * 11. + .6 * sin(an * 5.)) + .0040 * tri(an * 27. + 1.3), hi = .0050 + .0030 * tri(an * 17. + .4);
-      ring = smoothstep(-lo - .0012, -lo + .0012, ry) * (1. - smoothstep(hi - .0015, hi + .0025, ry)) * (.45 + .55 * smoothstep(.15, .55, fn.x)) * edge * smoothstep(.30, .70, dot(normal, V)) * smoothstep(-.050, .0, vP0.z); } reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
+      ring = smoothstep(-lo - .0012, -lo + .0012, ry) * (1. - smoothstep(hi - .0015, hi + .0025, ry)) * (.45 + .55 * smoothstep(.15, .55, fn.x)) * edge * smoothstep(.30, .70, dot(normal, V)) * smoothstep(-.050, .0, vP0.z);
+#ifdef SILK
+      { float a1 = vn(an * 26.), a2 = vn(an * 75. + 7.), a3 = vn(an * 230. + 3.), l2 = .0026 + .0072 * a1 + .0050 * a2, h2 = .0020 + .0038 * vn(an * 40. + 11.) + .0030 * a2; ring = smoothstep(-l2 - .0055, -l2 + .0030, ry) * (1. - smoothstep(h2 - .0030, h2 + .0050, ry)) * (.18 + .82 * smoothstep(.22, .78, .55 * a3 + .45 * fn.x)) * (.55 + .45 * a1) * smoothstep(.20, .65, dot(normal, V)) * smoothstep(-.050, .0, vP0.z) * 1.25; }
+#endif
+      } reflectedLight.directSpecular *= mix(.35, 1., edge) * smoothstep(-.25, .45, dot(normal, V)) * mix(.38, 1., smoothstep(1.40, 1.52, vPy));
 #endif
     reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao;
 #ifdef HAIR
+    #ifdef SILK
+    reflectedLight.directSpecular += ring * uRing * vec3(.047, .038, .092);
+#else
     reflectedLight.directSpecular += ring * uRing * vec3(.046, .036, .072);
+#endif
 #endif
   }
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}
   ${s.kind === 7 ? 'reflectedLight.directDiffuse += diffuseColor.rgb * .35;' : ''}`)
   }
-  m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : '') + (s.face ? 'f' : '') + (s.body ? 'b' : ''); return m
+  if (silk === 2) { const f0 = m.onBeforeCompile; m.onBeforeCompile = (o) => { f0(o); o.fragmentShader = o.fragmentShader.replace('float tri(float x)', SHEER + ' float tri(float x)').replace('#include <opaque_fragment>', 'diffuseColor.a *= 1. - .52 * sheer(vP0, vUvH, vL.y) * (.58 + .42 * smoothstep(.0, .13, min(vUvH.x, 1. - vUvH.x))) * (.80 + .40 * fine(vUvH, 0.).x);\n#include <opaque_fragment>') } }
+  m.customProgramCacheKey = () => 'v8' + s.kind + 's' + silk + (hair ? 'h' : '') + (s.face ? 'f' : '') + (s.body ? 'b' : ''); return m
 }
 function chin(g) { if (g.userData.chin) return; g.userData.chin = 1; const P = g.attributes.position, c = g.attributes.aC, N = g.attributes.normal; for (let i = 0; i < P.count; i++) { const f = T.MathUtils.smoothstep(P.getY(i), 1.372, 1.412) * T.MathUtils.smoothstep(P.getZ(i), -.035, .01); c.setX(i, c.getX(i) * (1 - .92 * f)) } c.needsUpdate = true }
 export const OUT = { px: 1.35, max: .0011 }
-function hull(mesh, name, light) {
+function twin(mesh, m, name) { const o = mesh.isSkinnedMesh ? new T.SkinnedMesh(mesh.geometry, m) : new T.Mesh(mesh.geometry, m); if (mesh.isSkinnedMesh) o.bind(mesh.skeleton, mesh.bindMatrix); o.morphTargetInfluences = mesh.morphTargetInfluences; o.morphTargetDictionary = mesh.morphTargetDictionary; o.name = name; o.userData.line = 1; o.frustumCulled = false; mesh.add(o); return o }
+// すける前髪は、先に奥行きだけを描く（重なった束が二重にすけて、まだらになるのを防ぐ）
+function depthFirst(mesh, light) {
+  const m = new T.MeshBasicMaterial({ side: T.DoubleSide, colorWrite: false, transparent: true, depthWrite: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }); m.onBeforeCompile = (o) => { Object.assign(o.uniforms, light); o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aL;\n' + SWAY).replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += sway(position, uv, aL.y);') }; m.customProgramCacheKey = () => 'v8depth'; twin(mesh, m, 'depth').renderOrder = 1; mesh.renderOrder = 2
+}
+function hull(mesh, name, light, sheer = false) {
   const s = STYLE[name]; if (!s.line) return; const m = new T.MeshBasicMaterial({ color: s.line, side: T.BackSide, toneMapped: true }); m.name = 'Line ' + name
   const hair = s.kind === 1; if (hair) m.defines = { HAIR: 1 }
   m.onBeforeCompile = (o) => { Object.assign(o.uniforms, light); o.uniforms.uW = { value: s.w * OUT.max }; o.uniforms.uPx = { value: s.w * OUT.px / 1000 }
     o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; uniform float uW, uPx;\n#ifdef HAIR\nattribute vec2 aL;\n' + SWAY + '\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HAIR\ntransformed += sway(position, uv, aL.y);\n#endif').replace('#include <project_vertex>', 'vec4 mvPosition = vec4(transformed, 1.);\n#ifdef USE_SKINNING\nvec3 on = objectNormal;\n#else\nvec3 on = normal;\n#endif\nmvPosition = modelViewMatrix * mvPosition; vec3 vn = normalize(normalMatrix * on); float ww = min(uW, uPx * -mvPosition.z / projectionMatrix[1][1]) * aC.g; mvPosition.xyz += vn * ww; gl_Position = projectionMatrix * mvPosition;') }
-  m.customProgramCacheKey = () => 'v8line' + (hair ? 'h' : '')
+  if (sheer) { const f0 = m.onBeforeCompile; m.onBeforeCompile = (o) => { f0(o); o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPs; varying vec2 vUs;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPs = position; vUs = uv;'); o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPs; varying vec2 vUs;').replace('#include <map_fragment>', '#include <map_fragment>\nif (vUs.y > .55 && vPs.z > .04 && vPs.y < 1.56 && abs(vPs.x) < .076) discard;') } }
+  m.customProgramCacheKey = () => 'v8line' + (hair ? 'h' : '') + (sheer ? 's' : '')
   const o = mesh.isSkinnedMesh ? new T.SkinnedMesh(mesh.geometry, m) : new T.Mesh(mesh.geometry, m); if (mesh.isSkinnedMesh) o.bind(mesh.skeleton, mesh.bindMatrix); o.morphTargetInfluences = mesh.morphTargetInfluences; o.morphTargetDictionary = mesh.morphTargetDictionary; o.name = 'line'; o.userData.line = 1; o.frustumCulled = false; mesh.add(o)
 }
 // 金具と宝石にうつる部屋（どの描画の仕組みでも使えるように、絵から作る）
@@ -154,15 +175,15 @@ let ROOM; function room() {
   x.filter = 'blur(5px)'; for (const [k, X, Y, w, h] of [['#fffaf0', 70, 40, 90, 60], ['#ffffff', 250, 60, 26, 70], ['#eef3ff', 380, 50, 70, 50], ['#fff', 470, 30, 30, 90]]) { x.fillStyle = k; x.fillRect(X, Y, w, h); x.fillRect(X, Y, w, h) }
   ROOM = new T.CanvasTexture(c); ROOM.mapping = T.EquirectangularReflectionMapping; ROOM.colorSpace = T.SRGBColorSpace; return ROOM
 }
-export function applyLook(root, { outline = true } = {}) {
+export function applyLook(root, { outline = true, silk = globalThis.MINASE_SILK ?? false } = {}) {
   const env = room(), light = LIGHT()
   const L = []; root.traverse((o) => { if (o.isMesh && !o.userData.line) L.push(o) }); const seen = new Map(), miss = new Set()
   for (const o of L) {
     const mats = [o.material].flat(); if (mats[0].name?.startsWith('MToon') || mats.some((m) => m.isOutline)) { o.material = mats[0]; o.geometry.clearGroups() } const src = [o.material].flat()[0], name = styleName(o, src); if (!name) { miss.add(o.name + '/' + src.name); continue }
     const g = o.geometry, n = g.attributes.position.count; if (!g.attributes.aC) { const c = g.attributes.color, a = new Float32Array(n * 4).fill(1); for (let i = 0; i < n; i++) { if (c) { a[i * 4] = c.getX(i); a[i * 4 + 1] = c.getY(i); a[i * 4 + 2] = c.getZ(i) } else a[i * 4 + 2] = .5 } g.setAttribute('aC', new T.BufferAttribute(a, 4)) } if (!g.attributes.uv) g.setAttribute('uv', new T.BufferAttribute(new Float32Array(n * 2), 2))
     if (STYLE[name].kind === 1) { sleek(g, SMOOTH.hair); strands(g) } if (STYLE[name].round) round(g, STYLE[name].round)
-    const key = src.uuid + name; if (!seen.has(key)) seen.set(key, material(name, src, env, light)); o.material = seen.get(key); o.castShadow = !/Eye|Iris|Lash|Brow|Lid|FaceSkin|Mouth|Teeth|Tongue/.test(name); if (name === 'FaceSkin' && /neck/i.test(o.name)) chin(g); // 顔は自分の影を受けない（ほおの影のふちがギザギザになる）。あごの下の影は首に描く
-    o.receiveShadow = !/EyeShine/.test(name); if (outline) hull(o, name, light)
+    const sk = silk && STYLE[name].kind === 1 ? (/Fringe/.test(o.name) ? 2 : 1) : 0, key = src.uuid + name + sk; if (!seen.has(key)) seen.set(key, material(name, src, env, light, sk)); if (sk === 2) depthFirst(o, light); o.material = seen.get(key); o.castShadow = !/Eye|Iris|Lash|Brow|Lid|FaceSkin|Mouth|Teeth|Tongue/.test(name); if (name === 'FaceSkin' && /neck/i.test(o.name)) chin(g); // 顔は自分の影を受けない（ほおの影のふちがギザギザになる）。あごの下の影は首に描く
+    o.receiveShadow = !/EyeShine/.test(name); if (outline) hull(o, name, light, sk === 2)
   }
   return { env, light, miss: [...miss], materials: [...seen.values()] }
 }

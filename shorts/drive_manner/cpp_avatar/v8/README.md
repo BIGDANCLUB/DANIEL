@@ -37,3 +37,7 @@
 ## 前髪のベジェ曲線版（試し版・2026-12-31。まだ決まっていない）
 ユーザーの参考動画「AI に3Dキャラの髪を直してもらった記録」の方法。`merge/bezier.py`：毛束1本＝4つの点の曲線、断面は三日月、毛先は1点。19本。直したい束の数字だけ変える。
 作り方：`cd merge && python3 assemble.py ../../out/minase_v8z.vrm ../head/head_b.glb --bezier`。決定版（minase_v8.vrm）は、そのまま。見くらべ：review/bezier_bangs.jpg
+
+## 前髪の質感（試し版・ユーザーの見本「前髪の質感だけ添付がいい」・2026-12-31。確認待ち）
+look.mjs の `silk`：①前髪の毛先が、まゆと肌がすけて見える（SHEER。先に奥行きだけ描くので、重なりがまだらにならない） ②赤みのない黒 ③光の帯を、細い筋のにじみに（帯がとぎれないよう、頭全体の帯にかける）。
+使う時：`applyLook(root, { silk: true })`、または読みこむ前に `globalThis.MINASE_SILK = true`。初期値は false（19話までの見た目は変わらない）。形はベジェ版（out/minase_v8z.vrm）。見くらべ：review/silk_bangs.jpg

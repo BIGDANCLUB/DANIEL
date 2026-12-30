@@ -4,8 +4,8 @@
   "who": "kirara",
   "text": "見てこれ、ブランドの服なの〜！",
   "file": "lines/01_kirara.wav",
-  "sec": 2.313,
-  "take": "01_kirara_ea4"
+  "sec": 2.314,
+  "take": "01_kirara_ee1"
  },
  {
   "n": "02",
@@ -13,7 +13,7 @@
   "text": "また、停められない…！",
   "file": "lines/02_mama.wav",
   "sec": 1.765,
-  "take": "02_mama_ee5"
+  "take": "02_mama_fl5"
  },
  {
   "n": "03",
@@ -60,8 +60,8 @@
   "who": "hoso",
   "text": "背中に、値札が、ついてます〜。",
   "file": "lines/08_hoso.wav",
-  "sec": 2.211,
-  "take": "08_hoso_ea5"
+  "sec": 2.215,
+  "take": "08_hoso_eh1"
  },
  {
   "n": "09",
@@ -140,8 +140,8 @@
   "who": "kirara",
   "text": "はっ！？ふ、不退去罪！？",
   "file": "lines/18_kirara.wav",
-  "sec": 1.862,
-  "take": "18_kirara_eg5"
+  "sec": 1.852,
+  "take": "18_kirara_eh6"
  },
  {
   "n": "19",

@@ -209,10 +209,10 @@
   "file": "lines/18_kirara.wav",
   "text": "はっ！？ふ、不退去罪！？",
   "start": 36.31,
-  "end": 38.17,
+  "end": 38.16,
   "trim10ms": [
    0,
-   186
+   185
   ]
  },
  {
@@ -220,8 +220,8 @@
   "who": "kirara",
   "file": "lines/19_kirara.wav",
   "text": "帰る！帰るからぁ！",
-  "start": 38.27,
-  "end": 39.83,
+  "start": 38.26,
+  "end": 39.82,
   "trim10ms": [
    0,
    156
@@ -232,8 +232,8 @@
   "who": "mama",
   "file": "lines/20_mama.wav",
   "text": "やったぁ、空いたぁ！",
-  "start": 39.93,
-  "end": 41.65,
+  "start": 39.92,
+  "end": 41.64,
   "trim10ms": [
    0,
    172
@@ -244,8 +244,8 @@
   "who": "kirara",
   "file": "lines/21_kirara.wav",
   "text": "もしもし！？ねぇ、聞いてよ〜！",
-  "start": 41.75,
-  "end": 43.67,
+  "start": 41.74,
+  "end": 43.66,
   "trim10ms": [
    0,
    192
@@ -256,8 +256,8 @@
   "who": "police",
   "file": "lines/22_police.wav",
   "text": "また、あなたですか。",
-  "start": 43.77,
-  "end": 45.78,
+  "start": 43.76,
+  "end": 45.77,
   "trim10ms": [
    0,
    201
@@ -268,8 +268,8 @@
   "who": "kirara",
   "file": "lines/23_kirara.wav",
   "text": "今、いいとこなんだけど！",
-  "start": 45.88,
-  "end": 47.19,
+  "start": 45.87,
+  "end": 47.18,
   "trim10ms": [
    0,
    131
@@ -280,8 +280,8 @@
   "who": "police",
   "file": "lines/24_police.wav",
   "text": "ここは、園じゃなくて、道路です。",
-  "start": 47.29,
-  "end": 49.76,
+  "start": 47.28,
+  "end": 49.75,
   "trim10ms": [
    0,
    247
@@ -292,8 +292,8 @@
   "who": "kirara",
   "file": "lines/25_kirara.wav",
   "text": "い、1万8千円！？",
-  "start": 49.86,
-  "end": 51.62,
+  "start": 49.85,
+  "end": 51.61,
   "trim10ms": [
    0,
    176
@@ -304,8 +304,8 @@
   "who": "hoso",
   "file": "lines/26_hoso.wav",
   "text": "ただいま、反則金、1万8千円です〜。",
-  "start": 51.72,
-  "end": 54.38,
+  "start": 51.71,
+  "end": 54.37,
   "trim10ms": [
    0,
    266
@@ -316,8 +316,8 @@
   "who": "kirara",
   "file": "lines/27_kirara.wav",
   "text": "もう、放送しないでぇ〜！",
-  "start": 54.48,
-  "end": 56.89,
+  "start": 54.47,
+  "end": 56.88,
   "trim10ms": [
    0,
    241

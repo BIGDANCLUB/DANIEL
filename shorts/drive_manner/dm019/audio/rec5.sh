@@ -1,0 +1,2 @@
+cd /home/user/DANIEL/shorts/drive_manner/dm019/audio; P=gemini-2.5-pro-preview-tts; F=gemini-3.1-flash-tts-preview
+for x in "y1 ej $P 9" "y2 ej $P 9" "y3 ej $F 10" "y4 ej $P 9"; do set -- $x; python3 one.py emo_$1.json $2 $3 $4 > takes/$1$2.log 2>&1 & done; wait; tail -qn1 takes/y*.log; python3 scan_all.py > /tmp/claude-0/s/472038201879/scratchpad/sc19.txt 2>&1; wc -l /tmp/claude-0/s/472038201879/scratchpad/sc19.txt

@@ -1,4 +1,4 @@
-"""Build hair.glb, preview with the current sibling head, and an editable .blend.
+"""Build hair.glb, a preview with the merged head, and an editable .blend.
 nice -n 10 python3 -B build.py [--quick | --preview]"""
 import sys,os,struct,json,io,copy
 sys.dont_write_bytecode=True
@@ -53,6 +53,10 @@ def weights(P):
     x,y,z=P.T
     side=smooth((abs(x)-.049)/.029)*smooth((z+.098)/.063)
     a=smooth((1.477-y)/(.191-.065*side))
+    # Behind the ears the larger locks settle onto the nape earlier.
+    # Keep the small section beside the ear attached to the head.
+    rear=smooth((-z-.014)/.033)*smooth((np.hypot(x,z+.006)-.077)/.023)
+    a=np.maximum(a,rear*smooth((1.502-y)/.100))
     b=smooth((1.379-y)/.175)
     c=smooth((1.258-y)/.166)
     d=smooth((1.130-y)/.144)

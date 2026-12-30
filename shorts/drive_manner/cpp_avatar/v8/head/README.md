@@ -1,6 +1,16 @@
 # 水無瀬 v8 頭部
 
-**F1　[案 B の元絵・前の顔・今の顔と網目](out/soft_face.jpg)** ・ [まつげ、唇、耳、ほほえみの拡大](out/soft_face_detail.jpg) ・ [5 回の調整](out/soft_face_steps.jpg) ・ [笑顔を 5 方向から比較](out/soft_smile_f1.jpg)
+**案 B　F8　[本編用 GLB](head_b.glb) ・ [編集用 Blender](head_b.blend) ・ [元動画と F1、F8 の目元](out/eyes_video_b.jpg)**
+
+[正面・左右 35°・横の顔と目](out/eyes_angles_b.jpg) ・ [全 27 モーフ](out/eyes_poses_b.jpg) ・ [表情と視線](out/eyes_gaze_b.jpg) ・ [F1 からの変化](out/eyes_steps_b.jpg) ・ [見直しの記録](EYE_REVIEW.md) ・ [目の検査結果](out/eyes_check_b.json)
+
+F8 は案 B の目元だけを修正しました。上まぶたの山を外寄りにして目尻を F1 から 0.23 mm 下げました。瞳の位置で測った目の開きは元絵換算で 25.436 px、F1 は 25.435 px です。片目の上まつ毛は目尻から順に 8 本、5 本、2 本、下まつ毛は目尻に 7 本、中央に 4 本です。
+
+瞳には光を 5 つ入れました。瞳孔の点と両側の短い棒は `Iris.png` に描き、上の 2 粒は `EyeShine` で虹彩の面に沿わせています。`Lash.png` と `EyeWhite_b.png` で目尻の赤茶をなじませました。骨、材質名、UV、表情名、目元以外の形は F1 と同じです。
+
+## これまでの比較
+
+**F1　[案 B の元絵・旧版・F1 と網目](out/soft_face.jpg)** ・ [まつげ、唇、耳、ほほえみの拡大](out/soft_face_detail.jpg) ・ [5 回の調整](out/soft_face_steps.jpg) ・ [笑顔を 5 方向から比較](out/soft_smile_f1.jpg)
 
 S1 の記録　[以前の笑顔](out/soft_smile.jpg) ・ [調整の経過](out/soft_smile_steps.jpg) ・ 見本の [正面](ref_smile_front.png) と [斜め](ref_smile_34.png) ・ [見本の生成条件](SMILE_PROMPTS.md)
 
@@ -9,7 +19,7 @@ S1 の記録　[以前の笑顔](out/soft_smile.jpg) ・ [調整の経過](out/s
 | 案 | アニメーション用 | Blender 編集用 | 形の違い | 表情と集計 |
 |---|---|---|---|---|
 | A | [head.glb](head.glb) | [head.blend](head.blend) | あご先の丸みの幅は約 15 mm。頭頂からあご先まで 247.52 mm | [表情](out/expressions.jpg) ・ [材質別の面・部品数](out/counts.json) |
-| B | [head_b.glb](head_b.glb) | [head_b.blend](head_b.blend) | あご先を 2.5 mm 短くし、丸みを約 18 mm に。口角を少し上げ、瞳の位置で目を A より約 6% 大きく開きます | [表情](out/expressions_b.jpg) ・ [材質別の面・部品数](out/counts_b.json) |
+| B | [head_b.glb](head_b.glb) | [head_b.blend](head_b.blend) | あご先を 2.5 mm 短くし、丸みを約 18 mm に。口角を少し上げ、瞳の位置で目を A より約 6% 大きく開きます | [F8 の目元](out/eyes_poses_b.jpg) ・ [F1 の表情](out/expressions_b.jpg) ・ [材質別の面・部品数](out/counts_b.json) |
 
 両案とも頭部、首、耳飾り、従来の髪と共通骨格を含みます。確認画像の襟と肩は `../body/body.glb` を重ねています。統合時に別担当の髪を使う場合は、材質が `Hair` または `HairInner` のメッシュだけを差し替えます。対象は `Fringe`、`Lengths`、`HairInner` です。`soft_face_fit.jpg` では実際に `../merge/assemble.py` で `../hair/hair.glb` と体を組み込んだ一時 VRM を表示しています。
 
@@ -56,20 +66,37 @@ S1 で上げた通常顔の口角と笑顔の動きを保ちました。`smile` 
 
 - Blender 5.1 の `Minase` アーマチュアでカスタムプロパティを 0 から 1 へ動かすと、関係するパーツのシェイプキーが連動します。両目は `blink`、片目は `blinkLeft` と `blinkRight` です。`smile`、母音 1 つ、まばたきは各 1 まで同時に使えます。そのほかの表情間を切り替えるときは、同じ部位のウェイトの和が 1 を超えないように混ぜてください。視線は v7 と同じ名前のモーフで虹彩と光を移動します。
 - GLB は Y 上、+Z 前、メートル単位。v7 の初期位置・階層を保つ全 84 骨です。首の下端は y=1.352 m。後ろ髪には head と HairNape、HairMid、HairEnds、HairTip、耳飾りには head と leftPendant、rightPendant を使います。表情 27 種に加え、座位での髪の補正 `seatDrape` が入っています。
-- 7 枚の 2048 px テクスチャは両形式に同梱しています。毛束の UV は根元が V=0、先端が V=1 です。`COLOR_0` の R は陰影、G は輪郭線の幅倍率、B は部品ごとのばらつきです。髪の帯のつやと輪郭には共通の `../look/look.mjs` を使います。汎用ビューアでは頂点色の扱いが異なり、見た目が変わります。
+- 2048 px のテクスチャを両形式に同梱しています。A は 7 枚、B は 8 枚です。毛束の UV は根元が V=0、先端が V=1 です。`COLOR_0` の R は陰影、G は輪郭線の幅倍率、B は部品ごとのばらつきです。髪の帯のつやと輪郭には共通の `../look/look.mjs` を使います。汎用ビューアでは頂点色の扱いが異なり、見た目が変わります。
 - 色つきの 4 方向と A/B の比較には Three.js の PCFShadowMap を使いました。[同じ光での影の比較](out/shadows.jpg) では VSM を使ったときに頬に影の段が見えます。網目の画像は三角化で増えた対角線を除き、元の辺を表示します。
 
 ## 検査の範囲
 
 保存した .blend を開き直し、つながっているメッシュごとに部品を数えます。各案 230 部品、48,458 四角、3,484 三角。GLB は同じ材質と動きの部品をまとめ、100,400 三角で描きます。従来の髪を除く頭部は 115 部品、34,420 四角、1,988 三角です。
 
-各 GLB は約 14.70 MB。顔の表情には glTF 2.0 の `sparse` を使い、変化する頂点の位置と法線の差分を float32 のまま収録しました。独自に GLB を読む場合は `check_glb.py` の `read` に展開例があります。
+GLB は A が約 14.70 MB、B が約 14.80 MB です。顔の表情には glTF 2.0 の `sparse` を使い、変化する頂点の位置と法線の差分を float32 のまま収録しました。独自に GLB を読む場合は `check_glb.py` の `read` に展開例があります。
 
 [正面の測点 A](out/alignment.json) と [B](out/alignment_b.json) は、元絵での高さ 364 px を基準に、目頭・目尻・虹彩の中心・眉・鼻・口・あご先の計 11 点と、頬下からあご先を通る半周 181 方向を GLB の正投影で比べています。横顔と斜めは画像で確認します。
 
 [形状検査 A](out/deformation.json) と [B](out/deformation_b.json) では、各案 3,681 通りで目と口を囲む 20 周のうち外側 16 周の投影の向きを確認します。全 351 組で 7 段階の切り替えを試し、笑顔・母音・まばたきを独立に重ねた場合も調べます。歯・舌と唇の距離は個別の口形と、笑顔に母音を重ねた 80 通りで測ります。二重の線の中央が皮膚に隠れないかも、両目で笑顔 4 段階とまばたき 6 段階を組み合わせて調べます。前髪との距離は元絵座標 y=109〜220 の額と毛束の奥行き差です。さらに出力した GLB で各 360 通りの笑顔・母音・まばたきを重ね、目と口の縁の上下と顔の三角形の面積を検査します。
 
 ## 再生成
+
+### 案 B の目元
+
+`eye_detail.py` でまぶた、まつ毛、眉、瞳の光の追従を、`eye_paint.py` で虹彩と目尻の色を調整します。案 B だけを生成して確認するときは、このフォルダで順に実行します。
+
+```sh
+nice -n 10 python3 build.py --b
+nice -n 10 python3 check_glb.py --b
+nice -n 10 python3 alignment.py --b
+nice -n 10 python3 inspect_form.py --b
+nice -n 10 python3 eye_check.py --b --extended
+nice -n 10 python3 eye_review.py
+```
+
+`eye_check.py` は `../../staff/.cache/node_modules/gltf-validator` を使い、検査結果を標準出力に表示します。`eye_review.py` は角度別、全モーフ、視線別の 3 枚を出力します。このフォルダに別途保存した F1 の GLB がある場合は、それぞれに `--base F1.glb` を付けると、F1 とのデータ照合と元動画・F1・現行版の比較画像も作れます。各版の目元を並べた画像は作業時の記録です。
+
+### 共通の環境と両案の生成
 
 このフォルダで実行します。作成環境は Python 3.13、NumPy、Pillow、bpy 5.1.2。骨格は `../../out/minase_v7.vrm` から読みます。bpy はローカルの `.bpy51`、体側で共有中の `../body/.work/b51`、Python 環境の順で探します。必要な場合は `nice -n 10 python3 -m pip install --no-deps --target .bpy51 bpy==5.1.2` でローカルに用意できます。
 

@@ -23,7 +23,7 @@ def seat(m, state):
     # Depth is additive in a GLB. A lowered eye and an upward gaze move in
     # opposite directions on a curved socket. Leave clearance for their sum
     # after orbital_plane, where z is in the same units for all three layers.
-    if m.mat in ('Iris','EyeShine'):
+    if m.mat=='Iris':
         m.p[:,2] -= {'relaxed':2.46, 'lookUp':.68, 'lookLeft':.55, 'lookRight':.55}.get(state,0.)
     if m.name.startswith('White.'):
         m.p[:,2] -= 5.69 if state=='relaxed' else 2.10
@@ -224,3 +224,34 @@ def draw(stroke, s, side, pose):
         u = .046+.37*t
         return 26.+61*u,lid(u,False)-.16,0.,.026+.145*sin(pi*t),-.32
     stroke('Tear film.'+side,'EyeWhite',s,tear,13,4,.09,line=.12)
+
+
+def anchor_lights(parts):
+    """Follow the exact drawn triangles, including their tilt at grazing angles.
+
+    The UVs and in-plane coordinates of both disks are independent of the iris
+    tessellation. Recover depth by barycentric interpolation at every pose.
+    The same weights remain valid as gaze and expression deltas are added.
+    """
+    import numpy as np
+    for side in ('.L','.R'):
+        iris = next(m for m in parts if m.name=='Iris'+side)
+        triangles = [f[:3] for f in iris.f]+[(f[0],f[2],f[3]) for f in iris.f if len(f)==4]
+        tri = iris.p[triangles]
+        lo,hi = tri.min(1),tri.max(1)
+        for m in parts:
+            if m.mat!='EyeShine' or not m.name.endswith(side):
+                continue
+            p = m.p
+            select = (lo[:,:2]<=p[:,:2].max(0)) & (hi[:,:2]>=p[:,:2].min(0))
+            a,b,c = tri[select.all(1)].transpose(1,0,2)
+            b,c = b-a,c-a
+            d = p[:,None,:]-a
+            def det(u,v):
+                return u[...,0]*v[...,1]-u[...,1]*v[...,0]
+            area = det(b,c)
+            u,v = det(d,c)/area,det(b,d)/area
+            inside = (u>=-1.e-8)&(v>=-1.e-8)&(u+v<=1.+1.e-8)
+            assert inside.any(1).all(), m.name
+            z = a[:,2]+b[:,2]*u+c[:,2]*v
+            p[:,2] = z[np.arange(len(p)),inside.argmax(1)]+.13

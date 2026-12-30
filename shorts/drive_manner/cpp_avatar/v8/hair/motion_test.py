@@ -1,6 +1,7 @@
 """Sample the same small, phased bone rotations and vertex sway as motion.mjs.
-Check the clearance around the moving shoulder tips against the actual costume."""
+Check the fringe, sideburns and back against the merged actor, wider collar and belt."""
 import sys,json
+from functools import lru_cache
 sys.dont_write_bytecode=True
 from audit import *
 from curves import smooth
@@ -31,8 +32,9 @@ def test(amp=1.,yaw=0):
     skin=[]
     for name,p,ix,w,f in body_data():
         if 'arms' not in name and 'Bodice' not in name and 'Neckband' not in name:continue
-        skin.append((name,BVHTree.FromPolygons((transform(p,ix,w,yaw,True)*1000).tolist(),
-                                                f.tolist(),all_triangles=True)))
+        q=transform(p,ix,w,yaw,True)*1000
+        skin.append((name,BVHTree.FromPolygons(q.tolist(),f.tolist(),all_triangles=True),
+                     q.min(0)-50,q.max(0)+50))
     P,J,W,U,F,N=[],[],[],[],[],[]
     offset=0
     for obj in PARTS.values():
@@ -54,9 +56,11 @@ def test(amp=1.,yaw=0):
         q=animate(p,uv,j,w,t,amp,yaw)
         q=np.vstack((q,q[f].mean(1)))
         mask=(q[:,1]<1419)
-        for point,n in zip(q[mask],names[mask]):
-            for body,tree in skin:
-                location,normal,idx,d=tree.find_nearest(point,50)
+        for body,tree,lo,hi in skin:
+            near=mask & ((q>=lo)&(q<=hi)).all(1)
+            for point,n in zip(q[near],names[near]):
+                distance=limits.get(n,[50])[0]
+                location,normal,idx,d=tree.find_nearest(point,max(.1,distance+.01))
                 if location is None:continue
                 if (np.dot(point-location,normal)<0 and tree.ray_cast(point,(0.,0.,1.))[0] is not None
                         and tree.ray_cast(point,(0.,0.,-1.))[0] is not None):d=-d
@@ -64,7 +68,6 @@ def test(amp=1.,yaw=0):
                     limits[n]=[round(d,2),round(float(t),2),body,point.round(1).tolist()]
     return limits
 
-from functools import lru_cache
 @lru_cache(None)
 def tracks():
     doc,_=read_glb(HERE/'../../out/minase_v7.vrm')
@@ -106,6 +109,44 @@ def skin_matrices(pose):
 def skin_points(p,J,W,D):
     M=np.einsum('ij,ijkl->ikl',W,D[J])
     return np.einsum('ijk,ik->ij',M[:,:,:3],p)+M[:,:,3]
+
+def wide_neck():
+    """The explicit 15.5% and 12.5 mm clearance case alongside the live VRM."""
+    sys.path.insert(0,str(HERE/'../merge'))
+    import shape
+    def widen(p):
+        x,y,z=p.T
+        f=smooth((y-1.318)/.044)*(1-smooth((np.abs(x)-.05)/.042))
+        return p+np.stack([.155*x*f,np.zeros_like(y),
+                   f*(.0125*smooth((z+.030)/.048)-.0015*(1-smooth((z+.050)/.03)))],1)
+    out=[]
+    for file,fn in [('../body/body.glb',shape.apply),('../head/head_b.glb',None)]:
+        doc,get=read(HERE/file,fn)
+        for m in doc['meshes']:
+            name=m['name']
+            if not any(x in name for x in ('Neck','Bodice')):continue
+            for prim in m['primitives']:
+                a=prim['attributes']
+                p=widen(get(a['POSITION']).astype(float))
+                types=m.get('extras',{}).get('targetNames',[])
+                seat=get(prim['targets'][types.index('seatDrape')]['POSITION']) if 'seatDrape' in types else 0.
+                out.append(('wide / '+name,p,seat,get(a['JOINTS_0']),get(a['WEIGHTS_0']),
+                            get(prim['indices']).reshape(-1,3)))
+    assert len(out)>=6
+    return out
+
+def webbing():
+    """The two runs of webbing and their edges in the episode car."""
+    import subprocess
+    data=json.loads(subprocess.check_output(['node','belt.mjs'],cwd=HERE))
+    out=[]
+    for i,(vertices,faces) in enumerate(data):
+        p=np.asarray(vertices).reshape(-1,3)+POS[BI['hips']]
+        j=np.full((len(p),4),BI['hips'],int)
+        w=np.zeros(j.shape,float)
+        w[:,0]=1.
+        out.append(('car belt '+str(i),p,0,j,w,np.array(faces).reshape(-1,3)))
+    return out
 
 def collision_meshes():
     # Use the assembled v8n vertices including the new neckline and jaw.
@@ -193,15 +234,16 @@ def posed_test(meshes,hair,yaw,sitting,times,amp=1.,wheel=False):
 
 def poses(short=False):
     hair=hair_triangles()
-    meshes=collision_meshes()
+    meshes=collision_meshes()+wide_neck()
+    belt=webbing()
     times=[None,.0,1.2,2.4,4.5,7.2,10.35,13.05] if short else [None,*np.arange(0.,14.,.15)]
     output={}
-    poses=[('seated',True),('studio',False)]
-    if (OUT/'cockpit.json').exists():poses.append(('wheel',True))
-    for label,sitting in poses:
-        for yaw in (0,-40,40):
+    cases=[('seated',True),('studio',False)]
+    if (OUT/'cockpit.json').exists():cases.append(('wheel',True))
+    for label,sitting in cases:
+        for yaw in (0,-32,32,-40,40):
             key=label+str(yaw)
-            q=posed_test(meshes,hair,yaw,sitting,times,wheel=label=='wheel')
+            q=posed_test(meshes+(belt if sitting else []),hair,yaw,sitting,times,wheel=label=='wheel')
             output[key]=q
             print(key,len(times),'samples',len(q['intersections']),'contacts',list(q['intersections'])[:8],flush=True)
     return output
@@ -233,4 +275,6 @@ if __name__=='__main__':
             data['turn'][str(yaw)]=limits
             print('head',yaw,'min',min(limits.values(),default='> 50 mm'),flush=True)
     (OUT/'motion_check.json').write_text(json.dumps(data,indent=2)+'\n')
-    if '--turn' in sys.argv:sys.exit(any(q['intersections'] for q in contact.values()))
+    if '--turn' in sys.argv:
+        penetration=any(q[0]<0 for results in [data['0.0'],data['1.0'],*data['turn'].values()] for q in results.values())
+        sys.exit(penetration or any(q['intersections'] for q in contact.values()))

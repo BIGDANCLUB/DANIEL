@@ -1,4 +1,4 @@
-"""1200 px renders in series. Uses the production look, current merged body shape and head B."""
+"""1200 px renders in series. Uses the production look, current merged head and body."""
 import os, sys, json, subprocess, hashlib
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -84,6 +84,7 @@ def main(keys):
     files=[]
     for k in args:
         files+=REQUIRED if k=='all' else list(VIEWS)[-4:] if k=='seat' else SIDES if k=='side' else [k]
+    files=list(dict.fromkeys(files))
     d,_=read_glb(HERE/'../../out/minase_v7.vrm')
     drive={k:v[:4] if len(v)==4 else v[144:148] for k,v in d['extras']['minasePerformance']['takes']['Drive']['tracks'] if k[0] not in '@$'}
     state=fingerprint()
@@ -94,7 +95,9 @@ def main(keys):
         subprocess.run(['node','probe.cjs',URL+'hair/review_views.mjs','review',json.dumps(params)],cwd=HERE,check=True)
         for k in files:
             if k in ['m3_14','m6_20']:comparison(k)
-        if set(SIDES)<=set(files):side_by_side()
+        if set(SIDES)<=set(files):
+            side_by_side()
+            sheet(SIDES[:6],'hair1',680,3)
         if set(REQUIRED)<=set(files):
             sheet(REQUIRED)
             if state!=fingerprint():print('Inputs changed during render. Check the latest files before release.')

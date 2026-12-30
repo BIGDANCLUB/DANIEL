@@ -23,7 +23,14 @@ class Strip:
         i=np.arange(self.counts)
         j=(i//n)*n+(i+1)%n
         f=np.column_stack([i,i+n,j+n,j])
-        return f[:,::-1] if self.flip else f
+        if self.flip:f=f[:,::-1]
+        # Turn the underside quads by one vertex without changing winding.
+        # The triangle diagonals now run in the same physical direction on
+        # both sides of a thin strip, including the final tapered interval.
+        if self.name not in ('Foundation','Nape'):
+            back=f.reshape(-1,n,4)[:,self.nu:]
+            back[:]=np.roll(back,1,axis=-1)
+        return f
     def edge(self,k):
         return self.p[:,self.nu if k else 0]
     def get(self,t,u):
@@ -115,7 +122,10 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
     if name.startswith(('Nape','Drape.','Split.')):
         z-=smooth((-z-22)/31)*smooth((y-215)/101)*(1-smooth((y-399)/122))*(
             6.8+6.3*smooth((np.abs(x)-62)/35))*(1-smooth((-z-78)/52))
-    tol=.105 if name.startswith(('Trace.','Shoulder.','Fly.')) else .21 if name.startswith(('Layer.','Silk.','Temple.')) else TOL
+    tol=TOL
+    if name.startswith(('Trace.','Shoulder.','Fly.')):tol=.105
+    elif name.startswith('Behind.'):tol=.16
+    elif name.startswith(('Layer.','Silk.','Temple.')):tol=.21
     shared=name.startswith(('Shoulder.Left','Shoulder.Right'))
     ids=np.arange(len(p)) if shared else simplify(p,tol)
     p,n,shade=p[ids],n[ids],shade[ids]
@@ -190,7 +200,9 @@ def panel(name,A,B,na,nb,edge1,edge2,N,*,support=None,level=0.,ao=1.,line=.44,in
     main,ns=evalrow(lin(0,1,N+1),False)
     # Inside follows the same surface with fewer columns. Side edges meet at
     # a knife-thin fold. No broad cylindrical roll along the overlap.
-    m=max(2,(N+1)//2)
+    # On the steep turn below the ear, align underside columns with the
+    # outside to avoid a long internal diagonal emerging through the ridge.
+    m=N if name.startswith(('Behind.','Temple.')) else max(2,(N+1)//2)
     bottom,bs=evalrow(lin(1,0,m+1)[1:-1],True)
     p=np.concatenate([main,bottom],1)
     u=lin(0,1,N+1)[None,:]
@@ -367,15 +379,16 @@ def behind_ear(side,sgn):
     def rail(k):
         z=mix(front,back,k)
         across=back-front
-        xx=x+(.36*k+.048*4*k*(1-k))*(-across)
+        rise=7.6*smooth((y-158)/46)*(1-smooth((y-250)/55))
+        xx=x+(.36*k+.048*4*k*(1-k))*(-across)+rise*k
         p=np.stack([sgn*xx,y,z],1)
-        n=unit(np.stack([y*0+sgn,y*0,y*0+.36+.19*(1-2*k)],1))
+        n=unit(np.stack([y*0+sgn,y*0,y*0+.36+.19*(1-2*k)+rise/np.maximum(8,-across)],1))
         return p,n
-    for i,(lo,hi) in enumerate([(0,.319),(.29,.734),(.698,1.)]):
+    for i,(lo,hi) in enumerate([(0,.353),(.28,.758),(.682,1.)]):
         a,na=rail(lo)
         b,nb=rail(hi)
         panel('Behind.'+side+str(i),a,b,na,nb,(.35,.87,1),(.49,1.2,0),
-              4,ao=.86+i*.04,line=.2,roll=.034,thick=1.65,coverage=.6)
+              4,ao=.84+i*.04,line=.2,roll=.04,thick=1.52,coverage=.81)
 
     # An inset layer behind the earring overlaps the outer lock in profile.
     data=vec(L.UNDER_EAR)
@@ -391,7 +404,7 @@ def behind_ear(side,sgn):
         a0,n0=inner(lo)
         a1,n1=inner(hi)
         panel('Behind.Inset.'+side+str(i),a0,a1,n0,n1,(.53,.6,0),(.44,.6,1),
-              5,ao=.72,line=.16,roll=.014,thick=.95,coverage=.36)
+              4,ao=.72,line=.16,roll=.014,thick=.95,coverage=.36)
 
 def side_of_head(p):
     # The temple follows the skull more closely than the outer curtain.
@@ -545,8 +558,8 @@ def drape(side,sgn,middle):
         na,nb=normal(a),normal(b)
         tail=ending(tip)
         last=depth(327,'B')
-        # Terminal Hermite arc with a forward turn. Every main ribbon
-        # and each separate point has a different target in both drawings.
+        # Taper the last section toward the drawn tip. The final alignment
+        # with the parent is applied once per main section by flow().
         t=lin(0,1,65)[1:]
         def terminal(p,goal):
             vel=(p[-1]-p[-6])/(p[-1,1]-p[-6,1])*vec([.18,1,.23])
@@ -741,7 +754,13 @@ def make():
     panel('Parting',A,B,normal(A),normal(B),(.29,1.9,1),(.27,1.9,1),
           5,level=-1.94,roll=.03,thick=1.3,line=.03,coverage=0,ao=.39,inner=True)
     origin=min(m.p[...,1].min() for m in PARTS.values())
-    for m in PARTS.values():m.p[...,1]-=origin
+    for m in PARTS.values():
+        m.p[...,1]-=origin
+        # Tuck the rear surface in gently at the nape, including the lining
+        # and the buried portions of each strand. Clear the shoulder strap.
+        x,h,z=np.moveaxis(m.p,-1,0)
+        zone=smooth((-z-17)/24)*smooth((np.abs(x)-69)/30)
+        x-=np.sign(x)*11.5*zone*smooth((h-146)/80)*(1-smooth((h-258)/83))
     return PARTS
 if __name__=='__main__':
     import collections

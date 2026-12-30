@@ -610,6 +610,7 @@ def frame(state=''):
             eye_detail.seat(m,state)
         if m.name in ('Face','Mouth','Tongue','Neck'):chin_variant(m)
         articulate(m,state)
+    if SOFT:eye_detail.anchor_lights(PARTS[start:])
     return PARTS[start:]
 
 def lid_contact(rest,pose):

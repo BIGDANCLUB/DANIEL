@@ -17,8 +17,9 @@ def inverted(m):
 import json
 from build import batch,PARENTS,MERGED
 
-def read(path):
+def read(path,adjust=None):
     doc,b=read_glb(path)
+    if adjust is not None:b=adjust(doc,b)
     assert [doc['nodes'][j]['name'] for j in doc['skins'][0]['joints']]==[z['name'] for z in BONES]
     def get(index):
         a=doc['accessors'][index]
@@ -64,6 +65,7 @@ def validate():
             assert np.allclose(get(prim['targets'][0]['POSITION']),seated(P),atol=2.e-7)
         else:assert abs(seated(P)).max()<1.e-7
         lo=0
+        faces=[]
         for m in PARTS.values():
             if batch(m)!=name:continue
             expected=world(m.p.reshape(-1,3))
@@ -74,6 +76,9 @@ def validate():
             assert m.uv.min()==0 and m.uv.max()==1
             assert np.allclose(m.uv[:,0,0],0) and np.allclose(m.uv[:,m.nu,0],1)
             assert np.allclose(m.uv[0,:,1],0) and np.allclose(m.uv[-1,:,1],1)
+            faces.append(m.faces()+lo)
+            assert np.allclose(np.rint(m.col.reshape(-1,3)*255),a['COLOR_0'][lo:hi,:3]*255)
+            assert (a['COLOR_0'][lo:hi,3]==1).all()
             b=a['COLOR_0'][lo:hi,2]
             assert b.min()==b.max() and b[0] not in ids
             ids.add(b[0])
@@ -83,6 +88,7 @@ def validate():
             if min(cos.min(),diag.min())<0:folds[m.name]=[float(cos.min()),float(diag.min())]
             lo=hi
         assert lo==len(P)
+        assert np.array_equal(np.vstack(faces)[:,[0,1,2,0,2,3]].reshape(-1,3),tri)
     assert abs(high-1.657)<1.e-7
     assert {BONES[i]['name'] for i in active}=={'head','HairNape','HairMid','HairEnds','HairTip'}
     stats=json.loads((OUT/'counts.json').read_text())
@@ -192,8 +198,26 @@ def sideburns():
                             companion_mm=round(float(length(fine.edge(0)-fine.edge(1)).max()),2),
                             companion_offset_mm=[round(float(gap.min()),2),round(float(gap.max()),2)],
                             tip_mm=round(float(y[-1]),2),tip_width_mm=round(float(W[-1]),2))
+        assert all(14<=q['width_mm'][h]<=18 for h in ('160','180','195'))
+        assert all(12<=q['width_mm'][h]<=15 for h in ('225','240'))
+        assert .8<=q['companion_mm']<=1.5
+        assert all(2<=gap<=6 for gap in q['companion_offset_mm'])
     result['difference_mm']=round(abs(result['Left']['tip_mm']-result['Right']['tip_mm']),2)
+    assert 20<=result['difference_mm']<=30
     return result
+
+def crossed_faces():
+    # Overlaps *between* locks are intentional. Look only for non-adjacent
+    # triangle pairs that cross inside an individual component.
+    from mathutils.bvhtree import BVHTree
+    out={}
+    for m in PARTS.values():
+        p=m.p.reshape(-1,3)
+        f=m.faces()[:,[0,1,2,0,2,3]].reshape(-1,3)
+        b=BVHTree.FromPolygons(p.tolist(),f.tolist(),all_triangles=True)
+        hits=sum(i<j and set(f[i]).isdisjoint(f[j]) for i,j in b.overlap(b))
+        if hits:out[m.name]=hits
+    return out
 
 def main():
     make()
@@ -206,6 +230,7 @@ def main():
             break
     import bpy
     assert bpy.app.version[:2]==(5,1)
+    stats['crossed_faces']=crossed_faces()
     bodies=body_data()
     records={}
     for arms in [False,True]:
@@ -218,7 +243,8 @@ def main():
             if yaw==0:print([v['locks'] for name,v in info.items() if 'arms' in name])
     stats['posed_clearance']=records
     (OUT/'audit.json').write_text(json.dumps(stats,indent=2)+'\n')
-    assert not stats['folds']
+    assert not stats['folds'] and not stats['crossed_faces']
+    assert not any(v['inside'] for record in records.values() for v in record.values())
 
 if __name__=='__main__':main()
 

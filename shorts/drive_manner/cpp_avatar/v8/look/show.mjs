@@ -2,9 +2,10 @@
 import * as T from 'three'
 import { load, stage, finish } from './studio.mjs'
 import { wire, parts } from './wire.mjs'
-export const FPS = 30, CUTS = [['face', 3.2], ['body', 2.8], ['wbody', 3.6], ['wface', 2.8], ['smile', 1.5], ['surprise', 1.4], ['worry', 1.4], ['talk', 1.7], ['turn', 6.0], ['last', 2.4]], TOTAL = CUTS.reduce((a, c) => a + c[1], 0)
+export const FPS = 30, SPIN = [['spinF', 7.2], ['spinB', 5.4], ['endF', 2.4]], CUTS = [['face', 3.2], ['body', 2.8], ['wbody', 3.6], ['wface', 2.8], ['smile', 1.5], ['surprise', 1.4], ['worry', 1.4], ['talk', 1.7], ['turn', 6.0], ['last', 2.4]], ALL = CUTS, TOTAL = CUTS.reduce((a, c) => a + c[1], 0)
 const ss = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) }, mix = (a, b, k) => a + (b - a) * k, { sin, PI } = Math
-export async function open({ file = '/cpp_avatar/out/minase_v8.vrm', w = 1080, h = 1920, ss: S = 1.5 }) {
+export async function open({ file = '/cpp_avatar/out/minase_v8.vrm', w = 1080, h = 1920, ss: S = 1.5, spin }) {
+  const CUTS = spin ? SPIN : ALL
   const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(w * S, h * S); r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap; r.toneMapping = T.NoToneMapping
   const A = new T.Scene(), B = new T.Scene(); stage(A); stage(B, ['#7d93d0', '#2f4588']); const a = await load(r, file), b = await load(r, file, false); A.add(a.S); B.add(b.S); const num = parts(b.S).合計; wire(b.S, { width: 1.25 })
   const cam = new T.PerspectiveCamera(22, w / h, .05, 30), P = [a, b].map((m) => { const q = []; m.S.traverse((o) => { if (o.isBone) q.push([o, o.quaternion.clone()]) }); return { ...m, q, b: (k) => m.vrm.humanoid.getRawBoneNode(k) ?? m.S.getObjectByName(k), em: m.vrm.expressionManager } })
@@ -30,9 +31,12 @@ export async function open({ file = '/cpp_avatar/out/minase_v8.vrm', w = 1080, h
     if (id === 'worry') { const e = ss(u, .1, .45); pose(m, t, { turn: .15, look: [.05 * e, .1 * e, -.08 * e], face: { worried: e, blink: bl(1.0) } }); at(1.515, .98, .02) }
     if (id === 'talk') { const v = Math.max(0, sin(u * 15)) * .7 * (1 - ss(u, 1.35, 1.6)), q = Math.max(0, sin(u * 9.5 + 1)) * .5; pose(m, t, { turn: -.65, look: [.03 * sin(u * 5), .28, .04], face: { aa: v, ou: q * (1 - v), happy: .35, blink: bl(.8) } }); at(1.515, .98, .03) }
     if (id === 'turn') { pose(m, t, { turn: 2 * PI * ss(k, -.05, 1.05), face: { smile: .5, blink: bl(1.0) + bl(5.2) }, sway: 1.5 }); at(.82, 4.7, .03) }
+    if (id === 'spinF') { pose(m, t, { turn: 2 * PI * ss(k, -.12, 1.12), face: { smile: .55, blink: bl(.9) + bl(5.9) }, sway: 1.7 }); at(1.44, 1.72, .03) }
+    if (id === 'spinB') { pose(m, t, { turn: 2 * PI * ss(k, -.12, 1.12), face: { smile: .5, blink: bl(.8) }, sway: 1.7 }); at(.82, 4.7, .03) }
+    if (id === 'endF') { pose(m, t, { turn: mix(.30, -.22, ss(k, 0, 1)), look: [.02, -.06 * k, .08 * ss(u, .3, 1.0)], face: { smile: .5, openSmile: .5 * ss(u, .7, 1.2), blink: bl(.45) } }); at(1.505, mix(1.02, .94, k), .02) }
     if (id === 'last') { pose(m, t, { turn: .12 * (1 - ss(k, 0, 1)), look: [.02, 0, .08 * ss(u, .2, .9)], face: { closedSmile: ss(u, .5, .9) } }); at(mix(1.49, 1.51, k), mix(1.25, 1.12, k), .02) }
     r.render(sc, cam); X.drawImage(finish(r.domElement, w, h, sc === A ? .15 : .05), 0, 0); if (txt) label(...txt); return O
   }
   return { draw, num }
 }
-let L; export async function frames({ from, step, to, ...o }) { L ??= await open(o); const out = []; for (let i = from; i < to; i += step) out.push(i); globalThis.showOne = async (i) => { const b = await L.draw(i).convertToBlob({ type: 'image/jpeg', quality: .95 }); return new Promise((k) => { const f = new FileReader(); f.onload = () => k(f.result.split(',')[1]); f.readAsDataURL(b) }) }; return { list: out, num: L.num, total: Math.round(TOTAL * FPS) } }
+let L; export async function frames({ from, step, to, ...o }) { L ??= await open(o); const out = []; for (let i = from; i < to; i += step) out.push(i); globalThis.showOne = async (i) => { const b = await L.draw(i).convertToBlob({ type: 'image/jpeg', quality: .95 }); return new Promise((k) => { const f = new FileReader(); f.onload = () => k(f.result.split(',')[1]); f.readAsDataURL(b) }) }; return { list: out, num: L.num, total: Math.round((o.spin ? SPIN.reduce((a, c) => a + c[1], 0) : TOTAL) * FPS) } }

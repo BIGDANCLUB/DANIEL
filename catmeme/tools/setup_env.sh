@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/.."
 python3 -c "import cv2" 2>/dev/null || pip install -q opencv-python-headless
-mkdir -p fonts
+mkdir -p fonts out
 B=https://raw.githubusercontent.com/google/fonts/main/ofl
 get() { [ -s "fonts/$1" ] || curl -sfL -m 90 -o "fonts/$1" "$B/$2" || echo "取れなかった: $1"; }
 get KaiseiTokumin-ExtraBold.ttf kaiseitokumin/KaiseiTokumin-ExtraBold.ttf   # 強調の字（kaisetsu.py）

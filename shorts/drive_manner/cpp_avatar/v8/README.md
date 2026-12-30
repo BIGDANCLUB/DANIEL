@@ -41,3 +41,4 @@
 ## 前髪の質感（試し版・ユーザーの見本「前髪の質感だけ添付がいい」・2026-12-31。確認待ち）
 look.mjs の `silk`：①前髪の毛先が、まゆと肌がすけて見える（SHEER。先に奥行きだけ描くので、重なりがまだらにならない） ②赤みのない黒 ③光の帯を、細い筋のにじみに（帯がとぎれないよう、頭全体の帯にかける）。
 使う時：`applyLook(root, { silk: true })`、または読みこむ前に `globalThis.MINASE_SILK = true`。初期値は false（19話までの見た目は変わらない）。形はベジェ版（out/minase_v8z.vrm）。見くらべ：review/silk_bangs.jpg
+- 細い毛の版（ユーザー「細かい毛の描きわけも先ほど添付のが良い気がする」・2026-12-31。確認待ち）：bezier.py の split()＝大きな束を約6mmの細い束に分け、毛先を少し曲げる。STRAY＝おくれ毛10本。全部で84本。look.mjs の silk で、束のさかいに濃い線。out/minase_v8y.vrm（`--bezier` で作る）。見くらべ：review/fine_bangs.jpg。太い束の版は minase_v8z.vrm。

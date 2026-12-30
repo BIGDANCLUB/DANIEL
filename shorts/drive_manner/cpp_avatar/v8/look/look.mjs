@@ -75,7 +75,7 @@ void RE_Direct_Anime(const in IncidentLight l, const in vec3 gp, const in vec3 N
 `
 // 毛先のさらさらしたゆれ：根もとは動かず、場所だけで決まる（となりの束とずれて、すき間が開かないように）
 // 前髪の質感（ユーザーの見本「前髪の質感だけ添付がいい」・2026-12-31）：毛先へ向かって、まゆと肌がすけて見える。色は赤みのない黒、光の帯は細い筋のにじみ
-const SHEER = `float sheer(vec3 p, vec2 u, float r) { return smoothstep(.56 + .16 * r, .97, u.y) * smoothstep(.034, .062, p.z) * smoothstep(1.553, 1.532, p.y) * smoothstep(.0745, .0600, abs(p.x)); }`
+const SHEER = `float sheer(vec3 p, vec2 u, float r) { return smoothstep(.64 + .14 * r, .96, u.y) * smoothstep(.034, .062, p.z) * smoothstep(1.553, 1.532, p.y) * smoothstep(.0745, .0600, abs(p.x)); }`
 const SWAY = 'uniform float uTime, uSway; vec3 sway(vec3 p, vec2 u, float r) { float a = u.y * u.y * mix(.0022, .0130, smoothstep(1.46, 1.12, p.y)) * uSway, t = uTime, w = atan(p.x, -p.z - .02); return a * vec3(sin(t * 1.45 + w * 1.6 - u.y * 2.4) + .35 * sin(t * 3.1 + w * 3.), .0, .8 * sin(t * 1.15 + w * 1.9 - u.y * 2.)); }'
 export function material(name, src, env, light, silk = 0) {      // silk 1＝帯と色だけ、2＝前髪（毛先がすける）
   const s = STYLE[name]; if (s.kind === 5) { const m = new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }); m.name = name; return m }
@@ -100,7 +100,7 @@ export function material(name, src, env, light, silk = 0) {      // silk 1＝帯
     float edge = smoothstep(0., .05, min(vUvH.x, 1. - vUvH.x)); hue *= mix(.72, 1., edge);
     float tip = smoothstep(.52, 1., vUvH.y) * smoothstep(.035, .070, vP0.z) * smoothstep(1.470, 1.490, vP0.y);      // 前髪の毛先は、赤みのある茶色に透ける
 #ifdef SILK
-    hue = mix(hue, vec3(dot(hue, vec3(.333))) * vec3(.93, .92, 1.10), .75); hue *= mix(1., 1.35, tip) * (.80 + .40 * smoothstep(.25, .75, fn.x));
+    hue = mix(hue, vec3(dot(hue, vec3(.333))) * vec3(.93, .92, 1.10), .75); hue *= mix(1., 1.35, tip) * (.80 + .40 * smoothstep(.25, .75, fn.x)) * mix(.38, 1., smoothstep(.0, .12, min(vUvH.x, 1. - vUvH.x)));      // 束のさかいに、濃い線
 #else
     hue = mix(hue, hue * vec3(3.4, 2.15, 1.95) + vec3(.55, .16, .10), tip * .80);
 #endif
@@ -141,7 +141,7 @@ export function material(name, src, env, light, silk = 0) {      // silk 1＝帯
     reflectedLight.directSpecular += uRim * fr * vec3(.80, .86, 1.) * (.45 + .55 * saturate(normal.y * .6 + .5)) * ao;
 #ifdef HAIR
     #ifdef SILK
-    reflectedLight.directSpecular += ring * uRing * vec3(.047, .038, .092);
+    reflectedLight.directSpecular *= .62; reflectedLight.directSpecular += ring * uRing * vec3(.047, .038, .092);
 #else
     reflectedLight.directSpecular += ring * uRing * vec3(.046, .036, .072);
 #endif

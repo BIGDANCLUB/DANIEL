@@ -14,6 +14,17 @@ LOCKS = [
  (.0165, .0330, .0420, .0480, 1.5185, 23, .6), (.024, .041, .0500, .0585, 1.5060, 22, 1.6), (.030, .048, .0580, .0650, 1.5065, 20, .7), (.036, .055, .0650, .0730, 1.4955, 22, 1.6), (.043, .063, .0730, .0780, 1.4935, 19, .8), (.050, .069, .0780, .0820, 1.4830, 18, 1.4),
  # うしろの短い束：根元のほうのすき間をうめる（毛先はまゆより上）
  (-.004, -.0165, -.0240, -.0280, 1.5530, 19, -.2), (.012, .0200, .0245, .0275, 1.5500, 19, -.1)]
+# 細い毛（おくれ毛）：(根元 x, 制御点1, 制御点2, 毛先 x, 毛先 y, 幅 mm, 浮き mm)。まゆの上のすき間に落ちる
+STRAY = [(-.007, -.022, -.0275, -.0235, 1.5180, 1.5, 1.2), (-.008, -.024, -.0310, -.0300, 1.5285, 1.1, .8), (.014, .0235, .0290, .0245, 1.5150, 1.5, 1.2), (.015, .0260, .0325, .0320, 1.5270, 1.1, .8), (-.001, -.004, -.0060, -.0075, 1.4985, 1.0, 2.2), (.006, .008, .0070, .0085, 1.5000, 1.0, 2.2),
+ (-.018, -.041, -.0515, -.0525, 1.5010, 1.2, 2.0), (.027, .044, .0540, .0545, 1.5000, 1.2, 2.0), (-.030, -.055, -.0665, -.0680, 1.4920, 1.2, 2.0), (.039, .058, .0690, .0700, 1.4910, 1.2, 2.0)]
+FINE = 6.2        # 細い束の幅 mm（1本の大きな束を、この幅ぐらいに分ける）
+def split(L, k):
+    """大きな束を、下じきの束と、毛先の高さ・曲がり方が少しずつちがう細い束に分ける（ユーザー「細かい毛の描きわけも、先ほど添付のが良い」・2026-12-31）"""
+    x0, x1, x2, x3, tip, w, up = L; g = np.random.default_rng(700 + k); n = max(2, round(w / FINE)); out = [(x0, x1, x2, x3, tip + .0095, w * .84, up - .55)]; side = 1 if x3 > .003 else -1
+    for i in range(n):
+        u = (i + .5) / n - .5; e = w * 1e-3 * u; c = 1 - 2 * abs(u); a, b, d = g.uniform(-1, 1, 3)
+        out.append((x0 + e * .95, x1 + e * 1.0, x2 + e * (.92 + .10 * a) - side * .0026, x3 + e * (.60 + .20 * b) + side * (.0030 + .0034 * abs(d)), tip + .0088 * (1 - c) * (.35 + .65 * abs(a)) + .0016 * b, w / n * g.uniform(1.22, 1.62), up + .28 * c + .16 * d + .05 * (i % 2)))
+    return out
 M, K = 30, 7      # 長さ方向の点、断面の点
 S = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def cubic(p, t): a, b, c, d = p; u = 1 - t; return u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t ** 3 * d
@@ -32,14 +43,14 @@ def surface(P):
     for _ in range(14): E = np.pad(H, 1, 'edge'); H = (E[:-2, 1:-1] + E[2:, 1:-1] + E[1:-1, :-2] + E[1:-1, 2:] + 4 * H) / 8
     def R(a, y): i = np.clip((y - Y[0]) / .004, 0, len(Y) - 1.001); j = np.clip((a - A[0]) / (A[1] - A[0]), 0, len(A) - 1.001); p, q = i.astype(int), j.astype(int); i, j = i - p, j - q; return (H[p, q] * (1 - i) + H[p + 1, q] * i) * (1 - j) + (H[p, q + 1] * (1 - i) + H[p + 1, q + 1] * i) * j
     return R
-def lock(R, x0, x1, x2, x3, tip, wide, lift):
+def lock(R, x0, x1, x2, x3, tip, wide, lift, leaf=1.75):
     t = np.linspace(0, 1, M); y = cubic((ROOT, ROOT - (ROOT - tip) * .30, tip + (ROOT - tip) * .34, tip), t); x = cubic((x0, x1, x2, x3), t); lift = lift * 1e-3
     def at(x, y, up):                       # 横 x・高さ y の、表面の点（角度は、表面の距離から求める）
         a = np.arctan2(x, .085)
         for _ in range(8): a = np.arcsin(np.clip(x / R(a, y), -.985, .985))
         r = R(a, y) + up; return np.stack([r * np.sin(a), y, Z0 + r * np.cos(a)], -1)
     C = at(x, y, lift * S(t, .05, .35) - .0006 - (.0045 + .055 * max(0., abs(x0) - .015)) * (1 - S(t, 0, .16 + 4. * max(0., abs(x0) - .015)))); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); n = at(x, y, .004) - at(x, y, 0.); n[:, 1] += .0; n -= (n * T).sum(1)[:, None] * T; n /= np.linalg.norm(n, axis=1, keepdims=True); B = np.cross(T, n)
-    W = wide * 1e-3 * (.80 + .20 * S(t, 0, .25)) * np.clip(1 - np.clip((t - .38) / .62, 0, 1) ** 1.75, 0, 1); D = .0021 * W / (wide * 1e-3)      # 幅と厚み。毛先は 0
+    W = wide * 1e-3 * (.80 + .20 * S(t, 0, .25)) * np.clip(1 - np.clip((t - .42) / .58, 0, 1) ** leaf, 0, 1); D = min(.0021, .00026 * wide) * W / (wide * 1e-3)      # 幅と厚み。毛先は 0
     P, N, U = [], [], []
     for u in np.linspace(0, 1, K): v = 2 * u - 1; P.append(C + B * (W * (u - .5))[:, None] + n * (D * (1 - v * v) - .14 * W * W / .080 * v * v)[:, None]); q = n + B * v * .55; N.append(q / np.linalg.norm(q, axis=1, keepdims=True)); U.append(np.stack([np.full(M, u), .10 + .90 * t], 1))
     P.append(C - n * (.25 * D)[:, None]); N.append(-n); U.append(np.stack([np.full(M, .5), .10 + .90 * t], 1)); F = []; ring = list(range(K + 1))
@@ -54,12 +65,13 @@ def apply(g, b):
         t = q[q[:, 1].argmin()]
         if t[1] > 1.4945 and t[2] > .045: j = R[II[:, 0]] == c; cut |= j; old.append(np.flatnonzero(R == c)); n0 += int(((II[j][:, 0] != II[j][:, 1])).sum())
     old = np.concatenate(old); Q = D['POSITION'][old].astype(float); Rf = surface(Q); new = {k: [D[k]] for k in D}; J = [I[~cut]]; base = len(D['POSITION']); n1 = 0
-    for L in LOCKS:
-        P, N, U, F = lock(Rf, *L); e = old[(((Q[None] - P[:, None]) * [1, .6, 1]) ** 2).sum(-1).argmin(1)]; c = D['COLOR_0'][e].copy()
+    ALL = [q for k, L in enumerate(LOCKS) for q in (split(L, k) if L[4] < 1.535 else [L])] + STRAY
+    for L in ALL:
+        P, N, U, F = lock(Rf, *L, leaf=3.1 if 3 < L[5] < 13 else 1.75); e = old[(((Q[None] - P[:, None]) * [1, .6, 1]) ** 2).sum(-1).argmin(1)]; c = D['COLOR_0'][e].copy()
         T = {**{a: D[a][e] for a in D}, 'POSITION': P.astype('<f4'), 'NORMAL': N.astype('<f4'), 'TEXCOORD_0': U.astype('<f4'), 'COLOR_0': c}; J.append(F + base); [new[a].append(T[a]) for a in D]; base += len(P); n1 += len(F)
     b = bytearray(b)
     def add(i, X):
         a = g['accessors'][i]; b.extend(b'\0' * (-len(b) % 4)); o = len(b); X = np.ascontiguousarray(X); b.extend(X.tobytes()); v = {k: w for k, w in g['bufferViews'][a['bufferView']].items() if k == 'target'}; g['bufferViews'].append({'buffer': 0, 'byteOffset': o, 'byteLength': X.nbytes, **v}); a['bufferView'] = len(g['bufferViews']) - 1; a['byteOffset'] = 0; a['count'] = len(X)
         if 'min' in a: a['min'], a['max'] = np.atleast_1d(X.min(0)).tolist(), np.atleast_1d(X.max(0)).tolist()
     for k, i in at.items(): add(i, np.concatenate(new[k]))
-    add(p['indices'], np.concatenate(J).astype(I.dtype).reshape(-1, 1)); print('前髪をベジェ曲線に', len(LOCKS), '本。三角形', n0, '→', n1); return bytes(b)
+    add(p['indices'], np.concatenate(J).astype(I.dtype).reshape(-1, 1)); print('前髪をベジェ曲線に', len(ALL), '本。三角形', n0, '→', n1); return bytes(b)

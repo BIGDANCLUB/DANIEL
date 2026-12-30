@@ -13,19 +13,19 @@ CUES = """
 1|みてこれぶらんどのふくなの|ブランドの服||show:50 trio:26 kClose:24|0
 2|またとめられない|停められない||queue:44 mFront:56|0
 3|あのそろそろおかえりお|お帰り||tBack:44 tMid:56|0
-4|いまいいとこなんだけど|いいとこ||kClose:1|0
-5|もうげんかいです|限界||tClose:64 roomIn:36|0
+4|いまいいとこなんだけど|いいとこ||kMid:42 kClose:58|0
+5|もうげんかいです|限界||tMid:32 tClose:40 roomIn:28|0
 6|ちゅうしゃじょうのきららさまあ|キララさま||roomMid:34 horn:20 hornLot:26 kMid:20|-0.85
 7|はああたし|あたし||kClose:1|0
 8|せなかにねふだがついてますう|値札||roomClose:38 tagBack:24 tag:38|0
 9|きゅきゅうひゃくはちじゅうえん|980円||aFace:56 pals:44|0
-10|ちちがうのこれわ|違う||kMid:1|0
-11|だいえっとちゅうのどおなつごこめですよお|5個目||roomMic:27 kEat:28 pals:18 boxTop:27|0
+10|ちちがうのこれわ|違う||kMid:55 kClose:45|0
+11|だいえっとちゅうのどおなつごこめです|5個目||roomMic:27 kEat:28 pals:18 boxTop:27|0
 12|かぞえてたの|数えてた||kClose:1|0
 13|ごきんじょにもきこえておりますう|ご近所||roomClose:22 horn:16 town:26 houses:36|0
 14|もうやめてえ|やめて||kClose:55 kMid:45|0
 15|えんちょうのしじですおかえりください|お帰り||tPoint:54 tClose:46|0
-16|やだまだしゃべるの|しゃべる||kMid:1|0
+16|やだまだしゃべるの|しゃべる||kClose:42 kMid:58|0
 17|いすわるとふたいきょざいになりえますよ|不退去罪||face3:28 pClose:44 kMid:28|0
 18|はっふふたいきょざい|不退去罪||kPale:64 fall:36|0
 19|かえるかえるからあ|帰る||kWin19:44 leave:56|0
@@ -67,8 +67,8 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"11": "ドーナツ、", "17": "居座ると、", "26": "反則金、"}
-GAP = .10; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+SPLIT = {"13": "ご近所にも、", "11": "ドーナツ、", "17": "居座ると、", "26": "反則金、"}
+GAP = .08; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "札なし":                              # 札だけの画（充電を始める音）
         if prev: prev["t1"] = round(end + .05, 4)

@@ -31,7 +31,7 @@ CUES = """
 19|あれっすすすめねえ|進めねぇ||stopLow:48 kFront:52|0
 20|まえのくろいくるまきゅうきゅうしゃがとおれません|通れません||nose:30 speaker:24 kEars:24 blockWave:22|0
 21|ひだりによってください|左||speaker:46 kEars:54|0
-22|わわわかったってえ|わかったって||kFront:36 giveWay:36 giveLow:28|0
+22|わわかったってえ|わかったって||kFront:36 giveWay:36 giveLow:28|0
 23|きゅうきゅうしゃにゆずりませんでしたね|ゆずりません||pFace:44 roadside:28 ticket:28|0
 24|ろろくせんえん|6千円||kClose:1|0
 25|ちょっととおっただけだろお|ちょっと||kStand:52 glare:48|0
@@ -66,7 +66,7 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"13": "寄って…", "20": "黒い車！"}
+SPLIT = {"7": "今度は、", "16": "右だけ", "13": "寄って…", "20": "黒い車！"}
 GAP = .10; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     if n == "札なし":                              # 札だけの画（充電を始める音）

@@ -4,192 +4,192 @@
   "who": "minase",
   "text": "えっ、救急車！？",
   "file": "lines/01_minase.wav",
-  "sec": 1.14,
-  "take": "01_minase_eb3"
+  "sec": 1.12,
+  "take": "takes/01_minase_ea4.wav"
  },
  {
   "n": "02",
   "who": "minase",
   "text": "左も右も、いっぱいだぁ…！",
   "file": "lines/02_minase.wav",
-  "sec": 2.467,
-  "take": "02_minase_ea0"
+  "sec": 2.582,
+  "take": "fixed/02_ef2_k035.wav"
  },
  {
   "n": "03",
   "who": "minase",
   "text": "私が…前をつめなければ…！",
   "file": "lines/03_minase.wav",
-  "sec": 2.214,
-  "take": "03_minase_eb0"
+  "sec": 2.281,
+  "take": "fixed/03_eb3_k035.wav"
  },
  {
   "n": "04",
   "who": "otoko",
   "text": "おっ、左が空いてる！",
   "file": "lines/04_otoko.wav",
-  "sec": 1.18,
-  "take": "04_otoko_ec4"
+  "sec": 1.436,
+  "take": "fixed/04_ed1_k035.wav"
  },
  {
   "n": "05",
   "who": "minase",
   "text": "やったぁ、右が空いた！",
   "file": "lines/05_minase.wav",
-  "sec": 1.75,
-  "take": "05_minase_ec3"
+  "sec": 1.88,
+  "take": "takes/05_minase_ea4.wav"
  },
  {
   "n": "06",
   "who": "tai",
   "text": "ご協力、ありがとうございます！",
   "file": "lines/06_tai.wav",
-  "sec": 1.917,
-  "take": "06_tai_ec2"
+  "sec": 1.88,
+  "take": "fixed/06_ea3_k035.wav"
  },
  {
   "n": "07",
   "who": "minase",
   "text": "うわぁ…今度は、全然動かない…。",
   "file": "lines/07_minase.wav",
-  "sec": 2.943,
-  "take": "07_minase_ea4"
+  "sec": 2.892,
+  "take": "takes/07_minase_ed2.wav"
  },
  {
   "n": "08",
   "who": "minase",
   "text": "ちょっとだけ…左に寄っとこ！",
   "file": "lines/08_minase.wav",
-  "sec": 1.587,
-  "take": "08_minase_ed2"
+  "sec": 1.676,
+  "take": "fixed/08_eb0_k035.wav"
  },
  {
   "n": "09",
   "who": "onna",
   "text": "じゃあ私は、右に！",
   "file": "lines/09_onna.wav",
-  "sec": 1.852,
-  "take": "09_onna_ea5"
+  "sec": 1.968,
+  "take": "takes/09_onna_ef2.wav"
  },
  {
   "n": "10",
   "who": "minase",
   "text": "わぁっ、真ん中が開いた！",
   "file": "lines/10_minase.wav",
-  "sec": 1.864,
-  "take": "10_minase_eb2"
+  "sec": 2.082,
+  "take": "fixed/10_ea2_k060.wav"
  },
  {
   "n": "11",
   "who": "minase",
   "text": "うそっ、交差点で来た！？",
   "file": "lines/11_minase.wav",
-  "sec": 1.555,
-  "take": "11_minase_eb2"
+  "sec": 1.66,
+  "take": "takes/11_minase_eb1.wav"
  },
  {
   "n": "12",
   "who": "minase",
   "text": "ここで止まったら…じゃまだよね…！",
   "file": "lines/12_minase.wav",
-  "sec": 2.164,
-  "take": "12_minase_eb1"
+  "sec": 2.1,
+  "take": "fixed/12_ej8_k060.wav"
  },
  {
   "n": "13",
   "who": "minase",
   "text": "渡ってから…左に寄って…よしっ！",
   "file": "lines/13_minase.wav",
-  "sec": 2.656,
-  "take": "13_minase_ed0"
+  "sec": 2.658,
+  "take": "takes/13_minase_ea0.wav"
  },
  {
   "n": "14",
   "who": "minase",
   "text": "左に寄ると、ふさいじゃうなぁ…。",
   "file": "lines/14_minase.wav",
-  "sec": 2.454,
-  "take": "14_minase_ed3"
+  "sec": 2.491,
+  "take": "takes/14_minase_ra2.wav"
  },
  {
   "n": "15",
   "who": "minase",
   "text": "じゃあ、トラックのうしろ！",
   "file": "lines/15_minase.wav",
-  "sec": 1.63,
-  "take": "15_minase_ef5"
+  "sec": 1.84,
+  "take": "takes/15_minase_eb0.wav"
  },
  {
   "n": "16",
   "who": "kanamori",
   "text": "おぉっ、右だけガラッガラじゃん！",
   "file": "lines/16_kanamori.wav",
-  "sec": 2.506,
-  "take": "16_kanamori_ea6"
+  "sec": 2.768,
+  "take": "takes/16_kanamori_ra1.wav"
  },
  {
   "n": "17",
   "who": "kanamori",
   "text": "ちょっとくらい、通ってもいいだろ！",
   "file": "lines/17_kanamori.wav",
-  "sec": 2.562,
-  "take": "17_kanamori_fa0"
+  "sec": 2.452,
+  "take": "takes/17_kanamori_ej1.wav"
  },
  {
   "n": "18",
   "who": "minase",
   "text": "えっ、そこ、救急車の道…！",
   "file": "lines/18_minase.wav",
-  "sec": 2.001,
-  "take": "18_minase_ed1"
+  "sec": 2.298,
+  "take": "takes/18_minase_ra5.wav"
  },
  {
   "n": "19",
   "who": "kanamori",
   "text": "…あれっ？す、進めねぇ！",
   "file": "lines/19_kanamori.wav",
-  "sec": 1.957,
-  "take": "19_kanamori_ea5"
+  "sec": 1.27,
+  "take": "takes/19_kanamori_ej1.wav"
  },
  {
   "n": "20",
   "who": "tai",
   "text": "前の黒い車！救急車が通れません！！",
   "file": "lines/20_tai.wav",
-  "sec": 2.815,
-  "take": "20_tai_ec1"
+  "sec": 2.49,
+  "take": "takes/20_tai_ej8.wav"
  },
  {
   "n": "21",
   "who": "tai",
   "text": "左に、寄ってください！！",
   "file": "lines/21_tai.wav",
-  "sec": 2.216,
-  "take": "21_tai_ec5"
+  "sec": 1.43,
+  "take": "fixed/21_ec3_k060.wav"
  },
  {
   "n": "22",
   "who": "kanamori",
-  "text": "わ、わ、わかったってぇ！",
+  "text": "わ、わかったってぇ！",
   "file": "lines/22_kanamori.wav",
-  "sec": 2.107,
-  "take": "22_kanamori_ea3"
+  "sec": 1.49,
+  "take": "takes/22_kanamori_ej4.wav"
  },
  {
   "n": "23",
   "who": "keisatsu",
   "text": "救急車に、ゆずりませんでしたね。",
   "file": "lines/23_keisatsu.wav",
-  "sec": 2.653,
-  "take": "23_keisatsu_ea2"
+  "sec": 2.06,
+  "take": "takes/23_keisatsu_ra2.wav"
  },
  {
   "n": "24",
   "who": "kanamori",
   "text": "ろ、6千円！？",
   "file": "lines/24_kanamori.wav",
-  "sec": 1.601,
-  "take": "24_kanamori_ea5"
+  "sec": 1.64,
+  "take": "takes/24_kanamori_ea4.wav"
  },
  {
   "n": "25",
@@ -197,14 +197,14 @@
   "text": "ちょっと通っただけだろぉ！",
   "file": "lines/25_kanamori.wav",
   "sec": 1.96,
-  "take": "25_kanamori_ea5"
+  "take": "takes/25_kanamori_ra5.wav"
  },
  {
   "n": "26",
   "who": "kanamori",
   "text": "ちょっとが、高ぇよぉ〜！",
   "file": "lines/26_kanamori.wav",
-  "sec": 2.55,
-  "take": "26_kanamori_ea6"
+  "sec": 2.38,
+  "take": "takes/26_kanamori_ra1.wav"
  }
 ]

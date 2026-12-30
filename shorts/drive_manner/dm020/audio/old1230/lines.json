@@ -1,0 +1,218 @@
+[
+ {
+  "n": "01",
+  "who": "kirara",
+  "text": "見てこれ、ブランドの服なの〜！",
+  "file": "lines/01_kirara.wav",
+  "sec": 2.314,
+  "take": "01_kirara_ee1"
+ },
+ {
+  "n": "02",
+  "who": "mama",
+  "text": "また、停められない…！",
+  "file": "lines/02_mama.wav",
+  "sec": 1.765,
+  "take": "02_mama_fl5"
+ },
+ {
+  "n": "03",
+  "who": "teacher",
+  "text": "あの、そろそろ、お帰りを…",
+  "file": "lines/03_teacher.wav",
+  "sec": 2.006,
+  "take": "03_teacher_ec3"
+ },
+ {
+  "n": "04",
+  "who": "kirara",
+  "text": "今、いいとこなんだけど！",
+  "file": "lines/04_kirara.wav",
+  "sec": 1.426,
+  "take": "04_kirara_d11"
+ },
+ {
+  "n": "05",
+  "who": "teacher",
+  "text": "…もう、限界ですっ！",
+  "file": "lines/05_teacher.wav",
+  "sec": 2.015,
+  "take": "05_teacher_ef5"
+ },
+ {
+  "n": "06",
+  "who": "hoso",
+  "text": "駐車場の、キララさま〜。",
+  "file": "lines/06_hoso.wav",
+  "sec": 2.464,
+  "take": "06_hoso_ef3"
+ },
+ {
+  "n": "07",
+  "who": "kirara",
+  "text": "は？あたし！？",
+  "file": "lines/07_kirara.wav",
+  "sec": 1.428,
+  "take": "07_kirara_ea6"
+ },
+ {
+  "n": "08",
+  "who": "hoso",
+  "text": "背中に、値札が、ついてます〜。",
+  "file": "lines/08_hoso.wav",
+  "sec": 2.215,
+  "take": "08_hoso_eh1"
+ },
+ {
+  "n": "09",
+  "who": "friend",
+  "text": "きゅ、980円！？",
+  "file": "lines/09_friend.wav",
+  "sec": 2.133,
+  "take": "09_friend_eb2"
+ },
+ {
+  "n": "10",
+  "who": "kirara",
+  "text": "ち、違うの、これは！",
+  "file": "lines/10_kirara.wav",
+  "sec": 1.51,
+  "take": "10_kirara_ea6"
+ },
+ {
+  "n": "11",
+  "who": "hoso",
+  "text": "ダイエット中の、ドーナツ、5個目ですよぉ〜。",
+  "file": "lines/11_hoso.wav",
+  "sec": 2.751,
+  "take": "11_hoso_eb1"
+ },
+ {
+  "n": "12",
+  "who": "kirara",
+  "text": "数えてたの！？",
+  "file": "lines/12_kirara.wav",
+  "sec": 1.11,
+  "take": "12_kirara_ee0"
+ },
+ {
+  "n": "13",
+  "who": "hoso",
+  "text": "ご近所にも、聞こえております〜。",
+  "file": "lines/13_hoso.wav",
+  "sec": 2.551,
+  "take": "13_hoso_cut"
+ },
+ {
+  "n": "14",
+  "who": "kirara",
+  "text": "もう、やめてぇ〜！",
+  "file": "lines/14_kirara.wav",
+  "sec": 1.862,
+  "take": "14_kirara_ea6"
+ },
+ {
+  "n": "15",
+  "who": "teacher",
+  "text": "園長の指示です！お帰りください！",
+  "file": "lines/15_teacher.wav",
+  "sec": 1.956,
+  "take": "15_teacher_ed1"
+ },
+ {
+  "n": "16",
+  "who": "kirara",
+  "text": "やだ！まだ、しゃべるの！",
+  "file": "lines/16_kirara.wav",
+  "sec": 1.617,
+  "take": "16_kirara_ea2"
+ },
+ {
+  "n": "17",
+  "who": "police",
+  "text": "居座ると、不退去罪になり得ますよ。",
+  "file": "lines/17_police.wav",
+  "sec": 2.616,
+  "take": "17_police_ef0"
+ },
+ {
+  "n": "18",
+  "who": "kirara",
+  "text": "はっ！？ふ、不退去罪！？",
+  "file": "lines/18_kirara.wav",
+  "sec": 1.852,
+  "take": "18_kirara_eh6"
+ },
+ {
+  "n": "19",
+  "who": "kirara",
+  "text": "帰る！帰るからぁ！",
+  "file": "lines/19_kirara.wav",
+  "sec": 1.555,
+  "take": "19_kirara_ea0"
+ },
+ {
+  "n": "20",
+  "who": "mama",
+  "text": "やったぁ、空いたぁ！",
+  "file": "lines/20_mama.wav",
+  "sec": 1.712,
+  "take": "20_mama_ea3"
+ },
+ {
+  "n": "21",
+  "who": "kirara",
+  "text": "もしもし！？ねぇ、聞いてよ〜！",
+  "file": "lines/21_kirara.wav",
+  "sec": 1.912,
+  "take": "21_kirara_ea0"
+ },
+ {
+  "n": "22",
+  "who": "police",
+  "text": "また、あなたですか。",
+  "file": "lines/22_police.wav",
+  "sec": 2.006,
+  "take": "22_police_ea2"
+ },
+ {
+  "n": "23",
+  "who": "kirara",
+  "text": "今、いいとこなんだけど！",
+  "file": "lines/23_kirara.wav",
+  "sec": 1.311,
+  "take": "23_kirara_ea4"
+ },
+ {
+  "n": "24",
+  "who": "police",
+  "text": "ここは、園じゃなくて、道路です。",
+  "file": "lines/24_police.wav",
+  "sec": 2.467,
+  "take": "24_police_ea1"
+ },
+ {
+  "n": "25",
+  "who": "kirara",
+  "text": "い、1万8千円！？",
+  "file": "lines/25_kirara.wav",
+  "sec": 1.758,
+  "take": "25_kirara_ea5"
+ },
+ {
+  "n": "26",
+  "who": "hoso",
+  "text": "ただいま、反則金、1万8千円です〜。",
+  "file": "lines/26_hoso.wav",
+  "sec": 2.66,
+  "take": "26_hoso_oa1"
+ },
+ {
+  "n": "27",
+  "who": "kirara",
+  "text": "もう、放送しないでぇ〜！",
+  "file": "lines/27_kirara.wav",
+  "sec": 2.406,
+  "take": "27_kirara_ea2"
+ }
+]

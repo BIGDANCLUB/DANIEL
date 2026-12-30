@@ -30,18 +30,20 @@ CAP = json.loads(next(l for l in open(HERE + '/../3d/web/voice.js') if 'CAPTIONS
 V = json.load(open(HERE + '/out/voice_times.json')); S = lambda k, d=0: V[k][0] + d; E = lambda k, d=0: V[k][1] + d
 dash = lambda t, db=-26: se(t, 'dash_super_fast.mp3', db); pin = lambda t, n='kon.mp3': se(t, n, -23); card = lambda t: se(t, 'card_flip.mp3', -22); fact = lambda t: se(t, 'pikon.mp3', -23); stop = lambda t: se(t, 'taiko_dodon_01.mp3', -19)
 trainbed = lambda a, b, db=-27: bed(a, b, 'train_gatan_goton_loop.mp3', db, ss=2, fade=.5); waves = lambda a, b, db=-30, ss=38: bed(a, b, 'ambient_beach_waves.mp3', db, ss=ss, fade=1.0)
-# opening: the picture splits, the real place gets its stamp; then the hero, the three regions, the ride along the sea
-_t = lambda w, k: next(c[0] for c in CAP if w in c[2] and c[0] > S(k)); L2, L3 = _t('Hiroshima', 'o5'), _t('far north', 'o5')
-trainbed(0, S('o2'), -26)
-for t in (CAP[1][0] - .05, S('o2', .75), S('o3', .7)): se(t, 'whoosh_shu.wav', -20)
-card(V['HIT']['o1'] - .05)
-for k in ('o2', 'o3'): card(S(k, -.1))
-for k in ('o1', 'o2', 'o3'): se(V['HIT'][k] + (.55 if k == 'o1' else 0), 'taiko_dodon_02.mp3', -17, .6)
-waves(S('o3'), S('o5'), -28); dash(S('o4', -.12), -23); se(S('o4', .3), 'taiko_dodon_01.mp3', -18); card(_t('story fans', 'o4') - .05); se(_t('story fans', 'o4') + .8, 'whoosh_shu.wav', -20)
-trainbed(S('o5', -.08), L2, -25); dash(L2 - .5); se(L2, 'don_hit.mp3', -22); dash(L3 - .5); se(L3, 'don_hit.mp3', -22)
-se(S('o6', -.1), 'shine_kiraan_maou.mp3', -23); se(S('o6', 2.1), 'whoosh_shu.wav', -22); waves(S('o6', 2.0), E('o6', .4), -28); [card(S('o6', d)) for d in (2.2, 2.65, 3.4)]
+# opening: a drum on every cut, a rush of air in every dive, the ten stops ticking in one by one
+_t = lambda w, k: next(c[0] for c in CAP if w in c[2] and c[0] > S(k)); L2, L3 = _t('Hiroshima', 'o5'), _t('far north', 'o5'); H = V['HIT']; FANS = _t('story fans', 'o4') - .05
+A1, A2, B1, B2, C1, C2, F1, N1 = CAP[1][0] - .06, CAP[2][0] - .08, S('o2', .74), H['o2'] - .14, S('o3', .6), H['o3'] - .14, FANS + 1.62, L3 + 1.1; don = lambda t, db=-21: se(t, 'don_hit.mp3', db); air = lambda t, db=-21: se(t, 'whoosh_shu.wav', db)
+trainbed(0, A1, -25); trainbed(A2, S('o2'), -24); don(.02, -20); don(.5, -20)
+for t in (A1, S('o2', -.08), S('o3', -.08), S('o4', -.08), S('o5', -.08), S('o6', -.1), E('o6', .3)): air(t - .16, -19)
+dash(A1 + .05, -21); dash(B1 - .05, -23); air(C1, -22); don(B1); don(S('o2', .34), -22); don(C1); don(S('o3', .28), -22)
+for t in (A2, B2, C2): card(t)
+for k in ('o1', 'o2', 'o3'): se(H[k] + (.55 if k == 'o1' else 0), 'taiko_dodon_02.mp3', -16, .6)
+waves(S('o3'), S('o5'), -28); don(S('o4', -.05), -19); se(S('o4', .46), 'taiko_dodon_01.mp3', -17); don(S('o4', 1.37), -20); card(FANS); air(FANS + .45, -21); dash(F1, -22); don(F1)
+trainbed(S('o5', -.08), L2, -23); don(S('o5', -.05), -20); dash(L2 - .1, -21); don(L2, -19); dash(L3 - .1, -21); don(L3, -19); dash(N1, -22); don(N1, -20)
+[se(S('o6', .02) + i * .165, 'kon.mp3', -25 + i * .5) for i in range(10)]; se(S('o6', 1.72), 'taiko_dodon_01.mp3', -17); se(S('o6', 2.1), 'shine_kiraan_maou.mp3', -23); dash(S('o6', 2.2), -23); waves(S('o6', 2.0), E('o6', .4), -27); trainbed(S('o6', 2.1), E('o6'), -28); [card(S('o6', d)) for d in (2.2, 2.65, 3.4)]
+dash(E('o6', .25), -21); fact(S('i1', 3.0)); don(S('i1', 1.55), -20)
 # Shonan
-pin(S('i1', 1.4)); waves(S('i2'), E('i4')); pin(S('i2', .3)); se(S('i3', .45), 'shine_kiraan_maou.mp3', -22); fact(S('i3', 1.0)); trainbed(E('i4', -2.6), E('i4', .1), -29)
+waves(S('i2'), E('i4')); pin(S('i2', .3)); se(S('i3', .45), 'shine_kiraan_maou.mp3', -22); fact(S('i3', 1.0)); trainbed(E('i4', -2.6), E('i4', .1), -29)
 card(S('i2', 3.4)); card(S('i5', .3)); fact(E('i5', -5.2)); dash(E('i7', -.1))
 # 1 the crossing, 2 the station and the school
 stop(S('a1')); se(S('a2', .5), 'whoosh_shu.wav', -24); trainbed(S('a2', 1.0), S('a3', 1.5), -25); card(S('a2', 1.4)); se(S('a3', 3.3), 'jan.mp3', -23); card(S('a4', .2)); pin(S('a4', 3)); fact(S('a5', 1.6)); se(S('a6', 1.0), 'buzzer_wrong.mp3', -26); pin(E('a6', -2.2), 'pinpon_notice.mp3')

@@ -292,15 +292,26 @@ function setDots(n, a) { const el = $('dots'); el.style.opacity = a; if (el.data
 function setCompare(c) {
   const el = $('cmp'); el.style.display = c ? 'block' : 'none'; if (!c) return; const k = c.k, m = (a, b) => a + (b - a) * k, w = $('wr'), P = w.querySelectorAll('.p');
   Object.assign(w.style, { left: m(0, 975) + 'px', top: m(0, 235) + 'px', width: m(1920, 915) + 'px', height: m(1080, 670) + 'px' }); w.querySelector('i').style.opacity = k; el.firstChild.style.opacity = Math.min(1, k * 1.5);
-  c.pics.forEach((p, i) => { const s = P[i].style; if (P[i].dataset.id !== p.id) { P[i].dataset.id = p.id; s.backgroundImage = `url(/private/${p.id}.jpg)`; s.backgroundPosition = p.at || '50% 50%'; } s.transform = i ? `translateX(${(1 - p.k) * 102}%)` : `scale(${c.zoom})`; }); P[1].style.display = c.pics.length > 1 && c.pics[1].k > 0 ? 'block' : 'none';
+  c.pics.forEach((p, i) => { const s = P[i].style; if (P[i].dataset.id !== p.id) { P[i].dataset.id = p.id; s.backgroundImage = `url(/private/${p.id}.jpg)`; s.backgroundPosition = p.at || '50% 50%'; } s.transform = i ? `translateX(${(1 - p.k) * 102}%)` : `scale(${c.zoom})`; if (!i) s.transformOrigin = c.org; }); P[1].style.display = c.pics.length > 1 && c.pics[1].k > 0 ? 'block' : 'none';
   $('tl').style.opacity = $('tr').style.opacity = Math.max(0, k * 2 - 1); $('tr').textContent = (c.pics[1]?.k > .5 ? c.pics[1] : c.pics[0]).label;
 }
 // the hero of the story, cut out of the supplied cover, in front of the real sea
 function setHero(h) {
-  const el = $('hero'); el.style.display = h ? 'block' : 'none'; if (!h) return; const e = 1 - (1 - Math.min(1, h.k / .42)) ** 3, out = Math.max(0, (h.k - h.T + .22) / .22), n = 1 - (1 - Math.max(0, Math.min(1, (h.k - .18) / .4))) ** 3;
-  $('hfig').style.transform = `translate(${(1 - e) * 700 + out * out * 900 - h.k * 9}px, ${(1 - e) * 60}px) scale(${1 + .012 * h.k})`;
+  const el = $('hero'); el.style.display = h ? 'block' : 'none'; if (!h) return; const near = h.k < .5, e = 1, q = h.k - .5, out = Math.max(0, (h.k - h.T + .22) / .22), n = 1 - (1 - Math.max(0, Math.min(1, q / .28))) ** 3;
+  $('hfig').style.transformOrigin = '50% 12%'; $('hfig').style.transform = near ? `translate(-470px, 250px) scale(${2.15 + .3 * Math.exp(-h.k / .08) - .12 * h.k})` : `translate(${out * out * 900 - q * 12}px, 0) scale(${(q < .95 ? 1 + .14 * Math.exp(-q / .08) : 1.3 + .16 * Math.exp(-(q - .95) / .08)) + .015 * q})`; $('hname').style.opacity = near ? 0 : 1;       // the supplied picture: close, then whole
   $('hname').style.transform = `translateX(${(n - 1) * 900 - out * out * 1100 + h.k * 7}px)`;
 }
+// speed lines from the edges towards the middle (a new set every second frame)
+function setRush(a, t) {
+  const el = $('rush'); el.style.display = a > .02 ? 'block' : 'none'; if (!(a > .02)) return; let n = Math.floor(t * 15) * 7919 + 13; const r = () => { n = (n * 16807) % 2147483647; return n / 2147483647; }; let d = ''; r(); r();
+  for (let i = 0; i < 64; i++) { const g = (i + r() * .9) / 64 * Math.PI * 2, c = Math.cos(g), s = Math.sin(g), a0 = .74 + r() * .34, w = .0025 + r() * .006, p = (q, k) => `${(960 + Math.cos(g + q) * 1130 * k).toFixed(0)},${(540 + Math.sin(g + q) * 760 * k).toFixed(0)}`; d += `M${p(0, a0)}L${p(-w, 1.35)}L${p(w, 1.35)}Z`; }
+  el.innerHTML = `<path d="${d}" fill="#fff" opacity="${(.62 * a).toFixed(3)}"/>`;
+}
+function setBand(q) { const el = $('band'); el.style.display = q == null ? 'none' : 'block'; if (q != null) el.style.transform = `translateX(${(q * 3000).toFixed(0)}px)`; }      // q -1..1, 0: covers everything
+// the ten stops, each a frame of this film (3d/private/tile_N.jpg, see tiles.py)
+const TILES = ['Crossing', 'Station', 'Sea wall', 'Akibadai', 'Hiratsuka', 'Hiroshima', 'Ishida gym', 'Yuki Onsen', 'Noshiro', 'Kugenuma'];
+async function loadTiles() { $('tiles').innerHTML = TILES.map((n, i) => `<div class="tile" style="left:${64 + i % 5 * 362}px;top:${198 + Math.floor(i / 5) * 344}px"><img src="/private/tile_${i + 1}.jpg"><b>${i + 1}</b><span>${n}</span></div>`).join(''); await Promise.all([...$('tiles').querySelectorAll('img')].map(m => m.decode().catch(() => {}))); }
+function setTiles(l) { const el = $('tiles'); el.style.display = l ? 'block' : 'none'; if (l) l.forEach((k, i) => { const e = el.children[i], q = 1 - (1 - k) ** 3; e.style.opacity = k > 0 ? 1 : 0; e.style.transform = `rotate(${((i % 3) - 1) * 1.2}deg) scale(${1.55 - .55 * q})`; }); }
 // a small map of Japan that keeps up with the jumps
 function setMini(m) {
   const el = $('mini'); el.style.opacity = m ? m.a : 0; if (!m) return; const P = JAPAN.spots, C = [['shonan', 1], ['hiroshima', m.l1], ['noshiro', m.l2]];
@@ -399,7 +410,7 @@ function drawUI(f) {
   $('top').style.opacity = f.ui.alpha ?? 1; $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || '';
   const st = $('stamp'); st.style.display = f.stamp ? 'block' : 'none';
   if (f.stamp) { st.style.left = f.stamp.x ? f.stamp.x + '%' : ''; st.style.top = f.stamp.y ? f.stamp.y + '%' : ''; const q = Math.min(1, f.stamp.k / .13); st.className = f.stamp.cls; st.textContent = f.stamp.text; st.style.opacity = Math.min(1, .3 + q); st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${1 + .75 * (1 - q) ** 2})`; }
-  $('top').className = f.ui.right ? 'right' : ''; $('sub').className = f.hero ? 'left' : ''; setCompare(f.cmp); setHero(f.hero); setMini(f.mini);
+  $('top').className = f.ui.right ? 'right' : ''; $('sub').className = f.hero ? 'left' : ''; setCompare(f.cmp); setHero(f.hero); setMini(f.mini); setRush(f.rush || 0, f.t || 0); setBand(f.band); setTiles(f.tiles);
   setAreas(f.areas || [], camera); setPins(f.pins, camera);
 }
 Object.assign(window, { DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });
@@ -436,7 +447,7 @@ async function init() {
   const ctx = { regions: R, only: REGIONS, heightIn: (n, x, z) => { if (!R[n]) return 0; const o = A; A = R[n]; const h = groundHeight(x, z); A = o; return h; } };
   if (LAYER === '3d') $('ui').style.display = 'none';
   if (LAYER === 'ui') { $('c').style.display = 'none'; document.documentElement.style.background = document.body.style.background = 'transparent'; }
-  TL = buildTimeline(ctx); window.DURATION = TL.duration; window.STILLS = TL.stills; await loadCards(TL.cards);
+  TL = buildTimeline(ctx); window.DURATION = TL.duration; window.STILLS = TL.stills; await loadCards(TL.cards); await loadTiles();
   if (LAYER !== 'ui') for (const n of REGIONS) R[n].FX.route = buildRoute({ scene: R[n].group, legs: TL.legs(n) });
   await document.fonts.ready; const JA = 'Aあ' + [...new Set(document.documentElement.innerHTML.replace(/[\x00-\x7f]/g, '') + (TL.ja || ''))].join('');
   for (const f of ['400 60px Anton', '900 40px Inter', '800 24px Inter', '900 30px "Noto Sans JP"']) await document.fonts.load(f, JA);

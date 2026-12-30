@@ -1,6 +1,7 @@
 """Connected quad skin. Eye/lip perimeters below replace windows of the skull lattice."""
 from mesh import *
 from expression import *
+import eye_detail
 
 # y, silhouette radius, depth at the temple, frontal plane, rear of the cranium
 profile=Curve([
@@ -271,6 +272,7 @@ def make_face(state=''):
             m.topology[feature,side].append(row)
             prev=row
     blend_loops(m)
+    if SOFT:eye_detail.conform(m,state,skin_depth)
     if state not in MOUTH:rest_lips(m)
     # Flatten the patch under the ear, letting the concha project beyond its insertion.
     for i,(x,y,z) in enumerate(m.p):
@@ -375,12 +377,22 @@ def eyes(state=''):
                     a,b=unitcircle(j,n)
                     x=cx+rx*a*v*scale
                     y=cy+(ry*b+shear*a*s)*v*scale
+                    if SOFT and mat=='Iris':
+                        # Keep the two optical centres and horizontal diameters fixed.
+                        # Round the lower edge into the actual opening in B.
+                        y=cy+((17.70 if b<0 else 14.63)*b)*v*scale
                     z=skin_depth(x,y)+inset(x)*(dep+indent*v*v)
                     row.append(m.v((s*x,y,z),(.5+.5*v*a,.5+.5*v*b)))
                 if i<k:m.span(prev,row)
                 prev=row
             m.cap(prev,(s*cx,cy,skin_depth(cx,cy)+inset(cx)*dep),flip=True)
         disk('Iris','Iris',0,0,16.77,20.91 if SOFT else 20.2,-3.41,64,10,1.25)
+        if SOFT:
+            # dx and shear live in screen coordinates, including on the left mesh.
+            disk('Dew','EyeShine',-5.08,-6.02,1.48,1.24,-2.39,40,2,0,-.19)
+            disk('Spark','EyeShine',6.18,-4.89,.91,.82,-2.38,24,2,0,.11)
+            eye_detail.draw(stroke,s,side,e)
+            continue
         disk('Dew','EyeShine',-7.13,-3.3 if e=='relaxed' else -6.16,4.66,3.46,-1.59,40,2,0,-.66)
         disk('Spark','EyeShine',11.71,5.49,2.59,.89,-1.43,24,2,0,.34)
 

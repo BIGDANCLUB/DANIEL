@@ -72,6 +72,16 @@ def flow(name,p,n,nu,shade):
     surf=unit(n[:,0]+n[:,nu])
     swing=f*(.51*bend*np.sin((y-opening)*.018)+tip*spread*(1-end))
     p+=(axis*swing[:,None]+surf*depth[:,None])[:,None]
+    arc_out,turn=L.BENDS[side][i]
+    u=sat((y-y[-1]+109)/109)
+    bow=5.8*(1-u)*u**2
+    p[...,0]+=sgn*((arc_out*bow+turn*u**3)*(-.57 if split else 1.))[:,None]
+    p[...,2]+=(.5*turn*bow)[:,None]
+    if i==0:
+        # Meet the last temple row just above and behind the ear.
+        join=5.8*np.exp(-((y-149)/29)**2)
+        us=np.r_[lin(0,1,nu+1),lin(1,0,p.shape[1]-nu+1)[1:-1]]
+        p[...,2]+=join[:,None]*(1-us)**2
     if split:
         x,dy,z=L.SECOND_TIP[side][i]
         release=smooth((y-482)/max(1,y[-1]-482))
@@ -89,7 +99,7 @@ def flow(name,p,n,nu,shade):
 
 def save(name,p,n,nu,reverse,shade,line,inner=False):
     # UV coordinates on both sides are 0..1 across, 0..1 along mean arc length.
-    if p[...,1].min()<34:
+    if p[...,1].min()<34 and not name.startswith(('Fly.','Silk.')):
         # Shared, tapered parting across the cap and the roots of the bangs.
         u=screen(p,'S')[...,0]
         h=Pchip(vec(L.PART_INK)[:,0],vec(L.PART_INK)[:,1:])(u)
@@ -111,7 +121,8 @@ def save(name,p,n,nu,reverse,shade,line,inner=False):
     if name.startswith(('Nape','Drape.','Split.','Fine.','Sway.','Fall.')):
         z-=smooth((-z-22)/31)*smooth((y-215)/101)*(1-smooth((y-399)/122))*(
             6.8+6.3*smooth((np.abs(x)-62)/35))*(1-smooth((-z-78)/52))
-    ids=simplify(p,.135 if name.startswith(('Trace.', 'Shoulder.', 'Fly.')) else TOL)
+    tol=.105 if name.startswith(('Trace.','Shoulder.','Fly.')) else .21 if name.startswith(('Layer.','Silk.')) else TOL
+    ids=simplify(p,tol)
     p,n,shade=p[ids],n[ids],shade[ids]
     v=arc((p[:,0]+p[:,nu])*.5)
     v=v/v[-1]
@@ -628,6 +639,9 @@ def layers():
             run=arc((obj.edge(0)+obj.edge(1))*.5)[-1]
             end=min(.994,start+span/run)
             phase=((j+2)*.39+(.44 if side=='Right' else 0))%1
+            if j<11:
+                lift*=.67 if j%3!=2 else .85
+                width*=.8
             p,n=lifted_path(obj,t,start,end,a,b,lift,sweep,phase,True)
             # The pole stays rounded even where a loose hair arches over it.
             p[:,1]+=.63*np.logaddexp(0.,(.12-p[:,1])/.63)
@@ -645,7 +659,9 @@ def under():
     w=width[:,None]
     x=w*np.sin(a*1.46)
     z=mix(edge[:,None],back[:,None],np.cos(a*1.46))
-    y=y[:,None]-smooth((t[:,None]-.66)*3)*32*a**2
+    release=smooth((t[:,None]-.665)/.335)
+    y=y[:,None]+release*(vec(L.LINING_HEM)-arr[-1,0])
+    z-=9*release
     p=np.stack([x,y,z],-1)
     n=unit(np.cross(np.gradient(p,axis=1),np.gradient(p,axis=0)))
     b=p[:,1:-1][:,::-1]-n[:,1:-1][:,::-1]*2.1
@@ -655,14 +671,14 @@ def under():
     # Subsurface at the crown and the two temple transitions. Radially
     # shrink the *continuous* shell, so openings never expose the scalp.
     a=lin(-np.pi,np.pi,27)[None,:]
-    end=59+77*smooth((np.abs(a)-.52)/.89)+72*smooth((np.abs(a)-1.92)/.76)
+    end=88+48*smooth((np.abs(a)-.52)/.89)+72*smooth((np.abs(a)-1.92)/.76)
     y=.08+end*(1.-np.cos(t[:,None]*np.pi/2))
     cx,cz,r,f,b=shell(y)
     x=cx+r*np.sin(a)
     z=cz+np.where(np.cos(a)>0,f,b)*np.cos(a)
     p=np.stack([x,y,z],-1)
     ns=normal(p)
-    p-=ns*(3.75+1.4*smooth(y/28)+20*smooth((y-15)/52)*smooth((abs(a)-.48)/.48)*(1-smooth((abs(a)-1.67)/.52)))[:,:,None]
+    p-=ns*(3.75+1.4*smooth(y/28)+20*smooth((y-15)/52)*smooth((abs(a)-.62)/.39)*(1-smooth((abs(a)-1.67)/.52)))[:,:,None]
     # A closed 360-degree band with the texture seam on the back.
     p=p[:,:-1]
     ns=ns[:,:-1]

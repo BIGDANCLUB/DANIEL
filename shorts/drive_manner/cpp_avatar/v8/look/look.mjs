@@ -4,7 +4,7 @@ import * as T from 'three'
 const C = (h) => new T.Color(h)
 // lit＝明るい側の境目 [始まり, 終わり]、bleed＝境目ににじむ色、shade＝影の色みの倍率、rim＝ふちの光、spec＝つやの強さ
 export const STYLE = {
-  Skin: { kind: 0, tint: [1.0, .82, .735], lit: [-.16, .40], bleed: [.28, .07, .03], shade: [1.0, .84, .84], rim: .04, rough: .66, spec: .08, line: '#a8584f', w: 1 },
+  Skin: { kind: 0, tint: [1.0, .82, .735], body: 1, lit: [-.16, .40], bleed: [.28, .07, .03], shade: [1.0, .84, .84], rim: .04, rough: .66, spec: .08, line: '#a8584f', w: 1 },
   FaceSkin: { kind: 0, tint: [1.0, .82, .735], face: 1, lit: [-.30, .30], bleed: [.22, .07, .03], shade: [1.0, .85, .84], rim: .03, rough: .75, spec: .03, line: '#a8584f', w: .8, round: .5 },
   Nail: { kind: 0, lit: [-.2, .3], bleed: [.1, .02, .02], shade: [.9, .82, .98], rim: .1, rough: .3, spec: .5 },
   MouthIn: { kind: 3, glow: .35 }, Tongue: { kind: 0, lit: [-.4, .5], bleed: [.1, 0, 0], shade: [.9, .8, .9], rim: 0, rough: .35, spec: .5 }, Teeth: { kind: 3, glow: .55 },
@@ -82,7 +82,7 @@ export function material(name, src, env, light) {
   if (s.kind === 6 || s.kind === 7) { m.envMap = env; m.envMapIntensity = s.kind === 6 ? 1.6 : 1.5 } else { m.envMap = env; m.envMapIntensity = 0 }
   if (s.kind === 7) m.metalness = .35
   const hair = s.kind === 1, U = m.userData.u = { uBleed: { value: new T.Vector3(...(s.bleed ?? [0, 0, 0])) }, uShade: { value: new T.Vector3(...(s.shade ?? [1, 1, 1])) }, uLit: { value: new T.Vector2(...(s.lit ?? [-.1, .4])) }, uRim: { value: s.rim ?? 0 }, uSpec: { value: s.spec ?? 1 }, uGlow: { value: s.glow ?? 0 }, uTint: { value: new T.Vector3(...(s.tint ?? [1, 1, 1])) } }
-  if (hair) m.defines = { ...m.defines, HAIR: 1 }; if (s.face) m.defines = { ...m.defines, FACE: 1 }
+  if (hair) m.defines = { ...m.defines, HAIR: 1 }; if (s.face) m.defines = { ...m.defines, FACE: 1 }; if (s.body) m.defines = { ...m.defines, BODY: 1 }
   m.onBeforeCompile = (o) => {
     Object.assign(o.uniforms, U, light)
     o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; varying vec4 vC; varying float vRnd; varying vec2 vUvH; varying vec3 vP0;\n#ifdef HAIR\nattribute vec3 aT; varying vec3 vT; attribute vec2 aL; varying vec2 vL; varying float vPy;\n' + SWAY + '\n#endif')
@@ -109,6 +109,16 @@ export function material(name, src, env, light) {
       { float ny = (vP0.y - 1.4735) / .0062, nx = (vP0.x - .0022 - .0008 * ny) / (.00155 * max(.05, 1. - ny * ny)); if (abs(ny) < 1. && vP0.z > .085) reflectedLight.directSpecular += vec3(1., .95, .90) * uBlush * .20 * (1. - smoothstep(.65, 1.15, abs(nx))); }
       { vec2 e = vec2((abs(vP0.x) - .0595) / .0085, (vP0.y - 1.4915) / .0060); vec3 k3 = mix(vec3(1.), vec3(1., .72, .68), .42 * exp(-dot(e, e)) * smoothstep(.02, .05, vP0.z)); reflectedLight.directDiffuse *= k3; reflectedLight.indirectDiffuse *= k3; } }
 #endif
+#ifdef BODY
+    // 鎖骨と、その上下のくぼみ（ユーザー「参考元みたいに首周りの鎖骨などの表現を少し強めて」・2026-12-30）
+    if (vP0.y > 1.27 && abs(vP0.x) < .17) { float ax = abs(vP0.x), t = (ax - .045) / .070, d = vP0.y - (1.3275 + .0135 * t + .0022 * sin(t * 6.283)), fr0 = smoothstep(-.020, -.002, vP0.z), rg = smoothstep(.038, .052, ax) * (1. - smoothstep(.092, .116, ax));
+      float ln = exp(-pow(d / (.00055 + .0005 * (1. - t)), 2.)) * .85, un = d < 0. ? exp(d / .0070) * .78 : 0., up = exp(-pow((d - .0095) / .0055, 2.)) * .78 * (1. - smoothstep(.25, .85, t)), ho = exp(-pow((d - .0026) / .0016, 2.)) * smoothstep(.1, .5, t);
+      vec3 k = mix(vec3(1.), vec3(.66, .36, .31), ln * rg * fr0) * mix(vec3(1.), vec3(.90, .68, .62), max(un, up) * rg * fr0); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; reflectedLight.directSpecular += vec3(1., .88, .80) * .07 * uBlush * ho * rg * fr0;
+      vec2 sh = vec2((ax - .128) / .012, (vP0.y - 1.349) / .006); reflectedLight.directSpecular += vec3(1., .90, .82) * .06 * uBlush * exp(-dot(sh, sh)); }
+#endif
+#ifdef FACE
+    if (vP0.y < 1.434 && vP0.z < .060) { float d = abs(vP0.x) - (.0085 + max(0., vP0.y - 1.375) * .36), m = smoothstep(.006, .020, vP0.z) * (1. - smoothstep(1.418, 1.434, vP0.y)); vec3 k = mix(vec3(1.), vec3(.74, .47, .42), exp(-pow(d / .00085, 2.)) * .60 * m) * mix(vec3(1.), vec3(.90, .72, .68), exp(-pow((d - .004) / .0045, 2.)) * .55 * m); reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
+#endif
     reflectedLight.directDiffuse *= uTint; reflectedLight.indirectDiffuse *= uTint;
     vec3 aoc = ${s.kind === 0 ? 'mix(vec3(.66, .44, .47), vec3(1.), ao)' : 'vec3(ao)'};
     reflectedLight.indirectDiffuse *= uShade * aoc; reflectedLight.directDiffuse *= ${s.kind === 0 ? 'mix(vec3(.42, .22, .24), vec3(1.), ao)' : 'mix(aoc, vec3(1.), .45)'}; reflectedLight.directSpecular *= ao;
@@ -123,7 +133,7 @@ export function material(name, src, env, light) {
   ${s.kind === 3 || s.kind === 4 ? 'reflectedLight.directDiffuse = diffuseColor.rgb * uGlow * vec3(1., .985, .99) + reflectedLight.directDiffuse * .35; reflectedLight.indirectDiffuse *= .35; reflectedLight.directSpecular *= 0.;' : ''}
   ${s.kind === 7 ? 'reflectedLight.directDiffuse += diffuseColor.rgb * .35;' : ''}`)
   }
-  m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : '') + (s.face ? 'f' : ''); return m
+  m.customProgramCacheKey = () => 'v8' + s.kind + (hair ? 'h' : '') + (s.face ? 'f' : '') + (s.body ? 'b' : ''); return m
 }
 function chin(g) { if (g.userData.chin) return; g.userData.chin = 1; const P = g.attributes.position, c = g.attributes.aC, N = g.attributes.normal; for (let i = 0; i < P.count; i++) { const f = T.MathUtils.smoothstep(P.getY(i), 1.372, 1.412) * T.MathUtils.smoothstep(P.getZ(i), -.035, .01); c.setX(i, c.getX(i) * (1 - .92 * f)) } c.needsUpdate = true }
 export const OUT = { px: 1.35, max: .0011 }

@@ -111,14 +111,24 @@ def section(m,x,key=None):
     y=a[:,1]+(x-a[:,0])*(b[:,1]-a[:,1])/(b[:,0]-a[:,0])
     return float(y.min()),float(y.max())
 
+def lower_edge(parts, pose=None):
+    if not SOFT:
+        return section(parts['Lower.L'],face.PUPIL_X,pose)[0]
+    # In B there is no painted lower outline under the iris. Sample the
+    # visible rim of the actual morphed skin at the fixation point.
+    skin=parts['Face']
+    rim=skin.topology['eye',1][RIM]
+    ids=[rim[0],*rim[:len(rim)//2-1:-1]]
+    x,y,_=skin.shapes.get(pose,skin.p)[ids].T
+    return float(np.interp(face.PUPIL_X,x,y))
+
 def eye_clearance():
     parts={m.name:m for m in PARTS}
     hi=section(parts['Upper.L'],face.PUPIL_X)
-    lo=section(parts['Lower.L'],face.PUPIL_X)
-    height=lo[0]-hi[1]
+    height=lower_edge(parts)-hi[1]
     width=np.ptp(parts['Iris.L'].p[:,0])
     shine=np.ptp(parts['Dew.L'].p[:,0])
-    assert .273<shine/width<.282
+    assert (.06<shine/width<.10) if SOFT else (.273<shine/width<.282)
     assert (25.<height<26.) if SOFT else (23.5<height<24.5)
     return dict(opening_at_pupil_px=round(height,3),iris_width_px=round(float(width),3),
                 primary_highlight_fraction=round(float(shine/width),3))
@@ -136,11 +146,11 @@ def smile_metrics(skin):
     rest_rise=(face.GUIDE[1]-rest[:,1])*mm
     assert abs(width-1.12)<.002 and np.allclose(rise,2.2,atol=.01)
     assert np.allclose(rest_rise,.6,atol=.01)
-    lower=parts['Lower.L']
     upper=parts['Upper.L']
     def lift(m,i):
         return (section(m,face.PUPIL_X)[i]-section(m,face.PUPIL_X,'smile')[i])*mm
-    assert 1<=lift(lower,0)<=1.5 and lift(upper,1)>=0
+    lower_lift=(lower_edge(parts)-lower_edge(parts,'smile'))*mm
+    assert 1<=lower_lift<=1.5 and lift(upper,1)>=0
     for name in ('Iris','Dew','Spark'):
         for side in ('L','R'):
             assert 'smile' not in parts[name+'.'+side].shapes
@@ -169,7 +179,7 @@ def smile_metrics(skin):
     return dict(rest_corner_lift_mm=round(float(rest_rise.mean()),3),
                 width_change_percent=round(float(100*(width-1)),2),
                 corner_lift_mm=round(float(rise.mean()),3),
-                lower_lid_lift_mm=round(lift(lower,0),3),
+                lower_lid_lift_mm=round(lower_lift,3),
                 upper_lash_lift_mm=round(lift(upper,1),3),
                 fold_clearance_mm=round(clearance,3))
 

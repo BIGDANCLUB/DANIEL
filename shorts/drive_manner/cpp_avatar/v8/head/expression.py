@@ -152,6 +152,9 @@ def eyebrow(u,state,s):
     x=20+77*u
     y=208.46-8.89*sin(pi*u)**.86-1.6*u+dy
     w=3.35*(sin(pi*u)**.89)*(.71+.49*u)+.024
+    if SOFT:
+        y=204.77-4.79*sin(pi*u)**.94-1.95*u+dy
+        w=2.69*sin(pi*u)**.76*(1.01-.09*u)*(.99-.46*smooth((u-.68)/.32))+.025
     if state in CHEEKS:
         x-=1.2*(1.-u)
         w*=.9+.1*u

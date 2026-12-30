@@ -4,174 +4,199 @@
   "who": "kanamori",
   "text": "ラーメン屋、みっけ！右だ！",
   "file": "lines/01_kanamori.wav",
-  "sec": 0
+  "sec": 2.14,
+  "take": "takes/01_kanamori_np3.wav"
  },
  {
   "n": "02",
   "who": "minase",
   "text": "えっ、右からは入れないよ？",
   "file": "lines/02_minase.wav",
-  "sec": 0
+  "sec": 1.61,
+  "take": "takes/02_minase_np5.wav"
  },
  {
   "n": "03",
   "who": "kanamori",
   "text": "看板？知らねぇな！",
   "file": "lines/03_kanamori.wav",
-  "sec": 0
+  "sec": 2.13,
+  "take": "takes/03_kanamori_nf2.wav"
  },
  {
   "n": "04",
   "who": "kanamori",
   "text": "おい、早く途切れろよ！",
   "file": "lines/04_kanamori.wav",
-  "sec": 0
+  "sec": 2.29,
+  "take": "takes/04_kanamori_np6.wav"
  },
  {
   "n": "05",
   "who": "otoko",
   "text": "前、進んでくれよ！",
   "file": "lines/05_otoko.wav",
-  "sec": 0
+  "sec": 1.92,
+  "take": "takes/05_otoko_np0.wav"
  },
  {
   "n": "06",
   "who": "kanamori",
   "text": "今、曲がるとこだろ！",
   "file": "lines/06_kanamori.wav",
-  "sec": 0
+  "sec": 1.78,
+  "take": "takes/06_kanamori_nf5.wav"
  },
  {
   "n": "07",
   "who": "minase",
   "text": "うわぁ、後ろまでびっしり…。",
   "file": "lines/07_minase.wav",
-  "sec": 0
+  "sec": 2.09,
+  "take": "takes/07_minase_np0.wav"
  },
  {
   "n": "08",
   "who": "onna",
   "text": "バスも止まってるじゃない！",
   "file": "lines/08_onna.wav",
-  "sec": 0
+  "sec": 1.77,
+  "take": "takes/08_onna_nf0.wav"
  },
  {
   "n": "09",
   "who": "kanamori",
   "text": "誰か、ゆずれよ！",
   "file": "lines/09_kanamori.wav",
-  "sec": 0
+  "sec": 1.8,
+  "take": "takes/09_kanamori_np2.wav"
  },
  {
   "n": "10",
   "who": "taiko",
   "text": "はぁ？",
   "file": "lines/10_taiko.wav",
-  "sec": 0
+  "sec": 0.84,
+  "take": "takes/10_taiko_np4.wav"
  },
  {
   "n": "11",
   "who": "minase",
   "text": "そうだ、ぐるっと回ろう。",
   "file": "lines/11_minase.wav",
-  "sec": 0
+  "sec": 1.56,
+  "take": "takes/11_minase_np2.wav"
  },
  {
   "n": "12",
   "who": "kanamori",
   "text": "まだ来んのかよ！",
   "file": "lines/12_kanamori.wav",
-  "sec": 0
+  "sec": 1.45,
+  "take": "takes/12_kanamori_nf3.wav"
  },
  {
   "n": "13",
   "who": "otoko",
   "text": "左から入れば、すぐだろ！",
   "file": "lines/13_otoko.wav",
-  "sec": 0
+  "sec": 2.23,
+  "take": "takes/13_otoko_np2.wav"
  },
  {
   "n": "14",
   "who": "kanamori",
   "text": "遠回りなんか、できるか！",
   "file": "lines/14_kanamori.wav",
-  "sec": 0
+  "sec": 2.07,
+  "take": "takes/14_kanamori_np0.wav"
  },
  {
   "n": "15",
   "who": "minase",
   "text": "左からだと、すぐ入れた！",
   "file": "lines/15_minase.wav",
-  "sec": 0
+  "sec": 1.97,
+  "take": "takes/15_minase_np4.wav"
  },
  {
   "n": "16",
   "who": "kanamori",
   "text": "よし、途切れた！",
   "file": "lines/16_kanamori.wav",
-  "sec": 0
+  "sec": 1.56,
+  "take": "takes/16_kanamori_np3.wav"
  },
  {
   "n": "17",
   "who": "police",
   "text": "そこの黒い車、止まってください。",
   "file": "lines/17_police.wav",
-  "sec": 0
+  "sec": 2.09,
+  "take": "takes/17_police_np0.wav"
  },
  {
   "n": "18",
   "who": "police",
   "text": "ここは、車両横断禁止です。",
   "file": "lines/18_police.wav",
-  "sec": 0
+  "sec": 1.86,
+  "take": "takes/18_police_np0.wav"
  },
  {
   "n": "19",
   "who": "minase",
   "text": "ラーメン、おいしかったぁ。",
   "file": "lines/19_minase.wav",
-  "sec": 0
+  "sec": 1.96,
+  "take": "takes/19_minase_np1.wav"
  },
  {
   "n": "20",
   "who": "kanamori",
   "text": "ちょっと曲がっただけだろ！",
   "file": "lines/20_kanamori.wav",
-  "sec": 0
+  "sec": 1.81,
+  "take": "takes/20_kanamori_nf2.wav"
  },
  {
   "n": "21",
   "who": "police",
   "text": "後ろを、見てください。",
   "file": "lines/21_police.wav",
-  "sec": 0
+  "sec": 1.23,
+  "take": "takes/21_police_nf0.wav"
  },
  {
   "n": "22",
   "who": "kanamori",
   "text": "6千円！？ラーメン6杯分！？",
   "file": "lines/22_kanamori.wav",
-  "sec": 0
+  "sec": 2.79,
+  "take": "takes/22_kanamori_np4.wav"
  },
  {
   "n": "23",
   "who": "kanamori",
   "text": "やっと、ラーメンだ！",
   "file": "lines/23_kanamori.wav",
-  "sec": 0
+  "sec": 1.85,
+  "take": "takes/23_kanamori_np1.wav"
  },
  {
   "n": "24",
   "who": "clerk",
   "text": "ランチの営業、終了です。",
   "file": "lines/24_clerk.wav",
-  "sec": 0
+  "sec": 1.64,
+  "take": "takes/24_clerk_np4.wav"
  },
  {
   "n": "25",
   "who": "kanamori",
   "text": "マジかよ！",
   "file": "lines/25_kanamori.wav",
-  "sec": 0
+  "sec": 1.44,
+  "take": "takes/25_kanamori_np4.wav"
  }
 ]

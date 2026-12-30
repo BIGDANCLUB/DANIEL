@@ -4,188 +4,215 @@
   "who": "kanamori",
   "text": "駐車場代？払うわけねぇだろ！",
   "file": "lines/01_kanamori.wav",
-  "sec": 0
+  "sec": 2.67,
+  "take": "takes/01_kanamori_np5.wav"
  },
  {
   "n": "02",
   "who": "kanamori",
   "text": "金なんか払わずに、出てやる！",
   "file": "lines/02_kanamori.wav",
-  "sec": 0
+  "sec": 2.74,
+  "take": "takes/02_kanamori_np0.wav"
  },
  {
   "n": "03",
   "who": "kanamori",
   "text": "ははっ、ちょろいもんだ！",
   "file": "lines/03_kanamori.wav",
-  "sec": 0
+  "sec": 2.15,
+  "take": "takes/03_kanamori_np1.wav"
  },
  {
   "n": "04",
   "who": "kanamori",
   "text": "今日も、あの駐車場だな！",
   "file": "lines/04_kanamori.wav",
-  "sec": 0
+  "sec": 2.32,
+  "take": "takes/04_kanamori_np8.wav"
  },
  {
   "n": "05",
   "who": "kanamori",
   "text": "前の車、早く出ろよ！",
   "file": "lines/05_kanamori.wav",
-  "sec": 0
+  "sec": 2.11,
+  "take": "takes/05_kanamori_np4.wav"
  },
  {
   "n": "06",
   "who": "machine",
   "text": "ありがとうございました。",
   "file": "lines/06_machine.wav",
-  "sec": 0
+  "sec": 1.22,
+  "take": "takes/06_machine_np0.wav"
  },
  {
   "n": "07",
   "who": "kanamori",
   "text": "よし、今だ！",
   "file": "lines/07_kanamori.wav",
-  "sec": 0
+  "sec": 1.48,
+  "take": "takes/07_kanamori_nf3.wav"
  },
  {
   "n": "08",
   "who": "kanamori",
   "text": "うおっ！？",
   "file": "lines/08_kanamori.wav",
-  "sec": 0
+  "sec": 0.45,
+  "take": "takes/08_kanamori_np7.wav"
  },
  {
   "n": "09",
   "who": "machine",
   "text": "駐車券を、入れてください。",
   "file": "lines/09_machine.wav",
-  "sec": 0
+  "sec": 1.61,
+  "take": "takes/09_machine_np3.wav"
  },
  {
   "n": "10",
   "who": "kanamori",
   "text": "チッ、下がるか。",
   "file": "lines/10_kanamori.wav",
-  "sec": 0
+  "sec": 1.73,
+  "take": "takes/10_kanamori_np8.wav"
  },
  {
   "n": "11",
   "who": "otoko",
   "text": "おい、下がれないよ！",
   "file": "lines/11_otoko.wav",
-  "sec": 0
+  "sec": 1.33,
+  "take": "takes/11_otoko_np2.wav"
  },
  {
   "n": "12",
   "who": "kanamori",
   "text": "は？なんで並んでんだよ！",
   "file": "lines/12_kanamori.wav",
-  "sec": 0
+  "sec": 1.92,
+  "take": "takes/12_kanamori_nf2.wav"
  },
  {
   "n": "13",
   "who": "kanamori",
   "text": "券…どこだ、券！",
   "file": "lines/13_kanamori.wav",
-  "sec": 0
+  "sec": 1.22,
+  "take": "takes/13_kanamori_nf7.wav"
  },
  {
   "n": "14",
   "who": "onna",
   "text": "まだですか！？",
   "file": "lines/14_onna.wav",
-  "sec": 0
+  "sec": 0.9,
+  "take": "takes/14_onna_np2.wav"
  },
  {
   "n": "15",
   "who": "otoko",
   "text": "お金を払えば、開きますよ？",
   "file": "lines/15_otoko.wav",
-  "sec": 0
+  "sec": 1.79,
+  "take": "takes/15_otoko_nf2.wav"
  },
  {
   "n": "16",
   "who": "kanamori",
   "text": "機械が壊れてんだよ！",
   "file": "lines/16_kanamori.wav",
-  "sec": 0
+  "sec": 1.97,
+  "take": "takes/16_kanamori_nf4.wav"
  },
  {
   "n": "17",
   "who": "machine",
   "text": "係員を、お呼びします。",
   "file": "lines/17_machine.wav",
-  "sec": 0
+  "sec": 1.5,
+  "take": "takes/17_machine_np0.wav"
  },
  {
   "n": "18",
   "who": "kanamori",
   "text": "呼ぶな、呼ぶな！",
   "file": "lines/18_kanamori.wav",
-  "sec": 0
+  "sec": 1.2,
+  "take": "takes/18_kanamori_nf2.wav"
  },
  {
   "n": "19",
   "who": "staff",
   "text": "先週も、払ってませんよね。",
   "file": "lines/19_staff.wav",
-  "sec": 0
+  "sec": 1.97,
+  "take": "takes/19_staff_np4.wav"
  },
  {
   "n": "20",
   "who": "kanamori",
   "text": "ひ、人違いだろ！",
   "file": "lines/20_kanamori.wav",
-  "sec": 0
+  "sec": 1.56,
+  "take": "takes/20_kanamori_np0.wav"
  },
  {
   "n": "21",
   "who": "staff",
   "text": "お顔も、映ってますよ。",
   "file": "lines/21_staff.wav",
-  "sec": 0
+  "sec": 1.53,
+  "take": "takes/21_staff_np2.wav"
  },
  {
   "n": "22",
   "who": "kanamori",
   "text": "げっ…！",
   "file": "lines/22_kanamori.wav",
-  "sec": 0
+  "sec": 0.45,
+  "take": "takes/22_kanamori_np7.wav"
  },
  {
   "n": "23",
   "who": "staff",
   "text": "2回分、まとめてお願いします。",
   "file": "lines/23_staff.wav",
-  "sec": 0
+  "sec": 2.03,
+  "take": "takes/23_staff_np0.wav"
  },
  {
   "n": "24",
   "who": "kanamori",
   "text": "え、2万円！？",
   "file": "lines/24_kanamori.wav",
-  "sec": 0
+  "sec": 1.2,
+  "take": "takes/24_kanamori_nf1.wav"
  },
  {
   "n": "25",
   "who": "kanamori",
   "text": "毎回、払っときゃよかった…！",
   "file": "lines/25_kanamori.wav",
-  "sec": 0
+  "sec": 1.96,
+  "take": "takes/25_kanamori_np6.wav"
  },
  {
   "n": "26",
   "who": "machine",
   "text": "またのご利用を、お待ちしております。",
   "file": "lines/26_machine.wav",
-  "sec": 0
+  "sec": 2.05,
+  "take": "takes/26_machine_nf2.wav"
  },
  {
   "n": "27",
   "who": "kanamori",
   "text": "二度と来るか！",
   "file": "lines/27_kanamori.wav",
-  "sec": 0
+  "sec": 1.37,
+  "take": "takes/27_kanamori_np6.wav"
  }
 ]

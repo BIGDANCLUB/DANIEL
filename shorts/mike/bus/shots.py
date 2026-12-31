@@ -484,7 +484,8 @@ def belted(n):
                     9,
                 )
         else:
-            if n == "hero" or (n == "brace" and not grab):
+            leave = smooth(grab, 0.0, 0.55) if n == "brace" else n != "hero"
+            if leave < 1:
                 contact(
                     r,
                     "Right",
@@ -499,7 +500,8 @@ def belted(n):
                     if n == "hero":
                         v = [(0.49, -0.04, 0.62), (0.79, 0.58, 0.07), (0.49, 0.82, -0.35)][j - 1]
                     point(r, "RightHandThumb" + str(j), v)
-            else:
+                held = capture(r)
+            if leave > 0:
                 # The index fingertip is the constraint. Uncurl only this digit.
                 reach_button = press if n != "brace" else grab
                 p = loc((0.418, -0.532, 0.71), (0.446, -0.459, 0.673), reach_button)
@@ -528,6 +530,9 @@ def belted(n):
                     ((0.57, -0.22, -0.71), (0.22, 0.13, -0.84), (0.04, 0.54, -0.49)), 1
                 ):
                     point(r, "RightHandThumb" + str(j), v)
+                if leave < 1:
+                    # Let go of the webbing gradually instead of changing grips in one frame.
+                    blend(r, held, capture(r), leave)
             rail = loc((rail_x, -0.553, 1.046), (0.938, -0.394, 1.228), grab)
             rail += V(
                 (
@@ -752,8 +757,12 @@ def aisle(n):
                 (-0.49, -0.266, 1.142),
                 o.matrix_world.to_quaternion() @ V((-0.92, -0.22, 0.21)),
                 o.matrix_world.to_quaternion() @ V((0, -1, 0)),
-                61,
+                24,
             )
+            # Hold the case from behind. No finger may pass through the glass.
+            back = transform(r).to_quaternion().inverted() @ o.matrix_world.to_quaternion()
+            for j in range(1, 4):
+                point(r, "RightHandThumb" + str(j), back @ V((0.75, 0.45, 0.45)))
             contact(
                 r,
                 "Left",
@@ -843,7 +852,7 @@ def aisle(n):
                 )
         if n == "fumes":
             rise = smooth(t, when(5, "stands"), when(5, "windows"))
-            up = smooth(t, when(5, "reach"), when(5, "overhead"))
+            up = smooth(t, when(5, "reach") - 0.21, when(5, "overhead") + 0.18)
             cough = smooth(t, when(5, "smoke"), when(5, "breaths"))
             d = smooth(t, when(5, "breaths"), when(5, "he never"))
             r.location = (
@@ -865,13 +874,19 @@ def aisle(n):
                 rim = V((-1.149 + i * 0.313, -2.061, 2.425))
                 action = smooth(up, 0.03, 0.99)
                 q = knee.lerp(rim, action)
-                mouth = joint(r, "Head") + V((-0.046, -0.196, -0.066))
+                # The arms open sideways on the way up, clear of the chest and face.
+                q += V((0.27 * i, -0.13, 0)) * sin(pi * action)
+                mouth = joint(r, "Head") + V((-0.046, -0.196, -0.048))
                 guard = mouth if i < 0 else joint(r, "Spine2") + V((0.091, -0.161, 0.053))
                 q = q.lerp(guard, cough)
                 if i < 0:
                     q += V((-0.228, -0.072, -0.315)) * sin(pi * cough)
+                else:
+                    # Swing this hand down beside the face, so the elbow never points at the lens.
+                    q += V((0.31, -0.13, -0.06)) * sin(pi * cough)
                 q = q.lerp(V((-1.123 + i * 0.317, -2.499, 0.168)), smooth(d, 0.1, 0.97))
                 elbow = joint(r, s + "Arm") + V((0.32 * i, -0.224, -0.286))
+                elbow += V((0.3 * i, 0.2, -0.12)) * smooth(cough, 0.0, 0.22) * (1 - d)
                 toward = V((-0.19 * i, -0.66, -1)).lerp(V((0.16 * i, -1, 0.195)), action)
                 toward = toward.lerp(V((-0.76 * i, 0.09, 0.571)), cough * (1 - d))
                 normal = V((0, 1, -0.25)).lerp(V((0, 0, 1)), action)

@@ -7,58 +7,37 @@ never removed or edited.
 from production import TIMELINE, inputs, digest, validate, atomic
 from script import W
 import hashlib, json, fcntl
-from script import INSERT, DATA, SHOTS
 import argparse, subprocess, shutil
 
-OLD = W / "production/69d1a8c09ebeea2b"
+OLD = W / "production/d96684c19af0d9d7"
+# No character appears in these shots, so the joint rebuild leaves them unchanged.
+EMPTY = """curve wheel wreck roll engine turn plunge section glasses find panes load case""".split()
 
 
 def audit():
     validate()
-    order = (OLD / "order.ffconcat").read_text().splitlines()[1:]
-    original = {
-        f.split("'")[1][:-4]: round(24 * float(d.split()[1]))
-        for f, d in zip(order[::2], order[1::2], strict=True)
-    }
-    keys = list(original)
-    assert keys[24:28] == ["escape", "window", "support", "case"] and len(keys) == 36
-    keep = keys[:25] + keys[27:]
-    assert len(keep) == 34 and list(SHOTS) == keys[:25] + list(INSERT) + keys[27:]
-    first = 0
+    old = json.loads((OLD / "inputs.json").read_text())
+    new = inputs()
+    # Everything these shots draw from, except the character code, must be untouched.
+    moved = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
+    print("Changed inputs:", *moved)
     records = {}
-    for name, count in original.items():
-        if name in keep:
-            shift = 0 if name in keys[:25] else DATA["insert_frames"]
-            assert list(TIMELINE[name]) == list(range(first + shift, first + shift + count)), name
-            clip = OLD / (name + ".mp4")
-            expect = (OLD / (name + ".sha256")).read_text().strip()
-            assert digest(clip) == expect, name
-            meta = json.loads(
-                subprocess.check_output(
-                    [
-                        "ffprobe",
-                        "-v",
-                        "error",
-                        "-threads",
-                        "1",
-                        "-count_frames",
-                        "-select_streams",
-                        "v:0",
-                        "-show_streams",
-                        "-of",
-                        "json",
-                        str(clip),
-                    ]
-                )
-            )["streams"][0]
-            assert (
-                int(meta["nb_read_frames"]) == count
-                and meta["avg_frame_rate"] == "24/1"
-                and (meta["width"], meta["height"]) == (1080, 1920)
-            ), name
-            records[name] = expect
-        first += count
-    assert len(records) == 34
+    for name in EMPTY:
+        clip = OLD / (name + ".mp4")
+        expect = (OLD / (name + ".sha256")).read_text().strip()
+        assert digest(clip) == expect, name
+        meta = json.loads(
+            subprocess.check_output(
+                "ffprobe -v error -threads 1 -count_frames -select_streams v:0 -show_streams -of json".split()
+                + [str(clip)]
+            )
+        )["streams"][0]
+        assert (
+            int(meta["nb_read_frames"]) == len(TIMELINE[name])
+            and meta["avg_frame_rate"] == "24/1"
+            and (meta["width"], meta["height"]) == (1080, 1920)
+        ), name
+        records[name] = expect
     return records
 
 

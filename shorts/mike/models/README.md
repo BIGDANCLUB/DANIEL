@@ -29,7 +29,7 @@ bpy.context.view_layer.update()
 
 ### 骨と姿勢
 
-全員に 54 本。左右は `Left` または `Right` を先頭に付ける。
+全員 80 本。従来の操作用 54 本に自動追従する補助骨を左右 13 本ずつ加えた。左右は `Left` または `Right` を先頭に付ける。
 
 |部位|名前|
 |---|---|
@@ -38,12 +38,37 @@ bpy.context.view_layer.update()
 |腕|Shoulder、Arm、ForeArm、Hand|
 |手指|HandThumb、HandIndex、HandMiddle、HandRing、HandPinky の末尾に 1〜3。例は LeftHandIndex2|
 |脚|UpLeg、Leg、Foot、ToeBase|
+|ひねりの分配|ArmTwist1〜2、ForeArmTwist1〜3、UpLegTwist1〜2|
+|曲げの中間姿勢|ArmHinge、ForeArmHinge、HandHinge、LegHinge|
+|肩の連動|Clavicle、Scapula|
 
 `pose(rig, action)` は初期位置と回転をリセットする。シーンでの配置、接地、視線、キーフレームは姿勢を付けた後に設定する。引数は `stand`、`walk`、`run`、`sit`、`squat`、`crawl`、`hang`、`pushup`、`hug`。初期姿勢に戻すには `rest`。各ポーズは静止状態で、歩きなどの一周期は収録していない。`hang` は Mike の肩まわりの補正キー `Overhead` を有効にする。手動で上げ下げする場合はこのキーも補間する。
 
 `rotate(rig, "Head", xyz_rotation(x=3, z=12))` の角度は度。親の姿勢から、アーマチュアの静止時の座標軸を基準に回す。指は `pose.py` の `curl(rig, "Left", 30)` でまとめて曲げられる。左右の手首を相手に合わせる 2 人用の抱擁には `embrace(m, e)` を使う。腕の届く範囲で手首の目標、ひじを向ける点、指の方向、手のひらの法線を `reach` に渡している。実際の床へ合わせる例は `scene.py` の `hug` にある。
 
-Mike の上腕の補正は `Skin` の末尾に追加した `Flex.Left` と `Flex.Right`。左右の `ForeArm` の親に対する回転に応じてドライバーが動かす。前腕のひねりも回転量に含む。上腕だけでなく、シャツ本体 `Henley` と袖口の縁取りも連動する。手動でキーフレームを打つ必要はない。
+補助骨にはキーフレーム不要。骨のローカル Y 軸回りのひねりを取り出し、前腕はひじ側から 0、33、68%、手首側で 100% と連続的に配分する。上腕は 20、61%、ももは 24、66% の中継点を通す。曲げはクォータニオンの x²＋z² で判定する。`Flex.Left` と `Flex.Right` は前腕をひねるだけでは動かない。肩の補正は横、前、上、胸の前の 4 方向を自動で混ぜる。従来の `Overhead` は追加の演出用に残した。
+
+### 手の型と接触位置
+
+```python
+from pose import aim_arm, hand_pose, target_hand, target_foot, limit_joints
+
+pose(m, "rest")
+aim_arm(m, "Left", (0, 0, 1))
+hand_pose(m, "Left", "push")
+gap = target_hand(m, "Right", (-0.43, -0.47, 1.23),
+                  hint=(-0.62, 0.02, 1.09), fingers=(0, -1, 0),
+                  normal=(0, 0, -1), move=False)
+hand_pose(m, "Right", "grip", amount=0.8)
+foot_gap = target_foot(m, "Left", (0.14, -0.27, 0.26), move=False)
+errors = limit_joints(m, apply=False, warn=False)
+bpy.context.view_layer.update()
+```
+
+- `hand_pose` の型は `relax`（小指ほど深く曲げる）、`grip`（つかむ）、`push`（平らに押す）、`fist`（握る）、`point`（指す）、`hug`（背に沿わせる）。`amount` は開いた状態の 0 から指定の型の 1 まで。
+- `aim_arm` はアーマチュア座標の方向と任意の `twist`（度）で肩と上腕を動かす。`target_hand` は手首、`target_foot` は足首をワールド座標の目標点へ合わせ、残った距離を m で返す。`hint` はひじ・ひざを向ける点。`fingers` と `normal` は指先方向と手のひらの法線、足の `orientation` は静止時からの回転を表すクォータニオン。すべてワールド座標で渡す。
+- 既定の `move=True` では目標が遠いと肩を寄せ、必要に応じて人物全体を動かす。他の接点がずれる場合があるため、接地後や 2 点目の位置合わせには `move=False` を使い、残差を確認する。既存の `reach` もこの処理と `hug` の型を使う。
+- `pose` と上記の位置合わせでは `pose.py` の `LIMITS` を使い、超過を警告して角度を制限する。旧ポーズでも警告が出る場合がある。静止時に対する親子間の曲げと軸回りのひねりを別々に測り、手首の曲げ上限は方向で変える。手動編集や `rotate`、`absolute`、`point` で作った姿勢には最後に `limit_joints(rig, apply=True, warn=True, names=None)` を呼ぶ。返り値は適用前の超過一覧で、骨名、回転の種類、角度、上限を含む。`names` で対象骨を指定できる。
 
 シャツは肩と袖を一続きにした。首に沿う約2 cm のリブと前立ての上ボタンは開いた状態で固定している。ワッフル織り、ラグランの縫い目、ジーンズの色落ちは衣装の座標に固定されている。今回の更新で既存の骨・部品・キーの名前は維持したが、シャツの頂点配列は変わっている。すでにアペンドしたモデルは保存済みの複製なので、新しい衣装や表情を使うには更新版のコレクションを読み込む。
 
@@ -109,3 +134,22 @@ bash shorts/mike/models/rebuild.sh
 - 既存データと照合する場合は、変更前にこのディレクトリで `python contract.py record` を実行し、作り直した後で `python contract.py` を実行する。既存の関数の引数、骨、部品とキーの名前を照合する。
 - `python scene.py bench` は軽量髪と3サンプルで2人の抱擁を計測する。`python scene.py draft` は同じ構図で1サンプル、カーブとメッシュの追加分割なし、直接照明のみの下書き用。どちらも 720×1280。顔と手を確認するときは `python scene.py final` を使う。
 - `python scene.py draft sequence` は下書き1枚の後でカメラを0.5度ずつ回した2枚を追加し、Cycles のシーンデータを再利用する連続撮影を計測する。
+
+### 関節の再生成と検査
+
+`build.py` は保存前に `articulation.upgrade` を適用する。保存済みの旧版から同じ改修だけを再現するときは、次の手順で `_work/mike/joints/old_models/` を読み、`_work/mike/models/` を置き換える。新しい素材は不要。計測と画像は [関節の検査報告](../../../_work/mike/joints/REPORT.md) と同じディレクトリに出力する。
+
+```sh
+cd shorts/mike/models
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+python articulation.py
+python contract.py
+python validate.py
+python joint_tests.py
+python joint_samples.py
+python joint_motion.py
+python joint_audit.py
+python joint_review.py pair stage1_mike stage2_npc stage2_emily coat seated support
+```
+
+照合には改修前の `tmp/contract.json`、軽量動画には `rebuild.sh` で作る `tmp/raster.so` を使う。比較用の `pose_*.json` は旧版のモデルと姿勢関数がある時点で `capture_poses.py` により採取した。旧骨の回転やカメラは固定したまま左右を描き、`times.tsv` に秒数を追記する。列は映像内の時刻、旧版なら 1・新版なら 0、描画秒数の順。比較用の一時画像は組み上げ後に削除できる。

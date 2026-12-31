@@ -28,7 +28,7 @@ if __name__=='__main__':
         assert all(signature()[k]==v for k,v in s.items())
         for n in sys.argv[1:] or HEIGHT:
             o=model(OUT,n)
-            assert d[n]['rig']==o['rig'] and d[n]['bones']==o['bones']
+            assert d[n]['rig']==o['rig'] and d[n]['bones']==[b for b in o['bones'] if b in d[n]['bones']]
             for k,v in d[n]['parts'].items():
                 assert k in o['parts'] and o['parts'][k][:len(v)]==v,(n,k,v,o['parts'].get(k))
             print(n,len(d[n]['parts']),'parts verified')

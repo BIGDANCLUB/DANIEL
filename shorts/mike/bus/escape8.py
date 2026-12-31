@@ -8,6 +8,7 @@ Z = 2.49
 H = 1.81
 SEAT = 0.913
 OPEN = rad(67)
+LIFT = 17
 
 
 def environment(exterior=False):
@@ -219,12 +220,48 @@ def openpose(t, pivot, bar, latch):
     return release, force, strain, tremble, angle
 
 
+def tuck_sleeves(r, depth=0.013):
+    """Draw the skin in under a sleeve. Overhead, the deltoid otherwise breaks through the knit."""
+    from mathutils.bvhtree import BVHTree
+
+    skin, shirt = part(r, "Skin"), part(r, "Henley")
+    tree = BVHTree.FromPolygons(
+        [v.co for v in shirt.data.vertices], [tuple(f.vertices) for f in shirt.data.polygons]
+    )
+    group = skin.vertex_groups.new(name="Under sleeve")
+    for s, i in sides:
+        arm, fore = [r.data.bones[s + k].head_local for k in ("Arm", "ForeArm")]
+        u = (fore - arm).normalized()
+        def near(v):
+            d = v.co - arm
+            return -0.09 < d.dot(u) < 0.26 and (d - u * d.dot(u)).length < 0.13
+
+        # The hem is the furthest point of the sleeve along the upper arm.
+        hem = max((v.co - arm).dot(u) for v in shirt.data.vertices if near(v))
+        for v in skin.data.vertices:
+            if not near(v):
+                continue
+            hit = tree.find_nearest(v.co, 0.045)
+            if hit[0] is None:
+                continue
+            w = smooth(hem - (v.co - arm).dot(u), 0.012, 0.045)
+            if w > 0.01:
+                group.add([v.index], w, "REPLACE")
+    mod = skin.modifiers.new("Under sleeve", "DISPLACE")
+    mod.vertex_group = group.name
+    mod.mid_level = 0
+    mod.strength = -depth
+    while skin.modifiers.find(mod.name) > skin.modifiers.find("Finish"):
+        skin.modifiers.move(skin.modifiers.find(mod.name), skin.modifiers.find(mod.name) - 1)
+
+
 def push_pair(n):
     window = environment()
     ceiling = cover()
     pane, bar, latch = window
     m, a = cast("mike", True), cast("npc_a")
     b = cast("npc_b") if n == "boost" else None
+    tuck_sleeves(m)
     if n in ("signal", "thrust", "boost", "grips"):
         lamp(
             (0.05, 0.136, 1.881),
@@ -259,6 +296,8 @@ def push_pair(n):
                 + 0.282 * v
                 + 0.139 * sin(pi * v)
                 + 0.016 * jitter
+                # Hang a little lower while the bar comes down: a pull, not a folded arm.
+                - 0.15 * rise * (1 - smooth(t, when(15, "hands") - 0.1, when(15, "frame")))
             )
             y = 1.082 + 0.207 * v + 0.451 * (1 - rise)
             if b and r == a:
@@ -298,6 +337,10 @@ def push_pair(n):
             if r == a and n == "thrust":
                 a["Exertion"] = (0.52 + 0.48 * strain) * (1 - v)
             for s, i in sides:
+                # The collarbone rises with an overhead arm. Without it the sleeve fans out.
+                if n != "signal":
+                    up = smooth(t, when(15, "bar") - 0.31, when(15, "flat"))
+                    rotate(r, s + "Shoulder", xyz(0, -i * LIFT * up, 0))
                 lead = i == side
                 f = smooth(
                     t,
@@ -316,7 +359,7 @@ def push_pair(n):
                     pole=(0.22 * i, -1, 0),
                 )
                 # Hands travel with the free rail, sliding towards the hinge once it rises.
-                along = 0.95 - 0.501 * v**0.72
+                along = 0.95 - (0.45 if r == m else 0.48) * v**0.72
                 # The contact helper places the metacarpals 24 mm from the target.
                 # Allow for the additional thickness of the extended fingers and thumb.
                 local = V((x + 0.175 * i, -along, -0.0665 if r == m else -0.0642))
@@ -335,15 +378,17 @@ def push_pair(n):
                     high = smooth(
                         t, when(15, "two") + (0.04 if lead else 0.43), when(15, "pull") - 0.04
                     )
+                    # Relaxed at the sides, then forearms forward for balance on the step.
+                    # The elbows hang below the shoulders throughout.
                     low = V(
                         (
-                            x + i * (0.314 + 0.061 * nod),
-                            1.248 - 0.102 * nod,
-                            1.271 + 0.045 * sin(4 * t + i) + 0.045 * nod * lead,
+                            x + i * (0.3 + 0.02 * nod - 0.02 * rise),
+                            y - 0.13 - 0.05 * nod * lead - 0.15 * rise,
+                            z - 0.02 + 0.012 * sin(4 * t + i) + 0.05 * nod * lead + 0.13 * rise,
                         )
                     )
+                    high *= 0.12
                     target = loc(low, target, high)
-                    target.y -= 0.128 * sin(pi * high)
                     direction = loc((0.11 * i, -0.46, -0.98), direction, high)
                     normal = loc((-i, -0.09, 0.1), normal, high)
                 if r == m and i == 1:
@@ -351,13 +396,20 @@ def push_pair(n):
                     grip = pane.location + bar.location + turn @ V((-0.174, -0.143, -0.068))
                     grab = smooth(t, when(15, "seats") - 0.26, when(15, "release") - 0.06)
                     letgo = smooth(t, when(15, "hands") - 0.12, when(15, "flat") + 0.15)
-                    f = grab * (1 - letgo)
+                    f = grab * (1 - letgo) * (n != "signal")
                     target = loc(target, grip + V((0, -0.011, -0.004)), f)
                     target.z -= 0.121 * sin(pi * letgo)
-                    direction = loc(direction, (0, -0.85, 0.51), f)
-                    hand(r, s, target, (x + 0.49, 0.76, 1.82), direction, normal, 4 + 44 * f)
+                    # Overhand on the bar: fingers go up and over, the knuckles face Mike.
+                    direction = loc(direction, (0.05, -0.4, 0.92), f)
+                    normal = loc(normal, (0, -0.92, -0.4), f)
+                    at = (x + 0.49 + 0.58 * v, 0.76 + 0.43 * v, 1.82 + 0.53 * v) if n != "signal" else (x + 0.5, y + 0.33, z + 0.08)
+                    hand(r, s, target, at, direction, normal, 4 + 44 * f if n != "signal" else 24)
                 else:
-                    hand(r, s, target, (x + i * 0.47, 0.796, 1.85 + 0.53 * v), direction, normal)
+                    if n == "signal":
+                        elbow = (x + i * 0.5, y + 0.33, z + 0.08)
+                    else:
+                        elbow = (x + i * (0.47 + 0.6 * v), 0.796 + 0.4 * v, 1.85 + 0.5 * v)
+                    hand(r, s, target, elbow, direction, normal, 24 if n == "signal" else 3)
                 flat = land * (1 - f if r == m and i == 1 else 1)
                 if flat > 0:
                     # Uncurl the sculpted rest pose as pressure transfers to the heel of the hand.
@@ -723,26 +775,37 @@ def descent():
             foot.y = mix(foot.y, 2.5648, fold)
             markers[1 if i == 1 else 2].location = foot + V((-0.027, -0.086, -0.05))
             ankle(b, s, foot, 24 * (1 - fold), pole=(i * 0.121, -1, 0.61))
-            release = smooth(u, 0.518 + 0.074 * i, 0.82)
+            # Let go as the shoulders pass the sill. The elbows stay below the hands and
+            # the forearms swing down in front, towards the person helping.
+            release = smooth(u, 0.432 + 0.014 * i, 0.672 + 0.014 * i)
             goal = hip + side * (0.26 * i) - f * 0.033
             goal.z = 2.575
             goal.y = min(2.448, goal.y)
-            goal = loc(goal, hip + side * (0.256 * i) + f * 0.24 + V((0, 0, 0.127)), release)
+            rest = hip + side * (0.31 * i) + f * 0.2 + V((0, 0, 0.12))
+            goal = loc(goal, rest, release)
+            goal += side * (0.1 * i * sin(pi * release)) + f * (0.09 * sin(pi * release))
+            drop = smooth(u, 0.4, 0.56)
             hand(
-                b, s, goal, hip + side * 0.379 * i + f * 0.149 + V((0, 0, 0.188)), f, (0, 0, -1), 14
+                b,
+                s,
+                goal,
+                hip + side * (0.62 - 0.1 * drop) * i + f * (0.12 - 0.2 * drop) + V((0, 0, 0.56 - 0.5 * drop)),
+                loc(f, f * 0.7 + V((0, 0, -0.6)) + side * 0.2 * i, smooth(release, 0.1, 0.7)),
+                loc((0, 0, -1), V((0, 0, -0.6)) - side * 0.8 * i, smooth(release, 0.1, 0.7)),
+                16,
             )
         root(woman, 1.941 - 0.076 * down, 2.995, 0.881 - 0.076 * settle, -51, 10)
         absolute(woman, "Head", xyz(-41 + 38 * down, 0, -4))
         face(woman, t, down=-9)
         for s, i in sides:
             ankle(woman, s, (1.855 + 0.123 * i, 2.986 - 0.14 * i, 0.077))
-            goal = (1.464 + 0.166 * i, 2.716 + 0.023 * (1 - down), 1.664 - 0.372 * down + 0.093 * i)
+            goal = (1.464 + 0.166 * i, 2.716 + 0.023 * (1 - down), 1.664 - 0.58 * down + 0.06 * i)
             hand(
                 woman,
                 s,
                 goal,
-                (1.74 + 0.178 * i, 2.91, 1.329),
-                (-0.354, -0.61, 0.751),
+                (1.79 + 0.2 * i, 2.93, 1.329 - 0.4 * down),
+                (-0.354 - 0.3 * down, -0.61 - 0.2 * down, 0.751 - 0.6 * down),
                 (-0.7, -1, -0.2),
                 18,
             )
@@ -775,23 +838,23 @@ def lend():
 
     def step(t, u, n):
         pull = smooth(u, 0.278, 0.88)
-        root(woman, -2.922 - 0.172 * pull, 0.424, 0.846 + 0.025 * pull, 61, 12 - 16 * pull)
+        root(woman, -3.05 - 0.172 * pull, 0.424, 0.846 + 0.025 * pull, 61, 12 - 16 * pull)
         absolute(woman, "Head", xyz(11 + 6 * pull, -3, -13))
         face(woman, t, down=8)
         for s, i in sides:
-            ankle(woman, s, (-2.983 + 0.185 * i, 0.462 + 0.089 * i, 0.078))
+            ankle(woman, s, (-3.111 + 0.185 * i, 0.462 + 0.089 * i, 0.078))
         hand(
             woman,
             "Left",
-            (-2.832 - 0.083 * pull, 0.449, 1.738),
-            (-2.803, 0.756, 1.32),
+            (-2.96 - 0.083 * pull, 0.449, 1.738),
+            (-2.931, 0.756, 1.32),
             (1, 0, 0.03),
             (0, 0, 1),
             4,
         )
         root(
             a,
-            -1.903 - 0.821 * pull,
+            -1.903 - 0.36 * pull,
             -0.159 - 0.049 * pull,
             1.046 - 0.132 * pull,
             -90,
@@ -802,19 +865,17 @@ def lend():
         face(a, t, look=-12)
         for s, i in sides:
             # Trail the heels behind the pelvis while crossing the sill.
-            # Plant the near foot first, keeping the other knee on the edge.
-            lead = i > 0
-            plant = smooth(u, 0.50 if lead else 0.692, 0.919 if lead else 1.19)
-            down = smooth(plant, 0.67, 1)
+            # He is still being drawn out at the cut: the toes push along behind him.
+            slide = 0.31 * smooth(u, 0.33 if i > 0 else 0.55, 0.72 if i > 0 else 0.97)
             ankle(
                 a,
                 s,
                 (
-                    -1.514 - 1.143 * smooth(plant, 0.05, 0.82),
+                    -1.514 - slide,
                     -0.172 - 0.163 * i,
-                    mix(0.971, a.data.bones[s + "Foot"].head_local.z, down),
+                    0.971,
                 ),
-                47 * (1 - down),
+                47,
                 pole=(0.29 * i, -1, -0.12),
             )
         hand(
@@ -827,12 +888,12 @@ def lend():
             15,
         )
         join = smooth(u, 0.015, 0.32)
-        grip = V((-2.584 - 0.701 * pull, 0.079 - 0.024 * pull, 1.013 + 0.044 * pull))
+        grip = V((-2.728 - 0.35 * pull, 0.079 - 0.024 * pull, 1.0 + 0.03 * pull))
         hand(
             woman,
             "Right",
             grip + V((-0.118 * (1 - join), 0.017, 0.018)),
-            (-3.076, 0.099, 1.022),
+            (-3.204, 0.099, 1.022),
             (1, -0.34, 0.21),
             (0, -0.54, -1),
             35,
@@ -841,7 +902,7 @@ def lend():
             a,
             "Right",
             grip + V((0.161 * (1 - join), -0.015, -0.017)),
-            (-2.287 - 0.48 * pull, 0.015, 0.772),
+            (-2.36 - 0.33 * pull, 0.12, 0.74),
             (-1, 0.31, 0.08),
             (0, 0.52, 1),
             32,

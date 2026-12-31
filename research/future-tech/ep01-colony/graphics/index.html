@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>円筒の街</title>
+<style>body{margin:0;background:#000}canvas{display:block;width:100%;height:auto}</style>
+<canvas></canvas>
+<script type="module">
+const fail = e => window.__error = String(e?.stack || e)
+window.onerror = fail
+window.onunhandledrejection = e => fail(e.reason)
+import('./src/main.js').then(async ({setup})=>{
+  const draw=setup()
+  window.renderAt = async t => {
+    try { draw(t) } catch(e) { fail(e); throw e }
+  }
+  await window.renderAt(0)
+  window.__ready = !window.__error
+}).catch(fail)
+</script></html>

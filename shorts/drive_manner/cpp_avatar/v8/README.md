@@ -44,3 +44,5 @@ look.mjs の `silk`：①前髪の毛先が、まゆと肌がすけて見える�
 - 細い毛の版（ユーザー「細かい毛の描きわけも先ほど添付のが良い気がする」・2026-12-31。確認待ち）：bezier.py の split()＝大きな束を約6mmの細い束に分け、毛先を少し曲げる。STRAY＝おくれ毛10本。全部で84本。look.mjs の silk で、束のさかいに濃い線。out/minase_v8y.vrm（`--bezier` で作る）。見くらべ：review/fine_bangs.jpg。太い束の版は minase_v8z.vrm。
 - **左へ流す前髪**（ユーザー「前髪は向かって左側に流して」・2026-12-31。確認待ち）：bezier.py の LOCKS（分け目は画面の右寄り x=+24mm 前後。左へ大きな弧）。前の形は EVEN に残した。out/minase_v8x.vrm。見くらべ：review/swept_bangs.jpg
 - **まん中だけ少し左へ**（ユーザー「こんなにガッツリ左に流さなくて良い」・2026-12-31。確認待ち）：bezier.py の lean()。左右の束は EVEN のまま、まん中の束の毛先を最大11mm、画面の左へ。out/minase_v8w.vrm。大きく流す形は SWEPT に残した（使わない）。見くらべ：review/lean_bangs.jpg
+## ★ 決定（ユーザー「前髪も声も決定」・2026-12-31）
+今の前髪（ベジェの細い毛・すける毛先・まん中だけ少し左）で決定。out/minase_v8.vrm ＝ minase_v8_approved.vrm（sha256 250d4d7ae1e5b394…）。look.mjs の silk は初期値 true。**22話から使う**。19話までの髪は out/minase_v8_ep19.vrm と `silk: false`。作り方：`cd merge && python3 assemble.py ../../out/minase_v8.vrm ../head/head_b.glb --bezier`

@@ -175,7 +175,7 @@ let ROOM; function room() {
   x.filter = 'blur(5px)'; for (const [k, X, Y, w, h] of [['#fffaf0', 70, 40, 90, 60], ['#ffffff', 250, 60, 26, 70], ['#eef3ff', 380, 50, 70, 50], ['#fff', 470, 30, 30, 90]]) { x.fillStyle = k; x.fillRect(X, Y, w, h); x.fillRect(X, Y, w, h) }
   ROOM = new T.CanvasTexture(c); ROOM.mapping = T.EquirectangularReflectionMapping; ROOM.colorSpace = T.SRGBColorSpace; return ROOM
 }
-export function applyLook(root, { outline = true, silk = globalThis.MINASE_SILK ?? false } = {}) {
+export function applyLook(root, { outline = true, silk = globalThis.MINASE_SILK ?? true } = {}) {
   const env = room(), light = LIGHT()
   const L = []; root.traverse((o) => { if (o.isMesh && !o.userData.line) L.push(o) }); const seen = new Map(), miss = new Set()
   for (const o of L) {

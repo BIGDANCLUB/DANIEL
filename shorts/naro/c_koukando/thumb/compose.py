@@ -1,6 +1,6 @@
 """素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D1〜D3・E1・E2。後ろに案の名前を書くとそれだけ作る）
 
-書体は M PLUS 1p Black（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
+書体は M PLUS 1p の Black・Bold（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
 """
 import sys
 from pathlib import Path
@@ -349,15 +349,25 @@ FIRE = [(0, (255, 255, 60)), (0.4, (255, 232, 0)), (1, (255, 96, 0))]
 SNOW = [(0, (255, 255, 255)), (1, (244, 244, 255))]
 
 
-def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5)):
+def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5), face_font=None, body=0.012, track=0, fx=False):
     """参考の文字の作り。下から、ネオンの光 → 右下へずらした赤い影 → 濃いふち → 立体の側面 → 白い細線 → 文字。"""
-    f = ImageFont.truetype(str(FONT.with_name("MPLUS1p-Black-latin.ttf") if text.isascii() else FONT), size)
+    name = face_font or ("MPLUS1p-Black-latin.ttf" if text.isascii() else FONT.name)
+    f = ImageFont.truetype(str(FONT.with_name(name)), size)
     pad = 150
     box = f.getbbox(text)
+    gap = round(size * track)
 
     def mask(k):
-        m = Image.new("L", (box[2] + pad * 2, box[3] + pad * 2))
-        ImageDraw.Draw(m).text((pad, pad), text, 255, font=f, stroke_width=round(size * k))
+        m = Image.new("L", (box[2] + gap * (len(text) - 1) + pad * 2, box[3] + pad * 2))
+        d = ImageDraw.Draw(m)
+        if gap:
+            # 字の間をあけて1字ずつ置く
+            for i, ch in enumerate(text):
+                one = Image.new("L", m.size)
+                ImageDraw.Draw(one).text((pad + f.getlength(text[:i]) + gap * i, pad), ch, 255, font=f, stroke_width=round(size * k))
+                m = ImageChops.lighter(m, one)
+        else:
+            d.text((pad, pad), text, 255, font=f, stroke_width=round(size * k))
         return m.transform(m.size, Image.Transform.AFFINE, (1, slant, -slant * m.height / 2, 0, 1, 0), Image.Resampling.BICUBIC)
 
     def extrude(m, dx, dy):
@@ -367,7 +377,7 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
             out = ImageChops.lighter(out, ImageChops.offset(m, round(dx * size * i / n), round(dy * size * i / n)))
         return out
 
-    core = mask(0.012)
+    core = mask(body)
     big = mask(wide)
     if side:
         big = extrude(big, 0.02, 0.05)
@@ -381,11 +391,37 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
         m = mask(0.034)
         if side:
             layer.alpha_composite(solid(extrude(m, 0.02, 0.05), side))
+        if face_font:
+            # 画数の多い字：白い線は外まわりだけ。字の中のすき間は濃い色のまま残す
+            r = round(size * 0.13) // 2 * 2 + 1
+            inner = core.filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.MinFilter(r))
+            m = ImageChops.subtract(m, inner)
+            layer.alpha_composite(solid(inner, edge))
         layer.alpha_composite(solid(m, rim))
     b = core.getbbox()
     face = Image.new("RGB", core.size)
     face.paste(ramp((b[2] - b[0], b[3] - b[1]), stops), b[:2])
     layer.paste(face, (0, 0), core)
+    if fx:
+        # つや：線の上のふちを白く、下のふちを少し濃く
+        s = max(2, round(size * 0.016))
+        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, s // 2, s)).point(lambda v: v * 0.8), "#ffffff"))
+        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, 0, -s)).point(lambda v: v * 0.3), "#3a1080"))
+        # キラキラ：線の太いところに小さく
+        thick = np.argwhere(np.asarray(core.filter(ImageFilter.MinFilter(round(size * 0.05) // 2 * 2 + 1))) > 200)
+        rnd = np.random.default_rng(3)
+        spots = []
+        for j in rnd.permutation(len(thick)):
+            q = thick[j]
+            if all(np.hypot(*(q - o)) > size * 0.42 for o in spots):
+                spots.append(q)
+        for i, (sy, sx) in enumerate(spots[:9]):
+            r = size * (0.075, 0.05, 0.06)[i % 3]
+            pts = [(sx + (r if j % 2 == 0 else r * 0.2) * np.sin(j * np.pi / 4), sy - (r if j % 2 == 0 else r * 0.2) * np.cos(j * np.pi / 4)) for j in range(8)]
+            m = Image.new("L", core.size)
+            ImageDraw.Draw(m).polygon(pts, 255)
+            layer.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(5)), "#ffffff"))
+            layer.alpha_composite(solid(m, "#ffffff"))
     layer = layer.rotate(-tilt, resample=Image.Resampling.BICUBIC, expand=True)
     im.alpha_composite(layer, (max(0, x - pad), max(0, y - pad)), (max(0, pad - x), max(0, pad - y)))
 
@@ -565,7 +601,7 @@ def ref_layout():
     neon(im, "もしも", 48, -18, 96, SNOW, **SOFT)
     neon(im, "自分への", 40, 70, 128, SNOW, **SOFT)
     neon(im, "が見えたら？", 62, 434, 108, SNOW, **SOFT)
-    neon(im, "好感度", 36, 176, 212, HOT, edge="#2a0630", rim="#ffffff", side="#7a35e8", **SOFT)
+    neon(im, "好感度", 34, 158, 228, HOT, edge="#1a0426", rim="#ffffff", side="#7a35e8", face_font="MPLUS1p-Bold-ja.ttf", body=0, track=0.035, fx=True, **SOFT)
     for who, n in (("mate2", "5"), ("mate3", "12"), ("mate4", "3")):
         x, y = spots[who]
         neon(im, n, round(x) - (25 if len(n) == 1 else 53), round(y) - 112, 84, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1, blur=(12, 5))
@@ -599,7 +635,7 @@ def plan_h2():
     m = Image.new("L", (W, H))
     ImageDraw.Draw(m).rounded_rectangle((x + 8, y + 8, x + w - 8, y + h - 8), 27, 240)
     im.alpha_composite(solid(m, "#0b1550"))
-    neon(im, "好感度", x + 40, y + 47, 68, SNOW, edge="#0b1550", line="#0b1550", glow="#0b1550", shift=(0, 0), tilt=0, slant=0, blur=(3,))
+    neon(im, "好感度", x + 38, y + 44, 74, SNOW, face_font="MPLUS1p-Bold-ja.ttf", body=0, edge="#0b1550", line="#0b1550", glow="#0b1550", shift=(0, 0), tilt=0, slant=0, blur=(3,))
     hundred(im, x + 290, y - 16, 136)
     gauge(im, x + 58, y + 174, w - 100, 44, 36)
     for h_ in ((1355, 500, 52, -14), (1330, 640, 32, 14), (825, 400, 42, 16)):

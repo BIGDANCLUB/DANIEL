@@ -44,7 +44,8 @@ from news_01_bitcoin import C, HUH, IMG, bg, duo, fact, pop, solo
 from news_02_hoover import emo, monies, pace, ph, shout
 from news_04_kura import (ALOHA, AWK, CALL, COOK, COUNT, CRY, DESK, EAT, EXC, FLIP, GF, GLAD, GLARE, GRUMP, HAM, HUHC, IGN, KIT, LAUGH, LYING, MARM, MEOWK, MOP, NORM, OLD, PANIC, PARIN, PEEK,
                           PUNCH, RAGE, RIZZ, SHOW, SMUG, STUN, SULK, SUR, TALK, THINK, WAIL, WIDE, YELL)
-from news_07_kome import _stamp, pops, rain, rise
+from dopa import cat
+from news_07_kome import _stamp, pops, rain, rise, slide_cats
 
 SUPER, DIET, SHOP, KONBINI, HOME, MEET = bg("", "bg16_food_aisle"), bg("", "bg115_japan_diet"), bg("", "bg47_ramen_shop"), bg("", "bg15_convenience"), bg("", "st02_home_kitchen"), bg("", "bg78_agency_office")
 KY, TO, MS, GS, KUNI = "お客さん", "友だち", "お店", "外食の店", "国"   # 「お店」はスーパーやコンビニの店員
@@ -61,6 +62,7 @@ def _p(name, fallback):
 SUPER, SHOP, KONBINI = _p("bg_regi.png", SUPER), _p("bg_gaishoku.png", SHOP), _p("bg_konbini.png", KONBINI)   # スーパーのセルフレジ・外食の店・コンビニの席（AI の絵をやめて写真に）
 BENTO, ONIGIRI, VEG, BREAD, RECEIPT, PARTY, BOWL = (N.emoji("\U0001F371", 260), N.emoji("\U0001F359", 230), N.emoji("\U0001F96C", 230), N.emoji("\U0001F35E", 230), N.emoji("\U0001F9FE", 260),
                                                     N.emoji("\U0001F389", 240), N.emoji("\U0001F35A", 260))   # どんぶりは、ラーメンではなく ごはんの絵文字（牛丼の店の写真に合わせる）
+BANANA = "sad_banana_cat_cry"   # 泣くバナナ猫（声あり）
 T1, T10, T8, FIRST = _stamp("税 1%", (30, 150, 70, 255), 400), _stamp("税 10%", (225, 30, 30, 255), 440), _stamp("税 8%", (90, 90, 90, 255), 400), _stamp("初めて", (240, 150, 0, 255), 420)
 
 
@@ -77,36 +79,39 @@ def cuts():
     def big(name, bg_, roles, says, se=(), dur=3.1): return N.bigmemo("08_shohizei/" + name, bg_, roles, says, se, dur)   # メモは読む時間を長めに
 
     # ---- つかみ（0秒目から見せ場。①食料品の税が1%に ②下がるのは初めて ③でも外食は10%のまま ④同じ食べ物で9%の差、の順） ----
+    # 12/31 ユーザー指定：字だけの場面には猫をすべりこませる／最初の30秒は猫の素材の声も入れる（声は、曲の入っていない素材だけ＝はぁ？の猫・悶絶する子猫・泣くバナナ猫・電話の猫）
     music(ABARE, 0.0, -1)
     b += [
         # 0秒目は「何の話か・いつの話か」を絵で見せる（写真が届いたら、レシートやレジの写真に差し替える）
         K(SUPER, [], None, "[[2027年4月]] 食料品の消費税が1%に", [(0, "short_start_chirin", -6), (0.15, "shine_kira_01", -10)], {"big", "zoom", "flash"}, 1.8, capy=965, place="2026年12月14日 成立", note=IMG,
-          sprites=pops(RECEIPT, (960,), (400,), 420) + pops(VEG, (430,), (470,), 260, 0.2) + pops(BREAD, (700,), (560,), 240, 0.3) + pops(ONIGIRI, (1230,), (560,), 240, 0.4) + pops(BENTO, (1500,), (470,), 280, 0.5)),
+          sprites=pops(RECEIPT, (960,), (400,), 420) + pops(VEG, (520,), (330,), 240, 0.2) + pops(BREAD, (700,), (560,), 240, 0.3) + pops(ONIGIRI, (1230,), (560,), 240, 0.4) + pops(BENTO, (1410,), (330,), 260, 0.5)
+          + [dict(img=None, x=190, y=690, w=320, mo="slide", t0=0.1, st=0.3, amp=8, front=False, head=(EXC, 0, 0, 1.0, 1.0)),
+             dict(img=None, x=1730, y=690, w=320, mo="slide", t0=0.25, st=0.3, amp=8, ph=0.3, front=False, head=(SUR, 0, 0, 1.0, 1.0))]),
         K(SUPER, [(KY, EXC, 330)], 0, "食料品の消費税が\n{n}%に！", [(0, "fall_hyuu", -8), (0.9, "power_up", -8)], {"zoom", "still"}, 2.7, "yellow", font="dela", count=("{:.0f}", 8, 1, 1.0), place="2027年4月から・2年間",
           sprites=pops(T1, (1420,), (600,), 420, 1.0, True) + pops(ONIGIRI, (1050, 1320, 1600), (720, 780, 720), 220)),
-        K(DIET, [], None, "消費税が下がるのは\n[[初めて]]", [(0.0, "cheer_applause", -12, 1.8)], {"big", "dark"}, 2.2, note="1989年に消費税が始まってから",
-          sprites=pops(FIRST, (960,), (800,), 440, 0.3, True) + rise(PARTY, 8)),
+        K(DIET, [], None, "消費税が下がるのは\n[[初めて]]", [(0.0, "cheer_applause", -12, 1.8), (0.0, "whoosh_shu", -10)], {"big", "dark"}, 2.4, note="1989年に消費税が始まってから", capy=250,
+          sprites=rise(PARTY, 6) + slide_cats(GLAD, 5, y=840, w=340)),
         duo(HOME, hm(GLAD, COUNT), 1, "1000円の食料品なら\n税は80円→[[10円]]", [(0, "coin_chariin", -6)], {"flash"}, 2.6, sprites=monies(5, 300, 1620, 1000, -300, 0, 0)),
     ]
     music(KAMI, 0.2, -3)
     b += [
         K(SHOP, [(GS, PANIC, C)], 0, "でも外食は\n10%のままです", [(0, "pc_warning", 2), (0.3, "armor_damage_hit", -10)], {"slide", "shake"}, 2.5, "red", font="brush", place="外食の店",
           sprites=pops(T10, (1500,), (620,), 460, 0.3, True) + pops(BOWL, (420,), (600,), 300, 0.1)),
-        duo(SHOP, gs(SUR, PANIC), 0, "は！？", [(0, "kon", -4)], {"shake"}, 1.0, "red"),
-        K(KONBINI, [], None, "同じ弁当でも\n持ち帰りは1%、店内は10%", [(0, "explosion_doon", -6)], {"big", "dark", "lines"}, 2.9, "yellow", capy=900,
-          sprites=[dict(img=BENTO, x=560, y=400, w=380, mo="pop", t0=0.0, amp=10, wob=6, front=False), dict(img=BENTO, x=1360, y=400, w=380, mo="pop", t0=0.25, amp=10, wob=6, front=False)]
-          + pops(T1, (560,), (640,), 380, 0.5, True) + pops(T10, (1360,), (640,), 420, 0.75, True)),
-        K(SHOP, [(GS, WAIL, C)], 0, "差は {n}%。\nお客さんが来なくなる！", [(0, "shock_piano", -6, 1.6)], {"shake"}, 2.7, "red", font="brush", count=("{:.0f}", 2, 9, 1.0),
+        duo(SHOP, gs(HUHC, PANIC), 0, "は！？", [(0, "kon", -8), HUH], {"shake"}, 1.2, "red"),
+        K(KONBINI, [], None, "同じ弁当でも\n持ち帰りは1%、店内は10%", [(0, "explosion_doon", -6)], {"big", "dark", "lines"}, 3.0, "yellow", capy=170,
+          sprites=[dict(img=BENTO, x=560, y=440, w=320, mo="pop", t0=0.0, amp=10, wob=6, front=False), dict(img=BENTO, x=1360, y=440, w=320, mo="pop", t0=0.25, amp=10, wob=6, front=False)]
+          + slide_cats(PANIC, 5, y=985, w=235) + pops(T1, (560,), (610,), 360, 0.5, True) + pops(T10, (1360,), (610,), 400, 0.75, True)),
+        K(SHOP, [(GS, WAIL, C)], 0, "差は {n}%。\nお客さんが来なくなる！", [(0, "shock_piano", -8, 1.6), cat(WAIL, 0.1, -5, 0.0, 2.3)], {"shake"}, 2.7, "red", font="brush", count=("{:.0f}", 2, 9, 1.0),
           sprites=[dict(img=None, x=900 + 250 * k, y=880 + (k % 2) * 26, w=240, mo="fly", vx=420, amp=10, ph=k * 0.31, front=False, head=((NORM, KIT, SUR, EXC)[k % 4], 0, 0, 1.0, 0.62)) for k in range(4)]),
         # 「なぜ〜のか？」は黒い画面に「？」にしない：国会を暗くして集中線、弁当とレシートが降ってくる
-        K(DIET, [], None, "なぜ、同じ食べ物で\n税が9%もちがうのか？", [(0.0, "gong_dora", -10, 2.0), (0.1, "whoosh_shu", -8)], {"big", "dark", "zoom", "rays", "flash"}, 2.9, "yellow", font="brush",
-          sprites=rain(BENTO, 8, 560, RECEIPT)),
+        K(DIET, [], None, "なぜ、同じ食べ物で\n税が9%もちがうのか？", [(0.0, "gong_dora", -10, 2.0), (0.1, "whoosh_shu", -8), cat(BANANA, 0.2, -9, 0.0, 2.6)], {"big", "dark", "zoom", "rays", "flash"}, 3.0, "yellow", font="brush", capy=300,
+          sprites=rain(BENTO, 6, 560, RECEIPT) + slide_cats(BANANA, 5, y=850, w=340)),
     ]
     HOOK = len(b)
     # ---- 1. 2019年：食料品だけ8%にのこした ----
     music(MAIN)
     b += [
-        duo(SUPER, md(NORM, CALL), 1, "話は\n[[2019年]]から", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.2, place="2019年10月・スーパー", note=IMG, pic=JPF, bubble=True,
+        duo(SUPER, md(NORM, CALL), 1, "話は\n[[2019年]]から", [(0, "pinpon_notice", -12, 1.4), cat(CALL, 0.1, -10, 0.0, 2.0)], {"flash"}, 2.2, place="2019年10月・スーパー", note=IMG, pic=JPF, bubble=True,
             sprites=[dict(img=RECEIPT, x=-200 - 340 * k, y=260 + (k % 3) * 60, w=170, mo="fly", vx=480, wob=14, amp=14, ph=k * 0.3, front=False) for k in range(6)]),
         K(SUPER, [(MS, SHOW, 330)], 0, "消費税が10%に。\n食料品だけ8%のまま", [(0, "button_26", -8)], {"slide"}, 2.6, sprites=pops(T8, (1250,), (600,), 400, 0.2, True) + pops(T10, (1600,), (830,), 420, 0.5, True)),
         duo(SHOP, gs(THINK, COUNT), 1, "店で食べると10%、\n持ち帰りは8%", [(0, "peta", -6)], (), 2.4, place="2019年10月・外食の店", sprites=pops(BOWL, (960,), (600,), 280, 0.1)),

@@ -50,3 +50,133 @@ if __name__ == "__main__":
     if not only or "08" in only:   # 消費税：左＝スーパーのレジ、右＝外食の店（牛丼など）
         king("news_08_thumb_k.png", photo("08_shohizei", "thumb_left", "bg16_food_aisle"), photo("08_shohizei", "thumb_right", "bg47_ramen_shop"), BIG, SURC,
              "2027年4月から", [("食料品の消費税が", BK), ("1%", R)], [("でも外食は", BK), ("10%", R), ("のまま", BK)], rh=330)
+
+
+# ===================== 焼肉きんぐ型＋セリフ・名札・国旗・エフェクト（12/31 ユーザー指定） =====================
+# 参考のサムネ18枚（ユーザー提供）の共通点：
+#   ・猫は2匹。左右に大きく。それぞれに白い名札（だれか）。国旗を角に
+#   ・セリフが2〜3個。赤い字に白ふち＝いちばん言いたいこと／黄色い字に黒ふち＝相手の答え／白い字に黒ふち＝ふつうの説明
+#   ・セリフは「言い分 → ツッコミ（または答え）」の2つで、話のおかしさが分かる
+#   ・左上に小さく場所や時。物の写真や丸い記号などの小物
+# これを、焼肉きんぐ型（上に写真2枚・左下に小見出し・下の黄色い帯に2行）に重ねる。帯の2行＋セリフ2つで、動画の大筋が伝わるようにする。
+def _txt(text, size, fill, edge, sw=None, rot=0, edge2=None):
+    """ふちつきの字（何行でも）。edge2 があれば、外側にもう1つふち（赤い字に白ふち＋黒ふち）"""
+    from PIL import Image, ImageDraw
+    import parts as P
+    f = P.font("black", size)
+    sw = sw or max(7, size // 7)
+    o = sw + (6 if edge2 else 0)
+    lines = text.split("\n")
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    w = int(max(d0.textlength(x, font=f) for x in lines)) + 2 * o + 16
+    lh = int(size * 1.16)
+    im = Image.new("RGBA", (w, lh * len(lines) + 2 * o + 12), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for k, x in enumerate(lines):
+        tx = (w - d0.textlength(x, font=f)) / 2
+        if edge2:
+            d.text((tx, o + k * lh), x, font=f, fill=edge2, stroke_width=o, stroke_fill=edge2)
+        d.text((tx, o + k * lh), x, font=f, fill=fill, stroke_width=sw, stroke_fill=edge)
+    return im.rotate(rot, expand=True, resample=Image.BICUBIC) if rot else im
+
+
+RED2, YEL, WH, BLK, BRN = (232, 28, 36), (255, 228, 0), (255, 255, 255), (0, 0, 0), (60, 30, 0)
+
+
+def say(img, text, x, y, kind="red", size=62, rot=0, anchor="c"):
+    """セリフ。kind：red＝赤に白ふち（いちばん言いたいこと）／yellow＝黄色に黒ふち（答え・ツッコミ）／white＝白に黒ふち（説明）"""
+    t = {"red": lambda: _txt(text, size, RED2, WH, rot=rot, edge2=BLK), "yellow": lambda: _txt(text, size, YEL, BRN, rot=rot), "white": lambda: _txt(text, size, WH, BLK, rot=rot)}[kind]()
+    x = x - t.width // 2 if anchor == "c" else (x - t.width if anchor == "r" else x)
+    img.alpha_composite(t, (int(x), int(y)))
+
+
+def tagbox(img, text, x, y, size=40, anchor="l", fill=WH, col=BLK):
+    """名札（白い札に黒い字）"""
+    from PIL import Image, ImageDraw
+    import parts as P
+    f = P.font("black", size)
+    tw = int(ImageDraw.Draw(Image.new("RGBA", (8, 8))).textlength(text, font=f))
+    box = Image.new("RGBA", (tw + 30, size + 22), fill + (255,))
+    d = ImageDraw.Draw(box)
+    d.rectangle((0, 0, box.width - 1, box.height - 1), outline=BLK + (255,), width=4)
+    d.text((15, 6), text, font=f, fill=col + (255,))
+    x = x - box.width if anchor == "r" else (x - box.width // 2 if anchor == "c" else x)
+    img.alpha_composite(box, (int(x), int(y)))
+
+
+def king2(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, deco, split=620, size=112, lh=330, rh=310, lx=175, rx=1120, lflip=False, rflip=True):
+    """焼肉きんぐ型の土台（type_a と同じ並び）を自分で組んで、deco(img) でセリフ・名札・国旗・エフェクトを足す"""
+    from PIL import Image, ImageDraw
+    W, H, top_h = T.W, T.H, 410
+    img = Image.new("RGBA", (W, H), T.WHITE)
+    img.alpha_composite(T.fill_photo(left_bg, split, top_h, cx=0.5), (0, 0))
+    img.alpha_composite(T.fill_photo(right_bg, W - split - 4, top_h), (split + 4, 0))
+    T.put_cat(img, left_cat, 0.6, lx, top_h, lh, lflip)
+    T.put_cat(img, right_cat, 0.6, rx, top_h, rh, rflip)
+    t = T.runs([(tag, (T.RED, T.WHITE))], 50, 2, 640)   # 小見出しの札（焼肉きんぐ型）
+    box = Image.new("RGBA", (t.width + 50, t.height + 34), T.WHITE + (255,))
+    ImageDraw.Draw(box).rectangle((0, 0, box.width - 1, box.height - 1), outline=T.BLACK, width=5)
+    box.alpha_composite(t, (25, 17))
+    box = box.rotate(2, expand=True, resample=Image.BICUBIC)
+    deco(img, 14 + box.width + 10)   # 2つ目の引数＝小見出しの札の右はし（左の猫の名札は、そこから右に置く）
+    img.alpha_composite(box, (14, top_h - box.height + 40))
+    ImageDraw.Draw(img).rectangle((0, top_h + 18, W, H), fill=(255, 245, 60, 255), outline=T.BLACK, width=6)
+    l1, l2 = T.runs(line1, size, 8, W - 40), T.runs(line2, size, 8, W - 40)
+    img.alpha_composite(l1, ((W - l1.width) // 2, top_h + 40))
+    img.alpha_composite(l2, ((W - l2.width) // 2, top_h + 50 + l1.height))
+    T.save(img, out)
+
+
+def kome3():
+    """コメのサムネ 3案（12/31）。帯の2行＋猫のセリフ2つで、動画の大筋（足りない→高い→余る→安い→農家が困る）を伝える"""
+    import kaisetsu as N
+    from make_thumb_news06_jd import burst
+    from PIL import Image
+    P7 = lambda n: os.path.join(T.HERE, "backgrounds", "news", "07_kome", n)
+    JP = N.flag("jp", 110)
+
+    def flagbox(img, x, y):
+        b = Image.new("RGBA", (JP.width + 16, JP.height + 10), (255, 255, 255, 255))
+        b.alpha_composite(JP, (8, 5))
+        img.alpha_composite(b, (x, y))
+
+    def place(img, text, x, y=8):
+        img.alpha_composite(_txt(text, 30, WH, BLK, sw=5), (x, y))
+
+    # 案1「足りない → 余る」：2024年の からの棚 と、2026年の 山積みの倉庫
+    def d1(img, hx):
+        place(img, "2024年の夏・スーパー", 8); place(img, "2026年・倉庫", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "コメが\nない！！", 455, 55, "red", 84, rot=4)
+        say(img, "売れないのに\nどんどん届く！", 800, 95, "yellow", 50, rot=-3)
+        b = burst("2年後", 250, 130, rot=-8); img.alpha_composite(b, (622 - b.width // 2, 235))
+        tagbox(img, "お客さん", hx, 356); tagbox(img, "お店", 1272, 356, anchor="r")
+    king2("news_07_thumb_n1.png", P7("tana.jpg"), P7("souko.jpg"), "despair_dramatic_kitten", PANIC, "米騒動から2年",
+          [("足りなかった", R), ("コメが", BK)], [("243万トン", R), ("余った理由", BK)], d1, lx=150, lh=340, rx=1130, rh=330)
+
+    # 案2「高い → 安い」：過去最高の値段と、1年後の値段
+    def d2(img, hx):
+        place(img, "2026年1月・スーパー", 8); place(img, "2026年12月・スーパー", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "5キロ\n4416円！？", 448, 45, "red", 56, rot=4)
+        say(img, "今は\n2704円です", 818, 70, "yellow", 58, rot=-3)
+        b = burst("過去最高", 250, 125, rot=-8); img.alpha_composite(b, (350, 205))
+        b = burst("4割安", 240, 125, rot=8); img.alpha_composite(b, (650, 225))
+        tagbox(img, "お客さん", hx, 356); tagbox(img, "お店", 1272, 356, anchor="r")
+    king2("news_07_thumb_n2.png", P7("fukuro.jpg"), P7("thumb_left.jpg"), SURC, "call_customer_service_cat", "過去最高から1年",
+          [("コメが1年で", BK), ("4割安", R)], [("倉庫に", BK), ("243万トン", R), ("余った", BK)], d2, lx=160, lh=340, rx=1140, rh=330)
+
+    # 案3「安くなって喜ぶ人 と 困る農家」
+    def d3(img, hx):
+        place(img, "2026年・スーパー", 8); place(img, "2026年・田んぼ", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "やっと\n安くなった！", 460, 50, "yellow", 54, rot=4)
+        say(img, "こっちは\n4割減だ！！", 810, 80, "red", 64, rot=-3)
+        b = burst("2704円", 240, 125, rot=-6); img.alpha_composite(b, (360, 215))
+        tagbox(img, "お客さん", hx, 356); tagbox(img, "農家", 1272, 356, anchor="r")
+    king2("news_07_thumb_n3.png", P7("thumb_left.jpg"), P7("thumb_right.jpg"), "excited_hodomoe_city_cat", CRY, "2026年のコメ",
+          [("コメが1年で", BK), ("4割安", R)], [("農家の受け取りも", BK), ("4割減", R)], d3, lx=160, lh=340, rx=1140, rh=320)
+
+
+if __name__ == "__main__" and "07n" in sys.argv[1:]:
+    kome3()

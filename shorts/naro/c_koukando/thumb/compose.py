@@ -1,4 +1,4 @@
-"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D）
+"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D1〜D3）
 
 書体は M PLUS 1p Black（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
 """
@@ -98,7 +98,7 @@ def heart(im, x, y, r, angle):
     ImageDraw.Draw(m).polygon(list(zip(px, py)), 255)
     m = m.rotate(angle, resample=Image.Resampling.BICUBIC)
     lay = solid(m.filter(ImageFilter.GaussianBlur(r / 4)), "#ff3d9a")
-    lay.alpha_composite(solid(grow(m, r * 0.25), "#ffffff"))
+    lay.alpha_composite(solid(grow(m, min(r * 0.25, 30)), "#ffffff"))
     body = ramp((n, n), [(0.25, (255, 140, 190)), (0.75, (255, 42, 120))]).convert("RGBA")
     body.putalpha(m)
     lay.alpha_composite(body)
@@ -149,20 +149,67 @@ def sparkle(im, hearts, stars):
         star(d, x, y, r, "#fffbe0")
 
 
-def gauge(im, x, y, w):
-    """満タンの好感度メーター。"""
+def gauge(im, x, y, w, h=84, r=58, fill=1):
+    """好感度メーター。fill は満ち具合（0〜1）。"""
     m = Image.new("L", (W, H))
-    ImageDraw.Draw(m).rounded_rectangle((x, y, x + w, y + 84), 42, 255)
-    im.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(28)), "#ff4fb4"))
+    ImageDraw.Draw(m).rounded_rectangle((x, y, x + w, y + h), h // 2, 255)
+    if fill == 1:
+        im.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(28)), "#ff4fb4"))
+    im.alpha_composite(solid(grow(m, 12), "#4a1040" if fill == 1 else "#1d2440"))
     im.alpha_composite(solid(m, "#ffffff"))
     m = Image.new("L", (W, H))
-    ImageDraw.Draw(m).rounded_rectangle((x + 10, y + 10, x + w - 10, y + 74), 32, 255)
+    ImageDraw.Draw(m).rounded_rectangle((x + 8, y + 8, x + w - 8, y + h - 8), h // 2 - 8, 255)
     bar = np.zeros((H, W, 3), "uint8")
     k = np.clip((np.arange(W) - x) / w, 0, 1)
-    for i, (p, q) in enumerate(((255, 255), (70, 214), (150, 40))):
+    for i, (p, q) in enumerate(((255, 255), (50, 190), (140, 50))):
         bar[..., i] = p + (q - p) * k
+    if fill < 1:
+        bar[:] = (70, 82, 120)
+        bar[:, : round(x + 8 + (w - 16) * fill)] = (110, 200, 255)
+        im.paste(Image.fromarray(bar), (0, 0), m)
+        return
     im.paste(Image.fromarray(bar), (0, 0), m)
-    heart(im, x + 14, y + 40, 58, 12)
+    ImageDraw.Draw(im, "RGBA").rounded_rectangle((x + 40, y + 15, x + w - 40, y + 15 + h // 6), h // 12, (255, 255, 255, 120))
+    heart(im, x + 6, y + h // 2, r, 12)
+
+
+def curve_arrow(im, p, q, r, w):
+    """p から q をふくらみにして r へ飛ぶ矢印。"""
+    m = Image.new("L", (W, H))
+    d = ImageDraw.Draw(m)
+    k = np.linspace(0, 1, 160)[:, None]
+    pts = (1 - k) ** 2 * np.array(p) + 2 * k * (1 - k) * np.array(q) + k**2 * np.array(r)
+    end = pts[-1]
+    v = pts[-1] - pts[-12]
+    v = v / np.hypot(*v)
+    n = np.array((-v[1], v[0]))
+    neck = end - v * w * 1.5
+    for i, (x, y) in enumerate(pts):
+        if (np.array((x, y)) - neck) @ v > 0 and i > 100:
+            break
+        s = w * (0.22 + 0.28 * i / 159)
+        d.ellipse((x - s, y - s, x + s, y + s), 255)
+    d.polygon([tuple(end), tuple(neck + n * w * 1.05), tuple(neck - n * w * 1.05)], 255)
+    pink_arrow(im, m, min(p[1], q[1], r[1]), r[1])
+
+
+def pink_arrow(im, m, y0, y1):
+    im.alpha_composite(solid(m.filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(24)), "#ff2f96"))
+    im.alpha_composite(solid(m.filter(ImageFilter.MaxFilter(23)), "#ffffff"))
+    body = ramp((W, H), [(y0 / H, (255, 120, 185)), (y1 / H, (255, 20, 105))]).convert("RGBA")
+    body.putalpha(m)
+    im.alpha_composite(body)
+
+
+def love_arrow(im, x0, x1, y, h):
+    """まどかから「あなた」へ向かう「好き」の矢印。"""
+    m = Image.new("L", (W, H))
+    k = h * 0.33
+    ImageDraw.Draw(m).polygon(
+        [(x0, y - k * 0.72), (x1 - h * 0.62, y - k), (x1 - h * 0.62, y - h * 0.62), (x1, y), (x1 - h * 0.62, y + h * 0.62), (x1 - h * 0.62, y + k), (x0, y + k * 0.72)], 255
+    )
+    m = m.filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(255, max(0, (v - 110) * 12)))
+    pink_arrow(im, m, y - h * 0.6, y + h * 0.6)
 
 
 def plan_a():
@@ -186,24 +233,69 @@ def plan_a():
     return im
 
 
-def plan_d():
-    """A の構図に C の文字組み。"""
+def base(meters=False, big_heart=False):
+    """D 案の土台。A の構図に C の文字組み。"""
     im = backdrop([(0, (240, 150, 255)), (0.5, (170, 130, 255)), (1, (70, 80, 215))], k=1)
     shine(im, 1180, 330)
+    if big_heart:
+        heart(im, 1165, 590, 455, 0)
     for i, (x, k) in enumerate(((150, "5"), (385, "12"), (620, "3"))):
         a = cut(f"extra{i}", 620, 1.0)
         paste(im, a, x - a.width // 2, 815)
         number(im, k, x, 757, 62 if len(k) == 1 else 108)
+        if meters:
+            gauge(im, x - 92, 1030, 184, 38, fill=int(k) / 100 + 0.05)
     g = cut("girl", 1290)
-    paste(im, g, 1165 - g.width // 2, 292, 14, "#ffd34d")
-    number(im, "100", 1190, 150, 450)
-    paste(im, cut("boy", 960), 1330, 500, 14, "#7a4dff")
+    paste(im, g, 1165 - g.width // 2, 300, 14, "#ffd34d")
     words(im, "もしも自分への", 45, 15, 118, WHITE)
     words(im, "好感度が", 40, 160, 200, PINK)
     words(im, "見えたら？", 40, 395, 178, GOLD, edge="#5a1400", glow="#ffb300")
+    return im
+
+
+def you(im):
     words(im, "あなた", 1545, 190, 112, WHITE, outer="#ff2f55", tilt=4, slant=0.1)
     arrow(im, 1718, 475)
-    sparkle(im, ((1450, 345, 44, -16), (1490, 90, 30, 14)), ((1500, 200, 30),))
+
+
+def plan_d1():
+    """「好き！」の矢印。"""
+    im = base()
+    gauge(im, 965, 222, 470, 56, 44)
+    number(im, "100", 1190, 108, 400)
+    paste(im, cut("boy", 960), 1360, 470, 14, "#7a4dff")
+    you(im)
+    love_arrow(im, 1090, 1600, 1000, 128)
+    words(im, "好き！", 1190, 945, 82, WHITE, edge="#8a0f4c", outer="#ff2f86", tilt=0, slant=0.1, glow="#ff2f96")
+    sparkle(im, ((1500, 85, 40, 14), (1478, 335, 50, -16), (1875, 440, 28, 14), (885, 720, 34, 16), (850, 900, 26, -14), (1050, 1000, 56, -10)), ((1590, 130, 28),))
+    return im
+
+
+def plan_d2():
+    """100 から「あなた」へ飛ぶ矢印と、後ろの大きなハート。"""
+    im = base(big_heart=True)
+    number(im, "100", 1180, 150, 440)
+    paste(im, cut("boy", 960), 1330, 510, 14, "#7a4dff")
+    curve_arrow(im, (1465, 150), (1740, 90), (1745, 480), 74)
+    words(im, "好き！", 1500, 185, 100, WHITE, edge="#8a0f4c", outer="#ff2f86", tilt=-4, slant=0.1, glow="#ff2f96")
+    words(im, "あなた", 1395, 925, 100, WHITE, outer="#ff2f55", tilt=-3, slant=0.1)
+    sparkle(im, ((1850, 130, 46, 14), (1860, 350, 32, -12), (1455, 400, 36, -14)), ((1560, 60, 26), (880, 650, 24)))
+    return im
+
+
+def plan_d3():
+    """みんなのメーターは空っぽ、まどかだけ満タンであふれる。"""
+    im = base(meters=True)
+    number(im, "100", 1190, 112, 420)
+    paste(im, cut("boy", 960), 1345, 500, 14, "#7a4dff")
+    you(im)
+    gauge(im, 880, 935, 560, 92, 74)
+    words(im, "MAX", 1085, 925, 88, WHITE, edge="#8a0f4c", outer="#ff2f86", tilt=0, slant=0.12, glow="#ff2f96")
+    sparkle(
+        im,
+        ((1440, 905, 44, 16), (1500, 85, 44, 14), (1475, 240, 34, -14), (1480, 400, 52, -16), (870, 760, 40, 16), (900, 640, 26, -12), (1870, 440, 28, 12)),
+        ((1590, 130, 28),),
+    )
     return im
 
 
@@ -251,7 +343,9 @@ def plan_c():
 
 OUTFILE.mkdir(parents=True, exist_ok=True)
 sheet = Image.new("RGB", (1280 * 2, 720 * 2), "#202028")
-for i, (n, plan) in enumerate((("A", plan_a), ("B", plan_b), ("C", plan_c), ("D", plan_d))):
+PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3))
+PLANS = [p for p in PLANS if not args[2:] or p[0] in args[2:]]
+for i, (n, plan) in enumerate(PLANS):
     im = plan().convert("RGB")
     im.save(OUTFILE / f"thumb_{n}.png")
     small = im.resize((1280, 720), Image.Resampling.LANCZOS)

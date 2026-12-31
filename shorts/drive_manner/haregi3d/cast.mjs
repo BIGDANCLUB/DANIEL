@@ -11,15 +11,18 @@ export const KS = [SX + .15, 20.0], MS = [SX + 1.25, 18.75], KL = [-16.4, -1.45]
 export async function createActors({ root, wagon, rig, props, child }) {
   const [K, M] = await Promise.all([kimonoKirara(), kimonoMinase()]), belt = seatbelt(rig.car.userData); rig.car.add(belt); root.add(M.actor); M.bag(true)
   for (const a of [K.actor, M.actor]) a.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true } })
-  const say = (v, f, g = .9) => { const e = { ...f }; for (const q of VOW) e[q] = min(1, (v.w[q] ?? 0) * g); return e }
+  const say = (v, f, g = .9) => { const e = { ...f }; for (const q of VOW) e[q] = min(1, (f[q] ?? 0) + (v.w[q] ?? 0) * g); return e }
   const flow = (list, n, k, T0 = .5) => { let i = 0; while (i + 1 < list.length && list[i + 1][0] <= n) i++; const now = list[i]; return [i ? list[i - 1][1] : now[1], now[1], now[0] === n ? min(1, max(0, (k - (now[2] ?? 0)) / T0)) : 1] }
   // 頭・首・胸の向きを足してから、布を合わせ直す
   const turn = (a, h, b = [0, 0, 0]) => { const H = a.bone('head'), N = a.bone('neck'), C = a.bone('chest'); H.rotation.x += h[0] * .7; N.rotation.x += h[0] * .3; H.rotation.y += h[1] * .65; N.rotation.y += h[1] * .35; H.rotation.z += h[2]; C.rotation.x += b[0]; C.rotation.y += b[1]; C.rotation.z += b[2] }
+  // キララの口：目・まゆの表情とは別に、口の部品だけへ声の形を入れる（「びっくり」の時も、口がちゃんと開く）
+  const lips = []; K.actor.traverse((o) => { if (o.morphTargetDictionary?.aa != null) lips.push(o) })
+  function talk(v, mood) { const a = v.amp, w = { rant: mood === 'mad' ? .70 * a : mood === 'cry' ? .62 * a : mood === 'scream' ? .30 + .60 * a : 0, angry: mood === 'mad' ? 1 - a : 0, happy: mood === 'glad' ? .9 - .35 * a : 0, sad: mood === 'cry' ? .7 * (1 - a) : 0 }; for (const q of VOW) w[q] = (v.w[q] ?? 0) * (mood === 'mad' ? .56 : mood === 'cry' ? .62 : mood === 'scream' ? .7 : .95); for (const o of lips) for (const [k, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = w[k] ?? 0 }
   function kirara(s) {
     const n = parseInt(s.id), k = s.ct ?? 0, t = s.t, v = s.mouth.kirara ?? REST, a = v.amp, drive = (n >= 5 && n <= 20)
     K.actor.visible = n !== 6 && n !== 10; belt.visible = drive; const par = drive ? rig.car : root; if (K.actor.parent !== par) { par.add(K.actor); K.actor.position.set(0, 0, 0); K.actor.rotation.set(0, 0, 0) }
     let h = [.03 * a * sin(t * 9), .05 * sin(t * 1.9), .03 * sin(t * 2.6)], b = [.02 * a, 0, 0], f = {}, mad = false; const bl = blinks(t, 3.1, .3)
-    const F = { glad: { happy: 1 - .2 * a, surprised: .22, blink: bl }, smug: { happy: .45, angry: .25 * (1 - a), blink: bl }, mad: { angry: .9 * (1 - a), rant: .75 * a, blink: bl }, panic: { surprised: .85, sad: .35 }, scream: { surprised: .55, rant: .55 * a, sad: .4 }, sulk: { angry: .85 * (1 - a), rant: .8 * a, sad: .25, blink: bl } }
+    const F = { glad: { happy: 1 - .2 * a, surprised: .22, blink: bl }, smug: { happy: .45, angry: .25 * (1 - a), blink: bl }, mad: { angry: .9 * (1 - a), rant: .75 * a, blink: bl }, panic: { surprised: .85, sad: .35 }, scream: { surprised: 1 - .35 * a, rant: .45 * a, sad: .55, aa: .25 + .55 * a }, sulk: { angry: .85 * (1 - a), rant: .8 * a, sad: .25, blink: bl } }
     if (!drive) {
       const early = n <= 4, [x, z] = early ? KS : KL; let yaw = early ? PI : PI + .35
       const [p, q, u] = early ? flow([[1, 'selfie'], [2, 'stand', .05], [3, 'hips']], n, k) : flow([[21, 'stand'], [22, 'raise', .05], [23, 'stand', .1], [24, 'fold', -.25]], n, k, .42); f = F.glad
@@ -40,12 +43,12 @@ export async function createActors({ root, wagon, rig, props, child }) {
       if (n === 12) { f = F.panic; h[0] += .30 * smooth(k, .1, .45) - .22 * smooth(k, .8, 1.1); h[1] += .20 * sin(k * 5) }
       if (n === 13) { f = { angry: .5, happy: .35 * a, blink: smooth(k, .15, .3) }; h[0] += .06 }
       if (n === 14) { f = F.scream; const e = k - HIT; h[0] += -.16 * smooth(k, 0, .25) + (e > 0 ? .42 * Math.exp(-e * 5) : 0); b[0] += -.05 + (e > 0 ? .16 * Math.exp(-e * 6) : 0); h[1] += .10 * sin(k * 15) * (e < 0) }
-      if (n === 16 || n === 18) { h[1] += -1.05; b[1] = -.28; h[0] -= .05; if (n === 18) h[1] += .95 * smooth(k, .75, 1.05) }
-      if (n === 17 || n === 19) { h[1] += -.4; f = F.sulk }
-      if (n === 20) { f = F.sulk; h[1] += -1.0; b[1] = -.42; h[0] += .05 }
+      if (n >= 16 && n <= 18) { h[1] += -1.05; b[1] = -.28; h[0] -= .05; if (n === 18) h[1] += .95 * smooth(k, .75, 1.05) }
+      if (n === 17) f = { angry: .7, sad: .4, blink: bl }; if (n === 19) { h[1] += -.4; f = F.sulk }
+      if (n === 20) { f = F.sulk; h[1] += -.52; b[1] = -.20; h[0] += .02 }
       K.blend(p, q, u, say(v, f, f === F.mad || f === F.sulk ? .55 : .9))
     }
-    turn(K, h, b); K.refit(); K.actor.updateMatrixWorld(true)
+    talk(v, n === 14 ? 'scream' : [1, 2, 3, 5, 11].includes(n) ? 'glad' : [9, 12, 20, 22, 23].includes(n) ? 'cry' : n === 13 ? '' : 'mad'); turn(K, h, b); K.refit(); K.actor.updateMatrixWorld(true)
   }
   function minase(s) {
     const n = parseInt(s.id), k = s.ct ?? 0, t = s.t, v = s.mouth.minase ?? REST, a = v.amp; M.actor.visible = [2, 3, 4, 5, 6, 10].includes(n) || n >= 15

@@ -1,7 +1,7 @@
 // DM-024 の画（1080×1462）。front(人, 距離, 横, 高さ, 画角, 見る高さ)＝その人の正面から。car(目, 見る先)＝車の座標。
 import * as T from 'three'
 import { KS, TORII } from './cast.mjs'
-import { SX } from './stage.mjs'
+import { SX, HIT } from './stage.mjs'
 const lens = (eye, at, fov, x = {}) => ({ eye, at, fov, radius: 7, ...x })
 export function cameraFor(set, name, u, id = '', s = {}) {
   const c = set.cast, n = parseInt(id), W = (o) => o.getWorldPosition(new T.Vector3())
@@ -29,7 +29,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'lotIn': return lens([3.4, 1.55, 3.2], [-.1, .95, 12.5 - 3 * u], 42, { radius: 10 })
     case 'park': return lens([-10.6, 2.0, -3.6], [-6.4, .7, .9], 44, { radius: 9 })
     case 'dash': return lens([-15.9, 1.35, -5.2], [set.wagon.position.x - .7, .75, .9], 50, { radius: 10 })
-    case 'crash': return lens([-17.9, 1.35, -5.3 + .2 * u], [-20.1, .72, .9], 48, { radius: 8 })
+    case 'crash': { const e = Math.max(0, (s.ct ?? 0) - HIT), q = e > 0 ? .055 * Math.exp(-e * 6) : 0, w = q * Math.sin(e * 62), y = q * Math.sin(e * 47 + 1); return lens([-17.9 + w, 1.25 + y, -4.9 + .2 * u], [-20.2 + w, .74 + y, .9], 47, { radius: 8 }) }
     case 'mTurn': return front('M', 1.55, .10, .0, 43 - 6 * u, -.09, Math.PI * .6 - 1.75, { no: ['K'] })
     case 'bent': return lens([-18.9 + .1 * u, 1.45, -2.9], [-20.2, .55, .85], 46, { radius: 6, no: ['M'] })
     case 'kWin': return car([-1.75, 1.40, .62], [-.42, 1.26, .14], 40 - 3 * u, { no: ['M'] })

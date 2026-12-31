@@ -75,6 +75,7 @@ def scene(name):
         export_vertex_color="ACTIVE",
         export_texcoords=True,
         export_normals=True,
+        export_tangents=True,
         export_materials="EXPORT",
     )
     package(file)
@@ -118,6 +119,8 @@ def package(path):
     for mesh in doc["meshes"]:
         for prim in mesh["primitives"]:
             attrs = prim["attributes"]
+            if "normalTexture" not in doc["materials"][prim["material"]]:
+                attrs.pop("TANGENT", None)
             assert "COLOR_0" in attrs
             if not S.bind[doc["materials"][prim["material"]]["name"]]:
                 attrs.pop("TEXCOORD_0", None)

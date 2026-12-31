@@ -35,6 +35,7 @@ import sys
 
 import kaisetsu as N
 import news_01_bitcoin as M
+from dopa import cat
 from kaisetsu import K, card
 from news_01_bitcoin import C, HUH, IMG, _panel, _put, bg, duo, fact, pop, solo
 from news_02_hoover import emo, monies, pace, ph, shout
@@ -71,11 +72,12 @@ FIELD2 = _p("bg_tanada.png", FIELD)                                  # 棚田（
 SUPER, FIELD = _p("bg_uriba.png", SUPER), _p("bg_tanbo.png", FIELD)   # スーパーのコメ売り場・田んぼ（AI の絵をやめて写真に）
 SUPER24 = _p("bg_tana.png", SUPER)                                    # 2024年の夏：コメのない棚（小さい写真なので、ぼかして背景に）。コメが山積みの売り場の写真だと話と合わないため
 SOUKO = _p("bg_souko.png", SOUKO)                                     # 米袋が積まれた倉庫
-if os.path.exists(os.path.join(PH7, "gohan_cut.png")):
-    RICE = Image.open(os.path.join(PH7, "gohan_cut.png")).convert("RGBA")   # ごはんの小物は、炊きたてのごはんの写真（丸いシール）
 FUKURO, FUKURO_S = _card("fukuro.jpg", 760), _card("fukuro.jpg", 520)   # 米袋と値札の写真
 RICE, INE, DOWN, BOX, SUN, QUAKE = (N.emoji("\U0001F35A", 240), N.emoji("\U0001F33E", 240), N.emoji("\U0001F4C9", 260), N.emoji("\U0001F4E6", 260), N.emoji("\u2600", 240),
                                     N.emoji("\u26A0", 240))
+if os.path.exists(os.path.join(PH7, "gohan_cut.png")):
+    RICE = Image.open(os.path.join(PH7, "gohan_cut.png")).convert("RGBA")   # ごはんの小物は、炊きたてのごはんの写真（丸いシール）。絵文字の定義より後ろに置く
+MONZETSU = "despair_dramatic_kitten"   # 悶絶する猫
 
 
 def _stamp(text, col=(225, 30, 30, 255), w=520, fs=92):
@@ -115,6 +117,13 @@ def queue_(n):
     return [dict(img=None, x=-150 + 250 * k, y=880 + (k % 2) * 26, w=250, mo="fly", vx=70, amp=10, ph=k * 0.31, front=False, head=(cats_[k % len(cats_)], 0, 0, 1.0, 0.62)) for k in range(n)]
 
 
+def slide_cats(name, n, y=850, w=350):
+    """同じ猫を n 匹、左右から順番にすべりこませて横に並べる"""
+    xs = [N.W * (k + 0.5) / n for k in range(n)]
+    order = sorted(range(n), key=lambda k: abs(k - (n - 1) / 2), reverse=True)   # 外側から内側へ
+    return [dict(img=None, x=xs[k], y=y + (k % 2) * 30, w=w, mo="slide", t0=0.12 * i, st=0.3, amp=8, ph=k * 0.23, front=False, head=(name, 0, 0, 1.0, 1.0)) for i, k in enumerate(order)]
+
+
 def cuts():
     b, bgm = [], []
     def music(f, ss=0.0, g=0.0): bgm.append((len(b), f, ss, g))
@@ -137,8 +146,9 @@ def cuts():
         K(SUPER, [(KY, SUR, 330)], 0, "コメ5キロ\n{n}円！？", [(0, "kon", -6), (0.2, "shock_piano", -8, 1.6)], {"zoom", "still"}, 2.7, "red", font="brush", count=("{:,.0f}", 2000, 4416, 1.3), place="2026年1月・スーパー",
           sprites=pops(HIGH, (1420,), (500,), 520, 0.9, True) + ([dict(img=FUKURO_S, x=1320, y=790, w=FUKURO_S.width, mo="pop", t0=0.1, amp=8, wob=4, front=False)] if FUKURO_S is not None
                                                                  else pops(RICE, (1000, 1300, 1600), (700, 760, 700), 230))),
-        K(HOME, [], None, "高すぎて\n手が出ない！", [(0.0, "run_away_pyupyupyun", -10)], {"big", "dark"}, 2.0,
-          sprites=[dict(img=RICE, x=300 + 330 * k, y=520 + (k % 2) * 120, w=230, mo="fly", vx=520, vy=-120, wob=16, amp=10, ph=k * 0.3, front=False) for k in range(5)]),
+        # 12/31 ユーザー指定「悶絶する猫をスライドさせて複数登場させて」：悶絶する猫が左右から次々にすべりこむ（字は上に）
+        K(HOME, [], None, "高すぎて\n手が出ない！", [(0.0, "whoosh_shu", -8), (0.12, "run_away_pyupyupyun", -12), cat(MONZETSU, 0.15, -5, 0.0, 2.1)], {"big", "dark"}, 2.5, capy=280,
+          sprites=slide_cats(MONZETSU, 5)),
     ]
     music(KAMI, 0.2, -3)
     b += [

@@ -288,7 +288,7 @@ def _sp_np(im, w, ang=0):
 
 def draw_sprite(out, s, t):
     """小物を1つ描く。s＝dict(img=絵, x, y, w, mo=動き, vx, vy, amp, ph, wob, t0, head=(猫の素材, 横の位置, 縦の位置, 幅, 上から何割))
-    mo：bob＝ふわふわ／fly＝まっすぐ飛ぶ（vx, vy）＋ふわふわ／pop＝ポンと出てからふわふわ／still＝動かない。t0＝出るまでの秒
+    mo：bob＝ふわふわ／fly＝まっすぐ飛ぶ（vx, vy）＋ふわふわ／pop＝ポンと出てからふわふわ／slide＝横からすべりこんで止まる／still＝動かない。t0＝出るまでの秒
     head＝絵の上に猫の頭を貼る（参考の「ドローンに猫の顔」の形）。位置と幅は絵の幅に対する割合"""
     tt = t - s.get("t0", 0.0)
     if tt < 0:
@@ -297,6 +297,10 @@ def draw_sprite(out, s, t):
     w = s["w"]
     x = s["x"] + s.get("vx", 0) * tt
     y = s["y"] + s.get("vy", 0) * tt
+    if mo == "slide":   # 画面の外からすべりこんで、決まった場所で止まる（12/31 ユーザー指定「猫をスライドさせて複数登場」）。from＝出てくる場所（なければ近い方の画面の外）
+        u = min(1.0, tt / s.get("st", 0.32))
+        x0 = s.get("from", -w if s["x"] < W / 2 else W + w)
+        x = x0 + (s["x"] - x0) * (1 - (1 - u) ** 3)
     if mo != "still":
         y += s.get("amp", 14) * math.sin(2 * math.pi * (0.9 * tt + s.get("ph", 0)))
     k = 1.0

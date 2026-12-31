@@ -1,4 +1,4 @@
-"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D1〜D3）
+"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D1〜D3・E1・E2。後ろに案の名前を書くとそれだけ作る）
 
 書体は M PLUS 1p Black（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
 """
@@ -341,14 +341,141 @@ def plan_c():
     return im
 
 
+# ---- 参考の色設計：暗い青・紫の背景 × 蛍光色 ----
+HOT = [(0, (255, 200, 240)), (0.3, (255, 70, 190)), (0.56, (255, 45, 185)), (0.6, (110, 120, 255)), (0.75, (40, 190, 255)), (1, (70, 255, 255))]
+LEMON = [(0, (255, 255, 0)), (1, (255, 250, 0))]
+ICE = [(0, (235, 255, 255)), (0.45, (120, 235, 255)), (0.8, (0, 225, 255)), (1, (30, 160, 255))]
+FIRE = [(0, (255, 255, 60)), (0.4, (255, 232, 0)), (1, (255, 96, 0))]
+SNOW = [(0, (255, 255, 255)), (1, (244, 244, 255))]
+
+
+def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115):
+    """参考の文字の作り。下から、ネオンの光 → 右下へずらした赤い影 → 濃いふち → 立体の側面 → 白い細線 → 文字。"""
+    f = ImageFont.truetype(str(FONT.with_name("MPLUS1p-Black-latin.ttf") if text.isascii() else FONT), size)
+    pad = 150
+    box = f.getbbox(text)
+
+    def mask(k):
+        m = Image.new("L", (box[2] + pad * 2, box[3] + pad * 2))
+        ImageDraw.Draw(m).text((pad, pad), text, 255, font=f, stroke_width=round(size * k))
+        return m.transform(m.size, Image.Transform.AFFINE, (1, slant, -slant * m.height / 2, 0, 1, 0), Image.Resampling.BICUBIC)
+
+    def extrude(m, dx, dy):
+        out = m
+        n = max(1, round(max(abs(dx), abs(dy)) * size))
+        for i in range(1, n + 1):
+            out = ImageChops.lighter(out, ImageChops.offset(m, round(dx * size * i / n), round(dy * size * i / n)))
+        return out
+
+    core = mask(0.012)
+    big = mask(wide)
+    if side:
+        big = extrude(big, 0.02, 0.05)
+    shade = extrude(big, *shift)
+    layer = Image.new("RGBA", core.size)
+    for r in (36, 14, 5):
+        layer.alpha_composite(solid(shade.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(r)), glow))
+    layer.alpha_composite(solid(shade, line))
+    layer.alpha_composite(solid(big, edge))
+    if rim:
+        m = mask(0.034)
+        if side:
+            layer.alpha_composite(solid(extrude(m, 0.02, 0.05), side))
+        layer.alpha_composite(solid(m, rim))
+    b = core.getbbox()
+    face = Image.new("RGB", core.size)
+    face.paste(ramp((b[2] - b[0], b[3] - b[1]), stops), b[:2])
+    layer.paste(face, (0, 0), core)
+    layer = layer.rotate(-tilt, resample=Image.Resampling.BICUBIC, expand=True)
+    im.alpha_composite(layer, (max(0, x - pad), max(0, y - pad)), (max(0, pad - x), max(0, pad - y)))
+
+
+def night_room(stops):
+    """教室の明るさだけを使い、暗い青・紫の階調に置きかえる。"""
+    room = Image.open(S / "room.png").convert("L").resize((W, H)).filter(ImageFilter.GaussianBlur(3))
+    v = np.asarray(room) / 255
+    v = np.clip((v - 0.1) / 0.85, 0, 1) ** 1.25
+    rgb = np.stack([np.interp(v, [p for p, _ in stops], [c[i] for _, c in stops]) for i in range(3)], -1)
+    return Image.fromarray(rgb.astype("uint8")).convert("RGBA")
+
+
+def pop(a, contrast=1.14, colour=1.12):
+    al = a.getchannel("A")
+    b = ImageEnhance.Color(ImageEnhance.Contrast(a.convert("RGB")).enhance(contrast)).enhance(colour).convert("RGBA")
+    b.putalpha(al)
+    return b
+
+
+def spark4(im, pts, color="#ffe600"):
+    d = ImageDraw.Draw(im)
+    for x, y, r in pts:
+        q = [(x + (r if i % 2 == 0 else r * 0.24) * np.sin(i * np.pi / 4), y - (r if i % 2 == 0 else r * 0.24) * np.cos(i * np.pi / 4)) for i in range(8)]
+        m = Image.new("L", (W, H))
+        ImageDraw.Draw(m).polygon(q, 255)
+        im.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(12)), color))
+        d.polygon(q, color)
+
+
+def neon_plan(stops, ray, halo, girl_glow, title):
+    im = night_room(stops)
+    shine(im, 1180, 420, ray, 70, halo)
+    # 下と四すみを暗く落とす
+    v = Image.new("L", (W, H), 175)
+    ImageDraw.Draw(v).ellipse((-150, -330, W + 150, H + 100), 0)
+    im.alpha_composite(solid(v.filter(ImageFilter.GaussianBlur(150)), "#080428"))
+    for i, (x, k) in enumerate(((150, "5"), (385, "12"), (620, "3"))):
+        a = pop(cut(f"extra{i}", 620, 0.92))
+        paste(im, a, x - a.width // 2, 815, 0, "#22a7ff")
+        neon(im, k, x - (29 if len(k) == 1 else 62), 677, 96, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1)
+    g = pop(cut("girl_neon", 1290, 1.02))
+    paste(im, g, 1165 - g.width // 2, 300, 10, girl_glow)
+    neon(im, "100", 985, -48, 255, FIRE, edge="#140008", line="#ff2a2a", glow="#ff2020", rim="#ff1c1c", shift=(0.012, 0.016), tilt=0, slant=0.06)
+    paste(im, pop(cut("boy", 960)), 1360, 470, 10, "#19b8ff")
+    title(im)
+    neon(im, "あなた", 1545, 180, 112, SNOW, edge="#100818", line="#e8123c", glow="#ff5fd0", shift=(0.05, 0.05), tilt=4, slant=0.1)
+    arrow(im, 1718, 475)
+    love_arrow(im, 1090, 1600, 1000, 128)
+    neon(im, "好き！", 1190, 938, 84, SNOW, edge="#5a0036", line="#5a0036", glow="#ff2f96", tilt=0, slant=0.1)
+    for h in ((1650, 95, 40, 14), (1478, 335, 50, -16), (1875, 440, 28, 14), (885, 720, 34, 16), (850, 900, 26, -14), (1050, 1000, 56, -10)):
+        heart(im, *h)
+    spark4(im, ((1585, 170, 24), (905, 640, 24), (1840, 110, 28), (30, 330, 26), (880, 345, 26)))
+    return im
+
+
+def title_yellow(im):
+    """べた塗りの黄色と白に、真っ黒の太ふちと黒い影。"""
+    k = dict(edge="#000000", line="#000000", glow="#000010", wide=0.125)
+    neon(im, "もしも自分への", 45, 5, 118, SNOW, **k)
+    neon(im, "見えたら？", 40, 390, 178, SNOW, **k)
+    neon(im, "好感度が", 40, 150, 200, LEMON, **k)
+
+
+def title_pink(im):
+    """桃から水色の立体文字と、赤い影のついた白い文字。"""
+    neon(im, "もしも自分への", 45, 5, 118, SNOW)
+    neon(im, "見えたら？", 40, 390, 178, SNOW)
+    neon(im, "好感度が", 40, 148, 200, HOT, edge="#2a0630", rim="#ffffff", side="#7a35e8")
+
+
+def plan_e1():
+    """青 × 蛍光の黄色。"""
+    return neon_plan([(0, (6, 6, 40)), (0.35, (12, 28, 125)), (0.7, (20, 82, 235)), (1, (70, 185, 255))], "#2ad0ff", "#3f7dff", "#3fd8ff", title_yellow)
+
+
+def plan_e2():
+    """紫 × 蛍光の桃と水色。"""
+    return neon_plan([(0, (20, 6, 50)), (0.35, (62, 20, 135)), (0.7, (128, 50, 220)), (1, (215, 110, 255))], "#ff6bf0", "#a13bff", "#ff5fe0", title_pink)
+
+
 OUTFILE.mkdir(parents=True, exist_ok=True)
-sheet = Image.new("RGB", (1280 * 2, 720 * 2), "#202028")
-PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3))
+sheet = None
+PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2))
 PLANS = [p for p in PLANS if not args[2:] or p[0] in args[2:]]
 for i, (n, plan) in enumerate(PLANS):
     im = plan().convert("RGB")
     im.save(OUTFILE / f"thumb_{n}.png")
     small = im.resize((1280, 720), Image.Resampling.LANCZOS)
     small.save(OUTFILE / f"thumb_{n}.jpg", quality=94)
+    sheet = sheet or Image.new("RGB", (2560, 720 * ((len(PLANS) + 1) // 2)), "#202028")
     sheet.paste(small, (i % 2 * 1280, i // 2 * 720))
 sheet.save(OUTFILE / "sheet.jpg", quality=88)

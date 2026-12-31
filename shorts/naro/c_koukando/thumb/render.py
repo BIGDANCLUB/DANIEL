@@ -1,4 +1,4 @@
-"""サムネ用の素材を透過で書き出す。python3 thumb/render.py {girl|boy|mob|extras|room} 出力先 [samples]"""
+"""サムネ用の素材を透過で書き出す。python3 thumb/render.py {girl|girl_neon|boy|mob|extras|room} 出力先 [samples]"""
 import sys
 from math import radians as rad
 from pathlib import Path
@@ -42,15 +42,15 @@ def save(sc, name):
     bpy.ops.render.render(write_still=True)
 
 
-if what == "girl":
+if what in ("girl", "girl_neon"):
     sc = scene_for(1500, 1500, 3.0, 2.62)
-    rims("ff9fdc", "ffd58a")
+    rims(*(("35c4ff", "ff4fd8") if what == "girl_neon" else ("ff9fdc", "ffd58a")))
     a = costume(M)
     epilogue.ready(sc, sc.camera, {M: a}, None)
     a.rotation_euler.z = rad(14)
     a["head"].rotation_euler = (rad(3), rad(11), rad(3))
     roof_face(a, M, "bloom", True, False, "rosy", 0.33)
-    save(sc, "girl")
+    save(sc, what)
 elif what == "boy":
     sc = scene_for(1500, 1500, 3.0, 2.72)
     rims("ff8fd0", "8fb4ff")

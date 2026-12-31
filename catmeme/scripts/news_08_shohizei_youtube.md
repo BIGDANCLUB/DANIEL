@@ -1,4 +1,4 @@
-# ニュース解説 #8 食料品の消費税が1%に（横動画・8分44秒）：リンク・タイトル・説明文
+# ニュース解説 #8 食料品の消費税が1%に（横動画・8分45秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_08_shohizei.mp4
 - サムネ（焼肉きんぐ型＋セリフ・名札・国旗）：3案 thumbs/news_08_thumb_n1〜n3.png（`python3 make_thumb_king.py 08n`）
 - いまの版（12/31）：ユーザー提供の写真5枚を入れた（外食の店・セルフレジ・コンビニの席・みりん・水）。国会は10/24にもらった写真。出どころは未確認。小物（弁当・おにぎり・どんぶり・レシート）は絵文字のまま

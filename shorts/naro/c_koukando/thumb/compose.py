@@ -1,6 +1,6 @@
 """素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D1〜D3・E1・E2。後ろに案の名前を書くとそれだけ作る）
 
-書体は M PLUS 1p の Black・Bold（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
+書体は M PLUS 1p の Black・ExtraBold・Bold（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
 """
 import sys
 from pathlib import Path
@@ -349,7 +349,7 @@ FIRE = [(0, (255, 255, 60)), (0.4, (255, 232, 0)), (1, (255, 96, 0))]
 SNOW = [(0, (255, 255, 255)), (1, (244, 244, 255))]
 
 
-def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5), face_font=None, body=0.012, track=0, fx=False):
+def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5), face_font=None, body=0.012, track=0, fx=0, hollow=None):
     """参考の文字の作り。下から、ネオンの光 → 右下へずらした赤い影 → 濃いふち → 立体の側面 → 白い細線 → 文字。"""
     name = face_font or ("MPLUS1p-Black-latin.ttf" if text.isascii() else FONT.name)
     f = ImageFont.truetype(str(FONT.with_name(name)), size)
@@ -396,7 +396,7 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
             r = round(size * 0.13) // 2 * 2 + 1
             inner = core.filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.MinFilter(r))
             m = ImageChops.subtract(m, inner)
-            layer.alpha_composite(solid(inner, edge))
+            layer.alpha_composite(solid(inner, hollow or edge))
         layer.alpha_composite(solid(m, rim))
     b = core.getbbox()
     face = Image.new("RGB", core.size)
@@ -405,8 +405,7 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
     if fx:
         # つや：線の上のふちを白く、下のふちを少し濃く
         s = max(2, round(size * 0.016))
-        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, s // 2, s)).point(lambda v: v * 0.8), "#ffffff"))
-        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, 0, -s)).point(lambda v: v * 0.3), "#3a1080"))
+        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, s // 2, s)).point(lambda v: v * 0.35), "#ffffff"))
         # キラキラ：線の太いところに小さく
         thick = np.argwhere(np.asarray(core.filter(ImageFilter.MinFilter(round(size * 0.05) // 2 * 2 + 1))) > 200)
         rnd = np.random.default_rng(3)
@@ -415,7 +414,7 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
             q = thick[j]
             if all(np.hypot(*(q - o)) > size * 0.42 for o in spots):
                 spots.append(q)
-        for i, (sy, sx) in enumerate(spots[:9]):
+        for i, (sy, sx) in enumerate(spots[:fx]):
             r = size * (0.075, 0.05, 0.06)[i % 3]
             pts = [(sx + (r if j % 2 == 0 else r * 0.2) * np.sin(j * np.pi / 4), sy - (r if j % 2 == 0 else r * 0.2) * np.cos(j * np.pi / 4)) for j in range(8)]
             m = Image.new("L", core.size)
@@ -601,7 +600,7 @@ def ref_layout():
     neon(im, "もしも", 48, -18, 96, SNOW, **SOFT)
     neon(im, "自分への", 40, 70, 128, SNOW, **SOFT)
     neon(im, "が見えたら？", 62, 434, 108, SNOW, **SOFT)
-    neon(im, "好感度", 34, 158, 228, HOT, edge="#1a0426", rim="#ffffff", side="#7a35e8", face_font="MPLUS1p-Bold-ja.ttf", body=0, track=0.035, fx=True, **SOFT)
+    neon(im, "好感度", 36, 170, 218, HOT, edge="#2a0630", rim="#ffffff", side="#7a35e8", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.015, fx=4, hollow="#561a78", **SOFT)
     for who, n in (("mate2", "5"), ("mate3", "12"), ("mate4", "3")):
         x, y = spots[who]
         neon(im, n, round(x) - (25 if len(n) == 1 else 53), round(y) - 112, 84, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1, blur=(12, 5))

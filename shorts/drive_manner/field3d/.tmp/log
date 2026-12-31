@@ -1,0 +1,19 @@
+299732 triangles
+ERROR Draco is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+05:33:21 | INFO: Starting glTF 2.0 export
+05:33:21 | INFO: Extracting primitive: Lot
+05:33:21 | INFO: Primitives created: 4
+05:33:21 | INFO: Extracting primitive: Path
+05:33:21 | INFO: Primitives created: 1
+05:33:21 | INFO: Extracting primitive: Plowed
+05:33:21 | INFO: Primitives created: 2
+05:33:21 | INFO: Extracting primitive: ExitRows
+05:33:21 | INFO: Primitives created: 2
+05:33:21 | INFO: Extracting primitive: Pad
+05:33:21 | INFO: Primitives created: 1
+05:33:21 | INFO: Extracting primitive: Sign
+05:33:21 | INFO: Primitives created: 4
+05:33:21 | INFO: Finished glTF 2.0 export in 0.3399627208709717 s
+
+field.glb 12192840 bytes

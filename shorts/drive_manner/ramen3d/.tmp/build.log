@@ -1,0 +1,63 @@
+348596 triangles
+ERROR Draco is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+05:31:13 | INFO: Starting glTF 2.0 export
+05:31:13 | INFO: Extracting primitive: World
+05:31:13 | INFO: Primitives created: 1
+05:31:13 | INFO: Extracting primitive: DiningRoom
+05:31:13 | INFO: Primitives created: 7
+05:31:13 | INFO: Extracting primitive: Counter
+05:31:13 | INFO: Primitives created: 7
+05:31:13 | INFO: Extracting primitive: EmptyBowl
+05:31:13 | INFO: Primitives created: 3
+05:31:13 | INFO: Extracting primitive: Ramen
+05:31:13 | INFO: Primitives created: 4
+05:31:13 | INFO: Extracting primitive: Steam
+05:31:13 | INFO: Primitives created: 1
+05:31:13 | INFO: Extracting primitive: EntryBan
+05:31:13 | INFO: Primitives created: 4
+05:31:13 | INFO: Extracting primitive: LaneHouses
+05:31:13 | INFO: Primitives created: 10
+05:31:13 | INFO: Extracting primitive: MainRoad
+05:31:13 | INFO: Primitives created: 6
+05:31:13 | INFO: Extracting primitive: NoCrossing312
+05:31:13 | INFO: Primitives created: 4
+05:31:13 | INFO: Extracting primitive: NorthBlock
+05:31:13 | INFO: Primitives created: 14
+05:31:13 | INFO: Extracting primitive: ParkingLot
+05:31:13 | INFO: Primitives created: 5
+05:31:13 | INFO: Extracting primitive: ParkingSign
+05:31:13 | INFO: Primitives created: 4
+05:31:13 | INFO: Extracting primitive: SideRoad
+05:31:13 | INFO: Primitives created: 4
+05:31:13 | INFO: Extracting primitive: SouthBlock
+05:31:13 | INFO: Primitives created: 13
+05:31:13 | INFO: Extracting primitive: Store
+05:31:14 | INFO: Primitives created: 11
+05:31:14 | INFO: Extracting primitive: Canopy
+05:31:14 | INFO: Primitives created: 4
+05:31:14 | INFO: Extracting primitive: Clock
+05:31:14 | INFO: Primitives created: 2
+05:31:14 | INFO: Extracting primitive: HourHand
+05:31:14 | INFO: Primitives created: 1
+05:31:14 | INFO: Extracting primitive: MinuteHand
+05:31:14 | INFO: Primitives created: 1
+05:31:14 | INFO: Extracting primitive: DoorL
+05:31:14 | INFO: Primitives created: 3
+05:31:14 | INFO: Extracting primitive: DoorR
+05:31:14 | INFO: Primitives created: 3
+05:31:14 | INFO: Extracting primitive: LunchHours
+05:31:14 | INFO: Primitives created: 2
+05:31:14 | INFO: Extracting primitive: Noren
+05:31:14 | INFO: Primitives created: 6
+05:31:14 | INFO: Extracting primitive: RamenPrice
+05:31:14 | INFO: Primitives created: 3
+05:31:14 | INFO: Extracting primitive: Roofline
+05:31:14 | INFO: Primitives created: 6
+05:31:14 | INFO: Extracting primitive: ServiceTag
+05:31:14 | INFO: Primitives created: 4
+05:31:14 | INFO: Extracting primitive: Utilities
+05:31:14 | INFO: Primitives created: 3
+05:31:14 | INFO: Finished glTF 2.0 export in 0.6837177276611328 s
+
+street.glb 16602092 bytes

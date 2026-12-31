@@ -1,0 +1,184 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "text": "臨時駐車場、無料！？ラッキー！",
+  "file": "lines/01_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "02",
+  "who": "farmer",
+  "text": "3日の夕方までですよ。",
+  "file": "lines/02_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "03",
+  "who": "kanamori",
+  "text": "はいはい、わかったって！",
+  "file": "lines/03_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "text": "このまま、旅行に行っちゃお！",
+  "file": "lines/04_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "05",
+  "who": "kanamori",
+  "text": "タダで停め放題、最高！",
+  "file": "lines/05_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "06",
+  "who": "farmer",
+  "text": "まだ1台、残ってるねぇ。",
+  "file": "lines/06_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "07",
+  "who": "farmer",
+  "text": "放送しても、来ないなぁ。",
+  "file": "lines/07_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "08",
+  "who": "kanamori",
+  "text": "いやぁ、いい湯だった！",
+  "file": "lines/08_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "09",
+  "who": "kanamori",
+  "text": "車、車…あ？",
+  "file": "lines/09_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "10",
+  "who": "kanamori",
+  "text": "なんだこれぇ！？",
+  "file": "lines/10_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "11",
+  "who": "farmer",
+  "text": "ああ、あんたの車かい。",
+  "file": "lines/11_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "text": "駐車場、どこ行ったんだよ！",
+  "file": "lines/12_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "13",
+  "who": "farmer",
+  "text": "ここ、もともと畑だよ。",
+  "file": "lines/13_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "text": "勝手に耕すなよ！",
+  "file": "lines/14_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "15",
+  "who": "farmer",
+  "text": "3日までって、書いたよ？",
+  "file": "lines/15_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "text": "小さくて、見えねぇよ！",
+  "file": "lines/16_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "17",
+  "who": "farmer",
+  "text": "これでもかい？",
+  "file": "lines/17_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "text": "も、もういい！出る！",
+  "file": "lines/18_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "text": "おい、進まねぇ！",
+  "file": "lines/19_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "20",
+  "who": "farmer",
+  "text": "ふかふかに、耕したからねぇ。",
+  "file": "lines/20_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "21",
+  "who": "kanamori",
+  "text": "どうすりゃいいんだよ！",
+  "file": "lines/21_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "22",
+  "who": "farmer",
+  "text": "道を作れば、出られるよ。",
+  "file": "lines/22_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "text": "俺が掘るのかよ！",
+  "file": "lines/23_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "24",
+  "who": "farmer",
+  "text": "いい手つきだねぇ。",
+  "file": "lines/24_farmer.wav",
+  "sec": 0
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "text": "旅行の疲れが、倍になった…！",
+  "file": "lines/25_kanamori.wav",
+  "sec": 0
+ },
+ {
+  "n": "26",
+  "who": "kanamori",
+  "text": "もう、タダは嫌だ！",
+  "file": "lines/26_kanamori.wav",
+  "sec": 0
+ }
+]

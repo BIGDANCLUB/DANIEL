@@ -619,3 +619,172 @@ def facade():
         garden(-6.35,-.85,1.38)
         garden(6.74,-.51,1.18)
         box(C,0,.005,-4.05,19.96,.09,8.1)
+
+def bowl(full):
+    # All dimensions in this function are local metres, relative to the countertop.
+    porcelain='fff6dc'
+    profile=[(0,.006),(.035,.006),(.036,.001),(.041,.0002),(.044,.002),(.045,.013),(.058,.02),(.087,.047),(.102,.069),(.11,.086),(.111,.09),(.11,.092),(.107,.092),(.105,.09),(.101,.079),(.093,.063),(.08,.047),(.056,.026),(.039,.018),(0,.018)]
+    lathe('China',0,0,0,profile,88,porcelain)
+    for y,r,t,col in [(.011,.044,.0013,red),(.089,.1106,.0014,red),(.068,.1015,.0013,red),(.084,.1032,.001,red),(.077,.1004,.0008,'daa346')]:
+        torus('China',0,y,0,r,t,88,6,col)
+    # Stepped red key pattern around the belly.
+    for i in range(40):
+        with pose(r=ry(i*tau/40)):
+            path=[(-.0083,.072),(-.0083,.084),(.004,.084),(.004,.076),(-.003,.076),(-.003,.080),(.0002,.080)]
+            tube('China',[(x,y,.1025+(y-.069)*.47) for x,y in path],.00112,5,red)
+    if not full:
+        cyl('Broth',0,.0185,0,.04,.0023,60,'b55217')
+        for j in range(6):
+            a=j*2.4
+            ell('Deli',.022*sin(a),.0199,.022*cos(a),.002,.0006,.003,9,5,'609636')
+        return
+    cyl('Broth',0,.069,0,.0977,.009,88,'ac4112')
+    torus('Broth',0,.0735,0,.0976,.0011,80,6,'d87a19')
+    R=Random(221)
+    for j in range(116):
+        a=R.uniform(0,tau)
+        r=R.uniform(.063,.096)
+        w=R.uniform(.00045,.002)
+        ell('Broth',r*sin(a),.0734,r*cos(a),w,.00038,w,8,4,R.choice(['e59114','ffbe32','f49d21']))
+    # Individual wavy noodles crest at different heights above the broth.
+    for j in range(36):
+        t=np.linspace(-1,1,49)
+        u=R.uniform(-.057,.057)
+        x=.068*t+.006*np.sin(t*9+j)
+        z=u+.006*np.cos(t*12+j)+.002*np.sin(t*23)
+        y=.073+R.uniform(.005,.013)*(1-t*t)+.003*np.cos(t*16+j*3)-.012*t**6
+        with pose(r=ry(.48*sin(j))):
+            tube('Deli',np.stack([x,y,z],1),.00189,6,R.choice(['ffbe49','ffd355','ffd775','f9ac2f']))
+    for j in range(3):
+        with pose(((j-1)*.035,.066,.067-abs(j-1)*.009),ry((j-1)*.44)@rx(.27)):
+            x,y=np.meshgrid(np.linspace(-.023,.023,11),np.linspace(0,.075,11))
+            z=.0018*np.sin(337*x)+.0007*np.sin(257*y+132*x)
+            surface('Seaweed',np.stack([x,y,z],2),c=rgb('273b22')*(.85+.42*np.sin(y*600+x*1340))[...,None])
+    # Braised pork belly, with an irregular spiral of fat and a caramelized edge.
+    for j in range(2):
+        with pose((-.039+.023*j,.082+.007*j,.031-.035*j),ry(.23)@rx(-.16)@rz(.08)):
+            cyl('Deli',0,0,0,.034,.007,42,'923713',.0012)
+            cyl('Deli',0,.0034,0,.0315,.0015,42,'db8158',.00042)
+            torus('Deli',0,.004,0,.029,.00153,40,5,'ffbc84')
+            a=np.linspace(0,4.8*pi,77)
+            r=.003+.00155*a+.0014*np.cos(a*3)
+            tube('Deli',np.stack([r*np.cos(a),.0041+a*0,r*np.sin(a)],1),.00136,6,'ffcb99')
+            for k in range(12):
+                r=R.uniform(.006,.029)
+                ell('Deli',r*sin(k*2.4),.0042,r*cos(k*2.4),.0013,.00041,.001,6,3,'ad471d')
+    for i in range(2):
+        with pose((.052+.009*i,.083+.003*i,-.023+.047*i),ry(-.81+i*.39)@rz(-.36)@rx(-.19)):
+            with pose(scale=[.93,1,1.2]):
+                lathe('China',0,0,0,[(0,-.022),(.014,-.018),(.022,-.009),(.023,.001),(.022,.003),(0,.003)],36,'fff1ce')
+                ell('Broth',0,.003,0,.014,.004,.013,32,8,'ff8100')
+                ell('Deli',.002,.006,0,.009,.0018,.009,20,6,'ff6300')
+    for i in range(4):
+        with pose((-.057+.008*i,.082+i*.002,-.039),ry(-.61-.16*i)@rx(.13)):
+            box('Deli',0,0,0,.008,.006,.057,.0016,'c07929')
+    for i in range(50):
+        a=R.uniform(0,tau); r=R.uniform(.002,.021)
+        with pose((.014+r*sin(a),.091+(.021-r)*.59+.003*sin(i),.014+r*cos(a)),rx(sin(i)*.94)@rz(cos(i)*.75)):
+            torus('Deli',0,0,0,R.uniform(.002,.0046),.001,10,5,R.choice(['67b432','87be23','31720e','d8ec74']))
+    with node('Steam',(0,.092,0)):
+        t,u=np.mgrid[0:1:320j,-1:1:128j]
+        w=.115+.418*t
+        a=np.exp(-((u-.32*np.sin(10*t)-.09*np.sin(23*t))/w)**2)
+        a*=np.sin(t*pi)**.91*(1-t)**.6
+        rgba=np.full((*a.shape,4),255,'uint8')
+        rgba[:,:,3]=np.uint8(a[::-1]*139)
+        ink('Vapour',Image.fromarray(rgba),png=True,alpha=.74,em='cbbcae',both=True,ao=0)
+        for j in range(5):
+            with pose(((j-2)*.024,0,.023*sin(j*2)),ry(.97*j)):
+                h=.258+.052*cos(j*3)
+                panel('Vapour',0,h/2,0,.098,h)
+
+def settings(x):
+    with pose((x,1.012,20.05)):
+        # Lacquered spoon, bamboo chopsticks, porcelain rest and water.
+        with pose((-.145,.008,-.018),ry(.26)):
+            lathe('China',0,0,0,[(0,0),(.015,.003),(.023,.018),(.022,.02),(.02,.019),(.014,.006),(0,.004)],24,red)
+            beam('China',(0,.012,-.019),(0,.046,-.12),.014,.008,.003,red)
+            box('China',0,-.004,0,.031,.008,.036,.003,red)
+        box('China',.143,.007,-.08,.047,.014,.021,.005,'276b73')
+        for s in [-1,1]:
+            tube(wood,[(.142+s*.004,.003,.093),(.148+s*.006,.021,-.138)],[.0021,.0038],8,'e7b267')
+        cyl('Pane',.188,.047,.099,.035,.094,24)
+        cyl('Skyglass',.188,.033,.099,.032,.064,24,'98c6ce')
+        torus('China',.188,.094,.099,.034,.0016,24,5,'c6dfdf')
+
+def interior():
+    with node('DiningRoom'):
+        with node('Counter'):
+            box('Bar',4.5,.966,20.22,8.08,.092,.84,.012,step=.29)
+            box(wood,4.5,.525,20.421,7.93,.798,.38,c='995c34')
+            box(wood,4.5,.168,20.409,7.957,.092,.436,c=dark)
+            beam(N,(.55,.351,20.04),(8.45,.351,20.04),.038)
+            for i in range(9):
+                beam(N,(.55+i*.986,.351,20.04),(.55+i*.986,.351,20.31),.029)
+            for i in range(8):
+                x=1.5+i*.86
+                with pose((x,0,19.51)):
+                    cyl(N,0,.139,0,.179,.034,24,1,.005)
+                    cyl(M,0,.415,0,.043,.55,16,rim)
+                    torus(N,0,.319,0,.149,.013,24,6)
+                    for j in range(3):
+                        beam(N,(0,.317,0),(.15*sin(j*tau/3),.317,.15*cos(j*tau/3)),.016)
+                    cyl(M,0,.643,0,.189,.044,28,dark,.008)
+                    cyl(M,0,.688,0,.193,.068,36,'a72015',.024)
+                    torus(M,0,.688,0,.192,.002,36,5,'ffd591')
+                if i in (4,5):
+                    settings(x)
+            for x in [1.1,3.06,4.41,6.97,8.04]:
+                with pose((x,1.012,20.485)):
+                    box(wood,0,.014,0,.336,.028,.163,.005,'795137')
+                    for k,col in enumerate(['b7290d','501b0b','cc944a']):
+                        u=-.112+.068*k
+                        cyl('China',u,.081,0,.028,.106,16,col,.005)
+                        cyl(M,u,.142,0,.021,.019,16,rim)
+                        cyl(M,u,.163,0,.008,.028,12,red)
+                        cyl(M,u,.083,0,.0284,.044,16,'ffdfa2')
+                    cyl('China',.097,.105,0,.052,.16,24,'27383b')
+                    for k in range(15):
+                        a=2.4*k
+                        beam(wood,(.097+.021*sin(a),.161,.021*cos(a)),(.097+.047*sin(a),.286+.024*cos(k),.048*cos(a)),.0065,c='ffc671')
+        with node('MinaseSeat',(5.8,.722,19.51)):pass
+        with node('Ramen',(5.8,1.012,20.05)):bowl(True)
+        with node('EmptyBowl',(4.94,1.012,20.05)):bowl(False)
+        for x in [1.44,3.5,5.8,7.79]:
+            with pose((x,2.36,20.26)):
+                cyl(M,0,.63,0,.009,1.126,8,dark)
+                cyl(M,0,.134,0,.061,.14,16,rim)
+                lathe(M,0,0,0,[(.237,-.046),(.222,0),(.153,.061),(.043,.098),(0,.098)],32,'334043')
+                cyl('Lamp',0,-.046,0,.223,.01,32)
+                ell('Lamp',0,-.05,0,.06,.053,.06)
+        # Wall cupboards and kitchen equipment leave a clear camera aisle.
+        box(N,4.5,.571,23.205,8.1,.915,.827)
+        box(N,4.5,1.044,23.205,8.2,.049,.891)
+        for i in range(10):
+            x=.9+i*.8
+            box(wood,x,.592,22.762,.763,.801,.073,c='753d20')
+            box(N,x,.859,22.707,.263,.022,.061)
+            if i%3==0:
+                cyl(N,x,1.295,23.091,.283,.468,24)
+                cyl(N,x,1.533,23.091,.298,.022,24)
+                cyl(M,x,1.562,23.091,.056,.048,12,rim)
+        for x in [1,4.5,8]:
+            box(N,x,2.317,23.11,2.77,.4,1.179)
+            box(N,x,2.98,23.33,1.6,.996,.6)
+        for x in [2.54,6.46]:
+            with pose((x,1.85,16.66)):
+                board('Lunch' if x<4 else 'Price',0,0,0,.935,.591)
+        for x in [-.46,9.46]:
+            with pose((x,1.97,19.39),ry(pi/2 if x<0 else -pi/2)):
+                board('Special',0,0,0,.54,1.008)
+        for i in range(8):
+            box(wood,.06+i*1.265,3.441,20.19,.135,.16,7.14,c='683927')
+
+if __name__=='__main__':
+    materials()
+    road()
+    traffic()
+    district()
+    facade()
+    interior()
+    scene("street")

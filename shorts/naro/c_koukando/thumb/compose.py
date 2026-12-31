@@ -1,4 +1,7 @@
-"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C の3案）"""
+"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C の3案）
+
+書体は M PLUS 1p Black（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
+"""
 import sys
 from pathlib import Path
 
@@ -203,8 +206,8 @@ def plan_b():
     im.alpha_composite(solid(ln, "#ffffff"))
     words(im, "みんな", 60, 20, 170, WHITE, outer="#2f7dff", glow="#1b57d8")
     words(im, "学校一の美少女", 930, 12, 125, WHITE, outer="#ff2f86", tilt=-2)
-    words(im, "好感度", 40, 640, 105, WHITE, outer="#2f7dff", glow="#1b57d8")
-    number(im, "3", 235, 925, 165)
+    words(im, "好感度", 35, 735, 88, WHITE, outer="#2f7dff", glow="#1b57d8")
+    number(im, "3", 200, 962, 128)
     number(im, "100", 1270, 905, 640)
     sparkle(im, ((1780, 380, 58, -14), (925, 420, 46, 18)), ((1810, 600, 36), (900, 640, 28), (1740, 250, 26)))
     return im

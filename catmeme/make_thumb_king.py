@@ -104,7 +104,7 @@ def tagbox(img, text, x, y, size=40, anchor="l", fill=WH, col=BLK):
     img.alpha_composite(box, (int(x), int(y)))
 
 
-def king2(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, deco, split=620, size=112, lh=330, rh=310, lx=175, rx=1120, lflip=False, rflip=True):
+def king2(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, deco, split=620, size=112, lh=330, rh=310, lx=175, rx=1120, lflip=False, rflip=True, tag_w=640):
     """焼肉きんぐ型の土台（type_a と同じ並び）を自分で組んで、deco(img) でセリフ・名札・国旗・エフェクトを足す"""
     from PIL import Image, ImageDraw
     W, H, top_h = T.W, T.H, 410
@@ -113,7 +113,7 @@ def king2(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, deco, 
     img.alpha_composite(T.fill_photo(right_bg, W - split - 4, top_h), (split + 4, 0))
     T.put_cat(img, left_cat, 0.6, lx, top_h, lh, lflip)
     T.put_cat(img, right_cat, 0.6, rx, top_h, rh, rflip)
-    t = T.runs([(tag, (T.RED, T.WHITE))], 50, 2, 640)   # 小見出しの札（焼肉きんぐ型）
+    t = T.runs([(tag, (T.RED, T.WHITE))], 50, 2, tag_w)   # 小見出しの札（焼肉きんぐ型）。長い時は tag_w で字を小さくして、左の名札の場所をあける
     box = Image.new("RGBA", (t.width + 50, t.height + 34), T.WHITE + (255,))
     ImageDraw.Draw(box).rectangle((0, 0, box.width - 1, box.height - 1), outline=T.BLACK, width=5)
     box.alpha_composite(t, (25, 17))
@@ -173,9 +173,10 @@ def kome3():
         say(img, "やっと\n安くなった！", 460, 50, "yellow", 54, rot=4)
         say(img, "こっちは\n4割減だ！！", 810, 80, "red", 64, rot=-3)
         b = burst("2704円", 240, 125, rot=-6); img.alpha_composite(b, (360, 215))
-        tagbox(img, "お客さん", hx, 356); tagbox(img, "農家", 1272, 356, anchor="r")
-    king2("news_07_thumb_n3.png", P7("thumb_left.jpg"), P7("thumb_right.jpg"), "excited_hodomoe_city_cat", CRY, "2026年のコメ",
-          [("コメが1年で", BK), ("4割安", R)], [("農家の受け取りも", BK), ("4割減", R)], d3, lx=160, lh=340, rx=1140, rh=320)
+        tagbox(img, "お客さん", 612, 356, anchor="r"); tagbox(img, "農家", 1272, 356, anchor="r")
+    # 12/31 ユーザー指定：小見出しは「令和米騒動から2年」
+    king2("news_07_thumb_n3.png", P7("thumb_left.jpg"), P7("thumb_right.jpg"), "excited_hodomoe_city_cat", CRY, "令和米騒動から2年",
+          [("コメが1年で", BK), ("4割安", R)], [("農家の受け取りも", BK), ("4割減", R)], d3, lx=160, lh=340, rx=1140, rh=320, tag_w=350)
 
 
 if __name__ == "__main__" and "07n" in sys.argv[1:]:

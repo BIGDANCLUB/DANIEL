@@ -1,4 +1,4 @@
-"""サムネ用の素材を透過で書き出す。python3 thumb/render.py {girl|girl_neon|boy|mob|extras|room} 出力先 [samples]"""
+"""サムネ用の素材を透過で書き出す。python3 thumb/render.py {girl|girl_neon|boy|mob|extras|room|room_day} 出力先 [samples]"""
 import sys
 from math import radians as rad
 from pathlib import Path
@@ -73,6 +73,20 @@ elif what == "extras":
         a = costume(k)
         a.rotation_euler.z = rad(yaw)
         save(sc, f"extra{i}")
+elif what == "room_day":
+    # 空と建物は透過にして、compose.py で青空を入れる
+    from sets import build_classroom
+
+    sc = scene_for(1920, 1080, 11.6, 3.0, -1.7, -0.25)
+    lamp((-4, 1.6, 6.5), 900, 3.5, "fff0d0")
+    lamp((0, -8, 5), 1050, 8, "eaf2ff")
+    room = build_classroom()
+    for o in room.children_recursive:
+        if o.name.startswith(("sky", "town", "glass")):
+            o.hide_render = True
+    sc.camera.location.z = 2.85 + 2.2
+    sc.camera.rotation_euler.x = rad(82)
+    save(sc, "room_day")
 else:
     from sets import build_classroom
 

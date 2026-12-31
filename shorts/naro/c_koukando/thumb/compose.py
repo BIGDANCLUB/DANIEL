@@ -417,10 +417,13 @@ def spark4(im, pts, color="#ffe600"):
 
 
 def neon_plan(stops, ray, halo, girl_glow, title):
-    im = night_room(stops)
-    shine(im, 1180, 420, ray, 70, halo)
+    if stops:
+        im = night_room(stops)
+        shine(im, 1180, 420, ray, 70, halo)
+    else:
+        im = day_room()
     # 下と四すみを暗く落とす
-    v = Image.new("L", (W, H), 175)
+    v = Image.new("L", (W, H), 175 if stops else 95)
     ImageDraw.Draw(v).ellipse((-150, -330, W + 150, H + 100), 0)
     im.alpha_composite(solid(v.filter(ImageFilter.GaussianBlur(150)), "#080428"))
     for i, (x, k) in enumerate(((150, "5"), (385, "12"), (620, "3"))):
@@ -467,9 +470,42 @@ def plan_e2():
     return neon_plan([(0, (20, 6, 50)), (0.35, (62, 20, 135)), (0.7, (128, 50, 220)), (1, (215, 110, 255))], "#ff6bf0", "#a13bff", "#ff5fe0", title_pink)
 
 
+def blue_sky():
+    im = ramp((W, H), [(0, (0, 96, 255)), (0.35, (30, 150, 255)), (0.6, (110, 205, 255)), (1, (170, 228, 255))]).convert("RGBA")
+    rnd = np.random.default_rng(7)
+    for cx, cy, w in ((170, 250, 200), (640, 330, 230), (900, 420, 240), (1480, 235, 230), (1760, 150, 170), (1560, 470, 260)):
+        m = Image.new("L", (W, H))
+        d = ImageDraw.Draw(m)
+        for k in np.linspace(-1, 1, 9):
+            r = w * (0.3 - 0.17 * abs(k)) * rnd.uniform(0.85, 1.2)
+            d.ellipse((cx + k * w * 0.8 - r, cy - r * 1.15, cx + k * w * 0.8 + r, cy + r * 0.8), 255)
+        d.rectangle((0, cy + w * 0.12, W, H), 0)
+        m = m.filter(ImageFilter.GaussianBlur(5))
+        im.alpha_composite(solid(m, "#bfe2ff"))
+        im.alpha_composite(solid(ImageChops.darker(m, ImageChops.offset(m, -8, -14)), "#ffffff"))
+    return im
+
+
+def day_room():
+    """青空の見える昼の教室。人物と文字が浮くよう、室内だけ少し青紫に寄せる。"""
+    room = Image.open(S / "room_day.png").convert("RGBA").resize((W, H))
+    al = room.getchannel("A")
+    c = ImageEnhance.Color(ImageEnhance.Contrast(room.convert("RGB")).enhance(1.12)).enhance(1.35)
+    c = Image.blend(c, ImageChops.multiply(c, ramp((W, H), [(0, (205, 200, 255)), (1, (150, 130, 235))])), 0.62).convert("RGBA")
+    c.putalpha(al)
+    im = blue_sky()
+    im.alpha_composite(c)
+    return im.convert("RGB").filter(ImageFilter.GaussianBlur(2.2)).convert("RGBA")
+
+
+def plan_f():
+    """E2 の人物と文字に、青空の見える教室。"""
+    return neon_plan(None, None, None, "#ff5fe0", title_pink)
+
+
 OUTFILE.mkdir(parents=True, exist_ok=True)
 sheet = None
-PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2))
+PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2), ("F", plan_f))
 PLANS = [p for p in PLANS if not args[2:] or p[0] in args[2:]]
 for i, (n, plan) in enumerate(PLANS):
     im = plan().convert("RGB")

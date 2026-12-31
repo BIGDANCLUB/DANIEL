@@ -571,7 +571,7 @@ def ref_layout():
         neon(im, n, round(x) - (25 if len(n) == 1 else 53), round(y) - 112, 84, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1, blur=(12, 5))
     neon(im, "あなた", 1530, 2, 112, SNOW, edge="#100818", line="#e8123c", glow="#ff5fd0", shift=(0.05, 0.05), tilt=-3, slant=0.1, blur=(14, 5))
     arrow(im, 1740, 300)
-    spark4(im, ((26, 300, 26), (800, 250, 28), (30, 470, 20), (792, 470, 22)))
+    spark4(im, ((26, 300, 26), (800, 250, 28), (30, 470, 20)))
     return im
 
 
@@ -591,7 +591,7 @@ def plan_h1():
 def plan_h2():
     """アプリの光る画面で「好感度100」。"""
     im = ref_layout()
-    x, y, w, h = 905, 28, 500, 236
+    x, y, w, h = 858, 24, 590, 244
     m = Image.new("L", (W, H))
     ImageDraw.Draw(m).rounded_rectangle((x, y, x + w, y + h), 34, 255)
     im.alpha_composite(solid(m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(24)), "#17c8ff"))
@@ -599,9 +599,9 @@ def plan_h2():
     m = Image.new("L", (W, H))
     ImageDraw.Draw(m).rounded_rectangle((x + 8, y + 8, x + w - 8, y + h - 8), 27, 240)
     im.alpha_composite(solid(m, "#0b1550"))
-    neon(im, "好感度", x + 42, y + 56, 62, SNOW, edge="#0b1550", line="#0b1550", glow="#17c8ff", shift=(0, 0), tilt=0, slant=0, blur=(6,))
-    hundred(im, x + 232, y - 8, 124)
-    gauge(im, x + 55, y + 168, w - 95, 44, 36)
+    neon(im, "好感度", x + 40, y + 47, 68, SNOW, edge="#0b1550", line="#0b1550", glow="#0b1550", shift=(0, 0), tilt=0, slant=0, blur=(3,))
+    hundred(im, x + 290, y - 16, 136)
+    gauge(im, x + 58, y + 174, w - 100, 44, 36)
     for h_ in ((1355, 500, 52, -14), (1330, 640, 32, 14), (825, 400, 42, 16)):
         heart(im, *h_)
     return im

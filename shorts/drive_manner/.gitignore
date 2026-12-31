@@ -9,3 +9,4 @@ hoso3d/.tmp/
 dm02[1-9]/audio/takes/
 dm02[0-9]/audio/fixed/
 dm02[0-9]/audio/.ref/
+*/.tmp/

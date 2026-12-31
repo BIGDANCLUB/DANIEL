@@ -587,6 +587,44 @@ def plan_g():
 SOFT = dict(blur=(16, 6))
 
 
+def title_stack(im, top=16, gap=5):
+    """4行を上からつめる。ふちと影まで含めた形が、前の行と当たらない位置に置く。"""
+    k = dict(edge="#2a0630", side="#7a35e8", hollow="#561a78")
+    pale = [(0, (255, 255, 255)), (0.5, (255, 250, 255)), (0.62, (255, 200, 242)), (1, (255, 130, 218))]
+    lines = (
+        ("もしも", 48, 84, SNOW, dict(wide=0.105, shift=(0.02, 0.025)), (16, 6)),
+        ("自分への", 42, 112, SNOW, dict(wide=0.105, shift=(0.02, 0.025)), (16, 6)),
+        ("好感度", 36, 198, HOT, dict(k, wide=0.1, rim="#ffffff", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.03, fx=4), (16, 6)),
+        ("が見えたら？", 48, 104, pale, dict(k, wide=0.105, line="#ff1458", glow="#ff2fc4", rim="#ff3fc0", shift=(0.035, 0.045), face_font="MPLUS1p-Black-ja.ttf", body=0.006, fx=4), (30, 16, 8, 5)),
+    )
+    taken = np.zeros((H, W), bool)
+    todo = []
+    for text, x, size, stops, opt, blur in lines:
+        shape = Image.new("RGBA", (W, H))
+        base = 330
+        neon(shape, text, x, base, size, stops, blur=(), **opt)
+        ink = np.asarray(shape.getchannel("A")) > 90
+        rows = np.where(ink.any(1))[0]
+        first, last = rows[0], rows[-1]
+        y = top - first
+        while True:
+            lo, hi = first + y, last + y + 1
+            if not (ink[first : last + 1] & taken[lo:hi]).any():
+                break
+            y += 1
+        for g in range(-gap, 1):
+            taken[lo + g : hi + g] |= ink[first : last + 1]
+        # 次の行のために、下へ gap だけ余白をとる
+        for g in range(1, gap + 1):
+            taken[lo + g : hi + g] |= ink[first : last + 1]
+        todo.append((text, x, base + y, size, stops, opt, blur))
+    # 光は先に全部しき、文字の本体を上に重ねる（光が前の行の文字にかからない）
+    for text, x, y, size, stops, opt, blur in todo:
+        neon(im, text, x, y, size, stops, blur=blur, **opt)
+    for text, x, y, size, stops, opt, blur in todo:
+        neon(im, text, x, y, size, stops, blur=(), **opt)
+
+
 def ref_layout():
     """左上に4段の文字、中央に美少女、右に横顔の「あなた」、後ろに生徒。"""
     import json
@@ -597,10 +635,7 @@ def ref_layout():
     paste(im, g, 1050 - g.width // 2, 290, 9, "#ff7fe6")
     b = pop(cut("boy_ref", 1330, 1.06))
     paste(im, b, 1660 - b.width // 2, 262, 9, "#58c8ff")
-    neon(im, "もしも", 48, -18, 96, SNOW, **SOFT)
-    neon(im, "自分への", 40, 70, 128, SNOW, **SOFT)
-    neon(im, "が見えたら？", 62, 434, 108, SNOW, **SOFT)
-    neon(im, "好感度", 36, 170, 218, HOT, edge="#2a0630", rim="#ffffff", side="#7a35e8", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.015, fx=4, hollow="#561a78", **SOFT)
+    title_stack(im)
     for who, n in (("mate2", "5"), ("mate3", "12"), ("mate4", "3")):
         x, y = spots[who]
         neon(im, n, round(x) - (25 if len(n) == 1 else 53), round(y) - 112, 84, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1, blur=(12, 5))

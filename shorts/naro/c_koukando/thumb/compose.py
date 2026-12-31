@@ -503,10 +503,8 @@ def plan_f():
     return neon_plan(None, None, None, "#ff5fe0", title_pink)
 
 
-def plan_g():
+def classroom():
     """奥行きのある教室。黒板・蛍光灯・右の窓の青空・席の生徒。"""
-    import json
-
     room = Image.open(S / "class3d.png").convert("RGBA").resize((W, H))
     al = room.getchannel("A")
     c = ImageEnhance.Color(ImageEnhance.Contrast(room.convert("RGB")).enhance(1.1)).enhance(1.28)
@@ -521,6 +519,14 @@ def plan_g():
     for x, w, k in ((1890, 150, 70), (1660, 110, 60), (1470, 80, 48)):
         d.polygon([(x, 60), (x + w, 60), (x + w - 900, H), (x - 980 - w, H)], k)
     im.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(26)), "#fff3cf"))
+    return im
+
+
+def plan_g():
+    """教室に、E2 の人物と文字。"""
+    import json
+
+    im = classroom()
     spots = json.loads((S / "class3d.json").read_text())
     g = pop(cut("girl_neon", 1200, 1.02))
     paste(im, g, 1150 - g.width // 2, 325, 9, "#ff7fe6")
@@ -543,9 +549,78 @@ def plan_g():
     return im
 
 
+SOFT = dict(blur=(16, 6))
+
+
+def ref_layout():
+    """左上に4段の文字、中央に美少女、右に横顔の「あなた」、後ろに生徒。"""
+    import json
+
+    im = classroom()
+    spots = json.loads((S / "class3d.json").read_text())
+    g = pop(cut("girl_ref", 1300, 1.02))
+    paste(im, g, 1050 - g.width // 2, 290, 9, "#ff7fe6")
+    b = pop(cut("boy_ref", 1330, 1.06))
+    paste(im, b, 1660 - b.width // 2, 262, 9, "#58c8ff")
+    neon(im, "もしも", 48, -18, 96, SNOW, **SOFT)
+    neon(im, "自分への", 40, 70, 128, SNOW, **SOFT)
+    neon(im, "が見えたら？", 62, 434, 108, SNOW, **SOFT)
+    neon(im, "好感度", 36, 176, 212, HOT, edge="#2a0630", rim="#ffffff", side="#7a35e8", **SOFT)
+    for who, n in (("mate2", "5"), ("mate3", "12"), ("mate4", "3")):
+        x, y = spots[who]
+        neon(im, n, round(x) - (25 if len(n) == 1 else 53), round(y) - 112, 84, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1, blur=(12, 5))
+    neon(im, "あなた", 1530, 2, 112, SNOW, edge="#100818", line="#e8123c", glow="#ff5fd0", shift=(0.05, 0.05), tilt=-3, slant=0.1, blur=(14, 5))
+    arrow(im, 1740, 300)
+    spark4(im, ((26, 300, 26), (800, 250, 28), (30, 470, 20), (792, 470, 22)))
+    return im
+
+
+def hundred(im, x, y, size):
+    neon(im, "100", x, y, size, FIRE, edge="#140008", line="#ff2a2a", glow="#ff2020", rim="#ff1c1c", shift=(0.012, 0.016), tilt=0, slant=0.06, blur=(26, 10, 5))
+
+
+def plan_h1():
+    """参考と同じ構図。頭の上に100、二人の間にハート。"""
+    im = ref_layout()
+    hundred(im, 850, -30, 220)
+    for h in ((1355, 500, 52, -14), (1330, 640, 32, 14), (1350, 330, 30, 12), (825, 400, 42, 16)):
+        heart(im, *h)
+    return im
+
+
+def plan_h2():
+    """アプリの光る画面で「好感度100」。"""
+    im = ref_layout()
+    x, y, w, h = 905, 28, 500, 236
+    m = Image.new("L", (W, H))
+    ImageDraw.Draw(m).rounded_rectangle((x, y, x + w, y + h), 34, 255)
+    im.alpha_composite(solid(m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(24)), "#17c8ff"))
+    im.alpha_composite(solid(m, "#5ff0ff"))
+    m = Image.new("L", (W, H))
+    ImageDraw.Draw(m).rounded_rectangle((x + 8, y + 8, x + w - 8, y + h - 8), 27, 240)
+    im.alpha_composite(solid(m, "#0b1550"))
+    neon(im, "好感度", x + 42, y + 56, 62, SNOW, edge="#0b1550", line="#0b1550", glow="#17c8ff", shift=(0, 0), tilt=0, slant=0, blur=(6,))
+    hundred(im, x + 232, y - 8, 124)
+    gauge(im, x + 55, y + 168, w - 95, 44, 36)
+    for h_ in ((1355, 500, 52, -14), (1330, 640, 32, 14), (825, 400, 42, 16)):
+        heart(im, *h_)
+    return im
+
+
+def plan_h3():
+    """二人の間に「好き！」の大きなハート。"""
+    im = ref_layout()
+    hundred(im, 850, -26, 205)
+    heart(im, 1385, 350, 150, -8)
+    neon(im, "好き！", 1272, 262, 92, SNOW, edge="#8a0044", line="#8a0044", glow="#ff2f96", tilt=-6, slant=0.08, blur=(8,))
+    for h in ((1335, 590, 40, -14), (1335, 700, 26, 14), (825, 400, 42, 16), (1500, 180, 30, 14)):
+        heart(im, *h)
+    return im
+
+
 OUTFILE.mkdir(parents=True, exist_ok=True)
 sheet = None
-PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2), ("F", plan_f), ("G", plan_g))
+PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2), ("F", plan_f), ("G", plan_g), ("H1", plan_h1), ("H2", plan_h2), ("H3", plan_h3))
 PLANS = [p for p in PLANS if not args[2:] or p[0] in args[2:]]
 for i, (n, plan) in enumerate(PLANS):
     im = plan().convert("RGB")

@@ -1,4 +1,4 @@
-"""サムネ用の素材を透過で書き出す。python3 thumb/render.py {girl|girl_neon|boy|mob|extras|room|room_day|class3d} 出力先 [samples]"""
+"""サムネ用の素材を透過で書き出す。python3 thumb/render.py {girl|girl_neon|boy|girl_ref|boy_ref|mob|extras|room|room_day|class3d} 出力先 [samples]"""
 import sys
 from math import radians as rad
 from pathlib import Path
@@ -60,6 +60,63 @@ elif what == "boy":
     reach(a, "R", (-0.62, -0.78, 2.42))
     startled(a, Y, True)
     save(sc, "boy")
+elif what == "girl_ref":
+    # 相手のほうを向き、口もとに手を当ててウインク
+    from PIL import Image, ImageDraw, ImageFilter
+
+    from keepsake_faces import artwork6
+    from parts import GIRL
+
+    sc = scene_for(1500, 1500, 3.4, 2.5)
+    rims("35c4ff", "ff4fd8")
+    a = costume(M)
+    epilogue.ready(sc, sc.camera, {M: a}, None)
+    a.rotation_euler.z = rad(20)
+    a["head"].rotation_euler = (rad(5), rad(-9), rad(4))
+
+    def wink():
+        im = artwork6(GIRL, "bloom", True, False).convert("RGB")
+        shut = artwork6(GIRL, "bloom", True, True).convert("RGB")
+        im.paste(shut.crop((830, 780, 1330, 1225)), (830, 780))
+        m = Image.new("L", im.size)
+        for x in (484, 1116):
+            ImageDraw.Draw(m).ellipse((x - 200, 1175, x + 200, 1335), 120)
+        im.paste("#ff3c70", mask=m.filter(ImageFilter.GaussianBlur(55)))
+        return im
+
+    epilogue.texture(a, "wink", wink)
+    reach(a, "R", (-0.1, -0.82, 2.12))
+    save(sc, "girl_ref")
+elif what == "boy_ref":
+    # 右から向き合う横顔。赤面と汗
+    from PIL import Image, ImageDraw, ImageFilter
+
+    sc = scene_for(1500, 1500, 3.4, 2.6)
+    rims("ff8fd0", "8fb4ff")
+    a = costume(Y)
+    a.rotation_euler.z = rad(-58)
+    a["head"].rotation_euler = (rad(-3), rad(-3), rad(4))
+    plain = epilogue.texture
+
+    def flushed(actor, name, draw):
+        def more():
+            im = draw().convert("RGB")
+            m = Image.new("L", im.size)
+            for x in (470, 1130):
+                ImageDraw.Draw(m).ellipse((x - 190, 1175, x + 190, 1330), 170)
+            im.paste("#ff4a5a", mask=m.filter(ImageFilter.GaussianBlur(48)))
+            d = ImageDraw.Draw(im)
+            for x, y, r in ((330, 1010, 44),):
+                d.polygon([(x, y - r * 2.3), (x - r, y), (x + r, y)], "#d8f4ff")
+                d.ellipse((x - r, y - r, x + r, y + r), "#d8f4ff")
+                d.ellipse((x - r * 0.5, y - r * 0.2, x, y + r * 0.5), "white")
+            return im
+
+        plain(actor, name + ".flush", more)
+
+    epilogue.texture = flushed
+    startled(a, Y, False)
+    save(sc, "boy_ref")
 elif what == "mob":
     sc = scene_for(1500, 1500, 3.0, 2.62)
     rims("9fd0ff", "cfe6ff")
@@ -151,7 +208,7 @@ elif what == "class3d":
         y = -4 + i * 1.2
         ob = part("木", _daylight(rng.choice(["62b34f", "7cc95a", "4fa352"]), 0.75), (R + 5, y + rng.uniform(-0.4, 0.4), 1.25 + rng.uniform(-0.3, 0.5)), (2.2, 2.0, 2.0), 0.9)
     # 机と生徒
-    seats = {"mate2": (-4.62, 0.35), "mate3": (-3.12, 0.35), "mate4": (-1.62, 0.35), "mate5": (2.55, 4.9), "mate6": (3.85, 5.3)}
+    seats = {"mate2": (-4.62, 0.35), "mate3": (-3.12, 0.35), "mate4": (-1.62, 0.35), "mate5": (3.0, 4.3), "mate6": (4.02, 5.1)}
     for x in (-6.4, -4.4, -2.4, -0.4, 1.3):
         _desk(room, x, 4.1, rng.uniform(-0.04, 0.04))
     heads = {}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The real Shibuya</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/anton/400.css"><link rel="stylesheet" href="/node_modules/@fontsource/inter/800.css"><link rel="stylesheet" href="/node_modules/@fontsource/inter/900.css"><link rel="stylesheet" href="/node_modules/@fontsource/noto-sans-jp/900.css">
+<style>
+* { box-sizing: border-box; margin: 0 } body { background: #000; font-family: Inter, 'Noto Sans JP', sans-serif; color: #fff }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden } #c { position: absolute; inset: 0 } #ui { position: absolute; inset: 0 }
+#top { position: absolute; left: 80px; top: 64px } #row { display: flex; align-items: center; gap: 24px } #num { width: 92px; height: 92px; align-items: center; justify-content: center; background: #ffd21f; color: #111; font: 400 60px Anton } #title { font: 400 84px/1 Anton; text-shadow: 0 4px 18px #000a } #place { font-weight: 800; font-size: 28px; margin-top: 12px; text-shadow: 0 2px 10px #000c }
+#sub { position: absolute; left: 0; right: 0; bottom: 74px; text-align: center; font-weight: 800; font-size: 44px; text-shadow: 0 3px 14px #000d } #credit { position: absolute; right: 28px; bottom: 18px; font-size: 16px; opacity: .75 }
+.pin { position: absolute; transform: translate(-50%, -100%); text-align: center; white-space: nowrap } .pin b { display: inline-block; background: #ffd21f; color: #111; font-weight: 900; font-size: 26px; padding: 6px 14px } .pin span { display: block; font-size: 18px; font-weight: 800; text-shadow: 0 2px 8px #000 } .pin i { display: block; width: 3px; margin: 0 auto; background: #ffd21f }
+</style></head><body>
+<div id="stage"><canvas id="c"></canvas><div id="ui"><div id="pins"></div><div id="top"><div id="row"><div id="num"></div><div id="title"></div></div><div id="place"></div></div><div id="sub"></div><div id="credit"></div></div></div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script>globalThis.FILM_LOOK = new URLSearchParams(location.search).get('look') || '';</script>
+<script type="module" src="./main.js"></script>
+</body></html>

@@ -5,10 +5,11 @@ export const CURV = 1 / (2 * 7.4e6);          // earth curvature drop (with stan
 export const curvC = { value: new THREE.Vector2(0, 0) };      // where the drop is zero
 const rad = d => d * Math.PI / 180;
 const DAWN = globalThis.FILM_LOOK === 'dawn', DUSK = DAWN || globalThis.FILM_LOOK === 'dusk';      // low golden sun over the sea, for single takes (drawn in a run of their own: LOOK=dusk)
-export const [SUN_AZ, SUN_EL] = DAWN ? [119, 3.6] : DUSK ? [236, 8.8] : globalThis.FILM_SUN || [222, 24];       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
+export const NIGHT = globalThis.FILM_LOOK === 'night';      // blue hour: the sun is down, the city lights are on
+export const [SUN_AZ, SUN_EL] = NIGHT ? [262, 24] : DAWN ? [119, 3.6] : DUSK ? [236, 8.8] : globalThis.FILM_SUN || [222, 24];       // the sun that lit the survey photo (fitted: 222 deg, 21 deg), raised a touch
 export const sunDir = new THREE.Vector3(Math.sin(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)), Math.sin(rad(SUN_EL)), -Math.cos(rad(SUN_AZ)) * Math.cos(rad(SUN_EL)));
-export const SUN_COLOR = DUSK ? new THREE.Color(1.0, 0.66, 0.34) : new THREE.Color(1.0, 0.85, 0.66);
-export const SUN_POWER = DUSK ? 5.6 : 6.0;
+export const SUN_COLOR = NIGHT ? new THREE.Color(0.52, 0.62, 1.0) : DUSK ? new THREE.Color(1.0, 0.66, 0.34) : new THREE.Color(1.0, 0.85, 0.66);
+export const SUN_POWER = NIGHT ? 0.10 : DUSK ? 5.6 : 6.0;
 
 // Clear late-autumn afternoon sky, linear radiance. d must be normalised.
 export const SKY_GLSL = `
@@ -18,6 +19,8 @@ export const SKY_GLSL = `
     vec3 c = mix(vec3(0.070, 0.225, 0.62), vec3(0.36, 0.62, 0.98), t);
     ${DUSK ? 'float w = 0.5 + 0.5 * mu; c = mix(vec3(0.030, 0.20, 0.72), vec3(0.16, 0.50, 0.98), exp(-h * 3.0)); c = mix(c, vec3(1.0, 0.90, 0.58) * 0.95, 0.85 * exp(-h * 11.0)); c = mix(c, vec3(1.45, 0.98, 0.34) * 1.15, clamp(1.1 * pow(w, 30.0) * exp(-h * 1.2), 0.0, 0.95));' : ''}
     c = mix(c, vec3(0.80, 0.83, 0.84), t2 * ${DUSK ? '0.12' : '0.62'});
+    ${NIGHT ? `{ float w = 0.5 + 0.5 * dot(normalize(vec3(d.x, 0.0, d.z) + 1e-5), normalize(vec3(SUN.x, 0.0, SUN.z)));
+      vec3 n = mix(vec3(0.010, 0.026, 0.085), vec3(0.045, 0.085, 0.20), exp(-h * 3.2)); n = mix(n, vec3(0.13, 0.13, 0.20), 0.75 * exp(-h * 9.0)); n += vec3(0.62, 0.26, 0.10) * pow(w, 5.0) * exp(-h * 10.0) * 0.55 + vec3(0.20, 0.07, 0.16) * pow(w, 3.0) * exp(-h * 4.0) * 0.45; return n; }` : ''}
     float g = max(mu, 0.0);
     c += vec3(1.0, 0.78, 0.50) * (0.16 * pow(g, 4.0) * (0.4 + t) + 0.42 * pow(g, 28.0) + 1.5 * pow(g, 420.0))${DUSK ? ' + vec3(1.0, 0.70, 0.30) * (0.9 * pow(g, 60.0) + 7.0 * pow(g, 1500.0))' : ''};
     return c * 1.05;
@@ -41,11 +44,11 @@ export function makeSky({ clouds = true, ground = false, sat = 1 } = {}) {
           vec2 q = mat2(0.86, 0.5, -0.5, 0.86) * p; float ci = fbm(q * vec2(0.9, 3.4) + vec2(uTime * 0.004, 7.0)); ci = smoothstep(0.50, 0.86, ci) * smoothstep(0.32, 0.62, fbm(p * 0.55 + 4.0));
           // a low bank of small cumulus towards the horizon
           vec2 r = vec2(atan(d.x, d.z) * 9.0, d.y * 34.0); float cu = fbm(r * vec2(1.0, 1.5) + vec2(uTime * 0.01, 1.0)); cu = smoothstep(0.52, 0.66, cu + 0.10 - abs(d.y - 0.045) * 4.2) * smoothstep(0.004, 0.022, d.y);
-          float lit = 0.62 + 0.55 * pow(max(dot(d, SUN), 0.0), 3.0);
-          c = mix(c, vec3(1.25, 1.18, 1.10) * lit + 0.25, ci * ${DUSK ? '0.34' : '0.50'});
-          c = mix(c, vec3(1.10, 1.03, 0.97) * lit + 0.18, cu * ${DUSK ? '0.15' : '0.55'});
+          float lit = ${NIGHT ? '0.10' : '0.62 + 0.55 * pow(max(dot(d, SUN), 0.0), 3.0)'};
+          c = mix(c, vec3(1.25, 1.18, 1.10) * lit + ${NIGHT ? '0.01' : '0.25'}, ci * ${NIGHT ? '0.35 * ' : ''}${DUSK ? '0.34' : '0.50'});
+          c = mix(c, vec3(1.10, 1.03, 0.97) * lit + ${NIGHT ? '0.01' : '0.18'}, cu * ${DUSK ? '0.15' : '0.55'});
         }` : ''}
-        ${ground ? 'if (d.y < 0.0) c = mix(c, vec3(0.20, 0.19, 0.17), smoothstep(0.0, -0.08, d.y));' : 'c += vec3(40.0, 33.0, 24.0) * smoothstep(0.99996, 0.99999, dot(d, SUN));' + (DUSK ? '{ vec3 e = normalize(cross(vec3(0.0, 1.0, 0.0), SUN)), n = cross(SUN, e), q = d - SUN; float r = length(q), a = atan(dot(q, n), dot(q, e)); if (dot(d, SUN) > 0.0) c += vec3(1.0, 0.72, 0.34) * 5.0 * exp(-r * 26.0) * (pow(abs(cos(a * 4.0 + 0.3)), 40.0) + 0.6 * pow(abs(cos(a * 4.0 + 1.1)), 70.0)); }' : '')}
+        ${ground ? 'if (d.y < 0.0) c = mix(c, vec3(' + (NIGHT ? '0.05, 0.045, 0.045' : '0.20, 0.19, 0.17') + '), smoothstep(0.0, -0.08, d.y));' : (NIGHT ? '' : 'c += vec3(40.0, 33.0, 24.0) * smoothstep(0.99996, 0.99999, dot(d, SUN));') + (DUSK && !NIGHT ? '{ vec3 e = normalize(cross(vec3(0.0, 1.0, 0.0), SUN)), n = cross(SUN, e), q = d - SUN; float r = length(q), a = atan(dot(q, n), dot(q, e)); if (dot(d, SUN) > 0.0) c += vec3(1.0, 0.72, 0.34) * 5.0 * exp(-r * 26.0) * (pow(abs(cos(a * 4.0 + 0.3)), 40.0) + 0.6 * pow(abs(cos(a * 4.0 + 1.1)), 70.0)); }' : '')}
         ${sat < 1 ? `c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, ${sat.toFixed(2)});` : ''}
         gl_FragColor = vec4(c, 1.0);
       }` });
@@ -233,7 +236,7 @@ export class Film {
   end(exposure) {
     let src = this.acc.texture, w = this.w, h = this.h;
     this.b.forEach(([a, b], i) => {
-      this.mDown.uniforms.t.value = src; this.mDown.uniforms.uPx.value.set(1 / w, 1 / h); this.mDown.uniforms.uCut.value = i ? 0 : 1.6; this.pass(this.mDown, a);
+      this.mDown.uniforms.t.value = src; this.mDown.uniforms.uPx.value.set(1 / w, 1 / h); this.mDown.uniforms.uCut.value = i ? 0 : NIGHT ? 0.35 : 1.6; this.pass(this.mDown, a);
       this.mBlur.uniforms.t.value = a.texture; this.mBlur.uniforms.uD.value.set(1 / a.width, 0); this.pass(this.mBlur, b);
       this.mBlur.uniforms.t.value = b.texture; this.mBlur.uniforms.uD.value.set(0, 1 / a.height); this.pass(this.mBlur, a); src = a.texture; w = a.width; h = a.height;
       this.mOut.uniforms['b' + i].value = a.texture;

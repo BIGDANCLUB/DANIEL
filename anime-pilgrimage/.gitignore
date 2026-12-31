@@ -34,3 +34,11 @@ channel/out/
 04-slamdunk-long/voice/out/
 04-slamdunk-long/voice/se/
 04-slamdunk-long/voice/hook/
+05-shibuya/3d/*/build/
+05-shibuya/3d/*/cache/
+05-shibuya/3d/preview/
+05-shibuya/3d/private/
+05-shibuya/3d/stills/*.png
+05-shibuya/voice/lines/
+05-shibuya/voice/out/
+05-shibuya/voice/se/

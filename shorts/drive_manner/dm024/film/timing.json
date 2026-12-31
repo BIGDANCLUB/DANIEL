@@ -171,12 +171,12 @@
   "n": "15",
   "who": "minase",
   "file": "lines/15_minase.wav",
-  "text": "えっ、キララさん！？",
+  "text": "えっ、さっきの人！？",
   "start": 32.21,
-  "end": 33.4,
+  "end": 33.66,
   "trim10ms": [
    0,
-   119
+   145
   ]
  },
  {
@@ -184,8 +184,8 @@
   "who": "kirara",
   "file": "lines/16_kirara.wav",
   "text": "はぁ！？なんで柵があるのよ！",
-  "start": 33.52,
-  "end": 35.72,
+  "start": 33.78,
+  "end": 35.98,
   "trim10ms": [
    0,
    220
@@ -196,8 +196,8 @@
   "who": "minase",
   "file": "lines/17_minase.wav",
   "text": "アクセル、踏みましたよね？",
-  "start": 35.84,
-  "end": 37.39,
+  "start": 36.1,
+  "end": 37.65,
   "trim10ms": [
    0,
    155
@@ -208,8 +208,8 @@
   "who": "kirara",
   "file": "lines/18_kirara.wav",
   "text": "草履のせいよ！",
-  "start": 37.51,
-  "end": 38.87,
+  "start": 37.77,
+  "end": 39.13,
   "trim10ms": [
    0,
    136
@@ -220,8 +220,8 @@
   "who": "minase",
   "file": "lines/19_minase.wav",
   "text": "だから、言ったのに…。",
-  "start": 38.99,
-  "end": 40.7,
+  "start": 39.25,
+  "end": 40.96,
   "trim10ms": [
    0,
    171
@@ -232,8 +232,8 @@
   "who": "kirara",
   "file": "lines/20_kirara.wav",
   "text": "泣きたいのは、こっちよ！",
-  "start": 40.82,
-  "end": 42.16,
+  "start": 41.08,
+  "end": 42.42,
   "trim10ms": [
    0,
    134
@@ -244,8 +244,8 @@
   "who": "minase",
   "file": "lines/21_minase.wav",
   "text": "柵の修理代、請求されるかも。",
-  "start": 42.28,
-  "end": 45.18,
+  "start": 42.54,
+  "end": 45.44,
   "trim10ms": [
    0,
    290
@@ -256,8 +256,8 @@
   "who": "kirara",
   "file": "lines/22_kirara.wav",
   "text": "ええっ、修理代！？",
-  "start": 45.3,
-  "end": 47.0,
+  "start": 45.56,
+  "end": 47.26,
   "trim10ms": [
    0,
    170
@@ -268,8 +268,8 @@
   "who": "minase",
   "file": "lines/23_minase.wav",
   "text": "まず、警察と神社に連絡です。",
-  "start": 47.12,
-  "end": 49.26,
+  "start": 47.38,
+  "end": 49.52,
   "trim10ms": [
    0,
    214
@@ -280,8 +280,8 @@
   "who": "kirara",
   "file": "lines/24_kirara.wav",
   "text": "もう、最悪ーっ！！",
-  "start": 49.38,
-  "end": 51.2,
+  "start": 49.64,
+  "end": 51.46,
   "trim10ms": [
    0,
    182

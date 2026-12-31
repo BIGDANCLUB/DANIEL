@@ -61,15 +61,9 @@
  "lines": [
   {
    "who": "minase",
-   "say": "柵の修理代、請求されるかも。",
-   "tone": "あきれて、淡々と",
-   "out": "takes/21_minase.wav"
-  },
-  {
-   "who": "minase",
-   "say": "まず、警察と神社に連絡です。",
-   "tone": "落ち着いて、きっぱりと言い切る",
-   "out": "takes/23_minase.wav"
+   "say": "えっ、さっきの人！？",
+   "tone": "参拝の帰りに大きな音がして、ふり返り、びっくりして",
+   "out": "takes/15_minase.wav"
   }
  ]
 }

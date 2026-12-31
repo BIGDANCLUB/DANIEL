@@ -37,8 +37,13 @@ const treeHook = { key: 'tree', uniforms: {}, vert: '', move: `
 ` };
 // the light of lamps and shop windows on the ground (build/glow.jpg)
 const glowTex = { value: null }, glowRect = { value: new THREE.Vector4(0, 0, 1, 1) }, glowGain = { value: 0 };
-const groundHook = { key: 'glow', uniforms: { uGlow: glowTex, uGlowR: glowRect, uGlowG: glowGain }, vert: '', move: '', frag: 'uniform sampler2D uGlow; uniform vec4 uGlowR; uniform float uGlowG;',
-  colour: '{ vec2 q = (vWp.xz - uGlowR.xy) / (uGlowR.zw - uGlowR.xy); if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) { vec3 g = pow(texture2D(uGlow, vec2(q.x, 1.0 - q.y)).rgb, vec3(2.2)); totalEmissiveRadiance += (diffuseColor.rgb * 0.85 + 0.02) * g * uGlowG; } else { float cam = distance(cameraPosition, vWp), low = smoothstep(130.0, 40.0, vWp.y) * step(0.6, vWp.y) * min(uGlowG, 1.0); vec2 w = vWp.xz / 38.0, i = floor(w); float fp = max(length(dFdx(w)), length(dFdy(w))), r = h21(i), town = smoothstep(0.30, 0.62, vn(vWp.xz / 900.0) * 0.6 + vn(vWp.xz / 260.0) * 0.4); vec2 o = fract(w) - 0.5 - 0.3 * (vec2(h21(i + 3.0), h21(i + 7.0)) - 0.5); float dot_ = exp(-dot(o, o) * 90.0) * step(r, 0.62) * 1.6; float lit = mix(dot_, 0.034, smoothstep(0.25, 1.2, fp)); totalEmissiveRadiance += mix(vec3(1.0, 0.66, 0.36), vec3(0.95, 0.92, 0.85), h21(i + 11.0)) * lit * (0.25 + 1.1 * town) * low * smoothstep(60000.0, 15000.0, cam); } }' };
+// the valley view: the ground stretched upwards and coloured by height (only while the city is down)
+const stretch = { value: 0 }, tint = { value: 0 }, flow = { value: 0 };
+const groundHook = { key: 'glow', uniforms: { uGlow: glowTex, uGlowR: glowRect, uGlowG: glowGain, uEx: stretch, uTint: tint, uFlow: flow }, vert: 'uniform float uEx; varying float vEl;', move: 'vEl = wpC.y; wpC.y += (wpC.y - 15.0) * uEx * smoothstep(2600.0, 1300.0, length(wpC.xz));', frag: 'uniform sampler2D uGlow; uniform vec4 uGlowR; uniform float uGlowG, uTint, uFlow; varying float vEl;',
+  colour: `{ vec2 q = (vWp.xz - uGlowR.xy) / (uGlowR.zw - uGlowR.xy); if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) { vec3 g = pow(texture2D(uGlow, vec2(q.x, 1.0 - q.y)).rgb, vec3(2.2)); totalEmissiveRadiance += (diffuseColor.rgb * 0.85 + 0.02) * g * uGlowG; } else { float cam = distance(cameraPosition, vWp), low = smoothstep(130.0, 40.0, vWp.y) * step(0.6, vWp.y) * min(uGlowG, 1.0); vec2 w = vWp.xz / 38.0, i = floor(w); float fp = max(length(dFdx(w)), length(dFdy(w))), r = h21(i), town = smoothstep(0.30, 0.62, vn(vWp.xz / 900.0) * 0.6 + vn(vWp.xz / 260.0) * 0.4); vec2 o = fract(w) - 0.5 - 0.3 * (vec2(h21(i + 3.0), h21(i + 7.0)) - 0.5); float dot_ = exp(-dot(o, o) * 90.0) * step(r, 0.62) * 1.6; float lit = mix(dot_, 0.034, smoothstep(0.25, 1.2, fp)); totalEmissiveRadiance += mix(vec3(1.0, 0.66, 0.36), vec3(0.95, 0.92, 0.85), h21(i + 11.0)) * lit * (0.25 + 1.1 * town) * low * smoothstep(60000.0, 15000.0, cam); }
+    if (uTint > 0.001) { float e = clamp((vEl - 15.0) / 22.0, 0.0, 1.0), k = uTint * smoothstep(1900.0, 1100.0, length(vWp.xz - vec2(-20.0, 0.0))); vec3 h = e < 0.33 ? mix(vec3(0.02, 0.16, 0.75), vec3(0.02, 0.55, 0.62), e / 0.33) : e < 0.66 ? mix(vec3(0.02, 0.55, 0.62), vec3(0.85, 0.62, 0.10), (e - 0.33) / 0.33) : mix(vec3(0.85, 0.62, 0.10), vec3(1.0, 0.22, 0.06), (e - 0.66) / 0.34);
+      float q = vEl / 2.5, w = max(fwidth(q), 1e-4), ln = 1.0 - smoothstep(w * 0.8, w * 1.8, abs(fract(q - 0.5) - 0.5)); float run = pow(0.5 + 0.5 * sin((vEl * 0.55 + uFlow * 5.0)), 10.0) * smoothstep(0.02, 0.2, e);
+      totalEmissiveRadiance = mix(totalEmissiveRadiance, h * (0.20 + 0.55 * dot(diffuseColor.rgb, vec3(1.0))) + h * ln * 0.55 + (h + 0.25) * run * 0.6 * step(0.001, uFlow), k); diffuseColor.rgb = mix(diffuseColor.rgb, h * 0.25, k); } }` };
 async function buildGlow() { const j = await fetch(A.build + 'glow.json').then(r => r.json()); A.busy = j.busy; if (LAYER === 'ui') return; const t = await new Promise((a, b) => texLoader.load(A.build + 'glow.jpg', a, undefined, b)); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; glowTex.value = t; glowRect.value.set(...j.rect); glowGain.value = globalThis.FILM_LOOK === 'night' ? j.gain : 0; }
 // ---------------------------------------------------------------- regions
 const R = {}; let A = null;                 // A: the region that is being built or drawn
@@ -231,7 +236,14 @@ function polyline(pts) {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const at = (x, z, up) => new THREE.Vector3(x, groundHeight(x, z) + up - drop(x, z), z).project(camera);
-function setPins(pins) { $('pins').innerHTML = pins.map(p => { const v = at(p.x, p.z, p.up || 0); if (v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.2) return ''; const k = p.a ?? 1; return `<div class="pin" style="left:${((v.x * .5 + .5) * W).toFixed(1)}px;top:${((-v.y * .5 + .5) * H).toFixed(1)}px;opacity:${k}"><b>${esc(p.en)}</b>${p.ja ? `<span>${esc(p.ja)}</span>` : ''}<i style="height:${(p.stem ?? 70) * k}px"></i></div>`; }).join(''); }
+const lift = (x, z, ex) => (groundHeight(x, z) - 15) * (ex || 0);
+function setPins(pins, ex) { $('pins').innerHTML = pins.map(p => { const v = at(p.x, p.z, (p.up || 0) + lift(p.x, p.z, ex)); if (v.z > 1 || Math.abs(v.x) > 1.15 || Math.abs(v.y) > 1.3) return ''; const k = p.a ?? 1, q = 1 - (1 - Math.min(1, k)) ** 3; return `<div class="pin ${p.cls || ''}" style="left:${((v.x * .5 + .5) * W).toFixed(1)}px;top:${((-v.y * .5 + .5) * H).toFixed(1)}px;opacity:${Math.min(1, k * 2)};transform:translate(-50%,-100%) scale(${(1.5 - .5 * q).toFixed(3)})"><div class="lab">${p.n ? `<i>${p.n}</i>` : ''}${esc(p.en)}</div><div class="stem" style="height:${p.stem ?? 60}px"></div><div class="dot"></div></div>`; }).join(''); }
+// speed lines from the edges towards the middle (a new set every second frame)
+function setRush(a, t) {
+  const el = $('rush'); el.style.display = a > .02 ? 'block' : 'none'; if (!(a > .02)) return; let n = Math.floor(t * 15) * 7919 + 13; const r = () => { n = (n * 16807) % 2147483647; return n / 2147483647; }; let d = ''; r(); r();
+  for (let i = 0; i < 64; i++) { const g = (i + r() * .9) / 64 * Math.PI * 2, a0 = .76 + r() * .34, w = .0025 + r() * .005, p = (q, k) => `${(960 + Math.cos(g + q) * 1130 * k).toFixed(0)},${(540 + Math.sin(g + q) * 760 * k).toFixed(0)}`; d += `M${p(0, a0)}L${p(-w, 1.35)}L${p(w, 1.35)}Z`; }
+  el.innerHTML = `<path d="${d}" fill="#fff" opacity="${(.5 * a).toFixed(3)}"/>`;
+}
 // ---------------------------------------------------------------- camera + frame
 let TL;
 const drop = (x, z) => ((x - curvC.value.x) ** 2 + (z - curvC.value.y) ** 2) * CURV;
@@ -268,22 +280,29 @@ function draw3D(t, f0) {
   for (const m of city) { const u = m.userData, d = u.c.distanceTo(cp); m.visible = d < range && dist < 14000; m.castShadow = d < 1800; }
   const groveLod = coarse => { for (const g of groves) { const d = Math.max(g.c.distanceTo(cp) - 40, 0), l = d > 1500 ? -1 : d < 70 ? 0 : d < 300 ? 1 : 2; g.lods.forEach((a, i) => a.forEach(m => { m.renderOrder = d * 1e-4 - 1; m.visible = i === (l < 0 ? l : Math.min(l + coarse, 2)); })); } }; window.groveLod = groveLod; groveLod(0);
   for (const k in FX) FX[k].update?.(t + (f0.cam.clock || 0), f0, camera);
-  drawShadows(focus, f0.cam.shadow || dist, false, f0.live);
+  const setCity = f => { const v = f.city ?? 1, q = -(1 - v) * 46; cityRise.value = v; stretch.value = f.stretch || 0; tint.value = f.tint || 0; flow.value = f.flow || 0; for (const g of groves) for (const l of g.lods) for (const m of l) m.position.y = q; if (FX.live) FX.live.group.position.y = q; }; setCity(f0);
+  drawShadows(focus, f0.cam.shadow || dist, (f0.city ?? 1) < 1, true);
   for (const m of water) m.uniforms.uPix.value = 2 * Math.tan(rad(f0.cam.fov / 2)) / (H * SCALE);
   film.begin();
   const HALT = [[.5, .333], [.25, .667], [.75, .111], [.125, .444], [.625, .778], [.375, .222], [.875, .556], [.0625, .889]], still = window.CAM || !(SHUTTER > 0);
   for (let i = 0; i < SUB; i++) {
     const tt = still ? t : t + ((i + .5) / SUB - .5) * SHUTTER;
-    if (!still) { const f = TL.frame(tt, t); applyCamera(f.cam); for (const k in FX) FX[k].update?.(tt, f, camera); }
+    if (!still) { const f = TL.frame(tt, t); applyCamera(f.cam); setCity(f); for (const k in FX) FX[k].update?.(tt + (f.cam.clock || 0), f, camera); }
     const j = HALT[i % 8]; camera.setViewOffset(W * SCALE, H * SCALE, j[0] - .5 + (f0.cam.shift || 0) * W * SCALE, j[1] - .5 + (f0.cam.shiftY || 0) * H * SCALE, W * SCALE, H * SCALE); camera.updateProjectionMatrix();
     jitter.value = i; sky.material.uniforms.uTime.value = tt; for (const m of water) { m.uniforms.uTime.value = tt; m.uniforms.uCam.value.copy(camera.position); }
     film.add(scene, camera, 1 / SUB, i, f0.cam.haze ?? 1.15 - 0.55 * Math.min(1, Math.max(0, (dist - 3500) / 3000)));
   }
   film.end(EXPOSURE * (f0.cam.exp || 1)); camera.clearViewOffset(); applyCamera(f0.cam);
 }
+const show = (id, k, html) => { const e = $(id); e.style.display = k > 0 ? '' : 'none'; if (k > 0 && html != null && e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; } return e; };
 function drawUI(f) {
-  $('title').textContent = f.ui.title || ''; $('num').textContent = f.ui.num || ''; $('num').style.display = f.ui.num ? 'flex' : 'none'; $('place').innerHTML = f.ui.place || ''; $('top').style.opacity = f.ui.alpha ?? 1;
-  $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || ''; setPins(f.pins);
+  $('sub').innerHTML = f.sub || ''; $('credit').textContent = f.credit || ''; setPins(f.pins, f.stretch); setRush(f.rush || 0, f.t);
+  const b = f.big, e = show('big', b ? 1 : 0, b?.html); if (b) { e.className = b.cls || ''; const q = Math.min(1, b.k / .16); e.style.opacity = Math.min(1, .2 + q) * (b.out ?? 1); e.style.transform = `scale(${(1 + .5 * (1 - q) ** 2 + .012 * b.k).toFixed(4)})`; }
+  const n = f.note; show('note', n ? 1 : 0, n?.html).style.transform = n ? `translateX(${(-900 * (1 - Math.min(1, n.k / .22)) ** 3).toFixed(0)}px)` : '';
+  if (n) $('note').className = n.cls || '';
+  const m = f.meter; show('meter', m ? 1 : 0); if (m) { $('mval').textContent = Math.round(m.v); $('mfill').style.height = (m.v / 230 * 100).toFixed(1) + '%'; $('meter').style.opacity = m.a; }
+  const g = f.guide; show('guide', g ? 1 : 0); if (g) { const q = Math.min(1, g / .3), z = 1 + .22 * Math.sin(Math.min(1, g / .55) * Math.PI); $('guide').style.transform = `translateY(${((1 - q) ** 2 * 420).toFixed(0)}px) scale(${z.toFixed(3)})`; }
+  $('flash').style.opacity = f.flash || 0; const w = f.band; show('band', w == null ? 0 : 1); if (w != null) $('band').style.transform = `translateX(${(w * 3000).toFixed(0)}px)`;
 }
 Object.assign(window, { cityRise, DBG: { THREE, renderer, scene, camera, film, suns, R, region: () => A } });
 window.ground = (x, z) => Math.max(groundHeight(x, z), 0) - drop(x, z);

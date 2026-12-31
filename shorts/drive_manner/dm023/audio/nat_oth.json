@@ -56,10 +56,40 @@
  },
  "lines": [
   {
+   "who": "priest",
+   "say": "3日の夕方までですよ。",
+   "tone": "おだやかに、にこやかに教える",
+   "out": "takes/04_priest.wav"
+  },
+  {
+   "who": "mikoa",
+   "say": "まだ1台、残ってます！",
+   "tone": "こまって、あわてて報告する",
+   "out": "takes/07_mikoa.wav"
+  },
+  {
+   "who": "priest",
+   "say": "放送しても、来ませんねぇ。",
+   "tone": "おだやかだが、こまりはてて",
+   "out": "takes/08_priest.wav"
+  },
+  {
+   "who": "mikoa",
+   "say": "入らないでください！",
+   "tone": "するどく、きっぱり止める",
+   "out": "takes/13_mikoa.wav"
+  },
+  {
    "who": "mikob",
    "say": "3日までって、書きましたよね？",
    "tone": "きびしく、たしかめるように",
    "out": "takes/15_mikob.wav"
+  },
+  {
+   "who": "mikob",
+   "say": "こんなに、大きいのに！",
+   "tone": "あきれて、怒って言い切る。文の終わりは上げない",
+   "out": "takes/17_mikob.wav"
   },
   {
    "who": "mikob",
@@ -81,8 +111,8 @@
   },
   {
    "who": "mikoa",
-   "say": "しばらく、戻りません。",
-   "tone": "気の毒そうに、でもきっぱり",
+   "say": "しばらく戻りません。",
+   "tone": "気の毒そうに、でもはっきりと",
    "out": "takes/25_mikoa.wav"
   },
   {

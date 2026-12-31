@@ -75,6 +75,54 @@
   },
   {
    "who": "kanamori",
+   "say": "はいはい、わかったって！",
+   "tone": "めんどくさそうに、聞き流す",
+   "out": "takes/05_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "タダって、最高だな！",
+   "tone": "まんじゅうを食べながら、上きげんで。文の終わりは下げる",
+   "out": "takes/06_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "いやぁ、いい湯だった！",
+   "tone": "ごきげんで、満足そうに",
+   "out": "takes/09_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "車、車、あ？",
+   "tone": "さがしながら歩いて、急に固まる",
+   "out": "takes/10_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "立入禁止！",
+   "tone": "札を見て、ぎょうてんしてさけぶ。文の終わりは上げない",
+   "out": "takes/11_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "俺の車、まだ中だぞ！",
+   "tone": "あせって、どなる",
+   "out": "takes/12_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "車を出すだけだろ！",
+   "tone": "逆ギレして、どなる",
+   "out": "takes/14_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "小さくて、見えねぇよ！",
+   "tone": "意地になって、言い切る",
+   "out": "takes/16_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
    "say": "もういい、早く開けろよ！",
    "tone": "いらいらして、どなる",
    "out": "takes/18_kanamori.wav"

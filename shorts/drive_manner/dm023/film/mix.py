@@ -63,7 +63,7 @@ for k, x in enumerate(np.arange(1.1, D - 2, 3.7)):
 def flap(x, lv=.030): 
     for k in range(9): u = T_(.05); add(x + .055 * k, noise(.05, 6) * np.sin(np.pi * u / .05) ** 2, lv * .9 ** k, -.4 + .05 * k)
 def wheels(x, d, lv=.018): u = T_(d); add(x, noise(d, 10) * (.6 + .4 * np.sign(np.sin(tau * 9 * u))) * np.minimum(1, u * 20) * np.minimum(1, (d - u) * 10), lv, .2)
-wheels(at("4def bell(x, lv=.030):      # 大きな鈴：がらん、がらん
+def bell(x, lv=.030):      # 大きな鈴：がらん、がらん
     for k, d in enumerate((0, .24, .47)): 
         for h in range(7): u = T_(.16); add(x + d + .022 * h, (np.sin(tau * (1180 + 70 * (h % 3)) * u) + .6 * np.sin(tau * (1960 + 90 * (h % 2)) * u) + .3 * noise(.16, 3)) * np.exp(-u * 24), lv * .84 ** k * (1 - .1 * h), .1)
 def clap(x, lv=.075): u = T_(.09); add(x, noise(.09, 3) * np.exp(-u * 60), lv)
@@ -79,7 +79,7 @@ se("pikon", st("2") + .06, .036, .6); se("sparkle_kirakira_01", at("6", "manju")
 se("shock_piano", st("11") + .02, .048, .9); se("whoosh_shu", st("13") - .02, .030, .5); se("jan", at("17", "signBig"), .036, .8); se("shakiin_01", at("19", "lock") + .06, .034, .7)
 se("quiz_den", st("21") + .04, .034, .5); se("mokugyo_pokupoku", at("23", "trip"), .038, .8); se("tear_drop", st("25") + .05, .032, .5); se("pinpoon_correct", at("27", "station"), .032, .7)
 se("explosion_chudoon", at("28", "kYell") + .02, .046, .9); se("chin_bell_failure_sad_ending", en("28") - .02, .060, 1.6)
- sum(used.values()), "回", len(used), "種類")
+print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる
 knee = .30; mag = np.abs(speech); speech = np.sign(speech) * np.where(mag > knee, knee + (1 - np.exp(-(mag - knee) / .22)) * .22, mag)   # 怒鳴り声の山をまるめる

@@ -12,6 +12,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'kSpot': return lens([-3.0, 1.55, 19.3 - .3 * u], [-3.0, 1.30, 14.4], 40, { no: ['P'] })
     case 'station': return lens([STN[0] + .15, 1.45, STN[2] + 3.1 - .25 * u], [STN[0], 1.55, STN[2]], 42, { no: n === 27 ? ['A', 'B', 'K'] : ['K', 'P'] })
     case 'kPlan': return front('K', 1.55, -.24, .0, 41 - 4 * u, -.09, { yaw: .05, no: ['P'] })
+    case 'planWide': return lens([-1.2, 1.35, 18.2 - .3 * u], [-2.2, 1.18, 15.0], 43, { no: ['P'] })
     case 'talk3': return lens([-1.05, 1.68, 20.6 - .3 * u], [-1.05, 1.12, 14.6], 49)
     case 'kLeave': { const p = c.S.position; return lens([p.x + 2.7, 1.45, p.z + 2.0], [p.x - .1, 1.08, p.z - .2], 43) }
     case 'lock': return lens([.10, 1.02 - .02 * u, 12.05 - .16 * u], [0, .86, 11.05], 38, { radius: 3, no: ['K', 'A', 'B'] })
@@ -19,8 +20,8 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'back2': return lens([1.5, 1.78, 17.6 - .3 * u], [.25, 1.18, 13.0], 42)
     case 'bShow': return front('B', 1.55, .18, .0, 42 - 3 * u, -.08, { yaw: .12, no: ['K', 'A'] })
     case 'kHand': return front('K', 1.55, .12, -.02, 41 - 3 * u, -.12, { yaw: Math.PI, no: ['A', 'B'] })
-    case 'aBox': return front('A', 1.45, .10, -.08, 41 - 3 * u, -.16, { yaw: 0, no: ['K', 'B'] })
-    case 'boxC': { const p = c.box.getWorldPosition(new T.Vector3()); return lens([p.x + .12, p.y + .34, p.z + .95 - .08 * u], [p.x, p.y + .16, p.z], 36, { radius: 2, no: ['K', 'B'] }) }
+    case 'aBox': return front('A', 1.60, .10, -.12, 42 - 3 * u, -.36, { yaw: 0, no: ['K', 'B'] })
+    case 'boxC': { const p = c.box.getWorldPosition(new T.Vector3()); return lens([p.x + .12, p.y + .30, p.z + 1.05 - .08 * u], [p.x, p.y - .02, p.z], 38, { radius: 2, no: ['K', 'B'] }) }
     case 'kLook': return front('K', 1.55, .0, .0, 43 - 2 * u, -.08, { yaw: Math.PI, no: ['A', 'B'] })
     case 'trip': return lens([600.05, 1.52, 4.5 - .3 * u], [600.05, 1.22, 0], 42)
     case 'kLean': return front('K', 1.35, -.14, .0, 41 - 4 * u, -.05, { yaw: Math.PI, no: ['A', 'B'] })

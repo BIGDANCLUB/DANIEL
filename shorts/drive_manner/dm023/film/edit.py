@@ -12,7 +12,7 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 CUES = """
 1|ことしもついてますように|ツイてます||prayBack:44 pray:56|0
 2|あれここえきにちかいじゃん|駅に近い||kSpot:56 station:44|0
-3|このままとめてりょこうにいこう|旅行||kPlan:1|0
+3|このままとめてりょこうにいこう|旅行||planWide:46 kPlan:54|0
 4|みっかのゆうがたまでですよ|3日||pMid:58 talk3:42|0
 5|はいはいわかったって|はいはい||kLeave:1|0
 6|ただってさいこうだな|タダ||manju:46 kManju:54|0

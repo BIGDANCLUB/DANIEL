@@ -8,7 +8,7 @@ python3 $n.py ${AUDIO:+--audio} 2>&1 | grep -E "^->|rror|Trace" | tail -3
 f=out/$n.mp4; [ -s $f ] || { echo "書き出し失敗"; echo JOBEND; exit 1; }
 echo "長さ $(ffprobe -v fatal -show_entries format=duration -of csv=p=0 $f)"
 echo "無音 $(ffmpeg -nostdin -v info -i $f -af silencedetect=n=-45dB:d=0.6 -vn -f null - 2>&1 | grep -c silence_start)"
-ffmpeg -nostdin -v fatal -y -i $f -c:v libx264 -preset medium -crf ${CRF:-23} -c:a aac -b:a 160k -af volume=-1.5dB -movflags +faststart release/$n.mp4
+ffmpeg -nostdin -v fatal -y -i $f -c:v libx264 -preset medium -crf ${CRF:-23} -c:a aac -b:a 160k -af "volume=-1.5dB,alimiter=limit=0.794:attack=2:release=50:level=false" -movflags +faststart release/$n.mp4
 ffmpeg -nostdin -v fatal -y -i release/$n.mp4 -vf scale=1280:-2 -c:v libx264 -preset medium -crf 25 -c:a copy $S/${n}_720p.mp4
 ffmpeg -nostdin -v info -i release/$n.mp4 -af ebur128=peak=true -vn -f null - 2>&1 | grep -E "^\s+I:|Peak:" | tail -2 | tr '\n' ' '; echo
 ffmpeg -nostdin -v fatal -y -i release/$n.mp4 -vf "fps=1/7,scale=256:-1,tile=10x8" -frames:v 1 $S/${n}_strip.jpg

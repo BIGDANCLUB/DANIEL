@@ -8,7 +8,7 @@ import { CURV, curvC, SKY_GLSL, SUN_POWER, SUN_COLOR, makeSky, makeSun, fitSun, 
 import { PLACES } from './places.js';
 import { cityMaterial, buildBlocks, cityOn, cityRise } from './city.js';
 
-const W = 1920, H = 1080, Q = new URLSearchParams(location.search), ALL = ['shibuya'];
+const W = 1920, H = 1080, Q = new URLSearchParams(location.search), ALL = ['shibuya', 'sendai'];
 const REGIONS = Q.get('only') ? Q.get('only').split(',') : ALL;          // only=noshiro: load just the regions a chapter needs
 const SCALE = Number(Q.get('scale') || 1), SUB = Number(Q.get('sub') || 4), SHUTTER = Number(Q.get('shutter') || 0), LAYER = Q.get('layer') || '', EXPOSURE = Number(Q.get('exp') || (globalThis.FILM_LOOK === 'night' ? 3.0 : 1.5));
 
@@ -238,6 +238,21 @@ const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', 
 const at = (x, z, up) => new THREE.Vector3(x, groundHeight(x, z) + up - drop(x, z), z).project(camera);
 const lift = (x, z, ex) => (groundHeight(x, z) - 15) * (ex || 0);
 function setPins(pins, ex) { $('pins').innerHTML = pins.map(p => { const v = at(p.x, p.z, (p.up || 0) + lift(p.x, p.z, ex)); if (v.z > 1 || Math.abs(v.x) > 1.15 || Math.abs(v.y) > 1.3) return ''; const k = p.a ?? 1, q = 1 - (1 - Math.min(1, k)) ** 3; return `<div class="pin ${p.cls || ''}" style="left:${((v.x * .5 + .5) * W).toFixed(1)}px;top:${((-v.y * .5 + .5) * H).toFixed(1)}px;opacity:${Math.min(1, k * 2)};transform:translate(-50%,-100%) scale(${(1.5 - .5 * q).toFixed(3)})"><div class="lab">${p.n ? `<i>${p.n}</i>` : ''}${esc(p.en)}</div><div class="stem" style="height:${p.stem ?? 60}px"></div><div class="dot"></div></div>`; }).join(''); }
+// lines on the ground: the walking route and the buried streams
+function setLines(L, ex) {
+  $('lines').innerHTML = L.filter(l => l.k > 0 && l.a > .01).map(l => {
+    const seg = l.pts.map((p, i) => i ? Math.hypot(p[0] - l.pts[i - 1][0], p[1] - l.pts[i - 1][1]) : 0), all = seg.reduce((a, b) => a + b, 0); let left = all * l.k, runs = [[]];
+    const put = (x, z) => { const v = at(x, z, 5 + lift(x, z, ex)); if (v.z > 1 || Math.abs(v.x) > 2 || Math.abs(v.y) > 2) { if (runs.at(-1).length) runs.push([]); return; } runs.at(-1).push(`${((v.x * .5 + .5) * W).toFixed(1)},${((-v.y * .5 + .5) * H).toFixed(1)}`); };
+    put(...l.pts[0]); for (let i = 1; i < l.pts.length && left > 0; i++) { const [a, b] = [l.pts[i - 1], l.pts[i]], f = Math.min(1, left / seg[i]), n = Math.max(1, Math.ceil(seg[i] * f / 25)); for (let j = 1; j <= n; j++) put(a[0] + (b[0] - a[0]) * f * j / n, a[1] + (b[1] - a[1]) * f * j / n); left -= seg[i]; }
+    return runs.filter(q => q.length > 1).map(q => `<g opacity="${l.a.toFixed(2)}"><polyline class="edge" points="${q.join(' ')}"/><polyline class="${l.cls}" points="${q.join(' ')}"/></g>`).join('');
+  }).join('');
+}
+// the small map of Japan for the jump north
+function setJapan(m, t) {
+  const el = $('japan'); el.style.display = m ? '' : 'none'; if (!m) return; const a = [462, 312], b = [488.5, 235.5], c = [496, 280], q = k => [0, 1].map(i => (1 - k) ** 2 * a[i] + 2 * k * (1 - k) * c[i] + k * k * b[i]), e = q(m.k), p = [...Array(31).keys()].map(i => q(m.k * i / 30).map(v => v.toFixed(2)).join(',')).join(' '), dot = (s, o) => `<circle cx="${s[0]}" cy="${s[1]}" r="5" fill="#ffd400" stroke="#111" stroke-width="2" opacity="${o}"/>`;
+  if (!el.firstChild) el.innerHTML = `<svg viewBox="385 190 190 190"><path d="${JAPAN.land}" fill="#f4efe2" stroke="#0b2f49" stroke-width="1"/><g id="jg"></g></svg><div id="jt"></div>`;
+  el.style.opacity = m.a; $('jg').innerHTML = `<polyline points="${p}" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><polyline points="${p}" fill="none" stroke="#ff3b30" stroke-width="3.4" stroke-linecap="round"/>${dot(a, 1)}${dot(b, m.k > .9 ? 1 : .35)}<circle cx="${e[0]}" cy="${e[1]}" r="${(4 + 1.2 * Math.sin(t * 9)).toFixed(2)}" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="452" y="328" text-anchor="end">Tokyo</text><text x="500" y="233">Sendai</text>`; $('jt').textContent = m.txt;
+}
 // speed lines from the edges towards the middle (a new set every second frame)
 function setRush(a, t) {
   const el = $('rush'); el.style.display = a > .02 ? 'block' : 'none'; if (!(a > .02)) return; let n = Math.floor(t * 15) * 7919 + 13; const r = () => { n = (n * 16807) % 2147483647; return n / 2147483647; }; let d = ''; r(); r();
@@ -282,6 +297,7 @@ function draw3D(t, f0) {
   for (const k in FX) FX[k].update?.(t + (f0.cam.clock || 0), f0, camera);
   const setCity = f => { const v = f.city ?? 1, q = -(1 - v) * 46; cityRise.value = v; stretch.value = f.stretch || 0; tint.value = f.tint || 0; flow.value = f.flow || 0; for (const g of groves) for (const l of g.lods) for (const m of l) m.position.y = q; if (FX.live) FX.live.group.position.y = q; }; setCity(f0);
   drawShadows(focus, f0.cam.shadow || dist, (f0.city ?? 1) < 1, true);
+  if (A.waters === undefined) { A.waters = []; scene.traverse(o => { if (o.isMesh && water.includes(o.material)) A.waters.push(o); }); } for (const o of A.waters) o.visible = (f0.city ?? 1) > .98;      // ponds do not follow the stretched ground of the valley view
   for (const m of water) m.uniforms.uPix.value = 2 * Math.tan(rad(f0.cam.fov / 2)) / (H * SCALE);
   film.begin();
   const HALT = [[.5, .333], [.25, .667], [.75, .111], [.125, .444], [.625, .778], [.375, .222], [.875, .556], [.0625, .889]], still = window.CAM || !(SHUTTER > 0);
@@ -301,6 +317,8 @@ function drawUI(f) {
   const n = f.note; show('note', n ? 1 : 0, n?.html).style.transform = n ? `translateX(${(-900 * (1 - Math.min(1, n.k / .22)) ** 3).toFixed(0)}px)` : '';
   if (n) $('note').className = n.cls || '';
   const m = f.meter; show('meter', m ? 1 : 0); if (m) { $('mval').textContent = Math.round(m.v); $('mfill').style.height = (m.v / 230 * 100).toFixed(1) + '%'; $('meter').style.opacity = m.a; }
+  const st = f.stop; show('stop', st ? 1 : 0); if (st) { const q = Math.min(1, st.k / .25), b = st.big; $('stop').dataset.n !== st.n && ($('stop').innerHTML = `<i>${st.n}</i><div>${esc(st.en)}<span>${st.ja}</span></div>`, $('stop').dataset.n = st.n); $('stop').style.transform = `translateX(${(-1500 * (1 - q) ** 3).toFixed(0)}px) scale(${(.5 + .5 * b).toFixed(3)})`; }
+  setLines(f.lines || [], f.stretch); setJapan(f.japan, f.t);
   const g = f.guide; show('guide', g ? 1 : 0); if (g) { const q = Math.min(1, g / .3), z = 1 + .22 * Math.sin(Math.min(1, g / .55) * Math.PI); $('guide').style.transform = `translateY(${((1 - q) ** 2 * 420).toFixed(0)}px) scale(${z.toFixed(3)})`; }
   $('flash').style.opacity = f.flash || 0; const w = f.band; show('band', w == null ? 0 : 1); if (w != null) $('band').style.transform = `translateX(${(w * 3000).toFixed(0)}px)`;
 }

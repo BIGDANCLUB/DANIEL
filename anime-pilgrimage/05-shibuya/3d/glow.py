@@ -6,9 +6,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 import geo, config
-B = geo.FILM + '/build/'; R = json.load(open(B + 'scene.json'))['patches']['mid']['rect']; C = 2.0; W, H = int((R[2] - R[0]) / C), int((R[3] - R[1]) / C)
+B = geo.FILM + '/build/'; P = json.load(open(B + 'scene.json'))['patches']; Q = [P[n]['rect'] for n in getattr(config, 'GLOW', ['mid'])]; R = [min(q[0] for q in Q), min(q[1] for q in Q), max(q[2] for q in Q), max(q[3] for q in Q)]; C = 2.0; W, H = int((R[2] - R[0]) / C), int((R[3] - R[1]) / C)
 # x, z, radius, strength: the crossing, Center-gai, Dogenzaka, the station, Miyamasuzaka, Harajuku, Omotesando, Shinjuku station east and south
 BUSY = [[0, 0, 95, 1.0], [-110, -60, 130, .85], [-190, 30, 150, .6], [130, 70, 150, .55], [330, -40, 170, .4], [60, -210, 150, .45], [440, -1010, 220, .55], [820, -760, 260, .4], [90, -3420, 260, .8], [-60, -3330, 170, .6], [160, -3560, 220, .9]]
+BUSY = getattr(config, 'BUSY', BUSY)
 im = Image.new('L', (W, H)); d = ImageDraw.Draw(im); hi = Image.new('L', (W, H)); dh = ImageDraw.Draw(hi)
 for a in list(config.SURVEY_RECT) + ['rest']:
     f = B + f'blocks_{a}.json'

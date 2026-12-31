@@ -54,10 +54,10 @@ export function buildBlocks(blocks, mat, busy, C = 250) {
     const pos = [], nor = [], col = [], aF = [], aB = [], idx = []; const R = c.list;
     for (const b of R) {
       const H = b.top - b.ground, s = b.seed % 997, r = b.roof.map(lin), l = (r[0] + r[1] + r[2]) / 3, h1 = (s * 7919 % 1000) / 1000, h2 = (s * 104729 % 1000) / 1000, B = busy(b.c[0], b.c[1]), delay = h1;
-      const base = [[.36, .35, .33], [.30, .29, .28], [.42, .40, .37], [.24, .22, .21], [.33, .27, .22], [.20, .21, .23]][s % 6].map(v => v * (.8 + .4 * h2)), R3 = r.map(v => Math.min(Math.max(v * 1.1, .03), .6));
+      const base = [[.36, .35, .33], [.30, .29, .28], [.42, .40, .37], [.24, .22, .21], [.33, .27, .22], [.20, .21, .23]][s % 6].map(v => v * (.8 + .4 * h2)), R3 = r.map(v => Math.min(Math.max(v * 1.1, .03), .6)), hall = b.kind === 'shrine' ? 1 : 0; if (hall) { base.splice(0, 3, .15, .095, .06); R3.splice(0, 3, .13, .21, .18); }      // shrine halls: plain wood and green copper, no windows
       const n = b.ring.length;
       for (let i = 0; i < n; i++) { const [x0, z0] = b.ring[i], [x1, z1] = b.ring[(i + 1) % n], L = Math.hypot(x1 - x0, z1 - z0); if (L < .05) continue; const nx = (z1 - z0) / L, nz = -(x1 - x0) / L        , q = pos.length / 3;
-        for (const [x, z, u, y] of [[x0, z0, 0, 0], [x1, z1, L, 0], [x1, z1, L, 1], [x0, z0, 0, 1]]) { const v = y ? H : -4; pos.push(x, b.ground + v, z); nor.push(nx, 0, nz); col.push(...base); aF.push(u, v, L, 0); aB.push(s, H, B, delay); }
+        for (const [x, z, u, y] of [[x0, z0, 0, 0], [x1, z1, L, 0], [x1, z1, L, 1], [x0, z0, 0, 1]]) { const v = y ? H : -4; pos.push(x, b.ground + v, z); nor.push(nx, 0, nz); col.push(...base); aF.push(u, v, L, hall); aB.push(s, H, B, delay); }
         idx.push(q, q + 2, q + 1, q, q + 3, q + 2); }
       const v2 = b.ring.map(p => new THREE.Vector2(p[0], p[1])), q = pos.length / 3; for (const p of b.ring) { pos.push(p[0], b.top, p[1]); nor.push(0, 1, 0); col.push(...R3); aF.push(3, H, 10, 1); aB.push(s, H, B, delay); }
       for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(v2, [])) { const [a, e, f] = [b.ring[i], b.ring[j], b.ring[k]], cr = (e[0] - a[0]) * (f[1] - a[1]) - (e[1] - a[1]) * (f[0] - a[0]); cr < 0 ? idx.push(q + i, q + j, q + k) : idx.push(q + i, q + k, q + j); }

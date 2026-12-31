@@ -49,4 +49,6 @@ function buildShibuya({ scene, groundHeight, std, patch, groundHook, load, build
 }
 export const PLACES = {
   shibuya: { surveys: ['core', 'miya', 'doge', 'jingu', 'mori', 'tocho', 'shin'], fine: (x, z) => Math.hypot(x, z) < 260, noTree: (x, z, h) => h < 2.6 || Math.hypot(x, z) < 34 || (Math.hypot(x, z) < 100 && (h < 5 || onRoad(x, z) || onRoad(x + 2, z) || onRoad(x - 2, z))) || Math.hypot(x - 140, z - 90) < 60, build: buildShibuya },
+  // Sendai: map data only; no walkers, so the camera stays high
+  sendai: { surveys: [], fine: () => false, noTree: (x, z, h) => h < 2.4, build: () => ({}) },
 };

@@ -190,7 +190,13 @@ def materials():
     mat('Lamp',em='ffd597',glow=2.0)
     mat('Silk',rough=.86,em='a81603')
     mat('China',rough=.19,coat=.38)
-    mat('Broth',rough=.105,coat=.7,cr=.085)
+    mat('Broth',rough=.16,coat=.55,cr=.13)
+    mat('Oil',rough=.113,coat=.66,cr=.08)
+    mat('Glint',em='ffdda4',rough=.14)
+    yy,xx=np.mgrid[-1:1:128j,-1:1:128j]
+    rgba=np.zeros((128,128,4),'uint8')
+    rgba[:,:,3]=(245*np.exp(-4.3*(xx**2+yy**2))).astype('uint8')
+    ink('Contact',Image.fromarray(rgba),png=True,alpha=.8,ao=0)
     mat('Deli',rough=.39)
     mat('Seaweed',rough=.55,both=True)
     mat('Paint',rough=.79)
@@ -270,7 +276,7 @@ def traffic():
             cyl(N,0,y,-.107,.045,.042)
         disc(N,0,0,-.014,.303,.03,n=64)
         roundprint('Cross312',.3,.002)
-    with node('EntryBan',(-.12,0,6.04),ry(-2.24)):
+    with node('EntryBan',(-.04,0,5.703),ry(-2.63)):
         for x in [-.84,.84]:
             cyl('Powder coat',x,1.06,-.071,.046,2.12,12,'545963')
             cyl(C,x,.15,-.071,.12,.3,12)
@@ -279,7 +285,8 @@ def traffic():
         cyl(N,0,1.21,-.106,.051,2.42)
         cyl(C,0,.14,-.106,.125,.28)
         board('Parking',0,2.23,0,.78,.78,rim,.13)
-        with pose((0,0,-.135),ry(pi)):panel('Parking',0,2.23,-.067,.78,.78)
+        with pose((0,0,-.169),ry(pi)):panel('Parking',0,2.23,0,.78,.78)
+        box(M,0,2.23,-.112,.812,.812,.106,c=rim)
 
 def road():
     # One continuous asphalt surface. Flush across the drive, radiused corners at the lane.
@@ -449,9 +456,9 @@ def district():
                     building(x,s*5.2,w,0 if s<0 else pi,rng.choice([2,2,2,3,4]),rng.randrange(5) if shop else -1)
             for j in range(31):
                 x=-155+j*10
-                if s<0 and abs(x+5)<12: continue
+                if s<0 and abs(x+5)<23: continue
                 z=s*(32 if abs(x-4)<15 else 24)
-                h=rng.uniform(7,18)
+                h=rng.uniform(7,18) if abs(x-4)>16 else rng.uniform(4,6.2)
                 box('Lime',x,h/2-.05,z,9,h,10,c=rng.choice(['dbd8cd','b7bab9','cbbda5','d8e3e6']))
                 for k in range(1,int(h/2.9)+1):
                     box('Skyglass',x,k*2.9-1,z-s*5.03,7.8,1.23,.092,c='6c8592')
@@ -603,25 +610,26 @@ def facade():
                 with pose((5.27*s,3.56,-3.6),ry(s*pi/2)):
                     add('Lime',[[-4.19,0,0],[4.19,0,0],[0,.975,0]],Z,[0,1,2],[[0,0],[3,0],[1.5,1]],cream)
             box(M,0,4.57,-3.6,11.48,.239,.26,c='373236')
-            box(wood,0,3.905,.127,10.57,1.766,.328,c='653f26')
-            for x in np.linspace(-5.18,5.18,78):box(wood,x,3.91,.309,.075,1.715,.07,c='8b5535',vertical=True)
-            box(M,0,4.814,.149,10.86,.115,.684,c=rim)
-            box(wood,0,3.917,.417,7.389,1.531,.201,.029,dark)
-            panel('Hinata',0,3.917,.522,7.21,1.394)
+            box(wood,0,3.905,.34,10.57,1.766,.864,c='653f26')
+            for x in np.linspace(-5.18,5.18,78):box(wood,x,3.91,.79,.075,1.715,.07,c='8b5535',vertical=True)
+            box(M,0,4.814,.434,10.86,.115,1.114,c=rim)
+            box(wood,0,3.917,.897,7.389,1.531,.201,.029,dark)
+            panel('Hinata',0,3.917,1.002,7.21,1.394)
             for x in [-2.82,0,2.82]:
-                beam(M,(x,4.813,.332),(x,4.984,1.071),.06,c=rim)
-                with pose((x,4.903,1.062),rx(.388)):
+                beam(M,(x,4.813,.812),(x,4.984,1.551),.06,c=rim)
+                with pose((x,4.903,1.542),rx(.388)):
                     cyl(M,0,0,0,.164,.167,16,rim,.011)
                     cyl('Lamp',0,-.087,0,.133,.018,16)
         for s in [-1,1]:
             pot(s*4.773,.122,.851,1.41,14+s)
             pot(s*4.117,.122,.767,.83,17+s,blooms=True)
-        garden(-6.35,-.85,1.38)
-        garden(6.74,-.51,1.18)
+        garden(-7.46,-.85,1.12)
+        garden(7.55,-.51,1.11)
         box(C,0,.005,-4.05,19.96,.09,8.1)
 
 def bowl(full):
     # All dimensions in this function are local metres, relative to the countertop.
+    sheet('Contact',(0,.00011,0),X*.31,-Z*.31,fit=True)
     porcelain='fff6dc'
     profile=[(0,.006),(.035,.006),(.036,.001),(.041,.0002),(.044,.002),(.045,.013),(.058,.02),(.087,.047),(.102,.069),(.11,.086),(.111,.09),(.11,.092),(.107,.092),(.105,.09),(.101,.079),(.093,.063),(.08,.047),(.056,.026),(.039,.018),(0,.018)]
     lathe('China',0,0,0,profile,88,porcelain)
@@ -633,21 +641,29 @@ def bowl(full):
             path=[(-.0083,.072),(-.0083,.084),(.004,.084),(.004,.076),(-.003,.076),(-.003,.080),(.0002,.080)]
             tube('China',[(x,y,.1025+(y-.069)*.47) for x,y in path],.00112,5,red)
     if not full:
-        cyl('Broth',0,.0185,0,.04,.0023,60,'b55217')
+        cyl('Broth',0,.0185,0,.043,.0023,60,'ae561c')
         for j in range(6):
             a=j*2.4
             ell('Deli',.022*sin(a),.0199,.022*cos(a),.002,.0006,.003,9,5,'609636')
         return
-    cyl('Broth',0,.069,0,.0977,.009,88,'ac4112')
+    # A gently rippled surface picks up the environment reflection between the toppings.
+    a,r=np.meshgrid(np.linspace(0,tau,145),np.linspace(0,.0977,47))
+    x,z=r*np.sin(a),r*np.cos(a)
+    wave=np.sin(x*376+z*145)*np.cos(z*319)+np.cos(418*z+x*408)*.42
+    color=rgb('be5112')*(.93+.22*wave+.14*np.cos(90*x+173*z))[...,None]
+    surface('Oil',np.stack([x,.0735+wave*.00019,z],2),c=color,loop=True)
+    for a0,r0,arc in [(.2,.093,.28),(2.13,.096,.44),(2.65,.09,.16),(4.18,.093,.36),(4.6,.096,.15),(5.17,.093,.12)]:
+        t=np.linspace(a0,a0+arc,18)
+        tube('Glint',np.stack([np.sin(t)*r0,.07396+t*0,np.cos(t)*r0],1),.00012+.00048*np.sin(np.linspace(0,pi,18)),5,'ffe6ab')
     torus('Broth',0,.0735,0,.0976,.0011,80,6,'d87a19')
     R=Random(221)
-    for j in range(116):
+    for j in range(168):
         a=R.uniform(0,tau)
         r=R.uniform(.063,.096)
         w=R.uniform(.00045,.002)
-        ell('Broth',r*sin(a),.0734,r*cos(a),w,.00038,w,8,4,R.choice(['e59114','ffbe32','f49d21']))
+        ell('Broth',r*sin(a),.07343,r*cos(a),w,.00053,w,8,4,R.choice(['e59114','ffbe32','f49d21']))
     # Individual wavy noodles crest at different heights above the broth.
-    for j in range(36):
+    for j in range(46):
         t=np.linspace(-1,1,49)
         u=R.uniform(-.057,.057)
         x=.068*t+.006*np.sin(t*9+j)
@@ -662,7 +678,7 @@ def bowl(full):
             surface('Seaweed',np.stack([x,y,z],2),c=rgb('273b22')*(.85+.42*np.sin(y*600+x*1340))[...,None])
     # Braised pork belly, with an irregular spiral of fat and a caramelized edge.
     for j in range(2):
-        with pose((-.039+.023*j,.082+.007*j,.031-.035*j),ry(.23)@rx(-.16)@rz(.08)):
+        with pose((-.039+.023*j,.084+.007*j,.031-.035*j),ry(.23)@rx(-.16)@rz(.08)):
             cyl('Deli',0,0,0,.034,.007,42,'923713',.0012)
             cyl('Deli',0,.0034,0,.0315,.0015,42,'db8158',.00042)
             torus('Deli',0,.004,0,.029,.00153,40,5,'ffbc84')
@@ -708,6 +724,7 @@ def settings(x):
         box('China',.143,.007,-.08,.047,.014,.021,.005,'276b73')
         for s in [-1,1]:
             tube(wood,[(.142+s*.004,.003,.093),(.148+s*.006,.021,-.138)],[.0021,.0038],8,'e7b267')
+        sheet('Contact',(.188,.00025,.099),X*.149,-Z*.149,fit=True)
         cyl('Pane',.188,.047,.099,.035,.094,24)
         cyl('Skyglass',.188,.033,.099,.032,.064,24,'98c6ce')
         torus('China',.188,.094,.099,.034,.0016,24,5,'c6dfdf')
@@ -724,6 +741,7 @@ def interior():
             for i in range(8):
                 x=1.5+i*.86
                 with pose((x,0,19.51)):
+                    sheet('Contact',(0,.12245,0),X*.72,-Z*.72,fit=True)
                     cyl(N,0,.139,0,.179,.034,24,1,.005)
                     cyl(M,0,.415,0,.043,.55,16,rim)
                     torus(N,0,.319,0,.149,.013,24,6)
@@ -772,9 +790,9 @@ def interior():
             box(N,x,2.317,23.11,2.77,.4,1.179)
             box(N,x,2.98,23.33,1.6,.996,.6)
         for x in [2.54,6.46]:
-            with pose((x,1.85,16.66)):
+            with pose((x,1.85,16.62)):
                 board('Lunch' if x<4 else 'Price',0,0,0,.935,.591)
-        for x in [-.46,9.46]:
+        for x in [-.56,9.56]:
             with pose((x,1.97,19.39),ry(pi/2 if x<0 else -pi/2)):
                 board('Special',0,0,0,.54,1.008)
         for i in range(8):

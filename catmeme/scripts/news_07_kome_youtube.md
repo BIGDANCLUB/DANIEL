@@ -1,6 +1,7 @@
 # ニュース解説 #7 コメが1年で4割安（横動画・8分52秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_07_kome.mp4
-- サムネ（焼肉きんぐ型）：thumbs/news_07_thumb_k.png（左＝コメ売り場の写真、右＝田んぼの写真）
+- **完成（12/31 ユーザー決定）**
+- サムネ（焼肉きんぐ型・決定版）：thumbs/news_07_thumb_final.png（左＝コメ売り場の写真、右＝田んぼの写真）
 - いまの版（12/31）：ユーザー提供の写真9枚を入れた（売り場・田んぼ・棚田・稲刈り・米袋・からの棚・倉庫・おこめ券・ごはん）。出どころは未確認
 
 ## タイトル案

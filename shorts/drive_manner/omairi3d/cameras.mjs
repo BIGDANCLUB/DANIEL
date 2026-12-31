@@ -1,0 +1,63 @@
+// DM-023 の画（1080×1462）。front(人, 距離, 横, 高さ, 画角, 見る高さ) は、その人の体の正面から。
+import * as T from 'three'
+const lens = (eye, at, fov, x = {}) => ({ eye, at, fov, radius: 8, ...x })
+export function cameraFor(set, name, u, id = '', s = {}) {
+  const c = set.cast, W = (o) => o.getWorldPosition(new T.Vector3()), n = parseInt(id)
+  const front = (q, dist, side, dy, fov, ay = 0, x = {}) => { const p = W(c.head[q]), r = x.yaw ?? c.who[q].rotation.y, a = Math.sin(r), k = Math.cos(r); return lens([p.x + a * dist + k * side, p.y + .06 + dy, p.z + k * dist - a * side], [p.x, p.y + .06 + ay, p.z], fov, { radius: 5, ...x }) }
+  switch (name) {
+    case 'sign': return lens([4.4, 1.75, 21.8 - .9 * u], [4.75, 2.0, 13], 40)
+    case 'kJoy': return front('K', 1.75, .28, -.05, 42 - 4 * u, -.10, { yaw: .05, no: ['P'] })
+    case 'pMid': return front('P', 1.55, -.22, -.02, 40 - 4 * u, -.10, { yaw: .55, no: ['K'] })
+    case 'talk2': return lens([2.6, 1.62, 18.4 - .3 * u], [2.6, 1.28, 14.6], 40)
+    case 'kWave': return front('K', 1.55, -.10, 0, 41 - 4 * u, -.09, { yaw: .1, no: ['P'] })
+    case 'walkOff': { const p = c.S.position; return lens([p.x + 3.1, 1.45, p.z + 2.6], [p.x - .1, 1.02, p.z - .3], 40, { no: ['P'] }) }
+    case 'kGo': return front('K', 1.8, .55, .02, 40 - 3 * u, -.10, { no: ['P'] })
+    case 'manju': return front('K', 2.5 - .2 * u, -.25, .0, 42, -.22, { yaw: 0 })
+    case 'kManju': return front('K', 1.25, -.12, 0, 40 - 4 * u, -.05, { yaw: 0 })
+    case 'lotEmpty': return lens([5.6 - .4 * u, 3.6, 10.6], [.3, .5, 1.6], 50, { radius: 16 })
+    case 'aFace': return front('A', 1.35, .20, 0, 40 - 5 * u, -.08, { yaw: .25 })
+    case 'pMega': return front('P', 1.7, .55, -.08, 41 - 3 * u, -.08, { yaw: .15 })
+    case 'pDown': return front('P', 1.35, -.25, .0, 39 - 3 * u, -.09, { yaw: .15 })
+    case 'lotTop': return lens([-1.5, 15 - 1.5 * u, 6.5], [0, 0, .2], 44, { radius: 16 })
+    case 'kBags': { const p = c.S.position; return lens([p.x + 2.5, 1.45, p.z + 1.5], [p.x, 1.12, p.z], 42) }
+    case 'kBagsC': return front('K', 1.35, .35, .0, 40 - 3 * u, -.08)
+    case 'kStop': return front('K', 1.55, -.18, -.02, 42 - 7 * u, -.07, { yaw: Math.PI })
+    case 'gate': return lens([1.15 - .2 * u, 2.05, 18.3 - .6 * u], [0, .95, 9.5], 36, { radius: 12 })
+    case 'plate': return lens([-1.25, 1.0, 14.6 - .7 * u], [-1.25, .72, 11], 38, { no: ['K'] })
+    case 'kShock': return front('K', 1.15, .16, 0, 42 - 6 * u, -.03, { yaw: Math.PI })
+    case 'overGate': return lens([-1.5, 1.62, 6.6 + .3 * u], [.12, 1.22, 11.6], 38, { radius: 10 })
+    case 'vanFar': return lens([1.0, 1.9, 13.8], [0, .8, 0], 34 - 3 * u, { radius: 10, no: ['K'] })
+    case 'kGate': return lens([-.55, 1.62, 9.95], [0, 1.47, 12], 44 - 3 * u, { radius: 4 })
+    case 'aStop': return lens([.55, 1.62, 15.7], [-.12, 1.22, 12.1], 44, { no: ['K', 'P', 'B'] })
+    case 'aClose': return front('A', 1.25, .16, .0, 38 - 5 * u, -.05, { no: ['K', 'P', 'B'] })
+    case 'kMad': return front('K', 1.45, .22, .0, 41 - 5 * u, -.06, { yaw: Math.PI, no: ['A', 'B', 'P'] })
+    case 'kMadC': return front('K', 1.05, -.12, .0, 39 - 4 * u, -.02, { yaw: Math.PI, no: ['A', 'B', 'P'] })
+    case 'pair': return lens([.35, 1.62, 16.0 - .2 * u], [0, 1.20, 12.1], 42, { no: ['K', 'P'] })
+    case 'bClose': return front('B', 1.25, -.16, .0, 38 - 5 * u, -.05, { yaw: 0, no: ['K', 'P', 'A'] })
+    case 'kTurn': return front('K', 1.55, .30, .0, 40 - 3 * u, -.10, { yaw: Math.PI - .1, no: ['A', 'B', 'P'] })
+    case 'pCome': { const p = c.P.actor.position; return lens([p.x - 2.0, 1.55, p.z + 1.7], [p.x, 1.38, p.z], 44, { no: ['K'] }) }
+    case 'pSmile': return front('P', 1.10, .0, .04, 40 - 8 * u, .02, { yaw: 0, no: ['K'] })
+    case 'signBig': return lens([2.95, 1.35, 27.2 - .6 * u], [3.05, 1.9, 13.2], 45, { no: ['P', 'A', 'B'], radius: 12 })
+    case 'signUp': return lens([5.2, 1.1, 18.4 - .4 * u], [5.2, 2.45, 12.6], 58, { no: ['K', 'P'] })
+    case 'bPoint': return front('B', 1.45, -.30, .0, 40 - 3 * u, -.06, { yaw: .3, no: ['K', 'P', 'A'] })
+    case 'pRage': return front('P', 1.25 - .22 * u, .06 + .010 * Math.sin((s.t ?? 0) * 61), -.04 + .008 * Math.sin((s.t ?? 0) * 47), 46 - 4 * u, .03, { yaw: 0, no: ['K'] })
+    case 'birds': return lens([-4.1, 2.75, 15.0], [-4.95 - .7 * u, 3.55 + .7 * u, 12.2], 38, { radius: 8 })
+    case 'blast': return lens([2.6, 1.5, 17.2], [.05, 1.12, 13.4], 44)
+    case 'kShrink': return front('K', 1.10, .10, .0, 40 - 5 * u, -.05, { yaw: Math.PI, no: ['A', 'B', 'P'] })
+    case 'aScold': return front('A', 1.10, .14, -.02, 40 - 5 * u, -.02, { yaw: .1, no: ['K', 'P', 'B'] })
+    case 'bScold': return front('B', 1.10, -.14, -.02, 40 - 5 * u, -.02, { yaw: -.1, no: ['K', 'P', 'A'] })
+    case 'wall3': return lens([.40, 1.80, 16.9 - .2 * u], [0, 1.22, 12.6], 46, { no: ['K'] })
+    case 'back3': return lens([.75, 1.95, 18.0 - .3 * u], [0, 1.12, 13.2], 42)
+    case 'pDownPt': return front('P', 1.45, .28, -.10, 42 - 3 * u, -.10, { yaw: 0, no: ['K'] })
+    case 'goza': return lens([1.5, 1.75, 16.3], [0, .12, 14.85], 40 - 3 * u, { radius: 4, no: ['P', 'A', 'B'] })
+    case 'kSeiza': return lens([-1.15, .95, 12.75], [0, .62, 14.8], 44 - 3 * u, { radius: 4, no: ['P', 'A', 'B'] })
+    case 'eve3': return lens([2.7 - .3 * u, 1.75, 18.1], [.15, .95, 13.2], 43)
+    case 'pEve': return front('P', 1.25, .10, -.06, 41 - 5 * u, .0, { yaw: 0, no: ['K'] })
+    case 'kNumb': return lens([-.62, .98, 13.35], [0, .80, 14.8], 42 - 4 * u, { radius: 3, no: ['P', 'A', 'B'] })
+    case 'feet': return lens([1.05, .62, 16.05], [.02, .16, 15.05], 34 - 3 * u, { radius: 3, no: ['P', 'A', 'B'] })
+    case 'gate3': return lens([2.6, 1.62, 17.6 - .3 * u], [.9, 1.28, 12.9], 47)
+    case 'kYell': return front('K', 1.7, -.15, -.25, 46 - 4 * u, -.05, { yaw: 0 })
+    case 'end': { const q = 1 - (1 - u) ** 2; return lens([.35 - .2 * q, 1.15 + 1.0 * q, 17.4 + 2.6 * q], [0, 1.05 + .05 * q, 13.5 - 1.5 * q], 44, { radius: 12 }) }
+  }
+  throw Error('no camera ' + name)
+}

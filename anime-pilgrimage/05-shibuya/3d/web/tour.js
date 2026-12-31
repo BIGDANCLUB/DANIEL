@@ -103,14 +103,14 @@ export function buildTour({ VOICE, CAPTIONS, DURATION, heightIn, path }) {
   S(B('g5'), B('h1'), [[0, [-600, 160, -2700], 152, 9, 1100, 44], [.5, [-300, 110, -1900], 160, 10, 1300, 44], [1, [0, 90, -700], 166, 12, 1500, 42]], { clear: 120 });
   // ---- 8 Sendai
   const D = 'sendai', SS = [-40, 0, 20], JZ = [-1050, 0, -640], CA = [-2270, 0, 788], IZ = [-120, 0, -7020];
-  S(B('h1'), B('h2'), [[0, [200, 300, 800], 340, 34, 9000, 40], [.55, [-300, 120, 300], 334, 28, 4200, 42], [1, [-200, 40, 100], 322, 24, 1900, 44]], { rush: .4, clear: 200 }, D);
+  S(B('h1'), B('h2'), [[0, [-500, 40, -300], 352, 40, 2300, 42], [.55, [-400, 40, -100], 338, 36, 1900, 42], [1, [-200, 30, 60], 320, 30, 1300, 44]], { rush: .4, clear: 200 }, D);
   S(B('h2'), W('h2', 'They call'), [[0, up(SS, 20), 300, 24, 900, 44], [1, up(SS, 20), 316, 20, 720, 44]], { clear: 60 }, D);
   S(W('h2', 'They call'), B('h3'), [[0, [-900, 20, -300], 286, 26, 1500, 42], [1, [-1300, 30, -100], 268, 20, 1500, 42]], { clear: 100 }, D);
   S(B('h3'), W('h3', 'His castle'), [[0, [-1700, 20, 400], 246, 20, 1800, 42], [1, [-2000, 30, 600], 240, 17, 1300, 42]], { clear: 90, exp: 1.2 }, D);
   S(W('h3', 'His castle'), B('h4'), [[0, up(CA, 10), 236, 20, 800, 44], [1, up(CA, 10), 270, 18, 640, 44]], { clear: 60, exp: 1.35 }, D);
   S(B('h4'), W('h4', 'with rows'), [[0, up(JZ, 14), 300, 30, 760, 44], [1, up(JZ, 14), 288, 24, 520, 44]], { clear: 50 }, D);
   S(W('h4', 'with rows'), B('h5'), [[0, [-760, 14, -590], 280, 18, 330, 50], [1, [-1150, 14, -655], 280, 18, 330, 50]], { clear: 40 }, D);
-  S(B('h5'), W('h5', 'The city'), [[0, [-100, 30, -5200], 354, 26, 1500, 44], [1, up(IZ, 14), 350, 26, 900, 44]], { rush: .6, clear: 80 }, D);
+  S(B('h5'), W('h5', 'The city'), [[0, up(IZ, 14), 20, 44, 1250, 42], [1, up(IZ, 14), 352, 36, 820, 44]], { rush: .6, clear: 80 }, D);
   S(W('h5', 'The city'), B('h6'), [[0, up(IZ, 12), 330, 32, 560, 44], [1, up(IZ, 12), 300, 28, 440, 44]], { clear: 50 }, D);
   S(B('h6'), B('r1'), [[0, [-60, 12, -6900], 280, 26, 700, 44], [1, [-60, 40, -6900], 250, 18, 1300, 42]], { clear: 70 }, D);
   // ---- the route and good manners
@@ -148,7 +148,7 @@ export function buildTour({ VOICE, CAPTIONS, DURATION, heightIn, path }) {
   pin(W('b4', 'The crossing'), W('b4', 'Tokyo Tower'), 0, 0, 'Scramble Crossing', { stem: 60 }); pin(W('b4', 'and on a clear') + .3, B('b5'), -88000, 33200, 'Mount Fuji', { up: 200, stem: 40 }); pin(B('d2'), W('d2', 'When'), 226, 262, 'Shibuya Stream', { up: 70 }); pin(B('d5'), B('e1'), 0, 0, 'Scramble Crossing', { stem: 60, up: 20 });
   pin(W('e2', 'It opened'), W('e2', 'In Japanese'), -158, -8, '109', { up: 44 }); pin(W('e3', 'of climb'), B('e4'), -470, 215, 'Top of the slope · 36 m', { up: 20 }); pin(B('e4') + .2, W('e4', 'Go in'), -230, 155, 'Mark City', { up: 60 }); pin(W('e4', 'and you come'), B('e5'), -440, 215, 'Street level', { up: 6 }); pin(B('e5') + .3, B('e6'), 30, 92, 'Mural', { up: 26 });
   pin(W('f1', 'Stop six') + .4, B('f2'), 440, -1040, 'Meiji-jingumae Sta.', { up: 24 }); pin(W('f2', 'One'), W('f2', 'Cross'), 199, -1188, 'Harajuku Sta.', { up: 14 }); pin(W('f3', 'It looks'), B('f4'), -109, -1876, 'Meiji Shrine', { up: 14 }); pin(B('g2') + .2, W('g2', 'with around'), 20, -3380, 'Shinjuku Station', { up: 30 }); pin(W('g3', 'They were') + .2, B('g4'), -800, -3342, 'Government Building', { up: 245, stem: 14 });
-  pin(W('g5', 'the dark') + .1, B('h1'), -109, -1876, 'Forest', { up: 30 }); pin(W('g5', 'the dark') + 1.1, B('h1'), 155, 124, 'Shibuya', { up: 235 }); pin(B('h2') + .2, W('h2', 'They call'), -40, 20, 'Sendai Station', { up: 40 }); pin(W('h3', 'His castle') + .2, B('h4'), -2270, 788, 'Castle site', { up: 14 }); pin(W('h5', 'The city') + .1, B('h6'), -120, -7020, 'Izumi-Chuo Sta.', { up: 22 });
+  pin(W('g5', 'the dark') + .1, B('h1') - 1.15, -109, -1876, 'Forest', { up: 30 }); pin(W('g5', 'the dark') + 1.1, B('h1'), 155, 124, 'Shibuya', { up: 235 }); pin(B('h2') + .2, W('h2', 'They call'), -40, 20, 'Sendai Station', { up: 40 }); pin(W('h3', 'His castle') + .2, B('h4'), -2270, 788, 'Castle site', { up: 14 }); pin(W('h5', 'The city') + .1, B('h6'), -120, -7020, 'Izumi-Chuo Sta.', { up: 22 });
   const rA = B('r1') + .8, rB = B('r3') - .5, RP = [[0, 14, 49, 'Hachiko'], [.33, -440, 205, 'Dogenzaka'], [.62, 30, 95, 'Mural'], [.74, 250, 60, 'Hikarie'], [.82, 235, 262, 'Stream']]; RP.forEach(([u, x, z, en], i) => pin(rA + (rB - rA) * u * .92, i ? B('r3') : rA + (rB - rA) * .5, x, z, en, { up: 24, stem: [56, 56, 40, 100, 24][i] }));
   const chapters = Object.entries(CARD).map(([k, c]) => { const a = k + '1' === 'f1' ? W('f1', 'Stop six') : k === 'g' ? W('g1', 'Stop seven') : k === 'd' ? W('d1', 'Stop four') : k === 'h' ? B('h2') : B(k + '1'); return [a, ({ a: 'b1', b: 'c1', c: 'd1', d: 'e1', e: 'f1', f: 'g1', g: 'h1', h: 'r1' })[k], c]; }).map(([a, n, c]) => [a, B(n), c]);
   const mapA = B('h1'), mapB = B('h2') - .1, rivA = W('v3', 'The Shibuya'), extra = t => {

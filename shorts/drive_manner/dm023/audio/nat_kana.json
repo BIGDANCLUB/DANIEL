@@ -57,19 +57,55 @@
  "lines": [
   {
    "who": "kanamori",
-   "say": "立入禁止！？",
-   "tone": "札を見て、びっくりしてさけぶ",
+   "say": "臨時駐車場、無料？ラッキー！",
+   "tone": "うれしそうに、はずんで",
+   "out": "takes/01_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "はいはい、わかったって！",
+   "tone": "めんどくさそうに、聞き流す",
+   "out": "takes/03_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "このまま、旅行に行っちゃお！",
+   "tone": "いいことを思いついて、うきうきと",
+   "out": "takes/04_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "タダで停め放題、最高！",
+   "tone": "まんじゅうを食べながら、上きげんで",
+   "out": "takes/05_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "いやぁ、いい湯だった！",
+   "tone": "ごきげんで、満足そうに",
+   "out": "takes/08_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "車、車、あ？",
+   "tone": "さがしながら歩いて、急に固まる",
+   "out": "takes/09_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "立入禁止！",
+   "tone": "札を見て、ぎょうてんしてさけぶ。文の終わりは上げない",
    "out": "takes/10_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "俺の車、中にあるんだけど！",
-   "tone": "あせって、うったえる",
+   "say": "俺の車、まだ中だぞ！",
+   "tone": "あせって、どなる",
    "out": "takes/11_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "車を取るだけだろ！",
+   "say": "車を出すだけだろ！",
    "tone": "逆ギレして、どなる",
    "out": "takes/13_kanamori.wav"
   },
@@ -78,6 +114,12 @@
    "say": "知らねぇよ、そんなの！",
    "tone": "ひらきなおって、どなる",
    "out": "takes/15_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "小さくて、見えねぇよ！",
+   "tone": "意地になって、言い切る",
+   "out": "takes/17_kanamori.wav"
   },
   {
    "who": "kanamori",
@@ -96,6 +138,12 @@
    "say": "足が、しびれた！",
    "tone": "泣きそうに、苦しそうに",
    "out": "takes/26_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "もう、タダは嫌だ！",
+   "tone": "泣きそうに、大声でさけぶ",
+   "out": "takes/27_kanamori.wav"
   }
  ]
 }

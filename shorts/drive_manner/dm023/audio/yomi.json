@@ -143,42 +143,6 @@
 0.96,
 "このままりょこうにいっちゃお"
 ],
-"takes/05_kanamori_nf0.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_np1.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_nf1.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_np4.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_nf5.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_np5.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_np2.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_nf3.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
-"takes/05_kanamori_np7.wav": [
-1.0,
-"ただでとめほうだいさいこう"
-],
 "takes/06_farmer_nf3.wav": [
 1.0,
 "まだいちだいのこってるねえ"
@@ -323,78 +287,6 @@
 1.0,
 "くるまくるまあ"
 ],
-"takes/10_kanamori_np6.wav": [
-1.0,
-"なんだこれ"
-],
-"takes/10_kanamori_np1.wav": [
-1.0,
-"なんだこれ"
-],
-"takes/10_kanamori_np5.wav": [
-1.0,
-"なんだこれ"
-],
-"takes/10_kanamori_np0.wav": [
-0.91,
-"なんだこれえ"
-],
-"takes/10_kanamori_nf3.wav": [
-1.0,
-"なんだこれ"
-],
-"takes/10_kanamori_nf4.wav": [
-0.91,
-"なんだこれぇ"
-],
-"takes/10_kanamori_np3.wav": [
-0.91,
-"なんだこれえ"
-],
-"takes/10_kanamori_np4.wav": [
-0.95,
-"なんだこれ"
-],
-"takes/10_kanamori_np2.wav": [
-0.8,
-"なんだこら"
-],
-"takes/11_farmer_nf2.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_nf3.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_np0.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_np2.wav": [
-0.74,
-"あああんたのくるまがあれ"
-],
-"takes/11_farmer_nf0.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_np3.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_nf1.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_np4.wav": [
-1.0,
-"あああんたのくるまかい"
-],
-"takes/11_farmer_np1.wav": [
-0.84,
-"あああんたのくるまぐらい"
-],
 "takes/12_kanamori_np5.wav": [
 0.83,
 "ちゅうしゃじょうどこいったまあ"
@@ -430,42 +322,6 @@
 "takes/12_kanamori_np3.wav": [
 0.97,
 "ちゅうしゃじょどこいったんだよ"
-],
-"takes/13_farmer_np4.wav": [
-1.0,
-"ここもともとはたけだよ"
-],
-"takes/13_farmer_np3.wav": [
-0.77,
-"ここもともとはたけなの"
-],
-"takes/13_farmer_np2.wav": [
-0.91,
-"ここもともとはたけばよ"
-],
-"takes/13_farmer_nf1.wav": [
-1.0,
-"ここもともとはたけだよ"
-],
-"takes/13_farmer_np0.wav": [
-0.92,
-"ここをもともとおはたけだよ"
-],
-"takes/13_farmer_np1.wav": [
-1.0,
-"ここもともとはたけだよ"
-],
-"takes/13_farmer_nf2.wav": [
-1.0,
-"ここもともとはたけだよ"
-],
-"takes/13_farmer_nf3.wav": [
-1.0,
-"ここもともとはたけだよ"
-],
-"takes/13_farmer_nf0.wav": [
-1.0,
-"ここもともとはたけだよ"
 ],
 "takes/14_kanamori_np3.wav": [
 0.95,
@@ -610,42 +466,6 @@
 "takes/17_farmer_np1.wav": [
 1.0,
 "これでもかい"
-],
-"takes/18_kanamori_nf1.wav": [
-1.0,
-"もういでる"
-],
-"takes/18_kanamori_nf0.wav": [
-1.0,
-"もういいでる"
-],
-"takes/18_kanamori_np2.wav": [
-0.91,
-"もういえでる"
-],
-"takes/18_kanamori_np5.wav": [
-0.73,
-"もうええで"
-],
-"takes/18_kanamori_np0.wav": [
-0.63,
-"もういいえ"
-],
-"takes/18_kanamori_nf4.wav": [
-1.0,
-"もういいでる"
-],
-"takes/18_kanamori_nf2.wav": [
-1.0,
-"もういでる"
-],
-"takes/18_kanamori_nf5.wav": [
-0.91,
-"もういえでる"
-],
-"takes/18_kanamori_nf3.wav": [
-0.6,
-"まあいいでる"
 ],
 "takes/19_kanamori_nf4.wav": [
 0.92,
@@ -934,5 +754,405 @@
 "takes/26_kanamori_nf0.wav": [
 0.75,
 "もっただわいやだあ"
+],
+"takes/02_priest_np0.wav": [
+1.0,
+"みっかのゆうがたまでですよ"
+],
+"takes/02_priest_np3.wav": [
+0.92,
+"みっかのゆうがたまでですが"
+],
+"takes/02_priest_np2.wav": [
+1.0,
+"みっかのゆうがたまでですよ"
+],
+"takes/02_priest_nf0.wav": [
+1.0,
+"みっかのゆうがたまでですよ"
+],
+"takes/02_priest_nf3.wav": [
+1.0,
+"みっかのゆうがたまでですよ"
+],
+"takes/06_mikoa_np2.wav": [
+1.0,
+"まだいちだいのこってます"
+],
+"takes/06_mikoa_np1.wav": [
+1.0,
+"まだいちだいのこってます"
+],
+"takes/06_mikoa_np0.wav": [
+1.0,
+"まだいちだいのこってます"
+],
+"takes/06_mikoa_nf1.wav": [
+1.0,
+"まだいちだいのこってます"
+],
+"takes/06_mikoa_np4.wav": [
+0.82,
+"まだいちだいのこってぼせ"
+],
+"takes/07_priest_nf0.wav": [
+1.0,
+"ほうそうしてもきませんねえ"
+],
+"takes/07_priest_np0.wav": [
+1.0,
+"ほうそうしてもきませんねえ"
+],
+"takes/07_priest_np3.wav": [
+1.0,
+"ほうそうしてもきませんねぇ"
+],
+"takes/07_priest_nf1.wav": [
+0.67,
+"ほうそうしてもこないですねえ"
+],
+"takes/07_priest_np1.wav": [
+0.92,
+"ほうそうしてもこませんねえ"
+],
+"takes/12_mikoa_nf2.wav": [
+1.0,
+"はいらないでください"
+],
+"takes/12_mikoa_np4.wav": [
+1.0,
+"はいらないでください"
+],
+"takes/12_mikoa_np0.wav": [
+1.0,
+"はいらないでください"
+],
+"takes/12_mikoa_np3.wav": [
+0.9,
+"はいらないでくださね"
+],
+"takes/12_mikoa_nf3.wav": [
+1.0,
+"はいらないでください"
+],
+"takes/14_mikob_np3.wav": [
+1.0,
+"ここはふだんだれもはいれないばしょです"
+],
+"takes/14_mikob_np2.wav": [
+1.0,
+"ここはふだんだれもはいれないばしょです"
+],
+"takes/14_mikob_nf0.wav": [
+1.0,
+"ここはふだんだれもはいれないばしょです"
+],
+"takes/14_mikob_nf2.wav": [
+1.0,
+"ここはふだんだれもはいれないばしょです"
+],
+"takes/14_mikob_nf1.wav": [
+1.0,
+"ここはふだんだれもはいれないばしょです"
+],
+"takes/15_kanamori_nf5.wav": [
+1.0,
+"しらねえよそんなの"
+],
+"takes/15_kanamori_np7.wav": [
+0.95,
+"しらねえよそんなのお"
+],
+"takes/15_kanamori_nf0.wav": [
+1.0,
+"しらねえよそんなの"
+],
+"takes/15_kanamori_np4.wav": [
+1.0,
+"しらねえよそんなの"
+],
+"takes/15_kanamori_np3.wav": [
+1.0,
+"しらねえよそんなの"
+],
+"takes/16_priest_np0.wav": [
+1.0,
+"かんばんにかきましたよね"
+],
+"takes/16_priest_nf1.wav": [
+1.0,
+"かんばんにかきましたよね"
+],
+"takes/16_priest_nf0.wav": [
+1.0,
+"かんばんにかきましたよね"
+],
+"takes/16_priest_nf3.wav": [
+1.0,
+"かんばんにかきましたよね"
+],
+"takes/16_priest_np2.wav": [
+1.0,
+"かんばんにかきましたよね"
+],
+"takes/17_kanamori_np3.wav": [
+1.0,
+"ちいさくてみえねえよ"
+],
+"takes/19_priest_np0.wav": [
+1.0,
+"いいかげんにしなさい"
+],
+"takes/19_priest_np1.wav": [
+1.0,
+"いいかげんにしなさい"
+],
+"takes/19_priest_np4.wav": [
+0.67,
+"いいかげんにしのじゃ"
+],
+"takes/19_priest_nf2.wav": [
+1.0,
+"いいかげんにしなさい"
+],
+"takes/19_priest_np3.wav": [
+0.89,
+"いいかげんにしまさい"
+],
+"takes/20_kanamori_np7.wav": [
+0.0,
+"はい"
+],
+"takes/20_kanamori_np6.wav": [
+0.67,
+"ひゆ"
+],
+"takes/20_kanamori_np5.wav": [
+1.0,
+"ひ"
+],
+"takes/20_kanamori_np4.wav": [
+0.0,
+"ふ"
+],
+"takes/20_kanamori_np3.wav": [
+0.67,
+"ひえっ"
+],
+"takes/21_mikoa_np1.wav": [
+0.95,
+"みっかもまってたですよ"
+],
+"takes/21_mikoa_np2.wav": [
+1.0,
+"みっかもまってたんですよ"
+],
+"takes/21_mikoa_nf0.wav": [
+1.0,
+"みっかもまってたんですよ"
+],
+"takes/21_mikoa_nf3.wav": [
+1.0,
+"みっかもまってたんですよ"
+],
+"takes/21_mikoa_np0.wav": [
+0.88,
+"みっかもまってたんですしご"
+],
+"takes/22_mikob_np2.wav": [
+1.0,
+"ここはただのしゃこじゃありません"
+],
+"takes/22_mikob_np3.wav": [
+1.0,
+"ここはただのしゃこじゃありません"
+],
+"takes/22_mikob_nf3.wav": [
+1.0,
+"ここはただのしゃこじゃありません"
+],
+"takes/22_mikob_nf2.wav": [
+1.0,
+"ここはただのしゃこじゃありません"
+],
+"takes/22_mikob_np4.wav": [
+1.0,
+"ここはただのしゃこじゃありません"
+],
+"takes/23_priest_np3.wav": [
+1.0,
+"そこにすわりなさい"
+],
+"takes/23_priest_np0.wav": [
+1.0,
+"そこにすわりなさい"
+],
+"takes/23_priest_np4.wav": [
+0.89,
+"そこにすわりださい"
+],
+"takes/23_priest_np2.wav": [
+1.0,
+"そこにすわりなさい"
+],
+"takes/23_priest_np1.wav": [
+1.0,
+"そこにすわりなさい"
+],
+"takes/24_kanamori_nf3.wav": [
+0.94,
+"ひっすいませんでした"
+],
+"takes/24_kanamori_nf5.wav": [
+1.0,
+"すいませんでした"
+],
+"takes/24_kanamori_nf6.wav": [
+1.0,
+"すいませんでした"
+],
+"takes/24_kanamori_np2.wav": [
+0.88,
+"すみませんでした"
+],
+"takes/24_kanamori_np6.wav": [
+1.0,
+"すいませんでした"
+],
+"takes/25_priest_np3.wav": [
+1.0,
+"まだおわっていませんよ"
+],
+"takes/25_priest_np1.wav": [
+1.0,
+"まだおわっていませんよ"
+],
+"takes/25_priest_nf2.wav": [
+1.0,
+"まだおわっていませんよ"
+],
+"takes/25_priest_np2.wav": [
+1.0,
+"まだおわっていませんよ"
+],
+"takes/25_priest_nf0.wav": [
+1.0,
+"まだおわっていませんよ"
+],
+"takes/26_kanamori_nf6.wav": [
+1.0,
+"あしがしびれた"
+],
+"takes/26_kanamori_nf4.wav": [
+0.97,
+"あしがしいびれた"
+],
+"takes/26_kanamori_np1.wav": [
+0.88,
+"あしがしびれたなぁ"
+],
+"takes/27_kanamori_np7.wav": [
+1.0,
+"もうただはいやだ"
+],
+"takes/05_kanamori_np0.wav": [
+1.0,
+"ただでとめほうだいさいこう"
+],
+"takes/05_kanamori_nf1.wav": [
+1.0,
+"ただでとめほうだいさいこう"
+],
+"takes/05_kanamori_np4.wav": [
+1.0,
+"ただでとめほうだいさいこう"
+],
+"takes/05_kanamori_nf0.wav": [
+1.0,
+"ただでとめほうだいさいこう"
+],
+"takes/05_kanamori_nf3.wav": [
+1.0,
+"ただでとめほうだいさいこう"
+],
+"takes/10_kanamori_np1.wav": [
+1.0,
+"たちいりきんし"
+],
+"takes/10_kanamori_nf3.wav": [
+1.0,
+"たちいりきんし"
+],
+"takes/10_kanamori_np4.wav": [
+0.88,
+"たちいりきんし"
+],
+"takes/10_kanamori_nf4.wav": [
+0.97,
+"たちいりきんしい"
+],
+"takes/10_kanamori_nf2.wav": [
+1.0,
+"たちいりきんし"
+],
+"takes/11_kanamori_np5.wav": [
+0.98,
+"おれのくるままだなあかだぞ"
+],
+"takes/11_kanamori_nf3.wav": [
+1.0,
+"おれのくるままだなかだぞ"
+],
+"takes/11_kanamori_np6.wav": [
+1.0,
+"おれのくるままだなかだぞ"
+],
+"takes/11_kanamori_nf2.wav": [
+1.0,
+"おれのくるままだなかだぞ"
+],
+"takes/11_kanamori_nf0.wav": [
+1.0,
+"おれのくるままだなかだぞ"
+],
+"takes/13_kanamori_np4.wav": [
+1.0,
+"くるまをだすだけだろ"
+],
+"takes/13_kanamori_np1.wav": [
+1.0,
+"くるまをだすだけだろ"
+],
+"takes/13_kanamori_np2.wav": [
+1.0,
+"くるまをだすだけだろ"
+],
+"takes/13_kanamori_np0.wav": [
+1.0,
+"くるまをだすだけだろ"
+],
+"takes/13_kanamori_np3.wav": [
+1.0,
+"くるまをだすだけだろ"
+],
+"takes/18_mikob_np3.wav": [
+0.94,
+"こんなにおおきいのに"
+],
+"takes/18_mikob_np5.wav": [
+0.86,
+"こんなにおおきまに"
+],
+"takes/18_mikob_np4.wav": [
+0.81,
+"こんなにおおきいものね"
+],
+"takes/18_mikob_np1.wav": [
+1.0,
+"こんなにおおきいのに"
+],
+"takes/18_mikob_np6.wav": [
+1.0,
+"こんなにおおきいのに"
 ]
 }

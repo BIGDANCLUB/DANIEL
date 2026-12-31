@@ -12,7 +12,7 @@
   1
  ],
  "5": [
-  "takes/05_kanamori_np4.wav",
+  "takes/05_kanamori_np0.wav",
   1
  ],
  "8": [
@@ -29,6 +29,82 @@
  ],
  "27": [
   "takes/27_kanamori_np7.wav",
+  1
+ ],
+ "2": [
+  "takes/02_priest_np2.wav",
+  1
+ ],
+ "6": [
+  "takes/06_mikoa_np1.wav",
+  1
+ ],
+ "7": [
+  "takes/07_priest_np0.wav",
+  1
+ ],
+ "10": [
+  "takes/10_kanamori_np1.wav",
+  1
+ ],
+ "11": [
+  "takes/11_kanamori_np5.wav",
+  1
+ ],
+ "12": [
+  "takes/12_mikoa_np0.wav",
+  1
+ ],
+ "13": [
+  "takes/13_kanamori_np0.wav",
+  1
+ ],
+ "14": [
+  "takes/14_mikob_np2.wav",
+  1
+ ],
+ "15": [
+  "takes/15_kanamori_np3.wav",
+  1
+ ],
+ "16": [
+  "takes/16_priest_np3.wav",
+  1
+ ],
+ "18": [
+  "takes/18_mikob_np1.wav",
+  1
+ ],
+ "19": [
+  "takes/19_priest_np1.wav",
+  1
+ ],
+ "20": [
+  "takes/20_kanamori_np3.wav",
+  1
+ ],
+ "21": [
+  "takes/21_mikoa_np2.wav",
+  1
+ ],
+ "22": [
+  "takes/22_mikob_nf3.wav",
+  1
+ ],
+ "23": [
+  "takes/23_priest_np0.wav",
+  1
+ ],
+ "24": [
+  "takes/24_kanamori_np6.wav",
+  1
+ ],
+ "25": [
+  "takes/25_priest_np3.wav",
+  1
+ ],
+ "26": [
+  "takes/26_kanamori_np1.wav",
   1
  ]
 }

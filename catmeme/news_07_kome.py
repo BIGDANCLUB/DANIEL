@@ -73,6 +73,7 @@ SUPER, FIELD = _p("bg_uriba.png", SUPER), _p("bg_tanbo.png", FIELD)   # スー�
 SUPER24 = _p("bg_tana.png", SUPER)                                    # 2024年の夏：コメのない棚（小さい写真なので、ぼかして背景に）。コメが山積みの売り場の写真だと話と合わないため
 SOUKO = _p("bg_souko.png", SOUKO)                                     # 米袋が積まれた倉庫
 FUKURO, FUKURO_S = _card("fukuro.jpg", 760), _card("fukuro.jpg", 520)   # 米袋と値札の写真
+TANA = _card("tana.jpg", 430)                                          # コメのない棚（題名のコマ）
 RICE, INE, DOWN, BOX, SUN, QUAKE = (N.emoji("\U0001F35A", 240), N.emoji("\U0001F33E", 240), N.emoji("\U0001F4C9", 260), N.emoji("\U0001F4E6", 260), N.emoji("\u2600", 240),
                                     N.emoji("\u26A0", 240))
 if os.path.exists(os.path.join(PH7, "gohan_cut.png")):
@@ -135,15 +136,16 @@ def cuts():
     def nf(n=OLD, g=COUNT): return ((NK, n), (GY, g))            # 田んぼ：農家（左）とコメを集める業者（右）
     def big(name, bg_, roles, says, se=(), dur=3.1): return N.bigmemo("07_kome/" + name, bg_, roles, says, se, dur)   # メモは読む時間を長めに
 
-    # ---- つかみ（0秒目から見せ場。①去年は過去最高 ②1年で4割安 ③倉庫に余っている ④農家の受け取りもへった、の順） ----
+    # ---- つかみ（12/31 ユーザー指定「最初の冒頭、令和の米騒動が起きて〜から始めて」：①2024年 令和の米騒動 ②値段が過去最高 ③1年で4割安 ④倉庫に余っている ⑤農家の受け取りもへった、の順） ----
     # 最初の35秒は、全部のコマで何かが動く（数字のカウント・札・降ってくるごはん・飛んでいくお金）
     music(ABARE, 0.0, -1)
     b += [
-        # 0秒目は「何の話か・いつの話か」を絵で見せる（写真が届いたら、コメ売り場と米袋の写真に差し替える）
-        K(SUPER, [], None, "[[2026年]] コメの値段が4割下がった話", [(0, "short_start_chirin", -6), (0.15, "shine_kira_01", -10)], {"big", "zoom", "flash"}, 1.8, capy=965, place="2026年・日本", note=IMG,
-          sprites=([dict(img=FUKURO, x=960, y=440, w=FUKURO.width, mo="pop", t0=0.0, amp=8, wob=4, front=False)] if FUKURO is not None
-                   else pops(RICE, (430, 960, 1490), (430, 380, 430), 330) + pops(INE, (700, 1230), (560, 560), 240, 0.3))),
-        K(SUPER, [(KY, SUR, 330)], 0, "コメ5キロ\n{n}円！？", [(0, "kon", -6), (0.2, "shock_piano", -8, 1.6)], {"zoom", "still"}, 2.7, "red", font="brush", count=("{:,.0f}", 2000, 4416, 1.3), place="2026年1月・スーパー",
+        # 0秒目は「何の話か・いつの話か」を絵で見せる：コメのない棚の写真と、題名「令和の米騒動が起きて……」
+        K(SUPER24, [], None, "[[2024年]] 令和の米騒動が起きて……", [(0, "short_start_chirin", -6), (0.15, "shock_piano", -10, 1.6)], {"big", "zoom", "flash"}, 2.0, capy=965, place="2024年の夏・日本", note=IMG,
+          sprites=([dict(img=TANA, x=960, y=430, w=TANA.width, mo="pop", t0=0.0, amp=8, wob=4, front=False)] if TANA is not None else []) + pops(SOLD, (400, 1520), (360, 560), 420, 0.35, True)),
+        K(SUPER24, [(KY, WAIL, 330)], 0, "店から\nコメが消えた！", [(0, "kon", -6), cat(WAIL, 0.1, -6, 0.0, 1.6)], {"zoom", "still"}, 2.1, "red", font="brush",
+          sprites=pops(LIMIT, (1380,), (620,), 620, 0.3, True)),
+        K(SUPER, [(KY, SUR, 330)], 0, "そして コメ5キロ\n{n}円！？", [(0, "doon_heavy", -8), (0.2, "power_up", -12)], {"zoom", "still"}, 2.7, "red", font="brush", count=("{:,.0f}", 2000, 4416, 1.3), place="2026年1月・スーパー",
           sprites=pops(HIGH, (1420,), (500,), 520, 0.9, True) + ([dict(img=FUKURO_S, x=1320, y=790, w=FUKURO_S.width, mo="pop", t0=0.1, amp=8, wob=4, front=False)] if FUKURO_S is not None
                                                                  else pops(RICE, (1000, 1300, 1600), (700, 760, 700), 230))),
         # 12/31 ユーザー指定「悶絶する猫をスライドさせて複数登場させて」：悶絶する猫が左右から次々にすべりこむ（字は上に）
@@ -167,7 +169,7 @@ def cuts():
     # ---- 1. 2024年の夏：コメが棚から消えた ----
     music(MAIN)
     b += [
-        duo(SUPER24, md(NORM, CALL), 1, "話は\n[[2024年の夏]]から", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.2, place="2024年8月・スーパー", note=IMG, pic=JPF, bubble=True,
+        duo(SUPER24, md(NORM, CALL), 1, "順番に見ていこう。\nまず [[2024年の夏]]", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.2, place="2024年8月・スーパー", note=IMG, pic=JPF, bubble=True,
             sprites=[dict(img=RICE, x=-200 - 340 * k, y=260 + (k % 3) * 60, w=170, mo="fly", vx=480, wob=14, amp=14, ph=k * 0.3, front=False) for k in range(6)]),
         ph("tana", md(WAIL, CALL), 0, "棚に\nコメがない！", [(0, "freeze_kochiin", -8)], 2.5, SUPER24, d=PH7, col="red", note="※写真はイメージです")   # 12/31 写真：コメのない棚
         or K(SUPER24, [(KY, WAIL, 330)], 0, "棚に\nコメがない！", [(0, "freeze_kochiin", -8)], {"zoom", "still"}, 2.1, "red", font="brush",

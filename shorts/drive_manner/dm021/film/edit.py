@@ -36,7 +36,7 @@ CUES = """
 24|えにまんえん|2万円||kBill:1|0
 25|まいかいはらっときゃよかった|毎回||kSlump:1|0
 26|またのごりようをおまちしております|またのご利用||paid:46 barUp:54|0
-27|にどとくるか|二度と||kFront:42 end:58|0
+27|にどとくるかあああ|二度と||kFront:29 kEye:29 end:42|0
 """.strip().splitlines()
 kana = dict(
     zip(

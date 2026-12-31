@@ -8,7 +8,7 @@ export async function studio({ width, height, quality = 1280, canvas }) {
   const set = await createSet(); scene.add(set.root); const fill = new T.PointLight(0xfff2e4, 0, 3.0); scene.add(fill)
   const glass = {}; for (const k of ['man', 'lady']) { const l = new Set(); set[k].traverse((o) => { if (['Window', 'Tint'].includes(o.material?.name)) l.add(o.material) }); glass[k] = [...l].map((m) => [m, m.opacity]) }
   function render(s) {
-    set.pose(s); const v = cameraFor(set, s.name, s.u, s.id, s); if (v.noVan) set.van.visible = false; set.cast.hide(v)
+    set.pose(s); const v = cameraFor(set, s.name, s.u, s.id, s); if (v.noVan) set.van.visible = false; set.st.payStation.visible = set.st.call.visible = !v.noPay; set.cast.hide(v)
     camera.position.fromArray(v.eye); camera.up.set(0, v.top ? 0 : 1, v.top ? 1 : 0); camera.lookAt(...v.at); camera.fov = v.fov; camera.updateProjectionMatrix(); light.focus(v.at, v.radius); fill.intensity = v.fill ?? 0; fill.position.copy(camera.position); fill.position.y += .15
     for (const [k, l] of Object.entries(glass)) for (const [m, o] of l) { m.transparent = true; m.opacity = v.glass === k ? .04 : Math.min(o, .30) } renderer.render(scene, camera)
   }

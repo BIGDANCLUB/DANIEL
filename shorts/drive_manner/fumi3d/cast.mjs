@@ -1,4 +1,4 @@
-// DM-021 の演技。金森（運転席）、係員（husband に制服と帽子）、後ろの男女。細かいふるえは使わない。
+// DM-021 の演技。金森（運転席）、係員（mob1 に制服と帽子）、後ろの男女。細かいふるえは使わない。
 import * as T from 'three'
 import { load } from '../sa3d/look.mjs'
 import { reach } from '../dm006/film/props.mjs'
@@ -10,10 +10,10 @@ import { mouths, kFace } from '../litter3d/cast.mjs'
 import { smooth, nudge, glide, mix } from '../cpp_avatar/glide.mjs'
 const { sin, cos, PI, abs, min, max } = Math, VOW = ['aa', 'ih', 'ou', 'ee', 'oh'], REST = { amp: 0, w: {} }, blinks = (t, p, o = 0) => 1 - smooth(abs(((t + o) % p) - p * .5), .02, .11), M = '../cpp_avatar/mobs/out/', HK = [-.44, .72, .02]
 const prep = (r) => r.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const m of [o.material].flat()) m.toneMapped = false })
-export const STAFF = { '^0[456].*\\|(Husband \\| black satin|Black silk)': [2.6, 2.7, 2.9], '^07': [2.6, 2.7, 2.9], '^(09|10|11).*\\|(Tailoring|Two sided fabric)': [.42, .62, 1.05], '^17.*Tailoring': [.6, .7, 1.0] }
+export const STAFF = { '^06.*Hair': [4.2, 4.3, 4.6], '^07.*Crown': [4.4, 4.5, 4.6], '^07.*Grey': [1.5, 1.5, 1.5], '^04': null, '^0[9].*(Tailoring|Two sided)': [.42, .60, .95], '^1[01].*(Tailoring|Two sided)': [.42, .60, .95] }
 const FG = ['IndexProximal', 'IndexIntermediate', 'MiddleProximal', 'MiddleIntermediate', 'RingProximal']
 export async function createActors(root, { van, man, lady, st }) {
-  const [K, m1, m2, W] = await Promise.all([kanamori(van.rig.car), load(M + 'mob1_v1.vrm'), load(M + 'mob2_v1.vrm'), person('../cpp_avatar/husband/out/husband_v1.vrm', STAFF)])
+  const [K, m1, m2, W] = await Promise.all([kanamori(van.rig.car), load(M + 'mob1_v1.vrm'), load(M + 'mob2_v1.vrm'), person('../cpp_avatar/mobs/out/mob1_v1.vrm', STAFF)])
   const seat = (g, c) => { const k = c.getObjectByName('World'), d = driverPlayer(g, k.userData); prep(d.group); k.add(d.group); return d }, A = seat(m1, man), L = seat(m2, lady)
   root.add(W.r); W.place(0, 0, 0); cap(W, 0x24406e, 0xf2b41c)
   // ---- 金森
@@ -35,7 +35,7 @@ export async function createActors(root, { van, man, lady, st }) {
     if (n === 9) { mood = 'stunned'; hy -= .55 * smooth(k, .15, .65); hx -= .02; ex.blink = blinks(t, 2.2) }
     if (n === 10) { mood = 'awkward'; const q = smooth(k, .15, .7); hy += .95 * q; turn = .28 * q; hands = () => go('left', [.55, .42, -.02], [.6, .4, -.6], [0, 1, .3], q, .4) }
     if (n === 12) { mood = 'scream'; const q = smooth(k, 0, .5); hy += .95 - .5 * smooth(k, 1.1, 1.6); turn = .28; hands = () => go('left', mix([.55, .42, -.02], [.28, .49, .28], q), mix([.6, .4, -.6], [.5, .7, .4], q), mix([0, 1, .3], [.2, .7, -.6], q), 1, .2) }
-    if (n === 13) { mood = 'stunned'; const q = smooth(k, .05, .45); hy += .42 * q; hx += .34 * q; lean = .10 * q; tilt = -.16 * q; hands = () => { go('left', [.31, .06 + .03 * sin(k * 5), .10 + .05 * sin(k * 3.6)], [-.3, -.95, .1], [0, .2, 1], q, .35); go('right', [-.02, .16, .34], [.5, -.6, .5], [0, 1, .2], q, .4) } }
+    if (n === 13) { mood = 'stunned'; const q = smooth(k, .05, .45); hy += .42 * q; hx += .34 * q; lean = .10 * q; tilt = -.16 * q; hands = () => { if (s.name !== 'gap') go('left', [.31, .06 + .03 * sin(k * 5), .10 + .05 * sin(k * 3.6)], [-.3, -.95, .1], [0, .2, 1], q, .35); go('right', [-.02, .16, .34], [.5, -.6, .5], [0, 1, .2], q, .4) } }
     if (n === 14) { mood = 'awkward'; hy += .5 }
     if (n === 15) { mood = 'awkward'; hy += .5 }
     if (n === 16) { mood = 'angry'; const q = smooth(k, .05, .45), p = smooth(k, .80, 1.28); hy -= .70 * q; tilt = .05 * q + .17 * p; turn = -.16 * q; hands = () => { go('left', [.20, .44, .34], [-.3, .5, .8], [-.3, .8, 0], q, .8); hand('right', mix(mix(wheel.right, [-.40, .50, .30], q), [-.735, .575, .118], p), [-.4, -1, -.3], mix(mix([.1, .5, .85], [-.75, .45, .4], q), [-1, .02, 0], p), mix([.6, .5, -.3], [.1, 1, .1], q), 1.1 - .9 * q, p > .3) } }
@@ -56,7 +56,7 @@ export async function createActors(root, { van, man, lady, st }) {
   const JOIN = { 2: 1, 7: 5, 8: 7, 9: 8, 10: 9, 12: 10, 13: 12, 16: 13, 17: 16, 18: 17, 19: 18, 20: 19, 21: 20, 22: 21, 23: 22, 24: 23, 25: 24, 26: 25, 27: 26 }
   function kana(s) { const n = parseInt(s.id), k = s.ct ?? 0, J = n === 8 || n === 22 ? .16 : .45; if (k < J && JOIN[n]) { kact(s, JOIN[n], s.since(JOIN[n])); GK.save(); kact(s, n, k); GK.blend(smooth(k, 0, J)); K.actor.updateMatrixWorld(true) } else kact(s, n, k) }
   // 駐車券：左手からポイ。あとで、座席のすき間に見つかる
-  const GAP = [-.158, .715, .115]
+  const GAP = [-.135, .815, .135]
   function ticket(s, n, k) {
     Ticket.visible = n === 1 && k < 2.0 || n === 13; Ticket.scale.setScalar(1.55); if (!Ticket.visible) return; if (n === 13) { Ticket.position.set(...GAP); Ticket.rotation.set(-.55, .5, .45); return }
     const t0 = 1.32, p = palm('left'); if (k < t0) { Ticket.position.set(p.x - .02, p.y + .045, p.z + .03); Ticket.rotation.set(-.15, .1, .1) } else { const u = k - t0; Ticket.position.set(-.13 + .10 * u, 1.40 + 1.1 * u - 3.6 * u * u, .02 - 2.0 * u); Ticket.rotation.set(-6 * u, 2 * u, 5 * u) }
@@ -67,14 +67,14 @@ export async function createActors(root, { van, man, lady, st }) {
     const on = n >= 19 && n <= 26, t = s.t, v = s.mouth.staff ?? REST; W.r.visible = on; Tablet.visible = Invoice.visible = false; if (!on) return; W.place(SX, SZ, SY, .14); const nod = .06 * nudge(k) * (v.amp ? 1 : 0)
     W.head(.06 + nod + .025 * v.amp * sin(t * 6), .04 * sin(t * 1.5), .02 * sin(t * 1.2), .06)
     const tab = n <= 22, q = n === 19 ? smooth(k, .1, .6) : 1, big = n === 21 || n === 22 ? smooth(k + (n === 22 ? 2 : 0), .05, .5) : 0, give = n === 23 ? smooth(k, .1, .65) : n > 23 ? 1 : 0
-    if (tab) { const y = 1.10 + .13 * q + .05 * big, z = .22 + .12 * q + .08 * big; for (const [sd, m] of [['left', 1], ['right', -1]]) W.hand(sd, [.150 * m, y - .03, z - .02], [m, -1, -.2], [-.15 * m, .35, .9], [-.2 * m, .9, -.1], .55); Tablet.visible = true; Tablet.position.set(0, y + .035, z + .055); Tablet.rotation.set(-.24, 0, 0) }
+    if (tab) { const y = 1.10 + .13 * q + .05 * big, z = .22 + .12 * q + .08 * big; for (const [sd, m] of [['left', 1], ['right', -1]]) W.hand(sd, [.158 * m, y - .085, z + .005], [m, -1, -.2], [-.30 * m, .45, .85], [-.5 * m, .8, -.1], .35); Tablet.visible = true; Tablet.position.set(0, y + .035, z + .055); Tablet.rotation.set(-.24, 0, 0) }
     else { W.hand('left', [.27, .95, .10], [1, -.6, -.5], [.02, -.95, .25], [0, .3, 1], .4); const g = n >= 24 ? 1 - smooth(k + (n > 24 ? 3 : 0), .1, .6) : give, y = .98 + .30 * g, z = .14 + .32 * g; W.hand('right', [-.16 - .08 * (1 - g), y, z], [-1, -1, -.2], [.05, .45, .9], [.8, .5, -.1], .5); if (n === 23) { Invoice.visible = true; Invoice.scale.setScalar(1.25); Invoice.position.set(-.09, y + .10, z + .10); Invoice.rotation.set(-.2, 0, .03) } }
     W.face({ happy: n === 26 ? .7 : .28, relaxed: .2, blink: blinks(t, 3.4) }, v, .85)
   }
   function drive(d, v, s, e0, look, i) { const e = { blink: blinks(s.t, 2.9, i), ...e0 }; for (const q of VOW) e[q] = (v.w[q] ?? 0) * .92; d.pose(0, 0, e); const h = d.bone('head'); h.rotation.x += look[0]; h.rotation.y += look[1]; h.rotation.z += look[2]; d.group.updateMatrixWorld(true) }
   const bill = Invoice.clone(); Fm.add(bill); bill.scale.setScalar(1.2)
   return { K, W, A, L, head: () => kb('head').getWorldPosition(new T.Vector3()), Tablet, Invoice, bill, ticket: Ticket, pose(s) {
-    const n = parseInt(s.id), k = s.ct ?? 0, m = s.mouth, o = m.otoko ?? REST, w = m.onna ?? REST, nd = .06 * nudge(k); kana(s); ticket(s, n, k); staff(s, n, k)
+    K.group.visible = true; const n = parseInt(s.id), k = s.ct ?? 0, m = s.mouth, o = m.otoko ?? REST, w = m.onna ?? REST, nd = .06 * nudge(k); kana(s); ticket(s, n, k); staff(s, n, k)
     bill.visible = n === 24; if (bill.visible) { const a = palm('left'), b = palm('right'), g = smooth(k, .05, .4); bill.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + .06 - .10 * (1 - g), (a.z + b.z) / 2 + .015); bill.rotation.set(.30, PI, 0) }
     if (man.visible) drive(A, o, s, n === 11 ? { surprised: .5, sad: .2 } : { angry: .30, sad: .15 }, [nd + .02 * o.amp * sin(s.t * 6), .04 * sin(s.t * 1.7), n === 15 ? .09 : .02], 0); if (lady.visible) drive(L, w, s, { angry: .45, sad: .2 }, [nd - .02, .05 * sin(s.t * 1.8), .03], 1.1)
   }, hide(v) { for (const q of v.no ?? []) (q === 'W' ? W.r : q === 'K' ? K.group : q).visible = false } }

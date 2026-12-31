@@ -4,167 +4,191 @@
   "who": "kirara",
   "text": "着物で初詣、映えるわぁ！",
   "file": "lines/01_kirara.wav",
-  "sec": 0
+  "sec": 2.8,
+  "take": "takes/01_kirara_np2.wav"
  },
  {
   "n": "02",
   "who": "minase",
   "text": "えっ、着物で運転するんですか？",
   "file": "lines/02_minase.wav",
-  "sec": 0
+  "sec": 2.31,
+  "take": "takes/02_minase_np3.wav"
  },
  {
   "n": "03",
   "who": "kirara",
   "text": "当たり前でしょ！歩くとか無理！",
   "file": "lines/03_kirara.wav",
-  "sec": 0
+  "sec": 2.69,
+  "take": "takes/03_kirara_nf0.wav"
  },
  {
   "n": "04",
   "who": "minase",
   "text": "草履だと、危ないですよ？",
   "file": "lines/04_minase.wav",
-  "sec": 0
+  "sec": 1.86,
+  "take": "takes/04_minase_np4.wav"
  },
  {
   "n": "05",
   "who": "kirara",
   "text": "平気平気！運転、得意だし！",
   "file": "lines/05_kirara.wav",
-  "sec": 0
+  "sec": 2.46,
+  "take": "takes/05_kirara_nf1.wav"
  },
  {
   "n": "06",
   "who": "minase",
   "text": "私は、歩いて行こっと。",
   "file": "lines/06_minase.wav",
-  "sec": 0
+  "sec": 1.75,
+  "take": "takes/06_minase_np4.wav"
  },
  {
   "n": "07",
   "who": "kirara",
   "text": "ちょっと、袖がじゃま！",
   "file": "lines/07_kirara.wav",
-  "sec": 0
+  "sec": 1.82,
+  "take": "takes/07_kirara_nf1.wav"
  },
  {
   "n": "08",
   "who": "kirara",
   "text": "帯で、背中がつかない！",
   "file": "lines/08_kirara.wav",
-  "sec": 0
+  "sec": 2.59,
+  "take": "takes/08_kirara_np1.wav"
  },
  {
   "n": "09",
   "who": "kirara",
   "text": "もう、草履がすべる！",
   "file": "lines/09_kirara.wav",
-  "sec": 0
+  "sec": 2.23,
+  "take": "takes/09_kirara_nf2.wav"
  },
  {
   "n": "10",
   "who": "minase",
   "text": "ふう、着いた。いいお天気。",
   "file": "lines/10_minase.wav",
-  "sec": 0
+  "sec": 3.1,
+  "take": "takes/10_minase_np7.wav"
  },
  {
   "n": "11",
   "who": "kirara",
   "text": "あ、空いてる！ここに停めよ！",
   "file": "lines/11_kirara.wav",
-  "sec": 0
+  "sec": 1.91,
+  "take": "takes/11_kirara_nf3.wav"
  },
  {
   "n": "12",
   "who": "kirara",
   "text": "あれ、ブレーキどこ？",
   "file": "lines/12_kirara.wav",
-  "sec": 0
+  "sec": 1.38,
+  "take": "takes/12_kirara_np4.wav"
  },
  {
   "n": "13",
   "who": "kirara",
   "text": "これだ、えいっ！",
   "file": "lines/13_kirara.wav",
-  "sec": 0
+  "sec": 1.06,
+  "take": "takes/13_kirara_np2.wav"
  },
  {
   "n": "14",
   "who": "kirara",
   "text": "きゃあ！違う違う、止まってぇ！",
   "file": "lines/14_kirara.wav",
-  "sec": 0
+  "sec": 2.52,
+  "take": "takes/14_kirara_nf0.wav"
  },
  {
   "n": "15",
   "who": "minase",
   "text": "えっ、キララさん！？",
   "file": "lines/15_minase.wav",
-  "sec": 0
+  "sec": 1.19,
+  "take": "takes/15_minase_np1.wav"
  },
  {
   "n": "16",
   "who": "kirara",
   "text": "はぁ！？なんで柵があるのよ！",
   "file": "lines/16_kirara.wav",
-  "sec": 0
+  "sec": 2.2,
+  "take": "takes/16_kirara_nf3.wav"
  },
  {
   "n": "17",
   "who": "minase",
   "text": "アクセル、踏みましたよね？",
   "file": "lines/17_minase.wav",
-  "sec": 0
+  "sec": 1.55,
+  "take": "takes/17_minase_np1.wav"
  },
  {
   "n": "18",
   "who": "kirara",
   "text": "草履のせいよ！",
   "file": "lines/18_kirara.wav",
-  "sec": 0
+  "sec": 1.36,
+  "take": "takes/18_kirara_nf0.wav"
  },
  {
   "n": "19",
   "who": "minase",
   "text": "だから、言ったのに…。",
   "file": "lines/19_minase.wav",
-  "sec": 0
+  "sec": 1.71,
+  "take": "takes/19_minase_np1.wav"
  },
  {
   "n": "20",
   "who": "kirara",
   "text": "泣きたいのは、こっちよ！",
   "file": "lines/20_kirara.wav",
-  "sec": 0
+  "sec": 1.34,
+  "take": "takes/20_kirara_np0.wav"
  },
  {
   "n": "21",
   "who": "minase",
-  "text": "柵の修理代も、かかりますね。",
+  "text": "柵の修理代、請求されるかも。",
   "file": "lines/21_minase.wav",
-  "sec": 0
+  "sec": 2.9,
+  "take": "takes/21_minase_np6.wav"
  },
  {
   "n": "22",
   "who": "kirara",
   "text": "ええっ、修理代！？",
   "file": "lines/22_kirara.wav",
-  "sec": 0
+  "sec": 1.7,
+  "take": "takes/22_kirara_nf3.wav"
  },
  {
   "n": "23",
   "who": "minase",
-  "text": "まず、神主さんに謝りましょう？",
+  "text": "まず、警察と神社に連絡です。",
   "file": "lines/23_minase.wav",
-  "sec": 0
+  "sec": 2.14,
+  "take": "takes/23_minase_np2.wav"
  },
  {
   "n": "24",
   "who": "kirara",
   "text": "もう、最悪ーっ！！",
   "file": "lines/24_kirara.wav",
-  "sec": 0
+  "sec": 1.82,
+  "take": "takes/24_kirara_nf0.wav"
  }
 ]

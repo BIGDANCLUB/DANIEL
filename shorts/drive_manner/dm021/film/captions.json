@@ -1,0 +1,302 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 2.51,
+  "art": "talk1",
+  "caption": "駐車場代？払うわけねぇだろ！",
+  "highlight": "払うわけねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 3.47,
+  "end": 5.93,
+  "art": "talk2",
+  "caption": "金なんか払わずに、出てやる！",
+  "highlight": "払わず",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "3",
+  "start": 6.33,
+  "end": 8.51,
+  "art": "talk3",
+  "caption": "ははっ、ちょろいもんだ！",
+  "highlight": "ちょろい",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 8.9,
+  "end": 11.25,
+  "art": "talk4",
+  "caption": "今日も、あの駐車場だな！",
+  "highlight": "今日も",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "5",
+  "start": 11.34,
+  "end": 13.48,
+  "art": "talk5",
+  "caption": "前の車、早く出ろよ！",
+  "highlight": "早く",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "6",
+  "start": 13.57,
+  "end": 14.82,
+  "art": "talk6",
+  "caption": "ありがとうございました。",
+  "highlight": "ありがとう",
+  "row": 0,
+  "who": "machine"
+ },
+ {
+  "n": "7",
+  "start": 14.91,
+  "end": 16.42,
+  "art": "talk7",
+  "caption": "よし、今だ！",
+  "highlight": "今だ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 16.51,
+  "end": 16.99,
+  "art": "talk8",
+  "caption": "うおっ！？",
+  "highlight": "うおっ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "9",
+  "start": 17.08,
+  "end": 18.72,
+  "art": "talk9",
+  "caption": "駐車券を、入れてください。",
+  "highlight": "駐車券",
+  "row": 0,
+  "who": "machine"
+ },
+ {
+  "n": "10",
+  "start": 18.81,
+  "end": 20.57,
+  "art": "talk10",
+  "caption": "チッ、下がるか。",
+  "highlight": "下がるか",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11",
+  "start": 20.66,
+  "end": 22.02,
+  "art": "talk11",
+  "caption": "おい、下がれないよ！",
+  "highlight": "下がれない",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "12",
+  "start": 22.11,
+  "end": 24.06,
+  "art": "talk12",
+  "caption": "は？なんで並んでんだよ！",
+  "highlight": "並んで",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "13",
+  "start": 24.15,
+  "end": 25.4,
+  "art": "talk13",
+  "caption": "券…どこだ、券！",
+  "highlight": "券",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 25.49,
+  "end": 26.42,
+  "art": "talk14",
+  "caption": "まだですか！？",
+  "highlight": "まだ",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "15",
+  "start": 26.51,
+  "end": 28.33,
+  "art": "talk15",
+  "caption": "お金を払えば、開きますよ？",
+  "highlight": "払えば",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "16",
+  "start": 28.42,
+  "end": 30.42,
+  "art": "talk16",
+  "caption": "機械が壊れてんだよ！",
+  "highlight": "壊れて",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "17",
+  "start": 30.51,
+  "end": 32.04,
+  "art": "talk17",
+  "caption": "係員を、お呼びします。",
+  "highlight": "係員",
+  "row": 0,
+  "who": "machine"
+ },
+ {
+  "n": "18",
+  "start": 32.13,
+  "end": 33.36,
+  "art": "talk18",
+  "caption": "呼ぶな、呼ぶな！",
+  "highlight": "呼ぶな",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "19",
+  "start": 33.45,
+  "end": 35.45,
+  "art": "talk19",
+  "caption": "先週も、払ってませんよね。",
+  "highlight": "先週も",
+  "row": 0,
+  "who": "staff"
+ },
+ {
+  "n": "20",
+  "start": 35.54,
+  "end": 37.13,
+  "art": "talk20",
+  "caption": "ひ、人違いだろ！",
+  "highlight": "人違い",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "21",
+  "start": 37.22,
+  "end": 38.78,
+  "art": "talk21",
+  "caption": "お顔も、映ってますよ。",
+  "highlight": "映ってます",
+  "row": 0,
+  "who": "staff"
+ },
+ {
+  "n": "22",
+  "start": 38.87,
+  "end": 39.35,
+  "art": "talk22",
+  "caption": "げっ…！",
+  "highlight": "げっ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 39.44,
+  "end": 41.5,
+  "art": "talk23",
+  "caption": "2回分、まとめてお願いします。",
+  "highlight": "2回分",
+  "row": 0,
+  "who": "staff"
+ },
+ {
+  "n": "24",
+  "start": 41.59,
+  "end": 42.82,
+  "art": "talk24",
+  "caption": "え、2万円！？",
+  "highlight": "2万円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "25",
+  "start": 42.91,
+  "end": 44.9,
+  "art": "talk25",
+  "caption": "毎回、払っときゃよかった…！",
+  "highlight": "毎回",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "26",
+  "start": 44.99,
+  "end": 47.07,
+  "art": "talk26",
+  "caption": "またのご利用を、お待ちしております。",
+  "highlight": "またのご利用",
+  "row": 0,
+  "who": "machine"
+ },
+ {
+  "n": "27",
+  "start": 47.16,
+  "end": 48.56,
+  "art": "talk27",
+  "caption": "二度と来るか！",
+  "highlight": "二度と",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 8.5,
+  "end": 9.75,
+  "art": "note4",
+  "caption": "1週間後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 41.64,
+  "end": 42.87,
+  "art": "note24",
+  "caption": "2回分 21,600円",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "27",
+  "start": 48.33,
+  "end": 50.43333,
+  "art": "result",
+  "caption": "踏み倒しは、映っています。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

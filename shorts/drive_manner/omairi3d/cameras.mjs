@@ -55,7 +55,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'pEve': return front('P', 1.25, .10, -.06, 41 - 5 * u, .0, { yaw: 0, no: ['K'] })
     case 'kNumb': return lens([-.62, .98, 13.35], [0, .80, 14.8], 42 - 4 * u, { radius: 3, no: ['P', 'A', 'B'] })
     case 'feet': return lens([1.05, .62, 16.05], [.02, .16, 15.05], 34 - 3 * u, { radius: 3, no: ['P', 'A', 'B'] })
-    case 'gate3': return lens([2.6, 1.62, 17.6 - .3 * u], [.9, 1.28, 12.9], 47)
+    case 'gate3': return lens([2.3, 1.62, 18.2 - .3 * u], [.35, 1.22, 12.9], 46)
     case 'kYell': return front('K', 1.7, -.15, -.25, 46 - 4 * u, -.05, { yaw: 0 })
     case 'end': { const q = 1 - (1 - u) ** 2; return lens([.35 - .2 * q, 1.15 + 1.0 * q, 17.4 + 2.6 * q], [0, 1.05 + .05 * q, 13.5 - 1.5 * q], 44, { radius: 12 }) }
   }

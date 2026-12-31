@@ -1,4 +1,4 @@
-# DM-020 投稿用（ユーザー決定の声・54.8秒：shorts/release/drive_manner/DM-020_draft1.mp4。ユーザーの「完成」待ち）
+# DM-020 投稿用（完成。54.8秒：shorts/release/drive_manner/DM-020.mp4）
 
 ## タイトル
 園の駐車場で長話…園内放送で全部バラされた女の末路 #ドライブマナー #shorts

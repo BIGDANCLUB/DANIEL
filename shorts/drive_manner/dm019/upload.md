@@ -1,4 +1,4 @@
-# DM-019 投稿用（アクセントを直した声・56.6秒：shorts/release/drive_manner/DM-019_draft1.mp4。ユーザーの「完成」待ち）
+# DM-019 投稿用（完成。56.6秒：shorts/release/drive_manner/DM-019.mp4）
 
 ## タイトル
 「ちょっとくらい、いいだろ」救急車の道をふさいだ男 #ドライブマナー #shorts

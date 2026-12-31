@@ -149,14 +149,14 @@
  {
   "n": "22",
   "who": "farmer",
-  "text": "道を作れば、出られるよ。",
+  "text": "一緒に、道を作ろうか。",
   "file": "lines/22_farmer.wav",
   "sec": 0
  },
  {
   "n": "23",
   "who": "kanamori",
-  "text": "俺が掘るのかよ！",
+  "text": "俺も掘るのかよ！",
   "file": "lines/23_kanamori.wav",
   "sec": 0
  },

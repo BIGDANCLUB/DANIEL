@@ -6,7 +6,7 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kanamori": .112, "priest": .110, "mikoa": .108, "mikob": .108}; UP = {"19": 1.12, "27": 1.05}
+LV = {"kanamori": .112, "priest": .110, "mikoa": .108, "mikob": .108}; UP = {"28": 1.08}
 PAN = {"kanamori": 0, "priest": 0, "mikoa": -.08, "mikob": .08}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
@@ -63,17 +63,23 @@ for k, x in enumerate(np.arange(1.1, D - 2, 3.7)):
 def flap(x, lv=.030): 
     for k in range(9): u = T_(.05); add(x + .055 * k, noise(.05, 6) * np.sin(np.pi * u / .05) ** 2, lv * .9 ** k, -.4 + .05 * k)
 def wheels(x, d, lv=.018): u = T_(d); add(x, noise(d, 10) * (.6 + .4 * np.sign(np.sin(tau * 9 * u))) * np.minimum(1, u * 20) * np.minimum(1, (d - u) * 10), lv, .2)
-wheels(at("4", "walkOff"), en("4") - at("4", "walkOff"), .016)
-for q in np.arange(at("8", "kBags") + .1, en("8"), .50): step(q, .024)
-for q in (0, .17, .34): step(st("12") - .02 + q * .6, .030)
-for q in np.arange(at("16", "pCome") + .05, en("16") - .5, .52): step(q, .026)
-knock(st("11") + .32, .050); flap(at("19", "birds") + .03, .034); hit(at("24", "kSeiza") + .06, .050)
+wheels(at("4def bell(x, lv=.030):      # 大きな鈴：がらん、がらん
+    for k, d in enumerate((0, .24, .47)): 
+        for h in range(7): u = T_(.16); add(x + d + .022 * h, (np.sin(tau * (1180 + 70 * (h % 3)) * u) + .6 * np.sin(tau * (1960 + 90 * (h % 2)) * u) + .3 * noise(.16, 3)) * np.exp(-u * 24), lv * .84 ** k * (1 - .1 * h), .1)
+def clap(x, lv=.075): u = T_(.09); add(x, noise(.09, 3) * np.exp(-u * 60), lv)
+def chain(x, lv=.030):
+    for k in range(6): u = T_(.10); add(x + .045 * k, (np.sin(tau * (2600 + 340 * (k % 3)) * u) + .6 * np.sin(tau * 4100 * u) + .3 * noise(.10, 2)) * np.exp(-u * 45), lv * (1 - .1 * k), 0)
+bell(.06); clap(st("1") + .78, .050) if 0 else None
+def steps(a, b, gap, lv, pan=0):
+    for q in np.arange(a, b, gap): step(q, lv)
+wheels(at("5", "kLeave") + .15, en("5") - at("5", "kLeave"), .016); steps(at("5", "kLeave") + .3, en("5"), .47, .022); steps(at("9", "kBags") + .1, st("10") + .35, .49, .024)
+steps(st("13") - .75, st("13") + .3, .27, .026); steps(st("15") - 1.0, st("15") + .1, .29, .020); knock(st("12") + 1.0, .045); chain(at("19", "lock") + .02, .036); knock(at("28", "kYell") + .42, .060)
 # 数は1話で15回くらいまで。話の節目だけ
-se("short_start_chirin", .02, .034, .9); se("sparkle_kirakira_01", at("5", "manju"), .032, .8); se("hyoshigi_01", at("6", "lotEmpty"), .042, .6); se("xylophone_transition", at("8", "kBags"), .036, .9)
-se("question_hatena_maou", en("9") - .05, .034, .5); se("shock_piano", st("10") + .02, .048, .9); se("whoosh_shu", at("12", "aStop"), .034, .5); se("rumble_gogogo", at("16", "pCome") + .1, .030, 1.7)
-se("jan", at("18", "signBig"), .036, .8); se("explosion_chudoon", st("19") + .02, .060, 1.0); se("boing_fail", st("20") + .10, .030, .5); se("taiko_dodon_01", at("23", "pDownPt") + .02, .050, .8)
-se("mokugyo_pokupoku", at("25", "eve3"), .038, .8); se("tear_drop", at("26", "feet"), .034, .5); se("chin_bell_failure_sad_ending", en("27") - .02, .060, 1.3)
-print("効果音", sum(used.values()), "回", len(used), "種類")
+se("pikon", st("2") + .06, .036, .6); se("sparkle_kirakira_01", at("6", "manju"), .032, .8); se("hyoshigi_01", at("7", "lotEmpty"), .042, .6); se("xylophone_transition", at("9", "kBags"), .036, .9)
+se("shock_piano", st("11") + .02, .048, .9); se("whoosh_shu", st("13") - .02, .030, .5); se("jan", at("17", "signBig"), .036, .8); se("shakiin_01", at("19", "lock") + .06, .034, .7)
+se("quiz_den", st("21") + .04, .034, .5); se("mokugyo_pokupoku", at("23", "trip"), .038, .8); se("tear_drop", st("25") + .05, .032, .5); se("pinpoon_correct", at("27", "station"), .032, .7)
+se("explosion_chudoon", at("28", "kYell") + .02, .046, .9); se("chin_bell_failure_sad_ending", en("28") - .02, .060, 1.6)
+ sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる
 knee = .30; mag = np.abs(speech); speech = np.sign(speech) * np.where(mag > knee, knee + (1 - np.exp(-(mag - knee) / .22)) * .22, mag)   # 怒鳴り声の山をまるめる

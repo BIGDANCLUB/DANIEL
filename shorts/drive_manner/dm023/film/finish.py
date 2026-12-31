@@ -1,7 +1,7 @@
 """コマと音を1本にして、音の大きさ・字幕・長さを測る。 finish.py preview|final"""
 import json, re, subprocess, sys
 from pathlib import Path
-m = sys.argv[1]; fps = 15 if m == "preview" else 30; d = Path(".work") / m; shots = json.loads(Path("shots.json").read_text()); T = shots[-1]["end"]; n = round(T * fps)
+m = sys.argv[1]; fps = 30; d = Path(".work") / m; shots = json.loads(Path("shots.json").read_text()); T = shots[-1]["end"]; n = round(T * fps)
 out = Path("/home/user/out/drive_manner") / f"dm023_{'preview' if m == 'preview' else 'draft1'}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
 miss = [i for i in range(n) if not (d / f"{i:04}.jpg").exists()]; assert not miss, (len(miss), miss[:5])
 def mux(g): subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", *(["-i", str(d / "v.mp4")]), "-i", ".work/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"volume={g:.2f}dB", "-c:a", "aac", "-b:a", "192k", "-t", str(T), "-movflags", "+faststart", str(out)], check=True)

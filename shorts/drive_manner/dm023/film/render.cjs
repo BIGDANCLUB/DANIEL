@@ -6,7 +6,7 @@ const mode = process.argv[2] || 'proof',
   full = mode === 'final'
 if (!['preview', 'proof', 'final'].includes(mode)) throw Error('Unknown mode')
 const W = full ? 1080 : proof ? 324 : 540,
-  fps = full ? 30 : 15
+  fps = 30
 const dir = '.work/' + mode
 fs.mkdirSync(dir, { recursive: true })
 const name = (i) => dir + '/' + String(i).padStart(4, '0') + '.jpg'

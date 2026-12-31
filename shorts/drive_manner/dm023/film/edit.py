@@ -10,33 +10,34 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
-1|りんじちゅうしゃじょうむりょおらっきい|無料||sign:46 kJoy:54|0
-2|みっかのゆうがたまでですよ|3日||pMid:58 talk2:42|0
-3|はいはいわかったって|はいはい||kWave:60 talk2:40|0
-4|このままりょこうにいっちゃお|旅行||walkOff:56 kGo:44|0
-5|ただってさいこうだな|タダ||manju:46 kManju:54|0
-6|まだいちだいのこってます|1台||lotEmpty:54 aFace:46|-0.40
-7|ほうそうしてもきませんねえ|放送||pMega:36 lotTop:26 pDown:38|0
-8|いやあいいゆだった|いい湯||kBags:55 kBagsC:45|-0.42
-9|くるまくるまあ|車||kStop:1|0
-10|たちいりきんし|立入禁止||plate:44 kShock:56|0
-11|おれのくるままだなかだぞ|まだ中||kGate:40 vanFar:26 overGate:34|0
-12|はいらないでください|入らない||aStop:52 aClose:48|0
-13|くるまをだすだけだろ|出すだけ||kMad:56 pair:44|0
-14|ここわふだんたちいりきんしです|立入禁止||pair:46 bClose:54|0
-15|しらねえよそんなの|知らねぇ||kTurn:1|0
-16|かんばんにかきましたよね|看板||pCome:56 pSmile:44|0
-17|ちいさくてみえねえよ|小さくて||kMadC:62 gate3:38|0
-18|こんなにおおきいのに|大きい||signBig:36 signUp:32 bPoint:32|0
-19|いいかげんにしなさい|いいかげん||pRage:46 birds:24 blast:30|0
-20|ひ|ひっ||kShrink:1|0
-21|みっかもまってたんですよ|3日||aScold:54 wall3:46|0
-22|ここわあなたのいえじゃありません|家||bScold:52 back3:48|0
-23|そこにすわりなさい|座りなさい||pDownPt:62 goza:38|0
-24|すすいませんでした|すいません||kSeiza:60 back3:40|0
-25|まだおわっていませんよ|終わって||eve3:50 pEve:50|-0.50
-26|あしがしびれた|しびれた||kNumb:46 feet:24 kNumb:30|0
-27|もうただわいやだ|タダ||kYell:26 end:74|0
+1|ことしもついてますように|ツイてます||prayBack:44 pray:56|0
+2|あれここえきにちかいじゃん|駅に近い||kSpot:56 station:44|0
+3|このままとめてりょこうにいこう|旅行||kPlan:1|0
+4|みっかのゆうがたまでですよ|3日||pMid:58 talk3:42|0
+5|はいはいわかったって|はいはい||kLeave:1|0
+6|ただってさいこうだな|タダ||manju:46 kManju:54|0
+7|まだいちだいのこってます|1台||lotEmpty:54 aFace:46|-0.40
+8|ほうそうしてもきませんねえ|放送||pMega:36 lotTop:26 pDown:38|0
+9|いやあいいゆだった|いい湯||kBags:60 kBagsC:40|-0.42
+10|くるまくるまあ|車||kStop:1|0
+11|たちいりきんし|立入禁止||plate:44 kShock:56|0
+12|おれのくるままだなかだぞ|まだ中||kGate:66 vanFar:34|0
+13|はいらないでください|入らない||aStop:56 aClose:44|0
+14|くるまをだすだけだろ|出すだけ||kMad:1|0
+15|みっかまでってかきましたよね|3日||pair:44 bShow:56|0
+16|ちいさくてみえねえよ|小さくて||kMadC:58 gate3:42|0
+17|こんなにおおきいのに|大きい||signBig:36 signUp:32 bShow:32|0
+18|もういいはやくあけろよ|開けろよ||kMad:58 back2:42|0
+19|かぎがかかってます|鍵||two:42 lock:58|0
+20|じゃあそのかぎをだせよ|鍵||kHand:1|0
+21|かぎわかんぬししかだせません|神主||aBox:58 boxC:42|0
+22|そのかんぬしわどこだよ|どこだよ||kLook:58 back2:42|0
+23|しゅっちょうちゅうです|出張中||trip:1|-0.30
+24|いつもどるんだよ|いつ||kLean:1|0
+25|しばらくもどりません|しばらく||aSad:1|-0.20
+26|あしたからしごとなんだよ|仕事||kHead:1|0
+27|えきならちかいですよ|駅||bSmile:56 station:44|-0.25
+28|どうすんだよお|どうすんだよ||kYell:40 end:60|0
 """.strip().splitlines()
 kana = dict(
     zip(
@@ -91,17 +92,16 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
         for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "_" + "12"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-TAIL = 1.45      # 最後の叫びのあと、引ききって札を見せる
+TAIL = 1.9      # 最後の叫びのあと、引ききって札を見せる
 T = np.ceil((end + TAIL) * 30) / 30; prev["t1"] = round(T, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
     put(c["n"], c["body"], c["t0"], c["t1"])
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
-for n, x, d in (("6", "1月3日 17時", 0), ("8", "1月6日", 0), ("25", "2時間後", 0)):
+for n, x in (("7", "1月3日 17時"), ("9", "1月6日")):
     a = [z for z in shots if z["n"] == n][0]["start"]; cap(n, a, vt[n]["start"] + .75, "note" + n, x)
-cap("17", vt["17"]["start"], vt["17"]["start"] + .01, "x", "") if 0 else None
-cap("27", vt["27"]["end"] - .25, T, "result", "あけおめ")
+cap("28", vt["28"]["end"] - .25, T, "result", "あけおめ")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0
 for a, b in C: g = max(g, a - e); e = max(e, b)

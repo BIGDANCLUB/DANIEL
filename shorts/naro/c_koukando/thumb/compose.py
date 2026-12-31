@@ -1,4 +1,4 @@
-"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C の3案）
+"""素材を重ねてサムネにする。python3 thumb/compose.py 素材フォルダ 出力フォルダ（A・B・C・D）
 
 書体は M PLUS 1p Black（OFL）。npm の @fontsource/m-plus-1p の woff2 を ttf にして thumb/fonts に置く（git には入れない）。
 """
@@ -186,6 +186,27 @@ def plan_a():
     return im
 
 
+def plan_d():
+    """A の構図に C の文字組み。"""
+    im = backdrop([(0, (240, 150, 255)), (0.5, (170, 130, 255)), (1, (70, 80, 215))], k=1)
+    shine(im, 1180, 330)
+    for i, (x, k) in enumerate(((150, "5"), (385, "12"), (620, "3"))):
+        a = cut(f"extra{i}", 620, 1.0)
+        paste(im, a, x - a.width // 2, 815)
+        number(im, k, x, 757, 62 if len(k) == 1 else 108)
+    g = cut("girl", 1290)
+    paste(im, g, 1165 - g.width // 2, 292, 14, "#ffd34d")
+    number(im, "100", 1190, 150, 450)
+    paste(im, cut("boy", 960), 1330, 500, 14, "#7a4dff")
+    words(im, "もしも自分への", 45, 15, 118, WHITE)
+    words(im, "好感度が", 40, 160, 200, PINK)
+    words(im, "見えたら？", 40, 395, 178, GOLD, edge="#5a1400", glow="#ffb300")
+    words(im, "あなた", 1545, 190, 112, WHITE, outer="#ff2f55", tilt=4, slant=0.1)
+    arrow(im, 1718, 475)
+    sparkle(im, ((1450, 345, 44, -16), (1490, 90, 30, 14)), ((1500, 200, 30)))
+    return im
+
+
 def plan_b():
     """左右に割って、みんなの3と美少女の100をくらべる。"""
     left = backdrop([(0, (110, 160, 235)), (1, (40, 60, 140))], k=1)
@@ -230,7 +251,7 @@ def plan_c():
 
 OUTFILE.mkdir(parents=True, exist_ok=True)
 sheet = Image.new("RGB", (1280 * 2, 720 * 2), "#202028")
-for i, (n, plan) in enumerate((("A", plan_a), ("B", plan_b), ("C", plan_c))):
+for i, (n, plan) in enumerate((("A", plan_a), ("B", plan_b), ("C", plan_c), ("D", plan_d))):
     im = plan().convert("RGB")
     im.save(OUTFILE / f"thumb_{n}.png")
     small = im.resize((1280, 720), Image.Resampling.LANCZOS)

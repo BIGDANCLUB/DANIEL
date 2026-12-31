@@ -1,7 +1,7 @@
 """ニュース解説の猫ミーム #7：過去最高だったコメが、1年で4割安になった話（12/30 ユーザー指定：最近のニュースの候補5）。
 
 python3 catmeme/news_07_kome.py → out/news_07_kome.mp4（--sheet N で見本だけ・--audio で音だけ直す）
-12/30 ユーザー「冒頭よし　作って」→ 全編を作った。小物は絵文字、背景は AI の絵の仮置き（写真が届いたら差し替える）。
+12/30 ユーザー「冒頭よし　作って」→ 全編を作った。12/31 ユーザー提供の写真9枚を入れた（スーパー・田んぼ・倉庫の背景は写真。家・コンビニ・国の背景は AI の絵のまま）。
 事実（検索の要約で確認・12/30。記事の本文はこの環境から読めていない。台本の残りを書く前に調べ直す）：
 - スーパーのコメ5キロの平均（農水省の調査）：2025/12/29〜2026/1/4 に 4416円（過去最高）→ 2026/7 初め 3458円 → 9/7〜13 に 2971円（約2年ぶりの2千円台）→ 11/30〜12/6 に 2704円（年間最安）→ 12/14〜20 は 2727円。年明けから約4割安
 - 民間在庫：2024年6月末 156万トン（統計開始以来の最少・速報値。153万トンと書く記事もある）→ 2026年6月末 243万トン（適正は180万〜200万トン）。2026年10月末は380万玄米トン（前年同月＋73万トン）
@@ -46,7 +46,34 @@ SUPER, SOUKO, FIELD, HOME, MEET, ROAD = bg("", "bg16_food_aisle"), bg("", "bg18_
 KY, TO, MS, NK, KUNI, GY = "お客さん", "友だち", "お店", "農家", "国", "業者"
 DIET, KONBINI = bg("", "bg115_japan_diet"), bg("", "bg15_convenience")
 JPF = N.bubble(N.flag("jp", 340), "r")
-PH7 = os.path.join(N.D.HERE, "backgrounds", "news", "07_kome")   # 写真（ユーザー提供待ち）。届いたらここに入れて、下の絵文字と差し替える
+PH7 = os.path.join(N.D.HERE, "backgrounds", "news", "07_kome")   # 写真（12/31 ユーザー提供の5枚：売り場・田んぼ・棚田・稲刈り・米袋）。README.md に中身と注意
+
+
+def _p(name, fallback):
+    """届いた写真で作った背景があればそれを、なければ仮の絵を使う"""
+    f = os.path.join(PH7, name)
+    return f if os.path.exists(f) else fallback
+
+
+def _card(name, w, edge=10):
+    """写真に白いふちをつけた小物（なければ None）"""
+    f = os.path.join(PH7, name)
+    if not os.path.exists(f):
+        return None
+    im = Image.open(f).convert("RGBA")
+    im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    fr = Image.new("RGBA", (im.width + 2 * edge, im.height + 2 * edge), (255, 255, 255, 255))
+    fr.paste(im, (edge, edge))
+    return fr
+
+
+FIELD2 = _p("bg_tanada.png", FIELD)                                  # 棚田（田んぼの場面の2つ目）
+SUPER, FIELD = _p("bg_uriba.png", SUPER), _p("bg_tanbo.png", FIELD)   # スーパーのコメ売り場・田んぼ（AI の絵をやめて写真に）
+SUPER24 = _p("bg_tana.png", SUPER)                                    # 2024年の夏：コメのない棚（小さい写真なので、ぼかして背景に）。コメが山積みの売り場の写真だと話と合わないため
+SOUKO = _p("bg_souko.png", SOUKO)                                     # 米袋が積まれた倉庫
+if os.path.exists(os.path.join(PH7, "gohan_cut.png")):
+    RICE = Image.open(os.path.join(PH7, "gohan_cut.png")).convert("RGBA")   # ごはんの小物は、炊きたてのごはんの写真（丸いシール）
+FUKURO, FUKURO_S = _card("fukuro.jpg", 760), _card("fukuro.jpg", 520)   # 米袋と値札の写真
 RICE, INE, DOWN, BOX, SUN, QUAKE = (N.emoji("\U0001F35A", 240), N.emoji("\U0001F33E", 240), N.emoji("\U0001F4C9", 260), N.emoji("\U0001F4E6", 260), N.emoji("\u2600", 240),
                                     N.emoji("\u26A0", 240))
 
@@ -105,9 +132,11 @@ def cuts():
     b += [
         # 0秒目は「何の話か・いつの話か」を絵で見せる（写真が届いたら、コメ売り場と米袋の写真に差し替える）
         K(SUPER, [], None, "[[2026年]] コメの値段が4割下がった話", [(0, "short_start_chirin", -6), (0.15, "shine_kira_01", -10)], {"big", "zoom", "flash"}, 1.8, capy=965, place="2026年・日本", note=IMG,
-          sprites=pops(RICE, (430, 960, 1490), (430, 380, 430), 330) + pops(INE, (700, 1230), (560, 560), 240, 0.3)),
+          sprites=([dict(img=FUKURO, x=960, y=440, w=FUKURO.width, mo="pop", t0=0.0, amp=8, wob=4, front=False)] if FUKURO is not None
+                   else pops(RICE, (430, 960, 1490), (430, 380, 430), 330) + pops(INE, (700, 1230), (560, 560), 240, 0.3))),
         K(SUPER, [(KY, SUR, 330)], 0, "コメ5キロ\n{n}円！？", [(0, "kon", -6), (0.2, "shock_piano", -8, 1.6)], {"zoom", "still"}, 2.7, "red", font="brush", count=("{:,.0f}", 2000, 4416, 1.3), place="2026年1月・スーパー",
-          sprites=pops(HIGH, (1420,), (560,), 520, 0.9, True) + pops(RICE, (1000, 1300, 1600), (700, 760, 700), 230)),
+          sprites=pops(HIGH, (1420,), (500,), 520, 0.9, True) + ([dict(img=FUKURO_S, x=1320, y=790, w=FUKURO_S.width, mo="pop", t0=0.1, amp=8, wob=4, front=False)] if FUKURO_S is not None
+                                                                 else pops(RICE, (1000, 1300, 1600), (700, 760, 700), 230))),
         K(HOME, [], None, "高すぎて\n手が出ない！", [(0.0, "run_away_pyupyupyun", -10)], {"big", "dark"}, 2.0,
           sprites=[dict(img=RICE, x=300 + 330 * k, y=520 + (k % 2) * 120, w=230, mo="fly", vx=520, vy=-120, wob=16, amp=10, ph=k * 0.3, front=False) for k in range(5)]),
     ]
@@ -128,19 +157,20 @@ def cuts():
     # ---- 1. 2024年の夏：コメが棚から消えた ----
     music(MAIN)
     b += [
-        duo(SUPER, md(NORM, CALL), 1, "話は\n[[2024年の夏]]から", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.2, place="2024年8月・スーパー", note=IMG, pic=JPF, bubble=True,
+        duo(SUPER24, md(NORM, CALL), 1, "話は\n[[2024年の夏]]から", [(0, "pinpon_notice", -12, 1.4)], {"flash"}, 2.2, place="2024年8月・スーパー", note=IMG, pic=JPF, bubble=True,
             sprites=[dict(img=RICE, x=-200 - 340 * k, y=260 + (k % 3) * 60, w=170, mo="fly", vx=480, wob=14, amp=14, ph=k * 0.3, front=False) for k in range(6)]),
-        K(SUPER, [(KY, WAIL, 330)], 0, "棚に\nコメがない！", [(0, "freeze_kochiin", -8)], {"zoom", "still"}, 2.1, "red", font="brush",
-          sprites=pops(SOLD, (1250, 1580), (600, 830), 420, 0.2, True)),
-        duo(SUPER, md(SUR, MOP), 1, "1人\n1袋までです", [(0, "peta", -6)], (), 1.9, sprites=pops(LIMIT, (960,), (640,), 620, 0.2, True)),
+        ph("tana", md(WAIL, CALL), 0, "棚に\nコメがない！", [(0, "freeze_kochiin", -8)], 2.5, SUPER24, d=PH7, col="red", note="※写真はイメージです")   # 12/31 写真：コメのない棚
+        or K(SUPER24, [(KY, WAIL, 330)], 0, "棚に\nコメがない！", [(0, "freeze_kochiin", -8)], {"zoom", "still"}, 2.1, "red", font="brush",
+             sprites=pops(SOLD, (1250, 1580), (600, 830), 420, 0.2, True)),
+        duo(SUPER24, md(SUR, MOP), 1, "1人\n1袋までです", [(0, "peta", -6)], (), 1.9, sprites=pops(LIMIT, (960,), (640,), 620, 0.2, True)),
     ]
     music(WONDER)
     b += [
         K(FIELD, [(NK, OLD, 330)], 0, "前の年の猛暑で\n出来が悪かった", [(0, "button_26", -8)], {"slide"}, 2.3, place="2023年の夏", sprites=pops(SUN, (1300, 1600), (330, 520), 300, 0.1)),
         K(HOME, [(KY, PANIC, C)], 0, "地震の注意が出て\n買いだめも起きた", [(0, "pc_warning", -2, 1.2)], {"shake"}, 2.3, place="2024年8月", sprites=pops(QUAKE, (400, 1520), (380, 380), 280, 0.1) + rise(RICE, 6)),
-        fact(SUPER, "旅行者がふえて 外食でも\nコメがよく売れた", [(0.0, "kote", -8)], 2.8),
-        duo(SUPER, md(SUR, MARM), 0, "となりの店は\nあるかな", [(0, "run_away_pyupyu", -12)], (), 1.7),
-        duo(SUPER, md(SULK, MEOWK), 1, "そっちも\nないそうです", [(0, "buzzer_wrong", -10)], (), 1.6),
+        fact(SUPER24, "旅行者がふえて 外食でも\nコメがよく売れた", [(0.0, "kote", -8)], 2.8),
+        duo(SUPER24, md(SUR, MARM), 0, "となりの店は\nあるかな", [(0, "run_away_pyupyu", -12)], (), 1.7),
+        duo(SUPER24, md(SULK, MEOWK), 1, "そっちも\nないそうです", [(0, "buzzer_wrong", -10)], (), 1.6),
         K(SOUKO, [], None, "在庫は [[{n}万トン]]。\n記録に残る中で最少", [(0, "fall_hyuu", -8), (1.0, "kon", -6)], {"big", "dark"}, 2.8, "yellow", count=("{:.0f}", 200, 156, 1.1), note="2024年6月末の民間在庫（速報値）",
           sprites=pops(BOX, (500, 1420), (430, 430), 300, 0.1)),
     ]
@@ -214,14 +244,14 @@ def cuts():
     music(CHASE, 20.0, -1)
     b += [
         solo(DIET, (KUNI, SHOW), "これからは コメを\nふやす方向で いきます", [(0, "fanfare_pararappara", -12, 1.6)], {"zoom"}, 2.5, place="2025年8月・国", note=IMG),
-        duo(FIELD, nf(GLAD, TALK), 0, "よし、来年は\n田んぼをふやすぞ！", [(0, "power_up", -10)], {"flash"}, 2.0, place="2025年8月・田んぼ"),
+        duo(FIELD2, nf(GLAD, TALK), 0, "よし、来年は\n田んぼをふやすぞ！", [(0, "power_up", -10)], {"flash"}, 2.0, place="2025年8月・田んぼ"),
         solo(DIET, (KUNI, DESK), "やはり 食べる量に\n合わせて作りましょう", [(0, "button_42", -8)], {"zoom"}, 2.5, place="2025年10月・国"),
-        duo(FIELD, nf(STUN, AWK), 0, "……2か月で\n変わったぞ", [(0, "freeze_kochiin", -8)], {"flash"}, 1.9, place="2025年10月・田んぼ"),
-        *big("memo_houshin", FIELD, (NK, GY), [(0, "8月は\n[[ふやす]]と言ってた", (GRUMP, COUNT)), (1, "10月には\n[[需要に合わせる]]に", (SUR, TALK), (0, "boing_02", -8)),
+        duo(FIELD2, nf(STUN, AWK), 0, "……2か月で\n変わったぞ", [(0, "freeze_kochiin", -8)], {"flash"}, 1.9, place="2025年10月・田んぼ"),
+        *big("memo_houshin", FIELD2, (NK, GY), [(0, "8月は\n[[ふやす]]と言ってた", (GRUMP, COUNT)), (1, "10月には\n[[需要に合わせる]]に", (SUR, TALK), (0, "boing_02", -8)),
                                               (0, "もう 苗の予定は\n立ててるんだぞ", (OLD, AWK), (0, "tear_drop", -6))], [(0, "page_turn_01", -6)]),
-        duo(FIELD, nf(GLARE, RIZZ), 1, "ふやす分は\nうちが買いますよ", [(0, "sword_shakiin", -10)], (), 1.9),
-        duo(FIELD, nf(SUR, RIZZ), 0, "……いくらで？", [(0, "hatena_mono_tilt", -8)], (), 1.4),
-        duo(FIELD, nf(SUR, AWK), 1, "それは\n秋に決まります", [(0, "silly", -8)], (), 1.7),
+        duo(FIELD2, nf(GLARE, RIZZ), 1, "ふやす分は\nうちが買いますよ", [(0, "sword_shakiin", -10)], (), 1.9),
+        duo(FIELD2, nf(SUR, RIZZ), 0, "……いくらで？", [(0, "hatena_mono_tilt", -8)], (), 1.4),
+        duo(FIELD2, nf(SUR, AWK), 1, "それは\n秋に決まります", [(0, "silly", -8)], (), 1.7),
         card("※余って値段が下がることを\n心配する声が出ていました", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 2.8),
     ]
     b += [
@@ -236,11 +266,13 @@ def cuts():
         duo(HOME, hm(SULK, THINK), 0, "高いから\nパンと めんにする", [(0, "pafu", -6)], {"flash"}, 2.1, place="お客さんの家", note=IMG),
         duo(HOME, hm(SULK, LYING), 1, "うちは 備蓄米が\nまだ残ってる", [(0, "button_13", -8)], (), 2.1),
         duo(HOME, hm(NORM, LYING), 0, "5キロ2000円のやつか。\nうまいのか？", [(0, "boing_01", -10)], (), 2.1),
-        duo(HOME, hm(NORM, ALOHA), 1, "炊けば\nごはんだ", [(0, "tsukkomi_bishi", -6)], (), 1.5),
+        ph("gohan", hm(NORM, ALOHA), 1, "炊けば\nごはんだ", [(0, "tsukkomi_bishi", -6)], 2.0, HOME, d=PH7)   # 12/31 写真：炊きたてのごはん
+        or duo(HOME, hm(NORM, ALOHA), 1, "炊けば\nごはんだ", [(0, "tsukkomi_bishi", -6)], (), 1.5),
         *big("memo_hanare", HOME, (KY, TO), [(1, "昔は 1人で年に\n[[118キロ]]食べてた", (NORM, THINK)), (1, "今は 半分以下の\n[[53キロ]]だ", (SUR, GLARE), (0, "fall_hyuu", -8)),
                                              (0, "高くなって\nさらに へったのか", (SULK, LYING), (0, "bleep_short_01", -10))], [(0, "card_place", -5)]),
         fact(SUPER, "高い新米は\n売れ行きが落ちた", [(0.0, "vibraslap", -8)], 2.5),
-        duo(FIELD, nf(GLAD, TALK), 0, "今年は たくさん\nとれたぞ！", [(0, "jump_low", -8)], {"flash"}, 1.9, place="2025年の秋・田んぼ", sprites=rise(INE, 7)),
+        ph("inekari", nf(GLAD, TALK), 0, "今年は たくさん\nとれたぞ！", [(0, "jump_low", -8)], 2.5, FIELD, d=PH7, place="2025年の秋・田んぼ", note="※写真はイメージです")   # 12/31 写真：稲刈り
+        or duo(FIELD, nf(GLAD, TALK), 0, "今年は たくさん\nとれたぞ！", [(0, "jump_low", -8)], {"flash"}, 1.9, place="2025年の秋・田んぼ", sprites=rise(INE, 7)),
         fact(FIELD, "2025年のコメは\n前の年より 約1割多くとれた", [(0.0, "hyoshigi_02", -8)], 2.9),
         duo(SOUKO, ((MS, WIDE), (GY, TALK)), 1, "新米、\nまた届きました", [(0, "card_place", -5)], {"flash"}, 1.8, place="倉庫", note=IMG, sprites=boxes_(5)),
         duo(SOUKO, ((MS, PANIC), (GY, COUNT)), 0, "前のが\nまだ売れてないぞ！？", [(0, "boing_02", -8)], (), 2.0, sprites=boxes_(7)),
@@ -256,7 +288,8 @@ def cuts():
     # ---- 4b. おこめ券 ----
     music(RECO, 30.0, -3)
     b += [
-        duo(HOME, hm(EXC, THINK), 0, "市役所から\nおこめ券が来た！", [(0, "chirin", -6)], {"flash"}, 1.9, place="2025年の年末・お客さんの家", note=IMG),
+        ph("okomeken", hm(EXC, THINK), 0, "市役所から\nおこめ券が来た！", [(0, "chirin", -6)], 2.5, HOME, d=PH7, place="2025年の年末・お客さんの家", note="※写真は見本です")   # 12/31 写真：おこめ券（見本）
+        or duo(HOME, hm(EXC, THINK), 0, "市役所から\nおこめ券が来た！", [(0, "chirin", -6)], {"flash"}, 1.9, place="2025年の年末・お客さんの家", note=IMG),
         duo(HOME, hm(EXC, LYING), 1, "500円って\n書いてあるな", [(0, "button_09", -8)], (), 1.7),
         duo(HOME, hm(KIT, ALOHA), 1, "でも使えるのは\n[[440円]]分だ", [(0, "boing_fail", -8)], (), 1.9),
         duo(HOME, hm(PANIC, ALOHA), 0, "60円は\nどこへ行った", [(0, "run_away_pyupyu", -12)], (), 1.7),
@@ -273,6 +306,7 @@ def cuts():
         duo(SUPER, md(SUR, MEOWK), 1, "今月も\n下げます", [(0, "suupo", -8)], (), 1.5),
         *big("memo_now", SUPER, (KY, MS), [(1, "7月に 3458円、\n9月に [[2千円台]]です", (NORM, CALL)), (1, "12月には\n[[2704円]]まで下がりました", (EXC, MARM), (0, "pinpoon_correct", -10)),
                                            (0, "年明けの\n[[6割]]の値段か！", (GF, CALL), (0, "shine_kira_01", -10))], [(0, "page_turn_01", -6)]),
+        ph("fukuro", md(EXC, MARM), 0, "新米が\n[[2千円台]]で並んでる！", [(0, "shine_kira_01", -10)], 2.8, SUPER, d=PH7, note="※写真はイメージです"),   # 12/31 写真：米袋と値札
         duo(SOUKO, ((MS, NORM), (GY, AWK)), 1, "高い時に仕入れたコメが\nまだ残ってます", [(0, "bleep_short_02", -10)], {"flash"}, 2.4, place="2026年・業者の倉庫", note=IMG, sprites=boxes_(8)),
         duo(SOUKO, ((MS, WIDE), (GY, DESK)), 0, "今の値段で\n売ると？", [(0, "thinking_time", -10, 1.0)], (), 1.6),
         duo(SOUKO, ((MS, WIDE), (GY, COUNT)), 1, "売るほど\n赤字です", [(0, "deflate_hyororo", -10, 1.2)], (), 1.6, "red"),
@@ -302,9 +336,9 @@ def cuts():
     # ---- 6b. 作る人はへっている ----
     music(LOFI, 0.6)   # 悲しい曲は静かな所で音がとぎれたので、ここで曲を変える
     b += [
-        *big("memo_nouka", FIELD, (NK, GY), [(0, "コメ農家は 20年で\n[[半分以下]]になった", (OLD, TALK)), (0, "農業をする人の\n7割が[[65歳以上]]だ", (GRUMP, COUNT), (0, "chiin_01", -8)),
+        *big("memo_nouka", FIELD2, (NK, GY), [(0, "コメ農家は 20年で\n[[半分以下]]になった", (OLD, TALK)), (0, "農業をする人の\n7割が[[65歳以上]]だ", (GRUMP, COUNT), (0, "chiin_01", -8)),
                                             (1, "やめる人が\nふえそうですね……", (CRY, AWK), (0, "cat_crying_sad", -8, 1.4))], [(0, "page_turn_02", -6)]),
-        duo(FIELD, nf(OLD, DESK), 0, "となりの田んぼも\n今年でやめるそうだ", [(0, "bell_tower_goon", -12, 1.8)], (), 2.5),
+        duo(FIELD2, nf(OLD, DESK), 0, "となりの田んぼも\n今年でやめるそうだ", [(0, "bell_tower_goon", -12, 1.8)], (), 2.5),
     ]
     # ---- 6c. なぜ、こんなに大きくゆれるのか（しくみ） ----
     music(WONDER, 30.0)
@@ -338,7 +372,7 @@ def cuts():
     # ---- 8. 総括 ----
     music(END)
     b += [
-        K(None, [], None, "2024年 コメが[[足りなくなった]]", [(0, "button_26", -8)], (), 3.0, recap=K(SUPER, [(KY, WAIL, 330)], 0, "棚に\nコメがない！", col="red")),
+        K(None, [], None, "2024年 コメが[[足りなくなった]]", [(0, "button_26", -8)], (), 3.0, recap=K(SUPER24, [(KY, WAIL, 330)], 0, "棚に\nコメがない！", col="red")),
         K(None, [], None, "2025年 [[過去最高]]に。作る量もふえた", [(0, "button_26", -8)], (), 3.2, recap=duo(FIELD, nf(SUR, RIZZ), 1, "うちは\nもっと出します！", col="yellow")),
         K(None, [], None, "国産が高く、外国のコメは[[95倍]]に", [(0, "button_22", -8)], (), 3.0, recap=duo(SUPER, md(WAIL, MARM), 0, "95倍！？", col="red")),
         K(None, [], None, "2026年 余って[[4割安]]。農家の受け取りもへった", [(0, "button_26", -8)], (), 3.5, recap=duo(FIELD, nf(SUR, AWK), 0, "去年は\n3万円だったぞ！？", col="red")),

@@ -1,7 +1,7 @@
 """ニュース解説の猫ミーム #8：食料品の消費税が1%になると、外食はどうなるのか（12/30 ユーザー指定：最近のニュースの候補7）。
 
 python3 catmeme/news_08_shohizei.py → out/news_08_shohizei.mp4（--sheet N で見本だけ・--audio で音だけ直す）
-12/30 ユーザー「冒頭よし　作って」→ 全編を作った。小物は絵文字、背景は AI の絵の仮置き（写真が届いたら差し替える）。
+12/30 ユーザー「冒頭よし　作って」→ 全編を作った。12/31 ユーザー提供の写真5枚を入れた（スーパー・外食の店・コンビニの背景は写真。国会の背景は10/24にもらった写真。家の背景は AI の絵のまま。小物は絵文字）。
 事実（検索の要約で確認・12/30。記事の本文はこの環境から読めていない。台本の残りを書く前に調べ直す）：
 - 2026/12/14 参議院本会議で消費税減税の関連法が可決・成立。2027/4/1〜2029/3/31 の2年間、飲食料品の消費税率を 8%→1%（国0.78%＋地方0.22%）
 - 1989年に消費税が始まってから、税率が下がるのは初めて（日本経済新聞・税のしるべ）
@@ -49,9 +49,18 @@ from news_07_kome import _stamp, pops, rain, rise
 SUPER, DIET, SHOP, KONBINI, HOME, MEET = bg("", "bg16_food_aisle"), bg("", "bg115_japan_diet"), bg("", "bg47_ramen_shop"), bg("", "bg15_convenience"), bg("", "st02_home_kitchen"), bg("", "bg78_agency_office")
 KY, TO, MS, GS, KUNI = "お客さん", "友だち", "お店", "外食の店", "国"   # 「お店」はスーパーやコンビニの店員
 JPF = N.bubble(N.flag("jp", 340), "r")
-PH8 = os.path.join(N.D.HERE, "backgrounds", "news", "08_shohizei")   # 写真（ユーザー提供待ち）
+PH8 = os.path.join(N.D.HERE, "backgrounds", "news", "08_shohizei")   # 写真（12/31 ユーザー提供の5枚：牛丼店の店内・セルフレジ・コンビニの席・みりん・水）。README.md に中身と注意
+
+
+def _p(name, fallback):
+    """届いた写真で作った背景があればそれを、なければ仮の絵を使う"""
+    f = os.path.join(PH8, name)
+    return f if os.path.exists(f) else fallback
+
+
+SUPER, SHOP, KONBINI = _p("bg_regi.png", SUPER), _p("bg_gaishoku.png", SHOP), _p("bg_konbini.png", KONBINI)   # スーパーのセルフレジ・外食の店・コンビニの席（AI の絵をやめて写真に）
 BENTO, ONIGIRI, VEG, BREAD, RECEIPT, PARTY, BOWL = (N.emoji("\U0001F371", 260), N.emoji("\U0001F359", 230), N.emoji("\U0001F96C", 230), N.emoji("\U0001F35E", 230), N.emoji("\U0001F9FE", 260),
-                                                    N.emoji("\U0001F389", 240), N.emoji("\U0001F35C", 260))
+                                                    N.emoji("\U0001F389", 240), N.emoji("\U0001F35A", 260))   # どんぶりは、ラーメンではなく ごはんの絵文字（牛丼の店の写真に合わせる）
 T1, T10, T8, FIRST = _stamp("税 1%", (30, 150, 70, 255), 400), _stamp("税 10%", (225, 30, 30, 255), 440), _stamp("税 8%", (90, 90, 90, 255), 400), _stamp("初めて", (240, 150, 0, 255), 420)
 
 
@@ -133,10 +142,12 @@ def cuts():
     music(CHASE, 0.0, -1)
     b += [
         duo(HOME, hm(NORM, YELL), 1, "ここで問題だ", [(0, "quiz_question_02", -10, 1.2)], {"flash"}, 1.5, "yellow"),
-        duo(HOME, hm(KIT, THINK), 1, "水道の水と ペットボトルの水。\n1%になるのは？", [(0, "thinking_time", -10, 1.6)], (), 2.6),
+        ph("mizu", hm(KIT, THINK), 1, "水道の水と ペットボトルの水。\n1%になるのは？", [(0, "thinking_time", -10, 1.6)], 3.0, HOME, d=PH8, note="※写真はイメージです")   # 12/31 写真：ペットボトルの水
+        or duo(HOME, hm(KIT, THINK), 1, "水道の水と ペットボトルの水。\n1%になるのは？", [(0, "thinking_time", -10, 1.6)], (), 2.6),
         duo(HOME, hm(SUR, THINK), 0, "どっちも\n水だろ", [(0, "drink_gulp_gokugoku_thirsty_chug", -10, 1.0)], (), 1.5),
         duo(HOME, hm(SUR, LAUGH), 1, "ペットボトルだけだ。\n水道は10%のまま", [(0, "buzzer_wrong", -10)], (), 2.3),
-        duo(HOME, hm(PANIC, LYING), 1, "次。本みりんと\nみりん風調味料は？", [(0, "quiz_question_01", -10, 1.2)], (), 2.2),
+        ph("mirin", hm(PANIC, LYING), 1, "次。本みりんと\nみりん風調味料は？", [(0, "quiz_question_01", -10, 1.2)], 2.8, HOME, d=PH8, note="※写真はイメージです")   # 12/31 写真：本みりんと みりん風調味料
+        or duo(HOME, hm(PANIC, LYING), 1, "次。本みりんと\nみりん風調味料は？", [(0, "quiz_question_01", -10, 1.2)], (), 2.2),
         duo(HOME, hm(THINK, GLARE), 0, "……みりん風が\n1%？", [(0, "hatena_mono_tilt", -8)], (), 1.6),
         duo(HOME, hm(GLAD, ALOHA), 1, "正解。本みりんは\nお酒だから10%だ", [(0, "pinpoon_correct", -10)], (), 2.2),
         *big("memo_quiz1", HOME, (KY, TO), [(1, "食べる氷は1%、\n冷やす氷は10%だ", (NORM, THINK)), (0, "氷に\n聞いてくれ", (SULK, LAUGH), (0, "crack", -8)),

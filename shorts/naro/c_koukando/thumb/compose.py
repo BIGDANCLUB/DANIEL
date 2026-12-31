@@ -349,7 +349,7 @@ FIRE = [(0, (255, 255, 60)), (0.4, (255, 232, 0)), (1, (255, 96, 0))]
 SNOW = [(0, (255, 255, 255)), (1, (244, 244, 255))]
 
 
-def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5), face_font=None, body=0.012, track=0, fx=0, hollow=None):
+def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5), face_font=None, body=0.012, track=0, fx=0, hollow=None, shine_up=1):
     """参考の文字の作り。下から、ネオンの光 → 右下へずらした赤い影 → 濃いふち → 立体の側面 → 白い細線 → 文字。"""
     name = face_font or ("MPLUS1p-Black-latin.ttf" if text.isascii() else FONT.name)
     f = ImageFont.truetype(str(FONT.with_name(name)), size)
@@ -405,20 +405,28 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
     if fx:
         # つや：線の上のふちを白く、下のふちを少し濃く
         s = max(2, round(size * 0.016))
-        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, s // 2, s)).point(lambda v: v * 0.35), "#ffffff"))
+        layer.alpha_composite(solid(ImageChops.subtract(core, ImageChops.offset(core, s // 2, s)).point(lambda v: v * min(1, 0.35 * shine_up)), "#ffffff"))
         # キラキラ：線の太いところに小さく
         thick = np.argwhere(np.asarray(core.filter(ImageFilter.MinFilter(round(size * 0.05) // 2 * 2 + 1))) > 200)
         rnd = np.random.default_rng(3)
         spots = []
         for j in rnd.permutation(len(thick)):
             q = thick[j]
-            if all(np.hypot(*(q - o)) > size * 0.42 for o in spots):
+            if all(np.hypot(*(q - o)) > size * (0.42 if shine_up == 1 else 0.27) for o in spots):
                 spots.append(q)
         for i, (sy, sx) in enumerate(spots[:fx]):
             r = size * (0.075, 0.05, 0.06)[i % 3]
+            if shine_up > 1:
+                r = size * (0.15, 0.06, 0.1, 0.05, 0.075)[i % 5] * shine_up / 2
             pts = [(sx + (r if j % 2 == 0 else r * 0.2) * np.sin(j * np.pi / 4), sy - (r if j % 2 == 0 else r * 0.2) * np.cos(j * np.pi / 4)) for j in range(8)]
             m = Image.new("L", core.size)
             ImageDraw.Draw(m).polygon(pts, 255)
+            if shine_up > 1:
+                # 星のまわりに、にじむ光
+                g = Image.new("L", core.size)
+                ImageDraw.Draw(g).ellipse((sx - r * 0.5, sy - r * 0.5, sx + r * 0.5, sy + r * 0.5), 235)
+                g = g.filter(ImageFilter.GaussianBlur(r * 0.3))
+                layer.alpha_composite(solid(ImageChops.multiply(g, core), "#ffffff"))
             layer.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(5)), "#ffffff"))
             layer.alpha_composite(solid(m, "#ffffff"))
     layer = layer.rotate(-tilt, resample=Image.Resampling.BICUBIC, expand=True)
@@ -594,7 +602,7 @@ def title_stack(im, top=16, gap=5):
     lines = (
         ("もしも", 48, 84, SNOW, dict(wide=0.105, shift=(0.02, 0.025)), (16, 6)),
         ("自分への", 42, 112, SNOW, dict(wide=0.105, shift=(0.02, 0.025)), (16, 6)),
-        ("好感度", 36, 198, HOT, dict(k, wide=0.1, rim="#ffffff", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.03, fx=4), (16, 6)),
+        ("好感度", 36, 198, HOT, dict(k, wide=0.1, rim="#ffffff", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.03, fx=13, shine_up=2), (16, 6)),
         ("が見えたら？", 48, 104, pale, dict(k, wide=0.105, line="#ff1458", glow="#ff2fc4", rim="#ff3fc0", shift=(0.035, 0.045), face_font="MPLUS1p-Black-ja.ttf", body=0.006, fx=4), (30, 16, 8, 5)),
     )
     taken = np.zeros((H, W), bool)

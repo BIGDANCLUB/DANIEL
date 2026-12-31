@@ -5,10 +5,10 @@
   "file": "lines/01_kanamori.wav",
   "text": "今年も、ツイてますように！",
   "start": 0.05,
-  "end": 2.18,
+  "end": 2.34,
   "trim10ms": [
    0,
-   213
+   229
   ]
  },
  {
@@ -16,8 +16,8 @@
   "who": "kanamori",
   "file": "lines/02_kanamori.wav",
   "text": "あれ？ここ、駅に近いじゃん！",
-  "start": 2.28,
-  "end": 3.92,
+  "start": 2.44,
+  "end": 4.08,
   "trim10ms": [
    0,
    164
@@ -28,8 +28,8 @@
   "who": "kanamori",
   "file": "lines/03_kanamori.wav",
   "text": "このまま停めて、旅行に行こ！",
-  "start": 4.02,
-  "end": 6.66,
+  "start": 4.18,
+  "end": 6.82,
   "trim10ms": [
    0,
    264
@@ -40,8 +40,8 @@
   "who": "kanamori",
   "file": "lines/04_kanamori.wav",
   "text": "誰にも言わなきゃ、バレねぇな！",
-  "start": 6.76,
-  "end": 9.04,
+  "start": 6.92,
+  "end": 9.2,
   "trim10ms": [
    0,
    228
@@ -52,8 +52,8 @@
   "who": "kanamori",
   "file": "lines/05_kanamori.wav",
   "text": "よし、こっそり出発だ！",
-  "start": 9.14,
-  "end": 10.88,
+  "start": 9.3,
+  "end": 11.04,
   "trim10ms": [
    0,
    174
@@ -64,8 +64,8 @@
   "who": "kanamori",
   "file": "lines/06_kanamori.wav",
   "text": "タダって、最高だな！",
-  "start": 10.98,
-  "end": 13.06,
+  "start": 11.14,
+  "end": 13.22,
   "trim10ms": [
    0,
    208
@@ -76,8 +76,8 @@
   "who": "mikoa",
   "file": "lines/07_mikoa.wav",
   "text": "まだ1台、残ってます！",
-  "start": 13.46,
-  "end": 15.04,
+  "start": 13.62,
+  "end": 15.2,
   "trim10ms": [
    0,
    158
@@ -88,8 +88,8 @@
   "who": "priest",
   "file": "lines/08_priest.wav",
   "text": "放送しても、来ませんねぇ。",
-  "start": 15.14,
-  "end": 18.22,
+  "start": 15.3,
+  "end": 18.38,
   "trim10ms": [
    0,
    308
@@ -100,8 +100,8 @@
   "who": "kanamori",
   "file": "lines/09_kanamori.wav",
   "text": "いやぁ、いい湯だった！",
-  "start": 18.64,
-  "end": 20.79,
+  "start": 18.8,
+  "end": 20.95,
   "trim10ms": [
    0,
    215
@@ -112,8 +112,8 @@
   "who": "kanamori",
   "file": "lines/10_kanamori.wav",
   "text": "車、車…あ？",
-  "start": 20.89,
-  "end": 22.54,
+  "start": 21.05,
+  "end": 22.7,
   "trim10ms": [
    0,
    165
@@ -124,8 +124,8 @@
   "who": "kanamori",
   "file": "lines/11_kanamori.wav",
   "text": "立入禁止！？",
-  "start": 22.64,
-  "end": 23.65,
+  "start": 22.8,
+  "end": 23.81,
   "trim10ms": [
    0,
    101
@@ -136,8 +136,8 @@
   "who": "kanamori",
   "file": "lines/12_kanamori.wav",
   "text": "俺の車、まだ中だぞ！",
-  "start": 23.75,
-  "end": 25.84,
+  "start": 23.91,
+  "end": 26.0,
   "trim10ms": [
    0,
    209
@@ -148,8 +148,8 @@
   "who": "mikoa",
   "file": "lines/13_mikoa.wav",
   "text": "入らないでください！",
-  "start": 25.94,
-  "end": 26.97,
+  "start": 26.1,
+  "end": 27.13,
   "trim10ms": [
    0,
    103
@@ -160,8 +160,8 @@
   "who": "kanamori",
   "file": "lines/14_kanamori.wav",
   "text": "車を出すだけだろ！",
-  "start": 27.07,
-  "end": 28.69,
+  "start": 27.23,
+  "end": 28.85,
   "trim10ms": [
    0,
    162
@@ -172,11 +172,11 @@
   "who": "mikob",
   "file": "lines/15_mikob.wav",
   "text": "参拝の間だけって、書きましたよね？",
-  "start": 28.79,
-  "end": 31.25,
+  "start": 28.95,
+  "end": 31.4,
   "trim10ms": [
    0,
-   246
+   245
   ]
  },
  {
@@ -184,8 +184,8 @@
   "who": "kanamori",
   "file": "lines/16_kanamori.wav",
   "text": "小さくて、見えねぇよ！",
-  "start": 31.35,
-  "end": 33.28,
+  "start": 31.5,
+  "end": 33.43,
   "trim10ms": [
    0,
    193
@@ -196,8 +196,8 @@
   "who": "mikob",
   "file": "lines/17_mikob.wav",
   "text": "こんなに、大きいのに！",
-  "start": 33.38,
-  "end": 34.82,
+  "start": 33.53,
+  "end": 34.97,
   "trim10ms": [
    0,
    144
@@ -208,8 +208,8 @@
   "who": "kanamori",
   "file": "lines/18_kanamori.wav",
   "text": "もういい、早く開けろよ！",
-  "start": 34.92,
-  "end": 36.67,
+  "start": 35.07,
+  "end": 36.82,
   "trim10ms": [
    0,
    175
@@ -220,8 +220,8 @@
   "who": "mikob",
   "file": "lines/19_mikob.wav",
   "text": "鍵が、かかってます。",
-  "start": 36.77,
-  "end": 38.22,
+  "start": 36.92,
+  "end": 38.37,
   "trim10ms": [
    0,
    145
@@ -232,8 +232,8 @@
   "who": "kanamori",
   "file": "lines/20_kanamori.wav",
   "text": "じゃあ、その鍵を出せよ！",
-  "start": 38.32,
-  "end": 40.28,
+  "start": 38.47,
+  "end": 40.43,
   "trim10ms": [
    0,
    196
@@ -243,9 +243,9 @@
   "n": "21",
   "who": "mikoa",
   "file": "lines/21_mikoa.wav",
-  "text": "鍵は、神主しか出せません。",
-  "start": 40.38,
-  "end": 42.41,
+  "text": "鍵は、神主さんしか出せません。",
+  "start": 40.53,
+  "end": 42.56,
   "trim10ms": [
    0,
    203
@@ -256,8 +256,8 @@
   "who": "kanamori",
   "file": "lines/22_kanamori.wav",
   "text": "その神主は、どこだよ！",
-  "start": 42.51,
-  "end": 44.59,
+  "start": 42.66,
+  "end": 44.74,
   "trim10ms": [
    0,
    208
@@ -268,8 +268,8 @@
   "who": "mikob",
   "file": "lines/23_mikob.wav",
   "text": "出張中です。",
-  "start": 44.89,
-  "end": 45.82,
+  "start": 45.04,
+  "end": 45.97,
   "trim10ms": [
    0,
    93
@@ -280,8 +280,8 @@
   "who": "kanamori",
   "file": "lines/24_kanamori.wav",
   "text": "いつ、戻るんだよ！",
-  "start": 45.92,
-  "end": 47.18,
+  "start": 46.07,
+  "end": 47.33,
   "trim10ms": [
    0,
    126
@@ -292,8 +292,8 @@
   "who": "mikoa",
   "file": "lines/25_mikoa.wav",
   "text": "しばらく、戻りません。",
-  "start": 47.38,
-  "end": 48.67,
+  "start": 47.53,
+  "end": 48.82,
   "trim10ms": [
    0,
    129
@@ -304,8 +304,8 @@
   "who": "kanamori",
   "file": "lines/26_kanamori.wav",
   "text": "明日から、仕事なんだよ！",
-  "start": 48.77,
-  "end": 50.74,
+  "start": 48.92,
+  "end": 50.89,
   "trim10ms": [
    0,
    197
@@ -316,8 +316,8 @@
   "who": "mikob",
   "file": "lines/27_mikob.wav",
   "text": "駅なら、近いですよ？",
-  "start": 50.99,
-  "end": 52.23,
+  "start": 51.14,
+  "end": 52.38,
   "trim10ms": [
    0,
    124
@@ -328,8 +328,8 @@
   "who": "kanamori",
   "file": "lines/28_kanamori.wav",
   "text": "どうすんだよぉ〜！",
-  "start": 52.33,
-  "end": 54.45,
+  "start": 52.48,
+  "end": 54.6,
   "trim10ms": [
    0,
    212

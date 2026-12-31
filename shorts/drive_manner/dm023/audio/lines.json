@@ -4,8 +4,8 @@
   "who": "kanamori",
   "text": "今年も、ツイてますように！",
   "file": "lines/01_kanamori.wav",
-  "sec": 2.13,
-  "take": "takes/01_kanamori_np4.wav"
+  "sec": 2.29,
+  "take": "takes/01_kanamori_wp4.wav"
  },
  {
   "n": "02",
@@ -116,8 +116,8 @@
   "who": "mikob",
   "text": "参拝の間だけって、書きましたよね？",
   "file": "lines/15_mikob.wav",
-  "sec": 2.46,
-  "take": "takes/15_mikob_np3.wav"
+  "sec": 2.45,
+  "take": "takes/15_mikob_np2.wav"
  },
  {
   "n": "16",
@@ -162,10 +162,10 @@
  {
   "n": "21",
   "who": "mikoa",
-  "text": "鍵は、神主しか出せません。",
+  "text": "鍵は、神主さんしか出せません。",
   "file": "lines/21_mikoa.wav",
   "sec": 2.03,
-  "take": "takes/21_mikoa_nf1.wav"
+  "take": "takes/21_mikoa_v1f1.wav"
  },
  {
   "n": "22",

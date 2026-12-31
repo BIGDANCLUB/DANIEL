@@ -179,5 +179,58 @@ def kome3():
           [("コメが1年で", BK), ("4割安", R)], [("農家の受け取りも", BK), ("4割減", R)], d3, lx=160, lh=340, rx=1140, rh=320, tag_w=350)
 
 
+
+def shohizei3():
+    """消費税のサムネ 3案（12/31）。焼肉きんぐ型＋セリフ・名札・国旗。帯の2行＋猫のセリフ2つで大筋を伝える"""
+    import kaisetsu as N
+    from make_thumb_news06_jd import burst
+    from PIL import Image
+    P8 = lambda n: os.path.join(T.HERE, "backgrounds", "news", "08_shohizei", n)
+    JP = N.flag("jp", 110)
+
+    def flagbox(img, x, y):
+        b = Image.new("RGBA", (JP.width + 16, JP.height + 10), (255, 255, 255, 255))
+        b.alpha_composite(JP, (8, 5))
+        img.alpha_composite(b, (x, y))
+
+    def place(img, text, x, y=8):
+        img.alpha_composite(_txt(text, 30, WH, BLK, sw=5), (x, y))
+
+    # 案1「食料品は1%、外食は10%のまま」
+    def d1(img, hx):
+        place(img, "2027年4月・スーパー", 8); place(img, "2027年4月・外食の店", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "食料品が\n1%に！", 462, 55, "yellow", 68, rot=4)
+        say(img, "うちは\n10%のまま！？", 800, 75, "red", 56, rot=-3)
+        b = burst("差は9%", 250, 125, rot=-8); img.alpha_composite(b, (622 - b.width // 2, 235))
+        tagbox(img, "お客さん", hx, 356); tagbox(img, "外食の店", 1272, 356, anchor="r")
+    king2("news_08_thumb_n1.png", P8("thumb_left.jpg"), P8("thumb_right.jpg"), "excited_hodomoe_city_cat", "confused_i_dont_know_cat", "2027年4月から",
+          [("食料品の消費税が", BK), ("1%", R)], [("でも外食は", BK), ("10%", R), ("のまま", BK)], d1, lx=160, lh=340, rx=1140, rh=330)
+
+    # 案2「線引きがややこしい」：本みりんは10%、みりん風は1%
+    def d2(img, hx):
+        place(img, "2027年4月・スーパー", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "本みりんは10%！？", 310, 2, "red", 50)   # びんのラベル（本みりん・みりん風調味料）が読めるように、セリフは上、猫は下のまん中
+        say(img, "みりん風は\n1%です", 800, 75, "yellow", 60, rot=-3)
+        b = burst("水道の水も10%", 300, 120, rot=6); img.alpha_composite(b, (640, 240))
+        tagbox(img, "お客さん", hx, 356); tagbox(img, "お店", 1272, 356, anchor="r")
+    king2("news_08_thumb_n2.png", P8("mirin.jpg"), P8("thumb_left.jpg"), SURC, "call_customer_service_cat", "2027年4月から",
+          [("消費税", BK), ("1%", R), ("と", BK), ("10%", R), ("の", BK)], [("線引きが", BK), ("ややこしすぎる", R)], d2, lx=312, lh=215, rx=1140, rh=330)
+
+    # 案3「公約はゼロ、結果は1%」：国とお客さん
+    def d3(img, hx):
+        place(img, "2027年4月・スーパー", 8); place(img, "2026年・国", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "ゼロじゃ\nないの！？", 452, 55, "red", 58, rot=4)
+        say(img, "レジが\n間に合いません", 818, 90, "yellow", 48, rot=-3)
+        b = burst("2年だけ", 250, 125, rot=-8); img.alpha_composite(b, (622 - b.width // 2, 235))
+        tagbox(img, "お客さん", hx, 356); tagbox(img, "国", 1272, 356, anchor="r")
+    king2("news_08_thumb_n3.png", P8("thumb_left.jpg"), os.path.join(T.HERE, "backgrounds", "25_world", "bg115_japan_diet.png"), SURC, "work_typing_cat", "2027年4月から",
+          [("公約は", BK), ("ゼロ", R), ("、結果は", BK), ("1%", R)], [("外食だけ", BK), ("10%", R), ("のまま", BK)], d3, lx=160, lh=340, rx=1140, rh=330)
+
+
 if __name__ == "__main__" and "07n" in sys.argv[1:]:
     kome3()
+if __name__ == "__main__" and "08n" in sys.argv[1:]:
+    shohizei3()

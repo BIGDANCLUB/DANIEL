@@ -349,7 +349,7 @@ FIRE = [(0, (255, 255, 60)), (0.4, (255, 232, 0)), (1, (255, 96, 0))]
 SNOW = [(0, (255, 255, 255)), (1, (244, 244, 255))]
 
 
-def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115):
+def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4fd0", rim=None, side=None, shift=(0.028, 0.04), tilt=-5, slant=0.16, wide=0.115, blur=(36, 14, 5)):
     """参考の文字の作り。下から、ネオンの光 → 右下へずらした赤い影 → 濃いふち → 立体の側面 → 白い細線 → 文字。"""
     f = ImageFont.truetype(str(FONT.with_name("MPLUS1p-Black-latin.ttf") if text.isascii() else FONT), size)
     pad = 150
@@ -373,7 +373,7 @@ def neon(im, text, x, y, size, stops, edge="#120a30", line="#e0125a", glow="#ff4
         big = extrude(big, 0.02, 0.05)
     shade = extrude(big, *shift)
     layer = Image.new("RGBA", core.size)
-    for r in (36, 14, 5):
+    for r in blur:
         layer.alpha_composite(solid(shade.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(r)), glow))
     layer.alpha_composite(solid(shade, line))
     layer.alpha_composite(solid(big, edge))
@@ -503,9 +503,49 @@ def plan_f():
     return neon_plan(None, None, None, "#ff5fe0", title_pink)
 
 
+def plan_g():
+    """奥行きのある教室。黒板・蛍光灯・右の窓の青空・席の生徒。"""
+    import json
+
+    room = Image.open(S / "class3d.png").convert("RGBA").resize((W, H))
+    al = room.getchannel("A")
+    c = ImageEnhance.Color(ImageEnhance.Contrast(room.convert("RGB")).enhance(1.1)).enhance(1.28)
+    c = Image.blend(c, ImageChops.multiply(c, ramp((W, H), [(0, (196, 188, 255)), (1, (215, 180, 245))])), 0.55).convert("RGBA")
+    c.putalpha(al)
+    im = blue_sky()
+    im.alpha_composite(c)
+    im = im.convert("RGB").filter(ImageFilter.GaussianBlur(1.1)).convert("RGBA")
+    # 右上の窓からの光
+    m = Image.new("L", (W, H))
+    d = ImageDraw.Draw(m)
+    for x, w, k in ((1890, 150, 70), (1660, 110, 60), (1470, 80, 48)):
+        d.polygon([(x, 60), (x + w, 60), (x + w - 900, H), (x - 980 - w, H)], k)
+    im.alpha_composite(solid(m.filter(ImageFilter.GaussianBlur(26)), "#fff3cf"))
+    spots = json.loads((S / "class3d.json").read_text())
+    g = pop(cut("girl_neon", 1200, 1.02))
+    paste(im, g, 1150 - g.width // 2, 325, 9, "#ff7fe6")
+    neon(im, "100", 1010, -42, 240, FIRE, edge="#140008", line="#ff2a2a", glow="#ff2020", rim="#ff1c1c", shift=(0.012, 0.016), tilt=0, slant=0.06, blur=(26, 10, 5))
+    paste(im, pop(cut("boy", 900)), 1400, 520, 9, "#58c8ff")
+    k = dict(blur=(16, 6))
+    neon(im, "もしも自分への", 40, -5, 116, SNOW, **k)
+    neon(im, "見えたら？", 48, 358, 162, SNOW, **k)
+    neon(im, "好感度が", 36, 135, 198, HOT, edge="#2a0630", rim="#ffffff", side="#7a35e8", **k)
+    for who, n in (("mate2", "5"), ("mate3", "12"), ("mate4", "3")):
+        x, y = spots[who]
+        neon(im, n, round(x) - (25 if len(n) == 1 else 53), round(y) - 116, 84, ICE, edge="#04113f", line="#4fc3ff", glow="#1590ff", shift=(0.0, 0.02), tilt=0, slant=0.05, wide=0.1, blur=(12, 5))
+    neon(im, "あなた", 1560, 205, 108, SNOW, edge="#100818", line="#e8123c", glow="#ff5fd0", shift=(0.05, 0.05), tilt=4, slant=0.1, blur=(14, 5))
+    arrow(im, 1745, 512)
+    love_arrow(im, 1090, 1610, 1000, 124)
+    neon(im, "好き！", 1195, 940, 82, SNOW, edge="#5a0036", line="#5a0036", glow="#ff2f96", tilt=0, slant=0.1, blur=(14, 5))
+    for h in ((1495, 330, 48, -16), (1440, 455, 30, 14), (905, 735, 32, 16), (1050, 1000, 54, -10)):
+        heart(im, *h)
+    spark4(im, ((925, 345, 28), (905, 590, 22), (28, 320, 24)))
+    return im
+
+
 OUTFILE.mkdir(parents=True, exist_ok=True)
 sheet = None
-PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2), ("F", plan_f))
+PLANS = (("A", plan_a), ("B", plan_b), ("C", plan_c), ("D1", plan_d1), ("D2", plan_d2), ("D3", plan_d3), ("E1", plan_e1), ("E2", plan_e2), ("F", plan_f), ("G", plan_g))
 PLANS = [p for p in PLANS if not args[2:] or p[0] in args[2:]]
 for i, (n, plan) in enumerate(PLANS):
     im = plan().convert("RGB")

@@ -26,6 +26,7 @@ export async function createSet({ actors = true } = {}) {
     st.root.visible = !inTown && !foot; town.visible = inTown && !foot; st.pose({ mode: 'Open', props: [] })
     let x = 0, z = 0, yaw = PI, d = 0, brake = false, steer = 0, bump = 0
     if (n <= 5) [x, z] = HOME
+    else if (n === 6) { d = 6.4 * k; x = SX - 1.45; z = 16.4 - d }
     else if (n <= 9) { d = 3.6 * max(0, s.since(7) + .3); x = HOME[0] + .05 * sin(t * 2.1); z = 62 - d; steer = .16 * sin(t * 3.1); yaw = PI + .03 * sin(t * 2.1 + .6) }
     else if (n <= 11) { d = 4.2 * k; x = -4.5; z = 18.5 - d; x = 0 }
     else if (n <= 13) { d = 1.1 * max(0, s.since(12)); x = -4.6 - d; z = SLOT; yaw = -PI / 2; steer = .05 * sin(t * 4) }

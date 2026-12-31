@@ -9,43 +9,43 @@
  },
  {
   "n": "02",
-  "who": "minase",
-  "text": "えっ、着物で運転するんですか？",
-  "file": "lines/02_minase.wav",
-  "sec": 2.31,
-  "take": "takes/02_minase_np3.wav"
+  "who": "kirara",
+  "text": "歩くとか、絶対無理！",
+  "file": "lines/02_kirara.wav",
+  "sec": 2.05,
+  "take": "takes/02_kirara_np0.wav"
  },
  {
   "n": "03",
-  "who": "kirara",
-  "text": "当たり前でしょ！歩くとか無理！",
-  "file": "lines/03_kirara.wav",
-  "sec": 2.69,
-  "take": "takes/03_kirara_nf0.wav"
+  "who": "minase",
+  "text": "久しぶりの着物、うれしいな。",
+  "file": "lines/03_minase.wav",
+  "sec": 2.4,
+  "take": "takes/03_minase_np3.wav"
  },
  {
   "n": "04",
   "who": "minase",
-  "text": "草履だと、危ないですよ？",
+  "text": "私は、歩いて行こっと。",
   "file": "lines/04_minase.wav",
-  "sec": 1.86,
-  "take": "takes/04_minase_np4.wav"
+  "sec": 1.75,
+  "take": "takes/06_minase_np4.wav"
  },
  {
   "n": "05",
   "who": "kirara",
-  "text": "平気平気！運転、得意だし！",
+  "text": "このまま、車で行っちゃお！",
   "file": "lines/05_kirara.wav",
-  "sec": 2.46,
-  "take": "takes/05_kirara_nf1.wav"
+  "sec": 1.66,
+  "take": "takes/05_kirara_np3.wav"
  },
  {
   "n": "06",
   "who": "minase",
-  "text": "私は、歩いて行こっと。",
+  "text": "えっ、着物で運転するの…？",
   "file": "lines/06_minase.wav",
-  "sec": 1.75,
-  "take": "takes/06_minase_np4.wav"
+  "sec": 2.11,
+  "take": "takes/04_minase_nf1.wav"
  },
  {
   "n": "07",
@@ -130,10 +130,10 @@
  {
   "n": "17",
   "who": "minase",
-  "text": "アクセル、踏みましたよね？",
+  "text": "アクセル、踏んじゃったんだ…。",
   "file": "lines/17_minase.wav",
-  "sec": 1.55,
-  "take": "takes/17_minase_np1.wav"
+  "sec": 1.84,
+  "take": "takes/17_minase_np2.wav"
  },
  {
   "n": "18",
@@ -146,10 +146,10 @@
  {
   "n": "19",
   "who": "minase",
-  "text": "だから、言ったのに…。",
+  "text": "歩いて来て、よかった…。",
   "file": "lines/19_minase.wav",
-  "sec": 1.71,
-  "take": "takes/19_minase_np1.wav"
+  "sec": 1.54,
+  "take": "takes/19_minase_np2.wav"
  },
  {
   "n": "20",
@@ -170,18 +170,18 @@
  {
   "n": "22",
   "who": "kirara",
-  "text": "ええっ、修理代！？",
+  "text": "うそ、柵がバキバキ！？",
   "file": "lines/22_kirara.wav",
-  "sec": 1.7,
-  "take": "takes/22_kirara_nf3.wav"
+  "sec": 2.68,
+  "take": "takes/22_kirara_nf1.wav"
  },
  {
   "n": "23",
-  "who": "minase",
-  "text": "まず、警察と神社に連絡です。",
-  "file": "lines/23_minase.wav",
-  "sec": 2.14,
-  "take": "takes/23_minase_np2.wav"
+  "who": "kirara",
+  "text": "警察にも、連絡しなきゃ…。",
+  "file": "lines/23_kirara.wav",
+  "sec": 2.44,
+  "take": "takes/23_kirara_np2.wav"
  },
  {
   "n": "24",

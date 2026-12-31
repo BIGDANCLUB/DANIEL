@@ -10,12 +10,12 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
-1|きものではつもうでばえるわあ|着物||selfie:56 kFull:44|0
-2|えっきものでうんてんするんですか|着物で運転||mIn:58 both:42|0
-3|あたりまえでしょあるくとかむり|当たり前||kHips:56 both:44|0
-4|ぞうりだとあぶないですよ|草履||mLook:42 zori:58|0
-5|へいきへいきうんてんとくいだし|平気平気||kSit:60 kid:40|0
-6|わたしはあるいていこっと|歩いて||mWalk:56 mGo:44|0
+1|きものではつもうでばえるわあ|着物||selfie:43 twirl:57|0
+2|あるくとかぜったいむり|絶対無理||kWalk:1|0
+3|ひさしぶりのきものうれしいな|着物||orbit:1|0
+4|わたしはあるいていこっと|歩いて||orbit:1|0
+5|このままくるまでいっちゃお|車||kSit:58 kid:42|0
+6|えっきものでうんてんするの|着物で運転||mWalk:60 mGo:40|0
 7|ちょっとそでがじゃま|袖||sleeve:60 kFront:40|0
 8|おびでせなかがつかない|帯||side:54 kFront:46|0
 9|もうぞうりがすべる|草履||slip:58 kFront:42|0
@@ -24,15 +24,14 @@ CUES = """
 12|あれぶれえきどこ|ブレーキ||kFront:52 pedal:48|0
 13|これだえい|これだ||pedal:1|0
 14|きゃあちがうちがうとまってえ|違う違う||kFront:34 dash:25 crash:41|0
-15|えっさっきのひと|さっきの人||mTurn:1|0
 16|はあなんでさくがあるのよ|柵||bent:40 kWin:60|0
-17|あくせるふみましたよね|アクセル||mJito:58 kWin:42|0
 18|ぞうりのせいよ|草履のせい||kWin:1|0
-19|だからいったのに|言ったのに||mSigh:1|0
 20|なきたいのはこっちよ|泣きたい||kid:54 kFront:46|0
-21|さくのしゅうりだいせいきゅうされるかも|修理代||mPoint:58 bent:42|0
-22|ええっしゅうりだい|修理代||kShock:1|0
-23|まずけいさつとじんじゃにれんらくです|警察と神社||mFirm:60 kShock:40|0
+15|えっさっきのひと|さっきの人||mTurn:1|0
+17|あくせるふんじゃったんだ|アクセル||far:44 mJito:56|0
+19|あるいてきてよかった|歩いて来て||mSigh:1|0
+22|うそさくがばきばき|柵||kShock:1|0
+23|けいさつにもれんらくしなきゃ|警察||kDroop:1|0
 24|もうさいあく|最悪||kFold:46 end:54|0
 """.strip().splitlines()
 kana = dict(
@@ -95,7 +94,7 @@ for v in voices:
     put(c["n"], c["body"], c["t0"], c["t1"])
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
-cap("21", vt["15"]["end"] + .02, vt["16"]["start"] + .85, "note16", "けが人は いません")
+cap("16", vt["16"]["start"] + .02, vt["16"]["start"] + 1.6, "note16", "けが人は いません")
 cap("24", vt["24"]["end"] + .02, T, "result", "着物の日は、歩こう。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

@@ -13,62 +13,62 @@
  },
  {
   "n": "2",
-  "who": "minase",
-  "file": "lines/02_minase.wav",
-  "text": "えっ、着物で運転するんですか？",
+  "who": "kirara",
+  "file": "lines/02_kirara.wav",
+  "text": "歩くとか、絶対無理！",
   "start": 2.97,
-  "end": 5.28,
+  "end": 5.02,
   "trim10ms": [
    0,
-   231
+   205
   ]
  },
  {
   "n": "3",
-  "who": "kirara",
-  "file": "lines/03_kirara.wav",
-  "text": "当たり前でしょ！歩くとか無理！",
-  "start": 5.4,
-  "end": 8.09,
+  "who": "minase",
+  "file": "lines/03_minase.wav",
+  "text": "久しぶりの着物、うれしいな。",
+  "start": 5.14,
+  "end": 7.54,
   "trim10ms": [
    0,
-   269
+   240
   ]
  },
  {
   "n": "4",
   "who": "minase",
   "file": "lines/04_minase.wav",
-  "text": "草履だと、危ないですよ？",
-  "start": 8.21,
-  "end": 10.07,
+  "text": "私は、歩いて行こっと。",
+  "start": 7.66,
+  "end": 9.41,
   "trim10ms": [
    0,
-   186
+   175
   ]
  },
  {
   "n": "5",
   "who": "kirara",
   "file": "lines/05_kirara.wav",
-  "text": "平気平気！運転、得意だし！",
-  "start": 10.19,
-  "end": 12.65,
+  "text": "このまま、車で行っちゃお！",
+  "start": 9.53,
+  "end": 11.19,
   "trim10ms": [
    0,
-   246
+   166
   ]
  },
  {
   "n": "6",
   "who": "minase",
   "file": "lines/06_minase.wav",
-  "text": "私は、歩いて行こっと。",
-  "start": 12.77,
-  "end": 14.52,
+  "text": "えっ、着物で運転するの…？",
+  "start": 11.31,
+  "end": 13.42,
   "trim10ms": [
    0,
-   175
+   211
   ]
  },
  {
@@ -76,8 +76,8 @@
   "who": "kirara",
   "file": "lines/07_kirara.wav",
   "text": "ちょっと、袖がじゃま！",
-  "start": 14.64,
-  "end": 16.46,
+  "start": 13.54,
+  "end": 15.36,
   "trim10ms": [
    0,
    182
@@ -88,8 +88,8 @@
   "who": "kirara",
   "file": "lines/08_kirara.wav",
   "text": "帯で、背中がつかない！",
-  "start": 16.58,
-  "end": 19.17,
+  "start": 15.48,
+  "end": 18.07,
   "trim10ms": [
    0,
    259
@@ -100,8 +100,8 @@
   "who": "kirara",
   "file": "lines/09_kirara.wav",
   "text": "もう、草履がすべる！",
-  "start": 19.29,
-  "end": 21.52,
+  "start": 18.19,
+  "end": 20.42,
   "trim10ms": [
    0,
    223
@@ -112,8 +112,8 @@
   "who": "minase",
   "file": "lines/10_minase.wav",
   "text": "ふう、着いた。いいお天気。",
-  "start": 21.64,
-  "end": 24.74,
+  "start": 20.54,
+  "end": 23.64,
   "trim10ms": [
    0,
    310
@@ -124,8 +124,8 @@
   "who": "kirara",
   "file": "lines/11_kirara.wav",
   "text": "あ、空いてる！ここに停めよ！",
-  "start": 24.86,
-  "end": 26.77,
+  "start": 23.76,
+  "end": 25.67,
   "trim10ms": [
    0,
    191
@@ -136,8 +136,8 @@
   "who": "kirara",
   "file": "lines/12_kirara.wav",
   "text": "あれ、ブレーキどこ？",
-  "start": 26.89,
-  "end": 28.27,
+  "start": 25.79,
+  "end": 27.17,
   "trim10ms": [
    0,
    138
@@ -148,8 +148,8 @@
   "who": "kirara",
   "file": "lines/13_kirara.wav",
   "text": "これだ、えいっ！",
-  "start": 28.39,
-  "end": 29.45,
+  "start": 27.29,
+  "end": 28.35,
   "trim10ms": [
    0,
    106
@@ -160,23 +160,11 @@
   "who": "kirara",
   "file": "lines/14_kirara.wav",
   "text": "きゃあ！違う違う、止まってぇ！",
-  "start": 29.57,
-  "end": 32.09,
+  "start": 28.47,
+  "end": 30.99,
   "trim10ms": [
    0,
    252
-  ]
- },
- {
-  "n": "15",
-  "who": "minase",
-  "file": "lines/15_minase.wav",
-  "text": "えっ、さっきの人！？",
-  "start": 32.21,
-  "end": 33.66,
-  "trim10ms": [
-   0,
-   145
   ]
  },
  {
@@ -184,23 +172,11 @@
   "who": "kirara",
   "file": "lines/16_kirara.wav",
   "text": "はぁ！？なんで柵があるのよ！",
-  "start": 33.78,
-  "end": 35.98,
+  "start": 31.11,
+  "end": 33.31,
   "trim10ms": [
    0,
    220
-  ]
- },
- {
-  "n": "17",
-  "who": "minase",
-  "file": "lines/17_minase.wav",
-  "text": "アクセル、踏みましたよね？",
-  "start": 36.1,
-  "end": 37.65,
-  "trim10ms": [
-   0,
-   155
   ]
  },
  {
@@ -208,23 +184,11 @@
   "who": "kirara",
   "file": "lines/18_kirara.wav",
   "text": "草履のせいよ！",
-  "start": 37.77,
-  "end": 39.13,
+  "start": 33.43,
+  "end": 34.79,
   "trim10ms": [
    0,
    136
-  ]
- },
- {
-  "n": "19",
-  "who": "minase",
-  "file": "lines/19_minase.wav",
-  "text": "だから、言ったのに…。",
-  "start": 39.25,
-  "end": 40.96,
-  "trim10ms": [
-   0,
-   171
   ]
  },
  {
@@ -232,47 +196,71 @@
   "who": "kirara",
   "file": "lines/20_kirara.wav",
   "text": "泣きたいのは、こっちよ！",
-  "start": 41.08,
-  "end": 42.42,
+  "start": 34.91,
+  "end": 36.25,
   "trim10ms": [
    0,
    134
   ]
  },
  {
-  "n": "21",
+  "n": "15",
   "who": "minase",
-  "file": "lines/21_minase.wav",
-  "text": "柵の修理代、請求されるかも。",
-  "start": 42.54,
-  "end": 45.44,
+  "file": "lines/15_minase.wav",
+  "text": "えっ、さっきの人！？",
+  "start": 36.37,
+  "end": 37.82,
   "trim10ms": [
    0,
-   290
+   145
+  ]
+ },
+ {
+  "n": "17",
+  "who": "minase",
+  "file": "lines/17_minase.wav",
+  "text": "アクセル、踏んじゃったんだ…。",
+  "start": 37.94,
+  "end": 39.78,
+  "trim10ms": [
+   0,
+   184
+  ]
+ },
+ {
+  "n": "19",
+  "who": "minase",
+  "file": "lines/19_minase.wav",
+  "text": "歩いて来て、よかった…。",
+  "start": 39.9,
+  "end": 41.44,
+  "trim10ms": [
+   0,
+   154
   ]
  },
  {
   "n": "22",
   "who": "kirara",
   "file": "lines/22_kirara.wav",
-  "text": "ええっ、修理代！？",
-  "start": 45.56,
-  "end": 47.26,
+  "text": "うそ、柵がバキバキ！？",
+  "start": 41.56,
+  "end": 44.24,
   "trim10ms": [
    0,
-   170
+   268
   ]
  },
  {
   "n": "23",
-  "who": "minase",
-  "file": "lines/23_minase.wav",
-  "text": "まず、警察と神社に連絡です。",
-  "start": 47.38,
-  "end": 49.52,
+  "who": "kirara",
+  "file": "lines/23_kirara.wav",
+  "text": "警察にも、連絡しなきゃ…。",
+  "start": 44.36,
+  "end": 46.8,
   "trim10ms": [
    0,
-   214
+   244
   ]
  },
  {
@@ -280,8 +268,8 @@
   "who": "kirara",
   "file": "lines/24_kirara.wav",
   "text": "もう、最悪ーっ！！",
-  "start": 49.64,
-  "end": 51.46,
+  "start": 46.92,
+  "end": 48.74,
   "trim10ms": [
    0,
    182

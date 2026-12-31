@@ -39,6 +39,14 @@ if __name__ == "__main__":
     if not only or "07" in only:   # コメ：左＝コメ売り場、右＝田んぼか倉庫の米袋（写真が届いたら thumb_left / thumb_right の名前で置く）
         king("news_07_thumb_k.png", photo("07_kome", "thumb_left", "bg16_food_aisle"), photo("07_kome", "thumb_right", "bg63_hokkaido_field"), BIG, CRY,
              "過去最高から1年", [("コメが1年で", BK), ("4割安", R)], [("243万トン", R), ("余った理由", BK)])
+    if "07abc" in only:   # 12/31 ユーザー指定「サムネを3案」：写真の組み合わせと言葉を変えた3通り（どれも焼肉きんぐ型）
+        P7 = lambda n: os.path.join(T.HERE, "backgrounds", "news", "07_kome", n)
+        king("news_07_thumb_a.png", P7("thumb_left.jpg"), P7("thumb_right.jpg"), BIG, CRY,
+             "過去最高から1年", [("コメが1年で", BK), ("4割安", R)], [("243万トン", R), ("余った理由", BK)])
+        king("news_07_thumb_b.png", P7("tana.jpg"), P7("souko.jpg"), "despair_dramatic_kitten", PANIC,
+             "令和の米騒動から2年", [("足りなかった", R), ("コメが", BK)], [("243万トン", R), ("余った末路", BK)], rh=330)
+        king("news_07_thumb_c.png", P7("fukuro.jpg"), P7("thumb_right.jpg"), SURC, CRY,
+             "2026年のコメ", [("5キロ", BK), ("4416円", R), ("が", BK)], [("1年で", BK), ("2704円", R), ("に", BK)], lh=340)
     if not only or "08" in only:   # 消費税：左＝スーパーのレジ、右＝外食の店（牛丼など）
         king("news_08_thumb_k.png", photo("08_shohizei", "thumb_left", "bg16_food_aisle"), photo("08_shohizei", "thumb_right", "bg47_ramen_shop"), BIG, SURC,
              "2027年4月から", [("食料品の消費税が", BK), ("1%", R)], [("でも外食は", BK), ("10%", R), ("のまま", BK)], rh=330)

@@ -19,7 +19,7 @@ LINES = [
     ('v2', "Down here, you stand about *{fifteen~15} meters* above the sea.| Walk west, up *Dogenzaka,* and you reach *{thirty-six~36}.*| Go east, up *Miyamasuzaka,* and it's *{thirty-two~32}.*"),
     ('v3', "Water did this.| The *Shibuya River* and a smaller stream, the *Udagawa,*| met right beside today's station."),
     ('v4', "Both now run *under the streets* here.| So most visitors never notice| they are walking *on top of a river.*"),
-    ('v5', "It explains a famous puzzle, too.| The *Ginza Line* is a subway,| yet in Shibuya it arrives on the *third floor.*| The train stays level.| The ground *drops away.*"),
+    ('v5', "It explains a famous puzzle, too.| The *Ginza Line* is a subway,| yet in Shibuya it pulls in *above the street.*| The train stays level.| The ground *drops away.*"),
     ('v6', "Now, why do anime fans come?| Shibuya is a major setting in *Jujutsu Kaisen,*| and people love to stand in streets they already know.| We'll leave the story to the series.| *This is the city itself.*"),
     # 1 the crossing and Hachiko
     ('a1', "*Stop one.* The *Scramble Crossing.*"),

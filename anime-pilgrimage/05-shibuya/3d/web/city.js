@@ -42,7 +42,7 @@ const COLOUR = `
 export function cityMaterial() {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, envMapIntensity: 1.0 });
   return patch(m, { hook: { key: 'city' + NIGHT, uniforms: { uCT: cityTime, uOn: cityOn, uRise: cityRise }, vert: '\nattribute vec4 aF; attribute vec4 aB; varying vec4 vF; varying vec4 vB; uniform float uRise;',
-    move: 'vF = aF; vB = aB; { float k = clamp(uRise * 1.6 - aB.w * .6, 0., 1.); wpC.y -= (1. - k) * (aB.y + 45.); } ', frag: GLSL, colour: COLOUR } });
+    move: 'vF = aF; vB = aB; { float k = clamp(uRise * 1.6 - aB.w * .6, 0., 1.); wpC.y -= (1. - k) * (aB.y + 45.); if (k < .004) wpC.y -= 2000.; } ', frag: GLSL, colour: COLOUR } });
 }
 const lin = v => Math.pow(v / 255, 2.2);
 // blocks -> one mesh per 250 m cell.  busy(x, z): 0..1, how lively the street is

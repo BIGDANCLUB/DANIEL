@@ -56,76 +56,40 @@
  },
  "lines": [
   {
-   "who": "priest",
-   "say": "3日の夕方までですよ。",
-   "tone": "おだやかに、にこやかに教える",
-   "out": "takes/02_priest.wav"
-  },
-  {
-   "who": "mikoa",
-   "say": "まだ1台、残ってます！",
-   "tone": "こまって、あわてて報告する",
-   "out": "takes/06_mikoa.wav"
-  },
-  {
-   "who": "priest",
-   "say": "放送しても、来ませんねぇ。",
-   "tone": "おだやかだが、こまりはてて",
-   "out": "takes/07_priest.wav"
-  },
-  {
-   "who": "mikoa",
-   "say": "入らないでください！",
-   "tone": "するどく、きっぱり止める",
-   "out": "takes/12_mikoa.wav"
+   "who": "mikob",
+   "say": "3日までって、書きましたよね？",
+   "tone": "きびしく、たしかめるように",
+   "out": "takes/15_mikob.wav"
   },
   {
    "who": "mikob",
-   "say": "ここは、ふだん立入禁止です！",
-   "tone": "きびしく、きっぱり",
-   "out": "takes/14_mikob.wav"
-  },
-  {
-   "who": "priest",
-   "say": "看板に、書きましたよね？",
-   "tone": "静かに、怒りをおさえて",
-   "out": "takes/16_priest.wav"
-  },
-  {
-   "who": "mikob",
-   "say": "こんなに、大きいのに！",
-   "tone": "あきれて、怒って言い切る。文の終わりは上げない",
-   "out": "takes/18_mikob.wav"
-  },
-  {
-   "who": "priest",
-   "say": "いいかげんに、しなさい！",
-   "tone": "おだやかな人が、ついに大爆発。腹の底から、かみなりのようにどなる",
-   "out": "takes/19_priest.wav"
+   "say": "鍵が、かかってます。",
+   "tone": "冷静に、きっぱり",
+   "out": "takes/19_mikob.wav"
   },
   {
    "who": "mikoa",
-   "say": "3日も、待ってたんですよ！",
-   "tone": "本気で怒って、いっきに言う",
+   "say": "鍵は、神主しか出せません。",
+   "tone": "冷静に、はっきり説明する",
    "out": "takes/21_mikoa.wav"
   },
   {
    "who": "mikob",
-   "say": "ここは、あなたの家じゃありません！",
-   "tone": "本気で怒って、しかりつける",
-   "out": "takes/22_mikob.wav"
+   "say": "出張中です。",
+   "tone": "あっさりと、冷たく",
+   "out": "takes/23_mikob.wav"
   },
   {
-   "who": "priest",
-   "say": "そこに、座りなさい！",
-   "tone": "きびしく、命令する",
-   "out": "takes/23_priest.wav"
+   "who": "mikoa",
+   "say": "しばらく、戻りません。",
+   "tone": "気の毒そうに、でもきっぱり",
+   "out": "takes/25_mikoa.wav"
   },
   {
-   "who": "priest",
-   "say": "まだ、終わっていませんよ。",
-   "tone": "静かで、にこやかだが、とてもこわい",
-   "out": "takes/25_priest.wav"
+   "who": "mikob",
+   "say": "駅なら、近いですよ？",
+   "tone": "にっこりと、すずしい顔で",
+   "out": "takes/27_mikob.wav"
   }
  ]
 }

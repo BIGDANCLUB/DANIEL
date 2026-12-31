@@ -2,217 +2,197 @@
  {
   "n": "01",
   "who": "kanamori",
-  "text": "臨時駐車場、無料！？ラッキー！",
+  "text": "今年も、ツイてますように！",
   "file": "lines/01_kanamori.wav",
-  "sec": 2.57,
-  "take": "takes/01_kanamori_np1.wav"
+  "sec": 0
  },
  {
   "n": "02",
-  "who": "priest",
-  "text": "3日の夕方までですよ。",
-  "file": "lines/02_priest.wav",
-  "sec": 1.94,
-  "take": "takes/02_priest_np2.wav"
+  "who": "kanamori",
+  "text": "あれ？ここ、駅に近いじゃん！",
+  "file": "lines/02_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "03",
   "who": "kanamori",
-  "text": "はいはい、わかったって！",
+  "text": "このまま停めて、旅行に行こ！",
   "file": "lines/03_kanamori.wav",
-  "sec": 2.31,
-  "take": "takes/03_kanamori_np2.wav"
+  "sec": 0
  },
  {
   "n": "04",
-  "who": "kanamori",
-  "text": "このまま、旅行に行っちゃお！",
-  "file": "lines/04_kanamori.wav",
-  "sec": 1.43,
-  "take": "takes/04_kanamori_np7.wav"
+  "who": "priest",
+  "text": "3日の夕方までですよ。",
+  "file": "lines/04_priest.wav",
+  "sec": 0
  },
  {
   "n": "05",
   "who": "kanamori",
-  "text": "タダって、最高だな！",
+  "text": "はいはい、わかったって！",
   "file": "lines/05_kanamori.wav",
-  "sec": 2.08,
-  "take": "takes/05_kanamori_np5.wav"
+  "sec": 0
  },
  {
   "n": "06",
-  "who": "mikoa",
-  "text": "まだ1台、残ってます！",
-  "file": "lines/06_mikoa.wav",
-  "sec": 1.58,
-  "take": "takes/06_mikoa_np1.wav"
+  "who": "kanamori",
+  "text": "タダって、最高だな！",
+  "file": "lines/06_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "07",
-  "who": "priest",
-  "text": "放送しても、来ませんねぇ。",
-  "file": "lines/07_priest.wav",
-  "sec": 3.08,
-  "take": "takes/07_priest_np0.wav"
+  "who": "mikoa",
+  "text": "まだ1台、残ってます！",
+  "file": "lines/07_mikoa.wav",
+  "sec": 0
  },
  {
   "n": "08",
-  "who": "kanamori",
-  "text": "いやぁ、いい湯だった！",
-  "file": "lines/08_kanamori.wav",
-  "sec": 2.15,
-  "take": "takes/08_kanamori_np0.wav"
+  "who": "priest",
+  "text": "放送しても、来ませんねぇ。",
+  "file": "lines/08_priest.wav",
+  "sec": 0
  },
  {
   "n": "09",
   "who": "kanamori",
-  "text": "車、車…あ？",
+  "text": "いやぁ、いい湯だった！",
   "file": "lines/09_kanamori.wav",
-  "sec": 1.65,
-  "take": "takes/09_kanamori_np7.wav"
+  "sec": 0
  },
  {
   "n": "10",
   "who": "kanamori",
-  "text": "立入禁止！？",
+  "text": "車、車…あ？",
   "file": "lines/10_kanamori.wav",
-  "sec": 1.01,
-  "take": "takes/10_kanamori_np1.wav"
+  "sec": 0
  },
  {
   "n": "11",
   "who": "kanamori",
-  "text": "俺の車、まだ中だぞ！",
+  "text": "立入禁止！？",
   "file": "lines/11_kanamori.wav",
-  "sec": 2.09,
-  "take": "takes/11_kanamori_np5.wav"
+  "sec": 0
  },
  {
   "n": "12",
-  "who": "mikoa",
-  "text": "入らないでください！",
-  "file": "lines/12_mikoa.wav",
-  "sec": 1.03,
-  "take": "takes/12_mikoa_np0.wav"
+  "who": "kanamori",
+  "text": "俺の車、まだ中だぞ！",
+  "file": "lines/12_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "13",
-  "who": "kanamori",
-  "text": "車を出すだけだろ！",
-  "file": "lines/13_kanamori.wav",
-  "sec": 1.62,
-  "take": "takes/13_kanamori_np0.wav"
+  "who": "mikoa",
+  "text": "入らないでください！",
+  "file": "lines/13_mikoa.wav",
+  "sec": 0
  },
  {
   "n": "14",
-  "who": "mikob",
-  "text": "ここは、ふだん立入禁止です！",
-  "file": "lines/14_mikob.wav",
-  "sec": 1.7,
-  "take": "takes/14_mikob_np6.wav"
+  "who": "kanamori",
+  "text": "車を出すだけだろ！",
+  "file": "lines/14_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "15",
-  "who": "kanamori",
-  "text": "知らねぇよ、そんなの！",
-  "file": "lines/15_kanamori.wav",
-  "sec": 1.47,
-  "take": "takes/15_kanamori_np3.wav"
+  "who": "mikob",
+  "text": "3日までって、書きましたよね？",
+  "file": "lines/15_mikob.wav",
+  "sec": 0
  },
  {
   "n": "16",
-  "who": "priest",
-  "text": "看板に、書きましたよね？",
-  "file": "lines/16_priest.wav",
-  "sec": 2.02,
-  "take": "takes/16_priest_np3.wav"
+  "who": "kanamori",
+  "text": "小さくて、見えねぇよ！",
+  "file": "lines/16_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "17",
-  "who": "kanamori",
-  "text": "小さくて、見えねぇよ！",
-  "file": "lines/17_kanamori.wav",
-  "sec": 1.93,
-  "take": "takes/17_kanamori_np3.wav"
+  "who": "mikob",
+  "text": "こんなに、大きいのに！",
+  "file": "lines/17_mikob.wav",
+  "sec": 0
  },
  {
   "n": "18",
-  "who": "mikob",
-  "text": "こんなに、大きいのに！",
-  "file": "lines/18_mikob.wav",
-  "sec": 1.44,
-  "take": "takes/18_mikob_np1.wav"
+  "who": "kanamori",
+  "text": "もういい、早く開けろよ！",
+  "file": "lines/18_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "19",
-  "who": "priest",
-  "text": "いいかげんに、しなさい！！",
-  "file": "lines/19_priest.wav",
-  "sec": 1.61,
-  "take": "takes/19_priest_np1.wav"
+  "who": "mikob",
+  "text": "鍵が、かかってます。",
+  "file": "lines/19_mikob.wav",
+  "sec": 0
  },
  {
   "n": "20",
   "who": "kanamori",
-  "text": "ひっ！",
+  "text": "じゃあ、その鍵を出せよ！",
   "file": "lines/20_kanamori.wav",
-  "sec": 0.62,
-  "take": "takes/20_kanamori_np3.wav"
+  "sec": 0
  },
  {
   "n": "21",
   "who": "mikoa",
-  "text": "3日も、待ってたんですよ！",
+  "text": "鍵は、神主しか出せません。",
   "file": "lines/21_mikoa.wav",
-  "sec": 1.39,
-  "take": "takes/21_mikoa_np2.wav"
+  "sec": 0
  },
  {
   "n": "22",
-  "who": "mikob",
-  "text": "ここは、あなたの家じゃありません！",
-  "file": "lines/22_mikob.wav",
-  "sec": 1.93,
-  "take": "takes/22_mikob_np7.wav"
+  "who": "kanamori",
+  "text": "その神主は、どこだよ！",
+  "file": "lines/22_kanamori.wav",
+  "sec": 0
  },
  {
   "n": "23",
-  "who": "priest",
-  "text": "そこに、座りなさい！",
-  "file": "lines/23_priest.wav",
-  "sec": 1.19,
-  "take": "takes/23_priest_np0.wav"
+  "who": "mikob",
+  "text": "出張中です。",
+  "file": "lines/23_mikob.wav",
+  "sec": 0
  },
  {
   "n": "24",
   "who": "kanamori",
-  "text": "す、すいませんでしたぁ！",
+  "text": "いつ、戻るんだよ！",
   "file": "lines/24_kanamori.wav",
-  "sec": 1.23,
-  "take": "takes/24_kanamori_np6.wav"
+  "sec": 0
  },
  {
   "n": "25",
-  "who": "priest",
-  "text": "まだ、終わっていませんよ。",
-  "file": "lines/25_priest.wav",
-  "sec": 1.33,
-  "take": "takes/25_priest_np3.wav"
+  "who": "mikoa",
+  "text": "しばらく、戻りません。",
+  "file": "lines/25_mikoa.wav",
+  "sec": 0
  },
  {
   "n": "26",
   "who": "kanamori",
-  "text": "足が、しびれたぁ…！",
+  "text": "明日から、仕事なんだよ！",
   "file": "lines/26_kanamori.wav",
-  "sec": 1.94,
-  "take": "takes/26_kanamori_np7.wav"
+  "sec": 0
  },
  {
   "n": "27",
+  "who": "mikob",
+  "text": "駅なら、近いですよ？",
+  "file": "lines/27_mikob.wav",
+  "sec": 0
+ },
+ {
+  "n": "28",
   "who": "kanamori",
-  "text": "もう、タダは嫌だ！",
-  "file": "lines/27_kanamori.wav",
-  "sec": 1.73,
-  "take": "takes/27_kanamori_np7.wav"
+  "text": "どうすんだよぉ〜！",
+  "file": "lines/28_kanamori.wav",
+  "sec": 0
  }
 ]

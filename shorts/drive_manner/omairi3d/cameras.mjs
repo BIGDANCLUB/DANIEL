@@ -7,7 +7,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
   const c = set.cast, W = (o) => o.getWorldPosition(new T.Vector3()), n = parseInt(id)
   const front = (q, dist, side, dy, fov, ay = 0, x = {}) => { const p = W(c.head[q]), r = x.yaw ?? c.who[q].rotation.y, a = Math.sin(r), k = Math.cos(r); return lens([p.x + a * dist + k * side, p.y + .06 + dy, p.z + k * dist - a * side], [p.x, p.y + .06 + ay, p.z], fov, { radius: 5, ...x }) }
   switch (name) {
-    case 'pray': return front('K', 1.40 - .10 * u, .80, .12, 44, -.12, { yaw: Math.PI, no: ['P'] })
+    case 'pray': return front('K', 1.50 - .12 * u, -.22, .06, 42, -.12, { yaw: Math.PI, no: ['P'] })
     case 'prayBack': return lens([WOR[0] + 1.3, 1.95, WOR[2] + 3.6 - .3 * u], [WOR[0], 1.75, WOR[2] - 1], 48, { radius: 9 })
     case 'kSpot': return lens([-3.0, 1.55, 19.3 - .3 * u], [-3.0, 1.30, 14.4], 40, { no: ['P'] })
     case 'station': return lens([STN[0] + .15, 1.45, STN[2] + 3.1 - .25 * u], [STN[0], 1.55, STN[2]], 42, { no: n === 27 ? ['A', 'B', 'K'] : ['K', 'P'] })

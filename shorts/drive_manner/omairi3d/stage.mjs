@@ -14,7 +14,7 @@ export async function createSet({ actors = true } = {}) {
     const n = parseInt(s.id), k = s.ct ?? 0, trip = s.name === 'trip', spa = n === 6, open = n <= 5 || n === 7 || n === 8
     st.pose({ mode: spa || trip ? 'Onsen' : open ? 'Open' : 'Closed', ...(open || spa || trip ? {} : { gate: 0 }), props: [] }); van.visible = !spa && !trip; v.apply({ x: 0, z: 0, yaw: 0, distance: 0, turn: [0, 0], steering: 0, brake: false, signal: 'off', phase: s.t }); if (trip) st.onsen.visible = false
     X.get('Offering').visible = X.get('StationSign').visible = !spa && !trip; X.get('Lock').visible = !open && !spa && !trip; X.get('Trip').visible = trip
-    { const w = n === 1 ? 1 - smooth(k, .55, 1.3) : 0, q = .10 * Math.sin(k * 9) * w; X.get('Rope').rotation.z = q; X.get('Bell').rotation.z = 1.4 * q }
+    { const w = n === 1 ? 1 - smooth(k, .55, 1.3) : 0, q = .10 * Math.sin(k * 9) * w; X.get('Rope').rotation.z = q; X.get('Bell').visible = s.name !== 'pray'; X.get('Bell').rotation.z = 1.4 * q }
     birds.forEach(([o, p, r]) => { o.position.copy(p); o.rotation.copy(r); o.visible = !spa && !trip })
     cast?.pose(s); root.updateMatrixWorld(true); return s
   }

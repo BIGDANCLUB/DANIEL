@@ -19,7 +19,7 @@ export async function createActors(root, props, X) {
   const S = kg.scene, sb = (n) => S.getObjectByName(n), ms = mouths(S), sem = kg.userData.vrm.expressionManager, GS = glide(S), rest = [], hip0 = sb('hips').position.clone(); prep(S); root.add(S); S.traverse((o) => { if (o.isBone) rest.push([o, o.quaternion.clone()]) })
   const base = () => { for (const [o, q] of rest) o.quaternion.copy(q); for (const [k, r] of Object.entries(stand)) sb(k).quaternion.fromArray(r.rotation); sb('hips').position.copy(hip0) }
   base(); S.updateMatrixWorld(true); const walk = walker(S, sb, { stride: 1.36 }), { BagA, BagB, Suitcase, Manju, Megaphone, Goza } = props; for (const o of [BagA, BagB, Suitcase, Manju, Megaphone]) S.add(o); P.actor.add(Megaphone)
-  const both = (f) => { f('left', 1); f('right', -1) }, bagT = Suitcase.clone(); P.actor.add(bagT); A.actor.add(X.get('KeyBox'))
+  const both = (f) => { f('left', 1); f('right', -1) }, bagT = Suitcase.clone(); P.actor.add(bagT); const keyBox = X.get('KeyBox'); A.actor.add(keyBox); keyBox.scale.setScalar(.58)
   // 歩き：体が動いたぶんだけ足を動かす。k 秒目に、どこまで進んだか（はじめと終わりはなめらかに加速・減速）
   const trip = (k, t0, D, v) => { const T = D / v + .22, u = min(1, max(0, (k - t0) / T)), r = .22 / T, f = u < r ? u * u / (2 * r) : u > 1 - r ? 1 - r - (1 - u) * (1 - u) / (2 * r) : u - r / 2; return { d: D * f / (1 - r), on: min(1, min(u, 1 - u) / .10), end: t0 + T } }
   function kact(s, n, k) {
@@ -77,7 +77,7 @@ export async function createActors(root, props, X) {
   const FA = [[13, 'stand'], [14, 'spread'], [15, 'hips'], [21, 'stand'], [22, 'stand']], FB = [[14, 'stand'], [16, 'hips'], [17, 'stand'], [28, 'stand']]
   function people(s) {
     const n = parseInt(s.id), k = s.ct ?? 0, t = s.t, m = s.mouth, p = m.priest ?? REST, a = m.mikoa ?? REST, b = m.mikob ?? REST, bl = (o) => blinks(t, 3.5, o), talk = (v) => [.015 + .035 * v.amp * sin(t * 6.5) + .06 * nudge(k) * (v.amp ? 1 : 0), .035 * sin(t * 1.6), .02 * sin(t * 1.3)]
-    for (const q of [P, A, B]) q.actor.visible = false; Megaphone.visible = Goza.visible = bagT.visible = false; const box = X.get('KeyBox'); box.visible = false
+    for (const q of [P, A, B]) q.actor.visible = false; Megaphone.visible = Goza.visible = bagT.visible = false; const box = keyBox; box.visible = false
     const arm = (p, sd, d, pole, dir, th, bend, pt) => reach(p.actor, p.actor, sd, d, pole, dir, th, bend, pt)
     if (n >= 3 && n <= 5) { const h = talk(p); put(P, 'stand', say(p, { happy: .55, relaxed: .3, blink: bl(0) }), [.55, 13.95, n === 5 ? -.85 + 1.1 * smooth(k, .5, 1.7) : -.85], [h[0], h[1] - .15 + (n === 5 ? .3 * smooth(k, .5, 1.7) : 0), h[2]], { hold: true }) }
     if (n === 7) { const h = talk(a), wide = s.name === 'lotEmpty'; put(A, wide ? 'point' : 'stand', say(a, { surprised: .45, sad: .30, blink: bl(.7) }), [1.9, 6.9, wide ? -2.35 : .25], h, { lean: .03 }) }
@@ -89,7 +89,7 @@ export async function createActors(root, props, X) {
       const w = trip(ea, -1.20, 3.1, 2.15), T = smooth(ea, w.end - .30, w.end + .25), h = talk(a), no = n === 25 ? .34 * sin(k * 5.2) * smooth(k, .05, .3) * (1 - smooth(k, 1.1, 1.4)) : 0, bow = n === 28 ? smooth(k, .55, 1.25) : 0; let f = { angry: n <= 16 ? .75 : .35, blink: bl(1) }
       if (n === 21) f = { angry: .15, blink: bl(1) }; if (n === 25 || n === 26) f = { sad: .75, blink: n === 25 ? .25 : bl(1) }; if (n >= 27) f = { sad: .2, happy: n === 28 ? .5 : .2, blink: bl(1) }
       const Fl = n <= 13 ? { key: 'spread', from: 'stand', mix: smooth(ea, w.end - .38, w.end + .12) } : n === 14 ? { key: 'spread' } : flow([[14, 'spread'], [15, 'hips'], [21, 'stand']], n, k)
-      put(A, Fl.key, say(a, f), [AX - 3.1 + w.d, z0, PI / 2 * (1 - T)], [h[0] + .30 * bow, h[1] + no + (n >= 14 && n !== 21 && n !== 25 ? .06 : 0), h[2]], { ...Fl, walk: w, lean: .30 * bow, act: n >= 21 && n <= 22 ? () => { const q = n === 21 ? smooth(k, .1, .6) : 1 - smooth(k, .1, .6), y = .92 + .22 * q; if (n === 22 && q < .02) return; box.visible = true; box.position.set(0, y, .30); box.rotation.set(-.12, 0, 0); for (const [sd, g] of [['left', 1], ['right', -1]]) arm(A, sd, [.135 * g, y + .05, .28], [g, -1, -.3], [-.25 * g, .05, .95], [0, 1, 0], .25) } : null })
+      put(A, Fl.key, say(a, f), [AX - 3.1 + w.d, z0, PI / 2 * (1 - T)], [h[0] + .30 * bow, h[1] + no + (n >= 14 && n !== 21 && n !== 25 ? .06 : 0), h[2]], { ...Fl, walk: w, lean: .30 * bow, act: n >= 21 && n <= 22 ? () => { const q = n === 21 ? smooth(k, .1, .6) : 1 - smooth(k, .1, .6), y = .88 + .20 * q; if (n === 22 && q < .02) return; box.visible = true; box.position.set(0, y, .30); box.rotation.set(-.12, 0, 0); for (const [sd, g] of [['left', 1], ['right', -1]]) arm(A, sd, [.135 * g, y + .05, .28], [g, -1, -.3], [-.25 * g, .05, .95], [0, 1, 0], .25) } : null })
     }
     // 巫女B：14の途中に右から歩いてくる
     if (n >= 13 && eb > -1.65) {
@@ -103,5 +103,5 @@ export async function createActors(root, props, X) {
     }
   }
   const head = { K: sb('head'), P: P.bone('head'), A: A.bone('head'), B: B.bone('head') }, who = { K: S, P: P.actor, A: A.actor, B: B.actor }
-  return { head, who, P, A, B, S, box: X.get('KeyBox'), pose(s) { people(s); kana(s) }, hide(v) { for (const q of v.no ?? []) who[q].visible = false }, light({ q, dir, t }) { for (const { light: L } of [A, B]) if (L) { L.uKeyD.value.copy(dir); L.uTime.value = t; L.uKeyC.value.set(1.62, 1.33 - .06 * q, 1.14 - .16 * q) } } }
+  return { head, who, P, A, B, S, box: keyBox, pose(s) { people(s); kana(s) }, hide(v) { for (const q of v.no ?? []) who[q].visible = false }, light({ q, dir, t }) { for (const { light: L } of [A, B]) if (L) { L.uKeyD.value.copy(dir); L.uTime.value = t; L.uKeyC.value.set(1.62, 1.33 - .06 * q, 1.14 - .16 * q) } } }
 }

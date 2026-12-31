@@ -602,7 +602,7 @@ def title_stack(im, top=16, gap=5):
     lines = (
         ("もしも", 48, 84, SNOW, dict(wide=0.105, shift=(0.02, 0.025)), (16, 6)),
         ("自分への", 42, 112, SNOW, dict(wide=0.105, shift=(0.02, 0.025)), (16, 6)),
-        ("好感度", 36, 198, HOT, dict(k, wide=0.1, rim="#ffffff", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.03, fx=13, shine_up=2), (16, 6)),
+        ("好感度", 36, 198, HOT, dict(k, wide=0.1, rim="#ffffff", face_font="MPLUS1p-ExtraBold-ja.ttf", body=0.003, track=0.03, fx=10, shine_up=1.6), (16, 6)),
         ("が見えたら？", 48, 104, pale, dict(k, wide=0.105, line="#ff1458", glow="#ff2fc4", rim="#ff3fc0", shift=(0.035, 0.045), face_font="MPLUS1p-Black-ja.ttf", body=0.006, fx=4), (30, 16, 8, 5)),
     )
     taken = np.zeros((H, W), bool)

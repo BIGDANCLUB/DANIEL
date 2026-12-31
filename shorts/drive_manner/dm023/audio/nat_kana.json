@@ -75,8 +75,14 @@
   },
   {
    "who": "kanamori",
-   "say": "はいはい、わかったって！",
-   "tone": "めんどくさそうに、聞き流す",
+   "say": "誰にも言わなきゃ、バレねぇな！",
+   "tone": "声をひそめて、悪だくみ。にやにやと",
+   "out": "takes/04_kanamori.wav"
+  },
+  {
+   "who": "kanamori",
+   "say": "よし、こっそり出発だ！",
+   "tone": "小さめの声で、うきうきと",
    "out": "takes/05_kanamori.wav"
   },
   {

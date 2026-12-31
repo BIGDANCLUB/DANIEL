@@ -36,8 +36,8 @@ def lettering():
     draw.rounded_rectangle((1156,307,1610,614),26,red)
     label('無料',457,204,'white',1383)
     draw.rectangle((23,658,1656,958),'#ffde4b')
-    label('1月3日 17時まで',797,194,'#b10d1c')
-    label('そのあとは 立入禁止',1070,155,red)
+    label('参拝の間だけ！',805,218,'#b10d1c')
+    label('1月3日 17時に閉鎖',1070,155,red)
     mat('Notice',diff=image('Notice',im,True),rough=.82,em='666666')
     with node('Sign',(5.2,0,12.55)):
         for x in (-1.62,1.62):

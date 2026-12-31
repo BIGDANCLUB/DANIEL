@@ -13,8 +13,10 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'station': return lens([STN[0] + .15, 1.45, STN[2] + 3.1 - .25 * u], [STN[0], 1.55, STN[2]], 42, { no: n === 27 ? ['A', 'B', 'K'] : ['K', 'P'] })
     case 'kPlan': return front('K', 1.55, -.24, .0, 41 - 4 * u, -.09, { yaw: .05, no: ['P'] })
     case 'planWide': return lens([-1.2, 1.35, 18.2 - .3 * u], [-2.2, 1.18, 15.0], 43, { no: ['P'] })
+    case 'kSneak': return front('K', 1.45, .22, .0, 42 - 4 * u, -.07, { yaw: .05 })
+    case 'sneak': return lens([-1.05, 1.62, 20.6 - .3 * u], [-.95, 1.05, 14.0], 41)
     case 'talk3': return lens([-1.05, 1.68, 20.6 - .3 * u], [-1.05, 1.12, 14.6], 49)
-    case 'kLeave': { const p = c.S.position; return lens([p.x + 2.7, 1.45, p.z + 2.0], [p.x - .1, 1.08, p.z - .2], 43) }
+    case 'kLeave': { const p = c.S.position; return lens([p.x + 2.5, 1.45, p.z + 1.9], [p.x - .05, 1.10, p.z - .2], 42) }
     case 'lock': return lens([.10, 1.02 - .02 * u, 12.05 - .16 * u], [0, .86, 11.05], 38, { radius: 3, no: ['K', 'A', 'B'] })
     case 'two': return lens([.3, 1.62, 16.6 - .2 * u], [.28, 1.18, 12.1], 42, { no: ['K'] })
     case 'back2': return lens([1.5, 1.78, 17.6 - .3 * u], [.25, 1.18, 13.0], 42)

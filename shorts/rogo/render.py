@@ -21,7 +21,7 @@ SANS_B = FONTDIR + "NotoSansCJK-Bold.ttc"
 SANS_BL = FONTDIR + "NotoSansCJK-Black.ttc"
 SANS_M = FONTDIR + "NotoSansCJK-Medium.ttc"
 W, H = 1920, 1080
-VERSION = "v2"
+VERSION = "v3"
 CFG_FACE_BOX = {}   # main() で config の face_box を入れる（cut_hash 用）
 
 _fonts = {}
@@ -184,9 +184,25 @@ def strip_commas(cols):
     return [c for c in out if c]
 
 
-def narr_box(text, fs=42):
+PACK = [9]          # 1列にまとめる字数の目安（置き場所が無いときに変えて試す）
+NARR_FS, BUB_FS = 54, 54   # 字幕・吹き出しの文字の大きさ（ユーザー指示：年配の方が読める大きさに。42/40 から上げた）
+
+
+def pack(cols, maxc):
+    """短い列がならぶときは、言葉の区切りを保ったまま、となりの列とまとめる（文の終わり「。」ではまとめない）。"""
+    out = []
+    for c in cols:
+        if out and out[-1][-1:] not in "、。？！」" and len(tokens(out[-1] + c)) <= maxc:
+            out[-1] += c
+        else:
+            out.append(c)
+    return out
+
+
+def narr_box(text, fs=None):
     """ナレーションの白い四角い枠（縦書き）。"""
-    cols = strip_commas(wrap(text, 12))
+    fs = fs or NARR_FS
+    cols = strip_commas(pack(wrap(text, 12), PACK[0]))
     lp = fs * 1.32
     pad = int(fs * 0.38)
     th = max(col_height(c, fs) for c in cols)
@@ -203,22 +219,49 @@ def narr_box(text, fs=42):
     return img
 
 
-def bubble(text, fs=40):
-    """吹き出し（白い楕円、縦書き）。"""
-    cols = text.split("/")
-    cols = strip_commas([c for part in cols for c in wrap(part, 10)])
+BUB_N = 3.0      # 吹き出しの丸み（2＝だ円。大きいほど四角に近く、角の文字がはみ出しにくい）
+
+
+def bubble(text, fs=None):
+    """吹き出し（白い丸みのある形、縦書き）。全部の列の四すみが、線の内側に余白つきで入る大きさにする。"""
+    fs = fs or BUB_FS
+    cols = strip_commas(pack([c for part in text.split("/") for c in wrap(part, 12)], PACK[0]))
     lp = fs * 1.3
-    th = max(col_height(c, fs) for c in cols)
+    hs = [col_height(c, fs) for c in cols]
+    th = max(hs)
     tw = lp * (len(cols) - 1) + fs
-    ew = int(tw * 1.0 + fs * 2.0)
-    eh = int(th * 1.12 + fs * 2.2)
-    ew = max(ew, int(fs * 2.6))
+    m = fs * 0.22                                   # 文字と線のあいだの余白
+    pts = []                                        # 列ごとの四すみ（中心から）
+    for i, h in enumerate(hs):
+        cx = tw / 2 - fs / 2 - i * lp
+        for sx in (-1, 1):
+            pts += [(abs(cx + sx * fs * 0.54) + m, th / 2 + m), (abs(cx + sx * fs * 0.54) + m, abs(h - th / 2) + m)]
+    # 四すみが全部入る形のうち、いちばん面積の小さい、横と縦の組をさがす
+    best = None
+    a_min = max(max(x for x, _ in pts) * 1.02, fs * 1.1)
+    for j in range(60):
+        aa = a_min * (1 + j * 0.012)
+        bb = max(y / (1 - (x / aa) ** BUB_N) ** (1 / BUB_N) for x, y in pts)
+        if best is None or aa * bb < best[0]:
+            best = (aa * bb, aa, bb)
+    _, a, b = best
+    ew, eh = int(a * 2) + 1, int(b * 2) + 1
     img = Image.new("RGBA", (ew + 8, eh + 8), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.ellipse([4, 4, ew + 3, eh + 3], fill=(255, 255, 255, 250), outline=(25, 25, 25, 255), width=3)
+    ss = 3                                          # 線をなめらかに
+    big = Image.new("RGBA", (img.width * ss, img.height * ss), (255, 255, 255, 0))
+    poly = []
+    for j in range(240):
+        t = 2 * math.pi * j / 240
+        ct, st = math.cos(t), math.sin(t)
+        poly.append(((4 + a + a * math.copysign(abs(ct) ** (2 / BUB_N), ct)) * ss,
+                     (4 + b + b * math.copysign(abs(st) ** (2 / BUB_N), st)) * ss))
+    bd = ImageDraw.Draw(big)
+    bd.polygon(poly, fill=(255, 255, 255, 250))
+    bd.line(poly + poly[:2], fill=(25, 25, 25, 255), width=3 * ss, joint="curve")
+    img.alpha_composite(big.resize(img.size, Image.LANCZOS))
     f = font(SERIF, fs)
-    x = 4 + ew / 2 + tw / 2 - fs / 2
-    y0 = 4 + (eh - th) / 2
+    x = 4 + a + tw / 2 - fs / 2
+    y0 = 4 + b - th / 2
     for c in cols:
         draw_col(img, x, y0, c, fs, f)
         x -= lp
@@ -268,12 +311,18 @@ def slide_image(ep, data, step):
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([L + 6, T + 8, R + 6, B + 8], 22, fill=(0, 0, 0, 70))
     base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+
+    def fit(text, path, size, maxw):
+        """入る幅まで、文字を少しずつ小さくする。"""
+        while size > 20 and d.textlength(text, font=font(path, size)) > maxw:
+            size -= 1
+        return font(path, size)
     d.rounded_rectangle([L, T, R, B], 22, fill=(255, 255, 255, 255), outline=(40, 40, 40, 255), width=2)
     d.rounded_rectangle([L, T, R, T + 104], 22, fill=(24, 24, 24, 255))
     d.rectangle([L, T + 60, R, T + 104], fill=(24, 24, 24, 255))
-    d.text((L + 52, T + 52), data["title"], font=font(SANS_BL, 54), fill=(255, 255, 255), anchor="lm")
+    d.text((L + 52, T + 52), data["title"], font=fit(data["title"], SANS_BL, 60, 1100), fill=(255, 255, 255), anchor="lm")
     if data.get("note"):
-        d.text((R - 40, T + 52), data["note"], font=font(SANS_B, 26), fill=(225, 225, 225), anchor="rm")
+        d.text((R - 40, T + 52), data["note"], font=fit(data["note"], SANS_B, 34, 560), fill=(225, 225, 225), anchor="rm")
 
     def marked(x, y, text, mark, f, anchor="lm"):
         if mark and mark in text:
@@ -284,41 +333,45 @@ def slide_image(ep, data, step):
         d.text((x, y), text, font=f, fill=(25, 25, 25), anchor=anchor)
 
     if "rows" in data:
-        y = T + 140
-        big = data.get("big")  # 採点スライドを大きな文字で（旅ベスト10）
-        rh, gap = (118, 18) if big else (64, 12)
+        n = len(data["rows"])
+        y0, tot, gap = T + 122, 226, 12
+        rh = min(118, int((B - 16 - y0 - tot - 10) / n - gap))       # 行の数に合わせて、必ず枠の中に収める
+        y = y0
         for i, r in enumerate(data["rows"]):
             if i + 1 > step:
                 break
-            d.rounded_rectangle([L + 90, y, R - 90, y + rh], 10, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
-            marked(L + 125, y + rh / 2, r["label"], r.get("mark"), font(SANS_B, 58 if big else 32))
-            d.text((R - 125, y + rh / 2), r["value"], font=font(SANS_BL, 80 if big else 44), fill=(25, 25, 25), anchor="rm")
+            d.rounded_rectangle([L + 50, y, R - 50, y + rh], 10, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
+            fv = font(SANS_BL, min(80, int(rh * 0.72)))
+            wv = d.textlength(r["value"], font=fv)
+            marked(L + 80, y + rh / 2, r["label"], r.get("mark"), fit(r["label"], SANS_B, min(62, int(rh * 0.56)), R - L - 190 - wv))
+            d.text((R - 80, y + rh / 2), r["value"], font=fv, fill=(25, 25, 25), anchor="rm")
             y += rh + gap
-        if step > len(data["rows"]):
+        if step > n:
             t = data["total"]
-            y = max(y, T + 140 + (rh + gap) * len(data["rows"])) + 8
-            th = 236 if big else 178
-            d.rounded_rectangle([L + 60, y, R - 60, y + th], 14, fill=(255, 255, 255), outline=(25, 25, 25), width=4)
-            f1, f2, f3 = (font(SANS_B, 60), font(SANS_BL, 140), font(SANS_B, 50)) if big else (font(SANS_B, 40), font(SANS_BL, 96), font(SANS_B, 36))
+            y = y0 + (rh + gap) * n + 4
+            d.rounded_rectangle([L + 40, y, R - 40, y + tot], 14, fill=(255, 255, 255), outline=(25, 25, 25), width=4)
+            f1, f2, f3 = font(SANS_B, 62), font(SANS_BL, 134), font(SANS_B, 54)
             w1, w2, w3 = d.textlength(t["main"], font=f1), d.textlength(t["big"], font=f2), d.textlength(t["after"], font=f3)
             x = W / 2 - (w1 + w2 + w3 + 30) / 2
-            cy = y + (92 if big else 66)
-            d.text((x, cy), t["main"], font=f1, fill=(25, 25, 25), anchor="ls" if False else "lm")
+            cy = y + 84
+            d.text((x, cy), t["main"], font=f1, fill=(25, 25, 25), anchor="lm")
             d.text((x + w1 + 12, cy), t["big"], font=f2, fill=(200, 40, 30), anchor="lm")
             d.text((x + w1 + w2 + 30, cy), t["after"], font=f3, fill=(25, 25, 25), anchor="lm")
-            d.text((W / 2, y + (200 if big else 148)), t["sub"], font=font(SANS_B, 36 if big else 30), fill=(40, 40, 40), anchor="mm")
+            d.text((W / 2, y + 188), t["sub"], font=fit(t["sub"], SANS_B, 46, R - L - 130), fill=(40, 40, 40), anchor="mm")
     else:
-        y = T + 150
-        ih, gap = 118, 20
+        n = len(data["items"])
+        y, gap = T + 118, 12
+        ih = min(176, int((B - 14 - y) / n - gap))
         for i, it in enumerate(data["items"]):
             if i + 1 > step:
                 break
-            d.rounded_rectangle([L + 70, y, R - 70, y + ih], 12, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
-            cx, cy = L + 130, y + ih / 2
-            d.ellipse([cx - 30, cy - 30, cx + 30, cy + 30], fill=(20, 20, 20))
-            d.text((cx, cy), str(i + 1), font=font(SANS_BL, 38), fill=(255, 255, 255), anchor="mm")
-            marked(cx + 62, y + 42, it["head"], it.get("mark"), font(SANS_BL, 38))
-            d.text((cx + 64, y + 88), it["sub"], font=font(SANS_B, 26), fill=(90, 90, 90), anchor="lm")
+            d.rounded_rectangle([L + 36, y, R - 36, y + ih], 12, fill=(255, 255, 255), outline=(30, 30, 30), width=2)
+            cx, cy = L + 96, y + ih / 2
+            d.ellipse([cx - 40, cy - 40, cx + 40, cy + 40], fill=(20, 20, 20))
+            d.text((cx, cy), str(i + 1), font=font(SANS_BL, 52), fill=(255, 255, 255), anchor="mm")
+            mw = R - 36 - 24 - (cx + 62)
+            marked(cx + 62, y + ih * 0.32, it["head"], it.get("mark"), fit(it["head"], SANS_BL, 60, mw))
+            d.text((cx + 64, y + ih * 0.75), it["sub"], font=fit(it["sub"], SANS_B, 48, mw), fill=(60, 60, 60), anchor="lm")
             y += ih + gap
     return base.convert("RGB")
 
@@ -388,8 +441,79 @@ def narr_xs(c, pos, fb=1.0):
     return out
 
 
+def conflicts(els, c, pos):
+    """枠どうし・顔・画面の外との、目につく重なりの面積。"""
+    bx = [(x, y, x + im.width, y + im.height) for _, im, x, y in els]
+    fc = []
+    for v in pos.get(c.get("img"), {}).values():
+        k = v[2] if len(v) > 2 else 1.0
+        fc.append((v[0] * W - 80 * k, v[1] * H - 95 * k, v[0] * W + 80 * k, v[1] * H + 95 * k))
+
+    def ov(a, b):
+        return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    n = 0
+    for i, b in enumerate(bx):
+        n += sum(ov(b, q) for q in bx[:i]) + sum(ov(b, f) for f in fc)
+        if b[0] < 0 or b[1] < 0 or b[2] > W or b[3] > H:
+            n += 99999
+    return n
+
+
+PAGE_MAX = 4        # 1度に出しておく枠の数の上限
+
+
 def layout(c, pos, fb=1.0):
-    """cut の中の字幕・吹き出しの置き場所を決める。[(t, img, x, y)]"""
+    """[(出る時刻, img, x, y, 消える時刻)]。文字を大きくした分、枠が入りきらなくなったら、
+    前の枠を消して、新しいページとして置き直す（重ねない・顔を隠さない）。"""
+    items = [it for it in c["items"] if "text" in it and "who" in it]
+    pages, cur = [], []
+    for it in items:
+        if cur:
+            tr = cur + [it]
+            if len(tr) > PAGE_MAX or conflicts(place(dict(c, items=tr), pos, fb), c, pos) > 2500:
+                pages.append(cur)
+                cur = [it]
+                continue
+        cur = cur + [it]
+    if cur:
+        pages.append(cur)
+    out = []
+    for i, pg in enumerate(pages):
+        end = pages[i + 1][0]["t"] if i + 1 < len(pages) else 1e9
+        out += [(*e, end) for e in place_best(dict(c, items=pg), pos, fb)]
+    return out
+
+
+def place_best(c, pos, fb):
+    """ふつうに置いて重なるときは、列の長さ・枠の上下・文字の大きさ（54→48 まで）を変えて、重ならない置き方をさがす。"""
+    global NARR_FS, BUB_FS
+    keep = (NARR_FS, BUB_FS, PACK[0])
+    best = None
+    try:
+        for fs in (keep[0], 51, 48):
+            for pk in (9, 12, 7, 5):
+                NARR_FS = BUB_FS = fs
+                PACK[0] = pk
+                els = place(c, pos, fb)
+                for low in (False, True):
+                    e2 = els
+                    if low:                                   # 語り枠を下の段へ
+                        ns = [it["t"] for it in c["items"] if it["who"] == "N"]
+                        if not ns:
+                            continue
+                        e2 = [(t, im, x, H - im.height - 30 if t in ns else y) for t, im, x, y in els]
+                    k = conflicts(e2, c, pos)
+                    if k <= 1500:
+                        return e2
+                    if best is None or k < best[0]:
+                        best = (k, e2)
+    finally:
+        NARR_FS, BUB_FS, PACK[0] = keep
+    return best[1]
+
+
+def place(c, pos, fb=1.0):
+    """1ページ分の字幕・吹き出しの置き場所を決める。[(t, img, x, y)]"""
     els, boxes = [], []
     xr = W - 26
     hpos = pos.get(c.get("img"), {})
@@ -608,8 +732,8 @@ class CutRenderer:
 
     def frame(self, t):
         im = self.base(t)
-        for (t0, e, x, y) in self.els:
-            if t < t0 - 0.02:
+        for (t0, e, x, y, t1) in self.els:
+            if t < t0 - 0.02 or t >= t1 - 0.02:
                 continue
             a = min(1.0, (t - t0 + 0.02) / 0.18)
             if a < 1:

@@ -38,17 +38,29 @@ def parse(ep):
             sys.exit("読めない行: " + s)
         who, body = m.group(1).strip(), m.group(2)
         tone = None
-        mt = re.search(r"\{([^{}]*)\}\s*$", body)        # 行末の {…} は読み方の指示（Gemini 用）
+        mt = re.search(r"\{([^{}]*)\}", body)             # {…} は読み方の指示（Gemini 用）。行のどこに書いても字幕には出さない
         if mt:
-            tone, body = mt.group(1).strip(), body[:mt.start()].rstrip()
+            tone, body = mt.group(1).strip(), (body[:mt.start()].rstrip() + " " + body[mt.end():].strip()).strip()
+        if "{" in body or "}" in body:
+            sys.exit("読み方の指示 {…} の書き方がおかしい行: " + s)
         text, _, say = body.partition("|")
         text = text.strip()
         say = say.strip() or text.replace("/", "")
+        say = yomi(say)
         it = {"who": who, "text": text, "say": say}
         if tone:
             it["tone"] = tone
         cuts[-1]["items"].append(it)
     return cuts
+
+
+YOMI = []           # main() で config の "yomi"（[[正規表現, 読み], …]）を入れる。まちがえて読まれやすい語を、声に出す文だけ直す
+
+
+def yomi(say):
+    for a, b in YOMI:
+        say = re.sub(a, b, say)
+    return say
 
 
 def expand_slides(ep, cuts, cfg=None):
@@ -59,12 +71,12 @@ def expand_slides(ep, cuts, cfg=None):
             continue
         d = sl[c["slide"]]
         c["data"] = d
-        items = [{"who": "N", "say": d["intro"]["say"], "step": 0}]
+        items = [{"who": "N", "say": yomi(d["intro"]["say"]), "step": 0}]
         rows = d.get("rows") or d.get("items")
         for i, r in enumerate(rows):
-            items.append({"who": "N", "say": r["say"], "step": i + 1})
+            items.append({"who": "N", "say": yomi(r["say"]), "step": i + 1})
         if "total" in d:
-            items.append({"who": "N", "say": d["total"]["say"], "step": len(rows) + 1})
+            items.append({"who": "N", "say": yomi(d["total"]["say"]), "step": len(rows) + 1})
         items.append({"pause": cfg.get("slide_pause", 1.2) if cfg else 1.2})
         c["items"] = items
     return cuts
@@ -93,6 +105,7 @@ def dur(path):
 
 def build(ep, upto=None):
     cfg = json.load(open(os.path.join(ep, "config.json"), encoding="utf-8"))
+    YOMI[:] = cfg.get("yomi", [])
     cuts = expand_slides(ep, parse(ep), cfg)
     gem = cfg.get("engine") == "gemini"
     vdir = os.path.join(ep, "voice_gemini" if gem else "voice")

@@ -34,10 +34,10 @@
  {
   "n": "05",
   "who": "kanamori",
-  "text": "タダで停め放題、最高！",
+  "text": "タダって、最高だな！",
   "file": "lines/05_kanamori.wav",
-  "sec": 2.33,
-  "take": "takes/05_kanamori_np0.wav"
+  "sec": 2.08,
+  "take": "takes/05_kanamori_np5.wav"
  },
  {
   "n": "06",
@@ -106,10 +106,10 @@
  {
   "n": "14",
   "who": "mikob",
-  "text": "ここは、ふだん誰も入れない場所です！",
+  "text": "ここは、ふだん立入禁止です！",
   "file": "lines/14_mikob.wav",
-  "sec": 1.94,
-  "take": "takes/14_mikob_np2.wav"
+  "sec": 1.7,
+  "take": "takes/14_mikob_np6.wav"
  },
  {
   "n": "15",
@@ -170,10 +170,10 @@
  {
   "n": "22",
   "who": "mikob",
-  "text": "ここは、タダの車庫じゃありません！",
+  "text": "ここは、あなたの家じゃありません！",
   "file": "lines/22_mikob.wav",
-  "sec": 2.03,
-  "take": "takes/22_mikob_nf3.wav"
+  "sec": 1.93,
+  "take": "takes/22_mikob_np7.wav"
  },
  {
   "n": "23",
@@ -204,8 +204,8 @@
   "who": "kanamori",
   "text": "足が、しびれたぁ…！",
   "file": "lines/26_kanamori.wav",
-  "sec": 1.76,
-  "take": "takes/26_kanamori_np1.wav"
+  "sec": 1.94,
+  "take": "takes/26_kanamori_np7.wav"
  },
  {
   "n": "27",

@@ -1,0 +1,25 @@
+{
+  "image": "THUMB_B.png",
+  "center": [
+    0.45,
+    0.5
+  ],
+  "zoom": 1.0,
+  "top": "[御朱印]めぐりのからくり",
+  "bottom": "1日5社のはずが、2泊3日…",
+  "bubbles": [
+    {
+      "text": "受付が/終わってる…",
+      "xy": [
+        0.85,
+        0.475
+      ],
+      "size": 42
+    }
+  ],
+  "labels": [],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-011_thumb_B.png"
+}

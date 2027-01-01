@@ -1,0 +1,25 @@
+{
+  "image": "THUMB_A.png",
+  "center": [
+    0.58,
+    0.52
+  ],
+  "zoom": 1.25,
+  "top": "[御朱印集め]の旅に出た夫婦",
+  "bottom": "1回500円のはずが、60万円…",
+  "bubbles": [
+    {
+      "text": "半分も/いかん…",
+      "xy": [
+        0.16,
+        0.44
+      ],
+      "size": 48
+    }
+  ],
+  "labels": [],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-011_thumb_A.png"
+}

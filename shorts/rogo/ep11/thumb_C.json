@@ -1,0 +1,25 @@
+{
+  "image": "THUMB_C.png",
+  "center": [
+    0.5,
+    0.5
+  ],
+  "zoom": 1.15,
+  "top": "67歳、[御朱印]で日本を回った男",
+  "bottom": "100社のはずが、まだ42社…",
+  "bubbles": [
+    {
+      "text": "ひざが/もう…",
+      "xy": [
+        0.14,
+        0.42
+      ],
+      "size": 48
+    }
+  ],
+  "labels": [],
+  "shock": [],
+  "band": 0.2,
+  "bottom_size": 140,
+  "out": "ROGO-011_thumb_C.png"
+}

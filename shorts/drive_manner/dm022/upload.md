@@ -1,4 +1,4 @@
-# DM-022 投稿用（試し書き中）
+# DM-022 投稿用（本番 50.7秒：shorts/release/drive_manner/DM-022.mp4）
 
 ## タイトル
 ```

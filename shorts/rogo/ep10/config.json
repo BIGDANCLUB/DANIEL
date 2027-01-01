@@ -110,5 +110,8 @@
       "行きの寝台",
       "いきの寝台"
     ]
+  ],
+  "strict_side": [
+    "D02b_platform_people"
   ]
 }

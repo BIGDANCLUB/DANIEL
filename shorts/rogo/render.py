@@ -382,6 +382,8 @@ def load(ep):
     cfg = json.load(open(os.path.join(ep, "config.json"), encoding="utf-8"))
     pos = json.load(open(os.path.join(ep, "images.json"), encoding="utf-8"))
     FACES.clear()
+    STRICT_SIDE.clear()
+    STRICT_SIDE.update(cfg.get("strict_side", []))
     fp = os.path.join(ep, "faces.json")
     if os.path.exists(fp):
         FACES.update({k: v for k, v in json.load(open(fp)).items() if v is not None})
@@ -442,6 +444,7 @@ def narr_xs(c, pos, fb=1.0):
     return out
 
 
+STRICT_SIDE = set()  # config の strict_side：2人が近くて、だれのセリフかわかりにくい絵の ID
 FACES = {}          # load() で ep/faces.json（find_faces.py が作る。名前の無い人の顔も入る）を読む
 
 
@@ -462,15 +465,26 @@ def wrong_side(im, x, y, c, pos, b=None):
     """吹き出しが、話していない人の顔のほうに近いか。"""
     who = im.info.get("who")
     P = pos.get(c.get("img"), {})
-    if not who or who not in P or len(P) < 2:
+    if not who or who not in P:
+        return False
+    # ほかの人の顔：名前のある人と、faces.json の顔（話す人にいちばん近い顔は本人とみなす）
+    others = [v for k, v in P.items() if k != who]
+    L = [((a + d) / 2, (b2 + e) / 2) for a, b2, d, e in FACES.get(c.get("img")) or []]
+    if L:
+        me0 = min(L, key=lambda q: math.hypot(q[0] - P[who][0], q[1] - P[who][1]))
+        others += [q for q in L if q is not me0]
+    if not others:
         return False
 
     def dist(v):                                              # 吹き出しの四角から顔の中心までの近さ
         fx, fy = v[0] * W, v[1] * H
         x0, y0, x1, y1 = b or (x, y, x + im.width, y + im.height)
         return math.hypot(max(x0 - fx, 0, fx - x1), max(y0 - fy, 0, fy - y1))
-    me = dist(P[who])
-    return any(dist(v) < me * 0.95 for k, v in P.items() if k != who)
+    def mid(v):                                               # 吹き出しの中心から顔までの距離
+        x0, y0, x1, y1 = b or (x, y, x + im.width, y + im.height)
+        return math.hypot((x0 + x1) / 2 - v[0] * W, (y0 + y1) / 2 - v[1] * H)
+    me, mm = dist(P[who]), mid(P[who])
+    return any(dist(v) < me * 0.95 or mid(v) < mm * (1.15 if c.get("img") in STRICT_SIDE else 0.8) for v in others)
 
 
 def conflicts(els, c, pos):
@@ -517,7 +531,7 @@ def layout(c, pos, fb=1.0):
     for it in items:
         if cur:
             tr = cur + [it]
-            if len(tr) > PAGE_MAX or conflicts(place(dict(c, items=tr), pos, fb), c, pos) > 2500:
+            if len(tr) > (1 if str(c.get("img")).startswith("MAP") else PAGE_MAX) or conflicts(place(dict(c, items=tr), pos, fb), c, pos) > 2500:
                 pages.append(cur)
                 cur = [it]
                 continue

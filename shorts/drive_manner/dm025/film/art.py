@@ -93,7 +93,7 @@ def bake():
         txt = note["caption"]
         if "／" in txt:            # 罪の名前と、刑の2段
             u, v = txt.split("／"); p = Image.new("RGBA", (1000, 214)); d = ImageDraw.Draw(p)
-            d.rounded_rectangle((0, 0, 999, 213), 22, fill="#121620ef", outline="#ff4b4b", width=6); center(d, 500, 62, u, 82, "#ff6a5c"); center(d, 500, 158, v.replace(" ", ""), 42, WHITE)
+            d.rounded_rectangle((0, 0, 999, 213), 22, fill="#121620ef", outline="#ff4b4b", width=6); center(d, 500, 62, u, 82, "#ff6a5c"); center(d, 500, 156, v.replace(" ", ""), 64, WHITE)
             p.resize((SAFE["wide"], round(p.height * SAFE["wide"] / p.width)), Image.Resampling.LANCZOS).save(ART / (note["art"] + ".png")); continue
         w = min(1040, len(txt) * 74 + 90)
         p = Image.new("RGBA", (w, 116))

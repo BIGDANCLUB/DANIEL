@@ -7,7 +7,7 @@ import { lamps } from '../merge3d/lights.mjs'
 import { applyCarLook } from '../cars_v2/paint.mjs'
 import { loadCar } from '../cars_v2/load.mjs'
 import { smooth } from '../cpp_avatar/glide.mjs'
-const { PI, sin, cos, min, max, floor } = Math, load = async (p) => finish((await new GLTFLoader().loadAsync(new URL(p, import.meta.url).href)).scene)
+const { PI, sin, cos, min, max, floor, abs } = Math, load = async (p) => finish((await new GLTFLoader().loadAsync(new URL(p, import.meta.url).href)).scene)
 export const KX = -.495, KZ = -1.38, MX = -8.183, PARK = [4.5, 10.4], KS = [2.35, 11.9], CS = [2.25, 9.75], SEAT = [5.80, .722, 19.51], CLERK = [3.35, .122, 15.55]
 // 90度の曲がり。ハンドルをじわっと切って、じわっと戻す。E＝曲がり始めから曲がり終わりまでの前方向の長さ。{ f: 前, l: 横, a: 向き }
 const TAB = (() => { const N = 240, R = .28, H = [], rate = (u) => min(1, u / R, (1 - u) / R), A = (1 - R); let a = 0, f = 0, l = 0; for (let i = 0; i <= N; i++) { H.push([f, l, a]); const u = (i + .5) / N, d = rate(u) / A * (PI / 2) / N; a += d / 2; f += cos(a) / N; l += sin(a) / N; a += d / 2 } const E = f; return { N, k: 1 / E, H: H.map(([f, l, a]) => [f / E, l / E, a]) } })()
@@ -60,7 +60,7 @@ export async function createSet({ actors = true, sun } = {}) {
     let x = minaQ || n === 11 ? MX - 2.05 - 1.5 : KX - 2.5 - 1.6; if (n < 17 || n === 21 || n === 25) for (let i = 0; i < count; i++) { const o = ORDER[i], l = LEN(o), g = o === 'bus' ? bus : o; if (g) { put(g, x - l / 2, -1.5 + .06 * sin(i * 2.1)); brake(g, true) } x -= l + 1.45 }
     if (n >= 17 && n !== 21 && n !== 25) { let q = -6; for (let i = 0; i < 6; i++) { const o = more[i]; put(o, q + ((t * 3.2) % 7), -1.5); q -= 7 } }
     // ---- 対向車：とぎれない
-    const rate = 8.6, gap = 11.5, span = gap * flow.length; if (n < 16 || n >= 17) flow.forEach((o, i) => { const p = 52 - ((rate * t + i * gap) % span); o.position.set(p, 0, 1.5); o.rotation.y = -PI / 2; o.visible = !(n === 15 && p > -8 && p < 26) && !(nm === 'shop' && p > -5 && p < 10) })
+    const rate = 8.6, gap = 11.5, span = gap * flow.length; if (n < 16 || n >= 17) flow.forEach((o, i) => { const p = 52 - ((rate * t + i * gap) % span); o.position.set(p, 0, 1.5); o.rotation.y = -PI / 2; o.visible = !(n === 15 && p > -8 && p < 26) && !(nm === 'shop' && p > -5 && p < 10) && !(n === 10 && abs(p - (7 - 7.5 * k)) < 7) && !(nm === 'mTurn' && p > -16 && p < -4) })
     if (n === 10) { put(rider, 7 - 7.5 * k, 1.5, -PI / 2) }
     if (n === 15) { const d = -3.5 + 11.5 * smooth(k, -.5, 2.3), b = bend(d, 4.3), x = 8.8 - b.f, z = 1.5 + b.l, y = -PI / 2 + b.a; put(mina, x + 1.217 * sin(y), z + 1.217 * cos(y), y); root.updateMatrixWorld(true); if (d < 6) signal(mina, 1, t) } else if (n > 15) put(mina, 11.05, 10.6, -PI / 2)
     if (n >= 17) { put(patrol, 4.5, 3.6 - 3.4 * (1 - smooth(s.since(17), 0, 1.3)) + .6, 0) }

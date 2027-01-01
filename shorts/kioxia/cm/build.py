@@ -42,23 +42,25 @@ def tts(text, speed):
     w = wave.open(io.BytesIO(post("/synthesis?speaker=%d" % SPK, json.dumps(q).encode())))
     return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 import urllib.parse
-REF = {"l1": 0.80, "l2": 2.20, "l3": 4.30, "l4": 8.60, "l5": 12.30, "l6": 16.90, "l7": 17.80, "l8": 19.85, "l9": 22.45, "l10": 24.45, "l11": 26.05, "end": 28.0}
+# Astra が参考元を測った値：各句の始まり（秒）と、こちらの台本での目標の長さ（1秒に約10モーラ＋句の中の間）
+REF = {"l1": 0.95, "l2": 2.40, "l3": 4.20, "l4": 8.70, "l5": 12.25, "l6": 16.90, "l7": 18.25, "l8": 20.20, "l9": 23.10, "l10": 25.05, "l11": 26.40, "end": 27.9}
+TARGET = {"l1": 1.05, "l2": 2.0, "l3": 6.0, "l4": 3.9, "l5": 4.0, "l6": 0.5, "l7": 1.3, "l8": 1.8, "l9": 1.25, "l10": 1.1, "l11": 1.5}
+GAP = {"l1": 0.40, "l2": 0.60, "l3": 0.45, "l4": 0.50, "l5": 1.55, "l6": 0.85, "l7": 0.85, "l8": 1.20, "l9": 0.70, "l10": 0.40}   # 句のあとの間（参考元）
 def voices():
-    """Gemini の声（voice_g/）。参考元の各句の始まりに置く。入りきらない行は少し速め（上限1.25倍）、残りは後ろへずらす。"""
-    ks = [k for _, _, _, k in LINES]; out, shift = {}, 0.0
+    """Gemini の声（voice_g/）。長さを目標に寄せ（0.9〜1.3倍）、参考元の始まりに置く。台本が長い分は後ろへずらし、句のあとの間は参考元と同じにする。"""
+    ks = [k for _, _, _, k in LINES]; out, shift, prev_end = {}, 0.0, 0.0
     for n, k in enumerate(ks):
         f = os.path.join(HERE, "voice_g", k + ".wav")
-        nxt = REF[ks[n + 1]] if n + 1 < len(ks) else REF["end"] + 0.6
-        allowed = nxt - REF[k] - 0.08
         d0 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
-        tempo = 1.0 if k == "l4" else min(1.25, max(1.0, d0 / allowed))
+        tempo = min(1.3, max(0.9, d0 / TARGET[k]))
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-af", f"atempo={tempo:.3f}", "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout
         x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
         x = x / max(1e-6, np.sqrt((x ** 2).mean())) * 0.11            # 行ごとの大きさをそろえる
-        d = len(x) / SR; st = REF[k] + shift
+        d = len(x) / SR
+        st = REF[k] + shift
+        if n: st = max(st, prev_end + GAP[ks[n - 1]])                 # 前の句のあとの間を守る
+        shift = st - REF[k]; prev_end = st + d
         out[k] = (st, d, x)
-        if d > allowed: shift += d - allowed
-        if k == "l5": shift += max(0, 1.1 - (allowed - d if d < allowed else 0))
     return out, shift
 
 # ---- 音楽（自作・120BPM のシンセ）----

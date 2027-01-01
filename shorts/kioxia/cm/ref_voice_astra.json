@@ -1,0 +1,1765 @@
+{
+  "source": {
+    "file": "ref.mp4",
+    "duration_video_s": 30.116667,
+    "duration_audio_s": 30.116009,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "codec": "AAC LC",
+    "grid_s": 0.05,
+    "direct_listening": false
+  },
+  "method": {
+    "time": "動画先頭を0秒。半開区間。timeline と frame_50ms は30.10秒まで。以降は発話なし。nullは未測定または該当なし。",
+    "speech": "かなは提示文に対する仮定。speechは無声子音、語中の閉鎖を含む発話。0.20秒以上の明確な切れ目を別区間にした。",
+    "energy": "50 ms Hann窓、10 ms刻み、FFT 8820点。M=(L+R)/2、S=(L−R)/2。Mの振幅に平滑化パワー比 Pm/(Pm+15Ps) を掛けた。100–4000 Hzと4000–12000 Hz、倍音列とスペクトログラムを照合して手動で区切った。",
+    "pitch": "75–280 Hzの調波候補と自己相関を照合。弱い終端と倍音誤認を目視点検し、3フレーム以上の連続候補を採用。F0統計は10 ms系列で計算。語尾の比較窓は句ごとに選択。",
+    "background": "0.75–28.35秒内で発話から前後80 msを除いた非発話部でMとSのパワー比を測定。発話時のSから背景を推定。altは非発話時と背景が同じと仮定。",
+    "measurement": "直接試聴なし。時刻は0.05秒単位の推定で誤差保証なし。各周波数帯は下端を含み上端を含まない。"
+  },
+  "summary": {
+    "total_morae": 177,
+    "phrase_duration_sum_s": 19.45,
+    "speech_s": 17.5,
+    "internal_pause_sum_s": 1.95,
+    "between_phrase_sum_s": 7.5,
+    "between_phrase_median_s": 0.65,
+    "first_to_last_s": 26.95,
+    "lead_in_s": 0.95,
+    "tail_to_video_end_s": 2.217,
+    "morae_per_s": 9.1,
+    "morae_per_s_excluding_internal_pauses": 10.11,
+    "morae_per_s_including_between_phrase_pauses": 6.57,
+    "morae_per_s_full_video": 5.88,
+    "f0": {
+      "median_hz": 180.0,
+      "min_hz": 101,
+      "max_hz": 244,
+      "p05_hz": 124.0,
+      "p95_hz": 229.0,
+      "accepted_frames": 1072
+    }
+  },
+  "phrases": [
+    {
+      "id": 1,
+      "text": "AIは進化した。",
+      "kana": "えーあいわ しんかした",
+      "morae": 10,
+      "morae_by_group": [
+        5,
+        5
+      ],
+      "start_s": 0.95,
+      "end_s": 2.0,
+      "duration_s": 1.05,
+      "next_gap_s": 0.4,
+      "internal_pauses": [],
+      "speech_s": 1.05,
+      "morae_per_s": 9.52,
+      "morae_per_s_excluding_internal_pauses": 9.52,
+      "f0": {
+        "median_hz": 206.5,
+        "min_hz": 101,
+        "max_hz": 233,
+        "p05_hz": 110.2,
+        "p95_hz": 232.2,
+        "accepted_frames": 58
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「した」で低く終える",
+        "observations": [
+          {
+            "start_s": 1.59,
+            "end_s": 1.71,
+            "duration_s": 0.12,
+            "median_hz": 210.0,
+            "frames": 12
+          },
+          {
+            "start_s": 1.91,
+            "end_s": 1.95,
+            "duration_s": 0.04,
+            "median_hz": 104.5,
+            "frames": 4
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -14.2,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1760,
+        "mean_hz": 1587
+      }
+    },
+    {
+      "id": 2,
+      "text": "記憶は、追いついているか？",
+      "kana": "きおくわ おいついているか",
+      "morae": 12,
+      "morae_by_group": [
+        4,
+        8
+      ],
+      "start_s": 2.4,
+      "end_s": 3.6,
+      "duration_s": 1.2,
+      "next_gap_s": 0.6,
+      "internal_pauses": [],
+      "speech_s": 1.2,
+      "morae_per_s": 10.0,
+      "morae_per_s_excluding_internal_pauses": 10.0,
+      "f0": {
+        "median_hz": 169.0,
+        "min_hz": 113,
+        "max_hz": 230,
+        "p05_hz": 115.0,
+        "p95_hz": 221.0,
+        "accepted_frames": 81
+      },
+      "ending": {
+        "trend": "下降後に小反発。最終音は未測定",
+        "note": "「いる」付近で戻る。「か」は不明",
+        "observations": [
+          {
+            "start_s": 3.13,
+            "end_s": 3.2,
+            "duration_s": 0.07,
+            "median_hz": 225.0,
+            "frames": 7
+          },
+          {
+            "start_s": 3.32,
+            "end_s": 3.41,
+            "duration_s": 0.09,
+            "median_hz": 115.0,
+            "frames": 8
+          },
+          {
+            "start_s": 3.42,
+            "end_s": 3.47,
+            "duration_s": 0.05,
+            "median_hz": 140.0,
+            "frames": 5
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -14.3,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1410,
+        "mean_hz": 1430
+      }
+    },
+    {
+      "id": 3,
+      "text": "1987年、世界初のNAND型フラッシュメモリを発明。",
+      "kana": "せんきゅうひゃくはちじゅうななねん せかいはつの なんどがた ふらっしゅ めもりを はつめい",
+      "morae": 37,
+      "morae_by_group": [
+        14,
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "start_s": 4.2,
+      "end_s": 8.25,
+      "duration_s": 4.05,
+      "next_gap_s": 0.45,
+      "internal_pauses": [
+        {
+          "after": "1987年",
+          "offset_s": 1.3,
+          "start_s": 5.5,
+          "end_s": 5.85,
+          "duration_s": 0.35
+        },
+        {
+          "after": "世界初の",
+          "offset_s": 2.3,
+          "start_s": 6.5,
+          "end_s": 6.75,
+          "duration_s": 0.25
+        }
+      ],
+      "speech_s": 3.45,
+      "morae_per_s": 9.14,
+      "morae_per_s_excluding_internal_pauses": 10.72,
+      "f0": {
+        "median_hz": 174.0,
+        "min_hz": 109,
+        "max_hz": 233,
+        "p05_hz": 123.6,
+        "p95_hz": 219.4,
+        "accepted_frames": 193
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「発明」の最後で小さく下げる",
+        "observations": [
+          {
+            "start_s": 8.09,
+            "end_s": 8.14,
+            "duration_s": 0.05,
+            "median_hz": 125.0,
+            "frames": 5
+          },
+          {
+            "start_s": 8.16,
+            "end_s": 8.21,
+            "duration_s": 0.05,
+            "median_hz": 110.0,
+            "frames": 5
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -16.2,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1492,
+        "mean_hz": 1464
+      }
+    },
+    {
+      "id": 4,
+      "text": "その技術で、記憶の進化に貢献してきたキオクシア。",
+      "kana": "そのぎじゅつで きおくの しんかに こうけんしてきた きおくしあ",
+      "morae": 27,
+      "morae_by_group": [
+        6,
+        4,
+        4,
+        8,
+        5
+      ],
+      "start_s": 8.7,
+      "end_s": 11.75,
+      "duration_s": 3.05,
+      "next_gap_s": 0.5,
+      "internal_pauses": [
+        {
+          "after": "その技術で",
+          "offset_s": 0.65,
+          "start_s": 9.35,
+          "end_s": 9.7,
+          "duration_s": 0.35
+        }
+      ],
+      "speech_s": 2.7,
+      "morae_per_s": 8.85,
+      "morae_per_s_excluding_internal_pauses": 10.0,
+      "f0": {
+        "median_hz": 170.0,
+        "min_hz": 118,
+        "max_hz": 239,
+        "p05_hz": 129.0,
+        "p95_hz": 222.0,
+        "accepted_frames": 120
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "社名の後半を低く短く",
+        "observations": [
+          {
+            "start_s": 11.43,
+            "end_s": 11.49,
+            "duration_s": 0.06,
+            "median_hz": 154.0,
+            "frames": 6
+          },
+          {
+            "start_s": 11.66,
+            "end_s": 11.69,
+            "duration_s": 0.03,
+            "median_hz": 122.0,
+            "frames": 3
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -16.4,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1521,
+        "mean_hz": 1517
+      }
+    },
+    {
+      "id": 5,
+      "text": "今、AIは膨大なデータを記憶しはじめている。",
+      "kana": "いま えーあいわ ぼうだいな でーたを きおくし はじめている",
+      "morae": 26,
+      "morae_by_group": [
+        2,
+        5,
+        5,
+        4,
+        4,
+        6
+      ],
+      "start_s": 12.25,
+      "end_s": 15.35,
+      "duration_s": 3.1,
+      "next_gap_s": 1.55,
+      "internal_pauses": [
+        {
+          "after": "今",
+          "offset_s": 0.2,
+          "start_s": 12.45,
+          "end_s": 12.85,
+          "duration_s": 0.4
+        },
+        {
+          "after": "データを",
+          "offset_s": 1.9,
+          "start_s": 14.15,
+          "end_s": 14.45,
+          "duration_s": 0.3
+        }
+      ],
+      "speech_s": 2.4,
+      "morae_per_s": 8.39,
+      "morae_per_s_excluding_internal_pauses": 10.83,
+      "f0": {
+        "median_hz": 193.0,
+        "min_hz": 105,
+        "max_hz": 244,
+        "p05_hz": 128.8,
+        "p95_hz": 238.0,
+        "accepted_frames": 178
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「ている」に向けて下げる",
+        "observations": [
+          {
+            "start_s": 15.06,
+            "end_s": 15.14,
+            "duration_s": 0.08,
+            "median_hz": 187.0,
+            "frames": 8
+          },
+          {
+            "start_s": 15.23,
+            "end_s": 15.3,
+            "duration_s": 0.07,
+            "median_hz": 112.0,
+            "frames": 7
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -13.6,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1534,
+        "mean_hz": 1504
+      }
+    },
+    {
+      "id": 6,
+      "text": "積み上げ、",
+      "kana": "つみあげ",
+      "morae": 4,
+      "morae_by_group": [
+        4
+      ],
+      "start_s": 16.9,
+      "end_s": 17.4,
+      "duration_s": 0.5,
+      "next_gap_s": 0.85,
+      "internal_pauses": [],
+      "speech_s": 0.5,
+      "morae_per_s": 8.0,
+      "morae_per_s_excluding_internal_pauses": 8.0,
+      "f0": {
+        "median_hz": 171.0,
+        "min_hz": 129,
+        "max_hz": 198,
+        "p05_hz": 132.4,
+        "p95_hz": 197.6,
+        "accepted_frames": 30
+      },
+      "ending": {
+        "trend": "上昇後に下降",
+        "note": "一度持ち上げ、「げ」で下げる",
+        "observations": [
+          {
+            "start_s": 17.02,
+            "end_s": 17.08,
+            "duration_s": 0.06,
+            "median_hz": 167.5,
+            "frames": 6
+          },
+          {
+            "start_s": 17.14,
+            "end_s": 17.22,
+            "duration_s": 0.08,
+            "median_hz": 196.5,
+            "frames": 8
+          },
+          {
+            "start_s": 17.3,
+            "end_s": 17.34,
+            "duration_s": 0.04,
+            "median_hz": 132.5,
+            "frames": 4
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -17.0,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1836,
+        "mean_hz": 1793
+      }
+    },
+    {
+      "id": 7,
+      "text": "ナノレベルの技術で、",
+      "kana": "なのれべるの ぎじゅつで",
+      "morae": 10,
+      "morae_by_group": [
+        6,
+        4
+      ],
+      "start_s": 18.25,
+      "end_s": 19.35,
+      "duration_s": 1.1,
+      "next_gap_s": 0.85,
+      "internal_pauses": [],
+      "speech_s": 1.1,
+      "morae_per_s": 9.09,
+      "morae_per_s_excluding_internal_pauses": 9.09,
+      "f0": {
+        "median_hz": 172.0,
+        "min_hz": 120,
+        "max_hz": 227,
+        "p05_hz": 131.9,
+        "p95_hz": 226.0,
+        "accepted_frames": 80
+      },
+      "ending": {
+        "trend": "直前はほぼ水平。最終音は未測定",
+        "note": "「技術」付近はほぼ水平。「で」は不明",
+        "observations": [
+          {
+            "start_s": 19.0,
+            "end_s": 19.06,
+            "duration_s": 0.06,
+            "median_hz": 171.5,
+            "frames": 6
+          },
+          {
+            "start_s": 19.08,
+            "end_s": 19.13,
+            "duration_s": 0.05,
+            "median_hz": 170.0,
+            "frames": 5
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -15.4,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1444,
+        "mean_hz": 1441
+      }
+    },
+    {
+      "id": 8,
+      "text": "記憶をさらに大容量へ。",
+      "kana": "きおくを さらに だいようりょうえ",
+      "morae": 14,
+      "morae_by_group": [
+        4,
+        3,
+        7
+      ],
+      "start_s": 20.2,
+      "end_s": 21.9,
+      "duration_s": 1.7,
+      "next_gap_s": 1.2,
+      "internal_pauses": [
+        {
+          "after": "さらに",
+          "offset_s": 0.8,
+          "start_s": 21.0,
+          "end_s": 21.3,
+          "duration_s": 0.3
+        }
+      ],
+      "speech_s": 1.4,
+      "morae_per_s": 8.24,
+      "morae_per_s_excluding_internal_pauses": 10.0,
+      "f0": {
+        "median_hz": 186.0,
+        "min_hz": 127,
+        "max_hz": 237,
+        "p05_hz": 146.7,
+        "p95_hz": 231.0,
+        "accepted_frames": 98
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「大容量」の山から低く着地",
+        "observations": [
+          {
+            "start_s": 21.48,
+            "end_s": 21.62,
+            "duration_s": 0.14,
+            "median_hz": 226.0,
+            "frames": 14
+          },
+          {
+            "start_s": 21.72,
+            "end_s": 21.77,
+            "duration_s": 0.05,
+            "median_hz": 152.0,
+            "frames": 5
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -14.3,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1436,
+        "mean_hz": 1439
+      }
+    },
+    {
+      "id": 9,
+      "text": "キオクシアは挑み続ける。",
+      "kana": "きおくしあわ いどみ つづける",
+      "morae": 13,
+      "morae_by_group": [
+        6,
+        3,
+        4
+      ],
+      "start_s": 23.1,
+      "end_s": 24.35,
+      "duration_s": 1.25,
+      "next_gap_s": 0.7,
+      "internal_pauses": [],
+      "speech_s": 1.25,
+      "morae_per_s": 10.4,
+      "morae_per_s_excluding_internal_pauses": 10.4,
+      "f0": {
+        "median_hz": 178.0,
+        "min_hz": 113,
+        "max_hz": 226,
+        "p05_hz": 115.0,
+        "p95_hz": 218.7,
+        "accepted_frames": 74
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「ける」で短く下げる",
+        "observations": [
+          {
+            "start_s": 24.11,
+            "end_s": 24.17,
+            "duration_s": 0.06,
+            "median_hz": 183.5,
+            "frames": 6
+          },
+          {
+            "start_s": 24.31,
+            "end_s": 24.35,
+            "duration_s": 0.04,
+            "median_hz": 143.5,
+            "frames": 4
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -16.3,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1606,
+        "mean_hz": 1590
+      }
+    },
+    {
+      "id": 10,
+      "text": "進化するAIを、",
+      "kana": "しんかする えーあいを",
+      "morae": 10,
+      "morae_by_group": [
+        5,
+        5
+      ],
+      "start_s": 25.05,
+      "end_s": 26.0,
+      "duration_s": 0.95,
+      "next_gap_s": 0.4,
+      "internal_pauses": [],
+      "speech_s": 0.95,
+      "morae_per_s": 10.53,
+      "morae_per_s_excluding_internal_pauses": 10.53,
+      "f0": {
+        "median_hz": 173.0,
+        "min_hz": 108,
+        "max_hz": 230,
+        "p05_hz": 109.5,
+        "p95_hz": 229.0,
+        "accepted_frames": 71
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「AI」の山から「を」で下げる",
+        "observations": [
+          {
+            "start_s": 25.72,
+            "end_s": 25.82,
+            "duration_s": 0.1,
+            "median_hz": 181.5,
+            "frames": 10
+          },
+          {
+            "start_s": 25.91,
+            "end_s": 25.96,
+            "duration_s": 0.05,
+            "median_hz": 126.0,
+            "frames": 5
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -13.9,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1738,
+        "mean_hz": 1703
+      }
+    },
+    {
+      "id": 11,
+      "text": "記憶のチカラで支えるため。",
+      "kana": "きおくの ちからで ささえる ため",
+      "morae": 14,
+      "morae_by_group": [
+        4,
+        4,
+        4,
+        2
+      ],
+      "start_s": 26.4,
+      "end_s": 27.9,
+      "duration_s": 1.5,
+      "next_gap_s": null,
+      "internal_pauses": [],
+      "speech_s": 1.5,
+      "morae_per_s": 9.33,
+      "morae_per_s_excluding_internal_pauses": 9.33,
+      "f0": {
+        "median_hz": 178.0,
+        "min_hz": 125,
+        "max_hz": 240,
+        "p05_hz": 135.4,
+        "p95_hz": 225.0,
+        "accepted_frames": 89
+      },
+      "ending": {
+        "trend": "下降",
+        "note": "「支える」から「ため」へ段階的に下げる",
+        "observations": [
+          {
+            "start_s": 27.48,
+            "end_s": 27.58,
+            "duration_s": 0.1,
+            "median_hz": 175.0,
+            "frames": 10
+          },
+          {
+            "start_s": 27.76,
+            "end_s": 27.85,
+            "duration_s": 0.09,
+            "median_hz": 143.0,
+            "frames": 9
+          }
+        ]
+      },
+      "center_filtered_100_4000_rms_dbfs": -15.6,
+      "centroid_voiced": {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1536,
+        "mean_hz": 1495
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "kind": "intro",
+      "phrase": null,
+      "start_s": 0,
+      "end_s": 0.95,
+      "duration_s": 0.95
+    },
+    {
+      "kind": "speech",
+      "phrase": 1,
+      "start_s": 0.95,
+      "end_s": 2.0,
+      "duration_s": 1.05
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 2.0,
+      "end_s": 2.4,
+      "duration_s": 0.4
+    },
+    {
+      "kind": "speech",
+      "phrase": 2,
+      "start_s": 2.4,
+      "end_s": 3.6,
+      "duration_s": 1.2
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 3.6,
+      "end_s": 4.2,
+      "duration_s": 0.6
+    },
+    {
+      "kind": "speech",
+      "phrase": 3,
+      "start_s": 4.2,
+      "end_s": 5.5,
+      "duration_s": 1.3
+    },
+    {
+      "kind": "internal_pause",
+      "phrase": 3,
+      "start_s": 5.5,
+      "end_s": 5.85,
+      "duration_s": 0.35
+    },
+    {
+      "kind": "speech",
+      "phrase": 3,
+      "start_s": 5.85,
+      "end_s": 6.5,
+      "duration_s": 0.65
+    },
+    {
+      "kind": "internal_pause",
+      "phrase": 3,
+      "start_s": 6.5,
+      "end_s": 6.75,
+      "duration_s": 0.25
+    },
+    {
+      "kind": "speech",
+      "phrase": 3,
+      "start_s": 6.75,
+      "end_s": 8.25,
+      "duration_s": 1.5
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 8.25,
+      "end_s": 8.7,
+      "duration_s": 0.45
+    },
+    {
+      "kind": "speech",
+      "phrase": 4,
+      "start_s": 8.7,
+      "end_s": 9.35,
+      "duration_s": 0.65
+    },
+    {
+      "kind": "internal_pause",
+      "phrase": 4,
+      "start_s": 9.35,
+      "end_s": 9.7,
+      "duration_s": 0.35
+    },
+    {
+      "kind": "speech",
+      "phrase": 4,
+      "start_s": 9.7,
+      "end_s": 11.75,
+      "duration_s": 2.05
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 11.75,
+      "end_s": 12.25,
+      "duration_s": 0.5
+    },
+    {
+      "kind": "speech",
+      "phrase": 5,
+      "start_s": 12.25,
+      "end_s": 12.45,
+      "duration_s": 0.2
+    },
+    {
+      "kind": "internal_pause",
+      "phrase": 5,
+      "start_s": 12.45,
+      "end_s": 12.85,
+      "duration_s": 0.4
+    },
+    {
+      "kind": "speech",
+      "phrase": 5,
+      "start_s": 12.85,
+      "end_s": 14.15,
+      "duration_s": 1.3
+    },
+    {
+      "kind": "internal_pause",
+      "phrase": 5,
+      "start_s": 14.15,
+      "end_s": 14.45,
+      "duration_s": 0.3
+    },
+    {
+      "kind": "speech",
+      "phrase": 5,
+      "start_s": 14.45,
+      "end_s": 15.35,
+      "duration_s": 0.9
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 15.35,
+      "end_s": 16.9,
+      "duration_s": 1.55
+    },
+    {
+      "kind": "speech",
+      "phrase": 6,
+      "start_s": 16.9,
+      "end_s": 17.4,
+      "duration_s": 0.5
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 17.4,
+      "end_s": 18.25,
+      "duration_s": 0.85
+    },
+    {
+      "kind": "speech",
+      "phrase": 7,
+      "start_s": 18.25,
+      "end_s": 19.35,
+      "duration_s": 1.1
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 19.35,
+      "end_s": 20.2,
+      "duration_s": 0.85
+    },
+    {
+      "kind": "speech",
+      "phrase": 8,
+      "start_s": 20.2,
+      "end_s": 21.0,
+      "duration_s": 0.8
+    },
+    {
+      "kind": "internal_pause",
+      "phrase": 8,
+      "start_s": 21.0,
+      "end_s": 21.3,
+      "duration_s": 0.3
+    },
+    {
+      "kind": "speech",
+      "phrase": 8,
+      "start_s": 21.3,
+      "end_s": 21.9,
+      "duration_s": 0.6
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 21.9,
+      "end_s": 23.1,
+      "duration_s": 1.2
+    },
+    {
+      "kind": "speech",
+      "phrase": 9,
+      "start_s": 23.1,
+      "end_s": 24.35,
+      "duration_s": 1.25
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 24.35,
+      "end_s": 25.05,
+      "duration_s": 0.7
+    },
+    {
+      "kind": "speech",
+      "phrase": 10,
+      "start_s": 25.05,
+      "end_s": 26.0,
+      "duration_s": 0.95
+    },
+    {
+      "kind": "between",
+      "phrase": null,
+      "start_s": 26.0,
+      "end_s": 26.4,
+      "duration_s": 0.4
+    },
+    {
+      "kind": "speech",
+      "phrase": 11,
+      "start_s": 26.4,
+      "end_s": 27.9,
+      "duration_s": 1.5
+    },
+    {
+      "kind": "outro",
+      "phrase": null,
+      "start_s": 27.9,
+      "end_s": 30.1,
+      "duration_s": 2.2
+    }
+  ],
+  "voice_features": {
+    "centroid_weight": "振幅。フレームごとの重心を等重みで集計",
+    "centroid_voiced": [
+      {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1531,
+        "mean_hz": 1513
+      },
+      {
+        "band_hz": [
+          100,
+          8000
+        ],
+        "median_hz": 1938,
+        "mean_hz": 2105
+      }
+    ],
+    "centroid_speech": [
+      {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "median_hz": 1585,
+        "mean_hz": 1626
+      },
+      {
+        "band_hz": [
+          100,
+          8000
+        ],
+        "median_hz": 2152,
+        "mean_hz": 2760
+      }
+    ],
+    "voiced_power_2000_4000_minus_100_2000_db": -5.1,
+    "levels": [
+      {
+        "band_hz": [
+          100,
+          4000
+        ],
+        "voice_rms_dbfs_est": -14.8,
+        "background_rms_dbfs_est": -27.2,
+        "voice_minus_background_db_est": 12.4,
+        "background_reference_rms_dbfs": -25.4,
+        "voice_minus_background_db_alt": 10.4,
+        "reference_mid_to_side_power_db": 4.1
+      },
+      {
+        "band_hz": [
+          100,
+          8000
+        ],
+        "voice_rms_dbfs_est": -14.3,
+        "background_rms_dbfs_est": -25.9,
+        "voice_minus_background_db_est": 11.6,
+        "background_reference_rms_dbfs": -23.6,
+        "voice_minus_background_db_alt": 9.2,
+        "reference_mid_to_side_power_db": 3.5
+      }
+    ],
+    "center_filtered_100_4000_median_dbfs": {
+      "speech": -17.5,
+      "reference": -35.8
+    },
+    "end_level_drop_db": {
+      "pre_offsets_s": [
+        -0.15,
+        0
+      ],
+      "post_offsets_s": [
+        0.05,
+        0.2
+      ],
+      "per_phrase": [
+        0.6,
+        13.5,
+        15.6,
+        5.7,
+        9.9,
+        13.5,
+        8.3,
+        9.3,
+        15.3,
+        18.2,
+        19.3
+      ],
+      "median": 13.5
+    },
+    "breathiness": null,
+    "reverb": null,
+    "rt60_s": null,
+    "microphone_distance_cm": null,
+    "perceived_brightness": null,
+    "isolated_stem_level_difference_db": null
+  },
+  "frame_50ms_columns": [
+    "start_s",
+    "kind",
+    "phrase",
+    "filtered_mid_100_4000_dbfs",
+    "filtered_mid_4000_12000_dbfs",
+    "accepted_10ms_frames",
+    "median_f0_hz"
+  ],
+  "frame_50ms": [
+    [0.0, "intro", null, null, null, 0, null],
+    [0.05, "intro", null, null, null, 0, null],
+    [0.1, "intro", null, -50.1, -46.3, 0, null],
+    [0.15, "intro", null, -46.8, -49.1, 0, null],
+    [0.2, "intro", null, -116.2, -131.5, 0, null],
+    [0.25, "intro", null, null, null, 0, null],
+    [0.3, "intro", null, null, null, 0, null],
+    [0.35, "intro", null, null, null, 0, null],
+    [0.4, "intro", null, null, null, 0, null],
+    [0.45, "intro", null, null, null, 0, null],
+    [0.5, "intro", null, null, null, 0, null],
+    [0.55, "intro", null, null, null, 0, null],
+    [0.6, "intro", null, null, null, 0, null],
+    [0.65, "intro", null, null, null, 0, null],
+    [0.7, "intro", null, -50.3, -53.4, 0, null],
+    [0.75, "intro", null, -42.2, -43.8, 0, null],
+    [0.8, "intro", null, -37.0, -49.9, 0, null],
+    [0.85, "intro", null, -36.5, -51.6, 0, null],
+    [0.9, "intro", null, -33.7, -51.8, 0, null],
+    [0.95, "speech", 1, -19.4, -45.7, 0, null],
+    [1.0, "speech", 1, -10.3, -34.3, 5, 158.0],
+    [1.05, "speech", 1, -9.3, -30.8, 5, 200.0],
+    [1.1, "speech", 1, -8.6, -30.0, 5, 227.0],
+    [1.15, "speech", 1, -10.4, -26.7, 5, 228.0],
+    [1.2, "speech", 1, -11.6, -30.9, 5, 233.0],
+    [1.25, "speech", 1, -10.8, -28.5, 5, 228.0],
+    [1.3, "speech", 1, -11.3, -34.2, 5, 198.0],
+    [1.35, "speech", 1, -14.8, -32.8, 4, 155.0],
+    [1.4, "speech", 1, -18.2, -28.1, 0, null],
+    [1.45, "speech", 1, -33.1, -12.1, 0, null],
+    [1.5, "speech", 1, -31.8, -10.3, 0, null],
+    [1.55, "speech", 1, -26.1, -11.4, 1, 194.0],
+    [1.6, "speech", 1, -14.9, -30.0, 5, 207.0],
+    [1.65, "speech", 1, -17.7, -50.6, 5, 217.0],
+    [1.7, "speech", 1, -20.0, -25.5, 1, 186.0],
+    [1.75, "speech", 1, -20.1, -22.6, 3, 135.0],
+    [1.8, "speech", 1, -28.9, -11.1, 0, null],
+    [1.85, "speech", 1, -30.1, -18.1, 0, null],
+    [1.9, "speech", 1, -25.2, -30.4, 4, 104.5],
+    [1.95, "speech", 1, -30.0, -39.0, 0, null],
+    [2.0, "between", null, -33.6, -59.3, 0, null],
+    [2.05, "between", null, -24.8, -57.6, 0, null],
+    [2.1, "between", null, -32.2, -58.3, 0, null],
+    [2.15, "between", null, -32.9, -59.0, 0, null],
+    [2.2, "between", null, -33.0, -61.3, 0, null],
+    [2.25, "between", null, -32.2, -62.7, 0, null],
+    [2.3, "between", null, -34.4, -62.2, 0, null],
+    [2.35, "between", null, -26.1, -19.2, 0, null],
+    [2.4, "speech", 2, -17.3, -13.3, 0, null],
+    [2.45, "speech", 2, -10.1, -24.6, 5, 161.0],
+    [2.5, "speech", 2, -10.8, -26.4, 5, 173.0],
+    [2.55, "speech", 2, -15.5, -34.0, 4, 180.5],
+    [2.6, "speech", 2, -24.2, -21.6, 0, null],
+    [2.65, "speech", 2, -17.8, -23.8, 3, 180.0],
+    [2.7, "speech", 2, -12.2, -31.0, 5, 180.0],
+    [2.75, "speech", 2, -8.8, -27.5, 5, 176.0],
+    [2.8, "speech", 2, -9.3, -25.9, 5, 163.0],
+    [2.85, "speech", 2, -14.4, -29.1, 5, 137.0],
+    [2.9, "speech", 2, -13.0, -27.0, 5, 144.0],
+    [2.95, "speech", 2, -11.3, -27.3, 5, 183.0],
+    [3.0, "speech", 2, -14.5, -25.8, 5, 197.0],
+    [3.05, "speech", 2, -32.5, -13.0, 1, 169.0],
+    [3.1, "speech", 2, -17.9, -12.8, 2, 229.5],
+    [3.15, "speech", 2, -14.1, -22.8, 5, 221.0],
+    [3.2, "speech", 2, -22.9, -26.5, 3, 183.0],
+    [3.25, "speech", 2, -22.2, -25.5, 2, 138.5],
+    [3.3, "speech", 2, -19.9, -25.7, 5, 119.0],
+    [3.35, "speech", 2, -17.2, -26.9, 4, 114.0],
+    [3.4, "speech", 2, -17.0, -28.3, 5, 140.0],
+    [3.45, "speech", 2, -20.8, -24.5, 2, 138.5],
+    [3.5, "speech", 2, -17.7, -23.2, 0, null],
+    [3.55, "speech", 2, -27.2, -29.1, 0, null],
+    [3.6, "between", null, -28.8, -27.0, 0, null],
+    [3.65, "between", null, -32.3, -29.7, 0, null],
+    [3.7, "between", null, -35.6, -31.4, 0, null],
+    [3.75, "between", null, -34.7, -29.8, 0, null],
+    [3.8, "between", null, -35.8, -32.4, 0, null],
+    [3.85, "between", null, -32.7, -35.3, 0, null],
+    [3.9, "between", null, -35.0, -32.4, 0, null],
+    [3.95, "between", null, -37.2, -34.8, 0, null],
+    [4.0, "between", null, -32.1, -32.8, 0, null],
+    [4.05, "between", null, -34.6, -34.3, 0, null],
+    [4.1, "between", null, -37.2, -35.0, 0, null],
+    [4.15, "between", null, -35.3, -37.3, 0, null],
+    [4.2, "speech", 3, -33.5, -13.1, 0, null],
+    [4.25, "speech", 3, -37.3, -11.0, 0, null],
+    [4.3, "speech", 3, -15.5, -14.9, 2, 198.0],
+    [4.35, "speech", 3, -11.6, -33.0, 5, 215.0],
+    [4.4, "speech", 3, -16.3, -31.3, 5, 228.0],
+    [4.45, "speech", 3, -26.1, -37.5, 3, 194.0],
+    [4.5, "speech", 3, -20.5, -24.2, 1, 205.0],
+    [4.55, "speech", 3, -10.0, -33.7, 5, 195.0],
+    [4.6, "speech", 3, -15.0, -30.3, 4, 171.5],
+    [4.65, "speech", 3, -23.8, -28.2, 2, 158.5],
+    [4.7, "speech", 3, -17.4, -37.6, 4, 152.0],
+    [4.75, "speech", 3, -27.3, -34.5, 0, null],
+    [4.8, "speech", 3, -27.1, -34.0, 0, null],
+    [4.85, "speech", 3, -26.3, -33.6, 0, null],
+    [4.9, "speech", 3, -17.4, -35.0, 3, 131.0],
+    [4.95, "speech", 3, -30.9, -14.5, 0, null],
+    [5.0, "speech", 3, -24.6, -14.8, 2, 156.0],
+    [5.05, "speech", 3, -20.4, -15.5, 4, 143.0],
+    [5.1, "speech", 3, -11.2, -28.1, 5, 170.0],
+    [5.15, "speech", 3, -13.2, -37.6, 5, 167.0],
+    [5.2, "speech", 3, -18.7, -34.8, 5, 160.0],
+    [5.25, "speech", 3, -13.6, -29.8, 5, 162.0],
+    [5.3, "speech", 3, -17.9, -35.3, 5, 162.0],
+    [5.35, "speech", 3, -14.8, -26.9, 5, 166.0],
+    [5.4, "speech", 3, -18.5, -35.4, 5, 140.0],
+    [5.45, "speech", 3, -22.3, -34.0, 1, 130.0],
+    [5.5, "internal_pause", 3, -28.9, -40.6, 0, null],
+    [5.55, "internal_pause", 3, -31.9, -37.5, 0, null],
+    [5.6, "internal_pause", 3, -31.9, -35.0, 0, null],
+    [5.65, "internal_pause", 3, -32.9, -42.2, 0, null],
+    [5.7, "internal_pause", 3, -32.8, -42.6, 0, null],
+    [5.75, "internal_pause", 3, -31.9, -41.5, 0, null],
+    [5.8, "internal_pause", 3, -32.8, -18.1, 0, null],
+    [5.85, "speech", 3, -35.3, -9.4, 0, null],
+    [5.9, "speech", 3, -14.7, -15.1, 2, 182.0],
+    [5.95, "speech", 3, -12.3, -36.7, 1, 185.0],
+    [6.0, "speech", 3, -21.2, -35.8, 0, null],
+    [6.05, "speech", 3, -12.7, -37.3, 4, 189.0],
+    [6.1, "speech", 3, -12.1, -36.2, 4, 160.0],
+    [6.15, "speech", 3, -16.6, -33.6, 3, 135.0],
+    [6.2, "speech", 3, -22.5, -34.2, 0, null],
+    [6.25, "speech", 3, -19.3, -32.4, 0, null],
+    [6.3, "speech", 3, -34.5, -12.7, 0, null],
+    [6.35, "speech", 3, -19.6, -25.5, 4, 162.5],
+    [6.4, "speech", 3, -18.1, -28.8, 2, 142.0],
+    [6.45, "speech", 3, -25.2, -30.3, 0, null],
+    [6.5, "internal_pause", 3, -35.5, -31.3, 0, null],
+    [6.55, "internal_pause", 3, -33.2, -31.6, 0, null],
+    [6.6, "internal_pause", 3, -36.9, -31.2, 0, null],
+    [6.65, "internal_pause", 3, -32.1, -33.3, 0, null],
+    [6.7, "internal_pause", 3, -27.9, -35.0, 0, null],
+    [6.75, "speech", 3, -13.5, -30.2, 3, 143.0],
+    [6.8, "speech", 3, -12.2, -29.9, 3, 178.0],
+    [6.85, "speech", 3, -16.2, -33.8, 5, 204.0],
+    [6.9, "speech", 3, -17.1, -34.1, 5, 221.0],
+    [6.95, "speech", 3, -12.3, -31.1, 5, 211.0],
+    [7.0, "speech", 3, -16.8, -27.2, 5, 205.0],
+    [7.05, "speech", 3, -13.1, -26.0, 4, 218.0],
+    [7.1, "speech", 3, -16.8, -27.7, 2, 210.5],
+    [7.15, "speech", 3, -14.8, -23.5, 5, 198.0],
+    [7.2, "speech", 3, -27.3, -25.2, 2, 167.0],
+    [7.25, "speech", 3, -18.9, -24.7, 3, 202.0],
+    [7.3, "speech", 3, -11.0, -28.5, 5, 211.0],
+    [7.35, "speech", 3, -15.1, -19.1, 5, 204.0],
+    [7.4, "speech", 3, -31.2, -10.9, 1, 187.0],
+    [7.45, "speech", 3, -22.1, -12.1, 0, null],
+    [7.5, "speech", 3, -15.6, -32.9, 5, 200.0],
+    [7.55, "speech", 3, -12.4, -33.8, 5, 202.0],
+    [7.6, "speech", 3, -14.6, -37.2, 5, 204.0],
+    [7.65, "speech", 3, -13.9, -35.0, 5, 203.0],
+    [7.7, "speech", 3, -14.0, -34.8, 4, 165.0],
+    [7.75, "speech", 3, -12.8, -32.3, 5, 129.0],
+    [7.8, "speech", 3, -15.3, -35.8, 3, 128.0],
+    [7.85, "speech", 3, -22.7, -37.4, 0, null],
+    [7.9, "speech", 3, -26.5, -34.2, 0, null],
+    [7.95, "speech", 3, -18.1, -27.2, 0, null],
+    [8.0, "speech", 3, -33.8, -14.3, 0, null],
+    [8.05, "speech", 3, -32.8, -12.1, 1, 124.0],
+    [8.1, "speech", 3, -19.8, -34.5, 5, 125.0],
+    [8.15, "speech", 3, -19.0, -28.2, 5, 113.0],
+    [8.2, "speech", 3, -21.1, -32.1, 1, 109.0],
+    [8.25, "between", null, -33.7, -38.4, 0, null],
+    [8.3, "between", null, -36.8, -39.2, 0, null],
+    [8.35, "between", null, -35.2, -37.1, 0, null],
+    [8.4, "between", null, -34.7, -38.5, 0, null],
+    [8.45, "between", null, -36.2, -38.8, 0, null],
+    [8.5, "between", null, -35.6, -40.5, 0, null],
+    [8.55, "between", null, -35.4, -42.3, 0, null],
+    [8.6, "between", null, -33.8, -42.1, 0, null],
+    [8.65, "between", null, -33.2, -42.2, 0, null],
+    [8.7, "speech", 4, -36.5, -14.8, 0, null],
+    [8.75, "speech", 4, -36.7, -10.5, 0, null],
+    [8.8, "speech", 4, -18.4, -20.2, 3, 146.0],
+    [8.85, "speech", 4, -17.0, -43.0, 5, 149.0],
+    [8.9, "speech", 4, -14.3, -40.4, 5, 168.0],
+    [8.95, "speech", 4, -23.2, -35.6, 3, 145.0],
+    [9.0, "speech", 4, -15.5, -22.2, 3, 166.0],
+    [9.05, "speech", 4, -16.2, -25.8, 5, 166.0],
+    [9.1, "speech", 4, -16.4, -18.6, 5, 160.0],
+    [9.15, "speech", 4, -18.5, -25.8, 4, 151.5],
+    [9.2, "speech", 4, -35.4, -14.8, 0, null],
+    [9.25, "speech", 4, -28.9, -27.4, 0, null],
+    [9.3, "speech", 4, -18.1, -32.3, 0, null],
+    [9.35, "internal_pause", 4, -28.5, -38.5, 0, null],
+    [9.4, "internal_pause", 4, -34.9, -38.3, 0, null],
+    [9.45, "internal_pause", 4, -36.1, -41.7, 0, null],
+    [9.5, "internal_pause", 4, -34.5, -36.6, 0, null],
+    [9.55, "internal_pause", 4, -32.4, -33.7, 0, null],
+    [9.6, "internal_pause", 4, -33.7, -37.6, 0, null],
+    [9.65, "internal_pause", 4, -33.2, -31.8, 0, null],
+    [9.7, "speech", 4, -18.4, -15.7, 0, null],
+    [9.75, "speech", 4, -12.6, -20.9, 4, 180.5],
+    [9.8, "speech", 4, -9.5, -35.9, 5, 187.0],
+    [9.85, "speech", 4, -12.2, -36.3, 5, 206.0],
+    [9.9, "speech", 4, -23.2, -26.4, 1, 202.0],
+    [9.95, "speech", 4, -11.6, -30.1, 5, 234.0],
+    [10.0, "speech", 4, -12.4, -32.9, 5, 213.0],
+    [10.05, "speech", 4, -14.9, -17.4, 5, 200.0],
+    [10.1, "speech", 4, -32.3, -10.5, 1, 180.0],
+    [10.15, "speech", 4, -20.0, -12.4, 1, 222.0],
+    [10.2, "speech", 4, -13.9, -34.7, 5, 220.0],
+    [10.25, "speech", 4, -18.4, -40.9, 5, 213.0],
+    [10.3, "speech", 4, -17.8, -28.2, 1, 184.0],
+    [10.35, "speech", 4, -11.3, -34.8, 0, null],
+    [10.4, "speech", 4, -16.7, -39.3, 5, 138.0],
+    [10.45, "speech", 4, -27.6, -41.5, 0, null],
+    [10.5, "speech", 4, -37.8, -43.6, 0, null],
+    [10.55, "speech", 4, -19.7, -31.3, 0, null],
+    [10.6, "speech", 4, -14.0, -35.3, 5, 134.0],
+    [10.65, "speech", 4, -15.5, -37.9, 5, 167.0],
+    [10.7, "speech", 4, -29.3, -30.1, 0, null],
+    [10.75, "speech", 4, -12.5, -31.8, 5, 194.0],
+    [10.8, "speech", 4, -14.5, -33.6, 5, 183.0],
+    [10.85, "speech", 4, -19.4, -15.0, 3, 169.0],
+    [10.9, "speech", 4, -30.8, -12.7, 0, null],
+    [10.95, "speech", 4, -12.5, -19.2, 2, 180.5],
+    [11.0, "speech", 4, -14.2, -34.6, 1, 177.0],
+    [11.05, "speech", 4, -31.8, -15.9, 0, null],
+    [11.1, "speech", 4, -23.4, -21.2, 0, null],
+    [11.15, "speech", 4, -12.8, -30.4, 0, null],
+    [11.2, "speech", 4, -24.5, -34.1, 0, null],
+    [11.25, "speech", 4, -35.0, -34.8, 0, null],
+    [11.3, "speech", 4, -23.7, -19.3, 0, null],
+    [11.35, "speech", 4, -15.2, -28.1, 3, 130.0],
+    [11.4, "speech", 4, -12.4, -35.9, 3, 145.0],
+    [11.45, "speech", 4, -16.7, -40.3, 4, 154.0],
+    [11.5, "speech", 4, -21.7, -20.2, 0, null],
+    [11.55, "speech", 4, -26.9, -10.1, 0, null],
+    [11.6, "speech", 4, -28.7, -11.7, 0, null],
+    [11.65, "speech", 4, -23.5, -25.2, 3, 122.0],
+    [11.7, "speech", 4, -28.1, -41.8, 0, null],
+    [11.75, "between", null, -36.4, -43.5, 0, null],
+    [11.8, "between", null, -36.0, -46.7, 0, null],
+    [11.85, "between", null, -32.4, -44.4, 0, null],
+    [11.9, "between", null, -29.5, -33.7, 0, null],
+    [11.95, "between", null, -35.4, -40.8, 0, null],
+    [12.0, "between", null, -35.2, -43.8, 0, null],
+    [12.05, "between", null, -35.6, -44.9, 0, null],
+    [12.1, "between", null, -32.0, -40.9, 0, null],
+    [12.15, "between", null, -30.5, -39.6, 0, null],
+    [12.2, "between", null, -25.5, -40.7, 0, null],
+    [12.25, "speech", 5, -11.8, -38.1, 4, 154.0],
+    [12.3, "speech", 5, -13.6, -32.8, 5, 187.0],
+    [12.35, "speech", 5, -12.7, -35.2, 1, 158.0],
+    [12.4, "speech", 5, -18.0, -33.8, 0, null],
+    [12.45, "internal_pause", 5, -31.4, -37.2, 0, null],
+    [12.5, "internal_pause", 5, -34.2, -40.0, 0, null],
+    [12.55, "internal_pause", 5, -34.2, -38.8, 0, null],
+    [12.6, "internal_pause", 5, -34.1, -39.3, 0, null],
+    [12.65, "internal_pause", 5, -33.5, -36.8, 0, null],
+    [12.7, "internal_pause", 5, -32.8, -29.6, 0, null],
+    [12.75, "internal_pause", 5, -33.0, -29.7, 0, null],
+    [12.8, "internal_pause", 5, -34.0, -31.2, 0, null],
+    [12.85, "speech", 5, -15.5, -33.7, 2, 146.0],
+    [12.9, "speech", 5, -9.8, -29.5, 5, 163.0],
+    [12.95, "speech", 5, -9.2, -29.1, 5, 210.0],
+    [13.0, "speech", 5, -8.6, -29.9, 5, 224.0],
+    [13.05, "speech", 5, -10.7, -30.2, 5, 229.0],
+    [13.1, "speech", 5, -11.7, -33.8, 5, 229.0],
+    [13.15, "speech", 5, -9.7, -33.8, 5, 216.0],
+    [13.2, "speech", 5, -11.8, -35.6, 5, 183.0],
+    [13.25, "speech", 5, -11.6, -31.4, 4, 139.5],
+    [13.3, "speech", 5, -14.0, -34.1, 3, 129.0],
+    [13.35, "speech", 5, -35.4, -37.3, 0, null],
+    [13.4, "speech", 5, -19.4, -35.5, 2, 138.5],
+    [13.45, "speech", 5, -12.5, -34.9, 5, 156.0],
+    [13.5, "speech", 5, -11.3, -33.7, 5, 209.0],
+    [13.55, "speech", 5, -14.4, -30.4, 5, 237.0],
+    [13.6, "speech", 5, -9.7, -30.0, 5, 242.0],
+    [13.65, "speech", 5, -11.8, -33.7, 5, 233.0],
+    [13.7, "speech", 5, -14.3, -30.9, 5, 229.0],
+    [13.75, "speech", 5, -12.8, -29.5, 5, 228.0],
+    [13.8, "speech", 5, -12.8, -31.0, 5, 229.0],
+    [13.85, "speech", 5, -22.5, -31.3, 5, 182.0],
+    [13.9, "speech", 5, -10.9, -27.2, 5, 214.0],
+    [13.95, "speech", 5, -9.6, -32.9, 5, 218.0],
+    [14.0, "speech", 5, -17.1, -33.6, 2, 207.5],
+    [14.05, "speech", 5, -18.6, -25.0, 3, 161.0],
+    [14.1, "speech", 5, -18.7, -27.1, 5, 134.0],
+    [14.15, "internal_pause", 5, -27.3, -33.7, 0, null],
+    [14.2, "internal_pause", 5, -36.5, -37.8, 0, null],
+    [14.25, "internal_pause", 5, -29.7, -35.0, 0, null],
+    [14.3, "internal_pause", 5, -33.4, -37.2, 0, null],
+    [14.35, "internal_pause", 5, -36.1, -39.3, 0, null],
+    [14.4, "internal_pause", 5, -40.8, -37.2, 0, null],
+    [14.45, "speech", 5, -23.6, -18.7, 0, null],
+    [14.5, "speech", 5, -17.2, -14.5, 1, 161.0],
+    [14.55, "speech", 5, -10.4, -31.5, 5, 164.0],
+    [14.6, "speech", 5, -11.3, -32.8, 5, 190.0],
+    [14.65, "speech", 5, -19.2, -33.6, 3, 199.0],
+    [14.7, "speech", 5, -19.4, -28.3, 2, 228.0],
+    [14.75, "speech", 5, -14.7, -20.6, 5, 204.0],
+    [14.8, "speech", 5, -31.1, -10.5, 1, 167.0],
+    [14.85, "speech", 5, -21.6, -15.2, 2, 192.0],
+    [14.9, "speech", 5, -17.4, -27.2, 5, 184.0],
+    [14.95, "speech", 5, -17.6, -25.0, 5, 192.0],
+    [15.0, "speech", 5, -27.1, -13.7, 3, 167.0],
+    [15.05, "speech", 5, -17.1, -25.1, 5, 192.0],
+    [15.1, "speech", 5, -14.4, -31.7, 5, 164.0],
+    [15.15, "speech", 5, -20.1, -35.1, 3, 149.0],
+    [15.2, "speech", 5, -20.6, -27.8, 2, 121.0],
+    [15.25, "speech", 5, -23.3, -29.8, 5, 108.0],
+    [15.3, "speech", 5, -27.1, -36.2, 0, null],
+    [15.35, "between", null, -29.2, -35.9, 0, null],
+    [15.4, "between", null, -33.1, -29.4, 0, null],
+    [15.45, "between", null, -30.8, -32.7, 0, null],
+    [15.5, "between", null, -36.1, -36.4, 0, null],
+    [15.55, "between", null, -36.5, -37.4, 0, null],
+    [15.6, "between", null, -36.9, -38.8, 0, null],
+    [15.65, "between", null, -36.2, -39.6, 0, null],
+    [15.7, "between", null, -32.4, -37.6, 0, null],
+    [15.75, "between", null, -27.7, -39.6, 0, null],
+    [15.8, "between", null, -32.9, -41.1, 0, null],
+    [15.85, "between", null, -35.1, -39.4, 0, null],
+    [15.9, "between", null, -36.1, -39.3, 0, null],
+    [15.95, "between", null, -31.9, -38.3, 0, null],
+    [16.0, "between", null, -32.5, -36.6, 0, null],
+    [16.05, "between", null, -35.8, -36.6, 0, null],
+    [16.1, "between", null, -36.4, -33.1, 0, null],
+    [16.15, "between", null, -38.2, -37.6, 0, null],
+    [16.2, "between", null, -39.1, -33.7, 0, null],
+    [16.25, "between", null, -31.6, -30.7, 0, null],
+    [16.3, "between", null, -37.6, -31.8, 0, null],
+    [16.35, "between", null, -35.4, -30.9, 0, null],
+    [16.4, "between", null, -35.4, -33.3, 0, null],
+    [16.45, "between", null, -35.8, -36.4, 0, null],
+    [16.5, "between", null, -35.0, -36.2, 0, null],
+    [16.55, "between", null, -36.8, -36.8, 0, null],
+    [16.6, "between", null, -38.1, -37.6, 0, null],
+    [16.65, "between", null, -35.4, -35.5, 0, null],
+    [16.7, "between", null, -37.3, -37.9, 0, null],
+    [16.75, "between", null, -38.0, -39.3, 0, null],
+    [16.8, "between", null, -36.3, -39.4, 0, null],
+    [16.85, "between", null, -36.0, -30.4, 0, null],
+    [16.9, "speech", 6, -34.9, -10.8, 0, null],
+    [16.95, "speech", 6, -28.9, -10.5, 0, null],
+    [17.0, "speech", 6, -18.1, -19.8, 3, 166.0],
+    [17.05, "speech", 6, -17.5, -37.2, 5, 168.0],
+    [17.1, "speech", 6, -14.8, -32.7, 5, 184.0],
+    [17.15, "speech", 6, -11.3, -32.4, 5, 197.0],
+    [17.2, "speech", 6, -13.8, -35.1, 5, 193.0],
+    [17.25, "speech", 6, -20.3, -36.4, 3, 168.0],
+    [17.3, "speech", 6, -24.5, -28.9, 4, 132.5],
+    [17.35, "speech", 6, -29.3, -38.4, 0, null],
+    [17.4, "between", null, -37.0, -39.6, 0, null],
+    [17.45, "between", null, -37.8, -40.5, 0, null],
+    [17.5, "between", null, -36.4, -40.7, 0, null],
+    [17.55, "between", null, -36.4, -44.9, 0, null],
+    [17.6, "between", null, -37.1, -41.7, 0, null],
+    [17.65, "between", null, -37.6, -43.8, 0, null],
+    [17.7, "between", null, -33.5, -44.2, 0, null],
+    [17.75, "between", null, -33.6, -43.0, 0, null],
+    [17.8, "between", null, -35.0, -39.2, 0, null],
+    [17.85, "between", null, -33.2, -37.5, 0, null],
+    [17.9, "between", null, -34.8, -38.1, 0, null],
+    [17.95, "between", null, -36.2, -41.8, 0, null],
+    [18.0, "between", null, -35.7, -42.4, 0, null],
+    [18.05, "between", null, -34.7, -41.4, 0, null],
+    [18.1, "between", null, -31.5, -43.8, 0, null],
+    [18.15, "between", null, -34.0, -43.6, 0, null],
+    [18.2, "between", null, -30.3, -36.2, 0, null],
+    [18.25, "speech", 7, -17.9, -38.1, 5, 138.0],
+    [18.3, "speech", 7, -12.0, -35.1, 5, 160.0],
+    [18.35, "speech", 7, -13.1, -36.8, 5, 183.0],
+    [18.4, "speech", 7, -14.7, -38.9, 5, 209.0],
+    [18.45, "speech", 7, -13.5, -37.2, 5, 223.0],
+    [18.5, "speech", 7, -12.5, -34.9, 5, 217.0],
+    [18.55, "speech", 7, -11.1, -33.5, 5, 225.0],
+    [18.6, "speech", 7, -14.6, -36.6, 5, 200.0],
+    [18.65, "speech", 7, -11.5, -36.4, 5, 205.0],
+    [18.7, "speech", 7, -14.1, -34.9, 5, 168.0],
+    [18.75, "speech", 7, -16.6, -35.9, 5, 152.0],
+    [18.8, "speech", 7, -15.5, -36.7, 5, 138.0],
+    [18.85, "speech", 7, -19.5, -37.1, 4, 131.5],
+    [18.9, "speech", 7, -29.4, -27.2, 0, null],
+    [18.95, "speech", 7, -20.4, -19.4, 2, 156.0],
+    [19.0, "speech", 7, -15.2, -21.6, 5, 175.0],
+    [19.05, "speech", 7, -17.6, -16.3, 5, 168.0],
+    [19.1, "speech", 7, -16.2, -23.0, 4, 168.0],
+    [19.15, "speech", 7, -31.9, -13.6, 0, null],
+    [19.2, "speech", 7, -31.0, -14.9, 0, null],
+    [19.25, "speech", 7, -25.3, -28.7, 0, null],
+    [19.3, "speech", 7, -28.1, -32.9, 0, null],
+    [19.35, "between", null, -34.1, -35.8, 0, null],
+    [19.4, "between", null, -33.5, -30.6, 0, null],
+    [19.45, "between", null, -38.2, -33.7, 0, null],
+    [19.5, "between", null, -37.1, -35.7, 0, null],
+    [19.55, "between", null, -38.2, -40.8, 0, null],
+    [19.6, "between", null, -40.4, -40.8, 0, null],
+    [19.65, "between", null, -37.9, -43.7, 0, null],
+    [19.7, "between", null, -38.3, -44.5, 0, null],
+    [19.75, "between", null, -40.1, -46.0, 0, null],
+    [19.8, "between", null, -35.9, -32.2, 0, null],
+    [19.85, "between", null, -37.9, -38.2, 0, null],
+    [19.9, "between", null, -39.6, -41.4, 0, null],
+    [19.95, "between", null, -40.6, -40.6, 0, null],
+    [20.0, "between", null, -38.6, -38.7, 0, null],
+    [20.05, "between", null, -36.2, -33.8, 0, null],
+    [20.1, "between", null, -37.0, -35.3, 0, null],
+    [20.15, "between", null, -36.7, -34.8, 0, null],
+    [20.2, "speech", 8, -22.7, -18.0, 0, null],
+    [20.25, "speech", 8, -15.7, -17.9, 3, 147.0],
+    [20.3, "speech", 8, -10.6, -30.2, 5, 160.0],
+    [20.35, "speech", 8, -11.8, -31.4, 5, 179.0],
+    [20.4, "speech", 8, -20.4, -34.5, 4, 172.0],
+    [20.45, "speech", 8, -23.0, -26.8, 0, null],
+    [20.5, "speech", 8, -11.1, -28.9, 4, 200.5],
+    [20.55, "speech", 8, -12.4, -32.6, 5, 187.0],
+    [20.6, "speech", 8, -14.0, -17.7, 5, 184.0],
+    [20.65, "speech", 8, -36.3, -10.0, 0, null],
+    [20.7, "speech", 8, -39.7, -10.8, 0, null],
+    [20.75, "speech", 8, -24.4, -16.2, 2, 185.5],
+    [20.8, "speech", 8, -12.7, -28.6, 4, 212.0],
+    [20.85, "speech", 8, -13.7, -39.2, 5, 221.0],
+    [20.9, "speech", 8, -15.3, -35.2, 5, 207.0],
+    [20.95, "speech", 8, -21.1, -39.3, 5, 152.0],
+    [21.0, "internal_pause", 8, -32.4, -36.9, 0, null],
+    [21.05, "internal_pause", 8, -38.7, -39.5, 0, null],
+    [21.1, "internal_pause", 8, -39.2, -42.0, 0, null],
+    [21.15, "internal_pause", 8, -37.8, -43.3, 0, null],
+    [21.2, "internal_pause", 8, -34.8, -43.1, 0, null],
+    [21.25, "internal_pause", 8, -31.9, -39.9, 0, null],
+    [21.3, "speech", 8, -12.6, -30.2, 5, 155.0],
+    [21.35, "speech", 8, -11.6, -36.0, 4, 156.0],
+    [21.4, "speech", 8, -12.4, -28.6, 5, 208.0],
+    [21.45, "speech", 8, -14.7, -31.5, 5, 229.0],
+    [21.5, "speech", 8, -10.4, -28.3, 5, 231.0],
+    [21.55, "speech", 8, -10.3, -33.3, 5, 225.0],
+    [21.6, "speech", 8, -12.2, -34.6, 5, 223.0],
+    [21.65, "speech", 8, -15.8, -33.5, 5, 198.0],
+    [21.7, "speech", 8, -14.2, -24.5, 5, 163.0],
+    [21.75, "speech", 8, -23.2, -28.7, 2, 131.0],
+    [21.8, "speech", 8, -28.9, -35.3, 0, null],
+    [21.85, "speech", 8, -28.0, -32.6, 0, null],
+    [21.9, "between", null, -32.3, -36.5, 0, null],
+    [21.95, "between", null, -35.4, -40.9, 0, null],
+    [22.0, "between", null, -34.3, -39.2, 0, null],
+    [22.05, "between", null, -36.0, -40.9, 0, null],
+    [22.1, "between", null, -36.8, -41.3, 0, null],
+    [22.15, "between", null, -35.2, -33.3, 0, null],
+    [22.2, "between", null, -33.4, -35.6, 0, null],
+    [22.25, "between", null, -36.2, -40.3, 0, null],
+    [22.3, "between", null, -34.5, -40.7, 0, null],
+    [22.35, "between", null, -32.7, -40.5, 0, null],
+    [22.4, "between", null, -33.8, -41.5, 0, null],
+    [22.45, "between", null, -36.9, -38.0, 0, null],
+    [22.5, "between", null, -39.4, -40.1, 0, null],
+    [22.55, "between", null, -32.8, -35.6, 0, null],
+    [22.6, "between", null, -38.2, -39.4, 0, null],
+    [22.65, "between", null, -37.4, -37.6, 0, null],
+    [22.7, "between", null, -36.8, -38.6, 0, null],
+    [22.75, "between", null, -35.9, -41.8, 0, null],
+    [22.8, "between", null, -36.6, -43.4, 0, null],
+    [22.85, "between", null, -37.4, -43.3, 0, null],
+    [22.9, "between", null, -38.9, -44.4, 0, null],
+    [22.95, "between", null, -36.6, -36.4, 0, null],
+    [23.0, "between", null, -36.7, -38.5, 0, null],
+    [23.05, "between", null, -38.0, -42.4, 0, null],
+    [23.1, "speech", 9, -29.6, -22.3, 0, null],
+    [23.15, "speech", 9, -15.6, -20.9, 3, 178.0],
+    [23.2, "speech", 9, -9.8, -31.2, 5, 189.0],
+    [23.25, "speech", 9, -10.7, -31.2, 5, 220.0],
+    [23.3, "speech", 9, -19.3, -37.0, 3, 218.0],
+    [23.35, "speech", 9, -25.8, -15.8, 0, null],
+    [23.4, "speech", 9, -35.0, -11.3, 0, null],
+    [23.45, "speech", 9, -32.1, -10.8, 0, null],
+    [23.5, "speech", 9, -16.2, -18.7, 3, 211.0],
+    [23.55, "speech", 9, -12.4, -30.4, 4, 188.0],
+    [23.6, "speech", 9, -14.6, -35.1, 5, 165.0],
+    [23.65, "speech", 9, -15.7, -39.8, 4, 143.0],
+    [23.7, "speech", 9, -14.7, -37.9, 3, 120.0],
+    [23.75, "speech", 9, -19.8, -34.4, 1, 118.0],
+    [23.8, "speech", 9, -18.8, -31.9, 5, 114.0],
+    [23.85, "speech", 9, -18.2, -34.0, 2, 163.5],
+    [23.9, "speech", 9, -11.9, -35.9, 5, 181.0],
+    [23.95, "speech", 9, -15.7, -38.9, 5, 191.0],
+    [24.0, "speech", 9, -18.0, -29.2, 5, 176.0],
+    [24.05, "speech", 9, -32.3, -14.1, 0, null],
+    [24.1, "speech", 9, -23.6, -11.7, 4, 186.5],
+    [24.15, "speech", 9, -27.4, -11.7, 4, 171.0],
+    [24.2, "speech", 9, -29.2, -18.4, 0, null],
+    [24.25, "speech", 9, -21.2, -24.9, 3, 184.0],
+    [24.3, "speech", 9, -17.8, -27.8, 5, 148.0],
+    [24.35, "between", null, -31.4, -43.5, 0, null],
+    [24.4, "between", null, -38.6, -45.6, 0, null],
+    [24.45, "between", null, -38.3, -45.6, 0, null],
+    [24.5, "between", null, -33.5, -38.3, 0, null],
+    [24.55, "between", null, -34.8, -35.9, 0, null],
+    [24.6, "between", null, -34.3, -43.4, 0, null],
+    [24.65, "between", null, -35.6, -43.2, 0, null],
+    [24.7, "between", null, -36.0, -42.8, 0, null],
+    [24.75, "between", null, -34.3, -38.9, 0, null],
+    [24.8, "between", null, -32.1, -40.4, 0, null],
+    [24.85, "between", null, -36.3, -41.5, 0, null],
+    [24.9, "between", null, -34.2, -37.3, 0, null],
+    [24.95, "between", null, -32.4, -35.8, 0, null],
+    [25.0, "between", null, -32.6, -29.8, 0, null],
+    [25.05, "speech", 10, -30.3, -12.5, 0, null],
+    [25.1, "speech", 10, -14.9, -14.5, 4, 212.0],
+    [25.15, "speech", 10, -12.4, -33.7, 5, 218.0],
+    [25.2, "speech", 10, -17.2, -38.8, 5, 230.0],
+    [25.25, "speech", 10, -17.4, -26.3, 1, 212.0],
+    [25.3, "speech", 10, -13.3, -22.6, 4, 198.5],
+    [25.35, "speech", 10, -31.6, -10.4, 1, 171.0],
+    [25.4, "speech", 10, -24.3, -12.7, 1, 163.0],
+    [25.45, "speech", 10, -15.1, -30.9, 5, 142.0],
+    [25.5, "speech", 10, -13.2, -32.0, 5, 129.0],
+    [25.55, "speech", 10, -13.3, -32.7, 5, 109.0],
+    [25.6, "speech", 10, -11.0, -33.0, 4, 119.0],
+    [25.65, "speech", 10, -10.1, -30.8, 5, 166.0],
+    [25.7, "speech", 10, -9.6, -31.9, 5, 179.0],
+    [25.75, "speech", 10, -11.0, -31.9, 5, 182.0],
+    [25.8, "speech", 10, -12.4, -31.9, 5, 180.0],
+    [25.85, "speech", 10, -14.8, -27.9, 5, 153.0],
+    [25.9, "speech", 10, -19.9, -34.5, 5, 131.0],
+    [25.95, "speech", 10, -21.3, -35.3, 1, 116.0],
+    [26.0, "between", null, -30.1, -38.1, 0, null],
+    [26.05, "between", null, -37.4, -39.4, 0, null],
+    [26.1, "between", null, -35.3, -36.0, 0, null],
+    [26.15, "between", null, -35.4, -35.9, 0, null],
+    [26.2, "between", null, -36.1, -38.1, 0, null],
+    [26.25, "between", null, -35.9, -40.0, 0, null],
+    [26.3, "between", null, -37.7, -40.5, 0, null],
+    [26.35, "between", null, -37.6, -31.3, 0, null],
+    [26.4, "speech", 11, -21.3, -17.1, 0, null],
+    [26.45, "speech", 11, -12.9, -19.5, 4, 184.5],
+    [26.5, "speech", 11, -10.1, -32.7, 5, 206.0],
+    [26.55, "speech", 11, -14.7, -32.3, 5, 220.0],
+    [26.6, "speech", 11, -25.1, -30.8, 1, 186.0],
+    [26.65, "speech", 11, -11.7, -29.8, 4, 237.0],
+    [26.7, "speech", 11, -12.7, -35.2, 5, 216.0],
+    [26.75, "speech", 11, -13.1, -33.6, 5, 211.0],
+    [26.8, "speech", 11, -28.1, -16.4, 0, null],
+    [26.85, "speech", 11, -33.4, -9.4, 0, null],
+    [26.9, "speech", 11, -28.6, -13.7, 0, null],
+    [26.95, "speech", 11, -17.8, -26.3, 1, 215.0],
+    [27.0, "speech", 11, -12.6, -31.4, 5, 221.0],
+    [27.05, "speech", 11, -11.9, -34.7, 5, 224.0],
+    [27.1, "speech", 11, -18.7, -36.3, 5, 182.0],
+    [27.15, "speech", 11, -10.5, -33.3, 2, 178.5],
+    [27.2, "speech", 11, -17.7, -19.9, 4, 141.5],
+    [27.25, "speech", 11, -39.0, -11.6, 0, null],
+    [27.3, "speech", 11, -25.6, -13.3, 1, 140.0],
+    [27.35, "speech", 11, -15.0, -33.7, 4, 137.0],
+    [27.4, "speech", 11, -34.1, -16.1, 0, null],
+    [27.45, "speech", 11, -20.3, -19.1, 2, 173.0],
+    [27.5, "speech", 11, -13.0, -35.0, 5, 175.0],
+    [27.55, "speech", 11, -13.8, -35.3, 5, 175.0],
+    [27.6, "speech", 11, -15.8, -35.4, 5, 164.0],
+    [27.65, "speech", 11, -19.3, -34.9, 3, 159.0],
+    [27.7, "speech", 11, -24.7, -28.0, 2, 142.0],
+    [27.75, "speech", 11, -17.8, -28.0, 5, 143.0],
+    [27.8, "speech", 11, -17.9, -31.5, 5, 135.0],
+    [27.85, "speech", 11, -26.5, -33.9, 1, 125.0],
+    [27.9, "outro", null, -38.1, -34.9, 0, null],
+    [27.95, "outro", null, -39.0, -33.0, 0, null],
+    [28.0, "outro", null, -38.9, -34.9, 0, null],
+    [28.05, "outro", null, -38.0, -35.2, 0, null],
+    [28.1, "outro", null, -42.6, -33.0, 0, null],
+    [28.15, "outro", null, -47.6, -44.0, 0, null],
+    [28.2, "outro", null, -48.9, -44.2, 0, null],
+    [28.25, "outro", null, -49.6, -46.1, 0, null],
+    [28.3, "outro", null, -49.0, -47.7, 0, null],
+    [28.35, "outro", null, -53.2, -47.2, 0, null],
+    [28.4, "outro", null, -53.5, -47.7, 0, null],
+    [28.45, "outro", null, -53.7, -48.0, 0, null],
+    [28.5, "outro", null, -53.6, -51.1, 0, null],
+    [28.55, "outro", null, -59.3, -51.8, 0, null],
+    [28.6, "outro", null, -56.3, -52.5, 0, null],
+    [28.65, "outro", null, -59.2, -54.5, 0, null],
+    [28.7, "outro", null, -60.1, -56.0, 0, null],
+    [28.75, "outro", null, -59.7, -56.7, 0, null],
+    [28.8, "outro", null, -61.0, -58.7, 0, null],
+    [28.85, "outro", null, -61.4, -59.2, 0, null],
+    [28.9, "outro", null, -66.6, -61.3, 0, null],
+    [28.95, "outro", null, -63.8, -62.5, 0, null],
+    [29.0, "outro", null, -68.3, -65.5, 0, null],
+    [29.05, "outro", null, -70.5, -69.7, 0, null],
+    [29.1, "outro", null, -73.5, -72.5, 0, null],
+    [29.15, "outro", null, -77.7, -78.7, 0, null],
+    [29.2, "outro", null, -83.8, -84.1, 0, null],
+    [29.25, "outro", null, -86.2, -88.1, 0, null],
+    [29.3, "outro", null, -97.5, -97.6, 0, null],
+    [29.35, "outro", null, -136.4, -131.4, 0, null],
+    [29.4, "outro", null, null, null, 0, null],
+    [29.45, "outro", null, null, null, 0, null],
+    [29.5, "outro", null, null, null, 0, null],
+    [29.55, "outro", null, null, null, 0, null],
+    [29.6, "outro", null, null, null, 0, null],
+    [29.65, "outro", null, null, null, 0, null],
+    [29.7, "outro", null, null, null, 0, null],
+    [29.75, "outro", null, null, null, 0, null],
+    [29.8, "outro", null, null, null, 0, null],
+    [29.85, "outro", null, null, null, 0, null],
+    [29.9, "outro", null, null, null, 0, null],
+    [29.95, "outro", null, null, null, 0, null],
+    [30.0, "outro", null, null, null, 0, null],
+    [30.05, "outro", null, null, null, 0, null]
+  ],
+  "f0_10ms_runs": [
+    {"start_s": 1.0, "hz": [148, 158, 157, 167, 166, 182, 192, 200, 206, 217, 221, 225, 227, 229, 229, 229, 229, 228, 227, 227, 228, 231, 233, 233, 233, 232, 230, 228, 218, 216, 209, 202, 198, 186, 170, 159, 154, 156, 138]},
+    {"start_s": 1.59, "hz": [194, 195, 197, 207, 213, 218, 219, 218, 217, 214, 188, 186]},
+    {"start_s": 1.76, "hz": [135, 138, 129]},
+    {"start_s": 1.91, "hz": [111, 106, 103, 101]},
+    {"start_s": 2.45, "hz": [152, 162, 162, 161, 161, 162, 166, 173, 177, 180, 182, 182, 179, 173]},
+    {"start_s": 2.67, "hz": [194, 180, 179, 178, 178, 181, 182, 180, 179, 177, 176, 175, 172, 170, 167, 163, 158, 152, 145, 140, 137, 134, 133, 133, 137, 144, 154, 162, 174, 179, 183, 187, 207, 207, 199, 197, 196, 169, 169]},
+    {"start_s": 3.13, "hz": [230, 229, 227, 225, 221, 207, 205, 190, 183, 172]},
+    {"start_s": 3.28, "hz": [139, 138, 127, 126, 119, 118, 113, 113, 113]},
+    {"start_s": 3.38, "hz": [116, 115, 115, 145, 140, 140, 140, 139, 138]},
+    {"start_s": 4.33, "hz": [197, 199, 205, 211, 215, 229, 232, 233, 232, 228, 221, 217, 208, 194, 190]},
+    {"start_s": 4.54, "hz": [205, 204, 200, 195, 187, 182, 180, 173, 170, 167]},
+    {"start_s": 4.68, "hz": [159, 158, 155, 153, 151, 145]},
+    {"start_s": 4.9, "hz": [131, 131, 131]},
+    {"start_s": 5.03, "hz": [160, 152, 152, 143, 143, 143]},
+    {"start_s": 5.1, "hz": [165, 168, 170, 172, 172, 172, 169, 167, 165, 164, 160, 159, 160, 159, 161, 163, 163, 162, 162, 162, 162, 161, 160, 164, 168, 168, 167, 166, 165, 162, 155, 142, 140, 139, 130, 130]},
+    {"start_s": 5.93, "hz": [182, 182, 185]},
+    {"start_s": 6.05, "hz": [198, 197, 181]},
+    {"start_s": 6.09, "hz": [169, 167, 164]},
+    {"start_s": 6.13, "hz": [156, 145, 144, 135, 121]},
+    {"start_s": 6.36, "hz": [170, 168, 157, 152, 142, 142]},
+    {"start_s": 6.77, "hz": [141, 143, 145]},
+    {"start_s": 6.82, "hz": [174, 178, 185, 195, 198, 204, 215, 220, 223, 224, 221, 215, 215, 216, 215, 211, 208, 205, 200, 178, 205, 209, 216, 219, 219, 217, 214]},
+    {"start_s": 7.13, "hz": [210, 211, 209, 204, 198, 193, 184, 167, 167]},
+    {"start_s": 7.27, "hz": [202, 201, 204, 207, 211, 212, 212, 211, 210, 208, 204, 199, 175, 187]},
+    {"start_s": 7.5, "hz": [216, 216, 198, 199, 200, 200, 201, 202, 204, 205, 206, 205, 204, 202, 204, 203, 204, 203, 201, 198, 187]},
+    {"start_s": 7.72, "hz": [166, 164, 151, 139, 138, 129, 128, 127, 132, 128, 119]},
+    {"start_s": 8.09, "hz": [124, 123, 125, 125, 126, 123, 118, 115, 113, 110, 110, 109]},
+    {"start_s": 8.82, "hz": [146, 146, 146, 146, 146, 149, 156, 166, 168, 170, 170, 168, 158, 156, 145, 127]},
+    {"start_s": 9.02, "hz": [152, 166, 169, 182, 182, 166, 163, 160, 147, 148, 160, 163, 162, 161, 158, 145, 139]},
+    {"start_s": 9.76, "hz": [190, 178, 180, 181, 181, 183, 187, 189, 196, 199, 204, 206, 206, 207, 202]},
+    {"start_s": 9.95, "hz": [239, 238, 234, 230, 225, 215, 213, 213, 213, 212, 209, 205, 200, 196, 180, 180]},
+    {"start_s": 10.19, "hz": [222, 222, 222, 220, 220, 220, 219, 217, 213, 207, 193, 184]},
+    {"start_s": 10.4, "hz": [149, 144, 138, 137, 129]},
+    {"start_s": 10.6, "hz": [127, 129, 134, 142, 151, 160, 165, 167, 168, 167]},
+    {"start_s": 10.75, "hz": [194, 196, 195, 189, 186, 184, 183, 183, 181, 178, 170, 169, 169]},
+    {"start_s": 10.98, "hz": [181, 180, 177]},
+    {"start_s": 11.37, "hz": [139, 130, 129, 129]},
+    {"start_s": 11.43, "hz": [145, 152, 154, 155, 154, 154]},
+    {"start_s": 11.66, "hz": [125, 122, 118]},
+    {"start_s": 12.26, "hz": [144, 152, 156, 182, 188, 188, 187, 171, 161, 158]},
+    {"start_s": 12.88, "hz": [149, 143, 153, 162, 163, 180, 190, 200, 204, 210, 215, 217, 219, 222, 224, 225, 226, 227, 229, 229, 230, 231, 232, 231, 229, 229, 229, 226, 221, 216, 211, 209, 206, 195, 183, 168, 164, 166, 146]},
+    {"start_s": 13.28, "hz": [133, 131, 130, 129, 128]},
+    {"start_s": 13.43, "hz": [137, 140, 144, 149, 156, 163, 177, 190, 201, 209, 218, 238, 240, 239, 237, 227, 237, 243, 244, 242, 240, 239, 238, 235, 233, 232, 232, 232, 230, 229, 226, 220, 221, 225, 228, 230, 230, 230, 230, 229, 226, 221, 217, 182, 175, 163, 197, 210, 212, 214, 216, 219, 221, 219, 218, 216, 212, 209, 206]},
+    {"start_s": 14.07, "hz": [161, 161, 160, 145, 139, 134, 132, 124]},
+    {"start_s": 14.54, "hz": [161, 151, 153, 164, 168, 170, 177, 185, 190, 196, 197, 198, 199, 199]},
+    {"start_s": 14.73, "hz": [239, 217, 216, 214, 204, 196, 181, 167]},
+    {"start_s": 14.88, "hz": [192, 192, 193, 191, 178, 179, 184, 188, 193, 193, 192, 171, 168, 167, 167]},
+    {"start_s": 15.05, "hz": [190, 191, 193, 193, 192, 183, 167, 164, 163, 151, 149, 149, 149]},
+    {"start_s": 15.23, "hz": [123, 119, 115, 112, 108, 107, 105]},
+    {"start_s": 17.02, "hz": [165, 166, 167, 168, 168, 168, 169, 170, 172, 182, 184, 189, 192, 194, 197, 198, 198, 197, 196, 195, 193, 190, 187, 168, 169, 146]},
+    {"start_s": 17.3, "hz": [129, 133, 132, 133]},
+    {"start_s": 18.25, "hz": [120, 130, 138, 140, 143, 156, 157, 160, 165, 169, 176, 180, 183, 186, 189, 196, 205, 209, 212, 213, 213, 218, 223, 227, 227, 211, 214, 217, 224, 226, 226, 226, 225, 223, 217, 198, 197, 200, 210, 212, 211, 209, 205, 202, 199, 180, 168, 168, 168, 166, 163, 152, 155, 152, 149, 149, 149, 138, 135, 134, 133, 132, 131, 123]},
+    {"start_s": 18.98, "hz": [160, 152, 164, 165, 179, 179, 175, 168, 160, 168, 170, 172, 172, 169, 167, 153]},
+    {"start_s": 20.27, "hz": [154, 145, 147, 150, 160, 157, 167, 167, 172, 175, 179, 183, 183, 180, 176, 168, 165]},
+    {"start_s": 20.51, "hz": [205, 202, 199, 195, 189, 186, 186, 187, 187, 186, 185, 184, 181, 175]},
+    {"start_s": 20.78, "hz": [186, 185, 188]},
+    {"start_s": 20.82, "hz": [208, 216, 221, 225, 226, 218, 221, 221, 218, 213, 207, 193, 191, 172, 164, 152, 143, 136]},
+    {"start_s": 21.3, "hz": [167, 170, 155, 152, 152, 153, 155, 157]},
+    {"start_s": 21.39, "hz": [175, 178, 186, 208, 210, 211, 212, 237, 233, 229, 225, 223, 227, 231, 232, 232, 231, 229, 225, 224, 225, 225, 224, 223, 223, 222, 217, 215, 198, 183, 178, 177, 172, 163, 152, 152, 135, 127]},
+    {"start_s": 23.17, "hz": [187, 178, 178, 185, 188, 189, 208, 211, 212, 216, 220, 222, 225, 226, 218, 211]},
+    {"start_s": 23.52, "hz": [218, 211, 209, 198, 196]},
+    {"start_s": 23.58, "hz": [180, 176, 174, 170, 165, 162, 158, 148, 145, 141, 138]},
+    {"start_s": 23.72, "hz": [120, 120, 119, 118]},
+    {"start_s": 23.8, "hz": [114, 113, 114, 115, 115]},
+    {"start_s": 23.88, "hz": [157, 170, 175, 178, 181, 187, 187, 187, 191, 191, 192, 190, 185, 182, 176, 174, 161]},
+    {"start_s": 24.11, "hz": [190, 188, 185, 182, 178, 174, 168, 155]},
+    {"start_s": 24.27, "hz": [184, 186, 171, 158, 148, 149, 139, 138]},
+    {"start_s": 25.11, "hz": [222, 226, 202, 201, 210, 215, 218, 227, 229, 230, 230, 230, 229, 227]},
+    {"start_s": 25.29, "hz": [212, 212, 210]},
+    {"start_s": 25.33, "hz": [187, 186, 171]},
+    {"start_s": 25.44, "hz": [163, 162, 154, 142, 138, 138, 138, 137, 129, 126, 118, 114, 110, 109, 108, 108, 109, 117, 121]},
+    {"start_s": 25.64, "hz": [143, 150, 151, 166, 168, 173, 176, 178, 179, 180, 180, 181, 182, 182, 183, 184, 183, 181, 180, 179, 178, 175, 163, 153, 151, 146, 140, 138, 131, 126, 119, 116]},
+    {"start_s": 26.46, "hz": [188, 174, 183, 186, 206, 200, 203, 207, 215, 220, 222, 221, 216, 213, 186]},
+    {"start_s": 26.66, "hz": [240, 238, 236, 230, 216, 215, 215, 217, 217, 216, 214, 211, 209, 208]},
+    {"start_s": 26.99, "hz": [215, 218, 221, 223, 222, 220, 215, 220, 224, 225, 225, 222, 216, 182, 178, 178, 179, 178]},
+    {"start_s": 27.2, "hz": [144, 139, 137, 149]},
+    {"start_s": 27.34, "hz": [140, 139, 138, 136, 134]},
+    {"start_s": 27.48, "hz": [173, 173, 174, 176, 176, 175, 175, 175, 175, 177, 176, 175, 155, 156, 164, 164, 164, 163, 159, 144]},
+    {"start_s": 27.73, "hz": [143, 141, 143, 143, 143, 144, 145, 145, 144, 134, 135, 127, 125]}
+  ]
+}

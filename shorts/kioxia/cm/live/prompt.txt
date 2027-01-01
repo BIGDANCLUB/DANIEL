@@ -1,9 +1,12 @@
-Generate 7 separate photorealistic images that look like frames from a live-action Japanese corporate TV commercial (cinematic, shallow depth of field, natural light, 16:9 landscape, 1920x1080 or the closest 16:9 size). All people are fictional Japanese adults. No text, no logos, no brand names, no watermarks, no real persons. Save each as a PNG in the current folder with exactly these file names, then reply only with the list of saved paths.
+Generate 10 separate photorealistic images that look like frames from a live-action corporate TV commercial (cinematic, shallow depth of field, bright natural light, 16:9 landscape, 1920x1080 or the closest 16:9 size). All people are fictional. No text, no logos, no brand names, no watermarks, no real persons. Save each as a PNG in the current folder with exactly these file names, then reply only with the list of saved paths.
 
-a1.png: A tired Japanese office worker in his 30s at his desk, holding a very thin bonus envelope and peeking inside with a disappointed face. Modern office, daytime.
-a2.png: A traditional Japanese corporate office (JTC): rows of grey desks, tall stacks of paper documents, a hanko stamp and ink pad in the foreground, employees in dark suits working. Wide shot.
-a3.png: A meeting room where several Japanese employees in suits bow deeply toward an older executive seen only from behind. Warm light.
-b1.png: Night. A Japanese man in his 40s in a dark living room stares at his smartphone in shock; the phone glow is red on his face. No readable screen content.
-b2.png: A home trading desk with three monitors glowing red with blurred falling line charts (no readable text); a person sits with head in hands, seen from behind.
-b3.png: An empty office corridor at night; one person carrying a cardboard box walks away toward a glowing green exit door at the far end. Seen from behind.
+a1.png: Inside a semiconductor clean room, looking up along the ceiling at automated overhead transport rails running into the distance, white and steel, cool light.
+a2.png: Inside a semiconductor clean room, front view of a white automated machine holding a silicon wafer carrier behind glass.
+a3.png: Extreme close-up of a shiny silicon wafer with a rainbow grid of chips, blurred machinery around it.
+a4.png: A sunny garden of a house. Over the shoulder of a grey-haired grandfather holding a compact digital camera, photographing a smiling young mother sitting on the grass holding a baby, a fluffy golden dog beside them.
+a5.png: A young person with curly hair and headphones, smiling, playing at a gaming PC with a colorful backlit keyboard in a cozy room with neon lights.
+a6.png: A cheerful young couple sitting on a sofa in a bright apartment, looking together at a smartphone and laughing.
+b1.png: Interior of a modern self-driving car seen from the front: a family (father with a coffee cup, mother, a child in the back seat) relaxed and smiling, no one holding the wheel, suburban street outside.
+b2.png: A bright classroom seen from behind a student with a ponytail who is typing on a tablet with a keyboard; other students and a teacher at a screen in the background.
+b3.png: A modern high-rise office: a bearded man in a casual sweater at a desk with two monitors showing an abstract 3D head model and code-like shapes (no readable text), city skyline in the windows.
 c1.png: Aerial drone shot of a huge modern semiconductor factory with white and grey walls among green hills and a highway, clear morning light. No signage.

@@ -152,7 +152,8 @@ def scene(t, T, g):
         top, bot = ((18, 30, 52), (60, 84, 120)) if not second else ((34, 16, 28), (110, 40, 70))
         grad = np.linspace(0, 1, H)[:, None, None]
         g.paste(Image.fromarray((np.array(top) * (1 - grad) + np.array(bot) * grad).astype(np.uint8).repeat(W, 1)), (0, 0)); d = ImageDraw.Draw(g)
-        seg = (c6 - c5) if second else (c5 - c4); k = min(2, int(u / (seg / 3))); pk = (u - k * seg / 3) / (seg / 3)
+        pre = "b" if second else "a"; n = max(1, sum(os.path.exists(os.path.join(HERE, "live", f"{pre}{i}.png")) for i in range(1, 9)))
+        seg = (c6 - c5) if second else (c5 - c4); k = min(n - 1, int(u / (seg / n))); pk = (u - k * seg / n) / (seg / n)
         has = live(g, ("b" if second else "a") + str(k + 1), pk); d = ImageDraw.Draw(g)
         if has:
             parts = ([("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記録しはじめている。", None)] if second else

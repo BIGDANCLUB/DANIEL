@@ -162,3 +162,48 @@ Unofficial fan video. Slam Dunk © Takehiko Inoue, I.T.Planning, Inc.
 **Tags**: slam dunk, slam dunk real life, slam dunk locations, the first slam dunk, kamakura koko mae, kamakura crossing, enoden, enoshima, shonan, akibadai gymnasium, hiratsuka, hiroshima, noshiro, kugenuma beach, anime locations, anime pilgrimage, seichi junrei, japan travel
 
 **Pinned comment**: Which stop would you visit first, 1 to 10? And which anime should we map next?
+
+## Video 5: Shibuya, the long film (7:00, 16:9)
+
+**Title (pick one)**
+1. Shibuya Is a Valley?! 8 Real Stops in 3D 🏙️🇯🇵 (Jujutsu Kaisen Fan Guide)
+2. Fly Over the Real Shibuya: 8 Stops for Anime Fans, in 3D
+3. The Real Streets of Shibuya: A 3D Guide to 8 Places You Can Visit
+
+**Description**
+
+```text
+Take the buildings away, and Shibuya turns out to be a valley. We fly over eight real stops in 3D, from the Scramble Crossing to a hand-planted forest, the towers of Shinjuku, and Sendai, with the history of each place and tips for visiting.
+
+This is a guide to the real city. Many fans know Shibuya from Jujutsu Kaisen, but we leave the story to the series: no plot, no spoilers.
+
+0:00 This is Shibuya
+0:25 The valley and its buried rivers
+1:11 1. Scramble Crossing and Hachiko (渋谷スクランブル交差点・ハチ公像)
+1:57 2. Shibuya Scramble Square (渋谷スクランブルスクエア)
+2:30 3. Shibuya Hikarie (渋谷ヒカリエ)
+2:57 4. Shibuya Stream (渋谷ストリーム)
+3:28 5. 109, Dogenzaka and Mark City (109・道玄坂・マークシティ)
+4:19 6. Meiji-jingumae and the forest (明治神宮前・明治神宮の森)
+4:54 7. Shinjuku (新宿)
+5:27 8. Sendai (仙台)
+6:10 How to see it all
+6:28 Good manners
+6:48 See you in the air
+
+The stops come from news stories and fan guides, not an official list.
+
+🙏 If you visit: don't stop in the middle of the crossing, keep your voice low at the shrine, and carry your trash. Drinking on the street around Shibuya Station is banned from 6 p.m. to 5 a.m., all year round. Check opening hours and tickets on the official sites before you go.
+
+💬 Which stop would you visit first? And which city should we map next?
+
+3D map made with the Tokyo Metropolitan Government digital twin survey (CC BY 4.0) and data from the Geospatial Information Authority of Japan (GSI), edited by Anime Flyover. Windows, lights, signs, people and cars are imagined. Building heights outside the survey area and in Sendai, and the lines of the buried rivers, are estimated. AI voice.
+Sound effects: MaouDamashii (魔王魂), Niconi Commons nc45708, nc80815, and others.
+Unofficial fan-made travel guide, not affiliated with the series or the places shown.
+
+#shibuya #tokyo #japan #jujutsukaisen #animeflyover
+```
+
+**Tags**: shibuya, shibuya crossing, shibuya scramble, hachiko, shibuya sky, dogenzaka, shibuya 109, shibuya stream, meiji shrine, harajuku, shinjuku, sendai, tokyo travel guide, tokyo in 3d, japan travel, anime locations, jujutsu kaisen, jujutsu kaisen real life, seichi junrei
+
+**Pinned comment**: Did you know Shibuya is a valley? Which stop would you visit first, 1 to 8?

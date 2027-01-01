@@ -220,8 +220,8 @@ def scene(t, T, g):
                 d.ellipse((px - 22, py - 120, px + 22, py - 76), fill=(230, 230, 236)); d.rectangle((px - 26, py - 72, px + 26, py), fill=(230, 230, 236))
             d.rectangle((1780, 760, 1900, 950), fill=(20, 20, 24)); text(d, (1840, 735), "EXIT", 40, (120, 255, 140), "mm")
             parts = [("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記録しはじめている。", None)]; col = MAG
-        full = "".join(p for p, _ in parts); nshow = math.ceil(len(full) * min(1, u / 2.2)); f = font(58, 700)
-        x = W / 2 - d.textlength(full, font=f) / 2; y = 520; n = 0
+        whole = "".join(p for p, _ in parts); nshow = math.ceil(len(whole) * min(1, u / 2.2)); f = font(58, 700)
+        x = W / 2 - d.textlength(whole, font=f) / 2; y = 520; n = 0
         for s, box in parts:
             s2 = s[: max(0, nshow - n)]; n += len(s)
             if not s2: break
@@ -237,7 +237,7 @@ def scene(t, T, g):
         else:
             v = u - a_; gold = v > (L - a_) * 0.55
             full(g, "d4" if gold else "d3", 1.0 + 0.05 * v, (222, 150, 40) if gold else NAVY); d = ImageDraw.Draw(g)
-            s_ = reveal("積み上げ", v / 0.3); x = 1180
+            s_ = reveal("積み上げ", v / 0.3); x = 1060
             for i, ch in enumerate(s_):
                 mg = (i == len(s_) - 1 and len(s_) < 4) or (gold and i == 0 and v < (L - a_) * 0.55 + 0.25)
                 d.text((x, 440), ch, font=font(190), fill=MAG if mg else Wh); x += d.textlength(ch, font=font(190))
@@ -265,7 +265,7 @@ def scene(t, T, g):
         if u >= cut: text(d, (W - 110, 300), reveal("大容量へ", (u - cut) / 0.3), 190, K, "ra")
     elif t < c10:                                      # 9 黄色の製品スライド（声：キオクシアは挑み続ける）
         u = t - c9; L = c10 - c9
-        slide(g, "d7", YEL, 1.25 - 0.3 * ease(u / L), (W / 2, 640)); d = ImageDraw.Draw(g)
+        slide(g, "d7", YEL, 0.8 - 0.16 * ease(u / L), (W / 2, 690)); d = ImageDraw.Draw(g)
         text(d, (130 - 1500 * (1 - ease(u / 0.3)), 60), "3D 含み損 Memory", 170, K)
         text(d, (130, 990), "※パロディです（実在の製品ではありません）", 40, K, "lm", 700)
         if u > L - 0.25:                               # 斜めのマゼンタと白でめくる

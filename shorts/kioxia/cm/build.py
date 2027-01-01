@@ -255,11 +255,11 @@ def scene(t, T, g):
             if v > 0: stext((W - 120, 430), reveal("積み上げ", v / 0.3), 200, Wh, "ra")
         elif t < c8:
             u = t - c7
-            stext((110, 70), reveal("カモレベルの", u / 0.4), 180, YEL); stext((110, 290), reveal("投資力で", (u - 0.45) / 0.25), 180, Wh)
+            stext((90, 70), reveal("カモレベルの", u / 0.4), 150, YEL); stext((90, 260), reveal("投資力で", (u - 0.45) / 0.25), 150, Wh)
         else:
             u = t - c8
-            stext((110, 70), reveal("損失をさらに", u / 0.45), 180, Wh)
-            if u > 0.8: stext((W - 110, 300), reveal("大容量へ", (u - 0.8) / 0.3), 200, YEL, "ra")
+            stext((90, 540), reveal("損失をさらに", u / 0.45), 170, Wh)         # 顔にかからないよう下に
+            if u > 0.8: stext((W - 90, 750), reveal("大容量へ", (u - 0.8) / 0.3), 190, YEL, "ra")
     elif t < c7:                                       # 6 CGの円柱 → 紺「積み上げ」 → 金色
         u = t - c6; L = c7 - c6; a_ = min(1.5, L * 0.55)
         if u < a_:

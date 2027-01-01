@@ -1,14 +1,14 @@
 """画面の中のチャートを、国宝（キオクシア 285A）の2026年の値動きの形に描きかえる。
-1月から、直近でいちばん下がった所（11月25日 6,895円）まで。分割（10月に1対3）に合わせて調整ずみ。
+最高値（6月22日 37,567円）から、直近でいちばん下がった所（11月25日 6,895円）まで。分割（10月に1対3）に合わせて調整ずみ。
 点は報道にあった日付と株価。その間は直線でつなぎ、細かいゆれを少し足している（日々の正確な値ではない）。"""
 import datetime, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
-PTS = [("01-06", 3648), ("04-01", 7267), ("05-07", 14470), ("05-15", 14817), ("06-22", 37567), ("07-01", 29377), ("07-10", 25667),
+PTS = [("06-22", 37567), ("07-01", 29377), ("07-10", 25667),
        ("07-17", 17370), ("07-28", 14850), ("10-30", 10200), ("11-06", 8511), ("11-20", 7307), ("11-25", 6895)]
 def series():
-    d0 = datetime.date(2026, 1, 6)
+    d0 = datetime.date(2026, 6, 22)
     xs = [(datetime.date(2026, int(a[:2]), int(a[3:])) - d0).days for a, _ in PTS]; ys = [v for _, v in PTS]
     x = np.arange(0, xs[-1] + 1); y = np.interp(x, xs, ys)
     rs = np.random.RandomState(7); n = rs.randn(len(x)); n = np.convolve(n, np.ones(4) / 4, "same")

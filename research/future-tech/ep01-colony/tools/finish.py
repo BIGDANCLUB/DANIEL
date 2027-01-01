@@ -69,7 +69,7 @@ if a.bgm:
         f"[1:a]atrim=0:{END},loudnorm=I=-30:TP=-6,afade=t=in:d=1.5,afade=t=out:st={END-3:.2f}:d=3,aresample=48000[b];[0:a][b]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]",
         "-map", "[a]", "-t", str(END), str(AUD)], check=True)
 # 4) 映像：12→24コマ（中間をなめらかに混ぜる）、1080p、章の変わり目は黒へ落とす
-fades = "".join(f",fade=t=out:st={s['end']-0.45:.2f}:d=0.35,fade=t=in:st={s['end']-0.1:.2f}:d=0.35" for s in T["sections"][:-1] if s["end"] < END)
+fades = "".join(f",fade=t=out:st={s['end']-0.45:.2f}:d=0.35:enable='between(t,{s['end']-0.45:.2f},{s['end']-0.1:.2f})',fade=t=in:st={s['end']-0.1:.2f}:d=0.35:enable='between(t,{s['end']-0.1:.2f},{s['end']+0.25:.2f})'" for s in T["sections"][:-1] if s["end"] < END)
 vf = f"framerate=fps=24,scale=1920:1080:flags=lanczos,unsharp=5:5:0.5{fades},fade=t=in:st=0:d=0.8,fade=t=out:st={END-1.5:.2f}:d=1.5,ass={O/'subs.ass'},format=yuv420p"
 out = O / ("test.mp4" if a.until else "final.mp4")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(O / "frames.txt"), "-i", str(AUD),

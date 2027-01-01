@@ -116,7 +116,15 @@ IMAGES = [
  ("THUMB_main", "サムネ用、出雲市駅で空のきっぷ入れに青ざめる正治とレシートを持つ美代子", "High-impact bright late autumn daytime thumbnail. On platform with the parked cream and red sleeper recognizable at left, open pale sky in upper left quadrant for a future balloon. Keep at least the top 18 percent clear sky above even the cap, bottom 25 percent simple low contrast clothing. Large chest-up couple in middle band. Husband near center stares down into an EMPTY open brown ticket wallet held just below his chin. Devastated, inner eyebrows raised and outer ends drooping, small open mouth, one bead of cold sweat on temple, dry eyes, absolutely NO tears. Very faint translucent pale cyan shading ONLY along top of forehead under cap. Rest of face entirely warm peach. Wife at right looks exasperated at him, one brow raised, holding a fan of blank white receipts at collarbone height, both hands well away from face. No balloon or symbols.", ["MASAHARU","MIYOKO","TRAIN","IZUMO"], {"正治": [0.44, 0.46, 1.5], "美代子": [0.69, 0.47, 1.45]}),
 ]
 
-POS = {}
+# 公開動画のコマから復元した絵に合わせた顔の中心
+POS = {
+    "E04_cannot_sleep": {"正治": [0.15, 0.56, 1.05]},
+    "E04b_okayama_split": {"美代子": [0.84, 0.60]},
+    "F03_ticket_window_izumo": {"駅員": [0.92, 0.39]},
+    "H01b_inasa": {"正治": [0.19, 0.16], "美代子": [0.34, 0.21]},
+    "H03_shinjiko_sunset": {"正治": [0.13, 0.17], "美代子": [0.23, 0.22]},
+    "J01_airport": {"正治": [0.20, 0.20], "美代子": [0.32, 0.26]},
+}
 
 
 def references(iid, uses):

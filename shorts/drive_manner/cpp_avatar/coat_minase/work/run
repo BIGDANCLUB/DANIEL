@@ -1,2 +1,0 @@
-export TMPDIR=$PWD/work XDG_CACHE_HOME=$PWD/work XDG_CONFIG_HOME=$PWD/work
-node render.cjs "$@"

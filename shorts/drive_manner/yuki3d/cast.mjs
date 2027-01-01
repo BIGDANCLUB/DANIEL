@@ -46,7 +46,7 @@ export async function createActors(root, { v, van, mina, man, lady, Ticket, Brus
   function kana(s, n, k) { const J = .45; if (k < J && JOIN[n]) { kact(s, JOIN[n], s.since(JOIN[n])); GK.save(); kact(s, n, k); GK.blend(smooth(k, 0, J)); K.actor.updateMatrixWorld(true) } else kact(s, n, k) }
   // ---- 立っている金森
   const S = kg.scene, sb = (n) => S.getObjectByName(n), ms = mouths(S), sem = kg.userData.vrm.expressionManager, GS = glide(S), hip0 = sb('hips').position.clone(), rest0 = []; prep(S); root.add(S); S.traverse((o) => { if (o.isBone) rest0.push([o, o.quaternion.clone()]) }); applyLook(S, { sun, ...KLOOK }); S.add(Ticket); Ticket.scale.setScalar(1.25)
-  const cap = HeadSnow.clone(); cap.visible = false; cap.position.set(0, 0, 0); cap.rotation.set(0, 0, 0); cap.scale.set(.80, .72, .80); cap.position.y = .045; sb('neck').add(cap); const kBrush = Brush.clone(); root.add(kBrush)
+  const cap = HeadSnow.clone(); cap.visible = false; cap.position.set(0, 0, 0); cap.rotation.set(0, 0, 0); cap.scale.set(.92, .80, .96); cap.position.y = .046; sb('neck').add(cap); const kBrush = Brush.clone(); root.add(kBrush)
   const still = () => { for (const [o, q] of rest0) o.quaternion.copy(q); for (const [k, r] of Object.entries(poses.poses.stand.bones)) sb(k)?.quaternion.fromArray(r.rotation); sb('hips').position.copy(hip0) }; still(); S.updateMatrixWorld(true)
   const AT = (n) => n === 1 ? [KA, .55, 0] : n === 23 ? [KTK, 0, .22] : n < 26 ? [KH, 0, 0] : [KT, 1.78, 0]
   function sact(s, n, k, dr) {

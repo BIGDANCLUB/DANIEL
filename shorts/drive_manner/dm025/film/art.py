@@ -60,8 +60,8 @@ def bake():
 
     title = Image.new("RGBA", (1080, 458), "black")
     ImageDraw.Draw(title).rectangle((0, 450, 1079, 457), fill=GOLD)
-    line(title, "雪を乗せて", "雪", 108, 124, True)
-    line(title, "走る男", "走る", 222, 140, True)
+    line(title, "雪を乗せて", "雪", 104, 112, True)
+    line(title, "走る男", "走る", 224, 130, True)
     title.save(ART / "title.png")
     for s in SLOTS:
         if not s["art"].startswith("talk"):
@@ -82,7 +82,7 @@ def bake():
     p = Image.new("RGBA", (1000, 300), "#cb1421")
     d = ImageDraw.Draw(p)
     d.rectangle((9, 9, 990, 290), outline=WHITE, width=7)
-    center(d, 500, 146, "となりの車は、10分でした。", 74, GOLD)
+    center(d, 500, 146, "となりの車は、10分でした。", 68, GOLD)
     p = p.rotate(-2, resample=Image.Resampling.BICUBIC, expand=True)
     p.resize((SAFE["wide"], round(p.height * SAFE["wide"] / p.width)), Image.Resampling.LANCZOS).save(
         ART / "result.png"

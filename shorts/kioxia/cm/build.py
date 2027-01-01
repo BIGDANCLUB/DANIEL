@@ -178,7 +178,7 @@ def scene(t, T, g):
         text(d, (60 + x, 540), "AIは進化した。", 262, K, "lm")
     elif t < c3:                                       # 2 水色「ボーナスは、追いついているか？」
         g.paste(CYAN, (0, 0, W, H)); u = t - c2; y = 1100 * (1 - ease(u / 0.35))
-        x = twolor(d, 80, 90 + y, [("追加ボーナス", K), ("は、", Wh)], 210)
+        x = twolor(d, 80, 90 + y, [("社員のボーナス", K), ("は、", Wh)], 200)
         text(d, (80, 400 + y), "追いついて", 230, Wh); text(d, (80, 710 + y), "いるか？", 230, Wh)
     elif t < c4:                                       # 3 マゼンタ「2026 / 世界初 / 表 / 会長」
         g.paste(MAG, (0, 0, W, H)); u = t - c3
@@ -251,6 +251,8 @@ def scene(t, T, g):
         def stext(xy, s_, size, fill, anchor="la"):
             for o in (8, 5): d.text((xy[0] + o, xy[1] + o), s_, font=font(size), fill=(0, 0, 0), anchor=anchor)
             d.text(xy, s_, font=font(size), fill=fill, anchor=anchor)
+        d.text((W - 40, 34), "※写っている人物はフィクションのYouTuberです", font=font(34, 700), fill=(0, 0, 0), anchor="ra", stroke_width=4, stroke_fill=(0, 0, 0))
+        d.text((W - 40, 34), "※写っている人物はフィクションのYouTuberです", font=font(34, 700), fill=Wh, anchor="ra")
         if t < c7:
             v = t - T["l6"][0] + 0.1
             if v > 0: stext((W - 120, 430), reveal("積み上げ", v / 0.3), 200, Wh, "ra")

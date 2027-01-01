@@ -1,0 +1,282 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 2.22,
+  "art": "talk1",
+  "caption": "ラーメン屋、みっけ！右だ！",
+  "highlight": "右だ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 2.31,
+  "end": 3.95,
+  "art": "talk2",
+  "caption": "えっ、右からは入れないよ？",
+  "highlight": "右から",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "3",
+  "start": 4.04,
+  "end": 6.2,
+  "art": "talk3",
+  "caption": "看板？知らねぇな！",
+  "highlight": "知らねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 6.29,
+  "end": 8.61,
+  "art": "talk4",
+  "caption": "おい、早く途切れろよ！",
+  "highlight": "早く途切れろ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "5",
+  "start": 8.7,
+  "end": 10.65,
+  "art": "talk5",
+  "caption": "前、進んでくれよ！",
+  "highlight": "進んで",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "6",
+  "start": 10.74,
+  "end": 12.55,
+  "art": "talk6",
+  "caption": "今、曲がるとこだろ！",
+  "highlight": "曲がるとこ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "7",
+  "start": 12.64,
+  "end": 14.76,
+  "art": "talk7",
+  "caption": "うわぁ、後ろまでびっしり…。",
+  "highlight": "びっしり",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "8",
+  "start": 14.85,
+  "end": 16.65,
+  "art": "talk8",
+  "caption": "バスも止まってるじゃない！",
+  "highlight": "バスも",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "9",
+  "start": 16.74,
+  "end": 18.57,
+  "art": "talk9",
+  "caption": "誰か、ゆずれよ！",
+  "highlight": "ゆずれ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "10",
+  "start": 18.66,
+  "end": 19.53,
+  "art": "talk10",
+  "caption": "はぁ？",
+  "highlight": "はぁ？",
+  "row": 0,
+  "who": "taiko"
+ },
+ {
+  "n": "11",
+  "start": 19.62,
+  "end": 21.21,
+  "art": "talk11",
+  "caption": "そうだ、ぐるっと回ろう。",
+  "highlight": "ぐるっと",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "12",
+  "start": 21.3,
+  "end": 22.78,
+  "art": "talk12",
+  "caption": "まだ来んのかよ！",
+  "highlight": "まだ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "13",
+  "start": 22.87,
+  "end": 25.13,
+  "art": "talk13",
+  "caption": "左から入れば、すぐだろ！",
+  "highlight": "左から",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "14",
+  "start": 25.22,
+  "end": 27.32,
+  "art": "talk14",
+  "caption": "遠回りなんか、できるか！",
+  "highlight": "遠回り",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "15",
+  "start": 27.41,
+  "end": 29.41,
+  "art": "talk15",
+  "caption": "左からだと、すぐ入れた！",
+  "highlight": "すぐ入れた",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "16",
+  "start": 29.5,
+  "end": 31.09,
+  "art": "talk16",
+  "caption": "よし、途切れた！",
+  "highlight": "途切れた",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "17",
+  "start": 31.18,
+  "end": 33.3,
+  "art": "talk17",
+  "caption": "そこの黒い車、止まってください。",
+  "highlight": "止まって",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "18",
+  "start": 33.39,
+  "end": 35.28,
+  "art": "talk18",
+  "caption": "ここは、車両横断禁止です。",
+  "highlight": "横断禁止",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "19",
+  "start": 35.37,
+  "end": 37.36,
+  "art": "talk19",
+  "caption": "ラーメン、おいしかったぁ。",
+  "highlight": "おいしかった",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "20",
+  "start": 37.45,
+  "end": 39.29,
+  "art": "talk20",
+  "caption": "ちょっと曲がっただけだろ！",
+  "highlight": "ちょっと",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "21",
+  "start": 39.38,
+  "end": 40.64,
+  "art": "talk21",
+  "caption": "後ろを、見てください。",
+  "highlight": "後ろ",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "22",
+  "start": 40.73,
+  "end": 43.19,
+  "art": "talk22",
+  "caption": "6千円！？ラーメン6杯分！？",
+  "highlight": "6千円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 43.64,
+  "end": 45.52,
+  "art": "talk23",
+  "caption": "やっと、ラーメンだ！",
+  "highlight": "やっと",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 45.61,
+  "end": 47.28,
+  "art": "talk24",
+  "caption": "ランチの営業、終了です。",
+  "highlight": "終了",
+  "row": 0,
+  "who": "clerk"
+ },
+ {
+  "n": "25",
+  "start": 47.37,
+  "end": 48.84,
+  "art": "talk25",
+  "caption": "マジかよ！",
+  "highlight": "マジかよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 21.3,
+  "end": 22.85,
+  "art": "note12",
+  "caption": "3分後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "22",
+  "start": 40.78,
+  "end": 43.03,
+  "art": "note22",
+  "caption": "反則金 6,000円 ・ 1点",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "25",
+  "start": 49.13348,
+  "end": 50.73333,
+  "art": "result",
+  "caption": "回れば、1分でした。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

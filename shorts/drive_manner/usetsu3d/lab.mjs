@@ -1,0 +1,7 @@
+// 試しの画：shots.py から使う。list = [id, カメラ, その番号の声が始まってからの秒, 画の進み]
+export const who = { 1: 'kanamori', 2: 'minase', 3: 'kanamori', 4: 'kanamori', 5: 'otoko', 6: 'kanamori', 7: 'minase', 8: 'onna', 9: 'kanamori', 10: 'taiko', 11: 'minase', 12: 'kanamori', 13: 'otoko', 14: 'kanamori', 15: 'minase', 16: 'kanamori', 17: 'police', 18: 'police', 19: 'minase', 20: 'kanamori', 21: 'police', 22: 'kanamori', 23: 'kanamori', 24: 'clerk', 25: 'kanamori' }
+export async function shots({ list, w = 300, h = 406, cols = 10, file = 'shots' }) {
+  const { studio } = await import('./views.mjs'), st = await studio({ width: w, height: h, quality: 1024 }), cv = document.createElement('canvas'); cv.width = w * cols; cv.height = h * Math.ceil(list.length / cols); const x = cv.getContext('2d'); x.font = '15px sans-serif'; x.fillStyle = '#0f0'; const err = []
+  list.forEach(([id, name, c = .6, u = .5], i) => { const n = parseInt(id), m = window.QUIET ? { amp: 0, w: {} } : { amp: .8, w: { aa: .7 } }, b = (q) => (q - 1) * 2.05; try { st.render({ since: (q) => b(n) + c - b(q), t: b(n) + c, id: String(id), name, u, ct: c, sec: u * 1.2, cueU: .5, mouth: { [who[n]]: m } }) } catch (e) { err.push(id + name + ' ' + e.message + ' ' + String(e.stack).split('\n')[1]); return } x.drawImage(st.renderer.domElement, (i % cols) * w, Math.floor(i / cols) * h); x.fillText(id + ' ' + name + ' ' + c, (i % cols) * w + 5, Math.floor(i / cols) * h + 17) })
+  return { [file]: cv.toDataURL('image/jpeg', .9), err: JSON.stringify(err) }
+}

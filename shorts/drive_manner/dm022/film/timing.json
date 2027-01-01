@@ -1,0 +1,302 @@
+[
+ {
+  "n": "1",
+  "who": "kanamori",
+  "file": "lines/01_kanamori.wav",
+  "text": "ラーメン屋、みっけ！右だ！",
+  "start": 0.05,
+  "end": 2.19,
+  "trim10ms": [
+   0,
+   214
+  ]
+ },
+ {
+  "n": "2",
+  "who": "minase",
+  "file": "lines/02_minase.wav",
+  "text": "えっ、右からは入れないよ？",
+  "start": 2.31,
+  "end": 3.92,
+  "trim10ms": [
+   0,
+   161
+  ]
+ },
+ {
+  "n": "3",
+  "who": "kanamori",
+  "file": "lines/03_kanamori.wav",
+  "text": "看板？知らねぇな！",
+  "start": 4.04,
+  "end": 6.17,
+  "trim10ms": [
+   0,
+   213
+  ]
+ },
+ {
+  "n": "4",
+  "who": "kanamori",
+  "file": "lines/04_kanamori.wav",
+  "text": "おい、早く途切れろよ！",
+  "start": 6.29,
+  "end": 8.58,
+  "trim10ms": [
+   0,
+   229
+  ]
+ },
+ {
+  "n": "5",
+  "who": "otoko",
+  "file": "lines/05_otoko.wav",
+  "text": "前、進んでくれよ！",
+  "start": 8.7,
+  "end": 10.62,
+  "trim10ms": [
+   0,
+   192
+  ]
+ },
+ {
+  "n": "6",
+  "who": "kanamori",
+  "file": "lines/06_kanamori.wav",
+  "text": "今、曲がるとこだろ！",
+  "start": 10.74,
+  "end": 12.52,
+  "trim10ms": [
+   0,
+   178
+  ]
+ },
+ {
+  "n": "7",
+  "who": "minase",
+  "file": "lines/07_minase.wav",
+  "text": "うわぁ、後ろまでびっしり…。",
+  "start": 12.64,
+  "end": 14.73,
+  "trim10ms": [
+   0,
+   209
+  ]
+ },
+ {
+  "n": "8",
+  "who": "onna",
+  "file": "lines/08_onna.wav",
+  "text": "バスも止まってるじゃない！",
+  "start": 14.85,
+  "end": 16.62,
+  "trim10ms": [
+   0,
+   177
+  ]
+ },
+ {
+  "n": "9",
+  "who": "kanamori",
+  "file": "lines/09_kanamori.wav",
+  "text": "誰か、ゆずれよ！",
+  "start": 16.74,
+  "end": 18.54,
+  "trim10ms": [
+   0,
+   180
+  ]
+ },
+ {
+  "n": "10",
+  "who": "taiko",
+  "file": "lines/10_taiko.wav",
+  "text": "はぁ？",
+  "start": 18.66,
+  "end": 19.5,
+  "trim10ms": [
+   0,
+   84
+  ]
+ },
+ {
+  "n": "11",
+  "who": "minase",
+  "file": "lines/11_minase.wav",
+  "text": "そうだ、ぐるっと回ろう。",
+  "start": 19.62,
+  "end": 21.18,
+  "trim10ms": [
+   0,
+   156
+  ]
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "file": "lines/12_kanamori.wav",
+  "text": "まだ来んのかよ！",
+  "start": 21.3,
+  "end": 22.75,
+  "trim10ms": [
+   0,
+   145
+  ]
+ },
+ {
+  "n": "13",
+  "who": "otoko",
+  "file": "lines/13_otoko.wav",
+  "text": "左から入れば、すぐだろ！",
+  "start": 22.87,
+  "end": 25.1,
+  "trim10ms": [
+   0,
+   223
+  ]
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "file": "lines/14_kanamori.wav",
+  "text": "遠回りなんか、できるか！",
+  "start": 25.22,
+  "end": 27.29,
+  "trim10ms": [
+   0,
+   207
+  ]
+ },
+ {
+  "n": "15",
+  "who": "minase",
+  "file": "lines/15_minase.wav",
+  "text": "左からだと、すぐ入れた！",
+  "start": 27.41,
+  "end": 29.38,
+  "trim10ms": [
+   0,
+   197
+  ]
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "file": "lines/16_kanamori.wav",
+  "text": "よし、途切れた！",
+  "start": 29.5,
+  "end": 31.06,
+  "trim10ms": [
+   0,
+   156
+  ]
+ },
+ {
+  "n": "17",
+  "who": "police",
+  "file": "lines/17_police.wav",
+  "text": "そこの黒い車、止まってください。",
+  "start": 31.18,
+  "end": 33.27,
+  "trim10ms": [
+   0,
+   209
+  ]
+ },
+ {
+  "n": "18",
+  "who": "police",
+  "file": "lines/18_police.wav",
+  "text": "ここは、車両横断禁止です。",
+  "start": 33.39,
+  "end": 35.25,
+  "trim10ms": [
+   0,
+   186
+  ]
+ },
+ {
+  "n": "19",
+  "who": "minase",
+  "file": "lines/19_minase.wav",
+  "text": "ラーメン、おいしかったぁ。",
+  "start": 35.37,
+  "end": 37.33,
+  "trim10ms": [
+   0,
+   196
+  ]
+ },
+ {
+  "n": "20",
+  "who": "kanamori",
+  "file": "lines/20_kanamori.wav",
+  "text": "ちょっと曲がっただけだろ！",
+  "start": 37.45,
+  "end": 39.26,
+  "trim10ms": [
+   0,
+   181
+  ]
+ },
+ {
+  "n": "21",
+  "who": "police",
+  "file": "lines/21_police.wav",
+  "text": "後ろを、見てください。",
+  "start": 39.38,
+  "end": 40.61,
+  "trim10ms": [
+   0,
+   123
+  ]
+ },
+ {
+  "n": "22",
+  "who": "kanamori",
+  "file": "lines/22_kanamori.wav",
+  "text": "6千円！？ラーメン6杯分！？",
+  "start": 40.73,
+  "end": 43.52,
+  "trim10ms": [
+   0,
+   279
+  ]
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "file": "lines/23_kanamori.wav",
+  "text": "やっと、ラーメンだ！",
+  "start": 43.64,
+  "end": 45.49,
+  "trim10ms": [
+   0,
+   185
+  ]
+ },
+ {
+  "n": "24",
+  "who": "clerk",
+  "file": "lines/24_clerk.wav",
+  "text": "ランチの営業、終了です。",
+  "start": 45.61,
+  "end": 47.25,
+  "trim10ms": [
+   0,
+   164
+  ]
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "file": "lines/25_kanamori.wav",
+  "text": "マジかよ！",
+  "start": 47.37,
+  "end": 48.81,
+  "trim10ms": [
+   0,
+   144
+  ]
+ }
+]

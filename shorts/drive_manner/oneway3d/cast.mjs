@@ -28,7 +28,7 @@ const blink = (t, list) => Math.max(...list.map((b) => 1 - ease(Math.abs(t - b),
 
 export async function kanamori(car) {
   const [asset, { poses }] = await Promise.all([
-    load('kanamori/out/kanamori_v2.vrm'),
+    load(globalThis.KANAMORI ?? 'kanamori/out/kanamori_v2.vrm'),
     fetch(file('kanamori/out/poses.json')).then((r) => r.json()),
   ])
   const actor = asset.scene,

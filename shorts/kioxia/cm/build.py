@@ -132,13 +132,13 @@ def scene(t, T, g):
             twolor(d, 70, 40, [(reveal("世界", v / 0.2), K), (reveal("初", (v - 0.2) / 0.1), Wh)], 150)
             text(d, (70, 250), reveal("利益3.5兆円企業が", (v - 0.3) / 0.5), 118, Wh)
             if v > 0.9:                                # 比較表
-                rows = [("サムスン", "8,400万円", Wh, K), ("SKハイニックス", "8,500万円", Wh, K), ("国宝（社員）", "10万円", YEL, K)]
+                rows = [("サムスン", "8,400万円", Wh, K), ("SKハイニックス", "8,500万円", Wh, K), ("国宝（社員の追加ボーナス）", "わずか10万円", YEL, K)]
                 for i, (a_, b_, bg, fg) in enumerate(rows):
                     p = ease((v - 0.9 - i * 0.18) / 0.3)
                     if p <= 0: continue
                     y = 440 + i * 150; x0 = int(70 - 800 * (1 - p))
                     d.rectangle((x0, y, x0 + 1130, y + 130), fill=bg)
-                    text(d, (x0 + 30, y + 65), a_, 74, fg, "lm"); text(d, (x0 + 1100, y + 65), b_, 96, MAG if i == 2 else fg, "rm")
+                    text(d, (x0 + 30, y + 65), a_, 44 if i == 2 else 74, fg, "lm"); text(d, (x0 + 1100, y + 65), b_, 84 if i == 2 else 96, MAG if i == 2 else fg, "rm")
                 text(d, (70, 905), "特別ボーナス（報道・SNSより。国宝は業績連動の上乗せ額。条件は各社で異なる）", 30, Wh, wt=500)
             if v > 1.5:                                # 会長の写真
                 if CH is None: CH = chair().resize((520, 520), Image.LANCZOS)

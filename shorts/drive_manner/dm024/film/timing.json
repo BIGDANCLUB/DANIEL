@@ -1,11 +1,35 @@
 [
  {
+  "n": "3",
+  "who": "minase",
+  "file": "lines/03_minase.wav",
+  "text": "久しぶりの着物、うれしいな。",
+  "start": 0.05,
+  "end": 2.45,
+  "trim10ms": [
+   0,
+   240
+  ]
+ },
+ {
+  "n": "4",
+  "who": "minase",
+  "file": "lines/04_minase.wav",
+  "text": "歩いて行こっと。",
+  "start": 2.57,
+  "end": 3.69,
+  "trim10ms": [
+   0,
+   112
+  ]
+ },
+ {
   "n": "1",
   "who": "kirara",
   "file": "lines/01_kirara.wav",
   "text": "着物で初詣、映えるわぁ！",
-  "start": 0.05,
-  "end": 2.85,
+  "start": 3.81,
+  "end": 6.61,
   "trim10ms": [
    0,
    280
@@ -16,35 +40,11 @@
   "who": "kirara",
   "file": "lines/02_kirara.wav",
   "text": "歩くとか、絶対無理！",
-  "start": 2.97,
-  "end": 5.02,
+  "start": 6.73,
+  "end": 8.78,
   "trim10ms": [
    0,
    205
-  ]
- },
- {
-  "n": "3",
-  "who": "minase",
-  "file": "lines/03_minase.wav",
-  "text": "久しぶりの着物、うれしいな。",
-  "start": 5.14,
-  "end": 7.54,
-  "trim10ms": [
-   0,
-   240
-  ]
- },
- {
-  "n": "4",
-  "who": "minase",
-  "file": "lines/04_minase.wav",
-  "text": "私は、歩いて行こっと。",
-  "start": 7.66,
-  "end": 9.41,
-  "trim10ms": [
-   0,
-   175
   ]
  },
  {
@@ -52,8 +52,8 @@
   "who": "kirara",
   "file": "lines/05_kirara.wav",
   "text": "このまま、車で行っちゃお！",
-  "start": 9.53,
-  "end": 11.19,
+  "start": 8.9,
+  "end": 10.56,
   "trim10ms": [
    0,
    166
@@ -64,8 +64,8 @@
   "who": "minase",
   "file": "lines/06_minase.wav",
   "text": "えっ、着物で運転するの…？",
-  "start": 11.31,
-  "end": 13.42,
+  "start": 10.68,
+  "end": 12.79,
   "trim10ms": [
    0,
    211
@@ -76,8 +76,8 @@
   "who": "kirara",
   "file": "lines/07_kirara.wav",
   "text": "ちょっと、袖がじゃま！",
-  "start": 13.54,
-  "end": 15.36,
+  "start": 12.91,
+  "end": 14.73,
   "trim10ms": [
    0,
    182
@@ -88,8 +88,8 @@
   "who": "kirara",
   "file": "lines/08_kirara.wav",
   "text": "帯で、背中がつかない！",
-  "start": 15.48,
-  "end": 18.07,
+  "start": 14.85,
+  "end": 17.44,
   "trim10ms": [
    0,
    259
@@ -100,8 +100,8 @@
   "who": "kirara",
   "file": "lines/09_kirara.wav",
   "text": "もう、草履がすべる！",
-  "start": 18.19,
-  "end": 20.42,
+  "start": 17.56,
+  "end": 19.79,
   "trim10ms": [
    0,
    223
@@ -112,8 +112,8 @@
   "who": "minase",
   "file": "lines/10_minase.wav",
   "text": "ふう、着いた。いいお天気。",
-  "start": 20.54,
-  "end": 23.64,
+  "start": 19.91,
+  "end": 23.01,
   "trim10ms": [
    0,
    310
@@ -124,8 +124,8 @@
   "who": "kirara",
   "file": "lines/11_kirara.wav",
   "text": "あ、空いてる！ここに停めよ！",
-  "start": 23.76,
-  "end": 25.67,
+  "start": 23.13,
+  "end": 25.04,
   "trim10ms": [
    0,
    191
@@ -136,8 +136,8 @@
   "who": "kirara",
   "file": "lines/12_kirara.wav",
   "text": "あれ、ブレーキどこ？",
-  "start": 25.79,
-  "end": 27.17,
+  "start": 25.16,
+  "end": 26.54,
   "trim10ms": [
    0,
    138
@@ -148,8 +148,8 @@
   "who": "kirara",
   "file": "lines/13_kirara.wav",
   "text": "これだ、えいっ！",
-  "start": 27.29,
-  "end": 28.35,
+  "start": 26.66,
+  "end": 27.72,
   "trim10ms": [
    0,
    106
@@ -160,35 +160,11 @@
   "who": "kirara",
   "file": "lines/14_kirara.wav",
   "text": "きゃあ！違う違う、止まってぇ！",
-  "start": 28.47,
-  "end": 30.99,
+  "start": 27.84,
+  "end": 30.36,
   "trim10ms": [
    0,
    252
-  ]
- },
- {
-  "n": "16",
-  "who": "kirara",
-  "file": "lines/16_kirara.wav",
-  "text": "はぁ！？なんで柵があるのよ！",
-  "start": 31.11,
-  "end": 33.31,
-  "trim10ms": [
-   0,
-   220
-  ]
- },
- {
-  "n": "18",
-  "who": "kirara",
-  "file": "lines/18_kirara.wav",
-  "text": "草履のせいよ！",
-  "start": 33.43,
-  "end": 34.79,
-  "trim10ms": [
-   0,
-   136
   ]
  },
  {
@@ -196,35 +172,119 @@
   "who": "kirara",
   "file": "lines/20_kirara.wav",
   "text": "泣きたいのは、こっちよ！",
-  "start": 34.91,
-  "end": 36.25,
+  "start": 30.48,
+  "end": 31.82,
   "trim10ms": [
    0,
    134
   ]
  },
  {
-  "n": "15",
-  "who": "minase",
-  "file": "lines/15_minase.wav",
-  "text": "えっ、さっきの人！？",
-  "start": 36.37,
-  "end": 37.82,
+  "n": "25",
+  "who": "priest",
+  "file": "lines/25_priest.wav",
+  "text": "大丈夫ですか！？お怪我は？",
+  "start": 31.94,
+  "end": 33.48,
   "trim10ms": [
    0,
-   145
+   154
   ]
  },
  {
-  "n": "17",
-  "who": "minase",
-  "file": "lines/17_minase.wav",
-  "text": "アクセル、踏んじゃったんだ…。",
-  "start": 37.94,
-  "end": 39.78,
+  "n": "16",
+  "who": "kirara",
+  "file": "lines/16_kirara.wav",
+  "text": "はぁ！？なんで柵があるのよ！",
+  "start": 33.6,
+  "end": 35.8,
   "trim10ms": [
    0,
-   184
+   220
+  ]
+ },
+ {
+  "n": "26",
+  "who": "priest",
+  "file": "lines/26_priest.wav",
+  "text": "柵は、ずっと前からありますよ。",
+  "start": 35.92,
+  "end": 38.36,
+  "trim10ms": [
+   0,
+   244
+  ]
+ },
+ {
+  "n": "27",
+  "who": "kirara",
+  "file": "lines/27_kirara.wav",
+  "text": "こんな所に、作るほうが悪いでしょ！",
+  "start": 38.48,
+  "end": 41.13,
+  "trim10ms": [
+   0,
+   265
+  ]
+ },
+ {
+  "n": "28",
+  "who": "priest",
+  "file": "lines/28_priest.wav",
+  "text": "アクセルを、踏みましたよね？",
+  "start": 41.25,
+  "end": 42.74,
+  "trim10ms": [
+   0,
+   149
+  ]
+ },
+ {
+  "n": "18",
+  "who": "kirara",
+  "file": "lines/18_kirara.wav",
+  "text": "草履のせいよ！",
+  "start": 42.86,
+  "end": 44.22,
+  "trim10ms": [
+   0,
+   136
+  ]
+ },
+ {
+  "n": "29",
+  "who": "minase",
+  "file": "lines/29_minase.wav",
+  "text": "うわぁ、逆ギレしてる…。",
+  "start": 44.34,
+  "end": 46.43,
+  "trim10ms": [
+   0,
+   209
+  ]
+ },
+ {
+  "n": "30",
+  "who": "priest",
+  "file": "lines/30_priest.wav",
+  "text": "警察に連絡します。修理代も、お願いしますね。",
+  "start": 46.55,
+  "end": 49.6,
+  "trim10ms": [
+   0,
+   305
+  ]
+ },
+ {
+  "n": "22",
+  "who": "kirara",
+  "file": "lines/22_kirara.wav",
+  "text": "ええっ、修理代！？",
+  "start": 49.72,
+  "end": 51.42,
+  "trim10ms": [
+   0,
+   170
   ]
  },
  {
@@ -232,35 +292,11 @@
   "who": "minase",
   "file": "lines/19_minase.wav",
   "text": "歩いて来て、よかった…。",
-  "start": 39.9,
-  "end": 41.44,
+  "start": 51.54,
+  "end": 53.08,
   "trim10ms": [
    0,
    154
-  ]
- },
- {
-  "n": "22",
-  "who": "kirara",
-  "file": "lines/22_kirara.wav",
-  "text": "うそ、柵がバキバキ！？",
-  "start": 41.56,
-  "end": 44.24,
-  "trim10ms": [
-   0,
-   268
-  ]
- },
- {
-  "n": "23",
-  "who": "kirara",
-  "file": "lines/23_kirara.wav",
-  "text": "警察にも、連絡しなきゃ…。",
-  "start": 44.36,
-  "end": 46.8,
-  "trim10ms": [
-   0,
-   244
   ]
  },
  {
@@ -268,8 +304,8 @@
   "who": "kirara",
   "file": "lines/24_kirara.wav",
   "text": "もう、最悪ーっ！！",
-  "start": 46.92,
-  "end": 48.74,
+  "start": 53.2,
+  "end": 55.02,
   "trim10ms": [
    0,
    182

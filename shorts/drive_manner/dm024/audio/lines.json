@@ -26,10 +26,10 @@
  {
   "n": "04",
   "who": "minase",
-  "text": "私は、歩いて行こっと。",
+  "text": "歩いて行こっと。",
   "file": "lines/04_minase.wav",
-  "sec": 1.75,
-  "take": "takes/06_minase_np4.wav"
+  "sec": 1.12,
+  "take": "takes/04_minase_np0.wav"
  },
  {
   "n": "05",
@@ -45,7 +45,7 @@
   "text": "えっ、着物で運転するの…？",
   "file": "lines/06_minase.wav",
   "sec": 2.11,
-  "take": "takes/04_minase_nf1.wav"
+  "take": "takes/06_minase_drive.wav"
  },
  {
   "n": "07",
@@ -170,10 +170,10 @@
  {
   "n": "22",
   "who": "kirara",
-  "text": "うそ、柵がバキバキ！？",
+  "text": "ええっ、修理代！？",
   "file": "lines/22_kirara.wav",
-  "sec": 2.68,
-  "take": "takes/22_kirara_nf1.wav"
+  "sec": 1.7,
+  "take": "takes/22_kirara_nf3.wav"
  },
  {
   "n": "23",
@@ -190,5 +190,53 @@
   "file": "lines/24_kirara.wav",
   "sec": 1.82,
   "take": "takes/24_kirara_nf0.wav"
+ },
+ {
+  "n": "25",
+  "who": "priest",
+  "text": "大丈夫ですか！？お怪我は？",
+  "file": "lines/25_priest.wav",
+  "sec": 1.54,
+  "take": "takes/25_priest_nf1.wav"
+ },
+ {
+  "n": "26",
+  "who": "priest",
+  "text": "柵は、ずっと前からありますよ。",
+  "file": "lines/26_priest.wav",
+  "sec": 2.44,
+  "take": "takes/26_priest_np4.wav"
+ },
+ {
+  "n": "27",
+  "who": "kirara",
+  "text": "こんな所に、作るほうが悪いでしょ！",
+  "file": "lines/27_kirara.wav",
+  "sec": 2.65,
+  "take": "takes/27_kirara_nf1.wav"
+ },
+ {
+  "n": "28",
+  "who": "priest",
+  "text": "アクセルを、踏みましたよね？",
+  "file": "lines/28_priest.wav",
+  "sec": 1.49,
+  "take": "takes/28_priest_np2.wav"
+ },
+ {
+  "n": "29",
+  "who": "minase",
+  "text": "うわぁ、逆ギレしてる…。",
+  "file": "lines/29_minase.wav",
+  "sec": 2.09,
+  "take": "takes/29_minase_np4.wav"
+ },
+ {
+  "n": "30",
+  "who": "priest",
+  "text": "警察に連絡します。修理代も、お願いしますね。",
+  "file": "lines/30_priest.wav",
+  "sec": 3.05,
+  "take": "takes/30_priest_np0.wav"
  }
 ]

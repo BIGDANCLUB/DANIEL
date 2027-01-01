@@ -12,7 +12,7 @@
 1
 ],
 "4": [
-"takes/06_minase_np4.wav",
+"takes/04_minase_np0.wav",
 1
 ],
 "5": [
@@ -20,7 +20,7 @@
 1
 ],
 "6": [
-"takes/04_minase_nf1.wav",
+"takes/06_minase_drive.wav",
 1
 ],
 "7": [
@@ -84,7 +84,7 @@
 1
 ],
 "22": [
-"takes/22_kirara_nf1.wav",
+"takes/22_kirara_nf3.wav",
 1
 ],
 "23": [
@@ -93,6 +93,30 @@
 ],
 "24": [
 "takes/24_kirara_nf0.wav",
+1
+],
+"25": [
+"takes/25_priest_nf1.wav",
+1
+],
+"26": [
+"takes/26_priest_np4.wav",
+1
+],
+"27": [
+"takes/27_kirara_nf1.wav",
+1
+],
+"28": [
+"takes/28_priest_np2.wav",
+1
+],
+"29": [
+"takes/29_minase_np4.wav",
+1
+],
+"30": [
+"takes/30_priest_np0.wav",
 1
 ]
 }

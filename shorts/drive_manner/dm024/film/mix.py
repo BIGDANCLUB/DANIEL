@@ -6,8 +6,8 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kirara": .112, "minase": .112}; UP = {"24": 1.08, "14": .90}
-PAN = {"kirara": -.04, "minase": .06}
+LV = {"kirara": .112, "minase": .112, "priest": .110}; UP = {"24": 1.08, "14": .90}
+PAN = {"kirara": -.04, "minase": .06, "priest": .04}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
 for l in lines:
@@ -63,14 +63,14 @@ HIT = st("14") + 1.55
 # 子どもの泣き声：ぶつかったあとから最後まで。セリフの間は小さく、後ろの席の画で大きく
 b = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", "../../dm008/audio/cry/bed.wav", "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.; b = b / level(b); n0 = round((HIT + .55) * R); m = N - n0; b = np.tile(b, m // len(b) + 1)[:m]; q = np.arange(m) / R + HIT + .55
 g = .010 + 0 * q
-for n, name, v in (("20", "kid", .026), ("24", "end", .014), ("16", "bent", .020)): s = S[n, name]; g = np.maximum(g, v * np.clip((q - s["start"] + .05) / .15, 0, 1) * np.clip((s["end"] + .05 - q) / .15, 0, 1))
+for n, name, v in (("20", "kid", .026), ("24", "end", .014), ("25", "bent", .018)): s = S[n, name]; g = np.maximum(g, v * np.clip((q - s["start"] + .05) / .15, 0, 1) * np.clip((s["end"] + .05 - q) / .15, 0, 1))
 g *= np.clip((q - q[0]) / .3, 0, 1) * np.clip((D - q) / .25, 0, 1); k = np.ones(1200) / 1200; fx[n0:] += (b * np.convolve(g, k, "same"))[:, None] * [1.02, .98]
 shutter(st("1") + .80); paper(at("1", "twirl") + .15, .030); paper(at("1", "twirl") + .75, .024); [step(st("2") + .06 + .24 * z, .018) for z in range(6)]; knock(at("5", "kSit") - .04, .030); engine(at("5", "kid") + .05, .9, .020); [step(at("6", "mWalk") + .12 + .36 * z, .022) for z in range(5)]; engine(st("7") - .05, 1.8, .011); paper(st("7") + .25, .030); paper(st("8") + .3, .022); screech(at("9", "slip") + .36, .16, .009); engine(st("11") + .05, 1.3, .020)
 tick(at("12", "pedal") + .30, .5, .030); knock(st("13") + .34, .040); engine(st("13") + .42, 1.0, .030, 44, 70); engine(st("14") - .02, 1.62, .040, 52, 86); hit(HIT, .085); add(HIT, noise(.42, 2) * np.exp(-T_(.42) * 12), .036); [tok(HIT + .10 + z, .034, p) for z, p in ((0, .8), (.09, 1.2), (.21, .9), (.34, 1.4), (.52, 1.1))]; add(HIT + .5, noise(1.6, 2) * np.sin(np.pi * T_(1.6) / 1.6), .007)
 # 数は1話で15回くらいまで。話の節目だけ
 se("short_start_chirin", .02, .030, .9); se("shine_kiraan_maou", at("1", "twirl"), .036, .6); se("question_hatena_maou", st("6") - .02, .030, .5); se("pikon", st("5") - .02, .026, .6); se("xylophone_transition", st("3") - .02, .030, .9); engine(at("6", "mWalk") + .05, 1.3, .026)
-se("tsukkomi_bishi", st("9") + .4, .028, .4); se("whoosh_shu", at("11", "lotIn"), .028, .5); se("mokugyo_pokupoku", at("12", "pedal"), .032, .7); se("shakiin_01", st("13") + .02, .036, .5); se("doon_heavy", HIT + .02, .052, .9)
-se("jan", at("17", "far"), .030, .7); se("tear_drop", st("19") + .5, .030, .5); se("shock_piano", st("22") + .02, .048, .9); se("chin_bell_failure_sad_ending", en("24") - .02, .058, 1.6)
+se("whoosh_shu", at("11", "lotIn"), .028, .5); se("mokugyo_pokupoku", at("12", "pedal"), .032, .7); se("shakiin_01", st("13") + .02, .036, .5); se("doon_heavy", HIT + .02, .052, .9)
+se("jan", at("29", "far"), .030, .7); [step(st("25") + .05 + .30 * z, .030) for z in range(5)]; se("tsukkomi_bishi", st("28") + .05, .030, .4); se("whoosh_shu", st("16") - .05, .026, .4); se("tear_drop", st("19") + .5, .030, .5); se("shock_piano", st("22") + .02, .048, .9); se("chin_bell_failure_sad_ending", en("24") - .02, .058, 1.6)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)
 fx *= (1 - .40 * np.interp(t * 100, np.arange(len(act)), act))[:, None]        # セリフの間は効果音を下げる

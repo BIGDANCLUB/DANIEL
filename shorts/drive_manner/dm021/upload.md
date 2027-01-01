@@ -1,4 +1,4 @@
-# DM-021 投稿用（本番を書き出した。完成の返事待ち・50.4秒：shorts/release/drive_manner/DM-021_draft1.mp4）
+# DM-021 投稿用（本番を書き出した。完成の返事待ち・51.9秒：shorts/release/drive_manner/DM-021_draft2.mp4）
 ## タイトル
 駐車料金を踏み倒して「ちょろい」…1週間後、全部映っていた男の末路 #ドライブマナー #shorts
 ## 概要欄

@@ -1,6 +1,6 @@
 // DM-024 の画（1080×1462）。front(人, 距離, 横, 高さ, 画角, 見る高さ)＝その人の正面から。car(目, 見る先)＝車の座標。
 import * as T from 'three'
-import { KS, MS, MY, TURN, TORII } from './cast.mjs'
+import { KS, MS, MY, TURN, TORII, KL, PL } from './cast.mjs'
 import { SX, HIT } from './stage.mjs'
 const lens = (eye, at, fov, x = {}) => ({ eye, at, fov, radius: 7, ...x })
 export function cameraFor(set, name, u, id = '', s = {}) {
@@ -11,7 +11,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'selfie': { const q = u * u * (3 - 2 * u); return front('K', 1.95 - .55 * q, .95 - .85 * q, -.12 + .10 * q, 44 - 2 * q, -.13, Math.PI) }
     case 'twirl': { const a = Math.PI - .55 + .75 * u; return lens([KS[0] + 2.75 * Math.sin(a), .85 + .45 * u, KS[1] + 2.75 * Math.cos(a)], [KS[0], .98, KS[1]], 44, { no: ['M'] }) }
     case 'kWalk': { const p = c.K.actor.position; return lens([p.x + .85 - .35 * u, 1.18, p.z + 2.5 - .25 * u], [p.x - .10, 1.12, p.z], 44, { no: ['M'] }) }
-    case 'orbit': { const e = Math.max(0, s.since(3) + .05), D = 4.5, q = Math.min(1, e / D), w = q < .12 ? q * q / .24 : q > .8 ? .84 - (1 - q) * (1 - q) / .4 : q - .06, W0 = w / .84, a = MY - .55 + (2 * Math.PI + .55) * Math.min(1, W0), r = 2.30 - .55 * Math.max(0, (q - .82) / .18); return lens([MS[0] + r * Math.sin(a), 1.05 + .38 * q, MS[1] + r * Math.cos(a)], [MS[0], .84 + .34 * Math.max(0, (q - .72) / .28), MS[1]], 46 - 4 * q, { radius: 6 }) }
+    case 'orbit': { const e = Math.max(0, s.since(3) + .05), D = 3.55, q = Math.min(1, e / D), w = q < .12 ? q * q / .24 : q > .8 ? .84 - (1 - q) * (1 - q) / .4 : q - .06, W0 = w / .84, a = MY - .55 + (2 * Math.PI + .55) * Math.min(1, W0), r = 2.30 - .55 * Math.max(0, (q - .82) / .18); return lens([MS[0] + r * Math.sin(a), 1.05 + .38 * q, MS[1] + r * Math.cos(a)], [MS[0], .84 + .34 * Math.max(0, (q - .72) / .28), MS[1]], 46 - 4 * q, { radius: 6 }) }
     case 'kFull': return lens([SX + .75, 1.25, 16.2 + .2 * u], [SX - .15, 1.02, 20.2], 40)
     case 'mIn': return front('M', 1.75, .25, -.02, 41 - 3 * u, -.14, -.72, { no: ['K'] })
     case 'both': return lens([SX - 1.75, 1.45, 15.9 + .2 * u], [SX + .92, 1.12, 19.5], 40)
@@ -39,12 +39,21 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'mJito': return front('M', 1.30, -.10, .0, 41 - 5 * u, -.05, -.80, { no: ['K'] })
     case 'mSigh': return front('M', 1.45, .24, -.02, 41 - 3 * u, -.10, -.80, { no: ['K'] })
     case 'mFar': return front('M', 1.65, -.20, .0, 42 - 3 * u, -.12, -.80, { no: ['K'] })
-    case 'far': return lens([TURN[0] + 1.25, 1.62, TURN[1] - 2.5 + .15 * u], [-17.0, .92, -.2], 44, { radius: 9 })
+    case 'far': return lens([TURN[0] + 1.55, 1.62, TURN[1] - 2.2 + .15 * u], [-15.4, 1.0, -3.0], 40, { radius: 9 })
     case 'kShock': return front('K', 1.75, .05, .0, 44 - 5 * u, -.04, Math.PI + .35, { no: ['M'] })
     case 'mFirm': return front('M', 1.35, .12, .0, 40 - 3 * u, -.07, 1.75, { no: ['K'] })
     case 'kFold': return front('K', 1.55 - .1 * u, -.10, .0, 43 - 3 * u, -.13, Math.PI + .35, { no: ['M'] })
+    case 'pRun': { const p = c.who.P.position; return lens([p.x - 2.3, 1.45, p.z - .75], [p.x, 1.32, p.z], 42, { no: ['K', 'M'] }) }
+    case 'duo': return lens([-19.35 + .15 * u, 1.55, -4.6], [-16.9, 1.22, -2.75], 40, { radius: 8, no: ['M'] })
+    case 'duo2': return lens([-12.9 - .2 * u, 1.45, -4.9], [-16.4, 1.16, -2.72], 44, { radius: 8, no: ['M'] })
+    case 'kPoint': return front('K', 1.70 - .25 * u, .16, .0, 42 - 4 * u, -.09, undefined, { no: ['M', 'P'] })
+    case 'kYell': return front('K', 1.18 - .16 * u + .008 * Math.sin((s.t ?? 0) * 53), -.10, .02, 42 - 4 * u, -.02, undefined, { no: ['M', 'P'] })
+    case 'pCalm': return front('P', 1.60, -.18, .0, 41 - 3 * u, -.10, undefined, { no: ['K', 'M'] })
+    case 'pJito': return front('P', 1.25 - .12 * u, .05, .0, 40 - 4 * u, -.03, undefined, { no: ['K', 'M'] })
+    case 'kGlare': return front('K', 1.45 - .1 * u, -.22, .0, 41 - 3 * u, -.07, undefined, { no: ['M', 'P'] })
+    case 'kSulk': return front('K', 1.40, .25, .0, 41 - 4 * u, -.08, undefined, { no: ['M', 'P'] })
     case 'kDroop': return front('K', 1.30, .38, -.12, 41 - 4 * u, -.07, Math.PI + .35, { no: ['M'] })
-    case 'end': return lens([-12.0 - .1 * u, 1.50, -7.3 + .3 * u], [-15.35, 1.02, -2.0], 41, { radius: 9 })
+    case 'end': return lens([-10.2 - .2 * u, 1.55, -7.9 + .25 * u], [-14.9, .98, -2.75], 42, { radius: 9 })
     default: throw Error('no camera ' + name)
   }
 }

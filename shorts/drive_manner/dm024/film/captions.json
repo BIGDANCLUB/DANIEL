@@ -1,28 +1,8 @@
 [
  {
-  "n": "1",
-  "start": 0.05,
-  "end": 2.51,
-  "art": "talk1",
-  "caption": "着物で初詣、映えるわぁ！",
-  "highlight": "着物",
-  "row": 0,
-  "who": "kirara"
- },
- {
-  "n": "2",
-  "start": 2.97,
-  "end": 5.05,
-  "art": "talk2",
-  "caption": "歩くとか、絶対無理！",
-  "highlight": "絶対無理",
-  "row": 0,
-  "who": "kirara"
- },
- {
   "n": "3",
-  "start": 5.14,
-  "end": 7.57,
+  "start": 0.05,
+  "end": 2.48,
   "art": "talk3",
   "caption": "久しぶりの着物、うれしいな。",
   "highlight": "着物",
@@ -31,18 +11,38 @@
  },
  {
   "n": "4",
-  "start": 7.66,
-  "end": 9.44,
+  "start": 2.57,
+  "end": 3.72,
   "art": "talk4",
-  "caption": "私は、歩いて行こっと。",
+  "caption": "歩いて行こっと。",
   "highlight": "歩いて",
   "row": 0,
   "who": "minase"
  },
  {
+  "n": "1",
+  "start": 3.81,
+  "end": 6.27,
+  "art": "talk1",
+  "caption": "着物で初詣、映えるわぁ！",
+  "highlight": "着物",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "2",
+  "start": 6.73,
+  "end": 8.81,
+  "art": "talk2",
+  "caption": "歩くとか、絶対無理！",
+  "highlight": "絶対無理",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
   "n": "5",
-  "start": 9.53,
-  "end": 11.22,
+  "start": 8.9,
+  "end": 10.59,
   "art": "talk5",
   "caption": "このまま、車で行っちゃお！",
   "highlight": "車",
@@ -51,8 +51,8 @@
  },
  {
   "n": "6",
-  "start": 11.31,
-  "end": 13.45,
+  "start": 10.68,
+  "end": 12.82,
   "art": "talk6",
   "caption": "えっ、着物で運転するの…？",
   "highlight": "着物で運転",
@@ -61,8 +61,8 @@
  },
  {
   "n": "7",
-  "start": 13.54,
-  "end": 15.39,
+  "start": 12.91,
+  "end": 14.76,
   "art": "talk7",
   "caption": "ちょっと、袖がじゃま！",
   "highlight": "袖",
@@ -71,8 +71,8 @@
  },
  {
   "n": "8",
-  "start": 15.48,
-  "end": 17.94,
+  "start": 14.85,
+  "end": 17.31,
   "art": "talk8",
   "caption": "帯で、背中がつかない！",
   "highlight": "帯",
@@ -81,8 +81,8 @@
  },
  {
   "n": "9",
-  "start": 18.19,
-  "end": 20.45,
+  "start": 17.56,
+  "end": 19.82,
   "art": "talk9",
   "caption": "もう、草履がすべる！",
   "highlight": "草履",
@@ -91,8 +91,8 @@
  },
  {
   "n": "10",
-  "start": 20.54,
-  "end": 23.0,
+  "start": 19.91,
+  "end": 22.37,
   "art": "talk10",
   "caption": "ふう、着いた。いいお天気。",
   "highlight": "着いた",
@@ -101,8 +101,8 @@
  },
  {
   "n": "11",
-  "start": 23.76,
-  "end": 25.7,
+  "start": 23.13,
+  "end": 25.07,
   "art": "talk11",
   "caption": "あ、空いてる！ここに停めよ！",
   "highlight": "空いてる",
@@ -111,8 +111,8 @@
  },
  {
   "n": "12",
-  "start": 25.79,
-  "end": 27.2,
+  "start": 25.16,
+  "end": 26.57,
   "art": "talk12",
   "caption": "あれ、ブレーキどこ？",
   "highlight": "ブレーキ",
@@ -121,8 +121,8 @@
  },
  {
   "n": "13",
-  "start": 27.29,
-  "end": 28.38,
+  "start": 26.66,
+  "end": 27.75,
   "art": "talk13",
   "caption": "これだ、えいっ！",
   "highlight": "これだ",
@@ -131,8 +131,8 @@
  },
  {
   "n": "14",
-  "start": 28.47,
-  "end": 30.93,
+  "start": 27.84,
+  "end": 30.3,
   "art": "talk14",
   "caption": "きゃあ！違う違う、止まってぇ！",
   "highlight": "違う違う",
@@ -140,29 +140,9 @@
   "who": "kirara"
  },
  {
-  "n": "16",
-  "start": 31.11,
-  "end": 33.34,
-  "art": "talk16",
-  "caption": "はぁ！？なんで柵があるのよ！",
-  "highlight": "柵",
-  "row": 0,
-  "who": "kirara"
- },
- {
-  "n": "18",
-  "start": 33.43,
-  "end": 34.82,
-  "art": "talk18",
-  "caption": "草履のせいよ！",
-  "highlight": "草履のせい",
-  "row": 0,
-  "who": "kirara"
- },
- {
   "n": "20",
-  "start": 34.91,
-  "end": 36.28,
+  "start": 30.48,
+  "end": 31.85,
   "art": "talk20",
   "caption": "泣きたいのは、こっちよ！",
   "highlight": "泣きたい",
@@ -170,29 +150,99 @@
   "who": "kirara"
  },
  {
-  "n": "15",
-  "start": 36.37,
-  "end": 37.85,
-  "art": "talk15",
-  "caption": "えっ、さっきの人！？",
-  "highlight": "さっきの人",
+  "n": "25",
+  "start": 31.94,
+  "end": 33.51,
+  "art": "talk25",
+  "caption": "大丈夫ですか！？お怪我は？",
+  "highlight": "お怪我",
+  "row": 0,
+  "who": "priest"
+ },
+ {
+  "n": "16",
+  "start": 33.6,
+  "end": 35.83,
+  "art": "talk16",
+  "caption": "はぁ！？なんで柵があるのよ！",
+  "highlight": "柵",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "26",
+  "start": 35.92,
+  "end": 38.38,
+  "art": "talk26",
+  "caption": "柵は、ずっと前からありますよ。",
+  "highlight": "ずっと前から",
+  "row": 0,
+  "who": "priest"
+ },
+ {
+  "n": "27",
+  "start": 38.48,
+  "end": 40.94,
+  "art": "talk27",
+  "caption": "こんな所に、作るほうが悪いでしょ！",
+  "highlight": "作るほうが悪い",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "28",
+  "start": 41.25,
+  "end": 42.77,
+  "art": "talk28",
+  "caption": "アクセルを、踏みましたよね？",
+  "highlight": "アクセル",
+  "row": 0,
+  "who": "priest"
+ },
+ {
+  "n": "18",
+  "start": 42.86,
+  "end": 44.25,
+  "art": "talk18",
+  "caption": "草履のせいよ！",
+  "highlight": "草履のせい",
+  "row": 0,
+  "who": "kirara"
+ },
+ {
+  "n": "29",
+  "start": 44.34,
+  "end": 46.46,
+  "art": "talk29",
+  "caption": "うわぁ、逆ギレしてる…。",
+  "highlight": "逆ギレ",
   "row": 0,
   "who": "minase"
  },
  {
-  "n": "17",
-  "start": 37.94,
-  "end": 39.81,
-  "art": "talk17",
-  "caption": "アクセル、踏んじゃったんだ…。",
-  "highlight": "アクセル",
+  "n": "30",
+  "start": 46.55,
+  "end": 49.01,
+  "art": "talk30",
+  "caption": "警察に連絡します。修理代も、お願いしますね。",
+  "highlight": "修理代",
   "row": 0,
-  "who": "minase"
+  "who": "priest"
+ },
+ {
+  "n": "22",
+  "start": 49.72,
+  "end": 51.45,
+  "art": "talk22",
+  "caption": "ええっ、修理代！？",
+  "highlight": "修理代",
+  "row": 0,
+  "who": "kirara"
  },
  {
   "n": "19",
-  "start": 39.9,
-  "end": 41.47,
+  "start": 51.54,
+  "end": 53.11,
   "art": "talk19",
   "caption": "歩いて来て、よかった…。",
   "highlight": "歩いて来て",
@@ -200,29 +250,9 @@
   "who": "minase"
  },
  {
-  "n": "22",
-  "start": 41.56,
-  "end": 44.02,
-  "art": "talk22",
-  "caption": "うそ、柵がバキバキ！？",
-  "highlight": "柵",
-  "row": 0,
-  "who": "kirara"
- },
- {
-  "n": "23",
-  "start": 44.36,
-  "end": 46.82,
-  "art": "talk23",
-  "caption": "警察にも、連絡しなきゃ…。",
-  "highlight": "警察",
-  "row": 0,
-  "who": "kirara"
- },
- {
   "n": "24",
-  "start": 46.92,
-  "end": 48.77,
+  "start": 53.2,
+  "end": 55.05,
   "art": "talk24",
   "caption": "もう、最悪ーっ！！",
   "highlight": "最悪",
@@ -230,19 +260,19 @@
   "who": "kirara"
  },
  {
-  "n": "16",
-  "start": 31.13,
-  "end": 32.71,
+  "n": "25",
+  "start": 32.73,
+  "end": 34.55,
   "art": "note16",
   "caption": "けが人は いません",
   "highlight": "",
   "row": 0,
-  "who": "kirara"
+  "who": "priest"
  },
  {
   "n": "24",
-  "start": 48.76,
-  "end": 50.66667,
+  "start": 55.04,
+  "end": 56.93333,
   "art": "result",
   "caption": "着物の日は、歩こう。",
   "highlight": "",

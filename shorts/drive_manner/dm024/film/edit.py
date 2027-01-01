@@ -10,10 +10,10 @@ save = lambda p, o: Path(p).write_text(json.dumps(o, ensure_ascii=False, indent=
 
 # 番号：読み（口の形）｜強調する言葉｜改行の位置｜画（名前:長さ）
 CUES = """
+3|ひさしぶりのきものうれしいな|着物||orbit:1|0
+4|あるいていこっと|歩いて||orbit:1|0
 1|きものではつもうでばえるわあ|着物||selfie:43 twirl:57|0
 2|あるくとかぜったいむり|絶対無理||kWalk:1|0
-3|ひさしぶりのきものうれしいな|着物||orbit:1|0
-4|わたしはあるいていこっと|歩いて||orbit:1|0
 5|このままくるまでいっちゃお|車||kSit:58 kid:42|0
 6|えっきものでうんてんするの|着物で運転||mWalk:60 mGo:40|0
 7|ちょっとそでがじゃま|袖||sleeve:60 kFront:40|0
@@ -24,14 +24,17 @@ CUES = """
 12|あれぶれえきどこ|ブレーキ||kFront:52 pedal:48|0
 13|これだえい|これだ||pedal:1|0
 14|きゃあちがうちがうとまってえ|違う違う||kFront:34 dash:25 crash:41|0
-16|はあなんでさくがあるのよ|柵||bent:40 kWin:60|0
-18|ぞうりのせいよ|草履のせい||kWin:1|0
 20|なきたいのはこっちよ|泣きたい||kid:54 kFront:46|0
-15|えっさっきのひと|さっきの人||mTurn:1|0
-17|あくせるふんじゃったんだ|アクセル||far:44 mJito:56|0
+25|だいじょうぶですかおけがは|お怪我||pRun:62 bent:38|0
+16|はあなんでさくがあるのよ|柵||kPoint:58 duo:42|0
+26|さくはずっとまえからありますよ|ずっと前から||pCalm:1|0
+27|こんなところにつくるほうがわるいでしょ|作るほうが悪い||kYell:56 duo2:44|0
+28|あくせるをふみましたよね|アクセル||pJito:1|0
+18|ぞうりのせいよ|草履のせい||kSulk:1|0
+29|うわあぎゃくぎれしてる|逆ギレ||far:46 mJito:54|0
+30|けいさつにれんらくしますしゅうりだいもおねがいしますね|修理代||pCalm:52 kGlare:48|0
+22|ええっしゅうりだい|修理代||kShock:1|0
 19|あるいてきてよかった|歩いて来て||mSigh:1|0
-22|うそさくがばきばき|柵||kShock:1|0
-23|けいさつにもれんらくしなきゃ|警察||kDroop:1|0
 24|もうさいあく|最悪||kFold:46 end:54|0
 """.strip().splitlines()
 kana = dict(
@@ -94,7 +97,7 @@ for v in voices:
     put(c["n"], c["body"], c["t0"], c["t1"])
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
-cap("16", vt["16"]["start"] + .02, vt["16"]["start"] + 1.6, "note16", "けが人は いません")
+cap("25", vt["25"]["end"] - .75, vt["16"]["start"] + .95, "note16", "けが人は いません")
 cap("24", vt["24"]["end"] + .02, T, "result", "着物の日は、歩こう。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0

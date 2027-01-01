@@ -101,7 +101,7 @@ vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 for n, x in (("4", "1週間後"),):
     a = [z for z in shots if z["n"] == n][0]["start"]; cap(n, a, vt[n]["start"] + .85, "note" + n, x)
 cap("24", vt["24"]["start"] + .05, vt["24"]["end"] + .08, "note24", "2回分 21,600円")
-cap("27", vt["27"]["end"] - .20, T, "result", "踏み倒しは、映っています。")
+cap("27", [z for z in shots if z["n"] == "27" and z["name"] == "end"][0]["start"], T, "result", "踏み倒しは、映っています。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0
 for a, b in C: g = max(g, a - e); e = max(e, b)

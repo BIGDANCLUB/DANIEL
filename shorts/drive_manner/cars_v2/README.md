@@ -1,3 +1,75 @@
+# 車の v2
+
+元の GLB の読み込み先だけを次のファイルに替えても、これまでの操作が使える。黒いミニバンと同じ街の映りこみやタイヤの接地影を使うときは、下の `loadCar` か `applyCarLook` を使う。
+
+| 読み込み名 | 元のファイル | 新しい GLB | 前後の番号 | 本番と比較 | 両方に塗装 |
+| --- | --- | --- | --- | --- | --- |
+| `wagon` | `wagon3d/out/galmom_wagon.glb` | [ワゴン](out/wagon_v2.glb) | 白・い 56-78 | [比較](out/review/wagon.jpg) | [比較](out/review/wagon-look.jpg) |
+| `wagon_empty` | `pickup3d/out/wagon_empty.glb` | [空席のワゴン](out/wagon_empty_v2.glb) | 白・い 56-78 | [比較](out/review/wagon_empty.jpg) | [比較](out/review/wagon_empty-look.jpg) |
+| `sedan` | `merge3d/out/luxury_sedan.glb` | [セダン](out/sedan_v2.glb) | 白・う 24-68 | [比較](out/review/sedan.jpg) | [比較](out/review/sedan-look.jpg) |
+| `kei_mint` | `cars3d/out/kei_mint.glb` | [ミントの軽](out/kei_mint_v2.glb) | 黄・え 31-45 | [比較](out/review/kei_mint.jpg) | [比較](out/review/kei_mint-look.jpg) |
+| `kei_yellow` | `cars3d/out/kei_yellow.glb` | [黄色の軽](out/kei_yellow_v2.glb) | 黄・お 70-12 | [比較](out/review/kei_yellow.jpg) | [比較](out/review/kei_yellow-look.jpg) |
+
+各画像は上から斜め前、真横、斜め後ろ、前の大写し。左が元の車、右が v2。「本番と比較」は左に従来の `finish`、右に `finish` と `applyCarLook` を適用。「両方に塗装」は左にも同じ `applyCarLook` を適用した。右の絵は共通。車ごとに同じカメラと車体下の影を使い、光源、床、露出は `quality/board.mjs` の `look()` にそろえた。個別の場面で加える着色や窓の変更は含まない。
+
+## 場面に入れる
+
+**読み込み → finish → applyCarLook → lamps または wagonRig** の順にする。先にライト用に材質を分けると、その部分に塗装がかからない。
+
+`drive_manner` 直下の各場面からは、[load.mjs](load.mjs) で読み込み、仕上げ、塗装、車体下とタイヤ直下の影までをまとめられる。返り値は Three.js のルートオブジェクト。既存の黒いミニバンは `van` で読める。
+
+```js
+import { loadCar } from '../cars_v2/load.mjs'
+import { controls } from '../cars3d/rig.js'
+import { lamps } from '../merge3d/lights.mjs'
+import { wagonRig } from '../wagon3d/rig.mjs'
+
+const sedan = await loadCar('sedan', { color: 0x090b10 })
+const drive = controls(sedan)
+const lights = lamps(sedan, 'sedan')
+scene.add(sedan)
+
+const wagon = await loadCar('wagon_empty')
+const rig = wagonRig(wagon)
+rig.window(0.5)
+rig.lights({ seconds: 0, brake: true })
+scene.add(wagon)
+```
+
+- 軽は `lamps(root, 'kei')`、ミニバンは `lamps(root, 'van')`。ワゴン2台は `wagonRig(root)` が窓、助手席のドア、点灯も扱う。へこみは元と同じ `installDent(wagon, props)` を使う。
+- `color` を省くと元の色。指定するとセダンの Body と Paint、ワゴンとミニバンの屋根もそろう。軽の白い屋根とホイールは `roof` で別に指定できる。`contact: 0` で追加の影を両方省ける。既存の場面の影と重ねない。
+- すでに読み込みと接地影がある場面では、下のように既存の処理に1回だけ追加する。運転者や小物を車に付ける前に呼ぶ。ワゴン2台の札、チャイルドシート、乗車版の子どもや空席版のベルトはそれぞれ元の GLB に含まれる。
+
+```js
+import { loadModel, finish } from '../highway3d/studio.mjs'
+import { applyCarLook } from '../cars_v2/paint.mjs'
+import { lamps } from '../merge3d/lights.mjs'
+
+const root = finish((await loadModel('../cars_v2/out/kei_mint_v2.glb')).scene)
+await applyCarLook(root)
+const lights = lamps(root, 'kei')
+```
+
+## 5台の再生成と確認
+
+`cars_v2` から順に実行する。生成対象はこの5台だけ。末尾に `sedan` などの読み込み名を並べると対象を絞れる。元のモデル、黒いミニバン、[街の画像](out/avenue.jpg)、[paint.mjs](paint.mjs) はそのまま使う。
+
+```sh
+python -B fleet.py
+python -B check_fleet.py
+node validate_fleet.cjs
+node fleet.cjs test
+node fleet.cjs review
+```
+
+- [panels.py](panels.py) は側面の丸み、窓のゴム、取っ手、給油口を調整。[optics.py](optics.py) は反射板、丸いレンズと光の線を元の部品に加える。[fleet.py](fleet.py) は前後の文字、塗装の粒、タイヤの刻印、溝の陰、ブレーキ円板の削り跡を入れる。元の溝の深さとタイヤ径を維持した。
+- 初回の大写しでワゴンのライトの角に下地が見えたため、縁に合わせてカバーと下地を丸めた。セダンはバンパーと側面の反射をつなぎ、ホイールの重なりも調整。次の真横の絵で柱の先が見えたため、白い屋根の縁を巻き込み、後ろの柱も覆った。
+- 5台とも外寸、原点、全ノード、親子関係、付加情報、材質名と順番、窓や座席を元と照合。前輪は直進と左右15度、25度、後輪は直進で車体との食い込みを近似検査した。glTF Validator のエラーと警告は各0件。
+- ブラウザで元の車、GLB だけ交換した車、`loadCar` で色を変えた車のドア、操舵、車輪の回転、左右の合図、ハザード、ブレーキを比較。ワゴンは窓、助手席のドア、前照灯、へこみの表示と復元も確認した。各話の全カットの再生はしていない。
+- 寄るとフェンダーの縁で反射の線がまだ曲がる。タイヤの文字は明暗で厚みを表したので、遠景では読みにくい。形を整えた部分の焼き込み済みの陰は元のまま。
+
+---
+
 # 金森の黒いミニバン v2
 
 [車体 GLB](out/van_v2.glb) は 18,192,524 バイト。4輪を含めた三角形数は 623,297 から 628,225 に増えた。前後とも地名なしの「あ 12-34」。DM-021 の係員の画面と数字をそろえた。
@@ -52,12 +124,6 @@ const lights = lamps(root, 'van')
 | 番号と発光 | Plate, LED, Ribbon, TailLED | GLB 内の絵と光を使用。ウインカー、ブレーキは従来の制御を使用 |
 | そのほか | Well, Void, Satin, Plinth, Liner, Trim, Hide, Fascia, Thread, Fabric, Tick, Indicator, LCD | 既存の材質と陰を維持 |
 
-## 他の車に広げる
-
-1. 元の GLB に同じ関数をかけ、車体色と窓の濃さを決める。材質名は変更しない。別名は `aliases: { 'Bodywork': 'Body' }` のように指定する。Window、Tint、Blue glass、Housing、Beam、Stop、Brake、Blade は対応済み。
-2. 白いワゴンでは明るい面が白く飛ばないか確認する。高級セダンは Body と Paint の色をそろえ、窓を動かして確認する。軽は屋根やホイールにも Roof を使うので、元の別色を残すなら roof は省く。
-3. 共通の材質はそのまま使える。車種ごとの作業は、ライトの奥行き、タイヤ径に合う刻印、番号を貼る面、ドアとフェンダーの断面。これらには車種ごとの寸法が必要。次の車でも動く部品を確認し、同じ角度で比較する。
-
 ## 再生成と検査
 
 このフォルダで順に実行する。Python 3、NumPy、Pillow、Noto Sans CJK Bold と DejaVu Sans Bold、Node.js、Playwright の Chromium を使用。three.js 0.180 と three-vrm は `../cpp_avatar/staff/.cache/node_modules`、glTF Validator は `../cpp_avatar/.cache/view/node_modules` から読む。既存の車、人物、街、昼の HDR が必要。
@@ -78,7 +144,7 @@ WIDTH=800 node review.cjs motion
 - 全35ノードの名前、階層、座標、回転、付加情報、材質の順、車内と窓の形、外寸を比較。前輪を左右15度と25度、直進時は4輪とも近似検査して食い込みは0。glTF Validator はエラー0、警告0。
 - 外観を描く前にドアを62度開き、前輪、車輪の回転、ハンドル、左右の合図、ハザードとブレーキの切り替えを v1 と比較する。
 - `smoke` は Playwright 内だけで van.glb の要求を v2 に向け、sa3d、gas3d、evac3d、omairi3d、fumi3d の舞台を順に読み込む。人物なしで各3時点を検査。人物を含む描画は fumi3d で確認した。
-- `materials` はワゴン、セダン、黄色の軽、v2 にメモリ上で材質を適用し、塗装の粒、窓、レンズが選ばれ、複製元の色が変わらないことを調べる。各車種の見た目の調整は別作業。
+- `materials` はワゴン、セダン、黄色の軽、v2 にメモリ上で材質を適用し、塗装の粒、窓、レンズが選ばれ、複製元の色が変わらないことを調べる。新しい5台の確認手順は冒頭に記載。
 
 ## 見比べて直した所
 

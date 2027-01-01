@@ -1,4 +1,4 @@
-# DM-024 投稿用（最後の札を「ことよろ」に替えた・56.9秒：shorts/release/drive_manner/DM-024_draft4.mp4）
+# DM-024 投稿用（最後の札「ことよろ」・56.9秒：shorts/release/drive_manner/DM-024.mp4）
 ## タイトル
 着物で無理に運転…柵にぶつけて神主に逆ギレした女の末路 #ドライブマナー #shorts
 ## 概要欄

@@ -98,7 +98,7 @@ for v in voices:
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 cap("25", vt["25"]["end"] - .75, vt["16"]["start"] + .95, "note16", "けが人は いません")
-cap("24", vt["24"]["end"] + .02, T, "result", "着物の日は、歩こう。")
+cap("24", vt["24"]["end"] + .02, T, "result", "ことよろ")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0
 for a, b in C: g = max(g, a - e); e = max(e, b)

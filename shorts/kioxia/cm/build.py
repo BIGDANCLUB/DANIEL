@@ -242,6 +242,24 @@ def scene(t, T, g):
             w = d.textlength(s2, font=f)
             if box: d.rectangle((x - 6, y - 8, x + w + 6, y + 78), fill=col)
             d.text((x, y), s2, font=f, fill=K if box else Wh); x += w
+    elif t < c9 and _img("e1") is not None:            # 6〜8 「CR国宝」のパチンコ台を売る男（実写風の画）
+        k = "e1" if t < c7 else ("e2" if t < c8 else "e3")
+        if _img(k) is None: k = "e1"
+        st = c6 if t < c7 else (c7 if t < c8 else c8); en = c7 if t < c7 else (c8 if t < c8 else c9)
+        live(g, k, (t - st) / (en - st)); d = ImageDraw.Draw(g)
+        def stext(xy, s_, size, fill, anchor="la"):
+            for o in (8, 5): d.text((xy[0] + o, xy[1] + o), s_, font=font(size), fill=(0, 0, 0), anchor=anchor)
+            d.text(xy, s_, font=font(size), fill=fill, anchor=anchor)
+        if t < c7:
+            v = t - T["l6"][0] + 0.1
+            if v > 0: stext((W - 120, 430), reveal("積み上げ", v / 0.3), 200, Wh, "ra")
+        elif t < c8:
+            u = t - c7
+            stext((110, 70), reveal("カモレベルの", u / 0.4), 180, YEL); stext((110, 290), reveal("投資力で", (u - 0.45) / 0.25), 180, Wh)
+        else:
+            u = t - c8
+            stext((110, 70), reveal("損失をさらに", u / 0.45), 180, Wh)
+            if u > 0.8: stext((W - 110, 300), reveal("大容量へ", (u - 0.8) / 0.3), 200, YEL, "ra")
     elif t < c7:                                       # 6 CGの円柱 → 紺「積み上げ」 → 金色
         u = t - c6; L = c7 - c6; a_ = min(1.5, L * 0.55)
         if u < a_:

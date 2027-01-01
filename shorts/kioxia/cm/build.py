@@ -51,7 +51,7 @@ def voices():
         nxt = REF[ks[n + 1]] if n + 1 < len(ks) else REF["end"] + 0.6
         allowed = nxt - REF[k] - 0.08
         d0 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
-        tempo = min(1.25, max(1.0, d0 / allowed))
+        tempo = 1.0 if k == "l4" else min(1.25, max(1.0, d0 / allowed))
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-af", f"atempo={tempo:.3f}", "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout
         x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
         x = x / max(1e-6, np.sqrt((x ** 2).mean())) * 0.11            # 行ごとの大きさをそろえる
@@ -178,15 +178,16 @@ def scene(t, T, g):
         text(d, (60 + x, 540), "AIは進化した。", 262, K, "lm")
     elif t < c3:                                       # 2 水色「ボーナスは、追いついているか？」
         g.paste(CYAN, (0, 0, W, H)); u = t - c2; y = 1100 * (1 - ease(u / 0.35))
-        x = twolor(d, 80, 90 + y, [("ボーナス", K), ("は、", Wh)], 230)
+        x = twolor(d, 80, 90 + y, [("追加ボーナス", K), ("は、", Wh)], 210)
         text(d, (80, 400 + y), "追いついて", 230, Wh); text(d, (80, 710 + y), "いるか？", 230, Wh)
     elif t < c4:                                       # 3 マゼンタ「2026 / 世界初 / 表 / 会長」
         g.paste(MAG, (0, 0, W, H)); u = t - c3
         if u < 0.9:
-            sz = int(1100 - 560 * ease(u / 0.5)); text(d, (W / 2, H / 2), "2026", sz, Wh, "mm")
+            q = ease(u / 0.55); sz = int(1500 - 940 * q)      # 参考元と同じ：左にはみ出した大きな数字が、流れこみながら小さくなる
+            text(d, (W * (0.30 + 0.20 * q), H / 2), "2026", sz, Wh, "mm")
         else:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-            ld.text((720, 470), "2026", font=font(560), fill=(255, 255, 255, 70), anchor="mm"); g.paste(lay, (0, 0), lay)
+            ld.text((980, 520), "2026", font=font(600), fill=(255, 255, 255, 70), anchor="mm"); g.paste(lay, (0, 0), lay)
             v = u - 0.9
             twolor(d, 70, 40, [(reveal("世界", v / 0.2), K), (reveal("初", (v - 0.2) / 0.1), Wh)], 150)
             text(d, (70, 250), reveal("利益3.5兆円企業が", (v - 0.3) / 0.5), 118, Wh)
@@ -299,7 +300,7 @@ def scene(t, T, g):
         u = t - c9; L = c10 - c9
         slide(g, "d7", YEL, 0.72 - 0.12 * ease(u / L), (W / 2 + 330, 690)); d = ImageDraw.Draw(g)
         x = -1500 * (1 - ease(u / 0.3)); text(d, (130 + x, 40), "含み損メモリ", 190, K); text(d, (136 + x, 280), "一度買ったら、忘れられない。", 64, K, wt=700)
-        text(d, (130, 990), "※パロディです", 40, K, "lm", 700)
+        text(d, (130, 990), "※はよ売れ", 40, K, "lm", 700)
         if u > L - 0.25:                               # 斜めのマゼンタと白でめくる
             q = (u - (L - 0.25)) / 0.25; x0 = int(W * 1.4 * (1 - q)) - 400
             d.polygon([(x0, 0), (W + 600, 0), (W + 600, H), (x0 - 400, H)], fill=MAG)
@@ -328,10 +329,10 @@ def scene(t, T, g):
             if p > 0: text(d, (40, 0 + i * 330 + 200 * (1 - p)), s, 290, Wh)
     else:                                              # 終わり 白地（ロゴは入れない）
         g.paste(Wh, (0, 0, W, H)); u = t - end; c = int(255 - 90 * ease(u / 0.5))
-        text(d, (W / 2, 470), "国宝", 200, (c, c, c), "mm")
+        text(d, (W / 2, 500), "KOKUHO", 150, (c, c, c), "mm")
         if u > 0.6:
-            text(d, (W / 2, 700), "これはパロディ作品です。実在の企業の公式映像ではありません。", 40, (90, 90, 90), "mm", 500)
-            text(d, (W / 2, 770), "数字は2026年の報道・SNSの投稿をもとにしています。投資をすすめるものではありません。", 34, (120, 120, 120), "mm", 500)
+            text(d, (W / 2, 900), "これはパロディ作品です。実在の企業の公式映像ではありません。", 40, (90, 90, 90), "mm", 500)
+            text(d, (W / 2, 950), "数字は2026年の報道・SNSの投稿をもとにしています。投資をすすめるものではありません。", 34, (120, 120, 120), "mm", 500)
 
 def main(out):
     V, shift = voices()
@@ -340,8 +341,6 @@ def main(out):
     a = music(total) * 0.55
     cuts = [c for n, c in enumerate(cutpoints(T)) if n not in (2, 3)]
     wz = whoosh()
-    for c in cuts:
-        s = int(max(0, c - 0.1) * SR); a[s:s + len(wz)] += wz[: len(a) - s]
     for k, (st, d, x) in V.items():
         s = int(st * SR); e = min(len(a), s + len(x))
         a[s:e] *= 0.45; a[s:e] += x[: e - s] * 1.5

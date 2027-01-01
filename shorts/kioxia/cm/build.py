@@ -43,8 +43,8 @@ def tts(text, speed):
     return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 import urllib.parse
 # Astra が参考元を測った値：各句の始まり（秒）と、こちらの台本での目標の長さ（1秒に約10モーラ＋句の中の間）
-REF = {"l1": 0.95, "l2": 2.40, "l3": 4.20, "l4": 8.70, "l5": 12.25, "l6": 16.90, "l7": 18.25, "l8": 20.20, "l9": 23.10, "l10": 25.05, "l11": 26.40, "end": 27.9}
-TARGET = {"l1": 1.05, "l2": 2.0, "l3": 6.0, "l4": 3.9, "l5": 4.0, "l6": 0.5, "l7": 1.3, "l8": 1.8, "l9": 1.25, "l10": 1.1, "l11": 1.5}
+REF = {"l1": 0.30, "l2": 2.40, "l3": 4.20, "l4": 8.70, "l5": 12.25, "l6": 16.90, "l7": 18.25, "l8": 20.20, "l9": 23.10, "l10": 25.05, "l11": 26.40, "end": 27.9}
+TARGET = {"l1": 1.0, "l2": 1.8, "l3": 5.4, "l4": 3.7, "l5": 3.6, "l6": 0.5, "l7": 1.3, "l8": 1.8, "l9": 1.25, "l10": 1.1, "l11": 1.5}
 GAP = {"l1": 0.40, "l2": 0.60, "l3": 0.45, "l4": 0.50, "l5": 1.55, "l6": 0.85, "l7": 0.85, "l8": 1.20, "l9": 0.70, "l10": 0.40}   # 句のあとの間（参考元）
 def voices():
     """Gemini の声（voice_g/）。長さを目標に寄せ（0.9〜1.3倍）、参考元の始まりに置く。台本が長い分は後ろへずらし、句のあとの間は参考元と同じにする。"""
@@ -58,7 +58,7 @@ def voices():
         x = x / max(1e-6, np.sqrt((x ** 2).mean())) * 0.11            # 行ごとの大きさをそろえる
         d = len(x) / SR
         st = REF[k] + shift
-        if n: st = max(st, prev_end + GAP[ks[n - 1]])                 # 前の句のあとの間を守る
+        if n: st = prev_end + max(0.22, GAP[ks[n - 1]] * 0.55)        # 句のあとの間：参考元の比率のまま、全体を詰める（スピード感）
         shift = st - REF[k]; prev_end = st + d
         out[k] = (st, d, x)
     return out, shift
@@ -160,7 +160,7 @@ def slide(g, name, bg, z, center):
     col = im.getpixel((6, 6)); g.paste(col, (0, 0, W, H))
     w, h = int(W * z), int(H * z); fr = im.resize((w, h), Image.BILINEAR)
     g.paste(fr, (int(center[0] - w / 2), int(center[1] - h / 2)))
-PRE = {"l2": 0.25, "l3": 0.4, "l4": 0.3, "l5": 0.3, "l6": 1.5, "l7": 0.15, "l8": 0.2, "l9": 0.3, "l10": 0.2, "l11": 0.2}
+PRE = {"l2": 0.08, "l3": 0.1, "l4": 0.08, "l5": 0.08, "l6": 0.7, "l7": 0.06, "l8": 0.06, "l9": 0.08, "l10": 0.06, "l11": 0.06}   # 字幕は声とほぼ同時に出す
 def cutpoints(T):
     """各場面の始まり。前の行を読み終える前には、次の場面へ行かない。"""
     ks = list(PRE); out = []
@@ -176,10 +176,10 @@ def scene(t, T, g):
     c2, c3, c4, c5, c6, c7, c8, c9, c10, c11 = cutpoints(T)
     end = T["l11"][0] + T["l11"][1] + 0.5
     if t < c2:                            # 1 水色「AIは進化した。」
-        g.paste(CYAN, (0, 0, W, H)); x = -900 * (1 - ease((t - 0.1) / 0.4))
+        g.paste(CYAN, (0, 0, W, H)); x = -900 * (1 - ease((t - 0.12) / 0.22))
         text(d, (60 + x, 540), "AIは進化した。", 262, K, "lm")
     elif t < c3:                                       # 2 水色「ボーナスは、追いついているか？」
-        g.paste(CYAN, (0, 0, W, H)); u = t - c2; y = 1100 * (1 - ease(u / 0.35))
+        g.paste(CYAN, (0, 0, W, H)); u = t - c2; y = 1100 * (1 - ease(u / 0.2))
         x = twolor(d, 80, 90 + y, [("社員のボーナス", K), ("は、", Wh)], 200)
         text(d, (80, 400 + y), "追いついて", 230, Wh); text(d, (80, 710 + y), "いるか？", 230, Wh)
     elif t < c4:                                       # 3 マゼンタ「2026 / 世界初 / 表 / 会長」
@@ -237,7 +237,7 @@ def scene(t, T, g):
                 d.ellipse((px - 22, py - 120, px + 22, py - 76), fill=(230, 230, 236)); d.rectangle((px - 26, py - 72, px + 26, py), fill=(230, 230, 236))
             d.rectangle((1780, 760, 1900, 950), fill=(20, 20, 24)); text(d, (1840, 735), "EXIT", 40, (120, 255, 140), "mm")
             parts = [("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記憶しはじめている。", None)]; col = MAG
-        whole = "".join(p for p, _ in parts); nshow = math.ceil(len(whole) * min(1, u / 2.2)); f = font(58, 700)
+        whole = "".join(p for p, _ in parts); nshow = math.ceil(len(whole) * min(1, u / 1.5)); f = font(58, 700)
         x = W / 2 - d.textlength(whole, font=f) / 2; y = 520; n = 0
         for s, box in parts:
             s2 = s[: max(0, nshow - n)]; n += len(s)

@@ -107,12 +107,57 @@ def live(g, name, p):
     g.paste(im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch)), (0, 0))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 70)); g.paste(sh, (0, 0), sh)
     return True
+def _img(name):
+    if name not in _L:
+        f = os.path.join(HERE, "live", name + ".png")
+        _L[name] = Image.open(f).convert("RGB") if os.path.exists(f) else None
+    return _L[name]
+def full(g, name, z, fallback, alpha=1.0):
+    """画を画面いっぱいに（z倍に寄る）。無ければ色でぬる。"""
+    im = _img(name)
+    if im is None:
+        if alpha >= 1: g.paste(fallback, (0, 0, W, H))
+        return
+    cw = im.width / z; ch = cw * H / W
+    if ch > im.height: ch = im.height; cw = ch * W / H
+    x0 = (im.width - cw) / 2; y0 = (im.height - ch) / 2
+    fr = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+    if alpha >= 1: g.paste(fr, (0, 0))
+    else: g.paste(Image.blend(g, fr, alpha), (0, 0))
+def strip(g, name, dx):
+    """断面の画を、横に流す。"""
+    im = _img(name)
+    if im is None: g.paste((190, 180, 200), (0, 0, W, H)); return
+    key = name + "_s"
+    if key not in _L: _L[key] = im.resize((int(im.width * H * 1.0 / im.height * 1.25), int(H * 1.25)), Image.LANCZOS)
+    b = _L[key]; x0 = int(dx) % max(1, b.width - W); g.paste(b.crop((x0, int(H * 0.1), x0 + W, int(H * 0.1) + H)), (0, 0))
+def wafer(g, cx, cy, rx, squash, rot):
+    """上から見たウエハの画を、つぶして回して置く（かたむいて回るように見せる）。"""
+    im = _img("d5")
+    if im is None:
+        d = ImageDraw.Draw(g); ry = rx * squash; d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(214, 170, 70)); return
+    if "wf" not in _L:
+        a = np.asarray(im).astype(int); m = (a.min(2) < 236); ys, xs = np.where(m)
+        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); side = max(x1 - x0, y1 - y0)
+        c = im.crop((x0, y0, x0 + side, y0 + side)).resize((900, 900), Image.LANCZOS).convert("RGBA")
+        mk = Image.new("L", (900 * 2, 900 * 2), 0); ImageDraw.Draw(mk).ellipse((8, 8, 1792, 1792), fill=255)
+        c.putalpha(mk.resize((900, 900), Image.LANCZOS)); _L["wf"] = c
+    w = _L["wf"].rotate(rot * 3, resample=Image.BICUBIC)           # 面の中で回る
+    w = w.resize((max(2, int(rx * 2)), max(2, int(rx * 2 * squash))), Image.BILINEAR).rotate(rot, resample=Image.BICUBIC, expand=True)
+    g.paste(w, (int(cx - w.width / 2), int(cy - w.height / 2)), w)
+def slide(g, name, bg, z, center):
+    """製品の画：画のすみの色で画面をぬり、その上に画を置く。"""
+    im = _img(name)
+    if im is None: g.paste(bg, (0, 0, W, H)); return
+    col = im.getpixel((6, 6)); g.paste(col, (0, 0, W, H))
+    w, h = int(W * z), int(H * z); fr = im.resize((w, h), Image.BILINEAR)
+    g.paste(fr, (int(center[0] - w / 2), int(center[1] - h / 2)))
 def scene(t, T, g):
     """t: 秒。T: 各行の (開始, 長さ)。g: RGB 画像に描く。"""
     global CH
     d = ImageDraw.Draw(g)
     def at(k): return T[k][0]
-    c3, c4, c5, c6, c7, c8, c9, c10, c11 = at("l3") - 0.4, at("l4") - 0.3, at("l5") - 0.3, at("l6") - 0.3, at("l7") - 0.15, at("l8") - 0.2, at("l9") - 0.3, at("l10") - 0.2, at("l11") - 0.2
+    c3, c4, c5, c6, c7, c8, c9, c10, c11 = at("l3") - 0.4, at("l4") - 0.3, at("l5") - 0.3, at("l6") - 1.5, at("l7") - 0.15, at("l8") - 0.2, at("l9") - 0.3, at("l10") - 0.2, at("l11") - 0.2
     end = T["l11"][0] + T["l11"][1] + 0.5
     if t < at("l2") - 0.25:                            # 1 水色「AIは進化した。」
         g.paste(CYAN, (0, 0, W, H)); x = -900 * (1 - ease((t - 0.1) / 0.4))
@@ -183,42 +228,58 @@ def scene(t, T, g):
             w = d.textlength(s2, font=f)
             if box: d.rectangle((x - 6, y - 8, x + w + 6, y + 78), fill=col)
             d.text((x, y), s2, font=f, fill=K if box else Wh); x += w
-    elif t < c7:                                       # 6 紺「積み上げ」＋積み上がる層
-        g.paste(NAVY, (0, 0, W, H)); u = t - c6
-        for i in range(int(min(9, u * 12))):
-            y = H - 90 - i * 95; d.rounded_rectangle((120, y, 1000, y + 70), 30, fill=(240, 120, 100) if i % 2 else (60, 190, 220))
-        s = reveal("積み上げ", u / 0.4); x = 1200
-        for i, ch in enumerate(s):
-            last = i == len(s) - 1 and len(s) < 4
-            d.text((x, 450), ch, font=font(150), fill=MAG if last else Wh); x += d.textlength(ch, font=font(150))
-    elif t < c8:                                       # 7 水色「カモレベルの投資力で」＋金の円盤
-        g.paste(CYAN, (0, 0, W, H)); u = t - c7
-        twolor(d, 80, 60, [(reveal("カモレベル", u / 0.3), K), (reveal("の", (u - 0.3) / 0.05), Wh)], 170)
-        text(d, (80, 290), reveal("投資力で", (u - 0.35) / 0.25), 170, Wh)
-        cx, cy = 1350, 720; rx = 430; ry = int(90 + 250 * ease(u / 1.2))
-        for r in range(0, 40):
-            k = r / 40; col = (int(250 - 60 * k), int(190 - 110 * k), int(60 + 120 * k))
-            d.ellipse((cx - rx * (1 - k), cy - ry * (1 - k), cx + rx * (1 - k), cy + ry * (1 - k)), fill=col)
-        text(d, (cx, cy), "カモ", 120, Wh, "mm")
-    elif t < c9:                                       # 8 しま模様「損失をさらに／大容量へ」
-        u = t - c8; g.paste((200, 170, 190), (0, 0, W, H))
-        for i in range(24):
-            y = i * 46 + int(u * 60) % 46; d.rectangle((0, y, W, y + 20), fill=(238, 120, 110) if i % 2 else (70, 200, 225))
-        w = int(W * ease(u / 0.5)); d.rectangle((0, 40, w, 250), fill=CYAN)
-        twolor(d, 80, 50, [(reveal("損失", u / 0.2), K), (reveal("をさらに", (u - 0.2) / 0.3), Wh)], 170)
-        if u > 0.9: text(d, (W - 80, 330), reveal("大容量へ", (u - 0.9) / 0.3), 190, K, "ra")
-        if u > 1.0:
-            for i in range(int(min(7, (u - 1.0) * 6))):  # 損失の棒が大きくなる
-                bh = 70 + i * 75; d.rectangle((160 + i * 170, H - 40 - bh, 280 + i * 170, H - 40), fill=(220, 30, 60))
-    elif t < c10:                                      # 9 黄色「キオクシアは挑み続ける」
-        g.paste(YEL, (0, 0, W, H)); u = t - c9; x = 1900 * (1 - ease(u / 0.35))
-        text(d, (70 + x, 70), "キオクシアは", 200, K); text(d, (70 + x, 340), "挑み続ける", 200, K)
-        text(d, (70, 960), "※パロディです", 44, K, wt=700)
-    elif t < c11:                                      # 10 水色「進化する含み損を」
-        g.paste(CYAN, (0, 0, W, H)); u = t - c10; x = -1900 * (1 - ease(u / 0.3))
-        text(d, (70 + x, 80), "進化する", 210, K); twolor(d, 70 + x, 360, [("含み損", K), ("を", Wh)], 210)
-        pts = [(1100 + i * 40, 520 + i * i * 1.1 * ease(u / 1.0)) for i in range(20)]
-        d.line(pts, fill=(220, 30, 60), width=16, joint="curve")
+    elif t < c7:                                       # 6 CGの円柱 → 紺「積み上げ」 → 金色
+        u = t - c6; L = c7 - c6; a_ = min(1.5, L * 0.55)
+        if u < a_:
+            q = u / a_
+            full(g, "d1", 1.0 + 1.6 * q * q, NAVY)
+            if q > 0.55: full(g, "d2", 1.0 + 0.25 * (q - 0.55), NAVY, alpha=min(1, (q - 0.55) / 0.25))
+        else:
+            v = u - a_; gold = v > (L - a_) * 0.55
+            full(g, "d4" if gold else "d3", 1.0 + 0.05 * v, (222, 150, 40) if gold else NAVY); d = ImageDraw.Draw(g)
+            s_ = reveal("積み上げ", v / 0.3); x = 1180
+            for i, ch in enumerate(s_):
+                mg = (i == len(s_) - 1 and len(s_) < 4) or (gold and i == 0 and v < (L - a_) * 0.55 + 0.25)
+                d.text((x, 440), ch, font=font(190), fill=MAG if mg else Wh); x += d.textlength(ch, font=font(190))
+    elif t < c8:                                       # 7 水色「カモレベルの／投資力で」＋回るウエハ
+        g.paste(CYAN, (0, 0, W, H)); u = t - c7; q = ease(u / (c8 - c7))
+        wafer(g, 1130 + 180 * q, 800 - 110 * q, 820 - 330 * q, 0.16 + 0.62 * q, -6 + 40 * q)
+        d = ImageDraw.Draw(g)
+        a_ = reveal("カモレベル", u / 0.35); x = 130
+        for i, ch in enumerate(a_):
+            d.text((x, 90), ch, font=font(190), fill=MAG if (i == len(a_) - 1 and len(a_) < 5) else K); x += d.textlength(ch, font=font(190))
+        if u > 0.35: d.text((x, 90), "の", font=font(190), fill=Wh)
+        text(d, (130, 320), reveal("投資力で", (u - 0.45) / 0.25), 190, Wh)
+    elif t < c9:                                       # 8 水色＋浮くウエハ → 断面「損失をさらに／大容量へ」
+        u = t - c8; L = c9 - c8; cut = min(0.9, L * 0.4)
+        if u < cut:
+            g.paste(CYAN, (0, 0, W, H)); q = u / cut
+            wafer(g, 920 + 200 * q, 420 + 60 * q, 340 + 60 * q, 0.55 - 0.42 * q, 12 - 12 * q)
+            wafer(g, 1250 - 330 * q, 1080 - 280 * q, 520 - 130 * q, 0.5 - 0.42 * q, -14 + 14 * q)
+        else:
+            strip(g, "d6", (u - cut) * 90)
+        d = ImageDraw.Draw(g)
+        a_ = reveal("損失をさらに", u / 0.45); x = 130
+        for i, ch in enumerate(a_):
+            d.text((x, 80), ch, font=font(190), fill=MAG if (i == len(a_) - 1 and len(a_) < 6) else (K if i < 2 else Wh)); x += d.textlength(ch, font=font(190))
+        if u >= cut: text(d, (W - 110, 300), reveal("大容量へ", (u - cut) / 0.3), 190, K, "ra")
+    elif t < c10:                                      # 9 黄色の製品スライド（声：キオクシアは挑み続ける）
+        u = t - c9; L = c10 - c9
+        slide(g, "d7", YEL, 1.25 - 0.3 * ease(u / L), (W / 2, 640)); d = ImageDraw.Draw(g)
+        text(d, (130 - 1500 * (1 - ease(u / 0.3)), 60), "3D 含み損 Memory", 170, K)
+        text(d, (130, 990), "※パロディです（実在の製品ではありません）", 40, K, "lm", 700)
+        if u > L - 0.25:                               # 斜めのマゼンタと白でめくる
+            q = (u - (L - 0.25)) / 0.25; x0 = int(W * 1.4 * (1 - q)) - 400
+            d.polygon([(x0, 0), (W + 600, 0), (W + 600, H), (x0 - 400, H)], fill=MAG)
+            d.polygon([(x0 + 500, 0), (x0 + 900, 0), (x0 + 500, H), (x0 + 100, H)], fill=Wh)
+    elif t < c11:                                      # 10 水色の製品スライド（声：進化する含み損を）
+        u = t - c10
+        slide(g, "d8", CYAN, 1.0, (W / 2, H / 2)); d = ImageDraw.Draw(g)
+        x = -1700 * (1 - ease(u / 0.3))
+        text(d, (130 + x, 50), "Solid 塩漬け", 215, K); text(d, (130 + x, 330), "Drive", 215, K)
+        if u < 0.25:
+            q = u / 0.25; x0 = int(-W * 1.2 * q)
+            d.polygon([(x0, 0), (x0 + W + 600, 0), (x0 + W + 200, H), (x0 - 400, H)], fill=MAG)
     elif t < end and live(g, "c1", (t - c11) / (end - c11)):
         u = t - c11; d = ImageDraw.Draw(g)
         for i, s in enumerate(["入金の", "チカラで", "支えるため"]):
@@ -245,7 +306,7 @@ def main(out):
     T = {k: (st, d) for k, (st, d, x) in V.items()}
     total = T["l11"][0] + T["l11"][1] + 0.5 + 2.4
     a = music(total) * 0.55
-    cuts = [T["l2"][0] - 0.25, T["l3"][0] - 0.4, T["l6"][0] - 0.3, T["l7"][0] - 0.15, T["l8"][0] - 0.2, T["l9"][0] - 0.3, T["l10"][0] - 0.2, T["l11"][0] - 0.2]
+    cuts = [T["l2"][0] - 0.25, T["l3"][0] - 0.4, T["l6"][0] - 1.5, T["l7"][0] - 0.15, T["l8"][0] - 0.2, T["l9"][0] - 0.3, T["l10"][0] - 0.2, T["l11"][0] - 0.2]
     wz = whoosh()
     for c in cuts:
         s = int(max(0, c - 0.1) * SR); a[s:s + len(wz)] += wz[: len(a) - s]

@@ -462,7 +462,7 @@ def check(path, n, src):
 
 def make(iid, sec):
     start = time.monotonic()
-    n = round(min(30, sec) * 30)
+    n = round(min(40, sec) * 30)
     key = iid.split("_")[0]
     src = cv.imread(str(ROOT / "images" / (iid + ".png")))
     if src is None or src.shape != (1080, 1920, 3) or n < 5:

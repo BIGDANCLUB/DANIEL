@@ -1,0 +1,338 @@
+[
+ {
+  "n": "1",
+  "who": "kanamori",
+  "file": "lines/01_kanamori.wav",
+  "text": "雪なんか、走りゃ落ちる！",
+  "start": 0.05,
+  "end": 1.9,
+  "trim10ms": [
+   0,
+   185
+  ]
+ },
+ {
+  "n": "2",
+  "who": "minase",
+  "file": "lines/02_minase.wav",
+  "text": "えっ、屋根の雪、そのまま？",
+  "start": 2.02,
+  "end": 3.87,
+  "trim10ms": [
+   0,
+   185
+  ]
+ },
+ {
+  "n": "3",
+  "who": "kanamori",
+  "file": "lines/03_kanamori.wav",
+  "text": "前だけ見えりゃ、いいんだよ！",
+  "start": 3.99,
+  "end": 5.95,
+  "trim10ms": [
+   0,
+   196
+  ]
+ },
+ {
+  "n": "4",
+  "who": "minase",
+  "file": "lines/04_minase.wav",
+  "text": "よし、全部落とせた！",
+  "start": 6.07,
+  "end": 8.0,
+  "trim10ms": [
+   0,
+   193
+  ]
+ },
+ {
+  "n": "5",
+  "who": "kanamori",
+  "file": "lines/05_kanamori.wav",
+  "text": "ほら、余裕じゃねぇか！",
+  "start": 8.12,
+  "end": 10.04,
+  "trim10ms": [
+   0,
+   192
+  ]
+ },
+ {
+  "n": "6",
+  "who": "otoko",
+  "file": "lines/06_otoko.wav",
+  "text": "うわっ、雪が飛んできた！",
+  "start": 10.16,
+  "end": 11.99,
+  "trim10ms": [
+   0,
+   183
+  ]
+ },
+ {
+  "n": "7",
+  "who": "otoko",
+  "file": "lines/07_otoko.wav",
+  "text": "前が、見えないよ！",
+  "start": 12.11,
+  "end": 13.65,
+  "trim10ms": [
+   0,
+   154
+  ]
+ },
+ {
+  "n": "8",
+  "who": "kanamori",
+  "file": "lines/08_kanamori.wav",
+  "text": "後ろなんか、知るかよ！",
+  "start": 13.77,
+  "end": 15.55,
+  "trim10ms": [
+   0,
+   178
+  ]
+ },
+ {
+  "n": "9",
+  "who": "onna",
+  "file": "lines/09_onna.wav",
+  "text": "屋根に、雪の山が乗ってる！",
+  "start": 15.67,
+  "end": 18.2,
+  "trim10ms": [
+   0,
+   253
+  ]
+ },
+ {
+  "n": "10",
+  "who": "minase",
+  "file": "lines/10_minase.wav",
+  "text": "車間、広めにあけとこう。",
+  "start": 18.32,
+  "end": 20.15,
+  "trim10ms": [
+   0,
+   183
+  ]
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "file": "lines/11_kanamori.wav",
+  "text": "暖房、最高だな！",
+  "start": 20.27,
+  "end": 22.11,
+  "trim10ms": [
+   0,
+   184
+  ]
+ },
+ {
+  "n": "12",
+  "who": "minase",
+  "file": "lines/12_minase.wav",
+  "text": "あっ、雪がずれてきた！",
+  "start": 22.23,
+  "end": 23.86,
+  "trim10ms": [
+   0,
+   163
+  ]
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "file": "lines/13_kanamori.wav",
+  "text": "なんだよ、赤かよ！",
+  "start": 23.98,
+  "end": 26.32,
+  "trim10ms": [
+   0,
+   234
+  ]
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "file": "lines/14_kanamori.wav",
+  "text": "うわぁっ！",
+  "start": 26.44,
+  "end": 27.68,
+  "trim10ms": [
+   0,
+   124
+  ]
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "file": "lines/15_kanamori.wav",
+  "text": "前が、真っ白だ！",
+  "start": 27.8,
+  "end": 29.47,
+  "trim10ms": [
+   0,
+   167
+  ]
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "file": "lines/16_kanamori.wav",
+  "text": "ワイパー、動けよ！",
+  "start": 29.59,
+  "end": 31.76,
+  "trim10ms": [
+   0,
+   217
+  ]
+ },
+ {
+  "n": "17",
+  "who": "kanamori",
+  "file": "lines/17_kanamori.wav",
+  "text": "折れたぁ！",
+  "start": 31.88,
+  "end": 32.77,
+  "trim10ms": [
+   0,
+   89
+  ]
+ },
+ {
+  "n": "18",
+  "who": "otoko",
+  "file": "lines/18_otoko.wav",
+  "text": "信号、青ですよ！",
+  "start": 32.89,
+  "end": 34.46,
+  "trim10ms": [
+   0,
+   157
+  ]
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "file": "lines/19_kanamori.wav",
+  "text": "見えねぇんだよ！",
+  "start": 34.58,
+  "end": 36.01,
+  "trim10ms": [
+   0,
+   143
+  ]
+ },
+ {
+  "n": "20",
+  "who": "police",
+  "file": "lines/20_police.wav",
+  "text": "動かないで。先に、雪を落としましょう。",
+  "start": 36.13,
+  "end": 38.43,
+  "trim10ms": [
+   0,
+   230
+  ]
+ },
+ {
+  "n": "21",
+  "who": "kanamori",
+  "file": "lines/21_kanamori.wav",
+  "text": "だから、走りゃ落ちるって！",
+  "start": 38.55,
+  "end": 40.62,
+  "trim10ms": [
+   0,
+   207
+  ]
+ },
+ {
+  "n": "22",
+  "who": "police",
+  "file": "lines/22_police.wav",
+  "text": "はい、前に落ちましたね。",
+  "start": 40.74,
+  "end": 42.24,
+  "trim10ms": [
+   0,
+   150
+  ]
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "file": "lines/23_kanamori.wav",
+  "text": "9千円！？雪で！？",
+  "start": 42.36,
+  "end": 44.49,
+  "trim10ms": [
+   0,
+   213
+  ]
+ },
+ {
+  "n": "24",
+  "who": "kanamori",
+  "file": "lines/24_kanamori.wav",
+  "text": "冷てぇ！",
+  "start": 44.61,
+  "end": 46.04,
+  "trim10ms": [
+   0,
+   143
+  ]
+ },
+ {
+  "n": "25",
+  "who": "minase",
+  "file": "lines/25_minase.wav",
+  "text": "10分で、すんだのにな。",
+  "start": 46.16,
+  "end": 47.9,
+  "trim10ms": [
+   0,
+   174
+  ]
+ },
+ {
+  "n": "26",
+  "who": "kanamori",
+  "file": "lines/26_kanamori.wav",
+  "text": "よし、終わったぁ！",
+  "start": 48.02,
+  "end": 50.66,
+  "trim10ms": [
+   0,
+   264
+  ]
+ },
+ {
+  "n": "27",
+  "who": "kanamori",
+  "file": "lines/27_kanamori.wav",
+  "text": "うわっ、また雪！？",
+  "start": 50.78,
+  "end": 52.58,
+  "trim10ms": [
+   0,
+   180
+  ]
+ },
+ {
+  "n": "28",
+  "who": "kanamori",
+  "file": "lines/28_kanamori.wav",
+  "text": "なんで今、落ちんだよ！",
+  "start": 52.7,
+  "end": 54.54,
+  "trim10ms": [
+   0,
+   184
+  ]
+ }
+]

@@ -1,0 +1,312 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 1.93,
+  "art": "talk1",
+  "caption": "雪なんか、走りゃ落ちる！",
+  "highlight": "走りゃ落ちる",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 2.02,
+  "end": 3.9,
+  "art": "talk2",
+  "caption": "えっ、屋根の雪、そのまま？",
+  "highlight": "そのまま",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "3",
+  "start": 3.99,
+  "end": 5.98,
+  "art": "talk3",
+  "caption": "前だけ見えりゃ、いいんだよ！",
+  "highlight": "前だけ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 6.07,
+  "end": 8.03,
+  "art": "talk4",
+  "caption": "よし、全部落とせた！",
+  "highlight": "全部",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "5",
+  "start": 8.12,
+  "end": 10.07,
+  "art": "talk5",
+  "caption": "ほら、余裕じゃねぇか！",
+  "highlight": "余裕",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "6",
+  "start": 10.16,
+  "end": 12.02,
+  "art": "talk6",
+  "caption": "うわっ、雪が飛んできた！",
+  "highlight": "雪が",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "7",
+  "start": 12.11,
+  "end": 13.68,
+  "art": "talk7",
+  "caption": "前が、見えないよ！",
+  "highlight": "見えない",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "8",
+  "start": 13.77,
+  "end": 15.58,
+  "art": "talk8",
+  "caption": "後ろなんか、知るかよ！",
+  "highlight": "知るか",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "9",
+  "start": 15.67,
+  "end": 18.13,
+  "art": "talk9",
+  "caption": "屋根に、雪の山が乗ってる！",
+  "highlight": "雪の山",
+  "row": 0,
+  "who": "onna"
+ },
+ {
+  "n": "10",
+  "start": 18.32,
+  "end": 20.18,
+  "art": "talk10",
+  "caption": "車間、広めにあけとこう。",
+  "highlight": "広めに",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "11",
+  "start": 20.27,
+  "end": 22.14,
+  "art": "talk11",
+  "caption": "暖房、最高だな！",
+  "highlight": "最高",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 22.23,
+  "end": 23.89,
+  "art": "talk12",
+  "caption": "あっ、雪がずれてきた！",
+  "highlight": "ずれて",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "13",
+  "start": 23.98,
+  "end": 26.35,
+  "art": "talk13",
+  "caption": "なんだよ、赤かよ！",
+  "highlight": "赤",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 26.44,
+  "end": 27.71,
+  "art": "talk14",
+  "caption": "うわぁっ！",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "15",
+  "start": 27.8,
+  "end": 29.5,
+  "art": "talk15",
+  "caption": "前が、真っ白だ！",
+  "highlight": "真っ白",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 29.59,
+  "end": 31.79,
+  "art": "talk16",
+  "caption": "ワイパー、動けよ！",
+  "highlight": "動けよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "17",
+  "start": 31.88,
+  "end": 32.8,
+  "art": "talk17",
+  "caption": "折れたぁ！",
+  "highlight": "折れた",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "18",
+  "start": 32.89,
+  "end": 34.49,
+  "art": "talk18",
+  "caption": "信号、青ですよ！",
+  "highlight": "青",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "19",
+  "start": 34.58,
+  "end": 36.04,
+  "art": "talk19",
+  "caption": "見えねぇんだよ！",
+  "highlight": "見えねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "20",
+  "start": 36.13,
+  "end": 38.46,
+  "art": "talk20",
+  "caption": "動かないで。先に、雪を落としましょう。",
+  "highlight": "先に、雪",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "21",
+  "start": 38.55,
+  "end": 40.65,
+  "art": "talk21",
+  "caption": "だから、走りゃ落ちるって！",
+  "highlight": "走りゃ落ちる",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "22",
+  "start": 40.74,
+  "end": 42.27,
+  "art": "talk22",
+  "caption": "はい、前に落ちましたね。",
+  "highlight": "前に",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "23",
+  "start": 42.36,
+  "end": 44.52,
+  "art": "talk23",
+  "caption": "9千円！？雪で！？",
+  "highlight": "9千円",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 44.61,
+  "end": 46.07,
+  "art": "talk24",
+  "caption": "冷てぇ！",
+  "highlight": "冷てぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "25",
+  "start": 46.16,
+  "end": 47.93,
+  "art": "talk25",
+  "caption": "10分で、すんだのにな。",
+  "highlight": "10分",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "26",
+  "start": 48.02,
+  "end": 50.48,
+  "art": "talk26",
+  "caption": "よし、終わったぁ！",
+  "highlight": "終わった",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "27",
+  "start": 50.78,
+  "end": 52.61,
+  "art": "talk27",
+  "caption": "うわっ、また雪！？",
+  "highlight": "また雪",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "28",
+  "start": 52.7,
+  "end": 54.57,
+  "art": "talk28",
+  "caption": "なんで今、落ちんだよ！",
+  "highlight": "なんで今",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 42.41,
+  "end": 44.52,
+  "art": "note23",
+  "caption": "安全運転義務違反の場合／反則金 9,000円・2点",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "26",
+  "start": 48.02,
+  "end": 50.32,
+  "art": "note26",
+  "caption": "通報から 1時間後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "28",
+  "start": 55.10868,
+  "end": 56.46667,
+  "art": "result",
+  "caption": "となりの車は、10分でした。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

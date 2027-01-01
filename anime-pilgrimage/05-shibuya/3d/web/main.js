@@ -95,7 +95,7 @@ async function buildPatch(meta, all) {
   }
 }
 // photo -> albedo: contrast and colour matched by eye between the sources
-const GRADE = { far: { sat: 0.72, con: 0.92, gain: 1.45 }, sv: { sat: 1.25, con: 1.2, gain: 0.72 }, shibuya: { sat: 1.1, con: 1.05, gain: 1.0 } };
+const GRADE = { far: { sat: 0.72, con: 0.92, gain: 1.45 }, sv: { sat: 1.25, con: 1.2, gain: 0.72 }, sv_mori: { sat: 1.1, con: 1.05, gain: 1.0 }, shibuya: { sat: 1.1, con: 1.05, gain: 1.0 } };
 
 // ---------------------------------------------------------------- materials, buildings
 const slots = {};

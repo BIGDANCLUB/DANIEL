@@ -9,7 +9,7 @@ B = os.path.dirname(os.path.abspath(__file__)) + '/shibuya/build/'; p = B + 'blo
 L = [b for b in L if not (b['area'] < 420 and b['top'] - b['ground'] > 11.6)]
 for b in L: b['top'] = min(b['top'], b['ground'] + 11); b['kind'] = 'shrine'
 json.dump(L, open(p, 'w'))
-s = json.load(open(B + 'survey_mori.json')); x0, z0, x1, z1 = s['rect']; H = np.fromfile(B + s['heights'], np.float32).reshape(s['gh'], s['gw']); im = np.asarray(Image.open(B + s['chunks'][0]['tex']).convert('RGB')).astype(float); ih, iw = im.shape[:2]
+s = json.load(open(B + 'survey_mori.json')); x0, z0, x1, z1 = s['rect']; H = np.fromfile(B + s['heights'], np.float32).reshape(s['gh'], s['gw']); im = np.asarray(Image.open(B + 'sv_mori_0_0.jpg').convert('RGB')).astype(float); ih, iw = im.shape[:2]
 P = [Polygon(b['ring']).buffer(5) for b in L]; T = STRtree(P); rng = np.random.default_rng(11); hall = Polygon([(-150, -1815), (30, -1815), (30, -1872), (-150, -1872)]).buffer(14); out = []
 lum = im.mean(2); bright = np.percentile(lum, 88)
 for z in np.arange(z0 + 3, z1 - 2, 6.4):

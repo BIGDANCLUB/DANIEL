@@ -58,6 +58,7 @@ def voices():
         d = len(x) / SR; st = REF[k] + shift
         out[k] = (st, d, x)
         if d > allowed: shift += d - allowed
+        if k == "l5": shift += max(0, 1.1 - (allowed - d if d < allowed else 0))
     return out, shift
 
 # ---- 音楽（自作・120BPM のシンセ）----
@@ -157,18 +158,26 @@ def slide(g, name, bg, z, center):
     col = im.getpixel((6, 6)); g.paste(col, (0, 0, W, H))
     w, h = int(W * z), int(H * z); fr = im.resize((w, h), Image.BILINEAR)
     g.paste(fr, (int(center[0] - w / 2), int(center[1] - h / 2)))
+PRE = {"l2": 0.25, "l3": 0.4, "l4": 0.3, "l5": 0.3, "l6": 1.5, "l7": 0.15, "l8": 0.2, "l9": 0.3, "l10": 0.2, "l11": 0.2}
+def cutpoints(T):
+    """各場面の始まり。前の行を読み終える前には、次の場面へ行かない。"""
+    ks = list(PRE); out = []
+    for k in ks:
+        prev = "l%d" % (int(k[1:]) - 1)
+        out.append(max(T[k][0] - PRE[k], T[prev][0] + T[prev][1] + 0.06))
+    return out
 def scene(t, T, g):
     """t: 秒。T: 各行の (開始, 長さ)。g: RGB 画像に描く。"""
     global CH
     d = ImageDraw.Draw(g)
     def at(k): return T[k][0]
-    c3, c4, c5, c6, c7, c8, c9, c10, c11 = at("l3") - 0.4, at("l4") - 0.3, at("l5") - 0.3, at("l6") - 1.5, at("l7") - 0.15, at("l8") - 0.2, at("l9") - 0.3, at("l10") - 0.2, at("l11") - 0.2
+    c2, c3, c4, c5, c6, c7, c8, c9, c10, c11 = cutpoints(T)
     end = T["l11"][0] + T["l11"][1] + 0.5
-    if t < at("l2") - 0.25:                            # 1 水色「AIは進化した。」
+    if t < c2:                            # 1 水色「AIは進化した。」
         g.paste(CYAN, (0, 0, W, H)); x = -900 * (1 - ease((t - 0.1) / 0.4))
         text(d, (60 + x, 540), "AIは進化した。", 262, K, "lm")
     elif t < c3:                                       # 2 水色「ボーナスは、追いついているか？」
-        g.paste(CYAN, (0, 0, W, H)); u = t - (at("l2") - 0.25); y = 1100 * (1 - ease(u / 0.35))
+        g.paste(CYAN, (0, 0, W, H)); u = t - c2; y = 1100 * (1 - ease(u / 0.35))
         x = twolor(d, 80, 90 + y, [("ボーナス", K), ("は、", Wh)], 230)
         text(d, (80, 400 + y), "追いついて", 230, Wh); text(d, (80, 710 + y), "いるか？", 230, Wh)
     elif t < c4:                                       # 3 マゼンタ「2026 / 世界初 / 表 / 会長」
@@ -270,9 +279,9 @@ def scene(t, T, g):
         if u >= cut: text(d, (W - 110, 300), reveal("大容量へ", (u - cut) / 0.3), 190, K, "ra")
     elif t < c10:                                      # 9 黄色の製品スライド（声：キオクシアは挑み続ける）
         u = t - c9; L = c10 - c9
-        slide(g, "d7", YEL, 0.8 - 0.16 * ease(u / L), (W / 2, 690)); d = ImageDraw.Draw(g)
-        text(d, (130 - 1500 * (1 - ease(u / 0.3)), 60), "3D 含み損 Memory", 170, K)
-        text(d, (130, 990), "※パロディです（実在の製品ではありません）", 40, K, "lm", 700)
+        slide(g, "d7", YEL, 0.72 - 0.12 * ease(u / L), (W / 2 + 330, 690)); d = ImageDraw.Draw(g)
+        x = -1500 * (1 - ease(u / 0.3)); text(d, (130 + x, 40), "含み損メモリ", 190, K); text(d, (136 + x, 280), "一度買ったら、忘れられない。", 64, K, wt=700)
+        text(d, (130, 990), "※パロディです", 40, K, "lm", 700)
         if u > L - 0.25:                               # 斜めのマゼンタと白でめくる
             q = (u - (L - 0.25)) / 0.25; x0 = int(W * 1.4 * (1 - q)) - 400
             d.polygon([(x0, 0), (W + 600, 0), (W + 600, H), (x0 - 400, H)], fill=MAG)
@@ -281,7 +290,7 @@ def scene(t, T, g):
         u = t - c10
         slide(g, "d8", CYAN, 1.0, (W / 2, H / 2)); d = ImageDraw.Draw(g)
         x = -1700 * (1 - ease(u / 0.3))
-        text(d, (130 + x, 50), "Solid 塩漬け", 215, K); text(d, (130 + x, 330), "Drive", 215, K)
+        text(d, (130 + x, 50), "塩漬け", 215, K); text(d, (130 + x, 330), "ドライブ", 215, K); text(d, (136 + x, 610), "売れないまま、長期保存。", 64, K, wt=700)
         if u < 0.25:
             q = u / 0.25; x0 = int(-W * 1.2 * q)
             d.polygon([(x0, 0), (x0 + W + 600, 0), (x0 + W + 200, H), (x0 - 400, H)], fill=MAG)
@@ -311,7 +320,7 @@ def main(out):
     T = {k: (st, d) for k, (st, d, x) in V.items()}
     total = T["l11"][0] + T["l11"][1] + 0.5 + 2.4
     a = music(total) * 0.55
-    cuts = [T["l2"][0] - 0.25, T["l3"][0] - 0.4, T["l6"][0] - 1.5, T["l7"][0] - 0.15, T["l8"][0] - 0.2, T["l9"][0] - 0.3, T["l10"][0] - 0.2, T["l11"][0] - 0.2]
+    cuts = [c for n, c in enumerate(cutpoints(T)) if n not in (2, 3)]
     wz = whoosh()
     for c in cuts:
         s = int(max(0, c - 0.1) * SR); a[s:s + len(wz)] += wz[: len(a) - s]

@@ -52,15 +52,12 @@ async function render() {
     })
     await page.goto('http://127.0.0.1:' + server.address().port + '/')
     if (process.argv[2] === 'check') {
-      const results = await page.evaluate(
-        async (brief) => {
-          // Geometry only. No WebGL context or render target needed.
-          const { coatMinase } = await import('/cpp_avatar/coat_minase/look.mjs')
-          const { check } = await import('/cpp_avatar/coat_minase/check.mjs')
-          return check(await coatMinase(), brief)
-        },
-        process.argv[3] === 'brief',
-      )
+      const results = await page.evaluate(async (brief) => {
+        // Geometry only. No WebGL context or render target needed.
+        const { coatMinase } = await import('/cpp_avatar/coat_minase/look.mjs')
+        const { check } = await import('/cpp_avatar/coat_minase/check.mjs')
+        return check(await coatMinase(), brief)
+      }, process.argv[3] === 'brief')
       console.log(JSON.stringify(results))
       if (Object.keys(results).length) throw Error('Intersections')
       return
@@ -76,7 +73,12 @@ async function render() {
         ([i, s]) => studio.draw(i, s),
         [i, Number(process.env.SCALE || 1)],
       )
-      fs.writeFileSync(i<6?'out/review/'+['front','angle','side','raise','drive','walk'][i]+'.jpg':'work/view'+i+'.jpg', Buffer.from(data.split(',')[1], 'base64'))
+      fs.writeFileSync(
+        i < 6
+          ? 'out/review/' + ['front', 'angle', 'side', 'raise', 'drive', 'walk'][i] + '.jpg'
+          : 'work/view' + i + '.jpg',
+        Buffer.from(data.split(',')[1], 'base64'),
+      )
       console.log(i)
     }
   } finally {

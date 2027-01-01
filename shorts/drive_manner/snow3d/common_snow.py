@@ -1,4 +1,4 @@
-"""DM-025. Geometry in metres, Y up. Blender pipeline adapted from hoso3d/build.py."""
+"""DM-025. Geometry in metres, Y up. Blender pipeline adapted from ramen3d/street.py."""
 
 import json
 import os
@@ -36,7 +36,6 @@ from common import (
     flatten,
     font,
     ink,
-    lathe,
     mat,
     node,
     np,
@@ -45,7 +44,6 @@ from common import (
     photo,
     pi,
     pose,
-    pot,
     rgb,
     ring,
     rx,
@@ -54,10 +52,9 @@ from common import (
     sin,
     surface,
     tau,
-    torus,
     tube,
 )
-from mesh import add, sheet, plane, texture, unit, cube, gridfaces, bez, quad
+from mesh import add, sheet, plane, unit, cube, bez
 
 TMP = here / ".tmp"
 
@@ -72,7 +69,7 @@ def scene(name):
     S.objects.clear()
     count = sum(len(b[2]) for b in groups.values())
     print(count, "triangles", flush=True)
-    if name == 'town':
+    if name == "town":
         occlusion(groups, 16)
     palette = {k: bpy.data.materials.new(k) for k in S.materials}
     objects = {}
@@ -104,7 +101,8 @@ def scene(name):
             rgba[:, :3] = np.concatenate(col)
             colors.data.foreach_set("color", rgba.ravel())
             mesh.update()
-            if o not in keys: mesh.normals_split_custom_set_from_vertices(axes(np.concatenate(norm)).tolist())
+            if o not in keys:
+                mesh.normals_split_custom_set_from_vertices(axes(np.concatenate(norm)).tolist())
         ob = objects[o] = bpy.data.objects.new(o, mesh)
         bpy.context.collection.objects.link(ob)
         parent = S.parents.get(o)
@@ -115,15 +113,18 @@ def scene(name):
             for key, coords in keys[o].items():
                 target = ob.shape_key_add(name=key)
                 target.value = 0
-                assert len(target.data)==len(coords)
-                target.data.foreach_set("co", axes(coords-pivot).astype("f").ravel())
+                assert len(target.data) == len(coords)
+                target.data.foreach_set("co", axes(coords - pivot).astype("f").ravel())
         ob.location = axes(pivot - S.pivots.get(parent, 0))
     file = TMP / (name + ".glb")
     bpy.ops.export_scene.gltf(
         filepath=str(file),
         export_format="GLB",
         export_yup=True,
-        export_animations=False,export_morph=True, export_morph_normal=True, export_try_sparse_sk=False,
+        export_animations=False,
+        export_morph=True,
+        export_morph_normal=True,
+        export_try_sparse_sk=False,
         export_lights=False,
         export_cameras=False,
         export_vertex_color="ACTIVE",
@@ -175,7 +176,9 @@ def package(path):
             assert "COLOR_0" in attrs
             if not S.bind[doc["materials"][prim["material"]]["name"]]:
                 attrs.pop("TEXCOORD_0", None)
-            for obj, k in [(prim, "indices")] + [(a, k) for a in [attrs,*prim.get("targets",[])] for k in a]:
+            for obj, k in [(prim, "indices")] + [
+                (a, k) for a in [attrs, *prim.get("targets", [])] for k in a
+            ]:
                 index = obj[k]
                 if index not in linked:
                     item = doc["accessors"][index].copy()
@@ -197,11 +200,17 @@ def package(path):
                 obj[k] = linked[index]
     # Mesh instances share the same baked geometry.
     for name, transforms in repeats.items():
-        base = next(n for n in doc['nodes'] if n['name']==name)
-        for i,(x,y,z,angle) in enumerate(transforms):
-            doc['scenes'][0]['nodes'].append(len(doc['nodes']))
-            doc['nodes'].append(dict(name=name+'_'+str(i+2),mesh=base['mesh'],translation=[x,y,z],
-                                      rotation=[0,sin(angle/2),0,cos(angle/2)]))
+        base = next(n for n in doc["nodes"] if n["name"] == name)
+        for i, (x, y, z, angle) in enumerate(transforms):
+            doc["scenes"][0]["nodes"].append(len(doc["nodes"]))
+            doc["nodes"].append(
+                dict(
+                    name=name + "_" + str(i + 2),
+                    mesh=base["mesh"],
+                    translation=[x, y, z],
+                    rotation=[0, sin(angle / 2), 0, cos(angle / 2)],
+                )
+            )
     doc.update(accessors=acc, bufferViews=views, buffers=[{"byteLength": len(buf)}])
     j = json.dumps(doc, separators=(",", ":")).encode()
     j += b" " * (-len(j) % 4)
@@ -217,59 +226,82 @@ def package(path):
     path.replace(here / "out" / path.name)
 
 
-import io
 keys, repeats = {}, {}
+
 
 def palette():
     S.reset()
     keys.clear()
     repeats.clear()
     basics()
-    rng=np.random.default_rng(25)
+    rng = np.random.default_rng(25)
     # Tileable grain. Keep the broad shading in the geometry.
-    a=rng.standard_normal((512,512))
-    for i in (4,16,64):
-        low=rng.normal(125,17,(512//i,512//i)).astype("uint8")
-        a+= (np.asarray(Image.fromarray(np.tile(low,(3,3))).resize((1536,1536),Image.Resampling.BICUBIC),float)[512:1024,512:1024]-125)/12
-    im=Image.fromarray(np.uint8(np.clip(231+4*a,0,255))).convert('RGB')
-    ink("Powder",im,tile=1.22,rough=.88,both=True)
-    mat("Drift","e0ecfc",rough=.9,both=True)
-    mat("Steel","768493",.4,.45)
+    a = rng.standard_normal((512, 512))
+    for i in (4, 16, 64):
+        low = rng.normal(125, 17, (512 // i, 512 // i)).astype("uint8")
+        a += (
+            np.asarray(
+                Image.fromarray(np.tile(low, (3, 3))).resize((1536, 1536), Image.Resampling.BICUBIC),
+                float,
+            )[512:1024, 512:1024]
+            - 125
+        ) / 12
+    im = Image.fromarray(np.uint8(np.clip(231 + 4 * a, 0, 255))).convert("RGB")
+    ink("Powder", im, tile=1.22, rough=0.88, both=True)
+    mat("Drift", "e0ecfc", rough=0.9, both=True)
+    mat("Steel", "768493", 0.4, 0.45)
 
-def ripple(x,z,k=0):
-    return (np.sin(4.7*x+2.67*z+k)*.34+np.sin(9.7*z-6.25*x+k)*.28+
-            np.sin(x*21.2+4.33*z+k)*.155+np.sin(24*z+11*x+k)*.12+
-            np.sin(29.3*x-39.1*z)*.09+np.sin(64*x+51*z)*.04)
+
+def ripple(x, z, k=0):
+    return (
+        np.sin(4.7 * x + 2.67 * z + k) * 0.34
+        + np.sin(9.7 * z - 6.25 * x + k) * 0.28
+        + np.sin(x * 21.2 + 4.33 * z + k) * 0.155
+        + np.sin(24 * z + 11 * x + k) * 0.12
+        + np.sin(29.3 * x - 39.1 * z) * 0.09
+        + np.sin(64 * x + 51 * z) * 0.04
+    )
+
 
 def shade(t):
-    return rgb("96b2d4")+(rgb("f8fcff")-rgb("96b2d4"))*np.clip(.14+.91*t,0,1)[...,None]
+    return rgb("96b2d4") + (rgb("f8fcff") - rgb("96b2d4")) * np.clip(0.14 + 0.91 * t, 0, 1)[..., None]
 
-def cap(x,y,z,w,h,d,sub=None,k=None,bottom=None,matname="Powder"):
+
+def cap(x, y, z, w, h, d, sub=None, k=None, bottom=None, matname="Powder"):
     """Snow lip. Y is the support, width and depth include the cornice."""
-    k=k if k is not None else x+z+S.p[0]*.57+S.p[2]
-    if sub is None: sub=(max(1,min(19,int(w/.4))),1,max(1,min(19,int(d/.4))))
-    raw,_,f,ax=cube(sub,True)
-    a=np.clip(raw,-1,1)
-    n=unit(raw-a)
-    r=np.minimum([w*.435,h*.49,d*.435],h*np.array([1.03,.5,1.03]))
-    v=a*([w/2,h/2,d/2]-r)+n*r
-    u,t,l=v.T
-    t=t/h+.5
-    b=ripple(u,l,k)
-    edge=np.maximum(abs(u)*2/w,abs(l)*2/d)**5
-    u=u+b*r[0]*.16*edge
-    l=l+ripple(l,u,k+3)*r[2]*.17*edge
-    base=bottom(u,l) if bottom else 0
-    v=np.stack([u+x,y+base+h*(t+.13*t*b-.04-.17*edge*(1-t)*(.7+b)**2),l+z],1)
-    n=unit(n+np.stack([ripple(u,l,1),b,ripple(l,u,2)],1)*.115)
-    uv=np.einsum("ijk,ik->ij",ax,v)*[1,-1]/1.22
-    add(matname,v,n,f,uv,shade(t-.1*edge))
+    k = k if k is not None else x + z + S.p[0] * 0.57 + S.p[2]
+    if sub is None:
+        sub = (max(1, min(19, int(w / 0.4))), 1, max(1, min(19, int(d / 0.4))))
+    raw, _, f, ax = cube(sub, True)
+    a = np.clip(raw, -1, 1)
+    n = unit(raw - a)
+    r = np.minimum([w * 0.435, h * 0.49, d * 0.435], h * np.array([1.03, 0.5, 1.03]))
+    v = a * ([w / 2, h / 2, d / 2] - r) + n * r
+    u, t, l = v.T
+    t = t / h + 0.5
+    b = ripple(u, l, k)
+    edge = np.maximum(abs(u) * 2 / w, abs(l) * 2 / d) ** 5
+    u = u + b * r[0] * 0.16 * edge
+    l = l + ripple(l, u, k + 3) * r[2] * 0.17 * edge
+    base = bottom(u, l) if bottom else 0
+    v = np.stack(
+        [
+            u + x,
+            y + base + h * (t + 0.13 * t * b - 0.04 - 0.17 * edge * (1 - t) * (0.7 + b) ** 2),
+            l + z,
+        ],
+        1,
+    )
+    n = unit(n + np.stack([ripple(u, l, 1), b, ripple(l, u, 2)], 1) * 0.115)
+    uv = np.einsum("ijk,ik->ij", ax, v) * [1, -1] / 1.22
+    add(matname, v, n, f, uv, shade(t - 0.1 * edge))
 
-def lump(x,y,z,w,h,d,k=0,n=12,matname="Powder"):
+
+def lump(x, y, z, w, h, d, k=0, n=12, matname="Powder"):
     """Wind-shaped, irregular ellipsoid. Dimensions are radii."""
-    a,b=np.meshgrid(np.linspace(0,tau,n+1),np.linspace(-1.57,1.57,n//2+1))
-    q=np.stack([np.sin(a)*np.cos(b),np.sin(b),np.cos(a)*np.cos(b)],2)
-    u,t,l=q.transpose(2,0,1)
-    noise=ripple(u*.45+t*.1,l*.55+t*.32,k)
-    v=q*(1+.18*noise[...,None])*[w,h,d]+[x,y,z]
-    surface(matname,v,c=shade(.55+.63*t+.08*noise),loop=True)
+    a, b = np.meshgrid(np.linspace(0, tau, n + 1), np.linspace(-1.57, 1.57, n // 2 + 1))
+    q = np.stack([np.sin(a) * np.cos(b), np.sin(b), np.cos(a) * np.cos(b)], 2)
+    u, t, l = q.transpose(2, 0, 1)
+    noise = ripple(u * 0.45 + t * 0.1, l * 0.55 + t * 0.32, k)
+    v = q * (1 + 0.18 * noise[..., None]) * [w, h, d] + [x, y, z]
+    surface(matname, v, c=shade(0.55 + 0.63 * t + 0.08 * noise), loop=True)

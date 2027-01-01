@@ -10,33 +10,34 @@ for (const key of ['HOME', 'TMPDIR', 'TMP', 'TEMP', 'XDG_CACHE_HOME', 'XDG_CONFI
 const root = path.resolve('..'),
   deps = path.join(root, 'cpp_avatar/staff/.cache/node_modules')
 ;(async () => {
-  for (const file of fs.readdirSync('out').filter(x=>x.endsWith('.glb'))) {
-  const bytes = fs.readFileSync('out/'+file);console.log(file)
-  const { issues } = await require(path.join(deps, 'gltf-validator')).validateBytes(bytes)
-  const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
-  const triangles = gltf.nodes.reduce(
-    (sum, n) =>
-      sum +
-      (n.mesh == null
-        ? 0
-        : gltf.meshes[n.mesh].primitives.reduce(
-            (total, p) => total + gltf.accessors[p.indices].count / 3,
-            0,
-          )),
-    0,
-  )
-  console.log(
-    bytes.length,
-    'bytes',
-    triangles,
-    'triangles',
-    issues.numErrors,
-    'errors',
-    issues.numWarnings,
-    'warnings',
-  )
-  if(issues.messages.length)console.log(issues.messages.slice(0,3))
-  if(issues.numErrors || bytes.length>25000000) throw Error(file)
+  for (const file of fs.readdirSync('out').filter((x) => x.endsWith('.glb'))) {
+    const bytes = fs.readFileSync('out/' + file)
+    console.log(file)
+    const { issues } = await require(path.join(deps, 'gltf-validator')).validateBytes(bytes)
+    const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
+    const triangles = gltf.nodes.reduce(
+      (sum, n) =>
+        sum +
+        (n.mesh == null
+          ? 0
+          : gltf.meshes[n.mesh].primitives.reduce(
+              (total, p) => total + gltf.accessors[p.indices].count / 3,
+              0,
+            )),
+      0,
+    )
+    console.log(
+      bytes.length,
+      'bytes',
+      triangles,
+      'triangles',
+      issues.numErrors,
+      'errors',
+      issues.numWarnings,
+      'warnings',
+    )
+    if (issues.numErrors || issues.numWarnings) console.log(issues.messages.slice(0, 3))
+    if (issues.numErrors || bytes.length > 25000000) throw Error(file)
   }
   const browser = await chromium.launch({
     args: [
@@ -71,9 +72,31 @@ const root = path.resolve('..'),
       })
     })
     await page.goto('http://dm.local/')
-    const selection=process.argv.slice(2)
-    await page.exposeFunction("save",(name,data)=>fs.writeFileSync('out/review/'+name+'.jpg',Buffer.from(data.split(',')[1],'base64')))
-    await page.evaluate(async selection => (await import('/snow3d/views.mjs')).review(selection),selection)
+    const selection = process.argv.slice(2)
+    const album = path.resolve('out/review')
+    fs.mkdirSync(album, { recursive: true })
+    if (selection.filter((k) => k !== 'test').length > 6) throw Error('Choose up to six views')
+    for (const name of [
+      'lot',
+      'hole',
+      'road',
+      'stop',
+      'slide',
+      'tree',
+      'head',
+      'inside',
+      'kit',
+      'compact',
+      'fold',
+    ])
+      fs.rmSync(path.join(album, name + '.jpg'), { force: true })
+    await page.exposeFunction('save', (name, data) =>
+      fs.writeFileSync('out/review/' + name + '.jpg', Buffer.from(data.split(',')[1], 'base64')),
+    )
+    await page.evaluate(
+      async (selection) => (await import('/snow3d/views.mjs')).review(selection),
+      selection,
+    )
   } finally {
     await browser.close()
   }

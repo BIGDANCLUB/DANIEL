@@ -42,17 +42,22 @@ def tts(text, speed):
     w = wave.open(io.BytesIO(post("/synthesis?speaker=%d" % SPK, json.dumps(q).encode())))
     return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 import urllib.parse
+REF = {"l1": 0.80, "l2": 2.20, "l3": 4.30, "l4": 8.60, "l5": 12.30, "l6": 16.90, "l7": 17.80, "l8": 19.85, "l9": 22.45, "l10": 24.45, "l11": 26.05, "end": 28.0}
 def voices():
-    out, shift = {}, 0.0
-    for st, slot, text, k in LINES:
-        x = tts(text, 1.05)
-        d = len(x) / SR
-        if d > slot:                                  # 枠に入るまで速く（上限1.45倍）
-            sp = min(1.45, 1.05 * d / slot); x = tts(text, sp); d = len(x) / SR
-        st += shift
+    """Gemini の声（voice_g/）。参考元の各句の始まりに置く。入りきらない行は少し速め（上限1.25倍）、残りは後ろへずらす。"""
+    ks = [k for _, _, _, k in LINES]; out, shift = {}, 0.0
+    for n, k in enumerate(ks):
+        f = os.path.join(HERE, "voice_g", k + ".wav")
+        nxt = REF[ks[n + 1]] if n + 1 < len(ks) else REF["end"] + 0.6
+        allowed = nxt - REF[k] - 0.08
+        d0 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+        tempo = min(1.25, max(1.0, d0 / allowed))
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-af", f"atempo={tempo:.3f}", "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout
+        x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+        x = x / max(1e-6, np.sqrt((x ** 2).mean())) * 0.11            # 行ごとの大きさをそろえる
+        d = len(x) / SR; st = REF[k] + shift
         out[k] = (st, d, x)
-        over = d - slot
-        if over > 0.15: shift += over                 # 入りきらない分だけ、後ろをずらす
+        if d > allowed: shift += d - allowed
     return out, shift
 
 # ---- 音楽（自作・120BPM のシンセ）----

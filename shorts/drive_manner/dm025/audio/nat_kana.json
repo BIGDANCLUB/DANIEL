@@ -97,13 +97,13 @@
   },
   {
    "who": "kanamori",
-   "say": "うわあっ！",
-   "tone": "心の底からおどろいて、叫ぶ",
+   "say": "うわっ！！",
+   "tone": "いきなりでおどろいて、するどく",
    "out": "takes/14_kanamori.wav"
   },
   {
    "who": "kanamori",
-   "say": "前が、真っ白だ！",
+   "say": "前が、真っ白じゃねえか！",
    "tone": "あわてて、大声で",
    "out": "takes/15_kanamori.wav"
   },
@@ -145,21 +145,9 @@
   },
   {
    "who": "kanamori",
-   "say": "よし、終わったあ！",
-   "tone": "へとへとで、うれしそうに",
+   "say": "よし！これで、終わったあ！",
+   "tone": "大喜びで",
    "out": "takes/26_kanamori.wav"
-  },
-  {
-   "who": "kanamori",
-   "say": "うわっ、また雪！？",
-   "tone": "おどろいて、叫ぶ",
-   "out": "takes/27_kanamori.wav"
-  },
-  {
-   "who": "kanamori",
-   "say": "なんで今、落ちんだよ！",
-   "tone": "天をあおいで、情けなく叫ぶ",
-   "out": "takes/28_kanamori.wav"
   }
  ]
 }

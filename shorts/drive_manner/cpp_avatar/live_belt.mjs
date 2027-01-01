@@ -1,0 +1,31 @@
+// 動く体に、1コマごとにそうシートベルト（ユーザー「人の3dが全体的に車や物を貫通しているので修正」・2027-01-02）。fitted_belt.mjs と同じ考え方で、上体の向きが変わっても服にめりこまない。
+// const b = liveBelt(W, S, hip, web, { A, B, meshes: /名前/ }); 毎コマ b.fit()。A＝肩の後ろ、B＝とめ具（腰の骨から）。D＝柱のとめ具（A からのばす先）
+import * as T from 'three'
+const SKIP = /arm|hand|thumb|index|middle|ring|little|head|eye|leg|foot|toe/i
+export function liveBelt(W, S, hip, web, { A, B, D, meshes, wide = .046, bowAmt = .022, lift = .004, hug = .45 }) {
+  const LANES = 7, N = 72, a = new T.Vector3(...A), b = new T.Vector3(...B), e1 = new T.Vector3(b.x - a.x, b.y - a.y, 0), len = e1.length(); e1.normalize(); const nn = new T.Vector3(0, 0, 1).cross(e1).normalize(), H = new T.Vector3(...hip), v = new T.Vector3(), bow = (u) => -bowAmt * Math.exp(-(((u / len - .27) / .22) ** 2)), sets = []
+  S.traverse((o) => { if (!o.isSkinnedMesh || o.userData.line || !meshes.test(o.name + ' ' + (o.parent?.name ?? '')) || [o.material].flat()[0].side === T.BackSide) return; const J = o.geometry.attributes.skinIndex, G = o.geometry.attributes.skinWeight, n = J.count, bad = o.skeleton.bones.map((q) => SKIP.test(q.name)), ok = new Uint8Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < 4; k++) if (bad[J.getComponent(i, k)]) s += G.getComponent(i, k); ok[i] = s < .45 ? 1 : 0 }
+    const I = o.geometry.index, t = [], m = I ? I.count : n; for (let i = 0; i < m; i += 3) { const q = [0, 1, 2].map((k) => I ? I.getX(i + k) : i + k); if (q.every((k) => ok[k])) t.push(...q) } const use = [...new Set(t)], at = new Map(use.map((k, i) => [k, i])); sets.push({ o, use, t: t.map((k) => at.get(k)) }) })
+  const E = D ? 10 : 0, rows = N + 1 + E, pos = new Float32Array(rows * LANES * 3), col = new Float32Array(rows * LANES * 3), idx = []; for (let k = 0; k < rows; k++) for (let l = 0; l < LANES; l++) { const i = k * LANES + l, e = l === 0 || l === LANES - 1 ? 1.75 : 1; col.set([.0225 * e, .0225 * e, .029 * e], i * 3); if (k && l) idx.push(i - LANES - 1, i - LANES, i, i - LANES - 1, i, i - 1) }
+  const g = new T.BufferGeometry(), P = new T.BufferAttribute(pos, 3); g.setAttribute('position', P); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(idx); const mesh = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: T.DoubleSide })); mesh.name = 'LiveBelt'; mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; web.remove(...web.children.slice(0, 3)); web.add(mesh)
+  function fit() {
+    W.updateWorldMatrix(true, false); const inv = W.matrixWorld.clone().invert(), tri = []
+    for (const { o, use, t } of sets) { const m = inv.clone().multiply(o.matrixWorld), Q = new Float32Array(use.length * 3); use.forEach((k, i) => { o.getVertexPosition(k, v).applyMatrix4(m).sub(H); const x = v.x - a.x, y = v.y - a.y, u = x * e1.x + y * e1.y; Q[i * 3] = u; Q[i * 3 + 1] = v.z; Q[i * 3 + 2] = x * nn.x + y * nn.y - bow(u) }); for (let i = 0; i < t.length; i += 3) { const c = [t[i], t[i + 1], t[i + 2]], w = c.map((k) => Q[k * 3 + 2]); if (Math.min(...w) > wide || Math.max(...w) < -wide) continue; tri.push(c.map((k) => [Q[k * 3], Q[k * 3 + 1], Q[k * 3 + 2]])) } }
+    const lanes = []
+    for (let l = 0; l < LANES; l++) { const o = (l / (LANES - 1) - .5) * wide, sur = new Float64Array(N + 1).fill(-9), put = (u, w) => { const k = Math.round(u / len * N); if (k >= 0 && k <= N) sur[k] = Math.max(sur[k], w) }
+      for (const t of tri) { const c = []; for (let i = 0; i < 3; i++) { const p = t[i], q = t[(i + 1) % 3]; if ((p[2] - o) * (q[2] - o) < 0) { const d = (p[2] - o) / (p[2] - q[2]); c.push([p[0] + (q[0] - p[0]) * d, p[1] + (q[1] - p[1]) * d]) } } if (c.length === 2) for (let s = 0; s <= 4; s++) put(c[0][0] + (c[1][0] - c[0][0]) * s / 4, c[0][1] + (c[1][1] - c[0][1]) * s / 4) }
+      for (let r = 0; r < 2; r++) { const c = sur.slice(); for (let k = 1; k < N; k++) sur[k] = Math.max(c[k - 1], c[k], c[k + 1]) } sur[0] = a.z; sur[N] = b.z; const hull = []; for (let k = 0; k <= N; k++) { if (sur[k] < -5) continue; while (hull.length > 1) { const [p, q] = hull.slice(-2); if ((sur[q] - sur[p]) * (k - p) <= (sur[k] - sur[p]) * (q - p)) hull.pop(); else break } hull.push(k) }
+      const w = new Float64Array(N + 1); for (let i = 1; i < hull.length; i++) for (let k = hull[i - 1]; k <= hull[i]; k++) { const f = (k - hull[i - 1]) / (hull[i] - hull[i - 1]), h = sur[hull[i - 1]] * (1 - f) + sur[hull[i]] * f, gap = h - sur[k]; w[k] = gap < .06 ? h - gap * hug * (1 - gap / .06 * .6) : h }
+      for (let r = 0; r < 12; r++) { const c = w.slice(); for (let k = 1; k < N; k++) w[k] = Math.max((c[k - 1] + 2 * c[k] + c[k + 1]) / 4, sur[k]) } lanes.push({ o, w, sur }) }
+    for (let r = 0; r < 3; r++) { const c = lanes.map((q) => q.w.slice()); for (let l = 0; l < LANES; l++) for (let k = 0; k <= N; k++) lanes[l].w[k] = Math.max((c[Math.max(0, l - 1)][k] + 2 * c[l][k] + c[Math.min(LANES - 1, l + 1)][k]) / 4, lanes[l].sur[k]) }
+    const at = (l, k) => { const q = lanes[l], u = k / N * len, h = q.o + bow(u); return v.set(a.x + e1.x * u + nn.x * h, a.y + e1.y * u + nn.y * h, q.w[k] + lift) }
+    for (let l = 0; l < LANES; l++) { for (let k = 0; k <= N; k++) at(l, k).toArray(pos, (k + E) * LANES * 3 + l * 3); if (E) { const p = at(l, 0).clone(), q = new T.Vector3(...D).add(new T.Vector3(0, 0, -(l / (LANES - 1) - .5) * wide)); for (let k = 0; k < E; k++) q.clone().lerp(p, k / E).toArray(pos, k * LANES * 3 + l * 3) } }
+    P.needsUpdate = true; g.computeVertexNormals()
+  }
+  return { mesh, fit }
+}
+// 服に合わせたベルト（fitted_belt）の上の端を、柱のとめ具 D（腰の骨から）まで、まっすぐのばす
+export function extendBelt(web, D) {
+  const m = web.children.find((o) => o.name === 'FittedBelt'); if (!m) return; const p = m.geometry.attributes.position, L = 7, K = 8, pos = [], idx = []; for (let k = 0; k <= K; k++) for (let l = 0; l < L; l++) { const a = new T.Vector3().fromBufferAttribute(p, l), b = new T.Vector3(...D).add(new T.Vector3(0, 0, -(l / (L - 1) - .5) * .04)); pos.push(...b.lerp(a, k / K).toArray()); if (k && l) { const i = k * L + l; idx.push(i - L - 1, i - L, i, i - L - 1, i, i - 1) } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const e = new T.Mesh(g, m.material); e.castShadow = true; e.name = 'BeltTop'; web.add(e); return e
+}

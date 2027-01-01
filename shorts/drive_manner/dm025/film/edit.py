@@ -21,10 +21,10 @@ CUES = """
 9|やねにゆきのやまがのってる|雪の山||pile:46 ladyF:54|0
 10|しゃかんひろめにあけとこう|広めに||gap:46 mFront:54|0
 11|だんぼうさいこうだな|最高||kFront:50 patrol:50|0
-12|あっゆきがずれてきた|ずれて||creep:52 mFront:48|0
+12|あっゆきが|雪が||creep:50 mFront:50|0
 13|なんだよあかかよ|赤||red:40 kFront:60|0
-14|うわあ|||slide:62 slideTop:38|0
-15|まえがまっしろだ|真っ白||white:54 kFront:46|0
+14|うわっ|||slide:1|0
+15|まえがまっしろじゃねえか|真っ白||slideTop:24 white:40 kFront:36|0
 16|わいぱあうごけよ|動けよ||wiper:54 kFront:46|0
 17|おれたあ|折れた||wiper:45 kHair:55|0
 18|しんごうあおですよ|青||green:46 manF:54|0
@@ -34,10 +34,9 @@ CUES = """
 22|はいまえにおちましたね|前に||pPoint:54 wiper:46|0
 23|きゅうせんえんゆきで|9千円||paper:40 sYell:60|0
 24|つめてえ|冷てぇ||cold:1|0
-25|じゅっぷんですんだのにな|10分||pass:44 mFront:56|0
-26|よしおわったあ|終わった||joy:54 sJoy:46|0
-27|うわっまたゆき|また雪||branch:44 sSnow:56|0
-28|なんでいまおちんだよ|なんで今||sSky:52 end:48|0
+25|すぐにおわったのに|すぐに||pass:42 mFront:58|0
+26|よしこれでおわったあ|終わった||joy:52 sJoy:48|0
+無言||||branch:26 sSnow:44 end:30|0
 """.strip().splitlines()
 kana = dict(
     zip(
@@ -69,11 +68,10 @@ def put(n, body, a, b):
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
 SPLIT = {}
-GAP = .12; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
+GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
-    if n == "札なし":                              # 札だけの画（充電を始める音）
-        if prev: prev["t1"] = round(end + .05, 4)
-        t = round(end + .05, 4); end = round(t + 1.15, 4); voices.append(dict(n="23", who="", start=t, end=end, cue=dict(n="23", body=body, t0=t, t1=end))); prev = voices[-1]["cue"]; continue
+    if n == "無言":                                # セリフなし：枝の雪が落ちて、だまって立つ
+        prev["t1"] = round(end + .06, 4); t = prev["t1"]; end = round(t + 3.3, 4); voices.append(dict(n="27", who="", start=t, end=end, cue=dict(n="27", body=body, t0=t, t1=end))); prev = voices[-1]["cue"]; continue
     r = rec[n]; over = float(over)          # 正の数＝前の声にかぶせる秒、負の数＝間
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(src / r["file"]), "-ar", str(R), "-ac", "1", "-f", "s16le", "-"]), "<i2") / 32768.
     p = np.pad(x, (0, -len(x) % 240)); pw = np.sqrt((p.reshape(-1, 240) ** 2).mean(1)); live = np.flatnonzero(pw > min(.004, .035 * pw.max())); a, b = int(live[0]), int(live[-1]) + 1
@@ -92,7 +90,7 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
         for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "_" + "12"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-TAIL = 1.9      # 最後の叫びのあと、引ききって札を見せる
+TAIL = 0      # 最後は無言の画で終わる
 T = np.ceil((end + TAIL) * 30) / 30; prev["t1"] = round(T, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
@@ -102,7 +100,8 @@ vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 sh = lambda n, name: next(c for c in shots if c["n"] == n and c["name"] == name)
 cap("23", vt["23"]["start"] + .05, vt["23"]["end"] + .03, "note23", "安全運転義務違反の場合／反則金 9,000円・2点")
 cap("26", vt["26"]["start"], vt["26"]["start"] + 2.3, "note26", "通報から 1時間後")
-cap("28", sh("28", "end")["start"] + .45, T, "result", "となりの車は、10分でした。")
+cap("27", sh("27", "sSnow")["start"] + .25, sh("27", "sSnow")["end"], "talk27", "………")
+cap("27", sh("27", "end")["start"] + .10, T, "result", "となりの車は、10分でした。")
 save("shots.json", shots); save("captions.json", caps); save("timing.json", voices); save(work / "mouth.json", mouth); np.savez(work / "voices.npz", **arr)
 L = [s["end"] - s["start"] for s in shots]; C = sorted((c["start"], c["end"]) for c in caps); e = g = 0
 for a, b in C: g = max(g, a - e); e = max(e, b)

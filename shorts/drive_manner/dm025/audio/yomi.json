@@ -1,778 +1,854 @@
 {
-"takes/01_kanamori_nf3.wav": [
-0.94,
-"ふっゆきなんからはしりゃおちる"
-],
-"takes/01_kanamori_nf1.wav": [
-0.96,
-"はっゆきなんかはしりゃおちる"
-],
-"takes/01_kanamori_np1.wav": [
-0.96,
+"takes/01_kanamori_em3.wav": [
+0.92,
 "ゆきなんかはしりゃおちるえ"
 ],
-"takes/01_kanamori_np2.wav": [
+"takes/01_kanamori_em1.wav": [
 1.0,
 "ゆきなんかはしりゃおちる"
 ],
-"takes/01_kanamori_np3.wav": [
+"takes/01_kanamori_em2.wav": [
 1.0,
 "ゆきなんかはしりゃおちる"
 ],
-"takes/01_kanamori_nf6.wav": [
-0.82,
-"はななんからはしりゃおちる"
+"takes/01_kanamori_em6.wav": [
+0.96,
+"ゆきなんかはしりゃおちる"
 ],
-"takes/01_kanamori_np4.wav": [
+"takes/01_kanamori_em0.wav": [
+0.94,
+"ゆうきなんかはしりゃおちぇる"
+],
+"takes/01_kanamori_em7.wav": [
 1.0,
 "ゆきなんかはしりゃおちる"
 ],
-"takes/02_minase_np2.wav": [
-0.88,
+"takes/01_kanamori_em5.wav": [
+0.98,
+"ゆきなんかはしりゃおちる"
+],
+"takes/01_kanamori_em4.wav": [
+1.0,
+"ゆきなんかはしりゃおちる"
+],
+"takes/02_minase_em1.wav": [
+0.9,
+"えーやねのゆきそのあま"
+],
+"takes/02_minase_em2.wav": [
+0.98,
 "えやねのゆきそのまんま"
 ],
-"takes/02_minase_np3.wav": [
+"takes/02_minase_em4.wav": [
 1.0,
 "えやねのゆきそのまま"
 ],
-"takes/02_minase_np6.wav": [
+"takes/02_minase_em0.wav": [
+0.93,
+"えやねのゆきそのんま"
+],
+"takes/02_minase_em5.wav": [
 0.95,
-"えっやねのゆきそのま"
+"へやねのゆきそのまの"
 ],
-"takes/02_minase_np5.wav": [
-0.85,
-"えやねのゆきそのまも"
+"takes/02_minase_em3.wav": [
+0.6,
+"えっやねのゆきすもうば"
 ],
-"takes/02_minase_np4.wav": [
+"takes/02_minase_em6.wav": [
+0.98,
+"ええやねのゆきそのままあ"
+],
+"takes/02_minase_em7.wav": [
 1.0,
-"ええやねのゆきそのまま"
+"えやねのゆきそのまま"
 ],
-"takes/02_minase_np1.wav": [
-1.0,
-"ええやねのゆきそのまま"
-],
-"takes/02_minase_np7.wav": [
-0.8,
-"えやねのゆきそのもの"
-],
-"takes/03_kanamori_np6.wav": [
+"takes/03_kanamori_em0.wav": [
 1.0,
 "まえだけみえりゃいいんだよ"
 ],
-"takes/03_kanamori_nf4.wav": [
-0.96,
-"まえだけみりゃいいんだよ"
-],
-"takes/03_kanamori_np5.wav": [
+"takes/03_kanamori_em2.wav": [
 1.0,
 "まえだけみえりゃいいんだよ"
 ],
-"takes/03_kanamori_np4.wav": [
-1.0,
-"まえだけみえりゃいいんだよ"
-],
-"takes/03_kanamori_np1.wav": [
+"takes/03_kanamori_em6.wav": [
 1.0,
 "まえだけみえりゃいんだよ"
 ],
-"takes/03_kanamori_np0.wav": [
+"takes/03_kanamori_em7.wav": [
 1.0,
 "まえだけみえりゃいいんだよ"
 ],
-"takes/03_kanamori_nf1.wav": [
-0.83,
-"まあえだけみりゃいんだやあ"
+"takes/03_kanamori_em4.wav": [
+1.0,
+"まえだけみえりゃいいんだよ"
 ],
-"takes/04_minase_np0.wav": [
-0.89,
-"よしぜんぶおとした"
+"takes/03_kanamori_em1.wav": [
+1.0,
+"まえだけみえりゃいいんだよ"
 ],
-"takes/04_minase_np6.wav": [
-0.83,
-"よしっぜんぶおとせば"
+"takes/03_kanamori_em5.wav": [
+1.0,
+"まえだけみえりゃいんだよ"
 ],
-"takes/04_minase_np3.wav": [
-0.84,
-"よしぜんぶおとじゅた"
+"takes/03_kanamori_em3.wav": [
+1.0,
+"まえだけみえりゃいんだよ"
 ],
-"takes/04_minase_np7.wav": [
+"takes/04_minase_em6.wav": [
 0.78,
-"よしぜんぶおとしか"
+"よしぜんぶおこせば"
 ],
-"takes/04_minase_np5.wav": [
+"takes/04_minase_em3.wav": [
 1.0,
 "よしぜんぶおとせた"
 ],
-"takes/04_minase_np4.wav": [
-1.0,
-"よしぜんぶおとせた"
+"takes/04_minase_em1.wav": [
+0.92,
+"よしぜんぶおとせか"
 ],
-"takes/04_minase_np1.wav": [
-0.72,
-"よしぜんぶおとして"
+"takes/04_minase_em2.wav": [
+0.69,
+"よしぜんぶおおさけ"
 ],
-"takes/05_kanamori_np2.wav": [
-1.0,
-"ほらよゆうじゃねえか"
-],
-"takes/05_kanamori_np4.wav": [
-0.75,
-"あれよゆうじゃねえか"
-],
-"takes/05_kanamori_np5.wav": [
-0.8,
-"ほらよゆうじゃないか"
-],
-"takes/05_kanamori_np6.wav": [
-1.0,
-"ほらよゆうじゃねえか"
-],
-"takes/05_kanamori_nf3.wav": [
-0.84,
-"ふっよゆうじゃねえか"
-],
-"takes/05_kanamori_np0.wav": [
-0.71,
-"おらぁよゆうじゃねぇだぁ"
-],
-"takes/05_kanamori_np3.wav": [
-1.0,
-"ほらよゆうじゃねえか"
-],
-"takes/06_otoko_nf1.wav": [
-0.89,
-"わゆきがとんできた"
-],
-"takes/06_otoko_np1.wav": [
-0.98,
-"うわあゆきがとんできた"
-],
-"takes/06_otoko_np0.wav": [
-0.84,
-"おおゆきがとんできた"
-],
-"takes/06_otoko_np2.wav": [
-1.0,
-"うわっゆきがとんできた"
-],
-"takes/06_otoko_np4.wav": [
+"takes/04_minase_em0.wav": [
 0.9,
-"うわゆきがとんでした"
+"よおしぜんぶおとせたあ"
 ],
-"takes/06_otoko_np3.wav": [
+"takes/04_minase_em7.wav": [
+1.0,
+"よしぜんぶおとせた"
+],
+"takes/04_minase_em4.wav": [
+0.89,
+"よしぜんぶおとせば"
+],
+"takes/04_minase_em5.wav": [
+0.69,
+"よしぜんぶおとしてきた"
+],
+"takes/05_kanamori_em1.wav": [
+0.95,
+"ほおらよゆうじゃねえか"
+],
+"takes/05_kanamori_em6.wav": [
+0.95,
+"ほおらよゆうじゃねえか"
+],
+"takes/05_kanamori_em5.wav": [
+0.95,
+"ほおらよゆうじゃねえか"
+],
+"takes/05_kanamori_em3.wav": [
+1.0,
+"ほらよゆうじゃねえか"
+],
+"takes/05_kanamori_em7.wav": [
+0.9,
+"ほおらよゆうじゃねえ"
+],
+"takes/05_kanamori_em4.wav": [
+0.98,
+"ほらよゆうじゃねえか"
+],
+"takes/05_kanamori_em2.wav": [
+0.95,
+"ほらよゆうじゃねえか"
+],
+"takes/05_kanamori_em0.wav": [
+0.95,
+"ほおらよゆうじゃねえか"
+],
+"takes/06_otoko_em4.wav": [
+0.95,
+"うわぁゆきがとんできた"
+],
+"takes/06_otoko_em2.wav": [
 1.0,
 "うわゆきがとんできた"
 ],
-"takes/06_otoko_nf2.wav": [
+"takes/06_otoko_em0.wav": [
 1.0,
-"ううわゆきがとんできた"
+"うわっゆきがとんできた"
 ],
-"takes/07_otoko_np2.wav": [
+"takes/06_otoko_em7.wav": [
+0.93,
+"うわあゆきがとんできたあ"
+],
+"takes/06_otoko_em6.wav": [
+0.91,
+"うわあゆきがとんできたあ"
+],
+"takes/06_otoko_em1.wav": [
+0.8,
+"うわゆきがとんでさす"
+],
+"takes/06_otoko_em3.wav": [
+0.84,
+"うわゆきがとんでさ"
+],
+"takes/06_otoko_em5.wav": [
+1.0,
+"うわっゆきがとんできた"
+],
+"takes/07_otoko_em0.wav": [
 1.0,
 "まえがみえないよ"
 ],
-"takes/07_otoko_np4.wav": [
+"takes/07_otoko_em7.wav": [
 0.94,
-"まえがみえないよぉ"
+"まえがみえないよお"
 ],
-"takes/07_otoko_np1.wav": [
+"takes/07_otoko_em4.wav": [
 0.97,
+"まえがみえないよお"
+],
+"takes/07_otoko_em5.wav": [
+1.0,
 "まえがみえないよ"
 ],
-"takes/07_otoko_np3.wav": [
-0.97,
-"まえがみえないよお"
+"takes/07_otoko_em1.wav": [
+1.0,
+"まえがみえないよ"
 ],
-"takes/07_otoko_np0.wav": [
-0.97,
-"まえがみえないよお"
-],
-"takes/07_otoko_nf2.wav": [
+"takes/07_otoko_em6.wav": [
 0.94,
 "まえがみえないよぉ"
 ],
-"takes/07_otoko_nf0.wav": [
-0.7,
-"こわがってひっしにまえがみえないよ"
+"takes/07_otoko_em2.wav": [
+0.92,
+"まえがみえないよおわ"
 ],
-"takes/08_kanamori_np5.wav": [
-1.0,
-"うしろなんかしるかよ"
-],
-"takes/08_kanamori_nf4.wav": [
-1.0,
-"うしろなんかしるかよ"
-],
-"takes/08_kanamori_nf6.wav": [
-0.9,
-"ふうしるなんかしるかよ"
-],
-"takes/08_kanamori_np6.wav": [
-0.86,
-"ふっうしろなんかしるかや"
-],
-"takes/08_kanamori_np2.wav": [
-1.0,
-"うしろなんかしるかよ"
-],
-"takes/08_kanamori_np7.wav": [
-1.0,
-"うしろなんかしるかよ"
-],
-"takes/08_kanamori_np0.wav": [
-0.9,
-"うしろなんかしるかあ"
-],
-"takes/09_onna_np0.wav": [
-0.78,
-"やねにゆきのやまなぁて"
-],
-"takes/09_onna_np1.wav": [
+"takes/07_otoko_em3.wav": [
 0.94,
-"やあねにゆきのやまがのって"
+"まえがみえないよお"
 ],
-"takes/09_onna_nf2.wav": [
+"takes/08_kanamori_em2.wav": [
 1.0,
-"やねにゆきのやまがのってる"
+"うしろなんかしるかよ"
 ],
-"takes/09_onna_nf3.wav": [
-1.0,
-"やねにゆきのやまがのってる"
-],
-"takes/09_onna_np4.wav": [
-1.0,
-"やねにゆきのやまがのってる"
-],
-"takes/09_onna_np3.wav": [
-0.88,
-"やねにゆきのやまあがってる"
-],
-"takes/09_onna_np2.wav": [
-1.0,
-"やねにゆきのやまがのってる"
-],
-"takes/10_minase_np4.wav": [
-0.96,
-"しゃかんひろめにあけとこー"
-],
-"takes/10_minase_np0.wav": [
+"takes/08_kanamori_em4.wav": [
 0.98,
-"しゃかんひろめにあけとこー"
+"うしろなんかしるかよお"
 ],
-"takes/10_minase_np5.wav": [
+"takes/08_kanamori_em5.wav": [
 1.0,
-"しゃかんひろめにあけとこお"
+"うしろなんかしるかよ"
 ],
-"takes/10_minase_np3.wav": [
+"takes/08_kanamori_em1.wav": [
 0.86,
-"しゃかんひろめにあけてこ"
+"うしろなんかしるけえよ"
 ],
-"takes/10_minase_np2.wav": [
+"takes/08_kanamori_em7.wav": [
+1.0,
+"うしろなんかしるかよ"
+],
+"takes/08_kanamori_em0.wav": [
+0.93,
+"うしろなんかしるかろう"
+],
+"takes/08_kanamori_em3.wav": [
+1.0,
+"うしろなんかしるかよ"
+],
+"takes/08_kanamori_em6.wav": [
+0.98,
+"うしろなんかしるかよお"
+],
+"takes/09_onna_em1.wav": [
+1.0,
+"やねにゆきのやまがのってる"
+],
+"takes/09_onna_em5.wav": [
+0.96,
+"やねにゆきのやまがのってるわ"
+],
+"takes/09_onna_em7.wav": [
+1.0,
+"やねにゆきのやまがのってる"
+],
+"takes/09_onna_em2.wav": [
+0.96,
+"やねにゆきのやまがのってるよ"
+],
+"takes/09_onna_em6.wav": [
+1.0,
+"やねにゆきのやまがのってる"
+],
+"takes/09_onna_em3.wav": [
+0.96,
+"やねにゆきのやまがのってるわ"
+],
+"takes/09_onna_em0.wav": [
+1.0,
+"やねにゆきのやまがのってる"
+],
+"takes/09_onna_em4.wav": [
+0.96,
+"やねにゆきのやまがのってれる"
+],
+"takes/10_minase_em0.wav": [
+0.9,
+"しゃかんひろめにあけとこ"
+],
+"takes/10_minase_em6.wav": [
 0.96,
 "しゃかんひろめにあけとこ"
 ],
-"takes/10_minase_np7.wav": [
-0.98,
-"しゃかんひろめにあけとこお"
+"takes/10_minase_em1.wav": [
+0.92,
+"しゃかんひろめにあけとこあ"
 ],
-"takes/10_minase_np1.wav": [
+"takes/10_minase_em5.wav": [
+0.96,
+"しゃかんひろめにあけとこ"
+],
+"takes/10_minase_em4.wav": [
+0.8,
+"しゃかんひろめにしとこ"
+],
+"takes/10_minase_em7.wav": [
+0.72,
+"そこんひろめにあけとこか"
+],
+"takes/10_minase_em3.wav": [
 0.88,
-"しゃかんひろめにあけとく"
+"しょかんひろめにあけとこ"
 ],
-"takes/11_kanamori_nf3.wav": [
-0.18,
-"きもちよさそうにのんきに"
+"takes/10_minase_em2.wav": [
+0.98,
+"しゃかんひろめにあけとこー"
 ],
-"takes/11_kanamori_np7.wav": [
-0.86,
-"だんぼうさいこうだわあ"
+"takes/11_kanamori_em4.wav": [
+0.61,
+"とろけるようにきもちよくだんぼうさいこうだなあ"
 ],
-"takes/11_kanamori_nf1.wav": [
-0.93,
-"だんぼうさいこうだなあ"
-],
-"takes/11_kanamori_np5.wav": [
-0.95,
-"だんぼうさいこうだなあ"
-],
-"takes/11_kanamori_nf6.wav": [
-0.95,
-"だんぼうさいこうだなあ"
-],
-"takes/11_kanamori_np2.wav": [
-0.76,
-"だんぼうさいこうどんが"
-],
-"takes/11_kanamori_np1.wav": [
+"takes/11_kanamori_em3.wav": [
 0.93,
 "だんぼさいこうだなあ"
 ],
-"takes/12_minase_np7.wav": [
-0.74,
-"あゆきがつよてきた"
+"takes/11_kanamori_em6.wav": [
+0.95,
+"だんぼうさいこうだなあ"
 ],
-"takes/12_minase_np1.wav": [
-0.89,
-"あゆきがつれてきた"
+"takes/11_kanamori_em2.wav": [
+0.9,
+"だんぼうさいこうなあ"
 ],
-"takes/12_minase_np6.wav": [
+"takes/11_kanamori_em1.wav": [
+0.95,
+"だんぼうさいこうだなあ"
+],
+"takes/11_kanamori_em7.wav": [
+0.95,
+"だんぼうさいこうだなあ"
+],
+"takes/11_kanamori_em0.wav": [
+0.95,
+"だんぼうさいこうだなあ"
+],
+"takes/11_kanamori_em5.wav": [
 1.0,
-"あゆきがずれてきた"
+"だんぼうさいこうだな"
 ],
-"takes/12_minase_np0.wav": [
-0.89,
-"あゆきがつれてきた"
+"takes/12_minase_vp8.wav": [
+0.75,
+"あゆきだ"
 ],
-"takes/12_minase_np4.wav": [
-0.97,
-"ゆきがずれてきた"
+"takes/12_minase_vp2.wav": [
+0.44,
+"あゆーちゅーば"
 ],
-"takes/12_minase_np5.wav": [
-1.0,
-"あゆきがずれてきた"
-],
-"takes/12_minase_np3.wav": [
-1.0,
-"あゆきがずれてきた"
-],
-"takes/13_kanamori_nf5.wav": [
-0.97,
-"はーなんだよあーかかよー"
-],
-"takes/13_kanamori_np1.wav": [
-0.85,
-"なんだよはかかよお"
-],
-"takes/13_kanamori_np7.wav": [
-0.94,
-"なんだよあかかよお"
-],
-"takes/13_kanamori_nf1.wav": [
-0.97,
-"なんだよあっかかよお"
-],
-"takes/13_kanamori_np6.wav": [
-0.97,
-"なんだよあかかよお"
-],
-"takes/13_kanamori_nf6.wav": [
-0.82,
-"なぁんだよばっかかよ"
-],
-"takes/13_kanamori_np3.wav": [
-0.94,
-"なんだよあかかよぉ"
-],
-"takes/14_kanamori_np0.wav": [
-1.0,
-"うわああああ"
-],
-"takes/14_kanamori_nf2.wav": [
-0.73,
-"うあっ"
-],
-"takes/14_kanamori_np4.wav": [
-1.0,
-"うわあああ"
-],
-"takes/14_kanamori_nf1.wav": [
-1.0,
-"うわああああ"
-],
-"takes/14_kanamori_np6.wav": [
-1.0,
-"うわあああ"
-],
-"takes/14_kanamori_np2.wav": [
-1.0,
-"うわあああ"
-],
-"takes/14_kanamori_nf4.wav": [
+"takes/12_minase_vp0.wav": [
 0.38,
-"いっしょにすわろっか"
+"あいちご"
 ],
-"takes/15_kanamori_np0.wav": [
-0.86,
-"まえがまっしろが"
-],
-"takes/15_kanamori_np5.wav": [
+"takes/12_minase_vp9.wav": [
 1.0,
-"まえがまっしろだ"
+"あゆきが"
 ],
-"takes/15_kanamori_np1.wav": [
+"takes/12_minase_vp4.wav": [
 1.0,
-"まえがまっしろだ"
+"あゆきが"
 ],
-"takes/15_kanamori_np4.wav": [
-0.89,
-"まえがまっしろあ"
+"takes/12_minase_vp5.wav": [
+0.75,
+"あゆきば"
 ],
-"takes/15_kanamori_np3.wav": [
+"takes/12_minase_em0.wav": [
+0.75,
+"あゆきだ"
+],
+"takes/12_minase_em5.wav": [
+0.75,
+"あゆきだ"
+],
+"takes/12_minase_vp3.wav": [
+0.83,
+"あゆきが"
+],
+"takes/13_kanamori_em0.wav": [
+0.83,
+"なんだよぉあかかよぉ"
+],
+"takes/13_kanamori_em7.wav": [
+0.94,
+"なんだよあかかよお"
+],
+"takes/13_kanamori_em2.wav": [
 1.0,
-"まえがまっしろだ"
+"なんだよあかかよ"
 ],
-"takes/15_kanamori_nf4.wav": [
+"takes/13_kanamori_em5.wav": [
 1.0,
-"まえがまっしろだ"
+"なんだよあかかよ"
 ],
-"takes/15_kanamori_nf3.wav": [
+"takes/13_kanamori_em4.wav": [
 1.0,
-"まえがまっしろだ"
+"なんだよあかかよ"
 ],
-"takes/16_kanamori_nf0.wav": [
+"takes/13_kanamori_em6.wav": [
+0.97,
+"なんだよあかかよお"
+],
+"takes/13_kanamori_em3.wav": [
+0.94,
+"なんだよあかかよ"
+],
+"takes/13_kanamori_em1.wav": [
+1.0,
+"なんだよあかかよ"
+],
+"takes/14_kanamori_vp9.wav": [
+0.0,
+"まろやかで"
+],
+"takes/14_kanamori_vp8.wav": [
+0.8,
+"うわぁ"
+],
+"takes/14_kanamori_vp7.wav": [
+0.8,
+"うわぁ"
+],
+"takes/14_kanamori_vp6.wav": [
+0.45,
+"うご"
+],
+"takes/14_kanamori_vp4.wav": [
+0.61,
+"うわ"
+],
+"takes/14_kanamori_vp2.wav": [
+0.58,
+"うう"
+],
+"takes/14_kanamori_vp1.wav": [
 0.5,
-"ひっしにうごけよぉ"
+"わあ"
 ],
-"takes/16_kanamori_np5.wav": [
+"takes/14_kanamori_vp0.wav": [
+0.8,
+"うわあ"
+],
+"takes/14_kanamori_em7.wav": [
+0.45,
+"ごはっ"
+],
+"takes/15_kanamori_em0.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/15_kanamori_vp0.wav": [
+0.95,
+"まえがまっしろじゃえか"
+],
+"takes/15_kanamori_vp3.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/15_kanamori_vp7.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/15_kanamori_vp9.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/15_kanamori_em4.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/15_kanamori_vp5.wav": [
+0.91,
+"まえがまっしろじゃねえな"
+],
+"takes/15_kanamori_em5.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/15_kanamori_vp8.wav": [
+1.0,
+"まえがまっしろじゃねえか"
+],
+"takes/16_kanamori_em2.wav": [
+0.97,
+"わいぱあうごけよ"
+],
+"takes/16_kanamori_em3.wav": [
 0.94,
 "わいぱあうごけよお"
 ],
-"takes/16_kanamori_np1.wav": [
-0.93,
-"わいぱーうごけよー"
-],
-"takes/16_kanamori_np7.wav": [
-0.94,
-"わいぱあうごけよぉ"
-],
-"takes/16_kanamori_nf5.wav": [
-1.0,
+"takes/16_kanamori_em4.wav": [
+0.97,
 "わいぱあうごけよ"
 ],
-"takes/16_kanamori_nf6.wav": [
+"takes/16_kanamori_em0.wav": [
+0.88,
+"わいぱあうごくよ"
+],
+"takes/16_kanamori_em7.wav": [
 0.94,
-"わいぱーうごけよー"
+"わいぱあうごけよお"
 ],
-"takes/16_kanamori_nf4.wav": [
-0.97,
-"わいっぱあうごけよ"
+"takes/16_kanamori_em6.wav": [
+0.84,
+"わいぱーうごけろー"
 ],
-"takes/17_kanamori_np6.wav": [
+"takes/16_kanamori_em1.wav": [
 0.86,
-"おれたあぁ"
+"うわいぱうごけよお"
 ],
-"takes/17_kanamori_nf6.wav": [
+"takes/16_kanamori_em5.wav": [
+0.73,
+"ばいぱあうごけえあ"
+],
+"takes/17_kanamori_em4.wav": [
 0.86,
-"おれたああ"
+"おれたあああ"
 ],
-"takes/17_kanamori_nf4.wav": [
-0.86,
-"おれたあ"
+"takes/17_kanamori_em6.wav": [
+0.43,
+"おるかあ"
 ],
-"takes/17_kanamori_nf2.wav": [
-0.29,
-"ほりたあ"
-],
-"takes/17_kanamori_np5.wav": [
-0.93,
-"おおれた"
-],
-"takes/17_kanamori_nf1.wav": [
-0.86,
-"おおれたあ"
-],
-"takes/17_kanamori_np1.wav": [
+"takes/17_kanamori_em1.wav": [
 0.86,
 "おれたあ"
 ],
-"takes/18_otoko_np2.wav": [
-1.0,
-"しんごうあおですよー"
+"takes/17_kanamori_em5.wav": [
+0.43,
+"おれだあ"
 ],
-"takes/18_otoko_np0.wav": [
+"takes/17_kanamori_em7.wav": [
+0.86,
+"おれたあああああああ"
+],
+"takes/17_kanamori_em3.wav": [
+0.86,
+"おれたあ"
+],
+"takes/17_kanamori_em0.wav": [
+1.0,
+"おーれったー"
+],
+"takes/17_kanamori_em2.wav": [
+0.86,
+"おれたあああ"
+],
+"takes/18_otoko_em3.wav": [
 1.0,
 "しんごうあおですよ"
 ],
-"takes/18_otoko_np1.wav": [
+"takes/18_otoko_em0.wav": [
 1.0,
 "しんごうあおですよ"
 ],
-"takes/18_otoko_nf2.wav": [
-1.0,
-"しんごうあおですよ"
+"takes/18_otoko_em5.wav": [
+0.94,
+"しんごうあおですろ"
 ],
-"takes/18_otoko_nf0.wav": [
-1.0,
-"しんごうあおですよ"
-],
-"takes/18_otoko_np4.wav": [
-0.78,
+"takes/18_otoko_em2.wav": [
+0.83,
 "しんごうあおでしょ"
 ],
-"takes/18_otoko_np3.wav": [
-0.94,
-"しんごあおですよ"
+"takes/18_otoko_em6.wav": [
+0.97,
+"しんごうあおですよあ"
 ],
-"takes/19_kanamori_np4.wav": [
-0.96,
-"みえねえんだよ"
+"takes/18_otoko_em7.wav": [
+1.0,
+"しんごうあおですよ"
 ],
-"takes/19_kanamori_np2.wav": [
-0.96,
-"みえねえんだよ"
+"takes/18_otoko_em4.wav": [
+0.82,
+"しんごあおですの"
 ],
-"takes/19_kanamori_np0.wav": [
+"takes/18_otoko_em1.wav": [
+0.95,
+"しんごうあおですよぉ"
+],
+"takes/19_kanamori_em4.wav": [
 1.0,
 "みえねえんだよ"
 ],
-"takes/19_kanamori_nf5.wav": [
+"takes/19_kanamori_em7.wav": [
 1.0,
 "みえねえんだよ"
 ],
-"takes/19_kanamori_np1.wav": [
+"takes/19_kanamori_em3.wav": [
 0.96,
-"みえねえんだよ"
+"みえねんだよ"
 ],
-"takes/19_kanamori_np7.wav": [
+"takes/19_kanamori_em6.wav": [
 0.92,
 "みえねんだよ"
 ],
-"takes/19_kanamori_np3.wav": [
-0.96,
+"takes/19_kanamori_em0.wav": [
+1.0,
 "みえねえんだよ"
 ],
-"takes/21_kanamori_np7.wav": [
+"takes/19_kanamori_em5.wav": [
 1.0,
-"だからはしりゃおちるって"
+"みえねえんだよ"
 ],
-"takes/21_kanamori_nf4.wav": [
+"takes/19_kanamori_em2.wav": [
 1.0,
-"だからはしりゃおちるって"
+"みえねえんだよ"
 ],
-"takes/21_kanamori_np4.wav": [
+"takes/19_kanamori_em1.wav": [
 0.96,
+"みえねんだよ"
+],
+"takes/20_police_em2.wav": [
+1.0,
+"うごかないでさきにゆきをおとしましょう"
+],
+"takes/20_police_em4.wav": [
+0.99,
+"うごかないでさきにゆきをおとしましょ"
+],
+"takes/20_police_em6.wav": [
+1.0,
+"うごかないでさきにゆきをおとしましょう"
+],
+"takes/20_police_em5.wav": [
+1.0,
+"うごかないでさきにゆきをおとしましょう"
+],
+"takes/20_police_em3.wav": [
+0.96,
+"うごかないでさきにゆきをおとしましま"
+],
+"takes/20_police_em7.wav": [
+1.0,
+"うごかないでさきにゆきをおとしましょう"
+],
+"takes/20_police_em1.wav": [
+1.0,
+"うごかないでさきにゆきをおとしましょう"
+],
+"takes/20_police_em0.wav": [
+1.0,
+"うごかないでさきにゆきをおとしましょう"
+],
+"takes/21_kanamori_em0.wav": [
+1.0,
+"だからはしりゃおちるって"
+],
+"takes/21_kanamori_em2.wav": [
+0.95,
+"だからはしりやおちるって"
+],
+"takes/21_kanamori_em3.wav": [
+1.0,
+"だからはしりゃおちるって"
+],
+"takes/21_kanamori_em6.wav": [
+1.0,
+"だからはしりゃおちるって"
+],
+"takes/21_kanamori_em1.wav": [
+0.98,
 "だからはしりゃおちるってぇ"
 ],
-"takes/21_kanamori_nf5.wav": [
+"takes/21_kanamori_em5.wav": [
 1.0,
 "だからはしりゃおちるって"
 ],
-"takes/21_kanamori_nf3.wav": [
+"takes/21_kanamori_em7.wav": [
 0.96,
-"だあからはしりゃおちるって"
-],
-"takes/21_kanamori_nf2.wav": [
-1.0,
 "だからはしりゃおちるって"
 ],
-"takes/21_kanamori_np1.wav": [
-0.78,
-"だからはしりゃおきょういって"
+"takes/21_kanamori_em4.wav": [
+0.96,
+"だからはしりゃおちるってえ"
 ],
-"takes/23_kanamori_np5.wav": [
-0.89,
-"きゅうせんゆきで"
+"takes/22_police_em5.wav": [
+0.91,
+"ほいまえにおちましたね"
 ],
-"takes/23_kanamori_np0.wav": [
+"takes/22_police_em1.wav": [
 1.0,
-"きゅうせんえんゆきで"
+"はいまえにおちましたね"
 ],
-"takes/23_kanamori_np6.wav": [
-0.89,
-"きゅうせんゆきで"
-],
-"takes/23_kanamori_nf5.wav": [
-0.83,
-"きゅうせんゆきで"
-],
-"takes/23_kanamori_np3.wav": [
-0.84,
-"きゅうせんやゆきで"
-],
-"takes/23_kanamori_nf3.wav": [
-1.0,
-"きゅうせんえんゆきで"
-],
-"takes/23_kanamori_np7.wav": [
+"takes/22_police_em3.wav": [
 0.95,
-"きゅうせいえんゆきでえ"
+"はいまえにおちましたね"
 ],
-"takes/24_kanamori_nf3.wav": [
-0.57,
-"てめえ"
-],
-"takes/24_kanamori_nf6.wav": [
+"takes/22_police_em0.wav": [
 1.0,
-"つめてえ"
+"はいまえにおちましたね"
 ],
-"takes/24_kanamori_np4.wav": [
+"takes/22_police_em4.wav": [
+0.98,
+"はいまえにおちましたねえ"
+],
+"takes/22_police_em6.wav": [
+1.0,
+"はいまえにおちましたね"
+],
+"takes/22_police_em2.wav": [
+1.0,
+"はいまえにおちましたね"
+],
+"takes/22_police_em7.wav": [
+0.91,
+"はいまえにおちましたねえ"
+],
+"takes/23_kanamori_em4.wav": [
+1.0,
+"きゅうせんえんゆきで"
+],
+"takes/23_kanamori_em6.wav": [
+0.95,
+"きゅうせいえんゆきで"
+],
+"takes/23_kanamori_em1.wav": [
+1.0,
+"きゅうせんえんゆきで"
+],
+"takes/23_kanamori_em5.wav": [
+0.84,
+"きゅうせえゆきでえ"
+],
+"takes/23_kanamori_em0.wav": [
+0.86,
+"きゅうせんえんゆきばえ"
+],
+"takes/23_kanamori_em2.wav": [
+0.98,
+"きゅうせんえんゆきで"
+],
+"takes/23_kanamori_em3.wav": [
+1.0,
+"きゅうせんえんゆきで"
+],
+"takes/23_kanamori_em7.wav": [
+1.0,
+"きゅうせんえんゆきで"
+],
+"takes/24_kanamori_em1.wav": [
+1.0,
+"つめてええ"
+],
+"takes/24_kanamori_em4.wav": [
 1.0,
 "つめてぇ"
 ],
-"takes/24_kanamori_np6.wav": [
+"takes/24_kanamori_em3.wav": [
+0.78,
+"すうめてえ"
+],
+"takes/24_kanamori_em6.wav": [
+0.88,
+"つめてえ"
+],
+"takes/24_kanamori_em5.wav": [
 1.0,
 "つめてえ"
 ],
-"takes/24_kanamori_np5.wav": [
-0.75,
-"そめてえ"
+"takes/24_kanamori_em2.wav": [
+0.21,
+"すうてんねん"
 ],
-"takes/24_kanamori_nf0.wav": [
+"takes/24_kanamori_em7.wav": [
 1.0,
 "つめてえ"
 ],
-"takes/24_kanamori_np2.wav": [
+"takes/24_kanamori_em0.wav": [
 1.0,
-"つめてえ"
+"つめてぇ"
 ],
-"takes/25_minase_np1.wav": [
-0.96,
-"じゅっぷんですんだのになあ"
+"takes/25_minase_em1.wav": [
+1.0,
+"すぐにおわったのに"
 ],
-"takes/25_minase_np5.wav": [
-0.96,
-"じゅっぷんですんだのになあ"
+"takes/25_minase_vp9.wav": [
+0.88,
+"すぐにおわったもに"
 ],
-"takes/25_minase_np7.wav": [
-0.96,
-"じゅっぷんですんだのになあ"
+"takes/25_minase_em5.wav": [
+0.97,
+"すぐにおわったのにぃ"
 ],
-"takes/25_minase_np4.wav": [
-0.96,
-"じゅっぷんですんだのになあ"
+"takes/25_minase_vp4.wav": [
+1.0,
+"すぐにおわったのに"
 ],
-"takes/25_minase_np0.wav": [
-0.96,
-"じゅっぷんですんだのになあ"
+"takes/25_minase_em6.wav": [
+1.0,
+"すぐにおわったのに"
 ],
-"takes/25_minase_np6.wav": [
-0.96,
-"じゅっぷんですんだのになぁ"
+"takes/25_minase_vp6.wav": [
+1.0,
+"すぐにおわったのに"
 ],
-"takes/25_minase_np3.wav": [
-0.96,
-"じゅっぷんですんだのになあ"
+"takes/25_minase_em2.wav": [
+0.97,
+"すぐにおわったのに"
 ],
-"takes/26_kanamori_np3.wav": [
-0.95,
-"よーんしおわったー"
-],
-"takes/26_kanamori_np5.wav": [
+"takes/25_minase_vp0.wav": [
 0.67,
-"よしおったあ"
+"すぐにおっともに"
 ],
-"takes/26_kanamori_nf6.wav": [
-0.91,
-"よしおわったあ"
+"takes/25_minase_em3.wav": [
+1.0,
+"すぐにおわったのに"
 ],
-"takes/26_kanamori_np1.wav": [
-0.8,
-"よっしゃあおわったあ"
-],
-"takes/26_kanamori_nf2.wav": [
+"takes/26_kanamori_vp1.wav": [
 0.92,
-"よおしおわったあ"
+"よおしこれでおわったあ"
 ],
-"takes/26_kanamori_np4.wav": [
-0.91,
-"よしおわったあ"
+"takes/26_kanamori_vp5.wav": [
+0.94,
+"よしこれでおわったあ"
 ],
-"takes/26_kanamori_nf0.wav": [
-0.84,
-"よしおわったあ"
+"takes/26_kanamori_em7.wav": [
+0.97,
+"よーしこれでおわったー"
 ],
-"takes/27_kanamori_np5.wav": [
-0.92,
-"うわぁまたゆき"
+"takes/26_kanamori_vp4.wav": [
+0.97,
+"よしこれでおわったあ"
 ],
-"takes/27_kanamori_nf5.wav": [
-0.96,
-"うわまたゆき"
+"takes/26_kanamori_vp0.wav": [
+0.94,
+"よしこれでおわったあ"
 ],
-"takes/27_kanamori_np0.wav": [
+"takes/26_kanamori_vp2.wav": [
+0.94,
+"よしこれでおわったあ"
+],
+"takes/26_kanamori_em2.wav": [
 0.89,
-"うわあまたゆき"
+"よおしこれでおわったあ"
 ],
-"takes/27_kanamori_np2.wav": [
-0.92,
-"うわあまたゆき"
+"takes/26_kanamori_em5.wav": [
+0.94,
+"よしこれでおわったあ"
 ],
-"takes/27_kanamori_np1.wav": [
-0.92,
-"うわあまたゆき"
-],
-"takes/27_kanamori_np3.wav": [
-0.92,
-"うわぁまたゆき"
-],
-"takes/27_kanamori_nf4.wav": [
-1.0,
-"うわっまたゆき"
-],
-"takes/28_kanamori_np6.wav": [
-1.0,
-"なんでいまおちんだよ"
-],
-"takes/28_kanamori_np3.wav": [
-0.95,
-"なんでいまおちんだよああ"
-],
-"takes/28_kanamori_np7.wav": [
-0.98,
-"なんでいまおちんだよ"
-],
-"takes/28_kanamori_np2.wav": [
-0.95,
-"なんでいまおちんだよお"
-],
-"takes/28_kanamori_nf1.wav": [
-1.0,
-"なんでいまおちんだよ"
-],
-"takes/28_kanamori_np1.wav": [
-1.0,
-"なんでいまおちんだよ"
-],
-"takes/28_kanamori_nf2.wav": [
-0.98,
-"なんでいまおちんだよお"
-],
-"takes/20_police_np3.wav": [
-1.0,
-"うごかないでさきにゆきをおとしましょう"
-],
-"takes/20_police_nf0.wav": [
-1.0,
-"うごかないでさきにゆきをおとしましょう"
-],
-"takes/20_police_np1.wav": [
-1.0,
-"うごかないでさきにゆきをおとしましょう"
-],
-"takes/20_police_nf1.wav": [
-1.0,
-"うごかないでさきにゆきをおとしましょう"
-],
-"takes/20_police_np7.wav": [
-1.0,
-"うごかないでさきにゆきをおとしましょう"
-],
-"takes/20_police_np6.wav": [
-0.74,
-"おちついてさきにゆきをおとしましょう"
-],
-"takes/22_police_np7.wav": [
-0.48,
-"はいまにゅあるちぇっくすたあと"
-],
-"takes/22_police_nf1.wav": [
-1.0,
-"はいまえにおちましたね"
-],
-"takes/22_police_np0.wav": [
-1.0,
-"はいまえにおちましたね"
-],
-"takes/22_police_np2.wav": [
-1.0,
-"はいまえにおちましたね"
-],
-"takes/22_police_nf3.wav": [
-1.0,
-"はいまえにおちましたね"
-],
-"takes/22_police_np4.wav": [
-0.79,
-"はいまいにちもしょで"
+"takes/26_kanamori_em4.wav": [
+0.94,
+"よしこれでおわったあ"
 ]
 }

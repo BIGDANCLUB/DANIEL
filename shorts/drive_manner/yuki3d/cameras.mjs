@@ -23,7 +23,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'runSide': return near([2.5, 1.7, 6.4], [-.6, 1.5, 0], 48, { radius: 13 })
     case 'rear': return near([-7.6, 2.5, 2.9], [-1.6, 1.55, -.2], 46, { radius: 13 })
     case 'manPov': return rel(set.man, [-.377, 1.24, .30], [-.25, 1.18, 6], 54, { radius: 14, glass: 'man' })
-    case 'manF': return mob(set.man, 'man'); case 'ladyF': return mob(set.lady, 'lady'); case 'mFront': return mob(set.mina, 'mina')
+    case 'manF': return mob(set.man, 'man'); case 'ladyF': return mob(set.lady, 'lady'); case 'mFront': return rel(set.mina, [-.27, 1.33, .98 - .03 * u], [-.377, 1.125, .2], 50 - 4 * u, { radius: 5, fill: .16, glass: 'mina' })
     case 'pile': return near([-9.5, 2.0, .6], [-1.5, 1.9, -.1], 36 - 4 * u, { radius: 14, glass: 'man' })
     case 'gap': return rel(set.mina, [-3.4, 2.4, -6.2], [.6, .9, 9], 48, { radius: 18 })
     case 'patrol': return near([9.0, 1.9, .9], [.2, 1.3, .8], 46 - 2 * u, { radius: 13 })
@@ -39,14 +39,13 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'pPoint': return front('P', 2.1, .55, .05, 46 - 3 * u, -.10)
     case 'paper': return rel(c.who.S, [.10, 1.60 - .02 * u, .17], [0, 1.28, .43], 50 - 6 * u, { radius: 4, no: ['P'] })
     case 'sYell': return front('S', 1.20 - .12 * u, -.08, .0, 42 - 3 * u, -.03, undefined, { no: ['P'] })
-    case 'cold': return out([KH[0] - 1.55, 1.75, KH[1] + .75], [KH[0], 1.38, KH[1] + .25], 46 - 4 * u, { radius: 6 })
-    case 'pass': return out([2.6, 2.0, 2.2], [-5.2, 1.0, -2.9], 48, { radius: 12 })
-    case 'joy': return out([KT[0] + 4.3, 1.5, KT[1] - 1.0], [KT[0] + .1, 1.35, KT[1] + .25], 42 - 2 * u, { radius: 9 })
+    case 'cold': return out([KH[0] + .45, 1.66, KH[1] + 1.95], [KH[0] - .28, 1.34, KH[1]], 46 - 4 * u, { radius: 6 })
+    case 'pass': return out([-79.6, 1.9, -7.4], [-87.0 + 2 * u, 1.0, -1.8], 46, { radius: 14 })
+    case 'joy': return out([KT[0] + .55, 1.55, KT[1] + 3.7], [KT[0] - .25, 1.32, KT[1]], 46 - 2 * u, { radius: 9 })
     case 'sJoy': return front('S', 1.7, .35, -.28, 46 - 3 * u, .06)
-    case 'branch': return out([1.1, 1.5, -9.3 + .1 * u], [-2.0, 2.35, -6.6], 52 - 2 * u, { radius: 9 })
-    case 'sSnow': return front('S', 1.55 - .15 * u, .25, -.05, 46 - 3 * u, -.02)
-    case 'sSky': return front('S', 1.35, .30, .50, 46 - 4 * u, -.02)
-    case 'end': { const q = 1 - (1 - u) ** 2; return out([1.3 + 2.5 * q, 1.6 + 1.0 * q, -8.3 - .9 * q], [-2.0, 1.45 + .30 * q, -6.5], 44 + 3 * q, { radius: 13 }) }
+    case 'branch': return out([KT[0] + .45, 1.45, KT[1] + 3.5 - .1 * u], [KT[0] - .30, 2.20, KT[1]], 52 - 2 * u, { radius: 9 })
+    case 'sSnow': return front('S', 1.65 - .22 * u, .10, -.03, 44 - 3 * u, .03)
+    case 'end': { const q = 1 - (1 - u) ** 2; return out([KT[0] + .5 - .2 * q, 1.6 + 1.1 * q, KT[1] + 3.5 + 2.1 * q], [KT[0] - .45 - .25 * q, 1.40 + .1 * q, KT[1]], 46 + 2 * q, { radius: 13 }) }
   }
   throw Error('no camera ' + name)
 }

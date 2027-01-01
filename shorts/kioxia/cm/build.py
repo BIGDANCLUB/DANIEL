@@ -92,6 +92,21 @@ def chair():
     im = Image.open(os.path.join(HERE, "chair.png")).convert("RGB")
     return im
 CH = None
+_L = {}
+def live(g, name, p):
+    """Astra の実写風の静止画を、ゆっくり寄りながら敷く。無ければ False。"""
+    f = os.path.join(HERE, "live", name + ".png")
+    if not os.path.exists(f): return False
+    if name not in _L:
+        im = Image.open(f).convert("RGB"); r = max(W * 1.12 / im.width, H * 1.12 / im.height)
+        _L[name] = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+    im = _L[name]; z = 1.0 + 0.10 * p; cw, ch = im.width / (1.12 * z) * 1.0, im.height / (1.12 * z) * 1.0
+    cw, ch = W * 1.12 / z / 1.12 * (im.width / (W * 1.12)) * 1.12, 0
+    cw = im.width / z; ch = cw * H / W
+    x0 = (im.width - cw) / 2 + (im.width - cw) * 0.3 * (p - 0.5); y0 = (im.height - ch) / 2
+    g.paste(im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch)), (0, 0))
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 70)); g.paste(sh, (0, 0), sh)
+    return True
 def scene(t, T, g):
     """t: 秒。T: 各行の (開始, 長さ)。g: RGB 画像に描く。"""
     global CH
@@ -137,7 +152,12 @@ def scene(t, T, g):
         top, bot = ((18, 30, 52), (60, 84, 120)) if not second else ((34, 16, 28), (110, 40, 70))
         grad = np.linspace(0, 1, H)[:, None, None]
         g.paste(Image.fromarray((np.array(top) * (1 - grad) + np.array(bot) * grad).astype(np.uint8).repeat(W, 1)), (0, 0)); d = ImageDraw.Draw(g)
-        if not second:                                 # オフィスのビル（窓の明かりが増える）
+        seg = (c6 - c5) if second else (c5 - c4); k = min(2, int(u / (seg / 3))); pk = (u - k * seg / 3) / (seg / 3)
+        has = live(g, ("b" if second else "a") + str(k + 1), pk); d = ImageDraw.Draw(g)
+        if has:
+            parts = ([("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記録しはじめている。", None)] if second else
+                     [("その賞与", "box"), ("で、", None), ("JTC", "box"), ("の進化に貢献してきたキオクシア。", None)]); col = MAG if second else CYAN
+        elif not second:                               # オフィスのビル（窓の明かりが増える）
             rs = np.random.RandomState(4)
             for i in range(9):
                 bx = 60 + i * 210 - int(u * 25); bh = rs.randint(330, 760); d.rectangle((bx, H - bh, bx + 170, H), fill=(28, 40, 66))
@@ -198,6 +218,11 @@ def scene(t, T, g):
         text(d, (70 + x, 80), "進化する", 210, K); twolor(d, 70 + x, 360, [("含み損", K), ("を", Wh)], 210)
         pts = [(1100 + i * 40, 520 + i * i * 1.1 * ease(u / 1.0)) for i in range(20)]
         d.line(pts, fill=(220, 30, 60), width=16, joint="curve")
+    elif t < end and live(g, "c1", (t - c11) / (end - c11)):
+        u = t - c11; d = ImageDraw.Draw(g)
+        for i, s in enumerate(["入金の", "チカラで", "支えるため"]):
+            p = ease((u - i * 0.45) / 0.3)
+            if p > 0: text(d, (40, 0 + i * 330 + 200 * (1 - p)), s, 290, Wh)
     elif t < end:                                      # 11 空と建物「入金のチカラで支えるため」
         u = t - c11; grad = np.linspace(0, 1, H)[:, None, None]
         g.paste(Image.fromarray((np.array((150, 190, 225)) * (1 - grad) + np.array((120, 150, 120)) * grad).astype(np.uint8).repeat(W, 1)), (0, 0)); d = ImageDraw.Draw(g)

@@ -25,7 +25,7 @@ LINES = [  # (参考の開始秒, 枠の秒, 読み, id)
     (1.75, 1.9, "社員のボーナス、は、追いついているか？", "l2"),
     (3.9, 3.6, "2026年、世界初、利益3.5兆円企業が、社員ボーナスわずか10万円。", "l3"),
     (7.7, 3.6, "その賞与で、ジェーティーシーの進化に貢献してきたキオクシア。", "l4"),
-    (11.7, 4.1, "今、国宝株は、膨大な数の退場者を記録しはじめている。", "l5"),
+    (11.7, 4.1, "今、国宝株は、膨大な数の退場者を記憶しはじめている。", "l5"),
     (16.2, 0.8, "積み上げ、", "l6"),
     (17.1, 1.3, "カモレベルの投資力で、", "l7"),
     (18.7, 2.6, "損失をさらに大容量へ。", "l8"),
@@ -218,7 +218,7 @@ def scene(t, T, g):
         seg = (c6 - c5) if second else (c5 - c4); k = min(n - 1, int(u / (seg / n))); pk = (u - k * seg / n) / (seg / n)
         has = live(g, ("b" if second else "a") + str(k + 1), pk); d = ImageDraw.Draw(g)
         if has:
-            parts = ([("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記録しはじめている。", None)] if second else
+            parts = ([("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記憶しはじめている。", None)] if second else
                      [("その賞与", "box"), ("で、", None), ("JTC", "box"), ("の進化に貢献してきたキオクシア。", None)]); col = MAG if second else CYAN
         elif not second:                               # オフィスのビル（窓の明かりが増える）
             rs = np.random.RandomState(4)
@@ -236,7 +236,7 @@ def scene(t, T, g):
                 px = 1850 - (u * 6 - i) * 150; py = 930
                 d.ellipse((px - 22, py - 120, px + 22, py - 76), fill=(230, 230, 236)); d.rectangle((px - 26, py - 72, px + 26, py), fill=(230, 230, 236))
             d.rectangle((1780, 760, 1900, 950), fill=(20, 20, 24)); text(d, (1840, 735), "EXIT", 40, (120, 255, 140), "mm")
-            parts = [("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記録しはじめている。", None)]; col = MAG
+            parts = [("今、", None), ("国宝株", "box"), ("は膨大な数の", None), ("退場者", "box"), ("を記憶しはじめている。", None)]; col = MAG
         whole = "".join(p for p, _ in parts); nshow = math.ceil(len(whole) * min(1, u / 2.2)); f = font(58, 700)
         x = W / 2 - d.textlength(whole, font=f) / 2; y = 520; n = 0
         for s, box in parts:

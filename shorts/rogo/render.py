@@ -21,7 +21,7 @@ SANS_B = FONTDIR + "NotoSansCJK-Bold.ttc"
 SANS_BL = FONTDIR + "NotoSansCJK-Black.ttc"
 SANS_M = FONTDIR + "NotoSansCJK-Medium.ttc"
 W, H = 1920, 1080
-VERSION = "v3"
+VERSION = "v4"
 CFG_FACE_BOX = {}   # main() で config の face_box を入れる（cut_hash 用）
 
 _fonts = {}
@@ -381,6 +381,10 @@ def load(ep):
     tl = json.load(open(os.path.join(ep, "timeline.json"), encoding="utf-8"))
     cfg = json.load(open(os.path.join(ep, "config.json"), encoding="utf-8"))
     pos = json.load(open(os.path.join(ep, "images.json"), encoding="utf-8"))
+    FACES.clear()
+    fp = os.path.join(ep, "faces.json")
+    if os.path.exists(fp):
+        FACES.update({k: v for k, v in json.load(open(fp)).items() if v is not None})
     desc = {}
     sys.path.insert(0, ep)
     try:
@@ -415,10 +419,7 @@ def narr_xs(c, pos, fb=1.0):
         xr = xs[-1] - 8
     if fb == 1.0 or not ims:
         return xs
-    faces = []
-    for v in pos.get(c.get("img"), {}).values():
-        fo = (v[2] if len(v) > 2 else 1.0) * fb
-        faces.append((v[0] * W - 105 * fo, v[1] * H - 120 * fo, v[0] * W + 105 * fo, v[1] * H + 120 * fo))
+    faces = face_boxes(c, pos, 14, fb)
 
     def face_ov(x0, im):
         a = 0
@@ -441,13 +442,44 @@ def narr_xs(c, pos, fb=1.0):
     return out
 
 
-def conflicts(els, c, pos):
-    """枠どうし・顔・画面の外との、目につく重なりの面積。"""
-    bx = [(x, y, x + im.width, y + im.height) for _, im, x, y in els]
-    fc = []
+FACES = {}          # load() で ep/faces.json（find_faces.py が作る。名前の無い人の顔も入る）を読む
+
+
+def face_boxes(c, pos, pad=0, fb=1.0):
+    """この絵の顔の四角（画面の座標）。faces.json があればそれを、なければ images.json の位置から作る。"""
+    L = FACES.get(c.get("img"))
+    if L is not None:
+        q = lambda v: 0.5 + (v - 0.5) * 1.06                # 動画は 1.06 倍に寄せて映すので、その分ずらす
+        return [(q(a) * W - pad, q(b) * H - pad, q(d) * W + pad, q(e) * H + pad) for a, b, d, e in L]
+    out = []
     for v in pos.get(c.get("img"), {}).values():
-        k = v[2] if len(v) > 2 else 1.0
-        fc.append((v[0] * W - 80 * k, v[1] * H - 95 * k, v[0] * W + 80 * k, v[1] * H + 95 * k))
+        k = (v[2] if len(v) > 2 else 1.0) * fb
+        out.append((v[0] * W - 80 * k - pad, v[1] * H - 95 * k - pad, v[0] * W + 80 * k + pad, v[1] * H + 95 * k + pad))
+    return out
+
+
+def wrong_side(im, x, y, c, pos, b=None):
+    """吹き出しが、話していない人の顔のほうに近いか。"""
+    who = im.info.get("who")
+    P = pos.get(c.get("img"), {})
+    if not who or who not in P or len(P) < 2:
+        return False
+
+    def dist(v):                                              # 吹き出しの四角から顔の中心までの近さ
+        fx, fy = v[0] * W, v[1] * H
+        x0, y0, x1, y1 = b or (x, y, x + im.width, y + im.height)
+        return math.hypot(max(x0 - fx, 0, fx - x1), max(y0 - fy, 0, fy - y1))
+    me = dist(P[who])
+    return any(dist(v) < me * 0.95 for k, v in P.items() if k != who)
+
+
+def conflicts(els, c, pos):
+    """枠どうし・顔・画面の外との、目につく重なりの面積。話す人とちがう側に出た吹き出しも数える。"""
+    bx = []
+    for _, im, x, y in els:
+        b = im.info.get("body", (0, 0, im.width, im.height))    # しっぽの分は数えない
+        bx.append((x + b[0], y + b[1], x + b[2], y + b[3]))
+    fc = face_boxes(c, pos, -8)
 
     def ov(a, b):
         return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -456,6 +488,7 @@ def conflicts(els, c, pos):
         n += sum(ov(b, q) for q in bx[:i]) + sum(ov(b, f) for f in fc)
         if b[0] < 0 or b[1] < 0 or b[2] > W or b[3] > H:
             n += 99999
+    n += sum(2600 for (_, im, x, y), b in zip(els, bx) if wrong_side(im, x, y, c, pos, b))
     return n
 
 
@@ -465,7 +498,21 @@ PAGE_MAX = 4        # 1度に出しておく枠の数の上限
 def layout(c, pos, fb=1.0):
     """[(出る時刻, img, x, y, 消える時刻)]。文字を大きくした分、枠が入りきらなくなったら、
     前の枠を消して、新しいページとして置き直す（重ねない・顔を隠さない）。"""
-    items = [it for it in c["items"] if "text" in it and "who" in it]
+    items = []
+    for it in c["items"]:
+        if "text" not in it or "who" not in it:
+            continue
+        seg = it["text"].split("/")
+        if len(seg) >= 4 and "d" in it:                       # 長いセリフが1人分でも置けないときは、2つに分けて順に出す
+            one = place_best(dict(c, items=[it]), pos, fb)
+            if conflicts(one, c, pos) > 1500:
+                n = [len(x) for x in seg]
+                k = min(range(1, len(seg)), key=lambda j: abs(sum(n[:j]) - sum(n) / 2) - (6 if seg[j - 1][-1:] == "。" else 0))
+                r = sum(n[:k]) / sum(n)
+                items += [dict(it, text="/".join(seg[:k]), d=it["d"] * r),
+                          dict(it, text="/".join(seg[k:]), t=it["t"] + it["d"] * r, d=it["d"] * (1 - r))]
+                continue
+        items.append(it)
     pages, cur = [], []
     for it in items:
         if cur:
@@ -480,8 +527,54 @@ def layout(c, pos, fb=1.0):
     out = []
     for i, pg in enumerate(pages):
         end = pages[i + 1][0]["t"] if i + 1 < len(pages) else 1e9
-        out += [(*e, end) for e in place_best(dict(c, items=pg), pos, fb)]
+        out += [(*tail(e, c, pos), end) for e in place_best(dict(c, items=pg), pos, fb)]
     return out
+
+
+def tail(e, c, pos):
+    """吹き出しに、話している人のほうを向いた、しっぽをつける（だれのセリフか、ひと目でわかるように）。"""
+    t, im, x, y = e
+    v = pos.get(c.get("img"), {}).get(im.info.get("who"))
+    if not v:
+        return e
+    fx, fy = v[0] * W, v[1] * H + 30
+    cx, cy = x + im.width / 2, y + im.height / 2
+    dx, dy = fx - cx, fy - cy
+    D = math.hypot(dx, dy)
+    if D < 60:
+        return e
+    ux, uy = dx / D, dy / D
+    al = np.array(im.getchannel("A"))
+    r = 0
+    while r < D:                                             # 中心から顔のほうへ進んで、線の外に出る所
+        px, py = int(im.width / 2 + ux * r), int(im.height / 2 + uy * r)
+        if not (0 <= px < im.width and 0 <= py < im.height) or al[py, px] < 120:
+            break
+        r += 2
+    L = min(58, D - r - 70)
+    if L < 16:
+        return e
+    M, ss = 70, 3
+    cv = Image.new("RGBA", ((im.width + 2 * M) * ss, (im.height + 2 * M) * ss), (255, 255, 255, 0))
+    ox, oy = M + im.width / 2, M + im.height / 2
+    b0, hw = r - 9, 21
+    A = (ox + ux * b0 - uy * hw, oy + uy * b0 + ux * hw)
+    B = (ox + ux * b0 + uy * hw, oy + uy * b0 - ux * hw)
+    T = (ox + ux * (r + L), oy + uy * (r + L))
+    d = ImageDraw.Draw(cv)
+    S = lambda q: (q[0] * ss, q[1] * ss)
+    d.polygon([S(A), S(T), S(B)], fill=(255, 255, 255, 255))
+    d.line([S(A), S(T), S(B)], fill=(25, 25, 25, 255), width=3 * ss, joint="curve")
+    cv = cv.resize((im.width + 2 * M, im.height + 2 * M), Image.LANCZOS)
+    out = Image.new("RGBA", cv.size, (0, 0, 0, 0))
+    out.alpha_composite(im, (M, M))
+    out.alpha_composite(cv)
+    bb = out.getbbox()
+    if x - M + bb[0] < 0 or y - M + bb[1] < 0 or x - M + bb[2] > W or y - M + bb[3] > H:
+        return e
+    o2 = out.crop(bb)
+    o2.info.update(who=im.info.get("who"), body=(M - bb[0], M - bb[1], M - bb[0] + im.width, M - bb[1] + im.height))
+    return t, o2, x - M + bb[0], y - M + bb[1]
 
 
 def place_best(c, pos, fb):
@@ -538,11 +631,8 @@ def place(c, pos, fb=1.0):
             k = nb.get(it["who"], 0)
             nb[it["who"]] = k + 1
             # 顔（全員分）は避ける場所
-            faces = []
-            for v in hpos.values():
-                fo = v[2] if len(v) > 2 else 1.0
-                fo *= fb                                  # config の face_box：顔が大きく描かれる回は広めに避ける
-                faces.append((v[0] * W - 105 * fo, v[1] * H - 120 * fo, v[0] * W + 105 * fo, v[1] * H + 120 * fo))
+            faces = face_boxes(c, pos, 18, fb)
+            im.info["who"] = it["who"]
             side = 1 if hx < 0.5 else -1
             px = hx * W + side * (105 * off + 40 + im.width / 2)   # 好ましい中心（顔の横）
             py = hy * H
@@ -557,12 +647,16 @@ def place(c, pos, fb=1.0):
                 return a
             best = None
             for dx in range(-1100, 1101, 40):
-                for dy in range(-360, 361, 40):
+                for dy in range(-600, 601, 40):
                     cx, cy = px + dx * side, py + dy
                     x, y = int(cx - im.width / 2), int(cy - im.height / 2)
                     if x < 10 or y < 14 or x + im.width > W - 10 or y + im.height > H - 14:
                         continue
                     cost = overlap(x, y) * 50 + abs(dx) + abs(dy) * 1.3 + (400 if dx < -60 else 0)
+                    if best is not None and cost >= best[0]:
+                        continue
+                    if wrong_side(im, x, y, c, pos):
+                        cost += 60000
                     if best is None or cost < best[0]:
                         best = (cost, x, y)
             _, x, y = best
@@ -707,7 +801,8 @@ class CutRenderer:
             q = min(hold / rest, 1.0)
             z = 1.0 + 0.03 * q
             BW, BH = src.size
-            cw, ch = W * (BW / W) / (1.06 * z), H * (BH / H) / (1.06 * z)
+            k0 = 1.0 if str(self.c.get("img")).startswith("MAP") else 1.06   # 地図は端の札と出典が切れないよう、全体を映す
+            cw, ch = W * (BW / W) / (k0 * z), H * (BH / H) / (k0 * z)
             box = (BW / 2 - cw / 2, BH / 2 - ch / 2, BW / 2 + cw / 2, BH / 2 + ch / 2)
             return src.resize((W, H), Image.BILINEAR, box=box).convert("RGBA")
         BW, BH = src.size
@@ -754,7 +849,7 @@ def cut_hash(ep, c, pos):
     h = hashlib.sha1()
     h.update(VERSION.encode())
     h.update(json.dumps({k: c.get(k) for k in ("img", "slide", "items", "vs", "ve", "new_img", "run")}, ensure_ascii=False, sort_keys=True).encode())
-    h.update(json.dumps(pos.get(c.get("img"), {})).encode())
+    h.update(json.dumps([pos.get(c.get("img"), {}), FACES.get(c.get("img"))]).encode())
     if c.get("data"):                             # スライドの中身（文字の大きさなど）が変わったら作り直す
         h.update(json.dumps(c["data"], ensure_ascii=False, sort_keys=True).encode())
     if CFG_FACE_BOX.get("v", 1.0) != 1.0:

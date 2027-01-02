@@ -91,3 +91,6 @@
 {"day": "2027-01-03", "in": 1257, "out": 1317, "think": null}
 {"day": "2027-01-03", "in": 1787, "out": 2263, "think": null}
 {"day": "2027-01-03", "in": 1300, "out": 948, "think": null}
+{"day": "2027-01-03", "rec": 1, "sec": 7.35, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-03", "rec": 1, "sec": 7.73, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-03", "rec": 1, "sec": 8.09, "model": "gemini-3.1-flash-tts-preview"}

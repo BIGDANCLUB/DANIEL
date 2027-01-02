@@ -44,7 +44,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'bay': return out([-3.2 + .2 * u, 9.2, -8.6], [.1, .3, .4], 54 - 3 * u, { radius: 14, no: ['S'] })
     case 'heart': return front('S', 1.55, -.25, -.06, 44 - 4 * u, -.14)
     case 'yell': return front('S', 1.05 - .12 * u, .05, -.10, 46 - 4 * u, -.02)
-    case 'end': { const q = ease(Math.min(1, u * 1.35)), m = (a, b) => a + (b - a) * q; return out([m(-4.1, -5.0), m(2.2, 25), m(-25.2, -36)], [m(-5.2, -1.2), m(1.7, 1), m(-22.5, -8.5)], m(46, 47), { radius: m(9, 30) }) }
+    case 'end': { const q = ease(Math.min(1, u * 1.35)), m = (a, b) => a + (b - a) * q; return out([m(-4.1, -5.0), m(2.2, 25), m(-25.2, -36)], [m(-5.2, -.9), m(1.7, 1), m(-22.5, -1.2)], m(46, 50), { radius: m(9, 30) }) }
   }
   throw Error('no camera ' + name)
 }

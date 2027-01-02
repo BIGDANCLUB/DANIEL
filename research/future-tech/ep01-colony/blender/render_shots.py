@@ -99,6 +99,9 @@ for shot in SHOTS:
         elapsed = time.perf_counter() - start
         tmp.replace(path)
         print(f'RENDER {shot.id} {i + 1}/{length} {elapsed:.3f}s', flush=True)
+        if sys.platform.startswith('linux') and shot.scene == 'estuary':
+            import resource
+            print('Process peak RSS %.1f MiB' % (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024), flush=True)
         if preview:
             stats = root / 'timings'
             stats.mkdir(exist_ok=True)

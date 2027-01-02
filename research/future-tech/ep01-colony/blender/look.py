@@ -89,7 +89,7 @@ def finish(scene, mats, planets):
 
 @lru_cache
 def fonts():
-    roots = [Path(os.environ.get('COLONY_FONT', '')), Path('/root/.fonts/NotoSansJP.ttf')]
+    roots = [Path(os.environ.get('COLONY_FONT', '')), Path.home() / '.fonts/NotoSansJP.ttf']
     roots += sorted(
         p
         for p in Path('/usr/share/fonts').rglob('NotoSans*CJK*')
@@ -116,7 +116,7 @@ def label_cards(shot, cam, make_object, surface, Mesh):
     backing = surface('Smoked glass', (0.002, 0.006, 0.012), 1)
     t = backing.node_tree
     mix = t.nodes.new('ShaderNodeMixShader')
-    mix.inputs[0].default_value = 0.86
+    mix.inputs[0].default_value = 0.97 if shot.scene == "estuary" else 0.86
     t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0], mix.inputs[1])
     t.links.new(t.nodes.get('Emission').outputs[0], mix.inputs[2])
     t.links.new(mix.outputs[0], t.nodes.get('Material Output').inputs[0])
@@ -129,13 +129,7 @@ def label_cards(shot, cam, make_object, surface, Mesh):
 
     # Work in a 640 x 360 gate. Keep text faces in front of the backing
     # and measure actual glyph bounds, including the font's baseline.
-    depth = (
-        0.003
-        if shot.animation in ('stand', 'ball', 'run', 'axis', 'fly', 'recycle', 'sealed', 'monitor')
-        else 0.029
-        if shot.scene == 'city'
-        else 0.5
-    )
+    depth = .15 if shot.scene == 'estuary' else .5
     cards = []
     for i, caption in enumerate(shot.labels):
         data = bpy.data.curves.new('Annotation', 'FONT')

@@ -4,7 +4,7 @@ saves editable 12 fps scenes under out/scenes. Animation is evaluated
 by the same functions at arbitrary frame rates in render_shots.py.
 """
 import argparse
-from math import sin, cos, pi, tau, exp
+from math import sin, cos, pi, tau, exp, atan2
 from pathlib import Path
 import os
 import random
@@ -16,7 +16,7 @@ from mathutils import Matrix, Vector as V
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from shots import SHOTS, OUT, PERIOD
+from shots import SHOTS, OUT, PERIOD, INTERIORS
 X,Y,Z = map(V,((1,0,0),(0,1,0),(0,0,1)))
 O = V((0,0,0))
 def radial(a):
@@ -75,11 +75,35 @@ def camera(t):
 def build(shot):
     global q,S,axis,obs,mats,cam,hull,wings,planets,rng,U,actions
     global chalk,coal,brass,teal,ochre,blue,ice,fire,steel,slate
-    load()
     q = shot
     actions = []
     rng = random.Random(1974+sum(map(ord,q.id)))
     U = rng.uniform
+    if q.scene == 'estuary':
+        import hero_interior as hero
+        import look
+        # Free previous Cycles data, including imported model collections.
+        # Keep the Cycles preferences selected by render_shots --gpu.
+        bpy.ops.wm.read_homefile(use_empty=True,use_factory_startup=True,load_ui=False)
+        previous = bpy.context.scene
+        S = hero.build(shot=q.id,time_of_day=INTERIORS[q.id][0])
+        bpy.data.scenes.remove(previous)
+        S.name = q.id
+        S.render.use_persistent_data = True
+        S.camera = cam = object3d('Estuary camera',bpy.data.cameras.new(q.id))
+        cam.data.clip_start,cam.data.clip_end,cam.data.lens = .1,40000,q.lens
+        mats = bpy.data.materials
+        axis = None
+        actions.append(hero.illuminate)
+        estuary_details(hero)
+        look.label_cards(q,cam,object3d,surface,Mesh)
+        def evaluate(t):
+            camera(t)
+            for action in actions:
+                action(t)
+        evaluate(.5)
+        return S,evaluate
+    load()
     S = bpy.context.scene
     S.name = q.id
     S.render.threads_mode = 'FIXED'
@@ -106,11 +130,10 @@ def build(shot):
     planets = [obs['Earth'],obs['Moon']]
     for o in [hull,*wings,*planets]:
         o.hide_render = True
-    inside = q.scene in ('city','empty')
-    bpy.data.collections['Interior'].hide_render = not inside
+    bpy.data.collections['Interior'].hide_render = True
     for o in bpy.data.collections['Exterior'].objects:
         if o.type=='LIGHT':
-            o.hide_render = inside
+            o.hide_render = False
     S.camera = cam = object3d('Travelling camera',bpy.data.cameras.new(q.id))
     cam.data.lens = q.lens
     cam.data.clip_start,cam.data.clip_end = .00004,1200
@@ -127,9 +150,7 @@ def build(shot):
     fire = surface('Amber',(1,.35,.06),5)
     import look
     look.finish(S,mats,planets)
-    if inside:
-        city()
-    elif q.scene=='orbit':
+    if q.scene=='orbit':
         orbit()
     else:
         globals()[q.scene]()
@@ -142,6 +163,81 @@ def build(shot):
             action(t)
     animate(.5)
     return S,animate
+
+def estuary_details(hero):
+    global chalk,coal,brass,teal,ochre,blue,ice,fire,steel,slate
+    chalk,coal,teal,steel = hero.white,hero.dark,hero.aqua,hero.alloy
+    brass,ochre = hero.copper,surface('Trail saffron',(1,.205,.016),ambient=.35)
+    slate = surface('Blue basalt',(.058,.104,.151),metal=.32)
+    blue = surface('Tank enamel',(.027,.165,.37),metal=.32)
+    fire,ice = surface('Amber vector',(1,.193,.012),3),surface('Blue vector',(.036,.62,1),3)
+    if q.animation in ('stand','ball','run','axis','fly','recycle','sealed','monitor'):
+        actors(q.animation)
+    elif q.id=='I11':
+        ridge_walk(hero)
+    elif q.id in ('I08','G09'):
+        weather(hero)
+
+
+def weather(hero):
+    """Soft cloud banks, with extinction and sunlit tops in local 3D space."""
+    rain = q.id=='I08'
+    s = hero.Shader('Water vapour')
+    op = s.math
+    uv = s.node('TexCoord').outputs['Generated']
+    v = s.vec('SUBTRACT',uv,(.5,.5,.5))
+    z = s.node('SeparateXYZ',uv).outputs[2]
+    noise = s.noise(s.vec('MULTIPLY',uv,(4,2,1)),2.3,5)
+    mask = op('SUBTRACT',op('SUBTRACT',noise,.34),
+              op('MULTIPLY',1.7,s.vec('DOT_PRODUCT',v,v)))
+    density = op('MULTIPLY',op('MAXIMUM',mask,0),5 if rain else 3.8,clamp=True)
+    shade = s.mix(z,(.045,.09,.15,1) if rain else (.29,.32,.51,1),
+                  (.92,1.17,1.46,1) if rain else (2.4,1.91,1.34,1))
+    # Sample the same 3D noise at successive depths through the bank.
+    clear = s.node('BsdfTransparent').outputs[0]
+    s.end(s.node('MixShader',density,clear,s.emit(shade,s.level(.025))).outputs[0])
+    S.cycles.transparent_max_bounces = 24
+    for x,y,z,w in ([(-112,-56,212,475),(198,39,230,442),(-117,218,222,384)]
+                    if rain else [(-240,340,242,507),(194,305,274,420),(370,605,319,530)]):
+        b = Mesh()
+        for j in range(7):
+            depth = (j-3)*19
+            b.panel(s.mat,*[(w*u*.5,depth,61*v) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))])
+        o = b.make('Condensation')
+        o.visible_shadow = False
+        travel(o,(x,y,z),(x+31,y+4,z))
+    if rain:
+        b = Mesh()
+        drops = [surface('Rain',(.51,.73,.95),p) for p in (.49,.83,1.38)]
+        for _ in range(6700):
+            p = V((U(-139,208),U(-305,51),U(64,261)))
+            b.beam(rng.choice(drops),p,p+V((.14,0,-1))*U(.56,2.35),U(.026,.069))
+        travel(b.make('Rain shafts'),O,(5,0,-36))
+
+
+def ridge_walk(hero):
+    b = Mesh()
+    # Follow the actual terrain along a contour rising to the west.
+    def trail(x):
+        y = -427+sin(x*.33)*.73+.27*x
+        return hero.place(x,y,hero.height(x,y)+.08)
+    for j in range(60):
+        p = trail(j*.36-11)
+        b.beam(brass,p-.39*Y,p+.39*Y,.17,.1)
+    for j,x in enumerate((8,3,-2,-7)):
+        p = trail(x)+Z*1.43
+        arrow(b,fire,p+Z*(3.9-.81*j),p,.081)
+    b.make('Trail and weight markers')
+    for x in (-4,1,5):
+        b = Mesh()
+        resident(b)
+        b.box(ochre,(0,.17,1.22),(.36,.22,.55))
+        b.tube(steel,(.32,-.09,.79),(.43,-.4,-.09),.019)
+        walker = b.make('Hiker')
+        walker.rotation_euler.z = -1.36
+        walker.location = trail(x)
+
+
 
 def visible(*objects):
     for o in objects:
@@ -167,30 +263,6 @@ def orbit():
             o.hide_render = True
     elif a not in ('approach','aft','complete','farewell','spin'):
         orbital_fx(a)
-
-def city():
-    optimize_city()
-    if q.animation in ('stand','ball','fly','recycle','rain','inverted'):
-        skylight()
-    # Preserve the town and the distance-dependent scattering of build_scene.
-    # Look through the window lattice into space and onto the actual mirrors.
-    visible(*wings)
-    m = mats['Daylight diffusing interlayer']
-    t = m.node_tree
-    t.nodes.clear()
-    clear = t.nodes.new('ShaderNodeBsdfTransparent')
-    sky = t.nodes.new('ShaderNodeEmission')
-    sky.inputs['Color'].default_value = (.067,.21,.39,1)
-    blend = t.nodes.new('ShaderNodeMixShader')
-    blend.inputs[0].default_value = .1
-    t.links.new(clear.outputs[0],blend.inputs[1])
-    t.links.new(sky.outputs[0],blend.inputs[2])
-    t.links.new(blend.outputs[0],t.nodes.new('ShaderNodeOutputMaterial').inputs[0])
-    for m in mats:
-        if m.name.startswith('Silvered'):
-            m.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value = 2.8
-    if q.animation not in ('enter','lake','inverted','river','slope','up'):
-        city_fx(q.animation)
 
 class Mesh:
     """Batch disconnected parts to avoid per-object scene updates."""
@@ -296,35 +368,6 @@ def gleam(p,r,m=None):
     o.location = p
     return o
 
-def optimize_city():
-    import bmesh
-    c = S.cycles
-    c.adaptive_threshold = .27
-    c.adaptive_min_samples = 1
-    for light in bpy.data.lights:
-        if light.name.startswith('Side reflector'):
-            light.use_shadow = False
-            light.energy *= .62
-    # Retain the trunks and main crowns, omit subpixel twig clusters.
-    for obj in obs:
-        if obj.name.startswith('Grove '):
-            mesh = obj.data
-            bm = bmesh.new()
-            bm.from_mesh(mesh)
-            num = 8+14*(1 if int(obj.name[-2:])%2 else 3)
-            bmesh.ops.delete(bm,geom=list(bm.verts)[num:],context='VERTS')
-            bm.to_mesh(mesh)
-            bm.free()
-    for m in mats:
-        if m.name.startswith('Leaves'):
-            t = m.node_tree
-            bs = t.nodes.get('Principled BSDF')
-            for name in ('Base Color','Emission Color','Normal'):
-                socket = bs.inputs[name]
-                if name!='Normal':
-                    socket.default_value = socket.links[0].from_node.color_ramp.evaluate(.5)
-                t.links.remove(socket.links[0])
-
 def release_stays():
     # The reference model includes fixed tension stays. Remove those thin
     # spans for the unfolding variant so they never sweep through the city.
@@ -351,73 +394,6 @@ def tilt(f):
         o.matrix_basis = (Matrix.Translation(hinge)
                           @ Matrix.Rotation(-.296*(1-f),4,V((0,cos(a),sin(a))))
                           @ Matrix.Translation(-hinge))
-
-def city_fx(a):
-    if a in ('window','moving','earthview'):
-        view_sun(a)
-        return
-    if a in ('air','vacuum'):
-        for o in bpy.data.collections['Interior'].objects:
-            if o.name.startswith(('City','Wood','Cloud','Parkland')):
-                o.hide_render = True
-        b = Mesh()
-        for j in range(3):
-            mid = j*tau/3
-            for k in range(-16,16):
-                b.band(slate,k+.014,k+.986,3.16,.034,mid-pi/6,mid+pi/6,32)
-                b.band(steel,k-.014,k+.014,3.145,.048,mid-pi/6,mid+pi/6,32)
-                for side in (-1,1):
-                    p = k*X+radial(mid+side*.47)*3.135
-                    b.beam(ice,p,p+.24*X,.018)
-        b.make('Unoccupied pressure vessel')
-    if a in ('air','vacuum','dark','morning','evening'):
-        illumination(a)
-    elif a=='rain':
-        rain()
-    else:
-        actors(a)
-
-def illumination(a):
-    release_stays()
-    # Animate scattering and direct light independently of the luminous town.
-    lights = [(o.data,o.data.energy) for o in bpy.data.collections['Interior'].objects if o.type=='LIGHT']
-    channels = []
-    for m in mats:
-        if not m.node_tree:
-            continue
-        t = m.node_tree
-        for n in list(t.nodes):
-            if n.type=='BSDF_PRINCIPLED':
-                s = n.inputs['Emission Strength']
-                if m.name=='Curtain wall' and a in ('dark','evening','morning'):
-                    brick = next(v for v in t.nodes if v.type=='TEX_BRICK')
-                    brick.inputs['Color2'].default_value = (.94,.97,1,1)
-                    warm = t.nodes.new('ShaderNodeValToRGB')
-                    ramp = warm.color_ramp
-                    ramp.elements[0].position = .72
-                    ramp.elements[1].position = .78
-                    ramp.elements[1].color = (1,.46,.095,1)
-                    t.links.new(brick.outputs[0],warm.inputs[0])
-                    t.links.new(warm.outputs[0],n.inputs['Emission Color'])
-                    channels.append((s,0,.38 if a=='dark' else 3.2))
-                else:
-                    channels.append((s,s.default_value,.008))
-            if n.type=='EMISSION' and (n.inputs['Color'].default_value[0] in (.23,1.6)
-                    or m.name.startswith(('Cirrus','Daylight')) or
-                    abs(n.inputs['Color'].default_value[0]-.55)<.001):
-                channels.append((n.inputs['Strength'],1,.016))
-    def apply(t):
-        level = {'dark':.018,'morning':smooth(t*1.35),'evening':1-smooth(t*1.55),
-                 'air':smooth(t),'vacuum':0}[a]
-        tilt(level)
-        if a=='vacuum':
-            for o in wings:
-                o.hide_render = True
-        for light,energy in lights:
-            light.energy = energy*(.034+.966*level)
-        for socket,full,low in channels:
-            socket.default_value = low+(full-low)*level
-    actions.append(apply)
 
 def orbital_fx(a):
     b = Mesh()
@@ -625,38 +601,6 @@ def frame():
                 o.hide_render = j>=n
         actions.append(wind)
 
-def skylight():
-    # Approximate the three long solar collectors analytically on distant
-    # scenery. Keep the original colour maps and the exponential aerial haze.
-    for m in mats:
-        if not m.node_tree:
-            continue
-        t = m.node_tree
-        bs = t.nodes.get('Principled BSDF')
-        if not bs or not any(n.type=='LIGHT_PATH' for n in t.nodes):
-            continue
-        if m.name=='Ripples':
-            continue
-        normal = t.nodes.new('ShaderNodeNewGeometry').outputs['Normal']
-        d = t.nodes.new('ShaderNodeVectorMath')
-        d.operation = 'DOT_PRODUCT'
-        t.links.new(normal,d.inputs[0])
-        d.inputs[1].default_value = (.68,-.32,1)
-        lum = t.nodes.new('ShaderNodeMath')
-        lum.operation = 'MULTIPLY_ADD'
-        t.links.new(d.outputs['Value'],lum.inputs[0])
-        lum.inputs[1].default_value = .78
-        lum.inputs[2].default_value = 1.18
-        glow = t.nodes.new('ShaderNodeEmission')
-        color = bs.inputs[0]
-        if color.is_linked:
-            t.links.new(color.links[0].from_socket,glow.inputs[0])
-        else:
-            glow.inputs[0].default_value = color.default_value
-        t.links.new(lum.outputs[0],glow.inputs[1])
-        for link in list(bs.outputs[0].links):
-            t.links.new(glow.outputs[0],link.to_socket)
-
 def doll(b,p=O,pose='stand'):
     joint = slate
     b.ball(chalk,p+Z*1.62,(.152,.147,.186),32)
@@ -741,64 +685,109 @@ def cabin():
         travel(item,(x,-.5,z),(x+.17,-.31,z+.27))
         actions.append(lambda t,o=item,i=i:setattr(o,'rotation_euler',(t,i+.84*t,i)))
 
-def rain():
-    b = Mesh()
-    for j in range(2400):
-        p = V((U(-9.84,-8.34),U(-.72,.84),U(-1.45,.27)))
-        b.tube(ice,p,p-Z*U(.012,.061),.00024,.00077,n=4)
-    travel(b.make('Rain curtains'),(0,0,.14),(.034,0,-.28))
-    for o in obs:
-        if o.name.startswith('Cloud layer'):
-            travel(o,O,.22*X)
+def resident(b,p=O,pose='stand'):
+    """Clothed silhouettes in metres. Most are seen from the back or above."""
+    skin = surface('Sunlit skin',(.54,.24,.106),ambient=.27)
+    hair = surface('Hair',(.038,.017,.009),rough=.86)
+    jacket = ochre if pose in ('stand','drift') else chalk
+    b.ball(slate,p+.91*Z,(.165,.119,.121))
+    b.tube(skin,p+1.39*Z,p+1.55*Z,.067)
+    b.ball(skin,p+1.6*Z,(.093,.107,.133))
+    b.ball(hair,p+1.644*Z-.029*Y,(.104,.109,.112))
+    b.ball(hair,p+1.586*Z-.072*Y,(.102,.069,.086))
+    # Anorak with gathered waist, yoke and folded hood.
+    b.tube(jacket,p+.935*Z,p+1.21*Z,.16,.146)
+    b.ball(jacket,p+1.288*Z,(.204,.141,.218))
+    b.ball(jacket,p+1.401*Z-.083*Y,(.159,.108,.085))
+    b.ball(chalk,p+1.273*Z-.124*Y,(.176,.021,.017))
+    for side in (-1,1):
+        x = X*side
+        shoulder = p+.173*x+1.38*Z
+        elbow = p+.238*x+1.081*Z-.047*Y
+        hand = p+.219*x+.851*Z+.073*Y
+        knee = p+.118*x+.48*Z+.045*Y
+        ankle = p+.134*x+.099*Z+.09*side*Y
+        if pose in ('drift','fly'):
+            elbow = shoulder+.312*x+.027*Z
+            hand = elbow+.258*x+.095*side*Z
+            knee += .105*x+.139*Y
+            ankle += .187*x+.034*Y
+        if pose=='throw' and side>0:
+            elbow = shoulder+.288*x+.087*Z
+            hand = elbow+.26*x+.15*Z
+        for a,z,r,t,m in [(p+.089*x+.91*Z,knee,.089,.067,slate),
+                          (knee,ankle,.073,.047,slate),(shoulder,elbow,.078,.058,jacket),
+                          (elbow,hand,.061,.042,jacket)]:
+            b.tube(m,a,z,r,t)
+            b.ball(m,a,r)
+        b.ball(skin,hand-.043*Z,(.039,.047,.073))
+        b.ball(chalk,ankle+.044*Y-.033*Z,(.064,.139,.061))
+        b.ball(coal,ankle+.048*Y-.074*Z,(.067,.14,.021))
+
 
 def actors(a):
     base = object3d('Local metres')
-    base.scale = (.001,)*3
-    base.location = (-9.5,0,-3.105)
+    base.location = (0,-150,1.1)
     b = Mesh()
     if a=='axis':
-        base.location = (-8.0024,0,0)
-        doll(b,-Z*.93,'drift')
-        b.make('Free fall',base).rotation_euler.y = .75
+        base.location = (0,-796,3200)
+        resident(b,-Z*.93,'drift')
+        # Keep the body on the spin axis. View down past it to the lake.
+        body = b.make('Free fall',base)
+        actions.append(lambda t:setattr(body,'rotation_euler',(-1.26,.33,.61+t*.28)))
         return
     if a=='fly':
-        base.location = (-8,0,-.245)
-        doll(b,-Z*.93,'fly')
+        base.location = (0,0,0)
+        resident(b,-Z*.93,'fly')
         for s in (-1,1):
             for k in range(9):
                 def edge(j,t):
                     u = j/9
                     return V((s*(.11+u*3.32),.17+u*u*.48,
                               .69+.39*u-.65*u*u-t*(.94-.76*u)))
-                b.panel(teal if k%3 else ochre,edge(k,0),edge(k+1,0),edge(k+1,1),edge(k,1))
+                b.panel(teal if k not in (1,7) else ochre,edge(k,0),edge(k+1,0),edge(k+1,1),edge(k,1))
+                b.beam(brass,edge(k,1),edge(k+1,1),.018)
+                if k in (3,6):
+                    b.tube(steel,V((s*.12,0,.09)),edge(k,.47),.014)
                 b.beam(chalk,edge(k,0),edge(k,1),.024)
                 b.beam(chalk,edge(k,0),edge(k+1,0),.044)
+        b.box(slate,(0,-.13,.32),(.24,.115,.42))
         body = b.make('Glider',base)
-        travel(base,(-8.002,0,-.245),(-7.982,0,-.245))
-        actions.append(lambda t:setattr(body,'rotation_euler',(-.63,.24*sin(t*tau),.2)))
+        travel(base,(-21,-1371,3077),(26,-1311,3065))
+        actions.append(lambda t:setattr(body,'rotation_euler',(-1.05,.24*sin(t*tau),.2)))
         return
+    timber = [surface('Thermal ash',c,rough=.72) for c in
+              ((.27,.144,.071),(.31,.18,.09),(.22,.128,.079),(.26,.156,.106))]
     for i in range(-13,13):
         for j in range(-12,8):
-            b.box(steel if i in (-7,6) else chalk,(i*2+1,2*j+1,-.1),(1.986,1.986,.2))
+            for k in range(6):
+                b.box(rng.choice(timber),(i*2+1,2*j+(k+.5)/3,-.1),(1.994,.325,.2))
+    for y in (-3,0,3):
+        b.box(chalk,(0,y,.004),(52,.053,.008))
+    for x in (-16,-8,8,16):
+        for y in (-4,5):
+            b.box(slate,(x,y,.29),(3,.74,.58))
+            b.box(chalk,(x,y,.57),(3.15,.83,.11))
+            b.box(ice,(x,y-.38,.16),(2.91,.02,.027))
     b.box(slate,(0,-4,-.33),(52,40,.38))
     for i in range(-25,26,2):
         b.tube(slate,(i,15,.0),(i,15,1.16),.041)
     for z in (.23,1.12):
         b.beam(teal,(-26,15,z),(26,15,z),.055)
     if a=='stand':
-        doll(b,X*-.46)
+        resident(b,X*-.46)
         arrow(b,fire,(.6,0,1.8),(.6,0,0),.045)
     elif a=='run':
         runners(base)
     elif a=='ball':
-        doll(b,X*-3.04,'throw')
-        doll(b,X*3.03)
+        resident(b,X*-3.04,'throw')
+        resident(b,X*3.03+.88*Y)
         def curve(t):
             return V((-2.3+4.9*t,.88*t*t,1.62+5.3*t*(1-t)-.6*t))
         for k in range(16):
             v = V((-2.3+4.9*k/16,0,.019))
             b.beam(teal,v,v+X*.15,.033)
-        b.path(ochre,[V((curve(i/36).x,curve(i/36).y,.023)) for i in range(37)],.026)
+        b.path(fire,[V((curve(i/36).x,curve(i/36).y,.023)) for i in range(37)],.026)
         ball = Mesh()
         ball.ball(ochre,O,.173)
         ball.ball(fire,O,(.176,.176,.028))
@@ -806,13 +795,12 @@ def actors(a):
         actions.append(lambda t:setattr(ball,'location',curve(t)))
         for j in range(31):
             dot = Mesh()
-            dot.ball(ochre,curve(j/31),.036,10)
+            dot.ball(fire,curve(j/31),.047,10)
             o = dot.make('Path',base)
             actions.append(lambda t,o=o,j=j:setattr(o,'hide_render',t<j/31))
     else:
-        greenhouse(b)
-        if a in ('sealed','monitor'):
-            canopy(b,base)
+        greenhouse(b,base)
+        canopy(b,base)
     b.make('Lakeside deck',base)
 
 def tank(b,p,r,h,band=None):
@@ -847,7 +835,41 @@ def freighter():
     ship.scale = (.77,)*3
     travel(ship,(27,-1.1,1.6),(20,0,.2))
 
-def greenhouse(b):
+def seedlings(hero):
+    # Curved leaf blades with prominent ribs and curled margins.
+    green = [surface('Chard',c,rough=.71,ambient=.34) for c in
+             ((.084,.26,.023),(.22,.44,.055),(.38,.55,.069),(.043,.19,.028))]
+    models = []
+    for j in range(5):
+        leaf = hero.Mesh()
+        for k in range(15):
+            angle = k*2.4+U(-.16,.16)
+            reach = U(.15,.28)
+            d = V((cos(angle),sin(angle),0))
+            w = d.cross(Z)*U(.049,.084)
+            h = U(.27,.47)
+            bend = U(.08,.37)
+            color = rng.choice(green)
+            for i in range(9):
+                t = i/8
+                p = d*reach*t+Z*(t*h+bend*sin(t*pi))
+                width = w*(sin(t*pi)**.73+.02)*U(.84,1.18)
+                edge = p-Z*(.031*sin(t*pi)+U(-.014,.014))
+                row = leaf.row([edge-width,p,edge+width])
+                if i:
+                    for n in (0,1):
+                        leaf.face(color,(prev[n],prev[n+1],row[n+1],row[n]))
+                    leaf.rod(green[2],last,p,.004,.003,4)
+                prev,last = row,p
+        coll = bpy.data.collections.new('Plant %02d'%j)
+        leaf.finish(coll.name,coll)
+        models.append((coll,[]))
+    return models
+
+
+def greenhouse(b,base):
+    import hero_interior as hero
+    models = seedlings(hero)
     for j in range(3):
         tank(b,(-7,j*3-5,0),1.34,6.2,blue)
         p = V((-7,j*3-5,6.64))
@@ -859,12 +881,28 @@ def greenhouse(b):
             for s in (-1,1):
                 b.beam(steel,(x+2*s,y,0),(x+2*s,y,2),.098)
                 b.box(teal,(x+s*.88,y,1),(1.32,1.95,.48))
-                for j in range(10):
-                    b.ball(mats['Leaves 3'],(x+s*U(.35,1.5),y+U(-.94,.94),1.44),(.26,.28,U(.34,.68)),8)
+                for dx in (-.51,.51):
+                    foot = V((x+s*.88+dx,y,0))
+                    b.tube(steel,foot,foot+Z*.8,.045)
+                for dz in (.87,1.19):
+                    b.box(steel,(x+s*.88,y,dz),(1.345,1.98,.031))
+                for j in range(24):
+                    p = V((x+s*U(.46,1.45),y+U(-.91,.91),1.24))
+                    scale = U(.77,1.13)
+                    rng.choice(models)[1].append((base.location+p,(scale,scale,scale),(0,0,U(0,tau))))
+                if x==3.2 and i%2 and q.animation=='monitor':
+                    p = V((x+s*.58,y,1.45))
+                    b.tube(steel,p-Z*.46,p+Z*.52,.021)
+                    b.box(coal,p+Z*.42,(.41,.078,.293))
+                    for k in range(9):
+                        v = p+X*(k-4)*.038-Y*.047+Z*.32
+                        b.beam(ice if k<6 else fire,v,v+Z*U(.04,.21),.018)
         for z in (0,2,4):
             for s in (-1,1):
                 xx = x+(s*2 if z!=4 else 0)
                 b.beam(ice if z==2 else steel,(xx,-6,z),(xx,6,z),.069)
+    for model,plants in models:
+        hero.scatter(model,plants)
     for j in range(3):
         p = V((-9,-9,.24+j*.34))
         b.path(ochre if j==1 else teal,[p,p+17*X,p+17*X+3*Y],.142)
@@ -1041,8 +1079,9 @@ def bake(shot):
     scene.render.fps = 12
     scene.frame_end = shot.frames(12)
     scene.render.filepath = f'//../frames/{shot.id}/'
-    for collection in (bpy.data.collections['Interior'],bpy.data.collections['Exterior']):
-        collection.hide_viewport = collection.hide_render
+    if shot.scene != 'estuary':
+        for collection in (bpy.data.collections['Interior'],bpy.data.collections['Exterior']):
+            collection.hide_viewport = collection.hide_render
     properties = [(scene.view_settings,'exposure')]
     for o in scene.objects:
         properties.extend((o,k) for k in ('location','rotation_euler','scale','hide_render'))
@@ -1051,6 +1090,11 @@ def bake(shot):
     for m in mats:
         if m.node_tree:
             for node in m.node_tree.nodes:
+                if shot.scene=='estuary' and node.type=='VALUE':
+                    properties.append((node.outputs[0],'default_value'))
+                if (shot.scene=='estuary' and node.type=='VECT_MATH'
+                        and node.operation=='DOT_PRODUCT' and not node.inputs[1].is_linked):
+                    properties.append((node.inputs[1],'default_value'))
                 if node.type in ('BSDF_PRINCIPLED','EMISSION'):
                     socket = node.inputs['Strength' if node.type=='EMISSION' else 'Emission Strength']
                     properties.append((socket,'default_value'))
@@ -1059,7 +1103,7 @@ def bake(shot):
         animate(i/(scene.frame_end-1))
         for (owner,key),samples in zip(properties,values):
             v = getattr(owner,key)
-            samples.append(tuple(v) if key in ('location','rotation_euler','scale') else v)
+            samples.append(tuple(v) if key in ('location','rotation_euler','scale') or isinstance(v,V) else v)
     for (owner,key),samples in zip(properties,values):
         keys = ('hide_render','hide_viewport') if key=='hide_render' else (key,)
         for path in keys:
@@ -1115,45 +1159,53 @@ def spin_ticks():
     b.ball(fire,(18.4,0,4),.23)
     b.make('Rotation index',axis)
 
-def view_sun(a):
-    for o in wings:
-        o.hide_render = True
-    p = V(q.eye)
-    d = (V(q.aim)-p).normalized()
-    # Place the reflected solar image just beyond the transparent lattice.
-    sun = Mesh()
-    sun.ball(surface('Sun disc',(1,.76,.41),65),O,.45)
-    o = sun.make('Solar image')
-    pos = p+11*d+Z*.24
-    travel(o,pos-Y*(1.7 if a=='moving' else .63),pos+Y*(1.7 if a=='moving' else -.55))
-    if a=='earthview':
-        for obj in obs:
-            if obj.name.startswith('Cloud layer'):
-                obj.hide_render = True
-        planet(0,p+17*d+Y*1.72,1.31)
-
 def runners(base):
     for s in (-1,1):
         root = object3d('Runner',parent=base)
         root.rotation_euler.z = -s*pi/2
-        travel(root,(-5*s,s*1.65,0),(1.2*s,s*1.65,0))
+        travel(root,(-6.2*s,s*1.5,0),(-.9*s,s*1.5,0))
         b = Mesh()
-        b.ball(chalk,(0,.11,1.63),(.14,.15,.18))
+        b.ball(surface('Runner skin',(.52,.228,.092)),(0,.125,1.587),(.099,.109,.141))
+        b.ball(coal,(0,.099,1.638),(.106,.116,.107))
+        b.tube(slate,(0,.107,1.39),(0,.114,1.55),.065)
         b.tube(teal if s<0 else ochre,(0,0,.84),(0,.1,1.43),.14,.22)
         b.make('Vest',root)
         for k in (-1,1):
-            for leg in (True,False):
+            b = Mesh()
+            elbow = V((0,-.11,-.284))
+            wrist = elbow+V((0,.255,.086))
+            b.tube(chalk,O,elbow,.074,.055)
+            b.tube(chalk,elbow,wrist,.057,.039)
+            b.ball(ochre,wrist,.056)
+            arm = b.make('Arm swing',root)
+            arm.location = (.21*k,.1,1.35)
+            actions.append(lambda t,o=arm,k=k:setattr(o.rotation_euler,'x',
+                           -k*.74*sin(t*tau*7+1)))
+            links = []
+            for r in (.086,.069):
                 b = Mesh()
-                a = -Z*(.44 if leg else .34)
-                foot = 1.83*a+Y*(-.2 if leg else .27)
-                b.tube(chalk,O,a,.082,.067)
-                b.ball(slate,a,.075)
-                b.tube(chalk,a,foot,.071,.048)
-                b.ball(ochre,foot,(.082,.12,.059))
-                limb = b.make('Stride',root)
-                limb.location = (.13*k if leg else .22*k,0 if leg else .1,.88 if leg else 1.36)
-                actions.append(lambda t,o=limb,k=k,leg=leg:setattr(o.rotation_euler,'x',
-                               k*(.59 if leg else -.59)*sin(t*tau*5)))
+                b.tube(slate,O,-.42*Z,r,r*.76)
+                b.ball(slate,O,r)
+                links.append(b.make('Stride',root))
+            b = Mesh()
+            b.ball(ochre,Y*.04,(.073,.145,.064))
+            b.ball(chalk,Y*.045-Z*.04,(.076,.151,.025))
+            shoe = b.make('Shoe',root)
+
+            def stride(t,leg=links,shoe=shoe,k=k):
+                # The stance foot stays planted as the hip travels past it.
+                u = (7*t+.16+(.5 if k<0 else 0))%1
+                lift = max(0,sin(pi*(u-.35)/.65))
+                advance = (5.3/7)*(.175-u+smooth((u-.35)/.65))-.22*sin(tau*(u-.35)/.65)*lift
+                hip = X*k*.096+Z*.88
+                ankle = X*k*.096+Y*advance+Z*(.065+.31*lift**2)
+                delta = ankle-hip
+                knee = (hip+ankle)*.5+X.cross(delta).normalized()*max(0,.42**2-.25*delta.length_squared)**.5
+                for obj,p,v in zip(leg,(hip,knee),(knee,ankle)):
+                    obj.location = p
+                    obj.rotation_euler.x = atan2(v.y-p.y,p.z-v.z)
+                shoe.location = ankle
+            actions.append(stride)
         b = Mesh()
         arrow(b,fire if s>0 else ice,(0,0,3.9 if s>0 else 3),(0,0,2),.063)
         b.make('Weight',root)
@@ -1179,11 +1231,17 @@ def canopy(b,base):
         for y in (-6,6):
             b.panel(glaze,(x-2,y,0),(x+2,y,0),(x+2,y,2),(x-2,y,2))
         for sign in (-1,1):
-            b.box(glaze,(x+2*sign,0,1),(.012,12,2))
+            b.panel(glaze,*[(x+2*sign,y,z) for y,z in ((-6,0),(6,0),(6,2),(-6,2))])
+    if q.animation!='sealed':
+        return
     b.box(slate,(0,-7,2.7),(4.5,.32,2.14))
     for i in range(12):
         p = V((-1.91+i*.34,-7.21,2))
-        b.beam(ice if i<7 else fire,p,p+Z*(1.44-.096*i if q.animation=='sealed' else U(.21,1.48)),.15)
+        meter = Mesh()
+        meter.beam(ice if i<7 else fire,O,Z,.15)
+        bar = meter.make('Oxygen reading',base)
+        bar.location = p
+        actions.append(lambda t,o=bar,i=i:setattr(o.scale,'z',1.44-.096*i*smooth(2*t)))
 
 def shuttle():
     b = Mesh()

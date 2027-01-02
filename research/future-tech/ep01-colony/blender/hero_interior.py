@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets'
 OUT = ROOT / 'out' / 'hero'
 R = 3200.
-SUN = Vector((.355, 1, .148)).normalized()
+SUN = Vector((.285, 1, .167)).normalized()
 V = Vector
 Z = V((0, 0, 1))
 rng = random.Random()
@@ -72,7 +72,7 @@ class Mesh:
             uv = None
             if floors:
                 v, w = floors
-                end = u + max(1, round((self.verts[b]-self.verts[a]).length/2.35))
+                end = u + max(1, round((self.verts[b]-self.verts[a]).length/2.02))
                 uv = ((u, v), (end, v), (end, w), (u, w))
                 u = end
             self.face(m, (a, b, high[k], high[j]), uv)
@@ -172,8 +172,10 @@ class Shader:
             # Single-scattering approximation, evaluated at each hit, also in reflections.
             depth = self.math('MULTIPLY', self.ray, -fog)
             f = self.math('EXPONENT', depth)
-            air = self.mix(self.halo(12), (.34,.61,.87,1), (1.55,.82,.36,1))
+            air = self.mix(self.halo(34), (.19,.39,.63,1), (1.27,.63,.24,1))
             surf = self.node('MixShader', f, self.emit(air), surf).outputs[0]
+            far = self.math('MULTIPLY',self.math('SUBTRACT',self.ray,9000),.000125,clamp=True)
+            surf = self.node('MixShader',far,surf,self.emit((.72,1.22,1.81,1))).outputs[0]
         self.plug(self.out.inputs[0], surf)
         return self.mat
 
@@ -182,7 +184,7 @@ class Shader:
         return self.math('POWER', self.math('MAXIMUM', dot, 0), sharpness)
 
 
-def paint(name, c, metal=0, rough=.48, light=0, fog=.00047):
+def paint(name, c, metal=0, rough=.48, light=0, fog=.00027):
     s = Shader(name)
     return s.end(s.emit((*c,1), light) if light else s.bsdf((*c,1), rough, metal), fog)
 
@@ -196,13 +198,25 @@ def glass(name, c, density):
                op('LESS_THAN', op('FRACT', v), .22))
     cell = s.node('CombineXYZ', op('FLOOR',u), op('FLOOR',v), 0).outputs[0]
     rand = s.node('TexWhiteNoise', cell).outputs[0]
+    row = op('FRACT',v)
+    line = op('FRACT',op('MULTIPLY',u,2))
+    crossbar = op('LESS_THAN',op('ABSOLUTE',op('SUBTRACT',row,.8)),.025)
+    frame = op('MAXIMUM',frame,op('MAXIMUM',crossbar,op('LESS_THAN',line,.073)))
     tint = s.mix(rand, (*c,1), (.022,.053,.078,1))
     tint = s.mix(frame, tint, (.15,.19,.2,1))
-    lit = op('MULTIPLY', op('LESS_THAN', rand, density), op('SUBTRACT',1,frame))
+    # Room depth, curtain coverage and shadow of the concrete sill.
+    blinds = op('FRACT',op('MULTIPLY',rand,147))
+    covered = op('GREATER_THAN',row,op('ADD',.47,op('MULTIPLY',blinds,.56)))
+    tint = s.mix(covered,tint,(.075,.115,.118,1))
+    shadow = op('MULTIPLY',op('SUBTRACT',row,.7),1.8,clamp=True)
+    tint = s.mix(shadow,tint,(.009,.022,.027,1))
+    lit = op('MULTIPLY', op('LESS_THAN', rand, density*.63), op('SUBTRACT',1,frame))
+    dim = op('ADD',.21,op('MULTIPLY',blinds,.92))
+    lit = op('MULTIPLY',lit,op('MULTIPLY',dim,op('SUBTRACT',1,op('MULTIPLY',covered,.91))))
     lamp = s.mix(op('FRACT',op('MULTIPLY',rand,23)), (1,.32,.05,1), (1,.77,.42,1))
     surf = s.bsdf(tint, .21, .48, **{'Emission Color':lamp,
-                  'Emission Strength':op('MULTIPLY',lit,4.8)})
-    return s.end(surf, .00047)
+                  'Emission Strength':op('MULTIPLY',lit,2.8)})
+    return s.end(surf, .00027)
 
 
 def terrain_material():
@@ -234,18 +248,28 @@ def terrain_material():
     slope = op('ADD', op('SUBTRACT',1,up), op('MULTIPLY',patch,.36))
     t = op('MULTIPLY',op('SUBTRACT',slope,.23),9,clamp=True)
     m = op('MULTIPLY',op('SUBTRACT',patch,.5),9,clamp=True)
+    grass = s.mix(.87,grass,(.42,1.12,.45,1),'MULTIPLY')
     base = s.mix(t, s.mix(m, grass, earth), rocks)
+    scrub = s.noise(s.pos,.017,5)
+    band = op('MULTIPLY',op('SUBTRACT',s.ray,720),.003,clamp=True)
+    trees = s.mix(op('MULTIPLY',op('SUBTRACT',scrub,.4),4.8,clamp=True),
+                  (.038,.081,.011,1),(.16,.17,.092,1))
+    base = s.mix(band,base,trees)
+    fissure = op('MULTIPLY',op('SUBTRACT',s.noise(s.pos,.49,6),.35),2.8,clamp=True)
+    base = s.mix(fissure,base,(.36,.48,.45,1),'MULTIPLY')
     bump = s.node('Bump', Strength=.64, Distance=.14, Height=s.mix(t,s.mix(m,g,e),r))
-    return s.end(s.bsdf(base,.86,Normal=bump.outputs[0]), .00054)
+    return s.end(s.bsdf(base,.86,Normal=bump.outputs[0]), .00032)
 
 
 def water():
     s = Shader('Capillary waves | deep jade')
     uv = s.vec('MULTIPLY', s.pos, (.44,1.8,1))
-    small = s.node('Bump', Strength=.42, Distance=.009, Height=s.noise(uv,3.4,2))
-    large = s.node('Bump', Strength=.56, Distance=.047, Height=s.noise(uv,.45,3),
+    small = s.node('Bump', Strength=.42, Distance=.015, Height=s.noise(uv,3.4,2))
+    large = s.node('Bump', Strength=.56, Distance=.071, Height=s.noise(uv,.45,3),
                    Normal=small.outputs[0])
-    surf = s.bsdf((.012,.084,.097,1), .075, .29, Normal=large.outputs[0], IOR=1.333)
+    chop = s.node('Bump', Strength=.63, Distance=.21, Height=s.noise(uv,.105,3),
+                  Normal=large.outputs[0])
+    surf = s.bsdf((.006,.056,.077,1), .05, .39, Normal=chop.outputs[0], IOR=1.333)
     return s.end(surf,.00027)
 
 
@@ -283,6 +307,10 @@ def field(x, y, size):
 hashes = np.random.default_rng(307).uniform(-1,1,(512,512))
 
 
+hashes[-1,:] = hashes[0,:]
+hashes[:,-1] = hashes[:,0]
+
+
 def relief(x, y):
     # Shore meanders, wooded headlands, and the near bluff.
     coast = 294+44*np.sin(x*.014)+25*np.sin(.034*x)+30*field(x,y,75)
@@ -296,7 +324,8 @@ def relief(x, y):
     h += .58*field(x,y,3.2)+.2*field(x,y,1.08)+.072*field(x,y,.37)
     distant = np.clip((np.maximum(y-715, abs(x)-515))/450,0,1)
     h += distant*(100+98*field(x,y,270)+38*field(x,y,100)+17*field(x,y,44))
-    return h
+    gap = np.exp(-((x-.285*y)/205)**2)*np.clip((y-390)/450,0,1)
+    return h*(1-.82*gap)
 
 
 def grid(name, x, y, h, mat, far=False):
@@ -348,28 +377,50 @@ def firmament():
     incoming = s.geo.outputs['Incoming']
     elev = s.vec('DOT_PRODUCT', incoming, (0,0,-1))
     streak = s.noise(s.vec('MULTIPLY',incoming,(3,3,13)), 2.2, 6)
-    grad = op('MULTIPLY', op('ADD',elev,op('MULTIPLY',streak,.19)),1.22,clamp=True)
-    sky = s.mix(grad,(.66,1.18,1.83,1),(.006,.015,.041,1))
-    sky = s.mix(s.halo(7),sky,(2.6,1.26,.48,1))
-    sky = s.mix(s.halo(105),sky,(6.5,2.46,.55,1),'ADD')
-    sky = s.mix(s.halo(1500),sky,(10,4.5,.9,1),'ADD')
+    grad = op('MULTIPLY', op('ADD',elev,op('MULTIPLY',streak,.19)),1.34,clamp=True)
+    sky = s.mix(grad,(.39,.79,1.36,1),(.001,.003,.009,1))
+    vapor = op('MULTIPLY',op('SUBTRACT',streak,.46),3.9,clamp=True)
+    vapor = op('MULTIPLY',vapor,op('SUBTRACT',1,grad))
+    sky = s.mix(vapor,sky,(.94,1.28,1.78,1))
+    sky = s.mix(s.halo(18),sky,(1.9,.68,.18,1))
+    sky = s.mix(s.halo(105),sky,(3.4,1.16,.19,1),'ADD')
+    sky = s.mix(s.halo(1500),sky,(4,1.26,.27,1),'ADD')
     disk = op('GREATER_THAN',s.halo(1),cos(.013))
     sky = s.mix(disk,sky,(160,111,50,1))
-    space = s.end(s.emit(sky))
+    # The far end lies behind 18 km of air. Fade the ribs and land into it.
+    end_color = (.72,1.22,1.81,1)
+    fade = op('MULTIPLY',op('SUBTRACT',s.ray,8700),.000115,clamp=True)
+    # Sparse pinpoints visible only through the upper panes.
+    cells = s.node('TexVoronoi',incoming,Scale=102)
+    stars = op('LESS_THAN',cells.outputs['Distance'],.047)
+    sky = s.mix(op('MULTIPLY',stars,op('POWER',grad,12)),sky,(2.6,2.93,3.1,1),'ADD')
+    space = s.end(s.emit(s.mix(fade,sky,end_color)))
+    s = Shader('Axial scattering')
+    cap = Mesh()
+    cloud = s.noise(s.vec('MULTIPLY',s.pos,(.65,.5,2.8)),.00096,7)
+    wisps = s.math('MULTIPLY',s.math('SUBTRACT',cloud,.5),2.1,clamp=True)
+    haze = s.mix(wisps,end_color,(1.71,1.9,2.05,1))
+    cap.face(s.end(s.emit(haze)),cap.row([(-3500,17998,-50),(3500,17998,-50),
+                                                (3500,17998,6700),(-3500,17998,6700)]))
+    cap.finish('Distant air',backdrop=True)
 
     s = Shader('Upper watersheds')
     n = s.noise(s.pos,.0017,7)
     shore = s.math('GREATER_THAN', n,.459)
     color = s.mix(s.noise(s.pos,.009,5),(.019,.055,.035,1),(.44,.51,.19,1))
-    color = s.mix(shore,(.02,.19,.29,1),color)
+    farms = s.vec('MULTIPLY',s.pos,(.008,.017,.014))
+    blocks = s.node('TexWhiteNoise',s.vec('FLOOR',farms,(0,0,0))).outputs[0]
+    fields = s.mix(blocks,(.056,.13,.018,1),(.64,.55,.26,1))
+    color = s.mix(.29,color,fields)
+    color = s.mix(shore,(.01,.16,.29,1),color)
     # Atmospheric perspective saturates above the lower weather layer.
-    upland = s.end(s.bsdf(color,.72),.000165)
+    upland = s.end(s.bsdf(color,.72),.000118)
     rib = paint('Recessed girders',(.045,.08,.105),.46,fog=.000064)
     trim = paint('Solar rail',(.42,.48,.51),.58,fog=.000104)
     arc = pi*R/3
     ribs = Mesh()
     distant = Mesh()
-    farwall = [paint('Far settlement',c,fog=.000164) for c in
+    farwall = [paint('Far settlement',c,fog=.000118) for c in
                [(.72,.69,.58),(.25,.37,.36),(.08,.14,.18),(.64,.72,.71)]]
     for i in range(6):
         lo, hi = (i-.5)*arc, (i+.5)*arc
@@ -391,17 +442,25 @@ def firmament():
                     ribs.box(rib,0,0,0,b-a+.4,w,w*1.5)
         else:
             ys = np.linspace(1800 if not i else -2500,18000,344)[:,None]
-            z = 78+field(xs,ys,325)*72+field(xs,ys,133)*35+field(xs,ys,49)*16
+            z = 65+field(xs,ys,325)*60+field(xs,ys,133)*30+field(xs,ys,49)*16
             if not i:
+                z *= 1-.88*np.exp(-((xs-.285*ys)/335)**2)
                 z[0] = relief(xs,np.full_like(xs,1800))
             grid('Antipodal land',xs,ys,z,upland,True)
             for _ in range(126 if i else 58):
                 x0,y0 = U(lo+180,hi-180),U(2120 if not i else -400,13400)
                 for k in range(37):
                     x,y = rng.gauss(x0,85),rng.gauss(y0,108)
-                    h = U(90,166)+187*chance()**5
+                    h = U(90,166)+110*chance()**6
+                    if not i and (abs(x-.285*y)<.078*y or y<4700):
+                        continue
                     distant.frame(place(x,y),basis(x))
-                    distant.box(pick(farwall),0,0,h/2,U(17,42),U(18,53),h)
+                    w,d = U(11,30),U(14,38)
+                    m = pick(farwall)
+                    distant.box(m,0,0,h*.46,w,d,h*.92)
+                    distant.box(m,0,0,h*.96,w*.64,d*.72,h*.08)
+                    if k%4==0:
+                        distant.box(gold,0,0,h+1,w*.17,d*.18,2)
         # Structural edge beams, alternating setbacks, maintenance lights.
         ribs.frame(place(lo,0,18),basis(lo))
         for w,h,m in [(52,40,rib),(33,61,trim),(19,71,rib)]:
@@ -461,7 +520,9 @@ def architecture(b, x, y, w, d, h, kind, angle, detailed):
                  (u*sin(phi)+v*cos(phi))*(d*a*.5*scale+overhang)+dy*d*.5,level)
                 for u,v in pts]
 
-    b.solid(wall,ring(-max(10,.55*w),0,.55),ring(1,0,.55))
+    # Plinths extend into the slope below the lowest corner.
+    base = min(height(x+u*w*.68,y+v*d*.68)-z for u in (-1,1) for v in (-1,1))
+    b.solid(wall,ring(min(-10,base-6),0,.55),ring(1,0,.55))
     interval = [5,4,4,3,5,5,2,4,3,4,6,5,7,3,5,6,3,5][kind]
     tiers = {1:4,3:3,6:1.5,7:4,9:1.4,13:1.6,16:3}
     step = 1 if detailed else max(2,floors//4)
@@ -477,9 +538,18 @@ def architecture(b, x, y, w, d, h, kind, angle, detailed):
         if kind in tiers and profile(u) != profile(j/floors):
             b.face(turf if kind in (1,6) else wall,c)
             b.face(wall,b.row(ring(hi,j/floors))[::-1])
-        if detailed and (i%interval==0 or kind in (1,2,6,8,10,16)):
+        if detailed:
             b.solid(accent if i%interval==0 else wall,
-                    ring(lo-.17,t,.52),ring(lo+.3,t,.52))
+                    ring(lo-.14,t,.76 if kind in (1,6,8,16) else .31),
+                    ring(lo+.21,t,.76 if kind in (1,6,8,16) else .31))
+            if kind in (1,3,6,11,13,16):
+                # Solid balcony aprons and deep sill shadows for the housing stock.
+                b.solid(white if kind in (1,6,16) else wall,
+                        ring(lo+.22,t,.69),ring(lo+1.21,t,.69))
+                for j0 in range(0,len(pts),2):
+                    b.rod(wall,ring(lo,t,.52)[j0],ring(hi,t,.52)[j0],.64,sides=4)
+            elif kind in (0,4,14) and i%6==0:
+                b.solid(white,ring(lo-.3,t,.84),ring(lo+.68,t,.84))
     b.solid(wall,ring(h-.28,1,.48),ring(h+.85,1,.48))
     b.solid(turf if kind in (1,6,11,16) else dark,ring(h+.86,1,0),ring(h+.98,1,0))
     a,dx,dy = profile(.999)
@@ -498,6 +568,24 @@ def architecture(b, x, y, w, d, h, kind, angle, detailed):
                 b.rod(wall, ring(l*t,t,.18)[j],ring(l*u,u,.18)[j],
                       min(w*.026,1.03),sides=4)
                 t = u
+    if detailed and h>65:
+        # Paired ceramic sunshades sweep back from the public concourse.
+        for j in ([0,len(pts)//2] if kind in (4,8,15) else [1]):
+            for k in range(15):
+                ta,tb = k/15,(k+1)/15
+                def blade(t):
+                    p = ring(h*t,t,.86)[j]
+                    q = ring(h*t,t,.86)[(j+1)%len(pts)]
+                    return V(p).lerp(V(q),.18+.55*t*t)
+                a0,a1 = blade(ta),blade(tb)
+                b.rod(white,a0,a1,1.16,.95,5)
+                b.rod(accent,a0+V((1,0,0)),a1+V((1,0,0)),.48,sides=5)
+        if kind in (0,4,10,14,17):
+            for t in (.26,.66,.94):
+                z0 = round(t*floors)*unit
+                t = z0/h
+                b.solid(white,ring(z0-.55,t,1.03),ring(z0+.63,t,1.03))
+                b.solid(accent,ring(z0+.62,t,.86),ring(z0+1.04,t,.86))
     if kind in (0,5,7,14,17) or h>118:
         spire = min(49,h*U(.11,.32))
         b.rod(alloy,(cx,cy,h),(cx,cy,h+spire),1.36,.16)
@@ -511,7 +599,7 @@ def city():
     b = Mesh()
 
     def add(x,y,w,d,h,k,angle=0,hero=False):
-        if height(x,y)<3 or (not hero and .23*y < x < .50*y and h>45):
+        if height(x,y)<3 or (not hero and .165*y < x < .46*y and h>32):
             return
         radius = .54*hypot(w,d)
         if any((x-a)**2+(y-bb)**2<(r+radius)**2 for a,bb,r in lots):
@@ -524,7 +612,7 @@ def city():
         (-64,369,37,32,94,10,.34),(-213,349,44,37,112,8,.08),
         (-25,456,32,38,143,7,.27),(-277,431,54,31,89,1,-.1),
         (-136,305,45,29,57,15,-.29),(20,390,38,31,76,12,.43),
-        (84,440,30,38,115,14,-.2),(317,409,46,39,153,17,.1),
+        (70,440,30,38,93,14,-.2),(317,409,46,39,153,17,.1),
         (379,372,34,38,106,2,.4),(418,453,42,38,167,5,.4),
         (-406,340,34,32,136,9,.07),(-471,411,50,36,162,3,-.15),
         (-333,360,41,36,73,13,.25),(-82,299,30,28,44,6,.26),
@@ -534,9 +622,9 @@ def city():
     for i in range(1270):
         x,y = U(-970,970),U(251,1480)
         w,d = U(16,47),U(18,45)
-        h = U(16,60)+chance()**4*(105 if y>526 else 51)
+        h = U(12,48)+chance()**6*(79 if y>526 else 51)
         if y>930:
-            h *= .6
+            h *= .46
         add(x,y,w,d,h,rng.randrange(18),pick([.23,-.15,.45])+U(-.14,.14))
     for i in range(530):
         x,y = U(-525,540),U(227,582)
@@ -567,7 +655,7 @@ def transit():
                 b.rod(alloy,(0,0,-15),(sign*15,0,-1.36),.27)
             b.rod(dark,(0,0,-32),(0,0,-23),3.3)
     for i in range(5):
-        x = -104+i*15
+        x = -75+i*15
         p,q = track(x-7),track(x+7)
         b.frame((p+q)*.5,(q-p).to_track_quat('X','Z').to_matrix())
         for m,z,w,h in [(aqua,.95,2.68,.89),(white,1.49,3.12,.5),
@@ -575,7 +663,9 @@ def transit():
             length = (p-q).length+.2
             b.box(m,0,0,z,length,w,h)
         for j in range(-3,4):
-            b.box(gold,j*1.81,-1.54,2.38,1.41,.04,.68)
+            b.box(gold if j%3 else ice,j*1.81,-1.54,2.38,1.41,.04,.57)
+            b.box(dark,j*1.81-.14,-1.58,2.38,.09,.05,.64)
+        b.box(copper,0,-1.58,1.57,length,.06,.24)
         if i in (0,4):
             sign = -1 if i==0 else 1
             a = (p-q).length*.5
@@ -589,7 +679,7 @@ def transit():
 
     # Short-haul survey skiff with two swept outriggers and a glazed bow.
     b = Mesh()
-    b.frame((79,-40,127),Matrix.Rotation(-.41,3,'Z') @ Matrix.Rotation(.27,3,'X'))
+    b.frame((68,-68,154),Matrix.Rotation(-.41,3,'Z') @ Matrix.Rotation(.27,3,'X'))
     for m,a,c,r,t in [(alloy,-8,-4,.39,1.46),(white,-4,3,1.46,1.71),
                       (dark,3,7,1.71,.82),(white,7,8,.82,.28)]:
         b.rod(m,(a,0,0),(c,0,0),r,t,12)
@@ -600,19 +690,274 @@ def transit():
         b.rod(ice,(-8.2,sign*7,1),(-8,sign*7,1),.39)
         b.rod(white,(-6,sign*7,1),(-8,sign*8,3),.51,.13)
     b.finish('Forktail')
+    promenade()
+
+
+def promenade():
+    """A waterside walk with breaks for coves and three ferry landings."""
+    b = Mesh()
+    for start,end in ((-432,-280),(-195,-24),(24,137),(239,394)):
+        pts = []
+        for x in range(start,end+1,6):
+            y = next((k for k in range(383,128,-2) if height(x,k)<0),231)
+            pts.append(y-5)
+        for _ in range(4):
+            pts = [(a+2*c+d)/4 for a,c,d in zip([pts[0]]+pts,pts,pts[1:]+[pts[-1]])]
+        for i,(y,yn) in enumerate(zip(pts,pts[1:])):
+            x = start+i*6
+            p,q = place(x,y,1.62),place(x+6,yn,1.62)
+            b.frame((p+q)*.5,(q-p).to_track_quat('X','Z').to_matrix())
+            l = (q-p).length
+            b.box(alloy,0,0,-.43,l+.43,5.4,.86)
+            b.box(white,0,-2.69,-.14,l+.43,.22,.28)
+            b.box(dark,0,-2.54,1.04,l+.15,.08,.09)
+            b.box(dark,0,-2.54,.5,.14,.14,1.11)
+            b.box(dark,0,0,-3,.84,3.2,5.8)
+            if not i%2:
+                b.box(alloy,0,2.4,1.75,.15,.15,3.5)
+                b.box(gold,0,2.4,3.5,.36,.36,.58)
+            if i==10:
+                b.box(white,0,6,-.2,19,21,.54)
+                b.box(dark,0,6,2,14,8,4)
+                b.box(copper,0,5,4,18,12,.38)
+                for j in range(-3,4):
+                    b.box(gold,2*j,1.98,2.2,1.4,.12,1.21)
+                b.box(alloy,0,-11,-.48,3,18,.64)
+                b.box(alloy,0,-21,-.51,23,3,.63)
+    b.finish('Lakeshore ferries')
+
+
+
+def append_model(name, suffix):
+    file = ASSETS/'models'/name/(name+'.blend')
+    if not file.is_file():
+        return None
+    key = name+'_'+suffix
+    with bpy.data.libraries.load(str(file), link=False) as (src,dst):
+        if key not in src.objects:
+            return None
+        dst.objects = [key]
+    ob = dst.objects[0]
+    ob.location = (0,0,0)
+    for img in bpy.data.images:
+        if img.filepath and name in img.filepath:
+            path = file.parent/'textures'/Path(img.filepath).name
+            if path.exists():
+                img.filepath = str(path)
+    # A little skylight transmitted through the crown keeps leaf cards legible.
+    for m in ob.data.materials:
+        if not m or not m.node_tree or m.get('estuary'):
+            continue
+        m['estuary'] = True
+        t = m.node_tree
+        for n in list(t.nodes):
+            if n.type == 'BSDF_PRINCIPLED':
+                color = n.inputs['Base Color']
+                if color.is_linked:
+                    t.links.new(color.links[0].from_socket,n.inputs['Emission Color'])
+                    n.inputs['Emission Strength'].default_value = .28
+        output = next((n for n in t.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output),None)
+        if output and output.inputs[0].is_linked:
+            src = output.inputs[0].links[0].from_socket
+            fog = t.nodes.new('ShaderNodeMapRange')
+            fog.inputs['From Max'].default_value = 3340
+            t.links.new(t.nodes.new('ShaderNodeLightPath').outputs['Ray Length'],fog.inputs[0])
+            scattered = t.nodes.new('ShaderNodeEmission')
+            tint = t.nodes.new('ShaderNodeMixRGB')
+            tint.inputs[1].default_value = (.19,.39,.63,1)
+            tint.inputs[2].default_value = (.96,.55,.22,1)
+            sunward = t.nodes.new('ShaderNodeVectorMath')
+            sunward.operation = 'DOT_PRODUCT'
+            t.links.new(t.nodes.new('ShaderNodeNewGeometry').outputs['Incoming'],sunward.inputs[0])
+            sunward.inputs[1].default_value = tuple(-SUN)
+            falloff = t.nodes.new('ShaderNodeMath')
+            falloff.operation = 'POWER'
+            falloff.inputs[1].default_value = 35
+            t.links.new(sunward.outputs[1],falloff.inputs[0])
+            t.links.new(falloff.outputs[0],tint.inputs[0])
+            t.links.new(tint.outputs[0],scattered.inputs[0])
+            mix = t.nodes.new('ShaderNodeMixShader')
+            t.links.new(fog.outputs[0],mix.inputs[0])
+            t.links.new(src,mix.inputs[1])
+            t.links.new(scattered.outputs[0],mix.inputs[2])
+            t.links.new(mix.outputs[0],output.inputs[0])
+            m.cycles.emission_sampling = 'NONE'
+    coll = bpy.data.collections.new(key)
+    coll.objects.link(ob)
+    return coll,ob.dimensions.z
+
+
+def copse(i, bark, greens):
+    b = Mesh()
+    coll = bpy.data.collections.new('Canopy %02d'%i)
+    b.rod(bark,(0,0,-.05),(0,0,.72),.032,.016,5)
+    slender = i%3==1
+    for k in range(14):
+        t = k/14
+        a = k*2.4
+        r = U(.085,.21)*(.57 if slender else 1)
+        w = U(.11,.22)*(.66 if slender else 1)
+        x,y,z = r*cos(a),r*sin(a),.41+t*.44
+        b.rod(bark,(0,0,z-.24),(x,y,z),.014,.009,4)
+        m = pick(greens[i%3:i%3+3])
+        rows = []
+        for h,s in [(-.97,.14),(-.45,.84),(.21,1),(.68,.75),(1,.12)]:
+            pts = []
+            for j in range(7):
+                angle = j*tau/7+h*.4
+                l = s*w*U(.7,1.28)
+                pts.append((x+cos(angle)*l,y+sin(angle)*l,z+h*.19*U(.83,1.25)))
+            rows.append(b.row(pts))
+            if len(rows)>1:
+                b.join(m,rows[-2],rows[-1])
+        b.face(m,rows[-1])
+    ob = b.finish(coll.name,coll)
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    return coll,1
+
+
+def scatter(coll, samples):
+    me = bpy.data.meshes.new('Sites')
+    me.from_pydata([p for p,_,_ in samples],[],[])
+    for name,index in [('growth',1),('turn',2)]:
+        attr = me.attributes.new(name,'FLOAT_VECTOR','POINT')
+        attr.data.foreach_set('vector',np.array([s[index] for s in samples],dtype='f').ravel())
+    ob = link(coll.name,me)
+    ng = bpy.data.node_groups.new('Grove | '+coll.name,'GeometryNodeTree')
+    for io in ['INPUT','OUTPUT']:
+        ng.interface.new_socket(name='Geometry',in_out=io,socket_type='NodeSocketGeometry')
+    src = ng.nodes.new('GeometryNodeCollectionInfo')
+    src.inputs['Collection'].default_value = coll
+    inst = ng.nodes.new('GeometryNodeInstanceOnPoints')
+    ng.links.new(ng.nodes.new('NodeGroupInput').outputs[0],inst.inputs['Points'])
+    ng.links.new(src.outputs[0],inst.inputs['Instance'])
+    for name,target in [('growth','Scale'),('turn','Rotation')]:
+        n = ng.nodes.new('GeometryNodeInputNamedAttribute')
+        n.data_type = 'FLOAT_VECTOR'
+        n.inputs['Name'].default_value = name
+        ng.links.new(n.outputs[0],inst.inputs[target])
+    ng.links.new(inst.outputs[0],ng.nodes.new('NodeGroupOutput').inputs[0])
+    ob.modifiers.new('Shared geometry','NODES').node_group = ng
+
+
+def forest():
+    bark = paint('Bark',(.09,.042,.016))
+    greens = [paint('Coppice',c,rough=.85) for c in [
+        (.047,.127,.025),(.113,.214,.027),(.043,.092,.009),
+        (.17,.26,.047),(.24,.31,.056)]]
+    simple = [copse(i,bark,greens) for i in range(7)]
+    trees = [append_model(name,'LOD1') or simple[i] for i,name in enumerate(
+        ('island_tree_01','tree_small_02','island_tree_02'))]
+    stones = [append_model('rock_moss_set_01','rock0'+str(i)) for i in [2,4,6]]
+    stones.append(append_model('boulder_01','LOD3'))
+    herbs = [append_model('grass_medium_01','large_a_LOD1'),
+             append_model('shrub_sorrel_01','c')]
+    pts = defaultdict(list)
+
+    def plant(model,x,y,size,sink=.04,tilt=.05):
+        if not model:
+            return
+        coll,h = model
+        scale = size/h
+        loc = place(x,y,height(x,y)-size*sink)
+        rot = (U(-tilt,tilt),-x/R+U(-tilt,tilt),U(0,tau))
+        pts[coll].append((loc,(scale,scale,scale*U(.87,1.23)),rot))
+
+    for x,y,h in [(-14,-410,12),(-24,-394,11),(-20,-387,13),(21,-405,10),
+                  (34,-382,12),(-48,-369,16),(46,-367,16)]:
+        plant(pick(trees),x,y,h)
+    for _ in range(270):
+        x,y = U(-211,214),U(-414,-221)
+        if height(x,y)>2 and abs(x)>.34*(432+y)+U(-9,33):
+            plant(pick(trees),x,y,U(5,16))
+    for _ in range(170):
+        x,y = U(-640,640),U(170,1150)
+        for k in range(75):
+            u,v = rng.gauss(x,34),rng.gauss(y,35)
+            if height(u,v)<.9 or any((u-a)**2+(v-b)**2<r*r*.64 for a,b,r in lots):
+                continue
+            plant(pick(trees) if v<427 and k%2 else pick(simple),u,v,U(5,18))
+    for _ in range(2800):
+        x,y = U(-540,540),U(180,420)
+        if .85<height(x,y)<13:
+            plant(pick(trees) if y<365 and chance()<.82 else pick(simple),x,y,U(4,12))
+    for _ in range(1800):
+        x,y = pick([-1,1])*U(285,526),U(-210,289)
+        if height(x,y)>1 and abs((.33*x+30+.00029*x*x)-y)>8:
+            plant(pick(simple),x,y,U(6,17))
+    for _ in range(2350):
+        x,y = U(-545,545),U(172,392)
+        if -.76<height(x,y)<2.1:
+            plant(pick(stones),x,y,U(.7,3.45),.24,.35)
+    for _ in range(118):
+        x,y = U(-42,32),U(-424,-409)
+        plant(pick(stones),x,y,U(.26,2.33),.29,.34)
+    for _ in range(430):
+        x,y = U(-46,45),U(-429,-348)
+        plant(pick(stones),x,y,U(.13,2.36),.24,.31)
+    for _ in range(9300):
+        x,y = U(-27,26),U(-430,-399)
+        if abs(x)<.88*(y+432):
+            plant(pick(herbs),x,y,U(.12,.48),.055,.24)
+    for _ in range(68):
+        x,y = U(-24,23),U(-423,-397)
+        for j in range(34):
+            plant(pick(herbs),rng.gauss(x,.85),rng.gauss(y,1.03),U(.27,.97),.07,.32)
+    # Thin turf gives way to broken outcrops along the lip of the bluff.
+    for x,y,d in [(-8,-413,2.7),(5,-405,3.4),(-19,-393,4.3),(31,-380,4)]:
+        for k in range(19):
+            plant(pick(stones),rng.gauss(x,2.3),rng.gauss(y,2),
+                  d*U(.19,1),.31,.48)
+    for k in range(124):
+        x,y = U(-36,38),U(-409,-365)
+        for j in range(40):
+            plant(pick(herbs),rng.gauss(x,1.2),rng.gauss(y,1.32),U(.28,.89),.05,.29)
+    # Use the detailed canopy throughout the waterfront, down to the ferry stops.
+    detailed_trees = [tree for tree in trees if tree not in simple]
+    for model,_ in simple:
+        if not detailed_trees:
+            break
+        far = []
+        for loc,scale,rot in pts[model]:
+            if loc.y<536:
+                coll,h = pick(detailed_trees)
+                pts[coll].append((loc,tuple(a/h for a in scale),rot))
+            else:
+                far.append((loc,scale,rot))
+        pts[model] = far
+    # Fractured treeline on the rising banks and lateral ridge.
+    for _ in range(435):
+        x0,y0 = U(-1450,1450),U(570,1710)
+        for k in range(74):
+            x,y = rng.gauss(x0,55),rng.gauss(y0,60)
+            if height(x,y)<46 or y>1780:
+                continue
+            plant(pick(simple),x,y,U(6,20),.09,.13)
+    for coll,samples in pts.items():
+        scatter(coll,samples)
+    print('Instances',sum(map(len,pts.values())),flush=True)
+    expanded = sum(len(group)*sum(len(o.data.polygons) for o in coll.objects)
+                   for coll,group in pts.items())
+    print('Including repeated geometry',expanded+sum(len(o.data.polygons)
+          for o in S.objects if o.type=='MESH'),flush=True)
+    source = {o.data for c in pts for o in c.objects}
+    source.update(o.data for o in S.objects if o.type=='MESH')
+    print('Unique polygons',sum(len(me.polygons) for me in source),flush=True)
 
 
 def set_view(scene, view):
-    scene.camera = scene.objects['Estuary %d'%view]
+    scene.camera = scene['estuary_camera_%d'%view]
 
 
 def cameras():
     for i,(eye,az,el,lens) in enumerate([
-        ((0,-432,height(0,-432)+4), 2,-3.5,27),
-        ((68,-171,4),-5,5,32),
-        ((-276,45,41),36,31,18)
+        ((1,-432,height(1,-432)+4.9), 1,-6.5,24),
+        ((17,-197,4),-3,7.65,29),
+        ((-64,23,18),28,32,17)
     ],1):
         cam = link('Estuary %d'%i,bpy.data.cameras.new('Lens'))
+        S['estuary_camera_%d'%i] = cam
         cam.data.clip_end = 40000
         cam.data.clip_start = .22
         cam.data.lens = lens
@@ -624,10 +969,11 @@ def cameras():
 
 def lighting():
     world = S.world = bpy.data.worlds.new('Skylight')
-    world.node_tree.nodes.get('Background').inputs[0].default_value = (.46,.67,.98,1)
+    world.node_tree.nodes.get('Background').inputs[0].default_value = (.35,.54,.85,1)
     for name,col,power,direction,size in [
         ('Mirror | low sun',(1,.61,.28),10.4,SUN,.016),
-        ('Sky return',(.51,.72,1),1.18,V((-.49,-.31,.86)),.75)]:
+        ('Mirror spill',(1,.48,.17),3.75,V((1,.23,.24)),.084),
+        ('Sky return',(.51,.72,1),.74,V((-.49,-.31,.86)),.75)]:
         lamp = link(name,bpy.data.lights.new(name,'SUN'))
         lamp.data.energy, lamp.data.color, lamp.data.angle = power,col,size
         lamp.rotation_euler = direction.to_track_quat('Z','Y').to_euler()
@@ -685,7 +1031,7 @@ def build(view=1, gpu=False):
     c.denoising_use_gpu = False
     c.denoiser = 'OPENIMAGEDENOISE'
     c.samples = 64
-    c.adaptive_min_samples = 3
+    c.adaptive_min_samples = 6
     c.adaptive_threshold = .086
     c.max_bounces = c.glossy_bounces = 1
     c.transmission_bounces = c.diffuse_bounces = c.volume_bounces = 0
@@ -696,8 +1042,10 @@ def build(view=1, gpu=False):
     palette()
     landscape()
     firmament()
+    rng.seed(337)
     city()
     transit()
+    forest()
     cameras()
     set_view(S,view)
     return S
@@ -722,6 +1070,9 @@ def main():
         start = time.perf_counter()
         bpy.ops.render.render(write_still=True,scene=scene.name)
         print('View %d %.2fs'%(i,time.perf_counter()-start),flush=True)
+        if sys.platform.startswith('linux'):
+            import resource
+            print('Peak RSS %.1f MiB'%(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024),flush=True)
 
 
 if __name__ == '__main__':

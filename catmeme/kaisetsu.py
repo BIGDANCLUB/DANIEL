@@ -480,26 +480,110 @@ def frame(b, t, rng):
 
 
 # ---------------- 音 ----------------
-def bgm_track(starts, total, bgms, target=-27.0):
-    """bgms＝[(何コマ目から, ファイル, 曲の何秒から, 足す dB)]。曲ごとに大きさをそろえ、変わり目は 0.4 秒でつなぐ。"""
-    full = np.zeros((int((total + 1) * R.SR), 2), np.float32)
+# 曲の雰囲気ごとのなかま。曲が終わりそうな時は、同じなかまの別の曲へ移る（1/1 ユーザー指定「BGMが終わりきる前に次のBGMに移行」「同じBGMで不自然にループさせない」）
+BGM_GROUPS = [
+    ("コミカルに追いかけっこ.mp3", "暴れん坊.mp3", "リコーダー脱力小人の行進.mp3", "野良猫は宇宙を目指した.mp3", "著作権フリー BGM ジャズ 「Purple」（ピアノ、アップテンポ）.mp3"),   # 元気・コミカル
+    ("なんでしょう？.mp3", "2_23_AM.mp3", "未来を創る君たちへ.mp3"),   # 落ち着いた
+    ("神の怒り.mp3",),        # ショック
+    ("手紙のさよなら.mp3",),   # 悲しい
+]
+BGM_LEAD = 3.0   # 曲の終わりの何秒前に次の曲へ移るか
+_BGM = {}
+
+
+def _bgm_load(f):
+    """曲を読む（2チャンネル）。終わりの無音をのぞいた長さもいっしょに返す"""
+    if f not in _BGM:
+        a = R.load_audio(os.path.join(D.HERE, "bgm", f))
+        a = a if a.ndim == 2 else np.stack([a, a], 1)
+        idx = np.nonzero(np.abs(a).max(1) > 10 ** (-45 / 20))[0]
+        _BGM[f] = (a, (idx[-1] / R.SR if len(idx) else 0.0), (idx[0] / R.SR if len(idx) else 0.0))
+    return _BGM[f]
+
+
+def bgm_plan(starts, total, bgms):
+    """曲の流し方を決める。[(始まり, 終わり, ファイル, 曲の何秒から, 足すdB, 前の曲から重ねて入るか)]
+    ・曲が終わる BGM_LEAD 秒前に、同じなかまの別の曲へ移る（同じ曲を頭からくり返さない）
+    ・同じ曲が続けて指定されていたら、頭にもどらず、そのまま続きを流す"""
+    palette = []
+    for _, f, _, _ in bgms:
+        if f and f not in palette:
+            palette.append(f)
+    group = {f: k for k, g_ in enumerate(BGM_GROUPS) for f in g_}
+    played, pos, plays = {}, {}, []
+
+    def room(f, cs):
+        return _bgm_load(f)[1] - cs - BGM_LEAD
+
+    def pick(cur, avoid, need):
+        c = [f for f in palette if f != cur and f not in avoid]
+        same = [f for f in c if group.get(f) == group.get(cur)]
+        calm = [f for f in c if group.get(f) in (0, 1)]   # なかまに残りがなければ、元気か落ち着いた曲から（ショック・悲しい曲は、うめ草にしない）
+        for cand in (same, calm, c):
+            if cand:
+                return min(cand, key=lambda f: (played.get(f, 0.0), palette.index(f)))
+        return None
+
     for k, (i, f, ss, g) in enumerate(bgms):
         t0 = starts[i]
         t1 = starts[bgms[k + 1][0]] if k + 1 < len(bgms) else total
-        if f is None:
+        if f is None or t1 - t0 < 0.05:
             continue
-        a = R.load_audio(os.path.join(D.HERE, "bgm", f))
-        a = a if a.ndim == 2 else np.stack([a, a], 1)
-        a = a[int(ss * R.SR):]
-        n = int((t1 - t0) * R.SR)
-        a = np.tile(a, (int(n / len(a)) + 1, 1))[:n].copy()
+        nxt = bgms[k + 1][1] if k + 1 < len(bgms) else None
+        t, cs, over = t0, ss, False
+        if plays and plays[-1][2] == f and abs(plays[-1][1] - t0) < 1e-6:   # 同じ曲が続く：頭にもどらず続きから
+            if t1 - t0 <= room(f, pos[f]):
+                p = plays[-1]
+                plays[-1] = (p[0], t1, p[2], p[3], p[4], p[5])
+                pos[f] += t1 - t0
+                played[f] = played.get(f, 0.0) + t1 - t0
+                continue
+            cs = pos[f]
+        used = []
+        while True:
+            need, rm = t1 - t, room(f, cs)
+            if need <= rm:
+                plays.append((t, t1, f, cs, g, over))
+                pos[f] = cs + need
+                played[f] = played.get(f, 0.0) + need
+                break
+            if rm >= 6.0:   # 終わりの手前まで流してから移る
+                plays.append((t, t + rm, f, cs, g, over))
+                played[f] = played.get(f, 0.0) + rm
+                t += rm
+            pos[f] = 0.0
+            used.append(f)
+            alt = pick(f, used + ([nxt] if nxt else []) + ([plays[-1][2]] if plays else []), t1 - t) or pick(f, used, t1 - t)
+            if alt is None:   # 代わりの曲がない時だけ、しかたなく頭から
+                plays.append((t, t1, f, 0.0, g, True))
+                break
+            f, over = alt, True
+            cs = pos.get(f, 0.0) if room(f, pos.get(f, 0.0)) >= min(t1 - t, 20.0) else 0.0
+    return plays
+
+
+def bgm_track(starts, total, bgms, target=-27.0):
+    """bgms＝[(何コマ目から, ファイル, 曲の何秒から, 足す dB)]。曲ごとに大きさをそろえる。台本の変わり目は 0.4 秒でつなぎ、
+    曲が終わりそうで自動で移る所は 1.2 秒かけて重ねてつなぐ（bgm_plan）。同じ曲を頭からくり返すことはしない。"""
+    full = np.zeros((int((total + 2) * R.SR), 2), np.float32)
+    plays = bgm_plan(starts, total, bgms)
+    for k, (t0, t1, f, ss, g, over) in enumerate(plays):
+        nxt_over = k + 1 < len(plays) and plays[k + 1][5]
+        lead = 1.2 if over else 0.0                    # 自動で移る時は、前の曲の終わりに 1.2 秒かぶせて入る
+        a, _, head = _bgm_load(f)
+        i0 = int(max(head if over else 0.0, ss - lead) * R.SR)   # 自動で移る時は、曲の頭の無音を飛ばす（谷を作らない）
+        n = int((t1 - t0 + lead) * R.SR)
+        a = a[i0:i0 + n].copy()
+        if len(a) < n:                                   # 念のため（足りない分は無音。くり返さない）
+            a = np.concatenate([a, np.zeros((n - len(a), 2), np.float32)])
         a *= 10 ** ((target + g - 20 * np.log10(np.sqrt((a ** 2).mean()) + 1e-9)) / 20)
-        fo = min(int((1.5 if k + 1 == len(bgms) else 0.4) * R.SR), n // 2)
-        a[:int(0.1 * R.SR)] *= np.linspace(0, 1, int(0.1 * R.SR))[:, None]
+        fi = int((1.0 if over else 0.1) * R.SR)
+        fo = min(int((1.5 if k + 1 == len(plays) else (1.2 if nxt_over else 0.4)) * R.SR), n // 2)
+        a[:fi] *= np.linspace(0, 1, fi)[:, None]
         a[-fo:] *= np.linspace(1, 0, fo)[:, None]
-        i0 = int(t0 * R.SR)
-        full[i0:i0 + n] += a
-    return full
+        j0 = max(0, int((t0 - lead) * R.SR))
+        full[j0:j0 + len(a)] += a[:len(full) - j0]
+    return full[:int((total + 1) * R.SR)]
 
 
 def _part(beats, starts, f0, f1, path, seed):

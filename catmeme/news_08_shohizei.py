@@ -172,7 +172,7 @@ def cuts():
         duo(HOME, hm(SULK, HUHC), 0, "2%なら笑い話、\n9%は笑えないな", [HUH], (), 2.2),
     ]
     # ---- 3. 牛丼の例（外食の店） ----
-    music(CHASE, 0.0, -1)
+    music(MAIN, 20.0)   # 1/1 同じ曲を頭からもう一度流さない（前は コミカルに追いかけっこ を2回続けていた）
     b += [
         duo(SHOP, gs(NORM, CALL), 0, "500円の牛丼\nください", [(0, "bell_ring", -4)], {"flash"}, 1.8, place="2027年4月・外食の店（例）", note=IMG, sprites=pops(BOWL, (960,), (620,), 280, 0.1)),
         duo(SHOP, gs(NORM, COOK), 1, "店内ですか？\nお持ち帰りですか？", [(0, "quiz_question_01", -10, 1.2)], (), 2.0),
@@ -199,7 +199,7 @@ def cuts():
         fact(SHOP, "2019年は 値段をそろえる店が多かった。\n今回は 差が大きく、むずかしいとされる", [(0.0, "kaan", -8)], 3.6),
     ]
     # ---- 3b. どうして1%になったのか（経緯） ----
-    music(WONDER)
+    music(WONDER, 60.0)   # 1/1 同じ曲でも、毎回ちがう所から
     b += [
         duo(HOME, hm(THINK, LYING), 0, "そもそも なんで\nこうなったんだ", [(0, "question_hatena_maou", -8)], {"flash"}, 2.0, place="お客さんの家", note=IMG),
         duo(HOME, hm(THINK, ALOHA), 1, "2026年2月の\n選挙だ", [(0, "button_13", -8)], (), 1.7),
@@ -242,7 +242,7 @@ def cuts():
         card("※減税のあとは値上げしにくくなる、\nという見方によるものです", [(0.0, "mokugyo_pokupoku", -8, 1.2)], 3.0),
     ]
     # ---- 5. 国の説明と対策 ----
-    music(WONDER)
+    music(WONDER, 120.0)
     b += [
         solo(DIET, (KUNI, SHOW), "物価が上がった分の\n負担を軽くする減税です", [(0, "pinpon_notice", -12, 1.4)], {"zoom"}, 2.6, place="国", note=IMG),
         duo(DIET, gk(GLARE, DESK), 0, "外食は\nどうなるんだ", [(0, "button_42", -8)], (), 1.7),

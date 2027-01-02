@@ -35,9 +35,9 @@
  "B01_makoto_office": [
   {
    "sec": 7.2,
-   "prompt": "Daytime office with even, constant indoor lighting, no sun rays and no lens flare. The confident section manager in the navy suit stands beside the red bar chart, his raised fist pumps slightly with energy, he smiles and nods. The seated staff seen from behind shift slightly and nod, their hair keeps its natural dark color.",
+   "prompt": "The manager in the navy suit looks over his staff with a proud smile, chest out, breathing deeply, blinking. The staff seen from behind look up at him, hair moving slightly. Soft sunlight.",
    "loop": true,
-   "seed": 211
+   "note": "2番と同じ動画を使う（日ざしの指示を入れると髪に色がにじんだため）"
   },
   {
    "sec": 7.2,
@@ -47,7 +47,8 @@
   {
    "sec": 7.2,
    "prompt": "The manager in the navy suit looks over his staff with a proud smile, chest out, breathing deeply, blinking. The staff seen from behind look up at him, hair moving slightly. Soft sunlight.",
-   "loop": true
+   "loop": true,
+   "note": "0番の動画を逆向きに再生する"
   }
  ],
  "B01b_farewell": [

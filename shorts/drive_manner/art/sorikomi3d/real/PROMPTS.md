@@ -45,3 +45,5 @@ Japanese man aged 38, 175 cm, once sporty, now gone to fat with a heavy waist, a
 Japanese man aged 48, 168 cm. Slim, lanky, bony frame and narrow drooping shoulders, thin arms and skinny legs in loose fabric but with a conspicuous isolated round potbelly straining the zipper. A weathered, lean oblong face with visibly hollow cheeks, very pronounced heavy under-eye bags and deep smile folds, blunt chin with a small soft fold beneath. Sun-tanned muted golden brown skin, a touch of grey in the buzz cut. Slightly yellowed natural teeth visible in his smirk and shout. Shaved with a blue-grey dotted shadow.
 ```
 
+
+**決定：B案（real/b.png）。ユーザー・2027-01-03「Bの無精ひげの男」**

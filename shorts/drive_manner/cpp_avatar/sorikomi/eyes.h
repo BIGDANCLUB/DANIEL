@@ -39,17 +39,22 @@ struct Eye {
         keys.push_back("lookDown");
         keys.push_back(s > 0 ? "blinkLeft" : "blinkRight");
     }
-    bool blink(const string& key) const { return key == keys.back(); }
+    bool blink(const string &key) const { return key == keys.back(); }
     double x(double t) const { return 9.3 + 25.1 * t; }
     V place(double t, double y, double lift) const { return surface(s * x(t), y) + Z * lift; }
     // A long, nearly straight top edge, tipped up at the temple. The
     // asymmetric squint follows the raised corner of the grin.
-    double edge(double t, bool top, const string& key) const {
+    double edge(double t, bool top, const string &key) const {
         double arch = sin(pi * t), d = pow(max(0., arch), .59);
         double h = 119.1 + 2.75 * t - .34 * s, gap = 5.35;
-        if (key == "pale") return 121.1 + (top ? -8.7 : 8.4) * d;
-        if (key == "laugh") return 121.5 - 3.6 * arch + (top ? 0 : .32*d);
-        if (key == "smug") {h -= .6 + 2.5*t + .55*s; gap = 4.2;}
+        if (key == "pale")
+            return 121.1 + (top ? -8.7 : 8.4) * d;
+        if (key == "laugh")
+            return 121.5 - 3.6 * arch + (top ? 0 : .32 * d);
+        if (key == "smug") {
+            h -= .6 + 2.5 * t + .55 * s;
+            gap = 4.2;
+        }
         if (key == "happy") {
             h -= .64 + .56 * s;
             gap = 4.83;
@@ -79,19 +84,19 @@ struct Eye {
             detail, 42, 14,
             [&](double t, double v) {
                 double end = smooth(0., .068, min(t, 1. - t));
-                double y =
-                    mix(edge(t, true, "surprised") - 2.12 * end, edge(t, false, "surprised") + 3.36 * end, v);
+                double y = mix(edge(t, true, "surprised") - 2.12 * end,
+                               edge(t, false, "surprised") + 3.36 * end, v);
                 V c = mix(rgb(0xfffbf7), rgb(0xf4d5c8), pow(abs(2 * t - 1), 4));
                 return Pt(place(.006 + .988 * t, y, .226), c);
             },
             s);
     }
     void iris(int mat) {
-        vector<string> gaze = {"lookLeft",  "lookRight", "lookUp", "lookDown",
-                               "surprised", "sad",       "angry",  "happy", "pale", "smug"};
+        vector<string> gaze = {"lookLeft", "lookRight", "lookUp", "lookDown", "surprised",
+                               "sad",      "angry",     "happy",  "pale",     "smug"};
         poseGrid(
             mat, 56, 11,
-            [&](double u, double v, const string& key) {
+            [&](double u, double v, const string &key) {
                 double r = .00041 + .99959 * v, a = tau * u, h = cos(a) * r, k = sin(a) * r;
                 double dx = key == "lookLeft" ? 5.79 : key == "lookRight" ? -5.79 : 0;
                 double dy = key == "lookDown" ? 2.39 : key == "lookUp" ? -2.41 : 0;
@@ -105,9 +110,11 @@ struct Eye {
                     y0 = 124.23;
                 if (key == "surprised")
                     y0 = 121.16;
-                if(key=="smug") y0 -= 2.1;
-                if(key=="pale") y0=121.1;
-                double f = key=="pale" ? .38 : key == "surprised" ? .67 : .96;
+                if (key == "smug")
+                    y0 -= 2.1;
+                if (key == "pale")
+                    y0 = 121.1;
+                double f = key == "pale" ? .38 : key == "surprised" ? .67 : .96;
                 V p = surface(s * (x0 + 4.13 * f * h), y0 + 4.53 * f * k) + Z * (.629 + .042 * (1 - r * r));
                 return Pt(p, white, .5 + .5 * s * h, .5 + .5 * k);
             },
@@ -117,7 +124,7 @@ struct Eye {
         for (bool top : {true, false}) {
             poseGrid(
                 complexion, 42, 12,
-                [&](double t, double v, const string& key) {
+                [&](double t, double v, const string &key) {
                     double y = mix(top ? 106.2 : 135.4, edge(t, top, key), v);
                     double lift = mix(.26, top ? 1.036 : .917, smooth(0., .22, v));
                     return faceUV(place(t, y, lift));
@@ -129,7 +136,7 @@ struct Eye {
         // At intermediate weights it stays clear of both visible lids.
         poseGrid(
             complexion, 42, 8,
-            [&](double t, double v, const string& key) {
+            [&](double t, double v, const string &key) {
                 double y = edge(t, true, key) + 14.3 * v * pow(sin(pi * t), .59);
                 return faceUV(place(t, y, blink(key) ? .834 : -4.1));
             },
@@ -137,14 +144,14 @@ struct Eye {
         // A narrow moving shadow under the upper line, behind the iris.
         poseGrid(
             detail, 44, 3,
-            [&](double t, double v, const string& key) {
+            [&](double t, double v, const string &key) {
                 double y = edge(t, true, key) + v * (.11 + 1.55 * pow(sin(pi * t), .62));
                 return Pt(place(t, y, .41), mix(rgb(0xa99da8), rgb(0xeee6e5), v));
             },
             s, keys);
         poseGrid(
             detail, 46, 5,
-            [&](double t, double v, const string& key) {
+            [&](double t, double v, const string &key) {
                 double w = .23 + 1.76 * pow(sin(.866 * pi * t), .61) + .52 * bell(t, .864, .146);
                 if (blink(key))
                     w *= .86;
@@ -155,7 +162,7 @@ struct Eye {
             s, keys);
         poseGrid(
             detail, 42, 2,
-            [&](double t, double v, const string& key) {
+            [&](double t, double v, const string &key) {
                 double w = .14 + .58 * sqrt(t) + .73 * smooth(.77, .96, t);
                 V c = mix(rgb(0xaa5d49), rgb(0x2c1920), .38 + .62 * smooth(0., .89, t));
                 double y = edge(t, false, key) + w * (v - .39);
@@ -164,7 +171,7 @@ struct Eye {
             s, keys);
         poseGrid(
             detail, 36, 2,
-            [&](double u, double v, const string& key) {
+            [&](double u, double v, const string &key) {
                 double t = .024 + .875 * u, f = sin(pi * u);
                 double y = edge(t, true, key) - 1.36 - 2.16 * sqrt(f) + .58 * (v - .5) * f;
                 return Pt(place(t, y, 1.11), mix(rgb(0xdda185), rgb(0x804235), .94 * f));
@@ -174,7 +181,7 @@ struct Eye {
         for (bool outer : {true, false})
             poseGrid(
                 detail, 22, 1,
-                [&](double u, double v, const string& key) {
+                [&](double u, double v, const string &key) {
                     double t = outer ? .705 + .294 * u : .027 + .264 * u;
                     double y = edge(t, false, key) + (outer ? 3.14 - 1.22 * u : 1.48 + 1.41 * u) +
                                .46 * (v - .5) * sin(pi * u);
@@ -186,7 +193,7 @@ struct Eye {
         // separate sad binding so closing the lids cannot wipe those away.
         poseGrid(
             detail, 30, 4,
-            [&](double u, double v, const string& key) {
+            [&](double u, double v, const string &key) {
                 double t = .36 + .606 * u;
                 double y = edge(t, false, "sad") - (.09 + 1.35 * (1 - v)) * pow(sin(pi * u), .61);
                 V c = mix(rgb(0x90b1ce), rgb(0xfffeff), smooth(.11, .67, v));
@@ -198,13 +205,16 @@ struct Eye {
 };
 
 void Eye::brow() {
-    auto arch = [&](double t, const string& key) {
+    auto arch = [&](double t, const string &key) {
         static const Curve line{{0, 112.82},   {.082, 112.65}, {.33, 108.04}, {.63, 99.83},
                                 {.755, 97.05}, {.824, 96.78},  {.94, 99.16},  {1, 102.89}};
-        double y = line(t) - .73 * s + 5.2*t - 2.2;
-        if(key=="smug") y-= 2.7 + 3.6*s;
-        if(key=="laugh") y-= 3.5 + 2.6*sin(pi*t);
-        if(key=="pale") y=96.5 + 6.5*t - 4.7*sin(pi*t);
+        double y = line(t) - .73 * s + 5.2 * t - 2.2;
+        if (key == "smug")
+            y -= 2.7 + 3.6 * s;
+        if (key == "laugh")
+            y -= 3.5 + 2.6 * sin(pi * t);
+        if (key == "pale")
+            y = 96.5 + 6.5 * t - 4.7 * sin(pi * t);
         if (key == "happy")
             y -= 1.81 + 4.27 * s * bell(t, .58, .45);
         if (key == "angry")
@@ -223,7 +233,7 @@ void Eye::brow() {
     };
     poseGrid(
         detail, 54, 7,
-        [&](double t, double v, const string& key) {
+        [&](double t, double v, const string &key) {
             double y = arch(t, key) + width(t) * (v - .5);
             V c = mix(rgb(0x20151c), rgb(0x211f26), .95 * smooth(.03, .27, v) * smooth(.99, .73, v));
             c += V{18, 15, 16} * bell(t, .715, .18) * bell(v, .28, .087);
@@ -233,7 +243,7 @@ void Eye::brow() {
     for (int i = 0; i < 10; i++) {
         poseGrid(
             detail, 9, 1,
-            [&](double t, double v, const string& key) {
+            [&](double t, double v, const string &key) {
                 double q = .014 + .035 * i + t * (.061 + .032 * rnd(i));
                 double y = arch(q, key) - width(q) * (.163 + .42 * t) + .81 * (v - .5) * (1 - .999 * t);
                 y -= t * (i < 3 ? 2.45 - .64 * i : .31);
@@ -245,7 +255,7 @@ void Eye::brow() {
     for (int i : {0, 1})
         poseGrid(
             detail, 24, 1,
-            [&](double t, double v, const string& key) {
+            [&](double t, double v, const string &key) {
                 double y = arch(.02, key) + 4.26 - t * (i ? 7.8 : 15.8);
                 double a = 3.74 - 1.64 * sin(t * pi) + 3.01 * sq(t);
                 if (i)

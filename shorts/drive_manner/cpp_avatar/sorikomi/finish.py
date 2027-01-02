@@ -28,4 +28,4 @@ with src.open('wb') as f:
     f.write(struct.pack('<4sIIII', b'glTF',2,size,len(s),kind))
     f.write(s)
     f.write(binary)
-src.replace('out/sorikomi_v1.vrm')
+src.replace('.tmp/preview.vrm')

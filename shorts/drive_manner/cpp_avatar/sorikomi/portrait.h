@@ -24,11 +24,12 @@ V complexionAt(double x, double y) {
     cast(.96 * smooth(1.4, .58, sq(x / 7.5) + sq((y - 144.9 + .095 * a) / 1.77)));
     double hollow = y - 151 + .84 * (a - 38);
     cast(.11 * bell(a, 41, 10.2) * smooth(-4, 1, hollow) * smooth(22, 2, hollow));
-    cast(.42*cheekPlane(a, y));
-    cast(.73*smooth(1.12,.84,sq(x/9.)+sq((y-141)/5.6)));
-    double under=y+.0097*x*x;
-    cast(.72*smooth(203,204,under));
-    cast(.85*smooth(1.0,.63,sq(x/11.8)+sq((y-173.1+.015*x*x)/2.1)));
+    cast(.42 * cheekPlane(a, y));
+    cast(.73 * smooth(1.12, .84, sq(x / 9.) + sq((y - 141) / 5.6)));
+    // Shade beneath the chin in the same UVs as the cheek to avoid a second contour.
+    double under = y + .015 * x * x;
+    cast(.63 * smooth(201, 204, under) * smooth(52, 33, a) * smooth(169, 193, y));
+    cast(.85 * smooth(1.0, .63, sq(x / 11.8) + sq((y - 173.1 + .015 * x * x) / 2.1)));
 
     V c = mix(beige, shade, shadow);
     c = mix(c, rgb(0xff704f), .21 * bell(x, 0, 8.4) * bell(y, 141, 3.85));
@@ -40,14 +41,6 @@ V complexionAt(double x, double y) {
     return c;
 }
 void portrait() {
-    part("05 / Jaw and ear accents");
-    for(int s:{-1,1}){
-        wire([&](double t){
-            double x=t*44,y=203.6-.0097*x*x;
-            x=min(x,head.w(y)-.15);
-            return v2::surface(s*x,y)+Z*.52;
-        },rgb(0x855341),.41,64,.8,Y);
-    }
     Bitmap skinMap(1024, 1024);
     for (int j = 0; j < skinMap.h; j++)
         for (int i = 0; i < skinMap.w; i++)
@@ -68,15 +61,16 @@ void portrait() {
                     pt.c = mix(side, shade, smooth(171, 195, p.y));
                 }
                 // Use the same palette for the helix and lobe, keeping the fine outlines.
-                if(id==3 && mat==ink) pt.c=rgb(0x341e22);
+                if (id == 3 && mat == ink)
+                    pt.c = rgb(0x341e22);
                 if (mat == skin && id == 3 && pt.c.x > 170 && pt.c.y < 231)
-                    pt.c = mix(shade, beige, smooth(96, 201, pt.c.y) +
-                                                 .23 * bell(p.y, 164, 6) * smooth(200, 112, pt.c.y));
+                    pt.c =
+                        mix(shade, beige,
+                            smooth(96, 201, pt.c.y) + .23 * bell(p.y, 164, 6) * smooth(200, 112, pt.c.y));
                 if (mat == skin && id == 8) {
                     double edge = 225 - .54 * abs(p.x) - .36 * (54 - p.z);
                     pt.c = mix(beige, shade, smooth(edge + 6, edge - 6, p.y));
                 }
-                
             }
     }
 }

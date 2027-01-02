@@ -74,7 +74,7 @@ export async function createSet({ actors = true, sun } = {}) {
     }
     rigR.travel(roll); rigB.travel(sroll); LR.set({ brake, signal: 'off', hazards: L === 'lot', phase: g }); LB.set({ brake: brake || n === 7, signal: 'off', hazards: false, phase: g })
     for (const o of scars) o.visible = L === 'lot' || later && o.parent === B || n === 7 || n === 6 && t > .2; if (/^rec/.test(nm)) for (const o of scars) o.visible = false; for (const o of rentTags) o.visible = !later; screen(later ? 'later' : nm === 'phone2' ? 'shop' : '110'); phone.visible = L !== 'road'
-    fleet.sync?.(s.camera); root.updateMatrixWorld(true); cast?.pose({ ...s, place: L }); root.updateMatrixWorld(true); return s
+    root.updateMatrixWorld(true); cast?.pose({ ...s, place: L }); root.updateMatrixWorld(true); return s
   }
   return { root, rent, black, patrol, fleet, camF, camB, phone, docs, cast, pose, sign }
 }

@@ -4,7 +4,7 @@ const fs = require('node:fs'),
 const { chromium } = require('playwright')
 process.chdir(__dirname)
 const tmp = fs.mkdtempSync(path.resolve('.browser-'))
-fs.mkdirSync(tmp, { recursive: true })
+
 for (const key of ['HOME', 'TMPDIR', 'TMP', 'TEMP', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME'])
   process.env[key] = tmp
 const root = path.resolve('..'),
@@ -37,7 +37,8 @@ const root = path.resolve('..'),
       'warnings',
     )
     if (issues.numErrors || issues.numWarnings) console.log(issues.messages.slice(0, 3))
-    if (issues.numErrors || bytes.length > 25000000) throw Error(file)
+    const limits = { 'yard.glb': 22000000, 'truck.glb': 14000000, 'truck_far.glb': 3000000 }
+    if (issues.numErrors || bytes.length > limits[file]) throw Error(file)
   }
   const browser = await chromium.launch({
     args: [
@@ -75,8 +76,9 @@ const root = path.resolve('..'),
     const selection = process.argv.slice(2)
     const album = path.resolve('out/review')
     fs.mkdirSync(album, { recursive: true })
-    if (selection.filter((k) => k !== 'test').length > 6) throw Error('Choose up to six views')
-    for (const file of fs.readdirSync(album)) if(file.endsWith('.jpg')) fs.unlinkSync(path.join(album,file))
+    if (selection.length > 6) throw Error('Choose up to six views')
+    for (const file of fs.readdirSync(album))
+      if (file.endsWith('.jpg')) fs.unlinkSync(path.join(album, file))
     await page.exposeFunction('save', (name, data) =>
       fs.writeFileSync('out/review/' + name + '.jpg', Buffer.from(data.split(',')[1], 'base64')),
     )
@@ -87,7 +89,9 @@ const root = path.resolve('..'),
   } finally {
     await browser.close()
   }
-})().catch((e) => {
-  console.error(e)
-  process.exitCode = 1
-}).finally(()=>fs.rmSync(tmp,{recursive:true,force:true}))
+})()
+  .catch((e) => {
+    console.error(e)
+    process.exitCode = 1
+  })
+  .finally(() => fs.rmSync(tmp, { recursive: true, force: true }))

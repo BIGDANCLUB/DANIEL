@@ -71,9 +71,9 @@ def scene(name):
     print(count, "triangles", flush=True)
     if name == "props":
         for obj in S.pivots:
-            occlusion({k:b for k,b in groups.items() if k[0]==obj},32)
+            occlusion({k: b for k, b in groups.items() if k[0] == obj}, 32)
     else:
-        occlusion(groups,16 if name=="yard" else 24)
+        occlusion(groups, 16 if name == "yard" else 24)
     palette = {k: bpy.data.materials.new(k) for k in S.materials}
     objects = {}
     for o in ["World", *S.pivots]:
@@ -205,7 +205,8 @@ def package(path):
     for name, transforms in repeats.items():
         base = next(n for n in doc["nodes"] if n["name"] == name)
         for i, (x, y, z, angle) in enumerate(transforms):
-            doc["scenes"][0]["nodes"].append(len(doc["nodes"]))
+            owner = next(n for n in doc["nodes"] if n["name"] == S.parents[name])
+            owner["children"].append(len(doc["nodes"]))
             doc["nodes"].append(
                 dict(
                     name=name + "_" + str(i + 2),
@@ -215,7 +216,8 @@ def package(path):
                 )
             )
     for item in doc["nodes"]:
-        if item["name"] in extras: item["extras"]=extras[item["name"]]
+        if item["name"] in extras:
+            item["extras"] = extras[item["name"]]
     doc.update(accessors=acc, bufferViews=views, buffers=[{"byteLength": len(buf)}])
     j = json.dumps(doc, separators=(",", ":")).encode()
     j += b" " * (-len(j) % 4)
@@ -232,7 +234,8 @@ def package(path):
 
 
 keys, repeats, extras = {}, {}, {}
-limits = dict(yard=22000000,truck=14000000,truck_far=3000000,props=5000000)
+limits = dict(yard=22000000, truck=14000000, truck_far=3000000, props=5000000)
+
 
 def start():
     S.reset()
@@ -241,11 +244,9 @@ def start():
     extras.clear()
     basics()
 
+
 def instances(name, positions, make):
     x, y, z, a = positions[0]
     with node(name, (x, y, z), ry(a)):
         make()
     repeats[name] = [(u, v, w, b - a) for u, v, w, b in positions[1:]]
-
-
-

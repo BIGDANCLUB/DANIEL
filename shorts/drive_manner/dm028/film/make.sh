@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# ./make.sh preview|final  声・台本・絵が変わったら、コマは全部かき直す
+set -euo pipefail; cd "$(dirname "$0")"; m=${1:-preview}; export OPENBLAS_NUM_THREADS=1 JOBS=${JOBS:-2}
+python3 edit.py; python3 mix.py; python3 art.py; mkdir -p .work/$m
+key=$(cat film.mjs render.cjs shots.json timing.json .work/mouth.json ../../safe.{mjs,json} $([[ $m == final ]] || echo captions.json .work/art/*.png) ../../rental3d/{stage,views,cameras,cast,man}.mjs ../../cars_v2/*.mjs ../../cars_v2/out/{sedan,kei_mint}_v2.glb ../../cpp_avatar/sorikomi/*.mjs ../../cpp_avatar/sorikomi/out/*.vrm ../../cpp_avatar/out/minase_v8.vrm | sha256sum | cut -c1-24)
+[[ "$(cat .work/$m/key 2>/dev/null || true)" == "$key" ]] || { rm -f .work/$m/*.jpg .work/$m/*.json; echo "$key" > .work/$m/key; }
+node render.cjs $m > .work/$m.log 2>&1 || { tail -5 .work/$m.log; exit 1; }
+python3 finish.py $m

@@ -1,0 +1,372 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 1.66,
+  "art": "talk1_1",
+  "caption": "レンタカーのくせに",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "1",
+  "start": 1.66,
+  "end": 2.72,
+  "art": "talk1_2",
+  "caption": "おせぇんだよ！",
+  "highlight": "おせぇんだよ！",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "2",
+  "start": 2.78,
+  "end": 4.02,
+  "art": "talk2",
+  "caption": "えっ、近い…",
+  "highlight": "近い…",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "3",
+  "start": 4.08,
+  "end": 6.54,
+  "art": "talk3_1",
+  "caption": "ぶつけたら、大変だぞ？",
+  "highlight": "大変だぞ？",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "3",
+  "start": 6.605,
+  "end": 7.68,
+  "art": "talk3_2",
+  "caption": "どけよ！",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "4",
+  "start": 7.74,
+  "end": 10.0,
+  "art": "talk4",
+  "caption": "制限速度、守ってるのに…",
+  "highlight": "制限速度",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "5",
+  "start": 11.12,
+  "end": 11.8182,
+  "art": "talk5_1",
+  "caption": "ほら",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "5",
+  "start": 11.8182,
+  "end": 13.71,
+  "art": "talk5_2",
+  "caption": "ビビってんのか！",
+  "highlight": "ビビってんのか！",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "6",
+  "start": 13.77,
+  "end": 14.82,
+  "art": "talk6",
+  "caption": "きゃーっ！",
+  "highlight": "きゃーっ！",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "7",
+  "start": 14.88,
+  "end": 15.89,
+  "art": "talk7",
+  "caption": "あっ、やべっ！",
+  "highlight": "やべっ！",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "8",
+  "start": 15.95,
+  "end": 18.2,
+  "art": "talk8",
+  "caption": "そっちが、ぶつけたんだろ！",
+  "highlight": "そっちが",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "9",
+  "start": 18.26,
+  "end": 20.425,
+  "art": "talk9_1",
+  "caption": "レンタカーの修理代",
+  "highlight": "修理代",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "9",
+  "start": 20.425,
+  "end": 21.61,
+  "art": "talk9_2",
+  "caption": "高ぇぞ！",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "10",
+  "start": 21.67,
+  "end": 22.39,
+  "art": "talk10_1",
+  "caption": "事故です。",
+  "highlight": "",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "10",
+  "start": 22.39,
+  "end": 23.7,
+  "art": "talk10_2",
+  "caption": "警察、お願いします。",
+  "highlight": "警察",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "11",
+  "start": 23.76,
+  "end": 25.2,
+  "art": "talk11",
+  "caption": "げっ、警察！？",
+  "highlight": "警察！？",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "12",
+  "start": 25.26,
+  "end": 25.895,
+  "art": "talk12_1",
+  "caption": "ドラレコ",
+  "highlight": "",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "12",
+  "start": 25.895,
+  "end": 27.75,
+  "art": "talk12_2",
+  "caption": "前も後ろも付いてます。",
+  "highlight": "前も後ろも",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "14",
+  "start": 30.02,
+  "end": 32.15,
+  "art": "talk14",
+  "caption": "あおり運転の、疑いがあります。",
+  "highlight": "あおり運転",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "15",
+  "start": 32.21,
+  "end": 34.01,
+  "art": "talk15",
+  "caption": "免許取り消しの、対象です。",
+  "highlight": "免許取り消し",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "16",
+  "start": 34.07,
+  "end": 35.03,
+  "art": "talk16_1",
+  "caption": "補償プランで",
+  "highlight": "",
+  "row": 0,
+  "who": "ten"
+ },
+ {
+  "n": "16",
+  "start": 35.03,
+  "end": 36.32,
+  "art": "talk16_2",
+  "caption": "ご負担は0円です。",
+  "highlight": "0円",
+  "row": 0,
+  "who": "ten"
+ },
+ {
+  "n": "17",
+  "start": 36.38,
+  "end": 37.6,
+  "art": "talk17",
+  "caption": "えっ、0円！？",
+  "highlight": "0円！？",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "18",
+  "start": 37.66,
+  "end": 39.84,
+  "art": "talk18",
+  "caption": "じゃあ、俺も0円だよな！？",
+  "highlight": "俺も0円",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "19",
+  "start": 39.9,
+  "end": 40.97,
+  "art": "talk19_1",
+  "caption": "修理代は",
+  "highlight": "",
+  "row": 0,
+  "who": "ten"
+ },
+ {
+  "n": "19",
+  "start": 40.97,
+  "end": 42.49,
+  "art": "talk19_2",
+  "caption": "あなたに請求します。",
+  "highlight": "あなたに請求",
+  "row": 0,
+  "who": "ten"
+ },
+ {
+  "n": "20",
+  "start": 42.55,
+  "end": 44.58,
+  "art": "talk20",
+  "caption": "貸せなかった間の、損害もです。",
+  "highlight": "損害",
+  "row": 0,
+  "who": "ten"
+ },
+ {
+  "n": "21",
+  "start": 44.64,
+  "end": 47.1,
+  "art": "talk21_1",
+  "caption": "俺、任意保険…",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "21",
+  "start": 47.26,
+  "end": 48.69,
+  "art": "talk21_2",
+  "caption": "入ってねぇ…",
+  "highlight": "入ってねぇ…",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "22",
+  "start": 50.26,
+  "end": 52.63,
+  "art": "talk22",
+  "caption": "ぶつけたら、大変ですね…",
+  "highlight": "大変ですね…",
+  "row": 0,
+  "who": "minase"
+ },
+ {
+  "n": "23",
+  "start": 52.69,
+  "end": 54.94,
+  "art": "talk23",
+  "caption": "大変なの、俺じゃねぇかぁ〜！",
+  "highlight": "俺じゃねぇかぁ〜！",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "7",
+  "start": 15.89,
+  "end": 16.95,
+  "art": "note7",
+  "caption": "けが人なし",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "16",
+  "start": 34.02,
+  "end": 36.29,
+  "art": "note16",
+  "caption": "後日",
+  "highlight": "",
+  "row": 0,
+  "who": "ten"
+ },
+ {
+  "n": "14",
+  "start": 27.74,
+  "end": 28.62141,
+  "art": "noteRecR",
+  "caption": "後ろのドラレコ",
+  "highlight": "",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "14",
+  "start": 28.62141,
+  "end": 29.50282,
+  "art": "noteRecF",
+  "caption": "前のドラレコ",
+  "highlight": "",
+  "row": 0,
+  "who": "police"
+ },
+ {
+  "n": "23",
+  "start": 54.48421,
+  "end": 55.18421,
+  "art": "noteCard",
+  "caption": "レンタカーの女性 負担0円",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "23",
+  "start": 55.18421,
+  "end": 56.36667,
+  "art": "result",
+  "caption": "あおった男 全部、自腹",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ }
+]

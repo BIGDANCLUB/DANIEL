@@ -1,0 +1,266 @@
+[
+ {
+  "n": "1",
+  "who": "otoko",
+  "file": "lines/01_otoko.wav",
+  "text": "レンタカーのくせに、おせぇんだよ！",
+  "start": 0.05,
+  "end": 2.69,
+  "trim10ms": [
+   0,
+   264
+  ]
+ },
+ {
+  "n": "2",
+  "who": "minase",
+  "file": "lines/02_minase.wav",
+  "text": "えっ、近い…",
+  "start": 2.78,
+  "end": 3.99,
+  "trim10ms": [
+   0,
+   121
+  ]
+ },
+ {
+  "n": "3",
+  "who": "otoko",
+  "file": "lines/03_otoko.wav",
+  "text": "ぶつけたら、大変だぞ？どけよ！",
+  "start": 4.08,
+  "end": 7.65,
+  "trim10ms": [
+   0,
+   357
+  ]
+ },
+ {
+  "n": "4",
+  "who": "minase",
+  "file": "lines/04_minase.wav",
+  "text": "制限速度、守ってるのに…",
+  "start": 7.74,
+  "end": 9.97,
+  "trim10ms": [
+   0,
+   223
+  ]
+ },
+ {
+  "n": "5",
+  "who": "otoko",
+  "file": "lines/05_otoko.wav",
+  "text": "ほら、ビビってんのか！",
+  "start": 11.12,
+  "end": 13.68,
+  "trim10ms": [
+   0,
+   256
+  ]
+ },
+ {
+  "n": "6",
+  "who": "minase",
+  "file": "lines/06_minase.wav",
+  "text": "きゃーっ！",
+  "start": 13.77,
+  "end": 14.79,
+  "trim10ms": [
+   0,
+   102
+  ]
+ },
+ {
+  "n": "7",
+  "who": "otoko",
+  "file": "lines/07_otoko.wav",
+  "text": "あっ、やべっ！",
+  "start": 14.88,
+  "end": 15.86,
+  "trim10ms": [
+   0,
+   98
+  ]
+ },
+ {
+  "n": "8",
+  "who": "otoko",
+  "file": "lines/08_otoko.wav",
+  "text": "そっちが、ぶつけたんだろ！",
+  "start": 15.95,
+  "end": 18.17,
+  "trim10ms": [
+   0,
+   222
+  ]
+ },
+ {
+  "n": "9",
+  "who": "otoko",
+  "file": "lines/09_otoko.wav",
+  "text": "レンタカーの修理代、高ぇぞ！",
+  "start": 18.26,
+  "end": 21.58,
+  "trim10ms": [
+   0,
+   332
+  ]
+ },
+ {
+  "n": "10",
+  "who": "minase",
+  "file": "lines/10_minase.wav",
+  "text": "事故です。警察、お願いします。",
+  "start": 21.67,
+  "end": 23.67,
+  "trim10ms": [
+   0,
+   200
+  ]
+ },
+ {
+  "n": "11",
+  "who": "otoko",
+  "file": "lines/11_otoko.wav",
+  "text": "げっ、警察！？",
+  "start": 23.76,
+  "end": 25.17,
+  "trim10ms": [
+   0,
+   141
+  ]
+ },
+ {
+  "n": "12",
+  "who": "minase",
+  "file": "lines/12_minase.wav",
+  "text": "ドラレコ、前も後ろも付いてます。",
+  "start": 25.26,
+  "end": 27.72,
+  "trim10ms": [
+   0,
+   246
+  ]
+ },
+ {
+  "n": "14",
+  "who": "police",
+  "file": "lines/14_police.wav",
+  "text": "あおり運転の、疑いがあります。",
+  "start": 30.02,
+  "end": 32.12,
+  "trim10ms": [
+   0,
+   210
+  ]
+ },
+ {
+  "n": "15",
+  "who": "police",
+  "file": "lines/15_police.wav",
+  "text": "免許取り消しの、対象です。",
+  "start": 32.21,
+  "end": 33.98,
+  "trim10ms": [
+   0,
+   177
+  ]
+ },
+ {
+  "n": "16",
+  "who": "ten",
+  "file": "lines/16_ten.wav",
+  "text": "補償プランで、ご負担は0円です。",
+  "start": 34.07,
+  "end": 36.29,
+  "trim10ms": [
+   0,
+   222
+  ]
+ },
+ {
+  "n": "17",
+  "who": "minase",
+  "file": "lines/17_minase.wav",
+  "text": "えっ、0円！？",
+  "start": 36.38,
+  "end": 37.57,
+  "trim10ms": [
+   0,
+   119
+  ]
+ },
+ {
+  "n": "18",
+  "who": "otoko",
+  "file": "lines/18_otoko.wav",
+  "text": "じゃあ、俺も0円だよな！？",
+  "start": 37.66,
+  "end": 39.81,
+  "trim10ms": [
+   0,
+   215
+  ]
+ },
+ {
+  "n": "19",
+  "who": "ten",
+  "file": "lines/19_ten.wav",
+  "text": "修理代は、あなたに請求します。",
+  "start": 39.9,
+  "end": 42.46,
+  "trim10ms": [
+   0,
+   256
+  ]
+ },
+ {
+  "n": "20",
+  "who": "ten",
+  "file": "lines/20_ten.wav",
+  "text": "貸せなかった間の、損害もです。",
+  "start": 42.55,
+  "end": 44.55,
+  "trim10ms": [
+   0,
+   200
+  ]
+ },
+ {
+  "n": "21",
+  "who": "otoko",
+  "file": "lines/21_otoko.wav",
+  "text": "俺、任意保険…入ってねぇ…",
+  "start": 44.64,
+  "end": 48.66,
+  "trim10ms": [
+   0,
+   402
+  ]
+ },
+ {
+  "n": "22",
+  "who": "minase",
+  "file": "lines/22_minase.wav",
+  "text": "ぶつけたら、大変ですね…",
+  "start": 50.26,
+  "end": 52.6,
+  "trim10ms": [
+   0,
+   234
+  ]
+ },
+ {
+  "n": "23",
+  "who": "otoko",
+  "file": "lines/23_otoko.wav",
+  "text": "大変なの、俺じゃねぇかぁ〜！",
+  "start": 52.69,
+  "end": 54.91,
+  "trim10ms": [
+   0,
+   222
+  ]
+ }
+]

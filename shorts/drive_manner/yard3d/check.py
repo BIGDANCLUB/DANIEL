@@ -35,6 +35,38 @@ class Model:
                     p = p * [-1, 1, -1]
             yield p + n.get("translation", [0, 0, 0])
 
+    def check_yard(self):
+        bays = self.nodes["TruckBays"]
+        layout = bays["extras"]
+        width, length, line = (layout[k] for k in ("width", "length", "line"))
+        assert (width, length, line) == (3.5, 13.5, 0.15)
+        assert layout["departureHours"][3:6] == [16, 18, 20]
+        # Compare both edges of every stripe in the exported mesh to the parking grid.
+        mesh = self.d["meshes"][bays["mesh"]]
+        stripes = next(
+            points
+            for prim, points in zip(mesh["primitives"], self.points(bays))
+            if self.d["materials"][prim["material"]]["name"] == "Marking"
+        )
+        for height, axis, step, count in [(0.006, 0, width, 10), (0.005, 2, length, 4)]:
+            pts = stripes[np.isclose(stripes[:, 1], height)]
+            centers = (np.arange(count) - (count - 1) / 2) * step
+            edges = (centers[:, None] + np.array([-line, line]) / 2).ravel()
+            assert np.allclose(np.unique(pts[:, axis]), edges)
+            for edge in edges:
+                span = pts[np.isclose(pts[:, axis], edge), 2 - axis]
+                assert span.min() <= -15.75 and span.max() >= 15.75
+        print("TruckBays: 9 lanes x 3 bays, clear dimensions", width - line, length - line)
+        for hour, x in [(16, -3.5), (18, 0), (20, 3.5)]:
+            post = self.nodes[f"TimeSign{hour}"]
+            assert np.allclose(post["translation"], [x + width / 2, 0, -20.73])
+            paint = np.concatenate(list(self.points(self.nodes[f"Departure{hour}"])))
+            assert np.all(abs(paint[:, 0] - x) < (width - line) / 2)
+            for patch, z in [(paint[paint[:, 2] < -20.25], -22.9), (paint[paint[:, 2] > -6.75], -4.63)]:
+                assert len(patch) == 4 and np.isclose(patch[:, 2].mean(), z)
+        assert np.allclose(self.nodes["InfoDesk"]["translation"], [300, 0, 0])
+        assert "SignLarge" in self.nodes
+
     def check_truck(self):
         assert len([n for n in self.nodes if n.startswith("Wheel")]) == 8
         pts = np.concatenate([p for n in self.nodes.values() if "mesh" in n for p in self.points(n)])
@@ -58,9 +90,7 @@ class Model:
             direction = [0, 0, -1]
         else:
             s = 1 if name == "CurtainL" else -1
-            starts = np.stack(
-                [u * 0 + s * 1.3, y, 4.391 + (u + 1) * 0.5 * (1.262 - 0.138 * (y - 1.99))], 2
-            )
+            starts = np.stack([u * 0 + s * 1.3, y, 4.391 + (u + 1) * 0.5 * (1.262 - 0.138 * (y - 1.99))], 2)
             direction = [-s, 0, 0]
         origins = np.ascontiguousarray(starts.reshape(-1, 3), dtype="f")
         dirs = np.tile(np.float32(direction), (len(origins), 1))
@@ -89,7 +119,7 @@ def check():
     yard = Model("yard")
     for n in ["HourHand", "MinuteHand"]:
         assert yard.d["nodes"].index(yard.nodes[n]) in yard.nodes["Clock"]["children"]
-    assert {"SignLarge", "InfoDesk", "Departure18"} <= yard.nodes.keys()
+    yard.check_yard()
     props = Model("props")
     for name in ["Coffee", "EmptyCones", "Phone", "Blanket"]:
         p = np.concatenate(list(props.points(props.nodes[name])))

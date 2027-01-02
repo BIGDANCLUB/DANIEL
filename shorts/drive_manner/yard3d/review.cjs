@@ -77,15 +77,20 @@ const root = path.resolve('..'),
     const album = path.resolve('out/review')
     fs.mkdirSync(album, { recursive: true })
     if (selection.length > 6) throw Error('Choose up to six views')
-    for (const file of fs.readdirSync(album))
-      if (file.endsWith('.jpg')) fs.unlinkSync(path.join(album, file))
-    await page.exposeFunction('save', (name, data) =>
-      fs.writeFileSync('out/review/' + name + '.jpg', Buffer.from(data.split(',')[1], 'base64')),
-    )
+    // Keep the last complete set if a validation or rendering step fails.
+    const frames = new Map()
+    await page.exposeFunction('save', (name, data) => {
+      if (!/^[a-z]+$/.test(name) || frames.size >= 6) throw Error('Invalid view ' + name)
+      frames.set(name, Buffer.from(data.split(',')[1], 'base64'))
+    })
     await page.evaluate(
       async (selection) => (await import('/yard3d/views.mjs')).review(selection),
       selection,
     )
+    if (frames.size !== (selection.length || 6)) throw Error('Incomplete review')
+    for (const file of fs.readdirSync(album))
+      if (file.endsWith('.jpg')) fs.unlinkSync(path.join(album, file))
+    for (const [name, bytes] of frames) fs.writeFileSync(path.join(album, name + '.jpg'), bytes)
   } finally {
     await browser.close()
   }

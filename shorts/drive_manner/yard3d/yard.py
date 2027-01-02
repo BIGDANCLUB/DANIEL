@@ -12,6 +12,11 @@ white = "fffdf1"
 red = "c7442e"
 dark = "213943"
 
+BAY = 13.5
+END = BAY * 1.5
+EXT = END - 16  # Move both aisles and their scenery out with the new end lines.
+TIMES = [13, 14, 15, 16, 18, 20, 21, 22, 23]  # -X to +X
+
 
 def lettering(name, text, bg, fg=white, w=1024, h=192):
     im = Image.new("RGB", (w, h), "#" + bg)
@@ -27,9 +32,9 @@ def lettering(name, text, bg, fg=white, w=1024, h=192):
 
 
 def sign_art():
-    im = Image.new("RGB", (1280, 1152), "#" + blue)
+    im = Image.new("RGB", (1280, 1280), "#" + blue)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((23, 23, 1256, 1128), 69, outline="white", width=22)
+    d.rounded_rectangle((23, 23, 1256, 1256), 69, outline="white", width=22)
     d.rounded_rectangle((207, 154, 818, 503), 14, fill="white")
     d.polygon([(856, 246), (973, 246), (1076, 390), (1076, 565), (856, 565)], "white")
     d.polygon([(891, 279), (957, 279), (1030, 386), (891, 386)], "#" + blue)
@@ -38,6 +43,9 @@ def sign_art():
         d.ellipse((x - 89, 482, x + 89, 660), "#" + blue)
         d.ellipse((x - 68, 504, x + 68, 640), "white")
     d.text((640, 845), "大型車専用", "white", font(222, "Black"), anchor="mm")
+    d.rounded_rectangle((56, 1015, 1224, 1221), 29, fill="white")
+    for y, line in [(1058, "出発時間ごとに、"), (1150, "前から詰めて停めてください")]:
+        d.text((640, y), line, "#" + blue, font(79, "Black"), anchor="mm")
     ink("TruckOnly", im, rough=0.38)
     im = Image.new("RGB", (1024, 1024), "#fffbe8")
     d = ImageDraw.Draw(im)
@@ -69,14 +77,14 @@ def paving():
     # A patch of pavement repeats every three bays. Scuffs and porous oil bleed
     # are integrated into the albedo to keep low-angle shots free of z fighting.
     rng = np.random.default_rng(2601)
-    w, h = 1050, 3200
+    w, h = 1050, int(END * 200)
 
     def noise(nx, ny):
         a = rng.standard_normal((ny, nx), dtype="f")
         return cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC)
 
     x = np.linspace(-5.25, 5.25, w, dtype="f")[None, :]
-    z = np.linspace(16, -16, h, dtype="f")[:, None]
+    z = np.linspace(END, -END, h, dtype="f")[:, None]
     dust = noise(w, h)
     base = 79 + noise(20, 51) * 3 + noise(122, 343) * 4 + noise(502, 1520) * 6 + dust * 12
     drive = Image.fromarray(np.uint8(np.clip(base[:1024, :1024, None] + [-3, 0, 3], 9, 255)))
@@ -86,23 +94,23 @@ def paving():
         for s in [-1, 1]:
             lane = x - cx + 0.986 * s + drift
             base -= np.exp(-(lane**2) * 9) * (10 + wear * 2)
-            path = lane + 0.2 * noise(1, 5) + s * 0.042 * np.maximum(0, -z - 11) ** 2
+            path = lane + 0.2 * noise(1, 5) + s * 0.042 * np.maximum(0, -z - END + 5) ** 2
             base -= (
                 np.clip((0.153 - abs(path)) * 49, 0, 1)
                 * np.maximum(0, 8 + 6 * noise(1, 15) + 3 * wear)
                 * (1 + 0.25 * np.sin(path * 144))
             )
-        for zz in [-12, -5, 5, 11]:
+        for zz in [-16, -10, -3, 3, 10, 16]:
             offx, offz = cx + R.uniform(-0.29, 0.29), zz + R.uniform(-1.4, 1.4)
             for j in range(10):
                 u, v = R.gauss(offx, 0.143), R.gauss(offz, 0.23)
-                i, k = int((u + 5.25) * 100), int((16 - v) * 100)
+                i, k = int((u + 5.25) * 100), int((END - v) * 100)
                 a, b = slice(k - 59, k + 60), slice(i - 59, i + 60)
                 r = R.uniform(0.018, 0.213)
                 dst = ((x[:, b] - u) ** 2 + 0.7 * (z[a] - v) ** 2) / r**2
-                base[a, b] -= np.clip(
-                    1.16 - dst + wear[a, b] * 0.29 + dust[a, b] * 0.14, 0, 1
-                ) * R.uniform(13, 39)
+                base[a, b] -= np.clip(1.16 - dst + wear[a, b] * 0.29 + dust[a, b] * 0.14, 0, 1) * R.uniform(
+                    13, 39
+                )
     for j in range(39):
         u, v = R.randrange(w), R.randrange(h)
         theta = R.uniform(-pi, pi)
@@ -140,45 +148,169 @@ def paving():
 
 
 def departures():
-    # A separate entrance marking can be hidden for the earlier script.
-    im = Image.new("RGBA", (896, 960), (248, 228, 154, 0))
+    for i, hour in enumerate(TIMES):
+        x = (i - 4) * 3.5
+        # The second copy remains visible between the rear cab and the minivan.
+        name = f"Departure{hour}"
+        im = Image.new("RGBA", (896, 960), (250, 250, 246, 0))
+        d = ImageDraw.Draw(im)
+        for y, word, size in [(228, f"{hour}時", 382), (679, "出発", 410)]:
+            d.text((448, y), word, "#fafaf6", font(size, "Black"), anchor="mm", stroke_width=3)
+        ink(name, im, png=True, cut=0.43, rough=0.87, ao=0)
+        with node(name, (x, 0.005, -END - 2.65), ry(pi)):
+            # Leave a painted margin alongside the island at X=-5.25.
+            offset = {16: -0.14, 15: 0.14}.get(hour, 0)
+            plane(name, offset, 0, 0, 2.86 if offset else 3.015, 4.86)
+            if abs(x) <= 3.5:
+                w, h = (2.95, 3.83) if x == 0 else (2.53, 3.12)
+                plane(name, 0, 0, 4.63 - END - 2.65, w, h)
+        if abs(x) > 3.5:
+            continue
+        # A right-pointing tab identifies the lane on the driver's right of the post.
+        mark = f"TimeSign{hour}"
+        im = Image.new("RGB", (640, 568), "#" + blue)
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((12, 12, 627, 555), 31, outline="white", width=10)
+        d.text((320, 147), f"{hour}時", "white", font(251, "Black"), anchor="mm")
+        d.text((239, 400), "出発", "white", font(189, "Black"), anchor="mm")
+        d.polygon(
+            [(448, 391), (501, 391), (501, 349), (585, 409), (501, 469), (501, 427), (448, 427)], "#ffda6a"
+        )
+        ink(mark, im, rough=0.4)
+        with node(mark, (x + 1.75, 0, -END - 0.48), ry(pi)):
+            cyl(C, 0, 0.101, 0, 0.18, 0.202, 20, b=0.018)
+            cyl(N, 0, 1.23, 0, 0.046, 2.46)
+            for y in (0.47, 0.65, 0.83):
+                cyl(P, 0, y, 0, 0.049, 0.09, c="ffb425")
+            box(N, 0, 2.23, 0.075, 0.88, 0.79, 0.064, 0.025)
+            panel(mark, 0, 2.23, 0.11, 0.86, 0.763)
+
+
+def guide_map():
+    # Fictional, north-up plan with a river and a highlighted rest stop.
+    im = Image.new("RGB", (960, 720), "#faf3dd")
     d = ImageDraw.Draw(im)
-    d.text((448, 207), "18時", "#ffe394", font(364, "Black"), anchor="mm")
-    d.text((448, 657), "出発", "#ffe394", font(389, "Black"), anchor="mm")
-    d.rounded_rectangle((12, 12, 882, 946), 53, outline="#ffe394", width=21)
-    ink("Departure", im, png=True, cut=0.5, rough=0.82, ao=0)
-    with node("Departure18", (0, 0.004, -19.55), ry(pi)):
-        plane("Departure", 0, 0, 0, 2.897, 3.994)
+    for x, y, r in [(60, 180, 163), (200, 70, 146), (88, 536, 112), (862, 615, 233), (765, 60, 122)]:
+        d.ellipse((x - r, y - r, x + r, y + r), "#b6d5a1")
+    d.line([(613, 0), (608, 114), (711, 220), (684, 353), (774, 431), (862, 720)], "#78bfdb", 54, "curve")
+    for x in range(35, 920, 118):
+        d.line((x, 0, x - 75, 720), "#ffffff", 14)
+    for y in range(91, 720, 108):
+        d.line((0, y, 960, y + 62), "#ffffff", 14)
+    for road, color, width in [
+        ([(59, 0), (214, 219), (547, 278), (580, 430), (427, 720)], "#e7ae52", 24),
+        ([(475, 0), (436, 135), (521, 207), (718, 178), (960, 231)], "#e7ae52", 24),
+        ([(0, 645), (199, 420), (447, 420), (593, 351), (804, 338), (960, 185)], "#218976", 42),
+    ]:
+        d.line(road, "#ffffff", width + 14, "curve")
+        d.line(road, color, width, "curve")
+    for x, y, t in [(190, 215, "花の丘"), (722, 174, "水の森"), (462, 622, "南口")]:
+        d.rounded_rectangle((x - 87, y - 33, x + 87, y + 33), 15, "white")
+        d.text((x, y - 4), t, "#213943", font(44), anchor="mm")
+    d.polygon([(351, 420), (281, 329), (421, 329)], "#d83923")
+    d.ellipse((275, 237, 427, 382), "#d83923")
+    d.ellipse((316, 277, 386, 347), "white")
+    d.rounded_rectangle((221, 452, 481, 536), 19, "#d83923")
+    d.text((351, 490), "現在地", "white", font(60, "Black"), anchor="mm")
+    ink("GuideMap", im, rough=0.64)
+
+
+def flowers():
+    with pose((1.06, 1.031, -0.022)):
+        lathe(
+            E,
+            0,
+            0,
+            0,
+            [
+                (0.074, 0),
+                (0.104, 0.04),
+                (0.112, 0.154),
+                (0.07, 0.235),
+                (0.078, 0.26),
+                (0.066, 0.26),
+                (0.061, 0.231),
+            ],
+            c="247e83",
+        )
+        torus(E, 0, 0.225, 0, 0.076, 0.006, c="ffcf73")
+        for i, (x, y, z, color) in enumerate(
+            [
+                (-0.172, 0.437, 0.012, "f39326"),
+                (0.03, 0.578, -0.036, "eb5168"),
+                (0.162, 0.486, 0.025, "fff5d8"),
+                (-0.095, 0.558, -0.015, "fff8ee"),
+                (-0.02, 0.401, 0.089, "ffbd31"),
+                (0.097, 0.371, 0.098, "ed5963"),
+            ]
+        ):
+            tube(P, [(0, 0.106, 0), (x * 0.24, 0.26, z * 0.25), (x, y, z)], 0.005, c="458041")
+            with pose((x * 0.76, y * 0.48 + 0.125, z * 0.52), rz(1.08 if x < 0 else -1.08)):
+                ell(P, 0, 0.046, 0, 0.026, 0.084, 0.015, 10, 5, c="578535")
+            with pose((x, y, z), ry(x * 3) @ rx(-0.47 + 0.26 * cos(i))):
+                for j in range(9):
+                    with pose(r=rz(j * tau / 9)):
+                        ell(E, 0, 0.039, 0, 0.017, 0.034, 0.012, 9, 5, c=color)
+                ell(E, 0, 0, 0.012, 0.025, 0.025, 0.015, 12, 6, c="de781f")
 
 
 def information():
     lettering("Information", "案 内 所", teal, w=768, h=198)
-    lettering("MapRack", "ご案内", teal, w=416, h=170)
-    # Free-standing help desk, staff aisle on the building side.
-    with node("InfoDesk", (-13.38, 0.123, 30.486), ry(pi)):
+    lettering("Guidance", "ご案内", teal, w=768, h=282)
+    lettering("MapRack", "エリアマップ", teal, w=664, h=170)
+    guide_map()
+    mat("Wall", "ffedcf", rough=0.85)
+    with node("InfoDesk", (300, 0, 0), ry(pi)):
+        # Open-front set. +Z in this local frame faces the customer.
+        box(C, 0, -0.055, 0, 7, 0.11, 4.2, c="e5dbcc")
+        box("Wall", 0, 1.82, -1.76, 7, 3.64, 0.12, step=0.6)
+        box("Wood", 0, 0.511, -1.67, 7, 1.022, 0.063, c="c28b59")
+        box(P, 0, 1.022, -1.615, 7, 0.045, 0.116, c=teal)
+        for side in [-1, 1]:
+            box("Plaster", 3.44 * side, 1.82, 0, 0.12, 3.64, 3.4, c="ffefd9")
+            for j in range(15):
+                box("Wood", side * (2.15 + j * 0.086), 1.81, -1.631, 0.061, 3.62, 0.144, 0.007, c="b78159")
+        box("Wood", -1.39, 1.783, -1.628, 1.388, 1.075, 0.1, 0.014, c="98552f")
+        box(P, -1.39, 1.783, -1.568, 1.33, 1.015, 0.024, c=white)
+        panel("GuideMap", -1.39, 1.783, -1.553, 1.246, 0.935)
+        box(P, 0.447, 2.152, -1.612, 1.938, 0.565, 0.16, 0.035, c=teal)
+        panel("Guidance", 0.701, 2.152, -1.529, 1.398, 0.513)
+        disc("Paper", -0.22, 2.152, -1.521, 0.208, 0.022)
+        disc(P, -0.22, 2.257, -1.502, 0.037, 0.021, teal)
+        box(P, -0.22, 2.102, -1.503, 0.061, 0.153, 0.024, c=teal)
         box("Wood", 0, 0.476, 0, 3.02, 0.94, 0.59, 0.037, c="c29366")
         box(P, 0, 0.98, 0, 3.186, 0.102, 0.746, 0.029, c="f0eadb")
         box(P, 0, 0.82, 0.302, 3, 0.079, 0.038, c=teal)
         box(K, 0, 0.083, 0.291, 3, 0.108, 0.025)
         box(E, 0, 0.484, 0.309, 1.659, 0.472, 0.017, 0.008, c=teal)
         panel("Information", 0, 0.484, 0.321, 1.64, 0.419)
-        box(P, 0, 2.694, -1.056, 3.735, 0.692, 0.155, 0.033, c=teal)
-        panel("Information", 0.16, 2.694, -0.972, 2.438, 0.626)
-        disc(E, -1.377, 2.701, -0.964, 0.264, 0.034)
-        disc(P, -1.377, 2.833, -0.93, 0.046, 0.021, teal)
-        box(P, -1.377, 2.639, -0.924, 0.072, 0.189, 0.021, c=teal)
-        for x in [-1.36, 1.36]:
-            cyl(N, x, 1.29, -1.05, 0.038, 2.58)
-        box(K, -1.13, 1.058, 0, 0.328, 0.041, 0.241, 0.019)
-        cyl(K, -1.13, 1.215, -0.026, 0.035, 0.321)
-        with pose((-1.13, 1.364, 0), rx(0.174)):
-            box(K, 0, 0, 0, 0.568, 0.349, 0.065, 0.026)
-            for j in range(8):
-                box(N, -0.099 + 0.029 * j, -0.071, 0.032, 0.013, 0.055, 0.005)
-        box(P, 1.084, 1.155, 0.034, 0.608, 0.221, 0.198, 0.021, c="f9f1d9")
-        panel("MapRack", 1.084, 1.149, 0.135, 0.354, 0.14)
+        for j in range(12):
+            for side in [-1, 1]:
+                box("Wood", side * (0.89 + 0.051 * j), 0.471, 0.302, 0.035, 0.588, 0.028, 0.005, c="a76c42")
+        flowers()
+        box(K, -0.55, 1.06, 0, 0.283, 0.058, 0.212, 0.024)
+        box(N, -0.55, 1.082, 0.1, 0.237, 0.009, 0.008)
+        disc("Light", -0.55, 1.057, 0.107, 0.008, 0.004, c=red)
+        cyl(N, -0.55, 1.11, 0, 0.032, 0.045, 24)
+        tube(
+            K,
+            [
+                (-0.55, 1.12, 0),
+                (-0.55, 1.265, 0),
+                (-0.533, 1.316, -0.015),
+                (-0.491, 1.355, -0.053),
+                (-0.315, 1.44, -0.234),
+            ],
+            0.013,
+            12,
+        )
+        tube(N, [(-0.36, 1.418, -0.188), (-0.306, 1.444, -0.242)], 0.02, 14)
+        with pose((-0.287, 1.454, -0.26), ry(-0.78) @ rx(0.315)):
+            ell("Rubber", 0, 0, 0, 0.045, 0.045, 0.081)
+        box(P, -1.14, 1.155, 0.034, 0.608, 0.221, 0.198, 0.021, c="f9f1d9")
+        panel("MapRack", -1.14, 1.149, 0.135, 0.485, 0.125)
         for i in range(4):
-            with pose((0.866 + 0.147 * i, 1.292, 0.019), rz(0.051 * cos(i * 2))):
+            with pose((-1.36 + 0.147 * i, 1.292, 0.019), rz(0.051 * cos(i * 2))):
                 box("Paper", 0, 0, 0, 0.132, 0.309, 0.073, 0.003, c=[red, teal, "d1963b", blue][i])
                 box("Paper", 0, 0.106, 0.038, 0.106, 0.013, 0.004)
                 box("Paper", 0, 0.069, 0.038, 0.076, 0.008, 0.004)
@@ -186,45 +318,43 @@ def information():
         ell(N, 0.442, 1.071, 0.171, 0.067, 0.056, 0.067)
         cyl(N, 0.442, 1.133, 0.171, 0.012, 0.034, 12)
         cyl(N, 0.442, 1.154, 0.171, 0.021, 0.013, 16)
-        box("Paper", -0.311, 1.035, 0.128, 0.297, 0.008, 0.21)
-        beam(P, (-0.436, 1.046, 0.089), (-0.312, 1.046, 0.176), 0.013, c=blue)
+        box("Paper", -0.21, 1.035, 0.175, 0.297, 0.008, 0.21)
+        beam(P, (-0.315, 1.046, 0.131), (-0.191, 1.046, 0.218), 0.013, c=blue)
 
 
 def road():
     with node("TruckBays"):
-        sheet("Asphalt", [0, 0, 0], [31.5, 0, 0], [0, 0, -32], (36, 41), fit=True)
+        extras["TruckBays"] = dict(width=3.5, length=BAY, line=0.15, departureHours=TIMES)
+        sheet("Asphalt", [0, 0, 0], [31.5, 0, 0], [0, 0, -2 * END], (36, 41), fit=True)
         # Preserve metres of detail when tiled across the nine lanes.
         S.objects[S.name, "Asphalt"][-1][3][:, 0] *= 3
         for x, z, w, d in [
-            (0, -29, 120, 26),
-            (0, 33, 120, 34),
-            (-37.875, 0, 44.25, 32),
-            (37.875, 0, 44.25, 32),
+            (0, -END - 13, 120, 26),
+            (0, END + 17, 120, 34),
+            (-37.875, 0, 44.25, 2 * END),
+            (37.875, 0, 44.25, 2 * END),
         ]:
             sheet("Drive", [x, 0, z], [w, 0, 0], [0, 0, -d], (int(w), int(d)), c=1.02)
         for i in range(10):
             x = (i - 4.5) * 3.5
-            sheet("Marking", [x, 0.006, 0], [0.139, 0, 0], [0, 0, -32], (1, 16))
-            for s in [-1, 1]:
-                for side in [-1, 1]:
-                    if 0 <= i + (side - 1) / 2 <= 8:
-                        plane("Marking", x + side * 0.328, 0.005, s * 15.922, 0.578, 0.145)
+            sheet("Marking", [x, 0.006, 0], [0.15, 0, 0], [0, 0, -2 * END - 0.15], (1, 21))
+        for z in [-END, -BAY / 2, BAY / 2, END]:
+            sheet("Marking", [0, 0.005, z], [31.5, 0, 0], [0, 0, -0.15], (18, 1))
         for i in range(-4, 5):
             with pose((i * 3.5, 0, 0), ry(pi)):
-                for z in [-10.25, 12.8]:
+                for z in ([-14, -4.65, 14] if i == 0 else [-14, 0, 14]):
                     plane("Large", 0, 0.004, z, 2.625, 2.471)
-                plane("Direction", 0, 0.004, -14.37, 1.36, 2.346)
-                for s in [-1, 1]:
-                    plane("Marking", 1.407 * s, 0.005, 0, 0.529, 0.115)
+                for z in [-18, 9.4]:
+                    plane("Direction", 0, 0.004, z, 1.36, 2.346)
         for s in [-1, 1]:
             with pose((s * 21, 0, 0), ry(pi if s < 0 else 0)):
                 for z in [-9, 2, 13]:
                     plane("Direction", 0, 0.003, z, 1.85, 3.55)
-            for z in [-24, 21]:
+            for z in [-24 - EXT, 21 + EXT]:
                 with pose((s * 10, 0, z), ry(pi / 2 * s)):
                     plane("Direction", 0, 0.003, 0, 1.88, 3.718)
         for i in range(11):
-            plane("Marking", -17.9, 0.003, 16.72 + i * 0.934, 3.87, 0.417)
+            plane("Marking", -17.9, 0.003, 16.72 + EXT + i * 0.934, 3.87, 0.417)
     with node("SmallLot"):
         for s in [-1, 1]:
             for z in [-10, 4, 16]:
@@ -246,7 +376,11 @@ def road():
         lambda: parked("426581"),
     )
     instances("ParkedPearl", [(-37.525, 0, 15.7, pi), (43.225, 0, -10.3, pi)], lambda: parked("ebebdd"))
-    with node("SignLarge", (-5.25, 0, -16.95), ry(pi)):
+    with node("Refuge", (-5.25, 0, -END - 1.71)):
+        box(C, 0, 0.076, 0, 0.94, 0.152, 3.08, 0.068, c="efe4ce")
+        for x in [-0.41, 0.41]:
+            box(P, x, 0.154, 0, 0.07, 0.005, 2.93, c="edb434")
+    with node("SignLarge", (-5.25, 0.152, -END - 0.95), ry(pi)):
         box(C, 0, 0.126, 0, 0.553, 0.252, 1.481, 0.074)
         cyl(N, 0, 3.365, 0, 0.105, 6.73, 24)
         for j in range(3):
@@ -254,12 +388,12 @@ def road():
         cyl(K, 0, 0.268, 0, 0.205, 0.033, 20)
         for j in range(6):
             cyl(N, 0.16 * cos(j * tau / 6), 0.296, 0.16 * sin(j * tau / 6), 0.018, 0.033, 6)
-        box(N, 0, 5.618, 0.129, 2.854, 2.578, 0.116, 0.057)
-        panel("TruckOnly", 0, 5.618, 0.19, 2.82, 2.538)
+        box(N, 0, 5.618, 0.129, 2.854, 2.854, 0.116, 0.057)
+        panel("TruckOnly", 0, 5.618, 0.19, 2.82, 2.82)
         for y in [4.752, 6.478]:
             box(K, 0, y, 0.05, 2.451, 0.094, 0.061)
             cyl(N, 0, y, 0, 0.135, 0.146)
-    with node("Clock", (-7.72, 4.48, 26.89), ry(pi)):
+    with node("Clock", (-7.72, 4.48, 26.89 + EXT), ry(pi)):
         cyl(K, 0, -2.615, -0.134, 0.159, 3.61, 24)
         cyl(N, 0, -4.18, -0.134, 0.245, 0.357)
         disc(K, 0, 0, -0.12, 1.171, 0.26, n=80, b=0.037)
@@ -491,7 +625,7 @@ def lamp():
 
 
 def perimeter():
-    with node("Barrier"):
+    with node("Barrier", (0, 0, -EXT)):
         for z in [-34.6, -40.7]:
             box(C, 0, 0.51, z, 157, 1.12, 0.482, step=2)
             for i in range(-25, 26):
@@ -541,9 +675,9 @@ def perimeter():
             with pose((x, 0.236, z)):
                 hedge(0, 0, 0, 1.13, 3.56, 0.826, j + 34)
         pts += [(s * 57, 0.014, z, R.random() * tau) for z in range(-28, 45, 5)]
-        pts += [(s * x, 0.13, 28.55, R.random() * tau) for x in [15.5, 27, 31, 36, 42, 47, 51]]
-        pts += [(s * x, 0.014, -32.89, R.random() * tau) for x in range(3, 63, 6)]
-        pts += [(s * x, 0.014, 47, R.random() * tau) for x in range(3, 63, 6)]
+        pts += [(s * x, 0.13, 28.55 + EXT, R.random() * tau) for x in [15.5, 27, 31, 36, 42, 47, 51]]
+        pts += [(s * x, 0.014, -32.89 - EXT, R.random() * tau) for x in range(3, 63, 6)]
+        pts += [(s * x, 0.014, 47 + EXT, R.random() * tau) for x in range(3, 63, 6)]
     for j in range(4):
         instances("Tree" + str(j), pts[j::4], lambda: tree(0, 0, 0, 6.74 + j * 0.67, 60 + j, 1.25))
     instances(
@@ -556,7 +690,15 @@ def perimeter():
         [
             (s * x, 0, z, 0)
             for s in [-1, 1]
-            for x, z in [(17.8, -9.8), (17.8, 9.2), (25, -15), (25, 12), (34, -24), (48, 24), (13, -31)]
+            for x, z in [
+                (17.8, -9.8),
+                (17.8, 9.2),
+                (25, -15),
+                (25, 12),
+                (34, -24),
+                (48, 24),
+                (13, -31 - EXT),
+            ]
         ],
         lamp,
     )
@@ -582,7 +724,8 @@ def main():
     sign_art()
     paving()
     road()
-    plaza()
+    with pose((0, 0, EXT)):
+        plaza()
     departures()
     information()
     perimeter()

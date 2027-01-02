@@ -1,18 +1,24 @@
 """DM-026. Geometry in metres, Y up. Blender pipeline adapted from snow3d/common_snow.py."""
 
+import atexit
 import json
 import os
 import struct
 import sys
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 here = Path(__file__).resolve().parent
 os.chdir(here)
-for folder in (".tmp", "out"):
-    Path(folder).mkdir(exist_ok=True)
+Path("out").mkdir(exist_ok=True)
+_work = tempfile.TemporaryDirectory(prefix=".build-", dir=here)
+TMP = Path(_work.name)
+# town3d creates a relative material cache on import. Keep it in the same sandbox.
+os.chdir(TMP)
+atexit.register(os.chdir, here)
 for k in ("HOME", "TMP", "TEMP", "TMPDIR", "XDG_CACHE_HOME"):
-    os.environ[k] = str(here / ".tmp")
+    os.environ[k] = str(TMP)
 os.environ.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", OMP_THREAD_LIMIT="1")
 import bpy
 
@@ -55,8 +61,6 @@ from common import (
     tube,
 )
 from mesh import torus, lathe, quad, add, sheet, plane, unit, cube, bez
-
-TMP = here / ".tmp"
 
 
 def axes(p):

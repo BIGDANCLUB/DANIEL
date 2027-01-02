@@ -6,7 +6,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
   const V = set.van, W = (o, l) => o.localToWorld(new T.Vector3(...l)).toArray(), rel = (o, e, a, f, x) => lens(W(o, e), W(o, a), f, x), kin = (e, a, f, x) => rel(V, e, a, f, { radius: 5, fill: .25, ...x }), rm = (e, a, f, x) => lens(set.inRoom(e).toArray(), set.inRoom(a).toArray(), f, { radius: 6, near: .019, ...x }), out = lens, c = set.cast, P = (q) => c.head[q].getWorldPosition(new T.Vector3()), ease = (v) => 1 - (1 - v) ** 3, k = s.ct ?? 0, n = num(id)
   const front = (q, d, side, dy, fov, ay = 0, yaw, x = {}) => { const p = P(q), r = yaw ?? c.who[q].rotation.y, a = Math.sin(r), b = Math.cos(r); return lens([p.x + a * d + b * side, p.y + .06 + dy, p.z + b * d - a * side], [p.x, p.y + .06 + ay, p.z], fov, { radius: 6, ...x }) }
   switch (name) {
-    case 'first': return out([4.35, 1.5, -36.4 + .3 * u], [4.1, 4.5, -19.5], 58 - 2 * u, { radius: 24 })
+    case 'first': return out([4.9, 1.75, -37.6 + .5 * u], [4.2, 3.35, -19.5], 56 - 3 * u, { radius: 24 })
     case 'kFront': return kin([-.42, 1.44, 1.10], [-.42, 1.30, .10], 47 - 3 * u)
     case 'kIn': return kin([.32, 1.50, .92], [-.44, 1.28, .12], 47 - 3 * u)
     case 'kWin': return rel(V, [-1.86, 1.50, .45], [-.50, 1.30, .06], 46 - 4 * u, { radius: 5, fill: .4, open: 1, no: ['C'] })
@@ -26,7 +26,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'wand': return front('C', 2.1, .5, -.2, 52 - 3 * u, .05)
     case 'go': return out([5.0, 3.0, -28.2], [2.4, 1.1, -14], 44 - 3 * u, { radius: 16, no: ['S'] })
     case 'ask': return front('C', 1.55, .25, -.22, 46 - 3 * u, -.05)
-    case 'rampUp': return out([-2.7, 2.3, -10.2], [-.15, 1.75, .5], 50 - 3 * u, { radius: 18 })
+    case 'rampUp': return out([-1.5, 2.2, -10.6], [.35, 1.75, .5], 48 - 3 * u, { radius: 18 })
     case 'deckIn': return out([2.45, 2.5, 1.2], [.02, 1.7, 12], 54 - 2 * u, { radius: 22 })
     case 'deckWide': return out([-5.9, 1.9, 5.4], [-.2, 1.7, 13.5], 52 - 2 * u, { radius: 18 })
     case 'leave': return out([-.98, 1.78, 7.55], [-1.7, 1.42, 14], 48 - 2 * u, { radius: 10 })

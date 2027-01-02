@@ -39,7 +39,7 @@ export async function createSet({ actors = true, sun } = {}) {
     sea.position.y = away ? -.42 : 0; sea.sunset(isle); sea.uniforms.shore.value.set(0, L === 'deck' ? -off : L === 'sail' ? -900 : 0, isle ? 62 : 0); sea.uniforms.sun.value.fromArray(isle ? [-.49, .112, .88] : [-.81, 1.2, -.68]).normalize(); sea.update(t, 0, 0, away ? min(125, off) : 0)
     // ---- 金森の車
     let roll = 0, brake = false; van.visible = !(away || L === 'shut'); van.rotation.set(0, 0, 0)
-    if (n === 1) { const q = ease(k / 1.75), z = -28.4 + 6.877 * q; van.position.set(3.2, .006, z); roll = z; brake = k > .6 } else if (n < 9) van.position.set(3.2, .006, -21.523)
+    if (n === 1) { const q = ease(k / 1.75), z = -30.2 + 8.677 * q; van.position.set(3.2, .006, z); roll = z; brake = k > .6 } else if (n < 9) van.position.set(3.2, .006, -21.523)
     else if (n === 9) { const q = k < .35 ? 0 : (k - .35) ** 2 * 1.7; embark(van, -22.988 + min(9, q)); roll = q } else if (n === 10) { embark(van, -7.55); brake = true } else if (n === 11) { const q = nm === 'rampUp' ? -3.4 + 5.2 * s.sec : -7.55; embark(van, q); roll = q }
     else if (n === 12 || n === 13) { const q = nm === 'deckIn' ? 1 - ease(k / 1.35) : 0; van.position.set(0, .006, 10 - 6.2 * q); roll = -6.2 * q; brake = nm === 'deckIn' }
     else if (isle) { if (n === 23 && nm !== 'parked') { const q = -97.2 + 8.5 * k; disembark(van, q); roll = q } else van.position.set(1.794, .006, -51.023) }

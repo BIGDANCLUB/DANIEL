@@ -269,6 +269,8 @@ def sun():
             for i in range(4):
                 box(P,0,.094*i,-2.44+i*.14,2.09,.076,.195,c="879799")
             board("Stairs",0,2.401,-1.987,1.92,.451)
+        with node("StairSpeaker",(1.748,2.191,10.782)):
+            horn(0,0,0,pi)
         board("Lobby",4.86,2.09,14.81,4.213,.776)
 
 if __name__=="__main__":

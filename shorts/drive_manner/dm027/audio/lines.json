@@ -1,0 +1,210 @@
+[
+ {
+  "n": "01",
+  "who": "kanamori",
+  "text": "海の前が、タダで空いてんじゃん！",
+  "file": "lines/01_kanamori.wav",
+  "sec": 2.45,
+  "take": "takes/01_kanamori_a1.wav"
+ },
+ {
+  "n": "02",
+  "who": "kanamori",
+  "text": "乗船待ち専用？すぐ戻るって！",
+  "file": "lines/02_kanamori.wav",
+  "sec": 3.08,
+  "take": "takes/02_kanamori_a1.wav"
+ },
+ {
+  "n": "03",
+  "who": "kakari",
+  "text": "あっ、ここに置かないで！",
+  "file": "lines/03_kakari.wav",
+  "sec": 1.32,
+  "take": "takes/03_kakari_a0.wav"
+ },
+ {
+  "n": "04",
+  "who": "kanamori",
+  "text": "メシ食うだけだよ、メシ！",
+  "file": "lines/04_kanamori.wav",
+  "sec": 1.75,
+  "take": "takes/04_kanamori_a1.wav"
+ },
+ {
+  "n": "05",
+  "who": "kanamori",
+  "text": "うめぇ〜！海鮮丼、最高！",
+  "file": "lines/05_kanamori.wav",
+  "sec": 3.54,
+  "take": "takes/05_kanamori_a1.wav"
+ },
+ {
+  "n": "06",
+  "who": "otoko",
+  "text": "えっ…あの車、乗るの？",
+  "file": "lines/06_otoko.wav",
+  "sec": 1.26,
+  "take": "takes/06_otoko_a1.wav"
+ },
+ {
+  "n": "07",
+  "who": "kanamori",
+  "text": "は！？囲まれてるじゃねぇか！",
+  "file": "lines/07_kanamori.wav",
+  "sec": 2.52,
+  "take": "takes/07_kanamori_a0.wav"
+ },
+ {
+  "n": "08",
+  "who": "kakari",
+  "text": "1番の列、どうぞ！",
+  "file": "lines/08_kakari.wav",
+  "sec": 1.25,
+  "take": "takes/08_kakari_a0.wav"
+ },
+ {
+  "n": "09",
+  "who": "kanamori",
+  "text": "おっ、動いた！出口だな！",
+  "file": "lines/09_kanamori.wav",
+  "sec": 1.7,
+  "take": "takes/09_kanamori_a1.wav"
+ },
+ {
+  "n": "10",
+  "who": "kakari",
+  "text": "乗りますか？",
+  "file": "lines/10_kakari.wav",
+  "sec": 0.75,
+  "take": "takes/10_kakari_a1.wav"
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "text": "はいはい、急いでんだよ！",
+  "file": "lines/11_kanamori.wav",
+  "sec": 2.12,
+  "take": "takes/11_kanamori_a1.wav"
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "text": "暗ぇな…駐車場か？",
+  "file": "lines/12_kanamori.wav",
+  "sec": 3.09,
+  "take": "takes/12_kanamori_a0.wav"
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "text": "なんで、みんな降りてんだ？",
+  "file": "lines/13_kanamori.wav",
+  "sec": 1.43,
+  "take": "takes/13_kanamori_a0.wav"
+ },
+ {
+  "n": "14",
+  "who": "hoso",
+  "text": "ご乗船、ありがとうございます。",
+  "file": "lines/14_hoso.wav",
+  "sec": 1.78,
+  "take": "takes/14_hoso_a1.wav"
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "text": "ご乗船！？",
+  "file": "lines/15_kanamori.wav",
+  "sec": 0.93,
+  "take": "takes/15_kanamori_a0.wav"
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "text": "おい、降ろせ！俺は乗らねぇ！",
+  "file": "lines/16_kanamori.wav",
+  "sec": 2.47,
+  "take": "takes/16_kanamori_a1.wav"
+ },
+ {
+  "n": "17",
+  "who": "sailor",
+  "text": "もう、出港しました。",
+  "file": "lines/17_sailor.wav",
+  "sec": 1.17,
+  "take": "takes/17_sailor_a1.wav"
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "text": "岸が…離れてくぅ！",
+  "file": "lines/18_kanamori.wav",
+  "sec": 1.48,
+  "take": "takes/18_kanamori_a0.wav"
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "text": "ゴルフ、1時からだぞ！",
+  "file": "lines/19_kanamori.wav",
+  "sec": 1.82,
+  "take": "takes/19_kanamori_a0.wav"
+ },
+ {
+  "n": "20",
+  "who": "sailor",
+  "text": "島まで、4時間です。",
+  "file": "lines/20_sailor.wav",
+  "sec": 1.3,
+  "take": "takes/20_sailor_a0.wav"
+ },
+ {
+  "n": "21",
+  "who": "sailor",
+  "text": "車込みで、2万円です。",
+  "file": "lines/21_sailor.wav",
+  "sec": 1.22,
+  "take": "takes/21_sailor_a1.wav"
+ },
+ {
+  "n": "22",
+  "who": "kanamori",
+  "text": "2万円！？海鮮丼、10杯食えるぞ！",
+  "file": "lines/22_kanamori.wav",
+  "sec": 3.93,
+  "take": "takes/22_kanamori_a1.wav"
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "text": "着いた！すぐ帰るぞ！",
+  "file": "lines/23_kanamori.wav",
+  "sec": 2.11,
+  "take": "takes/23_kanamori_a1.wav"
+ },
+ {
+  "n": "24",
+  "who": "shima",
+  "text": "帰りは、あさってです。",
+  "file": "lines/24_shima.wav",
+  "sec": 1.42,
+  "take": "takes/24_shima_a1.wav"
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "text": "あさってぇ！？",
+  "file": "lines/25_kanamori.wav",
+  "sec": 1.02,
+  "take": "takes/25_kanamori_a1.wav"
+ },
+ {
+  "n": "26",
+  "who": "kanamori",
+  "text": "すぐ戻るって、言ったのにぃ〜！",
+  "file": "lines/26_kanamori.wav",
+  "sec": 2.5,
+  "take": "takes/26_kanamori_a0.wav"
+ }
+]

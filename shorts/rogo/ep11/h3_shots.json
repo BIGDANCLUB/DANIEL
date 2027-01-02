@@ -35,8 +35,9 @@
  "B01_makoto_office": [
   {
    "sec": 7.2,
-   "prompt": "Daytime office. The confident section manager in the navy suit stands beside the red bar chart, his raised fist pumps slightly with energy, he nods. The seated staff seen from behind shift slightly and nod. Sunlight moves softly through the window blinds.",
-   "loop": true
+   "prompt": "Daytime office with even, constant indoor lighting, no sun rays and no lens flare. The confident section manager in the navy suit stands beside the red bar chart, his raised fist pumps slightly with energy, he smiles and nods. The seated staff seen from behind shift slightly and nod, their hair keeps its natural dark color.",
+   "loop": true,
+   "seed": 211
   },
   {
    "sec": 7.2,

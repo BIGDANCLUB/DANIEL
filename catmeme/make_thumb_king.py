@@ -230,6 +230,63 @@ def shohizei3():
           [("公約は", BK), ("ゼロ", R), ("、結果は", BK), ("1%", R)], [("外食だけ", BK), ("10%", R), ("のまま", BK)], d3, lx=160, lh=340, rx=1140, rh=330)
 
 
+def baken3():
+    """外れ馬券の裁判のサムネ 3案（1/2）。焼肉きんぐ型＋セリフ・名札・国旗。
+    1/2 ユーザー提供の参考（伸びたサムネのどこを真似るか）：見た目ではなく「だれの、どんな感情が動くか」から決める。数字は「前→後」で見せる。常識と現実のずれを見せる。
+    案1＝理不尽（勝ったのに税金のほうが多い）／案2＝自分ごと（おれの外れ馬券は？）／案3＝数字の前→後（5.7億円→5200万円）"""
+    import glob
+    import kaisetsu as N
+    from make_thumb_news06_jd import burst
+    from news_04_kura import COUNT, GLAD, GLARE, OLD, PANIC, WAIL
+    from PIL import Image
+    B = lambda n: photo("09_baken", {"bg23_hacker_room": "thumb_pc", "bg25_office_desk": "thumb_zeimu", "bg13_izakaya": "thumb_izakaya", "bg105_courtroom": "thumb_court"}[n],
+                        glob.glob(os.path.join(T.HERE, "backgrounds", "*", n + ".png"))[0])
+    JP = N.flag("jp", 110)
+
+    def flagbox(img, x, y):
+        b = Image.new("RGBA", (JP.width + 16, JP.height + 10), (255, 255, 255, 255))
+        b.alpha_composite(JP, (8, 5))
+        img.alpha_composite(b, (x, y))
+
+    def place(img, text, x, y=8):
+        img.alpha_composite(_txt(text, 30, WH, BLK, sw=5), (x, y))
+
+    # 案1 理不尽：「勝ったのに、税金のほうが多い」
+    def d1(img, hx):
+        place(img, "3年間のもうけ", 8); place(img, "国税の計算", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "もうけは\n1.4億円！", 455, 60, "yellow", 62, rot=4)   # 猫は「競馬ファン」（見ている側）。裁判の男性本人は猫にしない
+        say(img, "税金は\n5.7億円です", 812, 80, "red", 56, rot=-3)
+        b = burst("勝ったのに？", 270, 125, rot=-8); img.alpha_composite(b, (622 - b.width // 2, 240))
+        tagbox(img, "競馬ファン", hx, 356); tagbox(img, "国税", 1272, 356, anchor="r")
+    king2("news_09_thumb_n1.png", B("bg23_hacker_room"), B("bg25_office_desk"), GLAD, COUNT, "実際にあった裁判",
+          [("馬券で", BK), ("1.4億円", R), ("勝ったら", BK)], [("税金が", BK), ("5.7億円", R), ("きた", BK)], d1, lx=160, lh=330, rx=1140, rh=320)
+
+    # 案2 自分ごと：「おれの外れ馬券は経費になる？」
+    def d2(img, hx):
+        place(img, "競馬ファンの疑問", 8); place(img, "国税の答え", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "外れ馬券は\n経費だろ！？", 450, 60, "red", 56, rot=4)
+        say(img, "なりません", 800, 70, "yellow", 62, rot=-3)
+        b = burst("でも最高裁は…", 300, 120, rot=6); img.alpha_composite(b, (622 - b.width // 2, 245))
+        tagbox(img, "競馬ファン", hx, 356); tagbox(img, "国税", 1272, 356, anchor="r")
+    king2("news_09_thumb_n2.png", B("bg13_izakaya"), B("bg25_office_desk"), PANIC, GLARE, "馬券を買う人は注意",
+          [("外れ馬券", R), ("は経費か？", BK)], [("最高裁", R), ("まで争った結果", BK)], d2, lx=160, lh=330, rx=1150, rh=285)
+
+    # 案3 数字の前→後：「5.7億円 → 5200万円」
+    def d3(img, hx):
+        place(img, "国税の計算", 8); place(img, "2015年・最高裁", 632)
+        flagbox(img, 1280 - JP.width - 24, 8)
+        say(img, "外れ馬券は\n経費じゃない", 452, 60, "red", 52, rot=4)
+        say(img, "この買い方なら\n経費です", 812, 85, "yellow", 52, rot=-3)
+        b = burst("10分の1以下", 280, 125, rot=-8); img.alpha_composite(b, (622 - b.width // 2, 240))
+        tagbox(img, "国税", hx, 356); tagbox(img, "裁判所", 1272, 356, anchor="r")
+    king2("news_09_thumb_n3.png", B("bg25_office_desk"), B("bg105_courtroom"), COUNT, OLD, "外れ馬券の裁判",
+          [("税金", BK), ("5.7億円", R), ("が", BK)], [("裁判で", BK), ("5200万円", R), ("に", BK)], d3, lx=160, lh=330, rx=1140, rh=320)
+
+
+if __name__ == "__main__" and "09n" in sys.argv[1:]:
+    baken3()
 if __name__ == "__main__" and "07n" in sys.argv[1:]:
     kome3()
 if __name__ == "__main__" and "08n" in sys.argv[1:]:

@@ -20,7 +20,7 @@ CUES = """
 10|このれつゆうがたろくじにしゅっぱつ|夕方6時||time:30 kTime:36 kTimeN:34|0
 11|あとくじかんかっぷめんひゃくはちじゅっこつくれるぞ|180個||dial:24 kTimeN:20 count:56|0
 11b|ほうそうしましたがおやすみのようで|お休み||desk:45 deskF:55|0
-12|まだいちじかんかよ|1時間||kIn:46 kEye:54|0
+12|はああまだいちじかんかよ|1時間||kIn:36 kEye:32 kIn:32|0
 13|むにゃからあげおおもりで|大盛り||bed:45 bedF:55|0
 14|ごるふもうおわってるよ|終わってる||phone:45 kFront:55|0
 15|そふとくりいむもうごこめだよ|5個目||cones:50 kIn:50|0
@@ -30,7 +30,7 @@ CUES = """
 19|おいそこのくるま|そこの車||stop:45 sFront:55|0
 20|ここはおおがたしゃのばしょだぞ|大型車||sign2:45 sFront:55|0
 22|やすめないひともいるんだよ|休めない||heart:44 bay:30 sNear:26|0
-23|めいわくだろおおお|迷惑||yell:42 end:58|0
+23|めいわくだろおおお|迷惑||yell:32 end:68|0
 """.strip().splitlines()
 kana = dict(
     zip(
@@ -61,7 +61,7 @@ def put(n, body, a, b):
         shots.append(dict(n=n, name=name, start=f(j), end=f(j + int(k)), cue=[a, b])); j += int(k)
 def cap(n, a, b, art, text, hi="", row=0):
     assert 0 < b - a <= 2.47, (n, a, b); caps.append(dict(n=n, start=round(a, 5), end=round(b, 5), art=art, caption=text, highlight=hi, row=row, who=rec.get(n, {}).get("who", "")))
-SPLIT = {"11": "あと9時間！？"}
+SPLIT = {"11": "あと9時間！？", "12": "はぁ…"}
 GAP = .09; t = .2; end = 0; cut = 0; prev = None; rows = [r.split("|") for r in CUES]
 for i, (n, yomi, hi, br, body, over) in enumerate(rows):
     r = rec[n]; over = float(over)          # 正の数＝前の声にかぶせる秒、負の数＝間
@@ -82,7 +82,7 @@ for i, (n, yomi, hi, br, body, over) in enumerate(rows):
         for z, (c0, c1, tx) in enumerate(((t, m, txt[:i]), (m, end + .03, txt[i:]))): cap(n, c0, min(c1, c0 + 2.46), "talk" + n + "_" + "12"[z], tx.rstrip("、") if not z else tx, hi if hi in tx else "")
     else: cap(n, t, min(end + .03, t + 2.46), "talk" + n, txt, hi, 1 if over > 0 else 0)
     if over > 0: caps[-2]["up"] = True
-TAIL = .95    # 札を読む時間
+TAIL = 1.45    # 札を読む時間
 T = np.ceil((end + TAIL) * 30) / 30; prev["t1"] = round(T, 4)
 for v in voices:
     c = v.pop("cue"); hold = 0
@@ -90,7 +90,7 @@ for v in voices:
 shots[-1]["end"] = float(round(T, 5))   # 最後の引きの画は、1回でつなげて引く
 vt = {v["n"]: v for v in voices}; voices = [v for v in voices if v["who"]]
 sh = lambda n, name: next(c for c in shots if c["n"] == n and c["name"] == name)
-cap("12", vt["12"]["start"], vt["12"]["end"], "note12", "1時間後")
+cap("12", vt["12"]["start"], vt["12"]["start"] + 2.4, "note12", "1時間後")
 cap("14", vt["14"]["start"], vt["14"]["end"], "note14", "3時間後")
 cap("18", vt["18"]["start"], vt["18"]["end"], "note18", "夕方5時")
 cap("23", sh("23", "end")["start"] + .55, T, "result", "あなたは、普通車です。")

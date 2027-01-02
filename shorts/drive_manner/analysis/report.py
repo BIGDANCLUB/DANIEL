@@ -30,4 +30,4 @@ o += ["", "## 5 読みとれること", """
 ## 6 気をつけること
 - 18本と少なく、項目どうしが重なっている（10話＝金森・SA・出られない・セリフ入り題名が全部いっしょ）。「原因」とは言い切れない。
 - 「最初の何秒で見るのをやめたか」「スワイプされずに見られた割合」は公開データにない。YouTube Studio の画面が必要。"""]
-open("REPORT.md", "w").write("\n".join(o) + "\n"); print("\n".join(o)[:200]); print(len(o))
+o.append(open("add7.md").read()); open("REPORT.md", "w").write("\n".join(o) + "\n"); print("\n".join(o)[:200]); print(len(o))

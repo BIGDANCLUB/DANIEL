@@ -1,4 +1,4 @@
-# DM-027 投稿用（試し：shorts/release/preview/DM-027_preview.mp4）
+# DM-027 投稿用（本番。1080×1920・54.5秒：shorts/release/drive_manner/DM-027.mp4）
 ## タイトル
 ```
 「すぐ戻るって！」フェリーの列に停めて海鮮丼を食べた男の末路 #ドライブマナー #shorts

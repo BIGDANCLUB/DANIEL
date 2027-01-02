@@ -62,10 +62,13 @@ def main():
             g = graph(name, s["prompt"], s.get("sec", 5), s.get("seed", 100 + k), s.get("loop", True))
             r = json.loads(req("/prompt", json.dumps({"prompt": g}).encode(), {"Content-Type": "application/json"}))
             jobs.append((iid, k, r["prompt_id"])); print("頼んだ", iid, k, r["prompt_id"], r.get("node_errors") or "", flush=True)
+    miss = 0
     while jobs:
         time.sleep(10)
         for j in list(jobs):
-            iid, k, pid = j; h = json.loads(req("/history/" + pid)).get(pid)
+            iid, k, pid = j
+            try: h = json.loads(req("/history/" + pid, t=30)).get(pid)
+            except RuntimeError: miss += 1; print("つながらない", miss, flush=True); assert miss < 20; break
             if not h: continue
             jobs.remove(j); st = h["status"]; ms = {m[0]: m[1].get("timestamp", 0) for m in st.get("messages", [])}
             out = [f for o in h["outputs"].values() for v in o.values() if isinstance(v, list) for f in v if isinstance(f, dict) and "filename" in f and f["filename"].endswith(".mp4")]

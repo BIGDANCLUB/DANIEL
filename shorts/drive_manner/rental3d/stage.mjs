@@ -61,7 +61,7 @@ export async function createSet({ actors = true, sun } = {}) {
     const V = 11, later = L === 'later'; let x = 74 - V * t, sx, sz = LEFT, yaw = 0, ry = -PI / 2, rz = LEFT, brake = false, roll = V * g, sroll = roll; if (nm === 'limit') x = 35.5 - V * q; sign.position.set(nm === 'limit' ? 27 : -200, .12, 8.3)
     if (L === 'road') {
       const r = nm === 'recRear' ? 3 : nm === 'recFront' ? 5.5 : n; if (/^rec/.test(nm)) x = 70 - V * q
-      const gap = r === 1 ? GAPB + 1.3 * (1 - E(t, -.3, 1.3)) : GAPB + .28 * sin(g * 2.1); sx = x + 1.69 + gap + 2.6
+      const gap = r === 1 ? GAPB - .35 + .9 * (1 - E(t, -.3, 1.3)) : GAPB + .28 * sin(g * 2.1); sx = x + 1.69 + gap + 2.6
       if (nm === 'recRear') sx = x + 1.69 + 2.6 + GAPB + 5 * (1 - E(q, -.1, .7))
       if (r === 5 || r === 5.5) { const a = r === 5.5 ? q + .55 : t + 1.15; sx = r === 5.5 ? x - .2 - 2.9 * E(q, -.1, .8) : x + .55 - .25 * sin(g); sz = RIGHT + 1.15 * E(a, 0, r === 5.5 ? 1.1 : 2.6) + .05 * sin(g * 3); yaw = .05 * sin(PI * E(a, 0, 2.6)) }
       if (r === 6) { const a = E(t, 0, .22), b = E(t, .35, .9); sx = x + .35; sz = 2.95 + (TOUCH - 2.95) * a - .55 * b; yaw = .07 * a - .10 * b; rz = LEFT + .16 * a * (1 - .5 * b); ry += .03 * sin(PI * E(t, .05, .6)); brake = t > .3 }

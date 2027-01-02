@@ -31,8 +31,9 @@ int main() {
     portrait();
     expressionPaint();
     effects();
-    crop();
+    // Build the shared scalp after the moving facial features.
     shapeHead();
+    crop();
     tracksuit();
     makePalms();
     sandals();

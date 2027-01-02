@@ -11,7 +11,7 @@ model: out/sorikomi_v1.vrm
 out/sorikomi_v1.vrm: .tmp/build thumb.png finish.py
 	.tmp/build
 	python3 -B finish.py
-tmv .tmp/preview.vrm $@
+	mv .tmp/preview.vrm $@
 test: model
 	node check.cjs
 	node render.cjs test

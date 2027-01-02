@@ -1,103 +1,27 @@
 #pragma once
 namespace atelier {
-// Use the same coordinates as the face. Angle zero is the middle of the forehead.
-double hairEdge(double a) {
-    static const Curve line{{0, 70},     {.42, 71},    {.58, 73},   {.61, 74},   {.699, 96},
-                            {.91, 100},  {1.055, 140}, {1.15, 141}, {1.22, 127}, {1.46, 121},
-                            {1.76, 140}, {2.25, 156},  {2.63, 158}, {pi, 157}};
-    return line(abs(a));
-}
-V cropPoint(double a, double y) {
-    double c = cos(a), s = sin(a), d = sqrt(max(.0000001, 1 - sq((y - 102) / 76)));
-    V p = {58 * s * d, y, 4 + (c > 0 ? 67 : 71) * c * d};
-    if (y < 49)
-        return p;
-    double w = head.w(y);
-    V q = c >= 0 ? v2::surface(w * s, y) : V{w * s, y, skullCenter(y) + (skullCenter(y) - head.b(y)) * c};
-    double r = 1.27 + 1.86 * smooth(140, 80, y) - 2.22 * smooth(.98, .66, abs(a));
-    q += V{s, 0, c} * r;
-    double blend = max(smooth(79, 116, y), smooth(.94, .63, abs(a)) * smooth(51, 73, y));
-    p = mix(p, q, blend);
-    if (c > 0)
-        p.z = max(p.z, q.z - .68);
-    double joint = smooth(hairEdge(a) - 15, hairEdge(a), y);
-    p = mix(p, q, joint);
-    return p;
-}
-double stripe(double a, double y) {
-    double t = sat((a - .58) / 2.03);
-    double trace = 78.8 + 30 * t + 2 * t * t;
-    double gap = 11.1 - 2.6 * t;
-    double dist = min(abs(y - trace), abs(y - trace - gap));
-    double w = (2.8 - .96 * t) * smooth(2.79, 2.16, a);
-    return smooth(w + .21, w - .20, dist) * smooth(.59, .625, a) * smooth(2.65, 2.59, a);
-}
-void crop() {
-    part("04 / Buzz cut and double razor lines");
-    Bitmap map(2048, 1024);
-    for (int i = 0; i < map.w; i++) {
-        double a = tau * ((i + .5) / map.w - .5), b = abs(a);
-        for (int j = 0; j < map.h; j++) {
-            double y = 5 + 182 * (j + .5) / map.h;
-            double fade = smooth(97 + 5 * smooth(1, 2, b), 135 + 20 * smooth(1.3, 2.6, b), y);
-            // Stubble clumps turn over within two millimetres, even on the fade.
-            double l =
-                noise(408 * a + .37 * y + 1.5 * sin(a * 4 + y * .034) + 1023 * floor(y * .63 + rnd(i))) -
-                .5;
-            double dots = rnd(i + map.w * j) - .5;
-            double shaft = noise(121 * a + 1.9 * y + sin(a * 6) + noise(16 * a + .6 * y)) - .5;
-            double tuft = noise(591 * a + 3.5 * sin(2 * a) + 3.8 * noise(.26 * y + floor(123 * a))) - .5;
-            double tone = l * 9 + shaft * 13 + dots * 35 + tuft * 27 + 6 * bell(y, 58, 18) * cos(a);
-            V hair = rgb(0x302d31) + V{tone, tone, tone};
-            V scalp = mix(rgb(0xcc9475), beige, .80 + .09 * cos(a));
-            V c = mix(hair, scalp, sat(.98 * fade + (l + dots) * .76 * fade));
-            c = mix(c, rgb(0xffceaa), stripe(b, y));
-            map.set(i, j, c);
-        }
-    }
-    int mat = paint("Sorikomi | dark taper fade", map);
-    auto crown = [](double a, double t) {
-        double h = hairEdge(a), y = 26 + (h - 26) * t * t;
-        V p = cropPoint(a, y);
-        double settle = smooth(h - 5, h, y);
-        p -= V{sin(a), 0, cos(a)} *
-             (settle * (.98 + 1.86 * smooth(140, 80, y) - 2.22 * smooth(.98, .66, abs(a))));
-        return Pt(p, white, .5 + a / tau, (y - 5) / 182);
-    };
-    grid(
-        mat, 240, 72, [&](double u, double v) { return crown((u - .5) * tau, v); }, 1, {.64, 0x18161d},
-        true);
-    for (auto &pt : parts.back().primitives.at(ink).pts) {
-        double side = smooth(41, 62, pt.p.y) * smooth(25, 45, pt.p.z);
-        pt.p = mix(pt.p, pt.bind, side);
-        pt.p -= Z * (.38 * side);
-    }
-    grid(
-        mat, 240, 2,
-        [&](double u, double v) {
-            double a = (u - .5) * tau;
-            auto pt = crown(a, 1);
-            pt.p -= V{sin(a), 0, cos(a)} * (v * 6.5);
-            return pt;
-        },
-        1, {}, true);
-}
-// A common change of proportions for the head, skin, lines and every pose.
+// Drawing coordinates are in 1/680 m, y increases downwards. Deform every
+// expression at its destination too, so teeth and eyelids stay registered.
 V sculpt(V p, int id) {
     if (id == 3) {
-        p.x *= .982;
-        p.y = 146 + (p.y - 157.6) * 1.32;
-        p.z -= 1.7;
+        double h = p.y - 157.6;
+        p.x = sgn(p.x) * (58.6 + .94 * (abs(p.x) - 52.45) - .068 * h);
+        p.y = 116.2 + 1.12 * h;
+        p.z = 10.2 + 1.06 * (p.z - 9.7) - .255 * h;
+        return p;
     }
-    double j = smooth(148, 200, p.y);
-    p.x *= 1.115 - .065 * j;
-    p.z = p.z * .95 + 2.1 - 5.7 * bell(p.y, 140, 6) * bell(p.x, 0, 10);
-    p.y = 23.6 + .873 * (p.y - 26) - 5.7 * j;
+    double y = p.y, x = abs(p.x), j = smooth(148, 200, y);
+    p.x *= 1.115 - .063 * j;
+    p.z = p.z * .95 + 2.1;
+    p.z -= 5 * smooth(54, -20, p.z);
+    p.z += 1.8*bell(y, 139, 7) * bell(x, 0, 9);
+    p.z += 3.8 * bell(y, 106, 17) * bell(x,0,14) - 2.2 * bell(y, 163, 12)*bell(x,0,20);
+    p.x *= 1-.084*bell(y,130,24)*smooth(41,12,p.z);
+    p.z += 1.65*bell(y,156,4)*bell(x,0,14);
+    p.z -= 5.5 * j * bell(x, 0, 22);
+    p.y = 26.1 + .852 * (y - 26) + 5.3 * j - 2.1 * j * bell(x, 0, 22);
+    p.y += 4*j*smooth(74,34,p.z)*smooth(22,0,x);
     p.y -= 8.5 * bell(p.y, 103, 34) * smooth(33, 60, p.z) * smooth(64, 101, p.y);
-    p.y += 11 * j - 3.1 * j * bell(p.x, 0, 22);
-    p.z -= 3 * j * bell(p.x, 0, 22);
-    p.z -= 11 * smooth(54, -39, p.z) * smooth(27, 84, p.y);
-    p.z += 1.2 * j;
     return p;
 }
 void shapeHead() {
@@ -114,6 +38,176 @@ void shapeHead() {
                 v.n = unit(mul(v.n, {.90, 1.146, 1.05}));
             }
         }
+    }
+}
+constexpr double topY=26.1;
+double strandV(double y) {
+    double t = sat((y - topY) / 157.);
+    return .04+.92*(.55*t+.45*sqrt(t));
+}
+double strandY(double v) {
+    return topY+157*sq((sqrt(.45*.45+2.2*sat((v-.04)/.92))-.45)/1.1);
+}
+// Signed distance to the outline in the unrolled temple and nape.
+double roots(double a, double y) {
+    a=abs(a);
+    double edge=60.3-3.8*smooth(0,.81,a);
+    double temple=.804+.052*smooth(52,73,y)+.221*smooth(73,84,y)+.055*smooth(84,115,y);
+    double side=min((a-temple)*57,117-31*(a-1.16)-y);
+    static const Curve nape{{1.35,106},{1.59,114},{1.82,127},{2.43,154},{2.52,156},{pi,155}};
+    double back=min((a-1.26)*57,nape(a)-y);
+    return max({edge-y,side,back});
+}
+double stripe(double a, double y) {
+    static const Curve upper{{.8,62.1},{1.03,62.5},{1.45,65.2},{1.85,73},{2.22,84},{2.56,97}};
+    double t=sat((a-.9)/1.66), line=upper(a), gap=11.5-1.8*t;
+    double width=(1.94+.23*t)*smooth(2.57,2.19,a);
+    double dist=min(abs(y-line),abs(y-line-gap));
+    return smooth(width+.22,width-.22,dist)*smooth(2.55,2.5,a)*smooth(.72,.78,a);
+}
+int stubble() {
+    Bitmap map(2048,1024);
+    // Each mark is a separate tapered stroke. The root direction turns
+    // around a whorl just behind the crown. Wrap stroke tips across the UV seam.
+    vector<float> strokes(map.w*map.h);
+    for(int k=0;k<65000;k++) {
+        auto random=[&](int n){return rnd(11*k+n);};
+        double a=tau*(random(0)-.5), y=topY+134*random(1);
+        double r=sqrt((y-topY)*115), dx=r+41*cos(a), dz=-41*sin(a);
+        double theta=atan2(dz,dx)+.36+1.35*(random(2)-.5);
+        double L=(3.4+2.*random(3))*(.35+.4*random(4))*mix(1.,.31,smooth(70,120,y));
+        double x0=map.w*(.5+a/tau), y0=map.h*strandV(y);
+        double mx=map.w/(tau*clamp(r,12.,62.)), my=map.h*(strandV(y+.1)-strandV(y))/.1*min(1.,r/54);
+        double tone=2*random(5)-1;
+        for(int j=0;j<=24;j++){
+            double t=j/24., d=(t-.5)*L, bend=.21*sin(t*pi)*(random(6)-.5);
+            double x=x0+mx*(d*sin(theta)+bend*cos(theta));
+            double v=y0+my*(d*cos(theta)-bend*sin(theta));
+            double w=(.11+.215*random(7))*sqrt(1.-.92*t);
+            for(int b=max(0,int(v-3));b<=min(map.h-1,int(v+3));b++)
+                for(int i=int(x-4);i<=int(x+4);i++) {
+                    double dist=hypot((i+.5-x)/mx,(b+.5-v)/max(.5,my));
+                    double value=tone*smooth(w+.13,w-.12,dist);
+                    auto &s=strokes[b*map.w+((i+map.w)%map.w)];
+                    if(abs(value)>abs(s))s=value;
+                }
+        }
+    }
+    for(int j=0;j<map.h;j++){
+        double y=strandY((j+.5)/map.h);
+        for(int i=0;i<map.w;i++){
+            double a=tau*abs((i+.5)/map.w-.5), s=strokes[i+j*map.w];
+            double d=roots(a,y), grain=rnd(i+map.w*j)-.5;
+            double fade=smooth(70+30*smooth(1.3,2.65,a),123+41*smooth(1.3,2.7,a),y);
+            double val=22*grain+22*s+3*cos(a);
+            V hair=rgb(0x3a3638)+V{val,val,val};
+            double trans=sat(.97*fade+fade*(.25*s+.34*grain));
+            V color=mix(hair,beige,trans);
+            color=mix(color,beige,stripe(a,y));
+            double cover=smooth(-.43,1.14,d+1.3*s+.74*grain);
+            map.set(i,j,mix(beige,color,cover));
+        }
+    }
+    return paint("Sorikomi | dark taper fade",map);
+}
+// Build one continuous surface, including the temples and back. The only
+// inverted hull is the silhouette of the entire head. No rim at the hairline.
+void crop() {
+    int mat=stubble();
+    auto &face=parts.front().primitives;
+    auto original=move(face.at(complexion));
+    constexpr int cap=39, N=96, W=2*N, H=cap+84;
+    auto level=[&](int j){
+        return j<cap ? 26+66*sq(double(j)/cap) : original.pts.at((12+j-cap)*97).bind.y;
+    };
+    auto angle=[](int i,double y){
+        if(abs(i)>=48)return sgn(i)*pi*abs(i)/96;
+        double w=head.w(max(y,92.)), b=min(.831*w,34.), q=abs(i);
+        double x=q<=32 ? b*q/32 : mix(b,w,sin((q-32)*pi/32));
+        return sgn(i)*asin(x/w);
+    };
+    auto point=[&](int i,int j){
+        double y=level(j), a=angle(i,y), h=topY+.852*(y-26), s=sin(a), c=cos(a);
+        static const Curve rear{{26.1,12},{27,1},{31,-12},{39,-28},{49,-41},{63,-52},
+            {78,-59},{91,-61},{106,-59.5},{124,-54},{141,-49.5},{150,-50},{159,-52},{170,-44}};
+        V p;
+        if(j<=cap) {
+            double d=sqrt(max(0.,1-sq((h-83)/56.9)));
+            p={s*61.8*d,h,12-7*d+c*(c>0?69:66)*d};
+            if(c<0)p.z=12-7*d+(12-7*d-rear(h))*c;
+            double f=smooth(49,82.33,h);
+            if(f>0 && c>=0) p=mix(p,sculpt(v2::surface(head.w(y)*s,y),1),f);
+            if(f>0 && c<0) {
+                p.x=mix(p.x,1.115*head.w(y)*s,f);
+                p.z+=f*(1+c)*(sculpt(v2::surface(head.w(y),y),1).z-(12-7*d));
+            }
+        } else if(abs(i)<=48) {
+            p=original.pts.at((12+j-cap)*97+48+i).p;
+        } else {
+            V side=sculpt(v2::surface(head.w(y),y),1);
+            V back=sculpt({head.w(y)*s,y,skullCenter(y)+(skullCenter(y)-head.b(y))*c},1);
+            p={side.x*s,side.y,side.z+(side.z-rear(h))*c};
+            double nape=smooth(0,-.59,c)*smooth(118,150,h);
+            p=mix(p,V{46.2*s,h,4+(4-rear(h))*c},nape);
+            p=mix(p,back,smooth(178,190,y));
+            p.y+=5.2*bell(y,197,6.5)*smooth(47,10,abs(p.x))*smooth(0,-.66,c)*smooth(207,202,y);
+        }
+        double distance=roots(a,h);
+        V normal=unit({s, -max(0.,80-h)/max(1.,hypot(p.x,p.z-12)), c});
+        p+=normal*(.82*smooth(-.4,5.,distance)*smooth(155,110,h));
+        double jaw=smooth(49,53,abs(i))*smooth(147,160,y)*smooth(-4,14,p.z);
+        V col=mix(white,rgb(0xb58878),max(jaw,smooth(184,191,y)));
+        return Pt(p,col,.5+a/tau,strandV(h));
+    };
+    // Keep the original vertex positions along the 64 x 24 mouth opening.
+    // Partition triangles by UV map, independent of the painted haircut.
+    part("04 / Buzz cut and double razor lines");
+    grid(mat,W,H,[&](double u,double v){return point(lround(u*W)-N,lround(v*H));},
+         1,{.73,0x251c21},true);
+    auto &m=parts.back().primitives.at(mat);
+    auto &line=parts.back().primitives.at(ink);
+    auto &front=parts.front().primitives;
+    Mesh skinFace=move(original);
+    front.erase(skin);
+    front.erase(ink);
+    skinFace.idx.clear();
+    vector<unsigned> cut, contour;
+    for(int j=0;j<H;j++)for(int i=0;i<W;i++){
+        int row=j-cap+12, col=i-N+48;
+        if(row>=52 && row<76 && col>=16 && col<80)continue;
+        int start=(j*W+i)*6;
+        bool bare=row>=12 && col>=0 && col<96 && (row>=52 || (col>=13 && col<83));
+        for(int k=start;k<start+6;k++){
+            int ix=m.idx[k];
+            if(bare)skinFace.idx.push_back((ix/(W+1)-cap+12)*97+ix%(W+1)-N+48);
+            else cut.push_back(ix);
+            contour.push_back(line.idx[k]);
+        }
+    }
+    // The mandibular edge runs down from the lobe and turns toward
+    // the chin. Read the triangles directly to keep the stroke on the skin.
+    for(int side:{-1,1}){
+        wire([&](double t){
+            static const vector<V> edge={{49,48},{50.2,56},{51.6,64},{51,70},{48,76},{44,81},{34,86},{19,90},{0,92}};
+            V q=spline(edge,t);
+            double u=N+side*q.x,v=q.y+cap-12;
+            int i=floor(u),j=floor(v);
+            double x=u-i,y=v-j;
+            auto at=[&](int a,int b){return m.pts[(j+b)*(W+1)+i+a].p;};
+            return x+y<1?at(0,0)*(1-x-y)+at(1,0)*x+at(0,1)*y:
+                         at(1,1)*(x+y-1)+at(1,0)*(1-y)+at(0,1)*(1-x);
+        },rgb(0x633a32),.485,94,.53);
+    }
+    m.idx=move(cut);
+    line.idx=move(contour);
+    front[complexion]=move(skinFace);
+    for(auto &v:line.pts){
+        double nose=bell(v.bind.x,0,12)*bell(v.bind.y,116,12);
+        // Inside the eye sockets the ink hull otherwise cuts across the cheek.
+        double socket=smooth(6,12,abs(v.bind.x))*smooth(54,42,abs(v.bind.x))*smooth(68,84,v.bind.y)*smooth(133,119,v.bind.y)*smooth(21,38,v.bind.z);
+        v.p=mix(v.p,v.bind-Z*.19,socket);
+        v.p=mix(v.p,v.bind,.52*nose);
+        v.c=mix(v.c,rgb(0x955c46),.72*nose);
     }
 }
 void effects() {

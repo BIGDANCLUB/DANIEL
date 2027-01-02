@@ -7,7 +7,7 @@ export function cameraFor(set, name, u, id = '', s = {}) {
   const front = (q, d, side, dy, fov, ay = 0, x = {}) => { const p = P(q), r = c.who[q].rotation.y, a = Math.sin(r), b = Math.cos(r); return lens([p.x + a * d + b * side, p.y + .06 + dy, p.z + b * d - a * side], [p.x, p.y + .06 + ay, p.z], fov, { radius: 6, ...x }) }, lh = (o, q) => o.worldToLocal(P(q).clone()).toArray(), mh = () => lh(set.rent, 'M'), kh = () => lh(set.black, 'K')
   const miF = (d, side, dy, fov, ay = 0, x) => { const h = mh(); return R([h[0] + side, h[1] + .06 + dy, h[2] + d], [h[0], h[1] + .05 + ay, h[2]], fov, x) }, maF = (d, side, dy, fov, ay = 0, x) => { const h = kh(); return B([h[0] + side, h[1] + .06 + dy, h[2] + d], [h[0], h[1] + .05 + ay, h[2]], fov, x) }
   switch (name) {
-    case 'first': return lens([rp.x - .3 - .5 * u, 1.75, -3.0], [rp.x + 1.35, .95, 5.0], 53 - 3 * u, { radius: 11 })
+    case 'first': return lens([rp.x + .3 - .5 * u, 1.75, -3.6], [rp.x + 2.0, 1.15, 5.0], 58 - 3 * u, { radius: 11 })
     case 'mShout': return maF(1.0, .30, .02, 50 - 3 * u, -.10)
     case 'back': return R([0, 1.34, -.62], [0, 1.06, -3.4], 62 - 4 * u, { glass: 'rent' })
     case 'mina': return miF(.70, .16, .13, 52 - 4 * u, -.03, { glass: 'rent' })

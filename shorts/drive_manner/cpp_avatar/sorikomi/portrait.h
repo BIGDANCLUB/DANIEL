@@ -12,8 +12,7 @@ double cheekPlane(double a, double y) {
 // the union of the shadows so overlapping features never darken twice.
 V complexionAt(double x, double y) {
     double a = abs(x);
-    double hairline = 71.4 + 2.2 * smooth(14., 31., a) + 14 * smooth(32., 44., a);
-    double shadow = .69 * smooth(hairline + .95, hairline - 2.1, y);
+    double shadow = 0;
     auto cast = [&](double depth) { shadow = max(shadow, depth); };
     double brow = 116 - .36 * (a - 13);
     cast(.46 * bell(a, 19, 15) * bell(y, brow, 6.8));

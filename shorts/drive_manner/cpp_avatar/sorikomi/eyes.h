@@ -114,7 +114,7 @@ struct Eye {
                     y0 -= 2.1;
                 if (key == "pale")
                     y0 = 121.1;
-                double f = key == "pale" ? .38 : key == "surprised" ? .67 : .96;
+                double f = key == "pale" ? .69 : key == "surprised" ? .77 : .96;
                 V p = surface(s * (x0 + 4.13 * f * h), y0 + 4.53 * f * k) + Z * (.629 + .042 * (1 - r * r));
                 return Pt(p, white, .5 + .5 * s * h, .5 + .5 * k);
             },

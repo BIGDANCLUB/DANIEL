@@ -1,0 +1,115 @@
+{
+ "A01_books": [
+  {
+   "sec": 5,
+   "prompt": "Night, warm living room. Steam curls up from the two green tea cups. The long paper receipts in the pile slide and settle slightly as if just dropped, the hanging lamp sways very slightly and its warm light shimmers across the gold threads of the three book covers. Snow falls outside the dark window.",
+   "loop": false
+  }
+ ],
+ "A02_wall_chart": [
+  {
+   "sec": 4,
+   "prompt": "Night living room. The elderly man stands looking up at the wall chart, his shoulders sink as he lets out a sigh. At the table the elderly woman looks down and turns one small receipt in her hand, blinks. Steam rises from the teapot, the lamp light glows, snow falls outside.",
+   "loop": false
+  }
+ ],
+ "A03_makoto_slump": [
+  {
+   "sec": 3.7,
+   "prompt": "Close view of the seated elderly man with a bandaged ankle on the stool. He lowers his head a little more, closes his eyes, lets out a long disappointed breath, his shoulders sink. Snow falls outside the window.",
+   "loop": false
+  }
+ ],
+ "A04_setsuko_opens": [
+  {
+   "sec": 5.8,
+   "prompt": "Night, warm living room. The elderly woman looks at the man with a gentle questioning smile, blinks, tilts her head slightly and her lips move softly as if asking a question, holding the open book still. The man keeps his hand on his head, blinks slowly and his eyes drift upward, trying hard to remember. Steam rises from the tea cups, the hanging lamp glows warmly, snow falls slowly outside the window.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The elderly man, hand on his head, opens his mouth slightly to mumble a short answer, then looks away embarrassed. The elderly woman keeps smiling quietly and blinks, holding the open book still. Steam rises from the tea cups, snow falls outside the window.",
+   "loop": true
+  }
+ ],
+ "B01_makoto_office": [
+  {
+   "sec": 7.2,
+   "prompt": "Daytime office. The confident section manager in the navy suit stands beside the red bar chart, his raised fist pumps slightly with energy, he nods. The seated staff seen from behind shift slightly and nod. Sunlight moves softly through the window blinds.",
+   "loop": true
+  },
+  {
+   "sec": 7.2,
+   "prompt": "The manager in the navy suit speaks with passion, his mouth opening and closing, his open hand gestures gently toward the red bar chart. One seated staff member turns her head slightly and writes a note. Sunlight glows through the blinds.",
+   "loop": true
+  },
+  {
+   "sec": 7.2,
+   "prompt": "The manager in the navy suit looks over his staff with a proud smile, chest out, breathing deeply, blinking. The staff seen from behind look up at him, hair moving slightly. Soft sunlight.",
+   "loop": true
+  }
+ ],
+ "B01b_farewell": [
+  {
+   "sec": 5.8,
+   "prompt": "Farewell party in a Japanese restaurant. The smiling grey-haired man and the young man in the dark suit hold the white card together between them, both bow their heads slightly. The guests behind clap their hands happily. The paper lantern glows.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The young man in the dark suit speaks with bright gratitude, his mouth moving, eyes shining. The grey-haired man listens and smiles warmly, nodding. The guests in the background clap and laugh. Both keep holding the white card still.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The grey-haired man laughs shyly, shoulders shaking gently, eyes closed with joy. The young man looks at him with respect. The guests in the background clap softly. Flowers sway slightly.",
+   "loop": true
+  }
+ ],
+ "B02_setsuko_kinder": [
+  {
+   "sec": 5.8,
+   "prompt": "Sunny kindergarten garden. The young teacher in the pink apron crouches, smiling and blinking, pointing gently at the small pill bug on the leaf. The little child in the yellow hat leans forward a little with wonder. Grass and flowers sway in the breeze.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The teacher talks softly to the child, her lips moving, and smiles. The child looks at the pill bug, blinks and breaks into a delighted smile. The pill bug crawls very slowly on the leaf. Leaves sway in the breeze.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The teacher and the child quietly watch the pill bug together, both blinking and smiling, hair moving gently in the breeze. Sunlight flickers through the leaves, flowers sway.",
+   "loop": true
+  }
+ ],
+ "B03_hikawa_sando": [
+  {
+   "sec": 6.5,
+   "prompt": "Fresh green shrine avenue in the morning. The elderly man looks down at his wristwatch with a bored face, mouth moving as he mutters. The elderly woman with the sun hat looks up at the branch with delight and smiles. Sunlight rays shift, leaves rustle, a few leaves drift down.",
+   "loop": true
+  },
+  {
+   "sec": 6.5,
+   "prompt": "The elderly woman gently touches the tip of the branch and smiles, her lips moving. The elderly man taps his wristwatch and nods seriously. Young green leaves sway, dappled light moves over the gravel path.",
+   "loop": true
+  }
+ ],
+ "B04_first_goshuin": [
+  {
+   "sec": 5.8,
+   "prompt": "Shrine office in spring. The shrine maiden politely bows her head slightly as she hands over the dark blue book with both hands. The elderly woman in the sun hat receives it with a happy smile. The man behind watches, blinking. Cherry blossom petals drift in the air.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The elderly woman looks at the book with sparkling eyes and smiles. The man behind her leans in a little with interest. The shrine maiden smiles gently. Petals drift past, sleeves and hair move softly in the breeze.",
+   "loop": true
+  },
+  {
+   "sec": 5.8,
+   "prompt": "The man raises his eyebrows, impressed, and nods with a smile, his mouth moving as he speaks. The elderly woman smiles and blinks. Cherry blossom petals drift by.",
+   "loop": true
+  }
+ ]
+}

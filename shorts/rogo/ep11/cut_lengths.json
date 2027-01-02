@@ -1,270 +1,282 @@
 {
  "A01_books": {
   "first_start": 0.0,
-  "longest_sec": 11.31
+  "longest_sec": 4.64
  },
  "A02_wall_chart": {
-  "first_start": 11.86,
-  "longest_sec": 7.82
+  "first_start": 12.41,
+  "longest_sec": 3.56
  },
  "A03_makoto_slump": {
-  "first_start": 20.23,
+  "first_start": 21.33,
   "longest_sec": 2.36
  },
  "A04_setsuko_opens": {
-  "first_start": 23.14,
+  "first_start": 24.24,
   "longest_sec": 11.05
  },
  "B01_makoto_office": {
-  "first_start": 34.74,
+  "first_start": 35.84,
   "longest_sec": 21.79
  },
  "B01b_farewell": {
-  "first_start": 57.08,
+  "first_start": 58.18,
   "longest_sec": 16.2
  },
  "B02_setsuko_kinder": {
-  "first_start": 73.83,
+  "first_start": 74.93,
   "longest_sec": 15.94
  },
  "B03_hikawa_sando": {
-  "first_start": 90.32,
-  "longest_sec": 26.66
+  "first_start": 106.6,
+  "longest_sec": 12.03
  },
  "B04_first_goshuin": {
-  "first_start": 117.53,
+  "first_start": 119.18,
   "longest_sec": 15.63
  },
  "B05_page_closeup": {
-  "first_start": 133.71,
+  "first_start": 135.36,
   "longest_sec": 10.96
  },
  "C01_library": {
-  "first_start": 145.22,
+  "first_start": 146.87,
   "longest_sec": 8.0
  },
  "MAP1_ichinomiya": {
-  "first_start": 153.77,
+  "first_start": 155.42,
   "longest_sec": 9.9
  },
  "C01b_wall_first": {
-  "first_start": 164.22,
+  "first_start": 165.87,
   "longest_sec": 15.36
  },
  "C02_plan": {
-  "first_start": 180.13,
+  "first_start": 181.78,
   "longest_sec": 10.3
  },
  "C03_goods": {
-  "first_start": 190.98,
+  "first_start": 192.63,
   "longest_sec": 14.24
  },
  "D01_rental_car": {
-  "first_start": 205.77,
+  "first_start": 207.42,
   "longest_sec": 8.68
  },
  "MAP2_five_shrines": {
-  "first_start": 215.0,
+  "first_start": 216.65,
   "longest_sec": 11.04
  },
  "D02_hurry": {
-  "first_start": 226.59,
+  "first_start": 228.24,
   "longest_sec": 17.35
  },
  "D04_lunch_car": {
-  "first_start": 244.49,
+  "first_start": 246.14,
   "longest_sec": 8.9
  },
  "D05_closed": {
-  "first_start": 253.94,
+  "first_start": 255.59,
   "longest_sec": 9.88
  },
  "D06_one_more_night": {
-  "first_start": 264.37,
+  "first_start": 266.02,
   "longest_sec": 13.57
  },
  "D03_queue": {
-  "first_start": 278.49,
+  "first_start": 280.14,
   "longest_sec": 22.83
  },
  "E01_chart_summer": {
-  "first_start": 301.87,
+  "first_start": 303.52,
   "longest_sec": 7.76
  },
  "E02_airport_run": {
-  "first_start": 310.18,
+  "first_start": 311.83,
   "longest_sec": 4.29
  },
  "MAP6_kyushu": {
-  "first_start": 315.02,
+  "first_start": 316.67,
   "longest_sec": 8.13
  },
  "E02b_hakata_night": {
-  "first_start": 323.7,
+  "first_start": 325.35,
   "longest_sec": 10.4
  },
  "E02c_bento_hotel": {
-  "first_start": 334.65,
+  "first_start": 336.3,
   "longest_sec": 9.39
  },
  "E03_setsuko_stays": {
-  "first_start": 344.59,
+  "first_start": 346.24,
   "longest_sec": 9.73
  },
  "E03b_shikoku_heat": {
-  "first_start": 354.87,
+  "first_start": 356.52,
   "longest_sec": 11.61
  },
  "E03c_solo_dinner": {
-  "first_start": 367.03,
+  "first_start": 368.68,
   "longest_sec": 11.81
  },
  "E04_no_one": {
-  "first_start": 379.39,
+  "first_start": 381.04,
   "longest_sec": 23.89
  },
  "F01_december": {
-  "first_start": 403.83,
+  "first_start": 405.48,
   "longest_sec": 15.01
  },
  "MAP3_sado": {
-  "first_start": 419.39,
+  "first_start": 421.04,
   "longest_sec": 11.92
  },
  "F02_watatsu": {
-  "first_start": 431.86,
+  "first_start": 433.51,
   "longest_sec": 4.89
  },
  "F03_rough_sea": {
-  "first_start": 437.3,
+  "first_start": 438.95,
   "longest_sec": 10.4
  },
  "F04_inn_alone": {
-  "first_start": 448.25,
+  "first_start": 449.9,
   "longest_sec": 12.7
  },
  "F04b_phone": {
-  "first_start": 461.5,
+  "first_start": 463.15,
   "longest_sec": 15.0
  },
  "F04c_home_late": {
-  "first_start": 477.05,
-  "longest_sec": 11.47
+  "first_start": 478.7,
+  "longest_sec": 10.97
  },
  "F05_stairs_fall": {
-  "first_start": 488.4,
+  "first_start": 490.22,
   "longest_sec": 14.81
  },
  "G01_home_bandage": {
-  "first_start": 503.76,
+  "first_start": 505.58,
   "longest_sec": 12.59
  },
  "G02_back_memory": {
-  "first_start": 516.9,
+  "first_start": 518.72,
   "longest_sec": 12.6
  },
  "G03_silence": {
-  "first_start": 530.05,
+  "first_start": 531.87,
   "longest_sec": 6.16
  },
  "G04_birthday": {
-  "first_start": 536.76,
+  "first_start": 538.58,
   "longest_sec": 21.06
  },
  "G05_ledger": {
-  "first_start": 558.37,
+  "first_start": 560.19,
   "longest_sec": 19.81
  },
  "G06_kinder_notes": {
-  "first_start": 578.73,
+  "first_start": 580.55,
   "longest_sec": 37.28
  },
  "H01_take_down": {
-  "first_start": 616.06,
+  "first_start": 617.88,
   "longest_sec": 11.07
  },
  "H02_hikawa_again": {
-  "first_start": 627.68,
+  "first_start": 629.5,
   "longest_sec": 10.44
  },
  "MAP4_near_home": {
-  "first_start": 638.67,
+  "first_start": 640.49,
   "longest_sec": 10.98
  },
  "H03_local_train": {
-  "first_start": 650.2,
+  "first_start": 652.02,
   "longest_sec": 10.06
  },
  "H04_nukisaki_down": {
-  "first_start": 660.81,
+  "first_start": 662.63,
   "longest_sec": 13.68
  },
  "H05_notebook_line": {
-  "first_start": 675.04,
+  "first_start": 676.86,
   "longest_sec": 14.23
  },
  "H05b_sawara_boat": {
-  "first_start": 689.82,
+  "first_start": 691.64,
   "longest_sec": 21.19
  },
  "H05c_subordinate": {
-  "first_start": 711.56,
+  "first_start": 713.38,
   "longest_sec": 17.22
  },
  "H06_chichibu": {
-  "first_start": 729.33,
+  "first_start": 731.15,
   "longest_sec": 19.56
  },
  "H07_soba": {
-  "first_start": 749.44,
+  "first_start": 751.26,
   "longest_sec": 11.24
  },
  "J01_azusa": {
-  "first_start": 761.23,
+  "first_start": 763.05,
   "longest_sec": 8.3
  },
  "MAP5_suwa": {
-  "first_start": 770.08,
+  "first_start": 771.9,
   "longest_sec": 12.03
  },
  "J02_two_days": {
-  "first_start": 782.66,
+  "first_start": 784.48,
   "longest_sec": 13.93
  },
  "J03_onbashira": {
-  "first_start": 797.14,
+  "first_start": 798.96,
   "longest_sec": 17.51
  },
  "J03b_birthday_dinner": {
-  "first_start": 815.2,
+  "first_start": 817.02,
   "longest_sec": 15.68
  },
  "J04_morning_shrine": {
-  "first_start": 831.43,
+  "first_start": 833.25,
   "longest_sec": 10.15
  },
  "J05_receive": {
-  "first_start": 842.13,
+  "first_start": 843.95,
   "longest_sec": 8.7
  },
  "J06_parking_again": {
-  "first_start": 851.38,
+  "first_start": 853.2,
   "longest_sec": 17.42
  },
  "J07_big_tree": {
-  "first_start": 869.35,
+  "first_start": 871.17,
   "longest_sec": 24.64
  },
  "K01_new_wall": {
-  "first_start": 994.57,
+  "first_start": 996.39,
   "longest_sec": 13.55
  },
  "K02_twenty_years": {
-  "first_start": 1008.67,
+  "first_start": 1010.49,
   "longest_sec": 8.49
  },
  "K03_sando_morning": {
-  "first_start": 1017.71,
+  "first_start": 1019.53,
   "longest_sec": 9.75
+ },
+ "MAP7_cost": {
+  "first_start": 5.19,
+  "longest_sec": 6.67
+ },
+ "MAP8_count42": {
+  "first_start": 16.52,
+  "longest_sec": 4.26
+ },
+ "MAP9_hikawa": {
+  "first_start": 91.42,
+  "longest_sec": 14.63
  }
 }

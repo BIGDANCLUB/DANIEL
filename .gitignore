@@ -34,3 +34,4 @@ shorts/rogo/analysis/*.gemfile
 shorts/rogo/*/thumb_[A-Z].png
 _work/
 __pycache__/
+shorts/rogo/*/h3/

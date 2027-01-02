@@ -1,4 +1,4 @@
-# 絵を MiniMax H3（Colab の ComfyUI）で動画素材にする。最初と最後のコマを同じ絵にして、くり返してもつながるようにする。
+# 絵を pi-H3 1.5（MiniMax H3 の高速版。Colab の ComfyUI、入れ方は colab_pi_h3.py）で動画素材にする。最初と最後のコマを同じ絵にして、くり返してもつながるようにする。
 #   H3_URL=https://xxxx.trycloudflare.com python3 h3_comfy.py ep11 [ID …]
 # 指示は epXX/h3_shots.json：{"ID": [{"sec": 5, "prompt": "...", "loop": true}, …]}。できた動画は epXX/h3/<ID>_<番号>.mp4（音なし）。
 import json, os, sys, time, urllib.request, urllib.parse, subprocess, uuid
@@ -30,16 +30,23 @@ def graph(img, prompt, sec, seed, loop):
     i2v = {"clip": ["3", 0], "vae": ["4", 0], "prompt": prompt + STYLE, "width": W, "height": H, "length": n, "first_frame": ["6", 0]}
     if loop: i2v["last_frame"] = ["6", 0]
     N = lambda c, **i: {"class_type": c, "inputs": i}
-    return {"1": N("UNETLoader", unet_name="minimax_h3_fl2va_pruned_fp8_scaled.safetensors", weight_dtype="default"),
-            "2": N("LoraLoaderModelOnly", model=["1", 0], lora_name="minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors", strength_model=1.0),
+    i2v["prompt"] = ("integrated_multimodal_description: [Shot 1] " + prompt + STYLE
+                     + "\noverall_soundscape: Quiet room tone, no speech.\nnon_diegetic_music: None.")
+    return {"1": N("UNETLoader", unet_name="minimax_h3_fl2va_pruned_int8_convrot.safetensors", weight_dtype="default"),
+            "2": N("Load LakonLab Adapter", model=["1", 0], adapter_name=f"pi_h3_1_5_{STEPS}step_dwd_adapter_int8_convrot.safetensors", adapter_strength=1.0),
             "3": N("CLIPLoader", clip_name="qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", type="minimax", device="default"),
-            "4": N("VAELoader", vae_name="minimax_h3_video_vae_fp16.safetensors"),
+            "4": N("VAELoader", vae_name="minimax_h3_video_vae_int8_convrot.safetensors"),
             "5": N("LoadImage", image=img), "6": N("ImageScale", image=["5", 0], upscale_method="lanczos", width=W, height=H, crop="center"),
             "7": {"class_type": "MiniMaxH3ImageToVideo", "inputs": i2v}, "8": N("RandomNoise", noise_seed=seed),
-            "9": N("KSamplerSelect", sampler_name="euler"), "10": N("BasicScheduler", model=["2", 0], scheduler="simple", steps=STEPS, denoise=1.0),
-            "11": N("BasicGuider", model=["2", 0], conditioning=["7", 0]),
+            "16": N("MiniMaxH3SigmaShift", model=["2", 0], shift_video=12.0, shift_audio=3.0),
+            "17": {"class_type": "BlockSparseAttention", "inputs": {"model": ["16", 0], "selection": "spark-attn", "selection.keep_percent": 20.0,
+                   "start_percent": 0.0, "end_percent": 1.0, "dense_blocks": "", "min_tokens": 12288, "extra_tokens": 0,
+                   "sink_conditioning": "exact_kv_and_rows", "verbose": False}},
+            "9": N("KSamplerSelect", sampler_name="euler"),
+            "10": {"class_type": "pi-Flow Scheduler", "inputs": {"model": ["17", 0], "steps": STEPS, "min_raw_t": 0.0, "max_raw_t": 1.0, "final_step_size_scale": 0.5}},
+            "11": N("BasicGuider", model=["17", 0], conditioning=["7", 0]),
             "12": N("SamplerCustomAdvanced", noise=["8", 0], guider=["11", 0], sampler=["9", 0], sigmas=["10", 0], latent_image=["7", 1]),
-            "13": N("VAEDecodeTiled", samples=["12", 0], vae=["4", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8),
+            "13": {"class_type": "DWD Decode", "inputs": {"samples": ["12", 0]}},
             "14": N("CreateVideo", images=["13", 0], fps=24.0),
             "15": N("SaveVideo", video=["14", 0], filename_prefix="rogo/" + img[:-4], format="mp4", codec="h264")}
 

@@ -279,6 +279,13 @@ def bg_frame(path, t):
     return v["last"].copy() if v["last"] is not None else np.zeros((H, W, 3), np.float32)
 
 
+def anim(path):
+    """動く背景（1/2 ユーザー指定：背景のイラストを MiniMax H3 で動画化）。backgrounds/anim/<絵と同じ名前>.mp4 があればそれを、なければ元の絵を返す。
+    動画は tools/make_bg_loop.py で作る（くり返してもつなぎ目が出ないように、終わりを頭に重ねてある）"""
+    f = os.path.join(D.HERE, "backgrounds", "anim", os.path.splitext(os.path.basename(path))[0] + ".mp4")
+    return f if os.path.exists(f) else path
+
+
 def _sp_np(im, w, ang=0):
     def make():
         x = im.resize((int(w), max(1, int(im.height * w / im.width))), Image.LANCZOS)
@@ -611,6 +618,9 @@ def run(beats, out, bgms, jobs=4):
     durs = [b["dur"] for b in beats]
     starts = [float(x) for x in np.cumsum([0] + durs[:-1])]
     total = float(sum(durs))
+    for b, s0 in zip(beats, starts):   # 動く背景（動画）は、コマが変わっても頭にもどさず、動画全体の時刻で流し続ける
+        if b["bg"] is not None and str(b["bg"]).lower().endswith((".mp4", ".mov", ".webm")) and "bgt" not in b:
+            b["bgt"] = s0
     print(f"{len(beats)}コマ・{total:.1f}秒", flush=True)
     wav = out + ".wav"
     tmp = wav + ".bgm"

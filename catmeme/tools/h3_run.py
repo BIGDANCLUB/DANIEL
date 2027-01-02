@@ -21,6 +21,7 @@ g = {
     "16": {"class_type": "SaveVideo", "inputs": {"video": ["15", 0], "filename_prefix": "video/" + out, "format": "auto", "format.codec": "auto"}},
 }
 if not turbo: del g["7"]
+if __import__("os").environ.get("NOLAST") == "1": del g["6"]["inputs"]["last_frame"]   # 最後の絵を決めない（途中に別の物が出る時の対策。くり返しは make_bg_loop.py でつなぐ）
 def call(path, data=None, timeout=120):
     r = urllib.request.Request(U + path, data=None if data is None else json.dumps(data).encode(), headers={"Content-Type": "application/json", "User-Agent": "curl/8"})
     return json.loads(urllib.request.urlopen(r, timeout=timeout).read() or b"{}")

@@ -6,8 +6,8 @@ R = 24000; P = Path(".work"); tau = 2 * np.pi
 shots = json.loads(Path("shots.json").read_text()); lines = json.loads(Path("timing.json").read_text()); V = np.load(P / "voices.npz")
 D = shots[-1]["end"]; N = round(D * R); t = np.arange(N) / R; rng = np.random.default_rng(808)
 speech = np.zeros((N, 2)); fx = np.zeros((N, 2))
-LV = {"kanamori": .112, "minase": .112, "otoko": .108, "onna": .108, "taiko": .108, "police": .110, "clerk": .110, "trucker": .108, "staff": .108, "kakari": .108, "sailor": .108, "hoso": .100, "shima": .108}; UP = {"26": .92}
-PAN = {"kanamori": 0, "minase": .05, "otoko": .10, "onna": .10, "taiko": -.10, "police": -.05, "clerk": -.05, "trucker": .10, "staff": .05, "kakari": -.10, "sailor": .10, "hoso": 0, "shima": .10}
+LV = {"kanamori": .112, "minase": .112, "otoko": .108, "onna": .108, "taiko": .108, "police": .110, "clerk": .110, "trucker": .108, "staff": .108, "kakari": .108, "sailor": .108, "ojisan": .118, "hoso": .100, "shima": .108}; UP = {"26": .92}
+PAN = {"kanamori": 0, "minase": .05, "otoko": .10, "onna": .10, "taiko": -.10, "police": -.05, "clerk": -.05, "trucker": .10, "staff": .05, "kakari": -.10, "sailor": .10, "ojisan": .05, "hoso": 0, "shima": .10}
 def level(x):
     e = (x[:len(x) // 240 * 240].reshape(-1, 240) ** 2).mean(1); return np.sqrt(e[e > np.percentile(e, 93) * .027].mean())
 for l in lines:
@@ -69,12 +69,12 @@ def whistle(x, d, lv):   # 船の汽笛（自作）
 def gull(x, lv=.016, p=1.): # カモメ
     for k, q in enumerate((0, .21, .40)): u = T_(.17); f = (1500 - 500 * u / .17) * p; add(x + q, (np.sin(tau * np.cumsum(f) / R) + .5 * np.sin(tau * np.cumsum(f * 2.02) / R)) * np.sin(np.pi * u / .17) ** .7, lv * .85 ** k, .3)
 waves(0, st("5"), .010); waves(st("6"), at("12", "deckIn") - st("6"), .008); waves(at("14", "rampShut"), at("14", "stair") - at("14", "rampShut"), .020); waves(at("14", "stair"), st("23") - at("14", "stair"), .018); waves(st("23"), D - st("23"), .012)
-engine(0, 1.8, .016, 44, -12); engine(st("9") - .05, 1.7, .012, 34, 10); engine(at("11", "rampUp") - .05, 1.5, .018, 36, 8); knock(at("11", "rampUp") + .35, .045); knock(at("11", "rampUp") + .75, .040); engine(at("12", "deckIn"), 1.2, .014, 44, -12); engine(st("23") - .05, 1.8, .014, 36, 6)
+engine(0, 1.8, .016, 44, -12); horn(at("8", "jam") + .05, .30, .94, .026, .25); horn(at("8", "jam") + .48, .42, 1.06, .024, .1); engine(at("11", "kFront") - .03, .9, .016, 36, 22); engine(at("11", "rampUp") - .05, 1.5, .018, 36, 8); knock(at("11", "rampUp") + .35, .045); knock(at("11", "rampUp") + .75, .040); engine(at("12", "deckIn"), 1.2, .014, 44, -12); engine(st("23") - .05, 1.8, .014, 36, 6)
 add(at("14", "rampShut"), noise(.95, 9) * np.minimum(1, T_(.95) * 4) * .7, .018); hit(at("14", "rampShut") + .86, .070); whistle(at("14", "stair") + .55, 1.9, .030)
 for z in (st("18") + .2, st("20") + .2): gull(z)
 # 数は1話で15回くらいまで。話の節目だけ
 se("short_start_chirin", .02, .030, .9); se("question_hatena_maou", st("2") - .02, .026, .5); se("sparkle_kirakira_01", at("5", "bowl") + .02, .028, 1.0); se("hatena_mono_tilt", st("6") + .02, .026, .6); se("doon_heavy", st("7") + .22, .046, .9); se("whoosh_shu", at("7", "box") - .05, .030, .6)
-se("pinpoon_correct", st("9") + .5, .022, .7); se("question_hatena_maou", st("13") + .1, .022, .5); se("doon_heavy", st("15") - .03, .052, 1.0); se("shock_piano", st("18") + .02, .044, .9); se("tsukkomi_bishi", st("22") - .02, .032, .4); se("mokugyo_pokupoku", at("22", "count") + .05, .022, .9)
+se("doon_heavy", st("8") - .03, .046, .8); se("shock_piano", st("9") - .03, .040, .7); se("doon_heavy", st("15") - .03, .052, 1.0); se("shock_piano", st("18") + .02, .044, .9); se("tsukkomi_bishi", st("22") - .02, .032, .4); se("mokugyo_pokupoku", at("22", "count") + .05, .022, .9)
 se("chiin_01", st("25") - .05, .046, 1.1); se("whoosh_shu", at("26", "island") - .05, .036, .6); se("boing_fail", at("26", "island") + .55, .040, .8)
 print("効果音", sum(used.values()), "回", len(used), "種類")
 q = np.sqrt((np.pad(speech[:, 0], (0, -N % 240)).reshape(-1, 240) ** 2).mean(1)); act = np.clip(np.convolve(np.minimum(1, q / .05), np.hanning(25) / 12, "same"), 0, 1)

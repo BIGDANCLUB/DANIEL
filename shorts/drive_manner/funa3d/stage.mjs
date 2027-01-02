@@ -34,13 +34,13 @@ export async function createSet({ actors = true, sun } = {}) {
     port.visible = dock || L === 'deck' && off < 300; ship.visible = !isle || nm === 'arrive'; island.visible = isle; sea.visible = !inside
     port.position.set(0, away ? -rise : 0, away ? -off : 0); ship.position.set(0, away || inside ? 0 : rise, away || inside ? 0 : run + (L === 'shut' ? .9 * max(0, s.sec - .75) ** 2 : 0)); ship.rotation.y = 0; if (nm === 'arrive') { ship.position.set(0, rise, -90 - run); ship.rotation.y = PI }
     const sh = L === 'shut' ? smooth(s.sec, 0, .85) : 0; Ramp.rotation.x = away ? PI / 2 : pitch + (PI / 2 - pitch) * sh
-    setupPort(port, { capacity: n >= 14 && n < 23 ? 'full' : n === 10 || n === 11 ? 'one' : 'none', moored: !(away || L === 'shut') }); for (const q of ['Terminal', 'TerminalEnd']) port.getObjectByName(q).visible = L !== 'diner'
+    setupPort(port, { capacity: n >= 14 && n < 23 ? 'full' : 'none', moored: !(away || L === 'shut') }); for (const q of ['Terminal', 'TerminalEnd']) port.getObjectByName(q).visible = L !== 'diner'
     Diner.visible = L === 'diner'; if (Diner.visible) { Diner.position.set(...ROOM.slice(0, 3)); Diner.rotation.y = ROOM[3] }
     sea.position.y = away ? -.42 : 0; sea.sunset(isle); sea.uniforms.shore.value.set(0, L === 'deck' ? -off : L === 'sail' ? -900 : 0, isle ? 62 : 0); sea.uniforms.sun.value.fromArray(isle ? [-.49, .112, .88] : [-.81, 1.2, -.68]).normalize(); sea.update(t, 0, 0, away ? min(125, off) : 0)
     // ---- 金森の車
     let roll = 0, brake = false; van.visible = !(away || L === 'shut'); van.rotation.set(0, 0, 0)
-    if (n === 1) { const q = ease(k / 1.75), z = -30.2 + 8.677 * q; van.position.set(3.2, .006, z); roll = z; brake = k > .6 } else if (n < 9) van.position.set(3.2, .006, -21.523)
-    else if (n === 9) { const q = k < .35 ? 0 : (k - .35) ** 2 * 1.7; embark(van, -22.988 + min(9, q)); roll = q } else if (n === 10) { embark(van, -7.55); brake = true } else if (n === 11) { const q = nm === 'rampUp' ? -3.4 + 5.2 * s.sec : -7.55; embark(van, q); roll = q }
+    if (n === 1) { const q = ease(k / 1.75), z = -30.2 + 8.677 * q; van.position.set(3.2, .006, z); roll = z; brake = k > .6 } else if (n < 11 || nm === 'kBow') van.position.set(3.2, .006, -21.523)
+    else if (n === 11) { const q = nm === 'rampUp' ? -3.4 + 5.2 * s.sec : -22.988 + .4 * s.sec + 2.6 * s.sec ** 2; embark(van, q); roll = q }
     else if (n === 12 || n === 13) { const q = nm === 'deckIn' ? 1 - ease(k / 1.35) : 0; van.position.set(0, .006, 10 - 6.2 * q); roll = -6.2 * q; brake = nm === 'deckIn' }
     else if (isle) { if (n === 23 && nm !== 'parked') { const q = -97.2 + 8.5 * k; disembark(van, q); roll = q } else van.position.set(1.794, .006, -51.023) }
     v.roll(roll); v.lights({ brake, phase: t })
@@ -48,8 +48,8 @@ export async function createSet({ actors = true, sun } = {}) {
     for (const o of [kei, blue, kei3, ...trucks]) o.visible = false
     if (L === 'port' && n < 5) { put(blue, 3.2, -15.5); put(trucks[0], -6.4, -46); put(trucks[1], -3.2, -52) }
     if (L === 'diner') { const g = s.since(5), come = (o, x, z, a) => { const q = ease((g - a) / 1.1); if (g > a) put(o, x, z - 15 * (1 - q)) }; put(blue, 3.2, -15.5); put(trucks[0], -6.4, -18.4); come(trucks[1], 0, -18.4, .5); come(trucks[2], 6.4, -18.4, 1.3); come(trucks[3], -3.2, -18.4, 1.9); come(kei, 3.2, -26.78, 2.2) }
-    if (L === 'port' && n >= 6) { const g = n >= 9 ? 99 : n === 8 ? k : -1, fz = g < 0 ? -15.5 : 0; if (n <= 8) { if (g > 0) { embark(blue, -16.965 + min(20, 2.6 * g * g)); blue.visible = true; blue.position.y -= .009 } else put(blue, 3.2, -15.5) } else if (n === 9) { embark(blue, -11 + 7 * k); blue.visible = true }
-      if (n !== 11 || nm === 'kWin') { put(trucks[1], 0, -18.4); put(trucks[2], 6.4, -18.4); put(trucks[3], -3.2, -18.4) } else { put(trucks[1], -3.2, -31.4); put(trucks[2], 6.4, -18.4) } if (n >= 10) trucks[1].position.z = trucks[3].position.z = -26; put(trucks[0], -6.4, -18.4); put(trucks[4], 0, -31.4); put(trucks[5], 6.4, -31.4); put(trucks[6], -3.2, -44.4); put(trucks[7], -6.4, -31.4); if (n >= 10) trucks[4].position.z = -39; put(kei, 3.2, n >= 9 ? -24.5 : -26.78); put(kei3, 3.2, -31.48) }
+    if (L === 'port' && n >= 6) { const up = nm === 'rampUp'; if (n < 8) put(blue, 3.2, -15.5)      // 8番からは、前の車とトラックが船に入ったあと：金森の車だけが残って、後ろがつかえている
+      if (!up) { if (n < 8) put(trucks[1], 0, -18.4); put(trucks[2], 6.4, -18.4); put(trucks[3], -3.2, -18.4) } else { put(trucks[1], -3.2, -31.4); put(trucks[2], 6.4, -18.4) } put(trucks[0], -6.4, -18.4); put(trucks[4], 0, -31.4); put(trucks[5], 6.4, -31.4); put(trucks[6], -3.2, -44.4); put(trucks[7], -6.4, -31.4); if (up) trucks[4].position.z = -39; put(kei, 3.2, up ? -24.5 : -26.78); put(kei3, 3.2, -31.48) }
     if (inside || L === 'shut') { const y = L === 'shut' ? 1 : 0, zz = y ? ship.position.z : 0, Y = y ? rise : 0; if (!y || sh < .9) for (const [i, [x, z]] of [[3.4, 21], [-3.4, 21], [3.4, 34], [-3.4, 34], [0, 25]].entries()) put(trucks[i], x, z + zz, 0, Y); put(blue, 0, 16 + zz, 0, Y) }
     if (L === 'shut' || L === 'deck' && port.visible) { const z = port.position.z, y = port.position.y; put(kei, 1, z - 7, 0, y); put(trucks[6], 6.4, z - 31.4, 0, y); put(trucks[7], -6.4, z - 31.4, 0, y); put(trucks[8], 0, z - 31.4, 0, y) }
     Chock.visible = inside && n === 13; Chock.position.set(-.809, .007, 11.654)

@@ -77,3 +77,12 @@
 {"day": "2027-01-02", "in": 286, "out": 47, "think": null}
 {"day": "2027-01-02", "in": 202, "out": 39, "think": null}
 {"day": "2027-01-02", "in": 1362, "out": 209, "think": null}
+{"day": "2027-01-02", "rec": 1, "sec": 2.47, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-02", "rec": 1, "sec": 1.8, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-02", "rec": 1, "sec": 2.92, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-02", "rec": 1, "sec": 1.91, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-02", "rec": 1, "sec": 1.77, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-02", "rec": 1, "sec": 2.38, "model": "gemini-3.1-flash-tts-preview"}
+{"day": "2027-01-02", "in": 246, "out": 53, "think": null}
+{"day": "2027-01-02", "in": 237, "out": 47, "think": null}
+{"day": "2027-01-02", "in": 271, "out": 54, "think": null}

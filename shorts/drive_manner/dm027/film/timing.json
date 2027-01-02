@@ -85,50 +85,50 @@
  },
  {
   "n": "8",
-  "who": "kakari",
-  "file": "lines/08_kakari.wav",
-  "text": "1番の列、どうぞ！",
+  "who": "ojisan",
+  "file": "lines/08_ojisan.wav",
+  "text": "おい！後ろが、つかえてんだよ！",
   "start": 16.6,
-  "end": 17.85,
+  "end": 19.05,
   "trim10ms": [
    0,
-   125
+   245
   ]
  },
  {
   "n": "9",
   "who": "kanamori",
   "file": "lines/09_kanamori.wav",
-  "text": "おっ、動いた！出口だな！",
-  "start": 17.94,
-  "end": 19.64,
+  "text": "ひぃっ！",
+  "start": 19.14,
+  "end": 19.98,
   "trim10ms": [
    0,
-   170
+   84
   ]
  },
  {
   "n": "10",
-  "who": "kakari",
-  "file": "lines/10_kakari.wav",
-  "text": "乗りますか？",
-  "start": 19.73,
-  "end": 20.48,
+  "who": "ojisan",
+  "file": "lines/10_ojisan.wav",
+  "text": "さっさと、中に入れろ！",
+  "start": 20.07,
+  "end": 21.86,
   "trim10ms": [
    0,
-   75
+   179
   ]
  },
  {
   "n": "11",
   "who": "kanamori",
   "file": "lines/11_kanamori.wav",
-  "text": "はいはい、急いでんだよ！",
-  "start": 20.57,
-  "end": 22.69,
+  "text": "は、はいっ！今、入れます！",
+  "start": 21.95,
+  "end": 24.06,
   "trim10ms": [
    0,
-   212
+   211
   ]
  },
  {
@@ -136,8 +136,8 @@
   "who": "kanamori",
   "file": "lines/12_kanamori.wav",
   "text": "暗ぇな…駐車場か？",
-  "start": 22.78,
-  "end": 25.87,
+  "start": 24.15,
+  "end": 27.24,
   "trim10ms": [
    0,
    309
@@ -148,8 +148,8 @@
   "who": "kanamori",
   "file": "lines/13_kanamori.wav",
   "text": "なんで、みんな降りてんだ？",
-  "start": 25.96,
-  "end": 27.39,
+  "start": 27.33,
+  "end": 28.76,
   "trim10ms": [
    0,
    143
@@ -160,8 +160,8 @@
   "who": "hoso",
   "file": "lines/14_hoso.wav",
   "text": "ご乗船、ありがとうございます。",
-  "start": 27.48,
-  "end": 29.26,
+  "start": 28.85,
+  "end": 30.63,
   "trim10ms": [
    0,
    178
@@ -172,8 +172,8 @@
   "who": "kanamori",
   "file": "lines/15_kanamori.wav",
   "text": "ご乗船！？",
-  "start": 29.35,
-  "end": 30.28,
+  "start": 30.72,
+  "end": 31.65,
   "trim10ms": [
    0,
    93
@@ -184,8 +184,8 @@
   "who": "kanamori",
   "file": "lines/16_kanamori.wav",
   "text": "おい、降ろせ！俺は乗らねぇ！",
-  "start": 30.37,
-  "end": 32.84,
+  "start": 31.74,
+  "end": 34.21,
   "trim10ms": [
    0,
    247
@@ -196,8 +196,8 @@
   "who": "sailor",
   "file": "lines/17_sailor.wav",
   "text": "もう、出港しました。",
-  "start": 32.93,
-  "end": 34.1,
+  "start": 34.3,
+  "end": 35.47,
   "trim10ms": [
    0,
    117
@@ -208,8 +208,8 @@
   "who": "kanamori",
   "file": "lines/18_kanamori.wav",
   "text": "岸が…離れてくぅ！",
-  "start": 34.19,
-  "end": 35.67,
+  "start": 35.56,
+  "end": 37.04,
   "trim10ms": [
    0,
    148
@@ -220,8 +220,8 @@
   "who": "kanamori",
   "file": "lines/19_kanamori.wav",
   "text": "ゴルフ、1時からだぞ！",
-  "start": 35.76,
-  "end": 37.58,
+  "start": 37.13,
+  "end": 38.95,
   "trim10ms": [
    0,
    182
@@ -232,8 +232,8 @@
   "who": "sailor",
   "file": "lines/20_sailor.wav",
   "text": "島まで、4時間です。",
-  "start": 37.67,
-  "end": 38.97,
+  "start": 39.04,
+  "end": 40.34,
   "trim10ms": [
    0,
    130
@@ -244,8 +244,8 @@
   "who": "sailor",
   "file": "lines/21_sailor.wav",
   "text": "車込みで、2万円です。",
-  "start": 39.06,
-  "end": 40.28,
+  "start": 40.43,
+  "end": 41.65,
   "trim10ms": [
    0,
    122
@@ -256,8 +256,8 @@
   "who": "kanamori",
   "file": "lines/22_kanamori.wav",
   "text": "2万円！？海鮮丼、10杯食えるぞ！",
-  "start": 40.37,
-  "end": 44.3,
+  "start": 41.74,
+  "end": 45.67,
   "trim10ms": [
    0,
    393
@@ -268,8 +268,8 @@
   "who": "kanamori",
   "file": "lines/23_kanamori.wav",
   "text": "着いた！すぐ帰るぞ！",
-  "start": 44.39,
-  "end": 46.5,
+  "start": 45.76,
+  "end": 47.87,
   "trim10ms": [
    0,
    211
@@ -280,8 +280,8 @@
   "who": "shima",
   "file": "lines/24_shima.wav",
   "text": "帰りは、あさってです。",
-  "start": 46.59,
-  "end": 48.01,
+  "start": 47.96,
+  "end": 49.38,
   "trim10ms": [
    0,
    142
@@ -292,8 +292,8 @@
   "who": "kanamori",
   "file": "lines/25_kanamori.wav",
   "text": "あさってぇ！？",
-  "start": 48.1,
-  "end": 49.12,
+  "start": 49.47,
+  "end": 50.49,
   "trim10ms": [
    0,
    102
@@ -304,8 +304,8 @@
   "who": "kanamori",
   "file": "lines/26_kanamori.wav",
   "text": "すぐ戻るって、言ったのにぃ〜！",
-  "start": 49.21,
-  "end": 51.71,
+  "start": 50.58,
+  "end": 53.08,
   "trim10ms": [
    0,
    250

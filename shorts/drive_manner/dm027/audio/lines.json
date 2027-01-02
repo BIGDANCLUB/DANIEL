@@ -57,35 +57,35 @@
  },
  {
   "n": "08",
-  "who": "kakari",
-  "text": "1番の列、どうぞ！",
-  "file": "lines/08_kakari.wav",
-  "sec": 1.25,
-  "take": "takes/08_kakari_a0.wav"
+  "who": "ojisan",
+  "text": "おい！後ろが、つかえてんだよ！",
+  "file": "lines/08_ojisan.wav",
+  "sec": 2.45,
+  "take": "takes/08_ojisan_b0.wav"
  },
  {
   "n": "09",
   "who": "kanamori",
-  "text": "おっ、動いた！出口だな！",
+  "text": "ひぃっ！",
   "file": "lines/09_kanamori.wav",
-  "sec": 1.7,
-  "take": "takes/09_kanamori_a1.wav"
+  "sec": 0.84,
+  "take": "takes/09_kanamori_ep5.wav"
  },
  {
   "n": "10",
-  "who": "kakari",
-  "text": "乗りますか？",
-  "file": "lines/10_kakari.wav",
-  "sec": 0.75,
-  "take": "takes/10_kakari_a1.wav"
+  "who": "ojisan",
+  "text": "さっさと、中に入れろ！",
+  "file": "lines/10_ojisan.wav",
+  "sec": 1.79,
+  "take": "takes/10_ojisan_b1.wav"
  },
  {
   "n": "11",
   "who": "kanamori",
-  "text": "はいはい、急いでんだよ！",
+  "text": "は、はいっ！今、入れます！",
   "file": "lines/11_kanamori.wav",
-  "sec": 2.12,
-  "take": "takes/11_kanamori_a1.wav"
+  "sec": 2.11,
+  "take": "takes/11_kanamori_b1.wav"
  },
  {
   "n": "12",

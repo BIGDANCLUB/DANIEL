@@ -1,4 +1,4 @@
-# DM-026 投稿用（試し：shorts/release/preview/DM-026_preview2.mp4）
+# DM-026 投稿用（試し：shorts/release/preview/DM-026_preview3.mp4）
 ## タイトル
 ```
 大型車専用の場所に停めた男…トラックにはさまれて9時間出られない #ドライブマナー #shorts

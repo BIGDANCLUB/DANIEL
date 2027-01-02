@@ -1,0 +1,322 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 2.51,
+  "art": "talk1",
+  "caption": "海の前が、タダで空いてんじゃん！",
+  "highlight": "タダ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 2.59,
+  "end": 4.27,
+  "art": "talk2_1",
+  "caption": "乗船待ち専用？",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 4.27,
+  "end": 5.7,
+  "art": "talk2_2",
+  "caption": "すぐ戻るって！",
+  "highlight": "すぐ戻る",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "3",
+  "start": 5.76,
+  "end": 7.11,
+  "art": "talk3",
+  "caption": "あっ、ここに置かないで！",
+  "highlight": "置かないで",
+  "row": 0,
+  "who": "kakari"
+ },
+ {
+  "n": "4",
+  "start": 7.17,
+  "end": 8.95,
+  "art": "talk4",
+  "caption": "メシ食うだけだよ、メシ！",
+  "highlight": "メシ！",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "5",
+  "start": 9.01,
+  "end": 10.46,
+  "art": "talk5_1",
+  "caption": "うめぇ〜！",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "5",
+  "start": 10.46,
+  "end": 12.58,
+  "art": "talk5_2",
+  "caption": "海鮮丼、最高！",
+  "highlight": "海鮮丼",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "6",
+  "start": 12.64,
+  "end": 13.93,
+  "art": "talk6",
+  "caption": "えっ…あの車、乗るの？",
+  "highlight": "乗るの？",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "7",
+  "start": 13.99,
+  "end": 16.45,
+  "art": "talk7",
+  "caption": "は！？囲まれてるじゃねぇか！",
+  "highlight": "囲まれてる",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 16.6,
+  "end": 17.88,
+  "art": "talk8",
+  "caption": "1番の列、どうぞ！",
+  "highlight": "1番",
+  "row": 0,
+  "who": "kakari"
+ },
+ {
+  "n": "9",
+  "start": 17.94,
+  "end": 19.67,
+  "art": "talk9",
+  "caption": "おっ、動いた！出口だな！",
+  "highlight": "出口",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "10",
+  "start": 19.73,
+  "end": 20.51,
+  "art": "talk10",
+  "caption": "乗りますか？",
+  "highlight": "乗りますか？",
+  "row": 0,
+  "who": "kakari"
+ },
+ {
+  "n": "11",
+  "start": 20.57,
+  "end": 22.72,
+  "art": "talk11",
+  "caption": "はいはい、急いでんだよ！",
+  "highlight": "はいはい",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 22.78,
+  "end": 24.235,
+  "art": "talk12_1",
+  "caption": "暗ぇな…",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 24.235,
+  "end": 25.9,
+  "art": "talk12_2",
+  "caption": "駐車場か？",
+  "highlight": "駐車場か？",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "13",
+  "start": 25.96,
+  "end": 27.42,
+  "art": "talk13",
+  "caption": "なんで、みんな降りてんだ？",
+  "highlight": "みんな",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 27.48,
+  "end": 29.29,
+  "art": "talk14",
+  "caption": "ご乗船、ありがとうございます。",
+  "highlight": "ご乗船",
+  "row": 0,
+  "who": "hoso"
+ },
+ {
+  "n": "15",
+  "start": 29.35,
+  "end": 30.31,
+  "art": "talk15",
+  "caption": "ご乗船！？",
+  "highlight": "ご乗船！？",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 30.37,
+  "end": 32.83,
+  "art": "talk16",
+  "caption": "おい、降ろせ！俺は乗らねぇ！",
+  "highlight": "乗らねぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "17",
+  "start": 32.93,
+  "end": 34.13,
+  "art": "talk17",
+  "caption": "もう、出港しました。",
+  "highlight": "出港",
+  "row": 0,
+  "who": "sailor"
+ },
+ {
+  "n": "18",
+  "start": 34.19,
+  "end": 35.7,
+  "art": "talk18",
+  "caption": "岸が…離れてくぅ！",
+  "highlight": "離れてくぅ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "19",
+  "start": 35.76,
+  "end": 37.61,
+  "art": "talk19",
+  "caption": "ゴルフ、1時からだぞ！",
+  "highlight": "1時",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "20",
+  "start": 37.67,
+  "end": 39.0,
+  "art": "talk20",
+  "caption": "島まで、4時間です。",
+  "highlight": "4時間",
+  "row": 0,
+  "who": "sailor"
+ },
+ {
+  "n": "21",
+  "start": 39.06,
+  "end": 40.31,
+  "art": "talk21",
+  "caption": "車込みで、2万円です。",
+  "highlight": "2万円",
+  "row": 0,
+  "who": "sailor"
+ },
+ {
+  "n": "22",
+  "start": 40.37,
+  "end": 41.645,
+  "art": "talk22_1",
+  "caption": "2万円！？",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "22",
+  "start": 41.645,
+  "end": 44.105,
+  "art": "talk22_2",
+  "caption": "海鮮丼、10杯食えるぞ！",
+  "highlight": "10杯",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 44.39,
+  "end": 46.53,
+  "art": "talk23",
+  "caption": "着いた！すぐ帰るぞ！",
+  "highlight": "すぐ帰る",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "24",
+  "start": 46.59,
+  "end": 48.04,
+  "art": "talk24",
+  "caption": "帰りは、あさってです。",
+  "highlight": "あさって",
+  "row": 0,
+  "who": "shima"
+ },
+ {
+  "n": "25",
+  "start": 48.1,
+  "end": 49.15,
+  "art": "talk25",
+  "caption": "あさってぇ！？",
+  "highlight": "あさって",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "26",
+  "start": 49.21,
+  "end": 51.67,
+  "art": "talk26",
+  "caption": "すぐ戻るって、言ったのにぃ〜！",
+  "highlight": "すぐ戻る",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 44.39,
+  "end": 46.5,
+  "art": "note23",
+  "caption": "4時間後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "26",
+  "start": 52.05489,
+  "end": 53.16667,
+  "art": "result",
+  "caption": "ごゆっくり、どうぞ。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

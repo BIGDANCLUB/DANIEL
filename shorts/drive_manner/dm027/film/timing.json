@@ -1,0 +1,314 @@
+[
+ {
+  "n": "1",
+  "who": "kanamori",
+  "file": "lines/01_kanamori.wav",
+  "text": "海の前が、タダで空いてんじゃん！",
+  "start": 0.05,
+  "end": 2.5,
+  "trim10ms": [
+   0,
+   245
+  ]
+ },
+ {
+  "n": "2",
+  "who": "kanamori",
+  "file": "lines/02_kanamori.wav",
+  "text": "乗船待ち専用？すぐ戻るって！",
+  "start": 2.59,
+  "end": 5.67,
+  "trim10ms": [
+   0,
+   308
+  ]
+ },
+ {
+  "n": "3",
+  "who": "kakari",
+  "file": "lines/03_kakari.wav",
+  "text": "あっ、ここに置かないで！",
+  "start": 5.76,
+  "end": 7.08,
+  "trim10ms": [
+   0,
+   132
+  ]
+ },
+ {
+  "n": "4",
+  "who": "kanamori",
+  "file": "lines/04_kanamori.wav",
+  "text": "メシ食うだけだよ、メシ！",
+  "start": 7.17,
+  "end": 8.92,
+  "trim10ms": [
+   0,
+   175
+  ]
+ },
+ {
+  "n": "5",
+  "who": "kanamori",
+  "file": "lines/05_kanamori.wav",
+  "text": "うめぇ〜！海鮮丼、最高！",
+  "start": 9.01,
+  "end": 12.55,
+  "trim10ms": [
+   0,
+   354
+  ]
+ },
+ {
+  "n": "6",
+  "who": "otoko",
+  "file": "lines/06_otoko.wav",
+  "text": "えっ…あの車、乗るの？",
+  "start": 12.64,
+  "end": 13.9,
+  "trim10ms": [
+   0,
+   126
+  ]
+ },
+ {
+  "n": "7",
+  "who": "kanamori",
+  "file": "lines/07_kanamori.wav",
+  "text": "は！？囲まれてるじゃねぇか！",
+  "start": 13.99,
+  "end": 16.51,
+  "trim10ms": [
+   0,
+   252
+  ]
+ },
+ {
+  "n": "8",
+  "who": "kakari",
+  "file": "lines/08_kakari.wav",
+  "text": "1番の列、どうぞ！",
+  "start": 16.6,
+  "end": 17.85,
+  "trim10ms": [
+   0,
+   125
+  ]
+ },
+ {
+  "n": "9",
+  "who": "kanamori",
+  "file": "lines/09_kanamori.wav",
+  "text": "おっ、動いた！出口だな！",
+  "start": 17.94,
+  "end": 19.64,
+  "trim10ms": [
+   0,
+   170
+  ]
+ },
+ {
+  "n": "10",
+  "who": "kakari",
+  "file": "lines/10_kakari.wav",
+  "text": "乗りますか？",
+  "start": 19.73,
+  "end": 20.48,
+  "trim10ms": [
+   0,
+   75
+  ]
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "file": "lines/11_kanamori.wav",
+  "text": "はいはい、急いでんだよ！",
+  "start": 20.57,
+  "end": 22.69,
+  "trim10ms": [
+   0,
+   212
+  ]
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "file": "lines/12_kanamori.wav",
+  "text": "暗ぇな…駐車場か？",
+  "start": 22.78,
+  "end": 25.87,
+  "trim10ms": [
+   0,
+   309
+  ]
+ },
+ {
+  "n": "13",
+  "who": "kanamori",
+  "file": "lines/13_kanamori.wav",
+  "text": "なんで、みんな降りてんだ？",
+  "start": 25.96,
+  "end": 27.39,
+  "trim10ms": [
+   0,
+   143
+  ]
+ },
+ {
+  "n": "14",
+  "who": "hoso",
+  "file": "lines/14_hoso.wav",
+  "text": "ご乗船、ありがとうございます。",
+  "start": 27.48,
+  "end": 29.26,
+  "trim10ms": [
+   0,
+   178
+  ]
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "file": "lines/15_kanamori.wav",
+  "text": "ご乗船！？",
+  "start": 29.35,
+  "end": 30.28,
+  "trim10ms": [
+   0,
+   93
+  ]
+ },
+ {
+  "n": "16",
+  "who": "kanamori",
+  "file": "lines/16_kanamori.wav",
+  "text": "おい、降ろせ！俺は乗らねぇ！",
+  "start": 30.37,
+  "end": 32.84,
+  "trim10ms": [
+   0,
+   247
+  ]
+ },
+ {
+  "n": "17",
+  "who": "sailor",
+  "file": "lines/17_sailor.wav",
+  "text": "もう、出港しました。",
+  "start": 32.93,
+  "end": 34.1,
+  "trim10ms": [
+   0,
+   117
+  ]
+ },
+ {
+  "n": "18",
+  "who": "kanamori",
+  "file": "lines/18_kanamori.wav",
+  "text": "岸が…離れてくぅ！",
+  "start": 34.19,
+  "end": 35.67,
+  "trim10ms": [
+   0,
+   148
+  ]
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "file": "lines/19_kanamori.wav",
+  "text": "ゴルフ、1時からだぞ！",
+  "start": 35.76,
+  "end": 37.58,
+  "trim10ms": [
+   0,
+   182
+  ]
+ },
+ {
+  "n": "20",
+  "who": "sailor",
+  "file": "lines/20_sailor.wav",
+  "text": "島まで、4時間です。",
+  "start": 37.67,
+  "end": 38.97,
+  "trim10ms": [
+   0,
+   130
+  ]
+ },
+ {
+  "n": "21",
+  "who": "sailor",
+  "file": "lines/21_sailor.wav",
+  "text": "車込みで、2万円です。",
+  "start": 39.06,
+  "end": 40.28,
+  "trim10ms": [
+   0,
+   122
+  ]
+ },
+ {
+  "n": "22",
+  "who": "kanamori",
+  "file": "lines/22_kanamori.wav",
+  "text": "2万円！？海鮮丼、10杯食えるぞ！",
+  "start": 40.37,
+  "end": 44.3,
+  "trim10ms": [
+   0,
+   393
+  ]
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "file": "lines/23_kanamori.wav",
+  "text": "着いた！すぐ帰るぞ！",
+  "start": 44.39,
+  "end": 46.5,
+  "trim10ms": [
+   0,
+   211
+  ]
+ },
+ {
+  "n": "24",
+  "who": "shima",
+  "file": "lines/24_shima.wav",
+  "text": "帰りは、あさってです。",
+  "start": 46.59,
+  "end": 48.01,
+  "trim10ms": [
+   0,
+   142
+  ]
+ },
+ {
+  "n": "25",
+  "who": "kanamori",
+  "file": "lines/25_kanamori.wav",
+  "text": "あさってぇ！？",
+  "start": 48.1,
+  "end": 49.12,
+  "trim10ms": [
+   0,
+   102
+  ]
+ },
+ {
+  "n": "26",
+  "who": "kanamori",
+  "file": "lines/26_kanamori.wav",
+  "text": "すぐ戻るって、言ったのにぃ〜！",
+  "start": 49.21,
+  "end": 51.71,
+  "trim10ms": [
+   0,
+   250
+  ]
+ }
+]

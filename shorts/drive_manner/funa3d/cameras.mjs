@@ -1,0 +1,57 @@
+// DM-027 の画（1080×1462）。kin＝金森の車の中、rm＝食堂の中、out＝港・船・島の座標
+import * as T from 'three'
+import { num, placeOf, DECK } from './stage.mjs'
+const lens = (eye, at, fov, x = {}) => ({ eye, at, fov, radius: 9, ...x })
+export function cameraFor(set, name, u, id = '', s = {}) {
+  const V = set.van, W = (o, l) => o.localToWorld(new T.Vector3(...l)).toArray(), rel = (o, e, a, f, x) => lens(W(o, e), W(o, a), f, x), kin = (e, a, f, x) => rel(V, e, a, f, { radius: 5, fill: .25, ...x }), rm = (e, a, f, x) => lens(set.inRoom(e).toArray(), set.inRoom(a).toArray(), f, { radius: 6, near: .019, ...x }), out = lens, c = set.cast, P = (q) => c.head[q].getWorldPosition(new T.Vector3()), ease = (v) => 1 - (1 - v) ** 3, k = s.ct ?? 0, n = num(id)
+  const front = (q, d, side, dy, fov, ay = 0, yaw, x = {}) => { const p = P(q), r = yaw ?? c.who[q].rotation.y, a = Math.sin(r), b = Math.cos(r); return lens([p.x + a * d + b * side, p.y + .06 + dy, p.z + b * d - a * side], [p.x, p.y + .06 + ay, p.z], fov, { radius: 6, ...x }) }
+  switch (name) {
+    case 'first': return out([4.35, 1.5, -36.4 + .3 * u], [4.1, 4.5, -19.5], 58 - 2 * u, { radius: 24 })
+    case 'kFront': return kin([-.42, 1.44, 1.10], [-.42, 1.30, .10], 47 - 3 * u)
+    case 'kIn': return kin([.32, 1.50, .92], [-.44, 1.28, .12], 47 - 3 * u)
+    case 'kWin': return rel(V, [-1.86, 1.50, .45], [-.50, 1.30, .06], 46 - 4 * u, { radius: 5, fill: .4, open: 1, no: ['C'] })
+    case 'sign': return out([4.6, 1.9, -35.2], [4.79, 5.25, -27], 40 - 5 * u, { radius: 10, no: ['S'] })
+    case 'wave': return front('S', 2.5, .35, -.25, 50 - 3 * u, -.25)
+    case 'waveN': return front('S', 1.35, -.10, -.05, 44 - 3 * u, -.05)
+    case 'chase': return front('C', 2.3, .45, -.15, 50 - 3 * u, -.18, undefined, { no: ['S'] })
+    case 'walkOff': return out([-10.4, 1.7, -19.4], [-5.4, 1.20, -21.3], 44 - 2 * u, { radius: 9 })
+    case 'kBackHand': return front('S', 1.7, .35, -.05, 46 - 3 * u, -.10)
+    case 'bowl': return rm([.105, 1.15 - .03 * u, .49], [.0, .85, .143], 44 - 6 * u, { no: ['S'], dish: 1 })
+    case 'eat': return rm([.14, 1.28, -.72], [0, 1.16, .55], 50 - 3 * u)
+    case 'window': return rm([1.25, 1.48, -1.55], [-.10, 1.35, 1.1], 52 - 2 * u)
+    case 'otokoF': return front('O', 1.65, -.25, -.06, 46 - 3 * u, -.06, undefined, { no: ['S'] })
+    case 'row': return out([1.35, 1.95, -28.6], [2.9, 1.35, -20.5], 48 - 3 * u, { radius: 10, no: ['S'] })
+    case 'kBack': return front('S', 1.75, .05, -.02, 48 - 4 * u, -.05)
+    case 'box': { const q = ease(u); return out([3.6, 6.5 + 10 * q, -23.2], [2.9, .7, -21.5], 52, { radius: 20 }) }
+    case 'wand': return front('C', 2.1, .5, -.2, 52 - 3 * u, .05)
+    case 'go': return out([5.0, 3.0, -28.2], [2.4, 1.1, -14], 44 - 3 * u, { radius: 16, no: ['S'] })
+    case 'ask': return front('C', 1.55, .25, -.22, 46 - 3 * u, -.05)
+    case 'rampUp': return out([-2.7, 2.3, -10.2], [-.15, 1.75, .5], 50 - 3 * u, { radius: 18 })
+    case 'deckIn': return out([2.45, 2.5, 1.2], [.02, 1.7, 12], 54 - 2 * u, { radius: 22 })
+    case 'deckWide': return out([-5.9, 1.9, 5.4], [-.2, 1.7, 13.5], 52 - 2 * u, { radius: 18 })
+    case 'leave': return out([-.98, 1.78, 7.55], [-1.7, 1.42, 14], 48 - 2 * u, { radius: 10 })
+    case 'kDeck': return out([-1.62, 1.62, 11.95], [-1.50, 1.50, 10.3], 46 - 4 * u, { radius: 5, no: ['A', 'B'] })
+    case 'rampShut': return out([6.3, 2.9, -14.5], [.6, 2.6, 5], 50 - 2 * u, { radius: 20 })
+    case 'stair': return out([.5, 11.45, 9.3], [1.69, 11.85, 10.77], 40 - 4 * u, { radius: 5 })
+    case 'kShock': return front('S', 1.25 - .12 * u, .05, -.03, 44 - 5 * u, -.03)
+    case 'yell': return front('S', 1.65, .35, -.08, 46 - 3 * u, -.08, undefined, { no: ['L'] })
+    case 'two': return out([-1.9, DECK + 1.75, 3.1], [.62, DECK + 1.35, 1.25], 48 - 3 * u, { radius: 8 })
+    case 'sailorF': return front('L', n === 20 ? 1.75 : 1.35, -.15, -.03, 44 - 4 * u, -.06, undefined, { no: ['S'] })
+    case 'wake': return out([.95, 12.5 - .1 * u, 4.6], [-.55, 10.85, .2], 52 - 2 * u, { radius: 13 })
+    case 'reachF': return out([-.95, 11.45, -1.35], [-.12, 11.25, .85], 50 - 4 * u, { radius: 6, no: ['L'] })
+    case 'watch': return front('S', .95, .15, .02, 46 - 3 * u, -.22, undefined, { no: ['L'] })
+    case 'kFace': return front('S', 1.35, -.15, -.06, 46 - 4 * u, -.05, undefined, { no: ['L'] })
+    case 'slip': return front('L', 1.0, -.10, -.02, 46 - 5 * u, -.28, undefined, { no: ['S'] })
+    case 'kSlip': return front('S', 1.25, -.10, -.02, 46 - 4 * u, -.14, undefined, { no: ['L'] })
+    case 'count': return front('S', 1.45, .10, -.05, 46 - 4 * u, -.12, undefined, { no: ['L'] })
+    case 'ship': return out([-78 + 3 * u, 24, -52], [0, 6, 40], 60 - 3 * u, { radius: 65 })
+    case 'arrive': return out([5.46, 3.0, -81.5], [0, 1.8, -93.43], 52 - 2 * u, { radius: 24 })
+    case 'office': return out([-3.3, 1.75, -57.6], [-5.2, 1.55, -50.2], 50 - 3 * u, { radius: 14 })
+    case 'shima': return out([-6.35, 1.62, -50.95], [-7.05, 1.52, -49.17], 46 - 4 * u, { radius: 6, no: ['S'] })
+    case 'kShockI': return front('S', 1.45 - .15 * u, .25, -.03, 48 - 4 * u, -.05)
+    case 'goat': return out([-1.5, .82, -54.6], [-2.33, .62, -52.21], 42 - 3 * u, { radius: 4 })
+    case 'yellI': return front('S', 1.35 - .15 * u, .05, -.10, 48 - 4 * u, -.03)
+    case 'island': { const q = ease(Math.min(1, u * 1.5)), m = (a, b) => a + (b - a) * q; return out([m(-5.0, 27), m(3.2, 64), m(-57, -168)], [m(-5.8, .2), m(1.5, 7), m(-51.6, -28)], m(50, 50), { radius: m(10, 70), near: .2, far: 3000 }) }
+  }
+  throw Error('no camera ' + name)
+}

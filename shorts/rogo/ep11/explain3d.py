@@ -201,11 +201,14 @@ class Town:
         green = smooth((g-r+1)/17)*smooth((g-b+11)/21)
         color = cv.merge([b*1.09-18-24*green, g*1.08-8+24*green, r*1.11-11-13*green])
         if z == 10:
-            color[lum == 0] = (159, 100, 15)
+            _, labels, stats, _ = cv.connectedComponentsWithStats((height==0).astype('u1'))
+            water = (labels!=0) & (stats[labels,cv.CC_STAT_AREA]>10000)
+            depth = cv.distanceTransform(water.astype('u1'),cv.DIST_L2,3)
+            color[water] = np.float32([159,100,15])+np.exp(-depth[water,None]/12)*[38,78,37]
         if z == 17:
             # 建物の平面形に約6 m の模式的な高さをつける。屋根の明暗と接地影。
             roofs = roof_mask(area)
-            height += roofs*6
+            height += cv.GaussianBlur(roofs,(5,5),1)*6
             shade = 1+.085*roofs-.28*np.maximum(0, np.roll(roofs,(3,3),(0,1))-roofs)
             color *= shade[:,:,None]
         if z <= 14:
@@ -264,7 +267,7 @@ def hikawa_title():
     stamp = m.title(0).copy()
     stamp[6:110,103:-13,:] = (57,36,11,255)
     im = Image.fromarray(cv.cvtColor(stamp,cv.COLOR_BGRA2RGBA))
-    ImageDraw.Draw(im).text((108,54),'大宮の氷川参道',font=font(54),anchor='lm',fill=CREAM)
+    ImageDraw.Draw(im).text((108,54),'氷川神社参道',font=font(60),anchor='lm',fill=CREAM)
     return cv.cvtColor(np.asarray(im),cv.COLOR_RGBA2BGRA)
 
 
@@ -298,11 +301,11 @@ class Hikawa(m.Shot):
         v = smooth((t-self.second[0])/(self.end-self.second[0]))
         # 対数縮尺で速度をつなぐ。最後は参道の南から約840mの高さで見渡す。
         span = np.exp(m.interpolate(u,[(q,np.log(s)) for q,s in
-                      [(-.09,246000),(.42,24100),(.79,3940),(1.06,2530)]])) - v*112
+                      [(-.09,217000),(.42,24100),(.79,3940),(1.06,2530)]])) - v*79
         approach = smooth((u-.40)/.65)
         self.center_xy = m.OMIYA+(CENTER-m.OMIYA)*approach
         self.cx,self.cy = 758+69*approach,548-14*approach
-        self.yaw,self.pitch = np.radians([-9+17*approach+4*v, 61-27*approach-.7*v])
+        self.yaw,self.pitch = np.radians([-9+17*approach+2.4*v, 61-27*approach-.7*v])
         self.meter = m.geo_unit(self.center_xy)
         self.focal = 1220+550*(1-approach)
         self.unit = self.meter*(1+1.85*smooth(span/66000))
@@ -318,6 +321,7 @@ class Hikawa(m.Shot):
                      self.yaw,self.pitch,0,self.unit,self.cx,self.cy,self.wide)
         img = cv.cvtColor(out,cv.COLOR_BGRA2BGR)
         u = (t-self.first[0])/self.first[1]
+        img = cv.GaussianBlur(img,(5,5),.77+.62*(1-smooth((u-.57)/.43)))
         a,d = self.second
         route = self.project(SANDO,self.elevate(SANDO))
         start,shrine = route[[0,-1]]
@@ -325,7 +329,7 @@ class Hikawa(m.Shot):
         alpha = smooth((u-.22)/.09)*smooth((.78-u)/.12)
         if alpha:
             m.placard(img,'大宮',omiya,(-167,-114),alpha)
-            m.pin(img,omiya,17*alpha)
+            m.pin(img,omiya,4+13*alpha)
         if t>a:
             assert route[:,0].max()<1140 and route[:,1].max()<1045 and shrine[1]>115, route
             fraction = m.progress((t-a)/(.293*d))
@@ -340,7 +344,7 @@ class Hikawa(m.Shot):
                 dot(img,pts[-1],12,m.WHITE)
             move = m.progress((t-a-d*.36)/(self.end-a-d*.36))
             if move>0:
-                head = m.partial(route,move)[-1]
+                head = m.partial(route,move*.944)[-1]
                 for dx,clr in [(-18,(15,177,255)),(18,(255,209,65))]:
                     p = head+(dx,-dx*.25)
                     over(img,m.flare(clr),*(p-73),.85)
@@ -351,7 +355,7 @@ class Hikawa(m.Shot):
         alpha = smooth((u-.78)/.09)
         if alpha:
             m.placard(img,'氷川神社',shrine,(-218,102),alpha)
-            m.pin(img,shrine,16*alpha)
+            m.pin(img,shrine,4+12*alpha)
         place(img,hikawa_title(),43,40)
         place(img,m.credit(),1325,1008)
         return img
@@ -491,4 +495,236 @@ def encode(scene,name):
         check(movie,name,n,still)
         movie.replace(ROOT/'clips'/f'{name}.mp4')
         still.replace(ROOT/'images'/f'{name}.png')
+
+
+# 円柱とカメラ光線の交差を解く。各列で側面・天面の可視範囲を決め、
+# 彫りのある側面、丸めた上下の縁に映る面光源と天面の同心円を描く。
+COINS = r"""
+#include <cmath>
+#include <algorithm>
+#include <cstdint>
+using namespace std;
+using byte_t=uint8_t;
+constexpr float R=174, CX=616, F=2370, thick=29;
+inline float sat(float v){return clamp(v,0.f,1.f);}
+inline float sq(float v){return v*v;}
+inline float bell(float v){return expf(-v*v);}
+inline void blend(byte_t* p,float r,float g,float b,float a){
+    p[0]+=a*(clamp(b,0.f,255.f)-p[0])+.5f;
+    p[1]+=a*(clamp(g,0.f,255.f)-p[1])+.5f;
+    p[2]+=a*(clamp(r,0.f,255.f)-p[2])+.5f;
+}
+extern "C" void coins(byte_t* img, const byte_t* wood, float D,float eye,float cy,float *list,int n,float growth) {
+    // 机は透視投影。手前の接触影とランプが落とす半影を分ける。
+    #pragma omp parallel for num_threads(3) schedule(dynamic,16)
+    for(int y=0;y<1080;y++){
+        if(y<=cy+F*eye/(D+1330))continue;
+        float z=F*eye/(y+.5f-cy), v=z-D, a=sat((1325-v)/65);
+        float ty=1500-v;
+        int j=int(ty);
+        float sy=ty-j;
+        for(int x=0;x<1920;x++){
+            float u=(x+.5f-CX)*z/F, tx=u+1050;
+            int i=int(tx);
+            float sx=tx-i;
+            auto src=wood+j*4096+i;
+            float g=(1-sy)*(src[0]*(1-sx)+src[1]*sx)+sy*(src[4096]*(1-sx)+src[4097]*sx)-128;
+            float sun=bell((u+220)*.001f);
+            float light=.84f+.26f*sun+.095f*bell((v-440)*.002f);
+            float reflection=0;
+            for(int k=0;k<2;k++){
+                float b=u+(k?-263:263), amount=k?growth:1;
+                float h=k?growth*690:58;
+                float dist=max(0.f,sqrtf(b*b+v*v)-R);
+                float cast=clamp((b*.75f-v*.66f),0.f,h*.86f);
+                float pen=max(0.f,sqrtf(sq(b-.75f*cast)+sq(v+.66f*cast))-R+8);
+                light*=1-amount*(.57f*expf(-dist/19)+.18f*expf(-dist/130));
+                light*=1-amount*.46f*expf(-pen/(27+cast*.18f));
+                reflection+=amount*bell(b/158)*bell((v+225)/145);
+            }
+            auto p=img+(y*1920+x)*3;
+            blend(p,(178+g+50*reflection)*light,(93+.88f*g+39*reflection)*light,
+                   (42+.6f*g+8*reflection)*light,a);
+        }
+    }
+    #pragma omp parallel for num_threads(3) schedule(static)
+    for(int x=104;x<2308;x++){
+        for(int y=0;y<2160;y++){
+            auto p=img+((y/2)*1920+x/2)*3;
+            auto q=img+1920*1080*3+(y*2204+x-104)*3;
+            q[0]=p[0]; q[1]=p[1]; q[2]=p[2];
+        }
+        float vx=((x+.5f)*.5f-CX)/F;
+        for(int i=0;i<n;i++){
+            const auto c=list+i*4;
+            float X=c[0], bottom=c[1], alpha=c[2], id=c[3];
+            float t=X-vx*D, disc=R*R*(1+vx*vx)-t*t;
+            if(disc<=0)continue;
+            float root=sqrtf(disc);
+            float zn=(D+X*vx-root)/(1+vx*vx), zf=(D+X*vx+root)/(1+vx*vx);
+            float high=eye-bottom-thick, low=eye-bottom;
+            float top=cy+high*F/zn, bot=cy+low*F/zn;
+            float start=min(top,cy+high*F/zf), end=max(bot,cy+low*F/zf);
+            float theta=atan2f(zn*vx-X,D-zn)-atanf(vx);
+            float p=theta+.012f*sinf(7*id)+.000057f*bottom;
+            float key=bell((p+.56f)/.33f), panel=bell((p-.49f)/.18f);
+            float edge=bell((p-1.15f)/.09f)+bell((p+1.2f)/.12f);
+            float spec=bell((p+.68f)/.07f)+.66f*bell((p-.38f)/.034f)+.3f*edge;
+            float grooves=sinf(135*theta+id*4.36f);
+            float reed=(.22f*grooves-.10f*cosf(270*theta+id*8.72f))*sat((1.39f-fabsf(theta))*1.85f);
+            float value=.53f+.7f*key+.56f*panel+.66f*edge+.2f*bell(p/.22f)-.2f*bell((p-.12f)/.1f);
+            for(int y=max(0,int(start*2));y<min(2160,int(end*2+1));y++){
+                float yy=(y+.5f)*.5f;
+                if(yy<start||yy>end)continue;
+                float bright, shine;
+                if(yy<top || yy>bot){
+                    float depth=F*(yy<top?high:low)/(yy-cy);
+                    float dx=vx*depth-X, dz=depth-D;
+                    float r=sqrtf(dx*dx+dz*dz);
+                    float stripe=bell((dx+dz*.3f+45)/72);
+                    bright=(yy<top?1.06f:.61f)+.31f*stripe+.11f*dz/R;
+                    shine=.23f*stripe+.7f*bell((r-169)/2.5f)-.42f*bell((r-160)/3);
+                    shine+=.26f*bell((r-152)/2)-.19f*bell((r-138)/2);
+                }else{
+                    float h=(yy-top)*zn/F;
+                    float bevel=min(h,thick-h);
+                    bright=value*(1+.08f*sinf(.35f*h)+reed*sat((bevel-4)*1.5f));
+                    shine=spec*.85f;
+                    if(bevel<4.3f){
+                        float f=bell((bevel-2.65f)/1.03f);
+                        bright*=.48f+.29f*bevel/4;
+                        shine= f*(1.04f+.48f*key+.45f*panel)+spec*.2f;
+                    }
+                }
+                float rr=226*bright+150*shine, gg=154*bright+161*shine;
+                float bb=48*bright+139*shine+68*max(0.f,bright-1);
+                // 2x2 サンプルを同じ画素へ直接加算せず、作業面に保存。
+                auto px=img+1920*1080*3+(y*2204+x-104)*3;
+                blend(px,rr,gg,bb,alpha);
+            }
+        }
+    }
+}
+"""
+
+
+def room():
+    # 夜の窓、書棚とスタンド。遠景だけにレンズぼけをかける。
+    pic = np.full((750,1152,3),(40,69,111),'u1')
+    rng = np.random.default_rng(25)
+    cv.rectangle(pic,(0,0),(395,604),(18,35,65),-1)
+    for x in [0,202]:
+        for y in [0,246]:
+            cv.rectangle(pic,(x,y),(x+175,y+223),(59,34,15),-1)
+    for _ in range(28):
+        x,y = rng.integers((0,214),(380,440))
+        cv.circle(pic,(x,y),int(rng.integers(5,16)),(103,159,218),-1)
+    cv.rectangle(pic,(578,0),(945,574),(13,19,44),-1)
+    for base in [164,320,490]:
+        for x in range(600,910,30):
+            color = rng.choice([(30,62,102),(47,80,124),(26,39,64),(36,58,66),(55,106,151)])
+            cv.rectangle(pic,(x,base-int(rng.integers(66,137))),(x+25,base),color.tolist(),-1)
+        cv.rectangle(pic,(584,base),(940,base+16),(31,56,98),-1)
+    cv.rectangle(pic,(993,363),(1140,520),(23,42,80),-1)
+    cv.line(pic,(455,245),(455,550),(24,31,58),16)
+    cv.fillConvexPoly(pic,np.int32([[394,172],[514,172],[559,276],[350,276]]),(52,149,251))
+    cv.ellipse(pic,(455,275),(106,13),0,0,360,(172,236,255),-1)
+    cv.circle(pic,(455,279),24,(227,250,255),-1)
+    y,x = np.ogrid[:750,:1152]
+    glow = np.exp(-((x-455)**2+(y-283)**2)/27200)
+    light = pic.astype('f')*.83+glow[:,:,None]*[58,103,157]
+    return cv.GaussianBlur(np.clip(light,0,255).astype('u1'),(0,0),13)
+
+
+def grain():
+    rng = np.random.default_rng(17)
+    def noise(w,h):
+        return cv.resize(rng.standard_normal((h,w),dtype='f'),(4096,3072),interpolation=cv.INTER_CUBIC)
+    y,x = np.ogrid[:3072,:4096]
+    rings = (y + 9*noise(9,45) + 1.6*noise(29,201) + .01*x).astype('f')
+    wood = 128+noise(4,46)*9+noise(12,220)*7+noise(52,740)*6+noise(560,2350)*4
+    wood -= 20*np.exp(-12*np.sin(.099*rings)**2)
+    wood -= 35*np.exp(-((y%500-2)/2)**2)
+    return cv.GaussianBlur(np.clip(wood,0,255).astype('u1'),(5,5),.9)
+
+
+class Cost:
+    def __init__(self,speech,end):
+        self.speech, = speech
+        self.end = end
+        self.room,self.wood = room(),grain()
+        self.buf = np.empty((H*W+2160*2204,3),'u1')
+        with TemporaryDirectory(dir=WORK) as tmp:
+            lib = str(Path(tmp)/'coins.so')
+            subprocess.run(['g++','-x','c++','-std=c++17','-O3','-ffast-math','-march=native',
+                            '-fopenmp','-fPIC','-shared','-','-o',lib],input=COINS.encode(),check=True)
+            self.render = ct.CDLL(lib).coins
+            self.render.argtypes = [ct.c_void_p]*2+[ct.c_float]*3+[ct.c_void_p,ct.c_int,ct.c_float]
+            self.render.restype = None
+
+    def frame(self,t):
+        u = (t-self.speech[0])/self.speech[1]
+        q = smooth((u+.07)/.73)
+        pull = 1-(1-t/self.end)**2
+        dist = 1990+317*q+108*pull
+        scale = 2370/dist
+        eye = 329-31*q
+        cy = 709+120*q-eye*scale
+        img = self.buf[:W*H].reshape(H,W,3)
+        # カメラの移動による遠景の視差。
+        cv.warpAffine(self.room,np.float64([[1.99-.12*q,0,-95+24*q],
+                                             [0,1.99-.12*q,-290+(cy-320)*.84]]),
+                      (W,H),img,borderMode=cv.BORDER_REPLICATE)
+        # 2枚 : 24枚。厚みも、カメラからの距離も同じ。
+        coins = [(-263.,0,1.,-2),(-263.,29,1.,-1)]
+        for i in range(24):
+            dt = (.052+.465*i/23-u)*self.speech[1]
+            if dt>.52:
+                break
+            h = 29*i
+            f = max(0.,dt)/.52
+            h += (1-(1-f)**2)*299
+            wobble = 12*f*math.sin(i*2.78)+2.1*math.sin(i*6.9)
+            alpha = smooth((.52-dt)/.145)
+            coins.append((263+wobble,h,alpha,i))
+        rows = np.float32(sorted(coins,key=lambda c:-abs(c[1]+14.5-eye)))
+        self.render(self.buf.ctypes.data,self.wood.ctypes.data,dist,eye,cy,rows.ctypes.data,
+                    len(rows),.035+.965*smooth(u/.51))
+        img[:,52:1154] = cv.resize(self.buf[H*W:].reshape(2160,2204,3),(1102,H),interpolation=cv.INTER_AREA)
+        left,right = 616-263*scale,616+263*scale
+        plan = card((('予定',62,CREAM),('5',113,GOLD),('万円',69,CREAM)))
+        actual = card((('1年後',56,NAVY),('60',118,RED),('万円',66,RED)),True)
+        place(img,plan,left-plan.shape[1]/2,881)
+        place(img,actual,right-actual.shape[1]/2,878,smooth((u-.381)/.087))
+        if u>.785:
+            low,high = cy+(eye-58)*scale,cy+(eye-696)*scale
+            points = np.float32([[left,low],[616,low],[616,high],[right,high]])
+            line = m.partial(points,m.progress((u-.785)/.135))
+            for clr,w in [(m.INK,12),(m.WHITE,6)]:
+                path(img,[line],clr,w)
+                for p in line[[0,-1]]:
+                    dot(img,p,w+2,clr)
+            ratio = card((('10',110,GOLD),('倍以上',71,CREAM)))
+            place(img,ratio,561-ratio.shape[1],(low+high)/2-83,smooth((u-.812)/.079))
+        return img
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('names',nargs='*')
+    parser.add_argument('--offline',action='store_true')
+    args = parser.parse_args()
+    names = args.names or IDS
+    for name in names:
+        if name not in IDS:
+            parser.error(name)
+    WORK.mkdir(parents=True, exist_ok=True)
+    if IDS[2] in names and not args.offline:
+        prepare()
+    for name in names:
+        encode((Cost,Count,Hikawa)[IDS.index(name)],name)
+
+
+if __name__=='__main__':
+    main()
 

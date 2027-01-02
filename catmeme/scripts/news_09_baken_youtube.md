@@ -1,4 +1,4 @@
-# ニュース解説 #9 外れ馬券と税金の裁判（横動画・8分49秒）：リンク・タイトル・説明文
+# ニュース解説 #9 外れ馬券と税金の裁判（横動画・8分50秒）：リンク・タイトル・説明文
 - 1080：https://github.com/bigdanclub/daniel/raw/claude/cat-meme-longform/catmeme/release/news_09_baken.mp4
 - サムネ：thumbs/news_09_thumb_final.png（1/2 ユーザー決定：案1＋左の写真を競馬の絵に。競馬の絵は 自堕落#22 でもらった backgrounds/jidaraku/22_keiba/t_bg_race.png。右の国税の背景はAIの絵）
 - 台本：news_09_baken.py／メモ：make_news_sheets.py の 09_baken/*（15枚）

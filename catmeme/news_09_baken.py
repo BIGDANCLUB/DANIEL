@@ -1,7 +1,7 @@
 """ニュース解説の猫ミーム #9：外れ馬券は経費になるのか。最高裁まで争った裁判（1/2 ユーザー指定「外れ馬券と税金の裁判を8分以上で」）。
 
 python3 catmeme/news_09_baken.py → out/news_09_baken.mp4（--sheet N で見本だけ・--audio で音だけ直す）
-背景は AI の絵、小物は絵文字の仮置き（写真が届いたら差し替える）。メモは make_news_sheets.py の 09_baken/*（15枚）。
+背景は AI の絵、小物は絵文字の仮置き（写真が届いたら差し替える）。1/2 ユーザー「動画にも入れる」→ 競馬の画像（自堕落#22 でもらった物）を入れた：0秒目の背景・コース・スタンド・パドック・馬券の切り抜き・馬の丸いシール。メモは make_news_sheets.py の 09_baken/*（15枚）。
 事実（1/2 検索の要約で確認。裁判所と国税庁のサイトはこの環境から読めず、判決文の本文は読めていない）：
 - 大阪の会社員の男性（当時）が、市販の競馬予想ソフトに独自の計算式を入れて改良し、2004年ごろから JRA のインターネット投票で、新馬戦と障害をのぞくほぼ全レースの馬券を自動的に大量に買っていた
 - 2007〜2009年の3年間：馬券の購入 約28億7000万円、払戻金 約30億1000万円、利益 約1億4000万円（年別の利益は 約1億円・約2600万円・約1300万円）。男性は申告していなかった
@@ -27,6 +27,7 @@ import sys
 
 import kaisetsu as N
 import news_01_bitcoin as M
+from PIL import Image
 from kaisetsu import K, card
 from news_01_bitcoin import C, HUH, IMG, bg, duo, fact, pop, solo
 from news_02_hoover import emo, monies, pace, ph, shout
@@ -49,8 +50,13 @@ def _p(name, fallback):
 
 
 COURTOUT, CHISAI, PCROOM, IZAKAYA = _p("bg_saikosai.png", COURTOUT), _p("bg_chisai.png", CHISAI), _p("bg_pc.png", PCROOM), _p("bg_izakaya.png", IZAKAYA)
+KEIBA, TRACK, STAND, PADDOCK = _p("bg_keiba.png", COURTOUT), _p("bg_track.png", PCROOM), _p("bg_stand.png", IZAKAYA), _p("bg_paddock.png", IZAKAYA)   # 1/2 競馬の画像（自堕落#22 でもらった物）
 RACE, TICKET, PC, SCALE, DOC, BAG, PARTY, BOX = (N.emoji("\U0001F3C7", 280), N.emoji("\U0001F3AB", 230), N.emoji("\U0001F4BB", 300), N.emoji("\u2696\ufe0f", 300), N.emoji("\U0001F9FE", 240), N.emoji("\U0001F4B0", 260),
                                                  N.emoji("\U0001F389", 240), N.emoji("\U0001F4E6", 260))
+for _n, _v in (("ticket_cut.png", "TICKET"), ("horse_cut.png", "RACE")):   # 1/2 馬券と馬は、絵文字をやめて画像に（馬券の切り抜き・馬の丸いシール）
+    if os.path.exists(os.path.join(PH9, _n)):
+        globals()[_v] = Image.open(os.path.join(PH9, _n)).convert("RGBA")
+TICKET2 = Image.open(os.path.join(PH9, "ticket2_cut.png")).convert("RGBA") if os.path.exists(os.path.join(PH9, "ticket2_cut.png")) else TICKET
 BANANA = "sad_banana_cat_cry"   # 泣くバナナ猫（声あり）
 KAZEI, KEIHI, BATSU, ZATSU, ICHIJI, KAKUTEI, MOUKE = (_stamp("課税", (225, 30, 30, 255), 400), _stamp("経費OK", (30, 150, 70, 255), 460), _stamp("経費×", (90, 90, 90, 255), 440), _stamp("雑所得", (30, 150, 70, 255), 460),
                                                      _stamp("一時所得", (90, 90, 90, 255), 520), _stamp("確定", (240, 150, 0, 255), 380), _stamp("もうけ", (240, 150, 0, 255), 420))
@@ -74,8 +80,8 @@ def cuts():
     # ---- つかみ（0秒目から見せ場。①もうけ1.4億円 ②税金5.7億円 ③外れ馬券は経費にならない ④なぜ、の順。字だけの場面は猫をすべりこませる。猫の声＝はぁ？の猫・悶絶する子猫・泣くバナナ猫・電話の猫） ----
     music(ABARE, 0.0, -1)
     b += [
-        K(COURTOUT, [], None, "[[2015年]] 外れ馬券は経費か？ 最高裁へ", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8)], {"big", "zoom", "flash"}, 1.8, capy=965, place="大阪の男性の裁判", note=IMG,
-          sprites=horses(5, 250) + pops(TICKET, (620, 960, 1300), (560, 470, 560), 260, 0.2) + pops(SCALE, (960,), (250,), 300, 0.1)
+        K(KEIBA, [], None, "[[2015年]] 外れ馬券は経費か？ 最高裁へ", [(0, "short_start_chirin", -6), (0.15, "whoosh_shu", -8)], {"big", "zoom", "flash"}, 1.8, capy=965, place="大阪の男性の裁判", note=IMG,
+          sprites=pops(TICKET, (560,), (520,), 330, 0.2) + pops(TICKET2, (1360,), (520,), 330, 0.35)
           + [dict(img=None, x=190, y=700, w=320, mo="slide", t0=0.1, st=0.3, amp=8, front=False, head=(EXC, 0, 0, 1.0, 1.0)),
              dict(img=None, x=1730, y=700, w=320, mo="slide", t0=0.25, st=0.3, amp=8, ph=0.3, front=False, head=(SUR, 0, 0, 1.0, 1.0))]),
         K(PCROOM, [], None, "馬券で もうけ\n{n}億円！", [(0, "coin_chariin", -6), (0.9, "power_up", -8)], {"big", "zoom"}, 2.6, "yellow", font="dela", count=("{:.1f}", 0, 1.4, 1.0), place="3年間の合計", capy=260,
@@ -120,7 +126,7 @@ def cuts():
         fact(PCROOM, "年ごとのもうけは\n約1億円 → 約2600万円 → 約1300万円", [(0.0, "fall_hyuu", -10)], 3.4),
         duo(IZAKAYA, iz(SUR, ALOHA), 0, "だんだん\nへってるな", [(0, "boing_fail", -8)], {"flash"}, 1.7),
         duo(IZAKAYA, iz(SUR, LYING), 1, "勝ち続けるのは\nむずかしいんだ", [(0, "button_17", -8)], (), 2.0),
-        fact(PCROOM, "ほとんどの馬券は [[外れ]]。\n大量に買って、全体で少し勝つ", [(0.0, "kaan", -8)], 3.3),
+        fact(TRACK, "ほとんどの馬券は [[外れ]]。\n大量に買って、全体で少し勝つ", [(0.0, "kaan", -8)], 3.3),
         duo(IZAKAYA, iz(KIT, THINK), 0, "外れる前提で\n買うのか", [(0, "boing_01", -8)], {"flash"}, 1.8, sprites=rain(TICKET, 6, 500)),
         duo(IZAKAYA, iz(KIT, ALOHA), 1, "それが あとで\n大問題になる", [(0, "freeze_kochiin", -8)], (), 2.0),
     ]
@@ -141,7 +147,8 @@ def cuts():
         duo(IZAKAYA, iz(GLAD, LAUGH), 1, "お前は そこまで\n当たらない", [(0, "tsukkomi_bashi", -6)], (), 1.8),
         duo(IZAKAYA, iz(SULK, ALOHA), 0, "……安心して\nいいのか これ", [(0, "deflate_hyororo", -10, 1.2)], (), 1.9),
         fact(IZAKAYA, "一時所得は「たまたま入ったお金」\nという考え方", [(0.0, "hyoshigi_02", -8)], 3.1),
-        duo(IZAKAYA, iz(NORM, PUNCH), 0, "競馬場で 10万円\n当てたら？", [(0, "quiz_question_01", -10, 1.2)], {"flash"}, 1.9, sprites=horses(3, 300, -700)),
+        ph("stand", iz(NORM, PUNCH), 0, "競馬場で 10万円\n当てたら？", [(0, "quiz_question_01", -10, 1.2)], 2.6, IZAKAYA, d=PH9, note="※画像はイメージです")   # 1/2 競馬場のスタンドの画像
+        or duo(IZAKAYA, iz(NORM, PUNCH), 0, "競馬場で 10万円\n当てたら？", [(0, "quiz_question_01", -10, 1.2)], {"flash"}, 1.9, sprites=horses(3, 300, -700)),
         duo(IZAKAYA, iz(NORM, LYING), 1, "ほかと合わせて\n50万円までなら かからない", [(0, "pinpoon_correct", -10)], (), 2.4),
         duo(IZAKAYA, iz(EXC, THINK), 0, "じゃあ 1000万円の\n大穴は？", [(0, "drumroll", -10, 1.2)], (), 1.9),
         duo(IZAKAYA, iz(EXC, GLARE), 1, "かかる。\n申告がいる", [(0, "buzzer_wrong", -10)], (), 1.6),
@@ -231,7 +238,7 @@ def cuts():
                                                    (0, "おれ 毎年\nマイナスだ……", (CRY, ALOHA), (0, "cat_crying_sad", -8, 1.2))], [(0, "card_place", -5)]),
         duo(IZAKAYA, iz(SULK, LAUGH), 1, "お前の場合は\nそもそも当たってない", [(0, "tsukkomi_bashi", -6)], (), 2.1),
         solo(IZAKAYA, (FAN, WAIL), "それを\n言うなぁぁ", [(0, "chin_bell_failure_sad_ending", -10, 1.4)], {"shake"}, 1.8, "red"),
-        fact(IZAKAYA, "ふつうの競馬ファンの払戻金は\n今も [[一時所得]]のまま", [(0.0, "taiko_dodon_01", -8)], 3.3),
+        fact(PADDOCK, "ふつうの競馬ファンの払戻金は\n今も [[一時所得]]のまま", [(0.0, "taiko_dodon_01", -8)], 3.3),
         fact(ZEIMU, "同じ買い方をしていた人は\n税金を返してもらう手続きができた", [(0.0, "coin_chariin", -8)], 3.4),
         duo(IZAKAYA, iz(GLAD, ALOHA), 0, "返って\nくるのか！", [(0, "shine_kira_01", -10)], {"flash"}, 1.6),
         duo(IZAKAYA, iz(GLAD, PUNCH), 1, "同じ買い方の\n人だけな", [(0, "tsukkomi_bishi", -6)], (), 1.7),
@@ -273,13 +280,13 @@ def cuts():
         *big("memo_kuni", IZAKAYA, (FAN, TO), [(1, "代金の[[約25%]]は\n先に引かれる", (SUR, THINK)), (1, "売上の[[10%]]は\n国に入る", (KIT, LYING), (0, "coin_chariin", -8)),
                                                (0, "そのうえ\n払戻金にも税金！？", (PANIC, GLARE), (0, "gong_kaan", -9))], [(0, "card_place", -5)]),
         fact(IZAKAYA, "「二重に取っている」という声も\n「そうとは言えない」という声もある", [(0.0, "hyoshigi_02", -8)], 3.6),
-        fact(IZAKAYA, "2017年度は JRAから 国に\n約3000億円が 納められた", [(0.0, "price_display", -8)], 3.4),
+        fact(STAND, "2017年度は JRAから 国に\n約3000億円が 納められた", [(0.0, "price_display", -8)], 3.4),
         duo(IZAKAYA, iz(GLAD, SMUG), 0, "おれたち\n国を支えてるな", [(0, "jump_low", -8)], {"flash"}, 1.8),
         duo(IZAKAYA, iz(GLAD, LAUGH), 1, "お前の分は\nだいぶ多いな", [(0, "tsukkomi_bashi", -6)], (), 1.8),
         duo(IZAKAYA, iz(THINK, ALOHA), 0, "宝くじは\nどうなんだ", [(0, "boing_01", -8)], {"flash"}, 1.7),
         duo(IZAKAYA, iz(THINK, LYING), 1, "宝くじは 法律で\n税金がかからない", [(0, "button_13", -8)], (), 2.2),
         solo(IZAKAYA, (FAN, RAGE), "馬券も\nそうしてくれ！", [(0, "explosion_doon", -8)], {"shake"}, 1.8, "red"),
-        fact(IZAKAYA, "1000万円以上の払戻金の 約8割が\n申告されていなかった、と報じられた", [(0.0, "taiko_dodon_01", -8)], 3.7),
+        fact(TRACK, "1000万円以上の払戻金の 約8割が\n申告されていなかった、と報じられた", [(0.0, "taiko_dodon_01", -8)], 3.7),
         duo(IZAKAYA, iz(SUR, GLARE), 1, "当たったら\n申告は わすれるな", [(0, "tsukkomi_bishi", -6)], {"flash"}, 2.0),
         duo(IZAKAYA, iz(SUR, LAUGH), 0, "当たったら\nな……", [(0, "deflate_hyororo", -10, 1.2)], (), 1.6),
     ]

@@ -255,64 +255,111 @@ def instances(name, positions, make):
         make()
     repeats[name] = [(u, v, w, b - a) for u, v, w, b in positions[1:]]
 
-from common import pot,texture
+
+from common import pot, texture
 from math import sqrt, atan2
-E,P,N,K,B,W,G,D="Enamel","Powder coat","Nickel","Graphite","Rubber","Plank","Glass","Concrete"
-navy,teal,red,gold,ivory,orange="112e50","008d99","ca3626","ffb725","f7faf5","ff531b"
-sides=[-1,1]
+
+E, P, N, K, B, W, G, D = (
+    "Enamel",
+    "Powder coat",
+    "Nickel",
+    "Graphite",
+    "Rubber",
+    "Plank",
+    "Glass",
+    "Concrete",
+)
+navy, teal, red, gold, ivory, orange = "112e50", "008d99", "ca3626", "ffb725", "f7faf5", "ff531b"
+sides = [-1, 1]
+
+
 def setup():
     start()
-    photo(W,"lacquered_cherry_wood",640,1.45,.44)
-    photo(D,"concrete_floor_01",768,4.5,.87)
-    mat(G,"14334b",.145,.32,coat=.5)
-    mat("Light","fff7dd",.22,em="fff3c4",glow=3,ao=0)
-    mat("Rope","ceb285",.93)
-    mat("Chrome","d9e3ec",.19,.84)
-    mat("Paint",rough=.33,metal=.08,coat=.23)
-    mat("Livery",rough=.42,both=True)
-    mat("Ruby","ec2415",.21,em="ff1c05",glow=2)
+    photo(W, "lacquered_cherry_wood", 640, 1.45, 0.44)
+    photo(D, "concrete_floor_01", 768, 4.5, 0.87)
+    mat(G, "14334b", 0.145, 0.32, coat=0.5)
+    mat("Light", "fff7dd", 0.22, em="fff3c4", glow=3, ao=0)
+    mat("Rope", "ceb285", 0.93)
+    mat("Chrome", "d9e3ec", 0.19, 0.84)
+    mat("Paint", rough=0.33, metal=0.08, coat=0.23)
+    mat("Livery", rough=0.42, both=True)
+    mat("Ruby", "ec2415", 0.21, em="ff1c05", glow=2)
 
-def art(name,w,h,bg,lines,border=None,**kw):
-    im=Image.new('RGB',(w,h),'#'+bg)
-    d=ImageDraw.Draw(im)
+
+def art(name, w, h, bg, lines, border=None, **kw):
+    im = Image.new("RGB", (w, h), "#" + bg)
+    d = ImageDraw.Draw(im)
     if border:
-        k=max(3,int(min(w,h)*.025))
-        d.rounded_rectangle((k,k,w-k,h-k),k*2,outline='#'+border,width=k)
-    for x,y,s,t,c in lines:
-        d.text((w*x,h*y),t,'#'+c,font(s,'Black'),anchor='mm')
-    ink(name,im,**kw)
+        k = max(3, int(min(w, h) * 0.025))
+        d.rounded_rectangle((k, k, w - k, h - k), k * 2, outline="#" + border, width=k)
+    for x, y, s, t, c in lines:
+        d.text((w * x, h * y), t, "#" + c, font(s, "Black"), anchor="mm")
+    ink(name, im, **kw)
 
-def board(m,x,y,z,w,h,a=pi,c=navy,d=.06):
-    with pose((x,y,z),ry(a)):
-        box(P,0,0,-d/2,w+.04,h+.04,d,min(.018,d*.25),c)
-        panel(m,0,0,.002,w,h)
 
-def rod(a,b,r,c=1,m=P,n=8):
-    tube(m,[a,b],r,n,c)
+def board(m, x, y, z, w, h, a=pi, c=navy, d=0.06):
+    with pose((x, y, z), ry(a)):
+        box(P, 0, 0, -d / 2, w + 0.04, h + 0.04, d, min(0.018, d * 0.25), c)
+        panel(m, 0, 0, max(0.002, w * 0.001), w, h)
 
-def bollard(x,z):
-    box(K,x,.052,z,.69,.104,.6,.035)
+
+def rod(a, b, r, c=1, m=P, n=8):
+    tube(m, [a, b], r, n, c)
+
+
+def bollard(x, z):
+    box(K, x, 0.052, z, 0.69, 0.104, 0.6, 0.035)
     for i in sides:
-        for j in sides:cyl(N,x+i*.25,.114,z+j*.21,.035,.036,6)
-    lathe(P,x,0,z,[(.244,.098),(.18,.17),(.15,.451),(.244,.479),(.246,.535),(.217,.56),(0,.56)],20,gold)
-    torus(K,x,.22,z,.17,.02,20)
+        for j in sides:
+            cyl(N, x + i * 0.25, 0.114, z + j * 0.21, 0.035, 0.036, 6)
+    lathe(
+        P,
+        x,
+        0,
+        z,
+        [
+            (0.244, 0.098),
+            (0.18, 0.17),
+            (0.15, 0.451),
+            (0.244, 0.479),
+            (0.246, 0.535),
+            (0.217, 0.56),
+            (0, 0.56),
+        ],
+        20,
+        gold,
+    )
+    torus(K, x, 0.22, z, 0.17, 0.02, 20)
 
-def pier(x0,x1,z,d):
-    box(D,(x0+x1)/2,-2.52,z,(x1-x0),5,d,.02,"a6aaab")
+
+def pier(x0, x1, z, d):
+    box(D, (x0 + x1) / 2, -2.5, z, (x1 - x0), 5, d, 0.02, "a6aaab")
     for s in sides:
-        for i in range(int(d/2)):
-            box(P,x0+.1 if s<0 else x1-.1,.09,z-d/2+1+2*i,.2,.18,1.98,c=[gold,"323338"][i%2])
-        for i in range(int(d/6)):
-            with pose((x0 if s<0 else x1,-1.45,z-d/2+3+i*6),ry(pi/2*s)):
-                ring(B,0,0,.14,.52,.17,n=18)
-                for j in sides: rod((j*.4,.34,.16),(j*.56,1.4,0),.032,m=K)
+        for i in range(int(d / 2)):
+            box(
+                P,
+                x0 + 0.1 if s < 0 else x1 - 0.1,
+                0.09,
+                z - d / 2 + 1 + 2 * i,
+                0.2,
+                0.18,
+                1.98,
+                c=[gold, "323338"][i % 2],
+            )
+        for i in range(int(d / 6)):
+            with pose((x0 if s < 0 else x1, -1.45, z - d / 2 + 3 + i * 6), ry(pi / 2 * s)):
+                ring(B, 0, 0, 0.14, 0.52, 0.17, n=18)
+                for j in sides:
+                    rod((j * 0.4, 0.34, 0.16), (j * 0.56, 1.4, 0), 0.032, m=K)
 
-def buoy(x,y,z,a=pi):
-    with pose((x,y,z),ry(a)):
-        ring(E,0,0,0,.31,.088,orange)
-        ring("Rope",0,0,-.02,.435,.012)
+
+def buoy(x, y, z, a=pi):
+    with pose((x, y, z), ry(a)):
+        ring(E, 0, 0, 0, 0.31, 0.088, orange)
+        ring("Rope", 0, 0, -0.02, 0.435, 0.012)
         for j in range(4):
-            with pose(r=rz(pi*.5*j+pi/4)):
-                t=np.linspace(-.18,.18,6)
-                tube(E, np.stack([.31*np.sin(t),.31*np.cos(t),0*t],1),.091,10,ivory)
-                for s in sides:rod((.046*s,.38,0),(.046*s,.446,-.02),.014,ivory)
+            with pose(r=rz(pi * 0.5 * j + pi / 4)):
+                t = np.linspace(-0.18, 0.18, 6)
+                tube(E, np.stack([0.31 * np.sin(t), 0.31 * np.cos(t), 0 * t], 1), 0.091, 10, ivory)
+                for s in sides:
+                    rod((0.046 * s, 0.38, 0), (0.046 * s, 0.446, -0.02), 0.014, ivory)

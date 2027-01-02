@@ -1,0 +1,729 @@
+"""Estuary at the evening mirror. Coordinates in metres, Y along the axis.
+
+blender -b -P blender/hero_interior.py -- --res 1920x1080 --samples 64 --gpu
+build() creates a separate scene and returns it. Select any of its three cameras
+with set_view(scene, number). No dependency on the other episode scripts.
+"""
+import argparse
+from collections import defaultdict
+from math import cos, sin, exp, pi, tau, sqrt, hypot, radians
+from pathlib import Path
+import random
+import sys
+import time
+
+import bpy
+from mathutils import Matrix, Vector
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets'
+OUT = ROOT / 'out' / 'hero'
+R = 3200.
+SUN = Vector((.355, 1, .148)).normalized()
+V = Vector
+Z = V((0, 0, 1))
+rng = random.Random()
+U, pick, chance = rng.uniform, rng.choice, rng.random
+
+
+def place(x, y, h=0):
+    a = x / R
+    return V(((R-h)*sin(a), y, R-(R-h)*cos(a)))
+
+
+def basis(x, angle=0):
+    return Matrix.Rotation(-x/R, 3, 'Y') @ Matrix.Rotation(angle, 3, 'Z')
+
+
+def link(name, data, coll=None):
+    ob = bpy.data.objects.new(name, data)
+    (coll or S.collection).objects.link(ob)
+    return ob
+
+
+class Mesh:
+    """Batch disconnected solids and UV-mapped facade strips in local frames."""
+    def __init__(self):
+        self.verts, self.faces, self.ids, self.uv = [], [], [], []
+        self.mat = {}
+        self.frame()
+
+    def frame(self, origin=(0, 0, 0), rot=None):
+        self.origin = V(origin)
+        self.rot = rot if rot is not None else Matrix.Identity(3)
+
+    def face(self, mat, indices, uv=None):
+        self.ids.append(self.mat.setdefault(mat, len(self.mat)))
+        self.faces.append(indices)
+        if uv:
+            self.uv.append((len(self.faces)-1, uv))
+
+    def row(self, pts):
+        i = len(self.verts)
+        self.verts.extend(self.origin + self.rot @ V(p) for p in pts)
+        return list(range(i, len(self.verts)))
+
+    def join(self, m, low, high, floors=None):
+        u = 0
+        for j, a in enumerate(low):
+            k = (j+1) % len(low)
+            b = low[k]
+            uv = None
+            if floors:
+                v, w = floors
+                end = u + max(1, round((self.verts[b]-self.verts[a]).length/2.35))
+                uv = ((u, v), (end, v), (end, w), (u, w))
+                u = end
+            self.face(m, (a, b, high[k], high[j]), uv)
+
+    def solid(self, m, low, high):
+        a, b = self.row(low), self.row(high)
+        self.join(m, a, b)
+        self.face(m, a[::-1])
+        self.face(m, b)
+
+    def box(self, m, x, y, z, w, d, h):
+        pts = [(x+i*w*.5, y+j*d*.5) for i, j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        self.solid(m, [(a,b,z-h*.5) for a,b in pts], [(a,b,z+h*.5) for a,b in pts])
+
+    def rod(self, m, p, q, r, top=None, sides=6):
+        p, q = V(p), V(q)
+        v = (q-p).normalized()
+        x = v.orthogonal().normalized()
+        y = v.cross(x)
+        ring = [x*cos(i*tau/sides)+y*sin(i*tau/sides) for i in range(sides)]
+        self.solid(m, [p+r*t for t in ring], [q+(top or r)*t for t in ring])
+
+    def finish(self, name, coll=None, backdrop=False):
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(self.verts, [], self.faces)
+        for m in self.mat:
+            me.materials.append(m)
+        me.polygons.foreach_set('material_index', np.asarray(self.ids, dtype=np.int32))
+        if self.uv:
+            data = np.zeros((len(me.loops), 2), np.float32)
+            for i, coords in self.uv:
+                j = me.polygons[i].loop_start
+                data[j:j+len(coords)] = coords
+            me.uv_layers.new().data.foreach_set('uv', data.ravel())
+        me.update()
+        ob = link(name, me, coll)
+        if backdrop:
+            ob.visible_shadow = ob.visible_diffuse = False
+        return ob
+
+
+class Shader:
+    def __init__(self, name):
+        self.mat = bpy.data.materials.new(name)
+        self.mat.cycles.emission_sampling = 'NONE'
+        self.t = self.mat.node_tree
+        self.t.nodes.clear()
+        self.out = self.node('OutputMaterial')
+        self.geo = self.node('NewGeometry')
+        self.pos = self.geo.outputs['Position']
+        self.ray = self.node('LightPath').outputs['Ray Length']
+
+    def plug(self, inp, val):
+        if isinstance(val, bpy.types.NodeSocket):
+            self.t.links.new(val, inp)
+        else:
+            inp.default_value = val
+
+    def node(self, kind, *args, **kw):
+        n = self.t.nodes.new('ShaderNode'+kind)
+        for i, val in enumerate(args):
+            if val is not None:
+                self.plug(n.inputs[i], val)
+        for k, val in kw.items():
+            self.plug(n.inputs[k], val)
+        return n
+
+    def math(self, op, *args, clamp=False):
+        n = self.node('Math', *args)
+        n.operation = op
+        n.use_clamp = clamp
+        return n.outputs[0]
+
+    def vec(self, op, a, b):
+        n = self.node('VectorMath', a, b)
+        n.operation = op
+        return n.outputs[1 if op == 'DOT_PRODUCT' else 0]
+
+    def mix(self, f, a, b, mode='MIX'):
+        n = self.node('MixRGB', f, a, b)
+        n.blend_type = mode
+        return n.outputs[0]
+
+    def noise(self, v, scale, detail=4):
+        return self.node('TexNoise', v, Scale=scale, Detail=detail,
+                         Roughness=.64).outputs[0]
+
+    def emit(self, color, power=1):
+        return self.node('Emission', color, power).outputs[0]
+
+    def bsdf(self, color, rough=.45, metal=0, **kw):
+        return self.node('BsdfPrincipled', **{'Base Color':color, 'Roughness':rough,
+                         'Metallic':metal, **kw}).outputs[0]
+
+    def end(self, surf, fog=0):
+        if fog:
+            # Single-scattering approximation, evaluated at each hit, also in reflections.
+            depth = self.math('MULTIPLY', self.ray, -fog)
+            f = self.math('EXPONENT', depth)
+            air = self.mix(self.halo(12), (.34,.61,.87,1), (1.55,.82,.36,1))
+            surf = self.node('MixShader', f, self.emit(air), surf).outputs[0]
+        self.plug(self.out.inputs[0], surf)
+        return self.mat
+
+    def halo(self, sharpness):
+        dot = self.vec('DOT_PRODUCT', self.geo.outputs['Incoming'], tuple(-SUN))
+        return self.math('POWER', self.math('MAXIMUM', dot, 0), sharpness)
+
+
+def paint(name, c, metal=0, rough=.48, light=0, fog=.00047):
+    s = Shader(name)
+    return s.end(s.emit((*c,1), light) if light else s.bsdf((*c,1), rough, metal), fog)
+
+
+def glass(name, c, density):
+    s = Shader(name)
+    op = s.math
+    uv = s.node('TexCoord').outputs['UV']
+    u, v, _ = s.node('SeparateXYZ', uv).outputs
+    frame = op('MAXIMUM', op('LESS_THAN', op('FRACT', u), .073),
+               op('LESS_THAN', op('FRACT', v), .22))
+    cell = s.node('CombineXYZ', op('FLOOR',u), op('FLOOR',v), 0).outputs[0]
+    rand = s.node('TexWhiteNoise', cell).outputs[0]
+    tint = s.mix(rand, (*c,1), (.022,.053,.078,1))
+    tint = s.mix(frame, tint, (.15,.19,.2,1))
+    lit = op('MULTIPLY', op('LESS_THAN', rand, density), op('SUBTRACT',1,frame))
+    lamp = s.mix(op('FRACT',op('MULTIPLY',rand,23)), (1,.32,.05,1), (1,.77,.42,1))
+    surf = s.bsdf(tint, .21, .48, **{'Emission Color':lamp,
+                  'Emission Strength':op('MULTIPLY',lit,4.8)})
+    return s.end(surf, .00047)
+
+
+def terrain_material():
+    s = Shader('Heather, exposed shale and alluvium')
+    op = s.math
+
+    def stone(folder, scale, default):
+        p = ASSETS/'textures'/folder
+        if not (p/'Diffuse.jpg').exists():
+            return (*default,1), s.noise(s.pos, .7)
+        uv = s.vec('MULTIPLY', s.pos, (scale,)*3)
+
+        def tex(key):
+            img = bpy.data.images.load(str(p/(key+'.jpg')), check_existing=True)
+            if key != 'Diffuse':
+                img.colorspace_settings.name = 'Non-Color'
+            n = s.node('TexImage', uv)
+            n.image = img
+            n.projection = 'BOX'
+            n.projection_blend = .25
+            return n.outputs[0]
+        return tex('Diffuse'), tex('Displacement')
+
+    grass, g = stone('aerial_grass_rock', .047, (.16,.22,.056))
+    rocks, r = stone('rock_face_03', .16, (.17,.14,.11))
+    earth, e = stone('forest_ground_04', .22, (.16,.088,.04))
+    up = s.vec('DOT_PRODUCT', s.geo.outputs['Normal'], (0,0,1))
+    patch = s.noise(s.pos,.092)
+    slope = op('ADD', op('SUBTRACT',1,up), op('MULTIPLY',patch,.36))
+    t = op('MULTIPLY',op('SUBTRACT',slope,.23),9,clamp=True)
+    m = op('MULTIPLY',op('SUBTRACT',patch,.5),9,clamp=True)
+    base = s.mix(t, s.mix(m, grass, earth), rocks)
+    bump = s.node('Bump', Strength=.64, Distance=.14, Height=s.mix(t,s.mix(m,g,e),r))
+    return s.end(s.bsdf(base,.86,Normal=bump.outputs[0]), .00054)
+
+
+def water():
+    s = Shader('Capillary waves | deep jade')
+    uv = s.vec('MULTIPLY', s.pos, (.44,1.8,1))
+    small = s.node('Bump', Strength=.42, Distance=.009, Height=s.noise(uv,3.4,2))
+    large = s.node('Bump', Strength=.56, Distance=.047, Height=s.noise(uv,.45,3),
+                   Normal=small.outputs[0])
+    surf = s.bsdf((.012,.084,.097,1), .075, .29, Normal=large.outputs[0], IOR=1.333)
+    return s.end(surf,.00027)
+
+
+def palette():
+    global white, alloy, dark, copper, aqua, turf, gold, ice, red, walls, facades, lake, ground
+    white = paint('Porcelain',(.78,.8,.77),.14)
+    alloy = paint('Brushed titanium',(.38,.43,.47),.56)
+    dark = paint('Graphite',(.027,.052,.068),.42)
+    copper = paint('Burnished copper',(.72,.21,.054),.32)
+    aqua = paint('Verdigris',(.03,.26,.27),.29)
+    turf = paint('Roof sedum',(.14,.28,.05))
+    gold = paint('Tungsten', (1,.39,.064),light=9)
+    ice = paint('Quartz', (.56,.9,1),light=5)
+    red = paint('Beacon', (1,.045,.005),light=15)
+    walls = [white, white, alloy, paint('Ivory',(.71,.63,.49)),
+             paint('Blue-grey',(.27,.36,.42)), paint('Pumice',(.49,.53,.55))]
+    facades = [glass('Curtain '+str(i), c,d) for i,(c,d) in enumerate([
+        ((.075,.25,.29),.11), ((.13,.21,.27),.06), ((.14,.33,.32),.17),
+        ((.08,.12,.15),.22), ((.25,.34,.37),.045)])]
+    lake, ground = water(), terrain_material()
+
+
+def field(x, y, size):
+    """Continuous band-limited relief on a jittered lattice."""
+    a, b = x/size, y/size
+    i, j = np.floor(a).astype(int), np.floor(b).astype(int)
+    u, v = a-i, b-j
+    u, v = u*u*(3-2*u), v*v*(3-2*v)
+    i %= 511
+    j %= 511
+    return ((hashes[i,j]*(1-u)+hashes[i+1,j]*u)*(1-v)
+            +(hashes[i,j+1]*(1-u)+hashes[i+1,j+1]*u)*v)
+
+
+hashes = np.random.default_rng(307).uniform(-1,1,(512,512))
+
+
+def relief(x, y):
+    # Shore meanders, wooded headlands, and the near bluff.
+    coast = 294+44*np.sin(x*.014)+25*np.sin(.034*x)+30*field(x,y,75)
+    edge = np.maximum.reduce([y-coast, -y-248+42*np.sin(.018*x),
+                              abs(x)-430+67*np.sin(y*.021)+.00056*y*y])
+    h = 28*np.tanh(edge*.006)+3
+    h += 84*np.exp(-((x+58)/165)**2-((y+462)/123)**2)
+    h += 48*np.exp(-((x-292)/91)**2-((y+228)/120)**2)
+    h += 42*np.exp(-((x+367)/118)**2-((y-70)/92)**2)
+    h += 8*field(x,y,68)+3*field(x,y,27)+1.5*field(x,y,9)
+    h += .58*field(x,y,3.2)+.2*field(x,y,1.08)+.072*field(x,y,.37)
+    distant = np.clip((np.maximum(y-715, abs(x)-515))/450,0,1)
+    h += distant*(100+98*field(x,y,270)+38*field(x,y,100)+17*field(x,y,44))
+    return h
+
+
+def grid(name, x, y, h, mat, far=False):
+    x,y,h = np.broadcast_arrays(x,y,h)
+    a = x/R
+    xyz = np.stack([(R-h)*np.sin(a),y,R-(R-h)*np.cos(a)],axis=-1)
+    ids = np.arange(x.size,dtype=np.int32).reshape(x.shape)
+    f = np.stack([ids[:-1,:-1],ids[:-1,1:],ids[1:,1:],ids[1:,:-1]],axis=-1)
+    me = bpy.data.meshes.new(name)
+    me.vertices.add(x.size)
+    me.vertices.foreach_set('co',xyz.astype('f').ravel())
+    me.loops.add(f.size)
+    me.loops.foreach_set('vertex_index',f.ravel())
+    me.polygons.add(f.size//4)
+    me.polygons.foreach_set('loop_start',np.arange(0,f.size,4,dtype=np.int32))
+    me.polygons.foreach_set('use_smooth',np.ones(f.size//4,dtype=bool))
+    me.materials.append(mat)
+    me.update()
+    ob = link(name,me)
+    if far:
+        ob.visible_shadow = ob.visible_diffuse = False
+
+
+def landscape():
+    global height
+    def spacing(*stops):
+        return np.r_[np.concatenate([np.linspace(a,b,n,endpoint=False)
+                     for (a,n),(b,_) in zip(stops, stops[1:])]),stops[-1][0]]
+    xs = spacing((-1676,100),(-500,142),(-74,230),(64,165),(500,100),(1676,0))
+    ys = spacing((-1000,25),(-490,240),(-310,75),(-196,154),(225,175),
+                 (720,100),(1800,0))
+    x,y = np.meshgrid(xs,ys)
+    h = relief(x,y)
+    grid('Bluff and tidal basin', x,y,h,ground)
+    grid('Lake',np.linspace(-560,560,451)[None,:],np.array([[-510],[555]]),0,lake)
+
+    def height(x,y):
+        i = min(len(xs)-2,max(0,int(xs.searchsorted(x))-1))
+        j = min(len(ys)-2,max(0,int(ys.searchsorted(y))-1))
+        u = (x-xs[i])/(xs[i+1]-xs[i])
+        v = (y-ys[j])/(ys[j+1]-ys[j])
+        return (h[j,i]*(1-u)+h[j,i+1]*u)*(1-v)+(h[j+1,i]*(1-u)+h[j+1,i+1]*u)*v
+
+
+def firmament():
+    # Interior-facing glazing. Density falls off toward the spin axis.
+    s = Shader('Space beyond the heliostats')
+    op = s.math
+    incoming = s.geo.outputs['Incoming']
+    elev = s.vec('DOT_PRODUCT', incoming, (0,0,-1))
+    streak = s.noise(s.vec('MULTIPLY',incoming,(3,3,13)), 2.2, 6)
+    grad = op('MULTIPLY', op('ADD',elev,op('MULTIPLY',streak,.19)),1.22,clamp=True)
+    sky = s.mix(grad,(.66,1.18,1.83,1),(.006,.015,.041,1))
+    sky = s.mix(s.halo(7),sky,(2.6,1.26,.48,1))
+    sky = s.mix(s.halo(105),sky,(6.5,2.46,.55,1),'ADD')
+    sky = s.mix(s.halo(1500),sky,(10,4.5,.9,1),'ADD')
+    disk = op('GREATER_THAN',s.halo(1),cos(.013))
+    sky = s.mix(disk,sky,(160,111,50,1))
+    space = s.end(s.emit(sky))
+
+    s = Shader('Upper watersheds')
+    n = s.noise(s.pos,.0017,7)
+    shore = s.math('GREATER_THAN', n,.459)
+    color = s.mix(s.noise(s.pos,.009,5),(.019,.055,.035,1),(.44,.51,.19,1))
+    color = s.mix(shore,(.02,.19,.29,1),color)
+    # Atmospheric perspective saturates above the lower weather layer.
+    upland = s.end(s.bsdf(color,.72),.000165)
+    rib = paint('Recessed girders',(.045,.08,.105),.46,fog=.000064)
+    trim = paint('Solar rail',(.42,.48,.51),.58,fog=.000104)
+    arc = pi*R/3
+    ribs = Mesh()
+    distant = Mesh()
+    farwall = [paint('Far settlement',c,fog=.000164) for c in
+               [(.72,.69,.58),(.25,.37,.36),(.08,.14,.18),(.64,.72,.71)]]
+    for i in range(6):
+        lo, hi = (i-.5)*arc, (i+.5)*arc
+        xs = np.linspace(lo,hi,129)[None,:]
+        if i%2:
+            grid('Mirror bay',xs,np.array([[-18000],[18000]]),-20,space,True)
+            for j in range(17):
+                x = lo+j*arc/16
+                w = 23 if j%16 == 0 else (7 if j%4 == 0 else 2.8)
+                ribs.frame(place(x,0,6),basis(x))
+                ribs.box(rib,0,0,0,w,36000,w*1.8)
+                if j%4 == 0:
+                    ribs.box(trim,0,0,w,.35*w,36000,2)
+            for j in range(-6,62):
+                y = j*292+52
+                w = 11 if j%5 == 0 else 3.6
+                for a,b in zip(xs[0,::4],xs[0,4::4]):
+                    ribs.frame(place((a+b)/2,y,1),basis((a+b)/2))
+                    ribs.box(rib,0,0,0,b-a+.4,w,w*1.5)
+        else:
+            ys = np.linspace(1800 if not i else -2500,18000,344)[:,None]
+            z = 78+field(xs,ys,325)*72+field(xs,ys,133)*35+field(xs,ys,49)*16
+            if not i:
+                z[0] = relief(xs,np.full_like(xs,1800))
+            grid('Antipodal land',xs,ys,z,upland,True)
+            for _ in range(126 if i else 58):
+                x0,y0 = U(lo+180,hi-180),U(2120 if not i else -400,13400)
+                for k in range(37):
+                    x,y = rng.gauss(x0,85),rng.gauss(y0,108)
+                    h = U(90,166)+187*chance()**5
+                    distant.frame(place(x,y),basis(x))
+                    distant.box(pick(farwall),0,0,h/2,U(17,42),U(18,53),h)
+        # Structural edge beams, alternating setbacks, maintenance lights.
+        ribs.frame(place(lo,0,18),basis(lo))
+        for w,h,m in [(52,40,rib),(33,61,trim),(19,71,rib)]:
+            ribs.box(m,0,0,0,w,36000,h)
+        for k in range(-10,105):
+            ribs.box(trim,0,k*158,32,63,19,29)
+            ribs.box(gold,0,k*158,48,9,9,3)
+    ribs.finish('Six longitudinal sills and glazing bars',backdrop=True)
+    distant.finish('Far districts',backdrop=True)
+
+
+def footprint(kind):
+    if kind in (2,5,9,10,12,14,17):
+        count = {2:20,5:8,9:6,10:24,12:16,14:3,17:12}[kind]
+        return [(cos(i*tau/count),sin(i*tau/count)) for i in range(count)]
+    if kind in (4,8,15):
+        return [(side*.48+.52*cos(i*pi/8),sin(i*pi/8))
+                for side,start in [(1,-4),(-1,4)] for i in range(start,start+9)]
+    if kind == 11:
+        return [(-1,-1),(.08,-1),(.08,-.15),(1,-.15),(1,1),(-1,1)]
+    bevel = .31 if kind in (0,3,7) else .07
+    return [(a*x-b*y,b*x+a*y) for a,b in [(1,0),(0,1),(-1,0),(0,-1)]
+            for x,y in [(1,-1+bevel),(1,1-bevel)]]
+
+
+def architecture(b, x, y, w, d, h, kind, angle, detailed):
+    """Sweep a different section/elevation pair for each family."""
+    z = height(x,y)
+    b.frame(place(x,y,z),basis(x,angle))
+    wall, gl = pick(walls), pick(facades)
+    accent = pick([white,alloy,copper,aqua])
+    pts = footprint(kind)
+    floors = max(2,round(h/3.8))
+    unit = h/floors
+
+    def profile(t):
+        # Needle, stepped garden apartments, rotunda, terraced setbacks,
+        # curved sail, octagonal lantern, green courtyard, bundled spire,
+        # oval hotel, honeycomb, hourglass, elbow, twisting drum, cantilever,
+        # triangular blade, lenticular arch, offset lofts and fluted crown.
+        return [
+            (1-.54*t,.08*t,0), (1-.14*int(t*4),0,.18*int(t*4)),
+            (1,0,0),(1-.15*int(t*3),-.095*int(t*3),0),
+            (1-.46*t*t,.48*t*t,0),(.88+.12*sin(t*pi),0,0),
+            (1-.32*int(t*1.5),0,0), (1-.17*int(t*4),0,0),
+            (.95-.13*t,0,0), (1-.24*int(t*1.4),0,0),
+            (1-.29*sin(pi*t),.23*t,0),(1,0,0),
+            (.92-.14*t,0,0),(.76+.23*int(t*1.6),.19*int(t*1.6),0),
+            (1-.34*t,0,0),(.78+.22*sin(t*pi),-.29*t,0),
+            (.93,.2*(-1)**int(t*3),0),(.88+.12*cos(t*2*pi),0,0)
+        ][kind]
+
+    def ring(level, t, overhang=0, scale=1):
+        a,dx,dy = profile(min(.999,t))
+        phi = .94*t if kind == 12 else 0
+        return [((u*cos(phi)-v*sin(phi))*(w*a*.5*scale+overhang)+dx*w*.5,
+                 (u*sin(phi)+v*cos(phi))*(d*a*.5*scale+overhang)+dy*d*.5,level)
+                for u,v in pts]
+
+    b.solid(wall,ring(-max(10,.55*w),0,.55),ring(1,0,.55))
+    interval = [5,4,4,3,5,5,2,4,3,4,6,5,7,3,5,6,3,5][kind]
+    tiers = {1:4,3:3,6:1.5,7:4,9:1.4,13:1.6,16:3}
+    step = 1 if detailed else max(2,floors//4)
+    for i in range(0,floors,step):
+        j = min(floors,i+step)
+        t, u = i/floors,j/floors
+        if kind in tiers:
+            u = t
+        lo,hi = i*unit,j*unit
+        a = b.row(ring(lo,t))
+        c = b.row(ring(hi,u))
+        b.join(gl,a,c,(i,j))
+        if kind in tiers and profile(u) != profile(j/floors):
+            b.face(turf if kind in (1,6) else wall,c)
+            b.face(wall,b.row(ring(hi,j/floors))[::-1])
+        if detailed and (i%interval==0 or kind in (1,2,6,8,10,16)):
+            b.solid(accent if i%interval==0 else wall,
+                    ring(lo-.17,t,.52),ring(lo+.3,t,.52))
+    b.solid(wall,ring(h-.28,1,.48),ring(h+.85,1,.48))
+    b.solid(turf if kind in (1,6,11,16) else dark,ring(h+.86,1,0),ring(h+.98,1,0))
+    a,dx,dy = profile(.999)
+    cx,cy = w*dx*.5,d*dy*.5
+    for i in range(1 if not detailed else 4):
+        size = a*w*U(.09,.23)
+        px,py = cx+U(-.2,.2)*a*w,cy+U(-.2,.2)*a*d
+        b.box(pick([alloy,wall,dark]),px,py,h+1+size*.31,size,size*.74,size*.66)
+    if detailed and kind in (0,2,4,5,7,8,9,10,12,14,15,17):
+        stride = 3 if len(pts)>10 else 1
+        for j in range(0,len(pts),stride):
+            l = h*(1.09 if kind in (0,4,7,14) and j%2==0 else 1.007)
+            t = 0
+            for k in range(1,7):
+                u = k/6
+                b.rod(wall, ring(l*t,t,.18)[j],ring(l*u,u,.18)[j],
+                      min(w*.026,1.03),sides=4)
+                t = u
+    if kind in (0,5,7,14,17) or h>118:
+        spire = min(49,h*U(.11,.32))
+        b.rod(alloy,(cx,cy,h),(cx,cy,h+spire),1.36,.16)
+        b.rod(red,(cx,cy,h+spire),(cx,cy,h+spire+.75),.43)
+        b.rod(accent,(cx,cy,h+1),(cx,cy,h+spire*.32),a*w*.21,a*w*.1,10)
+
+
+def city():
+    global lots
+    lots = []
+    b = Mesh()
+
+    def add(x,y,w,d,h,k,angle=0,hero=False):
+        if height(x,y)<3 or (not hero and .23*y < x < .50*y and h>45):
+            return
+        radius = .54*hypot(w,d)
+        if any((x-a)**2+(y-bb)**2<(r+radius)**2 for a,bb,r in lots):
+            return
+        lots.append((x,y,radius))
+        architecture(b,x,y,w,d,h,k,angle,y<860 and abs(x)<610)
+
+    for params in [
+        (-118,399,49,40,208,4,-.28),(-172,453,37,43,160,0,.18),
+        (-64,369,37,32,94,10,.34),(-213,349,44,37,112,8,.08),
+        (-25,456,32,38,143,7,.27),(-277,431,54,31,89,1,-.1),
+        (-136,305,45,29,57,15,-.29),(20,390,38,31,76,12,.43),
+        (84,440,30,38,115,14,-.2),(317,409,46,39,153,17,.1),
+        (379,372,34,38,106,2,.4),(418,453,42,38,167,5,.4),
+        (-406,340,34,32,136,9,.07),(-471,411,50,36,162,3,-.15),
+        (-333,360,41,36,73,13,.25),(-82,299,30,28,44,6,.26),
+        (52,344,39,34,40,11,.25),(259,340,30,35,47,16,.29)
+    ]:
+        add(*params,hero=True)
+    for i in range(1270):
+        x,y = U(-970,970),U(251,1480)
+        w,d = U(16,47),U(18,45)
+        h = U(16,60)+chance()**4*(105 if y>526 else 51)
+        if y>930:
+            h *= .6
+        add(x,y,w,d,h,rng.randrange(18),pick([.23,-.15,.45])+U(-.14,.14))
+    for i in range(530):
+        x,y = U(-525,540),U(227,582)
+        add(x,y,U(11,25),U(11,24),U(9,32),pick([1,6,8,11,13,15,16]),U(-.43,.42))
+    b.finish('Quays, garden terraces and heliotowers')
+    print('Buildings',len(lots),flush=True)
+
+
+def transit():
+    b = Mesh()
+
+    def track(x):
+        return place(x,.33*x+30+.00029*x*x,24+4*cos(x/164))
+
+    for x in range(-512,512,4):
+        p,q = track(x),track(x+4)
+        frame = (q-p).to_track_quat('X','Z').to_matrix()
+        b.frame((p+q)*.5,frame)
+        for z,w,h,m in [(-.75,3.6,1.35,dark),(.04,5.7,.45,white),(.4,3.7,.38,alloy)]:
+            b.box(m,0,0,z,(p-q).length+.08,w,h)
+        if x%16 == 0:
+            b.box(gold,0,-2.86,.1,1.6,.16,.21)
+        if x%64 == 0 and height(x,p.y)<23:
+            b.frame(p,frame)
+            for sign in (-1,1):
+                b.rod(white,(0,0,-38),(sign*1.5,0,-7),2.05,1.2,8)
+                b.rod(white,(sign*1.5,0,-8),(sign*12,0,-1.36),1.25,.62)
+                b.rod(alloy,(0,0,-15),(sign*15,0,-1.36),.27)
+            b.rod(dark,(0,0,-32),(0,0,-23),3.3)
+    for i in range(5):
+        x = -104+i*15
+        p,q = track(x-7),track(x+7)
+        b.frame((p+q)*.5,(q-p).to_track_quat('X','Z').to_matrix())
+        for m,z,w,h in [(aqua,.95,2.68,.89),(white,1.49,3.12,.5),
+                        (dark,2.32,3.06,1.22),(white,3.12,2.96,.47)]:
+            length = (p-q).length+.2
+            b.box(m,0,0,z,length,w,h)
+        for j in range(-3,4):
+            b.box(gold,j*1.81,-1.54,2.38,1.41,.04,.68)
+        if i in (0,4):
+            sign = -1 if i==0 else 1
+            a = (p-q).length*.5
+            for m,z,w,h,off in [(white,1.61,1.53,.68,0),(dark,2.62,1.47,.62,1)]:
+                b.solid(m,[(sign*a,-w,z-h),(sign*(a+4-off),-.8,z-h),
+                           (sign*(a+4-off),.8,z-h),(sign*a,w,z-h)],
+                        [(sign*a,-w,z+h),(sign*(a+3-off),-.73,z+.1),
+                         (sign*(a+3-off),.73,z+.1),(sign*a,w,z+h)])
+            b.box(ice if i else red,sign*(a+4),0,1.49,.21,1.54,.34)
+    b.finish('Reed viaduct | five car local')
+
+    # Short-haul survey skiff with two swept outriggers and a glazed bow.
+    b = Mesh()
+    b.frame((79,-40,127),Matrix.Rotation(-.41,3,'Z') @ Matrix.Rotation(.27,3,'X'))
+    for m,a,c,r,t in [(alloy,-8,-4,.39,1.46),(white,-4,3,1.46,1.71),
+                      (dark,3,7,1.71,.82),(white,7,8,.82,.28)]:
+        b.rod(m,(a,0,0),(c,0,0),r,t,12)
+    for sign in (-1,1):
+        edge = [(2,0,0),(-4,0,0),(-7,sign*8,1),(-5.6,sign*8,1)]
+        b.solid(white,edge,[(x,y,z+.29) for x,y,z in edge])
+        b.rod(copper,(-8,sign*7,1),(-3,sign*7,1),.56,.34,10)
+        b.rod(ice,(-8.2,sign*7,1),(-8,sign*7,1),.39)
+        b.rod(white,(-6,sign*7,1),(-8,sign*8,3),.51,.13)
+    b.finish('Forktail')
+
+
+def set_view(scene, view):
+    scene.camera = scene.objects['Estuary %d'%view]
+
+
+def cameras():
+    for i,(eye,az,el,lens) in enumerate([
+        ((0,-432,height(0,-432)+4), 2,-3.5,27),
+        ((68,-171,4),-5,5,32),
+        ((-276,45,41),36,31,18)
+    ],1):
+        cam = link('Estuary %d'%i,bpy.data.cameras.new('Lens'))
+        cam.data.clip_end = 40000
+        cam.data.clip_start = .22
+        cam.data.lens = lens
+        cam.location = eye
+        a,e = radians(az),radians(el)
+        cam.rotation_euler = V((sin(a)*cos(e),cos(a)*cos(e),sin(e))).to_track_quat('-Z','Y').to_euler()
+        print(cam.name,eye,flush=True)
+
+
+def lighting():
+    world = S.world = bpy.data.worlds.new('Skylight')
+    world.node_tree.nodes.get('Background').inputs[0].default_value = (.46,.67,.98,1)
+    for name,col,power,direction,size in [
+        ('Mirror | low sun',(1,.61,.28),10.4,SUN,.016),
+        ('Sky return',(.51,.72,1),1.18,V((-.49,-.31,.86)),.75)]:
+        lamp = link(name,bpy.data.lights.new(name,'SUN'))
+        lamp.data.energy, lamp.data.color, lamp.data.angle = power,col,size
+        lamp.rotation_euler = direction.to_track_quat('Z','Y').to_euler()
+    S.view_settings.view_transform = 'AgX'
+    S.view_settings.look = 'AgX - High Contrast'
+    tree = bpy.data.node_groups.new('Mirror bloom','CompositorNodeTree')
+    tree.interface.new_socket(name='Image',in_out='OUTPUT',socket_type='NodeSocketColor')
+    src = tree.nodes.new('CompositorNodeRLayers')
+    src.scene = S
+    glow = tree.nodes.new('CompositorNodeGlare')
+    glow.inputs['Type'].default_value = 'Fog Glow'
+    glow.inputs['Threshold'].default_value = 2.2
+    glow.inputs['Strength'].default_value = .37
+    glow.inputs['Size'].default_value = .56
+    out = tree.nodes.new('NodeGroupOutput')
+    tree.links.new(src.outputs[0], glow.inputs[0])
+    tree.links.new(glow.outputs[0],out.inputs[0])
+    S.compositing_node_group = tree
+
+
+def device(gpu):
+    if gpu:
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        for api in ('OPTIX','CUDA'):
+            try:
+                prefs.compute_device_type = api
+                prefs.refresh_devices()
+                if any(d.type==api for d in prefs.devices):
+                    for d in prefs.devices:
+                        d.use = d.type==api
+                    print('Cycles',api,flush=True)
+                    return 'GPU'
+            except (TypeError,RuntimeError):
+                continue
+    print('Cycles CPU',flush=True)
+    return 'CPU'
+
+
+def build(view=1, gpu=False):
+    global S
+    rng.seed(1173)
+    S = bpy.data.scenes.new('Estuary')
+    bpy.context.window.scene = S
+    S.render.engine = 'CYCLES'
+    S.render.compositor_device = 'CPU'
+    S.render.resolution_x,S.render.resolution_y = 1920,1080
+    S.render.resolution_percentage = 100
+    S.render.image_settings.file_format = 'PNG'
+    S.render.image_settings.color_mode = 'RGB'
+    S.render.threads_mode = 'FIXED'
+    S.render.threads = 4
+    c = S.cycles
+    c.device = device(gpu)
+    c.use_denoising = True
+    c.denoising_use_gpu = False
+    c.denoiser = 'OPENIMAGEDENOISE'
+    c.samples = 64
+    c.adaptive_min_samples = 3
+    c.adaptive_threshold = .086
+    c.max_bounces = c.glossy_bounces = 1
+    c.transmission_bounces = c.diffuse_bounces = c.volume_bounces = 0
+    c.transparent_max_bounces = 6
+    c.sample_clamp_indirect = 8
+    c.caustics_refractive = c.caustics_reflective = False
+    lighting()
+    palette()
+    landscape()
+    firmament()
+    city()
+    transit()
+    cameras()
+    set_view(S,view)
+    return S
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--res', default='1920x1080')
+    p.add_argument('--samples',type=int, default=64)
+    p.add_argument('--gpu',action='store_true')
+    p.add_argument('--view',type=int,choices=[1,2,3])
+    opt = p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+    OUT.mkdir(parents=True,exist_ok=True)
+    start = time.perf_counter()
+    scene = build(opt.view or 1,opt.gpu)
+    scene.cycles.samples = opt.samples
+    scene.render.resolution_x,scene.render.resolution_y = map(int,opt.res.lower().split('x'))
+    print('Build %.2fs'%(time.perf_counter()-start),flush=True)
+    for i in ([opt.view] if opt.view else [1,2,3]):
+        set_view(scene,i)
+        scene.render.filepath = str(OUT/f'hero_{i}.png')
+        start = time.perf_counter()
+        bpy.ops.render.render(write_still=True,scene=scene.name)
+        print('View %d %.2fs'%(i,time.perf_counter()-start),flush=True)
+
+
+if __name__ == '__main__':
+    main()
+

@@ -50,7 +50,9 @@ def _p(name, fallback):
 
 
 COURTOUT, CHISAI, PCROOM, IZAKAYA = _p("bg_saikosai.png", COURTOUT), _p("bg_chisai.png", CHISAI), _p("bg_pc.png", PCROOM), _p("bg_izakaya.png", IZAKAYA)
-KEIBA, TRACK, STAND, PADDOCK = _p("bg_keiba.png", COURTOUT), _p("bg_track.png", PCROOM), _p("bg_stand.png", IZAKAYA), _p("bg_paddock.png", IZAKAYA)   # 1/2 競馬の画像（自堕落#22 でもらった物）
+KEIBA, TRACK, STAND, PADDOCK = _p("bg_keiba.png", COURTOUT), _p("bg_track.png", PCROOM), _p("bg_stand.png", IZAKAYA), _p("bg_paddock.png", IZAKAYA)
+# 1/2 ユーザー指定：背景のイラストを MiniMax H3 で動画化。backgrounds/anim/ に同じ名前の .mp4 があれば、動く背景にする（なければ絵のまま）
+COURTOUT, COURT, CHISAI, COURT2, PCROOM, ZEIMU, IZAKAYA, HOKKAIDO = [N.anim(x) for x in (COURTOUT, COURT, CHISAI, COURT2, PCROOM, ZEIMU, IZAKAYA, HOKKAIDO)]   # 1/2 競馬の画像（自堕落#22 でもらった物）
 RACE, TICKET, PC, SCALE, DOC, BAG, PARTY, BOX = (N.emoji("\U0001F3C7", 280), N.emoji("\U0001F3AB", 230), N.emoji("\U0001F4BB", 300), N.emoji("\u2696\ufe0f", 300), N.emoji("\U0001F9FE", 240), N.emoji("\U0001F4B0", 260),
                                                  N.emoji("\U0001F389", 240), N.emoji("\U0001F4E6", 260))
 for _n, _v in (("ticket_cut.png", "TICKET"), ("horse_cut.png", "RACE")):   # 1/2 馬券と馬は、絵文字をやめて画像に（馬券の切り抜き・馬の丸いシール）

@@ -104,12 +104,12 @@ def tagbox(img, text, x, y, size=40, anchor="l", fill=WH, col=BLK):
     img.alpha_composite(box, (int(x), int(y)))
 
 
-def king2(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, deco, split=620, size=112, lh=330, rh=310, lx=175, rx=1120, lflip=False, rflip=True, tag_w=640):
+def king2(out, left_bg, right_bg, left_cat, right_cat, tag, line1, line2, deco, split=620, size=112, lh=330, rh=310, lx=175, rx=1120, lflip=False, rflip=True, tag_w=640, lcx=0.5):
     """焼肉きんぐ型の土台（type_a と同じ並び）を自分で組んで、deco(img) でセリフ・名札・国旗・エフェクトを足す"""
     from PIL import Image, ImageDraw
     W, H, top_h = T.W, T.H, 410
     img = Image.new("RGBA", (W, H), T.WHITE)
-    img.alpha_composite(T.fill_photo(left_bg, split, top_h, cx=0.5), (0, 0))
+    img.alpha_composite(T.fill_photo(left_bg, split, top_h, cx=lcx), (0, 0))
     img.alpha_composite(T.fill_photo(right_bg, W - split - 4, top_h), (split + 4, 0))
     T.put_cat(img, left_cat, 0.6, lx, top_h, lh, lflip)
     T.put_cat(img, right_cat, 0.6, rx, top_h, rh, rflip)
@@ -255,12 +255,13 @@ def baken3():
     def d1(img, hx):
         place(img, "3年間のもうけ", 8); place(img, "国税の計算", 632)
         flagbox(img, 1280 - JP.width - 24, 8)
-        say(img, "もうけは\n1.4億円！", 455, 60, "yellow", 62, rot=4)   # 猫は「競馬ファン」（見ている側）。裁判の男性本人は猫にしない
+        say(img, "もうけは\n1.4億円！", 250, 45, "yellow", 62, rot=-4)   # 1/2 左は競馬の写真。走る馬（右）が見えるように、セリフは左上、猫は左下   # 猫は「競馬ファン」（見ている側）。裁判の男性本人は猫にしない
         say(img, "税金は\n5.7億円です", 812, 80, "red", 56, rot=-3)
         b = burst("勝ったのに？", 270, 125, rot=-8); img.alpha_composite(b, (622 - b.width // 2, 240))
         tagbox(img, "競馬ファン", hx, 356); tagbox(img, "国税", 1272, 356, anchor="r")
-    king2("news_09_thumb_n1.png", B("bg23_hacker_room"), B("bg25_office_desk"), GLAD, COUNT, "実際にあった裁判",
-          [("馬券で", BK), ("1.4億円", R), ("勝ったら", BK)], [("税金が", BK), ("5.7億円", R), ("きた", BK)], d1, lx=160, lh=330, rx=1140, rh=320)
+    RACE = os.path.join(T.HERE, "backgrounds", "jidaraku", "22_keiba", "t_bg_race.png")   # 1/2 ユーザー指定「A案で左側の写真を競馬の写真に」→ 自堕落#22（競馬）でもらった競馬の絵
+    king2("news_09_thumb_n1.png", RACE, B("bg25_office_desk"), GLAD, COUNT, "実際にあった裁判",
+          [("馬券で", BK), ("1.4億円", R), ("勝ったら", BK)], [("税金が", BK), ("5.7億円", R), ("きた", BK)], d1, lx=130, lh=250, rx=1140, rh=320, lcx=0.95)
 
     # 案2 自分ごと：「おれの外れ馬券は経費になる？」
     def d2(img, hx):

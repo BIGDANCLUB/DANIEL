@@ -13,7 +13,7 @@ g = {
     "7": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors", "strength_model": 1.0}},
     "8": {"class_type": "BasicScheduler", "inputs": {"model": model, "scheduler": "simple", "steps": steps, "denoise": 1.0}},
     "9": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "res_multistep"}},
-    "10": {"class_type": "RandomNoise", "inputs": {"noise_seed": 42}},
+    "10": {"class_type": "RandomNoise", "inputs": {"noise_seed": int(__import__("os").environ.get("SEED", "42"))}},
     "11": {"class_type": "BasicGuider", "inputs": {"model": model, "conditioning": ["6", 0]}},
     "12": {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": ["10", 0], "guider": ["11", 0], "sampler": ["9", 0], "sigmas": ["8", 0], "latent_image": ["6", 1]}},
     "13": {"class_type": "VAEDecode", "inputs": {"samples": ["12", 0], "vae": ["3", 0]}},

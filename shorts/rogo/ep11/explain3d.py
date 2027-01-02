@@ -663,6 +663,19 @@ class Cost:
             self.render.restype = None
 
     def frame(self,t):
+        # 落下中の硬貨だけはシャッターが開いている間の4時点を平均する。
+        if t > self.speech[0]+self.speech[1]*.52:
+            return self.sample(t,0)
+        both = []
+        for delta in (-.006,-.002,.002,.006):
+            frame = self.sample(t,delta)
+            both.append(frame[:900,646:1154].copy())
+        a,b,c,d = both
+        frame[:900,646:1154] = cv.addWeighted(cv.addWeighted(a,.5,b,.5,0),.5,
+                                              cv.addWeighted(c,.5,d,.5,0),.5,0)
+        return frame
+
+    def sample(self,t,delta):
         u = (t-self.speech[0])/self.speech[1]
         q = smooth((u+.07)/.73)
         pull = 1-(1-t/self.end)**2
@@ -678,14 +691,14 @@ class Cost:
         # 2枚 : 24枚。厚みも、カメラからの距離も同じ。
         coins = [(-263.,0,1.,-2),(-263.,29,1.,-1)]
         for i in range(24):
-            dt = (.052+.465*i/23-u)*self.speech[1]
-            if dt>.52:
+            dt = (.052+.465*i/23-u)*self.speech[1]-delta
+            if dt>.61:
                 break
             h = 29*i
-            f = max(0.,dt)/.52
-            h += (1-(1-f)**2)*299
+            f = max(0.,dt)/.61
+            h += (1-(1-f)**2)*248
             wobble = 12*f*math.sin(i*2.78)+2.1*math.sin(i*6.9)
-            alpha = smooth((.52-dt)/.145)
+            alpha = smooth((.61-dt)/.16)
             coins.append((263+wobble,h,alpha,i))
         rows = np.float32(sorted(coins,key=lambda c:-abs(c[1]+14.5-eye)))
         self.render(self.buf.ctypes.data,self.wood.ctypes.data,dist,eye,cy,rows.ctypes.data,
@@ -697,7 +710,8 @@ class Cost:
         place(img,plan,left-plan.shape[1]/2,881)
         place(img,actual,right-actual.shape[1]/2,878,smooth((u-.381)/.087))
         if u>.785:
-            low,high = cy+(eye-58)*scale,cy+(eye-696)*scale
+            front = 2370/(dist-174)
+            low,high = cy+(eye-58)*front,cy+(eye-696)*front
             points = np.float32([[left,low],[616,low],[616,high],[right,high]])
             line = m.partial(points,m.progress((u-.785)/.135))
             for clr,w in [(m.INK,12),(m.WHITE,6)]:

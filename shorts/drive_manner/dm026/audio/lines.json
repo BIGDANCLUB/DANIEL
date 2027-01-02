@@ -4,160 +4,167 @@
   "who": "kanamori",
   "text": "おっ！ここ、ガラ空きじゃん！",
   "file": "lines/01_kanamori.wav",
-  "sec": 0
+  "sec": 2.27,
+  "take": "takes/01_kanamori_em1.wav"
  },
  {
   "n": "02",
   "who": "kanamori",
   "text": "大型専用？俺の車も、でけぇだろ！",
   "file": "lines/02_kanamori.wav",
-  "sec": 0
- },
- {
-  "n": "03",
-  "who": "trucker",
-  "text": "ふう、やっと着いた。",
-  "file": "lines/03_trucker.wav",
-  "sec": 0
+  "sec": 3.31,
+  "take": "takes/02_kanamori_em7.wav"
  },
  {
   "n": "04",
   "who": "trucker",
-  "text": "おっ、ちょうど1台分、空いてる。",
+  "text": "おっ、18時出発の列、空いてる。",
   "file": "lines/04_trucker.wav",
-  "sec": 0
+  "sec": 3.03,
+  "take": "takes/04_trucker_nw7.wav"
  },
  {
   "n": "05",
   "who": "trucker",
   "text": "よーし、夕方まで寝るぞぉ。",
   "file": "lines/05_trucker.wav",
-  "sec": 0
+  "sec": 2.4,
+  "take": "takes/05_truckera_es4.wav"
  },
  {
   "n": "06",
   "who": "kanamori",
   "text": "は！？なんだこれ！",
   "file": "lines/06_kanamori.wav",
-  "sec": 0
+  "sec": 2.29,
+  "take": "takes/06_kanamori_em1.wav"
  },
  {
   "n": "07",
   "who": "kanamori",
   "text": "前も後ろも、トラックじゃねぇか！",
   "file": "lines/07_kanamori.wav",
-  "sec": 0
+  "sec": 2.34,
+  "take": "takes/07_kanamori_em4.wav"
  },
  {
   "n": "08",
   "who": "kanamori",
   "text": "おい、起きてくれよ！",
   "file": "lines/08_kanamori.wav",
-  "sec": 0
- },
- {
-  "n": "09",
-  "who": "kanamori",
-  "text": "カーテン、閉まってる！",
-  "file": "lines/09_kanamori.wav",
-  "sec": 0
+  "sec": 2.07,
+  "take": "takes/08_kanamori_em5.wav"
  },
  {
   "n": "10",
   "who": "kanamori",
-  "text": "夕方6時まで、休息中！？",
+  "text": "この列、夕方6時に出発！？",
   "file": "lines/10_kanamori.wav",
-  "sec": 0
+  "sec": 3.09,
+  "take": "takes/10_kanamori_nw4.wav"
  },
  {
   "n": "11",
   "who": "kanamori",
   "text": "あと9時間！？カップ麺、180個作れるぞ！",
   "file": "lines/11_kanamori.wav",
-  "sec": 0
+  "sec": 4.21,
+  "take": "takes/11_kanamori_em2.wav"
+ },
+ {
+  "n": "11b",
+  "who": "staff",
+  "text": "放送しましたが、お休みのようで…。",
+  "file": "lines/11b_staff.wav",
+  "sec": 2.52,
+  "take": "takes/11b_staff_nw6.wav"
  },
  {
   "n": "12",
   "who": "kanamori",
   "text": "まだ、1時間かよ…。",
   "file": "lines/12_kanamori.wav",
-  "sec": 0
+  "sec": 2.27,
+  "take": "takes/12_kanamori_em7.wav"
  },
  {
   "n": "13",
   "who": "trucker",
   "text": "むにゃ…唐揚げ、大盛りで…。",
   "file": "lines/13_trucker.wav",
-  "sec": 0
+  "sec": 2.85,
+  "take": "takes/13_truckera_es5.wav"
  },
  {
   "n": "14",
   "who": "kanamori",
   "text": "ゴルフ、もう終わってるよ！",
   "file": "lines/14_kanamori.wav",
-  "sec": 0
+  "sec": 2.38,
+  "take": "takes/14_kanamori_em1.wav"
  },
  {
   "n": "15",
   "who": "kanamori",
   "text": "ソフトクリーム、もう5個目だよ！",
   "file": "lines/15_kanamori.wav",
-  "sec": 0
+  "sec": 2.48,
+  "take": "takes/15_kanamori_em3.wav"
  },
  {
   "n": "16",
   "who": "trucker",
   "text": "おかわり…。",
   "file": "lines/16_trucker.wav",
-  "sec": 0
+  "sec": 1.83,
+  "take": "takes/16_truckera_em0.wav"
  },
  {
   "n": "17",
   "who": "kanamori",
   "text": "おかわりじゃねぇよ！",
   "file": "lines/17_kanamori.wav",
-  "sec": 0
+  "sec": 1.74,
+  "take": "takes/17_kanamori_em0.wav"
  },
  {
   "n": "18",
   "who": "otoko",
   "text": "あれ？ここ、空いてるのかな？",
   "file": "lines/18_otoko.wav",
-  "sec": 0
+  "sec": 1.85,
+  "take": "takes/18_otoko_em5.wav"
  },
  {
   "n": "19",
   "who": "kanamori",
   "text": "おい！そこの車！",
   "file": "lines/19_kanamori.wav",
-  "sec": 0
+  "sec": 1.69,
+  "take": "takes/19_kanamori_em5.wav"
  },
  {
   "n": "20",
   "who": "kanamori",
   "text": "ここは、大型車の場所だぞ！",
   "file": "lines/20_kanamori.wav",
-  "sec": 0
- },
- {
-  "n": "21",
-  "who": "kanamori",
-  "text": "標識が、見えねぇのか！",
-  "file": "lines/21_kanamori.wav",
-  "sec": 0
+  "sec": 2.54,
+  "take": "takes/20_kanamori_em5.wav"
  },
  {
   "n": "22",
   "who": "kanamori",
-  "text": "休めない人が、いるんだよ！",
+  "text": "休めない人も、いるんだよ！",
   "file": "lines/22_kanamori.wav",
-  "sec": 0
+  "sec": 2.94,
+  "take": "takes/22_kanamori_nw7.wav"
  },
  {
   "n": "23",
   "who": "kanamori",
   "text": "迷惑だろぉぉぉ！",
   "file": "lines/23_kanamori.wav",
-  "sec": 0
+  "sec": 2.85,
+  "take": "takes/23_kanamori_em3.wav"
  }
 ]

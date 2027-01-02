@@ -1,0 +1,1 @@
+01:em1,em2,em3,em5 02:em2,em7,em1,em4 06:em5,em1,em3,em4 07:em4,em7,em0,em5 08:em0,em5,em3,em4 09:em4,em0,em3,em5 10:nw4,nw7,nw3,nw1 11:em2,em1,em3,em5 11b:nw6,nw4,nw0,nw5 12:em1,em7,em4,em0 14:em5,em1,em7,em0 15:em3,em4,em5,em6 17:em3,em6,em0,em1 18:em5,em3,em4,em6 19:em7,em4,em5,em2 20:em5,em6,em2,em7 21:nw7,nw6,nw3,nw1 22:nw4,nw0,nw7,nw5 23:em7,em1,em5,em3

@@ -28,7 +28,7 @@ void necklace() {
     auto at = [](double u, double v) {
         V p = throat.point(tau * (u - .5), 145 + 189 * v, .91);
         p.y -= 31 * smooth(250, 145, p.y);
-        p.z -= 11.5 * smooth(132, 164, p.y) * smooth(211, 166, p.y) * smooth(10, -39, p.z);
+        p.z -= 10.05 * smooth(129, 161, p.y) * smooth(215, 160, p.y) * smooth(10, -39, p.z);
         p.x *= 1 - .16 * smooth(166, 127, p.y) * smooth(20, -26, p.z);
         return p;
     };

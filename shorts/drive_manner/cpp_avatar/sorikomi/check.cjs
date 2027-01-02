@@ -19,9 +19,10 @@ function load(file) {
   }
   return { bytes, json, data }
 }
+const staged = process.env.SORIKOMI_PREVIEW === '1'
 async function check() {
   const a = load('../kanamori_v3/out/kanamori_v3.vrm'),
-    b = load('out/sorikomi_v1.vrm')
+    b = load(staged ? '.tmp/preview.vrm' : 'out/sorikomi_v1.vrm')
   const x = a.json,
     y = b.json
   assert.ok(b.bytes.length < 25e6)
@@ -57,7 +58,10 @@ async function check() {
     issues: report.issues.messages.filter((m) => m.severity < 2).slice(0, 10),
   }
   console.log(result)
-  fs.writeFileSync('out/review/checks.json', JSON.stringify(result, null, 2) + '\n')
+  fs.writeFileSync(
+    staged ? '.tmp/checks.json' : 'out/review/checks.json',
+    JSON.stringify(result, null, 2) + '\n',
+  )
   assert.equal(result.errors, 0)
 }
 check()

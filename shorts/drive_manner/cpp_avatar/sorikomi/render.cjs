@@ -20,8 +20,12 @@ const server = require('node:http').createServer((req, res) => {
     p.includes('..')
   )
     return res.writeHead(404).end()
-  const file = staged && p === 'cpp_avatar/sorikomi/out/sorikomi_v1.vrm' ? '.tmp/preview.vrm'
-    : p.startsWith('lib/') ? path.join(lib, p.slice(4)) : path.join('../..', p)
+  const file =
+    staged && p === 'cpp_avatar/sorikomi/out/sorikomi_v1.vrm'
+      ? '.tmp/preview.vrm'
+      : p.startsWith('lib/')
+        ? path.join(lib, p.slice(4))
+        : path.join('../..', p)
   res.setHeader('Content-Type', p.endsWith('js') ? 'text/javascript' : 'application/octet-stream')
   fs.createReadStream(file)
     .on('error', () => res.writeHead(404).end())
@@ -47,7 +51,12 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto('http://127.0.0.1:' + server.address().port)
     await page.exposeFunction('save', (name, url) => {
       if (!/^[a-z0-9_]+\.(jpg|png|json)$/.test(name)) throw Error(name)
-      const file = staged || process.argv[2] === 'pairs' ? '.tmp/' + name : name === 'thumb.png' ? name : 'out/review/' + name
+      const file =
+        staged || process.argv[2] === 'pairs'
+          ? '.tmp/' + name
+          : name === 'thumb.png'
+            ? name
+            : 'out/review/' + name
       fs.writeFileSync(
         file,
         name.endsWith('json')

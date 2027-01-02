@@ -16,7 +16,7 @@ export function applyLook(root, { sun, ...options } = {}) {
   root.traverse((o) => {
     if (!o.isMesh) return
     if (/Dread/.test(o.name)) shade = o
-    for (const m of [o.material].flat()) if (m.defines?.FACE) materials.add(m)
+    for (const m of [o.material].flat()) if (m.defines?.FACE || m.defines?.CROP) materials.add(m)
   })
   if (!shade || !materials.size) return api
   const weight = shade.morphTargetDictionary.pale
@@ -27,7 +27,7 @@ export function applyLook(root, { sun, ...options } = {}) {
       update = m.onBeforeRender,
       key = m.customProgramCacheKey()
     m.onBeforeRender = function (...args) {
-      update.apply(this, args)
+      update?.apply(this, args)
       pale.value = shade.morphTargetInfluences[weight]
     }
     m.onBeforeCompile = function (shader, renderer) {
@@ -39,6 +39,12 @@ export function applyLook(root, { sun, ...options } = {}) {
           'base.rgb=mix(base.rgb,c,gain);',
           `base.rgb=mix(base.rgb,c,gain);
          float edgeBlue=smoothstep(1.635,1.677,vRest.y+.003*cos(vRest.x*72.));
+         edgeBlue*=1.-smoothstep(1.699,1.724,vRest.y+3.*vRest.x*vRest.x);
+         edgeBlue*=1.-smoothstep(.032,.063,abs(vRest.x));
+         edgeBlue*=smoothstep(.055,.069,vRest.z);
+         #ifdef CROP
+           edgeBlue*=smoothstep(.40,.88,base.r);
+         #endif
          float streak=.97+.03*sin(vRest.x*1170.);
          vec3 shock=vec3(.205,.231,.435)*streak*clamp(base.r,.49,1.);
          base.rgb=mix(base.rgb,shock,edgeBlue*fear*.94);`,

@@ -24,10 +24,7 @@ V complexionAt(double x, double y) {
     double hollow = y - 151 + .84 * (a - 38);
     cast(.11 * bell(a, 41, 10.2) * smooth(-4, 1, hollow) * smooth(22, 2, hollow));
     cast(.42 * cheekPlane(a, y));
-    cast(.73 * smooth(1.12, .84, sq(x / 9.) + sq((y - 141) / 5.6)));
-    // Shade beneath the chin in the same UVs as the cheek to avoid a second contour.
-    double under = y + .015 * x * x;
-    cast(.63 * smooth(201, 204, under) * smooth(52, 33, a) * smooth(169, 193, y));
+    cast(.92 * smooth(1.14, .83, sq(x / 9.4) + sq((y - 141.6) / 6.2)));
     cast(.85 * smooth(1.0, .63, sq(x / 11.8) + sq((y - 173.1 + .015 * x * x) / 2.1)));
 
     V c = mix(beige, shade, shadow);
@@ -65,7 +62,7 @@ void portrait() {
                 if (mat == skin && id == 3 && pt.c.x > 170 && pt.c.y < 231)
                     pt.c =
                         mix(shade, beige,
-                            smooth(96, 201, pt.c.y) + .23 * bell(p.y, 164, 6) * smooth(200, 112, pt.c.y));
+                            smooth(105, 200, pt.c.y) - .25 * bell(p.y, 159, 9) * smooth(195, 109, pt.c.y));
                 if (mat == skin && id == 8) {
                     double edge = 225 - .54 * abs(p.x) - .36 * (54 - p.z);
                     pt.c = mix(beige, shade, smooth(edge + 6, edge - 6, p.y));

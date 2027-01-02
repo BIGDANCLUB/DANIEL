@@ -1,6 +1,6 @@
 # 28話「あおる男」 sorikomi v1
 
-[VRM 1.0](out/sorikomi_v1.vrm) ・ [全身と顔の一周動画](out/review/turn.mp4) ・ [セダンの運転席](out/review/driving.jpg) ・ [全表情](out/review/expressions.jpg)
+[VRM 1.0](out/sorikomi_v1.vrm) ・ [原画と修正版](out/review/gap_v2.jpg) ・ [全身と顔の一周動画](out/review/turn.mp4) ・ [セダンの運転席](out/review/driving.jpg) ・ [全表情](out/review/expressions.jpg)
 
 原画は [A案の回転図](../../art/sorikomi3d/spin/)。身長はサンダル込み約178cm。人型52本と補助骨3本は金森 v3 と同じ名前・親子関係・初期位置・向き。顔と手を動かす既存のコードを使える。作者は「ざまぁドライブ」。利用は作者のみ、商用は `personalProfit`、再配布不可。
 
@@ -69,14 +69,15 @@ d.pose({ turnHead: -0.25, pitch: 0, lean: 0, steer: 0 }, { smug: 0.8, ih: 0.6 })
 
 ## 確認
 
-- [全身](out/review/overlay_body.jpg) と [顔](out/review/overlay_face.jpg) は左から原画、半透明の重ね合わせ、モデル。上から正面、45°、90°、背面。3回の調整内容は [PROGRESS.md](PROGRESS.md)。
+- [全身](out/review/overlay_body.jpg) と [顔](out/review/overlay_face.jpg) は左から原画、半透明の重ね合わせ、モデル。上から正面、45°、90°、背面。調整内容は [PROGRESS.md](PROGRESS.md)。
+- [4方向の比較](out/review/gap_v2.jpg) は上が原画、下がモデル。[8組の拡大比較](out/review/angles_face.jpg) は各組の左が原画、右がモデル。最下段は水平の原画を参考に、モデルを下から30°、上から48°の角度で撮影。
 - [立ち姿](out/review/standing.jpg) は左から怒鳴る、にやり、指さし、ぼうぜん、頭を抱える。[手と足](out/review/hands.jpg)、[水無瀬 v8・本人・金森 v3](out/review/compare_cast.jpg)、[追加の look なし](out/review/plain.jpg)。
 - [運転席](out/review/driving.jpg) は前ガラス越し、開いた右窓、握り、後続車からの順。[車内正面](out/review/cabin.jpg) と [頭の隙間](out/review/clearance.json) も確認できる。隙間は車の天井と前席の面を1mmの格子に投影した近似値。
 - [骨・口・Validator](out/review/checks.json)、[演技・歩行](out/review/motion.json)。[表情一覧](out/review/expressions.jpg) は無表情、全21表情、追加4表情と母音の20組を正面と斜めから撮影。
 
 ## 再生成
 
-このフォルダで実行する。C++17、libpng、Python 3、Node.js、Playwright と Chromium、FFmpeg を使う。Three.js、three-vrm、gltf-validator は既存の `../kanamori/.cache/v2/node_modules` またはローカルの `node_modules` を読む。元の金森のファイルは変更しない。
+このフォルダで実行する。生成した VRM は一度 `.tmp/preview.vrm` にまとめ、骨・表情・Validator の検査後に `out/sorikomi_v1.vrm` と置き換える。C++17、libpng、Python 3、Node.js、Playwright と Chromium、FFmpeg を使う。Three.js、three-vrm、gltf-validator は既存の `../kanamori/.cache/v2/node_modules` またはローカルの `node_modules` を読む。元の金森のファイルは変更しない。
 
 ```sh
 make model
@@ -89,4 +90,4 @@ make turn
 
 ## 残る点
 
-横から見ると原画より耳が少し後ろにあり、あご先の丸みも異なる。強く手を握ると親指の付け根に境目が出る。後続車からはヘッドレストで顔がほぼ隠れる。隙間の確認は標準姿勢と左右を向く姿勢で行い、全カットや極端な前傾は未確認。
+横顔に合わせたため、正面と背面では耳が原画より高く、正面のもみあげも短く見える。斜め前ではあごの線が原画より水平に近い。強く手を握ると親指の付け根に境目が出る。後続車からはヘッドレストで顔がほぼ隠れる。頭の隙間は正面・左右と28話の演技に合わせた6姿勢で計測した。全フレームの検査は行っていない。

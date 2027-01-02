@@ -152,6 +152,15 @@ struct Smile : Mouth {
                 },
                 top ? 1 : -1, keys);
         }
+        // Continue the profile contour over both moving lip sheets.
+        for (bool top : {true,false}) {
+            poseGrid(detail, 32, 12, [&](double u,double v,const string &key){
+                double t=u-.5;
+                V p=patch(t,v,top,key);
+                p.z+=.74*smooth(.5,.12,abs(t));
+                return Pt(p,rgb(0x4d2928));
+            },top?1:-1, keys);
+        }
         // Use a reversed hull behind the teeth for the profile contour.
         // A central stroke here would show across the tongue in oblique views.
         poseGrid(

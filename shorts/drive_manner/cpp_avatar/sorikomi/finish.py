@@ -18,6 +18,11 @@ for key in ('laugh','pale'):
     expressions['custom'][key]['overrideBlink'] = 'blend'
 for mat in data['materials']:
     mat['name'] = mat['name'].replace('Kanamori', 'Sorikomi').replace('skin and goatee','skin and complexion')
+    # Adjacent skin and stubble triangles share the same baked lighting.
+    if 'skin and complexion' in mat['name']:
+        mat['extensions'].pop('VRMC_materials_mtoon', None)
+        mat.pop('emissiveFactor', None)
+        mat.pop('emissiveTexture', None)
     if 'VRMC_materials_mtoon' in mat['extensions']:
         mat['extensions'].pop('KHR_materials_unlit',None)
 s = json.dumps(data, ensure_ascii=False, separators=(',',':')).encode()

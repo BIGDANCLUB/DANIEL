@@ -14,7 +14,7 @@ export async function review([mode = 'review']) {
   if (mode === 'drive') return (await import('./drive-review.mjs')).driving(scene, r, sun)
   const p = await person(file)
   scene.add(p.r)
-  if (mode !== 'plain' && mode !== 'rawfear') applyLook(p.r, { sun })
+  if (mode !== 'plain') applyLook(p.r, { sun })
   function stand(angle = -0.444, face = {}) {
     p.place(0, 0, 0, 0)
     p.head(angle, 0, 0)
@@ -48,13 +48,6 @@ export async function review([mode = 'review']) {
   }
   if (mode === 'pairs' || mode === 'gap') return compare(render, stand, mode === 'pairs')
   if (mode === 'test') return (await import('./motion.mjs')).motion(p)
-  if (mode === 'fear' || mode === 'rawfear') {
-    stand(-.06, {pale: 1, oh: .45})
-    await window.save(mode + '.jpg',render(760,850,1.655,.292,0,0,.035).toDataURL('image/jpeg',.97))
-    await window.save(mode + 'side.jpg',render(590,680,1.655,.292,55,0,.022).toDataURL('image/jpeg',.96))
-    await window.save(mode + 'small.jpg',render(142,168,1.65,.32,12,0,.035).toDataURL('image/jpeg',.96))
-    return
-  }
   if (mode === 'expression') return (await import('./sheets.mjs')).expressions(p, stand, render, scene)
   if (mode === 'turn' || mode === 'framing')
     return (await import('./turn.mjs')).turn(scene, stand, render, mode === 'framing')
@@ -65,10 +58,7 @@ export async function review([mode = 'review']) {
   }
   if (mode === 'plain') {
     stand(-0.17, { smug: 1 })
-    return window.save(
-      'plain.jpg',
-      render(740, 900, 1.61, 0.395, 31, 0, 0.019).toDataURL('image/jpeg', 0.96),
-    )
+    return window.save('plain.jpg', render(740, 900, 1.61, 0.395, 31, 0, 0.019).toDataURL('image/jpeg', 0.96))
   }
   if (mode === 'overlay' || mode === 'review') {
     await compare(render, stand, false)
@@ -99,15 +89,7 @@ async function overlay(render, stand, type, angles) {
     img.src = '/art/sorikomi3d/spin/' + type + '/' + String(a).padStart(3, '0') + '.png'
     await img.decode()
     const z = facePose(stand, a)
-    const m = render(
-      w * 2,
-      h * 2,
-      face ? 1.634 : 0.89,
-      face ? 0.362 : 1.967,
-      a,
-      0,
-      face ? z : 0,
-    )
+    const m = render(w * 2, h * 2, face ? 1.634 : 0.89, face ? 0.362 : 1.967, a, 0, face ? z : 0)
     for (let j = 0; j < 3; j++) {
       const x = j * w,
         y = i * h

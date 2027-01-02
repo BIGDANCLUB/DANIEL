@@ -46,13 +46,13 @@ struct Eye {
     // asymmetric squint follows the raised corner of the grin.
     double edge(double t, bool top, const string &key) const {
         double arch = sin(pi * t), d = pow(max(0., arch), .59);
-        double h = 119.1 + 2.75 * t - .34 * s, gap = 5.35;
+        double h = 119.5 + 1.31 * t - .34 * s, gap = 5.15;
         if (key == "pale")
             return 121.1 + (top ? -8.7 : 8.4) * d;
         if (key == "laugh")
             return 121.5 - 3.6 * arch + (top ? 0 : .32 * d);
         if (key == "smug") {
-            h -= .6 + 2.5 * t + .55 * s;
+            h -= .6 + .75 * t + .55 * s;
             gap = 4.2;
         }
         if (key == "happy") {
@@ -267,14 +267,14 @@ void Eye::brow() {
             },
             s, feelings);
 }
-void eyes() {
-    int mat = amber();
+int eyes() {
+    int irisMaterial = amber();
     part("20 / Sclera");
     for (int s : {-1, 1})
         Eye(s).whiteEye();
     part("21 / Irises");
     for (int s : {-1, 1})
-        Eye(s).iris(mat);
+        Eye(s).iris(irisMaterial);
     for (int s : {-1, 1}) {
         part(s > 0 ? "22 / Left lids" : "23 / Right lids");
         Eye(s).lids();
@@ -282,5 +282,6 @@ void eyes() {
     part("24 / Eyebrows");
     for (int s : {-1, 1})
         Eye(s).brow();
+    return irisMaterial;
 }
 } // namespace atelier::v2

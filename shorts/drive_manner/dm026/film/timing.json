@@ -1,0 +1,254 @@
+[
+ {
+  "n": "1",
+  "who": "kanamori",
+  "file": "lines/01_kanamori.wav",
+  "text": "おっ！ここ、ガラ空きじゃん！",
+  "start": 0.05,
+  "end": 2.32,
+  "trim10ms": [
+   0,
+   227
+  ]
+ },
+ {
+  "n": "2",
+  "who": "kanamori",
+  "file": "lines/02_kanamori.wav",
+  "text": "大型専用？俺の車も、でけぇだろ！",
+  "start": 2.41,
+  "end": 5.72,
+  "trim10ms": [
+   0,
+   331
+  ]
+ },
+ {
+  "n": "4",
+  "who": "trucker",
+  "file": "lines/04_trucker.wav",
+  "text": "おっ、18時出発の列、空いてる。",
+  "start": 5.81,
+  "end": 8.84,
+  "trim10ms": [
+   0,
+   303
+  ]
+ },
+ {
+  "n": "5",
+  "who": "trucker",
+  "file": "lines/05_trucker.wav",
+  "text": "よーし、夕方まで寝るぞぉ。",
+  "start": 8.93,
+  "end": 11.33,
+  "trim10ms": [
+   0,
+   240
+  ]
+ },
+ {
+  "n": "6",
+  "who": "kanamori",
+  "file": "lines/06_kanamori.wav",
+  "text": "は！？なんだこれ！",
+  "start": 11.42,
+  "end": 13.71,
+  "trim10ms": [
+   0,
+   229
+  ]
+ },
+ {
+  "n": "7",
+  "who": "kanamori",
+  "file": "lines/07_kanamori.wav",
+  "text": "前も後ろも、トラックじゃねぇか！",
+  "start": 13.8,
+  "end": 16.14,
+  "trim10ms": [
+   0,
+   234
+  ]
+ },
+ {
+  "n": "8",
+  "who": "kanamori",
+  "file": "lines/08_kanamori.wav",
+  "text": "おい、起きてくれよ！",
+  "start": 16.23,
+  "end": 18.3,
+  "trim10ms": [
+   0,
+   207
+  ]
+ },
+ {
+  "n": "10",
+  "who": "kanamori",
+  "file": "lines/10_kanamori.wav",
+  "text": "この列、夕方6時に出発！？",
+  "start": 18.39,
+  "end": 21.48,
+  "trim10ms": [
+   0,
+   309
+  ]
+ },
+ {
+  "n": "11",
+  "who": "kanamori",
+  "file": "lines/11_kanamori.wav",
+  "text": "あと9時間！？カップ麺、180個作れるぞ！",
+  "start": 21.57,
+  "end": 25.78,
+  "trim10ms": [
+   0,
+   421
+  ]
+ },
+ {
+  "n": "11b",
+  "who": "staff",
+  "file": "lines/11b_staff.wav",
+  "text": "放送しましたが、お休みのようで…。",
+  "start": 25.87,
+  "end": 28.39,
+  "trim10ms": [
+   0,
+   252
+  ]
+ },
+ {
+  "n": "12",
+  "who": "kanamori",
+  "file": "lines/12_kanamori.wav",
+  "text": "まだ、1時間かよ…。",
+  "start": 28.48,
+  "end": 30.75,
+  "trim10ms": [
+   0,
+   227
+  ]
+ },
+ {
+  "n": "13",
+  "who": "trucker",
+  "file": "lines/13_trucker.wav",
+  "text": "むにゃ…唐揚げ、大盛りで…。",
+  "start": 30.84,
+  "end": 33.69,
+  "trim10ms": [
+   0,
+   285
+  ]
+ },
+ {
+  "n": "14",
+  "who": "kanamori",
+  "file": "lines/14_kanamori.wav",
+  "text": "ゴルフ、もう終わってるよ！",
+  "start": 33.78,
+  "end": 36.16,
+  "trim10ms": [
+   0,
+   238
+  ]
+ },
+ {
+  "n": "15",
+  "who": "kanamori",
+  "file": "lines/15_kanamori.wav",
+  "text": "ソフトクリーム、もう5個目だよ！",
+  "start": 36.25,
+  "end": 38.73,
+  "trim10ms": [
+   0,
+   248
+  ]
+ },
+ {
+  "n": "16",
+  "who": "trucker",
+  "file": "lines/16_trucker.wav",
+  "text": "おかわり…。",
+  "start": 38.82,
+  "end": 40.65,
+  "trim10ms": [
+   0,
+   183
+  ]
+ },
+ {
+  "n": "17",
+  "who": "kanamori",
+  "file": "lines/17_kanamori.wav",
+  "text": "おかわりじゃねぇよ！",
+  "start": 40.74,
+  "end": 42.48,
+  "trim10ms": [
+   0,
+   174
+  ]
+ },
+ {
+  "n": "18",
+  "who": "otoko",
+  "file": "lines/18_otoko.wav",
+  "text": "あれ？ここ、空いてるのかな？",
+  "start": 42.57,
+  "end": 44.42,
+  "trim10ms": [
+   0,
+   185
+  ]
+ },
+ {
+  "n": "19",
+  "who": "kanamori",
+  "file": "lines/19_kanamori.wav",
+  "text": "おい！そこの車！",
+  "start": 44.51,
+  "end": 46.2,
+  "trim10ms": [
+   0,
+   169
+  ]
+ },
+ {
+  "n": "20",
+  "who": "kanamori",
+  "file": "lines/20_kanamori.wav",
+  "text": "ここは、大型車の場所だぞ！",
+  "start": 46.29,
+  "end": 48.83,
+  "trim10ms": [
+   0,
+   254
+  ]
+ },
+ {
+  "n": "22",
+  "who": "kanamori",
+  "file": "lines/22_kanamori.wav",
+  "text": "休めない人も、いるんだよ！",
+  "start": 48.92,
+  "end": 51.86,
+  "trim10ms": [
+   0,
+   294
+  ]
+ },
+ {
+  "n": "23",
+  "who": "kanamori",
+  "file": "lines/23_kanamori.wav",
+  "text": "迷惑だろぉぉぉ！",
+  "start": 51.95,
+  "end": 54.8,
+  "trim10ms": [
+   0,
+   285
+  ]
+ }
+]

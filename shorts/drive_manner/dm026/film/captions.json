@@ -1,0 +1,262 @@
+[
+ {
+  "n": "1",
+  "start": 0.05,
+  "end": 2.35,
+  "art": "talk1",
+  "caption": "おっ！ここ、ガラ空きじゃん！",
+  "highlight": "ガラ空き",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "2",
+  "start": 2.41,
+  "end": 4.87,
+  "art": "talk2",
+  "caption": "大型専用？俺の車も、でけぇだろ！",
+  "highlight": "でけぇ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "4",
+  "start": 5.81,
+  "end": 8.27,
+  "art": "talk4",
+  "caption": "おっ、18時出発の列、空いてる。",
+  "highlight": "18時出発",
+  "row": 0,
+  "who": "trucker"
+ },
+ {
+  "n": "5",
+  "start": 8.93,
+  "end": 11.36,
+  "art": "talk5",
+  "caption": "よーし、夕方まで寝るぞぉ。",
+  "highlight": "夕方まで",
+  "row": 0,
+  "who": "trucker"
+ },
+ {
+  "n": "6",
+  "start": 11.42,
+  "end": 13.74,
+  "art": "talk6",
+  "caption": "は！？なんだこれ！",
+  "highlight": "なんだこれ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "7",
+  "start": 13.8,
+  "end": 16.17,
+  "art": "talk7",
+  "caption": "前も後ろも、トラックじゃねぇか！",
+  "highlight": "前も後ろも",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "8",
+  "start": 16.23,
+  "end": 18.33,
+  "art": "talk8",
+  "caption": "おい、起きてくれよ！",
+  "highlight": "起きて",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "10",
+  "start": 18.39,
+  "end": 20.85,
+  "art": "talk10",
+  "caption": "この列、夕方6時に出発！？",
+  "highlight": "夕方6時",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11",
+  "start": 21.57,
+  "end": 23.195,
+  "art": "talk11_1",
+  "caption": "あと9時間！？",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11",
+  "start": 23.195,
+  "end": 25.655,
+  "art": "talk11_2",
+  "caption": "カップ麺、180個作れるぞ！",
+  "highlight": "180個",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "11b",
+  "start": 25.87,
+  "end": 28.33,
+  "art": "talk11b",
+  "caption": "放送しましたが、お休みのようで…。",
+  "highlight": "お休み",
+  "row": 0,
+  "who": "staff"
+ },
+ {
+  "n": "12",
+  "start": 28.48,
+  "end": 30.78,
+  "art": "talk12",
+  "caption": "まだ、1時間かよ…。",
+  "highlight": "1時間",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "13",
+  "start": 30.84,
+  "end": 33.3,
+  "art": "talk13",
+  "caption": "むにゃ…唐揚げ、大盛りで…。",
+  "highlight": "大盛り",
+  "row": 0,
+  "who": "trucker"
+ },
+ {
+  "n": "14",
+  "start": 33.78,
+  "end": 36.19,
+  "art": "talk14",
+  "caption": "ゴルフ、もう終わってるよ！",
+  "highlight": "終わってる",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "15",
+  "start": 36.25,
+  "end": 38.71,
+  "art": "talk15",
+  "caption": "ソフトクリーム、もう5個目だよ！",
+  "highlight": "5個目",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "16",
+  "start": 38.82,
+  "end": 40.68,
+  "art": "talk16",
+  "caption": "おかわり…。",
+  "highlight": "おかわり",
+  "row": 0,
+  "who": "trucker"
+ },
+ {
+  "n": "17",
+  "start": 40.74,
+  "end": 42.51,
+  "art": "talk17",
+  "caption": "おかわりじゃねぇよ！",
+  "highlight": "じゃねぇよ",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "18",
+  "start": 42.57,
+  "end": 44.45,
+  "art": "talk18",
+  "caption": "あれ？ここ、空いてるのかな？",
+  "highlight": "空いてる",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "19",
+  "start": 44.51,
+  "end": 46.23,
+  "art": "talk19",
+  "caption": "おい！そこの車！",
+  "highlight": "そこの車",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "20",
+  "start": 46.29,
+  "end": 48.75,
+  "art": "talk20",
+  "caption": "ここは、大型車の場所だぞ！",
+  "highlight": "大型車",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "22",
+  "start": 48.92,
+  "end": 51.38,
+  "art": "talk22",
+  "caption": "休めない人も、いるんだよ！",
+  "highlight": "休めない",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "23",
+  "start": 51.95,
+  "end": 54.41,
+  "art": "talk23",
+  "caption": "迷惑だろぉぉぉ！",
+  "highlight": "迷惑",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "12",
+  "start": 28.48,
+  "end": 30.75,
+  "art": "note12",
+  "caption": "1時間後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "14",
+  "start": 33.78,
+  "end": 36.16,
+  "art": "note14",
+  "caption": "3時間後",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ },
+ {
+  "n": "18",
+  "start": 42.57,
+  "end": 44.42,
+  "art": "note18",
+  "caption": "夕方5時",
+  "highlight": "",
+  "row": 0,
+  "who": "otoko"
+ },
+ {
+  "n": "23",
+  "start": 54.10301,
+  "end": 55.76667,
+  "art": "result",
+  "caption": "あなたは、普通車です。",
+  "highlight": "",
+  "row": 0,
+  "who": "kanamori"
+ }
+]

@@ -40,7 +40,7 @@ class Model:
         layout = bays["extras"]
         width, length, line = (layout[k] for k in ("width", "length", "line"))
         assert (width, length, line) == (3.5, 13.5, 0.15)
-        assert layout["departureHours"][3:6] == [16, 18, 20]
+        assert layout["departureHours"][3:6] == [19, 18, 18]
         # Compare both edges of every stripe in the exported mesh to the parking grid.
         mesh = self.d["meshes"][bays["mesh"]]
         stripes = next(
@@ -57,7 +57,7 @@ class Model:
                 span = pts[np.isclose(pts[:, axis], edge), 2 - axis]
                 assert span.min() <= -15.75 and span.max() >= 15.75
         print("TruckBays: 9 lanes x 3 bays, clear dimensions", width - line, length - line)
-        for hour, x in [(16, -3.5), (18, 0), (20, 3.5)]:
+        for hour, x in [("19", -3.5), ("18", 0), ("18_5", 3.5)]:
             post = self.nodes[f"TimeSign{hour}"]
             assert np.allclose(post["translation"], [x + width / 2, 0, -20.73])
             paint = np.concatenate(list(self.points(self.nodes[f"Departure{hour}"])))

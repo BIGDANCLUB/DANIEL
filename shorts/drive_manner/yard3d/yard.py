@@ -15,7 +15,7 @@ dark = "213943"
 BAY = 13.5
 END = BAY * 1.5
 EXT = END - 16  # Move both aisles and their scenery out with the new end lines.
-TIMES = [13, 14, 15, 16, 18, 20, 21, 22, 23]  # -X to +X
+TIMES = [22, 21, 20, 19, 18, 18, 17, 17, 17]  # -X to +X. At 17:00 every lane is still full.
 
 
 def lettering(name, text, bg, fg=white, w=1024, h=192):
@@ -151,7 +151,8 @@ def departures():
     for i, hour in enumerate(TIMES):
         x = (i - 4) * 3.5
         # The second copy remains visible between the rear cab and the minivan.
-        name = f"Departure{hour}"
+        tag = f"{hour}" if i <= 4 else f"{hour}_{i}"  # lanes may share an hour
+        name = f"Departure{tag}"
         im = Image.new("RGBA", (896, 960), (250, 250, 246, 0))
         d = ImageDraw.Draw(im)
         for y, word, size in [(228, f"{hour}時", 382), (679, "出発", 410)]:
@@ -159,7 +160,7 @@ def departures():
         ink(name, im, png=True, cut=0.43, rough=0.87, ao=0)
         with node(name, (x, 0.005, -END - 2.65), ry(pi)):
             # Leave a painted margin alongside the island at X=-5.25.
-            offset = {16: -0.14, 15: 0.14}.get(hour, 0)
+            offset = {3: -0.14, 2: 0.14}.get(i, 0)
             plane(name, offset, 0, 0, 2.86 if offset else 3.015, 4.86)
             if abs(x) <= 3.5:
                 w, h = (2.95, 3.83) if x == 0 else (2.53, 3.12)
@@ -167,7 +168,7 @@ def departures():
         if abs(x) > 3.5:
             continue
         # A right-pointing tab identifies the lane on the driver's right of the post.
-        mark = f"TimeSign{hour}"
+        mark = f"TimeSign{tag}"
         im = Image.new("RGB", (640, 568), "#" + blue)
         d = ImageDraw.Draw(im)
         d.rounded_rectangle((12, 12, 627, 555), 31, outline="white", width=10)

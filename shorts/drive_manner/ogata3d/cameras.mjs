@@ -37,14 +37,14 @@ export function cameraFor(set, name, u, id = '', s = {}) {
     case 'kWin': return rel(V, [-1.86, 1.50, .10], [-.50, 1.30, .06], 46 - 4 * u, { radius: 5, fill: .5 })
     case 'phone': return kin([-.02, 1.52, 1.02], [-.40, 1.28, .22], 48 - 3 * u)
     case 'cones': return rel(V, [.06, 1.62, 2.38 - .10 * u], [-.14, 1.25, .6], 38 - 3 * u, { radius: 5, fill: .5 })
-    case 'arrival': return out([-9.2, 4.3, -33.2], [-3.9, 1.6, -22.8], 44 - 2 * u, { radius: 20 })
-    case 'manF': return rel(set.kei, [-.30, 1.30, .98 - .03 * u], [-.38, 1.20, .05], 52 - 3 * u, { radius: 5, fill: .2, glass: 'kei' })
-    case 'stop': return out([-8.3, 1.7, -27.0], [-4.75, 1.55, -22.9], 42 - 2 * u, { radius: 10 })
-    case 'sign2': return out([-5.75, 1.15, -25.1], [-5.2, 2.85, -22.3], 70 - 4 * u, { radius: 8 })
+    case 'arrival': return out([-1.6, 4.3, -33.6], [-6.5, 1.6, -22.8], 44 - 2 * u, { radius: 20 })
+    case 'manF': return rel(set.kei, [-.34, 1.30, .98 - .03 * u], [-.38, 1.20, .05], 52 - 3 * u, { radius: 5, fill: .2, glass: 'kei' })
+    case 'stop': return out([-2.2, 1.7, -27.0], [-5.75, 1.55, -22.9], 42 - 2 * u, { radius: 10 })
+    case 'sign2': return out([-4.75, 1.15, -25.1], [-5.3, 2.85, -22.3], 70 - 4 * u, { radius: 8 })
     case 'bay': return out([-3.2 + .2 * u, 9.2, -8.6], [.1, .3, .4], 54 - 3 * u, { radius: 14, no: ['S'] })
     case 'heart': return front('S', 1.55, -.25, -.06, 44 - 4 * u, -.14)
     case 'yell': return front('S', 1.05 - .12 * u, .05, -.10, 46 - 4 * u, -.02)
-    case 'end': { const q = ease(Math.min(1, u * 1.35)), m = (a, b) => a + (b - a) * q; return out([m(-4.1, -5.0), m(2.2, 25), m(-25.2, -36)], [m(-5.2, -.9), m(1.7, 1), m(-22.5, -1.2)], m(46, 50), { radius: m(9, 30) }) }
+    case 'end': { const q = ease(Math.min(1, u * 1.35)), m = (a, b) => a + (b - a) * q; return out([m(-3.4, -1.0), m(4.6, 30), m(-26.6, -21)], [m(-5.3, -.3), m(1.7, .5), m(-22.5, 4.2)], m(46, 45), { radius: m(9, 30) }) }
   }
   throw Error('no camera ' + name)
 }
